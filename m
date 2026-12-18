@@ -1,75 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613238;
-	b=omXSS/e2vMXNfMDbTKR/YngU+m1tnMIn3ZV+23bi2Gg5T4Smk/vy0VbBsABbOIlzyT8g
-	 Or/z+uvdOXvfcu8k9v2tzpHaq7JzC88oB5zpaV4gqHF7e+X5+C1PckrmaqjPgsSx4kbUD
-	 qdjMuxbhvyWVI2XdD/Tu+upiWY6HgKl8B0MkUVZV9OrWrGWBjHvXN8yu4HsII0ZEII0G9
-	 mMm5+rIgKOKCBgEN0lma3g9J9dxqGGKis3KDA9J2UvgIKvYW/YdJIsY8q0R7WPdhphbHU
-	 vRcoMlOjHGVbCG6VecSTjdobzO57njouxZCZVcXcBAn4ATCTgwB1fbk8A2hiXKTxMBg==
+	t=1797614023;
+	b=cNFiTVlAl27dbuejN4xmhu6bf/DoO+WOvChxAjFmZGX4rTmslEWrJ52CFq4zwhxr2Blu
+	 Qi791FSkxkpYhA4UDd8pasduXG0g+G0xzAe+aCkd6e5ivmWvgpu7VyTO/9gwt2R2XnbWK
+	 bXEwxcpspvAlCyPIlY2Mu8p+PGhTWco6wcPVwV4RgZRq4axBOCkDHaeC9L9r1OIsgm/bK
+	 vOvMAtRc+7bRzkOuvC8HTaiLInz+syPjDQE47NGjPsuUsGKw3c4rKZ1qM4Z5U4IPU6j1S
+	 1DqGMZO2/mDSfpkV2NJ/Vjdq3t2JUw8QkvUNXrCy8+BQl9OFnsvL1za1GOOqe4tD8Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613238;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=cvOUrzggAj8hHsfEf5xy2ISK7UQmc6G05R5FlI6vNjg=;
-	b=nElfLrgcqlRoQ8tyaHSaueoaMtaxHHn0BTLx09nzWSOw9xF9msxV3Uuu2oYrci/Q//rW
-	 v/0xum2+TjeAY3H8XfNt9QVBnJgqoKZoaRYBKwizEnxhMJrnS2DfphJXvvXtODA5B6RLR
-	 slrufko/6cVu5jnE7McIEbk+Ydjt4FSDgeLFl6CB0c5Wtn+iuIcYf9XGSnR++nLAz2FI2
-	 lf1P04J8nWqtFLJj2G+bpfkz+Awnywpz6dpQsyMUStgo3zpFfJLLJpon9dZ/yWAYhroeq
-	 XFNfhsB8pkGcE5QYVSDi1gFNRNEMhk3KnCRonukkiPTmTcX/rVkGkUJuQ+62TpPu1eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614023;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=3KVfu+gxgVrK2Me85NgIOHOKKc2/Q1xbsfutZn2/Viw=;
+	b=kmJeMsHTktzFRa86mIi/tt5x87VttIoMzzT4/OjfIxa76AygEyooNvbpoLL89SqWkbhT
+	 6a9BRMweVX8tIYPbGmB1xKF6SqNqzsrMR4hNHXQU3o+Q2veV/jfiYPNkpEUe+zdAW9bCt
+	 BBhxkq7qId6jy+rxTCD7pIDNXrnrYbcvX8MSjxGQPjB38NpB5tczYaS7tZBgjNSZaveYE
+	 ebl4zO5vHvS6jsQgpSo1Q0HJb/LWbvGTMShgNUeZlJ4nKqq0HrLXumpbVHUpZHTyy78ju
+	 Yj67mgtZTK+0aqvYhvL4rGpw6ZPCtqPefUC0/h48i6wUI8r1ALeggzDeI5EGEY/TDhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="L/6FVZBi";
-	arc=none smtp.remote-ip=209.85.214.199
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=kQkXHYLU;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF48606A69D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 17:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FF48606A69D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10BA606A680
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 17:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D10BA606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L/6FVZBi
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f540ba08b3so19411625ad.2
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 09:00:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797613237; x=1798218037; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cvOUrzggAj8hHsfEf5xy2ISK7UQmc6G05R5FlI6vNjg=;
-        b=L/6FVZBisbe68MGfBaJ1HKWB5ZYE299EqI9pM9DQHr/nYG6NqIcXXalkOi20B1fiRx
-         wq3idRzRt4A7zCf+GDUGUR3FkkCit99VLLCRxYhy54RcWLKsK3ND3ISqZimwG0SbO+V6
-         mZX+u1bmPR1lL8cFZeg5LDNAtwDMgZ+2zdGVoNNqgyAg8aiiU8feuKCokUnJz11eI+hk
-         24fH9HIKNy7WX+1OFjt34VHsrkEPKB+vtGZcTjc5i/L09OWlK/ZDkbKuiIWuqGBXb25l
-         JuZ7Db66QZzSaQESNceIt28wKah4BwyIXSyxUhwtpK9qS6so//uCbz8IpuyWDkvh6Jet
-         NUGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613237; x=1798218037;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cvOUrzggAj8hHsfEf5xy2ISK7UQmc6G05R5FlI6vNjg=;
-        b=K+ta77NvZZnf3AaaQaOJTM2bu9IopRbsW0sqnHlA66l9t3pA0tRvqGRtV7UWoVIGVW
-         dzWxS78qNIap/6hTIFgy5KDOwk6H6UvUiGAYpTTmUaILrTYpz8aCNCcV9+ELWyeyKe4z
-         3T4BFU4XPzVdIi1VC5eKikgFhIZ2p3ZsisCrOLJtjFv4lgBOlrfBjBKy9EFqfqb37tXB
-         ZsSJQw7NLXTYKhzZFW7kApieT+4pbFlSeTatxDz9RZ6keKjcaT6EknNudELhJzUHIYpE
-         4RUvtAQ11rVcgV+qnykVFOZhWIEwtUDUdJ4StAX+4HSOEyIDgJft6HwfPF+imoWEaJfr
-         QQRQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0gt1lh2AHTmB79yQtC3CjMhwHElSXxuYdQ9LE9eY0itUi1RGZehcL6bdveXAbz2xpGK85y5g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwS6FT6apdmM34CrOW6znGZ5bpWt/ZbsVLwCpkrm8Gfl6rL8bM
-	sQuX4F8whKdXUjhN6F20LAuJAYtCUY8iIG8iWN+Q0jGK5nQhY4+MEwxnfjKzRHsTo55EoZOvgUw
-	KlupA8+9/0n0yGIxCse0uPBSR6P4NC132tQ==
-X-Received: from plrx20.prod.google.com ([2002:a17:902:b414:b0:2f4:1500:9ada])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:e88b:b0:2f5:6ea3:162b with SMTP id d9443c01a7336-2f56ea316dcmr25980745ad.10.1797613236749;
- Fri, 18 Dec 2026 09:00:36 -0800 (PST)
-Date: Fri, 18 Dec 2026 17:00:36 +0000
-In-Reply-To: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=kQkXHYLU
+Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
+	by cmsmtp with ESMTPS
+	id eOCRxfl3IOOJnebWSxcCtO; Fri, 18 Dec 2026 17:13:36 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ebWRxwZVTl0cZebWSxQvsz; Fri, 18 Dec 2026 17:13:36 +0000
+X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b2569c0
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=mp6FTGtmdWrWVsVYfMYA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=3KVfu+gxgVrK2Me85NgIOHOKKc2/Q1xbsfutZn2/Viw=; b=kQkXHYLUO3Jp
+	NeStiuPI14L1trzUbbZwTHL2kKPG+aICqn64egBb0qOSmv2k78xxd4kQvJwAaHq6BypCUC8lpMcXc
+	OetTbGQ8xCFLhMQffvmjBpZWVLfslZaIr/PbPQ+VpqPXdFW9s++dnPoxstQ1b7ZwqpYlLVmAw6NVl
+	qrNBvR/oCsbKt1z56WX+uXoArP27IJwZgEeWjYQAXxp0aPpjiSUr0yypdtMjSDQ7KaiRVgK4zjY69
+	6uWYBpgk7vdit3KM6df9FHhN7MjmiGLP0nl24X1cjXwyZoullPfR6aATh/nw4wr1u5uLuhVMqME4x
+	l4V9BovBVyvSAuBSHoqArQ==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57110)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xebWR-00000000sUa-1xSV;
+	Fri, 18 Dec 2026 22:43:35 +0530
+Message-ID: <463f9cdc-de25-4bf5-b03a-53d2ab91639c@roeck-us.net>
+Date: Fri, 18 Dec 2026 09:13:34 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,55 +74,116 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218170036.1261217-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v2] PCI/PME: Clear stale Root Port PME on runtime resume
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
-	Lyude Paul <lyude.paul@maintainer.cc>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
-	John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] hwmon: (ina2xx) Fix INA234 power LSB factor
+To: "Pradhan, Sanman" <sanman.pradhan@hpe.com>
+Cc: "linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>,
+ Jonas Rebmann <jre@pengutronix.de>, Ian Ray <ian.ray@gehealthcare.com>,
+ Sanman Pradhan <psanman@juniper.net>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261218160926.1140775-1-sanman.pradhan@hpe.com>
+ <a6cfbd99-fcba-45fd-9e96-1be8d53a00dd@roeck-us.net>
+ <20261218165823.1142800-1-sanman.pradhan@hpe.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261218165823.1142800-1-sanman.pradhan@hpe.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xebWR-00000000sUa-1xSV
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:57110
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfLFY3Xn7Mx/sfpo1L9fctd/GQeqZqvgy4C96gwjg9Ht672CSi2xsLEEBap7NGx3X24PdQbSUwaG4ZP5162fegL9VTPCcsGApjjJOwXV+Rv5yWmawfpic
+ ICjP9RnheOGdhTiFVYYL8F2z4lIfUio9jd5itwo1v+es2ASpl72eCg2wI09nqrPTPvldjmBgbPCMCuyn14iu6ySmLzJrKhak4muNgwsV0CKF85EO4OAx4v/a
 
-Hey Ryan,
+On 12/18/26 08:58, Pradhan, Sanman wrote:
+> On 12/18/26 08:54, Guenter Roeck wrote:
+>> On 12/18/26 08:09, Pradhan, Sanman wrote:
+>>> v2:
+>>> - Commit message: power1_crit instead of power1_max, and mention that a
+>>>     value written to power1_crit sets an alert limit 16 times too low.
+>>> - Commit message: "now reports" -> "currently reports".
+>>
+>> Sorry, I seem to be missing something. Does that say "I am deliberately not
+>> fixing a bug / introducing a bug when writing the power1_crit limit" ?
+>>
+>>> - No code change.
+> 
+> No, sorry for the confusing wording. The alert limit being 16 times too
+> low is the existing bug, and this patch fixes it. "No code change" only
+> meant that the code is the same as in v1.
+> 
+> Writing power1_crit goes through ina226_alert_to_reg(), which divides by
+> power_lsb_uW, so the same power_lsb_factor change fixes both reading and
+> writing. With the setup from table 7-4, writing 100 W to power1_crit
+> currently programs 625 into the alert limit register, which the chip
+> treats as 6.25 W. With this patch it programs 10000, which is 100 W.
+> 
+> I can send a v3 that says this in the commit message if you prefer.
+> 
 
-Thanks for v2. I'm holding off on a Reviewed-by for now since Sashiko
-flagged a few real issues in `pcie_pme_runtime_resume()` that need fixing:
-
-- Taking `down_read(&pci_bus_sem)` inside `runtime_resume` can deadlock
-  with `pcie_do_recovery()`, which already holds `pci_bus_sem` across
-  `pci_walk_bridge(..., pci_pm_runtime_get_sync, ...)` (and unlike
-  `pci_pm_bridge_power_up_actions()`, this runs on D3hot resumes too).
-- During D3cold resume, downstream bridges haven't restored config space
-  yet (and failed link-ups mark children disconnected), so
-  `pcie_pme_walk_bus()` -> `pci_check_pme_status()` can read 0xffff and
-  treat it as an active PME since `pci_check_pme_status()` doesn't check
-  `PCI_POSSIBLE_ERROR()`.
-- If clearing the stale PME promotes a queued downstream PCIe PME
-  (non-port Requester ID), or if `PCI_EXP_RTSTA_PME` stays set after 10
-  passes, the loop breaks out and leaves `PCI_EXP_RTSTA_PME` asserted.
-  Checking `PCI_EXP_RTSTA_PENDING` instead of unconditionally doing
-  `udelay(1)` under `spin_lock_irq()`, and queuing `data->work` (with
-  PMEIE disabled) when a non-port PME / pending bit remains or a bus
-  walk is needed, would cover both the spec timing and the `pci_bus_sem`
-  / downstream PME gaps.
-
-On Krishna's points: `pme_poll` only polls `PCI_PM_CTRL_PME_STATUS` on
-suspended devices not in D3cold so it wouldn't clear `PCI_EXP_RTSTA_PME`
-on the Root Port, and a `DECLARE_PCI_FIXUP_RESUME` quirk would affect all
-systems using that Root Port VID/DID (or bring back a DMI list) without
-synchronizing against `data->lock`.
-
-Note also a small pre-existing edge case now exposed in
-`pcie_pme_probe()`: if `request_irq()` fails, `data` is freed without
-calling `set_service_data(srv, NULL)`.
+Please do. Maybe something like "Set power_lsb_factor to 2 to fix both
+problems", and clarify in the version log that the current code writes
+the alert limit 16 times too low, not the new code.
 
 Thanks,
-Priyank
+Guenter
+
