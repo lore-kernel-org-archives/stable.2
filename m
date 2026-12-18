@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797554973;
-	b=xKBKb+3mJOXTsPPRdZ8xv3kxHu0g1BchuL5m/4xMgWUJvIZB13ytJpdWpJRss2+8xL7+
-	 vm5P5xOodPK3LGMfF40O75wZJbMco5CLAF6wfqyOrEBTJ4XTd+YCBV3AmJ6zUUINBGRUe
-	 a4BrI4u/VFdmmxNekNelP0a/cINPdqM6kIsTYxzFBJrytYLi3VARI6pWDaGvWu4h3WfUo
-	 YWIUR0YJDZLt6LEdminRfDuN1ErBBh6O6QVU+/fpXmb6zICTcW30i7vcI6d0N5lqw7qWV
-	 0tKtkkM2ze6hCzp9o/6k0NfT4tvfS6lsOXANNhQC7C0RDwOe7PlfEyB/V9j+S7CIQGg==
+	t=1797555044;
+	b=PCggwfqwOphjpvcvbGMf5Q2bgOjkjn7Vs6wgfxdhMo0wdIbXu7osnKONsbSrixjJOWPy
+	 fEZR8s5MIQDf2859N1ybttoQEMA095+tHxO9/1b1DaLGk0eC6HBulsGaGgZyBHGR7jar7
+	 g8r43MyDsaGqMgqOamWitaAklrhArA0X68Uga7CDEQM8RW2EiqbNN2pus3fMGo3+FsQSb
+	 xCtJ4cWNGkQOlAIOOyAxnsIqozE5kbEWGvxo6Poaq4zwrmzT5efLTQmjTucXZAgN1fr+x
+	 GVUJRJXGixbYo6J0wkfFYUwqjtNifkx7oPxATfPEjtf8J8UH0bHn8BRnd+KTrBmaEIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797554973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797555044;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pMuTQn47oQzOC9mkGG5XATKzTGrGCOaQL54kLrc6LDU=;
-	b=r+QVEkYaiSg+tnCYnUZbirH/hIXFof5NIKO+HqCe6TIAzggKcibz2WfWuzujhbCbBHd0
-	 dIYkjYSpwTc7nbA4symDBjJS5K3VaQuusdtjuv+mxTvStIQaMoE+plrzspPOFrF3pYIET
-	 K0J4qtmk9X9Z9MASa+9Vh3SANMcpIZBqeJ4SQAy0KeNG9BT4X+zCN4UyUZYJpnCxyXw3j
-	 keOxW1rS+zACF2zlBMaWtJTqeUuxy3vkLBkvtvBx+ozEBVcY4BOarK1Yk4OjfCbapQaYe
-	 /wn8SkVOa+WvD6W0oMCEurA5JgOtK15p6amuh0lBRe2OtJ1/RFV2A87DQ7CZmlS7KcQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Vu82ptFVKyJzJNF1PW2AJmvHMemwOD624pqCuT2m12Y=;
+	b=KkTGm/CH40qhy32yE/9XSWr/aRW6xEZw6JztapLN9bGiareUq0Wkp6Uqp3nODwMj+nv9
+	 UUB2JZ22kOqB5s5JSzQcF6vPOKVtbjcsI5VkYwTT9Vas9X6wN25GUhagQy3Eh2bgY/F4S
+	 w4Xk/NpbrGJpfCDXw25uEZzxdJnEIW7blYeTrGvmx5aZRxNI6xDTw2ckklYaWcjcpdv3G
+	 ilLF/YWtFMaclAJq6RFxSJeCfR+tpF6/VQd5tP5d5GFfNAG0BDujRPa2Cqycwi6cVXNZ3
+	 bLDMTZ0R5MjJFpwzL5JPfYtv3ywYQrIqgvTG4M4dAYz5MyzvXwlM2ISmXPYP4mKTEFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="iwRck/Xg";
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oHFdMwsU;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B688606A31D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 00:49:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B688606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE6D606A329
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 00:50:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE6D606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iwRck/Xg
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso1908228eec.1
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:49:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oHFdMwsU
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso1550659c88.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:50:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797554972; x=1798159772; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pMuTQn47oQzOC9mkGG5XATKzTGrGCOaQL54kLrc6LDU=;
-        b=iwRck/Xg/zurox+uzhOyY5T5U+Ecvo56WjAxntmJYg+lSTcaqLFgn8H0Yp1hZxsCMT
-         FNCeOd9761oIMK+9Hk4DYtx0YYg6ugEBmwNvxIK7zHxCUaJcB1RnELFiIWNMqi7FPQMM
-         dfx7z0vgWz0WZuGr8UZuJtmX6+TVKO2qsZJdv11TIz9NFk7h/IwHjbGVY+BMPXA4sgaL
-         kIQDLD6KHGEHjOqS6bjhxk/ju3anFdLyDf/bt3DdFCGg2OV+GGVKsA5xSC4bgAeI30cd
-         H28sBwzVr1zG3ZiMGjsPZG+PtbRpAClLo7bcmLLZHs0BWPJomab/tKA0UyjBftAvzT1o
-         clGA==
+        d=gmail.com; s=20260707; t=1797555043; x=1798159843; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Vu82ptFVKyJzJNF1PW2AJmvHMemwOD624pqCuT2m12Y=;
+        b=oHFdMwsUukJ7Bq0x9pnlELfGpM0VylEXEJIZbdSMRNPvP51gsX6yXnPKJRfdH6/V6l
+         bIB2eCOd2/UUkgP6nOCKyddkN8hsacPbkY+yGmIq/0BBfi6gIRVWLgf96j+BqR5kyxBe
+         dpmF5gC9YbQLjwZyeyOOR7D3mDZNrD1Got9Ujg5zsiJNRjo9V2aLZeyLnAHTnPtvKSkZ
+         lBiVrS6mFx15D9aPfQFou0mBgBv6l87CsnlL2qZ5eL5jDl7vhkjLB0yMD5/B439LRqhd
+         kh3c1TCK74SWqURE3+LgLnAQKZD/1Wzafl2PDPKPte9S//h4u0KiXRCb+ZE0EWnO+LhZ
+         3Afg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797554972; x=1798159772;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pMuTQn47oQzOC9mkGG5XATKzTGrGCOaQL54kLrc6LDU=;
-        b=AFFu8sYARQSijNp58bPkMJrGo3EyJgLPcf92SpHd5rhK33WdJ4vtw+IDaNx5hnD4zK
-         4fgkGBR0lnw5gZ1GeepX1ftffSaP4rBZS4KhEFgLhpnorFtUX6/pYgKitHWZXIYexq3P
-         s/PTULkiIzpVRsSSNf1FwcmvQ3ASTYtrbmqB0K143oIJWDppNJABACX6hU1G3EIhflYi
-         uDNaBgH+Lei+tuGi7uYPtXrKhimhG2VhzK55NiwJcjOJI/4GtPxNzy/t3L6ZxSZBQ4Fm
-         vmvodvRU1Ife96U2zg7oXFCx0eJ6BHXqKAkq/2Ly+Gfadryy/Kw7se9jD8vi8C4InnHf
-         zjfg==
-X-Forwarded-Encrypted: i=1; AL+hErFQRt8gyKTAuk2T730vp7bcB/995I/85UmObiMunjUHyHE+9+5JjYctjLtB76h2rM/9ASt7nlQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/X73OXbBCnmYshIHP4ffADHtyq5+H2TvChSJNG4T6knwS5Fpe
-	cLURxqFQescUCIk6CP90ydVKWRlEfEve8UnQaCOy1mctCWWd6JoLV46rRF6n4g==
-X-Gm-Gg: AZFdTZeP6fkBMQA1lptFfKdEA5lHAqkOt/3/8pciBOZ52CjXrdzeWIP7HJn38Z8UOd8
-	smeDVKLSMf9frWvl8c0KPyKvIaC+7+SgC7WTzTKEE1Hj/WliV7VjORrLrJu+OnkFdkEkpBJlQLM
-	1jJXslrZrzwtadkKVV52708EV1I1WzEPQKpVTbijvO392fUiKEQPpAD6ONxtp22VbaQOjNWPIZb
-	aRGw49zcUayhDh5kYmyFO+ZuEXK9iT7nussv527w691l6DYGgK9rZTkkKLfg9ML5xQV9zKSoOvk
-	0Xgz4SsExl/4EI2EvwOXmOEEDxfJA1ZmrceUHaf6WZ+ZjgsjgjvN0QnD4S8FgiULp+aDjzX13z6
-	uMzJS5ejOvOvOLYlGhipDV9O38N8TjZCKQjfqV4HgzJGkY3fJ7sBXrZnVVKm8eVs3LGb4v0DP6M
-	TZAw4XS8nCaDAehvzsg6dZRLA08ou83I6DH3Pv8Ij6/XTsklgrslmvaOckvZiV+gRyTl4zSHEDQ
-	S5YfLUnuTyENRCoPhF2VLq0kgO8YnD4F4Ywo9SuvWdvZaZzSCVDqZ6tD7K3omAtJk9Uk6bIWfKr
-	9BpHw3SNPe26xrJ7D/uYHBbD/E89x8eP77+QR3EQm9OMF0wyzCE/mrcqEOb7yR+Rht/fK4V3lTF
-	m1KmDVXLuffVmMo8TWWq05Fu/TNLLwoLPXLxw
-X-Received: by 2002:a05:7300:a286:b0:38a:474c:f84c with SMTP id 5a478bee46e88-38a7266503fmr4085572eec.30.1797554972376;
-        Thu, 17 Dec 2026 16:49:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797555043; x=1798159843;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Vu82ptFVKyJzJNF1PW2AJmvHMemwOD624pqCuT2m12Y=;
+        b=FSHeuv2fYWDCUXd3VLII7l/lhGL43F8ZvrK5etX2Fxlj0AqO8P6cPLE0TTQVedfoAG
+         A8d9d8XYQeX1ivvOYkUyjwdH9KYsQNWlcFzvg0516T4mHzj8CsaXA4R9JDpJP5FJqXXc
+         UIeVexjI9UesESx7n97KKt+Y7oaksgzq2wV78M2jGObvEbhAgzr0cAyy+rWRsFTWoEMi
+         js4hfVcME284k2FHJMZ8SbFm0syjKditSe3LVMN7ZCpG5zI1sMl0Oe9EEoTc8bekVED1
+         aiuY2G+lb1IGBtBkcdHAjT1W8yhJnTJ4t39rICtHn9rUgqOUuHwxdoTQ5FndXg+n513w
+         7xRQ==
+X-Forwarded-Encrypted: i=1; AL+hErHxytqOeR9fuB0HAFOIHd7BExIMsiTm9ilSA2pyuU35F41XS+ub/N4pkdBOTdorcOARthf0TsQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9UnnfI2I2llRI3+TCZEdpldaNVbtBmuUO2SD+ghu5GL22BFLr
+	Q7dcRWQWCnbjpNEwI+9TbhJNYVEgUMJ4waWfIzp4pZ+Zye9dHzquGnE2
+X-Gm-Gg: AZFdTZeiYf2ttciKKKEmvf8X4+W1ytjB1ZQs93fBglFj+BpWnFql5AoXiHVNGkDVNSO
+	3wd7JvNhHw0inbD0VXSfHZG9211Na+VPVKD21rU7qhSaZe47ZUiih+idPJARyv0P1XJ5wV+cqk3
+	6Jn2OUoyFpXggSl7ysYZ6tmdJqADnHXRf7OQ4ixCEkm7suKpPYhgnsYJ7Q8kFV1Qxw2tkq8ttTB
+	D5SigtA6Rjgrl/2Yw6rIfzhC3ddHsBYyDg4Lbse1sLeibflCg+xnwBPOaxUs1BXA4Dm5DFEbuAn
+	s/P3uZUAoLkzNpEHN0UAAIdZ9OU5ONt3Du8si8bae/inJUxf/ODcvO8ahO89gUi64Hgwy14KOWF
+	Hkwv3I76eu9VQ89AnAIHgixmqLzT5PnRRTvCQgaYnS4+3j5yH4A2MQGvFYSpNb3U7mn14NsImev
+	zKFji6sDUNAiRZ9EpJyU0fwJehydnjQOr9aY6lXqRLg0ei4tGSugMWcE574OYhdGG9IDwlpN4kE
+	ieVRuCy5u2Rlo1slatrf5v1hjj7A6OBnE8wwB4RwcMpCldLYwLGieiVffWXsJ0yzxKcws856A5S
+	6r0jbIlzniw3V5ZLPlK0lYn1rz1CGVnEocjWmj8I+063KM4w8zdNjQBnt9cH8flv5Ri6ppYj/x8
+	0MCmnFzlz9XHkoWG1kRIRjvAPOnSJzOE7/A/u
+X-Received: by 2002:a05:701a:8145:20b0:166:b307:5855 with SMTP id a92af1059eb24-1bbffe3335emr3691447c88.0.1797555042937;
+        Thu, 17 Dec 2026 16:50:42 -0800 (PST)
 Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([112.170.199.84])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a92e5sm21259380c88.8.2026.12.17.16.49.29
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a92e5sm21259380c88.8.2026.12.17.16.50.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 16:49:31 -0800 (PST)
+        Thu, 17 Dec 2026 16:50:42 -0800 (PST)
 From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
 To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>
@@ -88,10 +88,12 @@ Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
 	linux-renesas-soc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 0/3] media: rcar-isp: Fix ConfigDMA buffer overflow
-Date: Fri, 18 Dec 2026 09:49:11 +0900
-Message-Id: <20261218004914.72493-1-hyeonjunhong330@gmail.com>
+Subject: [PATCH v2 1/3] media: rcar-isp: Account for the header in the ConfigDMA bounds check
+Date: Fri, 18 Dec 2026 09:49:12 +0900
+Message-Id: <20261218004914.72493-2-hyeonjunhong330@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261218004914.72493-1-hyeonjunhong330@gmail.com>
+References: <20261218004914.72493-1-hyeonjunhong330@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,67 +103,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+risp_io_params_buffer_prepare() fills the ConfigDMA buffer with
+address/value pairs starting 8 bytes into the buffer, the first 8 bytes
+being reserved for the header. The bounds check in
+risp_conf_dma_prepare() compares the size of the pairs alone against
+RISP_IO_PARAMS_BUF_SIZE, so it accepts one pair more than fits and the
+last accepted pair is written to bytes 16384..16391 of the 16384 byte
+buffer.
 
-The bounds check that protects the ConfigDMA buffer of the R-Car ISP
-core does not account for the 8 byte header, so one address/value pair
-can be written past the end of the 16384 byte buffer. The number of
-pairs depends on the parameters buffer queued by userspace on the
-params video node.
+The number of pairs is controlled by the parameters buffer queued by
+userspace. v4l2_isp_params_validate_buffer() accepts repeated blocks of
+the same type and a header-only block still results in register writes.
+For example 171 header-only RPPX1_PARAMS_BLOCK_TYPE_CCOR_POST blocks
+with V4L2_ISP_PARAMS_FL_BLOCK_DISABLE set (1368 bytes of block data)
+produce more than the 2047 pairs that fit.
 
-Patch 1/3 fixes the check. Patch 2/3 makes the check in
-risp_core_job_prepare() use the same pair size. Patch 3/3 makes buffer
-preparation fail when the buffer is full, as the result of the write
-callback is not checked by the rppx1 block handlers.
+Add defines for the header size and for the number of pairs that fit
+after it, and use the latter in the check. Also correct the comment
+that says the buffer holds 2048 pairs.
 
-How this was found and tested:
+Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+---
+ drivers/media/platform/renesas/rcar-isp/core-io.c   |  4 ++--
+ drivers/media/platform/renesas/rcar-isp/risp-core.h | 12 ++++++++++--
+ 2 files changed, 12 insertions(+), 4 deletions(-)
 
-- Found by reading the callers of the v4l2-isp helpers side by side,
-  with the help of an LLM (Claude). The v2 changes were also prepared
-  with its help.
-- I do not have R-Car hardware. Checked only in a userspace model that
-  compiles the function bodies of risp_conf_dma_prepare(),
-  rppx1_params(), the CCOR block handler and the v4l2-isp validation
-  helpers, built with AddressSanitizer. The new check in
-  risp_io_params_buffer_prepare() is mirrored by hand in the model.
-  Without the series, 171 header-only, disabled CCOR_POST blocks:
-  heap-buffer-overflow in risp_conf_dma_prepare().
-  With 1/3 only: 2047 pairs stored, rppx1_params() returns 0.
-  With the series: 170 blocks (2041 pairs) return 0; 171 blocks (2053
-  pairs counted) and 756 blocks (9073 pairs counted) return -ENOMEM,
-  no report. Calling the writer directly 2047, 2048 and 100000 times
-  stores 2047 pairs each time.
-- Compile tested for arm64 with W=1 (rppx1 and rcar-isp).
-- Not tested on hardware.
-
-Changes in v2:
-- 1/3: Use named defines for the header size, the pair size and the
-  number of pairs that fit (Niklas).
-- 2/3: New. Use the same define in risp_core_job_prepare(); a pair is
-  8 bytes, not 16.
-- 3/3: Drop the overflow flag. Keep counting in the writer, check the
-  count in risp_io_params_buffer_prepare() and change rppx1_reg_write
-  to return void (Niklas).
-
-v1: https://lore.kernel.org/all/20261202151718.694973-1-hyeonjunhong330@gmail.com/
-
-Hyeonjun Hong (3):
-  media: rcar-isp: Account for the header in the ConfigDMA bounds check
-  media: rcar-isp: Use the ConfigDMA pair size in the job prepare check
-  media: rcar-isp: Fail buffer preparation if the ConfigDMA buffer is
-    full
-
- .../media/platform/renesas/rcar-isp/core-io.c | 19 +++++++++++--------
- .../media/platform/renesas/rcar-isp/core.c    |  8 ++------
- .../platform/renesas/rcar-isp/risp-core.h     | 12 ++++++++++--
- include/media/rppx1.h                         |  2 +-
- 4 files changed, 24 insertions(+), 17 deletions(-)
-
-
-base-commit: 62dfd7c0e599b6f02392b117ee77a070796ad765
+diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
+index b60b91f43d42..db741d27b844 100644
+--- a/drivers/media/platform/renesas/rcar-isp/core-io.c
++++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
+@@ -507,8 +507,8 @@ static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
+ {
+ 	struct risp_conf_dma_write_desc *desc = priv;
+ 
+-	/* Bounds check, 8 bytes = address (4)+ value (4). */
+-	if ((desc->count + 1) * 8 > RISP_IO_PARAMS_BUF_SIZE)
++	/* Bounds check, the pairs follow the header in the buffer. */
++	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
+ 		return -ENOMEM;
+ 
+ 	(*desc->buf++) = desc->base | offset;
+diff --git a/drivers/media/platform/renesas/rcar-isp/risp-core.h b/drivers/media/platform/renesas/rcar-isp/risp-core.h
+index 627a762d6b19..5f9364297393 100644
+--- a/drivers/media/platform/renesas/rcar-isp/risp-core.h
++++ b/drivers/media/platform/renesas/rcar-isp/risp-core.h
+@@ -23,8 +23,16 @@
+ #include <media/rppx1.h>
+ #include <media/vsp1.h>
+ 
+-/* Max 2048 address + value pairs in one VSPX buffer, increase if needed. */
+-#define RISP_IO_PARAMS_BUF_SIZE	16384
++/*
++ * One VSPX buffer holds an 8 byte header followed by address + value pairs
++ * of 8 bytes each, max 2047 pairs. Increase the buffer size if needed.
++ */
++#define RISP_IO_PARAMS_BUF_SIZE		16384
++#define RISP_IO_PARAMS_HEADER_SIZE	8
++#define RISP_IO_PARAMS_PAIR_SIZE	8
++#define RISP_IO_PARAMS_MAX_PAIRS \
++	((RISP_IO_PARAMS_BUF_SIZE - RISP_IO_PARAMS_HEADER_SIZE) / \
++	 RISP_IO_PARAMS_PAIR_SIZE)
+ 
+ struct rcar_isp_core;
+ 
 -- 
 2.34.1
 
