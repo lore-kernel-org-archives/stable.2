@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797601809;
-	b=mZ8eICXGfrMEOEuJnGz4tGRws4wvnkEJIgrve/4aRqPbhqlSLYIp1d3SL9PfCw9KDHNd
-	 bmonArzPltaZ5T506QvgYtNlovhcyE4xCyVQhrk7qUOcMSMHAt5d4n9vLzkjihh4Vulo7
-	 e/eQS8HKo7PGvcLD/NhCT89vMpM3RINlLZVxGvEkb3AbeQROZvpti9VL3T579XqQForx8
-	 Sfygj6dgKl9+5GnW9ZfSPDKHO3zoPM+fm/LhLqFmH2vaC+3coi9v8VB1N/dGjJtM9BDR1
-	 oV9pn9sGu/4PluDKrP9o2D6KencVRieGMrR+XxRq42v8/QgdE7nr7BJkS0m9WcNKs0A==
+	b=viLOSKpolnVYZSQ5roLOeGQ8o41KHcn4L2pD62odBr1t6RrpmpXPy6nDPpnMHWoR9q/Y
+	 rdwGzQFW0d5skPMHFVPUkNnJOJbRY/z0uubkdSTKBcqjYE41sWGBNXYblK5xGq9UuMsGw
+	 PIFhR1eWh8sDq6so7WfXjmjG9qVUcZ6doEaHaQ9mpPwor2fFBi7FbkT0fl4ZHSX98aAC6
+	 mffpqXNeUWjbdu0LgCqbzr5cLk3rjWzbwBpQa/SXcEMRfJ7pU4bdyRDMc+iMjRfYUhpLn
+	 2QUwhN8GiNhk86cgemlDqx089tKB04FOOfU9x0cd/L5WsNyJa7HS8T3wMPlQhV3k5Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797601809;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=WwDVfhj2E6QMDTKIWtXHTCMrcDMGieGTyj+dNiZp8JQ=;
-	b=2ch4L6J4lcKTBZWW5aQB5FTfyTZv5TQybLO5uy16uLItdUe2EQ4il4PVV/Z5L8Ohp6EU
-	 uDyi3o8riXju7F+t2Yyu434uXRwNwTh5nMZ240Yb7qzXiYBV5vu2uIZ36BpdegqMERl4q
-	 4eAedwl9KGDkvC5a7E4U2j9EKs4mpaN9C6exK+vYN3lJjBEf4M11GSx7WuTNIXeEiad4A
-	 0hjUMMoTmDTL068fH5Lil79EKpqBNzO82mVy0e6xzkc4h+rYvrKrnnGCBdtEilFoFTAyv
-	 VnorJp49CTv+k1R2z8P3Z/hE1VEamz0Wjqmo/omsBXC6oC1/BwrvEyaa1hN0vEm2OHQ==
+	bh=KpWHcIYY84aIgEqZpdlVTpBpsFUmOOFVec+qDoS3GgI=;
+	b=X4qxdSZF9qWehTgpHDLL/itsDAXYFojI48rkWwHw6QUJ0QLHdA6o1asmOUOpaZOp416D
+	 qHvzprndZmLYvLpVFGv+SoBsWNM1aMWZQkHQfveGgxih9YQRB5yUOEg8a99AXmXTcuUBg
+	 iWh5t/VDgBVKarSHL6GZlF3MJ0dY8pYbK+rjlJOmDKJjv6y1v7RPYBpkIdu5hDxqi231l
+	 OUj3+ioQcnIvrxJrJCgBMBAQCUOJC0YiOcl1BRAnymxuRdvncM8BGCtD7DkV1QjVXRoTo
+	 UbvBWqEp9+/iSReBAp/t3W0PT9kOWap0a7lgab13Vot3FxJUR2d3+qRlmg0ogpxxrTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=crV6+TqB;
-	arc=none smtp.remote-ip=185.136.64.227
-Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=GUAm19f9;
+	arc=none smtp.remote-ip=185.136.64.228
+Received: from mta-64-228.siemens.flowmailer.net (mta-64-228.siemens.flowmailer.net [185.136.64.228])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE14606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C958A606A337
 	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:50:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FE14606A338
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C958A606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=crV6+TqB
-Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 2026121813495958321b130e0002073e
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=GUAm19f9
+Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id 202612181350001bbe06a9bf000207db
         for <stable@vger.kernel.org>;
-        Fri, 18 Dec 2026 14:49:59 +0100
+        Fri, 18 Dec 2026 14:50:00 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=alexander.sverdlin@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=WwDVfhj2E6QMDTKIWtXHTCMrcDMGieGTyj+dNiZp8JQ=;
- b=crV6+TqB8wylW3eJ88XjNoGdA3WM5PAm2u0IFalBhpsS8M/9LZ0K70FlC1GPzyAPrOQAli
- eqeA7Uxb9G8C1BXha71zx4yPzxxhA4ngnAS3R278fRCPQGJ/hwuvI1LRLH7yRegkQk4YZs5A
- XFccxb6uhXUIQvE+bCPtoyUtuPQ/EiLuucV1qit+aMcnZsG+9EPYw2I+T+wr0oc8sJEEN+0g
- oJCpIF2C1h7z+7lEFmuauPNLL1dOqGUlw5W9AB2hs6OWGVgrahw6EHm/r6Y/AhgjZpvYnUip
- fWm0zh4T50ZakDikkJW7WCLoJ3SqpN+1mBL8A3EMTpepjmtose1B/57w==;
+ bh=KpWHcIYY84aIgEqZpdlVTpBpsFUmOOFVec+qDoS3GgI=;
+ b=GUAm19f9QXMNoXkhe6RKUCgwXYojM9LzvzD0ypSbuSHGlHduEF86P0yXF7NxciocQL8Yxn
+ R8UsIYt9umBGmjtaCJeB9lgOyD9l0T+YLD/5eE5Y5w1/kgh+CqX/d5rJDz5mataz4W9d29tQ
+ wmz8xf7Z9DClSJB9ssWub48uDEYYm31W1s0Sa1NW62Fq6JwXiWrWcp+rbiUieHk+pa3plJsg
+ AcSTGmtU8BcQzfmS0Q229uK2VguWJ3sBq+yE3J0AbH/kd4m7Sfo3etcPbH/cK3hULwOWmwsb
+ F+CQxqgGmWsvVj/e+AUM+nPS4hoWoiQlgyB9MZTljTIrLZYNo+lhqb7g==;
 From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
 To: linux-i2c@vger.kernel.org
 Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
@@ -63,9 +63,9 @@ Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
 	Lukas Stockmann <lukas.stockmann@siemens.com>,
 	Antoni Pokusinski <apokusinski01@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 2/5] i2c: omap: Abort the transfer on persistent wrong-direction status
-Date: Fri, 18 Dec 2026 14:49:50 +0100
-Message-ID: <20261218134956.2170858-3-alexander.sverdlin@siemens.com>
+Subject: [PATCH v3 4/5] i2c: omap: Fail the message on too much work in one IRQ
+Date: Fri, 18 Dec 2026 14:49:52 +0100
+Message-ID: <20261218134956.2170858-5-alexander.sverdlin@siemens.com>
 In-Reply-To: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
 References: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: stable@vger.kernel.org
@@ -83,220 +83,70 @@ Feedback-ID: 519:519-456497:519-21489:flowmailer
 
 From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-omap_i2c_xfer_data() drops enabled XRDY/XDR events while receiving and
-RRDY/RDR events while transmitting without acking them. If such an event
-persists, the interrupt stays asserted causing IRQ storm.
+When omap_i2c_xfer_data() gives up after 100 iterations, it returns 0 (or
+whatever error bits were collected so far). The IRQ thread then completes
+the message, usually without an error, so a partially transferred message
+is reported as successful, and the status bits that kept the loop busy are
+still pending and fire again.
 
-This happens on AM335x after the bus has been disturbed during a repeated
-START, e.g. by pulling SCL low while an EEPROM is being read:
+This has been the case since commit 66b929887874
+("i2c: omap: switch over to do {} while loop"). Despite "No functional
+changes otherwise" in its message, it replaced the plain break out of the
+loop with omap_i2c_complete_cmd(). Before, the ISR returned without
+completing the message, which then timed out and the controller was reset,
+as i2c-davinci with the same loop limit still does.
 
-  CON=8001 (EN, STT; MST and TRX cleared) STAT=0010 (XRDY)
-  receiver=1 buf_len=128 CNT=0080
+Disable the controller interrupts and fail the message, which resets the
+controller and returns -EIO without waiting for the timeout.
 
-The controller has left master mode with a START still pending and keeps
-XRDY set, even if acked. The only recovery is the timeout in
-omap_i2c_xfer_msg(), but the task waiting there may never run: with an RT
-task of lower priority than the IRQ thread (FIFO 50) doing the transfer on
-a single core, the storm is endless.
+The limit also counts the iterations which move data. With erratum i462,
+i.e. on IPs up to OMAP3430/3530, each byte is only written once the TX FIFO
+has run empty, so XRDY is set again whenever the loop checks, and a long
+message is transmitted in one run of the IRQ thread. Such a message would
+now fail, so only count the iterations which don't move any data.
 
-Ack wrong-direction events instead of ignoring them, and read STAT back.
-One stale event will be cleared. If it is set again, disable the controller
-interrupts right in the IRQ thread and fail the message with -EIO after
-resetting and reinitializing the controller.
-
-With IRQF_ONESHOT the IRQ thread may run once more after it has completed
-the message, and abort it after omap_i2c_xfer_msg() has checked the result.
-Wait for the IRQ thread before that check. On the legacy IP, don't let
-omap_i2c_disable_pio_irqs() re-enable the interrupts from iestate which
-the abort has just disabled.
-
-The interrupt enables are restored from iestate, which is set up in
-omap_i2c_init(), but overwritten with the IE register on runtime suspend.
-IE is now 0 if the controller suspends before a reset, and the interrupts
-would never be enabled again. Don't save IE on suspend, it only ever holds
-iestate otherwise. Also reset the controller when the START condition
-doesn't complete on the controllers with b_hw set.
-
-Fixes: 079d8af24b94 ("i2c: omap: bus: add a receiver flag")
+Fixes: 66b929887874 ("i2c: omap: switch over to do {} while loop")
 Cc: stable@vger.kernel.org
 Reported-by: Lukas Stockmann <lukas.stockmann@siemens.com>
 Tested-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Co-developed-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Signed-off-by: Lukas Stockmann <lukas.stockmann@siemens.com>
 Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 ---
 Changelog:
 v3:
-- wait for the IRQ thread before checking the result of the message,
-  a late run could abort it after the check
-- on the legacy IP, only clear the PIO bits in
-  omap_i2c_disable_pio_irqs() instead of restoring iestate, which
-  re-enabled the interrupts disabled by the abort; flush the write
+- no changes
 v2:
-- interrupt enable bits are restored from iestate (unmodified since
-  omap_i2c_init())
+- only count no-transfer iterations towards the limit (i462)
 
- drivers/i2c/busses/i2c-omap.c | 78 +++++++++++++++++++++++++++++------
- 1 file changed, 65 insertions(+), 13 deletions(-)
+ drivers/i2c/busses/i2c-omap.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-index 8eae59f2a4373..f7d26c4649969 100644
+index af186d2b674af..a0f8c572bf3b5 100644
 --- a/drivers/i2c/busses/i2c-omap.c
 +++ b/drivers/i2c/busses/i2c-omap.c
-@@ -184,6 +184,9 @@ enum {
- #define I2C_OMAP_ERRATA_I207		(1 << 0)
- #define I2C_OMAP_ERRATA_I462		(1 << 1)
- 
-+/* Driver internal cmd_err flag, not a STAT bit: reset the controller */
-+#define OMAP_I2C_CMD_ERR_RESET		BIT(15)
-+
- #define OMAP_I2C_IP_V2_INTERRUPTS_MASK	0x6FFF
- 
- #define OMAP_I2C_SCHEME(rev)		((rev & 0xc000) >> 14)
-@@ -240,7 +243,7 @@ struct omap_i2c_dev {
- 						 * the I2C bus state
- 						 */
- 	unsigned		receiver:1;	/* true when we're in receiver mode */
--	u16			iestate;	/* Saved interrupt register */
-+	u16			iestate;	/* Interrupts to enable */
- 	u16			pscstate;
- 	u16			scllstate;
- 	u16			sclhstate;
-@@ -846,11 +849,17 @@ static void omap_i2c_disable_pio_irqs(struct omap_i2c_dev *omap, u16 mask)
- 	if (!mask)
- 		return;
- 
-+	/* Don't re-enable what omap_i2c_abort() has disabled */
- 	if (omap->scheme == OMAP_I2C_SCHEME_0)
--		omap_i2c_write_reg(omap, OMAP_I2C_IE_REG, omap->iestate);
-+		omap_i2c_write_reg(omap, OMAP_I2C_IE_REG,
-+				   omap_i2c_read_reg(omap, OMAP_I2C_IE_REG) &
-+				   ~mask);
- 	else
- 		omap_i2c_write_reg(omap, OMAP_I2C_IP_V2_IRQENABLE_CLR,
- 				   mask);
-+
-+	/* Flush the posted write */
-+	omap_i2c_read_reg(omap, OMAP_I2C_IE_REG);
- }
- 
- static void omap_i2c_reinit(struct omap_i2c_dev *omap, bool polling)
-@@ -974,6 +983,7 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
- 					omap_i2c_disable_pio_irqs(omap, pio_irq_mask);
- 				}
- 
-+				omap_i2c_reinit(omap, polling);
- 				return -ETIMEDOUT;
- 			}
- 			cpu_relax();
-@@ -1018,6 +1028,10 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
- 		omap_i2c_disable_pio_irqs(omap, pio_irq_mask);
- 	}
- 
-+	/* A late run of the IRQ thread may still fail the message */
-+	if (!polling)
-+		synchronize_irq(omap->irq);
-+
- 	if (!time_left) {
- 		omap_i2c_reinit(omap, polling);
- 		return -ETIMEDOUT;
-@@ -1027,7 +1041,8 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
- 		return 0;
- 
- 	/* We have an error */
--	if (omap->cmd_err & (OMAP_I2C_STAT_ROVR | OMAP_I2C_STAT_XUDF)) {
-+	if (omap->cmd_err & (OMAP_I2C_STAT_ROVR | OMAP_I2C_STAT_XUDF |
-+			     OMAP_I2C_CMD_ERR_RESET)) {
- 		omap_i2c_reinit(omap, polling);
- 		return -EIO;
- 	}
-@@ -1131,6 +1146,25 @@ omap_i2c_ack_stat(struct omap_i2c_dev *omap, u16 stat)
- 	omap_i2c_write_reg(omap, OMAP_I2C_STAT_REG, stat);
- }
- 
-+static void omap_i2c_disable_irqs(struct omap_i2c_dev *omap)
-+{
-+	if (omap->scheme == OMAP_I2C_SCHEME_0)
-+		omap_i2c_write_reg(omap, OMAP_I2C_IE_REG, 0);
-+	else
-+		omap_i2c_write_reg(omap, OMAP_I2C_IP_V2_IRQENABLE_CLR,
-+				   OMAP_I2C_IP_V2_INTERRUPTS_MASK);
-+
-+	/* Flush the posted write */
-+	omap_i2c_read_reg(omap, OMAP_I2C_IE_REG);
-+}
-+
-+/* Fail the message, omap_i2c_xfer_msg() resets the controller */
-+static void omap_i2c_abort(struct omap_i2c_dev *omap)
-+{
-+	omap_i2c_disable_irqs(omap);
-+	omap->cmd_err |= OMAP_I2C_CMD_ERR_RESET;
-+}
-+
- static inline void i2c_omap_errata_i207(struct omap_i2c_dev *omap, u16 stat)
- {
- 	/*
-@@ -1320,6 +1354,7 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
- {
+@@ -1383,6 +1383,7 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
  	u16 bits;
  	u16 stat;
-+	u16 unexpected;
+ 	u16 unexpected;
++	size_t buf_len = omap->buf_len;
  	int err = 0, count = 0;
  
  	do {
-@@ -1327,11 +1362,34 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
- 		stat = omap_i2c_read_reg(omap, OMAP_I2C_STAT_REG);
- 		stat &= bits;
+@@ -1426,8 +1427,14 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
+ 		}
  
--		/* If we're in receiver mode, ignore XDR/XRDY */
-+		/*
-+		 * Data requests of the other direction don't belong to this
-+		 * message. A stale event is cleared by the ack. If the event
-+		 * is set again right away, the controller has left the master
-+		 * role (e.g. CON.MST cleared with a START still pending) and
-+		 * keeps the interrupt asserted. Stop the interrupt here, the
-+		 * IRQ thread may otherwise starve the task which would time
-+		 * out and reset the controller.
-+		 */
- 		if (omap->receiver)
--			stat &= ~(OMAP_I2C_STAT_XDR | OMAP_I2C_STAT_XRDY);
-+			unexpected = stat & (OMAP_I2C_STAT_XDR |
-+					     OMAP_I2C_STAT_XRDY);
- 		else
--			stat &= ~(OMAP_I2C_STAT_RDR | OMAP_I2C_STAT_RRDY);
-+			unexpected = stat & (OMAP_I2C_STAT_RDR |
-+					     OMAP_I2C_STAT_RRDY);
-+		if (unexpected) {
-+			stat &= ~unexpected;
-+			omap_i2c_ack_stat(omap, unexpected);
-+			/* Also flushes the posted write of the ack */
-+			if (omap_i2c_read_reg(omap, OMAP_I2C_STAT_REG) &
-+			    unexpected) {
-+				dev_err(omap->dev,
-+					"Unexpected status 0x%04x, bus lost\n",
-+					unexpected);
-+				omap_i2c_abort(omap);
-+				break;
-+			}
+ 		dev_dbg(omap->dev, "IRQ (ISR = 0x%04x)\n", stat);
++		/* Only count the iterations which don't move any data */
++		if (omap->buf_len != buf_len) {
++			buf_len = omap->buf_len;
++			count = 0;
 +		}
+ 		if (count++ == 100) {
+ 			dev_warn(omap->dev, "Too much work in one IRQ\n");
++			omap_i2c_abort(omap);
+ 			break;
+ 		}
  
- 		if (!stat) {
- 			/* my work here is done */
-@@ -1876,13 +1934,7 @@ static int omap_i2c_runtime_suspend(struct device *dev)
- {
- 	struct omap_i2c_dev *omap = dev_get_drvdata(dev);
- 
--	omap->iestate = omap_i2c_read_reg(omap, OMAP_I2C_IE_REG);
--
--	if (omap->scheme == OMAP_I2C_SCHEME_0)
--		omap_i2c_write_reg(omap, OMAP_I2C_IE_REG, 0);
--	else
--		omap_i2c_write_reg(omap, OMAP_I2C_IP_V2_IRQENABLE_CLR,
--				   OMAP_I2C_IP_V2_INTERRUPTS_MASK);
-+	omap_i2c_disable_irqs(omap);
- 
- 	if (omap->rev < OMAP_I2C_OMAP1_REV_2) {
- 		omap_i2c_read_reg(omap, OMAP_I2C_IV_REG); /* Read clears */
 -- 
 2.56.1
 
