@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797558430;
-	b=rvpizCQZ3Ig4UZ3Nh1CboPU0/RPElnMqaC55ixC3AhM6n33vxh6wG+GfBoh6WvuOfk7O
-	 69672qyXhgYwk5mXNl06gV9EOYwrk2V0rs55cnq6eR/NFmLbykMy2MY9/3LjwPYLn+eV6
-	 pcWOdn4EvbMRfm9Tp9tPAeODXt6mCNnRB4IcA9Xk+Lti/4pDlgYPm9LMYo0ILNlg1sSBj
-	 U0YWh6BGd4RRksKGOmHXw5xMKN95+OG1/I7mdngI8lMrB1vsPIWh3bg51PJnCB6wskDHP
-	 4xdR5qESiPVvslORgxjkLslrqQZpqISwp7xHO+TXCZJfExfvyNnrjXwnRvBl2+u6mFg==
+	t=1797559080;
+	b=SJ/xjUp3pe7y7aU00EVP9EtxyAGqkSSKmMxSHq/f8f5U30XHDrd5NfU8I+dnjApyL0yo
+	 S9I7sbo2MrQ0wDTBCw+eTaeLinPS+ljRfbhkGtTRAJ+/9C9fpyLsP65pw8vLJtArcXy0s
+	 IhDQZCQTKHyhXd3mzlf5OTUabVWUFoad9ivDKiAdxyI51iLQ/WWGYopc5jL+Zr9bmekej
+	 S25yWaU7lowufoec+3RQGmEV119A1bCHCDtnLuvGAWph51a5PCMZ9JktlUnnGkyX3jyro
+	 d/FW/kTmkY29qTFFKCZxlKURy/XBHxaUizSh+lSkT32Z6iB3H8O88SCg9IxnPMpbC/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797558430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559080;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VitNAMYeW9duvu7OyqJtPIS/6P+rlLheEhlqCdf1jRU=;
-	b=Tjs/NaUkpWfZiPJsm4d+Nhb1+/AlaT3P+vVMhNe9GzRRp/BGFx2UkOkOQ1we+1Y8bPni
-	 xOLOd+UfC5/rZnpSvfq1mraH9H85BIx1a2UBnK8U7blYIxkYaqj3THLVJ6yINsQP6BOCp
-	 JbOsX68uTht3Klth02RZgOQLwNQYV2kytbuzD04HJbYqN5JGGPEolYZ6Cae/arbp85LUC
-	 IichdLQ0HsoqeFwgqDdigP9zfEwkkZCpRDaFMlA5DlcZpAyeEWvoyx7qqR9844QpfvzHj
-	 RV7esN/X0YoPTmBNVNNqN7TNacYHi9X4HaTfUdDCrdGFiZGPLoHOtq0la9rF18ToxSA==
+	bh=ZqU3ty6vFT1mEyATtEbAgHJ00nOqFV5MFMJZARXc4q0=;
+	b=GORhrgaVv/cyGMo/1bYsovz/pAEAc9JSY5psG2VkdLwtXraUKsia7BubyNVq0TpQM5Ld
+	 3RRvOEhPoEorweDUoWYRgjqBKPkh5GRRwF+0DkstGhSU3SF21lWPCWX12upK1HZs2ByBX
+	 LcdC7QmeuDjew3qqU8kSpx68dMlsM0fAuYFpxZF1AbWUYVudx0iQ3Gleudm71BunwX9fR
+	 CxrmGsicV4YQbDn6oQGVdi6VXQq4KgDJkfJLwBkaswmwEKScyo6KUttMrTziKLuMMLynS
+	 U+6uqTOVQZMF0ZtDEb7NyBD2Iz/GmgtWXYQVUKlEvnu+p5w4u2s+JJk5DA8Td0o9qWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3pBgAi5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OoL90Aq1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEAE8606A31D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 01:47:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A74606A6A9
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 01:57:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3pBgAi5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C39A91F000D9;
-	Fri, 18 Dec 2026 01:47:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OoL90Aq1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 367111F000DA;
+	Fri, 18 Dec 2026 01:57:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797558429;
-	bh=VitNAMYeW9duvu7OyqJtPIS/6P+rlLheEhlqCdf1jRU=;
+	s=k20260515; t=1797559079;
+	bh=ZqU3ty6vFT1mEyATtEbAgHJ00nOqFV5MFMJZARXc4q0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F3pBgAi5ri+O05lopxMq/PvRBcXM2cDSFZGkYMUqU87rEWrIhnqqUJFJPKPIOjdQN
-	 fsPeWImhkgINjJmywtrCpINAJ+foMr8FXN8IeXf2c0+ffOkjXQGVDuNRLX/AnekD0D
-	 yiVeqJeTzwUjgIQ1sLxSrIW/K+mG3op+Fn0g9tr9FBFvmiZB798nmFGumRklABfo3w
-	 zAtGIV3xOM28QyvBAZ9asKTJhwCaNk9jB2MFoNXbowPVjImCcVtPAqLoda5dPQEd1b
-	 ns/4t26dfewX2n88LRP7KAc65XtaCa4aeMF1qB0Pe/sNiV8NT9+ctSll63wJiS3QGz
-	 0dQTEP+otZuJg==
+	b=OoL90Aq17WmLi3Q6boJumSw8hLoPwnl91I7ViO7HcYqOV66PeoR67z+W4RewGlreK
+	 VZodXpTOJ4DCUT9nn2jIkQXiMDI6wu4DORMD9Gd20GG2jk8KqDCS8IT2fXMjaVsfP3
+	 fczEobQO1ejavh6nJE5OnIDW6tfTMzkPpKN9lEmy+sSWSo8ghIgWtPyVMFOetlRNIK
+	 x3hCdkMK3bbJIVdOJSGuHpy0nQfr/syVX2vgKRFU+J5fOpkLXEFgUtwrEfdtHpEL7z
+	 5N6YIYXZrKiDnfRdm09fzqP7Pv+XMXSSRaX4mdAXuRghmH1jPdI+JWZp8HdinSaSuZ
+	 4zG1vV9FBYHcw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Tariq Toukan <tariqt@nvidia.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Alice Mikityanska <alice.kernel@fastmail.im>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Tobias Schumacher <ts@linux.ibm.com>,
+	Niklas Schnelle <schnelle@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] net/mlx5e: XSK, Fix unintended ICOSQ change
-Date: Thu, 17 Dec 2026 20:47:07 -0500
-Message-ID: <20261218014446.1887562-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] s390/pci: Fix use-after-free race in zpci floating interrupt cleanup
+Date: Thu, 17 Dec 2026 20:57:58 -0500
+Message-ID: <20261218015723.1961574-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121637-directory-pessimism-7a5e@gregkh>
-References: <2026121637-directory-pessimism-7a5e@gregkh>
+In-Reply-To: <2026121637-skier-glacial-e351@gregkh>
+References: <2026121637-skier-glacial-e351@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,159 +62,212 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Tariq Toukan <tariqt@nvidia.com>
+From: Tobias Schumacher <ts@linux.ibm.com>
 
-[ Upstream commit 0da1dba72616b178a64a762a235a24e9899e495d ]
+[ Upstream commit 422d75ad5bc96b8eb9cb3cfd9d68fc685a0a9b75 ]
 
-XSK wakeup must use the async ICOSQ (with proper locking), as it is not
-guaranteed to run on the same CPU as the channel.
+zpci_clear_irq() stops the adapter from raising new interrupts for the
+function, but a zpci_floating_irq_handler() already running on another CPU
+can still be scanning zdev->aibv when zpci_msi_teardown_floating() releases
+it.
 
-The commit that converted the NAPI trigger path to use the sync ICOSQ
-incorrectly applied the same change to XSK, causing XSK wakeups to use
-the sync ICOSQ as well. Revert XSK flows to use the async ICOSQ.
+Clear the zpci_ibv[] entry so no further handler picks the vector up, then
+wait for a grace period before releasing it. The handler runs inside the
+rcu_read_lock() section that do_airq_interrupt() holds across
+airq->handler(), so synchronize_rcu() drains any handler still in flight.
+Release the vector and free the summary bit only after the grace period, so
+neither can be reused while a reader still holds the old pointer.
 
-XDP program attach/detach triggers channel reopen, while XSK pool
-enable/disable can happen on-the-fly via NDOs without reopening
-channels. As a result, xsk_pool state cannot be reliably used at
-mlx5e_open_channel() time to decide whether an async ICOSQ is needed.
+zpci_ibv served both delivery modes, indexed by function under
+FLOATING and by cpu under DIRECTED. Only the floating vectors are
+published to and torn down under the interrupt handler, so split the
+directed vectors out into zpci_dibv and annotate zpci_ibv __rcu, which
+lets sparse check the accessors above.
 
-Update the async_icosq_needed logic to depend on the presence of an XDP
-program rather than the xsk_pool, ensuring the async ICOSQ is available
-when XSK wakeups are enabled.
-
-This fixes multiple issues:
-
-1. Illegal synchronize_rcu() in an RCU read- side critical section via
-   mlx5e_xsk_wakeup() -> mlx5e_trigger_napi_icosq() ->
-   synchronize_net(). The stack holds RCU read-lock in xsk_poll().
-
-2. Hitting a NULL pointer dereference in mlx5e_xsk_wakeup():
-
-[] BUG: kernel NULL pointer dereference, address: 0000000000000240
-[] #PF: supervisor read access in kernel mode
-[] #PF: error_code(0x0000) - not-present page
-[] PGD 0 P4D 0
-[] Oops: Oops: 0000 [#1] SMP
-[] CPU: 0 UID: 0 PID: 2255 Comm: qemu-system-x86 Not tainted 6.19.0-rc5+ #229 PREEMPT(none)
-[] Hardware name: [...]
-[] RIP: 0010:mlx5e_xsk_wakeup+0x53/0x90 [mlx5_core]
-
-Reported-by: Daniel Borkmann <daniel@iogearbox.net>
-Closes: https://lore.kernel.org/all/20260123223916.361295-1-daniel@iogearbox.net/
-Fixes: 56aca3e0f730 ("net/mlx5e: Use regular ICOSQ for triggering NAPI")
-Tested-by: Daniel Borkmann <daniel@iogearbox.net>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Acked-by: Alice Mikityanska <alice.kernel@fastmail.im>
-Link: https://patch.msgid.link/20260217074525.1761454-1-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adapted the async trigger to use the always-open embedded ICOSQ, including in the additional XSK affinity-change path. ]
+Fixes: f770950a4709 ("s390/pci: Migrate s390 IRQ logic to IRQ domain API")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tobias Schumacher <ts@linux.ibm.com>
+Reviewed-by: Niklas Schnelle <schnelle@linux.ibm.com>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+[ sashal: Extended the zpci_ibv to zpci_dibv rename to the existing allocation failure paths. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en.h  |  1 +
- .../ethernet/mellanox/mlx5/core/en/xsk/pool.c |  4 ++--
- .../ethernet/mellanox/mlx5/core/en/xsk/tx.c   |  2 +-
- .../net/ethernet/mellanox/mlx5/core/en_main.c | 22 ++++++++++++++-----
- .../net/ethernet/mellanox/mlx5/core/en_txrx.c |  2 +-
- 5 files changed, 21 insertions(+), 10 deletions(-)
+ arch/s390/pci/pci_irq.c | 68 ++++++++++++++++++++++-------------------
+ 1 file changed, 37 insertions(+), 31 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-index 2eee34cc518bd..0a3b8d8881a8a 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-@@ -1102,6 +1102,7 @@ int mlx5e_open_locked(struct net_device *netdev);
- int mlx5e_close_locked(struct net_device *netdev);
+diff --git a/arch/s390/pci/pci_irq.c b/arch/s390/pci/pci_irq.c
+index 97cb45e0b2881..78176daece449 100644
+--- a/arch/s390/pci/pci_irq.c
++++ b/arch/s390/pci/pci_irq.c
+@@ -23,12 +23,11 @@ static enum {FLOATING, DIRECTED} irq_delivery;
+  */
+ static struct airq_iv *zpci_sbv;
  
- void mlx5e_trigger_napi_icosq(struct mlx5e_channel *c);
-+void mlx5e_trigger_napi_async_icosq(struct mlx5e_channel *c);
- void mlx5e_trigger_napi_sched(struct napi_struct *napi);
+-/*
+- * interrupt bit vectors
+- * FLOATING - interrupt bit vector per function
+- * DIRECTED - interrupt bit vector per cpu
+- */
+-static struct airq_iv **zpci_ibv;
++/* FLOATING - interrupt bit vector per function */
++static struct airq_iv __rcu **zpci_ibv;
++
++/* DIRECTED - interrupt bit vector per cpu */
++static struct airq_iv **zpci_dibv;
  
- int mlx5e_open_channels(struct mlx5e_priv *priv,
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c
-index db776e515b6ad..5c5360a25c641 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c
-@@ -127,7 +127,7 @@ static int mlx5e_xsk_enable_locked(struct mlx5e_priv *priv,
- 		goto err_remove_pool;
+ /* Modify PCI: Register floating adapter interruptions */
+ static int zpci_set_airq(struct zpci_dev *zdev)
+@@ -170,7 +169,7 @@ static struct irq_chip zpci_irq_chip = {
  
- 	mlx5e_activate_xsk(c);
--	mlx5e_trigger_napi_icosq(c);
-+	mlx5e_trigger_napi_async_icosq(c);
- 
- 	/* Don't wait for WQEs, because the newer xdpsock sample doesn't provide
- 	 * any Fill Ring entries at the setup stage.
-@@ -179,7 +179,7 @@ static int mlx5e_xsk_disable_locked(struct mlx5e_priv *priv, u16 ix)
- 	c = priv->channels.c[ix];
- 
- 	mlx5e_activate_rq(&c->rq);
--	mlx5e_trigger_napi_icosq(c);
-+	mlx5e_trigger_napi_async_icosq(c);
- 	mlx5e_wait_for_min_rx_wqes(&c->rq, MLX5E_RQ_WQES_TIMEOUT);
- 
- 	mlx5e_rx_res_xsk_update(priv->rx_res, &priv->channels, ix, false);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
-index 0cc1d40c40b75..a8103474a5ac2 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
-@@ -32,7 +32,7 @@ int mlx5e_xsk_wakeup(struct net_device *dev, u32 qid, u32 flags)
- 		if (test_and_set_bit(MLX5E_SQ_STATE_PENDING_XSK_TX, &c->async_icosq.state))
- 			return 0;
- 
--		mlx5e_trigger_napi_icosq(c);
-+		mlx5e_trigger_napi_async_icosq(c);
- 	}
- 
- 	return 0;
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 5cea5a65c072f..988f1203fbbdc 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -2612,16 +2612,26 @@ static int mlx5e_channel_stats_alloc(struct mlx5e_priv *priv, int ix, int cpu)
- 
- void mlx5e_trigger_napi_icosq(struct mlx5e_channel *c)
+ static void zpci_handle_cpu_local_irq(bool rescan)
  {
-+	struct mlx5e_icosq *sq = &c->icosq;
- 	bool locked;
+-	struct airq_iv *dibv = zpci_ibv[smp_processor_id()];
++	struct airq_iv *dibv = zpci_dibv[smp_processor_id()];
+ 	union zpci_sic_iib iib = {{0}};
+ 	struct irq_domain *msi_domain;
+ 	irq_hw_number_t hwirq;
+@@ -280,7 +279,9 @@ static void zpci_floating_irq_handler(struct airq_struct *airq,
+ 		}
  
--	if (!test_and_set_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &c->icosq.state))
--		synchronize_net();
-+	set_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &sq->state);
-+	synchronize_net();
+ 		/* Scan the adapter interrupt vector for this device. */
+-		aibv = zpci_ibv[si];
++		aibv = rcu_dereference(zpci_ibv[si]);
++		if (!aibv)
++			continue;
+ 		for (ai = 0;;) {
+ 			ai = airq_iv_scan(aibv, ai, airq_iv_end(aibv));
+ 			if (ai == -1UL)
+@@ -300,7 +301,7 @@ static int __alloc_airq(struct zpci_dev *zdev, int msi_vecs,
+ {
+ 	if (irq_delivery == DIRECTED) {
+ 		/* Allocate cpu vector bits */
+-		*bit = airq_iv_alloc(zpci_ibv[0], msi_vecs);
++		*bit = airq_iv_alloc(zpci_dibv[0], msi_vecs);
+ 		if (*bit == -1UL)
+ 			return -EIO;
+ 	} else {
+@@ -321,7 +322,7 @@ static int __alloc_airq(struct zpci_dev *zdev, int msi_vecs,
+ 		}
  
--	locked = mlx5e_icosq_sync_lock(&c->icosq);
--	mlx5e_trigger_irq(&c->icosq);
--	mlx5e_icosq_sync_unlock(&c->icosq, locked);
-+	locked = mlx5e_icosq_sync_lock(sq);
-+	mlx5e_trigger_irq(sq);
-+	mlx5e_icosq_sync_unlock(sq, locked);
+ 		/* Wire up shortcut pointer */
+-		zpci_ibv[*bit] = zdev->aibv;
++		rcu_assign_pointer(zpci_ibv[*bit], zdev->aibv);
+ 		/* Each function has its own interrupt vector */
+ 		*bit = 0;
+ 	}
+@@ -343,13 +344,16 @@ static struct airq_struct zpci_airq = {
  
--	clear_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &c->icosq.state);
-+	clear_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &sq->state);
-+}
-+
-+void mlx5e_trigger_napi_async_icosq(struct mlx5e_channel *c)
-+{
-+	struct mlx5e_icosq *sq = &c->async_icosq;
-+
-+	spin_lock_bh(&sq->lock);
-+	mlx5e_trigger_irq(sq);
-+	spin_unlock_bh(&sq->lock);
+ static void zpci_msi_teardown_directed(struct zpci_dev *zdev)
+ {
+-	airq_iv_free(zpci_ibv[0], zdev->msi_first_bit, zdev->msi_nr_irqs);
++	airq_iv_free(zpci_dibv[0], zdev->msi_first_bit, zdev->msi_nr_irqs);
+ 	zdev->msi_first_bit = -1U;
+ 	zdev->msi_nr_irqs = 0;
  }
  
- void mlx5e_trigger_napi_sched(struct napi_struct *napi)
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c
-index e9912369e361b..5e94efdb5bae4 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c
-@@ -245,7 +245,7 @@ int mlx5e_napi_poll(struct napi_struct *napi, int budget)
+ static void zpci_msi_teardown_floating(struct zpci_dev *zdev)
+ {
++	rcu_assign_pointer(zpci_ibv[zdev->aisb], NULL);
++	synchronize_rcu();
++
+ 	airq_iv_release(zdev->aibv);
+ 	zdev->aibv = NULL;
+ 	airq_iv_free_bit(zpci_sbv, zdev->aisb);
+@@ -429,9 +433,9 @@ static int zpci_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
+ 
+ 		if (irq_delivery == DIRECTED) {
+ 			for_each_possible_cpu(cpu) {
+-				airq_iv_set_ptr(zpci_ibv[cpu], bit + i,
++				airq_iv_set_ptr(zpci_dibv[cpu], bit + i,
+ 						(unsigned long)zbus->msi_parent_domain);
+-				airq_iv_set_data(zpci_ibv[cpu], bit + i, hwirq + i);
++				airq_iv_set_data(zpci_dibv[cpu], bit + i, hwirq + i);
+ 			}
+ 		} else {
+ 			airq_iv_set_ptr(zdev->aibv, bit + i,
+@@ -456,8 +460,8 @@ static void zpci_msi_clear_airq(struct irq_data *d, int i)
+ 
+ 	if (irq_delivery == DIRECTED) {
+ 		for_each_possible_cpu(cpu) {
+-			airq_iv_set_ptr(zpci_ibv[cpu], bit + i, 0);
+-			airq_iv_set_data(zpci_ibv[cpu], bit + i, 0);
++			airq_iv_set_ptr(zpci_dibv[cpu], bit + i, 0);
++			airq_iv_set_data(zpci_dibv[cpu], bit + i, 0);
+ 		}
+ 	} else {
+ 		airq_iv_set_ptr(zdev->aibv, bit + i, 0);
+@@ -551,7 +555,7 @@ static void __init cpu_enable_directed_irq(void *unused)
+ 	union zpci_sic_iib iib = {{0}};
+ 	union zpci_sic_iib ziib = {{0}};
+ 
+-	iib.cdiib.dibv_addr = virt_to_phys(zpci_ibv[smp_processor_id()]->vector);
++	iib.cdiib.dibv_addr = virt_to_phys(zpci_dibv[smp_processor_id()]->vector);
+ 
+ 	zpci_set_irq_ctrl(SIC_IRQ_MODE_SET_CPU, 0, &iib);
+ 	zpci_set_irq_ctrl(SIC_IRQ_MODE_D_SINGLE, PCI_ISC, &ziib);
+@@ -566,9 +570,9 @@ static int __init zpci_directed_irq_init(void)
+ 	if (!zpci_sbv)
+ 		return -ENOMEM;
+ 
+-	zpci_ibv = kcalloc(num_possible_cpus(), sizeof(*zpci_ibv),
+-			   GFP_KERNEL);
+-	if (!zpci_ibv)
++	zpci_dibv = kcalloc(num_possible_cpus(), sizeof(*zpci_dibv),
++			    GFP_KERNEL);
++	if (!zpci_dibv)
+ 		goto out_free_sbv;
+ 
+ 	for_each_possible_cpu(cpu) {
+@@ -576,12 +580,12 @@ static int __init zpci_directed_irq_init(void)
+ 		 * Per CPU IRQ vectors look the same but bit-allocation
+ 		 * is only done on the first vector.
+ 		 */
+-		zpci_ibv[cpu] = airq_iv_create(cache_line_size() * BITS_PER_BYTE,
+-					       AIRQ_IV_PTR |
+-					       AIRQ_IV_DATA |
+-					       AIRQ_IV_CACHELINE |
+-					       (!cpu ? AIRQ_IV_ALLOC : 0), NULL);
+-		if (!zpci_ibv[cpu])
++		zpci_dibv[cpu] = airq_iv_create(cache_line_size() * BITS_PER_BYTE,
++						AIRQ_IV_PTR |
++						AIRQ_IV_DATA |
++						AIRQ_IV_CACHELINE |
++						(!cpu ? AIRQ_IV_ALLOC : 0), NULL);
++		if (!zpci_dibv[cpu])
+ 			goto out_free_dibv;
  	}
  
- 	if (unlikely(aff_change && busy_xsk)) {
--		mlx5e_trigger_napi_icosq(c);
-+		mlx5e_trigger_napi_async_icosq(c);
- 		ch_stats->force_irq++;
- 	}
+@@ -597,11 +601,11 @@ static int __init zpci_directed_irq_init(void)
  
+ out_free_dibv:
+ 	for_each_possible_cpu(cpu) {
+-		if (zpci_ibv[cpu])
+-			airq_iv_release(zpci_ibv[cpu]);
++		if (zpci_dibv[cpu])
++			airq_iv_release(zpci_dibv[cpu]);
+ 	}
+-	kfree(zpci_ibv);
+-	zpci_ibv = NULL;
++	kfree(zpci_dibv);
++	zpci_dibv = NULL;
+ out_free_sbv:
+ 	airq_iv_release(zpci_sbv);
+ 	zpci_sbv = NULL;
+@@ -674,10 +678,12 @@ void __init zpci_irq_exit(void)
+ 
+ 	if (irq_delivery == DIRECTED) {
+ 		for_each_possible_cpu(cpu) {
+-			airq_iv_release(zpci_ibv[cpu]);
++			airq_iv_release(zpci_dibv[cpu]);
+ 		}
++		kfree(zpci_dibv);
++	} else {
++		kfree(zpci_ibv);
+ 	}
+-	kfree(zpci_ibv);
+ 	if (zpci_sbv)
+ 		airq_iv_release(zpci_sbv);
+ 	unregister_adapter_interrupt(&zpci_airq);
 -- 
 2.53.0
 
