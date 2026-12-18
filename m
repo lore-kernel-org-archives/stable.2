@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797592836;
-	b=4SkwUcfp04xl4LXSoZTDkC3uObk7ouhN4wupn7w5vdiFTQZDV2JkzxG1Imhi5tanxSpB
-	 +WV7TdIVnotqD/Y6VspDXy/tua4i6yhpg7VotxjS1JbjMzRXuwKfitD4INtv+7dkmrs4w
-	 9dIcql29cL5zjRMS2vNThTC0xzOwCCPXFLxSUHK5yGuWgunsSQmCz5J1zosxNyy3SfPCp
-	 9Sr8p7990p9P6M3ZmFhpOaR71RWuD2/6xLpGHko6Yi01fWGUAtcJ2Nh9o5um62FOXaTE7
-	 fiSu/Gz2At+8ahMXdBOrqP1dnwwqpOAXe834rcA0BAhy7ocZH6i3R+g7B2hSqWpLGXg==
+	t=1797592869;
+	b=qTHQHg8ZpqoCkv3l2xigqqFti4GNtLgRrLC/7nhDK1g4mu3ZlxsoW1tQfIW7nYheVopk
+	 p1DXiyPaJkAKuCD1BLNz7wojSEPTpKemNDVB8FYoq6c3bocVKPYNZY7dgK/3+2gABIgwq
+	 d4qq15vLiSpnqJ3J5Lbd5sbtCbihT05XhFipVJ68Ai+ZwrnFUNQooqRfPiBpCIWzYR6yL
+	 5sJoiRGnAkv9KDyXM4C5v8Wrc7/0GNeHmFOa8JupForTzsP5aJgTQKJH+c2GpvYdsbGpF
+	 RijIcET4+oneXjn2RsdwHKNbXZ4hwi9S14vNfg/Am+2547RQUwukhIj/tN/irB/gJFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797592836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592869;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2tD91WQkginQhAUte1Anf3Q6Yh9UHxur7uIOtMnDANM=;
-	b=yd1ZPT2N9+bkYuDLRHHucQ7pclD9HAvtjBwKlZlaYIqgMYFnAWiPrkqg+HmD0zMaTV6t
-	 x5mQ79bDk68UyMA35L7xIEINMcm/Of0lMOce3GQDU4tZFC2GnGHj4rAYRYN1jD34HkCBi
-	 xx/43vr952nFT16pek2MPSJnWTiO8BtfViX5L2vlZdEvmiaRZMQchbwHreN7INEm0dPEj
-	 26dvhUmlMGuqR7vfmf+HGAKEoCMlIWQo/Wwn6KQRkn/m0ozSuo/15b1eg0vWelyX8lmiz
-	 r2ZeiWal+rbkHZmOkLVvqDDr24tnm/Q05kNKifwPV2daDMqbM5KmpX77OftHDGSHLKw==
+	bh=HCTVj98BMt6nQFP3E56DqD1hvyY4Dp3YF89XOAIPv+E=;
+	b=TlEg/2Fg23vQpUrQ1hVIoaQwLeVWqcmy6Q7/xFis48cZL7S1H/BxLLA9k9VolJwHz7w/
+	 nfovphY8YXelm237OO00qNNVbG5qpdve79goEMOIBXkVc/26BTt18hujAokis+YA0S/rg
+	 F13qEXTy8jZR7170cK+t8A0BYSTnXBD76Yf5pAiy+A4SR3tfzOqDWL+YPaEZLbVdQ9jGK
+	 CxqYJtUkRKTFXnV+nYTftZ+xXvB+jO2UPHaLegZua7Kugd3aq9IubOqXMv6hxtSeZm7ik
+	 Dgr0YCuQYW0BkcyrlV1GDpd0KX2Qry5DlWxWtNfXaqB2RQI1bFzWTEiTcsfwrFSFr2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WDL/3A/b";
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dmarc=none header.from=ursulin.net;
+	spf=pass smtp.mailfrom=ursulin.net;
+	dkim=pass header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=kb4LUykc;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF694606A32F
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 11:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF694606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC00606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 11:21:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCC00606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ursulin.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ursulin.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WDL/3A/b
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso1270159f8f.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 03:20:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=kb4LUykc
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso11975095e9.2
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 03:21:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797592834; x=1798197634; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2tD91WQkginQhAUte1Anf3Q6Yh9UHxur7uIOtMnDANM=;
-        b=WDL/3A/bU5CcHDvygLSW7J3nSxs38QCcR++ylz9sI2F8XLk49PBn3JGAosw27bywgu
-         dx+qVdf++eY0Rzbg8SmMNiO7lpPpijIUGuw8AD6k1gTnnGSvitclzm6KTZ+JrSSZGtcz
-         6B6Tej0kp0HQxsszpQG35xNXmQeli8QZ9uj94fR5ItsD2uJ9yZ6VyIOJ80085+Fg4TaM
-         7GLTbgI0vH/BFB+kKW/XuJJYt9eJCnFlNjwqtTL5CqpPwNtXaD3sbUhhYBMYm+uLz77t
-         up4N3rU/CKg24CEyTnwmoMIY2acVDXdBPlR2udo1bKrBbCv99Qib7g5C8xdtyA4P1MRe
-         wfLg==
+        d=ursulin.net; s=google; t=1797592867; x=1798197667; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HCTVj98BMt6nQFP3E56DqD1hvyY4Dp3YF89XOAIPv+E=;
+        b=kb4LUykcKLHzVNKmbl/qB2EYPx2Xe1m2Dfi0n7NrKjtZU6Er/3D8fAV1kGQYGtZr5R
+         16UEMeWbIQCrecpWjbwyexvAHY08XhpD55dylHMT0b1DJvQLw7hGpfRSBZuel3NYm3y1
+         QaDLm1yKQpYv+sWZvq2aqtHKu2GGjrp05a2ULJMC4j4/6YL0HuM17nCB/kd5qjbk9gpy
+         JFKR3XPacZdJJI20kMm1XaKYvx06jAKis7COd9EI1LuosM1OaXPNfYx9C3hDCMOwiAW3
+         h8Dyz3QcTYqTfPhUdo1mVz42XsVn8fdaMvHoUqUdxcIoWN2ZaQAwwk70qZ74d/zn6b4T
+         /LDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797592834; x=1798197634;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797592867; x=1798197667;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2tD91WQkginQhAUte1Anf3Q6Yh9UHxur7uIOtMnDANM=;
-        b=V3aoNVqIZNdQ7YDnKZE+PXvS91fUQ58mgHYienw/lhI4EsIR9l9Gk3SZK1iqboNUFC
-         bzogTxdr+R9Dj8DyP1F3puNPqBEIcxa7JE3BAc2atyXMXxqVCoCin5jRNSzVv54aBadM
-         DPHxpqHGu5Jf9CfnWn3Ena1MQLvkX06odwO4KRjYVBxAA1obJ1VM/ZHSNgyzTEHfOF+U
-         VesVTqf5uPomUo8DCLPbuARtx/8brO+Sir/XlUVQIr93vtZxaTxZbB5cCHzlL9JvacWH
-         /w8fuOyX44WNkETYtUUv22vA6IzVE80MrqIY+K5hHKvOUYzrycq3ZiOI5db5W8J6PIdm
-         BD+w==
-X-Forwarded-Encrypted: i=1; AL+hErGYT5471iED5/E7k9AASrn05WpehdgBxq0Z4qPEPELCvm0pbAWLuia7bW2FRlBy5f7edU3j1/I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqTl8CckCHPiaPZgrqEnqxs0+FWUst7DTT7q8jCdEo2kvK8pAT
-	IHSM3ezpYff5kJtaJVWxZuIXN6wPGTLtNMlN74EFKYlNEzgQi/VX9EuX
-X-Gm-Gg: AZFdTZcufXEbrVPqfQ15B02cnAqL4/OQPhCsjHj0DISzsyl3jR7Wn9dPtdVG4iVal51
-	y5Uz/czDy3q0ZeVEMevfiTM/UvkLlPP0nvMU3NJioCOjCWm/pM3gsPf8wurC9qvO797TwYCCiJ+
-	vpFp4uCRT5oBGjJgApgaINMjQmT1LrHWpeivoEqsMhXhoNA/rhChozC4giJM5U7kUcEuWono6YE
-	S95QAVJFbAcSb6a0vE+aWRl7UEHpFjJvez2VblmvLDFTESEIMz4RY0jDfZwk6f8w8Lp9Jgbeb+I
-	V/InYp8T28hc+rpNOW8NZURelyXsShPs2oYXbQPgxs+TiGOopfzD3NpzUCk7aZxPL8dtzIfFxN8
-	+KwgI7k95E7FCeYUhJkfrpd80WsBs3IwrtnQR3MLyiDW0kvSIDOH9fBPisdha6DTF/E1GHRdrBY
-	+onTsQ6P77r+MJUPag0PqUc7dmR3bszVPTO6at652yazXluzArRgg6MB7fljEwosG76VNvZ5w7Y
-	WGORBQRflN+IhtxxTmpBuiWlYcxmKK9RRBPt9bFkqIWA3LOpjfkPETWdVKBDrP97tQWzstqzrGb
-	cILm9tfIwOOw3yFuJCFK7ljBjpy5pH7bkogKmof0ipjfQfkSRlUNchAn3ZBQo8mevXyGtbJwdPX
-	sP8wWW6uTz7ih5bUXSg==
-X-Received: by 2002:a05:600c:3510:b0:4bc:d9d:530b with SMTP id 5b1f17b1804b1-4bd9e0ced10mr92754775e9.23.1797592834036;
-        Fri, 18 Dec 2026 03:20:34 -0800 (PST)
-Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8c775a68sm288433705e9.9.2026.12.18.03.20.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:20:33 -0800 (PST)
-From: Amir Goldstein <amir73il@gmail.com>
-To: Miklos Szeredi <miklos@szeredi.hu>
-Cc: Christian Brauner <brauner@kernel.org>,
-	linux-unionfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Chris Mason <mason@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] ovl: check ownership before changing system.* xattrs
-Date: Fri, 18 Dec 2026 12:20:32 +0100
-Message-ID: <20261218112032.4010454-1-amir73il@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=HCTVj98BMt6nQFP3E56DqD1hvyY4Dp3YF89XOAIPv+E=;
+        b=AqRFdrrtvFlaNijEG9ue4xoI+1ocAmPVGO4qChsLCjGCD64spTBQ/rYSzAsdmMd1EQ
+         96Az1S0UCyE6ve2kP3IhpYdb6aKN60d0g78Hku6WTHYvVB0pdf7g/DS51Ud9H9Z/71Fp
+         t+nz5uibh8/P9c54VdBqecri8TULv6TWC8Aoq4AjgkCAUF6MxTSKlrFBkInPtzPehn8T
+         bL7jgrUlcTnHI/R5ub2wMZHy3rK9iCHlh7ZMNGiFigK5IK1SbyXGkhUg2OrilI6YerAi
+         NbUseFtvpmekjYdwTpiVGq+W9AQW3/d8qOzEIEVIbQFs3pcmo2tabeGCafallwph38pt
+         unBw==
+X-Forwarded-Encrypted: i=1; AL+hErGErYhi2TRJPtcwJ0ba7ijDVAeAnUloKkW8W3upXJL3fg0Asj5pr/gSPyDfc9OwYGlRtWhIIb8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAqysM9Sb9NtqPpPoYYRCXdTLj9Xl9e/uY8CB4cipVKxYaJC98
+	jaS1qNO5xq0WNtztc+vzh2laQBa1i2ZIQ0HTTqACQeCKKyfb17HVDRo79TBY7mOIadk=
+X-Gm-Gg: AZFdTZdHsEOmR8yH6baf5d7yqMWQ5NmK+dw1uZnkTSdDdXmJA3wz+TwwNNKWZ2roz8C
+	DivzlL/tgOFEEchGvUdLnLhDuZztgpfl2H2hPWfxNFNmB26wiML8LOvhlNwuaTUVjeV3GttxUAI
+	uTXI9u4Sojo/S5TNxaVA2/DQl8z4B6aVO7GvlDrPNe71AGloR6yJLTBZyefZLZDdwxIwziQHF7m
+	hSkVRC6plsLfXmAGKNNi8jzZte4IQ4EBp+4phuAVw46enB88FwaDyOw9+MfC4LoSeMkwsIBOTRj
+	XQ7a++7GCZ0HCmt4eQ+gAMD8xsbPwj7SI0zYf3vBIHh3vRkXxUMH70N1TKvXSD2piypqgIjNSZ3
+	IbOz1mK2P5qgyBVySv0gR1xEwmIODFfVxB5tt/RF/SyoM85zvQwngJFat3HFYRUMeShmRGTg9d6
+	+kL0lu1wD1wGrxGl9Lngw4oDZOLyE5S8yrLBj9MU2+LdvZc+hI8X/A+tapr/WASXfc5VqtFT8kv
+	+2gDIBmqVyDnp0pRExewT72DyW3qoPYCwBqrK9laYkPhIVEoTJoBh/tAcdBuY4s2ihZBMiJWIY9
+	DtZyozlGrsqOa0mvwhspViR+h9dckuT6DkyIe7ZU+jXXo+24HqKbWJJ3OAl9TL79W/w=
+X-Received: by 2002:a05:600c:3b93:b0:4bd:92a2:7456 with SMTP id 5b1f17b1804b1-4bd9e1267c3mr69624835e9.32.1797592866601;
+        Fri, 18 Dec 2026 03:21:06 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8970ebdesm261646215e9.2.2026.12.18.03.21.06
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 03:21:06 -0800 (PST)
+Message-ID: <f8ded19e-5f70-4ddb-aed3-78417592f55e@ursulin.net>
+Date: Fri, 18 Dec 2026 11:21:05 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,64 +92,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/amdgpu: clear ring backup pointer on init failure
+To: Yinjie Yao <yinjie.yao@amd.com>, amd-gfx@lists.freedesktop.org
+Cc: alexander.deucher@amd.com, christian.koenig@amd.com,
+ stable@vger.kernel.org, Ruijing Dong <ruijing.dong@amd.com>
+References: <20261214204101.3075607-1-yinjie.yao@amd.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+In-Reply-To: <20261214204101.3075607-1-yinjie.yao@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Chris Mason <mason@kernel.org>
 
-A missing permission check for system.* xattrs can let a task copy up
-files that it doesn't own, and change xattrs that the upper fs reserves
-for the owner.
+Hi,
 
-overlayfs works on the layers with the mounter's creds, so it has to
-check the caller on the overlay inode first. But xattr_permission()
-leaves system.* names to the filesystem, and only the POSIX ACLs get a
-check, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:
+On 14/12/2026 20:41, Yinjie Yao wrote:
+> amdgpu_ring_init() frees ring->ring_backup on error but leaves
+> the pointer set. Clear it so a subsequent amdgpu_ring_fini()
+> call during error cleanup cannot free the same allocation again.
+> 
+> Fixes: 77cc0da39c7c ("drm/amdgpu: track ring state associated with a fence")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yinjie Yao <yinjie.yao@amd.com>
+> Reviewed-by: Ruijing Dong <ruijing.dong@amd.com>
+> ---
+> v2: Add Cc: stable@vger.kernel.org
+> 
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c | 1 +
+>   1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> index 411c74802d20..e5ecf0c0d538 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ring.c
+> @@ -356,6 +356,7 @@ int amdgpu_ring_init(struct amdgpu_device *adev, struct amdgpu_ring *ring,
+>   		if (r) {
+>   			dev_err(adev->dev, "(%d) ring create failed\n", r);
+>   			kvfree(ring->ring_backup);
+> +			ring->ring_backup = NULL;
+>   			return r;
+>   		}
+>   		amdgpu_ring_clear_ring(ring);
 
-    vfs_setxattr()
-      xattr_permission()                  0 for system.*
-      ovl_other_xattr_set()
-        ovl_xattr_set()
-          ovl_copy_up()                   as the mounter
-          ovl_do_setxattr()               as the mounter
-            f2fs_xattr_advise_set()
-              inode_owner_or_capable()    tests the mounter
+Hah! I was trying to fix this and more problems in this path earlier in 
+the month. If you look for v4 of "drm/amdgpu: Cleanup on ring failure 
+properly" on the mailing list you will see it.
 
-The copy up stays even if the upper fs doesn't support the name.
+I will rebase on top of your patch and hopefully re-send soon and would 
+appreciate a review if possible.
 
-The fix used here is to require the owner or CAP_FOWNER on the overlay
-inode first, as ovl_set_acl() does.
+Thanks,
 
-Other tasks can no longer set or remove these xattrs on a fuse or NTFS
-upper fs. Where their calls failed with EOPNOTSUPP, ENODATA or
-EOVERFLOW, they now fail with EPERM.
-
-Fixes: 1175b6b8d963 ("ovl: do operations on underlying file system in mounter's context")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
----
- fs/overlayfs/xattrs.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
-index acc54f6138ef5..8f3d3f51fbeeb 100644
---- a/fs/overlayfs/xattrs.c
-+++ b/fs/overlayfs/xattrs.c
-@@ -222,6 +222,14 @@ static int ovl_other_xattr_set(const struct xattr_handler *handler,
- 			       const char *name, const void *value,
- 			       size_t size, int flags)
- {
-+	/*
-+	 * The VFS leaves system.* to the filesystem, and the real filesystem
-+	 * only gets to check the mounter's creds.
-+	 */
-+	if (strncmp(name, XATTR_SYSTEM_PREFIX, XATTR_SYSTEM_PREFIX_LEN) == 0 &&
-+	    !inode_owner_or_capable(idmap, inode))
-+		return -EPERM;
-+
- 	return ovl_xattr_set(dentry, inode, name, value, size, flags);
- }
- 
--- 
-2.56.1
+Tvrtko
 
