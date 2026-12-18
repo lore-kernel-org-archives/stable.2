@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582660;
-	b=d1qFpk4kQLx9G/rF2DRCOfVweuGzgYZAIiJoG5+piMV2HexdVJ8VM2EYDkBcPBvkDrB3
-	 h+gj8hAFxv9cyYMO2+kwk+ndtE6LIKFe8Y4l61MoFPBAbhkdpgLXSeFhUxcajNTTOAv3i
-	 tsbSjw2CZH05WaRrOvYDysutWRh/3Wm1TsNmlqj+W9oWfsXmOcZKqX0zdqaTEsTTjDJyd
-	 yZxMjI6xjJdzx/HlTyuyQVCUBk4vhq0E4xtMWcfD0VkQRtAUqSS81t7sRQUFK1bU80HXr
-	 9AFNn18nTD+eJvh+k40QSSqk1FrDLMKuhWbaHFItCVMHFDRRb5VEymoxN0rHk+Vgn/w==
+	t=1797582714;
+	b=oXkW1DJq2iFVhGuCaFiiZWgngZXDcrDiz8hd9rulBbKLtQzdNQcpzh2St7halMRma/p4
+	 YdSBPKPPIO7YEc9+zFvPECYmAAk6zvioZ8WKvllYxpmFmhrB0s9M4aGzgBf7ZwvhkWv1F
+	 fmoegb6KN4YtZGn7l5BrwknCHX9DjpYAbcvGZI65iwihmy182/tk6VMKLfRtV6Q4v+4CY
+	 b2gdafRLehSb7l/xOIo7b/JTzplKkxy39g1ZZi5Qi4YSq6IeOu+m5+LCpBbov9p4XDaY0
+	 6c72RdFQVyKUN+BnRZ6bdmQhQcYb6+V3XZlYHxmRa/g5JYV/ctSZfY5VPSsNkaXherA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582714;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
-	bh=CwS11rmU7TKzpGBSjhX027EDD0g/i6Cz4qSAUo1uF08=;
-	b=aO+1cmaFgeASkSfW6KEiyBQzKVLUyplcxin4JZizMI5ttwj0oAfIdfH/DTXNFfULu4jY
-	 Ziqfn6x0Mn2JA5VMBOJiHfCMIlWNVTsCX+XwQGy1J7AMi6ztJICURDU7GJQA2l8LuSLar
-	 CE3Cy3PnVS47s8fyUqrP7bBnFSbOAAy65AniReWFLRYzzHBRSjOh6hekL4y8bLvdUiTXg
-	 VcD5LpmEmX6RASEel2Zcpv++GTZ2UGUzLqfUSgPyqR1rtwZFM6UGGi2IsjJZDYwMN6FxC
-	 JDlvXjG1ny0HXhP3f6xM+CfmmxNMEy/zg1Pjy7TJb7NDdwTExV178hBZj0tHO6+jXoQ==
+	bh=FKjFOWkgGmbolF5/R2+h1DWdWB0RP9PwGZxB0yx0/x0=;
+	b=CtICxdr/kT3JSQAJyCXjwUexc0x/nBXl5hl/Zj24LYPqaQiNH0znGaWhS3HmIzI43TBW
+	 IdoCVV/rrhm/W8l1Pc96hamrpWFSTgQaxsQkFVJ9OKnVgx5QDZUB7xnCNf4o3S7xNRiCn
+	 Xq2cHSjH1sOO7GyVeFe+87j9+bhkTTDg7VF45xPmPwvH6JCWtV8VIE/jE51cFEh6tqaXV
+	 ihM6GtdWzRz5AH2nWOWOcbf0H1xH+DOHiJeYUQ6toyszkj8HavelSJLoSbji8a+ltQ7V1
+	 BGThz7lzx+UZFqFd1EI3aMOEM7nbk9PE+iQkEJ8046zVviwYIIX43/dvaZSsnYd79Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UfOQfvwM;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZLR8hfYm;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203C2606A32F
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:31:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 203C2606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7F7606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:31:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A7F7606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UfOQfvwM
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8f237ff31d0so109707b3a.3
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 00:31:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZLR8hfYm
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so820392a91.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 00:31:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797582659; x=1798187459; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797582713; x=1798187513; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=CwS11rmU7TKzpGBSjhX027EDD0g/i6Cz4qSAUo1uF08=;
-        b=UfOQfvwMKNqBW+ljlhdqISuquA6qoKiO3a1xWx+FywM1uQG/HoeR1SJV5RYinE+ZNy
-         zrlgmEcL5/jvsUaustkMcblymHG2O8fX4IV8f10UhYuvXsdrmku/LQePc4JgRpAqQ9va
-         Dy3qo026IqUaDxcoyjPjKXzHpwWny1j50hQqMmDJXYd55ra/3R5HU835BYbEsYygbzPz
-         LZluWbTrw5HQkYdwZIwJH37soj22Y4uP4RaUhAah4GpqWeZHZvQDM28oFnoZWuGUMakG
-         fJ/vhngl9twfoXoP4ID5kTE/DXY1YU9J8JnI1I6/ouRDuU9wnN3diKA0FdaCF0D2oSyP
-         YGLw==
+        bh=FKjFOWkgGmbolF5/R2+h1DWdWB0RP9PwGZxB0yx0/x0=;
+        b=ZLR8hfYmF4hy8F1WE7yWHfU5yI4Lvz+4pMTe57F0eeiwo+P245v9GoDS4YY727EKqT
+         P9v4Tk3+tIhyRfEshuZJMXyKbIoUTpf/ZpmpvcDG3tXZIejsg2Ajgmlm2VUmwWNm0KBi
+         ++cunX95mxHE5pm1KG15+R6WrMrjQaoh5kN4fpJ87j9699O8MmYtYZwrePSo9NVWscwb
+         8o0cy5bQ8m5DufR1J/Dd28I8F1YeN8y2vVSaDPubSeASTOZc+v4nUMVUTmVweESy/PvW
+         5xKX8jdDWA82elUsNqLhq6pxpweb59xw9M4yayl4h9xMsfbEFUxlPWl0VW8VcjQDPBJP
+         g8mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797582659; x=1798187459;
+        d=1e100.net; s=20260707; t=1797582713; x=1798187513;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CwS11rmU7TKzpGBSjhX027EDD0g/i6Cz4qSAUo1uF08=;
-        b=josuR/jLa8PHBybjVEatOtMx9UEvdHYsWDasQ49hCsOW3tWRAsQY0TPyWx6bL11cFW
-         +TpiP8dG8FhcQLCLtbnXtlW3aAe66yXd8tDjUMuwrjpzbEjU6jRHZJscq2q31vuZKYaS
-         8sgZVzNYDzwnVpNHiyU2R0YXpiPKH2zKKWKU9oLUnzT3AnPXertbuLqyes7uRRgxQVJx
-         eYj8sI2jcxsFq1mQGW/j/NNiQcRxd1b31oFD2iVRTqv2PzIGbdm9LR3L+JmiIPRvV+Iv
-         F2whRahSNTGaTfnHpMlmCBsNYbrOfr0V0c9DpG57Qdjs09jaMoR+JADPEsI+el6DIJUH
-         t+1A==
-X-Forwarded-Encrypted: i=1; AL+hErFghoVt0WzHCizbdoBngGlmsJSk8VeKPFpqAmahLTCdKHHeewEO2kJTrtKYaCrINXsEa1gouvc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOBYX3mAZsPM9SjTS3rmZkoxW3zcRZsj6DyWhLpRUBMIc90Gh7
-	csqeRDDM/NvBX773V/3tHjcL891U1NraQZA13nAf9+UzSkpaeot3NWJP
-X-Gm-Gg: AZFdTZe2x+QlbNySoNBvgwcJ/G0uxmQ8ZA7EpKHjVA2Wt0+sRS5XSVyxwDVZ102QSax
-	AstiD8K3kz7Gf+KabVnGSn5tn5lcm1ac1/RiM6AJO9vZpg8vGQLisMYtXEo1Tq5q8OowTtvmqMv
-	eVUhz6XIIKlLiDrQ/j1tC+tby73jbauYwbR2T7n+p4aIq/vodErUMv4HFOCMKq/l947qEBop+9q
-	9Sh/k8v1O8j3k5HUkYa4J1Uc/IFO4LqjmsA1k0Zs4gR0Y602BL1x4lL4NBoA2XJ0Qt21NiZURTe
-	viQf7F9//Q9I+Oo53uLkcLN6kmbGltVRQ/TC1Vn4iFoRvLUJLEDcXQXHFpmM7OhDWV6Kh4GH1gp
-	b/De2AO+MPIu4MYoe7JTB0Lne19V09Lc4gqvpb//YkTv9VUlxiigtFT++Zrz0TQCdxBLiemEop8
-	rKQ1JlmZ66NwWihEw5NQ9Mhlxw8APy6P+tjAhA2U0hXsK4T5vjZvUtyYZA5JnfCIVq3yZ6KOGds
-	Yxle17Ht5ODL1UPcbtuxE6ZPXqW9LfY0pQNeTGeT1EdJIIyl/GVnNOK1CVBSqNh9kwrmsnpbjX7
-	imzrppmfCYjJL8pDx2DmBV5xpAmrTSofPRowMEPxX3DK9WDaXC5OLyn1+HDuSVTp5pn0w1/7KpX
-	DZirZ6hsraDBpS9GYW+Nlzk/bUnGm8WJy4KWed2g/Kyk1u/s=
-X-Received: by 2002:a17:90b:4984:b0:3b8:6cd4:b060 with SMTP id 98e67ed59e1d1-3b98f6f4dabmr1310442a91.64.1797582659319;
-        Fri, 18 Dec 2026 00:30:59 -0800 (PST)
+        bh=FKjFOWkgGmbolF5/R2+h1DWdWB0RP9PwGZxB0yx0/x0=;
+        b=pCUK0/9LY8wlrsUfuJbCXTTvF4SmvsONVy7EP2/Sq7f7nHmeX38nqjszFJkp0kiAmf
+         3LXyxnN2+0fXPvbYHz+OyQi5FxpF73z/LPKJTnWPN5Tlr47d7KxuOke+t4xDKlxJGe+W
+         PZdv/gv1OKkkbavwZsfeJCpW20t82M+0uaJQL2SLZUKvBsrWvfSmqudh/rBMwrVYMPbR
+         Njku1tDu/BeSYmA+QCJdrRTvuwGrHDh3asb3400B1A1RXwKpFxLSQTh9IiS1T4JurXC1
+         uuEtRXOtUdEhLuiM7LvHqE7RXXceph67ogtGgLDQQqyBH5AYuqLve72CFXdp7WoTu1pC
+         aliQ==
+X-Forwarded-Encrypted: i=1; AL+hErFXe2qxgv3/Gqlij8/uCaiTQ4q2dVpKBHOGuTsM/qd6j6f3zIOw9R3kgKgPVYT5c6zByI71o98=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxTxZ5mJ6JapCtbgLLmmlF0UKzv96vEzVKrqhYQqFsM6HOHC5x
+	dke7l2fltKbGNvpD75qd89zY9nyWzrQJYSliEAAxjHTYBzMqtaQI9VGg
+X-Gm-Gg: AZFdTZcfxcysnt5LE8T+y7mK4Fst5uGIazPdH2st4JhhM327Lf0VqVTG9iID07Ee6p3
+	iK9s4tKNCp2Md/NCy6BUPEvNXfghcjbzl7bL9HYxBT5QHJAmGQ+jVJLKrFN6FVUf+QjD6HpId+k
+	dNgB59cqaJxJiRUc84qk16TLfUAOhQvb1WqWudJglVWLYUdWEBCZKSsugikSopQDmvFJKZ6RL/v
+	9B11luxQH1Iy4A26lAMaIca3cNYlr4GwKaeo52qFt2U1vXuMJZDlPXpeErgNtU4oj0TJY9Aqzo8
+	VAiwzFUcXZaJ3YuLBSOLumvFIarLdzHbVNCgzIx+XRN5ov+OXd2hoN7vgo23G34s2i9YgfY+yOC
+	2s1qWuGgTCSExqvyayUjdB+bUGNWdAosv3iW4TN3aYuwXuk2DrwvoIUOgEDeePgKuwNdxmhrBu5
+	2dwMFgBxNCI6qjsz2DRHlbjUNMgK8foH81wqnF2BfjhCGPlSA3q+2r7aN6RI9KIxkBOZqx5Vcn4
+	p8rEZav5sTX6A8cpRXtWiDYBCkgiXGE2bAVUGw1IaWcYgIzU7MNA594tphegNCGR2vAoUMR8nyT
+	2onMpals3pHQhS3OALB2L+DZMoOMqBTuNrED0Ne5JXkuAStZLAerg7hMeFPN6XEIn2kJGaWWqnv
+	E/UcHD99+yIl9/YL+zxb8i1fvX7c1/dEeZWD9bYsWVpaV200=
+X-Received: by 2002:a17:90a:c10e:b0:3b9:4aef:68c2 with SMTP id 98e67ed59e1d1-3b96ffd7085mr3725304a91.47.1797582712494;
+        Fri, 18 Dec 2026 00:31:52 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d7715sm20085767a91.3.2026.12.18.00.30.12
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d7715sm20085767a91.3.2026.12.18.00.31.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:30:58 -0800 (PST)
+        Fri, 18 Dec 2026 00:31:52 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	=?utf-8?q?Arve_Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
@@ -105,9 +105,9 @@ Cc: Matt Gilbride <mattgilbride@google.com>,
 	linux-kernel@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 1/3] rust_binderfs: use the UAPI BINDERFS_SUPER_MAGIC
-Date: Fri, 18 Dec 2026 16:29:34 +0800
-Message-ID: <20261218-binder-batch3-2-functional-v1-20261212-v3-1-512a2b726c6b@gmail.com>
+Subject: [PATCH v3 2/3] rust_binder: return EINVAL for overflowing transaction sizes
+Date: Fri, 18 Dec 2026 16:29:35 +0800
+Message-ID: <20261218-binder-batch3-2-functional-v1-20261212-v3-2-512a2b726c6b@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218-binder-batch3-2-functional-v1-20261212-v3-0-512a2b726c6b@gmail.com>
 References: <20261218-binder-batch3-2-functional-v1-20261212-v3-0-512a2b726c6b@gmail.com>
@@ -124,51 +124,35 @@ Content-Type: text/plain; charset="utf-8"
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-Rust Binder registers its filesystem as "binder", but sets s_magic to
-RUST_BINDERFS_SUPER_MAGIC (0x6c6f6f71). The UAPI magic for binderfs is
-BINDERFS_SUPER_MAGIC (0x6c6f6f70), which the C implementation used.
-Consequently, statfs() and fstatfs() return an unexpected f_type for a
-Rust binderfs mount, so userspace checking BINDERFS_SUPER_MAGIC cannot
-recognize it.
+copy_transaction_data() checks the sum of the aligned payload, offsets,
+scatter-gather buffers and security context before allocating a target
+buffer. An overflow currently produces ENOMEM, even though no allocation
+was attempted.
 
-Use BINDERFS_SUPER_MAGIC for s_magic and remove the private definition.
-The source already includes linux/magic.h.
+Return EINVAL for an invalid size sum, as the C Binder allocator does.
+This also matches the alignment checks in copy_transaction_data().
 
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 Cc: stable@vger.kernel.org
 Acked-by: Carlos Llamas <cmllamas@google.com>
 Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
- drivers/android/binder/rust_binder_internal.h | 2 --
- drivers/android/binder/rust_binderfs.c        | 2 +-
- 2 files changed, 1 insertion(+), 3 deletions(-)
+ drivers/android/binder/thread.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/android/binder/rust_binder_internal.h b/drivers/android/binder/rust_binder_internal.h
-index 50a50df14c77..6128cc61035d 100644
---- a/drivers/android/binder/rust_binder_internal.h
-+++ b/drivers/android/binder/rust_binder_internal.h
-@@ -14,8 +14,6 @@
- #ifndef _LINUX_RUST_BINDER_INTERNAL_H
- #define _LINUX_RUST_BINDER_INTERNAL_H
- 
--#define RUST_BINDERFS_SUPER_MAGIC	0x6c6f6f71
--
- #include <linux/seq_file.h>
- #include <uapi/linux/android/binder.h>
- #include <uapi/linux/android/binderfs.h>
-diff --git a/drivers/android/binder/rust_binderfs.c b/drivers/android/binder/rust_binderfs.c
-index 5f020226720d..0e5db7bb7a28 100644
---- a/drivers/android/binder/rust_binderfs.c
-+++ b/drivers/android/binder/rust_binderfs.c
-@@ -668,7 +668,7 @@ static int binderfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	 */
- 	sb->s_iflags &= ~SB_I_NODEV;
- 	sb->s_iflags |= SB_I_NOEXEC;
--	sb->s_magic = RUST_BINDERFS_SUPER_MAGIC;
-+	sb->s_magic = BINDERFS_SUPER_MAGIC;
- 	sb->s_op = &binderfs_super_ops;
- 	sb->s_time_gran = 1;
- 
+diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
+index 4ce6fc533203..71cad241acb4 100644
+--- a/drivers/android/binder/thread.rs
++++ b/drivers/android/binder/thread.rs
+@@ -1075,7 +1075,7 @@ pub(crate) fn copy_transaction_data(
+                 .checked_add(offsets_size)
+                 .and_then(|sum| sum.checked_add(buffers_size))
+                 .and_then(|sum| sum.checked_add(aligned_secctx_size))
+-                .ok_or(ENOMEM)?,
++                .ok_or(EINVAL)?,
+             size_of::<u64>(),
+         );
+         let secctx_off = aligned_data_size + offsets_size + buffers_size;
 
 -- 
 2.43.0
