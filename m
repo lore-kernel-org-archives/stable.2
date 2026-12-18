@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797560928;
-	b=JYowvrcufa5v5zrRT+OOARxSqLBuj/jw9uRL1encHJ5qVdfvWgbUTO8l4zbA9rF78DmA
-	 9LHiXxvGoIbaWlXCbMrnA84ECrZ3NuS03+YxwfBFtNQqKa1wXN3iB4HXRdABs6oaeBeaP
-	 HHv+Vvr0jYi2jfrlt73FGxgXkxjtcN/40/csAYpNyLlJ6VZerVw6T4XsJrZbmKwsxLv+D
-	 +jowQ5VH3Q1uOhzkIcS+HCSTWDp3NBdcR6+iFoHtX4RtEnKX33bKflN5Veb56qbuSZ6mB
-	 zs+RBK9AA0xxX/7f6ASxuEpjgVQpA5GKhk90UqG6FmbGGVUUq05Wdepqk6DTx18o4Nw==
+	t=1797560937;
+	b=cEun1giYLhrB+/+tLnRS7G8uzODbTUS0HujElYXZAoUtzkYalhZcwicQjXFcE+tCr+RD
+	 2OfZCgC9AWLoxsL/mvsrtqWJZvaYDiJ1IfT563XwUo3GnLN37Tn8meikdrGSxtlh2BjTI
+	 u5fVr7kiuerp/69fWqsegbvmchvhU84AcfA321/O7DhFfsoaY/qJdTLTrKCsRz1PuZNFq
+	 7i1y8BLA5EH9itGMVMmBsq22MwlOBfXmrtNVLvQMnpypzopyX7iEsuPGOLSGC97Ng3CQv
+	 sUtqEnPylIpI//xa6QllWC3z1unA+qp3Utd4/d0YQBBWXhLNWm+GzwDthMklEH1ps4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560937;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
-	b=wN3CA1I39UlcjzpZZlNBsGLlrGr3AXBRJhMQ5DXQVIVkA3et5reZmvodgvpEWaS7KrH2
-	 1Vt1A0nPWcQ57/M6Gj4bqlX+yc2L2Ii3TzmrZvi4Vc5YTWNN92hcZGdpT7qSTD1IHWs06
-	 vh14QHkHVE19AiPHbst5FXoEqT2Uon90UCDjTdyABcrEYblSR1Nl9G6fg9HpFuYqSZpGx
-	 q/YUvFzvZQgDq3i1EQ2rS6V70rETBF3qa+NNizc14z290FRwGbMkKZVkLLPB6D1+bGuSO
-	 Mm6KkiYBi/a60wjdcWFX6e4QhwWupqSCEYljuHOGckoQSaH5INV4PpwfQFBTCrDSQsw==
+	b=FxT9mfDddKQrM9Ci+zTpdoeOYAiOFp7CJQmvKQrdYpU8B/JZ7RBHJ3hA+EdiWpX4gWBd
+	 xoSCgFumo29UtVzg2ui/0KhqiBjGug6BsuEj+SwvJ0dwovjTdRakQw/Qo6TiDijB9tY4J
+	 y5BWOFdaDugSXthRmvAv7kMpE4aTBldId3viGxWfXSJp55qxMpd98xkUxe4qAPqDuzkay
+	 TTbxwsxvY+Pv9cDvFT7g4iTyq4y2SQpTwm69r3ktX5isyAMS9/sZgaypUoFwNzdC8QNes
+	 8U0/Wodu54IoS/JK2D2o1nzu3p55BwLCWanyb3ZTGpv/n6rJy5VsYi5/52RTqA53Q4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8UtnfZ6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/RlQlSW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28A7606A31D;
-	Fri, 18 Dec 2026 02:28:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F2A606A31D;
+	Fri, 18 Dec 2026 02:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8UtnfZ6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B23691F000DA;
-	Fri, 18 Dec 2026 02:28:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/RlQlSW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B7CA1F000DB;
+	Fri, 18 Dec 2026 02:28:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797560928;
+	s=k20260515; t=1797560936;
 	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N8UtnfZ6DCJSt55Che3hZ6PZuqHJWDfo+8lmd04ADcxhTJDRisK0W42tdmzxS0hqe
-	 W7Vwqv4tQNoNdSoXWJKZwwzKzd5NrAG3FHQhmgmnP2KJ30f1COXseLTIDIbyfwWcc0
-	 atpOA0fzKa2QwFf9pYxa2BpPjx85DDfZW6IQDPvtRywdRbC4wp+vhNS9iJY2qeGT3K
-	 FVPoYbQ6EdgQ4dremCuSqSz8P90Rigp+ir5RwAQwJD+Qtod+DVDFmfX/oCLLLRfSHI
-	 laEi64+nKoIs99RaSvor0dpKochG8TWbgvd2oOT0yvEqdwKaYdRBQCE03uFdEI+kmb
-	 DNzBRENx5+ExA==
+	b=I/RlQlSWFEkhTXriAp/2CWBoPMQ8gi8ndTaUukniTTm7J1owjvE4Hib/WD+8MfQ5m
+	 rY903jfp87J+CW4imouhWceFKsfcsO9/AwyDGZvbNU3710K9CxXJMM4QGMkx/kOpXX
+	 APObyGFNFBsy0W601dS8GSnvzLAstbvZ3KqnaUD9Whr86htyBzlRUeJNUFVr6P138p
+	 T5NyTzPgLdZ5afx10eNbB0qp8Zq+VQxtWTunPYeTWDQIAhC7RiZGvR19TFg/G6BvfI
+	 gO16JesIwRNiaUU5Ovl7vx3MVOC3JDRHffHE4bKwOEb2MurmKSjJoZousC1B29iOE1
+	 g0ADQOgviCFIw==
 From: netdev-bot+sinfo@kernel.org
 To: Guo Zihao <guozh23@xiaopeng.com>
-Cc: =?utf-8?q?=C5=81ukasz?= Stelmach <l.stelmach@samsung.com>,
+Cc: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
  Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
  Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: 
- Re: [PATCH net] net: ax88796c: validate the packet length from the RX header
-Date: Fri, 18 Dec 2026 02:28:47 +0000
-Message-ID: <179756092727.3303.18121788340342476384@kernel.org>
-In-Reply-To: <20261218022406.136649-1-guozh23@xiaopeng.com>
-References: <20261218022406.136649-1-guozh23@xiaopeng.com>
+Subject: Re: [PATCH net] net: slicoss: make the firmware size checks match
+ what the loader reads
+Date: Fri, 18 Dec 2026 02:28:55 +0000
+Message-ID: <179756093569.3303.2232478466754215349@kernel.org>
+In-Reply-To: <20261218022405.136461-1-guozh23@xiaopeng.com>
+References: <20261218022405.136461-1-guozh23@xiaopeng.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
