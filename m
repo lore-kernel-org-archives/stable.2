@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588491;
-	b=zNN9w4I7bT48u8UEY4+QoXeznNuLEEzxZNh+XzIG9AMRVOT/5/mxQT8TfKx6/01I4Xcz
-	 3/h8buGLVmHA3Nkz+RH8SUHKqh4zMdkI7AA6ptiDMtxobRNlnkSEQ2D2LD+f1EFretgZa
-	 6NnqedfPPA5g+yRrp6bIhalUUSogFZopxUTsLI+ElPd+pH1iUjIcjsjMYkDs+gb+e83Jh
-	 a5qN7Vv2ST+kedj/cNGFI/7nFDCfu05lfZxFNTJEpnJ2a8Y6d5+KDTOOusQNgqz1MdGnN
-	 56JjUzPN2q51tcI+hIfQdE44KfVFZN1Zdj2GQHV4VrTUITpXzAQz5DBHAf0FyiBLLbg==
+	t=1797588494;
+	b=CzR9PPYNAtoXijOjJO2lRq//Ou1/0YCXLjGHMNX1SN5WQ3v6LsGjLhqfSgxRSeeNCE+h
+	 YET2xmM/+Ff3yWhhS9XRWfG/fbW15ionYU4F0BPCTSICWfrrz/DBssUPyh5UzGK1YVttl
+	 nOXGrL+BzroFa5Y/8MptCJplVcBs4B0Z8ir8H9RM0tsfHoUDlxZXFx8/Lhj+YW9YKl1yX
+	 qWYDVxh97AjNcXyTNEkUkpAc8BcQSTd/oj6dJejrkey8IK3T0gl3uIcfc8PxxYrDY7kgN
+	 6+jCIIZjP9fI7+Uldywn1L3LJIZJJsjX0vJd70e5AZSlwTCGY6SCgahbSYOhBq8Y6Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588494;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/OzYwmuWgPrnxaqeAOPsfuVqzx6dloTg3l6CbDzW6Gw=;
-	b=UJc8UrsElXxvAQDkXAyFQcop+izDkVI7mdn/0w7yrIEooeys9tCFL42RbGLqw0bvSWUv
-	 g7TVgZu+HD8S3GMu9KiVG4SSZoCcaOJNSSKnU7y+BEXYxpekG7elPkjhuaDUfNVavKMOP
-	 G56gYb9GwQS1Pe++OGvkHEgSiY3rQ+CbQ2fBWwrbEtKUGTpmP55INsQ9R2sQ8hxKL0qDO
-	 NSLJbYNccZRP/R68uZUZRS9FN0IRHfG1Dk3TcbImV1IN/pbrwMEaprs4iEE7WjREcwUws
-	 i42t36oIQSNtQVOGhIrIbkb/aFM4OW+idzEwBEsVyVnQl4epjOH/lB3/iXerCRSGB8A==
+	bh=AzOOg6/xXK+hczK3OoxWgmTme1FqV+DIxwuqCIwapqM=;
+	b=tlVeNydQoN7xI4Es0Dc4CQGscefEpnKRR79DBQqS+KB2iIxy9QPiuXiqJnFu4HfTnwkX
+	 YX8DOFmQzi0r2xJib9d5veo7o5jdUMjNmw6Hz04Avm7qXlIY7I+ztO5MwOI2rfdUIFgn1
+	 Cpqt6NywHFr9H/a/hIMXzfgz+wp5KP7oMDCeYfiXO9RGvbqdGvqSi0yMG+ch4olkSJqOE
+	 Xep9PCHWJMOYF9hG17BfRYCq0F/bgxt3+dwbs4rEYS1+eAcFg1txV+7DgLz/ay/ocdUIc
+	 TXat2qNbIlS7sMHvXtzhPHIpkwBgMdJX5nRi2aFgzMtvJKsF2gbVHKQb4Hc0cwzNbPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bqGRloPc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLQupKzT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18EA2606A334;
-	Fri, 18 Dec 2026 10:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21764606A334;
+	Fri, 18 Dec 2026 10:08:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bqGRloPc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EB6E1F000D9;
-	Fri, 18 Dec 2026 10:08:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLQupKzT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A26E1F000D9;
+	Fri, 18 Dec 2026 10:08:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797588490;
-	bh=/OzYwmuWgPrnxaqeAOPsfuVqzx6dloTg3l6CbDzW6Gw=;
+	s=k20260515; t=1797588493;
+	bh=AzOOg6/xXK+hczK3OoxWgmTme1FqV+DIxwuqCIwapqM=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=bqGRloPcFdwQybOi/h0Z9GXD/I5kgKeAfnZBPUeDgmcL9ks9LlCGppF+YSF3eQSF8
-	 +jTjzdvuX0i7erlnuFD5AsWeHMTELSNOb+FGN8Db7p4Ot8JsGwVNY2RrlkX+9XrIb8
-	 dnyPCdvZN0snzzyg5FGnCMygCURdzu7D7MIohK8QoEbO/+VXMrMnx8/aX8vjnSK+md
-	 9vhKsZ4/WlHSVqpjmsgL97W80ZuvFY6gBdBX/8jh/1YKjshZzVV9uSiiIWmVXGSEer
-	 TlwSHBzqLiAjUFsLd9n3pZnjWXc5i3BW+JCLarIcOai9qa/k9aLvWpX+feIllRivfE
-	 4djW8haBMbvjg==
+	b=oLQupKzTfS3Ce1wewmTVZ9nbz5U2IKXXUbIj2xnGFjiwn6s1a8hIpMUDcGohR+OZO
+	 VVMvoDvzBY0CClkt6DMdw65GQyyOm5UWOom/bc6Tkupejd+dT8k3BXO9E7ZNiBsTEe
+	 0Ay57Be9TyCmwjK05+/RqGDO69ZNZBLFan1hkQUgY29EbeS3gbZdW1LemUB2GER00S
+	 35m9Q/L7pnybdaYdkBC9QSPvKsfPOS1fembm0TyDZ/4h8gn1BELYiv5WmEdJ31tXLS
+	 IDf7nd1QXvnMXqYfz7FWi5aGsqkBr6pWVGD+NuXRWFWULOMlWBkPDLOlPbghhOzXey
+	 MB+gL7LEuhNRQ==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,44 +51,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 04/10] tee: qcomtee: Defer tee_device_register() until
- probe initialisation completes
+Subject: Re: [PATCH 05/10] tee: qcomtee: Release callback input object
+ references on early invoke validation errors
 From: Sumit Garg <sumit.garg@kernel.org>
 To: Lee Jones <lee@kernel.org>
 Cc: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>, 
  Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
  linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org, 
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261211104200.3403178-5-lee@kernel.org>
+In-Reply-To: <20261211104200.3403178-6-lee@kernel.org>
 References: <20261211104200.3403178-1-lee@kernel.org>
- <20261211104200.3403178-5-lee@kernel.org>
+ <20261211104200.3403178-6-lee@kernel.org>
 Date: Fri, 18 Dec 2026 15:37:47 +0530
-Message-Id: <179758846735.13118.11528336203569545864.b4-review@b4>
+Message-Id: <179758846735.13118.13565634679525132935.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=754; i=sumit.garg@kernel.org;
- h=from:subject:message-id; bh=z/bt+wj+GUfBeEgXD1hj2MbkukwRmslQKHzmESn7gJA=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVWf8ss8k7udeDfX/CJZ9PfR1XOGZE7VzfmKki9f7kt
- g6vfK2mjlIWBjEuBlkxRZbUr9+mbRP6VxtqdYIHZg4rE8gQBi5OAZhIzBOGv7KWXru5uTive3y8
- Zm/i+mhO2oenkZue3351tyQpwX/XYR9GhhePZojxyT90tIu/2XVa8Lx+47vdT1fsnZO//W30WcG
- ti5gB
+X-Developer-Signature: v=1; a=openpgp-sha256; l=771; i=sumit.garg@kernel.org;
+ h=from:subject:message-id; bh=y/6ycz6AttkAjyjTIltRQLHeZ2Q97w1FFMZmkmg3QVg=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVWf+86Hqdut1ri3Krmea+PX99C1Xqd188X+hWtEMpc
+ gqnRZRpRykLgxgXg6yYIkvq12/Ttgn9qw21OsEDM4eVCWQIAxenAExEbyfDH95JJmflCqK4i598
+ F/9xjumA6a0njy5qHu14Eak2UUhN5Swjw0ODawG6/mElnx92ml7dP20O4/+Vi3w09r7QXrDrd4r
+ EcR4A
 X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
  fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-> qcomtee_probe() registers qcomtee->teedev before allocating
-> qcomtee->wq, opening qcomtee->ctx, initialising
-> qcomtee->xa_local_objects, and querying the QTEE version.  If user
-> space opens the device during that window, ioctls can dereference the
-> uninitialised workqueue or xarray.
+> Callers such as qcomtee_object_invoke() transfer ownership of QTEE
+> input object references in u to qcomtee_object_do_invoke(), relying on
+> it to release them via qcomtee_qtee_objects_put().  The three early
+> -EINVAL checks in qcomtee_object_do_invoke() return without calling
+> qcomtee_qtee_objects_put(u), leaking those references.
 > 
-> Register qcomtee->teedev only after all driver state is initialised,
-> and close qcomtee->ctx on the registration error path.
+> Call qcomtee_qtee_objects_put(u) on the early validation error paths
+> before returning -EINVAL.
 > 
 > Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
-> Closes: https://sashiko.dev/#/bug/linux-3f8363f0-a31c-45d7-93bd-4688fa9eb7f1
+> Closes: https://sashiko.dev/#/bug/linux-37b1a606-d2f0-411f-bc35-04267b8f4624
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Lee Jones <lee@kernel.org>
 
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 
 -Sumit
 
