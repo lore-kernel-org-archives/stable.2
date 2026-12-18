@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598384;
-	b=ERR2B4UtjrKR76eqxzmHn6azcvv7nxhwaUd1PXOJXJAupuD9etlgBg6cmU1NO7n2wJUw
-	 jCpBpCjmnT+DAnNAqYo4MDCdCsdOVEmNwNy3T5DPhoRksKJNgBB1OeiwZLmEBf9W6tdup
-	 NFxhUuSqlJ2cMYh4wto1tUnLx8nCk6l0aeO+DtRyMUkID5KCacMIa0VpvyeYwa/evmYJQ
-	 pLlJ0X0PuPI7JCuoGI7AQ8XjRLD8LD5zSn6hMhWtidP/oQhFy9A3HsIWd14SW41JyFQ8o
-	 5B6v586fevb/cORPXo5TOVdIY+EjovfHdIezZn+R1nxXAhXMkqUAeq6hpbOfYZ6zOPg==
+	t=1797598391;
+	b=xJjewG+zpMuA2mW1c8s98XPxwZ5iY2umR9fYFfepIVocVTMeD/sZMfwcKUcZjKUuxtoq
+	 5sMXYFrx16z3T3aGG8K+LxMwLuhqlEZJQ6+zHlqX2skjzffuAlRIgtF0vUL0DeZZ3pcho
+	 XToANbOwwkeTyz9AV5MkamhawAefawNdqnPyts37AlUbiUzaWBdK+RRHZmFuzHYJP1IT7
+	 XuFk1Xjg96GTo6zGSO1POLlpa4zaW7GnAVTZf9Ha97YnHIbXmytsQB4HUsaQsTGbvwt2e
+	 gFCvLee5mDTeehgPMgcEacqi2rSCrk/Kbrt9eJdWNZtovQ0xSsM9i5DSpWgS+DSbO1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598391;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1wMwaO69UXIviK7jDRzTOkoWbvUR5avqSIFkw3wUohM=;
-	b=vW+ejsIoqOIWf4SigKf6AxMBoMP65u5H++ZdmEehgF2oS8pREoiD1uZIT3PNY/5Z3Qix
-	 csjPFSGOzmpobTneUlXFfi1IEpaG5BXqH9M5p3yXb6iDpiV0lCio+mtkCSNXchRk/w30f
-	 O1p+MZzmL14J5QEW7jrJPrdADUbNBjw/yPnFSK2xFzKPPLdmW2cxU4ezASJhBr26ms+5e
-	 OJTS6Sio3SqGm3Q6LVzIGJLhhomrv20O179VGu9Y8NK2FmdX8gaxW5zp9OlExye9TCmP6
-	 b25ttMR+HnUC0NBke/KM3q/rhjGbFR3qu0sAq11O8tyTz2lByoCKbs64Knp37j69BrA==
+	bh=PjqZqy9SccDYiXHmcOPori61NilhVkw1k1NwCG6tzH4=;
+	b=jlZKa/UsrlEr4DAPNNpxGKH2Nx8McwgROWQfomg6MgPXnA8iXMqz/tha5axxlmVTOPa/
+	 9IB6/hS8C1JxJnUhbpaQ9OCGpumn+VOin7UZWA1f0hy7Qit29lsx2h46Z6tw+Ih7kkV6T
+	 JGw/LW+0DiiTXQgwA2v+uKZWGGZWNHQtJtF0iF5tkaUB1Gfvst4eGCuvKvMY6GVf1yvzE
+	 E+qbM1BAurU8KJ6AR67Y6q/6H4bJLBCzIIJueoyKKa5tCsiscL3LwbOvJuvt7l6nZjZil
+	 chW0AxtJ7amyGv1nHpudBnq20szNguXapnyrribSCHu0NrBbbumK0oNSU3Jky2sQSDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVObBw38;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgcAAgd+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4EFF606A699;
-	Fri, 18 Dec 2026 12:53:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E66B606A687
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:53:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVObBw38
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93661F000E4;
-	Fri, 18 Dec 2026 12:53:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgcAAgd+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33D251F000DA;
+	Fri, 18 Dec 2026 12:53:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598384;
-	bh=1wMwaO69UXIviK7jDRzTOkoWbvUR5avqSIFkw3wUohM=;
+	s=k20260515; t=1797598390;
+	bh=PjqZqy9SccDYiXHmcOPori61NilhVkw1k1NwCG6tzH4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VVObBw38WWdwanXTNwO5Ai1rQxYGns7jGM91U0W1U1Z25/ssGhNIyf8RjmM9IJdFn
-	 hKuejDTIfJw3bCp5tQIAc7fiZGxSH6FzFFSrM/tmVkRnIKJPLUEPfVlJbKP9cwxIdd
-	 WQ3+H/hslHLCS1rZQP0T65fhGe2lpM4xfY5t2tb3Kh+/AxgCVyw30OUVDYeALafO2S
-	 SuLvdJxEU7NAVjbDIsNCSzKN4J3m7vS+48wCNKQl/wcMETxHSgeIN41niBfhhGTZyL
-	 mR5t+L8MLXVQDucT5zXM9Rf+yGTd0IeTAatdxa8uHckhiV8O7u6AHyRAmQdidTKjYH
-	 q9jPiNWzKnibQ==
+	b=mgcAAgd+dAeW5BarSVkEH24DCwf0MWdekw/C+a7hlPKiFKa4o7BiaH0s4esSnmLIb
+	 nDXdRA8diNJAtbdDPiUMii56F4fduwfPErlHx9Jggjf7QFa1rUJFeC19siX5T+YHeJ
+	 QxgnPeHHWV4oDP/6G7nqZMR3SUY9VDv/l2vtoAIFD7a0/h4iLyHTplV/XUSs922spo
+	 5GvcZnCPYqr67e8YhVbqLqSai08j8fzVE4PnV7HvAS57zZx1sL215H6obFnnbTw8Tq
+	 htlJBFUscDAHrHrzOvanmuyDi9YpCwSzrXVObwhiIxNhIDz8jsfT97Cqkkg/Oee0Sx
+	 xnK9H22dVbPdw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	linux-raid@vger.kernel.org,
-	joseph.qi@linux.alibaba.com,
-	yunye.zhao@linux.alibaba.com
-Subject: Re: [PATCH 6.18.y] md/raid5: clear bio status after waiting for reshape
-Date: Fri, 18 Dec 2026 07:52:20 -0500
-Message-ID: <2026-12-17-1-daily-reply-0002@kernel.org>
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Yuan Chen <chenyuan@kylinos.cn>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Mark Bundschuh <mkbund@amazon.com>
+Subject: Re: [PATCH 6.12.y] bpf: Hold map BTF for the memory allocator destructor record
+Date: Fri, 18 Dec 2026 07:52:26 -0500
+Message-ID: <2026-12-17-1-daily-reply-0008@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com>
-References: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com>
+In-Reply-To: <20261216231257.665790-1-mkbund@amazon.com>
+References: <20261216231257.665790-1-mkbund@amazon.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,18 +63,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> This is a stable-only patch taking just that status clearing. It applies
-> on top of commit 418b3e64e445 ("md/raid5: Fix UAF on IO across the
-> reshape position") queued for 6.18.y/6.12.y, which replaces
-> md_free_cloned_bio() with the completion wait.
+> [PATCH 6.12.y] bpf: Hold map BTF for the memory allocator destructor record
 
-Yu Kuai, Song: could one of you ack this stable-only form for 6.18.y and
-6.12.y (this posting and its 6.12.y twin)? It is three lines from
-661102bb87e4 ("md/raid5: split reshape bios before bitmap accounting"),
-which can't be taken whole since it brings the llbitmap reshape bio-split
-feature.
-
-I'll queue it for 6.18 and 6.12 once an md maintainer has acked it.
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
