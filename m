@@ -1,64 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593891;
-	b=vLni1/6UjeW5RW7bwp2FXrNqusfiIZY3vx42cMm/oUhSlxabK0hmZ+CGulFR8c+oA2ka
-	 bJeFILdvpTVD0OlTojBSPVlb5jHRHObuTald4GpG7lYXC6T4IAp9n4f4SxyOw12z0CTUl
-	 b5/wIGxHtx5EAnYLMVDbP7Ui76w4pqmQSV/OPs/Bs2OMe7R4Ix5e3JTQRAcpajH7hDDj+
-	 +AFTVybxBCoe3K/3WVfHwmm7Y0RPAXMFdqA8hSR44xPsSh1sffnvRdKCdcTNY4QAlJsby
-	 HEKPPk4CgNbsK2GMEeWBNJImNVvKIl4g5Rf4I6Cd5L2eGzrP6HkUobQR3AJ+Fu00Eyw==
+	t=1797593973;
+	b=UmRnB5GV1p+vQT+pt9Da4AyTLuusvGJ/tL4H6GNQGBnBGGYEyzuEDvV9eL8EdaPW3XDL
+	 wkFnaG6l3ZBGQlh4qYpkFIUiXbE1Rib9hB/tnkGvon/HAXXmylIIWAnO+odffuKcqQp8s
+	 n5C8uVku9sSQa1fhzMsruTKPQnOeGVRusTlw1/rHbEToPFjcIHk2SAEu7cS6BXj8T2co0
+	 ZhNoglTnCr6kG1bnx+4JmG5odrn9guW+DG05pCdZIVZx2cv07VbcXHqedoEgGZwKqvW3h
+	 yOCS8PGLLTqx7fKwi7/cvzJE5RIFmNvMC4/x2s08Qkv1yGTMtdzlCmEB5zQ+4Ww0Amw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593891;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=7jGMf6q3jzzkfEjAg/TRqxPbL1C7QuJmKCvCbApIzWg=;
-	b=gxTll/nHcEcQKFSBdbV42jp9YS1lV+iLtYPeBrI6nDo7M5MjxHY8Q3VRMe2E7VZIUcsq
-	 Tc5YtJTtWtHKT4nNXmDZ7f49Bm6HUmt5bcOWu26A1Nbz8yvPM5MWyJdxJAnAl72jhkOd1
-	 oF9r9V0KQC5WE2BKvIt1YLwtbtgfi4ZeNrmlxcpB/1XyGw+ybYU3kVGrwRDK0a06bDnhS
-	 1GYP004dynycHITrJZZN0KxZLTllVhqsFpJjP+rb0LuEWCOV/yeuCalCBoKinwQwi7x81
-	 RMovmOBKZ3xfTt8dM7u5GotjhaTz1nU2Slq3gNXVv9eD6PVKlg52cK+pRT9S8pGYBzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593973;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rSeZ68WizmzsVV9wh1MCwS99DzYMDhRym+wDowuEk2s=;
+	b=pnijh9GUIFiNgtwJpWBYVyZpetkrN0nVyjsvN19vuj8MiMUnHe9Q8ybc3+N/UmaNSc3L
+	 Sw2NLKUlyseRRHNj5MHatdWJR/aAWl4x3+Wdlj4YGw1ufMyBwa2yfRTlHIV6xQTesCpUD
+	 OBonWFZ+S/6oSbB5cZLKwP+UZC4t+asj1c5+GdmWhI7jMo4Fmo+cTniEds0l/lyoy1H9C
+	 qylOeHafE1OUO5c+g7sB7ji7/TduaCmJs869Xg2IIueYwPdLvKpnBaBzH5qSqTW69QFyW
+	 BihTQYXE1UzNLjTjQeLUOR6M7Vy1Xig7heBeD9YVeDUrmJVRnl6S5bStqZYQHksh4sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dYyAbgj7;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=yqZkIZoO;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UXw89VO9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D52A606A32D;
-	Fri, 18 Dec 2026 11:38:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D52A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F20E606A334;
+	Fri, 18 Dec 2026 11:39:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dYyAbgj7;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=yqZkIZoO
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797593882;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=7jGMf6q3jzzkfEjAg/TRqxPbL1C7QuJmKCvCbApIzWg=;
-	b=dYyAbgj7Zo4pUVatj57ApBrHN54SMBmYUDBPItrcDfc64WeewAKpi94cRbmO2kWQ4O72Dg
-	PGqGnecC4+fajmq4LG/ARKOFCoWOozDPZzkjjITJjVYgzTPI3D6d/3VYaSeKPipvGalE1U
-	1fvVjYqoBWZ0IijAxIDIcrZmIcOtLGPsIEYJ5zsjYDvGAzXhQcqjIIfkzfbxI0ImOdyygh
-	FM+4QagA4ESjrVxz6RXAFjS1Aj7KVgQUK3Ey6SeQHZoKPZe0VcZ/6rAp/h/gzwiM7xLjEa
-	qnrhw2m/Ypkf7tKN4e22brb3Bdz97d+UfC8VhWjthmnqYkAajFLM9LfUCSU5NQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797593882;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=7jGMf6q3jzzkfEjAg/TRqxPbL1C7QuJmKCvCbApIzWg=;
-	b=yqZkIZoOsysyK/XwAa23ohBPxlQVMxmBv1g612FUpCkFucfgNmJ1cM3tPp1JAHyRLAnJMX
-	N0gcKfDkXm+oo7Aw==
-Date: Fri, 18 Dec 2026 12:37:56 +0100
-Subject: [PATCH] timekeeping: Validate the offset for auxiliary clocks as
- timespec64
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UXw89VO9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D041F000D9;
+	Fri, 18 Dec 2026 11:39:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797593973;
+	bh=rSeZ68WizmzsVV9wh1MCwS99DzYMDhRym+wDowuEk2s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UXw89VO9sAJZEWHPxY3QT71DzNIfPsHIbF6mi4oPy9QPx8RKayO2MCOyw5P5VMY7D
+	 slGWYHR392RnBSMGkPqtdLREMta3YMranPpRf1VP/x38CFu6x7VatZR6VF+IqqFrtQ
+	 e/lsihIix6i/nckJQ3xkEqnLpRxj9IO+0QAnkvGE=
+Date: Fri, 18 Dec 2026 12:37:52 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, shivakumarmar@google.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/1] usb: core: sysfs: return -ERESTARTSYS when device
+ lock is interrupted
+Message-ID: <2026121834-dinghy-rentable-c0b4@gregkh>
+References: <20261218112838.3341286-1-shivakumarmar@chromium.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,90 +57,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-timekeeping-aux-inject-offset-v1-1-4dcfd1140947@linutronix.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTtgZiHFq4iLNPlTRzEtmVQKp
- Xc31eW3eG8jQ1EYXbuNCj5qOuUGd+ooPHwewRqbSc5yceJ6rvrGC5g1j+yXlTU/ESpPKRkqeyd
- BYnS9DIHaYy5Iuv7+t/vftgxHcUxp37+RF6rOgQAAAA==
-X-Change-ID: 20261218-timekeeping-aux-inject-offset-a12c2dd182bc
-To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
-Cc: Hungyu Lin <dennylin0707@gmail.com>, Avi Weiss <thnkslprpt@gmail.com>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797593880; l=2696;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=ScG1/abrSXIXxFBNsuDY+Xnr7Lu/X6yOfcG3zwbyNzE=;
- b=0+OUXf8gXnDV5UpdCXOcAUAkk9Y6/il+ROxX4TJscaC/SA3tQYbS1/JtjjU4oC1Y3Gqm0NUyg
- 6vfmTlshFJGBQEg6yKrDIUnA4zjzoY828XaVi+Jw6PTr7KLLt6yVJ1r
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218112838.3341286-1-shivakumarmar@chromium.org>
 
-The injected offset comes from userspace as 'struct timespec64'.
-ktime_t can not represent all values that 'struct timespec64' can,
-so timespec64_to_ktime() may produce bogus values for corner cases.
+On Fri, Dec 18, 2026 at 11:28:38AM +0000, Shiva kumar Martalu Gachanti wrote:
+> USB sysfs attribute callbacks that acquire the device lock via
+> usb_lock_device_interruptible() or device_lock_interruptible()
+> currently return -EINTR when interrupted.
+> 
+> When a userspace process (such as usbguard-daemon) is blocked waiting
+> for the device lock while another thread (such as hub_event()) holds
+> it, entering suspend freezes userspace and interrupts
+> mutex_lock_interruptible(). Returning -EINTR prevents the kernel from
+> restarting the syscall after resume, causing userspace to fail with
+> EINTR instead of transparently retrying on thaw.
+> 
+> Return -ERESTARTSYS so interrupted sysfs reads and writes can be
+> restarted automatically on resume (or converted to -EINTR on syscall
+> exit if an un-restarted user signal is pending).
+> 
+> Fixes: 7dd9cba5bb90 ("usb: sysfs: make locking interruptible")
+> Fixes: 4e0197fbb0ee ("usb: core: sysfs: add lock to bos_descriptors_read()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+> ---
+> v1 -> v2:
+> - Include all 13 -EINTR -> -ERESTARTSYS changes (v1 accidentally only
+>   exported the follow-up macro backslash alignment commit).
 
-Instead of validating the argument as ktime_t, do the full validation
-on the 'struct timespec64' directly and convert to ktime_t afterwards.
-Use the same logic as the non-auxiliary path.
+Please slow down, at most do a new patch every other day or so.
 
-Fixes: 2c8aea59c206 ("timekeeping: Add auxiliary clock support to __timekeeping_inject_offset()")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/lkml/20261209222638.86697-1-dennylin0707@gmail.com/
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
----
-With this the commit c1b96ba87e3c ("timekeeping: Refresh auxiliary base before
-offset validation") could be dropped from tip/timers/urgent.
-
-Also supersedes https://lore.kernel.org/lkml/20261209222638.86697-1-dennylin0707@gmail.com/
----
- kernel/time/timekeeping.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
-
-diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index ad8bae9f1dfb..c41b0530c644 100644
---- a/kernel/time/timekeeping.c
-+++ b/kernel/time/timekeeping.c
-@@ -1775,21 +1775,22 @@ static int __timekeeping_inject_offset(struct tk_data *tkd, const struct timespe
- 		tk_xtime_add(tks, ts);
- 		tk_set_wall_to_mono(tks, timespec64_sub(tks->wall_to_monotonic, *ts));
- 	} else {
--		struct tk_read_base *tkr_mono = &tks->tkr_mono;
--		ktime_t now, offs;
-+		struct timespec64 aux_to_monotonic;
- 
--		tk_update_ktime_data(tks);
--		/* Get the current time */
--		now = ktime_add_ns(tkr_mono->base, timekeeping_get_ns(tkr_mono));
--		/* Add the relative offset change */
--		offs = ktime_add(tks->offs_aux, timespec64_to_ktime(*ts));
-+		/* Make sure the proposed value is valid */
-+		aux_to_monotonic = tks->monotonic_to_aux;
-+		aux_to_monotonic.tv_sec *= -1;
-+		tmp = timespec64_add(tk_xtime(tks), tks->monotonic_to_aux);
-+		tmp = timespec64_add(tmp, *ts);
- 
--		/* Prevent that the resulting time becomes negative */
--		if (ktime_add(now, offs) < 0) {
-+		if (timespec64_compare(&aux_to_monotonic, ts) > 0 ||
-+		    !timespec64_valid_settod(&tmp)) {
- 			timekeeping_restore_shadow(tkd);
- 			return -EINVAL;
- 		}
--		tk_update_aux_offs(tks, offs);
-+
-+		/* Add the relative offset change */
-+		tk_update_aux_offs(tks, ktime_add(tks->offs_aux, timespec64_to_ktime(*ts)));
- 	}
- 
- 	timekeeping_update_from_shadow(tkd, TK_UPDATE_ALL);
-
----
-base-commit: c1b96ba87e3caaa701d6dba254e58db7cc3c99be
-change-id: 20261218-timekeeping-aux-inject-offset-a12c2dd182bc
-
-Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
-
+greg k-h
