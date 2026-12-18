@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578607;
-	b=QzxnwhE/aUdgzjvQM4xUCxGRiOdMtAQvUe+4DUR2JCSqoY483/qM9Swmd9QxyURYhmQL
-	 C4w+DifDm1MCTw73bhFKwac0dXG5fYVsab0d4vtzz1tYOPoZhaEBvbLzHSe7jw3Nfa1VA
-	 z8SwRLudKB5zKOm8I++7ZwTc9ImWJLhwGwFXhTKXxUB+4lD0p2oyJ2nfb9HUVGSFaN2k5
-	 IJxFx8CbfiUSRzs39f5YHRNhszBKmJdqwTTdn+BuojBU7K+/1qXKI4SNxKo7JlHgnFOM6
-	 CP0Dx2WYshjuPT5LP/Y5l7yyIcTgZhzk9oX/tcVLRBjK0qbOff70zuT5ebGgMm6WUiQ==
+	t=1797578771;
+	b=fw72cvJHdISieEj0+ggYyiDhebPdP5r8FpvIqrl28AeM4929RkZ+EyV2E7uECkHuJzNc
+	 g6lva7amL9nstUxkiRmYK5ENA4GHVqYIOfcxCQzZ5FLiC5Q4TTYNARn0CaTvijwKnF2vh
+	 0Jb+cQy+kbTCHftny2FJPmQnFP2TMRRbVc7x3AM7kSFk14Z7hbb7HvxVQj6REsiF3gmX7
+	 swlkVW+gkM84xykDHexBrSCktIZZgmQWS3EoO5Obr601kLcWoDssumBo2vtKO421uFdAN
+	 xDrdfkHVIX49iCd+dP2UZbxH/N+pib7ul3t8ptvj8gTQLM5F+Tw2Syp6II05chPAoNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578607;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=jY4CACr/DWqxOiqy9MWd7znKrSrPHiH/Ewpu78sw0vw=;
-	b=NK8scfcnwFJaCV7SzlWxxt78bSfXpMBKELWW0Gxq8vXW8evXcRaJ8Sb8hZtQVQ/fao8a
-	 7gVs0k3rPPfmTvZ/e1UnYux7FL1HQLAfb9+jgJHEFgxduDncqT2voAhVsCI/2kvGITU3+
-	 DGh1dHrGFoLHtfWFGPYDfuCLVMPPSgyePCS+wwEVXnpR9T2z2+Pu+fPjcqlcVQJrHOKkB
-	 oIHnOyiIDlSlHZ/yZX3yRG9iHDXpOPUk4Pb5iiXMSfqSHBROFQvqaW3UHJekAjQtn+lZn
-	 14DeTIxxhaKQhvtbjxzD/HeyjxtoPAyOVDQxX3zktS/iXBTEpQSbdqORFjkIqKkFtHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578771;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zcRJiu8HZeKluI5a8zQPUbcxdP5I4vUsQ85tn0Og6XI=;
+	b=UjW1+Ic+r44NX7l03rkQ4e+VUrM2uO4nRxa4pVbYt8qPBv12qVg4NW9rCuT5kJvDCdkq
+	 N2jVlLY4E9JzBTp6BuwmOSrEjLP2FQVPuR6e7mrlT3l2nmXLYBIy/qLiseExW9QLPr3Ak
+	 hOkCthzPKX2W09yRtqy28y/NuCUwzkoDk57zMnoy+qBWd1+b7Zr9GxVcK6BSIeCK4tfAM
+	 Ok0VZ32g0gzVT3rBqxI072HlYwpQNak+MukMSmf5sDtaRZbxmf5pqVnNdavccJ8P+t66p
+	 ICOha99GU1eLx6uB2knvT5EAW19WUBQZDgcN6eXL3bMz1HgNbOS6d8MmXlmIVb3lqLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ulaPRrWO;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LSSNhky+;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6AED606A685;
-	Fri, 18 Dec 2026 07:23:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6AED606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCEE5606A331
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 07:26:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCEE5606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ulaPRrWO
-Received: from killaraus.ideasonboard.com (2001-14ba-7086-3000--a06.rev.dnainternet.fi [IPv6:2001:14ba:7086:3000::a06])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 16B9A73E;
-	Fri, 18 Dec 2026 08:20:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797578434;
-	bh=ptUFvXZt+TNsSwVkvdgzLAHKMYgpYzl5lEGi/enyS64=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ulaPRrWOdCeLKu3qiiwSxBHWTO2028fPu2w3rrvmyiD6XjZS79wtvl3V2tjy0bC/z
-	 LaHfAOUPkxierP8I/Z1EuGQ8hwxklyrk+aziQPQnoSk72dvA/ApLNvaNZpcFGItQLk
-	 c1hQgQZFE9KhxsdLgBeUHAELxZrppyJ1iDungJ9w=
-Date: Fri, 18 Dec 2026 09:23:24 +0200
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Keisuke Tsukuda <tkdkei@outlook.jp>
-Cc: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>,
-	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-	Dan Scally <dan.scally@ideasonboard.com>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [PATCH] usb: gadget: uvc: handle SEND_RESPONSE from 32-bit tasks
-Message-ID: <20261218072324.GA1065684@killaraus.ideasonboard.com>
-References: <20261215010028.65069-1-tkdkei@outlook.jp>
- <2026121724-brought-edginess-0104@gregkh>
- <20261218034002.33549-1-tkdkei@outlook.jp>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LSSNhky+
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so11176295e9.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 23:26:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797578769; x=1798183569; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zcRJiu8HZeKluI5a8zQPUbcxdP5I4vUsQ85tn0Og6XI=;
+        b=LSSNhky++Zulgzo59LGRDJgIo2T2rPfU4C3+xRrlxIjYkZqpuhEyQ/Cp0yI7UjGCp8
+         TLX2AseJmz84w7ZHMZv9dU+jEhmPEGvKKhRF2UI6h0Crm+YWmYTlVoqwPZHveTvyBi3b
+         UUlAd6nESkB812wVABJrJ+uT/oEA+7nQb7jtjauafc+iXVBKFqvPyrf/05qtwpVvQeC/
+         J9SmZrEIhatLqEbgVRIEeLHE2kG5cwN6DqhJsuL/uxClRTs3P6FHbFqN9eqMTE3P2Zi6
+         Wrm96pWmhxA090fG8PRWiWnVOij1RDjAYak1hW4ILaXOVr3+Tk9LMxKCKMh+SWjFKWIy
+         kM7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797578769; x=1798183569;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zcRJiu8HZeKluI5a8zQPUbcxdP5I4vUsQ85tn0Og6XI=;
+        b=RusxCkGYXLZBKjx2oFV/JQ0Klmly6VvPEajTOe71ACHKF6RWHgCiBZzIMVSG5+QO9x
+         U48DwAY/Owx+8DLM8Kb4tSLt+o44wKCdByiLwFkyGUB2r0zPXz0MwO6Az3gg6dKEDrZt
+         ltfPrL0sFGtkNSy8s4rn0t27vvv825nJ77FQVh4CsyfkmJWIB2/muCg+NsMAwI4Z3ZAE
+         pJ61KpWMFPEDXHdICCmlNFtN5WLxeSBO03kBPGu5ENrfV+vF9fGXDJ1+gX84vSTYlVfZ
+         GE7GMWWdB1wIb5mkAINcnae9fNC747+kMyRbA756/KT5+BvCcs/cHlhRvhaAvZTSOjUh
+         W6Pw==
+X-Forwarded-Encrypted: i=1; AL+hErE6cwt8qnmSveK3hTcfQQoY4mYz30ziEOTugpKWgdBmeDyn9gpUaESg5jaLVJPgkSznRDxTG5c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/iIwDVjerGiUZkDJ9/vT5NtZN7kDYtBlO9vXN61zqXTp1evhG
+	mJHQrRMlVbioNl1BEKIEJsVJwAth74jwLHDofgjwuE1rV+SwIp3Do0J0FT2xOw==
+X-Gm-Gg: AZFdTZeTvBPaEZ/mxM5+iByq2o07bpLu3/cw5gxptVEMCqtUCRcqSlI2So8Qt4iu99u
+	WfBDnDqgIaDBe2z/zYVnFU/isDR7bhzJKKUl3pMb6eiEUHtZ3xsQxeqtCP6RcL61YIu4IPDMhQW
+	0OGvr+ztq/TqDHby5N5lPov8L3EwwOTNaeGlValmlhHmRJ7LxqeQbJ+Jf3qoJtemz4WMLH63jSC
+	6d4FPesWcHCiuxTgQmWYHoqM98frK0UAm56wg6AliR0aPz2xlyOUJWHYGxff+v3DrIRbjtwnUqA
+	JHPQI4IGR8KPZLa89gpYH6J/qdOG5gekXeftr+m0VYWGnRYkuRaOo3QRHlFaJN6Sjy65L2xwN2a
+	zwLFoCj+tFI5rtYkdb8KGZDncgxRGh4Nknn7jHL+w45UT30AFYrPYvUi2P6HjYQB3qkavWhVicS
+	iP0svfNhNtGvNu+1icF/vW5Ao4evTMkfzDjPSQZiPtLy2otsQYCJSTsVad0J+uIS5yy3lvTWaKZ
+	pYf2iLNhEH553f1RELFJTEYZQyufdRf64B/og6Ktli4AzNgfq0B6u2HCzjdvNklb1Sug65HwdJm
+	WKiHQ3t27hrzRqGw4ml8IXKob/sZ9lGg0sbPuTabjv9gh5wpNt1C1waYYcWu94CkFmRzPpsVWc3
+	u7ssDUNs+M/lP3tYIS7h992GN0jcvKcLRrR1ynAdncyLDdTglpLYkKv4d
+X-Received: by 2002:a05:600c:828a:b0:4bd:8156:d080 with SMTP id 5b1f17b1804b1-4bd9e0b122cmr66250915e9.7.1797578768775;
+        Thu, 17 Dec 2026 23:26:08 -0800 (PST)
+Received: from dohko.chello.ie (188-141-5-72.dynamic.upc.ie. [188.141.5.72])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7ec72sm340067595e9.2.2026.12.17.23.26.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 23:26:08 -0800 (PST)
+From: David Carlier <devnexen@gmail.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	ipsec@lists.linux.dev,
+	David Carlier <devnexen@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: dst: release the child of an xfrm queueing bundle
+Date: Fri, 18 Dec 2026 07:26:05 +0000
+Message-ID: <20261218072605.64955-1-devnexen@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,52 +104,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218034002.33549-1-tkdkei@outlook.jp>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 03:40:05AM +0000, Keisuke Tsukuda wrote:
-> On Thu, Dec 17, 2026 at 03:49:24PM +0100, Greg Kroah-Hartman wrote:
-> > > +	if (cmd != UVCIOC_SEND_RESPONSE)
-> > > +		return -ENOIOCTLCMD;
-> >
-> > I don't understand why you are only handling one of the cmd options
-> > here.  Either handle them all or none please, don't let userspace be
-> > confused as to what is happening.
-> 
-> UVCIOC_SEND_RESPONSE is currently the driver's only private ioctl.
-> The V4L2 compat layer handles standard VIDIOC_* commands before calling
-> this callback. The check does not serve a purpose today, so I'll drop
-> it in v2 and pass commands reaching the callback to video_ioctl2().
-> 
-> > And as this has never worked before, why add it now?  What 32bit-only
-> > userspace code needs this?
-> 
-> It affects any UVC gadget application built for a 32-bit userland
-> running on a 64-bit kernel. 32-bit Raspberry Pi OS on BCM2711 devices,
-> including the CM4, uses that combination. From kernel 6.18, Raspberry
-> Pi no longer supports 32-bit kernel builds for those devices [1].
+xfrm_create_dummy_bundle() holds the original route twice, as
+xdst->route and as the bundle child. dst_destroy() only releases the
+child when dst->xfrm is set, but a queueing bundle has no xfrm state
+and is marked with DST_XFRM_QUEUE instead, so that reference is leaked
+for every queueing bundle.
 
-Why don't you run a 64-bit userspace ?
+Use xfrm_dst_child(), which already handles both cases.
 
-> A 2019 commit in Android's Qualcomm kernel tree describes the same
-> uvc_gadget failure and fixes it in the V4L2 compat layer [2].
-> 
-> The gadget passes UVC class requests, including streaming probe and
-> commit, to userspace. I tested this on a CM4 with an Ubuntu arm64 kernel
-> and a static 32-bit ARM gadget application. With the unmodified UVC
-> gadget module, SEND_RESPONSE returned ENOTTY. The Linux host then timed
-> out on GET_CUR(PROBE), failed to initialize uvcvideo, and created no
-> video node.
-> 
-> With the compat patch and the same application, the host registered a
-> video node, read Brightness via GET_CUR, and dequeued 12 YUYV buffers
-> at 640x360 and 15 fps.
-> 
-> [1] https://www.raspberrypi.com/documentation/computers/linux_kernel.html
-> [2] https://android.googlesource.com/kernel/msm/+/7c768b0821f0a1f057adb69b6dc97de3914ecf12
+Reproduced in a VM with net.core.xfrm_larval_drop=0 and an output
+policy without states, sending 20000 UDP datagrams to a multicast
+address so that each lookup gets its own route. Objects left in the
+rtable slab cache afterwards:
 
+  before the patch: 20000, still there after the netns is gone
+  after the patch:    101 (the packets held in the policy queue),
+                        0 once the queue is purged
+
+Fixes: b6ca8bd5a919 ("xfrm: Move child route linkage into xfrm_dst.")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Carlier <devnexen@gmail.com>
+---
+ net/core/dst.c | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/net/core/dst.c b/net/core/dst.c
+index a1b58850d56f..6f0fd7f4ce2f 100644
+--- a/net/core/dst.c
++++ b/net/core/dst.c
+@@ -99,17 +99,10 @@ EXPORT_SYMBOL(dst_alloc);
+ 
+ static void dst_destroy(struct dst_entry *dst)
+ {
+-	struct dst_entry *child = NULL;
++	struct dst_entry *child = xfrm_dst_child(dst);
+ 
+ 	smp_rmb();
+ 
+-#ifdef CONFIG_XFRM
+-	if (dst->xfrm) {
+-		struct xfrm_dst *xdst = (struct xfrm_dst *) dst;
+-
+-		child = xdst->child;
+-	}
+-#endif
+ 	if (dst->ops->destroy)
+ 		dst->ops->destroy(dst);
+ 	netdev_put(dst->dev, &dst->dev_tracker);
 -- 
-Regards,
+2.55.0
 
-Laurent Pinchart
