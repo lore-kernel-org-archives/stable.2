@@ -1,54 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580338;
-	b=XXBoPU7QPHRWiZ0lhCexoL30pbBYrW54TXgbmsuyfruc47MQczWJtfaVA5rhGFN47ub5
-	 dS0/aADuuymUTCDqkkGi+rI+jvYxCrd958T+Lg4Mz1jhixusZ1la36Q685DNCScP6H6Vp
-	 61CgEWSTnCuqidQIBC2omlKHalmxachR4WNVQY7xu6Y6ujOkwl/3/+vi94hwi+j08pjxU
-	 sP9591y2LzsC/gp17rqy6Tim8fADqejycx/SZ736g1bAZknauvwVS3VNo0G6UC7StIAe3
-	 W49+mFEli4PVHmG9B4XVXacPQk6F8/CNbOuwQs6p0OqTfHT3rgyBlLAa7mYr3kskGdg==
+	t=1797580343;
+	b=qc446wmkC/ysvaVhmX/CjMID0jNIwdORyIoo8t0ysZ1Ijnuw0FNfWV9ZP8ILoEgAesLW
+	 PJb4onyw6PFreauJfQH4aC2pJ1XD4StPioSSfYp6LJG9DWrWKyjPWxz6jt2LwIWfA0BTE
+	 F8h5/kR+wPrb6RyeJ55HizYXKLcpI5yG4ga63B/pYNEOG7NtmX+ECBYnddmA4r3Et0CF2
+	 eSidNMhLyVOl7dz0EcW7NnZPos4G0VVcTdNq/gOl2RO0BxXyfL2x0UbSO7RZn+ao88Zmd
+	 BusFRxjuLwNPbxiO17/X1d+v+MwHeDveEnV40IwuCABx26LolgfuLhLNsgl/QVWAvUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580338;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GuRPwza+T8/LhHwSQ3QuZmlAHq39EJzpapqBqZXdag0=;
-	b=oppzAV26yFmjoM3APJC7x3gTqY9MciDwutLPxkG0xS+Pv1ANjhHfNjQ9T8WmUEPYGt4b
-	 Chdx/kpaMdOwXDa+F79rnpARloKI7ZOeJEX0MDYRuViQKTIYIvA1tqRCuNHim0oCfayuu
-	 GbmMRw6UAIb3e15QITxDIeALM1xNq2y8CgPePN1lmpHgupx2dOJQvcUF3gtHYLjVHuA9E
-	 etQlWtTZySYCQL+R7OqJO4wbm0MYbdishAuj47yeX2hlDq5iyKyPAa3vzfUklq4hnFjEE
-	 6NL8mEq9GjKfTz/IZFF5+w1mkKvy2A7OeWMcMTvyBEtMTusEgCXf7kIJsAncmk+nIxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580343;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=LF/Vp6Z+Q1j1zc0xDgDlsG1Ai/e7Aq/m9HfiHh4t+hQ=;
+	b=3FpMnl9ncdUJkSwkjHK0TCOdmb4y3csmNRfGvaZ+GN6veRTS0ezlgPu9jYTkvFrKhOcu
+	 vuE5pz6clKFyollKMtQrfOrVLX+h30SgVEZgDHPd3MHu6I+UzHgliFZgCyBXp9sMNJerN
+	 gdgw9KzTz1rCDkzdlJuS2svjFwrijwSY7KAedbFaDt5fWiB/cgU4g605u9mMYStsnjSWy
+	 1PHIk19zCR70WSMk3cTtfjHfpkYuZxD/xxNqkbCshVzW+K8e2eLRxmAaTF5d+eoOws0PY
+	 OEyqFHTyLmqsnrH0PAhHy/TP0ZXRHxmNdWtmyg+zXBu1Hm+S8YZi1dIeVj6g1J6A1MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="E6/Nwrdt";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=TlCVXOqk;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BhIc4CsB;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9A5606A332;
-	Fri, 18 Dec 2026 07:52:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D076606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 07:52:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D076606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E6/Nwrdt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13E7D1F000DE;
-	Fri, 18 Dec 2026 07:52:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797580338;
-	bh=GuRPwza+T8/LhHwSQ3QuZmlAHq39EJzpapqBqZXdag0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=E6/NwrdtWieAY5fWByDAgWGPfnB//G3mJfwqnfvz47w/JJhz+2+KOSqa7JdXz3LC5
-	 r4KAXQaRhdQu7adfhWkvqXUTpoDhIH7Ml72QUsa9tgESWassGtGka82SsNTcgLsgRH
-	 WXLrW3fGEvmFgLd+NgGQcvwQUmYeivwJmcjLwtb8=
-Date: Fri, 18 Dec 2026 08:49:09 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Jialin Yang <zeshimengxin71453@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Jianping Li <jianping.li@oss.qualcomm.com>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] misc: fastrpc: allocate reserved DMA pool before SCM
- assign
-Message-ID: <2026121806-blinked-roamer-eaa0@gregkh>
-References: <CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com>
- <CAJ5MVFLFw3Y9HjYqU0MTK=OcmchEyrKJdYCQmFxO8Axs8_oYpw@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=TlCVXOqk;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=BhIc4CsB
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id B3A5A1D000B2
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 02:52:21 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 02:52:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797580341; x=1797666741; bh=LF/Vp6Z+Q1
+	j1zc0xDgDlsG1Ai/e7Aq/m9HfiHh4t+hQ=; b=TlCVXOqked+Pr/EFP2BKACmnKN
+	p4II8nIG7rZWmFwGnKMyV1dUynxOq1gCtuFElXgJFicGIYlMq1OOG/aC4VsC8tvu
+	gGdv5z8Rc/MU5n1XDPzklb26TysmMHScMnV2w+TAOpi2EyEL3PJa+vXKe+bS+clH
+	3HxyrJ07YZ+DF/h+wB+pqoji94VgpStuH6GGj+AQvCy5du905HairFJH2U/Wlsjb
+	njVSkMNd4gYRBYSdlUhFYpE00MXQadmJ7rhyTrv5sC1EUEMfYnUL0Fk1lnly7AmL
+	aBV8A2wBodcFHk1HRZxpS1Oe9HvsAUGw8CGte24Q8ANThd2s4P4s9QBrJRLg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797580341; x=1797666741; bh=LF/Vp6Z+Q1j1zc0xDgDlsG1Ai/e7Aq/m9Hf
+	iHh4t+hQ=; b=BhIc4CsBFp+x2HFD3saExLZQloPsZqr1cpdwwK/EwVuRYlyt9ll
+	CwkEJx/ONNHqhAA1FVfk0+60YI8mCY1Ub7YlzXQEhbBqj4uZdN7m7CZYFt8NaZsD
+	7Ri7zuApjCBtUoEu+xqeeXyBai1w0BdLnUM1Em+THTKrbqYiKjTKA4VoeE2PF5g8
+	yAPJUFhxzUDwwcWd2cVNVDbT/1+CSk1pNKrT+wAXRvcUSSHEoUkBOHT+1T1O0awB
+	sqWRH6gCKv4kKkM2QPBvDkLQAQ0fHHJ4FFHPjEUgMSkRdKanXg7XGRjmAM+VXW62
+	AjXDJfE9yQ5f81ycK6zrrAHYBl6JWi6rHuw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797580341; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:ldiEzhVVVg4LLBGlVTEWy4dl6TdRg7AmYg6TDd2vtmT3VQU
+	MOkxjtmq6OhCQWo+Ier791LT1D4Q6Ddc6GGtwP5hoi58bctMSuGbmB637k9L3wP8
+	kr1c7OVGWc5CCF3K9LYs+YBKOOfs550x8QoUjaAvEIzFt8hHUamQHmuHdnX11+Cv
+	n+hY/LXepWYjb6mBPiYk8aP4N77IXFZsHgopNTqTU1NyD5KzudEKBjHWJaRQCqYS
+	YQ+zxMbgRSrJ7wyBoHPwt9mHzCRycBVLvTc6717Vm66M0k2Bl3ZxadeFahe3C6l2
+	cH92RHU3YwXP8cACSaRv+A3x0QaTQxGJa4i1xrg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:VLX7/mvna9Wgk/7bh9xM3NS5LpKIeXOttPPdXzEJNBg=:cb7HpWeyjcpMDdgghIUFquJ1IFDHl16hv20PJijaPQI=;
+X-ME-Sender: <xms:NeYka1MllrncpD2zPPrMsxhDBiSrViAdX2bQV2WJ4Iu_0SYZI2_M0A>
+    <xme:NeYkawsSI-royYQUSLd_0apQMu6k95SHqtIsR3I2gRn01cPcBRNGjHRvTIHm0scLV
+    PWcxuK9C8pqT0X9a5XbL6NnTqFESAA-lgNS8JroMEBtobWSg6o>
+X-ME-Received: <xmr:NeYkay-w56nMSe9i0f9KwCi4idZ3krxv8X2NhnHEpi6HEJG-WzTzhdTMK8s1PsLR8N7_l4gUosXA9scw7NgV-A2L>
+X-ME-Proxy-Cause: dmFkZTFt4I5JWQ+k+1Pw8xy9YVoEUhF5rP+RMZYMzydmw6U2LQ8Da37NSldZeG0Ti6bS2y
+    qdT1sABOZX2UNPKi3h79aRLYitcpwO94Cn+BT2OvhWFXuBcXdYje2PB/Eip3B34L+YRUAq
+    7IZV5FZlLzndmnWBUZdg/dghELkpCvuyEtjqBJeWwf7z21FqeFuksNxUEEKP41IWRIcElL
+    5XNkX4ckmnWCx3BL1umRnC9vGhmz15HEWL38cp/adWoVv25fL7U/M7lFlwTL8T4OP496Mv
+    PpzG88iP49MNDMon3yviEjUb92LflXDeH5Vh/uWVOMIVHjGB6dEgc8FYWqABUDuM2gPgd8
+    ikuqf4jDc5zst1E+RzwU7FaZ1+6uB0WJRDdvE+w3LgpeuLx/5jC5jcOgfuK97m5DjS28IS
+    S8K7j1BJ9EP4HQZF0BjHBiR/TmjyW+5wXdHlijU2hXQibpUTsFb6Wu1wWlSIsJbkjmjOai
+    HxbHIktcB4ZazsAtDtxKfbBZVc6HK6radMVy6bZqiszdqbOSDK99wvPE4zuJZmrcDhLlGV
+    lj4tCmhj7DxujKiofAim+yUUK5R+iOzUptLYpIA9GWe6nqwKGr/xCSneA1zrCNqW6v9vgY
+    nWo8cjgApdOSpH0b6Eh/MTrIS8r+6iyM2KexHrps3uC1Fzu5EsxxVMpAHMXw
+X-ME-Proxy: <xmx:NeYka0HVXg8UycWe5-xB2F4XT5XgXougnbQnUKHdik2UJ4nbtzQuiw>
+    <xmx:NeYkaxTym1Bq5q1bM2DYB-GDqOJmx15wCTwggUoQcFezJVsoAeSyTg>
+    <xmx:NeYkayvBSvREFhQfjoDytt8RR4FDOCi6oZxV2JBM6QauEPmvoiszzA>
+    <xmx:NeYka-DqqqAQHz1b3yF8HbB5tGolOtzW8iudJQY0iLLq8CJUlXF0dQ>
+    <xmx:NeYka7kX-aPjI6tqsQMguscdCZqtbHqczjjzor3GfxxKCssWeDyfhFLr>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 02:52:20 -0500 (EST)
+Date: Fri, 18 Dec 2026 08:50:41 +0100
+From: Greg KH <greg@kroah.com>
+To: Mike Snitzer <snitzer@kernel.org>
+Cc: stable@vger.kernel.org, linux-nfs@vger.kernel.org,
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
+Subject: Re: [PATCH 6.6.y 6.12.y 6.18.y] NFSD: Fix a dentry reference leak in
+ nfsd_unlink()
+Message-ID: <2026121807-body-wildcat-dfd2@gregkh>
+References: <20261217204309.93718-1-snitzer@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,74 +127,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAJ5MVFLFw3Y9HjYqU0MTK=OcmchEyrKJdYCQmFxO8Axs8_oYpw@mail.gmail.com>
+In-Reply-To: <20261217204309.93718-1-snitzer@kernel.org>
 
-On Thu, Dec 17, 2026 at 02:15:34PM -0800, Jialin Yang wrote:
-> Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
-> memory for Audio PD in probe"), fastrpc assigns the reserved-memory
-> region to the DSP at probe time without allocating it from the device's
-> DMA pool.  For a reusable shared-dma-pool region, the pages remain free
-> in the buddy allocator as MIGRATE_CMA while ownership has already been
-> transferred to the DSP.  The HLOS can then allocate, migrate or map
-> those pages through CMA, dma-heap or page migration and touch
-> XPU-protected memory, which hangs the CPU.
+On Thu, Dec 17, 2026 at 03:43:07PM -0500, Mike Snitzer wrote:
+> nfsd_unlink() looks up the entry to be removed, then collects the
+> parent directory's pre-operation attributes. When fh_fill_pre_attrs()
+> fails, the error path unlocks the directory but never drops the
+> reference that the lookup took on the entry.
 > 
-> If the device has a CMA or coherent DMA pool, allocate the entire
-> region with dma_alloc_attrs(..., DMA_ATTR_NO_KERNEL_MAPPING) before
-> calling qcom_scm_assign_mem(), and verify that the returned DMA address
-> matches the reserved-memory range.  Release the region back to the
-> HLOS and then free it to the DMA pool on remove and on probe error.
-> Regions not backed by a DMA pool (no-map reserved memory) are never in
-> the buddy allocator, so keep their previous handling.
+> fh_fill_pre_attrs() fails when getattr on the directory fails, for
+> instance with -EIO once the underlying filesystem has shut down. Each
+> REMOVE of an existing name then leaks a reference to that name's
+> dentry. The leaked reference pins no mount, so the exported
+> filesystem can still be unmounted, and generic_shutdown_super() then
+> finds the dentry in use (the last line only with
+> CONFIG_BUG_ON_DATA_CORRUPTION):
 > 
-> The DMA pool fields in struct device depend on CONFIG_DMA_CMA and
-> CONFIG_DMA_DECLARE_COHERENT, so guard their accesses with the matching
-> ifdefs to keep randconfig builds working.
+>   BUG: Dentry ... still in use (1) [unmount of xfs dm-1]
+>   VFS: Busy inodes after unmount of dm-1 (xfs)
+>   kernel BUG at fs/super.c:647!
 > 
-> Also set the DMA mask before devm_of_reserved_mem_device_init() so a
-> coherent pool is validated against the real mask, and initialize the
-> channel lock before the reserved memory is set up so the release path
-> can use it.  Keep the devres-managed reserved-memory lifetime instead
-> of calling of_reserved_mem_device_release() manually.
+> Drop the reference before taking the error path.
 > 
-> Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory
-> for Audio PD in probe")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+> Upstream, commit bd6ede8a06e8 ("VFS/nfsd/cachefiles/ovl: introduce
+> start_removing() and end_removing()") removed this leak as part of a
+> larger rework that is not suitable for stable kernels.
+
+Why is that rework not ok?
+
+> Fixes: a332018a91c4 ("nfsd: handle failure to collect pre/post-op attrs more sanely")
+> Cc: stable@vger.kernel.org # v6.6+
+> Signed-off-by: Mike Snitzer <snitzer@kernel.org>
 > ---
->  drivers/misc/fastrpc.c | 156 ++++++++++++++++++++++++++++++++---------
->  1 file changed, 124 insertions(+), 32 deletions(-)
-> 
-> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-> index ca5af64f3..a0249f101 100644
-> --- a/drivers/misc/fastrpc.c
-> +++ b/drivers/misc/fastrpc.c
-> @@ -324,6 +324,8 @@ struct fastrpc_channel_ctx {
->  	/* Audio PD reserved remote heap region */
->  	phys_addr_t remote_heap_addr;
->  	u64 remote_heap_size;
-> +	void *remote_heap_cookie;
-> +	bool remote_heap_assigned;
+> This is a stable-only fix: there is no upstream commit to backport.
+> Mainline does not have the leak since v6.19, where commit bd6ede8a06e8
+> ("VFS/nfsd/cachefiles/ovl: introduce start_removing() and
+> end_removing()") reworked nfsd_unlink() so that its error path ends in
+> end_removing(), which drops the dentry.  That rework belongs to a VFS
+> directory-locking series and is not suitable for stable.
 
-Why do you need a bool if the pointer can be checked instead?  LLMs love
-to use booleans, don't use them when you can obviously determine the
-state without them.
-
-Also, this messes up the structure layout a lot, was that intentional?
-
->  	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
->  	struct fastrpc_device *secure_fdevice;
->  	struct fastrpc_device *fdevice;
-> @@ -2625,6 +2627,72 @@ static const struct of_device_id
-> fastrpc_poll_supported_machines[] __maybe_unuse
->  	{},
->  };
-> 
-> +static bool fastrpc_has_dma_pool(struct device *dev)
-> +{
-> +#ifdef CONFIG_DMA_CMA
-
-No #ifdef in .c files please.
+Again, why not?  How many patches is needed to do that?
 
 thanks,
 
