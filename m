@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598402;
-	b=AngP4Gb5rEOAbR4g0vP0rgYNiap/a6oCs9KD5mipZzgzwT+a5ZivXWj/Fm3IaXpPp3Yz
-	 C0cXYbiYCjzh3xCmQ8RstposLkcgUwslnD/uESVXf2pK74zyoBEVBDlIAm3fdnEmrUEy+
-	 PqKN8o8pWj94rZFOsgWpNuHD1PqbyZX2wDshjpfQ4OXfSJbDqu19mg6Fe4deHfDS+FLx/
-	 /E9oI88vLG/JQ0Pa8qTlDPEp25PflEqoLXBEcCblR3DKc/6+49PLzsuzSCMvyszidlqwY
-	 D49CNnH9uK7r5QlqW0OdPowyVCQgYFNEXLC0s77a9n6jO6PpsPR72+F6x7Jmk88q54w==
+	t=1797598403;
+	b=mHvHNJuT7xnYyZ47KCKE7r5GLoZgbZblGnIZ9TS7ZhyVjLUSQfbiJWq8BzAwue9AnSM9
+	 filAANNAzVPH0aDqLax6og+KkVg0691trxVoBBAkcNpRSUS27o7YeFn0mX7LdKcoCeFHY
+	 /cWvM5DlGInUXe6yT9N9pCt1hkvMt6aOGqShuJkKjnVTaxuAcKOlBPZd8XbAKL1tuUOk4
+	 UCGg07F/bpkrgkqDvGudh5Ucw78mri5X1gNPi++M6zhKaCLMWGfk1q/JMWegYiN7mX71w
+	 FoNXH79P5q4p2eo7FT9CI2NtKolVmFZnFMFeDr7kJOKAzAFnSywq9c/UU8rBmqKGvYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598403;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BJ9mKINBqtybacH4FXFS4hW/s3utr8DGP+Ze4MlzHfk=;
-	b=qGuURWiLN8aXowxdyW9renWCOt7EDF75qXtUOPiFJ/Q256pSx1AhTfg8yaIOc+0CxQWK
-	 kkAP2tC2gie/h5ENFOOExxUX5UqqEPv4rj05rbxjTmnVPadMV/r1Fxw56t5hw9mhBV+Oc
-	 vqZXEJtFjUQk7ZfzHpRwepSuFYHJ0hFLyjnm+flnSp4ej06n4iP420jLFG/NEaDM5h6ai
-	 0gmI5lpEKB5PLrrLbpAhzBGE2WrByDQWugX/5+w5k1T/Pg4w2xRjdleTFjZrog/Bv3qgr
-	 NwZvmnx11v3o85gAIXvJmW9WCweU3+YH/Evku+4SDUmDpANgg0LoS6wyAHng24xsEjQ==
+	bh=ryWlpdTNfJSRtxPqlS4SYjeV43VatPtOj590QH0tKNo=;
+	b=PatnNiroh+mQxXEba9x8GoNRMNd0T3oppBS+6eZUVgACt6gdYudjDPtYwZIWART/fT6y
+	 QOSx8nfNC/XpscIaQZCkBkFIDh6fEGEY/IpdDWBRoYGlBJRDda4fof03dLo6epu0DOmrs
+	 ozSBNh4+dazwhec8NA+ocm4xczVs3nV0gFpmjlduwDMuhe7BxPUgfLWHWVomIbjoNyL/O
+	 zXOlgX7h1a0SYxMnqo8OMv18HvBCvgIethEPA5KvbVGsRTV4OdIUMCdZgHgTtTO5NxLmd
+	 9HmLR9tZkc8nZpyut47uGOg0y+oJiqUgt43qvxq7yt2nARl2hejUIPGDcnsBscBeQSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gt380naO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcHY44so;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3302B606A338
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:53:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0DE606A6BE;
+	Fri, 18 Dec 2026 12:53:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gt380naO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89A2A1F000DA;
-	Fri, 18 Dec 2026 12:53:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcHY44so
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5283E1F000DA;
+	Fri, 18 Dec 2026 12:53:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598402;
-	bh=BJ9mKINBqtybacH4FXFS4hW/s3utr8DGP+Ze4MlzHfk=;
+	s=k20260515; t=1797598403;
+	bh=ryWlpdTNfJSRtxPqlS4SYjeV43VatPtOj590QH0tKNo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gt380naOHlKnc4c0MMmo3c6U5sK/acXuvWb165DxDxOXAsqzJVgkH2pQIa3dUKNiW
-	 TWgFWUA7XXCBKL20nWSUoR/+yDbe2gbQClHn5CaoaNF4J31dpGAx6jdOj1IgqFSmWU
-	 RbTC+oXEvdb5c2lNYJPYjKQRyiTcSLXllFmXofk8jx11cy5mNodAeL71FEnAMr/e1i
-	 L4g2rGhLzzyfjNOzuBjafM47D2w4SCVJs/OZp4EQOWXuGCGA73eHH35bRBC4fUH5UO
-	 sAZS872LPfW4c/HiaoZ4nrTGeEU83YNysk9ues2eKvdt/hSEil4SF4zlL9c2Z0OFU4
-	 tglX8qobcVbMw==
+	b=GcHY44soT2N710iLoC0+93I6BMmrv9ZlXr6SnEUSc26Ab/ycCH6y7dPGQALCcEqfO
+	 XIUMN8uxnQ3lXqeutbtY+A2tCp79k5m49f9cO4MVjMHT94VWhyLte0qbt7OJvNLprf
+	 Itrd3Jmnd4BeR04ZJpzGAyfXFuwzBGcPlR94iGahzfGwe1Lb2a/Inra5xrStw7DxwW
+	 BwFOK3XKKTxA3E8qPCjAXiv3xco73O4G4v2acYhFRLvPVv4ypeFyGWtlyZFGbdyh9r
+	 qXggjkev4SNgG8VN6rnI9gpbRFruwOKe5DH4grLlK3kALJ74IEWF4znVcZGGGSfQsa
+	 g11X09wVR6Tkg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	gregkh@linuxfoundation.org,
-	Fil Dunsky <filipp.dunsky@gmail.com>
-Subject: Re: [PATCH 6.1.y] Input: sx8654 - check SX8650 status read errors
-Date: Fri, 18 Dec 2026 07:52:37 -0500
-Message-ID: <2026-12-17-1-daily-reply-0019@kernel.org>
+	SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: Re: [PATCH 6.18.y] mm/damon/core: do not update stat for core filter rejecting region
+Date: Fri, 18 Dec 2026 07:52:38 -0500
+Message-ID: <2026-12-17-1-daily-reply-0020@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179741540336.39.15153752601397117839.sx8650-6-1-stable@gmail.com>
-References: <179741540336.39.15153752601397117839.sx8650-6-1-stable@gmail.com>
+In-Reply-To: <20261216150457.96628-1-sj@kernel.org>
+References: <20261216150457.96628-1-sj@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,9 +64,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.1.y] Input: sx8654 - check SX8650 status read errors
+> [PATCH 6.18.y] mm/damon/core: do not update stat for core filter rejecting region
 
-Queued for 6.1, thanks.
+Queued for 6.18, thanks. I added the upstream commit line; the mail only
+carries the cherry-pick line.
 
 -- 
 Thanks,
