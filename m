@@ -1,108 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583630;
-	b=fpp0kMF45zh6ZwD6rzD7AXduAFcHZqwNOA0P/YEZ28QZhjpPgTWE5CWFCzbF3H4eV+BT
-	 76Z496DhKT9icWeMhhXCe+lHPWF80jlJ2elJNA56HZGZnUt1h5lwvauyzivdf/7bvXgjl
-	 oruOFyst29hlnFvyniai1mZjfxt0W+EuN+PPfWlmfUbwkSWFHswCiGaqGo5AOQZWEoCk2
-	 XafNNphU/PYYnzhsomVvdljPqNZzdJM+tuF8YeHno1liqjAwAhfCes0vHpTKtNdB5hNr/
-	 5dFVbhrAE+zdDOpUkpB1zMMY2x+g6DFUo2cO8qsi1yqLolq9V6i/ePpstf1KX5vjvuw==
+	t=1797583769;
+	b=rqAlFtcVzB8HYSWPXvlTUAkFvPbq5Lo7CShXNLc3MPSDS9KOI6UfJYYFhAU0To3GoPsF
+	 /58/w/fsAqQxzmYLONgtbi817VBEFi2B4DYv3adVdbm6FXAchaAW0T+k0IDEAANhujB0z
+	 Yest3jsOS54A6XoLazLQ/OBNo60yHedhJvRIpnbX0uP7lSE8sOyielfOvzb9v4tiLKiR7
+	 yJLYyFt2G6BT3vo8BOPLRMcOaZWCmLHArOsXegqtgz03V8s/KtbS0HypzN0jlbeI7XOS9
+	 5mDIdXt2QNOcYDTnHpGBIQSA31mIdGRnxlV/9ZVSf5pBPhZGEEDLaHHLNlm8SdaVmsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583630;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Date:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0NAOdIM3rnSQZTsOp1I22XPpImE7j1dtOBZeBTm3snc=;
-	b=hEgIxSCBgpGOAcgXHC81jx+YZ89zaeq9MywQv5r18bSX7WMDSBjfRs9AEdPWPIjwfg+T
-	 AgbgwnuBdS8tdTplVES+0w746aFFs0ao/k1kzNCMoS9KGaWqUczQ7QUBQdvaHg4oabKtI
-	 emVNWH+Y4nwNO/2gOcMuEUMGVtGbNdIm4gjH0FxcJYjYVJL/YUaJmr8C7xmzmr+KFTQ5I
-	 vZKj1Squ2ubhRzvJ81Gwtqh/xqV2l3dj35SnLH6KY/Al0tVxucMEFf3qtgmQ0RG7N1E2B
-	 ckAmC5eKXCL8MJZ6lsGmPajJsYNIVtPZ9fevfzhA66e15kQ4OJZNKNDiKP9pVmbOeaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583769;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
+	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=XXyPkD+KJItk1qwwKGngEkxXJS/ZB40TGIpRXVpoTJA=;
+	b=jiWLOW/IUFPTaL6e013xkr3UXDz9VLA7rJdnysPFxfKgkwKPY3p3QLWNmTMcE1OgEgZn
+	 0GJFYvY1ZkNspv9PGIvsJsXMrYYpoRnZv5GDHmpBZgDs+SqAuHg3pyzT8tDDtMm2FH0FE
+	 yhBT0CT/UznZCwyozeVWWQJJOzjXqubB2dijRC+pQSA41TEkLjx1Tb1MoX1G0Sb26huKa
+	 oxsPX7rptcZyxRIdYOfZxyZ+lKLinNoAC7pN6B8THneiIk8oea2YlKVht4N4E1+XGlFNM
+	 096WVs1sw852/snIhPWfQ6Xy3buglfXmhTr+L4sJxe7heJLO1yqkV0xfPaG9ldt90Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S2CYIeqD;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B848606A69B
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B848606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S2CYIeqD
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f052ae3c86so9251015ad.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 00:47:09 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFE3E606A33B;
+	Fri, 18 Dec 2026 08:49:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFE3E606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797583628; x=1798188428; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0NAOdIM3rnSQZTsOp1I22XPpImE7j1dtOBZeBTm3snc=;
-        b=S2CYIeqDQsWSjDsuXfJ/1h+kBUX4FqdWsVvtBGGed2fkgRS5HNWbNFDG5Yw7dcQHJh
-         G8/1FtFLhOqGzG7nZNaLtT4d9Px5qgaDpy8lK2mumHoCJzmGNrgUVz/y4WEOuYSLMWjM
-         1kTwo732Wlojn9TMDlN3poUW/08aHiaGjNtjAdkqHLGYDSH3F97wUJqyUezt3arwHyAd
-         VSqiO6Jf2MYJiN2bWTC2bgao7k18dBgASxzRGDTso4iNFNEem4L6/gcFfQaqCfv+pU64
-         ra6apRNlY8R4g6nIiO01DvAGhFpDmGK0ZiUyoKKqPKuE3Wd2JwXysMthf7y+BnfyNO0T
-         NFcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797583628; x=1798188428;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0NAOdIM3rnSQZTsOp1I22XPpImE7j1dtOBZeBTm3snc=;
-        b=Me5qsM+z+5aM7f7sJOsbv3c2/KxFnmyn/+1HUmZ14XaPJAji5+kVbI+2Tq+pK8eZBa
-         a1YGg7PoRu/adQ7t6U4vq1kKkiOQxxG1Bz+uJXXSTxuHqIuePaTmqW7pTCX0QBvi9XHn
-         +rwOqVI6+fAseVZrmMTgM7jReTP3K+8GgOZA/H+v04t92MD4gT1ScM75dTQsjtwBQk+z
-         qpEmpiEvhjfmbBoU4ZxFdcuN8kGKBKpP92PxjesTo70WoGFFW5Wu9GWja54IJk0k0f3s
-         73T2PuN7y6IGQHb9MRQrvFju9LVm2XXx2Usq5n1c8GLWnx5i1Pf+wLmmUfUJEgGMtGC8
-         wdOQ==
-X-Forwarded-Encrypted: i=1; AL+hErEihLpy1yfuSdSOys8MOG/PYxqyHz2FQ7ZWyuP14Rul1z0a3mA7+xevirtYxsNaJP2UDrfeP1g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtK+Uzaqa/1j4iqJ08FsTjYV8IB69d7ryu216T7KpfYvNsd7pw
-	1atWPGAozeU9JmsYjQvNdqzWLe12y1+RMJOz1uzSVQNIOOhfiGgsb6mF
-X-Gm-Gg: AZFdTZdNBwS7lssy4TMWns7XXVzMqRDQyry7HRSSZ8SCkHvO+t6sxemH7+7X3oF4BdJ
-	5sMwSrPvEJO2J+11mcqWbMXdVGFd2qrjbyWEHm51H34WrW/hzwYe3ISL8KUdIIWD0HHH4+7kFLM
-	cYyqvYxEGRtn6feT1lfnAj0tg4yz0jezcsZRDi/FsznM4o+xtjHmROzt7jaJjyZX7FKocpUZjid
-	ilmWpLlWFBnr9WyAeRnCZUTrJrwYW9/L+kdp/IkGA4x85tfxCr4kRuKgReBUrgiX8UFCk2BgtUd
-	rmKo3Xeh3tI7jx0iI5tXojyga4jLFY/Cquwgb7O442OzQ9OxZJCFxbfM3q+LX4D2XUQ0C8c/jSa
-	U75RnOVow0oZBi53gmg8tt/fK9T0SCSR5UUkxyJQQj4NonK+McMIYLARnWr8kD2MHOQb9zOea1K
-	ImCjftoJN9n/C3VG/48rYpfl1yZX27x6mFVzJ6JZsJE3yXxTIQSbEw6kaysh2jNvBmijtSUpEbl
-	hHnf+uI+cxLu2tFKes+vnOGG4Ncl8RLDmPqpM0reodxYUd7EJitvpQsjjciX6EM/z2CdJAGPZCM
-	jGosxmG5uJMWT4726UwQSCP7MGfy++IjTNaXFKijJ5e0bSRvEJVlC4AV+/FGoCdYDQ6bPhP5G4/
-	DRJo=
-X-Received: by 2002:a17:903:2a84:b0:2e9:5714:608b with SMTP id d9443c01a7336-2f548cae5f6mr40765065ad.34.1797583628318;
-        Fri, 18 Dec 2026 00:47:08 -0800 (PST)
-Received: from patch.eml ([139.226.0.251])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e389csm95413245ad.6.2026.12.18.00.46.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:47:07 -0800 (PST)
-From: Yuqi Xu <xuyuqiabc@gmail.com>
-To: netdev@vger.kernel.org,
-    linux-bluetooth@vger.kernel.org,
-    linux-wpan@vger.kernel.org
-Cc: Alexander Aring <alex.aring@gmail.com>,
-    "David S. Miller" <davem@davemloft.net>,
-    Eric Dumazet <edumazet@kernel.org>,
-    Jakub Kicinski <kuba@kernel.org>,
-    Paolo Abeni <pabeni@redhat.com>,
-    Willem de Bruijn <willemb@google.com>,
-    Simon Horman <horms@kernel.org>,
-    Marcel Holtmann <marcel@holtmann.org>,
-    Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-    Miquel Raynal <miquel.raynal@bootlin.com>,
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Message-ID:Date; bh=XXyPkD+KJItk1qwwKGngEkxXJS/ZB40TGIpRXVpoTJA=;
+	b=wvJ87CFaX/GR6QVIJ/Qouh9qhsvUkSez7NS5NULNT4whVK5iEPnhgW4UXUjEm4
+	uKbCNw8twAUQfpKZaDe/V+lvMwmDsj948Q0DG4WVhOto8T4MXxG1rrCIc33UXL+2
+	aRjy2aPjGblqJ4YkvGfDHjDQIFrTlST5C7x/oBkdQNfGo=
+Received: from [127.0.0.1] (unknown [113.200.174.23])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAGrbWQ8yRrT2MJAA--.9108S2;
+	Fri, 18 Dec 2026 16:49:21 +0800 (CST)
+From: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+To: Maxim Levitsky <maximlevitsky@gmail.com>,
+    Alex Dubov <oakad@yahoo.com>,
+    Ulf Hansson <ulfh@kernel.org>
+Cc: linux-mmc@vger.kernel.org,
     stable@vger.kernel.org,
-    Ren Wei <weir@nebusec.ai>,
-    xuyq21@lenovo.com
-Date: Fri, 18 Dec 2026 12:37:25 +0800
-Subject: [PATCH net v2 1/1] 6lowpan: validate the headers used by IPHC
- compression
-Message-ID: <6be19a38bd72edf8a90f1d58b53ae9dc0ace8c1a.1797568681.git.xuyuqiabc@gmail.com>
-In-Reply-To: <cover.1797568681.git.xuyuqiabc@gmail.com>
-References: <cover.1797568681.git.xuyuqiabc@gmail.com>
+    linux-kernel@vger.kernel.org,
+    Bin Yu <byu@xidian.edu.cn>,
+    Shuo Qin <23159100078@stu.xidian.edu.cn>
+Subject: [PATCH] memstick: r592: Drain media detection before stopping the I/O
+ thread
+Message-ID: <179758374452.5948.15760684650236246534@stu.xidian.edu.cn>
+Date: Fri, 18 Dec 2026 16:49:04 +0800
+X-CM-TRANSID:BbQMCkAGrbWQ8yRrT2MJAA--.9108S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Kr1Utr4rAw13uF1UWw1xXwb_yoW8Kw1Dpa
+	95Ga43u34ktF48Ar47Jw4UAF90yr1xJay5KryDK34fZwn3KrsYyFy0ga47ua45Cr95CFW2
+	qF45Jr4ku3yDGFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Gr
+	0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
+	rcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GFyl42xK82IYc2Ij64vIr41l4I
+	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
+	xVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
+	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
+	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
+	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfU06pBDUUUU
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgULBWsj9+GLDAAAsQ
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,160 +74,64 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-lowpan_header_compress() parses the IPv6 header without checking that it
-is present in the linear area.  The NHC compression path also reads and
-pulls the transport header without ensuring those bytes are linear.  A
-40-byte IPv6 frame with nexthdr UDP therefore makes udp_compress() read
-past the end of the frame and encode those bytes into the IPHC header.
+KASAN reported a use-after-free in try_to_wake_up() during PCI
+removal. The memstick media checker can still call r592_submit_req()
+after kthread_stop() has dropped the last reference to the I/O thread.
 
-Make the IPv6 header linear before parsing it, require the transport
-header to be linear before taking the NHC path (falling back to the
-inline nexthdr encoding otherwise), and set the transport header to the
-position directly after the IPv6 header before calling the compressor.
-For AF_PACKET SOCK_RAW frames, which can reach compression with a
-non-zero network offset, drop the link header first.
+Shut down the detection timer so that the interrupt handler cannot
+rearm it. Keep the I/O thread and DMA interrupts available while
+memstick_remove_host() flushes detection work and unregisters the card.
+Stop the thread only after that has finished.
 
-Validate the IPv6 header in the Bluetooth transmit path before
-setup_header() reads it.  Propagate compression errors from the
-ieee802154 and Bluetooth callers, and subtract the dropped link header
-from the ieee802154 datagram size used for fragmentation.
+Host removal also powers off the card. Drop the redundant power-off
+and the manual request loop, which would otherwise run after the card
+has been unregistered.
 
-Fixes: 44331fe2aa0d ("IEEE802.15.4: 6LoWPAN basic support")
-Fixes: 3bd5b958c2a2 ("6LoWPAN: UDP header compression")
-Fixes: 55441070ca1c ("Bluetooth: 6lowpan: Fix memory corruption of ipv6 destination address")
+Fixes: 926341250102 ("memstick: add driver for Ricoh R5C592 card reader")
 Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Yuqi Xu <xuyuqiabc@gmail.com>
-Reviewed-by: Ren Wei <weir@nebusec.ai>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: XinCheng Wang <26031212453@stu.xidian.edu.cn>
 ---
- net/6lowpan/iphc.c          | 11 +++++++++++
- net/6lowpan/nhc.c           | 21 ++++++++++++++++-----
- net/bluetooth/6lowpan.c     | 10 +++++++++-
- net/ieee802154/6lowpan/tx.c |  8 ++++++--
- 4 files changed, 42 insertions(+), 8 deletions(-)
 
-diff --git a/net/6lowpan/iphc.c b/net/6lowpan/iphc.c
-index 37eaff3f7b69..9265f4108c61 100644
---- a/net/6lowpan/iphc.c
-+++ b/net/6lowpan/iphc.c
-@@ -1135,11 +1135,22 @@ int lowpan_header_compress(struct sk_buff *skb, const struct net_device *dev,
- 	struct ipv6hdr *hdr;
- 	u8 head[LOWPAN_IPHC_MAX_HC_BUF_LEN] = {};
- 	struct lowpan_iphc_ctx *dci, *sci, dci_entry, sci_entry;
-+	int network_offset = skb_network_offset(skb);
- 	int ret, ipv6_daddr_type, ipv6_saddr_type;
+Notes (rev67a):
+    The report came from QEMU fuzzing. Codex assisted with reviewing
+    the crash logs, preparing the fix and drafting the changelog.
+    Validation is limited to builds and static review. The original
+    failure has not been retested on the patched kernel.
+
+ drivers/memstick/host/r592.c | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/memstick/host/r592.c b/drivers/memstick/host/r592.c
+index 605b2265536fbc8d1b25fe8702cd4afbb0bdfe8a..d3fcad69891bdeeea5e9aad35424e7a6d7afa379 100644
+--- a/drivers/memstick/host/r592.c
++++ b/drivers/memstick/host/r592.c
+@@ -821,20 +821,12 @@ static int r592_probe(struct pci_dev *pdev, const struct pci_device_id *id)
  
- 	if (skb->protocol != htons(ETH_P_IPV6))
- 		return -EINVAL;
- 
-+	/* The IPHC encoder reads the whole IPv6 header. */
-+	if (!pskb_may_pull(skb, network_offset + sizeof(struct ipv6hdr)))
-+		return -EINVAL;
-+
-+	/* AF_PACKET SOCK_RAW leaves a link header ahead of the network
-+	 * header.  Drop it so the pulls below start at the IPv6 header.
-+	 */
-+	if (network_offset)
-+		skb_pull(skb, network_offset);
-+
- 	hdr = ipv6_hdr(skb);
- 	hc_ptr = head + 2;
- 
-diff --git a/net/6lowpan/nhc.c b/net/6lowpan/nhc.c
-index a4dde85664f2..ddf5e3b1f101 100644
---- a/net/6lowpan/nhc.c
-+++ b/net/6lowpan/nhc.c
-@@ -47,7 +47,16 @@ int lowpan_nhc_check_compression(struct sk_buff *skb,
- 	spin_lock_bh(&lowpan_nhc_lock);
- 
- 	nhc = lowpan_nexthdr_nhcs[hdr->nexthdr];
--	if (!(nhc && nhc->compress))
-+	/*
-+	 * The compress callback reads the transport header at
-+	 * skb_network_offset(skb) + sizeof(struct ipv6hdr), and the
-+	 * transport header plus IPv6 header are pulled afterwards, so those
-+	 * bytes need to be in the linear area.  Fall back to the inline
-+	 * nexthdr encoding otherwise.
-+	 */
-+	if (!(nhc && nhc->compress) ||
-+	    skb_headlen(skb) < skb_network_offset(skb) +
-+			       sizeof(struct ipv6hdr) + nhc->nexthdrlen)
- 		ret = -ENOENT;
- 
- 	spin_unlock_bh(&lowpan_nhc_lock);
-@@ -79,11 +88,13 @@ int lowpan_nhc_do_compression(struct sk_buff *skb, const struct ipv6hdr *hdr,
- 		goto out;
- 	}
- 
--	/* In the case of RAW sockets the transport header is not set by
--	 * the ip6 stack so we must set it ourselves
-+	/* The NHC header directly follows the IPv6 header.  Normalize the
-+	 * transport header here so the callback reads the bytes checked by
-+	 * lowpan_nhc_check_compression(), not an AF_PACKET PACKET_VNET_HDR
-+	 * supplied value.
- 	 */
--	if (skb->transport_header == skb->network_header)
--		skb_set_transport_header(skb, sizeof(struct ipv6hdr));
-+	skb_set_transport_header(skb, skb_network_offset(skb) +
-+				      sizeof(struct ipv6hdr));
- 
- 	ret = nhc->compress(skb, hc_ptr);
- 	if (ret < 0)
-diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
-index 68ca2f49dadc..0c0c092f7e2c 100644
---- a/net/bluetooth/6lowpan.c
-+++ b/net/bluetooth/6lowpan.c
-@@ -420,7 +420,9 @@ static int setup_header(struct sk_buff *skb, struct net_device *netdev,
- 		status = 1;
- 	}
- 
--	lowpan_header_compress(skb, netdev, daddr, dev->netdev->dev_addr);
-+	err = lowpan_header_compress(skb, netdev, daddr, dev->netdev->dev_addr);
-+	if (err)
-+		return err;
- 
- 	err = dev_hard_header(skb, netdev, ETH_P_IPV6, NULL, NULL, 0);
- 	if (err < 0)
-@@ -525,6 +527,12 @@ static netdev_tx_t bt_xmit(struct sk_buff *skb, struct net_device *netdev)
- 	if (!skb)
- 		return NET_XMIT_DROP;
- 
-+	if (!pskb_may_pull(skb, skb_network_offset(skb) +
-+			    sizeof(struct ipv6hdr))) {
-+		kfree_skb(skb);
-+		return NET_XMIT_DROP;
-+	}
-+
- 	/* Return values from setup_header()
- 	 *  <0 - error, packet is dropped
- 	 *   0 - this is a multicast packet
-diff --git a/net/ieee802154/6lowpan/tx.c b/net/ieee802154/6lowpan/tx.c
-index d346e906e41e..f6f3e2337b3e 100644
---- a/net/ieee802154/6lowpan/tx.c
-+++ b/net/ieee802154/6lowpan/tx.c
-@@ -226,12 +226,16 @@ static int lowpan_header(struct sk_buff *skb, struct net_device *ldev,
+ static void r592_remove(struct pci_dev *pdev)
  {
- 	struct wpan_dev *wpan_dev = lowpan_802154_dev(ldev)->wdev->ieee802154_ptr;
- 	struct ieee802154_mac_cb *cb = mac_cb_init(skb);
-+	int network_offset = skb_network_offset(skb);
- 	struct lowpan_addr_info info;
-+	int err;
+-	int error = 0;
+ 	struct r592_device *dev = pci_get_drvdata(pdev);
  
- 	memcpy(&info, lowpan_skb_priv(skb), sizeof(info));
+-	/* Stop the processing thread.
+-	That ensures that we won't take any more requests */
+-	kthread_stop(dev->io_thread);
+-	timer_delete_sync(&dev->detect_timer);
+-	r592_enable_device(dev, false);
+-
+-	while (!error && dev->req) {
+-		dev->req->error = -ETIME;
+-		error = memstick_next_req(dev->host, &dev->req);
+-	}
++	/* Keep the request thread alive until media detection has drained. */
++	timer_shutdown_sync(&dev->detect_timer);
+ 	memstick_remove_host(dev->host);
++	kthread_stop(dev->io_thread);
  
--	*dgram_size = skb->len;
--	lowpan_header_compress(skb, ldev, &info.daddr, &info.saddr);
-+	*dgram_size = skb->len - network_offset;
-+	err = lowpan_header_compress(skb, ldev, &info.daddr, &info.saddr);
-+	if (err)
-+		return err;
- 	/* dgram_offset = (saved bytes after compression) + lowpan header len */
- 	*dgram_offset = (*dgram_size - skb->len) + skb_network_header_len(skb);
- 
+ 	if (dev->dummy_dma_page)
+ 		dma_free_coherent(&pdev->dev, PAGE_SIZE, dev->dummy_dma_page,
 -- 
-2.56.1
+2.34.1
 
