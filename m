@@ -1,101 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612219;
-	b=3S3W8z5PAE68GaSc4IgLAyIpYrKjWJIniZXwW/Gs97XUg+O1SXvwOZywgzZHgdDCsksI
-	 cn/PAib/eOy1fo1SBlsbZHLX+0UoRQ47knwv1s+BXeQ7n+yg7nJ2Rfw5758G/NaU7Vfdk
-	 KHW9Lo74YOjp6yMJa+6vvIDdXLJByQ1pJvjHagCZ63ZA3w5A7hwGIdhPLmj2zOivuzfm0
-	 wG2um8FFxruuj3tg63rqaz216K0Zbn/rmstB6z+YwkQocsXO9cVS1+iwVp//DgGE8LiaC
-	 d3qkXEf1us/t4u+nGRZKJyblMMd1MJOUv+gWgA05V5Ivf+WOFfQ86vg0aB5M+qXC8Zg==
+	t=1797612462;
+	b=vn0z6LD4FOLav/CuqNN/jEwUfzElYJQu5JJLZVdXZJXxPKP2r0RjFl5r8IB23ZDeY1Mc
+	 4nPdEgO/+4fyhvDl0u9ni8FfpvDXsM3lT+og8tgcCzw20B19cvma9z2cmsldYgdkUeBTN
+	 /r0DLO2XehaCz7n/rwqHtRt704OTYHdCiTpC/kpzkwH/ydDlbP6B8rlyunP4z4DiUkQUl
+	 y4MjfwCuQtFCVzbt+OlZuqcTRe9YmxABt3YMypE3FY+a4nVHs320q5dU2wDq2LXYKHiaI
+	 /ngSjCSZRIPQYQ86nnTaENShmB8mR8tw3Igfqs5fvy5ANbucce27lCuTiXsi3Gx2b5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612462;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=O4WS0BhFIf4ukvau7E/+2mdYuCk5uiB6MF8gkjT7uNU=;
-	b=2LSyX8Az1a5rlRLJLU9L0E4m1hG+4Q+7skYV4lH0mhSOiRE/IDE24LaUak3RQ6HSjViM
-	 opAb4O1/p8HC5xSoD4IzdvxMABFmvAbgY9+Q0W0qtNty79nST1YTl6h90CxKR2O2pLQmt
-	 +YUwxs2BDuMSV+0O026B3LIHyxCZjYFTMothaF3v5Fh/7pEZho+YJP5eF8ui606rP7/of
-	 R/B0IWv333N16gTcofXNd4xuKuYUkhTWRhMaWkvOaEZdxo47zckH3iej39ApbhkvB/qxQ
-	 W57vBPY9Zsuo3CpLkiHjdAXreVhYdjYxARPWOvL2F79GN5m7BKNXsEAfxXThNkD2+KA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Eg5tCZ+bzMBzI9nRSLiQPj05mf6Sglaa7gKeYaFjo/c=;
+	b=KnKeHp8v7MmNhzZJG8a75ruNV0Rcb2EsOLeURUa9bzFQaojpD2PT+27nBHJ2R0IiwJcc
+	 i+PkxtuGNMcJgu2pjtUoC8MTEkrrQk6WOP+hcRnz3xqfpMqg+K8z3a3Xg7bI69SuRseYY
+	 XuaLzFmwzgRJ3pZZCXH3FyNkM5FAqiL6fvm8kYoZbVuMVCqbYSPwSKtjTKASC3c9ezGX/
+	 +66ozSWnjJr6T1jlbyeB1yHleqdWIQifWdV7QyewH6xkf2rKIS71hE/21Rf/aB6Xf9XgK
+	 dsPfRFdcXWxorIMfEui38EsEqGY+Fxd5huYeyoM0bjS7nnHkhGyxEW9qsU/mvp8fUOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bBbJ/WoB";
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZWSkl0JS;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F365B606A695
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:43:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F365B606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5185D60A2606
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5185D60A2606
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bBbJ/WoB
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so6166041eec.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:43:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ZWSkl0JS
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-865799869e1so1391722a34.3
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:47:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797612218; x=1798217018; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O4WS0BhFIf4ukvau7E/+2mdYuCk5uiB6MF8gkjT7uNU=;
-        b=bBbJ/WoBSOmGEXEbQ7HTZnJqYdrdgfh/EsOhcqONz3PHlN3ohWtkzACqByrLs8njBe
-         4MQVPpY3mSLw1+X1NdwlY6L9rQNXxcw+D5bKypKVSVeuB3nZr/V/K0orUsd2AYGkvlRu
-         D7WJxxqBT841Unt2AOdtWbwLD9p0ocgLLMYLjXO2Ph2cMLX8l99paiLq/6qWjqJnYDkg
-         fGum+Zl2CgOlphE9BMAfCSp4/mfCZYbeQs4JIoB6XgkXahCH5XEIaXgzsTpzg4spQHkG
-         Le1qxedKt0LXFe2R1LFP54Fb9ZaBSYR21sjdHHvZjkkMqgpcrwm4ve3KHHUhRGL9O4Du
-         HbAg==
+        d=kernel.dk; s=google; t=1797612457; x=1798217257; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Eg5tCZ+bzMBzI9nRSLiQPj05mf6Sglaa7gKeYaFjo/c=;
+        b=ZWSkl0JSQj4WR6cjRFzGwBgYPwY9oB5yMSQ2DdcOEdajnMODDtWU3t6DAmyV893ft2
+         i+x/mUUaVRZ/sO7jWhsPhFV3TD3R5Hgb7TQfIc7ZjkR5hMwk26RvjAqbni57npaXRtM+
+         R1seMyilop5lCL38Xxwpd3Z7ylMvxDnCt+zQ/vHxhZRV85s4Or7lijX9jdFQtxpCpSmD
+         HOaa2NdwwmX8jSoufB8W//cylv5q8xfC8XbFFS1tBlPXzR8Bz0eAQwPqprsjuQySSI0T
+         ugXDnNAJ9J9mwFDIOrXIPckRmZz5BbAuxSV88rt+5iFU9/IkCWkXpaGoS9IzacOC3tzR
+         SB1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612218; x=1798217018;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O4WS0BhFIf4ukvau7E/+2mdYuCk5uiB6MF8gkjT7uNU=;
-        b=S3nqCCZx7ZFUISYtVGguUTeRyJ/kZDMckHuCjI9HxnCwr50MlXBo5XR2p2my9X+flG
-         aqbjeuHhhoeeuTEMQeCowDToFz3+xUKbRHo2RrmfWxESRZWQtFpQIM6E/aaPt/kt5HkK
-         jFz3P5D9k3HdSk2DalhvAV7WYXbJIYzmGWq30W3YYHHgb63c74YjpS/NgvTGzW3YUsPB
-         fnxvhIz0XCBt5C/p4wT8qRYpm2xGraGyRIdt0IsfMRy59PYlMSC8JtqhCcaVN4Pi59sg
-         pRRqdhMImQvbM9AiSIVGLD8iop1IhHkJF0i8H9xXy5UQHOzenJpuxFQXSt6t1CJJ0ZNc
-         CXoA==
-X-Forwarded-Encrypted: i=1; AL+hErG6laNeuPavTNHIDSFkOABV3WctQ+BqAxay8/U5HKrA1QxVeh4gunjEVkdstSAnsTrBX9j6OLA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6RSOVcmE8xe649pT3RHwMYJu2aBkC6rPHrzJpZ+EW3cMcRSdz
-	sIF542ry/8Aa3LMgcED4mczHBRJK3D0AUDJGf2mnzkqXKaKzgtMYuXBW
-X-Gm-Gg: AZFdTZfzwWDl6npTH23wmpZXjG9X3DdNyfR175wDX5x7Tmy05H4iu4kTP7dLAq9qdbg
-	hjvYq/pPoozcxU1ouYIq88H3VxkhvVp6nVHvYrcTgQOzcADqlhWewFGVE3Av3B5KZtE4fVC+qvB
-	klXesjhuEgCjEwfuznHacW4ZzOLYaERvjY7SPcXTy2S5c6apnWeM2YNXC0KU9VQRo+hVkEgMMa9
-	saAn0E2O8DPW2WPGZQnmD/XrYvpIU+GxdalpCbp8pKEwS1yLcXERiJ+RZpjsDZbyajQyhpxLffB
-	sGOv0MM//CsNpUgqGF3VBP15Np/rOpEBIqPNLQIJYCnSQiDTVuN2ZTovIJfT0icQdN8FfZEoxe/
-	Whac8n5Yw2pwlop2jgV8x9vffDEkNZzhoDCxvGSSUsIww95bnn6Q47/xR7k0YRlDzubKFA25QwN
-	TeH0413V8vBiiI4hNtm8AeLsGGk2nrQLndjqBsrpQkRqHoZjfivncUsXjtZECg16jz1tngc2dDg
-	l7fZV3lNmBNGGhSmbiKFsqszbpKLnMLcK4VwsK2nbjZhQE8ssYE252mnGfIi6XlPaeAs2chRZsV
-	PlZE5cZ2hKBjW7glEjKtFTwTdrIxlLuCmN94bcbcptiMq8/32XVN2vQH7Ucm
-X-Received: by 2002:a05:7300:80d0:b0:389:c26b:7cd2 with SMTP id 5a478bee46e88-38a7262b7c8mr7887891eec.28.1797612217679;
-        Fri, 18 Dec 2026 08:43:37 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a3cf81sm29452435eec.20.2026.12.18.08.43.32
+        d=1e100.net; s=20260707; t=1797612457; x=1798217257;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Eg5tCZ+bzMBzI9nRSLiQPj05mf6Sglaa7gKeYaFjo/c=;
+        b=HuzsvkMed/QPIUe0IHWyg1Nfd3mAJSFbfP2ZMNgjyZsgQSH9ePZaGPNnJYUJWnoxgG
+         M+mnAWzmBciqzGFxuBToI+FsaJwe1iVDc3vg/ni+TvHEap7wjTmMx681/jQ+GSYH2XgE
+         NNJUBgltCKc6LbQUrf2AYtkl4KI+3MAbN1ipYPgLMIZse5EFsTijTWEbFsSpnFkEVfO5
+         u+n7kHH4QxktnR0DybCj5t/5pApyJPyawxn5XU9LiRsB0UPUx8gwxXII+j2RdbS7buDQ
+         TkRhe4oOuaV8Lf1lByVBUjzOOLj4De2xkxZ0kpf83eHslAdWAyp5z3oc9yABVctYd0VQ
+         PVig==
+X-Gm-Message-State: AB4q+uGIw9n4SkfYq4KNwUzoU1oQ6jzFNNC+Jl3nYt0TOkFikGHRQdXe
+	Rk6uy27q4wJ6IDz9Uj5j0Lcq6UZmi9JxG2kNf+Dq9DYpEO7CKG0kIrnob4hRr59iT5dxNJPe9Oj
+	7v3pd7bc=
+X-Gm-Gg: AZFdTZc3QKZc1ByUGbPhB6boT0MRUMPaGNyq8rXwJu0vUGvQLcQS+Hdk2KUHqTrs33e
+	hW9zwAonPkhKNuodtzGWhIdmvI/Om5vaJasx0cTKiIgPmHXEOQNuVPYTob/2sgb2XX5W+EcWElz
+	+AoJ9+XUqwTecpLVkT5IJlR/9Wk4TEbid3AC+Q+llI0XhVKM02Fd0vQIcRbaJ1MChzaUvr6Aku6
+	VmbSvNrdO96JrXVU7ZsRAYdKfhzh2XPfifM6ssBVLLpxxNNHHGHvWSfjeoC1LzarXlGdC899amK
+	HJawheDFO1qtYR8RfB3MDyfhCGNRQEP5EXCjof5pAArw8pXD7gd9bYuTcP7rEIvCDfoQTRdUC4i
+	581JELCheBFSt831palDsihE5LqEEl/9jNn5cuDlFNTmr6t0yEjemtv9fI2a4A5mZZhBnoQsczR
+	xI/dKhToZTLifMSJfwO1FAOWsgeGQEOxLfhJXF79TvA+39InzPryh3MbB6IzH8KEViqFCclosRw
+	pekpqgI3muFqavVPyRWLYUcSDModG0aJ6ovOEP6yhWOKelu6SN+kc901IQlCRM9vwBGvh2DPWuH
+	MJ7BBoAokzG86RXklk6cJ6Ir0LdKLXJr8h4YcCfsNrdvmjXJ4oxE7TS0XUAGlMj3yKq1hMfkXhZ
+	Tj0lc6BG4t4DWOa0IljAmRcVDc0M00E+jgDPkI23rZTOqJ/gfE7puaeU/GA==
+X-Received: by 2002:a05:6809:22ca:10b0:583:6235:dafd with SMTP id 5614622812f47-5836235db94mr2201659b6e.28.1797612456990;
+        Fri, 18 Dec 2026 08:47:36 -0800 (PST)
+Received: from r7625 ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58424b8a72bsm1122885b6e.6.2026.12.18.08.47.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:43:37 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	oss-drivers@corigine.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] nfp: flower: fix qos_stats_work deadlock
-Date: Sat, 19 Dec 2026 00:43:27 +0800
-Message-Id: <20261218164327.275048-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <179761065819.382569.7071826839439388289@kernel.org>
-References: <20261218060909.55086-1-xyangxi5@gmail.com> <179761065819.382569.7071826839439388289@kernel.org>
+        Fri, 18 Dec 2026 08:47:36 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: stable@vger.kernel.org
+Cc: io-uring@vger.kernel.org,
+	gregkh@linuxfoundation.org
+Subject: [PATCH 6.12.y 0/1] io_uring fixes for 6.12-stable
+Date: Fri, 18 Dec 2026 16:47:33 +0000
+Message-ID: <20261218164734.4152225-1-axboe@kernel.dk>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,58 +96,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 04:17:38PM +0000, netdev-bot+sinfo@kernel.org wrote:
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
->  - What hardware the change was tested on. For driver fixes please
->    mention the device (and if relevant firmware version) used for
->    testing, or say that the change was not tested on real hardware.
+Hi Greg,
 
-Hi,
+Here is 1 io_uring fix for 6.12-stable. It went to Linus in
+for-7.4/io_uring-20261021, merge commit fa899d500a0e ("Merge tag
+'for-7.4/io_uring-20261021' of
+git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux"), and is in
+v7.4-rc1.
 
-Here is the missing context for this patch:
+The patch applies on top of v6.12.122 plus queue-6.12 at stable-queue
+commit 5a342d11117a. It also applies to v6.12.122 alone.
 
-- Discovery: Found by static analysis (LLVM IR lock/workqueue cycle
-  scan) followed by manual code inspection.
+The patch needed no changes, it is the upstream commit as it is.
 
-- Reproduction: Not hit in production. Reproduced in QEMU on 7.4.0-rc7
-  with CONFIG_PROVE_LOCKING=y using a small test harness calling
-  nfp_flower_setup_meter_entry() against the unmodified nfp module,
-  which triggered the deadlock and lockdep warning below (and no longer
-  reproduces with this patch applied, including under concurrent
-  add/del):
+Testing: the liburing test suite (liburing-2.16-rc1-32-g7e11ed11) was
+run in KVM guests with PROVE_LOCKING on two kernels: v6.12.122, and
+v6.12.122 plus the io_uring patches in queue-6.12 and this one. The
+patched kernel fails only tests that v6.12.122 fails too (napi-test
+times out; buf-ring, io-wq-unused-exit, read-mshot, read-mshot-fuse,
+recv-msgall-seqpacket, ringbuf-read, send-zerocopy and timestamp fail),
+all from the test environment. v6.12.122 also fails sqpoll-exec and
+waitid; the patched kernel passes both, and the waitid case is the one
+this patch fixes. No WARNING, BUG, lockdep or KASAN report in dmesg on
+either kernel. io_uring/ builds without warnings on v6.12.122 plus
+queue-6.12 plus this patch.
 
-  WARNING: possible circular locking dependency detected
-  7.4.0-rc7 #9 Not tainted
-  ------------------------------------------------------
-  hqos_del/118 is trying to acquire lock:
-  ffffb563c0f2bba0 ((work_completion)(&(&fl_priv->qos_stats_work)->work)){+.+.}-{0:0}, at: __flush_work+0x21d/0x560
+CVE assessment, by the io_uring maintainer:
 
-  but task is already holding lock:
-  ffffb563c0f2bcd0 (&fl_priv->meter_stats_lock){+.+.}-{4:4}, at: nfp_flower_setup_meter_entry+0x35/0xc60 [nfp]
+Should not get a CVE:
+  1/1 io_uring/waitid: return -EAGAIN for a non-blocking pidfd
+      Wrong result code for the caller's own request, 0 instead of
+      -EAGAIN. Nothing beyond that request is affected.
 
-  the existing dependency chain (in reverse order) is:
+Nickolai Zeldovich (1):
+  io_uring/waitid: return -EAGAIN for a non-blocking pidfd
 
-  -> #1 (&fl_priv->meter_stats_lock){+.+.}-{4:4}:
-         __mutex_lock+0xa7/0x1090
-         nfp_flower_stats_meter_request_all+0x2d/0xa0 [nfp]
-         update_stats_cache+0x11c/0x220 [nfp]
-         process_one_work+0x289/0x7e0
+ io_uring/waitid.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-  -> #0 ((work_completion)(&(&fl_priv->qos_stats_work)->work)){+.+.}-{0:0}:
-         __flush_work+0x239/0x560
-         cancel_delayed_work_sync+0x69/0x80
-         nfp_flower_setup_meter_entry+0x52/0xc60 [nfp]
-
-- Hardware testing: Not tested on real Netronome NFP hardware;
-  compile-tested and tested in QEMU with the harness only.
-
-Best regards,
-Yangxi
+-- 
+2.55.0
 
