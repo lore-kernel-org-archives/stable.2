@@ -1,98 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797578329;
-	b=mwhVBQuuQh7C8UDSCugk1JYl5tYH6xCRZkNH4XcoGwlMNbyYbb6H07idN02b9BEnnUzV
-	 TPBGScSNzjfmUURjw5M0VmWo5G98cw6dcj4x3NnL8tUWecPc5a9bUnFf1c+2kh3GWu1HV
-	 +ZcWCsyGf1iNqC4R4ov+pZRVLpm9fLg4J0+itkrSbe0SAIEGbhqZuMffofFQp5szTnFFH
-	 w8yqO4hVdY7rxifVp0bo+zXmu3HTtRcKIDwL3KIqq+ZS9K7FIRkZmOyBESQyex4V+eDem
-	 FjY5VLoVxPJ/1zGyaG31KXxJ+sKX+tEI2rSeNMfCcQ2O/VusmZHuMFgkfooLdoy+Fgg==
+	t=1797578396;
+	b=GAP/1uMVb+Ni8sM1e6rv345KjUenwYB2Xz+vt7UcZIH5j7sUSnTJ75qDV1mabKiB/N+l
+	 pzWu7067AaocTRLNWt+6DWd6vf6lQ+7ECgzfPZEMYac19VW4aYuv+cu/04tkwvHxCsSZY
+	 Sstp0+gQ7rwIunTYJmF9sY+QOqmmKmAARfGyJ0nOb0i4Nuyhfx/Frpr3kbAKjJ3TIZrVl
+	 d5yZ4VZDPLe4gOYuu82DqurJIrngeiQWPl2/BEKJAnNVx1ZRnPEV8qOtXNXC1MNCwfrgz
+	 Nx0t/oBSZxbakqlGEN0GBpESHYWn5CbVZyrzyKsKptENKCV8b0ZelbWEZRzxmy48q1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797578329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578396;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VbGTgZHxhLdkFdCgmmArBMD3Y3fvQZzxZvYobfi+TaQ=;
-	b=vXGCoV6brLIxaCiGR57X+2E/fNrN+B3DtxTjUsg0B9EPce4/9rOvomGt90YULpBk+K5N
-	 6GaEYDpYODkcx0Iku4zEblWFHOIEze42oCxKpeMZr1cH5mZB6pUpQWcbx4anX6ucsrink
-	 JZ1dhS/z7/CWWJRYg7aeb5pE6Fb/9OE2+1cbKtVlwzXN7XfqnfynOchn8Htu6MpfuU0rK
-	 g+EGd+IndqhAsbDmY8Tx9JjWZgeDXduTLV3giZ7y5GYaoKQdXbJEcmrgTTIp8JuqMsLhx
-	 Xamzt+T6mHrCK4F/w3vZ5vt34T6+mrCSBLCQClBWn5Pe4cafPXktLGCOex6IuRqPRYQ==
+	bh=qz5droPaRN+chJKqVyobeoTlPh9RHGdcD7Zkr5Dl+e0=;
+	b=I1nOU0vkBCQq1e7yeAQFd1MdRunHDd1NkR344nAFQVh/LQXUW7w/LKn9y0wtUqdeKfHz
+	 UG4r4k2FM5fdvIhkN6Kb+XQxI88wSkRgK7GKKxdyJ0r1RkVPyyAuya8V4ScBULNgngAgf
+	 GmpUn/mM55XwnH/hxbhsmro02ik4U2D//TdTcW8To7w0vZ47/IYP/edntYY1yeWwvxqUv
+	 aV8UPBlBJ3M/J+eSt7M9qJCE8ViK+XftSbQG8fKqYZZY/uL0D2nuVR0WwK4GSeTRFvY0R
+	 SWRee7pWgr9Xpsi2+5/owmvzOnsQfBwbL5ro33E6lktlGtuC90vo7HCc71vUAiyshoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=MEf3Ohbp;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dmarc=pass header.from=huaqin.corp-partner.google.com;
+	spf=pass smtp.mailfrom=huaqin.corp-partner.google.com;
+	dkim=pass header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nZ+8xF3G;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F4B606A336
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 07:18:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F4B606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99D0606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 07:19:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D99D0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=huaqin.corp-partner.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaqin.corp-partner.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=MEf3Ohbp
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a2a394335so2084626eec.1
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 23:18:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=nZ+8xF3G
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso715180a12.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 23:19:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797578329; x=1798183129; darn=vger.kernel.org;
+        d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707; t=1797578395; x=1798183195; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VbGTgZHxhLdkFdCgmmArBMD3Y3fvQZzxZvYobfi+TaQ=;
-        b=MEf3OhbpmA53EHfBq/Lui3qQwNVGgrI+H59kX0VHjjBRJ4SNwJu8OA2SwyIwOozAx1
-         ozGQ1Vjy7dhNZzAbL+fkMl1fcGTrr41Uvabshq2VN8gsbJvIEMqjKn4GokBRv2xD/Bl4
-         eUj8NDVN4+IoAGSIYvqASWoYJd4DAa09Y7XAV4g6CRcRrkNUOBSEtf5g6ax1CxJjnWPS
-         O2go0D2DbSQTeTmLsCYdMWxARd86i7sxUJH9gs8fvyhF3LIALvofd2V70/0t0yOBtlEL
-         x/YI+k0kDq9U0icdj3UXrX0wGKmiyCBfMe66JpyHENp5Qgno2Qb4eC3Tw1uACVYWyOlW
-         M/2Q==
+        bh=qz5droPaRN+chJKqVyobeoTlPh9RHGdcD7Zkr5Dl+e0=;
+        b=nZ+8xF3GhJ7ryf98t0wXCDTINbGJW021MNO6Hw8fSyIULL8tauygC40SOZs+UQ+tML
+         0zgCbW+GBHUtYDY79USTB9VS9KEUkEfFUNyo2+gfd8bAAHgThaq62gXwhbuliTJRhzVf
+         x5dAd8sVP+2QNqcZ0zzgNTE5EsUDtKuZQeA0pFLhAoFqWUcQw8CXwSJkD98/IesUYebJ
+         T3aati1r3NGMS5ESALyiso3caBKZUsvfYMMew/6ZwF+uQxtNLQXGOII2GnAxDAUNFv3I
+         vhyiDC/ivXsGNCnYyF2qBZuPeKiqTBnAu2YT93nWqFhUVYadgbKd9cENFfrYOh/L2YVo
+         ai5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797578329; x=1798183129;
+        d=1e100.net; s=20260707; t=1797578395; x=1798183195;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VbGTgZHxhLdkFdCgmmArBMD3Y3fvQZzxZvYobfi+TaQ=;
-        b=hQpCwBQEpcLH2Pumu0sxlfmh6yfaKaTamNVpahTSJ6Qd9epMgz7MRpLB2FJFLvNe4f
-         97JPEp7u8/k9+1/kAvyu+1n7zo14R7quLwkVdUK1+elhVrgv503hPol8fAK6X7gwel3T
-         DQZv/UapJ7WLVrGYUifufST4INPG9UHITAhWKNpNV7RYd3cNyOKK8YEy2bOzv51HVicF
-         hj57vjxrb78piOjZha2CAfVkVqzXwPP/oRAHjVKq6fckbskSZOt+94cmthP8HL+/2Pye
-         mqp6GCOG52Q9ilY2N72HrFn8Uruv3AJ/GPCeRWGzQSjfFpJDhFUlLVTNuEFfv+6BNH9+
-         O3Dw==
-X-Forwarded-Encrypted: i=1; AL+hErHcl1QkjAjDFANZVZSZyHc+tcoUAacpUmknsSCq44DVJ40tiV2MHgQQ1L1XLOZtTPW+ClpElIQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIDcSEWLISJDyHV/IHNYo2r7ENyk6cpyyzhaDnYwQKbmFqcXKo
-	djIS52cNPkMIClk7yZFd5K2GSbP43p8h2a8fi0ZCoK/H3g0Te6bRNjUyUGToeeGoqg==
-X-Gm-Gg: AZFdTZdWAdklTmsdrB47xpIAdPNp129peW96eFii9JHsMF3J7B4GvVmYSBdO2LD5gnv
-	tLPi3QH7sZv0wo+plXWUp2ynzDgPNa5SFwHnMJdn3EIpGQKhgVsced7juB/w/iB1jg3s/T3Vr1J
-	4LwMewM5NYRbk1fdWxFaYvPEgdwaE9OvVM1TfkI+UTwyiy97DFf2sYnyXGRB8HDgywTslsCt7C4
-	Z4peIlLsxjMkmmpY3bo/P6HvlZ+TPvFqqm8W5ZeqlmY9+MN1Xz92P/Sz0kKirw++hboMpUHAcZq
-	oTiDYzbC0LFA51DIW8CkdOMXu0HvPejV2ukv6MQ78NCSzUR6loc/Aecsj+bO9YqaqxLvz8LDJBL
-	REZ3/WU/BQj75cP04dhETizNLaIYN5Syx06kDIFeEy5ocrIMLxZSrV/UlZbeMA7tTwW2tpyfU1W
-	820zFW8r5ehzj7FWVg1Bot/UHou55WpQs3+l4kgRLAbwJvqGBOWpfVdl3rHnqEDfA7RioGKh1T3
-	OMGX2ZfJKw3f+nEuwKXFIbb7b9/EH6TN68PKnd949XttT0M39qRsNqa0YSvE6yImRyz0gAdwWDA
-	AMrGcP6HK5yweQEC71fa8+EogXbrBPVleOeuNT7HosJeYwMdATFM5sxbZl4AeJoGrsQaxbt7h74
-	kzBYW4oAlVk8=
-X-Received: by 2002:a05:7300:1484:b0:385:3595:5e87 with SMTP id 5a478bee46e88-38a725b834emr5554239eec.16.1797578328383;
-        Thu, 17 Dec 2026 23:18:48 -0800 (PST)
-Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm22438602eec.2.2026.12.17.23.18.47
+        bh=qz5droPaRN+chJKqVyobeoTlPh9RHGdcD7Zkr5Dl+e0=;
+        b=2I5VxPfcXYEL6jo4zL2CAl7SrZxcTt3Sbc6nnsAiv3RJsbFEqqQ1QV0xgqIZGWv/il
+         ZIkdtJJoWB1WuEdCLL7uhtPrtItyJqmGDv5SvYIVd82rtvJ9aP9UqhIucoy9F3uerwa1
+         WbmEwPSyu4Web7yyzXj+cEDnap7KNWrNoLJspQuTa/k74nFdol7IhWU9IuCVYgeCQmrw
+         mLSdPUq1aTINc+LwDhlspQ7LfhG9JEVc1kf9wVDTCwgXV7em5swuj28+xQYWyxSmBZP0
+         AwGz5aE/ac+VXPSqaKujzlYqgX7QQA9Ntb2zcjHhUduO3eKeZBAB5OICQZD8g8s8m5TG
+         h+rQ==
+X-Forwarded-Encrypted: i=1; AL+hErHlpgHEy2LP01loGvthkV9odxyB6o7tsS29lz4HTh/luOWxaODDwJNIFydEtR5abNi/ZNLmp9E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBDnrLPf1FvXkyuG3R0BCKEZd+V7/D/6VYumkExZ0ttD84uB5H
+	lFAXmOcr9r3IMaAUZ9Dumu+KHE13mm+BoLcay0IQt9zkDIhkQPseBN141fzHHQCtYNc=
+X-Gm-Gg: AZFdTZfHABn+iWWUuzwhi/gd5TpXEJoUcAlus4usRUD/KbXTMWgCbckLD50szxEaCB2
+	heXx4RJGCOPMBeUqpXNoCmUt0pPjguv3uKFlUCsNkQDZBfrBidR1L0JChx2yduXHN09LUJ3n2hw
+	TWYzy7MI40DM72Q/0Mjr7m2292FM0k9lKipNoMIWsEo/fc1f44jApibJUGefG3oZk4xfLX0Mqov
+	JYk89nk+CMD4lJkCci/b7Kmy4VVjjeUTsp7Xrlo7DzHrsWc/xxqJg+0LmFPP9o5pxNlNMMNKz75
+	FRwUqbWcJ1FTVqzb26lcUXqcFoLZ15W38jWUYIyVXuGvua/PrW0C7x+tdySPo8gvfNOUFw2OEw1
+	kicIo1FeOsTkfeCbCYuSPY6EE+WW4mFFbdbENiqDllysqdwDEVxQazPHRMRsMJn6FaJ/KavmLFj
+	7kgcvJtsdAJl7GkEFfIEVgXgewMA4kKAWjZlJq7P+XWOp1O9UL0/1XfAcqLjexhDgZYK4+0ZREr
+	4uf8HIoWmHecLOb4QjDcAJ16V10ovLrTv8J6O7ZooeF4iSP5eSKfFbcDgyRmcTI46cpBMVqjQcr
+	FHdGRP2Wu0z0e5qQUGIWiEXLgQF9O/+2yAYYktxC3V8WLRSFIlwoMraUf+S1W/saYNwevEqtHzL
+	o/QeXHImJ3YdViu5Dza3UTA==
+X-Received: by 2002:a17:90b:58ed:b0:3b9:4abb:b3de with SMTP id 98e67ed59e1d1-3b9701a33e4mr3601869a91.42.1797578395159;
+        Thu, 17 Dec 2026 23:19:55 -0800 (PST)
+Received: from DGP100608209-01.huaqin.com ([103.117.77.121])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db32f32sm1105124a91.2.2026.12.17.23.19.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 23:18:48 -0800 (PST)
-From: Xiang Mei <xmei5@asu.edu>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	co+0c01f3aae4ccc28c@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: core: reject out-of-range mac_len in skb_mpls_push()
-Date: Fri, 18 Dec 2026 00:18:46 -0700
-Message-ID: <20261218071846.497170-1-xmei5@asu.edu>
+        Thu, 17 Dec 2026 23:19:54 -0800 (PST)
+From: Cai Chen <chencai5@huaqin.corp-partner.google.com>
+To: linux-input@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <benjamin.tissoires@redhat.com>,
+	stable@vger.kernel.org,
+	Cai Chen <chencai5@huaqin.corp-partner.google.com>
+Subject: [PATCH] HID: core: Initialize hid->inputs in hid_allocate_device()
+Date: Fri, 18 Dec 2026 15:19:42 +0800
+Message-ID: <20261218071942.3782604-1-chencai5@huaqin.corp-partner.google.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -105,74 +100,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-skb_mpls_push() memmove()s mac_len bytes without checking it.  mac_len is
-an int and memmove() takes a size_t, so a negative value becomes a huge
-length.
+The hid->inputs list head is currently only initialized in
+hidinput_connect(), which runs from hid_hw_start().  However, a
+transport driver may call the HID driver's ->reset callback before
+that: i2c-hid treats a zero-length input report as a completed
+(device-initiated) reset and calls hid->driver->reset() from its
+interrupt thread at any time.
 
-On the TC egress path tcf_mpls_act() passes skb_network_offset(skb), which
-is negative when the 16-bit skb->network_header has wrapped.  An
-unprivileged user namespace can arrange that with a netkit device whose
-headroom pushes skb->data more than 64 KiB past skb->head, then send a
-frame through an act_mpls PUSH filter:
+If such an interrupt arrives while the driver's probe is still running
+(i.e. before hid_hw_start()), and the driver's ->reset callback walks
+hid->inputs (hid-multitouch does so through mt_release_contacts()), it
+dereferences the uninitialized list head and the kernel crashes:
 
-  BUG: KASAN: out-of-bounds in skb_mpls_push (net/core/skbuff.c:6809)
-  Read of size 18446744073709486094 at addr ffff888021960002 by task exploit/201
-  CPU: 1 UID: 1000 PID: 201 Comm: exploit Not tainted 7.4.0-rc6+ #32
-  Call Trace:
-   kasan_check_range (mm/kasan/generic.c:186 mm/kasan/generic.c:200)
-   __asan_memmove (mm/kasan/shadow.c:94)
-   skb_mpls_push (net/core/skbuff.c:6809)
-   tcf_mpls_act (net/sched/act_mpls.c:85)
-   tcf_action_exec (net/sched/act_api.c:1175)
-   mall_classify (net/sched/cls_matchall.c:42)
-   __tcf_classify.constprop.0 (net/sched/cls_api.c:1779)
-   tcf_classify (net/sched/cls_api.c:1828)
-   tc_run (net/core/dev.c:4637)
-   __dev_queue_xmit (net/core/dev.c:5036)
-   packet_xmit (net/packet/af_packet.c:277)
-   packet_sendmsg (net/packet/af_packet.c:3211)
-   __sock_sendmsg (net/socket.c:816)
-   __sys_sendto (net/socket.c:2281)
-   __x64_sys_sendto (net/socket.c:2288)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  Kernel panic - not syncing: Fatal exception in interrupt
+    pc : mt_release_contacts+0x5c/0xe4
+    lr : mt_reset+0x30/0x70
+    Call trace:
+     mt_release_contacts+0x5c/0xe4
+     mt_reset+0x30/0x70
+     i2c_hid_irq+0x15c/0x210
 
-Require mac_len to describe a MAC header inside the linear data area, as
-the kerneldoc already says it does.  Both callers drop the packet when
-skb_mpls_push() fails.
+This is observed on a Chromebook (MT8186 based) whose touchpad
+(093A:1806) raises such an interrupt during hid-multitouch probe.
 
+Initialize the list head at allocation time so that it is always valid.
+The existing initialization in hidinput_connect() is kept, and is
+harmless since the list is still empty at that point.
+
+Fixes: 47a9acc1e720 ("HID: add HID device reset callback")
 Cc: stable@vger.kernel.org
-Fixes: fa4e0f8855fc ("net/sched: fix corrupted L2 header with MPLS 'push' and 'pop' actions")
-Reported-by: co+0c01f3aae4ccc28c@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Signed-off-by: Cai Chen <chencai5@huaqin.corp-partner.google.com>
 ---
-Kyle Zeng's "net: preserve skb header offsets during headroom changes" [1]
-fixes the same offset wrap, but only where an existing skb head is grown;
-skb_mpls_push() is untouched.  Here the headroom is reserved when the skb
-is first allocated, so those checks never run: with [1] applied and this
-patch absent, the reproducer still hits the same out-of-bounds.  The two
-are independent.
+ drivers/hid/hid-core.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-[1] https://lore.kernel.org/netdev/20261120192330.48965-1-kylebot@openai.com/
-
- net/core/skbuff.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 8ac7ad1378a1..fbc515f8ee50 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -6792,6 +6792,9 @@ int skb_mpls_push(struct sk_buff *skb, __be32 mpls_lse, __be16 mpls_proto,
- 	if (unlikely(!eth_p_mpls(mpls_proto)))
- 		return -EINVAL;
+diff --git a/drivers/hid/hid-core.c b/drivers/hid/hid-core.c
+index 7a3bc4fdce4c1..c96568ce743fe 100644
+--- a/drivers/hid/hid-core.c
++++ b/drivers/hid/hid-core.c
+@@ -2611,6 +2611,7 @@ struct hid_device *hid_allocate_device(void)
  
-+	if (unlikely((unsigned int)mac_len > skb_headlen(skb)))
-+		return -EINVAL;
-+
- 	/* Networking stack does not allow simultaneous Tunnel and MPLS GSO. */
- 	if (skb->encapsulation)
- 		return -EINVAL;
+ 	init_waitqueue_head(&hdev->debug_wait);
+ 	INIT_LIST_HEAD(&hdev->debug_list);
++	INIT_LIST_HEAD(&hdev->inputs);
+ 	spin_lock_init(&hdev->debug_list_lock);
+ 	sema_init(&hdev->driver_input_lock, 1);
+ 	mutex_init(&hdev->ll_open_lock);
 -- 
 2.43.0
 
