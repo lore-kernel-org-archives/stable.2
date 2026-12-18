@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797557317;
-	b=ozCfiX/vVerQrzIrp6GneqM4jKRI5o5dm5PzYsHWboXhZte4QDf5QrXHQJ7zCteCx3/I
-	 pgWSJMZPjsBX9sPEjUmYkDBQQgPKHKlZPlFwzCE7R7qxkOU76JIlkT1s+FicA43j3Huqt
-	 Dje1xg2365U10K2oIaJOOWDQrwTg/2u194YCFHbNEn80wk4yfinulDZv32Hr913k2N58G
-	 N8l2vFHNkZ/9RgDIBsNl4xdMOBn5CZvEuIpVetF3o1Lpyh/n51tsNqJX7DdEO69nW1GlR
-	 og0YxIBudtnh2zdVdQUOYa6Zh+kYXL6GE4INDEHYjBHv/+060LdqKWx5cN9gPIXEAOQ==
+	t=1797557318;
+	b=MXAwCgwfr0Jp5fVbB2mNHFe3rIUajEeqOLK9b3S5WKqaoiRJYvt1Oh/nt4FNOsIlhCON
+	 r/UzI+fCEfbPIwymH9ntUM/Sc8rgN7VnRzveWOIYx4sH/DpreurWs9W75hC2/1BjhFvlK
+	 Gd9gMhIjw6OtQ0D9OYSMUZBRkWRUrJGLfnxFOlTR71/m8BHWp7qIxegaIB66ls/0jfiLM
+	 eDdxjmjXH1eX2bTuQ5pc+yPo1izKf/OUKrPW3COrroDBi78egDqEt3gKqIXaUxAR8CCJk
+	 kPN2wkVVZb3/LKne053QIR32KHT5fFykjZej9PYWNJZQnjLwqbFPGAQy+P13uSz94tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797557317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797557318;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=INZDKkct+7uzU67VRQx5YO0oLZannQNJwfrJy79V0yk=;
-	b=qateLigFV9R96ypjsYsQQsLyAnV4Camq2U2Nm2BPYY6tojUnIom7ubVB0pZ2AuXAOyas
-	 T78osAUst71gVV2L5GoNTfDzB7vZGeC4g7PzsiE7Ef5ERwmMg4IaW+0BBe1p1Gn3BqvPv
-	 WG49YhXJx1Wch22jhNTbb0L8siTKc+TsghqxvFnAFESG9nkyttbTacuw52TdpaEODJwEN
-	 kZYY1mOuwPySUcmAXWY4sr7EFVDgsDCAz1GeQjkePOhqKJHNc+T85qrDyEyfGhGlOP/T+
-	 H96HOCdv8nLBl+ADz9G3C0PiEWnNcNdouW1ozjANBVrN9SbUc6bOVgcnYM9za9q5q9w==
+	bh=QoVhk5m9qymJOwIkZmTGlfQZdK47HKR5Yt6J2/j6AAQ=;
+	b=1frtUGPuZLPPSAVfrm0r66BjHHKT4yvZogro8EFejPWPJlbU3NI78rD5+JlgxpJL1jsK
+	 mzTLsr0Uxk+OovuJdXK6Zt/7SZLu3xckdtn/pH+R0dvfT+hr5wfT/LBVZyT+QV0w7f2Ow
+	 YHeh2Kcp9MW1XYhwmUWAQJlHx8j+aOJUFbsRF+KhRLynwIv+5r1+YKEZR/RjiFhZAFI8K
+	 P+zCnPpkKtUdSm0ubluJ/twVvqB33tzsnq4ryV47c43eew5nxSbmBMQJS363PCGt6Ms51
+	 Q4RIqOYtURsxgkC6MA6IPl5mMDcZgoYWN1o0BrU2QyVN0eU4EoHLVripYYGsiyu2+0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRwvkF03;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTY5dl0i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7076606A31D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 01:28:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC2E606A31D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 01:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRwvkF03
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCDCF1F000DB;
-	Fri, 18 Dec 2026 01:28:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTY5dl0i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B43A11F000DC;
+	Fri, 18 Dec 2026 01:28:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797557317;
-	bh=INZDKkct+7uzU67VRQx5YO0oLZannQNJwfrJy79V0yk=;
+	s=k20260515; t=1797557318;
+	bh=QoVhk5m9qymJOwIkZmTGlfQZdK47HKR5Yt6J2/j6AAQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HRwvkF03fdpG/udiTS1Q7y0HMrQbx8gp6KzsXtJMC+PoySDBd1KTDcU8jJS+g9P8w
-	 Bij6c+Au7rK3Lul2uTO1ryF6nAf7tWw8DuOGN3fVLG4bzrpOKT40EwREH4jiBK2FnX
-	 BaESt2FPvvLCWSVDcTcMhC2lnGaXmQ57XkBtbkgMVTmlSsORrMlgMK9KFctPrwCF3+
-	 POgdRs+B3Tdbdrcv59wqtWsFAFN8rNRkqYCESrVqyYTbHNd2o+KlU82rPp6LKrFN/8
-	 dpQ0sm8pkZbyk/yEOXzWKz0lHQUO+YFZqlzJsCdO5FyhUYHZsiKNlUuXUOCiMUPSDk
-	 Ixy7MZp54eUzA==
+	b=CTY5dl0i569Xz3WMRfUYgWTAUNybYkkDm63YWyallVlN3hWEPHcam4PFKXfk5hoSn
+	 0HdW+RosLplVPT1m2et8inaOEYPeZf+zSs+zGiCoHlNYtnSqQqeTMKlthBHBeHUe+R
+	 OxroVzi1pzRu4V+r3Y3BOV2Qm7NGEczgQF3PgyAEaEGCHsUzv10fdu4/mkxQ5/0YEc
+	 Hv4UGW5atGvqoDhf0g4Qa/22EfjiYtED9244inYxAkvOUxIHyhiinEK3BVbNRMzgSW
+	 qWxbNtnlbH524qekEqVQmbwz7ABpGMEvegjSEOqH+urhehhG/t9ROY1Wa6rjQqvgrz
+	 0JYVgmoVbqGwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Carolina Jubran <cjubran@nvidia.com>,
@@ -46,9 +46,9 @@ Cc: Carolina Jubran <cjubran@nvidia.com>,
 	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/8] net/mlx5e: Remove unnecessary tstamp local variable in mlx5i_complete_rx_cqe
-Date: Thu, 17 Dec 2026 20:28:28 -0500
-Message-ID: <20261218012815.1680477-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y 3/8] net/mlx5e: Rename hwstamp functions to hwtstamp
+Date: Thu, 17 Dec 2026 20:28:29 -0500
+Message-ID: <20261218012815.1680477-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218012815.1680477-1-sashal@kernel.org>
 References: <2026121636-brittle-excusably-1ece@gregkh>
@@ -66,52 +66,90 @@ Content-Transfer-Encoding: 8bit
 
 From: Carolina Jubran <cjubran@nvidia.com>
 
-[ Upstream commit bf791659743b1a8e20f5810b1ac893b7b24f650e ]
+[ Upstream commit fee182371a59414d43633a5ea6f1cda160418a16 ]
 
-Remove the tstamp local variable in mlx5i_complete_rx_cqe() and directly
-pass the tstamp field from priv to mlx5e_rx_hw_stamp(). The local variable
-was only used once and provided no additional value.
+Rename mlx5e_hwstamp_set/get() functions to mlx5e_hwtstamp_set/get()
+to better reflect that these functions handle hardware timestamping,
+not just hardware stamping.
 
 Signed-off-by: Carolina Jubran <cjubran@nvidia.com>
 Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/1761819910-1011051-3-git-send-email-tariqt@nvidia.com
+Link: https://patch.msgid.link/1761819910-1011051-4-git-send-email-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: 0da1dba72616 ("net/mlx5e: XSK, Fix unintended ICOSQ change")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_rx.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en.h          | 4 ++--
+ drivers/net/ethernet/mellanox/mlx5/core/en_main.c     | 8 ++++----
+ drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.c | 4 ++--
+ 3 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-index 5314d5f18569b..86c814719cc31 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-@@ -2682,7 +2682,6 @@ static inline void mlx5i_complete_rx_cqe(struct mlx5e_rq *rq,
- 					 u32 cqe_bcnt,
- 					 struct sk_buff *skb)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
+index a00d169364895..7b9041a4ee551 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en.h
+@@ -1061,8 +1061,8 @@ void mlx5e_self_test(struct net_device *ndev, struct ethtool_test *etest,
+ 		     u64 *buf);
+ void mlx5e_set_rx_mode_work(struct work_struct *work);
+ 
+-int mlx5e_hwstamp_set(struct mlx5e_priv *priv, struct ifreq *ifr);
+-int mlx5e_hwstamp_get(struct mlx5e_priv *priv, struct ifreq *ifr);
++int mlx5e_hwtstamp_set(struct mlx5e_priv *priv, struct ifreq *ifr);
++int mlx5e_hwtstamp_get(struct mlx5e_priv *priv, struct ifreq *ifr);
+ int mlx5e_modify_rx_cqe_compression_locked(struct mlx5e_priv *priv, bool val, bool rx_filter);
+ 
+ int mlx5e_vlan_rx_add_vid(struct net_device *dev, __always_unused __be16 proto,
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index 40f9f47253582..199c896d1c4d1 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -4739,7 +4739,7 @@ static int mlx5e_hwstamp_config_ptp_rx(struct mlx5e_priv *priv, bool ptp_rx)
+ 					&new_params.ptp_rx, true);
+ }
+ 
+-int mlx5e_hwstamp_set(struct mlx5e_priv *priv, struct ifreq *ifr)
++int mlx5e_hwtstamp_set(struct mlx5e_priv *priv, struct ifreq *ifr)
  {
--	struct hwtstamp_config *tstamp;
- 	struct mlx5e_rq_stats *stats;
- 	struct net_device *netdev;
- 	struct mlx5e_priv *priv;
-@@ -2706,7 +2705,6 @@ static inline void mlx5i_complete_rx_cqe(struct mlx5e_rq *rq,
+ 	struct hwtstamp_config config;
+ 	bool rx_cqe_compress_def;
+@@ -4817,7 +4817,7 @@ int mlx5e_hwstamp_set(struct mlx5e_priv *priv, struct ifreq *ifr)
+ 	return err;
+ }
+ 
+-int mlx5e_hwstamp_get(struct mlx5e_priv *priv, struct ifreq *ifr)
++int mlx5e_hwtstamp_get(struct mlx5e_priv *priv, struct ifreq *ifr)
+ {
+ 	struct hwtstamp_config *cfg = &priv->tstamp;
+ 
+@@ -4833,9 +4833,9 @@ static int mlx5e_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
+ 
+ 	switch (cmd) {
+ 	case SIOCSHWTSTAMP:
+-		return mlx5e_hwstamp_set(priv, ifr);
++		return mlx5e_hwtstamp_set(priv, ifr);
+ 	case SIOCGHWTSTAMP:
+-		return mlx5e_hwstamp_get(priv, ifr);
++		return mlx5e_hwtstamp_get(priv, ifr);
+ 	default:
+ 		return -EOPNOTSUPP;
  	}
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.c
+index 58fd7a893b6b6..99ff692a95893 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.c
+@@ -564,9 +564,9 @@ int mlx5i_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
  
- 	priv = mlx5i_epriv(netdev);
--	tstamp = &priv->tstamp;
- 	stats = &priv->channel_stats[rq->ix]->rq;
- 
- 	flags_rqpn = be32_to_cpu(cqe->flags_rqpn);
-@@ -2742,7 +2740,7 @@ static inline void mlx5i_complete_rx_cqe(struct mlx5e_rq *rq,
- 		stats->csum_none++;
+ 	switch (cmd) {
+ 	case SIOCSHWTSTAMP:
+-		return mlx5e_hwstamp_set(priv, ifr);
++		return mlx5e_hwtstamp_set(priv, ifr);
+ 	case SIOCGHWTSTAMP:
+-		return mlx5e_hwstamp_get(priv, ifr);
++		return mlx5e_hwtstamp_get(priv, ifr);
+ 	default:
+ 		return -EOPNOTSUPP;
  	}
- 
--	if (unlikely(mlx5e_rx_hw_stamp(tstamp)))
-+	if (unlikely(mlx5e_rx_hw_stamp(&priv->tstamp)))
- 		skb_hwtstamps(skb)->hwtstamp = mlx5e_cqe_ts_to_ns(rq->ptp_cyc2time,
- 								  rq->clock, get_cqe_ts(cqe));
- 	skb_record_rx_queue(skb, rq->ix);
 -- 
 2.53.0
 
