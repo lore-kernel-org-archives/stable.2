@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580336;
-	b=K5QwJ9SzCXCfOwnavuLZWVS4GofksHgh67KazNnTQ4xvxhsmFgqIagLRbiUOUhxxVVtl
-	 w1P6MV3+GxJwtvy8olFXZshzsC+GQ5O+/5srKyTf+AnPLWnVlDi+J98EzRHEbQzlvVQV0
-	 3u2jGzJq9wQGXB0uxtwRiI6qxJY60485NADxwULFvnH7Yfo9hRaBuuYsoPIJGYwvePLfb
-	 KwNe4Ol+1YNYucpLfYzgDhRSIkhixKz8frqcGWAHXuFgyGoxAXbvbXkIxpBPTWWerTJyY
-	 BI5unZaBT/Vr6lU74VonDRqyAIBnDSSzZrZn84dhRW0dw3vjlY6EIfwfjuPJ0I4n5iA==
+	t=1797580338;
+	b=XXBoPU7QPHRWiZ0lhCexoL30pbBYrW54TXgbmsuyfruc47MQczWJtfaVA5rhGFN47ub5
+	 dS0/aADuuymUTCDqkkGi+rI+jvYxCrd958T+Lg4Mz1jhixusZ1la36Q685DNCScP6H6Vp
+	 61CgEWSTnCuqidQIBC2omlKHalmxachR4WNVQY7xu6Y6ujOkwl/3/+vi94hwi+j08pjxU
+	 sP9591y2LzsC/gp17rqy6Tim8fADqejycx/SZ736g1bAZknauvwVS3VNo0G6UC7StIAe3
+	 W49+mFEli4PVHmG9B4XVXacPQk6F8/CNbOuwQs6p0OqTfHT3rgyBlLAa7mYr3kskGdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580336;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580338;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/BgwmnFUCgoQGMrZq0kBOT0lsxbFH5EHvj6f04l8xvg=;
-	b=y2wgKt/meaSBx/R8QmVRdqcWt5VLa/QxsG8FyJUXJz3VQ6FAuyReAKRbDDicv2CPPaDI
-	 uXZe2NQlb793fUa0wqedLUFYulSEi4V1GGOoF4ltSpVEz8ia4ci/z+fPxp5LeYGhKGVGb
-	 AtdsHfp4aoC/SBngP+cSX8g1Ebzb4lPv7/6KC9r1Gl2DvWOAOlgbnF8fRvoQshP4ccg4R
-	 a4zQ5Ngkv4TldF6yNGYl2ljks8SQuTMkhEGfg0JF3XD9TdRccEOqX5LlyiCXQ2SHEnN9d
-	 npWlEXokYeGar0LHwM9oozFnqA5bHMydlLnUJKSxUB+2KDQbEbOIa/aLQ+7FMZnhePA==
+	bh=GuRPwza+T8/LhHwSQ3QuZmlAHq39EJzpapqBqZXdag0=;
+	b=oppzAV26yFmjoM3APJC7x3gTqY9MciDwutLPxkG0xS+Pv1ANjhHfNjQ9T8WmUEPYGt4b
+	 Chdx/kpaMdOwXDa+F79rnpARloKI7ZOeJEX0MDYRuViQKTIYIvA1tqRCuNHim0oCfayuu
+	 GbmMRw6UAIb3e15QITxDIeALM1xNq2y8CgPePN1lmpHgupx2dOJQvcUF3gtHYLjVHuA9E
+	 etQlWtTZySYCQL+R7OqJO4wbm0MYbdishAuj47yeX2hlDq5iyKyPAa3vzfUklq4hnFjEE
+	 6NL8mEq9GjKfTz/IZFF5+w1mkKvy2A7OeWMcMTvyBEtMTusEgCXf7kIJsAncmk+nIxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VPXSJ7IE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="E6/Nwrdt";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41CE8606A32D;
-	Fri, 18 Dec 2026 07:52:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD9A5606A332;
+	Fri, 18 Dec 2026 07:52:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VPXSJ7IE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B2301F000D9;
-	Fri, 18 Dec 2026 07:52:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E6/Nwrdt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13E7D1F000DE;
+	Fri, 18 Dec 2026 07:52:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797580335;
-	bh=/BgwmnFUCgoQGMrZq0kBOT0lsxbFH5EHvj6f04l8xvg=;
+	s=korg; t=1797580338;
+	bh=GuRPwza+T8/LhHwSQ3QuZmlAHq39EJzpapqBqZXdag0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VPXSJ7IEfgZxc4nZhj9zQdkqhWe7V62MXT05WAtLaQedS7A21ZyMCLceG1CQvcP43
-	 EeENDj8MBGLfVHzZWG+Eohgm15cCPb7qctL2/uDGG5xOhozVXGVdsiEdAIdcKcigBa
-	 A3kCiFP8NGv03jgBAB5iOljAVXwWaMWIPDRTYEd8=
-Date: Fri, 18 Dec 2026 08:47:40 +0100
+	b=E6/NwrdtWieAY5fWByDAgWGPfnB//G3mJfwqnfvz47w/JJhz+2+KOSqa7JdXz3LC5
+	 r4KAXQaRhdQu7adfhWkvqXUTpoDhIH7Ml72QUsa9tgESWassGtGka82SsNTcgLsgRH
+	 WXLrW3fGEvmFgLd+NgGQcvwQUmYeivwJmcjLwtb8=
+Date: Fri, 18 Dec 2026 08:49:09 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: Jialin Yang <zeshimengxin71453@gmail.com>
 Cc: Srinivas Kandagatla <srini@kernel.org>, linux-arm-msm@vger.kernel.org,
@@ -46,7 +46,7 @@ Cc: Srinivas Kandagatla <srini@kernel.org>, linux-arm-msm@vger.kernel.org,
 	Jianping Li <jianping.li@oss.qualcomm.com>, stable@vger.kernel.org
 Subject: Re: [PATCH 1/2] misc: fastrpc: allocate reserved DMA pool before SCM
  assign
-Message-ID: <2026121831-upriver-drizzle-1802@gregkh>
+Message-ID: <2026121806-blinked-roamer-eaa0@gregkh>
 References: <CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com>
  <CAJ5MVFLFw3Y9HjYqU0MTK=OcmchEyrKJdYCQmFxO8Axs8_oYpw@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
@@ -92,6 +92,43 @@ On Thu, Dec 17, 2026 at 02:15:34PM -0800, Jialin Yang wrote:
 > 
 > Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory
 > for Audio PD in probe")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+> ---
+>  drivers/misc/fastrpc.c | 156 ++++++++++++++++++++++++++++++++---------
+>  1 file changed, 124 insertions(+), 32 deletions(-)
+> 
+> diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+> index ca5af64f3..a0249f101 100644
+> --- a/drivers/misc/fastrpc.c
+> +++ b/drivers/misc/fastrpc.c
+> @@ -324,6 +324,8 @@ struct fastrpc_channel_ctx {
+>  	/* Audio PD reserved remote heap region */
+>  	phys_addr_t remote_heap_addr;
+>  	u64 remote_heap_size;
+> +	void *remote_heap_cookie;
+> +	bool remote_heap_assigned;
 
-Do not line-wrap this.
+Why do you need a bool if the pointer can be checked instead?  LLMs love
+to use booleans, don't use them when you can obviously determine the
+state without them.
 
+Also, this messes up the structure layout a lot, was that intentional?
+
+>  	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
+>  	struct fastrpc_device *secure_fdevice;
+>  	struct fastrpc_device *fdevice;
+> @@ -2625,6 +2627,72 @@ static const struct of_device_id
+> fastrpc_poll_supported_machines[] __maybe_unuse
+>  	{},
+>  };
+> 
+> +static bool fastrpc_has_dma_pool(struct device *dev)
+> +{
+> +#ifdef CONFIG_DMA_CMA
+
+No #ifdef in .c files please.
+
+thanks,
+
+greg k-h
