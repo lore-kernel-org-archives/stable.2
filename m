@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600116;
-	b=NzLgNjAzK0uSKW2dI9+qAc3NtY7hJfQTPw5aUFjpQInvXKli8Wh+9lDyxI+zjrFGZVgX
-	 mnbpFs6azuc2HAc7yWoPvXMa94odLqSdYsJO0KTJJZ+gvYo8TzTmCsPpuoRxKj2qBwUWs
-	 X63e3NL63CL0+Va2QKh7JS4kCiT9nDjuYRRiMbb7NeggdmXqQFOSOdNw4FMCTAMEwJ2N6
-	 I8+xoyRbt+J922qJgr8d27BQJ5JihK6tr8mxdfboXsqIWa4EPcT5tRGKuYVh/3rXnTM2C
-	 0xMwneAJGhurcMlsfVlVPMi/MHpSoQsd3hiof1i7ekrOv9tm/bqQxB2WXMq4uUDcutA==
+	t=1797600175;
+	b=yzGY20APXfBgN+Vpc8b8bd8S2qNWJ6YmafG8kZWcnx+CiGy+MLE9frZTKWFAcRhAs9XV
+	 pvW6xW3ZrqdFLT5cJCxQR+991xuQ4ePWEj0+/ytQ4MdhVaVatXUm68ZzjOSKrm07X5SPQ
+	 LdsGQyBjQZxp21ggJ4KbApbvwCHf4DgQKzmhzTU+P587wnD1nk+Lr/gr1UWdftmPQLk8O
+	 RHw/+aWdWsXTl1IKqRIvXzEoV8qqq6NdTq5tcpdLI7TKfmD7z2KHL+hZop0KXG40UtOtS
+	 6YxTpxHzOs3/sdn2F9X2Xfjpn63ZdUGHE58feozJ9xO3DWU4nXzv1Ffx50PbksIkZzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600116;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=Xmdi2AApKBDA49uYVuE0kSqtB/mDK5PyUl99OYJUyYQ=;
-	b=AqvSa0qY1yDHMVPl4PZMgGni7W/O4kTNUZc0v+DE9H3mQefXzN836OtppCABEE85K/HA
-	 Ia1vmO510zhQKPEGbBAeaPad6YkYN111lgPCP8dg6eBxNm75PldAevfbQrPvRDawetvxl
-	 PmFt2c43zaCdnTdWIUKMg38nfZ02ZdjryUw62olUWgvwW/nvXHk8gxHosNtuSc5MbkxB6
-	 pPyA9fGPAOTbED/z1/0VPVzX30JY7TuzcPmGaR07HtOIo3AEkVigMMI7oOr0yjWOeKopJ
-	 tyv771YaLk7TymFfBthx0A9bPzQRnwtDp9vh/MogTPqVz+jxHDxCJwWqETwj4GTBbsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600175;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=V4DqPNQK8L6e53NAVHJiY7Zxgx0Ih86DNwoelwbMHWc=;
+	b=wa3ypHzw5KCZOzHdUTUGgwTp5I9sdC0nQAPmiCNuZt3LOKkl6LIUwjeHbB0A6W8NsQRr
+	 Q1J4bNyEvaySnBY1xIIm6B3tVQVObpYK3KrTTGhqmaDvJONlpollR8gt68pNiLD2IaheM
+	 dsdZLVfOM5+lcaibW+ha1qfXY1dJhvpLopobdytV/yVy2+1WQNVJm8mAdizlWmuekvkaU
+	 DlHe+GYWHD6XE15m1l39ZRGlMAYUFSPNZ+RK7fYhRbe9+Gor8cFyjmcoL9+0moFWSngwk
+	 0wHVeaRcqLsUJO87bTpo9iRqsSa8gdttGSoUOnCLWt31ZGKJZq7cjLI96YWlWp4paIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="MWzBAU/o";
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVE+D09k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0170606A332
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:21:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0170606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63F0606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MWzBAU/o
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3874cf7625cso2641095eec.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 05:21:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797600115; x=1798204915; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Xmdi2AApKBDA49uYVuE0kSqtB/mDK5PyUl99OYJUyYQ=;
-        b=MWzBAU/o4/icLb+ZZK7Gc60itAf62vHBxHgNwYHGWqgRFe7Duw22d7lBPwGjVtj2/o
-         4ptwHJ1xrv2c3CTzVZn1SfyZRk/GkTFVJ84XvopGRnKDEe5xIJKbpAnfAiA8ic88rskT
-         /zMU6kEeYblpEScCQ9JcnxaavQvwlVktBs+1ISMhkM+Q8/tNIeQboKfefsR1ASiSBwMI
-         /0V6vXbnrGQILyuti0NwYsPZ8dyv3sxeHEpnHBp2KE1SEE+CID5pGRxkHCEwVtB906y9
-         c/ffeX4rdP8EYvLsDYtvUfSIqBgbe6rPqjgCSxqoNqINwOCpIR0g0TI7poDouCD4csoS
-         BwTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600115; x=1798204915;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Xmdi2AApKBDA49uYVuE0kSqtB/mDK5PyUl99OYJUyYQ=;
-        b=AqlQyekfqb/W5O+R4gKX1Hmoy/KfosMlflWfv59LYv3diXTlIhHUkO6L/1rJYFQIav
-         899R3AlATLiw1MXCBa+HDKTu1e4MH6TD6c+TKsUE3I0QK5lfBgHAjVDsUlX+2x2cXvLh
-         JMi5BjNB+Ao+/oSMtj2gNQ2h9ERVDYTAR/MPxJ53CHGqSgBYTcZztkwrFS/3wrhGQp0y
-         9X9Li2rd1TVkK8M8qvF1HFb2OrG52tP9VOiUJomy7Fudee2l3lLpAVmJymIg8hSZ8xxP
-         gIX6pUdv8Ui/25jHCHGV4873yQDhzhal/3LZlau/m14qoxNLvtsDGuPB6iy6IakwTqWe
-         XZfQ==
-X-Forwarded-Encrypted: i=1; AL+hErECos/gMJpGlavg/ZNBM73+vTMiO3EP2UoSCAamOKrZALOkhst8t6FPC5gNuvkRQRDTlc7nY+8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7ORNT90bLSJ+f1FFViCITYTEZqPQKW9Pll9HpbU8+ZvUbBGNU
-	jQLUPUrmsQwG5mHYoq3NOUl+sKvhJAzo5zFakZV2j22jdAUFJZ0JRWZ+6Ab3qRleQe0qAYgSTG+
-	tfbGnHoM=
-X-Gm-Gg: AZFdTZcjMEBcJ61RISVYYScVGQ6Y8Qs+oCb8sand3DNf3A2TGfNu0K1upmziX1ovmqe
-	/GENUQHu0EHMCM4yi0STRn2rjpIbU4QF2Sy6b2hqDD32hRux6XipBdVtRAY1Qvhx0xTMjBF63vS
-	2fzfO6nWgqYthLXeR9Q/bsDtxdPyUcPl0/o21o1bqQoNoTkdXTJNJtQRSaYVtjvKtaTqVOWqtiD
-	cu89vecI+x890XN0V7HPblEbCko4jZGBrUP9PEy0RH4KyTf3N/4KDy82fNkOyJQmPjbRX/9cCRK
-	d9Lyrcr64YPCZ0Vk5Nzup9y4Mlsa8TnTZUIWOd7Y76z9d6dpR/SCLPUgpufzvjCSL/y1M+X9P1T
-	1Yx2SB8F5679G1OUbm1v5haaQUqtfc99YvnMmVsjxpTCtxZwaW6cHzRuyyDOoLdJOXIFYIuC9EA
-	hC2RxQhMtfykMpduvMKcHZ1zQTap1AL2KcHQqoIN96aDVX8d3d17oWSEYMVrfxTYi0gKCnowwtT
-	JnjopKUKv8QbYlrzeSVs6KGxnMA91YBJ0mdA05hJ/kRcSCKbZmpQosq4fEg7QwUQENQXwdY027s
-	Kdm7rJvKaod+Hr59t1z8Cs6iMITH/jxoMG9qZxdU2hGB9OzbGPu2MTQiVIrBrUyfiI52P0UDtqu
-	r7zIu+tTvariFMxkQ7WKN4FTquCUuF2c8tAeavO0k2U4uPP7nzJRbKRnTJHw52h21bluSkGfPXX
-	ZG1nBnqB7qgYf+fakF
-X-Received: by 2002:a05:7300:8191:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-38a72681dbemr6797531eec.32.1797600114847;
-        Fri, 18 Dec 2026 05:21:54 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb30dsm28506037eec.5.2026.12.18.05.21.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 05:21:54 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Samridh <samridh@modal.com>
-Cc: io-uring@vger.kernel.org, Pavel Begunkov <asml.silence@gmail.com>, 
- Gabriel Krisman Bertazi <krisman@suse.de>, 
- Stefan Metzmacher <metze@samba.org>, stable@vger.kernel.org
-In-Reply-To: <20261217-samridh-seqpacket-waitall-v2-1-8b677b928ef8@modal.com>
-References: <20261217-samridh-seqpacket-waitall-v2-1-8b677b928ef8@modal.com>
-Subject: Re: [PATCH v2] io_uring/net: don't retry MSG_WAITALL receives on
- SOCK_SEQPACKET
-Message-Id: <179760011393.623766.15526147910589860846.b4-ty@b4>
-Date: Fri, 18 Dec 2026 06:21:53 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVE+D09k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04781F00AE7
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:22:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797600174;
+	bh=V4DqPNQK8L6e53NAVHJiY7Zxgx0Ih86DNwoelwbMHWc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=OVE+D09knRNNjo2EKvj0eNEUkD7w5gDXHINkbgJEA5ZsEfkqmOhqnEqZD8jyAXCe1
+	 r7AppW3VsFs8Kkadbm97jc+lh1WX7r30FD4/Wz7zZfrK6Mo78kqGY00zaFeCruyXp+
+	 lu5iFHQ7/UqYPkjSlvhkrlaEEXS9asSj/XL9n12/2tw0JmbsRR8zD9HLLQ01dfiNrb
+	 eXLE9QfCM066ErUelbnkGUrzclyT8m7/GcEF5dpCNjknZSXrLQ1v8uYBtppvF3CJVp
+	 5fomigER0MPMM9QD45TYTB7O8Osg91fJY8BhCUU3cwQap5OrWgYA29SF5r/xmUx8nh
+	 hFavnBoPqckpQ==
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so18878211fa.3
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 05:22:54 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEcZ2bdzZ5b72+ZitJBlB+yMg1i8TcwdnAHXuqSdgulg3flfiqIM3P72m5JwO8wRy/WolYKwro=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGX4s9NQ2/qftE+oHYQTDazJciwyeGCQMryk5XnVLNJ6UOda/g+
+	myRE5nBO1lJIp8sdcJQJ4BjRuB3Dq6Qmf/CHeGWSlE2cj4gyB3K7wepdZCoPWvSVo4SDktZ7mxh
+	R74008efsrY714x7+jGyLK+S+5DTdSfM=
+X-Received: by 2002:a05:651c:1b06:b0:3b0:205e:f42c with SMTP id
+ 38308e7fff4ca-3bcde2fe46dmr6044521fa.5.1797600173129; Fri, 18 Dec 2026
+ 05:22:53 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,34 +59,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+ <ayQyh-CFDAVJEjTz@black.igk.intel.com> <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+ <ayUqP3pmUdgm1eWk@black.igk.intel.com>
+In-Reply-To: <ayUqP3pmUdgm1eWk@black.igk.intel.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 18 Dec 2026 14:22:39 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+X-Gm-Features: Aa3M54qt3SyksAfEnUTrmaw1sxJ6XP0-jmqibn4Ghrtj4YgI8TK4PI13QoXH_dI
+Message-ID: <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
+	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	stable@vger.kernel.org, regressions@lists.linux.dev, 
+	Brian Norris <briannorris@chromium.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 17 Dec 2026 23:37:05 -0500, Samridh wrote:
-> io_net_retry() lets io_recv() and io_recvmsg() retry a short MSG_WAITALL
-> receive on SOCK_SEQPACKET as well as SOCK_STREAM. On a SOCK_SEQPACKET
-> socket with records a short receive is a whole record, and recvmsg(2)
-> returns it even with MSG_WAITALL. The retry appends the next record to
-> the buffer instead.
-> 
-> With records of 50 and 100 bytes queued on an AF_UNIX SOCK_SEQPACKET
-> socket and a 120 byte buffer, recvmsg(2) returns 50, while
-> IORING_OP_RECVMSG returns 120 and drops the last 30 bytes of the second
-> record. If the second record is 70 bytes it fills the buffer, and a
-> linked request runs although a short MSG_WAITALL receive fails links.
-> With one record queued, the request waits for another record or EOF.
-> 
-> [...]
+On Fri, Dec 18, 2026 at 1:42=E2=80=AFPM Heikki Krogerus
+<heikki.krogerus@linux.intel.com> wrote:
+>
+> > > I only started looking at this issue, so no answers yet, but git-blam=
+e
+> > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
+> > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
+> > >
+> > > I don't yet know if it has any effect to this issue, maybe not, but i=
+t
+> > > changes the behaviour, and IMO should be just reverted.
+> >
+> > Indeed, reverting commit beec6b0a30da would address the observed
+> > symptom if I'm not mistaken, although replacing it with
+> >
+> > guard(pm_runtime_noresume)(dev->dev);
+> >
+> > would be even better.
+>
+> I agree.
 
-Applied to for-7.5/io_uring, thanks!
+OK, do you want me to send a patch doing that?
 
-[1/1] io_uring/net: don't retry MSG_WAITALL receives on SOCK_SEQPACKET
-      commit: 7f8ecf0eea7b8508bc0abe0d9460f9da9663ca2c
+> > However, it would not address the general interrupt handler vs runtime
+> > suspend callback synchronization issue, which might still occur if
+> > events did not line up properly.
+>
+> I'm not sure I understand? The interrupts are enabled only when there
+> is a transfer after the PM counter has been incremented. When the
+> transfer completes, the interrupts are disabled, and the PM counter
+> should get decremented.
 
-Best regards,
--- 
-Jens Axboe
+OK, I missed that part.
 
+However, it looks like the probe leaves interrupts enabled.  Otherwise
+the issue at hand (dropping an interrupt on the floor after probe)
+would not have been observed.
 
+> i2c_dw_xfer()
+>         # Increment the PM counter
+>         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
+>
+>         # Enable interrupts
+>         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
+>
+>                 # Process interrupts
+>                 i2c_dw_isr_master()
+>                 ...
+>                 i2c_dw_isr_master
+>                 ...
+>
+>         # Disable interrupts
+>         __i2c_dw_write_irq_mask(0)
+>
+>         # Done, the PM counter is decremented
+>
+> The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
+> there to cover shared interrupts, but I'm not sure it works like that,
+> so that probable needs to be fixed. However, the normal flow looks
+> correct to me. Maybe I'm missing something?
 
+The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
+causes an interrupt is dropped, for example in
+
+https://bugzilla-attachments.redhat.com/attachment.cgi?id=3D2165085
+
+Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
+"irqpoll" option)
+
+as the following messages:
+
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot ->=
+ D0
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
+
+indicate a transition of the controller to D0 and it previously went to D3h=
+ot:
+
+Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
+
+So it looks like an interrupt triggers more or less at resume time,
+but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
+change of the runtime PM status, so IRQ_NONE is returned.
+
+Reverting commit beec6b0a30da will effectively case the controller to
+remain in D0 until i2c_dw_xfer() runs for the first time, which
+prevents the above from happening, but only so long as user space
+doesn't play with power/control in sysfs for the controller in the
+meantime.
