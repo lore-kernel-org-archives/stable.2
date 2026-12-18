@@ -1,62 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797574076;
-	b=3nzukhWCEL1EqJO2/nNuCkDVdFpaXisZAqPNgvbMyAhSbSomzcqHjwGaiLmOmzDKhrFb
-	 UE1W17lIJy/+mSN+TlQGHx78bwfp0eqOrFJ/UWCKFcmbT3NmC6H5MWkoy6r5WBM9d6zfF
-	 25HVB6meOHLtaapbIRqJnwxAixM9j9mmcNQKTv3Gy68xcJwhLHmfxTJ+oz3oCIhO1Cr70
-	 9cGIVxnp4HWZG60lGkrFHTg6EqccBfPBvPw7gCxSIAhQGVDf7H7CZUB3EJH7+S7Y8Vo6h
-	 C+h1GwdCKlUNBemZslbC08T6BMw9XZjycXavXVwI0mCTIeC8Yu1Zdf62J5v4tWjZQzg==
+	t=1797574161;
+	b=D/0IleLB8GbLcAnbu+s9TsVd6I9hGXwuKGO2RDIyu3HtMiRC90M4uE05HwTxh+d4yyX0
+	 xY4JH71er31DDXzM5lKzzvWNlc7fvoeDC8F41eJra/HZWyG4RvkOIcYzvEHEY8G+Ce6D2
+	 mF9GTmeUg8AtPCc0JjLe/6UBl01Fha0ADgxZ6g/75m2SJO2Shw0T7kDAONuAft3lJRVUW
+	 m0zk7jzuDhDk5k6gnAH/f8UK1WYzyT6lFez+GekaRTXA/Xz8LNiv+7sZ14VoBX5TKfpFi
+	 QuIYwP5onxk6z2qhgLXALM5C0DP8QKMEr0wy8ZtWQhaSA7+sHXJ/Obo+o2T6H4Q9CIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797574076;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=rdqpLtF+06qzCi5wMjjki4VPlSbHGxQkQ/3jShthrj0=;
-	b=zKzdOdATRBn0jce6MeeqoUM48b1I+S9z4RXKQWPqfJ7YJ74Hy9EGhmO7TOMkVH+w1R1v
-	 whUgv4XaA7OoBWEM+h5pBMW0MfAdTofVKv68qdbrxu2sLQQDXbZOXP77GTQb0lTwsNTNE
-	 NAqmfQj76N0rH92uFpysCq5gq+vEV3QYciiTmhXH/CA3qE2d9Q1KH60oc+Or6jB7vPcpR
-	 4u2DapjC1Bh+WRLvHULuEJVzIT0pAPB9VECOnVkcOxGXLUguQpJci6iyZ/V6+BIRXqznD
-	 7LRscX7c7DlvzjIQzM0zpvGSsdmi4bPwiKWpqskrmY1xFTLd/Mq5wZ3h8kaCC8GsDyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574161;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CkdoPS9g0zew456NnMZHHSAmnLPVKX+53xh0s6tKuWA=;
+	b=Efv9vDrkkOrA1bIaLMfLeLawVrfvKImi4HtymdTmPyRJvF/fvkXdar2HzhkvRUkCnQ82
+	 QINZgMhfoqtaNWQDFgW4Tk6EaZGjzhhLZJ4yTD1zbXAEjyXYCbC97ILctbB8bUKJOGjRQ
+	 mToS67JWYfem9qM/aObqmF3aEuEFxmp+D0l0+bikZ35BURgeOZaIun01ps6Zclyhwdygd
+	 Sp4gLZWcp1zaYCRlOkKMa7hwXELbT3EqxPDTYROfvfKHOlGOtGtJlf/u0lLHG0gF4FBhP
+	 RmxlaHkom8mtJcpxiucm/7mGX7m+uTCsnDPL7ZZChj2lQsD+odF/7o2ZygN5LcfWcQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ijDvy21U;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3F926606A31D;
-	Fri, 18 Dec 2026 06:07:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F926606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klMifZcf;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C4C606A32C
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:09:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1C4C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=ijDvy21U
-Received: from CPC-chunc-XHYUH.localdomain (unknown [23.102.82.14])
-	by linux.microsoft.com (Postfix) with ESMTPSA id DF43C20B716D;
-	Thu, 17 Dec 2026 22:07:53 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com DF43C20B716D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797574075;
-	bh=rdqpLtF+06qzCi5wMjjki4VPlSbHGxQkQ/3jShthrj0=;
-	h=From:To:Cc:Subject:Date:From;
-	b=ijDvy21UYWUAZzDOyaqkIcGuvPFePAHDqVzkF2WGXf+y7Ep4Z0hcjjtr/E24yRNlZ
-	 HeTd75agLnUTMNCaVb5yzmNguc391XoxU2cARwDUzXnyLFU9J9U1KKPyLepHNovrG2
-	 E/XrQtUh2mpkZbCiMHtb0sLY9HiOFNzAP+8VTFFo=
-From: Jimmy Chen <chunchichen@linux.microsoft.com>
-To: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: Simon Horman <horms@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klMifZcf
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3874cf7625cso2187461eec.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:09:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797574160; x=1798178960; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CkdoPS9g0zew456NnMZHHSAmnLPVKX+53xh0s6tKuWA=;
+        b=klMifZcfyxyYcGD7E/fyrM/DlbtsSTAkqhaShJzvOR1lY/g0+EX1TPMfssoxi+G3yA
+         hENbZbUFR3dSHX6kG+uzx03r1akTewvciz7ftITuVztWHJ0sH9vsAhGQRVRNy+V74C1/
+         OZE47Bh474NRCI+dTnS7Ti1yyAiar8hUJEnWs9IfUvw+82F+HggR+fZKERWX+YR9GXAv
+         rcY4HP07Di9pMODFrUx2+vvD/hkSydR3qqC3RW14fiOWjOV8c+R3p8Z6ilhTKLNxE44d
+         Str6LXC86MBrSAO3GfqroYRKwE4NfuuUSb2El6Z3LLdBs31qHz60uXMP+Gk1am3rhHTG
+         N6/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797574160; x=1798178960;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CkdoPS9g0zew456NnMZHHSAmnLPVKX+53xh0s6tKuWA=;
+        b=0ZwxU6XvnLrCSuS+asFSooV1AoyuXh65nPYHwb/IrT1eoMK1+hoOFVo9WonmLLT/Se
+         0tiOgWPCWukr7JYzyqo1U37G4RFNUlrcvZUvybfyAAa6JjW5XYdUptuorr87BxdDVqRh
+         RPXmuKFAwjgZZHfnxN03UU8dvuPSV7ixzmOH9VK6BAKt3nSdSVj2RFA6sMxkKWTl4Zr4
+         8s/dUGpBXPsu59OcNQ8CScqfBm5+8gD5IbByo/7EKuc9j+XCkgNZN3HdXozjnXECslI4
+         3OLNmXjh/SajzTNFCyLHnxiPq1mrdWwUSEiU8cFoFfPWICE79EXqk/sxkXHd1k1JCGn0
+         ntDA==
+X-Forwarded-Encrypted: i=1; AL+hErFpljChG72WVXnMM3XNdnzyt9uPw1OrimiT5X8q+13OQvh5eakKYkSvK6nWcPfiJb9kTN1hROg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7AgeRkavo153bBrU+3zqBx384//lJkhHCcufDGyIyCU9sr2wP
+	o2w4HGaSBj3+NV/4xP4PEaFiArk/F1m5eBFMunJuHxiam4tnNaTgSSDE
+X-Gm-Gg: AZFdTZfJvmuismV/DhNBwZyNYW43au5dWQcxBu2O3L+rmfb/G225rbqtOm8yEGbz6iu
+	zCNOtPSPRRv0kA8YXbXlSv/WKDZ9cPCUG7J12CRvB7XZ/hIhPa48BVwWH1r1Q4Fjk9zLJOIj4Fd
+	MtKIuTnFw6mn22ua9H3Xokt4XBunxX4TtzTkQZ+fGIMUbR/On+H63CmkNjKZOTbmQmq/uIk52BZ
+	w1K0b/r73GEamrpqRFSMxUsTaKgdq9yszOSVxqHHdQzy/q+em0tHWy9pNGYkEPmxQBt67QaZhT4
+	y/Z8YNwZmnQnrSBHwCUlXLhyOJElL1Gk34RFjXLbmPq2C+Q1Vx44snlwIvpreJurh6UjPVQcDxE
+	jxoheWex9pi0iazAagsiakmKaugY5AKX0mkpufEbZZ9LDWD7tmnhFWJdPUmUTzmtWRLoi6jGq+l
+	khCJZRA6MXnkk7JhoTRlX6697CIfWuWm9uRTb6QmU28dZI/MuU2QviDk2JQhdGvbgASNxDhJPWM
+	Tvp485ut8RNeDlTO4stov+44bNNuY3JIQq++Boujg9mVHpYeULYksZiyL1SVQ0GGkuR6PRKsG2w
+	uORDjHi1vW0Tf/sEMZ5cBwiCL5OzUCzbfjt/PQ2yhWOpfqWqqahS0W6VSqWv3APnp0lJvEeol5T
+	pxE09
+X-Received: by 2002:a05:7300:a145:b0:387:4c40:b7a0 with SMTP id 5a478bee46e88-38a725b3710mr5270134eec.14.1797574159402;
+        Thu, 17 Dec 2026 22:09:19 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm28980265eec.13.2026.12.17.22.09.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 22:09:18 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Jakub Kicinski <kuba@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: oss-drivers@corigine.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Meagan Lloyd <meaganlloyd@linux.microsoft.com>,
-	Thara Gopinath <tgopinath@linux.microsoft.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: sched: fix lost TX wakeup race in net_tx_action()
-Date: Fri, 18 Dec 2026 14:07:52 +0800
-Message-Id: <20261218060752.360161-1-chunchichen@linux.microsoft.com>
+	stable@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>
+Subject: [PATCH net] nfp: flower: fix qos_stats_work deadlock
+Date: Fri, 18 Dec 2026 14:09:09 +0800
+Message-Id: <20261218060909.55086-1-xyangxi5@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -69,123 +105,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-net_tx_action() clears __QDISC_STATE_SCHED with clear_bit() and then
-runs the qdisc. For a locked qdisc, the dequeue path then checks
-whether the TX queue is stopped. clear_bit() does not imply a memory
-barrier, so that later load of the queue state can be satisfied
-before the SCHED clear becomes visible to other CPUs.
+nfp_flower_setup_meter_entry() holds fl_priv->meter_stats_lock while
+nfp_flower_del_meter_entry() calls
+cancel_delayed_work_sync(&priv->qos_stats_work). Since
+update_stats_cache() acquires fl_priv->meter_stats_lock (via
+nfp_flower_stats_meter_request_all()), this deadlocks if the work is
+running during deletion.
 
-netif_tx_wake_queue() is the mirror image: it clears
-__QUEUE_STATE_DRV_XOFF and then calls __netif_schedule(), which tests
-SCHED with test_and_set_bit(). Both of those are fully ordered.
+Release meter_stats_lock before calling cancel_delayed_work_sync() (still
+needed because update_stats_cache() unconditionally re-arms itself), then
+re-arm qos_stats_work under meter_stats_lock if a concurrent addition
+incremented qos_rate_limiters in the interim.
 
-With only one side ordered, the following store-buffering outcome is
-allowed:
-
-  CPU0 (net_tx_action)              CPU1 (TX completion)
-  clear_bit(SCHED)                  test_and_clear_bit(DRV_XOFF) == 1
-  qdisc_run()                       __netif_schedule()
-    queue stopped (DRV_XOFF == 1)     test_and_set_bit(SCHED) == 1
-    -> nothing dequeued               -> no reschedule
-
-Each CPU sees the other's old value. SCHED and DRV_XOFF both end up
-clear with a packet still queued, and nothing runs the qdisc until
-the next enqueue. On a low-rate request/response link this is a stall
-until the upper layer times out.
-
-The smp_mb__before_atomic() before the clear orders the earlier
-next_sched access against it, not the clear against later loads.
-Before commit 97604c65bcda ("net: sched: remove one pair of atomic
-operations"), qdisc_run_begin() used test_and_set_bit() on q->state
-for locked qdiscs, which supplied the needed full barrier after the
-SCHED clear. The running flag is now a plain store, so nothing orders
-the clear against the stopped check.
-
-Add smp_mb__after_atomic() after clearing SCHED on the locked path.
-TCQ_F_NOLOCK qdiscs are left unchanged.
-
-This was found on an ARM64 SoC running MCTP over I3C with fq_codel on
-a v6.6-based kernel, as rare ~5 s stalls (3 in 1098 test runs). With
-this change applied there were no failures in 3235 runs across 28
-boots. A control build that put a compiler-only barrier() in the same
-place stalled again after 301 passing runs. It has not been reproduced
-on mainline hardware; mainline has the same code on this path.
-
-Fixes: 97604c65bcda ("net: sched: remove one pair of atomic operations")
+Fixes: 26ff98d7dd20 ("nfp: add hash table to store meter table")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jimmy Chen <chunchichen@linux.microsoft.com>
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
 ---
-Cost: the barrier is only taken once per qdisc reschedule from
-net_tx_action(), not per packet. On x86 smp_mb__after_atomic() is a
-compiler barrier only (clear_bit() is already a locked instruction);
-on arm64 it is a single dmb ish.
+ .../net/ethernet/netronome/nfp/flower/qos_conf.c   | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-LKMM litmus test for the race (tools/memory-model, herd7 7.58):
-without the barrier "Sometimes 1 3"; with smp_mb__after_atomic()
-added after atomic_andnot() in P1, "Never 0 3".
-
-C net_tx_action-lost-wakeup
-
-(*
- * x: __QUEUE_STATE_DRV_XOFF, s: __QDISC_STATE_SCHED. Both start set,
- * with a packet queued. P0 is netif_tx_wake_queue() -> __netif_schedule().
- * P1 is net_tx_action() on a locked qdisc, followed by the stopped
- * check in the dequeue path.
- *)
-
-{
-	atomic_t x = ATOMIC_INIT(1);
-	atomic_t s = ATOMIC_INIT(1);
-}
-
-P0(atomic_t *x, atomic_t *s)
-{
-	int r0;
-	int r1;
-
-	r1 = -1;
-	r0 = atomic_fetch_andnot(1, x);
-	if (r0 == 1)
-		r1 = atomic_fetch_or(1, s);
-}
-
-P1(atomic_t *x, atomic_t *s, spinlock_t *l)
-{
-	int r2;
-
-	smp_mb__before_atomic();
-	spin_lock(l);
-	atomic_andnot(1, s);
-
-	r2 = atomic_read(x);
-	spin_unlock(l);
-}
-
-exists (0:r0=1 /\ 0:r1=1 /\ 1:r2=1)
-
- net/core/dev.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/net/core/dev.c b/net/core/dev.c
-index c39a588d9..6bd3751ed 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -6089,6 +6089,15 @@ static __latent_entropy void net_tx_action(void)
- 			}
+diff --git a/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c b/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
+index 111111111111..222222222222 100644
+--- a/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
++++ b/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
+@@ -599,7 +599,7 @@ nfp_flower_add_meter_entry(struct nfp_app *app, u32 meter_id)
+ 	return meter_entry;
+ }
  
- 			clear_bit(__QDISC_STATE_SCHED, &q->state);
-+			if (root_lock) {
-+				/* Pairs with test_and_set_bit() in
-+				 * __netif_schedule(): order the SCHED clear
-+				 * before the stopped-queue check in dequeue,
-+				 * or a concurrent netif_tx_wake_queue() can
-+				 * be lost.
-+				 */
-+				smp_mb__after_atomic();
-+			}
- 			to_free = qdisc_run(q);
- 			if (root_lock)
- 				spin_unlock(root_lock);
+-static void nfp_flower_del_meter_entry(struct nfp_app *app, u32 meter_id)
++static bool nfp_flower_del_meter_entry(struct nfp_app *app, u32 meter_id)
+ {
+ 	struct nfp_meter_entry *meter_entry = NULL;
+ 	struct nfp_flower_priv *priv = app->priv;
+@@ -607,15 +607,14 @@ static void nfp_flower_del_meter_entry(struct nfp_app *app, u32 meter_id)
+ 	meter_entry = rhashtable_lookup_fast(&priv->meter_table, &meter_id,
+ 					     stats_meter_table_params);
+ 	if (!meter_entry)
+-		return;
++		return false;
+ 
+ 	rhashtable_remove_fast(&priv->meter_table,
+ 			       &meter_entry->ht_node,
+ 			       stats_meter_table_params);
+ 	kfree(meter_entry);
+ 	priv->qos_rate_limiters--;
+-	if (!priv->qos_rate_limiters)
+-		cancel_delayed_work_sync(&priv->qos_stats_work);
++	return !priv->qos_rate_limiters;
+ }
+ 
+ int nfp_flower_setup_meter_entry(struct nfp_app *app,
+@@ -625,13 +624,14 @@ int nfp_flower_setup_meter_entry(struct nfp_app *app,
+ {
+ 	struct nfp_flower_priv *fl_priv = app->priv;
+ 	struct nfp_meter_entry *meter_entry = NULL;
++	bool cancel_stats = false;
+ 	int err = 0;
+ 
+ 	mutex_lock(&fl_priv->meter_stats_lock);
+ 
+ 	switch (op) {
+ 	case NFP_METER_DEL:
+-		nfp_flower_del_meter_entry(app, meter_id);
++		cancel_stats = nfp_flower_del_meter_entry(app, meter_id);
+ 		goto exit_unlock;
+ 	case NFP_METER_ADD:
+ 		meter_entry = nfp_flower_add_meter_entry(app, meter_id);
+@@ -658,6 +658,15 @@ int nfp_flower_setup_meter_entry(struct nfp_app *app,
+ 
+ exit_unlock:
+ 	mutex_unlock(&fl_priv->meter_stats_lock);
++	if (cancel_stats) {
++		cancel_delayed_work_sync(&fl_priv->qos_stats_work);
++		mutex_lock(&fl_priv->meter_stats_lock);
++		if (fl_priv->qos_rate_limiters)
++			schedule_delayed_work(&fl_priv->qos_stats_work,
++					      NFP_FL_QOS_UPDATE);
++		mutex_unlock(&fl_priv->meter_stats_lock);
++	}
++
+ 	return err;
+ }
+ 
 -- 
 2.34.1
 
