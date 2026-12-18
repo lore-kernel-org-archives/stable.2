@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601809;
-	b=viLOSKpolnVYZSQ5roLOeGQ8o41KHcn4L2pD62odBr1t6RrpmpXPy6nDPpnMHWoR9q/Y
-	 rdwGzQFW0d5skPMHFVPUkNnJOJbRY/z0uubkdSTKBcqjYE41sWGBNXYblK5xGq9UuMsGw
-	 PIFhR1eWh8sDq6so7WfXjmjG9qVUcZ6doEaHaQ9mpPwor2fFBi7FbkT0fl4ZHSX98aAC6
-	 mffpqXNeUWjbdu0LgCqbzr5cLk3rjWzbwBpQa/SXcEMRfJ7pU4bdyRDMc+iMjRfYUhpLn
-	 2QUwhN8GiNhk86cgemlDqx089tKB04FOOfU9x0cd/L5WsNyJa7HS8T3wMPlQhV3k5Vw==
+	t=1797601811;
+	b=WZZk3/Jsgx5bZ6zzOUIoTJAtuzomkk0zhhfnzipBF8GzgIHpVq9bx58Hx76DRIfHzmYa
+	 nbkL72UJWz1Sg9zuQQ+yfE1YSkN1xTlu1hg1pQljuXtrhYdnLOR9a2HSYZiKf9JWYrket
+	 tnEslSTFXgZkp8OoNGJ8rtnlkXZherEJJlKNU2gtm8G86u+E6J4lUYptwnC3wb8hTKq+Q
+	 9sF6ql2uwRw3PjhzG+/Dd/WKeYuJJ6YtYrm2eM/AcSlSY4KZB0YWwVUzt5TSvMxdYJpms
+	 0WLIPIUFUbw2CjRV/lLD+xOKo2+hOqEi3u01+IuortMrTD1SDNgjlhrXFxLR8wTaUNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601811;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=KpWHcIYY84aIgEqZpdlVTpBpsFUmOOFVec+qDoS3GgI=;
-	b=X4qxdSZF9qWehTgpHDLL/itsDAXYFojI48rkWwHw6QUJ0QLHdA6o1asmOUOpaZOp416D
-	 qHvzprndZmLYvLpVFGv+SoBsWNM1aMWZQkHQfveGgxih9YQRB5yUOEg8a99AXmXTcuUBg
-	 iWh5t/VDgBVKarSHL6GZlF3MJ0dY8pYbK+rjlJOmDKJjv6y1v7RPYBpkIdu5hDxqi231l
-	 OUj3+ioQcnIvrxJrJCgBMBAQCUOJC0YiOcl1BRAnymxuRdvncM8BGCtD7DkV1QjVXRoTo
-	 UbvBWqEp9+/iSReBAp/t3W0PT9kOWap0a7lgab13Vot3FxJUR2d3+qRlmg0ogpxxrTg==
+	bh=m0phUQ0lqmoUsxYhGjxMRe+WhXc1ETyBq8mEh987WK4=;
+	b=XzECQUlNCxEK6Qqw6xNpwV/iR9b0F3oLL4y4wPziMXM3vjxVH4ozXISJXsl8ZROapCx8
+	 kaDS6agFvMXLChh8nBwN1UMLeyETfmaJsleLiaTvNwnAoGZPiGKG+uuJMXo6F0PIuTSdG
+	 UjdhD0raSN95ebKGd/6n1pdVagRGFKXOAIQQ0Y43X4shG3TZW+Q3uQD+rJGVvx6jLTpl+
+	 OAQaovAIJWaNmQ3Z1NshQNVUFQMeIHjE77uHja+4PTaJeGqb4D1if8RnwMru1YOqNHnnB
+	 DIctvv0qf2FOoFVmfZnyl6rh3Pdc/1RIkiYWSUqqWjJW2ERnMmJr54veZkD+dnvIaaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=GUAm19f9;
-	arc=none smtp.remote-ip=185.136.64.228
-Received: from mta-64-228.siemens.flowmailer.net (mta-64-228.siemens.flowmailer.net [185.136.64.228])
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=fPikcXnl;
+	arc=none smtp.remote-ip=185.136.64.227
+Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C958A606A337
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:50:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C958A606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D3E606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:50:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39D3E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=GUAm19f9
-Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id 202612181350001bbe06a9bf000207db
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=fPikcXnl
+Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 202612181349583818aea1e70002079e
         for <stable@vger.kernel.org>;
-        Fri, 18 Dec 2026 14:50:00 +0100
+        Fri, 18 Dec 2026 14:49:59 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=alexander.sverdlin@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=KpWHcIYY84aIgEqZpdlVTpBpsFUmOOFVec+qDoS3GgI=;
- b=GUAm19f9QXMNoXkhe6RKUCgwXYojM9LzvzD0ypSbuSHGlHduEF86P0yXF7NxciocQL8Yxn
- R8UsIYt9umBGmjtaCJeB9lgOyD9l0T+YLD/5eE5Y5w1/kgh+CqX/d5rJDz5mataz4W9d29tQ
- wmz8xf7Z9DClSJB9ssWub48uDEYYm31W1s0Sa1NW62Fq6JwXiWrWcp+rbiUieHk+pa3plJsg
- AcSTGmtU8BcQzfmS0Q229uK2VguWJ3sBq+yE3J0AbH/kd4m7Sfo3etcPbH/cK3hULwOWmwsb
- F+CQxqgGmWsvVj/e+AUM+nPS4hoWoiQlgyB9MZTljTIrLZYNo+lhqb7g==;
+ bh=m0phUQ0lqmoUsxYhGjxMRe+WhXc1ETyBq8mEh987WK4=;
+ b=fPikcXnlwaiPGs2P+H4SknLpbZq35kA8ZpXbnRxx3Zfi/dgVqMJ3lkue1gdysZZIc7pHlQ
+ isk/fryKAm6y9iP6LA54Hr1lvYo8zSln0Uheh7Zo1U07c4kGs1ssKe763wGcEh1Pdj3GqzU8
+ WpgN/Ru5nH3TsinII8D5kXdcht9XAqvlqoBiQBVEn4Ig7bpPA18db4a6f/6NamKuHaaitb+D
+ dYmkIPjtYTS6gbmHZQ2A+FU3usrr6kNJhklz12zw5oCjEXLn3HbdAauBPSZHxi6tUrVEzoCA
+ 91mOVUR9nOKYuUmat1SVVcOUUsjSrkXdl1lobhJvO5Vfk+lKEUaU9kIQ==;
 From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
 To: linux-i2c@vger.kernel.org
 Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
@@ -63,9 +63,9 @@ Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
 	Lukas Stockmann <lukas.stockmann@siemens.com>,
 	Antoni Pokusinski <apokusinski01@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 4/5] i2c: omap: Fail the message on too much work in one IRQ
-Date: Fri, 18 Dec 2026 14:49:52 +0100
-Message-ID: <20261218134956.2170858-5-alexander.sverdlin@siemens.com>
+Subject: [PATCH v3 1/5] i2c: omap: Don't reset the controller under the IRQ handler
+Date: Fri, 18 Dec 2026 14:49:49 +0100
+Message-ID: <20261218134956.2170858-2-alexander.sverdlin@siemens.com>
 In-Reply-To: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
 References: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: stable@vger.kernel.org
@@ -83,69 +83,75 @@ Feedback-ID: 519:519-456497:519-21489:flowmailer
 
 From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-When omap_i2c_xfer_data() gives up after 100 iterations, it returns 0 (or
-whatever error bits were collected so far). The IRQ thread then completes
-the message, usually without an error, so a partially transferred message
-is reported as successful, and the status bits that kept the loop busy are
-still pending and fire again.
+omap_i2c_xfer_msg() resets and reinitializes the controller after a timeout
+and after an overrun or underflow without synchronizing with the IRQ
+handler. After a timeout, the (threaded) handler may still be running on
+another CPU or be preempted on the same one. It then accesses the
+controller during the soft reset, and may still move data between the FIFO
+and msg->buf after the message has been returned to the caller.
 
-This has been the case since commit 66b929887874
-("i2c: omap: switch over to do {} while loop"). Despite "No functional
-changes otherwise" in its message, it replaced the plain break out of the
-loop with omap_i2c_complete_cmd(). Before, the ISR returned without
-completing the message, which then timed out and the controller was reset,
-as i2c-davinci with the same loop limit still does.
+Disable the interrupt around the reset in interrupt mode.
 
-Disable the controller interrupts and fail the message, which resets the
-controller and returns -EIO without waiting for the timeout.
+This was found by Sashiko when reviewing changes which make the handler
+disable the controller interrupts [1].
 
-The limit also counts the iterations which move data. With erratum i462,
-i.e. on IPs up to OMAP3430/3530, each byte is only written once the TX FIFO
-has run empty, so XRDY is set again whenever the loop checks, and a long
-message is transmitted in one run of the IRQ thread. Such a message would
-now fail, so only count the iterations which don't move any data.
-
-Fixes: 66b929887874 ("i2c: omap: switch over to do {} while loop")
+Fixes: f38e66e00776 ("omap: i2c: Add i2c support on omap4 platform")
+Fixes: 3b2f8f82dad7 ("i2c: omap: switch to threaded IRQ support")
 Cc: stable@vger.kernel.org
-Reported-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Tested-by: Lukas Stockmann <lukas.stockmann@siemens.com>
+Link: https://sashiko.dev/#/patchset/20261203080245.572992-1-alexander.sverdlin%40siemens.com [1]
 Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 ---
 Changelog:
 v3:
 - no changes
 v2:
-- only count no-transfer iterations towards the limit (i462)
+- patch introduced
 
- drivers/i2c/busses/i2c-omap.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/i2c/busses/i2c-omap.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-index af186d2b674af..a0f8c572bf3b5 100644
+index 2f2ca97944c09..8eae59f2a4373 100644
 --- a/drivers/i2c/busses/i2c-omap.c
 +++ b/drivers/i2c/busses/i2c-omap.c
-@@ -1383,6 +1383,7 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
- 	u16 bits;
- 	u16 stat;
- 	u16 unexpected;
-+	size_t buf_len = omap->buf_len;
- 	int err = 0, count = 0;
+@@ -853,6 +853,18 @@ static void omap_i2c_disable_pio_irqs(struct omap_i2c_dev *omap, u16 mask)
+ 				   mask);
+ }
  
- 	do {
-@@ -1426,8 +1427,14 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
- 		}
++static void omap_i2c_reinit(struct omap_i2c_dev *omap, bool polling)
++{
++	if (!polling)
++		disable_irq(omap->irq);
++
++	omap_i2c_reset(omap);
++	__omap_i2c_init(omap);
++
++	if (!polling)
++		enable_irq(omap->irq);
++}
++
+ /*
+  * Low level master read/write transaction.
+  */
+@@ -1007,8 +1019,7 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
+ 	}
  
- 		dev_dbg(omap->dev, "IRQ (ISR = 0x%04x)\n", stat);
-+		/* Only count the iterations which don't move any data */
-+		if (omap->buf_len != buf_len) {
-+			buf_len = omap->buf_len;
-+			count = 0;
-+		}
- 		if (count++ == 100) {
- 			dev_warn(omap->dev, "Too much work in one IRQ\n");
-+			omap_i2c_abort(omap);
- 			break;
- 		}
+ 	if (!time_left) {
+-		omap_i2c_reset(omap);
+-		__omap_i2c_init(omap);
++		omap_i2c_reinit(omap, polling);
+ 		return -ETIMEDOUT;
+ 	}
+ 
+@@ -1017,8 +1028,7 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
+ 
+ 	/* We have an error */
+ 	if (omap->cmd_err & (OMAP_I2C_STAT_ROVR | OMAP_I2C_STAT_XUDF)) {
+-		omap_i2c_reset(omap);
+-		__omap_i2c_init(omap);
++		omap_i2c_reinit(omap, polling);
+ 		return -EIO;
+ 	}
  
 -- 
 2.56.1
