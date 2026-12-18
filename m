@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618259;
-	b=fNrRFeEGoOrUsKdy3Mb9TTVylepr6ax7j2QSIcfHtYrwrMZ4fJ1JN09mTzrC1qzz0hFL
-	 HuXnh2zC30TWL1+H4c/Y5IxVsgY1a/9iMMxDHzBGNZWUJQKKIaB0Rzt09ekYG9Bbgt0XK
-	 BKdhGRxElQCTU65AGTwSMvURu4nUd8Wl9TlmI96Ue28njX54O12GDP0aiWCUH5yRo0geC
-	 NBt0YeaoVOgNlVzrfpvCsdf6qUkkGczmMRAxEiMPraEdOb8tLsusF68OHpeYZCXoo9n65
-	 Au10Swz+18P/H0/SQ48fHSX1WOdVUqe6vZTVzQPm/vrFAneKcIUU4Hf51P7dLEkCAMQ==
+	t=1797618366;
+	b=hVD5J93kltuZymRChuSI8HTAoYKPnmbepm+uEfUdCLPRb7e+g0hw3jmo2lhw+BTlz0tW
+	 TeYcTP36S+FOkrdN8hZyAVs1GhuN9m3lxkjFgMjmJQQvI4ySTzTUA0X5FDnD35k6vAibS
+	 qNxu2BFdd6XFXmRPCzjKeSZ1uo3bcnzxY/XAhunZ9rMX4mnOvSq+49ojRTF9EdCCUml0J
+	 WYRCC3mbWDhcnfqbisHUc+q5VOQyWGyZMokidBstu+mUU+Kw1JAGSfWff+aC+aZ1Ka/rG
+	 Yp1LG/RP/S4X9XovlwZXJvZYQ4OfEvmkPOahnAAGefnW8AjnEZ8B/ltc0Nl96fO9aww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618259;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=l9w9c1cSQ67AgCv7hrLW0oDEWAhR8Q6NuXspJDo1vkI=;
-	b=IQ3l0wuVfEkIylzlC2U7DHIGpry1BvPL8pPOEfTUCpmiBePebDUdrtSWYT9qWIXMJu+I
-	 jA0Lj3Chfg+sPjM9UaI9RZgjfgSUSFFgVQxNJx4rt0fuQRAeOoQX1VdCsNvc2UCs8lETN
-	 XQVjk/UCpVV+c69u4/9JvULhpZVsZTCBvx8/okjjDpdVZtckprNSKu+VvVAHmL+SN8BKz
-	 ga5ClIfy2PpepsO8NQzmH+kgClCBthi9eN+sCuyp9AcMzJlbS4DqP0FzZ/JQOwMw1Uad0
-	 o+nVA8RhiJqonMUnELpE6Csmbh95JgVcqSHxOLczQ+pONoSSevQVQzkdqlUqF5YIl8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618366;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kR5Bm2m/nfHF1tn9x8D8PdS0NqHJyxq5eB1i2/NgeAM=;
+	b=vQpu59rSRQtO8LMMatuUKX58yRKB5PDkaPMsXS/ePytYsaHDUc7nzBc85dbX6Vm/xrqm
+	 KBKA49k0FXPaOQhbhmo6qE7GB+fazVgY95/mNslLYRHk100WO+Qv1nMSkbmYvZ300XvO8
+	 S1BbU1nbW1BMAEtVE5xjDL6fZHfV9okjpUqznag8IYsc6fC9LB53PQcjU+vphc4YdFeS1
+	 5j67Yx3ZFL1enHFedM2qUVG5PUYYtjfqZEa6SNtTqNZtE3QUVQe7yYLxR1v82VjguGW58
+	 gmrVj5T2mfE904FsZ5tFym19Im7L4eo6jQfVOkNKHCXHPIA0PbcRco1tr9FgWa+Hohg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpi05VHm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezCbYb6c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E519606A32F
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:24:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE91606A32D;
+	Fri, 18 Dec 2026 18:26:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpi05VHm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81561F008B0
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:24:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezCbYb6c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282331F000D9;
+	Fri, 18 Dec 2026 18:26:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618258;
-	bh=l9w9c1cSQ67AgCv7hrLW0oDEWAhR8Q6NuXspJDo1vkI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Dpi05VHmkLdhnnPYxQYGi+vPPchTNYUCWSrhJVmqFBvV73RH0R7XwUCgG4UOoY2ir
-	 y3ivbhsB3M5NS1i0VQkHS8+Gx62m1Zfu26hsHbY8c8kORsx8tJKsY7Q3OR2cqWxWZK
-	 AO9p1P8nDa+AO0+ul6fQt0NDgCmxiuetEt3oBCwPW5QStqpg0ccE5d01fwser59bbp
-	 93GoddLNpX299USSb1qgWh/Gvr4W2pfnF+UmT2M0WHBzTl4+mIWDsYGHHUSwkAsegW
-	 kfZowt7Hx4shN9GCwHkr/qgPmn+xX9fjUDXMWrMcdfZnA1tTxi1SZH1WjNFgrW4kAD
-	 cBeUBUxZ5co+A==
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3bd18f1513fso7916471fa.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 10:24:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHvkoEhwceHNC5+2/oX3jkANilwzuPpwaul+asSjDDybw2A0vMPMkcKMnqcEAzNj8yVWwYVJSY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHygpgH7+Kg9KrtDwN/qg32Q/gZgoFHcKUicfzU2Lox8LBSdR15
-	xnL48xNbEIKj2mU2Jnu46k/aWc3oyIwlIuERay2m4wk2Sd2/Iwkp/nxiwco8GkxhOQuljRrN8Ib
-	jTNsaQ5sc4onh+ZudPvsNqKQ9csQlxDs=
-X-Received: by 2002:a05:651c:993:b0:3b0:3a7e:848 with SMTP id
- 38308e7fff4ca-3bba4a4b404mr17058781fa.4.1797618257151; Fri, 18 Dec 2026
- 10:24:17 -0800 (PST)
+	s=k20260515; t=1797618366;
+	bh=kR5Bm2m/nfHF1tn9x8D8PdS0NqHJyxq5eB1i2/NgeAM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ezCbYb6cnP3YqKHQ03TLEISH4cTwbBYxq1FHAhdrGQzy8mo/jX4a2/Kk4L0vbPNN2
+	 CFmLuwxUIny1V/4FTXn9M7zpvC1sh63ASiesJWXzanjjTpYu68KY/iyiCsSE4ma7cS
+	 /1QhjJwiF1qtroKwrmc6Ls+WNtbPtr0cRaglSpjOtdxJ/On7jlY5LXvd6b005UjMCb
+	 zT5tdWuF4eC+JX78fDZaG78mF6fFytZbUaXI460Puw7DQYwVBECe3iI9/QjTqBBZHA
+	 EtVd3wx7YNbdiiGym0sk5JupcCxqxDwDFLy1ZHK1ILz6DhmW9zpGP/w4vJ8KH00BnT
+	 seYLh7oB4Zlaw==
+Date: Fri, 18 Dec 2026 18:25:58 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, Daniel Lezcano
+ <daniel.lezcano@kernel.org>
+Subject: Re: [PATCH v2] iio: adc: nxp-sar-adc: request the IRQ after clock
+ enable
+Message-ID: <20261218182558.5dc9200c@jic23-hlaptop>
+In-Reply-To: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
+References: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,215 +62,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com> <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
- <ayUqP3pmUdgm1eWk@black.igk.intel.com> <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
- <ayVYHNIcaa5gXYgH@black.igk.intel.com>
-In-Reply-To: <ayVYHNIcaa5gXYgH@black.igk.intel.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 18 Dec 2026 19:24:04 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
-X-Gm-Features: Aa3M54rrAzIZq6UZsm5LVnVRLAhxExtVmrKSHG5yNCWpwFMQymu6mcGa6Q40Y3I
-Message-ID: <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
-	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	stable@vger.kernel.org, regressions@lists.linux.dev, 
-	Brian Norris <briannorris@chromium.org>, Andi Shyti <andi.shyti@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 4:58=E2=80=AFPM Heikki Krogerus
-<heikki.krogerus@linux.intel.com> wrote:
->
-> On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote=
-:
-> > On Fri, Dec 18, 2026 at 1:42=E2=80=AFPM Heikki Krogerus
-> > <heikki.krogerus@linux.intel.com> wrote:
-> > >
-> > > > > I only started looking at this issue, so no answers yet, but git-=
-blame
-> > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> > > > >
-> > > > > I don't yet know if it has any effect to this issue, maybe not, b=
-ut it
-> > > > > changes the behaviour, and IMO should be just reverted.
-> > > >
-> > > > Indeed, reverting commit beec6b0a30da would address the observed
-> > > > symptom if I'm not mistaken, although replacing it with
-> > > >
-> > > > guard(pm_runtime_noresume)(dev->dev);
-> > > >
-> > > > would be even better.
-> > >
-> > > I agree.
-> >
-> > OK, do you want me to send a patch doing that?
->
-> Hold on. I'm still not sure I understand everything. :)
->
-> That hack was originally introduced in commit cd998ded5c12 ("i2c:
-> designware: Prevent runtime suspend during adapter registration"), and
-> it appears to be just an optimisation. So do we need it at all,
-> especially if it hides issues like this?
+On Sun, 13 Dec 2026 16:21:34 +0800
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
 
-I'd say not necessarily if the suspend vs interrupts issue is addressed.
+> The IRQ is requested before the clock is enabled and before the
+> completion is initialized, so the handler can read the ISR register
+> with the clock off and complete an uninitialized completion.  Move the
+> IRQ request after devm_clk_get_enabled() and init_completion() next to
+> spin_lock_init().
+> 
+> Fixes: 4434072a893e ("iio: adc: Add the NXP SAR ADC support for the s32g2/3 platforms")
 
-It is also a questionable optimization because it may cause a
-controller that is never in use to never suspend.
+Without a path confirmed to the spurious interrupt, given we aren't even
+talking external wires here, I'd treat this as a nice to have bit of hardening
+rather than a fix suitable for backporting.
 
-I think that commit beec6b0a30da ("i2c: designware: Use
-PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()") was an improvement in
-that respect, but by allowing the controller to autosuspend after
-probe it uncovered the suspend vs interrupts issue.
+It seems likely the only way we'd get an interrupt in this driver is from
+userspace interaction that can't happen until usespace interfaces are exposed
+long after these various calls.
 
-> > > > However, it would not address the general interrupt handler vs runt=
-ime
-> > > > suspend callback synchronization issue, which might still occur if
-> > > > events did not line up properly.
-> > >
-> > > I'm not sure I understand? The interrupts are enabled only when there
-> > > is a transfer after the PM counter has been incremented. When the
-> > > transfer completes, the interrupts are disabled, and the PM counter
-> > > should get decremented.
-> >
-> > OK, I missed that part.
-> >
-> > However, it looks like the probe leaves interrupts enabled.  Otherwise
-> > the issue at hand (dropping an interrupt on the floor after probe)
-> > would not have been observed.
->
-> No, the driver is unconditionally masking all the interrupts in
-> probe. If the interrupt is still firing, it's because a i2c child
-> device driver has started a transfer, or it's a spurious interrupt.
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Request the IRQ after the clock is enabled and initialize the completion next to the spinlock.
+> ---
+>  drivers/iio/adc/nxp-sar-adc.c | 13 ++++++-------
+>  1 file changed, 6 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/nxp-sar-adc.c b/drivers/iio/adc/nxp-sar-adc.c
+> index 2f716a2f97b8..399b0cb3af4d 100644
+> --- a/drivers/iio/adc/nxp-sar-adc.c
+> +++ b/drivers/iio/adc/nxp-sar-adc.c
+> @@ -917,6 +917,7 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
+>  	info = iio_priv(indio_dev);
+>  	info->vref_mV = data->vref_mV;
+>  	spin_lock_init(&info->lock);
+> +	init_completion(&info->completion);
+>  	info->regs = devm_platform_get_and_ioremap_resource(pdev, 0, &mem);
+>  	if (IS_ERR(info->regs))
+>  		return dev_err_probe(dev, PTR_ERR(info->regs),
+> @@ -928,19 +929,17 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
+>  	if (irq < 0)
+>  		return irq;
+>  
+> -	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
+> -			       indio_dev);
+> -	if (ret < 0)
+> -		return ret;
+> -
+>  	info->clk = devm_clk_get_enabled(dev, NULL);
+>  	if (IS_ERR(info->clk))
+>  		return dev_err_probe(dev, PTR_ERR(info->clk),
+>  				     "Failed to get the clock\n");
+>  
+> -	platform_set_drvdata(pdev, indio_dev);
+> +	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
+> +			       indio_dev);
+> +	if (ret < 0)
+> +		return ret;
+>  
+> -	init_completion(&info->completion);
+> +	platform_set_drvdata(pdev, indio_dev);
+>  
+>  	indio_dev->name = data->model;
+>  	indio_dev->info = &nxp_sar_adc_iio_info;
+> 
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261213-b187-v2-227ec1bad51c
+> 
+> Best regards,
 
-I think it is because an i2c child device driver has started a
-transfer, but I'm not sure what the exact sequence of events is.
-
-Suspend disables the controller AFAICS, so what happens when a
-transfer is started while it is suspended?
-
-> > > i2c_dw_xfer()
-> > >         # Increment the PM counter
-> > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-> > >
-> > >         # Enable interrupts
-> > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
-> > >
-> > >                 # Process interrupts
-> > >                 i2c_dw_isr_master()
-> > >                 ...
-> > >                 i2c_dw_isr_master
-> > >                 ...
-> > >
-> > >         # Disable interrupts
-> > >         __i2c_dw_write_irq_mask(0)
-> > >
-> > >         # Done, the PM counter is decremented
-> > >
-> > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-> > > there to cover shared interrupts, but I'm not sure it works like that=
-,
-> > > so that probable needs to be fixed. However, the normal flow looks
-> > > correct to me. Maybe I'm missing something?
-> >
-> > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
-> > causes an interrupt is dropped, for example in
-> >
-> > https://bugzilla-attachments.redhat.com/attachment.cgi?id=3D2165085
-> >
-> > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
-> > "irqpoll" option)
-> >
-> > as the following messages:
-> >
-> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3ho=
-t -> D0
-> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D=
-0
-> >
-> > indicate a transition of the controller to D0 and it previously went to=
- D3hot:
-> >
-> > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D=
-3hot
-> >
-> > So it looks like an interrupt triggers more or less at resume time,
-> > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
-> > change of the runtime PM status, so IRQ_NONE is returned.
->
-> I would like to get a confirmation that a transfer has really been
-> started when this happens. Otherwise there should be no interrupts
-> coming to the driver.
-
-Let me paste the relevant log snippet without the call trace:
-
-Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
-"irqpoll" option)
-
-* An unhandled interrupt has been detected.
-
-Dec 08 16:35:38 kernel: CPU: 3 UID: 0 PID: 345 Comm: (udev-worker) Not
-tainted 7.3.8-300.fc45.x86_64 #1 PREEMPT(lazy)
-Dec 08 16:35:38 kernel: Hardware name: NERPA ALOSO
-I342-14MB165202G/Default string, BIOS EM_IDL8139_S10_V0.41.3
-10/26/2024
-...
-Dec 08 16:35:38 kernel: handlers:
-Dec 08 16:35:38 kernel: [<000000004d42c873>] i2c_dw_isr
-Dec 08 16:35:38 kernel: Disabling IRQ #27
-Dec 08 16:35:38 kernel: fbcon: Taking over console
-Dec 08 16:35:38 kernel: Console: switching to colour frame buffer device 24=
-0x67
-Dec 08 16:35:38 kernel: gpio gpiochip0: Bound to ACPI device INTC1055:00
-Dec 08 16:35:38 kernel: i2c_hid_acpi: unknown parameter 'quirks' ignored
-
-* i2c_hid_acpi is loaded and triggers i2c_register_driver().
-
-Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot ->=
- D0
-Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
-
-* The controller is powered up via ACPI.
-
-Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0.TPD0: Power state change: D0 =
--> D0
-Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0.TPD0: Already in D0
-
-* The touchpad is powered up via ACPI.
-
-Dec 08 16:35:40 kernel: i2c_designware i2c_designware.0: controller timed o=
-ut
-
-* __i2c_dw_xfer_one_part() runs and fails.
-
-Dec 08 16:35:40 kernel: i2c_hid_acpi i2c-SYNA3602:00: reading report
-descriptor failed
-
-* i2c_hid_parse() fails.
-
-Now, the question is what the exact timing of the unhandled interrupt
-was.  Did it really occur before __i2c_dw_xfer_one_part()?
-
-I'm actually not sure what caused the controller to be powered up
-before powering up the touchpad.  I guess the i2c core?
-
-> If there is no transfer, then issue may not even be with the
-> pm_runtime_suspended(). The interrupt could then really be a spurious
-> interrupt.
-
-Yes, it could be, but the timing is kind of suspicious.
-
-> I think Andy should also look at this. Is it possible that the
-> interrupt is actually from the idma64?
-
-Sure.
