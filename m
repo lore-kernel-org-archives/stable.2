@@ -1,53 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593973;
-	b=UmRnB5GV1p+vQT+pt9Da4AyTLuusvGJ/tL4H6GNQGBnBGGYEyzuEDvV9eL8EdaPW3XDL
-	 wkFnaG6l3ZBGQlh4qYpkFIUiXbE1Rib9hB/tnkGvon/HAXXmylIIWAnO+odffuKcqQp8s
-	 n5C8uVku9sSQa1fhzMsruTKPQnOeGVRusTlw1/rHbEToPFjcIHk2SAEu7cS6BXj8T2co0
-	 ZhNoglTnCr6kG1bnx+4JmG5odrn9guW+DG05pCdZIVZx2cv07VbcXHqedoEgGZwKqvW3h
-	 yOCS8PGLLTqx7fKwi7/cvzJE5RIFmNvMC4/x2s08Qkv1yGTMtdzlCmEB5zQ+4Ww0Amw==
+	t=1797593995;
+	b=KJjpesVpDrOMKLS0HZs+tAnS5APaQ7V8GAqk+ak5CyjM7w+j1Vt9CmzYTrlL6GygY3QG
+	 HAe6w//OvxTlhCgnus0V83QGh1D7ZKcn47HXaDYKk48pg9i2Hm/ogdcNC2ssJ6N/KkSxS
+	 RefVegonvlj6lR12jgZsWag5rzAV1CIiQyc899NBxX3sAgEGVgR7WxZrdqi2d363W8nds
+	 S/pW1VNQnH3RKMjxJVkM2y1lIECbaa/nRE3nYHf8U1gCFl5LXqA7Eh0Y6+9BUrc/QeW2G
+	 /j+6zoNWj3jf6BvrxbnvgTPP7YoiBqhVfC3/q7JYlHsaKyxS8nO92VALQSdkFDHnGUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593973;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rSeZ68WizmzsVV9wh1MCwS99DzYMDhRym+wDowuEk2s=;
-	b=pnijh9GUIFiNgtwJpWBYVyZpetkrN0nVyjsvN19vuj8MiMUnHe9Q8ybc3+N/UmaNSc3L
-	 Sw2NLKUlyseRRHNj5MHatdWJR/aAWl4x3+Wdlj4YGw1ufMyBwa2yfRTlHIV6xQTesCpUD
-	 OBonWFZ+S/6oSbB5cZLKwP+UZC4t+asj1c5+GdmWhI7jMo4Fmo+cTniEds0l/lyoy1H9C
-	 qylOeHafE1OUO5c+g7sB7ji7/TduaCmJs869Xg2IIueYwPdLvKpnBaBzH5qSqTW69QFyW
-	 BihTQYXE1UzNLjTjQeLUOR6M7Vy1Xig7heBeD9YVeDUrmJVRnl6S5bStqZYQHksh4sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593995;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=sSlHse4nt/I/5pDM/gloG2822uFRjxCV/kn1ighM1p8=;
+	b=qsRUvgTcAL+fUs8g19gnZdE4Kv5OsTXqVUkOzboHK9n+FK1CLsxJwU6cdJj5yE9Vw+GF
+	 ID/0ZJUMJHMIhcmteWBvZYhiZzhdolWJdmWs7pzyPTFKAjT/chTJSKBT2Xt+KSlneDIK7
+	 a8JeBDz6hKEL4FBKYDBc+w9wY2ezpAahPa653SUw61yFdvDfnfqnIumlKnk2M0qx6RX7+
+	 iHHhG4T6E4fcF9t7bi81A5OqpM1A46Q64N2ldM/QMNnAbtj0W/luYT72c52rAvvtJFP5Q
+	 E881NuDA7DzynjzoGAx9krlruUWia+dkUB3SzPYLF3SO41hUNvwCHSOHZUsQeGScO4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UXw89VO9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F20E606A334;
-	Fri, 18 Dec 2026 11:39:33 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SvNSQlDI;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E4DB3606A32D;
+	Fri, 18 Dec 2026 11:39:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4DB3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UXw89VO9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D041F000D9;
-	Fri, 18 Dec 2026 11:39:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797593973;
-	bh=rSeZ68WizmzsVV9wh1MCwS99DzYMDhRym+wDowuEk2s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UXw89VO9sAJZEWHPxY3QT71DzNIfPsHIbF6mi4oPy9QPx8RKayO2MCOyw5P5VMY7D
-	 slGWYHR392RnBSMGkPqtdLREMta3YMranPpRf1VP/x38CFu6x7VatZR6VF+IqqFrtQ
-	 e/lsihIix6i/nckJQ3xkEqnLpRxj9IO+0QAnkvGE=
-Date: Fri, 18 Dec 2026 12:37:52 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, shivakumarmar@google.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/1] usb: core: sysfs: return -ERESTARTSYS when device
- lock is interrupted
-Message-ID: <2026121834-dinghy-rentable-c0b4@gregkh>
-References: <20261218112838.3341286-1-shivakumarmar@chromium.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SvNSQlDI
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9541816F3;
+	Fri, 18 Dec 2026 03:39:51 -0800 (PST)
+Received: from [10.57.81.252] (unknown [10.57.81.252])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 040D83F632;
+	Fri, 18 Dec 2026 03:39:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797593994; bh=XqaBOx51MRxU5F9XGj7ofD4VV6VjkIeNH0DraL8seks=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=SvNSQlDIRiW8nfUaJMsnvGFVL8gOZOA831UNYdNmuDy8HmmB1cA0CVHPRXxJc+0wU
+	 cyo6KcFpOrZkKvBDKcqWQWljtRW4NX8v/WQQyXqyApp71YdA1BS7477Sot52ctl+rT
+	 leKtAfhIL0kOjKDXjvY/EtWKd2v34x+mr8Qt9gRE=
+Message-ID: <8150e95f-41bc-4456-a01b-f82a52de6ce7@arm.com>
+Date: Fri, 18 Dec 2026 12:39:50 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,35 +53,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218112838.3341286-1-shivakumarmar@chromium.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
+ in EAS
+To: Lukasz Luba <lukasz.luba@arm.com>, rafael@kernel.org, mingo@redhat.com,
+ peterz@infradead.org, juri.lelli@redhat.com, vincent.guittot@linaro.org
+Cc: rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261215150529.304774-1-lukasz.luba@arm.com>
+ <20261215150529.304774-2-lukasz.luba@arm.com>
+Content-Language: en-US
+From: Dietmar Eggemann <dietmar.eggemann@arm.com>
+In-Reply-To: <20261215150529.304774-2-lukasz.luba@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 11:28:38AM +0000, Shiva kumar Martalu Gachanti wrote:
-> USB sysfs attribute callbacks that acquire the device lock via
-> usb_lock_device_interruptible() or device_lock_interruptible()
-> currently return -EINTR when interrupted.
+On 15.12.26 16:05, Lukasz Luba wrote:
+> Energy Aware Scheduling (EAS) estimates the energy cost of placing a
+> waking task on a CPU by comparing the energy of the performance domain
+> (PD) with and without the task.
 > 
-> When a userspace process (such as usbguard-daemon) is blocked waiting
-> for the device lock while another thread (such as hub_event()) holds
-> it, entering suspend freezes userspace and interrupts
-> mutex_lock_interruptible(). Returning -EINTR prevents the kernel from
-> restarting the syscall after resume, causing userspace to fail with
-> EINTR instead of transparently retrying on thaw.
+> Each call to em_cpu_energy() looks up the Energy Model (EM) table
+> independently. RCU keeps the table alive, but a concurrent EM update
+> can replace it between the baseline and candidate estimates.
 > 
-> Return -ERESTARTSYS so interrupted sysfs reads and writes can be
-> restarted automatically on resume (or converted to -EINTR on syscall
-> exit if an un-restarted user signal is pending).
-> 
-> Fixes: 7dd9cba5bb90 ("usb: sysfs: make locking interruptible")
-> Fixes: 4e0197fbb0ee ("usb: core: sysfs: add lock to bos_descriptors_read()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-> ---
-> v1 -> v2:
-> - Include all 13 -EINTR -> -ERESTARTSYS changes (v1 accidentally only
->   exported the follow-up macro backslash alignment commit).
+> If the update lowers the cost of a performance state, the estimated
+> energy with the task can fall below the baseline without the task.
+> find_energy_efficient_cpu() interprets this as a change in CPU
+> utilization and stops evaluating candidates.
 
-Please slow down, at most do a new patch every other day or so.
+If it doesn't the result is still questionable right, since the PD EM
+changed in between obtaining base_energy and prev/cur_delta.
 
-greg k-h
+Otherwise I would say that returning target = prev to place task p is a
+good thing when the EM changes during a p's wakeup.
+
+> Use em_perf_state_from_pd_all() in find_energy_efficient_cpu() to
+
+It took me some time to get for what the '_all' stands.
+
+rcu_dereference() versus rcu_dereference_all() and former being used in
+em_perf_state_from_pd().
+
+I would prefer to use just the 2 liner in feec() since there is only one
+use for it, simply because its less new code/docu/boilerplate.
+
+ lockdep_assert(rcu_read_lock_any_held());
+ em_table = rcu_dereference_all(pd->em_table)->state;
+
+Second line was used in em_cpu_energy() already so it's just a move two
+levels up + passing em_table down.
+
+
+RCU keeps a em_table alive while the reader uses it; it does not prevent
+the pointer from being replaced, even within one RCU read-side critical
+section.
+
+But we will still have an issue since we do this over multiple PDs (i.e.
+we have multiple em_table).
+
+
+Did some tests on JUNO (6 CPUs, 2 PDs) where I switch the EM every 100ms
+ and have rt-app with 20 small tasks.
+
+...
+     kworker/1:1-50      [001] .....  8039.180981:
+eas_placements_report: eas_placements: cpu0=609584 cpu1=1321872
+cpu2=1320086 cpu3=709332 cpu4=706965 cpu5=669404 total=5337243 fail=0
+cur_err=308 prev_err=230 em_mismatch=709
+
+5.3 million EAS wakeups and <1000 em_mismatches (inter PD). Will have to
+add test code to count possible intra PD mismatches ...
+
+[...]
