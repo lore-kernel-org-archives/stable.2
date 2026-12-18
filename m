@@ -1,93 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797591983;
-	b=DnCHlxtd3vgYSLwVG0VeG5ZyACOBIMNTsN6IjneDNX2jXBHSEFBJeWubdRkOvPGPO/xb
-	 uoLqfCROifuSp5pJsVv8CDReWGfaQ/maHHXB2Alow3SqbwPRf+4B4Ine0PTxl2Do74Qgo
-	 CvN5MzZduhl2aFDraS3eSzX4dUZISJYIL71CcUDqSH3WtFqVtqfRNCayHbWWkN+r0XCQg
-	 oaltNFbHQit894GEBSAanR68/16Q3hXM6MDmGzc8+2IYg39SDeZYndMPU8iHtWYtsYOKH
-	 ekTibepFSWd1UBwCK42+3rUsr8rgkceYwytpybX5O1hFIyFstY5OHUKkEt5F8QZY5Sg==
+	t=1797592057;
+	b=ij1YJxu/5SVecK5hE1MRHCEbrwZB9Vr9PvD03Mwxr6CvNkkYEa7qhmpquHZdkCuIlMeV
+	 uAJTrmTsl6jczLY30n6nnqB1KfMvAiAmbVO9pz6thbpBBlagCLmzHpwYoYydYx+SBpXFs
+	 8sms/NdyEtWUhBG3hTz5P3Sv4cstg59MRvUwnLGJI/PzulFL5XvwlhmTmiCFxpREriqe0
+	 mu3zmkyUg7T5hoM6kFY8GY8SzgNKtg/uywZbFkHKqO59Fg9yCHsJMGSe1P4N0gH8y5vwH
+	 6DNNS4SPlIp4sCJXH8FalN+wVMyWW3stzPL2V8/xs74VIXlwsSBP1RUADyLjxcaZnzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797591983;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=O+V7gJ9iB0yWXnF5t4Fz8j5IE1RH924qAtaMJulEU14=;
-	b=E9UO8xuNHSdAbhgHlQq5c/WQe8sYLBKLocn6NwGZ3ihRM6lHXs+raqzuZxN75B+VvbGn
-	 1LSd42GPlHN5VrHV0ZwRuEEGjphMlrvXpQx4gYajkMcARpB7roKSSK7ljbixqcDXKlCew
-	 FXh2icyi05wK1xlTsxZ0K1Ot+nwPZRYwPjZqy4n9KXP+yqViTzn/9jEYgF53a+k95Lw9h
-	 NEqaUwYW0CakhMcsOmiSzI4F8nSDBBhc+KBp/YKfBiSVXmhqHNFqC4Fk2+a2dLk45ZkKx
-	 L2tScV0aEN/61PhckniZ1vy+CZ6VzWKF0wtYG2UFeu4jUCbOCx25mXZhWylVzfp1NIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797592057;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=7vFEOGZlRs1QYSO19/xBRNzCLvOt59FnVxssBi/xdOo=;
+	b=lrnssAomyZkbHDS7Idmg1IMLxWUzVUbcmNHQVTpQJ2/zsddl1qBQPA4ypaliHaBkK//U
+	 rPYJj8uf5Bv4oqPw5lxD+JXIizeE/SGZkRO4tF/5+2ookH4nE7zCxGq9mgj35QUZ55vg+
+	 kl1HDyJUOYAQcky1Ur8dmzVM7+iZ/P5/Md+3+BrQ89yy4d3kFH7wUQGanxHyp4kDSQmv7
+	 Tari8hbR950MsDI4hoMC0GyBbs/hQhUZlXygGYSW4HrDJOnJaY+ImC7jtB06o+/Z+DkIf
+	 ieaI6/xVflUooVY0Gc2fUAvb0/KiXspeikIkXbOTxhYrmfevTl0TN3k8LG2tdDfVSjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=SjFPb1y5;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=qRf1vcZt;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="0f6LGM/g";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=qRf1vcZt;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="0f6LGM/g";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D6FD606A331
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 11:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D6FD606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BA49606A32D;
+	Fri, 18 Dec 2026 11:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BA49606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=SjFPb1y5
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-389abda70cbso2580275eec.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 03:06:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797591982; x=1798196782; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O+V7gJ9iB0yWXnF5t4Fz8j5IE1RH924qAtaMJulEU14=;
-        b=SjFPb1y5a4cr62Rp0sIpoL0MtPdu6uHTXBG7ZIrYKsDyxsmxBqSRTbg8/DSSb7Zh2p
-         TynrnQno1tmLE0KXdT66tAt41YaOO4K4U7Y7nvqBfhkQSIS4GyDL2NFiMauDtCW53lkl
-         /Uzj8phmFhJGhK424/TG4jvtH6KHht20ZShs0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797591982; x=1798196782;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O+V7gJ9iB0yWXnF5t4Fz8j5IE1RH924qAtaMJulEU14=;
-        b=rc1HzNrSgeosyVemG31CXKHsan8KcIIVBNY3RaUXOx5lJzJWD1pOpH3JZB2sL4ReES
-         sNmTT70IzrKkkAmqmlnCnCi54RaPsHye+wXbY9ctcd+J6lrc6VWsjSJbmpWS48iE/PlI
-         Dyt5hvmRRE8x5v9mHaSBbHhjmqIB5Fw92bJyZkdfL7je5kjRBW6i6RoYkcRj9uOuXwwo
-         x6zOqmAwWRoy5Ywi8iH0SpuE7eVLDaGnKYbM24mxs0QB1/75QL7nbsg8YYBlM3CoNtIs
-         P4ZGcOzyfutjFhJc7/nWJloK2vzDYfvqx2G/wBP6WlutR8KWgblncDl1cY4uDjyVIZlK
-         pMow==
-X-Forwarded-Encrypted: i=1; AL+hErHdZ/gkXzA69ii3/O5ISI2y32FRQWtUJ2A+3d0CwyeMh48uH12PNDGupw+uiaQKNMfcA5kWLVU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHtJlpMhikggY4YgeLyLX4MD/7hWZNkIX4cIQbIF6jjEbWy4aem
-	9333/NJd0bYEq93k5XYn7ebZO8VhbEv9L10P4RGtSiB21064FbMPXIvQ4BAOKiBTXA==
-X-Gm-Gg: AZFdTZdduybQ2fDB8CvxNi4xDHxqxccRYiBGfn+XInNAiLn7kKHjEmItrTlgNR2eNVU
-	a2UymhnDZrJYLy6VGDcPQksodwTF7LlthKVZeiR3+3/1rZQtqnAco1yTuYwz5l7Iji1QkCivlN5
-	S3nb9Y1vYAmRAQrCGNzBZCHC2vAGBSqix/qj6CRPoG2VgjrtkVpzFiW7aKDW9w0INaUCPIbGXmj
-	9bZjC6BhCPDHciRfFEbz0m8/GI/QYEFAkoxC0urkccETXN3JMtKdT/60PT6Ir+vIelt0CAz635y
-	dkCdb4d8eFTCpliKWJ9NEN3fzaf8scSpcwSWkgHu/jXZWbW7+BR9IopuI+DMlK8NSGQsn3eqro4
-	U2J0oPiCQ0mRpfisDzjsPonngE9derPVSs6vlmx7dK3N1woXiXH35Kbimedl3MJkTLvUrwMBuBd
-	SYJlbJv1+tkyB2K6ANASRHKgr1ATT/KTQG6Bp2mK3GPXRwe9QNV48V1IFf9aeg6ZUyVeM51XA2e
-	gfaecID87QyFIFGWYl5Gyh6w3romkOMKYoXnJocMQLiGqPMH/oqLNsAmVQ57g8kPT0RLhkQVuju
-	UiBhMbVJI0N3VJrdA/MQ7g/O/TYejhjH6p6S6SxT+NuR3EsSYNjH5scWw8Ukf3JhxG9iMK9hupN
-	d2u6jfpMjny9giJJON/b5X4TdUQ==
-X-Received: by 2002:a05:7300:748e:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-38a84d4fabbmr2358983eec.5.1797591982052;
-        Fri, 18 Dec 2026 03:06:22 -0800 (PST)
-Received: from localhost (158.137.197.35.bc.googleusercontent.com. [35.197.137.158])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38a41a682d0sm30879382eec.27.2026.12.18.03.06.19
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 03:06:21 -0800 (PST)
-From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Oliver Neukum <oneukum@suse.com>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	shivakumarmar@chromium.org,
-	stable@vger.kernel.org
-Subject: [PATCH v1 1/1] usb: core: sysfs: return -ERESTARTSYS when device lock is interrupted
-Date: Fri, 18 Dec 2026 11:06:15 +0000
-Message-ID: <20261218110615.3324913-1-shivakumarmar@chromium.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=qRf1vcZt;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0f6LGM/g;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=qRf1vcZt;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0f6LGM/g
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 85EB82237F;
+	Fri, 18 Dec 2026 11:07:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797592053; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7vFEOGZlRs1QYSO19/xBRNzCLvOt59FnVxssBi/xdOo=;
+	b=qRf1vcZt1b4mc2MQj0Sbsc11I9ldsFYcqzAPAnF2+L6qrygcd8tEbe9FwtFNQYFrCR2iYk
+	kVnDpOYoPgKmPM+jfo5o5purL0Szg1abnjZ1Kij3jJzlI1W/R4HulwA9x+NDbw3oa3bCR/
+	Ok+QZvh35Ur0X63VVYVxhlO0EDmF7Fg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797592053;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7vFEOGZlRs1QYSO19/xBRNzCLvOt59FnVxssBi/xdOo=;
+	b=0f6LGM/gO1kf/z3VDmlFAezcPfgY7lTM/Q5WeVQ3rHMLzEiSIOCTuPMZvlsGtfKy90Q+bD
+	3MtLMFQ6G6uaFhBw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=qRf1vcZt;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="0f6LGM/g"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797592053; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7vFEOGZlRs1QYSO19/xBRNzCLvOt59FnVxssBi/xdOo=;
+	b=qRf1vcZt1b4mc2MQj0Sbsc11I9ldsFYcqzAPAnF2+L6qrygcd8tEbe9FwtFNQYFrCR2iYk
+	kVnDpOYoPgKmPM+jfo5o5purL0Szg1abnjZ1Kij3jJzlI1W/R4HulwA9x+NDbw3oa3bCR/
+	Ok+QZvh35Ur0X63VVYVxhlO0EDmF7Fg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797592053;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7vFEOGZlRs1QYSO19/xBRNzCLvOt59FnVxssBi/xdOo=;
+	b=0f6LGM/gO1kf/z3VDmlFAezcPfgY7lTM/Q5WeVQ3rHMLzEiSIOCTuPMZvlsGtfKy90Q+bD
+	3MtLMFQ6G6uaFhBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4C4B6134F4;
+	Fri, 18 Dec 2026 11:07:33 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id e0BnDvUTJWtrMwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 11:07:33 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id D180C192233; Fri, 18 Dec 2026 12:07:24 +0100 (CET)
+Date: Fri, 18 Dec 2026 12:07:24 +0100
+From: Jan Kara <jack@suse.cz>
+To: Lingxing Guo <lingxing.guo@linux.dev>
+Cc: Jan Kara <jack@suse.cz>, Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Harshad Shirwadkar <harshadshirwadkar@gmail.com>, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
+Message-ID: <fifhfmligomy5aaqb7bh26jmxma2v5wfnqx4pbygzzis5c3gtj@5eoqyfkvziiq>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+ <20261210085302.1836366-1-lingxing.guo@linux.dev>
+ <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+ <179748683266.1226721.93140235968984963@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,54 +119,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179748683266.1226721.93140235968984963@linux.dev>
+X-Rspamd-Queue-Id: 85EB82237F
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCPT_COUNT_TWELVE(0.00)[16];
+	RCVD_TLS_LAST(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	MISSING_XM_UA(0.00)[];
+	FREEMAIL_CC(0.00)[suse.cz,mit.edu,dilger.ca,linux.alibaba.com,linux.ibm.com,gmail.com,huawei.com,goodmis.org,kernel.org,efficios.com,vger.kernel.org];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+X-Spam-Level: 
+X-Spam-Score: -11.51
 
-USB sysfs attribute callbacks that acquire the device lock via
-usb_lock_device_interruptible() or device_lock_interruptible()
-currently return -EINTR when interrupted.
+On Thu 17-12-26 05:58:28, Lingxing Guo wrote:
+> Hi Jan,
+> 
+> Thanks for the review.
+> 
+> I agree that ext4_fc_replay_add_range() should check EXT4_INODE_EXTENTS
+> and return an error if the inode doesn't use extents. I'll add that
+> check and explain the restriction in the commit message. I'll also
+> look at ext4_fc_replay_del_range(), which calls ext4_ext_remove_space().
+> 
+> For the helper, how about ext4_fc_inode_format_supported()? We also
+> use it for inode and create tracking.
+> 
+> > Why is indirect block based inode making fs fastcommit ineligible here?
+> 
+> Even if the block mappings haven't changed, replaying an INODE record
+> can reach ext4_find_extent() without an ADD_RANGE record.
+> 
+> If ext4_iget() finds the existing inode, ext4_fc_replay_inode() calls
+> ext4_ext_clear_bb(). Later it calls ext4_ext_replay_set_iblocks() for
+> non-inline inodes. Both paths skip inline data but assume the remaining
+> inodes use extents.
+> 
+> That's why I'd keep the check in ext4_fc_track_inode() for indirect
+> files. I'll make this explicit in the commit message.
+> 
+> > Why indirect block based directories make fs ineligible as well?
+> 
+> You're right that we don't track directory block allocations directly.
+> The case I had in mind is a newly created inline directory on a
+> filesystem without extents. It can be queued for CREAT while still
+> inline, then switch to indirect blocks before we take the snapshot.
+> 
+> ext4_fc_commit_dentry_updates() writes an INODE record before the CREAT
+> record, even if the directory isn't on the regular inode queue. So the
+> format check at create time alone doesn't cover that conversion.
+> 
+> I agree that forcing a full commit for every indirect directory update
+> seems too broad. One option is to keep the directory early returns in
+> ext4_fc_track_inode() and ext4_fc_track_range() and check the directory
+> format in ext4_fc_snapshot_inode(). That also covers create-only inodes
+> while journal updates are locked. We could then fall back to a full
+> commit if the directory being snapshotted has switched to indirect
+> blocks.
+> 
+> Would that be a reasonable place to handle the conversion?
 
-When a userspace process (such as usbguard-daemon) is blocked waiting
-for the device lock while another thread (such as hub_event()) holds
-it, entering suspend freezes userspace and interrupts
-mutex_lock_interruptible(). Returning -EINTR prevents the kernel from
-restarting the syscall after resume, causing userspace to fail with
-EINTR instead of transparently retrying on thaw.
+After some more thought, the places where you decided to mark fs as
+ineligible are ok. Thanks for explanation! Please just rename the
+ext4_fc_is_non_extent_inode() function and I think the patch is good.
 
-Return -ERESTARTSYS so interrupted sysfs reads and writes can be
-restarted automatically on resume (or converted to -EINTR on syscall
-exit if an un-restarted user signal is pending).
+								Honza
 
-Fixes: 7dd9cba5bb90f ("usb: sysfs: make locking interruptible")
-Fixes: 4e0197fbb0ee ("usb: core: sysfs: add lock to bos_descriptors_read()")
-Cc: stable@vger.kernel.org
-
-Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
----
- drivers/usb/core/sysfs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/usb/core/sysfs.c b/drivers/usb/core/sysfs.c
-index cf4ef7fccbe18..9afea42726fe0 100644
---- a/drivers/usb/core/sysfs.c
-+++ b/drivers/usb/core/sysfs.c
-@@ -33,7 +33,7 @@ static ssize_t field##_show(struct device *dev,				\
- 	udev = to_usb_device(dev);					\
- 	rc = usb_lock_device_interruptible(udev);			\
- 	if (rc < 0)							\
--		return -ERESTARTSYS;						\
-+		return -ERESTARTSYS;					\
- 	actconfig = udev->actconfig;					\
- 	if (actconfig)							\
- 		rc = sysfs_emit(buf, format_string,			\
-@@ -131,7 +131,7 @@ static ssize_t  name##_show(struct device *dev,				\
- 	udev = to_usb_device(dev);					\
- 	retval = usb_lock_device_interruptible(udev);			\
- 	if (retval < 0)							\
--		return -ERESTARTSYS;						\
-+		return -ERESTARTSYS;					\
- 	retval = sysfs_emit(buf, "%s\n", udev->name);			\
- 	usb_unlock_device(udev);					\
- 	return retval;							\
 -- 
-2.98.0.rc1.299.g237ac43ce3-goog
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
