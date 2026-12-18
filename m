@@ -1,128 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797596265;
-	b=O+k4qRQejEu9UyZihTiKIcqG7eJUOJ6ZCGxMyrUQ9CT/0K9mZvV2YVVE/yEAm62zVHK4
-	 Ul/XB1P8flMOXwFNZWUIgesL7FeiG83iiRM9LC0ZUoM3ohEM4mRIFfR9Gec+GfcYcZcFo
-	 FLE0LSpr20upR/CbGlfpryje2mwZHhOaA3OZpKM4YcIi0Cl8YQvZSaJd8MmNGzzo5r33P
-	 4k2BFWqb7/09lmnxFfYYLzR2++fUTezuCU5pfv9mHzPdotshRGt3A8WCMRmhMHjSVHOid
-	 cPgQGMK/pXf2noFwq4kDQ47CoH/bVuTdT3BIrxvpnT9KO4lnIj6IL7NdlealBfcsZPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596265;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nfTyyyQZC0KDaSA6jQ63uRCHkLcMP8twOAtsQN9Pv3s=;
-	b=0NqqbZxYxPFskJ9imzf1ZOPb0RTNvcPTRSzmKUaWTpdXVBozVxZ4LiGmmiGcz7uykTvM
-	 mxBu/R7TKdHzFpBos4zXvDST9mUHS1eUUYmr6KCZVr6oSNJRHIjjzh82uBiaoC8NlVW/H
-	 39PEA2lA3sn2Wb7GtX2491xyfVSSHkNgZ4Hc4vkGfl+RTEwuXjx69pX8F1lbfwYtFcRrm
-	 0eZVArPNn+EU8b0GXF3xs+kYwHkpvGVClyGoGpSz5iyUSrho00hfOQYGzdzIJqdvUwlep
-	 SRwnatxzoNcy/wQfVzrbX98Y44jny+Ua1d0MntAGNFfU+MugVL6tcexZ8NNGxBpzJ/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=D5BzzcKX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.32
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013032.outbound.protection.outlook.com [40.93.196.32])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797596318;
+	b=li4xm1h0+1PSAQk8MgMABT7VnPnNirEudzjqnTc6kJvqq+6XS84EPTUTBhLKiDphRoLI
+	 AwOI70qlaci2rco5dEBuDWY1jRc6MEyKdidtJPIITkyPmm7aFoD8H9LSvzy+3jFnlB4wm
+	 uds2HUKXGlzAVGSkEbmLFiCYs0bBWhjaEgbpGevWAG6c2NZKNSw3IBAkIUHsYTuhj0tpF
+	 vnHF0WooKGQKCvr2U7R9sg3JtYMwMS7uzOfSFkft0YEvmRjU6hdHgRWuLHR2+nPqxM00f
+	 izWVUQSb9FUWxftW/zsII1H2jHCrsb7HpPUyXfWCM9fhKWNzcX8fgYPxbsauhmAVdZg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596318;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=xkTzNKkADE23KxRjD3a0lReBwseWEBqaHsFl2fYZqNE=;
+	b=EofpxnJZ4QDmwQ9yxQxsuEzWwEludrB+egWW+ngRtEcLDJtm15iIuya/SKHKNsIEzEij
+	 7M1/ugoL/iau8xkPgsP8KJW7o6qhXhgQWk7IimX+IihSqwvHDwBrb3Uujb9Lmbfs4cp/E
+	 +AJOjMdXt1EHUkK5vNsdX0Wa1hpfgatdpWif9XUl+rt4DyOXmR0d0bzrLtxhbMZ/JJ5hg
+	 zwWIW5B441rwFxOcm8Bv7p13isGEgc9C2uu7nqNoLciHvZLWTo9n2RG91ETgrWltLE4lt
+	 URNtqQlRqE5VNjC8BksLKZw56Cv+rvVM0UsLzOJ91PLnbZi+rzLFNJUD3TlA8oDJ5rA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9NSsu7o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97286606A32D;
-	Fri, 18 Dec 2026 12:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97286606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E32B606A32D;
+	Fri, 18 Dec 2026 12:18:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=D5BzzcKX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=E5SVN0VA/CzEH/hDKH0ilwuztLGF8RbMrcSuEnCQUq3mTqX2reHYqg3w524k5dsHIWHxxEplY5T+Z7IpKHtIyijRvSJpglyp4KdM+MNlydC0OFxfG8jhfLP6fdP+E9WmKvohH/iIke4gh/IP8WXfMj+0as5zb0Jh2AbNQpEXeGRLtQ/RXEONv6HsMpXN7gMgg/uWlhpEslDbFzSY/hCyNoxAW2w4FafyUvrSuSLmGNmanS0ercU5NnEbMfz76ViEwltt8vdYxzb5UjD9yFiOx+NXJj7msKgPM5grmOOajtIjwUvXUZQcN9iiWzo2Spv+lvAzehnKC//LO/+QFLzO9g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nfTyyyQZC0KDaSA6jQ63uRCHkLcMP8twOAtsQN9Pv3s=;
- b=NRxDmsfNJN7BCRH/m/JgYqyHrd25TauGy7ijmvb/oPcXaP1pjEaAljOR+ZLzPRjd+u2ZUIbudR7ri2l3elwdPOfJtVS4u97CBywkX8I4llgeiO9qcRiyrmMEx8gBUnnzztbfEKdgjqX4D23j66wmnBTwHd+tsRBN3SbC+Ep8S6JBcl7kXREA5QxX5jGq2szUdvr4sgAuqVECoq6i6ZM4zECohaC3U6xSlC+uwdsflc9xUMM9r/VvQhHYkhQMk8Az55SkBKsUVQ3abbSRGiGBslpwBvkNzFR07krVwtMtZxb2Ov8to/ky3vlEibtJdKyekerDCi+xqSMGgC6uQRXL6Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nfTyyyQZC0KDaSA6jQ63uRCHkLcMP8twOAtsQN9Pv3s=;
- b=D5BzzcKXOu5HxdEVoDasRarXRbFI1vaon9cBHFkGcEb2uryPlIKRqLAIpxdkc90uSNhODoRYJJE0WAl5Tq+zhQIHpN3YayJFi1dakTCMMplXWaDXJ1rTpBZp3Jl1V3EuP8qolY7XJfvD+LNN4eLG0sW/iGH9x4Rhef8gLyeyf7s=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from LV2PR12MB023797.namprd12.prod.outlook.com
- (2603:10b6:404:301::9) by PH7PR12MB8826.namprd12.prod.outlook.com
- (2603:10b6:510:26a::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 12:17:29 +0000
-Received: from LV2PR12MB023797.namprd12.prod.outlook.com
- ([fe80::5b55:a3c7:9785:2479]) by LV2PR12MB023797.namprd12.prod.outlook.com
- ([fe80::5b55:a3c7:9785:2479%2]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 12:17:29 +0000
-Message-ID: <1dff3c8b-b8f1-4340-a898-397ef0dc200b@amd.com>
-Date: Fri, 18 Dec 2026 13:17:17 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 11/28] mm/gup: don't treat truncated folios as
- non-secretmem in GUP-fast
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
- <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Naman Jain <namjain@linux.microsoft.com>,
- Michael Kelley <mhklinux@outlook.com>,
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
-Content-Language: en-US
-From: "Gupta, Pankaj" <pankaj.gupta@amd.com>
-In-Reply-To: <20261216-fixes_core_4-v1-11-294d43c772ab@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR2P281CA0173.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:9f::8) To LV2PR12MB023797.namprd12.prod.outlook.com
- (2603:10b6:404:301::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9NSsu7o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 260851F000D9;
+	Fri, 18 Dec 2026 12:18:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797596318;
+	bh=xkTzNKkADE23KxRjD3a0lReBwseWEBqaHsFl2fYZqNE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=g9NSsu7opil30ZXt3QbjZ4PBVl2gCyZHq2OJ6wjfLXO6hKbEcPHyuHT2do1Y0CWge
+	 Yon+BBrL4AJcKZCXadD00SlIIruIyeZsFxWKDutH1cCFXou8Z1bQZQcndf0O+GkhfN
+	 +cWnw+bbiNU+Dq+7x9ANABSW6eJsqDLZeLx3bqVqrMgdIOVlqVzj48HiaXtKgM/Ynz
+	 zVyk/fOSwoSCGgTnlsN2J6SxdxkuXA38zNhmu+RFG3D+mCqQ0UytlI/lZb7OHgNE/K
+	 qUTQXeE9tToy7A7rUaSqZ5iLDSCTDcGeVraZFk9ptH6NNR+/zK6sbsXBOKjXV98XB3
+	 G9f5dEKGYpKag==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Stefan Metzmacher <metze@samba.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] smb: smbdirect: use separate cqes for MR registration and invalidation
+Date: Fri, 18 Dec 2026 07:18:35 -0500
+Message-ID: <20261218121753.2739663-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121649-slouchy-dynamic-5298@gregkh>
+References: <2026121649-slouchy-dynamic-5298@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -132,126 +64,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV2PR12MB023797:EE_|PH7PR12MB8826:EE_
-X-MS-Office365-Filtering-Correlation-Id: 06730f72-3804-45f0-b368-08df5d00e26a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|56012099006|11063799006|4143699003|6133799003|921020|18002099003|22082099003|261022075727099003|261022105027099003|261026121527099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	IxuXvKq8KQFMq3yFh1+T66X6VhpHDJtOypPcV4sudVFfJ+OexAWHKwK1nAiqhobeUir4n2TsbJ8pjDAH9NI1yYVA2CCX2rULmZs23XzYGDD/At0gcmmp0/DKGrZA/eKYouU21sOeZ/BiL9J5VGeqDiYpjjJKIEyqRGNItxDld51ZiTIIkip2s+QftEnc8IBleQMLf2BU06xJTP1rdwjdZ25uOvzjQrZxebtqU9k+4JWrEkEQrcCF10rTyrwrvj4PbqW1cVuuSKm0DpLzVptlZn6d8oMcRJND9kvACbbmfhVSc0hNJCcUWQh1IBfUmtBpPGoigMZtxnvdZJWSYfAB7mskhk+Otog7zqdQc0gOnawURFWi4bWq5A42+x3zcak3/EEkG2yjtIBSBCL7I0IPQEbQ1eKAMO0wQvzvXYdVKb/PoJzEjhmfwuBxvY7uhb9eBvbuYRT1any2VvpteupWL4bOzrvZnIZChGC6w4RaHmRYfsfa8+eQqQPhLCtIXymeMYtEbYWLqUGJk76L2+5/ww7inoHOqdx7JIfi/71mXUKnoaa/O1LRbIAsQZh05zc1NBkPktj0waLbd/k+kv5Nq9EXBuYgYZkIl3hFEvG9ix1jU9OivB0Nx4c0tunV3ZE50RrfmvVu3X/aau2VJ4DxgQSLABLO38opc2Fekh5bZ5ym/HvWA4mb+Tk2rbj5JUmir8r0jZf8DbzEmtKGmuaNNw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB023797.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(4143699003)(6133799003)(921020)(18002099003)(22082099003)(261022075727099003)(261022105027099003)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MEt4STZEdjlWdEtZZGVmMXp0VWZ2K25FSjY1Y05YS0NLV25yTEJYMFRERk1u?=
- =?utf-8?B?KzJ2c29IQ3VESVVSMDhSWC9WTmxZc1ZiYi9oVUFKMFFmWFB3TDRIbEp2TklD?=
- =?utf-8?B?ZTRrb0N2aUgzTk9OTjk5ZXNYbGVIaUlNMmgwTHduWW5lL1NONytFeFFJdmVY?=
- =?utf-8?B?NEdkdmlCM3Z2L2hTcEw2Nzh6UWxwT3dUc0piRDF0SmdjWmVNclNRU2NMU09S?=
- =?utf-8?B?dGEvaDVnc3ArUm90NTZtMTN6ajN6M1FiczVVa0JnakFlTmFIOTBYRnM0S0Fy?=
- =?utf-8?B?c1UwdHBWTHUzZmFrSno0cDBJaUNLUTF1blVuUTVhYUpxMkgrZ3A2NGFReTJ4?=
- =?utf-8?B?TEptNlkvU3hZNmZMR3pldENKOXd1NE9COFJmYVNINjJ6cnVXMHp2dDk2bS9h?=
- =?utf-8?B?NEd2Q2lMdHhkMjR0Vnp0NzRNelB2MzkzakRnYkxSUC9Pb25JQkVKRFBIVFAv?=
- =?utf-8?B?UEU5RGxsRU8wK1V1KzdCMXZQMTM5VExhbjlXVVhBNU5XVnZWRURaejBWTWpJ?=
- =?utf-8?B?ZFJZUk1wTGJyK2pvVk9ObUdxQUpSTERWck40a1RBSjd6SEl6WUJFa0o5SG5B?=
- =?utf-8?B?SmVRSE5zS0gwZ1MzSFk5N0kxUzNReFAyVFZSVDRBM1dOckhoMjU4TjJPWFM0?=
- =?utf-8?B?S0pmdkF1aFg4NXlSVDFXNVU5eVZuYjRkb1JWV3hRd2dubkdRZ3lCc3o0WU5E?=
- =?utf-8?B?ZGlnMUJhQ0dhUkJKc1pkeVM3dnFSWjN4QzcvdEw3RjMwc21lLzJmUEJYQ2Nm?=
- =?utf-8?B?RmZRM2NVY052MEhQejVpU2RjN3RmRDlyVWpxY29Fb1Z2dkV3TUlTak1tWENM?=
- =?utf-8?B?NXpkVUNCUDIyNTBUNmlIQ0Zqb1p3bHRqNW96QUpUVDVqTU1NV2QzK1ZuK3d0?=
- =?utf-8?B?Vlh4OWg5ZkZsL1RheGZsSVFnaG1vSHZwWkhjbFpQaS83ZU5lTnF5ZlJ1RWxF?=
- =?utf-8?B?VExZb2xoY3RYVm1Yc1BRa3hXV0RWYnVFVG9KTWcxMW9Bb21WaEJiOGw0Q3Jl?=
- =?utf-8?B?UVRNM2M3REw5RDdQdmNzbW82TXEyOU1vbjZrWjROTjdSdmdoa0ROKzBMdEZK?=
- =?utf-8?B?SU5iUVdZQ1dSbXU0WFFzTGtGS0lXWnJKVkZjUi9tQVRBbXJ2eHpPVm4zcHJq?=
- =?utf-8?B?TTg3YTJ6c1c5aGhhclk5Y2ViN2M4L3E4SUUyQzZoOG5RdkZIa1Z3dldmZkdh?=
- =?utf-8?B?VTFBOHBROVN4YTR0MlBLRXE5T2pIVk9vMUh2cjVZc2NneGpFWFJzQTk0dk1i?=
- =?utf-8?B?VUF5N092VGMraW4zaDVHOVBwbThiNzUxQjlOSjJaRTZrbGJjdkllUk5CTmN0?=
- =?utf-8?B?anpvU1BvUG11Smd4QjFYQ3Q3T3pMK3BCbXpJQzRPTTI5MnIwR0QwVGszNThU?=
- =?utf-8?B?RlIvZi9ZTXpLYWMzQUdlS2RwaFFQNTVSWnN3SCt6R2l1OGtNVW9ucGh0QVlX?=
- =?utf-8?B?aDRpUU8wTHpRVjFiMFBhYS9rN3lzNHhnL1h3R0JYSkZ3dllmQjkvZE1sQlE3?=
- =?utf-8?B?cGNUdVpDalpleGRNd2RUbE8wQ0dXemJCMXhtMS9lWVNIekV2ekxaelh6NTZU?=
- =?utf-8?B?UEEwNUhheVBLUHpoNUJCcnFjRlBQSkVuNnBpWDROVlM0T0VwY1YzK3lrK0tz?=
- =?utf-8?B?L1RKZ0R6N01jNlVhdUNsN0JoeGhiaTRKakxnU01jUXBueTljVlRpKzJjdUF6?=
- =?utf-8?B?Qlg3MGFWNzV5U3NpN3hIOHJIcDNRZXdvbXNpWGVqWENDeWFrNTQ2TUNQS0tn?=
- =?utf-8?B?S3d6RHBjZEFvMG1ZWUFXdDMzZ3dWRGtCSWJHVi9LOVJ4VFpUTG94YkVCdkpE?=
- =?utf-8?B?TW9WRUx1aE9YdFFUZCtiZnRQYyswQjl6aDdNbmJtTHFKUHBIcmlmZ0JuZVUy?=
- =?utf-8?B?OG5FcitYVVoyMEhTS21rcVo5eU5ES2RxVjBsTkpvN0VKcnA0Vm9GdENybHFr?=
- =?utf-8?B?Vld3VEk5NkdzaFFRNGppS243eFZZTGtRMEpjYzRwb2d4dzNnVjBvOWZHaGZM?=
- =?utf-8?B?RW00VnZCbHB4Z25xWm9EM2w5Wi9BdEpSUElFaE80aFpNSlZGMVpVQ0treFFS?=
- =?utf-8?B?WmJJVVhTamlqRU8rVVBOeEs4RWlnR1ZEWVhLaXpLYTZoQ3FYSkZzWXZzQkNF?=
- =?utf-8?B?WEpya2hGTUdXeTArZlIrNWJYSWRlS3gwZlBVVUdEcW5hRHN5NEthYnc2WXY5?=
- =?utf-8?B?ZkRTcUNVMngxRFVkT0k4ZGRXdnBZaHJwbE10Y01Gcnk3L28vUDcvdTJvWmZ2?=
- =?utf-8?B?U3pSY3dNM3dLWXhKbkZyY1cwZzBSdXZsRXg2OUJJclQzb1ZUZjJMcFBHRUhn?=
- =?utf-8?Q?rriGxy/GR1RPOsa+fQ?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 06730f72-3804-45f0-b368-08df5d00e26a
-X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB023797.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:17:29.0884
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: a65Su/HsPAqyhvaMNQ4z3ZZVV8Zn0j09wgIgXs4xqP+5V0pCmJB6lrJ8uTMheUcIxkv2vsH6oagBtrtJ6I38LA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB8826
+Content-Transfer-Encoding: 8bit
 
-> GUP-fast must not grab secretmem folios, as they do not have a direct map.
-> Since commit c494788faffe ("mm/gup: fix GUP-fast fallback for
-> NULL-mapping order-0 folios"), gup_fast_folio_allowed() treats a small
-> folio without a mapping as not being secretmem, assuming that secretmem
-> folios always have a mapping.
->
-> However, truncation clears folio->mapping while GUP-fast might already
-> hold a folio reference, and secretmem only restores the direct map
-> afterwards, in ->free_folio(). Consequently, GUP-fast can return a
-> secretmem page that is not in the direct map, and the kernel can oops
-> when accessing it. This only triggers if IPIs during TLB flush do not sync
-> with GUP-fast.
->
-> Let's fix it by detecting concurrent unmapping+truncation by looking at
-> the folio mapcount: if the folio is now unmapped, we must reject GUP-fast
-> and fall back to the slow path.
->
-> This has low urgency, as the race window is tiny. Still CC stable, as
-> unprivileged users can trigger it and it is easy to backport.
->
-> Fixes: c494788faffe ("mm/gup: fix GUP-fast fallback for NULL-mapping order-0 folios")
-> Reported-by: Chris Mason <mason@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+From: Stefan Metzmacher <metze@samba.org>
 
-Reviewed-by: Pankaj Gupta <pankaj.gupta@amd.com>
+[ Upstream commit 108fabae9ab2430f29bc0510b158c92506f6331f ]
 
-> ---
->   mm/gup.c | 15 +++++++++------
->   1 file changed, 9 insertions(+), 6 deletions(-)
->
-> diff --git a/mm/gup.c b/mm/gup.c
-> index 86a9447d3ca91..b3a914ff041f0 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -2922,13 +2922,16 @@ static bool gup_fast_folio_allowed(struct folio *folio, unsigned int flags)
->   	 * determine whether the folio is file-backed, so a long-term writable
->   	 * pin must fall back to the slow path.
->   	 *
-> -	 * Otherwise, a NULL mapping proves this is not a secretmem folio
-> -	 * (secretmem folios always have a valid mapping to the secretmem
-> -	 * inode's address_space), so in that case, we can continue with the
-> -	 * fast path.
-> +	 * Otherwise, a folio that is still mapped cannot be a secretmem folio,
-> +	 * as truncation unmaps folios before clearing their mapping.
->   	 */
-> -	if (!mapping)
-> -		return !reject_file_backed;
-> +	if (!mapping) {
-> +		if (reject_file_backed)
-> +			return false;
-> +		/* Pairs with the fully-ordered atomic in __folio_remove_rmap(). */
-> +		smp_rmb();
-> +		return folio_mapped(folio);
-> +	}
->   
->   	/* Anonymous folios pose no problem. */
->   	mapping_flags = (unsigned long)mapping & FOLIO_MAPPING_FLAGS;
->
+smbdirect_connection_register_mr_io() posts a signaled IB_WR_REG_MR
+with mr->cqe.done = smbdirect_connection_mr_io_register_done, and
+smbdirect_connection_deregister_mr_io() reused the same mr->cqe for
+IB_WR_LOCAL_INV, overwriting cqe.done with
+smbdirect_connection_mr_io_local_inv_done.
+
+If the deregistration happens before the REG_MR completion was
+polled, that completion already ran local_inv_done(): it set the mr
+to SMBDIRECT_MR_INVALIDATED and completed invalidate_done too early,
+so the mr went back to SMBDIRECT_MR_READY (and ready.count++) while
+the LOCAL_INV was still outstanding. Its real completion later set the
+already reused mr to SMBDIRECT_MR_INVALIDATED again, leaving
+ready.count counting mrs that are no longer READY, which can make
+smbdirect_connection_get_mr_io() spin forever.
+
+Rename mr->cqe to mr->reg_cqe and add a separate mr->inv_cqe for the
+LOCAL_INV.
+
+Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: adapted the changes from struct smbdirect_mr_io to the SMB client's older struct smbd_mr ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/smb/client/smbdirect.c | 12 ++++++------
+ fs/smb/client/smbdirect.h |  9 ++++++++-
+ 2 files changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
+index 894f5ffca909f..32332def99127 100644
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -2162,7 +2162,7 @@ static void register_mr_done(struct ib_cq *cq, struct ib_wc *wc)
+ 	if (wc->status) {
+ 		log_rdma_mr(ERR, "status=%d\n", wc->status);
+ 		cqe = wc->wr_cqe;
+-		mr = container_of(cqe, struct smbd_mr, cqe);
++		mr = container_of(cqe, struct smbd_mr, reg_cqe);
+ 		smbd_disconnect_rdma_connection(mr->conn);
+ 	}
+ }
+@@ -2420,8 +2420,8 @@ struct smbd_mr *smbd_register_mr(
+ 		ib_inc_rkey(smbdirect_mr->mr->rkey));
+ 	reg_wr = &smbdirect_mr->wr;
+ 	reg_wr->wr.opcode = IB_WR_REG_MR;
+-	smbdirect_mr->cqe.done = register_mr_done;
+-	reg_wr->wr.wr_cqe = &smbdirect_mr->cqe;
++	smbdirect_mr->reg_cqe.done = register_mr_done;
++	reg_wr->wr.wr_cqe = &smbdirect_mr->reg_cqe;
+ 	reg_wr->wr.num_sge = 0;
+ 	reg_wr->wr.send_flags = IB_SEND_SIGNALED;
+ 	reg_wr->mr = smbdirect_mr->mr;
+@@ -2463,7 +2463,7 @@ static void local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
+ 	struct ib_cqe *cqe;
+ 
+ 	cqe = wc->wr_cqe;
+-	smbdirect_mr = container_of(cqe, struct smbd_mr, cqe);
++	smbdirect_mr = container_of(cqe, struct smbd_mr, inv_cqe);
+ 	smbdirect_mr->state = MR_INVALIDATED;
+ 	if (wc->status != IB_WC_SUCCESS) {
+ 		log_rdma_mr(ERR, "invalidate failed status=%x\n", wc->status);
+@@ -2488,8 +2488,8 @@ int smbd_deregister_mr(struct smbd_mr *smbdirect_mr)
+ 		/* Need to finish local invalidation before returning */
+ 		wr = &smbdirect_mr->inv_wr;
+ 		wr->opcode = IB_WR_LOCAL_INV;
+-		smbdirect_mr->cqe.done = local_inv_done;
+-		wr->wr_cqe = &smbdirect_mr->cqe;
++		smbdirect_mr->inv_cqe.done = local_inv_done;
++		wr->wr_cqe = &smbdirect_mr->inv_cqe;
+ 		wr->num_sge = 0;
+ 		wr->ex.invalidate_rkey = smbdirect_mr->mr->rkey;
+ 		wr->send_flags = IB_SEND_SIGNALED;
+diff --git a/fs/smb/client/smbdirect.h b/fs/smb/client/smbdirect.h
+index 207ef979cd51c..682bb2d5637c0 100644
+--- a/fs/smb/client/smbdirect.h
++++ b/fs/smb/client/smbdirect.h
+@@ -295,7 +295,14 @@ struct smbd_mr {
+ 		struct ib_reg_wr	wr;
+ 		struct ib_send_wr	inv_wr;
+ 	};
+-	struct ib_cqe		cqe;
++	/*
++	 * Separate completion entries for IB_WR_REG_MR and IB_WR_LOCAL_INV:
++	 * smbd_deregister_mr() can post the LOCAL_INV
++	 * before the REG_MR completion was polled, and with a shared entry
++	 * that completion would then already run the LOCAL_INV handler.
++	 */
++	struct ib_cqe		reg_cqe;
++	struct ib_cqe		inv_cqe;
+ 	bool			need_invalidate;
+ 	struct completion	invalidate_done;
+ };
+-- 
+2.53.0
+
