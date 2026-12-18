@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797574161;
-	b=D/0IleLB8GbLcAnbu+s9TsVd6I9hGXwuKGO2RDIyu3HtMiRC90M4uE05HwTxh+d4yyX0
-	 xY4JH71er31DDXzM5lKzzvWNlc7fvoeDC8F41eJra/HZWyG4RvkOIcYzvEHEY8G+Ce6D2
-	 mF9GTmeUg8AtPCc0JjLe/6UBl01Fha0ADgxZ6g/75m2SJO2Shw0T7kDAONuAft3lJRVUW
-	 m0zk7jzuDhDk5k6gnAH/f8UK1WYzyT6lFez+GekaRTXA/Xz8LNiv+7sZ14VoBX5TKfpFi
-	 QuIYwP5onxk6z2qhgLXALM5C0DP8QKMEr0wy8ZtWQhaSA7+sHXJ/Obo+o2T6H4Q9CIg==
+	t=1797574977;
+	b=x5EvEcCiGfDVoBEhEzQC8QaUstYk14C6BId1DTFlvy+eqz95nP0bxT6DAm3rDbRZVP2l
+	 EziJKap4TKdh7qr0dhrsJ4IsNZRm2PSgYLp8z1syTzyaPGKei1zlX9jGjFoBi/yDalYiW
+	 lYzIMot8g2u5onjlCb36LOjhff6tuu7WELTNwJ2W4hTWSVepn2SOGUB1g6LPccWazlerR
+	 iNoVoj4ynnm30EzpzaW+gR3sXTpm6xK8abjiJhz4kmMQWu6KIXwrYHt2yDFii7ncn2bME
+	 CAevMmhOivGEc20+LGKz1NJ5S1Zps1S/B8zjRlRGLPhbCI74cNDpMMRWITQ8gXQj2yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797574161;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574977;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CkdoPS9g0zew456NnMZHHSAmnLPVKX+53xh0s6tKuWA=;
-	b=Efv9vDrkkOrA1bIaLMfLeLawVrfvKImi4HtymdTmPyRJvF/fvkXdar2HzhkvRUkCnQ82
-	 QINZgMhfoqtaNWQDFgW4Tk6EaZGjzhhLZJ4yTD1zbXAEjyXYCbC97ILctbB8bUKJOGjRQ
-	 mToS67JWYfem9qM/aObqmF3aEuEFxmp+D0l0+bikZ35BURgeOZaIun01ps6Zclyhwdygd
-	 Sp4gLZWcp1zaYCRlOkKMa7hwXELbT3EqxPDTYROfvfKHOlGOtGtJlf/u0lLHG0gF4FBhP
-	 RmxlaHkom8mtJcpxiucm/7mGX7m+uTCsnDPL7ZZChj2lQsD+odF/7o2ZygN5LcfWcQQ==
+	bh=fkmlLKGeMD0W8Q1gWzQCZhajwNVSwePH+OgK3NP+Sbk=;
+	b=uc/l55+tatXFaXI6/LXKY39QdCRmAn/ZBkfczZCWdIzxLRxgn3skEE2QAg5PDH0sOqf+
+	 KBqgBT7NuMkkR+3cQ93cimjVjx0CqTXQCdhKMRjGPI0faX+VV1rvp7FLKJcRIi/yCSAun
+	 C4zuMxLqBl6XwjYEjeyLwbMjLc3b9lY9KOTMEj4KQ2mjnLUoRy0WEwyQZykJkux5z0BYp
+	 +oLUO0ub92tDZachQBU2soTcMmpcJRN8UbhsheJsp1XRv2/1U9oMzQIddj2vQ7f62OH+p
+	 IVOh5PkA7c+Q97lRtC7v7bloMaqkc+j6rpssUpr3kxS0XiXxGh3LOTDc/UdBRZdE54Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klMifZcf;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F5gV4PYx;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C4C606A32C
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1C4C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D60E4606A33C;
+	Fri, 18 Dec 2026 06:22:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D60E4606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=klMifZcf
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3874cf7625cso2187461eec.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:09:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F5gV4PYx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797574160; x=1798178960; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CkdoPS9g0zew456NnMZHHSAmnLPVKX+53xh0s6tKuWA=;
-        b=klMifZcfyxyYcGD7E/fyrM/DlbtsSTAkqhaShJzvOR1lY/g0+EX1TPMfssoxi+G3yA
-         hENbZbUFR3dSHX6kG+uzx03r1akTewvciz7ftITuVztWHJ0sH9vsAhGQRVRNy+V74C1/
-         OZE47Bh474NRCI+dTnS7Ti1yyAiar8hUJEnWs9IfUvw+82F+HggR+fZKERWX+YR9GXAv
-         rcY4HP07Di9pMODFrUx2+vvD/hkSydR3qqC3RW14fiOWjOV8c+R3p8Z6ilhTKLNxE44d
-         Str6LXC86MBrSAO3GfqroYRKwE4NfuuUSb2El6Z3LLdBs31qHz60uXMP+Gk1am3rhHTG
-         N6/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797574160; x=1798178960;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CkdoPS9g0zew456NnMZHHSAmnLPVKX+53xh0s6tKuWA=;
-        b=0ZwxU6XvnLrCSuS+asFSooV1AoyuXh65nPYHwb/IrT1eoMK1+hoOFVo9WonmLLT/Se
-         0tiOgWPCWukr7JYzyqo1U37G4RFNUlrcvZUvybfyAAa6JjW5XYdUptuorr87BxdDVqRh
-         RPXmuKFAwjgZZHfnxN03UU8dvuPSV7ixzmOH9VK6BAKt3nSdSVj2RFA6sMxkKWTl4Zr4
-         8s/dUGpBXPsu59OcNQ8CScqfBm5+8gD5IbByo/7EKuc9j+XCkgNZN3HdXozjnXECslI4
-         3OLNmXjh/SajzTNFCyLHnxiPq1mrdWwUSEiU8cFoFfPWICE79EXqk/sxkXHd1k1JCGn0
-         ntDA==
-X-Forwarded-Encrypted: i=1; AL+hErFpljChG72WVXnMM3XNdnzyt9uPw1OrimiT5X8q+13OQvh5eakKYkSvK6nWcPfiJb9kTN1hROg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7AgeRkavo153bBrU+3zqBx384//lJkhHCcufDGyIyCU9sr2wP
-	o2w4HGaSBj3+NV/4xP4PEaFiArk/F1m5eBFMunJuHxiam4tnNaTgSSDE
-X-Gm-Gg: AZFdTZfJvmuismV/DhNBwZyNYW43au5dWQcxBu2O3L+rmfb/G225rbqtOm8yEGbz6iu
-	zCNOtPSPRRv0kA8YXbXlSv/WKDZ9cPCUG7J12CRvB7XZ/hIhPa48BVwWH1r1Q4Fjk9zLJOIj4Fd
-	MtKIuTnFw6mn22ua9H3Xokt4XBunxX4TtzTkQZ+fGIMUbR/On+H63CmkNjKZOTbmQmq/uIk52BZ
-	w1K0b/r73GEamrpqRFSMxUsTaKgdq9yszOSVxqHHdQzy/q+em0tHWy9pNGYkEPmxQBt67QaZhT4
-	y/Z8YNwZmnQnrSBHwCUlXLhyOJElL1Gk34RFjXLbmPq2C+Q1Vx44snlwIvpreJurh6UjPVQcDxE
-	jxoheWex9pi0iazAagsiakmKaugY5AKX0mkpufEbZZ9LDWD7tmnhFWJdPUmUTzmtWRLoi6jGq+l
-	khCJZRA6MXnkk7JhoTRlX6697CIfWuWm9uRTb6QmU28dZI/MuU2QviDk2JQhdGvbgASNxDhJPWM
-	Tvp485ut8RNeDlTO4stov+44bNNuY3JIQq++Boujg9mVHpYeULYksZiyL1SVQ0GGkuR6PRKsG2w
-	uORDjHi1vW0Tf/sEMZ5cBwiCL5OzUCzbfjt/PQ2yhWOpfqWqqahS0W6VSqWv3APnp0lJvEeol5T
-	pxE09
-X-Received: by 2002:a05:7300:a145:b0:387:4c40:b7a0 with SMTP id 5a478bee46e88-38a725b3710mr5270134eec.14.1797574159402;
-        Thu, 17 Dec 2026 22:09:19 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm28980265eec.13.2026.12.17.22.09.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:09:18 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Jakub Kicinski <kuba@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: oss-drivers@corigine.com,
-	netdev@vger.kernel.org,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797574978; x=1829110978;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=fkmlLKGeMD0W8Q1gWzQCZhajwNVSwePH+OgK3NP+Sbk=;
+  b=F5gV4PYxQPh64XS1TqWZ3WU7FYacXIsCRCPFUHXu7QEm/aTNIHHj8rmr
+   NvI1F7zKhMuKfJedwK5SM00NLxlex28ziHZJ5/fjuWkRBb/iu7t14rTTx
+   ggTiQmWKzTX9AG6R8YmWVwW9ljBNlZNs4EMAu3gcyCcU0wJYWQMrkvXAI
+   3XaEoqSDJYnRbJBgrQB2DLDZ1PZfG4kSqf6crRIZq0Lygs5nUlotJRY7l
+   2/APaZnbBVEc9ax+rQQpja0OX9PUAoLbG16QaONP8c3sQuuTJs4Lpk7iG
+   afpDbf1fQhcrQC6vSjJE+QETXXQC8Ciu2D1oPqxfwJ80RJHTE9GxaZNQ8
+   g==;
+X-CSE-ConnectionGUID: iTM9m39tSbaSAPbUpAXvYw==
+X-CSE-MsgGUID: 6WguM3BMQ1CwBf9cqK5l4A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6629307"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6629307"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:22:57 -0800
+X-CSE-ConnectionGUID: qDPL25v8RESkSjOoDGw6Aw==
+X-CSE-MsgGUID: bi7oUfWdQ0icLhVydqrsYw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18066577"
+Received: from emr-371.sh.intel.com ([10.112.106.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:22:52 -0800
+From: Baoli Zhang <baoli.zhang@linux.intel.com>
+To: intel-xe@lists.freedesktop.org,
+	intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH net] nfp: flower: fix qos_stats_work deadlock
-Date: Fri, 18 Dec 2026 14:09:09 +0800
-Message-Id: <20261218060909.55086-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	matthew.brost@intel.com,
+	thomas.hellstrom@linux.intel.com,
+	matthew.auld@intel.com,
+	rodrigo.vivi@intel.com,
+	himal.prasad.ghimiray@intel.com,
+	honghuan@amd.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	baoli.zhang@linux.intel.com,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/5] drm/xe: Reject binding a VM-private BO into another VM
+Date: Fri, 18 Dec 2026 14:22:39 +0800
+Message-ID: <20261218062243.106482-2-baoli.zhang@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218062243.106482-1-baoli.zhang@linux.intel.com>
+References: <20261218062243.106482-1-baoli.zhang@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,88 +96,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nfp_flower_setup_meter_entry() holds fl_priv->meter_stats_lock while
-nfp_flower_del_meter_entry() calls
-cancel_delayed_work_sync(&priv->qos_stats_work). Since
-update_stats_cache() acquires fl_priv->meter_stats_lock (via
-nfp_flower_stats_meter_request_all()), this deadlocks if the work is
-running during deletion.
+Syzkaller hit a series of warnings when closing a DRM file:
 
-Release meter_stats_lock before calling cancel_delayed_work_sync() (still
-needed because update_stats_cache() unconditionally re-arms itself), then
-re-arm qos_stats_work under meter_stats_lock if a concurrent addition
-incremented qos_rate_limiters in the interim.
+  WARNING: drivers/gpu/drm/xe/xe_bo.h:210 at xe_vma_destroy+0x727/0xd10 drivers/gpu/drm/xe/xe_vm.c:1271 [xe], CPU#4: syz.0.9641/58278
+  ...
+   xe_vm_close_and_put+0x821/0x1640 drivers/gpu/drm/xe/xe_vm.c:1967 [xe]
+   xe_file_close+0x249/0x350 [xe]
+  ...
+  WARNING: drivers/gpu/drm/drm_gpuvm.c:2143 at drm_gpuva_unlink+0x29b/0x390 drivers/gpu/drm/drm_gpuvm.c:2143 [drm_gpuvm], CPU#4: syz.0.9641/58278
+  WARNING: drivers/gpu/drm/drm_gpuvm.c:1661 at drm_gpuvm_bo_destroy+0x241/0x4d0 drivers/gpu/drm/drm_gpuvm.c:1661 [drm_gpuvm], CPU#4: syz.0.9641/58278
 
-Fixes: 26ff98d7dd20 ("nfp: add hash table to store meter table")
+A BO created with a vm_id shares the dma-resv of that VM, and the uAPI
+says such a BO must only ever be bound to that VM. But xe_vm_bind_ioctl()
+does not check this, so the BO can be bound into any other VM of the
+same file. The driver treats a BO with bo->vm set as private to the VM
+it is mapped in, and assumes the VM lock also covers the BO. For
+example, xe_vm_close_and_put() destroys such VMAs holding only the lock
+of the VM being closed. It then unlinks the VMA from the BO and updates
+the BO's VMA counts without holding the BO's dma-resv, which belongs to
+the other VM. Those updates can race with operations on the BO done
+under its own dma-resv, such as binds in the BO's VM or eviction.
+
+Fix this by rejecting the bind with -EINVAL when the BO is private to
+another VM.
+
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
 ---
- .../net/ethernet/netronome/nfp/flower/qos_conf.c   | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/xe/xe_vm.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c b/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
-index 111111111111..222222222222 100644
---- a/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
-+++ b/drivers/net/ethernet/netronome/nfp/flower/qos_conf.c
-@@ -599,7 +599,7 @@ nfp_flower_add_meter_entry(struct nfp_app *app, u32 meter_id)
- 	return meter_entry;
- }
+diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+index c774804ca5567..d23874a403e7c 100644
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -4180,6 +4180,12 @@ int xe_vm_bind_ioctl(struct drm_device *dev, void *data, struct drm_file *file)
+ 		}
+ 		bos[i] = gem_to_xe_bo(gem_obj);
  
--static void nfp_flower_del_meter_entry(struct nfp_app *app, u32 meter_id)
-+static bool nfp_flower_del_meter_entry(struct nfp_app *app, u32 meter_id)
- {
- 	struct nfp_meter_entry *meter_entry = NULL;
- 	struct nfp_flower_priv *priv = app->priv;
-@@ -607,15 +607,14 @@ static void nfp_flower_del_meter_entry(struct nfp_app *app, u32 meter_id)
- 	meter_entry = rhashtable_lookup_fast(&priv->meter_table, &meter_id,
- 					     stats_meter_table_params);
- 	if (!meter_entry)
--		return;
-+		return false;
- 
- 	rhashtable_remove_fast(&priv->meter_table,
- 			       &meter_entry->ht_node,
- 			       stats_meter_table_params);
- 	kfree(meter_entry);
- 	priv->qos_rate_limiters--;
--	if (!priv->qos_rate_limiters)
--		cancel_delayed_work_sync(&priv->qos_stats_work);
-+	return !priv->qos_rate_limiters;
- }
- 
- int nfp_flower_setup_meter_entry(struct nfp_app *app,
-@@ -625,13 +624,14 @@ int nfp_flower_setup_meter_entry(struct nfp_app *app,
- {
- 	struct nfp_flower_priv *fl_priv = app->priv;
- 	struct nfp_meter_entry *meter_entry = NULL;
-+	bool cancel_stats = false;
- 	int err = 0;
- 
- 	mutex_lock(&fl_priv->meter_stats_lock);
- 
- 	switch (op) {
- 	case NFP_METER_DEL:
--		nfp_flower_del_meter_entry(app, meter_id);
-+		cancel_stats = nfp_flower_del_meter_entry(app, meter_id);
- 		goto exit_unlock;
- 	case NFP_METER_ADD:
- 		meter_entry = nfp_flower_add_meter_entry(app, meter_id);
-@@ -658,6 +658,15 @@ int nfp_flower_setup_meter_entry(struct nfp_app *app,
- 
- exit_unlock:
- 	mutex_unlock(&fl_priv->meter_stats_lock);
-+	if (cancel_stats) {
-+		cancel_delayed_work_sync(&fl_priv->qos_stats_work);
-+		mutex_lock(&fl_priv->meter_stats_lock);
-+		if (fl_priv->qos_rate_limiters)
-+			schedule_delayed_work(&fl_priv->qos_stats_work,
-+					      NFP_FL_QOS_UPDATE);
-+		mutex_unlock(&fl_priv->meter_stats_lock);
-+	}
++		/* A BO created with a vm_id shares that VM's dma-resv */
++		if (XE_IOCTL_DBG(xe, bos[i]->vm && bos[i]->vm != vm)) {
++			err = -EINVAL;
++			goto put_obj;
++		}
 +
- 	return err;
- }
- 
+ 		err = xe_vm_bind_ioctl_validate_bo(xe, bos[i], addr, range,
+ 						   obj_offset, pat_index, op,
+ 						   bind_flags);
 -- 
-2.34.1
+2.43.0
 
