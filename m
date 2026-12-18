@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613088;
-	b=xlO32hZ3YmWuZHb/6N6WRbmfNDfyCQqQQRWTInchzJvTTSk/W8qpNIEWAk8cnVOLynUr
-	 aOrb4yRv7aKXeYIxlRjsku6fGNlxbg4TiVEANvWYLds1OFbn9b3J6QstIaS+CcnL7VCil
-	 17WsSI8IAQfb/ksbA5kVJiPsab7tz7R6FUUeFfu61oXVqh/GtIsKEpbVE1v95PHELcF67
-	 iz8Ui08R2A/yfURrDL+0HJ6sdbi5GwGbx9q1fTU0qulld6OJc3sgfEzsShPxe2GulodZr
-	 aYmwbi+zMUZ/igd0KldVCNGcgf34mNltYFsvqLqsYHrKMEIL1zIW+/hULESJ01Z6TlA==
+	t=1797613091;
+	b=aS3O9BbvRwnUTRXN7pRuwgN/RkAuJoEFkOh8nyryq0wJbVoJ//TcHJs+wSBfcztvK5JB
+	 N8YXrqkOUToffBcRemXnZPEKoMLwAB+dH8HNlNxr8gNH0M/ipJFSMpolKi/MaLc/LarFo
+	 LsEeV5JJjD8Eie1SqualsN/ePfCiYCMvaEb/7cNtQEhxzFHaPs64kIArZ5/qv1OjDr0K8
+	 S+olVWTVSqOYpaeKCJfHt5KWLWhp/+TAbJoWKW0AluNVTnE7VjR/dKRgq7cJGOBNAbna1
+	 MfBrX+sFEofeoVhby4SL4unmMv/Lcl7OCNexcf2c46NMXmMU7kQQ7VD1KoBKCyCOFIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613091;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gS7RMvPOAfQfuRBHkMR/+eVWlfO+ID/M45fTXQZ3I40=;
-	b=OMLizwMyGNOM+RgcLoRvgckjrGeQiqtVxPvILgi8pGlnoWUClzv+4No4yvUCiT173t0p
-	 0bCKRAx15HQ7azo4i6D8mhvGS46TngmgbFRJWTMsJ8oM5MPN2LekphyqZRk6jrYz9IynZ
-	 /4k2014+4n253V1DJiypoHd4znK9WQ2TGsXgztvTLbhgNLL5nnXCklMX7ZxidTH6oQUDj
-	 43SIhWo/snWAu9kMD1VzamicvCX941ph8nnMDSpyA9SWK4WJ1QwwXFJUYzTT7g+QToSlr
-	 2IaxTefY4sJHTcca4z2tBluC1bU+CqfGerebGvGwP6h1DTAOhuxZTv4BXcy8ZF56ydQ==
+	bh=ljBsDmlehZ53OjgyEmU4FwZSPxqzc1+//rdlVjMdEKg=;
+	b=jvSLKeGkq+wzQxWB5otfrfPxxxUIPDMULsZaST/nL3oMm8IBGJnjqjWt7tYqvtwhzy5j
+	 NvdFpBxEtR7ca9bOeQmMuWZ0M6FRiH74Roj9mGYnA0wAd/SfOQ2nnzQ8ecChA7KvjY8/m
+	 iD37bJ0lrSzJ2nKknbRECqkEFpHz2iVlR61/EUOSEZpOuvdX0tx6mb3jN0h6t2QzbdAbv
+	 QDYVqZZH1A2mZkPBfIAGSfOZTNkJFAyVE16qbd1DZrRLrHMqNYD1Y0DhFOaZb4/iNGT64
+	 CdpxcG3X2QSvcBtqQx7PHx4107c0g9hr85uJ5roBS8R3bzXkFEClfMmAuL1s4dJnCeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="SeF/fwG1";
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="MqMIu/8o";
+	arc=none smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 669CE606A332
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:58:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 669CE606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A71C606A334
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:58:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A71C606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SeF/fwG1
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-70b875f6f1fso1913041eaf.2
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:58:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MqMIu/8o
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-6df5e315bd1so2059797eaf.2
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:58:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797613087; x=1798217887; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1797613090; x=1798217890; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gS7RMvPOAfQfuRBHkMR/+eVWlfO+ID/M45fTXQZ3I40=;
-        b=SeF/fwG1mN/S37HKzVt41wb0dNSP9FTpArCNUQhnwlKpRPZNpkAoPB3ESvp+8oQ2GC
-         cJl6g/pW3Y6xTifdfU0H2AXkCEsowdOz6jniP9Bid3kFCSIJBVGl38eM0CCYWnkNjbG9
-         aU7gj8TNcOT1M553YF3orhHwWB5OZ+5zecDe36yBqKx1Id5tGIRSscKbBsK10DrsMVyt
-         YZeSQcSG/YCYzBGkYGde2tT1UtaDWDkkrjhXrvKbfDL6cXh7sX96HCU+swchuGaj+gXQ
-         jZfCuk1UZb3MMP4KQJS7HBsro2sUXwDbqq07HORVfzWZsHbITBmTYgmc5eFrRWIHTb1+
-         RXbg==
+        bh=ljBsDmlehZ53OjgyEmU4FwZSPxqzc1+//rdlVjMdEKg=;
+        b=MqMIu/8ozvT3ZMz3Oz82LHULwpvEmVlUm+jdH5WWOlx0KWj2hg8Ngd7GthMP4GhXoT
+         XQrQ80cTUJMWBNe4SKK1JIKtQcDPeMOwyRAjpYdx6fdRvH+XlxsX3sBoCRDoFuVnS+T9
+         WbUy7P93ISbtvFapMgZ8vIXW0AbfZcQXT9oBhfy0WApI4VFaiKU/6GOfbcR5X7e6kCM4
+         AZvATAxBp+A4/t+LlFipG08rhiGFJ+JIVZY00KyI8muUeqIdaEZ97IUWH1YmzN52bnsC
+         tS1S0bcCqs8oF6TCA5MJUjersZrMQ3j7L+S3MU85x9NjA5UXoGKrnbCyg2bRNkvEF5CL
+         kmJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613087; x=1798217887;
+        d=1e100.net; s=20260707; t=1797613090; x=1798217890;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gS7RMvPOAfQfuRBHkMR/+eVWlfO+ID/M45fTXQZ3I40=;
-        b=R3b36YlNEaRfstRmfCXeWfFi6mF5Xtxfo3hBgdk+3wngrjX0ZfWdrHzWQmlqdxyOI4
-         aaS/jFwmi/HqHzt095B5YknKxdttOjFesE7SW0I3FTSmd2Sjcp/gtRx4iOB0SZ2YqyYW
-         LjSknzQwz2sJMf6gvoGXai1RKnn0Ionfxu7mUVGFe/7+Z8SgZMq3B1gpWr6fvD+UAkWW
-         1HaYWQKMo5w/M6Lyh1KNgclnix/MYVbZkldVfLEB1yY/pknKS06b3hrG1sD0wcClOTm1
-         vmdURg32/TEdoiMS76NLH9JpolbN3HAFtrYkcDRs8Yd/lnikErd3Gng2TRkWYT9Rk3CY
-         qrlg==
-X-Gm-Message-State: AB4q+uGNzcHzzAXWH2+h/0qj67zokUEZvd+JcmbVDKln9IiUvUBtrv4I
-	bjLZJSIx5aqPOJCa/e43cINffklvhvMlLsXXcejTdUo4e0ZGJ+tFjXfxPElzxIfTehvrvxfYLch
-	i8xOtBDQ=
-X-Gm-Gg: AZFdTZd74HYTrAEbYzJvXjvZ68kwyIklrEIIyubxdtNfuq4EeZZ6RGp0Yj3IEivsgp8
-	NwgrVrhArR/phqOJS1Lei4XIIGUbHZxxIbPlfNTzfGsVTF/remJBWIqTdIk7ep+mLP5BLl4L/v9
-	w9mtUr00meVyxwI5Ll4VDaO+rjGJi4RZ2PPfXB4q3m1V0ZS0vBZ6Ex3gr2qJ6UN3V9QbrH8itTw
-	lOU0QrkMALXSwjhQU4MCroWGSgmuZmo5VbXtmYDmZBrVVQ1cyfj4PMU85oSYsLOtIW5PhN3EP+T
-	/INGps72yNeaX9mPg0JmYjDjAJozbWXEFma+pCAPvS57xMFXk9QpyyfR9EAbBzpVgji4zartMpv
-	mtDhsmKZZfNzU2UsPpiP22DQTVF69TuCYq/Qc1EmKlH1vAz9Xts04VqBM3upK/QUCsD4OD9RETx
-	qbb1q0ur6IzeQzFwjgCf4849NvTL09jPrHx7bLLbdKEkrM20qjsQhWjjkn/uBrclT1Q9TjIs8PX
-	lnabeGVew52asmcNEUybEOFWQbuyoX+WMq4ygt80VAmLMZhMo5sBL2sqLUChBR7UXq/NwB8TDuq
-	yR/1Y0Mae780gtPFNjLDthrg9kzYxJ18FbindGkAL9ZNaYirNz8NWgQ8QuAoVtpOrMpNgwMulmu
-	KMf2kTCw5xH37X5YUbHaLFX7Mnq8jGENCPY3kCb4IfZSl/zm+ePBls1WDng==
-X-Received: by 2002:a05:6820:1393:b0:71b:5ec8:ce32 with SMTP id 006d021491bc7-72a2a69bb8bmr1861119eaf.65.1797613087486;
-        Fri, 18 Dec 2026 08:58:07 -0800 (PST)
+        bh=ljBsDmlehZ53OjgyEmU4FwZSPxqzc1+//rdlVjMdEKg=;
+        b=PTlYqtlTjhMEH+bD12J80nVFtNba3rQh78az5V6nxj+w28ZVK2udxKyjU7fy9xlyId
+         tRM93L/6ygm8Fe/Qg4l2UeIssDEeiHkWcuyawkeHRmynd18Yj9ydsxMt4sNc8DPjXvfO
+         DKGmvVGcu2BKdOL1jApmyRUjPrxkvyrH65Z9qZLdcwNgvBFXw0+ulsMI6AEEyq5Wo5No
+         KbD1qjF8Mui4qhvk0MQPejtRamNhFtaETI9kY/kxHpVbB/vKLmgTQWnKJwbny/qaxEVs
+         bEyxLRbNU4UuT4lNDiVtlerBws7JI0rqHKcX/LaAoOSFi8zQThgJ8AdGVwMZlc0sIpxT
+         LM9g==
+X-Gm-Message-State: AB4q+uE+MoqMm7xeK+LO+QSZpcbV46s77o3DOV9TKIhg+I0ZXE3GpVl/
+	H3rPfEjHDu0HVFAwKMWL4tkQfm3rpZ+W28yFZGYfXQw6xSrSy0tVajFYEfEvRbrff3TRzq3kJ8n
+	UYQQuhGE=
+X-Gm-Gg: AZFdTZe6IwJpEQBELzpFNW5ogK+g+3es6SiSFRQn8DmGoBUfu8dtgBuVVJGpVa17g7d
+	3Xgnq60CmlfS6WpODsdrTVo5tIUH5HRDpE/Aezkzf1o1wf5m8XDw/Jmk1T+zja4huD8YUg6Dj3G
+	FbjR+tGxEGO2Q71VZevRaOylYGYS02v2E4iq5Os5I52zc3c+/VbjqAYtYeFAH40uacDUopwLp0a
+	KhwwrhrYCc1VqPvoxxmxfTvra/XyXcJWc0d9iDUI1JvtD4ABnrmc7Cs9aB9tZfQPJunPjN5s+6N
+	ymFGj1Sbz8u/5t9WRulzfV8oa9Sioxdn7BXn2wL9QQO5DXV0rWBC/WA/DNQMJPDUg1Ndf82sruy
+	F9hWmWrhmwc3F65y82Vn3yHsA06H415tvDfCXmJNxb/LuA1WkL0yn4V1JqxS4AFYsB7cO3P2Yd2
+	C3mctMf4xm7V44CXfW1M9BRb2sc4Ikieu4sMPrWoOvMa1RHAcwSN205hiIvrrorw02uUAGIPh6c
+	MWNJ8IrdVHKmfFYqX0EIE7uIzOzfzHcfsClvuMt3Zpsv3WcBh4xhOB+G1Vn8io36hjLsXe8T/KB
+	TSksTYUXJe2h/YYhj/usYlfXk/DD87G1b7Nofn01jdhdhj97D3XgqVRThBQrUmSgWIbHA2n3pDh
+	/DIHRXg7tWHkeF8oNQNN05XeSkpfOd3DdJnMuCEWR+R4YKJVLnTaJ9tS6/A==
+X-Received: by 2002:a05:6820:2224:b0:723:9bec:389c with SMTP id 006d021491bc7-72a2a2c78b0mr1681708eaf.36.1797613089945;
+        Fri, 18 Dec 2026 08:58:09 -0800 (PST)
 Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa146602sm11042072eaf.1.2026.12.18.08.58.06
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa146602sm11042072eaf.1.2026.12.18.08.58.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:58:06 -0800 (PST)
+        Fri, 18 Dec 2026 08:58:08 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
 To: stable@vger.kernel.org
 Cc: io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 1/4] io_uring: check for room before posting the dummy skip CQE
-Date: Fri, 18 Dec 2026 16:58:01 +0000
-Message-ID: <20261218165804.1625064-2-axboe@kernel.dk>
+Subject: [PATCH 7.3.y 2/4] io_uring/rsrc: fix accounting for cloned buffers with huge pages
+Date: Fri, 18 Dec 2026 16:58:02 +0000
+Message-ID: <20261218165804.1625064-3-axboe@kernel.dk>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261218165804.1625064-1-axboe@kernel.dk>
 References: <20261218165804.1625064-1-axboe@kernel.dk>
@@ -102,39 +102,134 @@ Content-Transfer-Encoding: 8bit
 
 From: Hui Peng <benquike@gmail.com>
 
-Commit 4f3c7512553344c8bc35f9e4f4d307c28ab82645 upstream.
+Commit efde156d91ba123f5db61b2b47ca94a5dd29c945 upstream.
 
-Posting the dummy skip CQE at the end of a CQE_MIXED ring needs 3 free
-slots, one for the dummy and two for the 32b CQE it makes room for. With
-fewer than that, the dummy gets posted and the 32b allocation then fails
-right after and goes to overflow, having wasted a slot for nothing.
+Compound pages in registered buffers are accounted per ring, tracked in
+ctx->hpage_acct and charged when a ring takes its first reference to a
+given page. Cloning a buffer takes that reference in the destination ring
+without charging for it, and io_buffer_unmap() only uncharges when it
+drops the last reference to the buffer itself. Those two don't line up
+once a ring drops its last reference to a compound page without also
+being the last user of the buffer, and the charge for it never gets
+dropped.
 
-Check up front that there's room for both.
+Charge compound pages on clone when they're new to the destination ring,
+and uncharge them on unmap whenever the ring's reference count for the
+page drops to zero, regardless of whether it's the last user of the
+buffer. Regular pages are only charged by the registering ring, so those
+still get uncharged by whoever releases the buffer last.
 
-Fixes: e26dca67fde1 ("io_uring: add support for IORING_SETUP_CQE_MIXED")
+Fixes: df0a52537c0f ("io_uring/rsrc: add huge page accounting for registered buffers")
 Assisted-by: LLM
 Signed-off-by: Hui Peng <benquike@gmail.com>
-Link: https://patch.msgid.link/20260919203516.2581409-1-benquike@gmail.com
-[axboe: split from Hui's original patch, edited commit message]
+Link: https://patch.msgid.link/20260919221725.3706704-1-benquike@gmail.com
+[axboe: split from original patch, and correct commit message, there is
+ no double un-accounting here, just a leak of the accounting]
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 ---
- io_uring/io_uring.c | 3 +++
- 1 file changed, 3 insertions(+)
+ io_uring/rsrc.c | 42 ++++++++++++++++++++++++++++++++----------
+ 1 file changed, 32 insertions(+), 10 deletions(-)
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 67afa59a1d40..5c9bcacb2f2c 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -804,6 +804,9 @@ bool io_cqe_cache_refill(struct io_ring_ctx *ctx, bool overflow, bool cqe32)
- 	 */
- 	if (cqe32 && (ctx->flags & IORING_SETUP_CQE_MIXED) &&
- 	    off + 1 == ctx->cq_entries) {
-+		/* one for the dummy CQE, two for the 32b CQE itself */
-+		if (ctx->cq_entries - io_cqring_queued(ctx) < 3)
-+			return false;
- 		if (!io_fill_nop_cqe(ctx, off))
- 			return false;
- 		off = 0;
+diff --git a/io_uring/rsrc.c b/io_uring/rsrc.c
+index 082482df5ace..d7307a6120d1 100644
+--- a/io_uring/rsrc.c
++++ b/io_uring/rsrc.c
+@@ -175,8 +175,8 @@ static void io_free_imu(struct io_ring_ctx *ctx, struct io_mapped_ubuf *imu)
+ 		kvfree(imu);
+ }
+ 
+-static unsigned long io_buffer_unaccount_pages(struct io_ring_ctx *ctx,
+-					       struct io_mapped_ubuf *imu)
++static unsigned long io_imu_unaccount_hpages(struct io_ring_ctx *ctx,
++					     struct io_mapped_ubuf *imu)
+ {
+ 	struct page *seen = NULL;
+ 	unsigned long acct = 0;
+@@ -189,17 +189,14 @@ static unsigned long io_buffer_unaccount_pages(struct io_ring_ctx *ctx,
+ 		struct page *page = imu->bvec[i].bv_page;
+ 		struct page *hpage;
+ 
+-		if (!PageCompound(page)) {
+-			acct++;
++		if (!PageCompound(page))
+ 			continue;
+-		}
+ 
+ 		hpage = compound_head(page);
+ 		if (hpage == seen)
+ 			continue;
+ 		seen = hpage;
+ 
+-		/* Unaccount on last reference */
+ 		if (hpage_acct_unref(ctx, hpage))
+ 			acct += page_size(hpage) >> PAGE_SHIFT;
+ 		cond_resched();
+@@ -208,18 +205,38 @@ static unsigned long io_buffer_unaccount_pages(struct io_ring_ctx *ctx,
+ 	return acct;
+ }
+ 
++static unsigned long io_imu_unaccount_reg_pages(struct io_ring_ctx *ctx,
++						struct io_mapped_ubuf *imu)
++{
++	unsigned long acct = 0;
++	int i;
++
++	if (imu->flags & IO_REGBUF_F_KBUF || !ctx->user)
++		return 0;
++
++	for (i = 0; i < imu->nr_bvecs; i++) {
++		if (!PageCompound(imu->bvec[i].bv_page))
++			acct++;
++	}
++	return acct;
++}
++
+ static void io_buffer_unmap(struct io_ring_ctx *ctx, struct io_mapped_ubuf *imu)
+ {
+-	unsigned long acct_pages = 0;
++	unsigned long acct_pages;
+ 
+-	/* Always decrement, so it works for cloned buffers too */
+-	acct_pages = io_buffer_unaccount_pages(ctx, imu);
++	/* Compound hpages are accounted per-ring in ctx->hpage_acct */
++	acct_pages = io_imu_unaccount_hpages(ctx, imu);
+ 
+ 	if (unlikely(refcount_read(&imu->refs) > 1)) {
+-		if (!refcount_dec_and_test(&imu->refs))
++		if (!refcount_dec_and_test(&imu->refs)) {
++			if (acct_pages)
++				io_unaccount_mem(ctx->user, ctx->mm_account, acct_pages);
+ 			return;
++		}
+ 	}
+ 
++	acct_pages += io_imu_unaccount_reg_pages(ctx, imu);
+ 	if (acct_pages)
+ 		io_unaccount_mem(ctx->user, ctx->mm_account, acct_pages);
+ 	imu->release(imu->priv);
+@@ -1300,6 +1317,7 @@ static int io_buffer_acct_cloned_hpages(struct io_ring_ctx *ctx,
+ 					struct io_mapped_ubuf *imu)
+ {
+ 	struct page *seen = NULL;
++	unsigned long acct = 0;
+ 	int i, ret = 0;
+ 
+ 	if (imu->flags & IO_REGBUF_F_KBUF || !ctx->user)
+@@ -1322,10 +1340,14 @@ static int io_buffer_acct_cloned_hpages(struct io_ring_ctx *ctx,
+ 		ret = hpage_acct_ref(ctx, hpage, &acct_new);
+ 		if (ret)
+ 			break;
++		if (acct_new)
++			acct += page_size(hpage) >> PAGE_SHIFT;
+ 
+ 		cond_resched();
+ 	}
+ 
++	if (!ret && acct)
++		ret = io_account_mem(ctx->user, ctx->mm_account, acct);
+ 	if (!ret)
+ 		return 0;
+ 
 -- 
 2.55.0
 
