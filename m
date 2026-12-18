@@ -1,70 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602414;
-	b=4fCO3eIu5gyFeOlQJ9cbOmqrnS8qtAR2umKGED7krSS7iJRfgGBLNJC3Zg/fNuXVNw5e
-	 FCidnruRhM3EQfYrOHuf5ELEChbW6viaavA8T64B/DW5W5YtGCMsQPLyVYbDYE8Dh3z3M
-	 sShAs5j1UVCrxTBAS+9Dtelggd7He0x1pXMdNBXJLpwGWJnpJpSHSjHLrNpkBE3RSj819
-	 RhHPhadd94Lr24B+b8cr2PlCJNOH0a7KNR3XYDCbtFczBqu0xdemt+y9XK9glD+eoXL0C
-	 sBhgRp+4xn1095fs6ab/qqkjM7Fao+P4lqV4MxAm0qJfHOOdLd4F/xFB2e8P5BFtDaQ==
+	t=1797602442;
+	b=zOZsG/h9B2Q1+/crV4XJRO5r/8pRCubk2edDXm8VcBttCNjjaHSxyBRQyn8gnyPDxLPE
+	 1eHX8Xmr0fNA+gAfWzWJMMzl8Y92GSSdekzvNySGOIOCKb7dru9zuhrQTRB+V5nVL6n3U
+	 3BqQBnTd1cxR7NEkYfUj/ImJkagbhSMxEzZCWVevUhYydK4KcxNG31Lr9Sv3Mc7Ro61lT
+	 pC8O2VERJQE87vV3hO3XvcvlR/956LyctXor0jtwyH3ogXiSwRLvvxN7qq8lWxG2aGVWa
+	 dHEfKKmUjwuoemR3TxFlWt7h/289DVyOp0ItNFnfeU2I9O3hw3iR6Zp8Tld6iN8z/Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602414;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-CMS-MailID:X-Msg-Generator:X-RootMTR:
-	 X-EPHeader:X-CMS-RootMailID:References;
-	bh=LxyHwJxHINk7wi+d9R5pH9RS4bBLLqGDPtRVEtJ9jlc=;
-	b=qy4Tc0M3Rh/9Z/oSVkSB4AO53pIeRi+a++uNAjEfF/Yy3XUi6DdwIJr/UfYb7i/3WDtD
-	 5RNZ6YUDYuD4qg0m4ARMqjtZQyvQYdsJa9SUv6IENsn8bcNjNxv+ZlnoKZpK//T+Nz4Zy
-	 tdt7+v4PdEOPIp6tqSjjdH1b2Hue5dvVmavSwoy51e7NK5wKf9J8A3MclX/b6bCSw+T9b
-	 IBTSXt6QwGCvI7E2QoZSuAFxOPw4dJ7bCOyLd98d386yfW9DWSm5euBNnDw/7D7kPT+8Y
-	 MIsJmGiHMjJD7YyJSVs8NesQCherB6++aNb85SEX3yDcFzJqkIwlmBC2u6G9X46Knzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602442;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=kc4JxA4oLV2cD3I8qO/oFdhUmfplw+Qj25xSsg4iPpI=;
+	b=f11lDCvHJu4o54bJHL45wnXABZ3MPiKnagVKrqQwdVOtIw5FC8CJB/a+HPaY0DrPmhtd
+	 NTAvN5hwKGiWysbXw21l5OyfQtzHPmK29hpanqbFq8sas/UoBw6ho8okEc39toBFEB6jd
+	 zXzvyh81yym4fgZGmaNxCpoF37eQpAeHejrbH/8uqJQT7qcJw+ola66P7HmjzlR5JQoq3
+	 r/2UHAf03dhFQB3yuofm76FDWjaLGZesMVIz23+achKl7+cWuqqZKMRPdPL1ajp1oKc42
+	 VMYpxEsYYf6ZJCxp20s0VMCTCciA1w0E4Urv+31PjoYuSdMBxFxkQ7hlQACgdK85wXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=gIq0cyQE;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=crgXRfSw;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEF4606A331;
-	Fri, 18 Dec 2026 14:00:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BEF4606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A8A606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 14:00:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22A8A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=gIq0cyQE
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261218140005euoutp0291e03576198bbd6833af478a6dc36bd9~yXd02oHmo2905229052euoutp02U;
-	Fri, 18 Dec 2026 14:00:05 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261218140005euoutp0291e03576198bbd6833af478a6dc36bd9~yXd02oHmo2905229052euoutp02U
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797602406;
-	bh=LxyHwJxHINk7wi+d9R5pH9RS4bBLLqGDPtRVEtJ9jlc=;
-	h=From:To:Cc:Subject:In-Reply-To:Date:References:From;
-	b=gIq0cyQEFQvnChuAljeDyrhHZAelj5YmK7YHaw99ZRjue36OaQ0Bs2Z0HcUqtDTfg
-	 ecoB9wUjXPstsy6XfXkGKdzRXv24RF/TP76mtCm+I95zqDw5fhZ7RVwgAqgqroBYKo
-	 fLWFH1/v2aIovGFOAruMTQPgjS5qJ4A2TC9PsUVE=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261218140005eucas1p1092b9fbfc32711dcc86befd14c5399e7~yXd0nCBeF0745507455eucas1p1I;
-	Fri, 18 Dec 2026 14:00:05 +0000 (GMT)
-Received: from localhost (unknown [106.120.51.111]) by eusmtip1.samsung.com
-	(KnoxPortal) with ESMTPA id
-	20261218140005eusmtip1e5512e5d8a1671600fd6e774095710f8~yXd0gDzb20524305243eusmtip1U;
-	Fri, 18 Dec 2026 14:00:05 +0000 (GMT)
-From: Lukasz Stelmach <l.stelmach@samsung.com>
-To: Guo Zihao <guozh23@xiaopeng.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,  "David S. Miller"
-	<davem@davemloft.net>,  Eric Dumazet <edumazet@kernel.org>,  Jakub Kicinski
-	<kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: ax88796c: validate the packet length from the
- RX header
-In-Reply-To: <20261218022406.136649-1-guozh23@xiaopeng.com> (Guo Zihao's
-	message of "Fri, 18 Dec 2026 10:24:06 +0800")
-User-Agent: Gnus/5.13 (Gnus v5.13)
-Date: Fri, 18 Dec 2026 15:00:05 +0100
-Message-ID: <oypijd1p7e8za2.fsf%l.stelmach@samsung.com>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=crgXRfSw
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33fb4680717so2672174eec.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:00:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797602441; x=1798207241; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kc4JxA4oLV2cD3I8qO/oFdhUmfplw+Qj25xSsg4iPpI=;
+        b=crgXRfSw3695h49/HEBX4oiwo9fXvQGEZNiG80xudV3bwm5d1EIO8aCLxsyFJW6FAz
+         zQTy13f/Ir7tKnshSjHNLiJL+2E+WVDr3H6idAtgtIS5cFOybUpbB2udmvtauJH6NO41
+         Mf9j4zoWuL0dIH2nCgejeMlMlKb8IgLi+0qpoirkimQSMjwS2x080P8fE0dvrLOJikos
+         PuQ5yP4pfromBzi8gaMj6nn3hjWuoXtnZ3PYmOEUVsMtJq//CkHdrjXnTSa354SnjLvu
+         93/pU6vDE8UNTbZeCNjmcCnqU33VVh7s0ZUyH8MUSQ+kg4tFu8TNTzYwpTlyvSvlM8ni
+         EhxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797602441; x=1798207241;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kc4JxA4oLV2cD3I8qO/oFdhUmfplw+Qj25xSsg4iPpI=;
+        b=sVzTTauJc+YhJM3mHos7KqsR8k9BgECE2uVptRgffETwfNffXwhJw6jK94AImOSsdY
+         bdQj+JanuQ7OlhCTax6OgHga5YJbghMQ3HZnwrrTNswpUM7s3n4IncuBt9mA6M4mIgtt
+         J6fx6+to9ZXmQr9WqjHF9N6QRWigcETjZFHg1z9nmGl3jm6ZsIt7SHFspRUB0fsmVMpO
+         sCIMjUi7yzwr7RHwGhHmZW6hBmlF3kZ1ko3g2QjSVhV7mN0jL5mznsACDarZoswGdYmc
+         kF7TDjJj9kSFVLDd3TEOVUU/T+PyoJdwU0cOQ3PYFbSxHUgXCxT+Oymssp8Fijih6htM
+         6Y0g==
+X-Forwarded-Encrypted: i=1; AL+hErH3ptJWMYuf1NCoqYm0R1LX2wSxR4o16SYcNV+9YpVqQRmjtyNF+ziyBaWHun9efe85KB2qbgs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1RXcRTlDHVLYio3RFKHTyRdbJcroyF0ThjlfjFKT28f5irRtA
+	0spVuyjQ7zJ25bi2D0UXU96i20I0wk49dYlg6Wm1Ps7oBOc20smJ+ucAed8XdVlX378=
+X-Gm-Gg: AZFdTZfRnIMugaaf03gzlRRy058zkgWDYfODM+aPDZTTqXqyrtMAlwqKcL4i4wQ7Zqy
+	rruS/FMOCFl2a92On8dE3tZ/e9Q+a20bLnXSs7X9gD4gJXXA+x2a5CsPOKzPrtUpiOdDbTMZ4ds
+	AbwgFmB7/zWvCGdjv2UehjpvW9QCR1nPrEC8raAbd4SugVF4uJyfX0nqLW8zOFY2nyG2kVtccT0
+	gsi6WGssCgUScMOLF7YHvAJlvGBLg2d4eKq9XYkWwgMAh9hA/CFAIuu8khbZuXqUQcPAYcE/Q4U
+	WQ94Zu/vw5i0g76uF8yVi64KgdnKJlV4jMf7LzsK93nEeXa3Yxt05GG9IDJ9ntsFxUw5rscWFt+
+	Jc/U7sqtAqrCFxdJ5vf5yvNrEeD7L/JoFa5loDYeCB/OZQeO1vDkQYYNAk8wN7p8kH62XIrwFAz
+	7Qj73NvyfpTHxvT28fOXpzZGipNe2Dm5vinkN6gWrfHPJAXDvOC+vuI0VtQ2YHIg4MtA/9jWFG/
+	30etgmWmrEcUBhINc+ZIlXoj0x1qtdCCpyQNVgwi79X3P4esavwkn8ZjBEHo35Qj2RdvJppmS3V
+	p3aH2gFgOrsSrRYEiqKkTFJcsJOHIEwpjVBqzL7p9qfDUEwCGFey9VNtOny+1CblwYzNDqvW079
+	QTzjge1cwjenTkwhlZTIaffIvx/prmEfYAwfzKk94WCr/769610/gPwonFT4So+7iBuZCrQ==
+X-Received: by 2002:a05:7300:3251:b0:38a:7059:7c67 with SMTP id 5a478bee46e88-38a725c77bemr6635341eec.12.1797602440967;
+        Fri, 18 Dec 2026 06:00:40 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm32736740eec.9.2026.12.18.06.00.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 06:00:40 -0800 (PST)
+Message-ID: <50b5deea-2652-47b9-b299-49d369aa8195@kernel.dk>
+Date: Fri, 18 Dec 2026 07:00:39 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,106 +93,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-="; micalg="pgp-sha256";
-	protocol="application/pgp-signature"
-X-CMS-MailID: 20261218140005eucas1p1092b9fbfc32711dcc86befd14c5399e7
-X-Msg-Generator: CA
-X-RootMTR: 20261218140005eucas1p1092b9fbfc32711dcc86befd14c5399e7
-X-EPHeader: CA
-X-CMS-RootMailID: 20261218140005eucas1p1092b9fbfc32711dcc86befd14c5399e7
-References: <20261218022406.136649-1-guozh23@xiaopeng.com>
-	<CGME20261218140005eucas1p1092b9fbfc32711dcc86befd14c5399e7@eucas1p1.samsung.com>
+User-Agent: Mozilla Thunderbird
+To: tom.leiming@gmail.com
+Cc: linux-block@vger.kernel.org, csander@purestorage.com, josef@bacik.io,
+ shao.mingyin@zte.com.cn, stable@vger.kernel.org
+References: <cover.1797567835.git.tom.leiming@gmail.com>
+ <6b5da8e27f2e737065e4ae34b73ba06fe128d0a5.1797567835.git.tom.leiming@gmail.com>
+Subject: Re: [PATCH 3/6] ublk: let the cancel helpers take a drained flag
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <6b5da8e27f2e737065e4ae34b73ba06fe128d0a5.1797567835.git.tom.leiming@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
---=-=-=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+What follows below is an LLM review of the patch.
 
-It was 2026-12-18 pi=C4=85 10:24, when Guo Zihao wrote:
-> ax88796c_rx_fixup() takes the packet length from the RX header and trusts
-> it: the only check is that it is the complement of the value in the next
-> header word, so a frame whose two fields agree with each other passes no
-> matter how large the length is.  The buffer, on the other hand, is sized
-> from the word count the bridge reported in P0_RCPHR, and may be much
-> shorter than RX_HDR1_PKT_LEN allows.
->
-> With netif_msg_pktdata() enabled, the length is then passed straight to
-> print_hex_dump(), which reads that many bytes out of the skb -- past the
-> end of the allocation when the two lengths disagree.  A malformed frame
-> is enough to read roughly 2 KiB of adjacent heap into the kernel log.
->
-> Reject the frame when the header length does not fit into what was
-> received.  Such a frame is corrupt in any case, and this also keeps the
-> length used by skb_pull() and pskb_trim() inside the buffer.
->
-> A userspace copy of ax88796c_rx_fixup(), given a 64-byte buffer from
-> P0_RCPHR and a header whose length and complement say 2047 bytes, is
-> reported by AddressSanitizer:
->
->   ERROR: AddressSanitizer: heap-buffer-overflow
->   READ of size 1
->   0 bytes to the right of 64-byte region
->
-> Fixes: a97c69ba4f30 ("net: ax88796c: ASIX AX88796C SPI Ethernet Adapter D=
-river")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
-> Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
-> ---
->  drivers/net/ethernet/asix/ax88796c_main.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
->
-> diff --git a/drivers/net/ethernet/asix/ax88796c_main.c b/drivers/net/ethe=
-rnet/asix/ax88796c_main.c
-> index 11e8996b33d7..5f7c1902152a 100644
-> --- a/drivers/net/ethernet/asix/ax88796c_main.c
-> +++ b/drivers/net/ethernet/asix/ax88796c_main.c
-> @@ -469,6 +469,14 @@ ax88796c_rx_fixup(struct ax88796c_device *ax_local, =
-struct sk_buff *rx_skb)
->  	}
->=20=20
->  	len =3D rxhdr->flags_len & RX_HDR1_PKT_LEN;
-> +	if (unlikely(len + sizeof(*rxhdr) > rx_skb->len)) {
+> @@ -2887,9 +2887,14 @@ static void ublk_cancel_cmd(struct ublk_queue *ubq, u16 tag,
+>  	 * then this uring_cmd is canceled next time, or it will be done in
+>  	 * task work function ublk_dispatch_req() because io_uring guarantees
+>  	 * that ublk_dispatch_req() is always called
+> +	 *
+> +	 * @drained: no request was in flight when ->canceling got set, so no
+> +	 * such task work exists, and a request seen started here is heading
+> +	 * to __ublk_abort_rq() or waits for a post-flush. Don't skip its
+> +	 * command.
+>  	 */
+>  	req = blk_mq_tag_to_rq(ub->tag_set.tags[ubq->q_id], tag);
+> -	if (req && blk_mq_request_started(req) && req->tag == tag)
+> +	if (!drained && req && blk_mq_request_started(req) && req->tag == tag)
+>  		return;
 
-This is never going to happen because the rx_skb->len as calculated on
-line 514[1] is large enough to accomodate struct rx_header.
+The flush data request which waits for its post-flush is skipped here
+for ublk_uring_cmd_cancel_fn() as well, and that caller can't pass
+'drained'. Killing ublk server while emulated FUA writes are running
+hangs for good, with or without this series:
 
-512        pkt_len =3D AX_READ(&ax_local->ax_spi, P0_RCPHR) & 0x7FF;
-513=20
-514        w_count =3D round_up(pkt_len + 6, 4) >> 1; // <--- 6 is the size=
- of struct rx_header
-515=20
-516        skb =3D netdev_alloc_skb(ndev, w_count * 2);
+  kublk add -t loop -q 2 -d 16 -r 1 img
+  echo none > /sys/block/ublkb0/queue/scheduler
+  fio --name=fua --filename=/dev/ublkb0 --rw=randwrite --bs=4k \
+      --direct=1 --ioengine=io_uring --iodepth=8 --sync=dsync \
+      --time_based --runtime=30 &
+  sleep 1.5
+  kill -9 <pid of the kublk server>
+
+The device stays LIVE, the main thread of the server is a zombie and
+one thread keeps running in the io_uring cancel. It hit in the first
+round here, on for-7.5/block and with the whole series applied. With
+the series, debugfs shows for hctx0:
+
+  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=complete, .tag=0}
+  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=in_flight, .tag=1}
+  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=in_flight, .tag=2}
+  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=in_flight, .tag=3}
+  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=in_flight, .tag=4}
+  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=complete, .tag=12}
+  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=complete, .tag=13}
+  {.op=WRITE, .rq_flags=FLUSH_SEQ|IO_STAT, .state=complete, .tag=14}
+
+Tags 0 and 12-14 are writes which ublk has ended and which wait for
+the post-flush. The server has fetched these tags again, so their
+commands are active, the requests are started and req->tag == tag:
+->cancel_fn() skips them each time io_uring retries. Tags 1-4 are
+owned by the dead server and are only aborted from ublk_ch_release(),
+which needs all commands to be done first. And blk_kick_flush()
+doesn't issue the post-flush while flush data requests are in flight
+(fq->flush_data_in_flight), and nothing completes any more to kick
+it. So nothing gets out of this.
+
+No task work can be queued for a request which ublk has ended, and
+after patch 2 such a request is MQ_RQ_COMPLETE, so the check can be
+narrowed to the requests in flight:
+
+ 	req = blk_mq_tag_to_rq(ub->tag_set.tags[ubq->q_id], tag);
+-	if (!drained && req && blk_mq_request_started(req) && req->tag == tag)
++	if (!drained && req && blk_mq_rq_state(req) == MQ_RQ_IN_FLIGHT &&
++	    req->tag == tag)
+ 		return;
+
+With that on top of the series, the above gets to QUIESCED and is
+recovered by a new server in 12 of 12 rounds (6 with -r 1, 6 with
+-r 1 -i 1), and the ublk selftests still pass. 'drained' is still
+needed for the request on its way from ublk_prep_req() to
+__ublk_abort_rq(), which is in flight when the single scan meets it.
+
+The skip came with f40139fde527 ("ublk: fix race between
+io_uring_cmd_complete_in_task and ublk_cancel_cmd"), so this isn't
+caused by the series. But it is the third path which waits for the
+wrong requests, and test_recover_06 could cover it with a third mode
+which kills the server.
 
 
-> +		netif_err(ax_local, rx_err, ndev,
-> +			  "Invalid packet length %d\n", len);
-> +		this_cpu_inc(ax_local->stats->rx_frame_errors);
-> +		kfree_skb(rx_skb);
-> +		return;
-> +	}
-> +
->  	if (netif_msg_pktdata(ax_local)) {
->  		char pfx[IFNAMSIZ + 7];
+-- 
+Jens Axboe
 
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree=
-/drivers/net/ethernet/asix/ax88796c_main.c?h=3Dv7.3#n512
-=2D-=20
-=C5=81ukasz Stelmach
-Samsung R&D Institute Poland
-Samsung Electronics
-
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCAAdFiEEXpuyqjq9kGEVr9UQsK4enJilgBAFAmslPGUACgkQsK4enJil
-gBCuBAgArsM2InyJA28bkHxGWlwj9u5LPP4keXT7qgvzE6mSAEwNvliJ3t+/ypwB
-H0yve26NpdtHcnpaVllNzVzzdWOQ/He97QNlPG9bkrBmhdqsxwwCUYue4pyeXCUy
-PdsSUdUUkZwFr89UZ2Zhq60VDFkBhxTeU26IrNffn58AoQjyaWLI7fSJ7py8t/V4
-gCjUSwetOBsfwat94AC/oPdG0vSqOxgEEus3u7q7xMO3eoi11URgWCTF7n1BNb+j
-yrB/ly60hIT9gBUHM2ZfVij9j15yF31+9hiKn6I+5BsF1sQXwCo6i34ZFdpmNaWF
-bApMoq8EoxTH4DEb+idaxzJGxBQ0FQ==
-=W6Xh
------END PGP SIGNATURE-----
---=-=-=--
