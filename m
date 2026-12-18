@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598387;
-	b=rLF2LKHflGLa+SlUCdZU1AE3PqhojVRXcj+tGvMZaf9fEjCL69n8BvAj4/N/1s2D6VYc
-	 d6BGtNiSwGstaG2CHO5CWXU0fHzJbhGaVGumz7dCCCLQ4IstLHxpE4qmVnjHfuRBlfR39
-	 3xgCy4VqV7Sne7T1S8SWZUYKi3OoSmplotMIsBpkRtq81ylug5AMNCzu+6LpjOgxqr1s5
-	 +xr5WVLQy+CNaYaarC3uJPPiTxEa009hmp6ffR5+GrhslibIvUohLSr6IVErZIaP8nfD7
-	 uDnRMqI1/RQ0qbraVDQAyV3Dlw8qxfGNrfMjjRoZtR7iVI4Lq95xNHV01Oxo6X1oS5g==
+	t=1797598388;
+	b=DPniGr1fDKNh+56q3OR8umvT5JrrhxPeco+EvTYfi7zAE45e6HxW0nQt0iU1rxUCbCEt
+	 krpucW1u1Gqj2RCuXDvHxVUCb6eF5kRBsMIlVlM/oadDjCQTPkduLEirScU3TbyW+sVQz
+	 s598TMRE2oC3JnzrvVuioSyQiHSxLAgfw1kKp8i4781bjMmSAgF5atZyWCoM+GRGoihLi
+	 f+YwMRscRFZKE1R3oQBSTnySk/Q9bnGSGPsLAu06kWPEjbTIdZrqKKD648j9VjD6hBgm8
+	 6z7po39gsYl6BrRRPpTkvZvz1tDWwj8V1UNmmNcA9YU391BewS4rrhmDptBgCvmJk1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598388;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=o5YO45pbX4OgMYpc0yqpGqD3VGSttFFDVa1tLawwYAY=;
-	b=IuVYPHC6m9skrxZ2Y8yDZc7js+XulR7iRy/5synuGzkIWdW08fZUXItXAoryNSSXA6hj
-	 WOR0pDh9oiIQiuj5dT9Te8Xq0BTnjv9WkQzNmgCdqk1FN4HdGFHHe0r2Z5eKttx7WJwe4
-	 r3LEpwQdrBEHh5EjcHlAr+LhuqvHNeNvFFs2ut8is9wt7WvAb9dykbuVDc2kw6uCLjbtV
-	 hPscyv/uOS6aUjjQAhl0mIYY5zMlLCK0NHnyodi4Gum2iqJ98H7pnVsop9581gzoJpCYV
-	 SBOoinwUX6Temxw25SKo+gX5QfyzqZ/23cjBlByc9GlCehAOPjt023uCDgM7O8H4fYQ==
+	bh=n166uC7OD+Cd95QUxZPSYENuhfj5ZTUmL8Rgk6Sb0qs=;
+	b=4Nx22+uep4DLJhYa9uV5jPi6jKxTy912P/0aD7pbX9aQarw2eLG/KCHTVSlQeRzK2yxG
+	 Ffh1SQ3VFaY4uj58mlwVDCQLYEe7KPdrNt9BerkE2Ql3RjQnApFZ3uzszHrRjEw0fMqt+
+	 GuhjJbN4UsNlZcV3InAkOzplB7bd0V69H8UqcPDY2RrEVcEZWjsx7O5KDJ5T2bh9pTDkL
+	 SzZF62aVFTwmhaV/9jy41ym90l7fbi5uyaG0c5AKhBHRnooZ5jOoYqxi68lVHPWoSgYc3
+	 UAVVeCaZqQkbZ5FqTlCfJeZgCfNEuT47nf8Mp046Qea0HXpjD0XtFdp34NRQS8aEimg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbETtI5r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuSTplxA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E47EB606A69C
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:53:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A97606A68A
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbETtI5r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16A871F000DE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuSTplxA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E7FC1F000DB;
 	Fri, 18 Dec 2026 12:53:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598386;
-	bh=o5YO45pbX4OgMYpc0yqpGqD3VGSttFFDVa1tLawwYAY=;
+	s=k20260515; t=1797598387;
+	bh=n166uC7OD+Cd95QUxZPSYENuhfj5ZTUmL8Rgk6Sb0qs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mbETtI5rX3izTjPbbowq/FD7ycgHJLulAieXKZaJJDxwupW9GYu0O6o8y3kSy0kF+
-	 ybBdeblqOVhTZG7d7QJFClUUpFN0Nqdabw/rfCnFsmr92DecJyLfaLzKSmqH9ka4je
-	 nrU5YLuIStng2WWtbFXPZv2OioQuHdwGjnX1H55WcVudinVLgVf26ihm8MHXPekVlK
-	 6bHrdWELc3wn3Gu9gnaa4BK+Osns1wzpBY61ogmQCQCPU5i5MCLU1DRmp9kYpMVmPz
-	 u4RgmI2ZfwR0VMO/Gwyy7/gahxtQsQstD40Pig3SuRvELy9ya1B+g/1smX9dho8oAk
-	 ERePCN4vccL/A==
+	b=CuSTplxAddQNhKLBFpdbLHwu4s1ilWuuU3OfBW+ettIYY3HBGJjcWPVNJ/WssGVkc
+	 TGKW8XL8V1Tdj0Fcr+mS66kcgDS+LqRtu71AwCmclzTEAaEPFvq3jP71p/VAafRAJn
+	 u350c57aSGbUS0fTBl0BI7SecpFMCJJSzZcSoop29i/gU8SOinywRkyctVB1LdpiQ9
+	 1n/IeuHkDSM4p5taOI+yMG6iPeYYe9XEq0PllUhjymzVrqyFjXEXBIGpqfFoiGu1Vr
+	 K0oXF1HJsXdT9WHPxILR57QRWvmZgWdNfiEzZdxO6AX3t5Gr9PXcDZLEdbEsT3SyCh
+	 TV5qbCNvsJ7Gg==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
 Cc: Sasha Levin <sashal@kernel.org>,
-	Daniel Vacek <neelx@suse.com>,
-	"Naulls, Peter" <PeterNaulls@eaton.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>
-Subject: Re: [PATCH 6.12.y] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
-Date: Fri, 18 Dec 2026 07:52:22 -0500
-Message-ID: <2026-12-17-1-daily-reply-0004@kernel.org>
+	stable@vger.kernel.org,
+	Kent Gibson <warthog618@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH 6.6.y] gpiolib: cdev: don't sleep in the SRCU read section in read()
+Date: Fri, 18 Dec 2026 07:52:23 -0500
+Message-ID: <2026-12-17-1-daily-reply-0005@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215161302.1310053-1-neelx@suse.com>
-References: <20261215161302.1310053-1-neelx@suse.com>
+In-Reply-To: <20261216134820.2266274-2-aambrozewicz@nvidia.com>
+References: <20261216134820.2266274-2-aambrozewicz@nvidia.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,20 +62,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.12.y] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
+> Thanks for the backport, but it does not build on 6.6:
+>
+> > +	scoped_guard(srcu, &gdev->srcu) {
+> > +		if (!READ_ONCE(gdev->chip))
+> > +			return -ENODEV;
+> > +	}
+>
+> struct gpio_device has no srcu member there.
 
-Queued for 6.12, thanks. I added the upstream commit line; the mails only
-carry the cherry-pick line.
+47d8b4c1d868 ("gpio: add SRCU infrastructure to struct gpio_device") is
+queued for 6.6, so gdev->srcu is there and the backport builds on the
+current 6.6 queue. I'll keep it for 6.6.
 
-The 6.6 and 6.1 versions aren't right: both delete the
-spin_lock()/list_del_init(&cur_trans->list)/spin_unlock() block that
-follows the TRANS_STATE_COMPLETED transition in
-btrfs_commit_transaction(), but don't add it before
-"cur_trans->state = TRANS_STATE_COMPLETED" as upstream and the 6.12
-backport do. Committed transactions then never leave the list, and
-btrfs_put_transaction() hits BUG_ON(!list_empty(&transaction->list)).
+> I can send both, but with the holidays only in a couple of weeks.
 
-Could you send a v2 for 6.6 and 6.1, with a "commit <sha> upstream." line?
+For 6.1 I'll wait for your version with the reader wake-up, after the
+holidays is fine.
 
 -- 
 Thanks,
