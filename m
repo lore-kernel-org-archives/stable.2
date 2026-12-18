@@ -1,50 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797589378;
-	b=Z+FO0rtCWlFe/UIEvCnZZiID3zd0PXQgERnxina2qR+Rf1eSsb2buOM/Gvmjh7DCeAgj
-	 jlqwuL4jUUNFloejXa6JJtioou5sfFMYwIpjm8Kz0UPpvRoj0suZzUF3+fYCKVRtXqf1l
-	 3ukAf4igoEl1db/OVbwYjFLgxyXwdXHT0ZGh5o4YTBcoThdO4iIJjg3DmWkWHIgyWUHBK
-	 p6IXF6MEbEKgXdF2jo8n1ulnhe6fpSFeNybPgCSiT/O8xvPjVM8ZX/pdgFhWPJe09w0g6
-	 g2G/43fJ/UHomT+mLc27YAl0opHAAVJWy6rUnrvDjWhk0FXT9z/UhrlyyDtxNLm5S3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589378;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=l7BN4+VvZLD/DnWvMtkwfarebnk4VbVxtIXg0Dr/yVU=;
-	b=ows5t4egipYFds0Qhi4HWuBZVmdPP1a/lQ/lfAZ3tDkCWEhqQF50oc54yhJwv20nF8rS
-	 KAyGy1V37BI+dRrTjW4CAcMtxJRIqnTTe53qrgXTmyuyZdNLWncJv+FT+yfNa0WQ36mNQ
-	 uMTIvJznzzJSL1XysekHus5N3fuobqlEG16QKPQ9ySwtDOtAXi4dt+vpYMkTAH8GlogbN
-	 aRN/5ZNJfTFhb72QAu6SPQE6GOsjrSJ5WMUEgo/Lil3WzjT/FWtbxh+EeuztHD0t8e5WC
-	 3eGynESQ5vAYbv7JspAY599bfcjOvlIqsSiLPVV+n+Kqpc3lLATxMDWUvQ9iG3ZY1Nw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrix.com;
-	spf=pass smtp.mailfrom=citrix.com;
-	arc=none smtp.remote-ip=160.101.131.9
-Received: from na1pdmzitismtp02.tibco.com (unknown [160.101.131.9])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797589564;
+	b=Sg0bBivn5YiQ+oXTMN+uRn+9r4UxPuXilhSEcnI6SRzsHjbIo5/YuYyfLu8AkQIjyocT
+	 iG/mfsbl5cpkYD3bykFRJVYdElE04lMiY8wCqI9cgQLuLekLrbVQgSrzCPGOyjtC1D0n3
+	 GON+FYp+lD9wTszzWIJJxSKXmq9JYxHpqfKHw+r1uzOM4LkdXZexxqeIEQT5upuH6WoHc
+	 ed5boCVId5APrMnm7EVvQI0SYf3gXpmojctfYUQtfU5PRpRBqQRMg07zGlBGRE8ve0UpI
+	 oGdzwYSDmDmFIvGduKO/EBtZwasEmTMFo7a5UkkfEhwY8leT9PlGv1E+/sIEr5J9Qjw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589564;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=b8rtB2JWMshsz2cJXFeqtjA5VVvlwgKDgrzuNupQMh8=;
+	b=UHYnFw7Ie4gcImAhPlUpb9vaIIW3TmEDbCSncWoFDJv8q76hrp2BxzE9AcFFRMX4YlPr
+	 rfii6fkl1N1KmJvHRduQDpzW52r5vdU6LvAKnWZqfSpBz0gUcv9XkPsYO3mN4GBqHi2K2
+	 hHMD0zI2W6kxEt5kNw+fTY5PaXWwDLcv+5td6fUyKk+EXG9Jbj7KLVTrCziTnzsANP7U8
+	 y/VTEdun0SwmYNYEqzwDno6hC/ZPtZ64Q5iFyonZXrL06nAEqY07+lQMXPA8ZzBRUbuW1
+	 GhFJAz06CbDpDyb1hf17lH7ZRCF9l4vJnrdK2DLStmRefvxSvUb1/AVR/k4iRGdUpyg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYVPFj1d;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B5D606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 10:26:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XYVPFj1d
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797589563;
+	b=1wdOZ89z+C3ZA7e6q3rl9RXasVrPO41OhuLUfGeup9ZVEBFo7PvUJW6XcFg/sVKra28g
+	 qyu2+GXgEj0/iRZaExICgZXtcXZWjP1n03Si+vOSPQHWDMhIvBfZDjBPCbRv36SVUT2sc
+	 pqzCSiTREjq6Av1c/kn5gGr/jTa/fdovHSV3O5/CunErTh+6CDVcZSECI7+eWr/nhRNhv
+	 mp9i43Q3NRWmedLUlEtvB4lpUgUBGWaA0X9coYoHNXsXEghf2JA19W95nqvnSrChQYWxz
+	 6+1cEV1aqaijutX8b4xrEPXJGO2ZSrb/I0HLBrB8kDh/wCF5uzmctPVFEO80lPMw+HQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797589563;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=b8rtB2JWMshsz2cJXFeqtjA5VVvlwgKDgrzuNupQMh8=;
+	b=Vab43jx8QMpofiDTf0zDClzxTzVXl5YU6R3GeOrM65fGjue8EUcv3NX6PI013WhQK73N
+	 edd8JTmxRFRURncfG/O3OE6NXlm3W5dQ8vzVHM3odgD+DmBSfdghwJH0/1jGrzgqTs52B
+	 tWDuStDibgWr2LU6aeHaE1HfGPXlR0OOD4pgocMxRYzzlE/q8FghFu/iU9PWPcYe+Orln
+	 WkjQNurpiegyyZQJyxs0fEcNdojm833Ts965QgCsYuHueQjzSZNLacfNY8u8lG96cUmZl
+	 R4AfN1TPqV9EWVF+uvrifqcutGCejjhSrowHnFiyYRAWF5Jl3ZSLdpa7dX+RSRxguEg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3604606A6AE;
-	Fri, 18 Dec 2026 10:22:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3604606A6AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
-Received: from cdev-nkg (unknown [10.113.40.46])
-	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id 25197896F3B1;
-	Fri, 18 Dec 2026 05:20:40 -0500 (EST)
-From: Lin Liu <lin.liu01@citrix.com>
-To: xen-devel@lists.xenproject.org
-Cc: linux-kernel@vger.kernel.org,
-	Lin Liu <lin.liu01@citrix.com>,
-	stable@vger.kernel.org,
-	Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	Boris Ostrovsky <boris.ostrovsky@oracle.com>
-Subject: [PATCH RESEND] xenbus: Avoid shutdown deadlock on requests to a stopped xenstored
-Date: Fri, 18 Dec 2026 10:22:20 +0000
-Message-ID: <a368cd6b9650eef4012311007ca9ca2b706ed6f0.1797589060.git.lin.liu01@citrix.com>
-X-Mailer: git-send-email 2.52.0
+	by smtp.kernel.org (Postfix) with ESMTPS id EE8D91F000D9;
+	Fri, 18 Dec 2026 10:26:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797589563;
+	bh=b8rtB2JWMshsz2cJXFeqtjA5VVvlwgKDgrzuNupQMh8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XYVPFj1dYLYeGfyMc25u0t8R/JX9JSVCcNVibHvglIDaAwXGuMsJhnghavAl7tNK8
+	 qt4Y6NBCPHudqjqm08K/NswvDa/MzdA6bUJiLhQzYWU/QwuhcItW7ol6YTQQohLlFd
+	 StzqKM7CMNaZYSQf90pL79IaGoydM86/ecfvYV6ImZ/6UvMBppVXJOt1+cDlWjcPXe
+	 8UdzWtRv8eVuX1N7JiSy5VuRzFi4VmiZHD2od+0NADRyF0DFIzCGq5eFQ0CSzly1vO
+	 Jb82y/P1itVfEzm6jrtEDergYUFvYlORk0CSgWWUb21iUWk1tbPL8/NE88kSucS9e+
+	 +V5eLP4RrIZBQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7F0A655204;
+	Fri, 18 Dec 2026 10:26:02 +0000 (UTC)
+From: Sihyeon Park via B4 Relay <devnull+me.7xz.dev@kernel.org>
+Date: Fri, 18 Dec 2026 19:25:29 +0900
+Subject: [PATCH] nvmet: tie I/O queues to the admin queue's authentication
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,79 +82,158 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-nvmet-io-connect-fix-v1-1-2aeb8316ec45@7xz.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MSQqAMAwAvyI5GzAV3L4iHmyNmoOptFIE8e8Wj
+ zMw80DkIBxhKB4InCSK1wxUFuD2WTdGWTKDqUxDhjrUdPCF4tF5VXYXrnJj3diaFttbanvI6Rk
+ 46387Tu/7AZwUs2lmAAAA
+X-Change-ID: 20261218-nvmet-io-connect-fix-36b31db9b179
+To: Hannes Reinecke <hare@suse.de>, Christoph Hellwig <hch@lst.de>, 
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, 
+ Keith Busch <kbusch@kernel.org>
+Cc: Hannes Reinecke <hare@kernel.org>, linux-nvme@lists.infradead.org, 
+ stable@vger.kernel.org, Sihyeon Park <me@7xz.dev>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589561; l=5342;
+ i=me@7xz.dev; s=20261218; h=from:subject:message-id;
+ bh=rjsoLg3SZVSbp9tEdlB5AdBw2SXqRoNXNuMfkB6zgxE=;
+ b=0CBtmK3olJxu67UZboy8WVNbCbVxBsvsWLkqnSCzB8RFr0ey170ftJ/BcbgaE+EN9ULC3dS8+
+ Um4aSPuK9rNCm+fl6N08lrHvtoSXArg+MALwSyuh6RheGEYhCA/3bIv
+X-Developer-Key: i=me@7xz.dev; a=ed25519;
+ pk=lYky2gsIcPW+uVpKPuhniUu5fxwShp/FaNs+A+fIzIQ=
+X-Endpoint-Received: by B4 Relay for me@7xz.dev/20261218 with auth_id=1924
+X-Original-From: Sihyeon Park <me@7xz.dev>
+Reply-To: me@7xz.dev
+Content-Transfer-Encoding: 7bit
 
-xs_reboot_notify() wakes all threads waiting for a xenstore reply so
-that they can give up when a local xenstored is no longer able to
-answer. However, the reboot notifiers run before system_state is
-updated, so a woken waiter still sees SYSTEM_RUNNING in xenbus_ok() and
-goes back to sleep. Nothing wakes it again.
+From: Sihyeon Park <me@7xz.dev>
 
-If that waiter holds a device lock, reboot deadlocks in
-device_shutdown(). This was seen in dom0 when xenstored had already
-been stopped while xenwatch was removing a netback device:
+Since commit c91a20129185 ("nvmet-auth: authenticate on admin queue
+only") I/O queues do not run DH-HMAC-CHAP and rely on the admin queue
+having authenticated. nvmet_execute_io_connect() however attaches an I/O
+queue to an existing controller based only on the subsystem NQN, host NQN
+and controller ID from the Connect data, none of which is secret. Nothing
+ties the new queue to the connection that authenticated the admin queue,
+so a peer that does not hold the host's DH-HMAC-CHAP secret can add an
+I/O queue to an authenticated and enabled controller and access its
+namespaces.
 
-  INFO: task xenwatch:57 blocked for more than 120 seconds.
-   xs_talkv+0x248/0x330
-   xs_single+0x4d/0x70
-   xenbus_gather+0xd8/0x1a0
-   xenbus_read_driver_state+0x39/0x70
-   xenbus_dev_remove+0x9e/0xf0
-   device_release_driver_internal+0x19b/0x200
-   bus_remove_device+0xc2/0x130
-   device_del+0x158/0x3e0
-   device_unregister+0x13/0x60
-   xenwatch_thread+0x99/0x170
-  INFO: task systemd-shutdow:1 blocked for more than 120 seconds.
-   __mutex_lock.constprop.0+0x371/0x680
-   device_shutdown+0xee/0x200
-   kernel_restart+0x36/0x90
-   __do_sys_reboot+0x10d/0x200
+The same holds for controllers whose admin queue uses TLS, which
+includes secure channel concatenation: nvmet_setup_auth() skips
+DH-HMAC-CHAP on a TLS admin queue, and on a port that does not require
+TLS (which secure channel concatenation needs) an I/O queue Connect over
+plain TCP is accepted for such a controller.
 
-Record that shutdown has started in the notifier before waking the
-waiters, and fail XS_LOCAL requests once it is set, as the comment
-above xs_reboot_notify() already intends.
+Record the admin queue's TLS PSK in the controller and accept an I/O
+queue Connect only over a connection using the same PSK, or using no TLS
+when the admin queue did not use TLS. I/O queues without TLS have to
+authenticate on their own again, as they did before that commit. I/O
+queues that use the admin queue's PSK keep relying on the admin queue's
+authentication, which secure channel concatenation needs because the
+host does not authenticate its I/O queues there.
 
-Fixes: fd8aa9095a95 ("xen: optimize xenbus driver for multiple concurrent xenstore accesses")
+Tested in QEMU on v7.4-rc7 with a Linux host using DH-HMAC-CHAP and
+with a Linux host using secure channel concatenation: the hosts connect
+and do I/O as before, and an I/O queue Connect from a peer without the
+secret, or over plain TCP to a TLS controller, can no longer be used for
+I/O.
+
+This was found and fixed with AI assistance.
+
+Fixes: c91a20129185 ("nvmet-auth: authenticate on admin queue only")
+Fixes: fa2e0f8bbc68 ("nvmet-tcp: support secure channel concatenation")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lin Liu <lin.liu01@citrix.com>
+Signed-off-by: Sihyeon Park <me@7xz.dev>
 ---
- drivers/xen/xenbus/xenbus_xs.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/nvme/target/auth.c        |  6 +++++-
+ drivers/nvme/target/core.c        |  2 ++
+ drivers/nvme/target/fabrics-cmd.c | 16 ++++++++++++----
+ drivers/nvme/target/nvmet.h       |  1 +
+ 4 files changed, 20 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/xen/xenbus/xenbus_xs.c b/drivers/xen/xenbus/xenbus_xs.c
-index 62274d377b3a..0c8600a04b84 100644
---- a/drivers/xen/xenbus/xenbus_xs.c
-+++ b/drivers/xen/xenbus/xenbus_xs.c
-@@ -72,6 +72,9 @@ static int xs_suspend_active;
- /* Unique Xenstore request id (protected by xs_state_lock). */
- static uint32_t xs_request_id;
- 
-+/* Set by the reboot notifier: a local xenstored may never reply again. */
-+static bool xs_shutting_down;
-+
- /* Wait queue for all callers waiting for critical region to become usable. */
- static DECLARE_WAIT_QUEUE_HEAD(xs_state_enter_wq);
- /* Wait queue for suspend handling waiting for critical region being empty. */
-@@ -178,6 +181,8 @@ static bool xenbus_ok(void)
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index a4a2a5cfd8..e1dba6338a 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -281,7 +281,11 @@ void nvmet_destroy_auth(struct nvmet_ctrl *ctrl)
+ bool nvmet_check_auth_status(struct nvmet_req *req)
  {
- 	switch (xen_store_domain_type) {
- 	case XS_LOCAL:
-+		if (READ_ONCE(xs_shutting_down))
-+			return false;
- 		switch (system_state) {
- 		case SYSTEM_POWER_OFF:
- 		case SYSTEM_RESTART:
-@@ -897,6 +902,9 @@ static int xs_reboot_notify(struct notifier_block *nb,
- {
- 	struct xb_req_data *req;
+ 	if (req->sq->ctrl->host_key) {
+-		if (req->sq->qid > 0)
++		/*
++		 * An I/O queue that uses the admin queue's TLS PSK (checked at
++		 * Connect time) relies on the admin queue's authentication.
++		 */
++		if (req->sq->qid > 0 && nvmet_queue_tls_keyid(req->sq))
+ 			return true;
+ 		if (!req->sq->authenticated)
+ 			return false;
+diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
+index e31d65228c..c384b334fa 100644
+--- a/drivers/nvme/target/core.c
++++ b/drivers/nvme/target/core.c
+@@ -1740,6 +1740,8 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
  
-+	/* system_state is only updated after the notifiers have run. */
-+	WRITE_ONCE(xs_shutting_down, true);
+ 	nvmet_start_keep_alive_timer(ctrl);
+ 
++	ctrl->admin_tls_keyid = nvmet_queue_tls_keyid(args->sq);
 +
- 	mutex_lock(&xb_write_mutex);
- 	list_for_each_entry(req, &xs_reply_list, list)
- 		wake_up(&req->wq);
+ 	dhchap_status = nvmet_setup_auth(ctrl, args->sq, false);
+ 	if (dhchap_status) {
+ 		pr_err("Failed to setup authentication, dhchap status %u\n",
+diff --git a/drivers/nvme/target/fabrics-cmd.c b/drivers/nvme/target/fabrics-cmd.c
+index 35d8c2abfc..43c13b36bc 100644
+--- a/drivers/nvme/target/fabrics-cmd.c
++++ b/drivers/nvme/target/fabrics-cmd.c
+@@ -253,10 +253,6 @@ static u32 nvmet_connect_result(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq)
+ 	bool needs_auth = nvmet_has_auth(ctrl, sq);
+ 	key_serial_t keyid = nvmet_queue_tls_keyid(sq);
+ 
+-	/* Do not authenticate I/O queues */
+-	if (sq->qid)
+-		needs_auth = false;
+-
+ 	if (keyid)
+ 		pr_debug("%s: ctrl %d qid %d should %sauthenticate, tls psk %08x\n",
+ 			 __func__, ctrl->cntlid, sq->qid,
+@@ -376,6 +372,18 @@ static void nvmet_execute_io_connect(struct nvmet_req *req)
+ 		goto out;
+ 	}
+ 
++	/*
++	 * The Connect data only names the subsystem, the host NQN and the
++	 * controller ID, none of which is secret. An I/O queue may only join
++	 * a controller over the same secure channel as its admin queue.
++	 */
++	if (nvmet_queue_tls_keyid(req->sq) != ctrl->admin_tls_keyid) {
++		pr_warn("ctrl %d qid %d: TLS PSK does not match the admin queue\n",
++			ctrl->cntlid, qid);
++		status = NVME_SC_CONNECT_INVALID_HOST | NVME_STATUS_DNR;
++		goto out_ctrl_put;
++	}
++
+ 	if (unlikely(qid > ctrl->max_qid)) {
+ 		pr_warn("invalid queue id (%d)\n", qid);
+ 		status = NVME_SC_CONNECT_INVALID_PARAM | NVME_STATUS_DNR;
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index e33884a81e..fd4f397c7a 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -308,6 +308,7 @@ struct nvmet_ctrl {
+ 	struct nvme_error_slot	slots[NVMET_ERROR_LOG_SLOTS];
+ 	bool			pi_support;
+ 	bool			concat;
++	key_serial_t		admin_tls_keyid;
+ #ifdef CONFIG_NVME_TARGET_AUTH
+ 	struct nvme_dhchap_key	*host_key;
+ 	struct nvme_dhchap_key	*ctrl_key;
+
+---
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+change-id: 20261218-nvmet-io-connect-fix-36b31db9b179
+
+Best regards,
 -- 
-2.52.0
+Sihyeon Park <me@7xz.dev>
+
 
