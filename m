@@ -1,61 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797553445;
-	b=3i8wFe98iv/kcfhYr3afiX4+OEduqycf6C0zIDn5fh1S+6UyaOz/m1IBWNoxtr1V+SZA
-	 hTvXssM2T5BT6Q27V7rbuW3BEI9FUFpXuXJ8wE0QG5di/Gx8AkcZ8A/YqdHgyo1fCb+6C
-	 Bz4hYxXrggwGwz9v+le1EkV5PTI7lVNtjSbbfB3zT1C1/wGqvGz4xQfsYkHWoxkSjJc+0
-	 ApqIY2JqnWaQBAs0togSkvtFQ96Fln76wzubx794cLRykajIrcZzUHxcmMMAXJ6FSsxbo
-	 c5dVB73h2e9oDxN0CT2SdeNUSGTzKqeHhw/SR0jg+sRYRGLbuG6mvv60Kwz1Idg7Y+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797553445;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=O1/t9g5PljAZRDT18kzg2bgyLwDDEQ/KSfvth4bV7Ls=;
-	b=dJjzAKAL1q/FGsqWuDC8a3HSAO2Ha7N1EIk66+h5b2FUWCk5FeghhcdHV8BjDVTuAA4B
-	 Tj377jb02psQ+dIo+mxbCLi6bMrZl61sVCJglkDt2FiyusofvY5i4QtgjSAyfQJGf1y/2
-	 zD55YYx8EKHEoBuiVs3A55umlOxkDu//JJ2xb4TaH7J49la04iJid0A69etoYGhUUfUaM
-	 QcFzSRBtY0MA8z1W+gjIONm4cF+4USlGg2qQIYx4Qq/YBgt11LJNUHKdtb7CvvH/IHP6x
-	 aCnXnIjf+bZ0sHhwRVTGFJ20kHCvnAOv8+jPXlS/GftcAPB7d0lAUx8yY0clGaZllvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdImol1J;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797554088;
+	b=AeimwX8QFzM0FFe4tZMBnxUhS0hHxRc4qpHxCUORvADUjkeDopnfFq19dp/HF1ROVRuJ
+	 Bhn9/Xlb8avAeogZykOFr2mF+Wz8odc3R2Phw2HYd5XJt7ycWL/ZUSEa+7anRndo408CL
+	 jE5zeA1xJ+186xpgaK3xj9felDtU27CLS9XAIvg+hGUoO1fMY3OMF1H1/M0y93QLFWYTy
+	 fiLlCoBWBu6bvSqkQbyzhoGQ9Ws7wtfqcpUFo5wRDbdEpPufwjGzz2FoeGrbwKU/0zu8k
+	 Xjf0xfIiXADT1CofBnibOsTRwdOaRiBlr9gixvyOf9aTPsxXpiwErS844yvEzcmloAA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797554088;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=W9DSLjsD0JtIV+bgtjgpVoCWJM88SfBxOJgSD8HjvQI=;
+	b=Mek0nReJpItvYVjet0QNHLjs25PvZ14p6tkWfRM5msFuC4Qh4ZDHaZ2Ea46yI/UqHa0r
+	 LawFEELNqhbgPcMe6hgsnlwxZecMMUMQf0XrF3CUz1+QzM59/ivFr5gQ7RfDwBfL9nDYl
+	 n4h9EIDFPrIQISA4quQFVSAv+AbhFGBH5Z+pU1FI7yz9dt6P0dlquvc6c6+RBN6BXBOAu
+	 +dCiajv5Rb1hOs0ri2moaz/Z1FiMEtnEXb/HwSxocTZlHnjPJlW8wWVKNLwi1NyDSVBd0
+	 iOEwkhQs/gTkm0K4jtFNoao03GU/VIlhOdRGQ5GO8n3Lp4AmyRKAZo1QAgHQCv+X9Dg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=igVi8Vug;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF114606A31D;
-	Fri, 18 Dec 2026 00:24:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CAF606A31D;
+	Fri, 18 Dec 2026 00:34:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0CAF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdImol1J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A86BE1F000D9;
-	Fri, 18 Dec 2026 00:24:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797553445;
-	bh=O1/t9g5PljAZRDT18kzg2bgyLwDDEQ/KSfvth4bV7Ls=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=bdImol1JrG1Yq5txjS6pG7R8Zn6CXMVgW/JHTbNhXjIMKr+mcLOVtv1BXnLKnlpVN
-	 jEh+skqzSJvL5lwcOmazsK/mgmrcnZg0NsP7Z1UFU93QHfRY4qk5hcp3e3Z9rzKLyX
-	 IJssYRYzVj/leEO1MPNPIJy1tTvDFcY1QkuF0Flur4T2CsC6BXjm50XDyitA+cq/6H
-	 gs289sdaidszDaobBI6GA37jJqR6ghvnuXTI35NMqVZxje66PCv1axad0zCbrc+PLI
-	 PbZwMYJZHcI6h/mbAfLBaLW0pC3zWwflsWa6/cxFbsjTHfRrmrws3kAGMqJB1oYUKq
-	 ebM1CQjfQ+QDg==
-Subject: Re: [PATCH net v2] vxlan: fix NULL deref when joining a group without
- a socket
-From: netdev-bot+sashiko@kernel.org
-To: luowentao077@gmail.com
-Cc: netdev@vger.kernel.org, jbenc@redhat.com, fmancera@suse.de,
- guwen@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, kuniyu@google.com,
- antonio@openvpn.net, ecree.xilinx@gmail.com, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Fri, 18 Dec 2026 00:24:04 +0000
-Message-ID: <179755344417.3147.7617173234879041173@kernel.org>
-In-Reply-To: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
-References: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=igVi8Vug
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797554088; x=1829090088;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=W9DSLjsD0JtIV+bgtjgpVoCWJM88SfBxOJgSD8HjvQI=;
+  b=igVi8Vug02N+7TY2h88kpq3V9Hp7VDyZ7N5IvYugtN0tSku9CgeRAmTP
+   7KYLFFQZeXnimDoSqxIWC6qX0TzDlD6cMGGa3ehJi1Hgo5DXJ1M5Cu33m
+   90tDV8rSo3lNWyGdys2uab1hJ1WR3C9RkSDYUOZOVFdCW6ryIon75pWFh
+   eVEfKR5dbDxj1ByQ2Nq+llHWA3gU3vwGWkF9dOfkx3wSfq7dIu3hG2Taj
+   l45J333yqpuc5pxRzxpZmgkP7BGJ8i8da731w0X6vJmS4xfSIxvdod7Hf
+   /o7BYGjzWgvmqAGWkILKLIquqeMDVRkwgX2PIYXw3NuDdfBxRWJoVkwMn
+   w==;
+X-CSE-ConnectionGUID: wpyP5nceSECCXoBDB1lYWA==
+X-CSE-MsgGUID: Elo7CIPHSSCPc2UgYirsLA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6636345"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6636345"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:34:48 -0800
+X-CSE-ConnectionGUID: KYb/gGEIQ8ajBcIlc79FlA==
+X-CSE-MsgGUID: 1bqiJptOTme6tMQ4blovDQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17737952"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 16:34:47 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 16:34:46 -0800
+Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 16:34:46 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.64) by
+ edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 17 Dec 2026 16:34:46 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yCt1Q+ToWb32KBJNBvaXwt8OsCD1VJx6Qd+MF+pG7QwFf+SZPuCDhAoT0jm42t+GEtIJGWo/xnymUBGx2SjKddkGy9PngIBfNdSdlfH7NriDRQVqmUCVHrIU5cqmV6yVCqDy+RpGQSmd31AQgySTwa17zWgmhBpxDfkv0cZztswv3QVR2TpKxrkRd/RYmMNCme6xcTDyJz9x743O8QNQuci9xpgA1jYe7phAJiki/oOtJ0fO0KI8jb6N5XX8P8TU/8fv7b32InKVeH8mHXA9oVeMthHs8Phnp42c80396P5O/jVTVpmYbuxc2zox76IbQbHDtjkcE3Hb/Qg+QB7HtA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=W9DSLjsD0JtIV+bgtjgpVoCWJM88SfBxOJgSD8HjvQI=;
+ b=ynU6twkBEwljvGMPxHPhbnWrwNQ1m6EBcK/uGLjKmmEaX+srep+GnFLRHaOLSFaiTsAlf/N160J34xiho9TR6mylCLYdIBN92RxinIHpGqFaJSm/mDARGSz/fRbQL98WANYVxzdS0Kic5Knnw6ntKWsTAUgW0dbqfS14TEfC+r+VFsRAWnAkSGG/54UDz7h9XGZSrsFin4RR/FoYSGPZhOVueGYcvja0TQjjIhmi1MG5IWLxh2cwzPPQ0bvdSj7VMCvBNejOLH5AgaKdJ9+YtfsXVoJx+gazTqWplnNs6iHljTqlLnJDujwiUqfUarI30LgcfIVHr3Ok6xUpKMColQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com (2603:10b6:303:95::23)
+ by DS6PR11MB787091.namprd11.prod.outlook.com (2603:10b6:8:4c5::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Fri, 18 Dec
+ 2026 00:34:37 +0000
+Received: from CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd]) by CO1PR11MB4787.namprd11.prod.outlook.com
+ ([fe80::e7eb:a872:53d1:21fd%4]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 00:34:36 +0000
+Date: Thu, 17 Dec 2026 16:34:34 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Baoli Zhang <baoli.zhang@linux.intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
+	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+	<thomas.hellstrom@linux.intel.com>, <rodrigo.vivi@intel.com>,
+	<himal.prasad.ghimiray@intel.com>, <arvind.yadav@intel.com>,
+	<matthew.auld@intel.com>, <airlied@gmail.com>, <simona@ffwll.ch>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH] drm/xe: Fix NULL sg table dereference when binding a
+ DONTNEED VMA
+Message-ID: <ayR/mkc7vzeVtx61@gsse-cloud1.jf.intel.com>
+References: <20261217013224.2207406-1-baoli.zhang@linux.intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217013224.2207406-1-baoli.zhang@linux.intel.com>
+X-ClientProxiedBy: BY1P220CA0008.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:59d::16) To CO1PR11MB4787.namprd11.prod.outlook.com
+ (2603:10b6:303:95::23)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,177 +136,258 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PR11MB4787:EE_|DS6PR11MB787091:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5834b334-92eb-4e00-d5f0-08df5c9eb1c1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|56012099006|11063799006|5023799004|6133799003|18002099003|22082099003|260925022911599003|260925021911599003|260925021311599003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|261022075727099003|261021135927099003|261028144727099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: +75Fu+gfc1jkOp0Z5DgH604v7XgXCHWPDExxePgzCPKGPlqZVGq+aUcFhFQ1llZEC0FZHeidNEbQhNCQ4tiQfULc6Tt3yYsm/YIyJVcystZHOSENOK3ZXBDs0f78BXKtSayTEQ9ibr1XbrvnGp1GL1pc3zWwlLOuDJEEWC4pI+8QCmggB4z5rXl13UtNWzy26bxMH2AHXkjuQoE4VSheECRXlbsQ2SfR7hBjxU+zHy4UeH9R9OtRU16PzIZFeTTB0iZoxBth5jrBxf8K69dVjDobsj+AdGjWLoepN/gfsQZdFnfJuANUWMF0qcVvH0eDgayTZ7fSpbX6F8EKLyNRRdfq1cOh+7/b7pOC4fIpCuYx5O/bY7SjENXUJxJ1PmdzA4EN5FQViwCRqcH9Ctw0VcvnJbUbVcXI2xXIpjaIacT6XAWAC4vurB8e8zbCgU/J8Ai8/nU8iJQB3mdhDV1nPrfHS1bW9Xsbt5nXqgpqytvaq+Ms4v4Jtz6ccVQRztpbkHa6DGUEjzmF9EfvLesMr8XtTtle9ynUxDOJnOwxCu1jf18jFPw9Yi0PexiXOvQXHn52IU60q/ipD8GhTIefOxHeSGN1hna2O7xEi5rxaVa+b3gXVj+v47lkP76ygtOIGLKUuJ9BSOk/vygJIrAGF/BiFhMWhBw9V22cBueN0AM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4787.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(56012099006)(11063799006)(5023799004)(6133799003)(18002099003)(22082099003)(260925022911599003)(260925021911599003)(260925021311599003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(261022075727099003)(261021135927099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?NjCuGJf8jdSS144HKXVw3F3+3rfrSCzrdSXOnswudqAB1epWWOm23Xekjb8c?=
+ =?us-ascii?Q?wlBVUrxnQ1bmv+MACCDyvfO/+X6H6eKEIG6U4Lum5oJlpjqf/wZucbeP+PWa?=
+ =?us-ascii?Q?myAmHlTHNGMsbHnK4j8EQPj1fpamNYaRZQWt/ivC7OO9WGKlvtEsarWQtXee?=
+ =?us-ascii?Q?8geAwxAIhacsFkbJmkzTsgPSfRPtQVykIzMsYu8+jnVnXAJWg1/vPx0onQ61?=
+ =?us-ascii?Q?krhbtga2Bp5IxpIjTloZe5+lOgHqRA8bWGYGBdoxnAEv1+EQui22QJ9N49wS?=
+ =?us-ascii?Q?ZK52qptiboFO57YJyhVwzJ96MGjaNhuBxrK4f+FPnz//c1CkelxQmie7QEg/?=
+ =?us-ascii?Q?fsRL9PVThwF2VkchhEeZxHzgR/zcnuTLdTE+S/3ghaVi7hoSQE8xTtX+fpJX?=
+ =?us-ascii?Q?7DCfq6eccN8wKk98pv0VEPXe/z+/xkLZKtvMyLl+ZCLWF60NzQabGEemlx/j?=
+ =?us-ascii?Q?9vdQpNzrs6j4pNXm4B3UtfqVPpYTajAunP48FSVZ9ZkLVKmSes3i2Rljv2a9?=
+ =?us-ascii?Q?VkWbHDRBqKXym6hh8Z0IB5SUv9egjiw04EkFWsUQENBejLrn3BxSibk3DVwM?=
+ =?us-ascii?Q?EmtsLh6dN38Bdh4a9A0STKf20vPgcey76NjJoY8m2J5UB13LOsTqZ5NwZWQI?=
+ =?us-ascii?Q?m3bQnxZxdke45hS9TuTcDeEVyGVE/nKBj2MlEk+/FXqswcGed3mb36g6TiKq?=
+ =?us-ascii?Q?t9bG7Oi4O7CD6OIecIP25rzqitZhGJqrtUDLO7gVLbm69yiaWHZKL36LNVVP?=
+ =?us-ascii?Q?ZbFlX3uNAEwThbswsyPhc40pPDdZMTIzGMt7ljAPwgNuRxzitB3KVI8Rwi9S?=
+ =?us-ascii?Q?LbPeRJKdKjCaUPngCXnpd97aOwgxQynScEYFHFKilgLOymfx93QA/nnfMY4W?=
+ =?us-ascii?Q?t2NWA+Es0J3L7vW1NCGfF3gv9e5zfkK5lIKTX4frMjzmbH0iV1YcE55oQSvm?=
+ =?us-ascii?Q?yGGDGGqLwKDXYNwpbL+y1KzVBhNebeu+O7TS/7TgI4GvFkMFtxzP83phXOe2?=
+ =?us-ascii?Q?5kxNzyhVHWOK1XAHEg7gFFCH/MVElWESSxa3ucKaGftoILOL8iR2+aYw7Qli?=
+ =?us-ascii?Q?bUYiQmu46e2PENtg7O1oXKf5Qxh0ZrIodlpTY5TPHFPNtnyw2IxXRLObt5jz?=
+ =?us-ascii?Q?JrL6z7ea9Att7IADxR0ToLdjplTXo4FF1+tZE1IOJ1+0sqobTp2RsMu96+8H?=
+ =?us-ascii?Q?H/TWFWfUPr5ZwCVl7UADdCb89v8FHk3noZhbCPRPLxcqraDD89PtTQltMr5q?=
+ =?us-ascii?Q?12kkAutZ49bck9MHRKC8eDdbjFp99JnabDjwpOjzRxEhH0AonFQhRjV4E6Ue?=
+ =?us-ascii?Q?wP69hQv84Yd6ypCwilgCudyPfddoEaeQBMlg8fL+WNvYDQK3mHVOWaEb+zGf?=
+ =?us-ascii?Q?Q2XNzyRBssv0VFlkoxBknnlv+/W7uAAiTJ3GDSV00ZKYRIUKw0juxpIJX+Da?=
+ =?us-ascii?Q?7gZ/lPMfVEJ7A+iBjEjCi09PqeUpZVJcr7VWJhqbrPQY7IaCEzkBWRONeI/2?=
+ =?us-ascii?Q?XhkqiyUNNFYWt1FchvM/Ci0dAE1jvcjvPbXNCpsJ3sl2eOkif7U1aPJB4dyo?=
+ =?us-ascii?Q?8cwTSwWNFMIzgxI/Sn0o7Z8l5w9j6UAdmY8277Mnj4ewAJZOYa7b4yJmBLoA?=
+ =?us-ascii?Q?vVVtXmw+dtDJUif58C5Hsl1RNLrclQnorIQ9L3WgKFZeANd1ylYu7CLJSoJ6?=
+ =?us-ascii?Q?4DKBXBTf1T/jjnZQgxTGmLq4reqGooDDJK65VLfjtVYwOU8XG9DZDPZXVzmO?=
+ =?us-ascii?Q?aWQmkmZnaYLvGxfBqKNjjEIvw/Z7rJY=3D?=
+X-Exchange-RoutingPolicyChecked: TDY+/7fQLTXp9ZpdJ6nvhYcvcJUDEolzNirJT5UVGIexwUwmLuyKE097O3KHCp9n2MfVklWdXZRI1aeet2ld7KglOSS2v9FbEtGRa0RZ0xhznhemDdpBhxjEGkqUgOsa5EXM+Dyb9xAwONlEhK/LOzC8wBP+LQBermT5vDGY0fmGo566PEM//ETbe2ZxFkVZm5ucUS8fNhcc4rsnmrYwslgcQP4SEPPLI2MrPInBMGewGp8Nb0NasEzRcwttJtzNp55Ro7LWzxLkgonFZ5ods3+j+z5GNi1tUUZiOM9XyUrYeP6uRilqoxkZDQj6q0zeu1dWjQOLmTK6Zfoel7KRrQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5834b334-92eb-4e00-d5f0-08df5c9eb1c1
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4787.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 00:34:36.8720
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: umPY/uu273vyCnoCjjNeY/WmMFVDsmvDTPEG0qjGuWloQtxs40fLKHU26mju8UdUU/RfBnC5F+DvxdQy0twO/A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB787091
+X-OriginatorOrg: intel.com
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Thu, Dec 17, 2026 at 09:32:24AM +0800, Baoli Zhang wrote:
+> Syzkaller hit a WARNING followed by a NULL pointer dereference in
+> xe_pt_stage_bind() on a Nova Lake integrated GPU. It can be reproduced
+> by binding a system memory BO, running the shrinker with
+> "echo 2 > /proc/sys/vm/drop_caches", marking the BO's range DONTNEED
+> with DRM_IOCTL_XE_MADVISE, and then unbinding part of that range:
+> 
+>   WARNING: drivers/gpu/drm/xe/xe_res_cursor.h:219 at xe_pt_stage_bind+0x1d31/0x20e0 [xe], CPU#1: xe275-repro/3494
+>   ...
+>   Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
+>   KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+>   RIP: 0010:xe_pt_stage_bind+0x1b0d/0x20e0 [xe]
+>   Call Trace:
+>    bind_op_prepare+0x345/0xae0 [xe]
+>    op_prepare+0x941/0xab0 [xe]
+>    xe_pt_update_ops_prepare+0x3ab/0x650 [xe]
+>    ops_execute.part.0+0x2cf/0x1cc0 [xe]
+>    ops_execute+0x2f0/0x470 [xe]
+>    vm_bind_ioctl_ops_execute+0x39a/0x770 [xe]
+>    xe_vm_bind_ioctl+0x1ebc/0x2460 [xe]
+>
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 0
+Can we get an IGT for this?
+ 
+> The shrinker moves the idle BO from XE_PL_TT to XE_PL_SYSTEM and unmaps
+> its sg table. The partial unbind is a remap, and the new prev and next
+> VMAs inherit the DONTNEED attribute. Since commit 23fb2ea56cb4f
+> ("drm/xe/madvise: Track purgeability with BO-local counters"),
+> vma_lock_and_validate() doesn't validate the BO of a VMA that is not
+> WILLNEED, so the BO stays in XE_PL_SYSTEM without an sg table.
+> xe_pt_stage_bind() only skips the sg walk for a purged BO, and passes
+> the NULL sg table to xe_res_first_sg().
+> 
+> vma_lock_and_validate() looks at the VMA's attribute, not at the BO's
+> state, so this also happens when another VMA keeps the BO itself
+> WILLNEED.
+> 
+> Fix this by clearing the PTEs in xe_pt_stage_bind() when a VMA that is
+> not WILLNEED is bound to a BO in XE_PL_SYSTEM, as is already done for a
+> purged BO on a non-scratch VM. The move to XE_PL_SYSTEM marked the BO
+> evicted, so these VMAs are rebound to its pages once it is validated
+> again. Scratch PTEs can't be used instead: pte_encode_vma() sets
+> XE_PTE_NULL only for a purged BO.
+> 
+> Fixes: 23fb2ea56cb4f ("drm/xe/madvise: Track purgeability with BO-local counters")
+> Cc: stable@vger.kernel.org # v7.2+
+> Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
+> ---
+> Tested on a Nova Lake (NVL-H, 8086:d742) RVP with a v7.3.7 based KASAN
+> kernel: without this patch, the reproducer below hits the WARNING and
+> the oops above every time. A variant that also maps the BO at a second
+> address and leaves that VMA WILLNEED, so that the BO itself stays
+> WILLNEED, hits them too. With this patch, both pass three runs each, and
+> so does the reproducer on a fault-mode VM.
+> 
+> Also with this patch: a test that marks the remnants WILLNEED again
+> after the unbind and writes to them with MI_STORE_DWORD_IMM finds every
+> value at the right offset in the BO, so the cleared range is rebound to
+> the BO's pages on the next exec. 960 runs of the reproducers and that
+> test in 4 parallel loops passed with nothing in dmesg. The IGT
+> xe_madvise, xe_vm, xe_exec_store, xe_exec_basic, xe_exec_fault_mode,
+> xe_exec_compute_mode, xe_exec_threads and xe_waitfence subtests (436 in
+> all; xe_evict skips on this GPU) give the same results with and without
+> this patch. Build tested on v7.4-rc7 with allmodconfig and W=1.
+> 
+> Reproducer, run as root (error handling trimmed):
+> 
+> 	int fd = open("/dev/dri/renderD128", O_RDWR);
+> 	struct drm_xe_vm_create vc = {};
+> 	ioctl(fd, DRM_IOCTL_XE_VM_CREATE, &vc);
+> 
+> 	struct drm_xe_gem_create gc = {
+> 		.size = 0x10000,
+> 		.placement = 1 << 0,		/* system memory */
+> 		.cpu_caching = DRM_XE_GEM_CPU_CACHING_WC,
+> 	};
+> 	ioctl(fd, DRM_IOCTL_XE_GEM_CREATE, &gc);
+> 
+> 	struct drm_xe_vm_bind b = {
+> 		.vm_id = vc.vm_id, .num_binds = 1,
+> 		.bind = { .obj = gc.handle, .range = 0x10000,
+> 			  .addr = 0x1a0000, .op = DRM_XE_VM_BIND_OP_MAP },
+> 	};
+> 	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
+> 
+> 	/* Shrink the idle BO: XE_PL_TT -> XE_PL_SYSTEM, sg table unmapped */
+> 	sleep(1);
+> 	int dc = open("/proc/sys/vm/drop_caches", O_WRONLY);
+> 	write(dc, "2", 1);
+> 
+> 	__u32 retained = 0;
+> 	struct drm_xe_madvise ma = {
+> 		.vm_id = vc.vm_id, .start = 0x1a0000, .range = 0x10000,
+> 		.type = DRM_XE_VMA_ATTR_PURGEABLE_STATE,
+> 		.purge_state_val.val = DRM_XE_VMA_PURGEABLE_STATE_DONTNEED,
+> 		.purge_state_val.retained_ptr = (uintptr_t)&retained,
+> 	};
+> 	ioctl(fd, DRM_IOCTL_XE_MADVISE, &ma);
+> 
+> 	/* Unbind the middle: the prev/next remnants get bound */
+> 	b.bind = (struct drm_xe_vm_bind_op){ .range = 0x4000,
+> 		.addr = 0x1a4000, .op = DRM_XE_VM_BIND_OP_UNMAP };
+> 	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Please convert this into an IGT.
 
-- [Medium] The patch makes vxlan_igmp_join() return -EAFNOSUPPORT for an
-  IPv6 group when vn6_sock is NULL (an external or vnifilter device…
-- [Medium] The commit message says that when the first per-VNI join
-  fails, vxlan_multicast_join_vnigrp() runs its rollback loop with vgood…
-
---
-
-vxlan: fix NULL deref when joining a group without a socket
-
-This patch adds NULL checks for vn4_sock and vn6_sock in vxlan_igmp_join()
-and vxlan_igmp_leave(). A join now returns -EAFNOSUPPORT when the socket
-for that address family is missing, and a leave returns 0. This fixes a
-NULL dereference under ipv6.disable=1 when an external or vnifilter device
-uses an IPv6 multicast group.
-
-> diff --git a/drivers/net/vxlan/vxlan_multicast.c b/drivers/net/vxlan/vxlan_multicast.c
-> index a5ef6f66f00d4..6341cf3da44d7 100644
-> --- a/drivers/net/vxlan/vxlan_multicast.c
-> +++ b/drivers/net/vxlan/vxlan_multicast.c
-
-[ ... ]
-
-> @@ -38,6 +41,9 @@ int vxlan_igmp_join(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
->  	} else {
->  		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
+> 
+>  drivers/gpu/drm/xe/xe_pt.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+> index aeeac0f1ab83e..fc1b36f49f55c 100644
+> --- a/drivers/gpu/drm/xe/xe_pt.c
+> +++ b/drivers/gpu/drm/xe/xe_pt.c
+> @@ -857,8 +857,21 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
 >  
-> +		if (!sock6)
-> +			return -EAFNOSUPPORT;
+>  	xe_walk.target_leaf_level = xe_pt_target_leaf_level_from_bo(xe, vma);
+>  	xe_walk.needs_64K = (vm->flags & XE_VM_FLAG_64K);
+
+Shouldn't we just treat this like if the BO is purged, either way the BO
+isn't validated...
+
+e.g., rough patch (I'd make is_purged_or_dontneed a proper helper in
+xe_bo.h though).
+
+diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
+index 42b3fb544861..a2b14b581075 100644
+--- a/drivers/gpu/drm/xe/xe_pt.c
++++ b/drivers/gpu/drm/xe/xe_pt.c
+@@ -445,6 +445,11 @@ xe_pt_insert_entry(struct xe_pt_stage_bind_walk *xe_walk, struct xe_pt *parent,
+        return 0;
+ }
+
++static bool is_purged_or_dontneed(struct xe_bo *bo)
++{
++       return bo && (xe_bo_is_purged(bo) || xe_bo_madv_is_dontneed(bo));
++}
++
+ static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+                                   struct xe_pt_stage_bind_walk *xe_walk)
+ {
+@@ -459,7 +464,7 @@ static bool xe_pt_hugepte_possible(u64 addr, u64 next, unsigned int level,
+                return false;
+
+        /* null VMA's and purged BO's do not have dma addresses */
+-       if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
++       if (xe_vma_is_null(xe_walk->vma) || is_purged_or_dontneed(bo))
+                return true;
+
+        /* if we are clearing page table, no dma addresses*/
+@@ -494,7 +499,7 @@ xe_pt_scan_64K(u64 addr, u64 next, struct xe_pt_stage_bind_walk *xe_walk)
+                return false;
+
+        /* null VMA's and purged BO's do not have dma addresses */
+-       if (xe_vma_is_null(xe_walk->vma) || (bo && xe_bo_is_purged(bo)))
++       if (xe_vma_is_null(xe_walk->vma) || is_purged_or_dontneed(bo))
+                return true;
+
+        xe_res_next(&curs, addr - xe_walk->va_curs_start);
+@@ -594,7 +599,7 @@ xe_pt_stage_bind_entry(struct xe_ptw *parent, pgoff_t offset,
+                struct xe_res_cursor *curs = xe_walk->curs;
+                struct xe_bo *bo = xe_vma_bo(xe_walk->vma);
+                bool is_null_or_purged = xe_vma_is_null(xe_walk->vma) ||
+-                                        (bo && xe_bo_is_purged(bo));
++                                        is_purged_or_dontneed(bo);
+                bool is_vram = is_null_or_purged ? false : xe_res_is_vram(curs);
+
+                XE_WARN_ON(xe_walk->va_curs_start != addr);
+@@ -818,7 +823,7 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
+         * For non-scratch VMs, we force clear_pt=true so leaf PTEs become completely
+         * zero instead of creating a PRESENT mapping to physical address 0.
+         */
+-       if (bo && xe_bo_is_purged(bo)) {
++       if (is_purged_or_dontneed(bo)) {
+                is_purged = true;
+
+                /*
+
+Matt
+
 > +
-
-[Severity: Medium]
-
-This avoids the oops. Do the callers that now get -EAFNOSUPPORT leave
-committed state behind?
-
-vxlan_vni_update_group() changes the FDB entry, the stored group and the
-old membership before it tries the join:
-
-drivers/net/vxlan/vxlan_vnifilter.c:vxlan_vni_update_group() {
-    ...
-	ret = vxlan_update_default_fdb_entry(vxlan, vninode->vni,
-					     oldrip, newrip, ...);
-	...
-	if (group) {
-		memcpy(&vninode->remote_ip, group, sizeof(vninode->remote_ip));
-	...
-			ret = vxlan_igmp_leave(vxlan, &old_remote_ip,
-					       0);
-	...
-			ret = vxlan_igmp_join(vxlan, &vninode->remote_ip, 0);
-			...
-			if (ret)
-				goto out;
-	...
-out:
-	return ret;
-}
-
-The out path does not restore any of this.
-
-vxlan_vni_add() has already put the node into vg->vni_hash, vg->vni_list
-and the socket VNI hash. It also sends the notification whatever err is:
-
-	err = vxlan_vni_update_group(vxlan, vninode, group, true, &changed,
-				     extack);
-
-	vxlan_vnifilter_notify(vxlan, vninode, RTM_NEWTUNNEL);
-
-	return err;
-
-So under ipv6.disable=1, "bridge vni add vni N group ff05::1 dev vxlan0" on
-an up device returns -EAFNOSUPPORT to the requester. Listeners still get
-RTM_NEWTUNNEL, and later dumps still show the VNI.
-
-vxlan_changelink() works the same way. It calls vxlan_config_apply() first,
-then returns join_err from vxlan_multicast_join() without reverting the
-config.
-
-Once the IPv6 group is stored, every later "ip link set vxlan0 up" fails
-with the same -EAFNOSUPPORT through
-vxlan_open()->vxlan_multicast_join()->vxlan_multicast_join_vnigrp(). The
-device stays down until someone removes or changes that VNI.
-
-The commit message relies on this leftover state:
-
-  vxlan_vni_update_group() stores vninode->remote_ip before joining so a
-  subsequent stop, delete, or group update calls vxlan_igmp_leave().
-
-Would it be better to reject an IPv6 group before anything is committed?
-For example, vxlan_process_vni_filter() and vxlan_nl2conf() or
-vxlan_config_validate() could check ipv6_mod_enabled() and point
-NL_SET_BAD_ATTR at the group attribute.
-
-The missing unwind predates this patch, and other join errors such as
--ENOBUFS can reach it too. With this patch, though, the error is
-deterministic for this configuration.
-
-[Severity: Medium]
-
-The commit message also says:
-
-  vxlan_multicast_join_vnigrp() runs its rollback loop when the first join
-  fails (vgood is NULL), ... Returning 0 lets those callers continue
-
-Is that rollback safe to run? Before this patch this configuration oopsed.
-Now it runs the rollback every time the device is brought up:
-
-drivers/net/vxlan/vxlan_multicast.c:vxlan_multicast_join_vnigrp() {
-    ...
-		ret = vxlan_igmp_join(vxlan, &v->remote_ip, 0);
-		if (ret == -EADDRINUSE)
-			ret = 0;
-		if (ret)
-			goto out;
-		vgood = v;
-	}
-out:
-	if (ret) {
-		list_for_each_entry_safe(v, tmp, &vg->vni_list, vlist) {
-			...
-			vxlan_igmp_leave(vxlan, &v->remote_ip, 0);
-			if (v == vgood)
-				break;
-		}
-	}
-    ...
-}
-
-If the first multicast VNI fails, vgood stays NULL and the loop never
-breaks. vxlan_igmp_leave() is then called for every multicast group in
-vni_list. That includes IPv4 groups after the failing entry, which were
-never joined.
-
-vni_list is sorted by VNI. So under ipv6.disable=1 this happens every time
-the lowest-numbered multicast VNI has an IPv6 group.
-
-The loop also counts a join that returned -EADDRINUSE as a success. The
-rollback then leaves that group without the vxlan_group_used() check that
-vxlan_multicast_leave_vnigrp() does.
-
-Two vnifilter devices with the same dst_port and flags share one vxlan_sock
-through vxlan_find_sock(). Can the rollback on device B call
-ip_mc_leave_group() on that shared socket and drop an IPv4 membership that
-a running device A joined? A would then silently stop receiving multicast
-BUM traffic for that group.
-
-vxlan_multicast_join() also joins cfg->remote_ip before it calls
-vxlan_multicast_join_vnigrp(). It does not leave that group when the
-per-VNI joins fail:
-
-	if (cfg->flags & VXLAN_F_VNIFILTER)
-		return vxlan_multicast_join_vnigrp(vxlan, cfg);
-
-The error path in vxlan_open() only calls vxlan_sock_release(), and on a
-shared socket that just drops a reference. Does the cfg->remote_ip
-membership then stay until the shared socket is closed?
-
-The rollback logic predates this patch. However, the commit message treats
-it as a safe path, and this configuration now reaches it on every bring-up.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/57fbe990-2291-4680-8434-0aa6900062da%40gmail.com
+> +	/*
+> +	 * Binding a VMA that isn't WILLNEED, such as a remap remnant of a
+> +	 * DONTNEED VMA, doesn't validate the BO. If the shrinker or an
+> +	 * eviction moved the BO to system memory, it has no pages to map:
+> +	 * clear the PTEs.
+> +	 */
+> +	if (bo && !is_purged &&
+> +	    vma->attr.purgeable_state != XE_MADV_PURGEABLE_WILLNEED &&
+> +	    xe_bo_is_mem_type(bo, XE_PL_SYSTEM))
+> +		clear_pt = true;
+> +
+>  	if (clear_pt) {
+>  		xe_assert(xe, !range);
+> +		xe_walk.clear_pt = true;
+>  		curs.size = xe_vma_size(vma);
+>  		goto walk_pt;
+>  	}
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> 2.43.0
+> 
