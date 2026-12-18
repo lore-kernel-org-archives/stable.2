@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797557322;
-	b=Sn96fjk3Kl7yAyl/qT9Sl+YscG6HgvN5/9wDAczODdcN8eCY1VVE1xpvb2gu4iZIw+h5
-	 x0oMz6nZWS1Qc1Uyob1KzH4tCu6cifo8XD0vAraZijAj+9PUx4Y8w5hfSoyJsLfAmg1CF
-	 n0+JvX83xuMGGomyUju+TZ2Y2Eq5JipFlYn5NbdEsKWnXGRUvEVVUSDCu5uSpP6GCk3YS
-	 6wV4XZ3qFf63l2ekmEttxcOUltTD6qgypD4wocLGl0Flu13kYEvvdn/68gXZNqbwuLT8W
-	 ppZpI6OB7eEdp0Q69hU++A1mw5OfoAyKUci9KsikN6seR9IhBvhCdXP9jDVog2h9tFg==
+	t=1797557323;
+	b=w/fOZQ+2BaTL9Lq1nMiL5uieLxcWDF8y4V6zk8ZVTO9egBwQLo40PScm5H7ZjadYMOf5
+	 c7uraatvQUfDRCEJ8GaoWKg25TOUdob81W31MQ1qIskTfMyPnHswJxOkqfUAjvDX2LpLN
+	 gCVv1VY0S6C/34SVtBvrNgiJk5x9bIGFhM1WkP9QpNkqOy3Dgv7LHRw+QebVUWk8RbJAL
+	 GExHdIm3j30bT99HiqdK4z9YdTBxeaXnRLDRuinq1Pr1RrRFdCaucvEqBjX4zLd0+BijF
+	 JqYKZ3dpZbPNSG4A92sAEbhZra5yswyJ+bLkQ6LhVkz5Ew2+omWYUG1INFr9/uHzGLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797557322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797557323;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kd3AV8jGxDqplcZUuy2ic5RAyclSnPlJiTfJ3jCaak0=;
-	b=j2e2bbGFWZMpfp+oIos+4qOJg3LEXybGBPX/x5rUDok8Orvj/rjCnFtyE8UDWKkvVbew
-	 tvyF9Ge/mJZF/7qi8YtX88eGLppW7TkG5bGnWaq3lIdttLqUthtIwoblMWOBTqWfNUTz0
-	 RVd1sGlyytL1KQmyUljTCHI5KVTSBvC8k/HDImD/JiOsCOCGnG4hLCvobWjD7SKPyOUSC
-	 BsUZUkIw0i3Vaxc3aQKC1kH3MyDXZu8vICVBSgXRc63RMbu1XoTizQqlZGjNuIoXFq5M6
-	 cg4o6PLiewt3s+LScdHuD8/00SBgRmMaXfYexBp4wyuVZxyQmKOdcO7MtROjN4JYhVQ==
+	bh=DoHv1JbqF4dddSDdW2Vq68oXrvi+6Kt/oBBDw5vkd9A=;
+	b=UW93MOc4vspd3N3yFoTOTfcjiqWHP79kxUA5/jlFYoEAacjKpAArKjAX9k1a2Sw8o5nh
+	 yiQUyatrYQpPxWRrq9nMJgoEEEPk95tQ/K2kgZqzU9T/R80r33oyT2i7dcBU3LtlboVD2
+	 al0fIo/xkdY6hS0DRchxk+bqFsj5xIPqIsmB6PtAG7hxvdjA6oF9QOBE6qJsuAzmnsmRn
+	 dNhwlPsoAatuBkBRfYdC8EJMoOS7HEEBTKQZXwc8Ud0W6SOSaQxwtZ5zKdR8+bWqjZj6S
+	 eqQYSC9dpZCiKkeeW9EfI35RHWb6SfOdKlr5dbeMevAMwbxW3yn/Km7JsTKkcg1fVPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUdKM7bh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DH/OiTsi";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D120606A31D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 01:28:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6449606A31D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 01:28:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUdKM7bh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 899091F000D9;
-	Fri, 18 Dec 2026 01:28:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH/OiTsi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D52E1F000DA;
+	Fri, 18 Dec 2026 01:28:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797557322;
-	bh=kd3AV8jGxDqplcZUuy2ic5RAyclSnPlJiTfJ3jCaak0=;
+	s=k20260515; t=1797557323;
+	bh=DoHv1JbqF4dddSDdW2Vq68oXrvi+6Kt/oBBDw5vkd9A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dUdKM7bhCCMzIQnd/y6jVooW4ea3F7FY3isbB0oPyCSzFfx1gHqtQj23cR+K5wjth
-	 hRkTGlAXVl04yZ/cq1KF4nzXBL3vBqRpqNy53x7553WIMk5yHZw8AcSb9we+KPDVXI
-	 evQKY2tkGhAR3mc2b7jS7P1UGQs/z6r549jSdBSQfMNsRfXIXMhP3Cd1tSHfWGhhV7
-	 czHM4JVCxTgLOIURD28+FzFxiyqE8oJ37LbKRbimI7O2Mo7r93O+kVD1RvZWQ/WC30
-	 /cSnpKl82d2AYCI/SYF9Vh8qQVACqOYyfBxvT/ZmxwMR0bvkV4Ed7gKkEPwPtPW4Ea
-	 ZY63sNok9hLIA==
+	b=DH/OiTsiORFp5GFFxyUzKiEJjpmxRQlWrjyxT03UFIpoa+9h795yuSDKeCgTgeJ5p
+	 /QYyg9vJ/YW61GQXtDSpgqxTl3N8ASHuwPk2jXTgVO1x6HXXmxrtpoIReof/4XilJf
+	 Q2LX4B2sjJrd6UwYzn3eYp2VgIVQd+zlO320S6RjVzyjGpM1pZGG/7KH0HgaK4JKtb
+	 1By3rvz0BOrdh/ynmHAaYZvi9EK39+rIzFj9jxkZrJRAijlPyoUK5+DD2quMWARRFA
+	 VJOsV8KSeVzPGbKwcyk1o9kHs07RW0b2d2AB/3qaPCxeok707Lckt1gE5R1eL+tTyh
+	 b37SBJ6PUOu3Q==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: William Tu <witu@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
+Cc: Tariq Toukan <tariqt@nvidia.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	Alice Mikityanska <alice.kernel@fastmail.im>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 7/8] net/mlx5e: Conditionally create async ICOSQ
-Date: Thu, 17 Dec 2026 20:28:33 -0500
-Message-ID: <20261218012815.1680477-7-sashal@kernel.org>
+Subject: [PATCH 6.18.y 8/8] net/mlx5e: XSK, Fix unintended ICOSQ change
+Date: Thu, 17 Dec 2026 20:28:34 -0500
+Message-ID: <20261218012815.1680477-8-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218012815.1680477-1-sashal@kernel.org>
 References: <2026121636-brittle-excusably-1ece@gregkh>
@@ -63,253 +65,153 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: William Tu <witu@nvidia.com>
+From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit abed42f9cd809bf790c415c86f6dc41a3f69c91b ]
+[ Upstream commit 0da1dba72616b178a64a762a235a24e9899e495d ]
 
-The async ICOSQ is only required by TLS RX (for re-sync flow) and XSK
-TX. Create it only when these features are enabled instead of always
-allocating it. This reduces per-channel memory usage, saves hardware
-resources, improves latency, and decreases the default number of SQs
-(from 3 to 2) and CQs (from 4 to 3). It also speeds up channel
-open/close operations for a netdev when async ICOSQ is not needed.
+XSK wakeup must use the async ICOSQ (with proper locking), as it is not
+guaranteed to run on the same CPU as the channel.
 
-Currently when TLS RX is enabled, there is no channel reset triggered.
-As a result, async ICOSQ allocation is not triggered, causing a NULL
-pointer crash. One solution is to do channel reset every time when
-toggling TLS RX. However, it's not straightforward as the offload
-state matters only on connection creation, and can go on beyond the
-channels reset.
+The commit that converted the NAPI trigger path to use the sync ICOSQ
+incorrectly applied the same change to XSK, causing XSK wakeups to use
+the sync ICOSQ as well. Revert XSK flows to use the async ICOSQ.
 
-Instead, introduce a new field 'ktls_rx_was_enabled': if TLS RX is
-enabled for the first time: reset channels, create async ICOSQ, set
-the field. From that point on, no need to reset channels for any TLS
-RX enable/disable. Async ICOSQ will always be needed.
+XDP program attach/detach triggers channel reopen, while XSK pool
+enable/disable can happen on-the-fly via NDOs without reopening
+channels. As a result, xsk_pool state cannot be reliably used at
+mlx5e_open_channel() time to decide whether an async ICOSQ is needed.
 
-For XSK TX, async ICOSQ is used in wakeup control and is guaranteed
-to have async ICOSQ allocated.
+Update the async_icosq_needed logic to depend on the presence of an XDP
+program rather than the xsk_pool, ensuring the async ICOSQ is available
+when XSK wakeups are enabled.
 
-This improves the latency of interface up/down operations when it
-applies.
+This fixes multiple issues:
 
-Perf numbers:
-NIC: Connect-X7.
-Test: Latency of interface up + down operations.
+1. Illegal synchronize_rcu() in an RCU read- side critical section via
+   mlx5e_xsk_wakeup() -> mlx5e_trigger_napi_icosq() ->
+   synchronize_net(). The stack holds RCU read-lock in xsk_poll().
 
-Measured 20% speedup.
-Saving ~0.36 sec for 248 channels (~1.45 msec per channel).
+2. Hitting a NULL pointer dereference in mlx5e_xsk_wakeup():
 
-Signed-off-by: William Tu <witu@nvidia.com>
+[] BUG: kernel NULL pointer dereference, address: 0000000000000240
+[] #PF: supervisor read access in kernel mode
+[] #PF: error_code(0x0000) - not-present page
+[] PGD 0 P4D 0
+[] Oops: Oops: 0000 [#1] SMP
+[] CPU: 0 UID: 0 PID: 2255 Comm: qemu-system-x86 Not tainted 6.19.0-rc5+ #229 PREEMPT(none)
+[] Hardware name: [...]
+[] RIP: 0010:mlx5e_xsk_wakeup+0x53/0x90 [mlx5_core]
+
+Reported-by: Daniel Borkmann <daniel@iogearbox.net>
+Closes: https://lore.kernel.org/all/20260123223916.361295-1-daniel@iogearbox.net/
+Fixes: 56aca3e0f730 ("net/mlx5e: Use regular ICOSQ for triggering NAPI")
+Tested-by: Daniel Borkmann <daniel@iogearbox.net>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/1768376800-1607672-5-git-send-email-tariqt@nvidia.com
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+Acked-by: Alice Mikityanska <alice.kernel@fastmail.im>
+Link: https://patch.msgid.link/20260217074525.1761454-1-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: 0da1dba72616 ("net/mlx5e: XSK, Fix unintended ICOSQ change")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  drivers/net/ethernet/mellanox/mlx5/core/en.h  |  1 +
- .../mellanox/mlx5/core/en_accel/ktls.c        | 10 ++++-
- .../net/ethernet/mellanox/mlx5/core/en_main.c | 30 ++++++++++-----
- .../net/ethernet/mellanox/mlx5/core/en_txrx.c | 38 ++++++++++---------
- 4 files changed, 50 insertions(+), 29 deletions(-)
+ .../ethernet/mellanox/mlx5/core/en/xsk/pool.c |  4 ++--
+ .../ethernet/mellanox/mlx5/core/en/xsk/tx.c   |  2 +-
+ .../net/ethernet/mellanox/mlx5/core/en_main.c | 24 +++++++++++++------
+ 4 files changed, 21 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-index 2be6ae7b4524f..8783241334ac1 100644
+index 8783241334ac1..2aa1d1e40abfc 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en.h
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-@@ -940,6 +940,7 @@ struct mlx5e_priv {
- 	u8                         max_opened_tc;
- 	bool                       tx_ptp_opened;
- 	bool                       rx_ptp_opened;
-+	bool                       ktls_rx_was_enabled;
- 	struct kernel_hwtstamp_config hwtstamp_config;
- 	u16                        q_counter[MLX5_SD_MAX_GROUP_SZ];
- 	u16                        drop_rq_q_counter;
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls.c
-index e3e57c849436a..1c2cc2aad2b0e 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls.c
-@@ -135,10 +135,15 @@ int mlx5e_ktls_set_feature_rx(struct net_device *netdev, bool enable)
- 	int err = 0;
+@@ -1122,6 +1122,7 @@ int mlx5e_open_locked(struct net_device *netdev);
+ int mlx5e_close_locked(struct net_device *netdev);
  
- 	mutex_lock(&priv->state_lock);
--	if (enable)
-+	if (enable) {
- 		err = mlx5e_accel_fs_tcp_create(priv->fs);
--	else
-+		if (!err && !priv->ktls_rx_was_enabled) {
-+			priv->ktls_rx_was_enabled = true;
-+			mlx5e_safe_reopen_channels(priv);
-+		}
-+	} else {
- 		mlx5e_accel_fs_tcp_destroy(priv->fs);
-+	}
- 	mutex_unlock(&priv->state_lock);
+ void mlx5e_trigger_napi_icosq(struct mlx5e_channel *c);
++void mlx5e_trigger_napi_async_icosq(struct mlx5e_channel *c);
+ void mlx5e_trigger_napi_sched(struct napi_struct *napi);
  
- 	return err;
-@@ -161,6 +166,7 @@ int mlx5e_ktls_init_rx(struct mlx5e_priv *priv)
- 			destroy_workqueue(priv->tls->rx_wq);
- 			return err;
- 		}
-+		priv->ktls_rx_was_enabled = true;
+ int mlx5e_open_channels(struct mlx5e_priv *priv,
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c
+index db776e515b6ad..5c5360a25c641 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c
+@@ -127,7 +127,7 @@ static int mlx5e_xsk_enable_locked(struct mlx5e_priv *priv,
+ 		goto err_remove_pool;
+ 
+ 	mlx5e_activate_xsk(c);
+-	mlx5e_trigger_napi_icosq(c);
++	mlx5e_trigger_napi_async_icosq(c);
+ 
+ 	/* Don't wait for WQEs, because the newer xdpsock sample doesn't provide
+ 	 * any Fill Ring entries at the setup stage.
+@@ -179,7 +179,7 @@ static int mlx5e_xsk_disable_locked(struct mlx5e_priv *priv, u16 ix)
+ 	c = priv->channels.c[ix];
+ 
+ 	mlx5e_activate_rq(&c->rq);
+-	mlx5e_trigger_napi_icosq(c);
++	mlx5e_trigger_napi_async_icosq(c);
+ 	mlx5e_wait_for_min_rx_wqes(&c->rq, MLX5E_RQ_WQES_TIMEOUT);
+ 
+ 	mlx5e_rx_res_xsk_update(priv->rx_res, &priv->channels, ix, false);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
+index 7faa9c0685696..d194eeddd7b55 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
+@@ -34,7 +34,7 @@ int mlx5e_xsk_wakeup(struct net_device *dev, u32 qid, u32 flags)
+ 				     &c->async_icosq->state))
+ 			return 0;
+ 
+-		mlx5e_trigger_napi_icosq(c);
++		mlx5e_trigger_napi_async_icosq(c);
  	}
  
  	return 0;
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 8674799396e38..169a3ba398dc2 100644
+index 169a3ba398dc2..d9891e9e168ba 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -2609,7 +2609,8 @@ static void mlx5e_close_async_icosq(struct mlx5e_icosq *async_icosq)
+@@ -2766,16 +2766,26 @@ static int mlx5e_channel_stats_alloc(struct mlx5e_priv *priv, int ix, int cpu)
  
- static int mlx5e_open_queues(struct mlx5e_channel *c,
- 			     struct mlx5e_params *params,
--			     struct mlx5e_channel_param *cparam)
-+			     struct mlx5e_channel_param *cparam,
-+			     bool async_icosq_needed)
+ void mlx5e_trigger_napi_icosq(struct mlx5e_channel *c)
  {
- 	const struct net_device_ops *netdev_ops = c->netdev->netdev_ops;
- 	struct dim_cq_moder icocq_moder = {0, 0};
-@@ -2645,10 +2646,13 @@ static int mlx5e_open_queues(struct mlx5e_channel *c,
- 	if (err)
- 		goto err_close_rx_cq;
++	struct mlx5e_icosq *sq = &c->icosq;
+ 	bool locked;
  
--	c->async_icosq = mlx5e_open_async_icosq(c, params, cparam, &ccp);
--	if (IS_ERR(c->async_icosq)) {
--		err = PTR_ERR(c->async_icosq);
--		goto err_close_rq_xdpsq_cq;
-+	if (async_icosq_needed) {
-+		c->async_icosq = mlx5e_open_async_icosq(c, params, cparam,
-+							&ccp);
-+		if (IS_ERR(c->async_icosq)) {
-+			err = PTR_ERR(c->async_icosq);
-+			goto err_close_rq_xdpsq_cq;
-+		}
- 	}
+-	if (!test_and_set_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &c->icosq.state))
+-		synchronize_net();
++	set_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &sq->state);
++	synchronize_net();
  
- 	mutex_init(&c->icosq_recovery_lock);
-@@ -2685,7 +2689,8 @@ static int mlx5e_open_queues(struct mlx5e_channel *c,
- 	mlx5e_close_icosq(&c->icosq);
+-	locked = mlx5e_icosq_sync_lock(&c->icosq);
+-	mlx5e_trigger_irq(&c->icosq);
+-	mlx5e_icosq_sync_unlock(&c->icosq, locked);
++	locked = mlx5e_icosq_sync_lock(sq);
++	mlx5e_trigger_irq(sq);
++	mlx5e_icosq_sync_unlock(sq, locked);
  
- err_close_async_icosq:
--	mlx5e_close_async_icosq(c->async_icosq);
-+	if (c->async_icosq)
-+		mlx5e_close_async_icosq(c->async_icosq);
+-	clear_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &c->icosq.state);
++	clear_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &sq->state);
++}
++
++void mlx5e_trigger_napi_async_icosq(struct mlx5e_channel *c)
++{
++	struct mlx5e_icosq *sq = c->async_icosq;
++
++	spin_lock_bh(&sq->lock);
++	mlx5e_trigger_irq(sq);
++	spin_unlock_bh(&sq->lock);
+ }
  
- err_close_rq_xdpsq_cq:
- 	if (c->xdp)
-@@ -2717,7 +2722,8 @@ static void mlx5e_close_queues(struct mlx5e_channel *c)
- 	mlx5e_close_sqs(c);
- 	mlx5e_close_icosq(&c->icosq);
- 	mutex_destroy(&c->icosq_recovery_lock);
--	mlx5e_close_async_icosq(c->async_icosq);
-+	if (c->async_icosq)
-+		mlx5e_close_async_icosq(c->async_icosq);
- 	if (c->xdp)
- 		mlx5e_close_cq(&c->rq_xdpsq.cq);
- 	mlx5e_close_cq(&c->rq.cq);
-@@ -2802,6 +2808,7 @@ static int mlx5e_open_channel(struct mlx5e_priv *priv, int ix,
- 	struct mlx5e_channel_param *cparam;
- 	struct mlx5_core_dev *mdev;
- 	struct mlx5e_xsk_param xsk;
-+	bool async_icosq_needed;
- 	struct mlx5e_channel *c;
- 	unsigned int irq;
- 	int vec_ix;
-@@ -2851,7 +2858,8 @@ static int mlx5e_open_channel(struct mlx5e_priv *priv, int ix,
+ void mlx5e_trigger_napi_sched(struct napi_struct *napi)
+@@ -2858,7 +2868,7 @@ static int mlx5e_open_channel(struct mlx5e_priv *priv, int ix,
  	netif_napi_add_config_locked(netdev, &c->napi, mlx5e_napi_poll, ix);
  	netif_napi_set_irq_locked(&c->napi, irq);
  
--	err = mlx5e_open_queues(c, params, cparam);
-+	async_icosq_needed = !!xsk_pool || priv->ktls_rx_was_enabled;
-+	err = mlx5e_open_queues(c, params, cparam, async_icosq_needed);
+-	async_icosq_needed = !!xsk_pool || priv->ktls_rx_was_enabled;
++	async_icosq_needed = !!params->xdp_prog || priv->ktls_rx_was_enabled;
+ 	err = mlx5e_open_queues(c, params, cparam, async_icosq_needed);
  	if (unlikely(err))
  		goto err_napi_del;
- 
-@@ -2889,7 +2897,8 @@ static void mlx5e_activate_channel(struct mlx5e_channel *c)
- 	for (tc = 0; tc < c->num_tc; tc++)
- 		mlx5e_activate_txqsq(&c->sq[tc]);
- 	mlx5e_activate_icosq(&c->icosq);
--	mlx5e_activate_icosq(c->async_icosq);
-+	if (c->async_icosq)
-+		mlx5e_activate_icosq(c->async_icosq);
- 
- 	if (test_bit(MLX5E_CHANNEL_STATE_XSK, c->state))
- 		mlx5e_activate_xsk(c);
-@@ -2910,7 +2919,8 @@ static void mlx5e_deactivate_channel(struct mlx5e_channel *c)
- 	else
- 		mlx5e_deactivate_rq(&c->rq);
- 
--	mlx5e_deactivate_icosq(c->async_icosq);
-+	if (c->async_icosq)
-+		mlx5e_deactivate_icosq(c->async_icosq);
- 	mlx5e_deactivate_icosq(&c->icosq);
- 	for (tc = 0; tc < c->num_tc; tc++)
- 		mlx5e_deactivate_txqsq(&c->sq[tc]);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c
-index 17b671f198891..2faf8a7bcfe38 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c
-@@ -125,6 +125,7 @@ int mlx5e_napi_poll(struct napi_struct *napi, int budget)
- {
- 	struct mlx5e_channel *c = container_of(napi, struct mlx5e_channel,
- 					       napi);
-+	struct mlx5e_icosq *aicosq = c->async_icosq;
- 	struct mlx5e_ch_stats *ch_stats = c->stats;
- 	struct mlx5e_xdpsq *xsksq = &c->xsksq;
- 	struct mlx5e_txqsq __rcu **qos_sqs;
-@@ -180,16 +181,18 @@ int mlx5e_napi_poll(struct napi_struct *napi, int budget)
- 	busy |= work_done == budget;
- 
- 	mlx5e_poll_ico_cq(&c->icosq.cq);
--	if (mlx5e_poll_ico_cq(&c->async_icosq->cq))
--		/* Don't clear the flag if nothing was polled to prevent
--		 * queueing more WQEs and overflowing the async ICOSQ.
--		 */
--		clear_bit(MLX5E_SQ_STATE_PENDING_XSK_TX,
--			  &c->async_icosq->state);
--
--	/* Keep after async ICOSQ CQ poll */
--	if (unlikely(mlx5e_ktls_rx_pending_resync_list(c, budget)))
--		busy |= mlx5e_ktls_rx_handle_resync_list(c, budget);
-+	if (aicosq) {
-+		if (mlx5e_poll_ico_cq(&aicosq->cq))
-+			/* Don't clear the flag if nothing was polled to prevent
-+			 * queueing more WQEs and overflowing the async ICOSQ.
-+			 */
-+			clear_bit(MLX5E_SQ_STATE_PENDING_XSK_TX,
-+				  &aicosq->state);
-+
-+		/* Keep after async ICOSQ CQ poll */
-+		if (unlikely(mlx5e_ktls_rx_pending_resync_list(c, budget)))
-+			busy |= mlx5e_ktls_rx_handle_resync_list(c, budget);
-+	}
- 
- 	busy |= INDIRECT_CALL_2(rq->post_wqes,
- 				mlx5e_post_rx_mpwqes,
-@@ -237,16 +240,17 @@ int mlx5e_napi_poll(struct napi_struct *napi, int budget)
- 
- 	mlx5e_cq_arm(&rq->cq);
- 	mlx5e_cq_arm(&c->icosq.cq);
--	mlx5e_cq_arm(&c->async_icosq->cq);
-+	if (aicosq) {
-+		mlx5e_cq_arm(&aicosq->cq);
-+		if (xsk_open) {
-+			mlx5e_handle_rx_dim(xskrq);
-+			mlx5e_cq_arm(&xsksq->cq);
-+			mlx5e_cq_arm(&xskrq->cq);
-+		}
-+	}
- 	if (c->xdpsq)
- 		mlx5e_cq_arm(&c->xdpsq->cq);
- 
--	if (xsk_open) {
--		mlx5e_handle_rx_dim(xskrq);
--		mlx5e_cq_arm(&xsksq->cq);
--		mlx5e_cq_arm(&xskrq->cq);
--	}
--
- 	if (unlikely(aff_change && busy_xsk)) {
- 		mlx5e_trigger_napi_icosq(c);
- 		ch_stats->force_irq++;
 -- 
 2.53.0
 
