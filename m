@@ -1,49 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610395;
-	b=Vy8hVI54z4wRsTCaHSESF41XWVc23a31mWbU4eg1eM3ueqKP12tDKGJuXcUMq71IocOs
-	 KdQ1pV8uvukSYylRUq1SKlex5eIcsuiEdksHzYcqIObpoOvYVluxG8FmAViVL42RYRdp6
-	 l7wb72TwFhTtnMdYz16+KJq7SjxbjoJ+sQCCrVwDBHxwxTHUUJBKlzNUvthstL7l+Dvfq
-	 gWvvGnCdnrniyWu691qR4Ta3z79eJJMRGBhVl9v81j+x4wLVTNMyeLQmsu0VgJ8p1v2VD
-	 916k92UE775t+fr6rTqGGIBA97fAWMKxtd0Oljya2WeKxJPT7osRp36tarJN7tlooiw==
+	t=1797610599;
+	b=N1xJmguluJVEqjc2i2iKJNopvEZql3NlhqfAEgH4NywiyRaCcSZ0FqQJZaUVBHeX2OjA
+	 cawnblDrOEbQLKsseVIiVuOlggB8O/zHXuztYM0h0JZ7K/G8YlW6jPy0/Rr9DM5MuvpGy
+	 pm/7xjka0JyORPRi6Ose95An++q8e67SjiLSr8GOyBTE1IjgXPs5a7s6pmgnSx3b60Hgp
+	 sIUdBN1RhLpjkoRV58DJkxKNwkqlAuT1mhG0lAbjxzNZcRCows2fQARyureEa+Hg6+LXn
+	 7qWnPYi3NMQAD6LMP5sohnjVbZBh42gzWTmOPwG0RkylHZabRwgtw/KPtg8J/h+/LIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610395;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=2JSq02N9OzSeXevFw1HN2Op0FiYWjd1bHb4O8FHljVg=;
-	b=QZEBZTx2n6SOrX6EY+9d2OKTBK5yjkFaBDatpB12Chbtu2Mh5TAEJ4jeOj59xqtYhzcC
-	 A0WjKiCVnE9FBybMjJ0uyJ9qkU4LXvyCkwCynleWedDBHnJOrbHuyHgc12rqmH4CUvTen
-	 KEln5Fk5PVDt3xbi0BJApp+IacId41Wrk5DgZJN2Zrq5QC0gphpICYt/XZ859p8xmrwfp
-	 sdi7dNOKFz2NiGpmxzwVgaYAhTs7Y9u7rCQG9JHcBTsWPaiumGg4ovQy6TJH+QYKQuyLC
-	 YClWpvBxDq7pHtvd62qgAjo00gqhx4BxETtxPuXri/qCFFYGjxNTQLHzjHYwtT6GwFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610599;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=RPTCPfi5dA9yGY4cjgS695WmxOE0SPRgSWnrd60gjKs=;
+	b=THPom3hHk3n3vfgm0MBfxQXQR1j7+SMPTSK5z5LtNu/4oR2UZxomomfQJjzn19emcr0r
+	 nKMTc1CExyhPu9GDT7B5/fuAPpKwNlyuc2eakGErCGiYnsfGYlCBUETnr8n0UjOnFTSii
+	 OyzqKhD8lnlGP6WJZ1BSc002vzsTQQcqJLja10vKbfMItOd/1xTSixcbCb8M3ipbU5gC6
+	 omuoWR0Ns+VFvtpH78EY4d4zIawYwlXhLDmPwSAOe0CnVieXQHY6ZMdLF7H6Sh6xwWOaH
+	 Nb3tkUDBPf4PHk3An50+HVAufkBHMeP1HlM9q9MJ0mOg5r7H1vBdHzvUzQCOUYU4+5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=niSJlTF9;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34112606A686;
-	Fri, 18 Dec 2026 16:13:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34112606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=djl006mO;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=fbORX+4S;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1A5E606A684
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1A5E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=niSJlTF9
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 847C91476;
-	Fri, 18 Dec 2026 08:13:10 -0800 (PST)
-Received: from [10.57.1.203] (unknown [10.57.1.203])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A2CCD3F86F;
-	Fri, 18 Dec 2026 08:13:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797610393; bh=HDfPIqeYIx7g8J+v4GG64gAON1KCOA8KnCORHiz5WgQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=niSJlTF9vYMsigqI+/ygktVjvY8DnL7bQCOI/MLZ0Qwoc8Ln+f8NCwa/Xi28tmzt+
-	 Gpng6j0EsN9SSVYCYMdbw/o+QftRge97k7iLA/tNKi/3iZ39A/KYb/BsF9DK1w1MgU
-	 yyNwZfLorO4x4AN286JJ5zZP9sjE9n+mzVAXCwPQ=
-Message-ID: <7228153a-4edf-47ba-86d4-33fd71578084@arm.com>
-Date: Fri, 18 Dec 2026 16:13:07 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=djl006mO;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=fbORX+4S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797610597;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RPTCPfi5dA9yGY4cjgS695WmxOE0SPRgSWnrd60gjKs=;
+	b=djl006mO3y/J13o6aLNW43yNcd5dtWXZwK+Imfy7RRoX3df2cthq4Z6mDMZNn+oUsND6kD
+	Uh8FsM6eHMyNCj5iLGdVUY5u5nx0PoEhhPJnxApsSB0yfVGM7EN/RmVZHOgsewQVstoOwp
+	qS5kk6zbYR5Ke5IHUMfdh6ywJ/UKRLo=
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com
+ [209.85.218.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-439-bpRJ7hGENOCzG0VLdnMq_g-1; Fri, 18 Dec 2026 16:16:33 +0000
+X-MC-Unique: bpRJ7hGENOCzG0VLdnMq_g-1
+X-Mimecast-MFC-AGG-ID: bpRJ7hGENOCzG0VLdnMq_g_1797610592
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c56131d881eso204421966b.0
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:16:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797610592; x=1798215392; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RPTCPfi5dA9yGY4cjgS695WmxOE0SPRgSWnrd60gjKs=;
+        b=fbORX+4S897wkk1Fkns9lup2aFGQNX/n7rBDmKF0GvdfBcEvxtDYcrZEMWtPWEH8x9
+         /dSg6Dg2Nqr6snT7UUdyAz7lYKql2y3ygzQfII9vo/beWpOIyYMqROhRzPUoH/3Hr8fs
+         LS5l1V3adU9p+ACbOYk4EMeAvfgWBbr/jFYRPqJfe9WRoxFv58mGle4bR4+OsSDJ61y0
+         QRyz+GTSiQWpf92TyzIGTHEKa/4IFaasWY8MoXTVlBhKlFS2NmWSkChJPw4eD5KVKkRi
+         EHO0WPif8LTYAWstXjkjn7FU6fKx/rsNGWnRsPg+v4Ghkg209WbJYiYIkOYobAg/Q0OV
+         BCJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797610592; x=1798215392;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RPTCPfi5dA9yGY4cjgS695WmxOE0SPRgSWnrd60gjKs=;
+        b=rWKezWVRgbaM4FBL/NdwQj1TmTXvIqv6JIsI0SSl/8+EsOQlswL0Z60RiIONrimhxH
+         jTFMd78mrMdFedTWbybvmK/pcjnaJh6YUTX6aefuJefQ/LqQ3MAc3uAmrMVrVvmn06u0
+         j88a2dj9KRLbpYHbd4S/Bj9OO4ozvqbDrU+mNd7puoPQzCeKY+eZB1+LK2KMyT18HbgS
+         ZvQEzL1AFCUiSfvA3QrXcRM01BaVZXGsU9sT6Qk+Y/VXeZ8+Z6rIG8UF0qAC3mlGMC8Z
+         Gduz0taifX+7XR8YHL2xjdS2fU2hzAyXXSncrQjL3RwS8Aq/AxD3qaz2uBGutDVec55M
+         sbug==
+X-Forwarded-Encrypted: i=1; AL+hErHDQS6hViG+eJDrxj+wYOR4CGu2mSXRUSh8x67Mf0pgK2m+H/LE0wHFozHrhMjewfg2C8yvcpo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVzsq1eGUl3wRq/sPxxn935FUhAEub/wPF23D8fIB6kzEC7b1Q
+	4iDpqXAyvDIxlSYhhFzmMMFk/XkKbxGJkAeGApobLXYnrn/i0PVU3FB0nfVcna4V4veeFhOsikI
+	dR2skTK1PaydDyQyX/Ga6ZpL7w+xiJDKGAxWkfv3j4wzqqY1f92T8zJiQkIsm5jEIKw==
+X-Gm-Gg: AZFdTZfW+eISLeLvq6p440sdAs/cJ9CPzQr38gv+2PPMBYHTgugvyBAsDazuJ61RXcS
+	UIbL/It1Ll5VKDJ84VGt/5NOLWgMpwad+SPhUWNl8g4NzclIBLDdV3dm6vZJjWh9O3D65VXXsDg
+	jlLvdaiFaonzoZkxmBhPL06pFRTbb02EPm//kiNHC1DTcJETR88r5ZTmcCrUdgirSIFX/En71jc
+	fr9Mr6m45exCo27AzM1/pj04uDHLrdNRKgcc6RzZcqdm9hM0z5PiKb4fp4ISNkzry+U7LH1I8d/
+	g+Unxl+PQ8Mxc6de6p0jFDdCu63LGQJAm7uf2tZAByDqhQmAB4CBQHNWCJLixtFaGq1LMXxZ51+
+	w2QioEu00k+Nl5yJNo6/YahpALe6A7HzlaiLSMujUKNWiiO2jI8HNY6yCK8STrfdnZep3V54zmS
+	q9Pf2nGw6ouSANAnE5QsAy8rYq22QwoUkyDx8Ho2bk6MB6Kgpn85X7jKo79gu2lyJpH9fhg1lib
+	5FncE2FTl4fCI5b2JXWoaeyGFqQtm413N0nb41/QD7FaJPeGZjZEKrW43Wgilk=
+X-Received: by 2002:a05:6402:c46:b0:6bd:37e2:d0f9 with SMTP id 4fb4d7f45d1cf-6ccac9c3339mr1692168a12.1.1797610592513;
+        Fri, 18 Dec 2026 08:16:32 -0800 (PST)
+X-Received: by 2002:a05:6402:c46:b0:6bd:37e2:d0f9 with SMTP id 4fb4d7f45d1cf-6ccac9c3339mr1692137a12.1.1797610592126;
+        Fri, 18 Dec 2026 08:16:32 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cb1fc01302sm1911878a12.2.2026.12.18.08.16.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:16:31 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 0/4] ceph: fixes for session teardown and request resend
+Date: Fri, 18 Dec 2026 16:16:29 +0000
+Message-Id: <20261218161629.4034173-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
+References: <20261211-ceph-session-reset-fixes-v1-0-63caba1e7917@clyso.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,141 +121,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
- in EAS
-To: Dietmar Eggemann <dietmar.eggemann@arm.com>
-Cc: rostedt@goodmis.org, bsegall@google.com, vincent.guittot@linaro.org,
- juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
- rafael@kernel.org, mgorman@suse.de, vschneid@redhat.com,
- kprateek.nayak@amd.com, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261215150529.304774-1-lukasz.luba@arm.com>
- <20261215150529.304774-2-lukasz.luba@arm.com>
- <8150e95f-41bc-4456-a01b-f82a52de6ce7@arm.com>
- <d43b1c8c-a0b5-476a-b10d-3720ceaa3c70@arm.com>
-Content-Language: en-US
-From: Lukasz Luba <lukasz.luba@arm.com>
-In-Reply-To: <d43b1c8c-a0b5-476a-b10d-3720ceaa3c70@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Hi Xiubo,
 
+In 3/4, handle_forward() drops mdsc->mutex before logging
+req->r_session->s_mds on a session mismatch. A reset can move the
+request to a new session while the old forward is in dispatch. The
+request reference doesn't pin that new session against another reset,
+so the debug print can dereference freed memory. Please move the
+doutc() before the unlock, as handle_reply() does for a mismatch.
 
-On 12/18/26 15:03, Dietmar Eggemann wrote:
-> On 18.12.26 12:39, Dietmar Eggemann wrote:
->> On 15.12.26 16:05, Lukasz Luba wrote:
-> 
-> [...]
-> 
->> But we will still have an issue since we do this over multiple PDs (i.e.
->> we have multiple em_table).
->>
->>
->> Did some tests on JUNO (6 CPUs, 2 PDs) where I switch the EM every 100ms
->>   and have rt-app with 20 small tasks.
->>
->> ...
->>       kworker/1:1-50      [001] .....  8039.180981:
->> eas_placements_report: eas_placements: cpu0=609584 cpu1=1321872
->> cpu2=1320086 cpu3=709332 cpu4=706965 cpu5=669404 total=5337243 fail=0
->> cur_err=308 prev_err=230 em_mismatch=709
->>
->> 5.3 million EAS wakeups and <1000 em_mismatches (inter PD). Will have to
->> add test code to count possible intra PD mismatches ...
-> 
-> Looks like there are more inter compared to intra PD mismatches, which
-> makes sense (same test setup):
-> 
-> kworker/3:1-94      [003] .....  1987.610460: eas_placements_report:
-> eas_placements: cpu0=190865 cpu1=322543 cpu2=318813 cpu3=196287
-> cpu4=199012 cpu5=204957 total=1432477 fail=0 cur_err=253 prev_err=161
-> em_mismatch_inter_pd=204 em_mismatch_intra_pd=45
+The closed-session case you mention in 4/4 can still leave the syscall
+waiting even after the peer responds. If CLOSE aborts a request waiting
+for a remote xlock, request_start() drops the same-rank retry while the
+old request is still active. The lock ack then lets the MDS clean up
+the aborted request without replying to either attempt.
 
-Thanks for the stats, occurrences are visible.
+Please pair 4/4 with an MDS fix that queues the retry until the
+detached, aborted request finishes, and document that dependency in
+the resend patch.
 
-Indeed, I would expect more inter-PD mismatches, with longer
-time window between accessing the EM tables of different PDs.
-
-However, I think we should distinguish between these two cases.
-
-1. The intra-PD case (withing PD).
-We calculate the energy delta by subtracting the estimated energy of
-the PD without the waking task from the estimated energy of the same PD
-with the task.
-Using different EM tables for these two calculations can introduce an
-error in the energy delta.
-
-This is something we can easily avoid by dereferencing the EM table
-once per PD and reusing it for all the energy calculations in
-that PD, and without adding any additional synchronization.
-
-The solution follows the recommendation
-in [1], where a local variable is preferred over multiple calls
-to rcu_dereference() within the same RCU read-side critical
-section. As stated there:
-
-   "Repeated rcu_dereference() calls look ugly, do not guarantee
-    that the same pointer will be returned if an update happened
-    while in the critical section"
-
-2. The inter-PD case (between PDs).
-The things are a bit more complicated...
-The EM framework allows each PD to be updated independently. There is no
-concept of a common EM table generation/maintenance/updates across
-multiple PDs. That's the sane approach, which I made back then.
-
-Furthermore, extending the scope of the RCU read-side critical section
-won't solve this - RCU allows concurrent updates of the EM tables.
-Even if we got all the EM table pointers at the beginning
-of feec()(), we might still observe an intermediate state while
-many PDs are updated in the background.
-
-3. Bonus about EAS.
-EAS already operates on a snapshot of CPU utilization and
-other scheduler statistics, which might change while the simulation is
-running. We can also have multiple CPUs running EAS simulations
-at the same time and selecting the same target CPU, which
-might no longer be the best CPU candidate by the time
-the tasks enqueue there...
-
-4. Bonus about RCU.
-Extending the RCU read-side critical section wouldn't solve the
-inter-PD consistency problem either. As described in [1], even a
-sequence of updates performed under a lock does not appear atomic
-to RCU readers.
-
-The solution follows the recommendation in [2], where a local variable
-is preferred over multiple calls to rcu_dereference() within the same
-RCU read-side critical section. As stated there:
-
-   "Repeated rcu_dereference() calls look ugly, do not guarantee
-    that the same pointer will be returned if an update happened
-    while in the critical section"
-
-The same applies to rcu_dereference_all(), since both macros
-ultimately use __rcu_dereference_check()
-
-5. Summary
-IMHO, ensuring consistency of the EM data across all PDs would
-require additional synchronization and changes in many places.
-Some mobile SoCs have 5 PDs. I am not sure if the additional complexity
-and overhead in the wakeup path could be justified in real-world
-OS & workloads. Furthermore, no one guaranties that always more
-that one EM would be be updated. Your test is modifying 2 EMs
-always I assume - which is OK as a test case, but might not be
-realistic in real silicon SoC where most likely Big CPU cluster
-is affected by temperature and thus different static power.
-
-I would prefer to keep this fix focused on the intra-PD consistency
-issue. It's self-contained and can be addressed at no re-design
-additional costs.
-
-Regards,
-Lukasz
-
-[1] Documentation/RCU/checklist.rst, section 3(c)
-[2] Documentation/RCU/whatisRCU.rst, rcu_dereference()
-     https://docs.kernel.org/RCU/whatisRCU.html#rcu-dereference
-
-
+Thanks,
+Alex
