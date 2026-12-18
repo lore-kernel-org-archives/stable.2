@@ -1,45 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580743;
-	b=GiSUzEd4a8f3ycTrxpSZNhkgH+EdWblnLGJrPKtjKVqyM2tiAM4xkmYPHl9Lnxn8/UpD
-	 G8l9UKFFA3LfQE3t6jd/6Yo+o76mo+WSBWzICGlyvBSVF2FbolsP5YXkcT3h9MyhiCn2O
-	 MZI6DqDBURS/3TuHd5DSGWp6F/lXnKM2nwRXbapsKti7Dse5eX/bXcnkBB9uRvweAhTvb
-	 w7R31admS854KBVasuHODHfEvF//JAFMyEiPU/NwfT9/tqUpd9Zco1BSRVYsqWRv50pfz
-	 iOV9xWZvWuwmrx2dbYZDpjvcBt3pZ8TdRy1cw+zl4Ya0LZflgzNh7nNUtrIsvfuhBxg==
+	t=1797580810;
+	b=V9DD15X4dous/hvRD4m/UJFH0pc3OpQE/gE/0YgnEp1Xv2YhcOyvsQDdRQpKiIEs87UA
+	 1j3w5wGVrAZA1Xf7mUjRkEPaGD6qaviy8oZvsa8/wyZ7LGvafunHc7s10NfGoq3K0iz3k
+	 L9UIwnP2ssC9yBQ9E/E7Igmh6SGj1zzObt1dHEhl6uXVxFwBFuLsKhL7d/QvFwNdIuDtx
+	 o2Xi4tZqjhDm+rSnRpSTZdNuxiPziV1qIndbO5w+LyRGODCPF+POi7Hq0YB9hz0yzSeX4
+	 k6EY1Ahg0Gcj4KpRdGtyxrsXnZL4i3s5S3/BGvnSSEPqJ0a51F7NC36SPsdG9HqtDpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580743;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=0wapQyHWuBh+oauzMZV9YJSdzMqSyFPXX238LJFog24=;
-	b=vpb9fKRW67ORDzdiM9vPHLg7WcH18ML4Eiv6GZMCxZEvOUvq/KAbQkBwGFO+xDxQQfGZ
-	 X6yPp5lStXv2S0c2EIZeVUD//LHieJv+no8fk2fAZtLI9IINJRrfJx9e7/DKfInxceDby
-	 F+Z43TgbjLYXRRX32oBj6A++N2VNR+TIHUDRin3bOJxCmSTA9N79iJI7klhWgOV0x+4wW
-	 nHSwjcaOHxfS195xPvEYmp3g7g3/9A3Q7ZwIA/VSVMhQM+zmd4GCM/c7Pih3KJTqUxAXj
-	 r04gSLbohGBNsA9m2C97AO+fLLKzrKm8dFVtfy9rPIMQkOu+BpyMRuT1HQfnNXcRl7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580810;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
+	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Puxva/qGPNTzv3dXVsTlQKkw13W5F7Dtu8UanlhaPQ4=;
+	b=ydV/xDQNPgCwcnJq/WXJ4LXHV0igcAwwBwKZtQNH6VzyV4L/mPqw9d5HLzxCny0kST/w
+	 EEQYT+chg+aHfBMcaxfvTd+ODDHleiG7sr9m6M9xB+1MfbSek0V3Vlkrpc1C/lZk4q5g1
+	 C8bUk47SmLjOs81JIKRfK/ge/xzG5LSt3bqjybhCspBwzAWOJHaiAYmyu9SXBG7Nk9UPd
+	 MtuSaCBtyAvgErZNgG7EiuZg08xW3RG6FcvhaMb+D0vF7aPA7qbSrr7nGIkCIrMEeirpK
+	 ZzX1gRIcabVKYWvMmFcvQJMUx7WBkB6JZy3s2mSeRPscQ1O88ye0nSwutM83TVuANmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45672606A32D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 07:59:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45672606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 43CFC68D45; Fri, 18 Dec 2026 08:58:51 +0100 (CET)
-Date: Fri, 18 Dec 2026 08:58:51 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Chung-Wei Lan <zwwe1f@gmail.com>
-Cc: Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>, Jens Axboe <axboe@kernel.dk>,
-	linux-nvme@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH] nvme-loop: set dma_alignment from the namespace backend
-Message-ID: <20261218075851.GA12127@lst.de>
-References: <20261217143505.401025-1-zwwe1f@gmail.com>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6C0D606A32D;
+	Fri, 18 Dec 2026 08:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6C0D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Message-ID:Date; bh=Puxva/qGPNTzv3dXVsTlQKkw13W5F7Dtu8UanlhaPQ4=;
+	b=Lc5Ik33WgHmRJfPDS9g5PQXq/ahxLv8HmN6ln5eniNNkRS1g77Ups7RenWSgPs
+	nOyasjUfvcdZh7jqapNuolKHGJ5D1+vAT6otiSqxtcdvcsxmS7x+JN8fo7ZZZxpO
+	yC9kxO8JK0m6OTednhPjvS0SqlSgbLqmYOCoRINMX43CM=
+Received: from [127.0.0.1] (unknown [113.200.174.23])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAmKzD+5yRrRxwJAA--.7021S2;
+	Fri, 18 Dec 2026 15:59:59 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Jaya Kumar <jayakumar.alsa@gmail.com>,
+    Jaroslav Kysela <perex@perex.cz>,
+    Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org,
+    stable@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    Bin Yu <byu@xidian.edu.cn>,
+    XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] ALSA: cs5535audio: Skip freeing an unallocated descriptor
+ buffer
+Message-ID: <179758078376.15012.4745210109319055611@stu.xidian.edu.cn>
+Date: Fri, 18 Dec 2026 15:59:43 +0800
+X-CM-TRANSID:BLQMCkAmKzD+5yRrRxwJAA--.7021S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ArWUXr4fuFW5AFWfXr1fJFb_yoW8Xr18pr
+	n3uFWYgF9xtw48Aa1DA3WY9r1UAFZ5Gay3Gr4UZ3WI9rnxt3Z0q34fJF17Cr95Ar4qyry7
+	GFWDJayrJw45trUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Gr
+	0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
+	rcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_GFyl42xK82IYc2Ij64vIr41l4I
+	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
+	xVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
+	AFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8I
+	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
+	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfU18n5DUUUU
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQULCWsj9gGAegAAsD
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -48,38 +74,40 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217143505.401025-1-zwwe1f@gmail.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Multiple issues here.  One is that we should not add infrastructure to
-the nvme host code that is not backed by the spec just for nvme-loop.
-So if the backend has a higher DMA alignmen requirement than the dword
-requirement in NVMe, we should just refused direct I/O in nvmet, either
-entirely, or on a per-I/O basis if that helps.
+The PCM core can call hw_free after hardware parameter setup fails,
+including before the descriptor buffer has been allocated. Freeing that
+buffer unconditionally triggers the DMA allocator type warning.
 
-> +/*
-> + * Direct I/O hands the pages of a command to the file system, so the memory
-> + * alignment it needs for direct I/O applies to them.  For a file system that
-> + * doesn't report it, use the one of its block device, if it has one.
-> + */
-> +static unsigned int nvmet_file_dma_alignment(struct nvmet_ns *ns)
-> +{
-> +	struct block_device *sb_bdev = ns->file->f_mapping->host->i_sb->s_bdev;
-> +	struct kstat st;
-> +
-> +	if (ns->buffered_io)
-> +		return 0;
-> +	if (!vfs_getattr(&ns->file->f_path, &st, STATX_DIOALIGN, 0) &&
-> +	    (st.result_mask & STATX_DIOALIGN) && st.dio_mem_align)
-> +		return min(st.dio_mem_align - 1, PAGE_SIZE - 1);
-> +	if (sb_bdev)
-> +		return bdev_dma_alignment(sb_bdev);
-> +	return 0;
+Only release an allocated descriptor buffer, while retaining the existing
+buffer and substream state reset.
 
-Also duplicates of this code need to stop.  Please add a dumb
-generic STATX_DIOALIGN and wire it up to all the simple block based
-file systems instead of poking into file system internals here.
+The unchecked descriptor release has been present since the driver was
+added.
+
+Fixes: 9b4ffa48ae85 ("[ALSA] Add support for the CS5535 Audio device")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ sound/pci/cs5535audio/cs5535audio_pcm.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/sound/pci/cs5535audio/cs5535audio_pcm.c b/sound/pci/cs5535audio/cs5535audio_pcm.c
+index 48b99a07e3bc18ee9c16b2824b27885b6cea67c5..9a92f417187f528d0ff48be3e188081e83824226 100644
+--- a/sound/pci/cs5535audio/cs5535audio_pcm.c
++++ b/sound/pci/cs5535audio/cs5535audio_pcm.c
+@@ -222,7 +222,8 @@ static void cs5535audio_clear_dma_packets(struct cs5535audio *cs5535au,
+ 					  struct cs5535audio_dma *dma,
+ 					  struct snd_pcm_substream *substream)
+ {
+-	snd_dma_free_pages(&dma->desc_buf);
++	if (dma->desc_buf.area)
++		snd_dma_free_pages(&dma->desc_buf);
+ 	dma->desc_buf.area = NULL;
+ 	dma->substream = NULL;
+ }
+-- 
+2.34.1
 
