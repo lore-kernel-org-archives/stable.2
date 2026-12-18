@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598396;
-	b=rUrV5WM85SAmd+JgcyNlBsYR1aqhR81kGitex26Fe9bwPfV6V9KhCzjL88mkZHl1k0Ax
-	 zGhyx6NdiDJWn3VS+BeDOGLWWC2ziehrvebLQhgge5Dp+NVDRjNKjrNbJYtW+ZGIHxT7U
-	 s+j0CfVw8LNV0bfwHLDhBcRrFW0j2ZuxAN9C5gDBaO2SlMJYzsd+KHTjG0R3CEmc2Qyk1
-	 q7Il8hBU74MqTcooxLoebUaETelRr33e7CD1zLCioPhmvDV1ljpfZ8d+oETND1grbvTo/
-	 T4iUvK4ycD3znHamSzCxN/VbnoRtu8So6WuauUIk+5Pi+5VQTxYGVD03VGes8UBh76A==
+	t=1797598392;
+	b=oxKV3N3kD29vS1vdTDM8MZ+5iSFXdBVbjQkvZ0xPGNgvxQT7x8B/qb3zUEtaNp8wAONs
+	 uPqTukf0kDqgjQfAhAtVapoOnxE8PHg3bquRrNtDcVg1aiOzancGb5BG4BpLPyNMUf2DI
+	 gpV4ZOZ6HpGMlep0J0/mirHWFyaVFckMgRUoEivhQ+52jK6t5/eOUPGRFYH4wyHks/X3g
+	 jdcXnPEc4kk26xELN575PlJHONWZvLAnP3hSdBXTQAtxNBuqdQEFdvqf0bC9qFp54SfWo
+	 TfwlmBEiMHpug8h2bivs+cfTVcVUnjoUIx9K+winLhPxesFne4RoLxrr4A6odSbjo8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598392;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UEPeYr24/hp7d7dcsU1GfDciintbnzMU7C1ahmUu5aU=;
-	b=ogRtKrb/BwLXM8C6POlEUb0T240njizWNIS8APOziHQIN7Zl672WAqzle9KI9R/hgsBN
-	 tmrOXu9E8NPfPkvO3B1hCl0ydSQNtxeL8nXD/OBl4mpMV2OIoO5rRjux1u4PhMUHfS80i
-	 hIj5LF7fqwSwnctz73FgBNEEOmHYHbqeVjofkvEkQDYrgZnWiHFVqmAdxSj5peJxDxlhw
-	 vpHrIRry+aanDPWVgXAAixjkwhylZU9oPJQamp7zJDCOkk0QZvFU3cMXE8U4K39vZ5moV
-	 LJfmYj3pHejm+Ml36y5kqjw1fVZBio6JXTii2zHomsXQ9yH0TEN+eCIl3OObjxF3zQg==
+	bh=fkYPtrh8/s0psWJZO8dwSrkpXiWcbWMZYHSUEgNAS48=;
+	b=O9qRlL0mKc0o3X8x5StEga9WnbRMDTro5AwffdKCcYBR6Vm5r2GfFM2H4+3ZO0tMGeBV
+	 g4d3OH6+i0Pb8Gfws53WcbcPi0kD+XWnguUrVC0Mxo3ExNGOT8UR4ZC8Lx2LxDEHGvr4t
+	 bheZofGYan+9IqSGg2NZrrcCQ2G1vvhZMZq2Uz1gaaa2BucrTXgwZsc2rXa44w5Sfx/JX
+	 Xx9+43yZuLW37eQ4QEck3wbQLNiEex2JT5qazIypDR4Dc/FCKEWEiNFTr2LSglVPmA5yy
+	 /YxFoSZUxzD3Wa3cPCbZ1GKo2cJBfn2C7stdE5/9CCTVEhTRHAJ4EoFWeWRnYEbxAwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PqltFMk1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHeao6Sw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA5660A2612
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:53:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77AF8606A68E;
+	Fri, 18 Dec 2026 12:53:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PqltFMk1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D7791F000E8;
-	Fri, 18 Dec 2026 12:53:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHeao6Sw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3238D1F000E7;
+	Fri, 18 Dec 2026 12:53:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598396;
-	bh=UEPeYr24/hp7d7dcsU1GfDciintbnzMU7C1ahmUu5aU=;
+	s=k20260515; t=1797598392;
+	bh=fkYPtrh8/s0psWJZO8dwSrkpXiWcbWMZYHSUEgNAS48=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PqltFMk17NSlxovaq9M4x8YgmmR8sjEFWzIjzL6Jcs7meHBnIMDIJfSu+FcJsUFft
-	 YiWPzGXa74c3KPY9OBS+n/lOpYXfEjWhnOSWfAAdnq8K26IXuXPUg83+FoAgCS4P0f
-	 COWEVtCh87OWxXni2KI6cbYki1vctZHpTuLuVhfczEIVC2WN9HKQdoXsxcBcFGW9ut
-	 Ny1dKyHm8fX82ZJImyNC0U6cLwLBSLa5qmF/EK/XBLcoIZgnrm9W+6zBWrnM8yEIcs
-	 35yy3WO2VCmmJO4LgUEeIV8l6HxWcplM2kSpqDVDSjE0u/JseUjMpH3+61JKgi/MlG
-	 60xbd8XZuBYlg==
+	b=hHeao6SwMUk2UVuYEHTRfGOlGL9lD+7sxHOjvtG5hTHxx4TFEH01jn1ugGKxLNiiq
+	 UkCR10wbp7lik51mC07FbM6aFSITo8HGws24eH+FzDZ2haA8oN/GQufYvb9hAwuCBX
+	 JReRtxJeMPRRv+WZv06NELsTQQiHonYYCrNzbZ/ytW01uhnDaYdU85uj5y95k4ma3B
+	 Ka5x8KXjdEt4Uh9G/WVUURLX8AfppTi5c4dXsdmoxT0aKW5VFEeQFsQhYLbVkM0qLr
+	 tIzLRZc9EkAtOlG0iR14y3iAH9UZVa9weUVt1bH64qkxG8/CeboaSjAszCocmTtDG7
+	 23BRkIQ6XbVFQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Miklos Szeredi <mszeredi@redhat.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Mark Bundschuh <mkbund@amazon.com>
-Subject: Re: [PATCH 6.1.y] fuse: fix possible UAF in fuse_direntplus_link()
-Date: Fri, 18 Dec 2026 07:52:30 -0500
-Message-ID: <2026-12-17-1-daily-reply-0012@kernel.org>
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org
+Subject: Re: [PATCH stable 6.12 0/3] tcp: fix __reqsk_free link failure with CONFIG_INET=n
+Date: Fri, 18 Dec 2026 07:52:27 -0500
+Message-ID: <2026-12-17-1-daily-reply-0009@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215215702.850553-1-mkbund@amazon.com>
-References: <20261215215702.850553-1-mkbund@amazon.com>
+In-Reply-To: <20261217011817.3157695-1-florian.fainelli@broadcom.com>
+References: <20261217011817.3157695-1-florian.fainelli@broadcom.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,9 +68,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.1.y] fuse: fix possible UAF in fuse_direntplus_link()
+> [PATCH stable 6.12 0/3] tcp: fix __reqsk_free link failure with CONFIG_INET=n
 
-Queued for 6.1, thanks.
+Queued the series for 6.12, thanks.
 
 -- 
 Thanks,
