@@ -1,106 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616807;
-	b=mpeQj1EpI1M+DFP5mBU71NVIvA1XwTfMOoyeMU10IRuw0w5clvJSK+6koe/ePv9b4q3l
-	 C+ESWSD28EQKwJk8MK2rHjkv1UDA6IM/IHoi5/5f1jU9AghFA0RKC+HtI8q+9T4cH1WMv
-	 mQbfFZuqmB4n1ryuV8SNJcUoyIEWy5vmL8E32v9Yvv2WSiKoPzdEZTFuwu68vi1sWXAwK
-	 MBGcPyKAbradZ1FOH2OkMbYFKz0qLtFvq/owSzVZEW3oOAsUdV1iTgEctu5sTW6l9i8jY
-	 yLbrCagBaUdLSsbpI0Al2p4q/ol0cI4bOPexq/byNLZd73uZQEyNUQCNQMQ1RxRu2XQ==
+	t=1797617249;
+	b=XG4mCHABhMaOZ8fzb8bsEHKOfX4vQC1oOWqmVJync1QQPtyYF9cH8RH+lB4fdKqsgFoS
+	 2daZoQib3ov5LO+AHTjr60JEGcsFtQbf+M0AZRWRdlDlCH9yMngQCLNAULvdy8s6Zeqin
+	 aSHbto5fi9fyk3ce278FpQ8xsCCeGQ3xNSuaXbjIGDBHezCp6WHIdxdE2Xcwb5IjSXUPp
+	 YNdk8m2x9AtOQKsYG0LXNxvHEl+lgvjPEK/34teI5IkjjbrtHFRQzia3Car2KxMbuTnIr
+	 s9k5ugeZ5HnsNW33LohZzDl+mAM77+6dHnhrJ/nJmolucskNeP0NT9+ayjwsdzvdepw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616807;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ebT+33PPlb+562zco2z3E8bqNWTcEz6A2WxKfVlOR4M=;
-	b=WvWSheq43RbDCy7FRDFm4gB3G4nnB883Vtrxnj67PoTPpnsWlZs5tfP6s8c9nW8gLDPV
-	 JdLUVhNQXDiRIs2Z9ayBZd2tNWO1rjm9aiygpIme3vs+RmIOFAUGNUlbnOZSKSNMJ5/Bg
-	 JiXyZt4Yts4nj752L+lMnUL/OhxIDgc5mMVOf77WCSuZS0Hr6JGyIILhO9awNRfiA7V7a
-	 b3vBlTjqA7eJl6qRQh3tUBBFmH4kdJKbYdf85k20yx97Go9bB1+F1DTHzbIH5Mc4I6z29
-	 VbBhVxCudFEkTMrTMkRyvXX12Rdxi73y+6Nld5avjbi2sbFmY1SdBIsDgQCfpkoL4AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617249;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=ul5pF8mTjAY9xAgnhnOb12ttrdWH/lLS+XC1I9Ph9CY=;
+	b=iL7R4/eqFWlbe5D3A8tv+QprTgbN7Zl9YsQ2CviCiqiFUaYd6IBbpsF2yUdf9NuSwk/m
+	 mcV5tvfu2dLN3W4Ml8vLCL87tWwERjKkT1mAC1LjiKwI1Amp1Qm2TwKntGSP9O5drJHih
+	 PEZzTSwwLS+by9oI2e9AgI7OyXzr/iqY6Km9CKB+FCX0vPKDi7c1MW30zQIsNtNsxh20D
+	 VTKwgLiWy6UemQqJprC/FRKLfMlVJLrpKVNEItg4IRw00b2vGG5fDFFcCxo0x6QsubtYW
+	 5pRP4HwZcURko3IWaRZcDelQEj4D+TK7oR7p14r18Pr4z0dJXgxwRnxhH0Tvpaj2oZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=purestorage.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=ZEWOZhE9;
-	arc=none smtp.remote-ip=209.85.210.225
-Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nV99MxXD;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9969C606A684
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:00:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9969C606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=purestorage.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80344606A32D;
+	Fri, 18 Dec 2026 18:07:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80344606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=purestorage.com header.i=@purestorage.com header.a=rsa-sha256 header.s=google2022 header.b=ZEWOZhE9
-Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso1088800b3a.3
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 10:00:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=purestorage.com; s=google2022; t=1797616806; x=1798221606; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ebT+33PPlb+562zco2z3E8bqNWTcEz6A2WxKfVlOR4M=;
-        b=ZEWOZhE969lEZlLOW2I616qtJzItVt+ZjptOVYWSj1Ok5/RSYPNBczI0zlF/I1rh9m
-         /B51Vm1uBWnB75dKvBtmOq1j/Q/rDPQB3GKak54924hkmZY3ssUTcjITW/WUSdmfMW/E
-         hMTbphliEPXXQqVFwELHIRFYVmkJIgCY12GukBgjRCQL4uETuvPdqds1R35IRN6VRSxs
-         TOh4amQAfv9+6wwO/01bDyraILde9O0ac+vSZPWmpZHSw+YKoDQAVt1FvFBkyCJMjTXi
-         ofNh4gCZkBZ00x8hQqO5TRqVbzwrv8A61xKZJJkNxOifK03YTBPwi+7WQwJzVu6YeQug
-         HHYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797616806; x=1798221606;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ebT+33PPlb+562zco2z3E8bqNWTcEz6A2WxKfVlOR4M=;
-        b=EpComuE/xV/pYMwZr41ItJYzExPHsvqmQJw9EhVL+s1nOeJfItR1eR0IrQfa9hSiPy
-         1afi4xBDHLlIn316KnwBr5KrWVZREhb/gv39u0K5Z1BT0pakhY/wJPnU0QCy6C0K7oaS
-         Ug5Ki5xukDCE5bBR3YTOJpXqBGMDxPU7jbBN+jQwzMgsY1aUHZx0stDfunMXZnaCjFSZ
-         NJtoCUHr4fIKMZCP4qYSLVNLlqBWAXQoRsYziz2PckGLur4woAmzp2ZXyJ7RxoGXZozY
-         YpNNqAl9mbRaXAH6q2vHBZX601gEqSCCHvgOKLMqvCgy1H5ue9Bq5nSJ6wUOPX69qKdD
-         LJrg==
-X-Forwarded-Encrypted: i=1; AL+hErFmdUg3/5hRmvUWE/Ot6MTjrYSbowaLJXodiF3mUKoQrIACc2D/82WFGxvITxaev3GVZPt9WnI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGj2asVwOKmkWF7CASNAf0roviVY8WfKuXsXN/vMXBwCdjlpefn
-	Te35spuD3c0bx+zLmRaSq4Yd7CZWZ+vVm0NoxB/a2BYzRjAy/paVAeNeDhle62TXsPo1+PEys1l
-	wsDMXW56yoTqwhFVFghwfmZmQTTpboQFHPO1L
-X-Gm-Gg: AZFdTZcY14RlIaafPEBTKq5rF3R07qfSaJ1CJ2rtpFr34FBTv0NtvNxIBnQjoAtwMX4
-	mT/AOdiRqd4AabC2Ih8mN9y2aFUHkoE/9t/+pvuIvAcrrwMNDbO9hu9UXcoMz+/4/h5Tfu7OVrd
-	llsYOWMvPQPdolHFGiC+oX3WJNliVLfSDU+Jy/A9CvwwknJaULk4mUvwFU1qDyiuVBje3df6/gT
-	eUuxJdrIlKzSgP4tUUR6ViDkRqvb3D+Rp7q0UerphS4o6LBfjp+GxocsH48VASzqHjrTkOO0y18
-	lANUXA0KZrqpoXp3IW449qxzvI/+e9bbusQFxQphU80oHmZtkDijo0k057AUR5yJN0NN5FlKl1o
-	oded5IEhwc2xXxrrPWxNcfPPMGKuGHwWBrJeeBtWoecl9sA==
-X-Received: by 2002:a17:90b:570f:b0:3b9:59e3:55ad with SMTP id 98e67ed59e1d1-3b97020ae80mr5627076a91.63.1797616805953;
-        Fri, 18 Dec 2026 10:00:05 -0800 (PST)
-Received: from c7-smtp-2026.dev.purestorage.com ([208.88.159.129])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9a6b2f89bsm171974a91.7.2026.12.18.10.00.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:00:05 -0800 (PST)
-X-Relaying-Domain: purestorage.com
-Received: from dev-rjethwani.dev.purestorage.com (dev-rjethwani.dev.purestorage.com [10.17.2.234])
-	by c7-smtp-2026.dev.purestorage.com (Postfix) with ESMTP id 316D9401C2;
-	Fri, 18 Dec 2026 11:00:05 -0700 (MST)
-Received: by dev-rjethwani.dev.purestorage.com (Postfix, from userid 1557719937)
-	id 2E789DCE155; Fri, 18 Dec 2026 11:00:05 -0700 (MST)
-From: Rishikesh Jethwani <rjethwani@purestorage.com>
-To: netdev@vger.kernel.org
-Cc: kuba@kernel.org,
-	sd@queasysnail.net,
-	john.fastabend@gmail.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	tariqt@nvidia.com,
-	Rishikesh Jethwani <rjethwani@purestorage.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v8 3/3] tls: use TLS_RX_DEV_CLOSED to skip RX tls_dev_del in device-down
-Date: Fri, 18 Dec 2026 11:00:01 -0700
-Message-ID: <20261218180001.50146-4-rjethwani@purestorage.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261218180001.50146-1-rjethwani@purestorage.com>
-References: <20261218180001.50146-1-rjethwani@purestorage.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=nV99MxXD
+Received: from omf01.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id B3C5980908;
+	Fri, 18 Dec 2026 18:07:20 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf01.hostedemail.com (Postfix) with ESMTPA id E46166000F;
+	Fri, 18 Dec 2026 18:07:18 +0000 (UTC)
+Date: Fri, 18 Dec 2026 13:07:17 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: David Carlier <devnexen@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] tracing: kdb: Do not truncate trace_flags in
+ ftrace_dump_buf()
+Message-ID: <20261218130717.20893014@gandalf.local.home>
+In-Reply-To: <20261218054058.11514-1-devnexen@gmail.com>
+References: <20261218054058.11514-1-devnexen@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,105 +61,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout07
+X-Rspamd-Queue-Id: E46166000F
+X-Stat-Signature: cykzp51air8eb9xc1fa9pka5krmin6uk
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19wwcAgDGiSHdjn3a9Xc0A8BQVex8EmRcQ=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ul5pF8mTjAY9xAgnhnOb12ttrdWH/lLS+XC1I9Ph9CY=; b=nV99MxXDbtVGKuLMNNvqHkLAafE4oo+Ecfp99W+G59eYV/NZMAyZgKHf+pWnJCNzxoouebDzproABDeZk7J59FRUypZSi9zZ35Uj0FNaTrZDi1UxCuqyelTbBn3jr2sfFQZA9SeTcSx6Ny4fsLbbkT1tFKEXM6ulGYzXcNBXIro=
+X-HE-Tag: 1797617238-120703
+X-HE-Meta: U2FsdGVkX1+haBdG0gbpUSOo3u5zqQPDVg/VA+0iAsQCYzbdAS6E+TYfeKmn1V1O4mqNghFgrx7QHPKU4YKzJhjUrP1+S30QJgU26NmAJ3GzXEhqc1Aq/Hi6S1bcF35rAX9SGW3ME8k6htWGm7oeEFggEhyMPzZzh0vlPmZYXQkKsianhlUuHr8RFfjoMTSoiLS4uhUg97ObmEg61N0lKKQu5/pVC3a2UnwBn3SbINrIeWswAvMLB/tbu/MflqtgqlpbNRxK2j/d+3uKM+p09yAS0MgV8b1jkdVmQzjJWbA8zCp7RWGFnC27CkzFUtzEQ3VppYqO2X1vefADiYf2SJYwrYu5z2nd9TWTAS06r/gIext7QBR5JQ==
 
-tls_device_down() calls the RX tls_dev_del only if rx_conf is TLS_HW and
-TLS_RX_DEV_CLOSED is clear. do_tls_setsockopt_conf() sets rx_conf after
-tls_set_device_offload_rx() has released device_offload_lock, so
-tls_device_down() can see a context whose RX tls_dev_add() succeeded
-with rx_conf not yet TLS_HW, skip the RX tls_dev_del and leak the driver
-state. rx_conf also shares a byte with tx_conf, which is written without
-device_offload_lock.
+On Fri, 18 Dec 2026 05:40:58 +0000
+David Carlier <devnexen@gmail.com> wrote:
 
-TLS_RX_DEV_CLOSED currently means that tls_device_offload_cleanup_rx()
-has already released the RX driver state. Extend it to also cover RX
-state that was never installed: set it in tls_ctx_create(), clear it in
-tls_set_device_offload_rx() after a successful tls_device_attach(), while
-still holding device_offload_lock, and set it after every RX
-tls_dev_del, including in tls_device_down() and when
-tls_device_offload_cleanup_rx() also drops the netdev. tls_device_down()
-then checks only this bit and no longer reads rx_conf.
+> ftrace_dump_buf() saves tr->trace_flags in an unsigned int and writes
+> it back after the dump, clearing every option above bit 31 now that
+> trace_flags is 64 bits wide.
+> 
+> Save and restore only SYM_USEROBJ, as ftrace_dump_one() does.
 
-Fixes: 4799ac81e52a ("tls: Add rx inline crypto offload")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
----
- include/net/tls.h    | 8 ++++----
- net/tls/tls_device.c | 9 +++++----
- net/tls/tls_main.c   | 1 +
- 3 files changed, 10 insertions(+), 8 deletions(-)
+The way kdb does it is fine. There's no reason to update it, especially for
+a stable backport.
 
-diff --git a/include/net/tls.h b/include/net/tls.h
-index f9540910b2e3..53768fe11917 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -188,10 +188,10 @@ enum tls_context_flags {
- 	 * to be atomic.
- 	 */
- 	TLS_TX_SYNC_SCHED = 1,
--	/* tls_dev_del was called for the RX side, device state was released,
--	 * but tls_ctx->netdev might still be kept, because TX-side driver
--	 * resources might not be released yet. Used to prevent the second
--	 * tls_dev_del call in tls_device_down if it happens simultaneously.
-+	/* No RX device state is installed. Set at context creation and after
-+	 * RX tls_dev_del, cleared after a successful RX tls_dev_add. Prevents
-+	 * deleting absent or already released RX state while ctx->netdev may
-+	 * still be kept for TX.
- 	 */
- 	TLS_RX_DEV_CLOSED = 2,
- 	/* tls_device_down() replaced tls_validate_xmit_skb(). */
-diff --git a/net/tls/tls_device.c b/net/tls/tls_device.c
-index 3473299b16de..3aac6a45188b 100644
---- a/net/tls/tls_device.c
-+++ b/net/tls/tls_device.c
-@@ -1282,6 +1282,7 @@ int tls_set_device_offload_rx(struct sock *sk, struct tls_context *ctx)
- 		goto free_sw_resources;
- 
- 	tls_device_attach(ctx, sk, netdev);
-+	clear_bit(TLS_RX_DEV_CLOSED, &ctx->flags);
- 	up_read(&device_offload_lock);
- 
- 	dev_put(netdev);
-@@ -1314,12 +1315,11 @@ void tls_device_offload_cleanup_rx(struct sock *sk)
- 
- 	netdev->tlsdev_ops->tls_dev_del(netdev, tls_ctx,
- 					TLS_OFFLOAD_CTX_DIR_RX);
-+	set_bit(TLS_RX_DEV_CLOSED, &tls_ctx->flags);
- 
- 	if (tls_ctx->tx_conf != TLS_HW) {
- 		dev_put(netdev);
- 		rcu_assign_pointer(tls_ctx->netdev, NULL);
--	} else {
--		set_bit(TLS_RX_DEV_CLOSED, &tls_ctx->flags);
- 	}
- out:
- 	up_read(&device_offload_lock);
-@@ -1380,10 +1380,11 @@ static int tls_device_down(struct net_device *netdev)
- 		if (test_bit(TLS_TX_DEV_DOWN, &ctx->flags))
- 			netdev->tlsdev_ops->tls_dev_del(netdev, ctx,
- 							TLS_OFFLOAD_CTX_DIR_TX);
--		if (ctx->rx_conf == TLS_HW &&
--		    !test_bit(TLS_RX_DEV_CLOSED, &ctx->flags))
-+		if (!test_bit(TLS_RX_DEV_CLOSED, &ctx->flags)) {
- 			netdev->tlsdev_ops->tls_dev_del(netdev, ctx,
- 							TLS_OFFLOAD_CTX_DIR_RX);
-+			set_bit(TLS_RX_DEV_CLOSED, &ctx->flags);
-+		}
- 
- 		dev_put(netdev);
- 
-diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
-index d24e86e7f42d..d0b1b6ef59d3 100644
---- a/net/tls/tls_main.c
-+++ b/net/tls/tls_main.c
-@@ -935,6 +935,7 @@ struct tls_context *tls_ctx_create(struct sock *sk)
- 		return NULL;
- 
- 	mutex_init(&ctx->tx_lock);
-+	set_bit(TLS_RX_DEV_CLOSED, &ctx->flags);
- 	ctx->sk_proto = READ_ONCE(sk->sk_prot);
- 	ctx->sk = sk;
- 	/* Release semantic of rcu_assign_pointer() ensures that
--- 
-2.50.1
+
+> 
+> Fixes: bbec8e28cac5 ("tracing: Allow tracer to add more than 32 options")
+> Cc: stable@vger.kernel.org # 6.19+
+> Signed-off-by: David Carlier <devnexen@gmail.com>
+> ---
+>  kernel/trace/trace_kdb.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/kernel/trace/trace_kdb.c b/kernel/trace/trace_kdb.c
+> index b30795f34079..0795e6da7c81 100644
+> --- a/kernel/trace/trace_kdb.c
+> +++ b/kernel/trace/trace_kdb.c
+> @@ -23,12 +23,12 @@ static struct ring_buffer_iter *buffer_iter[CONFIG_NR_CPUS];
+>  static void ftrace_dump_buf(int skip_entries, long cpu_file)
+>  {
+>  	struct trace_array *tr;
+> -	unsigned int old_userobj;
+> +	u64 old_userobj;
+
+This is the only change needed.
+
+-- Steve
+
+>  	int cnt = 0, cpu;
+>  
+>  	tr = iter.tr;
+>  
+> -	old_userobj = tr->trace_flags;
+> +	old_userobj = tr->trace_flags & TRACE_ITER(SYM_USEROBJ);
+>  
+>  	/* don't look at user memory in panic mode */
+>  	tr->trace_flags &= ~TRACE_ITER(SYM_USEROBJ);
+> @@ -77,7 +77,7 @@ static void ftrace_dump_buf(int skip_entries, long cpu_file)
+>  		kdb_printf("---------------------------------\n");
+>  
+>  out:
+> -	tr->trace_flags = old_userobj;
+> +	tr->trace_flags |= old_userobj;
+>  
+>  	for_each_tracing_cpu(cpu) {
+>  		if (iter.buffer_iter[cpu]) {
 
