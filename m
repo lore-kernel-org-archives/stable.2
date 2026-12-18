@@ -1,70 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604225;
-	b=yHbjaMinHid/YwDoUsIG/WQkPDpMSb4YYCSUuSj6Il37v4Tl+nmrexR4PjJ9axVB60j3
-	 eVx12zx1kAyhgoHChqolxi05gWkw7MMsARcu7toMeckOWggL1+w8QVjS3evCk2jQwfFMq
-	 APP8I4rFovaBC03DNmNHm5cD0vUC3647fArxZqOXQE5TqGTSkgvwIqo9RjKxx1GrHIvjF
-	 SAn+2HK36m8Pp+eiu53XkFRbVPBSyddwTnW2f0289zFUbMoQdcsnTu7Nt5a8vuNhPu3ek
-	 jG+qBdPZ7jwy4CwTaaC2IhazpRfleDXjpgZB49ZaO7A1vWIUkEX1RQxjcQ9f4IArvhg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604225;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:Date:Message-ID:User-Agent:
-	 MIME-Version:Content-Type:X-CMS-MailID:X-Msg-Generator:X-RootMTR:
-	 X-EPHeader:X-CMS-RootMailID:References;
-	bh=tTSfnc7TwP0P0ojgNQai9OzamduYbWp+iuiLDm5cPq0=;
-	b=Dax7JqWUndQJGuQLhoQ6kGBMfGbwpdvzbul2unj1ieTDOporplXbsWqYsrNZ9vtB0fiJ
-	 U69UEWZ9W8oYVfOxW1ogrpjEe/yc/AnM/PuT/r384eVJoGbADTzP0oQNoxmjIHc9JyqnL
-	 a1iwi+GYHt3XbRqjDOXKZhUOF6klh3e9Cg+CqaWabi0MnHYbQ8OokJH+44ygO5kX2iquv
-	 Nz+N74N5uNeP4fw9flOQaR+FcpC8EbAIHQqrwGFwSGgnfpl+hurqVL6Q2D/YghBXyTS+c
-	 qKGz4ag6UgyYBR+kfiRCUenh8ybO4hecjIiV9XJPORuIP7w3S2EmmfjQEz3QX/m6n9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rALe1ir0;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797604327;
+	b=yyyRp6JfrS2jsqTFr+McYG0xygnRtARDfWiDwYSPS/xT7WCkacHvwkMVvPxzHx2MajIh
+	 KkQ1PZItfhpYoJ76+U+fhq5E46qkVzdgrtB6ckpz87twf8osFhAyYgNwyI2yv6FM4h2mU
+	 rZ198jTK8WqGzFi9mwFqNtuXlKuUu9X8I6Mc91/LXvvcCwQS8jn1cdPPQN2g1XsHZ46sq
+	 g16J3tMhIBbilVCmnkdkFogj0EZJ+qhcn9lSXHSZwuNzZHQQWnsOXqsGfPd/jEc0XycQl
+	 WMg1wYG/yU6rYaMR2xNduCu3T+sncqiUXnHKrnNerPVTrWz50Va3+5lHoastWnpFhsw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604327;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ai5VgWuPGDb+5YkxBEAPx5Jcvqudiq/8D+OthCQogu8=;
+	b=WPnGphU2c6VdMOOMe/g04TR+hCII1z2pMRmKvTQd/u5wrbEUvtoV+VIBYIdq7+uK0xLI
+	 lVVbmirNy2rEeBQsmet2Kop4D+9Ao9cSv6wCz1372aS6LuHa29RkG7lylSTj6DQUuHSQc
+	 GKqhe7/Ziz9aytMmMLwE8RHP6OnSO+Owx5vT+DJrvbX6R7tMuDgFOb6q3+iCfaVRb2eOX
+	 2gpGFFZ9/W6nTq5BgBPMMFyPe2DQFWDbvmN0ePpJqGWYenVoojeOml0mbVyORaet7Fy92
+	 cWxLh9abcWyz7BhE3uuLThS9X5iSl944hnDXTmy6qrsZyGuMXqc7Agqj0X1EB1epIOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RYiKLBIm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81B00606A333;
-	Fri, 18 Dec 2026 14:30:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81B00606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDFD606A33A;
+	Fri, 18 Dec 2026 14:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CDFD606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rALe1ir0
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261218143022euoutp0116248b598b75a33e23b8fdb73d6d7e28~yX4Q2k6QC0403504035euoutp01X;
-	Fri, 18 Dec 2026 14:30:22 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261218143022euoutp0116248b598b75a33e23b8fdb73d6d7e28~yX4Q2k6QC0403504035euoutp01X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797604222;
-	bh=tTSfnc7TwP0P0ojgNQai9OzamduYbWp+iuiLDm5cPq0=;
-	h=From:To:Cc:Subject:In-Reply-To:Date:References:From;
-	b=rALe1ir0BALy2gcpF+oPw/mOSgLo3V4KIxlmyDLMeo8IbFZZUeq/CpbKV8SfoV8YI
-	 +YEpc6smvEs+/zGeYFVZIv5nXnqs4FEP69/GONitqnlPaolRLtle3c2WhF+OwesKK0
-	 rJwARMA2qXODuMZOUqAPGePVqE4n0TB3RBS01Y34=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b~yX4QjRUs32640726407eucas1p1T;
-	Fri, 18 Dec 2026 14:30:22 +0000 (GMT)
-Received: from localhost (unknown [106.120.51.111]) by eusmtip1.samsung.com
-	(KnoxPortal) with ESMTPA id
-	20261218143022eusmtip171bf060b5f13e5fb7f57ec1b16c8864d~yX4QfVM372891828918eusmtip14;
-	Fri, 18 Dec 2026 14:30:22 +0000 (GMT)
-From: Lukasz Stelmach <l.stelmach@samsung.com>
-To: Guo Zihao <guozh23@xiaopeng.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,  "David S. Miller"
-	<davem@davemloft.net>,  Eric Dumazet <edumazet@kernel.org>,  Jakub Kicinski
-	<kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: ax88796c: validate the packet length from the
- RX header
-In-Reply-To: <oypijd1p7e8za2.fsf%l.stelmach@samsung.com> (Lukasz Stelmach's
-	message of "Fri, 18 Dec 2026 15:00:05 +0100")
-Date: Fri, 18 Dec 2026 15:30:18 +0100
-Message-ID: <oypijdwlp67jb9.fsf%l.stelmach@samsung.com>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RYiKLBIm
+Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 548182029FF;
+	Fri, 18 Dec 2026 15:32:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797604321;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ai5VgWuPGDb+5YkxBEAPx5Jcvqudiq/8D+OthCQogu8=;
+	b=RYiKLBIm21rhL4dOFMjbVfV6wnDxNaF8FYUGCTh7jPx/Uq0F9rnVm79MOIHDqs5ai9n7es
+	6avrqDBGoT3UOtBPcUp1a/vVTutOxlBCyTAhktl7HYJhKPnRQXpavpikBZ+zGaujAYxRUF
+	ZsbyLDhWGVfM/PjcgiulRyfmM9MM8W7ziJI7Ku9hpRxAKZPJigrnSNN99TCjtffqLFXeoG
+	NmdZ4fGiexu5+wssAou1k4KjZNsz/Ys8Mr1aARDnc35F5VXk5DVekb0JBNsO5Qeh7FUYQR
+	oUHVcMdyErzEwb43mu5mfyGB+DZ0yTYJutD6eueDf0BvKaLGHYiGjafFEnUBZQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797604321; a=rsa-sha256;
+	cv=none;
+	b=W/t/LQnDM1w5nIhe8ApTm91yRWYu45F7fVW9BvlZve2Hevz3Yqy1FLZNtjoC4sn6kCnanB
+	kT16YkKN79BimE2/4E2JW24OgTk+m3VOejNJC4rWTsgJpTVj+DAvF8bYp6DD6hdxSIyt7S
+	BM4OxuwNbToIRnLAhf60CdS6L6TicENuuaQ2T4wlP+9ejz7zz51cbbDfgsSYhtTwOwzVPX
+	SoZz+lkApL8CaPqz2ixWjkxWVAEvcF2l/c67ctUucd02hwDwC8qbhIERLJu2HvmlObCvgU
+	DYvy10hZbsizM8XcF720XpCwTNtyd6tclQ6Jaa5KVxFPIATvJtbjVYTeS91TNA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797604321;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ai5VgWuPGDb+5YkxBEAPx5Jcvqudiq/8D+OthCQogu8=;
+	b=FAWmnqkblMoVLWEy1nGZxgnq1ucjwso1U75gf6HvYxb3XnKkZnSF5NTm8jefpB4BOUoRW1
+	4MFfk1GSLk44cNxT2vL3eHN1/kacCL1xHLICetgbXWWPf9RbSKjcEhp8B4Fl+4hMn8NOfQ
+	YZp8R3DMw5jNDJi2a58xXkk4XLw9V0h/bLVU/ra8Upz1ZthRFh37LQfGy33D0MkuJvflK5
+	WfY435BWv3FPIZWMdv2mKKMVL6n2xWhds2rzXcTNuaNyN2XSPGLOPW5P0og0CRhNVv6+wv
+	pPJpP2GNHExa7vJhtWZ6VUCmoQyrUSgRaEbrnxMzVIydKyCFMkBUVcrpmcLK7Q==
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	linux-can@vger.kernel.org,
+	mailhol@kernel.org,
+	socketcan@hartkopp.net,
+	kernel@pengutronix.de,
+	Sureshkumar S <ssureshmsd7@gmail.com>,
+	stable@vger.kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH net-next 2/8] can: bittiming: can_calc_bittiming(): fix potential divide-by-zero
+Date: Fri, 18 Dec 2026 15:19:07 +0100
+Message-ID: <20261218143146.824403-3-mkl@pengutronix.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218143146.824403-1-mkl@pengutronix.de>
+References: <20261218143146.824403-1-mkl@pengutronix.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,113 +97,88 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-="; micalg="pgp-sha256";
-	protocol="application/pgp-signature"
-X-CMS-MailID: 20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b
-X-Msg-Generator: CA
-X-RootMTR: 20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b
-X-EPHeader: CA
-X-CMS-RootMailID: 20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b
-References: <20261218022406.136649-1-guozh23@xiaopeng.com>
-	<oypijd1p7e8za2.fsf%l.stelmach@samsung.com>
-	<CGME20261218143022eucas1p14f1bbc944547c63578a0bec4cb2bc92b@eucas1p1.samsung.com>
+Content-Transfer-Encoding: 8bit
 
---=-=-=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+From: Sureshkumar S <ssureshmsd7@gmail.com>
 
-It was 2026-12-18 pi=C4=85 15:00, when Lukasz Stelmach wrote:
-> It was 2026-12-18 pi=C4=85 10:24, when Guo Zihao wrote:
->> ax88796c_rx_fixup() takes the packet length from the RX header and trusts
->> it: the only check is that it is the complement of the value in the next
->> header word, so a frame whose two fields agree with each other passes no
->> matter how large the length is.  The buffer, on the other hand, is sized
->> from the word count the bridge reported in P0_RCPHR, and may be much
->> shorter than RX_HDR1_PKT_LEN allows.
->>
->> With netif_msg_pktdata() enabled, the length is then passed straight to
->> print_hex_dump(), which reads that many bytes out of the skb -- past the
->> end of the allocation when the two lengths disagree.  A malformed frame
->> is enough to read roughly 2 KiB of adjacent heap into the kernel log.
->>
->> Reject the frame when the header length does not fit into what was
->> received.  Such a frame is corrupt in any case, and this also keeps the
->> length used by skb_pull() and pskb_trim() inside the buffer.
->>
->> A userspace copy of ax88796c_rx_fixup(), given a 64-byte buffer from
->> P0_RCPHR and a header whose length and complement say 2047 bytes, is
->> reported by AddressSanitizer:
->>
->>   ERROR: AddressSanitizer: heap-buffer-overflow
->>   READ of size 1
->>   0 bytes to the right of 64-byte region
->>
->> Fixes: a97c69ba4f30 ("net: ax88796c: ASIX AX88796C SPI Ethernet Adapter =
-Driver")
->> Cc: stable@vger.kernel.org
->> Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
->> Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
->> ---
->>  drivers/net/ethernet/asix/ax88796c_main.c | 8 ++++++++
->>  1 file changed, 8 insertions(+)
->>
->> diff --git a/drivers/net/ethernet/asix/ax88796c_main.c b/drivers/net/eth=
-ernet/asix/ax88796c_main.c
->> index 11e8996b33d7..5f7c1902152a 100644
->> --- a/drivers/net/ethernet/asix/ax88796c_main.c
->> +++ b/drivers/net/ethernet/asix/ax88796c_main.c
->> @@ -469,6 +469,14 @@ ax88796c_rx_fixup(struct ax88796c_device *ax_local,=
- struct sk_buff *rx_skb)
->>  	}
->>=20=20
->>  	len =3D rxhdr->flags_len & RX_HDR1_PKT_LEN;
->> +	if (unlikely(len + sizeof(*rxhdr) > rx_skb->len)) {
->
-> This is never going to happen because the rx_skb->len as calculated on
-> line 514[1] is large enough to accomodate struct rx_header.
->
-> 512        pkt_len =3D AX_READ(&ax_local->ax_spi, P0_RCPHR) & 0x7FF;
-> 513=20
-> 514        w_count =3D round_up(pkt_len + 6, 4) >> 1; // <--- 6 is the si=
-ze of struct rx_header
-> 515=20
-> 516        skb =3D netdev_alloc_skb(ndev, w_count * 2);
+can_calc_bittiming() scans the possible time segment combinations and
+computes the prescaler for each of them as:
 
-The values in struct rx_header are generated by the hardweare (not by
-a remote station) and are assumed to be equal to those accessible via
-P0_RCPHR.
+	brp = priv->clock.freq / (tsegall * bt->bitrate)
 
->
->> +		netif_err(ax_local, rx_err, ndev,
->> +			  "Invalid packet length %d\n", len);
->> +		this_cpu_inc(ax_local->stats->rx_frame_errors);
->> +		kfree_skb(rx_skb);
->> +		return;
->> +	}
->> +
->>  	if (netif_msg_pktdata(ax_local)) {
->>  		char pfx[IFNAMSIZ + 7];
->
-> [1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tr=
-ee/drivers/net/ethernet/asix/ax88796c_main.c?h=3Dv7.3#n512
+bt->bitrate is supplied by userspace via IFLA_CAN_BITTIMING and
+`tsegall * bt->bitrate` is a 32 bit multiplication, so the product wraps
+to zero as soon as bt->bitrate carries enough factors of two for the
+tsegall values walked by the loop. The division then faults:
 
-=2D-=20
-=C5=81ukasz Stelmach
-Samsung R&D Institute Poland
-Samsung Electronics
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:can_calc_bittiming+0x32e/0xcc0
+  Call Trace:
+   can_changelink+0x8ba/0x2060
+   __rtnl_newlink+0x1013/0x18a0
+   rtnl_newlink+0x6b/0xa0
+   rtnetlink_rcv_msg+0x6f9/0xb70
+   netlink_rcv_skb+0x11f/0x350
+   netlink_unicast+0x5f5/0x860
+   netlink_sendmsg+0x70a/0xba0
 
---=-=-=
-Content-Type: application/pgp-signature; name="signature.asc"
+This does not require an absurd bit rate. With the segment limits of a
+typical controller tsegall reaches 256, so a bit rate of 16777216 is
+already enough to wrap the product, and that value is below the 20 Mbit/s
+CAN XL data bit rate ceiling. Any CAN driver providing a bittiming_const is
+affected; reproduced on dummy_can. Triggering it needs CAP_NET_ADMIN in the
+netns owning the device.
 
------BEGIN PGP SIGNATURE-----
+priv->bitrate_max cannot guard against this: can_changelink() only consults
+it after can_get_bittiming() has already returned.
 
-iQEzBAEBCAAdFiEEXpuyqjq9kGEVr9UQsK4enJilgBAFAmslQ3oACgkQsK4enJil
-gBDHpAf+MnmMPeftvv3bzXPOrJKU1EbcSJEe+lUwdohphfToBKTLTkycoFMsKdtJ
-onOE5Jmv2qYzGxjjHxKZXJ3GLn70c/+T9yAi8tYMPT1fBRa+QQKqSYm/hVKRDTfc
-sUqJUWC/dMVj89V8aLTf40jt+EJ51DdKCxQY7W1Q5k0K3r8e0bfnsk+f+JEqABjR
-bYXApvUM/C4GKGudJkVMZZyaxVApK+1nbcMooTUPBZ0Td5GcFLbTbIvUBJrwb0TU
-aEz+ADE/fNJRBfjXeicXiEa0U+akDG/HQwIO4gju8WmQMt0NFMZilzdUKC5xacHD
-0cm4/ShA5CF07+FbhuAqG8sNlNpYxg==
-=0LuY
------END PGP SIGNATURE-----
---=-=-=--
+Since the dividend priv->clock.freq is 32 bits wide, a divisor that exceeds
+32 bits would result in a quotient of 0, which is not a valid value for
+brp.
+
+Check whether `tsegall * bt->bitrate` exceeds the value of an unsigned int,
+and abort the calculation for this value if this is the case.
+
+Fixes: 39549eef3587 ("can: CAN Network device driver and Netlink interface")
+Signed-off-by: Sureshkumar S <ssureshmsd7@gmail.com>
+Cc: stable@vger.kernel.org
+Closes: https://sashiko.dev/#/bug/linux-880c95de-8fd9-4e53-8531-985d9b140f44
+Co-developed-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Link: https://patch.msgid.link/20261206-bittiming-fix-conversion-v5-2-ad91d197836f@pengutronix.de
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+---
+ drivers/net/can/dev/calc_bittiming.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/can/dev/calc_bittiming.c b/drivers/net/can/dev/calc_bittiming.c
+index 42498e9d3f38..8889d55fea65 100644
+--- a/drivers/net/can/dev/calc_bittiming.c
++++ b/drivers/net/can/dev/calc_bittiming.c
+@@ -6,6 +6,7 @@
+  */
+ 
+ #include <linux/units.h>
++#include <linux/overflow.h>
+ #include <linux/can/dev.h>
+ 
+ #define CAN_CALC_MAX_ERROR 500 /* max error 5% */
+@@ -117,10 +118,15 @@ int can_calc_bittiming(const struct net_device *dev, struct can_bittiming *bt,
+ 	/* tseg even = round down, odd = round up */
+ 	for (tseg = (btc->tseg1_max + btc->tseg2_max) * 2 + 1;
+ 	     tseg >= (btc->tseg1_min + btc->tseg2_min) * 2; tseg--) {
++		unsigned int div;
++
+ 		tsegall = CAN_SYNC_SEG + tseg / 2;
+ 
++		if (check_mul_overflow(tsegall, bt->bitrate, &div))
++			continue;
++
+ 		/* Compute all possible tseg choices (tseg=tseg1+tseg2) */
+-		brp = priv->clock.freq / (tsegall * bt->bitrate) + tseg % 2;
++		brp = priv->clock.freq / div + tseg % 2;
+ 
+ 		/* choose brp step which is possible in system */
+ 		brp = (brp / btc->brp_inc) * btc->brp_inc;
+-- 
+2.53.0
+
