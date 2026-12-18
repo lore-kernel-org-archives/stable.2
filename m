@@ -1,89 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608661;
-	b=HhJjGk/uNWAaUn3kqePdr7MsuXdHkkr58JGNvq8uRZz+rjaGySGPBAdvVwduG1mG2n4C
-	 9O2PxayjOVVVXTuUh3VDbp5EJNf/cq9l8eVfh5RDZphz6nRo3N6W/nzyVD8OiZxZK88yX
-	 LvL4P2WXEFvBtCaRKN9WbaZqrwuyuk6kbWWaXHPSmVq79AFF99yDAe9+qS1ExtgCMbqjH
-	 SGOBwqQvlbHqyroD33yzCJLR/quI7c8VSALaeWxtoaKqwFSSJRp73bC9x7aPARea0h6ev
-	 bOF+H+ny1626/iZ+qQdk2rEuFFMGu71MxzuXiVBPy59CDz7VjlwBFLKLQYqRe9KSRgQ==
+	t=1797608719;
+	b=k7uQ5IMz/XDRTI2wYYWSEUD9M+Lv3l1WgvyfFHpeFZWVoE1/nKJBb9WOpsCLijLszGMF
+	 gsGv3wVrFrTe0957IEofXR2xYREJ5PUjnuRUxqlCybayuZRwT+Lfp6JyBxPC2KnDruuhE
+	 V8A5qDIaru3xb1vBU07fHBhDbNZd300hucQXqnuN63TduN8MfiXOkHhJziXlsAfgcarVi
+	 wVPjEXlcXzNDdg3pdfdg8wn466/F+jjFOtNyBx9gbfx5qsOrf+k6X9oJ/MzJfjfBJ1lQT
+	 VIGXyheXV5pM4WaoXmxcveOmZjz2afyU2ecH6c2jEKYzxSUbYQ56OlIReMz1M/QBAcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608661;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=J/2EoNQQzv6Byz1wbG5YkfNGXC2Qtcu9ztabEHFx2bA=;
-	b=y/9kko2mOb6j1pNV75lQt4HefMPAA24Wuq4lTdxRFrJ8aJPnGWybRJkLmGL9GXadMC4j
-	 i9bCBxDDBwdJZro7e56PDriVd6GzD4ob2cpRJVweaOOFS8HfnGQo/SiC//eOgpfrlINih
-	 r8tZV7iw2LCk+kb4ms/FQ3ZIM34ZF9endsLRiIrcnnGYz1amzkXwq1E9O88ftzs5V5EB3
-	 iNMR4r6cLGGlrp2/dH2o7Gr0JZav40me0wts0+scSckbJF91ds21iQ7oY5o9JSmOiRnBj
-	 z1uzkPa7W8GuK8iZNGb9dZOJnBCJ1kOUVRs8RpG31rh4gtzP1IoPZ+gN6SPOzyLLR4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608719;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=D0wyN5Pm8HuxAGzm/GGaHcBTNDOB2wg8lyjqZoW0kDY=;
+	b=k/Ybv447Wz0TAT+huw+GpdtfQbSUfSstvsNfJabQ9MG5VquaTmTzsz7+NH7RLv0kVCUk
+	 XW4X+BjLHca97gxxiePW6lTxLWpe/5Ef0cFb9dfWZi8E3dOxzWDHIhPozPbqFOiCieOHU
+	 i09u2qCQhbmbXNC9u5IUTDjQwSXoAT7Ov6AezpyqcQHrVr24kFF1g1w3K6fxhZOxStrwY
+	 4ehhoS+OAialZLY/lw9Y3ZmjkkYVx+N94yJpHRA4P9O54LsIGnPy7WfLmHMwYSmgjlld7
+	 yJZ2sPXKWMj5VEQS8kiVjmtwy10k9Wh+tFR6bU4WK83OlRkAOV6JCFw8P0VHRf6aZYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Lco3ZmeE;
-	arc=none smtp.remote-ip=209.85.160.51
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzghZwSJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68EEF606A32F
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 15:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68EEF606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C90606A32E
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 15:45:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Lco3ZmeE
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-50efcbd93deso797518fac.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 07:44:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797608660; x=1798213460; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J/2EoNQQzv6Byz1wbG5YkfNGXC2Qtcu9ztabEHFx2bA=;
-        b=Lco3ZmeEXMieTpYwTXppvk1OvdfTdgfBCzUjQ4QlkHUc4wQ231rvzjo1w0GYfDFox2
-         F9fKi1VrwlhNLv5CZk7uKVmWuBtQfjez13tFJ9O5UyzF7Q85/O0MNxrEyGa/kjsdhoiv
-         lqBi3c7Cyydiec0YgLLaGTsmHjs964cKkV6ODyRItE/ih9BggHrWnLgpoP8xv5+rl1ia
-         6KMgFVISIsI9XeDayzizX9bOzhG4X3xUX5DzlnCuHhUr9O59xAgnaulvMXitljiszil9
-         dFLq6PiOIvK4QhHjrfqDpnWBqi1aWKE/Po6jLZa4aw9K6GxqaIvr3H/+fU+bEf2Vnunb
-         r3hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797608660; x=1798213460;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=J/2EoNQQzv6Byz1wbG5YkfNGXC2Qtcu9ztabEHFx2bA=;
-        b=nmz/0NI13yZYmYj46L9AuDgHJbbY6gcCpD5ltUGBkUYtwjSuloZsKqLlz8/dcIRv10
-         PvytoX353Ziors+u7NqmE6Jp/6amM/wktQEe80EsaXL1fG9r2l9qtmktKDj9MeslNIVb
-         luA836GFUscw9GgSMtNfSjKF2kvMJSddhmz06brgtqEx7Eb6r/+GWPoj/opDuQN1Y9aE
-         P8XTSaG/Bh5Nk7TJwcNmv0TVhAek4GgP+vUpmJL/XRR06QHCNrKf5/ILNV8CAvKtuu4X
-         TuwB03JFF/O/q3Kt4ndzvUS4uDg7Kql/ObdfdyxZqW8RPT/+32aviGkwimRwQGkEiFSO
-         /8wA==
-X-Forwarded-Encrypted: i=1; AL+hErERne1Svqgdx8YLuSwzjraomnNuG8XKzTeIfiU9XJt680s9Ara8x7nQCfXcWys2OPV4NlTciNY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQUQOedboTQidLuhuwyqCNI9ss5FbpyHNCuGjnvkvbQTM6uOqz
-	FOLlsti6GBMPoqHMvGbvmL6ZHP+hXTVyRJDNFpOlfXjIXKLVXNtnTuWvJXud+3+sqXY=
-X-Gm-Gg: AZFdTZflRYLXIsoXekZsQKESIRd6lDDJQg+7htd7Iyel5EvK+8Nm/FvzY/rwYuutcSq
-	cxlxz7B7MZP2a8oakre2XhsIwGyLCjj1StYH9XNvnia7h49C0FcsGT2T5/UiYXONL/7RweJUg91
-	pc2TsrYZDuqkBgBRhZiHjCvllgwo0wa6avtLOZI/SAdAZN7AtK5Z5QHNA3aPLxjJKTN8SZng1jG
-	s/tEttASNiAKotzgMpAtZqfW7AY4yC1mc+iT8mUrpKmdvn12Y+QifZSbondG94OZkpGclBG93wS
-	TklIERiA9agFzh0YoNDqNUV4qS3cLKMF/HkTlF3/4dwQ/rf8/wNsE4jGW/p3i/yZ79CmdO/Zpoo
-	mAqzdlaDWgHQinRvRmBwHjUGQg6Zz46VYWUt3f5ouQCzd9EcTMT0YFZ1dAaC1TE780OjTRE9Jyz
-	RMCym85KafufGZ4vWgNeElESC1gRqntC3UbpxQq8X4sonurz7eiOzY8H3zFxaobNUG7DtmEIax8
-	gL5b4TSxcbxuC+TbAtwQPCrlqaT2yt+qqKS1M4ZcvVE26D73Fn4iNvrfJWJF4dR7nTbXHuK0gS5
-	iqzbIeKO99J5/N/5eWsO4V9J7JZUufigfnlfvrJs6DkazoZzfQOuuuYYZ/i7XCQpGsAAnk3Z2e0
-	Srj7nWNfiQA/QA+h/c7IbNkuI/Ep0jtWnXW1UFBjbRdAC3rJViqqPd5wflRrSGTR02GTN
-X-Received: by 2002:a05:6870:3190:b0:47c:f23c:31ff with SMTP id 586e51a60fabf-50c8d17d423mr4603217fac.11.1797608660420;
-        Fri, 18 Dec 2026 07:44:20 -0800 (PST)
-Received: from [192.168.0.102] ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-50af7968018sm6467399fac.17.2026.12.18.07.44.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 07:44:19 -0800 (PST)
-Message-ID: <4d8534e6-46af-44b1-8a15-39a75a9a4db9@kernel.dk>
-Date: Fri, 18 Dec 2026 08:44:18 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PzghZwSJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17A201F000DD;
+	Fri, 18 Dec 2026 15:45:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797608718;
+	bh=D0wyN5Pm8HuxAGzm/GGaHcBTNDOB2wg8lyjqZoW0kDY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PzghZwSJ9xiq/TtuIqWQuuqtRg3tQN/VXelC6esPt5BdFIUIhpaQMYY1RxFHo/A9Z
+	 0tZ8F28htiUeWYLsIaGRtyFcPGL0kYqht9uwfx044up83PddculLtFhtNVS+3FzPKz
+	 igrz+aLJDtUlW3EugDaCwOGyjouk8ATBzgOj+XxaPmvP6MiRTQ81HVQMFNYNRja8QJ
+	 kGwUSsvvD4eJw/HP3i7mDP2GNbx9tkW5K05ImUFh+MKGBMfTzo3B/VJb96HNjOBZrO
+	 f9faRrlvcgCf2RIIwIFX9r6EXdrTcSqCJSSXVhTiJMtiddYHyRaHWZ5eZ/Q3bf0GQ0
+	 xW8SB/+mVMPIA==
+Date: Fri, 18 Dec 2026 08:45:16 -0700
+From: Keith Busch <kbusch@kernel.org>
+To: Christoph Hellwig <hch@lst.de>
+Cc: Brandon Busacker <bbusacker@micron.com>, Jens Axboe <axboe@kernel.dk>,
+	Sagi Grimberg <sagi@grimberg.me>, Weidong Zhu <weizhu@fiu.edu>,
+	Chao Shi <coshi036@gmail.com>, Sungwoo Kim <iam@sung-woo.kim>,
+	Dave Tian <daveti@purdue.edu>,
+	"linux-nvme@lists.infradead.org" <linux-nvme@lists.infradead.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH] nvme: allow Host Behavior Support Set Features
+ passthrough again
+Message-ID: <ayVVDFmvzpiNP1pr@kbusch-mbp>
+References: <20261215-nvme-hbs-passthru-v1-1-31c798fbf08e@micron.com>
+ <20261216055909.GB19945@lst.de>
+ <IA4PR08MB791158B094004D5F8B95357BC7D95E2@IA4PR08MB791158.namprd08.prod.outlook.com>
+ <20261218082900.GA12640@lst.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,46 +64,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] block: don't take i_rwsem in blkdev_llseek()
-To: =?UTF-8?B?RnLDqWTDqXJpYyBOYXNz?= <frederic.nass@clyso.com>
-Cc: linux-block@vger.kernel.org, Ming Lei <tom.leiming@gmail.com>,
- "Darrick J. Wong" <djwong@kernel.org>, Christoph Hellwig <hch@lst.de>,
- Luis Chamberlain <mcgrof@kernel.org>, Tal Zussman <tz2294@columbia.edu>,
- Tian Xun Ng <luckilystar08@gmail.com>, =?UTF-8?Q?Th=C3=A9ophile_Bastian?=
- <contact@tobast.fr>, Ilya Dryomov <idryomov@gmail.com>,
- ceph-devel@vger.kernel.org, regressions@lists.linux.dev,
- stable@vger.kernel.org
-References: <20261218080359.19123-1-frederic.nass@clyso.com>
- <6e9428cf-632c-4546-ad13-d2c4f2ce3ae5@kernel.dk>
- <CAFgQXt8x9cFFNYbzDEPFhu6v0Z44+bA=nzsJ-6VJjW-VRB=JVw@mail.gmail.com>
-Content-Language: en-US
-From: Jens Axboe <axboe@kernel.dk>
-In-Reply-To: <CAFgQXt8x9cFFNYbzDEPFhu6v0Z44+bA=nzsJ-6VJjW-VRB=JVw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218082900.GA12640@lst.de>
 
-On 12/18/26 8:02 AM, Fr?d?ric Nass wrote:
-> Hi Jens,
+On Fri, Dec 18, 2026 at 09:29:00AM +0100, Christoph Hellwig wrote:
+> On Wed, Dec 16, 2026 at 07:01:46PM +0000, Brandon Busacker wrote:
+> > I went back through NVMe Base 2.1. I don't have the TP history, so this
+> > is from the spec text. ETDAS (Host Behavior Support byte 1, Figure 407)
+> > says the host supports Telemetry Data Area 4. Only then may a controller
+> > that sets DA4S (LPA bit 6) populate DA4. The reason it's a host behavior
+> > bit looks like log sizing. DA4's last block is a 32-bit field (bytes
+> > 19:16 of the telemetry header), while DA1-3 are 16-bit. The spec has the
+> > host size the log from DA3's last block when ETDAS is 0 and from DA4's
+> > when it's 1 (5.1.12.1.8 and .9). So a host that doesn't know about DA4
+> > never gets an extra-large log or a different size calculation. That's
+> > the same kind of host-side handshake as ACRE and LBAFEE next to it. The
+> > telemetry theory of operation (8.1.27) also lists setting ETDAS as the
+> > host's step 2.
 > 
-> What follows is an LLM response to your message.
+> Ok, this is another of these issues where the spec people have the
+> misguided idea that "the host" is a monolithic entity.  I've been
+> banging the drum in the main technical working group about this a
+> lot, but my time / reach doesn't extend to the MI working group,
+> where I think this was specified.
 > 
-> On Fri, Dec 18, 2026 at 07:00:18AM -0700, Jens Axboe wrote:
->> What follows below is an LLM review of the patch.
-> [...]
->> The last sentence doesn't hold for block devices on current kernels.
->> Since da06e3c51794 ("fs: don't needlessly acquire f_lock", v6.15),
->> generic_file_llseek_size() only takes f_lock when
->> file_seek_cur_needs_f_lock() says so:
-> 
-> This was true from v6.15 to v7.4-rc2, but it no longer is. The
-> condition quoted in the review was the wrong way round in
-> da06e3c51794, and that was fixed by
->
->   1448959fe3d0 ("fs: fix the SEEK_CUR f_lock condition")
+> This is a bit annoying as the entity that needs to understand the
+> new format is nvme-cli in our case, and we'd need to set the bit
+> for a new enough nvme-cli.  I'm not really sure what the right way
+> out is for this, as with containers we could even be mix and matching
+> old and new nvme-cli.
 
-Agree, problem is the for-7.5/block base is -rc2, hence it doesn't have
-that commit. Not an issue once merged.
+Why not just always turn ETDAS on in the driver? I understand legacy
+applications won't know to look at the new field to see where the log
+really ends, but is that a problem? I think worst case is the device
+wastes some time generating a log the host doesn't care about.
+ 
+> For now the least bad would be to revert support for the new format
+> in nvme-cli and go back to the NVMe-MI working group to come up
+> with a non-broken version of this, which unfortunately will take
+> a lot of time.  Better ideas welcome.
 
--- 
-Jens Axboe
+Oh, so the MI side can toggle this on/off from under us? Sounds racy. If
+kernel owns the feature, we can prevent in-band races from different
+user space programs, but nothing we can do about out-of-band.
