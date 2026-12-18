@@ -1,100 +1,100 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619680;
-	b=qIYP92ag3VhDIAZUAlPJ1dI5SIs6uDifJoDEQOXAZu2rJP6WrNjcxVWTbzhmhwFzVOtY
-	 JHP7BSZilMTNGmNzuaFJHw9Gg6X2e8PfS6nFugBw/ZM6nreQl84DvKCw4Qkkx/toUHax9
-	 bxr99F0IUXH+U+THQnfTPLm2lJ9+xOlVe7YLxOPEhWxQkfqcvkH6teKjof2wNk52mxoek
-	 B/NAoMnCY73Eu+kASWPAzrVuBRSnVSXIT/IU9gvzhg5k0VDMI0BccfEoXBZDX9W+oTnfh
-	 pfqLQfDhQB0kSa/B1nXVNfiZSKsx/Qq6s9RLBIyyW0YCnLcx6dRUSFNkpL6vIkQbWmQ==
+	t=1797619795;
+	b=wI62L/SriHqTHfsekUNnO8rdtbm7bWX7VHsiMlOqcOamF5xik6Dsmrj+6WDPIsPkh7dg
+	 eMQFL3Uwb6saAIAhBwadaKfN4MIt9llHW4UoXYQQhYcquLsmARxoHcqlcj8CuVm11aAaE
+	 o2jikBywGF38MlbLEfpa6Wd2CSaGinIVJgqqwdktodNxg27jF3uGJCidpWRxUAKP0Bgq/
+	 +aavQV1MRuDpOGVeGHuOnX/qipW6lYCRTeqTOhOBprl4qKbmkV0XN8vcRprRtxBxeWgGH
+	 kJNOVGrt7roLlH2m4bkfP+awzvqvJdC98z9VSYrox0z217GSTfNCurzUd+oWs7RepKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619795;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
 	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=VXJ/QqiRuNhAWs5aeqi9/e9hCkvZyGIN+yy77Xv1tvY=;
-	b=pc890IQhxjGQir6cFb3ESGWztgRbEp9jCikYbmr7lSThkoiOa4UOGNRvLhTq3l+hHleA
-	 q0o3EonkRlArvCPD+oqZs62I3xNmxNuZbWutjLfC9Vv0Jw+jqd85LNLTxc60yDjR1bqGh
-	 0/Xlhl7TAmO1/J1kDYfJUYPf1fjm9fe6EV3768FWVQOkO+HSuEKPIsMCG0C34nJajL0oK
-	 U9wqhoaKFBkHIEe3Cw9OezzRWCl84ppHj0u+5vwIRrZwKQfoL3hrfDCLa8xE5TZPY0MG0
-	 4lzFDZeV9NHaXGSsxxtYKwKaqZqcw6Yg4oLu4G5wPcTixOZwqfbMQOGTFkOcBpi9nmg==
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
+	b=IF2di/UCjV+kPpCt++lel8t/oabMluIhVcBUiUSGyxBea36EoWYBc9BlptD4+3Yt1CPz
+	 gnNgWVqQZER2nnkKz/wmHThPXeSCR6w8yq25C/tIQOFzomKm42F/SdfcDAGQSpCXmDLjJ
+	 k2F6x/FQcCMTsFR4h6Gn69w2T+3uSqZBlWdM9NuCoOgDUL8EFGzZgdv/PzG934Sbc9/Nz
+	 BZ41WCFl9rU4IsDIhxYEkKwSprmOortTtF5GVBafgdKdaHbJn5Mrqqwzrg9aEPNZV8mSJ
+	 HynT988mcQnHEGxVZhqiOFp26AoOxLPCOrXE/8Q1MejOPkEnDsaYAJHPttB1sl/GP2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=suse.cz;
 	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=oHMQA5LM;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PiNdPTQE;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=oHMQA5LM;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PiNdPTQE;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN;
 	arc=none smtp.remote-ip=195.135.223.131
 Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E2A606A32D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:47:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E2A606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37F7606A32E
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:49:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E37F7606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=oHMQA5LM;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PiNdPTQE;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=oHMQA5LM;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PiNdPTQE
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vMrTfVnw;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1UFNrFgN
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 403401F74B;
-	Fri, 18 Dec 2026 18:47:42 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 56C9E1F7CA;
+	Fri, 18 Dec 2026 18:49:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797619662; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797619778; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=VXJ/QqiRuNhAWs5aeqi9/e9hCkvZyGIN+yy77Xv1tvY=;
-	b=oHMQA5LMepHwzybD8iI6UHaiWw0104V9TDII8KKgYn2rbRFiXtYT/6fwWy7vzINrdiBO62
-	0cs+M+HWyga0C8U2bPS7NelLhpbwsa4dwpr8wXF+6pc/S4KFsea3KpxXCRbZrxc9hz/SPc
-	bygrbJi+gRh+chpeNPrEB9p5S+ME/1o=
+	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
+	b=vMrTfVnwXMBz68ON+dsYKjAstUrWMaUSMkEAJhniCeTsw7Ck2PPZC87uannVTToaPkGri5
+	J7xsONdNcd3wwzJ1lRWLlunu9oRekpR8gSYL2HCNy4WQ6rLEQlbrWWKb+ln67SGEXn3hqK
+	CqC1caaNgAqyvXW17yV9Cgjd998pHwA=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797619662;
+	s=susede2_ed25519; t=1797619778;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=VXJ/QqiRuNhAWs5aeqi9/e9hCkvZyGIN+yy77Xv1tvY=;
-	b=PiNdPTQESXXn10ppFmhvCSu3Me32GLH0LJJNFbFRDGX0j01dlYdADw4n2AmmlsnhOWERn7
-	SYgY+RxPXaP9X6Dw==
+	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
+	b=1UFNrFgNc1arP3kXPv7M0S27xWJskr1dTAUUIkj9v+353smO2GetWcKMI8CuG8kqIdzRJI
+	Pdjj+7R+e/rrexCw==
 Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=oHMQA5LM;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=PiNdPTQE
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=vMrTfVnw;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=1UFNrFgN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797619662; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	t=1797619778; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=VXJ/QqiRuNhAWs5aeqi9/e9hCkvZyGIN+yy77Xv1tvY=;
-	b=oHMQA5LMepHwzybD8iI6UHaiWw0104V9TDII8KKgYn2rbRFiXtYT/6fwWy7vzINrdiBO62
-	0cs+M+HWyga0C8U2bPS7NelLhpbwsa4dwpr8wXF+6pc/S4KFsea3KpxXCRbZrxc9hz/SPc
-	bygrbJi+gRh+chpeNPrEB9p5S+ME/1o=
+	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
+	b=vMrTfVnwXMBz68ON+dsYKjAstUrWMaUSMkEAJhniCeTsw7Ck2PPZC87uannVTToaPkGri5
+	J7xsONdNcd3wwzJ1lRWLlunu9oRekpR8gSYL2HCNy4WQ6rLEQlbrWWKb+ln67SGEXn3hqK
+	CqC1caaNgAqyvXW17yV9Cgjd998pHwA=
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797619662;
+	s=susede2_ed25519; t=1797619778;
 	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
 	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=VXJ/QqiRuNhAWs5aeqi9/e9hCkvZyGIN+yy77Xv1tvY=;
-	b=PiNdPTQESXXn10ppFmhvCSu3Me32GLH0LJJNFbFRDGX0j01dlYdADw4n2AmmlsnhOWERn7
-	SYgY+RxPXaP9X6Dw==
+	bh=9KbRo6Wm65NWfy7vlZrtUAd2s4/84KOHYiJtpE9Ejn0=;
+	b=1UFNrFgNc1arP3kXPv7M0S27xWJskr1dTAUUIkj9v+353smO2GetWcKMI8CuG8kqIdzRJI
+	Pdjj+7R+e/rrexCw==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1B971134F4;
-	Fri, 18 Dec 2026 18:47:42 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 42EF6134F4;
+	Fri, 18 Dec 2026 18:49:38 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id P5PTA85/JWsceQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 18:47:42 +0000
+	id qt7lDUKAJWsLewAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 18:49:38 +0000
 Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 9C44A19246D; Fri, 18 Dec 2026 19:47:41 +0100 (CET)
-Date: Fri, 18 Dec 2026 19:47:41 +0100
+	id CE9B3192470; Fri, 18 Dec 2026 19:49:37 +0100 (CET)
+Date: Fri, 18 Dec 2026 19:49:37 +0100
 From: Jan Kara <jack@suse.cz>
 To: Nikolai Dokutovich <ndokutovich@gmail.com>
 Cc: Jan Kara <jack@suse.cz>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
@@ -102,11 +102,10 @@ Cc: Jan Kara <jack@suse.cz>, Ryusuke Konishi <konishi.ryusuke@gmail.com>,
 	Matthew Wilcox <willy@infradead.org>, linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
 	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
 	stable@vger.kernel.org
-Subject: Re: [PATCH 4/6] ext2: reject directory growth beyond 32-bit size
- limit
-Message-ID: <bgyy35oc5sjwlmhpwcqxfscfjbrwl2a6summzkdllqr5z5ceyv@5ickhijfd66g>
+Subject: Re: [PATCH 6/6] fs: fix 32-bit truncation of directory page count
+Message-ID: <epdb3vfjp2tuxvyjcu75fwkomf67lkmpex2fi4mw6qgpkkplv4@af4qhwvwa5ar>
 References: <20261218180946.77-1-ndokutovich@gmail.com>
- <20261218180946.77-5-ndokutovich@gmail.com>
+ <20261218180946.77-7-ndokutovich@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -118,11 +117,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218180946.77-5-ndokutovich@gmail.com>
-X-Rspamd-Queue-Id: 403401F74B
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+In-Reply-To: <20261218180946.77-7-ndokutovich@gmail.com>
 X-Spamd-Result: default: False [-11.51 / 50.00];
 	SUSE_INTERNAL_BYPASS(-9.00)[];
 	BAYES_HAM(-3.00)[100.00%];
@@ -133,77 +128,82 @@ X-Spamd-Result: default: False [-11.51 / 50.00];
 	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
 	MIME_GOOD(-0.10)[text/plain];
 	MX_GOOD(-0.01)[];
-	RCVD_TLS_LAST(0.00)[];
-	ARC_NA(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	MIME_TRACE(0.00)[0:+];
 	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
 	FREEMAIL_TO(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
 	RCPT_COUNT_TWELVE(0.00)[12];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_TLS_LAST(0.00)[];
 	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[suse.cz,gmail.com,kernel.org,zeniv.linux.org.uk,infradead.org,vger.kernel.org,kvack.org];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
 	TO_DN_SOME(0.00)[];
 	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
 	TAGGED_RCPT(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
 	MISSING_XM_UA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
-X-Spam-Level: 
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_CC(0.00)[suse.cz,gmail.com,kernel.org,zeniv.linux.org.uk,infradead.org,vger.kernel.org,kvack.org];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
 X-Spam-Score: -11.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 56C9E1F7CA
+X-Spam-Flag: NO
 
-On Fri 18-12-26 21:09:44, Nikolai Dokutovich wrote:
-> ext2 directory inodes store i_size in the 32-bit raw_inode->i_size
-> field; the high 32 bits (i_size_high) are only used for regular files.
-> Growing a directory to 4 GiB sets the in-memory i_size to 4 GiB, but
-> writing the inode back stores zero and the directory appears empty after
-> eviction or remount.
+On Fri 18-12-26 21:09:46, Nikolai Dokutovich wrote:
+> dir_pages() computes the number of pages in a directory as:
 > 
-> This is already reachable on 64-bit kernels, and on 32-bit kernels with
-> page-sized blocks.  The fixed directory page arithmetic also lets 32-bit
-> kernels with sub-page blocks grow a directory up to 4 GiB.  Refuse to
-> append a new chunk when it would make the directory size exceed U32_MAX
-> and return -ENOSPC.
+>     return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
+>                            PAGE_SHIFT;
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> The cast to unsigned long is applied before the shift.  On 32-bit
+> kernels this truncates inode->i_size + PAGE_SIZE - 1 to 32 bits, so a
+> directory whose size exceeds 4 GiB - PAGE_SIZE reports a small wrong page
+> count.  On filesystems supporting large directories this can cause readdir
+> and lookup loops to terminate prematurely (UFS2 and nilfs2 support 64-bit
+> directory sizes and s_maxbytes above 4 GiB).  The preceding patches fix
+> the 32-bit page-index-to-byte arithmetic in ufs_last_byte(),
+> ufs_readdir(), nilfs_last_byte(), ext2_last_byte(), ext2_readdir() and
+> qnx6 last_entry()/qnx6_readdir(), and prevent ext2 directory growth past
+> its 32-bit on-disk size, so that those paths are correct end to end when
+> dir_pages() starts returning the real page count.  Keep the patches
+> together for stable backports so that this patch never exposes those
+> shifts.
+> 
+> At the 32-bit MAX_LFS_FILESIZE limit, the rounded page count still fits
+> in unsigned long.
+> 
+> Perform the arithmetic and shift in 64 bits before converting the result
+> to unsigned long.
+> 
+> Fixes: b57c2cb9ea1a ("pagemap.h: move dir_pages() over there")
 > Cc: stable@vger.kernel.org
-
-No need to CC stable. This is purely theoretical problem.
-
 > Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>  include/linux/pagemap.h | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
+> index 73af18a37367..76e826cfcbe4 100644
+> --- a/include/linux/pagemap.h
+> +++ b/include/linux/pagemap.h
+> @@ -1632,8 +1632,8 @@ static inline size_t readahead_batch_length(const struct readahead_control *rac)
+>  
+>  static inline unsigned long dir_pages(const struct inode *inode)
+>  {
+> -	return (unsigned long)(inode->i_size + PAGE_SIZE - 1) >>
+> -			       PAGE_SHIFT;
+> +	return (unsigned long)(((u64)inode->i_size + PAGE_SIZE - 1) >>
+> +			       PAGE_SHIFT);
 
-Otherwise looks good. Feel free to add:
-
-Reviewed-by: Jan Kara <jack@suse.cz>
+Let's use DIV_ROUND_UP_POW2 here and that fixes the overflow as well.
 
 								Honza
-
-> ---
->  fs/ext2/dir.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
-> index 7bb97035a895..a20522ade0b3 100644
-> --- a/fs/ext2/dir.c
-> +++ b/fs/ext2/dir.c
-> @@ -511,6 +511,10 @@ int ext2_add_link (struct dentry *dentry, struct inode *inode)
->  		kaddr += folio_size(folio) - reclen;
->  		while ((char *)de <= kaddr) {
->  			if ((char *)de == dir_end) {
-> +				if (dir->i_size + chunk_size > U32_MAX) {
-> +					err = -ENOSPC;
-> +					goto out_unlock;
-> +				}
->  				/* We hit i_size */
->  				name_len = 0;
->  				rec_len = chunk_size;
-> -- 
-> 2.43.0
-> 
 -- 
 Jan Kara <jack@suse.com>
 SUSE Labs, CR
