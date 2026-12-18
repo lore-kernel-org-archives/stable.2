@@ -1,104 +1,166 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623795;
-	b=z+Rr9FS370K2qxUShHWujRO0fZjB5ko9bPES5a+UXgV6uq5hvIOXJQFskEyXtMYMpQ/w
-	 TtazvY2INGcOiiHVJ3sRbDzTMQpWyuo1JyDDd4GdWtaTzCwzVlYFj/kPQAaa7QbbOlyTK
-	 j0ed7NWcZ5bjywyK7xLyMgZeWWflwZ7bEcBHeBbifBYLS79BeR9IokFRblA70cvOFMTHK
-	 +Weupin8pFeQ1dCj+K+E0wOOlyopwcwhyv7803cDlD1zZPuAqKNgpYrPxqR8hyBTBbMTf
-	 NF+1za7ld6o4EIW4Y81mY/zVSYln4tzUfUvwibhywosKhyCEc3A/zz+iL6w4/xkoc1w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623795;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
-	b=uRt04c3Z/NJjh6wN9dxqjlfLj/yr3nOTzJaTm/Sf+u/XFqiNBV2VBcEdcsh5VvlrGroO
-	 nuIgCC/DkLFmfZiYqRP6BSCjRp7X96XYD/y0M0sRz925hgpNH+fzAp21XfNhemfwkvMiX
-	 /b4HHygxsFOLhAqe1sax/RfCWj3V5b98plEgkqz70D8eYsVxWtLXe18eK0cccmJ5LKxQJ
-	 rQSQcJhdN0+2bB6VUMBe3DPwShCkQ6vEmPTwbIyHg6i3JcPjijV8ai0UHinETg3tPoMWQ
-	 0x6buyVaRP7n26fDAr13sbBa6rNdQVgU+n/j5NOB8zgMNBSAr8vzX6tjZeAzF3zUroA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0WyLczX;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797623810;
+	b=sAorhPKmXY5TneuwHs5iwF7NaTd051hZmoJnHmW8KXftsT9mVI1ATAm62eI2vzITggta
+	 B/P+S87/qdgBOe+Mt1748PfoxmS16Jpq+ZY6zB01U6KLZaaBGUGz1OpXTHLXpFO07YM0e
+	 7jHa0GFEr9wQ7nz43MjLvnqQefFg7UFKgKyBOhbRAuczr9fCbOklCUrnZOlSxF525Ew5E
+	 QpJ7Hl9QMMB79HVtzpBqjI9SVRr2hkyDstE+696VtyeZ9rhoY2IScNV0rBK0Svv7DZJ8U
+	 jxRBoiSPjxtp2J5T9NN3XNqmnHvTW6YMzAVlPEQwg9Tw1KFUKgLuHrsqKNo1pLU0s8A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623810;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=afqTyLiq0ckqNuNa+OGLe1jgg1O0oNSjRqkZ6QQzfAQ=;
+	b=wpAvfZQfnzhoHlGxhg7fzrEDW2vH7mzfNyDR6HHb23tkQA+snM0hXbKN/1OAyprl5KhI
+	 UzNU7kEIdwAvO0pyPCMIkA+8GWf0hf449aeXvnCvG3tKoTDMv8/NtTP5/wrtV/TVRNe/1
+	 EfkOSeo8HbgfvrcPpagQanMw0droBnpol9XhTis8M0uyXmFfb/Pezxbt++BxXJVB8CGvt
+	 mrFiBia5hQqGoHodkzhXLwTCgEuQeT8FNIS6ltp4v9rllwUYEc6EFVL4mehaPFWpT0+uE
+	 oH6SDcS3ESi2Qd23iYs4CqF2vMKdw1YYHZ/siON+Ov/gi+/a4bfkRPswVVbNw/gsj6g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=WS7ot5OX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.42
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazolkn19012042.outbound.protection.outlook.com [52.103.32.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC53606A32E
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 19:56:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EC53606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1882606A32D;
+	Fri, 18 Dec 2026 19:56:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1882606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0WyLczX
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a2a394335so2985440eec.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 11:56:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797623794; x=1798228594; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
-        b=h0WyLczXtXdAMgjG/9c3rtFuPdlr1aQiOqX78olsipCmyRNLvCbiL9BLDzvcbAb1DE
-         W67XrWjTtEwouJUqMue7mhOUe45da4pib+fauw9xnMazT84IITLVASu/eluoeJK0uVub
-         aIZrRvtIJ+qStd5XMX3zknCZcDEhf3ZeMdQNrFJoWIxD1ZeGT2+zj1i3RNrV//xOYONA
-         IMrhhswt37NC7RCGQJ6JGkbHHBmExKSfg9UMX3FeuUfrKm73bx9H0OVtwmRXHZj54f9q
-         lcb6uNr03MpJe/rp5o1fbnT5S8K35qcILzGJmt3w1BtUpRAZTar+hM28uIyJrq5ubWB4
-         c+wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797623794; x=1798228594;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+qkMgGWdqyH8btZ1+aMp4kObpE/U/GGnvWGV3yzeZXg=;
-        b=A2XyTRPatZa/WAtY0Zz9WXW2zM4FaGQUe8Y4U+G/mFHbBFNasSsVnaUGLnW5iOVa31
-         Uu6U1m6HLtDansB2d5lpVLoCgYdbciKmoSZoc0YVWc5QrGz9kq5Pgmh0/AUF61Vxui7z
-         1sqiuA1F75daZYK0+oHaN5AZADVayCJ1R3D7tRGhtM15WxPdW90mwCB4VIBZBKv5ppWv
-         mNazwNpmWEZemGPKBIEPv41+CzLvImLXw183Jv9wbUxemsZxYbCKbtm38EkcxsYTXy0z
-         KBZCH+QZQFfCEPI2C2NXNz3twNnp06N2bRvk8eU5ztrQnMJ9HFdTTqoBPc8OzeOvNP48
-         jDYw==
-X-Forwarded-Encrypted: i=1; AL+hErEItVxC/P7e3DL59DwVCzRsI2PFHr+4TJSQr8Y2fK+vErZ6zkrcLAlmYHk7E4tlCFWTX5LI5yw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGR8h7spttd2qyeuQjo5QaOvvpCjeqKaIM8RABZjQm5x+XrWIAK
-	a63HJxUTEvOtuTyVx0kld+Nxb5Q0rJWgjBVlwUGk1WNEbaNXDiPxhP1H
-X-Gm-Gg: AZFdTZdv5lBBrcA9UP8qVPIAnXqu0q0MOHCM22+o+hzfTpodUEJw12Ybgu+g8sqEows
-	lPqB3Aw5bga2TqCauS2AFzlacrP6NR+gmu8k0xUqhtlSVd9/P9Ps0SKPlqfAD3SZq6rjbYMaPLN
-	baLDZw8zvG9EXFfOgF8hHhDCd/4RR9xt70hIHsQFKrfLXWgg+01Q5v6wq2U1WWDxn7q2l8m7NZb
-	19z67pWlo9tsSOWyAlg28YytuMvkADQcGs1/+xUxizDhT+nkMbBBxyfuo4q6we/uU+dVjN7NinN
-	onmtm2043lQl+K4JIScDssexDBISGLRgRoz7WDR8XsjAi6AuboAd/8WFTync0xhU7je7ED8Bwvl
-	/QYR04lCBf/NVwiDjRglDqKHVpM0ecUPl89iZ7yifaYHZkVVXa5jiL5dnd5cu1z1BGOwZGsB3jb
-	M7teAJsqifY70FqR/w5eUj5x016ZQNE5rALZRDZ7DhDu7Bo7J6uwWIi0Pm5LHIV52/3GWMBtG8G
-	e7TC75isNeLESqBQwpaSyKxEyPbKp/jQ+2bMP7+aWzfQ8gP0rwfi2AcnkxXY6RBbgQPXAXYSo/3
-	cM21/ygkmsxXXnjgHCubOtzfUENyrDMftSg1KzN9Wv1HntaEFmStjzz8dh7Ht41kWOm+0mtX431
-	VcPNO7r+qC7ESjqwdNxM3Vw==
-X-Received: by 2002:a05:7301:4181:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-38a7222313amr9489118eec.3.1797623794017;
-        Fri, 18 Dec 2026 11:56:34 -0800 (PST)
-Received: from glass.grouse-hue.ts.net (c-24-6-210-195.hsd1.ca.comcast.net. [24.6.210.195])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm29655788c88.11.2026.12.18.11.56.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:56:33 -0800 (PST)
-From: Colin Miller <jearil@gmail.com>
-To: michal.pecio@gmail.com
-Cc: superm1@kernel.org,
-	philipp.plocke@delta4.net,
-	acaringi@redhat.com,
-	bhelgaas@google.com,
-	gregkh@linuxfoundation.org,
-	linux-pci@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	mathias.nyman@linux.intel.com,
-	niklas.neronin@linux.intel.com,
-	rishabh.jain1198@gmail.com,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne since "usb: pci-quirks: always assert xHCI OS ownership"
-Date: Fri, 18 Dec 2026 11:56:29 -0800
-Message-ID: <20261218195629.18104-1-jearil@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218193937.0d289b7b.michal.pecio@gmail.com>
-References: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org> <20261218014519.33726-1-jearil@gmail.com> <20261218153922.7c9ce73c.michal.pecio@gmail.com> <20261218193937.0d289b7b.michal.pecio@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=WS7ot5OX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JxycmPWXx2YaOWHaDubx0PIAK07AL3bzE4XKzViwfeUJCCEKs2hxTU0ZSDdTTnye80ILgDav+Dt+O/jz1xRMikgwOFGR6MgpA7imZ0c1XU0c4cDWgGelYedekksk3zyJMSGjd9NatJTCTNyPhIHziJoRsGXqsFdZC6V080M+zabXoYtXOQFMzwSV7ZuDw/qqn94XNOAkACEXN1GgjNjFajy56CFEnt4eSjOrFhdDuc6MSgFdQGoSrWH4EgRKa6305Ye29cjEDmMH1N4znmPqHLrspWrwWrjKtobS9+7E67KpSqT6MwgRuORQIxucHQrSfNf4a+pGHY8KQB/NNCTEdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=afqTyLiq0ckqNuNa+OGLe1jgg1O0oNSjRqkZ6QQzfAQ=;
+ b=c+07BfTrrux9ejkmBIdYZqXqGXLG593ev4OWs7tHiLDHp1m/DqW0sx21RyK3OYGwEfSOjmwtMa0v9NftbABZct5RHPd60KRo4lg1xnAnYQBHCIiq90Z0s/jJd56t1d54+NBH8AidEhj/7LLsYBHNMGLJVtvNDg98l4qnn+B4Ps8AGNtmOagB8SVn3myMH+aIj+S8kMu55cZLwOxeCPjS0GQtHuFD2KlnwST2Z8pH+HhXm5XRDet9QCC/MtM5uESsQjEipZejlGR8Vs5yryvdqChTWCSmTzTkkq0fIUzkhKQGMsyjUWgED3/mZjZtR63kzEg9nR2juvN0CREAl07HGA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=afqTyLiq0ckqNuNa+OGLe1jgg1O0oNSjRqkZ6QQzfAQ=;
+ b=WS7ot5OXP9Ybpz9ucv211ZdhaYAHplgnQNqrXwbtzY0XN8bPUuKwYZAThoaSkB2ima9g/4wpjSTAsFgdBz//x+wn/Hspr8Uvg3occY6d2fJLBvNAHVs3+LUjiNEoplJjfsOGTn+8og9c6rp9XyvQKTwMKdEUkCpFemiGfSDLmMs9rnxZ/u9ZQtYYrQk3SU2mfz2ibnm8QVnH+zskm0U3qJ4Y1fraik7CceymTo7BB3kY8ZFg8KCsJTybqqMLWnbErT1Ch3VoEMlY17WHZrnzDno9x9tZdAzhvIMXr9Q2r8X/t3LtZfH9yMjQvJ04wEhP7f3PypUXRrl27RdmPro1Bw==
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
+ by AM7P194MB0930.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 18 Dec 2026
+ 19:56:47 +0000
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 19:56:47 +0000
+From: James Sawyer <jamessawyer@outlook.com>
+To: Kuniyuki Iwashima <kuniyu@google.com>
+CC: Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>, "David S. Miller"
+	<davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH v1 net] tcp: Don't queue skb to listener's backlog.
+Thread-Topic: [PATCH v1 net] tcp: Don't queue skb to listener's backlog.
+Thread-Index: AQHdjynqMUQb7Tg880W3oHjB3DqKKQ==
+Date: Fri, 18 Dec 2026 19:56:47 +0000
+Message-ID:
+ <DU4P194MB29711C194F8159B8FFC39508A75C2@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+References: <20261205112906.1410872-1-kuniyu@google.com>
+In-Reply-To: <20261205112906.1410872-1-kuniyu@google.com>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: DU4P194MB2971:EE_|AM7P194MB0930:EE_
+x-ms-publictraffictype: Email
+client-request-id: aa84541d-1c18-4a1c-87ed-a6f6470e67b9
+request-id: ac99e777-77a4-49bc-e5e1-08df5d410ca9
+x-ms-office365-filtering-correlation-id: ac99e777-77a4-49bc-e5e1-08df5d410ca9
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|24021099003|55001999006|15080799012|37011999003|24121999003|25031999004|22091999003|4140399003|25010399006|2604032031799003|31061999003|38102599003|16041099003|19110799012|8062599012|8060799015|3412199025|440099028|102099032|53005399003|40105399003;
+x-microsoft-antispam-message-info:
+ =?utf-8?B?VXR2bnFSZ0ZFbnpCUGtqbGg0aXVNdE91WnJLK1JpYjhYV0tEZDlyL1ZvL3ll?=
+ =?utf-8?B?amJrZGNNcWhTQXY3TTVQRUV3UElxSGFoNVk2eEZDSUxVempNKzJmTFkralp0?=
+ =?utf-8?B?Q010WE1YL2F5RUhtaHo2a01XRVNVaWVFSk1mRTV0NVRocnhpR3JCbTVYU0Ri?=
+ =?utf-8?B?TiswVVg4MUhZZnFtSGp1bTRRZWRXV2hhMXZQZTB1SnJTaEM5TEsxV2d4WHBG?=
+ =?utf-8?B?R0NJSHcxM3dOZFVzN25ENnhvWlRnVEpWK0VrSUVwSXFTSFRweC9KWjNhS3Z5?=
+ =?utf-8?B?c2RLRm1uUVZRU2c5Qm81QllyRUlERzh6N1hCRS8xZHlNOHJkbGJ3Qy9GbGlp?=
+ =?utf-8?B?UEk2S1ZwQWl4REZyblphNVFVVVU3WGRzRy9tK2IyRUx2V2tFZmFUMXI3b3B0?=
+ =?utf-8?B?bFZ1b3htMFlyTXVXdFJWSWRJeWxVRENMZHcxK1hLb3ZBTE5IZ3hqTEZaYXdC?=
+ =?utf-8?B?c1A1eVd5dzY0dUpoZzBNSzRWbDJ3a1dtTmNXSGNCcFFoQnJkQ1NCYmtwQkt3?=
+ =?utf-8?B?ZVJRM0tWKzc2OEpjUjRvMW5XZ2taanFQT1J1eGl1OXZ2ZnY2bGtLR3RoSVZS?=
+ =?utf-8?B?ZXJSTGxUNmtBdFU2ZDZrYTFnNlBwQlIyeWE4cVdINGdOSW9SVzJIRTZid2s4?=
+ =?utf-8?B?aHNZTXpNVkZXdENmSnVnOGpieXVsQ1FzK29CbnkrbDN2WktjcEZhTmY4STFS?=
+ =?utf-8?B?UXZ1UzBXZkk5ZUFQbW1lMHRDZytxSDF1U0puMzhVOTd0UytkRmFhL3hLNnRT?=
+ =?utf-8?B?cmdLTEpjRFk0Zi93TWdzend2aFAybTNMKzR4bTcvUWxqNWIwd1FERDVVajJQ?=
+ =?utf-8?B?TmVMNCsvUXF4MVpnaktTSDVlT1N2akVTc21kZEY5SlN0Y25oT3duc2UvZmQ2?=
+ =?utf-8?B?WGJsMzJqRm4yakUvR3VYeVhxYnRqSytOZzc2ZEpBUlJLSWNLaVE5WmhGdXZE?=
+ =?utf-8?B?bjZDbms3am5JNTJNNEdsMHNueCtLKzBOcW1IenZxWmdGWFNkN2dVc01uRkti?=
+ =?utf-8?B?RkJ2SHRmVDlEeDdTRkJ2czNkUGIzWjZnZmxpQ25MOS84Vmp4QVk0YjlnVm9I?=
+ =?utf-8?B?QkpLdXdTcEdEc3kyMGxsMWdZWnl5NS80cGdJL3RKRUtITmFBemxRUHRiVjhU?=
+ =?utf-8?B?c1Z6OTdyMFIyR2ZEM3hDN0VlWVNrOVh4SFp1b1FUL0wwWENHUEZSN2h2YTlM?=
+ =?utf-8?B?QUwrcE9yWGI5Z080V080YVR1L21MWVBqTXRWUENQWmYyWnhnbm5aSUsvNW9R?=
+ =?utf-8?B?RGdpQUNETzlXMlViQ3dIVVh2dUU1dVFjSzF2N3VGSmVPNWZBbnFLaHE1ZTZj?=
+ =?utf-8?B?emdmRnZXL0dETDl0Z3RyNUUrZlhpeXBKaTRmUVg5Z21mYXNRK1BacVcvMXBE?=
+ =?utf-8?B?bDR3TWs2OHpHOEJnLzE2dnJvOGgrbmordHJtWUhsUUVQWUZHUHZXRGVKR1VM?=
+ =?utf-8?B?WjRsRmRyMC91M1VCc05qdWgwV1RhbE56VlR4Sm1OajBIcnhTNnlyTEdvMzV5?=
+ =?utf-8?B?N1Z6TUE5K2RHN0V5UXZnUHg3MEt4Ump3V0JzaDJHTW9hL0l0azhWVkdIVjRS?=
+ =?utf-8?B?dDJHQ1Y2S2IyTWE3aUxPdW5XTGNuVDBxdHJ3QWZxeGlNbDl2TjcxdlRWYlZm?=
+ =?utf-8?B?d05BUFN5Mkl6OGEwa1RVTEtXenpjZnc9PQ==?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?VWYwWVpSaWZrbDNxTmFsMUFPalBOMVpOdVVRV0RrQU14Qks0YVAwcmsrKyt0?=
+ =?utf-8?B?NG15Y1ZLbXVKS2lUQ1REOG12WERqR2ptd1htZjM5bnpjWk9lemFvbSt5emZO?=
+ =?utf-8?B?THRGaGVjREt5VDkxTTZYclpQU0llVHJJaFVDQUpLVk4vczhXdFFKZW9sNDZR?=
+ =?utf-8?B?cW1PU1ZDUXhkc3ZPOTVDYmJGRDJRdnRLbU9nekRkRkFjQk95OHpIWlRGSVhv?=
+ =?utf-8?B?UXdJRk5YanpkMDE0eFgxMmozT3JNZklIUGFSWXBnOUJQTFh5dVA2RmJEWklL?=
+ =?utf-8?B?TnJWdUoyUTk2RzloRGt0ejlwajlhT24xWFFFRlp6cnJxMCtPSTVVcnNNYWpo?=
+ =?utf-8?B?RkhLaG1qeHV2YTRnN0lhcmNJQWhiWlBWN0IxK0ZjZ3UxVXFySEp0SHJNaU5E?=
+ =?utf-8?B?VjBDVytId3dNTzNyVzV5aStpcnRwY0RSalU3bG1RZ3pLTVJKQnVLZE1VK3JE?=
+ =?utf-8?B?eDFrb0lTYWZtY2VRY1lxQ2V0Y1YxUi91cndFUmZRcHdFUzlocno5amgxQ1Aw?=
+ =?utf-8?B?a0F2SEhnWlZhMEZHdGNZemlyeWR3SkIxdmErZ3hLT1NUQVBCM3RBeFNWRXBk?=
+ =?utf-8?B?Unk3endCeDNlT0tDOVQ3Uk83b24rL3NIRlc1dkZzTWI0ejh0QTZQQTVBenFN?=
+ =?utf-8?B?SjRuSEExcEs4MzV3TitsVlI5MC9HRnBTTmxQeG9weC82RXpNaFYvYzRoQy84?=
+ =?utf-8?B?SkVKa1Z2QWM1T2xTQ3RKUTY0TEFsQTVjOUNBUWdPdUk0d085ZlVnL0thditC?=
+ =?utf-8?B?SmFoS2w0NFRmYkdHeTRDcGMyU2IzSEVSRjVnY09LTTFZVmxiY3ovUGpwby8z?=
+ =?utf-8?B?MldwTG95aFp0UlA1U2NkdkJUcEx5MHhoNWVucE1lYVJST3I2MG95RVFodnYv?=
+ =?utf-8?B?SUMyWmJtZ1dmYTI3UWIrTmxYajhGakFkWGZHckJvZWY2c29wMTZCN1BxQkwx?=
+ =?utf-8?B?OWdsM3V6MjlYend3aUdSekhhSVdMa0p0QzhTZTFMeGdFM3gyNFdaRWVjVEpX?=
+ =?utf-8?B?L2VxSGVZL0V2ZnVXWHBFUkxnb2ZvR2NnQU5nalFDeHA2OUt1Q1FjcktXaEgv?=
+ =?utf-8?B?MlNsWENMSXBUV0NpS0hXeXdCVjNoUEU1TDd0dVIwTEg5YXhHcEZXWXgxSFdI?=
+ =?utf-8?B?eG83bjhsUlgxUGpseTZOa0wvUklNNmtNTStnbk15UWNuTDd5UmZXSVhTdGg3?=
+ =?utf-8?B?cXBiSFUwdHFWekNxcGI4cXJ3ckFFalQwYkJ6Q3dmcmFQdkNWQlJlRGl5bEhy?=
+ =?utf-8?B?dHUyUWVjTHJNdExNamVOUkd5UHEzZjBNYVR6SDkrWTlXR29WUFFlSkQ0dkZK?=
+ =?utf-8?B?SzN5bndRUHI5aXBIS3I5amZ1QUhFS2tna09hOGZXY3B4ZWYwbjVjYU9FeTEx?=
+ =?utf-8?B?d0ZKeC9pdXpCbEZVeEticXpDMjVHN1BJNHJPaU1qUTFBT08zbXJtUC9pM2ha?=
+ =?utf-8?B?ZUpqMS9ETWtpZExhWXc1OVBncW94QW1VWnV6VThKUUJTNzMvU1RPdWJtVDRW?=
+ =?utf-8?B?b0t3cndBWVdHSnppWUxJWklrVEdOSE1iN2F5MmdaL09xMnkrLzIzbE5CaTRW?=
+ =?utf-8?B?T283SlNaelZJUHEwZExmNVA4Ry9xOUMvV3lOOWJ2a1BJQTFXKzh3a1dVM0d4?=
+ =?utf-8?B?allDcnk3eG80bGVUeFJkUkgvV001ajdPMUttNTNiZTZaZWk4aTFSNmFMNW1k?=
+ =?utf-8?B?ZkNDN1FWalFoVjRIR1gvdStTSzNUY2pIRm1SR2N5VmJIazVPVkYwVW43MDB5?=
+ =?utf-8?B?eVA2TzZCMVhMdHg3a1VHc25CRHF0cUZVQUY4aFpKSmI5MTFSaWZBbFNCRlNB?=
+ =?utf-8?B?a3UyM2JPSUVMUHZaQnJuc0NlV3Y4SngyOG8zMkdBSjhKRFhSMVlWaGM3ZHdP?=
+ =?utf-8?Q?E8DWevz+8y580?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <E07F02986B43AE42969780D4C3636AAA@EURP194.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: base64
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,133 +170,37 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: ac99e777-77a4-49bc-e5e1-08df5d410ca9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 19:56:47.6607
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM7P194MB0930
 
-On Fri, 18 Dec 2026 19:39:37 +0100, Michal Pecio wrote:
-> [    1.323657] pci 0000:02:00.0: USBLEGSUP 00000801
-> [    1.323659] pci 0000:02:00.0: USBLEGCTLSTS c0000000
-[...]
-> I have utterly no idea why 800 chipsets don't display this symptom,
-> until OS-owned is set and then they do.
-
-My 800 chipset controllers read exactly the same values as your
-ASMedia chips. I tested your set-on-suspend/clear-on-resume patch,
-and it looks like the bit does not have to stay set. Having it set
-across one S3 cycle is enough, and clearing it on resume does not
-undo the damage. Details below.
-
-Setup: 7.3.9 (Fedora config) + revert of 2d181665cb + your patch from
-<20261217181101.62faeb4e.michal.pecio@gmail.com>, which applied with
-small offsets. I also added two dev_info() lines in
-quirk_usb_handoff_xhci(): one right after the first USBLEGSUP read,
-and one after the SMI-disable write.
-
-Handoff at boot, same on every boot:
-
-  pci 0000:0e:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
-  pci 0000:0e:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
-  pci 0000:10:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
-  pci 0000:10:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
-  pci 0000:78:00.0: dbg handoff start: USBLEGSUP 00000801 USBLEGCTLSTS c0000000
-  pci 0000:78:00.0: dbg handoff done: USBLEGSUP 00000801 USBLEGCTLSTS 00000000
-  pci 0000:7a:00.3: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
-  pci 0000:7a:00.3: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
-  pci 0000:7a:00.4: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
-  pci 0000:7a:00.4: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
-  pci 0000:7b:00.0: dbg handoff start: USBLEGSUP 00000401 USBLEGCTLSTS c0000000
-  pci 0000:7b:00.0: dbg handoff done: USBLEGSUP 00000401 USBLEGCTLSTS 00000000
-
-0e/10 are the 800 chipset [1022:43fd], 78 is an ASM4242, and
-7a.3/7a.4/7b are the CPU's xHCIs. HC BIOS Owned and HC OS Owned are
-both clear, and none of the SMI enable bits are set, so the BIOS has
-not enabled any SMIs here either.
-
-With your patch, both cameras stream normally after a fresh boot,
-with no "not part of TD" errors.
-
-S3 cycles, each from a cold power-off, with the same ffmpeg command
-as before (5 s of 1080p30 MJPEG, two captures per camera after
-resume). "OK" means both captures delivered frames for the full 5 s
-with no xHCI errors.
-
-                              Kiyo Pro (0e)       BRIO (10)
-  your patch, run 1           OK                  0 frames, flood
-  your patch, run 2           0 frames, flood     0 frames, flood
-  revert only, no bit writes  OK                  OK
-
-Before run 2 and the revert-only run, both cameras streamed normally
-on the same boot. Before run 1 I didn't capture on that boot, only on
-the previous boot of the same kernel. In the revert-only run, 0e:00.0
-had died once (see below) and been PCI removed/rescanned, and the Kiyo
-Pro replugged, before the pre-suspend captures.
-
-"Flood" means the original symptom: "Event dma ... for ep 2 status
-13 not part of TD" (299 lines on 10:00.0 in run 1; 434 on 0e:00.0 and
-306 on 10:00.0 in run 2), and ffmpeg blocked until it was killed.
-
-Your patch's prints show the bit set during suspend and clear again
-after resume, so the bit was clear while the cameras were failing
-(run 2):
-
-  xhci_hcd 0000:0e:00.0: suspend USBLEGSUP 00000801
-  xhci_hcd 0000:0e:00.0: suspend USBLEGSUP 01000801
-  xhci_hcd 0000:10:00.0: suspend USBLEGSUP 00000801
-  xhci_hcd 0000:10:00.0: suspend USBLEGSUP 01000801
-  ACPI: PM: Preparing to enter system sleep state S3
-  ACPI: PM: Waking up from system sleep state S3
-  xhci_hcd 0000:10:00.0: resume USBLEGSUP 01000801
-  xhci_hcd 0000:10:00.0: resume USBLEGSUP 00000801
-  xhci_hcd 0000:0e:00.0: resume USBLEGSUP 01000801
-  xhci_hcd 0000:0e:00.0: resume USBLEGSUP 00000801
-
-So on these controllers, setting OS Owned seems to latch something
-that clearing the bit does not undo. I haven't tested whether a PCI
-remove/rescan of the controller clears it again. I can try that if it
-would help.
-
-A side note on the patch: xhci_suspend() also runs for runtime
-suspend. The CPU xHCIs here have power/control=auto, so they set and
-clear the bit every time they idle, including during boot. The
-chipset controllers have power/control=on, so only system suspend
-reaches them.
-
-Your other questions:
-
-> Are these controllers functioning normally except for USB 3.0
-> cameras?
-
-Yes. Keyboards, hubs, USB audio, storage, Bluetooth and a printer on
-both controllers show no xHCI errors on the bad kernels. The flood is
-only ever on the cameras' isochronous endpoint (ep 2).
-
-> Did you see logs about quirk_usb_early_handoff taking long time?
-
-No, not on any boot.
-
-> ASMedia controllers are flakey like that, probably unrelated. But if
-> you still have a log of that glitch, please post it.
-
-It happened again today, on the revert-only kernel after a cold
-power-off. It was the first Kiyo Pro capture after boot again, and
-again about 55 s between the probe timeout and the controller dying:
-
-  [  155.254023] uvcvideo 2-5:1.1: Failed to set UVC probe control : -110 (exp. 26).
-  [  209.880709] xhci_hcd 0000:0e:00.0: Abort failed to stop command ring: -110
-  [  209.881277] xhci_hcd 0000:0e:00.0: xHCI host controller not responding, assume dead
-  [  209.881581] xhci_hcd 0000:0e:00.0: HC died; cleaning up
-  [  209.881745] xhci_hcd 0000:0e:00.0: Timeout while waiting for setup device command
-
-The first time (yesterday) it was 167.5 s -> 199.7 s, with the same
-messages. Both times the controller came back after a PCI
-remove/rescan, but the Kiyo Pro had to be replugged. It has happened
-twice in two cold boots on the revert-only kernel. It did not happen
-in two cold boots with your patch, where the first Kiyo capture was
-either slow (9 frames in 14 s) or fine. That may just be chance. I
-have full logs of both if you want them.
-
-I used an AI assistant (Claude) to help analyse the logs and draft
-this mail. I ran every test above on my own machine, and the numbers
-and log lines come from those runs.
-
-Thanks,
-~Colin
+SGkgS3VuaXl1a2ksDQoNCkEgZGF0YSBwb2ludCBmb3Igc3RhYmxlLCBzaW5jZSB0aGUgcGF0Y2gg
+aGFzIGEgRml4ZXM6IHRhZyBidXQgbm8NCkNjOiBzdGFibGUuDQoNCkkgcmVwcm9kdWNlZCB0aGUg
+TlVMTCBkZXJlZiBvbiBVYnVudHUgMjYuMDQncyA3LjAuMC00OC1nZW5lcmljICg3LjAuMTQNCmJh
+c2UpIGFzIGFuIHVucHJpdmlsZWdlZCB1c2VyIHdpdGggbG9vcGJhY2sgc29ja2V0cyBvbmx5OiBv
+bmUgdGhyZWFkDQpjeWNsZXMgc2h1dGRvd24oU0hVVF9SRFdSKSArIGxpc3RlbigpIG9uIGEgbGlz
+dGVuZXIgd2hpbGUgYSBmZXcgdGhyZWFkcw0KaXNzdWUgbm9uLWJsb2NraW5nIGNvbm5lY3QoKSB0
+byBpdC4gSVB2NCBhbmQgSVB2NiBib3RoIGZhdWx0Og0KDQogIFJJUDogMDAxMDp0Y3BfdjRfY29u
+bl9yZXF1ZXN0KzB4ZC8weDkwICAgQ1IyOiAwMDAwMDAwMDAwMDAwMDhmDQogIFJJUDogMDAxMDp0
+Y3BfdjZfY29ubl9yZXF1ZXN0KzB4MWYvMHhmMCAgQ1IyOiAwMDAwMDAwMDAwMDAwMGQ4DQogIEtl
+cm5lbCBwYW5pYyAtIG5vdCBzeW5jaW5nOiBGYXRhbCBleGNlcHRpb24gaW4gaW50ZXJydXB0DQoN
+Ci0+Y29ubl9yZXF1ZXN0KCkgcnVucyB3aXRoIEJIIGRpc2FibGVkLCBzbyBvb3BzX2VuZCgpIHNl
+ZXMNCmluX2ludGVycnVwdCgpIGFuZCBwYW5pY3MgZXZlbiB3aXRoIHBhbmljX29uX29vcHM9MC4N
+Cg0KVGhlIHNhbWUgcHJvZ3JhbSBpbnNpZGUgYW4gdW5wcml2aWxlZ2VkIERvY2tlciBjb250YWlu
+ZXIgKG5vbi1yb290DQp1aWQsIC0tY2FwLWRyb3AgQUxMLCBkZWZhdWx0IHNlY2NvbXAgYW5kIEFw
+cEFybW9yLCBvd24gbmV0bnMpIHBhbmljcw0KdGhlIGhvc3QgYWJvdXQgb25lIHNlY29uZCBhZnRl
+ciBpdCBzdGFydHMuIE9uIGEgc2hhcmVkIGNvbnRhaW5lciBob3N0DQphbnkgdGVuYW50IGNhbiB0
+YWtlIGRvd24gdGhlIG5vZGUuDQoNClN0YWJsZSB0ZWFtOiBvbmNlIDVmYTFkN2I0ZjUyOSByZWFj
+aGVzIExpbnVzJyB0cmVlLCBwbGVhc2UgY29uc2lkZXIgaXQNCmZvciB0aGUgdHJlZXMgdGhhdCBj
+b250YWluIGFkZTk2MjhlZDA0OSAoInRjcDogZHJvcCBkc3QgaW4NCnRjcF9hZGRfYmFja2xvZygp
+IikuIEkgaGF2ZSBvbmx5IHRlc3RlZCA3LjAueSBhbmQgaGF2ZSBub3QgY2hlY2tlZA0Kd2hldGhl
+ciBvbGRlciB0cmVlcyBjYW4gcmVhY2ggdGhlIHNhbWUgd2luZG93Lg0KDQpJIGNhbiBzaGFyZSB0
+aGUgcmVwcm9kdWNlciBwcml2YXRlbHkgaWYgaXQgaGVscHMuDQoNClJlZ2FyZHMsDQpKYW1lcw0K
