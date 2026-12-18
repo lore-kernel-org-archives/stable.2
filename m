@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599974;
-	b=izKkEJhfF+Kgw30VDWMOJJIaJEdDdxuE6eWLxVRq/ggF+U8J+2EZ3nnMI6rnixGEW0Rh
-	 bAwUz45d2LkMti1EDeM2NCxw7A7ZyXKn+TEXwZVRUxra7hKeb45rCvnRBE0EZYC5pPQxu
-	 xEy7wPdCkdEhulHTCYI3vAXM++fBLtof0rJ/NyKCJV2fVCs6RKsH+lxo9o9Djm3gu0WDS
-	 3J9HZwpc3HynVLgO1jazYQF7xMGrNpF2hk0EUlv/5rQWswt5RmwOB2ObYgyubeLYNbGKB
-	 x0acZrtC2f5yvo7sQtqOVCZSQwOzTITzODa56LQATJs+/91zW5rFvNnVUHWubGZv2yg==
+	t=1797600116;
+	b=NzLgNjAzK0uSKW2dI9+qAc3NtY7hJfQTPw5aUFjpQInvXKli8Wh+9lDyxI+zjrFGZVgX
+	 mnbpFs6azuc2HAc7yWoPvXMa94odLqSdYsJO0KTJJZ+gvYo8TzTmCsPpuoRxKj2qBwUWs
+	 X63e3NL63CL0+Va2QKh7JS4kCiT9nDjuYRRiMbb7NeggdmXqQFOSOdNw4FMCTAMEwJ2N6
+	 I8+xoyRbt+J922qJgr8d27BQJ5JihK6tr8mxdfboXsqIWa4EPcT5tRGKuYVh/3rXnTM2C
+	 0xMwneAJGhurcMlsfVlVPMi/MHpSoQsd3hiof1i7ekrOv9tm/bqQxB2WXMq4uUDcutA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599974;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=W3c1v7RxL1z9i2/mu6IDBrUtjgahmxEib+8v87FYErs=;
-	b=QQWZUNdWr/gM0lBvVLCWLVy2VctFCqE5n7bKveFtJFAHJdXcRydnuBBlKNyUfwRAwFji
-	 61iuTg61M1zyrhnJx59wOlAl6py0QQ7lgUeov+w7w+QlrOwG9WfVDOLKztLUqWLGVL6Ec
-	 424/AOgjq/x9r7Otx8oG2nQLJZxjLWZRGfmt2CX9xP139rVSkbZ7AvRy21AJpcf+6jNFV
-	 uNdJQUnRsh1XntJQJ5+Etuv1VfQ7Q6YTa1YUPGzjlFQbhBlpVsiiCHGP9QqUOnV/UAq7j
-	 WMKQYcGxgpVAO81dqC4nAkCX0T6QxuzF8emX/9RjORdfinqFt4lKnnweXktrPXEmpRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600116;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=Xmdi2AApKBDA49uYVuE0kSqtB/mDK5PyUl99OYJUyYQ=;
+	b=AqvSa0qY1yDHMVPl4PZMgGni7W/O4kTNUZc0v+DE9H3mQefXzN836OtppCABEE85K/HA
+	 Ia1vmO510zhQKPEGbBAeaPad6YkYN111lgPCP8dg6eBxNm75PldAevfbQrPvRDawetvxl
+	 PmFt2c43zaCdnTdWIUKMg38nfZ02ZdjryUw62olUWgvwW/nvXHk8gxHosNtuSc5MbkxB6
+	 pPyA9fGPAOTbED/z1/0VPVzX30JY7TuzcPmGaR07HtOIo3AEkVigMMI7oOr0yjWOeKopJ
+	 tyv771YaLk7TymFfBthx0A9bPzQRnwtDp9vh/MogTPqVz+jxHDxCJwWqETwj4GTBbsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYzRAKET;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="MWzBAU/o";
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA5C606A32D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:19:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0170606A332
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:21:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0170606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYzRAKET
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D04EE1F000DD;
-	Fri, 18 Dec 2026 13:19:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599974;
-	bh=W3c1v7RxL1z9i2/mu6IDBrUtjgahmxEib+8v87FYErs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fYzRAKETMoUzRJzdgDHw1BBppp4dXxSUH9o11cJIGH93m4T+wnDQ7555McoY+k8Na
-	 bZkKiUvBzsSQwFwe7vZF5/yIilWAbdScd13wYy20vKJUVv3eEZ2DyGxISHdbTIzStD
-	 nCI5doVtKb6cbc5FyOtNqLIBtvesgN3O5aOSpowtzjAnnWa2sU+aJUkA3Eg5+91Cz0
-	 86Sl7S2Cxw5vmIu0ssRqHtsM2zVyR1cxEKw6/z0bZGYSPtQegOOfFSwDfftshKNyFY
-	 JLX/9i7ndfqHvaUBs2Isn60NM4CEdJjE5eGsFX1dtli/DnBh8m0g4caM/TynlDymv7
-	 wiJE1wDAv3mLg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] mptcp: limit an orphan probing a zero window
-Date: Fri, 18 Dec 2026 08:19:32 -0500
-Message-ID: <20261218125517.2839779-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121656-connected-onshore-3180@gregkh>
-References: <2026121656-connected-onshore-3180@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=MWzBAU/o
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3874cf7625cso2641095eec.0
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 05:21:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797600115; x=1798204915; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xmdi2AApKBDA49uYVuE0kSqtB/mDK5PyUl99OYJUyYQ=;
+        b=MWzBAU/o4/icLb+ZZK7Gc60itAf62vHBxHgNwYHGWqgRFe7Duw22d7lBPwGjVtj2/o
+         4ptwHJ1xrv2c3CTzVZn1SfyZRk/GkTFVJ84XvopGRnKDEe5xIJKbpAnfAiA8ic88rskT
+         /zMU6kEeYblpEScCQ9JcnxaavQvwlVktBs+1ISMhkM+Q8/tNIeQboKfefsR1ASiSBwMI
+         /0V6vXbnrGQILyuti0NwYsPZ8dyv3sxeHEpnHBp2KE1SEE+CID5pGRxkHCEwVtB906y9
+         c/ffeX4rdP8EYvLsDYtvUfSIqBgbe6rPqjgCSxqoNqINwOCpIR0g0TI7poDouCD4csoS
+         BwTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797600115; x=1798204915;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Xmdi2AApKBDA49uYVuE0kSqtB/mDK5PyUl99OYJUyYQ=;
+        b=AqlQyekfqb/W5O+R4gKX1Hmoy/KfosMlflWfv59LYv3diXTlIhHUkO6L/1rJYFQIav
+         899R3AlATLiw1MXCBa+HDKTu1e4MH6TD6c+TKsUE3I0QK5lfBgHAjVDsUlX+2x2cXvLh
+         JMi5BjNB+Ao+/oSMtj2gNQ2h9ERVDYTAR/MPxJ53CHGqSgBYTcZztkwrFS/3wrhGQp0y
+         9X9Li2rd1TVkK8M8qvF1HFb2OrG52tP9VOiUJomy7Fudee2l3lLpAVmJymIg8hSZ8xxP
+         gIX6pUdv8Ui/25jHCHGV4873yQDhzhal/3LZlau/m14qoxNLvtsDGuPB6iy6IakwTqWe
+         XZfQ==
+X-Forwarded-Encrypted: i=1; AL+hErECos/gMJpGlavg/ZNBM73+vTMiO3EP2UoSCAamOKrZALOkhst8t6FPC5gNuvkRQRDTlc7nY+8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7ORNT90bLSJ+f1FFViCITYTEZqPQKW9Pll9HpbU8+ZvUbBGNU
+	jQLUPUrmsQwG5mHYoq3NOUl+sKvhJAzo5zFakZV2j22jdAUFJZ0JRWZ+6Ab3qRleQe0qAYgSTG+
+	tfbGnHoM=
+X-Gm-Gg: AZFdTZcjMEBcJ61RISVYYScVGQ6Y8Qs+oCb8sand3DNf3A2TGfNu0K1upmziX1ovmqe
+	/GENUQHu0EHMCM4yi0STRn2rjpIbU4QF2Sy6b2hqDD32hRux6XipBdVtRAY1Qvhx0xTMjBF63vS
+	2fzfO6nWgqYthLXeR9Q/bsDtxdPyUcPl0/o21o1bqQoNoTkdXTJNJtQRSaYVtjvKtaTqVOWqtiD
+	cu89vecI+x890XN0V7HPblEbCko4jZGBrUP9PEy0RH4KyTf3N/4KDy82fNkOyJQmPjbRX/9cCRK
+	d9Lyrcr64YPCZ0Vk5Nzup9y4Mlsa8TnTZUIWOd7Y76z9d6dpR/SCLPUgpufzvjCSL/y1M+X9P1T
+	1Yx2SB8F5679G1OUbm1v5haaQUqtfc99YvnMmVsjxpTCtxZwaW6cHzRuyyDOoLdJOXIFYIuC9EA
+	hC2RxQhMtfykMpduvMKcHZ1zQTap1AL2KcHQqoIN96aDVX8d3d17oWSEYMVrfxTYi0gKCnowwtT
+	JnjopKUKv8QbYlrzeSVs6KGxnMA91YBJ0mdA05hJ/kRcSCKbZmpQosq4fEg7QwUQENQXwdY027s
+	Kdm7rJvKaod+Hr59t1z8Cs6iMITH/jxoMG9qZxdU2hGB9OzbGPu2MTQiVIrBrUyfiI52P0UDtqu
+	r7zIu+tTvariFMxkQ7WKN4FTquCUuF2c8tAeavO0k2U4uPP7nzJRbKRnTJHw52h21bluSkGfPXX
+	ZG1nBnqB7qgYf+fakF
+X-Received: by 2002:a05:7300:8191:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-38a72681dbemr6797531eec.32.1797600114847;
+        Fri, 18 Dec 2026 05:21:54 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb30dsm28506037eec.5.2026.12.18.05.21.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 05:21:54 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Samridh <samridh@modal.com>
+Cc: io-uring@vger.kernel.org, Pavel Begunkov <asml.silence@gmail.com>, 
+ Gabriel Krisman Bertazi <krisman@suse.de>, 
+ Stefan Metzmacher <metze@samba.org>, stable@vger.kernel.org
+In-Reply-To: <20261217-samridh-seqpacket-waitall-v2-1-8b677b928ef8@modal.com>
+References: <20261217-samridh-seqpacket-waitall-v2-1-8b677b928ef8@modal.com>
+Subject: Re: [PATCH v2] io_uring/net: don't retry MSG_WAITALL receives on
+ SOCK_SEQPACKET
+Message-Id: <179760011393.623766.15526147910589860846.b4-ty@b4>
+Date: Fri, 18 Dec 2026 06:21:53 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,85 +102,34 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+On Thu, 17 Dec 2026 23:37:05 -0500, Samridh wrote:
+> io_net_retry() lets io_recv() and io_recvmsg() retry a short MSG_WAITALL
+> receive on SOCK_SEQPACKET as well as SOCK_STREAM. On a SOCK_SEQPACKET
+> socket with records a short receive is a whole record, and recvmsg(2)
+> returns it even with MSG_WAITALL. The retry appends the next record to
+> the buffer instead.
+> 
+> With records of 50 and 100 bytes queued on an AF_UNIX SOCK_SEQPACKET
+> socket and a 120 byte buffer, recvmsg(2) returns 50, while
+> IORING_OP_RECVMSG returns 120 and drops the last 30 bytes of the second
+> record. If the second record is 70 bytes it fills the buffer, and a
+> linked request runs although a short MSG_WAITALL receive fails links.
+> With one record queued, the request waits for another record or EOF.
+> 
+> [...]
 
-[ Upstream commit 0d3e282cfc3542f17a6e5dc1726a3ceca358a90e ]
+Applied to for-7.5/io_uring, thanks!
 
-Since the previous commit, an orphan with data to send is kept while
-the peer acks something, at least the window probes: a peer keeping its
-window closed, e.g. not reading, could then keep the orphan forever.
+[1/1] io_uring/net: don't retry MSG_WAITALL receives on SOCK_SEQPACKET
+      commit: 7f8ecf0eea7b8508bc0abe0d9460f9da9663ca2c
 
-TCP limits this for its orphans: tcp_probe_timer() aborts them instead
-of probing again after the max interval. The subflows of an MPTCP orphan
-are not orphaned: they probe again then, and back off once more, up to
-tcp_retries2. So check if TCP would have aborted them, when the close
-timeout expires. Same with data in flight, when the peer has shrunk its
-window to zero: tcp_retransmit_timer() only aborts orphans then.
-
-Two corner cases needing non-default settings are not covered, which is
-fine: an idle subflow refreshed by keepalives still keeps the orphan
-when the stale detection is disabled, and tcp_orphan_retries is ignored.
-
-This was found by an AI code review agent, while reviewing the previous
-commit. With its reproducer and a long pause, the orphan was kept until
-the end of the pause. It is now reset as TCP does, respecting
-tcp_retries2.
-
-Note for the backports: this patch is needed with the previous one, and
-before v6.15, tcp_rto_max() can be replaced by TCP_RTO_MAX.
-
-Fixes: e16163b6e2b7 ("mptcp: refactor shutdown and close")
-Cc: stable@vger.kernel.org
-Reviewed-by: Mat Martineau <martineau@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-3-9f03efcb1a17@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Inlined the helper into mptcp_orphan_keep() using TCP_RTO_MAX instead of the unavailable tcp_rto_max(ssk). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/mptcp/protocol.c | 27 +++++++++++++++++++++++++--
- 1 file changed, 25 insertions(+), 2 deletions(-)
-
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 085e3b7ee81ee..fe2cf3bc0dfba 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2715,8 +2715,31 @@ static bool mptcp_orphan_keep(struct sock *sk)
- 		/* a live peer acks at least the probes, every TCP_RTO_MAX */
- 		if (__mptcp_subflow_active(subflow) &&
- 		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
--		    2 * TCP_RTO_MAX)
--			return true;
-+		    2 * TCP_RTO_MAX) {
-+			u8 retries2 = READ_ONCE(sock_net(ssk)->ipv4.sysctl_tcp_retries2);
-+			struct inet_connection_sock *icsk = inet_csk(ssk);
-+			const struct tcp_sock *tp = tcp_sk(ssk);
-+			unsigned long limit;
-+			bool slow, timed_out;
-+			u64 when;
-+
-+			/* Would TCP abort an orphan probing a zero window here? */
-+			slow = lock_sock_fast_nested(ssk);
-+			limit = TCP_RTO_MAX;
-+			if (tp->packets_out) {
-+				timed_out = !tp->snd_wnd && icsk->icsk_rto >= limit;
-+			} else {
-+				if (icsk->icsk_backoff < retries2)
-+					limit *= 2;
-+				/* a shift of 32 already exceeds the limit */
-+				when = (u64)icsk->icsk_rto << min_t(u8, icsk->icsk_backoff, 32);
-+				timed_out = tcp_send_head(ssk) && when >= limit;
-+			}
-+			unlock_sock_fast(ssk, slow);
-+
-+			if (!timed_out)
-+				return true;
-+		}
- 	}
- 
- 	return false;
+Best regards,
 -- 
-2.53.0
+Jens Axboe
+
+
 
