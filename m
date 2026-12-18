@@ -1,95 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797566808;
-	b=sxLPl7mifo/ptFew3b+nJjM2POwDMPKQXElwLiXw/1CFpiaOD5Mom8ewXS/T04vy8VfJ
-	 zOqPc6hl3CtAn+uKwQtMjqiuRN9xEKpAvt44BkgmYEqdNmFkWkBFPjP6CSxXK3++lTrOn
-	 ogIkc3ij0MT4S0UrYQb1jRhEZi7jK+1qBwsN9SO9ZaEv8OrLunTh+dOC7iVRhnPLwcbi+
-	 DUkzcbygyRlsaJapXGstUG5KhihV2DCN1pwESIxuVS6UO5SMCd1A9lNwjHihCHsOpfwPc
-	 t6n9LuIP84+d8DrQjePcLFeWrylGywQ/776DOJyMj/NdCA0FiZtS9hO+8Ptt23VMzrQ==
+	t=1797567848;
+	b=a7K2w1Z26bCv825gTWHbMP0EyY2+Jy1yc0uaVIBo7nG52vFrkhYrL7ewGwmPcjLaCdD1
+	 juRBHy7x4ANRFuqVsW/sdR6YsOElroESZ0Cxbp9Hr5Ev38OaW7R6kgv/6WsgutgAMOr/K
+	 AzlE4e2E1lw3NlEn7Sigl0z6N1Pl8GWJccRxV4AsTSTKnjwj89/p6JBvT7BFNrBP9jogD
+	 ggvAU4VO1RfYA4eX1E3uI32iLvv+r3K574/ybJCfS1jc1wPbArFACT8Fuhl/eJ630w+7j
+	 m8YtxHE5sRYzbq8trU22tKWpPSL85VXq8JGyGIZ49sVoLe4arY6RkCuvQwdGft18dzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797566808;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797567848;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fch6htb6PV1QNQhwpIjUQovtpP4nqGSj9YW59cqsTx4=;
-	b=3mKDwD8b/6jkm0oUuOwxHOfRuBywoBeIpa6G2Eqd3PdQo0PYR89yRKh1A3JKumIaSm38
-	 UUZs6JaCCu0q4A6X64vHE58QUud+wUGLBAXyBiHi+w/zEPUN8XSAvVzHYdVomuM8p3zoh
-	 4srZqHosKaO6fBKZvEj61fe63lTlRgY99bsQmUsCR3g9uK3ZWr3OMQL4I9LifLun1UjFA
-	 oOQpxdDHHtyAhHI4pMtt7jrrLEzVkOjbrE0IqvnaAiqH1JMey11yBW3esalH0r4nziZp4
-	 R1OWQ5JuHzMnKPKD3s0sR1+/RMtRN280Loc6fkr5MO/wi3g0YNVm3pyKGkOrvW1Qj+Q==
+	bh=NU0GFnh1qDXXSmK8tq6dzrde67SZSOxtGkZIbUxnmGU=;
+	b=Szi+s7oaW9+CTiZN91hYlf0ON+hYwvLEWiauGM7OmyBrKDz/ghxP7ztRRtLJNhVMrRa2
+	 7UuuC3B8V/NQE43O0EHLQdAsddToenEqmERSwKKZQeo9i6G2lQTrFeAseDZbTh0JUTZ89
+	 /tZI2eZJronI2Lxxw2xCPTOtZf0xjTt7Zou+W6FRF8BBY+F31XwR1GBq6b5VR4PxQIAG5
+	 CsWyq+oqSu8hktrPkXGHLLhkX+pGnrV6KyqtvwaDhj5cfu2OONIlXRNianDTktvQXQ0Le
+	 RUTunl/ugpjAnEdhkDmeIEQ5is/1gq9EMLBmPAlGMmusep8XZlj6AFw3PqCH/V1X3/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qdRuEGwL;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=UDxjAOBD;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=a8MYZd1v;
+	arc=none smtp.remote-ip=202.12.124.152
+Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90862606A32D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 04:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90862606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A94606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 04:24:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59A94606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qdRuEGwL
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386ab9ab619so2523810eec.1
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 20:06:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797566808; x=1798171608; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fch6htb6PV1QNQhwpIjUQovtpP4nqGSj9YW59cqsTx4=;
-        b=qdRuEGwLvfrgZ3Z4QpEczRxSCWooFjQkxCakGwdCVY0FX45e5TYsbEGzv2oWi/3LbZ
-         1dMBQQoVJC6DNdmdYwPnIOBWDgirjKEBH7+MWkJwuHaJ4OYHHFCqKqz3QEUb5ZVPqlX4
-         WD9qex3lpTQPD/UOOgLF+GVDI6eMRvuOvA0y3EzmXIJx75RHg5yv1qC8Ec8poSE9+xqj
-         FickwbCs2xSKFLPxA5VUU6vF8a3jSnZAdWAj/LhJp2udU5ITn2PRrLaOfikdsEfYR9zD
-         xJitOZUA4GmldfiAxTCqDRlyAR6MJANjEYb+Jxbmog49dppkpoN72lbaoZypOvdarL85
-         yMtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797566808; x=1798171608;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fch6htb6PV1QNQhwpIjUQovtpP4nqGSj9YW59cqsTx4=;
-        b=cfnwDCKUqlYd7zEflBziN4g4l/uZP1YeO1YPhjXmx9jXgJ/ExM2N2cOhYqu4w4B0Zz
-         RWCgjCUMc7wL/1S0eUnO7KLmNX859jJso0+DugDo8C2aZsslr0Fz/9D+b3SnhxwSHZSc
-         oB1YRwGK61KWdLw86Xcb/k6uYcLfPMZ5N6stMLynSMq+VEGDsfJNSdJtSlz/m9nnr8he
-         3SR75OYsfqdl33G6JniZB2aOkA2AMUNO9xIP3/XaA3SjrkCrieNIELCYHUZiTD86JWMX
-         gAVZWaZkIy0zZG3dH/kpSCmruduZo5/u1/2NYw7eQa78LrGU0yRghT51W2a9OloLCshx
-         THYw==
-X-Forwarded-Encrypted: i=1; AL+hErETZ8EMOmfBvZaWXWeRVBwqXYk/LGscDrL/xV0iuJ2jpM03TysjRjRwsXKaetI3ImzsOH+jb3U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqGd77jjGwQCI9WITPB5nSvN+h6iFKBZ2e4ZUfML6uok8UqWal
-	E4CKOpfG0sEwXxNhkbcBzULNLTCLXRJRCYW8vNTCpBlCDAwLc/6kG++b
-X-Gm-Gg: AZFdTZfYRrzCRRmbRR3wFFFzlpJifkHWi+AzscGV5qTzeXx4Zd6qGqK4v/G0ynX1m+H
-	SxhGLQtTf8sGBtICK0u2SUXMyPE6cmWXc2Ulk27dbFBiM/bmIRdVytDr7FcISBQrvHeNAcoSA4y
-	85Pj8ZL4z5SqYqPTPLPMuqrBAmEfpB9Wma4r+brPvQkTsEXpMXFMMvrr6FuqeXEbWJxouPgnX9C
-	Rfw3KiFlk2oKW7emwY6EZnflZH/5rjfBo5ybAXkoX30g7+TdIguk9vCyBQ7kPThZfWZRqI/PQLS
-	qsSbPOaIc1PJeOmAKxqcmqeHDp35dIYMhtpp8xyC+rSN5nNENygoWHvKzcb0nuXkD8y08dogIy/
-	WHtV6fhWtj1HmgC8CPXXAnPNlFuiEZ6sRiFV6sT3o7wmUk0SJhMp2JtVM2+4eLIRHtveBQxYOPu
-	EylHOf+jskXCMO1vZzAIyGfAzTUzvlq898mtU6VCt/m6yX0muy1mEjhKIbCU0OfPgzspItbCvIa
-	LyWFQEwis9Ci3nCZwfAdoDVTvexN9cbHX04+j/sX/cuoSLHldTdJEfVncgaoZ/lJzh9cZkZ7wPn
-	1oblCxs+5iXkQLveN8zfvzY+vrMD1e2ucDnVqareRqEDyKeOyu+/o+eU2eYTCQw1bZr+JcZBlmv
-	HzQHU
-X-Received: by 2002:a05:7022:b043:20b0:1b3:af3a:e78f with SMTP id a92af1059eb24-1bc09c58837mr4224153c88.27.1797566807064;
-        Thu, 17 Dec 2026 20:06:47 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm22422942c88.5.2026.12.17.20.06.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 20:06:46 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Jon Mason <jdmason@kudzu.us>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Allen Hubbe <allenbh@gmail.com>
-Cc: ntb@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH] ntb: avoid deadlock canceling link_work under link_event_lock
-Date: Fri, 18 Dec 2026 12:06:40 +0800
-Message-Id: <20261218040640.7029-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=UDxjAOBD;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=a8MYZd1v
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 62D077A0127
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 23:24:06 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 23:24:06 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797567846;
+	 x=1797654246; bh=NU0GFnh1qDXXSmK8tq6dzrde67SZSOxtGkZIbUxnmGU=; b=
+	UDxjAOBDoE3FCDS2rSAbgmPgC9//Or7Mx3TTlrJ/rlF9eQIgNmPkB4RReelZ1WyT
+	uMfuZC1TLTwGDtkCXOBU31m0nqEtDLDQJwVuhhZGOHVf4fDcxyzggEkdRIA7g9xg
+	AV3Nyrq3nzMZXxbe7Z9DKdROqecjBZbyKgPPMB8j4fqTAB09U9sLJvLdNQvUt/pS
+	XjBrpvB+QAPIW2ebJBMUcsGWrdqTfcGtiQvDsricAsVv5jngb+IXl5mknilY8608
+	HRW9NHIS0zuGFHC5HcM+7aB/ee5zRssmDhXvA0rUKcwdF1iArf8hwNUKp3oM0ybC
+	fYHklfyncsfzwTR9JCpIxQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797567846; x=
+	1797654246; bh=NU0GFnh1qDXXSmK8tq6dzrde67SZSOxtGkZIbUxnmGU=; b=a
+	8MYZd1vPIQ+PoaulOmXufR5d0dnb7iaoQqvmmKwg8YW8i34mrIPqga18Qhddfm0A
+	gj9mXpUHGok/Z9VuweVJokqonArHs3yP3H+5HvK76pGS893hHEg04qAZZLqIBwFj
+	UkNABXwBi8LEtFvfw09abhE0gVVi8S4AvxKwrRvlmJLiz5nvmMS1NCfS4AT+hDXA
+	Z4KTnCXRbIX5RWHpBhx0AzlHB0QkpDjy0u39oJhx2BVShR5+GmJu8PysnhHkFFzY
+	tJ/C1hWzGdyPykL/pC6lkJ9g1BcnQ5LosnlUsH1gW/wn9y9NpoGfh/JopQvV2UjI
+	ZsL93KxKqTUDJv8MSqmOA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797567846; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:TK4SuliY+GMbGnHVFU8dKOKw3M+xFuqiwxVxkmfI8Ch1GON
+	yahb2ptBPb6ZchNaddlmXQSfWsqRLl486iolTtVVQf3WhIlKVj8MZ+WPziR+xpey
+	Tm8Oapp6lKSKwFByV+eJLEWdQnsZhmsC08BAlUMaX/lQBx+R8mPkUIOUX4/I37vK
+	xTm59AgPyqii/xLFFticssOAYnieXYtcGkZNYLJd62M6f3Ba+vWq1F4mUx1mYGFD
+	zk1Z1CKle40fBco+eTbRycpIt4buWq9FFKgRwcifpWhKqFOM2E1f722XgHEMV++Z
+	3EiUUUoRN2W153BHbiqZJX5koacs4APGOZrAzRg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:gz7YGPIcraH+L3FDsWM6QZ8woxjVqbz5a4siH6LdbU8=:QZeuapS54nTPdVZ7f46XzxIvE1vDqWQzMcJlYqTnpOw=;
+X-ME-Sender: <xms:ZbUka0ggxuKkyVcpCDKoHYE_FrREesaQRg-ENt2Bb2jV5IAXHHe4nA>
+    <xme:ZbUka469v51vc0fHHuN079-fJJSY1bNFk4L-HLV1YbRpWuOsSPVK1qxRse4H5dk2e
+    wwFjSk0B4nPDZ0iO74VUDObJKT61DMkD5XKpHUlmp5HMHd945eXzBEn>
+X-ME-Received: <xmr:ZbUka3kw7Vr51i3w-bkHeGHnFlFS1y21YWemdmUqywUqx6o7JyzhHc8oEyFbOFXDEVJYvn2hvrhfNZPJDNCUVNfKFiK5RxVI>
+X-ME-Proxy-Cause: dmFkZTEPjtDMdSsi3ZRt2m3Fs4PrRUKqSgwdjsOjqde0h0v/K3D3q3t8PHj3Jy2J812faF
+    louiSxUX7X0jKwnojm6aq1jVjA2Q+UblZFLN2ibXftVIsbtJzphPoc9L3yMHgv3IPr2N81
+    ShV3xSTKH4m2GYBE0tl/swLHPF7EYUvZOMl012hpP4DaLw/F3TT9lauhqn1CCdRR30VlO9
+    KBS6hEB2Xjd2VZn4hwiSzHw0OiR1tcrkgWAPwhDuSiQCUtUCzLDoe8h2ZsB20VwAH7d7Wl
+    3zrb67GcILteHHfbzKkOvWKyvwBTvynN9xA2m3nh0kIq3g0+WTEghQvDcKe0MeDXHxwYXa
+    Htod2FkSTkvYoSB1j3F5s6ax7uNpM31AuZyv37cGvuu6miSzBYgay0XCDovghcFs7moYTg
+    vAqU89BctSPR9uwm+U9SUiPdR9MwxXdnBmoASmKugEHEJPxZN78Kpn4yAOvFnM4C4e9tkl
+    DzRt4xkKRsRjJqmfxab/qcy3BGJC78Fi1F5agozRMpzeIO2h2efdFOBIIDpHOaWE9bXIel
+    zQa+lWgAItfg4M16+5eqEfg+f3MMvPXPGxk+Pg4XvMhGCsGN4pU+XnxziPGFFWzvoTgjpu
+    on9Ldh+p9SjsPnduAMRx06WrbwHtqHaip0rl4GAzsGWqwh/dkmdTWPtprmnA
+X-ME-Proxy: <xmx:ZbUka5NDicFDKe_bBfzyE7_wqNTJsWhwjulvCO2QZr_5LkcWXvs3sw>
+    <xmx:ZbUka5qQF_veo-NlQw4S0AbuCxGX1a5tFNmKdZTbyTfMnl-6PGuiIA>
+    <xmx:ZbUkayuERq_y00CKxJpCDUivweZMWjcQsBrtLZc-PXNexT005nQqow>
+    <xmx:ZbUka94JMyfuWD8Dki14QoZq-wZLnEtp6onCGDHmVWHMC_vvUW4tVQ>
+    <xmx:ZrUka-VJqkC7yd6EwK59aV0y7jha2EHJIiADPfLEy5VTX5SrMSPWnsAh>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 23:24:02 -0500 (EST)
+Message-ID: <4c9a00d2-9e75-4ab4-b1ad-dff3f10d5018@pobox.com>
+Date: Thu, 17 Dec 2026 20:24:01 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,51 +119,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.6 000/631] 6.6.166-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145253.832805489@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-ntb_transport_link_cleanup_work() acquires nt->link_event_lock and calls
-ntb_transport_link_cleanup(), which invokes
-cancel_delayed_work_sync(&nt->link_work) when !nt->link_is_up. Because
-ntb_transport_link_work() also acquires nt->link_event_lock, waiting
-synchronously for link_work while holding link_event_lock triggers a
-lockdep circular dependency and can deadlock:
+On 12/16/26 6:42 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.6.166 release.
+> There are 631 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Fri, 18 Dec 2026 14:51:47 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.166-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-  WARNING: possible circular locking dependency detected
-  kworker/0:2/32 is trying to acquire lock:
-  ((work_completion)(&(&nt->link_work)->work)){+.+.}-{0:0}, at: __flush_work+0x21d/0x560
-  but task is already holding lock:
-  (&nt->link_event_lock){+.+.}-{4:4}, at: ntb_transport_link_cleanup_work+0x1b/0x30 [ntb_transport]
-   -> #1 (&nt->link_event_lock){+.+.}-{4:4}:
-          ntb_transport_link_work+0x46/0xa20 [ntb_transport]
-   -> #0 ((work_completion)(&(&nt->link_work)->work)){+.+.}-{0:0}:
-          cancel_delayed_work_sync+0x69/0x80
-          ntb_transport_link_cleanup+0xf3/0x100 [ntb_transport]
-          ntb_transport_link_cleanup_work+0x23/0x30 [ntb_transport]
+I tested 6.6.165 + stable-queue as of commit
+95259355f232ede26fe41f554afe7978ea504738 ("fix up
+queue-6.18/rust_binder-validate-handle-in-get_node_info_from_ref.patch").
+This includes all of the changes since 6.6.166-rc1, as of this writing.
 
-Use non-blocking cancel_delayed_work() in ntb_transport_link_cleanup().
-Teardown in ntb_transport_free() already calls cancel_delayed_work_sync()
-outside nt->link_event_lock.
+Tested on a Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
+Working well, no regressions observed.
 
-Fixes: 3db835dd8f9a ("ntb: Add mutex to make link_event_callback executed linearly.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
- drivers/ntb/ntb_transport.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
-diff --git a/drivers/ntb/ntb_transport.c b/drivers/ntb/ntb_transport.c
-index 111111111111..222222222222 100644
---- a/drivers/ntb/ntb_transport.c
-+++ b/drivers/ntb/ntb_transport.c
-@@ -973,7 +973,7 @@ static void ntb_transport_link_cleanup(struct ntb_transport_ctx *nt)
- 		}
- 
- 	if (!nt->link_is_up)
--		cancel_delayed_work_sync(&nt->link_work);
-+		cancel_delayed_work(&nt->link_work);
- 
- 	for (i = 0; i < nt->mw_count; i++)
- 		ntb_free_mw(nt, i);
 -- 
-2.34.1
-
+-Barry K. Nathan  <barryn@pobox.com>
