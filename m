@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594308;
-	b=nuWT/D8kfx8ZgMuef6A/leEHzRdgkJh3aUoEaOreW+/er1Ojos3XzEe+Zt6OYLSJRHjS
-	 8EEkU23Q8QQxuvQVXNgzRRAiZYgDaVVXB72WlLb2nsPJ2LYXZU63ZjcgGUa0z9dSBOZdw
-	 c/W1EFuH338mSePTN/YGyDH3lHdBckv+pUrLihUYCPzGtsISINODULo7R/OdHQraWiroE
-	 f1qpeRNbSsxD9i9ZHjyydTICgDXGjQFK2NlaRIkWy8bzT0YLNp5sus9OSAVM4VGp+ycld
-	 GPXnzWIV7uNkRS3V6eyp7PEVTLAghQLnwO1oljVRPwPp6bf01IOEKlhedbUj6KDkRQQ==
+	t=1797594378;
+	b=sAJT4508DgB7cJtKYyBlL6GlrAXFzwYAjn+pC89gjo0v4OUfTQLqy8qpdUbm+XIim7tB
+	 9Wvd2AlJR2whBMw0KAWQ4/nfWm6p910PaXOhO8npqrALsz+h5cIulmA78xeTuNlbpxauN
+	 Nyo3NuL5n7vIWC4HZG/7K0YepvM+YMfVrwhBMmo8TZujc0L16MJNuKPc3HcVhPx0DC6Nv
+	 9q31/XdcxpOgduPSfFsZluqM8ToIZ5qm7MLpYC9UPVh1LizOSfMLq6OArwxsMuQUf4KzJ
+	 Jiy0s6MviDiQpBr4qP4pD8KwDXpDT4ww/Cg/v9ab9xzQNBnJ39NRLGm90U/gwaIY2NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594308;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=45cAW/hYH8rm5RtCSZFYY6OaGcyRM4Shy78Xy6W4030=;
-	b=MYzfPer4UlaCxYDBHxqn7rKeWU8oNJ6cv2LZnySGCl3Fh+hL0oRP0r4+fKujALYpwujh
-	 m5CTy+atP0Xu+8JciGpHzXbM56Hfeg9hH2H/aIVHIoKZoDL4pkQFx0VKrMp8cCn/OnJGO
-	 tkSse6HIkHhXcdzLREx72UHezXAiLvCsSzn28CrszCKdPD+TJdQiefD++/bbMwxm2d/Xx
-	 IpJVz0IA8c2w411F+CYzELUeGmMsWSYozyCmrLJKajDeIQM8iEBxEKCQT8A8bLiEb7wks
-	 AZqylKbEdGgdhTuPbS2gfeXEFXocE28BtgT0ZMPE9QMSPUkV1FRYc+0hJUh31zP3bUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797594378;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=+5AmJehrEnh4+sIqqZDSsdz0ozO6DhVHsAYMSpXLXxQ=;
+	b=gSKJuEwFR9dnyMncvPnmiRkuzPDOdWy98MEVZn/jd1Csd8sIg5WbBRGoQ1nhPv/x1Ky9
+	 CiLmISCwc/bXMmPdsStLHVu/ssQMlZ58mRM4ytrA6RrhNyQT2NQUaBlMxOoeCWBOcLudK
+	 EgHchg/iBwIaSh+AgT3mxpAB5VfooeCQeQ4vsf3V32Isew/1tNMdPdvzCbf4fOpXuDdnT
+	 wsRILySOFqtPWQYL8qxFE1oxhaztGajifZNbOlbvp9LS7ooPsvHMOwTVAyTQqX2nUHmSi
+	 0DyQUkpYM3L07naX3AWfaYge/0Fb9JH7RXWx6FA6s/VxGNBVheW/GHb5luEkmROodMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oP7jbF89;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z092eTm7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC40A606A32E;
-	Fri, 18 Dec 2026 11:45:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC40A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844A9606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 11:46:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oP7jbF89
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=45
-	cAW/hYH8rm5RtCSZFYY6OaGcyRM4Shy78Xy6W4030=; b=oP7jbF896U2axxdjsN
-	fHLumwRwC8tiCBsSh8ENIIMlk6iT6+QGx/CXLuS7RBlEqfcDz5oeRwKBKjCs2T8a
-	Vv6MX1BS7HC5kl7RMxbqNS41LLKh67ArpTMYSR7gh+YIZjNjerLXqSluG4tJqbU8
-	ZwpwUf5OS1QUQXZvr/wcMBpMA=
-Received: from DESKTOP-0QKAPUH.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3HyCiHCVrZf9vPg--.65471S2;
-	Fri, 18 Dec 2026 19:44:39 +0800 (CST)
-From: Ziyue Luo <yyymoon3@163.com>
-To: jeff.hugo@oss.qualcomm.com,
-	ogabbay@kernel.org
-Cc: carl.vanderlip@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Ziyue Luo <yyymoon3@163.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] accel/qaic: Read usr->qddev inside SRCU read lock in qaic_postclose()
-Date: Fri, 18 Dec 2026 19:44:28 +0800
-Message-ID: <20261218114428.44476-1-yyymoon3@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z092eTm7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9FE1F000E4;
+	Fri, 18 Dec 2026 11:46:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797594378;
+	bh=+5AmJehrEnh4+sIqqZDSsdz0ozO6DhVHsAYMSpXLXxQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Z092eTm7leX4vLssG5DppO1X7/vTKSkGtGcB3gLNV/Vt5A38Y9NVtg4K+cllVw+Cc
+	 DlVjJydRtdCAHSu7pM1R60aLgSGs/3xgSwxNeDioUyVy1Wdeacu3+I+FHm1xybN/5j
+	 zdQVM0Kk2J6U6TJ6x2N+ZkzHKVpK1MtIGENAM+YgbCbiaWpj/f7tRHqbtoT97eVo7E
+	 /2o9m53SW5Nb2gVLM59i7KyVqNaiP+9HWOXwSigB/ti+ANbfAhBu0R7m86iuiq44hx
+	 W5hadBiAdfUEERKy16NmMDpaKEn8okRd3jLD2FlcBWE0BXz8YXEL7QtZMFK4zO9l6W
+	 V077Bme0h0y0A==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Linus Walleij <linusw@kernel.org>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] mmc: sh_mmcif: rework sg_miter handling
+Date: Fri, 18 Dec 2026 06:46:16 -0500
+Message-ID: <20261218014420.1679559-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121615-junior-cringe-fa27@gregkh>
+References: <2026121615-junior-cringe-fa27@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,60 +63,282 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3HyCiHCVrZf9vPg--.65471S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar48ury5Cr1Dtry7XFyrZwb_yoW8tr13pr
-	WxJFyjkr98Xw47C3srAan7WryxKwn09ayUWryfJ34SvF13AFy5W390gw4aq345Kr1xAFs8
-	ZrnIvr1kur1xA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEJKsUUUUUU=
-X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC0wdUdmslHKfSrQAA38
 
-In qaic_postclose(), usr->qddev is read into qddev before calling
-srcu_read_lock(&usr->qddev_lock).
+From: Arnd Bergmann <arnd@arndb.de>
 
-During device teardown, qaic_pci_remove() -> qaic_destroy_drm_device()
-removes each user from qddev->users, sets usr->qddev = NULL, and calls
-synchronize_srcu(&usr->qddev_lock) expecting any reader that observed a
-non-NULL usr->qddev to finish before teardown proceeds.
+[ Upstream commit d372d206e6e0eecbc8b0053617f686ba26d0b1b3 ]
 
-If qaic_postclose() loads a non-NULL qddev before acquiring
-srcu_read_lock(&usr->qddev_lock) and is preempted, synchronize_srcu()
-does not wait for it. qaic_pci_remove() can then complete and release the
-devm-allocated qdev via devres_release_all(), leaving qaic_postclose() to
-dereference freed qdev (qdev->dev_lock, qdev->dev_state) and
-qddev->users_mutex upon resuming.
+This driver is the only one that uses sg_miter_next() to get a persistent
+mapping across interrupts, which prevents us from converting the internal
+kmap() to a local mapping using SG_MITER_LOCAL flag.
 
-Read usr->qddev after acquiring srcu_read_lock(&usr->qddev_lock),
-matching qaic_manage_ioctl() and the qaic_data.c ioctl handlers.
+Linus previously attempted to use atomic mappings here, which failed
+for the same reason. I gave it another try, with a mapping that is only
+active during a single sh_mmcif_mread_block()/sh_mmcif_mwrite_block() call.
 
-Fixes: c501ca23a6a3 ("accel/qaic: Add uapi and core driver file")
+This is mainly a revert of the patch that fixed the command 18 timeout,
+but tries to solve the problem by updating and checking data->bytes_xfered
+to keep track of when the transfer is finished.
+
+Instead of calling sg_miter_stop() on error or completion, this now
+always stops the iterator after the data transfer and restarts it during
+the following interrupt.
+
+As sashiko-bot comments, there is an inconsistency with the size of
+each transfer: The mmc core expects a transfer of size data->blksz, but
+the actual transfer is host->blocksize, which is read from a hardware
+register. To keep the behavior as close as possible to what it was before,
+I still advance the data->bytes_xfered and sgm->consumed values by
+the requested transfer size for single-block read/write, but advance
+them by the actually copied number of bytes for the partial transfers
+in the multi-block requests.
+
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Fixes: 4d4a2c71b862 ("mmc: sh_mmcif: Advance sg_miter before reading blocks")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+Signed-off-by: Arnd Bergmann <arnd@arndb.de>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+[ sashal: Replaced SG_MITER_LOCAL with SG_MITER_ATOMIC in all four iterator initialization calls. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Note: This issue was identified during an AI-assisted static code audit.
-The full call chain and preconditions (including qaic_destroy_drm_device()
-clearing usr->qddev and calling synchronize_srcu(&usr->qddev_lock), and
-qaic_pci_remove() releasing devm-allocated qdev) were manually traced and
-verified against drm-misc-fixes and drm-misc-next. Compile-tested on x86_64
-with W=1 and checked with Sparse (C=2); no hardware runtime testing was
-performed.
+ drivers/mmc/host/sh_mmcif.c | 68 +++++++++++++++----------------------
+ 1 file changed, 27 insertions(+), 41 deletions(-)
 
- drivers/accel/qaic/qaic_drv.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/accel/qaic/qaic_drv.c b/drivers/accel/qaic/qaic_drv.c
-index 9e1e184ef..cd083d655 100644
---- a/drivers/accel/qaic/qaic_drv.c
-+++ b/drivers/accel/qaic/qaic_drv.c
-@@ -209,8 +209,8 @@ static void qaic_postclose(struct drm_device *dev, struct drm_file *file)
- 	int usr_rcu_id;
+diff --git a/drivers/mmc/host/sh_mmcif.c b/drivers/mmc/host/sh_mmcif.c
+index 83e66d8ede61a..87ad25de3c3ee 100644
+--- a/drivers/mmc/host/sh_mmcif.c
++++ b/drivers/mmc/host/sh_mmcif.c
+@@ -607,7 +607,7 @@ static void sh_mmcif_single_read(struct sh_mmcif_host *host,
+ 			   BLOCK_SIZE_MASK) + 3;
+ 
+ 	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
+-		       SG_MITER_TO_SG);
++		       SG_MITER_ATOMIC | SG_MITER_TO_SG);
+ 
+ 	host->wait_for = MMCIF_WAIT_FOR_READ;
+ 
+@@ -624,7 +624,6 @@ static bool sh_mmcif_read_block(struct sh_mmcif_host *host)
  	int i;
  
--	qddev = usr->qddev;
- 	usr_rcu_id = srcu_read_lock(&usr->qddev_lock);
-+	qddev = usr->qddev;
- 	if (qddev) {
- 		qdev = qddev->qdev;
- 		qdev_rcu_id = srcu_read_lock(&qdev->dev_lock);
+ 	if (host->sd_error) {
+-		sg_miter_stop(sgm);
+ 		data->error = sh_mmcif_error_manage(host);
+ 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
+ 		return false;
+@@ -632,7 +631,6 @@ static bool sh_mmcif_read_block(struct sh_mmcif_host *host)
+ 
+ 	if (!sg_miter_next(sgm)) {
+ 		/* This should not happen on single blocks */
+-		sg_miter_stop(sgm);
+ 		return false;
+ 	}
+ 
+@@ -641,6 +639,8 @@ static bool sh_mmcif_read_block(struct sh_mmcif_host *host)
+ 	for (i = 0; i < host->blocksize / 4; i++)
+ 		*p++ = sh_mmcif_readl(host->addr, MMCIF_CE_DATA);
+ 
++	data->bytes_xfered += data->blksz;
++	sgm->consumed = data->blksz;
+ 	sg_miter_stop(&host->sg_miter);
+ 
+ 	/* buffer read end */
+@@ -653,7 +653,6 @@ static bool sh_mmcif_read_block(struct sh_mmcif_host *host)
+ static void sh_mmcif_multi_read(struct sh_mmcif_host *host,
+ 				struct mmc_request *mrq)
+ {
+-	struct sg_mapping_iter *sgm = &host->sg_miter;
+ 	struct mmc_data *data = mrq->data;
+ 
+ 	if (!data->sg_len || !data->sg->length)
+@@ -662,14 +661,8 @@ static void sh_mmcif_multi_read(struct sh_mmcif_host *host,
+ 	host->blocksize = sh_mmcif_readl(host->addr, MMCIF_CE_BLOCK_SET) &
+ 		BLOCK_SIZE_MASK;
+ 
+-	sg_miter_start(sgm, data->sg, data->sg_len,
+-		       SG_MITER_TO_SG);
+-
+-	/* Advance to the first sglist entry */
+-	if (!sg_miter_next(sgm)) {
+-		sg_miter_stop(sgm);
+-		return;
+-	}
++	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
++		       SG_MITER_ATOMIC | SG_MITER_TO_SG);
+ 
+ 	host->wait_for = MMCIF_WAIT_FOR_MREAD;
+ 
+@@ -685,27 +678,26 @@ static bool sh_mmcif_mread_block(struct sh_mmcif_host *host)
+ 	int i;
+ 
+ 	if (host->sd_error) {
+-		sg_miter_stop(sgm);
+ 		data->error = sh_mmcif_error_manage(host);
+ 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
+ 		return false;
+ 	}
+ 
++	if (!sg_miter_next(sgm))
++		return false;
++
+ 	p = sgm->addr;
+ 
+ 	for (i = 0; i < host->blocksize / 4; i++)
+ 		*p++ = sh_mmcif_readl(host->addr, MMCIF_CE_DATA);
+ 
++	data->bytes_xfered += host->blocksize;
+ 	sgm->consumed = host->blocksize;
++	sg_miter_stop(sgm);
+ 
+ 	sh_mmcif_bitset(host, MMCIF_CE_INT_MASK, MASK_MBUFREN);
+ 
+-	if (!sg_miter_next(sgm)) {
+-		sg_miter_stop(sgm);
+-		return false;
+-	}
+-
+-	return true;
++	return data->bytes_xfered < data->blksz * data->blocks;
+ }
+ 
+ static void sh_mmcif_single_write(struct sh_mmcif_host *host,
+@@ -717,7 +709,7 @@ static void sh_mmcif_single_write(struct sh_mmcif_host *host,
+ 			   BLOCK_SIZE_MASK) + 3;
+ 
+ 	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
+-		       SG_MITER_FROM_SG);
++		       SG_MITER_ATOMIC | SG_MITER_FROM_SG);
+ 
+ 	host->wait_for = MMCIF_WAIT_FOR_WRITE;
+ 
+@@ -734,7 +726,6 @@ static bool sh_mmcif_write_block(struct sh_mmcif_host *host)
+ 	int i;
+ 
+ 	if (host->sd_error) {
+-		sg_miter_stop(sgm);
+ 		data->error = sh_mmcif_error_manage(host);
+ 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
+ 		return false;
+@@ -742,7 +733,6 @@ static bool sh_mmcif_write_block(struct sh_mmcif_host *host)
+ 
+ 	if (!sg_miter_next(sgm)) {
+ 		/* This should not happen on single blocks */
+-		sg_miter_stop(sgm);
+ 		return false;
+ 	}
+ 
+@@ -751,6 +741,8 @@ static bool sh_mmcif_write_block(struct sh_mmcif_host *host)
+ 	for (i = 0; i < host->blocksize / 4; i++)
+ 		sh_mmcif_writel(host->addr, MMCIF_CE_DATA, *p++);
+ 
++	data->bytes_xfered += data->blksz;
++	sgm->consumed = data->blksz;
+ 	sg_miter_stop(&host->sg_miter);
+ 
+ 	/* buffer write end */
+@@ -763,7 +755,6 @@ static bool sh_mmcif_write_block(struct sh_mmcif_host *host)
+ static void sh_mmcif_multi_write(struct sh_mmcif_host *host,
+ 				struct mmc_request *mrq)
+ {
+-	struct sg_mapping_iter *sgm = &host->sg_miter;
+ 	struct mmc_data *data = mrq->data;
+ 
+ 	if (!data->sg_len || !data->sg->length)
+@@ -772,14 +763,8 @@ static void sh_mmcif_multi_write(struct sh_mmcif_host *host,
+ 	host->blocksize = sh_mmcif_readl(host->addr, MMCIF_CE_BLOCK_SET) &
+ 		BLOCK_SIZE_MASK;
+ 
+-	sg_miter_start(sgm, data->sg, data->sg_len,
+-		       SG_MITER_FROM_SG);
+-
+-	/* Advance to the first sglist entry */
+-	if (!sg_miter_next(sgm)) {
+-		sg_miter_stop(sgm);
+-		return;
+-	}
++	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
++		       SG_MITER_ATOMIC | SG_MITER_FROM_SG);
+ 
+ 	host->wait_for = MMCIF_WAIT_FOR_MWRITE;
+ 
+@@ -795,27 +780,26 @@ static bool sh_mmcif_mwrite_block(struct sh_mmcif_host *host)
+ 	int i;
+ 
+ 	if (host->sd_error) {
+-		sg_miter_stop(sgm);
+ 		data->error = sh_mmcif_error_manage(host);
+ 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
+ 		return false;
+ 	}
+ 
++	if (!sg_miter_next(sgm))
++		return false;
++
+ 	p = sgm->addr;
+ 
+ 	for (i = 0; i < host->blocksize / 4; i++)
+ 		sh_mmcif_writel(host->addr, MMCIF_CE_DATA, *p++);
+ 
++	data->bytes_xfered += host->blocksize;
+ 	sgm->consumed = host->blocksize;
+-
+-	if (!sg_miter_next(sgm)) {
+-		sg_miter_stop(sgm);
+-		return false;
+-	}
++	sg_miter_stop(sgm);
+ 
+ 	sh_mmcif_bitset(host, MMCIF_CE_INT_MASK, MASK_MBUFWEN);
+ 
+-	return true;
++	return data->bytes_xfered < data->blksz * data->blocks;
+ }
+ 
+ static void sh_mmcif_get_response(struct sh_mmcif_host *host,
+@@ -1197,6 +1181,8 @@ static bool sh_mmcif_end_cmd(struct sh_mmcif_host *host)
+ 			dmaengine_terminate_sync(host->chan_rx);
+ 		else
+ 			dmaengine_terminate_sync(host->chan_tx);
++	} else {
++		data->bytes_xfered = data->blksz * data->blocks;
+ 	}
+ 
+ 	/*
+@@ -1272,6 +1258,7 @@ static irqreturn_t sh_mmcif_irqt(int irq, void *dev_id)
+ 		break;
+ 	case MMCIF_WAIT_FOR_STOP:
+ 		if (host->sd_error) {
++			mrq->data->bytes_xfered = 0;
+ 			mrq->stop->error = sh_mmcif_error_manage(host);
+ 			dev_dbg(dev, "%s(): %d\n", __func__, mrq->stop->error);
+ 			break;
+@@ -1282,6 +1269,7 @@ static irqreturn_t sh_mmcif_irqt(int irq, void *dev_id)
+ 	case MMCIF_WAIT_FOR_READ_END:
+ 	case MMCIF_WAIT_FOR_WRITE_END:
+ 		if (host->sd_error) {
++			mrq->data->bytes_xfered = 0;
+ 			mrq->data->error = sh_mmcif_error_manage(host);
+ 			dev_dbg(dev, "%s(): %d\n", __func__, mrq->data->error);
+ 		}
+@@ -1299,9 +1287,6 @@ static irqreturn_t sh_mmcif_irqt(int irq, void *dev_id)
+ 
+ 	if (host->wait_for != MMCIF_WAIT_FOR_STOP) {
+ 		struct mmc_data *data = mrq->data;
+-		if (!mrq->cmd->error && data && !data->error)
+-			data->bytes_xfered =
+-				data->blocks * data->blksz;
+ 
+ 		if (mrq->stop && !mrq->cmd->error && (!data || !data->error)) {
+ 			sh_mmcif_stop_cmd(host, mrq);
+@@ -1406,6 +1391,7 @@ static void sh_mmcif_timeout_work(struct work_struct *work)
+ 		BUG();
+ 	}
+ 
++	mrq->data->bytes_xfered = 0;
+ 	host->state = STATE_IDLE;
+ 	host->wait_for = MMCIF_WAIT_FOR_REQUEST;
+ 	host->mrq = NULL;
 -- 
 2.53.0
 
