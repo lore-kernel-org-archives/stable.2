@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797560659;
-	b=g2qq7Cn2vpCPrqz4HJF83CyXlH3ION7dUlQ2m352UxvNXgMc2ZC0998Rs2t+68BJXwdA
-	 x/Mno18LI9UdpFF+1rLaiUmIE/z/beKcZtfclucavyThPq97pVhou2615cLzVlIzs29Yc
-	 a96pKCfjGz1104Q9PeMCQEKtxRuZpUNlbMdJVTqotjV+gfx4R3nXWBfHRfj4oLF3tV4pd
-	 Ce64JKzDuzBDq6NWCSiyxFmfWPi5onAO5Eo//hNjbml0+/IEuf1w7onA9AT4EhnlIFDMu
-	 fPZDyhE/i9cxLv2Jl0wXhqZxsa6T+Oi7oEYFzTdR19ZgSvggvDQdEZI84VfdST5yLhw==
+	t=1797560655;
+	b=2kwNTBrjhAP3GIbpyw6VNGx6ljBfkfi8VQXa7WNYw76hcVPR9Vhhm1B0P2eA2bLSDUTS
+	 V2ymZDmZ6LJFCzHaDQBjp5H0hlnMG4CV6NOalpwhl9u48vUeupEjVDVTC33eND0X7KlMr
+	 P+nrHL+IJDI57zfsBFF3ZsQcEr2o5dWFG5W/iNqc3xLRhzcFVg7OxTrT84vnwR9XvC/MO
+	 rGUHUBido1CCFAzVT782arAi6e4gOMBDRFSge0t9kZhMn+Z6uvizyvXhFV/zYgADRPhzE
+	 oD3X2oHmdHQiGv2WKkRV6Fc7xhNLqLkNduUhxK3325b5UVBIy4pFCSKiurKcWy/v0/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560655;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6axvKYK8wkQdOPvLJKz6PA+xbhjJuGkKKIAoTyeY/iU=;
-	b=qJrOMgG5vxy+VZeimamfDTvHhsiZ5bOmfso4EoQec2GJZQcVlTttmp2aWF//sEAzuTWb
-	 mA07yQec91koL2osfmNadpEAn2xpjSLU9ouXO6Xi+vY+ghJcx82LPd/DOL0YiuwCBzvFi
-	 HW2xN7R52KMQAEji14aNgRFuITEDH9H5T0QNaIPegdDacfFcgMqmLiqrNIUDkJKRumEqh
-	 WZDqmRQkVMIAEMIz/ESIk5UsaUtxh5snH3P4+gDp8KoUZ1mhF/owYZBOrXHZ90f7KBntF
-	 NzPgrZZGQjMNggrxZs37zxbGPHzX0iD0yJPaLWDpEREZ59MINGWPyl8Jukj7xzT6geA==
+	bh=MMJ2f9WCPY670OLLwCn0naSD6KDKdA44KkmkiFSUEIE=;
+	b=DrYfomY+QMSDb0GcPBnEB7uZ9lrD0156+LL+mWH7Mi+ergLbAnkTPArWIcp+wautRpST
+	 7ufvf5AMixXs+f0oJQduF+rSJKcqxIIhYzNSj8iK5+Z4uPoc8x4IHca8KiLUEpv0touDv
+	 3ywCJv0T7NIV5t0xoMzOwUukVKI/qjct3qcX1wZ38fYZNxmR+pLEg/rAtJV7ZyHP4xx/z
+	 YyqlEx5zK9niHumtGgxsjKPSSud1sO5DUxJ54haveLLxGJ1r+TfVR/Exsy1J5cmo+vU+Q
+	 3xZC4de9OqXPHCkRZhzc0WV65i7U7fBIx0K8+jHbzfqW8hDGNW5GPWOSJTv7lqnfpzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PFcCvhXW;
-	arc=none smtp.remote-ip=115.124.28.50
-Received: from out28-50.mail.aliyun.com (out28-50.mail.aliyun.com [115.124.28.50])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=KOM6eksz;
+	arc=none smtp.remote-ip=115.124.28.2
+Received: from out28-2.mail.aliyun.com (out28-2.mail.aliyun.com [115.124.28.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3EE60A2617;
-	Fri, 18 Dec 2026 02:24:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC3EE60A2617
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED85606A334;
+	Fri, 18 Dec 2026 02:24:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED85606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=PFcCvhXW
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=KOM6eksz
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797560650; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=6axvKYK8wkQdOPvLJKz6PA+xbhjJuGkKKIAoTyeY/iU=;
-	b=PFcCvhXWSB1eSIZ7PET16j43RSo10vYAYeC3kkXp7LyiaQXnt8pnCSn5o7jUHbhYpo4QXcHoNUx/fJmutfi4VDYW8kQMr7fmfywZw7TcZV1ZxMunNMb0mXkYqx8gOqEgK0u/SlzzLTAzuREEZ2kmQp3+NH8FXk943labwlCC9Bc=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07948492|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0242083-0.00816166-0.96763;FP=2547335715006406278|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kQZqvPF_1797560649;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQZqvPF_1797560649 cluster:ay29)
+	t=1797560646; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=MMJ2f9WCPY670OLLwCn0naSD6KDKdA44KkmkiFSUEIE=;
+	b=KOM6eksz7d0bxRMd+ClXKCq7aDdEh/0IRceEwBdNBsWVQQyrW5B70jHxc5gpzb5IDJEDObJc0Hru+CpnN5XdNZm7Nn9aH84A3vGs6uG0wgK/3g0xOmpVt1+mWqFbQ8Y/tl8soFD4ORQWI9zLlP7+TVtewNCzM+MCagbuRB63zmc=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436351|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0141607-0.00371255-0.982127;FP=16097666468026019822|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kQdrWzr_1797560645;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQdrWzr_1797560645 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 10:24:09 +0800
+          Fri, 18 Dec 2026 10:24:06 +0800
 From: Guo Zihao <guozh23@xiaopeng.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
+To: Lino Sanfilippo <LinoSanfilippo@gmx.de>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] pinctrl: qcom-spmi-gpio: bound the bias lookup of the debug output
-Date: Fri, 18 Dec 2026 10:24:08 +0800
-Message-ID: <20261218022408.137034-1-guozh23@xiaopeng.com>
+Subject: [PATCH net] net: slicoss: make the firmware size checks match what the loader reads
+Date: Fri, 18 Dec 2026 10:24:05 +0800
+Message-ID: <20261218022405.136461-1-guozh23@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -65,49 +67,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pmic_gpio_config_dbg_show() prints the bias of a pad from a table:
+Both firmware loaders read more bytes than the size check they perform
+allows.
 
-    pad->pullup = val >> PMIC_GPIO_REG_PULL_SHIFT;
-    ...
-    seq_printf(s, " %-27s", biases[pad->pullup]);
+slic_load_rcvseq_firmware() reads one 4-byte instruction word and one
+instruction data byte per sequencer instruction, that is five bytes per
+iteration, after having read the instruction count itself:
 
-The pull field of the register is three bits wide, so the value read back
-from the PMIC can describe a bias the driver does not program, while the
-table only covers the values it can program. The value is used as an index
-without a check.
+        4 + 5 * codelen
 
-Print a placeholder for a value that has no name.
+but it only rejects firmware whose size is smaller than codelen + 4.
 
-A userspace copy of the debug output with a pullup value of 7, the largest
-the three bit field can hold, indexes past the six entry table and is
-reported by UBSan:
+slic_load_firmware() sums the section headers and the contents into
+datalen, while the code area it reads is longer than that: one instruction
+word is read before the first pass, and the second pass reads an
+instruction word before each section, in addition to the section contents
+again, so it reads
 
-  runtime error: index 7 out of bounds for type 'char *[6]'
+        datalen + 4 * numsects
 
-Fixes: eadff3024472 ("pinctrl: Qualcomm SPMI PMIC GPIO pin controller driver")
+bytes.  The sum in datalen is also 32 bit wide, so section sizes taken
+from the image can wrap it and pass the check.
+
+Compare the required bytes against the image size without wrapping, and
+leave room for the extra instruction words.
+
+A userspace copy of the two loaders, given a 64-byte sequencer image with
+codelen = 60 (the loader reads 304 bytes), a 68-byte main image with one
+56-byte section (the loader reads 72 bytes) and an 80-byte image with
+three 16-byte sections (the loader reads 88 bytes), is reported by
+AddressSanitizer:
+
+  ERROR: AddressSanitizer: heap-buffer-overflow
+  READ of size 4
+  0 bytes to the right of 64-byte region
+
+Fixes: 60c140df15db ("net: ethernet: slicoss: add slicoss gigabit ethernet driver")
 Cc: stable@vger.kernel.org
-Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
+Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
 ---
- drivers/pinctrl/qcom/pinctrl-spmi-gpio.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/alacritech/slicoss.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-index 922c27177b5a..fc520d5f542a 100644
---- a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-+++ b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-@@ -708,7 +708,10 @@ static void pmic_gpio_config_dbg_show(struct pinctrl_dev *pctldev,
- 		seq_printf(s, " %-4s", str_high_low(pad->out_value));
- 		seq_printf(s, " %-7s", pmic_gpio_functions[function]);
- 		seq_printf(s, " vin-%d", pad->power_source);
--		seq_printf(s, " %-27s", biases[pad->pullup]);
-+		if (pad->pullup < ARRAY_SIZE(biases))
-+			seq_printf(s, " %-27s", biases[pad->pullup]);
-+		else
-+			seq_printf(s, " %-27s", "unknown");
- 		seq_printf(s, " %-10s", buffer_types[pad->buffer_type]);
- 		seq_printf(s, " %-7s", strengths[pad->strength]);
- 		seq_printf(s, " atest-%d", pad->atest);
+diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
+index c1949ca060ca..238d839c0b84 100644
+--- a/drivers/net/ethernet/alacritech/slicoss.c
++++ b/drivers/net/ethernet/alacritech/slicoss.c
+@@ -1070,7 +1070,7 @@ static int slic_load_rcvseq_firmware(struct slic_device *sdev)
+ 	codelen = slic_read_dword_from_firmware(fw, &idx);
+ 
+ 	/* do another sanity check against firmware size */
+-	if ((codelen + 4) > fw->size) {
++	if (codelen > (fw->size - 4) / 5) {
+ 		dev_err(&sdev->pdev->dev,
+ 			"invalid rcv-sequencer firmware size %zu\n", fw->size);
+ 		err = -EINVAL;
+@@ -1111,7 +1111,7 @@ static int slic_load_firmware(struct slic_device *sdev)
+ 	u32 sectstart[SLIC_FIRMWARE_MAX_SECTIONS];
+ 	u32 sectsize[SLIC_FIRMWARE_MAX_SECTIONS];
+ 	const struct firmware *fw;
+-	unsigned int datalen;
++	size_t datalen;
+ 	const char *file;
+ 	int code_start;
+ 	unsigned int i;
+@@ -1156,10 +1156,11 @@ static int slic_load_firmware(struct slic_device *sdev)
+ 	}
+ 
+ 	/* do another sanity check against firmware size */
+-	if (datalen > fw->size) {
++	if (datalen > fw->size ||
++	    fw->size - datalen < 4 * numsects) {
+ 		dev_err(&sdev->pdev->dev,
+-			"invalid firmware size %zu (expected >= %u)\n",
+-			fw->size, datalen);
++			"invalid firmware size %zu (expected >= %zu)\n",
++			fw->size, datalen + 4 * numsects);
+ 		err = -EINVAL;
+ 		goto release;
+ 	}
 -- 
 2.50.1
 
