@@ -1,144 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.65
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797623984;
-	b=oi+UNC6JFShNGZtAHlzwMvHJ6ZCxYhGooYRcqFpMQew52FAKlJXWT7sPnGCp6bqzNmWT
-	 BOfEVc3CGjDx3uAs+HHzMincdcHnwGrwtAowmFLSevpYdNIFlst7T+OeBUH2v4Qb1X1Ra
-	 qKj3mf6XRXPsEBGCUxUhzVyijVmKB/8I1Gm7x7D+Xeu11At0DwAzWhHj8i3O/A3wmB+3R
-	 FjE4SH1yu3VMV/wbzct7Cb8Gn3nLC8bS7Obf9AxConJXa/UPc6rlloBmOilcP6J5qRwWt
-	 Q59uRdjdY9NO7AXV1/WVoGkQm189aPE4svKb4ySzVEqIKalXAa9Qo/jQqHlMTqUgung==
+	t=1797624342;
+	b=MlOCfzyfY1DhCF2znv1cJQvYLtAgDWAy6/ux0R1gkXgCaylCJ5jThRegZK4fLzD1Qb1m
+	 f12VVsn07p/Y/rRZq+UmJrxe+TpabfnnF+6N8g+CtbwWpthMV7yP8IYk2ub+uO+M9xlKO
+	 uUdMqe9NkwoduCz3nSGZXWNHdwRZE2TavyPu0VWt4eluf5tcWTt2k9WPw67h39WTcrslz
+	 F1lDIXAvHCgX3wvuz5uG5fxdz9DmFTYFlvj3DuIOY9QWT5dmYAx8rFueYOiI4DG6vrNgP
+	 YOe38aqtVGX5sYFcNPsMKLlIk6B009O7sKKhVjhQyjgKYJUPpYUmPnVvA77f3BDGq5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623984;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=dFcKJnI589DM++xxJg1OV2myfag6+jKx6Hq8uYHX5Gw=;
-	b=OW+YiVd3KBqJnkYWEH/ZHnLzc2KCZIjRPXRXvov9o/DPJeJn5XvMWcpeQBB41dMVqhSb
-	 BcqDvex8AkYHGXlMCOZGHaal3RZ0tI4mzuE0UtILFQckxDmKNbrG1ot53DxXmOdL6QN30
-	 gF6KT5rdeK1JzeJdsSA2TziJuCrmZ3zsZIzh6m4JvG9qocozzogfk+M7+Yw3BPtPfskK9
-	 3vAqz95VeaRQFBk85hjFlt77ZPdo9oPozGwpJkIJTL2RURfJKTwhOJ6/dUVs3wCVZNOei
-	 g2y3iJ+BYFNg37fTtkCu+Fjzo1IkRK1qBCTJ7tQ0g2mhxdzvgNmw4vK1gwrNaWQicDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624342;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Yrn/d6XxMk/buBbrtMvtWPwM4+Z0y7IKHOb6tj6Hmfs=;
+	b=DarDBmjMK8BKmM/jfA002YlLl4m6TcblnEIUAblapB2v/B+2AgxXc8A0SBAdJmShrA1T
+	 qXZwUHdpfm900vxHQjGZZdLf6p/cvSHrG+Q/wXo2PAv8Vsa8wuOP2VYAoDnvgSxZ5ORPY
+	 DXNXaL+QZhb8n21k2XLU4TzgT+Pg41dqTm6RFlTCZvJNzM7MKa+3H9Af2g1xbLUlxtaa1
+	 QMV7DrNCvhCI5Sl/zWKgqTNiBn6aNYz3pHxTCmIEynQ+EbLdPWsOEsp7T8vsbUCinPl19
+	 rGE7asYqjJn1GaGEPq9gCmXtDsmjE4OrSTLPlLGlrJ+eZnTF2r/bPYGZ4hlw1q24XWw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=selector1 header.b=Y1E0Lk2S;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.65
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012065.outbound.protection.outlook.com [40.107.209.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WAClRmWZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE182606A32D;
-	Fri, 18 Dec 2026 19:59:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE182606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06DF3606A333
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 20:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06DF3606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=selector1 header.b=Y1E0Lk2S
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WKuUFWAc/uSEOjc+V9MNQWYlPYiUuUg1d16Ii5cJHffyQElHE7ylBnj05yt3aMDwoPW6sOpub7jfCUrcbWu9jRrN79Ij1Frsc1VHGSjvGELu+DmLClco4aU7Fr7NuEkK/ieO2Q1dvk618ci0KLjo4FTe+op9PbtnSBUsGfZjCdU0k1+U+OlMboQLEuZLPzje4YDA5dYxFxIR1uwvXPOycROB2/hrA2wUg+KYh3JwqvC9/4Qe2AwP71Z7OOOSvOcbh1dFQpovK2xRY4q4qbLxAYgnjDkvn2U3I7sfs6wfQoqGrx0FaF2lSKDYifPYs2/WJF+jFwua6DJSNqS4JeQznw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=dFcKJnI589DM++xxJg1OV2myfag6+jKx6Hq8uYHX5Gw=;
- b=KIZ+jpfkzlJO0PsdTWReHdBK4W5wjU5HPau1pX4QF6TFp0v832yAdenvuy10D55al3p+yr+DWZrXOsXVhmGKVxt5oLDKYJ2q29ewzt9pYrXZltKNeLRZd8te94eJ4Gohpb7kLl02FBDCMQ73tnFTIS9xu7gzj+fbz/iCSbP/zNKhWP3sNbJnCnOAlik73jNRGfYu+NZA8Ig8KRDWMWe94gWDGXFuqvzSAhpELXu3jhlpZw6H/Un7qjsCBaydi6dCho/cTtFYsgV4nmRN5V1YzqrPIC75EBONy+6yGuhKf0ovePr5uFPXpbfdeksO0W8FrswPk17ExuCxT7t712OccA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=microchip.com; dmarc=pass action=none
- header.from=microchip.com; dkim=pass header.d=microchip.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microchip.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=dFcKJnI589DM++xxJg1OV2myfag6+jKx6Hq8uYHX5Gw=;
- b=Y1E0Lk2SQm4eOmkgIfGwVntKksbyx9mTWLo7rAZhg1me571AwXAtxpi1qRpVDVVk1p+gaaPDWBUUuH7fR3vEef5jxhEdTWFbcXBaM90N5LpqAMyL2NIZurbzrtlLoTrfk7o2n05c7Wpr4aHic8BYj7vfA5KheECVz/95cDa8IIREgA9lGuFC+amtRFxIgnGqimU6KKVk/zXHmmxx8kbxAWGW8fUVD/TUSJk16iIhuItRYbV03g2JjqWhWb1SLVmFYOUqzlnvCrtQCmJdS7/s8pBkqec8IDB5FK8BE0oCT91h/uP25+R/Sl3U1STdxSEVUKA3B7et1fQiUzJFG1NrZQ==
-Received: from SJ2PR11MB8369.namprd11.prod.outlook.com (2603:10b6:a03:53d::16)
- by SJ0PR11MB5182.namprd11.prod.outlook.com (2603:10b6:a03:2ae::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 19:59:40 +0000
-Received: from SJ2PR11MB8369.namprd11.prod.outlook.com
- ([fe80::6777:e753:dd60:983b]) by SJ2PR11MB8369.namprd11.prod.outlook.com
- ([fe80::6777:e753:dd60:983b%4]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 19:59:40 +0000
-From: <Don.Brace@microchip.com>
-To: <l1za0.sec@gmail.com>, <James.Bottomley@HansenPartnership.com>,
-	<mkp@kernel.org>
-CC: <Scott.Benesh@microchip.com>, <Kumar.Meiyappan@microchip.com>,
-	<storagedev@microchip.com>, <linux-scsi@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <l1zao@zju.edu.cn>, <stable@vger.kernel.org>,
-	<Mike.McGowen@microchip.com>
-Subject: Re: [PATCH] scsi: smartpqi: preserve LUN count across rescans
-Thread-Topic: [PATCH] scsi: smartpqi: preserve LUN count across rescans
-Thread-Index: AQHdjv7zyOjTmgjG9UC9yfg/KGmNPrdjM9HX
-Date: Fri, 18 Dec 2026 19:59:40 +0000
-Message-ID:
- <SJ2PR11MB8369A9A98FF6C9748EDDFA94E15C2@SJ2PR11MB8369.namprd11.prod.outlook.com>
-References: <20261218144754.3482528-1-l1za0.sec@gmail.com>
-In-Reply-To: <20261218144754.3482528-1-l1za0.sec@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=microchip.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SJ2PR11MB8369:EE_|SJ0PR11MB5182:EE_
-x-ms-office365-filtering-correlation-id: 895318e9-404a-4f2e-8f65-08df5d4173c2
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|22082099003|38070700021|10067099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|11063799006|56012099006;
-x-microsoft-antispam-message-info:
- OLif1hb7kcglBL/9O9hOr2ujraUH1cuXFEYhjFGrKcpsFv9LBbZ0h1RIpcETduBJSVeGQJnQHyuiSqbst5ffwbBjVF52EG2nas5fn/H1iQdcLvGNUJGrH0d4nQq/1SmVIgvlhR5IssBlNAUjlINeP54IXaZzcufSt1NJ5v+MNtEdbbdyszS9S/2T2HOAmPQkUTaabTtS/PP7S5h0fePMhYRH/xiRxCKrTq4u8/kH2PD3gO3iRasEj1vRp7fx2N0cCvCo5AvDsXx1dZ+cynZmh12e2r3oXVqZ6JmQ7YNrYVT4HmaRpxLzMbr+3bCOfutDVy88R4TJgPO/AtG8/SOlsldm4AUeRJnWTb6a5nrlbKYFMpuqxdVTT+MOBgOxbUGLAdjnI7cfwbsMc9OgrJtka/IdYh4cMOhx0FNbWVKF6naQ5iH//gCDlKsVerHhPFkRD+L3coma8NlMpMkUUz1FY6J2CcohJs9GwoVuZoZGpNdCv1dBXBSYgws4V6v+a+6rJaIm/QmmxrfuXWAaOW2tDMGKkrQg+qMqsU4Eqezrl42Ws60WL4lyIOxrfU6r+Rxkc/zi1LG7SEbnhTX/RFxEqrlj7evf0VgD85FhZA2tNnRRjAEJ3pjQulyOddI4SOHY5tBTarM7Emv30LXw9/DAhSEwBotmx7nr9rcZExuMjsGu3qcvve1iYREuy+xU1zcyTLF+kv17CcB7yrIwQrQp+hdSRTfdzHor5rVjQByqutY=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8369.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?9PBsHVR4JUXhd336PzetkzQz838/qXfDTiDlQj/6tUyM6V6VVehFrzRRwx?=
- =?iso-8859-1?Q?tYCGGiKjpbpwUjhHe1f/YGEE0rTtSx2eBctyr4WYKeDWZmYNnqFSW5ho7S?=
- =?iso-8859-1?Q?iEqLoJe72a9LHYEug8RVQ8q8pNhzVVTqAALb4E+iZgd+aO7FA6i3Zr2k4x?=
- =?iso-8859-1?Q?jFJKxpmC47l1ECOazGmzVuKXlXGBGQtXeieNsZey5c5rkD7iXMCEtOCBTt?=
- =?iso-8859-1?Q?UApIqZ7DUKg4wD9tbGKSDzwqejDpzfkt/wB/0cnITOuudr1eogHnEmCbr+?=
- =?iso-8859-1?Q?pgw9lKjGirbSirCqNR6J8UeEPwGpJW54BY0p2rrCVpNo00jOPni7kXFZN/?=
- =?iso-8859-1?Q?tf7jR9TRWapgoLc2SysrW6tn05KAMHO8opDsTgM0zHG7tCnYvdvXO01lXS?=
- =?iso-8859-1?Q?WYNKi2xnTjujWWRGZZVbmeikuvKFM8Yx93KUV7XHEcsYE+kwc/UdHGYH0z?=
- =?iso-8859-1?Q?zB1XV+TkTbaN4yys5M8PK//a91MqGh3l5/OYnwbo8MJsb13c5CO3asdxc2?=
- =?iso-8859-1?Q?DwcJXWWwiToufrBcav+KrSYlBLu42wp/b9XjN3P0E6fe/b9FX7THpsfUvn?=
- =?iso-8859-1?Q?f8y28dLLpY+U9OlZEYXfRxbuDqDAHBrHxSuMMvhYIa8ukymtFv78C7+Svz?=
- =?iso-8859-1?Q?tOabkHS6+KK21SQjc/gqVwhihqbVL/u/NcpnUcUaa2NSQ2B85kxB5P8Jfu?=
- =?iso-8859-1?Q?dyv41//f9kIG90REES60eozBvJcwrYCIRyHYNaOBFcnExHn/rJrm6kg94v?=
- =?iso-8859-1?Q?KeyZ5gNai8XNtO6qR+vmj8bjFWSijx8D9WAFNLq+3kWJanZFsP5cF4Q6Wr?=
- =?iso-8859-1?Q?ep0/Grjf3qSg1da4V8W/WdzyeeLpHfHDpPE/0LNjByDgwhQMFNYXD8SKbR?=
- =?iso-8859-1?Q?lXh3A09N14VECcZGEVvJ1WApj5gOhhA+RdUfTuHiUbmTwvOkUfrB3qhN2Y?=
- =?iso-8859-1?Q?v80nzyEVHURpiBbsVV37M/YU+YX3SUNDON07PS/jDVWMK0eTVKUfY653Ua?=
- =?iso-8859-1?Q?JFx/4+b+3sgGf/GEQ4Dfvrp0wyy5rpF1WxoR1ZjnqqEgD/tsnpoxnB/TqU?=
- =?iso-8859-1?Q?ixwi2usuV28QqKpQDoU0d4J9/ZlENoOy9QC7dFZ4fO2RaPSs7QMCcaWxWO?=
- =?iso-8859-1?Q?zkBz79Trmq4BK0GH/pSYh7nwCwZ7VLOhFMS9YelEgS7LO+UhlxrSvXqO70?=
- =?iso-8859-1?Q?s86tU37oObKKWUKFLMt5U1Dt+qHJfidd0Af+kHg4EJN3CechgHAkvJsA1r?=
- =?iso-8859-1?Q?N/EiLex4iDuWq0SXFcXfS7vfKGW6WqhxWPsc88qA8xnz1rarADBBXHef7P?=
- =?iso-8859-1?Q?oSrHApgpeVl46gB9WIQMdwUn8bwjfcubdku+QUkNKfzaMHMSAyZFOQzTqx?=
- =?iso-8859-1?Q?5vb+qJFy7UfQvoLa6bUIhPzAu6SCfzlj1fWgNr3q2oLyu+yvKaUlEmgWAz?=
- =?iso-8859-1?Q?a7kUH/BlnRO6qsqJsp72KchUHZllfPRaSUbYd4DCsOnm/zbJ1lAm65fC/A?=
- =?iso-8859-1?Q?GboDULcGA9mSCGY9Z9/ynmVhF1jF4onDMZD3cnN2BkqXb0tvNZnNZ0Wv+x?=
- =?iso-8859-1?Q?Atd4NYtWM2PwvjOxTVTqjfBBztHisZSXTF6yVlJ5kE6eKKHL4egAcIsnX2?=
- =?iso-8859-1?Q?Ih3m8f9B5NBO5QOwoqL4G9KvbnPY/6lMOHa1zkqy0FJ0k9ABnUk8xzxQK6?=
- =?iso-8859-1?Q?wjHAbBFksGStLnXhtE5v53FYs+6aXatnICJFfazcoMAkNY9/FnxincTGTs?=
- =?iso-8859-1?Q?Cyou5SFUZeWsT1yfudGXo2KSHHMCWzWKDKa5z6UNuR+6npZbDkZjvKc7Ib?=
- =?iso-8859-1?Q?JJA9RoJDWA=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WAClRmWZ
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso2677815a12.3
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:05:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797624340; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f8dRj4lwZQUqAMQ8aZqkU5+WY02Jil2e2eixlanP+DtYq1aRwnNOZzs2ZZ1aJcN+Ru
+         yDWobl7sKPTsTLDecDH1LnveByso3sNK5IMcbvksXq+GVehFOP0G1IhgKAhdSq+jhqjI
+         c/YCZMerTurbsmZUQjRhkme1fR9DiBDHHvOF8ASSH02r5Y8R7eull+CbFQkNLNiOktpb
+         D3Z2ZpfTzuUo0IufjzRZrAVbbPFaX8JtUvzioJuncC4Qb7g6hWuM223QjT0zGvIyrN/d
+         EQjVPRhfCEx1aF5ycqLu5KPDACrZcmnn4eIKas/WEoeeHJ1x5kZOszlF/JE4BhzfkDJw
+         xo6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Yrn/d6XxMk/buBbrtMvtWPwM4+Z0y7IKHOb6tj6Hmfs=;
+        fh=ayUAFkEjcPq+UAYuDRQDNh+1ppxT2Zgkyh+IL78Qe9M=;
+        b=jIZtzRYo1sCE0mKdM9nOdxe38eAxklcp8ulCuxm+XxCj3ftqQhx9yPo+Tky7dx+XP8
+         Sn9ITWbtd1GZXQZ7qKT+TSmrjLjgx9sdo5bl0cMtbcMVVxpTONwxigoOLMzHmt1ZGGqH
+         ixRg41UI9uPicPfYoT8JSHu1vi9/Osq/cCFyU9eKAuNxKOgcJU3a6X3mcogOOm9wNg7B
+         6eg6lFBbV8zCdO5yondsuVk53/XSAbX1nLMmwUmpJh7cigmzZ93Y5Ozsuco4qdP8oHYX
+         gQeExifTr8sDXWn4J74pulG09WIh1PwzRCWL2WHu7d1uHuLV8ACPAqnJof1+WKIZZDS+
+         7mqg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797624340; x=1798229140; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Yrn/d6XxMk/buBbrtMvtWPwM4+Z0y7IKHOb6tj6Hmfs=;
+        b=WAClRmWZ2YcoxAB5kgTnbT3U6TVIRD9ORcyk7ClB3rC+LZCNfBKtaKzzLucGEjoNeb
+         9bjmCyaG0FavIR3ARUuBIh1AGJ4W6NF0F0WpQUr5YQR5YS9j74jVXuIEOeuGEiyZjQCs
+         PL+7IQ/9eHPWztCueU9jqSF1uZ7RNl4Z2ZiC2t7Y8/DaEjocT+WcEAfcOsH7sjci2/Fr
+         KViE0WfZNfhFgNJbW4G8fMgck9J67LL7VtZ3P1v+uRTf3DYm3FK/mz1IL8hAvZp9IrU9
+         R0rgPo6PbnhrVltFxguv7JbJSeZE9doJd5o4d+aeBzAXV1H3S6fmROx2UgZ+aDTSOfkD
+         4z1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797624340; x=1798229140;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Yrn/d6XxMk/buBbrtMvtWPwM4+Z0y7IKHOb6tj6Hmfs=;
+        b=EnJaungtMVZqlx69dRVT4xQaABYx4IF6Eunf0hu/xGcvz67SumuT166WWD6jYUOwFT
+         CJBM/V54q4/hHcMEd78BflEy7W46clANzbDJIBL0MDW0Lxu7fD5eMSQWvt1Z16+K5P1F
+         VIsZZRaH1KBz084cLTqrLhKXqVA+wwpxG5UNuONxVjostgSQ4Qly14OcwzE7gQqNim84
+         UNOllwonGqrrFhR3mX8lIIVXWN6M7NR5h4w3NYqY7qjNFOTN3itiJfVkXnIKl6QJUHGu
+         EibBiMlfcG4h7sHgpsFstY2Guhr47L7tWizFAzZ/uY9dfo0Groj1qbX1QuNi0v5BDcCk
+         Yb5Q==
+X-Forwarded-Encrypted: i=1; AL+hErEY2v35I23J3uD6QsU/dlzUtA24BYQTRt5bAmDRfdZAp0iPqQsm5J5fLsHZ46NjdVvZlYZ2Sz4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLHcQigxegcyB511lDtnXytoUQ/OHS6ezMZ2sCb7aU+Nhapxez
+	PGOqkTVehGgyr+wx8IoEGwuwKu3lWHvkYFf2JhK21iiOwuS2eqTjGXxhp5meQmIzX6KWwRbI2UC
+	rgO3kkDDRvmVJr3b4CXjtZBWhs5B2lf0noVF7VZrF
+X-Gm-Gg: AZFdTZfCRJhQUubnHQJRqIAYAAdkMbXfFK6IhRN8NfZWocZIUj2zX/ET3pe0qFws/DX
+	UVGvmYQ1uD2ZGVsHEl4keIJNW95NlcqaW4CWxHCSqEOmyMV/vdBgTEszO3x1H791BNq79nU6LSl
+	QfmNiEhGE+S3/15Gw7workCDY+HjOdYW8/YAjtC8+8Y/D3y4nI1HP7+pAawo3Lqfxh0fsd5SdaJ
+	WbrlbGFS3mCZaCh5SBbVQUsHlTWhJYYNp95XsbjN7EerEgpqkyLvG8x2fItmMXjX9e6JUasduw6
+	aHFhCM/9WsUItr0ctT3FXXjBwpZy272IJKIbWA9nxwyNpY1vJN9TBrnrPLSdWurSqkTWeEkjQbI
+	PfXbMv7gpMlALCdAfButmZI5NcgLh/eKShEkiInWp+/zaHhEIRbSN7FZIS/f1Rr9KTYIczH83fA
+	XlQnY3b2GirHha
+X-Received: by 2002:a05:6402:d0e:b0:6bc:5423:2976 with SMTP id
+ 4fb4d7f45d1cf-6ccac9c313amr2164666a12.2.1797624339824; Fri, 18 Dec 2026
+ 12:05:39 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -148,55 +105,144 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: microchip.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8369.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 895318e9-404a-4f2e-8f65-08df5d4173c2
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Dec 2026 19:59:40.6198
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3f4057f3-b418-4d4e-ba84-d55b4e897d88
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: /bDXniCCvWoWWNPgx+Uu9v4qC6qUGaIDzo82k6dW4Ulxgkej5mdQ9irpjRgFdG2LRlYhIWUX0JCUFYv/v6wjgQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB5182
+References: <179372577673.49909.11253315483074546903.stgit@ahduyck-xeon-server.home.arpa>
+ <20261218190426.4108813-1-snoksrud@gmail.com>
+In-Reply-To: <20261218190426.4108813-1-snoksrud@gmail.com>
+From: Ankit Garg <nktgrg@google.com>
+Date: Fri, 18 Dec 2026 12:05:27 -0800
+X-Gm-Features: Aa3M54p1M-OjBTm78S2slJPww7z2H1Dc_VwEUt8pxeNLgM1U0RXlNe51Sw2jTcE
+Message-ID: <CAJcM6BHHY_V150tCMuvzKYqPFR4oSk0aVRjvZMCB3nopVgJG3w@mail.gmail.com>
+Subject: Re: [REGRESSION] gve HW-GRO packets dropped when forwarded, since
+ "net: Segment CHECKSUM_UNNECESSARY GSO skbs other than fraglist"
+To: =?UTF-8?Q?Bj=C3=B8rnar_Snoksrud?= <snoksrud@gmail.com>
+Cc: alexander.duyck@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@google.com, horms@kernel.org, kernel-team@meta.com, kuba@kernel.org, 
+	netdev@vger.kernel.org, pabeni@redhat.com, tactii@gmail.com, 
+	willemb@google.com, joshwash@google.com, hramamurthy@google.com, 
+	regressions@lists.linux.dev, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 08:47 AM, Haocheng Yu wrote:=0A=
-> Keep the existing countdown when updating an already known device. The=0A=
-> count is initialized from the controller when a new device is discovered.=
-=0A=
->=0A=
-[ ... ]=0A=
-> @@ -2128,7 +2128,6 @@ static void pqi_scsi_update_device(struct pqi_ctrl_=
-info *ctrl_info,=0A=
->         existing_device->sas_address =3D new_device->sas_address;=0A=
->         existing_device->queue_depth =3D new_device->queue_depth;=0A=
->         existing_device->device_offline =3D false;=0A=
-> -       existing_device->lun_count =3D new_device->lun_count;=0A=
-=0A=
-NAK.=0A=
-=0A=
-Thanks for the report, the leak is real. But lun_count is the firmware's=0A=
-LUN count, not a count of bound sdevs: pqi_sdev_init() never increments=0A=
-it. With the refresh removed, deleting LUN 1 of a dual-actuator disk,=0A=
-scanning it back in with "echo '0 <target> 1' > .../scan" and then=0A=
-deleting LUN 0 takes the count to 0 and frees the device while LUN 1's=0A=
-sdev->hostdata still points at it. Before this patch a controller rescan=0A=
-would at least reset the count; after it, the count can never recover.=0A=
-=0A=
-We already have fixes for this in our out-of-box (OOB) driver. They=0A=
-count the sdevs actually bound, separately from lun_count, and replace=0A=
-the single device->sdev pointer with one per LUN. They will go through=0A=
-our internal testing first, and I'll then post them as a two-patch=0A=
-series with a later driver update next year, with Reported-by for you=0A=
-and Yihe, so there's no need for a v2.=0A=
-=0A=
-How was this found? Was it Yihe, or a tool your group runs (fuzzer,=0A=
-static analysis)? Did you hit it on hardware with a multi-actuator=0A=
-disk, or by reading the code?=0A=
-=0A=
-BTW: four smartpqi commits from 2022 misspell Mike McGowen's address=0A=
-in their Reviewed-by tags, which is how this went to mike.mcgowan@.=0A=
-I've fixed the Cc here and will send a .mailmap patch to correct it.=0A=
-=0A=
-Thanks,=0A=
-Don=0A=
+On Fri, Dec 18, 2026 at 11:04=E2=80=AFAM Bj=C3=B8rnar Snoksrud <snoksrud@gm=
+ail.com> wrote:
+>
+> Hi,
+>
+> Regression report for
+> https://patch.msgid.link/179372577673.49909.11253315483074546903.stgit@ah=
+duyck-xeon-server.home.arpa
+>
+> Since 6.18.66, TCP traffic that a GCE host forwards from its gVNIC (gve)
+> into a bridge is mostly dropped while hardware GRO is on. Downloads in
+> guests behind the host stall; the host's own traffic is unaffected.
+> Reverting fdca4b030c78 ("net: Segment CHECKSUM_UNNECESSARY GSO skbs
+> other than fraglist"), 90428ca0f2c7 in 6.18.y, on top of 6.18.68 fixes
+> it.
+>
+> Setup: one GCE c4-highcpu-2 VM, gve in DQO RDA queue format,
+> rx-gro-hw on (the default). It booted two kernels built from the same
+> 6.18.68 source and config; the only difference is that the second one
+> has 90428ca0f2c7 reverted. The host routes into a bridge with an IPv4
+> address, a veth into a netns is a bridge port, and egress is
+> MASQUERADEd out eth0. The script below sets this up and downloads a
+> 154 MB file over HTTPS in the netns.
+>
+> kernel           gro-hw  download         br tx   br drops
+> 6.18.68          on      stalled, 0.4 MB  ~120    14-19
+> 6.18.68          off     1.2-1.9 s        ~38k    0
+> 6.18.68 -revert  on      0.9-1.3 s        ~9.5k   0
+> 6.18.68 -revert  off     0.4-0.6 s        18-33k  0
+>
+> (download: 154 MB, 90 s limit, two runs each; br: bridge tx_packets
+> and tx_dropped deltas; -revert: 6.18.68 with only 90428ca0f2c7
+> reverted)
+>
+> I have not tried mainline. On our staging hosts, where we first saw
+> this (c4-highcpu-8, also gve DQO), 6.18.64 was fine and 6.18.68 is not.
+> There the drops are tx_dropped on the bridge device, with none on the
+> veth port behind it, and a skb:kfree_skb trace puts them in
+> validate_xmit_skb with reason NOT_SPECIFIED.
+>
+> gve's RSC path matches what the patch now resegments:
+> gve_rx_skb_csum() sets CHECKSUM_UNNECESSARY, and gve_rx_complete_rsc()
+> sets gso_type SKB_GSO_TCPV4/6 and gso_size but leaves gso_segs at 0.
+> The commit message says IP forwarding and bridging turn LRO off, but
+> they leave NETIF_F_GRO_HW on, so these aggregates do reach a forwarding
+> transmit path. With the revert they pass through the bridge unsegmented,
+> as before (the lower tx packet count above). I have not worked out why
+> the software segmentation of them fails, so whether the fix belongs in
+> gve or in the core I'll leave to you. As a workaround we turn rx-gro-hw
+> off on these hosts.
+>
+
+Hi Bj=C3=B8rnar,
+
+This is a gve bug; fdca4b030c78 only exposed it. gve set gso_size on
+every RSC completion, including single-segment packets. Those used to
+pass through validate_xmit_skb() untouched; now they are sent to
+tcp_gso_segment(), which returns -EINVAL when skb->len <=3D mss and causes
+them to be dropped.
+
+The fix is commit bda3c8381653 ("gve: fix checksum state and gso_segs of
+HW-GRO packets"):
+  https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit=
+/?id=3Dbda3c8381653343f1b94d26853f531f30b3ddfc9
+
+Sasha and Greg have queued it for 6.18.y, so it should land in stable
+shortly. Until then, keeping rx-gro-hw off is the right workaround.
+
+#regzbot fix: bda3c8381653
+
+Thanks,
+Ankit
+
+
+> #regzbot introduced: 90428ca0f2c7
+>
+> Reproducer (run as root on a gve host; eth0 is the gve uplink):
+>
+> #!/usr/bin/env bash
+> # Usage: repro.sh [URL]   (root; eth0 is the gve uplink)
+> set -uo pipefail
+> URL=3D${1:-https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.18.tar.xz=
+}
+> HOST=3D$(echo "$URL" | sed -E 's#https://([^/]+)/.*#\1#')
+> NAT=3D"-s 10.99.0.0/30 -o eth0 -j MASQUERADE"
+> cleanup() {
+>   ip netns del gvr 2>/dev/null
+>   ip link del br-gvr 2>/dev/null
+>   iptables -w -t nat -D POSTROUTING $NAT 2>/dev/null
+>   iptables -w -D FORWARD -i br-gvr -j ACCEPT 2>/dev/null
+>   iptables -w -D FORWARD -o br-gvr -j ACCEPT 2>/dev/null
+> }
+> cleanup
+> sysctl -qw net.ipv4.ip_forward=3D1
+> ip link add br-gvr type bridge
+> ip addr add 10.99.0.1/30 dev br-gvr
+> ip link set br-gvr up
+> ip netns add gvr
+> ip link add vh-gvr type veth peer name vg netns gvr
+> ip link set vh-gvr master br-gvr up
+> ip -n gvr addr add 10.99.0.2/30 dev vg
+> ip -n gvr link set vg up
+> ip -n gvr link set lo up
+> ip -n gvr route add default via 10.99.0.1
+> iptables -w -t nat -A POSTROUTING $NAT
+> iptables -w -I FORWARD 1 -i br-gvr -j ACCEPT
+> iptables -w -I FORWARD 1 -o br-gvr -j ACCEPT
+> IP=3D$(getent ahostsv4 "$HOST" | awk 'NR=3D=3D1{print $1}')
+> S=3D/sys/class/net/br-gvr/statistics
+> d0=3D$(cat $S/tx_dropped); p0=3D$(cat $S/tx_packets)
+> FMT=3D'%{http_code} bytes=3D%{size_download} secs=3D%{time_total}'
+> res=3D$(ip netns exec gvr curl -s -o /dev/null --max-time 90 \
+>         --resolve "$HOST:443:$IP" -w "$FMT" "$URL" \
+>       || echo "curl-exit=3D$?")
+> d1=3D$(cat $S/tx_dropped); p1=3D$(cat $S/tx_packets)
+> gro=3D$(ethtool -k eth0 | awk '/^rx-gro-hw/{print $2}')
+> echo "kernel=3D$(uname -r) rx-gro-hw=3D$gro $res"
+> echo "bridge_tx=3D$((p1-p0)) bridge_tx_dropped=3D$((d1-d0))"
+> cleanup
+>
+> Thanks,
+> Bj=C3=B8rnar
+>
