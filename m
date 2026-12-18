@@ -1,91 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629942;
-	b=RVa/IsSb2AfvJBpLr6oeTvWQyiGc2CT6D+18HZ/fEcTA3or05dkS6YVTxcGtPmyiew0Z
-	 flQTFQtFav86A3CeRV7H3mhUz1bfOFblEEA/xaxUcqaaVgnmB3ovk8cEmwZSR/P43FmWs
-	 WddrqL82dqi8yqHXrNUyjLlBa6CihNIp2cO5+iGzgol6NTHEzbZS5xE4A5mOaYGcgxe/U
-	 SriI3sC9AdgTrs/WV+1as5Yq4XsZRzJnGetZ9StteTlcEuztO0HeFQrrm+ydKE7lQo+Cv
-	 oStJtHsmrCpJaUamUtzx3NmfH19q7x9F5PlZjtQcaHAnWps3oex5DODjIpfPXvJQu3g==
+	t=1797630694;
+	b=ZxiR80sPkFCZrOC291yVdFm69Cq0Qk+Q1lnLyrj+NmlOS9Vb5Nleb53JAkaq5W8GOnHi
+	 9LAwlpF6ZiYXtbkv7OhZHhxZyQW3KwEPy9+qSGBF1mxMtPioA4MzT3ZnJBAEQHEo+HJWG
+	 0Z5LH0j8YYWXOnkeq8F1PCgverJJDdbpYzh3VuzoR8hA+CMu3Lg7AV+zXlEOlKaV2SubI
+	 m2HOZ7mD74+aOxF9wASffIQmkbPQGNZn5Z8eqbsBM3yVpyvlGEoEfLzXsj7hxaxmlylu0
+	 pr+qfDZhvrUJbGo1VKGKgp9J4HA4I7bkiT/iWIpIUIvHz9FicJoNjwOqOqmFe6Bl+mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629942;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=g+5m79BmrVdLYtdaO4TA26fUupNl5RzpSV1HALTg958=;
-	b=LxmukjYal/3R7EdsW8CmQVwX3tOqy+ppP3aMxEH+/k1uOMpzIsHQA3/hr9AmWOVE2nVE
-	 DKaE0ccgiJrRJa/k/dWDOxs5DASuSX5oJNZD/kYRNJcyg4iem3Xx4BwrjwY7OzeAteRK+
-	 C8yO/o0AO16yZ4Z0tUCt8eKVX4owZXN9SdaNuTr5+kTXUnATftni4p9Xf7ADfaunG8hlS
-	 1aluWDx2mgf13KYLSbcq1y9dLcwluwI1HQ8PHFNHFo5Z3ZP1PpJv2omj3aW2mZGRALr2y
-	 cLakM8EZ81QOgD8ThNwD8j3O34vhpRC+l27bGC/xs9JLyq0Xi3MbpHkjADseE8AEowQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630694;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tiZp2pCAnMdnVpOXzotA8tfgfqlSPYbK8HpXbe/PMdc=;
+	b=NKHzXphdUV3NGxlw7lvM+o5y+oRoImTmL5Wf11970DFRI2Ou6rCUkyj9omsO/x4u+2Qt
+	 VdcDQVBDqaMuoEiQbg0APqzwcMlTCAjaWyu1AT7tsKciNCakCDa5u2mbUF9Bq/o9ZYD9v
+	 uXVEjUvxxQahuj2M6sJBELSCN5y5oUmbDxVPCFrucxapWxjeg4wdt9E4GJs6eoKM3hy3E
+	 oRiAEHJt4BJS2EJ0ZxOFkC+Fivstd9o4+mi4JeA10G7+UuRmRTn0IuIc9S8X08r+1WojF
+	 JbCwy7a37W587r+rR6JHEiM6rOSv+YjUwHcEhcO9tM1WxuLa8TkBkXFYFU+3PB8saGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzcX8OrQ;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=przFugwx;
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0CE606A686;
-	Fri, 18 Dec 2026 21:39:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC0CE606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC6F606A32F
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 21:51:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC6F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzcX8OrQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=przFugwx
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso3024201a12.3
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:51:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797629942; x=1829165942;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=g+5m79BmrVdLYtdaO4TA26fUupNl5RzpSV1HALTg958=;
-  b=nzcX8OrQZ6H23rkn4rcRRD2uLAgR9GyKoAj2VA545GPchReO38xN4dC8
-   7jN06JtnmRDhun5kcI50CHX66wLnJ0HcwhXiyYmmym3v8Y2gwe/hTOnEM
-   OPAva1v5FVP/lybaNabZXgmPEBYKBYch6BBQdXCeP7mqHzFZ22w0cZxJi
-   +xwi7wRBXSjNmYpMi1vx1kAOYX/ryUoHaGtpb8SiFWiekJMgWHQkbku7L
-   G8gy2E4fEEQ7lyWB8uudjPSagQ0x/32YcOg1aXltQkhUVVrjTGA2Q43HZ
-   NQuKciGd60L7CisGd/ssfNzXhiFVg1B3B0jihrjGCuowy3sAzmrtRzCd9
-   w==;
-X-CSE-ConnectionGUID: oa6yDTIQTKCxBe7QRP1iHg==
-X-CSE-MsgGUID: 0yfaSVYnSGa3K6xr5Nv2WA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6684594"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6684594"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:39:01 -0800
-X-CSE-ConnectionGUID: 5sZ3/NmsQS+WoqIqISKBmg==
-X-CSE-MsgGUID: 1Bsl3HY4R6mcwXk7VxLg5w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18856224"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:38:58 -0800
-Date: Fri, 18 Dec 2026 23:38:55 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
-	sashal@kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Brian Norris <briannorris@chromium.org>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-Message-ID: <ayWn7_bArOoex6ez@ashevche-desk.local>
-References: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com>
- <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
- <ayUqP3pmUdgm1eWk@black.igk.intel.com>
- <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
- <ayVYHNIcaa5gXYgH@black.igk.intel.com>
- <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
- <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
+        d=gmail.com; s=20260707; t=1797630692; x=1798235492; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tiZp2pCAnMdnVpOXzotA8tfgfqlSPYbK8HpXbe/PMdc=;
+        b=przFugwxcN0FqjNx6khcHjHtXW4Kx/sQxEgzy5Of+hP5BAzlfMMz56DZaXR23RMKmZ
+         TZUctb0U2SyxtQXw8t5f01ImC5hvyqbvSi+DqE204qDTqZklE/mUIi9xbnI3P/k1C100
+         9v8+b/KmWQZiCd8j+FwAln3StfSZkQrTV4wpDDXLsmq5BDyEAaDOVFIyccRNjcWrEMAV
+         xuyTwjQvu8vpx65X0SwQ3bb7MoIcHdI3brajz+ZFmebGValstGr2ll0VRdVhg51Q/MUF
+         DwQfWuuXrFpgNyaQ+lIHr6hGUgC2UwI7QP/V6C0Oka0gSjjl2827go54TiRzZm7pLRzR
+         Af1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797630692; x=1798235492;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tiZp2pCAnMdnVpOXzotA8tfgfqlSPYbK8HpXbe/PMdc=;
+        b=2sgTKxq7lUkRKBTHs/YMzCW4XzR9wPLlTUnyuroVkQfILHfxm00xKpBF5VBc854GnI
+         j4FKXnMquqHR+dJmC1JBRESmhp3Z+uVH2v0CbpiZHfy7p0Ryx90XYTi2O1iyyohNovDx
+         6HCkOzfeTAYuFc1/Fuv8kIM4yc0ZAsPzT3CcwoIjmm4UGp+ADdWAygvb5ExBNbgix01i
+         cCiKrlU4XhPqK1EucypIZnLOUvtHYE7xSc54si5eINhoLM0YuaiYbZZw+uugFqa/N24v
+         wgkcvF98dknIIx3E2txr7I0b4Ehxz6R/upWMW76Vs5tZS8P1vtNqR0Gwk449fQcN8yIO
+         T93w==
+X-Forwarded-Encrypted: i=1; AL+hErGXhtjhv5E5FIiKnw2jIFvTvmcJwEiVW0poVJnUPSIkfaWpyPblZm6DXrYUeq+XUJBj2+uzpWI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgsy5nN77PRhvUO8Ru2UAEQXXXUMq1fhHqp7LhVDXLjuEqA/cn
+	aMHTpFrD3d+aMMzno7oOIIBZ58lLxRE5UKthVzlvzsn5W1EBcEliXHhz
+X-Gm-Gg: AZFdTZfic+5NsBUqRYSfmrJ6HEG8hty0vqDew8EW+2E9riqUv0TkIjYBWOzRntgTOxs
+	+s43xmABLQ6K3Rjk+hkifgLvdLtj+qV7S/TLTolLSfchDbTkADTy+x0CQIJq54doKVz991gBbVH
+	Gqm9b9pPjyBahGNZtu8VF8Cxkh3qGrRA5t8G2hYHccCM3fuYzvf+96Ik2elHs5m9cKGFMfIq/X2
+	rLYXqtU3SrM1iBfXu4HRd28iFgDQW7E6ZFWm8R9bRtICqqgzAzHxtsGCIRMCdV1EwUkKg7gjAZv
+	W9M1R5rC91bmu5xV7x3B9FLN8Cd/Nqn2yC9K93eajgIzaGwsEP84wQs8H1NR14b4KECcOa8GZFO
+	GnXzfq/AaYRm/40cyTOBKYC0rAsx5mHGoJSwuEK6HtnzSJ4BuyHaKW5Saf06oaAvV7KKptdMp5v
+	u0LjtN0/uP9gZWPGp9qDvXTkgK3n9qEZLB5AA7103GZvapW+IhDO/H+Ne3zKsVGURGlWO0HtzyD
+	Yf3N2vWcvdJoOHaf9wUkMtD1oHkawokoXeRPXRtPDqJo8KArqlEXv4nnh70Sbat/40ZjkQw+asb
+	X91kF9DWK7G6YPDwZQnGAeKO/1jxlKQ8fuHo41YsyafZmbDuKt25ugWvvpN9oG4dKUFuknyIgf2
+	aRyt0n28rEkk8S65Gb3FWFMrYk5Oq3tOWi0pQ13XCruDrKkbxOkdMFjeSLbn3RpRwSjPvADvYtt
+	1Spo879lpHas4tLnb9V3EgZ2fGvNvQH3Gueg==
+X-Received: by 2002:a05:6402:915:b0:6c8:2588:5e72 with SMTP id 4fb4d7f45d1cf-6cb35f32801mr4363620a12.29.1797630691965;
+        Fri, 18 Dec 2026 13:51:31 -0800 (PST)
+Received: from MacBookPro.lan ([2a10:3781:41a3:0:1d35:2350:642b:1849])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c971a5955fsm3177344a12.27.2026.12.18.13.51.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 13:51:30 -0800 (PST)
+From: Jan van der Lugt <janlugt@gmail.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	Lyude Paul <lyude.paul@maintainer.cc>,
+	nouveau@lists.freedesktop.org
+Cc: Ben Skeggs <bskeggs@nvidia.com>,
+	Dave Airlie <airlied@redhat.com>,
+	David Airlie <airlied@gmail.com>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Simona Vetter <simona@ffwll.ch>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Timur Tabi <ttabi@nvidia.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-tegra@vger.kernel.org,
+	Jan van der Lugt <janlugt@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/4] drm/nouveau: sync channel semaphore before CPU reads on Tegra
+Date: Fri, 18 Dec 2026 22:50:24 +0100
+Message-ID: <20261218215027.21486-2-janlugt@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261218215027.21486-1-janlugt@gmail.com>
+References: <20261218215027.21486-1-janlugt@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,178 +113,107 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, Dec 18, 2026 at 08:39:36PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Fri, Dec 18, 2026 at 7:24 PM Rafael J. Wysocki (Intel)
-> <rafael@kernel.org> wrote:
-> > On Fri, Dec 18, 2026 at 4:58 PM Heikki Krogerus
-> > <heikki.krogerus@linux.intel.com> wrote:
-> > >
-> > > On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote:
-> > > > On Fri, Dec 18, 2026 at 1:42 PM Heikki Krogerus
-> > > > <heikki.krogerus@linux.intel.com> wrote:
-> > > > >
-> > > > > > > I only started looking at this issue, so no answers yet, but git-blame
-> > > > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > > > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> > > > > > >
-> > > > > > > I don't yet know if it has any effect to this issue, maybe not, but it
-> > > > > > > changes the behaviour, and IMO should be just reverted.
-> > > > > >
-> > > > > > Indeed, reverting commit beec6b0a30da would address the observed
-> > > > > > symptom if I'm not mistaken, although replacing it with
-> > > > > >
-> > > > > > guard(pm_runtime_noresume)(dev->dev);
-> > > > > >
-> > > > > > would be even better.
-> > > > >
-> > > > > I agree.
-> > > >
-> > > > OK, do you want me to send a patch doing that?
-> > >
-> > > Hold on. I'm still not sure I understand everything. :)
-> > >
-> > > That hack was originally introduced in commit cd998ded5c12 ("i2c:
-> > > designware: Prevent runtime suspend during adapter registration"), and
-> > > it appears to be just an optimisation. So do we need it at all,
-> > > especially if it hides issues like this?
-> >
-> > I'd say not necessarily if the suspend vs interrupts issue is addressed.
-> >
-> > It is also a questionable optimization because it may cause a
-> > controller that is never in use to never suspend.
-> >
-> > I think that commit beec6b0a30da ("i2c: designware: Use
-> > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()") was an improvement in
-> > that respect, but by allowing the controller to autosuspend after
-> > probe it uncovered the suspend vs interrupts issue.
-> >
-> > > > > > However, it would not address the general interrupt handler vs runtime
-> > > > > > suspend callback synchronization issue, which might still occur if
-> > > > > > events did not line up properly.
-> > > > >
-> > > > > I'm not sure I understand? The interrupts are enabled only when there
-> > > > > is a transfer after the PM counter has been incremented. When the
-> > > > > transfer completes, the interrupts are disabled, and the PM counter
-> > > > > should get decremented.
-> > > >
-> > > > OK, I missed that part.
-> > > >
-> > > > However, it looks like the probe leaves interrupts enabled.  Otherwise
-> > > > the issue at hand (dropping an interrupt on the floor after probe)
-> > > > would not have been observed.
-> > >
-> > > No, the driver is unconditionally masking all the interrupts in
-> > > probe. If the interrupt is still firing, it's because a i2c child
-> > > device driver has started a transfer, or it's a spurious interrupt.
-> >
-> > I think it is because an i2c child device driver has started a
-> > transfer, but I'm not sure what the exact sequence of events is.
-> >
-> > Suspend disables the controller AFAICS, so what happens when a
-> > transfer is started while it is suspended?
-> >
-> > > > > i2c_dw_xfer()
-> > > > >         # Increment the PM counter
-> > > > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-> > > > >
-> > > > >         # Enable interrupts
-> > > > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
-> > > > >
-> > > > >                 # Process interrupts
-> > > > >                 i2c_dw_isr_master()
-> > > > >                 ...
-> > > > >                 i2c_dw_isr_master
-> > > > >                 ...
-> > > > >
-> > > > >         # Disable interrupts
-> > > > >         __i2c_dw_write_irq_mask(0)
-> > > > >
-> > > > >         # Done, the PM counter is decremented
-> > > > >
-> > > > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-> > > > > there to cover shared interrupts, but I'm not sure it works like that,
-> > > > > so that probable needs to be fixed. However, the normal flow looks
-> > > > > correct to me. Maybe I'm missing something?
-> > > >
-> > > > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
-> > > > causes an interrupt is dropped, for example in
-> > > >
-> > > > https://bugzilla-attachments.redhat.com/attachment.cgi?id=2165085
-> > > >
-> > > > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
-> > > > "irqpoll" option)
-> > > >
-> > > > as the following messages:
-> > > >
-> > > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot -> D0
-> > > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
-> > > >
-> > > > indicate a transition of the controller to D0 and it previously went to D3hot:
-> > > >
-> > > > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
-> > > >
-> > > > So it looks like an interrupt triggers more or less at resume time,
-> > > > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
-> > > > change of the runtime PM status, so IRQ_NONE is returned.
-> > >
-> > > I would like to get a confirmation that a transfer has really been
-> > > started when this happens. Otherwise there should be no interrupts
-> > > coming to the driver.
-> >
-> > Let me paste the relevant log snippet without the call trace:
-> 
-> But the call trace really is interesting:
-> 
-> Dec 08 16:35:38 kernel:  ? arch_exit_to_user_mode_prepare.isra.0+0x84/0xa0
-> Dec 08 16:35:38 kernel:  ? do_syscall_64+0xff/0x4a0
-> Dec 08 16:35:38 kernel:  ? move_addr_to_user+0xd6/0x120
-> Dec 08 16:35:38 kernel:  ? ____sys_recvmsg+0x10e/0x200
-> Dec 08 16:35:38 kernel:  ? ___sys_recvmsg+0xd8/0x110
-> Dec 08 16:35:38 kernel:  ? __sys_recvmsg+0xa1/0x100
-> 
-> So it looks like i2c_dw_isr_master() didn't even reach the
-> pm_runtime_suspended() check.  It returned IRQ_NONE after the
-> regmap_read() calls which may very well be because the device was in a
-> low-power state at that point.
-> 
-> Dec 08 16:35:38 kernel:  ? _regmap_read+0x60/0x140
-> Dec 08 16:35:38 kernel:  ? regmap_read+0x59/0x80
-> Dec 08 16:35:38 kernel:  ? i2c_dw_isr_master+0x54/0x120
-> Dec 08 16:35:38 kernel:  ? eoi_ioapic_pin+0x29/0x140
-> Dec 08 16:35:38 kernel:  ? sched_clock+0x11/0x30
-> Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
-> Dec 08 16:35:38 kernel:  ? handle_fasteoi_irq+0xea/0x1f0
-> Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
-> Dec 08 16:35:38 kernel:  ? irqentry_exit+0x45/0x740
-> Dec 08 16:35:38 kernel:  ? do_syscall_64+0x37/0x4a0
-> Dec 08 16:35:38 kernel:  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> 
-> So it looks like the interrupt occurred when the controller was really
-> off with interrupts masked, so it really looks spurious to me.
-> 
-> But this means that the controller generates those spurious interrupts
-> when it is runtime-suspended after probe in 3 boots out of 4.
-> 
-> What can we do about that?
+Since commit 862450a85b85 ("drm/nouveau/gf100-: track chan progress with
+non-WFI semaphore release"), nouveau tracks channel progress through a
+per-channel semaphore buffer in system memory: the GPU releases a
+semaphore at the end of each push buffer segment, and the CPU reads the
+GPFIFO and push buffer GET pointers back from that buffer.
 
-Many of the symptoms ring a bell of a misconfigured PAD (firmware bug),
-here is the thread about it (with the last few messages showing the root cause.
+On Tegra the GPU is not coherent with the CPU caches, so the CPU can keep
+reading a stale copy of the semaphore. Once the ring fills up, nouveau
+never sees space being freed: waiting for space fails with
+"nv50cal_space: -110", the job times out and the channel is killed.
 
-https://lore.kernel.org/r/51388859-bf5f-484c-9937-8f6883393b4d@app.fastmail.com
+Sync the semaphore buffer for the CPU before reading the GET pointers.
+This is only done on SoC devices; discrete GPUs don't need it. Mapping
+the buffer uncached also fixes the hang, but added around 100 ms to
+every submit in testing.
 
-Can owner of the problematic HW try to revert
-9140ce47872b ("idma64: Don't try to serve interrupts when device is powered off")
-and see if it helps.
+Tested on a Jetson TX2 (Tegra186, GP10B) with NVK, by queueing 20000
+small compute submits back to back. Without this patch the channel
+hangs as described above; with it, the run completes in about 4 seconds.
 
+The cause was found and this patch and commit message were written with
+the help of an AI coding assistant; the testing above was done on real
+hardware.
+
+Fixes: 862450a85b85 ("drm/nouveau/gf100-: track chan progress with non-WFI semaphore release")
+Cc: stable@vger.kernel.org # v6.16+
+Signed-off-by: Jan van der Lugt <janlugt@gmail.com>
+---
+ drivers/gpu/drm/nouveau/include/nvif/chan.h |  5 +++++
+ drivers/gpu/drm/nouveau/nouveau_chan.c      | 11 +++++++++++
+ drivers/gpu/drm/nouveau/nvif/chan906f.c     |  4 ++++
+ 3 files changed, 20 insertions(+)
+
+diff --git a/drivers/gpu/drm/nouveau/include/nvif/chan.h b/drivers/gpu/drm/nouveau/include/nvif/chan.h
+index c329a29068d5..71c694f29db3 100644
+--- a/drivers/gpu/drm/nouveau/include/nvif/chan.h
++++ b/drivers/gpu/drm/nouveau/include/nvif/chan.h
+@@ -42,6 +42,11 @@ struct nvif_chan {
+ 		u64 addr;
+ 	} sema;
+ 
++	/* Optional: make GPU writes to the semaphore visible to the CPU
++	 * (non-coherent SoC GPUs such as Tegra).
++	 */
++	void (*sema_sync)(struct nvif_chan *chan);
++
+ 	struct nvif_push push;
+ 
+ 	struct nvif_user *usermode;
+diff --git a/drivers/gpu/drm/nouveau/nouveau_chan.c b/drivers/gpu/drm/nouveau/nouveau_chan.c
+index f142f6310596..bfb9497e466e 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_chan.c
++++ b/drivers/gpu/drm/nouveau/nouveau_chan.c
+@@ -357,6 +357,14 @@ nouveau_channel_ctor(struct nouveau_cli *cli, bool priv, u64 runm,
+ 	return 0;
+ }
+ 
++static void
++nouveau_channel_sema_sync(struct nvif_chan *nchan)
++{
++	struct nouveau_channel *chan = container_of(nchan, typeof(*chan), chan);
++
++	nouveau_bo_sync_for_cpu(chan->sema.bo);
++}
++
+ static int
+ nouveau_channel_init(struct nouveau_channel *chan, u32 vram, u32 gart)
+ {
+@@ -466,6 +474,9 @@ nouveau_channel_init(struct nouveau_channel *chan, u32 vram, u32 gart)
+ 			return ret;
+ 	}
+ 
++	if (chan->sema.bo && drm->client.device.info.platform == NV_DEVICE_INFO_V0_SOC)
++		chan->chan.sema_sync = nouveau_channel_sema_sync;
++
+ 	chan->dma.put = 0;
+ 	chan->dma.cur = chan->dma.put;
+ 	chan->dma.free = chan->dma.max - chan->dma.cur;
+diff --git a/drivers/gpu/drm/nouveau/nvif/chan906f.c b/drivers/gpu/drm/nouveau/nvif/chan906f.c
+index c9cfb85179b0..634b040c8fc1 100644
+--- a/drivers/gpu/drm/nouveau/nvif/chan906f.c
++++ b/drivers/gpu/drm/nouveau/nvif/chan906f.c
+@@ -53,12 +53,16 @@ nvif_chan906f_gpfifo_post(struct nvif_chan *chan, u32 gpptr, u32 pbptr)
+ u32
+ nvif_chan906f_gpfifo_read_get(struct nvif_chan *chan)
+ {
++	if (chan->sema_sync)
++		chan->sema_sync(chan);
+ 	return nvif_rd32(&chan->sema, 0) >> NVIF_CHAN906F_GPPTR_SHIFT;
+ }
+ 
+ u32
+ nvif_chan906f_read_get(struct nvif_chan *chan)
+ {
++	if (chan->sema_sync)
++		chan->sema_sync(chan);
+ 	return nvif_rd32(&chan->sema, 0) & NVIF_CHAN906F_PBPTR_MASK;
+ }
+ 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.50.1 (Apple Git-155)
 
