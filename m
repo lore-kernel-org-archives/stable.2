@@ -1,55 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.101.131.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590061;
-	b=EjinTZUtbyHsDD5nlyMEsnW14LO9EsOWzftgPI0a2U/Ey2wi9d0L6QkJ54CblKpPB+p3
-	 gNnYP0F8m7okTAGqi8olfyqj3TLAEqORnmzesBLbxzbFFbq10eoDGnzRuOYYNR07rLpTN
-	 BNicXJ0g5dfJVY6xdeuWmwDPYfzCwvY9oTdZ73kVkPU2DrZ5xoQToL5b4b4r++twT69NL
-	 7t5wCv+uxHuXBOTaL10CWrJanYep4B2kcmBwffl8JyqOc10rs0wsOslEscM3sUwYVyNHe
-	 P7PHuWwvaXqpkeLniX4pJLwZ1P6QQw9IzVYfh1jTD+nSsu3+BuwwZgg4Oj/kHZI7zFQ==
+	t=1797590399;
+	b=lMOpKweP+anZl26ECier5IeL8yqJ9m5heIQJ978k7QBmR0EHSzauG/wHvZ9myoldgE3z
+	 847GdAv5YfGrY80jL5RpWTk8cfjDJWZaGy1mkEwzRvgH+gpTIOfXbB6mrSArNyoSjJKY1
+	 qfw+szIVfKD7x07m7GgqauA7wiBv6TFgpMCGo/CmwoLe7zaqU/lwRh+TbKa3EYM+SZbVl
+	 8DjYLZaZULb/WnXr5n5Si7WlRmDqlnfHSKWiy8HeQXadgp7gMTUzD1gnAfdEjI1FFFPCD
+	 /US2HA76JYP/W5f1XMOOhXN9ARMZdnS1GOoYErVN6QnM8EtCtAhiAoROmUoalKEHmaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590061;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WGBf2lNZgKG3gZTQTUQtRf6jOK0xRoASo+WPeNY2lgQ=;
-	b=nooAI1cugfUZFdcJb041puCib8BHcy6Iqq/vV8DdPygM8+3ZrrkMO763GqvllZI6RH97
-	 hN3ykn3gxT6fdZMM1XBY5WjlfFxdsbudmV9fjSQ5/p0rpKKaCLN/as+U0dwZjkaLahQ42
-	 Hxh0tYPXtrZ/X8gBANOoPUSDgjOTbaILh4zjvTID/2F+lNiCEV29bcZ+r1Wut4Zd1okNU
-	 BDM/dUyMgTb6XXOHIvJ3TUWAYiX19ufzF/IQCSPK7xjjNujVSvsv4T83JyT3gCo5UdVsn
-	 XTR5wqchn1G6jMW3AoCIPHG44n9kMKtcUdYHJHfVxasCNLyaimi06bM4pCFSObOYG4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590399;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=NI7iYwZF6N+CEC2ReN3MaKiH8rFNZoQrx/jEi9yxDVo=;
+	b=uJHqjFMIM4kG9xnwLHQah4wn2JW0ToLbQcsYs9flOfSnYfMBlKvG4yHKLIm3fGqT+BFO
+	 MinMsJjCdfLEpsjJ1wiiboVAQhkQvzPTP1+5grnxIiNvQB823ML2WS7UD2fNGY+UWZqtT
+	 dTBEucoXlmGD2lVlY8nV2ECSrGr7s5Re1IisW44lyb0EPD6KWNxR8BxMc7gfT2tV/AFw0
+	 ++yOIDtD7oedETDd8wz3nUaKaYc5v+B+Qv8mXI896BV3swvJe57bhNNCYSSf+4rvX6PSI
+	 i/7+4ZkDxNfDFdn379INyjmHIaxhHe3os4kqZMWthc7xnTMPym0pJJmElhH7DZ73cmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpCgeS2o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=citrix.com;
+	spf=pass smtp.mailfrom=citrix.com;
+	arc=none smtp.remote-ip=160.101.131.9
+Received: from na1pdmzitismtp02.tibco.com (unknown [160.101.131.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CC6606A32D;
-	Fri, 18 Dec 2026 10:34:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bpCgeS2o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB93C1F000D9;
-	Fri, 18 Dec 2026 10:34:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797590061;
-	bh=WGBf2lNZgKG3gZTQTUQtRf6jOK0xRoASo+WPeNY2lgQ=;
-	h=From:To:Cc:Subject:Date;
-	b=bpCgeS2oqvsiCOrThwDvEUCxOnQ7kEJ9gSQGyqN58RlkFATNOAC8ES0aF1tP74x3V
-	 rq8uRTU1eCdnn/HbEXTomk1dyZk8Zvst4bgtoWxVaLCSgPDXbpTRoQi1M+ewYGcKY7
-	 q6o4f+WrAIfagjevFvkyXVJBRY5Ry1M7G+z3rNUtDWdF+tLFFuGnDEMIGzt4NhK0sX
-	 7eIwhjrB2NnyO5uFkozZGVAn1zb8ArGGOGf9Kjv0eePenkCf3Eu+7l/DIr7imWxjQQ
-	 3NuBjbrNLccHC4wkiNRI+pii+HZbkmA7lMUTTSB+Mnl0XQ6vG1T8M9JcOp9iRmvNMq
-	 gAsdRCRf5NlUw==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Arnd Bergmann <arnd@arndb.de>
-Cc: Andreas Larsson <andreas@gaisler.com>,
-	sparclinux@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH RESEND] math-emu: fix wrong word index in _FP_FRAC_CLZ_4
-Date: Fri, 18 Dec 2026 11:34:16 +0100
-Message-ID: <20261218103416.32068-1-kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D784B606A32D;
+	Fri, 18 Dec 2026 10:39:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D784B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+Received: from cdev-nkg (unknown [10.113.40.46])
+	by na1pdmzitismtp02.tibco.com (Postfix) with ESMTP id A2972896FE91;
+	Fri, 18 Dec 2026 05:37:42 -0500 (EST)
+From: Lin Liu <lin.liu01@citrix.com>
+To: xen-devel@lists.xenproject.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	jgross@suse.com,
+	sstabellini@kernel.org,
+	oleksandr_tyshchenko@epam.com,
+	boris.ostrovsky@oracle.com
+Subject: Re: [PATCH] xenbus: Avoid shutdown deadlock on requests to a stopped xenstored
+Date: Fri, 18 Dec 2026 10:39:52 +0000
+Message-ID: <20261218103952.1226795-1-lin.liu01@citrix.com>
+X-Mailer: git-send-email 2.52.0
+In-Reply-To: <7e7d9e58ef7404cdf6e582bd3ca2091a394e9bd7.1797588454.git.lin.liu01@citrix.com>
+References: <7e7d9e58ef7404cdf6e582bd3ca2091a394e9bd7.1797588454.git.lin.liu01@citrix.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,55 +57,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-_FP_FRAC_CLZ_4 picks a word by testing X##_f[3], X##_f[2] and X##_f[1]
-in turn and counts the leading zeros of the first non-zero one. The
-X##_f[1] branch passes X##_f[2] to __FP_CLZ, a word already known to be
-zero, so the result is 3 * _FP_W_TYPE_SIZE - 1 whatever X##_f[1] holds.
+Please ignore this version, I missed the Signed-off-by.
 
-Normalizing a quad then shifts by up to a word too much whenever the
-leading set bit falls in word 1. sparc traps every quad operation to
-do_mathemu(), so hex floats parsed by strtod() and scanf() in ordinary
-user code come back wrong.
+Resent here:
+https://lore.kernel.org/xen-devel/a368cd6b9650eef4012311007ca9ca2b706ed6f0.1797589060.git.lin.liu01@citrix.com/T/#u
 
-With this, the affected float-parse tests pass on a SPARCstation 20.
-The wrong index has been there since 2.1.97.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
-RESEND: no reply to the original posting [1] on 2026-09-27 or to a
-ping on 2026-11-02. include/math-emu has no MAINTAINERS entry, so
-this goes To: Arnd this time.
-
-[1] https://lore.kernel.org/all/20260927005630.8202-1-kaloz@kernel.org/
-
-- _FP_FRAC_CLZ_4 is the generic 4-word helper in include/math-emu/op-4.h,
-  which is why LKML is on Cc.
-- The checkpatch error "space required after that ','" is the
-  surrounding soft-fp idiom: every neighboring line in op-4.h is
-  written __FP_CLZ(R,X##_f[N]).
-- No Fixes: tag: this has been broken since 2.1.97, before the git
-  history. checkpatch asks for one to go with the stable@ Cc, but
-  there is no commit to name.
-
- include/math-emu/op-4.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/include/math-emu/op-4.h b/include/math-emu/op-4.h
-index ba226f8237a6..429c8f5cbf8a 100644
---- a/include/math-emu/op-4.h
-+++ b/include/math-emu/op-4.h
-@@ -170,7 +170,7 @@
-     }					\
-     else if (X##_f[1])			\
-     {					\
--	__FP_CLZ(R,X##_f[2]);		\
-+	__FP_CLZ(R,X##_f[1]);		\
- 	R += _FP_W_TYPE_SIZE*2;		\
-     }					\
-     else				\
-
-base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
--- 
-2.47.3
-
+Thanks,
+Lin
