@@ -1,86 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575894;
-	b=Za0DS/01dcZsqP/ljIyqxtGQQf5UoDzuzwhy9sd+g4/wdpQIE7+/gWLkHr+T34BGrle7
-	 2e8r++Fz0UMFBxn06Vp7cU54QMufA4muTGs6BnZyGdJhf3v4FUrXqeztW7tavNNyQwCIc
-	 U/iql5sNm3v+qWsFgRtLB6vUA7yn9mh7Zx4xG0Zftttpz4jt8mPMhSyFaLVQr9LM0v1V4
-	 ZvViK97wmExrVonRsVKhEXxOmAa1NhHZZ5ub12oyFy90zJrTSvkt96ldycqIaPBl0TKwh
-	 tO8u+l+kwoioZmXj6Bs5paj9fns4/qXmkOzBX5FzlYzOkJv/P6om61Dhu7r0NhV8N3Q==
+	t=1797576223;
+	b=vV6HGngyxJbP4h+kzp74oAjaikd5i/AHPQYyZJOPha3azxRVexDlwXeedIAw9rKf2Bnx
+	 3JLuMWHG1Jyav4MD2PXP8UNDfOmv5XeQuU1eijnfBnr+mZgPgTgJYuzkqANj7eFmVjrDw
+	 zgDM4UmuajXcM/hFiSZfOmORdHl6aibbZ6dXr8gI1Y5Z+lasNnRhUpKSSGiegPu5jb2ea
+	 gmd/Ifc3HucwIrPSNSt2v876y5CWGmQaOW5U2FLwNpHbpB0rFySb81R9dB/bqvBNFg6Ai
+	 BTbm5TlJPZ5yXuaCRIW90CGGnnBPNR1bUvOosp1zm2bJLzslQh7gJndHdxy3ohjHEvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576223;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pgIZ/dUeR2vldyBTEePzlx2zjjISSAKbfhsPMBbfqXs=;
-	b=v32ndJb+FQrHBgGDWBgO9JGD3R5GVelstYsa7pzUy+5a0KCOaFwvx0ZA0HSKodudGcJm
-	 4avJoxwBGnDTDvyeKJY7G1SBKL44SDZDWI3IgN0opOwlmHaYoFI0OyXUlrWKwXXj7FQRd
-	 fKmNn3i6vdgrGdL88fb4oN3yzWk2XpkyYcQlzQcxHKx7ookaPESf3Y1yR6ckcd9q8Z/Qc
-	 LwttZq9CxgT6TA+LKLIUP1k5EyrHjAF/RxfxltETFqNLhQWtp1pDEBaKc2eo7Jdniq/mi
-	 oTB5b+s5qyTXgxy4qvSDxCeOMuAaWJwzbwyRQXOra4qJibpHnhMUariEVREn3i6wf2A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Be4JD9H7BxCCGizAkZXuj8vVDqYaGvqjKZ6fdeg8q0g=;
+	b=L/MokVs0v8EXv05g9wEqjRDhQvJCNU19yLy8JkSlv+rwl3V2bodJ0OjJBUoVtFAeNZuJ
+	 4gfedoav+++9WROKsJyhY1YpY1Ue20I59fRBFKV+zWgGDbXy2baqMQSBFC6fZw3bPxjhn
+	 H2MZfMhShKOiJhCjE9RM/siQIdph+ZSrrp8dqGQLPMwKXfBy7OUQ8mbFYyyrKXUU6UDdw
+	 9ykwCtxwELbfU6mtd5JDpis4/mjLNAc14SuCh1UUkZZq4yXYGUWTf4uzdt+WVAxmirY5Z
+	 gTvReWkYVcgtOjbyoGScyDdOV7Fu21bzHt4l9Nx1jNEUFB/leVodtqWMD654GeCpk4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzxInf79;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=ILJsi4Au;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A361A606A32D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A361A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B853606A32F
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B853606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vzxInf79
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so930343a91.3
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:38:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=ILJsi4Au
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38431138772so1892596eec.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:43:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797575893; x=1798180693; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pgIZ/dUeR2vldyBTEePzlx2zjjISSAKbfhsPMBbfqXs=;
-        b=vzxInf79M3fOpPiDdhfJC41ymidzfq8z9yuuWLZHUomiZL+pYkZAMDDe6DnCI7ahpV
-         12/kqkQXn3GkSdWdiqr4cNe+NRB10Uivl96F1zCj6egewf1mDCYEg9eZPxjF+DtkTBaR
-         WHX8gLZCbhier7iekUALSwYAkAEaMkgu8YEuF5SvMCeZJpmqqwu36aaiBsPUxG09Vtu6
-         pM8/idzOLdE+7V3bc+4Rqwu4V+hB6FFkh1TKn+/rc28qsViWm29/Q/qzyqrvFa2rXRh9
-         bMmflN/cDCYVewnqgSSI7f4F9JMkIME0/W14hp3WkZRKEV0YeWmzJ/anSRhuo/SCNyKh
-         +i7A==
+        d=asu.edu; s=google; t=1797576222; x=1798181022; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Be4JD9H7BxCCGizAkZXuj8vVDqYaGvqjKZ6fdeg8q0g=;
+        b=ILJsi4AuZrHLmiwt72LA9DxCu935zoNpqwq+mW+sChhDuU4jm5N+Kx3Ykd9BSKr5XY
+         UuqraA9cchHenW88ENpiPgCLlsJlKTgpAauT7qTR+l4bub18F0YTKOaiYWGEVvRud1Jh
+         oWSVXgX0fMP8A862JwIIdj6PuVid+HjCENaru3QR9+NkkNGHMOa2q3nHcFaBgkEtcFIV
+         IVpowZKPPTfz86WetKvq6H0UwnEmPCXHcZwapvceNUkYnomklgSD9o2NQ95Z3PS5S/G3
+         DuFgs/xCwxDzDYERXV6k4MaqQbK1J6pIAOBCiqXYaBp/kEdCSEe/cdAQh5WJfwiVUkOC
+         o1mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797575893; x=1798180693;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pgIZ/dUeR2vldyBTEePzlx2zjjISSAKbfhsPMBbfqXs=;
-        b=QVTRlCF0Kt39oAN1mZM5KbM2ydfuYzFt6r07ILnMd05MOSt21SiEi6Tf5JQ9ncg7jm
-         NNJum16tSWFkOEUMJUwn0Fig2sAk9vYgQy7YayilAxvMTelbbM2HI7Z+cicAzmsilfpQ
-         u8PPxp8zQwJ2QFzqqVGmDSDYRNRP747uwsMtszy0BAg9wuvTpQdOvKEsOwKvgf+G0/Df
-         /tw4aBjrhpLjUy6ilzYNGPb5wCgVPOOKgv97YcJhKcF8lgdA0W+R6DDmyTOuwyq6GA0+
-         TLeQwg9gU7Z1cBNU+F/weyFzG+HGnJgPBGKZz0WQUdhyH6Z7+PTGTG5fizUgqgo78Bh0
-         DzdQ==
-X-Forwarded-Encrypted: i=1; AL+hErHVg1nQgLl+5JyvP9RL49O+dsOSK5W6FxAA11pAqPxtS5yQffmx3x5SrzOjAKIe6SFFtpHmyfI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNklFPcd3Gh8Zy5tjsPvFLSLFOUPhbQdMYKavmGPIfMB3El7rc
-	2/6rU/ih13OpUHqEcOZ43dSRqW5a3IoJmvmwPdvsZyNoORII/9ro4f7V
-X-Gm-Gg: AZFdTZfLe+M5nqXZdmeIUqKN40HkyPvrrXsfSbLJT3wsJOmuuJ7+G3ZUsR50jMo2q4A
-	1RXtwGw5G+Q89KloeUIMhNtNpNf9QlJIZQOpUGTBr1ipbABSsrpnT7uGH0Zhhm3Xj8lR/dWEf7U
-	DRsIFJRbJcLSyvesXlNC3nk/j1Y3AtmWAUXepqgZffi/2R3b38ELhBPrIl8/giA21V537iT0wGa
-	aZLrXxDSzNhCOuHm+PUrqnqO0ex2upsEG+fcPsbkuW13dKWRaU1AR4TOhgsu2yD0kOcDQBzPdtm
-	hZzFX/q0eEq3TSo1Vel/xAL3ol8yrCYqM1gGAohWiNiI2cytpcJPnJ0SwvNRFtY8pQXraiAXHvj
-	to37hitV4E8vn40SyLj5wm1hmK2XtuZs5th+xpmVuzcYBIVs1uqWZbv5ivjA4jS5Jtqyup4PTu8
-	WXq0GfVAQ8ejCke1cXK6KXJrdFini4gcUNa56PrGEgy41BSylJfSpBPq383k+JqBlOjzw8NgqE4
-	RisFsvheFz6K3kiHLU+/gNqhOHOJXFne5YuclDgxnEb4lxsY1X0lvCEfom+b5NsltHd6M28WF5b
-	LNYOtmGcEBVqcrqLe5zmb3j2GvPLz3D8XilqknNs8xNnZ+ZAHQ==
-X-Received: by 2002:a17:90b:2710:b0:3ac:9e76:aa97 with SMTP id 98e67ed59e1d1-3b96f55b2d0mr3543521a91.6.1797575892464;
-        Thu, 17 Dec 2026 22:38:12 -0800 (PST)
-Received: from [198.18.0.1] ([2407:cdc0:8001:0:185:220:239:110])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98939a3casm1296070a91.0.2026.12.17.22.38.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 22:38:12 -0800 (PST)
-Message-ID: <fb3f77a6-a33e-4f75-a73b-e1dbad9d489a@gmail.com>
-Date: Fri, 18 Dec 2026 15:38:00 +0900
+        d=1e100.net; s=20260707; t=1797576222; x=1798181022;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Be4JD9H7BxCCGizAkZXuj8vVDqYaGvqjKZ6fdeg8q0g=;
+        b=L6+B7oKGJD/27T7L3RFp3NPTZiatAUWfp/nj51NHAyCpHZUqzS5jfXJjH5kekNziKT
+         Dd12AP7GdAd2IlV9D8ElgIbSry+pddYcmH/J1VtNWFeTMN245+zCWeHrLwSlErYrKykl
+         a+b4f64bmK4UYhRwOnz+7QJOw9ABF4uiJpglWrSXpJhrpoq1AFSdRTifeq6ApEMaKDKi
+         ZQTus7MY00jSC1WH/io7vD6gQ/hTZHwW5ZFwe2GsE7pSv28wwomGO0+RiXW7+9t74yd9
+         MxwONoyCc/XPc30SJzjqSSeOagMtS1uIWXq4VbXJ2DKbX3UefHNHBlsbnUpAHa3jgtdE
+         7Y0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGNiTHCQxysbyUhT8IJ8akFs2NYq8mXvoMSsDziXAwjyFuV/fbGIOEjVr8DNv92IzCi4DgDeno=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvXbn/GfGsFS+0SqRj2TEkHteJOhxQ3daJ7D1Bg5JuexKygaiG
+	jXbbNWWLL3LrCBCKULzzwY2JNXEbsDNfD9pKo9Vxypi6n0RD7ctHWa3bkF9P1rGV4w==
+X-Gm-Gg: AZFdTZdD8siqU58fC6JI6QgzN4B9qj5E52xRDnKUeRtOtj1f1i2CY+LZ4CbnHsxA9Qs
+	lYZqUwakFMoja9ATOckzqyGQz6E9vojbXlA7jKic4l/6RF8/Og9pe0C7xdO/7wGPgpfxPDh8HD1
+	OJgNYdZRFZV3aE/ReQF79LZI4tRq1gUR7S+XH/9w/VEkRMoFGUdzlLx5I9egIyAXTuXQjeKfWxq
+	8WCDBwpOlmPhHe9QpiF47ZdGGiVZzPz5eCTptI4DQXJvDhkmjUTdQtdrvPf4kUe0S2mpRWNoONY
+	gBdhj1qVKd84nGjbBh/shsyOr+ttGVHyxKMqV6yofqySCm0T07xVA5IP4poVZVbKdihgjF3fCxe
+	hYs9ANK8TOrEfMpjoi8aoYhrAOj6fv/d69z4yNZA0VTmm70iUpcuWeNl18glPVsbQ1TcCy67HZB
+	0O7CPCkmMvADk7eIcTEjGChj330TgGc/BPfntJPYI2c8guE8+i54upNq5c/2jvwR0Sr0naLxJLp
+	+vl9ftYPDeXnURP9Yiy0VcHUWO41zOWVppfJT19zTHX2AVoLjz43bWVTPC/FM8vRbVC28MrM31v
+	D5jkPYZTSIKoQZqGwbXXrb5LWwlp4XPHz5Wl0R901G/DFKVk2UilZYgC6zC7fXN56CVP4xaBBm7
+	g9g+zpbjvGPwB22RCqvlS8sNZVLN/PvJO
+X-Received: by 2002:a05:7301:37c4:b0:387:312c:1d5f with SMTP id 5a478bee46e88-38a84dab495mr1417529eec.21.1797576222092;
+        Thu, 17 Dec 2026 22:43:42 -0800 (PST)
+Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a77fadeffsm7862022eec.29.2026.12.17.22.43.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 22:43:41 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Aaron Conole <aconole@ovn.org>,
+	Eelco Chaudron <echaudron@ovn.org>,
+	Ilya Maximets <i.maximets@ovn.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	dev@openvswitch.org,
+	linux-kernel@vger.kernel.org,
+	co+8aaecb7730dc51f3@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: openvswitch: use skb_set_transport_header_careful() in check_iphdr()
+Date: Thu, 17 Dec 2026 23:43:38 -0700
+Message-ID: <20261218064338.469489-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,208 +107,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] vxlan: fix NULL deref when joining a group without
- a socket
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, jbenc@redhat.com, fmancera@suse.de,
- guwen@linux.alibaba.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, kuniyu@google.com,
- antonio@openvpn.net, ecree.xilinx@gmail.com, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
- <179755344417.3147.7617173234879041173@kernel.org>
-From: Wentao Luo <luowentao077@gmail.com>
-In-Reply-To: <179755344417.3147.7617173234879041173@kernel.org>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 2026/12/18 at 9:24 netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 · Medium: 2 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The patch makes vxlan_igmp_join() return -EAFNOSUPPORT for an
->   IPv6 group when vn6_sock is NULL (an external or vnifilter device…
-> - [Medium] The commit message says that when the first per-VNI join
->   fails, vxlan_multicast_join_vnigrp() runs its rollback loop with vgood…
-> 
-> --
-> 
-> vxlan: fix NULL deref when joining a group without a socket
-> 
-> This patch adds NULL checks for vn4_sock and vn6_sock in vxlan_igmp_join()
-> and vxlan_igmp_leave(). A join now returns -EAFNOSUPPORT when the socket
-> for that address family is missing, and a leave returns 0. This fixes a
-> NULL dereference under ipv6.disable=1 when an external or vnifilter device
-> uses an IPv6 multicast group.
-> 
->> diff --git a/drivers/net/vxlan/vxlan_multicast.c b/drivers/net/vxlan/vxlan_multicast.c
->> index a5ef6f66f00d4..6341cf3da44d7 100644
->> --- a/drivers/net/vxlan/vxlan_multicast.c
->> +++ b/drivers/net/vxlan/vxlan_multicast.c
-> 
-> [ ... ]
-> 
->> @@ -38,6 +41,9 @@ int vxlan_igmp_join(struct vxlan_dev *vxlan, const union vxlan_addr *rip,
->>  	} else {
->>  		struct vxlan_sock *sock6 = rtnl_dereference(vxlan->vn6_sock);
->>  
->> +		if (!sock6)
->> +			return -EAFNOSUPPORT;
->> +
-> 
-> [Severity: Medium]
-> 
-> This avoids the oops. Do the callers that now get -EAFNOSUPPORT leave
-> committed state behind?
-> 
-> vxlan_vni_update_group() changes the FDB entry, the stored group and the
-> old membership before it tries the join:
-> 
-> drivers/net/vxlan/vxlan_vnifilter.c:vxlan_vni_update_group() {
->     ...
-> 	ret = vxlan_update_default_fdb_entry(vxlan, vninode->vni,
-> 					     oldrip, newrip, ...);
-> 	...
-> 	if (group) {
-> 		memcpy(&vninode->remote_ip, group, sizeof(vninode->remote_ip));
-> 	...
-> 			ret = vxlan_igmp_leave(vxlan, &old_remote_ip,
-> 					       0);
-> 	...
-> 			ret = vxlan_igmp_join(vxlan, &vninode->remote_ip, 0);
-> 			...
-> 			if (ret)
-> 				goto out;
-> 	...
-> out:
-> 	return ret;
-> }
-> 
-> The out path does not restore any of this.
-> 
-> vxlan_vni_add() has already put the node into vg->vni_hash, vg->vni_list
-> and the socket VNI hash. It also sends the notification whatever err is:
-> 
-> 	err = vxlan_vni_update_group(vxlan, vninode, group, true, &changed,
-> 				     extack);
-> 
-> 	vxlan_vnifilter_notify(vxlan, vninode, RTM_NEWTUNNEL);
-> 
-> 	return err;
-> 
-> So under ipv6.disable=1, "bridge vni add vni N group ff05::1 dev vxlan0" on
-> an up device returns -EAFNOSUPPORT to the requester. Listeners still get
-> RTM_NEWTUNNEL, and later dumps still show the VNI.
-> 
-> vxlan_changelink() works the same way. It calls vxlan_config_apply() first,
-> then returns join_err from vxlan_multicast_join() without reverting the
-> config.
-> 
-> Once the IPv6 group is stored, every later "ip link set vxlan0 up" fails
-> with the same -EAFNOSUPPORT through
-> vxlan_open()->vxlan_multicast_join()->vxlan_multicast_join_vnigrp(). The
-> device stays down until someone removes or changes that VNI.
-> 
-> The commit message relies on this leftover state:
-> 
->   vxlan_vni_update_group() stores vninode->remote_ip before joining so a
->   subsequent stop, delete, or group update calls vxlan_igmp_leave().
-> 
-> Would it be better to reject an IPv6 group before anything is committed?
-> For example, vxlan_process_vni_filter() and vxlan_nl2conf() or
-> vxlan_config_validate() could check ipv6_mod_enabled() and point
-> NL_SET_BAD_ATTR at the group attribute.
-> 
-> The missing unwind predates this patch, and other join errors such as
-> -ENOBUFS can reach it too. With this patch, though, the error is
-> deterministic for this configuration.
+check_iphdr() computes its checks in unsigned int, so it cannot see
+skb_set_transport_header() truncate the 16-bit offset.
+Commit b9b77e243003 ("net: openvswitch: use
+skb_set_transport_header_careful() in parse_ipv6hdr()") converted the IPv6
+call site; this is the IPv4 one.
 
-Valid point. Rejecting an IPv6 multicast group upfront when IPv6 is
-disabled / vn6_sock is missing (before updating FDB/VNI/config state)
-avoids leaving stale state behind and avoids emitting RTM_NEWTUNNEL on
-failure. I will add upfront validation in v3 while keeping the NULL
-socket checks in vxlan_igmp_join()/vxlan_igmp_leave().
-> [Severity: Medium]
-> 
-> The commit message also says:
-> 
->   vxlan_multicast_join_vnigrp() runs its rollback loop when the first join
->   fails (vgood is NULL), ... Returning 0 lets those callers continue
-> 
-> Is that rollback safe to run? Before this patch this configuration oopsed.
-> Now it runs the rollback every time the device is brought up:
-> 
-> drivers/net/vxlan/vxlan_multicast.c:vxlan_multicast_join_vnigrp() {
->     ...
-> 		ret = vxlan_igmp_join(vxlan, &v->remote_ip, 0);
-> 		if (ret == -EADDRINUSE)
-> 			ret = 0;
-> 		if (ret)
-> 			goto out;
-> 		vgood = v;
-> 	}
-> out:
-> 	if (ret) {
-> 		list_for_each_entry_safe(v, tmp, &vg->vni_list, vlist) {
-> 			...
-> 			vxlan_igmp_leave(vxlan, &v->remote_ip, 0);
-> 			if (v == vgood)
-> 				break;
-> 		}
-> 	}
->     ...
-> }
-> 
-> If the first multicast VNI fails, vgood stays NULL and the loop never
-> breaks. vxlan_igmp_leave() is then called for every multicast group in
-> vni_list. That includes IPv4 groups after the failing entry, which were
-> never joined.
-> 
-> vni_list is sorted by VNI. So under ipv6.disable=1 this happens every time
-> the lowest-numbered multicast VNI has an IPv6 group.
-> 
-> The loop also counts a join that returned -EADDRINUSE as a success. The
-> rollback then leaves that group without the vxlan_group_used() check that
-> vxlan_multicast_leave_vnigrp() does.
-> 
-> Two vnifilter devices with the same dst_port and flags share one vxlan_sock
-> through vxlan_find_sock(). Can the rollback on device B call
-> ip_mc_leave_group() on that shared socket and drop an IPv4 membership that
-> a running device A joined? A would then silently stop receiving multicast
-> BUM traffic for that group.
-> 
-> vxlan_multicast_join() also joins cfg->remote_ip before it calls
-> vxlan_multicast_join_vnigrp(). It does not leave that group when the
-> per-VNI joins fail:
-> 
-> 	if (cfg->flags & VXLAN_F_VNIFILTER)
-> 		return vxlan_multicast_join_vnigrp(vxlan, cfg);
-> 
-> The error path in vxlan_open() only calls vxlan_sock_release(), and on a
-> shared socket that just drops a reference. Does the cfg->remote_ip
-> membership then stay until the shared socket is closed?
-> 
-> The rollback logic predates this patch. However, the commit message treats
-> it as a safe path, and this configuration now reaches it on every bring-up.
+OVS_PACKET_CMD_EXECUTE builds a linear skb big enough to push
+skb->data - skb->head past U16_MAX, reached with a chain of
+OVS_ACTION_ATTR_POP_NSH plus OVS_ACTION_ATTR_RECIRC. The truncated offset
+points back into the skb's own headroom, and ovs_nat_update_key() reads
+udp_hdr(skb) there without re-validating, so OVS_KEY_ATTR_UDP returns
+uninitialised heap. The ovs genl ops are GENL_UNS_ADMIN_PERM, so an
+unprivileged user in its own netns can do this:
 
-Agreed, the rollback path is broken:
-- When vgood is NULL, vxlan_multicast_join_vnigrp() never breaks and
-  calls vxlan_igmp_leave() on unjoined entries.
-- Rollback skips vxlan_group_used(), so it can drop active memberships
-  on a shared vxlan_sock (both when vgood is NULL and after -EADDRINUSE).
-- vxlan_multicast_join() does not leave cfg->remote_ip when
-  vxlan_multicast_join_vnigrp() fails.
+    head[08..0f] = 0xffff888016d5bd00
+    head[10..17] = 0xffff888016d5bd00
+    head[18..1f] = 0xffff888022151b00
+    head[20..27] = 0xffff88802219fa00
+    head[28..2f] = 0xffff888022d48700
 
-I will fix the rollback path in a separate patch in v3 and drop that
-claim from the commit message.
+Use skb_set_transport_header_careful() and return -EPROTO, as
+parse_ipv6hdr() does. key_extract_l3l4() clears key->ip and key->ipv4
+before it inspects the error.
 
-pw-bot: cr
+Cc: stable@vger.kernel.org
+Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
+Reported-by: co+8aaecb7730dc51f3@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+---
+ net/openvswitch/flow.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/net/openvswitch/flow.c b/net/openvswitch/flow.c
+index 5fbeb0cca9dc..46c26a693b95 100644
+--- a/net/openvswitch/flow.c
++++ b/net/openvswitch/flow.c
+@@ -201,7 +201,9 @@ static int check_iphdr(struct sk_buff *skb)
+ 		     skb->len < nh_ofs + ip_len))
+ 		return -EINVAL;
+ 
+-	skb_set_transport_header(skb, nh_ofs + ip_len);
++	if (unlikely(!skb_set_transport_header_careful(skb, nh_ofs + ip_len)))
++		return -EPROTO;
++
+ 	return 0;
+ }
+ 
+-- 
+2.43.0
+
