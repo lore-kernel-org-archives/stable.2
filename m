@@ -1,78 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572757;
-	b=ddoDbLUVrKgAcZMRGWKcOGnlPwiAiBbxz6cGytJYBsfpSn00K53J/lpO13fVz/bE74BC
-	 osDVLjn+qdBix2O0kvx+xtJWxa/g0yeml7SXIAw5pEjOqMr/NxNCmeZA6SYCDcw5VLPhL
-	 7uO2LWeBVvFiXWzdeS4lTRU2QmFIv1SzPZZHnju4q30VFlgaD8W2UwTgDB639y6BkuQhQ
-	 Fyed6FraJQ2M0oExhF7al11MyisLlCm1L1MGWCIJ7IRTq1SBaMzPDGyBC3iVXoF9w4Z/R
-	 7aXu4iyp+Gjxjgf8KQffWlCuZXA8Qo9SwHupQTJZvvnvGvjVlnmCScWg0I6vCojLAlQ==
+	t=1797572869;
+	b=pRURJo2S+2mPGS3TFGYmgXuPjKa6ZHaFRLgm4tdDVkFhaZssy3QkWIlG8s6eHoQ777BI
+	 NkiL+5Be8yIacYKjBblqYCSWtgypW39PElqjHPFjFeV51O/GVgUJifJlQ3DeScdI2SiSU
+	 g/jx05mBU3ljvf41QSInThhfaMhNDCVNAlCAPbGtgrsA4nzLd/8NYVvAowOrCwq23377o
+	 IhZr9JrrMutaoE7yFjF+qHDkpLbfOVNg1CLyAz8X+nGL6LoAphzjE7V6g+MDf8ojN2l1z
+	 upHeEZ6GfVhRv4pDYX5H8J3ogARhjONpf9hQT2AJ2fM8TMROez4iiqTcaileUn+InQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572757;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PNImcvWz1Pf/nMrovGAHqhiRFKKTtVrOcaa3VDWD3W8=;
-	b=wLTG4wtynpv1Re0C9srvWmF4dauDZgkzoqNifgm1h2zupYxJJxgzZKBe3gHp1MOqT1T0
-	 lZB0n05gCgAOOy7QGw9kC+MrLZarYINSvGQXI8LDAjNAnYaII/c20W5zaUTgGll8C5xnP
-	 2aOvomhPnZhuOIdhUJXQ/V1RLx1xEzYUREqEFnDpKiz2mUTsazwCSaKGdkN9J7HrvyuJi
-	 EWXJzkWIWBegDP+WPr7HXxw4p6wUjV8pW7zvypALp0jz/RMkECEFVVV7XWmCVk15OC8dI
-	 vhCvZ6LC+jEi6fE3rh+csCNHnh5BscStCxL3HBz03zGLTUmBWyT+KkrzfbLJq1UpEGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572869;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=3oB3MvFOfsvf7DobR7UwedSnAVx/Ow1U+fmtJblZ0/w=;
+	b=UNQXF6ueQPMYzsRvwilrmWWsJ0jJ2iKaDS07KCXxXYLMqX8hijw24WfOF8in3nCukAwa
+	 TyH3cWoczRONQF1oP2Ki3cAYeL/VtpXbdCs97xVa69YmR/lMl/+4rL1RTGbcDeMHUkKUp
+	 O3QNv2HPEwuj+UnH3+Ec/y1wHbwe3vzTTGJ9AKlKEsr1qePZEn2UQgTieFaY3FkegqxuF
+	 uFVDX+0l140Mpt1fhDPaA2syMMyOnQm3oky0Xcd68yEMVY34gEoWQOgPX/G14xhkHul7i
+	 i0/jJ8rc11/ga/Nv2SAOvreW4O/rlUpeDXHzxpMoWcM1uS5nL0vRISXWwDsZF+9joQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GcgXlzy7;
-	arc=none smtp.remote-ip=91.218.175.22
-Received: from mta0.migadu.com (out-22.mta0.migadu.com [91.218.175.22])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4901606A32E
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 05:45:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4901606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=otEN1tf+;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98F17606A31D;
+	Fri, 18 Dec 2026 05:47:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98F17606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GcgXlzy7
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PNImcvWz1Pf/nMrovGAHqhiRFKKTtVrOcaa3VDWD3W8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797572754; v=1; x=1798177554;
- b=GcgXlzy78Oe3qPCAy5j1dKYtiV+Xsna+s5TRp4YOCPXRHVRxasC18r8Kqnf2bNapgKaTRQxs
- JvQ/1ehyL8EHDZORM+AL9F+b6xW/uYOrEC17mt4WtSPjd4k39YXeDeXH6NviUrDbOoEx6Dt3Eay
- s5mqw+JkM/iVlzOjuXLfIEtQ=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 65014b16d9323ac6;
-	Fri, 18 Dec 2026 05:45:54 +0000
-X-Mizu-Trace-ID: 65014b16d9323ac6
-X-Migadu-Flow: FLOW_OUT
-Date: Fri, 18 Dec 2026 05:44:52 GMT
-Message-ID: <179757269269.2850267.8075639672539812010@linux.dev>
-From: Lingxing Guo <lingxing.guo@linux.dev>
-To: Jan Kara <jack@suse.cz>
-Cc: Theodore Ts'o <tytso@mit.edu>,
-    Andreas Dilger <adilger.kernel@dilger.ca>,
-    Baokun Li <libaokun@linux.alibaba.com>,
-    Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-    "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-    Zhang Yi <yi.zhang@huawei.com>,
-    Steven Rostedt <rostedt@goodmis.org>,
-    Masami Hiramatsu <mhiramat@kernel.org>,
-    Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-    Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
-    linux-ext4@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    linux-trace-kernel@vger.kernel.org,
-    stable@vger.kernel.org,
-    Lingxing Guo <lingxing.guo@linux.dev>
-Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
-In-Reply-To: <giai3gde5sovtjwhc3dmf7ywxyfhpus54b63zdz42inyqlalqb@m3f4fo4s5tye>
-References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
- <20261210085302.1836366-1-lingxing.guo@linux.dev>
- <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
- <179748683266.1226721.93140235968984963@linux.dev>
- <giai3gde5sovtjwhc3dmf7ywxyfhpus54b63zdz42inyqlalqb@m3f4fo4s5tye>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=otEN1tf+
+Received: from CPC-chunc-XHYUH.localdomain (unknown [23.102.82.14])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 6AEC720B716D;
+	Thu, 17 Dec 2026 21:47:46 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6AEC720B716D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797572867;
+	bh=3oB3MvFOfsvf7DobR7UwedSnAVx/Ow1U+fmtJblZ0/w=;
+	h=From:To:Cc:Subject:Date:From;
+	b=otEN1tf+MfMoqC3/ptP16913v3Zb5SxpevUl9YROZZredeWHQjzjk7td1kdMhOd4q
+	 DWCX2qQcHiDvKOMiMzgE2bEVrRoJKC49tagxqTJg+7KIg12KLPOTzclTnLBYYAiBYW
+	 LBQ7ApvDackyZ2oz4x781YZeaksl8tUYlkT55rOQ=
+From: Jimmy Chen <chunchichen@linux.microsoft.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>
+Cc: linux-i3c@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jeremy Kerr <jk@codeconstruct.com.au>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Shubham Patil <shubhamsanjay.patil@amd.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>,
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>,
+	Thara Gopinath <tgopinath@linux.microsoft.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] i3c: dw: Do not complete a transfer on an IBI-only interrupt
+Date: Fri, 18 Dec 2026 13:47:44 +0800
+Message-Id: <20261218054744.358196-1-chunchichen@linux.microsoft.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,54 +67,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Jan,
+dw_i3c_master_irq_handler() calls dw_i3c_master_end_xfer_locked() for
+every interrupt that is enabled in INTR_STATUS_EN. Before IBI support
+was added only RESP_READY and TRANSFER_ERR were enabled, so every call
+was backed by a response. Since then INTR_IBI_THLD_STAT is enabled as
+well, and an IBI that arrives while a transfer is in flight also reaches
+dw_i3c_master_end_xfer_locked(), with no response queued yet.
 
-> So I don't think this is really about the directory is it? Why does
-> directory format matter at all? All the directory updates happen
-> through fs/ext4/namei.c so they correctly handle both formats.
+dw_i3c_master_end_xfer_locked() does not check that a response is
+present. It completes the current transfer with success and starts the
+next queued one. The response of the first transfer then arrives while
+the second one is current (every transfer uses a single command, so both
+use TID 0) and is consumed as the second transfer's response. The second
+transfer completes with no data, and its real response and RX data are
+left in the FIFOs with no current transfer, which keeps RESP_READY
+asserted.
 
-I agree that the parent directory's format shouldn't matter for
-directory entry updates. The directory checks in
-ext4_fc_track_inode() and ext4_fc_track_range() in v5 are too
-broad, and I'll drop them.
+This was observed on a downstream 6.6 based kernel as a write
+immediately followed by an IBI and a 65 byte read: the read returned
+zero bytes, and the controller then raised RESP_READY at a rate of
+roughly 230k interrupts per second until the CPU reported a soft lockup.
 
-> EXT4_FC_TAG_CREAT records the *created* inode and then directory
-> entry update (but that doesn't contain the directory inode AFAICS).
+Only call dw_i3c_master_end_xfer_locked() for the interrupts that report
+a transfer result, RESP_READY and TRANSFER_ERR. IBI handling is
+unchanged.
 
-Yes, the created inode is exactly what I was concerned about.
-For example, in mkdir("P/D"), D itself is the created inode and
-is also a directory.
+Fixes: e389b1d72a62 ("i3c: dw: Add support for in-band interrupts")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jimmy Chen <chunchichen@linux.microsoft.com>
+---
+ drivers/i3c/master/dw-i3c-master.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-ext4_mkdir() calls ext4_fc_track_create() for D, and
-ext4_fc_commit_dentry_updates() writes an INODE record for D
-before the CREAT record.
+diff --git a/drivers/i3c/master/dw-i3c-master.c b/drivers/i3c/master/dw-i3c-master.c
+index 34aa8f8e1..566090ac6 100644
+--- a/drivers/i3c/master/dw-i3c-master.c
++++ b/drivers/i3c/master/dw-i3c-master.c
+@@ -1527,7 +1527,9 @@ static irqreturn_t dw_i3c_master_irq_handler(int irq, void *dev_id)
+ 	}
+ 
+ 	spin_lock(&master->xferqueue.lock);
+-	dw_i3c_master_end_xfer_locked(master, status);
++	/* An IBI interrupt alone is not a command completion. */
++	if (status & INTR_MASTER_MASK)
++		dw_i3c_master_end_xfer_locked(master, status);
+ 	if (status & INTR_TRANSFER_ERR_STAT)
+ 		writel(INTR_TRANSFER_ERR_STAT, master->regs + INTR_STATUS);
+ 	spin_unlock(&master->xferqueue.lock);
+-- 
+2.34.1
 
-On replay, ext4_fc_replay_inode() calls
-ext4_ext_replay_set_iblocks() for non-inline inodes, including
-directories, before ext4_fc_replay_create() calls
-ext4_init_new_dir().
-
-Also, ext4_fc_set_bitmaps_and_counters() walks the modified
-inodes at the end of replay and calls ext4_find_extent() for
-mapped blocks. It skips inline inodes but doesn't check
-EXT4_INODE_EXTENTS.
-
-> Also some testing AI did for me seems to confirm things work OK
-> (at least in this respect) with fastcommit and directories.
-
-The particular case I had in mind is a filesystem with inline_data
-enabled but without extents. D is initially inline when its CREAT
-is queued. Adding entries to D then converts it to indirect blocks
-before the fast commit snapshot is taken.
-
-In that case, checking the inode format at create time alone
-wouldn't catch the conversion.
-
-Am I missing something that already prevents D from being
-replayed as an indirect block based inode in this case?
-
-Thanks,
-Lingxing
