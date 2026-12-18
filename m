@@ -1,89 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.93.131.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593639;
-	b=3wfgWQis12ZlZsmG4wsUfV2P6dXS1p3Ty/TeJ9TSGwIM4o6KU9SFAkmiytn3yOMZqHEw
-	 8WPhYmjOzXIsnqmfgys+q6bkt1TqIzd9rCqFynfgpTL3c66588nMjDlDGh/f6MDSUHxbg
-	 ute7nI0g54qVJ0KD0ZWIyeIdiY50oYFME/YT+ufKnAmdjXUz9/LCgKTTH0Le+aF5u7UAV
-	 xGDoi6rVbyZYh9s77VQqwYwHItek0FteCMHneRWXrMn+qMyv4aG63p7w8oj8I4hRw5UVk
-	 vDaJ1Tqv71w7XHRnLemaJY/D2ZYygP/H3oId0heTWMorKBKk9sWmIVNYgttkXwl1ktg==
+	t=1797593891;
+	b=vLni1/6UjeW5RW7bwp2FXrNqusfiIZY3vx42cMm/oUhSlxabK0hmZ+CGulFR8c+oA2ka
+	 bJeFILdvpTVD0OlTojBSPVlb5jHRHObuTald4GpG7lYXC6T4IAp9n4f4SxyOw12z0CTUl
+	 b5/wIGxHtx5EAnYLMVDbP7Ui76w4pqmQSV/OPs/Bs2OMe7R4Ix5e3JTQRAcpajH7hDDj+
+	 +AFTVybxBCoe3K/3WVfHwmm7Y0RPAXMFdqA8hSR44xPsSh1sffnvRdKCdcTNY4QAlJsby
+	 HEKPPk4CgNbsK2GMEeWBNJImNVvKIl4g5Rf4I6Cd5L2eGzrP6HkUobQR3AJ+Fu00Eyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593639;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=DeCOBZjjMOPPkZVYhhKSTFqdbMrjrCuRFEvpOf/eJkI=;
-	b=Wh3BD9wUlgKm5i4eJj5hTKiL9AM4qLqKLfC91S/tSrNvgCG9CqBMcCYkwx6SDeEQdZMk
-	 gAULpyAE2q6KIAoHiuSfUQICMy/4j3vpH969bGlnqFt+n/LQ7CI2X9d1OgopUBsuw3NIv
-	 reG5JYFUbB5lFS4RnRnwqrnOy2KxVkps4Ql51yW7kBP+FYezuMjCcnHqUlClbEqEbYG0g
-	 f6oxrZ8wj0y0sIXsYa+giuWTvj2PpReZTMFVqrDvxNVILDk5TkzQPLncSRAwn9ubcaITR
-	 XugZXL3z1WAbyvHVRrxFL5NrPbOJ4PzoD2k1LUHmLeCI0HHXRofr3QzLKT//Pt7iISg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593891;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=7jGMf6q3jzzkfEjAg/TRqxPbL1C7QuJmKCvCbApIzWg=;
+	b=gxTll/nHcEcQKFSBdbV42jp9YS1lV+iLtYPeBrI6nDo7M5MjxHY8Q3VRMe2E7VZIUcsq
+	 Tc5YtJTtWtHKT4nNXmDZ7f49Bm6HUmt5bcOWu26A1Nbz8yvPM5MWyJdxJAnAl72jhkOd1
+	 oF9r9V0KQC5WE2BKvIt1YLwtbtgfi4ZeNrmlxcpB/1XyGw+ybYU3kVGrwRDK0a06bDnhS
+	 1GYP004dynycHITrJZZN0KxZLTllVhqsFpJjP+rb0LuEWCOV/yeuCalCBoKinwQwi7x81
+	 RMovmOBKZ3xfTt8dM7u5GotjhaTz1nU2Slq3gNXVv9eD6PVKlg52cK+pRT9S8pGYBzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=earth.li;
-	spf=pass smtp.mailfrom=earth.li;
-	dkim=pass header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=XK3W98Ob;
-	arc=none smtp.remote-ip=93.93.131.124
-Received: from the.earth.li (the.earth.li [93.93.131.124])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dYyAbgj7;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=yqZkIZoO;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92379606A32D;
-	Fri, 18 Dec 2026 11:33:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92379606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=earth.li
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=earth.li
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D52A606A32D;
+	Fri, 18 Dec 2026 11:38:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D52A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=XK3W98Ob
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=earth.li;
-	s=the; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:
-	Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=DeCOBZjjMOPPkZVYhhKSTFqdbMrjrCuRFEvpOf/eJkI=; b=XK3W98ObtUqzsjBmue2V064x0o
-	/oWaA/mkpZXi0jSXUmbqCv/favdZnTdp1YBjzSDUqquKaaEa9fKneL/OFVBdRyxWTHMmOqZN48uay
-	vsiF2ajDFpq1QLjXTvoSqtkmLcVmdWaD4cV79Q4NDba/Io2QGrmojzYOawtzzKyf+J3lg0o5y60D5
-	sM4dI0EsPAXjYUUgUxvc4Z7D5MuU0luuriWB4Q9qLb8BZIaFpZrhM6Xr68pFpsYke0p5vwxEl4TMy
-	hAfrgj2pn8Tgkt4QEXejITMlx1D1xhBhTvwn1dqkuj3hXnZnQF4o+LxU9fwfSWxxG2uUC8baUlPdi
-	KpCNL85w==;
-Received: from noodles by the.earth.li with local (Exim 4.98.2)
-	(envelope-from <noodles@earth.li>)
-	id 1xeWDP-0000000CO5u-01st;
-	Fri, 18 Dec 2026 11:33:35 +0000
-Date: Fri, 18 Dec 2026 11:33:34 +0000
-From: Jonathan McDowell <noodles@earth.li>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v5 01/38] KEYS: trusted: Validate public_len before
- reading key attributes
-Message-ID: <ayUaDmI4FQd0nw1a@earth.li>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-2-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dYyAbgj7;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=yqZkIZoO
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797593882;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=7jGMf6q3jzzkfEjAg/TRqxPbL1C7QuJmKCvCbApIzWg=;
+	b=dYyAbgj7Zo4pUVatj57ApBrHN54SMBmYUDBPItrcDfc64WeewAKpi94cRbmO2kWQ4O72Dg
+	PGqGnecC4+fajmq4LG/ARKOFCoWOozDPZzkjjITJjVYgzTPI3D6d/3VYaSeKPipvGalE1U
+	1fvVjYqoBWZ0IijAxIDIcrZmIcOtLGPsIEYJ5zsjYDvGAzXhQcqjIIfkzfbxI0ImOdyygh
+	FM+4QagA4ESjrVxz6RXAFjS1Aj7KVgQUK3Ey6SeQHZoKPZe0VcZ/6rAp/h/gzwiM7xLjEa
+	qnrhw2m/Ypkf7tKN4e22brb3Bdz97d+UfC8VhWjthmnqYkAajFLM9LfUCSU5NQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797593882;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=7jGMf6q3jzzkfEjAg/TRqxPbL1C7QuJmKCvCbApIzWg=;
+	b=yqZkIZoOsysyK/XwAa23ohBPxlQVMxmBv1g612FUpCkFucfgNmJ1cM3tPp1JAHyRLAnJMX
+	N0gcKfDkXm+oo7Aw==
+Date: Fri, 18 Dec 2026 12:37:56 +0100
+Subject: [PATCH] timekeeping: Validate the offset for auxiliary clocks as
+ timespec64
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,46 +68,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-2-jarkko@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261218-timekeeping-aux-inject-offset-v1-1-4dcfd1140947@linutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWTtgZiHFq4iLNPlTRzEtmVQKp
+ Xc31eW3eG8jQ1EYXbuNCj5qOuUGd+ooPHwewRqbSc5yceJ6rvrGC5g1j+yXlTU/ESpPKRkqeyd
+ BYnS9DIHaYy5Iuv7+t/vftgxHcUxp37+RF6rOgQAAAA==
+X-Change-ID: 20261218-timekeeping-aux-inject-offset-a12c2dd182bc
+To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>
+Cc: Hungyu Lin <dennylin0707@gmail.com>, Avi Weiss <thnkslprpt@gmail.com>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797593880; l=2696;
+ i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
+ bh=ScG1/abrSXIXxFBNsuDY+Xnr7Lu/X6yOfcG3zwbyNzE=;
+ b=0+OUXf8gXnDV5UpdCXOcAUAkk9Y6/il+ROxX4TJscaC/SA3tQYbS1/JtjjU4oC1Y3Gqm0NUyg
+ 6vfmTlshFJGBQEg6yKrDIUnA4zjzoY828XaVi+Jw6PTr7KLLt6yVJ1r
+X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
+ pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
 
-On Fri, Dec 18, 2026 at 01:50:29AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> The objectAttributes field occupies bytes 4 through 7 of TPMT_PUBLIC.
-> Reject shorter public areas before tpm2_load_cmd() reads the field.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: e5fb5d2c5a03 ("security: keys: trusted: Make sealed key properly interoperable")
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+The injected offset comes from userspace as 'struct timespec64'.
+ktime_t can not represent all values that 'struct timespec64' can,
+so timespec64_to_ktime() may produce bogus values for corner cases.
 
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
+Instead of validating the argument as ktime_t, do the full validation
+on the 'struct timespec64' directly and convert to ktime_t afterwards.
+Use the same logic as the non-auxiliary path.
 
-> ---
->  security/keys/trusted-keys/trusted_tpm2.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-> index 30188a0ec676..621f8ffba17e 100644
-> --- a/security/keys/trusted-keys/trusted_tpm2.c
-> +++ b/security/keys/trusted-keys/trusted_tpm2.c
-> @@ -425,6 +425,9 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
->  	if (private_len + 2 + public_len + 2 > blob_len)
->  		return -E2BIG;
->  
-> +	if (public_len < 8)
-> +		return -EINVAL;
-> +
->  	pub = blob + 2 + private_len + 2;
->  	/* key attributes are always at offset 4 */
->  	attrs = get_unaligned_be32(pub + 4);
-> -- 
-> 2.47.3
-> 
-> 
+Fixes: 2c8aea59c206 ("timekeeping: Add auxiliary clock support to __timekeeping_inject_offset()")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/lkml/20261209222638.86697-1-dennylin0707@gmail.com/
+Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+---
+With this the commit c1b96ba87e3c ("timekeeping: Refresh auxiliary base before
+offset validation") could be dropped from tip/timers/urgent.
 
-J.
+Also supersedes https://lore.kernel.org/lkml/20261209222638.86697-1-dennylin0707@gmail.com/
+---
+ kernel/time/timekeeping.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
--- 
-Just because I'm paranoid doesn't mean they're *not* out to get me.
+diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+index ad8bae9f1dfb..c41b0530c644 100644
+--- a/kernel/time/timekeeping.c
++++ b/kernel/time/timekeeping.c
+@@ -1775,21 +1775,22 @@ static int __timekeeping_inject_offset(struct tk_data *tkd, const struct timespe
+ 		tk_xtime_add(tks, ts);
+ 		tk_set_wall_to_mono(tks, timespec64_sub(tks->wall_to_monotonic, *ts));
+ 	} else {
+-		struct tk_read_base *tkr_mono = &tks->tkr_mono;
+-		ktime_t now, offs;
++		struct timespec64 aux_to_monotonic;
+ 
+-		tk_update_ktime_data(tks);
+-		/* Get the current time */
+-		now = ktime_add_ns(tkr_mono->base, timekeeping_get_ns(tkr_mono));
+-		/* Add the relative offset change */
+-		offs = ktime_add(tks->offs_aux, timespec64_to_ktime(*ts));
++		/* Make sure the proposed value is valid */
++		aux_to_monotonic = tks->monotonic_to_aux;
++		aux_to_monotonic.tv_sec *= -1;
++		tmp = timespec64_add(tk_xtime(tks), tks->monotonic_to_aux);
++		tmp = timespec64_add(tmp, *ts);
+ 
+-		/* Prevent that the resulting time becomes negative */
+-		if (ktime_add(now, offs) < 0) {
++		if (timespec64_compare(&aux_to_monotonic, ts) > 0 ||
++		    !timespec64_valid_settod(&tmp)) {
+ 			timekeeping_restore_shadow(tkd);
+ 			return -EINVAL;
+ 		}
+-		tk_update_aux_offs(tks, offs);
++
++		/* Add the relative offset change */
++		tk_update_aux_offs(tks, ktime_add(tks->offs_aux, timespec64_to_ktime(*ts)));
+ 	}
+ 
+ 	timekeeping_update_from_shadow(tkd, TK_UPDATE_ALL);
+
+---
+base-commit: c1b96ba87e3caaa701d6dba254e58db7cc3c99be
+change-id: 20261218-timekeeping-aux-inject-offset-a12c2dd182bc
+
+Best regards,
+--  
+Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+
