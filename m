@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598424;
-	b=0Wq4lSYrMGFXvV70jFwqNoJ3fjSsjyat/RcW9u9h4soVTNTDFeCE95iq4VSP047TPi6C
-	 PWx5h8D5B0etyysH7aHprE25U+56okt/rTKbk+WfGSDxgU9ko3LSMSmgG/5bmA64BTioQ
-	 2atbLyl8MoXjty5spfbUsZOPck3F2szOt8UQVofefqJJnU3bJ46qik2NFSh7P/bXwmhg/
-	 GSvm10YY3az6cjZzHk5qbjn1Xof1MjQM62dHQtRuAR4E4o1tpfRRtJN5VbRU0P/zlOTyC
-	 hBoV1GbPUQhu5UnghozPVUilegnfngyKNQnDlxX9RT7ct6ffN0bfEWzhssLjDptXYUw==
+	t=1797598423;
+	b=W7DS39noe2DvvNZsqR1Hw43bqztqW/6EfLm7ugs1+VmGaN0P5HxxSDGZqQgnPypCa/8a
+	 Ly6c08Oic2NlmPPtddJpPko3t+OuPk4NiPkOcuLYt8aVRQPND2iQ8we9/gpjgzz1graVk
+	 /UIEatJ+AHGMTOWwTEFfD4ZLQKlGzDEqKNr2Bow3reGcJ+LWH1tDP6urQzZxcbQfkMKpU
+	 QbzoTO8xoZMSaVHeYqPlKQ7EPeNg4ObQqZpkXgXr5JtUo1S/TqLSlHFXQLlBcpaechKkB
+	 cUxyPrXJdIPBnviN4L1/sPTyYZ01aCyl1zQg4+qlmDyBBRtTyggzJT/CBsRvCmlmUIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598423;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7MDO/E3GwJRc2bOa9KstfdCbFzxluSV4Mb3oMV0E554=;
-	b=y2SA865lFZ6hyKqtyKt1c1QRcfiF6FC6dbiUCL5MegIt23MeN6XopPaqYd/fUb6H9iOC
-	 6TnvHkIaWGyD+0YQa1YFQ6+WgiLgEqkncz1p54LuecjPsX/62ywdgWXYUeOs5MZDYwf7u
-	 5aYO7xM79bfhb39Wf3uihzvVb1k31HEu4RGNHCklq5B5zSmi39HbD5bcnevWtQWBdkrsC
-	 j/ilfXRxmn1ZZuhwzD88LPbLHL0IWZdIml3BdGUf1Fr+IGED0cjZPNwJ6FPOFdKwDk3WT
-	 9Rf/qO7nXfGVCFW3FhkTDRbchY4PzSKlWk6a/khcH4o+l7EC74f8imTAiYCsBXSY9kQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=c2dcpYgwWPIrylCbpWQoExJJ1xoDxE9k03t2F5AWCO8=;
+	b=C6P+yerU/w7F8WbsKvdig0pm2/6hYU2VTlGudBT2RDijbLUooIYUMSYI15j3//f63tqZ
+	 /xYLRjYwFrMmuF0TGsW8u107Jfx7Su4bcfhcTV837f6iSHd8Wv+7AVi7fHDpnq0C2o6LX
+	 UsKgMN02Or0u3lmEfZgkdj20sxixN2wg48VUvixUrRjovT8MZaV5ERF6H862Qew74S480
+	 mI5CI5EMlnT1d1HxDubsa1IWw1o8+R9WMgvyC5fcMBym/CDQF90MiJuSdsGyXAIeS7/Rd
+	 8C9liYCW+H+GAx/dpHWxKIIMaYYLQRCm6rFjui+j9oMrqlhcAtmo7wCjD4iLYWzmO8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGJaq0fW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2RSroad;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE4C606A33F;
-	Fri, 18 Dec 2026 12:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2BC4606A6A3;
+	Fri, 18 Dec 2026 12:53:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGJaq0fW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B599B1F000DA;
-	Fri, 18 Dec 2026 12:53:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2RSroad
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F7C1F000DA;
+	Fri, 18 Dec 2026 12:53:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598424;
-	bh=7MDO/E3GwJRc2bOa9KstfdCbFzxluSV4Mb3oMV0E554=;
+	s=k20260515; t=1797598422;
+	bh=c2dcpYgwWPIrylCbpWQoExJJ1xoDxE9k03t2F5AWCO8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gGJaq0fWV9pdhVbwFqxfFOumi18NZtVtNTvzCjXqUEJ01OSCSi+lZvs0un/1MoNiX
-	 52HiPhhICLOdbXQ3dx7CTFW4XEJ8CR6uVJsrEWuvTCQL1rwmswyhKVM2wmTVYzQCZP
-	 UZmPA9tQWLN4ztxxNwepXkxD+YMCwXlciOBMNfTkcEqlf3/QXmmRcZxwjO2HLnluie
-	 C3tHhcMYywD7FxsZ7FBxwmo100X/xd/QcEDjEV6cE/i+P2sRgs+yKP+WBwu3j3ZSMa
-	 mhzNiFDNrOR3WEcu4uRb2rcKeR3YTVm5t304fjR9UxYQmLhp4bdLSQQjZa4ipdoOMa
-	 3kYZ0spLJ7BBg==
+	b=a2RSroadtq63oeWexxcgHDaK1XskkvzX5NoZ1eiO/HM4D180bvoEk2j+nEjC7ZkdV
+	 xhz59j0tjLdpntrogsfbwX13Hk9eOMAIKi7DfsVLB8GSS4jRRwS+ZNu/bm8I2lSaaz
+	 xMLuZGu6no4sFeMTRAT4eNVztwuG76pflOHoQxOuzkei3IG9amZT6qFPN2819VpMuG
+	 VQnEtqZ4lfZAz9U3/aNrDRgfvp3r5K4f5yYjk6L3IHNFox3i9JZuipbJlPjdL9Dm+L
+	 ld9PGNuWNjHsfVevvbcEyZtPh0py+opDRzVMXhGODa83KsRd3izJkWLFSPs98eH+mN
+	 QKwqEYkLku0Pw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	Mark Brown <broonie@kernel.org>,
-	linux-samsung-soc@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: Re: [PATCH 6.18.y] regulator: s2mps11: fix use-after-free in devm_of_regulator_put_matches()
-Date: Fri, 18 Dec 2026 07:52:59 -0500
-Message-ID: <2026-12-17-1-daily-reply-0041@kernel.org>
+	linux-crypto@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: Re: Apply "crypto: algif_hash - Allow hmac(sha512) for unpriviledged users" to 7.3
+Date: Fri, 18 Dec 2026 07:52:57 -0500
+Message-ID: <2026-12-17-1-daily-reply-0039@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208173114.589411-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261208173114.589411-1-jbt24@mails.tsinghua.edu.cn>
+In-Reply-To: <20261216234434.GA2092@sol>
+References: <20261216234434.GA2092@sol>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,13 +60,15 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.18.y] regulator: s2mps11: fix use-after-free in devm_of_regulator_put_matches()
+> > Please apply commit 80fb9a85807177d3ca64746d59a68b1c6e8f20a6 to
+> > stable/linux-7.3.y, as it fixes a regression in being able to build the
+> > Fedora kernel RPM.
+>
+> Ping.
 
-Queued the 6.18, 6.12, 6.6 and 6.1 versions with André's Reviewed-by,
-thanks.
+Queued for 7.3, thanks.
 
 -- 
 Thanks,
