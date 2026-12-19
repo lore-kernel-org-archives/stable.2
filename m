@@ -1,47 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797669141;
-	b=oGZmxIxgaoh2/yjNZwmdpa8ANNvL38ho6Y2QFaZqDbxreJNQP2IbMOORrEvPVULEyCIv
-	 NAY5kFuCl/StVIGQyH5nwUECBf+iT6XfEfogLmaes7+L5TKDrKqtwhft8W7BtofGq75Cl
-	 9hjunHqqlbfPw7Auv4WKp+q6AbSukGqHi4YygvZlcOmtWvuxaER6BfK3am+JnJxQAhAfe
-	 OMSSaINu8VzMBT3ntR6kPRqc94jerHC21ebJh8B4C89hcmqbRw5DDNlQimb7GTjKVBjJh
-	 rvaWoEpTqJFhLyeSgQjHgXnxK4fbzYwGjd0uuuYnS1f0yf79f86qItiAjvILAiDzQKA==
+	t=1797669596;
+	b=mdxt8YWnDoL/lAxNYFbMmo80Lywm9w2ZWa4KCMvsaIrZCy/nc0Dvt/6K57PhIHCkLUmv
+	 DJN6ZUfDy0/6ElrExHUqFUjDURuIHvBJbir7JA8fv9YAZqcOlFeXbO7XRAm0TUZv3FC8F
+	 Gw2it54vp42aNqrCbHscqahXtbdiut34SmITlKvwlUWhKejC+BN9SQs7vLNrqR/42YRyO
+	 ldgpvnxQDItxexOQgBexPV11QincQdWteqWWPaPOzMaA+lQLseHkYbA2p1KGhj1ONnBOT
+	 Fun39FtGPdaRXaqCdwSsRq77bVABEcm6vFObbcn3XSbPScVDF7LcWq/QN8dxj0CyfuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797669141;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=KzaC5wxDGyZRwE+4C22StdBNDm1LPEdTzoII7HnyBAc=;
-	b=weK7IpAMJYJOXiEDhkuoCqMUozPEiQJ7kXHtv+aSmzEeGI5t7tp+n5EgqO/ydeytT+Fi
-	 NdPQQgAe2JB7iqp38+ItsCEfyMrZXZ50AlNoRIrnJYRXsQUJLLgq+GMlBVvDB6tF/g7cR
-	 ldPbdvGuMn4/1yOYCQcQMlNJVdsU6/G6+eiHdcOs0v9QOyX+zUk1a1tMTbgSQ6udvaYT3
-	 ole7a7rgmM20zBxdnxdgWuGma5W+VdwAxPpyMBiSZO9oeGuu3d9IxXN4X8Q7gXlHaJGIA
-	 KlZ3VAXA+hhNrFFXhKxtgEbLE6+DGOLD3KUf9GFf8lRinbG0HS1UgtpOKpK9qCvcdpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797669596;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=au4EtCiSPlM1ttL1tMN/43uCiTGqQkk7R/BWQFKhCRo=;
+	b=rq3R5UMRYeXKUMhfh19xrEanqUtWa7ypZh4YQ/SNNE8ElRfhltubI64aQJjzEmR/CLlq
+	 zj3ASrM6gN9kYiH4YdAy7SZB0UrklfcPTxqomzYs9Ns+1ZmqIpIBO2OeXTKur+TTWUVtL
+	 2NAFUtuGiCU9DAoNUCGt7ydLgIjWruJ3hVAHPupepFAj+NB4tkk5342auLCmF9ficFCF8
+	 zIx7D0Qhi1/CcKzlQbfcnG/72VBXGfwcSvLI8ZUkyFX0sEqgIOH1VZAhr895wKwrDo2p2
+	 0oL2NfIhnYiTVTLGLHv7hYSI+n7EY/jl9Bh9tohfWUZC8DovfPz98IHLB56oVcmLuYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYtW2POh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kYnZXtjD;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23EE9606A32F;
-	Sat, 19 Dec 2026 08:32:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F07606A32F;
+	Sat, 19 Dec 2026 08:39:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F07606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYtW2POh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A7151F000D9;
-	Sat, 19 Dec 2026 08:32:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797669140;
-	bh=KzaC5wxDGyZRwE+4C22StdBNDm1LPEdTzoII7HnyBAc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TYtW2POhZm6vrxUd1sf9n6ijcE8G1hVKZ9EsGNP1og9KUIgmsGXLVnAMw4z7AinSQ
-	 VjFBADUogkqBGyIVD4tXik300tF+vnDNBGGaP83TO06OAYKmmupXWsr6YufmFlIw/s
-	 GXINXvMHpJ6+v6s2wMzBabJjpPFMQGYxrdtguErJO7NikOnI37eFJ1Z+2Om6aQO0Dv
-	 8AheZRWmwRNMJm51r5zjVSZjY4zbz9TC3EdOrlWxdflrFNFhhUjP5uOLmvvcssDeHp
-	 U1i8SXKw0wS00NiAfmRR0QUO54SH+V1EpRKC4Kj7bvwMbMaXRhrC7/hUNpncK1XJWf
-	 pQark3qDS7jfA==
-Message-ID: <284d48a3-bbc5-413d-8f10-f0bf3fa1e637@kernel.org>
-Date: Sat, 19 Dec 2026 17:32:17 +0900
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kYnZXtjD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797669596; x=1829205596;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=au4EtCiSPlM1ttL1tMN/43uCiTGqQkk7R/BWQFKhCRo=;
+  b=kYnZXtjD2bZTjl/nRjEWhGbZzW04aAx5pt6u8qbaLMiTdnsLIw85bh5Q
+   WTWRgiyJoo1v/HqwOeRy9qqAMUzz0pX5/Dqmo1YeSgZKR6soWckVnEaXu
+   1glNwN7q/sOuK+PyDQ2mNHLV0IY2c9Kj7O2SQfX1Jg6464s2pmdtrL63W
+   iaF1dmC0SdiP+HqL8jUoIH4yzxUYxJqO62ykLwpJfpCwL5kyNMSVKyaSn
+   gpw605jBhKmDfe+X9+1PNUYXI3+X2IGddqQwQzLbCb3V3aks4lxRcepMZ
+   vquqe3/t9gvNqFH16WEQh6xvN6pEOCDt42l9T8S1jc0OH8SPQghvAA7HB
+   A==;
+X-CSE-ConnectionGUID: HRqn5kwfRz2sNyE8UAVNgQ==
+X-CSE-MsgGUID: F3wdPQkMTQ+8bJvFP3xSMw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6834445"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="6834445"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 00:39:55 -0800
+X-CSE-ConnectionGUID: jMY1uoUATiafAbYNU1mm4g==
+X-CSE-MsgGUID: xkN5MN/tTo2KJhF6tj0WUw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="18407655"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 00:39:54 -0800
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev
+Cc: Lee Jones <lee@kernel.org>,
+	correctmost <cmlists@sent.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v1 1/1] =?UTF-8?q?mfd:=20intel-lpss:=20Register=20dummy=20?= =?UTF-8?q?IRQ=20handler=20for=20I=C2=B2C=20host=20controllers?=
+Date: Sat, 19 Dec 2026 10:39:32 +0200
+Message-ID: <20261219083932.1005277-1-andriy.shevchenko@linux.intel.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,115 +81,141 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ata: libata: move ATA_FLAG_SAS_HOST out of
- driver-reserved bits
-To: Frank Vladmir MacBride III <frankvmacbride@gmail.com>,
- Niklas Cassel <cassel@kernel.org>
-Cc: linux-ide@vger.kernel.org, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org, John Garry <john.garry@linux.dev>,
- Jason Yan <yanaijie@huawei.com>, Mikael Pettersson <mikpelinux@gmail.com>,
- Tejun Heo <tj@kernel.org>, stable@vger.kernel.org
-References: <20261219034111.2047470-1-frankvmacbride@gmail.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261219034111.2047470-1-frankvmacbride@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/19/26 12:41, Frank Vladmir MacBride III wrote:
-> Bits 24 to 31 of ap->flags are reserved for flags that are private to
-> the low-level drivers, but ATA_FLAG_SAS_HOST, which marks the ports
-> that libsas creates, is defined as bit 24. Three drivers use that bit
-> for a flag of their own:
-> 
->   sata_sil24    SIL24_FLAG_PCIX_IRQ_WOC  SiI3124 in PCI-X mode
->   sata_promise  PDC_FLAG_GEN_II          second generation controllers
->   sata_svw      K2_FLAG_SATA_8_PORTS     8-port controllers
-> 
-> libata therefore treats the ports of these controllers as SAS ports:
+Some firmware leaves the GpioInt() pad of an I²C connected device, such
+as a touchpad, configured in Direct IRQ mode, i.e. routed directly to
+the IO-APIC line used by the LPSS I²C host controller. Until the consumer
+driver reconfigures the pad, the idle level on it is seen as an asserted
+interrupt that none of the LPSS child device drivers claims. When the
+consumer driver probes late enough, the kernel detects an interrupt storm
+and disables the line, which leaves the I²C host controller, and hence
+the touchpad, non-functional.
 
-libata therefore treats the ports of these controllers as SAS ports instead of
-regular ATA ports.
+Before the commit 9140ce47872b ("idma64: Don't try to serve interrupts
+when device is powered off") the problem was hidden by the idma64 driver
+that blindly claimed all interrupts on the line.
 
-See below.
+Work around this by registering a dummy shared IRQ handler for the LPSS
+I²C host controllers before adding the MFD child devices, so the line is
+never disabled. All of the faulty cases observed so far are with I²C
+connected devices, hence limit it to the I²C host controllers.
 
-> 
->  - ata_scsi_port_error_handler() does not queue ap->hotplug_task, so a
->    device that is attached after the port has been probed gets no SCSI
->    device, and a device that is detached is not removed.
-> 
->  - ata_tport_add() registers the port with ata_port_sas_type, which has
->    no power management operations.
-> 
->  - ata_scsi_qc_new() takes the qc tag from the budget token of the SCSI
->    command instead of the tag of its request.
-> 
-> The last point breaks sata_sil24 with a port multiplier. A budget token
-> is unique per SCSI device only, while the tag selects the qc in
-> ap->qcmd[] and the command slot of the controller, and both of these
-> belong to the port. When two devices behind the multiplier have
-> commands outstanding, the second command can be given the tag of the
-> first. ata_qc_reinit() then wipes a qc that is in flight, and
-> sil24_qc_prep() rewrites the PRB and the SGEs of a command slot that
-> the controller is still executing. sata_promise and sata_svw have a
-> queue depth of 1, so both values are always 0 there and only the first
-> two points apply to them.
-> 
-> On a Mac Pro 5,1 with two SiI3124 controllers in PCI-X mode and SiI3726
-> port multipliers with five disks each, the disks cannot be used. With
-> v7.4-rc7, reading from the five disks of one multiplier at the same
-> time gives (excerpt):
-> 
->   ata11.03: exception Emask 0x2 SAct 0x100d602 SErr 0x0 action 0x6 frozen
->   ata11.03: irq_stat 0x00060002, ran out of SGEs while reading
->   ata11.03: failed command: READ FPDMA QUEUED
->   ata11: controller in dubious state, performing PORT_RST
->   WARNING: drivers/ata/libata-eh.c:4113 at ata_eh_finish+0xf8/0x110, CPU#10: scsi_eh_11/1895
->   sd 11:2:0:0: [sdh] tag#13 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=34s
->   I/O error, dev sdh, sector 2511544704 op 0x0:(READ) flags 0x800 phys_seg 64 prio class 2
->   WARNING: drivers/ata/libata-core.c:5299 at ata_qc_issue+0x34c/0x3a0, CPU#10: kworker/10:1H/684
->   DMAR: [DMA Write NO_PASID] Request device [0000:08:00.0] fault addr 0xffb40000 [fault reason 0x05] PTE Write access is not set
-> 
-> A trace of ata_qc_issue and ata_qc_complete_* shows the first command
-> that is issued with a tag which another device of the port still holds
-> 88 ms after the reads start, and 57 such commands before the port stops
-> making progress. Most reads fail or never return, and three completed
-> without an error with wrong data. A disk that is powered on after the
-> driver has been loaded is identified by libata, but no SCSI device is
-> created for it. With a distribution kernel (Ubuntu 6.8.0-155) the same
-> failure starts during boot, as soon as the disks have been attached.
-> 
-> With this patch on the same machine and kernel, two runs issued 166,280
-> commands to the SiI3124 ports, with five disks on one port and, in the
-> second run, ten disks on two ports. All 31 tags were in use and no tag
-> was held by two devices at once. No read failed or returned other data
-> than in a reference run, there was no warning and no DMAR fault, and
-> powering an enclosure on and off added and removed its five disks.
-> 
-> ATA_FLAG_SAS_HOST was added as bit 25 by commit 5067c0469c64 ("ata: Add
-> a new flag to destinguish sas controller"), where it already shared a
-> bit with PDC_FLAG_SATA_PATA and K2_FLAG_NO_ATAPI_DMA, and it became
-> bit 24 in merge commit a1480a166dd5 ("Merge branch 'for-4.1' of
-> git://git.kernel.org/pub/scm/linux/kernel/git/tj/libata"). At that time
-> it only selected the tag allocator, and both allocators handed out tags
-> that were unique per port. The hotplug check was added by commit
-> 6f54120e17e3 ("ata: do not schedule hot plug if it is a sas host"), the
-> port type by commit 75e2bd5f1ede ("ata: libata-core: Do not register PM
-> operations for SAS ports") and the budget token by commit 4f1a22ee7b57
-> ("libata: Improve ATA queued command allocation"), which is where the
-> tag collisions start.
-> 
-> Move ATA_FLAG_SAS_HOST to bit 3, which has been unused since commit
-> 3696df309971 ("libata: remove ATA_FLAG_MMIO"), and leave the driver
-> flags where they are. libsas sets the flag and libata tests it by name
-> only, so nothing changes for SAS ports.
+To achieve that, rename intel-lpss.c to intel-lpss-core.c and link it
+together with a new intel-lpss-quirks.c into the intel-lpss module.
 
-Move this paragraph up to where I commented "see below" and drop all the above
-AI slope, please. We do not need a full white paper as a commit message to
-explain the issue and the simple fix.
+Fixes: 9140ce47872b ("idma64: Don't try to serve interrupts when device is powered off")
+Reported-by: correctmost <cmlists@sent.com>
+Closes: https://lore.kernel.org/all/51388859-bf5f-484c-9937-8f6883393b4d@app.fastmail.com/
+BugLink: https://bugzilla.kernel.org/show_bug.cgi?id=219799
+Cc: stable@vger.kernel.org
+Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+---
+ drivers/mfd/Makefile                          |  1 +
+ .../mfd/{intel-lpss.c => intel-lpss-core.c}   | 18 +++++++++++
+ drivers/mfd/intel-lpss-quirks.c               | 32 +++++++++++++++++++
+ drivers/mfd/intel-lpss.h                      |  3 ++
+ 4 files changed, 54 insertions(+)
+ rename drivers/mfd/{intel-lpss.c => intel-lpss-core.c} (95%)
+ create mode 100644 drivers/mfd/intel-lpss-quirks.c
 
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index f8101d2a9ce9..b3deed57f2b3 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -223,6 +223,7 @@ obj-$(CONFIG_MFD_AT91_USART)	+= at91-usart.o
+ obj-$(CONFIG_MFD_ATMEL_FLEXCOM)	+= atmel-flexcom.o
+ obj-$(CONFIG_MFD_ATMEL_HLCDC)	+= atmel-hlcdc.o
+ obj-$(CONFIG_MFD_ATMEL_SMC)	+= atmel-smc.o
++intel-lpss-objs		:= intel-lpss-core.o intel-lpss-quirks.o
+ obj-$(CONFIG_MFD_INTEL_LPSS)	+= intel-lpss.o
+ obj-$(CONFIG_MFD_INTEL_LPSS_PCI)	+= intel-lpss-pci.o
+ obj-$(CONFIG_MFD_INTEL_LPSS_ACPI)	+= intel-lpss-acpi.o
+diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss-core.c
+similarity index 95%
+rename from drivers/mfd/intel-lpss.c
+rename to drivers/mfd/intel-lpss-core.c
+index 29f30ef0da99..4e98c769192f 100644
+--- a/drivers/mfd/intel-lpss.c
++++ b/drivers/mfd/intel-lpss-core.c
+@@ -427,6 +427,24 @@ int intel_lpss_probe(struct device *dev,
+ 	intel_lpss_ltr_expose(lpss);
+ 	intel_lpss_debugfs_add(lpss);
+ 
++	/*
++	 * The dummy IRQ handler has to be registered before any of the MFD
++	 * child device drivers registers its own IRQ handler. Otherwise
++	 * the interrupt storm, caused by a GPIO configured in Direct IRQ
++	 * mode on the same line, makes the kernel disable that IRQ line.
++	 *
++	 * See https://bugzilla.kernel.org/show_bug.cgi?id=219799 for details.
++	 *
++	 * It is limited to the I²C host controllers because all of the faulty
++	 * cases observed so far are with I²C connected devices, such as
++	 * touchpads.
++	 */
++	if (lpss->type == LPSS_DEV_I2C) {
++		ret = intel_lpss_register_dummy_irq_handler(dev, info);
++		if (ret)
++			goto err_remove_ltr;
++	}
++
+ 	if (intel_lpss_has_idma(lpss)) {
+ 		ret = mfd_add_devices(dev, lpss->devid, &intel_lpss_idma64_cell,
+ 				      1, info->mem, info->irq, NULL);
+diff --git a/drivers/mfd/intel-lpss-quirks.c b/drivers/mfd/intel-lpss-quirks.c
+new file mode 100644
+index 000000000000..010861278ad1
+--- /dev/null
++++ b/drivers/mfd/intel-lpss-quirks.c
+@@ -0,0 +1,32 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Intel LPSS quirks.
++ *
++ * Copyright (C) 2026 Intel Corporation
++ * Author: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
++ */
++
++#include <linux/dev_printk.h>
++#include <linux/interrupt.h>
++#include <linux/printk.h>
++
++#include "intel-lpss.h"
++
++static irqreturn_t intel_lpss_dummy_irq_handler(int irq, void *data)
++{
++	return IRQ_HANDLED;
++}
++
++int intel_lpss_register_dummy_irq_handler(struct device *dev,
++					  const struct intel_lpss_platform_info *info)
++{
++	int ret;
++
++	ret = devm_request_irq(dev, info->irq, intel_lpss_dummy_irq_handler, IRQF_SHARED,
++			       "intel_lpss_i2c_dummy_handler", dev);
++	if (ret)
++		return ret;
++
++	dev_info(dev, FW_WARN "GPIO might be configured in Direct IRQ mode, apply dummy handler\n");
++	return 0;
++}
+diff --git a/drivers/mfd/intel-lpss.h b/drivers/mfd/intel-lpss.h
+index 6f8f668f4c6f..ae786e6f7371 100644
+--- a/drivers/mfd/intel-lpss.h
++++ b/drivers/mfd/intel-lpss.h
+@@ -42,6 +42,9 @@ int intel_lpss_probe(struct device *dev,
+ 		     const struct intel_lpss_platform_info *info);
+ void intel_lpss_remove(struct device *dev);
+ 
++int intel_lpss_register_dummy_irq_handler(struct device *dev,
++					  const struct intel_lpss_platform_info *info);
++
+ extern const struct dev_pm_ops intel_lpss_pm_ops;
+ 
+ #endif /* __MFD_INTEL_LPSS_H */
 -- 
-Damien Le Moal
-Western Digital Research
+2.55.0
+
