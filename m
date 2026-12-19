@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797723253;
-	b=Mz8XOuRZeusHEyjqquH3Bx3Ghlt3kvLs3FQNVdQDx4x16mfS9Ulu/6lr+vPdlyhZgft8
-	 mp3cPsqf2tL624jngQSYdPOKBzWirE/bc0rYdIrAvy92CORkPVXPdeod5JMGaWQc3WwJd
-	 f0PHX4bw62UFB51csILsoPGtWwi0eJoutNBELOJBm1Rfr6OqJfZ4ZwpA/4ufJ1h9oWOj7
-	 PIZeT55ds63najXQO4H7BJhsz+UV6UVAZIUdAHG012sAePdeacZ2ZjpieaxQBA7J80k0d
-	 q7Nh7WWsUQMfRiYL+sdjhI8EntwHjfqrDEFZtJpnNrbRmtSIFNa4C+cmwBBJwqAkZDA==
+	t=1797723380;
+	b=LnXfEpbCOqPXgxqyzsv9v3dXN/iAu2AvfS7a7m7xZVggL0mqwmGdgrkxtRcMCsyETQfD
+	 1Pwjl9CpmHHBSbjogTgn3bXem9MId7CxvOtithA8vtfu//JAPG/5OGXQsBIh0BcWZejA6
+	 vFTSG8cmik/kosV4gykpoBFnfkeR0rKVWdlmbdoOokfpvXdoqyHOA7cCnVjfz6YdUrc1Z
+	 /D944HEjq8Aopmop08pFz0VplZ9rg75Ia5N715d4UJqKc32fFlHKCyCQe1xQgWpQ5eaIv
+	 Y/6CqAq/ZmJAKrYvmoaLCvLSzbKCRKuPz+oX4z4vS5hjHHX18js5xcdcxQOhXgvjYJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797723253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797723380;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=QqFiMWHML62nlABX7SnxW08go651NJWAxwChwDs7mWY=;
-	b=R+IctaBn3Qf3orL5x44N4Ee70gjfwA4xh/osHlVteB7zvd246GjN2caTgxse6gCvJNw9
-	 MVQxqZLKTq7g5TuBSxcPSVD7W6rZvrXAFBg6zmtGBdwnvfoowlxQKdzisKYBfT8pBH0pg
-	 UkuxIwCPk5JnEh+yfkd5nuZ80zxKtsrweZWST79bXcfTa/9S6mvAgVoNAaTfY2jPbDWL9
-	 /pjldwYH/6dHzrXPTO8Etwj7ECeU77dqE8b8Bp9ivb8GCs7A8diEautz9VNeH8TqU8FTD
-	 fyUBQlQAmyfUVcgGw0sjfaQnQ7DP+siBMhL5AZEGfI9t6xZBkshKUbeiNywJSkEvbbA==
+	bh=Y8bI1kzfni1qW4WUG1gyDxU2GMUOFa2JeNrgSMIvYHg=;
+	b=JfoECRUQuQ/kfZfvKguiFxEtr/jD6T1t3EFVcEiij4rR6f/Yb8Rh9KIHjtgKTBWtHPyM
+	 itK501Rk8UJ8f2N2gqkBe2WbWTy/VZECxAK0o+54EfpzAad/SmbI7hPbS/sFDLl+27Lea
+	 RIvsgtF1J8mvlAX72OpdBV0Nc6YwK1UHS96lMACImC1tpP9LEp6uSY7/e4OGlrpQxFS/G
+	 3YCzwCcsEx4A1vYOaJG4fK9QOJS6ZrIhWsQaKa7bu5PLLLE0PcHBxtXqT5YFY7g4fTJWR
+	 3xbFqXtQ+MfTgtRzx5ujOlIJ2m0aNJwv0XJ8ORi0BCi1/9eHQhDfqdIl0YKuF7sU4VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ix1Kc2TC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2yeVH6F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B99B4606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 23:34:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45FB1606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 23:36:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ix1Kc2TC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1CA51F000D9;
-	Sat, 19 Dec 2026 23:34:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2yeVH6F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 447CE1F000D9;
+	Sat, 19 Dec 2026 23:36:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797723253;
-	bh=QqFiMWHML62nlABX7SnxW08go651NJWAxwChwDs7mWY=;
+	s=k20260515; t=1797723380;
+	bh=Y8bI1kzfni1qW4WUG1gyDxU2GMUOFa2JeNrgSMIvYHg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ix1Kc2TC5/WHNvw80Izik1FLvj/4BFoKmO/dP+VD4GX98WYTBFAf00Nf7mhA2+oSc
-	 PQG0lgkA1YVb3VdhluGX2XkXxSkmF9LNDrvWvQFBcYssamljwCv3+5joAIm98kK5in
-	 CypX+snAvY98qdj0ptVVH7y/aksxXaoR39e8v7Z0QNa4S9R35u7TW/unqgT6JF2GgB
-	 ZbYsxzj66l6j/fO937L0XY+x1p5XW31V0fjHB4hdkHiyKThsYK2ybURuhIaxaDYIxT
-	 kMMQCMTgughg88oB2p4L8a+4BO6H7zwXiAjzAqRwbhpL5+VU0J/69gJlan/MeqSJTd
-	 ph3DduehRq9JA==
+	b=i2yeVH6FORryR+K1RXRj3ZNAg9+1cfCwbrQ6zEsw2+plHRs+q7UyZgGMYeudU3JSe
+	 oajqyH/RBx8+p9wr7w2rD4ErHFlBpYO2Fiea6ZCaTegBPfFJ3yihPcsKn+GpjhUem2
+	 01BFwVatNY//YQJevM4bwzCxC5YezubnYGnLKqZAWxkm+AdwDccVI8Z1OOX/mjgaan
+	 1/89GYrv/gmGksWvJYGbVRS9kQfvaizcnnUCB5wPiHXFj1KyLQyMSAly1YYvQSgAI3
+	 +Ye86iYve5qNmrBorvs1Eie7SjMECW1SiBeclA3WM3e7/2SJTVMBNpnhGzvkGp12d0
+	 lWjSr2n252tLA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Juan Agustin Niccolini <juanagusnicco@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
+Cc: Zhenwen Liang <zhenwenliang@google.com>,
+	Zi Yan <ziy@nvidia.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] tcp: fix IPv4/IPv6 type confusion on receive
-Date: Sat, 19 Dec 2026 18:34:11 -0500
-Message-ID: <20261219233343.3292329-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test before the huge_zero_folio load
+Date: Sat, 19 Dec 2026 18:36:18 -0500
+Message-ID: <20261219233559.3293826-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121950-replica-unbolted-866d@gregkh>
-References: <2026121950-replica-unbolted-866d@gregkh>
+In-Reply-To: <2026121936-dynamic-canary-c624@gregkh>
+References: <2026121936-dynamic-canary-c624@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,122 +64,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+From: Zhenwen Liang <zhenwenliang@google.com>
 
-[ Upstream commit e84bb99b8176a962ac79f64540e25c23efbb72e5 ]
+[ Upstream commit 09462829c7cb71d458fe3214fbf169e15c031adf ]
 
-tcp_v6_early_demux() attaches the found socket's cached input route
-without checking its family. A v4-mapped socket caches an IPv4 route
-and is hashed by its IPv4 tuple, so an IPv6 packet from ::ffff:R to
-::ffff:L whose IPv6 hash collides with that hash gets the rtable and is
-passed to ip_local_deliver(). Later packets in the same receive list to
-that destination inherit the route through the route hint, so IPv4 code
-parses IPv6 headers chosen by the sender.
+With CONFIG_PERSISTENT_HUGE_ZERO_FOLIO=n, mm_get_huge_zero_folio() tests
+MMF_HUGE_ZERO_FOLIO with a plain test_bit() and then loads
+huge_zero_folio, ordered only by a control dependency.
 
-A follower that IPv4 sees as the final ACK of an IPv4 handshake on a
-dual-stack listener creates an IPv6 child that ends up holding an IPv4
-route. Its next transmit reads rt6i_idev past the object and increments
-a per-CPU counter through the value read:
+A reader can see the flag set by another thread of the same mm and still
+load a stale huge_zero_folio value.
 
-  BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020
-  Read of size 8 at addr ff110000127e36d0 by task python3/265
+If that value is NULL, the fault falls back to a normal page. But the
+stale value can also be an old huge zero folio that the shrinker has
+already freed:
 
-Two followers that IPv4 reassembles into a datagram shorter than the
-IPv6 transport offset make skb->len wrap: an ICMP port unreachable then
-quotes 511 bytes from past the received frame to an address the sender
-chooses. Others reach BUG() in __skb_pull() or a NULL pointer
-dereference in ipv6_dup_options().
+    faulting thread                 other CPUs
+    ===============                 ==========
+    loads huge_zero_folio early
+                                    shrinker frees that folio
+                                    sibling thread installs a new one
+                                    and sets MMF_HUGE_ZERO_FOLIO
+    sees MMF_HUGE_ZERO_FOLIO
+    maps the freed folio
 
-The sender must be on the same link and find a colliding tuple. Without
-the hash keys that is about 2^32 candidates, and a half-open ICMPv6
-probe serves as an oracle that tests each one without completing a
-connection. Once a colliding tuple is found, a sender can use it as
-many times as they want.
+The faulting process then maps a freed page, through which it can
+read whatever data the page gets reused for.
 
-A local user who can create a user namespace can skip the search: the
-order of /proc/net/tcp, /proc/net/tcp6 and the tcp_metrics dump gives
-away the keys of its own network namespace. That leak is out of the
-scope of this fix.
+Add mm_flags_test_acquire() and use it for this test; it pairs with the
+full barrier of mm_flags_test_and_set().
 
-tcp_v4_early_demux() can likewise attach an IPv6 route to an IPv4
-packet when ip6_dst_check() ignores the cookie.
-
-Without early demux, the same packets still reach tcp_v6_rcv() when
-::ffff:L is routed locally, as with a transparent proxy's local ::/0
-table or in a user's own network namespace. The established lookup then
-hands them to the v4-mapped socket or its request: a backlogged segment
-is processed by tcp_v4_do_rcv(), and an ACK completing an IPv4 request
-takes the IPv6 branch of tcp_v6_syn_recv_sock().
-
-Fix early demux like commit 5636e6732056 ("udp: do not use a
-cross-family sk_rx_dst in early demux"): only use the cached route if
-its family matches the packet. Drop TCP segments with a v4-mapped source
-in tcp_v6_rcv(): tcp_v6_conn_request() already refuses them on a SYN,
-so no IPv6 connection can have such a peer.
-
-Fixes: 41063e9dd119 ("ipv4: Early TCP socket demux.")
-Fixes: c7109986db3c ("ipv6: Early TCP socket demux")
-Fixes: dcc32f4f183a ("ipv6: weaken the v4mapped source check")
+Fixes: 6fcb52a56ff6 ("thp: reduce usage of huge zero page's atomic counter")
 Cc: stable@vger.kernel.org
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Link: https://patch.msgid.link/20261213065447.56333-1-juanagusnicco@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Adjusted context for the non-static early demux functions in the TCP layer. ]
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261130125301.211855-1-zhenwenliang@google.com
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+[ david: adjust description ]
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Used test_bit_acquire() directly with MMF_HUGE_ZERO_PAGE because the mm_flags_*() helpers are unavailable. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_ipv4.c |  7 ++++++-
- net/ipv6/tcp_ipv6.c | 11 ++++++++++-
- 2 files changed, 16 insertions(+), 2 deletions(-)
+ mm/huge_memory.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 3f42068c61639..b09050bdbb619 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -1849,8 +1849,13 @@ int tcp_v4_early_demux(struct sk_buff *skb)
- 		if (sk_fullsock(sk)) {
- 			struct dst_entry *dst = rcu_dereference(sk->sk_rx_dst);
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index c1a22e6a628e3..952f3389742fa 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -280,7 +280,11 @@ static void put_huge_zero_page(void)
  
--			if (dst)
-+			/* IPv6 sockets carry LOOPBACK4_IPV6 as their IPv4
-+			 * addresses, so one can be found here with an IPv6 dst.
-+			 */
-+			if (dst && dst->ops->family == AF_INET)
- 				dst = dst_check(dst, 0);
-+			else
-+				dst = NULL;
- 			if (dst &&
- 			    sk->sk_rx_dst_ifindex == skb->skb_iif)
- 				skb_dst_set_noref(skb, dst);
-diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 8fac727f7061c..02cfde70ec0e2 100644
---- a/net/ipv6/tcp_ipv6.c
-+++ b/net/ipv6/tcp_ipv6.c
-@@ -1602,6 +1602,12 @@ INDIRECT_CALLABLE_SCOPE int tcp_v6_rcv(struct sk_buff *skb)
- 	th = (const struct tcphdr *)skb->data;
- 	hdr = ipv6_hdr(skb);
+ struct folio *mm_get_huge_zero_folio(struct mm_struct *mm)
+ {
+-	if (test_bit(MMF_HUGE_ZERO_PAGE, &mm->flags))
++	/*
++	 * Paired with the full barrier of test_and_set_bit().
++	 * The flag implies huge_zero_folio is visible.
++	 */
++	if (test_bit_acquire(MMF_HUGE_ZERO_PAGE, &mm->flags))
+ 		return READ_ONCE(huge_zero_folio);
  
-+	if (unlikely(ipv6_addr_v4mapped(&hdr->saddr))) {
-+		__IP6_INC_STATS(net, NULL, IPSTATS_MIB_INHDRERRORS);
-+		drop_reason = SKB_DROP_REASON_IP_INHDR;
-+		goto discard_it;
-+	}
-+
- lookup:
- 	sk = __inet6_lookup_skb(net->ipv4.tcp_death_row.hashinfo, skb, __tcp_hdrlen(th),
- 				th->source, th->dest, inet6_iif(skb), sdif,
-@@ -1846,8 +1852,11 @@ void tcp_v6_early_demux(struct sk_buff *skb)
- 		if (sk_fullsock(sk)) {
- 			struct dst_entry *dst = rcu_dereference(sk->sk_rx_dst);
- 
--			if (dst)
-+			/* An IPv6 socket can cache an IPv4 dst. */
-+			if (dst && dst->ops->family == AF_INET6)
- 				dst = dst_check(dst, sk->sk_rx_dst_cookie);
-+			else
-+				dst = NULL;
- 			if (dst &&
- 			    sk->sk_rx_dst_ifindex == skb->skb_iif)
- 				skb_dst_set_noref(skb, dst);
+ 	if (!get_huge_zero_page())
 -- 
 2.53.0
 
