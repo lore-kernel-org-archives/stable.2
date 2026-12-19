@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797681951;
-	b=npuX36/yp4oEYaha+rUrRwAbTHW32xJmZ/X4vk8/Oy4oAJ6wbxd9Y/ZIfxIqRielSvl+
-	 uWa+j6/oOtOw+xqhpAjQgzY64U/iu6y3CuUCErAohs2YtrFdaWWIs8eLosxkLuZe7i1jw
-	 88gKhGNwio6DLmo5iLqAmhuWPmPSI+LLCKUbwaJcwITInVuydH/ciAZiY9EqSP3DU+IRn
-	 vLZCCs2QnqleppIkFj916KHBiqjj88IUBOgXpP1QexwvdYrmNqSIggOPTHo5xoLSMrXy0
-	 MVLIlxoVN8p+b5T1ESk4KPZWI9OQnzdE3jocDEXafARkboZDpyohRpsyEohMFN6catQ==
+	b=xVZcuErfFPl7BbwCYRLfYgclyC7IykC17xRNIfeKyJLFri5R1U/aFooZRL90bqYuLW3d
+	 jA/fH/jgyV3Jd5BBc7ScnzRgZBmSR/pu1yj6+1mo/RQvIoAFX0YBsAUIJUdUplDaYh6n+
+	 oaUcATfG7oesTJji8eZDmrXFHlElpWt1a3SsqIKBlJHL8C3eVrJVvkYkAdFc7ctn3hFIJ
+	 InfgrSn4S8N094BYnTXk0otkQXd01uZJDpdZaMVrnnM4IlYheIisOstPrMNDZ2Tv9Do69
+	 0wQ/lZWlrXah5AxzrQ0parhhQQ3tQAQ+C6I8LFXzYpcOhYcqBqjLaqbEfdo2t/8H55Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797681951;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=PFr8UY7jYvB+6F3XnVYrQsMyng7Ld13bGwVJNsT6Dj8=;
-	b=zuIa6yP4uK+WDzu1elW+8O4tiyVkTqNMiYqX8czxJy97I2HOgYrYJUfSggh/PjmBKG6s
-	 bBKJ6LkgdOG2mF8KDmq7zJrzcBMgFF9yi8KG/0dL7QJ7TwaeK7a17BEpwUYsJWE3qFIqq
-	 iofimVpvgkg031JTb/XGOD6tEoaX5i7niOuCNt6GoRvPBk5DX+vciL8VSc+jk8/csOhF7
-	 IuPGw7we2s3wlQBTyGPIU97Lk5FaLyd3F11MuWV4UtrCxxzs9MvO47EY4mNN3TdTHtuFs
-	 Y/JPf78a9bljtrygDWG2UwM/YZY0r8rK9O80ESBxfOh+vjah1csJnbTsq4PfTz7NI9Q==
+	bh=3DJ66cGW5Uk1ezwXJ1Y42+VgvHCvLJJYIFC4afzdb68=;
+	b=o7LrXNMWFEIZkOE6jc0gVHqKejrRrp6q5pyjTfvVMTSZUYKqDkvcQbkpLw+Ph69vIzhN
+	 Y+rtUoJVwte3H+x7cw+cFhWa0cdwARMuwA4023pHIpEU+oF5e3So5Eb/PnpNFD2Ba8X4n
+	 PG/Bum1xifGVn/9Qw3SsedMzmU2lm/Bg2NGAYG60jPYz3sbHj4k8ppsUsVFmRia1E0tRY
+	 rLIdn0qbCRE8jmPRH2g2siBaAO7mJvKlLRPA6AEmln44d1r4s+Er40MMsLQUvfi+HJ05I
+	 7dzVh1rnmsKlL89iFTRDyYlfS/ZQjXs6t5VRNVFfhVJ6Mr/aWZ8FGsjC10WNXkQVadA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMLWrmZF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QygFceTG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 464E960A262C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A9D60A2636;
 	Sat, 19 Dec 2026 12:05:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMLWrmZF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22D9D1F000DB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QygFceTG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C84A1F000DC;
 	Sat, 19 Dec 2026 12:05:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797681951;
-	bh=PFr8UY7jYvB+6F3XnVYrQsMyng7Ld13bGwVJNsT6Dj8=;
+	bh=3DJ66cGW5Uk1ezwXJ1Y42+VgvHCvLJJYIFC4afzdb68=;
 	h=Date:From:To:Cc:Subject:References;
-	b=kMLWrmZFP/0Y8MYv6KHM5F55xM5HPg0EuhY6nI2RI553EzUC2JAZUzltjzXFex9gz
-	 JXjkRTTbrM49iCnT7psYgjmt+lTr6nSc0s8lV45vPKLWV+VVbdGCi6yQh1g1OKdHqu
-	 JLV5vXXqUDuEjQpUASxRCcK6yRgyqZPaDtzTdAORLdUbkzPTTmXbu0JthoZcCvlcXE
-	 WUZD7vztZvkDDcpY13wqB4lm1K1Uf+eIKkwZEcwdAEz6jvbArL9yPdN+aEunnzbu0M
-	 5CQZzez8K4tRZHjSjt75Q2bu4IwRPStMhp6t/Y3idVuxk8xa7cbX5bdGOLDreHbpyx
-	 XpV/ieZmqntcA==
+	b=QygFceTG28NB2QFNnRxJTc4D3m1SjL05/ojsTWUnUOMkcig5fV8OvoYZniKG5NXQs
+	 4v2ymplapFm1ldWehaJpkZvTpb/8gECgoMEWT12IMIy114sB6QmBJ/3wHIcJDsrwc/
+	 wRGhEsfWp2DPyZBVqzO9r9XjrNHSXw4xIFpx8Esi61Fmy5GJLD2Ubg9M6AhW/sNXJn
+	 +TdlasTDcXzqjhHDbeCbNpZCzeCkhncKSNf9bCz3RYDZHrBELesAovzQWz+sPdTvIH
+	 ci9StvrI0Z7E2vPcumycwPrtn3PX4b0D4D85uI714v7uU2YceRYb7thBr9hnLxemoA
+	 FdibZY21xoozA==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xetCA-00000006Mln-1uv2;
+	id 1xetCA-00000006MmN-2n6C;
 	Sat, 19 Dec 2026 07:05:50 -0500
-Message-ID: <20261219120550.281161738@kernel.org>
+Message-ID: <20261219120550.477544967@kernel.org>
 User-Agent: quilt/0.69
-Date: Sat, 19 Dec 2026 07:05:32 -0500
+Date: Sat, 19 Dec 2026 07:05:33 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
@@ -53,7 +53,7 @@ Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
  Mark Rutland <mark.rutland@arm.com>,
  stable@vger.kernel.org
-Subject: [for-next][PATCH 08/16] tracing: Roll back soft-mode refs on register failure
+Subject: [for-next][PATCH 09/16] tracing/trigger: Roll back trigger-mode refs on register failure
 References: <20261219120524.122461600@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -68,25 +68,15 @@ Content-Type: text/plain; charset=UTF-8
 
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-In __ftrace_event_enable_disable(), when enabling an event in soft mode
-(soft_disable == 1), file->sm_ref is incremented,
-trace_buffered_event_enable() is called, and
-EVENT_FILE_FL_SOFT_DISABLED_BIT is set before calling
-call->class->reg(call, TRACE_REG_REGISTER, file). If reg() fails, none of
-these soft-mode updates are rolled back.
+In trace_event_trigger_enable_disable(), when enabling trigger mode,
+file->tm_ref is incremented and EVENT_FILE_FL_TRIGGER_MODE_BIT is set
+before calling trace_event_enable_disable(file, 1, 1). If that call
+fails, file->tm_ref and EVENT_FILE_FL_TRIGGER_MODE_BIT are left leaked.
 
-Leaking trace_buffered_event_ref permanently pins the per-CPU temporary
-event pages, and leaking file->sm_ref allows a subsequent soft-mode enable
-on the same file to bypass TRACE_REG_REGISTER via the refcount fast path
-(sm_ref > 1). Moreover, if the event is later enabled and the trace
-instance is removed, event_trace_del_tracer() sees a stale sm_ref > 0,
-skips TRACE_REG_UNREGISTER, and frees trace_event_file while it is still
-linked to the event, causing a use-after-free.
-
-Deferring trace_buffered_event_enable() until after call->class->reg()
-succeeds also avoids per-CPU page allocation and IPI/RCU teardown under
-event_mutex on failure; trace_event_buffer_lock_reserve() safely falls
-back to __trace_buffer_lock_reserve() when trace_buffered_event is NULL.
+This leak allows a subsequent trigger registration on the same file to
+bypass trace_event_enable_disable() (and TRACE_REG_REGISTER) via the
+refcount fast path (tm_ref > 1), leaving a trigger attached to an
+unregistered event.
 
 Reproducer (using trace-events-sample module to fail register_fprobe()):
 
@@ -96,84 +86,49 @@ Reproducer (using trace-events-sample module to fail register_fprobe()):
   rmmod trace-events-sample
   mkdir instances/B
   echo 'traceon' > instances/B/events/fprobes/testfp/trigger
-  cat instances/B/events/fprobes/testfp/enable
-  modprobe trace-events-sample
-  echo 1 > instances/B/events/fprobes/testfp/enable
-  rmdir instances/B
-  sleep 2
-  echo > dynamic_events
+  echo 'traceon' > instances/B/events/fprobes/testfp/trigger
 
 Before:
-  1) After the failed trigger write (-ENOENT),
-     `cat instances/B/events/fprobes/testfp/enable` prints:
-       0*
-  2) `rmdir instances/B` skips TRACE_REG_UNREGISTER due to stale
-     sm_ref == 1 and frees trace_event_file while it is still linked to
-     testfp, causing a use-after-free when sample_timer_cb fires and
-     leaving `echo > dynamic_events` failing with -EBUSY.
+  After the first failed trigger write (-ENOENT), the second
+  `echo 'traceon' > .../trigger` bypasses TRACE_REG_REGISTER via
+  tm_ref > 1 and erroneously succeeds (exit status 0).
 
 Expected:
-  1) After the failed trigger write (-ENOENT),
-     `cat instances/B/events/fprobes/testfp/enable` prints:
-       0
-  2) `rmdir instances/B` cleanly unregisters testfp before freeing
-     trace_event_file, and `echo > dynamic_events` succeeds with no
-     warnings or use-after-free.
+  Both `echo 'traceon' > .../trigger` writes fail with -ENOENT.
 
-Defer trace_buffered_event_enable() until after registration succeeds,
-and clear EVENT_FILE_FL_SOFT_DISABLED_BIT and decrement file->sm_ref on
-registration failure.
+Clear EVENT_FILE_FL_TRIGGER_MODE_BIT and decrement file->tm_ref when
+trace_event_enable_disable(file, 1, 1) returns an error.
+
+Note that until the following hist and eprobe patches are applied,
+event_hist_trigger_parse() (see commit 92383cef6679 ("tracing: Undo the
+registration when enabling the histogram trigger fails")) calls
+event_trigger_unregister() on failure and enable_eprobe() ignores
+registration failure, both of which can underflow file->tm_ref and
+file->sm_ref.
 
 Cc: stable@vger.kernel.org
-Fixes: 1cf4c0732db3 ("tracing: Modify soft-mode only if there's no other referrer")
-Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
-Link: https://patch.msgid.link/20261217011654.75655-4-mhiramat@kernel.org
+Fixes: 85f2b08268c0 ("tracing: Add basic event trigger framework")
+Link: https://patch.msgid.link/20261217011654.75655-5-mhiramat@kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- kernel/trace/trace_events.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ kernel/trace/trace_events_trigger.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 7703fd1a203a..1018ed8f83ee 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -884,12 +884,8 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
- 		 */
- 		if (!soft_disable)
- 			clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT, &file->flags);
--		else {
--			if (atomic_inc_return(&file->sm_ref) > 1)
--				break;
--			/* Enable use of trace_buffered_event */
--			trace_buffered_event_enable();
--		}
-+		else if (atomic_inc_return(&file->sm_ref) > 1)
-+			break;
- 
- 		if (!(file->flags & EVENT_FILE_FL_ENABLED)) {
- 			bool cmd = false, tgid = false;
-@@ -922,6 +918,11 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
- 						  &file->flags);
- 					tracing_stop_tgid_record();
- 				}
-+				if (soft_disable) {
-+					clear_bit(EVENT_FILE_FL_SOFT_DISABLED_BIT,
-+						  &file->flags);
-+					atomic_dec(&file->sm_ref);
-+				}
- 				pr_info("event trace: Could not enable event "
- 					"%s\n", trace_event_name(call));
- 				break;
-@@ -931,6 +932,9 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
- 			/* WAS_ENABLED gets set but never cleared. */
- 			set_bit(EVENT_FILE_FL_WAS_ENABLED_BIT, &file->flags);
- 		}
-+		if (soft_disable)
-+			/* Enable use of trace_buffered_event */
-+			trace_buffered_event_enable();
- 		break;
- 	}
- 
+diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
+index a2487ad7fef8..af68ded77445 100644
+--- a/kernel/trace/trace_events_trigger.c
++++ b/kernel/trace/trace_events_trigger.c
+@@ -610,6 +610,10 @@ int trace_event_trigger_enable_disable(struct trace_event_file *file,
+ 			return ret;
+ 		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
+ 		ret = trace_event_enable_disable(file, 1, 1);
++		if (ret < 0) {
++			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
++			atomic_dec(&file->tm_ref);
++		}
+ 	} else {
+ 		if (atomic_dec_return(&file->tm_ref) > 0)
+ 			return ret;
 -- 
 2.53.0
