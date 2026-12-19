@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797710760;
-	b=UCqQKGDTDD2UA8VpyhQTbmJt0UamR10gzgyEAq+NOqdqi9YXy08SBjN+s/NDUbZY8Tts
-	 2Nzi3ismK3Oc7KNMzFQMDpJbtT9xEuwwrdwImUEBn+RO4WTdUKpZFbtYq0gvXfSEwOUG5
-	 iKmNzmDdN2FcmkzHkET9AW9gnrkGv/xMNoVR0W0gxq8G0kH2jueMY24FNoBir/fPkhgmt
-	 G5QHV/Ob3f6vMZMdkj6VYVtXGITK7xV6VTGgYV3+5gG/JVtpAyycBJscfLiIZM/eoJp5N
-	 5fOKGbGWlSQmiyZourqnhnsYBkds4ZVQgLHH/5L42yAOQsofxq5Fp22Vy4PP71PpnkA==
+	t=1797710799;
+	b=Q8U01yRPTPshKORJZszbbECZs9ec0I3GrvkmOpuwEehJoSTpOSt3MZ5gHTQ99Pcm1xMu
+	 Aozp/qYH0tKry+9RuNAk1jZQqfvRWZO+jSTOaXNQGN5Tqk5DxaTagQV9UG/2/qryNqhja
+	 1NORJkJkIytiyCyag5isB1sggAIL1VFOW9swMqDgrBUJb+auqvjls05DdI4yuokSXn9v5
+	 2o84Cs80xXlVoxgr6ulnPrn8otpLHO7+GB2APrXKHnjkUGy9tBjvtTgrHMHzMgo/mt84L
+	 HbyAZNBTRUKCvlxw1F0DveaLlF8koihwuFTKZhzd5qLTaEOzBSzjnCXKCmw/jWTBz6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797710760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797710799;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PY8al4JWn6FSeuyLcccN7Z3kbOtL7wWtsbDX9p4d1Ho=;
-	b=n8CEnVXfBmpF5G3zpndEFnJkbODvYBF5GL1atG4MIMD1/RgedAC5Alb7LfTiPPrQ/4AA
-	 kQp5NzkxaAY5eqR4HmT+Q4Ikbl6/LP6k+9r51WJotqt1DOrYLK7NVnmb+AC58JwvFNx2Y
-	 UOAXkYDflv9O2Qt5qNR/HJi3u7OCZDp4f7IlkYDmkDO298SPMrX7dMB1mqsfHNk9WaY5C
-	 hpPR3I9wxFzMRA1j/DDjgdmbuAwc2tksSYjbTUjccBc7Jj0Cf/jz47VwEFFHRjWgb4tFz
-	 yCVVPOZY/fekNdIbD8Suemlb1IERkzbCttymVZ8iuD8PoTd0lGa8UIDUhBdR1gf0zaA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hUum/wFwzqReSMH4FLuxEG1vgKYnVtUarLriyyRoIhI=;
+	b=b5Pgl5oRaQvTeU14FNGPgTjRfon58L/evrzpeaCI3eaaybNZqw7LdRePIn7+TyCMFD+D
+	 yEtcgP6c2spy+awrM1P84baTVoa0DKgWJ5c82vLgDnkFzWlUFlnbGDKqXoCaDGIdoP7EL
+	 Bm7i9K3BQ/YqGHmCYk1hAuSNKWMeeuH4O+nFbuNbcK4V+MfGzYepV9nv923Mly5FHZfwd
+	 LdIzMBb2rN2dtUzjEGrTKFsLO48fHKOY0/HJ/CcYRDhX/Lmfjj+9mazjUDmA7dTVMVoWh
+	 zHTXq6nWY3Q/v9dmy1QpwwGHP9SX40/wUUxtyn4al6bu+PnmHUviN/9bdLILJC0fWcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgeNITL7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRpaKU0N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD20606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 20:05:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD87E606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 20:06:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgeNITL7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3601F000D9;
-	Sat, 19 Dec 2026 20:05:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PRpaKU0N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A46D41F000D9;
+	Sat, 19 Dec 2026 20:06:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797710759;
-	bh=PY8al4JWn6FSeuyLcccN7Z3kbOtL7wWtsbDX9p4d1Ho=;
+	s=k20260515; t=1797710799;
+	bh=hUum/wFwzqReSMH4FLuxEG1vgKYnVtUarLriyyRoIhI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NgeNITL7g+2R2RRwlEAn3bl5iEvwp0TeOiXwfcyYUkH9BscMxHBUDXqqtXSu2eb64
-	 gzIIvkaWmgGb1IASLc9t196lAN/BkotIBjtAi7RjlhcwYkS3K+k8kCYH6pGB0ZSRHV
-	 McSLe2nzYEvforG5MiDsRzTBPHghABD2eYEb+RBLp33KSriWVvZV3BN4k/sgoTWmSe
-	 RZSPppH856+PxqQGggoACYo44NUhMjBlqs/H9ImctMM5f2DTUdDeb/18UcLMsZPoMZ
-	 Jplj1840PyH9NPjGbXSkr3c6QTeRs+VlotYnY+qbWJkxcNYxQDeZGXEJiSYAlhUgd3
-	 ZpAWzTt5Hnxug==
+	b=PRpaKU0Np+hP5418Sf9ZVW2Co4QjUoqBvTU5HJJdlkT521LXGX5UVdKzY7H+ygFnW
+	 eQBNh1sD6s9AjSkqpvvJVzgJ74Q+g3qoBxlD48ISjG/aptifMzpbllbvVACajJgPjn
+	 /yq0NNgb3VM3JMi/NYEY+IrxfnegONHEs7xz8JaUpZYXoN+l0+VdbfTG7luxiRACfb
+	 OOWRhu631Waz14FlwsvuFA8W1zr9O36CWnXej9//Rin4aKS2kO9I0qM0uZVm0AesIm
+	 pMBy3pQg6/iopV7kYYi6ONnwTDS3ZoiCN/s+93G/FIElN+jlptLm6tEjHabIHekxUj
+	 d8VmYgP3L3Yfg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Guenter Roeck <linux@roeck-us.net>,
+Cc: Amir Goldstein <amir73il@gmail.com>,
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Giuseppe Scrivano <giuseppe@scrivano.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] hwmon: (aspeed-pwm-tacho) init cooling device before publishing
-Date: Sat, 19 Dec 2026 15:05:58 -0500
-Message-ID: <20261219200545.1789394-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] ovl: compare lower idmaps by their mappings
+Date: Sat, 19 Dec 2026 15:06:37 -0500
+Message-ID: <20261219200611.1745035-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121954-delirium-carnation-4051@gregkh>
-References: <2026121954-delirium-carnation-4051@gregkh>
+In-Reply-To: <2026121956-jaws-porcupine-493e@gregkh>
+References: <2026121956-jaws-porcupine-493e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,74 +63,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+From: Amir Goldstein <amir73il@gmail.com>
 
-[ Upstream commit cdf37e29ae89ac756edc7ce3e4ac60224de6f3cc ]
+[ Upstream commit 2eaf29389c66ce87d08ddd3e23357e0809235a4f ]
 
-aspeed_create_pwm_cooling() publishes the cooling device to the thermal
-core with devm_thermal_of_child_cooling_device_register() before assigning
-cdev->priv and cdev->pwm_port.  The registration reaches
-thermal_cooling_device_add() and completes device_add(), so
-/sys/class/thermal/cooling_deviceN/cur_state becomes writable while
-cdev->priv is still NULL: cdev is a zeroed devm allocation
-(devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
-to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
-dereferences cdev->priv to store the fan control value and crashes:
+With index=on or nfs_export=on, overlayfs fails the mount if two lower
+layers on the same filesystem have different idmaps.  It compares the
+idmap objects, but every mount_setattr(MOUNT_ATTR_IDMAP) call allocates
+a new idmap object, even for the same user namespace.  Container
+runtimes, such as podman with --userns=auto, idmap each lower layer
+with its own mount_setattr() call, using the same user namespace, so
+their mount now fails, although all the layers map the same ids.
 
-  BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
-  Write of size 1 at addr 000000000000004e by task sh/81
+Add mnt_idmap_equal(), which compares the uid and gid mappings of two
+idmaps, and use it to compare the lower idmaps.
 
-  Call Trace:
-   aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
-   cur_state_store+0xe1/0x140
-   kernfs_fop_write_iter+0x1f3/0x2b0
-   vfs_write+0x5fd/0x7d0
-   ksys_write+0xc9/0x160
-
-The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
-pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
-uninitialized priv pointer.
-
-Move the two assignments ahead of the registration call.  They depend
-only on the function arguments, not on the registration result, and no
-failure path between them needs to undo them, so this only removes the
-window without changing any other behavior.
-
-Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
+Fixes: 720f40c05b27 ("ovl: reject different lower idmaps on the same fs")
+Closes: https://github.com/podman-container-tools/podman/issues/30442
+Cc: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Link: https://patch.msgid.link/20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Retained devm_thermal_of_cooling_device_register() instead of devm_thermal_of_child_cooling_device_register(). ]
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Link: https://patch.msgid.link/20261208100808.1221072-2-amir73il@gmail.com
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Reviewed-by: Giuseppe Scrivano <giuseppe@scrivano.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: replaced the unavailable is_valid_mnt_idmap() helper with direct comparisons against nop_mnt_idmap and invalid_mnt_idmap ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hwmon/aspeed-pwm-tacho.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ fs/mnt_idmapping.c            | 38 +++++++++++++++++++++++++++++++++++
+ fs/overlayfs/super.c          |  2 +-
+ include/linux/mnt_idmapping.h |  1 +
+ 3 files changed, 40 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hwmon/aspeed-pwm-tacho.c b/drivers/hwmon/aspeed-pwm-tacho.c
-index 4c62487336db0..13a0d90fa93ae 100644
---- a/drivers/hwmon/aspeed-pwm-tacho.c
-+++ b/drivers/hwmon/aspeed-pwm-tacho.c
-@@ -841,14 +841,14 @@ static int aspeed_create_pwm_cooling(struct device *dev,
- 	}
- 	snprintf(cdev->name, MAX_CDEV_NAME_LEN, "%pOFn%d", child, pwm_port);
- 
-+	cdev->priv = priv;
-+	cdev->pwm_port = pwm_port;
+diff --git a/fs/mnt_idmapping.c b/fs/mnt_idmapping.c
+index 7b1df8cc2821d..0cb1485b1a866 100644
+--- a/fs/mnt_idmapping.c
++++ b/fs/mnt_idmapping.c
+@@ -334,3 +334,41 @@ void mnt_idmap_put(struct mnt_idmap *idmap)
+ 		free_mnt_idmap(idmap);
+ }
+ EXPORT_SYMBOL_GPL(mnt_idmap_put);
 +
- 	cdev->tcdev = devm_thermal_of_cooling_device_register(dev, child,
- 					cdev->name, cdev, &aspeed_pwm_cool_ops);
- 	if (IS_ERR(cdev->tcdev))
- 		return PTR_ERR(cdev->tcdev);
++static bool uid_gid_map_equal(const struct uid_gid_map *a,
++			      const struct uid_gid_map *b)
++{
++	u32 nr_extents = a->nr_extents;
++
++	if (nr_extents != b->nr_extents)
++		return false;
++	if (nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
++		return !memcmp(a->extent, b->extent,
++			       nr_extents * sizeof(a->extent[0]));
++	return !memcmp(a->forward, b->forward,
++		       nr_extents * sizeof(a->forward[0]));
++}
++
++/**
++ * mnt_idmap_equal - check whether two idmappings map the same ids
++ * @a: the first idmapping
++ * @b: the second idmapping
++ *
++ * Each idmapped mount created by mount_setattr() gets its own copy of the
++ * idmapping, so two mounts idmapped with the same user namespace have
++ * different idmapping objects.  Compare the mappings themselves.
++ *
++ * Return: true if @a and @b map the same ids, false otherwise.
++ */
++bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b)
++{
++	if (a == b)
++		return true;
++	/* The nop and invalid idmappings have empty maps */
++	if (a == &nop_mnt_idmap || a == &invalid_mnt_idmap ||
++	    b == &nop_mnt_idmap || b == &invalid_mnt_idmap)
++		return false;
++	return uid_gid_map_equal(&a->uid_map, &b->uid_map) &&
++	       uid_gid_map_equal(&a->gid_map, &b->gid_map);
++}
++EXPORT_SYMBOL_GPL(mnt_idmap_equal);
+diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+index 70f2a750ae3df..0aa4e010926eb 100644
+--- a/fs/overlayfs/super.c
++++ b/fs/overlayfs/super.c
+@@ -1069,7 +1069,7 @@ static int ovl_get_layers(struct super_block *sb, struct ovl_fs *ofs,
  
--	cdev->priv = priv;
--	cdev->pwm_port = pwm_port;
--
- 	priv->cdev[pwm_port] = cdev;
+ 			if (!fs->lower_idmap) {
+ 				fs->lower_idmap = idmap;
+-			} else if (fs->lower_idmap != idmap) {
++			} else if (!mnt_idmap_equal(fs->lower_idmap, idmap)) {
+ 				pr_err("lower layer '%pd2' conflicts with idmap of another lower layer on the same fs, mount with '-o index=off,nfs_export=off' to override.\n",
+ 				       l->path.dentry);
+ 				iput(trap);
+diff --git a/include/linux/mnt_idmapping.h b/include/linux/mnt_idmapping.h
+index b1b219bc34224..89d274d1421fd 100644
+--- a/include/linux/mnt_idmapping.h
++++ b/include/linux/mnt_idmapping.h
+@@ -118,6 +118,7 @@ int vfsgid_in_group_p(vfsgid_t vfsgid);
  
- 	return 0;
+ struct mnt_idmap *mnt_idmap_get(struct mnt_idmap *idmap);
+ void mnt_idmap_put(struct mnt_idmap *idmap);
++bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b);
+ 
+ vfsuid_t make_vfsuid(struct mnt_idmap *idmap,
+ 		     struct user_namespace *fs_userns, kuid_t kuid);
 -- 
 2.53.0
 
