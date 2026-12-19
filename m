@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712581;
-	b=5egJIprDgHVFbFm5tfqX4+aCC9hQbQzQla2fEN/OE0cXSbPo19gOQ6RnBfHk9yFxaip6
-	 IVIM0yCzEVLTrzzzg7ET1WdXIXl6j2UPscKEkjv1Kr+UZvHlAM3QwAhJ/fYaMbb+Y5GrW
-	 3ATuYzViYrJPKJe7eWQ5t2Ea+OqnTX/V+El0tk6Sl+xby04GCRXbQR6Tl4t87+fCW0pmI
-	 fT6Y8g22x393ldMsmOLB1lOB6e850ojeIZcn1sqJ16D8/VSvQkuQ4Y9BbhUIASWE6YdXp
-	 +J6peki6gj4CFTbd8bXEV7qcpejPuOcX3resFAD8vXEpnd6m+3aOXpaHrg7TJW1eURw==
+	t=1797712582;
+	b=Lrt6ikZ0kP1zY7Xw2FjoVWOFqHbZE0sfWukH+aHBX6CRiisPInGJvcCHCFnLV2zTE5IY
+	 AO+jrqyAmPv7TP0SehrAobfUNX+XvWinvuw8xRALBKAzVS0ObHePcUP9g34yyQAokq4QO
+	 ajI2y7IGgLkm5+7ydSGgqEZ/ESYhvjSZyAZDgrBmUvpjMRW8ehoRkBz+HBMGKNf04LQ/m
+	 qraBWAlM0tGBOm+rPlAOLZnkiFs7WMo36POJzWJaFgjyxxT60HSUyD9MoZPDLiu3qNXOk
+	 CBM19zi1mq6xv7Xbwjz4C8a7cRbfO2/crUQPxhvaiuR1YrcWhQjNYaZK0iOiQcOr5eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712582;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=E7tNKhCCyDKaGNN0vk7n0ZhRQVdCOhNo/vJr67cdxH8=;
-	b=BWG1ygMCnRhr2OhiYU+wixAhNYboNPkz3Slo+fUwndQgYXZtA0m2Es8k6dzJhtWiX/tZ
-	 2cQD6KuSI4ilBrNdwF8up7AbEQinZuU/GczL8oDRijx7ir2Yo/RzhqK8GHwyJtbO0mZSr
-	 62sGni9XV+rg57Htn7tspAE0dtWxIcEnf5glj55i2xo/NnM/oDa1qOOZ8HCycPLBrZbIx
-	 dsM8R9lA0Ye8xCTOtdYuTo5CrcnnB+Q6zBklfAokYwm6000+6k45G+NpYjXBLWif0OdoP
-	 0lEtmHsAiXHwOinTju6aZJfrQrsm50RD0v0CM1JUwT3RPd6k9NDB1LhNZmuzUl92ewg==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GN7Nz43B0Yl9LlsC2zDPz8zgpiQU+i6z2IPNThrIMww=;
+	b=zL7Cl02pGSoOLOJgttcJ589wVxl+9zOXw8+7NR2ZzRhBTPmIzzLUk7uyhQN3qLTvrNaY
+	 VFF8TMEuA3p7We5Sidu65BlYD71iENORJsfVZgkYog0zmajhVx8gslR4tKsnRRLD3hmTD
+	 4j00CM/jKeCDHao0RtCPvojeWUBb83KPTvucoa4ZUIabqribhowSg0Bf5wgwPgIJ5y58a
+	 Z3GHwbbTVuVQswgV4hj/yDFL3ImT3/zHDACBB9+HaPQeB7t4WOTQnaYaqoFc7htazTZtX
+	 N8sdiTSWePDuy2k70PyefP6gbqJTSvWZU7gaxmzqeN3/YjO1zanfImV8ADGQ9Mb+91w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAZob3Fn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lpp2kdAI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E704A606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 20:36:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3670606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 20:36:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAZob3Fn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2418F1F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lpp2kdAI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10B721F000DB;
 	Sat, 19 Dec 2026 20:36:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797712580;
-	bh=E7tNKhCCyDKaGNN0vk7n0ZhRQVdCOhNo/vJr67cdxH8=;
+	s=k20260515; t=1797712581;
+	bh=GN7Nz43B0Yl9LlsC2zDPz8zgpiQU+i6z2IPNThrIMww=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hAZob3FnFj9FMQnuEBxtDltnHtMI4EeHc1DlYa/jkTldjMNtek20/j81RoQnOndmF
-	 RFcU+NfAQ9QZct3HpzAfx2fQ3JpAaOYbNPFKBfD/Q4pY9dYLIfg/AzCXMYtnAyjN1n
-	 8S/t7Dvge/grNxeam6XqO9LwRWE8LlaITemlMC2htIrFeHyG912U/f3eqLDE8X70++
-	 SxL8TBZmEfQKLOqKIO6UegjKCygKAE2l1yVH7wYHgtupXuRjuxZo1440pU3ikckXBN
-	 rE5wMtqPLgUKFOUOyybTW4iaQfd3KuBh6QZL/2YpqtXoPuAXYL7BZVTsg1cbdsqbiR
-	 9WmfDAc4Th/mw==
+	b=Lpp2kdAIQvYBqbpxY39plZckh7XtmM9OfgOWoX/SkSTwjiuwTqit6OHy8JCsTkFVh
+	 xyZilYGk8G42PdOLl/H5U5hJs/w+z2hJUrkxDtjzN3nZ0mdlFsWxZR2Ma55rtnJZgE
+	 LmrdUJrCdpPSd3hIBU3imTtNfPhcqHhxWc0mHLGBaWno37F6HpQy/c4wK2uGyzIJta
+	 X9Te58Qc/BbklK1EYy9ZQqLaFg6Y3SAN1755ywInnlo0uH+Lqdrqzcy8NdUlOA73iW
+	 qxZGbAJ2zZKzSCppG7fljlEjf6mrabODD/HIUOcn6u7HynCGt/ZYUwKEKyzfxQxdA9
+	 XubmwmNMRT6hg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: "Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
+Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Kosina <jkosina@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 3/8] include: device.h: Add named device attributes
-Date: Sat, 19 Dec 2026 15:36:12 -0500
-Message-ID: <20261219203609.1965468-3-sashal@kernel.org>
+Subject: [PATCH 6.18.y 4/8] driver core: Add low-level macros for device attributes
+Date: Sat, 19 Dec 2026 15:36:13 -0500
+Message-ID: <20261219203609.1965468-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219203609.1965468-1-sashal@kernel.org>
 References: <2026121944-freedom-enjoyably-0210@gregkh>
@@ -62,130 +61,155 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+From: Thomas Weißschuh <linux@weissschuh.net>
 
-[ Upstream commit 1b891f4c852817b3afd231712ab7e171932e1eb1 ]
+[ Upstream commit 56e733f78c223032368e500af58402840a56e243 ]
 
-Adds DEVICE_ATTR_[RW|RO|WO]_NAMED macros for adding attributes that
-reuse the same sysfs name in a driver under separate subdirectories.
+For the upcoming constification of device attributes the generic
+__ATTR() macros are insufficient.
 
-When dealing with some devices it can be useful to be able to reuse
-the same name for similar attributes under a different subdirectory.
-For example, a single logical HID endpoint may provide a configuration
-interface for multiple physical devices. In such a case it is useful to
-provide symmetrical attribute names under different subdirectories on
-the configuration device. The Lenovo Legion Go is one such device,
-providing configuration to a detachable left controller, detachable
-right controller, the wireless transmission dongle, and the MCU. It is
-therefore beneficial to treat each of these as individual devices in
-the driver, providing a subdirectory for each physical device in the
-sysfs. As some attributes are reused by each physical device, it
-provides a much cleaner interface if the same driver can reuse the same
-attribute name in sysfs while uniquely distinguishing the store/show
-functions in the driver, rather than repeat string portions.
+Prepare for a split by introducing new low-level macros specific to
+device attributes.
 
-Example new WO attrs:
-ATTRS{left_handle/reset}=="(not readable)"
-ATTRS{right_handle/reset}=="(not readable)"
-ATTRS{tx_dongle/reset}=="(not readable)"
-
-vs old WO attrs in a subdir:
-ATTRS{left_handle/left_handle_reset}=="(not readable)"
-ATTRS{right_handle/right_handle_reset}=="(not readable)"
-ATTRS{tx_dongle/tx_dongle_reset}=="(not readable)"
-
-or old WO attrs with no subdir:
-ATTRS{left_handle_reset}=="(not readable)"
-ATTRS{right_handle_reset}=="(not readable)"
-ATTRS{tx_dongle_reset}=="(not readable)"
-
-While the third option is usable, it doesn't logically break up the
-physical devices and creates a device directory with over 80 attributes
-once all attrs are defined.
-
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+Link: https://patch.msgid.link/20260512-sysfs-const-attr-device_attr-prep-v3-2-cb7c17b34d52@weissschuh.net
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Stable-dep-of: b52d535e548a ("hwmon: (core) Only set show/store callbacks when permissions allow")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/device.h | 46 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
+ include/linux/device.h | 43 +++++++++++++++++++++++++++++++-----------
+ 1 file changed, 32 insertions(+), 11 deletions(-)
 
 diff --git a/include/linux/device.h b/include/linux/device.h
-index e0d1ff5f95f6b..8038a5f5c285f 100644
+index 8038a5f5c285f..b573a137e3183 100644
 --- a/include/linux/device.h
 +++ b/include/linux/device.h
-@@ -194,6 +194,22 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+@@ -140,6 +140,27 @@ ssize_t device_store_bool(struct device *dev, struct device_attribute *attr,
+ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+ 			   char *buf);
+ 
++#define __DEVICE_ATTR(_name, _mode, _show, _store) \
++	__ATTR(_name, _mode, _show, _store)
++
++#define __DEVICE_ATTR_RO_MODE(_name, _mode) \
++	__ATTR_RO_MODE(_name, _mode)
++
++#define __DEVICE_ATTR_RO(_name) \
++	__ATTR_RO(_name)
++
++#define __DEVICE_ATTR_WO(_name) \
++	__ATTR_WO(_name)
++
++#define __DEVICE_ATTR_RW_MODE(_name, _mode) \
++	__ATTR_RW_MODE(_name, _mode)
++
++#define __DEVICE_ATTR_RW(_name) \
++	__ATTR_RW(_name)
++
++#define __DEVICE_ATTR_IGNORE_LOCKDEP(_name, _mode, _show, _store) \
++	__ATTR_IGNORE_LOCKDEP(_name, _mode, _show, _store)
++
+ /**
+  * DEVICE_ATTR - Define a device attribute.
+  * @_name: Attribute name.
+@@ -160,7 +181,7 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  *	};
+  */
+ #define DEVICE_ATTR(_name, _mode, _show, _store) \
+-	struct device_attribute dev_attr_##_name = __ATTR(_name, _mode, _show, _store)
++	struct device_attribute dev_attr_##_name = __DEVICE_ATTR(_name, _mode, _show, _store)
+ 
+ /**
+  * DEVICE_ATTR_PREALLOC - Define a preallocated device attribute.
+@@ -183,7 +204,7 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  * and @_store is <_name>_store.
+  */
+ #define DEVICE_ATTR_RW(_name) \
+-	struct device_attribute dev_attr_##_name = __ATTR_RW(_name)
++	struct device_attribute dev_attr_##_name = __DEVICE_ATTR_RW(_name)
+ 
+ /**
+  * DEVICE_ATTR_ADMIN_RW - Define an admin-only read-write device attribute.
+@@ -192,7 +213,7 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  * Like DEVICE_ATTR_RW(), but @_mode is 0600.
+  */
  #define DEVICE_ATTR_ADMIN_RW(_name) \
- 	struct device_attribute dev_attr_##_name = __ATTR_RW_MODE(_name, 0600)
+-	struct device_attribute dev_attr_##_name = __ATTR_RW_MODE(_name, 0600)
++	struct device_attribute dev_attr_##_name = __DEVICE_ATTR_RW_MODE(_name, 0600)
  
-+/**
-+ * DEVICE_ATTR_RW_NAMED - Define a read-write device attribute with a sysfs name
-+ * that differs from the function name.
-+ * @_name: Attribute function preface
-+ * @_attrname: Attribute name as it wil be exposed in the sysfs.
-+ *
-+ * Like DEVICE_ATTR_RW(), but allows for reusing names under separate paths in
-+ * the same driver.
-+ */
-+#define DEVICE_ATTR_RW_NAMED(_name, _attrname)                            \
-+	struct device_attribute dev_attr_##_name = {                      \
-+		.attr = { .name = _attrname, .mode = 0644 }, \
-+		.show = _name##_show,                                     \
-+		.store = _name##_store,                                   \
-+	}
-+
  /**
-  * DEVICE_ATTR_RO - Define a readable device attribute.
-  * @_name: Attribute name.
-@@ -212,6 +228,21 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  * DEVICE_ATTR_RW_NAMED - Define a read-write device attribute with a sysfs name
+@@ -217,7 +238,7 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  * Like DEVICE_ATTR(), but @_mode is 0444 and @_show is <_name>_show.
+  */
+ #define DEVICE_ATTR_RO(_name) \
+-	struct device_attribute dev_attr_##_name = __ATTR_RO(_name)
++	struct device_attribute dev_attr_##_name = __DEVICE_ATTR_RO(_name)
+ 
+ /**
+  * DEVICE_ATTR_ADMIN_RO - Define an admin-only readable device attribute.
+@@ -226,7 +247,7 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  * Like DEVICE_ATTR_RO(), but @_mode is 0400.
+  */
  #define DEVICE_ATTR_ADMIN_RO(_name) \
- 	struct device_attribute dev_attr_##_name = __ATTR_RO_MODE(_name, 0400)
+-	struct device_attribute dev_attr_##_name = __ATTR_RO_MODE(_name, 0400)
++	struct device_attribute dev_attr_##_name = __DEVICE_ATTR_RO_MODE(_name, 0400)
  
-+/**
-+ * DEVICE_ATTR_RO_NAMED - Define a read-only device attribute with a sysfs name
-+ * that differs from the function name.
-+ * @_name: Attribute function preface
-+ * @_attrname: Attribute name as it wil be exposed in the sysfs.
-+ *
-+ * Like DEVICE_ATTR_RO(), but allows for reusing names under separate paths in
-+ * the same driver.
-+ */
-+#define DEVICE_ATTR_RO_NAMED(_name, _attrname)                            \
-+	struct device_attribute dev_attr_##_name = {                      \
-+		.attr = { .name = _attrname, .mode = 0444 }, \
-+		.show = _name##_show,                                     \
-+	}
-+
  /**
-  * DEVICE_ATTR_WO - Define an admin-only writable device attribute.
-  * @_name: Attribute name.
-@@ -221,6 +252,21 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  * DEVICE_ATTR_RO_NAMED - Define a read-only device attribute with a sysfs name
+@@ -250,7 +271,7 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  * Like DEVICE_ATTR(), but @_mode is 0200 and @_store is <_name>_store.
+  */
  #define DEVICE_ATTR_WO(_name) \
- 	struct device_attribute dev_attr_##_name = __ATTR_WO(_name)
+-	struct device_attribute dev_attr_##_name = __ATTR_WO(_name)
++	struct device_attribute dev_attr_##_name = __DEVICE_ATTR_WO(_name)
  
-+/**
-+ * DEVICE_ATTR_WO_NAMED - Define a read-only device attribute with a sysfs name
-+ * that differs from the function name.
-+ * @_name: Attribute function preface
-+ * @_attrname: Attribute name as it wil be exposed in the sysfs.
-+ *
-+ * Like DEVICE_ATTR_WO(), but allows for reusing names under separate paths in
-+ * the same driver.
-+ */
-+#define DEVICE_ATTR_WO_NAMED(_name, _attrname)                            \
-+	struct device_attribute dev_attr_##_name = {                      \
-+		.attr = { .name = _attrname, .mode = 0200 }, \
-+		.store = _name##_store,                                   \
-+	}
-+
  /**
-  * DEVICE_ULONG_ATTR - Define a device attribute backed by an unsigned long.
-  * @_name: Attribute name.
+  * DEVICE_ATTR_WO_NAMED - Define a read-only device attribute with a sysfs name
+@@ -278,7 +299,7 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  */
+ #define DEVICE_ULONG_ATTR(_name, _mode, _var) \
+ 	struct dev_ext_attribute dev_attr_##_name = \
+-		{ __ATTR(_name, _mode, device_show_ulong, device_store_ulong), &(_var) }
++		{ __DEVICE_ATTR(_name, _mode, device_show_ulong, device_store_ulong), &(_var) }
+ 
+ /**
+  * DEVICE_INT_ATTR - Define a device attribute backed by an int.
+@@ -290,7 +311,7 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  */
+ #define DEVICE_INT_ATTR(_name, _mode, _var) \
+ 	struct dev_ext_attribute dev_attr_##_name = \
+-		{ __ATTR(_name, _mode, device_show_int, device_store_int), &(_var) }
++		{ __DEVICE_ATTR(_name, _mode, device_show_int, device_store_int), &(_var) }
+ 
+ /**
+  * DEVICE_BOOL_ATTR - Define a device attribute backed by a bool.
+@@ -302,7 +323,7 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  */
+ #define DEVICE_BOOL_ATTR(_name, _mode, _var) \
+ 	struct dev_ext_attribute dev_attr_##_name = \
+-		{ __ATTR(_name, _mode, device_show_bool, device_store_bool), &(_var) }
++		{ __DEVICE_ATTR(_name, _mode, device_show_bool, device_store_bool), &(_var) }
+ 
+ /**
+  * DEVICE_STRING_ATTR_RO - Define a device attribute backed by a r/o string.
+@@ -315,11 +336,11 @@ ssize_t device_show_string(struct device *dev, struct device_attribute *attr,
+  */
+ #define DEVICE_STRING_ATTR_RO(_name, _mode, _var) \
+ 	struct dev_ext_attribute dev_attr_##_name = \
+-		{ __ATTR(_name, (_mode) & ~0222, device_show_string, NULL), (_var) }
++		{ __DEVICE_ATTR(_name, (_mode) & ~0222, device_show_string, NULL), (_var) }
+ 
+ #define DEVICE_ATTR_IGNORE_LOCKDEP(_name, _mode, _show, _store) \
+ 	struct device_attribute dev_attr_##_name =		\
+-		__ATTR_IGNORE_LOCKDEP(_name, _mode, _show, _store)
++		__DEVICE_ATTR_IGNORE_LOCKDEP(_name, _mode, _show, _store)
+ 
+ int device_create_file(struct device *device,
+ 		       const struct device_attribute *entry);
 -- 
 2.53.0
 
