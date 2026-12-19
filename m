@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797648220;
-	b=GzqTVUS1jCIor/ImOso0sS3SrUCADaEkCAO2lVXF5A0iGPHN3vjCTKiBOZcqPn5v6D4n
-	 v+x+dzKEKssZXrp8zlZHiaCzlGSc6Cvucj8S4RV2MVHRhVo/Jo7j0ef2p1ASVIl3eppmt
-	 QDrYXThQfardGEOFcBXfwG+TE1G51JacpywStJvvCfjxH3HEcriHKUEkDK9bBJoSBPI33
-	 ju4NMZcDYun/F5lhxqtC/dPrz2x+1pSP6K8G3ylX194bodgVew1CGHtT5Jd7j/93ATsub
-	 1af2keIcsmhSV8gCOFPOGT57L3HxFhOODcCiPV+QIaRQ7KWfmgjOuvWyJgqwJXh4ejQ==
+	t=1797648229;
+	b=tcdcAdg353w5LEv1BJqbDgs3QAolarYgqrPosLn3jeJ1EAXibr0SvqPfhIIM6Ye/WWQp
+	 YH4dtDJIO2eix6tx+oEcdlYun6WQ8tl6i5LFXBvL4ne5SC3ADegyBka75lOtBelyZOcr9
+	 N2KXPb/6goVuiIfwNhSIPT3ENJr5v9hmDkzJUx46ps7vR/xF44eIYJuvskyuHu/8aeviY
+	 FRtX4GxQzJ6CXHfnEOsQQBT1WPjqI6p+PkrXZeRZyP/ZIaY7y6dErSJPf0HV+aJIAQlRX
+	 1U9IiG/77E6QNjk+P3YM6p5cULCCuzEBflqhAmrIAnpEX9tGrHAA5DyO1Y8ubyHft8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797648220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797648229;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Tc5h64kX7FQBDkZEbK4vI5twiepV9YUWLEgCRxw0Iwo=;
-	b=hF58XnzuWPHta5oyHIh7A6sMsvD7SlavyqLnfeS4pRL78dbl0deGtQtG3bAgbcKA62g+
-	 GUZQ6ezLPOcZUdRBTKYKQsvQsVm1s92xH4Jj8zMnl030/VY8IEB+tZaEMNv7I2Ifp0hov
-	 M/FMODu1ZojSZutRZCXTmq77jRxnZyt8kT9RD5yHn7u3sEs/y7HqFEIfKO8FWZKP5cgyg
-	 n88k3RwSlzC3+hMXdEk1lzxdXHc1UwDRT4fqXwfA4pPtzhS1hYumxcVo1GfaOAZ39BrhC
-	 p6V7kTpucSGE3QL4OPdB/pzKlG/2vrQZjW3HHRokOXcw0FzuxZgfEGc5jHWuhcF7Yfw==
+	bh=VZpe1OMtt2YWxm4yc5R+Lh/l4/gmQyT7MLl0+Ww7v/c=;
+	b=jkanPArpw0b0qg1EV1RSLfyN7f+JNnE4rd89nZaHipPKEyOc7+r1WwYtl4U9IiujFS0D
+	 Isxw0sxFeK0ZVMrXfE7+QUxqbI2edWgY/V3vYxOtByePR1xebiahG8lYTIfCZhVtpQixN
+	 Bm0fx0i5e2o/LNg53ItYrX4UOIC9RexkWOeSMmWWWXuzyA97OevKGrFK0mocWgrgUaVyI
+	 C/JamFZtsTqhu6RCx6vQb0Q19+Zd5LBHAlj4fSCMIL3bZH2pFCe/mb5QysFpHywlXoS93
+	 ouPT/uQ+X+rSqxhiQ72ZNUrRCV8RWRjT1gYjIuAIqWygCS3iPUZ4ExF6383ho9NUppg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nhoq9nPm;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVrkhtvl;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF02606A32D
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 02:43:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCF02606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A256606A32D
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 02:43:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A256606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nhoq9nPm
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so1111941a91.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:43:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yVrkhtvl
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e62bd929acso1622796b3a.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:43:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797648219; x=1798253019; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797648229; x=1798253029; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Tc5h64kX7FQBDkZEbK4vI5twiepV9YUWLEgCRxw0Iwo=;
-        b=nhoq9nPmWz51Cx9lxRvwlRW4FrvSr6u78Zjx9VJQbyS5sCujWWf0C4mqBhvKTLDXb0
-         8XazGn4CQpyRl/N6rITaffNTZEtBT25UK5J/vf4Ql4o/agmXlIerxxCyw+UZ/hVWdnZc
-         4Ud2KZPA4WOMd8th3V3VbeFmzI3GuqucnUFE7xFSzy1lDgsS/7Bu0kML/fHufujBe0j2
-         jYKytTwlG/YXAaevfrJt6GS6BPYkJPoEFLsx2XlSGLwAsuI4PF9jOz+Ei1HhhvBWSwD8
-         8KV/AbKQkq6Fvl5PSaPFyX7MqcysQmusiS4tMYDC7sRL+FtKaDL0kL2jD3esnyNFp1JQ
-         ksKg==
+        bh=VZpe1OMtt2YWxm4yc5R+Lh/l4/gmQyT7MLl0+Ww7v/c=;
+        b=yVrkhtvl7jK0s3MQhnxAaTq2afIWH/naNWGtYziMNrUn3eXiQiQu6TLu+J62WwkVtk
+         y6tGdNwXlCwmX9puuirwT6JaEYnWFSdYaHU1dlaHVMLHQzATZZgd2Qud/iY+Fapmwbb9
+         GpwLq7ounS87SNOC/f18k98fDyYPXm6tT4E63o9BKG/ZVQak6iXTXYHJ/1LpK+Jepi/p
+         zCt9GEnANXCLKWPseivMrhjbSDAhQsfbkhCeO8fgGavhfFvaUCA3hiXEEIGrPYZVgSeq
+         OxrTt/fEr4wLd5fRS1cEaTR77RGGqJIe2Wav9zDCqgGCBzckvNLD2P+Es/HG11kZ4959
+         PgoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797648219; x=1798253019;
+        d=1e100.net; s=20260707; t=1797648229; x=1798253029;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Tc5h64kX7FQBDkZEbK4vI5twiepV9YUWLEgCRxw0Iwo=;
-        b=hxfv+F2tk5FJBlk1xqIcJWzldji+1m8vkoEn56rtX+tHoucclZpBvYa1+wIQc0O2nW
-         RRp1/lJ1wzuMrIpQVjac8OaxEYI74b8mhSM7ta/XuNk4OFpZdIQk/NsCtb9KxfSL+qLh
-         0YUSiQgNoGYSHAMC8frMNb4Vk1yu3c+6IzXcSR1900vZwx3d9y2MEEcMU/Pwat9Y1tju
-         CMJIQdB4PWqDE59VErO+LEeuZTNQ9UY6ZWRTfdfwtVPDtIrCof7kIg4/Ebk+ZqsdRD/a
-         nY6jVx5A58sZZdGmTdv8UjpcEvMopiHmzC33h39COU7oIcVsg31uRQkFloB6gTOCJfBZ
-         6iRQ==
-X-Forwarded-Encrypted: i=1; AL+hErFAlTfYggNKVNoXmuDUJ+1n+Sj5fKd4fEJenBNUTCPbARPBnBwc0Tu1D5srpekuNsEma0HXYMs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFb9NKOopHcaxpFu7QjBzJvHag3FC3rWJeYvulIKMaVyorpOwjX
-	gl+vvEpajdmn0eVlAQW/VKS3OwXc57vEFkxTZn5k+p8k+W3iG6SENbuX
-X-Gm-Gg: AZFdTZcGVOFpr/1J0rd8zxD+guoaqM5D7ll94TIkEOHdxpxLau3XlNNxu9Nt5hGrqMx
-	NWnHqzra2rZTfAejdBmDSUYVJAm9sg3J/l1wrXMMugW7O8vUw7lGHVCY3zGsCDcZSTVP281HVp6
-	h42WV5bnZYo6bMhL2xILOIOBFSqnGHQeK3SHB3lJegd15mEe9UQuQeTEqjYW5kJg60SvbexLGKW
-	IuUHbfeppayiB4dQfGs2jjM7ROIORxtx7JRDBlJMF2X13TB7ry7dDRrjJwI54a93/Ap5qiPWOEZ
-	QPVjudhIFQExRjxOt8n1Ew6kOpGkKuM2iNjEzCe8zo4QilKUFPqfPm3WjQgEs1CdMiv8KU9uC4+
-	VqchmHJCNYhOJ03QsyW7ugQZFUpctNXaPig5y/zfBI3gL0t+yZbUDuzCOt6pfJwgQ/xDOI9tBSd
-	tqgVFMnDikcfRHDt/RH/llYK1mJiiYsX2WFRkoEDtI2+flI6U2vmPKnuj1fgsc22J0rl6yHqF91
-	THhsQWsGxuFEs3pG2IINID2N6z0jMktLpmdsNM32TeIGibuQZXHVrOnC+ptqYlg3FZP1Ai0C20y
-	pEV6x5TO2vT+SyHKCXuT/0o/kzfgkZ8b3jfWd9f0VsYgD7+RIMlGLjiO6quOB8AY5gTx00uKKw7
-	uyK1bM9Psxp3isw==
-X-Received: by 2002:a17:90b:1d09:b0:3b4:ac3:8af2 with SMTP id 98e67ed59e1d1-3b9b405b58amr363124a91.27.1797648219007;
-        Fri, 18 Dec 2026 18:43:39 -0800 (PST)
+        bh=VZpe1OMtt2YWxm4yc5R+Lh/l4/gmQyT7MLl0+Ww7v/c=;
+        b=MLUbRFrXSi23CnmHEOKj2kI49oPOV6Hz/8ap/cnjTIoTEbwSw5kq962CU9RLVbTaI5
+         m1Hf2mpP1yJJ8Ob4J7UeXdwJzdkI4Cl8bLUIUAAgqLs6dkXidu+RVgv72PTYTGMGmpJA
+         U6GV7ajtC2tC82EzhjafvHg1798fKz+A3CsTd7o266CMvpAICGD2QdFHeDNI3pqLEIWY
+         w908+fs2bDtmznZ53Bjj/I2UOWCYFfqQH2V8HhGLBf+iAFDkNV2dm4M8U4dXYS/Wr2jr
+         7Zj0pw0HeM5XawxAwDfys6TE+li/K0MUSglgPxMFBOZrzAwOtNAD9BT1eYOFQA7mwgwJ
+         vsmg==
+X-Forwarded-Encrypted: i=1; AL+hErEXsoM7cVlbW62QdwmEtXc792Acj1BcVJRuZ00CUC+YVhywha548C/01qDF/ASl1ukUjtAn8Qo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGG9cB2KyLGC6zxmeCF6wzSh4q0EzSImjCrn+HdFtCumeouX0jh
+	Q9MTgo7proY6w1jP/XYAMjcEDqfzMdRE0NxlPpn9PA6KEu1SCUMtK7VJ
+X-Gm-Gg: AZFdTZeffqUc7RoBnJ0u4egotuUntXu5l6ATBlSegtQVqssmRUL+5WW5hr2bOBzjtX7
+	2T0V1XIvroBbKJTh3LLGUeIxIWst2MnDKdsyzG1oKl2HUg9k8ulhNg3TOrozRt3rkCgHI6jiClF
+	UJJlsWHmNClCG3l/FEwwVOkJ/0qMzUl5Pi08m6upqXaNonXAPNO3bIrUDgHrA/DtlI1E0pqI9hH
+	gucDeUUsW9GPJZEdWYl2EhSAxZM+HDBVwUIG9XwAt6WmtOERIVWo6qZ+2DzMiHLKJeqy7wPROAF
+	3cws2N0/2RV/1nV1AmO9V2wdb7ECw+EbiR0e/Yv75IE/bP6tSrOuT9Fs4t1P5xssQ8D3ZzplhGy
+	UxBBBqqmYkTYqn8aP0P76eg/loA41YEXM+FTXjH8ZCyUy1HeT69OiZlXDmtc3GlFc9ZBX0bmzAX
+	cg1EvL+fgIWa/QGVaJac8tICbe7mlHOGD++zNHrrxQPV/0kMMXz4eAC+x9AO4FFbsa+jb6zMN/C
+	6Ee4NtadW7pfJcpXarooe0M1yQNnvecpKjq3tYzbc1dLFAnHmAq1cqvtNmNG3Qbzn8h9StYdZ+W
+	IRG7LI7d4myilX8X+dLnb2wXbBRhD78xG1pVhWKNSMZxTE4KKSUsEuhDMUe+RxRah2XaIggUa4i
+	sBOLt4As6dm4xPjbEBW6zrI33YnvzSQwPYiQ=
+X-Received: by 2002:a17:90b:440b:b0:3b0:9e2c:9b5f with SMTP id 98e67ed59e1d1-3b9b38902ddmr441485a91.2.1797648228690;
+        Fri, 18 Dec 2026 18:43:48 -0800 (PST)
 Received: from dell.vpn.host.chaitin.net (n058152046078.netvigator.com. [58.152.46.78])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264330sm152366b3a.32.2026.12.18.18.43.35
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4f5ffdsm3667419a91.3.2026.12.18.18.43.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 18:43:38 -0800 (PST)
+        Fri, 18 Dec 2026 18:43:48 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
+To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>,
+	Scott Branden <sbranden@broadcom.com>
+Cc: Dawei Feng <dawei.feng@seu.edu.cn>,
+	bcm-kernel-feedback-list@broadcom.com,
+	linux-media@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net v2] igc: move MSI fallback into __igc_open() and clear tx_buffer_info
-Date: Sat, 19 Dec 2026 10:43:31 +0800
-Message-ID: <20261219024331.2242918-1-0xbeac@gmail.com>
+Subject: [PATCH v2 1/2] media: bcm2835-unicam: Fix refcount underflow in unicam_async_complete()
+Date: Sat, 19 Dec 2026 10:43:39 +0800
+Message-ID: <20261219024340.2243100-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -104,126 +107,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When igc_request_msix() fails in igc_request_irq(), the driver frees the
-Tx and Rx rings, falls back to MSI interrupts, and calls
-igc_setup_all_tx_resources() and igc_setup_all_rx_resources() without
-checking their return values. If ring reallocation fails (for example,
-dma_alloc_coherent() returns NULL), igc_setup_tx_resources() also leaves
-tx_ring->tx_buffer_info dangling after vfree(), and __igc_open() proceeds
-or unwinds into err_req_irq, freeing the rings again and causing a
-double vfree(), NULL pointer dereference, and vmalloc out-of-bounds
-write in igc_clean_tx_ring():
+unicam_probe() acquires the baseline reference on struct unicam_device,
+which is released on probe failure or in unicam_remove(). Each call to
+unicam_register_node() acquires its own reference via unicam_get() and
+assigns unicam_node_release() as vdev->release. If registration fails
+before video_register_device() succeeds, unicam_register_node() drops
+that reference on its err_unicam_put path; once video_register_device()
+succeeds and node->registered is true, unicam_unregister_nodes() calls
+vb2_video_unregister_device(), which invokes unicam_node_release() and
+calls unicam_put(node->dev).
 
-  BUG: KASAN: vmalloc-out-of-bounds in igc_clean_tx_ring
+Because unicam_async_complete() does not take a reference of its own,
+calling unicam_put(unicam) at its unregister label drops the baseline
+reference held by unicam_probe() while the async notifier and platform
+device are still active, leading to slab-use-after-free accesses in
+async unbind and unicam_remove():
+
+  BUG: KASAN: slab-use-after-free in __v4l2_async_register_subdev
+  Read of size 8
   Call Trace:
-   __asan_memset
-   igc_clean_tx_ring
-   igc_free_tx_resources
+   __v4l2_async_register_subdev
+   v4l2_async_nf_try_complete
 
-Move the MSI-X to MSI fallback from igc_request_irq() into __igc_open()
-so ring allocation and teardown remain in the same function and reuse its
-existing unwind paths, and clear tx_ring->tx_buffer_info after vfree()
-in igc_setup_tx_resources() to match igc_setup_rx_resources().
-
-Fixes: 13b5b7fd6a4a ("igc: Add support for Tx/Rx rings")
+Fixes: 392cd78d495f ("media: bcm2835-unicam: Add support for CCP2/CSI2 camera interface")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Changes in v2:
-- Move MSI-X to MSI fallback from igc_request_irq() into __igc_open() and
-  drop the extra NULL checks in igc_free_tx_resources() and
-  igc_free_rx_resources(), per Tony Nguyen's review.
-- Keep clearing tx_ring->tx_buffer_info on error in
-  igc_setup_tx_resources().
-- Testing: compile-tested with W=1 (0 warnings, 0 errors) and verified in an
-  x86_64 KASAN QEMU guest via fault injection on
-  igc_setup_{tx,rx}_resources() plus normal setup/free round-trips (10/10
-  iterations clean; no physical I225/I226 hardware available).
-- v1: https://lore.kernel.org/netdev/20261206031215.2280320-1-0xbeac@gmail.com/
- drivers/net/ethernet/intel/igc/igc_main.c | 47 +++++++++++++++--------
- 1 file changed, 30 insertions(+), 17 deletions(-)
+- Split the dummy_buf_cpu_addr DMA double-free fix into patch 2/2 and drop
+  the redundant change summary, per Dave Stevenson's review.
+- Clarify why unicam_unregister_nodes() does not need an additional
+  unicam_put() when node->registered is true: vb2_video_unregister_device()
+  invokes vdev->release (unicam_node_release()), which calls
+  unicam_put(node->dev). Verified in QEMU/KASAN when UNICAM_METADATA_NODE
+  fails after UNICAM_IMAGE_NODE registers: unicam_node_release() runs for
+  unicam-image during unwind and unicam_release() runs once per removal
+  (10/10 iterations) with no refcount leak and no UAF.
+- v1: https://lore.kernel.org/linux-media/20261214171834.68328-1-0xbeac@gmail.com/
+ drivers/media/platform/broadcom/bcm2835-unicam.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/igc/igc_main.c b/drivers/net/ethernet/intel/igc/igc_main.c
-index 1fb5f3c..2dffc61 100644
---- a/drivers/net/ethernet/intel/igc/igc_main.c
-+++ b/drivers/net/ethernet/intel/igc/igc_main.c
-@@ -384,6 +384,7 @@ int igc_setup_tx_resources(struct igc_ring *tx_ring)
+diff --git a/drivers/media/platform/broadcom/bcm2835-unicam.c b/drivers/media/platform/broadcom/bcm2835-unicam.c
+index e7c708c..6cb284b 100644
+--- a/drivers/media/platform/broadcom/bcm2835-unicam.c
++++ b/drivers/media/platform/broadcom/bcm2835-unicam.c
+@@ -2510,7 +2510,6 @@ static int unicam_async_complete(struct v4l2_async_notifier *notifier)
  
- err:
- 	vfree(tx_ring->tx_buffer_info);
-+	tx_ring->tx_buffer_info = NULL;
- 	netdev_err(ndev, "Unable to allocate memory for Tx descriptor ring\n");
- 	return -ENOMEM;
+ unregister:
+ 	unicam_unregister_nodes(unicam);
+-	unicam_put(unicam);
+ 
+ 	return ret;
  }
-@@ -6138,22 +6139,8 @@ static int igc_request_irq(struct igc_adapter *adapter)
- 	struct pci_dev *pdev = adapter->pdev;
- 	int err = 0;
- 
--	if (adapter->flags & IGC_FLAG_HAS_MSIX) {
--		err = igc_request_msix(adapter);
--		if (!err)
--			goto request_done;
--		/* fall back to MSI */
--		igc_free_all_tx_resources(adapter);
--		igc_free_all_rx_resources(adapter);
--
--		igc_clear_interrupt_scheme(adapter);
--		err = igc_init_interrupt_scheme(adapter, false);
--		if (err)
--			goto request_done;
--		igc_setup_all_tx_resources(adapter);
--		igc_setup_all_rx_resources(adapter);
--		igc_configure(adapter);
--	}
-+	if (adapter->flags & IGC_FLAG_HAS_MSIX)
-+		return igc_request_msix(adapter);
- 
- 	igc_assign_vector(adapter->q_vector[0], 0);
- 
-@@ -6227,6 +6214,28 @@ static int __igc_open(struct net_device *netdev, bool resuming)
- 	igc_configure(adapter);
- 
- 	err = igc_request_irq(adapter);
-+	if (err && (adapter->flags & IGC_FLAG_HAS_MSIX)) {
-+		/* fall back to MSI */
-+		igc_free_all_rx_resources(adapter);
-+		igc_free_all_tx_resources(adapter);
-+
-+		igc_clear_interrupt_scheme(adapter);
-+		err = igc_init_interrupt_scheme(adapter, false);
-+		if (err)
-+			goto err_hw_ctrl;
-+
-+		err = igc_setup_all_tx_resources(adapter);
-+		if (err)
-+			goto err_hw_ctrl;
-+
-+		err = igc_setup_all_rx_resources(adapter);
-+		if (err)
-+			goto err_setup_rx_fallback;
-+
-+		igc_configure(adapter);
-+
-+		err = igc_request_irq(adapter);
-+	}
- 	if (err)
- 		goto err_req_irq;
- 
-@@ -6254,9 +6263,13 @@ static int __igc_open(struct net_device *netdev, bool resuming)
- 	return IGC_SUCCESS;
- 
- err_req_irq:
-+	igc_free_all_rx_resources(adapter);
-+err_setup_rx_fallback:
-+	igc_free_all_tx_resources(adapter);
-+err_hw_ctrl:
- 	igc_release_hw_control(adapter);
- 	igc_power_down_phy_copper_base(&adapter->hw);
--	igc_free_all_rx_resources(adapter);
-+	goto err_setup_tx;
- err_setup_rx:
- 	igc_free_all_tx_resources(adapter);
- err_setup_tx:
 -- 
 2.53.0
 
