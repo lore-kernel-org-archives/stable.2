@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687490;
-	b=C3Xvrmpv3mYhyhgZrX9mxYRFGoemRrK8wnMkVTpMPhmGv3HfdoWADYmN268rzHVVSrPH
-	 r6CYGZTCpu2wO184WdXIbTulwoKUPkyB9PBRZX5dC4UWMjwhc9QzMag9XNMaeH2u22vOa
-	 We1JFJF76mDbVFKlXN9r+2AXHOfUugvDh7NUrMrgebrm2bK5an9aTWbyPfGmtgP/yy9ac
-	 MpdttW3WKuwZZaxtDVqTteQAA2qW4q9WzKfxpkN2R8cl192ECrOa3s6ushnYHkUsdc4j4
-	 5eR2y6SR4yucRnC8Hoa8CXmSdQjqVkhPdMllsFNyJMB0vy+TJ1wvFY2GcJmaitM3y7w==
+	t=1797687495;
+	b=GfjyGOZwc6mi50pM2VNFqLYbcM9Uz8lKy30j9FJfG9p3wt4RHWivzRhkdeB48FqcdMqO
+	 vGU7Ix6+3cRJ7nkCd8YovTnSTVxpEnGe3HDLr6sBQorl7+Ld7ss+C7iTPCFBoRuaVKRX4
+	 a7EQGiO7qWkddjNbL/GRWdHkJL2SLJzmx6EJhr7OzC+p/4v+ReyI0rnEmpqjRUIZj9kuY
+	 uiecX2Z/RHpRsQtDJhDUbk0JcMMT2u6uL9Wj1s8IZIGn710Geq3oYukLm0hTMBl0It42y
+	 WvYUwDOqoQaVVP5nbfvDPRU2N3A0bhHSBghNKklhgIZ0tEtJe9qVjmbdHWb7EB5GADg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687495;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JCgPbV3xaqlSRDWc9wPne/k8s+X2sdDUd0RntjKl0b8=;
-	b=vHCutlKZ6oW0nSzERJqXiFponnJ3DsfImZT6Zx4PmYYq4e/7cz9a8H/bfjz1M4Omi/8Q
-	 zo4ZxvPpSY4O1pOXuVEpDQzBMmT63QINqgQ1e0+queYUJCiKucO/5bj4Gen32JA3OJSte
-	 3OFVZ8iSrIwdJvJQydaVdryMxQAxylFZbAPBJ7xDq3HA4p0WHiyQ0olmjRPyQOSp9b8jS
-	 zrNuwC0bXoYJyizA7z3MxU+MZ/tPhuBumrwI/F/Z5aqvdV0Hpsb0PofHFGUQCMYba9Clq
-	 mr5C/82+4eFgudHLWMJzms77ELP+RimW20uro8V6x3ZPfISJ7m63WnGhGXn6ofdB/gQ==
+	bh=c+b0coMuXBF8V+duJoaItomexYlB3HmpE89KetWYi1A=;
+	b=gXzJuLvg3UJXcwyfHi5irH6ma6X0o1sEnfbb+XN70E6k94E+lDVh7rNBw6tX/F/eCQNH
+	 JkVFzr5uVurBdwL+4Muk4Kuln9rYXlJEMnJ6gyxEIXU6LNWiodhKTPFBMJVlG72fcKG3m
+	 3eH4uKjwnVkA3Mbl9xDjOi7FvEPPPrzpJvzK3fkoGZ0hRjNENTa/jQM1dTBoy1mPfPcV2
+	 3sJ9pnuylUVAYav07lU6/X5CWzUOpfGMwduqO2ESa0NsNRCE7tK7xqAGKmPDHPB5FvaEE
+	 GI4Vrmu+LWh0hqtXEzfe3sb00JzyE47U5w53un66zdq0xPhoXflwKXnoR+lL5YnZ7dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TWA1TL3N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yArU3fDz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3478606A332
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:38:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AFA6606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TWA1TL3N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B35281F000E8;
-	Sat, 19 Dec 2026 13:38:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yArU3fDz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 088DB1F000DD;
+	Sat, 19 Dec 2026 13:38:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797687490;
-	bh=JCgPbV3xaqlSRDWc9wPne/k8s+X2sdDUd0RntjKl0b8=;
+	s=korg; t=1797687494;
+	bh=c+b0coMuXBF8V+duJoaItomexYlB3HmpE89KetWYi1A=;
 	h=Subject:To:Cc:From:Date;
-	b=TWA1TL3NvTI34pQ3cI7yRnfMbNzi0cSqls396/6ERKvJ0YmCVWcX9rt5+RnCcZiKX
-	 nUc6hmXc0DyKVofmO/KxseCrF9M5F67b9UuuPnRwUhFlhLYoAPzdx9wwD19eX+xMyv
-	 u/9doR2VckFmYpY8yaiTB9Zy5zqoTdh4aQwaAoyw=
-Subject: FAILED: patch "[PATCH] gpiolib: Avoid undersized array bitmap in set fastpath" failed to apply to 6.6-stable tree
+	b=yArU3fDzMsG+2UIin/ux2wKFONQWsz6xeR5iiWoudPqsvYxeQ5uwTIOpnnYG2ZVqQ
+	 PDjyWcItUCtO6xRGQOFsQdNWHG3+nQseW0efrMwONquS6la0KcR3R8B50CkwSvgRz7
+	 79IzKCzb4px4CH3Ve9rO8aPW8xg24hQLsI4Yr470=
+Subject: FAILED: patch "[PATCH] gpiolib: Avoid undersized array bitmap in set fastpath" failed to apply to 6.1-stable tree
 To: lee@kernel.org,bartosz.golaszewski@oss.qualcomm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:33:30 +0100
-Message-ID: <2026121930-clay-confess-e109@gregkh>
+Date: Sat, 19 Dec 2026 14:33:43 +0100
+Message-ID: <2026121943-elite-erased-07ed@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 90c87ac3faf17ce336bc6cde1da63409877113a3
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121930-clay-confess-e109@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121943-elite-erased-07ed@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
