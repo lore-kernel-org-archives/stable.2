@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.47.108.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797706056;
-	b=lzmxW3c8vUYsucIw0co6tG63jVjgxhtCys34gfAsJHJm+Gsqg8/8GiBB4ChiuKRmN641
-	 bmDQW0taYzBhAwlUCo7SLFajIJWY480v0wL6gSL0ZhWEQ4oKf3R6r5vT9+qD8wYUUvVKP
-	 H7gLAEhnMi/PZkdyLz9IOZmJYVu9JuwhIA/MrMPXxMe2Zcs1/+KOGfUezhI1Y5luzrV2t
-	 coNz06E7o20AHzi9GTylp5okRun4JQQjRcCIZMPtsKi0+ub+k300HcgqbNjXCgDf9NUxp
-	 /usQkVxLaP3unbQql58UwP09tE/N5PJjf2VMgCIZTQwgA3sSMXtF4DLeAYEy+7sYH9g==
+	t=1797706057;
+	b=qvllZoVfjAimv3UeO0ZkmY5CbQ6Kwh/yuJ2vAFPXMYY333eTAjkutkaltcE+tutCeSSf
+	 zVUpRODaK10WTIofIYNd4hCkV2KWKYi1DfnVacwFG5wteWqi3ajgcn3O0eZS78V0T6i0i
+	 6hgCysmCM1YmMVwdYVvqB8EPWWK1wZ0Gmt0j/ofTV3shsMUjlqthy5X+/F2Fu2IjAnXw8
+	 GTcpnJqlVbBUU6j+LlxWzBCfW8ifSM+kMt+uz/SrTPx+fq0O6qEgh7U2tdIOUtBVWhk39
+	 DY+brluitzyxe+fAzJxRMmXkkEq0rTT/i3Q1X3A+By1w3U+4/bW3FK3WTfyfLWT5psQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797706056;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7YXYQLYMy/D6Qv6uAY7Qw3Q9RmC6cqAcDuCxWtkIMzE=;
-	b=wwSvAF5kVPTAmhAy545wHbgd5HnDplaKlfZW2iTXOpbX/X5BAO5C3C45OHiUME833MYK
-	 2g8DMdb9UeMPcRqEQoGSFY5M3fBPiHKpS/GrqxKFrJLUMdSjFNLVD8bCGBcAj/OAtEjnr
-	 5xKi2xWl1tVkoikyC1G3W/n3cPmWKx2M4PjmgW5rf8e/Sy/tUqR8tkGREnh6pzD6B5KF+
-	 JO709uVJoyz5uMaIPgz8axhg7qUHP4+kPnOsJRsOmbLAaB82/++Y+9rVvkS50ukiytvlP
-	 BxIfjfaxWSmMP49VqO7J39FuW435SrRPc7zIGhcNTQodSBIQaKhaofiyz7qO0yXSpEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797706057;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
+	 Disposition-Notification-To:Content-Type:Content-Transfer-Encoding;
+	bh=kyLrCJblseiZsy29RcyDl3GEe/xlgAHqIDfWLXwHxo4=;
+	b=Sdu6hekgxRCAgmg6A6DK+RogmP1axKnfEvKiK8oHjnSemaNQ2x/Yn9JF1gcWuwXxba9z
+	 QEXNaOGC/jN816EDHSg68i6n+K7gUEjVinAHysIjl/hxcXyrwejnbfUmbuqKO3AeFcTpk
+	 CkyjHjaoYYm4Nb8zPeAb7s1vp5IIyLnQHHpTP0FnpKZ1LFufu+IrGUwA/u/mpkTaWQMdt
+	 eQhkSVUqq+cGG9iOgBO62uPdjeOr20oEVZi1k36zTp03W4WkGE06Kt0uN9Y95EMlz5qCo
+	 nF3I9UlaZZLyvpG6/piTmuQY8RRKpRfEBK+UEmTkidxK1qAdyNaaTsvLCjUm4bjOQbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTzxkMPm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=danysek.cz;
+	spf=pass smtp.mailfrom=danysek.cz;
+	dkim=pass header.d=danysek.cz header.i=@danysek.cz header.a=rsa-sha256 header.s=mdr header.b=AflNsjHM;
+	dkim=pass header.d=danysek.cz header.i=@danysek.cz header.a=ed25519-sha256 header.s=mde header.b=1NMp8Eef;
+	arc=none smtp.remote-ip=31.47.108.27
+Received: from mail.danysek.cz (mail.danysek.cz [31.47.108.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X448 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C9B606A333
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 18:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6D10606A332
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 18:47:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6D10606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=danysek.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=danysek.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UTzxkMPm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 061F31F000D9;
-	Sat, 19 Dec 2026 18:47:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797706056;
-	bh=7YXYQLYMy/D6Qv6uAY7Qw3Q9RmC6cqAcDuCxWtkIMzE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UTzxkMPmNbWBBXxxJblu7i2vVlRVaVGXvfg2dKbmWTCxD0OoBibTsMnYW084EAZtz
-	 fIsi148egUKa2JxgndvU03wjkog8nIYTf28ZajkUJb+v+egp50MHT4u0F0eem2DS6H
-	 VYmcMDEKax3iBk2yhgrrg8EyeqKWP0EhjaKbzg51TMDeKngBTVN/EiiFQVDxuV6gJk
-	 /zQrjq0eonFnUCsJZ/wBhAxlD8mWTCYEOkHUbwFyxX0J8Wcjy6kwyTrwAloyPOZCP+
-	 NdQNjnVGE1v7f8ZRqKE9drkavDpwHud99g1w6zW0R3N8uxaMWWB0fqCPlOiNMbzUHL
-	 i8oJftfQVFH2A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Chris Mason <mason@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] ovl: check ownership before changing system.* xattrs
-Date: Sat, 19 Dec 2026 13:47:34 -0500
-Message-ID: <20261219184709.1228152-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121948-chest-crying-f5f4@gregkh>
-References: <2026121948-chest-crying-f5f4@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=danysek.cz header.i=@danysek.cz header.a=rsa-sha256 header.s=mdr header.b=AflNsjHM;
+	dkim=pass header.d=danysek.cz header.i=@danysek.cz header.a=ed25519-sha256 header.s=mde header.b=1NMp8Eef
+Received: from mail.danysek.cz (mail.danysek.cz [IPv6:fe80::dead:beef])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature ECDSA (secp384r1) server-digest SHA384)
+	(No client certificate requested)
+	(Authenticated sender: danny@danysek.cz)
+	by mail.danysek.cz (Postfix) with ESMTPSA id 4jsD635gCjz25hCX;
+	Sat, 19 Dec 2026 19:47:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=danysek.cz; s=mdr;
+	t=1797706043;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=kyLrCJblseiZsy29RcyDl3GEe/xlgAHqIDfWLXwHxo4=;
+	b=AflNsjHMrnbbzmsF3Szvrn6CpOjgd4pelVtQhPdQ4XJ1Pa9fAhphvxwTvfkIgfw4RBM/bS
+	+9FJ77ChfjbmUpemgteIoIr8WjNT8VvYFawdWHDFi/LbUfgHZ43LgywPim2pHsq83CS+MF
+	SoJ0fBAmCDGspeFaUQvILT+bRMkqreeHvzEnRn0974w+xsQHaAVXTY+SK5rU5LAKwxDG9D
+	gskOB0CvDII9rWwnC7EX84/5sAEK0XOkNvJjQwGK0964XEU+1/WUi+3uePPYhkBMAKZzK7
+	trPVCho7eiAFsPzRNvKnLobyRKDbutGyNOovQxRNVK47I4OBudO11NchFreFdQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=danysek.cz;
+	s=mde; t=1797706043;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=kyLrCJblseiZsy29RcyDl3GEe/xlgAHqIDfWLXwHxo4=;
+	b=1NMp8EefNFZRv7n6so7oykYQ4pMyxCWD9ILsZjP79uc198Wls4AdGVXVSVRiSABcQDqZoX
+	ej7lWgk2C7EJjRAw==
+Message-ID: <a8c58e67-97be-4a33-b145-cf3925eebe10@danysek.cz>
+Date: Sat, 19 Dec 2026 19:47:23 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,68 +72,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: stable@vger.kernel.org
+Cc: regressions@lists.linux.dev
+From: Daniel Suchy <danny@danysek.cz>
+Subject: [REGRESSION] Linux 6.18.69: ICMP/ICMPv6 RAW socket receive broken
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+Hello,
 
-[ Upstream commit 355f76d45b4bddf95e15aab6f2ea9a036450386c ]
+I found a regression in the Linux 6.18.69 stable update which breaks 
+ICMP and ICMPv6 reception through RAW sockets.
 
-A missing permission check for system.* xattrs can let a task copy up
-files that it doesn't own, and change xattrs that the upper fs reserves
-for the owner.
+**Affected version:**
+- Linux 6.18.69
 
-overlayfs works on the layers with the mounter's creds, so it has to
-check the caller on the overlay inode first. But xattr_permission()
-leaves system.* names to the filesystem, and only the POSIX ACLs get a
-check, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:
+**Last known working version:**
+- Linux 6.18.68
 
-    vfs_setxattr()
-      xattr_permission()                  0 for system.*
-      ovl_other_xattr_set()
-        ovl_xattr_set()
-          ovl_copy_up()                   as the mounter
-          ovl_do_setxattr()               as the mounter
-            f2fs_xattr_advise_set()
-              inode_owner_or_capable()    tests the mounter
+**Symptoms:**
 
-The copy up stays even if the upper fs doesn't support the name.
+ICMP and ICMPv6 packets are visible in packet captures, and the kernel 
+ICMP statistics indicate that Echo Requests and Replies are processed. 
+However, applications using RAW ICMP sockets do not receive the packets.
 
-The fix used here is to require the owner or CAP_FOWNER on the overlay
-inode first, as ovl_set_acl() does.
+For example, `ping 127.0.0.1` fails:
+- `SOCK_DGRAM/IPPROTO_ICMP` socket creation fails with EACCES, so ping 
+falls back to SOCK_RAW.
+- Sending ICMP Echo Request succeeds.
+- Receiving the Echo Reply fails with repeated EAGAIN from recvmsg().
+- The corresponding RAW socket has an empty receive queue and zero drops.
 
-Other tasks can no longer set or remove these xattrs on a fuse or NTFS
-upper fs. Where their calls failed with EOPNOTSUPP, ENODATA or
-EOVERFLOW, they now fail with EPERM.
+UDP traffic is unaffected.
 
-Fixes: 1175b6b8d963 ("ovl: do operations on underlying file system in mounter's context")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-[ sashal: Replaced idmap with mnt_userns to match the existing inode_owner_or_capable() API. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- fs/overlayfs/super.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+The problem disappears when reverting to Linux 6.18.68.
 
-diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-index 85d7f7bc1177f..fb3f03b85e154 100644
---- a/fs/overlayfs/super.c
-+++ b/fs/overlayfs/super.c
-@@ -1109,6 +1109,14 @@ static int ovl_other_xattr_set(const struct xattr_handler *handler,
- 			       const char *name, const void *value,
- 			       size_t size, int flags)
- {
-+	/*
-+	 * The VFS leaves system.* to the filesystem, and the real filesystem
-+	 * only gets to check the mounter's creds.
-+	 */
-+	if (strncmp(name, XATTR_SYSTEM_PREFIX, XATTR_SYSTEM_PREFIX_LEN) == 0 &&
-+	    !inode_owner_or_capable(mnt_userns, inode))
-+		return -EPERM;
-+
- 	return ovl_xattr_set(dentry, inode, name, value, size, flags);
- }
- 
--- 
-2.53.0
+**Identified cause:**
 
+The regression is probably caused by a missing prerequisite commit in 
+the stable backport sequence:
+
+734ea7e324ad – net: always set reason in sk_filter_trim_cap()
+
+This commit initializes the drop reason on successful filter evaluation. 
+Without it, the subsequent change which makes `sk_filter_reason()` 
+return the reason by value can return an uninitialized value, causing 
+packets to be incorrectly dropped.
+
+I manually backported commit 734ea7e324ad to 6.18.69 and confirmed that 
+this fixes the problem for me.
+
+Could you please consider including the missing prerequisite commit in 
+the stable series?
+
+Best regards
+Daniel
