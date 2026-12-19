@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687507;
-	b=Z98EobmCBNc8BYMtvHOWdntTwSP7u9DYAjW/JVS+zuyJvW4ddB1qvi2Uovf1pBGOaZt4
-	 SNecOf+ZktQ58NF9QrFlC/Q7Cd8U0nTBM2pNFTgkscLqE8f0nAuAwOmJgtyWeaVe5e+Wy
-	 Fyz2Rvx4b76iDsVYmcjSRx3LeuOOHIj5yvqjKv/niyYmnt/lLI3/mOjJ5vMz+g34fRq7I
-	 m0KjWEFDFFXPHln4MwgqOyX1ZioUV1LTKuxOIy48kTt017QzsM7keDJgEddxPe2BWptVd
-	 UKJFm2jVkgyVGcL0eE6Azvedk3SCik9oCigrYoh6bFv2mzVBCG9qNW9F3+kJVCxmqTA==
+	t=1797687511;
+	b=QVwwfgw+mV/KomapSyMBWF3acjPfZW39tXkbL9gwBgvAzmWDRvIGVaDeGqWNzKFqhpiZ
+	 WQRWmEFTW5wSvG4Te0pS7BvQnk3c+lpsmyjdN18nZ65HBGO6fdjSNz64g9bZdwFwqA+fZ
+	 Mz1aoiQ+tcxoc/Biodc8zqtR0sKfB6m8KXe0HgMDRoKWeRe42YqCcOA9DuyXmzdtX5vWI
+	 0LBpROl207wiF5cYzSMzCNNaTA2dW/tKWxqc8KjlYzjnkczFigmpMMtJVyU76xsMl6ojQ
+	 FNNqr02d/Rmka+RwMpuqgeIqvGyvrhoVegjV1FuTHVlBrGh2H28ttIZkAhwweIt4JsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687511;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mjCmrC04zLE7UWOZ6sO9XaxpGw3cDNkIYDpOoY3KshY=;
-	b=pIILRA2aOQfy1MURtB4gNuIvXRIeMI+ZLGvQeikR+AdLDTCzAsni7ZNjAVy8HBQrku22
-	 7S7EYxlNT5o4tv89IHHCswRGS7wyy+yYPUmACcPY31uR+C62Ze8PGj1hr4L3eYPT/LpDf
-	 8roPdspU0/krYXc13jT1Zm2f/BCzX+A/eiar1Tcory8DeqoJrIOLd3ESxCWtoOBA3qy4F
-	 KfUgZbJiPByycIRt91mwFYmpzAl/2yBzKhIx0fPiB5YxF7270r0YIJ0ToBWTaQ2tkICSS
-	 1gSyk2QXYR8/kqpwyPrXYNUzJ78UoAuexI9zMRLaiNbJIQ3GHMdkQdZYLakFGMb01+g==
+	bh=gx/7BfifbZy0R99aHwHE7cPLhTqV0fAJvfSrhg2cHGY=;
+	b=XkH3c5ilaz0Bl42vfnGnZ/aGuJXoW8T9JDe1/JLmkUo+q4s26A2Kwtl3yA01mtX2EqVj
+	 DCuTVdAioCGIV+C4bF3KYQQ0vgNEGOPefGRkN9D4guFLsEMUeth4o/CeA9uJ7VNfs4Pku
+	 rgyZOjTgVFnEgNadtNkQXZM73aph7JAhU/AaB9LtjuB6Rkp2pIOQ38wCGbZUuTqHEwgfI
+	 NT7lTXy9l8a0PuM3xNe4uN/oVQM/wl5y+e4S+kAJEIr4m1RtHLBi1BUXqPJW20X4hfRjL
+	 U3tSeAIbQFs8bJt2+xyQ2ywTTiFHp8FX5btCXGY5hr1XsCWO4iT6OA4/thMHAjhrxKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GEBimHV+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e5jEPbBz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE75606A332
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:38:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7AE8606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GEBimHV+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD63C1F000D9;
-	Sat, 19 Dec 2026 13:38:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e5jEPbBz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA80F1F000D9;
+	Sat, 19 Dec 2026 13:38:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797687507;
-	bh=mjCmrC04zLE7UWOZ6sO9XaxpGw3cDNkIYDpOoY3KshY=;
+	s=korg; t=1797687511;
+	bh=gx/7BfifbZy0R99aHwHE7cPLhTqV0fAJvfSrhg2cHGY=;
 	h=Subject:To:Cc:From:Date;
-	b=GEBimHV+bbZY2vx6QEgq9I/u49cM4Omc2P5kvbB4UJtUtzJ5WZXgtKxNQ1g/nyN+q
-	 exK77UUDJAiJgVklWCpeom4eMjxS+EnUatBCo7lQfvsPa1erZLywifIK5OTzuwuvEw
-	 rINq7sOoEhnn+YTSa1IdEd5+H1odqmUSc2Q8ItYY=
-Subject: FAILED: patch "[PATCH] gpiolib: don't let -ENOTSUPP from GPIO drivers leak to" failed to apply to 6.1-stable tree
-To: bartosz.golaszewski@oss.qualcomm.com,linusw@kernel.org
+	b=e5jEPbBzVVYEwAtBkwN4TofeaYsumiksAScYaKJ2iNREZ7o9wiZmrjU79hUG+c/4c
+	 gPbnnqo7GAP4DBkKpYjOZ41n7167KnFuRiK+dtYyzIOZTSuD0TBnFwW+rMdMsLBK7o
+	 6YEU46eZn0gVfnewnc8+c9ApQyM7HhndeuXLNzsU=
+Subject: FAILED: patch "[PATCH] hwmon: (adm1029) fix out-of-bounds read of fan_div in" failed to apply to 6.18-stable tree
+To: ayushkumar2.0ds@gmail.com,linux@roeck-us.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:34:37 +0100
-Message-ID: <2026121937-datebook-sloping-09da@gregkh>
+Date: Sat, 19 Dec 2026 14:36:38 +0100
+Message-ID: <2026121938-postcard-snout-df9a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 3dd6e974f19ac5b5503fb990daca848e2d9320af
+git cherry-pick -x da769950efffad05ea688190a8c9ac920067bb53
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121937-datebook-sloping-09da@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121938-postcard-snout-df9a@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,113 +79,68 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 3dd6e974f19ac5b5503fb990daca848e2d9320af Mon Sep 17 00:00:00 2001
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 11:14:09 +0100
-Subject: [PATCH] gpiolib: don't let -ENOTSUPP from GPIO drivers leak to
- user-space
+From da769950efffad05ea688190a8c9ac920067bb53 Mon Sep 17 00:00:00 2001
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Date: Sat, 12 Dec 2026 01:57:51 +0530
+Subject: [PATCH] hwmon: (adm1029) fix out-of-bounds read of fan_div in
+ fan_show()
 
-Several GPIO drivers return the kernel-internal -ENOTSUPP from their
-direction and value callbacks. GPIO core passes it through unchanged and
-it ends up being returned to user-space via the character device or
-sysfs.
+fan1_min and fan2_min are fan_show() attributes with index 2 and 3,
+which fan_show() uses for data->fan[], a 4-entry array, and also for
+data->fan_div[], which has 2 entries and is the last member of
+struct adm1029_data. Every read of fan1_min or fan2_min with a fan
+reading other than 0 or 255 reads past the end of the driver's data:
 
-Convert -ENOTSUPP to -EOPNOTSUPP in the gpiochip_*() callback wrappers.
+  UBSAN: array-index-out-of-bounds in drivers/hwmon/adm1029.c:175:20
+  index 2 is out of range for type 'u8 [2]'
 
+and computes the minimum with whatever follows the struct as its
+divisor.
+
+The minimums use the divisor of their fan: take fan_div[] modulo its
+size.
+
+Found by running the driver against random register contents with
+UBSAN enabled.
+
+Tested with the same change on Linux 6.8 against a simulated chip, with
+and without it: UBSAN stays quiet and both minimums are read back. Not
+tested on hardware.
+
+The patch was written with the help of an AI coding assistant (Claude),
+which also found the bug with a test harness that runs the driver's
+own source against simulated chips.
+
+Fixes: cae2caae7825 ("hwmon: New driver for the Analog Devices ADM1029")
 Cc: stable@vger.kernel.org
-Fixes: af0a33e26c1f ("GPIO: Add driver for 74xx-ICs with MMIO access")
-Fixes: 1736f75d35e4 ("gpio: aspeed: Add banks Y, Z, AA, AB and AC")
-Fixes: 380639c7cc78 ("gpio: add generic single-register fixed-direction GPIO driver")
-Fixes: 856ed97af5cf ("drivers: gpio: Add support for GPIOs over Moxtet bus")
-Fixes: 57e30e00bd5b ("gpio: tps65219: add GPIO support for TPS65219 PMIC")
-Fixes: 6219132cad6c ("gpio: pcie-idio-24: Use -ENOTSUPP consistently")
-Fixes: 8d1e84ab0176 ("gpio: regmap: Use -ENOTSUPP consistently")
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261211-gpio-get-dir-no-warn-v2-1-6da3cbf3896f@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Link: https://patch.msgid.link/20261211202751.72157-1-ayushkumar2.0ds@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 2ac8996ff009..4c550e98910c 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -426,6 +426,15 @@ bool gpiod_is_equal(const struct gpio_desc *desc, const struct gpio_desc *other)
- }
- EXPORT_SYMBOL_GPL(gpiod_is_equal);
- 
-+/*
-+ * -ENOTSUPP is a kernel-internal error code that must not reach user-space.
-+ * Some drivers return it from their callbacks so convert it to -EOPNOTSUPP.
-+ */
-+static int gpiochip_sanitize_errno(int ret)
-+{
-+	return ret == -ENOTSUPP ? -EOPNOTSUPP : ret;
-+}
-+
- static int gpiochip_get_direction(struct gpio_chip *gc, unsigned int offset)
+diff --git a/drivers/hwmon/adm1029.c b/drivers/hwmon/adm1029.c
+index 5602989dfd2f..ad51b9ca80a0 100644
+--- a/drivers/hwmon/adm1029.c
++++ b/drivers/hwmon/adm1029.c
+@@ -169,17 +169,19 @@ fan_show(struct device *dev, struct device_attribute *devattr, char *buf)
  {
- 	int ret;
-@@ -437,7 +446,7 @@ static int gpiochip_get_direction(struct gpio_chip *gc, unsigned int offset)
+ 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
+ 	struct adm1029_data *data = adm1029_update_device(dev);
++	/* fan1_min and fan2_min (index 2, 3) use the divisor of fan1 and fan2 */
++	int div = attr->index % ARRAY_SIZE(data->fan_div);
+ 	u16 val;
  
- 	ret = gc->get_direction(gc, offset);
- 	if (ret < 0)
--		return ret;
-+		return gpiochip_sanitize_errno(ret);
- 
- 	if (ret != GPIO_LINE_DIRECTION_OUT && ret != GPIO_LINE_DIRECTION_IN)
- 		ret = -EBADE;
-@@ -3020,7 +3029,7 @@ static int gpiochip_direction_input(struct gpio_chip *gc, unsigned int offset)
- 	if (ret > 0)
- 		ret = -EBADE;
- 
--	return ret;
-+	return gpiochip_sanitize_errno(ret);
- }
- 
- static int gpiochip_direction_output(struct gpio_chip *gc, unsigned int offset,
-@@ -3037,7 +3046,7 @@ static int gpiochip_direction_output(struct gpio_chip *gc, unsigned int offset,
- 	if (ret > 0)
- 		ret = -EBADE;
- 
--	return ret;
-+	return gpiochip_sanitize_errno(ret);
- }
- 
- /**
-@@ -3128,7 +3137,7 @@ static int gpiochip_set(struct gpio_chip *gc, unsigned int offset, int value)
- 	if (ret > 0)
- 		ret = -EBADE;
- 
--	return ret;
-+	return gpiochip_sanitize_errno(ret);
- }
- 
- static int gpiod_direction_output_raw_commit(struct gpio_desc *desc, int value)
-@@ -3479,6 +3488,9 @@ static int gpiochip_get(struct gpio_chip *gc, unsigned int offset)
- 
- 	/* Make sure this is called after checking for gc->get(). */
- 	ret = gc->get(gc, offset);
-+	if (ret < 0)
-+		return gpiochip_sanitize_errno(ret);
-+
- 	if (ret > 1) {
- 		gpiochip_warn(gc,
- 			"invalid return value from gc->get(): %d, consider fixing the driver\n",
-@@ -3541,7 +3553,7 @@ static int gpio_chip_get_multiple(struct gpio_chip *gc,
- 		ret = gc->get_multiple(gc, mask, bits);
- 		if (ret > 0)
- 			return -EBADE;
--		return ret;
-+		return gpiochip_sanitize_errno(ret);
+ 	mutex_lock(&data->update_lock);
+ 	if (data->fan[attr->index] == 0 ||
+-	    (data->fan_div[attr->index] & 0xC0) == 0 ||
++	    (data->fan_div[div] & 0xC0) == 0 ||
+ 	    data->fan[attr->index] == 255) {
+ 		mutex_unlock(&data->update_lock);
+ 		return sprintf(buf, "0\n");
  	}
  
- 	if (gc->get) {
-@@ -3912,7 +3924,7 @@ static int gpiochip_set_multiple(struct gpio_chip *gc,
- 		if (ret > 0)
- 			ret = -EBADE;
- 
--		return ret;
-+		return gpiochip_sanitize_errno(ret);
- 	}
- 
- 	/* set outputs if the corresponding mask bit is set */
+-	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[attr->index])
++	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[div])
+ 	    / data->fan[attr->index];
+ 	mutex_unlock(&data->update_lock);
+ 	return sprintf(buf, "%d\n", val);
 
