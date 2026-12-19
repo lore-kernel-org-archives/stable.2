@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797670017;
-	b=tpNtLhvCXn6gLSuFeFheJlUdeuuyjCFISl0E5qy6AQE95dWORYxi2Cbjd0NexziRNI+h
-	 5Dg4h4dR6mTTVso3xwjzMYS4yVqV4c1oauYIP40E5mwtCWxLA2ijO+8Lu1W+4MPkds/ob
-	 iC9AYWsWaErrRuovQ+4hlfc9giGDn3SNuaXQfh4b+ZYMYGGmtqpDzuD5I1OZiXnTvXlkD
-	 05VUQLWLXvFHvjbd9nCzhzA2euvr/zqZID8ZNKgRHH7CSVXvJm1wibeTwENFyV0l5mtAU
-	 K2Fwuba/mZ8eHHOogbfmgoyvzygD/swqFGUcTPrjq3RhLE170ArAPuXngL00K3OzpeA==
+	t=1797670207;
+	b=jfK+3Hxm0ueT97XGUMzMuvcFG5LvNXS4BnGKRRh3YwRQcuypzCZjTlrjvXov/0CbOgx/
+	 9D58At9k5apNhGVqibmIq+rKtOa0gOzfJmv+pVcLZv0Xi2GuEoP0RsamBhDgmyAinirp8
+	 Vz285e50zWpMBLscjM7yotMwzHv+Nhr+MQLJ39To8V59phjbHEcGI96s4lPWO6r7KnFMI
+	 C12E9P5NamOQKmymlYfYb7UaAY0vFSd6a6rj3QazPIL8aCLpkc5gpK4y5LMoUdQewDuf1
+	 KaudmphRcMlQ/qgVWeH0uM4E/x7eGZfyd7KGvs4Am9FofEgDoFdjDU90wZcpk6GsA6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797670017;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xizQWX/qIacDhXXi/7Atl/ouO+ENi+F2fefdQV72STQ=;
-	b=LHfJ44pJG7bpHLRjSGK1wqDHqZHxIWo2+LKHt3Zvsht4ogX9oPTQm5vn7QbrYHUXmNCP
-	 ftOBsrrXeY9wwFe0xKNjOI2eRZlxEH655z4aBkspoemg9Mp3zVbUVlZ1gH5n7IF0yTf9x
-	 ZH2g7mHqRoEyc2yz+egI7q6138zlFhvLehOEu/RWNqbRul2lRCv7ExUHlEIW1QfgkGn+q
-	 9CDCr5vgo311XhTMJryfx8eW5Ka1dQ+ct9AmA8XmBwc4nY/qIlc8305sd5JvK0mufZ7eq
-	 T8a3lYJs/sQrR+AqWc9f9k52uQ20RGg0fpZZVmjHFLDUqFvnlps0Zm5CC7mCFrKuaOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797670207;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=IoCOs0doDTwLQy9jNU5GZ1lNPaRbFsQd61xJ1oP27X4=;
+	b=azCUbkcJOv0aNIsmlH4UrXiMFNXUZoln+mwgpz2OesUxlR17RiA2PfZGG9JURLGqRCoZ
+	 nTN3pprTo4D9g3ekCCRlnVVZ8z9bcQjQvYN/iqW73tFjtRiKSLPqq5thasQKIfeaCo/7i
+	 qsrghMdi5t8mgAGeIVhNoG5BcwU+ZeEYIOLlBKTo6/XTVM87rmlmlRohUEfoPBlMznDVn
+	 Y8EqT6eN0dKI3Hrno2EDGbfT75HZDjCv6ULS1rWkZJoM6ww6DEUAwXyxuTr0Lm4mFn2XX
+	 kvXb9/M9EhvYJDzLFmKZH2wjRyLrQ4riB8PIb824um0udvzMU66Ojfz2pjr82BMTI7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=HIY969yy;
-	arc=none smtp.remote-ip=115.124.28.221
-Received: from out28-221.mail.aliyun.com (out28-221.mail.aliyun.com [115.124.28.221])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdTfEsZR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83412606A32F;
-	Sat, 19 Dec 2026 08:46:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83412606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F65B606A32F;
+	Sat, 19 Dec 2026 08:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=HIY969yy
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797670005; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=xizQWX/qIacDhXXi/7Atl/ouO+ENi+F2fefdQV72STQ=;
-	b=HIY969yye0c4YFs4sBxfK2IHYXHeZeUN/rjflb3N/H4kMO0IjHO2yUKzaQnAuMXC6kD7ROh7UOXs46+CN+ySQ27+s4TgeXoRRbGDHjFmpYY0hH5tL6sSvKIQm/sJ42jUAwh/8Lu3n8oRKKl57Q4KXmMT89UmLxnmhvIfQZ0u/X4=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07493733|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0121508-0.00298501-0.984864;FP=17733959661942462336|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kRX3Zpw_1797670004;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRX3Zpw_1797670004 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 16:46:45 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Robin Murphy <robin.murphy@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Lin Qiaojie <linqj@xiaopeng.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] perf: arm-cmn: bound the DTM offset of a watchpoint
-Date: Sat, 19 Dec 2026 16:46:44 +0800
-Message-ID: <20261219084644.1667953-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdTfEsZR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3EFD1F000D9;
+	Sat, 19 Dec 2026 08:50:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797670207;
+	bh=IoCOs0doDTwLQy9jNU5GZ1lNPaRbFsQd61xJ1oP27X4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=IdTfEsZRxtu4uYgdUqZmQkBms2hjgJUjvF44bgBv13fmq0YM7yoLQBFmUk+qjqoDm
+	 Zcatfzn34fX1ZR+uimzUnP1ucCoXgxWa69KZbt1TnQMQvUJAjkLRMJk8tTcfQAoRJC
+	 r12bQKzo0m6KNDT2NFmW+qBwP6WnndXUWXBxwwwvRsxuIvN6s7ZgnYeHzpvCH2cR36
+	 tdchaGojxOVSX6NDYONRhe5uwZOe1/IM8dBJByYMj3/Mk3CmQ9ORFVBx99QEEdXJZj
+	 Gl+oI3JwnN6kJFsWG+/+bLSd/479ddwrhOZr/5uKVQBvpUGKKhd1d64+vHBEMUZvBu
+	 7tC+Kx8jcU8/A==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9CDE3930220;
+	Sat, 19 Dec 2026 08:50:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,81 +54,44 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] e100: create the command block pool before
+ register_netdev()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179767020575.2221538.15260692337526037063.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 08:50:05 +0000
+References: <20261211093430.605277-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211093430.605277-1-yuanfuxie@stu.pku.edu.cn>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-For a multi-DTM part a watchpoint event selects the DTM of the port it
-watches with the wp_dev_sel field:
+Hello:
 
-    if (cmn->multi_dtm)
-            hw->dtm_offset = CMN_EVENT_WP_DEV_SEL(event) / 2;
+This patch was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-The field is three bits wide, so the result is a value between zero and
-three, and the offset is later added to the DTM of the XP:
+On Fri, 11 Dec 2026 17:34:30 +0800 you wrote:
+> e100_probe() registers the net device and creates nic->cbs_pool with
+> dma_pool_create() afterwards.  register_netdev() publishes the device in
+> sysfs and releases RTNL before it returns, so the interface can be brought
+> up while probe() is still between those two calls.
+> 
+> e100_open() then runs e100_up() -> e100_alloc_cbs(), which passes the
+> still-NULL nic->cbs_pool to dma_pool_zalloc().  dma_pool_alloc() takes
+> pool->lock without checking the pointer, so enabling the interface in that
+> window dereferences a NULL pointer.
+> 
+> [...]
 
-    dtm = &cmn->dtms[dn->dtm] + hw->dtm_offset;
+Here is the summary with links:
+  - [net] e100: create the command block pool before register_netdev()
+    https://git.kernel.org/netdev/net/c/e8397a060bf2
 
-An XP gets up to three DTMs from arm_cmn_discover(), at offsets zero, one
-and two, depending on which of its port pairs are populated.  A device
-selector that does not name one of them steps past the DTMs of the XP
-into the neighbouring ones, or past the end of cmn->dtms[] for the last
-XP of the mesh, whose fields are then used as an address for MMIO
-access.
-
-Refuse a device selector that does not name one of the DTMs of the XP.
-
-Fixes: 60d1504070c2 ("perf/arm-cmn: Support new IP features")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/perf/arm-cmn.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/perf/arm-cmn.c b/drivers/perf/arm-cmn.c
-index 5378fba916cf..e9b61ffc3b69 100644
---- a/drivers/perf/arm-cmn.c
-+++ b/drivers/perf/arm-cmn.c
-@@ -321,6 +321,7 @@ struct arm_cmn_node {
- 
- 	/* XP properties really, but replicated to children for convenience */
- 	u8 dtm;
-+	u8 dtm_count;
- 	s8 dtc;
- 	u8 portid_bits:4;
- 	u8 deviceid_bits:4;
-@@ -2006,8 +2007,12 @@ static int arm_cmn_event_init(struct perf_event *event)
- 		if (eventid != CMN_WP_UP && eventid != CMN_WP_DOWN)
- 			return -EINVAL;
- 		/* ...but the DTM may depend on which port we're watching */
--		if (cmn->multi_dtm)
-+		if (cmn->multi_dtm) {
- 			hw->dtm_offset = CMN_EVENT_WP_DEV_SEL(event) / 2;
-+			/* An XP carries at most three DTMs */
-+			if (hw->dtm_offset > 2)
-+				return -EINVAL;
-+		}
- 		hw->wp_idx = arm_cmn_alloc_wp_idx();
- 		if (!hw->wp_idx)
- 			return -ENOMEM;
-@@ -2035,6 +2040,10 @@ static int arm_cmn_event_init(struct perf_event *event)
- 			hw->dn++;
- 			continue;
- 		}
-+		if (CMN_EVENT_TYPE(event) == CMN_TYPE_WP &&
-+		    hw->dtm_offset >= dn->dtm_count)
-+			return -EINVAL;
-+
- 		hw->num_dns++;
- 		if (dn->dtc < 0)
- 			memset(hw->dtc_idx, 0, cmn->num_dtcs);
-@@ -2668,6 +2677,8 @@ static int arm_cmn_discover(struct arm_cmn *cmn, unsigned int rgn_offset)
- 		if (cmn->multi_dtm && (xp_ports > 0xf))
- 			arm_cmn_init_dtm(dtm++, xp, 2);
- 
-+		xp->dtm_count = dtm - cmn->dtms - xp->dtm;
-+
- 		cmn->ports_used |= xp_ports;
- 
- 		reg = readq_relaxed(xp_region + CMN_CHILD_INFO);
+You are awesome, thank you!
 -- 
-2.50.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
