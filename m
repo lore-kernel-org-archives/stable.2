@@ -1,60 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797678389;
-	b=U+RXY45+W9hOK5xNK1zQOyv2H/WUOzURk7TgpEcV0NOU06CYZ4gwoA2EM2+BjgOWzlsI
-	 q3ew9BbZhoDnDsQmpua6QPXRTRD9u2c8hUETuQ4JuFzCSTCtXUIddms45GHLuabshrr29
-	 trnd2sZsRkr+n/Bp59oPO4nIVQhsv5QF/QmwQ+tOMaZP/cA3XaK0/Javnv5zZjSZGcR28
-	 vyCE3qeQzBPiqI1TCY0RJWh68ush2LKQ05yoYNDiFkILXY/FB3TnKHsxXcMEYKJ14Txm2
-	 +dEXODvM17vEC2QIwswMoMAH+OYDfErxP6nB/8r1170phWb4wTipwR19xgSDq/+ykNQ==
+	t=1797679129;
+	b=2zplz31gkFax6tIDofjudmdZOcJk0LANX1NmhA+Yt8HYU1chq8u4pS4EVsQ6y4SuQrte
+	 L6kTmAP943DGuXXzEB3p3pxeypm8pJpjlyHMWRMw0vJYL74FZPNBFcSrBTdZHgJyeOcja
+	 rul8qiFWBNCplxhaCwGnd4VJUuZg1g3wgrzBR0SCikhipPfILZsFTVebH9gmczvwLQjMz
+	 iJV4MiklbX3hBbC5S0WBDIA5QuafbO7TjDNXkjx1/geicl0m1kwYxlafB8930P4KqzP2V
+	 h2hLnNIHWaz1z3Vg3jcZ5ve0jbQDcvikQlviVQ3PaPxK/d/nGxk7WL3wEePr7GAWNGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797678389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797679129;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ILOLACMX71nAWzTQQX3hHfydGRV0pGbV7nHGs3QNxO4=;
-	b=PqUcSb0E6GcuOjs3BbXFVDsUVgQjXvEe/77LerQlnhsUkMHwJiWjrWx6g8G0EdbNUMEF
-	 UnZ14Xk2aFUkbUJUlO9CkO9dGWCSjrNMNboJ+EVfTxzOOoZas6clXsuUC8I++fJfPNwlJ
-	 sSv8BqmnsKM3LfBxsaAbJUeg2k4pTOidcAtbQI4G3fAzmXRWr2laSfCvYw83u9sSaA175
-	 EkJel2xEv5M1OR3GvK4vFkVOY+cggeKS4I/t83uft/lveBTe+Mndjl/R20PRhAZHe9xpV
-	 Sf5pBakO4LitD3VelyMGTlilcIE1upZAJOWCggh7nMcSJ1n0W4PlyttAgJ+IbzDr7hQ==
+	bh=RYQj+C7mfEbB0km0gfWlHy4Fr5WI3Pb1GqY5UiyMqEU=;
+	b=uSpwvrtGOsvFzW0fnQHKxQQwBC0bqh9Kzr1yZVxLpPh7QBvEj5qXq6dvAZ52z2xup2Bp
+	 YWIZI9hO2T1VESKzl1Cct+hgwz9Xx5JnU82hq2gj6xuZOVj4Zxgzmt3eJBCziHRHVQ6G9
+	 hJh09BN7htw3gM+CtSjj+4LdqyqdLXC0UUPurmCn0Q0GtFUXTTt6vlQXnuXTOSblkiSyN
+	 iUUS/qdKaxqWCyTP0b25l3PKx09XG61il0a1MZBkH2Xz5kQ1qh8zNNyG2Dwk2MnoSQKLI
+	 F/9bnUAw9qkHD6xRIxev1rAeM0E7mH84dyExwfHuNC3eS65zLQ+fue/alqKM9XBUKjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=VqXQCUnz;
-	arc=none smtp.remote-ip=115.124.28.53
-Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com [115.124.28.53])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=bpLfnkiU;
+	arc=none smtp.remote-ip=115.124.28.145
+Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC34A606A32F;
-	Sat, 19 Dec 2026 11:06:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC34A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2D3606A332;
+	Sat, 19 Dec 2026 11:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED2D3606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=VqXQCUnz
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=bpLfnkiU
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797678379; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=ILOLACMX71nAWzTQQX3hHfydGRV0pGbV7nHGs3QNxO4=;
-	b=VqXQCUnzGFpBbFV2yDf+6WptrCIVbxK4IvlgCrKRL59g5gQ1BJFG1jMMOwydabGQPpTe5jvWgecjz/52Xk2dxWr9tfurHCSoXeSjVQm4/WAOo4cFJLCgLLMjVf3lScEdFSitNIXazvtAZcvaKzuwVUyITsJCwmGbXWWThpC/B7A=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1816059|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00691661-0.00246145-0.990622;FP=8961844727246452102|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kRcqdkY_1797678378;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRcqdkY_1797678378 cluster:ay29)
+	t=1797679123; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=RYQj+C7mfEbB0km0gfWlHy4Fr5WI3Pb1GqY5UiyMqEU=;
+	b=bpLfnkiUk1fiqIDupYPS30EbQo1NtPgsREbzzh5+gB3CMO4kXhFpSwfLmzIWO+YXjzBfGgB458LcIzddFRdSjniEFs7l8PjxkOB4O+5jWmo2juPxi3Q0ClaTA4ReoEvs8VJA5SR6qXhs0rKIwC0IuzWu/jGlKCR2HqzMhBb7oSI=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07689951|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.0118106-0.000561081-0.987628;FP=13206245414831515091|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kRcqmn0_1797679122;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRcqmn0_1797679122 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 19:06:18 +0800
+          Sat, 19 Dec 2026 19:18:43 +0800
 From: Liu Chao <liuc63@xiaopeng.com>
-To: Stephen Boyd <sboyd@kernel.org>,
+To: Rahul Pathak <rahul@summations.net>,
+	Anup Patel <anup@brainfault.org>,
+	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
 	Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: Liu Chao <liuc63@xiaopeng.com>,
 	Lin Qiaojie <linqj@xiaopeng.com>,
-	Scott Wood <scottwood@freescale.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	linux-riscv@lists.infradead.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] clk: qoriq: check the number of clock outputs of a legacy PLL
-Date: Sat, 19 Dec 2026 19:06:17 +0800
-Message-ID: <20261219110617.3117298-1-liuc63@xiaopeng.com>
+Subject: [PATCH] clk: rpmi: keep the number of discrete rates within the array
+Date: Sat, 19 Dec 2026 19:18:41 +0800
+Message-ID: <20261219111841.3283114-1-liuc63@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -67,40 +71,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-legacy_pll_init() stores the number of clock-output-names entries of the
-node in clk_num and registers the provider with it, while the array it
-hands over holds four entries.  of_clk_src_onecell_get() uses clk_num as
-the bound of that array, so a node with more names than the array has
-makes a consumer read past the end of it, and a node without any name
-makes the count negative.
+The discrete rate list returned by the firmware is stored in the
+rpmi_clk_rates union, whose discrete array holds
+RPMI_CLK_DISCRETE_MAX_NUM_RATES entries, and both the first reply and
+the follow up replies are copied without comparing their counts with that
+size.  A firmware that reports more rates than the array holds makes the
+driver write past the end of it.
 
-Check the count against the array before registering the provider.
+Refuse rate lists that do not fit into the array.
 
-Fixes: 0dfc86b3173f ("clk: qoriq: Move chip-specific knowledge into driver")
+Fixes: 5ba9f520f41a ("clk: Add clock driver for the RISC-V RPMI clock service group")
 Cc: stable@vger.kernel.org
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 ---
- drivers/clk/clk-qoriq.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/clk/clk-rpmi.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/clk/clk-qoriq.c b/drivers/clk/clk-qoriq.c
-index 2524c5c0eb46..279a6bedf1d3 100644
---- a/drivers/clk/clk-qoriq.c
-+++ b/drivers/clk/clk-qoriq.c
-@@ -1324,6 +1324,12 @@ static void __init legacy_pll_init(struct device_node *np, int idx)
- 	if (!subclks)
- 		return;
+diff --git a/drivers/clk/clk-rpmi.c b/drivers/clk/clk-rpmi.c
+index 921296aafa68..a1bed834d927 100644
+--- a/drivers/clk/clk-rpmi.c
++++ b/drivers/clk/clk-rpmi.c
+@@ -243,6 +243,9 @@ static int rpmi_clk_get_supported_rates(u32 clkid, struct rpmi_clk *rpmi_clk)
+ 	if (rpmi_clk->type == RPMI_CLK_DISCRETE) {
+ 		rate_discrete = (struct rpmi_clk_rate_discrete *)resp->rates;
  
-+	if (count < 0 || count > 4) {
-+		pr_err("%s: bad clock-output-names of node %pOFn\n",
-+		       __func__, np);
-+		goto err_clks;
-+	}
++		if (le32_to_cpu(resp->returned) > RPMI_CLK_DISCRETE_MAX_NUM_RATES)
++			return -EINVAL;
 +
- 	onecell_data = kmalloc_obj(*onecell_data);
- 	if (!onecell_data)
- 		goto err_clks;
+ 		for (rateidx = 0; rateidx < le32_to_cpu(resp->returned); rateidx++) {
+ 			rpmi_clk->rates->discrete[rateidx] =
+ 				rpmi_clkrate_u64(le32_to_cpu(rate_discrete[rateidx].hi),
+@@ -275,6 +278,10 @@ static int rpmi_clk_get_supported_rates(u32 clkid, struct rpmi_clk *rpmi_clk)
+ 			if (!le32_to_cpu(resp->returned))
+ 				return -EINVAL;
+ 
++			if (clk_rate_idx + le32_to_cpu(resp->returned) >
++				RPMI_CLK_DISCRETE_MAX_NUM_RATES)
++				return -EINVAL;
++
+ 			for (j = 0; j < le32_to_cpu(resp->returned); j++) {
+ 				if (rateidx >= clk_rate_idx + le32_to_cpu(resp->returned))
+ 					break;
 -- 
 2.50.1
 
