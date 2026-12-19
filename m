@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797697825;
-	b=GSkJeAh2++ak6vUb/GfGTwNfU/gEhdXMa0W6t0Lw7Vkx0aF0MsRiyTPzlcT6YSaCEp5t
-	 Zs3Kx0APMx7evq4Iz6vegt30l78mZo+9eWji8MFMDryZCOCmMrsi8GZOINbaTgy/81D41
-	 l42pSXhA/JeXEb35WcjyHFyJVOG9HFnJ4y5RBE9eaf2jEVq9HGK3A7Aevrk3FesheCv2D
-	 4XTrQIRy+LhOZyp564ilbNCraHobZcuPRkbUCmiw4uss/9fSraDLstN3EETPKDw0oQ74i
-	 fiuUEZX35Qtc+de4awfa9kKZxiUAF/UKQ1N2MUELhjeoJitibD/zucVwqwGrezSFBZA==
+	t=1797697827;
+	b=ztVL/ng71hmJ7lGy3wFWLiJj9P2Vqu01mvlt4deBq3cN5uDYtEYQ1almv9L+f4X3I6xt
+	 ksZXn+bJhGG/QBf0c9kIqvBmAGBYjxAlQS1L0Mp1J38q0QYu6kDP4uKERXd1uDiQqWjOe
+	 m5grSVBSV/4OORxhHJipY9MctMxE5o1Lp5v7tHeuttFmgWpyNXFefxmhMmmJU7B44sDdj
+	 cPS2VX6q/50uDr+HY6IsAJ+tLJ/g2B5sX5Rs4TcljtVrezDa50iSYhSQIGxz4NKWvWcXI
+	 83T8daeq4o+yrqKWOiWNVZhor23Pk6jNK64z0XyovtzB2anQ97yzALDn1k2kcLvnRBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797697825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697827;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SR+aXKHcf0OMEXQfG4q0w/zFqa5lxZFS6tDciu5ht00=;
-	b=mp6ScTLHdQxAQvkJE/6aYv0RQFKDyyN3qJUGf2DwGow1BQQE9KAqcAPNXk72lnO9EqPy
-	 puISj5jP80FZ2plhZk5ejL+Lke7qa1NdrwxaB6wJRje9qFBliC40Rq/N5eXFkQCQSlOJy
-	 /1VrlH14C1hnFDP15tf27pEZ1boWjXkM8w3sRUBYlNG4hYyTfyoTqcZKbKoxdNOL7/NT7
-	 yItdiUp3xwKAaQGRvWKhkyPAPF9w7KiP7/4WDQ1/FcJVI8fn6b8Gxe0IzI/ZqcXRjz7DD
-	 8hzgV0NlJvXfjeKjXrhRB0aiiLYZUIRqN7S8/oh4pNXBZCqgm747FIhm7h+VElAfJ0g==
+	bh=VxSbE+5aOppwzSVEsW76RVsyNVR+gf8Q88HPZNHFq04=;
+	b=DU1sGpdDzAdSA4VaIflFF5IN2XVOgpsTGIqjct2DlC3KzAxLxZ5XDgR1RwjTh1IRgQis
+	 XUxmj/v00ClWvVkcC3YlDhO8KG9AqdJ4Hyom9omdP48exSEKQmCO1dq9hNSw322f5fYG5
+	 WVBJm7txl9HjsqlX9n7BVv0JBdZd7UOEfiQVeJHFvG8M7f5kMlL3u3FwnrKYnichy/flr
+	 9nIRUuD7AtJw26ON/w0GnXWWHkQ2JlDwrtZLs8l7CXA3rIAZPVowx3FtwsyKLUDT6JbZl
+	 2zHvKUPRJ5QNR5QQcNMQQGU75lwT8ISwDnUYoFjSPUqWoB88x2zVLt5632hfz+yQegg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FSrpIGbe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZiDHMIb3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33AFF606A332
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 16:30:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF8FF606A33E
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 16:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FSrpIGbe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 885E81F000D9;
-	Sat, 19 Dec 2026 16:30:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZiDHMIb3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A7DD1F000D9;
+	Sat, 19 Dec 2026 16:30:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797697825;
-	bh=SR+aXKHcf0OMEXQfG4q0w/zFqa5lxZFS6tDciu5ht00=;
+	s=korg; t=1797697827;
+	bh=VxSbE+5aOppwzSVEsW76RVsyNVR+gf8Q88HPZNHFq04=;
 	h=Subject:To:Cc:From:Date;
-	b=FSrpIGbeZmSfDCgPFN4edANarsf5fRUAsfD839ZWvC3kDcJ87h3iXvW688vjc+xci
-	 w6uEAxL5ttHKtORLfLuW4bLgBYV6uFUf7EfV01gtW+MGdiYiK1em3mBNs3+iHYK1VN
-	 g5+9LW4IkIP8pekpgEfbCgv2AYCjes8t9dC1+7lo=
-Subject: FAILED: patch "[PATCH] uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()" failed to apply to 6.18-stable tree
+	b=ZiDHMIb3rv0nSWXz3iT1QAhPlVfQ1JEK4/qQnJbafzeJJzKj42LvvisY+0l5slKbe
+	 wfpN+10Vu1vZrhV2zvrbHvA7QSiB2i9PRtcBs1AVZr9GARTiS46JvNZSDVZBPUNGiB
+	 CBfLnqyJJ9aQXYjP8FFEEkkSNbIedXoL39coP6BM=
+Subject: FAILED: patch "[PATCH] uprobes: Fix 32-bit aliasing in valid_ref_ctr_vma()" failed to apply to 6.12-stable tree
 To: ndokutovich@gmail.com,mhiramat@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 17:28:58 +0100
-Message-ID: <2026121958-giggling-barstool-d11e@gregkh>
+Date: Sat, 19 Dec 2026 17:28:59 +0100
+Message-ID: <2026121959-snowman-trustful-c2c4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 0fbc0605e0fd10c7b867a21713d5335f66871235
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121958-giggling-barstool-d11e@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121959-snowman-trustful-c2c4@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 thanks,
 
