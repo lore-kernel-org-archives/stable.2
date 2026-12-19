@@ -1,47 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687728;
-	b=sAVPUbQiDoHxyUK04G5NyPVFvt9hEejRbqNMMJlwJsgop/GOA4cia+RnAVswheUJjcWk
-	 jn3b4D8mNJohFIJlaWut1QJSfXcOh95/XudItdZEwAYlJb/hJXSg8Je4Xbc7s0/LYHE75
-	 0b9DhCBcufQ8QeCIk21xrUmmHXz7cq3BqtKdKiq3oMWPkNtK7MrZN2tIfDzNy5TnsAs7p
-	 5ryrFHYNjMGHEYxHmuwll1Z0Thobpn39If+Oidz6vAoxRZRxxpXZ49tSpepJj1pzEocun
-	 PsXclhsfo5BlmFoKbGSlNOCk2pXUVWRd4evFEW8K1FCD0FlaWGIwaXoBgV992IKpgFA==
+	t=1797687931;
+	b=3zlM/+lNVybjuNVKOFQdQGovC8BRupClgtLMAEt1slwgKSlUKg35o+QL2g4KoIBG8d72
+	 iy277Lxp61u78yx6M/2YdrZV1OeNISI3JB7zlW8SIaTugS00aBOvLNYyg8ARnKUjp4LIb
+	 eli/Entgnt9AOYDQsKGtvtbOiMfv76Y5IxgdsI08qAYb7xP+BSsQ8KIfUpBUVC8JNw6nd
+	 3gMJ/dvP4OfsQC4iMfuih5jjWrY7qgeXdjFv4KQoboSvHcgAAvhPwCDHExpVFsIwjBJNZ
+	 NIXowBmSP3zAmUlIbzMODWXNCY9e+6fb4yuq46madGwlEwA59K6HYfjE3iTIamHjvBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687728;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ktqy/Vo9Rm4H51/hluE2UxdWT9vTgutjJ8BUw9amVRs=;
-	b=ly9x4zD4H0uimNjZ2rdgg0voV+UMHIpu6fVrKgBo63lF9nT4FKrZ0djtPYK3vi1SHeCE
-	 ewUGgagchlJ6JTvbrGIZvlRxDLn8YRfR2v7Kyzuc22ty00YTfXZuZnClHa/Zupn1/tkqx
-	 pqXSe0DWy50iM3KkL1jT61jV54S7OdSfIZFGFDXoiJH28FKyb8XJiI9oWPrtZP3AvNoT/
-	 H6RQOPPzfQPoTP4y90dRCxELwWqYXvxyR7kLgTHwXcRH9YbwtueXFqt9yJD0En85CuxPu
-	 LcDv+hqGcf1zMP7zmvD7XRjV+gYX6iBtjLenkToZwA5BMu+341lbJcuR+kTvseD62DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687931;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=pOlgWv3lQm+4beQGcTPYG9qUg/oU4/Z6XhukvXyWsgE=;
+	b=zFMzA5RH3Nwd5TEUtpkxCi5kSsVtUe60C40aaatweIoCrD1H6z8N+T6xU/oD3UbY7rQu
+	 PptVoRbot1aQ559Upg/GwNPUPmxsBywmBNPMoKi2d4zAuonnncQFWMv3lSjXcW34AShS3
+	 dTBOeIe2EysGE8eJmSCt6h/4ncDMPbrMjZNhia8e10jQgQCTWvrxPgOPQfUkFLVwf3ngJ
+	 /lHMEiLjwn9zrMKwtfDJKLGI2RF93n2rWgpHq8k8Pgb+sPjd3f/mKMb1u96gaAmT+4Tg8
+	 dH+kMDQvFna40wHO2anM8SjHZB3Nfjk/14QyFUGj1lwEQgdjZJ/5iDqDnbWgrxHKiug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=imrJQkXf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jY17JpET;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36895606A332
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:42:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAADA606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:45:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=imrJQkXf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2301F000D9;
-	Sat, 19 Dec 2026 13:42:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797687728;
-	bh=Ktqy/Vo9Rm4H51/hluE2UxdWT9vTgutjJ8BUw9amVRs=;
-	h=Subject:To:Cc:From:Date;
-	b=imrJQkXfkms4UCbJVf7lMOLhHzRcvRrCIazmBt1irB2jeOQ33tj8gAqtDikjzFCGs
-	 4MlP/CpGiwLJ3HmiiTkkpZvrB5jlFYdAIYzYgZGQhJrJCl2ecEwq/CLNBLRWlVEctm
-	 MEbqLrydqLYzF+49WAtgSnGqBUiiMwUECU/xb5jk=
-Subject: FAILED: patch "[PATCH] hwmon: (adm1029) fix out-of-bounds read of fan_div in" failed to apply to 6.6-stable tree
-To: ayushkumar2.0ds@gmail.com,linux@roeck-us.net
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:37:17 +0100
-Message-ID: <2026121917-overdue-broadcast-62c0@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jY17JpET
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 273F71F000D9
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:45:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797687931;
+	bh=pOlgWv3lQm+4beQGcTPYG9qUg/oU4/Z6XhukvXyWsgE=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=jY17JpETKX3oDT+3JtH3nreWpm8WEct5L5sGGtoLJEBLmYB0serXPPt9rcieDopm+
+	 rm4+zodtZTJlLfmkd3Y1Sek8VPbP+0xHamf3RFP8iPhO9oSSnMqzJs9oWbDHip5W+/
+	 5KFQYFPHEtc+zjJdAMRnLu0DPxPVdn/5qw+8AG0M3UmqVHEWaBfUTMOVHQo4xKWY/1
+	 aUadFSCeMz9eyuaqbL8ktNdxXKte6qgTaJjV5e1pwO6MAuQYaJtsRSjVrgyt5kIT1J
+	 PcJTrZjtx5QpOHGVcU39JuX1QdCmQeWQD7zUGl7djB0faSboLOwSwUI0G6KSqCHKlL
+	 1VVi5+F2DAufA==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 6800E198003A;
+	Sat, 19 Dec 2026 08:45:29 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Sat, 19 Dec 2026 08:45:29 -0500
+X-ME-Sender: <xms:d4oma8fWzKRKx9WROhYnqRL-hDA1dIDlHZsQDTzKbKSa8C6CqsyimQ>
+    <xme:d4oma5AQMaGRHDuXWEnbZ-iInmP5uv6kCnjxiu_RtqApUlJYv3a5SCy2BcPFpsQPV
+    c8U2mFKhlJZoljadOfTerhqtYwrBOYpzMoAk5UX6Sjd1Fek-n9U5sEH>
+X-ME-Proxy-Cause: dmFkZTE5z4juxs2abyu/9LvxsVncXKWmrC+DTD2c1Ee00zW+kQERprM0tKL/rHDovpqxzc
+    p31i5q8/tOp8eBC+Pacg25NRqqkTV92n2tYQ/7hC32H4jzhV4oDuav+y/2mStpCg2S+DMA
+    KX2Xxhk0TmZdaeSpmCTlYzwzbCb8Z+FghZF0ZjQr/EOnTFeyy0NZ72P4JolaLtjzXaDtuE
+    ght6Ug2ajU/8ZkBaOs72cVJSnsNiTMIHmvN92BRv0OO6yyQKYsuXGxXB188AoL9AZkPUF5
+    sG8jtJHbpKRWmonzbb792FoefZW0LNAdKDI7vSLWwtW4L5neqFNia6NEULAkwTiTDcQ6kw
+    4NEYUYsaVKka7OisR2pP6H41EE4csJbRQpamx+rSeaHjkft9XcYZbMwUDPuvTb9aZ/G2q5
+    VfBSlZPzmB9HeLeotBEeBra3koZQpX0piY9U4/g7EeLni1xix+N/4XOA9jfdOY5fSNtegy
+    iWBarBsUdNLd2kAJ4cMT0XjcJzC/mVqTuadwIKzgEdlwwegam+++kj/XT1NtsU0iuiuAzv
+    liH3nzUdml6YqB9IAWXf312PjKkCBjJcRrJfD7qldKMwqoW7Sqs6ndVCCLBW2OtjrNw+Wz
+    8tWyskalmSXB/JxW1XceqYMzoMvrPhS2kvghiCw8Ll4GpGTKkpHA7e4ZDPSg
+X-ME-Proxy: <xmx:eYoma5zRh2WmRBef8xssXdF_tMpBhhuv67vVcNTFin2oKyXOVTGZlw>
+    <xmx:eYomazSF3zkPFSUHQrMVgXTs49Skf4Byqwns5OIdiZDSQ3P86lJbhQ>
+    <xmx:eYoma5_9BoJy90Y_znIw-oLTBfealMPw_UiDxq3l3oDz1aCBzkMwUw>
+    <xmx:eYoma5vUIjbKBnfwCYhliYEOYU5k0P70lsFF-REM2NaQtXaKfeMdNw>
+    <xmx:eYoma5MYf0OMHTPwwiUlxa8Oo8blyrkibg79CSfNODQoe44Nn8DUA6EZ>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 63077F80093; Sat, 19 Dec 2026 08:45:27 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,96 +77,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
-
-
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
-
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x da769950efffad05ea688190a8c9ac920067bb53
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121917-overdue-broadcast-62c0@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
-
-Possible dependencies:
+X-ThreadId: A9X7cuwqiRqk
+Date: Sat, 19 Dec 2026 14:45:06 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: l1za0.sec@gmail.com, "Jeremy Kerr" <jk@ozlabs.org>
+Cc: "Anisse Astier" <anisse@astier.eu>, linux-efi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Yihe Zhang" <l1zao@zju.edu.cn>,
+ stable@vger.kernel.org
+Message-Id: <5ad3e3b0-e072-43ab-b2be-fea9d42ebee3@app.fastmail.com>
+In-Reply-To: <20261219082233.735061-1-l1za0.sec@gmail.com>
+References: <20261219082233.735061-1-l1za0.sec@gmail.com>
+Subject: Re: [PATCH] efivarfs: initialize statfs ratelimit flags once
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
 
 
-thanks,
+On Sat, 19 Dec 2026, at 09:22, l1za0.sec@gmail.com wrote:
+> From: Haocheng Yu <l1za0.sec@gmail.com>
+>
+> Setting ratelimit flags after every rejected request clears the internal
+> initialization flag and replenishes the budget on the next call. Set the
+> message flag in the initializer to preserve the active rate window.
+>
+> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+> Fixes: b2326338dc68 ("efivarfs: Rate limit statfs() handler")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 
-greg k-h
+Queued up in efi/next, thanks.
 
------------------- original commit in Linus's tree ------------------
-
-From da769950efffad05ea688190a8c9ac920067bb53 Mon Sep 17 00:00:00 2001
-From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Date: Sat, 12 Dec 2026 01:57:51 +0530
-Subject: [PATCH] hwmon: (adm1029) fix out-of-bounds read of fan_div in
- fan_show()
-
-fan1_min and fan2_min are fan_show() attributes with index 2 and 3,
-which fan_show() uses for data->fan[], a 4-entry array, and also for
-data->fan_div[], which has 2 entries and is the last member of
-struct adm1029_data. Every read of fan1_min or fan2_min with a fan
-reading other than 0 or 255 reads past the end of the driver's data:
-
-  UBSAN: array-index-out-of-bounds in drivers/hwmon/adm1029.c:175:20
-  index 2 is out of range for type 'u8 [2]'
-
-and computes the minimum with whatever follows the struct as its
-divisor.
-
-The minimums use the divisor of their fan: take fan_div[] modulo its
-size.
-
-Found by running the driver against random register contents with
-UBSAN enabled.
-
-Tested with the same change on Linux 6.8 against a simulated chip, with
-and without it: UBSAN stays quiet and both minimums are read back. Not
-tested on hardware.
-
-The patch was written with the help of an AI coding assistant (Claude),
-which also found the bug with a test harness that runs the driver's
-own source against simulated chips.
-
-Fixes: cae2caae7825 ("hwmon: New driver for the Analog Devices ADM1029")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Link: https://patch.msgid.link/20261211202751.72157-1-ayushkumar2.0ds@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-
-diff --git a/drivers/hwmon/adm1029.c b/drivers/hwmon/adm1029.c
-index 5602989dfd2f..ad51b9ca80a0 100644
---- a/drivers/hwmon/adm1029.c
-+++ b/drivers/hwmon/adm1029.c
-@@ -169,17 +169,19 @@ fan_show(struct device *dev, struct device_attribute *devattr, char *buf)
- {
- 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
- 	struct adm1029_data *data = adm1029_update_device(dev);
-+	/* fan1_min and fan2_min (index 2, 3) use the divisor of fan1 and fan2 */
-+	int div = attr->index % ARRAY_SIZE(data->fan_div);
- 	u16 val;
- 
- 	mutex_lock(&data->update_lock);
- 	if (data->fan[attr->index] == 0 ||
--	    (data->fan_div[attr->index] & 0xC0) == 0 ||
-+	    (data->fan_div[div] & 0xC0) == 0 ||
- 	    data->fan[attr->index] == 255) {
- 		mutex_unlock(&data->update_lock);
- 		return sprintf(buf, "0\n");
- 	}
- 
--	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[attr->index])
-+	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[div])
- 	    / data->fan[attr->index];
- 	mutex_unlock(&data->update_lock);
- 	return sprintf(buf, "%d\n", val);
-
+> ---
+> diff --git a/fs/efivarfs/super.c b/fs/efivarfs/super.c
+> --- a/fs/efivarfs/super.c
+> +++ b/fs/efivarfs/super.c
+> @@ -96,12 +96,13 @@
+>  	storage_space = remaining_space = 0;
+>  	if (!sfi->mount_opts.nostatfs &&
+>  	    efi_rt_services_supported(EFI_RT_SUPPORTED_QUERY_VARIABLE_INFO)) {
+> -		static DEFINE_RATELIMIT_STATE(_rs, 2 * HZ, 5);
+> +		static struct ratelimit_state _rs =
+> +			RATELIMIT_STATE_INIT_FLAGS(_rs, 2 * HZ, 5,
+> +						   RATELIMIT_MSG_ON_RELEASE);
+>  		static u64 storage, remaining;
+>  		static DEFINE_SPINLOCK(lock);
+> 
+>  		if (!__ratelimit(&_rs)) {
+> -			ratelimit_set_flags(&_rs, RATELIMIT_MSG_ON_RELEASE);
+> 
+>  			spin_lock(&lock);
+>  			storage_space = storage;
+>
+> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+> -- 
+> 2.43.0
