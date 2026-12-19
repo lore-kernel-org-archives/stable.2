@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797706979;
-	b=x521O0q3Ht8D21CJkbQvL7GeuwHV/TnV/HFYBY22Zh7uTY7V7xmuPA4WHTxW+3bzbEb/
-	 5JOVaWvLoy2QGWjfYropIRZ5QeGkAB73l8IJxTmYXnh9PLZ5ZAywVuSK4o/1107+UjqwV
-	 KEhINRg6DR+26u9I1SkRFoxbn7m99jkceeYaQVezo4T7p7OXWkJh95ofaPgY9yAzd72D2
-	 5LppFq4B/JqJ5sHZrcf8MiMLOWzFhWE+3Ng+vWSWnlVgCUAOt1QQYUnh57zvBXPJThzBz
-	 nt1eXlLCNsXtWvT9dmdUfcolEJmBEsif+tQedoxohalqZEs2DNZK4MJIfx+gu1gdSVg==
+	t=1797707202;
+	b=aggw0F0c72J0b1/qkr7yFcJkzXeHAgudMNNz66ZtFzYSqulEdoB1DeMbT12VXnb4pCeb
+	 4sZH5IFEKUcw2yY41N8pCu/TmzhQ+ynQfjvmtpW/dytmwGwAHLnLIkk0VizfHXBfLzwqJ
+	 pctmmscY2OLA+k4cxreK2l6/tFirU+J7cRaa94LIAYvRZeeirMVDux5ScACK91CNDK86g
+	 ug/WaW8Qir5zWg8HgGW95b/80DP/bVc5MJ5vlQgbwBp7J5rO0X7qmcKzgVEww1aApRg3Y
+	 5x7SokC8ICwDC/tUqAHfF6+sOKa2rHMqBjTNRPSVJJew6cICSh+y6Qo94YaTd3LxK/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797706979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797707202;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JmBif1/k8QG8cNOXR1q3WPf3UWkK6A6PtIwFRc/IHHo=;
-	b=xYw4z0WQh09CF+dDRVhrL+btPDGPqvCicSGpcH42RXPwtyqpOp8hRhaDnTxN8r9N+RKt
-	 mkHUrf5B+5pvGZ7xrK0MdHvEDt2YaG8ABuSZTaOOWswLqSAEQEr9+wS/5Ikvi7J+9Oz6T
-	 lZN3WLpywz/nXKq4VUUtihj1WTIvQEiZcmDy7Dv7iqjLt0WFah0Bwc//9fGxxAZaIYOXb
-	 WV1GIuy1gnV1T9BbjdtMt+suPf/7K3NJeF3gPXHcHkgFWu5K0Qm5JjAqwe972no3qekW0
-	 evUFAn3Br0kOdGmDD85GYUL1/VRhR88iZ4fpCKwcRL+R/M7sUIFIFIExwXpakZEU/OA==
+	bh=5gK10jxXNpeJqUwrO0YIPx027nPCSkFKbUGyTrwM5Y4=;
+	b=oGa8MccFxTGfOsQJsMg96g9+YqSTte2To7LeY5wQkBXk2+oL35bKFYKnnVB9GQLGly9V
+	 hkfcT53PZIYISevBVKFE/tAB6mo+33am5lvwpECiIHcjXQP8uRlLbZCfVCm8tpTH7Ms40
+	 dzOsDb5Vl2LR7pV8le3xeImni6F1U+8xJvf5gSGkJMqXDfWtMESFsRse9InEexHmFsbu2
+	 07uqv09nfnIOAXVdSX+ubky2As4OvAvQYb1evDHACSpvrgjZmJtOJv2xJMidrcw995VOG
+	 E9+49W1BfBP/+G8qMBDObo28EkjA1cYPg87PXyQElTTOZ+6mhWru/8MhVdodsA3Jspw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfNqCYDs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+KYJ20b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A984A606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 19:02:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD3A606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 19:06:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfNqCYDs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5DBF1F000D9;
-	Sat, 19 Dec 2026 19:02:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+KYJ20b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EDF61F000DE;
+	Sat, 19 Dec 2026 19:06:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797706979;
-	bh=JmBif1/k8QG8cNOXR1q3WPf3UWkK6A6PtIwFRc/IHHo=;
+	s=k20260515; t=1797707202;
+	bh=5gK10jxXNpeJqUwrO0YIPx027nPCSkFKbUGyTrwM5Y4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HfNqCYDsJtmPt3OEINjUHwRlnJuOnCMEYM1cosPEFZIoJDxjtg6RLgiw8HTex3GDK
-	 gjTrHgymB4Y92nFQTmz5Bb+SzhhagfY3dle5aeofZETAnT8Y/AQ/2iQieuO9TsApsc
-	 4gCyt6tga50e5FXY9iLe+q6WvYw5PVkwGVey8b3uUW/P/jgqjCQDd3IaHL3qQiVjiJ
-	 n/DRvr9IHu7abuR7LR9AvwRUhS4T5IUjMk/1IWtf1iUE5wahBqe1LsL19KHFd7nxER
-	 R7ytaTDE5qgDeRxznQqUopttP8bPcNlJxb80slRmxBzedrNZXur/vtjXEzjmRzuQ/9
-	 N35Iro0zhZPEA==
+	b=A+KYJ20bmfnCnQEMjsZ+qaxEsLx/S1krAwvesaypyE1VXC7pD1Tl2oeHqtjQzkkVM
+	 IYtpVmDS5lkLi4SaMNUXvndb7GrbB36FOYJF10jDR8o9cSJwIzBkgNkev9nKzDD9C6
+	 Nqq8uIxSaq2tWJGq/EwC1i/ZZadm1lG9Iuet1xfp8Zg5HzUxINzG8ca/CpL910ujcM
+	 GzwcJ5Q2bxZEdJiqo49uXkEQeva/g0aBeQoBAolpTrAGv37xl7/H/ouyJ1WbrFRE1/
+	 wYSYvlq7G/IUoX3Ze8wqrsGtBWoFu0Rt0wrBcWItWDKwwTodGZ/O4kGHcxch6XW6BP
+	 trWfEzHxuVj5A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Eric Biggers <ebiggers@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Andrey Albershteyn <aalbersh@kernel.org>,
+Cc: Tian Xun Ng <tianxun.ng@bytedance.com>,
+	Emil Tantilov <emil.s.tantilov@intel.com>,
+	Samuel Salin <Samuel.salin@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] fsverity: Hold inode lock while building the Merkle tree
-Date: Sat, 19 Dec 2026 14:02:57 -0500
-Message-ID: <20261219190239.1268875-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] idpf: ignore Tx timestamp replies once removal has started
+Date: Sat, 19 Dec 2026 14:06:40 -0500
+Message-ID: <20261219190617.1398948-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121941-cherisher-snout-70aa@gregkh>
-References: <2026121941-cherisher-snout-70aa@gregkh>
+In-Reply-To: <2026121958-tiara-freely-3a46@gregkh>
+References: <2026121958-tiara-freely-3a46@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,210 +63,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Eric Biggers <ebiggers@kernel.org>
+From: Tian Xun Ng <tianxun.ng@bytedance.com>
 
-[ Upstream commit dd909128b1cd7866516c8e1874f849d2d441a0bb ]
+[ Upstream commit e2f982de55b0eeeb8df05412f39158c169ea99e2 ]
 
-FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
-relying on deny_write_access() to keep the file from changing.
+On remove, idpf_vc_core_deinit() keeps the virtchnl transaction manager
+up until the vports have been torn down, so mbx_task keeps processing
+replies while idpf_ptp_release() frees the Tx timestamp trackers. An
+async VIRTCHNL2_OP_PTP_GET_VPORT_TX_TSTAMP reply handled in that window
+reaches idpf_ptp_get_tx_tstamp_async_handler(), which reads
+vport->tx_tstamp_caps and takes its lock after
+idpf_ptp_release_vport_tstamp() may already have freed it.
 
-However, that doesn't exclude operations that take i_rwsem without
-needing a writable fd.  Some of these are available to the file owner
-(or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
-file) and interfere with enabling verity:
+Once IDPF_REMOVE_IN_PROG is set, wait for a mailbox task that may be
+running a callback before releasing anything, and make the Tx timestamp
+callback return when the bit is set. Matched replies to synchronous
+transactions are not affected, so the vport teardown still receives
+them; mbx_task is requeued straight away for that.
 
-- On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
-  indirect block mapping.  Yet, enabling verity still completes.  The
-  next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
-  remount the filesystem read-only or panic.
+The last patch of this series sets IDPF_REMOVE_IN_PROG on shutdown too,
+which would otherwise expose shutdown to the same window.
 
-- On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
-  that has no blocks allocated yet.  That flips its compression or
-  pinning state while the Merkle tree is being written.
-
-Also, ext4 and f2fs write the Merkle tree using buffered writes to the
-pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
-EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
-
-Fix this by holding i_rwsem from ->begin_enable_verity() through
-->end_enable_verity().
-
-Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
-btrfs, read the file data using filemap_read() instead of
-__kernel_read().  Note: a side effect is that these internal reads no
-longer generate fsnotify access events or count towards I/O stats.
-
-This reverses the original decision not to hold i_rwsem during the
-build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
-wait -- possibly long enough to trigger hung task warnings on very large
-files.  That risk is accepted: correctness requires the lock, and
-enabling verity is rare and normally done on files not otherwise in use.
-
-A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
-EBUSY, but rather waits on the lock (killably) then fails with EEXIST
-(or continues on, if the first call failed).  This breaks xfstest
-generic/572, which tests the EBUSY case and will need to be updated; it
-isn't known to break any real users.  The now-unreachable EBUSY checks
-in the filesystems will be removed by later commits.
-
-Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
+Fixes: 1a49cf814fe1 ("idpf: add Tx timestamp flows")
 Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
-Link: https://patch.msgid.link/20261209231745.53819-1-ebiggers@kernel.org
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
-[ sashal: replaced unavailable inode_lock_killable() with down_write_killable(&inode->i_rwsem) ]
+Signed-off-by: Tian Xun Ng <tianxun.ng@bytedance.com>
+Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
+Tested-by: Samuel Salin <Samuel.salin@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+[ sashal: Adapted the changes to IDPF's pre-libie control queue API with its int-returning timestamp callback. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/filesystems/fsverity.rst |  8 +++--
- fs/verity/enable.c                     | 45 ++++++++++++--------------
- include/linux/fsverity.h               |  9 +++---
- 3 files changed, 30 insertions(+), 32 deletions(-)
+ drivers/net/ethernet/intel/idpf/idpf_virtchnl.c     | 12 +++++++++++-
+ drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c |  4 ++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/filesystems/fsverity.rst b/Documentation/filesystems/fsverity.rst
-index 3c7ddd6790baa..daa6121d28a19 100644
---- a/Documentation/filesystems/fsverity.rst
-+++ b/Documentation/filesystems/fsverity.rst
-@@ -140,7 +140,12 @@ FS_IOC_ENABLE_VERITY causes the filesystem to build a Merkle tree for
- the file and persist it to a filesystem-specific location associated
- with the file, then mark the file as a verity file.  This ioctl may
- take a long time to execute on large files, and it is interruptible by
--fatal signals.
-+fatal signals.  The inode lock is held for the duration, so other
-+operations on the file that need it (e.g. chmod, chown, unlink, and
-+direct I/O reads) will wait until the ioctl finishes.  This includes a
-+concurrent FS_IOC_ENABLE_VERITY on the same file, which waits and then
-+fails with EEXIST if the first one succeeded.  (Older kernels instead
-+fail immediately with EBUSY in this case.)
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+index aa4271cffe76c..c7bd7ec6de3cc 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
+@@ -3609,8 +3609,18 @@ void idpf_vc_core_deinit(struct idpf_adapter *adapter)
  
- FS_IOC_ENABLE_VERITY checks for write access to the inode.  However,
- it must be executed on an O_RDONLY file descriptor and no processes
-@@ -159,7 +164,6 @@ FS_IOC_ENABLE_VERITY can fail with the following errors:
- - ``EACCES``: the process does not have write access to the file
- - ``EBADF``: the file descriptor is not open for reading
- - ``EBADMSG``: the signature is malformed
--- ``EBUSY``: this ioctl is already running on the file
- - ``EEXIST``: the file already has verity enabled
- - ``EFAULT``: the caller provided inaccessible memory
- - ``EINTR``: the operation was interrupted by a fatal signal
-diff --git a/fs/verity/enable.c b/fs/verity/enable.c
-index 400c264bf8930..6b86aab846ef3 100644
---- a/fs/verity/enable.c
-+++ b/fs/verity/enable.c
-@@ -242,27 +242,25 @@ static int enable_verity(struct file *filp,
- 		goto out;
- 
- 	/*
--	 * Start enabling verity on this file, serialized by the inode lock.
--	 * Fail if verity is already enabled or is already being enabled.
-+	 * Hold the inode lock continuously from ->begin_enable_verity() through
-+	 * ->end_enable_verity().  This serializes concurrent enables, and it
-+	 * excludes operations that deny_write_access() doesn't, i.e. ones that
-+	 * take i_rwsem but don't need a writable fd, such as FS_IOC_SETFLAGS.
-+	 * It's also required because ->write_merkle_tree_block() may do
-+	 * buffered writes to the pagecache.
- 	 */
--	inode_lock(inode);
--	if (IS_VERITY(inode))
--		err = -EEXIST;
--	else
--		err = vops->begin_enable_verity(filp);
--	inode_unlock(inode);
-+	err = down_write_killable(&inode->i_rwsem);
- 	if (err)
- 		goto out;
-+	if (IS_VERITY(inode)) {
-+		err = -EEXIST;
-+		goto out_unlock;
+ 	/* Avoid transaction timeouts when called during reset */
+ 	remove_in_prog = test_bit(IDPF_REMOVE_IN_PROG, adapter->flags);
+-	if (!remove_in_prog)
++	if (!remove_in_prog) {
+ 		idpf_vc_xn_shutdown(adapter->vcxn_mngr);
++	} else {
++		/* The transaction manager stays up for the teardown below, so
++		 * async replies can still arrive. Wait for a mailbox task that
++		 * may be running an async callback; callbacks that run later
++		 * see IDPF_REMOVE_IN_PROG and leave the state released below
++		 * alone.
++		 */
++		cancel_delayed_work_sync(&adapter->mbx_task);
++		queue_delayed_work(adapter->mbx_wq, &adapter->mbx_task, 0);
 +	}
-+	err = vops->begin_enable_verity(filp);
-+	if (err)
-+		goto out_unlock;
  
--	/*
--	 * Build the Merkle tree.  Don't hold the inode lock during this, since
--	 * on huge files this may take a very long time and we don't want to
--	 * force unrelated syscalls like chown() to block forever.  We don't
--	 * need the inode lock here because deny_write_access() already prevents
--	 * the file from being written to or truncated, and we still serialize
--	 * ->begin_enable_verity() and ->end_enable_verity() using the inode
--	 * lock and only allow one process to be here at a time on a given file.
--	 */
-+	/* Build the Merkle tree. */
- 	pr_debug("Building Merkle tree...\n");
- 	BUILD_BUG_ON(sizeof(desc->root_hash) < FS_VERITY_MAX_DIGEST_SIZE);
- 	err = build_merkle_tree(filp, &params, desc->root_hash);
-@@ -290,13 +288,8 @@ static int enable_verity(struct file *filp,
- 		pr_debug("Storing a %u-byte PKCS#7 signature alongside the file\n",
- 			 arg->sig_size);
+ 	idpf_ptp_release(adapter);
+ 	idpf_deinit_task(adapter);
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
+index 61cedb6f28547..0c3c2817d1b61 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
+@@ -556,6 +556,10 @@ idpf_ptp_get_tx_tstamp_async_handler(struct idpf_adapter *adapter,
+ 	u32 vport_id;
+ 	int err = 0;
  
--	/*
--	 * Tell the filesystem to finish enabling verity on the file.
--	 * Serialized with ->begin_enable_verity() by the inode lock.
--	 */
--	inode_lock(inode);
-+	/* Tell the filesystem to finish enabling verity on the file. */
- 	err = vops->end_enable_verity(filp, desc, desc_size, params.tree_size);
--	inode_unlock(inode);
- 	if (err) {
- 		fsverity_err(inode, "%ps() failed with err %d",
- 			     vops->end_enable_verity, err);
-@@ -304,7 +297,9 @@ static int enable_verity(struct file *filp,
- 	} else if (WARN_ON(!IS_VERITY(inode))) {
- 		err = -EINVAL;
- 		fsverity_free_info(vi);
--	} else {
-+	}
-+	inode_unlock(inode);
-+	if (!err) {
- 		/* Successfully enabled verity */
++	/* The Tx timestamp trackers are released on remove and shutdown */
++	if (test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
++		return 0;
++
+ 	recv_tx_tstamp_msg = ctlq_msg->ctx.indirect.payload->va;
+ 	vport_id = le32_to_cpu(recv_tx_tstamp_msg->vport_id);
  
- 		/*
-@@ -320,8 +315,8 @@ static int enable_verity(struct file *filp,
- 	return err;
- 
- rollback:
--	inode_lock(inode);
- 	(void)vops->end_enable_verity(filp, NULL, 0, params.tree_size);
-+out_unlock:
- 	inode_unlock(inode);
- 	goto out;
- }
-diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
-index 40f14e5fed9de..7e22578b0a51e 100644
---- a/include/linux/fsverity.h
-+++ b/include/linux/fsverity.h
-@@ -34,8 +34,7 @@ struct fsverity_operations {
- 	 * @filp: a readonly file descriptor for the file
- 	 *
- 	 * The filesystem must do any needed filesystem-specific preparations
--	 * for enabling verity, e.g. evicting inline data.  It also must return
--	 * -EBUSY if verity is already being enabled on the given file.
-+	 * for enabling verity, e.g. evicting inline data.
- 	 *
- 	 * i_rwsem is held for write.
- 	 *
-@@ -58,8 +57,8 @@ struct fsverity_operations {
- 	 * inode, e.g. setting a bit in the on-disk inode.  The filesystem is
- 	 * also responsible for setting the S_VERITY flag in the VFS inode.
- 	 *
--	 * i_rwsem is held for write, but it may have been dropped between
--	 * ->begin_enable_verity() and ->end_enable_verity().
-+	 * i_rwsem is held for write continuously from ->begin_enable_verity()
-+	 * through ->end_enable_verity().
- 	 *
- 	 * Return: 0 on success, -errno on failure
- 	 */
-@@ -114,7 +113,7 @@ struct fsverity_operations {
- 	 * @log_blocksize: log base 2 of the Merkle tree block size
- 	 *
- 	 * This is only called between ->begin_enable_verity() and
--	 * ->end_enable_verity().
-+	 * ->end_enable_verity(), with i_rwsem held for write.
- 	 *
- 	 * Return: 0 on success, -errno on failure
- 	 */
 -- 
 2.53.0
 
