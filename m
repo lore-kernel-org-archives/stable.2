@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688818;
-	b=ompDD/7XnpZDA9CrnQ/FyWpu+gx0Tj5WYgwthF89s4xKbOlnGr4l6T7CGI9eAyaA1Z3s
-	 JkLvJDMPG3+TfH4lqxT0DhsKHjZwpHROZB16/Yp/0ZThz5SCKatjDXuK0dijBFmXyiOLt
-	 XyJeHOri+X4kljkdedNwgcumeSYphFcfHAvLuILIqOkWMxI4Q6YmCmDdFH5C/1tsTvsxL
-	 UoxNWHCStzC4u9VRCTiz2d895Ok5BUTK4VeVNGYJbiW7ldcUpnsDjMTXK08GNwEZZ4iRI
-	 t81FLbYwISabWDSozY/IaNxTdf7fq1h8iYjW/VBSX8OgvcgLm02C5vDIy+eUas9ScqQ==
+	t=1797688822;
+	b=mUN0L9Ayt/amVynfWS3dhuY4Uqd8bvrdkCxs4RZ9qUU+yNwgInVulhmFkFLd09hC6fAY
+	 hxerj0mAkcm2+n9RWiJRGgm//x7tJcNiEIncHCGkwzDGjuLELah5rAA5o1BU43RKJAWBQ
+	 QvqEPtHYqJWZ1REQVO9T0zbeWDBu2EM1jWdZPVyzB/Zx37uH4aPgPHiNC/Kiwh18ESv1m
+	 jaJ2n5E4Q9I8mw52ZanjDlvrkb67usZ3HlYvnj/vkzzEGDJ0hM0R6HTHdEP3+xMcFkskO
+	 C0yBl7lRZhc3cBXbqANszOMRKccWM3IBqJM7zn9yzxO1UihQ7c6k8FhvniHq5F1N/fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688822;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JhTqWAD/92r+Bve+pU4Klei6T0fsErap0G7S8ehpsOw=;
-	b=STFUmC+kP6pJnKbZJDEA3M0W7mBkhO+tgO2brODjoFavxP0T3DAUMw+TnUB8BocrpLJX
-	 A3UMQ/wUTfb7Xok/OiePYAT+n4BW3mL3WybIykEVY/SnZuubUdY/JNF0+qSMmo+l27NPB
-	 9KtqgdeMwIOt3CSEY1b1VD22sbAgeHO6xmCGFkIzTG4hbv2gSmJ+/2I5cwYOUTvsOH6bN
-	 1V+FHtgoVZ+ljAt9NcyTFjGJbV/0o0bbYL0bRJb+iA3brtFV9Q1kSD/oZDGDK2pLPHQyN
-	 0CjV4vCjsSj4dfE9dEhBXScSAFfivwH8vUTmjvLS9wIVRF6GqD9N7b7fcIwtBkFmLpg==
+	bh=t3yCmc2CuYOonHLsHIfxjS+34EiWMJv+DtncvmA4D4M=;
+	b=vl67x3T5FRoSeQZpcjxLxEPVhrYU3jf0K1EBZKADEPUtkgncBffcDKvsYX7nALK9HmTZ
+	 i3YQMd9s6R0knAvy2IP8dGW2duFkIVLCOxBvAXHKHJtKVjwm1s41VzDq6dQHGpnoXV/+I
+	 zH9sNTlBeJlrzwno3dMvxpoKdph6FBD1xEOrcXfdubfQQWaezMUUrwKZw7YTCDtTjaJVp
+	 L0/fuUqDtNMpy8m1ki75vuSZGjfv5k5CjTyP15/Q2C5in1fjYov4t8TMgqwNCVx8tho7+
+	 dqBtpaALTpJzjXrqL3bhhD8s9g02h11GVJ/yGh/CmgtpuguMXqipvYGleZiP53MbdrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XJ8tqmEe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1wI69wlg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC610606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 14:00:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78359606A332
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 14:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XJ8tqmEe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CED931F000D9;
-	Sat, 19 Dec 2026 14:00:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1wI69wlg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EF2C1F000D9;
+	Sat, 19 Dec 2026 14:00:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797688818;
-	bh=JhTqWAD/92r+Bve+pU4Klei6T0fsErap0G7S8ehpsOw=;
+	s=korg; t=1797688822;
+	bh=t3yCmc2CuYOonHLsHIfxjS+34EiWMJv+DtncvmA4D4M=;
 	h=Subject:To:Cc:From:Date;
-	b=XJ8tqmEekQ/C6Hvj7v3o30QxDTcyiVlDLWeb8DCtB2QxBu87W1n+LusPlOFtwzmSe
-	 cqLq8nL8F6XTv7WLHb+a+O5QrdnlGNd5IXMy13PPon5OOOIf+yD7iWD1UGF8FWeGmS
-	 0TuF0a82yNR798yjEDTA/rzBMhfM4WQIbj6palQo=
-Subject: FAILED: patch "[PATCH] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test before the" failed to apply to 6.6-stable tree
+	b=1wI69wlg5mpCQYosZimKF3HFMeKlvlJff6SsbSXjZXtamjqVF38aY9uf4pFBG1uVL
+	 iHGOdQk6wM3VmXAKW+1vT6vjNPamjPLX63ChVWaTAEku0lGwRZI3dShTqSi1lyE2T0
+	 mX9968qRT2r9UZBkXb/SR3vYLDk3cKrWtHr3WFIk=
+Subject: FAILED: patch "[PATCH] mm/huge_memory: order the MMF_HUGE_ZERO_FOLIO test before the" failed to apply to 6.1-stable tree
 To: zhenwenliang@google.com,baolin.wang@linux.alibaba.com,david@kernel.org,ljs@kernel.org,ziy@nvidia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Sat, 19 Dec 2026 14:46:37 +0100
-Message-ID: <2026121937-wikipedia-rocker-2168@gregkh>
+Message-ID: <2026121937-ranked-despise-b7f4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 09462829c7cb71d458fe3214fbf169e15c031adf
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121937-wikipedia-rocker-2168@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121937-ranked-despise-b7f4@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
