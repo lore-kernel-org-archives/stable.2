@@ -1,49 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797683724;
-	b=REEwiXFAavhlkdcvEBPa3gEZoO3Wxmk0vaw/CtIrAHqHUa9B8dmSS8VVsbM9+wquyFKW
-	 A1ZsYq3r15Cz0RHRNk6dPHaCQS8ccWEXZRAk42WjNLTGxW0UeraAtl/bDIqMgJ78f5Ily
-	 0vlqXLCzc8xrHQRzzDyAjojYyZ/YlYZsp3sZ7NYFukt2fH2fKAbA9shqXAO0BqAgZ1Rvh
-	 oyZaU5hfYGZ9MIhY6n4ZH2g25+qCU+yP7RhnWUB3GnU4REiK5LIdgbQBDZGStBaZbUDo6
-	 4Coym7eIzNO0yyHfQZamSLJEqUbYspCtdc8pUO25Hu63O+uZYgSLeFOwHY6l/kgEX+A==
+	t=1797684168;
+	b=mnnX9421KYjKJZ+GGGN/86OnGf3TCX2K0g2ndXMJg1LvbWHty7dzsgfWxfE/+L/6nZSc
+	 Sfo1BApGuxdLhOs5uGGHxNPKqNwREW0q3tnyUtwF0CrSS85zAbDPtOrlP0mK82+dPVjDf
+	 D3TKXl7VA9qbZhN+HHkmEwt2565iMqSCcbjqn9eI/TJ2jE08V0wKX/oDgD2+K6MCusVIf
+	 OJ1E26OEfefVRQst6tEv2cfrT5tN6kyP4N/+Ya2zSe1TYu86HnIwRFaOADoPqdjaBK2xY
+	 zw3/oY9N8jm97+aSPRlhYwIczFlUG8+njsBdL6tN6bCAClEUtR1MU94hfpNcnHJV87A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797683724;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cSj8ddGwbT52QMHRQNH6dqtMtkvvCEiwFZBaEUMQuqo=;
-	b=T0IWkdgsja/ePRNwdc9GZIFXVHyYawyD8wmbpDQYEgxjppV+aVONQdJXryARI4yxNv/b
-	 cvbZTIj7cKhSlbMKwCEL5yvAleohgBBUHXRgesZq0xGXLe6sLVvh21TzXPhyme3w6JIKl
-	 CWDE2p3YRlKxCQ1bT0pHY5bn15TEB7TvZCA7L/Vdz2aiK7k8i+67PaocpZG0Fc1juHH8X
-	 3p+GGTyV+2RejBaQJuHGSNgtUaH1UoP7D1qIKNuxB9FGVvrkDt7ISx/WeLIbGH10tFI0P
-	 3HfLpJv1uNXs7z7Z2PFlXy8Uz1R5EiNCpSx+9kmn1Oei+2UcUOWrBnwa97eQw4RaxrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797684168;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=s3JAG7zORC5XBYifez+Bop0ZWNHspm6JRCTw0mfSb1A=;
+	b=KAvFRQHxrV4YkNRR6rbDFWiKF60l91Fs1g5A9x1YAfwTGxkAvvxVXMAIinjxbNKp8vqa
+	 G6C4iZXM7OLne4D9cqXnSqWEgLPyTso97kKOvvtexQI9FnQ7y/JLloIgXr48YBiocssyU
+	 rzZptFyebe5/jumkTyoWkmwbXL2ZU0G/TkUn6ZE+apOEYOwYlWTEfM+k+w82UicukMGQ3
+	 eXSQoaBkzYILA6/DY9TwfSqC5O/oZgaEng6jwekAB2+fHsVtQeJW0ASiYCih0bNABiQ6F
+	 Y2YVsk1G8fSqZoR06U720ZPKPEILDBlSOn00g37QjeBxOO6LksEj04Ci20scO3aCeTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yCPX7qwQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=r6WytseK;
+	arc=none smtp.remote-ip=115.124.28.218
+Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 467EE606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 12:35:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3662C606A33B;
+	Sat, 19 Dec 2026 12:42:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3662C606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yCPX7qwQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE9B31F000D9;
-	Sat, 19 Dec 2026 12:35:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797683723;
-	bh=cSj8ddGwbT52QMHRQNH6dqtMtkvvCEiwFZBaEUMQuqo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=yCPX7qwQF2GRlr8I4Dj9HeaDqGnGmmxJCkHBcvc3/uj2W9bohBfV6juZwXfs3Hu8S
-	 8C+v1Tvb+ZpxFgKbEeDd8O268sSHKpAzAiWqNedfl0qhwZAQdT8dihMbGuzD9gCuTr
-	 Qmhp51cRNLQLyfAlXHn/u/XJOYoryf0GGkuyy3+E=
-Date: Sat, 19 Dec 2026 13:35:00 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: werdy27 <werdy77@gmail.com>
-Cc: stable@vger.kernel.org
-Subject: Re: [PATCH 6.18 0/2] drm/amdgpu/gfx9: deactivate all compute HQDs
- before MODE2 on APUs
-Message-ID: <2026121937-mule-playmate-ebea@gregkh>
-References: <74A69D12-A084-4A32-AF0C-016610E07884@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=r6WytseK
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797684157; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=s3JAG7zORC5XBYifez+Bop0ZWNHspm6JRCTw0mfSb1A=;
+	b=r6WytseK28DMTshNaD96WyTh7Y5gCJZINXakg24M61XMSDNKjwc4U4Gmp9R0inILaFw9ef5AGJCnROMB8MugLruuydbJcggr3iI0j+kDHCvKWhPZcl8e1bK1i6Lj6ot4PD7ZrJxOs2p8yuhERiWL5B6mzURbXltmdILo2JF/ooM=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0770316|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00109089-0.00034339-0.998566;FP=11836694751181588592|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kRhgHa8_1797684156;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRhgHa8_1797684156 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Sat, 19 Dec 2026 20:42:37 +0800
+From: Liu Chao <liuc63@xiaopeng.com>
+To: Michael Grzeschik <mgr@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Liu Chao <liuc63@xiaopeng.com>,
+	Lin Qiaojie <linqj@xiaopeng.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net] net: arcnet: drop RFC1201 frames shorter than the protocol header
+Date: Sat, 19 Dec 2026 20:42:35 +0800
+Message-ID: <20261219124235.10691-1-liuc63@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,29 +67,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <74A69D12-A084-4A32-AF0C-016610E07884@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 12:03:39PM +0100, werdy27 wrote:
-> These two commits are in mainline but not in any stable tree, and gfx9 APUs (tested on an Aoostar WTR Pro with AMD Ryzen 7 5825U, Barcelo, pci id 1002:15E7, gfx_v9_0) keep wedging KFD after a MODE2 GPU reset without them:
-> 
->   851fb23c38be drm/amdgpu/gfx9: deactivate all compute HQDs before MODE2 on APUs
->   6aa8bc0cd6f3 drm/amdgpu/gfx9: deactivate the KIQ before MODE2 on APUs
-> 
-> Without them, after MODE2 the KFD-owned HQDs stay active and the next HIP program hangs with:
-> 
->   qcm fence wait loop timeout expired
->   The cp might be in an unrecoverable state due to an unsuccessful queues preemption
->   process pid ... DQM create queue type 0 failed. ret -62
-> 
-> ...repeating until reboot. Please backport to 6.18.68 and 7.3.
-> 
-> Patches attached (both apply cleanly on v6.18.68 and v7.3).
+rx() trusts the frame length the driver computed from the offset bytes of
+the received frame for several copies.  The non-split path allocates an
+skb of length + ARC_HDR_SIZE bytes and then copies a whole struct archdr
+into it, so a frame shorter than the soft header union writes past the end
+of that skb.  The split path subtracts RFC1201_HDR_SIZE from the length
+it hands to copy_from_card() and skb_put(), which underflows for a frame
+shorter than the RFC1201 header itself, and the MS-DOS ARP fixup reads a
+full arphdr out of soft->payload on such a frame as well.
 
-We can't take attached patches, please submit them "properly" as the
-thousands of other patches sent to us are.
+The length comes from the offset bytes of the frame, computed in
+arcnet_rx() as 256 - offset[0] or 512 - offset[1], so an offset byte close
+to 0xff yields a frame only a few bytes long.  That frame carries no
+payload: drop it before the header is consumed.
 
-thanks!
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+---
+ drivers/net/arcnet/rfc1201.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-greg k-h
+diff --git a/drivers/net/arcnet/rfc1201.c b/drivers/net/arcnet/rfc1201.c
+index f2ec58d06fc3..edfa066e3854 100644
+--- a/drivers/net/arcnet/rfc1201.c
++++ b/drivers/net/arcnet/rfc1201.c
+@@ -148,6 +148,12 @@ static void rx(struct net_device *dev, int bufnum,
+ 	else
+ 		ofs = 256 - length;
+ 
++	if (length < sizeof(pkt->soft)) {
++		dev->stats.rx_errors++;
++		dev->stats.rx_length_errors++;
++		return;
++	}
++
+ 	if (soft->split_flag == 0xFF) {		/* Exception Packet */
+ 		if (length >= 4 + RFC1201_HDR_SIZE) {
+ 			arc_printk(D_DURING, dev, "compensating for exception packet\n");
+-- 
+2.50.1
+
