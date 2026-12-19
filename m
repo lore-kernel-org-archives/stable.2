@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797706608;
-	b=0xZ/lC1wxRls6ldiBUnoh56Oqs7Wr2czVuYabem39yn8mJDGViAOdw2uZgVxFr1y2zqb
-	 4Z7oCR0GTszo2sFf2QsWDQDdKRfn/y63j5eRK5pNqppYoIOrUNpPov3wGcIjH/RGTrIbe
-	 Q+38Nx+pbOyLfbLasXztF8Oqp1bdPosowhxSDQ/FdrMQTj7bGqX3CPJ78509SzlbRQ7pZ
-	 2pFvEDohvxL6N9JkGxz+Wgtw26hYj5FP/c2q4MCVKQJw1Yxb6HN6h5oTsE8UwuxbgO7i+
-	 qksrCI5o1ZI5cZYI3PxRhy6jDXm6S/HuOTw69VuRwt4eHY5h3CNOFcsvJpLQIBXFUzg==
+	t=1797706979;
+	b=x521O0q3Ht8D21CJkbQvL7GeuwHV/TnV/HFYBY22Zh7uTY7V7xmuPA4WHTxW+3bzbEb/
+	 5JOVaWvLoy2QGWjfYropIRZ5QeGkAB73l8IJxTmYXnh9PLZ5ZAywVuSK4o/1107+UjqwV
+	 KEhINRg6DR+26u9I1SkRFoxbn7m99jkceeYaQVezo4T7p7OXWkJh95ofaPgY9yAzd72D2
+	 5LppFq4B/JqJ5sHZrcf8MiMLOWzFhWE+3Ng+vWSWnlVgCUAOt1QQYUnh57zvBXPJThzBz
+	 nt1eXlLCNsXtWvT9dmdUfcolEJmBEsif+tQedoxohalqZEs2DNZK4MJIfx+gu1gdSVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797706608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797706979;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KjDHAJ6uPbyyLzAyy8O8xNdRVNOKzLffsAvOLvmpB+E=;
-	b=n7UfH7U5BJzQe9Uz5XAOOsQtgVFZ7ZqHNDjq56UTZIKIB+eBhCgIBJelDAQTnhFxOrHw
-	 DCNL3sBPDcCDfA1ORel+lWxVogARJ7A9ytMbikgaD0/xmS6yOFdoKSFwjsmur7t3LUMYd
-	 uyVCMOk+O4W9Rjxvb+QfL2dFcZjmpOj/mgj1/rW3cj+U7dAprqXMBnZAeNO6Aiz4AH4yT
-	 X/YxFQG+ttnxnurCC4lgLRxTCxAiJlvCmz9LTbhSzbNdjIp8gG2m5KM/sz5gNC/OpRttT
-	 zi5dL0Qt5l67qObi7MRrrPn3+3b5Pbk8TKuic6ePv6VAoFnW/4HFaxnQ5cGX2j6uNYQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JmBif1/k8QG8cNOXR1q3WPf3UWkK6A6PtIwFRc/IHHo=;
+	b=xYw4z0WQh09CF+dDRVhrL+btPDGPqvCicSGpcH42RXPwtyqpOp8hRhaDnTxN8r9N+RKt
+	 mkHUrf5B+5pvGZ7xrK0MdHvEDt2YaG8ABuSZTaOOWswLqSAEQEr9+wS/5Ikvi7J+9Oz6T
+	 lZN3WLpywz/nXKq4VUUtihj1WTIvQEiZcmDy7Dv7iqjLt0WFah0Bwc//9fGxxAZaIYOXb
+	 WV1GIuy1gnV1T9BbjdtMt+suPf/7K3NJeF3gPXHcHkgFWu5K0Qm5JjAqwe972no3qekW0
+	 evUFAn3Br0kOdGmDD85GYUL1/VRhR88iZ4fpCKwcRL+R/M7sUIFIFIExwXpakZEU/OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blPdFyNl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfNqCYDs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A69F606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 18:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A984A606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 19:02:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=blPdFyNl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3ED1F000D9;
-	Sat, 19 Dec 2026 18:56:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfNqCYDs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5DBF1F000D9;
+	Sat, 19 Dec 2026 19:02:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797706608;
-	bh=KjDHAJ6uPbyyLzAyy8O8xNdRVNOKzLffsAvOLvmpB+E=;
+	s=k20260515; t=1797706979;
+	bh=JmBif1/k8QG8cNOXR1q3WPf3UWkK6A6PtIwFRc/IHHo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=blPdFyNlDbOV1CuGJYWn60e9+LFLfvAkq3Eilsrj/Rg85iSnC1oqTArU3yZMcj2yg
-	 sMLX3n4hVcnfQ4i9rJyQHg1v2ncQj1tHfguRApzsX1TUHzH8Jp7s7ZI4z8akJIV3m6
-	 FTjBtzgpOn5BrkABUjUQogRLnfxp9UiGsrYkbZNR01noDUz128V8aUlRFVk8srTY7o
-	 117I5PXNKMqsfR6CBky4QQvw4WKo5Mkst7SuFdBRo2Pg0CrZQ2YAcYxDfA3im8pPTI
-	 JJn2+owrFe1bTZ9UUUaEsa/tGpW5BkjnjKcl0QsyCay0PIy/mlwmuXe79H/6AbmVM7
-	 qyelCmB93OwcA==
+	b=HfNqCYDsJtmPt3OEINjUHwRlnJuOnCMEYM1cosPEFZIoJDxjtg6RLgiw8HTex3GDK
+	 gjTrHgymB4Y92nFQTmz5Bb+SzhhagfY3dle5aeofZETAnT8Y/AQ/2iQieuO9TsApsc
+	 4gCyt6tga50e5FXY9iLe+q6WvYw5PVkwGVey8b3uUW/P/jgqjCQDd3IaHL3qQiVjiJ
+	 n/DRvr9IHu7abuR7LR9AvwRUhS4T5IUjMk/1IWtf1iUE5wahBqe1LsL19KHFd7nxER
+	 R7ytaTDE5qgDeRxznQqUopttP8bPcNlJxb80slRmxBzedrNZXur/vtjXEzjmRzuQ/9
+	 N35Iro0zhZPEA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Amir Goldstein <amir73il@gmail.com>,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Eric Biggers <ebiggers@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Andrey Albershteyn <aalbersh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y] ovl: compare lower idmaps by their mappings
-Date: Sat, 19 Dec 2026 13:56:46 -0500
-Message-ID: <20261219185622.1279905-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] fsverity: Hold inode lock while building the Merkle tree
+Date: Sat, 19 Dec 2026 14:02:57 -0500
+Message-ID: <20261219190239.1268875-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121945-bartender-washbasin-9800@gregkh>
-References: <2026121945-bartender-washbasin-9800@gregkh>
+In-Reply-To: <2026121941-cherisher-snout-70aa@gregkh>
+References: <2026121941-cherisher-snout-70aa@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,114 +60,212 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Amir Goldstein <amir73il@gmail.com>
+From: Eric Biggers <ebiggers@kernel.org>
 
-[ Upstream commit 2eaf29389c66ce87d08ddd3e23357e0809235a4f ]
+[ Upstream commit dd909128b1cd7866516c8e1874f849d2d441a0bb ]
 
-With index=on or nfs_export=on, overlayfs fails the mount if two lower
-layers on the same filesystem have different idmaps.  It compares the
-idmap objects, but every mount_setattr(MOUNT_ATTR_IDMAP) call allocates
-a new idmap object, even for the same user namespace.  Container
-runtimes, such as podman with --userns=auto, idmap each lower layer
-with its own mount_setattr() call, using the same user namespace, so
-their mount now fails, although all the layers map the same ids.
+FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
+relying on deny_write_access() to keep the file from changing.
 
-Add mnt_idmap_equal(), which compares the uid and gid mappings of two
-idmaps, and use it to compare the lower idmaps.
+However, that doesn't exclude operations that take i_rwsem without
+needing a writable fd.  Some of these are available to the file owner
+(or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
+file) and interfere with enabling verity:
 
-Fixes: 720f40c05b27 ("ovl: reject different lower idmaps on the same fs")
-Closes: https://github.com/podman-container-tools/podman/issues/30442
-Cc: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+- On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
+  indirect block mapping.  Yet, enabling verity still completes.  The
+  next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
+  remount the filesystem read-only or panic.
+
+- On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
+  that has no blocks allocated yet.  That flips its compression or
+  pinning state while the Merkle tree is being written.
+
+Also, ext4 and f2fs write the Merkle tree using buffered writes to the
+pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
+EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
+
+Fix this by holding i_rwsem from ->begin_enable_verity() through
+->end_enable_verity().
+
+Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
+btrfs, read the file data using filemap_read() instead of
+__kernel_read().  Note: a side effect is that these internal reads no
+longer generate fsnotify access events or count towards I/O stats.
+
+This reverses the original decision not to hold i_rwsem during the
+build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
+wait -- possibly long enough to trigger hung task warnings on very large
+files.  That risk is accepted: correctness requires the lock, and
+enabling verity is rare and normally done on files not otherwise in use.
+
+A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
+EBUSY, but rather waits on the lock (killably) then fails with EEXIST
+(or continues on, if the first call failed).  This breaks xfstest
+generic/572, which tests the EBUSY case and will need to be updated; it
+isn't known to break any real users.  The now-unreachable EBUSY checks
+in the filesystems will be removed by later commits.
+
+Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
+Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
 Cc: stable@vger.kernel.org
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Link: https://patch.msgid.link/20261208100808.1221072-2-amir73il@gmail.com
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
-Reviewed-by: Giuseppe Scrivano <giuseppe@scrivano.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Adjusted context to preserve the existing non-const mount ID mapping interfaces. ]
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
+Link: https://patch.msgid.link/20261209231745.53819-1-ebiggers@kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+[ sashal: replaced unavailable inode_lock_killable() with down_write_killable(&inode->i_rwsem) ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/mnt_idmapping.c            | 37 +++++++++++++++++++++++++++++++++++
- fs/overlayfs/super.c          |  2 +-
- include/linux/mnt_idmapping.h |  1 +
- 3 files changed, 39 insertions(+), 1 deletion(-)
+ Documentation/filesystems/fsverity.rst |  8 +++--
+ fs/verity/enable.c                     | 45 ++++++++++++--------------
+ include/linux/fsverity.h               |  9 +++---
+ 3 files changed, 30 insertions(+), 32 deletions(-)
 
-diff --git a/fs/mnt_idmapping.c b/fs/mnt_idmapping.c
-index cb61fbdb52e90..63f4a5dd7c77f 100644
---- a/fs/mnt_idmapping.c
-+++ b/fs/mnt_idmapping.c
-@@ -336,6 +336,43 @@ void mnt_idmap_put(struct mnt_idmap *idmap)
+diff --git a/Documentation/filesystems/fsverity.rst b/Documentation/filesystems/fsverity.rst
+index 3c7ddd6790baa..daa6121d28a19 100644
+--- a/Documentation/filesystems/fsverity.rst
++++ b/Documentation/filesystems/fsverity.rst
+@@ -140,7 +140,12 @@ FS_IOC_ENABLE_VERITY causes the filesystem to build a Merkle tree for
+ the file and persist it to a filesystem-specific location associated
+ with the file, then mark the file as a verity file.  This ioctl may
+ take a long time to execute on large files, and it is interruptible by
+-fatal signals.
++fatal signals.  The inode lock is held for the duration, so other
++operations on the file that need it (e.g. chmod, chown, unlink, and
++direct I/O reads) will wait until the ioctl finishes.  This includes a
++concurrent FS_IOC_ENABLE_VERITY on the same file, which waits and then
++fails with EEXIST if the first one succeeded.  (Older kernels instead
++fail immediately with EBUSY in this case.)
+ 
+ FS_IOC_ENABLE_VERITY checks for write access to the inode.  However,
+ it must be executed on an O_RDONLY file descriptor and no processes
+@@ -159,7 +164,6 @@ FS_IOC_ENABLE_VERITY can fail with the following errors:
+ - ``EACCES``: the process does not have write access to the file
+ - ``EBADF``: the file descriptor is not open for reading
+ - ``EBADMSG``: the signature is malformed
+-- ``EBUSY``: this ioctl is already running on the file
+ - ``EEXIST``: the file already has verity enabled
+ - ``EFAULT``: the caller provided inaccessible memory
+ - ``EINTR``: the operation was interrupted by a fatal signal
+diff --git a/fs/verity/enable.c b/fs/verity/enable.c
+index 400c264bf8930..6b86aab846ef3 100644
+--- a/fs/verity/enable.c
++++ b/fs/verity/enable.c
+@@ -242,27 +242,25 @@ static int enable_verity(struct file *filp,
+ 		goto out;
+ 
+ 	/*
+-	 * Start enabling verity on this file, serialized by the inode lock.
+-	 * Fail if verity is already enabled or is already being enabled.
++	 * Hold the inode lock continuously from ->begin_enable_verity() through
++	 * ->end_enable_verity().  This serializes concurrent enables, and it
++	 * excludes operations that deny_write_access() doesn't, i.e. ones that
++	 * take i_rwsem but don't need a writable fd, such as FS_IOC_SETFLAGS.
++	 * It's also required because ->write_merkle_tree_block() may do
++	 * buffered writes to the pagecache.
+ 	 */
+-	inode_lock(inode);
+-	if (IS_VERITY(inode))
+-		err = -EEXIST;
+-	else
+-		err = vops->begin_enable_verity(filp);
+-	inode_unlock(inode);
++	err = down_write_killable(&inode->i_rwsem);
+ 	if (err)
+ 		goto out;
++	if (IS_VERITY(inode)) {
++		err = -EEXIST;
++		goto out_unlock;
++	}
++	err = vops->begin_enable_verity(filp);
++	if (err)
++		goto out_unlock;
+ 
+-	/*
+-	 * Build the Merkle tree.  Don't hold the inode lock during this, since
+-	 * on huge files this may take a very long time and we don't want to
+-	 * force unrelated syscalls like chown() to block forever.  We don't
+-	 * need the inode lock here because deny_write_access() already prevents
+-	 * the file from being written to or truncated, and we still serialize
+-	 * ->begin_enable_verity() and ->end_enable_verity() using the inode
+-	 * lock and only allow one process to be here at a time on a given file.
+-	 */
++	/* Build the Merkle tree. */
+ 	pr_debug("Building Merkle tree...\n");
+ 	BUILD_BUG_ON(sizeof(desc->root_hash) < FS_VERITY_MAX_DIGEST_SIZE);
+ 	err = build_merkle_tree(filp, &params, desc->root_hash);
+@@ -290,13 +288,8 @@ static int enable_verity(struct file *filp,
+ 		pr_debug("Storing a %u-byte PKCS#7 signature alongside the file\n",
+ 			 arg->sig_size);
+ 
+-	/*
+-	 * Tell the filesystem to finish enabling verity on the file.
+-	 * Serialized with ->begin_enable_verity() by the inode lock.
+-	 */
+-	inode_lock(inode);
++	/* Tell the filesystem to finish enabling verity on the file. */
+ 	err = vops->end_enable_verity(filp, desc, desc_size, params.tree_size);
+-	inode_unlock(inode);
+ 	if (err) {
+ 		fsverity_err(inode, "%ps() failed with err %d",
+ 			     vops->end_enable_verity, err);
+@@ -304,7 +297,9 @@ static int enable_verity(struct file *filp,
+ 	} else if (WARN_ON(!IS_VERITY(inode))) {
+ 		err = -EINVAL;
+ 		fsverity_free_info(vi);
+-	} else {
++	}
++	inode_unlock(inode);
++	if (!err) {
+ 		/* Successfully enabled verity */
+ 
+ 		/*
+@@ -320,8 +315,8 @@ static int enable_verity(struct file *filp,
+ 	return err;
+ 
+ rollback:
+-	inode_lock(inode);
+ 	(void)vops->end_enable_verity(filp, NULL, 0, params.tree_size);
++out_unlock:
+ 	inode_unlock(inode);
+ 	goto out;
  }
- EXPORT_SYMBOL_GPL(mnt_idmap_put);
- 
-+static bool uid_gid_map_equal(const struct uid_gid_map *a,
-+			      const struct uid_gid_map *b)
-+{
-+	u32 nr_extents = a->nr_extents;
-+
-+	if (nr_extents != b->nr_extents)
-+		return false;
-+	if (nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
-+		return !memcmp(a->extent, b->extent,
-+			       nr_extents * sizeof(a->extent[0]));
-+	return !memcmp(a->forward, b->forward,
-+		       nr_extents * sizeof(a->forward[0]));
-+}
-+
-+/**
-+ * mnt_idmap_equal - check whether two idmappings map the same ids
-+ * @a: the first idmapping
-+ * @b: the second idmapping
-+ *
-+ * Each idmapped mount created by mount_setattr() gets its own copy of the
-+ * idmapping, so two mounts idmapped with the same user namespace have
-+ * different idmapping objects.  Compare the mappings themselves.
-+ *
-+ * Return: true if @a and @b map the same ids, false otherwise.
-+ */
-+bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b)
-+{
-+	if (a == b)
-+		return true;
-+	/* The nop and invalid idmappings have empty maps */
-+	if (!is_valid_mnt_idmap(a) || !is_valid_mnt_idmap(b))
-+		return false;
-+	return uid_gid_map_equal(&a->uid_map, &b->uid_map) &&
-+	       uid_gid_map_equal(&a->gid_map, &b->gid_map);
-+}
-+EXPORT_SYMBOL_GPL(mnt_idmap_equal);
-+
- int statmount_mnt_idmap(struct mnt_idmap *idmap, struct seq_file *seq, bool uid_map)
- {
- 	struct uid_gid_map *map, *map_up;
-diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-index 475c596e14720..bb641fcac2ec8 100644
---- a/fs/overlayfs/super.c
-+++ b/fs/overlayfs/super.c
-@@ -1140,7 +1140,7 @@ static int ovl_get_layers(struct super_block *sb, struct ovl_fs *ofs,
- 
- 			if (!fs->lower_idmap) {
- 				fs->lower_idmap = idmap;
--			} else if (fs->lower_idmap != idmap) {
-+			} else if (!mnt_idmap_equal(fs->lower_idmap, idmap)) {
- 				pr_err("lower layer '%pd2' conflicts with idmap of another lower layer on the same fs, mount with '-o index=off,nfs_export=off' to override.\n",
- 				       l->path.dentry);
- 				iput(trap);
-diff --git a/include/linux/mnt_idmapping.h b/include/linux/mnt_idmapping.h
-index e71a6070a8f8c..47c18f9ace20f 100644
---- a/include/linux/mnt_idmapping.h
-+++ b/include/linux/mnt_idmapping.h
-@@ -123,6 +123,7 @@ int vfsgid_in_group_p(vfsgid_t vfsgid);
- 
- struct mnt_idmap *mnt_idmap_get(struct mnt_idmap *idmap);
- void mnt_idmap_put(struct mnt_idmap *idmap);
-+bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b);
- 
- vfsuid_t make_vfsuid(struct mnt_idmap *idmap,
- 		     struct user_namespace *fs_userns, kuid_t kuid);
+diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
+index 40f14e5fed9de..7e22578b0a51e 100644
+--- a/include/linux/fsverity.h
++++ b/include/linux/fsverity.h
+@@ -34,8 +34,7 @@ struct fsverity_operations {
+ 	 * @filp: a readonly file descriptor for the file
+ 	 *
+ 	 * The filesystem must do any needed filesystem-specific preparations
+-	 * for enabling verity, e.g. evicting inline data.  It also must return
+-	 * -EBUSY if verity is already being enabled on the given file.
++	 * for enabling verity, e.g. evicting inline data.
+ 	 *
+ 	 * i_rwsem is held for write.
+ 	 *
+@@ -58,8 +57,8 @@ struct fsverity_operations {
+ 	 * inode, e.g. setting a bit in the on-disk inode.  The filesystem is
+ 	 * also responsible for setting the S_VERITY flag in the VFS inode.
+ 	 *
+-	 * i_rwsem is held for write, but it may have been dropped between
+-	 * ->begin_enable_verity() and ->end_enable_verity().
++	 * i_rwsem is held for write continuously from ->begin_enable_verity()
++	 * through ->end_enable_verity().
+ 	 *
+ 	 * Return: 0 on success, -errno on failure
+ 	 */
+@@ -114,7 +113,7 @@ struct fsverity_operations {
+ 	 * @log_blocksize: log base 2 of the Merkle tree block size
+ 	 *
+ 	 * This is only called between ->begin_enable_verity() and
+-	 * ->end_enable_verity().
++	 * ->end_enable_verity(), with i_rwsem held for write.
+ 	 *
+ 	 * Return: 0 on success, -errno on failure
+ 	 */
 -- 
 2.53.0
 
