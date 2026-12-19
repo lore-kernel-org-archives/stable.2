@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797702293;
-	b=WIEjUV+gl4DoHPRb4EOlPZtGfTUJ9/LkgC/xkfaSCTUix4w4jpD1pvqo+HTnRBfwArV5
-	 svVRkChtWKW4PQwnfFyskTbnuvdbwkGQms0gXr24J/p0bO9PBqvkiytXt4rhKizr4Ktht
-	 Lq9nW6UMVO/PXbGzt6CkTfjA3OxzqSbRQoWa6pOWZiZjUGOrasUmKNJxPBhj7CeqNA+gB
-	 CJJ7PR8IIYoCdRQKA+dpQFU3LoReCLQgjgznzYTrqelcbdLkiP4KS2hA36mtMROz/R/S9
-	 G2hHedXfjddiZiraj5/Ryeo8HT0v1hqOi7IFNyzTI7e9sX3jywBBEH1piJ6xb4CpA6A==
+	t=1797702298;
+	b=NizKZXzUP0kJOGGit9AshKcIfZxxA5zdkg2f4uGOixaZiIfC/Bl/zRqO1xXA2mwYLTjt
+	 Qus2RANhqAwdMqwN1YSji45P42pjJgardirxGhQ6O4wi2/K7UYb/l7Tr85suVWdAHOGwC
+	 CchE3vUtBZqu6GWyvJg9zR2ZQAJwzC7UdNPopzeeit1X98nlFlGxYQzOOg6dKn9IZbqgt
+	 pSlCEw0gNoCibIEB1BMDhXlTzpgyUgLIoJntucJMofMiBd8ahVXmHbSOmgArFtDlc+2ob
+	 Lo7qMAjPLXzxYG0LRQzAsbcfskCZXP4QomUf++2prCZGm/1Mfjvnna+ClfUJRS291ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797702293;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=M++6qFZ5ZFX+mHlUMcsSmIK4nR/lOLseV+LDME8EPXY=;
-	b=e45tISuCg/NDtMciu1Q3HGd/hC5POhOAVpyqU+9eD582fQHxEm0u9FLQCxe9ITsuUfO7
-	 E9bOsmegjskao99LRSxy+zdMKBMEtl8AvIBDJH5fxrd8z3HCTZuReKMkr+FU6NJIvJfru
-	 7LlV92s+oq40MYkuztWaxruJvPq+cbXqLdFDcjeaFhDhu1M0ePEWEiY0CizcJIunysvO2
-	 8mc2SAlz4tl0LNfcYQpkFm087NfEceEvDX1cx81xTuVEKSrkzvMHbHTmJHqrmKRds/HbS
-	 zTdIs+bgVbqUF5twnspojJ0fbxOqj/g0EYl75DBncK+8cDTboFyyyX8zmZxYsSt2fkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702298;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AdqV5oObsIj8v878yeurIl9wCCLCyTUKOPHJmZqgaRU=;
+	b=2nbqI53Y4vEdVE3uHPrQMOnQ4tEdwxrIr+S2wmx9ANFyhpzQQrV2TYMD7Ts/EF4obpxu
+	 1boXIuNmhPTUjCgeSUpvFl/tP6T2Gq+nwKvMdIYT6s+xvuLGWl+a2php/rW65Kx4Z8+h7
+	 Ex/VlDafbh89ZAsyx/Gmf/vpNLyVSp9/MudZdqA/4LExwiwG1Ji0+GAq1HCovyT9kCrsX
+	 5XIKR4LM1lLJHRwYiQjvsdQUycMOi9Fnbdw0+kzbxIEWRVuMRKFObElls/9uIlPixT5f4
+	 8brxngsKB2kNBIikSA2lDmQqu3Yqou7znXJoF0GfeHZnDmAlQ7XKOMVGedL/I/fjEKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMTpBGjJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xLUaHEhy;
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412F7606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 17:44:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 019F7606A333
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 17:44:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 019F7606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMTpBGjJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6395F1F000D9;
-	Sat, 19 Dec 2026 17:44:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797702293;
-	bh=M++6qFZ5ZFX+mHlUMcsSmIK4nR/lOLseV+LDME8EPXY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jMTpBGjJEroQ6+SpJw/86TjuePmc9LlJgbkh2UcLLrFBJJR65EfeXtw+hoMFLLrVV
-	 qd7rkSzO/RPIJPbaFWhHL+/HN2jnnuRusdmiSX3AQ41TSNMBi8kn7VwQPKq/NY/XRJ
-	 D0ocxYLuMOF5pRYiUlOuaFuf59gU6vlA4Rq7nltk+79oUygd7BFzFMTMvMR4PKlcnV
-	 29ODdBZvznPBOso1j+HE3o9WpTXZg4rLb72WSrG4pAdjV0AyZ1Q6ui1SGskXtDXasH
-	 MfwA/gNxAjkpkTwkN5JwNdSwFEJ3r0GdZrlrPx0wckex3HuRep4o50raCYWFWYDcXa
-	 WXZK0owh9OxuA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] kernfs: check the active count only before a node's first activation
-Date: Sat, 19 Dec 2026 12:44:51 -0500
-Message-ID: <20261219174431.808873-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121908-starting-chaos-0a9c@gregkh>
-References: <2026121908-starting-chaos-0a9c@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xLUaHEhy
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3be8dc1fb10so3311131fa.2
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 09:44:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797702296; x=1798307096; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AdqV5oObsIj8v878yeurIl9wCCLCyTUKOPHJmZqgaRU=;
+        b=xLUaHEhyjXbNRvRNp7bbsPszHsLwqmXpLCfqHG3gh+/NIHfJQQVF/VDILXZAY3utQa
+         /fQHgGOWK5JRXPHET/13fpLYidJZ8fYijTn6QjoVV8D83LgeuBtAIVUYuyY/iPQVfVKA
+         jRv3fJbkYpnUjJ45Fqpq0tjdPGQOGmCtmCbVMMYX0guA+YSKZKg2aNZeDN0xOTMh1+I3
+         detuKF7IMaDIGEglh34bVSK9yVh5OsJzXvJuKlK6ONAiMmjpUFu6DwCj4vR1veivy5zL
+         YvHVmGnArETjLoeBNw/4RESZzErEquDwUB0rWzsK8LmHuo0ImMzMBpkf5CZwku3vhg/P
+         ps4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797702296; x=1798307096;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AdqV5oObsIj8v878yeurIl9wCCLCyTUKOPHJmZqgaRU=;
+        b=oCTxiKoGGfCtHIKPO7W2XubMs1stI/ur52l9ZdEDw0oEK1MNC1ty8+1nO4Kct/y64o
+         VdbHcLJkhxd2R9ial82am2IBZ1dqgHuwnmHN4jaYFn8eKDvMR/Lq++F3IFrngg6K8Pep
+         4WwcAgc27ik7iY1SV4Z4KgjWePoBt3l7eUbc/QCQsZ10n9P5cBroCqWmdmAfHjmNEmVY
+         QDk5oHF6yFYLMt7dhVy8IhAp67hUlgvdGr+t+l67SAOvDzplfBMQzfhaaxIsIIs0DC/K
+         wxQ5TBxOsVsPx7sl6/lZc43onJHXnWrraJE3/1idZt9/44dPIyDET3t5RjBxUkaBE4FE
+         x4lA==
+X-Forwarded-Encrypted: i=1; AL+hErER6Lz3a6EQTWop9/z5RCy+gUlyJcn3yVzUhZY3IjZtiZ5cIYDVWoGFc59W2DtiLUjJATegRVc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHixMukg77EMeMOfIPFY5jgKqs3O5eeRT9yfxdSDTQsCZGGLyl6
+	cxv8SXN7M0DZlaOVPhAUg3iQ9eFvPXG25XkgV+WbL9pgGeprQmv/T1g8
+X-Gm-Gg: AZFdTZeROTjmZeAWjk4qHl60xW0TYBJFPvH1pPxGbPrUkVZjuUghz9Lxz8V8JjU0i5i
+	Huh71OgCBc856wOM6zXqMiwjjcxW0U09UL9Y7GybVstcYzeC8MLzu7rWVhtxg9CgFdQyg6qIp2c
+	4NMJgyfD1BRCGp+zatq+vc/1gS/cH0wiMWREmRtuayveS0D3tIRQQ+iHXbbh5NjHppQNvU4H9BG
+	EkDQuUuYaPWGqsmR0CBAjL8ilExWYJ3mdWVEvxPgQjeYlnwHI9zwl4Wd4FO06fF/GfCFTsNKjTv
+	3OCyA2Q45tbrzDgbqTdIXzshIPR0avUo3qJzPdLxcqXJEnEU50N63seSkTu7PY1RTdzJUjS+4fR
+	ZfFEi7S8fauyr044qGWzNcdgE8l6d4Tkj5rCgrYpxYeEvSuBU10lXAHscf/w/A/NpZYtZsdwuNM
+	N8JpwFjwSbpd5AonerkR6OlrTkGNCTIDRJZsJaD1Zdga9BdbABzb9fHtHODQ8osC1FADKcqiil2
+	ozxjPQW59oHjs3ysuy6m3efLxFDunV50h2seFFW6HnJ8rGUBgURwLhO+JpPIWw3l0TYo0aYtTEC
+	Kyu5w2TzRYLRXVUC3b3JbSrHm2gYgURgl2dHSwBF7w565dc=
+X-Received: by 2002:a2e:be0e:0:b0:3b0:2ea:3cf4 with SMTP id 38308e7fff4ca-3be7cbaab94mr5188041fa.8.1797702295870;
+        Sat, 19 Dec 2026 09:44:55 -0800 (PST)
+Received: from linux.. ([37.152.182.117])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b753c28sm6340071fa.28.2026.12.19.09.44.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 09:44:54 -0800 (PST)
+From: Ali Doosti <01alidoosti@gmail.com>
+To: idryomov@gmail.com,
+	dongsheng.yang@linux.dev
+Cc: ceph-devel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	stable@vger.kernel.org,
+	Ali Doosti <01alidoosti@gmail.com>
+Subject: [PATCH 2/2] rbd: validate ResponseMessage before decoding its result
+Date: Sat, 19 Dec 2026 17:40:32 +0000
+Message-Id: <20261219174032.61962-3-01alidoosti@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261219174032.61962-1-01alidoosti@gmail.com>
+References: <20261219174032.61962-1-01alidoosti@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,99 +102,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+rbd_request_lock() decodes each notify ack response with
+ceph_start_decoding() and then reads the 4-byte result with
+ceph_decode_32() without consulting struct_len.
 
-[ Upstream commit 4ac90b9c4e94981da57e50768ebc1fcd2db79a94 ]
+ceph_start_decoding() guarantees only that struct_len bytes are
+available, so a truncated ResponseMessage -- say 6 bytes with
+struct_len set to 0 -- makes rbd_request_lock() read the result
+code from whatever follows the response in the page.  The value is
+then returned to rbd_acquire_lock() and used to decide whether to
+keep retrying, treat the peer as dead or give up on acquiring the
+exclusive lock.
 
-Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files
-and shows them again with kernfs_show(). If a PSI trigger is written to
-one of these files at the same time, the show can hit this warning:
+Check struct_len before decoding.
 
-  WARNING: fs/kernfs/dir.c:1480 at kernfs_activate_one+0xe6/0xf0
-  Call Trace:
-   kernfs_show+0xa8/0xe0
-   cgroup_pressure_write+0x17c/0x220
-   cgroup_file_write+0x17f/0x440
-   kernfs_fop_write_iter+0x20c/0x2d0
-
-The trigger writer breaks its active protection in cgroup_kn_lock_live()
-and waits for cgroup_mutex. The hide cannot wait for the writer, because
-it holds cgroup_mutex. The writer then takes its reference back with
-kernfs_unbreak_active_protection(), so the hidden node has one active
-reference. If the show runs before the writer drops it,
-kernfs_activate_one() warns. The count is still correct: the writer
-drops the reference when it finishes.
-
-Nothing can hold an active reference before a node's first activation,
-so check the count only then, before the early return, which also
-covers a node that is hidden at that point. resctrl can hit the same
-warning since commit 2d77f9768850 ("fs/resctrl: Prevent deadlock and
-use-after-free in info file handlers"): its info file handlers break
-active protection on files it hides and shows. Commit 071d8e4c2a3b
-("kernfs: Relax constraint in draining guard") relaxed the same check in
-kernfs_should_drain_open_files().
-
-Tested in a VM with commit 8996b7c8174a ("kernfs: recheck of->released
-after acquiring the active reference") applied, which fixes a separate
-crash in the same test. Six threads write PSI triggers while another
-thread writes 0 and 1 to cgroup.pressure for 15 seconds. Without this
-change the warning fired in all 8 runs, also when an unprivileged user
-does all of it in a delegated cgroup. With it, there was no warning in
-11 runs, though a debug counter showed the show still found the extra
-reference. The kernfs and cgroup selftests pass.
-
-Fixes: 783bd07d095b ("kernfs: Implement kernfs_show()")
+Fixes: ed95b21a4b0a ("rbd: support for exclusive-lock feature")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-Link: https://patch.msgid.link/20261203113949.1415267-1-shakeel.butt@linux.dev
-Acked-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Adjusted context because the existing warning uses kn->parent instead of rcu_access_pointer(kn->__parent). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Ali Doosti <01alidoosti@gmail.com>
 ---
- fs/kernfs/dir.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ drivers/block/rbd.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index 7d422925fc8de..2ec59b78d2772 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -1352,13 +1352,20 @@ static void kernfs_activate_one(struct kernfs_node *kn)
- {
- 	lockdep_assert_held_write(&kernfs_root(kn)->kernfs_rwsem);
+diff --git a/drivers/block/rbd.c b/drivers/block/rbd.c
+index 5c0be4eb9e78..35d780a065f7 100644
+--- a/drivers/block/rbd.c
++++ b/drivers/block/rbd.c
+@@ -3815,6 +3815,13 @@ static int rbd_request_lock(struct rbd_device *rbd_dev)
+ 				goto e_inval;
+ 			}
  
--	kn->flags |= KERNFS_ACTIVATED;
-+	/*
-+	 * Before the first activation nothing can hold an active reference,
-+	 * even on a hidden node.  A node that kernfs_show() shows again can
-+	 * still hold one, taken back by kernfs_unbreak_active_protection().
-+	 */
-+	if (!(kn->flags & KERNFS_ACTIVATED)) {
-+		WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
-+		kn->flags |= KERNFS_ACTIVATED;
-+	}
- 
- 	if (kernfs_active(kn) || (kn->flags & (KERNFS_HIDDEN | KERNFS_REMOVING)))
- 		return;
- 
- 	WARN_ON_ONCE(kn->parent && RB_EMPTY_NODE(&kn->rb));
--	WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
- 
- 	atomic_sub(KN_DEACTIVATED_BIAS, &kn->active);
- }
-@@ -1554,8 +1561,10 @@ void kernfs_unbreak_active_protection(struct kernfs_node *kn)
- 	 * finishes and this temporary bump can't break anything.  If @kn
- 	 * is alive, nothing changes.  If @kn is being deactivated, the
- 	 * soon-to-follow put will either finish deactivation or restore
--	 * deactivated state.  If @kn is already removed, the temporary
--	 * bump is guaranteed to be gone before @kn is released.
-+	 * deactivated state.  If kernfs_show() hides and shows @kn again
-+	 * before the put, the put still drops the bump.  If @kn is already
-+	 * removed, the temporary bump is guaranteed to be gone before @kn
-+	 * is released.
- 	 */
- 	atomic_inc(&kn->active);
- 	if (kernfs_lockdep(kn))
++			if (len < sizeof(u32)) {
++				rbd_warn(rbd_dev,
++					 "malformed ResponseMessage: v%u len %u",
++					 struct_v, len);
++				goto e_inval;
++			}
++
+ 			ret = ceph_decode_32(&p);
+ 		}
+ 	}
 -- 
-2.53.0
+2.34.1
 
