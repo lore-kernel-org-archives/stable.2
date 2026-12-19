@@ -1,58 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656463;
-	b=W/VA7zEYbOcpineVgINpDqUd3INeQA2bByHO1Rq3f7J1mEjhedO6HDIaZ2DkE/jzWmYT
-	 TLwAgOq/pYyvHpi4U8QRcCqrGJhzuryOUr3AYtICXUhd4cW4/eSg1up4iIsD+XzWxul0x
-	 D8xBbjd4QLyhs+FOy1M2DNoyBVQgPr9dEGHmssL7GFMXOBZRsNvCxr+yeX0DsToSXsvdy
-	 vdGSseH3W8yEvZc8zU8rt/8jHK1cd+ASppRUMW7f02RdZdV9DbnBgRzfWiqngQt+wRRZW
-	 99oPw6Xa239cDccYFRuWyrqY6N1t/xylrNPoTZSsCFxFx7tAtXzDqnp3mK/CO868HsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656463;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=eokjE7Vj2whjSWjVux3CZ6wXfOg5cJCa8o4uMbiOzO4=;
-	b=RIY2Lx/VTmwI/ZXFjZkWyfD2YS8IpoRo85CNV2qV9csbu8ct9iRIkRk7d9HDUyHCXPhq
-	 7XBqVexcyBwR9pQJuWqjEdHy77Tonnq0UOvNg0hw78RgdwpzeAm3qktLfL1uwFs9kBnZc
-	 sIzfQvS5n3GQYo8EsyqTWOOlSv4jIwQBtiKaR7wjMW9YNyuy4J4aoXF4oeF8fK6ZP5bf1
-	 ClnyN56IG6DS8snkijXCSaKZnAuKD62SVKIwR27vfe6UpKGH+PgbrHLHNy7eej/cjbvWN
-	 q9H/qVhV4hvQvBKTcyRrw463J7oprEJDTq2ufIXGenvUhHGd+MUHYxIWW9+2xrQUcyg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBjyGezz;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797657069;
+	b=hjHs6CxwNQSX5AOcYIPuFju//bpXC9+VPet5xV97f9QE8r3loR7WZAjn7TujUZEmYSwI
+	 6/2WKwozyvduM/fHpqMHP4MIuN8GalrWFv8zr7WuZXPUWKSi+EWtHB3O+5JmFuEVhQejg
+	 jEaqf/xCNyHaKlEWw3RZnVqs5R+DrZR0/lqGrCDooLl9dVvmvuWKdh9Z5Xo6UnJkkn/lb
+	 3iIvNSQtv8qF/EUPxqhi611vsbOOJZVxY0tsAzaLfjzs4xCQJMG1a7gPCild1hehBPVF5
+	 vOBpHoy/12qN2iddyDY9WkjHXarVgFuYy3bitKjaFFclI9YBoKPKlCGqi8vIRce0qog==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797657069;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=rrngae3Padb9msQd8GO0z/vwgAMV2A5asXYIzJH1Lp8=;
+	b=sZH0rDWbMSIfjtBG6NFVmXhjuBoPfnnnGevpcKyQJMu8jxPNFYTssPj2Jr4wfw2SR7to
+	 YxXcD5gQGEpnVLLSAMftVC2j9b+mJesNb1JFjTG3D3xHWZXR9WH0UBJ1aBRsGGf7ikIzk
+	 6cvV5JhiVf7cJNw9/+oLjiAP/vqjz2Bhv8I3ZB5xgF6lhgBS4IfbkZvGlO8I0JMOIZmus
+	 F4fWI93kuV71abEWh/BD2isZ+qydMp5fDWz1BTQHSWzxOElh/Fcf6/FmLaju7yWOVtPT+
+	 jmv5vSXHYB+f4jf7ri8dR0p4PnlGVkNhRaKwX4ffbfO2EuU6IngALRD1nym1e0SmshQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSfggBIZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F76606A683;
-	Sat, 19 Dec 2026 05:01:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B22606A32D;
+	Sat, 19 Dec 2026 05:11:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBjyGezz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1417C1F000DE;
-	Sat, 19 Dec 2026 05:01:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSfggBIZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797657068;
+	b=q5hjS5y3thOMhKRfuO31J1zdtlwy8CS6SHApzN3bwRzrtVLwqwaa+V69PB6XoUiI4pFX
+	 4LsgU63xN5W9yxwW/1STFvnz45vrIRM4U4lesM7QkEUFdTpeIeiSFYogpwCh7jMymgbUk
+	 qVU1X6P9kt9QKuRBDUfux5CNMxn9rXo5dKHqdsc/MSvhjvYZY3iGQ9L2EUDMBx4A6Ldyt
+	 6UaS26z0xFl7zcNwIjckJzXSfUAPXIZfSQDEWCEwpvrwV00fW6OfPjG6ljI+oSexSy3HG
+	 9mGXskQ9eWlhZEVMZ9qp8PsB2gYZAeQKkNFgRuTkxOYJlgtbhgNN/IFfPqeH0ULxcWQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797657068;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=rrngae3Padb9msQd8GO0z/vwgAMV2A5asXYIzJH1Lp8=;
+	b=I24UofIKoDH1gOWtoCE4Be8QXpNvFMoUF8ClgkpKVYvQwVDVEBzZGyLkMgFx//V4LSDz
+	 SMRvhe3bOYEx2bDNseqlxw9r8vaTLXKWjZXDMAYpp4BwVVf02BDHaZsu5Pd7SY+2y/n3p
+	 moLjELNXhcYKZ4xlKS9CVOoyIwiyYw/lcODVFaLuwFtXNbF2VNUvT78LuJNBEthZZwns0
+	 oHsm+UoRQ3sVucIV/D5cOvWGxp7JkbKW2nYPBNSjl2eOLZlWY6Rv66cLt12ago4TLCzAZ
+	 Qt52CBZLMp6Mdr4wpKDSL70hQdzXfDIJM9mhK5FGFVt2iBabXM3pFISt+aQxEt5ImqA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1D8BC1F000D9;
+	Sat, 19 Dec 2026 05:11:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797656462;
-	bh=eokjE7Vj2whjSWjVux3CZ6wXfOg5cJCa8o4uMbiOzO4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cBjyGezzwrnjCKYwLR6qCFTtNSJBuAtaKuSOn2kNqb9aUDZZzIwZhpA40PgBuLTqw
-	 7IgRQgqvcWz+jG4ngsnoilVBcLbSRC8HCE490KbnD8mdyQD+JjrTyN5sSMy9efpRDT
-	 kEez0bBj4jD01hQCCjyUOyPcB7lldcbgae0Tz4Vrndlh4w4UhYPv3zsRvX9KxW+H5F
-	 dIE03Z8HHqOZMAJa814E3d6bAKF4OABLOSZtLWvW20lEe5Caj13gBBNG0K/cN0eBOf
-	 w9LlmZRDMLn4lgFc5LxhEggX11J0AInD/wC/5iaizOhTfK1qeLDuEY5fQhkgzaYEfh
-	 F+VnJClh5m4oA==
-Subject: Re: [PATCH v3 09/10] can: ems_usb: Prevent double-free of RX DMA
- buffers in unlink_all_urbs()
-From: netdev-bot+sashiko@kernel.org
-To: lee@kernel.org
-Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
- haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
- linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Sat, 19 Dec 2026 05:01:01 +0000
-Message-ID: <179765646158.3144.1135049471613660032@kernel.org>
-In-Reply-To: <20261217140440.2825660-10-lee@kernel.org>
-References: <20261217140440.2825660-10-lee@kernel.org>
-X-sashiko-severity: Low
+	s=k20260515; t=1797657068;
+	bh=rrngae3Padb9msQd8GO0z/vwgAMV2A5asXYIzJH1Lp8=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=BSfggBIZpGHbfFxqjs+IQmBgAXVNXMQHsadP/CkFF/09wjEb4ze+hop0HJGCp812e
+	 Ru5eN7vPmMwbPS1FICC7VYAktwQHFumiib/4/HIUt7wMbPH+JB/341KTnjpF+A8aFj
+	 godnA+4kfqp9oCKABRN/JYYrRhJnQeIwZr76UMfalEfr+KXcczZaKb79Ios1NqCx4e
+	 +lsWtYEQw8L+Afx0/P1i2jenWvDp4QbZPNpjZlUKYvA09UC3PkPHSwQ3Ke9dVLoVAe
+	 kUWmfm7e0+NabfmOSnDunmODAIKF+3M/OXz0AR0gO8H6mFhWVTgVVrvbhwlx8kybZz
+	 f3mtOcf8itX7g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 723B3556DB;
+	Sat, 19 Dec 2026 05:11:07 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
+ Mikulas Patocka <mpatocka@redhat.com>, 
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Kees Cook <kees@kernel.org>, dm-devel@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v4 0/2] dm-integrity: fix superblock validation crashes on
+ ctr and resume
+Date: Sat, 19 Dec 2026 13:11:02 +0800
+Message-ID: <20261219051102.505-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -64,119 +91,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797657062; l=2380;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=tpzCQ7uX3gyYQ967mx+xBQn1LsOGkr6hAOS/uB2gGvE=;
+ b=NZccI061AeZAm4JO1if+Wnuo3q119jSZCk1qJ8p3gx64roObFNf8wuGdOoR13ujaUx7PfReji
+ svVXNxfRmNMCpBkqCBxCWlyNfyiH/GuNw4NCpDjuhLkls+bFpS77FD9
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+This series (based on linux-next) fixes two superblock validation crashes
+in dm-integrity that can be triggered by a corrupted or modified on-disk
+superblock during target construction or resume:
 
-Low priority / nit picks for your consideration:
+1. Unaligned sb->recalc_sector when SB_FLAG_RECALCULATING is set with
+   block_size > 512 triggers deterministic BUG() crashes in
+   add_new_range() (via integrity_recalc() / integrity_recalc_inline())
+   and in block_bitmap_op() (directly in dm_integrity_resume() in bitmap
+   mode).
+2. Inline mode ('I') leaves ic->journal as NULL, yet fails to reject
+   SB_FLAG_DIRTY_BITMAP in dm_integrity_ctr() and superblock_changed(),
+   triggering a NULL pointer dereference in rw_journal_sectors() on
+   resume; replay_journal() also omits an early return for inline mode.
 
-- [Low] The commit message describes only one trigger: disconnecting
-  while the interface is up, so that unregister_netdev() calls…
+Changes in v4 (addressing feedback from Kees Cook and Sashiko):
+- Rebased onto linux-next.
+- Patch 1/2:
+  - Extract dm_integrity_recalc_sector_unaligned() and use it in both
+    dm_integrity_ctr() and dm_integrity_resume(), closing the
+    SB_FLAG_DIRTY_BITMAP + reset_recalculate + disabled-HMAC gap in
+    dm_integrity_ctr().
+  - Run the alignment check in dm_integrity_resume() before sync_rw_sb()
+    so a rejected superblock is never written back with
+    SB_FLAG_DISCARD_KEYED.
+- Patch 2/2:
+  - Update the commit message per Kees Cook to use a superblock write
+    error (rather than a superblock read error, which superblock_changed()
+    now skips after commit fc79aeb86a2c) for the replay_journal() NULL
+    dereference trigger.
+  - Fix the inaccurate ic->journal_section_sectors description in the
+    commit message (no code change in Patch 2/2).
 
-Pre-existing issues:
-- [High] This patch fixes the RX DMA buffer double free in ems_usb, but
-  two sibling CAN USB drivers still have exactly the same bug, and…
+Changes in v3:
+- Patch 1/2: Skip recalc_sector alignment rejection in recovery mode ('R')
+  and when reset_recalculate resets recalc_sector to 0, and zero
+  ic->sb->recalc_sector in dm_integrity_resume() when merging saved
+  SB_FLAG_RECALCULATING onto an on-disk superblock that lacked it.
+- Patch 2/2: Unchanged.
 
---
+Changes in v2:
+- Patch 1/2: Handled saved SB_FLAG_RECALCULATING flags in
+  dm_integrity_resume().
 
-can: ems_usb: Prevent double-free of RX DMA buffers in unlink_all_urbs()
+Bin Luo (2):
+  dm-integrity: validate recalc_sector alignment in superblock
+  dm-integrity: reject dirty bitmap and skip journal replay in inline
+    mode
 
-This patch changes unlink_all_urbs() in ems_usb so it skips NULL RX
-buffers and clears dev->rxbuf[i] after usb_free_coherent(). This stops
-a double free when ems_usb_disconnect() calls unlink_all_urbs() after
-unregister_netdev() has already run ems_usb_close().
-
-Closes: https://sashiko.dev/#/bug/linux-35ae4a6a-479c-4f7d-973a-6522202db4b4
-
-> ems_usb_disconnect() calls unregister_netdev(), which invokes
-> ems_usb_close() and unlink_all_urbs(), and then calls
-> unlink_all_urbs() a second time.  Because unlink_all_urbs() does not
-> clear dev->rxbuf[i] after calling usb_free_coherent(), each RX buffer
-> is freed twice.
-
-[Severity: Low]
-This isn't a bug, but is this the only way to trigger the double free?
-
-Before this patch, bringing the interface up, taking it down and then
-unplugging seems to hit it as well:
-
-ems_usb_close()
-    unlink_all_urbs()     <- frees dev->rxbuf[], pointers left stale
-
-ems_usb_disconnect()
-    unregister_netdev()   <- no ndo_stop, the interface is already down
-    unlink_all_urbs()     <- frees the same dev->rxbuf[] again
-
-If a later ems_usb_start() fills only some of the rxbuf[] slots, the
-stale entries left in the other slots would also be freed again on the
-next close.
-
-The code change handles all of these cases. Could the commit message
-mention them as well, so stable backporters can see how reachable the
-bug is?
-
-> diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-> index 24cf8f651f8f1..fedec4efd645b 100644
-> --- a/drivers/net/can/usb/ems_usb.c
-> +++ b/drivers/net/can/usb/ems_usb.c
-> @@ -752,9 +752,13 @@ static void unlink_all_urbs(struct ems_usb *dev)
->  
->  	usb_kill_anchored_urbs(&dev->rx_submitted);
->  
-> -	for (i = 0; i < MAX_RX_URBS; ++i)
-> -		usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
-> -				  dev->rxbuf[i], dev->rxbuf_dma[i]);
-> +	for (i = 0; i < MAX_RX_URBS; ++i) {
-> +		if (dev->rxbuf[i]) {
-> +			usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
-> +					  dev->rxbuf[i], dev->rxbuf_dma[i]);
-> +			dev->rxbuf[i] = NULL;
-> +		}
-> +	}
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but
-usb_8dev and mcba_usb look like they have the same RX buffer double
-free.
-
-In drivers/net/can/usb/usb_8dev.c:
-
-unlink_all_urbs() {
-    ...
-	for (i = 0; i < MAX_RX_URBS; ++i)
-		usb_free_coherent(priv->udev, RX_BUFFER_SIZE,
-				  priv->rxbuf[i], priv->rxbuf_dma[i]);
-    ...
-}
-
-usb_8dev_close() calls it, and then usb_8dev_disconnect() calls it
-again:
-
-	unregister_netdev(priv->netdev);
-	unlink_all_urbs(priv);
-
-In drivers/net/can/usb/mcba_usb.c, mcba_urb_unlink() has the same loop
-over priv->rxbuf[]. mcba_usb_close() calls it, and then
-mcba_usb_disconnect() calls it again:
-
-	unregister_candev(priv->netdev);
-	mcba_urb_unlink(priv);
-
-Neither driver sets priv->rxbuf[i] to NULL, and usb_free_coherent()
-only returns early when addr is NULL.
-
-Wouldn't each RX buffer then reach hcd_buffer_free() twice? That would
-happen on an unplug or sysfs unbind while the interface is up. It would
-also happen after any earlier up/down cycle.
-
-Depending on the HCD, the result would be a double dma_pool_free(),
-dma_free_coherent(), gen_pool_free() or kfree().
-
-esd_usb and kvaser_usb free rxbuf only from disconnect, so they don't
-look affected.
-
-Would it make sense to apply the same fix to usb_8dev and mcba_usb?
+ drivers/md/dm-integrity.c | 49 +++++++++++++++++++++++++++++++++++----
+ 1 file changed, 44 insertions(+), 5 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217140440.2825660-1-lee%40kernel.org
+2.43.0
+
+
+
