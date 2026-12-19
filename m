@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797686818;
-	b=FPLyDMlPWOXyTJcawvdCpv4DwLsPP46EaE+/f04k7616Dih4GHl25hcivmkPxQ2OfzI5
-	 oT3geI0KKKxAzN04V3gOUW2kOxDcW7TT0PwfOAYHrpbTB+x5delhoE+FD011iKD2BU5EI
-	 ICY7ayIzrYKxPDlHY1E7XBpuo8ugKYxM06k/N281FyFdXwSRGTrPcOLukrNQttX6YmBD/
-	 fjaTxi0CzdLkoPp4mlqpypzXOpqA9wZ3EPJSHPpOeRgTFPeDo2X+euRgDZ8x2GuiH+5YD
-	 vVdVN8YMY17f9ohz0uwE0CDruRgyQlIqWHlECCLLCA5HdQfgXuJtp9lTVamEvYsJCFQ==
+	t=1797686948;
+	b=FITxBUMILJY+FNq44j+fOWsoW7S8a9uB48K+ZgufGYf4cNNmPAQjUd83zSK36RK8m6IV
+	 Vp8jBY/7kqRJ18hr9myPS0DjQ/NvXEpwfKu0AwWSp7U7ABpuoMqwbI+YzBVlfesaXjbht
+	 QkjHF1EUxW69ZRgb9a63dQk0+h9xA5l1N4cc4AiuzCLUMOpr80BYfKX5V2PCjDl4gOzTJ
+	 ADmfrmzS+8rylKUevhDR94elVVCwXcOUpe4KfmJJDklZ6Ox/9lyhBrWAqPio7+kxvOgYU
+	 JxRCmv/jNONS5XI88LKvfMtbEMtY3t+O50mNy4NKaVy9jM40rtLgjqdoyPFgeaj+aZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797686818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797686948;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NHAxo4N6kHYZnSvyaCCdbWhRZ3FyfMCfmw7qfIpZa2o=;
-	b=r9TqLTPj9bx9cDTNAC/B7lsNgX3vGY9ZX7I28HU3lswsygd5AyBAoIMM4WqxMt2RD5YC
-	 dmHhbhdNRo+Kectp8kkUDM/MpCFnTbPxylmp8CHtQW5etjHivTlYoc355aCZT5OS1cm8N
-	 RYItzwoVHrpAEVVdJIRI2yXAq4/NJq3trEMrf3v/NjwsPRKeMuxrI0crnf6RGNy1vbqu2
-	 03YGZQ6kia9DAcQOmU50HL3lTSh0xkz66YYc0oNkbVJLQ8fKwxtCyMhDEI7yWOqUkof4m
-	 8aZrXHBmACMCuZrS0P2cawPcxX0yGIialdC+1KAGvvsEoIywxrnfnk6Iaey9lZLtxqw==
+	bh=YrC6Bo40nRBACw21x/tmNhCKVT9Yr0BU5+15SJ3AOKo=;
+	b=arbbDDT3/fJRFW3BqiDkbNcXQF0Pd0/KzXmzpeMb4ymmUiEB+s7p9WpID8utJjfVmFHV
+	 0q7UIEuOYOEL8MbXfMqJk0Kn7QfYk5Z6Eb2tloYRCd3ESihDod9EMPPLUEbwTdbUoDReZ
+	 ilsYvD33DhAcNEyRGO3zHhTyZq0WmSArEmTD+sDmNtzP53e+tP0DgpCkHWmaefRN8XMqY
+	 KC062/8y00C9dlQ8KuIIFj5SjR3rpUVzaBT3m2cbbh1o60NH2hncOpm796Zl3jRR4QZ9T
+	 oU8v0IHT2z3gTFUybHAJdvpxYPZNMauj9S7vI4Bzy8V4dpkOgNlP06XTUM5hLhne/3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yQ0lDapQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Oz/J9tAB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1C2606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:26:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89AAF606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:29:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yQ0lDapQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A29F1F000D9;
-	Sat, 19 Dec 2026 13:26:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oz/J9tAB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58211F000D9;
+	Sat, 19 Dec 2026 13:29:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797686818;
-	bh=NHAxo4N6kHYZnSvyaCCdbWhRZ3FyfMCfmw7qfIpZa2o=;
+	s=korg; t=1797686948;
+	bh=YrC6Bo40nRBACw21x/tmNhCKVT9Yr0BU5+15SJ3AOKo=;
 	h=Subject:To:Cc:From:Date;
-	b=yQ0lDapQJFN8quycv3N0U7cphrGhWWx5lsvxvm7Ngx8mQNRzdM3ZuuIlrdU/neO6h
-	 RDb/p5CKlFt+TR23flrzxkPMv02pZ6Fm9DOyMSZXXbDNIyRsEqYh4dGehnRhtQjyY4
-	 4rLwSSdvuFrSNEFlzpUGVsMTuuu8jWveEFeV3rOg=
-Subject: FAILED: patch "[PATCH] ovl: compare lower idmaps by their mappings" failed to apply to 6.18-stable tree
+	b=Oz/J9tABtBtflBpLZpKX0i6qQ7QOhvCCe7QlN6fbMSfFrGx74DpmVH1fkCv2ojvjJ
+	 ksQ2pO3sjRHAbgIEU3K6+eDqcx335ImN/eGb4FLbjdw5PD9V74/LCn11oXr17NwxGq
+	 gHlw9SpQFXfmifH+6u4jMvuRXCsJdkEC6fox2FwE=
+Subject: FAILED: patch "[PATCH] ovl: compare lower idmaps by their mappings" failed to apply to 6.12-stable tree
 To: amir73il@gmail.com,Jeremy.Jean@oss.cyber.gouv.fr,alex@amutable.com,brauner@kernel.org,giuseppe@scrivano.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:20:49 +0100
-Message-ID: <2026121949-trimmer-junkyard-61eb@gregkh>
+Date: Sat, 19 Dec 2026 14:20:56 +0100
+Message-ID: <2026121956-jaws-porcupine-493e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 2eaf29389c66ce87d08ddd3e23357e0809235a4f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121949-trimmer-junkyard-61eb@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121956-jaws-porcupine-493e@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
