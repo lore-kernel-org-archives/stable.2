@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797686603;
-	b=lQkug4qRIJBHCukXVSmK1jY+NQ3i+ahJHbbsZxhnXoiLXtz/8ulZ61KpbHaKMVh2Hu2S
-	 olONfOgtVrpudMHcMwD9MfjCFrvanjg5FzYpqjzUvio/DW8Zwg1Bl78/7Swk14GS98cNf
-	 p4xcDvQc5TkI6k0TzCQMuv+jO48t4bAK3rxoTmFHaO3sXGf04D3JXqryt7C0lOavZVQ8c
-	 Y/1rsz4VSn6efapRQxKejg02uudhJDlHuBW7zSmxWVUppn3zBwRIIdZoyoY3Sn6oFTVuC
-	 dJYOqQ3xEtCvCW7XE0yoxklEVf/h10yQQ7mvEhGfzHLg8kijVllntDWwCi/NO3FfqDw==
+	t=1797686608;
+	b=rCE9VTGzNRe6Fc4Idar/+OeSFvjmhWD7EhKYP12c2zrVC4sKlmADCDW4f6fKOsFqDc6J
+	 V7YE8RkhRs09t7VzQD/cEeyvaMaElfoJ12H3EaDOYXKDdXUHxEQCr6xnjTAXeSFz5Gm3z
+	 NvQePzk37er3ZHtk1KcE49YbYUDf+xcrr+yy4HzT9Y6NvLvhyYu0niV7uslHnREGRb9Bo
+	 WFD9x+VHlnyAEqSOhpRiFQgWyU75R3aVP/w2/JcjaxMmTuOzT0Af/5UX7ZmfAHM5vLs1m
+	 +mP8nKjqICwpbAcvSKU1zvI2XH0ctjb+uWWtadQ2fq7mMK091xGLhzS5Mc7W9bZIwjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797686603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797686608;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=z9itvpGjE91MV8t9pyQDtbowompqI2wYHw6N1YYcKjI=;
-	b=RE+Onbxl1KMFXHauYazjoiIOyW9sRMrKA3mVj6rcnxlCbjDr4lbng84fHYnE9bPRX2EB
-	 CrBD5w7xELPF7q3uE+y4NPeCSQyF10g1MIrHGE/3V0RVJttLYqf0wlgXmjJo9dpxnZZLq
-	 ubK06p0RSLag2kDoEGxgutSWBaaiECjgdOScuODWR5dMQVJzK4/Tfg0ToX9VEFvSrjp+W
-	 Lz/o054eRjmFEdVm7pX84X7oPwqssGamsjg0UKwlLaDPe2NF7zpDeBL//SaO0NuLneb3C
-	 778spbjrXgoUzAItMISqx+oN8YE6AINt2JJu0Fewr0kGN59dtxP2IufDin8KzmBuLGA==
+	bh=24uyRih8kDLP0y6cbcl1gLJniqJuyu4oEGHi9DASId0=;
+	b=oLNZqM5Gsz0MCBS22BBnkq6spl3SeevehyjdFuMYMrE/fQOI6sLp7GlYwHRJuFzsth7V
+	 ug4rwysHCac9scvpaWoMCxb8JuO4q5QooubsPSk2tZTWmAMCn/neCDfCpCt6PsySSC10v
+	 0hpq+Itsf5eotytAfH0rS10TrYbryskzBuwKcxDNxT93NF/J2HiUCTFgYujBpQybT/wN/
+	 eo9v24Cty7QcP6yIiQyVUYsmnz0opE5CdSgisijlXKU9RCOjLkqGhMBCxrNWRL2cLCkVA
+	 QD6qC122xrdvR/gimt7tJji/YIOwRRErUyWZLGFNYzZi/eFwLRoIpPiTCUJjUmIInnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wZNJJmbI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kZfkyY5I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 768FD606A332
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:23:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFAEB606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:23:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wZNJJmbI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7177C1F000D9;
-	Sat, 19 Dec 2026 13:23:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kZfkyY5I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D35D91F000D9;
+	Sat, 19 Dec 2026 13:23:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797686603;
-	bh=z9itvpGjE91MV8t9pyQDtbowompqI2wYHw6N1YYcKjI=;
+	s=korg; t=1797686607;
+	bh=24uyRih8kDLP0y6cbcl1gLJniqJuyu4oEGHi9DASId0=;
 	h=Subject:To:Cc:From:Date;
-	b=wZNJJmbIlNZrK5MjHdHvHchKYqzj0UPGbMdr5cLRJmwyQVaNQWLFsHEthgJFLrAgq
-	 ntAieipPX+faOccdSQPigGKS4p7mIA8mYAsCJ2PIG7ugj4NGtbBpKP2/BMtZkkzDlE
-	 kZOsXS/DgmYS1SCjW3+2jNf157591amCt4/dUV/k=
-Subject: FAILED: patch "[PATCH] fsverity: Hold inode lock while building the Merkle tree" failed to apply to 6.12-stable tree
+	b=kZfkyY5Ic2Ld8egXaGE8+1/XV8+WHVGgMdgKkxkJ3hYGYMVGRgTP74R6EUj8wsNU4
+	 rgtKmbisd2PIA3RWhoHiVVmlQPFOCYrmIC5xxz0nwn1b8Q4yiCBsmlvFaveMjum+uj
+	 wiDuzk7an/64I0Edg6xeE3n0dD0MRPS4ZahlbtUk=
+Subject: FAILED: patch "[PATCH] fsverity: Hold inode lock while building the Merkle tree" failed to apply to 6.6-stable tree
 To: ebiggers@kernel.org,aalbersh@kernel.org,hch@lst.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:16:37 +0100
-Message-ID: <2026121937-keep-gurgle-eb35@gregkh>
+Date: Sat, 19 Dec 2026 14:16:40 +0100
+Message-ID: <2026121939-undertow-curator-e894@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x dd909128b1cd7866516c8e1874f849d2d441a0bb
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121937-keep-gurgle-eb35@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121939-undertow-curator-e894@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
