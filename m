@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.130
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797671879;
-	b=GsfBR2B/W8PYQy1K0un6PxRD2qi9or7gSfJ88UwTAAfKVtd415FHmv28iOaPv99TeDii
-	 VS3B2w2sx3clxqlz+N8PFw4yGW5mJY0hbDo0QYSsgZKxM0ISjmZhLOgdkTIOX2Ut0kxEO
-	 GL/I4uSCZGX3Zs2mn3A+rjpW4pnlAFj4IVCkXow9j56njiE3eDxz0Zd29DWzVSntf1vcF
-	 wnz7LlQtoHp4Ng9zz3aBLReR0KW9UK0Hn16fDcalz0sDSZy57qE6x72iCol8MYDPmsriP
-	 dJk2VMnfTBGRZFNU+w+ew0tt2XTGsQDchGOe/t6AoSD34pPuh4wTV10vwGu8u0BZX2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797671879;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797672030;
+	b=iTHOoSkyU+GOn1qtpNGLCaxLLzi8ATNn3J/ygMVJql/wBildmFI8EtfTGAPo2/v3CT1W
+	 hWAyuy4MAaj8FUQSK6aebD0ce7FXt++5lIIQufrH0pjWTCgBsGV2HzbWBkyiG6mNkPGZM
+	 RN9LQSPMjq4qgg2/mnm6A0ZRPlKqP6TwM8kn+sANNraGuI6D4p/LQo2FLbT3Y4Me4ONU1
+	 hv4N/Bl07L0wGnHqRdzp+cB4LrKK8dd1Xbeo0F2OJXHm5D8cpD9lEWtgn+YD7xFOQ3RgU
+	 r8X0WST+aGRhQMKyAlKq81C0Gr7OFYqBSd4icyW7CDjUppyUzXTViN+YTwO7di1AszA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797672030;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vgSKm6eSKEVWq0YSLsbQcqoA3RmALfZVq1Qbhu9nMbU=;
-	b=dfd78THULccItsxdWckYLA/X+s1IcAvBO5rD/jdwz7fp0GAGaoFgf42tyaR8FD4PS7BQ
-	 8ee8rqP8YjzoRh5oJ8OIl4zOdIIzgvWtbZyFXuNZZI0OpXVY3woRPxjvJ/G4mbUxy9Fs0
-	 zFtbnhHmS6ncM1usq2pPZWdP/IDqj3F1QpnfuK8NRw2YVR/CHM7SPWQZpyiuwxBm9mm1C
-	 tG7qkQVeCBUiC3zky2rzN3NGAikSmnSQxpJjovKz7S8aOT1C3jACnvGs7PU/CPGKz30xr
-	 /kAe76gvW63+FBw2smP14stX5f+Q4sFyAlnLkVchkDVYpS4dW7Oi8Ahe3VgVEquqrjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+3jz4rs/wKhl3DQOXd03bsj1mo4pIZJxHKL2Adjrs0E=;
+	b=kqRLAuEur7ngij7ZfNg9y6SAsS+j9tOpASlWhiAFK+/W8T5UDAuO/OFlH+cZA2toVovC
+	 aRLm0p8RG5S2ntAoc6f1qNYuu+Zp7BIL3vd0rbGl6nQ2tLMWeEKzR1yQhE0TVBEYUVMF/
+	 TriTDRq9JD6EmaM5sg7YQRUGjk74LLkNBYii6u3UbRy2TrG3nKeuB9RKtaK4QSLF3ciB9
+	 BnqgdDyycN9n1laNpm2dsBJFlVsSMOi2yHX5yzaQPpNIDDUPwPAeXJ1uz+h21Rok5FnId
+	 t9iMcFwt4JgCuigih7KYCjC0d1t3fBUEZma3jOJ32b8ncyPDxfZm4JPL8xeFswcJMfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RiKLt3sg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.130
-Received: from mail-yx2-f2.google.com (mail-yx2-f2.google.com [74.125.224.130])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GAAvE2sY;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79EF6606A332
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 09:17:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79EF6606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5524606A331
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 09:20:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5524606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RiKLt3sg
-Received: by mail-yx2-f2.google.com with SMTP id 00721157ae682-8b72a042330so7871947b3.1
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 01:17:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797671878; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Y8hfw46TkDI1vDmsGc2D03bZN+DSIui1OrjBxWA0aPIn5+IpputVs94fR7ir+J4+8C
-         VsyD7wmd1tM9OL4CUaSDay7JfiRNnTv1LvII1G38x/tSJJun9Bqv8Txjclbw3GTElS+r
-         pOiC2quNR/UsieQfluNRHRa/wLkswWgoNUiejg6/gv+9xlouTjyQMyVDC/gHGlffP8xN
-         1+HoblX9o2DgiWSGdnHPEAFEL/l/YYBk690R9kz/cH+pElHXhaPXoACMghMnsA9Uf+x9
-         WMh0c0mEQmCMrw2GBDSS8eWkb6qru3f0YFa3NGIUTv/YXgVdlYPUAZYs21NfsYQL4kVi
-         g8NA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vgSKm6eSKEVWq0YSLsbQcqoA3RmALfZVq1Qbhu9nMbU=;
-        fh=yCGf/4q8lsADCin0ObN1IOY+3hnwbitpj5n3Ivf34tA=;
-        b=aV36DeeTMwIJXT5+WEHfWf/hJ4C3p7Sxy3aW0pFpVYGTU5yl6DkTMHR/dD320v7ncy
-         xbU46NLCudSodsfR+IlGCWXVn0qamftXUplnG0TcttRSTD0aMzd7HEWe44wKNVdrs5tp
-         zh6j6KhJsngRRIAKYdlVqQHGxPADpF8XVAM0e+YeOcXLoWyJJ/3paQRuPFZtZD3ibMV0
-         JC+8DIpXxeTZpYQvP4P1zYBNIEKU/Upw4tq8aXBV/qyNZ5BPkFXdh8pqOcffij3yVN5i
-         vujPqkyGBKAQbIzgPD5N8Miui6SP4oHpMXHRhq6PM54XZRPD7rS6bay9ob1wQF+UjKDk
-         mKgA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GAAvE2sY
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1c00498b961so1895382c88.0
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 01:20:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797671878; x=1798276678; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vgSKm6eSKEVWq0YSLsbQcqoA3RmALfZVq1Qbhu9nMbU=;
-        b=RiKLt3sgX4yepAB5jxD1cRxzGkOFM6TT8UZ1uaC+hW+4mkmEooRPPHHyEBUN9hNolU
-         z6znzvuM6sQJQhjMLn0lVyjwYGoVMOj0LSY/N6N3+SyAoGdCzo8NcQoKyty9bslEKZ/S
-         G8ULmHYP6lIeoGGuY3Jlv4xuQzx00IW8cVJvpIkgmh9Z0ncF54/01Jm5UxhoIDFjNPkQ
-         Vt4PX4vCMQlCjEk9it2+YWaxw//BsK0gJunISMjvq96XLEo6Jb5Ew8V4/4Xs5K5oUpJU
-         L1ZABLT19UvRthp5FNtU20fgPkPAaJLuU+LJtX2FX/Z27+skH/nBf/CaGn5e/gp51EHl
-         2K9A==
+        d=gmail.com; s=20260707; t=1797672029; x=1798276829; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+3jz4rs/wKhl3DQOXd03bsj1mo4pIZJxHKL2Adjrs0E=;
+        b=GAAvE2sYoI6xvf7r42AfJ+cmH0ieioHg4elLMXWrdAibrSfqxNBLY/IWAS9vStrqLV
+         4T/n4v42HLnfe4tyZNByhzghI/cYIjXDxMkVgXp7h0bacYfl1JnLRmGMgyWFdSMasVlZ
+         HJ3aXC25aYRV/qOXzkD2LcTFoel25CldNTd1zI/+HwOzkVEZ2vPmAYe5sjUTnoZXfHuS
+         3n508jrnQ8PLJFxhFHEA3zlDN0xaSsaQb6lIy3BDvqkaaFUEHnvGq32tSHfUbkp6FGGW
+         NVTPvc/YEudQlS8G6B0o65I1x3qqByUPa5+fCu8zsziJI2AFTj3P3NziQI+0vQB2TNee
+         u/Ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797671878; x=1798276678;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vgSKm6eSKEVWq0YSLsbQcqoA3RmALfZVq1Qbhu9nMbU=;
-        b=F6ToH1SlmTcrAVky+y4Upedzgw8Itab5oQ5mQZpGgQY61k/d57XahlPLuJiXcz90Bo
-         z1YkEeyAll7xLO7Gw2PEyL7JYgkrtBKVAIGkSjiIGgA3jVHy110u7gyi0Z5vCyKxL2tJ
-         8VCIVP/GhNP3qonZB9ZLqfk+eMWXPTsM9IpLKYe9V0ds3+N/6qzWPIv4HgGOv4OootWk
-         ClY8mZwSzrYzaGuAk2y2otlX68ZbTVZWKAZHf0QN+j1THCb2uxl5EQAhPJs1A/RGCoWF
-         hoJyaSszgpnuhTyt3i9rvm4vz7+SGgW9ZXvu7EZJo+dCmTUpy7NLpjm4tQ2fjg41EGAM
-         QukQ==
-X-Forwarded-Encrypted: i=1; AL+hErHw7WGyq4JB+Q9Q5gRF7ylI1f1vYVzZeygpHrw7UhymTgyLg0rrwplBCgvYnSTPZdxqB7e6xak=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoVSx6FWffZdQp1FzSfub8AZY0VOPbkQXD2gazUH4+mAdBDuhu
-	712Hh29p08/jZcXJUlISLCI9tnYUJm9QfcmkVROuY+mTah8RmRN84/TpcAx0XhiMsxJOTHMmYVU
-	87d/mgGAOIuLYCDzDuqKeU9kVz25c+kw=
-X-Gm-Gg: AZFdTZfDoSQQjpJyYnvKTFGB+57hJFvxAUaGIkkdBM/hpgQoLpOFVJQ3kaSOcVxeabF
-	2pWcDIwhwAit5cnMcVdr4Q5zS4ZSr9lsCG/OhDtcwbN98JrNSQmgJ9asFAm2HRuzMV5ZRNy7jif
-	DEH79UM7areszm2u6nkppu3/Bq2eshP45XemA+FoAOqlHlHQBMMiPuY3b39ESpVp3ox8TyPxB7N
-	kNLsXw9FQewRWQXBV40hqcE7hM3hGnupC3Kg4OzqmVGQrgv5Cg+hxAwwzLAaAZvKn3D7uaWwI1O
-	fpKvSH1Ql+kg0INtOVEfdQ8i5DKxkWseiISO4URXjQw9HedoQYW2F2XotX0y7bs8A/yHt6uYm6I
-	jtt4dtBKSDci52cV2itGmrCxjdPAXjEP3KasYa9KNSHSxilC+knSdu6OhQQU=
-X-Received: by 2002:a05:690c:60c5:b0:8b7:ef86:ce09 with SMTP id
- 00721157ae682-8b8e4dee354mr3781237b3.32.1797671878547; Sat, 19 Dec 2026
- 01:17:58 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797672029; x=1798276829;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+3jz4rs/wKhl3DQOXd03bsj1mo4pIZJxHKL2Adjrs0E=;
+        b=vnleVGzlIHdh7ebtVmuxfscplOF+H5tRtHnU9x28mkp/KPtJjfQuttfxM8S01THnpm
+         PVNmCDbx334JYIwuE7tYG6bUNViXQZ2xfsz/P3Op+RvVMV0e697PwKtFdgbJ81ctYpET
+         IyJP1j19nsVDtV2j5o+CjlUvw4QE2oK7tlGCPRPZB/AoXCgg82HJkkGqUvUOlgrF+kgV
+         fUTfkE/VCQkSDl2mBhTTkqp5Iqw7MjqjBCLK290jUDeOPh6iETQWVMvNgNgjISeVN07e
+         c4eGcXHE+wGsQg89XWjIJLGhEaaVcUVDWLQS7y5xE6ibfp3RLQKgjOESEZg1Z6dAPsfB
+         mdpA==
+X-Forwarded-Encrypted: i=1; AL+hErFQy7fO6+R+guIYl0CIDG5h1c2BjTivjuLg6SjW3qA4kunBq/UNzLug7ZpeN7QdFOoWij5tPg4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9oOOmg/BCnU35rkctRjh7bx5fN9lX0k99qecYigpdtzhKdGaX
+	JMeTBwL6yjdHxnobit+ytGIMd8SdGXesO+/kSGD4bXZo3awF15Wu0VRs
+X-Gm-Gg: AZFdTZcUo57/Cqs95Y1T0JLN2BH7URY65qG3f+RA+9H2e8Cgk1XvxzZa90EUtmf2ppb
+	SJ0wITDTm5EfHI4bOAkN87WhIUZvz7/uaWUV+I3NLqeiCccEPibF9A2Swumj3Ku69+dPC767M4/
+	Yv6GaExIJJ7Dd6hrNJHt0/C8Qkv2ccV/8JwQOeNFh3mYMZzYdAxEaglIqW6n9aWLtDAQLP0kUbs
+	597MduRfDGa+u8immudjhGQbhjiPFkDbtL6WLsc6kEubJXBC5B1DjjHdM4k8WDkHzIrZlmSxnJW
+	cP9IlWIMPKGcl2qa18shOahTlXgOEMBP+I6PAcid44V2GW4oTcn8s7C1hXjbli+xdRg9Ldjas92
+	/kDUCkDBL+ZNYQoaNAd/h7XnMqJuuKBpQLQoaxzOq/e2Iju0iAgyPPfaC3HmPy7jUMVIWVZOYk/
+	luquJtEH3DC/O0fA5OgbafW5phY2fqZOfHsJuyBbSK77VMBMDMyR7pCnVOuOcfTVZIMIsAKO/dB
+	lbBgIbCDQPkFq4dw+g0GONHonzOOKFnRculGEaYdIIGFaAn+E26hgjxHA6YZwtGbQ9HrRJjP+dx
+	WEHOMtcpTkqjX3OmQtcDYPZ8LN7k4Okk9FecKtOuyKAeRrM6pUuYhrpGvXc8tUnquCtylBBJhbM
+	PZbU=
+X-Received: by 2002:a05:701b:450e:20b0:1b5:a9e0:7f with SMTP id a92af1059eb24-1c1c1a1645cmr905665c88.6.1797672028533;
+        Sat, 19 Dec 2026 01:20:28 -0800 (PST)
+Received: from DESKTOP-0MCCH07.localdomain ([103.250.137.32])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm4596038c88.1.2026.12.19.01.20.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 01:20:28 -0800 (PST)
+From: Prachoday Sutar <prachodaysutar7@gmail.com>
+To: jh80.chung@samsung.com,
+	shawn.lin@rock-chips.com,
+	ulfh@kernel.org
+Cc: linux-mmc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Prachoday Sutar <prachodaysutar7@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] mmc: dw_mmc: don't send CMD0 when no stop/abort command is prepared
+Date: Sat, 19 Dec 2026 14:50:08 +0530
+Message-Id: <20261219092008.18685-1-prachodaysutar7@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,56 +99,109 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219043310.3857143-1-l1za0.sec@gmail.com> <179765524472.382735.10746955999223823198@kernel.org>
-In-Reply-To: <179765524472.382735.10746955999223823198@kernel.org>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Sat, 19 Dec 2026 17:17:45 +0800
-X-Gm-Features: Aa3M54oz4L5cYQm1s55FLSMNAnbJpLzHHc4WcPNmeCQlYQvtn9meQzHoYtLPBrQ
-Message-ID: <CAAwbnpcmHS35tdbWNTPv1Gde=7R1nXMe3JOQZ1HrefLgwxLaoQ@mail.gmail.com>
-Subject: Re: [PATCH] net: openvswitch: only export ND data for zero ICMPv6 code
-To: netdev-bot+sinfo@kernel.org
-Cc: aconole@redhat.com, echaudro@redhat.com, i.maximets@ovn.org, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	horms@kernel.org, netdev@vger.kernel.org, dev@openvswitch.org, 
-	linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 12:40=E2=80=AFPM <netdev-bot+sinfo@kernel.org> wrot=
-e:
->
-> Hi!
->
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
->
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+dw_mci_prep_stop_abort() prepares a stop/abort command only for block
+read/write, tuning, GEN_CMD and SDIO CMD53 transfers. For any other data
+command, such as CMD8 (SEND_EXT_CSD), SD CMD6 (SWITCH_FUNC), ACMD13
+(SD_STATUS) or ACMD51 (SEND_SCR), it zeroes host->stop_abort and returns
+0.
 
-Hi,
+send_stop_abort() still sends host->stop_abort with host->stop_cmdr as
+the command register value. That writes CMD = START with opcode 0, so
+the controller sends CMD0 (GO_IDLE_STATE) to the card, without the
+stop/abort flag and without waiting for the data transfer. The card
+drops back to the idle state and loses its RCA, bus width and timing,
+and every following command fails until the card is re-initialized.
 
-The issue was identified by a tool developed by our research group.
-The tool combines static analysis with LLM-based analysis to identify
-potential bugs in Linux kernel drivers.
+This happens on a data error in one of these commands, for example a
+data CRC error while reading EXT_CSD, and on a command error such as a
+response timeout. A single failed EXT_CSD read during initialization
+thus turns into a card reset in the middle of the init sequence.
 
-These issues were identified through analysis only and have not been
-triggered or reproduced at runtime. Therefore, we do not have runtime
-symptoms or corresponding kernel logs to report.
+Send nothing when no stop/abort command was prepared. These commands
+transfer a single block, after which the card returns to the transfer
+state on its own, so there is nothing to abort.
 
-Best regards,
-Haocheng, Yihe
+In the data error paths nothing else is needed: with no command
+complete pending, STATE_DATA_BUSY already ends the request once
+dw_mci_data_complete() has reset the controller. In the command error
+path the state machine would move to STATE_SENDING_STOP and wait for a
+command complete that never comes, so do the cleanup that
+STATE_SENDING_STOP would do and end the request right away.
+
+Fixes: 90c2143a8f6d ("mmc: dw_mmc: guarantee stop-abort cmd in data errors")
+Cc: stable@vger.kernel.org
+Signed-off-by: Prachoday Sutar <prachodaysutar7@gmail.com>
+---
+Found on a board with a vendor DesignWare MMC controller running a vendor
+4.9 kernel: a data CRC error on the EXT_CSD read sent CMD0 and reset the
+eMMC. The same code is still in mainline. This patch is build-tested only
+(x86_64 COMPILE_TEST, W=1); I don't have a mainline-supported dw_mmc board
+to test it on.
+
+ drivers/mmc/host/dw_mmc.c | 34 ++++++++++++++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/mmc/host/dw_mmc.c b/drivers/mmc/host/dw_mmc.c
+index 24caae7e830..aef460f537e 100644
+--- a/drivers/mmc/host/dw_mmc.c
++++ b/drivers/mmc/host/dw_mmc.c
+@@ -536,11 +536,23 @@ static void dw_mci_start_command(struct dw_mci *host,
+ 		dw_mci_set_cto(host);
+ }
+ 
+-static inline void send_stop_abort(struct dw_mci *host, struct mmc_data *data)
++/*
++ * Returns true if a stop/abort command was sent.
++ *
++ * dw_mci_prep_stop_abort() leaves host->stop_cmdr at 0 for data commands
++ * that have no stop/abort command, e.g. CMD8 (SEND_EXT_CSD), SD CMD6 or
++ * ACMD51. host->stop_abort is all zeroes then, so sending it would issue
++ * CMD0 (GO_IDLE_STATE) and reset the card.
++ */
++static inline bool send_stop_abort(struct dw_mci *host, struct mmc_data *data)
+ {
+ 	struct mmc_command *stop = &host->stop_abort;
+ 
++	if (!host->stop_cmdr)
++		return false;
++
+ 	dw_mci_start_command(host, stop, host->stop_cmdr);
++	return true;
+ }
+ 
+ /* DMA interface functions */
+@@ -2101,10 +2113,24 @@ static void dw_mci_work_func(struct work_struct *t)
+ 					continue;
+ 				}
+ 
+-				send_stop_abort(host, data);
++				if (send_stop_abort(host, data)) {
++					dw_mci_stop_dma(host);
++					state = STATE_SENDING_STOP;
++					break;
++				}
++
++				/*
++				 * No stop/abort command was sent, so no command
++				 * complete will follow. Do the cleanup that
++				 * STATE_SENDING_STOP would do and end the
++				 * request here.
++				 */
+ 				dw_mci_stop_dma(host);
+-				state = STATE_SENDING_STOP;
+-				break;
++				dw_mci_reset(host);
++				dw_mci_stop_fault_timer(host);
++				host->data = NULL;
++				dw_mci_request_end(host, mrq);
++				goto unlock;
+ 			}
+ 
+ 			if (!cmd->data || err) {
+
+base-commit: 7cc687aec9c3ea7a341d9e3f691266c67ac5c2f3
+-- 
+2.25.1
+
