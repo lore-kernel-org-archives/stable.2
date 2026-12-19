@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797697454;
-	b=JVkRwVp76F6IY37OY5bWGe7Kr+VL752mXaaOrHtglYIIYyUcbePI3Q/xHKr0CtNdE4aZ
-	 8zppafIdUU+Cy9eVQWy2F9J0Nnw6B/m5UGj8TFHDv6YKvPAwzjsDndXB0ZMFaRP0kHNUh
-	 UPoF0TtlmYpXB/JrQLWotvKB95Gn+F4aojx0k0ZPHwGOFbrjoh1qK85u22TkLGQDNZ8Eu
-	 cIjlmA+CJyUhR7xm96NqH8rc7CqZBwcxZY+BrITDYCDqUk/lzUEM14z+I9Rz7YQcLuhyV
-	 lkcV55AmqZLkNffpXd2LSB13lYZ4Na/8ov2Z3fEVdc9k7Rsu0pTsk3N6moA2EQohlyA==
+	t=1797697456;
+	b=g8DsLTHnuJWmcu+97ilRujKDSSCpYXJKHJBtZWV+6bjf9e03utqDA5BbNeoblRSRUTUC
+	 wN8Y1axn3PwZkJOJOcCI0iQXhCGPrOMKUXKh5e5w8rqcspiPzscRUwroSwy/im1ry9N3l
+	 VIlURjr/0NUuvac1Ih18fOPYCnD4wicdBB7D8LkB3QJW2lhn4Wgh1dGSrnt/QAwf8CD+q
+	 DCHBCWVPrnrc1kHKJKUDzIDERfHVU65FiSRTqjDj9UTrnZsVfiQ12Yuacb24utFWvlQC3
+	 SOd58lCr+yaey6eegVmYUl9cmdqLBr0OApcREJImfBsLck5ayzp+vTv777WzN2JREmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797697454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697456;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qzT68pcvJua+/ai2tRXRw2TwEd5HA8a8AJfdgGcrnoo=;
-	b=OD28UEBSu/N5p4kX3OrVhLC567WyuBqsMDpPbGpGrTJ8KCrNIfGHQDonH0mLvyX7ZQQ/
-	 Mveo5eSvaf/TQUu65L0gpI3n2lAOkT1E32BVBnLeDJetSUIVkJxgT54atVxaI/9l0nQ2Q
-	 pncTKGsDjvrVYV8Q29NQFCk172x2hFSK39EhAMZrFJXCV1rFS71h6ws4bfhqidGZyns4z
-	 GUNEX9WiHrCwiDLvJWpr1+sd0wYSDeDVzJ3155xehW6WksyiAKU2s4CCG/9HO4zurAQQf
-	 UEt1PvHaRJNEU5eAYjvtUy35hQ5K9Mm18W5wJohdtKCC52Oeu2aPyPRf9+QOW3F0OQg==
+	bh=/s1nf+ln0KqNyQXE35B984rtPbFSYF+eqEXL55t1JuA=;
+	b=JhOzdtSt3XFTV/ZYWLAtcmJdOtpfyMEZl74une0Qfwb/GCXinjz5JmgWNqUuhW64IBA1
+	 PJFKaUwetTO3+wLxOlRnS4bFACe3zU+5oTu70P/CcEWSa6Bkf6du/unyFgL3XhZWdaoi9
+	 tbre/4cFAa+alDzu+AqXW3a3BYluLCKK+f99bOJOqAhpofEXrnBgKEsN2d+aE+MqzS5Oq
+	 rGF0arVFR+FZtr/L6Uo3nQwq6tyv2PkDMcewAavOqkUs23mie7SlP8zof0IGfLqeOAksu
+	 SE5yLn7NHYirpHYF8J9/3nZaZF7oOifoKQjzF0S/oQ9MX4Lx4n4niC1+4TitfYeHTDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eQnoYGp0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k/iKPP1Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278C3606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 16:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C44D1606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 16:24:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eQnoYGp0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7782E1F000D9;
-	Sat, 19 Dec 2026 16:24:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k/iKPP1Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 008701F000D9;
+	Sat, 19 Dec 2026 16:24:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797697453;
-	bh=qzT68pcvJua+/ai2tRXRw2TwEd5HA8a8AJfdgGcrnoo=;
+	s=korg; t=1797697456;
+	bh=/s1nf+ln0KqNyQXE35B984rtPbFSYF+eqEXL55t1JuA=;
 	h=Subject:To:Cc:From:Date;
-	b=eQnoYGp0FWv1NqYxMiWY3JnJyGFSeiJVmjVR0eQ99QD272A1+nrRh+sCnQ7PiRR2P
-	 oo+8Q7gCBS2KiBEFhLHI3Ux+3idN3N6foPz677af4dnef+nHcu0+VCowrQ6Eyfv0h4
-	 dGDBSQ7DOrNaEkiZ3uOxnIrHuY6HQg9dElxX/zQ0=
-Subject: FAILED: patch "[PATCH] vhost/net: Fix receive queue test in busy poll" failed to apply to 6.1-stable tree
+	b=k/iKPP1Q2nMveZ5rsHIxYTylf8S91TAcYBJu4+9B5tkFtJ9cfh2kVY0blqp0HmvLY
+	 wYt2JtMqfi8sOzquaSlRB7t8qRAwAKMjyxO2cNah8bBmw/mEi0wygUWn0qYdKd2UKv
+	 hZhFX96VFoLRdpJz1u+PZp+0OWSJtKotRKLclvVY=
+Subject: FAILED: patch "[PATCH] vhost/net: Fix receive queue test in busy poll" failed to apply to 6.6-stable tree
 To: raoxu@uniontech.com,eperezma@redhat.com,mst@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Sat, 19 Dec 2026 14:48:24 +0100
-Message-ID: <2026121924-devious-caring-34b7@gregkh>
+Message-ID: <2026121923-explain-quantum-243e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 6008cf39a49b37c0bdacc91c892df9067c38301a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121924-devious-caring-34b7@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121923-explain-quantum-243e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
