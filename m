@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797668504;
-	b=n+/ORn2O+y+8xKKHH7lYR+97aN/xoBcTYxlHAy5oHDTrSLYHUQ9t60bTWI14QaKITtUs
-	 8XgU3kFLO01eTcOC1A3QKQLRtODqKURzsVFYnkFu1gAG9LUHThfiK0MJpvL6DJ5Ze5CFq
-	 dolHBvKWiaWYSTUOwCLVh3FFHV3gm2jnUxlH+addoKC6BscOvjPB1cxShLHdH3jVY/ELr
-	 /WTbUNKvGdHpE1QhYcd5iPmrMmQj7qcb4bluMOpRTR25e4AoeI3NIltjc3sLo7LvchglJ
-	 3V48KsYcNKjWKhihDKUARuiyNcA6pkXb5HoV/51sCcwqtwtr9pdJ4zbdclvA9ZyETfg==
+	t=1797668561;
+	b=i18st8GmRXPZtrjfOIPuAhKgcNMCxqeJ8IWq5YqBFltO3BPqMSPVS1507vC1RCf7f2/l
+	 fCKPA9OGnn3epaWbPJw9szWlZntqzQsFGz3CP334VDZbWezDh8orIsQyJ3vvITuLeV+Mg
+	 l4xHKi9hTFTsRlNlqjlspUcSfUYmVNt0A2woa734ptJudzNIsWfwiov5RMiS6EvN/GXOE
+	 gO17J99iP/Eu1qKeiuKXthH1b04NGwobY6tBLlAEwYVGcqQ5WV5erzJnimGXPH6S0QsAK
+	 QOZWZARH0xDvCf+Yx3ZRIobJUuqLU7Y2tk3uQCC3+QqMCoLw7rzL79j5zmCSfLXpIsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668561;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tp6StsfPPEgxkEHa04q+U1DPfRi1vi+x8ekKM4mKE8Q=;
-	b=fjv4ZXd1uR86LQZZtxo0cSbzg4hVAQBVspDx5V/+UyMDqKGFCJZnrF2f8Q8XTkFQtniV
-	 WWcQd8q2jQSuM63H2QyITY2z/Yp5bvKQnTYQv6R2pnTS+yCHa/jARnPds5yfUmLaysTzu
-	 yu0ZrqBtLtNdl5SB5jTUELiYAz/CH3l+u3kpgVWweNWO2xgNJjuaefyaIW2r38RPnlzoP
-	 ZT+UgLkdDRQvQZTBnLDsvLxaIrttY0FtJtEhyyxHUXOMiVluObtT/AuDEMI/93OM6qJIK
-	 bu//v8WLmY7EWTgTOn7XhC3AOD1ltTkH48moF/HHj4ZKFIX16l+7DgXlfSt4Ovjr5Vw==
+	bh=5jArMK0+0OK29sS0B/5UsVSlBD4JJFGZiew/DFMVsnk=;
+	b=q2rQ6nlUMHrbMCiuluPPcvFgyK/WeJXQtUtAzPdYtF5WUZ3D3EuDdLKrqTsZMTwEiTp8
+	 4+vDCOp+R6VN6FRdPuFT+rSVGIruk0SCCZJVOA2pLTcxP9xzhLcIqZhDqoE4CEpysPqIe
+	 pCNFs1FuQJdn9tXVmzB7vCOxn4rS9oci/d+QN535+PaMMooTKU1Dj1dabe0ft5oeGpBnV
+	 n+H6gnxpsAfYZ/IDgu9ILmVw0XxyQBkqXCf5f7DMzL/qZogiHYjKI6V+/9rcEwqv6YdU+
+	 ksrQhgBjAhr8zk8Kwj0yjFZQqr1WFTvl0KgqrIh/w1ibqjQ0DjUh3CJThCuWdhIJ0Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TdiCgsky;
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fCI0gooN;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7813606A331
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 08:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7813606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68AB4606A332
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 08:22:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68AB4606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TdiCgsky
-Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f547c20a19so20747565ad.0
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 00:21:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fCI0gooN
+Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3b997ce4123so775726a91.1
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 00:22:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797668503; x=1798273303; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797668561; x=1798273361; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tp6StsfPPEgxkEHa04q+U1DPfRi1vi+x8ekKM4mKE8Q=;
-        b=TdiCgsky6QY0s0RKTvSIzc2odpeweCXnrHCKRfMc4HO3hnRTYF9mg5Hadp9/iW/+va
-         xDEUxOUYjkCNPU77YVD2HcWKO+D0kIFA12+dbo2AHR86jckxfn3a/eQZSEJqBzGN58G+
-         V2RQlWy12UfWCkRi+NtshmYBVQX4BrkJt2I16xQp4xRYuT20h0jMV8UEJMx94r//wYI/
-         M9B+atKEP59XI6lLBhbQwwVELIERc9CSSRCE1K3mfsuDnBja+X3s+5viHsyqpNq3vZ1e
-         KPex31YA7MIKcrFdIbjjmEdszq+83uWBq4CrYw73qoSK2s8y+HqIy6MDNd/MJLzt1/ZT
-         f94Q==
+        bh=5jArMK0+0OK29sS0B/5UsVSlBD4JJFGZiew/DFMVsnk=;
+        b=fCI0gooNtfKz1mZOIfv0E7tfBXJXNr+4tP0/fEq2NYAtlOx9qQ4u2yR/pT3JwuwAqR
+         Dz9sfN9Hgk6CfEExcQBEo4cLEt/CXd+BfO9eDhpEqyZI+RwSuFHGnDXJrMinulHQ/uny
+         J281gtsQ1f+ix2VryCyAAsez0i1YHj9JvSOebYC0oVTmVuh1l9x7kuKHC50J+5g5K+qw
+         MbNRA46FtByGHBh+czQSHFQ6YnzWm2ru7ZBVEsGAhCOKQvBwT4UtnF8MsUC2m4XYo1eS
+         4qn0AUR4QZcSr3J8/ioZ5cX6BdD9odOxR0g5luEsfl0adnpGkZtDmYV8Fs+yUEZRYz3f
+         tXVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797668503; x=1798273303;
+        d=1e100.net; s=20260707; t=1797668561; x=1798273361;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tp6StsfPPEgxkEHa04q+U1DPfRi1vi+x8ekKM4mKE8Q=;
-        b=gYhcE5oNIW1YrZlWHeXXwfOZ41ehnTrqwMz0r2qDHQn7PjKx1Hk1Wrxk1ram0CCukU
-         uoGUEIt87vUq0WCiV+plG9QQWPtyUltiyYAGRn0KwADrM9NdgfFkvVEy3N6bgr+SM+8Q
-         JVQ3iGwU8q2XuNoJbKJwcZXDN5w3L/oAx7pVqQFVf8iuzBDCLF6iitbUaDr1L+gd3zwq
-         MDrXxwP9DfsErcVU89WBp6n2Opv/t2z/dEEsEv6TDsU8lL8nIm/0ezPbMHOudVoqt/RA
-         MxtNBWCC3Fcy1oNsTi951rJ8NkekjJIT+CnFhcZgpE+V2UcKi0MyM4V7W7q7sKrk5Z9U
-         gvSg==
-X-Forwarded-Encrypted: i=1; AL+hErFaJ6UuzCxQPOLlUGvLbUndWGlGINVMVyV/4DVL5u5kmB8iQv8i2ZXl7dA/1XL8Afvq73kGUUk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExgBGp9OjPDayi4fwPi3lxGgddS+L1VTGC5O5X1wvAgn4Q0pJf
-	VYqLMR+o4Xj9c6lfBOELNX/IXzkGzFMXKpPtGtXWTVnRDoZQBHBGqWP6
-X-Gm-Gg: AZFdTZcSI8dQ6zTlMFH+UZYGqPh3kG4lFHZTugeJiwQvIlHuzzPSJwmCunKbLkoAOZu
-	xr5hj7Gs8Nd5bge0i0oJlyhW/0+0mCLXQjDRGkkaWkl/4yElofqAokxF5YMKdUfpjGqRozQL8D9
-	Qz4KRqwPGmwtbREsPnNp8gzyn8UH6dyuwGGj1SP9kHUhPSZZkRf2cBUHLm0TbfMzbXVe99juVLs
-	teDgmcHKThyRr7Kavlluk7/xRQwu5QesDhXPUSOQAHHBVRiOzwCzU5kZqgcr9fZEqA9EsUEm+4V
-	TZByQLMPmAEEAvUuE/mSHX0rl31+mlccb3MWZTdVUXOL2cnQYG1m7KvraXP+sXxOo1SlcC8YQZE
-	MCbgd2WghyEHLU/tw72wy5D6VMr8um6zWgwBFlXnMLyFPscEhhtVxntXGz4MqpPmGrfa/kgiv2A
-	ri1N77MwSGVvXo5uCBXtW9we3M9U7yddi+T5cws/iWVVvzPJNHmCRXCFBJOFDTcB+c4O5Bvlh9S
-	KmS0vWaDM628ox7QSgruA62bL2US37wo/TmF9T6g29S5EmV3lvecMV0DTXwPSfcY6FueF1BwBf8
-	EVN21z78ezKWCG5b6/2GyJyNE7d/N/KYpi88DdZAz8dnDASYTDQqbK2To1Q=
-X-Received: by 2002:a17:902:d503:b0:2f1:95c8:a723 with SMTP id d9443c01a7336-2f590d8ad89mr8452145ad.38.1797668502940;
-        Sat, 19 Dec 2026 00:21:42 -0800 (PST)
+        bh=5jArMK0+0OK29sS0B/5UsVSlBD4JJFGZiew/DFMVsnk=;
+        b=1jr76nyYKkW6SlYpDe1eIpYVb9LGSCz0amRL8sqM4P3/GDKoGpNRtwHCS4BOWFi4/H
+         Fa9aHvaYxbFNPhekxLP2Lv6sP8tDI7fpSinQBQWXLpvceRT5ItHZ9M1/tRvimRieniRn
+         VUci69VUWZhC3HbGTgxHIILt0psFIuAka5JwtFPVEVhUzovvOV5+P8eYh6RrQ82ubxh7
+         zB3O44aEctt4Dg2HXEMKLceHo3Hs+hv1Ru/uWP4VcfdDe/yY5SOPTTWysmAAwLeFvVF+
+         DmqbcHRiVmOJVuTwNn6AwyC/aipeWgDXqEyFY2HUDsjuHM7pZPXwmmCF1UmlqmsfHsKB
+         STkA==
+X-Forwarded-Encrypted: i=1; AL+hErFsoVm/btkoV7v5+7DlaXXythWD5Our2jRReOTa6u/IL8vhgB4v6W4OnyWblnxvS1lq/e09QyU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEU+m3K/KXu8wWMbWNcZCcqbII1WDhzWyuNR/rhKUxvyjpyem5I
+	KIZ9jqf9C1YbdKaMY/lZZQE7ma/Czf2LSYevSG6H9vfhFHQaFOu5Vf25
+X-Gm-Gg: AZFdTZfChp006Qsl/3sFY/Rcfqu/82fraUOsom9iGmeJJm3h8BuEwhMJIxdVtIAdJey
+	kVpJwMX29AZwYFb7Fd/5nQkxT8ynAPyNUmsG8eY5lgPp5shsw0ATsFbwsf6J2+nPvw0YWls1xhx
+	OaH2KJJy6xwb+ZWNYDZuJttykiJI/t693K/YlJM51/B2vIKfHugM3P0Ww7jePJWZn+B+eEa0+zB
+	Nvx8M1ANY3I+Qq1Z1QkNvwzfqI8+2CyAkTEokJ99wywpFe2cb9nozEj3LogJa0elmWsteFLVnB1
+	sCgKnXEHtohWt26ioAQp84mh/ike4rXhNdcCzX17mIVk5BFmqAZABh7+NPMahSadqXdaJYuXvej
+	i7IP3TRsnzWPtrQr/q6kpXoHTL8sA9PFtXXWtC8qwNAxBuaP+NqJ0PeW8C5/NuDXQdiQmfZhH9J
+	/DcdpDrlTOz91lRJP+WX8UximA7yl6pB8uV5gAJ9Z8KvJiXEsKlyjommaYVb+t6EPbY6XYHzfvz
+	apz1kGX1ksa0UZwHLeoXdx++YsYcnTY4BCUiDz4lhXr/ZWFXGiwwKGoGSsm8DPgbzPXo/lYp1zF
+	uheUA1TmskqZx2LeKXd0/3+he2jNwatqNHiMeu8cOaWiGTbMGooTk5jyQOA=
+X-Received: by 2002:a17:90b:440f:b0:3ac:450b:164c with SMTP id 98e67ed59e1d1-3b9b4249f14mr974490a91.47.1797668560695;
+        Sat, 19 Dec 2026 00:22:40 -0800 (PST)
 Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51a6e5sm6967465ad.55.2026.12.19.00.21.40
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d35136esm954805a12.27.2026.12.19.00.22.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 00:21:42 -0800 (PST)
+        Sat, 19 Dec 2026 00:22:40 -0800 (PST)
 From: l1za0.sec@gmail.com
-To: srinivas.pandruvada@linux.intel.com,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
+To: jk@ozlabs.org
+Cc: ardb@kernel.org,
+	anisse@astier.eu,
+	linux-efi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Haocheng Yu <l1za0.sec@gmail.com>,
 	Yihe Zhang <l1zao@zju.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] platform/x86: ISST: validate CLOS only when setting association
-Date: Sat, 19 Dec 2026 16:21:19 +0800
-Message-Id: <20261219082119.729292-1-l1za0.sec@gmail.com>
+Subject: [PATCH] efivarfs: initialize statfs ratelimit flags once
+Date: Sat, 19 Dec 2026 16:22:33 +0800
+Message-Id: <20261219082233.735061-1-l1za0.sec@gmail.com>
 X-Mailer: git-send-email 2.30.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -103,27 +103,34 @@ Content-Transfer-Encoding: 8bit
 
 From: Haocheng Yu <l1za0.sec@gmail.com>
 
-The CLOS field is output for get-association requests. Checking its
-incoming value rejects callers that leave the output field uninitialized.
-Restrict this validation to set requests.
+Setting ratelimit flags after every rejected request clears the internal
+initialization flag and replenishes the budget on the next call. Set the
+message flag in the initializer to preserve the active rate window.
 
 Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: 124e2dbabe46 ("platform/x86: ISST: Validate logical CPU id and clos id")
+Fixes: b2326338dc68 ("efivarfs: Rate limit statfs() handler")
 Cc: stable@vger.kernel.org
 Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 ---
-diff --git a/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c b/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
---- a/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
-+++ b/drivers/platform/x86/intel/speed_select_if/isst_tpmi_core.c
-@@ -762,7 +762,7 @@
- 		if (copy_from_user(&clos_assoc, ptr, sizeof(clos_assoc)))
- 			return -EFAULT;
+diff --git a/fs/efivarfs/super.c b/fs/efivarfs/super.c
+--- a/fs/efivarfs/super.c
++++ b/fs/efivarfs/super.c
+@@ -96,12 +96,13 @@
+ 	storage_space = remaining_space = 0;
+ 	if (!sfi->mount_opts.nostatfs &&
+ 	    efi_rt_services_supported(EFI_RT_SUPPORTED_QUERY_VARIABLE_INFO)) {
+-		static DEFINE_RATELIMIT_STATE(_rs, 2 * HZ, 5);
++		static struct ratelimit_state _rs =
++			RATELIMIT_STATE_INIT_FLAGS(_rs, 2 * HZ, 5,
++						   RATELIMIT_MSG_ON_RELEASE);
+ 		static u64 storage, remaining;
+ 		static DEFINE_SPINLOCK(lock);
  
--		if (clos_assoc.clos > SST_MAX_CLOS)
-+		if (assoc_cmds.get_set && clos_assoc.clos > SST_MAX_CLOS)
- 			return -EINVAL;
+ 		if (!__ratelimit(&_rs)) {
+-			ratelimit_set_flags(&_rs, RATELIMIT_MSG_ON_RELEASE);
  
- 		if (clos_assoc.socket_id >= topology_max_packages())
+ 			spin_lock(&lock);
+ 			storage_space = storage;
 
 base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 -- 
