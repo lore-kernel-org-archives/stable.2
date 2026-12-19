@@ -1,70 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.138.187.110
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797661473;
-	b=jVAQXImNZL3fgp2JvxyUb04hKBxsjQL5eZCkvimaAqk9qON/JKOa6QI1YwSbu7kZPExZ
-	 mzmuzqRZdF4yvhXu7pthOPbFp441a9Vpz5i79KPJtRZNcfIEsTeGL5yMBm5ddTyYOFtWm
-	 4858S/Co5JZ9mae0yEzUk7ER5rxjbXpO8P6W+uywneBj0050X/94yZumoXELpitLbGxDl
-	 +4rsS20A50GVW/94RLYFaQSc9fkQ8GdQmZcoDi5h2wfcx25vapHLE6MpE+oyc84R9G9nG
-	 lnUnl4c7s715Teslv/mpLD1Ad9q8PcfsmleP6GzI1iV/qvgR098cdDxIODOrC8Gza5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797661473;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
-	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=cNBlt3S1zI8ayf4ykdC+aUWZcD2dTR8lFVmmRJ8LKsI=;
-	b=0WgU1+MZcYlR7wRKKzTU7+mQGDSQSU00i8dXmGCt4lZgB+taj12/DrpI3e9zPT0azNlL
-	 qChWbkiUuKlgpeWBcZPk/HRsRTD/A6WiXnDyBle1DqwCW7ZfY1adZ0CNzVlnKVfOMSjuq
-	 fphfIOIqtO1uQ4UxAD1rKSkyD7dQUIcMeAr/XxNSejoOVMnzL1dMA4rNUJGA7v+7KJnFA
-	 /TfWKu65JEPJAk8a/d8AxQFoYNqJsykQiKli9548wWKzsftm0XO+ur9gV0sAxOtvOgr8E
-	 ZrJc/Ro958Cjg+OV98yIiBRv8J9H1CU9ufbiYU8WY85wCf+7s59qIeyMltYGBG6K5gw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=168.138.187.110
-Received: from sgoci-sdnproxy-2.icoremail.net (sgoci-sdnproxy-2.icoremail.net [168.138.187.110])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A6F51606A32D;
-	Sat, 19 Dec 2026 06:24:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F51606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797661793;
+	b=XwGHrk5hRElKPIkv8uQB7nwY6RSxISez96Apr5iXIwCDVExg3Ko4WFurBIOEmcirjH5/
+	 wryv89dkIePvAh3bth0uzs/FR1q10u18ThHW2pPCYxBMUH2NPZsA8swiU/bPncNv9b+ZN
+	 PBjkkW3QmLnH78WqBX9PYpSStz7Y01s/q0wEE0+KEsk2BeRpCggfp9bmav6WxJsVPFrPX
+	 8scSCR7oTJ4ogIn4oiFAjRyRlrtv5kSKN1e6xoqDNyXtGeQGzxCIH63Wz0brVMlOATFDz
+	 RkvBkPkwsLsYWhbbFHlDNV91Yd6waLughCome4XOnKqrmOvjJatduzX/0qN0y7EwwrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797661793;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=0ZWLZ8utAR6NuWMqFz9UTiB5JGyX9SrttLn6hZwK8kY=;
+	b=n/FvdagwInYm33gCyYrmfYIBL3CgPaIKNXZNTR4CLYeZvl1rdT8ww+++qnKpbHE3Td7m
+	 Sbs7zugfmVQL22sQCsvvlp2M8ZbXxHTyNOauj6pV9rP0OVADD6NlP4Uxr7J1JclP3iLhW
+	 T8s8rEi7RQ16n/RaGnRxuigcFXBnxGbJOo0CKJ3atEQ//+/jb3SpcGrb828R/eWI+TLEl
+	 A6yEoqxHI3jE0CN+zDSwjVAY7ySg2rga+jVa+QRk1rTUm8MtqCTa/XEW8azv9TSj0EUyZ
+	 q31uoBy1M2gMPusf/4rYXayXDDbllcHSzrzGWHaMS8OdFPg1Wt2ORQogU7DAKtf30EQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BZNGgyfE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B16ED606A33C
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 06:29:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B16ED606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BZNGgyfE
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-680c5f45206so1831094d50.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 22:29:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797661792; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Wf8AUbAuYnDGuW0/648hK+Vt5UDbdV/dGp41c75/qiicCFNVhy2ukjGnu+nk6dm2Jc
+         16NOON9F4Z9Nfn6lPgNCzcOse3hCXTLsNOqHYurjbqixhl44v6C4I1Y1JP0Y0mWMTKaw
+         tz2WPk6Y9qkAeZZK6kMuu0shUru89fELG0s+4qrMdgqdxYRnoeQaL6iXst7IYuyvfbvP
+         7/83WNq+Y15G/s9XD9b+sKOFkWsHiq1lCyKPRjt+klLOBAaBCDaUQNcB2958+7ayk84T
+         tLhLO4ipX/eg7R/wf3CHmyXcq0fUqK0OLrkhF2l6KMjw/3QRxYm2Rj8kx3x5NZwhcVoV
+         bqbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=0ZWLZ8utAR6NuWMqFz9UTiB5JGyX9SrttLn6hZwK8kY=;
+        fh=5T/rN+pVTQ8Zc3ITnAoHrmOS57jVTcOnRzH1fZjKpzo=;
+        b=bapXnpLu34plHWb8n1eQf48EaiV5OAgovDtiMNOAGUpvnelCFw5CLrUtCvV96h5OCx
+         uXX2V/eDrgj2+HCdSE7c/aWYDKSCFBPQIRnT8xvd/2AHYmk3G42pq0m7wWXCTrdRXHdM
+         jXHY7QqkEVhzLNtqJuxXLixmdh4gh2nMINqjy2nvb3I6ValVA/H0cJ+SZ07nAx38bSx/
+         GZS3gpwbujOk7SQEOJ6IKPZGiHYB5eL1OaTAuim+L1jtL00CXdBRexyBuobiFKAhbtCZ
+         +ASAb643Ye/C4LWYB9qnxqlHKLMHOgKHOd4Wd4krH830SPsW7eNH3uewHA29h6vZyury
+         QKzA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Message-ID:Date; bh=cNBlt3S1zI8ayf4ykdC+aUWZcD2dTR8lFVmmRJ8LKsI=;
-	b=Oa00hEtGoFpKfQaM6xxubXxPtTtjwZoN+88a6Rni+dKVgVqus3v7AS1WVKxX+t
-	keQPglL3LS4aD/JwjNuNhsxlr8AsiX64VzaPCOQbvrvTH/qBuvYUY6vpgJ36JwW9
-	jIGBWhbieyvsmUdSOWFsbhBm8bdmCvJcMFQZ8I0A2iu0s=
-Received: from [127.0.0.1] (unknown [113.200.174.23])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBW3gAXIyZrK9UDAA--.9632S2;
-	Sat, 19 Dec 2026 14:24:24 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-    stable@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    Bin Yu <byu@xidian.edu.cn>,
-    XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] media: marvell: cafe: Manage the sensor clock lookup with
- devres
-Message-ID: <179764594236.5948.390117952760919402@stu.xidian.edu.cn>
-Date: Sat, 19 Dec 2026 10:05:42 +0800
-X-CM-TRANSID:BrQMCkBW3gAXIyZrK9UDAA--.9632S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGrW3ZF1rurWkXr47uryfZwb_yoW5ZF4UpF
-	ZxWa4jkrWUXr4jva1DXa17ZFy5KFs3Kay7CryIywn3uasxCrZYyFW8AF1xXFykJrWkZa1U
-	t3WUt3WUWrWUAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBK14x267AKxVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2jI8I6cxK6x804I0_JrC_JFyl8cAvFVAK0II2c7
-	xJM28CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE
-	2Ix0cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjc
-	xK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY
-	6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr
-	I_JrylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxG
-	rwACjI8F5VA0II8E6IAqYI8I648v4I1lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r
-	47MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_
-	Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x
-	0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8
-	JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIx
-	AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VUjzBT7UUUUU=
-	=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUMCWslR4FJoAABsh
+        d=gmail.com; s=20260707; t=1797661792; x=1798266592; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0ZWLZ8utAR6NuWMqFz9UTiB5JGyX9SrttLn6hZwK8kY=;
+        b=BZNGgyfEjOwEEIuudbDPPOOyJECpe0cpSbEEZYE/t2d7Y369DeME1PUFHAbFIFVdzd
+         usm/m4bffSBEa0qHivoGwVP4ZQKMHk9Ab4xIl6qpa4qyI0vhs7PJvpexYc9NlO6/3Dro
+         EuO2uYRRVOzbCIO+AJtaGMBywXZ/ZiKlpSYOMzP4BoNwQcKuPFxc8l2U2ncHnrC/Uj75
+         IYIgOFYUuRDmby9sr+D34LACxwFdTrSez6iE5mjDd6z7BDlghs5xD6cm01H/hhpK0KeX
+         p67F+txYS1q4sTYOzpekhCse9CiY+GqqtH4rH48i2+1RjTHpPbE+5atWGHv3NhYASI04
+         vyjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797661792; x=1798266592;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=0ZWLZ8utAR6NuWMqFz9UTiB5JGyX9SrttLn6hZwK8kY=;
+        b=YDzVzbgNelQAzubH0IxwSiCeubQdeGShO1slbe9SZk3Nso2NE13U9OhPKvv6NWRV+j
+         nWoad1A0tj2mUyQjBwIjyq1v6jTQPBK89uwWOaJ50vAg7DXT++Xy6ETsSrJnHm0fbUdk
+         kUWABSZysqwKoFtw8ffNRgjG13waQOfQz7Etg/q0MZ8xmo9i+YJMR+ddloaF0hUXhmdt
+         iYz3mFpvQdpNyuPtE7FkiDCI2SSHwfxk2GlzT5XAuidTvUeuRrHnON5iY4xU0ZdgNp8z
+         saOCwbHF09hOFCl1xoyu6glAS0Rn78YbrdSNAXJYOMRiQQZ1PMXkdRxn0OATBssPn94x
+         9Imw==
+X-Forwarded-Encrypted: i=1; AL+hErHhI8YZZimWuk3NqPT0F2hQkZQcz23l9ekMEqf+SN4UddRos4awb4IEQPXGw+qp5PX4cx8xMgw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOCtRoyUuJsHpgqHjyo4EEICbjwnkxdJG6uQyW3Pyi4hjGHqEZ
+	CWpK78jGGkBcFxAbpbZGBRFXVceHG34lMSfhf+b5Yw7yfnTOfIZSIjxHKIi5Y4tSBEYFVHRgFFp
+	0AVF6LgJlHt2UAZVtp4aQpmy4PEgFZNE=
+X-Gm-Gg: AZFdTZcYYdaDiCyDegkKJpwXXE/5CCR1Ka/+9olymQLTToEg6pa2ojIiVbqFN2AFjmM
+	XWL8/snnrgKZG7AoQZFfLZo3+OdZGaZhYXltXkTF4YIS2Jc0fIDZsIJjGPHx0jBX6fUYaBnulxV
+	d/NItvGRAcn2fTQcN5u1z6dR6VW/t1bFu74ng06DGsV6O5BIMI63U+EkJVkiS3iB7NGQwG1Ryvy
+	dx/hVsbG8cNZ47Nzwv/Q3YXIeLiWlbSe/Ysx47kbhxXE2h5bbQgdmVv/mzNMKYndfZEgufUs1RH
+	6xckv/DPTqudeo1yVTJhxoXdwKt9jVmTYi2E7YhzK0HsTsaK5nrHQfzcjaJ6/gRZ9jgcNnxygJw
+	YYIfHAGAjEHhwxHEhh5bYZRnTzfh37rDXZs/IUrGD12LVDO5eVq4gty1s
+X-Received: by 2002:a05:690e:13cd:b0:67d:d80e:bd7 with SMTP id
+ 956f58d0204a3-681d9f96e41mr203461d50.95.1797661791798; Fri, 18 Dec 2026
+ 22:29:51 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,96 +102,124 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <20261219023133.45-1-ndokutovich@gmail.com>
+In-Reply-To: <20261219023133.45-1-ndokutovich@gmail.com>
+From: Roman Rus <rus.roman@gmail.com>
+Date: Sat, 19 Dec 2026 01:29:40 -0500
+X-Gm-Features: Aa3M54rvEw5o0ujrnw5sbuxMguRBgsbGzFBAZkGuhATPBqNCRW5eB2WLCXrIRfg
+Message-ID: <CABJonzb9P2sQ9gOPLV-A=bonpd2D+d1kRqNyh_9uR1J647DH1Q@mail.gmail.com>
+Subject: Re: [PATCH] netfs: Retry atomic copy after source pages are reclaimed
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, netfs@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-cifs@vger.kernel.org, 
+	regressions@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-cafe_pci_probe() discards the lookup returned by clkdev_create().
-If sensor creation fails or the device is removed, the lookup keeps
-pointing at the clock hardware embedded in the freed camera.
+Hi Nikolai,
 
-Register the lookup with devm_clk_hw_register_clkdev() and allocate
-the camera with devm_kzalloc(). This drops the lookup before the
-managed clock is unregistered and frees the camera last.
+Sorry, not a kernel dev here :)
+Tried to run some repeat tests on my proxmox using the same
+`7.4.0-rc5-cifslab` kernel, with and without your patch:
 
-Propagate lookup registration errors. Initialize the file handle
-list before sensor setup so mccic_shutdown() sees an empty list if
-probe fails before video registration.
+| Result | Unpatched | Patched |
+| --- | --- | --- |
+| Data written | 4.28 GiB | 4.30 GiB |
+| `EFAULT` | Yes | **No** |
+| Retry branch triggered | N/A | **36 times** |
+| OOM killed | No | Yes |
+| Full 10 GiB copy | Failed | Incomplete |
 
-Fixes: 81a409bfd551 ("media: marvell-ccic: provide a clock for the sensor")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/media/platform/marvell/cafe-driver.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+Will try to get more details, but Codex is refusing to do anything,
+considers it cyberthreat
 
-diff --git a/drivers/media/platform/marvell/cafe-driver.c b/drivers/media/platform/marvell/cafe-driver.c
-index 22034df6cba9643f27b322efa78ee3b8af42d58f..9346898c1ebe8062e7d891896147abb0879e2a06 100644
---- a/drivers/media/platform/marvell/cafe-driver.c
-+++ b/drivers/media/platform/marvell/cafe-driver.c
-@@ -480,18 +480,21 @@ static int cafe_pci_probe(struct pci_dev *pdev,
- 	struct mcam_camera *mcam;
- 	struct v4l2_async_connection *asd;
- 	struct i2c_client *i2c_dev;
-+	char sensor_id[I2C_NAME_SIZE];
- 
- 	/*
- 	 * Start putting together one of our big camera structures.
- 	 */
- 	ret = -ENOMEM;
--	cam = kzalloc_obj(struct cafe_camera);
-+	cam = devm_kzalloc(&pdev->dev, sizeof(*cam), GFP_KERNEL);
- 	if (cam == NULL)
- 		goto out;
- 	pci_set_drvdata(pdev, cam);
- 	cam->pdev = pdev;
- 	mcam = &cam->mcam;
- 	mcam->chip_id = MCAM_CAFE;
-+	/* Probe can call mccic_shutdown() before the sensor binds. */
-+	INIT_LIST_HEAD(&mcam->vdev.fh_list);
- 	spin_lock_init(&mcam->dev_lock);
- 	init_waitqueue_head(&cam->smbus_wait);
- 	mcam->plat_power_up = cafe_ctlr_power_up;
-@@ -508,7 +511,7 @@ static int cafe_pci_probe(struct pci_dev *pdev,
- 	 */
- 	ret = pci_enable_device(pdev);
- 	if (ret)
--		goto out_free;
-+		goto out;
- 	pci_set_master(pdev);
- 
- 	ret = -EIO;
-@@ -555,8 +558,12 @@ static int cafe_pci_probe(struct pci_dev *pdev,
- 	if (ret)
- 		goto out_v4l2_device_unregister;
- 
--	clkdev_create(mcam->mclk, "xclk", "%d-%04x",
--		i2c_adapter_id(cam->i2c_adapter), ov7670_info.addr);
-+	snprintf(sensor_id, sizeof(sensor_id), "%d-%04x",
-+		 i2c_adapter_id(cam->i2c_adapter), ov7670_info.addr);
-+	ret = devm_clk_hw_register_clkdev(&pdev->dev, &mcam->mclk_hw,
-+					  "xclk", sensor_id);
-+	if (ret)
-+		goto out_mccic_shutdown;
- 
- 	i2c_dev = i2c_new_client_device(cam->i2c_adapter, &ov7670_info);
- 	if (IS_ERR(i2c_dev)) {
-@@ -580,8 +587,6 @@ static int cafe_pci_probe(struct pci_dev *pdev,
- 	pci_iounmap(pdev, mcam->regs);
- out_disable:
- 	pci_disable_device(pdev);
--out_free:
--	kfree(cam);
- out:
- 	return ret;
- }
-@@ -610,7 +615,6 @@ static void cafe_pci_remove(struct pci_dev *pdev)
- 	}
- 	cafe_shutdown(cam);
- 	pci_disable_device(pdev);
--	kfree(cam);
- }
- 
- 
--- 
-2.34.1
-
+On Fri, 18 Dec 2026 at 21:31, Nikolai Dokutovich <ndokutovich@gmail.com> wrote:
+>
+> netfs_perform_write() faults in the source iov before grabbing the
+> destination folio, then copies with copy_folio_from_iter_atomic().  The
+> faulted-in pages are not pinned and can be reclaimed again between the
+> fault-in and the atomic copy, for example while waiting for the folio or
+> under memory pressure.  If that happens, the atomic copy can return zero
+> and netfs_perform_write() returns -EFAULT when no bytes were written in
+> the syscall, even though the source buffer is valid; retrying the write
+> with the same buffer succeeds.
+>
+> This was reported for CIFS buffered writes under memory-cgroup pressure,
+> where the write fails with -EFAULT after several GiB while the mapped
+> source buffer remains readable afterwards.  The bug was introduced when
+> netfs_perform_write() was added in v6.8 (c38f4e96e605); 9p has used this
+> path since then, while CIFS only began routing buffered writes through it
+> in v6.10 (3ee1a1fc3981, "cifs: Cut over to using netfslib"), which is when
+> the regression appeared.  On the unpatched kernel the same race can also
+> end the syscall as a short write.  The failure is reproducible on 9p with
+> concurrent reclaim of the source pages: write() returns -EFAULT and a
+> retry of the same buffer succeeds, so the same mechanism can explain the
+> reported CIFS regression.
+>
+> Mirror generic_perform_write(): on a zero-byte atomic copy, unlock and
+> drop the folio, reduce the chunk size if allowed, fault the source pages
+> back in on the next iteration and retry the loop.  Only return -EFAULT
+> if the source pages cannot be faulted in.
+>
+> At the minimum chunk size, retries continue until the source pages stay
+> resident or the task is interrupted.  Each retry passes through
+> balance_dirty_pages_ratelimited_flags(); when that does not return an
+> error, cond_resched() allows the task to reschedule.  Signals are checked
+> after acquiring the folio.  A genuinely unreadable source still returns
+> -EFAULT at the loop-top prefault when no bytes were written, and partial
+> progress is returned as a short write.  On the same base kernel with this
+> patch applied, the 9p reproducer completes 2048 MiB without -EFAULT, with
+> the invalid-buffer, resident-buffer, fsync and readback controls passing.
+>
+> Reported-by: Roman Rus <rus.roman@gmail.com>
+> Closes: https://lore.kernel.org/regressions/CABJonzZYerAPD02qvdDUh+RJBYeL7ps9M6p+cBRcC_F671auYw@mail.gmail.com/
+> Fixes: c38f4e96e605 ("netfs: Provide func to copy data to pagecache for buffered write")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> ---
+>
+> Roman, could you please test this patch against your original CIFS
+> reproducer? I reproduced the same failure mode on 9p, but have not yet
+> confirmed the fix with your CIFS workload.
+>
+>  fs/netfs/buffered_write.c | 16 ++++++++++++++--
+>  1 file changed, 14 insertions(+), 2 deletions(-)
+>
+> diff --git a/fs/netfs/buffered_write.c b/fs/netfs/buffered_write.c
+> index 42ca521fcad3..cab03444b9d5 100644
+> --- a/fs/netfs/buffered_write.c
+> +++ b/fs/netfs/buffered_write.c
+> @@ -368,6 +368,20 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
+>                         break;
+>
+>                 cond_resched();
+> +               continue;
+> +
+> +copy_failed:
+> +               /*
+> +                * The source pages can be reclaimed after the fault-in above,
+> +                * e.g. under memory pressure, in which case the atomic copy
+> +                * above can return zero.  Drop the folio, fault the source back
+> +                * in on the next iteration and retry instead of returning
+> +                * -EFAULT.
+> +                */
+> +               folio_unlock(folio);
+> +               if (max_chunk > PAGE_SIZE)
+> +                       max_chunk /= 2;
+> +               goto retry;
+>         } while (iov_iter_count(iter));
+>
+>  out:
+> @@ -384,8 +398,6 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
+>         _leave(" = %zd [%zd]", written, ret);
+>         return written ? written : ret;
+>
+> -copy_failed:
+> -       ret = -EFAULT;
+>  error_folio_unlock:
+>         folio_unlock(folio);
+>         folio_put(folio);
+> --
+> 2.43.0
+>
