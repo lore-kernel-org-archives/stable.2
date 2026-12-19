@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797686568;
-	b=aIFHtX3a+id+4XC7/x2Aq6HdA6F5PCtjVcQoAczG1TuVSxH++dg2+281gzUSEj3TZaro
-	 b7DPowRzZzgRjAk82zm+gmy7KkWE4XGP4S5j9ww8GCIDvfU/Sj//AcMA7D906oKmFdM+M
-	 +IYhjFKIl9hKArVRglk439V5HrJAnlc+TsyVGmx3jiparWUcA16TvkafQgpxiG06UE9gx
-	 TosiO/v97rV/2JBTTImrQnc0NwJSaTHc4aOHzvvEu2Dn5gYWT78f4WJynajTpNVNKSKDh
-	 qotbgs0giJwz1pMhKIMufmBHTEi7i2kYiJCqsdXegXH4DcpyJA6/jotdaTH9Bsr0HHA==
+	t=1797686571;
+	b=ZLUmve7NddGcFnUn2gakPBrKoQPt2iQcogTgY9ELvaXHxZPThaw0G8Hpd/ZqkC4lPXwq
+	 aJ/SC33KYTUFHBnUVjXcYN62byNd8Qt9HF9Y+DKVjfCkTrofkl1eB6Q7XI+owDGObfVXc
+	 trHxvWq/29Pj2Oah8LI8YuUJQUkznSZf+fH0fd6Yq6PZ09sKHX3QYjeSrElcKWo12hYHR
+	 NbiCW3kBW7TKVjUjDJknZjt/uGGBAws2qcEvZDvu5lAW3XkhLXErlxyIpcqdtOfYbIWA7
+	 8Du7HrVy9TK2teLQvVjK9nhTVR9rj9T8TihI/VzRjGzPfAID+m0yMUa0tUa8ZyxpbgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797686568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797686571;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YR9bP6UWI9oBYyCUd+uwhTs3YUjCGNzCPkf8hC36iHY=;
-	b=nen/w+RmbnBvuoZDlzsnvYKbIhw1nbOxji2tFsZpAcGZ7o//2HIOGnwpH5fuNog8c0c+
-	 MpwBg0IqTo3oOZ70QemRulic3+NBHfUV3TMxVenMV32mCTsz4GzQol0NaW0WoPPpw4xhI
-	 G5Hf2YY7sf1XJwKpUg9VeMSCrrAs1Q/+Esntpymjfk5oWidyrhY6yRiOi0brwatl7PYkg
-	 HoHr7x4wp5Ds/JA7MbVkNslW/8yicBwj48a9m1Nn6BI3KNz13hwRmrankZQdfrKlAl8d/
-	 0nlr0xPw29Z54FKk8BZApBZ8SY76Det0gMqlh70dSoHG5dMjP5hJBRaddHcLpaY62tw==
+	bh=+1Jl6hijo88xUnAnigxonEXb/wfwoxKzA6XPDi3cbj4=;
+	b=OVp4tUpYHnjSOdTCVIbG8lq1UkwAnftgOMkIICpVPW7TQGZ6Gg3LQJdyOBoI/aw2dcFf
+	 G+IH2OP/I2MFwr5yeM0Pz3675MH3ZzxEMoBvUt6dPatfu5q94CF5aRS1jffTqDgDkYdtE
+	 ennNNwY0cKg572a87ZGM979c+00Z5jW6OAF2fp52E7JQXJs9UKXi9p4S43MwWlLoVN+vV
+	 oKOL5zDGbWHn6BHxIvI+wXdCs/6K0NjWz/w72DHBj38p35b9sRcIiPOVfmfuh8MuihqwO
+	 ie78U7YaoNOjxlYsLVSvtbWTi/PiXmMEHk2+wc1/X1i/IUFko+UVLF0/T7A5TZLwqBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wBhvAKN+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VQMYzWbb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCE3606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:22:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69030606A333
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wBhvAKN+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15EE1F000D9;
-	Sat, 19 Dec 2026 13:22:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VQMYzWbb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84BC11F000D9;
+	Sat, 19 Dec 2026 13:22:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797686567;
-	bh=YR9bP6UWI9oBYyCUd+uwhTs3YUjCGNzCPkf8hC36iHY=;
+	s=korg; t=1797686571;
+	bh=+1Jl6hijo88xUnAnigxonEXb/wfwoxKzA6XPDi3cbj4=;
 	h=Subject:To:Cc:From:Date;
-	b=wBhvAKN+rwRm71Ex8lmBpfbzhmH5l/oIpJVYK4K1BQ+LV4AlbbhicfaEDCugh6Khb
-	 J83pO0wSeD0v4vsIrgmpVmohf0JhytOcRuhl+lcElc3MgHXz8T0M4n7KMbGq1iiswZ
-	 kYFJMK7wMOBEncvc1oGtL1qIyWODWNtSbZQikuQs=
-Subject: FAILED: patch "[PATCH] s390/zcrypt: Put the opened zcdn device in zcrypt_release()" failed to apply to 6.18-stable tree
+	b=VQMYzWbbgFhFV0pNwzlkSEejZLQ5UWD8VitX9DyTmLUstlCGBoZVxbj4RryI9ob7J
+	 5sDQlRW67enw7fTBRiC+kHhYDTHX+ARlb5zVg70ilk08LQ+1mtk6KWO+1JFPSfkCYg
+	 Ep9Xe7SxfIryWWbwVP20Nxr/D0XEdP0+D7C6D5LE=
+Subject: FAILED: patch "[PATCH] s390/zcrypt: Put the opened zcdn device in zcrypt_release()" failed to apply to 6.12-stable tree
 To: yigejiang86@gmail.com,agordeev@linux.ibm.com,freude@linux.ibm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:13:44 +0100
-Message-ID: <2026121944-abrasive-scandal-cbba@gregkh>
+Date: Sat, 19 Dec 2026 14:13:45 +0100
+Message-ID: <2026121945-hammock-neuter-67c7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 1624c4127d3a9e846cd1fbf5afcfc48b90453461
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121944-abrasive-scandal-cbba@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121945-hammock-neuter-67c7@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
