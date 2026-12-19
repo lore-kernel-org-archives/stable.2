@@ -1,50 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797648538;
-	b=unB5mkVHDk0ubX6qsxuOJKWj/6pAR5ZeQ27HH81aPu6u3zlepsi4zJviiLfkE0yvYVbf
-	 4WMYXxBjaIpreWHav3jmX2qoMonjpRwZ2j0/nGCOZh17/nWPQhQOkz/hmOpyq8PpKHBSa
-	 DHIp1C3fNO8gM3NQljO02Uyon102/7xxpDhvpqSA4YftKceCKEc0x1XFra4hOIx9BKGce
-	 fFcZw1P5CF/T13336M6aQJD7lKSUoKxoEb7VDzDC1S6/+XFZMUa01Re6ta2xDBCHten9V
-	 PK+d4hrU7XZEj8c6KGEiz2gQmy55YMmjhDJgTNh3RlwZUGmwXGWLrQUfmxbMwTdTowg==
+	t=1797649562;
+	b=zqMxuL4cm9kWyrGQIove500zxADSQo1xiW+zNjYLcoUig9TQNBtjpD0dtIFUytBEZqlG
+	 jV+tUWzJBiqMu/bCUsXZWxvKKS7+8h9BTtCKKZRam92mYDHWqfqRXILo65HLKeUHgmJi/
+	 uW/6nZhhJLaQjyrgWho245dBarB8FWaJ3Y42TketFiRGnL8tcMKtatTVudjiQzpTpmNTF
+	 CXPWUUoMlFrUl4vRqvJ91ZM53PqwfCWSld7VLqRJGGT/Ea5n2GcrFRqmWlk62SqOe7MSI
+	 xeZ8kGU6Im+620tpcIKGl//iL/zcThY2uEG+KvhHCAAplsg61y+3/KVSHPD7q8DJpBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797648538;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=c8Gvi0MLqCf7DyqXh0qd90eVAsk17fofzhBudCpyEhw=;
-	b=LGwSzWRj9em9IkLKyu2j8b3G0/1Gy5jSU4olLO7xXzZr74qKyw2gwcK41F12F3LNWo+w
-	 V1fL+rGA5wZfysb0tDEbTANLGYn5iujgeGFx8q7rSYWdsWV6tfN9Hj3gjvBWP2yKOnWMT
-	 TcGnjtTqkpLNYgzpS8Te1WERwFSX/QnbtNH9WDkSKlRTyHSai8bviKgF+W+PQqK4Q0vSq
-	 rcsLXA8hJ3PFV0dFOiNE+UvK/IjOVFQWrAqMNdl/NhwDGvAG3LVCrqliNH2LFRYV8IBNw
-	 VPSBwoXk9ELZG71jyQoJa6CwljdALzkDhTrXU8k7oVvrom1jK9hdQ0a3Lw0CGi3j0MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797649562;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dAy0zAR91CJUCOCHRv5Ps5emh2Zu47M6vThEsq8EUTE=;
+	b=bd859Oe8VD3viigq1PX1d/GOoa/8fiCwpR5gMu/UiFPP9UE7ONPRMxbJeE5D4dN8RaS+
+	 CBY6NhlLwdKWGGQKVug42AcESl2ibz+AZXrGc1PrJ0w+b5Bbz3S8aOmN2qejPllGr1yJe
+	 P/ET+kgSeCEbuV5ZX07hpjDhh2xhz/G4X6Wc8qObIZnS/EgKs3obCxKcKqIWXG8pbcBSe
+	 T6cPgr9J2kbxdoY8Fl3Hio7vDgkUtDDUZzJZ8v6RhKGBI1ljOT4zbzgaeYIqWOv0b0B66
+	 3QjT7xJgFoGoSHGkAhFPhxlA3aic9WNpDcoTaEBXCxcaD0mWGxVybFIUP2VInPmpqMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JrpXuGK6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZcAb41y;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40BE2606A32D;
-	Sat, 19 Dec 2026 02:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC6B606A32D
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 03:06:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BC6B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JrpXuGK6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E651F000D9;
-	Sat, 19 Dec 2026 02:48:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZcAb41y
+Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b965bdaf18so676550a91.0
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 19:06:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797648537;
-	bh=c8Gvi0MLqCf7DyqXh0qd90eVAsk17fofzhBudCpyEhw=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=JrpXuGK6It/YRu6aH597nnGCFB2zGxVcyItrOEwe2WOqH1kcHaavrrWSlXCUlOqHi
-	 CzDzA9nnUCG2mQqODKnxfQ3ruoBfM6F3Vg+Y1sJwWIvu9FrFXi5+xZTV/3IB4BtJj7
-	 kxyyNVeZ0dKtYr7wj41VrbcTZ3AJPW/7AZ9IEspQ=
-Date: Fri, 18 Dec 2026 18:48:57 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
-	jlbec@evilplan.org,heming.zhao@suse.com,cucdylandeng@gmail.com,
-	joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261219024024.495494-1-joseph.qi@linux.alibaba.com>
-References: <20261219024024.495494-1-joseph.qi@linux.alibaba.com>
-Subject: + ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch added to mm-nonmm-unstable branch
-Message-Id: <20261219024857.C9E651F000D9@smtp.kernel.org>
+        d=gmail.com; s=20260707; t=1797649561; x=1798254361; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dAy0zAR91CJUCOCHRv5Ps5emh2Zu47M6vThEsq8EUTE=;
+        b=zZcAb41yhUOl5wsGBJXg49AayzOcgEUif5mFEdYjCZMncog1MGL6mppPLEgZvHQuy8
+         esK2TYJJ5Qx9J43Ra81CGUw2J96YM3+jOUC7eu6c9blg4pAWUTb3pNdmlsjNQUTRpJSJ
+         7qOsKSraBourIGgOQmyL+oPmVwcQCQxgFEsbVLex+UUt1OmlroRC/K5tvoormHdOBYIN
+         Z5Neq9kT5dKoVdsUdbo9D4I+EZTL/cdHmQAqNQKl5mYZiQWj9X52VvmWTiNuzzHOBQJx
+         05WZOzWIX9S5SC+fkZh4LxnQq+PekNphW8PhNABn6f7DeiWhAboTA8G+4mLalm1adSos
+         kmYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797649561; x=1798254361;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dAy0zAR91CJUCOCHRv5Ps5emh2Zu47M6vThEsq8EUTE=;
+        b=fG6T5nR8IRgwsZifPdkAbMt3gg5VoOfzRQe3HuNKZawct+l1+Zk2uY464570C2SdEK
+         JyrXUq0JiOIIMcivhh1wpRzjN8QPLI02KvIztvD69VyJuprvU8Uu4NmHnxJEFWJLTNsu
+         1Cs/s3OT7DOD/cxMddnEDURU60L8efnFxncPAZyV3eMp5OVtZmSWWVxO9uAhZ/e8H0Jo
+         bFcQMhjtJ07QB+O6n0BFLvHj84wloxkqUPnIYU/MT7nQmI1UvuDXslp/cKznvrpTkpwp
+         njdPQdCqdgXUsBPB6hhuFOP8GYTAOkdsGCmjvo6CLWNt8Z0j6Zi6/R7N3YmElF3tLLfS
+         lFjg==
+X-Forwarded-Encrypted: i=1; AL+hErHrxda6cQMJukyOMdEi5qcmD6uAmzVXJFTBsNTBt8bECBIzSKA2vSoE6m3l5kdqYV4Iic4qJ8U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfpvhUBJ8aYlH1vTWf9Y+JxXhMc/q7AhqMTZ12e9xY6Iw4lHSt
+	Ac2I6ptDLXKnGbSwioDbEszgBU7QURTxUMGBieglPu2e/vXQYhJG4WSS
+X-Gm-Gg: AZFdTZcc6Dc4SwPc8I7ybeGG8iigm749/co6MrwuG+5NrU0l0Y8ZbfG9j2G9ErmRNt+
+	0iqjsoxSiKX4ryT0ERjHB5TLhGwmpsIQvh398WNB7ueV0L+dS/HprkaSNO3iBY6z5qWrGLlD3Tk
+	nG/SPojXr+GSYWNldyALhDvwA3KNZzBTfNhtA2ufL4XzRHYcRO0Ipo7bkazGKR84o+4S7RWBASC
+	85u5rcsLy6MFOKOKu1ZM6Jl3WWra3c6v3FnLWraFfCz4E0Ur7b5J+UuptadpMqcNpV5OWVcpPN/
+	8HXsNlP50AdKhdO7vm6wupGN1Wv00HqO/ZQej9ZGVUPZmB4+5oO5veAZ3KTSonhfEjYcOipaomn
+	/FGh+S15j/a+J+SCTYfLD1ewZFNfxAdprPCExPzNvmV90KgMAMuh5KrWDKVDerv3QoQvAv78C7S
+	JfgRxPnRWoacct7X6gUlA6TqU+RQSSjZ1uFjPD3cnsgq5uqqXk0tTDLKobFFnUigSMp9AO+tGDW
+	Q3GdA+L0Z5ho706Dw9fiCWVGa7lIyHp9HQnrK5ZGkZz7gsuskVJQcd0/QLUDLFV5tAQM1rKz3/f
+	GWoDFP/nt5+GnB7RRmYzx2h27FTSY97N43Ton4C2ZI0uUlx6dspe+SaBFM8=
+X-Received: by 2002:a17:90b:1d4e:b0:3b9:730d:678c with SMTP id 98e67ed59e1d1-3b9b3a8baa8mr372531a91.20.1797649561357;
+        Fri, 18 Dec 2026 19:06:01 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm725157a91.16.2026.12.18.19.05.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 19:06:01 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: kbusch@kernel.org,
+	axboe@kernel.dk,
+	hch@lst.de,
+	sagi@grimberg.me
+Cc: hare@suse.de,
+	dwagner@suse.de,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] nvme: hold transport module during sysfs controller deletion
+Date: Sat, 19 Dec 2026 11:05:47 +0800
+Message-Id: <20261219030547.3439736-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,144 +101,49 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-The patch titled
-     Subject: ocfs2: uncache and release quota block on extension error path
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch
+The sysfs delete_controller operation deletes a controller synchronously
+outside nvme_delete_wq. A transport module exit that flushes the deletion
+workqueue can therefore finish while the sysfs thread is still executing
+transport teardown callbacks.
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch
+Pin the controller transport before removing the sysfs attribute and
+release it after synchronous deletion completes. If the transport is
+already going away, leave the attribute in place and return an error.
+Save the module pointer before deleting the controller, which may release
+the controller object.
 
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: 70fbfc47a392 ("nvme-fc: do not wait in vain when unloading module")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: uncache and release quota block on extension error path
-Date: Sat, 19 Dec 2026 10:40:24 +0800
-
-ocfs2_extend_local_quota_file() marks the newly mapped quota block
-uptodate in the inode metadata cache before it starts the journal
-transaction.  When ocfs2_start_trans() or a later step fails, the error
-path returns without uncaching the block and without advancing
-oinfo->dqi_blocks.  The i_size growth has already been committed in its
-own transaction, so the next quota allocation maps the same logical
-block to the same physical block, and ocfs2_set_new_buffer_uptodate()
-hits
-
-  kernel BUG at fs/ocfs2/uptodate.c:509!
-  BUG_ON(ocfs2_buffer_cached(ci, bh))
-
-This is the same bug class that commit 737f34137844 ("ocfs2: uncache
-inode which has failed entering the group") fixed in ocfs2_group_add();
-the local quota paths never got the same treatment.  It triggers on a
-clean mkfs.ocfs2 image with no on-disk corruption, so the mount-time
-count validation in commit b10ef5d2c208 ("ocfs2: validate chunk and
-block counts of the local quota file") does not cover it.
-
-ocfs2_local_quota_add_chunk() has the same stale-cache problem: its
-error path releases bh/dbh but never uncaches them, so a failure after
-ocfs2_set_new_buffer_uptodate() but before dqi_blocks is advanced leaves
-the blocks cached for the next attempt.
-
-Uncache the block(s) on the error paths of both functions, mirroring
-737f34137844.  In ocfs2_extend_local_quota_file() also start the
-transaction before caching the block, initialize bh to NULL and brelse
-it on the success path (it was leaked on every call).  In
-ocfs2_local_quota_add_chunk() brelse dbh on success as well; only bh is
-retained as the chunk header.
-
-Link: https://patch.msgid.link/20261219024024.495494-1-joseph.qi@linux.alibaba.com
-Fixes: 0e7f387bf386 ("ocfs2: Initialize blocks allocated to local quota file")
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-Closes: https://lore.kernel.org/ocfs2-devel/20261218074937.3364500-1-cucdylandeng@gmail.com/
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: <stable@vger.kernel.org>
-
- fs/ocfs2/quota_local.c |   15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
-
---- a/fs/ocfs2/quota_local.c~ocfs2-uncache-and-release-quota-block-on-extension-error-path
-+++ a/fs/ocfs2/quota_local.c
-@@ -1112,10 +1112,15 @@ static struct ocfs2_quota_chunk *ocfs2_l
- 	list_add_tail(&chunk->qc_chunk, &oinfo->dqi_chunk);
- 	chunk->qc_headerbh = bh;
- 	*offset = 0;
-+	brelse(dbh);
- 	return chunk;
- out_trans:
- 	ocfs2_commit_trans(OCFS2_SB(sb), handle);
- out:
-+	if (bh)
-+		ocfs2_remove_from_cache(INODE_CACHE(lqinode), bh);
-+	if (dbh)
-+		ocfs2_remove_from_cache(INODE_CACHE(lqinode), dbh);
- 	brelse(bh);
- 	brelse(dbh);
- 	kmem_cache_free(ocfs2_qf_chunk_cachep, chunk);
-@@ -1135,7 +1140,7 @@ static struct ocfs2_quota_chunk *ocfs2_e
- 	struct ocfs2_local_disk_chunk *dchunk;
- 	int epb = ol_quota_entries_per_block(sb);
- 	unsigned int chunk_blocks;
--	struct buffer_head *bh;
-+	struct buffer_head *bh = NULL;
- 	u64 p_blkno;
- 	int status;
- 	handle_t *handle;
-@@ -1178,7 +1183,6 @@ static struct ocfs2_quota_chunk *ocfs2_e
- 		mlog_errno(status);
- 		goto out;
- 	}
--	ocfs2_set_new_buffer_uptodate(INODE_CACHE(lqinode), bh);
+diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
+index 77469214829d..c0b957d1c30b 100644
+--- a/drivers/nvme/host/sysfs.c
++++ b/drivers/nvme/host/sysfs.c
+@@ -496,12 +496,16 @@
+ 				size_t count)
+ {
+ 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
++	struct module *module = ctrl->ops->module;
  
- 	/* Local quota info, chunk header and the new block we initialize */
- 	handle = ocfs2_start_trans(OCFS2_SB(sb),
-@@ -1189,6 +1193,8 @@ static struct ocfs2_quota_chunk *ocfs2_e
- 		mlog_errno(status);
- 		goto out;
- 	}
-+	ocfs2_set_new_buffer_uptodate(INODE_CACHE(lqinode), bh);
-+
- 	/* Zero created block */
- 	status = ocfs2_journal_access_dq(handle, INODE_CACHE(lqinode), bh,
- 				 OCFS2_JOURNAL_ACCESS_CREATE);
-@@ -1230,10 +1236,15 @@ static struct ocfs2_quota_chunk *ocfs2_e
- 		goto out;
- 	}
- 	*offset = chunk_blocks * epb;
-+	brelse(bh);
- 	return chunk;
- out_trans:
- 	ocfs2_commit_trans(OCFS2_SB(sb), handle);
- out:
-+	if (bh) {
-+		ocfs2_remove_from_cache(INODE_CACHE(lqinode), bh);
-+		brelse(bh);
-+	}
- 	return ERR_PTR(status);
+ 	if (!test_bit(NVME_CTRL_STARTED_ONCE, &ctrl->flags))
+ 		return -EBUSY;
++	if (!try_module_get(module))
++		return -EBUSY;
+ 
+ 	if (device_remove_file_self(dev, attr))
+ 		nvme_delete_ctrl_sync(ctrl);
++	module_put(module);
+ 	return count;
  }
- 
-_
-
-Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
-
-ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch
-
+ static DEVICE_ATTR(delete_controller, S_IWUSR, NULL, nvme_sysfs_delete);
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.43.0
