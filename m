@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797720964;
-	b=ZCP7l2gXIBKxx6vlZNNCZ0L3BTurDl+2UY5oNLENSEFs5bIS1iIGoT5Tqq79l55ZVkLK
-	 lrVp6J8j+Njfvn36nX82s072AfSHnLz8buHPjjDDtsjVoLL4NRoW90QBQEh808S5KBWq8
-	 N2zyFnB4tNuonvNUX+5whj457mj3+f6DfXpikdKJFXSjs5VYesyIcbKqeFw7UXDP74Y+c
-	 mTQUdJpkjbclZNUMSLD/iUfWjo6XGsg4XelaG/pEZHUNCoJNCeP53QvGtE0AW1+gKSP/A
-	 cg1UyU3FE3ov0RoCP4+AVHrhcvyJMUDktGe8BJhL2n7i4Jgh72eEQ3wjeRZSW/ajZAA==
+	t=1797721753;
+	b=CbW9k8xGhSkleQ1e6z+sgndjt/ExoMVkwv+rUeeom5qDKt963v6gxZzlkSkr+SWcCldR
+	 EBoF9MlJQ2bYlFmTxXBwi96OyAzkkI5ZNjqDMKmG94OJiYuGRyIIGmwvhpkwl+rtJAAvE
+	 CI3nTIljIjf0CNoD1MZDwtNhvRuZqPJT8eZvafIEX1WhqJxrVOM95w+l7Yt5vQCmFfbPD
+	 UG/6Q6aCD0W4p/LAu/EWAUvjOprnoO6QwGkaJdm+xH7it3lYWDdMNWZg9Xl871qo4cR/f
+	 ir2J2xqysLIg/zsWAodIiY2Qxm6a+boLxtlDjOhXc2n15i231u1fuQmPDUsuze9lHDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797720964;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=euj/1Y4qAo+HyQoHXYRuG0Z6jeJ+JOjSjmO44xA4CK0=;
-	b=yhRrXoQd5PWkspmxOjKEIgOjY2aGO1my1+rL+Oq0X9gTjBiC5Ir14fmw0BHHvNJXPoMf
-	 eQK7pWAZBzl7wlrorXHpdLgc4mgLS1nooXdve6UEsBUHQzcVG1o44mAZSorQ2scmEZW4S
-	 ZwSjHmr9MM/j47rWGIePNuQUJ/PJ9hC3zrglztZ3SAudhxPBnMYoqmT2MWzxhRJSXHodD
-	 NY1eoOVO3Il+E95r7rZ1cFXNrSDH+GqC1HwEydrqJvNCbNpw38EIM0gKzVSlM3dVeIMHY
-	 orjNbRhENq57PoXOjMQmpi1FI/egO3yeOn+0i28KRJVF48X+9hkCdDfOkQ5vVUBYtYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797721753;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
+	b=gKd2G61aA+mLq943Pvvs5hOf0ZcLXiA7JWD1+XjKfySVv1qYhHmqPUE7CrhMmlTaCtD0
+	 oM1CTPXwJA697BVF8xhDM8K7VeE4GlOIktnsiUqT8vt7ywcYEYyFTXXAq5pyrcOdbdDjX
+	 7Eu0AyvI5CNO6UOVdBMRwXMyK74A8ZRluls8vTiP0TLl3oSaXES/0BcwkSF24Ko0EUQpQ
+	 LbIkv6wGvJJ7AYkSgEiG2F1Ll79U3dos+hPdFrXEYoxzHlcQPvRcl0vuBmh0+IKLje7Kp
+	 4JMpsmWBhfiqyiTFjbRONIocnEh0JmZp25lS7ZXm2NHU7rB1Q4Ik9gVJ9/TTFeb6L7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VyLeLTi/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkydVtrs;
+	arc=none smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06CAE606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 22:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECB8606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 23:09:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ECB8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VyLeLTi/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178C81F000D9;
-	Sat, 19 Dec 2026 22:56:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797720963;
-	bh=euj/1Y4qAo+HyQoHXYRuG0Z6jeJ+JOjSjmO44xA4CK0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VyLeLTi/xSU769OOScRax7IrZdCH0C2k+eR4epP9pPIiyC86HVogBdE7eVcz55BVW
-	 NGbeknw6l+gwvywt+RORqO2iBYK68k7i7eWObXrLtt0mCVedyZnmb/Xu55oH96S0Ee
-	 UpfDvtnTqJFf8H96PdyAhHTUEqifE/w/ba3sXqIaN7W/FHYnULV3ZdHIn+XgqMaS1C
-	 gxV0r2R5FtEs2L5Ara0/iAiufVC9+8wpDwOLPgiRt1wsOjDzy+icinKOmNFiLJxJMY
-	 uxljYHVtGx8qVyOFJwxlPlIzMWbnsAc1/oovT0eDuVXnTcW60GEJOEGvo1hOS+LVnV
-	 cW71d5PNd/xuw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Fengnan Chang <changfengnan@bytedance.com>,
-	Christoph Hellwig <hch@lst.de>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] iomap: only poll direct I/O that is a single bio
-Date: Sat, 19 Dec 2026 17:56:02 -0500
-Message-ID: <20261219225532.3123916-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WkydVtrs
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-681d486e02cso863706d50.0
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 15:09:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797721752; x=1798326552; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
+        b=WkydVtrskULoRKlE4iZHjBxilxfWlqISY8njVhOyuB72wpZycO+GWSScFxzJSEu76k
+         8fp7P2x6J47pAx6muA/ZYto7Q08U3U2Q+78nPjvv2pzVi176FWQ33hZ46akMLL5zCByu
+         TKGMz4WlkbPRGKlF4gOo3BDNeGR4fTl15oX+I7/eyTbNJ/IMQDpXCNo5b3etFzD2RbkR
+         EHRG8Aex+iFmHbDptde9wAtXMxpPTY4P1uIEqMczM0pFm0ytn9WIJEfNRNxhtVNEiXBW
+         j90UutjPVDrXRm9qHuInC8gtAOTtMZrG4IBlzSoP+RLv7V2rmAXYPQ2/Sv/WTONz6uwR
+         Al/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797721752; x=1798326552;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=q/51rRAJD2ITC9py3ycpkaz98KgMIYgppAnYlLhh7Mw=;
+        b=ev1os+ZxAL6SvbnK6c5FI4TD2pUGI/mVsMT50gu5ocOoudrZt8xNV/GztLhkesLCxF
+         Eldf9S1lgUUySR3uB7z1QKLk7noM9TQ2Sf6zfQzyM9y1QKeaytW7zuP/TvJt48mHzbQQ
+         2SEJO7O5mxrg6LB+FgwIKPaSvuS/BYmleU1MbeCpnRPLHxtl1BlrHq+LEWMDgaZnfxi5
+         cpY+Iu8hr9NTkAT0SDnn1GCRXmBIuNodXkj5dbfKOY06F7jprXl8+Fv7P5eZoL9NY91x
+         vaThNwiwRYSRG7Qthq7BUXpEx/DTtCDd1YfTZ/KZqaZC8wgwkL2C2avV96G17//bAumD
+         tTtA==
+X-Forwarded-Encrypted: i=1; AL+hErH9631Z9gE+MORxqs/DD5czV/wGMrjGiaJ0bLMBTx0y3OkFC9pm5B1GWbImkNLEmRz0qFo4DKo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlRAaYNularRk2ZbCGN2fsfmcl7gVWyCZu8EjNQ4FkclAAZFt5
+	rRrqMV2GJUrgdvTjiKtIN/7RQ9eGmsNchYDZvppxr7hSCgmuAOHStkyC
+X-Gm-Gg: AZFdTZcOsTEqt6aJhovnkf8xHWmH2ez+b90FN52ZMTPx4JydhO09lLWjljYxJ/8Jeev
+	0SZiCoQ14DQAwMsLc6P6fpSBNQmvpZBJ54LpE+AadXjeaYvLVP0y+321ib86ELY4IWpL7Tiz1iP
+	G7XtnJuDOFc40FrTR6riU5XmBDL6phrKxuy18x2bU4umVA48UR1RPfcR6EJvzGxEP7pGRwKK+dR
+	T3JfwUwR+GQ68ICPV+MlU2jaiIiaZoJR8doK0Q+3Wyz0CDoPkjCrf4bw+c/ccdg1dKfaAhiMQGb
+	jkMzZYM+QK/E5QApzAfFsdFIappjn0LnB6bH6fjd2Kpor/R/R8qkMTqLSKPzdcrOpIynICXUaip
+	C2VUyt+wIm2I9cmw+iBoIpRKClkrvOONKpJ7rrQk3ZzZcIE4DG4mRXUlCCXQDZUpFn4UAY/zCzL
+	dQzQXH2jAFYLwcm99yO4OWZBd26XRNfaDeE2vXXS0utkj8uL/lNNK84SUOD1zXEVTg3g263GUY9
+	L/ipWDb6dN1w4dqfR2heZQ5xef8B7dJRnRxu5aLx3i0748SCwjjvXoSdFncugKzf2nql5fYaYci
+	X7iKsvJ0Pf4NIYOzo/x8PYbhjCme3zxxZLjZ9wtx9EGKmFsPRFKoEroywsfjWTEqiOmj
+X-Received: by 2002:a05:690e:1202:b0:67c:11c9:2d10 with SMTP id 956f58d0204a3-681d9e7003emr1117755d50.89.1797721752071;
+        Sat, 19 Dec 2026 15:09:12 -0800 (PST)
+Received: from LinuxMachine.tail28ac97.ts.net ([2600:1700:42df:781f::1005])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1069388d50.13.2026.12.19.15.09.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 15:09:11 -0800 (PST)
+From: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	John Garry <john.garry@linux.dev>,
+	Jason Yan <yanaijie@huawei.com>,
+	Mikael Pettersson <mikpelinux@gmail.com>,
+	Tejun Heo <tj@kernel.org>,
+	Frank Vladmir MacBride III <frankvmacbride@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ata: libata: move ATA_FLAG_SAS_HOST out of driver-reserved bits
+Date: Sat, 19 Dec 2026 18:08:45 -0500
+Message-ID: <20261219230845.568664-1-frankvmacbride@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121901-zoom-stinking-2916@gregkh>
-References: <2026121901-zoom-stinking-2916@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,184 +104,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Fengnan Chang <changfengnan@bytedance.com>
+Bits 24 to 31 of ap->flags are reserved for flags that are private to
+the low-level drivers, but ATA_FLAG_SAS_HOST, which marks the ports
+that libsas creates, is defined as bit 24. Three drivers use that bit
+for a flag of their own:
 
-[ Upstream commit c71970a5af4a3fb8fb233a802215dc6da023663b ]
+  sata_sil24    SIL24_FLAG_PCIX_IRQ_WOC  SiI3124 in PCI-X mode
+  sata_promise  PDC_FLAG_GEN_II          second generation controllers
+  sata_svw      K2_FLAG_SATA_8_PORTS     8-port controllers
 
-An io_uring IOPOLL ring sets IOCB_HIPRI, and iomap marks a bio
-REQ_POLLED and stores it in iocb->private. A polled bio raises no
-interrupt, and the caller can only poll it after __iomap_dio_rw()
-returns. If __iomap_dio_rw() instead waits for the dio itself, nothing
-polls the bio and the I/O stalls until the request times out. NVMe then
-reaps the completion from its timeout handler, after 30 seconds by
-default.
+libata therefore treats the ports of these controllers as SAS ports
+instead of regular ATA ports.
 
-__iomap_dio_rw() already does not poll sync kiocbs, and a mapping that
-needs completion work clears IOCB_HIPRI. But it can still wait for a
-dio that has a polled bio:
+Move ATA_FLAG_SAS_HOST to bit 3, which has been unused since commit
+3696df309971 ("libata: remove ATA_FLAG_MMIO"), and leave the driver
+flags where they are. libsas sets the flag and libata tests it by name
+only, so nothing changes for SAS ports.
 
-- IOMAP_DIO_FORCE_WAIT: for example, an XFS unaligned write ending at
-  or past i_size (such as 512 bytes at offset 7680 of an 8 KiB file,
-  which needs neither completion work nor tail zeroing), or an ext4
-  unaligned write over a written block followed by an unwritten block.
-  The first bio is submitted as polled before the dio waits for it.
+The collision was found with an LLM-based coding assistant (Claude
+Code).
 
-- A short I/O that sets wait_for_completion after submission: -EFAULT
-  with IOMAP_DIO_PARTIAL (gfs2) and -ENOTBLK (gfs2 and f2fs direct
-  writes to a hole). The bio for the first mapping may already be
-  polled.
-
-In addition, a non-extending sub-block write ending at an unaligned
-i_size does not set IOMAP_DIO_COMP_WORK, so iomap_dio_bio_iter()
-submits a second tail-zeroing bio via iomap_dio_zero() after the data
-bio. Clearing IOCB_HIPRI before the loop in that case keeps the rule
-simple and strict: a polled dio never submits more than one bio.
-
-Move the single-bio polling check into iomap_dio_bio_iter_one(), keeping
-iomap_dio_zero() out of the polling path completely: only poll a bio
-that starts at iocb->ki_pos and carries all of iter->len, and only if
-!dio->wait_for_completion. Once that bio is submitted the iteration is
-done, so nothing can make __iomap_dio_rw() wait for it. Clear
-IOCB_HIPRI in iomap_dio_bio_iter() when a sub-block write at or beyond
-i_size will emit a tail-zeroing bio, initialize dio->wait_for_completion
-up front, and drop the now-redundant IOCB_HIPRI clears.
-
-Normal single-bio I/Os remain polled. Multi-mapping I/Os (such as
-fragmented files or reads whose initial mapped extent is followed by a
-hole or unmapped space past EOF) are no longer partially polled.
-
-Reproduced with io_uring IOPOLL on null_blk with poll queues and on
-NVMe:
-- XFS: a 512-byte write at offset 7680 of an 8 KiB file
-  (IOMAP_DIO_FORCE_WAIT, single bio).
-- gfs2: an 8 KiB read of a file whose second block is a hole, into a
-  buffer whose second page is not faulted in (-EFAULT with
-  IOMAP_DIO_PARTIAL), and an 8 KiB write over a mapped block followed
-  by a hole (-ENOTBLK).
-- ext4: a 4 KiB write at offset 2 KiB over a written block followed by
-  an unwritten one (IOMAP_DIO_FORCE_WAIT), and a 512-byte overwrite at
-  offset 512 ending at an unaligned 1024-byte i_size (verified via
-  submit_bio kprobe that neither data nor tail-zeroing bio sets
-  REQ_POLLED).
-Each case completes in sub-millisecond latency without timeouts and
-reads back correctly. 4 KiB random read and write with io_uring IOPOLL
-on ext4 stay polled with unchanged IOPS, and xfstests (-g aio -g rw
--g io_uring) shows no regressions on ext4, XFS, or gfs2.
-
-Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
+Fixes: 5067c0469c64 ("ata: Add a new flag to destinguish sas controller")
+Fixes: 4f1a22ee7b57 ("libata: Improve ATA queued command allocation")
 Cc: stable@vger.kernel.org
-Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
-Link: https://patch.msgid.link/20261202121922.1633960-1-changfengnan@bytedance.com
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Moved the polling check into the existing iomap_dio_bio_iter() loop because iomap_dio_bio_iter_one() is absent. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reviewed-by: John Garry <john.garry@linux.dev>
+Signed-off-by: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
 ---
- fs/iomap/direct-io.c | 43 +++++++++++++++++++++----------------------
- 1 file changed, 21 insertions(+), 22 deletions(-)
 
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index 363fe33de97ba..f142b27f9944d 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -64,16 +64,8 @@ static struct bio *iomap_dio_alloc_bio(const struct iomap_iter *iter,
- static void iomap_dio_submit_bio(const struct iomap_iter *iter,
- 		struct iomap_dio *dio, struct bio *bio, loff_t pos)
- {
--	struct kiocb *iocb = dio->iocb;
--
- 	atomic_inc(&dio->ref);
+Notes:
+    Changes in v2:
+    - Shortened the commit message as Damien asked. No change to the code.
+    - Added John's Reviewed-by.
+    
+    Thank you both for the quick review.
+    
+    Understood. I erred on the side of detail because it is a one-line
+    change to a shared header; the full description stays in v1 for anyone
+    who wants it.
+    
+    v1, which has the description of the failure (NCQ tag collisions and no
+    hotplug on sata_sil24 with SiI3726 port multipliers), the test results
+    and how the coding assistant was used:
+    https://lore.kernel.org/linux-ide/20261219034111.2047470-1-frankvmacbride@gmail.com/
+
+ include/linux/libata.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/linux/libata.h b/include/linux/libata.h
+index f2fd0899c195..14ded0369f12 100644
+--- a/include/linux/libata.h
++++ b/include/linux/libata.h
+@@ -229,6 +229,7 @@ enum {
+ 					    /* (doesn't imply presence) */
+ 	ATA_FLAG_SATA		= (1 << 1),
+ 	ATA_FLAG_NO_LPM		= (1 << 2), /* host not happy with LPM */
++	ATA_FLAG_SAS_HOST	= (1 << 3), /* SAS host */
+ 	ATA_FLAG_NO_LOG_PAGE	= (1 << 5), /* do not issue log page read */
+ 	ATA_FLAG_NO_ATAPI	= (1 << 6), /* No ATAPI support */
+ 	ATA_FLAG_PIO_DMA	= (1 << 7), /* PIO cmds via DMA */
+@@ -251,7 +252,6 @@ enum {
+ 	ATA_FLAG_SW_ACTIVITY	= (1 << 22), /* driver supports sw activity
+ 					      * led */
+ 	ATA_FLAG_NO_DIPM	= (1 << 23), /* host not happy with DIPM */
+-	ATA_FLAG_SAS_HOST	= (1 << 24), /* SAS host */
  
--	/* Sync dio can't be polled reliably */
--	if ((iocb->ki_flags & IOCB_HIPRI) && !is_sync_kiocb(iocb)) {
--		bio_set_polled(bio, iocb);
--		WRITE_ONCE(iocb->private, bio);
--	}
--
- 	if (dio->dops && dio->dops->submit_io)
- 		dio->dops->submit_io(iter, bio, pos);
- 	else
-@@ -286,6 +278,7 @@ static inline blk_opf_t iomap_dio_bio_opflags(struct iomap_dio *dio,
- static loff_t iomap_dio_bio_iter(const struct iomap_iter *iter,
- 		struct iomap_dio *dio)
- {
-+	struct kiocb *iocb = dio->iocb;
- 	const struct iomap *iomap = &iter->iomap;
- 	struct inode *inode = iter->inode;
- 	unsigned int fs_block_size = i_blocksize(inode), pad;
-@@ -359,10 +352,15 @@ static loff_t iomap_dio_bio_iter(const struct iomap_iter *iter,
- 	/*
- 	 * The rules for polled IO completions follow the guidelines as the
- 	 * ones we set for inline and deferred completions. If none of those
--	 * are available for this IO, clear the polled flag.
-+	 * are available for this IO, or if a sub-block write at or beyond EOF
-+	 * will submit a tail-zeroing bio (matching the check below), clear the
-+	 * polled flag.
- 	 */
--	if (!(dio->flags & (IOMAP_DIO_INLINE_COMP|IOMAP_DIO_CALLER_COMP)))
--		dio->iocb->ki_flags &= ~IOCB_HIPRI;
-+	if (!(dio->flags & (IOMAP_DIO_INLINE_COMP|IOMAP_DIO_CALLER_COMP)) ||
-+	    ((dio->flags & IOMAP_DIO_WRITE) &&
-+	     ((pos + length) & (fs_block_size - 1)) &&
-+	     pos + length >= i_size_read(inode)))
-+		iocb->ki_flags &= ~IOCB_HIPRI;
+ 	/* bits 24:31 of ap->flags are reserved for LLD specific flags */
  
- 	if (need_zeroout) {
- 		/* zero out from the start of the block to the write offset */
-@@ -395,7 +393,7 @@ static loff_t iomap_dio_bio_iter(const struct iomap_iter *iter,
- 		fscrypt_set_bio_crypt_ctx(bio, inode, pos >> inode->i_blkbits,
- 					  GFP_KERNEL);
- 		bio->bi_iter.bi_sector = iomap_sector(iomap, pos);
--		bio->bi_ioprio = dio->iocb->ki_ioprio;
-+		bio->bi_ioprio = iocb->ki_ioprio;
- 		bio->bi_private = dio;
- 		bio->bi_end_io = iomap_dio_bio_end_io;
- 
-@@ -425,10 +423,16 @@ static loff_t iomap_dio_bio_iter(const struct iomap_iter *iter,
- 		nr_pages = bio_iov_vecs_to_alloc(dio->submit.iter,
- 						 BIO_MAX_VECS);
- 		/*
--		 * We can only poll for single bio I/Os.
-+		 * Only async bios can be polled, and polling is only supported
-+		 * for a single bio covering the entire request.  Once that bio
-+		 * is submitted the iteration is done, so a short I/O can't make
-+		 * __iomap_dio_rw() wait for it later.
- 		 */
--		if (nr_pages)
--			dio->iocb->ki_flags &= ~IOCB_HIPRI;
-+		if ((iocb->ki_flags & IOCB_HIPRI) && !dio->wait_for_completion &&
-+		    pos == iocb->ki_pos && bio->bi_iter.bi_size == iter->len) {
-+			bio_set_polled(bio, iocb);
-+			WRITE_ONCE(iocb->private, bio);
-+		}
- 		iomap_dio_submit_bio(iter, dio, bio, pos);
- 		pos += n;
- 	} while (nr_pages);
-@@ -587,6 +591,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	dio->error = 0;
- 	dio->flags = 0;
- 	dio->done_before = done_before;
-+	dio->wait_for_completion = wait_for_completion;
- 
- 	dio->submit.iter = iter;
- 	dio->submit.waiter = current;
-@@ -673,15 +678,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	inode_dio_begin(inode);
- 
- 	blk_start_plug(&plug);
--	while ((ret = iomap_iter(&iomi, ops)) > 0) {
-+	while ((ret = iomap_iter(&iomi, ops)) > 0)
- 		iomi.processed = iomap_dio_iter(&iomi, dio);
- 
--		/*
--		 * We can only poll for single bio I/Os.
--		 */
--		iocb->ki_flags &= ~IOCB_HIPRI;
--	}
--
- 	blk_finish_plug(&plug);
- 
- 	/*
+
+base-commit: 83264369f1ff6e6ae52d2fe3e9dda6d34a003b5d
 -- 
 2.53.0
 
