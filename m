@@ -1,63 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797666744;
-	b=JUMRxj8nRoHCPYEvFqAatwswzQE73QVYpFr6WxN/RM1wXsezBPeYPGuTBelRL4IE/qwK
-	 2KaUmUjPfZ7GMtsCZmw/OXO1z8ceuJsZJmDHff1FHvXuJxOJYcNKyRGI/Oip+iG2UWsyB
-	 Kqp17IjeobV4sR5+ZA8We/W/nGS/3M80qQp+fUnegAMLMxunNPGswkcH4YgMwfm3/0eGM
-	 V0rg0mc1ZImdOFAM/2VWPEN4szhSH1RitfxuCruuZW/ItSiVadmUsdIez/5egQGSWqq3S
-	 T34mBhApUSs4Ue3WpucJ8yo+yrv6ZlrvOCAFtRowzdhfFf/G10kke2/gT0MrObmwsWA==
+	t=1797667103;
+	b=AE6m3buyUABml95OM//CvVOKNynaSJk2xgy7srrljBdkk4xjnAG0uQDcJGXoFmr+do3m
+	 1Ehh7++wG/N9V+UrO9K0fXZxSctHWaJrICQmVRwom3eAql0M2VO4cMIcKLvPvUT+C/LAH
+	 OjIWLqqLO5SbRpsRTcAwpuZ39+B6TWwYQJ5FCyKfB/6Si/r97MDNodefqW54TawtrHUqU
+	 GofAXuJReeYwwclW5SZe7aeTvpviXbFGqeSh4+AE74G6DKrSYrMcNYA0IK9J/SpjEFODy
+	 jPWvA+jxsRof6HChw+AmSDiQ/bQbH05+nDqRCuccfj43GdeBCqRFwDQkKU8EkfArtjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797666744;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RWmeykbmD/Exg70DbskPdsCG5ktLEeJzrnflsXnXFV4=;
-	b=ov2G9+ytYiVJ4YQ7IAzOcsKNZ8IjCHgc+MAQVyUyXsdJoTxWrI0XKeLLc47K0BYLWWiY
-	 88AbSBtNJwYTiKPqy3/zg1a4mLSpt/paQDn0eFvLJ6ZReqiWjVmBFj4wZrTXGKo30Tsjs
-	 U0XMXIBVf4tUzBCGzKTZMoDVQOHvvego5tR4BmHwg11rh1cPJ23Zhi8tTT5b0MD7MnOtp
-	 n5lexe1b1h41tGZGH+KKyBwhWI1PwUahFbfyD71BORPmqgBrDG9D/A/DHFyz4AsLuJfkG
-	 5bVMDgA0H7gtEdbvbn6IDdCNqWKEFHWPeZtCSuQAHl2JGOGO9BWKAORbtOM8FlwuRPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797667103;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Pg6ANjegTbo4IjujZq03yyqArw13pDkp/qtb/aDZLGU=;
+	b=zQvuCQXX4dLGz6PtbH4KGFNqh+FJpnd2s3J+6sMhITrd498NzSQMdfvqO2z3ZevOcalX
+	 UEo61ThKlafYuXUqc5ohTetapk5Ng8tETu8dAlLwcQsiTMEfLNLGH5O+Hq+dZ/JzE6Ymi
+	 jTDZE+YFdxZWUZDnwOdh/wpis5RlcH90nXTt5RwNfyg1BP80zwH+yJhUHyK9ebFBFp4ds
+	 8WGAV+1q9A7HfFLOmfwkymiO5IexygB6zaRufuP1SdGX2dvW7WA1kijHu7Cy4Q4iaVh9M
+	 CSxXQKmUmzR5D44AvNW2Fk5Y4XvkLtRVYe4yA4OeDNR2GnwR2OfgBmDeU5BWt2oe50A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=NhpTAhLP;
-	arc=none smtp.remote-ip=115.124.28.145
-Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZRQzWJCw;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8CC606A331;
-	Sat, 19 Dec 2026 07:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8CC606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF85606A332
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 07:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CF85606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=NhpTAhLP
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797666734; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=RWmeykbmD/Exg70DbskPdsCG5ktLEeJzrnflsXnXFV4=;
-	b=NhpTAhLP+ZfVf5YAiWPwHfibTWuq2UMSkli+SIJV1jvY8Y38YdIleAt6LDy56Wdb1tjjw6sbEefuhxFYq6/U2TN2++Krbo8IOY6p+n10SJoDHbaRbrmA1wqDx5Y+BFVl7+SM9oRKUMre4W0EhWVsN+EvqhLeYasKkQxDO5qqUk4=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.696177-0.0122956-0.291527;FP=10380776729856458392|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kRTQmH7_1797666732;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRTQmH7_1797666732 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 15:52:13 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Lin Qiaojie <linqj@xiaopeng.com>
-Subject: [PATCH] firmware: imx: sm-misc: bound the reset reason index from the firmware
-Date: Sat, 19 Dec 2026 15:52:12 +0800
-Message-ID: <20261219075212.1046407-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZRQzWJCw
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso676748f8f.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 23:58:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797667102; x=1798271902; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Pg6ANjegTbo4IjujZq03yyqArw13pDkp/qtb/aDZLGU=;
+        b=ZRQzWJCwcRa5Bj0wjIL0FrZAFNmJQU8PJOqv8UE4iawEu8IIY5hzD2V/3pmxapnsg2
+         wl87TLDvR6oWg6uWQl6zq2+DsRuBihEsG3N1H5FuY2N9xHg1fFnZrmgI5dn1MRPyTOkp
+         J7kJ86ujfAmz4ru6T/d6V7TZxYE7sfSrPe5ERn0AJRcw/6s4D65sAHmAkCZXdvMVJfQQ
+         eBCFEKSWRrOaWkGwrvrVa/ZRFGhOy/SOD8hgsYTacZAiFJQZiwDyr7oZjhEOQkZmuOZW
+         TL9rDdZFJ5FStfyYa2vNhJm8R6S3WfvWQTZ36Bfk1Kvifdy2vhVfc3uYHEDmhCN6z+z5
+         bL3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797667102; x=1798271902;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pg6ANjegTbo4IjujZq03yyqArw13pDkp/qtb/aDZLGU=;
+        b=1hL0EcSMCkf+qrhDA7E6dg/IZcnDT8YWyuaDhvyjw5UmSizdSw/YNZj8UV6Zq9Swn5
+         EnndY7YOL86d6yGdRdeUzCFNjr+j0zQHaRSH6uA+jFRlTa/AD5e7SH9H5m9AimM0yn+Y
+         b+yg+kKZUpLPEsI2QcVQDCm+BK3kmq/oPgDQUgfLrxWoGIW7aTlrwFETPb421jk/ryQ0
+         Q/pfsJyp7ZfYlfkab4Iqpka0twEy5X3pCRDP08sG/a1dhCA3vhOXQRsTORxcNC1KBxyT
+         igPwJQIGb9tBrvprqDjuqLRGY7RAkG6FH35dJkS6fksFDuYXKXpAVdsr7NsmlRol7g/C
+         RiKA==
+X-Forwarded-Encrypted: i=1; AL+hErGXTZVm1ddp/A5mtUbnOTJu5IOX/jROUrs4/3qiP1YuGOuwhxypvWRQp2FvuFZ3saYnVHHJj/I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGW4NYPyMm6VYfhwrtzRUO6bhHEi7DmIGCst3F+90ZNj15+7JTN
+	BB3s28KJcquve7Q+YtScwLdicOjv0i6cIaiXoOJoHNmD6YNJpim8ARZT
+X-Gm-Gg: AZFdTZc+4Q8kcln5xaskdfsXvyXvl3fl4o09IoTajh3kV7OgdN1W3mDB6f5p8ZoqSYZ
+	ExWtaUOJGbNXfOLDa0yp2D0zIqUL3J4qtePCILX9T6tcjPIx4TrP92blEr2/2K8dIf1M0/MOkyX
+	jW6BMYneVyjFa+y7AF9y8DPnMEDq8TpP9DOjzzDD12ksdAnovEFOq1bA5ozW+SCoNMJXrPeuUDQ
+	7n+TBj9ifc5SlZBo6j5GpbQVxaedsGn7ZL1Az44LJKmd1McxN5LnQCwLEDYUCG+BiSDGmiqbyyI
+	kx1GKbnJBj/9WSt7JRQPKSxGxq9peOECu5pNFtt1XoVvStgE+TMy9Y6GEwm2SLoQIZOzFMnxQLK
+	FiUyteZ/f3NffZjC7bPTAtBXJauanEt+Dng+iRB14nYA7BCbi8LfbHjU2f6j7dxAohJtTluSMhy
+	4ZYre9Q5hf72bacaaNcN4BJ483nbZ2Yz25vJOBZkVrr2nbMl1b6LJq4NplrRJq8Ba/Saj9hTQ3w
+	3b88y2KHWYGj/Ci02poTUEBJErFdiBHOfCbikgxSUJET7ubomsGw8t8VwWw8t86ScHIeUfVmBEF
+	2HxEBHPtLfavEwfLbppr2UP4hVCLP4U3L7KnT3ZVDHBn9r46MsX/LYSw8cC0Ww==
+X-Received: by 2002:a05:6000:26c1:b0:4ed:3542:562c with SMTP id ffacd0b85a97d-4eef34a0905mr1191112f8f.3.1797667101512;
+        Fri, 18 Dec 2026 23:58:21 -0800 (PST)
+Received: from foxbook (bez169.neoplus.adsl.tpnet.pl. [83.28.37.169])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm212258f8f.21.2026.12.18.23.58.19
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Fri, 18 Dec 2026 23:58:21 -0800 (PST)
+Date: Sat, 19 Dec 2026 08:58:27 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Colin Miller <jearil@gmail.com>
+Cc: superm1@kernel.org, philipp.plocke@delta4.net, acaringi@redhat.com,
+ bhelgaas@google.com, gregkh@linuxfoundation.org, linux-pci@vger.kernel.org,
+ linux-usb@vger.kernel.org, mathias.nyman@linux.intel.com,
+ niklas.neronin@linux.intel.com, rishabh.jain1198@gmail.com,
+ regressions@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+Message-ID: <20261219085827.17a9423f.michal.pecio@gmail.com>
+In-Reply-To: <20261218195629.18104-1-jearil@gmail.com>
+References: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org>
+	<20261218014519.33726-1-jearil@gmail.com>
+	<20261218153922.7c9ce73c.michal.pecio@gmail.com>
+	<20261218193937.0d289b7b.michal.pecio@gmail.com>
+	<20261218195629.18104-1-jearil@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,125 +105,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-scmi_imx_misc_get_reason() prints the name of the reset reason that the
-firmware reports:
+On Fri, 18 Dec 2026 11:56:29 -0800, Colin Miller wrote:
+> On Fri, 18 Dec 2026 19:39:37 +0100, Michal Pecio wrote:
+> > [    1.323657] pci 0000:02:00.0: USBLEGSUP 00000801
+> > [    1.323659] pci 0000:02:00.0: USBLEGCTLSTS c0000000  
+> [...]
+> > I have utterly no idea why 800 chipsets don't display this symptom,
+> > until OS-owned is set and then they do.  
+> 
+> My 800 chipset controllers read exactly the same values as your
+> ASMedia chips. I tested your set-on-suspend/clear-on-resume patch,
+> and it looks like the bit does not have to stay set. Having it set
+> across one S3 cycle is enough, and clearing it on resume does not
+> undo the damage. Details below.
 
-    rst = (const char **)of_machine_get_match_data(allowlist);
-    ...
-    dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
-             system ? "SYS" : "LM", rst[boot.reason],
+Hmm, OK, thanks for all the testing.
 
-The reason is an eight bit value that comes from the secure firmware, and
-the two tables behind the match data have 32 entries each, one per reason
-that the SoC defines.  A reason value of 32 or above reads the name past
-the end of the table, up to 224 entries beyond it.
+And by the way, are your webcams usable on ASM4242, does ASM4242
+break if OS-owned is set?
 
-Keep the size of the table next to the table itself, and report a reason
-that does not fit as unknown.
+And do you have the original problem which caused "always assert
+xHCI OS ownership" to be written, namely failure to resume cleanly
+and "xHC error in resume, USBSTS 0x411, Reinit" message when this
+commit is reverted (or on old kernels that didn't have it)?
 
-Fixes: c17216c1a922 ("firmware: imx: sm-misc: Print boot/shutdown reasons")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/firmware/imx/sm-misc.c | 45 +++++++++++++++++++++++++++-------
- 1 file changed, 36 insertions(+), 9 deletions(-)
+It would be genuinely unhappy if there are motherboards where no
+OS-owned breaks resume and OS-owned breaks UVC. If it's the same UVC
+bug that affects older ASMedia and Promontory chips, we could work
+around it with something like:
 
-diff --git a/drivers/firmware/imx/sm-misc.c b/drivers/firmware/imx/sm-misc.c
-index fb8d7bdb5b08..af210cd238f0 100644
---- a/drivers/firmware/imx/sm-misc.c
-+++ b/drivers/firmware/imx/sm-misc.c
-@@ -34,10 +34,25 @@ static const char * const rst_imx94[] = {
- 	"sm_err", "fusa_sreco", "pmic", "unused", "unused", "unused", "por",
- };
- 
-+struct rst_reason_map {
-+	const char * const *names;
-+	size_t count;
-+};
-+
-+static const struct rst_reason_map rst_imx95_map = {
-+	.names = rst_imx95,
-+	.count = ARRAY_SIZE(rst_imx95),
-+};
-+
-+static const struct rst_reason_map rst_imx94_map = {
-+	.names = rst_imx94,
-+	.count = ARRAY_SIZE(rst_imx94),
-+};
-+
- static const struct of_device_id allowlist[] = {
--	{ .compatible = "fsl,imx952", .data = rst_imx95 },
--	{ .compatible = "fsl,imx95", .data = rst_imx95 },
--	{ .compatible = "fsl,imx94", .data = rst_imx94 },
-+	{ .compatible = "fsl,imx952", .data = &rst_imx95_map },
-+	{ .compatible = "fsl,imx95", .data = &rst_imx95_map },
-+	{ .compatible = "fsl,imx94", .data = &rst_imx94_map },
- 	{ /* Sentinel */ }
- };
- 
-@@ -101,28 +116,38 @@ static void scmi_imx_misc_put(void *p)
- 	debugfs_remove((struct dentry *)p);
- }
- 
-+static const char *rst_reason_name(const struct rst_reason_map *rst, u8 reason)
-+{
-+	if (reason >= rst->count)
-+		return "unknown";
-+
-+	return rst->names[reason];
-+}
-+
- static int scmi_imx_misc_get_reason(struct scmi_device *sdev)
- {
- 	struct scmi_imx_misc_reset_reason boot, shutdown;
--	const char **rst;
-+	const struct rst_reason_map *rst;
- 	bool system = true;
- 	int ret;
- 
- 	if (!of_machine_device_match(allowlist))
- 		return 0;
- 
--	rst = (const char **)of_machine_get_match_data(allowlist);
-+	rst = (const struct rst_reason_map *)of_machine_get_match_data(allowlist);
- 
- 	ret = imx_misc_ctrl_ops->misc_reset_reason(ph, system, &boot, &shutdown, NULL);
- 	if (!ret) {
- 		if (boot.valid)
- 			dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[boot.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, boot.reason),
- 				 boot.orig_valid ? boot.origin : -1,
- 				 boot.err_valid ? boot.errid : -1);
- 		if (shutdown.valid)
- 			dev_info(&sdev->dev, "%s shutdown reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[shutdown.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, shutdown.reason),
- 				 shutdown.orig_valid ? shutdown.origin : -1,
- 				 shutdown.err_valid ? shutdown.errid : -1);
- 	} else {
-@@ -134,12 +159,14 @@ static int scmi_imx_misc_get_reason(struct scmi_device *sdev)
- 	if (!ret) {
- 		if (boot.valid)
- 			dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[boot.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, boot.reason),
- 				 boot.orig_valid ? boot.origin : -1,
- 				 boot.err_valid ? boot.errid : -1);
- 		if (shutdown.valid)
- 			dev_info(&sdev->dev, "%s shutdown reason: %s, origin: %d, errid: %d\n",
--				 system ? "SYS" : "LM", rst[shutdown.reason],
-+				 system ? "SYS" : "LM",
-+				 rst_reason_name(rst, shutdown.reason),
- 				 shutdown.orig_valid ? shutdown.origin : -1,
- 				 shutdown.err_valid ? shutdown.errid : -1);
- 	} else {
--- 
-2.50.1
+https://lore.kernel.org/linux-usb/179750761244.7.16958346693573846025.1869202912@yasunobu.dev/
 
+But I don't feel good about it, because OS-owned clearly has a side
+effect of "breaking", "downgrading" or "reconfiguring" those chipsets
+in some manner and full extent of damage isn't known.
+
+
+Mario, any chance somebody at AMD could look what's going on here?
+
+And if there is any simple tweak we could apply to older Promontory
+chips like B350 (which has always had similar UVC symptoms unless
+patched as above) that would be nice too.
+
+Regards,
+Michal
