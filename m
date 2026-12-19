@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797706215;
-	b=Uvbi6pwcIy9MauPTN0EajQtxb7n09HZ7NDaZNqUREN1EtrwTZrIMnrXD1Dgy7djRL3jt
-	 GB7KtUiLiiis+AtYp6nbBdWkAK9S8bqBwbsPF+WMmV+1cJVHMtDO3dmNfxgkoIlWNnek/
-	 rBn1DTDAs9soxc4N0ccpgHsqhgQ7DPNbR6F5D0/Tj6bKHrfOtBnbdBWW2W/PWc2rk/sfM
-	 emjLaq1Lc8Ey1e9GxPzgLy0jmSkItUjvlFWoFuMkcxDi0KBU7wyaUY3wUd5VxlTDJLsF5
-	 hBs2g18fe0yTwoer/gAESQR2ekhK38U6dYf4EdgNglD4q0LNW8gpPJ1wkvZVdY8ya2A==
+	t=1797706427;
+	b=3RcZipW9HDH17EuOmELzvmVdI4L9yDtfCFFLUDJSGoosdqFDLkULp/EMglZKuCUNrQVm
+	 YKtt76FfImrS3hBzNsT1byfXqhk3a1qvZ9Q/Gpp8yb7+OmfKU0/cfjR/SURyC7Z4NNk7F
+	 bmlxSqxu3ptPfr1BWuy3Auc7OqGeihmT+r0BMbdbxDy5u84Ug2rKGE5qOs1vjQfJjkPQM
+	 ybbmJSe7neKDF8mDLx35lJlozpuvxPpvIM1cOANdyAaLra9wx5yG3x/WsY9JUQNjHDk3m
+	 RrMOhc5hTunx2ZY5crlj5QZzgI8ejo12V3V+ObmpPxvb/nAtU1u/ctOXcaCy/oyLMVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797706215;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9mdSvMcfR8zqM8bT3k7USDxWr0LnbEvXeUCbs3/9g2o=;
-	b=C726Cw96El7mxk+5kJWJvpNdf61bwG3EgFnWA/HkWEkfjurskY2UZa8oY0IgqTTIYg+g
-	 /QPzYR+Y9KcufEPyS51ATNFHmqLu9EDNY+5RaHy1TKAmmBINqAboIMY+7HSWnVI4F+t+h
-	 uNKRzrX/b96oyhG7YkTmqwRaJ0aO4Yve04/io8oK4n3SmNHuqN2vnBU+SlnrP0MQgLAjl
-	 yByNWPpPKhCq6tBWEizWDslp86tmuTBj8yvEoovv1ic6qRzbPd9xCrFn26OcdiYgyKS2I
-	 aABn8n6XChBcyBYW4vPp6qBsnTdGuWWFp6y2CDhSAb3r0VxJv2ES6YJ5vHlLkqNC/sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797706427;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=/1Mh2gGWBvWGJUVWFBFrM7i7rjqs3wzrT39gKnrOCco=;
+	b=FGHpS4BQeraCAS2IZrXlKgNrOPx+W4ZhNyL0J+qUz+VzsjgCjBq2O1HCboHHEnqf+PL8
+	 /lEZms5JphfTQUh6tLo3/qa7ZwStcfr3qjL/Rwll0TWKwYbeuF0hv8qudkUq3ucwNOA0g
+	 fKLVV2/CHj+jW7AMg4zurJeAOUU37s+8rXgPHCKnM0oTOgNCQ+yihzds6xSFF9qkRfa0B
+	 51CeBrlKWWKrJlZ+97wwKxC0w+DnotVmjUzRg3Po2LYDZK7kC58uI4oP61O2/pa6egEfY
+	 2LDqdb5h6LCeoX90srP5LzpKzDW21PU6kYG4ZWEQ554tRU2BlRpRV3xjiuqBsYeRIEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIPzhTzV;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9OZo9V6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F96A606A684
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 18:50:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F96A606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6703A606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 18:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIPzhTzV
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f156ce1844so1525262b3a.1
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 10:50:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797706214; x=1798311014; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9mdSvMcfR8zqM8bT3k7USDxWr0LnbEvXeUCbs3/9g2o=;
-        b=eIPzhTzVQedcmLLCld7FerTqtp2yVz6QLI/T1VmotIUQH0KaaJr3KEFnmkvxj6yD9D
-         1CccPruU2NHzziBMXlx3MGBmd8n76r2hBAliMkuv0UQvs4DtOGHdOktKoE8u4RQKnhCl
-         tRFbJIwaIN4wZt4L50nvOKIeCJ/5K/e+cY1iFsVlqHIOjk6moSBLHdVqL4DmLGpidaQw
-         CsjZs7iSlv5nrcFYk2bWqttVkqZaxc2VkkN/AvUy6LQetxohJ9ozP2AewOpM0IxrCd9l
-         3o5aTXOJjGnxd8aGK/BMHBLBqd1KZLcm+3t7NH8DGFjczgkr265Q8uQFDEiktHsg+2H5
-         DgrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797706214; x=1798311014;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9mdSvMcfR8zqM8bT3k7USDxWr0LnbEvXeUCbs3/9g2o=;
-        b=G4Ae4OujmyU/V2ytqnur7IAsVI1mnAyVcooq8xG4dOqexr2iOLheXUxdKZvZxLXspV
-         HFKU2X4lQWGJ9uhQborYJmC6vXGuzo4fND1I5EFTpZhC24sZ+riqA0TsgMKuqLhB4OWj
-         UF3/7LlVrQuM9yEctdL+1X/g3Obht1F23xAZk3uq5oaUtatWTjm2WIN6+PAjjNxRCEdv
-         rcvk+CF8dVilEqFzd66oNXHOUCZiHB8HFXlt7DmaTbOwZ2Pcb6+UHWU1y2YCA0WqEYZX
-         3rmFpTbXBd+uGWY/U3OrblkoGWycbWyuVcJTJ7Jh4cYQbqpDd6XHv0T9MP5O67Arj2hc
-         P5fA==
-X-Forwarded-Encrypted: i=1; AL+hErFwoQiDBLA+MnDpDQCbMUjS2hQBHXSOM02RwSG7QpwIEyh2UmCmDWUJmWazbDBZD8UNIp1Rks0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGrORTLuMzqxr/8LR9m7/jLIKzkcmmHBRgtgvkHOHa9hrVdWQIA
-	2ippksgMyrztkLWPb4yqCSx7ou8yt+vQobn3WnkHAD3eRUnDz0b1obem
-X-Gm-Gg: AZFdTZdPLuSmC4Svw7UHHjyLqHs5AniYe02icD9v7ZyhO7KDA51KyVlGIEWUfFhShcQ
-	p75Tz4QDnKgB4763DKx7nGGAsTjDWtkobxF8FH8RHaHyS52BrMyLijccfzIe893sNhfLRccSLm2
-	Y0hu0dSkqhji+MtkN462QOrekkzY9Bn3P2gD85vGl86shnXl5Uhqge0EEbZmHb2B0UzThOnCipk
-	gdi9FqV+WiCKrIL9GsHfjWWZtEkGmyyc1PRi75IkXFBQfpfRQlAvVMi0j7EiS7PY5q36y7rgWqu
-	Wk2Jjy53uxObw/BEEJQZyIIJSaT3cymYG+BqIsJ/qh/5NTJF7/HO8Eh0TPuDm3gJrg/cxX+KMwf
-	BCS5W50y2Qyufx9D6PJbLIv6b1QzpPDehVdkC9HCtgslKExiAABg4pdqv8kgeUiXqF/h1fPdbDk
-	jihm2X2b+KiSVQK7Op+kQk0E68FBBznVRHiaap3Ll6wsEFpA2daItlmfIcDvA2OS9yVsF/XRkHx
-	NRqG95aHjMDqwCAMN4RbG+qa6QydvphBA4fjl0GJMRQSoSJDQkivXPQDLx+vn1aW+/pAo3wxUl+
-	8RGdivvGTskDANl33tyryQfysWUPdLnhUDUg2DOM/HRjv/J5gINawEaB6xStioEdpqxlloIHPR4
-	ueS1O4UsCBWboFJPx5v558D2VnS6v
-X-Received: by 2002:a17:90b:2e51:b0:3b7:e55b:c4cc with SMTP id 98e67ed59e1d1-3b9b34872bemr2079884a91.3.1797706214548;
-        Sat, 19 Dec 2026 10:50:14 -0800 (PST)
-Received: from localhost.localdomain ([112.158.192.173])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98939d534sm5471287a91.0.2026.12.19.10.50.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 10:50:14 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 3/3] media: rcar-isp: Fail buffer preparation if the ConfigDMA buffer is full
-Date: Sun, 20 Dec 2026 03:49:50 +0900
-Message-Id: <20261219184950.913310-4-hyeonjunhong330@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
-References: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9OZo9V6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FABE1F000D9;
+	Sat, 19 Dec 2026 18:53:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797706427;
+	bh=/1Mh2gGWBvWGJUVWFBFrM7i7rjqs3wzrT39gKnrOCco=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=C9OZo9V6KZQn9aShJ6jvZHeDIN8Rc1zQO+FbMPiUfY0fuId5mCKxMKI0ApJ+B6w1E
+	 uRJM53cRLgl1Zam9W/sjZOARjj/smQU6CjjenJmAch8uiXtJBHsSrAYVpoDTsLhTec
+	 NCU9fbr1sE60WOID7++VLAdZ31qZYialiNdeQ4Mue2kfS/7W+i1XJzzSl2R3uC2kq7
+	 ntz44hlq8KSp8/0ibSH4aMor5chZRV6DSUHNLE/jS5R16Lao3gsg12J98F490148Z/
+	 GHWcrtele2mAqoj8ubdJks/OoyKN7howC/BfYanoamb0Y4jRq2vfCUBWR52FbCCzTm
+	 iyyWCgMtJx4KQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Song Yan <imeoer@gmail.com>,
+	Amir Goldstein <amir73il@gmail.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] ovl: do not revalidate disconnected real dentries
+Date: Sat, 19 Dec 2026 13:53:45 -0500
+Message-ID: <20261219185323.1308304-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121935-unwatched-unequal-f407@gregkh>
+References: <2026121935-unwatched-unequal-f407@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,93 +60,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-risp_conf_dma_prepare() returns -ENOMEM when the ConfigDMA buffer is
-full, but none of the rppx1 block handlers that call it checks the
-result of the write callback. rppx1_params() then returns 0, the
-remaining register writes are dropped without notice and the truncated
-configuration is queued.
+From: Song Yan <imeoer@gmail.com>
 
-Keep counting the pairs in the writer once the buffer is full, without
-storing them, and fail risp_io_params_buffer_prepare() with -ENOMEM if
-the count is above the number of pairs that fit.
+[ Upstream commit c2531939d5b959ece481f2c9f062cf53fe8a59da ]
 
-As the result of the write callback is not used by any caller, change
-rppx1_reg_write to return void to make that clear. The rcar-isp writer
-is its only implementation.
+When looking up a copied-up non-directory file with a lower origin
+after dcache eviction (e.g. drop_caches=2), ovl_lookup() decodes
+trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
+stores the resulting disconnected dentry (d_parent == d, d_name == "/")
+in oe->lowerstack[0].dentry.
 
-Not tested on hardware. Build tested for arm64 with W=1, and the writer
-and the prepare path were checked in a userspace model built with
-AddressSanitizer.
+On the next cached lookup, ovl_revalidate_real() invokes
+d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
+dentry, passing d's own non-directory inode as dir and "/" as name.
+VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
+lowerdir this fails persistently with -ESTALE: since v7.1 (commits
+2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
+while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
+immediately; on older kernels fuse_get_dentry() invalidates the entry
+timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
+which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
+-ESTALE without dropping the overlay dentry, subsequent accesses keep
+failing until the overlay dentry is evicted.
 
-Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
-Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
-Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Reproducer with a FUSE lowerdir (index=on ensures origin decoding is
+enabled for FUSE's null s_uuid even when redirect_dir/xino are off):
+
+  mount -t overlay ovl \
+    -o lowerdir=lower,upperdir=upper,workdir=work,index=on merged
+  echo copied >> merged/f
+  sync && echo 2 > /proc/sys/vm/drop_caches
+  stat merged/f   # ok
+  cat merged/f    # ESTALE
+
+Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
+and return 1, matching VFS behavior.  The upper dentry is still
+revalidated as usual, and a root or disconnected lower origin dentry
+has no parent-child name binding to revalidate.
+
+Fixes: a9d019573e88 ("ovl: lookup non-dir copy-up-origin by file handle")
+Cc: stable@vger.kernel.org
+Signed-off-by: Song Yan <imeoer@gmail.com>
+Link: https://patch.msgid.link/20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Placed the IS_ROOT(d) check directly before the two-argument d_revalidate() call. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../media/platform/renesas/rcar-isp/core-io.c | 21 ++++++++++++-------
- include/media/rppx1.h                         |  2 +-
- 2 files changed, 14 insertions(+), 9 deletions(-)
+ fs/overlayfs/super.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-index 611dfbea52ad..1385d070f88e 100644
---- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-+++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-@@ -503,20 +503,21 @@ struct risp_conf_dma_write_desc {
- 	unsigned int count;
- };
- 
--static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
-+static void risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
- {
- 	struct risp_conf_dma_write_desc *desc = priv;
- 
--	/* Bounds check */
--	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
--		return -ENOMEM;
-+	/*
-+	 * Increment the number of pairs but ignore the write if it would
-+	 * overflow the buffer. The count is checked before the buffer is
-+	 * used to detect the overflow.
-+	 */
-+	desc->count++;
-+	if (desc->count > RISP_IO_PARAMS_MAX_PAIRS)
-+		return;
- 
- 	(*desc->buf++) = desc->base | offset;
- 	(*desc->buf++) = value;
--
--	desc->count++;
--
--	return 0;
- }
- 
- static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
-@@ -541,6 +542,10 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
- 	if (ret)
- 		return ret;
- 
-+	/* The writer can not fail, check that all pairs fit in the buffer. */
-+	if (desc.count > RISP_IO_PARAMS_MAX_PAIRS)
-+		return -ENOMEM;
+diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+index 85d7f7bc1177f..6382c09c1cae2 100644
+--- a/fs/overlayfs/super.c
++++ b/fs/overlayfs/super.c
+@@ -125,6 +125,10 @@ static int ovl_revalidate_real(struct dentry *d, unsigned int flags, bool weak)
+ 		if (d->d_flags & DCACHE_OP_WEAK_REVALIDATE)
+ 			ret =  d->d_op->d_weak_revalidate(d, flags);
+ 	} else if (d->d_flags & DCACHE_OP_REVALIDATE) {
++		/* Like the VFS, do not revalidate a root or disconnected dentry */
++		if (IS_ROOT(d))
++			return 1;
 +
- 	/* Fill params header. */
- 	cpu_addr[0] = desc.count;
- 	cpu_addr[1] = 0x0;
-diff --git a/include/media/rppx1.h b/include/media/rppx1.h
-index 2e761046db38..0ea4c7e41265 100644
---- a/include/media/rppx1.h
-+++ b/include/media/rppx1.h
-@@ -27,7 +27,7 @@ int rppx1_stop(struct rppx1 *rpp);
- 
- bool rppx1_interrupt(struct rppx1 *rpp, u32 *isc);
- 
--typedef int (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
-+typedef void (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
- int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
- 		 rppx1_reg_write write, void *priv);
- 
+ 		ret = d->d_op->d_revalidate(d, flags);
+ 		if (!ret) {
+ 			if (!(flags & LOOKUP_RCU))
 -- 
-2.34.1
+2.53.0
 
