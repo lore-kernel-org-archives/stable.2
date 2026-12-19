@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.89.141.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797654234;
-	b=PCDNQktuV8X05lgoyEHAQX8EybcXY+1NlNz9naxj/aWCeZCsqWyLb2kS1Z0NGXOTpAll
-	 dxO1QwOMe6pEevQvODSejBcfnGvLt1MF2hVxc8igDsE4EZ5z+kSbLliI+BDLwFxSaLmS+
-	 mI2KFI8IQStMnDWmbw4bdERVtBzeaz2kvtF5AOHQMNDacMAMd6XhCHcG9AQfTxSKYfek3
-	 NyhZY2tqVH21CeEy1Cine7oKx2QQg+L8W4GoLsXo13wLmrIHwzC5icVlYuMAZKYSR9/WT
-	 3LHrfBBKJvCWAUl4WlRIUbait4N+7d6t3/Z43WkJDsS4wwTWT1K3dYN/41vSxukgSsw==
+	t=1797654466;
+	b=kbDzKVnov4SlzM7cgZ8LHx5hOjZ+4DBzbycM0/o/N243f9COgscOq0AcdDFTbULp0qhq
+	 1GWjLWepAjAZaqulPv8ebnkL2WzoORVZbTnVEKgUKNT/VPyrmdajTBF4mRmP3FfdMZHbA
+	 sBxsIqRa0W/eDBJCiCO7D0QkRDhfPYUIyyy+2YgfpOQ7P8p1J+hIQ3NzpclikRBsqvuhl
+	 UYaiUETD+p+Y3IDO4pKPhxfze7E7yyYSPasJXVeFIdqRls63l4IpzD3m/jqJjCaP33xja
+	 YCSsFRqCEijHLjokvXMjlWMxUQud5yuYwgms/CVWRG3+sP1FKbCt1bmyPLfIK8B28rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654234;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=CFtRVSVWqaMLjXkMEHYwMjyBSDwHIAu5ERQDdeKoIjQ=;
-	b=WkoTbbNdbeiNhF9BN8qoZpsQKOELCVL/a42TMRwj9Xs84hThn9POETRHvwNfFDZV0xQ3
-	 rCA7hAffIicFUEkCw+ZC/WMh2XqvezN+Qp9USdQOiPVdwQPXT9UCAi48T08sEJm6Qv2cT
-	 xAe6MB7ia9qnBVRhXxx3VTE71kSW3+mK4pqbUvsQOLoOQu9sKxTVM/KP5qHBtzDI39t4G
-	 0qNinQBwAluV798jV9GbX5it0VnKpCiU7+4tQWooibVIl++qcUj4csuu26XS0KA6oX1uj
-	 haiTc0Go2WpOOWqwKDdCtAl+S7vbmt7UW8+81qfEz5j6Bas+g9lYdC+vfLbX2uU6Vjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654466;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:Sender;
+	bh=NdCvUV9ct1thT6sVJ+NOGNPgqyR5Gpm3KTP1P7Ny6ic=;
+	b=TTcfzsyPj9klYxZzKCyWy0A68AYTiIbI2PQe3yueBnI8IhPqhm66yOXLfmENVQjrd+PG
+	 pJh9j8SSidLZsWM6lnPJf79KPe7wV1nrPmQAIJ6OeoLRyRE8d4fyCDUYr39sfLccg29k0
+	 xiloqJO7X7lzW9s286g7ejaY/d2G1qeV6TPymqv9Dpw2HoL4Dw9fsayZZ00Sa4LdJBFOb
+	 ieSjMoJbAERkpdPUl73FWqJouco6eojYjIiTsVSL3SkxewBvLVI/Al4qnEl6Ryq+83fXK
+	 kC3JRN/8D1CAH1G0XI2nmW7XW4skxUMk/MT3jxZDd2nDrHu7xLZ5Goa5grblny4QgEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjwR7p3F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zeniv.linux.org.uk;
+	spf=none smtp.mailfrom=ftp.linux.org.uk;
+	dkim=pass header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=sNYCGsyq;
+	arc=none smtp.remote-ip=62.89.141.173
+Received: from zeniv.linux.org.uk (zeniv.linux.org.uk [62.89.141.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D127606A695;
-	Sat, 19 Dec 2026 04:23:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A3F606A32D;
+	Sat, 19 Dec 2026 04:27:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34A3F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zeniv.linux.org.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=ftp.linux.org.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjwR7p3F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E2F61F000E7;
-	Sat, 19 Dec 2026 04:23:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797654234;
-	bh=CFtRVSVWqaMLjXkMEHYwMjyBSDwHIAu5ERQDdeKoIjQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hjwR7p3Fbh77gHPnnNF8wwzfhukYEw+KTBKP+R5FRr6DotRjydNojemDHvjMUx8ZJ
-	 +QAOG8AtBLhXJhGABCRIrn24FDxFgDlIJWMRzHfWkkwOOe+NfW04ON6kLneE3tWhtJ
-	 lsT4mQhkX8nhXoq6Lj4P+ELT5cNxg8W18hcEzXi39rIOBtWZN7wXSyzyJigGylI6W8
-	 AOOsuhtda6ykEgSqcxGAaxQ6ghAslJN47WPnmFRaU0dEnab8R94BAubRyt9Ot5alcZ
-	 lIIK92Dvr6+1r+x04vGvh84++sJkPDZ7WG9fAms2OYdKr+DZAlPrLh7uPnvu3Cw5gC
-	 vMNOp+jH9Zkzg==
-Subject: Re: [PATCH v12 12/15] can: peak_usb: don't return an uninitialized
- PCAN-USB CAN channel ID
-From: netdev-bot+sashiko@kernel.org
-To: s.grosjean@peak-system.fr
-Cc: mkl@pengutronix.de, mailhol@kernel.org, wg@grandegger.com,
- error27@gmail.com, lukas.magel@posteo.net, linux-can@vger.kernel.org,
- linux-kernel@vger.kernel.org, tristmd@gmail.com, tristan@talencesecurity.com,
- stefangun@pm.me, joasantonio108@gmail.com, stable@vger.kernel.org,
- kuba@kernel.org
-Date: Sat, 19 Dec 2026 04:23:53 +0000
-Message-ID: <179765423306.3144.18362314987263772076@kernel.org>
-In-Reply-To: <20261217-canfd_check_channel_idx-v12-12-adc1da3ca7b8@peak-system.fr>
-References: <20261217-canfd_check_channel_idx-v12-12-adc1da3ca7b8@peak-system.fr>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=linux.org.uk header.i=@linux.org.uk header.a=rsa-sha256 header.s=zeniv-20220401 header.b=sNYCGsyq
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=linux.org.uk; s=zeniv-20220401; h=Sender:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=NdCvUV9ct1thT6sVJ+NOGNPgqyR5Gpm3KTP1P7Ny6ic=; b=sNYCGsyqHr5TgYVCqfswsEvjxT
+	dZSbpXu9rGxgk3LJy/+za4FTouJqx4omLRDB7xcT7OPbtbvLqSnKzoFRudgoI0uecVeeORKuKNw8W
+	d/LYHBnp90o/Hr89iPLtqHQSVKCZcoOJgbxbWsfgwDUGMfcSkbW+RnIPUkTn1/Y/8p/KxvhsA+cEm
+	D0lrSpUTckLa3azB2TuI+4prBxIt4D7rR84CuSQgTFD4EQm6YD8B4jNLViBJpdUWhPTWa/GdELDIb
+	uJ6qMuU7/3G11I87Jt0uhxwC1nRIJPW3rqXV7VyUIgICy1d4NYbhrYCrIyAdZofFpI+IKsQyr4zsE
+	w8EERNkg==;
+Received: from viro by zeniv.linux.org.uk with local (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xem2o-00000000Zmb-0VvT;
+	Sat, 19 Dec 2026 04:27:42 +0000
+Date: Sat, 19 Dec 2026 04:27:42 +0000
+From: Al Viro <viro@zeniv.linux.org.uk>
+To: Amir Goldstein <amir73il@gmail.com>
+Cc: imeoer@gmail.com, Miklos Szeredi <miklos@szeredi.hu>,
+	linux-unionfs@vger.kernel.org, fuse-devel@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ovl: do not revalidate disconnected real dentries
+Message-ID: <20261219042742.GB989762@ZenIV>
+References: <20261204-b4-ovl-disconnected-revalidate-v1-1-f9bf277d1a43@gmail.com>
+ <CAOQ4uxj=9YRXBSHnRMre8F-RE7y4DzZBRHCNGtwwwo9JwN8Vjg@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,65 +66,39 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAOQ4uxj=9YRXBSHnRMre8F-RE7y4DzZBRHCNGtwwwo9JwN8Vjg@mail.gmail.com>
+Sender: Al Viro <viro@ftp.linux.org.uk>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Fri, Dec 04, 2026 at 12:53:14PM +0100, Amir Goldstein wrote:
+> > +               if (parent == d) {
+> > +                       if (!(flags & LOOKUP_RCU))
+> > +                               dput(parent);
+> > +                       return 1;
+> > +               }
+> 
+> simpler, before dget_parent()
+> 
+>         /* Like the VFS, do not revalidate a root or disconnected dentry */
+>         if (IS_ROOT(d))
+>             return 1;
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Careful - the use of IS_ROOT() is safe here, but it's not immediately obvious.
+It *can* go from true to false right under you; what it can't do is the
+opposite (i.e. if it had been false, it's bloody well going to remain false
+ever after).
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+I'd suggest adding a comment re apparent racy use, to avoid getting readers
+confused and KCSAN folks overexcited...
 
-- [Medium] can: peak_usb: ethtool EEPROM ops fabricate 0 and omit -ENODEV
-  on disconnect
-
---
-
-> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
-> --- a/drivers/net/can/usb/peak_usb/pcan_usb.c
-> +++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
-> @@ -386,7 +386,7 @@ static int pcan_usb_get_serial(struct peak_usb_device *dev, u32 *serial_number)
->   */
->  static int pcan_usb_get_can_channel_id(struct peak_usb_device *dev, u32 *can_ch_id)
->  {
-> -	u8 args[PCAN_USB_CMD_ARGS_LEN];
-> +	u8 args[PCAN_USB_CMD_ARGS_LEN] = {};
->  	int err;
->  
->  	err = pcan_usb_wait_rsp(dev, PCAN_USB_CMD_DEVID, PCAN_USB_GET, args);
->
-
-[Severity: Medium]
-This closes the stack leak, but doesn't it trade it for a silent wrong
-answer? In the disconnect window pcan_usb_wait_rsp() still returns 0
-without talking to the device, so pcan_usb_get_can_channel_id() now
-reports success with *can_ch_id = 0. Since 0 is a perfectly valid
-PCAN-USB channel ID (pcan_usb_set_can_channel_id() accepts 0..255),
-userspace has no way to tell it apart from a real read. On top of that,
-peak_usb_get_eeprom() also overwrites the cached dev->can_channel_id
-with it, and that is then what the can_channel_id sysfs attribute
-shows.
-
-The write side has the same problem. peak_usb_set_eeprom() goes through
-dev_get_can_channel_id() and dev_set_can_channel_id(), and
-pcan_usb_send_cmd() also returns 0 once PCAN_USB_STATE_CONNECTED is
-cleared. So ETHTOOL_SEEPROM reports success and updates
-dev->can_channel_id without anything being written to the device. As
-far as I can tell, the PCAN-USB Pro and FD paths behave the same way
-through pcan_usb_pro_wait_rsp(), pcan_usb_pro_send_req() and
-pcan_usb_fd_send_cmd().
-
-peak_usb_stop_rx() clears PCAN_USB_STATE_CONNECTED under rtnl_lock(),
-and the ethtool ops also run under RTNL. Given that, would it make more
-sense to check the bit in peak_usb_get_eeprom() and
-peak_usb_set_eeprom() and return -ENODEV, the way peak_usb_ndo_open()
-already does? Or would you rather have pcan_usb_wait_rsp() return
--ENODEV when disconnected? Keeping the zero init as belt and braces is
-fine, but I don't think it should be what decides what userspace sees
-here.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8%40peak-system.fr
+PS: proof is based upon the following -
+	* all stores to ->d_parent are done either in __d_move() or to a freshly
+allocated dentry with no pointers to it existing outside of our stack frame.
+	* all callers of __d_move() are under rename_lock (exclusive); ancestry
+of all dentries involved is stabilized by that.
+	* stores in __d_move() are downstream of the checks that would flat-out
+oops if they _ever_ ran a risk of setting ->d_parent to dentry itself.  The
+proof that these oopsen really can't occur involves quite a bit more than that -
+call graph of d_move() is not small; said that, for "if IS_ROOT(dentry) is false,
+it will never become true" that's not needed - these BUG_ON() are enough.
