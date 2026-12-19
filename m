@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797719292;
-	b=i390zneahFcmiSyFn27nvYwW575XGhfMRatO+4hnI1dnLhf0HY5qbQ9EtKPj5X6YbyAg
-	 IqvzMe9NaCYbjbBLGDR3XDm/mpZQ1y5E0QCi9H8upfHvKTb9Jv12qO06iDXxlx7ns03tm
-	 y08lIajY2i+ohBgSf6RLuUQ0ZJur4WkT+cehKY9maGo+J9bbrlHVPTeD45BtcnFg3XqhG
-	 BQs8HB5c9Qi4BE+W1Hit+4iXgaZDXvsQ45NZ1oAHUC7qKYxmUQrygzRyWO3Jav/7X6Sv8
-	 buN9ZiUI9PZByJfSt7+Okv2gt9TULm7rYNhP/i5n9xtg+pHpcgLZaGQCz5Odgj+RoMA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797719292;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-	b=SlCrw+6GULZOPD+oHLwZIvta4EMU3yW1C2xJQdL+Ee35kvATXFtlSic5azFOY9Uj7LAy
-	 RynNsJUPpgeKZvdx3g0mDIvkgwGHLnf/NKtmpTOnTOR7ZcS4WQW9LLFxN/lduPiaCP0lA
-	 Eevzx+ZZkM57RD3FGX7IXxoehaATsH2Ct3IH3rQ79n/TD7aNny7EwoHgweKRiHa9iLnaI
-	 p3hZl4xc12/lVd5xgyzIcf3kq7BShcO7kXwPeum+0NVOxW4XyvMfnypEqcGrISjw1c283
-	 z9FI+QAFoYSBaAYBBLXrfGK43u/4DWRSiexfZs0HHe9Gux0aUtZLR2wMT23ggysM6dw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gxkt6qM5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797720417;
+	b=igZq00GQ2jfS12NyeZLtYysd+UQi6NH+g451bfr2c/el9ZPKyNiDY/1wHdaEgZuhDRrF
+	 dfTX1FSco42sOJcFpZBj72yZqWF7mCj+CLI22BrZOU2FNnG/qy4TxAHnClgpy7SaZnH7l
+	 HmteNvSDGv6fXP9LZK8yXrB1K1yUDWQWGuYfJ9kheShWfI+tO7UurHafRxtC1mPqAC639
+	 843fxV4+fuRSL5j43QhXqeQ3JDTAPdUOQeNBoHf26aV0L9SVOO1nPIcgHdhKXDBNRarfI
+	 +ww+GQyTEHQmb1fcqr3YKX9WLTEQ1cDfwptZRuovm+XdewOW9knffGO7efJoIZPsNIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797720417;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=LUMF7p8fOefBNaMK20iEdwO7UN0LVuhKaQ5wLIiiWWA=;
+	b=adVAHQ7anLMbTIsDmiMnXYa2+PGS1aT+HBHB4BT2qBqe2BBbwoKnWZ5blbRnKuWPmS5F
+	 XyEaI0eoNndXP+tjvv+X350CepxVeDl9U0BdABen+ARE+r76qg4V4kWzxI3+u3RE4Aykf
+	 0Lch1KRiVoygPu6jGFG6DaB8MAb1Po72M6zfBrsjaiilmRBsJkIPBosinftLKawOq8M64
+	 CR9sWhcij3/jrFPUb5+XmL+/MfzyeWWDHDS9eL1FdwNUWmtrH3DyiAbhy8k+MhjfuVQdG
+	 IvOkMPrWN8W5Y4eUJVFnnKD07ISlxRhmm3MyFpGL3sVd7gJS60511t8D5HMbtTUV2cQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBa7TmoS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB1F606A334
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 22:28:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DB1F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13AB5606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 22:46:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gxkt6qM5
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b7d0db49c8so28791327b3.0
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 14:28:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797719290; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BHLOywdeG0jpoiY+nDkH6sfiHHd6tnUe9WMC6vlWyB7SxCGv+Zu+o4ywCX47z+j9z2
-         jq0ZLmEJNNqMQhX1ly6T32pYHppKe9jDjm8FZqDEmYqKHYAePSCTro4xEo3aatX2uXta
-         aHPYM3aPjQNLRfXqmJC84ZrZ0qJfipMbPywuljAAFmFj/LdSnYY6fhzptsBuydqKwI1g
-         seuuRZQDpuY/lqLHAN4852OIsb3iEZ/u1GsrgYJqy5GtSG/Gs8zbcE9qj4hyYwyb2ya6
-         FEfeYjDv35pZW1yV8kJy616gLPAid7XughQpjqE2kCBz2P6fMgC1DzaATz6ugqGQOK2/
-         /m+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-        fh=pMJ4fMaGXof0ISa2BG8ROOueyfKb6l2zdVDcbjiCDBM=;
-        b=kgIZeubYFKKiiXfkkel+E0sTewfRmjYkyOEcMOGbaR9C8QZ6P6CFr9x3emcUSdtqJ6
-         /wHHcfpo/CBMHu4acyrUBaf1HXFiMFgBnB4JA6nmqkSsM87HNhrFysivdWwwbk+Yq6V/
-         kcevKGtpcYZjeCCufAVRdGdYy8FbWcFB4yPxczPdNDvxhb8lzrAeEeSKbbzuZxUg9pMt
-         DMJdEqZjhrTvrQJX6BKiGeRCRBJ0npo1fgdxugqedTmqvKLwaxmPKFTbPMjAjMNmsNAW
-         RS/R4KUyRfkxvjmFEm6b8c5RpRKA04TBNSDx7DF6juXgoMXYr466+dTFPOgMxnQIxzav
-         cMbA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797719290; x=1798324090; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-        b=Gxkt6qM5ZkEDC4zT0NPNbVsL7W41+yzzf9WTAPYEd8QpMFhNH1Njh933+zp8oh2Hbz
-         3wRBPO6oD+vBOxsNplVtM9YU0FYE758bsut44uHFz5xa72mOjLoaxSUVpbM+Qw+/QHcR
-         IXwxx652nEyjedM2Cs/B41VYMat8VVkHyiX0dE+I4Rw3TEfC15MNoWDxjlXgOkI0E2TN
-         Hzb2xI2R0qMSJ6kmzZhMLhxoKjCeKBHc15c85dwj18Rhxpgy67akNUy0L1KGMXcf7/Kc
-         i8FYnCXLP6hkIO1MNfDmZtINIoQQx4ZnPzeCSxOuexEtPoC0xgc+4XDXWv6it031vPCC
-         ixPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797719290; x=1798324090;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
-        b=mPIcYRMYlZyAs+d4UFDKorC7k/0n9pCy0TA/11zNT24wzIGqO+kD8qVChF7guxi3zd
-         IHothgmy9ZszFjisC7+IZnzQe2qkSHTVmhz7wz8liEEMYEhQTMQ++aLi7KwOJFA2t1Pu
-         KxxZRoSpWnyZE22ikqMmvPy49J/PiPmmdKEUn7IncpAtthZvdt0UthDOQOMGsxUcAYzE
-         LutiKvjVY++OAFE7wNvkKWsnOXxiwgs+nhMmPzfyBdahIiwqcYUIlm5qLixlhC7Aal6T
-         OLRD0Ozfx7JC7yfqtdWBmHASz9YOX0HbN8iq6Em17sB0NC4gx36+toof34yIvj0W0bFI
-         sGfQ==
-X-Forwarded-Encrypted: i=1; AL+hErHbq5Vh0JXS15xBSARgyzUKfwMKOlCvaQnzHU0MqkEKpvyP04+BNvj70vvPBf8sNV8EbcQ6Y10=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfQuG/ZCDi82l6hI10LQAcd8hxW8T2HeV3zC+7Ubzkse/+UscZ
-	swGl+PWFVanmgiJXeSlDpqOUleq5Eti+HvTL/tPtK2yKwTWnxKdx21uriYJEIeqpAYJsmrUiUDl
-	eiLvzgFa7dqfvdfY497Qykt6qTw4jhy41bDUAW8I=
-X-Gm-Gg: AZFdTZdWrWrNzR2q2p6FoMj6DeyOnFcCiBifuAC9cssO4og26dU0WkcyIqD9fWpEgsy
-	dYacQVybXhveVo7TpJklZT35ULWJFM+7OlrrvnMKjHPgPiRDK50zJXg47yZYAx7kBGcaMFf1F1+
-	QlrZJ3BOTybNPBJGhyL3CXJ7LIWFnNSZzzQVaiY6g09q80N/c9Rqi0lCxPYezKvwBTpAVgRxvD5
-	RNQgTnRQcYAB/UjZUc1Ltfefs4C/zk9jWBlPdEKdLKDzS618MKplSV2AvdwJB/jIg5kUHy0zuuL
-	htfWa0RaNBUY8PqejFkInJUkdrF/C8kesF742rhcdV4g59nT0gelfJpfNyyeF9px6KGO4jefEnb
-	dQw51VZSQ/57Kwj8FEzn4Ln0/ogQpFeurMfybso+O/gdZrFaFXUe4BYfI
-X-Received: by 2002:a05:690e:1385:b0:67d:a511:5e71 with SMTP id
- 956f58d0204a3-681d9f7e39dmr701031d50.150.1797719290336; Sat, 19 Dec 2026
- 14:28:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bBa7TmoS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BFA71F000D9;
+	Sat, 19 Dec 2026 22:46:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797720416;
+	bh=LUMF7p8fOefBNaMK20iEdwO7UN0LVuhKaQ5wLIiiWWA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bBa7TmoS95AHaaDbsRskLllMcU+mF+OMZ69rWa6/d4djuR9phOS7V/auzO59UtRRC
+	 oN56y9Rdw5TqPsSr+yXY8LX98MZPsokrab8g06lAfu5qmfhiAPCvkGSA7cxOJSkTY0
+	 GqPJUzXEG31uc11rqOve2P4f6eKpTaioT4rPH3kaeUSxHwe5Nr2AgZqbfGvSWUlAxv
+	 xLmGy5rHkcaLdecNkpMmL2vO59znG2faxNI6UtQaORtWTjqi9SWumcd8a/psSkH21w
+	 f6jEfpy7O8cZ6ufYv4qxNK0BSM6nzymk23JroCSIQxGugQGTR3afeh/TvfuWf+KGMv
+	 ss/6oknbb6acQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] tcp: fix IPv4/IPv6 type confusion on receive
+Date: Sat, 19 Dec 2026 17:46:55 -0500
+Message-ID: <20261219224628.2986038-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121950-tremble-whooping-20d1@gregkh>
+References: <2026121950-tremble-whooping-20d1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,162 +59,124 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219023133.45-1-ndokutovich@gmail.com> <CABJonzb9P2sQ9gOPLV-A=bonpd2D+d1kRqNyh_9uR1J647DH1Q@mail.gmail.com>
-In-Reply-To: <CABJonzb9P2sQ9gOPLV-A=bonpd2D+d1kRqNyh_9uR1J647DH1Q@mail.gmail.com>
-From: Roman Rus <rus.roman@gmail.com>
-Date: Sat, 19 Dec 2026 17:27:59 -0500
-X-Gm-Features: Aa3M54qhptAZ5WZlCgkLfcOPSfobMYso63eDaVSPfdtEcikc7BjHO7p0ad8Oa0M
-Message-ID: <CABJonzaHQSWPR1fs6Hqi=UgLunxuSds8iJ+LWsmUC3wxMDZTEw@mail.gmail.com>
-Subject: Re: [PATCH] netfs: Retry atomic copy after source pages are reclaimed
-To: Nikolai Dokutovich <ndokutovich@gmail.com>
-Cc: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, netfs@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-cifs@vger.kernel.org, 
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Nikolai,
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-I tested your patch against my isolated two-VM CIFS reproducer using
-identical v7.4-rc5 builds (kernel 7.4.0-rc5-cifslab, same .config,
-taint=0, separate fixed-kernel Samba 4.17.12 server VM on 6.1.0-54)
-swapping only the signed netfs.ko module (pre-patch blob 42ca521fcad3,
-patched blob cab03444b9d5).
+[ Upstream commit e84bb99b8176a962ac79f64540e25c23efbb72e5 ]
 
-1. With controlled memcg reclaim pressure and default dirty ratios
-   (MemoryHigh=2500M, MemoryMax=4G, MemorySwapMax=4G,
-    vm.dirty_ratio=20, vm.dirty_background_ratio=10):
-   - Unpatched: FAIL, write() returned -EFAULT at 2,782,920,704 bytes
-     (netfs_perform_write returned -14; source buffer readable and
-     matched; ~4.6 MiB swap; high 166, max 0, oom 0).
-   - Patched: PASS, full 10 GiB (10,737,418,240 bytes) copied, fsync
-     and SHA-256 verified in 292.3s (~4.6 MiB swap; high 31009, max 0,
-     oom 0). A kprobe on the new copy_failed branch recorded 2,432
-     retries (2,445 in kprobe_profile) with zero negative returns from
-     netfs_perform_write across 24,883 calls.
+tcp_v6_early_demux() attaches the found socket's cached input route
+without checking its family. A v4-mapped socket caches an IPv4 route
+and is hashed by its IPv4 tuple, so an IPv6 packet from ::ffff:R to
+::ffff:L whose IPv6 hash collides with that hash gets the rtable and is
+passed to ip_local_deliver(). Later packets in the same receive list to
+that destination inherit the route through the route hint, so IPv4 code
+parses IPv6 headers chosen by the sender.
 
-2. With my original lab settings (MemoryMax=4G, MemorySwapMax=4G,
-   vm.dirty_ratio=80, vm.dirty_background_ratio=10):
-   - Unpatched: FAIL with -EFAULT at 4,598,005,760 bytes (no OOM).
-   - Patched (2/2 runs): hit copy_failed 36 and 13 times with zero
-     negative returns from netfs_perform_write across 4,403 calls, but
-     then hit a memcg OOM kill at 4,616,880,128 bytes with
-     file_dirty=4,261,412,864 and file_writeback=12,582,912.
-   - Note: this same memcg OOM also occurred earlier on unpatched 6.10
-     when avoiding -EFAULT via mlock (file_dirty=4,276,813,824), so it
-     appears unrelated to your retry patch (just dirty cache exhausting
-     the 4 GiB cgroup once -EFAULT no longer aborts the write early).
+A follower that IPv4 sees as the final ACK of an IPv4 handshake on a
+dual-stack listener creates an IPv6 child that ends up holding an IPv4
+route. Its next transmit reads rt6i_idev past the object and increments
+a per-CPU counter through the value read:
 
-With the caveat about the separate dirty_ratio=80 + MemoryMax=4G OOM
-above, your patch fixes the CIFS -EFAULT regression in my tests.
+  BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020
+  Read of size 8 at addr ff110000127e36d0 by task python3/265
 
-Tested-by: Roman Rus <rus.roman@gmail.com>
+Two followers that IPv4 reassembles into a datagram shorter than the
+IPv6 transport offset make skb->len wrap: an ICMP port unreachable then
+quotes 511 bytes from past the received frame to an address the sender
+chooses. Others reach BUG() in __skb_pull() or a NULL pointer
+dereference in ipv6_dup_options().
 
-On Sat, 19 Dec 2026 at 01:29, Roman Rus <rus.roman@gmail.com> wrote:
->
-> Hi Nikolai,
->
-> Sorry, not a kernel dev here :)
-> Tried to run some repeat tests on my proxmox using the same
-> `7.4.0-rc5-cifslab` kernel, with and without your patch:
->
-> | Result | Unpatched | Patched |
-> | --- | --- | --- |
-> | Data written | 4.28 GiB | 4.30 GiB |
-> | `EFAULT` | Yes | **No** |
-> | Retry branch triggered | N/A | **36 times** |
-> | OOM killed | No | Yes |
-> | Full 10 GiB copy | Failed | Incomplete |
->
-> Will try to get more details, but Codex is refusing to do anything,
-> considers it cyberthreat
->
-> On Fri, 18 Dec 2026 at 21:31, Nikolai Dokutovich <ndokutovich@gmail.com> wrote:
-> >
-> > netfs_perform_write() faults in the source iov before grabbing the
-> > destination folio, then copies with copy_folio_from_iter_atomic().  The
-> > faulted-in pages are not pinned and can be reclaimed again between the
-> > fault-in and the atomic copy, for example while waiting for the folio or
-> > under memory pressure.  If that happens, the atomic copy can return zero
-> > and netfs_perform_write() returns -EFAULT when no bytes were written in
-> > the syscall, even though the source buffer is valid; retrying the write
-> > with the same buffer succeeds.
-> >
-> > This was reported for CIFS buffered writes under memory-cgroup pressure,
-> > where the write fails with -EFAULT after several GiB while the mapped
-> > source buffer remains readable afterwards.  The bug was introduced when
-> > netfs_perform_write() was added in v6.8 (c38f4e96e605); 9p has used this
-> > path since then, while CIFS only began routing buffered writes through it
-> > in v6.10 (3ee1a1fc3981, "cifs: Cut over to using netfslib"), which is when
-> > the regression appeared.  On the unpatched kernel the same race can also
-> > end the syscall as a short write.  The failure is reproducible on 9p with
-> > concurrent reclaim of the source pages: write() returns -EFAULT and a
-> > retry of the same buffer succeeds, so the same mechanism can explain the
-> > reported CIFS regression.
-> >
-> > Mirror generic_perform_write(): on a zero-byte atomic copy, unlock and
-> > drop the folio, reduce the chunk size if allowed, fault the source pages
-> > back in on the next iteration and retry the loop.  Only return -EFAULT
-> > if the source pages cannot be faulted in.
-> >
-> > At the minimum chunk size, retries continue until the source pages stay
-> > resident or the task is interrupted.  Each retry passes through
-> > balance_dirty_pages_ratelimited_flags(); when that does not return an
-> > error, cond_resched() allows the task to reschedule.  Signals are checked
-> > after acquiring the folio.  A genuinely unreadable source still returns
-> > -EFAULT at the loop-top prefault when no bytes were written, and partial
-> > progress is returned as a short write.  On the same base kernel with this
-> > patch applied, the 9p reproducer completes 2048 MiB without -EFAULT, with
-> > the invalid-buffer, resident-buffer, fsync and readback controls passing.
-> >
-> > Reported-by: Roman Rus <rus.roman@gmail.com>
-> > Closes: https://lore.kernel.org/regressions/CABJonzZYerAPD02qvdDUh+RJBYeL7ps9M6p+cBRcC_F671auYw@mail.gmail.com/
-> > Fixes: c38f4e96e605 ("netfs: Provide func to copy data to pagecache for buffered write")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-> > ---
-> >
-> > Roman, could you please test this patch against your original CIFS
-> > reproducer? I reproduced the same failure mode on 9p, but have not yet
-> > confirmed the fix with your CIFS workload.
-> >
-> >  fs/netfs/buffered_write.c | 16 ++++++++++++++--
-> >  1 file changed, 14 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/fs/netfs/buffered_write.c b/fs/netfs/buffered_write.c
-> > index 42ca521fcad3..cab03444b9d5 100644
-> > --- a/fs/netfs/buffered_write.c
-> > +++ b/fs/netfs/buffered_write.c
-> > @@ -368,6 +368,20 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
-> >                         break;
-> >
-> >                 cond_resched();
-> > +               continue;
-> > +
-> > +copy_failed:
-> > +               /*
-> > +                * The source pages can be reclaimed after the fault-in above,
-> > +                * e.g. under memory pressure, in which case the atomic copy
-> > +                * above can return zero.  Drop the folio, fault the source back
-> > +                * in on the next iteration and retry instead of returning
-> > +                * -EFAULT.
-> > +                */
-> > +               folio_unlock(folio);
-> > +               if (max_chunk > PAGE_SIZE)
-> > +                       max_chunk /= 2;
-> > +               goto retry;
-> >         } while (iov_iter_count(iter));
-> >
-> >  out:
-> > @@ -384,8 +398,6 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
-> >         _leave(" = %zd [%zd]", written, ret);
-> >         return written ? written : ret;
-> >
-> > -copy_failed:
-> > -       ret = -EFAULT;
-> >  error_folio_unlock:
-> >         folio_unlock(folio);
-> >         folio_put(folio);
-> > --
-> > 2.43.0
-> >
+The sender must be on the same link and find a colliding tuple. Without
+the hash keys that is about 2^32 candidates, and a half-open ICMPv6
+probe serves as an oracle that tests each one without completing a
+connection. Once a colliding tuple is found, a sender can use it as
+many times as they want.
+
+A local user who can create a user namespace can skip the search: the
+order of /proc/net/tcp, /proc/net/tcp6 and the tcp_metrics dump gives
+away the keys of its own network namespace. That leak is out of the
+scope of this fix.
+
+tcp_v4_early_demux() can likewise attach an IPv6 route to an IPv4
+packet when ip6_dst_check() ignores the cookie.
+
+Without early demux, the same packets still reach tcp_v6_rcv() when
+::ffff:L is routed locally, as with a transparent proxy's local ::/0
+table or in a user's own network namespace. The established lookup then
+hands them to the v4-mapped socket or its request: a backlogged segment
+is processed by tcp_v4_do_rcv(), and an ACK completing an IPv4 request
+takes the IPv6 branch of tcp_v6_syn_recv_sock().
+
+Fix early demux like commit 5636e6732056 ("udp: do not use a
+cross-family sk_rx_dst in early demux"): only use the cached route if
+its family matches the packet. Drop TCP segments with a v4-mapped source
+in tcp_v6_rcv(): tcp_v6_conn_request() already refuses them on a SYN,
+so no IPv6 connection can have such a peer.
+
+Fixes: 41063e9dd119 ("ipv4: Early TCP socket demux.")
+Fixes: c7109986db3c ("ipv6: Early TCP socket demux")
+Fixes: dcc32f4f183a ("ipv6: weaken the v4mapped source check")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Link: https://patch.msgid.link/20261213065447.56333-1-juanagusnicco@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: Adjusted patch context for the original early demux locations and the explicit hash table argument to __inet6_lookup_skb(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/ipv4/tcp_ipv4.c |  7 ++++++-
+ net/ipv6/tcp_ipv6.c | 11 ++++++++++-
+ 2 files changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 6a5660cece2bd..9cfbfbc60beaa 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -2031,8 +2031,13 @@ int tcp_v4_early_demux(struct sk_buff *skb)
+ 		if (sk_fullsock(sk)) {
+ 			struct dst_entry *dst = rcu_dereference(sk->sk_rx_dst);
+ 
+-			if (dst)
++			/* IPv6 sockets carry LOOPBACK4_IPV6 as their IPv4
++			 * addresses, so one can be found here with an IPv6 dst.
++			 */
++			if (dst && dst->ops->family == AF_INET)
+ 				dst = dst_check(dst, 0);
++			else
++				dst = NULL;
+ 			if (dst &&
+ 			    sk->sk_rx_dst_ifindex == skb->skb_iif)
+ 				skb_dst_set_noref(skb, dst);
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 2a7c7660240dc..04a0a8e2d7850 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -1768,6 +1768,12 @@ INDIRECT_CALLABLE_SCOPE int tcp_v6_rcv(struct sk_buff *skb)
+ 	th = (const struct tcphdr *)skb->data;
+ 	hdr = ipv6_hdr(skb);
+ 
++	if (unlikely(ipv6_addr_v4mapped(&hdr->saddr))) {
++		__IP6_INC_STATS(net, NULL, IPSTATS_MIB_INHDRERRORS);
++		drop_reason = SKB_DROP_REASON_IP_INHDR;
++		goto discard_it;
++	}
++
+ lookup:
+ 	sk = __inet6_lookup_skb(net->ipv4.tcp_death_row.hashinfo, skb, __tcp_hdrlen(th),
+ 				th->source, th->dest, inet6_iif(skb), sdif,
+@@ -2024,8 +2030,11 @@ void tcp_v6_early_demux(struct sk_buff *skb)
+ 		if (sk_fullsock(sk)) {
+ 			struct dst_entry *dst = rcu_dereference(sk->sk_rx_dst);
+ 
+-			if (dst)
++			/* An IPv6 socket can cache an IPv4 dst. */
++			if (dst && dst->ops->family == AF_INET6)
+ 				dst = dst_check(dst, sk->sk_rx_dst_cookie);
++			else
++				dst = NULL;
+ 			if (dst &&
+ 			    sk->sk_rx_dst_ifindex == skb->skb_iif)
+ 				skb_dst_set_noref(skb, dst);
+-- 
+2.53.0
+
