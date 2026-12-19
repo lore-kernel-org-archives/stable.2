@@ -1,107 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797667133;
-	b=i5SpZZTBWJUBfp/3hb28e2pC3lMRYNAO+ujHI6T542Fb3QWmciVq3GerKEeT3xoFy0vH
-	 H3LimruLJMKKAxJ/gMd4iRsZjJUWZ/8IR7pzXlKH6SuCw33Wpr2FgpD66E6dWOyaT7KpV
-	 KDegM5Wc0OQg93mqjQf/kNyAuFo3Eaa8yWahCxLyzkLstQmsl+eTa0ZpcSdnYOPhp9T13
-	 YPCdapA1F8ii1kyBe5zSzaprkAO7Ch4vQl6Gqr14nziKfM6UieUkAbyJbHdqOnbkFLtWN
-	 NgHpZsppudJjQfy9AVInCtILavE5LqmttHNpBGe8meRggjZbGhVWsobyBhFEyd/oZOg==
+	t=1797667853;
+	b=VlM4iUg0srogYgB+m5ndeR6jqCjnT3FCs0srTQC4mxxZlxrlKLf6LFr6I4N4mTHnfvGG
+	 sxGNpo36I5VoNO09cn7emM3WUV3uyHcz+WqxTsusIhGJr5aDJMFrfqCyEddQZ5M+nS9/F
+	 C7J2vOMUNI2zmhbbl6UPqSmZOGU2YCHTuwdZ6j2IQ9I1LVS6mebLrjWHGADiNQ4A4nypV
+	 N5lHPivVbH+JTR1J1LoxYOZs6KpQ3RNNZT8vGMrTkwVCxZltshnyRBNLfmCsCKJoSwhdK
+	 zbzkF6KHekK8PATK7D2Zgn7x65pxl2J5UcyLMBATUz07yRgsy0DbbYsc3dJZTBGWRZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797667133;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
-	b=R7XlMj94/zUUF1NxglawXp3u0nmtJYqF0L9G0nhauvcV6pFnx5K6sgLm2N/vc70ZI+x8
-	 Qt2FdoxHhhcL+yEebWunrLeugFKMlKHCtGk670PxQCuvhuj0zGJlWDP8gvW3Y2W0mxFSR
-	 76J/LwxMA7JyA7qDIPV9ZgbHDSmtxG79j3O5GWI3IWsvxD5tLXeCBMv9H9cj9KzXtAE+e
-	 jcwpBG6gn/3pNfb9n3wkmcjtXsTc/Sel/KcTKz/J67g+cfxpSvSAr/A7i55a/2e8QzIqN
-	 vdOTM115iK2G1O+EF19oce+rq/W/G2k992mBZLDLGpKVrbsKFGAaMJILwdv2aDsxTKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797667853;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PAQy2yaLgaXFtmRQ1qT/o3iH4ST36i99lp1LnbmGh/o=;
+	b=JckHPae4d7UED4gAscTP9xiq4hzcnyz8rPQZ+prwCotvwjqMqb/o2hud0x34zbXIOG7Q
+	 +1xe2hkku85qHxwUZQbRvgK/6jH9rgA8/tGevTw4cAvYoqGsN6wBo9JOJvpbkD1I+RmUT
+	 e1On7RZONuZ/E/4b3FTE/w3DtjX6r1cmxBFVHdO0Dpj/SjVHr7D5+Ki5qKdfPjADG5ENv
+	 ZxIAn3wZgy0NOHspFA++BLTGmz/IAb0Fy/Ep+feKIVjh5gu1oMbGXP1/ivCPAhOoh5AJ2
+	 PFE6omXUMppeXocfzYb5PG85KIoFPUnfqolm60R8GQrxBBoDK75nkFWEtxyhnvqLsGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VXzq1h18;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="XAZ/62R4";
+	arc=none smtp.remote-ip=115.124.28.49
+Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13549606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 07:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13549606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D19606A32F;
+	Sat, 19 Dec 2026 08:10:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60D19606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VXzq1h18
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b546061d58so6664460c88.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 23:58:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797667132; x=1798271932; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
-        b=VXzq1h18W8f71291ZIUXxngMiz8CIve4s7LgR2VgkghHpizoPBxzIpsDmDkW1UaVRs
-         q4002DZ+t04JlkFJ5nysPo+lIqyyykORlCzGPsKgE8gDGpmrlknTAF+/zsCsmVwBwPSy
-         /7VjOWVCzccSyo9rB/Xd4+Zim3jbddiBFwc5KYMmW0raBdTnCb9FJExubQtmQXVhoJ96
-         rl4s3hQ/WYyffSzeyQqJr/XA9V2uChWjk7UqR93kl+An5IYp7NGh9hcoUCIrXKd/93JP
-         F2drzfN0BWQw45bwvRbgmbSRYt1ZA0SDLtHyjZYHM1KFmIU0obA1U3mcNEdKjUi453DZ
-         3Mpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797667132; x=1798271932;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
-        b=wYe7sMxt4+Hr5E5qNNTSxA9FMCVwNPZLEboRyilu/hzK2S5Q1HLL2EabKYkZEBbcjh
-         MITUuckkIcRmg7L4PMBMy5M4hD5kazXirpPYQtfUBVyO3Ic/TI9wkyPirvGAxZeoIQ/c
-         3j/oelQaAG5z6vbrLPyS6YsJdQvJm2UnoiwpNDzlcSLLZ2U2YGvI+jioruITBS9yfmcF
-         NVWyHE9AP0L8rLzcZRCsOKNb6NPaXJEqw5WTQLkwVR4WZP1OZ2JW1ksa+nuxw8CCFccm
-         lRuku0/ufGsUdev/cSaQFwas+TVEALzopLkVgSxEjyjCBhHWadNlmr7OSJruIgioWffg
-         wftw==
-X-Forwarded-Encrypted: i=1; AL+hErHfC6nLYvNQdFURTd/Qfb0KkzyLyXJrnzz8ZU/EQR6y8DNb9Ytn9pNm91DtpZT2ijy7lV1eGto=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIyn9bPDEr3JxQ+8+wHw55JNNwQfwlH6qj+NNR9B6uQYxjsGVr
-	Vm+XxLXDajbkqJlMteTaV0SKhc7rsyCUKTqcCvi65rcpNBURmgRT+gft
-X-Gm-Gg: AZFdTZe4jvpaaqR1GpSsLJusuweVJTEIeMSAao5+UkDF6kmxBpe4zPGGW0Pe/avpeyN
-	mfgw5LfZs2yQoUI3Ct0jHq1HUIlJ2KYIU21qL5INeOkvgk/5ZAA6WpDDuGKbcgymEtIUaS7ueC/
-	kSytRzW4fFRNPrtHaKnmaeOseVkR6KY8GAoe6S5z02BWbN4mqhlCeaxdLMHux89vtGPP8gc7uUy
-	ftqEmzh3ec6u+lZFaPFCWTs7XyIfpiYOYZNIrQyd9WLT1CpmGF/NHX+sUervGYxJyWqCXOqUQOG
-	S9VhVjB1yaQHqXrvz33XGHUgKfwYUT7HrOLsSShvMZu2SSkJST9TTn6wY3Zc6v9o2LZCrtxLl4q
-	g/WiQjW9BCEJLJ8+RZvPGvXMXkXCPS2q6kd3vkeDL652ULHd+BG+pS66l22e+K65bmPfnRQHnKR
-	3hA4v/eo5Yu5WZTlHvKqsu6S5KJhk7btp1aaXL/FbXVwPg4bIcVl16m2WJ6gjI6AEXm7OEDi1SS
-	W1LDpvtgRBiKGeIii6gxUUa/kw1mXlBP6QBz93I+mBZ7rPl116M9ktEA4PTIuC8MbAnH1girfLt
-	l6y+QGB3H+s2qRXTySv1J2nAdwT52TU/kFpnfPjzOsaPBnSL0S2ERsxrIepWRZzFOO88/x5MONm
-	gyaUdktnkK5RI8a5IhG0I0S9WZIY2CW1LLsoQHzhNhC7xIAHx5GcoUcZf4MfHjw==
-X-Received: by 2002:a05:701a:cc03:10b0:1b7:7637:2500 with SMTP id a92af1059eb24-1c1c25a561emr732244c88.13.1797667132091;
-        Fri, 18 Dec 2026 23:58:52 -0800 (PST)
-Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm4947167c88.11.2026.12.18.23.58.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 23:58:51 -0800 (PST)
-From: HyeongJun An <sammiee5311@gmail.com>
-To: stefan.ghetu@nxp.com
-Cc: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Jyri Sarha <jyri.sarha@linux.intel.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	sound-open-firmware@alsa-project.org,
-	linux-sound@vger.kernel.org,
-	imx@lists.linux.dev,
-	LnxRevLi@nxp.com,
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XAZ/62R4
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797667842; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=PAQy2yaLgaXFtmRQ1qT/o3iH4ST36i99lp1LnbmGh/o=;
+	b=XAZ/62R4MdRIYw9kkCnbscLcrLI9SfYXxq0iSt+FTdi8vPGgqLmghScbYBhAy95ETro7j38x3n5Qt1sj5otKkfcjKyCNd54bEJac9j1YCrElIdN/0UjvNuj3+k8zPQrM+QjE8txdq7Y2z550uFtiIc/xKiPBzz8VU4xUW2hNnjs=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07460329|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00621734-0.000825365-0.992957;FP=17242236458204277910|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kRZvYS1_1797667840;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRZvYS1_1797667840 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Sat, 19 Dec 2026 16:10:41 +0800
+From: Liu Chao <liuc63@xiaopeng.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Biwen Li <biwen.li@nxp.com>,
+	Lin Qiaojie <linqj@xiaopeng.com>,
+	linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] ASoC: SOF: sof-client-probes: Fix probe_points debugfs leak on unbind
-Date: Sat, 19 Dec 2026 16:58:46 +0900
-Message-ID: <20261219075846.4154712-1-sammiee5311@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218074006.2955435-1-stefan.ghetu@nxp.com>
-References: <20261218074006.2955435-1-stefan.ghetu@nxp.com>
+Subject: [PATCH] rtc: fsl-ftm-alarm: do not program an alarm that is already due
+Date: Sat, 19 Dec 2026 16:10:40 +0800
+Message-ID: <20261219081040.1241964-1-liuc63@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -113,34 +64,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 09:40:06AM +0200, Stefan Ghetu wrote:
-> The probe_points_available entry was stored in dfs_points, which
-> overwrote the probe_points entry. Only the last dentry was removed on
-> unbind, so probe_points was left behind and re-creating it on bind
-> logged 'already exists'.
+ftm_rtc_set_alarm() converts the alarm time into a counter value and uses
+it minus one as the modulo of the FTM counter:
 
-Hello Stefan,
+    cycle = (alm_time - ktime_get_real_seconds()) * rtc->alarm_freq;
+    if (cycle > MAX_COUNT_VAL) {
+            pr_err("Out of alarm range {0~262} seconds.\n");
+            return -ERANGE;
+    }
+    ...
+    rtc_writel(rtc, FTM_MOD, cycle - 1);
 
-I tested this on a Dell Latitude 9420 (Tiger Lake, SOF IPC3,
-sof-soundwire card), on v7.4-rc6 with the patch applied to the
-snd-sof-probes module.
+An alarm time that is not in the future is rejected before this function
+is called, but the alarm time can still be equal to the current second
+here: the check is done first, and the second can tick before the time is
+read again.  In that case cycle is zero, which passes the range check, and
+is written out as the modulo minus one, that is 0xffffffff: the counter
+then runs to its maximum, and the interrupt arrives about 262 seconds
+later instead of immediately.
 
-I loaded snd_sof_probes with enable=1, unbound and rebound
-snd_sof.hda-probes.0 three times, then unbound it once more and
-unloaded the module.
+Return -ETIME when cycle is zero, as the core does for an alarm that has
+already expired, and keep it from being programmed.  Also say 1~262 in the
+range message, since zero is no longer accepted.
 
-Without the patch, probe_points stayed in /sys/kernel/debug/sof after
-every unbind and after the unload, and each rebind logged "debugfs:
-'probe_points' already exists in 'sof'". With the patch, the three
-probe entries were created on every bind and all removed on every
-unbind, and the message did not appear. Neither run logged a warning.
+Fixes: 7b0b551dbc1e ("rtc: fsl-ftm-alarm: add FTM alarm driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+---
+ drivers/rtc/rtc-fsl-ftm-alarm.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-I did not test the error paths in the probe function, or probe
-streaming itself.
+diff --git a/drivers/rtc/rtc-fsl-ftm-alarm.c b/drivers/rtc/rtc-fsl-ftm-alarm.c
+index dcb7ef663a78..afa79038d982 100644
+--- a/drivers/rtc/rtc-fsl-ftm-alarm.c
++++ b/drivers/rtc/rtc-fsl-ftm-alarm.c
+@@ -211,8 +211,11 @@ static int ftm_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 
+ 	ftm_clean_alarm(rtc);
+ 	cycle = (alm_time - ktime_get_real_seconds()) * rtc->alarm_freq;
++	if (!cycle)
++		return -ETIME;
++
+ 	if (cycle > MAX_COUNT_VAL) {
+-		pr_err("Out of alarm range {0~262} seconds.\n");
++		pr_err("Out of alarm range {1~262} seconds.\n");
+ 		return -ERANGE;
+ 	}
+ 
+-- 
+2.50.1
 
-Tested-by: HyeongJun An <sammiee5311@gmail.com>
-
-Tested with Claude Code.
-
-Best regards,
-HyeongJun An
