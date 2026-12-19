@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687495;
-	b=GfjyGOZwc6mi50pM2VNFqLYbcM9Uz8lKy30j9FJfG9p3wt4RHWivzRhkdeB48FqcdMqO
-	 vGU7Ix6+3cRJ7nkCd8YovTnSTVxpEnGe3HDLr6sBQorl7+Ld7ss+C7iTPCFBoRuaVKRX4
-	 a7EQGiO7qWkddjNbL/GRWdHkJL2SLJzmx6EJhr7OzC+p/4v+ReyI0rnEmpqjRUIZj9kuY
-	 uiecX2Z/RHpRsQtDJhDUbk0JcMMT2u6uL9Wj1s8IZIGn710Geq3oYukLm0hTMBl0It42y
-	 WvYUwDOqoQaVVP5nbfvDPRU2N3A0bhHSBghNKklhgIZ0tEtJe9qVjmbdHWb7EB5GADg==
+	t=1797687499;
+	b=qnfycOX3moccRJCRN9+hNuDcQ3AHxHWfJUpnb+kCbUJyGe67Z2T38+7EdcvJz37v9ftt
+	 6b3KfKALUk1naOlF3DB2GNrOd/CI8OuXmWyDt5Yw6wQ8Nm6Qsngws9WnTM89PE4YIsa2m
+	 NknyKjS0/YpwKb+DmUyulJJpk04yHwD6E0qwC2n6K4MFniXhb5epk76gCzpZbA1L5YOcr
+	 Q+sMTxYHapyfJkA8dzdBn8vkLeNGj8tPUx3AOJzA0SCrMNHBTrkbZ2F//sLWGFQbMQO3G
+	 +j2bMv8RCzE8g5kdQcoZEaWAhjayojlF8CQ02DXizc/mN6xy9Z13aJR/aMcL9JeNYMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687499;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=c+b0coMuXBF8V+duJoaItomexYlB3HmpE89KetWYi1A=;
-	b=gXzJuLvg3UJXcwyfHi5irH6ma6X0o1sEnfbb+XN70E6k94E+lDVh7rNBw6tX/F/eCQNH
-	 JkVFzr5uVurBdwL+4Muk4Kuln9rYXlJEMnJ6gyxEIXU6LNWiodhKTPFBMJVlG72fcKG3m
-	 3eH4uKjwnVkA3Mbl9xDjOi7FvEPPPrzpJvzK3fkoGZ0hRjNENTa/jQM1dTBoy1mPfPcV2
-	 3sJ9pnuylUVAYav07lU6/X5CWzUOpfGMwduqO2ESa0NsNRCE7tK7xqAGKmPDHPB5FvaEE
-	 GI4Vrmu+LWh0hqtXEzfe3sb00JzyE47U5w53un66zdq0xPhoXflwKXnoR+lL5YnZ7dg==
+	bh=28A1w1mae5HK/X9iROoCH9hoDJOL7udfpeLvjI3PDRE=;
+	b=gUncdt/3ctwQEQUBYTs/TYhFC/ju7x7g8jszVnlUy7A8HvwUDLnqbzwcKDVbj8SLRIgi
+	 QY5WCxoyMuoR9WdhZh6X2fdhhkVolS6X1KhytyQ10hJ9MqOdFzOQKIgntVDKITmdDzzqo
+	 BuizPSE/5lUaOT721NBmTneRZrOx+f6JqodjbqBVNxnDerwxwCjgHl05TRXZeBncbprCL
+	 f/OyLFiRy7sWhMBov2giggHq3nG44XbtXXf+Q6TG3HOPa7Vh6FrrD2i5Dc+K3qHZHRsfd
+	 QLgVqx0qnwT5Nd+4bRB/hmZ7qaj34e1xH9nqBAYbKPuqJ14xyo3Vihs4yCh6F/6vzoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yArU3fDz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SFGQf93g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AFA6606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE2E606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:38:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yArU3fDz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 088DB1F000DD;
-	Sat, 19 Dec 2026 13:38:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SFGQf93g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3203B1F000DA;
+	Sat, 19 Dec 2026 13:38:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797687494;
-	bh=c+b0coMuXBF8V+duJoaItomexYlB3HmpE89KetWYi1A=;
+	s=korg; t=1797687498;
+	bh=28A1w1mae5HK/X9iROoCH9hoDJOL7udfpeLvjI3PDRE=;
 	h=Subject:To:Cc:From:Date;
-	b=yArU3fDzMsG+2UIin/ux2wKFONQWsz6xeR5iiWoudPqsvYxeQ5uwTIOpnnYG2ZVqQ
-	 PDjyWcItUCtO6xRGQOFsQdNWHG3+nQseW0efrMwONquS6la0KcR3R8B50CkwSvgRz7
-	 79IzKCzb4px4CH3Ve9rO8aPW8xg24hQLsI4Yr470=
-Subject: FAILED: patch "[PATCH] gpiolib: Avoid undersized array bitmap in set fastpath" failed to apply to 6.1-stable tree
-To: lee@kernel.org,bartosz.golaszewski@oss.qualcomm.com
+	b=SFGQf93gEXfLB3rzlmwluMJjoGUcgC5gcAu+jtRhvuOVnBFmICiKqfeISouEuJZAp
+	 aA6NBn+SLpJwGDazxchR34DuubevT3/vOVhN1yEF8PCyTBycxpBMroXH4MPzXlK8NT
+	 fJWH2Gps9bWQfkcOEADgH/8lJecvYIPQeREL6Zss=
+Subject: FAILED: patch "[PATCH] gpiolib: don't let -ENOTSUPP from GPIO drivers leak to" failed to apply to 6.12-stable tree
+To: bartosz.golaszewski@oss.qualcomm.com,linusw@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:33:43 +0100
-Message-ID: <2026121943-elite-erased-07ed@gregkh>
+Date: Sat, 19 Dec 2026 14:34:21 +0100
+Message-ID: <2026121921-childlike-pushy-1289@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 90c87ac3faf17ce336bc6cde1da63409877113a3
+git cherry-pick -x 3dd6e974f19ac5b5503fb990daca848e2d9320af
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121943-elite-erased-07ed@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121921-childlike-pushy-1289@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,100 +79,113 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 90c87ac3faf17ce336bc6cde1da63409877113a3 Mon Sep 17 00:00:00 2001
-From: Lee Jones <lee@kernel.org>
-Date: Sun, 13 Dec 2026 16:40:32 +0000
-Subject: [PATCH] gpiolib: Avoid undersized array bitmap in set fastpath
+From 3dd6e974f19ac5b5503fb990daca848e2d9320af Mon Sep 17 00:00:00 2001
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 11:14:09 +0100
+Subject: [PATCH] gpiolib: don't let -ENOTSUPP from GPIO drivers leak to
+ user-space
 
-gpiod_set_array_value_complex() passes the caller's value_bitmap
-directly to gpiochip_set_multiple() whenever array_size <=
-array_info->size.  When the GPIO chip spans more unsigned long words
-than value_bitmap (BITS_TO_LONGS(gdev->ngpio) >
-BITS_TO_LONGS(array_size)), drivers operating across gc->ngpio bits
-read past the end of value_bitmap.
+Several GPIO drivers return the kernel-internal -ENOTSUPP from their
+direction and value callbacks. GPIO core passes it through unchanged and
+it ends up being returned to user-space via the character device or
+sysfs.
 
-Extract the fastpath validation into a shared
-gpio_array_fastpath_valid() helper that checks all five conditions,
-including BITS_TO_LONGS(array_info->gdev->ngpio) <=
-BITS_TO_LONGS(array_size), and use it in both
-gpiod_get_array_value_complex() and gpiod_set_array_value_complex().
+Convert -ENOTSUPP to -EOPNOTSUPP in the gpiochip_*() callback wrappers.
 
-Fixes: b17566a6b08b ("gpiolib: Implement fast processing path in get/set array")
-Closes: https://sashiko.dev/#/bug/linux-9966f9bb-49bb-49d3-b955-762062db0725
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261213164134.3360665-6-lee@kernel.org
+Fixes: af0a33e26c1f ("GPIO: Add driver for 74xx-ICs with MMIO access")
+Fixes: 1736f75d35e4 ("gpio: aspeed: Add banks Y, Z, AA, AB and AC")
+Fixes: 380639c7cc78 ("gpio: add generic single-register fixed-direction GPIO driver")
+Fixes: 856ed97af5cf ("drivers: gpio: Add support for GPIOs over Moxtet bus")
+Fixes: 57e30e00bd5b ("gpio: tps65219: add GPIO support for TPS65219 PMIC")
+Fixes: 6219132cad6c ("gpio: pcie-idio-24: Use -ENOTSUPP consistently")
+Fixes: 8d1e84ab0176 ("gpio: regmap: Use -ENOTSUPP consistently")
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261211-gpio-get-dir-no-warn-v2-1-6da3cbf3896f@oss.qualcomm.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
 diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 0bf0989e64a7..2ac8996ff009 100644
+index 2ac8996ff009..4c550e98910c 100644
 --- a/drivers/gpio/gpiolib.c
 +++ b/drivers/gpio/gpiolib.c
-@@ -3566,6 +3566,33 @@ static bool gpio_device_chip_cmp(struct gpio_device *gdev, struct gpio_chip *gc)
- 	return gc == srcu_dereference(gdev->chip, &gdev->srcu);
+@@ -426,6 +426,15 @@ bool gpiod_is_equal(const struct gpio_desc *desc, const struct gpio_desc *other)
  }
+ EXPORT_SYMBOL_GPL(gpiod_is_equal);
  
 +/*
-+ * Validate array_info against desc_array and its size.
-+ * It should immediately follow desc_array if both
-+ * have been obtained from the same gpiod_get_array() call.
++ * -ENOTSUPP is a kernel-internal error code that must not reach user-space.
++ * Some drivers return it from their callbacks so convert it to -EOPNOTSUPP.
 + */
-+static bool gpio_array_fastpath_valid(unsigned int array_size,
-+				      struct gpio_desc **desc_array,
-+				      struct gpio_array *array_info)
++static int gpiochip_sanitize_errno(int ret)
 +{
-+	if (!array_info)
-+		return false;
-+
-+	if (array_info->desc != desc_array)
-+		return false;
-+
-+	if (array_size > array_info->size)
-+		return false;
-+
-+	if ((void *)array_info != desc_array + array_info->size)
-+		return false;
-+
-+	if (BITS_TO_LONGS(array_info->gdev->ngpio) > BITS_TO_LONGS(array_size))
-+		return false;
-+
-+	return true;
++	return ret == -ENOTSUPP ? -EOPNOTSUPP : ret;
 +}
 +
- int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- 				  unsigned int array_size,
- 				  struct gpio_desc **desc_array,
-@@ -3575,15 +3602,7 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- 	struct gpio_chip *gc;
- 	int ret, i = 0;
+ static int gpiochip_get_direction(struct gpio_chip *gc, unsigned int offset)
+ {
+ 	int ret;
+@@ -437,7 +446,7 @@ static int gpiochip_get_direction(struct gpio_chip *gc, unsigned int offset)
  
--	/*
--	 * Validate array_info against desc_array and its size.
--	 * It should immediately follow desc_array if both
--	 * have been obtained from the same gpiod_get_array() call.
--	 */
--	if (array_info && array_info->desc == desc_array &&
--	    array_size <= array_info->size &&
--	    BITS_TO_LONGS(array_info->gdev->ngpio) <= BITS_TO_LONGS(array_size) &&
--	    (void *)array_info == desc_array + array_info->size) {
-+	if (gpio_array_fastpath_valid(array_size, desc_array, array_info)) {
- 		if (!can_sleep)
- 			WARN_ON(array_info->gdev->can_sleep);
+ 	ret = gc->get_direction(gc, offset);
+ 	if (ret < 0)
+-		return ret;
++		return gpiochip_sanitize_errno(ret);
  
-@@ -3915,14 +3934,7 @@ int gpiod_set_array_value_complex(bool raw, bool can_sleep,
- 	struct gpio_chip *gc;
- 	int i = 0, ret = 0;
+ 	if (ret != GPIO_LINE_DIRECTION_OUT && ret != GPIO_LINE_DIRECTION_IN)
+ 		ret = -EBADE;
+@@ -3020,7 +3029,7 @@ static int gpiochip_direction_input(struct gpio_chip *gc, unsigned int offset)
+ 	if (ret > 0)
+ 		ret = -EBADE;
  
--	/*
--	 * Validate array_info against desc_array and its size.
--	 * It should immediately follow desc_array if both
--	 * have been obtained from the same gpiod_get_array() call.
--	 */
--	if (array_info && array_info->desc == desc_array &&
--	    array_size <= array_info->size &&
--	    (void *)array_info == desc_array + array_info->size) {
-+	if (gpio_array_fastpath_valid(array_size, desc_array, array_info)) {
- 		if (!can_sleep)
- 			WARN_ON(array_info->gdev->can_sleep);
+-	return ret;
++	return gpiochip_sanitize_errno(ret);
+ }
  
+ static int gpiochip_direction_output(struct gpio_chip *gc, unsigned int offset,
+@@ -3037,7 +3046,7 @@ static int gpiochip_direction_output(struct gpio_chip *gc, unsigned int offset,
+ 	if (ret > 0)
+ 		ret = -EBADE;
+ 
+-	return ret;
++	return gpiochip_sanitize_errno(ret);
+ }
+ 
+ /**
+@@ -3128,7 +3137,7 @@ static int gpiochip_set(struct gpio_chip *gc, unsigned int offset, int value)
+ 	if (ret > 0)
+ 		ret = -EBADE;
+ 
+-	return ret;
++	return gpiochip_sanitize_errno(ret);
+ }
+ 
+ static int gpiod_direction_output_raw_commit(struct gpio_desc *desc, int value)
+@@ -3479,6 +3488,9 @@ static int gpiochip_get(struct gpio_chip *gc, unsigned int offset)
+ 
+ 	/* Make sure this is called after checking for gc->get(). */
+ 	ret = gc->get(gc, offset);
++	if (ret < 0)
++		return gpiochip_sanitize_errno(ret);
++
+ 	if (ret > 1) {
+ 		gpiochip_warn(gc,
+ 			"invalid return value from gc->get(): %d, consider fixing the driver\n",
+@@ -3541,7 +3553,7 @@ static int gpio_chip_get_multiple(struct gpio_chip *gc,
+ 		ret = gc->get_multiple(gc, mask, bits);
+ 		if (ret > 0)
+ 			return -EBADE;
+-		return ret;
++		return gpiochip_sanitize_errno(ret);
+ 	}
+ 
+ 	if (gc->get) {
+@@ -3912,7 +3924,7 @@ static int gpiochip_set_multiple(struct gpio_chip *gc,
+ 		if (ret > 0)
+ 			ret = -EBADE;
+ 
+-		return ret;
++		return gpiochip_sanitize_errno(ret);
+ 	}
+ 
+ 	/* set outputs if the corresponding mask bit is set */
 
