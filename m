@@ -1,48 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797676130;
-	b=MHMmeATTORGqr6zQ6HUfzmlaWY7gQXHvxCE0kWFHoETjhBZ8IwrOTAdY3fJP5xNXoM3m
-	 cwWBJN6pti/SoBbK9yTIyzW3mj9hDeibwMyJDlSYksdXM8737+EaPRyD/LnDdZMLIZtbW
-	 q6RfFBoI/+7vwUdJziTBH0ckPzaDGp//ZOGyD0blXPxhQetiitVkwj+YuFu/yX/KU5Mg0
-	 eZKhzHnaXo9jG8l6Fct8ozDdcVY7F+TXbkw1vjtkiE4zgk1JFaqfcH6x4SPehHeA5Y1yh
-	 oe3Y/LgMTJtO8R2ZM/6sO324HKYjk0f0CVaQbELUwnGlVFnBwpNJQmy/imsiS+29PJA==
+	t=1797676795;
+	b=4fyh3nFuyaClbqFzO1G0vDoS4mdpYXZXg0UcH7OM9k/HU0bwqKNV+/PPS+BnLwZ1fNUs
+	 Thw1dF8qjzL55Mh7mSaSGahsKUa+3EBszrf6DnBnLl1sIp83Mf2ZD12OGckxIrsiSd9PP
+	 Kljhxnweg9t/4le/KBU+zkdlsPutrECkuarQOjUQpoJalIPt9F4pXb0MfiwNlbkRjkWDG
+	 e6PZH2LrYlaIb1jHkwhScJrYL8YeBPlV+euepcOYmvfAD9SWpFD8OktlUP2TYiLEaJ433
+	 XOdJfnCsOJN0yhR4GXdhYOQoe7Ia245ZSCZzILZy/gVFkW0znjVh2awYe9ZKMfQel9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797676130;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=yyy8ZBuJ2MmIqqxPLY9+88IdbZeVmoZS/1kqqu8/GCg=;
-	b=GM5bxRP6P80J6/Ct0sG3CS+qi1eO6n5bjl1gd00oz24bdFZN6k5rZMgTyhOplkCusxmh
-	 QryVFIUpTQA6v7PMtjwbQjpjAsOh7mAEaMCxVtq60KTT+9pqbSQcpH07g03TjQrNCO7L9
-	 8z5N6eayYRv4bS6G78Y7R+gu4V3/iW2kiraBNCA1srg4ijMFDE1bcD8GvrmYVoWP9ax+I
-	 wrpkd7Ua/KyhNZy8swVTYTH3J2FGkXL9QYcgSP81vNEUftQPV1Y6eceG1DykNSfKe90C7
-	 jgAgP/QeEz0jKshj7znadIyvFHmtC8Tba3T8Hy/0BKePD1rePKvs3X0+/+uHs+7zfUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797676795;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qIqFyLYaJFoxT31Y8SuBZAGpjXW0MNRQk/lVH5/RiKU=;
+	b=2PGfgnCLVNEcOCkqGwnyknpEYr4boqFGYf5UXTAmToNAgMqzwkRopkbGmjiIEEkMlvw1
+	 hCSvCPk+QmAj5gbqA4FhFA1hYXnyMst/lEVVCsJMRU7SRxCNA1KFs+xxIVDxrkkzpy6JA
+	 I9yWAQvEt0bqhFFqNfX4pEbLHfGOBHdTnfTaE6xAWG4S5oxvMJOuSWB9wCcqTPZ9j7eHf
+	 HWyZLt1k1xqckV+mSCHToJRXIgphlS6cYw31tJleIv77Fw5smeq3ZNb5hZlBevWQDUV6a
+	 addj7DxKG46nb9qd8eWZtymqxdCAKVEnwiBsyiBtFPf7XZJ1Qfu9Um5O5Ser+RTD/fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3zjsS+P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Q1JO6xQP;
+	arc=none smtp.remote-ip=115.124.28.197
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864E9606A32F;
-	Sat, 19 Dec 2026 10:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABA3606A337;
+	Sat, 19 Dec 2026 10:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ABA3606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3zjsS+P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8301F000D9;
-	Sat, 19 Dec 2026 10:28:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797676130;
-	bh=yyy8ZBuJ2MmIqqxPLY9+88IdbZeVmoZS/1kqqu8/GCg=;
-	h=From:Date:Subject:To:Cc;
-	b=M3zjsS+PoH+cq7MbfahBAs9AocSMKrECtcYop7ta9lBvIFVIY0Qbq2/TIXV5B7gVK
-	 gcx7edSqX/GDhcw5jDnopTpyuryblEyooZT5Y5PSrp2VJhOEK3MPHR3+zOBwL69RPx
-	 LMbtNXP9Qoq66/hFotE61CMN9UgryHfCNVQ9rAVMn0TYYJLIQ+I3yfVk4UUiEIEd2S
-	 N6RZbjx4qCo1mDuRgzUweqiBLb7+/S6P7Xlr4kA97VsZ/E4nsetfVH+27O/IbbZzQo
-	 Xv1vCecMo0ZPGShkKAmi4F0C2v6xqn+5N7uVpYxxmOuPOW/iSiyqmkJcl/Y9+daLQe
-	 4QBArCbSM0f7g==
-From: Joshua Crofts <crofts@kernel.org>
-Date: Sat, 19 Dec 2026 11:28:01 +0100
-Subject: [PATCH] usb: gadget: f_printer: clear current_rx_req on unbind
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Q1JO6xQP
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797676790; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=qIqFyLYaJFoxT31Y8SuBZAGpjXW0MNRQk/lVH5/RiKU=;
+	b=Q1JO6xQP6TZByNsOWYrAtizFQTm8ybPt6x6Whks9GhtEYLC4RAtodsT2G474SLzvjMBxIOKE+QBtpBYoSzypOxzJZrE/xfAKf9wRXrr4YeyWC0oQjzejVzHkl56k7x+POxCoq7cLmLrD/zcZU6B+bZ+Owr900c0+FbcWVmoGRCM=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07506163|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.114464-0.000851376-0.884684;FP=8669815473242263026|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037032112;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kRaZeor_1797676788;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRaZeor_1797676788 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Sat, 19 Dec 2026 18:39:49 +0800
+From: Liu Chao <liuc63@xiaopeng.com>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: Liu Chao <liuc63@xiaopeng.com>,
+	Lin Qiaojie <linqj@xiaopeng.com>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] power: supply: bq256xx: do not use battery info that was never read
+Date: Sat, 19 Dec 2026 18:39:48 +0800
+Message-ID: <20261219103948.2786878-1-liuc63@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,78 +63,120 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-gadget-printer-double-free-v1-1-2c32a4311815@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQrCMAwG4KuEPC9gUxDsVcSHdf1bA9KNdIowd
- nfB7wDfwQNuGJzoYMfHhq2dE4WJeHnOvUGscCLWi16Dhpu0uTTssrn1HS5lfecXpDogedGiMUe
- tIfJEvDmqff/5/XGePwTMS+xsAAAA
-X-Change-ID: 20261219-gadget-printer-double-free-bc2d23b32f13
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Felipe Balbi <balbi@ti.com>, Andrzej Pietrasiewicz <andrzej.p@samsung.com>
-Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org, 
- Joshua Crofts <crofts@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797676128; l=2088;
- i=crofts@kernel.org; s=20261015; h=from:subject:message-id;
- bh=2XopYIlF2ZEhmEKK9qFWRAgNI34M+pMZhFheOc2zUIk=;
- b=OV+ZTwec704BD3FpfOl9Gh48q4K/8wWbLoqDbEkkeqhCJTc8bV12uT9czYSk2z5qy/0GW4MQS
- QEo5Yw3FAVmCI/OnnuMvWqoErCylDSguAZLB8slyqZNLpTS0cPgfEj6
-X-Developer-Key: i=crofts@kernel.org; a=ed25519;
- pk=RTDOoVwgeL4oFdASj9U+cxJuIjXuXk73zkjnGOJKbEo=
+Content-Transfer-Encoding: 8bit
 
-When a partial read() on the printer gadget character device leaves
-unread data in an RX request, printer_read() saves dev->current_rx_req,
-dev->current_rx_bytes, and dev->current_rx_buf on struct printer_dev.
+bq256xx_hw_init() falls back to the default currents when the battery
+description is not available:
 
-In printer_func_unbind(), dev->current_rx_req is freed via
-printer_req_free(), but dev->current_rx_req, dev->current_rx_bytes and
-dev->current_rx_buf are not cleared. Because ConfigFS reuses the same
-struct usb_function across UDC unbind and rebind cycles, those fields
-remain dangling after rebind:
+    ret = power_supply_get_battery_info(bq->charger, &bat_info);
+    if (ret == -ENOMEM)
+            return ret;
 
-- A subsequent unbind frees dev->current_rx_req and its buffer again,
-  causing a double-free.
-- A subsequent printer_read() or printer_soft_reset() accesses the freed
-  buffer and re-adds the freed usb_request to dev->rx_reqs, causing a
-  use-after-free.
+    if (ret) {
+    dev_warn(bq->dev,
+             "battery info missing, default values will be applied\n");
 
-Clear dev->current_rx_req, dev->current_rx_bytes and dev->current_fx_buf
-after freeing dev->current_rx_req in printer_func_unbind(), matching
-printer_soft_reset().
+            bat_info->precharge_current_ua =
+                    bq->chip_info->bq256xx_def_iprechg;
+            ...
 
-Fixes: b26394bd567e ("usb: gadget: f_printer: convert to new function interface with backward compatibility")
+power_supply_get_battery_info() only assigns the output pointer on
+success, so after any other error bat_info holds whatever was on the
+stack of the caller. The fallback path writes through that pointer, and
+the precharge and termination currents are read from it further down.
+
+Keep the currents in local variables, initialised with the defaults, and
+only release the description when one was actually obtained.
+
+An earlier fix for this was posted by Yang Zi but could not be applied
+because the mail client corrupted the patch whitespace, and no revised
+version followed. Unlike that version, which made any error fail the
+initialisation, this one keeps the driver's existing fallback to the
+chip default values when the battery description is unavailable.
+
+Link: https://lore.kernel.org/all/tencent_FEA132DE8F67C73343A948D94E5ED262F608@qq.com/
+Fixes: 25fd330370ac ("power: supply_core: Pass pointer to battery info")
 Cc: stable@vger.kernel.org
-Signed-off-by: Joshua Crofts <crofts@kernel.org>
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 ---
- drivers/usb/gadget/function/f_printer.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/power/supply/bq256xx_charger.c | 29 +++++++++++---------------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index 10eeeedb8bcb..7cf4ddda37d1 100644
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -1468,8 +1468,12 @@ static void printer_func_unbind(struct usb_configuration *c,
- 		printer_req_free(dev->in_ep, req);
+diff --git a/drivers/power/supply/bq256xx_charger.c b/drivers/power/supply/bq256xx_charger.c
+index 4b1f81b1ed86..8331ee6a106d 100644
+--- a/drivers/power/supply/bq256xx_charger.c
++++ b/drivers/power/supply/bq256xx_charger.c
+@@ -1558,6 +1558,9 @@ static int bq256xx_hw_init(struct bq256xx_device *bq)
+ {
+ 	struct power_supply_battery_info *bat_info;
+ 	int wd_reg_val = BQ256XX_WATCHDOG_DIS;
++	int prechg_ua = bq->chip_info->bq256xx_def_iprechg;
++	int iterm_ua = bq->chip_info->bq256xx_def_iterm;
++	bool have_bat_info = false;
+ 	int ret = 0;
+ 	int i;
+ 
+@@ -1584,24 +1587,17 @@ static int bq256xx_hw_init(struct bq256xx_device *bq)
+ 	if (ret) {
+ 		dev_warn(bq->dev, "battery info missing, default values will be applied\n");
+ 
+-		bat_info->constant_charge_current_max_ua =
+-				bq->chip_info->bq256xx_def_ichg;
+-
+-		bat_info->constant_charge_voltage_max_uv =
+-				bq->chip_info->bq256xx_def_vbatreg;
+-
+-		bat_info->precharge_current_ua =
+-				bq->chip_info->bq256xx_def_iprechg;
+-
+-		bat_info->charge_term_current_ua =
+-				bq->chip_info->bq256xx_def_iterm;
+-
+ 		bq->init_data.ichg_max =
+ 				bq->chip_info->bq256xx_max_ichg;
+ 
+ 		bq->init_data.vbatreg_max =
+ 				bq->chip_info->bq256xx_max_vbatreg;
+ 	} else {
++		have_bat_info = true;
++
++		prechg_ua = bat_info->precharge_current_ua;
++		iterm_ua = bat_info->charge_term_current_ua;
++
+ 		bq->init_data.ichg_max =
+ 			bat_info->constant_charge_current_max_ua;
+ 
+@@ -1622,8 +1618,7 @@ static int bq256xx_hw_init(struct bq256xx_device *bq)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = bq->chip_info->bq256xx_set_iprechg(bq,
+-				bat_info->precharge_current_ua);
++	ret = bq->chip_info->bq256xx_set_iprechg(bq, prechg_ua);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1632,8 +1627,7 @@ static int bq256xx_hw_init(struct bq256xx_device *bq)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = bq->chip_info->bq256xx_set_iterm(bq,
+-				bat_info->charge_term_current_ua);
++	ret = bq->chip_info->bq256xx_set_iterm(bq, iterm_ua);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1643,7 +1637,8 @@ static int bq256xx_hw_init(struct bq256xx_device *bq)
+ 			return ret;
  	}
  
--	if (dev->current_rx_req != NULL)
-+	if (dev->current_rx_req != NULL) {
- 		printer_req_free(dev->out_ep, dev->current_rx_req);
-+		dev->current_rx_req = NULL;
-+	}
-+	dev->current_rx_bytes = 0;
-+	dev->current_rx_buf = NULL;
+-	power_supply_put_battery_info(bq->charger, bat_info);
++	if (have_bat_info)
++		power_supply_put_battery_info(bq->charger, bat_info);
  
- 	while (!list_empty(&dev->rx_reqs)) {
- 		req = container_of(dev->rx_reqs.next,
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261219-gadget-printer-double-free-bc2d23b32f13
-
-Best regards,
+ 	return 0;
+ }
 -- 
-Joshua Crofts
+2.50.1
 
