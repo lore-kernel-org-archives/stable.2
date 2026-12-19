@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797686809;
-	b=VBh8vJsft+EYCfcS+/zabY2al83I3s0UeaJs8V5jh32dI8FqvYhkppvG1lidBtJcUUD/
-	 lLUiN5WWEKrhw/SPQ/lrFadD3VRzpqF/N+O71elkrzF9Cy46msaxR8QuxWJVoRiSrd2Mm
-	 gnAuiF4Y35BsdwiwUsebuUtwysazh8OkEsBbPfEvc5eT+xksO8tqYdjIThQs3DiXba5F8
-	 lROPMRFg3NqTWVld3C7Q4rFnaWTv1ckDSx3hDXWKrVsLYPyni+pyDJ7w3c467NbNaNuNr
-	 OCBdE72Y9+pvYc2w2QG/edx2bi5+TX59wVUb6iuwturIAyovsahj9yVOtoEf94IMhLg==
+	t=1797686814;
+	b=5HAqf+rwoB2dT7HYVHuYkYf4AePx7Au3rCnU4OJk/dMaG4smiqag/sbhEfoVNX0CoLoe
+	 dgztvghkiHmLj15XHJ8NvFjBKqRrdHLbY033jlgc0m/cavbaRmRSzv8bXdBtVMHTwXC3+
+	 ivDVpSLDxCFRwwcw7dAIu18NLPvr5V24nEtPklm9efljplW26b8ubn0V7f/zODcoTSAMr
+	 JFqc82l36Es+kHKOla6IuWbvudxNnKe+ybtsI+gfaUqy4+C2/b6YC5Dn2ztv3DjpNAiSv
+	 R/Y1Oyomib3IQalkJiCE9sB1qBsd+wYcsem6E3NxkyFaYH14R8wq7Z9BYsBE6lrgECQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797686809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797686814;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+CnlqqhuWvEdc4/LkFXL+awsVU6ualG87Xr/H/hV4Nk=;
-	b=BD2BlatUxViY5nIC0wcAC8DidwBG0+e21wW6ccLYe01Alo7XQGxNHWTxFSD0UHuruLGM
-	 3lZkxaqOu/I2KhHcdAbLc2FLAt55bwodldK67vgeG/BUrjd46yfXjk8c8uZJCEP07EOAZ
-	 3I3A2TIN/5LP+YssTl0n/XNF85kAzLTrLedWgQoIXnnl0voP96sQvah7E7tEkP/UCoXmL
-	 imnm1kUAAQvxwXu0mvRsWaaIJjQzr2qAX1FkL+xPNWsZAJ+M+3bRVDorv+5L+u0fuTZDg
-	 G9Pu+1oRkfplWNmMvWEfgerfhdR1EsgfacR9yM2xz509R7MkBM6HN88rMYMRSG0OTGA==
+	bh=NnFrDQJ9BblmlqlfRJcS3ODMFkIvjD5CRiCXV759p38=;
+	b=Rj/cY7yWxTlbglryw5R/cwK6pWtrELXKIPycLs1r63uBa1VcHMBJWKNn/eZZUKekExCO
+	 qkYbOJA3ysE2XrqX3baOCDhzCHCtTgs1KZC4TYnKenGkwFMMYq3qH49xlb50rKV2o1HnP
+	 Yuyk/+OotP802BrTSFO51APIvR3Cz0IAwnIexVEg5+xvhCFEcm3VfRIwjqmu9X/dKv+mk
+	 gRcFo5CSnaW0pmpP6w2ZphZw9iNT0I7PhDkkdDtV9VHW49QL4Zoc2pYiuJsrSR3rNNZc4
+	 4U3sNR5kWzomlZaAVwb1TZeZRdcEPJtZU1zHMgsunedRWwbGv2+N5KlRmot+Cx6ioBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Sn3G/uFB";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=toltuSq9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 984F0606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:26:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CEF606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sn3G/uFB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B722A1F000D9;
-	Sat, 19 Dec 2026 13:26:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=toltuSq9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14C091F000D9;
+	Sat, 19 Dec 2026 13:26:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797686809;
-	bh=+CnlqqhuWvEdc4/LkFXL+awsVU6ualG87Xr/H/hV4Nk=;
+	s=korg; t=1797686813;
+	bh=NnFrDQJ9BblmlqlfRJcS3ODMFkIvjD5CRiCXV759p38=;
 	h=Subject:To:Cc:From:Date;
-	b=Sn3G/uFB00jzIpdkceMhZQkKXIPAeLP1PCNztYTC116B/GrXrAeiGdeo0JV1KpADq
-	 PHHELkyM3OyKDaAtxkAHYgk59ueXyTbNH5ZkKfg5ITzae/vD5A15XnTlGAb2RB/RM5
-	 E28xRaT/hCPlzXoyI60hzUZ5WJqwmZglAClXkkeo=
-Subject: FAILED: patch "[PATCH] ovl: do not revalidate disconnected real dentries" failed to apply to 6.1-stable tree
-To: imeoer@gmail.com,amir73il@gmail.com,brauner@kernel.org
+	b=toltuSq9+vsmpwBw0IahfQVoEMsSLa4hQG8SBxsRBcaU9yrTzo4+XT/7DSlfxQnoH
+	 uLzBzJ5gtS46bui0Xcv7c/MlIg4HySvbHaQsW1Xs0UI3yh/o/0Fz9VvTZNWJXhEaFk
+	 HcGiCVUp09UqqQLMNoYH1eaUMcXECSH+Ki2O3z7w=
+Subject: FAILED: patch "[PATCH] ovl: compare lower idmaps by their mappings" failed to apply to 7.3-stable tree
+To: amir73il@gmail.com,Jeremy.Jean@oss.cyber.gouv.fr,alex@amutable.com,brauner@kernel.org,giuseppe@scrivano.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:20:35 +0100
-Message-ID: <2026121935-unwatched-unequal-f407@gregkh>
+Date: Sat, 19 Dec 2026 14:20:45 +0100
+Message-ID: <2026121945-bartender-washbasin-9800@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x c2531939d5b959ece481f2c9f062cf53fe8a59da
+git cherry-pick -x 2eaf29389c66ce87d08ddd3e23357e0809235a4f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121935-unwatched-unequal-f407@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121945-bartender-washbasin-9800@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,65 +79,106 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From c2531939d5b959ece481f2c9f062cf53fe8a59da Mon Sep 17 00:00:00 2001
-From: Song Yan <imeoer@gmail.com>
-Date: Sat, 5 Dec 2026 07:14:28 +0800
-Subject: [PATCH] ovl: do not revalidate disconnected real dentries
+From 2eaf29389c66ce87d08ddd3e23357e0809235a4f Mon Sep 17 00:00:00 2001
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Tue, 8 Dec 2026 11:08:06 +0100
+Subject: [PATCH] ovl: compare lower idmaps by their mappings
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-When looking up a copied-up non-directory file with a lower origin
-after dcache eviction (e.g. drop_caches=2), ovl_lookup() decodes
-trusted.overlay.origin via exportfs_decode_fh() -> d_obtain_alias() and
-stores the resulting disconnected dentry (d_parent == d, d_name == "/")
-in oe->lowerstack[0].dentry.
+With index=on or nfs_export=on, overlayfs fails the mount if two lower
+layers on the same filesystem have different idmaps.  It compares the
+idmap objects, but every mount_setattr(MOUNT_ATTR_IDMAP) call allocates
+a new idmap object, even for the same user namespace.  Container
+runtimes, such as podman with --userns=auto, idmap each lower layer
+with its own mount_setattr() call, using the same user namespace, so
+their mount now fails, although all the layers map the same ids.
 
-On the next cached lookup, ovl_revalidate_real() invokes
-d->d_op->d_revalidate(dir, &n.name, d, flags) on that disconnected
-dentry, passing d's own non-directory inode as dir and "/" as name.
-VFS never calls ->d_revalidate() on IS_ROOT() dentries, and on a FUSE
-lowerdir this fails persistently with -ESTALE: since v7.1 (commits
-2396356a945b and 5a6baf204610) the d_obtain_alias() dentry has epoch 0
-while fc->epoch starts at 1, so fuse_dentry_revalidate() returns 0
-immediately; on older kernels fuse_get_dentry() invalidates the entry
-timeout and fuse_dentry_revalidate() sends FUSE_LOOKUP(file_ino, "/"),
-which fails with -ENOTDIR.  Because ovl_revalidate_real() turns 0 into
--ESTALE without dropping the overlay dentry, subsequent accesses keep
-failing until the overlay dentry is evicted.
+Add mnt_idmap_equal(), which compares the uid and gid mappings of two
+idmaps, and use it to compare the lower idmaps.
 
-Reproducer with a FUSE lowerdir (index=on ensures origin decoding is
-enabled for FUSE's null s_uuid even when redirect_dir/xino are off):
-
-  mount -t overlay ovl \
-    -o lowerdir=lower,upperdir=upper,workdir=work,index=on merged
-  echo copied >> merged/f
-  sync && echo 2 > /proc/sys/vm/drop_caches
-  stat merged/f   # ok
-  cat merged/f    # ESTALE
-
-Check IS_ROOT(d) before fetching the parent in ovl_revalidate_real()
-and return 1, matching VFS behavior.  The upper dentry is still
-revalidated as usual, and a root or disconnected lower origin dentry
-has no parent-child name binding to revalidate.
-
-Fixes: a9d019573e88 ("ovl: lookup non-dir copy-up-origin by file handle")
+Fixes: 720f40c05b27 ("ovl: reject different lower idmaps on the same fs")
+Closes: https://github.com/podman-container-tools/podman/issues/30442
+Cc: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 Cc: stable@vger.kernel.org
-Signed-off-by: Song Yan <imeoer@gmail.com>
-Link: https://patch.msgid.link/20261205-b4-ovl-disconnected-revalidate-v2-1-29c6dbd484c6@gmail.com
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Link: https://patch.msgid.link/20261208100808.1221072-2-amir73il@gmail.com
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Reviewed-by: Giuseppe Scrivano <giuseppe@scrivano.org>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 
+diff --git a/fs/mnt_idmapping.c b/fs/mnt_idmapping.c
+index bed57094cef0..70c3ff74933f 100644
+--- a/fs/mnt_idmapping.c
++++ b/fs/mnt_idmapping.c
+@@ -340,6 +340,43 @@ void mnt_idmap_put(const struct mnt_idmap *idmap)
+ }
+ EXPORT_SYMBOL_GPL(mnt_idmap_put);
+ 
++static bool uid_gid_map_equal(const struct uid_gid_map *a,
++			      const struct uid_gid_map *b)
++{
++	u32 nr_extents = a->nr_extents;
++
++	if (nr_extents != b->nr_extents)
++		return false;
++	if (nr_extents <= UID_GID_MAP_MAX_BASE_EXTENTS)
++		return !memcmp(a->extent, b->extent,
++			       nr_extents * sizeof(a->extent[0]));
++	return !memcmp(a->forward, b->forward,
++		       nr_extents * sizeof(a->forward[0]));
++}
++
++/**
++ * mnt_idmap_equal - check whether two idmappings map the same ids
++ * @a: the first idmapping
++ * @b: the second idmapping
++ *
++ * Each idmapped mount created by mount_setattr() gets its own copy of the
++ * idmapping, so two mounts idmapped with the same user namespace have
++ * different idmapping objects.  Compare the mappings themselves.
++ *
++ * Return: true if @a and @b map the same ids, false otherwise.
++ */
++bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b)
++{
++	if (a == b)
++		return true;
++	/* The nop and invalid idmappings have empty maps */
++	if (!is_valid_mnt_idmap(a) || !is_valid_mnt_idmap(b))
++		return false;
++	return uid_gid_map_equal(&a->uid_map, &b->uid_map) &&
++	       uid_gid_map_equal(&a->gid_map, &b->gid_map);
++}
++EXPORT_SYMBOL_GPL(mnt_idmap_equal);
++
+ int statmount_mnt_idmap(const struct mnt_idmap *idmap, struct seq_file *seq, bool uid_map)
+ {
+ 	const struct uid_gid_map *map;
 diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
-index e61aab1999d3..94e1d00ced48 100644
+index 94e1d00ced48..4b13999c12ba 100644
 --- a/fs/overlayfs/super.c
 +++ b/fs/overlayfs/super.c
-@@ -95,6 +95,10 @@ static int ovl_revalidate_real(struct dentry *d, unsigned int flags, bool weak)
- 		struct inode *dir;
- 		struct name_snapshot n;
+@@ -1161,7 +1161,7 @@ static int ovl_get_layers(struct super_block *sb, struct ovl_fs *ofs,
  
-+		/* Like the VFS, do not revalidate a root or disconnected dentry */
-+		if (IS_ROOT(d))
-+			return 1;
-+
- 		if (flags & LOOKUP_RCU) {
- 			parent = READ_ONCE(d->d_parent);
- 			dir = d_inode_rcu(parent);
+ 			if (!fs->lower_idmap) {
+ 				fs->lower_idmap = idmap;
+-			} else if (fs->lower_idmap != idmap) {
++			} else if (!mnt_idmap_equal(fs->lower_idmap, idmap)) {
+ 				pr_err("lower layer '%pd2' conflicts with idmap of another lower layer on the same fs, mount with '-o index=off,nfs_export=off' to override.\n",
+ 				       l->path.dentry);
+ 				iput(trap);
+diff --git a/include/linux/mnt_idmapping.h b/include/linux/mnt_idmapping.h
+index 78eeef4c2996..79f159ae20e3 100644
+--- a/include/linux/mnt_idmapping.h
++++ b/include/linux/mnt_idmapping.h
+@@ -123,6 +123,7 @@ int vfsgid_in_group_p(vfsgid_t vfsgid);
+ 
+ const struct mnt_idmap *mnt_idmap_get(const struct mnt_idmap *idmap);
+ void mnt_idmap_put(const struct mnt_idmap *idmap);
++bool mnt_idmap_equal(const struct mnt_idmap *a, const struct mnt_idmap *b);
+ 
+ vfsuid_t make_vfsuid(const struct mnt_idmap *idmap,
+ 		     struct user_namespace *fs_userns, kuid_t kuid);
 
