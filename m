@@ -1,94 +1,99 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698261;
-	b=3I5kWFsHKN7cSUIGMsa8oygYauppNYm6lYcrSSSfgxcv45mCn5e966VK3n1pu3zIuncE
-	 39pksRC054M06b8pHUqfA54WJRY/717Dd/eOzRYv73Wc9D9t884dHNhOeXMgO2pkxrJXG
-	 PRQCGAh5Bgr0PXQp0z0lIRDmUYJQUxhrjU593AmKMG4keSruDKosteycS8xpNpu3DuOMU
-	 u9wTz9WZ32Pd485ENl7gSNm765yEAlU6s9iW1RWv21g6V1A06JRaXfILoJzmehNZ+roJS
-	 TRNMM8+zMnhmg+wKnWQZf+sgEgz6Czqbm1a/irMm566zNKZkB0WYvm+Meq1+xHoT0IQ==
+	t=1797698488;
+	b=T+WvLkbIZhWbWI8NauKBhidIJfI4oer2olkBuTqXL9BpFOIyuLZjfN4iOtEvylR4nZoY
+	 Ku0epNnpR0b/17ygZTE0iLxoeYUBbfYEJxMGWXc2z7cHLVcTqTWAps6h7zbVQm+8qu2xh
+	 J7lgM0Zx7Z9Jn0wQL+M5/UZqXm+7vUDgnw4BU8hbmkMK7uaJJGl7D4LvMfP96UHN6xXxp
+	 jmwr/ZaHxI2D4hDzNWKdD1nghm8bBtX3c6HA16/ZnavVYA5bjZ9O0jFrhcOp0IrWS9zKR
+	 4iz7at2uOAs3fdH3MsRwsahGHC+asvVUeP9FEzBxCJoZZvuB6V2i7k9BEVhpVZbXCCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698488;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ujjcpdQhx5A5VIeLh4EMU5Yx9QfvhGCkhFDg/w5qo08=;
-	b=EFeSSbixAXY8R7j9zzIKgzBg00yAMxmGOKw1jXShfeRhMTIy/512cTnymfXbAm+qu5d+
-	 1/Kbxy4tl1IOfdpdZ6SyLQYPGjEQB5dUARRxTyjJKUhVEsm5eU+Q2Tu/KUTU52lHNnwpn
-	 GIignEcI9qdYX5vKnYUXzwNuQgSh+JCY8GEjVto2es3TItdg6scoDTNoBtgGKjw22GVJg
-	 Zm7cIcZQvdZcxSQplQAQEpuqCl4MZarIKY+C+cS0j6KvWQ2iuXZHJyDqtDKUJQBtsd2a8
-	 hb9GCvSxebbJhr+W2TklVWjzDpPufwN0Inlj65RfENPg4Kq8nsniexyQTyMRK3OO1Vg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Vc+8Q4bxgtvTQrI9QJg9CAhoG3VbGu3DJ5Ky1tXfBmU=;
+	b=4qcFdXR+TD6KNZv8fXT7dlfNY6bQEQyckVVA9tbGi1f68xFeCV9jRSkqsJuUAcYyGOIi
+	 sSI9jzBMpvaoqD6F2mQXUwZYZ4JeBZYTIionarHs6Kj/fF/06PJ1QJbz79UEVfbzkjxro
+	 pyY9VLbyotL6MqHyQiOZ5LIdem5O5wj+RWEdEEL8sBwWBOWQB0sliGiV0C42lWJ9EKIfT
+	 9+lcgx16407z+6yzl3HxlgHJXv+rzpoCEaXn7h70Dbf0TiYBznB5biDmo4U888kZSVFUf
+	 ty5QEX7zNKUyg3JCdtP3izpdzfg9xbxojFKSYC7Ln53sBlwiGOWLxjaSpnJmR5FD/yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rZUh0XNf;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5YZJNSY;
 	arc=none smtp.remote-ip=74.125.82.180
 Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E294C606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 16:37:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E294C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 299C8606A33B
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 16:41:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 299C8606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rZUh0XNf
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3875618ad88so217731eec.3
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 08:37:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5YZJNSY
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-389abda70cbso4346052eec.0
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 08:41:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797698260; x=1798303060; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797698487; x=1798303287; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ujjcpdQhx5A5VIeLh4EMU5Yx9QfvhGCkhFDg/w5qo08=;
-        b=rZUh0XNfIVEHTMD049L68uzuUbnQEcu4tPP8Jm4EsN9bsWUnujMcGfCLp1sXyfOV/3
-         SCUDMWgn5uXlKSSgxQzJvcHE++i4f02uoQP1NKkogOp340DxX3o/ptdj7SaKSLy5ChDa
-         mxTS/4x/jQhCWEHkt19v8NSkVPbQh5XB/NMrTAq+vA2FlVztlDpr48xojr+j5s8gBKgB
-         6neH5Ij7pHHJ5ofJn9x7YUGRmo165iC4djpr4u3hgtkAZ3psKKTYYv7TLA84Ik3q0QuC
-         8p3iG9FgKm26XDokHX3qZk96ihKfYyDQgZR0glZj4i18Tv/H/OxoD2CB6EMATSHhR374
-         PtEg==
+        bh=Vc+8Q4bxgtvTQrI9QJg9CAhoG3VbGu3DJ5Ky1tXfBmU=;
+        b=f5YZJNSYzM5vQN3HXINXtBwTzohikI+Q0pShs2cJc8ahcQ8znNOUehL0U3njA1myTD
+         mMDPWhr/IvP69I0okaXtM2of21dFrs/RBU51b8FvwYaC+Z9AD/POCNgyXEWHk2sDeloK
+         gRQYgGhWwtgF4xy8EeoAaosxwZZCoIfCw0TeceOfJka6G/0ijSB4oKcZZZg4+klSVC5K
+         fxb0l1Xv8Xw0dc0P9syFKhSduFYBz2tMpr4U9snFNcfyWB2Xbw2Tgmapk7hCb8Tu4oUw
+         xXun0Q15R01Yr04qfRA+kUmIYfHDda0Jr3R8iRTUjLg6uRUxDezqvxXZW4CpcBjGTvey
+         1Z8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797698260; x=1798303060;
+        d=1e100.net; s=20260707; t=1797698487; x=1798303287;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ujjcpdQhx5A5VIeLh4EMU5Yx9QfvhGCkhFDg/w5qo08=;
-        b=JX2WTw9FeGBnrVZI6rzmFjT10ImXHr99xebzD09Mbty9RpYF1SWPaAAOdv0VLeK4O6
-         sPIs4KvDCqIqJ2WkN4oEv4I5P6xm0bguUxl7tLDKYmKcWjHhEFANrs9NlKZlSvSz01KG
-         115RKXGM1ksUMNwSGFYcak1cRq5XXDjHwWpD1kxobZYHx3wmEUhCeWNb7jUnIlJs+Wcn
-         QRrw8PihVaOggxNC9GuNzrVSANCk3u/obbCn55ZHdXl4Ow3MChjV8H67vDh2XYAJwMvP
-         qaw5IS5tuAvZSXwz4itSkegKKJAp+fhVChVKa3tAF6w4J0oZKZwja3lTHge/k78E+wur
-         0qiw==
-X-Gm-Message-State: AB4q+uG8qvU6nN9uyB+iCwFBnjVadVatHEghDs6BpW6HrY2JgYLHRI+o
-	Fc+wNmx++k4FUaHCiylS8LM+lYQJ8wmJSIWY5/ltoSanYoW2B1xI0yIlbSs3ZOMi
-X-Gm-Gg: AZFdTZcIr1SyPDp1ti9XjZLJ2elVmuwRAZPz0ZlAZ9c7fM6fjmKHIfc5RUkvmSr/i3+
-	A/W3DFqMnTm4fuK/HYIGRNQRh9nn4Zj+q4RhiE3RVsy6yPenLCRAubkFZxm6tcmehAGuBDIbHhb
-	/d2REVQ0V3oLO2vroOU0LH0w9dwPoHvoQSSUzzT51jQt7V8CKZ1da/mUmM9rpgiQh17kPmR9c2U
-	XUarJUCkH2mQjRJ7TTzta9kfD0n9/A9wpqb90NsJbE5eILjdXasBArzaYhxaFMbG31IrI7NiGYI
-	CLpzzKLk4PZeU9vfWTnHr0vxx3s1Bi4DS4lo2oX0s4ESS7tp4lTMdAm6Pe+k+/knwosxUn8L/32
-	sB8B6HS8AAiE/sYVDf9Txswm0lVdO3vIWglk9Qfapojcig+HzrGNJw6EFJpOTIpTpoO0DpPr7+7
-	akkMeeWG/cYQzo5z+r7yqPKC3PPzK87LhFmJVqcii/S+rf1cQSmrOot3KVDQwOKp65ImnkK6set
-	hRcbvt+Pztq+9dHCuF3UQcaAgEus2xvpavxiI9KMLPRCs8rjozWUkKKSzJuslnodc8TW4gDiCef
-	A4ghoT9rNTuu/juu+629sD5CueQ0+WRBJqwbpXOvNKSAtbMZ4XAOaXKqQzp0ASYSA6uyxH/BIzP
-	HxW+/dwHbZuB/88HvHuDvVbxhN+FAF8/k0L5Wzf0Jzr8mCnn9eyYplP8wjYZbdXTTQf++J2Q3Eg
-	2Yc3or79x47YxDPEfzpch+sw4XcULEz4o6
-X-Received: by 2002:a05:693c:239c:20b0:386:c9b4:86e9 with SMTP id 5a478bee46e88-38a99fd7376mr3029429eec.2.1797698259755;
-        Sat, 19 Dec 2026 08:37:39 -0800 (PST)
-Received: from localhost.localdomain ([2409:40c4:34c:df7d:6436:ac8:950a:96cd])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337c55sm7400453eec.10.2026.12.19.08.37.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 08:37:39 -0800 (PST)
-From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-To: stable@vger.kernel.org
-Cc: Ayush Kumar <ayushkumar2.0ds@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.1.y] hwmon: (adm1029) fix out-of-bounds read of fan_div in fan_show()
-Date: Sat, 19 Dec 2026 22:07:31 +0530
-Message-ID: <20261219163731.36713-1-ayushkumar2.0ds@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <2026121938-hydrated-proton-6737@gregkh>
-References: <2026121938-hydrated-proton-6737@gregkh>
+        bh=Vc+8Q4bxgtvTQrI9QJg9CAhoG3VbGu3DJ5Ky1tXfBmU=;
+        b=pTMO2coAQ5vXdmkq3mAc1ixw0mONLnZLoBcsWHTT0YPjPPVDtfLKjM/9RP2Pkkh7Ym
+         kgiq/fSwEFSuPDfN/Qv+9ub1e5DSqPVTRoKRiBXk2ox6obpse3CpzN4+vZhriDTAQKmc
+         GDaPaIS3uO27h7RfIVGM8hc7m/iUFr8KQVNEGmL6fQqmxzJ5YcNKHuQDmPBIybpk2oKv
+         baVqrWXbnDe+zDn++6AJVBk7/QfCIMRL6zowyl+tNd20upbmxhWnvdzMdo4jEqZhVkQP
+         FK7yL3F/c5fUgT96wg10zrddkUqFzRt7lo23rpOO+q/xy3va9btOBrBm/GM3VaMy330s
+         tgvw==
+X-Forwarded-Encrypted: i=1; AL+hErGfNaHJy26bgPZH1MeyCkf/YCRGvSrt4pZX3BO7dzMt8OJmzmjRXK20SqgHvTzdD/X5dX6qdTc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEk1i5Zwdpt61Ra1rvxDTNIjMVWetkgNsGnplsau590UMxnrJ0q
+	aZ/MWHP++jD3gMONzhxkE4ZryYNTDLLtmtfN1/xzr4xiXa+GjlkU2Be1
+X-Gm-Gg: AZFdTZc+x++BIgvXwc/l2HjDl9hYRMs2J4DpmMZGucIE3L46nq2B3V7ZJ3W046qr4Sy
+	NZ63mhQwW5nx/rRqwDXAMV14EJqvp22iGrDEfTakDF6I5NWHa7cmmtS2gIChZyMLdxMfZ58EM1D
+	6PImcDVaBQKFYCBhJ8M7xLdQ5E1nXZV/ARC3soIlrJXoS35k0faYa9rnY4dxnKci5OWFH+eu3/D
+	QVxN4zEKa1vwqffNjRjQIUHrh9oh1ym3f/eMoN5KnXfkM7omKJt3JzUaQucZDaXKhYbs/8VxPGG
+	WA0WI245E9Xypf21y5qRVeT06PopdaLU+PTylVq40wJFAKM8ydliJ7Jw3VKdaQ+Ya5wFNcGrPoP
+	GkYPPCrNftVdK2+ibuucSFPucV6BPHCUDNsFNqS0+sRzZ97PsVbbLVPc7HW9um6tIkg3U3hzMlC
+	cXTxIgTNo6RH0PplLpkqcI+PKEi7V7s91QCsTwF+SP2cpSQIOi4WfH/hwiHRPmTblIdDGmcp9q3
+	q53sTMmNBcsfGHDqQrt2iPybnl49dIYgCZiA4wNUA4lFrjrIyolCG3J9l9Qz6xcW/X5kak4ijBJ
+	i840ly5C533Su1srAwIVuhcnVhNFGKd9wGn4KQtRfymqrY9IrdmYqtTnTlKXeg==
+X-Received: by 2002:a05:7300:b58a:b0:376:203e:7d7b with SMTP id 5a478bee46e88-38a99ff46a9mr3011074eec.2.1797698487132;
+        Sat, 19 Dec 2026 08:41:27 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm7425015eec.20.2026.12.19.08.41.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 08:41:26 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux@analog.com,
+	linux-iio@vger.kernel.org,
+	Vineet Thakran <vineet789thakran@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] iio: adc: ad7124: reject a zero scale value
+Date: Sat, 19 Dec 2026 16:40:53 +0000
+Message-ID: <20261219164054.155340-2-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261219164054.155340-1-vineet789thakran@gmail.com>
+References: <20261219164054.155340-1-vineet789thakran@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,76 +105,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fan1_min and fan2_min are fan_show() attributes with index 2 and 3,
-which fan_show() uses for data->fan[], a 4-entry array, and also for
-data->fan_div[], which has 2 entries and is the last member of
-struct adm1029_data. Every read of fan1_min or fan2_min with a fan
-reading other than 0 or 255 reads past the end of the driver's data:
+Writing 0 or 0.0 to in_voltageX_scale reaches ad7124_write_raw() as
+val = 0, val2 = 0. The IIO_CHAN_INFO_SCALE case only checks val, then
+divides by val2 to compute the gain, so the write divides by zero. A
+negative val2 is not rejected either.
 
-  UBSAN: array-index-out-of-bounds in drivers/hwmon/adm1029.c:175:20
-  index 2 is out of range for type 'u8 [2]'
+A scale is only meaningful when it is positive. Reject val2 <= 0; val
+is already required to be 0. The ad7780 driver, which computes its gain
+the same way, already rejects val2 == 0.
 
-and computes the minimum with whatever follows the struct as its
-divisor.
-
-The minimums use the divisor of their fan: take fan_div[] modulo its
-size.
-
-Found by running the driver against random register contents with
-UBSAN enabled.
-
-Tested with the same change on Linux 6.8 against a simulated chip, with
-and without it: UBSAN stays quiet and both minimums are read back. Not
-tested on hardware.
-
-The patch was written with the help of an AI coding assistant (Claude),
-which also found the bug with a test harness that runs the driver's
-own source against simulated chips.
-
-Fixes: cae2caae7825 ("hwmon: New driver for the Analog Devices ADM1029")
+Fixes: b3af341bbd96 ("iio: adc: Add ad7124 support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Link: https://patch.msgid.link/20261211202751.72157-1-ayushkumar2.0ds@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-(cherry picked from commit da769950efffad05ea688190a8c9ac920067bb53)
-[ Ayush: fan_show() does not take update_lock in this tree, context adjusted ]
-Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
 
 Notes:
-    The conflict is only context: 6.1.y doesn't have 9eb4fb93069a
-    ("hwmon: (adm1029) Add locking to avoid TOCTOU"). The fix is the same.
+    Testing: there is no AD7124 here, so I ran the real driver in QEMU (arm64,
+    KASAN + UBSAN_DIV_ZERO) behind a small fake SPI controller that emulates the
+    registers the driver uses during probe. Writes go through sysfs ->
+    iio_write_channel_info -> ad7124_write_raw.
     
-    fan_show() in 6.1.y is the same as in v6.8, where I tested this exact
-    change. I have not built it on 6.1.y.
+      write to in_voltage0-voltage1_scale   before                       after
+      0                                     UBSAN: division by zero,     -EINVAL
+                                            ad7124.c:879, write accepted
+      0.0                                   accepted                     -EINVAL
+      -0.000100                             accepted                     -EINVAL
+      0.000598                              accepted                     accepted
+    
+    (UBSAN reports each location once per boot, so only the first bad write shows
+    a report on the unpatched kernel; the others execute the same division.)
+    
+    arm64 does not trap on an integer division by zero, so UBSAN is the evidence
+    here, not a crash. Not tested on real hardware. The fake controller is a test
+    harness and is not part of this series.
 
- drivers/hwmon/adm1029.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/iio/adc/ad7124.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/hwmon/adm1029.c b/drivers/hwmon/adm1029.c
-index eaf6e5e04aac..de8c0a16e108 100644
---- a/drivers/hwmon/adm1029.c
-+++ b/drivers/hwmon/adm1029.c
-@@ -169,15 +169,17 @@ fan_show(struct device *dev, struct device_attribute *devattr, char *buf)
- {
- 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
- 	struct adm1029_data *data = adm1029_update_device(dev);
-+	/* fan1_min and fan2_min (index 2, 3) use the divisor of fan1 and fan2 */
-+	int div = attr->index % ARRAY_SIZE(data->fan_div);
- 	u16 val;
+diff --git a/drivers/iio/adc/ad7124.c b/drivers/iio/adc/ad7124.c
+index c2c1662bd10df..f4c2119a5f6cb 100644
+--- a/drivers/iio/adc/ad7124.c
++++ b/drivers/iio/adc/ad7124.c
+@@ -866,7 +866,7 @@ static int ad7124_write_raw(struct iio_dev *indio_dev,
  
- 	if (data->fan[attr->index] == 0 ||
--	    (data->fan_div[attr->index] & 0xC0) == 0 ||
-+	    (data->fan_div[div] & 0xC0) == 0 ||
- 	    data->fan[attr->index] == 255) {
- 		return sprintf(buf, "0\n");
- 	}
+ 		return 0;
+ 	case IIO_CHAN_INFO_SCALE:
+-		if (val != 0)
++		if (val != 0 || val2 <= 0)
+ 			return -EINVAL;
  
--	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[attr->index])
-+	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[div])
- 	    / data->fan[attr->index];
- 	return sprintf(buf, "%d\n", val);
- }
+ 		if (st->channels[chan->address].cfg.bipolar)
 -- 
-2.55.0
+2.43.0
 
