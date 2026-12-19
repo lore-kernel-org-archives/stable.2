@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688380;
-	b=ajaowGAu9CKIoVDY0/aj6MVjxrfDQPf0k+GTgjcOMcTiC1kaoJ7Wn/22YenSYaDUSC6v
-	 SNQKBmonPclTx4spFXXgeFI3M9dNdWPKbwAhP/Et3Lty6kGBAUwGqf/R6CCDQK6K5s3ZM
-	 QzmRR4Wcg2hGuxi9kHtpvvng/jnXX0w22HRrHPjNt5wjIsEcemjquOegKGjF1vd8XB4kL
-	 hpOSpvnZKvSkRkuuPc4IoTosKkOTK2ZnoMdEUxxoLEvdoh9LxFqu5PDdFJdQlUypsejyj
-	 NNHtcnlhb1O2IRuI5Tq+oLoYMdE9dg6Gf5k5L8Og0sSJT0zMyethY3iwoH3TPgBWPzw==
+	t=1797688388;
+	b=CZmUjLzAsOr8MDkY/62tHZ6rDrJyIcq+vfGIQZQSDPf80yGDW9MyjUpYnQB9nk9K+T1o
+	 mzacEF53jNjFNOIjaQMSshIGCzpeVKBKGE4cyBZCSERlxmK7Mz1+PTlZyo09BQ41XeTzX
+	 EatbY9jqqcf0E+AXS65/enKaM0gybJ7K4IPmWWMxEP0yVP5B6CnaPWTCAAwp91uws+zED
+	 LyY62zxBAyYCfBI4UoIXVTb/nWqVyUsmbtLtA6xzE2AlXI2cZ7JTNLKHPTr28EpSq8Vgf
+	 HNxBELXh3+3pqzUg1j4LHJPOg0ta0sDcIHE2WHaw4LktVS8p1vueh1QyqzlBIb7SVXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688388;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ct4zrbFY36kvKWVyooGpM+uxHLwRluVHEzcQifMYE1Q=;
-	b=Oe76imJup+FV+VSO/zS9S6Cu1gvpJiRY2SscWcvIov9NzcFoxCtIrCFwzSy5aYMeYywr
-	 Vf//+QISo+rvpySytU49B89D2uz239QRYFBaQNhFlrRIh8acf/H1EDzLoNLtwK8wFXDY2
-	 x9TdcGnc3+dZRdyzUs6RBomxKlLXPt4YaxzyGk7WScqJs95KcTN9VGFFjbka1zw2EdYts
-	 lDr9D/BjK9LdzXJbi5xochj7qgbGB2/I79fDxfIyAUEmj8x2fTiKT6bSKZd9AM7jeGgtx
-	 AVpiIFPA6P1s7bUuuuD3/SvmnGr+KafjFzCGodfUeOEbFFU55h66bfGTMnALlUK/Knw==
+	bh=rTO1k7WYcmWubkfUbz3yAg1sfnybVvivrcpxUdfvDj0=;
+	b=l6Z8khq0dNCKOJGLDrf82BNuRgdZ70xekXfBHGbM9FQVcKcBm3/RsIt11X5rNZxyaCkF
+	 Qa9vz60r9bxZdCdok1IbuaX0vGl864F2x3RngDKDHUaGSB0GRQLMctKT8ACCsiyQgcdz7
+	 27hik0oncV43Ou0YD/p1mDerHvIZW8eF03iKEaHkeyD2wl33dUOSBIduH8zKrtiOtT9FO
+	 XFIuNzyMzPsuSfwcwMkI5MFKd5E14IBeaeoX7j0x5VB+Gb26UaSwNDRhN2yszTRkQMn02
+	 0rRsPSiCENDGtnSTYoCFI2gqpg2QhBMAcOwV2ddIMSQBX7itFQUBnyd1m6Bfp2K6cyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x0cJaVAV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tMMOTUVT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77597606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:53:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99987606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:53:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x0cJaVAV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F36341F000D9;
-	Sat, 19 Dec 2026 13:52:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tMMOTUVT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BA911F000D9;
+	Sat, 19 Dec 2026 13:53:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797688380;
-	bh=ct4zrbFY36kvKWVyooGpM+uxHLwRluVHEzcQifMYE1Q=;
+	s=korg; t=1797688388;
+	bh=rTO1k7WYcmWubkfUbz3yAg1sfnybVvivrcpxUdfvDj0=;
 	h=Subject:To:Cc:From:Date;
-	b=x0cJaVAV1HoG8zowAUHxgBnkRfesueCSi3Ul2zQ9coME+i2KPBZl3SwXzO3ZHNSZg
-	 //GvHABp/6uj1kWAQs7/11fHTM4nBrUhungw//1vATwMtbK0erWCpBy3btjeSwI3jr
-	 CBMumCfTrRexWfNwwA6Vh7VfRSHGjQwpOj93fro8=
-Subject: FAILED: patch "[PATCH] hwmon: (core) Only set show/store callbacks when permissions" failed to apply to 6.6-stable tree
+	b=tMMOTUVT4hbHCGcVDSCFrYM5TftdyH5R1RP7KzSf0HCYPfWZ6AmYyyDKF6aTYcz37
+	 aheaGiHgF+Pcb12NFJriLJNcebmwSEXnBEXlH0p3pW2USK/so2b4Yf8+c+qCBBG21p
+	 9Qrn5dS4cgkjRuAHZTlJix90C/df+1usDUgKo4wk=
+Subject: FAILED: patch "[PATCH] hwmon: (core) Only set show/store callbacks when permissions" failed to apply to 6.1-stable tree
 To: linux@roeck-us.net,emfox@debian.org,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:40:09 +0100
-Message-ID: <2026121909-marrow-backlash-b514@gregkh>
+Date: Sat, 19 Dec 2026 14:40:19 +0100
+Message-ID: <2026121919-vocation-backhand-4c40@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x b52d535e548a87ccb0fe8e3c263c22d6e6b41570
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121909-marrow-backlash-b514@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121919-vocation-backhand-4c40@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
