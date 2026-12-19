@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797716013;
-	b=EdnE2bNIfrSQxXeWBVBzRGi92E0sZkXqHbnQz7JHQFS3LjTRSv6Y1HGInpNk+bUbLlUY
-	 Pu13btoJmaVGMq80oRyKmVzb71c62i/hxOu6p1M0cGLgVb2y53t9hTgNhFu5TaiXHgeen
-	 3udO50NmTwWyj5E6e4KaKoZ+0BPsHG+XgKh7HqTEHyvzr7yRMByfW+BoD8bUV9woc6sYM
-	 vx02i82y6QMDwKOpph0Y8CIAGx6ynAq/TaLFHYLOCaI1gU9ywRQEstfb37Z5GZfPSh/+3
-	 300A0nC3wC633rW0HDVr0k4ygRtQ+0QACZEWCE/4quMZtr0Gtmg0NRyIN6SGY0T5WnA==
+	t=1797716324;
+	b=opTgXNq2szNXae5N230eZ7E23BgKr1N/Vs0rMr90w1DSEtGw5z8RWoPalhHTyjCHkvxd
+	 YNki/7QcwpBTqkLMs7k05bXw1T4vOPv8t+qB9kzvL+PbGJVq5Ga3EiApP0WauLf/EKSWW
+	 uCAnOTP/ZJK6jtzVJD1zNbTczG4VgS4J1lrdTusgLVgvGrHSzDVAP8reVBocMvvlwHVDo
+	 sTLJ6yFXTA5oza2aumOxqME0iDryjPrxqQ2AV3nK66lGNsJVXN5396SgoTkfe/rLEGvgu
+	 KmgYnZyyEY+ZPlqBou7l+8hY3j/vNXID/d16DZc1pn6hDHLLXK20L+NOBZ+NQKzcv4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797716013;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=TP/bMPrm3Dy2h5fn6e9jl5W7rsYe+hj4V3jd7XtEym8=;
-	b=Lq7hUt//rI54sujD0tA/j8+qYU01c5wwdDXI1GdKjp/pRlaDqCyIQcroy0aK6cAgXjvn
-	 myCPVA0ft8mZxTBN6w2U8vIwK5Nf5iQi4UG0XzQsW1In0fJdX/yeIddL45HEgJ0Bnt7fW
-	 b0/48ymK8/SdQFYrbNs5d4poi15RBU18S3h4TG3442LAH15BeH5urSULejylUSGJXqnCM
-	 x2YqIp1qpUG1yKqp4l487RB9kfN4gXE8I2hTzKvf+8GnFglaV8mIWYxvf80zXurgpePLY
-	 sGXAhgwzd10iOx3ZdhY0XWpTXwZSMKpu8ZlvdZPx0F11QoT5CJlvxP1XRYpvZjyR4Mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797716324;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=IWZeA6vhVQMuFGSfrgMTGc9/EGCLwO6Mc9JKsihx+zg=;
+	b=3B1suUKeo+z5hvr4Nquj4ogu3sgKFVXZUiTuldWFQNlY0nJQGGSshy7n+WDa2Iscqar1
+	 C2bK5G5WkUP5QG8AEfOr735ZlFDOlMd3Eon1GCabzgF+erhLOCX7D0M6WmgmtHY2MH+tz
+	 CwY87j7d9YUEiEBje6k/C/YH9bL3EyqkQaImLA9p0LS4uvGVTkhO05enB4waY06Ir3WcZ
+	 So8rGq+YjhjUy3oO0etO4xw+NM3JJLkyEP6lQvVD4uA/avT4m3sEJanj5rAuo5iw7n0w5
+	 fTfxOTSzczSDeQU37xFglAscpUqlRe5pNUkR80hbB/Go1cQ4+qHLHHtS1skX6eXqB0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCx+6UBK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LfRExaB0;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AD8606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 21:33:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A423606A332;
+	Sat, 19 Dec 2026 21:38:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A423606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCx+6UBK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40151F000DB;
-	Sat, 19 Dec 2026 21:33:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797716013;
-	bh=TP/bMPrm3Dy2h5fn6e9jl5W7rsYe+hj4V3jd7XtEym8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WCx+6UBKTChPIlwi9bNYnh1vdzJTrCHIQLUGB6wKvxp2VqoHhXFRtTg+0D4GoPOTt
-	 j78pvU9b9FM+kTvZFfj3h8stBkf3p7MVv4JBebvQv49QoCejtB+hWNOAAqvfhBysre
-	 5yVLkSCeT4mrcSSoXE6gffXhpXtGfWWfj6+kMaMWrv4lywqqGCeG/1dY1qMteYEDzn
-	 41IdKE2bO6qy7b5CU3TXOeKZc2PKtVka87YEniZULBgAA3KfzL8d0Apsa1M+l5j813
-	 cZx3G0HM6+p99/kZJZqQMcJJG2aqMZT3X9h1z6Q2ddMZbJhPVAlx67YV0KkRsu9th8
-	 UId30YLapxARA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Bart Van Assche <bvanassche@acm.org>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 2/2] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
-Date: Sat, 19 Dec 2026 16:33:31 -0500
-Message-ID: <20261219213324.2798189-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219213324.2798189-1-sashal@kernel.org>
-References: <2026121943-gumming-crease-ea57@gregkh>
- <20261219213324.2798189-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LfRExaB0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797716324; x=1829252324;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=IWZeA6vhVQMuFGSfrgMTGc9/EGCLwO6Mc9JKsihx+zg=;
+  b=LfRExaB0ByY7Fl7C14uOKl7BYtK792r8I4m685pH4ZWkKXORgbLQTe0y
+   8pz373y7bnE7y0HDj90iF3HG1sjCUAFsmA3KwemaqrpbS1SNhPWSFQjNP
+   IDg6puD+L2/Y3cLrbIRmcPfPfKhxMgQQNtSrsv8aNGsu287MCO7M8PRSI
+   N1NZypwSr1p/xA+E6vDVDjLX2F/DTO42O42aRwF1zMtTkJfG7tjjtqQyM
+   P+kjIDMF2OgowWYIeJrxX3snIeW62j3foZYyRSA/XPRNFapf7aV7AAJI9
+   TTldOntaUNbH5Erfyq6IkUvgDKyT/bKw+5T9IyFRUeqwyTWxjxmCSQ6VA
+   Q==;
+X-CSE-ConnectionGUID: OGzh8sqvTfmt0YM8DATRGw==
+X-CSE-MsgGUID: a3gjiGTuSdOkBkauoOLGbQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12001"; a="6872965"
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="6872965"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 19 Dec 2026 13:38:43 -0800
+X-CSE-ConnectionGUID: iIa9gLoxQNa4kYqYNEBy9w==
+X-CSE-MsgGUID: GeW5B3eLQ16tWtVZsCWnXw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,115,1794902400"; 
+   d="scan'208";a="18420958"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 19 Dec 2026 13:38:40 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xf28T-0000000054r-2N04;
+	Sat, 19 Dec 2026 21:38:37 +0000
+Date: Sat, 19 Dec 2026 22:37:57 +0100
+From: kernel test robot <lkp@intel.com>
+To: l1za0.sec@gmail.com, rostedt@goodmis.org
+Cc: oe-kbuild-all@lists.linux.dev, mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com, sh_def@163.com,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>, Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] tracing: reject cross-instance named histograms with
+ variables
+Message-ID: <20261219223242.hZHSGtA2-lkp@intel.com>
+References: <20261219083021.772558-1-l1za0.sec@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,73 +86,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219083021.772558-1-l1za0.sec@gmail.com>
 
-From: Bart Van Assche <bvanassche@acm.org>
+Hi,
 
-[ Upstream commit d6353831588bdc225e0657a2c7b39e540c36dfa1 ]
+kernel test robot noticed the following build errors:
 
-npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
-formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
-module loop, and passes that pointer to devm_request_irq(). Because
-request_irq() stores the `devname` pointer directly in `irqaction->name`
-without copying the string, every loop iteration overwrites the buffer
-and returning from npcm7xx_pwm_fan_probe() leaves all eight
-`irqaction->name` pointers dangling on reused stack memory.
+[auto build test ERROR on 9e74372f2d5d53703018ea93805f0f3315399193]
 
-Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
-dereferences those dangling stack pointers and exposes corrupted stack
-bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
+url:    https://github.com/intel-lab-lkp/linux/commits/l1za0-sec-gmail-com/tracing-reject-cross-instance-named-histograms-with-variables/20261219-163021
+base:   9e74372f2d5d53703018ea93805f0f3315399193
+patch link:    https://lore.kernel.org/r/20261219083021.772558-1-l1za0.sec%40gmail.com
+patch subject: [PATCH] tracing: reject cross-instance named histograms with variables
+config: s390-allnoconfig-bpf (https://download.01.org/0day-ci/archive/20261219/20261219223242.hZHSGtA2-lkp@intel.com/config)
+compiler: s390x-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261219/20261219223242.hZHSGtA2-lkp@intel.com/reproduce)
 
-Remove the stack buffer and allocate a persistent per-IRQ string with
-devm_kasprintf() inside the loop, returning -ENOMEM on allocation
-failure. Because devres releases resources in reverse registration
-order, devm_request_irq() frees each IRQ before devres frees the
-corresponding devm_kasprintf() string on probe failure or device detach.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261219223242.hZHSGtA2-lkp@intel.com/
 
-Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
-Link: https://patch.msgid.link/9307d0c76cbe589db9a28c05e30162533dda9d28.1797287344.git.bvanassche@acm.org
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/hwmon/npcm750-pwm-fan.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+All errors (new ones prefixed by >>):
 
-diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-fan.c
-index 5c49ff04281bd..b5f7caba32c57 100644
---- a/drivers/hwmon/npcm750-pwm-fan.c
-+++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -930,7 +930,6 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
- 	struct npcm7xx_pwm_fan_data *data;
- 	struct resource *res;
- 	struct device *hwmon;
--	char name[20];
- 	u32 output_freq;
- 	int ret;
- 	u32 i;
-@@ -985,13 +984,18 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
- 	npcm7xx_fan_init(data);
- 
- 	for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
-+		const char *name;
-+
- 		spin_lock_init(&data->fan_lock[i]);
- 
- 		data->fan_irq[i] = platform_get_irq(pdev, i);
- 		if (data->fan_irq[i] < 0)
- 			return data->fan_irq[i];
- 
--		sprintf(name, "NPCM7XX-FAN-MD%d", i);
-+		name = devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
-+		if (!name)
-+			return -ENOMEM;
-+
- 		ret = devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
- 				       0, name, (void *)data);
- 		if (ret) {
+   kernel/trace/trace_events_hist.c: In function 'existing_hist_update_only':
+>> kernel/trace/trace_events_hist.c:6568:59: error: 'tr' undeclared (first use in this function); did you mean 'tm'?
+    6568 |                         if (named_hist->event_file->tr != tr &&
+         |                                                           ^~
+         |                                                           tm
+   kernel/trace/trace_events_hist.c:6568:59: note: each undeclared identifier is reported only once for each function it appears in
+>> kernel/trace/trace_events_hist.c:6570:33: error: 'ret' undeclared (first use in this function); did you mean 'net'?
+    6570 |                                 ret = -EINVAL;
+         |                                 ^~~
+         |                                 net
+
+
+vim +6568 kernel/trace/trace_events_hist.c
+
+  6550	
+  6551	static bool existing_hist_update_only(char *glob,
+  6552					      struct event_trigger_data *data,
+  6553					      struct trace_event_file *file)
+  6554	{
+  6555		struct hist_trigger_data *hist_data = data->private_data;
+  6556		struct event_trigger_data *test, *named_data = NULL;
+  6557		bool updated = false;
+  6558	
+  6559		if (!hist_data->attrs->pause && !hist_data->attrs->cont &&
+  6560		    !hist_data->attrs->clear)
+  6561			goto out;
+  6562	
+  6563		if (hist_data->attrs->name) {
+  6564			named_data = find_named_trigger(hist_data->attrs->name);
+  6565			if (named_data) {
+  6566				struct hist_trigger_data *named_hist = named_data->private_data;
+  6567	
+> 6568				if (named_hist->event_file->tr != tr &&
+  6569				    (named_hist->n_vars || named_hist->n_var_refs)) {
+> 6570					ret = -EINVAL;
+  6571					goto out;
+  6572				}
+  6573				if (!hist_trigger_match(data, named_data, named_data,
+  6574							true))
+  6575					goto out;
+  6576			}
+  6577		}
+  6578	
+  6579		if (hist_data->attrs->name && !named_data)
+  6580			goto out;
+  6581	
+  6582		list_for_each_entry(test, &file->triggers, list) {
+  6583			if (test->cmd_ops->trigger_type == ETT_EVENT_HIST) {
+  6584				if (!hist_trigger_match(data, test, named_data, false))
+  6585					continue;
+  6586				if (hist_data->attrs->pause)
+  6587					test->paused = true;
+  6588				else if (hist_data->attrs->cont)
+  6589					test->paused = false;
+  6590				else if (hist_data->attrs->clear)
+  6591					hist_clear(test);
+  6592				updated = true;
+  6593				goto out;
+  6594			}
+  6595		}
+  6596	 out:
+  6597		return updated;
+  6598	}
+  6599	
+
 -- 
-2.53.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
