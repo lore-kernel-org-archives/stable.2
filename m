@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687464;
-	b=ihGOGJJGTHObQFh8G06c8eC9bDWlwn5MXQHt144LnMhGzYLBJPZO97E3l7aJetYfV++I
-	 tAkR083TlsgIoRvwGoRjz8XVc7/IlYRE29qIzj0GZ0rpN0ejMDi34SgJG21NT3WlTDOKH
-	 jGDYbkFqt7evpe0AScDo1HPHW/UzpdVuJBFbc3HZg5X7UvKVmEGhWLnke7GfssIBknkYk
-	 7y8nVIC39VCPPq9Lc9lIGbo2ipn7DmIFa2V3HXxDK9bwZcHbCJqTPejdCbfgYEgGrHCrv
-	 APwT+By5z85U9LH77afB44Y6L4Iv83IanPH6B9+DkJXKuLh/+mRL4BbibCluBajE/rA==
+	t=1797687471;
+	b=ngO2M3OS7ZQzlwDSP+PoAnpRSHETm9iGZYc7NRkzkYtGsFFQBgMJCZRAqZjBUeL3sFF3
+	 t49aWbVm69fmlZHy6mKEp1uRTS4GhBWqR+U9VS7MtRoFg6F1lkpBuP1UGNzpbrg4dm3SE
+	 8c3rWNbc3cJwHp1EYeKUQRfea1z3Qae4m5KpD/wiPWyy62wBYf5BaoOAMEoLA6Dpur+LM
+	 OPFsiTz9zXkffSmmePESSvrNoLEbIMbz+BvTusumW1CTkCOvTswFSCfaBToQwUy5jETYQ
+	 XeEh7UEX7yRk8iOqhj6n1piECdjJfQY0SVSleXOx9u29wovzSxpS37Pe8btbqvcFAjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687471;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9hDPHqjKbzd09z81JzZ4Nsekc5fG9pmFkrBjCOnu+Ek=;
-	b=PkaCKg6eKM5H4QU2mgC9y3pmHZnwIjmZS0247IdWboegwQVdrrvTjhf5O3JzUAgKsBCj
-	 azXvH9dUzjSsUlTbRnZXkSNNCr3oabPYMkvDPiJs1kByiSHcL2JlQMyEGkbnyqDkv1RSf
-	 4AFpy4CZ5cYO8hsjvJWiaIv48XxU1qSl3f88HvzdB+j7vEwwse9NYzZQOzT30F7zZu3vj
-	 Ug9BLEqfxK/cT37KeBZqdUVy5hAh4URQjDsQaHi7Nncl3yhmypiAg/m5yj86aHtxdAaET
-	 2WMI9+Bq3vpMsbe4b6aDShRj3EE1s/2LSHzUPd3TIaIiXx4m1gegWBHyMK0xu/UJbdQ==
+	bh=zSPSedPVxV5eN9QurvMU/EwVqY9bMuPyLuSXmWu8Ahs=;
+	b=vRUXy22flN+PexCGp5rBXzSNx6MI4xuPgATSW3VrU+2YcX9+yS5TKrQEojBBuZgnj0mg
+	 oSd1dww1Lw478hXUaZCzW41FSnvQSV2rG2Ru8LZUGGpTr2o8RoWeKjh3CEE9UZ78mDGVr
+	 iVUc4jyJxyuOGxzS0z2vhHYkh+CF4uBg9UQfEhtHyrZ4lK+DN6sQRE+fp0Spl7tK0GEM6
+	 wumzie1aitR3B/up7NQGVLsrhNTyKbZc1yWOifhRx4Rsq1scWryuSN4M95govAnPGeGZi
+	 78fZWIHeRLf/FMQdLC60FETfnMFuM0mj+ZvIQqULFTTgutmNkARe0Hwuedw2uh8NPgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=myoKSWp9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wV1YxCkW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39542606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:37:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6240B606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=myoKSWp9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D8A51F000D9;
-	Sat, 19 Dec 2026 13:37:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wV1YxCkW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 186851F000D9;
+	Sat, 19 Dec 2026 13:37:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797687463;
-	bh=9hDPHqjKbzd09z81JzZ4Nsekc5fG9pmFkrBjCOnu+Ek=;
+	s=korg; t=1797687470;
+	bh=zSPSedPVxV5eN9QurvMU/EwVqY9bMuPyLuSXmWu8Ahs=;
 	h=Subject:To:Cc:From:Date;
-	b=myoKSWp9/mnX8x6t5YlyPxSvXw6yTXbcdfHLwXPCIBAz+c8mm4NkDhYX9PMsr9GLN
-	 nWU/NDVmiAsuXQZ/0TlzcFYgSqDppDnG8Vnep/Io1SZpGy9TEujbBgXhKgmmOGp0YJ
-	 Cgv3n0+85mkZXKwGcIqSvRQ5Tq3vTrF7kVsuwIV8=
-Subject: FAILED: patch "[PATCH] idpf: keep the mailbox up while tearing down vports on" failed to apply to 6.18-stable tree
+	b=wV1YxCkW6BOoOh22mkJv9Zm5UpFo83qjox1dxtEoL+y6+JGl3EzrlohhdhbEqmJeG
+	 K+pISHsVskKpZyB0B1vflR7kiwvJTsLtYKHS5OYUYXcQy0WiG46ga4ejt2X4oMTvPy
+	 JDSPqKPPoWT7hyYeag2emU3VOM7mB25y0BLnhA28=
+Subject: FAILED: patch "[PATCH] idpf: keep the mailbox up while tearing down vports on" failed to apply to 6.12-stable tree
 To: tianxun.ng@bytedance.com,Samuel.salin@intel.com,anthony.l.nguyen@intel.com,emil.s.tantilov@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:32:19 +0100
-Message-ID: <2026121919-handsaw-simile-3230@gregkh>
+Date: Sat, 19 Dec 2026 14:32:23 +0100
+Message-ID: <2026121923-aqueduct-theology-e722@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 2d03acea61cb79ce97a2a3ea32f5f44695130b13
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121919-handsaw-simile-3230@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121923-aqueduct-theology-e722@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
