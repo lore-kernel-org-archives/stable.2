@@ -1,100 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642383;
-	b=jxjfm8jXyrNwas+qUoFC/iB3qT1hZzpWIQ7W+5iYezLp4RDQW/JGdo838PbXu1K3ppZo
-	 ajCzTCItEj3aDidx107II1XZBG4tBUMPPJSuFSXOgnVBGuYjLnpPf9R4DSr93NYhwuOcq
-	 pvsuF4iiQFfbC1HJAA150eIsdly67UZuSkgd3DNlVLskf9xlXKlzZyCMkJ+V8fNUyUqvs
-	 YxMZqfpNSzj94NTemb7wJtiXVhpAHsFCdpkkC2sJXQtmA3TL1aGwcS6ObUThH0vyGCqia
-	 yvpztkPYoH1OsM0WtFefVudL9lchiN3+c2teemW+UqlOBJbTPsZSIH57F574lZ2dGdw==
+	t=1797642439;
+	b=Np0Pkepj1+ySsPzWJo2zGBkgoJwJ03r0Fj9T55FIs2tsYC4c4RICs0NAMGYKV8VN5Y5+
+	 AsJOAs5mv6R1ZRTpomXM2T8w8+wNNGoV/ND/hogMnNaDB1OcdmoH58VTOfSGbcKfy7poV
+	 LjGGge0TC+m54I2Wj1FFfBWtFUrr/cohCtICRtyFPpPR8SuQrezUdjeVhKgU0z7j4rk9g
+	 K463IBpLU3Om/Y7E1iPDC3Zbb479h6Qz9+po9psY8mviTwbGOJ7mkITV3pFl3s9Cs1Y6u
+	 ygSmUCG1iT9dPdiG7OCrFJqX3F+PEL7fhWYEGXsf0oa+cAUNDOKSLWaQQgmr1Ajm6lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642383;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dsb+gaQfTZIT0cue7QNUHECBGC16E7O7yWDZU74heJk=;
-	b=s8iResCbwEOD+Ea19s2GJV+mU47ydh7hSckh4UaU/ZC5mAS8G0tOEL2ew8w38mk+PHiI
-	 6Rm1JwMtQ+DCr0p8irEABNBqqQFmPCp6oBCzyDSzf0z8Gh/mmHVFavzEMrTgO6WYOGMDD
-	 ocgsiUK8R4KsTPtZ7U9jMlbaPC2z2OBwgJMXzbtm4/ibtdPs1SeqF9aObkN3iCHgsf5Lv
-	 0OwrPZH8bBAuAIDLWi8fnUtvXeoiA2Yl7zrCXWU6yL+yfl3Cbjm44p3USjjAuNj5mSwG2
-	 vjsE1PRdPEL7aGEqSY3YRBF5HP0c8/hMbvhB9PRazTpJfc7QWnhSG39q5xJeCHLtQBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642439;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=487tyM7CwlMc6pDetkyahJHE/OeLKmYUTFW0Fc1Qifk=;
+	b=s6DdGqB5YvUcYI7l3143fAYodh+rAmNOLVlgfn+Ub0WldEQj4O9pRYKL+GX7kAXtCEB8
+	 cGer2b9OhgC9PTdK94s59v6/F+ydGCzf0C5mNGMNGlkpX4Sl1wcB8zsa2bFAiZomY3ZTX
+	 T+mdRR1u69JVIZbS78m9FeOAszshrrLWJUnOp+ljL/qmFoNg0J7PaWS8RaZH9LUXDnrzP
+	 WqRRbo182e5FOAwLm4paOwbtn6e9Tyd2juVbd8sq6QfcfQBysEWe2XPZ38OcxePtEpoC0
+	 AcND8t/FB0LRN+AdZfXWwtFyGFKx3AxuI0OXTtyftHpU4ykRkEUD4wGcFmbg+Bo4l7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iWR6haNb;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=benboeckel.net;
+	spf=pass smtp.mailfrom=benboeckel.net;
+	dkim=pass header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=lawdScEh;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pWvSyjp4;
+	arc=none smtp.remote-ip=202.12.124.151
+Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38347606A32D
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 01:06:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38347606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3883D606A333
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 01:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3883D606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=benboeckel.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benboeckel.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iWR6haNb
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso23797945e9.3
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 17:06:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797642382; x=1798247182; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dsb+gaQfTZIT0cue7QNUHECBGC16E7O7yWDZU74heJk=;
-        b=iWR6haNbIV5LfJ6It9KCFSOlyh7qP2hbTiGdzW8hW6xH05blpc2Xzs5y7FocUOMdSD
-         hjgvdNf/qAruBauWxCVsIsvm7QQdGG1cyeMrPNTgARufirKOaLbah5HM/baHd/mrh9PI
-         gMmZn3feRd64WfGAWSTbHLkSKCEoMVdxyh/JjTwaXRNTNICuDJfqA4qyFRkcFbFhnzok
-         7yByxNSfuPhjDYfFdmemGCWPgXYGgtdwAE1MFdU+Stm4aOPP0j3YN2LoO4Ra0TyVYICt
-         M2wwZm9ddi/Fr2Iwq1t64cqF42YSa0VACGvIGIVhtg3LT/nMrbTj6YIck2uXfptLyZbn
-         XURg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797642382; x=1798247182;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dsb+gaQfTZIT0cue7QNUHECBGC16E7O7yWDZU74heJk=;
-        b=ebboP/Musu6g9jJnkotmpts736zfa+UVZN4I3zbGFU9WsLHrqqkkG3jKs4D2DajINn
-         mSqXk6rpiRAmkltjroKbT+hjV/drJOQ0mUy8WWnRnBeDwsnVpJgXNsderQpmxKmpejLp
-         veV9KThmCTlZ38QSZe8KP4rEaPpIh7zeJTt9OZj9KFKnJMMCK3GzwuLRe4TuKn1KNHfR
-         kTdVKMnnpcEEdeAvIIsrwPSwNactk5vCrkXCRa+VZX7z3gT/8SVc9hGAjXmNoj4klKUt
-         Q2bKZYPuXvTUSHGgH5bgWXInza85p5BUaQhsSL4XiIl9s71ybL5/Bn+gmr28DJ76xubE
-         NqrQ==
-X-Forwarded-Encrypted: i=1; AL+hErE0+gSj7HjfSCb40YKg4GnqRiWcBbZGZCbPpPV2SwMDosw+qxUMYliyWBskDMNdTMjUCAy4tbs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZTFk9JHA1jW9SgGr6E3UXAg2ulFB2XwkL7BupQesMOPaR+mm6
-	GIZ2ejyuJVyGtHTdzsJHmHx/yKr6FwiFID3QSSAMPCcXUWuTeR/pnwQ=
-X-Gm-Gg: AZFdTZfAbtpPJggMMJUhoSbSHu2fVcs1cCnmDRoGk5E9u2KQsc075nfxl4khR6uT6yR
-	3HA/1cX7JyYi1/KCZ1QPin4IJCtmpewjhRBJTqK3kld4AmqWdJ2oHYNO3exr/0kNiIV9TQu0aMs
-	vX/9s85fpalLSpAQ5BMtRdyRrl6ugjcrgvoGyGOIGomtcoZd3z53pSlWMOFIKPHGoOK4790xEyg
-	I3eGJsmSHm/FlfJbxPmg+k/y75iEMJ0crkDbPWhKrDeqIQnX0HmqkLbTPsWgaTzcFUO7qhzHlbl
-	8LDaeeXs2gdJ6HrDsgdKYPtjjs/ZbZ9dRP7zejbao+nfcqxnaVdIlQ55cbJPUL7DP9OgXw1Jdzc
-	Ad2aLpLUI39/MKhP3ll7PrOtkRX9m+hRymttIsUlzyCFTNbVOaakbeY1HtoLuhKRet9Ez0Uonk/
-	rjuHKDVK08bviyemyg99Xc6xJ7XBdmJm1p5j+Rs/B2Qnkmx4vEXgv8+0exWHng0LY6fAsVDgTaz
-	beNI1A3BNh47996xm4RTe7dkR6EqP+kZJEEQyhfp8G94kBqO6cOABMnq68+LQcsbXhEUMxQGPuy
-	c8vl7tC8NsBxIQgyOQ1IP6i3vIiFpNth2Qjd
-X-Received: by 2002:a05:600c:8b65:b0:4bd:93ff:caad with SMTP id 5b1f17b1804b1-4bdb25a2bcfmr377745e9.33.1797642381400;
-        Fri, 18 Dec 2026 17:06:21 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm6620215e9.14.2026.12.18.17.06.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 17:06:21 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH v3 net] net/sched: cls_flow: pin file with get_file_active before reading f_cred
-Date: Sat, 19 Dec 2026 01:06:12 +0000
-Message-ID: <20261219010612.580663-1-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=lawdScEh;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=pWvSyjp4
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.stl.internal (Postfix) with ESMTP id AF8E01D00128
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 20:07:17 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Fri, 18 Dec 2026 20:07:17 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=benboeckel.net;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1797642435; x=
+	1797728835; bh=487tyM7CwlMc6pDetkyahJHE/OeLKmYUTFW0Fc1Qifk=; b=l
+	awdScEhhHEZiBy2GJVfzH9H3jHbsWBYGEpvw78O6KIxBywTAe0J3IEdcivdfOWuv
+	BZs2kfEDjkO6l2R/IvxVPUomlrEafQwBfnEHb7RGrlv8E4mH1rBh+/cyPi6havvW
+	Y53ivMKiuidaZ3vMWbL2t2Fgu8SRDUn2Tndsb+s16o4oaTUGjFjCUxVQRRLuCBCv
+	tR3wc+aLXzof1UY4uuqIFMBHPTgGsgp264/uslCM3/CAaeH68NRtWRwXJvGZhH0y
+	BqI/vQdTQGkcuUexnelyMFKt+JKdKZLkt80WtXWbZyGp59ZyNQ+OdDs2wNnJSP9m
+	4WARcf0y6jKChBjDPoUxQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797642435; x=1797728835; bh=487tyM7CwlMc6pDetkyahJHE/OeLKmYUTFW
+	0Fc1Qifk=; b=pWvSyjp41KzPus6guBYWNXXaAnDi8IcFiYIcoScIQjcNMKRoITd
+	7wJ9kuYaDIVJgjmbKpKzOw9Gx2AVXFpSQDEnil2bxW40Mi8KoDoZ11rPEAQ36VLQ
+	fnKAi+pAZjrUJ08/Ej8mm4NAwzX2GDy8g6Ex1pD3kztbhEAQvu0WIgM7yHf8/Sdl
+	b3U1xpPQKX3sexIWO8ZvWtG3XDZ781qpiiq7IcFsHSwiT81F5T//W5ZXt/kWSWgq
+	PIkL2tcb/7nIhuNzbYbOyt0H3dcfFao6O2/TUMV3Ov0H7txm0h4AGDDRXCm/r8OR
+	ZcYCwfiiGP3mwpFc6+N7YBzcthHfsK3NPig==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=benboeckel.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797642435; d=benboeckel.net;
+	mf=PG1lQGJlbmJvZWNrZWwubmV0Pg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:mv0orbkkJnwUAopJiY2FFLq5km18nvZFypChJ5e/ZylEfkh
+	40cd0Y2jldJvf+TqW67v2Z9iL8u2uTf9lIwUgeHfimBfeM8IhjCrrQsLv4kICxMf
+	I1ay6qWvJE3cjm+VxtvvZca8w7uQsCRNmWaw+y4L/ryP25aL13m2QWyne/CxChsc
+	+hd+8HgoH6UqwQz+WFksGuawuIFe0xLE4GOSEG3oaTa43y+0seLgl9YbES5sNHJ2
+	q/0oJUN7w9EbNJUdKy4RN9xD6qJG+8ILad2amNAbItqkcJDfFW570eiaye6PCngr
+	3JD9YhgYR08qmgXh895EWgcoJ46FDTs8jtfWXnA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to,
+	user-agent;
+Message-Instance: m=1; h=sha256:QzyMcY/PbEzEWVjQosFr6i0PH0sAjpdDw/HpiQbv01s=:N2oKpndFGHfWufeNq8148hqZdmSNKM84uUSwGx2JHCY=;
+X-ME-Sender: <xms:wtgla9euM9k0kvDpHwNfhJ5EpEm61bEyAPctYZwuS-GOSOLB9SVAlQ>
+    <xme:wtgla3FuL4Fv9q4SS-jdGc2Z3T0ZlHmV9-bijDecZlIlHQ8MQpXXHqvyxPNaO5orn
+    rt4EtkU38YrwwySsCY6TCh4NRFcGdRVV4-TNtfJKM2IIsGiS7iKzBXw>
+X-ME-Received: <xmr:wtglazinYjzBPKXLXUyWKDo42caysdYp5o8wBG-1qkh_4QUzOFbk25Yrtw>
+X-ME-Proxy-Cause: dmFkZTEo9Eld9BKFhmmTyctDxiMJPQf/hGhZ7gDqnEM41CmMLXBkt9bu2kaQZs6ErDF5rp
+    pHLFaY6HkbHwKEIXWNm26X8YrazhDBSbG52J+MgrxuGEJk5lqEyslvPDbInuKBI6kXbWlo
+    cALAOIjU0su5Q5KhTRgH9T8JTJ9f2kKl8iBGYu+rHZi1HA44V8yQhqw8BCgHXJ7+SAbMBN
+    KGvm0K8LEDP2TB2gEIln+nSa9CqOOGmH9mlZZTYvmd8ZUG1NQFadmwRqJXkT9YWxw5ByQg
+    k6+6i6MgkZ05fr8Pm5vqpzCXiVtR6h3VQJI8h/flmUrpFeyaLLHdhywXtyHPUv7Az9r2Wi
+    534InUx+kPBtmgYKNLMCCKdTV+SRL+QR4JqAV5X7PRsOuZvV4ELkrFFkNCUdfnMhI5rPuG
+    aQzJgVTPOg1yu/GpH71NMPR9pfdSUX2NOJcot6BK3utOAnkDuxNxl0AhKcmbiKgiPmjvVw
+    P7VvzFWtX7HlJjzXAASgRqkGrr2hhY1e9kB5vbAQE/4e/m2YaiL86OJb43TfC2NDL7cH+B
+    t1kLPAVdnxD/k7apgUlpsCEmWdl0h8DJsXX+zWefhbaY9vZcdXHMF+i4jhSb52tYFvuzur
+    076hpmRH+884a2Xj+heLWtH3tuqDypeXAsrdYXt9oHPRUgYsUtvGCPsa/4Bg
+X-ME-Proxy: <xmx:w9gla73tDs1VGUn99q6DZxTJqQ4dfyzv89LOktVPPwP2aqDZXbYEBA>
+    <xmx:w9gla-dAgJEWAKUYiBWAtEsP62EMMNi2FiG4Ts1q-4pEHQyqmePCww>
+    <xmx:w9gla5xpjYf7cFSbbQDelnKX-H8qNJojSECSiLqDQ-qwlLd-ycJeuw>
+    <xmx:w9gla-y1cq4ecOtTwqstFh_2V_7CMfSXRfMxTN-Ddt3BOkhIzVp6sQ>
+    <xmx:w9glazgxrhfILZYGTGYZSNJFdGcj9jvqfOWOFTv-mJAW2C6Y3WfRgmrE>
+Feedback-ID: iffc1478b:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 20:07:14 -0500 (EST)
+Date: Fri, 18 Dec 2026 20:07:11 -0500
+From: Ben Boeckel <me@benboeckel.net>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Praveen Puglia <praveenpuglia@gmail.com>,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	Miguel Vadillo <miguel.vadillo@intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Marco Nenciarini <mnencia@kcore.it>, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] media: i2c: cvs: Leave the privacy LED to firmware on
+ Synaptics SVP7xxx
+Message-ID: <ayXYv4BrDxoVKV96@rotor.lan>
+References: <20261008-cvs-privacy-led-v1-1-b78d5c512cba@gmail.com>
+ <asjE_UdsewYa4kjz@alaakso-desk>
+ <CANfatsqw=XxmJvbCPxD9T-=FBwd_h-e4KaEf+Mz5dgtGoK+pRw@mail.gmail.com>
+ <at87pYBHz3YNLGsF@kekkonen.localdomain>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,102 +132,30 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <at87pYBHz3YNLGsF@kekkonen.localdomain>
+User-Agent: Mutt/2.4.3+94 (92af99c1) (2026-12-18)
 
-From: Tristan Madani <tristan@talencesecurity.com>
+On Mon, Oct 26, 2026 at 13:38:13 +0200, Sakari Ailus wrote:
+> On Mon, Oct 26, 2026 at 04:29:07PM +0530, Praveen Puglia wrote:
+> > Hi Sakari,
+> > 
+> > Gentle ping on this one. It has Tested-by tags from Marco and Antti,
+> > and no review comments so far.
+> > 
+> > Anything you'd like me to change?
+> 
+> Basically this waits for having rc1 in the media committers tree now. The
+> patch is fine and all is well. :-)
 
-flow_get_skuid() and flow_get_skgid() read sk->sk_socket->file->f_cred
-without holding a reference to the file. Since the file slab uses
-SLAB_TYPESAFE_BY_RCU, a concurrent close() may free and recycle the file
-object, causing stale credential data to be read through f_cred.
+Did this miss getting picked up in a tree that headed to Linus? It's
+still not merged into mainline.
 
-Take a stable snapshot of sk->sk_socket with READ_ONCE to prevent the
-compiler from reloading after the NULL check, then pin the file with
-get_file_active() before accessing its credentials and release with
-fput() afterwards. The same fix pattern was applied to the equivalent
-netfilter readers (nft_meta, xt_owner, nfnetlink_log, nfnetlink_queue,
-nf_log_syslog) in a separate series.
+    Tested-by: Ben Boeckel <mathstuf@gmail.com>
 
-Found by manual code inspection; not triggered at runtime.
+Tested to work for me as expected on a Dell Pro 13 Premium PA13250.
 
-Fixes: 0ede61d8589cc ("file: convert to SLAB_TYPESAFE_BY_RCU")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
----
-Changes in v3:
-- Use READ_ONCE(sk->sk_socket) for a stable snapshot instead of plain
-  dereference, preventing compiler reload after the NULL check (sashiko)
-- Reference the parallel netfilter series that fixes the sibling sites
-  with the same pattern
+Thanks,
 
-Changes in v2:
-- Use get_file_active() instead of get_file_rcu() since socket->file is
-  not __rcu-annotated, fixing sparse warnings (Jakub Kicinski)
-- Include discovery method per sashiko-bot request
-
- net/sched/cls_flow.c | 31 +++++++++++++++++++++++++++----
- 1 file changed, 27 insertions(+), 4 deletions(-)
-
-diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
-index 2ef449706638b..6ff6f2064b35f 100644
---- a/net/sched/cls_flow.c
-+++ b/net/sched/cls_flow.c
-@@ -17,6 +17,7 @@
- #include <linux/ipv6.h>
- #include <linux/if_vlan.h>
- #include <linux/slab.h>
-+#include <linux/fs.h>
- #include <linux/module.h>
- #include <net/inet_sock.h>
- 
-@@ -208,10 +209,21 @@ static u32 flow_get_rtclassid(const struct sk_buff *skb)
- static u32 flow_get_skuid(const struct sk_buff *skb)
- {
- 	struct sock *sk = skb_to_full_sk(skb);
-+	struct socket *sock;
-+	struct file *filp;
- 
--	if (sk && sk->sk_socket && sk->sk_socket->file) {
--		kuid_t skuid = sk->sk_socket->file->f_cred->fsuid;
-+	if (!sk)
-+		return 0;
-+
-+	sock = READ_ONCE(sk->sk_socket);
-+	if (!sock)
-+		return 0;
-+
-+	filp = get_file_active(&sock->file);
-+	if (filp) {
-+		kuid_t skuid = filp->f_cred->fsuid;
- 
-+		fput(filp);
- 		return from_kuid(&init_user_ns, skuid);
- 	}
- 	return 0;
-@@ -220,10 +232,21 @@ static u32 flow_get_skuid(const struct sk_buff *skb)
- static u32 flow_get_skgid(const struct sk_buff *skb)
- {
- 	struct sock *sk = skb_to_full_sk(skb);
-+	struct socket *sock;
-+	struct file *filp;
-+
-+	if (!sk)
-+		return 0;
-+
-+	sock = READ_ONCE(sk->sk_socket);
-+	if (!sock)
-+		return 0;
- 
--	if (sk && sk->sk_socket && sk->sk_socket->file) {
--		kgid_t skgid = sk->sk_socket->file->f_cred->fsgid;
-+	filp = get_file_active(&sock->file);
-+	if (filp) {
-+		kgid_t skgid = filp->f_cred->fsgid;
- 
-+		fput(filp);
- 		return from_kgid(&init_user_ns, skgid);
- 	}
- 	return 0;
--- 
-2.47.3
-
+--Ben
