@@ -1,49 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642606;
-	b=hxfda1eWJ0E4GU3udSfOpxm6geh04q7KnvXlivJi+ue5uLZlEt9zNIj4UM0+GuPkzjMh
-	 Y0KKrXP6ShvbuwRTjmvkQ3o1zvTM4Hl+eu8G13TREvSkPj8AnzH952srEhiRDK4rY3c1E
-	 9HH3WEFrXaXJDIMa6FgMhmpE2B0h+chA2g8sntEJrQNcjHIXOvIBEGs9nYkrxoK3y4d3f
-	 E/BytC0jtt8teJld7j1vFmMgEzq9DGns2CY9UvVRMh54m3RHcojXx3T5QnLiFo1QKzGhf
-	 vMCSRfq0XNyn8mMC+SBcV6hXDjO/UmoL/HkB1JumQ+dLYQYh3CIkcFG+VUH3C8iPkaw==
+	t=1797642664;
+	b=AXNwU2zppkcz1hmUICx6rRMumroOSblgF/6tKMuQD6YosyArE8OgBBMAA3InIh4ABXSi
+	 GNTloB3O8gEDzCfgY4p9OxxX416yP4TB8AjkpBCpUNhgAI8nHAtyG2GTt1ogAEtSkjhmc
+	 0H9dz/ZKqo+3FM4JYppNnP6dSb96DE3UyckM8sJCfu0TYHVwdO+2Ae/m8iCG9zupNAgaC
+	 R/C4Tk7fzt2jd3HHtT4ABNGMkjecACDw36I9Fbp9ZCAb4gb6Cpe7uW72Qbas+uYpcsKkt
+	 PnZD8QpUAOhP/cDeXDZqToeBfJW4SUgMgbxObqShRi8e3AvicxnsXS4RRm14BaLmRYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=b3AeE/Ncqw3+2IzoRR1tQHCgv9AQW0bMp1idvZyS7zg=;
-	b=L+TEzIt2Eh9qVgYBL03xhGyDxWzGcD3TFir/370bmflz6WFUgyFzJNIvO0JBcRi4Lzp6
-	 0ijhcWd7/Z21yYpjIvd1MummwYp07WWFB/ekhgzHeDCDqD1+F9F3gnM7lQ6E2XMOu5bTA
-	 3Z56xdvpVZoGI0iX9U3k2vRUTc1pZfctH42gD2r/P5rRMXmqzlq4o9DPMQsisrelELb6t
-	 ySb6b67ZQCmF0+QQGRuyj7tCmDjB7ygWl3vntE8gDH/zDGTAdx5mrasTiB5ZSFcr7PYl0
-	 zxeS07v62ga/lAGwIV7+oLG3+faUURkTd61v2Aj/emDi3MMD4mant97A9M6cKROEd4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642664;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=11y2DP4x4ZfiCQ5a59FwUTo02IgPBqUmcScSxokwbgo=;
+	b=QTc7PAGreBQw6ocObPdBibqHnqU7nclgXX7XDqDzq8JmvconIfULXc4SP14ZoKnjGJfP
+	 UdwYYO/0ugiU7DwKwyfREH8O+frEBDb+Lne9Ayh+ot44EyuZ2Z1i7mdpXomscAdjYdr58
+	 sbMvkwhtjMZKQweW+QjOIkFVbQwDJXN9en+Wd6DFIbaeb6teamii4VSensJ0WiQ2Tt1eB
+	 stPw36i0wdm9zhBeojbqbOjRUfQhL3iEZQpaUtNXQwgMqrA6N7Luw+UNsEM1AtQBvGNl3
+	 LIRVaxkNRyls+TfBmODJd+rVjc7NaVcmC+kYpXMpgI4D+K4H4FO+nuYqhyrM5pBtFJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6DkVCJb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L7NTTLET;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B44606A332;
-	Sat, 19 Dec 2026 01:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CA4606A682
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 01:11:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8CA4606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6DkVCJb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52351F000DD;
-	Sat, 19 Dec 2026 01:10:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797642605;
-	bh=b3AeE/Ncqw3+2IzoRR1tQHCgv9AQW0bMp1idvZyS7zg=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=L6DkVCJbwWAoGjTjUUiPVfM5wti/nCyGrYnHbChwXUDzrVGr1MfwSw3efZaBtUIGR
-	 mbLQYxWNjM2MxB3cDp+h12n8xzDDJrEOHEDCa+lHRCLKCQqbuQGNVWVLZVrs6y9qNU
-	 IGQohAbfHM+AKYWxqxPWoZkblsXdFd9T49kne5e8eKo3Vqx221814GjpC/CxJK9YPH
-	 a7L0xM2qH9e+Mqlt84uhVgR9aC+rYyoS7BOf2Z4pywOZ61kfqreJDNhNQWZVCZONJ2
-	 tYw8qEDAHBRMSG6lcV+37I/5SdHltqBTL4p9pGgPpkjH6kc36WYxi/8i3+109VjhO0
-	 R6POYlrGLKmRg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC9A39301AA;
-	Sat, 19 Dec 2026 01:10:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L7NTTLET
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so21990015e9.2
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 17:11:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797642662; x=1798247462; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=11y2DP4x4ZfiCQ5a59FwUTo02IgPBqUmcScSxokwbgo=;
+        b=L7NTTLETHBxqIi/pFcWt5kV3R9d34V+sTwuNfV+kuaq8Rw0y3KTZQoWiSDLQmVpKsF
+         /NwIfN+mRtJhhnViiPuVlR837Df9MPZ3FFqH1NhOUtP+se+9kZ1vEmz7Sj4UTmkvv+hk
+         9g3IiWJQRBlNonHhzqu0hKfFOFXhbxXH8/stlbQfC8Vzf99J7x9v8T4b6dOCDHfRH8oC
+         NDQCfk3Aq9z12Hi5Y0LxTEGqVxyLlAaQfk+UXs1/ruClhs1/yszfKgRiNMNXJGh8Ak4i
+         WJ6wA3RhLPNCchL+0/0UgodEov6a5Rcm5v4h5v6hQV68YEVLUI+/05tuV0+Fg1lRNO7J
+         /kag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797642662; x=1798247462;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=11y2DP4x4ZfiCQ5a59FwUTo02IgPBqUmcScSxokwbgo=;
+        b=0LKLVxdjNZeu+/Y9veNZ1f6jgmvL/VGf9CAM4URXh/vpBXVQpk4ZQeB6QLA814OXwz
+         k3JysCz17m3CadIvmAAPzF+10dMSB5RWDq5Id0ttItcApTTuM/LcdnX1SvRA11U0kEXE
+         jfcD9jDFIWP+mONfAgO3NMYIvfU5Be/csMywLX6g9styroKziACprBaa9Q9BmfcW7sLM
+         7s9NYD7JXGNrcxCn/Pyc4Akxjo+faSjpYjsT2/2T4Riipb1HiDl1ZkdazFeob98Y2pj8
+         WkKRG1qPdskKz6Zw+ylRur9G/MDDwHD2rXOV9Ux//7PZA1cQ0x1cNWUo3RlYQBTkwFsU
+         yNOA==
+X-Forwarded-Encrypted: i=1; AL+hErFThQOUjVcge6qpEYLcE9NqMCGD5yn9dEYE64DhOk6JXVI5loyWsDIOOku+U7K50RvWg/4G2Z4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQnxpZX+O6XDNMSZ1njtSn9DemxWSsbjSKOjEL4IvWdByusADW
+	SNOHaScGzNw2xt82sUoOkX0K6sg601LFhg/Kp6dT0B2O4Wl0+gfCWtmF
+X-Gm-Gg: AZFdTZd2rAbVls7iR/21oEx8yzQbuukj5jcmeVvaxsRqGeUYbuXHkjImpAW/SP0FdCB
+	EC6NvFSpxBRcgrgKroRjrQiK2GIPSpAApPz7Jwxf6+0tt+bf776Np//RbQevFl2vTKYllnKNyzL
+	CezD+mdmVbJOVcgVyDarQoxuesNG4ZHgjmTGeasNqvS4MzbbDP++huL++0P7iYDk08sLC8QN17R
+	FHrxD5HXtwvw6ptNGYhROVm3HBDVoMotglkUEYoX94o3HF6IrO8J11SwDIDuaEytfKhlbU51J8r
+	bfG3Oa+nYSswL+myl/Hfo5JENi6tKw7yCe33bKZhV5JJLkZT7L+7g0hkzAnuSQIlrSLoEvujUkR
+	klFNdKcCmK7sIWv5b4bTM43r4c+4n0a+ukmiA6YBz12JneF8FPmu7AadZJfcrXUrpU+WjG3oEuQ
+	lynB1OmT3++4JYcjDoIVfGIt1IQhqwJ94vj6qYCvyRb76/FD2THWOjaVD3M9dw3G4s2aFjU8cOp
+	wOYD0XvLiNYA386POG00M9Vm8kX81ntdIoQzj1GP8SVFJze4Vcp5eWvgmhvA4ki9zjuiaE2hGdJ
+	flLcEuRja00VtGgM8K8/HuhaE+tfENB9h4nF+2mUcENICazmBTcFdcNEvFJVg+1cGgWK54TG0ej
+	Xv0r0Zg76n6yfnzLSKnySPmLdHi6T/agV5fGEGW6mLynNGCEy+mBzK+yxtthBtGAdK28oT88dc6
+	ECIAps9KQ=
+X-Received: by 2002:a05:600c:698d:b0:4bd:93a4:5101 with SMTP id 5b1f17b1804b1-4bdb2565f7bmr785235e9.28.1797642662095;
+        Fri, 18 Dec 2026 17:11:02 -0800 (PST)
+Received: from fre3dom.speedport.ip (p200300e37f167ad328c929402e3bbe82.dip0.t-ipconnect.de. [2003:e3:7f16:7ad3:28c9:2940:2e3b:be82])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm328363f8f.9.2026.12.18.17.11.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 17:11:01 -0800 (PST)
+From: Javid Rzayev <javid.rzyv@gmail.com>
+To: karol.wachowski@linux.intel.com,
+	andrzej.kacprowski@linux.intel.com,
+	dawid.osuchowski@linux.intel.com
+Cc: ogabbay@kernel.org,
+	jacek.lawrynowicz@linux.intel.com,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Javid Rzayev <javid.rzyv@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] accel/ivpu: Add PCI shutdown callback
+Date: Sat, 19 Dec 2026 02:10:55 +0100
+Message-ID: <20261219011055.6522-1-javid.rzyv@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,48 +103,79 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v3] net: wwan: core: don't expose ports before their
- driver
- is ready
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179764260450.2068621.3675309070125198940.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 01:10:04 +0000
-References: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
-In-Reply-To: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: ryazanov.s.a@gmail.com, johannes@sipsolutions.net, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- stephan@gerhold.net, chandrashekar.devegowda@intel.com,
- haijun.liu@mediatek.com, ricardo.martinez@linux.intel.com,
- gregkh@linuxfoundation.org, netdev@vger.kernel.org,
- linux-remoteproc@vger.kernel.org, linux-usb@vger.kernel.org,
- stable@vger.kernel.org, sashiko-bot@kernel.org, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
 
-Hello:
+The driver has no shutdown callback so
+when system shuts down or reboots NPU
+stays running and PCI core even wakes it first.
+So when NPU attached in to VM, after virsh
+shutdown or a clean poweroff inside the VM,
+the host's FLR on the NPU freezes the whole host.
 
-This patch was applied to netdev/net-next.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Add a new PCI shutdown with the same
+stopping steps like ivpu_dev_fini, without freeing
+memory. First aborting current jobs, disabling PM
+recovery, disabling PM, preparing for reset,
+and doing shutdown.
 
-On Thu, 10 Dec 2026 16:59:19 +0100 you wrote:
-> Since it was added, wwan_create_port() registers the port device, so the
-> port can be opened and started before the function returns. Port drivers
-> only store the returned port pointer after that, and their RX and TX
-> completion paths read it from that field. A port opened in this window
-> can complete a transfer while the field is still NULL, e.g. in
-> mhi_wwan_ctrl:
-> 
-> [...]
+Fixes: 35b137630f08 ("accel/ivpu: Introduce a new DRM driver for Intel VPU")
+Cc: stable@vger.kernel.org
+Signed-off-by: Javid Rzayev <javid.rzyv@gmail.com>
+---
+During the testing tool which I created for monitoring
+in kubernetes NPU usage in my local Hardware Arrow Lake
+NPU 8086:ad1d, host kernel 7.4-rc7 I noticed when KVM guest
+shuts down or poweroff it hangs host itself which only
+I can restore with hard reset. I tried to check logs
+including dmesg but it was not give much info and only way
+I found to catch when it happening was video recording.
+I did almost 15-20 tests but here exactly last tests with all logs
+where with the same kernel without this patch (base bc1673beace7),
+the host hangs; with the patch, alive 6 out of 6
+(4 with poweroff, 2 with virsh shutdown).
 
-Here is the summary with links:
-  - [v3] net: wwan: core: don't expose ports before their driver is ready
-    https://git.kernel.org/netdev/net-next/c/30c32ed49bb6
+Before writing this I checked how other drivers do shutdown.
+habanalabs and qaic call their full remove, i915 and xe have a
+separate lighter shutdown. I followed i915/xe and used only the
+stopping steps from ivpu_dev_fini, without freeing memory.
+If you prefer to call ivpu_remove instead, I can send v2.
 
-You are awesome, thank you!
+How to reproduce: the NPU passed to a KVM guest, then in
+the guest npuload (a small program that opens /dev/accel/accel0
+and creates buffers in a loop) followed by poweroff right away.
+
+ drivers/accel/ivpu/ivpu_drv.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/drivers/accel/ivpu/ivpu_drv.c b/drivers/accel/ivpu/ivpu_drv.c
+index 2c761a6aa6ca..571855922ff6 100644
+--- a/drivers/accel/ivpu/ivpu_drv.c
++++ b/drivers/accel/ivpu/ivpu_drv.c
+@@ -954,11 +954,23 @@ static const struct pci_error_handlers ivpu_drv_pci_err = {
+ 	.reset_done = ivpu_pm_reset_done_cb,
+ };
+ 
++static void ivpu_pci_shutdown(struct pci_dev *pdev)
++{
++	struct ivpu_device *vdev = pci_get_drvdata(pdev);
++
++	ivpu_jobs_abort_all(vdev);
++	ivpu_pm_disable_recovery(vdev);
++	ivpu_pm_disable(vdev);
++	ivpu_prepare_for_reset(vdev);
++	ivpu_shutdown(vdev);
++}
++
+ static struct pci_driver ivpu_pci_driver = {
+ 	.name = KBUILD_MODNAME,
+ 	.id_table = ivpu_pci_ids,
+ 	.probe = ivpu_probe,
+ 	.remove = ivpu_remove,
++	.shutdown = ivpu_pci_shutdown,
+ 	.driver = {
+ 		.pm = &ivpu_drv_pci_pm,
+ 	},
+
+base-commit: bc1673beace7c40712458c6811c2a44363e57333
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.47.3
 
