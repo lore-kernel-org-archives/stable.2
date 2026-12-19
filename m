@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688438;
-	b=U/8Drg+CM2NUXWsDBBzZNNcct6QbCjEP7es44O/jCkteFvsIz/HTx8YWFdBu66W3Dzea
-	 mqJmoLc6bZx0mqfpDRCps6yLfTGqHci8D59me6souFizVHIVJxwi4S/ahEOhwPbloRAdL
-	 DnwIUu/wQmwnSZ5AO+rJErvg0icru32eBx7CKKwZHhEWABJB3mlc9zqOev1cSQ/jro09i
-	 fMqA08p+AOKCmT5LwwQM7+7NzcxRBf3CG6v9IFgwa+YtRSpw7IESFJ36Oa1rBbG8ujIHe
-	 /lh2P1mCLwvN/DeIvF6DVXEaiy7Sgyu417Yqtmcb7smjhkM78LbGeMFJ2om9VcjYbLw==
+	t=1797688442;
+	b=mjSUMPK5SHzuhYhRh+SAZZsBRO6ipIE2Bh7aKXVYK3Nqo7ZiJ4u2j4Sj+GixDZ0sODFF
+	 Fw/hlYNyvEuQWHYiEwVnXbfHEX24j2DlCQXJEwtLw3HPgn1v7739nHwQuAZERHjSZ+o8j
+	 6uALl8Sa06YTjZkLj/lYFJoEzVNpq+KTVAprvEMCdTBYVaYM72LUMCE3oCYplFz/m2hg7
+	 N7rZGdMjUp7Svuj4YGfMQvgXORQRBYYmjBd8XLqC27TM4t9w/5M7zOMZRrIsijpK58L66
+	 yjovdZdIAaQosAU2Ar+F1XMIZolVR7/AoC7zTsz8bKPk564/o5XepghLENC9EFRE7Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688442;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2QENYticpGDdlcyHi5TrUGkkom9fjecRz2Kq+6ubrsk=;
-	b=OQfyx14/+Mdkl32Xx+VrsHDuhNwnIgvUDMX19xRlgPOA1EQJNbqhujoCr6cGRlFd+Zis
-	 N855SpIoaU9iF5z3AQauCKJ6z84zZ18LpUAO6NgFBwgydOq2+2XHMjamboJpG48Mus4eu
-	 UBrbpQy6BEF0S5Tmm5I/ut3R920y1nwwLJRbGo4CO0G2IU1qBx6CUlp660D6H8Y+FmKM5
-	 KGqnYrMjM/VbP+bDh3M3rPHujxL9Zf0C8etOAQU5MZxw3EX6qKOrCt/hoQqXcqX26p28H
-	 cLp6v75T/vmNDGaa/6nSi7BTF/y3NDXbwLKEKG1IBccDUpFmKducRqGVttgzasuFkYw==
+	bh=D1Po6XTIMZZu7ujixq2A6hY/4VCn0qxtzI6DYo6wwQQ=;
+	b=MoyrZcQuqGt7a94D0+Ho5wMVCoHOTG/0wugocQ9p6fhMKjciJmcaA69mA9sBdPGTsZBT
+	 DabRbN13O+K2NPDtnfni4RyEjXyOmQJITMH4o0fQsTjk76Ghlt/34TgEtpMCzAXmTYAJI
+	 S5RE2dOIBt5Ak2kS+o9Y/uR4YDd1ypZTW1dTcfi3VZOavzTy0NJ/tIboIHGCHZ+3/uN99
+	 wd2s4/3r0kktuai+JIy6XLA7AenESV+S5lArypODPFUqk7ZRcxQPpXeH0SrdXcCBYawoY
+	 UNVQouHiVEdMVesRoXJ5Gxvf9ZVlYPXGK2TWUmSCY1kmvGUwu69EByALQuIR742hWkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k/JtAnaq";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=unyl1kWB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F047E606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:53:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2588A606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:54:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k/JtAnaq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 171A71F000D9;
-	Sat, 19 Dec 2026 13:53:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=unyl1kWB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBADF1F000D9;
+	Sat, 19 Dec 2026 13:54:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797688437;
-	bh=2QENYticpGDdlcyHi5TrUGkkom9fjecRz2Kq+6ubrsk=;
+	s=korg; t=1797688441;
+	bh=D1Po6XTIMZZu7ujixq2A6hY/4VCn0qxtzI6DYo6wwQQ=;
 	h=Subject:To:Cc:From:Date;
-	b=k/JtAnaqZka1p5PQ//bdCfv4PDawiLZo8tRlwGNDQcptDF8qbxIrfeKR+u0MEmo3r
-	 DFV8O1OxCkuGLkvRDpfBhuLJussclVov5DHlAftGyrWr6apEHaTJL0O/ozRpcgYfg4
-	 ebXfUw4qR3+ocqdFkfT0xgoD8anB9LKN4XuN5QNY=
-Subject: FAILED: patch "[PATCH] iomap: only poll direct I/O that is a single bio" failed to apply to 6.12-stable tree
+	b=unyl1kWBpA/S0j4gknF5ci4LhsgHpEsIbjlDC2bzRDWWn9sttrltS/EsH9V24REOX
+	 vrkuDlB8msB2YsIFeMmvP7d5Bibq4FJBn+zccw4HQsVRAKtTwVu4gPvt8T9Mp11OTF
+	 as3eN0ld390C41GgTSEIoS0u+HO64llNPLVXnPGE=
+Subject: FAILED: patch "[PATCH] iomap: only poll direct I/O that is a single bio" failed to apply to 6.6-stable tree
 To: changfengnan@bytedance.com,brauner@kernel.org,hch@lst.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:44:00 +0100
-Message-ID: <2026121900-hazing-existing-c7d1@gregkh>
+Date: Sat, 19 Dec 2026 14:44:01 +0100
+Message-ID: <2026121901-zoom-stinking-2916@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x c71970a5af4a3fb8fb233a802215dc6da023663b
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121900-hazing-existing-c7d1@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121901-zoom-stinking-2916@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
