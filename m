@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656460;
-	b=Vz90bLqn5IStLzy+ZTxNldjccrSZF7ZJNtu8qprSVnTydODST8XeYB0kMSzBjnviTT6g
-	 uK2AccymU4W6f6+J3Fwrj7tcdXAV2CmHBWSB3chtGqm1eWVe9WVACvL6f+lued7sj+EoG
-	 v3egWG09pWf/PsWDI3U+12JGfNYfFK8fbM1u6NhKu4zUclu+wjbB+KAj9ddYXCB4lUCUX
-	 ZYPTHw10mlePYaLKGkVI2ftQqTuBcNW9mEls446vpcSR4Tm2ka7c3WgJWhfNa7VcRMOgt
-	 WOc4lmGoX6jJSrj59aZwFQnN2KpHDEFwvnFA0FTb53mDaj8hopd5mGrlyb5nzWBmR1g==
+	t=1797656461;
+	b=EjH8wVtr7t8cLvYkscztTjaJaYHlAYDtiJtET+MZcYGYpKToMydwlU2k4fp4gKOY1SD1
+	 Jo0t4BM1a43VtsVTfiYzXKQScUs0q7VbzKw6TAl5AMABAJHCtxfv19MImFGYC3MJdY0my
+	 qrS4jF8JOE4+IU71/BldFELuYWn4OwDkSM07TfLr9bSkZq6ER0oA+BvA5hmweqWSNn+xQ
+	 En5k47wQs5GMUm8tx1hy2yKBvIUOqHptc1MCzO89AM81MLkZjDK0PgkV/+zrefVzWQc34
+	 yuPVnkk5ygp5qaYeBzmDbNo6jzjzHneD41OvOfxhUHJtHsxI5y+eSWNcuVEO7h9PgiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656461;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Zq9k+dk5W2vemBOzvp1R1mNmSzvltvkf6SHj0B08y50=;
-	b=AaDEY0NvYED4IU67pX5few9J0vQFSBy0poVOCjmgDnsrQaik3jfdrfz/XvVXpceaMkF8
-	 fXYFmyRIfb0kx1bKoNVcpH/KlBrippcC/lsRLOCsfi1Gn1rYshesw4X3mnZrTabcq+dXO
-	 HEJCt/wrLWHXi01Bj49yneLIzAci7n53iXzxV10laXKshEwWkAGx/V6vrQNZsvIMYTbvZ
-	 hToCYEzgWPvm5QRZ8RezTkFOwlYJ6YMUr1k6W4C1nAgrPVZGy5jMZlEJxWv1e0RrlLth3
-	 AeBjzPuA5SQUt1ho3jXQirR3JiCmaqaHuaEhhoNpvBx5EefPdgA3zmap9WAPTePuovw==
+	bh=77LPPeZ1s47yTHipo3tJXS6SWvhj/PspoIGHAfKwzJg=;
+	b=dwtNUqOtU/0Vtm/vNemDrlQsyC1OcobVObO0cBxIE6593zd+irFKRBw20LHvDq5KMIKY
+	 F1Ur34JS4e1ciYfJBNHZpuFBBkWTb2g0iYc26UtBrtzryTuckNCxLDelTfTlAkDM/pfeY
+	 T1va2VQJJB6NkfzgN6Pllgh7Ktv/4fOr1ecTm5p6lWZov+K3By+EME/PQeyXsTxmNcRQi
+	 UB1VyA9M/8Uy2eQ+jIi+yKbt4dR2/rUa0lF2toW5x8XejonLTGLQr/LGfb4v17KPj7evB
+	 sZMLZzhz9ZBReQsCEHMc9T1lGbSS4To3ILMkBZcI2bIbOoKbZiz8eojgMVeo09lh0Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlXWl8fi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JHSmgS1u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991E2606A32D;
-	Sat, 19 Dec 2026 05:01:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF8A606A33C;
+	Sat, 19 Dec 2026 05:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlXWl8fi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C8AE1F000D9;
-	Sat, 19 Dec 2026 05:00:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JHSmgS1u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46761F000D9;
+	Sat, 19 Dec 2026 05:01:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797656460;
-	bh=Zq9k+dk5W2vemBOzvp1R1mNmSzvltvkf6SHj0B08y50=;
+	s=k20260515; t=1797656461;
+	bh=77LPPeZ1s47yTHipo3tJXS6SWvhj/PspoIGHAfKwzJg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MlXWl8fi+ldK1A2IPUFij0JkOt5t32uRFU4qP0sbEvi/HhYzQ/U4b6WtuXmSvQbVe
-	 5v/kWFGuWPMdbjusDO/4cUiUrBTmEcMkt3ZzjA0pu5aqXSkxZIiwwgw/Mt0rpDJghJ
-	 jdwJ6msJvfnBD6wHsorf9dpASpQIEjRuBKhPIkSe3ED5rIE/ujk2Rel4qjzUuNttNR
-	 kCwOtACY6Zw8GDAG4maf0Be0C5dm2tb+O5vjZf+QWAAEETsQcPoub86hlHm32ZiCD8
-	 wGgyRjOWJ+quppgaoi9mbDdTqawQJNXX6sRVP05Yaug9EoqnGgquTWQ5R1vwh0AP4Y
-	 MgW3Ni5kOuudQ==
-Subject: Re: [PATCH v3 02/10] can: can327: Validate DLC and skip payload copy
- on RTR frames
+	b=JHSmgS1uJBYcBo3I7/b5C/IW2ZYcqvQMz8eCMHeTQX/Pvs74bZg3ybRb96/pbpxqB
+	 GcAWoDo2eFrw/pHbOyTaut5yDv3IPJgnN4o450VrHmuJw449g+rrFHl/oDHR/FylJy
+	 u6NFHnXKFjLYiLCUyRpjzN6HqRXMax4ViVsXcAv/bY979ey3jd1DR9yAhOKmi+XtVK
+	 wbzpIClzCABzvm5m7aHrERA77ZZlrXjHnfVwt0jTQdb24KQUKSF8WLWVjY97D5THRD
+	 mDcZtC/CSwS9tRyde752fVW37zyXqnxTejiNrEw9H+Hv1iZ9z9VIXGa9I0wikWlIhi
+	 dTfCUJVzThjVg==
+Subject: Re: [PATCH v3 06/10] can: f81604: Unregister URBs before
+ close_candev() and cancelling work
 From: netdev-bot+sashiko@kernel.org
 To: lee@kernel.org
 Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
  haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
  linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org, kuba@kernel.org
-Date: Sat, 19 Dec 2026 05:00:59 +0000
-Message-ID: <179765645912.3144.3279097971287484817@kernel.org>
-In-Reply-To: <20261217140440.2825660-3-lee@kernel.org>
-References: <20261217140440.2825660-3-lee@kernel.org>
-X-sashiko-severity: Low
+Date: Sat, 19 Dec 2026 05:01:00 +0000
+Message-ID: <179765646044.3144.12210034434091022042@kernel.org>
+In-Reply-To: <20261217140440.2825660-7-lee@kernel.org>
+References: <20261217140440.2825660-7-lee@kernel.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -65,52 +65,167 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] The commit message says that for RTR frames the payload copy loop
-  in can327_parse_frame() ends up "overrunning frame->data and reading…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] can: f81604: second reset on non-ENODEV errors doubles RTNL
+  stalls
+- [Low] In drivers/net/can/usb/f81604.c, f81604_set_mode(CAN_MODE_START)
+  now returns -ENETDOWN when !netif_running(netdev).
 
 --
 
-can: can327: Validate DLC and skip payload copy on RTR frames
+can: f81604: Unregister URBs before close_candev() and cancelling work
 
-This patch makes can327_parse_frame() reject a non-hex DLC character. It
-also clamps frame->len with can_cc_dlc2len() and skips the payload copy
-loop for RTR frames. Together these changes stop writes past the 8-byte
-frame->data array.
+This patch reorders f81604_close() so that all URBs are killed before
+close_candev() and cancel_work_sync(&priv->clear_reg_work). Afterwards it
+puts the controller back into reset mode unless the device has been
+disconnected. It also adds netif_running() checks to f81604_start_xmit()
+and f81604_set_mode(CAN_MODE_START) so that late transmits and bus-off
+restarts are rejected while the interface is closing.
 
-Closes: https://sashiko.dev/#/bug/linux-004d8a99-1cc3-4f80-ad57-254fe43ae341
-
-> For RTR frames, the line-length check is skipped
-> entirely and the subsequent payload copy loop still runs for frame->len
-> iterations, overrunning frame->data and reading past elm->rxbuf.
+> diff --git a/drivers/net/can/usb/f81604.c b/drivers/net/can/usb/f81604.c
+> index 14f39c582ca87..6fc79517d4360 100644
+> --- a/drivers/net/can/usb/f81604.c
+> +++ b/drivers/net/can/usb/f81604.c
+> @@ -877,8 +877,10 @@ static int f81604_set_mode(struct net_device *netdev, enum can_mode mode)
+>  
+>  	switch (mode) {
+>  	case CAN_MODE_START:
+> +		if (!netif_running(netdev))
+> +			return -ENETDOWN;
 
 [Severity: Low]
-Is the "reading past elm->rxbuf" part of this accurate?
+How does the CAN core handle this -ENETDOWN when it comes from the bus-off
+restart worker?
 
-Before this patch frame->len is a u8, so it is at most 255. datastart is
-either 6 or 14. The highest index the old loop could read is therefore:
+Before can_restart() in drivers/net/can/dev/dev.c calls do_set_mode(), it
+has already flushed the echo skb, sent a CAN_ERR_RESTARTED frame upstream
+and turned the carrier on. It then treats any error as a failed restart:
 
-    datastart + 3 * (len - 1) + 1 = 14 + 3 * 254 + 1 = 777
-
-elm->rxbuf is declared in struct can327 as:
-
-    #define CAN327_SIZE_RXBUF 1024
+drivers/net/can/dev/dev.c:can_restart() {
     ...
-    u8 rxbuf[CAN327_SIZE_RXBUF];
+	can_flush_echo_skb(dev);
 
-So the old loop could read past the end of the current line (past hexlen)
-into stale buffer contents. It could not read past the end of the rxbuf
-array. The memory-safety problem is the write overrun into frame->data,
-and the message already describes that correctly.
+	/* send restart message upstream */
+	skb = alloc_can_err_skb(dev, &cf);
+	if (skb) {
+		cf->can_id |= CAN_ERR_RESTARTED;
+		netif_rx(skb);
+	}
 
-The code change itself looks fine. Since the patch is tagged for stable
-and links to a bug tracker, could the commit message drop the out-of-bounds
-read claim, or say that the loop reads stale data beyond the current line?
+	/* Now restart the device */
+	netif_carrier_on(dev);
+	err = priv->do_set_mode(dev, CAN_MODE_START);
+	if (err) {
+		netdev_err(dev, "Restart failed, error %pe\n", ERR_PTR(err));
+		netif_carrier_off(dev);
+    ...
+}
+
+This path is reached when all of the following hold:
+
+  - restart_ms is set
+  - the controller goes bus-off shortly before "ip link set down" or a USB
+    unplug
+  - restart_work fires after __dev_close_many() has cleared
+    __LINK_STATE_START, but before close_candev() runs
+    cancel_delayed_work_sync(&priv->restart_work)
+
+With the new order in f81604_close(), close_candev() now runs after the
+blocking USB control transfers in f81604_set_reset_mode() and after the URB
+kill. That makes the window wider:
+
+	ret = f81604_set_reset_mode(priv);
+	f81604_unregister_urbs(priv);
+	close_candev(netdev);
+
+If this race hits, the close would log a spurious "Restart failed, error
+-ENETDOWN" message. The carrier would also flip on and off on an interface
+that is already going down. Userspace would see a CAN_ERR_RESTARTED frame
+for a restart that the driver then refuses.
+
+Is this check needed at all? close_candev() already waits for a running
+restart_work to finish. f81604_close() then calls f81604_set_reset_mode()
+again, which would undo any restart that slipped through.
+
+Could the CAN core's cancel/close ordering be relied on here, without
+returning an error?
+
+>  		ret = f81604_start(netdev, false);
+> -		if (!ret && netif_queue_stopped(netdev))
+> +		if (!ret && netif_running(netdev) && netif_queue_stopped(netdev))
+>  			netif_wake_queue(netdev);
+>  		break;
+
+[ ... ]
+
+> @@ -1078,14 +1086,16 @@ static int f81604_open(struct net_device *netdev)
+>  static int f81604_close(struct net_device *netdev)
+>  {
+>  	struct f81604_port_priv *priv = netdev_priv(netdev);
+> +	int ret;
+>  
+> -	f81604_set_reset_mode(priv);
+> -
+> -	netif_stop_queue(netdev);
+> -	cancel_work_sync(&priv->clear_reg_work);
+> +	netif_tx_disable(netdev);
+> +	ret = f81604_set_reset_mode(priv);
+> +	f81604_unregister_urbs(priv);
+>  	close_candev(netdev);
+> -
+> -	f81604_unregister_urbs(priv);
+> +	cancel_work_sync(&priv->clear_reg_work);
+> +	netif_tx_disable(netdev);
+> +	if (ret != -ENODEV)
+> +		f81604_set_reset_mode(priv);
+>  
+>  	return 0;
+>  }
+
+[Severity: Medium]
+What happens to the second f81604_set_reset_mode() call when the
+first one failed with something other than -ENODEV?
+
+f81604_close() runs as ndo_stop with rtnl_lock held. That happens
+both for "ip link set down" and for f81604_disconnect(), which calls
+unregister_netdev() for each of the F81604_MAX_DEV ports. Every
+register access in f81604_set_reset_mode() is a synchronous
+usb_control_msg_send() or usb_control_msg_recv() call. Each of
+those waits up to F81604_USB_TIMEOUT, which is 2000 ms.
+
+If the adapter is wedged or erroring, the first call can return
+-ETIMEDOUT, -EPROTO, -EPIPE or -ESHUTDOWN. It can also return -EPERM
+once the F81604_SET_DEVICE_RETRY loop is exhausted, which costs 21
+control transfers. None of those match the ret != -ENODEV check, so
+the whole sequence runs a second time and the time spent under
+rtnl_lock doubles. Take a two port adapter that is unbound while it
+is unresponsive. The stall grows from roughly 4 to roughly 8
+seconds, and every other rtnl user in the system, plus the USB
+unbind itself, is blocked for that time.
+
+On a healthy device the cost is smaller but still there. Every
+close now issues two extra control transfers, the IER write and the
+MOD read, even when no restart ran between the two calls.
+
+The second reset is only there to undo a CAN_MODE_START that raced
+with close. If the first reset already failed, the device is
+unlikely to accept the second one either. Would it be enough to
+repeat the reset only when the first call succeeded (ret == 0)?
+Alternatively, could the driver tell whether a restart actually ran
+between the two calls, so the common close path skips the extra
+round trip? One option might be to check whether priv->can.state is
+still CAN_STATE_STOPPED, which f81604_set_reset_mode() leaves behind
+on success.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217140440.2825660-1-lee%40kernel.org
