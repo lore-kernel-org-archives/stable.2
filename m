@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688833;
-	b=QhbvRg9i8rvaw8B+2BKSXqD0LUsKxA4+ot5ffJcu+H87PVHITvq6fU4x+cF5K5wgpIL8
-	 ByqCf18kQqOX/uxPunpRO7TVtr7Ad5t8FP2l/btDS1SqAGUzONWayU0iWdb1PEgNov1M2
-	 4EywLK08NZXpM7Ct9LbLPg2lCTfldjCpqR8FJi75RGGhF2g2e8Ojm15em6R3f1tPTjwNw
-	 451V9f+q+gZfmJnv5d8Nk6YBrodgy6lijV4oyH8TNBJqxBcWd1+pPd/sTCCA5Dh4EHR+O
-	 a0A9ZZYtBcKz1+YdANMgXFj11GVM/G2x8Mzkcagm/416z8FCsLXsJDB2iC1opJF4B6A==
+	t=1797689391;
+	b=sSV0j9nuuSiUvO4oYAytfFCjP8CTIJ6tIjyoMGN4DOkQ+z3+gr4EJlhjKAdUWoN/eXro
+	 zfiMSB1zeM29M0kJuW9R5SKLek8Wvs6kQtY3ufcK+1A68UBpcRmaQ2swdehUf0IYePzWB
+	 a7IjebHUyKO2Q+RnfVzwKlAmH1uZM52wXvFbkmHJ5I0EXpzJW6/7bkAiL7aBWmNeSt2/x
+	 6gIC1NSCzIBoXzOiFNlGaNkapz0RGmO3fFJAx1WCAnv4TlXf5YUJ8XPEhJtdUGfHvt0Ml
+	 Mct1qSREyofx4wTLGkxBjqBDcho1TLEIc5I5WnRkFbMrwIH5/SMS6SiK5Hibk/QX3uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688833;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797689391;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WPpRsQRIuHDP0L53N7COtK6Hsfhs+aRwoSH3StkJLA8=;
-	b=267M84w500jdbaG488CqY14J9vXeQeH6ibT/0ovrzzf9v0iW38ju8CIGRdchuW6xls5K
-	 NpH84Jw3sdb9QtxMXWmBXwJNBxCMaJg4MiMGikDXc9lIhvKjCrCNCJZT08NYfvhmaa1gf
-	 6KejD5JVStIi4/lcgJextObGUj0ZbAH3aLIe2zrn7TjLGAavJQgeH3mYkAJfUIYkjXZtv
-	 IvW87ybLREEUPlUs3MlmQadjpY0O9tymyymxlsZiZbIparIw4LG0IaNiiD5ifBcwbygsM
-	 AxjlU1stTqRt0SAr7493WW8VWf4fgR14zI5bj4rKMubo7w8mrzrZ3SIU3tuoVG7HHug==
+	bh=irqQnzyBhSI02i2yBVxL7dVVbq3W5Y/vNTZex6489mI=;
+	b=Rz2oybP20EM1BFwfhNVXsuFvjSB7roegjgYtkzvzvou61FXvKo+fW5R5sGb70g6Pip4V
+	 t4V+X2p8Ynx25Tsqh/hHw5E4iFNLBEszczX9r9ir2hUKqO7XxUhS3ul/37vZMdvdjunRQ
+	 186jIBaC32kA/0lvbujOaS2tTIgTHJkRDByRUpQwmTvbuXya0Gi2pzBtrQND8/rApODVG
+	 iH6nN/bpPBlT06O9k8VeHlFPuNzCC9QUorKLPeR2jtfT8stQaNOq+RqnOET10sd3Sb56O
+	 RiCs5iV7FynlMguRStA5Y1vqz1dhV5PqQcntLFJlLmBIi9Rna3Wa2ovxxa8+6G0fKBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kaw3j6ps;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=mina86.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s9BI3SpJ;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F956606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 14:00:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5084606A332
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 14:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5084606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=mina86.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kaw3j6ps
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D17D1F000D9;
-	Sat, 19 Dec 2026 14:00:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797688833;
-	bh=WPpRsQRIuHDP0L53N7COtK6Hsfhs+aRwoSH3StkJLA8=;
-	h=Subject:To:Cc:From:Date;
-	b=Kaw3j6pssxpwQodrAcIY1I+df7VoQ078RKCyF+CBlGwWlzch6yBsUZMFfZkAj9C0I
-	 HI6aRMivPMiJZ4vg8dBCbMYKmglMqlMvHonqsw0afel6H5yaZbL8i2MLXK2iCJX1IS
-	 VX212z9ffDgBTemck7mzEwcpNScd1/bpvSHS91iQ=
-Subject: FAILED: patch "[PATCH] vhost/net: Fix receive queue test in busy poll" failed to apply to 6.18-stable tree
-To: raoxu@uniontech.com,eperezma@redhat.com,mst@redhat.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:48:22 +0100
-Message-ID: <2026121922-vendetta-striking-93d8@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s9BI3SpJ
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c566eb60272so481996766b.1
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 06:09:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797689389; x=1798294189; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:sender:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=irqQnzyBhSI02i2yBVxL7dVVbq3W5Y/vNTZex6489mI=;
+        b=s9BI3SpJk2BsqFdE/kjpU3cDvDm45GGpfXTlOFKg0VOC/h0BUDxs6kE89UZZzc/3xg
+         TbZHzh9IvncSX9icVqGqn3q40tEOenB3ULPwEQqaBQAMUrvOftQF7Bmm6VipfupMa9l5
+         /DnOdyF5kqALLxH5oNiDg1+h2u0YbAqSg1hg82JC/uPDO9EOrfPWSM5YFnP6C7IFOWKd
+         DHxMvdtqTTAP+rLM3eBHe3kcRztIhKS7bat0NIWMEXdDvbxexHjrUUpwBltIKPTHQSv1
+         L5RvPGuF3VZmbULtlGDNxgJRT0lHsSlIvtLEd5i1L+UKBBdzWDmDiMzwKQOSvkrCBRBN
+         pvwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797689389; x=1798294189;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=irqQnzyBhSI02i2yBVxL7dVVbq3W5Y/vNTZex6489mI=;
+        b=KanIrhII7EKevpQvYwmgMu+3bVwrXrsq73FQnWYGRS78jOGvC7Uwf/3a0Lhyof8kpO
+         aCQtd6yxyUSWHzR7uILam1mjng1MHyTBqRwPB+sNU1HAFvEz6G4v/7ry9AdG2/vQjXW+
+         uH3fIYtMWpMalOpED8NJPMaUHrZAHjuUWMtflsu0fc08lEvoW4zLmuKKGCtWia1cscjg
+         CduUbLK+jKOKBbtChHqcllOJDEQ9QcbOUgVkJ01ug+2g/imefXU5CZk7cVj5G5iBx4Oh
+         1fJ2IkfZnsOFW2Nr+EVz3vswSBlrd8h9TI5lSLDexeoq/LDGwxJY0kOnf56YTcg19/eF
+         UgPA==
+X-Forwarded-Encrypted: i=1; AL+hErGanb7FKiXU9KVeYINmt2fwCGASPqS3Ldu9yoPaH18Kb6UBD9f39dcjkBHsCLTmU2CoGIyV91c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3pch4XYHi/+f4NPCMbV2pbpZJt3sgIE6p5lUlHkvkad5SySFd
+	WkJ2R4zvpMTrKJQhPZqkgI+vWE0x/pB32UVj/iNtCbqvgivjG91kPC1M
+X-Gm-Gg: AZFdTZcmOL6UGTff1cCmAWbGQXJJj1EyfwolvrCSsZclsKF3azokaBs3VPcPFp3nZpB
+	PifW9zE/TD7bckmMHFudwXAzZuta0Yz+aOBPBx1w+O8SJKbSCOVpUJL46AmOiFel+DLkQrsLyF0
+	X2LmI+SiOIu8ks5OZrgQA+c2ZDtWrSMNAqYKRGOCVMqw5dtwnmDy2xdio/qdpv9Q2IeBFiB+8ZI
+	szBHhpTWFo/ZlhsTr2ylh8rYtboddKDIpsmMPkdF+3pIyTg5vjAjBo1PT6pX2hcEUQqlPWjebtJ
+	bNJTnmNFc2FHQGL/1+DWtSyVdhJbLu6cqMqmtnK61ffCIY/vrFpy7WRKt/8Mey/P9QPNIklxkNJ
+	NUvatbFX+Cvo4DnkE/V5oy7H96EeRlnolXg5J8GILuQ+4Qgq1+v8PH/m8iVMLyHaUk43lZ11QXj
+	+oMll8LEp7QQRHTe8wsuwp2F8pV5zcq6tGjuzARtMhnrJ48arkae+qsRUgRH97HBE0jlRHQL6KB
+	83Uxs9uAiL5pfMbSO3vvdLFh/R8xxUGzJS6SsOyvC3JvVXIbvg/qFqsduvUoGrxTB8e/RTCU+F4
+	Z3xlexixpB3akjCRdBvfdsI7ryUNmI08JL46TF8o6g76aSbhBIX/eVD/LLysxKJM4FUb9qXTzaH
+	2
+X-Received: by 2002:a17:907:f496:b0:c3f:c878:7c1d with SMTP id a640c23a62f3a-c599c55aa45mr92904766b.9.1797689388943;
+        Sat, 19 Dec 2026 06:09:48 -0800 (PST)
+Received: from erwin (109241130011.warszawa.vectranet.pl. [109.241.130.11])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65f07esm41875066b.82.2026.12.19.06.09.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 06:09:48 -0800 (PST)
+Sender: =?UTF-8?Q?Micha=C5=82_Nazarewicz?= <mnazarewicz@gmail.com>
+From: =?utf-8?Q?Micha=C5=82?= Nazarewicz <mina86@mina86.com>
+To: Joshua Crofts <crofts@kernel.org>, Neill Kapron <nkapron@google.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Felipe Balbi
+ <balbi@ti.com>, Andrzej Pietrasiewicz <andrzej.p@samsung.com>
+Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org, Joshua Crofts
+ <crofts@kernel.org>
+Subject: Re: [PATCH] usb: gadget: f_rndis: prevent double-free of OS
+ descriptor table
+In-Reply-To: <20261219-usb-rndis-double-free-v1-1-820c88ed226f@kernel.org>
+References: <20261219-usb-rndis-double-free-v1-1-820c88ed226f@kernel.org>
+Date: Sat, 19 Dec 2026 15:09:47 +0100
+Message-ID: <4wj09psc73rie80nn96i6gw1@mina86.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,86 +102,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+On Sat, Dec 19 2026, Joshua Crofts wrote:
+> rndis_bind() only allocates f->os_desc_table when cdev->use_os_string is
+> enabled, while rndis_unbind() frees it and resets f->os_desc_n to 0
+> without clearing f->os_desc_table.
+>
+> Because ConfigFS reuses the same usb_function across bind/unbind cycles,
+> if os_desc/use is toggled from enabled to disabled between binds,
+> rndis_bind() skips the allocation and leaves f->os_desc_table dangling.
+> A subsequent rndis_unbind() then frees the stale pointer again, causing
+> a double-free.
+>
+> Set f->os_desc_table to NULL after freeing it in rndis_unbind().
+>
+> Fixes: de7a8d2d534f ("usb: gadget: f_rndis: OS descriptors support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Joshua Crofts <crofts@kernel.org>
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Acked-by: Micha=C5=82 Nazarewicz <mina86@mina86.com>
 
-To reproduce the conflict and resubmit, you may use the following commands:
+> ---
+>  drivers/usb/gadget/function/f_rndis.c | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/usb/gadget/function/f_rndis.c b/drivers/usb/gadget/f=
+unction/f_rndis.c
+> index 7de1c5f8e326..b9e4dff9a12c 100644
+> --- a/drivers/usb/gadget/function/f_rndis.c
+> +++ b/drivers/usb/gadget/function/f_rndis.c
+> @@ -949,6 +949,7 @@ static void rndis_unbind(struct usb_configuration *c,=
+ struct usb_function *f)
+>  	rndis_opts =3D container_of(f->fi, struct f_rndis_opts, func_inst);
+>=20=20
+>  	kfree(f->os_desc_table);
+> +	f->os_desc_table =3D NULL;
+>  	f->os_desc_n =3D 0;
+>  	usb_free_all_descriptors(f);
+>=20=20
+>
+> ---
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> change-id: 20261219-usb-rndis-double-free-03b553eb1b6e
+>
+> Best regards,
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x 6008cf39a49b37c0bdacc91c892df9067c38301a
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121922-vendetta-striking-93d8@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 6008cf39a49b37c0bdacc91c892df9067c38301a Mon Sep 17 00:00:00 2001
-From: Xu Rao <raoxu@uniontech.com>
-Date: Fri, 20 Nov 2026 11:38:24 +0800
-Subject: [PATCH] vhost/net: Fix receive queue test in busy poll
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-
-sock_has_rx_data() returns a positive value when receive data is
-available. For sockets without a peek_len() callback, however, its
-fallback returns skb_queue_empty(), which has the opposite meaning.
-
-An AF_PACKET SOCK_RAW socket is accepted by get_raw_socket() as a
-vhost-net backend, and its socket operations do not provide peek_len().
-With busy polling enabled for this backend, an empty receive queue is
-treated as ready and a nonempty queue as not ready. This can make
-vhost_net_busy_poll() stop polling prematurely or fail to stop for
-queued receive data, and invert its receive-side scheduling decision.
-TUN and TAP backends provide peek_len() and are unaffected.
-
-Negate skb_queue_empty() so the fallback matches the callback and the
-readiness checks in vhost_net_busy_poll().
-
-The issue was found during AI-assisted code review. The helper's
-incorrect result was confirmed on x86_64 running 6.6.0-amd64-desktop
-using a temporary diagnostic module containing the original and fixed
-helpers. An AF_PACKET SOCK_RAW socket, without PACKET_RX_RING, was
-bound to loopback in a private network namespace. Across three cycles
-of sending and receiving a 60-byte frame, the original helper returned
-1 for an empty queue and 0 for a queued frame. The fixed helper returned
-0 and 1 respectively, matching socket readability in all nine checks.
-This tests helper copies on real sockets, not the running vhost-net
-busy-poll path; the vhost-net module was not replaced.
-
-The patched drivers/vhost/net.o was also build-tested on the net tree
-with x86_64 GCC 12.3 and W=1 under allmodconfig and allyesconfig.
-No end-to-end vhost tests or kernel selftests were run.
-
-Fixes: 1576d9860599 ("tun: switch to use skb array for tx")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xu Rao <raoxu@uniontech.com>
-Acked-by: Eugenio Pérez <eperezma@redhat.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <1B3A1B72438119BC+20261120033824.681219-1-raoxu@uniontech.com>
-
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 631855064b3d..4b325e771645 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -538,7 +538,7 @@ static int sock_has_rx_data(struct socket *sock)
- 	if (sock->ops->peek_len)
- 		return sock->ops->peek_len(sock);
- 
--	return skb_queue_empty(&sock->sk->sk_receive_queue);
-+	return !skb_queue_empty(&sock->sk->sk_receive_queue);
- }
- 
- static void vhost_net_busy_poll_try_queue(struct vhost_net *net,
-
+--=20
+Best regards
+=E3=83=9F=E3=83=8F=E3=82=A6 =E2=80=9C=F0=9D=93=B6=F0=9D=93=B2=F0=9D=93=B7=
+=F0=9D=93=AA86=E2=80=9D =E3=83=8A=E3=82=B6=E3=83=AC=E3=83=B4=E3=82=A3=E3=83=
+=84
+=C2=ABIf at first you don=E2=80=99t succeed, give up skydiving=C2=BB
