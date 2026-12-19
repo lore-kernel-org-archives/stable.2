@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797686616;
-	b=PikRAZ0Ar4BTTb50hL+R4xtfQ7bSZ931kTVtDfF2ppxpfwrPpMaBfDbitXDiJgo22F+W
-	 EBI6JtQ21VphHcxREXrGbqBFj4/h7VAO1LJ7lm5P90IH2mse4CtfVV/odrWLDBaU2c1yG
-	 CvYMUpA4mw6E5N7uVMMQnIrmbRel5IONMfBqqto1YTT91h93D+XTzw/Xic9Bfs/GHjI3M
-	 QyhgbH/sSFapF943IK4oG5VmX/Ov+osFjLb6Dm3n8jBO8l4Hfp0hdP6O9qJOyfZFmtHMG
-	 ry1MKF5xVPo9CnWFPiMGdenjixmjIWVCdQdo/sCTAMimuWnQ+jjA8ztGiVYvc/AbYWA==
+	t=1797686619;
+	b=uPvSAxXSgIRjk3kuev+HNrntL0zIb+laZ/syWsSDe3Sktm6yHbGSXb3MqOVEvOhEj8tH
+	 TEldVQ6l6trodiniJRHnXcu7m1IXRjLdU4ody+LjvsImXZXsz1pU1qkPGJHqHgcEF7yM0
+	 jDULxDBVsw/V2f7TjnVHl2N2AI9jWxVoLKZ8z+60mOeXI0BCHiSEh8qhgLBdxzAASV0Ex
+	 GamznHhM40exuMGI/ecax9DKfmVTvu9UJyNQ1PT/lgOupYgTJ4ImGXLJ1vOFDf43QU+gY
+	 090jbAcakGwRxxQRGKQgabLr6A3Msc11wBCJjtGnMGfMtOFywu1DfZmUDVFWbYg7keA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797686616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797686619;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2cyRSR4Z2/AbnSsrP1ydIaHEvVXYHI4dNrjNUtU+eZw=;
-	b=jU0nRW22LJMmhvqIiIth0zVpjU89H7N7m1u3SXoYr712hBuQHDeMbNzDaXCyC4Hxc42V
-	 7CR00QcudOfQBrbGaHZsMlrc9TLPUmwxJKQ7e0cgQTLphwkQ7vmI5QruTdNfxv1aDkt32
-	 ihWwwgSHruSIhH1sKP0TMhZhluAwjKReKo3gTev0x/hNUyEp5k2c7npQ2H14MHfouD1Gl
-	 tMfTTjf1R/isyRMu35X01JKb2bJLZeMYMmMjilOMt4huP+RQqLQGU35UhgjTJJAkgQF24
-	 GFLnQUEZpuHScLGaowZvLnJoakt959neABxunQ7/V91mYkCxXxRANF9uZsEPx572jUA==
+	bh=ZyK3qvqkhxvHZZrLOKsQVC0TjEic8BnnvEf9sRyHI18=;
+	b=n4jsEkqyGF6hK2jtgBI8UJB1F//p4eYQilYpFMncQwMZ0OXNFW3ck9kFyCkf+MDXnX1l
+	 GaGM1cJGUFv784AEP78gsBTQlNBWNZdIknalb7x22A1RPTYGdlrxobKd7wrLyebMyTOiA
+	 n8L8JlYpYNfV2pkK8p3SrMkkafERK0+WNzAtRNmRQfJ1J5c19LUJQUMT3vsHq3QXE8NZW
+	 6njYrWo8vXrH5bnmUkdwxcl0k/hv+tn16pXRiIoHe+E6R/m5KJsIljl/H9Kq0bdR/i/vD
+	 W3lPfn0FXuI8pthvfxYIZBbgJ6jW+ROR3Q9xecVj7BmqLwGrcS7bW5WQ6gmcuw7FxLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ssUMMlb5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="W/Waji/H";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32902606A332
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:23:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B19FA606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:23:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ssUMMlb5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2671F000D9;
-	Sat, 19 Dec 2026 13:23:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W/Waji/H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB4751F000D9;
+	Sat, 19 Dec 2026 13:23:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797686615;
-	bh=2cyRSR4Z2/AbnSsrP1ydIaHEvVXYHI4dNrjNUtU+eZw=;
+	s=korg; t=1797686619;
+	bh=ZyK3qvqkhxvHZZrLOKsQVC0TjEic8BnnvEf9sRyHI18=;
 	h=Subject:To:Cc:From:Date;
-	b=ssUMMlb5PfgDIj2qHBgEINRyzmuPgpaFiUZgmiNVnBDi3rA5gdnC9KY54Z2SbjbjR
-	 E9AkkwAgfUPpdFQw/7PvCwBxv/GcjANPX2rcj53tJ8aUSNtTuae7ElNhwNodQ0kvgG
-	 9gvWAneccse8/6lFNIh+J/xdKmXMgMVNYX+ktdZg=
-Subject: FAILED: patch "[PATCH] kernfs: check the active count only before a node's first" failed to apply to 6.12-stable tree
+	b=W/Waji/Hwcc7MmHS+3mRqZDDWIjKusP1tZcbwzg52XUqLnLEdgfWKN9kAXSy1J5T9
+	 fZi1P1eSywaW14IJsMCPAf1et0C/IMuRLCxy0bAlJ06hiKCJlVsTxNRI4od4N7RteB
+	 5IezkUKuBbPUB0tLuy0InARRLSOuP4v64T03VLog=
+Subject: FAILED: patch "[PATCH] kernfs: check the active count only before a node's first" failed to apply to 6.6-stable tree
 To: shakeel.butt@linux.dev,brauner@kernel.org,tj@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:17:03 +0100
-Message-ID: <2026121903-washroom-bullpen-b88a@gregkh>
+Date: Sat, 19 Dec 2026 14:17:05 +0100
+Message-ID: <2026121905-shortcut-regulator-a1d9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 4ac90b9c4e94981da57e50768ebc1fcd2db79a94
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121903-washroom-bullpen-b88a@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121905-shortcut-regulator-a1d9@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
