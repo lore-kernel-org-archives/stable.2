@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797700687;
-	b=fwCow9dOj27r7AGpum2ABvNuh8Q+Y3Y7trTtU+gjQ9ax+6pHU2YG9U/GWH+TMoDIfahS
-	 d04DCwDKDx2a77nAZr6VsNQwtcwhqUG9GeqC91crbQfJv0Bk3VxcX5+nWctAjoT1gdEj1
-	 umoc56prtqas5SsnP2mSF4RdzQ6YhDsW9ko4LwBiG1sTcRxqu5TvaVIGFWosxqRL85prz
-	 eD3ot3GeD9dgEszbDsPbAXW+LhOaa8kP1z5gn+8wJX3BscTHQ+JRvkAGwQa7m4yY8gzIu
-	 cXL88QBx0Mm2ePc4meO1NszNXfdJWYQkKikw5knbnLfKon+KBY4oSWfGkzLKP5NFq6g==
+	t=1797701092;
+	b=C13b6FDa6ctWqZma5+31NvFzzPEsXoHl9rJnMi10RlOoERyWVhP3am0ithQondmZH3I5
+	 7XaEtOJQ7vPcFZr2zpJd8H1UxUT8G5Sc454GxxH2CPf73vNR25QD7yjCQ+S/FNW7h+akK
+	 izRgXhexHx6C+dw2moSw6U1FGE90lCl0R1JynIrPy49wTFedIbgbGz/5kkOgWKVEKYEUp
+	 D87KWcvLmMD23RbzlI4mckbKNDTyz9Gln7col+fxI63FqqNWMOmGUD+4eUH1/jCTz+x3D
+	 ZScu/TC9CvpRCYP5/DNL4fE8AU8hCGAdwdhVR6BTnEz0e2xIRRyvSoK7jHUfwejs1dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797700687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797701092;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rETj+s0MUzaQ3cjfiNvovVs3dGBCZNFJJfb/82bcp0A=;
-	b=hAKeDlYpXRLFDTEPi0PBGnJtamdPEvrkEAtNxLj8oiz9WTvllzvW4afux/uJLSnvMOO/
-	 UIastaAPSxydttoPuUIMWXIumCICMNNe2H7nQSG/zoCeaK6VbkgP6w7RMd0+hvp4giBb3
-	 hCevzc+p6ydAza1VC/mpze+UcaK+ZiDt3+mfgXqqIHno9LqrVu0GGd6KDVx/cjHSjKYnq
-	 /F1pHhGdQt6Df35ANN5B6l+ckeLcW5uZYCGbkdFBwvMAJWY6AVgQwTys4yhppxlwtUdNP
-	 UXz3tUibZ+4dk+9VuRm+7lKLelKU/L7SxXPlQ88eyCsjqtc+SRjNExxnj9n5FpvuiCQ==
+	bh=BqNYYddsCZzyvtkizG8xLaUmfJf4iBYmc8LDrfPAUbQ=;
+	b=Zr7AzSn7vMQzmtyT2o91EL49A8Texhf42QrG19s9fQFnqRP+9oqdA0Ijb7y93DPqGstK
+	 YXsxnw2fp95AlJjLml+o+7HTdjBdmvdIDxokZ3uGzlskfe+wv3BdG/RD8TmfYQV6vRHk0
+	 xdnqwECenjBAg7xf+B+JBZjkNfje9vfwfPw+yoNlmK7u9c+8gXuPDolUQ6a7yndwaCG+z
+	 AxV6lLBg3sqPXFWN0y4J0ftW8UEhxT9t9ZkNLbxfsNxwVAxx49LcBt9SkrxN7voNjCWNR
+	 RzoijLm1udh4Y9qdHTi6dfZEET8VFpT8WESC2YwKz3dq0YcRwWOmZRKyUAFWQtEjh+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMGeok2T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7reYrTD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD335606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 17:18:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 079B7606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 17:24:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMGeok2T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8D3A1F000D9;
-	Sat, 19 Dec 2026 17:18:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7reYrTD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECC531F000D9;
+	Sat, 19 Dec 2026 17:24:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797700687;
-	bh=rETj+s0MUzaQ3cjfiNvovVs3dGBCZNFJJfb/82bcp0A=;
+	s=k20260515; t=1797701091;
+	bh=BqNYYddsCZzyvtkizG8xLaUmfJf4iBYmc8LDrfPAUbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cMGeok2TRRJSKR2lCT+qtQJIZCOoLdpbOlQd3KKlBeavnLNB7n+SsIt7rsbjL4ilS
-	 905I/7vEGCFDv//jVRHo/+yqsZyW9oGV++VFWmg191nGd/ongWHGI4AcF9TcYZEPKQ
-	 W91+kyNphWhJWT5ibZVdq/p+k0OkS9H2FaSwnt6t29erCq65eY5smsKmavF8hrZgNt
-	 Y/WtmzTHneefWfLhT2LeLzoJJaJIAQlTtkLKS/Md0dpUX0XnsPJfDKTf1/0/C4kToT
-	 ivj7Iee1AR5UYW15fzfFPAxsZO7RqzaPAsGlLzESvOlDnGG4y67Txci5ptAw4zAHZ2
-	 IB4blLtpticxA==
+	b=c7reYrTDYhYVCw97Dp4X/kY77pjYRc2O/KmwUNBhiTpfMB8sxuZXj+6HHqvnA/ONP
+	 dTmwFOyko5JF401aSbSi7aZSIbfhNQWjW0/YHXYuixZgrEJU8KP6d77Bs68u42R/GT
+	 ZuiH4rtBaXlWQd25CXsY7Ex+SmzfS7r2hVnzqRAyJR/xHWqc104wFFC2AGGNv/4yDK
+	 AV6XUloGTsOBT9ja/6wz+vzaRtIclI2LZlJKEn+3C1uX8BGbDqSOOD9QG/tTyY2nF4
+	 2VdB/5Ywb2XTKE849Ho8di412qtgPDhRKg3nLvgSW6OED57jl9FG4KG7ZcudvYKIXM
+	 LNvv8DscSYioQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] kernfs: check the active count only before a node's first activation
-Date: Sat, 19 Dec 2026 12:18:05 -0500
-Message-ID: <20261219171743.570263-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] s390/zcrypt: Put the opened zcdn device in zcrypt_release()
+Date: Sat, 19 Dec 2026 12:24:49 -0500
+Message-ID: <20261219172426.565976-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121905-shortcut-regulator-a1d9@gregkh>
-References: <2026121905-shortcut-regulator-a1d9@gregkh>
+In-Reply-To: <2026121946-frisk-oversized-3e0e@gregkh>
+References: <2026121946-frisk-oversized-3e0e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,99 +62,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Yige Jiang <yigejiang86@gmail.com>
 
-[ Upstream commit 4ac90b9c4e94981da57e50768ebc1fcd2db79a94 ]
+[ Upstream commit 1624c4127d3a9e846cd1fbf5afcfc48b90453461 ]
 
-Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files
-and shows them again with kernfs_show(). If a PSI trigger is written to
-one of these files at the same time, the show can hit this warning:
+zcrypt_open() keeps the device reference returned by
+find_zcdndev_by_devt() and stores a pointer to that device's permissions
+in filp->private_data. zcrypt_release() instead looks the device up
+again by its devt and drops two references on the result.
 
-  WARNING: fs/kernfs/dir.c:1480 at kernfs_activate_one+0xe6/0xf0
-  Call Trace:
-   kernfs_show+0xa8/0xe0
-   cgroup_pressure_write+0x17c/0x220
-   cgroup_file_write+0x17f/0x440
-   kernfs_fop_write_iter+0x20c/0x2d0
+If the original zcdn device is destroyed while the file is open, the
+lookup can find no device or a new device using the same minor. The
+original reference then leaks. In the latter case the replacement
+device also loses a reference it never handed out, which can cause
+use-after-free when it is subsequently destroyed.
 
-The trigger writer breaks its active protection in cgroup_kn_lock_live()
-and waits for cgroup_mutex. The hide cannot wait for the writer, because
-it holds cgroup_mutex. The writer then takes its reference back with
-kernfs_unbreak_active_protection(), so the hidden node has one active
-reference. If the show runs before the writer drops it,
-kernfs_activate_one() warns. The count is still correct: the writer
-drops the reference when it finishes.
+Recover the originally opened device from filp->private_data and put
+only that device. The global ap_perms pointer identifies files for
+which zcrypt_open() took no zcdn reference.
 
-Nothing can hold an active reference before a node's first activation,
-so check the count only then, before the early return, which also
-covers a node that is hidden at that point. resctrl can hit the same
-warning since commit 2d77f9768850 ("fs/resctrl: Prevent deadlock and
-use-after-free in info file handlers"): its info file handlers break
-active protection on files it hides and shows. Commit 071d8e4c2a3b
-("kernfs: Relax constraint in draining guard") relaxed the same check in
-kernfs_should_drain_open_files().
-
-Tested in a VM with commit 8996b7c8174a ("kernfs: recheck of->released
-after acquiring the active reference") applied, which fixes a separate
-crash in the same test. Six threads write PSI triggers while another
-thread writes 0 and 1 to cgroup.pressure for 15 seconds. Without this
-change the warning fired in all 8 runs, also when an unprivileged user
-does all of it in a delegated cgroup. With it, there was no warning in
-11 runs, though a debug counter showed the show still found the extra
-reference. The kernfs and cgroup selftests pass.
-
-Fixes: 783bd07d095b ("kernfs: Implement kernfs_show()")
+Fixes: 00fab2350e6b ("s390/zcrypt: multiple zcrypt device nodes support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-Link: https://patch.msgid.link/20261203113949.1415267-1-shakeel.butt@linux.dev
-Acked-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: kept the existing kn->parent check instead of rcu_access_pointer(kn->__parent) ]
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Reviewed-by: Harald Freudenberger <freude@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+[ sashal: Adjusted the patch context to match ap_perms_mutex instead of ap_attr_mutex. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/kernfs/dir.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ drivers/s390/crypto/zcrypt_api.c | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index 188453a79c14a..97485a2ca8372 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -1377,13 +1377,20 @@ static void kernfs_activate_one(struct kernfs_node *kn)
+diff --git a/drivers/s390/crypto/zcrypt_api.c b/drivers/s390/crypto/zcrypt_api.c
+index d9d0d3887a88c..a0dc792e3dd8e 100644
+--- a/drivers/s390/crypto/zcrypt_api.c
++++ b/drivers/s390/crypto/zcrypt_api.c
+@@ -528,17 +528,14 @@ static int zcrypt_open(struct inode *inode, struct file *filp)
+  */
+ static int zcrypt_release(struct inode *inode, struct file *filp)
  {
- 	lockdep_assert_held_write(&kernfs_root(kn)->kernfs_rwsem);
+-	if (filp->f_inode->i_cdev == &zcrypt_cdev) {
+-		struct zcdn_device *zcdndev;
++	struct ap_perms *perms = filp->private_data;
  
--	kn->flags |= KERNFS_ACTIVATED;
-+	/*
-+	 * Before the first activation nothing can hold an active reference,
-+	 * even on a hidden node.  A node that kernfs_show() shows again can
-+	 * still hold one, taken back by kernfs_unbreak_active_protection().
-+	 */
-+	if (!(kn->flags & KERNFS_ACTIVATED)) {
-+		WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
-+		kn->flags |= KERNFS_ACTIVATED;
-+	}
+-		mutex_lock(&ap_perms_mutex);
+-		zcdndev = find_zcdndev_by_devt(filp->f_inode->i_rdev);
+-		mutex_unlock(&ap_perms_mutex);
+-		if (zcdndev) {
+-			/* 2 puts here: one for find, one for open */
+-			put_device(&zcdndev->device);
+-			put_device(&zcdndev->device);
+-		}
++	/* put the reference zcrypt_open() took on this zcdn device */
++	if (perms != &ap_perms) {
++		struct zcdn_device *zcdndev =
++			container_of(perms, struct zcdn_device, perms);
++
++		put_device(&zcdndev->device);
+ 	}
  
- 	if (kernfs_active(kn) || (kn->flags & (KERNFS_HIDDEN | KERNFS_REMOVING)))
- 		return;
- 
- 	WARN_ON_ONCE(kn->parent && RB_EMPTY_NODE(&kn->rb));
--	WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
- 
- 	atomic_sub(KN_DEACTIVATED_BIAS, &kn->active);
- }
-@@ -1582,8 +1589,10 @@ void kernfs_unbreak_active_protection(struct kernfs_node *kn)
- 	 * finishes and this temporary bump can't break anything.  If @kn
- 	 * is alive, nothing changes.  If @kn is being deactivated, the
- 	 * soon-to-follow put will either finish deactivation or restore
--	 * deactivated state.  If @kn is already removed, the temporary
--	 * bump is guaranteed to be gone before @kn is released.
-+	 * deactivated state.  If kernfs_show() hides and shows @kn again
-+	 * before the put, the put still drops the bump.  If @kn is already
-+	 * removed, the temporary bump is guaranteed to be gone before @kn
-+	 * is released.
- 	 */
- 	atomic_inc(&kn->active);
- 	if (kernfs_lockdep(kn))
+ 	atomic_dec(&zcrypt_open_count);
 -- 
 2.53.0
 
