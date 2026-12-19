@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797716013;
-	b=Ep/AG+RCEqimnVB9Tl6g6tMgJ0z4fr+b63vsiEP5XtOvLF1ZHP0TyHwKx6KzB/1RJcC3
-	 ctYTCEDTWyte7wIfTTOH7q4ibrXRVeWLqUHctv+SEB6ywiWdI6qVtMTWJxt4tu6J8fdtg
-	 YjE9ks2JOz8R+QrDkG/NxFihCzuy+fuvd+KHZwINXnGR+jsdyyCf+gfzOPyZVkQpZ5kOI
-	 p1/KPTM+ODZYZWa4O7QA6A88jxncrKHE7JFMJ7FUfFQRPw48ia3LWyW6hPbY0FnsqpKcv
-	 SKEJMG9VbYDcgwI/MwAFgE3M99Hn0FNsQimFRVotE4P25/DiLkfXbV7oe55O6lRmc4g==
+	b=EdnE2bNIfrSQxXeWBVBzRGi92E0sZkXqHbnQz7JHQFS3LjTRSv6Y1HGInpNk+bUbLlUY
+	 Pu13btoJmaVGMq80oRyKmVzb71c62i/hxOu6p1M0cGLgVb2y53t9hTgNhFu5TaiXHgeen
+	 3udO50NmTwWyj5E6e4KaKoZ+0BPsHG+XgKh7HqTEHyvzr7yRMByfW+BoD8bUV9woc6sYM
+	 vx02i82y6QMDwKOpph0Y8CIAGx6ynAq/TaLFHYLOCaI1gU9ywRQEstfb37Z5GZfPSh/+3
+	 300A0nC3wC633rW0HDVr0k4ygRtQ+0QACZEWCE/4quMZtr0Gtmg0NRyIN6SGY0T5WnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797716013;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=2WGJ9u2jxVQCuDQ99MOoa7yFxky7Gkz5bsLGbMfE3ww=;
-	b=DBZiiOxyEWBp3maz2YziewRrVG2cDjxmhueG1iz3XhQGONle7b3kbRJ4BHFrUsxPo+F+
-	 9BYEBywihjXposqGSB0Y00WmMq45XT6bJcLcQzyl94FeuLLfQAbneO+i/pGMs4QtXjjNE
-	 QkdqXrcXdXWdH9wM+AnLqYRhXDk9Wco/LEOdhZFzp3bN99QGu8OPAvEHtpyDlAEcim+ti
-	 C/XTWQrNAEPqvUJuO/jaPTw2JiPdgCGp7a11Lgo95R6ZFkHu/t5zhbCrlZoJ8KQTNGWf+
-	 UdgRremi2jq1TzXdK74uF29rBVnX1D52hhAFqnO6xtD0WRL+CkAT02lnhI3iwfVqPfA==
+	bh=TP/bMPrm3Dy2h5fn6e9jl5W7rsYe+hj4V3jd7XtEym8=;
+	b=Lq7hUt//rI54sujD0tA/j8+qYU01c5wwdDXI1GdKjp/pRlaDqCyIQcroy0aK6cAgXjvn
+	 myCPVA0ft8mZxTBN6w2U8vIwK5Nf5iQi4UG0XzQsW1In0fJdX/yeIddL45HEgJ0Bnt7fW
+	 b0/48ymK8/SdQFYrbNs5d4poi15RBU18S3h4TG3442LAH15BeH5urSULejylUSGJXqnCM
+	 x2YqIp1qpUG1yKqp4l487RB9kfN4gXE8I2hTzKvf+8GnFglaV8mIWYxvf80zXurgpePLY
+	 sGXAhgwzd10iOx3ZdhY0XWpTXwZSMKpu8ZlvdZPx0F11QoT5CJlvxP1XRYpvZjyR4Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6TkrDlk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCx+6UBK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E41606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 21:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AD8606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 21:33:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6TkrDlk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB9B1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCx+6UBK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40151F000DB;
 	Sat, 19 Dec 2026 21:33:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797716012;
-	bh=2WGJ9u2jxVQCuDQ99MOoa7yFxky7Gkz5bsLGbMfE3ww=;
+	s=k20260515; t=1797716013;
+	bh=TP/bMPrm3Dy2h5fn6e9jl5W7rsYe+hj4V3jd7XtEym8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h6TkrDlkIN4jLbhvGYm5TBLgMWbcQ8m9P5da38pOk8AAcij/oxWqnLDh3NKrI/3La
-	 XLhPWQuDZXIRajvK7yz4NI9FylE7S87GGnbAifOPuBZ272OGVZ2iJ9Z4H8qb94IfrS
-	 fhKJXDsmhhCIoN2tSzayZ2I5TA/FHcdWKdmQjTnCR2YLo4Jk2SsWgmI/qeI4l4RNYT
-	 DR6fkIdEavt0cDLhSQ/ZoJo3VnDBOSJFNv7Dy+CHyuJGnCIVhpCANoFle4kp+GEx9/
-	 Mk0ah1c3WwOKgbi7yCdwYhiz0AVxjOMpqCDtl7NvtQK8atIooj74bkjo0qr3pUsLnS
-	 2Gr0zU0vMIMnA==
+	b=WCx+6UBKTChPIlwi9bNYnh1vdzJTrCHIQLUGB6wKvxp2VqoHhXFRtTg+0D4GoPOTt
+	 j78pvU9b9FM+kTvZFfj3h8stBkf3p7MVv4JBebvQv49QoCejtB+hWNOAAqvfhBysre
+	 5yVLkSCeT4mrcSSoXE6gffXhpXtGfWWfj6+kMaMWrv4lywqqGCeG/1dY1qMteYEDzn
+	 41IdKE2bO6qy7b5CU3TXOeKZc2PKtVka87YEniZULBgAA3KfzL8d0Apsa1M+l5j813
+	 cZx3G0HM6+p99/kZJZqQMcJJG2aqMZT3X9h1z6Q2ddMZbJhPVAlx67YV0KkRsu9th8
+	 UId30YLapxARA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Guenter Roeck <linux@roeck-us.net>,
+Cc: Bart Van Assche <bvanassche@acm.org>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/2] hwmon: (corsair-psu) Rely on subsystem locking
-Date: Sat, 19 Dec 2026 16:33:30 -0500
-Message-ID: <20261219213324.2798189-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 2/2] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
+Date: Sat, 19 Dec 2026 16:33:31 -0500
+Message-ID: <20261219213324.2798189-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121943-gumming-crease-ea57@gregkh>
+In-Reply-To: <20261219213324.2798189-1-sashal@kernel.org>
 References: <2026121943-gumming-crease-ea57@gregkh>
+ <20261219213324.2798189-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,85 +63,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Guenter Roeck <linux@roeck-us.net>
+From: Bart Van Assche <bvanassche@acm.org>
 
-[ Upstream commit abfb05085177df84125cd93f357e48376a4a68e6 ]
+[ Upstream commit d6353831588bdc225e0657a2c7b39e540c36dfa1 ]
 
-Attribute access is now serialized in the hardware monitoring core,
-so locking in the driver code is no longer necessary. Drop it.
+npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
+formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
+module loop, and passes that pointer to devm_request_irq(). Because
+request_irq() stores the `devname` pointer directly in `irqaction->name`
+without copying the string, every loop iteration overwrites the buffer
+and returning from npcm7xx_pwm_fan_probe() leaves all eight
+`irqaction->name` pointers dangling on reused stack memory.
 
+Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
+dereferences those dangling stack pointers and exposes corrupted stack
+bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
+
+Remove the stack buffer and allocate a persistent per-IRQ string with
+devm_kasprintf() inside the loop, returning -ENOMEM on allocation
+failure. Because devres releases resources in reverse registration
+order, devm_request_irq() frees each IRQ before devres frees the
+corresponding devm_kasprintf() string on probe failure or device detach.
+
+Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
+Link: https://patch.msgid.link/9307d0c76cbe589db9a28c05e30162533dda9d28.1797287344.git.bvanassche@acm.org
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-Stable-dep-of: d6353831588b ("hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hwmon/npcm750-pwm-fan.c | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ drivers/hwmon/npcm750-pwm-fan.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-fan.c
-index 84d67157c99a1..5c49ff04281bd 100644
+index 5c49ff04281bd..b5f7caba32c57 100644
 --- a/drivers/hwmon/npcm750-pwm-fan.c
 +++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -4,7 +4,6 @@
- #include <linux/clk.h>
- #include <linux/device.h>
- #include <linux/hwmon.h>
--#include <linux/hwmon-sysfs.h>
- #include <linux/interrupt.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-@@ -198,7 +197,6 @@ struct npcm7xx_pwm_fan_data {
- 	int pwm_modules;
- 	struct clk *pwm_clk;
- 	struct clk *fan_clk;
--	struct mutex pwm_lock[NPCM7XX_PWM_MAX_MODULES];
- 	spinlock_t fan_lock[NPCM7XX_FAN_MAX_MODULE];
- 	int fan_irq[NPCM7XX_FAN_MAX_MODULE];
- 	bool pwm_present[NPCM7XX_PWM_MAX_CHN_NUM];
-@@ -221,7 +219,6 @@ static int npcm7xx_pwm_config_set(struct npcm7xx_pwm_fan_data *data,
- 	/*
- 	 * Config PWM Comparator register for setting duty cycle
- 	 */
--	mutex_lock(&data->pwm_lock[module]);
- 
- 	/* write new CMR value  */
- 	iowrite32(val, NPCM7XX_PWM_REG_CMRx(data->pwm_base, module, pwm_ch));
-@@ -245,7 +242,6 @@ static int npcm7xx_pwm_config_set(struct npcm7xx_pwm_fan_data *data,
- 		env_bit = NPCM7XX_PWM_CTRL_CH3_INV_BIT;
- 		break;
- 	default:
--		mutex_unlock(&data->pwm_lock[module]);
- 		return -ENODEV;
- 	}
- 
-@@ -260,8 +256,6 @@ static int npcm7xx_pwm_config_set(struct npcm7xx_pwm_fan_data *data,
- 	}
- 
- 	iowrite32(tmp_buf, NPCM7XX_PWM_REG_CR(data->pwm_base, module));
--	mutex_unlock(&data->pwm_lock[module]);
--
- 	return 0;
- }
- 
-@@ -937,8 +931,8 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
+@@ -930,7 +930,6 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
+ 	struct npcm7xx_pwm_fan_data *data;
  	struct resource *res;
  	struct device *hwmon;
- 	char name[20];
--	int ret, cnt;
+-	char name[20];
  	u32 output_freq;
-+	int ret;
+ 	int ret;
  	u32 i;
- 
- 	np = dev->of_node;
-@@ -990,9 +984,6 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
- 	output_freq = npcm7xx_pwm_init(data);
+@@ -985,13 +984,18 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
  	npcm7xx_fan_init(data);
  
--	for (cnt = 0; cnt < data->pwm_modules; cnt++)
--		mutex_init(&data->pwm_lock[cnt]);
--
  	for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
++		const char *name;
++
  		spin_lock_init(&data->fan_lock[i]);
  
+ 		data->fan_irq[i] = platform_get_irq(pdev, i);
+ 		if (data->fan_irq[i] < 0)
+ 			return data->fan_irq[i];
+ 
+-		sprintf(name, "NPCM7XX-FAN-MD%d", i);
++		name = devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
++		if (!name)
++			return -ENOMEM;
++
+ 		ret = devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
+ 				       0, name, (void *)data);
+ 		if (ret) {
 -- 
 2.53.0
 
