@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797718399;
-	b=uOzTWnCfFI0LtjuynpPFZGPwlvKPhZeCl7EwOPt1SoGdum9W/my9savmPK3k/j7/IRPN
-	 N2p+6W094Uf2J7Ycy37Kgu86BivH3a/5Ym9UQ8UH8nnBOYhok6q1pEM/FpuczoncaFneV
-	 R+HCRosiRhFf+7GfQgHuuN9ervdnIRvwptC7dmpEdE1VUiZnNZnsmrZjoFd8Cp9kpBuEy
-	 fqb22pBCne3tiI9cucGfCHKQTDwo6DO9Ikw/2kZWdVtSeXgi4vN2mZ4CioAJ4y+4jqi4O
-	 tCg1o822LQ6DLkrauopPWr9hZYCQB9dSEx+lWg9gzxdr+IUvQ/pHyDdBHWItq+uto3Q==
+	t=1797718535;
+	b=RfjQnrUIXEOKfx2Dzo89u0y93pawcHio7U9+MrkqtmM1OaH61UtqR+/2TAxeOGFeN4TM
+	 OWRHSQ+pAp5/lkVGim1T2xt/POj9sabAEJ8mGVXOVMjpwG4MJoiHtLBRNvlsXfT5I4Ko3
+	 ftWgE79D47GmNSp4ZXjV74uV5a2e/ZWqfMZV92ufgVnocokcUXtPensBxVF+sNcuKRtAN
+	 guJPBATcCwi/xpO87nWLCllcaGLd3vG/Kk2ixLtGUF1rEyCw+JiqWte5cGW/CQLQY0nFN
+	 SbbChU4KQ3ckE6Mbv80LK5Fb3qnNcx1KJI1HQckHswZyeFnIxGWgKYPwWuLw3120JgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797718399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797718535;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZYov561heVuIbTzGdpOmIZAp1NHP9w4qm++gE9/W2J8=;
-	b=fjGydIAj4vQjjgV5bmMvqukj5ZfTU83YyZBh+YiqtvX6V9lTiYqRDO6QXqjRDPsIrunh
-	 yzDLpjyrj/lyPQ3RvGz9h0x6fmJ/hbSaeqCW0ilvIplicTNlZbeUn83oPaRKCC62o+Il7
-	 j1NDGZ90AYfBoI+aoj43sXK13q1PcoEUzbzP0bxAxhPKzMZ8ZwiLRATD7TRlsVfxB93KG
-	 OX4uF2uLdHKOXIOUl6bOoWnIx6JiTF5L+cK0F2UrFMe/nJJQ2XmMoIlZ2DtkXOaXQQUrG
-	 TDimeEfL5snmPSDpsO5N3KRAB3CvvbpPr8qDWY6RRxgLjTuaFmJ+nuBZTUWMfsam55Q==
+	bh=Vp+vqF0qufzD4KZfBDKZhK4dzDWZ0P9u/bR7K8qcCM8=;
+	b=NcBu+xLX4QobGWVdyUUGHs9DVncxnUKJc10tgSByK2ESev+hX0fOS6udCC0wSyREIern
+	 3wpcgyTzNVjPeAcENjpPzeG0pf7nYVV4b4EnBH5gcBWPwpeQ8+pD11mdFDNunoHcmTPYV
+	 6ViL0MxNpWw1Hwg8daiAA1mg5CB+RgfSpwXKKsGHGBS7HnIa0SmAkHJcbSFZy2+WdkpBf
+	 dVJtn+nzcWaM1UULnWsmx0Vm/j3lZeWNTbSXuvdKRb+hZIy67iG863T6x399aaL6JQLiU
+	 +ONx8JZI6wlFpTthq+o6YZrM7gpIqEfN75pCbzmorljOpPYmt8Q1Jut1R6Y0jQQixZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD6U5cPH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LL0dpene;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A02D9606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 22:13:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D98606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 22:15:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AD6U5cPH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9924A1F000DA;
-	Sat, 19 Dec 2026 22:13:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LL0dpene
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F8681F000D9;
+	Sat, 19 Dec 2026 22:15:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797718399;
-	bh=ZYov561heVuIbTzGdpOmIZAp1NHP9w4qm++gE9/W2J8=;
+	s=k20260515; t=1797718534;
+	bh=Vp+vqF0qufzD4KZfBDKZhK4dzDWZ0P9u/bR7K8qcCM8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AD6U5cPHETlM78EVg+WT/2/AXWTJgzyVKK/VDspSFkq1zTSJ5NT7rNpIOG1t7vlbe
-	 vBe7AZP/p2xLksaq1kXg/wyNH2uAG7H7qkRx+bhTZmR40wIUj2efIx4C2ksccyJHOW
-	 xA7tuYnmK23e6dOsof/rTiykFwiTM0P9mxszvFEIK/vQK+bf7kM6z3+XAdQ+0DjWr6
-	 aeDvN6mCwmy9+iLRp73bDzrRpCMej6f7DmwAef8uz9V1u354p5VAbVLkW/qxY7mye+
-	 +kJaxZ8MDM7tuIIZthbq3sv0xJZlKSx0Y23IlYzgPUqUHiIvpOoYpQmysFwCL/EMpz
-	 +5u0x0/dy5OvQ==
+	b=LL0dpeneEizbWziLNFH4sCPhgDvNrS42bNNVPNGA4reLVv0Jf3gVlHLVwZOXyFQAq
+	 mE5+uVMgtGeAgg7aMLNPIwKpLZahic4qkWxAOLu4GlAdFmgiFD1cuLb33AwR434PkP
+	 Jzcr/TAKjbAWawx6pfCpOuArJKstVnp+NlgjaRjKe/TJAHsblnk7sMH8aNMmRHqpC/
+	 V+imZBPmdldGlYQxthaGZUdzQhE8rzLMtY3cPcLogzYQkM1yKtnbSADgALOJfr2q53
+	 t1T3TGCVn5hyA0fKSmDC9UmNcm/ILXMkazsk3oHAZtibhy0gSO2/uRHsuxzra9ULRb
+	 jUAaPkw+Hs8Ag==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Bart Van Assche <bvanassche@acm.org>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+Cc: Nathan Chancellor <nathan@kernel.org>,
+	kernel test robot <lkp@intel.com>,
+	Kees Cook <kees@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
-Date: Sat, 19 Dec 2026 17:13:17 -0500
-Message-ID: <20261219221258.2988960-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] lkdtm/bugs: Remove volatile from element_count
+Date: Sat, 19 Dec 2026 17:15:33 -0500
+Message-ID: <20261219221517.3026743-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121909-driver-geologist-7ec3@gregkh>
-References: <2026121909-driver-geologist-7ec3@gregkh>
+In-Reply-To: <2026121958-finer-wanting-50d6@gregkh>
+References: <2026121958-finer-wanting-50d6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,72 +62,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Bart Van Assche <bvanassche@acm.org>
+From: Nathan Chancellor <nathan@kernel.org>
 
-[ Upstream commit d6353831588bdc225e0657a2c7b39e540c36dfa1 ]
+[ Upstream commit 848eef0b4eda2ebe6dc44edcfdd225f97a016226 ]
 
-npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
-formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
-module loop, and passes that pointer to devm_request_irq(). Because
-request_irq() stores the `devname` pointer directly in `irqaction->name`
-without copying the string, every loop iteration overwrites the buffer
-and returning from npcm7xx_pwm_fan_probe() leaves all eight
-`irqaction->name` pointers dangling on reused stack memory.
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appears in lkdtm_FAM_BOUNDS(), which
+can break the build with CONFIG_WERROR=y / W=e:
 
-Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
-dereferences those dangling stack pointers and exposes corrupted stack
-bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
+  drivers/misc/lkdtm/bugs.c:493:31: error: unsequenced accesses to volatile qualified 'element_count' [-Werror,-Wunsequenced]
+    493 |         inst->array[element_count] = element_count;
+        |                     ~~~~~~~~~~~~~    ^
 
-Remove the stack buffer and allocate a persistent per-IRQ string with
-devm_kasprintf() inside the loop, returning -ENOMEM on allocation
-failure. Because devres releases resources in reverse registration
-order, devm_request_irq() frees each IRQ before devres frees the
-corresponding devm_kasprintf() string on probe failure or device detach.
+Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
+6.5.2, unsequenced side effects on the same scalar object are undefined
+behavior. Per C11 6.5.16.3, the value computations of the left and
+right operands of the assignment operator are unsequenced.
 
-Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
+This variable is marked volatile to hide its value from the compiler at
+compile time. The same thing can be accomplished with
+OPTIMIZER_HIDE_VAR. Drop volatile from element_count to clear up the
+warning. The tests still pass and there are no warnings at compile time.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
-Link: https://patch.msgid.link/9307d0c76cbe589db9a28c05e30162533dda9d28.1797287344.git.bvanassche@acm.org
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Adjusted context to match the existing layout of npcm7xx_pwm_fan_probe(). ]
+Fixes: 5d207e83ca41 ("lkdtm: Add FAM_BOUNDS test for __counted_by")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/202611140405.wMowxoPE-lkp@intel.com/
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2194
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Link: https://patch.msgid.link/20261114-lkdtm-bugs-wunsequenced-v1-1-b24f15ce1328@kernel.org
+Signed-off-by: Kees Cook <kees@kernel.org>
+[ sashal: Adapted the change to use fam_count instead of element_count in lkdtm_FAM_BOUNDS() only. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hwmon/npcm750-pwm-fan.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/misc/lkdtm/bugs.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-fan.c
-index aa81ea308f80b..03123357caea2 100644
---- a/drivers/hwmon/npcm750-pwm-fan.c
-+++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -917,7 +917,6 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
- 	struct npcm7xx_pwm_fan_data *data;
- 	struct resource *res;
- 	struct device *hwmon;
--	char name[20];
- 	int ret, cnt;
- 	u32 output_freq;
- 	u32 i;
-@@ -969,13 +968,18 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
- 		mutex_init(&data->pwm_lock[cnt]);
+diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
+index 473ec58f87a2e..f1b18b4a65a48 100644
+--- a/drivers/misc/lkdtm/bugs.c
++++ b/drivers/misc/lkdtm/bugs.c
+@@ -363,12 +363,14 @@ struct lkdtm_annotated {
+ 	int array[] __counted_by(count);
+ };
  
- 	for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
-+		const char *name;
+-static volatile int fam_count = 4;
++static int fam_count = 4;
+ 
+ static void lkdtm_FAM_BOUNDS(void)
+ {
+ 	struct lkdtm_annotated *inst;
+ 
++	OPTIMIZER_HIDE_VAR(fam_count);
 +
- 		spin_lock_init(&data->fan_lock[i]);
- 
- 		data->fan_irq[i] = platform_get_irq(pdev, i);
- 		if (data->fan_irq[i] < 0)
- 			return data->fan_irq[i];
- 
--		sprintf(name, "NPCM7XX-FAN-MD%d", i);
-+		name = devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
-+		if (!name)
-+			return -ENOMEM;
-+
- 		ret = devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
- 				       0, name, (void *)data);
- 		if (ret) {
+ 	inst = kzalloc(struct_size(inst, array, fam_count + 1), GFP_KERNEL);
+ 	if (!inst) {
+ 		pr_err("FAIL: could not allocate test struct!\n");
 -- 
 2.53.0
 
