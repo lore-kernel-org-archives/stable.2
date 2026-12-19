@@ -1,103 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797653047;
-	b=vBSGq8QOwjTKaEN6zLQi7AcFSH7MjhHKvDZ3MYLjBWdJOxgdA2ARsCw9nRJyoO53mYUq
-	 9PAZtTm9m1SHERmtgG/DKwIzchaw5CHmaR3ukq0BJPfelrGdfa/nPid75bMI1jGwrgJ3Y
-	 dT1svwgeBRlRYnTOZKEI/JTwGPnxx2jLtahKLp/ywXFrnu8jyl48U+RxV1BJyy8lDijl3
-	 GE3Q+kCpymzqaNq2h/FqhgZMWwcG86v8Rmu763X5hrgvxxy23gvqfvTZffZ9pvGoQaAsw
-	 bdZOJtRKrL7n+ASyR7UaXUobMOIaaDiBRH8f7MoqiO2w/tY6IxeilDxdabTKz6wDuwQ==
+	t=1797653866;
+	b=UqthgfTOAfwITWvLDbHFJ7eoW43R8J9zkch5A54i43a9C264JgnL/3f3/05foL5WRPrd
+	 YCt3z8UAXkTTtwBqz/c1Qs9LAN07PlEHMlq+09H7NjWMLc1MR9rIymVO7MaQdOqFJYxeA
+	 gvNUr8jm0SiebjC3mlO4GALHo9NfFPGGSWPyCKc82mAzFsWPYorUbOJNfwN3OILdmDXFl
+	 ZY8XJ6qISYfL2QNf9caILwO+Tg2CT04N8Uh83dLjJBlrqClgb2mfmGATNasYeTnEWt9gD
+	 Hf3Z6s++c1shXCVhZ0luVpoAcP3aUNG8iGOpKfVqerwJ2YctMzs6qweQZMAfz0Ya8oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797653047;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=WwWvcMqTfH+cTbme8HohHqhGNkXOkFxSrKpw3YyrmEA=;
-	b=WYAyVGWGDOubQ7WLulFq61699rIV8PArPBtNJCfQ6wRGc5jg8j80OkpmtIna+YcLsKyv
-	 s5DJK118UiKcfLLCGXv5kyL6LrU/ixUNiVcNCITJUel2RmUCVbb50QdnTJzkvJle1VESw
-	 I/jioDzJbwrFzd9wEyE8j7kk6D8co2f5xArdjhOdlLP5yVOWd2NygbYnFk/wQnEST0qsk
-	 TCQG5ZzxmR9cOWHNOjIonN9oQ52I208Ge6+nkipEnxumCTqgwjC1QxskI8w5NoyH7xkPW
-	 dKiKi59XRfOHhCLRG0qKP3Pt+LsjaotIXItmD4lFdfZaOg/ih94teifwRJwUDnkUBdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797653866;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=CjANRk4YzKINTbQKV0ZFZB0U46dStMBwJdJ6uD82mB4=;
+	b=UUpYuAP8YaV/lG0/QupwpYsGXpUmze/I22lb09m4Pqooc2n5Gg+05o3KVYI1WopTidCw
+	 pyV4MevzvdLc/bzQLjUlz+oG+yHSoi9uGD7KbKYmByE1FI/sE9LaEkxqOHsVDUwpv9VQE
+	 4dyfYAHAC6ok/nVKxCz3cNx1lcIBgCVipdBrfj/hG+5NoGZAjPw0onfOnvajFnOM5Z+M0
+	 qcago5UMKdjLhW1jo4VVHg9Lib7KaHyMW4rJJlio3bcQQRyHLyR2Tzrh149CRmul+w12O
+	 6FNOV48BYHv73wmI5nk024bsGKU+MGPd9Jv9O0eHB82z/IL6i6hmWohjiQAexOT95gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9zH9CsS;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rmlet1sY;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B95606A68A
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 04:04:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B95606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61443606A32D;
+	Sat, 19 Dec 2026 04:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61443606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9zH9CsS
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eeb3dfef6fso151234f8f.2
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 20:04:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797653046; x=1798257846; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WwWvcMqTfH+cTbme8HohHqhGNkXOkFxSrKpw3YyrmEA=;
-        b=q9zH9CsS5nzkCOamTln/6eeSH0YN5MnFTsGKkSRWF42ebvh2QVnM6XqM42ADfKcqtX
-         RDeVglROF8lD2+DGEvOWYyDT6dNjKO0cPTkYx7q4Hfipj/G3a4bTOtFCdZfD1ZA6ipPK
-         w8M5cj4xD/ZAIdxikkfimyPzqieSliBK0nbXiIjy1BPZ0CeXYKqBa9Plm8/825nCwyd1
-         bG5h7xpDghCsZQZ5FDLAgkqMpd7AfkKjEIl2DpDKpuKo5zbd+vIl119w06io8wO2IWse
-         YxJ680aAwCucj+0sGhTWbjZtfI7X43u6vBjK4UCMQ+prenKICDUoG0VcecrxM9fCWLjr
-         a4OQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797653046; x=1798257846;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WwWvcMqTfH+cTbme8HohHqhGNkXOkFxSrKpw3YyrmEA=;
-        b=l4NcKM43QMKlaXhGXd18lrMMs4vAtw27UElSfKavCQAEuNXop6c6vZGyfPojT+Ylhh
-         bOhDTnYRQ3VYH+uopw9ELWOz4wiNm/y3I+3yFcGiiU6iw21nOLfVxzZsY1qCcFYWBewY
-         MJF+3Jv8drpWtIMxxLOx55t1zHHubem26dP1zfyvEiT6Jeulzglbhx11BVdu4gQpNZWw
-         9T3CzO+INS+TjzlPWxxsgGaQlyBjqmLoqQ1RaaOPiNtYn3pwkftl2ZrJojwgz0yILiAW
-         qd7eEr0rpAE3qROi8rJIO2Q1ouZA1E2azlXBAINCQTH9s8GckCyYLYxlO/CbHnGs7gNw
-         f1SQ==
-X-Forwarded-Encrypted: i=1; AL+hErEy1CdDLtxWbc2Ur5RwJp+B3k1EotwzXXhVzi6AJqBZQNsIL1MRPc+Ybf6o749bJIPh+vaO0XU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJT1X6IAkBstdy1Wkx6+gX0EgmaXGZqOW4D2kSRfXjutcW1qVv
-	E/74BBP7RucFXo2NOyEfnLlVd2dRMIzeUfnZcTYP9LPVnSr0cx3D7ZW1
-X-Gm-Gg: AZFdTZfr16ZmYRp4/0pCmrcQb/uEUGrfyhEv5nQw/ovdhLzWhHW7lR2H7AeIdfu2oDL
-	PrWdMXWl5LlJFo5LSjhc9Y3qJhoHdfotii5dH0dOxu7IF8DXjUiMOLDGzXWxbA578/LRFZ5DHVv
-	rTIpN7e3o6uzNu7WQhLbhbfIStlXJH5YJ7IemEnYWNj9QOwEMykoFTSlFq0YPRK8tv3p4gsWOM+
-	IqcGr1ueae+4VO+iAe2k6tE0EPKvpASOa3gSg9+RlSMotS7vGzI2KQ59/xEQ/mkujxTOurBg32F
-	Fy1V0lVSkSK4BKLRtfHAS/mDnyeoQx0ib5LauMlf8d7eGkc8RjAogMf0Q7oAk125SjMK+V5/Kdf
-	ZCf7ZJ8BvV+oWvEpF9tAD7V59LoLACcLr3nRFa2Spm1c4h6ZDJ70WpWh7owoxHJxfKy/auEdRGG
-	DdtRGt7OWuIevQTzSQqy60/peSISEOkiYZi2+hkJqYV3E629/ys2S4njCG42FBBi0ljL9GsCwfS
-	oQOcgcXps6to7rS7vFqrMoHY1QZxyj0+C3F9aE5n9y94mqxy4TYYYXvtYcZD3Wx7vF4B2Hale4p
-	4EDzYwb5nkyLkZr4BfsK6rW+91gQ02Kmt/u2Xuu828y8iLqXrQoz6h2Vd38CQpP0kQwZGI3Ud3u
-	F/Zi1
-X-Received: by 2002:a05:600c:620a:b0:4bb:5f95:c014 with SMTP id 5b1f17b1804b1-4bdb257f83emr4651155e9.19.1797653045679;
-        Fri, 18 Dec 2026 20:04:05 -0800 (PST)
-Received: from [192.168.66.14] ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eedde09e31sm1309351f8f.1.2026.12.18.20.04.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 20:04:05 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- =?utf-8?q?Jos=C3=A9_Exp=C3=B3sito?= <jose.exposito89@gmail.com>, 
- Harry Wentland <harry.wentland@amd.com>, 
- Oarora Etimis <oaroraetimis@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Joel Winarske <joel.winarske@gmail.com>
-In-Reply-To: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
-References: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
-Subject: Re: [PATCH v2] drm/vkms: fix CPU lockup when a commit spans two
- CRTCs
-Message-Id: <179765304166.22342.198252049800504252.b4-ty@b4>
-Date: Sat, 19 Dec 2026 05:04:01 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Rmlet1sY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Cj
+	ANRk4YzKINTbQKV0ZFZB0U46dStMBwJdJ6uD82mB4=; b=Rmlet1sYIhAlz1isZy
+	1RAl/Y1q46HMQUXkT5rXblBERgvDb9xndyw0UaW8Bza1MAtzFjzb/YU6rTd8FAcl
+	y0Bpp3o8B3HR0sX7+tZ0+WFRb96UrZyNNqPWeVL98MCKGq9ZoSSsycmhdGYLDyQr
+	h362xb0jVpc6GN2oJm3STEERs=
+Received: from DESKTOP-0QKAPUH.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD33wRMBSZrQqw0Qw--.21548S2;
+	Sat, 19 Dec 2026 12:17:19 +0800 (CST)
+From: Ziyue Luo <yyymoon3@163.com>
+To: mamin506@gmail.com,
+	lizhi.hou@amd.com,
+	ogabbay@kernel.org,
+	kees@kernel.org
+Cc: gustavoars@kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Ziyue Luo <yyymoon3@163.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] accel/amdxdna: Fix GEM lookup use-after-free in aie2_config_cu()
+Date: Sat, 19 Dec 2026 12:16:44 +0800
+Message-ID: <20261219041644.2148-1-yyymoon3@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,27 +66,229 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD33wRMBSZrQqw0Qw--.21548S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3XFW7Jryrtw4UJrW5urWfXwb_yoW3XrWrpF
+	srAry3GrZ8Xa47WF4jqw1kuF4ayFyfK345WwnxXw4a9FyUuFyUury5JryfJFWUKas7ArnF
+	yrZ5KFy5WFyqyFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRijjhUUUUU=
+X-CM-SenderInfo: 5111z0trqtqiywtou0bp/xtbC9Q+42msmBU+EWgAA3B
 
+aie2_hwctx_cu_config() saves the raw userspace CU configuration
+(containing GEM handles cu->cu_bo) in hwctx->cus. Later, aie2_config_cu()
+resolves each handle via drm_gem_object_lookup(hwctx->client->filp,
+cu->cu_bo).
 
-On Fri, 18 Dec 2026 14:26:06 +0100, Oarora Etimis wrote:
-> Hold vkms_output->lock across event handling and the composer_state
-> update in vkms_crtc_atomic_flush(), drop the now empty
-> vkms_crtc_atomic_begin() hook, and keep event_lock under the output
-> lock.  With two CRTCs in one commit this avoids the old begin/flush
-> split re-enabling interrupts while the second output lock was held and
-> deadlocking the vblank hrtimer.
-> 
-> [...]
+While the initial call from aie2_hwctx_cu_config() runs synchronously
+inside DRM_IOCTL_AMDXDNA_CONFIG_HWCTX, aie2_config_cu() is also invoked
+asynchronously via aie2_hwctx_restart() from the DRM scheduler timeout
+worker (aie2_sched_job_timedout()) and from device resume
+(aie2_hw_resume() -> aie2_hwctx_resume()), both while holding
+xdna->dev_lock.
 
-Applied, thanks!
+When userspace closes the DRM file concurrently, drm_file_free() calls
+drm_gem_release() before dev->driver->postclose (amdxdna_drm_close()).
+drm_gem_release() walks file->object_idr, drops GEM references, and
+calls idr_destroy(&file->object_idr) without holding file->table_lock,
+and amdxdna_drm_close() then blocks waiting for xdna->dev_lock. As a
+result, aie2_config_cu() can call drm_gem_object_lookup() on a
+client->filp whose object_idr is concurrently being destroyed or has
+already been destroyed, causing a use-after-free.
 
-[1/1] drm/vkms: fix CPU lockup when a commit spans two CRTCs
-      commit: 5fe591913550e288e3f19ef56d22f50481b397e8
+Validate the CU configuration and resolve each CU BO's device address
+synchronously in aie2_hwctx_cu_config() using amdxdna_gem_get_obj(),
+store only the resolved device addresses and CU functions in an internal
+struct amdxdna_hwctx_cus, and use them directly in aie2_config_cu()
+without accessing client->filp.
 
-Best regards,
+Fixes: aac243092b70 ("accel/amdxdna: Add command execution")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+---
+v2:
+- Move the MAX_NUM_CUS check before struct_size() in aie2_hwctx_cu_config()
+  and remove the now-redundant MAX_NUM_CUS check in aie2_config_cu().
+  (Lizhi Hou)
+
+Note: This issue was identified during an AI-assisted static code audit.
+The full call chains and preconditions (including drm_file_free() calling
+drm_gem_release() without file->table_lock before postclose,
+amdxdna_drm_close() blocking on xdna->dev_lock held by
+aie2_sched_job_timedout() and aie2_hw_resume(), and AMDXDNA_BO_DEV
+backing heaps remaining held by client->dev_heap_xa until after
+amdxdna_hwctx_remove_all()) were manually traced and verified against
+drm-misc-fixes and drm-misc-next. Compile-tested on x86_64 with W=1 and
+checked with Sparse (C=2); no hardware runtime testing was performed.
+
+ drivers/accel/amdxdna/aie2_ctx.c     | 42 ++++++++++++++++++++++++----
+ drivers/accel/amdxdna/aie2_message.c | 34 ++++------------------
+ drivers/accel/amdxdna/amdxdna_ctx.h  | 12 +++++++-
+ 3 files changed, 52 insertions(+), 36 deletions(-)
+
+diff --git a/drivers/accel/amdxdna/aie2_ctx.c b/drivers/accel/amdxdna/aie2_ctx.c
+index 9c6b7353c..84bf9bff9 100644
+--- a/drivers/accel/amdxdna/aie2_ctx.c
++++ b/drivers/accel/amdxdna/aie2_ctx.c
+@@ -931,7 +931,8 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
+ {
+ 	struct amdxdna_hwctx_param_config_cu *config = buf;
+ 	struct amdxdna_dev *xdna = hwctx->client->xdna;
+-	u32 total_size;
++	struct amdxdna_hwctx_cus *cus;
++	u32 total_size, i;
+ 	int ret;
+ 
+ 	XDNA_DBG(xdna, "Config %d CU to %s", config->num_cus, hwctx->name);
+@@ -948,19 +949,47 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
+ 		return -EINVAL;
+ 	}
+ 
++	if (config->num_cus > MAX_NUM_CUS) {
++		XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
++		return -EINVAL;
++	}
++
+ 	total_size = struct_size(config, cu_configs, config->num_cus);
+ 	if (total_size > size) {
+ 		XDNA_ERR(xdna, "CU config larger than size");
+ 		return -EINVAL;
+ 	}
+ 
+-	hwctx->cus = kmemdup(config, total_size, GFP_KERNEL);
+-	if (!hwctx->cus)
++	cus = kzalloc_flex(*cus, cfgs, config->num_cus);
++	if (!cus)
+ 		return -ENOMEM;
+ 
++	cus->num_cus = config->num_cus;
++	for (i = 0; i < config->num_cus; i++) {
++		struct amdxdna_cu_config *cu = &config->cu_configs[i];
++		struct amdxdna_gem_obj *abo;
++
++		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad))) {
++			ret = -EINVAL;
++			goto free_cus;
++		}
++
++		abo = amdxdna_gem_get_obj(hwctx->client, cu->cu_bo, AMDXDNA_BO_DEV);
++		if (!abo) {
++			XDNA_DBG(xdna, "Invalid CU BO handle %d", cu->cu_bo);
++			ret = -EINVAL;
++			goto free_cus;
++		}
++
++		cus->cfgs[i].dev_addr = amdxdna_gem_dev_addr(abo);
++		cus->cfgs[i].func = cu->cu_func;
++		amdxdna_gem_put_obj(abo);
++	}
++
++	hwctx->cus = cus;
+ 	ret = amdxdna_pm_resume_get(xdna);
+ 	if (ret)
+-		goto free_cus;
++		goto clear_cus;
+ 
+ 	ret = aie2_config_cu(hwctx, aie2_config_cu_resp_handler);
+ 	if (ret) {
+@@ -974,9 +1003,10 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
+ 
+ pm_suspend_put:
+ 	amdxdna_pm_suspend_put(xdna);
+-free_cus:
+-	kfree(hwctx->cus);
++clear_cus:
+ 	hwctx->cus = NULL;
++free_cus:
++	kfree(cus);
+ 	return ret;
+ }
+ 
+diff --git a/drivers/accel/amdxdna/aie2_message.c b/drivers/accel/amdxdna/aie2_message.c
+index 56b919b35..5dc2140d6 100644
+--- a/drivers/accel/amdxdna/aie2_message.c
++++ b/drivers/accel/amdxdna/aie2_message.c
+@@ -498,9 +498,7 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
+ 	u32 shift = xdna->dev_info->dev_mem_buf_shift;
+ 	struct config_cu_req req = { 0 };
+ 	struct xdna_mailbox_msg msg;
+-	struct drm_gem_object *gobj;
+-	struct amdxdna_gem_obj *abo;
+-	int i;
++	u32 i;
+ 
+ 	if (!chann)
+ 		return -ENODEV;
+@@ -508,36 +506,14 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
+ 	if (!hwctx->cus)
+ 		return 0;
+ 
+-	if (hwctx->cus->num_cus > MAX_NUM_CUS) {
+-		XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
+-		return -EINVAL;
+-	}
+-
+ 	for (i = 0; i < hwctx->cus->num_cus; i++) {
+-		struct amdxdna_cu_config *cu = &hwctx->cus->cu_configs[i];
+-
+-		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad)))
+-			return -EINVAL;
+-
+-		gobj = drm_gem_object_lookup(hwctx->client->filp, cu->cu_bo);
+-		if (!gobj) {
+-			XDNA_ERR(xdna, "Lookup GEM object failed");
+-			return -EINVAL;
+-		}
+-		abo = to_xdna_obj(gobj);
+-
+-		if (abo->type != AMDXDNA_BO_DEV) {
+-			drm_gem_object_put(gobj);
+-			XDNA_ERR(xdna, "Invalid BO type");
+-			return -EINVAL;
+-		}
++		struct amdxdna_cu_cfg *cu = &hwctx->cus->cfgs[i];
+ 
+ 		req.cfgs[i] = FIELD_PREP(AIE2_MSG_CFG_CU_PDI_ADDR,
+-					 amdxdna_gem_dev_addr(abo) >> shift);
+-		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->cu_func);
++					 cu->dev_addr >> shift);
++		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->func);
+ 		XDNA_DBG(xdna, "CU %d full addr 0x%llx, cfg 0x%x", i,
+-			 amdxdna_gem_dev_addr(abo), req.cfgs[i]);
+-		drm_gem_object_put(gobj);
++			 cu->dev_addr, req.cfgs[i]);
+ 	}
+ 	req.num_cus = hwctx->cus->num_cus;
+ 
+diff --git a/drivers/accel/amdxdna/amdxdna_ctx.h b/drivers/accel/amdxdna/amdxdna_ctx.h
+index 6e78bab8a..0ae1d9693 100644
+--- a/drivers/accel/amdxdna/amdxdna_ctx.h
++++ b/drivers/accel/amdxdna/amdxdna_ctx.h
+@@ -92,6 +92,16 @@ struct amdxdna_cmd {
+ 
+ #define INVALID_CU_IDX		(~0U)
+ 
++struct amdxdna_cu_cfg {
++	u64				dev_addr;
++	u8				func;
++};
++
++struct amdxdna_hwctx_cus {
++	u32				num_cus;
++	struct amdxdna_cu_cfg		cfgs[] __counted_by(num_cus);
++};
++
+ struct amdxdna_hwctx {
+ 	struct amdxdna_client		*client;
+ 	struct amdxdna_hwctx_priv	*priv;
+@@ -112,7 +122,7 @@ struct amdxdna_hwctx {
+ 	u32				last_attached_heap;
+ 
+ 	struct amdxdna_qos_info		     qos;
+-	struct amdxdna_hwctx_param_config_cu *cus;
++	struct amdxdna_hwctx_cus	*cus;
+ 	u32				syncobj_hdl;
+ 
+ 	atomic64_t			job_submit_cnt;
 -- 
-Oarora Etimis <oaroraetimis@gmail.com>
+2.53.0
 
