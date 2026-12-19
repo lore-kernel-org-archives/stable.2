@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797707202;
-	b=aggw0F0c72J0b1/qkr7yFcJkzXeHAgudMNNz66ZtFzYSqulEdoB1DeMbT12VXnb4pCeb
-	 4sZH5IFEKUcw2yY41N8pCu/TmzhQ+ynQfjvmtpW/dytmwGwAHLnLIkk0VizfHXBfLzwqJ
-	 pctmmscY2OLA+k4cxreK2l6/tFirU+J7cRaa94LIAYvRZeeirMVDux5ScACK91CNDK86g
-	 ug/WaW8Qir5zWg8HgGW95b/80DP/bVc5MJ5vlQgbwBp7J5rO0X7qmcKzgVEww1aApRg3Y
-	 5x7SokC8ICwDC/tUqAHfF6+sOKa2rHMqBjTNRPSVJJew6cICSh+y6Qo94YaTd3LxK/g==
+	t=1797707406;
+	b=RxHWAD6qCNMJx8bE/OeKrd2th9jlck8EBRZQJa2NsNKCtxzpHN3JmMJiPaFCxRKt0Xop
+	 PDVWi2QTgpDiZ6kWovsA2+ui3lAaBeajwdAEeymzDXOSzZ/ZyILuXul45k2T9SbTH4gIJ
+	 zNNsCbp1eRyo1O4ZDtxCpT4Yd01fdGDy3z6Wy5N4fNzUCZTmQRLGuh+PAVNHsyvshaPcw
+	 UYR2CoIQX7W11RoaInYCrS1qZjT13nktjRUOV0HPFexCCiX3kEW3n65FhMoTB/eLaaPnu
+	 YdHE2teEh7ekjOmHcMzLxpW4f62m4BnUETgUyk0CuNEx5yVhMhng5QVaECXbqXV/F9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797707202;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5gK10jxXNpeJqUwrO0YIPx027nPCSkFKbUGyTrwM5Y4=;
-	b=oGa8MccFxTGfOsQJsMg96g9+YqSTte2To7LeY5wQkBXk2+oL35bKFYKnnVB9GQLGly9V
-	 hkfcT53PZIYISevBVKFE/tAB6mo+33am5lvwpECiIHcjXQP8uRlLbZCfVCm8tpTH7Ms40
-	 dzOsDb5Vl2LR7pV8le3xeImni6F1U+8xJvf5gSGkJMqXDfWtMESFsRse9InEexHmFsbu2
-	 07uqv09nfnIOAXVdSX+ubky2As4OvAvQYb1evDHACSpvrgjZmJtOJv2xJMidrcw995VOG
-	 E9+49W1BfBP/+G8qMBDObo28EkjA1cYPg87PXyQElTTOZ+6mhWru/8MhVdodsA3Jspw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797707406;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=TWSi5WgHEUaGkDjwgV62nrudfTZCIG5WHFxT/GM+7kA=;
+	b=dWTU32cLL9uMjTsPISliYsk5L1EzFqgGT4BRCNPiCR19x0TSSTWXdb/p8dF06Xb+AkXx
+	 5GAQPGGEeAuYZnBguWi5knzJEs5sFqyyAgWc9Pj+tGQZ4L5fxBxS+Y8HzdgIQcXJh2zSX
+	 qaqHgOYCDd+B0aBf3ZHoDL96HUUiDPdfhiMwpZl4XIeP2EqJ7lYrKUUAexESimBX6/595
+	 OKXuUXd0K4ftiS6QfFclushwRrFKqPek2n0Zz1IPm160ULiHVbIQ2Wu/R3fT+OKJc70GP
+	 AvFlSWHG94JpACC2jxRlFJ7RtdAaiCbio2BpMT3GqIrNlWRcZsxF0W98HkiqNHl+TjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+KYJ20b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akrx4J+R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD3A606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 19:06:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2604E606A32F;
+	Sat, 19 Dec 2026 19:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+KYJ20b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EDF61F000DE;
-	Sat, 19 Dec 2026 19:06:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akrx4J+R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F39971F000DA;
+	Sat, 19 Dec 2026 19:10:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797707202;
-	bh=5gK10jxXNpeJqUwrO0YIPx027nPCSkFKbUGyTrwM5Y4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A+KYJ20bmfnCnQEMjsZ+qaxEsLx/S1krAwvesaypyE1VXC7pD1Tl2oeHqtjQzkkVM
-	 IYtpVmDS5lkLi4SaMNUXvndb7GrbB36FOYJF10jDR8o9cSJwIzBkgNkev9nKzDD9C6
-	 Nqq8uIxSaq2tWJGq/EwC1i/ZZadm1lG9Iuet1xfp8Zg5HzUxINzG8ca/CpL910ujcM
-	 GzwcJ5Q2bxZEdJiqo49uXkEQeva/g0aBeQoBAolpTrAGv37xl7/H/ouyJ1WbrFRE1/
-	 wYSYvlq7G/IUoX3Ze8wqrsGtBWoFu0Rt0wrBcWItWDKwwTodGZ/O4kGHcxch6XW6BP
-	 trWfEzHxuVj5A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Tian Xun Ng <tianxun.ng@bytedance.com>,
-	Emil Tantilov <emil.s.tantilov@intel.com>,
-	Samuel Salin <Samuel.salin@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] idpf: ignore Tx timestamp replies once removal has started
-Date: Sat, 19 Dec 2026 14:06:40 -0500
-Message-ID: <20261219190617.1398948-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121958-tiara-freely-3a46@gregkh>
-References: <2026121958-tiara-freely-3a46@gregkh>
+	s=k20260515; t=1797707406;
+	bh=TWSi5WgHEUaGkDjwgV62nrudfTZCIG5WHFxT/GM+7kA=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=akrx4J+RYVWbHDbTJJkIGAFrdZ+9D21lGmZ7x9ayQIYuonDxyyOeiLCc4lNynCt3M
+	 C4KJncwKdjLse6dt5kRYQAIJuOR+FLwmM8E5h5fXaaANrkaX896JhR/HVWLY0A352x
+	 cLTHdnrkA7C2Lci/HhKtOfkmIbXsQYTxr1jr+uNWaNwVyxg6Ys6Equm9vKlqJkDbiS
+	 M7nMYDfg5Tbje5ogiWEKgy3S3RswtfpwuSl8A4YwaroQLlgW9+bX1YUR0XgiCLoM1P
+	 xDNVpGAJ/36PfQH9JKyFpZKc/GjRKUoLfbCo2+aEHit0mn22RAlN7y6gzGY43K6z8Y
+	 gwutD/VXtm9XA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D1139D0C3A;
+	Sat, 19 Dec 2026 19:10:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,80 +54,44 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v4] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179770740476.2441635.1640233862733791018.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 19:10:04 +0000
+References: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
+In-Reply-To: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: heiko@sntech.de, maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ roger.chen@rock-chips.com, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com, stable@vger.kernel.org
 
-From: Tian Xun Ng <tianxun.ng@bytedance.com>
+Hello:
 
-[ Upstream commit e2f982de55b0eeeb8df05412f39158c169ea99e2 ]
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-On remove, idpf_vc_core_deinit() keeps the virtchnl transaction manager
-up until the vports have been torn down, so mbx_task keeps processing
-replies while idpf_ptp_release() frees the Tx timestamp trackers. An
-async VIRTCHNL2_OP_PTP_GET_VPORT_TX_TSTAMP reply handled in that window
-reaches idpf_ptp_get_tx_tstamp_async_handler(), which reads
-vport->tx_tstamp_caps and takes its lock after
-idpf_ptp_release_vport_tstamp() may already have freed it.
+On Tue, 15 Dec 2026 16:32:26 +0400 you wrote:
+> Stop the DMA on shutdown, so that it no longer writes to memory once
+> kexec hands that memory to the next kernel. The Rockchip glue driver has
+> no .shutdown callback and nothing else on the platform bus stops the
+> controller: received frames otherwise keep landing in buffers the old
+> kernel had posted, until the next kernel probes the device and resets
+> it. Put the shutdown logic in the stmmac core, behind a platform
+> wrapper, so that the other glue drivers can adopt it as they get tested.
+> 
+> [...]
 
-Once IDPF_REMOVE_IN_PROG is set, wait for a mailbox task that may be
-running a callback before releasing anything, and make the Tx timestamp
-callback return when the bit is set. Matched replies to synchronous
-transactions are not affected, so the vport teardown still receives
-them; mbx_task is requeued straight away for that.
+Here is the summary with links:
+  - [net,v4] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+    https://git.kernel.org/netdev/net/c/cad0165f760f
 
-The last patch of this series sets IDPF_REMOVE_IN_PROG on shutdown too,
-which would otherwise expose shutdown to the same window.
-
-Fixes: 1a49cf814fe1 ("idpf: add Tx timestamp flows")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tian Xun Ng <tianxun.ng@bytedance.com>
-Reviewed-by: Emil Tantilov <emil.s.tantilov@intel.com>
-Tested-by: Samuel Salin <Samuel.salin@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-[ sashal: Adapted the changes to IDPF's pre-libie control queue API with its int-returning timestamp callback. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/net/ethernet/intel/idpf/idpf_virtchnl.c     | 12 +++++++++++-
- drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c |  4 ++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-index aa4271cffe76c..c7bd7ec6de3cc 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl.c
-@@ -3609,8 +3609,18 @@ void idpf_vc_core_deinit(struct idpf_adapter *adapter)
- 
- 	/* Avoid transaction timeouts when called during reset */
- 	remove_in_prog = test_bit(IDPF_REMOVE_IN_PROG, adapter->flags);
--	if (!remove_in_prog)
-+	if (!remove_in_prog) {
- 		idpf_vc_xn_shutdown(adapter->vcxn_mngr);
-+	} else {
-+		/* The transaction manager stays up for the teardown below, so
-+		 * async replies can still arrive. Wait for a mailbox task that
-+		 * may be running an async callback; callbacks that run later
-+		 * see IDPF_REMOVE_IN_PROG and leave the state released below
-+		 * alone.
-+		 */
-+		cancel_delayed_work_sync(&adapter->mbx_task);
-+		queue_delayed_work(adapter->mbx_wq, &adapter->mbx_task, 0);
-+	}
- 
- 	idpf_ptp_release(adapter);
- 	idpf_deinit_task(adapter);
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
-index 61cedb6f28547..0c3c2817d1b61 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_virtchnl_ptp.c
-@@ -556,6 +556,10 @@ idpf_ptp_get_tx_tstamp_async_handler(struct idpf_adapter *adapter,
- 	u32 vport_id;
- 	int err = 0;
- 
-+	/* The Tx timestamp trackers are released on remove and shutdown */
-+	if (test_bit(IDPF_REMOVE_IN_PROG, adapter->flags))
-+		return 0;
-+
- 	recv_tx_tstamp_msg = ctlq_msg->ctx.indirect.payload->va;
- 	vport_id = le32_to_cpu(recv_tx_tstamp_msg->vport_id);
- 
+You are awesome, thank you!
 -- 
-2.53.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
