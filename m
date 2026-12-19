@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797672139;
-	b=qt34YqmzY/c5cpG1jXWycN2ClSXTsLuj3pn3SbP5EBiQbc7H/fLIypcHX52eARyOTarj
-	 TivcAJK94nNPNVkRyzV01Kdf5R8NCk+YRUIBfhijE6/njyZpjPwmB6g9TmwIBSRdMcDn2
-	 tv0rUV+4qV6ID4PDvc5UdxgfgPwaFVsHHpxuJz5I5AqfwC7Nb1eHzxcihTUVFZytQd1ME
-	 1SFeykTEY/Wve5zHH5GCzbXYyukzGvlhgrCnHS0eCaZBpZe3HBMOEmxdX0XASPzaLN/Sx
-	 wWQ2qVe2VTSqP7rwHIjsbQulz0kQc9ASPe4+z1HM33PEummDKgrh2PEE1YAWKUULe6g==
+	t=1797672257;
+	b=fzqolwbIgTklaIz2W8kDV9NyidBElVYqSQ7C9U/+lXVflJQbXRND42WoCE75347qPgmu
+	 WnnyobUmYaCI9bqsKrk7xg20SiBNcNX8c9F2E+t9sB7doYRSpz83wfPKXOeamVZbD0eC+
+	 LSiJfzUwwEG9tU1/4B9sEnTTYzBnlUzwLzCgJUZ21Ynm0U25FKvbuW/cCleTHKkL0yT3p
+	 8jCDuSxdGNE9x2gf67wXmY2MYh3VIveTZ+l7kXjTkhu5YpreQ/ain//m+by/vRjGIZBwt
+	 PcNEuJzzLpPGJPcmgLB0CmJ0rHZTMs4lNQUx2hmFeMiitiv8xfdUHRNDZ0H4xGhQwGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797672139;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DgRzsUazZNIJYDY2/6Xc33E9vjFOY+cUWXU+BgTPim8=;
-	b=i2sVxMJCEDehYe6MCJvOV7LWw+u+rjVNJXC6RX/vKhPJecjx4ySePoeRe82ofb/DwoMY
-	 BZVOmNZpgAmzd1PVD77QYJxP6lKCt8cEpbwuy19jtpIDSK7f9jjKFnGt5GmoFNYl1/bY0
-	 OKAz1QgpOqxVifRSWcwpZ5WlrG/dv1zHjxRqA2GTeolNOzA+a0DD0L+SHhDEP0O5LANtS
-	 NdwRSlG94scPhsXjNSAYv8heDSdDGMn50r6lSi3D9JdLq4xV4JtCMvhJw7is4UO4N2O1/
-	 c9BtiRHLMkPPAhJe1rbulU3HwkOVUs+JbAi4pmNhfkMLLRGQYLAJHSTKx/IkS2xKyQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797672257;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=shXAbjL3IhsndeNlkmARx2P6LaKEfRzXS738uPCuLKc=;
+	b=FxMTRurFu5JMnELjMXOgxN8cR5C9QvyK1alMcLjhmf/YUQ6XGdJ7oXAzV3gv38jQpR16
+	 O1bdtsK8zm8F+0rX2O6MfuHz7R8d3cKymWrZa+d+/FpzfzUsD4blSk0SD7SL1zQDURXHu
+	 CeDoK8Rtoh13jDMVlFkf5sR5VmDgw7gc0SvwiGXNhyrsFcBtGur3E7I+BidzO5ugQ+Odu
+	 k+oLUv4hwlrDIpyTlNb1QRejPESQAG3J/5MVig4pgbjtn4TcnNDnKREEenzOlo2zxHtQq
+	 5GMqyeDU14vrlQMCQW5ODEAEfLbQhlOBtUQeHmpiHzDLDFvXzSuldYuChvcZOdbB7UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=U296JWWF;
-	arc=none smtp.remote-ip=115.124.28.122
-Received: from out28-122.mail.aliyun.com (out28-122.mail.aliyun.com [115.124.28.122])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=gso6dVtW;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NxuTaJc+;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D30606A32F;
-	Sat, 19 Dec 2026 09:22:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45D30606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB9D606A32F;
+	Sat, 19 Dec 2026 09:24:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB9D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=U296JWWF
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797672129; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=DgRzsUazZNIJYDY2/6Xc33E9vjFOY+cUWXU+BgTPim8=;
-	b=U296JWWFzTWT8Uv2Nxq0anLndH0ONElj1S7DP3dxNQ7k/e9q6fuxmfqf5X0FIZrWy3/GXJRyPmvHeYObRlounxCZSBN/2/oK7rRqny/EPgSqHLP4wvVNtUWEw9n1smER2kCsQ3xMRe12rfa7BucQgAYVYt23hV/w/c7uQrUYDXM=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07467701|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00475914-0.00167823-0.993563;FP=8653621460350863281|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kRZbfWI_1797672127;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRZbfWI_1797672127 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 17:22:08 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>
-Cc: Liu Chao <liuc63@xiaopeng.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	Arun Murthy <arun.murthy@stericsson.com>,
-	Anton Vorontsov <anton.vorontsov@linaro.org>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] power: supply: ab8500_charger: read the notifier payload after checking it
-Date: Sat, 19 Dec 2026 17:22:07 +0800
-Message-ID: <20261219092207.2037575-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=gso6dVtW;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NxuTaJc+
+Date: Sat, 19 Dec 2026 10:24:08 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797672253;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=shXAbjL3IhsndeNlkmARx2P6LaKEfRzXS738uPCuLKc=;
+	b=gso6dVtW1r66p9zfT2XLsXN510vzMZQiugX+jQHy8WWmfCWem0i6zf97w09FCG1KfBiZ6J
+	zRED7JrfaEmp8yxTizu5r8XfRXkvaUTqaDv/vBOA2yqQ/V7OWY9Et7uJalTwa0xBYvGlqC
+	UoCs0BNHzptP5HMTX1/9BqN5oM3RfKEsrnsEjiy4OLhD6zc9OaaYPeomI+YFfHrIouLcgt
+	bA4rUDprQyOtN9eK6/jK6ZwD7RAO2RmvurOtEn1+fktKKigm8PjdBe9+uDFsUNNDIgoYAt
+	h5t8cUd8g4ExadBlEsv6AcdePDs3Y1b6b5v9MLfxyj/qyHhe6CnxZ87+Bt6weA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797672253;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=shXAbjL3IhsndeNlkmARx2P6LaKEfRzXS738uPCuLKc=;
+	b=NxuTaJc+JnOWpBfPCJRSB4qvAq7F4K7ScOgkiuIB0NGZN8FJS5lrb5JG5vtc1nl3b/mlPA
+	XkM8zbZRMD//h1CA==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+	Avi Weiss <thnkslprpt@gmail.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] timekeeping: Validate the offset for auxiliary clocks as
+ timespec64
+Message-ID: <20261219102345-ae170b7c-213f-427b-afcd-20ad1455e948@linutronix.de>
+References: <20261218-timekeeping-aux-inject-offset-v1-1-4dcfd1140947@linutronix.de>
+ <CAGEkeHe7R9kD6pDKX4pEEhGbER6BSbBz0wyo9UOskhCYoRG91A@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,64 +76,24 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAGEkeHe7R9kD6pDKX4pEEhGbER6BSbBz0wyo9UOskhCYoRG91A@mail.gmail.com>
 
-ab8500_charger_usb_notifier_call() takes the current of the USB link from
-the payload of the notification before it knows which notification it is
-handling:
+On Fri, Dec 18, 2026 at 02:37:02PM -0800, Hungyu Lin wrote:
+> On Fri, Dec 18, 2026 at 3:38 AM Thomas Weißschuh
+> <thomas.weissschuh@linutronix.de> wrote:
+> [...]
+> > +               if (timespec64_compare(&aux_to_monotonic, ts) > 0 ||
+> > +                   !timespec64_valid_settod(&tmp)) {
+> 
+> I tried phc2sys syncing a freshly enabled CLOCK_AUX0 to a PHC that
+> was created after it, and the first step back now gets EINVAL. Since
+> timespec64_valid_settod() already rejects a negative tmp, could the
+> compare be dropped, or am I missing something?
 
-	unsigned mA = *((unsigned *)power);
+You are right, thanks, I'll drop that for v2.
 
-	if (event != USB_EVENT_VBUS) {
-		dev_dbg(di->dev, "not a standard host, returning\n");
-		return NOTIFY_DONE;
-	}
 
-Only the VBUS notification is supposed to carry a pointer to that value.
-The paired ab8500 PHY passes &ab->vbus_draw, a valid unsigned pointer,
-for every event, so the dereference is safe on the standard ux500 setup.
-However, each PHY has its own private notifier chain, and the charger
-binds to whichever PHY usb_get_phy(USB_PHY_TYPE_USB2) returns. If that is
-a different PHY, the payload is not guaranteed: phy-generic, for example,
-passes otg->gadget, which may be NULL or may not point to an unsigned int
-at all. Reading the payload before checking the event violates the
-notifier contract and is a latent hazard in that case.
-
-Read the value after the event has been checked, and ignore a
-notification that carries no payload.
-
-Fixes: 84edbeeab67c ("ab8500-charger: AB8500 charger driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/power/supply/ab8500_charger.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/power/supply/ab8500_charger.c b/drivers/power/supply/ab8500_charger.c
-index ff38254d06ef..74bde17bb4e0 100644
---- a/drivers/power/supply/ab8500_charger.c
-+++ b/drivers/power/supply/ab8500_charger.c
-@@ -3202,13 +3202,18 @@ static int ab8500_charger_usb_notifier_call(struct notifier_block *nb,
- 	 * Fix the PHY driver to properly notify the desired current.
- 	 * Also broadcast microampere and not milliampere.
- 	 */
--	unsigned mA = *((unsigned *)power);
-+	unsigned int mA;
- 
- 	if (event != USB_EVENT_VBUS) {
- 		dev_dbg(di->dev, "not a standard host, returning\n");
- 		return NOTIFY_DONE;
- 	}
- 
-+	if (!power)
-+		return NOTIFY_DONE;
-+
-+	mA = *((unsigned int *)power);
-+
- 	/* TODO: State is fabricate  here. See if charger really needs USB
- 	 * state or if mA is enough
- 	 */
--- 
-2.50.1
-
+Thomas
