@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797651253;
-	b=NRsHNjfq1piCSwG4EaN+BxspG5pn1lOiJMUfi//tu7HrZmUxIYG+9c3DSzfrgz/PPJRb
-	 GTuVgIHZUQ4wGZ2b017HtVRlcndruT1QEneRARzgSEJgs/72iAofZESOdIh6Rbk58wHTY
-	 svBYbp42fem8uoDfGbK/nPuKv3y4bVmfxtARMCrfPNQsF+7QIQFHsL3EecrAmSW8FI7ze
-	 /XSbwTYjvqkd0IyZIkItF3iEuOtfr736GJofaiNKiP1UIN+dp5tf+htNPDoVO8S0PRB6Q
-	 QNtcApZ33esNqQ1B/kxt1LzoOhCSp018xDBKqT6nWScjvxsb6zQksFph1wJSVlz42cQ==
+	t=1797651687;
+	b=LKPzfjqqkziUOhS5TASB5efTlrP5fqqGCdAQNgqyKXepIDgzXozZn/U5ZvYgyJD9F5Zs
+	 4vmBtFyjCvYmNx5rDcQhIICERl9ncKTK4dvBcj0U3bflPn8/0gPhdcrfqheTBm+1poxyQ
+	 Eopk2rKzkZTKdaSf/wCyhYphg6dmmDSXRVT3n+ifONASZ7JYwHZ+GgrbvqiP4r12U5h1m
+	 IDF9x0jDIU9INvo7YB2aolijPozPHO2Ea6Y5cvkJL9GW8Sqwz4xB93T3hv1qFfcJdEuJe
+	 CN0Lm76kmZK1vItUPGJGxKjGQzyXF0a6oDnXh1iHccOMuSkZHDIiDODtINLRV+Hw+nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797651253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797651687;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-ID:In-Reply-To:References:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=i11ulVLwcDZfimJYOUs+EHRiwR1ONNNLJ5EBljEkDHc=;
-	b=qXzRA/qLv1a8L3jw8K9N02s73e5KoohsG8gWoUbh8kIiY0dthYfMqJLq53Y9ZvGBTCFY
-	 hVVpHDzK9FEYFpyjujTVpJ/Ds+Zu9fQ7Nr1OLMxSgEDZeMUCZRLO8yjpEbl053UTqXMzw
-	 F9Q/wU26E47Okyp3V/sidtQWQaPYZrCoq2oJ+cSmYvJ9GriI02gX8Bh8KyrlLsvV6ging
-	 JN91yGHqR6juMyBU/Vlqg0a7s+TzpBeWE/3tfJxTsZwTPkkBnF7MTfKZHMtUZJJEyzoRw
-	 YanrMtF4drTcz9ELov7/s87PLLMEDV5Zu12QdrmTuNdjJ2XNJtF/q+f6XizACxrts3w==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=u1EvRlFsCjm//WcRG4sVOwelJlCc8Ik5zVwfHP5L7AM=;
+	b=iNJnguOOIEkH3aoLSCQF1zFoHIAsj58TYavF2h7sO0xIs8V9iPmPGd0O+gNIHltH4JRZ
+	 liELQwzMPkM15P/0E/LniUH3muHxGwbVnjkuuJWlGXZ1Jo8ouYYBB+vun6G9KtPsQxRO0
+	 lGlEA4jDD5KjMHmNdxSIHILlJYnoVLHqMv4UJDL9Z1OGq6DjtbBC4A+yLzI7zJXC5KFna
+	 2CtZf4e/1B0qTsSxJqhhprsbtJIszVbCQz6gWcEjUd81nEP0fiu4H5TVeLsNMFagooSm0
+	 z53HwktYBlvYw/RhbfSahrFeZqS47ABlMAEiaTVxhg0kQqfxrYZ21tZTpnZo448HBNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o5iVbbsA;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNFbTEvT;
+	arc=none smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E341606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 03:34:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E341606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10186606A684
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 03:41:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10186606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o5iVbbsA
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1b324c772so1406641a12.2
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 19:34:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iNFbTEvT
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4e04eda5aso19993437b3.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 19:41:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797651253; x=1798256053; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :references:in-reply-to:message-id:date:subject:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=i11ulVLwcDZfimJYOUs+EHRiwR1ONNNLJ5EBljEkDHc=;
-        b=o5iVbbsAnjnX9W6al3IAeRQnIwXy8wPXMQ4i8UcW7f3h4YNIRbEYZgw+QYoKvPEpS4
-         9Cm/ciSIfwhXG0fOfkwyWpVy4wZWoKl6XtUfzOLBBtB6U6HvxwB/TX+61k3uOiKzDJpP
-         omyHVeGX0CUdd1oi1zy9QLxCW203Mfc3Luk8GTZYkU4cdXKGOrX8OXOPFDrV2nhuNfRT
-         Jv7chQS8uboWDNT0zAXK6HdhCgh2kmbCxhhkmBmZEchsYeIdN4QEr5E7/va4C2vcYnnT
-         Jxq9aO87MLhAfBEaGF20LDv+zpgOBorl/TlFYjFBcyv/Chc5pd7HYK1MVyElKj5r5eUZ
-         r6qw==
+        d=gmail.com; s=20260707; t=1797651681; x=1798256481; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=u1EvRlFsCjm//WcRG4sVOwelJlCc8Ik5zVwfHP5L7AM=;
+        b=iNFbTEvTNk/a8LI/Nc8u1y5h+UOI+8frNHMJQ4LTTZIZABRPmuc/PiLK/66fFKwxpN
+         M9DgiGtCO2ZNgeSnU7LXOZSgGyei+u+eLI1LNF0jgkJlTk1wBF85Z3/Sx9pF2gh5nkEt
+         J66uuNjppWENkqMWFVlEGlpjCKYmBW12ooi7rvS638OCRkYterLnHkFe0ggSVmqLuL5g
+         JCtJzSei8PQutMfUYbMfIICx1UWPkeVTGHxuqLTODVbEaighhtRn+4jTWHXONE7IdroT
+         X7wOAVLhsHiB8qqRqcq22WtpUi1Xfmu7F+zkuhIbWy/zigOua4EYGkezAwlyKRK7HOmo
+         yLhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797651253; x=1798256053;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :references:in-reply-to:message-id:date:subject:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i11ulVLwcDZfimJYOUs+EHRiwR1ONNNLJ5EBljEkDHc=;
-        b=reYDGF4gmPCXVUDI9iJt4ndhFhT/+HtD/SAkMm3lEbofx+phPRQR8zccipFZAXwG32
-         rYIdDCIFarLrccWL1P2KAcsBg9MdXIDPR7Oz+UeSgHnQe84UlOszwBLxWWgMN9NnPdEz
-         YNp5TovETKmjUlXOLfcn3CptFOib5fEnms+5NRc2cXrrUhaW6a9iIul3vJu9nWdZQQrw
-         bBHwdjb5H1ZS1W9KegH7Ti+JqIbCa2HYWShCjnrN5pn6c8THYiCcw0/a1LWgKVVO/UoA
-         IobP84F7FQiKYHinY1utRDU9xDB48FdP2dSTt6rkn0MWtxN/r+8VAAhbINNnunDCTZWV
-         YkZQ==
-X-Gm-Message-State: AB4q+uGjl0Li1tK3YwQkM+hnkUOU12kP8DWqXNVBVKFCQTxLI+IDBnln
-	INqhZ0CTmkRgxMTfRDqrtc9EAbN5gUBebmXKRIsA+6OOob+7dupHkVKROfIpX9nx45o=
-X-Gm-Gg: AZFdTZclbPW2dgmJrZJtR8CuRIoy85X7/eFoPEK1S1FyISgm/Aa1C7aTsmgQEckRgLc
-	Jk2aVHU5p0nKukTg0zPEYGDiOLK1dRwWRKXXVPMZewNt68ycKHH7wgRGnprZwakS+BjLZLIGRO4
-	qxLvwDvlFWx8kLdzWaJUy6NGxRHnBFuHQhrBnobkKfkxuFhVUNnDyHb9lqvXFyD8TDbzPrHUKCs
-	HZGIPzy/6wS89/zvIaGPLUxxWCkBCBdh6paKk85zxNbQ5cOTZcf2hBTA9gdPESdOUdXUrIBvRC6
-	0VsymaQsgJc7pqFm3ZmhHIoUYGS4XieRBEOZMZNqvrtlMfPfs2PoJgXqEHeM/IiO3VexhIPhYz3
-	sTv3vZDyQlXPJdkfnuzt8S4J16iOPwnvi9jxVSifljM8EBa1S04R7EjXBIRTy4Udctcwq3gG0Rd
-	Wezdi1DqsdllezL1P/ZE8DWqtFIIXDIz+BOgy1J2totJIirrUF51zHciflBzFMllyn7M2PWsO/E
-	XUGeoKCimItNTIQNvNo8JNwfxSXhQIhgida8rMGDRZvuocOWLnJeAU8Nw4/16tGJlnuotOqk5sI
-	2SSGkgbHMxGTO7tBzquNoU2Ew7O0S7NyBNNN8jbBQcu/dVzTywIxhc7Y4WqmduPeOCxKm/ZCnny
-	caM+/RazTkIXjeOpT94L9yEs0ZEUZ8rznHAw8ML+TCXHgJHApxHb6xO/0q9Q1ejqSyreQYjY7/E
-	S6ZWjkgCwFxoZO53NqcDYLtmOjvw7f
-X-Received: by 2002:a17:90b:1350:b0:3b9:90f1:d78f with SMTP id 98e67ed59e1d1-3b9b3ad7da9mr530013a91.29.1797651252574;
-        Fri, 18 Dec 2026 19:34:12 -0800 (PST)
-Received: from [10.1.1.107] ([20.57.133.144])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b087401bsm778284a91.8.2026.12.18.19.34.12
+        d=1e100.net; s=20260707; t=1797651681; x=1798256481;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u1EvRlFsCjm//WcRG4sVOwelJlCc8Ik5zVwfHP5L7AM=;
+        b=tJuqHid4Yq1VzGj/kvHoIxuSUVl3x3Xbvr5GR3QVE4Mgk+TJWWFsCZp0Vl/rPLBssd
+         b/4bm3cen+C9KuHU0tVik0f31Vh8Pn6G6yDz6YVxR606xAdCjWdf6jd+MgI6awTcea0M
+         0j7oax5UI6jyf6Rm5PeE0oGjYr89yHJQOQ9yF1XOGcJuAZPOf4ThAB0lkx2tuk/v6U7L
+         9DiTyskgi23oyk2t4sxZZ/p16tEjaIgNtdYBBXAg9bad5ymrRV+swcycI18q0NZnLCSV
+         A4GCauehmDdT4DweprwQ/ababw1wmjU6XBnViJWMUQscYLXnMblJwcHm3t2rJSX/3T3g
+         nlig==
+X-Forwarded-Encrypted: i=1; AL+hErGvEMtG7QlCIvCnQJq8DXN0YRJxylLhDpIg0YKhrABWmySI56Elw5rrfDsVZhiVJZvoAOhER/I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9qi62XHPH6t9LvzJ5Mke1JI9pCuNCPdq/PN4SMOtvc/qWy8e8
+	HNF2UuOvEkCnBNuM5VT2PrhgfjPO4AGWgACCQtSJo+kbYQSyjqPXrpxo
+X-Gm-Gg: AZFdTZec+plB/RdUedRZmKJ/3ulZ3y5lrPT1prcSZcSUHBu6GQrmvi5VCvaGBsjFLWi
+	iplVfsFyGJp643hK/uzb7kbrfjn0Tl7bHdp2us+cY2NXG/EFbfCKBeWaV1YyrePQ1Wac43+nZ9B
+	u2YPnuvmmmkd95rv/IHYtBFgplPTT/HMMsQ640ZjR7OsBZamAZq2s9ZqTXD2zJUymrpTXUnhgoe
+	MCH3eTHxnuxcOApR5PP9Aq4p/4pyhK9VLIOIsMSOOryNgVrTL5OxG6Kv7SQCAIJ2oO5I7z3HTyP
+	JD37PfhaULAng9xeJmO+hvBJQXfQlpz81MlVEJjoKk3vAXdFNvHi9Sm2Cl5wCfNbln0D4Gnedf9
+	o4geaA3Z3Gxu134twfXKcQK2TTYzMbQGcdQITUGJ7EpkDlsErGx8kIJEj7TFXznPzi/tNYtwqAT
+	vk6/ySo3kpQltVPjp5F3oOh+cXrijHP33WX2ssiVxegcBn76Z8c/ESy2cA5A/ZHtRIafatkYDn2
+	JaVdvj92JtA1h1wRrmeop/0B19XEyS9nCoBaoNDxIkoU7TF4s0hcny0YHPFLLFILcb7F3/+gokI
+	+ivi6kxhShT2bn1KznWrnGtgGlXALJKsqKOBYyjrh64i9MHKgzBuSZ+dBf+s3SevRvs=
+X-Received: by 2002:a05:690c:31c:b0:8b5:b0f8:7d2 with SMTP id 00721157ae682-8b8e33a4129mr2695357b3.28.1797651680870;
+        Fri, 18 Dec 2026 19:41:20 -0800 (PST)
+Received: from LinuxMachine.tail28ac97.ts.net ([2600:1700:42df:781f::1005])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fd4asm3961977b3.5.2026.12.18.19.41.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 19:34:12 -0800 (PST)
-From: Yang Luohan <ylh440104@gmail.com>
-Subject:
- [PATCH v3 4/4] md/raid0: validate device count before allocating devlist
-Date: Sat, 19 Dec 2026 03:34:11 +0000
-Message-ID: <20261219-raid0-v3-4@ylh440104.gmail.com>
-In-Reply-To: <20261219-raid0-cover-v3@ylh440104.gmail.com>
-References: <20261219-raid0-cover-v3@ylh440104.gmail.com>
-To: stable@vger.kernel.org
-Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>,
- Yu Kuai <yukuai3@huawei.com>, Sasha Levin <sashal@kernel.org>,
- Markus Elfring <Markus.Elfring@web.de>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+        Fri, 18 Dec 2026 19:41:20 -0800 (PST)
+From: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	John Garry <john.garry@linux.dev>,
+	Jason Yan <yanaijie@huawei.com>,
+	Mikael Pettersson <mikpelinux@gmail.com>,
+	Tejun Heo <tj@kernel.org>,
+	Frank Vladmir MacBride III <frankvmacbride@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ata: libata: move ATA_FLAG_SAS_HOST out of driver-reserved bits
+Date: Fri, 18 Dec 2026 22:41:11 -0500
+Message-ID: <20261219034111.2047470-1-frankvmacbride@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,73 +102,269 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Chandradhar Kumar <chandradhar.2003@gmail.com>
+Bits 24 to 31 of ap->flags are reserved for flags that are private to
+the low-level drivers, but ATA_FLAG_SAS_HOST, which marks the ports
+that libsas creates, is defined as bit 24. Three drivers use that bit
+for a flag of their own:
 
-commit cf5963d6781ddee4c59a61debc459fcc7580f7b6 upstream.
+  sata_sil24    SIL24_FLAG_PCIX_IRQ_WOC  SiI3124 in PCI-X mode
+  sata_promise  PDC_FLAG_GEN_II          second generation controllers
+  sata_svw      K2_FLAG_SATA_8_PORTS     8-port controllers
 
-create_strip_zones() allocates conf->devlist based on mddev->raid_disks
-before verifying that the number of devices matches raid_disks. Move the
-existing device count validation before allocation to reject invalid
-configurations before attempting a potentially excessive allocation.
+libata therefore treats the ports of these controllers as SAS ports:
 
-Fixes: 078d1d8e688d ("md/raid0: use kvzalloc/kvfree for strip_zone and devlis=
-t allocations")
-Reported-by: syzbot+a32ff75e417c0f49a8e9@syzkaller.appspotmail.com
-Closes: https://syzbot.org/bug?extid=3Da32ff75e417c0f49a8e9
-Signed-off-by: Chandradhar Kumar <chandradhar.2003@gmail.com>
-Link: https://patch.msgid.link/20260907132936.6677-1-chandradhar.2003@gmail.c=
-om
-Signed-off-by: Yu Kuai <yukuai@fygo.io>
-Signed-off-by: Yang Luohan <ylh440104@gmail.com>
+ - ata_scsi_port_error_handler() does not queue ap->hotplug_task, so a
+   device that is attached after the port has been probed gets no SCSI
+   device, and a device that is detached is not removed.
+
+ - ata_tport_add() registers the port with ata_port_sas_type, which has
+   no power management operations.
+
+ - ata_scsi_qc_new() takes the qc tag from the budget token of the SCSI
+   command instead of the tag of its request.
+
+The last point breaks sata_sil24 with a port multiplier. A budget token
+is unique per SCSI device only, while the tag selects the qc in
+ap->qcmd[] and the command slot of the controller, and both of these
+belong to the port. When two devices behind the multiplier have
+commands outstanding, the second command can be given the tag of the
+first. ata_qc_reinit() then wipes a qc that is in flight, and
+sil24_qc_prep() rewrites the PRB and the SGEs of a command slot that
+the controller is still executing. sata_promise and sata_svw have a
+queue depth of 1, so both values are always 0 there and only the first
+two points apply to them.
+
+On a Mac Pro 5,1 with two SiI3124 controllers in PCI-X mode and SiI3726
+port multipliers with five disks each, the disks cannot be used. With
+v7.4-rc7, reading from the five disks of one multiplier at the same
+time gives (excerpt):
+
+  ata11.03: exception Emask 0x2 SAct 0x100d602 SErr 0x0 action 0x6 frozen
+  ata11.03: irq_stat 0x00060002, ran out of SGEs while reading
+  ata11.03: failed command: READ FPDMA QUEUED
+  ata11: controller in dubious state, performing PORT_RST
+  WARNING: drivers/ata/libata-eh.c:4113 at ata_eh_finish+0xf8/0x110, CPU#10: scsi_eh_11/1895
+  sd 11:2:0:0: [sdh] tag#13 FAILED Result: hostbyte=DID_TIME_OUT driverbyte=DRIVER_OK cmd_age=34s
+  I/O error, dev sdh, sector 2511544704 op 0x0:(READ) flags 0x800 phys_seg 64 prio class 2
+  WARNING: drivers/ata/libata-core.c:5299 at ata_qc_issue+0x34c/0x3a0, CPU#10: kworker/10:1H/684
+  DMAR: [DMA Write NO_PASID] Request device [0000:08:00.0] fault addr 0xffb40000 [fault reason 0x05] PTE Write access is not set
+
+A trace of ata_qc_issue and ata_qc_complete_* shows the first command
+that is issued with a tag which another device of the port still holds
+88 ms after the reads start, and 57 such commands before the port stops
+making progress. Most reads fail or never return, and three completed
+without an error with wrong data. A disk that is powered on after the
+driver has been loaded is identified by libata, but no SCSI device is
+created for it. With a distribution kernel (Ubuntu 6.8.0-155) the same
+failure starts during boot, as soon as the disks have been attached.
+
+With this patch on the same machine and kernel, two runs issued 166,280
+commands to the SiI3124 ports, with five disks on one port and, in the
+second run, ten disks on two ports. All 31 tags were in use and no tag
+was held by two devices at once. No read failed or returned other data
+than in a reference run, there was no warning and no DMAR fault, and
+powering an enclosure on and off added and removed its five disks.
+
+ATA_FLAG_SAS_HOST was added as bit 25 by commit 5067c0469c64 ("ata: Add
+a new flag to destinguish sas controller"), where it already shared a
+bit with PDC_FLAG_SATA_PATA and K2_FLAG_NO_ATAPI_DMA, and it became
+bit 24 in merge commit a1480a166dd5 ("Merge branch 'for-4.1' of
+git://git.kernel.org/pub/scm/linux/kernel/git/tj/libata"). At that time
+it only selected the tag allocator, and both allocators handed out tags
+that were unique per port. The hotplug check was added by commit
+6f54120e17e3 ("ata: do not schedule hot plug if it is a sas host"), the
+port type by commit 75e2bd5f1ede ("ata: libata-core: Do not register PM
+operations for SAS ports") and the budget token by commit 4f1a22ee7b57
+("libata: Improve ATA queued command allocation"), which is where the
+tag collisions start.
+
+Move ATA_FLAG_SAS_HOST to bit 3, which has been unused since commit
+3696df309971 ("libata: remove ATA_FLAG_MMIO"), and leave the driver
+flags where they are. libsas sets the flag and libata tests it by name
+only, so nothing changes for SAS ports.
+
+The collision was found with an LLM-based coding assistant while the
+failure above was being debugged. How it was used is described below
+the cut line.
+
+Fixes: 5067c0469c64 ("ata: Add a new flag to destinguish sas controller")
+Fixes: 4f1a22ee7b57 ("libata: Improve ATA queued command allocation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Frank Vladmir MacBride III <frankvmacbride@gmail.com>
 ---
- drivers/md/raid0.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
-index cdfc7e8..6ee2e00 100644
---- a/drivers/md/raid0.c
-+++ b/drivers/md/raid0.c
-@@ -75,7 +75,10 @@ static int create_strip_zones(struct mddev *mddev, struct =
-r0conf **private_conf)
- 	*private_conf =3D ERR_PTR(-ENOMEM);
- 	if (!conf)
- 		return -ENOMEM;
-+
-+	cnt =3D 0;
- 	rdev_for_each(rdev1, mddev) {
-+		cnt++;
- 		pr_debug("md/raid0:%s: looking at %pg\n",
- 			 mdname(mddev),
- 			 rdev1->bdev);
-@@ -138,6 +141,13 @@ static int create_strip_zones(struct mddev *mddev, struc=
-t r0conf **private_conf)
- 		goto abort;
- 	}
-=20
-+	if (cnt !=3D mddev->raid_disks) {
-+		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
-+			mdname(mddev), cnt, mddev->raid_disks);
-+		err =3D -EINVAL;
-+		goto abort;
-+	}
-+
- 	err =3D -ENOMEM;
- 	conf->strip_zone =3D kvcalloc(conf->nr_strip_zones,
- 				   sizeof(struct strip_zone),
-@@ -197,11 +207,6 @@ static int create_strip_zones(struct mddev *mddev, struc=
-t r0conf **private_conf)
- 			smallest =3D rdev1;
- 		cnt++;
- 	}
--	if (cnt !=3D mddev->raid_disks) {
--		pr_warn("md/raid0:%s: too few disks (%d of %d) - aborting!\n",
--			mdname(mddev), cnt, mddev->raid_disks);
--		goto abort;
--	}
- 	zone->nb_dev =3D cnt;
- 	zone->zone_end =3D smallest->sectors * cnt;
-=20
---=20
-2.43.0
+Notes:
+    Testing
+    
+    v7.4-rc7 on the Mac Pro described above. Three kernels were built from
+    the same tree, the same .config (Ubuntu's 6.8.0-155 configuration
+    carried forward) and the same compiler, and were started with the same
+    command line, with the IOMMU at its default (on, translated, lazy
+    flush):
+    
+      A  v7.4-rc7 unmodified
+      B  v7.4-rc7 with only SIL24_FLAG_PCIX_IRQ_WOC moved to bit 25
+      C  v7.4-rc7 with this patch and the unmodified driver
+    
+    One run: start the kernel, stop udev, load sata_sil24 with tracing on,
+    set the disks read-only. Read eight 128 MiB regions of each of the five
+    disks behind one SiI3726 with direct I/O, one disk at a time, then all
+    five disks at once (40 readers on one port), twice. Power on a second
+    enclosure on the other controller, read all ten disks at once, power it
+    off again. The SHA-256 of every region is compared between the phases
+    and with a reference run on the distribution kernel (Ubuntu 6.8.0-155
+    with the change of B as an out-of-tree module). The ata_qc_issue and
+    ata_qc_complete_* events are checked for a tag that is issued to one
+    device of a port while another device of that port still holds it.
+    
+                           A         B         C run 1   C run 2
+      disks read           5         10        5         10
+      commands, SiI ports  25,441    103,633   62,668    103,612
+      tag held twice       57        0         0         0
+      reads                120       200       120       200
+      failed with EIO      59        0         0         0
+      never returned       15        0         0         0
+      wrong data, no error 3         0         0         0
+      WARNING              5         0         0         0
+      DMAR faults logged   34        0         0         0
+      disks added on       (2)       5 of 5    (1)       5 of 5
+        power-on
+      disks removed on     -         5 of 5    -         5 of 5
+        power-off
+    
+      (1) The enclosure was switched on after the script had stopped
+          waiting for it. The five disks were added; the ten-disk read and
+          the power-off check did not happen in that run.
+      (2) The enclosure was switched on 21 minutes after the script had
+          ended, in the same boot. libata identified the five devices
+          ("configured for UDMA/100"), but no SCSI device was created;
+          there was still none about 100 seconds later, when the state
+          was recorded.
+    
+    In A the phase with one disk at a time was clean. The collisions began
+    88 ms into the first phase with five disks. After the errors the reads
+    on four of the five disks stalled with no command outstanding
+    (device_blocked 1, device_busy 0, host_busy 0) until the script's time
+    limit, and the machine had to be power-cycled. B and C run 2 used all 31
+    tags of both ports, C run 1 those of the port it read.
+    
+    In B and C the only error messages from libata were two "failed to
+    IDENTIFY" for the first disk of the second enclosure while it was
+    spinning up (the third attempt succeeded) and, after that enclosure had
+    been powered off, those of its port multiplier going away ("failed to
+    read SCR 1", "qc timeout after 3000 msecs (cmd 0xe4)", "PMP
+    revalidation failed", "failed to recover PMP after 5 tries, giving
+    up").
+    
+    The DMAR faults (34 logged, tens of thousands rate-limited) all came
+    from the controller whose port had the collisions, and none came before
+    the first collision. B, C and the distribution kernel had none with the
+    same IOMMU settings, so I take them to be a consequence of the reused
+    command slots and not a separate problem.
+    
+    The failure was first seen on Ubuntu 6.8.0-155 (four failing runs),
+    and the machine has been running that kernel with the change of B as an
+    out-of-tree module since 2026-12-16, with 15 disks behind three port
+    multipliers. I can send the logs and the trace analysis of all runs.
+    
+    Not tested: sata_promise and sata_svw (no hardware; their case is from
+    reading the code), suspend/resume, and writes (the tests were read-only
+    on purpose). A libsas HBA with a SATA device was not tested either: the
+    machine has a pm80xx HBA, but nothing is attached to it. For that path
+    I only checked the generated code: sas_ata_init() sets the new bit and
+    ata_scsi_port_error_handler() tests the same one.
+    
+    Build checks, on libata for-next (83264369f1ff) with gcc 15.2: x86_64
+    allmodconfig, x86_64 defconfig with the drivers built in, i386
+    allmodconfig and x86_64 without CONFIG_PM and CONFIG_SATA_PMP, W=1, no
+    warnings; sparse output unchanged. With x86_64 allmodconfig, the only
+    objects under drivers/ata and drivers/scsi whose code changes are
+    libata-eh.o, libata-scsi.o, libata-transport.o and sas_ata.o, by the one
+    instruction that tests or sets the bit; all low-level drivers are
+    byte-identical.
+    
+    Stable: the hunk applies with offsets to 7.3.y, 6.18.y, 6.12.y, 6.6.y
+    and 6.1.y, and bit 3 is unused in all of them. Tag collisions need
+    4f1a22ee7b57 (v5.19); the hotplug part goes back to v4.16.
+    
+    Earlier discussion: the reservation was raised on linux-ide in April
+    2015, when ATA_FLAG_LOWTAG sat on bit 24, and ATA_FLAG_SAS_HOST was
+    named there as well:
+      https://lore.kernel.org/linux-ide/5528007D.1080703@cogentembedded.com/
+      https://lore.kernel.org/linux-ide/20150413152917.GE2596@htj.duckdns.org/
+    The pull request for 4.1 proposed to resolve the libata.h conflict with
+    ATA_FLAG_SAS_HOST = (1 << 25); the merge has (1 << 24):
+      https://lore.kernel.org/linux-ide/20150413153902.GF2596@htj.duckdns.org/
+    I found no report of this failure and no patch for it on the list.
+    
+    A build-time check that no ATA_FLAG_* reaches bit 24 would keep this
+    from coming back. I left it out to keep the fix small; I can send it as
+    a separate patch if you want it.
+    
+    Use of an AI coding assistant (Documentation/process/generated-content.rst)
+    
+    - Tool: Claude Code (Anthropic), model claude-fable-5-2, in two sessions
+      on 2026-12-16 and 2026-12-17. Earlier troubleshooting of the machine
+      with ChatGPT and OpenAI Codex did not find the cause and no part of
+      the patch comes from it.
+    - What it did: it found the bit collision while reading the kernel logs
+      of the failing machine against the libata and sata_sil24 source,
+      traced how the tag is chosen, searched the tree and the stable
+      branches for other users of the bits, wrote the one-line change and
+      the first draft of this changelog, ran the builds, the object
+      comparison, sparse and checkpatch, and wrote and ran the test scripts
+      on my machine under my supervision.
+    - Prompts, in summary: first "find out why the disks behind these port
+      multipliers fail on this Mac Pro"; then "prepare an upstream fix that
+      moves ATA_FLAG_SAS_HOST rather than the driver flag, check the
+      diagnosis independently, audit the flag users, and compare an
+      unmodified kernel, the driver-side workaround and this patch on the
+      hardware".
+    
+    I initially approached this as a hardware problem, working with ChatGPT
+    to troubleshoot the individual components, swapping drives, testing
+    enclosures and isolating variables until I could consistently reproduce
+    the issue.
+    
+    I then handed the investigation off to Claude Code, which identified the
+    conflicting bit definitions in the SATA driver and libata SAS-host
+    flags. Claude prepared the proposed fix, and together we validated it
+    against the original configuration on my physical hardware. I performed
+    the necessary physical interventions and supervised the testing.
+    
+    This was a collaborative effort in which I directed the investigation
+    and provided the hardware environment, while Claude Code performed the
+    root-cause analysis, patch preparation and automated testing. I have
+    reviewed the change and the code paths it affects myself, and I take
+    responsibility for it.
+
+ include/linux/libata.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/linux/libata.h b/include/linux/libata.h
+index f2fd0899c195..14ded0369f12 100644
+--- a/include/linux/libata.h
++++ b/include/linux/libata.h
+@@ -229,6 +229,7 @@ enum {
+ 					    /* (doesn't imply presence) */
+ 	ATA_FLAG_SATA		= (1 << 1),
+ 	ATA_FLAG_NO_LPM		= (1 << 2), /* host not happy with LPM */
++	ATA_FLAG_SAS_HOST	= (1 << 3), /* SAS host */
+ 	ATA_FLAG_NO_LOG_PAGE	= (1 << 5), /* do not issue log page read */
+ 	ATA_FLAG_NO_ATAPI	= (1 << 6), /* No ATAPI support */
+ 	ATA_FLAG_PIO_DMA	= (1 << 7), /* PIO cmds via DMA */
+@@ -251,7 +252,6 @@ enum {
+ 	ATA_FLAG_SW_ACTIVITY	= (1 << 22), /* driver supports sw activity
+ 					      * led */
+ 	ATA_FLAG_NO_DIPM	= (1 << 23), /* host not happy with DIPM */
+-	ATA_FLAG_SAS_HOST	= (1 << 24), /* SAS host */
+ 
+ 	/* bits 24:31 of ap->flags are reserved for LLD specific flags */
+ 
+
+base-commit: 83264369f1ff6e6ae52d2fe3e9dda6d34a003b5d
+-- 
+2.53.0
 
