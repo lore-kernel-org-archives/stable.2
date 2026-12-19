@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797668903;
-	b=DELDo+33zi4OWlV4jSFaSwyZMldsuV20usCbWNNSsYVObKu0zovGa51Xm7+BN1fFeo5A
-	 hAnjxqPcPTMU3sFyN8hHiONDO4UwqDGzVL03Ll9ZIKl0SZiaLzw/3xkgCAt3dSE1BI8AN
-	 YgS+HDJt1yuI5MDkCF8hQXlG0y0++NiHo7oabWiKQwOAUD/uyUiOCHjbI9x2/aHTmuumN
-	 1vsG0eL54u7l+X422ZJm0uklD3Yaf/lca3pnDFI2YX23yLMg9xCt1o6uWfmzbGT1KTJAB
-	 H5k8ukgFukcYZV7V/wCJyWn9nEl3IbfJdaHgdKWvnRpQWmc9aFF0CNJxYgDvZZH4OBA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797668903;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797669034;
+	b=joEl4ihrUVBM5xBSKbGqiCelXMdIdFLVfBw/swNFzJYeH7Ml4iDlUBSGDTi39w1bVMrx
+	 YrFRF3vbPGEkL+uLeROYYkbI2f/WdDZntLV6hzudTxEYiCA71hPbd2KbiIKUJE35gqKVz
+	 7cBVHRhQw3fAL7wE4+Z980VQtKBggIg4LoG3zVF7oy7gI1gJh0MhUZAJXg9yodducjn92
+	 5DoZdN8gy3Nrv/g8GmHsmaVjKr6toikNHxPyvJf2ayl/OpuW/rJqa4BsPoHnH3Br5iOsp
+	 xg0dLMU536ocVaQg/+6tx8eyxCdaakws5rSI+RLCDp2XKkvi16e/i4EPeNy65+zPDtA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797669034;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ir502M1Lo9H0Eo2VqkY6VOHUIE4ej9UHRky0/hOU8HY=;
-	b=re6C8lOIi/lhNsb5cXxd/SfwRfuCF9v+dx+Kptw5Hnv4Ck2X5bu4gYxRy/JnDmquQ5wi
-	 f9fri6MgxFqL5jhtZyFNbSMk9pbss9imMo9fCFOgRWxcfng3V71JXB80D1ZXcfwfm2Skf
-	 DrzdRDSbLm5LdZ8JY3h1ZDW2yzSvRwjbhcnsicj5B7NDrIWB8q4AlCljWo6BsGaJmQf3V
-	 whisDLtdxlSn2ZSfOzHU5nbxU+z2WjFPJHJ7K6qk8uMFlYyhzwkZpKXCGiJuabwkRAQJp
-	 teKsGcy/3nYiYb7+rlGKe6qhtcw90jLgVprOj0C09mSolpOjMkO5PaoeqCILkWgZb8Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iV9rTnvoqHWB0FnBISgDZuWw03W1f9kUNK6NP0i4QFI=;
+	b=GD2rREzoQ/RFCzooYwF5zp7Thuonrt2n7UVuoQ+dV5j4VoJBubx6Xb71rxaUVR259W7Q
+	 IkbsNqMtqv38aTRZS8g0Q6bxNK8ekr1isPMPeOqMJ5Ddfdf6Ppe3n8lFZFmpQrgotgq/8
+	 l7QdNkdPY3ffH5DlnQMQpD8r7UfU8sbr7Ra7vRtqs5awof11N8Puh7Kwbif9kEUk8i+LK
+	 u6iY2EW2gNZ9G2Mv1SUZPu4Cv2wpOCdF+mQHnr/MecbsWwkEJt9s4O8DKPIRWFdumqkCH
+	 C0fjCT43I3VRovoHAt19M1JtCB93HbUiAM2miWan1Dgpr/LLmgTRqnFdiDGjcJtTuNg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U5ulL0qi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PFtTX/be";
+	arc=none smtp.remote-ip=74.125.227.134
+Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF7DF606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 08:28:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF7DF606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7246606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 08:30:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7246606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U5ulL0qi
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67db23d8892so2314287d50.2
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 00:28:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797668902; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Nf6p4PI8e4ClH9G37Q36VQ+iBmBX1tiLTB+S7nUpfvQSPP3BTuhZD30BrKwRhpGg2Y
-         izVKR2tM5/qo1CySjkIsjgrEwD3I7t8vSlCtodr4cO5HpbXs0pPti8ccD1bme6t5h1LH
-         DBN1h/aP7ag+5BoG5acSfk45oL061x0BH2msrApL1SKxsBlZ1MdynjJjXUaJmASckxl7
-         t3dRvm/ul1GEWe9AUKyYNNPUrMxihcO5R6jWiWsTwYwl78p8aDNNDdcIH+4O+rAEGob5
-         GG2O9GbQE8nqITTE5YiRI9rFHAuUSk1GJ41MEmKdtmnUP9fNm2lWSrwfliGj16s9lf1T
-         BCIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ir502M1Lo9H0Eo2VqkY6VOHUIE4ej9UHRky0/hOU8HY=;
-        fh=WnE9vdKTw44d/mGbnb9bZ7pQSDK09D/AZ54h1UGoWM0=;
-        b=Y4bBDw/lVRqwQKgf3rikL5nu+D8R/7N6Or8bsbc9ysB3qgd2i4fCeCb0Dn/E37lI1n
-         UaVXJfBDUb5ZAR3cDgMM423WGU4prRyxD5cAYzWpOcPVzY3xYxJI/4UNgmSLU7f/yskX
-         X4I3PnJ/OGPowQ8fk2NPlBoodSIK7BpHvHBjpwg03S0fWksoTvm/P+9BdiMFWbCtVhQ+
-         1Vs52VEbxioLVeckynDMfTPKL9nTdyuPZyhaeJhVAX8W9U1/E8y9Vu2Wkj0JnWkXm3T5
-         u/AREeITyqfbsnr85n9WHXHu62qjooN2tkddOybh9+TIT61Ne/Q6vBbH/QThBj6JYsBH
-         Ebuw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PFtTX/be
+Received: by mail-pj2-f6.google.com with SMTP id 98e67ed59e1d1-3b094d5f1b4so606197a91.0
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 00:30:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797668902; x=1798273702; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ir502M1Lo9H0Eo2VqkY6VOHUIE4ej9UHRky0/hOU8HY=;
-        b=U5ulL0qie8M+iL5RCRNaf0i/h5OspZdYBim8yEEmwYNoJW2V1Brqy8nFlTt5OWL0M/
-         oldGoLb+lOXSVcyPpRX+HvHQreYX8Mh6AeLAZf0bpAEvG06+gZOSnvi0Lt9dJGOfYBDq
-         OImvB9mPO1W15DIB+yEmJxPM3M1VR27qxHCFYOeANjl0cPGd78FIFQbLCZiUvekk9nHS
-         Rcja7x14ozPWU/6LzTRi5WFOJGhCMlzJA6tuWTjWPB/irXPsVO4XB6Ks7htLSGA06Avr
-         obEmF0ZEh5Qtrs3BndxFeeShRX0WnqArudLF3Y7WG8ZiPG3rVTH1alLi0Y26ZnNYzR3o
-         sRBA==
+        d=gmail.com; s=20260707; t=1797669033; x=1798273833; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iV9rTnvoqHWB0FnBISgDZuWw03W1f9kUNK6NP0i4QFI=;
+        b=PFtTX/beKd05f9+7QJHyqWoPm1LWf5CF1AU8exaRIMvXusESrRG3xUh3/pf0Sj1SOm
+         +7sPA+JDcuXmlp9LRpc01Q5Y5Jt4WfdYJsdrMNy/dyvkem8OwNrvmnDw2zuldW0mNbvA
+         fu0Px5uB8MdS0CKQEpasymudqjJnxKtPXP0EtS1yTzpnF5pcxlw4ArnB83nOfMz01+9x
+         djwI4WJaaBGjAmsdfrjNhI48lHnJ1VEd/PEXwALcIsEg4kb1nHoe8kE1+3hQ69SfTrFs
+         qnv1+6hm8HIeCYDt1bEDtPyDoHR/zITejtizlvtiZ8QPxfYv+la509uoe1weZE5htVQI
+         ljaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797668902; x=1798273702;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ir502M1Lo9H0Eo2VqkY6VOHUIE4ej9UHRky0/hOU8HY=;
-        b=S6UeNDm/LQTLYotsniCREyzMJKLysytESECK6HoyJcg8SEM9p5elysyc9spgm5QbbX
-         yghSjYobEiQTpctIO32fd0skZrR9MCXg9thmpCucPovplsq8B/zXVCZcKOdW6KQgzV/y
-         nr1aeOuAb7A6nZ4l2etRbKJH3Gl2oL3mjVrwwIxiIynKCBmOm9HuxsSoBBn3KZUgsizY
-         amJfP+Qoxzq8wuUPGyxxE8q4SGhV68Cw7sP0RPezYnySoulN2zXKqmZ8xfMfOwMPXOWE
-         nORnfbqVLbxv88bIhN39OaQBdse4PYzvi80uv0SxZH4mWAVcsNFPjrRXf9kn1nctvx2N
-         6ViA==
-X-Forwarded-Encrypted: i=1; AL+hErHH5wULz8LUd6QlyGGXJ8DnjCscaW4AISkyGQYiORf/rtM8RKqlPACZTQm3EQSe4JIYQxCuLyM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoafxCeMZqm7yzKRvHFuI0Fc5lpGyOTik1ogqoNEFZvC56u3aH
-	Pl7k5Fbvn7VHXKwJOJ7sITpHEQI/eMvBDwn50MOWTlKyGfj2R08WhDEbPeE9Syei56TVnzOXPFf
-	A6JN46sfPaUkWAceIxyCahDucCLJMbBA=
-X-Gm-Gg: AZFdTZc0Y628C9f2BKJoJbWFZdhSDt7Xxr3G81z4TanuKT8ZWJ0qlPMEpuGgi+2Tiyi
-	0NHG+Sp8yNgI7KOq+UDMUMOl63QeTE7nrHw7QEAiKwStGETlEHYwUOIBvH3tItK8TLlMoSag+Q2
-	4xR5pe4JK9MAK145UE/5Hqt0e+VODe318WS4BG8nl4KKANpi2rDtYh+NBstinhHSc1u3vW9HNpV
-	T9q77X6/HfapgxJTkR4yzm/LhSkeI+MvfWhPrbdCA4zeYVfuBUN4BmXrydHLzVtKUUfpPZuw9x8
-	+vB0/Z8Qe7dOLWqDBrSaHOOlvtjkXyBfln2P9/M7tsvTplmd/C7K0asvVq4zAcqg9JCw/uf7iLi
-	+xG/rmvIFw44FoYjrFxhFHykmtOmXyGtlOue/Wki3L3VAaUnwsrwSA3Jrrzx7Yf8+tAqTHmkL2U
-	lL3/Je/w==
-X-Received: by 2002:a05:690e:47dd:20b0:67d:bd3b:3b63 with SMTP id
- 956f58d0204a3-681d9e968bbmr229984d50.30.1797668901886; Sat, 19 Dec 2026
- 00:28:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797669033; x=1798273833;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iV9rTnvoqHWB0FnBISgDZuWw03W1f9kUNK6NP0i4QFI=;
+        b=RkL9ra3TBcJh0BDpxVxtlqcZAzb4EG52plRgK4I26IJ6yoov67pH0X8VDqwgWvLC6R
+         ss01yB78ZE3/D26qKxK+cCwBwt0x8nAgRI/d/e6Knr0+D0MOS3vyyMvavzEqrXzH35+0
+         MY5OIWRPbD/Pg0MA2A7EM0Lswny6nD/dGW1lDxXGnAyZ7sjhuEQgFinEuGXvKFUYS7fX
+         ADrmbrGhrRMKzUvP9+RjpUrszGoBPWZkRr4qMJwFYbWRLhHbmTk8Ck2tlYRyRrIeizC+
+         CAPQDB6oya9eTDREZalPkWoXo0J33bNAUaSoTBuGnabWUhL2I3AeUbPgMoEaiPEKpSTG
+         uO9g==
+X-Forwarded-Encrypted: i=1; AL+hErGCkMlro5PV8A+NGCyrFwPVYuJrfS4RN+2pLYHiOFBdbfphFSB+l/0S6H1w9C9Wg7mtb0YJzJc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvsIxoFTczQ49WmyohRptJsSqw0mT0Z8iX2z2x7XQ4E7pgTRdY
+	if8o3gQ+GF7wrrO/yCn24LuSQrM4ExF3Aqdvil5DT1xSvnS3m+Hkqg3j
+X-Gm-Gg: AZFdTZd76zC83GCyD8PuBTWQ2hF+cUqo3EUj6bv9UY7Zset6HbV/x3aRWo3pvhaPMzU
+	RJnCb/TKFU6ywBqK2nndt9vYGNknbbDLzYt5dLxmU/7J/NP5KwEI2tLX6/FvJu9IrOYpAEr8w/W
+	9IjFCyOvQaU6vlOEiAt2IgAcIBgjdvpBXGuab7Ep7GsaXWwzeMB1vehz7ckFB8c7pX7ZkUB/DYA
+	tQjU/GSKHNO6lcIbSNHfx5NgEhzYtpx0wRhdrsmz93Dbu4petWc/Bjp8BDsR567xQpKh0JD8PsL
+	9Z6IJhBX/Bfa2Eh4pw+90Kb6gTFXz1q6huDfHBK9tcJuJuAPtC/sOylX2/VagReZaqsoRIuhnAz
+	YXINH9h9Z9xvuq62Wa8/1cnhIeTm1MIsc+KRmF5Ke1p4bPQpibDHOJjFtybxc5jPTf2uq6eKnQ0
+	j2kXs0loJmgIrifdP404oivpofmt/9diuWFlv1e52xni0fekSbANbJl7MXICu9/AdT2hShoqn7d
+	s9ITwTVNqp/483U0bqRVvanx0LbxWC8jXuIve+h7KiuEwivgED31sqaFwu456Hk3oNUAbTp6P7O
+	UviwYZ057jDlj1c9ufcH8VUl6+ZF4kMXZMEN/aHuo4BNULQP6XXl25385oFb1ZMgypLtuwoRQZw
+	AoGET
+X-Received: by 2002:a17:90b:5407:b0:3b9:5ed3:f549 with SMTP id 98e67ed59e1d1-3b9b654d4c8mr820114a91.5.1797669033177;
+        Sat, 19 Dec 2026 00:30:33 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b087404asm1870128a91.9.2026.12.19.00.30.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 00:30:32 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: rostedt@goodmis.org
+Cc: mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com,
+	sh_def@163.com,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] tracing: reject cross-instance named histograms with variables
+Date: Sat, 19 Dec 2026 16:30:21 +0800
+Message-Id: <20261219083021.772558-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,71 +101,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261114062448.1513-1-arpe1618@gmail.com>
-In-Reply-To: <20261114062448.1513-1-arpe1618@gmail.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Sat, 19 Dec 2026 17:28:11 +0900
-X-Gm-Features: Aa3M54oiGD1mv8wRB3H_s-yb0aMN-lswpI7zqzYYraNyP18Xk_2pOlqttVM6GPg
-Message-ID: <CAKbEznuogFvBj1zys3R-DkGP+D3O0N8mTWq_1=f0ptfkSpzzwA@mail.gmail.com>
-Subject: Re: [PATCH] drm/imagination: Flush the MMU caches after unmaps done
- by a map
-To: Jiwoo Kim <arpe1618@gmail.com>
-Cc: Alessio Belle <alessio.belle@imgtec.com>, 
-	Luigi Santivetti <luigi.santivetti@imgtec.com>, Donald Robson <donald.robson@imgtec.com>, 
-	Matt Coster <opensource@mtcoster.net>, Sarah Walker <sarah.walker@imgtec.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Jiwoo,
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-On Sat, Nov 14, 2026 at 3:24=E2=80=AFPM Jiwoo Kim <arpe1618@gmail.com> wrot=
-e:
->
-> pvr_mmu_op_context_destroy() flushes the MMU caches right away for
-> unmap operations, but defers the flush for map operations, which it
-> tells apart by op_ctx->map.sgt being set.
->
-> A DRM_IOCTL_PVR_VM_MAP over a range that overlaps existing mappings
-> unmaps those through the gpuva unmap and remap callbacks, with the op
-> context of the map operation. The flush for these unmaps is then
-> deferred like for a plain map, although the page tables that the
-> unmaps emptied are freed in pvr_mmu_op_context_destroy(), and a mapping
-> that is replaced entirely no longer holds a reference to its BO. Until
-> the next call to pvr_mmu_flush_exec(), the MMU caches can still refer
-> to the freed page tables and to the pages that were mapped there.
->
-> Record in the op context that pvr_mmu_unmap() was called with it, and
-> flush the caches right away in that case as well, before the emptied
-> page tables are freed, as is already done for unmap operations and as
-> the comment of pvr_mmu_flush_exec() requires for unmaps.
->
-> This was found with an AI coding assistant, which also drafted this
-> patch and its changelog. It has not been reproduced, and the change
-> has only been compile-tested.
+Named histogram data with variables holds a reference to its trace
+array. Sharing it across instances can make instance removal release
+the final histogram under trace_types_lock and recursively acquire that
+lock in trace_array_put(). Reject cross-instance reuse when the shared
+histogram has variables or variable references.
 
-My understanding of the context is:
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: a7318172aa33 ("tracing: Fix use-after-free with same-name named triggers")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
+ kernel/trace/trace_events_hist.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
-- Unlike a map, an unmap must be flushed right away. Otherwise, the GPU
-  can reach the freed page tables and pages through stale translations
-  in its MMU caches (UAF).
-- A VM_MAP also unmaps the parts of existing mappings it overlaps.
-  However, the flush condition only checks whether the op is a map
-  (op_ctx->map.sgt), so the flush is deferred in that case.
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -6563,6 +6563,13 @@
+ 	if (hist_data->attrs->name) {
+ 		named_data = find_named_trigger(hist_data->attrs->name);
+ 		if (named_data) {
++			struct hist_trigger_data *named_hist = named_data->private_data;
++
++			if (named_hist->event_file->tr != tr &&
++			    (named_hist->n_vars || named_hist->n_var_refs)) {
++				ret = -EINVAL;
++				goto out;
++			}
+ 			if (!hist_trigger_match(data, named_data, named_data,
+ 						true))
+ 				goto out;
 
-So this makes sense to me.
-
-Reviewed-by: Gyeyoung Baek <gye976@gmail.com>
-
-FYI, patch 4 of my series [1] fixes the same issue while reworking the
-bind paths. If this one lands first, I'll rebase on top of it.
-
-[1] https://lore.kernel.org/r/20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e8=
-3@gmail.com
-
---=20
-Thanks,
-Gyeyoung
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.43.0
