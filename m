@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797717387;
-	b=OjSx9U2+OieFs3OjrsNdRQrtC7cT6pLelA+PZLiOQRFgk1iGpI+22mQ9ujImvLIZqm4T
-	 jbBuFFGDmXHFJG7Vo3t3TVM+dspWYYYN1X+Hkv3U0WgP0RJcr9w9NKF9lNONeZ6/t1PUY
-	 GSDyikcqU+cV/Pm2ZZ5aAGpVa12JMjb85yfQ5/c6PngvS52JKNjoSl5+X1+b5LlF8A8rm
-	 JyxfZ8a+YOoSMXumZmD0SRb3Q8yqM2GgCRumfsW+1MbhCIHFK4MGBzeEnfASWgKYFXGWW
-	 piqQP6SzwFPr0e7sfO/aX75ScRdoFSepgRng8qytj3dFVaTYd2BCYYrBqu4734vuVWQ==
+	t=1797717469;
+	b=EDS7zlyBftlTDED3LjMGL4CilOVW0M54jwj3sYDITKmsI+0MCrLJhgsbXCEVmltaSRSH
+	 VjDMxMRb7Xib//qUnd+XaQwfsuWc0ZpXSUTKVl7bJ0fT1Tp5QpRyf+cg7tCDb1fi0dLjX
+	 MlGMngCZM5ih+4b/GT81tgU5+C0c8mYUmJ7ptZPxPVWFnrgyPhhxzidgsB3rf1y9S+lo8
+	 EUSfQxUrSZIhdX3Cck7QWqgFBOnA9Tlq/jXuOVZowwbTXuMXrrm8MkvxbgnLVzA69W1U7
+	 HEbYtbzM9+dkmYHZIai2s+QaJ/+D2LRO32Mr/Q0zaFh//aRMEtIkdNB5QRR7c4Iw2ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797717387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797717469;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=03EKR9hibSq4lMPyq/5knLioAcKZ8bYyYA44pXVUoy8=;
-	b=TRPXb6tXIZR8ZPsWng1s+3WHad6TbmsDJhpb17nHmomx+te/my7hK7toMFbuCK6y8Qz+
-	 SsTYWdK1or25RU4zivObJxoCCdjZtSa26JbDdW0KpUmiyeAKgyNcSEFWiCFup+PInPOxx
-	 W+rymERDnJPa8HzyHiZH7yuKnJQLBxplIGIrnJ54nP0xFjnS8utOYvUsBKsoDAPKcaq4S
-	 kngOb6t9Ey2nfYffagEKBekUE48Ei73zE4S9/lCENTsyUJuUz/nLaE7RRbEmzENirJSAT
-	 Z2/eUSsnxs6t/1EtKI97wsMBRSLcOGaLiG/Q8ea54L4FWKOq2mWxtY4Wh3ws5zc03QA==
+	bh=t3DxYxWXVcSluwe9nzVp6+L08AoqbYKlrXYS9pySb5M=;
+	b=II03+HAtaaDNsl8Jl2ybWy4rOWlsIaOf4TIR5ttqmgjG1DOtWjWNrxzXsJfhPfHWyWjL
+	 xF5BNedD/XugkmIBEz7GIA3SblTGVMEIo/OntB7EA4PKDx4Tx0WDW1jYR4agvWMmfT04e
+	 kOSnPF/FKT1N8msBSJygMmg5u6QRdVfTIITpIzyE+hMJ0wloEi/B6dyX26ZrzRbAItu1X
+	 DH6ElOEDDEFnEq3jXmmDv/2KevZ+oFxae2WqJwUIswekirUkx/k0MzH9CDDwfJb9jaVfU
+	 wsMDr2ekCtsgGBH1HsKPocO246y6ofxHTIvBJeBXFsxxXYx9GrxY+DAkMVbgPMUApaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXJPrLeI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEwyXATS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B64FF606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 21:56:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351D0606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 21:57:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXJPrLeI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF7D11F000D9;
-	Sat, 19 Dec 2026 21:56:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEwyXATS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 798EA1F000D9;
+	Sat, 19 Dec 2026 21:57:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797717387;
-	bh=03EKR9hibSq4lMPyq/5knLioAcKZ8bYyYA44pXVUoy8=;
+	s=k20260515; t=1797717469;
+	bh=t3DxYxWXVcSluwe9nzVp6+L08AoqbYKlrXYS9pySb5M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iXJPrLeIiQDkiVHnW+epP1DdvnhMKQy5lgT8Do3NwZ2CMwHv1q1Xorcbt0ECi+Hcv
-	 OArpHZGTWOu6JSgKfAPyHtEBN9wi4D/z+/zCxg2P09NGSNTfBmVrFn77e7i8W2Oj8C
-	 kBg07rdcXp09Uav3Na6a7Bnr3tQXwEU2KacpHD25ohxMKZd1ZLf+7NZRdSp2K9qbda
-	 T19H79cAbThx4o2MJcTRaQ7tTZi8rmrRHoy9MmSPTj5kLg2eV9/xzdR1Cso+Hahppk
-	 EQlkZlAcfUenrGqq623N4Zb/jnEM9R+mARR56EwwcekpStpJdGgg/Q4qrwe+i4plix
-	 3Vfn70/BR9urQ==
+	b=QEwyXATSfVAgV70D2PIZ8BvgjVOYuUkWFpSXYROeKILRIDVlEYWOWazInUMElCd2L
+	 UfzVteAoFJ2GgBDkWu/MM3jPx40c67DB/gNQvvYf09E0r5W5XASZarfuAbjTER0cIl
+	 xpGFIB0Byv58ymTZpX3+imk2yBMBM7RFt/y+VCsSjKEb05MEuQ4mXtc62PbI0JaaoT
+	 BPbvP8eFUaep0vzBSXMTQ1IcYzv7nU7LIbuCTGUvzyLFaCTsendK40WrcitI+TPPS4
+	 lPLqmHWW/hTkGWi5p4NgmYgBE8Q6ZhELWxYX3/oafzZOXJqlxHgNS/+v6DCXrHDktn
+	 SrZoLjDZelQKg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Nathan Chancellor <nathan@kernel.org>,
-	kernel test robot <lkp@intel.com>,
-	Kees Cook <kees@kernel.org>,
+Cc: Wang Liang <wangliang74@huawei.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] lkdtm/bugs: Remove volatile from element_count
-Date: Sat, 19 Dec 2026 16:56:25 -0500
-Message-ID: <20261219215608.2906683-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/4] net: ipv4: Remove extern udp_v4_early_demux()/tcp_v4_early_demux() in .c files
+Date: Sat, 19 Dec 2026 16:57:44 -0500
+Message-ID: <20261219215722.2886974-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121954-tactile-lethargic-4ecb@gregkh>
-References: <2026121954-tactile-lethargic-4ecb@gregkh>
+In-Reply-To: <2026121949-freestyle-wielder-23be@gregkh>
+References: <2026121949-freestyle-wielder-23be@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,63 +61,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Nathan Chancellor <nathan@kernel.org>
+From: Wang Liang <wangliang74@huawei.com>
 
-[ Upstream commit 848eef0b4eda2ebe6dc44edcfdd225f97a016226 ]
+[ Upstream commit f58abec23da51f03ffe25f9464f2ce2d1a2a592a ]
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in lkdtm_FAM_BOUNDS(), which
-can break the build with CONFIG_WERROR=y / W=e:
+Function udp_v4_early_demux() was already declared in 'include/net/udp.h',
+no need to keep the extern in 'ip_input.c', which may produce the
+following checkpatch warning:
 
-  drivers/misc/lkdtm/bugs.c:493:31: error: unsequenced accesses to volatile qualified 'element_count' [-Werror,-Wunsequenced]
-    493 |         inst->array[element_count] = element_count;
-        |                     ~~~~~~~~~~~~~    ^
+  WARNING: externs should be avoided in .c files
+  #45: FILE: net/ipv4/ip_input.c:322:
+  +enum skb_drop_reason udp_v4_early_demux(struct sk_buff *skb);
 
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior. Per C11 6.5.16.3, the value computations of the left and
-right operands of the assignment operator are unsequenced.
+Replace it by including 'net/udp.h'. Do the same for tcp_v4_early_demux().
 
-This variable is marked volatile to hide its value from the compiler at
-compile time. The same thing can be accomplished with
-OPTIMIZER_HIDE_VAR. Drop volatile from element_count to clear up the
-warning. The tests still pass and there are no warnings at compile time.
-
-Cc: stable@vger.kernel.org
-Fixes: 5d207e83ca41 ("lkdtm: Add FAM_BOUNDS test for __counted_by")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202611140405.wMowxoPE-lkp@intel.com/
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2194
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Link: https://patch.msgid.link/20261114-lkdtm-bugs-wunsequenced-v1-1-b24f15ce1328@kernel.org
-Signed-off-by: Kees Cook <kees@kernel.org>
-[ sashal: Adapted the change to fam_count in lkdtm_FAM_BOUNDS() since element_count and lkdtm_PTR_BOUNDS() are absent. ]
+Signed-off-by: Wang Liang <wangliang74@huawei.com>
+Link: https://patch.msgid.link/20251025092637.1020960-1-wangliang74@huawei.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: e84bb99b8176 ("tcp: fix IPv4/IPv6 type confusion on receive")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/misc/lkdtm/bugs.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/ipv4/ip_input.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-index 376047beea3d6..8e26a89621462 100644
---- a/drivers/misc/lkdtm/bugs.c
-+++ b/drivers/misc/lkdtm/bugs.c
-@@ -420,12 +420,14 @@ struct lkdtm_annotated {
- 	int array[] __counted_by(count);
- };
+diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
+index cb26d9089b124..0d97ebc3cf751 100644
+--- a/net/ipv4/ip_input.c
++++ b/net/ipv4/ip_input.c
+@@ -141,6 +141,8 @@
+ #include <linux/mroute.h>
+ #include <linux/netlink.h>
+ #include <net/dst_metadata.h>
++#include <net/udp.h>
++#include <net/tcp.h>
  
--static volatile int fam_count = 4;
-+static int fam_count = 4;
+ /*
+  *	Process Router Attention IP option (RFC 2113)
+@@ -323,8 +325,6 @@ static bool ip_can_use_hint(const struct sk_buff *skb, const struct iphdr *iph,
+ 	       ip_hdr(hint)->tos == iph->tos;
+ }
  
- static void lkdtm_FAM_BOUNDS(void)
- {
- 	struct lkdtm_annotated *inst;
- 
-+	OPTIMIZER_HIDE_VAR(fam_count);
-+
- 	inst = kzalloc(struct_size(inst, array, fam_count + 1), GFP_KERNEL);
- 	if (!inst) {
- 		pr_err("FAIL: could not allocate test struct!\n");
+-int tcp_v4_early_demux(struct sk_buff *skb);
+-enum skb_drop_reason udp_v4_early_demux(struct sk_buff *skb);
+ static int ip_rcv_finish_core(struct net *net,
+ 			      struct sk_buff *skb, struct net_device *dev,
+ 			      const struct sk_buff *hint)
 -- 
 2.53.0
 
