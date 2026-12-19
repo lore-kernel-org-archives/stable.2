@@ -1,68 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.47.108.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797706057;
-	b=qvllZoVfjAimv3UeO0ZkmY5CbQ6Kwh/yuJ2vAFPXMYY333eTAjkutkaltcE+tutCeSSf
-	 zVUpRODaK10WTIofIYNd4hCkV2KWKYi1DfnVacwFG5wteWqi3ajgcn3O0eZS78V0T6i0i
-	 6hgCysmCM1YmMVwdYVvqB8EPWWK1wZ0Gmt0j/ofTV3shsMUjlqthy5X+/F2Fu2IjAnXw8
-	 GTcpnJqlVbBUU6j+LlxWzBCfW8ifSM+kMt+uz/SrTPx+fq0O6qEgh7U2tdIOUtBVWhk39
-	 DY+brluitzyxe+fAzJxRMmXkkEq0rTT/i3Q1X3A+By1w3U+4/bW3FK3WTfyfLWT5psQ==
+	t=1797706204;
+	b=VOmkU3V3GxRy5kVM4sE7f8inZ8n2KonhsoKpfY63A2yBm5aaMb3wmWJTixIEYwxkzGjE
+	 oZ9pUQNHts9rbexkQ2vSv4djjRBAThy7wFbFPvQuvvdaKDErJRaEIrNwuUYpNPS9gKU1j
+	 9NVO5pEgRdmUaa5j1mkVhDvlsjZY/nMWidk0xrgm4tueGekCoynuTQTl3APK+OG6Vmako
+	 JhrUs1IEtK08QIKnc/Rk4LOP3uwDyW087j+FEWZmK+aPRGHuwpo8jUVxkPP3l8FIj+WG9
+	 Xtzu6svtwWyfCq9iQXYpi3MvfUKkZZU3JztaPi71UrwvwsVUckvXdcWYNEbpvE7oIzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797706057;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
-	 Disposition-Notification-To:Content-Type:Content-Transfer-Encoding;
-	bh=kyLrCJblseiZsy29RcyDl3GEe/xlgAHqIDfWLXwHxo4=;
-	b=Sdu6hekgxRCAgmg6A6DK+RogmP1axKnfEvKiK8oHjnSemaNQ2x/Yn9JF1gcWuwXxba9z
-	 QEXNaOGC/jN816EDHSg68i6n+K7gUEjVinAHysIjl/hxcXyrwejnbfUmbuqKO3AeFcTpk
-	 CkyjHjaoYYm4Nb8zPeAb7s1vp5IIyLnQHHpTP0FnpKZ1LFufu+IrGUwA/u/mpkTaWQMdt
-	 eQhkSVUqq+cGG9iOgBO62uPdjeOr20oEVZi1k36zTp03W4WkGE06Kt0uN9Y95EMlz5qCo
-	 nF3I9UlaZZLyvpG6/piTmuQY8RRKpRfEBK+UEmTkidxK1qAdyNaaTsvLCjUm4bjOQbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797706204;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=6g9KuuCx/Fyc42UCLfMMpnQ74hEEXZioekiqhWLeaf4=;
+	b=gLIzZDrH87mBarRV+NAYsF/Xp5Ms9CzfWFozCBx2bTks/QlpwagDNkMZ3Nw/zjNGVAXj
+	 TsvUXIWrK4wjxjg3mo7N4PtLp+zHujkxjdhKwhpY2ld+yBZ1NFaFxogu0I7TF1SJtSKqA
+	 1puWJgUT74ade+woH3ck7uc2mHpBP8Vd7dvl388dIjc7+xIY1x1fzseT8+hQigLqjHb2h
+	 +UfRo8G+7gZHm8EHSUo2d0no5TD+HYg6e7gdboGIX4+jpa5qy/ZUk3KXr1/owVvdAD4Uk
+	 hXub1+qJp+s2DlcLe22Yn4lxxXtbN503MR3egp3zSYVmUr0wDiqhNVNszxs0fvsRUvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=danysek.cz;
-	spf=pass smtp.mailfrom=danysek.cz;
-	dkim=pass header.d=danysek.cz header.i=@danysek.cz header.a=rsa-sha256 header.s=mdr header.b=AflNsjHM;
-	dkim=pass header.d=danysek.cz header.i=@danysek.cz header.a=ed25519-sha256 header.s=mde header.b=1NMp8Eef;
-	arc=none smtp.remote-ip=31.47.108.27
-Received: from mail.danysek.cz (mail.danysek.cz [31.47.108.27])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X448 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bh4lDGM/";
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6D10606A332
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 18:47:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6D10606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=danysek.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=danysek.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE16D606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 18:50:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE16D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=danysek.cz header.i=@danysek.cz header.a=rsa-sha256 header.s=mdr header.b=AflNsjHM;
-	dkim=pass header.d=danysek.cz header.i=@danysek.cz header.a=ed25519-sha256 header.s=mde header.b=1NMp8Eef
-Received: from mail.danysek.cz (mail.danysek.cz [IPv6:fe80::dead:beef])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature ECDSA (secp384r1) server-digest SHA384)
-	(No client certificate requested)
-	(Authenticated sender: danny@danysek.cz)
-	by mail.danysek.cz (Postfix) with ESMTPSA id 4jsD635gCjz25hCX;
-	Sat, 19 Dec 2026 19:47:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=danysek.cz; s=mdr;
-	t=1797706043;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=kyLrCJblseiZsy29RcyDl3GEe/xlgAHqIDfWLXwHxo4=;
-	b=AflNsjHMrnbbzmsF3Szvrn6CpOjgd4pelVtQhPdQ4XJ1Pa9fAhphvxwTvfkIgfw4RBM/bS
-	+9FJ77ChfjbmUpemgteIoIr8WjNT8VvYFawdWHDFi/LbUfgHZ43LgywPim2pHsq83CS+MF
-	SoJ0fBAmCDGspeFaUQvILT+bRMkqreeHvzEnRn0974w+xsQHaAVXTY+SK5rU5LAKwxDG9D
-	gskOB0CvDII9rWwnC7EX84/5sAEK0XOkNvJjQwGK0964XEU+1/WUi+3uePPYhkBMAKZzK7
-	trPVCho7eiAFsPzRNvKnLobyRKDbutGyNOovQxRNVK47I4OBudO11NchFreFdQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=danysek.cz;
-	s=mde; t=1797706043;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=kyLrCJblseiZsy29RcyDl3GEe/xlgAHqIDfWLXwHxo4=;
-	b=1NMp8EefNFZRv7n6so7oykYQ4pMyxCWD9ILsZjP79uc198Wls4AdGVXVSVRiSABcQDqZoX
-	ej7lWgk2C7EJjRAw==
-Message-ID: <a8c58e67-97be-4a33-b145-cf3925eebe10@danysek.cz>
-Date: Sat, 19 Dec 2026 19:47:23 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bh4lDGM/
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce1b6a65227so1455486a12.1
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 10:50:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797706203; x=1798311003; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6g9KuuCx/Fyc42UCLfMMpnQ74hEEXZioekiqhWLeaf4=;
+        b=bh4lDGM/i/MwIMLC8oyN/rXCcuiRgaL8uKtp9YUZjJ0RXRewfFmFox9GbPSGOErTL9
+         O21hWKNLCgSsaI5iXjZYeeEQrR0q5sRgQJTBaGn3e5yIHoYgC+ORIFGChNKLZ0FBsIWu
+         /Mwg1OhsMcXjI9x2+Z8esoPpc4HmFkj/8pPuPvKPFfIwWCSSufHuh9Muf9OguHq38EBw
+         XdOOHAywfIR8VQAG7nkwxTOfNXdNmqBT44GzBUbWBqrAexYrm889HepK4cu6KTfEV+cr
+         wwPAqzvbjjvxlw2pUScrXezCjCOJ+PGvA0323x3gi2MBvqQDjtRsd3UQE7UFZEp/xhgW
+         hreA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797706203; x=1798311003;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6g9KuuCx/Fyc42UCLfMMpnQ74hEEXZioekiqhWLeaf4=;
+        b=okALf3bGELY3gJCh0k8VqW0ljJv7yNANSJS1zqdtDxJjBbCMgTp+x3TfzDBrHl5g9H
+         kLvUiANgmXFzj9w+anE/Z4DngqyaumIARSc6pTGzgCp5JqTr5DA6b+GrAOtUdE+uXy2l
+         womKGqrZ03ouDk8VAR5Bdy9+HyAYu3iHA0OCZkSiBm/M1x5YZ7k79TtuHe52ao8WdQR2
+         ys446Z39dghqUqd1j7FH3chWw3iIETZZRlCSryCPMFz9uK8cewNtsnrjXMpN9/DO0zJo
+         NSwOulRhbL/BwfQkD/brOB/h8hUaQ+ZKMpi0SE7AzdqhSu26jhRJXIi8vnJ4EWQ4mRxF
+         krVA==
+X-Forwarded-Encrypted: i=1; AL+hErFLW3+SxIq6r/YNcpFMkzu6nqg9wwiw9EpKQ8cxlZPpJ81sYMlyeHhKY3VFVCkkbEVAOCM83WU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFie23lkztO5nR/UBEm8cSIDqohY9jXQ3+RLH5Kl9D6viIHb+Rm
+	y4bgTSByfUzkx0n7G0f3M1B+PkgFRGePeboaXk4Tkg7lK5Tk5rZgOegH
+X-Gm-Gg: AZFdTZdJbAY4Jot5e8W9K8YporvF4TXHIIy6FcdZsstJRZgPeUBVHu1KuhGpe8VQ1PV
+	BWyxEk59DrOzbsmAwo6bi0+h3VbPYjf9PvF6Q/4/USUyOU06c8VUUkipthCh8Br9doFb9R2/Cqx
+	WQRT6NkHelK8nrhPDCeg66IZjqjUoKIO3sECZhkNrkUblOOVhI6FTcfoJ3G4hWJW/Fz5dxUj32j
+	3PmnyBIp0GabwqqGxTgTd/crudIzGua6IYMLXguG/897iQcboP16IUWrfYmzyiVBwszvL8O0pjt
+	ZOeWxdJ+04N6TzJRfhTVsyH9NMkiWTLkqMtyeeaEuWr53x8+EV5MsKOYsvLHYR97emnRGaClvkF
+	zq7SBy13lj/aNRRGWl1PI4gp9HOsWijEJoQVTtL/+JmoW3PX1l3PFw9wCW9jqVrJVEHHmsoF20Z
+	s+U5ut1YaPYSPlSUwuGz77AhYJ/BVO5SkP3syrZSmaUMYGypXaPvjptt8G3LU8MmriiqPYirfcf
+	j+JMzZD6G5pxdoIqZX9Kejxpj+tGfeydIV+igEIxk0RFDazx/1704CrmITx+gdh0BqYkUAfMhtt
+	dZoq36eNgClqiTn7Y/EreyQeMta+zUe6LRzSEW0esxuM3AFT5/7XPS9qdCzmUhrqA8PsjtKp46/
+	fz7cSR55cnzxX5PRh9TXBuFdH6tju
+X-Received: by 2002:a17:90a:d888:b0:3b1:8380:a9a0 with SMTP id 98e67ed59e1d1-3b9b3c28a1fmr1923359a91.46.1797706202968;
+        Sat, 19 Dec 2026 10:50:02 -0800 (PST)
+Received: from localhost.localdomain ([112.158.192.173])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98939d534sm5471287a91.0.2026.12.19.10.50.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 10:50:02 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 0/3] media: rcar-isp: Fix ConfigDMA buffer overflow
+Date: Sun, 20 Dec 2026 03:49:47 +0900
+Message-Id: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,60 +101,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: stable@vger.kernel.org
-Cc: regressions@lists.linux.dev
-From: Daniel Suchy <danny@danysek.cz>
-Subject: [REGRESSION] Linux 6.18.69: ICMP/ICMPv6 RAW socket receive broken
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+Hi,
 
-I found a regression in the Linux 6.18.69 stable update which breaks 
-ICMP and ICMPv6 reception through RAW sockets.
+The bounds check that protects the ConfigDMA buffer of the R-Car ISP
+core does not account for the 8 byte header, so one address/value pair
+can be written past the end of the 16384 byte buffer. The number of
+pairs depends on the parameters buffer queued by userspace on the
+params video node.
 
-**Affected version:**
-- Linux 6.18.69
+Patch 1/3 fixes the check. Patch 2/3 makes the check in
+risp_core_job_prepare() use the same pair size. Patch 3/3 makes buffer
+preparation fail when the buffer is full, as the result of the write
+callback is not checked by the rppx1 block handlers.
 
-**Last known working version:**
-- Linux 6.18.68
+How this was found and tested:
 
-**Symptoms:**
+- Found by reading the callers of the v4l2-isp helpers side by side,
+  with the help of an LLM (Claude). The v2 and v3 changes were also
+  prepared with its help.
+- I do not have R-Car hardware. Checked only in a userspace model that
+  compiles the function bodies of risp_conf_dma_prepare(),
+  rppx1_params(), the CCOR block handler and the v4l2-isp validation
+  helpers, built with AddressSanitizer. The new check in
+  risp_io_params_buffer_prepare() is mirrored by hand in the model.
+  Without the series, 171 header-only, disabled CCOR_POST blocks:
+  heap-buffer-overflow in risp_conf_dma_prepare().
+  With 1/3 only: 2047 pairs stored, rppx1_params() returns 0.
+  With the series: 170 blocks (2041 pairs) return 0; 171 blocks (2053
+  pairs counted) and 756 blocks (9073 pairs counted) return -ENOMEM,
+  no report. Calling the writer directly 2047, 2048 and 100000 times
+  stores 2047 pairs each time.
+- Compile tested for arm64 with W=1 (rppx1 and rcar-isp).
+- Not tested on hardware.
 
-ICMP and ICMPv6 packets are visible in packet captures, and the kernel 
-ICMP statistics indicate that Echo Requests and Replies are processed. 
-However, applications using RAW ICMP sockets do not receive the packets.
+Changes in v3:
+- 1/3: Shorten the comment to "Bounds check" (Niklas).
+- 2/3: Add Reviewed-by from Niklas.
+- 3/3: Increment the count before the bounds check instead of in the
+  condition (Niklas). The check becomes "count > max" as the count now
+  includes the pair being written. Same behaviour as v2: 2047 pairs are
+  stored, -ENOMEM above that. Model and W=1 build rerun.
 
-For example, `ping 127.0.0.1` fails:
-- `SOCK_DGRAM/IPPROTO_ICMP` socket creation fails with EACCES, so ping 
-falls back to SOCK_RAW.
-- Sending ICMP Echo Request succeeds.
-- Receiving the Echo Reply fails with repeated EAGAIN from recvmsg().
-- The corresponding RAW socket has an empty receive queue and zero drops.
+Changes in v2:
+- 1/3: Use named defines for the header size, the pair size and the
+  number of pairs that fit (Niklas).
+- 2/3: New. Use the same define in risp_core_job_prepare(); a pair is
+  8 bytes, not 16.
+- 3/3: Drop the overflow flag. Keep counting in the writer, check the
+  count in risp_io_params_buffer_prepare() and change rppx1_reg_write
+  to return void (Niklas).
 
-UDP traffic is unaffected.
+v1: https://lore.kernel.org/all/20261202151718.694973-1-hyeonjunhong330@gmail.com/
+v2: https://lore.kernel.org/all/20261218004914.72493-1-hyeonjunhong330@gmail.com/
 
-The problem disappears when reverting to Linux 6.18.68.
+Hyeonjun Hong (3):
+  media: rcar-isp: Account for the header in the ConfigDMA bounds check
+  media: rcar-isp: Use the ConfigDMA pair size in the job prepare check
+  media: rcar-isp: Fail buffer preparation if the ConfigDMA buffer is
+    full
 
-**Identified cause:**
+ .../media/platform/renesas/rcar-isp/core-io.c | 21 ++++++++++++-------
+ .../media/platform/renesas/rcar-isp/core.c    |  8 ++-----
+ .../platform/renesas/rcar-isp/risp-core.h     | 12 +++++++++--
+ include/media/rppx1.h                         |  2 +-
+ 4 files changed, 26 insertions(+), 17 deletions(-)
 
-The regression is probably caused by a missing prerequisite commit in 
-the stable backport sequence:
 
-734ea7e324ad – net: always set reason in sk_filter_trim_cap()
+base-commit: 62dfd7c0e599b6f02392b117ee77a070796ad765
+-- 
+2.34.1
 
-This commit initializes the drop reason on successful filter evaluation. 
-Without it, the subsequent change which makes `sk_filter_reason()` 
-return the reason by value can return an uninitialized value, causing 
-packets to be incorrectly dropped.
-
-I manually backported commit 734ea7e324ad to 6.18.69 and confirmed that 
-this fixes the problem for me.
-
-Could you please consider including the missing prerequisite commit in 
-the stable series?
-
-Best regards
-Daniel
