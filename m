@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688354;
-	b=Ss3X7F5FZTclyK2FDD2ieI1wJQZlw2d/43e//rdm/ykdwHV3PWmCEBPGUhiEWyLUK99n
-	 nr/uFSg3fCJfHWvY8/o4wL01iLe0bSao0zILqV5hNgkTOvTV7Eng5IJ1r2QFtv8Jdg/5s
-	 uK1qhdd8tSZyiyYwooSOCqvsIjAe2UX62vRwqBx6UwPjk0lIvdByh7W0XeQjmKVRe7sLA
-	 9/bZ1XZ7lAsDFF+HoV6LhUP479O8aeUpB3cH1q+NsdSftEDlp09vkPDhO+H9dIOVv4AoX
-	 lFrm7kUqO/f4A1eZpljJKz1bHlCOF8KYw2J4gFxQ+27ip/pcRL1d9VElwPHws5IzzZQ==
+	t=1797688359;
+	b=3e9Til2Z8WiI92WGmgsFC+5zRPnrMoeQeW3oR70znY7oSaQf1HcVh2Cv7oVqbFpZRq0z
+	 JSnXF6Ul3/PVPSNmmzJnBEJoLcQlRdiLLFWIERoXB8Pv5W3sNcDdEBue+crInsSw6ABWm
+	 yxuplsjWtsta1McocTHcs8+qQffcTgPF7Aq2yVV0V9GMoZXy+avifI+Va+kf3XgW4pKs/
+	 DSwdtFCha8azVFeVrhUw+eOTPbWc/7nT0oswyw316cF+sGC8jOwE1qeN0JN8P6lzcc+gJ
+	 rIqZgHvTZ8zJXexeZqDlwqFUeDopzc/uMhZg2fs2KwC2XRmk/L7ijANGAYI07V+yLiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688359;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vGA3WDYV0YQYgV0TPr+GyI0sO+1o0ypN2342n43cLwU=;
-	b=V9bD+3+eXnicUqh/ZMnvMG72VXUX9YQolbkJQ1WOZnWK4IL4YtCN+E///hBEaT5/isOl
-	 LOPuXuwoY5stQZX1upXwRdSdtOrE+Gsp9z6tBdgP5FaECSNI2uDeR0vYzBj8YZSC5Vrz/
-	 u6tMhz80O37/56ZCJYy/UB1burKpjBCK2yT3KDdhUxMMy5OPlrLYstfWBjg3e2IFki3Iy
-	 GHg5hK3lBJK9kssV8IjsFyoSkThkrXH5/sqQi6tnqaUltRPl91C215I6IYtkMKQ1+wc7l
-	 aJbTDqQF8O1hBxJh6Hu9oNbVuttFxSm86Pa9IAPY8Ulb5LW+utbeG9C+sf8J/ri3Fgg==
+	bh=xa1Gh5DLT9pFV09p0iLyucXGaK0irDiu3wM2VGdBfDM=;
+	b=0WSYhomDkGWpv4RhQOBFkRo7RJdOzq97Y7NWFyykxnW2FJiA2OY/exQMQVRZrcbFbFIK
+	 LBy8ESaVGoW2gaR5BpRg36U/NsJj8ORy1a/x8gxhiO3E3acgs0PL2VptlOS4lU5m0waqB
+	 3axi1D4mNB1jhVrMDEuOF6cxNOl1wvdbcp/XojPM+Z92y8gL9eObDUIb4J8wPyAqjo87a
+	 glPdgsl7rFq6QMdSFdgdPR6ubIPT2bn0Q2NMlsi6SlpKnlP/RHXjQZAuLeDp1pVQB32WO
+	 l12KXlv+uGbUi6NWMsxBfpVhdTvG4QUovuDb8D873NCZkrmz0fdYkAKG6ABWTsq+Uvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HR1sVe18;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BPRzyz18;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EED3606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:52:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27BE606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HR1sVe18
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8C851F000D9;
-	Sat, 19 Dec 2026 13:52:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BPRzyz18
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51BA51F000D9;
+	Sat, 19 Dec 2026 13:52:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797688353;
-	bh=vGA3WDYV0YQYgV0TPr+GyI0sO+1o0ypN2342n43cLwU=;
+	s=korg; t=1797688359;
+	bh=xa1Gh5DLT9pFV09p0iLyucXGaK0irDiu3wM2VGdBfDM=;
 	h=Subject:To:Cc:From:Date;
-	b=HR1sVe18+c1rOl+KNUFZimPPWbZdKzuPT1G3JEvrxLqMvlW+eDtP6zXlsgM49+HLm
-	 a6b6FoSwrGHSIygR1/szwV9hQ7aWt6rAdrJ1El4hH+Mcob5U1G6WvI/TyUBialkw0N
-	 vK06sAmIAlvVsXIbkk91hdhynowyMJDdgMfD9HZo=
-Subject: FAILED: patch "[PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before" failed to apply to 6.12-stable tree
+	b=BPRzyz18SIhgBoiVdr05rbJ0ATrx23gWun7LtH6PNBXpVtSt3DXBDE6C/73LQIfhL
+	 YQT8NvTryeMrDp8yaoiBS7ju6VaKcI1IsgS+squTSy9RlvGPjCZqIaJtk2ps2zQ1rD
+	 1xmZv7EeOVlztAwHrWTFIa5fJ1RoM1yUdiMbSLZU=
+Subject: FAILED: patch "[PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before" failed to apply to 6.6-stable tree
 To: yuanfuxie@stu.pku.edu.cn,linux@roeck-us.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:37:55 +0100
-Message-ID: <2026121955-unwitting-starlet-4876@gregkh>
+Date: Sat, 19 Dec 2026 14:37:58 +0100
+Message-ID: <2026121958-knapsack-preachy-efb0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x cdf37e29ae89ac756edc7ce3e4ac60224de6f3cc
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121955-unwitting-starlet-4876@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121958-knapsack-preachy-efb0@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
