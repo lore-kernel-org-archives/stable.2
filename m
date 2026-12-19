@@ -1,100 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.138
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797675878;
-	b=AFNkNOxMSyarY4DKZRp2hERZCTNfeA0vzFLTYbfuRYZsfwYWDbfd7esq7QTJrErqGkl2
-	 /VyesUSIH99Ajpmx6fABtZkFcY4gQV3oeten8AFqXWDtmGCskzWCPVEkTYz0e6Z6/zVGb
-	 3qEYCgqDKsnAueIwVwyIIFQ5BXcpFHEMSePGbEgEoG8UiD8TeEmXOiJUrhxvQ6gsdF2vD
-	 xtCRVmT5uXmzzh2cAk4puq4oI4hMqI/Q4CNsf7gQbo8qsHFN/3WCsV5Zar9uuHFz6DsNa
-	 l3kFuWfsV0sWhz3pQluGXN9Dy4Hr9Tr5psfNvXqqrJzFauM/8+M7jPy7xcM5bybgaIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797675878;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797676003;
+	b=aOz9sHJeMO3zhvc8aFf6/vC1jmUfdKqoSiAW53X3mXE8QDMoCsRyw7rdioKrOPLZpiw/
+	 2rfh09PrbcUNRPdsiOcnA4baojALrQUJfvcQpejQrnMY0MRZJoP4AtRCcwIUXZLrUWXyc
+	 4WN+yVxz9NgZMNG5TwrSI80pw2O2CGuedRr/QfEl+pfAh8YVVwSdOTV8yn9b42ttNc44U
+	 RAR0BbHaoJXrxngKUXKl5d5t3ZKWWlnn6ftnJQp/J5fq/ydFLooDsNbpw75vnZHUcs3my
+	 WE47+OzgpLg2zk1NWei0JOcTvN/4sAsobWz2HV4nEv5ihCzwTGNKKvHKFEMUO2oDB8Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797676003;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=H67LSMG0Ud/RyGc6WwDx2Ifz9bz0+H3NR9HhUC1IewY=;
-	b=jYTBYRt4dBIz/sPXb/u4OmgEB5UABkP2MoUjPRcwb2BZI9RR4xZv1Rwwu5Hu1B5xt+kK
-	 Q9cFm6nSgL9B3Yy6HcDgwmh7aW439jHjOjLuTrtRGJ6Hx4wE+bNV+mj3Hw8xTnt4Ngh23
-	 2sg+tPB5nEA65Yo3On/QQbuon3XfMkXxlTf0wfvrPmvpeO2x8TmiGZrLqrbyNa3E91OXZ
-	 PIjrQLr/bpvb4I2NN1Ijfkd878D0R/qzzoAWLUkLM05AkZYMUraKPneP9Q38F2YEGnVCo
-	 fHnr52r1r69yFLhcH1I7lXZTl+9oMvgH+h9VbSBRq6GHMajEIYgYM0B6udYcC9jTt5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mrEXH4qH5F1GpW3FegMNty5j15+0Cf1uKz1tWHxkLA4=;
+	b=h8q3xRxGGedfZNE8BGwsBxKyQR/f6pZ5b4O0GeygVJIxdjwoRp77fe2NYnqOQKubyEoQ
+	 XaEaOB0pL3VWXmcvSF5/EA4Ocv3Mpe0NEKaPR+yy+KDd1yw7vndJMNpQsxVIEUvR8SCol
+	 lbu6Bm/15s4MvGWiZ5cjQJ8TNeuMXn1p+4dK6FaJijtUK8MhTugs652ZYUiaXhkhKxYB/
+	 XINIH4XZM/bPXfZ0SW2QtgCGvEJXoA9BW/uRSiu62j461mbR7q5Fst4yqIHvc51A3ABEV
+	 pZ43RyYAHsBL//IkCGt0oDxcxXef8NEWUrsLf3CbnBZsGHfD+QPipU8NqQbmy0VsQug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=efLNfrvL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.138
-Received: from mail-yx2-f10.google.com (mail-yx2-f10.google.com [74.125.224.138])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSENJx1Z;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C009606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 10:24:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C009606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE622606A681
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 10:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE622606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=efLNfrvL
-Received: by mail-yx2-f10.google.com with SMTP id 956f58d0204a3-681df432936so48997d50.1
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 02:24:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797675877; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MCDjbskzjdO05jO5Wuy+6gXIgN0e4km3Y50Gs6VJpBTFqvtIQD7d8pzX6CPTa4XbFY
-         8emgLcKZc6JqKudDZuMnzHVDN2Bppx6CEQ2eCsNPkP+cEciD8nDPoMRNYid7X0ZGbu+e
-         3YAFeSRXa9jFMxh0HaqQ04HeFIKTm3dwGgNghvlxXurba3MWbgCFWdnkzmnsQ4P0SoyU
-         J6vqJ3bAQyDFdSRFZzED1OXizzw3ampjWyD3wMBqsxnfW8KMlOuwBuh0B7K6wa72rler
-         c7T2s0fwpB8rh+65gB2XF9BUzwfpXE9f5Nm6v6l/Xl2sG8D/U62SIgCAdEcLAmFQnBom
-         hi6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=H67LSMG0Ud/RyGc6WwDx2Ifz9bz0+H3NR9HhUC1IewY=;
-        fh=1Ae4ze4qHRP07d/7QkEA8kvKYHjEq4OXOrvQBvt+rjs=;
-        b=itG6H4lz2OZ+OL9pAg6F5bgf0F24OqNmPBLoCZqnb+0Zcjny80IJgUFU/S3CTomv03
-         v0kXX14UiRphM6NJBk14dxjiRVRImbbzp5UmoYBFdUQ9RFWov7dawV0D4ceeB1naAwsX
-         /3fTC26EzciXBmrt3LKvt5/EUJAcisagif+bDguQhpbv3vJOOchx7F9+gkyZKjw3eclt
-         fNH6p2jJt2cNA1tkCpE1cUQSgs1uTIW1T07oFbkJ9NPZNk3F+xKzKIo15w99ho/b1pll
-         p8n9YUxiE+rs81XvHyq8sCuZlRBDqXILnHHHosvMKU9+KJgTYJKnktMD9twefiMbVRi6
-         4KFA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSENJx1Z
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso1486392a91.3
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 02:26:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797675877; x=1798280677; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=H67LSMG0Ud/RyGc6WwDx2Ifz9bz0+H3NR9HhUC1IewY=;
-        b=efLNfrvLhTt7/2GAWMEwLVOVeq7FbSsw5zGDSHXQv9C2l6j4rYupiaowV733fn/a9z
-         OXrtdnbugJAtXJelmlspQbLA3AvXtBtR/FQF1pjiTAATLicYl+KGJPIRTMg1IeaVIB5A
-         V+h5cHt2ai+JZxMr6FkhQCzEvPH8qtEE3fVWbX0ca4LKPTQjn+7DMTMyH/UBjjf0h7Ol
-         Z5nmaA4YZsJUcRh2/vSgwDEiN029kTSxw99s7NPjEYID6UXupArlXX4dQNnMH78J8Wpj
-         DCvTFrbRvY8v4v7t7cVez/5nqAe+UfK9OUnaE7dnOz9RBA+y804RgTMgIxIRcLisgj0S
-         FnPg==
+        d=gmail.com; s=20260707; t=1797676002; x=1798280802; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mrEXH4qH5F1GpW3FegMNty5j15+0Cf1uKz1tWHxkLA4=;
+        b=pSENJx1ZmpZCNwQgsY+a34Gp+cuGOMiMvOBT8UfxnJ/4ffOv7K1mbBwvsCvWjAMXsH
+         akJJTQT4P24kCg9kJF5WmTFRQnZxCJqQ5UWaU3QVibqKjN1mtjYkZ7MT6VvBEwhjQLtN
+         0LmsgU7JYHL0xHMLXNV9QrjS6VACcXel4GXEG2Io0toDMVWFXTJq6ZXfYhk8Qzvf9vPT
+         N4RMIbUhqqdp7sgv3hvIEWba2VzrB8Jxg02diFgMcMIXOpwGKsI2c/cNoDiQThcbbTCn
+         GZk3dFXYzMr9IVyj+rPXmlRxgw1WKKNLGE/HHkAW5iWhy2M9K+oBAoFbyNStPYqyX+vK
+         dAVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797675877; x=1798280677;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H67LSMG0Ud/RyGc6WwDx2Ifz9bz0+H3NR9HhUC1IewY=;
-        b=AAwwyxyYtnJbksfTN3v312qCyCPiyjtW1g5GUg7bg9JCu18fxS+JOH25T9BNdkRERi
-         s4/yojvOLjmO5zXBH7q3sY23sm9Ij/sZZnPL8SolpT1awA3HzqgHUjlG21WhPa7C0xgB
-         XwtSr0zLmU7RFCDkKfu0IZapdJGrAuksI3klVRZUULlLKco1iEdfLXAO6QbflVJnFf+A
-         My/kf85v5LwWzETdEkxUr5FVzeffCmGa2Dy/cAyllHgvT8UIhQH8wRkIDmgrOcpO7BqP
-         is+E8k9l7Ke5a/ZL7pt9401Q0icUiWcVKXfnTcHuW4ywSEbtlv9uti1Fur2FBBk6fpII
-         VFLA==
-X-Forwarded-Encrypted: i=1; AL+hErHr2APnhuAp5uVnvvZsoER7lFb1BnixXBSfeBc5FZC81CEt3orSp9BmEZyoVItXOxUYqkMQG1U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHeKmppOdNaMdVPVlYahXroao7mio+6MHXV+IrtKeXV4vJYx/cK
-	Yzgwm7+xNYdfMuWTCbXZSfZe7U2NpjU+RPc2nuV2N1QLE+tiwfBIEX6WsFBJ+7u17Xgtxcv/wFg
-	P1roMrn9YNrSGgT7VJSgfykav1G2byHk=
-X-Gm-Gg: AZFdTZcu0Agqx1ZKifGNYJ/VKyyLdTHflUPZsSTpTuRAUl6tkmT6etvclECvzdtzwms
-	CwRyljnVz0+ZrN69kyUOpW7gXmE01l6F8NkIpv0zFp/ZgmbMwrVSfpdeyVfqd1U8SRTreOyjYA3
-	hltZQfyZSR2WBqXpfUcetcacw/p3ltH11fo6uIoGxp1nO41WHCcCndva/SufWdGtnpxelxM7jU+
-	MXmBr/+PGAmM3S4kFnnFNm7JbtfM0rpIhZqrNTOAWL14AZEM9BKF/35ElWEhBRVcPi9z9TOKjUp
-	bpnrZI94CbJh/0TTxYzHcsh/A1+5imL8mNPoDLy1cjmOFqiBGWFGnaK9MC/P3GejhYtPeewq3Vv
-	qixGU3xFZK05Ua2Nay+Zh06WiSU1cxVZBcIZQqrNHciEd+HbqrnW44fizE4c=
-X-Received: by 2002:a05:690c:6893:b0:8b8:dda7:98e4 with SMTP id
- 00721157ae682-8b8e4e91dd2mr4125707b3.64.1797675877304; Sat, 19 Dec 2026
- 02:24:37 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797676002; x=1798280802;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mrEXH4qH5F1GpW3FegMNty5j15+0Cf1uKz1tWHxkLA4=;
+        b=FiIVIfU27ePt6NLMqgYPq3tHatCXdbnvl+rwTUKrWT6JQ/4nLsjsRo9btIHKuRLNGM
+         FdYqClIHJI3EeSZAS1pQF1YTbfjnI1BlbBdUPTB9jHgcRPbEU4Kwwm9Z0qU/pO+zGjD6
+         vIDKh7Jd7W6j7FiH/7Ga91P6ZEX/Bug41Tfcm3hAtDjbZZ5v88Oabh1bL7vyygo6VhGb
+         RhiDbKDuPza70oBB4B5coUS6Ie7IYqVtKvzS1iZlPVGPf8dYQIUAhc6m+jQPDnWs+BGm
+         h9JL+XPrilhEYdbLrzFCjbgfNvgXghOEgIeLAN1XmUIvgFSDy+7MumBpFYRKXfQn8gPV
+         K/Xg==
+X-Forwarded-Encrypted: i=1; AL+hErEYzNJ/RG/mm+eG1p8FETdVczLWbeiiBADpJG+AX90ZMsxMafOELLxWsHM7H2ZU7ppjMjqRdP0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5qvEmFBvPsCAsredvASsHEo0eygT+uJTWmbEoQpjFGM03hV0z
+	ePUlZgqL/BKDSPX7g1AIviH8pmor/V5kHBxcwZAL+3ppQT0ZMtTJDQEP
+X-Gm-Gg: AZFdTZfI8Ab/vXNeoNsJxCD5WKW3yAoQ3ZWnnrVZjbkiE3lObunh6C4R0EdBwelyEFL
+	XfmVA1v+59A+ziqSVU2rgvUrQZsO7DFWQktjlre5km9nmGvLfWoykY3PG5lh4z2rxlLvKgR55i/
+	6Exyv7zpLMwgoRfdpjFOrUbeHcJfxqkJvscHgWCrrJR/LNBCnVjL2ADMICgktJO7BZ3tatRbtZG
+	6wK0EcuokgFmRiFZ8BoNcEh2xQ2ECiPo2CYTAdzrxhaLdoOL0dFumaqG222De/OrdTKhZlzY9zW
+	+IVQxb4XVYojS/QI9Bj8f2ZhroB9C+iKix11KKdsIOuUtx6YO9M3NiRFuLCNL2UAqA9bKX39bs8
+	3E0JXC4IeuYDBXU1DB1MO8pgpFPJ+c5DS/FnVJ8KVwmAYR+uXRt6as84YjYVLMPmbDdI+3pC6WA
+	Kg3ZUExysLSmn8TOHlOlHQUF1MpveyN6WJcl4S5h3Ywr4OqlcgDDOdxjmOZxeD0GtPzuOzOiMdK
+	DHEzDBHkHtUB0T/12J5Iez3tIlEzHwPRHw3x1LAKpKwHzIomEGXZdOOWcd6fTSVZe/BHgh18nUW
+	HvstLx40U4ukXV3BKb43NFjEJGtaCtyk9wpbhbhSEm5AOxJlx8PCiNz2TjMhLJiS3P+GBAcZnNN
+	NiNoVS/99vY/kOkTAFDJDzsmhSOZozhzCr1jwISyhUgqx8lsD3F0RdFWsPvm8HSqmcUMuHf4llF
+	NlM2WFXX3uWkwk6+tpuAOr
+X-Received: by 2002:a17:90b:1b0d:b0:3b3:b71e:b2f3 with SMTP id 98e67ed59e1d1-3b9b69620a5mr1127830a91.45.1797676002234;
+        Sat, 19 Dec 2026 02:26:42 -0800 (PST)
+Received: from arch.localdomain (ec2-44-229-123-55.us-west-2.compute.amazonaws.com. [44.229.123.55])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9afd23eb2sm2313673a91.1.2026.12.19.02.26.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 02:26:41 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: linux-leds@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/4] leds: is31fl32xx: Fix missing brightness_steps for is31fl3236
+Date: Sat, 19 Dec 2026 18:26:29 +0800
+Message-ID: <20261219102632.120327-2-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261219102632.120327-1-jerrysteve1101@gmail.com>
+References: <20261219102632.120327-1-jerrysteve1101@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,42 +102,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219044318.3905191-1-l1za0.sec@gmail.com> <20261219061005.GC989762@ZenIV>
-In-Reply-To: <20261219061005.GC989762@ZenIV>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Sat, 19 Dec 2026 18:24:23 +0800
-X-Gm-Features: Aa3M54pf4ofRvKRW75XZRsXjv2O8DEI6Am67js3Cb65fXoz39zJ1XvLupOS05ak
-Message-ID: <CAAwbnpefqAf0irumN9VbZEitGeNv4-p+1x3i9pg-XbTdhLKTqw@mail.gmail.com>
-Subject: Re: [PATCH] fs: defer filesystem inode freeing after initialization failure
-To: Al Viro <viro@zeniv.linux.org.uk>
-Cc: brauner@kernel.org, jack@suse.cz, rostedt@goodmis.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 2:10=E2=80=AFPM Al Viro <viro@zeniv.linux.org.uk> w=
-rote:
-> Nice catch - normal use of RCU-delayed freeing is for access from VFS dat=
-a
-> structures, but filesystem might, indeed, use it for its private stuff as=
- well.
->
-> Said that, I'm not sure that making that thing conditional is worth the
-> trouble - we are, by definition on a slow path; securite_inode_alloc()
-> has just failed on us, so avoiding call_rcu() in that case is of dubious
-> use.   And I'd rather avoid breeding slightly differing variants of the
-> same logics, especially with ->free_inode checks in the mix.  With uncond=
-itional
-> call_rcu() it becomes identical to the tail of destroy_inode(); I'm not s=
-aying
-> that we should factor those into a common helper, but...
+is31fl3236_cdef missed brightness_steps, so it stayed 0 instead of 256.
+This set max_brightness to -1 and made is31fl32xx_brightness_set() skip
+the PWM register write, leaving brightness uncontrollable.
 
-Thanks for the review.
+Set brightness_steps to 256.
 
-Agreed. Unconditionally using call_rcu() is simpler and keeps the
-error path consistent with destroy_inode(). I'll update the patch
-accordingly.
+Fixes: a18983b95a61 ("leds: is31f132xx: Add support for is31fl3293")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ drivers/leds/leds-is31fl32xx.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Thanks,
-Haocheng
+diff --git a/drivers/leds/leds-is31fl32xx.c b/drivers/leds/leds-is31fl32xx.c
+index 513ada8445b4..a07f853c3b0f 100644
+--- a/drivers/leds/leds-is31fl32xx.c
++++ b/drivers/leds/leds-is31fl32xx.c
+@@ -490,6 +490,7 @@ static const struct is31fl32xx_chipdef is31fl3236_cdef = {
+ 	.pwm_register_base			= 0x01,
+ 	.led_control_register_base		= 0x26,
+ 	.enable_bits_per_led_control_register	= 1,
++	.brightness_steps			= 256,
+ };
+ 
+ static const struct is31fl32xx_chipdef is31fl3236a_cdef = {
+-- 
+2.56.1
+
