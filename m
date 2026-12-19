@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797715705;
-	b=VcISJwHcxB+8iSiO3n4zMux9paPG9IcAnzuCZE+pGgu6zqDczsbxDc19VjavogqvYShs
-	 X5KcjL0Dgsp9GxBnbCP4XboCgMnvI4g9OFzx4kGFLhLaDUKjbPqqKMuMWZw/OYLeM4oaC
-	 Ackz6LLFXm4GRw93oYTUxYarKXYrmbGJWCZWWKYkkyY+akDYrF2QKxkBJJJPbZ2OcAvq0
-	 zpxLt/y+DNq3vrll39oXac1WW1XFwH3MWnS34gVy9MPc6H/WymwSJpJCUiaGvHmJZSO28
-	 eK/D7qZVY70BUosSCJX3pLi/KzBD92JowA6XUKFsABlSe6Mu3UmchBcSS4bDxfhBGJQ==
+	t=1797715711;
+	b=fUzD54w+8LPY0oThZ2cxMcBa/DIc4cLM+qz0iCZf+7KD05XpshZwvtRXjlxj1TE/CSAA
+	 Np54OdvFC58WYSh12OgmZSFZo9E9F8mDTX0Hv3g/231FFEQjND7ikacnVpfeH0/J8f2Zu
+	 5scdkZHzajvG946FjdtrIyLmo6kls09EED3RyakFW4YYpWuyBqQ4UE+2lqUYNpoOrf3WB
+	 zXClvPh3MLBYSa/xTybYksVr9bdIQAB4kB/4vlUHn8wMB8ntobF54lTQduQa0pyVc8lKc
+	 wSoJfty74qXfVNhH8eC0nUU8nX5o3uXTqR/+AMCs7uxCmOj+ggFwRq//X6kf7HOiaiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797715705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797715711;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dQGnNZjUnhvugIA8+ReR2XBwspTENKE/i+KWSVnoBOE=;
-	b=0fI5CQL+TBDDP//lawaCjdceyi+RrIpzDJPRh3jefxaJJc05hLiLvi8B+52It1dJL0HU
-	 ouiA/h2zqVRbPpYv9qui5vau7kTR5STpLTV3Ip0JWzb4qUYrFm5XqwxkJPgETlyWLo55R
-	 QDFHHcr2Yol71IvInXQH5TA3Gfx/HDP4ONQr8c9EwfKSaSVc5G0J7rBxAY4AyFA496x7c
-	 LRL5141+WC0kxIPcfaaE1gKp7VJkyDoppjMU3+G12H6rR5bmQo7HyOmqRbHlWnHeyaCSB
-	 eO5clp8g3PsLKu7gl8oca5eaHuj30DAZRcI8pivhfymmWlWKnxdC2PaOtzuq5HPQFoQ==
+	bh=I4yRUGFXO8m/c7m83IpX1dSbb7ZF1J3amk89naIfFs4=;
+	b=x7Xq5Pb+u0vL7qN0C/i9LFFedlw0H4oHdK+LF28zRS2W4z3ybSCapFjRQmLoDUMEp2TB
+	 DmSt5lqEQCgdeBoJd+cIOBfS39vcVR86Plfi0Z/NmYCkAk6TRAAo9+c1cIWqxekcU4hZV
+	 u82GvQtm67seIl2Qp5h2mbD+jIh3U5FnzSfXTtgxWoCc9K8ZDnHIS6paPR2TQarPIcxgZ
+	 2NwA2cKPXBjAC187fnO9GlfjUwVLXRmJCdI/JFhNORciT94ofhCIE1Nr6p41h80tF0hbY
+	 RCwnnCWCVXHKiROYpa1msHzF7wueziVChKxK9y9q6GL4iBJnLJWUgY0zYfh+oP5y5gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewcrHTTi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3GD280t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52C02606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 21:28:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2660606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 21:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewcrHTTi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10E31F000D9;
-	Sat, 19 Dec 2026 21:28:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3GD280t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B1431F000D9;
+	Sat, 19 Dec 2026 21:28:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797715705;
-	bh=dQGnNZjUnhvugIA8+ReR2XBwspTENKE/i+KWSVnoBOE=;
+	s=k20260515; t=1797715711;
+	bh=I4yRUGFXO8m/c7m83IpX1dSbb7ZF1J3amk89naIfFs4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ewcrHTTiIdUtTOk5HM8A9K5mqeEOm8EhTjFgWHK9Os0ejDdeyIKNQbKiGqiJ/4dzE
-	 FwjbLaF4EHJIR3sMAKIcOigNG83OX55qu36dfUXJCeZVCnQvyZsChfCi+Nm5BN3VEk
-	 Y2ArPiu82RQ0qZUNS/5IMkPPs155teDwhkTMaU8Fpyk7fn/bLyxuyVpTaVNYKvA4x6
-	 UL3IvqmkVIo8PQUtLC0Bw8ZoE5CNcJNRuyfCQQPJMP+1cLSPBIh3sdGwdJd2mU1CgR
-	 QYVuu2AWnuoMDefcQJYfSfynhvmpA+wL4aG9lZatDSPtSrUxsT6rDq36iYxZHcrUjP
-	 6F1fMrIGhEggg==
+	b=B3GD280tzikcf+0gvNyIc4KaOmWcgFZ5gKLK7EYGGhgf4qMAPaH7EdN13b9rn3MhD
+	 CeYLq7FTGDBZnhEbTFuY1768GuL0EWnWnU5ceXVRXy6iFLgAaOBU8KFqwoOQyWXoPD
+	 bWjknJcVsQh+XJ/+heSzO5WgcMIjVRYMezFzqCaFBc7mZ9aBzDPTgJPi5TXaHB4dfS
+	 Qa5Sqwis3PpxOb/4MFBKx1EMpCXBmGtKTaL+Wq52FyA/b/16Zjj9FK8joqwdzbb3mu
+	 FsMnxJFbZprdfNm5En4naObZS+ixooiD2kDV3yYqI8hNLLgR8U+5CXvLDeaFzObHLu
+	 91H5wD/THkEpg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Minase Ray <nemu1.2500.o.o@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+Cc: Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] hwmon: (max6639) Fix NULL pointer dereference in suspend/resume
-Date: Sat, 19 Dec 2026 16:28:23 -0500
-Message-ID: <20261219212800.2312886-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/2] hwmon: (corsair-psu) Rely on subsystem locking
+Date: Sat, 19 Dec 2026 16:28:29 -0500
+Message-ID: <20261219212822.2554040-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121958-payphone-nappy-08e1@gregkh>
-References: <2026121958-payphone-nappy-08e1@gregkh>
+In-Reply-To: <2026121925-shimmy-lunar-24c4@gregkh>
+References: <2026121925-shimmy-lunar-24c4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,46 +60,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+From: Guenter Roeck <linux@roeck-us.net>
 
-[ Upstream commit 4ed2256743af12f2f2912ab38e633c01078889ac ]
+[ Upstream commit abfb05085177df84125cd93f357e48376a4a68e6 ]
 
-The suspend and resume callbacks get their data from the driver data of
-the I2C client, but the driver never sets it. Registering the hwmon
-device only sets the driver data of the hwmon class device. Both
-callbacks therefore dereference a NULL pointer.
+Attribute access is now serialized in the hardware monitoring core,
+so locking in the driver code is no longer necessary. Drop it.
 
-Set the client data in probe.
-
-Found by code inspection with the help of Claude Code, which also
-drafted the fix and this message.
-The Sashiko AI review had reported the same problem before.
-
-Fixes: 4e2271ea2751 ("hwmon: (max6639) Add regulator support")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20260905134840.424E51F00A3D@smtp.kernel.org
-Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
-Link: https://patch.msgid.link/20261215-hwmon-max6639-suspend-v1-1-a5c282e3a844@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Adjusted context for data->client assignment instead of regmap initialization. ]
+Stable-dep-of: d6353831588b ("hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hwmon/max6639.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/hwmon/npcm750-pwm-fan.c | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/drivers/hwmon/max6639.c b/drivers/hwmon/max6639.c
-index 9b895402c80d3..a0a6e4b50e421 100644
---- a/drivers/hwmon/max6639.c
-+++ b/drivers/hwmon/max6639.c
-@@ -535,6 +535,8 @@ static int max6639_probe(struct i2c_client *client)
- 	if (!data)
- 		return -ENOMEM;
+diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-fan.c
+index bb390f6c7c3f5..d1b2c8cc60d8e 100644
+--- a/drivers/hwmon/npcm750-pwm-fan.c
++++ b/drivers/hwmon/npcm750-pwm-fan.c
+@@ -4,7 +4,6 @@
+ #include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/hwmon.h>
+-#include <linux/hwmon-sysfs.h>
+ #include <linux/interrupt.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+@@ -198,7 +197,6 @@ struct npcm7xx_pwm_fan_data {
+ 	int pwm_modules;
+ 	struct clk *pwm_clk;
+ 	struct clk *fan_clk;
+-	struct mutex pwm_lock[NPCM7XX_PWM_MAX_MODULES];
+ 	spinlock_t fan_lock[NPCM7XX_FAN_MAX_MODULE];
+ 	int fan_irq[NPCM7XX_FAN_MAX_MODULE];
+ 	bool pwm_present[NPCM7XX_PWM_MAX_CHN_NUM];
+@@ -221,7 +219,6 @@ static int npcm7xx_pwm_config_set(struct npcm7xx_pwm_fan_data *data,
+ 	/*
+ 	 * Config PWM Comparator register for setting duty cycle
+ 	 */
+-	mutex_lock(&data->pwm_lock[module]);
  
-+	i2c_set_clientdata(client, data);
-+
- 	data->client = client;
+ 	/* write new CMR value  */
+ 	iowrite32(val, NPCM7XX_PWM_REG_CMRx(data->pwm_base, module, pwm_ch));
+@@ -245,7 +242,6 @@ static int npcm7xx_pwm_config_set(struct npcm7xx_pwm_fan_data *data,
+ 		env_bit = NPCM7XX_PWM_CTRL_CH3_INV_BIT;
+ 		break;
+ 	default:
+-		mutex_unlock(&data->pwm_lock[module]);
+ 		return -ENODEV;
+ 	}
  
- 	data->reg = devm_regulator_get_optional(dev, "fan");
+@@ -260,8 +256,6 @@ static int npcm7xx_pwm_config_set(struct npcm7xx_pwm_fan_data *data,
+ 	}
+ 
+ 	iowrite32(tmp_buf, NPCM7XX_PWM_REG_CR(data->pwm_base, module));
+-	mutex_unlock(&data->pwm_lock[module]);
+-
+ 	return 0;
+ }
+ 
+@@ -937,8 +931,8 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
+ 	struct resource *res;
+ 	struct device *hwmon;
+ 	char name[20];
+-	int ret, cnt;
+ 	u32 output_freq;
++	int ret;
+ 	u32 i;
+ 
+ 	np = dev->of_node;
+@@ -990,9 +984,6 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
+ 	output_freq = npcm7xx_pwm_init(data);
+ 	npcm7xx_fan_init(data);
+ 
+-	for (cnt = 0; cnt < data->pwm_modules; cnt++)
+-		mutex_init(&data->pwm_lock[cnt]);
+-
+ 	for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
+ 		spin_lock_init(&data->fan_lock[i]);
+ 
 -- 
 2.53.0
 
