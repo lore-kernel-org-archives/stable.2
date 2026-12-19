@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797667853;
-	b=VlM4iUg0srogYgB+m5ndeR6jqCjnT3FCs0srTQC4mxxZlxrlKLf6LFr6I4N4mTHnfvGG
-	 sxGNpo36I5VoNO09cn7emM3WUV3uyHcz+WqxTsusIhGJr5aDJMFrfqCyEddQZ5M+nS9/F
-	 C7J2vOMUNI2zmhbbl6UPqSmZOGU2YCHTuwdZ6j2IQ9I1LVS6mebLrjWHGADiNQ4A4nypV
-	 N5lHPivVbH+JTR1J1LoxYOZs6KpQ3RNNZT8vGMrTkwVCxZltshnyRBNLfmCsCKJoSwhdK
-	 zbzkF6KHekK8PATK7D2Zgn7x65pxl2J5UcyLMBATUz07yRgsy0DbbYsc3dJZTBGWRZA==
+	t=1797668389;
+	b=1ivcP1XvLkTo7ivrk7rKnZsuOR5jBE5/Mhlvln2jMTLneZrOiEaVKEg4nJc7Ljg+pxoH
+	 nG/SbrJ1Smh2/75aUWaDxNZTD/wtcB9btC9BLEkHM1MMgxUsOWeWvH1QypldM0nGw6KN5
+	 bDcGChtdBOETtitx0qegGbn4x3j01MHEgaUj4HpEnZ0aV0WAZtNMfQHV0B/mGoL1mJSqh
+	 Sf7/HmIbpTgWnPX55++zhlgRWpNn0WlH12V15phP6YML+GC4VvQmBodcP5yn8PUBI1xcU
+	 B078hjWv15vkOZeVtDIUEinaE8EMfy7nJOvRKbfFzIvV9rN8jMYuS50/efwNzkPUBOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797667853;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PAQy2yaLgaXFtmRQ1qT/o3iH4ST36i99lp1LnbmGh/o=;
-	b=JckHPae4d7UED4gAscTP9xiq4hzcnyz8rPQZ+prwCotvwjqMqb/o2hud0x34zbXIOG7Q
-	 +1xe2hkku85qHxwUZQbRvgK/6jH9rgA8/tGevTw4cAvYoqGsN6wBo9JOJvpbkD1I+RmUT
-	 e1On7RZONuZ/E/4b3FTE/w3DtjX6r1cmxBFVHdO0Dpj/SjVHr7D5+Ki5qKdfPjADG5ENv
-	 ZxIAn3wZgy0NOHspFA++BLTGmz/IAb0Fy/Ep+feKIVjh5gu1oMbGXP1/ivCPAhOoh5AJ2
-	 PFE6omXUMppeXocfzYb5PG85KIoFPUnfqolm60R8GQrxBBoDK75nkFWEtxyhnvqLsGA==
+	bh=bachpKpsTlZRp71G3xudYlZ6CQqTCvd9+08XqA89bFM=;
+	b=es0N7GOM+q+CKXD2aLSpLNnIitOOzxCS5RCkNfdarHIqr0JjSjty1GuwmpZOUsFskfBB
+	 NqgyIhh6uWHw43XgsAgwaIjcchEbQAa5gCte68IHPg6EV+rEE7S2yni2WKZFht0DQMILX
+	 ahehzHkDDJO5pH0DuHxMGCdFQP2bazZpeN8sPi5OvFV8MDPSF5f55wg1TukY+ntjHnRib
+	 /YTaZ/MWHJFAl3ELclMhCrVe5vF1D7HVc1TRIjLUWgmiJv0gq56s19jMmW2nS3pFE6u3D
+	 B+NFmt+Mqg3I4ceuc5rOj1t9KYfBOkk2LRwCupAiHO18Pv5PoQfE4+JPIXmsilz0pmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="XAZ/62R4";
-	arc=none smtp.remote-ip=115.124.28.49
-Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=laIVeQ14;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D19606A32F;
-	Sat, 19 Dec 2026 08:10:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60D19606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE94E606A332
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 08:19:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE94E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XAZ/62R4
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797667842; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=PAQy2yaLgaXFtmRQ1qT/o3iH4ST36i99lp1LnbmGh/o=;
-	b=XAZ/62R4MdRIYw9kkCnbscLcrLI9SfYXxq0iSt+FTdi8vPGgqLmghScbYBhAy95ETro7j38x3n5Qt1sj5otKkfcjKyCNd54bEJac9j1YCrElIdN/0UjvNuj3+k8zPQrM+QjE8txdq7Y2z550uFtiIc/xKiPBzz8VU4xUW2hNnjs=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07460329|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00621734-0.000825365-0.992957;FP=17242236458204277910|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kRZvYS1_1797667840;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRZvYS1_1797667840 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 16:10:41 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Biwen Li <biwen.li@nxp.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	linux-rtc@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=laIVeQ14
+Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f547c20a19so20737635ad.0
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 00:19:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797668388; x=1798273188; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bachpKpsTlZRp71G3xudYlZ6CQqTCvd9+08XqA89bFM=;
+        b=laIVeQ14xCU7l0jsdgI9WwS6/QiYVVQtFQeg53GrqZdTFXpY+NaQhCb8Pa8WNBiAZ6
+         1mDVCeMj62e93Qplu1bdRDd2HfxOOwk1WTWTLF28PnrWLADmD3t5WHy6Ee4AwO0mVAJw
+         ShQs2dZA71oU56pbx9aSXGeseTk56HvxTblRHOvQZ/DghicW+2lyaOHrs4OPLFkl07li
+         S58hKC+5GJUyww7unwg9MuFcJCN7cUe9AiBcJ8xstL2zba49Bzm7+MAJiBDCoUUtin7R
+         3pu8E9euL/WCFF8RD4LkGM4hcmnKKYRPXZKdEzfLcretpCkfAW2D1f2H/wQXY1sPIr3g
+         i0jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797668388; x=1798273188;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bachpKpsTlZRp71G3xudYlZ6CQqTCvd9+08XqA89bFM=;
+        b=TKnNtYYGWx+7/MfFX6u5FJa6TmSR79ZTlLZ/O+N+hkXB6TL0sB8xBWmZGJRnc1fgEB
+         MJtYG81Xx+sZOm/sdZt37To/qCDp7L13+DPkeu2VAVKTzOcJYMGE2G9AJECbB3j6Ztx9
+         CmXkZIbvthN8bZ8QsOhuN9m6oabQrNEvON+PJ5TrvMkLL6zDqXeQQISYj4D7xWmr7n9Q
+         nbsD1LjNhgxceZmZqctpWQ6az8qOc7v+sloPbUSb2tfCfj76PeBQOeWz34Tro31Fqam9
+         0qKMWVujmZnyxbcnbC3RLTOEWJaUZD9V2d5lbnox+1j/0KEEfQZC8o/wi6DB1O2t5+Uv
+         UjcA==
+X-Forwarded-Encrypted: i=1; AL+hErGDvr0CKDTf0USinOQ5phy18QtFeygTJP0rBvkwFbt5Pf1O6fXQYuyYQBa627/jeAfeI8pCtHg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKcUcDrdfdPPNVoHbDhp5X4cO4ArbeVO069bzEjhXT8hvluD2+
+	qO4Ky56YAKQCNgQyfCq3paWLujQGicAT/HxeETkWCeNge49PQkC45idO
+X-Gm-Gg: AZFdTZde3ntZSQYLR6AuDUw/mnk0EdNaxtFf60aUXnZGP8m2GfxAjDB++KVk2Cn5urS
+	rt2u+W37psGmt+LkzPXnazsW+JJW3LMta5jBWO4+OcghjLCnLcQSwLVIWSSB8QJPY81Mhf0e57j
+	ePfBye6g6MQUqSXdp8OOn6w6uDjyFeQBWsNNUpts4mp5TcqRYA0UME4D3vcuBe0YdR2Oh4dzP/1
+	U1/O+ea4cANGnItNv64qUhX93nY/Wk2kOgHpGNfK8fKVovsDtf0aalLeGKKMBdetk4T4Rl29xyk
+	tBZLwsb4Zes4IrCw5AmNZH/SrTppMEEmGFiKaC5SrLjyCU9CTJtTLEDiYLYzGaA7c1N7B7ot5VO
+	ofRY9+03GxvfQisnnDDnBZzRL5Uil9XVvztkiLbu/ta/biqFb782/EbnxHmBoNCyq+GfhDGuerL
+	6yKmyhXgKg/ebt8r/bMxIWxYIp+73QZBi3zJ1ShVmsssdw273xb0qsVeKhUL6kS9z1g4laIHEFx
+	dfIkDkQehbQwkSaTLu/1b+Q2/Hcpqwlk937xrpGa3U0NeyxXi0g4NHSWQ/lBoLyCRxiJ75r/H+M
+	yh/7os5hfUn3MRJK1scOv6PpgnhJOGWIyi3JVIUQrkR00ZE2a7G1zqaJkE0=
+X-Received: by 2002:a17:903:3d05:b0:2ed:352d:c619 with SMTP id d9443c01a7336-2f590dc57a1mr8162255ad.46.1797668388221;
+        Sat, 19 Dec 2026 00:19:48 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212a6dsm6934095ad.16.2026.12.19.00.19.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 00:19:47 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: peterhuewe@gmx.de,
+	jarkko@kernel.org
+Cc: jgg@ziepe.ca,
+	ae878000@gmail.com,
+	mhun512@gmail.com,
+	linux-integrity@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] rtc: fsl-ftm-alarm: do not program an alarm that is already due
-Date: Sat, 19 Dec 2026 16:10:40 +0800
-Message-ID: <20261219081040.1241964-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+Subject: [PATCH] tpm: nuvoton: balance IRQ disable after a raced interrupt
+Date: Sat, 19 Dec 2026 16:19:37 +0800
+Message-Id: <20261219081937.720847-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,54 +103,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ftm_rtc_set_alarm() converts the alarm time into a counter value and uses
-it minus one as the modulo of the FTM counter:
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-    cycle = (alm_time - ktime_get_real_seconds()) * rtc->alarm_freq;
-    if (cycle > MAX_COUNT_VAL) {
-            pr_err("Out of alarm range {0~262} seconds.\n");
-            return -ERANGE;
-    }
-    ...
-    rtc_writel(rtc, FTM_MOD, cycle - 1);
+An interrupt can arrive after the wait expires but before disable_irq().
+The handler also disables the IRQ, leaving its disable depth at two.
+After synchronizing with the handler, detect this race and balance the
+extra disable so future commands can enable interrupts.
 
-An alarm time that is not in the future is rejected before this function
-is called, but the alarm time can still be equal to the current second
-here: the check is done first, and the second can tick before the time is
-read again.  In that case cycle is zero, which passes the range check, and
-is written out as the modulo minus one, that is 0xffffffff: the counter
-then runs to its maximum, and the interrupt arrives about 262 seconds
-later instead of immediately.
-
-Return -ETIME when cycle is zero, as the core does for an alarm that has
-already expired, and keep it from being programmed.  Also say 1~262 in the
-range message, since zero is no longer accepted.
-
-Fixes: 7b0b551dbc1e ("rtc: fsl-ftm-alarm: add FTM alarm driver")
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: 705c4ed06433 ("tpm: tpm_i2c_nuvoton: disable IRQ on wait timeout")
 Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 ---
- drivers/rtc/rtc-fsl-ftm-alarm.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+diff --git a/drivers/char/tpm/tpm_i2c_nuvoton.c b/drivers/char/tpm/tpm_i2c_nuvoton.c
+--- a/drivers/char/tpm/tpm_i2c_nuvoton.c
++++ b/drivers/char/tpm/tpm_i2c_nuvoton.c
+@@ -184,6 +184,10 @@
+ 			return 0;
+ 
+ 		disable_irq(priv->irq);
++		if (priv->intrs != cur_intrs) {
++			enable_irq(priv->irq);
++			return 0;
++		}
+ 		if (rc < 0)
+ 			return rc;
+ 	} else {
 
-diff --git a/drivers/rtc/rtc-fsl-ftm-alarm.c b/drivers/rtc/rtc-fsl-ftm-alarm.c
-index dcb7ef663a78..afa79038d982 100644
---- a/drivers/rtc/rtc-fsl-ftm-alarm.c
-+++ b/drivers/rtc/rtc-fsl-ftm-alarm.c
-@@ -211,8 +211,11 @@ static int ftm_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 
- 	ftm_clean_alarm(rtc);
- 	cycle = (alm_time - ktime_get_real_seconds()) * rtc->alarm_freq;
-+	if (!cycle)
-+		return -ETIME;
-+
- 	if (cycle > MAX_COUNT_VAL) {
--		pr_err("Out of alarm range {0~262} seconds.\n");
-+		pr_err("Out of alarm range {1~262} seconds.\n");
- 		return -ERANGE;
- 	}
- 
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 -- 
-2.50.1
-
+2.43.0
