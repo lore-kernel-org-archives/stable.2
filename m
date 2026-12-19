@@ -1,47 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687515;
-	b=DEP/kqDM2hl7HcDegPcOJDSYk9hheAugqz1dM16ldgsSCgFDcCUU/73CIweqpcRRrtgL
-	 3VsEuX84GU3A3VHw9KMRuBess8J7z+/DpcmpUz7oxqSNekM+v4ynu3sZwICe3j8+F1EML
-	 wtmwPdIaQUz1kJt74MPCumx3b7jUKsA6Y+zjSe6ICYNOVvvg1mxKOOr2PmZTnUQN6NGwj
-	 jei2OLpM8jlDG+1LGUjrZe0/OAFWxxYjBrMIrcrSE+CvzwZy2qtT0Lmgwv+NjTT1ReQQK
-	 s+YwXELwQM3YIZFr9MpipVI76qFATzk1TOGPSKzi2sU4MQvouzjlkYZGsw9p2kM9yhg==
+	t=1797687532;
+	b=lejSdpyBdFFzAwVB1OU5U/Zp5MvOEKFO9Sw3WMcSGI/xw5mzmhNt0T2avptJpd07x5sN
+	 F6WY9St/QypnlhkHrdx8m2zR5NmWvMVZj2jVkRigfXh47pKOqu2uqzsO6GvJmGf7G/Owt
+	 0dfzNxmoU877ZEDqQM7DSd9UnkKvtNUTp62DOgx/A2/59Nhje73eSoYX4Wu3QgJ46H0Eb
+	 s1JdMaxUGqT8d7VMOtKsp421SPEuxRGz0AkfBa9/NtrqQWcQBCqqIfCy4w7Gtolfea8z7
+	 og4uDdZSXmVHc6JREXyBIpZbyKcjk9rtrNzpD8pkOeSZaVndv8Cdm0MxKCX07KWXzow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687515;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kcNIjT9kxBLPX+SUbxWE+NO1tqYfdaWv+YrdxtenyfI=;
-	b=ebz873GeF1PU9gEqHpG2NSC7ZPFOJLLDWvqt8+ZsX5iPjhef7BGMd+YWYU1ERKsdHIl4
-	 CXqe8/7RyupqkwH2/yLQ9veFUVax3wf6mC0gbAxluwlhWg1bPoLONJVXd6kGtuw/7+RGM
-	 BrIWpm1Mwc2uNUjGIYmJ5z26tZNB9HA8jFvcl8M7ysQVbSfIPtN0EcejHX1Qd+RJdqpgM
-	 QPZwVWtN7hZaBtfEBpqXyAp9ybmwOmucG9A0tSU5lbu0g6H6ux6Lz+RvRylgj3U3Zcr+7
-	 WjZ6NTc4shr16nfFlFAIDb+kHVo3mAq7UDTm41EW/ZFnAbjL9lkpPwKk0gmvj88X9zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687532;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=keiK1Gr4QSOefWHxCf0aHuyW2DG9emDQyGDDMKQ3LX0=;
+	b=rL+QcpG6oYpvGPcQbMnONl4c9YzT0I2Nz+/R4jAmfmcDTR1E2rnWOPDP4faItVkQx8nu
+	 4+Z+O/cwcreVfTvvHPcXS/n2kp1pbibAfy7f/ldC2ta00t9L68AO9g/vGvcf2v1CbCCT0
+	 A5xRyBxwekjA55Jouxf7MV5gplm8GU95TFpjkXMCsup673ASntuMwvmwOKIbNWXtaThMs
+	 97Ti2f6HYEILJw4PCK53EAxNJk5W3jzXslSh/Sv6WFVanYfzBCvo9b0uULtkZDzVh7wHD
+	 xAOLmQ2DRn5i1lCCIRP1EIEsGOIwHdaNpTQuzADDl98FsFI11JGWZnZZ9DDIFFvAY7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zkN68AaU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="vTY6li/x";
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70738606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D65A606A332
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:38:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D65A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zkN68AaU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 932A01F000D9;
-	Sat, 19 Dec 2026 13:38:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797687515;
-	bh=kcNIjT9kxBLPX+SUbxWE+NO1tqYfdaWv+YrdxtenyfI=;
-	h=Subject:To:Cc:From:Date;
-	b=zkN68AaUpagVpcdS0iyJNrW3Lvbrb9xAB7TnPvArZntLeJAS2KuqVmI8uFh5rtFXY
-	 tQRJAH13r6qnfMU4RfJiRiQMwFC5nN3VkYhJQtBM1ZItEGJjPDHl16RrA2gAhu4q56
-	 xr8ALE9Zo30Vr1bGdKag4h5pJFEhXUEIRFPbGlHI=
-Subject: FAILED: patch "[PATCH] hwmon: (adm1029) fix out-of-bounds read of fan_div in" failed to apply to 6.12-stable tree
-To: ayushkumar2.0ds@gmail.com,linux@roeck-us.net
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:36:53 +0100
-Message-ID: <2026121953-decathlon-sycamore-17ed@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=vTY6li/x
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5f9938cso2682473c88.1
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 05:38:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797687530; x=1798292330; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=keiK1Gr4QSOefWHxCf0aHuyW2DG9emDQyGDDMKQ3LX0=;
+        b=vTY6li/x7cWZx6ohgtAwslkEnaUDAS7mdbvP5OfFUSmN5zVu2qZx3Q/+SFKWPoB430
+         ps4PFcSulbybV1wiLx5sc65l0BMhju1uC55c8Rit5tplKs9y6IfRwaprFHA4goZ5Niyy
+         SfDe/vtRdYAXPKPjepTYqNm3maQzLpO75vKaf8QUBG6PsEDcFSDzbV6okQh6g84mfgzV
+         fESXaKdTUCTYuZKsvYZaAHvM+0AOHYFp4LlYbOr5qsTonAb10uRlxTXqVYPVgG7McvJz
+         w/FlaA0pu33nMcQSvlgHFiyjSVQCXOf5Nk38EV8M5yPGLFo3El9TMvwfcXHi6WiLPI4n
+         FZDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797687530; x=1798292330;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=keiK1Gr4QSOefWHxCf0aHuyW2DG9emDQyGDDMKQ3LX0=;
+        b=jwiAbGaNRXc366HW/uSNQdm31w5NxtBs4b60oYCkL0VSXzPEllpBuko9bYXzr9FwAk
+         xbV3BIfnyzyXnuspG+KpMzbDaWNt55nzKENAzvs1tE4TgeMIIlX6bTAYmSgMh43ulmu4
+         WYebNM/HhbGZ/Or+QWOEpC696ooss4XGCdZRgICVKcwKvfey0ra3ftH3FAM2H1JT4w8g
+         PagL9L46lhyJO2+Vid7mVLlTn/ZXdBBttxzKj582/0chUJpLuiRg3wZ2iBNZHIUY9G+I
+         AwiFWFoLNfN6j8sD/4sP/j7W1i+3ETjcLgrnWiJfSnTYCt1//5drlfiy8fGkaCSn9+qg
+         hbuQ==
+X-Forwarded-Encrypted: i=1; AL+hErFbHieHhhPsPcggJGEyKNXhgyhHfcTVAzvF79+3I/fZNkDKfqYXybfKROrQYfnjgOVFlEn/8Ro=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnON6ZjxIXHkd8y+d6dWE1f+0Xq+TideRWkVj7RxuuwkD5b2Z5
+	Oolx0RNat+1+/P1B5ksxbCJw55kowkQEAGTI5OgTCWj+UXA8cR/A/hwaNFZqp90+csc=
+X-Gm-Gg: AZFdTZd9gFfSmtoEtQ/UnBgRGoTnigq4C+ky5SqRqwk96vWacVSAW0v+vkrgZ2EjG1w
+	Cj9yiFq1+OrRCsfHI+fwWHMGpql9y54jiMBOz58REDo3qGUgcCradGcCLG0E7DiSOx44Lhv7qnD
+	QQwRQzXvHTFx9KNOaCLSr8SKySwCaOs39MehuXZ2ZfGehUH+Sn8LZtcAjA5Rq/uWMndimg59XJ+
+	hFQ80omGZgmom+BMb8H9cE+aBLrbFLTg16jmZ1aea9rBWQRT+LkQlZm1ornJKrK1vfmPouITdLD
+	jSLloNaXVoeUcJQS5Som4zlsF5Nc7kkzq/pUf4SOpHEoKMTcxIIZ1Jn4+waxzynf9tD5FsMqLTu
+	Cu+vZRmQy/lJnAwta/19QwCNebDb4w1heoTDwIiQb1ja7ynLorb4CmGhAMx6j4hv8juoqMqh2ru
+	Js+KgTysOR/tk2iAOj1R4a9rJExATpabhpCI3KMmybd8xy83iatc6+shyM3b5GXk4Uk+8GNFTC7
+	OKD5tianOYT4Wi6nmDbr4N38weG3hL6HmM9FDxEK5EV/tL2UjermGw/ehWuEILYzqyhfEa8TY40
+	FSOyelCJYBW3CB9lGbss3DTzx4AL0puhqwjM7SUPbq5N+zk2iKQZZeEZUuRGlJe34BcATYVPieG
+	oaux1Vq8kdPqAbwXTyEk+pD6ghUToLOYscFaZQR7JcJC0kmas7o3NW6L+lV2ky58ckWke2Q==
+X-Received: by 2002:a05:7023:c9c7:10b0:1be:3e02:fe94 with SMTP id a92af1059eb24-1c1512497b1mr1722643c88.29.1797687529783;
+        Sat, 19 Dec 2026 05:38:49 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm6330538c88.1.2026.12.19.05.38.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 19 Dec 2026 05:38:49 -0800 (PST)
+Message-ID: <efe495b0-2d97-4661-af92-a938316e1afc@kernel.dk>
+Date: Sat, 19 Dec 2026 06:38:48 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,96 +93,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] block: count integrity segments across all cloned bios
+To: Greg KH <gregkh@linuxfoundation.org>, l1za0.sec@gmail.com
+Cc: cachen@purestorage.com, linux-block@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>,
+ stable@vger.kernel.org
+References: <20261219132150.2175111-1-l1za0.sec@gmail.com>
+ <2026121928-frying-sway-3d84@gregkh>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <2026121928-frying-sway-3d84@gregkh>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 12/19/26 6:30 AM, Greg KH wrote:
+> On Sat, Dec 19, 2026 at 09:21:50PM +0800, l1za0.sec@gmail.com wrote:
+>> From: Haocheng Yu <l1za0.sec@gmail.com>
+>>
+>> The integrity scatterlist mapper traverses all bios in the request.
+>> Counting only the first bio underestimates the required entries and can
+>> trigger the segment-count assertion. Sum each bio against the lower
+>> queue limits and check the full count before storing it.
+>>
+>> This issue was identified by a tool developed by our research group,
+>> which combines static analysis with LLM-based analysis to identify
+>> potential bugs in the Linux kernel.
+>>
+>> The issue was identified through analysis only and has not been
+>> triggered or reproduced at runtime. The described failure scenario
+>> and impact are theoretical; we have no observed runtime symptoms or
+>> corresponding kernel logs to report.
+> 
+> You have done this for a LOT of patches right now.  Please slow down,
+> reproduce the issue with a real test, and then consider sending the
+> patch.  Otherwise maintainers are just going to delete all of these as
+> you are are just throwing them at us with no feedback at all.
 
-The patch below does not apply to the 6.12-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+This patch is also garbage, so yes very close to just blocking this
+sender.
 
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
-git checkout FETCH_HEAD
-git cherry-pick -x da769950efffad05ea688190a8c9ac920067bb53
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121953-decathlon-sycamore-17ed@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From da769950efffad05ea688190a8c9ac920067bb53 Mon Sep 17 00:00:00 2001
-From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Date: Sat, 12 Dec 2026 01:57:51 +0530
-Subject: [PATCH] hwmon: (adm1029) fix out-of-bounds read of fan_div in
- fan_show()
-
-fan1_min and fan2_min are fan_show() attributes with index 2 and 3,
-which fan_show() uses for data->fan[], a 4-entry array, and also for
-data->fan_div[], which has 2 entries and is the last member of
-struct adm1029_data. Every read of fan1_min or fan2_min with a fan
-reading other than 0 or 255 reads past the end of the driver's data:
-
-  UBSAN: array-index-out-of-bounds in drivers/hwmon/adm1029.c:175:20
-  index 2 is out of range for type 'u8 [2]'
-
-and computes the minimum with whatever follows the struct as its
-divisor.
-
-The minimums use the divisor of their fan: take fan_div[] modulo its
-size.
-
-Found by running the driver against random register contents with
-UBSAN enabled.
-
-Tested with the same change on Linux 6.8 against a simulated chip, with
-and without it: UBSAN stays quiet and both minimums are read back. Not
-tested on hardware.
-
-The patch was written with the help of an AI coding assistant (Claude),
-which also found the bug with a test harness that runs the driver's
-own source against simulated chips.
-
-Fixes: cae2caae7825 ("hwmon: New driver for the Analog Devices ADM1029")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
-Link: https://patch.msgid.link/20261211202751.72157-1-ayushkumar2.0ds@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-
-diff --git a/drivers/hwmon/adm1029.c b/drivers/hwmon/adm1029.c
-index 5602989dfd2f..ad51b9ca80a0 100644
---- a/drivers/hwmon/adm1029.c
-+++ b/drivers/hwmon/adm1029.c
-@@ -169,17 +169,19 @@ fan_show(struct device *dev, struct device_attribute *devattr, char *buf)
- {
- 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
- 	struct adm1029_data *data = adm1029_update_device(dev);
-+	/* fan1_min and fan2_min (index 2, 3) use the divisor of fan1 and fan2 */
-+	int div = attr->index % ARRAY_SIZE(data->fan_div);
- 	u16 val;
- 
- 	mutex_lock(&data->update_lock);
- 	if (data->fan[attr->index] == 0 ||
--	    (data->fan_div[attr->index] & 0xC0) == 0 ||
-+	    (data->fan_div[div] & 0xC0) == 0 ||
- 	    data->fan[attr->index] == 255) {
- 		mutex_unlock(&data->update_lock);
- 		return sprintf(buf, "0\n");
- 	}
- 
--	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[attr->index])
-+	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[div])
- 	    / data->fan[attr->index];
- 	mutex_unlock(&data->update_lock);
- 	return sprintf(buf, "%d\n", val);
+-- 
+Jens Axboe
 
