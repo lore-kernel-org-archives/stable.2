@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797708099;
-	b=hNJE3+FDXTHK+ZY74u0X8gF2uv3Q4mmHImgfENAKK7vqedzTBkp0kU1dvLcNJkvvhOYF
-	 qGiFvLYIq1RoZY1lhWTBig/QpFi1nw1OPXT4cBdC/RXnlk8w5QtduoFiSK5cyNmnAY2+y
-	 50E13icUu9zE0bCMXSm7z1n2s5u5AkDBKZMBrX7OU4StpaGAGY844ArIp9+cJJ4S1/DiB
-	 EQV5AxmE8jl2UYTMPNVaBF89YwHN/SLttdpUCyGNQaOLLUgjK4sJnm8XDhSh6bIspLiTb
-	 bR+5IaBOUIej2IlrlAbH0LCpU2cuSvJo7QqWe9I2LlemjKwOZG2G5YnjCguXsZLUX0g==
+	t=1797708280;
+	b=vEEXSrGmIv+tYJvHeK+gkaIGJ2pdTQi2qif8CTVP1TSOXjcE5S58CtQFCKYKwG3Q7dzw
+	 RyUXTZduvtP569EfBjOzERdwqNzdF8IfmjY7LwL18JV5ExZvfQBuzt/1R4mVjpj3znBom
+	 hwcTEsMz4TZkjKVSEpFE7YIk66yVr4LLjSPhA1jVO+ozEfgBfs9vEI66m87ID6jExUzkc
+	 7zjx3hRaGvBHKY22bW3GeHkkl7LUp3aiqJ9cdUjc5mtQhRJwzV+2E8dhV+pRUzY8BA5bN
+	 D9JyYpMkdriuZ+vpiMISBMxt9xax4wZba5ysY4cv7BdxB5ZeExmPepUyN0SKXb6JR1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797708099;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BjdcmHY64cJXh03WlN/1WEMSEUtjAeo4Dsoy03eJv0g=;
-	b=Hiyb7uWlPa7gBhIrzcBYJoDUugwAkz8g2YvPXAnAQ0C4sLhNHkr4mQn2pZR1m+Hbb8Up
-	 4dY/fdsVIU//UCypRItznD4WMmHDgH8L+JDmzw6JwymeN9vzLlb9s1U2s+k15ieyotHZA
-	 KfuZ/MmemfTJ+TiljIrDuDz/rC+hEc4g86gUqG9Wqdg2qa8h58fg0zIJ1hrody+uaZLoH
-	 HT0DcNFSBA/dH26tikUzhhpRx1SOzphoO7TiPNN9kl5+rk+kthVb68hf3FihjdDg8SSjk
-	 b5zzB7SUnhHrC19KPwZ/HQwnMoA66LBmY96h148aT0k8IMtDWAPH+JzozOMT8sdIVfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797708280;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=UsmafQyXeGQEzvYHdc3mYJKo8G1UPHmINrIDxx0fznI=;
+	b=WR5wDknmkZSYZG3TpmsdOojPdhEzanvsQJiQNbWjKVMqONjgNVDvBsA8eOdH41mgh3N/
+	 0oS4GezIFA6nojG4M2FqRv7xstnZarUNxFcL0r43jESzbdeRJlzfh6U/I4a1nRF+Ys0oy
+	 IgJ+IyYTp4ZNH3kiNtrnVsSN+cwljOaObDhXqrjIIgie032h2BUJYGiWcviCvzHYLsOxh
+	 ATSSjQ+cWlJvhhuosPwaXVIuvjyB04UoUENcJBLRF7DYRku81NrjiQpIDQIIW+eIJ+xzY
+	 O5Xun5HtzjCG3lJbduVPDpZhXleyyO7WaepoGtjtpetL+Rldg3mgfXIrA10/TBIb5pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+nvplVK;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVKghyDk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8292A606A339
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 19:21:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8292A606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F0D5606A680
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 19:24:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+nvplVK
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ed3146c1c5so1088688f8f.0
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 11:21:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797708097; x=1798312897; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BjdcmHY64cJXh03WlN/1WEMSEUtjAeo4Dsoy03eJv0g=;
-        b=Y+nvplVKJmHd1esoGmiYU/6bAzriQR52F/brfSEVcWlXGoLmA17EzMcol5rz9BwpQj
-         3NULZG+7X7fHBA3IN72pSoj5PZhW16csilaTQTvTGZY7k+NBjja7VDHxiDjiQPCW0HLc
-         ikpJVDkLdhuqQU03Q4JAyABadsuEXlF/QXC1oRUfSSpq9/Pb2w0uAu7VHPz95plwuL6C
-         c0MCRliaXDbaC378ntPWjBV1wKJod2mZIJ6Zozs5J+sRJ2Te20zdFTZFRR4eD5XVnjgq
-         bgREgv20/H3aG70nzoA0MORn81r4HZ4zGyZKDIjjeNiXgF8Rrv7KBiTPVf4O7Rh37mMZ
-         E9YQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797708097; x=1798312897;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BjdcmHY64cJXh03WlN/1WEMSEUtjAeo4Dsoy03eJv0g=;
-        b=vTp5cfSNIQKuBRitMR56ruFjNxUC0Ke5zfIuVQwOXW4YhV1st7n9zY44Upcu4k60JE
-         lWV/kohC2vHp5yXSPzOSrmjLAqusDi9elfe5caSbr7oHXv5mdroJ6k6d7CanSONjA5gM
-         J6k8DkKHwTYJewpAqX8WyGRP3bdFRhQo9iui5j+NIRN4+7DscWozb/x7GCpVUDy+IUet
-         98gyihcHK/TruQutCzatsrWBQstiuvuFwpHFyv9lRebvUA3b0jh5gmfNjkkq85S+RUD5
-         3/Q3eySUKytX72PYOObJNuL2zdly+C0Bzz8ZlePX6dYUEqxy2QRGjJdi/X3mPLBo4Rp4
-         ULXQ==
-X-Forwarded-Encrypted: i=1; AL+hErENr7nmEYkWSuz8Rj/mrRMY9p2X5zyxnyckq56v/uQ89iT1QRCf+oo20bL8atqAGm0nzJYE3i8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnY3AnUDnnXsiLQLuWhsvJIWLTW6ya912AP1jqsZZLYByZGZez
-	Sxm6WzUotZPU2Pnsdo2c9ujENWfJC2inWx53CiF1F6vMm/GWKleL93GObaukg792jlw=
-X-Gm-Gg: AZFdTZfu8VncFIKagsZyI2AWl6XmH7TWAn9N27wjsstR7v6h9rV4yjSgKAOVPvwltdC
-	6QEH76OcGoR4SxEluagvWa9MgP7wdUD3MHAEtlsxr9DpXndJlJG9dK8qGpakwsQAHf/mCmwba9N
-	YHkXhBDXqhyzM+fxMeXy2VdEVdceFPxTBI9p1OYW/LDw2hTE+EICqPwu+oK22gY8dQ7uq0ennI1
-	FaTlp69JBJDxF5BdWJEz53aGsC91eOxJ82Pdh2rstwwiHO9io1zwC7SSFdsj5w7VH5suVJ1Tlvi
-	yMXGozG2+5aPaqPoKsRjnAnIO5mmnzNsA0eRTydTPEA3EQx0vPJcycMTQoqk3q7pZLYFqMx6ePU
-	yJRvh9KNreBqhczGpxqFUNVjgtTJbkh1VCNyiSYI5htjOHOPYOrUvguxmgyFY/jX7THFOcFWLnG
-	kBBaaiDucEoCzi9JntBTM182c8hrRCxoHHCHKSM6x1SmJ4wLE7fmlzpY6M6E1Ch9sEzbVkW4ULH
-	wMk+yUUnMTXnHpP1kXrn9PlukuBHxQ2U1SKpAolTAPbqPv5maMBbtxUSAwg1ldn8yVGUv3Q2XKt
-	uqQx58d9s2w91IZJBZj2U8fQE1SVJytSI+9mpbDBmTEOaXikFvxsNWr0HDU8zwBUK9rwVN9uR3z
-	PqRECbFhy+iE8UKu0+k953MjxHxqQe4IDCw==
-X-Received: by 2002:a05:6000:454f:b0:4e8:ce77:9a6f with SMTP id ffacd0b85a97d-4eee26709e1mr3082962f8f.14.1797708096827;
-        Sat, 19 Dec 2026 11:21:36 -0800 (PST)
-Received: from localhost (178-84-201-199.dynamic.upc.nl. [178.84.201.199])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee141a452sm5892074f8f.32.2026.12.19.11.21.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 11:21:36 -0800 (PST)
-From: Amir Goldstein <amir73il@gmail.com>
-To: Josef Bacik <josef@toxicpanda.com>
-Cc: Miklos Szeredi <miklos@szeredi.hu>,
-	Christian Brauner <brauner@kernel.org>,
-	linux-unionfs@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/4] ovl: refuse ACL entries for ids the stashed creds do not map
-Date: Sat, 19 Dec 2026 20:21:31 +0100
-Message-ID: <20261219192132.26827-4-amir73il@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219192132.26827-1-amir73il@gmail.com>
-References: <20261219192132.26827-1-amir73il@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVKghyDk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C9371F000DD;
+	Sat, 19 Dec 2026 19:24:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797708279;
+	bh=UsmafQyXeGQEzvYHdc3mYJKo8G1UPHmINrIDxx0fznI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JVKghyDkwNrT27ufZ0a6rFTN1v03EIyBy+7yqNjC3OCZE6sgnD4S6IIVRqnJWIFdb
+	 ahnNgGp+5yWc+mprI/2IGGHOlWiJMaZGek2vEbPvZwi7NYEF8Vz3WKwJBe6br4T5lN
+	 4XBo8gOzrisbfgkC0ag9M8Vs3/4qO4saP4DPFhjqaksg6uI3YN59OykacnOvhPq/Lu
+	 pKRwI/rbYoOJW57sH98agWqBT8VTadbgD61Egyf4YBa+0DxvEpzqY7sMUbO1oChp8T
+	 OKSRyrwMt2mWa7AhRCNqBO2nqrD3BKrngO5bK3ihE6+fAB0f0ZdR68W1Ie5caaph6p
+	 FWAVwlhP5k0MA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Lee Jones <lee@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] gpio: davinci: Validate ngpio against MAX_REGS_BANKS in davinci_gpio_probe()
+Date: Sat, 19 Dec 2026 14:24:38 -0500
+Message-ID: <20261219192419.1564965-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121939-bouncy-uncommon-999a@gregkh>
+References: <2026121939-bouncy-uncommon-999a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,54 +61,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With the override_creds mount option, setting a POSIX ACL can add an entry
-for a user or group that the mount's own credentials don't map, which
-those credentials couldn't set by themselves.
+From: Lee Jones <lee@kernel.org>
 
-The syscall translates the entries in the caller's user namespace.
-Overlayfs then sets the ACL on the upper file with its stashed
-credentials, and with override_creds they can come from a child user
-namespace, which maps fewer ids.  But vfs_set_acl() only checks the
-entries against the user namespace of the upper file system, and nothing
-checks them against the credentials.
+[ Upstream commit 05a86b7a2153f94da495e48f5c57fa67c8a0039a ]
 
-Fix by returning -EOVERFLOW for such an entry with
-ovl_creds_has_mapping(), as for chown and create, before ovl_set_acl()
-changes anything.
+davinci_gpio_probe() validates nirq against MAX_INT_PER_BANK (32) but
+never bounds ngpio against MAX_REGS_BANKS (5, supporting at most 160
+GPIOs).  A larger ti,ngpio value causes out-of-bounds reads past
+offset_array[] and out-of-bounds writes past chips->regs[] and
+chips->context[].
 
-Fixes: 539a0879de47 ("ovl: allow to specify override credentials")
+Reject ngpio values greater than MAX_REGS_BANKS * 32 with -EINVAL and
+size offset_array with MAX_REGS_BANKS.
+
+Fixes: 8f7cf8c65746 ("gpio: davinci: Remove gpio2regs function")
+Closes: https://sashiko.dev/#/bug/linux-59cf1b6f-2241-467c-a82a-93a3d1bf5d16
 Cc: stable@vger.kernel.org
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261213164134.3360665-2-lee@kernel.org
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+[ sashal: Adjusted context to preserve the existing ngpio assignment from pdata->ngpio. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/overlayfs/inode.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/gpio/gpio-davinci.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/fs/overlayfs/inode.c b/fs/overlayfs/inode.c
-index 6aede807a5133..9f871b174afd9 100644
---- a/fs/overlayfs/inode.c
-+++ b/fs/overlayfs/inode.c
-@@ -578,6 +578,21 @@ int ovl_set_acl(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (!inode_owner_or_capable(idmap, inode))
- 		return -EPERM;
+diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
+index d640506f3d943..5d152c9cdc7d0 100644
+--- a/drivers/gpio/gpio-davinci.c
++++ b/drivers/gpio/gpio-davinci.c
+@@ -44,7 +44,9 @@ typedef struct irq_chip *(*gpio_get_irq_chip_cb_t)(unsigned int irq);
  
-+	if (acl) {
-+		struct posix_acl_entry *pa, *pe;
-+
-+		FOREACH_ACL_ENTRY(pa, acl, pe) {
-+			if (pa->e_tag == ACL_USER &&
-+			    !ovl_creds_has_mapping(dentry->d_sb, ATTR_UID,
-+						   pa->e_uid, INVALID_GID))
-+				return -EOVERFLOW;
-+			if (pa->e_tag == ACL_GROUP &&
-+			    !ovl_creds_has_mapping(dentry->d_sb, ATTR_GID,
-+						   INVALID_UID, pa->e_gid))
-+				return -EOVERFLOW;
-+		}
-+	}
-+
+ #define BINTEN	0x8 /* GPIO Interrupt Per-Bank Enable Register */
+ 
+-static unsigned int offset_array[5] = {0x10, 0x38, 0x60, 0x88, 0xb0};
++static unsigned int offset_array[MAX_REGS_BANKS] = {
++	0x10, 0x38, 0x60, 0x88, 0xb0,
++};
+ 
+ struct davinci_gpio_irq_data {
+ 	void __iomem			*regs;
+@@ -214,6 +216,8 @@ static int davinci_gpio_probe(struct platform_device *pdev)
+ 		dev_err(dev, "How many GPIOs?\n");
+ 		return -EINVAL;
+ 	}
++	if (ngpio > MAX_REGS_BANKS * 32)
++		return dev_err_probe(dev, -EINVAL, "Too many GPIOs\n");
+ 
  	/*
- 	 * Check if sgid bit needs to be cleared (actual setacl operation will
- 	 * be done with mounter's capabilities and so that won't do it for us).
+ 	 * If there are unbanked interrupts then the number of
 -- 
-2.56.1
+2.53.0
 
