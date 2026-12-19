@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797673889;
-	b=P1yFb78c3j7HYi/z5wzlacBuM152iIgjDodrBgz0mWOMEp3UDDYudhc7Blv7rpvzrXd3
-	 /Nhp2Z5YIkTdhlUinYWoRKVd1XwAiKo9a37BqHGTukmKGmAvR/bPL5dEeryRwiwN1y01s
-	 91PJ0FYv9Vhp0LeYG3DjLHR77kQ9KzfKqAI6CjeVnBo2mB0jGV57QABefLL1P+kpxZzU1
-	 M+ky6m6HUbUM3SQwrNkFtJv/EVWz0M00Q3D2bUPcX7BYoRaEfamggGBWd/YkM0SgPJjaW
-	 2aBBjetfIw2iydkMkkxcRLgba/pkVmV/KVMO4DIPKUKspCVofCCS75coVgOAF7OLCZw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797673889;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bcpkx1UYl9Z15EhfZUMBZn3t+nlW17qpOusMmp3OCYE=;
-	b=gMKQHVxKp22Yvu3ntjo1Ff9/RbyJXoxLzfd8ppk4K5JLGSJ7IYrx8KfUwGnYCiEQjR6u
-	 r0SQH0uTrZxNZS7CHsc8K+f08Tnim9M+te5CA2IquyBA+br6nlDHEm8DJvMmM7GKFUGni
-	 3H4ZB5VP7WAprW3TlpFTFLDYhiTruyK4BDfiJGmkVMLrvOgQhZxCf8w9Gigjf8HTZKiG3
-	 nP8R46UXLnmqXtxMs/tAYNQjmUsGf+SEz5XgZF+8xOA5LMG5CbWKm24UdEPGRszMaBAmK
-	 QHxPKjUcYuIAK9rMKbS/XHHl51ljV8BdYPNYltXRpRgDmQokEYM7ofqJB8wOsFCHEAw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CexQx01g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797674007;
+	b=26OIJOEnfnsOUSSncBeR6NBujIzrUmQ7hgGXcfpfyArbN/nKcNes7SX/7tP2aaHnwdaq
+	 uwhi1nO0HtIL5zBbx8+uJqAa/wm6MRK9ni4ORiTQMbWifKHVHPdeixQ9h4EQM/xQ+nItz
+	 wlfwwGzo9YbybzMXkjwQvdyNv8kglyY7jPrSqJ83ZfK2nhtP0QgD0yEc3D3kgFfWzo+nv
+	 XK732yck9FHy6e+hvityApvmFv++blQ3V4+IgdEI0DyxSnyrQE+cBxS67tnARra1em/DP
+	 XeG1CUEZcZyhYTDVWq6DbIf1JuJUO+/kqrM0FbkCSxNAQZMmGWEGX+uLLptbsyju8fA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797674007;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Gp6hyhl5i9+RjvDNykVJlpaRWy3DpWQS28dynLBxkrs=;
+	b=OPdwNR0HYOH1a+f0FcaUWpyy/sSwXzOG9za28r5rJV4kC5o5hnGViDlHB95utIJx9yn+
+	 rBBy7bC8g0uM3mkbi+odRezzwFvdH6ogqIm6KEL02eOHMLN1pV2qop/m1Juhlkz3TrggA
+	 L+QBYlEQpDV3A6OrXk+5+khQK78Jtv5AblSKO6M/5E1XfbNQ8Z3TxwEwKJR2hlCeWFvLA
+	 FXjkNKiejR/EO5AuoDzNGFZQgukZK0eYVieYtGKuw+nynF222x28BqzuJJ6g6Psw8qeFJ
+	 /7Agx+dhblTlNvgotRhxy/rCCPKtZMKl8z0QOuTyNQlW8eUAdV/dgAsbvFM9ck4me1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nKzXDiEU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91862606A32F;
-	Sat, 19 Dec 2026 09:51:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E5E606A331
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 09:53:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41E5E606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CexQx01g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D121F000D9;
-	Sat, 19 Dec 2026 09:51:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797673889;
-	bh=Bcpkx1UYl9Z15EhfZUMBZn3t+nlW17qpOusMmp3OCYE=;
-	h=From:To:Cc:Subject:Date;
-	b=CexQx01gME+NLBe10C33H/6YnhtvYolojaTxyAMR8xGznHbdzR+DPioyTvipUOJ0o
-	 x0NpDDYSlGE2aLDRTRCsekU8PCvQlE/CRn2XuYZNfnoRgrMuJ7TMBOkDCngg9cVNGN
-	 50ANv7OCt3eGDJ3X2LUEYe+rc8PVFuqZBUtPPfLp9goJ6bHKRlzxoIG2s7TVmJtmVm
-	 bLICNala24BG5kw+jd0G/dZGOAphfjSMthZY5tv8eS68aZDqmNynXVvJWNVSvq4SdH
-	 wtyDwx1NxjifDO5JQKdmaboyjQPSdVVw2t+9Pq0FHjpURhO1Dbp3d0BDE+N7y7JuoT
-	 T6aYXQBoQVQFg==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-mips@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] usb: dwc3: dwc3-octeon: fix port power GPIO output select field
-Date: Sat, 19 Dec 2026 10:51:25 +0100
-Message-ID: <20261219095125.10134-1-kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nKzXDiEU
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-681d7999c8aso257383d50.2
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 01:53:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797674006; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZX2V4T3CTfEmi+v0FvGxgKrMATfdoGKIPyhF7cQV6oVUo1SY+5VUxR04Fc/lJtjPcc
+         eccUXZJhEi4XSTDS+OflPWHdNy54G+FFu3GJWKXc5jC0vPzsYDyiA1di1AjOv54Jrna0
+         kqyjjnhFJ08cb6rBDc1PoKO0sf4ZA3SQniOdfQSMl88iEiqBT0eaJ+rUBCoQ6Wybkene
+         CB8Usox5K6/oadlw92hh/aqUpviPla0yNMWLGnSTANF4K3UK6F3FFrnz52YLadsuqCyS
+         YLXtASK0ule0SEkW2SCTFyWNv2cSCg2pR4KHmyAVxBtRU72jxzwuo1T9mWICYZx4x7SC
+         0iwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Gp6hyhl5i9+RjvDNykVJlpaRWy3DpWQS28dynLBxkrs=;
+        fh=4eeKBduC/S+3zqEYL3iQzMTWUQMf+JSt/iL9paMnGco=;
+        b=p+rDkUnDJUVbS6jh95Jjn0HgBBEJ2R8gOR5c3nw+v8slqY1ismghgkbfVDv+aIlPym
+         RIZha3PbrNZLis9fhpsg9pgEY4+auQY2KOSIU+dDzTf4bW3IpGw8YTq6qi6Q3Hyi9g9l
+         pAzuD7c23qrxLMlA5e7Z3fdhzEcjOt7ffU2/CKUe+Oy4hiAkKuMYnA+I22cec084Qoyl
+         fakaKJrhuDiC4i8bhUnDDxAJX4G3RdkpH7QDMtxRaVKymxyDEJQLESPqn8QC7nhUVFoC
+         HeiaEYogG3kBCe5nO/HhjgLeUZaevNDUuh7KwWDiihmoj8yuDn5icOvuJ/4rmlmsL78R
+         YDOQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797674006; x=1798278806; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gp6hyhl5i9+RjvDNykVJlpaRWy3DpWQS28dynLBxkrs=;
+        b=nKzXDiEUqlgMaDBI2WYj5WiYd2lF3B/32X30RaLVE9TLXq+Y5aqOp9X1REKosJ8P6s
+         UGirFxypz2wdcp+IJgpnLH/fT1NxKknYn4OvY+DG0DleugeZsy6hcGylFdu/1w2fH+/A
+         HTuoyUHKZQRgD0fxtNUtjQ7Eo4dFhV5H0ZVRLqVfqRXLBas8pKTSEH1M9JMszVambirf
+         AD3SIxooU2sacFdABc4Xx87JIh4ttFYzdf9anlyBDIZxWU0uKGEHgNlS4eYXye2fTwr2
+         chVcNYS53tqDON0kEIMHuIryAlNDfXnYg/NR8wgisvZNRAkztjj3DB6WvMGkcDsJAM9B
+         Z/sg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797674006; x=1798278806;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gp6hyhl5i9+RjvDNykVJlpaRWy3DpWQS28dynLBxkrs=;
+        b=RPmr8XNQ3VhxIl4J8qRv1bGhMRwH1tt3uFWVFrZG1wFrxrPiyPJY16+ylCaIIbMPRO
+         4TZmGH+SoXTV2eBXvdwXeVbZBMpIU+RHsI68bJNtSXBExUUYmk/PzXhpKWPJwf5119pA
+         DRl/L3j8sLS05My7pmiobfvf3vtEXxhupAEbzotoOTsMbwI8Oogsc+dSa5qn97AvL+kP
+         VTfxBhAsLLQIox43bKNs2rRtX1uGUTNoUr2c6wseB/wj/8uMIV3xaGvC+eVpf7pdCOJM
+         9HMStC9xdtCatFj+BfsI25jikJ9aeGrA3Jqm0a9YMcJycgDztSwPJJwonOAVEqSjQ0jv
+         Fqhg==
+X-Forwarded-Encrypted: i=1; AL+hErHTPf/IdRKAyhXXv+nrizBylvENmf5MSQli4YaGVy10COibuVXM9thHEmmSJL3pBUFyWk6F3ZE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxf3cIyONPynNTXbub3GAsocEZlqJyBef4q3ZmRevcUPCWCbgz
+	Uyryc2QmAWKQ4YfyWnMARoZaBIn9RVewLMF6idTJsDkwlUEYT/tLoIG/SjoMmmqBRmmyxUwFpaa
+	S6NljX3waHQlZ+3Jqa8HUGPb4XAAb95w=
+X-Gm-Gg: AZFdTZf0XjrcPLA9ZrU423xOY/Yk1iTmCI1Kgnn6e6f16L5KglwdaA/l+pExf6Ls6Yq
+	too3sn3/ZZvJwCB71nA3tlimiNgq0IyBgyqvIu2n7YUjGuBv5aRG6EqehLFFAXUuBOW2/sTaV/M
+	0giiHOxx7Bs1WDokQv7RPjUrYotdw9/JFBoBAhuqm5IkymZwyRmU6dRfiwWImafRV1fznUGtP3c
+	3R1bDcceLfq0H1mYtC/SMPTIqPAZW7sV5XpXOKlKx05956uK8F2Atm9mDjNIphRvyN/95P43HlF
+	yrpfg4RbfsfxfiNWcqbtStKLCymZpBXpVc4M3uYeXSHI/vBUUCIfNeGMxixD1s0Jp3s0NwezZQY
+	jCSpHe/uLwPz9gsz/NgBDAOzUOWA7GfSYeo7rqyUQUA/4CzZOub/GpvhQszhV
+X-Received: by 2002:a05:690e:190d:b0:67c:10f8:ae42 with SMTP id
+ 956f58d0204a3-681da908f41mr282922d50.157.1797674006271; Sat, 19 Dec 2026
+ 01:53:26 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,92 +104,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com>
+ <CAKbEznsmp3MfRkjtE1GMUBPBTxAKgb3yptd+ENM1h4b-u4w9HQ@mail.gmail.com> <CAKbEznsd+Ha8Oa7hNRVz4=NPhr0OG=RNVz2Wkq3tFiyQg+V+9w@mail.gmail.com>
+In-Reply-To: <CAKbEznsd+Ha8Oa7hNRVz4=NPhr0OG=RNVz2Wkq3tFiyQg+V+9w@mail.gmail.com>
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sat, 19 Dec 2026 18:53:15 +0900
+X-Gm-Features: Aa3M54q4qvSYeuMZOg6l2Ib-1txxaLSWxVpTqkqmNG3vtoQKxvqn-jEJQLMKoN4
+Message-ID: <CAKbEznsXT7VbaWug5fnuESgOxZACFmNh6U3k9i+eFxPXwmFgiA@mail.gmail.com>
+Subject: Re: [PATCH v2] drm/imagination: Don't retry a failed unmap in pvr_vm_unmap_all()
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Matt Coster <opensource@mtcoster.net>, Brendan King <Brendan.King@imgtec.com>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+	stable@vger.kernel.org, Alexandru Dadu <alexandru.dadu@imgtec.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-GPIO_BIT_CFG[OUTPUT_SEL] routes the GPIO to the USB port power signal.
-On OCTEON III it is bits 20:16, with bits 15:12 reserved. The
-cvmx_gpio_bit_cfgx union carries the CN6xxx layout (CLK_SEL 13:12,
-CLK_GEN 14, SYNCE_SEL 16:15) with output_sel added above it at 21:17,
-so the driver programs the wrong field. On a CN70xx board VBUS never
-turns on.
+On Tue, Dec 15, 2026 at 7:46=E2=80=AFPM Gyeyoung Baek <gye976@gmail.com> wr=
+ote:
+>
+> On Sat, Dec 12, 2026 at 11:02=E2=80=AFPM Gyeyoung Baek <gye976@gmail.com>=
+ wrote:
+> >
+> > Sashiko's review raised two points.
+> >
+> > Point 1 (L1/L0 table leak) is the TODO we agreed on, so I'd leave it as=
+ is.
+> >
+> > Point 2 (GPU DMA UAF) is new with this patch: after a failed unmap, the=
+ SW
+> > cleanup drops the GEM reference while the PTEs are still live, so the p=
+ages
+> > could be freed under the GPU.
+> >
+> > A proper fix (an unmap that cannot fail) looks hard, and I don't know h=
+ow
+> > long it would take. Until then, I think we have to accept one of these =
+two
+> > on failure:
+> >  - keep the VA and GEM ref as v1 did: no UAF, but a leak, or
+> >  - free in SW as v2 does: less leak, but a possible UAF.
+>
+> Looking at it again, I think an unmap_all() that cannot fail is feasible.
+> I'll send a new patch.
 
-Program the field through an explicit mask instead.
+Hi all,
 
-Fixes: 93e502b3c2d4 ("MIPS: OCTEON: Platform support for OCTEON III USB controller")
-Cc: stable@vger.kernel.org
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
-Changes in v2:
-- Give the GPIO_BIT_CFG layout on OCTEON III in the commit message.
+This bug is fixed at the root by patch 6/7 of [1].
 
-v1: https://lore.kernel.org/all/20261214113611.15066-1-kaloz@kernel.org/
+The fix splits the bind paths into three stages (create, apply and release)=
+,
+so that the apply stage (the unmap) cannot fail.
 
- drivers/usb/dwc3/dwc3-octeon.c | 37 ++++++++++++++++++++++------------
- 1 file changed, 24 insertions(+), 13 deletions(-)
+I put it into the VM_BIND series instead of sending it separately.
+Fixing it on the current upstream first would mean reworking the same
+paths again in the VM_BIND series (immediate mode, bind path
+consolidation, etc.), which would greatly increase the diff and the
+review cost.
 
-diff --git a/drivers/usb/dwc3/dwc3-octeon.c b/drivers/usb/dwc3/dwc3-octeon.c
-index 0c221429f94e..6d5aa0c38818 100644
---- a/drivers/usb/dwc3/dwc3-octeon.c
-+++ b/drivers/usb/dwc3/dwc3-octeon.c
-@@ -187,6 +187,14 @@
- #define USBDRD_UCTL_ECC				0xf0
- #define USBDRD_UCTL_SPARE1			0xf8
- 
-+/*
-+ * GPIO Bit Configuration Registers
-+ */
-+/* Output select */
-+# define GPIO_BIT_CFG_OUTPUT_SEL		GENMASK_ULL(20, 16)
-+/* Output enable */
-+# define GPIO_BIT_CFG_TX_OE			BIT_ULL(0)
-+
- struct dwc3_octeon {
- 	struct device *dev;
- 	void __iomem *base;
-@@ -208,25 +216,28 @@ static inline void dwc3_octeon_writeq(void __iomem *base, uint64_t val)
- 
- static void dwc3_octeon_config_gpio(int index, int gpio)
- {
--	union cvmx_gpio_bit_cfgx gpio_bit;
-+	u64 gpio_bit;
- 
- 	if ((OCTEON_IS_MODEL(OCTEON_CN73XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CNF75XX))
- 	    && gpio <= 31) {
--		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
--		gpio_bit.s.tx_oe = 1;
--		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x15);
--		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit.u64);
-+		gpio_bit = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
-+		gpio_bit |= GPIO_BIT_CFG_TX_OE;
-+		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
-+			     index == 0 ? 0x14 : 0x15);
-+		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit);
- 	} else if (gpio <= 15) {
--		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
--		gpio_bit.s.tx_oe = 1;
--		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x19);
--		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit.u64);
-+		gpio_bit = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
-+		gpio_bit |= GPIO_BIT_CFG_TX_OE;
-+		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
-+			     index == 0 ? 0x14 : 0x19);
-+		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit);
- 	} else {
--		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_XBIT_CFGX(gpio));
--		gpio_bit.s.tx_oe = 1;
--		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x19);
--		cvmx_write_csr(CVMX_GPIO_XBIT_CFGX(gpio), gpio_bit.u64);
-+		gpio_bit = cvmx_read_csr(CVMX_GPIO_XBIT_CFGX(gpio));
-+		gpio_bit |= GPIO_BIT_CFG_TX_OE;
-+		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
-+			     index == 0 ? 0x14 : 0x19);
-+		cvmx_write_csr(CVMX_GPIO_XBIT_CFGX(gpio), gpio_bit);
- 	}
- }
- #else
+[1] https://lore.kernel.org/r/20261219-pvr-vm-bind-v3-prep-v1-0-fc2a400f9e8=
+3@gmail.com
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-2.47.3
-
+--=20
+Thanks,
+Gyeyoung
