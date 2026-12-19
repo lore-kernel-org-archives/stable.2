@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797704056;
-	b=xCv9bgzhL+qX5cEqnrYCX89RMz+k+h6Apa3dQJLo2rqEzQVmtBsQ+2dI6wVGNc9D1Sxp
-	 Db9J5SVkhTws/OIDY60FN/3EPdi9vU5jy9UMiwsguTJCa8FWzRLzPSFYA/0bq4Obc8Z7d
-	 MvPG356ZWhG6t/c83dFO7lLfBEqcZWL67n2l3tX+2KAWm4k/87Pmgw2KjkIueVsl/+V4I
-	 u4opIK9bCTstb6DauTgUECkIcjO6Kq+3pkjsVkoIrLsNXXEUQ1R5LA84IXdiorMk1EgeM
-	 jZSGKNQ1U6u92u17JIz0miXg9TwlSYACOJqD7BoHXpE2mijCI6tCoLEjNy9+ByxSq0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797704056;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tFGDzy6Z4gXkX2hd29sFF5H+u6038Kn0nInyIbElmBQ=;
-	b=Avo7wOIt03pV3sqoqmsHN1AOh3kfnIqz6d0oQbfzt1awZKjlwhBnQyW8e6dciNu00ZbV
-	 s+p8xq68IkbPB48fEMAmyIZniP3loegGXlare5fN0aC7f4ywYIkWCk0nDvWc1WgfpK7IG
-	 wQ1SRNcO62B/jANwP8MQ6llsGM0TOYgTKSPy6a0bu9c4OQJaTOXXN2PcWosX95bBpZe0m
-	 YW3asuXu/hjZrLTBLutqKp7wUZ13t+zSEhcYycawYMUWdOl5DpBCphwVoysNA2phoRk8a
-	 7BUyL32K/WHdTY1C/ik6GFRQ9nADqPvUI8zohG7YZy5hYPd/0R5G/KeCQ7NXz6rEneg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZjGz068k;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797704257;
+	b=1DOdtjOdQJLUcxI8/LNJXhq1LbGc2hgyft89ALTIQQHX5a2OqmNj1HGWFV6ChxJCkYGj
+	 VVO3R/JiYtpvJeqZj0U+l0mDR3TmCRIkEQIlV7prIwb/vordwGAuaLVgwZs5n77EevXxP
+	 yY2dTahQ2htc136fnutIJX7oGaNNm4ytWEcJX5hG2qPtnTyw/vF9soe7LnnzvYFhB6WQ7
+	 RDKcdTktj38wlnINhOKNn19LCwgXsUX3D13+5lb+MPzE0ZByGkOMGyUaUjaTcKZipRTT0
+	 5ql6Je1o52+mrzpjzS6nJX2gVO4oj7NtWa0rDORHKw+WaHlbQu2lqtvjyQxkTkcDR5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797704257;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nUTAchqO3aKC5gvKcBdCEUXGrszFWPpFd0h672FstFo=;
+	b=arnQTvcBMgPSYxCM0IVcTpzS2070G2/kaAD9pFVn+qux4AfP/7CuyHjbmbXFKOiQw5gy
+	 ND72jVH2qBjb+xYA+ebIpSDHKflhTc5Y8eaHTdqQZ5rRIM3mGOcmAJTyQYZCXt/ueSiWM
+	 KIL7NDPMAOhpPx05RqafJvA3XdTYbbv3gx0pt15Rhv7Z3JOqFYnYz8AfcKaGT1/t/p1Wu
+	 ML1XJmFqmne7U2cAkHsYi07z45a5UkgVX/FDhdVZEj3kDpeDw77eRfVhU87oxWTfedaJ0
+	 +AQ3N1+PbadjlC5aw5aTURPIny4IugRvSSky8/rA8+QcleQodCyGDRNQykHLwpIxhfA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZfGV281;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18226606A33D;
+	Sat, 19 Dec 2026 18:17:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WZfGV281
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797704256;
+	b=EFa8ri5O/iOPpNcH4HaEGUDsUIDCZyxblS5CDt/nMpST6nsVc/mPmyKXLQroSBskT6Qf
+	 kDQf4Vnz/izfSFgoZwi7YIh36yJlpninm0XRqVk4KKqna5JPhXqY+aRhcv3ncjSXfmcta
+	 GpPiEZW5xg9N+A1oTDCjOIUmV0S6gGeCyIWcuWOPXjlRH5naO2V1Ov5t7yEsvyvrhe7Sx
+	 8nXyUM0XlKtAEOtvz6SZVvbsuRaQbql8AcYr2GbMtnlyENbDZ5HwFXqHizVRUfkEOMU6+
+	 ojA0nkTaACs0uxI0Z+9zkKk43nOzY32OEzuuqR82NlK+NVWcigTKIMerMSrZVBdzDtg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797704256;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nUTAchqO3aKC5gvKcBdCEUXGrszFWPpFd0h672FstFo=;
+	b=PK/1ajKWT2ij+9/INJEDRNex2F491X4Gd+R2AbGIZ7gsT7Nd5i4i6uWxIeMVUb+y9JgI
+	 0y9njJJKRDqYcAIcC+5OjNk9zXBZYVXBPomklrdknSXKdopL9AdhBuMrB0wLpdfo+vQ8/
+	 EgRSN1C1CMTKZnrI+keS2Q04howiL4XDuU5MVRlMFMFnuOFHOZwRkDfnqdj+I+BHMc7JE
+	 d6adIHVfJ1KQNwE92PZbksfSA7xHrzWnCb862Gf0ZXpM8Vrpoqeurv8IYKBaXP8bPme9/
+	 i32RQ1kwDmt1smg9YDfFAIKJJ77MbeKeqV9OykQo6FfSDZe/wu3GyQoSBf2CJRwJSHw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33F3606A333
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 18:14:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E33F3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZjGz068k
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33fb4680717so5583037eec.1
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 10:14:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797704055; x=1798308855; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tFGDzy6Z4gXkX2hd29sFF5H+u6038Kn0nInyIbElmBQ=;
-        b=ZjGz068kZiqZvL8vp66LretLJfehF9co2cIcXK+Zy6YlblGiS2uZkyuh6/W1P7s+H6
-         SrK5ol7CaXT4f8q+ipOdEVWGmJkDmfNUBCdsjQ6hK4E7Qlh1R0HpWDDFWoNhz1XXH2ZK
-         /55jBS+nnJK7CMjv2g9j4teuY49p0mnsQbcpTnbVKiCaTDQLoasFUmpu2MWwvB2TThpD
-         WOvqZ3vGndex1+/17HDjiIvuzFgWmdbGklb4Ed+LSrysVeifMK9U+MGnRQ5+TIoHMW3u
-         wtJTCf5+W0f9uwpudC5ZGU+xlDmnHVVcXOKUjgo45mXFKRfnFhBFg5oLNY899iUiwRJ6
-         Oi8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797704055; x=1798308855;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tFGDzy6Z4gXkX2hd29sFF5H+u6038Kn0nInyIbElmBQ=;
-        b=ZBwI9iA8+8g6L33tbkwg9YgXdMPi2Cf+OB8CHpEhA/8jJ+FU1Qq7w37jqjCTeQP7pY
-         WbqN6kwXU+2j4mkB9WuycFU4G4hjwTBFMZQbTrnSPTgNw6vHbL9zSaTXgNsD21SOH00D
-         x7TghbEIiFF+S1U9Bf/a/Xl8NaLbENoRSITaG6eDNKk3fsjMHXQN1jG+fkDJQaUbEZ8f
-         85RvqaxJ/e2Fh4OkNPP1v6ci93rDdbytpJuHyKOpbZMYmxHwJIlQlqO1+l2OzyqnVL01
-         QoHrkETbPLhQTa+uP+uvL9rC71CG/vEhcbPpkIbrPRrtdhxC/Osvmk/YRk+u6nlokQFp
-         Ljiw==
-X-Forwarded-Encrypted: i=1; AL+hErGvYQVJUalL4lk0eO6tUjune4daLv47/9yJvuSjhjV5pBnGRPVC6wbyXNp1D5nkO3KOJ6oqknc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFNu/GI6t6z94BWNU16w7Bi2KVLmq7Gdjk34slllbjUbV9ofyGc
-	mjZ8Qbkn3byAZml8Zn5uGh2TL9m3Tm18R9tI9BtQZ9fR6mSA9wt+9fDKzw8bmg==
-X-Gm-Gg: AZFdTZcvU/3nwbFbb0TEvBPRsC99cK+pLr/nntJl7yJKu9hV+6A3L5AgaA5LTa13vfF
-	puiVUFsnH2hxNtlKyzGyT7DNmCAwXQ4FXfvnes+Uh2BaEbZyQ2Uuh2TLmNFy6kz6PkOPrgDPGpP
-	PpJVMHGVBkELDlmFXd1Smj2jxvxSCY5OYqwfz1TRYtoRycrxEBHvxO+gakDstgojJS5DyqUQvCL
-	beKdlim23GR0EJ5wtHc04GTTfOupbBWgchl/TOw0RV3fdEcxOMnRe4Cc69R2IIIDmLCG0K6ScKj
-	wcnicq+goz+qZtYjQKuChIyhMYyVa3uhQ/nkMBzmBl3EsNGxS+VHiAsCLnWDwkCAX0WoTlthN5Z
-	RxVQzs1sV14EW6Vq2+jIS2EFmisrT/zDotUpcHcRS+Y6kCrinX2qW8c9zcwBB1umsm+TGZV6vlB
-	Zspqf/U+1puEPViU+qLBFRHXNI0hNasCsyaGI6m+j9i5AiQu+nRRPJ/tiyxF3qRn39M3Y0Z4/Jh
-	nR4/4uB46ladRbHqK2OBEA64fuEPp+JzElGInnfvdGd3EodcsZl2cVIzF2rXySJAFlHOhamQ5TT
-	2ZauIxdRJYQnV23fIpEmgKaZyOvkNBml6D5SZzIiOSfXX1RskveWPpzDeJoLYQ==
-X-Received: by 2002:a05:7301:408c:b0:36a:12c1:3adb with SMTP id 5a478bee46e88-38a9a3a54b6mr3371454eec.20.1797704054774;
-        Sat, 19 Dec 2026 10:14:14 -0800 (PST)
-Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm9803139eec.24.2026.12.19.10.14.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 10:14:14 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Neill Kapron <nkapron@google.com>,
-	linux-usb@vger.kernel.org,
-	stable@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: [PATCH] usb: gadget: f_eem: don't sleep from the echo-command allocations
-Date: Sat, 19 Dec 2026 18:14:08 +0000
-Message-ID: <20261219181408.349083-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 283DD1F000D9;
+	Sat, 19 Dec 2026 18:17:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797704256;
+	bh=nUTAchqO3aKC5gvKcBdCEUXGrszFWPpFd0h672FstFo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WZfGV281ZYBcSJBNQxSw3yhj+3Oz73hXwXeXNLvJ4AM+sSnxhqZ5EQsA4L23OU3bY
+	 8z4ZeF2luW0TmyF78GiqqiMuPp/Ynf9ma8fyID1Ozbi8J7ZsUKcfT2ZnypLaaOJM8w
+	 FSI2T+j8LhDEPAHs/zQRE8FgA293GVBg8vZ0wkNUtfIgVVqXRLNuZivVbsKmZdyiMs
+	 QK8W35tomGq188l6iCyOQoO3G/nbbfZAFt3hcDJlHwDc8uEdGr2+jE2xileJLOyqOX
+	 hYq7bXTKbapogig2XMZHISzQnPSME+rsiItZwOegcEgTJa7OeB6H3qqom39rvWQlpz
+	 dZGVIhMGN82WQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7C79C55994;
+	Sat, 19 Dec 2026 18:17:35 +0000 (UTC)
+From: Demeter Barna via B4 Relay <devnull+me.fromdisposition.org@kernel.org>
+Date: Sat, 19 Dec 2026 18:17:21 +0000
+Subject: [PATCH] ASoC: codecs: lpass-tx-macro: Enable SWR mic clocks on
+ decimator power up
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,89 +83,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-lpass-tx-swr-mic-clk-v1-1-ecbab5e9a783@fromdisposition.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrmliRzDiVYiLsRSs8pcpKgnh7
+ oyw/BbvLWASVAxuyQJBvmo69BGUJsBP3zeCWkWDO7kLOSqwHb0ZTjPaL2CnjNy+kbOcfJVn1zM
+ TxHQMUuu8b8v7Yfs8XsLT/wXrugHrABGJeAAAAA==
+X-Change-ID: 20261219-lpass-tx-swr-mic-clk-c451ad5483c1
+To: Srinivas Kandagatla <srini@kernel.org>, Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>, 
+ Ravi Hothi <ravi.hothi@oss.qualcomm.com>, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
+ Demeter Barna <me@fromdisposition.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797704255; l=2426;
+ i=me@fromdisposition.org; s=20261012; h=from:subject:message-id;
+ bh=SBA5VD/cVHQWRQ6Ze1+ZjQB1ICaVELUHIRSowoHReNQ=;
+ b=E7LGzLsobrhdrtyRlb6LFUxLpNmOMs9dOw6jbh6KD/1CTJMoHD/ZoS7C/mWreSwuMUXcvNNel
+ enC7ifvOW5uAqf5hwm7r8iqyCSf5AywrdRVfMz4rwy80NrTRRiTl92q
+X-Developer-Key: i=me@fromdisposition.org; a=ed25519;
+ pk=S0QFlGq1BQEaAtPPdAH8YKEOXMeRuSkTgctXuvtU+1Y=
+X-Endpoint-Received: by B4 Relay for me@fromdisposition.org/20261012 with
+ auth_id=1163
+X-Original-From: Demeter Barna <me@fromdisposition.org>
+Reply-To: me@fromdisposition.org
+Content-Transfer-Encoding: 7bit
 
-eem_unwrap() handles an EEM echo command by allocating a request
-buffer and a completion context with GFP_KERNEL, then queuing the
-echo response. It is called from rx_complete(), which the OUT
-endpoint's completion handler calls under dev->lock taken with
-spin_lock_irqsave(), so both allocations run with IRQs disabled, and
-on dummy_hcd also from the hrtimer softirq.
+From: Demeter Barna <me@fromdisposition.org>
 
-A host that sends an EEM echo command therefore reaches a GFP_KERNEL
-allocation with IRQs off. Every other allocation in this function is
-already GFP_ATOMIC: usb_ep_alloc_request() for the same req, and
-usb_ep_queue() for the same transfer. Use GFP_ATOMIC for the two that
-were missed.
+TX_TOP_CSR_SWR_AMIC0/1_CTL are written once, in component probe. The
+macro and dcodec clocks are released in runtime suspend, which resets
+both registers. They are volatile, so regcache_sync() does not restore
+them, and capture from a SoundWire microphone is all zeros after the
+first runtime suspend of the macro.
 
-Fixes: 4249d6fbc10f ("usb: gadget: eem: fix echo command packet response issue")
+Write them when a decimator with a SoundWire input powers up, as is
+already done for SWR_DMICn_CTL.
+
+Fixes: b9b23e72abef ("ASoC: codecs: lpass-tx-macro: switch to PM clock framework for runtime PM")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+Signed-off-by: Demeter Barna <me@fromdisposition.org>
 ---
+Tested on the Razer Edge 5G (SM8350, WCD9380), headset path, read
+during capture after the macro had runtime suspended:
+- without this patch: AMIC0/1_CTL read 0xe, capture is all zeros;
+- with it: both read 0, speech is recorded;
+- without it, but with macro, lpr and dcodec held from probe to remove
+  (as before b9b23e72abef): both stay 0 across runtime suspend
+  (3 of 3) and capture has data.
+---
+ sound/soc/codecs/lpass-tx-macro.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Notes:
-    Reproduced and tested in QEMU (arm64, KASAN, lockdep, CONFIG_DEBUG_ATOMIC_SLEEP),
-    next-20261211 base, dummy_hcd + configfs eem.0 function. Host side: usbfs
-    USBDEVFS_SUBMITURB on the data OUT endpoint with a crafted 2-byte EEM echo
-    command header (bit15 set, bmEEMCmd=0, length=4) plus a 4-byte payload. The
-    network interface (usb0) is brought up first so u_ether has OUT requests
-    queued to receive it.
-    
-    1. The bug exists (unpatched kernel):
-       - 3 runs out of 3: "BUG: sleeping function called from invalid context",
-         in_atomic(): 1, irqs_disabled(): 1, in __kmalloc_noprof, called from:
-           eem_unwrap <- rx_complete <- usb_gadget_giveback_request <-
-           dummy_timer <- hrtimer_run_softirq <- handle_softirqs
-       - lockdep also reports the same spot as "inconsistent lock state"
-         (fs_reclaim taken with hardirqs disabled), same call chain.
-       - the kernel does not crash; it continues and the host-side URB still
-         completes (the echo response is still sent).
-    
-    2. Root cause (confirmed by the trace and the code):
-       rx_complete() in u_ether.c calls port->unwrap() (eem_unwrap) inside
-       spin_lock_irqsave(&dev->lock, flags), so eem_unwrap() always runs with
-       IRQs disabled, and on dummy_hcd additionally from a softirq. Its echo
-       branch calls kmalloc(skb2->len, GFP_KERNEL) for req->buf and
-       kmalloc_obj(*ctx) (GFP_KERNEL by default) for the completion context,
-       while the other three allocations in the same branch
-       (usb_ep_alloc_request(), skb_clone(), usb_ep_queue()) already use
-       GFP_ATOMIC. 4249d6fbc10f added the two GFP_KERNEL calls when it switched
-       the echo response to its own request and buffer.
-    
-    3. The bug is fixed (patched kernel):
-       - 3 runs out of 3: no BUG, no lockdep warning; the echo command is still
-         queued and the host-side URB still completes with status 0 (confirmed
-         with eem-test's own report: "status=0 actual=6").
-    
-    Not covered: real hardware (only dummy_hcd); whether an allocation failure
-    under real memory pressure is handled correctly in this path (unchanged by
-    this patch, each kmalloc/kmalloc_obj failure already unwinds and drops the
-    echo response, same as before).
-
- drivers/usb/gadget/function/f_eem.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/usb/gadget/function/f_eem.c b/drivers/usb/gadget/function/f_eem.c
-index aec8c89fb122d..06cba6a1ea14f 100644
---- a/drivers/usb/gadget/function/f_eem.c
-+++ b/drivers/usb/gadget/function/f_eem.c
-@@ -450,14 +450,14 @@ static int eem_unwrap(struct gether *port,
- 					goto next;
- 				}
+diff --git a/sound/soc/codecs/lpass-tx-macro.c b/sound/soc/codecs/lpass-tx-macro.c
+index 313b783de..9b41754fd 100644
+--- a/sound/soc/codecs/lpass-tx-macro.c
++++ b/sound/soc/codecs/lpass-tx-macro.c
+@@ -1067,6 +1067,10 @@ static int tx_macro_enable_dec(struct snd_soc_dapm_widget *w,
+ 							CDC_TX_SWR_DMIC_CLK_SEL_MASK,
+ 							CDC_TX_SWR_MIC_CLK_DEFAULT);
+ 			}
++			snd_soc_component_write(component, CDC_TX_TOP_CSR_SWR_AMIC0_CTL,
++						CDC_TX_SWR_MIC_CLK_DEFAULT);
++			snd_soc_component_write(component, CDC_TX_TOP_CSR_SWR_AMIC1_CTL,
++						CDC_TX_SWR_MIC_CLK_DEFAULT);
+ 		}
+ 		snd_soc_component_write_field(component, dec_cfg_reg,
+ 					      CDC_TXn_ADC_MODE_MASK,
+@@ -2689,11 +2693,6 @@ static int tx_macro_component_probe(struct snd_soc_component *comp)
  
--				req->buf = kmalloc(skb2->len, GFP_KERNEL);
-+				req->buf = kmalloc(skb2->len, GFP_ATOMIC);
- 				if (!req->buf) {
- 					usb_ep_free_request(ep, req);
- 					dev_kfree_skb_any(skb2);
- 					goto next;
- 				}
+ 	snd_soc_component_update_bits(comp, CDC_TX0_TX_PATH_SEC7, 0x3F,
+ 				      0x0A);
+-	/* Enable swr mic0 and mic1 clock */
+-	snd_soc_component_write(comp, CDC_TX_TOP_CSR_SWR_AMIC0_CTL,
+-				CDC_TX_SWR_MIC_CLK_DEFAULT);
+-	snd_soc_component_write(comp, CDC_TX_TOP_CSR_SWR_AMIC1_CTL,
+-				CDC_TX_SWR_MIC_CLK_DEFAULT);
  
--				ctx = kmalloc_obj(*ctx);
-+				ctx = kmalloc_obj(*ctx, GFP_ATOMIC);
- 				if (!ctx) {
- 					kfree(req->buf);
- 					usb_ep_free_request(ep, req);
--- 
-2.43.0
+ 	return 0;
+ }
+
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261219-lpass-tx-swr-mic-clk-c451ad5483c1
+
+Best regards,
+--  
+Demeter Barna <me@fromdisposition.org>
+
 
