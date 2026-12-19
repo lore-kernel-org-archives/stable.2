@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797655616;
-	b=AWhHkGl5uJm9YdZlYD8A0rqJ1+MT67SCditXk1iXPdtsrX6Lf2IlLOUaK54GQ5CW4Kjo
-	 JlnZ0BRJ83BDTHwOUNpLYfE4CuPkhe8m+DWBQs9VRILv4NVG7hpnSMt1UwXcpM+kkfvCd
-	 vUeqXc8aXt9o0x/CRyki7314BsehOPEwvSiepvSfGFnw4XbQcEg7p/mIGBjIlTO5t0rrR
-	 yMf2/MYNSEXigJNi6iIw+UA5Qj2OUwSKqAJlYfcRVO1n6g3ZjS26uCqwPYmGKq52yDP9T
-	 1nZTYg24iKrDdIWaSwoi1G4pJuCdpsAWYj4S5hPvJ8FeiW0pWarbdIlTgLsMMKo8XCA==
+	t=1797655669;
+	b=0vGkQoNTDqHbnTNCQrb/ZeympPCz+mLZz0lC2GnsHKTwJWzd+07hzhj2SU8nB+wCm++g
+	 j8MreYVvpu8Ke4pQQhiuAgnhWdRps8RbbDDGcIOJc6wIBvqLv+jmn2GeXD31EB1HCXjYP
+	 gI9Wby4Yiiw0Zm21r2CYDPrpnxtdjr4my+Aeod3OC42WllZwNkH6SXQYkrF8ODBYLS1gG
+	 +7KCZ2PfoyoK1mpY2IXNi30tNlRnKStoKr1nQfzcZwYMNneBHz4iwBdrIJrmAJ+WVCtJP
+	 3GazQ7ECFisVrLR+JGwpaebRRFNiE9o6iORhdTEPrNKfVhTTccnGbWiCzUQoV9ROJAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797655616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797655669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LgltFQ8fWBCNsDTnvqOJkvjZrfuYstRMLgZ9+2S5V5k=;
-	b=QY/pBxHkQQf3Ot5UwPrmMYrJOsH6anLpWsVjnEeZoAqila8SevfxGoy031RnSHpWHvB0
-	 9LJS+40kDEnVjbQKDvfOMhFcSi8N18ovzGFk72YNMKAlIyP0J9jCOQ5mKET3mc9TSjBie
-	 cZAAT7AuSv5uxl84zk4N+ydmzEdHJcGpvTxt3SMJHjFblJWWLn+QYU+GrAMSYP4+Sj9GH
-	 REF6+k3tB/2JiNO+fNdAh4qqoUvw7ZLgXjeaXiPWRdr8sEPan2HRAGA0mMrw0YSrnN8ZA
-	 6XtkVksxxOM+mr0S3ZvoBd8A244KKULoBTXgpUf0SMejVpyhr0d+caX9RfxBQbBgvAw==
+	bh=663jbswjo8xnidY+UYuI3OboMAa2Wju50/l2lPeTvI8=;
+	b=4S0+IMAP53AsqsoPpx3+OAN77UvP8SsBtQGBDOK305O9upoI3qqwEZ55iOmkHGTpKzZc
+	 tFHGLQnt5+8lSZVnSlGGqJQYIHcYyYs8W3H9qXRO5ljNh+odHsBPGqIIybEe5gCzlydEx
+	 gpKXZBO94uMqrE/jsNEyS3qCR+n7BWffBnqmaGAciEaO7S+lktwhcmBmVqyb8Mzr/S51H
+	 0pucLXriA+T3TW4j3cnxbNiT4o5QH+o0R8WGAfO+fR01Lhb9JXiFdevddqphcx048qHtv
+	 MtfcW7xtlno6E+ak1B8OOmkPZJV3of2o7ZDBxV68sumS0slKvzy1XrrV+MRO0TH2UiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYAZl0CJ;
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vjq6pJV1;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24300606A32D
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 04:46:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24300606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270D6606A32D
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 04:47:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 270D6606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYAZl0CJ
-Received: by mail-pj2-f5.google.com with SMTP id 98e67ed59e1d1-3b3bbd46625so888909a91.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 20:46:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vjq6pJV1
+Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b9893509f3so798436a91.0
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 20:47:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797655615; x=1798260415; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797655667; x=1798260467; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LgltFQ8fWBCNsDTnvqOJkvjZrfuYstRMLgZ9+2S5V5k=;
-        b=SYAZl0CJEV/T9K+8+6FUiL40n4RzZduHR/qAvQq3DVn7kl0lrocA65F0oNvSmHb9j9
-         YuytvSSW7ln2znWtKiw60KFYDMXeV9hjWFFDnFaPyhbNbXAUQkIRE8c7hwDRV8XsKlod
-         /NyD3WSVPcbkjVXPDQWAm7eInH28Lhm/29bvXyo3i7YOfVZmYnyOLgE8alM66wgrka0l
-         LESHI3l34GbeJV8vJRlsbOLddqfR8huLd5HK+k9SKZ0kI3Pz4OlhrUSOezYbDvS/MinV
-         0MF/uWGFcbLdX5CDs8h3acdOVt7Dr6jy0nES0W6nISFTqQA1ub86D77VM64Uh8K5owgx
-         M2EA==
+        bh=663jbswjo8xnidY+UYuI3OboMAa2Wju50/l2lPeTvI8=;
+        b=Vjq6pJV132CvJ4uOhqUbks2s0jxzl7plUZwz8gY7U9c8N8T4o6cV/jjA88Eg8+dTEP
+         KD/FZTifFdImeDKqzIhsae6KVm3EoPg5gpAq/r3iDt0k0KjjWtbr+cO59HEXFlQuo4m+
+         k74uZns3HkEgS5eIz4cbqvbEtgUOaSj6ZgKPWcT3vvAdQKP4b3VX2N7zSAtj//F18ceG
+         cFPjf44VI5ZI5VsDCJl8s4omto0MxhhsTl/5Tg2SlJSu7vq+IzAFwAE3Td+hNEEK9aFV
+         AeduNkENdDcLf2QYDXbTY0N+fEZ75X7f4QV3F65WC+jkOhJkhMfpLrXtWGtB+/1ZoOJS
+         I3Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797655615; x=1798260415;
+        d=1e100.net; s=20260707; t=1797655667; x=1798260467;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LgltFQ8fWBCNsDTnvqOJkvjZrfuYstRMLgZ9+2S5V5k=;
-        b=1S0ox61/ykXNT95xJcvU6ds3JmniXnki1qqWIqjXBJHKQB6iKoSJSAg5Pb8VTzGMO1
-         35OdvCXFqp7VtT15pVytWMdC3IHkUqK7ORvGHcHVl3AjGHZIQxQ98G10djU/hMSToFpn
-         G35txW7gEb3fq52sUDEqHscRvOaV5UazXAzX8xI5e6hxAjl1Cjfx1DMiIkdbbe6uLRdu
-         Zu+TM9Uu/jfCmu8sw1Vl5En0U0vBj6hepJqPunVnQEeHYL0sJTq4He8zyCPdgUFSJkIF
-         MoEvmzmcwtwo6cU972Mk7XkUu6CWvEfr8NKfzRHCwZbGR7d5YvLRq24wTf+UbaOM3dIX
-         GRoQ==
-X-Forwarded-Encrypted: i=1; AL+hErFg7l8VBrVdven65l0QpbX9Vise3SPlKYQMEm6+BlJVqnURIZS81Fgsubhj99xwpA56Zp02TC8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqMVOE9OeCf0kjMQykscn8t3DMpFZf+AXsXDhzxA+PLCMj8Fqw
-	BmBNQiQAKO7pJDwbEMbWcf3rZK42FaUxUM/mQBDeNbO8vRP7+vW23iRo
-X-Gm-Gg: AZFdTZdz0i0RYDjggKbWKLC3Yzh0RZ4ZV2E26oVuYxpIsd/Le+oJ2yWlnK7Qf7WTn+m
-	mvlnompULqtUD/1K5mKknJ2AlDOb2iy51Qjr/IX8nej930JTjr3ANDv0QFUqoi/HtN96KWicWsQ
-	tnboUvv00/DzpzH1jXe83SjIptA0TiapYn595Gaj1m7zjeD7eESYnPuYWrICI1j3B/+yogubJpt
-	L/x0p26nUTHyKFAd4dAoBQOENN46dZJgUD9mQpwnepdzTa5/doD9aeFP6lv5cJ/CP/w0ftcMGxD
-	jdaY8S21FU/+I5cdmXoDmAOQMxPIc5/b8F0Cs1Hq+t+p2dh5HfBzpTucbDQ+CLhxEN+3l+r8GBB
-	rMggRe/XsD0kRZkL+1g5ykErxEKd4umbXvoxiD3RQfkHJfKOhnnh6a4ifCrK6pRTLrvV9nRHTH2
-	1Rr4r+Oa5vHWFbmBPjCua2OgnB6cyHcNDTk27VYlR+W15J15ELrwXlKOK2kVZBzrpg+XBc7Z96d
-	ShhCXFN1z59InKtf4hUrqiwW+Dcjp5YUkqtgIBl+8bn/KbTXSS/WijDzPlVchmhw5PXA40ihS1y
-	Fp9OrOwz59+KfuzV6O0wImVye8QC5ouxjVIJz5HQz/dYi6Kh6w2TFGxKCulcA6/PBwUIX0jUH7J
-	ySzW4cw==
-X-Received: by 2002:a17:90b:1c0a:b0:3a8:495b:d64b with SMTP id 98e67ed59e1d1-3b9b35f1895mr635071a91.4.1797655615480;
-        Fri, 18 Dec 2026 20:46:55 -0800 (PST)
+        bh=663jbswjo8xnidY+UYuI3OboMAa2Wju50/l2lPeTvI8=;
+        b=CExdnFC36xuHhUP0yahLLABceBN0dAyXA/+6lFGFuKsCLXvrDBrvjizPvFMvKQSl1P
+         VNJH2Wv7SxkR7NnzSWkTdZ04MUxr3jDi3NEjJ/fjifoC/DSU65MaAxgS8Na+rNJr8R4z
+         y8qa6pRZqSVveIt+z0SIq/+kqrqNSOmxfbSop6KvsWGGsGB7OmGo6LvTd/Q6JU/Hc+OP
+         XF/lbz1BtxVEyq2Q7pgO7blCJ2M63R6pOxMe+ha9cTtRcdb1EdVCjCPcuitnGxDGoDKA
+         il6pz+yHQy7Op20cQDzOkOhTAwtYxGLnbu/iyn1tM4/sR7VleeldcX+p/Huz7kSI9l+v
+         EGjQ==
+X-Forwarded-Encrypted: i=1; AL+hErFv8sBiIex9UN4lp4oH2XM9+rZ01LBR5saCPMhPAW7oESpO61a3R7i2m/+rJufKGDUJ6byOi8w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqGp9Ms7fi3DiEX8Hd3PO7M3troO9CJmMZe4cQsfYrOwSLe5oT
+	W/mHIMpnk2ZEwMYJmscQTj5gyEoj0HcBpY2ViqlOi4RZ794DukcZ75Gi
+X-Gm-Gg: AZFdTZdmUz/xfMAJTpgnmFFLzL3bpVF3P5oqgCm8vtcQJRFM+iaYA6UOHlwebjYuA+n
+	JWQ26oIizt4MoF4Q0dI2puUEa6JgxsJly3AY2eyuHswcpuBi5nM2FGsakV9HdIRXp4IpIITlsiD
+	tsY5cJRxancfMFojr6E/D2e74w5PLaI2kREWHFyTGTt42W89faMXV25MoqaOkWVRxh8Nfs6c17m
+	dwKvm0Zx87bcsQVSfclJBONEvUBAqvgOP6jLlzpXyoIVa7xGUxS7wG1Sq2adSQg3Dga24rjgPsw
+	OeLbO/Y6PgyMu4avFkIvxtZ/GSwm7OZlsbRXsHxh4YYJ22dUHLoS+B8+HrcilkoLj80vExu3Eux
+	DHEZ857fLGDWDjarMi/pzBE79TTGcI7BtQdNvhEjNOw+Ry9jGmjx7vSa/2DZq2lDTTiNod7HTaa
+	06p0XW/45UGFAHajauX/OqQf5PG1qWDIqgj60PUtVdCkuDrIzbwSXFGRCdVwu+G00EXM8ZowN8r
+	tZz6OAI/W5lfDE0vetTe0ruxQZ3LGIOCvyBQVgJMJE/H9sECjKVwxu2o+lCI1/zuzUs9yfA5V7y
+	VnjmuMPYcJDjdKkWfBIOHvJgkuFOU+rdi5+xaJBjP18gUOduomPFMc7FOt6i
+X-Received: by 2002:a17:90b:35c7:b0:3b9:4bf6:4d6e with SMTP id 98e67ed59e1d1-3b9b4492330mr531376a91.63.1797655667436;
+        Fri, 18 Dec 2026 20:47:47 -0800 (PST)
 Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c52b78fsm3518435a91.4.2026.12.18.20.46.52
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d156767sm505872a12.21.2026.12.18.20.47.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 20:46:54 -0800 (PST)
+        Fri, 18 Dec 2026 20:47:47 -0800 (PST)
 From: l1za0.sec@gmail.com
-To: peterhuewe@gmx.de,
-	jarkko@kernel.org
-Cc: jgg@ziepe.ca,
-	noodles@meta.com,
-	linux-integrity@vger.kernel.org,
+To: marcelo.leitner@gmail.com,
+	lucien.xin@gmail.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: horms@kernel.org,
+	linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Haocheng Yu <l1za0.sec@gmail.com>,
 	Yihe Zhang <l1zao@zju.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] tpm: flush space only for resource-managed commands
-Date: Sat, 19 Dec 2026 12:46:43 +0800
-Message-Id: <20261219044643.3921444-1-l1za0.sec@gmail.com>
+Subject: [PATCH] sctp: include the last complete chunk header in OOTB scan
+Date: Sat, 19 Dec 2026 12:47:38 +0800
+Message-Id: <20261219044738.3926117-1-l1za0.sec@gmail.com>
 X-Mailer: git-send-email 2.30.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -105,34 +108,34 @@ Content-Transfer-Encoding: 8bit
 
 From: Haocheng Yu <l1za0.sec@gmail.com>
 
-A failed command sent through /dev/tpm0 has no resource-managed space.
-Flushing the chip work space in that case can invalidate sessions left
-there by a previous /dev/tpmrm0 command.
+The out-of-the-blue chunk scan stops when exactly one chunk header
+remains. A final four-byte COOKIE ACK or SHUTDOWN ACK is consequently
+missed and the packet may receive the wrong response.
 
-Only flush the work space for a command that used a resource-managed
-space.
+Continue when a complete header remains, while still excluding a
+truncated header.
 
 Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: e3aaebcbb7c6 ("tpm: Clean up TPM space after command failure")
+Fixes: 0ead60804b64 ("sctp: properly validate chunk size in sctp_sf_ootb()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
 ---
- drivers/char/tpm/tpm-dev-common.c | 2 +-
+ net/sctp/sm_statefuns.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/char/tpm/tpm-dev-common.c b/drivers/char/tpm/tpm-dev-common.c
-index ee91f45..5c12a11 100644
---- a/drivers/char/tpm/tpm-dev-common.c
-+++ b/drivers/char/tpm/tpm-dev-common.c
-@@ -50,7 +50,7 @@ static ssize_t tpm_dev_transmit(struct tpm_chip *chip, struct tpm_space *space,
+diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+index 6a4205d..c319a6e 100644
+--- a/net/sctp/sm_statefuns.c
++++ b/net/sctp/sm_statefuns.c
+@@ -3799,7 +3799,7 @@ enum sctp_disposition sctp_sf_ootb(struct net *net,
+ 		}
  
- 	if (!ret)
- 		ret = tpm2_commit_space(chip, space, buf, &len);
--	else
-+	else if (space)
- 		tpm2_flush_space(chip);
+ 		ch = (struct sctp_chunkhdr *)ch_end;
+-	} while (ch_end + sizeof(*ch) < skb_tail_pointer(skb));
++	} while (ch_end + sizeof(*ch) <= skb_tail_pointer(skb));
  
- out_rc:
+ 	if (ootb_shut_ack)
+ 		return sctp_sf_shut_8_4_5(net, ep, asoc, type, arg, commands);
 base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
 -- 
 2.43.0
