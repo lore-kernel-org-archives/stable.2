@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712545;
-	b=o0FoEzV06Rrwob1l1JfoRP4noMqqMuP2aKodv9AcnwKUzOpszFTtoK6OU/B43p8t2nd3
-	 AFCHt7Npgv2UYx5QzCEPgz5PYyUnGCc9uSjTQKcF6K6hM7RvDtOevKK2M4JTi01yOkvqV
-	 Gzfw965K2KQKHKlnrMNGwJpuWLMLjVcTxyP6qF74xonr5V9UW4YxWrRnr00PCfoANTMX0
-	 LQO7bns+KEPS9DncjD/lt9/dSCIpB1egWFEju/ejSgqEkqrSas1/3iwv4YJ5IxMUEtwnR
-	 IDHH5RHdwQDMkz2hRjQER8EQx/Yh4mhVN2zsyaNREKuOBHEJBjOWFeDB3KGbuQboR6w==
+	t=1797712579;
+	b=Byj5h3LG3JhTToZwH5E66BY39enkjlkmEAz+lFtQzL1MdJv8a9XdLYdfM/1FakDSrs6e
+	 a0xXlSliVenVGqWFwcWvGGKK5AOfwphUn3J03Cky+p9vCpp2+DlWcfFEGwt+wuf5g5Pg1
+	 HeRKfHYFOrWrrcsRuJmyDyBAFLeIoQ7Zm+fElzbVy8QPjO83jSIMhfTyBdJfJrdHgwK/J
+	 N/oNM+vxK86QQ6iNgbAh10tcGlikb1qHWDMG16e3jYHy5aGcdfUFWM0K0E5bL5v2yIPhS
+	 tpqFxHWQjYEjzQJU9D1cAZMeAe32+oS+tZBf/W1PPgYgs5sje4B1QhlCte3cIbDeP4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712579;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=jlDGfMR/SO/2+uOU4K4nNFHa+XxaYRoVvGOsvZdilmI=;
-	b=IwyR0rCbLpXNzRFbKnc9jcLsX0lLsVvZrt9V3qs6NzZqlzM2r/s1zvW4vFF+sENgFZnk
-	 iirLtF6ODArrPhQDsU8xcGTyQsQOUr4bkzld/uUl81HC+Z7yeUJgfgH1dwDSxJKxOMg4k
-	 K7YGFWG0AlQAGMhB/kczXfGwjtCcsdxBNua84pNiev7SyLft2d8+ihleIkaVnh/6OEVw8
-	 0H/41kPXGo9a3VBa3lQsx+2faZt8H+OsSWPCdXevPnyKBH8I0YGc4TQbpZMdOYBBacpfZ
-	 1OhAXgJUs+L5X1cIjgIsMaDyomIvhpK/ZHt+DBsby0tHRjYz6gJdfvTSuufdrKGh09w==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=05E8VzwzlydiJmouiGsOoM5OUV37aSKt4NgZZbDOb3g=;
+	b=xXFhCYE/bZER0f4pxcDRAeC3aeFnl5bOi/hjL8HRq57JfP8aMmiFliDPfWQADPMZxx+i
+	 O1cKWpz0trqPzhGBUYijVEviqXpgjZw943+axkcL7TePqoJE9Cq4jX4pOXORDX9+MluIi
+	 UVpzC7i9sxKZZhPcuku0v+unGMPSqt6hCPQ4vS3lG6P2Wyk/Y4BjmBB2ByF5wBzDkyjTW
+	 ic0YIlofvRR2Wlqhkri/XnH2C124vjXJf52Mu3k94i20j68gKOSMNqRPTDV1cS07gXV3L
+	 k4CH7r4mdkh4UyPvASmPOKCumB2zvqD0M3FgA6ZqeImR2C3AXjJLykZSwiI2sZJYppg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMJJmBs1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DRZjaBc7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81391606A332
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 20:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4503F606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 20:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iMJJmBs1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9345D1F000D9;
-	Sat, 19 Dec 2026 20:35:44 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DRZjaBc7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CAF71F000D9;
+	Sat, 19 Dec 2026 20:36:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797712545;
-	bh=jlDGfMR/SO/2+uOU4K4nNFHa+XxaYRoVvGOsvZdilmI=;
+	s=k20260515; t=1797712579;
+	bh=05E8VzwzlydiJmouiGsOoM5OUV37aSKt4NgZZbDOb3g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iMJJmBs17j+slG5JmPIvDtOUU3yT3gzFgTp1W07vPVEvUjDkmnBP7zhj7Z7wyDbIN
-	 fcTnUcT1KQKv2iIC3/h6YQIyOsDDqx5kUQniNyXwclQ0/dM1F2C2BWqPSHkKSadkj4
-	 ocKgAO/kLuEJmM9MSBJbI8f3A1Am355mubHfSQd/zk/i7kbBlUPoryLyFWOh0NP9yi
-	 Rb7J34Ss+P+lPJ0553C0wl+EI2hN73Wz68OAN0sLRB2Mr13CET5hdM7zdlkT0kG8kN
-	 hbKEXpCA0zMttmnTg2W5ulFYmwOl+JK1UdwaUeOOqrJ71reBSft3gXVanN/a3w+NQc
-	 6ziRL3zSXHYDg==
+	b=DRZjaBc7p1yOrTum7oU/0Xj3bXk9GNDIuFJI+aYMU6XbYK+N+G0cG5NXAm/hOz21F
+	 vao/W/FBhw3qHyYi839VAKAxe+MS4DJU/HxK086GrPUk5NLN4Qd/EBkWR1Hm5CGUTq
+	 GuUFrltdZ3hXIuBm+bRlPXm5jOmf77od7BbNgiJJSL2ioS+PrdQh0Q0xV+8Hpae0e5
+	 ftqOYAPYypD8Qq0bNs+vr2lIW4b3/PlZfTSRdBHPEIOaXUYm6+JepeVNmILvnITgq2
+	 PEVPtVlxlItVUq90E2adu+fQLGbZ6FF+nyIY+/5vq/3IgLzvUeqxUlZhiOv974LeIL
+	 GXPAPyMAzSgtw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Guenter Roeck <linux@roeck-us.net>,
+Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] hwmon: (aspeed-pwm-tacho) init cooling device before publishing
-Date: Sat, 19 Dec 2026 15:35:43 -0500
-Message-ID: <20261219203529.2004892-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/8] sysfs: attribute_group: allow registration of const attribute
+Date: Sat, 19 Dec 2026 15:36:10 -0500
+Message-ID: <20261219203609.1965468-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121955-unwitting-starlet-4876@gregkh>
-References: <2026121955-unwitting-starlet-4876@gregkh>
+In-Reply-To: <2026121944-freedom-enjoyably-0210@gregkh>
+References: <2026121944-freedom-enjoyably-0210@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,74 +60,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+From: Thomas Weißschuh <linux@weissschuh.net>
 
-[ Upstream commit cdf37e29ae89ac756edc7ce3e4ac60224de6f3cc ]
+[ Upstream commit f85d90dd8d0efbc75e79698e147c6e682df22e1a ]
 
-aspeed_create_pwm_cooling() publishes the cooling device to the thermal
-core with devm_thermal_of_child_cooling_device_register() before assigning
-cdev->priv and cdev->pwm_port.  The registration reaches
-thermal_cooling_device_add() and completes device_add(), so
-/sys/class/thermal/cooling_deviceN/cur_state becomes writable while
-cdev->priv is still NULL: cdev is a zeroed devm allocation
-(devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
-to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
-dereferences cdev->priv to store the fan control value and crashes:
+To be able to constify instances of struct attribute it has to be
+possible to add them to struct attribute_group. The current type of the
+attrs member however is not compatible with that. Introduce a union that
+allows registration of both const and non-const attributes to enable a
+piecewise transition. As both union member types are compatible no
+logic needs to be adapted.
 
-  BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
-  Write of size 1 at addr 000000000000004e by task sh/81
+Technically it is now possible register a const struct attribute and
+receive it as mutable pointer in the callbacks. This is a soundness
+issue.  But this same soundness issue already exists today in
+sysfs_create_file(). Also the struct definition and callback
+implementation are always closely linked and are meant to be moved to
+const in lockstep.
 
-  Call Trace:
-   aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
-   cur_state_store+0xe1/0x140
-   kernfs_fop_write_iter+0x1f3/0x2b0
-   vfs_write+0x5fd/0x7d0
-   ksys_write+0xc9/0x160
+Similar to commit 906c508afdca ("sysfs: attribute_group: allow
+registration of const bin_attribute")
 
-The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
-pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
-uninitialized priv pointer.
-
-Move the two assignments ahead of the registration call.  They depend
-only on the function arguments, not on the registration result, and no
-failure path between them needs to undo them, so this only removes the
-window without changing any other behavior.
-
-Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Link: https://patch.msgid.link/20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Adjusted context to match the existing devm_thermal_of_cooling_device_register() call. ]
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+Link: https://patch.msgid.link/20251029-sysfs-const-attr-prep-v5-1-ea7d745acff4@weissschuh.net
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Stable-dep-of: b52d535e548a ("hwmon: (core) Only set show/store callbacks when permissions allow")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hwmon/aspeed-pwm-tacho.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ include/linux/sysfs.h | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hwmon/aspeed-pwm-tacho.c b/drivers/hwmon/aspeed-pwm-tacho.c
-index 4c62487336db0..13a0d90fa93ae 100644
---- a/drivers/hwmon/aspeed-pwm-tacho.c
-+++ b/drivers/hwmon/aspeed-pwm-tacho.c
-@@ -841,14 +841,14 @@ static int aspeed_create_pwm_cooling(struct device *dev,
- 	}
- 	snprintf(cdev->name, MAX_CDEV_NAME_LEN, "%pOFn%d", child, pwm_port);
+diff --git a/include/linux/sysfs.h b/include/linux/sysfs.h
+index b94cea80479dc..aa7b23358f34d 100644
+--- a/include/linux/sysfs.h
++++ b/include/linux/sysfs.h
+@@ -105,7 +105,10 @@ struct attribute_group {
+ 	size_t			(*bin_size)(struct kobject *,
+ 					    const struct bin_attribute *,
+ 					    int);
+-	struct attribute	**attrs;
++	union {
++		struct attribute	**attrs;
++		const struct attribute	*const *attrs_const;
++	};
+ 	const struct bin_attribute	*const *bin_attrs;
+ };
  
-+	cdev->priv = priv;
-+	cdev->pwm_port = pwm_port;
-+
- 	cdev->tcdev = devm_thermal_of_cooling_device_register(dev, child,
- 					cdev->name, cdev, &aspeed_pwm_cool_ops);
- 	if (IS_ERR(cdev->tcdev))
- 		return PTR_ERR(cdev->tcdev);
- 
--	cdev->priv = priv;
--	cdev->pwm_port = pwm_port;
--
- 	priv->cdev[pwm_port] = cdev;
- 
- 	return 0;
 -- 
 2.53.0
 
