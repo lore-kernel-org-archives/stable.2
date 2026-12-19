@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688406;
-	b=Uo7x7YhkMN3s1AfETJRvaAq/5XsrVPE3Ff5/sDDQC6LCo0q1hBuwRCWOM58BdgJ2jvKZ
-	 l9Ct05keVrqb30FrmPDfG44k56AdDqPirgD6JwW8VbRXriIWRbr8TPZkoYJQHdTXBogWK
-	 ZrR2D9Pz46Krv1q0xt0gSRDg0Xypdq2dbDujiNHhhhIcrxTGx7fZmaaqvNT8RQmsHu3LH
-	 4m0kUc/hWRvDiBIWRS6bW95i1BtyOjb0k3S0G9ENtJQVWJ533VHfX8svxciG6D9ww8KKV
-	 BP3pUH+qpLviCo3jJUKSL+irJN/YHzPG7TfJB8VfVmDzawBs58qOEpjFTEteVqrYoNw==
+	t=1797688410;
+	b=N6RmRwcVrUdj7tR8Jv5zztpSZnHxURHwyU2AaBcqrfjriDTMEKVlu3cicUxkYhLBTLSA
+	 BVrAUFJ40DjUOoCmEnVPXBuE1iYoG+3HV3wm4laAXfYyQkgTaYkaCfuXGQKRZF3cFziKI
+	 Ayllq32lMAjE+BX9RcHGKEXzVtRlXiXpbM2buvLELSo7qVHvlceJwQx7Ia80QeQ9yxm6V
+	 vVxLJxtcv8eSPhCA/6GlFAusdVQWGHOcnjQCMcnqfT28tuo7ovdBtrJET2s17sc0Z++Zm
+	 PCv66lLYXo6a+fYQcSFazPwPta+g9GRDJGM+x/bD3VA0hlcrezNcnWorY59lp7YeGYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688410;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=KFknjI0Tg81ZWp+YmdPJVxFFCrNsLU8fpF43B5CY5vs=;
-	b=Lpf+bBNnA6GCWmX3oJQji5bYiBA9rErt3z+tXqiTWCk/QQE+wlKLbizzU1WjtAoMGiyF
-	 1Ag+ATcx9tQ+0OKFPZ3XemjxmIgA0Vu8v+JeTLrdZ67+RMeH17sLM/rAH6EFfLyyWqXyl
-	 imlwKM8wQObwFfjWmpLDIMgUyMiNW909RAtUg9ed4JrPa5tkYLyjuh66EHGRCcMSakcfu
-	 +8OGDhMHLdp2p0Dv5QvOxb3s//lW69rmZqGU64u2S4VSZyQshSfSCieuQlqxznmuVBeP6
-	 AyE6Vo9AmOMZCW7YBmhaGmTJjzGTYeRy6IHDUoFAU3l83GT/8MQjMN8E1yP8cX7/33Q==
+	bh=GIutEI5iT14fGwS9Bzqnt5cFbsuxlhlt/nKxYhK/yfU=;
+	b=29bsD+OrJf8G5i6gklHl1kooODWjUP/PU1/Pb3Ar7o7eDAqhu53/GWCeLGtRP5kxWg2m
+	 RXhVgRBXtaX9yebpISgVf7jheT3+EnUp70xqk3dHjPx7IiAhmHKlNJdkP2d3ieVWQOjZ3
+	 VtOSdWPx9UBxwQ3cTlcfA/zn/FSY/yOWmZYApoliFg3iOcns9mRwOuCigI5AHB4H5kcmA
+	 OH+aQV1eryxdP9LseovGJhz8dH149wIiA9A7zC/lleKSZHyW2lBnTm9AeXBOJYoc60EJX
+	 EoJ9mZLqpSJTw99Z9idTNcd/h5H2eDuMCbkTZqlFHXVf5hPhwhHnnQceZJWno5kDypA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v4dITtBv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y1i2EZU1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73021606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:53:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD3C8606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:53:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v4dITtBv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1300D1F000D9;
-	Sat, 19 Dec 2026 13:53:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y1i2EZU1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E47251F000D9;
+	Sat, 19 Dec 2026 13:53:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797688406;
-	bh=KFknjI0Tg81ZWp+YmdPJVxFFCrNsLU8fpF43B5CY5vs=;
+	s=korg; t=1797688410;
+	bh=GIutEI5iT14fGwS9Bzqnt5cFbsuxlhlt/nKxYhK/yfU=;
 	h=Subject:To:Cc:From:Date;
-	b=v4dITtBvoCJbnhJwad5zOXADorVafXjewjYj13mbHNx7HMkviO2ipt+4+7vOSjAY9
-	 5HWMwe0kyIRSOSqN0mW/X9sKdaFfG3rkw88WCehuGgaA4HxNNg0NkP7hoQeqG/Sgrs
-	 KH3PfN6JCiRKDrt4O3A3IeyCdL5A0a+B9buulFEE=
-Subject: FAILED: patch "[PATCH] hwmon: (max6639) Fix NULL pointer dereference in" failed to apply to 6.1-stable tree
-To: nemu1.2500.o.o@gmail.com,linux@roeck-us.net
+	b=y1i2EZU1dUHrCUax/ckf4TNYI0rQZIcBDaH1ErDVy56qHc7OT3BuC83CpokP5bdKn
+	 600LbVMfe1vzMwsb2qwNXCu1piQOqMF85bWW6S8IOhv98s/x64F89jOqiIJK4CwVSF
+	 7GiYVxEHBOMUUBkRR7Oa52MBnyPoAf2TYCNBpBn8=
+Subject: FAILED: patch "[PATCH] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names" failed to apply to 6.18-stable tree
+To: bvanassche@acm.org,linux@roeck-us.net,tmaimon77@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:40:58 +0100
-Message-ID: <2026121958-payphone-nappy-08e1@gregkh>
+Date: Sat, 19 Dec 2026 14:41:26 +0100
+Message-ID: <2026121925-shimmy-lunar-24c4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 4ed2256743af12f2f2912ab38e633c01078889ac
+git cherry-pick -x d6353831588bdc225e0657a2c7b39e540c36dfa1
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121958-payphone-nappy-08e1@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121925-shimmy-lunar-24c4@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,41 +79,66 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 4ed2256743af12f2f2912ab38e633c01078889ac Mon Sep 17 00:00:00 2001
-From: Minase Ray <nemu1.2500.o.o@gmail.com>
-Date: Tue, 15 Dec 2026 21:48:06 +0900
-Subject: [PATCH] hwmon: (max6639) Fix NULL pointer dereference in
- suspend/resume
+From d6353831588bdc225e0657a2c7b39e540c36dfa1 Mon Sep 17 00:00:00 2001
+From: Bart Van Assche <bvanassche@acm.org>
+Date: Mon, 14 Dec 2026 14:33:42 -0800
+Subject: [PATCH] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
 
-The suspend and resume callbacks get their data from the driver data of
-the I2C client, but the driver never sets it. Registering the hwmon
-device only sets the driver data of the hwmon class device. Both
-callbacks therefore dereference a NULL pointer.
+npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
+formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
+module loop, and passes that pointer to devm_request_irq(). Because
+request_irq() stores the `devname` pointer directly in `irqaction->name`
+without copying the string, every loop iteration overwrites the buffer
+and returning from npcm7xx_pwm_fan_probe() leaves all eight
+`irqaction->name` pointers dangling on reused stack memory.
 
-Set the client data in probe.
+Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
+dereferences those dangling stack pointers and exposes corrupted stack
+bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
 
-Found by code inspection with the help of Claude Code, which also
-drafted the fix and this message.
-The Sashiko AI review had reported the same problem before.
+Remove the stack buffer and allocate a persistent per-IRQ string with
+devm_kasprintf() inside the loop, returning -ENOMEM on allocation
+failure. Because devres releases resources in reverse registration
+order, devm_request_irq() frees each IRQ before devres frees the
+corresponding devm_kasprintf() string on probe failure or device detach.
 
-Fixes: 4e2271ea2751 ("hwmon: (max6639) Add regulator support")
+Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20260905134840.424E51F00A3D@smtp.kernel.org
-Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
-Link: https://patch.msgid.link/20261215-hwmon-max6639-suspend-v1-1-a5c282e3a844@gmail.com
+Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
+Link: https://patch.msgid.link/9307d0c76cbe589db9a28c05e30162533dda9d28.1797287344.git.bvanassche@acm.org
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 
-diff --git a/drivers/hwmon/max6639.c b/drivers/hwmon/max6639.c
-index 9858ac2d2a1d..a32e0722b27b 100644
---- a/drivers/hwmon/max6639.c
-+++ b/drivers/hwmon/max6639.c
-@@ -710,6 +710,8 @@ static int max6639_probe(struct i2c_client *client)
- 	if (!data)
- 		return -ENOMEM;
+diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-fan.c
+index f41fe7587f81..c8686bbd10f2 100644
+--- a/drivers/hwmon/npcm750-pwm-fan.c
++++ b/drivers/hwmon/npcm750-pwm-fan.c
+@@ -937,7 +937,6 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
+ 	struct npcm7xx_pwm_fan_data *data;
+ 	struct resource *res;
+ 	struct device *hwmon;
+-	char name[20];
+ 	u32 output_freq;
+ 	int ret;
+ 	u32 i;
+@@ -998,13 +997,18 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
+ 	}
  
-+	i2c_set_clientdata(client, data);
+ 	for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
++		const char *name;
 +
- 	data->regmap = devm_regmap_init_i2c(client, &max6639_regmap_config);
- 	if (IS_ERR(data->regmap))
- 		return dev_err_probe(dev,
+ 		spin_lock_init(&data->fan_lock[i]);
+ 
+ 		data->fan_irq[i] = platform_get_irq(pdev, i);
+ 		if (data->fan_irq[i] < 0)
+ 			return data->fan_irq[i];
+ 
+-		sprintf(name, "NPCM7XX-FAN-MD%d", i);
++		name = devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
++		if (!name)
++			return -ENOMEM;
++
+ 		ret = devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
+ 				       0, name, (void *)data);
+ 		if (ret)
 
