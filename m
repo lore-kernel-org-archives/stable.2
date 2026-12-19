@@ -1,115 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797652130;
-	b=iOdlX985emr2Wf8xj6SctLvklA8MjrmJxAyNxuA66/PQwTpUnfDRYITVjGoB98TrvkFx
-	 MKps/yaLELlghhcT5w2IearCetwqchEfcsWYnA9yNJjpzyzvDXyD+0FTFvCW//K+T3zxD
-	 IPvwLB2yRUrlM/giY3Rx4E9GNUmxcr/n4Nh9cDqZiY7f4rMdHfPhkMLqg6dksCkXIoJJ8
-	 A3zGsnpoyoVYpowfiTpj96FmK1CWmnwcHrVxNqHq3ghra2RjMfWbjEv+h1D/tPNlafeND
-	 25MbDGWmCMLTIRs08/IPCJpRsW1CvxkoTLDHxLDi4yLdRNU+bXv6/Ko1Jhp4Fu96SQA==
+	t=1797653047;
+	b=vBSGq8QOwjTKaEN6zLQi7AcFSH7MjhHKvDZ3MYLjBWdJOxgdA2ARsCw9nRJyoO53mYUq
+	 9PAZtTm9m1SHERmtgG/DKwIzchaw5CHmaR3ukq0BJPfelrGdfa/nPid75bMI1jGwrgJ3Y
+	 dT1svwgeBRlRYnTOZKEI/JTwGPnxx2jLtahKLp/ywXFrnu8jyl48U+RxV1BJyy8lDijl3
+	 GE3Q+kCpymzqaNq2h/FqhgZMWwcG86v8Rmu763X5hrgvxxy23gvqfvTZffZ9pvGoQaAsw
+	 bdZOJtRKrL7n+ASyR7UaXUobMOIaaDiBRH8f7MoqiO2w/tY6IxeilDxdabTKz6wDuwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797652130;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=UAXNDRAf/hCI1p8st5CTsEQbN1bFbbJTrd5xd4XILeQ=;
-	b=QuMTC5m5XXTXq6PDPeESuvpx1uwaO5oTNqm9kgZVWj6q9ifquE0O5jdzIc+MpA7I7xKm
-	 K6gqvN5HchAjX0r3U69EvyoD76BKZ/ISJvR/vk0vsaC+agaOdfjGUih7P74necj4QQB09
-	 zJHKL2X5ad2E+q/1wC7COuexhA/e/LgHsWO1IKCbWRlcoPu8NPivhuri5CbKJok5Z6uRy
-	 1L2/VRmWr5oDHngWsveNRZ0RFGq+w/mapG3B4cDSq7zLTTtVumFIEvaayZf/BwCRuio11
-	 EznCuJJjStEEL2/CRhX1HH9f0V4RMSKytbVl7QHrnN9hbYr2kH0ck08INLEmv3KwmQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797653047;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=WwWvcMqTfH+cTbme8HohHqhGNkXOkFxSrKpw3YyrmEA=;
+	b=WYAyVGWGDOubQ7WLulFq61699rIV8PArPBtNJCfQ6wRGc5jg8j80OkpmtIna+YcLsKyv
+	 s5DJK118UiKcfLLCGXv5kyL6LrU/ixUNiVcNCITJUel2RmUCVbb50QdnTJzkvJle1VESw
+	 I/jioDzJbwrFzd9wEyE8j7kk6D8co2f5xArdjhOdlLP5yVOWd2NygbYnFk/wQnEST0qsk
+	 TCQG5ZzxmR9cOWHNOjIonN9oQ52I208Ge6+nkipEnxumCTqgwjC1QxskI8w5NoyH7xkPW
+	 dKiKi59XRfOHhCLRG0qKP3Pt+LsjaotIXItmD4lFdfZaOg/ih94teifwRJwUDnkUBdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lvkasz.us;
-	spf=pass smtp.mailfrom=lvkasz.us;
-	dkim=pass header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=CWmkiu9o;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MuHKvgZB;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9zH9CsS;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76674606A32D
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 03:48:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76674606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lvkasz.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lvkasz.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B95606A68A
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 04:04:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B95606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=CWmkiu9o;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MuHKvgZB
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 71B6413002EF
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 22:48:48 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 22:48:48 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lvkasz.us; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1797652128; x=1797655728; bh=UA
-	XNDRAf/hCI1p8st5CTsEQbN1bFbbJTrd5xd4XILeQ=; b=CWmkiu9oSA8GbL2LkD
-	gNH2y2f4nz3ahUM81lflnuIsBBUW/wd1xSM5+pMTTAJ+W2VLreUS9A7hcypKCGvW
-	XzgupLg2cbAptH57BsBwVMRM5IYBzPGC5W6C77U/w1J1i91y33ASOrA5SVwJbcPi
-	WdMUegO14u4H9vcXT9SQwSaUP28Hjvrc1oiqMZH/sReELysz8kVDvwTNkdW5hZoa
-	83oUivjLa7+TAda0on44Byvr3FX8mhPudouCjOKNA+S8nZFqxqiVtP8zogv2/t/h
-	iTImzjwqV1/c5Vt/U7sJtNyv7tjjgu6k633RGC5BVr/D/Gkm+6ZlMSWLrqPOqONA
-	Smeg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797652128; x=1797655728; bh=UAXNDRAf/hCI1p8st5CTsEQbN1bF
-	bbJTrd5xd4XILeQ=; b=MuHKvgZBHRwWYEh3ZiCjU+dz/mgeX0B1m76L+zvRQZNF
-	nh6NTRAagNqpfdGHn9Ud+4JbwcljZteZPN8KTs45sq2JZHSYvFCCd3U5+f0kF+KI
-	UmogG9YpRlAQySKdtGMjkA+leOZkVtK6Ne/ZKp+k1qfkoolmtG9WcL323w245fcb
-	IxpyP3rhzI9yy4vyByVU9x17gWe1Y+Yu/u8xoVOOK1laeM6BNp1651l6TfefTlrz
-	GU1ggzNN3ZjQO5OqV11ff09+UtsDPhh1PoU9tBQZrD5CP+1pUbRHvpaNN3QME2jK
-	BxDEZ2jDhDyQ+w8EPDCpUMn71GKwPKERYl7VTvkq+g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=lvkasz.us a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797652128; d=lvkasz.us;
-	mf=PGtlcm5lbEBsdmthc3oudXM+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:lZNtEu9Pl0J8VVYLrqjQzjtAQXRDPA0SHIxbllwellkg+fA
-	f2cw3O+5VGdH06rVBGcRtweNUQ15z8XHB5fzY+ONT5kPifL7k0/wA1TYOUh99RQM
-	XG2ILa9ZlQ6eFkfRMq7W8uBd9j+XGXUB6wgk5gdhyzi0aYYeSqTsqbKG/ZhUuehK
-	Trtnig8E1cP1fJMw4dU6aww/S0YN3iSIFD/5mfqDk5mdTay1veUwNbbGq1/YEsA4
-	+cOgeQonvoZtR0kzshaETOO8wS4YiP8BHaPCYwRRorc3FTo0jx+Mnn+WLssQMZzD
-	buwrRs+zNp9M4IDabFnEoi42ED6VRgsutQt6rhg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:7ZGFVTAo8yiACfqwU+QXa0hjyanHg+rFuddOOaTHwd8=:/hEbJYC/BYJlqhuALpDY7Ptdipb48IbXlE7UKr9mVC0=;
-X-ME-Sender: <xms:n_4la2noVFGUgSV3O2fBS4llnCYE7Am4x03m9iJTph8mCnWoSRhKiQ>
-    <xme:n_4la36qDosEIZSsUCj2LQEc4T83AzbnTIFZZ1PaajG7PtE-ta_G--jNF7EFUhOVs
-    pxR_V6eAp4OECL7myLk3y8jSa3y7C0V-l77k-HaMkUGMFppswsEWec>
-X-ME-Received: <xmr:n_4la0gnbkYNOha47K2CAWMc3otl7J78MDPnr7_inY-8nj3_pAkX4G5JyjAqQIFJjvPCEYq92sp_a7h6gPKlaOmYEi6fIN4W>
-X-ME-Proxy-Cause: dmFkZTEKtCxzwrPJwm89rXuNtTQcacTOcO2Hs3mLcWMtiXRjiGeTOowZRJeqtMIglHjyfL
-    5HW/zXgUj/+bLUk1disQkznaJudBu2DfJ8hEZDZLat/RLeFWPj1xhzc2UzfhIkEoYhIusN
-    4ihEc6nP34zlL2hdi3AZ+i9bCwjqgquTXrBqBDAkGu26UKJbCB0O87kmL7jcRolb9m7nP4
-    /arUKqpiLXmq1s35zi6F1uN5kB/YkQoWMdR7LcVgKyy/J8UmiMSTKsigEGUG8zm5X2wdur
-    Coog/J5HIqUlsycpGKyLPABNhUDJ9UdU+aP+BgNgcgWvDMSHF4oy6987jGqhbHpNs3ejgf
-    eclEIyPtZp0AxkeJ9/of8Rs8qVYuhi+6DTVuV9mLGvg68Xw6cm8f5hWkdrAopCqgAaPsqG
-    XlGePlBw+MAMf/ecZkPCVM6Q6opwhJi0UMmRb9+uNB7IrXuIV0/8iG5uasx5KOMzELfuiu
-    /d864w/khq+rJaRFAIPD1sfj3qOu3QuMEDnBO09JWJU8CXp4rv5iBzsngvafEQ5cqEsGDq
-    iDGXmKlfXhr837UkHb72IpfWx6l2o6KSKcVa20Yn/9tSSKN9g80MaaUfx66DX46mfONlBt
-    osZ5TI2g8dBpKu3riM6/PiM9oQxYyA3kCkmH0QfjYblBT7n4oga2WJL8Ygtg
-X-ME-Proxy: <xmx:n_4la8Fk-ih0GmLy3HIFErMJFfK0HA8t9DTZF5RvQVlaQiq-as114A>
-    <xmx:n_4layQKmzxCxQNpN9abA-pyO1njWWMS1fotGqmSYu7wvnBAv6TjcA>
-    <xmx:n_4laxzHOB88jAX7KUMxNB_6KarPDu_xApYpxOUtgIhpcuBT2ORyRA>
-    <xmx:n_4la2d9Hkx24Em3-47-Frd0GEFnFZyuZ4sq2YUQtOQC0LMxEe42Yw>
-    <xmx:oP4lazbqtkCBuLfKS06JN2Ajy9y-IP5jk9IgHhoi2HTIIhTq-iTqLJyv>
-Feedback-ID: id3904a92:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 22:48:46 -0500 (EST)
-From: =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
-Date: Sat, 19 Dec 2026 04:48:24 +0100
-Subject: [PATCH v2] Bluetooth: hci_sync: skip LE Set Default PHY if only 1M
- is supported
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q9zH9CsS
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eeb3dfef6fso151234f8f.2
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 20:04:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797653046; x=1798257846; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WwWvcMqTfH+cTbme8HohHqhGNkXOkFxSrKpw3YyrmEA=;
+        b=q9zH9CsS5nzkCOamTln/6eeSH0YN5MnFTsGKkSRWF42ebvh2QVnM6XqM42ADfKcqtX
+         RDeVglROF8lD2+DGEvOWYyDT6dNjKO0cPTkYx7q4Hfipj/G3a4bTOtFCdZfD1ZA6ipPK
+         w8M5cj4xD/ZAIdxikkfimyPzqieSliBK0nbXiIjy1BPZ0CeXYKqBa9Plm8/825nCwyd1
+         bG5h7xpDghCsZQZ5FDLAgkqMpd7AfkKjEIl2DpDKpuKo5zbd+vIl119w06io8wO2IWse
+         YxJ680aAwCucj+0sGhTWbjZtfI7X43u6vBjK4UCMQ+prenKICDUoG0VcecrxM9fCWLjr
+         a4OQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797653046; x=1798257846;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WwWvcMqTfH+cTbme8HohHqhGNkXOkFxSrKpw3YyrmEA=;
+        b=l4NcKM43QMKlaXhGXd18lrMMs4vAtw27UElSfKavCQAEuNXop6c6vZGyfPojT+Ylhh
+         bOhDTnYRQ3VYH+uopw9ELWOz4wiNm/y3I+3yFcGiiU6iw21nOLfVxzZsY1qCcFYWBewY
+         MJF+3Jv8drpWtIMxxLOx55t1zHHubem26dP1zfyvEiT6Jeulzglbhx11BVdu4gQpNZWw
+         9T3CzO+INS+TjzlPWxxsgGaQlyBjqmLoqQ1RaaOPiNtYn3pwkftl2ZrJojwgz0yILiAW
+         qd7eEr0rpAE3qROi8rJIO2Q1ouZA1E2azlXBAINCQTH9s8GckCyYLYxlO/CbHnGs7gNw
+         f1SQ==
+X-Forwarded-Encrypted: i=1; AL+hErEy1CdDLtxWbc2Ur5RwJp+B3k1EotwzXXhVzi6AJqBZQNsIL1MRPc+Ybf6o749bJIPh+vaO0XU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJT1X6IAkBstdy1Wkx6+gX0EgmaXGZqOW4D2kSRfXjutcW1qVv
+	E/74BBP7RucFXo2NOyEfnLlVd2dRMIzeUfnZcTYP9LPVnSr0cx3D7ZW1
+X-Gm-Gg: AZFdTZfr16ZmYRp4/0pCmrcQb/uEUGrfyhEv5nQw/ovdhLzWhHW7lR2H7AeIdfu2oDL
+	PrWdMXWl5LlJFo5LSjhc9Y3qJhoHdfotii5dH0dOxu7IF8DXjUiMOLDGzXWxbA578/LRFZ5DHVv
+	rTIpN7e3o6uzNu7WQhLbhbfIStlXJH5YJ7IemEnYWNj9QOwEMykoFTSlFq0YPRK8tv3p4gsWOM+
+	IqcGr1ueae+4VO+iAe2k6tE0EPKvpASOa3gSg9+RlSMotS7vGzI2KQ59/xEQ/mkujxTOurBg32F
+	Fy1V0lVSkSK4BKLRtfHAS/mDnyeoQx0ib5LauMlf8d7eGkc8RjAogMf0Q7oAk125SjMK+V5/Kdf
+	ZCf7ZJ8BvV+oWvEpF9tAD7V59LoLACcLr3nRFa2Spm1c4h6ZDJ70WpWh7owoxHJxfKy/auEdRGG
+	DdtRGt7OWuIevQTzSQqy60/peSISEOkiYZi2+hkJqYV3E629/ys2S4njCG42FBBi0ljL9GsCwfS
+	oQOcgcXps6to7rS7vFqrMoHY1QZxyj0+C3F9aE5n9y94mqxy4TYYYXvtYcZD3Wx7vF4B2Hale4p
+	4EDzYwb5nkyLkZr4BfsK6rW+91gQ02Kmt/u2Xuu828y8iLqXrQoz6h2Vd38CQpP0kQwZGI3Ud3u
+	F/Zi1
+X-Received: by 2002:a05:600c:620a:b0:4bb:5f95:c014 with SMTP id 5b1f17b1804b1-4bdb257f83emr4651155e9.19.1797653045679;
+        Fri, 18 Dec 2026 20:04:05 -0800 (PST)
+Received: from [192.168.66.14] ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eedde09e31sm1309351f8f.1.2026.12.18.20.04.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 20:04:05 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Melissa Wen <melissa.srw@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ =?utf-8?q?Jos=C3=A9_Exp=C3=B3sito?= <jose.exposito89@gmail.com>, 
+ Harry Wentland <harry.wentland@amd.com>, 
+ Oarora Etimis <oaroraetimis@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Joel Winarske <joel.winarske@gmail.com>
+In-Reply-To: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
+References: <20261218-vkms-lock-scope-v2-1-3b7cfe30f337@gmail.com>
+Subject: Re: [PATCH v2] drm/vkms: fix CPU lockup when a commit spans two
+ CRTCs
+Message-Id: <179765304166.22342.198252049800504252.b4-ty@b4>
+Date: Sat, 19 Dec 2026 05:04:01 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -120,98 +108,26 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261219-bt-phy-fix-v2-1-20db968bfe01@lvkasz.us>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NwQ6CMBBEf4Xs2TVsCQU8+R+GQ4EiVQOkWxqR8
- O+2ePX4JjNvNmBtjWa4JBtY7Q2baQwgTgm0gxrvGk0XGEQqJAkS2DichxV788ZClRmlVAnKCwi
- D2eoQH7Jb/WNemoduXTTExmDYTXY93jzF3l+xJyTsy0LKNGvyjqrryz8Vf84LQ73v+xdbN9Ent
- gAAAA==
-X-Change-ID: 20261212-bt-phy-fix-7a8310192157
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
- stable@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
+Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797652126; l=2927;
- i=kernel@lvkasz.us; s=20260902; h=from:subject:message-id;
- bh=/hEbJYC/BYJlqhuALpDY7Ptdipb48IbXlE7UKr9mVC0=;
- b=e7NXasGUNxAxf+MYbeYS5+OUuhCR+lQoSUifebefsZiljVfy8XJhVNhx26VsSTZ+J+XvMJl8O
- ufX4Jmriao9CYqQ1zaTyURqP8v3fzCHVTS+zXYbcvX7mG5oVMSB2a0Q
-X-Developer-Key: i=kernel@lvkasz.us; a=ed25519;
- pk=QC8jK7n/1I5DKDJZLvjBgYuzA6b9N27+TADQB8+iFFA=
 
-hci_le_set_default_phy_sync() sends LE Set Default PHY whenever the
-controller lists the command as supported, even if the controller has
-none of the LE 2M, LE Coded or LE HDT PHYs. All it could set then is
-1M, which already is the default.
 
-The BCM4345C5 on the Samsung Galaxy A6 lists the command as supported
-but rejects it with Invalid HCI Command Parameters (0x12), even for a
-plain 1M request (all_phys 0x00, tx_phys 0x01, rx_phys 0x01). Its LE
-features are ff 00 00 08 00 00 00 00, so there is no 2M and no Coded
-PHY. The init fails with -EINVAL as soon as the controller is
-configured, and the controller is closed.
+On Fri, 18 Dec 2026 14:26:06 +0100, Oarora Etimis wrote:
+> Hold vkms_output->lock across event handling and the composer_state
+> update in vkms_crtc_atomic_flush(), drop the now empty
+> vkms_crtc_atomic_begin() hook, and keep event_lock under the output
+> lock.  With two CRTCs in one commit this avoids the old begin/flush
+> split re-enabling interrupts while the second output lock was held and
+> deadlocking the vblank hrtimer.
+> 
+> [...]
 
-If the controller has none of the 2M, Coded or HDT PHYs, skip the
-command the same way it is already skipped when the controller does not
-list it as supported.
+Applied, thanks!
 
-Verified on a Samsung Galaxy A6 (BCM4345C5) running v7.4-rc6: hci0 stays
-powered with a configured address, and scanning finds both BR/EDR and LE
-devices.
-
-Fixes: d0b137062b2d ("Bluetooth: hci_sync: Rework init stages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Łukasz Lebiedziński <kernel@lvkasz.us>
----
-This came up while bringing up the Samsung Galaxy A6 (Exynos7870) on
-mainline. Without it the BCM4345C5 controller fails to initialize, so
-hci0 is closed and scanning does not work.
----
-Changes in v2:
-- Also check the LE HDT PHY via hdt_capable(), as pointed out by Luiz
-- Add Fixes and Cc stable tags
-- Behaviour on BCM4345C5 is unchanged from v1 (no HDT bit). Not tested on a
-  controller with LE HDT support
-- Link to v1: https://patch.msgid.link/20261212-bt-phy-fix-v1-1-f876603b5d19@lvkasz.us
-
-To: Marcel Holtmann <marcel@holtmann.org>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Cc: linux-bluetooth@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
----
- net/bluetooth/hci_sync.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 1213df28abd8..094cba336259 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -5743,9 +5743,12 @@ static int hci_le_set_default_phy_sync(struct hci_dev *hdev)
- {
- 	struct hci_cp_le_set_default_phy cp;
- 
--	if (!(hdev->commands[35] & 0x20)) {
--		/* If the command is not supported it means only 1M PHY is
--		 * supported.
-+	if (!(hdev->commands[35] & 0x20) ||
-+	    !(le_2m_capable(hdev) || le_coded_capable(hdev) ||
-+	      hdt_capable(hdev))) {
-+		/* If the command is not supported, or none of the 2M, Coded
-+		 * and HDT PHYs is, it means only 1M PHY is supported and
-+		 * there is nothing to set.
- 		 */
- 		hdev->le_tx_def_phys = HCI_LE_SET_PHY_1M;
- 		hdev->le_rx_def_phys = HCI_LE_SET_PHY_1M;
-
----
-base-commit: 0c7c851510a20a7151e0df64861ed380f17e07dc
-change-id: 20261212-bt-phy-fix-7a8310192157
+[1/1] drm/vkms: fix CPU lockup when a commit spans two CRTCs
+      commit: 5fe591913550e288e3f19ef56d22f50481b397e8
 
 Best regards,
---  
-Łukasz Lebiedziński <kernel@lvkasz.us>
+-- 
+Oarora Etimis <oaroraetimis@gmail.com>
 
