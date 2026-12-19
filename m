@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797710485;
-	b=A357BULiOD1CbEkZUJJ0+JCSQcK+x02+4e9kRT5OyojDn54JfU289J+5lyZzfX9gzec8
-	 0NoCwU0n2gC3bJ0or2FO42ojW10xulmUUOcb87mQi3ngFXRD1TSUfxt0QfdPvO7Z5bUYX
-	 hMwYgeNK1NkViuNir6935m+jWuCsLoIjqjd5IlfF/fKcSB1SWmM16YkWrHFTdHfqwa3/e
-	 i71FMlLPQl3JeLI0+LyFjPsW1fJHxxhVBfXAXwBVHxU5NvLbZdoi7C1Ka/M/jV5KxrZFn
-	 9oADwB4dE60jFJ63k+trv/6Ot8ke2hqzSKbROsQMvZF8aVBag9oo+TQ/7J/CRRoU8hA==
+	t=1797710760;
+	b=UCqQKGDTDD2UA8VpyhQTbmJt0UamR10gzgyEAq+NOqdqi9YXy08SBjN+s/NDUbZY8Tts
+	 2Nzi3ismK3Oc7KNMzFQMDpJbtT9xEuwwrdwImUEBn+RO4WTdUKpZFbtYq0gvXfSEwOUG5
+	 iKmNzmDdN2FcmkzHkET9AW9gnrkGv/xMNoVR0W0gxq8G0kH2jueMY24FNoBir/fPkhgmt
+	 G5QHV/Ob3f6vMZMdkj6VYVtXGITK7xV6VTGgYV3+5gG/JVtpAyycBJscfLiIZM/eoJp5N
+	 5fOKGbGWlSQmiyZourqnhnsYBkds4ZVQgLHH/5L42yAOQsofxq5Fp22Vy4PP71PpnkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797710485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797710760;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=h2S8k4OlS2gJKCa0IxWgFsR/1kZCevrmOhgbsu8ZJTk=;
-	b=3Uckf6bd7oiQzaFIeJZD58eg8BwyUG/UFh84iLYt6bln9utghkpOxw2zK1ONaDA7SHR3
-	 chkNELJxI+pNB3W7dfZromvNffCeg0N4HerYTKkv1V2mdVTAakhMfQPFgAgbKO0vON9tb
-	 orlc3cf7RN0t0jPVdXNR/MfYmOLnzTxoxTURtpxMyB1AKi+V0ivHkwhqo9GkSQuWDLYf4
-	 LWXdSx5mdUbmv4+wbc991G5BWnTAD5wDyxbFLrwW4Vl76pYfhxxTKHXc0vPbydcM6l6WX
-	 CxYdAerJeyULStyx0oexrlnzLPx9kaUkvR+DhwlRjCtUAsM5XZgzmoQ1DHuSZzYLluQ==
+	bh=PY8al4JWn6FSeuyLcccN7Z3kbOtL7wWtsbDX9p4d1Ho=;
+	b=n8CEnVXfBmpF5G3zpndEFnJkbODvYBF5GL1atG4MIMD1/RgedAC5Alb7LfTiPPrQ/4AA
+	 kQp5NzkxaAY5eqR4HmT+Q4Ikbl6/LP6k+9r51WJotqt1DOrYLK7NVnmb+AC58JwvFNx2Y
+	 UOAXkYDflv9O2Qt5qNR/HJi3u7OCZDp4f7IlkYDmkDO298SPMrX7dMB1mqsfHNk9WaY5C
+	 hpPR3I9wxFzMRA1j/DDjgdmbuAwc2tksSYjbTUjccBc7Jj0Cf/jz47VwEFFHRjWgb4tFz
+	 yCVVPOZY/fekNdIbD8Suemlb1IERkzbCttymVZ8iuD8PoTd0lGa8UIDUhBdR1gf0zaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qo9aI24V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgeNITL7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FE0F606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 20:01:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD20606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 20:05:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qo9aI24V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDB501F000D9;
-	Sat, 19 Dec 2026 20:01:24 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgeNITL7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3601F000D9;
+	Sat, 19 Dec 2026 20:05:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797710485;
-	bh=h2S8k4OlS2gJKCa0IxWgFsR/1kZCevrmOhgbsu8ZJTk=;
+	s=k20260515; t=1797710759;
+	bh=PY8al4JWn6FSeuyLcccN7Z3kbOtL7wWtsbDX9p4d1Ho=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qo9aI24Vh5qcEZmNgazb9HcKXDj9kFrLWRnv4MkQos1iJCxu84y5zNoqV87YArYSZ
-	 OWjgc98Zg/eBWb/eBVSckff41oEs5MnsFKClZ0x+Od1uPzWuRqBJ9oQko5gZnGfWMi
-	 +kYU3iYWoVzGtEvAVC5Zo0mI0/UYBJxkOvhlLHjdRydiTTXZqssvCSH99lNX5X6kJp
-	 PFQkOwq5cE/KF8NWfw1KWeJE7rF70uEL5yLJyk8UDzoXSfO3OzT9VU/2DhCTjbmyi2
-	 BpbcJrEnlmlGitNsMcjNyYS2JYZpSqUrdXevNk1ZovtqzlbjI6bvfhMeNZIvkUnq/G
-	 ZmQm4gkFk6Scw==
+	b=NgeNITL7g+2R2RRwlEAn3bl5iEvwp0TeOiXwfcyYUkH9BscMxHBUDXqqtXSu2eb64
+	 gzIIvkaWmgGb1IASLc9t196lAN/BkotIBjtAi7RjlhcwYkS3K+k8kCYH6pGB0ZSRHV
+	 McSLe2nzYEvforG5MiDsRzTBPHghABD2eYEb+RBLp33KSriWVvZV3BN4k/sgoTWmSe
+	 RZSPppH856+PxqQGggoACYo44NUhMjBlqs/H9ImctMM5f2DTUdDeb/18UcLMsZPoMZ
+	 Jplj1840PyH9NPjGbXSkr3c6QTeRs+VlotYnY+qbWJkxcNYxQDeZGXEJiSYAlhUgd3
+	 ZpAWzTt5Hnxug==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Lee Jones <lee@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] gpiolib: Avoid undersized array bitmap in set fastpath
-Date: Sat, 19 Dec 2026 15:01:23 -0500
-Message-ID: <20261219200112.1737503-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] hwmon: (aspeed-pwm-tacho) init cooling device before publishing
+Date: Sat, 19 Dec 2026 15:05:58 -0500
+Message-ID: <20261219200545.1789394-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121943-elite-erased-07ed@gregkh>
-References: <2026121943-elite-erased-07ed@gregkh>
+In-Reply-To: <2026121954-delirium-carnation-4051@gregkh>
+References: <2026121954-delirium-carnation-4051@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,106 +61,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Lee Jones <lee@kernel.org>
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-[ Upstream commit 90c87ac3faf17ce336bc6cde1da63409877113a3 ]
+[ Upstream commit cdf37e29ae89ac756edc7ce3e4ac60224de6f3cc ]
 
-gpiod_set_array_value_complex() passes the caller's value_bitmap
-directly to gpiochip_set_multiple() whenever array_size <=
-array_info->size.  When the GPIO chip spans more unsigned long words
-than value_bitmap (BITS_TO_LONGS(gdev->ngpio) >
-BITS_TO_LONGS(array_size)), drivers operating across gc->ngpio bits
-read past the end of value_bitmap.
+aspeed_create_pwm_cooling() publishes the cooling device to the thermal
+core with devm_thermal_of_child_cooling_device_register() before assigning
+cdev->priv and cdev->pwm_port.  The registration reaches
+thermal_cooling_device_add() and completes device_add(), so
+/sys/class/thermal/cooling_deviceN/cur_state becomes writable while
+cdev->priv is still NULL: cdev is a zeroed devm allocation
+(devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
+to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
+dereferences cdev->priv to store the fan control value and crashes:
 
-Extract the fastpath validation into a shared
-gpio_array_fastpath_valid() helper that checks all five conditions,
-including BITS_TO_LONGS(array_info->gdev->ngpio) <=
-BITS_TO_LONGS(array_size), and use it in both
-gpiod_get_array_value_complex() and gpiod_set_array_value_complex().
+  BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
+  Write of size 1 at addr 000000000000004e by task sh/81
 
-Fixes: b17566a6b08b ("gpiolib: Implement fast processing path in get/set array")
-Closes: https://sashiko.dev/#/bug/linux-9966f9bb-49bb-49d3-b955-762062db0725
+  Call Trace:
+   aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
+   cur_state_store+0xe1/0x140
+   kernfs_fop_write_iter+0x1f3/0x2b0
+   vfs_write+0x5fd/0x7d0
+   ksys_write+0xc9/0x160
+
+The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
+pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
+uninitialized priv pointer.
+
+Move the two assignments ahead of the registration call.  They depend
+only on the function arguments, not on the registration result, and no
+failure path between them needs to undo them, so this only removes the
+window without changing any other behavior.
+
+Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261213164134.3360665-6-lee@kernel.org
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Replaced array_info->gdev->ngpio with array_info->chip->ngpio. ]
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Link: https://patch.msgid.link/20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: Retained devm_thermal_of_cooling_device_register() instead of devm_thermal_of_child_cooling_device_register(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 46 ++++++++++++++++++++++++++----------------
- 1 file changed, 29 insertions(+), 17 deletions(-)
+ drivers/hwmon/aspeed-pwm-tacho.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index aa215a872243f..0045662f8bf2d 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -2678,6 +2678,33 @@ static int gpio_chip_get_multiple(struct gpio_chip *gc,
- 	return -EIO;
- }
+diff --git a/drivers/hwmon/aspeed-pwm-tacho.c b/drivers/hwmon/aspeed-pwm-tacho.c
+index 4c62487336db0..13a0d90fa93ae 100644
+--- a/drivers/hwmon/aspeed-pwm-tacho.c
++++ b/drivers/hwmon/aspeed-pwm-tacho.c
+@@ -841,14 +841,14 @@ static int aspeed_create_pwm_cooling(struct device *dev,
+ 	}
+ 	snprintf(cdev->name, MAX_CDEV_NAME_LEN, "%pOFn%d", child, pwm_port);
  
-+/*
-+ * Validate array_info against desc_array and its size.
-+ * It should immediately follow desc_array if both
-+ * have been obtained from the same gpiod_get_array() call.
-+ */
-+static bool gpio_array_fastpath_valid(unsigned int array_size,
-+				      struct gpio_desc **desc_array,
-+				      struct gpio_array *array_info)
-+{
-+	if (!array_info)
-+		return false;
++	cdev->priv = priv;
++	cdev->pwm_port = pwm_port;
 +
-+	if (array_info->desc != desc_array)
-+		return false;
-+
-+	if (array_size > array_info->size)
-+		return false;
-+
-+	if ((void *)array_info != desc_array + array_info->size)
-+		return false;
-+
-+	if (BITS_TO_LONGS(array_info->chip->ngpio) > BITS_TO_LONGS(array_size))
-+		return false;
-+
-+	return true;
-+}
-+
- int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- 				  unsigned int array_size,
- 				  struct gpio_desc **desc_array,
-@@ -2686,15 +2713,7 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- {
- 	int ret, i = 0;
+ 	cdev->tcdev = devm_thermal_of_cooling_device_register(dev, child,
+ 					cdev->name, cdev, &aspeed_pwm_cool_ops);
+ 	if (IS_ERR(cdev->tcdev))
+ 		return PTR_ERR(cdev->tcdev);
  
--	/*
--	 * Validate array_info against desc_array and its size.
--	 * It should immediately follow desc_array if both
--	 * have been obtained from the same gpiod_get_array() call.
--	 */
--	if (array_info && array_info->desc == desc_array &&
--	    array_size <= array_info->size &&
--	    BITS_TO_LONGS(array_info->chip->ngpio) <= BITS_TO_LONGS(array_size) &&
--	    (void *)array_info == desc_array + array_info->size) {
-+	if (gpio_array_fastpath_valid(array_size, desc_array, array_info)) {
- 		if (!can_sleep)
- 			WARN_ON(array_info->chip->can_sleep);
+-	cdev->priv = priv;
+-	cdev->pwm_port = pwm_port;
+-
+ 	priv->cdev[pwm_port] = cdev;
  
-@@ -2984,14 +3003,7 @@ int gpiod_set_array_value_complex(bool raw, bool can_sleep,
- {
- 	int i = 0;
- 
--	/*
--	 * Validate array_info against desc_array and its size.
--	 * It should immediately follow desc_array if both
--	 * have been obtained from the same gpiod_get_array() call.
--	 */
--	if (array_info && array_info->desc == desc_array &&
--	    array_size <= array_info->size &&
--	    (void *)array_info == desc_array + array_info->size) {
-+	if (gpio_array_fastpath_valid(array_size, desc_array, array_info)) {
- 		if (!can_sleep)
- 			WARN_ON(array_info->chip->can_sleep);
- 
+ 	return 0;
 -- 
 2.53.0
 
