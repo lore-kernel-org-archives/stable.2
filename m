@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682917;
-	b=ZTVwoIajGFsHp6rffCg4d0lDQC4H0WN5jYRKxYnG5Fv52wbOFD8dodfr/SMvtIx6BDAl
-	 +vsG0vJQYsAILUR281HShgXjkpbnEPfLStANJVzcoHuWuhl3vNgf6AULRuSaw9cPiwVcq
-	 pr6CIq+N/qwvql0x6sz7bwFbolRmAXoJ7S81rWk1coLdqjvXqlfbGJClwJB16Zx7Y9zn1
-	 EMxMkvVmpOQlbJR5w1RsjBSZTs757vlSxpMug5JRzT7IylFRCP42SbYQfJo1tFLiMvhKX
-	 qVoEaMVBhJsMjEFttLTBL/x4bih6Pg1XDIbRFZTdsP258ACEW6wjo9bVVdMQ/yN6hQA==
+	t=1797682919;
+	b=BFzOcPoW4i7yfGgLDjGAoOBfbt29sZE2UmqDNLvlOeF0amcfG/tLJhU/N1waMdT4fyK1
+	 7X2i+gT58lbbyfrkvRd2Lmr+u9SEMAYQOk1LOmcoFFJ1y5Gwuu+PyqKqKM27E2mPKrQ/F
+	 DAwc7zMy6DV6bjAdT9o5ZUc4ZfVJQQAWqJ0Y+j+fn2jfhv23+/boq7E1V9j/XehgFM2B3
+	 YQ7mBeEuj/9HHA/CM/vVtvYEFXZG0j3I6SCdVgL8OqPiAUOsuUs9Wbj3Pk64OJpDppDYy
+	 xA3MnE/DxpQbYpCpA34khqfVzBxk/EaZ6H3SeluXQBX7Bb2zFoAb2ZfIQShJdmMXVWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682919;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Sender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tW+AOe8pRJASc5XhiP4t2nblTrxHepd63Dx55LM+yls=;
-	b=B5Dw2P7+S7ONhTyjLYwBP6MicQfpjDBVaaSjTPtywMEGpeBYSr0KbGFBEpGStCZQyUOc
-	 6uN35gSWcCtRWjljo/QdaegIyKTE6BQlsacpcilojjhEh0XDKQLru7fK+vI2H2iMEhUJ3
-	 dTtoTrCkWV3egqSUD450F3myAf5UO4NBJUW8v0Qu0kMdHjJ3rCfnzfld9Cp9q8dLyuBQv
-	 oep2eYUU0qbv2w/2unGWNi+M4vYYiTz76OvOfsUxXJUSSa3XQ/XutnhM5ftF59zhWzZT5
-	 0gG8ei2VDI2tq3QOH6hfNxxkOICN7rLKY/dZyfMBPs/3oBOlDsQC4J20fYPpGEpuU2Q==
+	bh=HeO2aR+loekAupxiTc0o9cnijarpsMEwxw8QRJ18GHk=;
+	b=fs9Y06+5R+Vs1vSRaEw3FIycu3bPwYQ+MzEaZYVsWQ9+CwtzTn+9ubDN6dJ37CYpxJSa
+	 j6OPN/GPSgeZ+XFHCgy47PFZnF/kh50soQgeWWcn4gyuaq4CwRQ/G+EhdNsdeJ7BvEXG2
+	 hsylW74y57A+jghE4wDsGIvngQithM85KN/sP09krfW3VLOS6yP6HyHAS2yDuKKayrGTS
+	 NxDCIOM3/+NOONXxS+AFUWM0WonPaUBchmzwjBk1nwHI8AiEJLBsyIcrvIL5PYnxq8dBZ
+	 mdKP4btZhg75VBqVEZoQ5arr9zmk/60lQroVgDDF3Et/g/QCKe8nyXCoOIFb7MV72Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CmC59L8u;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8Ozh2iW;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC34606A33B
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 12:21:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AC34606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B143F606A682
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 12:21:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B143F606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CmC59L8u
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so28363675e9.3
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 04:21:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T8Ozh2iW
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so21139005e9.0
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 04:21:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797682915; x=1798287715; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797682917; x=1798287717; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=tW+AOe8pRJASc5XhiP4t2nblTrxHepd63Dx55LM+yls=;
-        b=CmC59L8uGpRx4tDvptWx2rjizESZEjbUng/VwTFGGSABlA7UvwjngNi2DEq4+CNQvZ
-         2B94tiRpVXndIhGK3ZPigGh8z77Yhnalvsh+rvgxrN5eO3cTTF8VbpB21bbPHMLI/bhl
-         2Sw6BCt+yaSJdIaXJSGk/iitm7cQMmgbmFBniFrCH4lOrXb2isknuITpOq+NXLZmyj8e
-         +u8sRo7EnR+iReQnT+a6OXq7w+fFfix/b96e0LKG+GYyfXZSU4a96gUpsvu/Mw8NIpg+
-         kVij4i3fkW77Gglsb8EQQsY4cNRrPd5z8BmNzLlWVudGZc1BhmCxIk0FChJsFlG4HJt8
-         JzxQ==
+        bh=HeO2aR+loekAupxiTc0o9cnijarpsMEwxw8QRJ18GHk=;
+        b=T8Ozh2iWeck3BBRnrQKshDxZthsF05fJqdj2QoujcI0U4+PzMm1HM6SrYVvcbaRmqY
+         gsLsnYEW4u1t+LWL6d3lSM1URyiU6SiWTpD3VuFUyeIU2u/pmQ96HB/Pq1IaIM6vbyre
+         I2bW9Cbu0O736EyRx6b/yrImXdja1LWTHUNgyrirODm6klXepox+Vv69rGYBzd9UcRML
+         arPKPxdy5HnkI72cj1/4iw/HzeO6wlXV3AERFmt7sm6t7c2SJI5WzSFNuKTvpag+2hX7
+         K9Cwr50OkrfSUdCyCCqn6/F0+F8WUjg1sr3dSu7OpedKw8MhEkF5P8tjhOYnVFNHrBna
+         +ntA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797682915; x=1798287715;
+        d=1e100.net; s=20260707; t=1797682917; x=1798287717;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tW+AOe8pRJASc5XhiP4t2nblTrxHepd63Dx55LM+yls=;
-        b=xxlRXaeezINZaKxBNQ3H+xpb073C/voLeNGFj0UIbwJP6/OykpqhgDJHPYP4aTuVa9
-         GOC/5EnQxSrzQp7/eGSUSQSeFHInm6ZHDytCdWAm6QdmYTJuNWOF/RZ3H+na4iP6b7Ju
-         b2BzYyArMYK7W+eLm1A7uEA2eGAcvgcIGx0MTuRGSN/eivS8aMgxaiMT2yzOqhl23WYq
-         Oc+xJbYw6nV2wiAocqFgU4PGqEwq6R0GOaKlgHmZaRPE9lewTZHfTXHez/gu6P7ns9nX
-         f9UqspDOhD8t1jvZdcCxxT+itKOB0RhjQgkN08YIxFPD9WOjyPtUJkWdVb4F8mgI9q4g
-         iIew==
-X-Forwarded-Encrypted: i=1; AL+hErEm9u/J/aBPMhc/RLsjzoMmAAjLYfB+rlRr3h0euvBcAxF31NNIt4wiOou8QL00FFu6cMjfaoc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFa2cFsCpVNNzeXMtxvtQ9wogQswe0VZ+QWBXr+JRnfkhf2s+Ld
-	JypB8lSCc3VwkmRgytuMBEzzTwjrs2ZkQs/2KsGt6l6GHL6E0ncH9tg=
-X-Gm-Gg: AZFdTZcddvnAxPa3HGZhPt2XEhxQCB2KmqoXDNg5PXf7Iq4EzLUT8JHBD/u9XvBedWP
-	kcdSJIlsEBzdFE7/xbL6SCLVHhZQgIZ0TVBQwBNlOGnaEtRlKSzE8qfFuTTEZ8d4e+JOOMvrp35
-	RARIDLH3d0Gpvpx9Dos9lSbpjPQErgofVBbtQ6CWIBoyGBBcc4ifiID72sV7jAwyiAsB0JexXzr
-	WKK1E/AUwYifILOYREwB34AqRrWHJ84yGue/n4JrVoxbibVVQ27FVwp0gi+QxPs2CoVN3PjOcuT
-	ht1wU0/7qJe2yGMkNxqU/tRYbmsLdPxPzJEIiyrTgSod7xw9ZeoudQd3vyUY0ZGBwyBxyq0Ur/H
-	dYDYmq356wQBcXufy99cPIp4FCc691TM5Nj1lNEpDFJneu3JAJQKC9Mk41HjjyBYFmiwO9RM7Eu
-	ponYzrNcTO1+3c21H2s8gaDn0nScEHn3le9sjjoe+zoopOvFb1Jikw81DR3m4TltzQdiWDc7kI7
-	4pI/FqXx5siHCXWDjWsbPr01ebiR8zS0ysO+GarBJnIfNT1fiqgLDVbmFcjujG3O1DWtbGbvNuw
-	k6EadMXD6m1mjfjMSzkOVUOY57L4Cy+IVoxzHZzzTBjlpYs45sOKOXGEF0/Qt4C7B4ixxGqg5PC
-	EOUrhrQDv3RiSr0CQSIgj4TsdGjB/+XolPNiRlnjtq0fPk8rfziK77TixQ5wnlAa1MQ==
-X-Received: by 2002:a05:600c:83c8:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bdb28a92d4mr21615635e9.11.1797682915368;
-        Sat, 19 Dec 2026 04:21:55 -0800 (PST)
+        bh=HeO2aR+loekAupxiTc0o9cnijarpsMEwxw8QRJ18GHk=;
+        b=D6RWYYxejnLKIUpSDRHrFUDmj2i3FLQkHoQ6tlcDgWFuB5sWygtwt7u4Aecmhk9UGW
+         Xwu6eNITxVGrBInBnBadWJySCDhr/zs4SEe4FYPn86t9uyiWo7PqT6BMK8+vcVIPKWM/
+         vI95E7sjAPrkqs+Rd70X/QtYyiSajjXJDMBPQblo6rfXMXmCAnUU9JQ1qp1qGIceU7c1
+         Tb2ebj6IxylC0AkNxipTmLgG8vAO0wB6e+s3ZoctzvMjvVuwJlujUXrRy0P4Wfqo9b3N
+         vwHHmwOuerTn1hGCAmGPetCwW3Zlzxzl13ZO09O2ANEZhguI88oRwrKzF/osziG/YqPu
+         Q9kw==
+X-Forwarded-Encrypted: i=1; AL+hErG4iiUvF5n3zxeKBAko/ayStKuNYVMZS2XJQM8Em56Fi9ENU9TQRPVlcdKgxEGjt3Hpc7vMvDg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDG/WiZ4ndhsylUZpEa3tCBxEHmIVuG/6D7gqtDoxqQ7PzRAEU
+	o0QXx6bh6KPgXbHW3fcWa0ijEtiFGqCKfayqYnjtDLsOHD1pHVMB9YM=
+X-Gm-Gg: AZFdTZf2MnN0U4WLtx1dgFsodMQC2cyAIiQvwfnX+BUOG/L/fVhsINcGzfK3OPhhcEO
+	6S1TX+XuHBX3BmFK996p0Lo1zoTLpP8P+fwLaVaKwS075Wqe9QUnsQoQAQJi0DV4/4aG4U/Bjga
+	B78QtLBXgdpp+63DwFuSpmLilNFtdui7QtN4n5At2ZTHxWmV0NO1WzolAy7Y0GTDiJEa/ryZD4n
+	lIE/bp4ypwqgnLwS2qIK3c/IeOpymIrl8G2O8mj5iHXsIncY2OIn8W/uXGB9Hdq/KkRHyGr6EY9
+	2r84eaOrU+mcLdAKbu5Tb4yRP9dd5ZQWdWiJ7Pm002H87kzu1Xx8k8TPqww1JJT2BhPqJgWy8KS
+	WkSvbQ09gAAqADH/M1JoiwRkrXgx+x6ZQegcyT27JxAlq64K9FqfcsLwH3dA0L+3y0u9AOy7sI0
+	wJwjJ9nh8mOxBtUzHKAFcDPW1DSLqSDRN2iiJRREViehM9N34NfPU0IAsgVqIdwO8WsA8OqOe/r
+	nKsf7l08EytzgeC6H/CjO+WvNSeni7Gnuj/vUdKJlD2U62p6YmeOpK6nZLSVW4uiHBaRklUSQYl
+	WyiePOaMP88UujqyH6gihLLt8gv9fDFb5WjgicpgN/zQNY0cttDBUSXacxN8+skvxz2fhdMXRCG
+	tSHMSB4ldbYP2Rv4mvVGSDd+l24uiMeEzr1PfE9Rhp2pXhApu/vjCVInrxeewbrgRGA==
+X-Received: by 2002:a05:600c:46ce:b0:4bd:b317:22e4 with SMTP id 5b1f17b1804b1-4bdb31724e0mr20850575e9.4.1797682917032;
+        Sat, 19 Dec 2026 04:21:57 -0800 (PST)
 Received: from nn ([2001:1ab8:1003:0:5454:f357:ba89:4e22])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm12213235e9.3.2026.12.19.04.21.54
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm12213235e9.3.2026.12.19.04.21.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 04:21:55 -0800 (PST)
+        Sat, 19 Dec 2026 04:21:56 -0800 (PST)
 Sender: N B <gen.benner@gmail.com>
 From: =?UTF-8?q?Nerijus=20Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>
 To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
@@ -93,9 +93,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Felix Fietkau <nbd@nbd.name>,
 	=?UTF-8?q?Miko=C5=82aj=20Pisula?= <mikolaj@pisu.la>,
 	stable@vger.kernel.org
-Subject: [PATCH ath-next 1/7] wifi: ath9k_htc: shut the tx cleanup timer down before the device is freed
-Date: Sat, 19 Dec 2026 14:21:39 +0200
-Message-ID: <20261219122145.2089392-2-nerijus.bendziunas@gmail.com>
+Subject: [PATCH ath-next 2/7] wifi: ath9k_htc: count WMI commands and timeouts in debugfs
+Date: Sat, 19 Dec 2026 14:21:40 +0200
+Message-ID: <20261219122145.2089392-3-nerijus.bendziunas@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219122145.2089392-1-nerijus.bendziunas@gmail.com>
 References: <20261219122145.2089392-1-nerijus.bendziunas@gmail.com>
@@ -111,39 +111,90 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ath9k_htc_stop() deletes the tx cleanup timer under priv->mutex and
-cancels the fatal work only after it drops the mutex. A fatal work that
-is already waiting for the mutex in ath9k_htc_reset() then runs to its
-end and arms the timer again. The timer re-arms itself, so it is still
-pending on the stopped interface when the device is unplugged and
-ath9k_htc_disconnect_device() frees the wmi and the ieee80211_hw.
-Forcing that order on a kernel with debug objects gives:
+A WMI command that times out is logged only at debug level, with
+CONFIG_ATH_DEBUG and the WMI debug bit set.
 
-[    6.465364] ODEBUG: free active (active state 0) object: 00000000ddc0b99b object type: timer_list hint: ath9k_htc_tx_cleanup_timer+0x0/0x1a0 [ath9k_htc]
+Count the commands issued and timed out in struct wmi and show both in
+a new "wmi" debugfs file.
 
-Shut the timer down in ath9k_tx_cleanup(), which runs after the hw is
-unregistered and before either is freed.
-
-Fixes: 859c3ca1e460 ("ath9k_htc: Add a timer to cleanup WMI events")
-Cc: stable@vger.kernel.org # 6.2+
 Signed-off-by: Nerijus Bendžiūnas <nerijus.bendziunas@gmail.com>
 ---
- drivers/net/wireless/ath/ath9k/htc_drv_txrx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../net/wireless/ath/ath9k/htc_drv_debug.c    | 25 +++++++++++++++++++
+ drivers/net/wireless/ath/ath9k/wmi.c          |  2 ++
+ drivers/net/wireless/ath/ath9k/wmi.h          |  2 ++
+ 3 files changed, 29 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c b/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c
-index 31ddbc1c7c03..f22a6c1bc417 100644
---- a/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c
-+++ b/drivers/net/wireless/ath/ath9k/htc_drv_txrx.c
-@@ -828,7 +828,7 @@ int ath9k_tx_init(struct ath9k_htc_priv *priv)
+diff --git a/drivers/net/wireless/ath/ath9k/htc_drv_debug.c b/drivers/net/wireless/ath/ath9k/htc_drv_debug.c
+index 9d354b1d929c..b9c9d2374964 100644
+--- a/drivers/net/wireless/ath/ath9k/htc_drv_debug.c
++++ b/drivers/net/wireless/ath/ath9k/htc_drv_debug.c
+@@ -310,6 +310,29 @@ static const struct file_operations fops_slot = {
+ 	.llseek = default_llseek,
+ };
  
- void ath9k_tx_cleanup(struct ath9k_htc_priv *priv)
++static ssize_t read_file_wmi(struct file *file, char __user *user_buf,
++			     size_t count, loff_t *ppos)
++{
++	struct ath9k_htc_priv *priv = file->private_data;
++	char buf[128];
++	unsigned int len;
++
++	len = scnprintf(buf, sizeof(buf),
++			"%20s : %10u\n"
++			"%20s : %10u\n",
++			"Issued", priv->wmi->cmds_issued,
++			"Timeouts", priv->wmi->cmds_timed_out);
++
++	return simple_read_from_buffer(user_buf, count, ppos, buf, len);
++}
++
++static const struct file_operations fops_wmi = {
++	.read = read_file_wmi,
++	.open = simple_open,
++	.owner = THIS_MODULE,
++	.llseek = default_llseek,
++};
++
+ static ssize_t read_file_queue(struct file *file, char __user *user_buf,
+ 			       size_t count, loff_t *ppos)
  {
--
-+	timer_shutdown_sync(&priv->tx.cleanup_timer);
- }
+@@ -506,6 +529,8 @@ int ath9k_htc_init_debug(struct ath_hw *ah)
  
- bool ath9k_htc_txq_setup(struct ath9k_htc_priv *priv, int subtype)
+ 	debugfs_create_file("slot", 0400, priv->debug.debugfs_phy,
+ 			    priv, &fops_slot);
++	debugfs_create_file("wmi", 0400, priv->debug.debugfs_phy,
++			    priv, &fops_wmi);
+ 	debugfs_create_file("queue", 0400, priv->debug.debugfs_phy,
+ 			    priv, &fops_queue);
+ 	debugfs_create_file("debug", 0600, priv->debug.debugfs_phy,
+diff --git a/drivers/net/wireless/ath/ath9k/wmi.c b/drivers/net/wireless/ath/ath9k/wmi.c
+index d35dffd3483d..9fede90bc107 100644
+--- a/drivers/net/wireless/ath/ath9k/wmi.c
++++ b/drivers/net/wireless/ath/ath9k/wmi.c
+@@ -381,8 +381,10 @@ int ath9k_wmi_cmd(struct wmi *wmi, enum wmi_cmd_id cmd_id,
+ 		goto out;
+ 	}
+ 
++	wmi->cmds_issued++;
+ 	time_left = wait_for_completion_timeout(&wmi->cmd_wait, timeout);
+ 	if (!time_left) {
++		wmi->cmds_timed_out++;
+ 		ath_dbg(common, WMI, "Timeout waiting for WMI command: %s\n",
+ 			wmi_cmd_to_name(cmd_id));
+ 		spin_lock_irqsave(&wmi->wmi_lock, flags);
+diff --git a/drivers/net/wireless/ath/ath9k/wmi.h b/drivers/net/wireless/ath/ath9k/wmi.h
+index f9c0fe54a884..2e214df1e0ba 100644
+--- a/drivers/net/wireless/ath/ath9k/wmi.h
++++ b/drivers/net/wireless/ath/ath9k/wmi.h
+@@ -158,6 +158,8 @@ struct wmi {
+ 	u8 *cmd_rsp_buf;
+ 	u32 cmd_rsp_len;
+ 	bool stopped;
++	u32 cmds_issued;
++	u32 cmds_timed_out;
+ 
+ 	struct list_head pending_tx_events;
+ 	spinlock_t event_lock;
 -- 
 2.56.1
 
