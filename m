@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656178;
-	b=hBRf78CimqgTNA/FBtvVNt0q7b6/DsKejTw/QIk49k6hs1dG9J1yzVjpwzaO7LR3Sszm
-	 Md5gOdVOGtmUaqNbgWC/EYRkhBwqpx59T8Ssg1EBfyQ7aopOfy6fJ0ZlHk0/+zyTBljqz
-	 AXfSF9mHDYqEqq+xbEVb3wXKJeHO9H3braghJQ3RdKM/Yb3ZTuUI+m0WFUYJWRQ9X8Vv9
-	 iqjOWLH1+l+qTRoK89Nhlrr77CNKhnnsashT+PzrKRQXiLqewexEyVBgLJS9wlOY+t2d5
-	 GDXIxkKUVlzUTjUguh9N/Jvg02AZaDv2DPPM9mdoO1vkyzHF0E8yE7lp36vWqNpxyUw==
+	t=1797656460;
+	b=Vz90bLqn5IStLzy+ZTxNldjccrSZF7ZJNtu8qprSVnTydODST8XeYB0kMSzBjnviTT6g
+	 uK2AccymU4W6f6+J3Fwrj7tcdXAV2CmHBWSB3chtGqm1eWVe9WVACvL6f+lued7sj+EoG
+	 v3egWG09pWf/PsWDI3U+12JGfNYfFK8fbM1u6NhKu4zUclu+wjbB+KAj9ddYXCB4lUCUX
+	 ZYPTHw10mlePYaLKGkVI2ftQqTuBcNW9mEls446vpcSR4Tm2ka7c3WgJWhfNa7VcRMOgt
+	 WOc4lmGoX6jJSrj59aZwFQnN2KpHDEFwvnFA0FTb53mDaj8hopd5mGrlyb5nzWBmR1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656178;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=LkbslrcuimXUZu58kr/nwdDAhYy/vaujALT+ReeO6tk=;
-	b=azJ7jcdTE/iRNIlWDJq5ZEw3imfkIlC9f8rFSOj6oosJo1M3upAi5tw+aff5d2Psg4NN
-	 T9nBuOK5SL04FWLf3LLlHd5XNojBPq2wGAYXQ8W8Mq07Gu/SSiYEGs+5kJ8QRNwjrFv08
-	 19vZHB9OPm3pblxg8omSQUp2PvshBIzt2LgA5fYif+Q1k+kkpif2uP6MeGrtFmYbHHm/Z
-	 fcvFM5XPGI6zBQlkOr3TUlvzqd9URfNyhWpVVgPk5OLWoftMqYUUGqgDk76KQG+Fd19/k
-	 VC+qbCDtyiJ/usNWDHOxMquYwiNxE7VxCqlaKMdvOTyU8uF6OC0JVXq9NdU964Rxv2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656460;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Zq9k+dk5W2vemBOzvp1R1mNmSzvltvkf6SHj0B08y50=;
+	b=AaDEY0NvYED4IU67pX5few9J0vQFSBy0poVOCjmgDnsrQaik3jfdrfz/XvVXpceaMkF8
+	 fXYFmyRIfb0kx1bKoNVcpH/KlBrippcC/lsRLOCsfi1Gn1rYshesw4X3mnZrTabcq+dXO
+	 HEJCt/wrLWHXi01Bj49yneLIzAci7n53iXzxV10laXKshEwWkAGx/V6vrQNZsvIMYTbvZ
+	 hToCYEzgWPvm5QRZ8RezTkFOwlYJ6YMUr1k6W4C1nAgrPVZGy5jMZlEJxWv1e0RrlLth3
+	 AeBjzPuA5SQUt1ho3jXQirR3JiCmaqaHuaEhhoNpvBx5EefPdgA3zmap9WAPTePuovw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49CA2606A32D;
-	Sat, 19 Dec 2026 04:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49CA2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMBmTkhmDiZrDsglAA--.40172S2;
-	Sat, 19 Dec 2026 12:56:06 +0800 (CST)
-Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
-	by gateway (Coremail) with SMTP id _____wAXEZljDiZrYUwOAA--.31934S2;
-	Sat, 19 Dec 2026 12:56:05 +0800 (CST)
-From: Quan Sun <m202672221@hust.edu.cn>
-To: briannorris@chromium.org,
-	srini@kernel.org,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Cc: linux-pm@vger.kernel.org,
-	rafael@kernel.org,
-	ulfh@kernel.org,
-	dianders@chromium.org,
-	Quan Sun <m202672221@hust.edu.cn>,
-	stable@vger.kernel.org,
-	Lei Guo <M202572300@hust.edu.cn>
-Subject: [PATCH v2] ASoC: codecs: wsa884x: Avoid dev_get_regmap() in runtime PM callbacks
-Date: Sat, 19 Dec 2026 12:56:02 +0800
-Message-ID: <20261219045602.2833991-1-m202672221@hust.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlXWl8fi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991E2606A32D;
+	Sat, 19 Dec 2026 05:01:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlXWl8fi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C8AE1F000D9;
+	Sat, 19 Dec 2026 05:00:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797656460;
+	bh=Zq9k+dk5W2vemBOzvp1R1mNmSzvltvkf6SHj0B08y50=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=MlXWl8fi+ldK1A2IPUFij0JkOt5t32uRFU4qP0sbEvi/HhYzQ/U4b6WtuXmSvQbVe
+	 5v/kWFGuWPMdbjusDO/4cUiUrBTmEcMkt3ZzjA0pu5aqXSkxZIiwwgw/Mt0rpDJghJ
+	 jdwJ6msJvfnBD6wHsorf9dpASpQIEjRuBKhPIkSe3ED5rIE/ujk2Rel4qjzUuNttNR
+	 kCwOtACY6Zw8GDAG4maf0Be0C5dm2tb+O5vjZf+QWAAEETsQcPoub86hlHm32ZiCD8
+	 wGgyRjOWJ+quppgaoi9mbDdTqawQJNXX6sRVP05Yaug9EoqnGgquTWQ5R1vwh0AP4Y
+	 MgW3Ni5kOuudQ==
+Subject: Re: [PATCH v3 02/10] can: can327: Validate DLC and skip payload copy
+ on RTR frames
+From: netdev-bot+sashiko@kernel.org
+To: lee@kernel.org
+Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
+ haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
+ linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, kuba@kernel.org
+Date: Sat, 19 Dec 2026 05:00:59 +0000
+Message-ID: <179765645912.3144.3279097971287484817@kernel.org>
+In-Reply-To: <20261217140440.2825660-3-lee@kernel.org>
+References: <20261217140440.2825660-3-lee@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,89 +64,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMBmTkhmDiZrDsglAA--.40172S2
-Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
-	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF1fWFWUAw45AryxtF1xuFg_yoW5JFWxpr
-	WkWFWktrZ7Xry8Ar4Dtw1DZF1Yk393KF43Aw1vka10vwn0yw10vFy5ZFyFvFsY9rW5WFnF
-	v3Wjqa4rCF15tw7anT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUQEb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2kKe7AKxVWUAV
-	WUtwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AI
-	YIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VACjcxG62k0Y48FwI0_Gr
-	1j6F4UJwAv7VCjz48v1sIEY20_GFW3Jr1UJwAv7VCY1x0262k0Y48FwI0_Gr1j6F4UJwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2
-	xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GFW3Jr1UJwCFx2Iq
-	xVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r
-	18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vI
-	r41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr
-	1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvE
-	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jTJPiUUUUU=
-X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
 
-From: Brian Norris <briannorris@chromium.org>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Unbinding an idle WSA884x can cause a NULL pointer dereference in
-regcache_cache_only(). The devm action registered by
-devm_pm_runtime_enable() can trigger runtime suspend when it turns
-off autosuspend. By then devres_release_all() has detached the devres
-entries, so dev_get_regmap() returns NULL even though the regmap is
-still alive.
+Low priority / nit picks for your consideration:
 
-A pending autosuspend can also run after the entries are detached
-but before the action disables runtime PM.
+- [Low] The commit message says that for RTR frames the payload copy loop
+  in can327_parse_frame() ends up "overrunning frame->data and reading…
 
-Use the regmap saved in the driver data in both runtime PM callbacks.
-Probe creates the managed regmap before enabling runtime PM, so devres
-disables runtime PM before freeing the regmap. The driver core clears
-the driver data only after devres_release_all() returns.
+--
 
-Fixes: 54c121eaeed8 ("ASoC: codecs: wsa884x: disable runtime PM on unbind")
-Cc: stable@vger.kernel.org
-Reported-by: Lei Guo <M202572300@hust.edu.cn>
-Link: https://lore.kernel.org/r/ayQuizILj9b0Az7j@google.com
-Signed-off-by: Brian Norris <briannorris@chromium.org>
-Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
----
-Changes in v2:
-- Fix the WSA884x driver using Brian Norris's patch. Reordering the
-  PM core calls in v1 left a window for a pending autosuspend.
-- Update the Fixes tag to identify the managed PM conversion.
+can: can327: Validate DLC and skip payload copy on RTR frames
 
-v1: https://lore.kernel.org/r/20261217144228.3203975-1-m202672221@hust.edu.cn
+This patch makes can327_parse_frame() reject a non-hex DLC character. It
+also clamps frame->len with can_cc_dlc2len() and skips the payload copy
+loop for RTR frames. Together these changes stop writes past the 8-byte
+frame->data array.
 
- sound/soc/codecs/wsa884x.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Closes: https://sashiko.dev/#/bug/linux-004d8a99-1cc3-4f80-ad57-254fe43ae341
 
-diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
-index f58ce92c4..903ddd064 100644
---- a/sound/soc/codecs/wsa884x.c
-+++ b/sound/soc/codecs/wsa884x.c
-@@ -2137,7 +2137,8 @@ static int wsa884x_probe(struct sdw_slave *pdev,
- 
- static int wsa884x_runtime_suspend(struct device *dev)
- {
--	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
-+	struct regmap *regmap = wsa884x->regmap;
- 
- 	regcache_cache_only(regmap, true);
- 	regcache_mark_dirty(regmap);
-@@ -2147,7 +2148,8 @@ static int wsa884x_runtime_suspend(struct device *dev)
- 
- static int wsa884x_runtime_resume(struct device *dev)
- {
--	struct regmap *regmap = dev_get_regmap(dev, NULL);
-+	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
-+	struct regmap *regmap = wsa884x->regmap;
- 	int ret;
- 
- 	regcache_cache_only(regmap, false);
+> For RTR frames, the line-length check is skipped
+> entirely and the subsequent payload copy loop still runs for frame->len
+> iterations, overrunning frame->data and reading past elm->rxbuf.
 
-base-commit: b53684baf32aca21a7c67149cace1ce00fdf6933
+[Severity: Low]
+Is the "reading past elm->rxbuf" part of this accurate?
+
+Before this patch frame->len is a u8, so it is at most 255. datastart is
+either 6 or 14. The highest index the old loop could read is therefore:
+
+    datastart + 3 * (len - 1) + 1 = 14 + 3 * 254 + 1 = 777
+
+elm->rxbuf is declared in struct can327 as:
+
+    #define CAN327_SIZE_RXBUF 1024
+    ...
+    u8 rxbuf[CAN327_SIZE_RXBUF];
+
+So the old loop could read past the end of the current line (past hexlen)
+into stale buffer contents. It could not read past the end of the rxbuf
+array. The memory-safety problem is the write overrun into frame->data,
+and the message already describes that correctly.
+
+The code change itself looks fine. Since the patch is tagged for stable
+and links to a bug tracker, could the commit message drop the out-of-bounds
+read claim, or say that the loop reads stale data beyond the current line?
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217140440.2825660-1-lee%40kernel.org
