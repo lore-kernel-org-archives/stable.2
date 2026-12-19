@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688419;
-	b=Rn8hOZMG03JLHu0cKmShSxlHzof1l5S+bbaqhMukeCCUG+stnzs1cz7HMW5PoaS4AOiY
-	 85NNXlNuRrw/SIsFRuQ3yVSHrdzhe9MfFLf1ZWNI1OU/hrO/WPWG0D5VlIOAKSi9kRwVK
-	 dsgfI2oaYsDg0uIvgZPbjZD84ZkonDUIJk2UJqKyrxOdPxPIWQj93H/oeouzGzvxXZdeS
-	 /Xo4JDw3ENOwwr3GwuFysV6CGydnev4dlH0k5tk/UPSFYEIGj3G3yiGtqGlU1C+QJ2Z6O
-	 eLbOfO3rfE3Y1zHdwvPsExvaLTlBCtwjv2tvjWihwQ8R2Rzh4mXZgILD5jsiIEj1pKA==
+	t=1797688422;
+	b=h/LgACRU9ZJNhcHdwXWPO/IIB+lh4mApvkpKU/jbg6TRsxffV9XZdsbEbS0X9lzfNhor
+	 QJ/iLWwwyZMzYOCm8JpD/LmYmTg0aVJHrr3jVqWBoODIMhNEDjh77xA1fAPUbAOm3CLpq
+	 q8lwTARUE1pI+5FGIhc4zH8McP/k1OjsjAM9DuTJ+JNdqFm73rNaKNRx+6aSDqLFPY1kk
+	 Xd9deB6tEk3w+Owucc8w3rqQr5QW7MqeIUrkM65k+i1WdSsfrzHyx8nDnS8a6H2lB8ITn
+	 2SnJ6n9TZSR9vBpUJkzFpqKfRXW99Artg/ezbMEWNbCaYk0jekDZ0dAEzd2WdT2r7VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688422;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7j/m5EqYtPLCV8ewfbBwZg0EKNmYLSRTqjV30Lt/f5M=;
-	b=4IVQwaU1hxzVk9yJunhclCZ+Rxnj/VZqDZskdfWZUj3Ru85bJ2t1uf/0qMS2mc622LD6
-	 nDChsZb2L3pjnJSXl3QCfeEvgRSOZg9blC/awANvsZzeDSgkjNLVMgTIocC1Qyehke0a1
-	 DkgbBSjIT1ldy2hq6Qe4y8GnVT2wAxvsV1nXEX7MKBduP/acixa/iaFWKueLrz01Upgh0
-	 IYj/TUyAmOzJk+kI0aes1zJT+E7C6zzJgJm2jtEjDeeGaY56iXNTDZYTOFxATYwtkD4ts
-	 nhTSzlWpBwVLv8BjeEpEWUHeE84brq/VdF22pjdTodvDFUN2uueTtK8XwmPSCW96BeA==
+	bh=cXY5aJHMUiGdXQBbZgQRRRmLPbiu1R7wwP7Xz9rlosY=;
+	b=XrTqf/LvgquD5pF2OfbyoGucUkYosRGNg6rTKPUrpLIwwAIG/GVkgOw3WmaaZZ0YU8Om
+	 DcWwaTuSxQHIr6QgH31acXlZzJ4kaA8hOOOp9VfrM7mpk5L35zBZ8ZD/Muv0cIrn1R5YI
+	 0QUUQpl3IX8AP5ep5aa2rlipjw92fP91yQc98CBRaSKx8L07fO88LhiD8/H8Yc91me+vv
+	 w0gf5FKZJg4WS9tVpl6viZgQxDjHIdo5WVHVMXIESbmTAPUemWx2wu1DSysvvuaeo3ShZ
+	 +9WneU0YPinRluS8Dvq/kpN7dY+OReO8GWigfdzVNfAywpXXuNWpsOaaZkVzq6LROqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KkbGppu3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V4veTZeZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB484606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:53:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D0A606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:53:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KkbGppu3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 123191F000D9;
-	Sat, 19 Dec 2026 13:53:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V4veTZeZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDC041F000D9;
+	Sat, 19 Dec 2026 13:53:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797688418;
-	bh=7j/m5EqYtPLCV8ewfbBwZg0EKNmYLSRTqjV30Lt/f5M=;
+	s=korg; t=1797688422;
+	bh=cXY5aJHMUiGdXQBbZgQRRRmLPbiu1R7wwP7Xz9rlosY=;
 	h=Subject:To:Cc:From:Date;
-	b=KkbGppu3vKn8U0FCLdCh8ZZNpl4kVD1+/pkvVk+UtlWN9RNLth3SYgPV59y4J6InV
-	 GISnfyhLQzjEXqJqziACaIxMHx9UZqNK8plN4F3vvb/MmLMrihPLjhKJ1cMe/m949U
-	 PQL4p41kpVW3Iz7QR5DswFnbBEMlpEHmV3XsB5+M=
-Subject: FAILED: patch "[PATCH] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names" failed to apply to 6.6-stable tree
+	b=V4veTZeZPsphPgMrqyaYjoRrsuSCW+lETUWoGuyTykuoTaBbUqMThsUbwbpKTmWxX
+	 Fmh/SwyLC5brj4+lwxuoFRibrRfP/wUbb6GwaiSMss+y4FN92K+91elbrbujpYr/Z2
+	 7FwzeyD1z7HKK54/n90H7nJvz4U9i6zwrOUT+dIQ=
+Subject: FAILED: patch "[PATCH] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names" failed to apply to 6.1-stable tree
 To: bvanassche@acm.org,linux@roeck-us.net,tmaimon77@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:41:57 +0100
-Message-ID: <2026121957-gauntlet-igloo-4d59@gregkh>
+Date: Sat, 19 Dec 2026 14:42:09 +0100
+Message-ID: <2026121909-driver-geologist-7ec3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x d6353831588bdc225e0657a2c7b39e540c36dfa1
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121957-gauntlet-igloo-4d59@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121909-driver-geologist-7ec3@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
