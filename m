@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662357;
-	b=kf/ya27NEe2kxSbP3Ei7cMME3ogS4oBBHZcMLyhblw7caiUHdhaUHe2xA5E2bF9wpbQ5
-	 PaKMQmTMvGFBdTezvfT+mz4zZnB5qoCqAWKdBG+sNuGwwlSNvas8+BR3jI/VxGu+bsS0w
-	 ynZJOluvfN+KVVRY10kHV25pWkE+84E7I2kuaNHb7/CH9eYHsTvyXvJmcslNThfPFnnZr
-	 ZjC7NWHy8iqIfB9vfDjetRCBNgbyMhEHLC4M5IxJXQz2aoDJYcXVPPbgweijvXo52SNRq
-	 99M+NYUAm9zEXIQOTcRiu2NCVFZNt40ehKzdkTlBsvtl88jtaIA2tM4jWHJoRpzp9dQ==
+	t=1797662485;
+	b=eQ6wIZ08tbgrpM6uNpzXI1c2ZmqNYwETzNu5L7OkXWTOL+jpq1fRgCTJ+pBE1AFEAKB8
+	 4rZVD5rbgAv9dqn2I4YMiNH3rNEnI/EsxWF85L4yCtJyRcUCY6gkvqWUmrNrSJ8G0/3Ti
+	 14hsis0dAfzS5YtJDfuE8NQXtpJzJjPRT70aUWkiR+hJ8Ku8U+qBlbXBgVxIclUZXFS+5
+	 9AtY5At9CeAO1JHNst30ucfLT0NitLVMhDzPvemV+3agBEiyw3VQEU2Y1qvHve/eKNRjp
+	 OT3wDow1JOJlOR0QJqsW3QVMzEwTsXlq9kzx5Au0vMDD+o8Puzo6Juq5Vzc1PB/MHGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662485;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Hm8ctqcjyO0YBU0Xd0/bO1rDge9TK7dzwClJqaQh77w=;
-	b=OtxFDeoI6QoanrfrOsG83YZhbi4cSw8ca0Ac7cOyhVIIA3ijyUzErtYOlLrWNps/a8O0
-	 v3/2mqfUdNjy2qL+wPR++DcHIZ9fe9yvCG4B45RiWAFhzWDFQN4p9cE0B7kTyMVEG7h4Z
-	 tyO//GdRmknxEGYC/sKfJHHG9UkHtbht80CweX0YUqMyV3Kwi5RnZqd/adgPeh/AnY/ts
-	 cGDO4IMs4Hn8gHurvVTWTybPVgF8PeR+ri/8I5lCH1dsWvwsjRPlcbJP5VYNb4Zlww+5o
-	 6GHn+scBETIjuoLH7vn3CR7/8wS0nBnxelfs3yy+AKcwhkXHk5aLRWFN+8ZjViwUXjg==
+	bh=npkcT5zFfkIAM9yPiiJZXyeZHrUVKSJwNhFWLMEQcTU=;
+	b=duSD0fGG1U1M9a31agLEuO++JffG/O7CKZ9nXFnpdp0Ua8wB02iF1yCiRr/Wmnl++QyM
+	 H2MRyQSA0Uz52L1LvSmGkiQFVYKQwUQ96n+TKHnKIJlh0QwXj2hB/BEqykoThKO+Y4x9z
+	 SI1UPUky2PTZNWxNgk4Q8GDL2rCNOYHXIxVMrHM9rlx1Ck293IyBujn31ffRMAJhdcTKL
+	 OAYstMDzL5ND9i3Wn0vDRT0DPUFrnk02SbKkKAzle+qnPk6Dsf40PV37+lNehIXI0SjhF
+	 gsxF04Mj6SRbXWDilrQyhX1fknCaXbhwsrwtxQEUyB/xu3vVwTkRVBmfQo1SwTTS+iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=clyso.com;
 	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="m3IiV/Fh";
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MavTkG2E;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8CAD606A32D
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 06:39:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8CAD606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C11AA606A331
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 06:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C11AA606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=m3IiV/Fh
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so20461705e9.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 22:39:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MavTkG2E
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so18782955e9.3
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 22:41:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797662355; x=1798267155; darn=vger.kernel.org;
+        d=clyso.com; s=google; t=1797662483; x=1798267283; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Hm8ctqcjyO0YBU0Xd0/bO1rDge9TK7dzwClJqaQh77w=;
-        b=m3IiV/Fh8CCb1B45yw6P7m/B7Osn3GKB3ESf2oNBsUNrJydzu9bYmnHchMrokz1EBv
-         PMsupI43LFML9uhtDnspUz3RJS2AMZRAcC1r8Ynr9nINeyO0SXqfReEJSe4c2oxaTG7q
-         VhhKBRKc7R23FG/CQF++OrG2SjvSnv58PJ9TjfrzKhiDb6HxpOX3NWPygjq9jOdfm7zO
-         9HP9btTD/Ndxje85wwvYjRFFP46t9gV2y7UGfU7cu82/15kYuoLwReCVAYiJRgusLP9x
-         q7g3OuOlE9JFFgZPXlYtqHkFcmevNF128oCAl2Bn1c6DEesS9axmmkUNsL8gP7IVFGh1
-         QDWg==
+        bh=npkcT5zFfkIAM9yPiiJZXyeZHrUVKSJwNhFWLMEQcTU=;
+        b=MavTkG2EWMlCdz92+ZJzxvU/utX8vAgHZ74uvProjlNwaDadIEtRrGC0e2g5JKLTli
+         Z5qguaZzQpntXVqpT+T6kJ136/n8Bzne8VpWeT0CzNsmKYB4JUzh5WCu9CbLw651YuHG
+         wO23vM5KHU6Nx9zzN9mMuYEqX/y2q6IyG5HLxuGA/twbMk9aAtduNiTtjBfP9c58Q0so
+         gpHwq+9k2nP56ypGw8LnrKQ/9rSVJk7W1SymYY5qEjueLcSh54ScczYh6tKQ8VUtAcBy
+         PQ5gcCgNX0XJL/hqUnc8k+tOZfH2JKdHZP1Zaa+btPtqlUQXKA5lKOy9WKNDhmnC3WOI
+         tkWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797662355; x=1798267155;
+        d=1e100.net; s=20260707; t=1797662483; x=1798267283;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Hm8ctqcjyO0YBU0Xd0/bO1rDge9TK7dzwClJqaQh77w=;
-        b=cSEwjFMWgVl/X/3vaGeDaGkdQEhMVTLsBAnDvFoD460fXAFTU1b+5j7B5WKwL8APXd
-         7GKf+MS7TAtLk+PnBCU2SlZQ7T5ANj6xeUDeRuduSQzUJEU+Pyzcs2lrH+x6c1sPuunU
-         NBa15wsi9eDUXmh6GRzgSrBhcW/nEpV44q+N9FFx0IjxUhzr5VAgiRAdg6hJegCfU24w
-         IN3uLIQXG9OnGv0c6do0Rccu3lqWcQeb09S4NIjwH5SpEBP9sALNuLO47JTELLFUCgQ2
-         Y4rcbxn7tDAeVTllSguOmQ8sS/+Xu3+M3WkTIueq1t7srtzb46VZWaPISbvXF8oRO6z4
-         l1iw==
-X-Forwarded-Encrypted: i=1; AL+hErHltuFVkDyWcnAyziG5qZVotrpYL9oNsdCBc6vHx09K6QE4QbLATJoSL5pWYSWhuduj35CSIjs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvQ9pqTHtPtVzpvslDg2/OOTfQZpm9PuL4ybU+R9YBnyP7Rqch
-	2cx4cRvBv5c7r7i2dYtUkRUuCgAmZUxCwXUkhamY0lrl4GSWarIYpu6j1xOYSZ0bQNk=
-X-Gm-Gg: AZFdTZdNNbPWs4Y3tGF+rJ5O6faLxI20DzZ9tqfIT0u+1uqtjC+P8jbA0CQkZqXF9H+
-	fkJypzvlNSzMDZeL9XeKWuR5wtgDmtmMBcgFAC1O0+jRBzudiCvk8VbV40CpnBHpBd3Q7/6KJkM
-	tcKf57DfoLV1hFRlnKszgCWO1Gd8EX/amY/IgbqkU6SGAs8e/CIzxAszlZy/N6qNXuDoU5ZqO0K
-	uxY5nbOItQZIUdikzw7edDgeugJqhEtUv554FzxuC/zSoVd+fWXMzWLJzGMHu6Un84EET7lwX3l
-	hGVJul6h2nmn+dK6142pUBlr6YK3hGR/QmWpIviyXGupEsVccPutlRpMysWw4ht4SU8eeYiro2a
-	lYDyxW3uYOIGxJ3pzFqWc5w4HG6banyPuuW2+u0WmJqdpmR9KkDBQDZqF6m4E6C76HoApsRoShl
-	WKYKDGDmvbexX9m6oOSAYLuuLpO2VAlIZar5BTYni/WvYT5HrxWWKjO9SKJY60KPWh5wUSRVpQM
-	AJ0ZyuaQWa1ftG5jusMRUrw7KQMaND2VH3fCCvfYNSivgEMa1kHVEg0wPiLfdg4OFmCMZZo3tzP
-	fgRv6TMrNwuvxBioYFiOwC3eZv0ta0Lm+lv0xWIsLFz4vbjyTvE/Bscu7QXAdxS3B3WbBO7tT21
-	mfg93uN3UvxILMFCUrbwXckX1RlWjT3sW1IfC5C+Q7MVMV09wwZbH/CeepZylHHIEwT9gNSBsIv
-	Joqp27VukHK+UwNWX4TaVAjFAhV0zWGQ==
-X-Received: by 2002:a05:600c:621b:b0:4bd:92a2:7456 with SMTP id 5b1f17b1804b1-4bdb28d1e20mr7846245e9.32.1797662355023;
-        Fri, 18 Dec 2026 22:39:15 -0800 (PST)
+        bh=npkcT5zFfkIAM9yPiiJZXyeZHrUVKSJwNhFWLMEQcTU=;
+        b=Ngm5ZN2yW1DMcTcqBBFD9hCxUSwFYl2NSd2heO68rEcra/lUvaOFHZLSDX6jWdfaDv
+         v6EZ+p4mGU5Vrz6K+Xjh4PG2H0o7a4neVj4R6dSUrIWhW75i5icF5c3758XmGc1WG4Wt
+         02caVy3ZyhBNpJGbRFLxf6bDvnCpD21yMoz+sFFsNe5aqNdfRC86vTBmQk+R5Ryd0ati
+         Dq/dzAh+8YHoXFlV/8x6r2jB85FRXVkchpODW/E8rFIkahIlmyfwVrqK7xc6mtmh1WRT
+         YBD/TsBexF1y+ZlSDf7kwu8zzhNHmOBOFho1qTqG4Sf5jBie/+0PiqwYqVLD4bQOrJnh
+         Gr9g==
+X-Forwarded-Encrypted: i=1; AL+hErFQ9sJZ4liaMh47SMHrf2/BmnI+ff4Bp+aLt7nbUrxwJ4wlxtCCA2i/ILeU7a1klgOJDdeDGoY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHxLSY2GmCzP8xK870uQk2JNsRy8M1M/REEVwp9nNWDKo6sx5a
+	D7GEymODTys1Lo8/CXrOee6Vb4/ZsriidRmPjmAAjXrcO32nF17ELuZatqcQkyJevjg=
+X-Gm-Gg: AZFdTZdwBqQyr5OVUzyEy+xPEJFdGxz3i40kMAuohidRa0yvUp7yNsvd++UfwH6+wEE
+	GpQCOeFffcjFSTfD7FJ8vnTzcPBTFNfvnw6VuAOtH5guE3Y8pDNWEVq7yalZMVnLO84ADBkPWJl
+	ejrCPBeSpHRpXnrdpsF6hmfsZwZZlV1oatDunLZWxnFLoE9HX2HR6PNflTCUJ0xlvpCRUiF+nG2
+	QU9QPIDYPnxC79Y0aSwxm30y4M7CSBagG/Jd/acS2uVcSzuQKMjVJZEPfxLDpc2hAVyO7w2BTUu
+	SkF5UDzxE+rcYpLI/zq0fkDr68p9Fc1TPKi0x8mEMkLhFkGMNwXXOCuT3uaMWqMVuQjZaMe/a5X
+	HHoH4K7AF+iOMlo2+Z/IS0zeKGelFCq3a7gCny5+38dPE+cOfArFxecGk/SEj89MUmJHe+DwfPM
+	GIIaWqidM51KJiuhZ8QNpL15ncuZEX/VmzrfKAd6ZReoe0YypD7hAzZq2Gi8gMRSGOl6dZMf5dC
+	Qy8/m1uaZYUmktgW00EVeP3RABUn1MtiHg39wiub5allJPmpMlJEGo44ns9Udz4iJVnvkvHH8eF
+	YLZgTp7XSf1PJRsozNWH7jZskqEaUsOvjZbMujlrX4MJtJAO5Eacdn9BJSSq5TsmS44NLVre8Wo
+	TVTMy462m1T8Dldn88bX7xhmttEV8xnYKBxZmHN7GQ2Ow87ZjCWt91VKDrX5QWf3s82L10IIvxs
+	zST2/Z16o=
+X-Received: by 2002:a05:600c:4689:b0:4bd:97e8:ff39 with SMTP id 5b1f17b1804b1-4bdb256f886mr11333695e9.27.1797662483174;
+        Fri, 18 Dec 2026 22:41:23 -0800 (PST)
 Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51aadasm5217975ad.57.2026.12.18.22.39.11
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b060c855sm1431722a91.4.2026.12.18.22.41.19
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 22:39:14 -0800 (PST)
-Message-ID: <5b0403a9-66a5-4b9c-8d87-3b2b2b69d12e@clyso.com>
-Date: Sat, 19 Dec 2026 07:39:08 +0100
+        Fri, 18 Dec 2026 22:41:22 -0800 (PST)
+Message-ID: <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
+Date: Sat, 19 Dec 2026 07:41:18 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,8 +95,8 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] ceph: return -EPERM on inconsistent encryption
- context in ceph_atomic_open()
+Subject: Re: [PATCH 2/2] fscrypt: don't report errors as policy violation in
+ permitted context check
 To: Chao Yu <chao@kernel.org>, linux-fscrypt@vger.kernel.org,
  Eric Biggers <ebiggers@kernel.org>
 Cc: Jaegeuk Kim <jaegeuk@kernel.org>, linux-ext4@vger.kernel.org,
@@ -104,45 +104,91 @@ Cc: Jaegeuk Kim <jaegeuk@kernel.org>, linux-ext4@vger.kernel.org,
  ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
 References: <20261218120533.2866891-3-chao@kernel.org>
+ <20261218120533.2866891-4-chao@kernel.org>
 Content-Language: en-US
 From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261218120533.2866891-3-chao@kernel.org>
+In-Reply-To: <20261218120533.2866891-4-chao@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi Chao
+On Fri, Dec 18, 2026 at 12:05:35PM +0000, Chao Yu wrote:
+ > Let's introduce fscrypt_check_permitted_context() which returns 0 if
+ > permitted, -EPERM if forbidden, or another -errno code on error, and
+ > convert all callers to it, so that they only warn on and report a real
+ > policy violation, and propagate the real error otherwise.
 
-On Fri, Dec 18, 2026 at 12:05:34PM +0000, Chao Yu wrote:
+I tested this on ceph-client testing (52117d176e39, 7.4.0-rc2, KASAN),
+with a full kernel built with and without the series.  The test
+injected -ENOMEM with failslab, limited to stacks through
+fscrypt_get_encryption_info():
 
- > In ceph_atomic_open(), when fscrypt_has_permitted_context() fails, err is
- > still 0, so jumping to out_req returns 0 without calling finish_open() or
- > finish_no_open().  This triggers the VFS warning
- > "->atomic_open() left file->f_path.dentry unset!" and returns -EIO 
-instead
- > of -EPERM.
+   ceph open, uncached child:  before 1/2: EIO + WARNING
+                               1/2 only:   EPERM
+                               1/2 + 2/2:  ENOMEM
+   ceph rename into subdir:    EXDEV -> ENOMEM
+   ext4/f2fs lookup of subdir: EPERM + "Inconsistent encryption
+                               contexts" -> ENOMEM, no warning
+   ext4/f2fs rename and link:  EXDEV -> ENOMEM
 
-Reproduced on ceph-client testing (52117d176e39, 7.4.0-rc2, KASAN) with
-a vstart cluster.  The child of an encrypted directory got a different
-ceph.fscrypt.auth through libcephfs (another master key identifier, an
-empty one, a 1-byte one, or an unknown cfa_version), then an uncached
-open() from the kernel client.  The same happens with -ENOMEM injected
-(failslab) into fscrypt_get_encryption_info() of the child.
+A real policy mismatch (another key, or an unencrypted child) still
+gives EPERM on open and EXDEV on link/rename, on ceph.  There was no
+KASAN report in any run.  fs/{crypto,ceph,ext4,f2fs,ubifs} also build
+with W=1 and no new warnings, with UBIFS enabled and with
+CONFIG_FS_ENCRYPTION=n.
 
-Without the patch, every one of these gives:
+Two other changes are not in the table in the commit message:
 
-   ceph: [...]: Inconsistent encryption context (parent ... child ...)
-   ceph: ->atomic_open() left file->f_path.dentry unset!
-   WARNING: fs/namei.c:4399 at atomic_open+0x32c/0x510
+1) ceph: if the MDS sends an fscrypt_auth that ceph_crypt_get_context()
+    cannot parse, it returns -ENOBUFS.  I set such a value from libcephfs:
+    1 byte long in one test, an unknown cfa_version in the other.  On the
+    first open(), link() and rename(), the error changes:
 
-and open() fails with EIO.  The fscrypt.auth cases fail like this for
-both a regular file and a directory.
+      open:         EPERM -> ENOBUFS
+      link/rename:  EXDEV -> ENOBUFS
 
-With the patch, open() fails with EPERM and there is no WARNING. There
-was no KASAN report in any run.
-.
+    The "Inconsistent encryption context" message is gone; only
+    "fscrypt (ceph, inode ...): Error -105 getting encryption context"
+    is left.  To be fair, a second open() of the same file already
+    failed with ENOBUFS before this patch, through
+    fscrypt_file_open() -> fscrypt_require_key().  Is ENOBUFS what we
+    want to return to userspace for a broken context?
 
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+2) ext4: I removed the encryption xattr of a subdirectory offline with
+    "debugfs -w -R 'ea_rm <ino> c'" and kept the encrypt flag. Lookup
+    now fails with ENODATA instead of EPERM, and the "Inconsistent
+    encryption contexts" warning is gone; only "Error -61 getting
+    encryption context" is left.  The kernel-doc says the lookup/open
+    check is there for "malicious offline violations".  Eric, should a
+    missing context on an inode that has the encrypt flag still be
+    treated as a violation?  Either way, the row "error getting
+    context/policy, e.g. -ENOMEM" reads as if only transient errors
+    change.
+
+ > -EXPORT_SYMBOL(fscrypt_has_permitted_context);
+ > +EXPORT_SYMBOL_GPL(fscrypt_check_permitted_context);
+
+The export change is not mentioned in the commit message.
+
+ > Cc: stable@vger.kernel.org
+
+This does not apply to v6.12 or v6.18: fs/crypto/hooks.c and
+fs/ext4/namei.c conflict there, even with 1/2 applied.  Together with
+the errno changes above, maybe it is better without Cc: stable.  1/2
+alone already fixes the ceph WARNING/EIO, and it applies to v6.12 and
+v6.18 as is.
+
+Nit: checkpatch --strict reports 6 "Alignment should match open
+parenthesis" checks: fs/ceph/file.c:994,998, fs/crypto/hooks.c:118,125,
+fs/ext4/namei.c:1801 and fs/f2fs/namei.c:546.
+
+Not caused by this series, but I noticed it while testing:
+ceph_atomic_open() is the only place where ceph does this check.
+ceph_lookup() does not do it (ext4, f2fs and ubifs do it in lookup).
+So for a directory with a mismatched or missing context, only the
+first uncached open() fails.  The second open() of the same directory
+succeeds, and so does stat() followed by open().  This happens without
+the series, with 1/2 alone, and with both.  Regular files are still
+refused by fscrypt_file_open().  That is a separate ceph issue.
 
 Thanks,
 - Xiubo
