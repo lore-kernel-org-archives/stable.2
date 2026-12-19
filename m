@@ -1,64 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797665413;
-	b=immvaYH8f3stUN1qgFqQzUJu2Nu4cqgsQXQEqVOuurypkvsjMADX4h9LbPCR5r15mjPL
-	 3M8W5R2B2xkU7tFRXvJ+WLtg2w7G4yRAD40YbjkF/6GWysjR+3xUJdbb+7Cx8MsiD6vTF
-	 ouZDu21CVEfh+6JsQEfVjVmLWoDbp/lx4kH3+4FSoxnToDL6deRMSWt4DKfkEoWP+Tqwn
-	 87qVpyXFeDeaFB1PtXOBVyaLTxVYROndmfTyxbJU9JK9SQRAH5+AOzU5f50RytCfw4B6D
-	 asgFtPHUjUtuhBmZ1Waoap9ukFJJta7UEEDu38wxcNQUaUQqhR48KpVlXq7Fxvjrfaw==
+	t=1797666744;
+	b=JUMRxj8nRoHCPYEvFqAatwswzQE73QVYpFr6WxN/RM1wXsezBPeYPGuTBelRL4IE/qwK
+	 2KaUmUjPfZ7GMtsCZmw/OXO1z8ceuJsZJmDHff1FHvXuJxOJYcNKyRGI/Oip+iG2UWsyB
+	 Kqp17IjeobV4sR5+ZA8We/W/nGS/3M80qQp+fUnegAMLMxunNPGswkcH4YgMwfm3/0eGM
+	 V0rg0mc1ZImdOFAM/2VWPEN4szhSH1RitfxuCruuZW/ItSiVadmUsdIez/5egQGSWqq3S
+	 T34mBhApUSs4Ue3WpucJ8yo+yrv6ZlrvOCAFtRowzdhfFf/G10kke2/gT0MrObmwsWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797665413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797666744;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=168m78fuTAzGlKHNA8gtJ2fpxsiQDG62qNHLQUBNv2w=;
-	b=M+5I8UsKeRry86lnZuQdZJ4JCuOj1M5WbDS0akFolRpHURX/Z3LNleoD/onJRC4tvxor
-	 u65P5S5Z5synhof83hqVqG16mpG2QqclW/b8+0kKtp6qQiR5qqroKGOtaZLuIFKJ5LoFb
-	 xnel5qi2pB1XF7NyVhZGmL+M7eGwvxOd3ln3J+Abf//nh5DBKYjrOODVHSczb9aD2lH5I
-	 RAO001C2t/KVE3sYIOynTMudL/tbdu4xlF9gO5chVHqw5bhWb5yJWOArMmzjWyPckR1D9
-	 pd3WcJ6Arx48DG80O7oPEkbG/FTVBgVpMMh2Ql3oVgAsqPrZgzwr6+qEyLOoSwqFppQ==
+	bh=RWmeykbmD/Exg70DbskPdsCG5ktLEeJzrnflsXnXFV4=;
+	b=ov2G9+ytYiVJ4YQ7IAzOcsKNZ8IjCHgc+MAQVyUyXsdJoTxWrI0XKeLLc47K0BYLWWiY
+	 88AbSBtNJwYTiKPqy3/zg1a4mLSpt/paQDn0eFvLJ6ZReqiWjVmBFj4wZrTXGKo30Tsjs
+	 U0XMXIBVf4tUzBCGzKTZMoDVQOHvvego5tR4BmHwg11rh1cPJ23Zhi8tTT5b0MD7MnOtp
+	 n5lexe1b1h41tGZGH+KKyBwhWI1PwUahFbfyD71BORPmqgBrDG9D/A/DHFyz4AsLuJfkG
+	 5bVMDgA0H7gtEdbvbn6IDdCNqWKEFHWPeZtCSuQAHl2JGOGO9BWKAORbtOM8FlwuRPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="NtV/SWOz";
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=NhpTAhLP;
+	arc=none smtp.remote-ip=115.124.28.145
+Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 875CC606A32F;
-	Sat, 19 Dec 2026 07:30:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 875CC606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8CC606A331;
+	Sat, 19 Dec 2026 07:52:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E8CC606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NtV/SWOz
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=NhpTAhLP
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797665408; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=168m78fuTAzGlKHNA8gtJ2fpxsiQDG62qNHLQUBNv2w=;
-	b=NtV/SWOzgZEcAd8cXymo/9S92+pJ5yIGMcFn5XaatSq7ixde/CE3Uc8bRDpG2Fp4n7zWbFuWWd4Nd3kV0UCTdCwBVKrXEqCsGUkvTffujB+fBCvo4l3efRoEodvUKi1FfEmtdpSKhpqpv0Tw2F9+hafdYecgm2FGeODkn9bvUg8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R611e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XHgGbqd_1797665407;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHgGbqd_1797665407 cluster:ay36)
+	d=xiaopeng.com; s=default;
+	t=1797666734; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=RWmeykbmD/Exg70DbskPdsCG5ktLEeJzrnflsXnXFV4=;
+	b=NhpTAhLP+ZfVf5YAiWPwHfibTWuq2UMSkli+SIJV1jvY8Y38YdIleAt6LDy56Wdb1tjjw6sbEefuhxFYq6/U2TN2++Krbo8IOY6p+n10SJoDHbaRbrmA1wqDx5Y+BFVl7+SM9oRKUMre4W0EhWVsN+EvqhLeYasKkQxDO5qqUk4=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.696177-0.0122956-0.291527;FP=10380776729856458392|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kRTQmH7_1797666732;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRTQmH7_1797666732 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 15:30:08 +0800
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	Jan Kara <jack@suse.cz>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	linux-ext4@vger.kernel.org,
-	ocfs2-devel@lists.linux.dev,
+          Sat, 19 Dec 2026 15:52:13 +0800
+From: Liu Chao <liuc63@xiaopeng.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Kun Hu <huk23@m.fudan.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] jbd2: fix NULL superblock deref and lost error on journal load failure
-Date: Sat, 19 Dec 2026 15:29:58 +0800
-Message-Id: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.3
+	stable@vger.kernel.org,
+	Lin Qiaojie <linqj@xiaopeng.com>
+Subject: [PATCH] firmware: imx: sm-misc: bound the reset reason index from the firmware
+Date: Sat, 19 Dec 2026 15:52:12 +0800
+Message-ID: <20261219075212.1046407-1-liuc63@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,81 +69,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-journal_fail_superblock() clears journal->j_sb_buffer when the journal
-superblock cannot be validated or reset, so that jbd2_journal_destroy()
-will not write back a bogus superblock.  Two problems remain on that
-path.
+scmi_imx_misc_get_reason() prints the name of the reset reason that the
+firmware reports:
 
-First, jbd2_journal_destroy() calls jbd2_journal_abort() when
-jbd2_check_fs_dev_write_error() reports a writeback error, before it
-checks j_sb_buffer.  jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
-dereferences j_sb_buffer unconditionally, so a NULL j_sb_buffer crashes:
+    rst = (const char **)of_machine_get_match_data(allowlist);
+    ...
+    dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
+             system ? "SYS" : "LM", rst[boot.reason],
 
-  BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
-  Write of size 8 at addr 0000000000000000
-  jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
-  jbd2_journal_abort (fs/jbd2/journal.c:2628)
-  jbd2_journal_destroy (fs/jbd2/journal.c:2179)
-  ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
-  ocfs2_mount_volume (fs/ocfs2/super.c:1817)
+The reason is an eight bit value that comes from the secure firmware, and
+the two tables behind the match data have 32 entries each, one per reason
+that the SoC defines.  A reason value of 32 or above reads the name past
+the end of the table, up to 224 entries beyond it.
 
-This is reachable when mounting a corrupted ocfs2 image:
-ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load()
--> journal_reset() fails with "Journal too short" and NULLs j_sb_buffer;
-the mount error path destroys the journal and aborts it on a recorded
-fs-dev writeback error.  Gating that abort on the fs-dev errseq, rather
-than the checkpoint IO error flag, is what lets it fire on mount failure.
+Keep the size of the table next to the table itself, and report a reason
+that does not fit as unknown.
 
-Second, that writeback error is passed to jbd2_journal_abort() but not
-to the return value, and the only other place setting err (-EIO) is
-inside the if (journal->j_sb_buffer) block.  With j_sb_buffer NULL,
-jbd2_journal_destroy() returns 0 even though it aborted the journal.
-ocfs2_journal_shutdown() then treats the destroy as successful and calls
-ocfs2_journal_toggle_dirty(osb, 0, 0), clearing the dirty flag so the
-next mount skips recovery that should have run.
-
-Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is
-NULL (there is no superblock buffer to update; this also covers the
-ext4 caller), and propagate the writeback error to
-jbd2_journal_destroy()'s return value so the caller does not mark the
-journal clean after a failed writeback.
-
-Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
-Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
-Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Fixes: c17216c1a922 ("firmware: imx: sm-misc: Print boot/shutdown reasons")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 ---
- fs/jbd2/journal.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/firmware/imx/sm-misc.c | 45 +++++++++++++++++++++++++++-------
+ 1 file changed, 36 insertions(+), 9 deletions(-)
 
-diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-index a1d87655dde4..1351d6d012cc 100644
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -2053,6 +2053,10 @@ void jbd2_journal_update_sb_errno(journal_t *journal)
- 	journal_superblock_t *sb = journal->j_superblock;
- 	int errcode;
+diff --git a/drivers/firmware/imx/sm-misc.c b/drivers/firmware/imx/sm-misc.c
+index fb8d7bdb5b08..af210cd238f0 100644
+--- a/drivers/firmware/imx/sm-misc.c
++++ b/drivers/firmware/imx/sm-misc.c
+@@ -34,10 +34,25 @@ static const char * const rst_imx94[] = {
+ 	"sm_err", "fusa_sreco", "pmic", "unused", "unused", "unused", "por",
+ };
  
-+	/* j_sb_buffer is NULL after journal_fail_superblock(); nothing to write */
-+	if (!journal->j_sb_buffer)
-+		return;
++struct rst_reason_map {
++	const char * const *names;
++	size_t count;
++};
 +
- 	lock_buffer(journal->j_sb_buffer);
- 	errcode = journal->j_errno;
- 	if (errcode == -ESHUTDOWN)
-@@ -2175,8 +2179,10 @@ int jbd2_journal_destroy(journal_t *journal)
- 	 */
- 	if (!is_journal_aborted(journal)) {
- 		int ret = jbd2_check_fs_dev_write_error(journal);
--		if (ret)
-+		if (ret) {
- 			jbd2_journal_abort(journal, ret);
-+			err = ret;
-+		}
- 	}
++static const struct rst_reason_map rst_imx95_map = {
++	.names = rst_imx95,
++	.count = ARRAY_SIZE(rst_imx95),
++};
++
++static const struct rst_reason_map rst_imx94_map = {
++	.names = rst_imx94,
++	.count = ARRAY_SIZE(rst_imx94),
++};
++
+ static const struct of_device_id allowlist[] = {
+-	{ .compatible = "fsl,imx952", .data = rst_imx95 },
+-	{ .compatible = "fsl,imx95", .data = rst_imx95 },
+-	{ .compatible = "fsl,imx94", .data = rst_imx94 },
++	{ .compatible = "fsl,imx952", .data = &rst_imx95_map },
++	{ .compatible = "fsl,imx95", .data = &rst_imx95_map },
++	{ .compatible = "fsl,imx94", .data = &rst_imx94_map },
+ 	{ /* Sentinel */ }
+ };
  
- 	if (journal->j_sb_buffer) {
+@@ -101,28 +116,38 @@ static void scmi_imx_misc_put(void *p)
+ 	debugfs_remove((struct dentry *)p);
+ }
+ 
++static const char *rst_reason_name(const struct rst_reason_map *rst, u8 reason)
++{
++	if (reason >= rst->count)
++		return "unknown";
++
++	return rst->names[reason];
++}
++
+ static int scmi_imx_misc_get_reason(struct scmi_device *sdev)
+ {
+ 	struct scmi_imx_misc_reset_reason boot, shutdown;
+-	const char **rst;
++	const struct rst_reason_map *rst;
+ 	bool system = true;
+ 	int ret;
+ 
+ 	if (!of_machine_device_match(allowlist))
+ 		return 0;
+ 
+-	rst = (const char **)of_machine_get_match_data(allowlist);
++	rst = (const struct rst_reason_map *)of_machine_get_match_data(allowlist);
+ 
+ 	ret = imx_misc_ctrl_ops->misc_reset_reason(ph, system, &boot, &shutdown, NULL);
+ 	if (!ret) {
+ 		if (boot.valid)
+ 			dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
+-				 system ? "SYS" : "LM", rst[boot.reason],
++				 system ? "SYS" : "LM",
++				 rst_reason_name(rst, boot.reason),
+ 				 boot.orig_valid ? boot.origin : -1,
+ 				 boot.err_valid ? boot.errid : -1);
+ 		if (shutdown.valid)
+ 			dev_info(&sdev->dev, "%s shutdown reason: %s, origin: %d, errid: %d\n",
+-				 system ? "SYS" : "LM", rst[shutdown.reason],
++				 system ? "SYS" : "LM",
++				 rst_reason_name(rst, shutdown.reason),
+ 				 shutdown.orig_valid ? shutdown.origin : -1,
+ 				 shutdown.err_valid ? shutdown.errid : -1);
+ 	} else {
+@@ -134,12 +159,14 @@ static int scmi_imx_misc_get_reason(struct scmi_device *sdev)
+ 	if (!ret) {
+ 		if (boot.valid)
+ 			dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
+-				 system ? "SYS" : "LM", rst[boot.reason],
++				 system ? "SYS" : "LM",
++				 rst_reason_name(rst, boot.reason),
+ 				 boot.orig_valid ? boot.origin : -1,
+ 				 boot.err_valid ? boot.errid : -1);
+ 		if (shutdown.valid)
+ 			dev_info(&sdev->dev, "%s shutdown reason: %s, origin: %d, errid: %d\n",
+-				 system ? "SYS" : "LM", rst[shutdown.reason],
++				 system ? "SYS" : "LM",
++				 rst_reason_name(rst, shutdown.reason),
+ 				 shutdown.orig_valid ? shutdown.origin : -1,
+ 				 shutdown.err_valid ? shutdown.errid : -1);
+ 	} else {
 -- 
-2.39.3
+2.50.1
 
