@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797662213;
-	b=CtpbFKUhBjKWOngFu4AaugkNeA5Y37n0j3rHk3cfrb8nX1rO1ZdHfEpeMh8TxWPO5bBb
-	 f+W/Em4bpE6W9j83RchQxgCz4/qludxYT58nTxDjKW3UeY3lTKn4QclDLZjWUPJEbAcDK
-	 bfOGwjQ2LCWKjU4wsjM7JdsemBCQrDBnAId2HNbzGUD2Agrilpt3VJRMoLAHi1qdTT3Qu
-	 zLj3tl8nFTU9GNWjdkprwltsAQSEqvjK8WZF7T5xtPdU+19eTvjaFR9ymU7tyDlkos5f8
-	 +yUeNN+Sg/pS6URYsQoZabeI+0TaxI0r6Ufh08Jf9J4Ej4SZuTuoBVDG16Kmqweb3lw==
+	t=1797662357;
+	b=kf/ya27NEe2kxSbP3Ei7cMME3ogS4oBBHZcMLyhblw7caiUHdhaUHe2xA5E2bF9wpbQ5
+	 PaKMQmTMvGFBdTezvfT+mz4zZnB5qoCqAWKdBG+sNuGwwlSNvas8+BR3jI/VxGu+bsS0w
+	 ynZJOluvfN+KVVRY10kHV25pWkE+84E7I2kuaNHb7/CH9eYHsTvyXvJmcslNThfPFnnZr
+	 ZjC7NWHy8iqIfB9vfDjetRCBNgbyMhEHLC4M5IxJXQz2aoDJYcXVPPbgweijvXo52SNRq
+	 99M+NYUAm9zEXIQOTcRiu2NCVFZNt40ehKzdkTlBsvtl88jtaIA2tM4jWHJoRpzp9dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797662213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797662357;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=YR96nlS7p3Sf33q+o5nzOIyWc1lFvpFwV39V1cW8SkE=;
-	b=07AB7S//fQpukXpHi8N63QYst1uOyc2roQOoCL8LVYzEZatf2K31yVdlgHF0KsUER2iz
-	 xQ4EJHbkvv0rm3TA1vJxaer1q+kOoFQmxjOxlbA5daoYxhRtf4aWDZHSwpGqmtHv74TUi
-	 Y5vjjFXeNB5zhquw4l/kmcFx8gpO5/e16wajgDIYzWGOtJ6NA7MFgSFmWWRVlrrVkNcfM
-	 rydTrri8qqdQPrPP4eGEwBpixaNCzhSXki7chKkBraQVWBEGn9m8DJ8KuiBEmsRhV4QFT
-	 u6rLxTOqLIjs8mAoW4R5LqSNbvAQDa/I8pjBGhzfXzkjrZUXUtEdJSUPyGdoW4q1xlQ==
+	bh=Hm8ctqcjyO0YBU0Xd0/bO1rDge9TK7dzwClJqaQh77w=;
+	b=OtxFDeoI6QoanrfrOsG83YZhbi4cSw8ca0Ac7cOyhVIIA3ijyUzErtYOlLrWNps/a8O0
+	 v3/2mqfUdNjy2qL+wPR++DcHIZ9fe9yvCG4B45RiWAFhzWDFQN4p9cE0B7kTyMVEG7h4Z
+	 tyO//GdRmknxEGYC/sKfJHHG9UkHtbht80CweX0YUqMyV3Kwi5RnZqd/adgPeh/AnY/ts
+	 cGDO4IMs4Hn8gHurvVTWTybPVgF8PeR+ri/8I5lCH1dsWvwsjRPlcbJP5VYNb4Zlww+5o
+	 6GHn+scBETIjuoLH7vn3CR7/8wS0nBnxelfs3yy+AKcwhkXHk5aLRWFN+8ZjViwUXjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Iy5R2A3/";
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b="m3IiV/Fh";
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A38606A32D
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 06:36:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41A38606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8CAD606A32D
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 06:39:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8CAD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Iy5R2A3/
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f052ae3c86so14325965ad.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 22:36:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=m3IiV/Fh
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so20461705e9.0
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 22:39:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797662212; x=1798267012; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+        d=clyso.com; s=google; t=1797662355; x=1798267155; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YR96nlS7p3Sf33q+o5nzOIyWc1lFvpFwV39V1cW8SkE=;
-        b=Iy5R2A3/vlMK+N7iMq0bH/NDHaaIvIHsk+p2Jr9shlDWmavenYkrs8hnW6qzW4JgU+
-         FObKlZhACOhrv9NZSbgD1VT/tgpAQiuTiy1FIrvgGhctqo9o0kqGvrvIg7eKLcb0ZVrD
-         r/Y8pl4RPY19Kvv2Cm9aTe+sodYjik82d9f7J40iEHIAsvfyFpF2SBt/+9bnHWiA+pxc
-         ZoCmhj0Pfg0d5wkFDLxbDL6lBPYRlb6JHHe8syoDD9R4NOENKimlLJWncj4qz6tPOplA
-         Wym58Dfi3vVTi0uLVXFQxif5Idi9KfxMbBXwPUn7Sifd2F+BnvnMsPq4eUG2tBzUyBpi
-         ZjFA==
+        bh=Hm8ctqcjyO0YBU0Xd0/bO1rDge9TK7dzwClJqaQh77w=;
+        b=m3IiV/Fh8CCb1B45yw6P7m/B7Osn3GKB3ESf2oNBsUNrJydzu9bYmnHchMrokz1EBv
+         PMsupI43LFML9uhtDnspUz3RJS2AMZRAcC1r8Ynr9nINeyO0SXqfReEJSe4c2oxaTG7q
+         VhhKBRKc7R23FG/CQF++OrG2SjvSnv58PJ9TjfrzKhiDb6HxpOX3NWPygjq9jOdfm7zO
+         9HP9btTD/Ndxje85wwvYjRFFP46t9gV2y7UGfU7cu82/15kYuoLwReCVAYiJRgusLP9x
+         q7g3OuOlE9JFFgZPXlYtqHkFcmevNF128oCAl2Bn1c6DEesS9axmmkUNsL8gP7IVFGh1
+         QDWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797662212; x=1798267012;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YR96nlS7p3Sf33q+o5nzOIyWc1lFvpFwV39V1cW8SkE=;
-        b=W2cbk8hdEQU5UfZpD5JWp4XijjkLXxwwwZFFC8yeeATkTe0XJAXnOnrXO0YMy8qobK
-         L+v4TfaL0wydZQgUso5BuYRoTHXgBTaz0krN6cJRr4ehTUZFbAZwi9oQx0FtBs0SGtXw
-         slwz8P/K1nqVUJTRQpXOSLNWXj7y0zLj/ZUE84xLcnEN+jrJ5HkwyuzdQcKyLBLKBQ8c
-         ZxiK9vGHs5tyjwgDRaJBQqxbrDgHT4EDrmJIx3VRBGWXbeEJgbac8GeIpZOHCBSSJsaG
-         Xp2bECdFa3Mq1ks/VB5S0UpzZ1RQ/pRAlRaJV4jpLqidGsVELA6fD7dcUEVxKgbpT9Qn
-         Y/0Q==
-X-Forwarded-Encrypted: i=1; AL+hErETw0KZp6x+7cJU+C51g15iJ36uycGLOJFEc7L/IRb7fHk9AO1XKY5kMO3jChBmYR5W3QsLaBU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8cOgQ6CEEW2wO3eb2dCC1/3tQaConp19Iqw10EvyfrGGlEWPB
-	cLeXT9AK0iNXKAFLnG18T4hOAZdkFSEBSS6ZCQer1CdDu5pxyyIE0F4=
-X-Gm-Gg: AZFdTZdI4T10Qoj7XncwUfUTz+n7OWGHH5IcQcUdnEIqRYzGLt2DKkuBizdeVUTmy4q
-	sZvb2S5VpuYMc8wWtSpGBHw5vKFc64dTPEp9ojDOXh8qGCCvLVKvO4iuV4yYbdPhHKbA7E+v8PG
-	kjFRrt4doNY41v/wosHuC9t3EE9Mm/XJmnSeSvg++pQDTQB7AivdnGNbUBo4Cd5rT5MFl8wz3Er
-	9pcppCSwHPKpJHtOChO8TLkc6Zc4ekrew2yQb2xal5YfRmfzyS80ZWVeiCmR7/rwfHM7eV8gOAj
-	UZjyAzC3zwQlxlvhiLSPw2NXkfDV19A8yppL7rrgESi0wJm+sjIUZ7IF+lKOS7QEEbdrmi4WQ0T
-	XO3H3uHzCSrvUBKjz85uv7KLtOOCgONKeb2D16bLeS1K0ZBB/tEi2Lll6AxrPxRr6UC+z5vnlDu
-	lJAR0RlbTY+IZR3rFhUMbVRd7NxA0QEAgrnldyo0ltOhSvftgEnIxrckZHEyZmmr1dK9LaPcTqA
-	NFYlglFxRufyB0ArwexT8YcDcBCZI9t8tlGdRK/g7IagkRqZrUkz09GGBdLjjSdGi9lOsZBWNGl
-	t2ZRhB80wolrnt5LAfrwXpwN9UZApHAo9HzZeDKgGuZBSeIGeow00PvXT6PPizolmKqHZK3dHKn
-	SiqBpJtjWjH9a
-X-Received: by 2002:a17:903:8c7:b0:2df:8382:918b with SMTP id d9443c01a7336-2f58eb0eecfmr7091115ad.0.1797662212313;
-        Fri, 18 Dec 2026 22:36:52 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:9de1:1db:352e:5666])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7afsm5188095ad.35.2026.12.18.22.36.49
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 18 Dec 2026 22:36:51 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: mcanal@igalia.com,
-	mwen@igalia.com
-Cc: maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	xuanzheyu6@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2] drm/v3d: Release out-syncs when extension parsing fails
-Date: Sat, 19 Dec 2026 14:36:44 +0800
-Message-ID: <20261219063644.44294-1-yigejiang86@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        d=1e100.net; s=20260707; t=1797662355; x=1798267155;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Hm8ctqcjyO0YBU0Xd0/bO1rDge9TK7dzwClJqaQh77w=;
+        b=cSEwjFMWgVl/X/3vaGeDaGkdQEhMVTLsBAnDvFoD460fXAFTU1b+5j7B5WKwL8APXd
+         7GKf+MS7TAtLk+PnBCU2SlZQ7T5ANj6xeUDeRuduSQzUJEU+Pyzcs2lrH+x6c1sPuunU
+         NBa15wsi9eDUXmh6GRzgSrBhcW/nEpV44q+N9FFx0IjxUhzr5VAgiRAdg6hJegCfU24w
+         IN3uLIQXG9OnGv0c6do0Rccu3lqWcQeb09S4NIjwH5SpEBP9sALNuLO47JTELLFUCgQ2
+         Y4rcbxn7tDAeVTllSguOmQ8sS/+Xu3+M3WkTIueq1t7srtzb46VZWaPISbvXF8oRO6z4
+         l1iw==
+X-Forwarded-Encrypted: i=1; AL+hErHltuFVkDyWcnAyziG5qZVotrpYL9oNsdCBc6vHx09K6QE4QbLATJoSL5pWYSWhuduj35CSIjs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvQ9pqTHtPtVzpvslDg2/OOTfQZpm9PuL4ybU+R9YBnyP7Rqch
+	2cx4cRvBv5c7r7i2dYtUkRUuCgAmZUxCwXUkhamY0lrl4GSWarIYpu6j1xOYSZ0bQNk=
+X-Gm-Gg: AZFdTZdNNbPWs4Y3tGF+rJ5O6faLxI20DzZ9tqfIT0u+1uqtjC+P8jbA0CQkZqXF9H+
+	fkJypzvlNSzMDZeL9XeKWuR5wtgDmtmMBcgFAC1O0+jRBzudiCvk8VbV40CpnBHpBd3Q7/6KJkM
+	tcKf57DfoLV1hFRlnKszgCWO1Gd8EX/amY/IgbqkU6SGAs8e/CIzxAszlZy/N6qNXuDoU5ZqO0K
+	uxY5nbOItQZIUdikzw7edDgeugJqhEtUv554FzxuC/zSoVd+fWXMzWLJzGMHu6Un84EET7lwX3l
+	hGVJul6h2nmn+dK6142pUBlr6YK3hGR/QmWpIviyXGupEsVccPutlRpMysWw4ht4SU8eeYiro2a
+	lYDyxW3uYOIGxJ3pzFqWc5w4HG6banyPuuW2+u0WmJqdpmR9KkDBQDZqF6m4E6C76HoApsRoShl
+	WKYKDGDmvbexX9m6oOSAYLuuLpO2VAlIZar5BTYni/WvYT5HrxWWKjO9SKJY60KPWh5wUSRVpQM
+	AJ0ZyuaQWa1ftG5jusMRUrw7KQMaND2VH3fCCvfYNSivgEMa1kHVEg0wPiLfdg4OFmCMZZo3tzP
+	fgRv6TMrNwuvxBioYFiOwC3eZv0ta0Lm+lv0xWIsLFz4vbjyTvE/Bscu7QXAdxS3B3WbBO7tT21
+	mfg93uN3UvxILMFCUrbwXckX1RlWjT3sW1IfC5C+Q7MVMV09wwZbH/CeepZylHHIEwT9gNSBsIv
+	Joqp27VukHK+UwNWX4TaVAjFAhV0zWGQ==
+X-Received: by 2002:a05:600c:621b:b0:4bd:92a2:7456 with SMTP id 5b1f17b1804b1-4bdb28d1e20mr7846245e9.32.1797662355023;
+        Fri, 18 Dec 2026 22:39:15 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51aadasm5217975ad.57.2026.12.18.22.39.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 22:39:14 -0800 (PST)
+Message-ID: <5b0403a9-66a5-4b9c-8d87-3b2b2b69d12e@clyso.com>
+Date: Sat, 19 Dec 2026 07:39:08 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,79 +94,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] ceph: return -EPERM on inconsistent encryption
+ context in ceph_atomic_open()
+To: Chao Yu <chao@kernel.org>, linux-fscrypt@vger.kernel.org,
+ Eric Biggers <ebiggers@kernel.org>
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>, linux-ext4@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, linux-mtd@lists.infradead.org,
+ ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261218120533.2866891-3-chao@kernel.org>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261218120533.2866891-3-chao@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Xuanzhe Yu <xuanzheyu6@gmail.com>
+Hi Chao
 
-A MULTI_SYNC extension can allocate an output syncobj array and take a
-reference to each syncobj in it. If parsing a later extension fails, the
-CL, TFU and CSD submission ioctls return without freeing the array or
-dropping the references.
+On Fri, Dec 18, 2026 at 12:05:34PM +0000, Chao Yu wrote:
 
-Release the output dependencies when v3d_get_extensions() fails. Clear
-the array pointer and count so the CPU submission ioctl can still run
-its existing cleanup path without releasing the same resources twice.
+ > In ceph_atomic_open(), when fscrypt_has_permitted_context() fails, err is
+ > still 0, so jumping to out_req returns 0 without calling finish_open() or
+ > finish_no_open().  This triggers the VFS warning
+ > "->atomic_open() left file->f_path.dentry unset!" and returns -EIO 
+instead
+ > of -EPERM.
 
-Fixes: e4165ae8304e ("drm/v3d: add multiple syncobjs support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xuanzhe Yu <xuanzheyu6@gmail.com>
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Changes in v2:
-- Move out-sync cleanup into v3d_get_extensions(), as suggested by
-  Ma=C3=ADra Canal. Clear the pointer and count for the CPU error path.
-- Resend as a standalone patch with intact diff whitespace.
-- v1: https://lore.kernel.org/r/20261208051021.17816-1-yigejiang86@gmail.com
+Reproduced on ceph-client testing (52117d176e39, 7.4.0-rc2, KASAN) with
+a vstart cluster.  The child of an encrypted directory got a different
+ceph.fscrypt.auth through libcephfs (another master key identifier, an
+empty one, a 1-byte one, or an unknown cfa_version), then an uncached
+open() from the kernel client.  The same happens with -ENOMEM injected
+(failslab) into fscrypt_get_encryption_info() of the child.
 
-The LLM-assisted refchecker static analyzer flagged the TFU path.
-Source inspection identified CL and CSD. OpenAI Codex assisted with
-reviewing the ownership paths and preparing the v2 patch.
+Without the patch, every one of these gives:
 
- drivers/gpu/drm/v3d/v3d_submit.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+   ceph: [...]: Inconsistent encryption context (parent ... child ...)
+   ceph: ->atomic_open() left file->f_path.dentry unset!
+   WARNING: fs/namei.c:4399 at atomic_open+0x32c/0x510
 
-diff --git a/drivers/gpu/drm/v3d/v3d_submit.c b/drivers/gpu/drm/v3d/v3d_sub=
-mit.c
-index fc85ad4..f8fb48a 100644
---- a/drivers/gpu/drm/v3d/v3d_submit.c
-+++ b/drivers/gpu/drm/v3d/v3d_submit.c
-@@ -1025,7 +1025,8 @@ v3d_get_extensions(struct drm_file *file_priv,
-=20
- 		if (copy_from_user(&ext, user_ext, sizeof(ext))) {
- 			drm_dbg(&v3d->drm, "Failed to copy submit extension\n");
--			return -EFAULT;
-+			ret =3D -EFAULT;
-+			goto fail;
- 		}
-=20
- 		switch (ext.id) {
-@@ -1052,16 +1053,24 @@ v3d_get_extensions(struct drm_file *file_priv,
- 			break;
- 		default:
- 			drm_dbg(&v3d->drm, "Unknown V3D extension ID: %d\n", ext.id);
--			return -EINVAL;
-+			ret =3D -EINVAL;
-+			goto fail;
- 		}
-=20
- 		if (ret)
--			return ret;
-+			goto fail;
-=20
- 		user_ext =3D u64_to_user_ptr(ext.next);
- 	}
-=20
- 	return 0;
-+
-+fail:
-+	v3d_submit_put_post_deps(NULL, se);
-+	se->out_syncs =3D NULL;
-+	se->out_sync_count =3D 0;
-+
-+	return ret;
- }
-=20
- /**
+and open() fails with EIO.  The fscrypt.auth cases fail like this for
+both a regular file and a directory.
 
-base-commit: 5fe591913550e288e3f19ef56d22f50481b397e8
+With the patch, open() fails with EPERM and there is no WARNING. There
+was no KASAN report in any run.
+.
+
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+
+Thanks,
+- Xiubo
+
