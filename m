@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698872;
-	b=3/4t/86W4ypP49M3TD9WnQ1/COTLZTCmBmf6vTxTy0bWaQmkJZ5kHEd0x0swFyonn0KR
-	 bhKhGT2v49OwIj65C7KXvmwSDZjfx/nk/RPUw1RmASE2xfnyA2jpmP16nmIc/P7faO5XO
-	 QemhDLFlohgrewjtQOMrBX/l67RNCC6guvL5tSiODOKg/EuI/hOqZSjg5V4WletZtjH2v
-	 iDxjGff/MJ/r/ol6dizfpXB7KShPYjGTkgIWfXoxYWqZXL29R1fltlN6wy1rnY5Sg43LV
-	 jaXUGQMgjnOFFi+I+zNd/zqlydJSlaRI7kWZkm4Ne/xqtlqMDO/pwDY6DOAc6yg8nLQ==
+	t=1797699405;
+	b=ShwIjNHG9XdAtuYGYXJqUuzT8tKjpKKnHajAwbXVkQbdcrIkOhHooUy418dfhUpi8/Ll
+	 plqQ4AhF+1Gkg4cUGa7+J0DTimGwbByeXID7y4l0J/stTXsRwC5NcAZfyPDgZ1SXeHJxD
+	 qLp9pRhOue5qN7YelJb5SWspMzmNPh5PfA9doi6rPddOlV3xBXXHD5t6pG9lEfnCbWyHZ
+	 BQauae9kiTccnrJf/Z4cAoQJlEwTNqQvwNFDjCQ7RnDUioyIOlndOlUnu3bPaEkHLnPEE
+	 Zoow0shstRmK0QERhx+UkaPYU57Nyc70/BBHx0wna4GCO+qHhY8n8KOAjx6SyQGygrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797699405;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VOPKcjLFZUy3D03ngDBHBtJY2G6ATeaGIaVGEl5sy9U=;
-	b=k+U5aYmgXH1MYpR4haaWa2Nll+IpcgVI7WOcF6aywW/lp4UT4RhN/2jKXN/60SpoJfua
-	 7hcMpNCpmp7fGXz2v1on1c0gAGa9R9QJ2ef/9U8KNn+tO6X8+WHghDPYn9/MzqIEEErz7
-	 E+mEfWE75ornZgZdIRht46WVgq51GDV6gvasZVf0GJ3at87l8HxkTw6D7hnMGKoS8eqOr
-	 Nw1uCc1By9SUxlmbu/jWFo/LgxuG9x6ypFHdgi7lKnw2be7WYHv/E68en4xvwdeG3TTcV
-	 6qAEJcfPFBfQivPzLAe58FTsdoMOf63w9O/a4huasmf0vV9bMwOHMTIQlDKIImiGqQA==
+	bh=JRuqqUyop2OBf06V/3o3/7pUzH+v68WPyJ3XyUsGjAE=;
+	b=LYp5B7lD039XZF5Bex88tJRORyqUN5sRpyumW8lHOEKcXZMLnMqBAocbiHSKpuRaBryL
+	 qTPDhmwZgW1pvUVge6FweBsEFjpglqCBf/tHEB6Mu3XEjxQh0DfCxgvFt0KrY6uBPvhN1
+	 KMasJk6fwk0q8Gf1TN0yoK/1scbQGMtjWLrJWWNK5wjn8QUTI+23qomayqvgLG5Nfusn1
+	 YSpjkQyvMqM2L0zmQ6FOBXFc11z/TIEAAsIFLgOeho5J5HjQLqGPgyi880uaaNXq7CKN+
+	 Fp7QePxTFP+pJOBLYxisraIpFb37CbsMDd8MlZKC9pgzxh8tsG4jvBYFW+ZVwcgFOOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkK3tcx1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HmbYU3i/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10088606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 16:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C4AF606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 16:56:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkK3tcx1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371F31F000D9;
-	Sat, 19 Dec 2026 16:47:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HmbYU3i/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A65021F000D9;
+	Sat, 19 Dec 2026 16:56:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797698871;
-	bh=VOPKcjLFZUy3D03ngDBHBtJY2G6ATeaGIaVGEl5sy9U=;
+	s=k20260515; t=1797699404;
+	bh=JRuqqUyop2OBf06V/3o3/7pUzH+v68WPyJ3XyUsGjAE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kkK3tcx1Ow4bw9ul4v+WWr/y2HrWeaPek6JHGH/ueJbhiyCTQ0+4tJpojeffGcmXQ
-	 ucfNz2q0vxKCUeaWHhpsz3JLJwdP6hsF14ipRVHU03vNRRI2ZUHqcDoN1N66QuuDg8
-	 ASOiSLYaCBWG57WVT5/6lPRTOTljGR6P3FFk/A2pzts+9TnuHyEEUL+V8g6qsBG7ku
-	 GxkkisUlhXk4ICilq0E2wF5Ugay6+W37CQqolfcO4xWoZtkLJi1bI7Kt5ggn7sbZ7r
-	 NsPMCntDxZ3Ps4aH/Z6LgZEX/0HIUlVVd+gZAg0CCThphZuHeH5deR+++IaQG6bg9K
-	 iufRM/2m5UElQ==
+	b=HmbYU3i/KqmuLHz1MbNcajfCLw2vdnO2agNqtE0gzYUx5nR+RzTTdN/lxeEJAQd2W
+	 3iJum9yMk4pR610vjLemfukM0CTkMU+gHES9Er+OzHTccRQcfTb+7PUCuM2+cBPzgN
+	 u/jf4xrDaT7Eu+8+t+dBTkkNsomq0FSlm2rJtmNhatRTgBJJX+ePR9pkVVQy7huZA4
+	 w6lfDdJDelTtXrzI4giC2GrZLos+PPxjha0XzgESTT7fw9E4KrE3WweowqsXrIc4Lw
+	 daNFMGJy4+MCRlsgIMTd8h4VrMtpTL7Y0WURcB0X1r4PwJSy04331fdTc9WPc94FB4
+	 NjqZf+R1TRu6A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Eric Biggers <ebiggers@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Andrey Albershteyn <aalbersh@kernel.org>,
+Cc: Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] fsverity: Hold inode lock while building the Merkle tree
-Date: Sat, 19 Dec 2026 11:47:50 -0500
-Message-ID: <20261219164707.4052115-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/2] s390/ap: Rename mutex ap_perms_mutex to ap_attr_mutex
+Date: Sat, 19 Dec 2026 11:56:41 -0500
+Message-ID: <20261219165632.186137-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121935-cartridge-refund-9a63@gregkh>
-References: <2026121935-cartridge-refund-9a63@gregkh>
+In-Reply-To: <2026121945-hammock-neuter-67c7@gregkh>
+References: <2026121945-hammock-neuter-67c7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,270 +62,448 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Eric Biggers <ebiggers@kernel.org>
+From: Harald Freudenberger <freude@linux.ibm.com>
 
-[ Upstream commit dd909128b1cd7866516c8e1874f849d2d441a0bb ]
+[ Upstream commit 8babcc2b6a75d1eced723a78cb67b3ff6abac8b0 ]
 
-FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
-relying on deny_write_access() to keep the file from changing.
+The mutex ap_perms_mutex was already used not only for protection
+of the struct ap_perms ap_perms variable but also for an consistent
+update of the AP bus sysfs attributes apmask and aqmask.
 
-However, that doesn't exclude operations that take i_rwsem without
-needing a writable fd.  Some of these are available to the file owner
-(or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
-file) and interfere with enabling verity:
+So rename this mutex to ap_attr_mutex which better reflects the
+current use. This is also a preparation for an upcoming patch which
+will use this mutex to lock updates on a new sysfs attribute.
 
-- On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
-  indirect block mapping.  Yet, enabling verity still completes.  The
-  next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
-  remount the filesystem read-only or panic.
-
-- On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
-  that has no blocks allocated yet.  That flips its compression or
-  pinning state while the Merkle tree is being written.
-
-Also, ext4 and f2fs write the Merkle tree using buffered writes to the
-pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
-EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
-
-Fix this by holding i_rwsem from ->begin_enable_verity() through
-->end_enable_verity().
-
-Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
-btrfs, read the file data using filemap_read() instead of
-__kernel_read().  Note: a side effect is that these internal reads no
-longer generate fsnotify access events or count towards I/O stats.
-
-This reverses the original decision not to hold i_rwsem during the
-build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
-wait -- possibly long enough to trigger hung task warnings on very large
-files.  That risk is accepted: correctness requires the lock, and
-enabling verity is rare and normally done on files not otherwise in use.
-
-A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
-EBUSY, but rather waits on the lock (killably) then fails with EEXIST
-(or continues on, if the first call failed).  This breaks xfstest
-generic/572, which tests the EBUSY case and will need to be updated; it
-isn't known to break any real users.  The now-unreachable EBUSY checks
-in the filesystems will be removed by later commits.
-
-Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
-Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
-Cc: stable@vger.kernel.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
-Link: https://patch.msgid.link/20261209231745.53819-1-ebiggers@kernel.org
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
-[ sashal: Kept verity information directly on the inode instead of using the upstream hash table. ]
+Signed-off-by: Harald Freudenberger <freude@linux.ibm.com>
+Reviewed-by: Holger Dengler <dengler@linux.ibm.com>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Stable-dep-of: 1624c4127d3a ("s390/zcrypt: Put the opened zcdn device in zcrypt_release()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/filesystems/fsverity.rst |  8 ++-
- fs/verity/enable.c                     | 73 +++++++++++++++-----------
- include/linux/fsverity.h               |  9 ++--
- 3 files changed, 51 insertions(+), 39 deletions(-)
+ drivers/s390/crypto/ap_bus.c      | 40 +++++++++++++++-------------
+ drivers/s390/crypto/ap_bus.h      |  2 +-
+ drivers/s390/crypto/vfio_ap_ops.c | 14 +++++-----
+ drivers/s390/crypto/zcrypt_api.c  | 44 +++++++++++++++----------------
+ 4 files changed, 52 insertions(+), 48 deletions(-)
 
-diff --git a/Documentation/filesystems/fsverity.rst b/Documentation/filesystems/fsverity.rst
-index fd17bbf5795c9..94af323884050 100644
---- a/Documentation/filesystems/fsverity.rst
-+++ b/Documentation/filesystems/fsverity.rst
-@@ -153,7 +153,12 @@ FS_IOC_ENABLE_VERITY causes the filesystem to build a Merkle tree for
- the file and persist it to a filesystem-specific location associated
- with the file, then mark the file as a verity file.  This ioctl may
- take a long time to execute on large files, and it is interruptible by
--fatal signals.
-+fatal signals.  The inode lock is held for the duration, so other
-+operations on the file that need it (e.g. chmod, chown, unlink, and
-+direct I/O reads) will wait until the ioctl finishes.  This includes a
-+concurrent FS_IOC_ENABLE_VERITY on the same file, which waits and then
-+fails with EEXIST if the first one succeeded.  (Older kernels instead
-+fail immediately with EBUSY in this case.)
+diff --git a/drivers/s390/crypto/ap_bus.c b/drivers/s390/crypto/ap_bus.c
+index 5ed62f46b3648..5b1ad1959ab46 100644
+--- a/drivers/s390/crypto/ap_bus.c
++++ b/drivers/s390/crypto/ap_bus.c
+@@ -84,8 +84,12 @@ DEFINE_SPINLOCK(ap_queues_lock);
+ /* Default permissions (ioctl, card and domain masking) */
+ struct ap_perms ap_perms;
+ EXPORT_SYMBOL(ap_perms);
+-DEFINE_MUTEX(ap_perms_mutex);
+-EXPORT_SYMBOL(ap_perms_mutex);
++/*
++ * Mutex for consistent read and write of the ap_perms struct
++ * and the ap bus sysfs attributes apmask and aqmask.
++ */
++DEFINE_MUTEX(ap_attr_mutex);
++EXPORT_SYMBOL(ap_attr_mutex);
  
- FS_IOC_ENABLE_VERITY checks for write access to the inode.  However,
- it must be executed on an O_RDONLY file descriptor and no processes
-@@ -172,7 +177,6 @@ FS_IOC_ENABLE_VERITY can fail with the following errors:
- - ``EACCES``: the process does not have write access to the file
- - ``EBADF``: the file descriptor is not open for reading
- - ``EBADMSG``: the builtin signature is malformed
--- ``EBUSY``: this ioctl is already running on the file
- - ``EEXIST``: the file already has verity enabled
- - ``EFAULT``: the caller provided inaccessible memory
- - ``EFBIG``: the file is too large to enable verity on
-diff --git a/fs/verity/enable.c b/fs/verity/enable.c
-index 05fbcae57e5db..736eb25bb8b52 100644
---- a/fs/verity/enable.c
-+++ b/fs/verity/enable.c
-@@ -11,6 +11,7 @@
- #include <linux/mount.h>
- #include <linux/sched/signal.h>
- #include <linux/uaccess.h>
-+#include <linux/uio.h>
+ /* # of bindings complete since init */
+ static atomic64_t ap_bindings_complete_count = ATOMIC64_INIT(0);
+@@ -853,10 +857,10 @@ static int __ap_revise_reserved(struct device *dev, void *dummy)
+ 	if (is_queue_dev(dev)) {
+ 		card = AP_QID_CARD(to_ap_queue(dev)->qid);
+ 		queue = AP_QID_QUEUE(to_ap_queue(dev)->qid);
+-		mutex_lock(&ap_perms_mutex);
++		mutex_lock(&ap_attr_mutex);
+ 		devres = test_bit_inv(card, ap_perms.apm) &&
+ 			test_bit_inv(queue, ap_perms.aqm);
+-		mutex_unlock(&ap_perms_mutex);
++		mutex_unlock(&ap_attr_mutex);
+ 		drvres = to_ap_drv(dev->driver)->flags
+ 			& AP_DRIVER_FLAG_DEFAULT;
+ 		if (!!devres != !!drvres) {
+@@ -882,7 +886,7 @@ static void ap_bus_revise_bindings(void)
+  * @card: the APID of the adapter card to check
+  * @queue: the APQI of the queue to check
+  *
+- * Note: the ap_perms_mutex must be locked by the caller of this function.
++ * Note: the ap_attr_mutex must be locked by the caller of this function.
+  *
+  * Return: an int specifying whether the AP adapter is reserved for the host (1)
+  *	   or not (0).
+@@ -909,7 +913,7 @@ EXPORT_SYMBOL(ap_owned_by_def_drv);
+  * @apm: a bitmap specifying a set of APIDs comprising the APQNs to check
+  * @aqm: a bitmap specifying a set of APQIs comprising the APQNs to check
+  *
+- * Note: the ap_perms_mutex must be locked by the caller of this function.
++ * Note: the ap_attr_mutex must be locked by the caller of this function.
+  *
+  * Return: an int specifying whether each APQN is reserved for the host (1) or
+  *	   not (0)
+@@ -949,10 +953,10 @@ static int ap_device_probe(struct device *dev)
+ 		 */
+ 		card = AP_QID_CARD(to_ap_queue(dev)->qid);
+ 		queue = AP_QID_QUEUE(to_ap_queue(dev)->qid);
+-		mutex_lock(&ap_perms_mutex);
++		mutex_lock(&ap_attr_mutex);
+ 		devres = test_bit_inv(card, ap_perms.apm) &&
+ 			test_bit_inv(queue, ap_perms.aqm);
+-		mutex_unlock(&ap_perms_mutex);
++		mutex_unlock(&ap_attr_mutex);
+ 		drvres = ap_drv->flags & AP_DRIVER_FLAG_DEFAULT;
+ 		if (!!devres != !!drvres)
+ 			goto out;
+@@ -1435,12 +1439,12 @@ static ssize_t apmask_show(const struct bus_type *bus, char *buf)
+ {
+ 	int rc;
  
- struct block_buffer {
- 	u32 filled;
-@@ -26,8 +27,8 @@ static int hash_one_block(const struct merkle_tree_params *params,
+-	if (mutex_lock_interruptible(&ap_perms_mutex))
++	if (mutex_lock_interruptible(&ap_attr_mutex))
+ 		return -ERESTARTSYS;
+ 	rc = sysfs_emit(buf, "0x%016lx%016lx%016lx%016lx\n",
+ 			ap_perms.apm[0], ap_perms.apm[1],
+ 			ap_perms.apm[2], ap_perms.apm[3]);
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
  
- 	/*
- 	 * Safety check to prevent a buffer overflow in case of a filesystem bug
--	 * that allows the file size to change despite deny_write_access(), or a
--	 * bug in the Merkle tree logic itself
-+	 * that allows the file size to change despite deny_write_access() and
-+	 * i_rwsem being held, or a bug in the Merkle tree logic itself
- 	 */
- 	if (WARN_ON_ONCE(next->is_root_hash && next->filled != 0))
- 		return -EINVAL;
-@@ -104,13 +105,26 @@ static int build_merkle_tree(struct file *filp,
+ 	return rc;
+ }
+@@ -1497,7 +1501,7 @@ static ssize_t apmask_store(const struct bus_type *bus, const char *buf,
+ 	int rc, changes = 0;
+ 	DECLARE_BITMAP(newapm, AP_DEVICES);
  
- 	/* Hash each data block, also hashing the tree blocks as they fill up */
- 	for (offset = 0; offset < data_size; offset += params->block_size) {
-+		struct kvec iov;
-+		struct kiocb kiocb;
-+		struct iov_iter iter;
- 		ssize_t bytes_read;
--		loff_t pos = offset;
+-	if (mutex_lock_interruptible(&ap_perms_mutex))
++	if (mutex_lock_interruptible(&ap_attr_mutex))
+ 		return -ERESTARTSYS;
  
-+		/*
-+		 * Read directly from the pagecache.  We hold i_rwsem for write
-+		 * and some ->read_iter() implementations (e.g. O_DIRECT on
-+		 * ext4 and btrfs) take it for read.  Clear ki_flags so that
-+		 * IOCB_DIRECT etc. aren't inherited from @filp.
-+		 */
- 		buffers[-1].filled = min_t(u64, params->block_size,
- 					   data_size - offset);
--		bytes_read = __kernel_read(filp, buffers[-1].data,
--					   buffers[-1].filled, &pos);
-+		iov.iov_base = buffers[-1].data;
-+		iov.iov_len = buffers[-1].filled;
-+		init_sync_kiocb(&kiocb, filp);
-+		kiocb.ki_flags = 0;
-+		kiocb.ki_pos = offset;
-+		iov_iter_kvec(&iter, ITER_DEST, &iov, 1, iov.iov_len);
-+		bytes_read = filemap_read(&kiocb, &iter, 0);
- 		if (bytes_read < 0) {
- 			err = bytes_read;
- 			fsverity_err(inode, "Error %d reading file data", err);
-@@ -223,27 +237,25 @@ static int enable_verity(struct file *filp,
- 		goto out;
+ 	rc = ap_parse_bitmap_str(buf, ap_perms.apm, AP_DEVICES, newapm);
+@@ -1509,7 +1513,7 @@ static ssize_t apmask_store(const struct bus_type *bus, const char *buf,
+ 		rc = apmask_commit(newapm);
  
- 	/*
--	 * Start enabling verity on this file, serialized by the inode lock.
--	 * Fail if verity is already enabled or is already being enabled.
-+	 * Hold the inode lock continuously from ->begin_enable_verity() through
-+	 * ->end_enable_verity().  This serializes concurrent enables, and it
-+	 * excludes operations that deny_write_access() doesn't, i.e. ones that
-+	 * take i_rwsem but don't need a writable fd, such as FS_IOC_SETFLAGS.
-+	 * It's also required because ->write_merkle_tree_block() may do
-+	 * buffered writes to the pagecache.
- 	 */
--	inode_lock(inode);
--	if (IS_VERITY(inode))
--		err = -EEXIST;
--	else
--		err = vops->begin_enable_verity(filp);
--	inode_unlock(inode);
-+	err = inode_lock_killable(inode);
- 	if (err)
- 		goto out;
-+	if (IS_VERITY(inode)) {
-+		err = -EEXIST;
-+		goto out_unlock;
-+	}
-+	err = vops->begin_enable_verity(filp);
-+	if (err)
-+		goto out_unlock;
+ done:
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 	if (rc)
+ 		return rc;
  
--	/*
--	 * Build the Merkle tree.  Don't hold the inode lock during this, since
--	 * on huge files this may take a very long time and we don't want to
--	 * force unrelated syscalls like chown() to block forever.  We don't
--	 * need the inode lock here because deny_write_access() already prevents
--	 * the file from being written to or truncated, and we still serialize
--	 * ->begin_enable_verity() and ->end_enable_verity() using the inode
--	 * lock and only allow one process to be here at a time on a given file.
--	 */
-+	/* Build the Merkle tree. */
- 	BUILD_BUG_ON(sizeof(desc->root_hash) < FS_VERITY_MAX_DIGEST_SIZE);
- 	err = build_merkle_tree(filp, &params, desc->root_hash);
- 	if (err) {
-@@ -264,13 +276,8 @@ static int enable_verity(struct file *filp,
- 		goto rollback;
+@@ -1527,12 +1531,12 @@ static ssize_t aqmask_show(const struct bus_type *bus, char *buf)
+ {
+ 	int rc;
+ 
+-	if (mutex_lock_interruptible(&ap_perms_mutex))
++	if (mutex_lock_interruptible(&ap_attr_mutex))
+ 		return -ERESTARTSYS;
+ 	rc = sysfs_emit(buf, "0x%016lx%016lx%016lx%016lx\n",
+ 			ap_perms.aqm[0], ap_perms.aqm[1],
+ 			ap_perms.aqm[2], ap_perms.aqm[3]);
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 
+ 	return rc;
+ }
+@@ -1589,7 +1593,7 @@ static ssize_t aqmask_store(const struct bus_type *bus, const char *buf,
+ 	int rc, changes = 0;
+ 	DECLARE_BITMAP(newaqm, AP_DOMAINS);
+ 
+-	if (mutex_lock_interruptible(&ap_perms_mutex))
++	if (mutex_lock_interruptible(&ap_attr_mutex))
+ 		return -ERESTARTSYS;
+ 
+ 	rc = ap_parse_bitmap_str(buf, ap_perms.aqm, AP_DOMAINS, newaqm);
+@@ -1601,7 +1605,7 @@ static ssize_t aqmask_store(const struct bus_type *bus, const char *buf,
+ 		rc = aqmask_commit(newaqm);
+ 
+ done:
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -2463,14 +2467,14 @@ static void __init ap_perms_init(void)
+ 	if (apm_str) {
+ 		memset(&ap_perms.apm, 0, sizeof(ap_perms.apm));
+ 		ap_parse_mask_str(apm_str, ap_perms.apm, AP_DEVICES,
+-				  &ap_perms_mutex);
++				  &ap_attr_mutex);
  	}
  
--	/*
--	 * Tell the filesystem to finish enabling verity on the file.
--	 * Serialized with ->begin_enable_verity() by the inode lock.
--	 */
--	inode_lock(inode);
-+	/* Tell the filesystem to finish enabling verity on the file. */
- 	err = vops->end_enable_verity(filp, desc, desc_size, params.tree_size);
--	inode_unlock(inode);
- 	if (err) {
- 		fsverity_err(inode, "%ps() failed with err %d",
- 			     vops->end_enable_verity, err);
-@@ -287,7 +294,9 @@ static int enable_verity(struct file *filp,
- 		 * just after the filesystem has successfully enabled verity.
- 		 */
- 		fsverity_set_info(inode, vi);
--
-+	}
-+	inode_unlock(inode);
-+	if (!err) {
- 		/*
- 		 * Now that verity is enabled, report the signature (if any) to
- 		 * LSMs.  We tolerate that a process racing with this ioctl can
-@@ -302,8 +311,8 @@ static int enable_verity(struct file *filp,
- 	return err;
- 
- rollback:
--	inode_lock(inode);
- 	(void)vops->end_enable_verity(filp, NULL, 0, params.tree_size);
-+out_unlock:
- 	inode_unlock(inode);
- 	goto out;
+ 	/* aqm kernel parameter string */
+ 	if (aqm_str) {
+ 		memset(&ap_perms.aqm, 0, sizeof(ap_perms.aqm));
+ 		ap_parse_mask_str(aqm_str, ap_perms.aqm, AP_DOMAINS,
+-				  &ap_perms_mutex);
++				  &ap_attr_mutex);
+ 	}
  }
-@@ -354,8 +363,8 @@ int fsverity_ioctl_enable(struct file *filp, const void __user *uarg)
- 	if (err)
- 		return err;
- 	/*
--	 * __kernel_read() is used while building the Merkle tree.  So, we can't
--	 * allow file descriptors that were opened for ioctl access only, using
-+	 * We need to read the file data while building the Merkle tree, so
-+	 * reject file descriptors that were opened for ioctl access only using
- 	 * the special nonstandard access mode 3.  O_RDONLY only, please!
- 	 */
- 	if (!(filp->f_mode & FMODE_READ))
-diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
-index 86fb1708676ba..fc38da60f2d91 100644
---- a/include/linux/fsverity.h
-+++ b/include/linux/fsverity.h
-@@ -43,8 +43,7 @@ struct fsverity_operations {
- 	 * @filp: a readonly file descriptor for the file
- 	 *
- 	 * The filesystem must do any needed filesystem-specific preparations
--	 * for enabling verity, e.g. evicting inline data.  It also must return
--	 * -EBUSY if verity is already being enabled on the given file.
-+	 * for enabling verity, e.g. evicting inline data.
- 	 *
- 	 * i_rwsem is held for write.
- 	 *
-@@ -67,8 +66,8 @@ struct fsverity_operations {
- 	 * inode, e.g. setting a bit in the on-disk inode.  The filesystem is
- 	 * also responsible for setting the S_VERITY flag in the VFS inode.
- 	 *
--	 * i_rwsem is held for write, but it may have been dropped between
--	 * ->begin_enable_verity() and ->end_enable_verity().
-+	 * i_rwsem is held for write continuously from ->begin_enable_verity()
-+	 * through ->end_enable_verity().
- 	 *
- 	 * Return: 0 on success, -errno on failure
- 	 */
-@@ -122,7 +121,7 @@ struct fsverity_operations {
- 	 * @size: the Merkle tree block size (in bytes)
- 	 *
- 	 * This is only called between ->begin_enable_verity() and
--	 * ->end_enable_verity().
-+	 * ->end_enable_verity(), with i_rwsem held for write.
- 	 *
- 	 * Return: 0 on success, -errno on failure
- 	 */
+ 
+diff --git a/drivers/s390/crypto/ap_bus.h b/drivers/s390/crypto/ap_bus.h
+index 4b7ffa840563c..50ff20fd24c81 100644
+--- a/drivers/s390/crypto/ap_bus.h
++++ b/drivers/s390/crypto/ap_bus.h
+@@ -280,7 +280,7 @@ struct ap_perms {
+ };
+ 
+ extern struct ap_perms ap_perms;
+-extern struct mutex ap_perms_mutex;
++extern struct mutex ap_attr_mutex;
+ 
+ /*
+  * Get ap_queue device for this qid.
+diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
+index 6157d420916ad..ac09c84285c54 100644
+--- a/drivers/s390/crypto/vfio_ap_ops.c
++++ b/drivers/s390/crypto/vfio_ap_ops.c
+@@ -959,7 +959,7 @@ static int vfio_ap_mdev_verify_no_sharing(struct ap_matrix_mdev *assignee,
+  *
+  * Return: One of the following values:
+  * o the error returned from the ap_apqn_in_matrix_owned_by_def_drv() function,
+- *   most likely -EBUSY indicating the ap_perms_mutex lock is already held.
++ *   most likely -EBUSY indicating the ap_attr_mutex lock is already held.
+  * o EADDRNOTAVAIL if an APQN assigned to @matrix_mdev is reserved for the
+  *		   zcrypt default driver.
+  * o EADDRINUSE if an APQN assigned to @matrix_mdev is assigned to another mdev
+@@ -1070,7 +1070,7 @@ static ssize_t assign_adapter_store(struct device *dev,
+ 	DECLARE_BITMAP(apm_filtered, AP_DEVICES);
+ 	struct ap_matrix_mdev *matrix_mdev = dev_get_drvdata(dev);
+ 
+-	mutex_lock(&ap_perms_mutex);
++	mutex_lock(&ap_attr_mutex);
+ 	get_update_locks_for_mdev(matrix_mdev);
+ 
+ 	ret = kstrtoul(buf, 0, &apid);
+@@ -1105,7 +1105,7 @@ static ssize_t assign_adapter_store(struct device *dev,
+ 	ret = count;
+ done:
+ 	release_update_locks_for_mdev(matrix_mdev);
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 
+ 	return ret;
+ }
+@@ -1294,7 +1294,7 @@ static ssize_t assign_domain_store(struct device *dev,
+ 	DECLARE_BITMAP(apm_filtered, AP_DEVICES);
+ 	struct ap_matrix_mdev *matrix_mdev = dev_get_drvdata(dev);
+ 
+-	mutex_lock(&ap_perms_mutex);
++	mutex_lock(&ap_attr_mutex);
+ 	get_update_locks_for_mdev(matrix_mdev);
+ 
+ 	ret = kstrtoul(buf, 0, &apqi);
+@@ -1329,7 +1329,7 @@ static ssize_t assign_domain_store(struct device *dev,
+ 	ret = count;
+ done:
+ 	release_update_locks_for_mdev(matrix_mdev);
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 
+ 	return ret;
+ }
+@@ -1727,7 +1727,7 @@ static ssize_t ap_config_store(struct device *dev, struct device_attribute *attr
+ 		return -ENOMEM;
+ 	rest = newbuf;
+ 
+-	mutex_lock(&ap_perms_mutex);
++	mutex_lock(&ap_attr_mutex);
+ 	get_update_locks_for_mdev(matrix_mdev);
+ 
+ 	/* Save old state */
+@@ -1788,7 +1788,7 @@ static ssize_t ap_config_store(struct device *dev, struct device_attribute *attr
+ 	}
+ out:
+ 	release_update_locks_for_mdev(matrix_mdev);
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 	kfree(newbuf);
+ 	return rc;
+ }
+diff --git a/drivers/s390/crypto/zcrypt_api.c b/drivers/s390/crypto/zcrypt_api.c
+index 0ded84744b1ee..4491f3f2b9d25 100644
+--- a/drivers/s390/crypto/zcrypt_api.c
++++ b/drivers/s390/crypto/zcrypt_api.c
+@@ -158,7 +158,7 @@ static ssize_t ioctlmask_show(struct device *dev,
+ 	struct zcdn_device *zcdndev = to_zcdn_dev(dev);
+ 	int i, n;
+ 
+-	if (mutex_lock_interruptible(&ap_perms_mutex))
++	if (mutex_lock_interruptible(&ap_attr_mutex))
+ 		return -ERESTARTSYS;
+ 
+ 	n = sysfs_emit(buf, "0x");
+@@ -166,7 +166,7 @@ static ssize_t ioctlmask_show(struct device *dev,
+ 		n += sysfs_emit_at(buf, n, "%016lx", zcdndev->perms.ioctlm[i]);
+ 	n += sysfs_emit_at(buf, n, "\n");
+ 
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 
+ 	return n;
+ }
+@@ -179,7 +179,7 @@ static ssize_t ioctlmask_store(struct device *dev,
+ 	struct zcdn_device *zcdndev = to_zcdn_dev(dev);
+ 
+ 	rc = ap_parse_mask_str(buf, zcdndev->perms.ioctlm,
+-			       AP_IOCTLS, &ap_perms_mutex);
++			       AP_IOCTLS, &ap_attr_mutex);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -195,7 +195,7 @@ static ssize_t apmask_show(struct device *dev,
+ 	struct zcdn_device *zcdndev = to_zcdn_dev(dev);
+ 	int i, n;
+ 
+-	if (mutex_lock_interruptible(&ap_perms_mutex))
++	if (mutex_lock_interruptible(&ap_attr_mutex))
+ 		return -ERESTARTSYS;
+ 
+ 	n = sysfs_emit(buf, "0x");
+@@ -203,7 +203,7 @@ static ssize_t apmask_show(struct device *dev,
+ 		n += sysfs_emit_at(buf, n, "%016lx", zcdndev->perms.apm[i]);
+ 	n += sysfs_emit_at(buf, n, "\n");
+ 
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 
+ 	return n;
+ }
+@@ -216,7 +216,7 @@ static ssize_t apmask_store(struct device *dev,
+ 	struct zcdn_device *zcdndev = to_zcdn_dev(dev);
+ 
+ 	rc = ap_parse_mask_str(buf, zcdndev->perms.apm,
+-			       AP_DEVICES, &ap_perms_mutex);
++			       AP_DEVICES, &ap_attr_mutex);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -232,7 +232,7 @@ static ssize_t aqmask_show(struct device *dev,
+ 	struct zcdn_device *zcdndev = to_zcdn_dev(dev);
+ 	int i, n;
+ 
+-	if (mutex_lock_interruptible(&ap_perms_mutex))
++	if (mutex_lock_interruptible(&ap_attr_mutex))
+ 		return -ERESTARTSYS;
+ 
+ 	n = sysfs_emit(buf, "0x");
+@@ -240,7 +240,7 @@ static ssize_t aqmask_show(struct device *dev,
+ 		n += sysfs_emit_at(buf, n, "%016lx", zcdndev->perms.aqm[i]);
+ 	n += sysfs_emit_at(buf, n, "\n");
+ 
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 
+ 	return n;
+ }
+@@ -253,7 +253,7 @@ static ssize_t aqmask_store(struct device *dev,
+ 	struct zcdn_device *zcdndev = to_zcdn_dev(dev);
+ 
+ 	rc = ap_parse_mask_str(buf, zcdndev->perms.aqm,
+-			       AP_DOMAINS, &ap_perms_mutex);
++			       AP_DOMAINS, &ap_attr_mutex);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -269,7 +269,7 @@ static ssize_t admask_show(struct device *dev,
+ 	struct zcdn_device *zcdndev = to_zcdn_dev(dev);
+ 	int i, n;
+ 
+-	if (mutex_lock_interruptible(&ap_perms_mutex))
++	if (mutex_lock_interruptible(&ap_attr_mutex))
+ 		return -ERESTARTSYS;
+ 
+ 	n = sysfs_emit(buf, "0x");
+@@ -277,7 +277,7 @@ static ssize_t admask_show(struct device *dev,
+ 		n += sysfs_emit_at(buf, n, "%016lx", zcdndev->perms.adm[i]);
+ 	n += sysfs_emit_at(buf, n, "\n");
+ 
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 
+ 	return n;
+ }
+@@ -290,7 +290,7 @@ static ssize_t admask_store(struct device *dev,
+ 	struct zcdn_device *zcdndev = to_zcdn_dev(dev);
+ 
+ 	rc = ap_parse_mask_str(buf, zcdndev->perms.adm,
+-			       AP_DOMAINS, &ap_perms_mutex);
++			       AP_DOMAINS, &ap_attr_mutex);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -366,7 +366,7 @@ static int zcdn_create(const char *name)
+ 	int i, rc = 0;
+ 	struct zcdn_device *zcdndev;
+ 
+-	if (mutex_lock_interruptible(&ap_perms_mutex))
++	if (mutex_lock_interruptible(&ap_attr_mutex))
+ 		return -ERESTARTSYS;
+ 
+ 	/* check if device node with this name already exists */
+@@ -421,7 +421,7 @@ static int zcdn_create(const char *name)
+ 			__func__, MAJOR(devt), MINOR(devt));
+ 
+ unlockout:
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 	return rc;
+ }
+ 
+@@ -430,7 +430,7 @@ static int zcdn_destroy(const char *name)
+ 	int rc = 0;
+ 	struct zcdn_device *zcdndev;
+ 
+-	if (mutex_lock_interruptible(&ap_perms_mutex))
++	if (mutex_lock_interruptible(&ap_attr_mutex))
+ 		return -ERESTARTSYS;
+ 
+ 	/* try to find this zcdn device */
+@@ -448,7 +448,7 @@ static int zcdn_destroy(const char *name)
+ 	device_unregister(&zcdndev->device);
+ 
+ unlockout:
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ 	return rc;
+ }
+ 
+@@ -458,7 +458,7 @@ static void zcdn_destroy_all(void)
+ 	dev_t devt;
+ 	struct zcdn_device *zcdndev;
+ 
+-	mutex_lock(&ap_perms_mutex);
++	mutex_lock(&ap_attr_mutex);
+ 	for (i = 0; i < ZCRYPT_MAX_MINOR_NODES; i++) {
+ 		devt = MKDEV(MAJOR(zcrypt_devt), MINOR(zcrypt_devt) + i);
+ 		zcdndev = find_zcdndev_by_devt(devt);
+@@ -467,7 +467,7 @@ static void zcdn_destroy_all(void)
+ 			device_unregister(&zcdndev->device);
+ 		}
+ 	}
+-	mutex_unlock(&ap_perms_mutex);
++	mutex_unlock(&ap_attr_mutex);
+ }
+ 
+ /*
+@@ -504,11 +504,11 @@ static int zcrypt_open(struct inode *inode, struct file *filp)
+ 	if (filp->f_inode->i_cdev == &zcrypt_cdev) {
+ 		struct zcdn_device *zcdndev;
+ 
+-		if (mutex_lock_interruptible(&ap_perms_mutex))
++		if (mutex_lock_interruptible(&ap_attr_mutex))
+ 			return -ERESTARTSYS;
+ 		zcdndev = find_zcdndev_by_devt(filp->f_inode->i_rdev);
+ 		/* find returns a reference, no get_device() needed */
+-		mutex_unlock(&ap_perms_mutex);
++		mutex_unlock(&ap_attr_mutex);
+ 		if (zcdndev)
+ 			perms = &zcdndev->perms;
+ 	}
+@@ -528,9 +528,9 @@ static int zcrypt_release(struct inode *inode, struct file *filp)
+ 	if (filp->f_inode->i_cdev == &zcrypt_cdev) {
+ 		struct zcdn_device *zcdndev;
+ 
+-		mutex_lock(&ap_perms_mutex);
++		mutex_lock(&ap_attr_mutex);
+ 		zcdndev = find_zcdndev_by_devt(filp->f_inode->i_rdev);
+-		mutex_unlock(&ap_perms_mutex);
++		mutex_unlock(&ap_attr_mutex);
+ 		if (zcdndev) {
+ 			/* 2 puts here: one for find, one for open */
+ 			put_device(&zcdndev->device);
 -- 
 2.53.0
 
