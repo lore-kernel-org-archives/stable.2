@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797657222;
-	b=emBzDavPjvbic6YifZkyQC28BvgXW3o/gFjuxRhohsqTH3nIEl0KMS1sOp2bHIDA10Ly
-	 FQ3Y/seGJ6ystdgpdMEEbE2O8rSNFVfo2BvIcASHgDmkXYTsT5Z3P7ClcX9rkxga9om2j
-	 bcvH6XLlNOkhMJOmmwrlZ47SaUC3qt0uNlgBN9iuohNJR95IaKhRxBILMcn3KFP2iW5Pn
-	 gUaY7hsSLMB6J/fyKh/ob7/djqCMHKvZ/mzzYiOErIEybBBAsjYIOAYqxN1j1NcEh9V2f
-	 vNEnl+IHuAiJVKzAPM3dMijXbCbiH+xWzmEHEk2QJDozTnCjXhCKoa5DTeA+ixWIc+A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797657222;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ji6AZ0Ts8y49fVfhz8SfsfmaqEsMf7hd5dswiGZfGUQ=;
-	b=kI9wGpWTSSHNtqWj1VIVs0Oneo7mbS13cXuke/LET7uE6gIWxM8HshQfDnehfeIiwEQu
-	 gu9VtZFpKulJeP0io/U6amFfecSvzuPc2X9DCZ+07sZoVx95WxANNSXs6vWJqcEzSbzsX
-	 qsQ0zKSthRn54FXJwQ6jcyloXjdZDDQuPBpOSV6psmIWlsbbRTuUh2obfti2chVrmhoQh
-	 a4GMNJtHZKZefYwBeS6a8Q6OAHtShDMb0gguxcUtwuC+jXoeA8mDWN+furtuStoioWyrF
-	 rYreIpw9eQOdJWtX8c5JY9gt5jdoC1Z4++nadOoJV7c7ZnDXnawYW7/aVytGOIHFcoQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zgkyt60W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF17606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 05:13:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zgkyt60W
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797657222;
-	b=g4PitNHyjlXgYTdyhni/hLAnIcBAZEJfeDLXtL3c1UHU/wIaHcpvIiaUpXK1SREnD4ww
-	 xNk/Ke1pcTSQU9Nin0fWw+57lm5qFyqjwXrFwwH7NLrOU1spvyTyKylB6GjYaUsIu1KQ8
-	 HcPZz8bSPk1Lp7Ns7OjsK0iLdNar13AoGYm7+IPtFf/qytOc4s+6Jgo23dKsqxsypJXN7
-	 XpE9o39NiZOy31OOKh9QPCXcB8VgvjsxrMzZ8CcnmXgQNZLFg0cXFd5B6EIYpJajqVyTg
-	 NqpKsDYExANXTbrEb2oUKcDrbdjSEm6Ghfp6IqI4K9sEYq9P8xhet+9Y1qiZ1QAkOTw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797657222;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797658027;
+	b=v2/3CZkHqODH9JNXVNExQb1dQMBNJllJfq5FFVKjerXSojsbHX2CDxQZ1hHhgOT5eSDo
+	 ZiDzi57Lifm3dahDanOKvam4E+dqkBrDwpCTQh8SxPoHoulaQ5DTJj/CV/80BBh15gWNv
+	 kHHOStvRbT6fdO6h9A3tTp7uvb3gB3KVYnqPkd0vJYCCrt8MrtFDmxseYAaPXrM4VnRCd
+	 bHfS1XSUsrjejcH9DQmzfrJ0AwXZkwTYDazKpp7ACYWyC3FvSNZ2QafeqsKIBRjciJwv9
+	 /+cEncQMRl9dvhWi5cMApnmKuo7gQmV5yGiBraYpKQ7QSVm1NNKRHNqnrFAnBhoHl3w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797658027;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ji6AZ0Ts8y49fVfhz8SfsfmaqEsMf7hd5dswiGZfGUQ=;
-	b=E+PKyX4D7OiOYSY46Z+GXWuFRODj8U5n6vlS1xFNAwHAPwiRzkpO3aBp+ojvjHf+9ohq
-	 HnOJS+l6V6G8mHgby48+MXA0Hhwjc9yZdESiJkumIWvS+bwPmk7O3ieeBDzxycnSUnZ3T
-	 JFMPvE/t03SCSBXD0IBPh1px2YYPwlbpBx9jpk6BfwiWFBmTfayde0nFtbN5PxGxJAbYb
-	 DG/1aohyZPWFUEAOEXAohSJA9mSXrNvzvTAqD47J6SE62s3lY5oPJsAFCcIu9iiXpYsnz
-	 jpXcDTD/RGgyyk6RAvvDVNZwX1VUsr1Rveh7ojhO1SVFOGHzSFafsSP6sq1CTo+twHQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 X-Developer-Signature:X-Developer-Key;
+	bh=tePvkPJ2zb+CccFl4abZwqhmqc/448TCY7QgH1nyPuI=;
+	b=puSwy9ilCLrr9+V9ZDmy9ojQLIWDAf2Rl0e3Ug/DvV3+kHsGFIGUynx67Hjtt6v0sCg3
+	 at7WwnYLhKNff+cdmBHmIVi104lU+NakH04Ch2/fHIBx3pQ5+8ZcbCJ1SJc+BRG7LNVKR
+	 WattZMK8rYMnRcAajqXOLmB7JpDXIokoD09CDjXblSEJE1sUFcA9Q2Xa+os67z3MDfAHY
+	 Pmg4W8/MOe8vddYweIp5EWrAZVs4Wf5CeWNIoWMoXcttCpKNI8T0lCUOFjbadNbX4VuQh
+	 +jGVclMOKXbHqnbdfTAby57I2SJigkd8LXz1hGlFGWSj5VK4CUo7OwV0iq5EDeOiXVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RO4qhvjy;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5E89A1F000D9;
-	Sat, 19 Dec 2026 05:13:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797657222;
-	bh=Ji6AZ0Ts8y49fVfhz8SfsfmaqEsMf7hd5dswiGZfGUQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Zgkyt60WiHIome+dh3STC1DUzzfaY4H+8zZed0j04RM8gZH2XIHbFurBqU6V8y50T
-	 92mcWCQZmuYyRnqQ++H5NDcUqbr2STPzCDqpX06C9g4qJXuCXPSIo/LmVPA7MrFK/Q
-	 tcRyUuSVPDQgUZjGfXbivk0F+pcgVTXceVuavz9rooS512vhdrTbJJDnY6yqt3xWzp
-	 n2xOTKu57ilw2hLDUwrxi5jHpp/NSzltgWpPPH6S5GkM0/AdgottlrqLNsQ8ZpZ7fT
-	 LH7sNGhvtZwXSUXJzvpwD4QZUDOGbpCOkfmTdAv/pPU8SoVbDHTAJHYRjcSPLNZBSL
-	 EMZXNmyJrVW+w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D0F7A556D2;
-	Sat, 19 Dec 2026 05:13:40 +0000 (UTC)
-From: Sihyeon Park via B4 Relay <devnull+me.7xz.dev@kernel.org>
-Date: Sat, 19 Dec 2026 14:13:22 +0900
-Subject: [PATCH v2] nvmet: tie I/O queues to the admin queue's
- authentication
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E31606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 05:27:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54E31606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RO4qhvjy
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8643e3f135bso551880a34.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 21:27:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797658025; x=1798262825; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tePvkPJ2zb+CccFl4abZwqhmqc/448TCY7QgH1nyPuI=;
+        b=RO4qhvjyMXMAHN7/nnB4iQUgy/hpJst6mzU9OwA7qh8leCXa6/FR8BImrJaOwhqqsL
+         YP0NOqG1vdomfuUhN/WCjsQYglui0wgk7/V9fuGDEI+aJToDUDisrXlOAej1lFwxyxEC
+         rEyw37zZ3mwETJ5dy+LXBjF+aJvtZVaDloTjVn8Ov7JROi6Ae9iJF7Ui7ptQFg1QLFqt
+         coHyLIk9+F30Bb8pCoqaNhD0GsRzwmKcxemfsnCyD2/Vxk1aADhoDtwcKSCu8Rq/LG/D
+         XJtZUS6UiNFA6N9q6akiZCTSySIJXKGKT+83YVeRCw1fQ/QpaxwynBs/A5xbdAQDHZFz
+         hTAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797658025; x=1798262825;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=tePvkPJ2zb+CccFl4abZwqhmqc/448TCY7QgH1nyPuI=;
+        b=yOpfyFRBVA6U4exmEExWXMfW1rdO2qGM5FviqeSy87C64AYh7IQCZtBGgQ8jkB62KM
+         aqRT42ai3H1qetedTN9eA4Hza4qrxmWtNHJn9ejQk37fUhX/lBMbHFiO7Apffj+2lW5v
+         zWQN/2yoBVHqGyKEZ81FgTbruXiAJb31PD94v37vx7g906WwqcDhLHdFFbvFk+sK7DSm
+         tyQWTXB0qbkNRvvkXFP0OxoungfA8GAvcbRyboTbdP7AhMBNhLmbGA2E2j+7SCxDeKXj
+         4QyOwDiGundEeFm+paxxesRPHSDAXcestd272vj4DYUfz2dbIYccQ1DsPF118gw6stqV
+         AruA==
+X-Forwarded-Encrypted: i=1; AL+hErGsGILIGMKJn3+4QScNMlrlwUCq1j4V8PF7QQNdox47qySMClbUtFZYVcFPtUeVTZgkwIbVbRc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGotez/6RjM5X7cM6Duy5sCMAqSMKcElzFBy+oH3u/4UE+JvFkx
+	pz/WccweavMBMsZvZd94zbdWUuBIESKbq5ogBydeK9o0zMZojzGid2dR
+X-Gm-Gg: AZFdTZdzv2HnY/cma31lIz/pdXruihFoUz9tRsP5mlr+KLC+AXHIKl7EMMbbIdol4Zs
+	cCdsSO1udz0xBMM2R8cgxjYnrfV7BDBiX2CqIp9ElR081zMBCATsIX41nhGC6UjQwT+QViJhKWY
+	TntxqLDQJLv1FT/aAExjFA2BmnPhAGXqapAHWmI0WJyo3FinYPZY+7hqC6Q9/qrNCpuKDeeLQeT
+	IPIAoxpcsyDiISl+yLuOy/xloe+pnoI9NdyJMXlMW6P3U4owuPUmzoqGdeep7xluSR/Xgq2KzVQ
+	FrU0q12ObFqIwnpJlEQewuvTEVhP+9l5z/iDiyqwc6hwdka+EB04V/HWaaLERUcM4jpDVQSd9Na
+	CicdzW/3yS5F5bN/SNzpR87nxVBcZZB/FWoCNTOsFZiI2kUjled/XIBLh6jomZAMGlfjhQwfKqw
+	KEXI+70bOd6fQZJJPcyHfqETldubNgzUyMe3UbIBCYamSgASye6W7PomAUOSit8O6J2/0jEKYfN
+	bBPE1+revrwoV+RO+BtDCxkqWQvUgiQTII/G0v/FWz6VrNvCaPVfa+709KhBaowPFntHBf5qMiS
+	EZQjkOdkel3zNqG8U+ADk3mDM5tdNBaFNuSkZ/F1uDR2RQ==
+X-Received: by 2002:a05:6830:410d:b0:814:8259:781e with SMTP id 46e09a7af769-8664e44015dmr274062a34.1.1797658025176;
+        Fri, 18 Dec 2026 21:27:05 -0800 (PST)
+Received: from [192.168.18.164] ([2600:8804:5716:d800::3b6e])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d203532sm761027a34.23.2026.12.18.21.27.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 21:27:04 -0800 (PST)
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Date: Fri, 18 Dec 2026 23:26:59 -0600
+Subject: [PATCH] drm/imagination: Let running jobs finish before unmapping
+ on file close
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,163 +93,141 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-nvmet-io-connect-fix-v2-1-bb5736bd1105@7xz.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7RinaAFX3sOwoO0os7AlLWlQw
- t2tXMDle8l/f4XEUTjBtVohcpYkwRdQhwrsOPgno7jCoE5Kk6IWfX7xjBLQBu/ZzviQBWttanK
- mM9R0UKZT5KL37L0vPEqaQ3zvL5l+9k8wExKqgU1bk2Z7vtya5XN0nKHftu0LC3AWNbYAAAA=
-X-Change-ID: 20261218-nvmet-io-connect-fix-36b31db9b179
-To: Hannes Reinecke <hare@suse.de>, Christoph Hellwig <hch@lst.de>, 
- Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, 
- Keith Busch <kbusch@kernel.org>
-Cc: Hannes Reinecke <hare@kernel.org>, linux-nvme@lists.infradead.org, 
- stable@vger.kernel.org, Sihyeon Park <me@7xz.dev>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797657219; l=5659;
- i=me@7xz.dev; s=20261218; h=from:subject:message-id;
- bh=c2pnrs9qTCtUITnelHD8OWMBpLtrL+6ZyYsek6rOxAU=;
- b=Li1edQW5Oah39EeytMUB5dqYLLqTrjoNbE3wfxC9GcTJitrxXLI5WgTLtsMDHXbAcMA+xGZcA
- setXUxkuz+sDxyLY6s+rbyLylYAQ3L8NqpqnumtrwDP7fq7JHM/xcx1
-X-Developer-Key: i=me@7xz.dev; a=ed25519;
- pk=lYky2gsIcPW+uVpKPuhniUu5fxwShp/FaNs+A+fIzIQ=
-X-Endpoint-Received: by B4 Relay for me@7xz.dev/20261218 with auth_id=1924
-X-Original-From: Sihyeon Park <me@7xz.dev>
-Reply-To: me@7xz.dev
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-rbrue-sheldon-upstreaming-pvr-close-drain-v1-1-f4f3afa696de@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NUQqDMAwA0KuUfBtYCivaq4x9VJtpwLUlmTIQ7
+ y74LvAOMFZhg+gOUN7FpBaIjjoH05LKzCgZogP/8IGIPOqoG6MtvOZacGv2U05fKTO2XXFaqzF
+ mTVKw7wdKRGHw4Qmdg6b8kf99vd7neQF28SPkewAAAA==
+X-Change-ID: 20261112-rbrue-sheldon-upstreaming-pvr-close-drain-8891a1169265
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Frank Binns <frank.binns@imgtec.com>, Matt Coster <opensource@mtcoster.net>, 
+ Brendan King <brendan.king@imgtec.com>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Ryan Brue <ryanbrue.dev@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797658022; l=3980;
+ i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
+ bh=A/wXAQryzTaub8n1/G6EdtfPMB2l6jBowmcndv0PxA8=;
+ b=iMXD8QCWCzQ67uyAfEU4WSqo+McthjOit4IcA0buHVkrR0E1FlqAyl9TuXbkKf4CQfAZamzmB
+ AF4jjQtMPQZAh9oBqm/84IF8x4EXNQpA4PxTu7oewiljpbTL+RHU2Xb
+X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
+ pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 
-From: Sihyeon Park <me@7xz.dev>
+When a process exits with jobs still running,
+pvr_destroy_contexts_for_file() unmaps the memory they use. They fault,
+and the GPU reset that follows also kills other clients' jobs. Give them
+up to 500 ms to finish first.
 
-Since commit c91a20129185 ("nvmet-auth: authenticate on admin queue
-only") I/O queues do not run DH-HMAC-CHAP and rely on the admin queue
-having authenticated. nvmet_execute_io_connect() however attaches an I/O
-queue to an existing controller based only on the subsystem NQN, host NQN
-and controller ID from the Connect data, none of which is secret. Nothing
-ties the new queue to the connection that authenticated the admin queue,
-so a peer that does not hold the host's DH-HMAC-CHAP secret can add an
-I/O queue to an authenticated and enabled controller and access its
-namespaces.
-
-The same holds for controllers whose admin queue uses TLS, which
-includes secure channel concatenation: nvmet_setup_auth() skips
-DH-HMAC-CHAP on a TLS admin queue, and on a port that does not require
-TLS (which secure channel concatenation needs) an I/O queue Connect over
-plain TCP is accepted for such a controller.
-
-Record the admin queue's TLS PSK in the controller and accept an I/O
-queue Connect only over a connection using the same PSK, or using no TLS
-when the admin queue did not use TLS. I/O queues without TLS have to
-authenticate on their own again, as they did before that commit. I/O
-queues that use the admin queue's PSK keep relying on the admin queue's
-authentication, which secure channel concatenation needs because the
-host does not authenticate its I/O queues there.
-
-Tested in QEMU on v7.4-rc7 with a Linux host using DH-HMAC-CHAP and
-with a Linux host using secure channel concatenation: the hosts connect
-and do I/O as before, and an I/O queue Connect from a peer without the
-secret, or over plain TCP to a TLS controller, can no longer be used for
-I/O.
-
-This was found and fixed with AI assistance.
-
-Fixes: c91a20129185 ("nvmet-auth: authenticate on admin queue only")
-Fixes: fa2e0f8bbc68 ("nvmet-tcp: support secure channel concatenation")
+Fixes: b04ce1e718bd ("drm/imagination: Break an object reference loop")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sihyeon Park <me@7xz.dev>
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
-Changes in v2:
-- Set ctrl->admin_tls_keyid before the controller is added to
-  subsys->ctrls, so an I/O queue Connect cannot see it unset
-  (reported by Sashiko).
-- Link to v1: https://lore.kernel.org/r/20261218-nvmet-io-connect-fix-v1-1-2aeb8316ec45@7xz.dev
----
- drivers/nvme/target/auth.c        |  6 +++++-
- drivers/nvme/target/core.c        |  2 ++
- drivers/nvme/target/fabrics-cmd.c | 16 ++++++++++++----
- drivers/nvme/target/nvmet.h       |  1 +
- 4 files changed, 20 insertions(+), 5 deletions(-)
+When an application exits while the GPU is still working for it, the
+driver unmaps the memory of its running jobs. They fault, and the GPU
+reset that follows disturbs every other client too. This lets the jobs
+finish first, for at most 500 ms per closed file.
 
-diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-index a4a2a5cfd8..e1dba6338a 100644
---- a/drivers/nvme/target/auth.c
-+++ b/drivers/nvme/target/auth.c
-@@ -281,7 +281,11 @@ void nvmet_destroy_auth(struct nvmet_ctrl *ctrl)
- bool nvmet_check_auth_status(struct nvmet_req *req)
- {
- 	if (req->sq->ctrl->host_key) {
--		if (req->sq->qid > 0)
-+		/*
-+		 * An I/O queue that uses the admin queue's TLS PSK (checked at
-+		 * Connect time) relies on the admin queue's authentication.
-+		 */
-+		if (req->sq->qid > 0 && nvmet_queue_tls_keyid(req->sq))
- 			return true;
- 		if (!req->sq->authenticated)
- 			return false;
-diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-index e31d65228c..94c3991ea8 100644
---- a/drivers/nvme/target/core.c
-+++ b/drivers/nvme/target/core.c
-@@ -1681,6 +1681,8 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
- 	memcpy(ctrl->hostnqn, args->hostnqn, NVMF_NQN_SIZE);
- 	if (args->hostid)
- 		uuid_copy(&ctrl->hostid, args->hostid);
-+	/* Set before the controller can be found by I/O queue Connect */
-+	ctrl->admin_tls_keyid = nvmet_queue_tls_keyid(args->sq);
+Tested with clients that exit or are killed while rendering. On an Amazon
+Fire TV Stick (3rd generation, MT8695, GE8300) this caused 12 context
+resets in 15 runs before and none in 20 runs after. On an Amazon Fire HD
+10 (2017, MT8173, GX6250) it was 356 resets before and none after, in 15
+runs each.
+
+This patch was developed with the help of an LLM.
+---
+ drivers/gpu/drm/imagination/pvr_context.c | 46 +++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+
+diff --git a/drivers/gpu/drm/imagination/pvr_context.c b/drivers/gpu/drm/imagination/pvr_context.c
+index 406e0758e860..bcea56104a2b 100644
+--- a/drivers/gpu/drm/imagination/pvr_context.c
++++ b/drivers/gpu/drm/imagination/pvr_context.c
+@@ -19,7 +19,9 @@
+ #include <drm/drm_managed.h>
  
- 	kref_init(&ctrl->ref);
- 	ctrl->subsys = subsys;
-diff --git a/drivers/nvme/target/fabrics-cmd.c b/drivers/nvme/target/fabrics-cmd.c
-index 35d8c2abfc..43c13b36bc 100644
---- a/drivers/nvme/target/fabrics-cmd.c
-+++ b/drivers/nvme/target/fabrics-cmd.c
-@@ -253,10 +253,6 @@ static u32 nvmet_connect_result(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq)
- 	bool needs_auth = nvmet_has_auth(ctrl, sq);
- 	key_serial_t keyid = nvmet_queue_tls_keyid(sq);
+ #include <linux/bug.h>
++#include <linux/delay.h>
+ #include <linux/errno.h>
++#include <linux/jiffies.h>
+ #include <linux/kernel.h>
+ #include <linux/list.h>
+ #include <linux/sched.h>
+@@ -433,6 +435,44 @@ pvr_context_destroy(struct pvr_file *pvr_file, u32 handle)
+ 	return 0;
+ }
  
--	/* Do not authenticate I/O queues */
--	if (sq->qid)
--		needs_auth = false;
--
- 	if (keyid)
- 		pr_debug("%s: ctrl %d qid %d should %sauthenticate, tls psk %08x\n",
- 			 __func__, ctrl->cntlid, sq->qid,
-@@ -376,6 +372,18 @@ static void nvmet_execute_io_connect(struct nvmet_req *req)
- 		goto out;
- 	}
- 
-+	/*
-+	 * The Connect data only names the subsystem, the host NQN and the
-+	 * controller ID, none of which is secret. An I/O queue may only join
-+	 * a controller over the same secure channel as its admin queue.
-+	 */
-+	if (nvmet_queue_tls_keyid(req->sq) != ctrl->admin_tls_keyid) {
-+		pr_warn("ctrl %d qid %d: TLS PSK does not match the admin queue\n",
-+			ctrl->cntlid, qid);
-+		status = NVME_SC_CONNECT_INVALID_HOST | NVME_STATUS_DNR;
-+		goto out_ctrl_put;
++#define PVR_CONTEXT_CLOSE_TIMEOUT_MS 500
++
++static bool pvr_context_has_running_jobs(struct pvr_context *ctx)
++{
++	/* A hard reset has stopped its jobs. */
++	if (atomic_read(&ctx->faulty))
++		return false;
++
++	switch (ctx->type) {
++	case DRM_PVR_CTX_TYPE_RENDER:
++		return atomic_read(&ctx->queues.geometry->in_flight_job_count) ||
++		       atomic_read(&ctx->queues.fragment->in_flight_job_count);
++	case DRM_PVR_CTX_TYPE_COMPUTE:
++		return atomic_read(&ctx->queues.compute->in_flight_job_count);
++	case DRM_PVR_CTX_TYPE_TRANSFER_FRAG:
++		return atomic_read(&ctx->queues.transfer->in_flight_job_count);
 +	}
 +
- 	if (unlikely(qid > ctrl->max_qid)) {
- 		pr_warn("invalid queue id (%d)\n", qid);
- 		status = NVME_SC_CONNECT_INVALID_PARAM | NVME_STATUS_DNR;
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index e33884a81e..fd4f397c7a 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -308,6 +308,7 @@ struct nvmet_ctrl {
- 	struct nvme_error_slot	slots[NVMET_ERROR_LOG_SLOTS];
- 	bool			pi_support;
- 	bool			concat;
-+	key_serial_t		admin_tls_keyid;
- #ifdef CONFIG_NVME_TARGET_AUTH
- 	struct nvme_dhchap_key	*host_key;
- 	struct nvme_dhchap_key	*ctrl_key;
++	return false;
++}
++
++static bool pvr_file_has_running_jobs(struct pvr_file *pvr_file)
++{
++	struct pvr_device *pvr_dev = pvr_file->pvr_dev;
++	struct pvr_context *ctx;
++	bool running = false;
++
++	spin_lock(&pvr_dev->ctx_list_lock);
++	list_for_each_entry(ctx, &pvr_file->contexts, file_link) {
++		running = pvr_context_has_running_jobs(ctx);
++		if (running)
++			break;
++	}
++	spin_unlock(&pvr_dev->ctx_list_lock);
++
++	return running;
++}
++
+ /**
+  * pvr_destroy_contexts_for_file: Destroy any contexts associated with the given file
+  * @pvr_file: Pointer to pvr_file structure.
+@@ -442,6 +482,7 @@ pvr_context_destroy(struct pvr_file *pvr_file, u32 handle)
+  */
+ void pvr_destroy_contexts_for_file(struct pvr_file *pvr_file)
+ {
++	unsigned long timeout;
+ 	struct pvr_device *pvr_dev = pvr_file->pvr_dev;
+ 	struct pvr_context *ctx;
+ 	unsigned long handle;
+@@ -449,6 +490,11 @@ void pvr_destroy_contexts_for_file(struct pvr_file *pvr_file)
+ 	xa_for_each(&pvr_file->ctx_handles, handle, ctx)
+ 		pvr_context_destroy(pvr_file, handle);
+ 
++	/* Contexts can share a VM, so wait for all of them before unmapping. */
++	timeout = jiffies + msecs_to_jiffies(PVR_CONTEXT_CLOSE_TIMEOUT_MS);
++	while (pvr_file_has_running_jobs(pvr_file) && time_before(jiffies, timeout))
++		fsleep(USEC_PER_MSEC);
++
+ 	spin_lock(&pvr_dev->ctx_list_lock);
+ 	ctx = list_first_entry(&pvr_file->contexts, struct pvr_context, file_link);
+ 
 
 ---
-base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
-change-id: 20261218-nvmet-io-connect-fix-36b31db9b179
+base-commit: 91c6675cf1b62b61fcdf3f9c245857e1dbb7a135
+change-id: 20261112-rbrue-sheldon-upstreaming-pvr-close-drain-8891a1169265
 
 Best regards,
 -- 
-Sihyeon Park <me@7xz.dev>
-
+Ryan Brue <ryanbrue.dev@gmail.com>
 
