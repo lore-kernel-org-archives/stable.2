@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687499;
-	b=qnfycOX3moccRJCRN9+hNuDcQ3AHxHWfJUpnb+kCbUJyGe67Z2T38+7EdcvJz37v9ftt
-	 6b3KfKALUk1naOlF3DB2GNrOd/CI8OuXmWyDt5Yw6wQ8Nm6Qsngws9WnTM89PE4YIsa2m
-	 NknyKjS0/YpwKb+DmUyulJJpk04yHwD6E0qwC2n6K4MFniXhb5epk76gCzpZbA1L5YOcr
-	 Q+sMTxYHapyfJkA8dzdBn8vkLeNGj8tPUx3AOJzA0SCrMNHBTrkbZ2F//sLWGFQbMQO3G
-	 +j2bMv8RCzE8g5kdQcoZEaWAhjayojlF8CQ02DXizc/mN6xy9Z13aJR/aMcL9JeNYMw==
+	t=1797687503;
+	b=ohOgeenotGcJ13/jiAIPPs8EYJNazUFOdPDDStaaklWHGR3z9VeI3V2Ef0LBXckAVqui
+	 QiDWfMdYkO8FuIXononAhvbEaz5P+Qyq5t5uKg1AhKYWfzE+OeM/RYyZ9Wj4iKaauHEio
+	 m3iV7UHtfH/6EZQi0LmJ9xJcVjgLuXbJ85GdWPaAc4JX0oEvpZIKKMFKGet3GEJYD9z9y
+	 rnAeTExTl/4nI2LZPBB2eCBAEf3VlRVZc+pfapqo56UhA76SLC2OQ/LiYK3in3/EEyfE7
+	 fkC1UNVvhuOS2yZMkK6UMcwvtjRRxlCvkGR9tgcA9ki1ZwiA5+MV0MPxj5So+7rCkfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687503;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=28A1w1mae5HK/X9iROoCH9hoDJOL7udfpeLvjI3PDRE=;
-	b=gUncdt/3ctwQEQUBYTs/TYhFC/ju7x7g8jszVnlUy7A8HvwUDLnqbzwcKDVbj8SLRIgi
-	 QY5WCxoyMuoR9WdhZh6X2fdhhkVolS6X1KhytyQ10hJ9MqOdFzOQKIgntVDKITmdDzzqo
-	 BuizPSE/5lUaOT721NBmTneRZrOx+f6JqodjbqBVNxnDerwxwCjgHl05TRXZeBncbprCL
-	 f/OyLFiRy7sWhMBov2giggHq3nG44XbtXXf+Q6TG3HOPa7Vh6FrrD2i5Dc+K3qHZHRsfd
-	 QLgVqx0qnwT5Nd+4bRB/hmZ7qaj34e1xH9nqBAYbKPuqJ14xyo3Vihs4yCh6F/6vzoA==
+	bh=wllubyNl3opcHfg4vwXtYua1c06g+AhtZmOkbMJtHRA=;
+	b=Ojd/3zGhuwWHkgmRoEdp4iVdklQW+rGhUcvMU7puEh5xl/IO4AjZr+Sf6djz2tvRnlhW
+	 xLDqPJJozF1756b5/tdWSuikM759z4SFNaNNbySe1v3Rzup1izXgcuhXYuNJBNt62JJ1G
+	 +MaBrw5raTW50ZKR4049Bj8yJPxFNvQBh1N14XPQOzTO+WRBSY8FpIPoRhWFF24bSEibC
+	 gCKMLM+0nF53L1rWSXWgP0Wr2RWvTTtIZWedsre/dN9wDMEZRIpoMPVYXmR3WvPyTGAhs
+	 8E+LCWgGSNg+JF6bwkfTA6l5LHa8J5IUEmDHDZW12v8OsHcdocg8KnD8JpEwE8vgcsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SFGQf93g;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lGvGtOTR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE2E606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E0A606A333
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:38:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SFGQf93g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3203B1F000DA;
-	Sat, 19 Dec 2026 13:38:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lGvGtOTR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16BBC1F000D9;
+	Sat, 19 Dec 2026 13:38:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797687498;
-	bh=28A1w1mae5HK/X9iROoCH9hoDJOL7udfpeLvjI3PDRE=;
+	s=korg; t=1797687502;
+	bh=wllubyNl3opcHfg4vwXtYua1c06g+AhtZmOkbMJtHRA=;
 	h=Subject:To:Cc:From:Date;
-	b=SFGQf93gEXfLB3rzlmwluMJjoGUcgC5gcAu+jtRhvuOVnBFmICiKqfeISouEuJZAp
-	 aA6NBn+SLpJwGDazxchR34DuubevT3/vOVhN1yEF8PCyTBycxpBMroXH4MPzXlK8NT
-	 fJWH2Gps9bWQfkcOEADgH/8lJecvYIPQeREL6Zss=
-Subject: FAILED: patch "[PATCH] gpiolib: don't let -ENOTSUPP from GPIO drivers leak to" failed to apply to 6.12-stable tree
+	b=lGvGtOTRYJE6otpGQA7EqY5SGyot9umtDnVTR+7pbHdPdNn5511gUrx4VpBCFFLRT
+	 TyxRgzf2rogMo0VA4OPkOzzE6zQoWxIYavRrKU/ZW6Cc2qoxAQpOm/v3wXSRpn44h9
+	 aIYvWUqY2alsdyiUz7mHXjhN+V8DuUh31eCw4SDE=
+Subject: FAILED: patch "[PATCH] gpiolib: don't let -ENOTSUPP from GPIO drivers leak to" failed to apply to 6.6-stable tree
 To: bartosz.golaszewski@oss.qualcomm.com,linusw@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:34:21 +0100
-Message-ID: <2026121921-childlike-pushy-1289@gregkh>
+Date: Sat, 19 Dec 2026 14:34:36 +0100
+Message-ID: <2026121936-joyfully-divorcee-5a95@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 3dd6e974f19ac5b5503fb990daca848e2d9320af
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121921-childlike-pushy-1289@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121936-joyfully-divorcee-5a95@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
