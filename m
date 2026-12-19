@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688445;
-	b=AWHEopgamV/Jop8n00loE7x6SaTQdr3sJH9P4nNgkIDg+u2Byv5mAUQncBL5S4xdGbMZ
-	 74wIkGhHALdujIWW6ocMSQwQFyxTOd4pgMAwO0uBvU+nLnIjWHXa11VVag6qyBijfyyX9
-	 H+as6z1X7Jjg7rv+tYULHxEAeKFMITOCrfpwQusOvvLcRgaT7eiMs7llwsZXukb0g4k5y
-	 BIjAxBwrFUNqSNU3vJwyliPWsywbfYJwkZTaoAQDxAylby58l6eSGEBHhh5HqEYD32qWf
-	 +7jRItUtdgBG+yjmhT8EPol51HPCbAi36mG7UsbTtmaSBaNhtDY4vqOoNrpNjCoR57w==
+	t=1797688449;
+	b=pkGd6CG00ujVthIGoUchxceAM8pMF5ehS+lt6fYoh1Vq8JlPo+vvqDzNzHfTQKA0fb1t
+	 /SmI8lWIV8bUmeI9ZnxzChtdEG3a6f8c5CGaDwFEaNI/0iwLp7CN72u2szSnkRGkcH07q
+	 zfk4AkqRDPfNzg5D4VKDGSqdv2DbxEEoAgSFrXlgUEboqY4GrW5Sm8+cyLM998kwydQYR
+	 eVYMsS4RLTcW4HCsjESJZ3/xFOi7yzEgpO+KHMUp2zVK1tcPRExqGIB578AkksY0O40mu
+	 phvvuhB0wmWBbyUa9swpyo3V1niT5vP8AWVrt6yfrXWiU6qx7HtZ1CRG4kR2Qb9HXjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688449;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=B7szdYLAOP+edh5HFjmYlzYKxx9YupUC0yUi0t/QZrs=;
-	b=zlrLdVE5mm6eEDYPHOTPRX/NCm5dtop4jWrNVmCfTNCEe9DUucX7IxrhJjexdF/rNGgO
-	 KrvoJGxCouWPx5DolkAeuaSA8Xi1zC92wKyS7q2vQzz53nfPk1p9cbVhKLrjn1MUR3U5A
-	 X1gD/3iKns+OxNluF4wZSjAtDROkb62bApjyDbpnPE0GvEioe32vhW/QbrqJu3Q5x+BC7
-	 FsQnMykBL9efYFvmo686U2Xe08n23iVNuepsLHPYTuACPlVawb7Jt+VqSxPfky5Xfw3LY
-	 Km/8iYACFnMfJymej9xeOXDNjAeK4TzhdJxy3MRZdUbrWcjfUEK+pbIm/QgZAJ+H4Xw==
+	bh=CI03xFlrGHYrqZicKag4rdUwieGhhrC3XlwpvKOD8x4=;
+	b=Tj8s+8dfZFKWq4teu43zJGtmnHgJcMh1pOD0+zOdNNEdtXVW59S8iJKytST6mgC/hcKQ
+	 GZmbRa+jaksOlhxGyEAUY747UuTsKNh4KWGSfVCxWL3ezaefUxlD1/6Hbts/4bHPUgmTV
+	 uEr893NyLOpAY+xWOmAp7rfE3L2d5JZhtlmxBf/5QXllBHWztD5LvBb8tHRsT79AN7o/v
+	 Nxvd8f4WN13AwQPfHQ5gVcScwBzWPmFmT9b4xMR5Dz1zNehCmbLALrBFPJ51po2Iwvamp
+	 5hXdPy5beAeSPBOujEsVuzjXSoytUkxT2jMFF8iTN6MsW9sgqclzXxX60Fl7ttZIGRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iS6k3wvl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jy2G9+So;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C8A606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:54:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F613606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:54:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iS6k3wvl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6C101F000D9;
-	Sat, 19 Dec 2026 13:54:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jy2G9+So
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FF841F000D9;
+	Sat, 19 Dec 2026 13:54:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797688445;
-	bh=B7szdYLAOP+edh5HFjmYlzYKxx9YupUC0yUi0t/QZrs=;
+	s=korg; t=1797688449;
+	bh=CI03xFlrGHYrqZicKag4rdUwieGhhrC3XlwpvKOD8x4=;
 	h=Subject:To:Cc:From:Date;
-	b=iS6k3wvl+NbGiBZ/2v/asJ0LTCivvp5Nh7n7LwZtOttftDMgCtdzx8Tsylxv7/sZh
-	 48xR/Z/jYfS2K3+9RTidDqNGBO5DX5AUekPFjmr0UCob92QHNoX+Eksc3SafKLVnta
-	 OP25zr97OVXhF3PcomyLrj9kwvsByeR+IcLMKhSg=
-Subject: FAILED: patch "[PATCH] iomap: only poll direct I/O that is a single bio" failed to apply to 6.1-stable tree
-To: changfengnan@bytedance.com,brauner@kernel.org,hch@lst.de
+	b=jy2G9+SoD9ec2fFtRJoTgWQXHbxdX8nqdVxDh+7sWQlgJFwOJr3TNyNHqNyPwbkrT
+	 7wNSIz6LcafoRT+nMcAnUlUXfOUZgezhndvAS9QsugFtL7tjVRkMWpjCmQGRa9AoRc
+	 TPBg/QUJGBE637JvMn3IJCAaZ9vlOfAcQRE2hNVk=
+Subject: FAILED: patch "[PATCH] tcp: fix IPv4/IPv6 type confusion on receive" failed to apply to 6.18-stable tree
+To: juanagusnicco@gmail.com,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:44:02 +0100
-Message-ID: <2026121902-unveiling-canister-2803@gregkh>
+Date: Sat, 19 Dec 2026 14:44:49 +0100
+Message-ID: <2026121949-freestyle-wielder-23be@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x c71970a5af4a3fb8fb233a802215dc6da023663b
+git cherry-pick -x e84bb99b8176a962ac79f64540e25c23efbb72e5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121902-unveiling-canister-2803@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121949-freestyle-wielder-23be@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 thanks,
 
@@ -75,176 +75,119 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From c71970a5af4a3fb8fb233a802215dc6da023663b Mon Sep 17 00:00:00 2001
-From: Fengnan Chang <changfengnan@bytedance.com>
-Date: Wed, 2 Dec 2026 12:19:22 +0000
-Subject: [PATCH] iomap: only poll direct I/O that is a single bio
+From e84bb99b8176a962ac79f64540e25c23efbb72e5 Mon Sep 17 00:00:00 2001
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Date: Sun, 13 Dec 2026 01:54:47 -0500
+Subject: [PATCH] tcp: fix IPv4/IPv6 type confusion on receive
 
-An io_uring IOPOLL ring sets IOCB_HIPRI, and iomap marks a bio
-REQ_POLLED and stores it in iocb->private. A polled bio raises no
-interrupt, and the caller can only poll it after __iomap_dio_rw()
-returns. If __iomap_dio_rw() instead waits for the dio itself, nothing
-polls the bio and the I/O stalls until the request times out. NVMe then
-reaps the completion from its timeout handler, after 30 seconds by
-default.
+tcp_v6_early_demux() attaches the found socket's cached input route
+without checking its family. A v4-mapped socket caches an IPv4 route
+and is hashed by its IPv4 tuple, so an IPv6 packet from ::ffff:R to
+::ffff:L whose IPv6 hash collides with that hash gets the rtable and is
+passed to ip_local_deliver(). Later packets in the same receive list to
+that destination inherit the route through the route hint, so IPv4 code
+parses IPv6 headers chosen by the sender.
 
-__iomap_dio_rw() already does not poll sync kiocbs, and a mapping that
-needs completion work clears IOCB_HIPRI. But it can still wait for a
-dio that has a polled bio:
+A follower that IPv4 sees as the final ACK of an IPv4 handshake on a
+dual-stack listener creates an IPv6 child that ends up holding an IPv4
+route. Its next transmit reads rt6i_idev past the object and increments
+a per-CPU counter through the value read:
 
-- IOMAP_DIO_FORCE_WAIT: for example, an XFS unaligned write ending at
-  or past i_size (such as 512 bytes at offset 7680 of an 8 KiB file,
-  which needs neither completion work nor tail zeroing), or an ext4
-  unaligned write over a written block followed by an unwritten block.
-  The first bio is submitted as polled before the dio waits for it.
+  BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020
+  Read of size 8 at addr ff110000127e36d0 by task python3/265
 
-- A short I/O that sets wait_for_completion after submission: -EFAULT
-  with IOMAP_DIO_PARTIAL (gfs2) and -ENOTBLK (gfs2 and f2fs direct
-  writes to a hole). The bio for the first mapping may already be
-  polled.
+Two followers that IPv4 reassembles into a datagram shorter than the
+IPv6 transport offset make skb->len wrap: an ICMP port unreachable then
+quotes 511 bytes from past the received frame to an address the sender
+chooses. Others reach BUG() in __skb_pull() or a NULL pointer
+dereference in ipv6_dup_options().
 
-In addition, a non-extending sub-block write ending at an unaligned
-i_size does not set IOMAP_DIO_COMP_WORK, so iomap_dio_bio_iter()
-submits a second tail-zeroing bio via iomap_dio_zero() after the data
-bio. Clearing IOCB_HIPRI before the loop in that case keeps the rule
-simple and strict: a polled dio never submits more than one bio.
+The sender must be on the same link and find a colliding tuple. Without
+the hash keys that is about 2^32 candidates, and a half-open ICMPv6
+probe serves as an oracle that tests each one without completing a
+connection. Once a colliding tuple is found, a sender can use it as
+many times as they want.
 
-Move the single-bio polling check into iomap_dio_bio_iter_one(), keeping
-iomap_dio_zero() out of the polling path completely: only poll a bio
-that starts at iocb->ki_pos and carries all of iter->len, and only if
-!dio->wait_for_completion. Once that bio is submitted the iteration is
-done, so nothing can make __iomap_dio_rw() wait for it. Clear
-IOCB_HIPRI in iomap_dio_bio_iter() when a sub-block write at or beyond
-i_size will emit a tail-zeroing bio, initialize dio->wait_for_completion
-up front, and drop the now-redundant IOCB_HIPRI clears.
+A local user who can create a user namespace can skip the search: the
+order of /proc/net/tcp, /proc/net/tcp6 and the tcp_metrics dump gives
+away the keys of its own network namespace. That leak is out of the
+scope of this fix.
 
-Normal single-bio I/Os remain polled. Multi-mapping I/Os (such as
-fragmented files or reads whose initial mapped extent is followed by a
-hole or unmapped space past EOF) are no longer partially polled.
+tcp_v4_early_demux() can likewise attach an IPv6 route to an IPv4
+packet when ip6_dst_check() ignores the cookie.
 
-Reproduced with io_uring IOPOLL on null_blk with poll queues and on
-NVMe:
-- XFS: a 512-byte write at offset 7680 of an 8 KiB file
-  (IOMAP_DIO_FORCE_WAIT, single bio).
-- gfs2: an 8 KiB read of a file whose second block is a hole, into a
-  buffer whose second page is not faulted in (-EFAULT with
-  IOMAP_DIO_PARTIAL), and an 8 KiB write over a mapped block followed
-  by a hole (-ENOTBLK).
-- ext4: a 4 KiB write at offset 2 KiB over a written block followed by
-  an unwritten one (IOMAP_DIO_FORCE_WAIT), and a 512-byte overwrite at
-  offset 512 ending at an unaligned 1024-byte i_size (verified via
-  submit_bio kprobe that neither data nor tail-zeroing bio sets
-  REQ_POLLED).
-Each case completes in sub-millisecond latency without timeouts and
-reads back correctly. 4 KiB random read and write with io_uring IOPOLL
-on ext4 stay polled with unchanged IOPS, and xfstests (-g aio -g rw
--g io_uring) shows no regressions on ext4, XFS, or gfs2.
+Without early demux, the same packets still reach tcp_v6_rcv() when
+::ffff:L is routed locally, as with a transparent proxy's local ::/0
+table or in a user's own network namespace. The established lookup then
+hands them to the v4-mapped socket or its request: a backlogged segment
+is processed by tcp_v4_do_rcv(), and an ACK completing an IPv4 request
+takes the IPv6 branch of tcp_v6_syn_recv_sock().
 
-Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
+Fix early demux like commit 5636e6732056 ("udp: do not use a
+cross-family sk_rx_dst in early demux"): only use the cached route if
+its family matches the packet. Drop TCP segments with a v4-mapped source
+in tcp_v6_rcv(): tcp_v6_conn_request() already refuses them on a SYN,
+so no IPv6 connection can have such a peer.
+
+Fixes: 41063e9dd119 ("ipv4: Early TCP socket demux.")
+Fixes: c7109986db3c ("ipv6: Early TCP socket demux")
+Fixes: dcc32f4f183a ("ipv6: weaken the v4mapped source check")
 Cc: stable@vger.kernel.org
-Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
-Link: https://patch.msgid.link/20261202121922.1633960-1-changfengnan@bytedance.com
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Link: https://patch.msgid.link/20261213065447.56333-1-juanagusnicco@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index 1326cb0af0d3..84bc70163d60 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -64,16 +64,8 @@ static struct bio *iomap_dio_alloc_bio(const struct iomap_iter *iter,
- static void iomap_dio_submit_bio(const struct iomap_iter *iter,
- 		struct iomap_dio *dio, struct bio *bio, loff_t pos)
- {
--	struct kiocb *iocb = dio->iocb;
--
- 	atomic_inc(&dio->ref);
+diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
+index c74886b1f445..ab92dcfe4a30 100644
+--- a/net/ipv4/ip_input.c
++++ b/net/ipv4/ip_input.c
+@@ -354,8 +354,13 @@ static int tcp_v4_early_demux(struct sk_buff *skb)
+ 		if (sk_fullsock(sk)) {
+ 			struct dst_entry *dst = rcu_dereference(sk->sk_rx_dst);
  
--	/* Sync dio can't be polled reliably */
--	if ((iocb->ki_flags & IOCB_HIPRI) && !is_sync_kiocb(iocb)) {
--		bio->bi_opf |= REQ_POLLED;
--		WRITE_ONCE(iocb->private, bio);
--	}
--
- 	if (dio->dops && dio->dops->submit_io) {
- 		dio->dops->submit_io(iter, bio, pos);
- 		return;
-@@ -342,6 +334,7 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_iter *iter,
- 		struct iomap_dio *dio, loff_t pos, unsigned int alignment,
- 		blk_opf_t op)
- {
-+	struct kiocb *iocb = dio->iocb;
- 	unsigned int maxsize = iomap_max_bio_size(&iter->iomap);
- 	unsigned int nr_vecs;
- 	struct bio *bio;
-@@ -356,7 +349,7 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_iter *iter,
- 	fscrypt_set_bio_crypt_ctx(bio, iter->inode, pos, GFP_KERNEL);
- 	bio->bi_iter.bi_sector = iomap_sector(&iter->iomap, pos);
- 	bio->bi_write_hint = iter->inode->i_write_hint;
--	bio->bi_ioprio = dio->iocb->ki_ioprio;
-+	bio->bi_ioprio = iocb->ki_ioprio;
- 	bio->bi_private = dio;
- 	bio->bi_end_io = iomap_dio_bio_end_io;
+-			if (dst)
++			/* IPv6 sockets carry LOOPBACK4_IPV6 as their IPv4
++			 * addresses, so one can be found here with an IPv6 dst.
++			 */
++			if (dst && dst->ops->family == AF_INET)
+ 				dst = dst_check(dst, 0);
++			else
++				dst = NULL;
+ 			if (dst &&
+ 			    sk->sk_rx_dst_ifindex == skb->skb_iif)
+ 				skb_dst_set_noref(skb, dst);
+diff --git a/net/ipv6/ip6_input.c b/net/ipv6/ip6_input.c
+index 6dc1211eade6..1a448234685e 100644
+--- a/net/ipv6/ip6_input.c
++++ b/net/ipv6/ip6_input.c
+@@ -76,8 +76,11 @@ static void tcp_v6_early_demux(struct sk_buff *skb)
+ 		if (sk_fullsock(sk)) {
+ 			struct dst_entry *dst = rcu_dereference(sk->sk_rx_dst);
  
-@@ -386,10 +379,16 @@ static ssize_t iomap_dio_bio_iter_one(struct iomap_iter *iter,
- 		bio_set_pages_dirty(bio);
+-			if (dst)
++			/* An IPv6 socket can cache an IPv4 dst. */
++			if (dst && dst->ops->family == AF_INET6)
+ 				dst = dst_check(dst, sk->sk_rx_dst_cookie);
++			else
++				dst = NULL;
+ 			if (dst &&
+ 			    sk->sk_rx_dst_ifindex == skb->skb_iif)
+ 				skb_dst_set_noref(skb, dst);
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 4ffb91952f6c..2f13d4f0f511 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -1777,6 +1777,12 @@ INDIRECT_CALLABLE_SCOPE int tcp_v6_rcv(struct sk_buff *skb)
+ 	th = (const struct tcphdr *)skb->data;
+ 	hdr = ipv6_hdr(skb);
  
- 	/*
--	 * We can only poll for single bio I/Os.
-+	 * Only async bios can be polled, and polling is only supported
-+	 * for a single bio covering the entire request.  Once that bio
-+	 * is submitted the iteration is done, so a short I/O can't make
-+	 * __iomap_dio_rw() wait for it later.
- 	 */
--	if (iov_iter_count(dio->submit.iter))
--		dio->iocb->ki_flags &= ~IOCB_HIPRI;
-+	if ((iocb->ki_flags & IOCB_HIPRI) && !dio->wait_for_completion &&
-+	    pos == iocb->ki_pos && bio->bi_iter.bi_size == iter->len) {
-+		bio->bi_opf |= REQ_POLLED;
-+		WRITE_ONCE(iocb->private, bio);
++	if (unlikely(ipv6_addr_v4mapped(&hdr->saddr))) {
++		__IP6_INC_STATS(net, NULL, IPSTATS_MIB_INHDRERRORS);
++		drop_reason = SKB_DROP_REASON_IP_INHDR;
++		goto discard_it;
 +	}
- 	iomap_dio_submit_bio(iter, dio, bio, pos);
- 	return ret;
- 
-@@ -531,9 +530,14 @@ static int iomap_dio_bio_iter(struct iomap_iter *iter, struct iomap_dio *dio)
- 	/*
- 	 * The rules for polled IO completions follow the guidelines as the
- 	 * ones we set for inline and deferred completions. If none of those
--	 * are available for this IO, clear the polled flag.
-+	 * are available for this IO, or if a sub-block write at or beyond EOF
-+	 * will submit a tail-zeroing bio (matching the check below), clear the
-+	 * polled flag.
- 	 */
--	if (dio->flags & IOMAP_DIO_COMP_WORK)
-+	if ((dio->flags & IOMAP_DIO_COMP_WORK) ||
-+	    ((dio->flags & IOMAP_DIO_WRITE) &&
-+	     ((pos + length) & (fs_block_size - 1)) &&
-+	     pos + length >= i_size_read(inode)))
- 		dio->iocb->ki_flags &= ~IOCB_HIPRI;
- 
- 	if (need_zeroout) {
-@@ -729,6 +733,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	dio->error = 0;
- 	dio->flags = dio_flags & (IOMAP_DIO_FSBLOCK_ALIGNED | IOMAP_DIO_BOUNCE);
- 	dio->done_before = done_before;
-+	dio->wait_for_completion = wait_for_completion;
- 
- 	dio->submit.iter = iter;
- 	dio->submit.waiter = current;
-@@ -822,15 +827,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	inode_dio_begin(inode);
- 
- 	blk_start_plug(&plug);
--	while ((ret = iomap_iter(&iomi, next)) > 0) {
-+	while ((ret = iomap_iter(&iomi, next)) > 0)
- 		iomi.status = iomap_dio_iter(&iomi, dio);
- 
--		/*
--		 * We can only poll for single bio I/Os.
--		 */
--		iocb->ki_flags &= ~IOCB_HIPRI;
--	}
--
- 	blk_finish_plug(&plug);
- 
- 	/*
++
+ lookup:
+ 	sk = __inet6_lookup_skb(skb, __tcp_hdrlen(th),
+ 				th->source, th->dest, inet6_iif(skb), sdif,
 
