@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688680;
-	b=42RbrG0ZwphL1sbjJ/25ErQYO5hMQtAes/h81jNUiQLvxskm74o0ZB+v69jGPaueL11Q
-	 I8j6nsDZRsMr8WxdyG79O+ZpnJSVGOrSdYlaMVzaDyG5ca+DfXjg5TSfUWwnsRULwiJ8O
-	 9UH779P6OaytMAYcYH3vw+evT+9JDvvOQbHMxNERd+qfHnr70Ishx+8ZZYe1cEYDL7X04
-	 4t04vFbLhpo2w6jVNktzvV088/hN5aPFNkasZV9S1a/f7BTzDfeVjpYKuWZxkde2vgZQE
-	 qtIIZrKRxCq//GSTatRohFYmHT/Cdc6Tw5Vgx2koSiDFefXKjX7Y8PMa4q2G2u9vTJQ==
+	t=1797688683;
+	b=jyJ5RkwhdHQuidXAqEGbAPovpOK5/4wOdy8JAmd3XYyLx3QffSmZQWGNS9qAzdlVXQpw
+	 O+t0xCu2G+AE1Rtzvkf8rQHAdjtixEQNGmt3owPkYPcMqj5thb5vqTZLZZ4LVPndbY4kS
+	 hdaMmbcv55+e4EHwN4ZadtTWM4e76s7S/LgHjeMUwu4VnynaSotMAgFiAQXOHDwqElBuR
+	 +z0VmLrVGTcxcS0cmYHIjUd/HNmU/ory6nvjW1k4vFp3/zgK1lMDunjWf2Zci6QXbkoHi
+	 aIGCwH0+MP0jvwXiERz1wHaM7OXjxA7FgQuHaqo7tQyeeKj5A3Ime1fR8HXkAK2FT5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688683;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=s3baWQ6VIEtJUSOu+we6aTqErAhdaPDeTOcmBOB8UuU=;
-	b=z/6j/tnOPuh5fEyRtwQetADvfrJmdpfYLgld579LLv7zqzC7o95uYvn8zR6y3f/Vbr+r
-	 oyTwMa0g5XuukXCkzb+ms7MNcOZR/okKOr6/eNysjYkJFFbT6fDG1MGuQMm2hZcR1OwvI
-	 ticZninu/L+Mu3Wrwf7chmgvwd3WMK/wLwLXrjT5n7Rgo734mYyJC4aLv8G+JZj2WJKvW
-	 3GXk6YuvntOjofj1oCh2+2xaCXMK5FDZmjspwnr7wfiAva1rzbceKGZhPvw32Qjh+dpaL
-	 0LWgy98hFWJa40laNSgoTdLhskObdXsKagb6hvqHVdeqeLrJbS9GLiQQXH6HfiWpYfQ==
+	bh=vsmw5Xi82GO7CnCLPnoJBFPPfqjYypUU1FQrh5DHWE0=;
+	b=rOq99zAnXsLr4c+cMQ1SsCg9A/pcAhSJVpAquvK3/VC1VCl+1NtIh8hdBQeEPtpWxTZy
+	 9487u7o3vwpiZ1LQahZWIzEktU3TZ+4ItuSe6qzs1HFUR89hmwbbXAvYTRiuWiZRLa/ww
+	 suMvpnTQzRLWs6huxasEhSxQqe69Wuo4MEfrUkvOkUBNNlPcboDt+5fTSidVlf6vvdjvI
+	 uxVFs3lzvqerUfPO24rru6D2nt2q3JAw/OJ0iMByOoyfbuXYx9Wu+jhJgWpgh4qP8IWRk
+	 xb5n+Tm2Ov69M0Q1vwqDUVY53FFQLaunxgI9yK369wg7M/PbaVETP3euaFLkkn7MAcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FtVzcHxa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JvRF5wpA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DD23606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:58:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B6E606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:58:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FtVzcHxa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4006D1F000D9;
-	Sat, 19 Dec 2026 13:57:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JvRF5wpA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED7B61F000D9;
+	Sat, 19 Dec 2026 13:58:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797688680;
-	bh=s3baWQ6VIEtJUSOu+we6aTqErAhdaPDeTOcmBOB8UuU=;
+	s=korg; t=1797688683;
+	bh=vsmw5Xi82GO7CnCLPnoJBFPPfqjYypUU1FQrh5DHWE0=;
 	h=Subject:To:Cc:From:Date;
-	b=FtVzcHxacA9wD6ezNDAu8O0R6XSlkXyK3XZhOuP6kVuv7jlMCmH394izkcPhXnTD0
-	 blS+e+Fi9kY8pNw2/ioZw0fa7uY9n9CHt0as7el/BoEf3u/jFJDZLRY9b/LnzCU4hs
-	 UZDNDZFqhYzUVUqlPbETpeu7aOstuhpAxU4f1pcc=
-Subject: FAILED: patch "[PATCH] lkdtm/bugs: Remove volatile from element_count" failed to apply to 6.18-stable tree
+	b=JvRF5wpAg2iD8bheaVVU1RSZk0KOx7UjHp/prSb3FeaLHuVpAyR4bwm6J0YVJ6Vqq
+	 BlgOy+Mz+s2nXlcupFxTC4S5JUH0YbQ61e6Fl4Q9G6VTWeAiORfGEvizT4R37vKtxQ
+	 g/VNpI3nS/SlXuSrRrwaLTVA8lr+UC+jMejcNpGA=
+Subject: FAILED: patch "[PATCH] lkdtm/bugs: Remove volatile from element_count" failed to apply to 6.12-stable tree
 To: nathan@kernel.org,kees@kernel.org,lkp@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:45:54 +0100
-Message-ID: <2026121954-tactile-lethargic-4ecb@gregkh>
+Date: Sat, 19 Dec 2026 14:45:55 +0100
+Message-ID: <2026121954-stool-upswing-dc83@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 848eef0b4eda2ebe6dc44edcfdd225f97a016226
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121954-tactile-lethargic-4ecb@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121954-stool-upswing-dc83@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 thanks,
 
