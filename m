@@ -1,61 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656087;
-	b=076GpmNwmemOrrDMSJ1sR7n3dl4O3pRe8ZgcbbZjpym/7HchenSVaATG22WV6CssbsES
-	 ZwT73FUeFVY5B/31GC2w9I0LDWnnIxfLq7zhh2N7BA8cjCf7P8Pt8pKE1BQJmmtlrBzUl
-	 LLJm33hF+fY+gWjXUExtO88KjPcW4DO26UDD1cozu3Jy9gCvSTIspfnOFi0raoV6y2+vC
-	 B2wBOs6hETyhdNEw4oSSvidpNfsosvqva0MNp5Ob+/ipr2b95XEBEEbaI9Sxy3nIBJx2J
-	 lMpq1yPaB9WzJszzKKKKNGFHTH+FmwZtULQxAj2hayPOhK4ZV90fr3v7I1NcIe+hppg==
+	t=1797656178;
+	b=hBRf78CimqgTNA/FBtvVNt0q7b6/DsKejTw/QIk49k6hs1dG9J1yzVjpwzaO7LR3Sszm
+	 Md5gOdVOGtmUaqNbgWC/EYRkhBwqpx59T8Ssg1EBfyQ7aopOfy6fJ0ZlHk0/+zyTBljqz
+	 AXfSF9mHDYqEqq+xbEVb3wXKJeHO9H3braghJQ3RdKM/Yb3ZTuUI+m0WFUYJWRQ9X8Vv9
+	 iqjOWLH1+l+qTRoK89Nhlrr77CNKhnnsashT+PzrKRQXiLqewexEyVBgLJS9wlOY+t2d5
+	 GDXIxkKUVlzUTjUguh9N/Jvg02AZaDv2DPPM9mdoO1vkyzHF0E8yE7lp36vWqNpxyUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656087;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=Krdjg5uzW72caF01JLxhxLXgVo2ErHpXSfQbuXq0MX8/hKs9C2b2Dl1nmcl2dmHTTbwY
-	 +mxPbN5tzmhYi6de47qfZlobfa2tzoOTY2dmhjOwdQXTdOH8wSTg/y35D+1PfwblSMVFB
-	 WuQWBTY9GLQ26QZgefIXs+HBPriNTKtTj6TY9m/NRDLF6IYQL1DyJBT5fGLDioFgWpPyo
-	 OIGDQT3BsH8+iLzVM/it6p8Tb4uW1/ptNL3V7k/k0OOyXGqI2omCMFib0o2FP/PN/8oDc
-	 A15igl9CDhxL2YOg+Pl7Nd08VSDJaxumxFaFgSnbCymIWrs/dS6jUkSQLxXG8oIICoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656178;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=LkbslrcuimXUZu58kr/nwdDAhYy/vaujALT+ReeO6tk=;
+	b=azJ7jcdTE/iRNIlWDJq5ZEw3imfkIlC9f8rFSOj6oosJo1M3upAi5tw+aff5d2Psg4NN
+	 T9nBuOK5SL04FWLf3LLlHd5XNojBPq2wGAYXQ8W8Mq07Gu/SSiYEGs+5kJ8QRNwjrFv08
+	 19vZHB9OPm3pblxg8omSQUp2PvshBIzt2LgA5fYif+Q1k+kkpif2uP6MeGrtFmYbHHm/Z
+	 fcvFM5XPGI6zBQlkOr3TUlvzqd9URfNyhWpVVgPk5OLWoftMqYUUGqgDk76KQG+Fd19/k
+	 VC+qbCDtyiJ/usNWDHOxMquYwiNxE7VxCqlaKMdvOTyU8uF6OC0JVXq9NdU964Rxv2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0CelA8T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DC4606A32D;
-	Sat, 19 Dec 2026 04:54:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0CelA8T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3DC01F000D9;
-	Sat, 19 Dec 2026 04:54:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797656087;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P0CelA8TLduiE43SAF90KcYtEWNMi0AtRSn89HQ3V3qcrSwmtjRjf8+XMaalhClFz
-	 38z124pUEdQSL6z0AmQ4GQO7YWPGVxA3HzsvTSXsVONaeC26D6Z/oTVd21hDhkFD5K
-	 geQWgOotl1/k/vqycNl8DSbxZXWrOtq/tNZ0Y06bf89YmxdxX7pvWIzg7u93bfgGBu
-	 SkKlArIq1Ox7g/+GOPgofJUhJ7ychZCl0AtStc9FU2sfVn4gqUP1h1BpjF0fBPgumz
-	 gBZNx3z/TUnpAadRTGkQmRirMGNpaW4cTpNyCdT9fzO8kKR5KEgwcccSMcx11z45DI
-	 soa5WY+PQvPCw==
-From: netdev-bot+sinfo@kernel.org
-To: l1za0.sec@gmail.com
-Cc: cel@kernel.org, jlayton@kernel.org, trondmy@kernel.org, anna@kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- neil@brown.name, okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com,
- horms@kernel.org, yebin10@huawei.com, linux-nfs@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH] svcrdma: allow initialization when sysctl is disabled
-Date: Sat, 19 Dec 2026 04:54:46 +0000
-Message-ID: <179765608625.382735.7220328433113036104@kernel.org>
-In-Reply-To: <20261219044818.3929348-1-l1za0.sec@gmail.com>
-References: <20261219044818.3929348-1-l1za0.sec@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 49CA2606A32D;
+	Sat, 19 Dec 2026 04:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49CA2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from hust.edu.cn (unknown [172.16.0.52])
+	by app1 (Coremail) with UTF8SMTP id IAEQrMBmTkhmDiZrDsglAA--.40172S2;
+	Sat, 19 Dec 2026 12:56:06 +0800 (CST)
+Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
+	by gateway (Coremail) with SMTP id _____wAXEZljDiZrYUwOAA--.31934S2;
+	Sat, 19 Dec 2026 12:56:05 +0800 (CST)
+From: Quan Sun <m202672221@hust.edu.cn>
+To: briannorris@chromium.org,
+	srini@kernel.org,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org,
+	rafael@kernel.org,
+	ulfh@kernel.org,
+	dianders@chromium.org,
+	Quan Sun <m202672221@hust.edu.cn>,
+	stable@vger.kernel.org,
+	Lei Guo <M202572300@hust.edu.cn>
+Subject: [PATCH v2] ASoC: codecs: wsa884x: Avoid dev_get_regmap() in runtime PM callbacks
+Date: Sat, 19 Dec 2026 12:56:02 +0800
+Message-ID: <20261219045602.2833991-1-m202672221@hust.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,26 +62,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:IAEQrMBmTkhmDiZrDsglAA--.40172S2
+Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
+	u.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZF1fWFWUAw45AryxtF1xuFg_yoW5JFWxpr
+	WkWFWktrZ7Xry8Ar4Dtw1DZF1Yk393KF43Aw1vka10vwn0yw10vFy5ZFyFvFsY9rW5WFnF
+	v3Wjqa4rCF15tw7anT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUQEb7Iv0xC_tr1lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2kKe7AKxVWUAV
+	WUtwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AI
+	YIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VACjcxG62k0Y48FwI0_Gr
+	1j6F4UJwAv7VCjz48v1sIEY20_GFW3Jr1UJwAv7VCY1x0262k0Y48FwI0_Gr1j6F4UJwAm
+	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2
+	xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GFW3Jr1UJwCFx2Iq
+	xVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r
+	18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vI
+	r41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr
+	1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvE
+	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jTJPiUUUUU=
+X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
 
-Hi!
+From: Brian Norris <briannorris@chromium.org>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Unbinding an idle WSA884x can cause a NULL pointer dereference in
+regcache_cache_only(). The devm action registered by
+devm_pm_runtime_enable() can trigger runtime suspend when it turns
+off autosuspend. By then devres_release_all() has detached the devres
+entries, so dev_get_regmap() returns NULL even though the regmap is
+still alive.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+A pending autosuspend can also run after the entries are detached
+but before the action disables runtime PM.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Use the regmap saved in the driver data in both runtime PM callbacks.
+Probe creates the managed regmap before enabling runtime PM, so devres
+disables runtime PM before freeing the regmap. The driver core clears
+the driver data only after devres_release_all() returns.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Fixes: 54c121eaeed8 ("ASoC: codecs: wsa884x: disable runtime PM on unbind")
+Cc: stable@vger.kernel.org
+Reported-by: Lei Guo <M202572300@hust.edu.cn>
+Link: https://lore.kernel.org/r/ayQuizILj9b0Az7j@google.com
+Signed-off-by: Brian Norris <briannorris@chromium.org>
+Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
+---
+Changes in v2:
+- Fix the WSA884x driver using Brian Norris's patch. Reordering the
+  PM core calls in v1 left a window for a pending autosuspend.
+- Update the Fixes tag to identify the managed PM conversion.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+v1: https://lore.kernel.org/r/20261217144228.3203975-1-m202672221@hust.edu.cn
+
+ sound/soc/codecs/wsa884x.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/sound/soc/codecs/wsa884x.c b/sound/soc/codecs/wsa884x.c
+index f58ce92c4..903ddd064 100644
+--- a/sound/soc/codecs/wsa884x.c
++++ b/sound/soc/codecs/wsa884x.c
+@@ -2137,7 +2137,8 @@ static int wsa884x_probe(struct sdw_slave *pdev,
+ 
+ static int wsa884x_runtime_suspend(struct device *dev)
+ {
+-	struct regmap *regmap = dev_get_regmap(dev, NULL);
++	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
++	struct regmap *regmap = wsa884x->regmap;
+ 
+ 	regcache_cache_only(regmap, true);
+ 	regcache_mark_dirty(regmap);
+@@ -2147,7 +2148,8 @@ static int wsa884x_runtime_suspend(struct device *dev)
+ 
+ static int wsa884x_runtime_resume(struct device *dev)
+ {
+-	struct regmap *regmap = dev_get_regmap(dev, NULL);
++	struct wsa884x_priv *wsa884x = dev_get_drvdata(dev);
++	struct regmap *regmap = wsa884x->regmap;
+ 	int ret;
+ 
+ 	regcache_cache_only(regmap, false);
+
+base-commit: b53684baf32aca21a7c67149cace1ce00fdf6933
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.34.1
+
