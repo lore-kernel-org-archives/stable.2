@@ -1,63 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.126.93.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797684168;
-	b=mnnX9421KYjKJZ+GGGN/86OnGf3TCX2K0g2ndXMJg1LvbWHty7dzsgfWxfE/+L/6nZSc
-	 Sfo1BApGuxdLhOs5uGGHxNPKqNwREW0q3tnyUtwF0CrSS85zAbDPtOrlP0mK82+dPVjDf
-	 D3TKXl7VA9qbZhN+HHkmEwt2565iMqSCcbjqn9eI/TJ2jE08V0wKX/oDgD2+K6MCusVIf
-	 OJ1E26OEfefVRQst6tEv2cfrT5tN6kyP4N/+Ya2zSe1TYu86HnIwRFaOADoPqdjaBK2xY
-	 zw3/oY9N8jm97+aSPRlhYwIczFlUG8+njsBdL6tN6bCAClEUtR1MU94hfpNcnHJV87A==
+	t=1797684200;
+	b=PShGAjmnPkYmhVFom6CcMTxvCzr5hTead/1ssii9/C76LhEsygIq9Qiz5mNqUEIrX04i
+	 uPqOY4eGpUAD5dWwZtEDqiDDPbPKYf+OeYGYfP5xVbyNfRCZMxOLPqZY87YhbAHhgmYQb
+	 o4WKrnQUfWENRB8dHe4fyLqdJ1mt+f/Q7DTCxgf20hNNplW/xauJGlFKadol8tIRTit47
+	 v2UAJzynNc18KFSt4j+D3GAds1ziwDjfmCuSEwWXMRuaEqJ0lgY3lMN6yPq6GX0vim8hE
+	 bQ7aIfxf2Ha2Z95aLYdzFe0usEWmpihfDx3OuadTQ1m7woekd6GH05NBr41QkPypMlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797684168;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=s3JAG7zORC5XBYifez+Bop0ZWNHspm6JRCTw0mfSb1A=;
-	b=KAvFRQHxrV4YkNRR6rbDFWiKF60l91Fs1g5A9x1YAfwTGxkAvvxVXMAIinjxbNKp8vqa
-	 G6C4iZXM7OLne4D9cqXnSqWEgLPyTso97kKOvvtexQI9FnQ7y/JLloIgXr48YBiocssyU
-	 rzZptFyebe5/jumkTyoWkmwbXL2ZU0G/TkUn6ZE+apOEYOwYlWTEfM+k+w82UicukMGQ3
-	 eXSQoaBkzYILA6/DY9TwfSqC5O/oZgaEng6jwekAB2+fHsVtQeJW0ASiYCih0bNABiQ6F
-	 Y2YVsk1G8fSqZoR06U720ZPKPEILDBlSOn00g37QjeBxOO6LksEj04Ci20scO3aCeTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797684200;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=C+SqmaZUqruS3NbDNLnR8vUYPLKQTfMWX6qccPKl2U0=;
+	b=pzZAVrrvDXHhefu/BZ21fMVJLQLaBbV3zAGMgF7nZYurZ8lN+UktiEfvdzn0i7j4R8VJ
+	 Sr/IqJHsnAmh7MAj9uJbOPFU6CkzZB9DwfTsBKZ9Io7skcvGw/1FlBFyqB37llpGgYXpz
+	 2XAJFGsoHSdgpY6ppAkcFr4LHR4lw4wS+l2B5TtlRr6LR/8xZTAq68xUBwIdbf19ezuLp
+	 wE32sIXfgOywG6unFBLFY1+wZ+eorBJmDuN4C2TISXgxqIwX4S2W2L7sKegIu1zBxQidJ
+	 GTYF+MnvpG22BaRzphJDmyHLB/ucpLlWROADbzMbjoeri077HsjRjYv2JaqRkemn2ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=r6WytseK;
-	arc=none smtp.remote-ip=115.124.28.218
-Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=bMv2MI1A;
+	arc=none smtp.remote-ip=103.126.93.181
+Received: from mail-m93181.xmail.ntesmail.com (mail-m93181.xmail.ntesmail.com [103.126.93.181])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3662C606A33B;
-	Sat, 19 Dec 2026 12:42:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3662C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38041606A339;
+	Sat, 19 Dec 2026 12:43:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38041606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=r6WytseK
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797684157; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=s3JAG7zORC5XBYifez+Bop0ZWNHspm6JRCTw0mfSb1A=;
-	b=r6WytseK28DMTshNaD96WyTh7Y5gCJZINXakg24M61XMSDNKjwc4U4Gmp9R0inILaFw9ef5AGJCnROMB8MugLruuydbJcggr3iI0j+kDHCvKWhPZcl8e1bK1i6Lj6ot4PD7ZrJxOs2p8yuhERiWL5B6mzURbXltmdILo2JF/ooM=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0770316|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00109089-0.00034339-0.998566;FP=11836694751181588592|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kRhgHa8_1797684156;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRhgHa8_1797684156 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 20:42:37 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Michael Grzeschik <mgr@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Liu Chao <liuc63@xiaopeng.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: arcnet: drop RFC1201 frames shorter than the protocol header
-Date: Sat, 19 Dec 2026 20:42:35 +0800
-Message-ID: <20261219124235.10691-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=bMv2MI1A
+Received: from [172.16.12.48] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7186fbb26;
+	Sat, 19 Dec 2026 20:43:07 +0800 (GMT+08:00)
+Message-ID: <14aa66ff-4301-4e0e-bfc4-7e835f8bea09@rock-chips.com>
+Date: Sat, 19 Dec 2026 20:43:05 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,47 +48,155 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, linux-mmc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ jh80.chung@samsung.com, ulfh@kernel.org
+Subject: Re: [PATCH] mmc: dw_mmc: don't send CMD0 when no stop/abort command
+ is prepared
+To: Prachoday Sutar <prachodaysutar7@gmail.com>
+References: <20261219092008.18685-1-prachodaysutar7@gmail.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261219092008.18685-1-prachodaysutar7@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa28e53d10403a4kunmaf2ee2c914f8e0
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQ0xLGFZJGExISR5OTU
+	keSk5WFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=bMv2MI1AJQ2PEbMdRsexArKbGO/c/bbUzSC7zqIMQFVWWN8nQpN9O1d/RW/AdPHZ2G/wfw2Nyin44s8tqFIK8fhOwOAJ2KCEYa/82tOdmF/xYOt34ZrHV9RDM6stGGOTDyISjJ7mphYAuFHvQWlBJbFCEvYogGJd7fD6Rp3MwnY=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=C+SqmaZUqruS3NbDNLnR8vUYPLKQTfMWX6qccPKl2U0=;
+	h=date:mime-version:subject:message-id:from;
 
-rx() trusts the frame length the driver computed from the offset bytes of
-the received frame for several copies.  The non-split path allocates an
-skb of length + ARC_HDR_SIZE bytes and then copies a whole struct archdr
-into it, so a frame shorter than the soft header union writes past the end
-of that skb.  The split path subtracts RFC1201_HDR_SIZE from the length
-it hands to copy_from_card() and skb_put(), which underflows for a frame
-shorter than the RFC1201 header itself, and the MS-DOS ARP fixup reads a
-full arphdr out of soft->payload on such a frame as well.
 
-The length comes from the offset bytes of the frame, computed in
-arcnet_rx() as 256 - offset[0] or 512 - offset[1], so an offset byte close
-to 0xff yields a frame only a few bytes long.  That frame carries no
-payload: drop it before the header is consumed.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/net/arcnet/rfc1201.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+在 2026/12/19 星期六 17:20, Prachoday Sutar 写道:
+> dw_mci_prep_stop_abort() prepares a stop/abort command only for block
+> read/write, tuning, GEN_CMD and SDIO CMD53 transfers. For any other data
+> command, such as CMD8 (SEND_EXT_CSD), SD CMD6 (SWITCH_FUNC), ACMD13
+> (SD_STATUS) or ACMD51 (SEND_SCR), it zeroes host->stop_abort and returns
+> 0.
+> 
+> send_stop_abort() still sends host->stop_abort with host->stop_cmdr as
+> the command register value. That writes CMD = START with opcode 0, so
+> the controller sends CMD0 (GO_IDLE_STATE) to the card, without the
+> stop/abort flag and without waiting for the data transfer. The card
+> drops back to the idle state and loses its RCA, bus width and timing,
+> and every following command fails until the card is re-initialized.
+> 
 
-diff --git a/drivers/net/arcnet/rfc1201.c b/drivers/net/arcnet/rfc1201.c
-index f2ec58d06fc3..edfa066e3854 100644
---- a/drivers/net/arcnet/rfc1201.c
-+++ b/drivers/net/arcnet/rfc1201.c
-@@ -148,6 +148,12 @@ static void rx(struct net_device *dev, int bufnum,
- 	else
- 		ofs = 256 - length;
- 
-+	if (length < sizeof(pkt->soft)) {
-+		dev->stats.rx_errors++;
-+		dev->stats.rx_length_errors++;
-+		return;
-+	}
-+
- 	if (soft->split_flag == 0xFF) {		/* Exception Packet */
- 		if (length >= 4 + RFC1201_HDR_SIZE) {
- 			arc_printk(D_DURING, dev, "compensating for exception packet\n");
--- 
-2.50.1
+True, it's a bug.
+
+> This happens on a data error in one of these commands, for example a
+> data CRC error while reading EXT_CSD, and on a command error such as a
+> response timeout. A single failed EXT_CSD read during initialization
+> thus turns into a card reset in the middle of the init sequence.
+> 
+> Send nothing when no stop/abort command was prepared. These commands
+> transfer a single block, after which the card returns to the transfer
+> state on its own, so there is nothing to abort.
+> 
+
+The reason dw_mci_prep_stop_abort() prepares a stop command even for
+non-multiple-block data commands (single-block read/write, tuning,
+GEN_CMD, etc.) is a controller workaround, not a strict SD/eMMC protocol
+requirement.  On the dw mmc IP, after a data error the controller
+may not generate the Data Transfer Over (DTO) interrupt if there is data
+left in the FIFO/data path; issuing a stop/abort command with
+SDMMC_CMD_STOP flushes the data path and guarantees the transfer can be
+completed and cleaned up.
+
+Given that this is already a controller-level workaround rather than
+protocol-mandated behavior, why not prepare a CMD12 stop for all
+non-CMD53 data commands in dw_mci_prep_stop_abort()?  That keeps
+stop_cmdr non-zero for every data command (so we never send CMD0),
+leaves the state machine in dw_mci_work_func() untouched, and only
+requires changing dw_mci_prep_stop_abort() to default to CMD12 instead
+of returning 0.  It is also consistent with the existing handling of
+single-block READ/WRITE, tuning and MMC_GEN_CMD.
+
+What do you think about it?
+
+> In the data error paths nothing else is needed: with no command
+> complete pending, STATE_DATA_BUSY already ends the request once
+> dw_mci_data_complete() has reset the controller. In the command error
+> path the state machine would move to STATE_SENDING_STOP and wait for a
+> command complete that never comes, so do the cleanup that
+> STATE_SENDING_STOP would do and end the request right away.
+> 
+> Fixes: 90c2143a8f6d ("mmc: dw_mmc: guarantee stop-abort cmd in data errors")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Prachoday Sutar <prachodaysutar7@gmail.com>
+> ---
+> Found on a board with a vendor DesignWare MMC controller running a vendor
+> 4.9 kernel: a data CRC error on the EXT_CSD read sent CMD0 and reset the
+> eMMC. The same code is still in mainline. This patch is build-tested only
+> (x86_64 COMPILE_TEST, W=1); I don't have a mainline-supported dw_mmc board
+> to test it on.
+> 
+>   drivers/mmc/host/dw_mmc.c | 34 ++++++++++++++++++++++++++++++----
+>   1 file changed, 30 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/mmc/host/dw_mmc.c b/drivers/mmc/host/dw_mmc.c
+> index 24caae7e830..aef460f537e 100644
+> --- a/drivers/mmc/host/dw_mmc.c
+> +++ b/drivers/mmc/host/dw_mmc.c
+> @@ -536,11 +536,23 @@ static void dw_mci_start_command(struct dw_mci *host,
+>   		dw_mci_set_cto(host);
+>   }
+>   
+> -static inline void send_stop_abort(struct dw_mci *host, struct mmc_data *data)
+> +/*
+> + * Returns true if a stop/abort command was sent.
+> + *
+> + * dw_mci_prep_stop_abort() leaves host->stop_cmdr at 0 for data commands
+> + * that have no stop/abort command, e.g. CMD8 (SEND_EXT_CSD), SD CMD6 or
+> + * ACMD51. host->stop_abort is all zeroes then, so sending it would issue
+> + * CMD0 (GO_IDLE_STATE) and reset the card.
+> + */
+> +static inline bool send_stop_abort(struct dw_mci *host, struct mmc_data *data)
+>   {
+>   	struct mmc_command *stop = &host->stop_abort;
+>   
+> +	if (!host->stop_cmdr)
+> +		return false;
+> +
+>   	dw_mci_start_command(host, stop, host->stop_cmdr);
+> +	return true;
+>   }
+>   
+>   /* DMA interface functions */
+> @@ -2101,10 +2113,24 @@ static void dw_mci_work_func(struct work_struct *t)
+>   					continue;
+>   				}
+>   
+> -				send_stop_abort(host, data);
+> +				if (send_stop_abort(host, data)) {
+> +					dw_mci_stop_dma(host);
+> +					state = STATE_SENDING_STOP;
+> +					break;
+> +				}
+> +
+> +				/*
+> +				 * No stop/abort command was sent, so no command
+> +				 * complete will follow. Do the cleanup that
+> +				 * STATE_SENDING_STOP would do and end the
+> +				 * request here.
+> +				 */
+>   				dw_mci_stop_dma(host);
+> -				state = STATE_SENDING_STOP;
+> -				break;
+> +				dw_mci_reset(host);
+> +				dw_mci_stop_fault_timer(host);
+> +				host->data = NULL;
+> +				dw_mci_request_end(host, mrq);
+> +				goto unlock;
+>   			}
+>   
+>   			if (!cmd->data || err) {
+> 
+> base-commit: 7cc687aec9c3ea7a341d9e3f691266c67ac5c2f3
 
