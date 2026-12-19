@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688449;
-	b=pkGd6CG00ujVthIGoUchxceAM8pMF5ehS+lt6fYoh1Vq8JlPo+vvqDzNzHfTQKA0fb1t
-	 /SmI8lWIV8bUmeI9ZnxzChtdEG3a6f8c5CGaDwFEaNI/0iwLp7CN72u2szSnkRGkcH07q
-	 zfk4AkqRDPfNzg5D4VKDGSqdv2DbxEEoAgSFrXlgUEboqY4GrW5Sm8+cyLM998kwydQYR
-	 eVYMsS4RLTcW4HCsjESJZ3/xFOi7yzEgpO+KHMUp2zVK1tcPRExqGIB578AkksY0O40mu
-	 phvvuhB0wmWBbyUa9swpyo3V1niT5vP8AWVrt6yfrXWiU6qx7HtZ1CRG4kR2Qb9HXjg==
+	t=1797688452;
+	b=kKlcolTfzep+Rg/2oYo0NI64jrT/rbwxJc6BXG0h3bvXNMS6jIzJi3lsKLYhnlv1Fsrj
+	 hB1/f9U5NIuDxeDDSQM9mKTVEPA+eAQxCoVDjcJw+mhNzpNrc20sQzNZ7D3zA8/XswG2m
+	 daJ5xm/FN0XFCGmqD/Qi5iIiNoGB51x0oP3hauWxHrFd0nJtPrgva46Xt300Aaq/v26SN
+	 8GQ0W5IUDB4wnGAVn5kubaCKcdEC4NE7t4p3t1SgXs+9u5rNx6jFRuNor002/o2j+Kym3
+	 mKMRvHOj1UAAdfD4l/rPhlqmxgoVEqSOA/3eKWk1GbcqKTfLWSqgZeX04ZBAKMHraIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688452;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CI03xFlrGHYrqZicKag4rdUwieGhhrC3XlwpvKOD8x4=;
-	b=Tj8s+8dfZFKWq4teu43zJGtmnHgJcMh1pOD0+zOdNNEdtXVW59S8iJKytST6mgC/hcKQ
-	 GZmbRa+jaksOlhxGyEAUY747UuTsKNh4KWGSfVCxWL3ezaefUxlD1/6Hbts/4bHPUgmTV
-	 uEr893NyLOpAY+xWOmAp7rfE3L2d5JZhtlmxBf/5QXllBHWztD5LvBb8tHRsT79AN7o/v
-	 Nxvd8f4WN13AwQPfHQ5gVcScwBzWPmFmT9b4xMR5Dz1zNehCmbLALrBFPJ51po2Iwvamp
-	 5hXdPy5beAeSPBOujEsVuzjXSoytUkxT2jMFF8iTN6MsW9sgqclzXxX60Fl7ttZIGRw==
+	bh=gvNfls32uQprXjywbjUc2+Qs0y6zbUHDzBfoTq0lr+U=;
+	b=cwMvHkWtuDwUNkTPs1Iod2bVYIRbQXOeDlQ/OumtkUKcWwJ3jfxw81C7b86b53/t+m7S
+	 s5GuHEE9LGI8zzU3SPSsrpyIVI4bfHh/uPyBg6OhF/aUIKIibkYj/aNqTgSJnS3fJkcJc
+	 +k4g6HWmh+E6A4xEJXpz/XTIOvljnN7C27wEs9JG7OS00Vony4/WBBvk4qGnhTpk4PMTs
+	 U5S2jwBDBVKnNYBfqRZGjvoxYVsYIAd8aDqhwQhE6zBST9DQF/OiA2V2PtrZYdQ1Ku6F3
+	 tyoszj8afS1EkzivZygqiUNKQMoj/tj2LH+WH/I5HcjBTHeL6yH6cRefkkr5T9GZO3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jy2G9+So;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=axXVhJ+N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F613606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC546606A332
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jy2G9+So
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FF841F000D9;
-	Sat, 19 Dec 2026 13:54:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=axXVhJ+N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 101B01F000D9;
+	Sat, 19 Dec 2026 13:54:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797688449;
-	bh=CI03xFlrGHYrqZicKag4rdUwieGhhrC3XlwpvKOD8x4=;
+	s=korg; t=1797688452;
+	bh=gvNfls32uQprXjywbjUc2+Qs0y6zbUHDzBfoTq0lr+U=;
 	h=Subject:To:Cc:From:Date;
-	b=jy2G9+SoD9ec2fFtRJoTgWQXHbxdX8nqdVxDh+7sWQlgJFwOJr3TNyNHqNyPwbkrT
-	 7wNSIz6LcafoRT+nMcAnUlUXfOUZgezhndvAS9QsugFtL7tjVRkMWpjCmQGRa9AoRc
-	 TPBg/QUJGBE637JvMn3IJCAaZ9vlOfAcQRE2hNVk=
-Subject: FAILED: patch "[PATCH] tcp: fix IPv4/IPv6 type confusion on receive" failed to apply to 6.18-stable tree
+	b=axXVhJ+N93oHWt9xFtzmZ31MaRd9rZ/OnZE8QImgEuLCvh20yLWJYWdntT2V0K4TE
+	 18laDFm8MZ7LnOYuXvSsMC7stsrz7syy8mQQRGskg7wUWQiNBImP/xp+qorXJTIqbw
+	 5UsupqZiHLpsMHwnC5B9TJkpZwH9E3c3wFeqbVwU=
+Subject: FAILED: patch "[PATCH] tcp: fix IPv4/IPv6 type confusion on receive" failed to apply to 6.6-stable tree
 To: juanagusnicco@gmail.com,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:44:49 +0100
-Message-ID: <2026121949-freestyle-wielder-23be@gregkh>
+Date: Sat, 19 Dec 2026 14:44:50 +0100
+Message-ID: <2026121950-replica-unbolted-866d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x e84bb99b8176a962ac79f64540e25c23efbb72e5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121949-freestyle-wielder-23be@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121950-replica-unbolted-866d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
