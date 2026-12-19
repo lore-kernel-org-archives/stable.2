@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687614;
-	b=JCnMOHDs41V2ii3HLtU4niDaENWvwX96Mx38H0T5q//q0W1KdctJgyakg/AnAwozalte
-	 VCfGsG4/6bkCzUYmS78HEqc6lMPbXLCVWEurmY1HRgbxWszSJgb/M6RYiNfk/5pj7UJzj
-	 XVRwMZsU/UFPcxK/ImECWEvzoCf2AKXV8vWoIfkwnvxxQWqzHjlhuKP16CSfcFe94fZ44
-	 6I+2FypE16JPmyrjERsMkaCFjah4WXuNNSmIRWlzGT7q3pG8A0KHpLlpMz05wXP4B/0Ow
-	 JBquQNfzuLPz3xK5Uh4RruDKRUhtaODX4+4aCDkhnw1Zz5g+s+aT5PE0/P71anPXeOQ==
+	t=1797687728;
+	b=sAVPUbQiDoHxyUK04G5NyPVFvt9hEejRbqNMMJlwJsgop/GOA4cia+RnAVswheUJjcWk
+	 jn3b4D8mNJohFIJlaWut1QJSfXcOh95/XudItdZEwAYlJb/hJXSg8Je4Xbc7s0/LYHE75
+	 0b9DhCBcufQ8QeCIk21xrUmmHXz7cq3BqtKdKiq3oMWPkNtK7MrZN2tIfDzNy5TnsAs7p
+	 5ryrFHYNjMGHEYxHmuwll1Z0Thobpn39If+Oidz6vAoxRZRxxpXZ49tSpepJj1pzEocun
+	 PsXclhsfo5BlmFoKbGSlNOCk2pXUVWRd4evFEW8K1FCD0FlaWGIwaXoBgV992IKpgFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687614;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fFL9coz4NTDHVXw9JOfMdDe0/3FYpmV1m0JSrzBMsOU=;
-	b=PIEpjBMhn+vACkIlWGQ1EptRN55yUm/vuUCevGg04Fins9GNx8lkou7tCsD+BPsY7pbO
-	 FoktTisoBWzsiolh7mQrK4jRzjav36JpebZUr5+2cx+3kEtk0DZ0MJZWHdY8g/FK8G/Pl
-	 Bq+9PU6shUN7Uk3t5vAn74m/GaPxFLP42Ks9hwoB2T96hnjK/FggwO6az8q6KzQBxWWKM
-	 LXSkCv/J9fqE7WUgHgnmPAGG9qmJYgeAMk729JEN/ISuc8wQJLlY71O3WoQgMkhAk+uXO
-	 LSaO2N8LiptfQx4YpEig8SE+lzdqWoVY7cwcLUjqxKSeXevgoAIT3503H+p0RnaoepA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687728;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Ktqy/Vo9Rm4H51/hluE2UxdWT9vTgutjJ8BUw9amVRs=;
+	b=ly9x4zD4H0uimNjZ2rdgg0voV+UMHIpu6fVrKgBo63lF9nT4FKrZ0djtPYK3vi1SHeCE
+	 ewUGgagchlJ6JTvbrGIZvlRxDLn8YRfR2v7Kyzuc22ty00YTfXZuZnClHa/Zupn1/tkqx
+	 pqXSe0DWy50iM3KkL1jT61jV54S7OdSfIZFGFDXoiJH28FKyb8XJiI9oWPrtZP3AvNoT/
+	 H6RQOPPzfQPoTP4y90dRCxELwWqYXvxyR7kLgTHwXcRH9YbwtueXFqt9yJD0En85CuxPu
+	 LcDv+hqGcf1zMP7zmvD7XRjV+gYX6iBtjLenkToZwA5BMu+341lbJcuR+kTvseD62DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MHGBKPus;
-	arc=none smtp.remote-ip=115.124.30.113
-Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=imrJQkXf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57105606A32F;
-	Sat, 19 Dec 2026 13:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57105606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36895606A332
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=MHGBKPus
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797687603; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=fFL9coz4NTDHVXw9JOfMdDe0/3FYpmV1m0JSrzBMsOU=;
-	b=MHGBKPusWNCTSh5swaZNDMeIeMQfLbcKRVuv3BPGVC5YlpjWit+ZcuAi/7WEQh+XJCm68zXeTzq0gjlE+EsbdC7WfBQ8EeliUtVYHJgTSFagxAAajTalvYMATSoalltHquGcaST6HeB/zTao6jX0Aiogx+K6GyFJyl2/OpR1pbs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XHgrFvR_1797687602;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHgrFvR_1797687602 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 19 Dec 2026 21:40:03 +0800
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Yifan Deng <cucdylandeng@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ocfs2: reserve extend credits in ocfs2_add_refcount_flag()
-Date: Sat, 19 Dec 2026 21:39:50 +0800
-Message-Id: <20261219133950.2368714-1-joseph.qi@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.3
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=imrJQkXf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2301F000D9;
+	Sat, 19 Dec 2026 13:42:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797687728;
+	bh=Ktqy/Vo9Rm4H51/hluE2UxdWT9vTgutjJ8BUw9amVRs=;
+	h=Subject:To:Cc:From:Date;
+	b=imrJQkXfkms4UCbJVf7lMOLhHzRcvRrCIazmBt1irB2jeOQ33tj8gAqtDikjzFCGs
+	 4MlP/CpGiwLJ3HmiiTkkpZvrB5jlFYdAIYzYgZGQhJrJCl2ecEwq/CLNBLRWlVEctm
+	 MEbqLrydqLYzF+49WAtgSnGqBUiiMwUECU/xb5jk=
+Subject: FAILED: patch "[PATCH] hwmon: (adm1029) fix out-of-bounds read of fan_div in" failed to apply to 6.6-stable tree
+To: ayushkumar2.0ds@gmail.com,linux@roeck-us.net
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Sat, 19 Dec 2026 14:37:17 +0100
+Message-ID: <2026121917-overdue-broadcast-62c0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,70 +51,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-ocfs2_add_refcount_flag() reserves metadata blocks for a data extent tree
-split via ocfs2_extend_meta_needed(data_et->et_root_el), but starts the
-transaction with only credits = 1 plus the refcount-tree credits from
-ocfs2_calc_refcount_meta_credits().  It never adds
-ocfs2_calc_extend_credits() for data_et itself.
 
-ocfs2_mark_extent_refcounted() can split data_et and grow the tree
-(ocfs2_grow_tree() -> ocfs2_shift_tree_depth() / ocfs2_add_branch()).
-When the extent list is full, dirtying the root, the edge blocks, the new
-extent block and the suballocator bitmap consumes more credits than were
-reserved, so jbd2_journal_dirty_metadata() hits
-WARN_ON_ONCE(jbd2_handle_buffer_credits(handle) <= 0), returns -ENOSPC and
-aborts the journal, forcing the filesystem read-only:
+The patch below does not apply to the 6.6-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-  WARNING: fs/jbd2/transaction.c:1598 at jbd2_journal_dirty_metadata
-  ocfs2_journal_dirty (fs/ocfs2/journal.c:846)
-  ocfs2_grow_tree (fs/ocfs2/alloc.c:1476)
-  ocfs2_split_and_insert (fs/ocfs2/alloc.c:4990)
-  ocfs2_split_extent (fs/ocfs2/alloc.c:5172)
-  ocfs2_change_extent_flag (fs/ocfs2/alloc.c:5269)
-  ocfs2_add_refcount_flag (fs/ocfs2/refcounttree.c:3753)
-  ocfs2_reflink_remap_extent (fs/ocfs2/refcounttree.c:4613)
-  ocfs2_remap_file_range (fs/ocfs2/file.c:2788)
-  vfs_copy_file_range (fs/read_write.c:1581)
+To reproduce the conflict and resubmit, you may use the following commands:
 
-This is reachable on a clean refcount-enabled volume with no fault
-injection: a file whose inode extent list is full, reflinked in a way
-that splits an extent.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git checkout FETCH_HEAD
+git cherry-pick -x da769950efffad05ea688190a8c9ac920067bb53
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121917-overdue-broadcast-62c0@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
-Initialize credits with ocfs2_calc_extend_credits(sb, data_et->et_root_el)
-instead of 1.  That already accounts for the root_el / dinode update plus
-the suballocator and extent-block updates, matching what
-ocfs2_lock_refcount_allocators() does for ocfs2_add_refcounted_extent().
+Possible dependencies:
 
-Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-Closes: https://lore.kernel.org/ocfs2-devel/20261219061426.3847801-1-cucdylandeng@gmail.com/
-Fixes: 110a045aca62 ("ocfs2: Add normal functions for reflink a normal file's extents.")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
----
- fs/ocfs2/refcounttree.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-index 44a191f7e352..9aab4de178b3 100644
---- a/fs/ocfs2/refcounttree.c
-+++ b/fs/ocfs2/refcounttree.c
-@@ -3768,12 +3768,13 @@ int ocfs2_add_refcount_flag(struct inode *inode,
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From da769950efffad05ea688190a8c9ac920067bb53 Mon Sep 17 00:00:00 2001
+From: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Date: Sat, 12 Dec 2026 01:57:51 +0530
+Subject: [PATCH] hwmon: (adm1029) fix out-of-bounds read of fan_div in
+ fan_show()
+
+fan1_min and fan2_min are fan_show() attributes with index 2 and 3,
+which fan_show() uses for data->fan[], a 4-entry array, and also for
+data->fan_div[], which has 2 entries and is the last member of
+struct adm1029_data. Every read of fan1_min or fan2_min with a fan
+reading other than 0 or 255 reads past the end of the driver's data:
+
+  UBSAN: array-index-out-of-bounds in drivers/hwmon/adm1029.c:175:20
+  index 2 is out of range for type 'u8 [2]'
+
+and computes the minimum with whatever follows the struct as its
+divisor.
+
+The minimums use the divisor of their fan: take fan_div[] modulo its
+size.
+
+Found by running the driver against random register contents with
+UBSAN enabled.
+
+Tested with the same change on Linux 6.8 against a simulated chip, with
+and without it: UBSAN stays quiet and both minimums are read back. Not
+tested on hardware.
+
+The patch was written with the help of an AI coding assistant (Claude),
+which also found the bug with a test harness that runs the driver's
+own source against simulated chips.
+
+Fixes: cae2caae7825 ("hwmon: New driver for the Analog Devices ADM1029")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ayush Kumar <ayushkumar2.0ds@gmail.com>
+Link: https://patch.msgid.link/20261211202751.72157-1-ayushkumar2.0ds@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+
+diff --git a/drivers/hwmon/adm1029.c b/drivers/hwmon/adm1029.c
+index 5602989dfd2f..ad51b9ca80a0 100644
+--- a/drivers/hwmon/adm1029.c
++++ b/drivers/hwmon/adm1029.c
+@@ -169,17 +169,19 @@ fan_show(struct device *dev, struct device_attribute *devattr, char *buf)
  {
- 	int ret;
- 	handle_t *handle;
--	int credits = 1, ref_blocks = 0;
-+	int credits = 0, ref_blocks = 0;
- 	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
- 	struct ocfs2_alloc_context *meta_ac = NULL;
+ 	struct sensor_device_attribute *attr = to_sensor_dev_attr(devattr);
+ 	struct adm1029_data *data = adm1029_update_device(dev);
++	/* fan1_min and fan2_min (index 2, 3) use the divisor of fan1 and fan2 */
++	int div = attr->index % ARRAY_SIZE(data->fan_div);
+ 	u16 val;
  
- 	/* We need to be able to handle at least an extent tree split. */
- 	ref_blocks = ocfs2_extend_meta_needed(data_et->et_root_el);
-+	credits = ocfs2_calc_extend_credits(inode->i_sb, data_et->et_root_el);
+ 	mutex_lock(&data->update_lock);
+ 	if (data->fan[attr->index] == 0 ||
+-	    (data->fan_div[attr->index] & 0xC0) == 0 ||
++	    (data->fan_div[div] & 0xC0) == 0 ||
+ 	    data->fan[attr->index] == 255) {
+ 		mutex_unlock(&data->update_lock);
+ 		return sprintf(buf, "0\n");
+ 	}
  
- 	ret = ocfs2_calc_refcount_meta_credits(inode->i_sb,
- 					       ref_ci, ref_root_bh,
--- 
-2.39.3
+-	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[attr->index])
++	val = 1880 * 120 / DIV_FROM_REG(data->fan_div[div])
+ 	    / data->fan[attr->index];
+ 	mutex_unlock(&data->update_lock);
+ 	return sprintf(buf, "%d\n", val);
 
