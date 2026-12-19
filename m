@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797688422;
-	b=h/LgACRU9ZJNhcHdwXWPO/IIB+lh4mApvkpKU/jbg6TRsxffV9XZdsbEbS0X9lzfNhor
-	 QJ/iLWwwyZMzYOCm8JpD/LmYmTg0aVJHrr3jVqWBoODIMhNEDjh77xA1fAPUbAOm3CLpq
-	 q8lwTARUE1pI+5FGIhc4zH8McP/k1OjsjAM9DuTJ+JNdqFm73rNaKNRx+6aSDqLFPY1kk
-	 Xd9deB6tEk3w+Owucc8w3rqQr5QW7MqeIUrkM65k+i1WdSsfrzHyx8nDnS8a6H2lB8ITn
-	 2SnJ6n9TZSR9vBpUJkzFpqKfRXW99Artg/ezbMEWNbCaYk0jekDZ0dAEzd2WdT2r7VA==
+	t=1797688426;
+	b=1w0pArGa7ITJyNtrgGitvnlDCO52i0uf0GCg/eHAh5NlMRVmaMhT52H1Oa/Bvpv6YGqB
+	 VsO/cDClnx5Wfqj0z0LKK+W0bZZS6OCGXfUAmxzYthRjcVsVe//O/wrFSfaof3aXdyqBT
+	 QGFWN2yykHqL+DjBkkfUxknrrbaUTvvwoZ7eZtsjZ2CSoMcrNTdM7Ym8bUGdw/dSfys4+
+	 xgDGsiPArErbHgo8nPREgbl1Oe0aSvl3Zc5xSi+hP/6mYaE1vqHa1p23MZ5CG4Ka16gZ4
+	 ZEhOM11Nmrzla8G0k+uZHDQGAyAdCMXXTfGKnddkOGVzMJpIOERIDHmgqoYrQcKEeCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797688422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797688426;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cXY5aJHMUiGdXQBbZgQRRRmLPbiu1R7wwP7Xz9rlosY=;
-	b=XrTqf/LvgquD5pF2OfbyoGucUkYosRGNg6rTKPUrpLIwwAIG/GVkgOw3WmaaZZ0YU8Om
-	 DcWwaTuSxQHIr6QgH31acXlZzJ4kaA8hOOOp9VfrM7mpk5L35zBZ8ZD/Muv0cIrn1R5YI
-	 0QUUQpl3IX8AP5ep5aa2rlipjw92fP91yQc98CBRaSKx8L07fO88LhiD8/H8Yc91me+vv
-	 w0gf5FKZJg4WS9tVpl6viZgQxDjHIdo5WVHVMXIESbmTAPUemWx2wu1DSysvvuaeo3ShZ
-	 +9WneU0YPinRluS8Dvq/kpN7dY+OReO8GWigfdzVNfAywpXXuNWpsOaaZkVzq6LROqg==
+	bh=wsxj7JNIgBbF9/jLAIN3PcQ68FXt3ei8Ej/hqQc9tCk=;
+	b=gbh7rqS6HENQcrncPGQDtcIz9Evxs6oQQa6ettlQt31ED0C9RfmNZofh/L48sGhyKl2X
+	 0JQ8aw2PJnuydLcu42WzbJ/4QIneukcDJtuhVDY+qU+1pMKgtMncuP4mEjDwhp9/O2Svj
+	 +cUgW000NIJaeQnOtbNZLtcDQOX8dH56YWW3j0irHj6GaB+mjhmgR/d8v1UcmeYYHwkQi
+	 /a4vo/MSZWeCQkAeM6jVA/X906jbPPSy/gha4bxW5uGzFdOCDARNDPk3wnvWfOASvd9mP
+	 GyQl5Oonychwviaj1lUXljHDJS4pCcB/RKT2tceRYw/HtsHMhov3KYJBOqE6n6ACUBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V4veTZeZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PYJnJLHm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D0A606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:53:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 793D7606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 13:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=V4veTZeZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDC041F000D9;
-	Sat, 19 Dec 2026 13:53:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PYJnJLHm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C07F1F000D9;
+	Sat, 19 Dec 2026 13:53:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797688422;
-	bh=cXY5aJHMUiGdXQBbZgQRRRmLPbiu1R7wwP7Xz9rlosY=;
+	s=korg; t=1797688426;
+	bh=wsxj7JNIgBbF9/jLAIN3PcQ68FXt3ei8Ej/hqQc9tCk=;
 	h=Subject:To:Cc:From:Date;
-	b=V4veTZeZPsphPgMrqyaYjoRrsuSCW+lETUWoGuyTykuoTaBbUqMThsUbwbpKTmWxX
-	 Fmh/SwyLC5brj4+lwxuoFRibrRfP/wUbb6GwaiSMss+y4FN92K+91elbrbujpYr/Z2
-	 7FwzeyD1z7HKK54/n90H7nJvz4U9i6zwrOUT+dIQ=
-Subject: FAILED: patch "[PATCH] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names" failed to apply to 6.1-stable tree
-To: bvanassche@acm.org,linux@roeck-us.net,tmaimon77@gmail.com
+	b=PYJnJLHm62o/5q6/H1cC5iMMCy9XTzQyN4m2tByIgs9FaGFwjAjkPj0TuH690Fida
+	 tngQQMWWsomz5WcXadSQyTEBkqWv5AzTW04Vtxq4PMUiCeVTTCp3pHGPCuTBblCvoj
+	 qNpNcp+1OYJgPuvQvKyMsPbvc24poh2ufbP/DcL8=
+Subject: FAILED: patch "[PATCH] pmdomain: sunxi: pck600: Initialize pd->pck in probe" failed to apply to 6.18-stable tree
+To: alastair@d-silva.org,jernej.skrabec@gmail.com,ulfh@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sat, 19 Dec 2026 14:42:09 +0100
-Message-ID: <2026121909-driver-geologist-7ec3@gregkh>
+Date: Sat, 19 Dec 2026 14:43:31 +0100
+Message-ID: <2026121931-pantomime-varmint-d109@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,23 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x d6353831588bdc225e0657a2c7b39e540c36dfa1
+git cherry-pick -x 1f72ce5236bebb40366627962874512e1338e4ff
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121909-driver-geologist-7ec3@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
-
-Possible dependencies:
-
-
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121931-pantomime-varmint-d109@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 thanks,
 
@@ -79,66 +75,32 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From d6353831588bdc225e0657a2c7b39e540c36dfa1 Mon Sep 17 00:00:00 2001
-From: Bart Van Assche <bvanassche@acm.org>
-Date: Mon, 14 Dec 2026 14:33:42 -0800
-Subject: [PATCH] hwmon: (npcm750-pwm-fan) Allocate persistent IRQ names
+From 1f72ce5236bebb40366627962874512e1338e4ff Mon Sep 17 00:00:00 2001
+From: Alastair D'Silva <alastair@d-silva.org>
+Date: Fri, 27 Nov 2026 19:06:25 +1100
+Subject: [PATCH] pmdomain: sunxi: pck600: Initialize pd->pck in probe
 
-npcm7xx_pwm_fan_probe() declares a single stack buffer `char name[20]`,
-formats `"NPCM7XX-FAN-MD%d"` into it on every iteration of the fan
-module loop, and passes that pointer to devm_request_irq(). Because
-request_irq() stores the `devname` pointer directly in `irqaction->name`
-without copying the string, every loop iteration overwrites the buffer
-and returning from npcm7xx_pwm_fan_probe() leaves all eight
-`irqaction->name` pointers dangling on reused stack memory.
+sunxi_pck600_pd_set_power() dereferences pd->pck->dev on timeout.
+sunxi_pck600_probe() never sets pd->pck, causing a NULL dereference.
 
-Reading /proc/interrupts or /sys/kernel/irq/<irq>/actions later
-dereferences those dangling stack pointers and exposes corrupted stack
-bytes instead of `"NPCM7XX-FAN-MD0"`..`"NPCM7XX-FAN-MD7"`.
+Assign pd->pck = pck during probe.
 
-Remove the stack buffer and allocate a persistent per-IRQ string with
-devm_kasprintf() inside the loop, returning -ENOMEM on allocation
-failure. Because devres releases resources in reverse registration
-order, devm_request_irq() frees each IRQ before devres frees the
-corresponding devm_kasprintf() string on probe failure or device detach.
-
-Fixes: f1fd4a4db777 ("hwmon: Add NPCM7xx PWM and Fan driver")
+Fixes: 76e4310115ca ("pmdomain: sunxi: add driver for Allwinner A523's PCK-600 power controller")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
-Link: https://patch.msgid.link/9307d0c76cbe589db9a28c05e30162533dda9d28.1797287344.git.bvanassche@acm.org
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 
-diff --git a/drivers/hwmon/npcm750-pwm-fan.c b/drivers/hwmon/npcm750-pwm-fan.c
-index f41fe7587f81..c8686bbd10f2 100644
---- a/drivers/hwmon/npcm750-pwm-fan.c
-+++ b/drivers/hwmon/npcm750-pwm-fan.c
-@@ -937,7 +937,6 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
- 	struct npcm7xx_pwm_fan_data *data;
- 	struct resource *res;
- 	struct device *hwmon;
--	char name[20];
- 	u32 output_freq;
- 	int ret;
- 	u32 i;
-@@ -998,13 +997,18 @@ static int npcm7xx_pwm_fan_probe(struct platform_device *pdev)
- 	}
+diff --git a/drivers/pmdomain/sunxi/sun55i-pck600.c b/drivers/pmdomain/sunxi/sun55i-pck600.c
+index 81c3b18a38a4..46632278b8f4 100644
+--- a/drivers/pmdomain/sunxi/sun55i-pck600.c
++++ b/drivers/pmdomain/sunxi/sun55i-pck600.c
+@@ -175,6 +175,7 @@ static int sunxi_pck600_probe(struct platform_device *pdev)
+ 		pd->genpd.power_off = sunxi_pck600_power_off;
+ 		pd->genpd.power_on = sunxi_pck600_power_on;
+ 		pd->genpd.flags = pd_desc->flags;
++		pd->pck = pck;
+ 		pd->base = base + PPU_REG_SIZE * i;
  
- 	for (i = 0; i < NPCM7XX_FAN_MAX_MODULE; i++) {
-+		const char *name;
-+
- 		spin_lock_init(&data->fan_lock[i]);
- 
- 		data->fan_irq[i] = platform_get_irq(pdev, i);
- 		if (data->fan_irq[i] < 0)
- 			return data->fan_irq[i];
- 
--		sprintf(name, "NPCM7XX-FAN-MD%d", i);
-+		name = devm_kasprintf(dev, GFP_KERNEL, "NPCM7XX-FAN-MD%d", i);
-+		if (!name)
-+			return -ENOMEM;
-+
- 		ret = devm_request_irq(dev, data->fan_irq[i], npcm7xx_fan_isr,
- 				       0, name, (void *)data);
- 		if (ret)
+ 		sunxi_pck600_pd_setup(pd, desc);
 
