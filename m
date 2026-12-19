@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797649562;
-	b=zqMxuL4cm9kWyrGQIove500zxADSQo1xiW+zNjYLcoUig9TQNBtjpD0dtIFUytBEZqlG
-	 jV+tUWzJBiqMu/bCUsXZWxvKKS7+8h9BTtCKKZRam92mYDHWqfqRXILo65HLKeUHgmJi/
-	 uW/6nZhhJLaQjyrgWho245dBarB8FWaJ3Y42TketFiRGnL8tcMKtatTVudjiQzpTpmNTF
-	 CXPWUUoMlFrUl4vRqvJ91ZM53PqwfCWSld7VLqRJGGT/Ea5n2GcrFRqmWlk62SqOe7MSI
-	 xeZ8kGU6Im+620tpcIKGl//iL/zcThY2uEG+KvhHCAAplsg61y+3/KVSHPD7q8DJpBw==
+	t=1797650044;
+	b=QN0gGn+5/TIythQFSnk1YLl9KDJppk74td4wRxEXX/5Lxj2azkb5E6doviWohK8MSq3v
+	 wc6Mx7Xxr+5ZeEMkaO7nWnGSdzkRpjTrPo72sGkYmgSatcngDzIgCuLzLHar0mDeyVTXc
+	 w0Yy7rfaCqjVbK6YM4ADwoK4jXRVYADrYanNzi5V8Nu+Ga0gOFDxKKUr/IiR5GFdl1/dM
+	 RYVJa8fJQuu3CiBdn2kD0OK25MjzvfuQ/jCo8VeaCgoOUsR5/w7PkogWwRX0JXTVB00RD
+	 jZOu6hXMYQswYgmwvFAEiqtuUtQ5a9NZyg5zqth2EhYDel97odXKXiZDDldQ6Xs8l6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797649562;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dAy0zAR91CJUCOCHRv5Ps5emh2Zu47M6vThEsq8EUTE=;
-	b=bd859Oe8VD3viigq1PX1d/GOoa/8fiCwpR5gMu/UiFPP9UE7ONPRMxbJeE5D4dN8RaS+
-	 CBY6NhlLwdKWGGQKVug42AcESl2ibz+AZXrGc1PrJ0w+b5Bbz3S8aOmN2qejPllGr1yJe
-	 P/ET+kgSeCEbuV5ZX07hpjDhh2xhz/G4X6Wc8qObIZnS/EgKs3obCxKcKqIWXG8pbcBSe
-	 T6cPgr9J2kbxdoY8Fl3Hio7vDgkUtDDUZzJZ8v6RhKGBI1ljOT4zbzgaeYIqWOv0b0B66
-	 3QjT7xJgFoGoSHGkAhFPhxlA3aic9WNpDcoTaEBXCxcaD0mWGxVybFIUP2VInPmpqMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797650044;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:MIME-Version:Content-Type;
+	bh=fJhtrpkV8zm+f3B5baiGDIRRdSGalVxl7azu8Hoxrns=;
+	b=YOfEqidcyuXRf8w9nl+JXycv6zg5j1xw9bauMOnbLDGZ9busODTLrTdj2wS+osuiJjom
+	 laYavQm1SW4TQioeNWKB9Nor0VlQjBnx/y1aDqBuD5ZJZZ9ZKfknjiwhOPhngDxQHut5c
+	 nLbCDNeteoZJVKp3YusfTzuJSI6jXFxsTbeiTJR5lrMrj1bHEJn1BH+te+FSJoCytWdor
+	 lGiYsZ+dxZx/NYiQjQM4tAtKSaZ5yxW5CofDzP8XYDvHBWUwUvrCe8SYFglFKcE2Ls7xw
+	 gtzX3tlOKmK0BH6MWJBwm19RDOrEGLiYqlXNEB7NC3KfuBTGR73mu302rgC7eLaQ7ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZcAb41y;
-	arc=none smtp.remote-ip=74.125.227.138
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b="4+b/MskE";
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC6B606A32D
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 03:06:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BC6B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE44606A32D;
+	Sat, 19 Dec 2026 03:14:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE44606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZcAb41y
-Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b965bdaf18so676550a91.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 19:06:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797649561; x=1798254361; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dAy0zAR91CJUCOCHRv5Ps5emh2Zu47M6vThEsq8EUTE=;
-        b=zZcAb41yhUOl5wsGBJXg49AayzOcgEUif5mFEdYjCZMncog1MGL6mppPLEgZvHQuy8
-         esK2TYJJ5Qx9J43Ra81CGUw2J96YM3+jOUC7eu6c9blg4pAWUTb3pNdmlsjNQUTRpJSJ
-         7qOsKSraBourIGgOQmyL+oPmVwcQCQxgFEsbVLex+UUt1OmlroRC/K5tvoormHdOBYIN
-         Z5Neq9kT5dKoVdsUdbo9D4I+EZTL/cdHmQAqNQKl5mYZiQWj9X52VvmWTiNuzzHOBQJx
-         05WZOzWIX9S5SC+fkZh4LxnQq+PekNphW8PhNABn6f7DeiWhAboTA8G+4mLalm1adSos
-         kmYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797649561; x=1798254361;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dAy0zAR91CJUCOCHRv5Ps5emh2Zu47M6vThEsq8EUTE=;
-        b=fG6T5nR8IRgwsZifPdkAbMt3gg5VoOfzRQe3HuNKZawct+l1+Zk2uY464570C2SdEK
-         JyrXUq0JiOIIMcivhh1wpRzjN8QPLI02KvIztvD69VyJuprvU8Uu4NmHnxJEFWJLTNsu
-         1Cs/s3OT7DOD/cxMddnEDURU60L8efnFxncPAZyV3eMp5OVtZmSWWVxO9uAhZ/e8H0Jo
-         bFcQMhjtJ07QB+O6n0BFLvHj84wloxkqUPnIYU/MT7nQmI1UvuDXslp/cKznvrpTkpwp
-         njdPQdCqdgXUsBPB6hhuFOP8GYTAOkdsGCmjvo6CLWNt8Z0j6Zi6/R7N3YmElF3tLLfS
-         lFjg==
-X-Forwarded-Encrypted: i=1; AL+hErHrxda6cQMJukyOMdEi5qcmD6uAmzVXJFTBsNTBt8bECBIzSKA2vSoE6m3l5kdqYV4Iic4qJ8U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfpvhUBJ8aYlH1vTWf9Y+JxXhMc/q7AhqMTZ12e9xY6Iw4lHSt
-	Ac2I6ptDLXKnGbSwioDbEszgBU7QURTxUMGBieglPu2e/vXQYhJG4WSS
-X-Gm-Gg: AZFdTZcc6Dc4SwPc8I7ybeGG8iigm749/co6MrwuG+5NrU0l0Y8ZbfG9j2G9ErmRNt+
-	0iqjsoxSiKX4ryT0ERjHB5TLhGwmpsIQvh398WNB7ueV0L+dS/HprkaSNO3iBY6z5qWrGLlD3Tk
-	nG/SPojXr+GSYWNldyALhDvwA3KNZzBTfNhtA2ufL4XzRHYcRO0Ipo7bkazGKR84o+4S7RWBASC
-	85u5rcsLy6MFOKOKu1ZM6Jl3WWra3c6v3FnLWraFfCz4E0Ur7b5J+UuptadpMqcNpV5OWVcpPN/
-	8HXsNlP50AdKhdO7vm6wupGN1Wv00HqO/ZQej9ZGVUPZmB4+5oO5veAZ3KTSonhfEjYcOipaomn
-	/FGh+S15j/a+J+SCTYfLD1ewZFNfxAdprPCExPzNvmV90KgMAMuh5KrWDKVDerv3QoQvAv78C7S
-	JfgRxPnRWoacct7X6gUlA6TqU+RQSSjZ1uFjPD3cnsgq5uqqXk0tTDLKobFFnUigSMp9AO+tGDW
-	Q3GdA+L0Z5ho706Dw9fiCWVGa7lIyHp9HQnrK5ZGkZz7gsuskVJQcd0/QLUDLFV5tAQM1rKz3/f
-	GWoDFP/nt5+GnB7RRmYzx2h27FTSY97N43Ton4C2ZI0uUlx6dspe+SaBFM8=
-X-Received: by 2002:a17:90b:1d4e:b0:3b9:730d:678c with SMTP id 98e67ed59e1d1-3b9b3a8baa8mr372531a91.20.1797649561357;
-        Fri, 18 Dec 2026 19:06:01 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm725157a91.16.2026.12.18.19.05.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 19:06:01 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: kbusch@kernel.org,
-	axboe@kernel.dk,
-	hch@lst.de,
-	sagi@grimberg.me
-Cc: hare@suse.de,
-	dwagner@suse.de,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	Yihe Zhang <l1zao@zju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] nvme: hold transport module during sysfs controller deletion
-Date: Sat, 19 Dec 2026 11:05:47 +0800
-Message-Id: <20261219030547.3439736-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
+	dkim=pass (2048-bit key) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=4+b/MskE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:References:
+	In-Reply-To:Subject:Cc:To:From:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=fJhtrpkV8zm+f3B5baiGDIRRdSGalVxl7azu8Hoxrns=; b=4+b/MskExMG8VBAQN2oXro5LZw
+	pcPSm1LrZKxyfaWAMfmzgQ8YgRtm25lQeOH/obeMCwUbdMXprE/tOLzOYWjc6wXyeyU/Fi9jde+zM
+	2lcjvcjJL+77pcmS32ApBzC5i95dQjObnJOqxmuMBISx53ukRe1Q8LqHaMjqtGL9IOt1wDLFrNl71
+	VQXmXJctec3KWQsYKb8M1e3n3E5fM6SlOAl2WNqyxshomtrBUkPJg4HFS7z8WCTb9pQsF3dkbefIs
+	5djBHXhyjwbDvjkIgCRxGV+JBA2KLB7t8VArZRMMpUKXglwvVwXG00LAIW/nHsN/UHEhUhIw9Ku8d
+	QfUBX3Cw==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xektV-00000000x7o-3NSh;
+	Sat, 19 Dec 2026 00:14:01 -0300
+Message-ID: <2cc2d73f546aca78c6be0d29f642d10d@manguebit.org>
+From: Paulo Alcantara <pc@manguebit.org>
+To: Fredric Cover <fredric.cover.lkernel@gmail.com>, Namjae Jeon
+ <linkinjeon@kernel.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam
+ Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, Bharath SM
+ <bharathsm@microsoft.com>, Steve French <stfrench@microsoft.com>
+Cc: linux-cifs@vger.kernel.org, samba-technical@lists.samba.org,
+ stable@vger.kernel.org, Fredric Cover <fredric.cover.lkernel@gmail.com>
+Subject: Re: [PATCH] smb: client: release master_tlink last in cifs_umount()
+In-Reply-To: <20261217-smb-umount-master-tlink-v1-1-316435693d18@gmail.com>
+References: <20261217-smb-umount-master-tlink-v1-1-316435693d18@gmail.com>
+Date: Sat, 19 Dec 2026 00:14:01 -0300
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,48 +66,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+Fredric Cover <fredric.cover.lkernel@gmail.com> writes:
 
-The sysfs delete_controller operation deletes a controller synchronously
-outside nvme_delete_wq. A transport module exit that flushes the deletion
-workqueue can therefore finish while the sysfs thread is still executing
-transport teardown callbacks.
+> On multiuser DFS mounts, master_tcon holds the active references to the
+> DFS root SMB sessions in master_tcon->dfs_ses_list, while
+> master_tcon->ses->dfs_root_ses points to the root session without taking
+> an extra reference. When another user accesses the mount,
+> cifs_construct_tcon() creates a secondary session and tcon that inherit
+> dfs_root_ses (likewise without taking a reference), keep dfs_ses_list
+> empty, and queue tcon->dfs_cache_work.
+>
+> cifs_umount() drains cifs_sb->tlink_tree starting from rb_first(), which
+> is ordered by tl_uid. When master_tlink->tl_uid is smaller than a
+> secondary user's tl_uid (e.g. uid=0 vs uid=1000), master_tlink is put
+> first. cifs_put_tcon(master_tcon) drops the last reference to the DFS
+> root session via dfs_put_root_smb_sessions() and frees it while the
+> secondary tcon and session are still active.
+>
+> This leaves a window where:
+> - Reading /proc/fs/cifs/DebugData dereferences the freed
+>   ses->dfs_root_ses->Suid before the secondary session is marked
+>   SES_EXITING.
+> - dfs_cache_refresh() -> refresh_tcon_referral() on the secondary tcon
+>   can access the freed CIFS_DFS_ROOT_SES(ses) before cifs_put_tcon()
+>   calls cancel_delayed_work_sync(&tcon->dfs_cache_work).
+>
+> On a KASAN-enabled kernel, polling /proc/fs/cifs/DebugData during umount
+> of a multiuser DFS mount triggers:
+>
+>   BUG: KASAN: slab-use-after-free in cifs_debug_data_proc_show+0xc0c/0x2180
+>   Read of size 8 at addr ffff888105d77090 by task a.out/31206
+>   CPU: 2 UID: 1000 PID: 31206 Comm: a.out Tainted: G            E       7.4.0-rc7+ #33 PREEMPT(lazy)
+>   Call Trace:
+>    <TASK>
+>    dump_stack_lvl+0x5e/0x80
+>    print_address_description+0x77/0x200
+>    print_report+0x58/0x70
+>    kasan_report+0x117/0x150
+>    cifs_debug_data_proc_show+0xc0c/0x2180
+>    seq_read_iter+0x4cb/0xb90
+>    proc_reg_read_iter+0x11c/0x200
+>    vfs_read+0x5c7/0x770
+>    ksys_read+0xbc/0x180
+>    do_syscall_64+0xed/0x370
+>    entry_SYSCALL_64_after_hwframe+0x76/0x7e
+>    </TASK>
+>
+>   Allocated by task 31264:
+>    kasan_save_track+0x3f/0x90
+>    __kasan_kmalloc+0x93/0xb0
+>    __kmalloc_cache_noprof+0x1c6/0x430
+>    sesInfoAlloc+0x4c/0x280
+>    cifs_get_smb_ses+0x2d4/0x1ba0
+>    cifs_mount_get_session+0xc4/0x4b0
+>    dfs_mount_share+0x1034/0x1960
+>    cifs_mount+0x5c/0x9d0
+>    cifs_smb3_do_mount+0x281/0x690
+>    smb3_get_tree+0x177/0x310
+>    vfs_get_tree+0x89/0x250
+>    do_new_mount+0x1f4/0x590
+>    __se_sys_mount+0x1d6/0x240
+>
+>   Freed by task 31312:
+>    kasan_save_track+0x3f/0x90
+>    kasan_save_free_info+0x46/0x50
+>    __kasan_slab_free+0x70/0x90
+>    kfree+0x181/0x410
+>    __cifs_put_smb_ses+0x5ab/0xa30
+>    cifs_put_tcon+0x413/0x8f0
+>    cifs_umount+0x2d8/0x3b0
+>    cifs_kill_sb+0x340/0x5d0
+>    deactivate_locked_super+0xa1/0x150
+>    cleanup_mnt+0x207/0x290
+>
+>   The buggy address is located 144 bytes inside of
+>   freed 2048-byte region [ffff888105d77000, ffff888105d77800)
+>
+> Hold an extra reference to cifs_sb->master_tlink across the tlink_tree
+> teardown loop in cifs_umount() and drop it afterward so master_tcon (and
+> its dfs_ses_list) outlives all non-master tlinks/tcons.
+> ...
 
-Pin the controller transport before removing the sysfs attribute and
-release it after synchronous deletion completes. If the transport is
-already going away, leave the attribute in place and return an error.
-Save the module pointer before deleting the controller, which may release
-the controller object.
-
-Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: 70fbfc47a392 ("nvme-fc: do not wait in vain when unloading module")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
----
-
-diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-index 77469214829d..c0b957d1c30b 100644
---- a/drivers/nvme/host/sysfs.c
-+++ b/drivers/nvme/host/sysfs.c
-@@ -496,12 +496,16 @@
- 				size_t count)
- {
- 	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
-+	struct module *module = ctrl->ops->module;
- 
- 	if (!test_bit(NVME_CTRL_STARTED_ONCE, &ctrl->flags))
- 		return -EBUSY;
-+	if (!try_module_get(module))
-+		return -EBUSY;
- 
- 	if (device_remove_file_self(dev, attr))
- 		nvme_delete_ctrl_sync(ctrl);
-+	module_put(module);
- 	return count;
- }
- static DEVICE_ATTR(delete_controller, S_IWUSR, NULL, nvme_sysfs_delete);
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
--- 
-2.43.0
+Applied.
