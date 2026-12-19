@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797673780;
-	b=i4PedGx79Ne9SUgLUXaJ/flDph8DatixaINACag/BZJdy12e2ytdVyc1gXs09Vqqgljm
-	 YO//3Cf5feuGIkzkDLUc2EJdvVOFo4roko8LCRGzWmPBeXmEpJBsslRbpiYUZaDuY+3zO
-	 8e3XmliTLhH0FcqnxHrzMR341GKM448OeEm5L9/VVQDHcHJuMwpA1lMj89whs1WGwHaSq
-	 1lx1s/gD0OiD+NKxkQm+quC7NZzEvWcf7pfaBEtjmKOnXF7pyFR9LrYO+GXMd6NyD/9wL
-	 oB5FcLJbTTiYxov8j8GZJyBbqCgpCmXfL2ibvC8lIzr4P4iXXW7rAgYKMd9fovMYsVQ==
+	t=1797673889;
+	b=P1yFb78c3j7HYi/z5wzlacBuM152iIgjDodrBgz0mWOMEp3UDDYudhc7Blv7rpvzrXd3
+	 /Nhp2Z5YIkTdhlUinYWoRKVd1XwAiKo9a37BqHGTukmKGmAvR/bPL5dEeryRwiwN1y01s
+	 91PJ0FYv9Vhp0LeYG3DjLHR77kQ9KzfKqAI6CjeVnBo2mB0jGV57QABefLL1P+kpxZzU1
+	 M+ky6m6HUbUM3SQwrNkFtJv/EVWz0M00Q3D2bUPcX7BYoRaEfamggGBWd/YkM0SgPJjaW
+	 2aBBjetfIw2iydkMkkxcRLgba/pkVmV/KVMO4DIPKUKspCVofCCS75coVgOAF7OLCZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797673780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797673889;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dwjTasVSdOcM0VRRymrJimcVaretmtlIkI4tu9bdPCY=;
-	b=l3N3KB1zZ+dKaUYnnfwyuqzuUbzSBjXZyKJWKr/d4D929Oq+54dNoFbGos9QuTWP17I3
-	 Kzd3aVVEW0g4I3uvG1U3g2fs6EtIGUIFp+zByf4qfWqbkHfpsBGdvOXu2hRekTUCs7VOu
-	 Ov1r/npuLR7uuFKirc2E1UjD9Uu8VOSbaTaQDj95BFg4GIJzDiEB9Ndk1YgVCnPcmwkeS
-	 ufXS8+jEgYDCPtQOO4+MLsccMrn+1YszzacyuuhZ49fXRu/LTl0pPFp6R8rT74TC622oh
-	 q8jy8gfeIQ8KKQ1G7GndvKkvn2cxV+Q/OucNNAVjLdLDZeJXQe4NlqaI/5GNcsmD1Bg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Bcpkx1UYl9Z15EhfZUMBZn3t+nlW17qpOusMmp3OCYE=;
+	b=gMKQHVxKp22Yvu3ntjo1Ff9/RbyJXoxLzfd8ppk4K5JLGSJ7IYrx8KfUwGnYCiEQjR6u
+	 r0SQH0uTrZxNZS7CHsc8K+f08Tnim9M+te5CA2IquyBA+br6nlDHEm8DJvMmM7GKFUGni
+	 3H4ZB5VP7WAprW3TlpFTFLDYhiTruyK4BDfiJGmkVMLrvOgQhZxCf8w9Gigjf8HTZKiG3
+	 nP8R46UXLnmqXtxMs/tAYNQjmUsGf+SEz5XgZF+8xOA5LMG5CbWKm24UdEPGRszMaBAmK
+	 QHxPKjUcYuIAK9rMKbS/XHHl51ljV8BdYPNYltXRpRgDmQokEYM7ofqJB8wOsFCHEAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKJpBhAZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CexQx01g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06075606A32F;
-	Sat, 19 Dec 2026 09:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91862606A32F;
+	Sat, 19 Dec 2026 09:51:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKJpBhAZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40E791F000D9;
-	Sat, 19 Dec 2026 09:49:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CexQx01g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D121F000D9;
+	Sat, 19 Dec 2026 09:51:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797673779;
-	bh=dwjTasVSdOcM0VRRymrJimcVaretmtlIkI4tu9bdPCY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CKJpBhAZxp5opk8i9nUxRhMDU5hSNyNSfIwGQJZMcntaHlP/dMPj31Rv4lGI4j1RK
-	 myBi29WRnvAywvphyzmbFvy1PdlJVTaXHJRHxJghrNbcPZ1eXGPTA53ikrPUgekUN4
-	 iVFPJn+q/JIJp6IfPx6ZhnnzIGX7Jkop6hG0Zt0/8uQRAmQ/6Fc+zO+bFWQ0/TrGJS
-	 CnPFOJG4IfXo6GpvbKG4TFdezPiH0vpIfCMNsP/b9G6kFK9fc3blweUQqEmsS8DB9/
-	 qpPjfR4QIqq2pkoDhICy7mg3Oh4hzFrG1hyotZKu2O+E/J9EhnUd3A/syjhYwGbac7
-	 0QL3vRdzW6O8w==
+	s=k20260515; t=1797673889;
+	bh=Bcpkx1UYl9Z15EhfZUMBZn3t+nlW17qpOusMmp3OCYE=;
+	h=From:To:Cc:Subject:Date;
+	b=CexQx01gME+NLBe10C33H/6YnhtvYolojaTxyAMR8xGznHbdzR+DPioyTvipUOJ0o
+	 x0NpDDYSlGE2aLDRTRCsekU8PCvQlE/CRn2XuYZNfnoRgrMuJ7TMBOkDCngg9cVNGN
+	 50ANv7OCt3eGDJ3X2LUEYe+rc8PVFuqZBUtPPfLp9goJ6bHKRlzxoIG2s7TVmJtmVm
+	 bLICNala24BG5kw+jd0G/dZGOAphfjSMthZY5tv8eS68aZDqmNynXVvJWNVSvq4SdH
+	 wtyDwx1NxjifDO5JQKdmaboyjQPSdVVw2t+9Pq0FHjpURhO1Dbp3d0BDE+N7y7JuoT
+	 T6aYXQBoQVQFg==
 From: Imre Kaloz <kaloz@kernel.org>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	linux-usb@vger.kernel.org,
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
 	linux-mips@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] usb: dwc3: dwc3-octeon: fix port power GPIO output select field
-Date: Sat, 19 Dec 2026 10:49:34 +0100
-Message-ID: <20261219094935.10099-1-kaloz@kernel.org>
+Subject: [PATCH v2] usb: dwc3: dwc3-octeon: fix port power GPIO output select field
+Date: Sat, 19 Dec 2026 10:51:25 +0100
+Message-ID: <20261219095125.10134-1-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <ayXb81hEYpALyZbo@vbox>
-References: <20261214113611.15066-1-kaloz@kernel.org> <ayXb81hEYpALyZbo@vbox>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,70 +60,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Thinh,
+GPIO_BIT_CFG[OUTPUT_SEL] routes the GPIO to the USB port power signal.
+On OCTEON III it is bits 20:16, with bits 15:12 reserved. The
+cvmx_gpio_bit_cfgx union carries the CN6xxx layout (CLK_SEL 13:12,
+CLK_GEN 14, SYNCE_SEL 16:15) with output_sel added above it at 21:17,
+so the driver programs the wrong field. On a CN70xx board VBUS never
+turns on.
 
-> If OUTPUT_SEL is at 20:16, then a lower field in that union must be
-> wrong too. What's the actual register layout?
+Program the field through an explicit mask instead.
 
-Good catch, the union mixes two different registers. Its .s member
-describes the CN6xxx GPIO_BIT_CFG, which has CLK_SEL at 13:12, CLK_GEN
-at 14 and SYNCE_SEL at 16:15 and no OUTPUT_SEL at all. The commit that
-added output_sel stacked it on top of those, so it landed at 21:17. On
-OCTEON III the register looks like this:
+Fixes: 93e502b3c2d4 ("MIPS: OCTEON: Platform support for OCTEON III USB controller")
+Cc: stable@vger.kernel.org
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
+---
+Changes in v2:
+- Give the GPIO_BIT_CFG layout on OCTEON III in the commit message.
 
-  63:21  reserved
-  20:16  OUTPUT_SEL
-  15:12  reserved
-  11:8   FIL_SEL
-   7:4   FIL_CNT
-     3   INT_TYPE
-     2   INT_EN
-     1   RX_XOR
-     0   TX_OE
+v1: https://lore.kernel.org/all/20261214113611.15066-1-kaloz@kernel.org/
 
-Bits 11:0 are the same on every OCTEON, and those are the only fields
-gpio-octeon and octeon-irq use, so they are not affected.
+ drivers/usb/dwc3/dwc3-octeon.c | 37 ++++++++++++++++++++++------------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
 
-On my board, a Cisco vEdge 100m with a CN7020, the old code leaves
-0x80011 in the register: bit 21 of the 0x14 it writes does not stick,
-and OUTPUT_SEL reads 0x08. With the patch it reads 0x140011.
+diff --git a/drivers/usb/dwc3/dwc3-octeon.c b/drivers/usb/dwc3/dwc3-octeon.c
+index 0c221429f94e..6d5aa0c38818 100644
+--- a/drivers/usb/dwc3/dwc3-octeon.c
++++ b/drivers/usb/dwc3/dwc3-octeon.c
+@@ -187,6 +187,14 @@
+ #define USBDRD_UCTL_ECC				0xf0
+ #define USBDRD_UCTL_SPARE1			0xf8
+ 
++/*
++ * GPIO Bit Configuration Registers
++ */
++/* Output select */
++# define GPIO_BIT_CFG_OUTPUT_SEL		GENMASK_ULL(20, 16)
++/* Output enable */
++# define GPIO_BIT_CFG_TX_OE			BIT_ULL(0)
++
+ struct dwc3_octeon {
+ 	struct device *dev;
+ 	void __iomem *base;
+@@ -208,25 +216,28 @@ static inline void dwc3_octeon_writeq(void __iomem *base, uint64_t val)
+ 
+ static void dwc3_octeon_config_gpio(int index, int gpio)
+ {
+-	union cvmx_gpio_bit_cfgx gpio_bit;
++	u64 gpio_bit;
+ 
+ 	if ((OCTEON_IS_MODEL(OCTEON_CN73XX) ||
+ 	    OCTEON_IS_MODEL(OCTEON_CNF75XX))
+ 	    && gpio <= 31) {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x15);
+-		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x15);
++		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit);
+ 	} else if (gpio <= 15) {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x19);
+-		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_BIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x19);
++		cvmx_write_csr(CVMX_GPIO_BIT_CFGX(gpio), gpio_bit);
+ 	} else {
+-		gpio_bit.u64 = cvmx_read_csr(CVMX_GPIO_XBIT_CFGX(gpio));
+-		gpio_bit.s.tx_oe = 1;
+-		gpio_bit.s.output_sel = (index == 0 ? 0x14 : 0x19);
+-		cvmx_write_csr(CVMX_GPIO_XBIT_CFGX(gpio), gpio_bit.u64);
++		gpio_bit = cvmx_read_csr(CVMX_GPIO_XBIT_CFGX(gpio));
++		gpio_bit |= GPIO_BIT_CFG_TX_OE;
++		FIELD_MODIFY(GPIO_BIT_CFG_OUTPUT_SEL, &gpio_bit,
++			     index == 0 ? 0x14 : 0x19);
++		cvmx_write_csr(CVMX_GPIO_XBIT_CFGX(gpio), gpio_bit);
+ 	}
+ }
+ #else
 
-> Shouldn't we be fixing the cvmx-gpio-defs.h then?
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.47.3
 
-Agreed, the header should be fixed too. The rest of dwc3-octeon already
-uses local masks for its own registers, so I'd like to keep the driver
-fix as it is, which also keeps the stable backport to one file, and
-send a MIPS patch that takes output_sel back out of the union once this
-fix is in.
-
-> Is the output_sel also 20:16 here for these platforms?
-
-The layout is the same on all OCTEON III chips, and Cavium's SDK and
-mainline U-Boot both program 0x14/0x15 at 20:16 on these. I haven't run
-this branch on hardware, though.
-
-This branch has a second problem. CVMX_GPIO_BIT_CFGX() always gives
-0x1070000000800 + (gpio & 15) * 8, but on CN73xx and CNF75xx
-GPIO_BIT_CFG(0..31) are at 0x1070000000900 + gpio * 8. So on those
-chips this branch reads and writes the wrong register, whatever the
-field. I'll send a fix for that separately once I have run it on a
-CN7360 board I'm expecting shortly.
-
-> Is this the path your platform uses?
-
-It is. The vEdge has port power on GPIO 4, active high, on the first
-controller. Without the patch the GPIO stays low and nothing is
-detected, with it a USB stick enumerates. The second controller has no
-power GPIO on this board, so 0x19 was not tested.
-
-> Also, did you confirm this path too?
-
-Not on hardware, my board uses GPIO 4. On CN70xx GPIO_XBIT_CFG has the
-same layout as GPIO_BIT_CFG, with OUTPUT_SEL at 20:16, and the old code
-wrote it through the same union, so it had the same problem.
-
-I'll send a v2 with the layout in the commit message.
-
-
-Thanks,
-Imre
