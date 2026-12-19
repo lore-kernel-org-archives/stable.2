@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797670843;
-	b=F+Wnsyd1/ZDqe30NFsMz9eRHjPzotpzhJP2+u1w6gOpIY6MxBOfmWtr2YCRyVdjjfdIV
-	 D6BUCiEW/LT36PqfGas0/BBYIUKSs5QOTdz68WIHYIXhLPirwcfZGC4XhMd6RG7gDKY1D
-	 uuCxJg7oYFTSLuvTRaFLQQcFqx4R9H6k3vFFXNdK7344fBIRSFehX5nuwjGLCplETJ6ff
-	 n0WIqm+q0ufNrF2qAHdL1mZAVHw3EC9Dkgdlf8Qo+4keDA/kkTF74Qx8+cyd5i4ukRtG8
-	 q+Kb5xDxnqTxMJKO7z82nirRCt1vdiLT4yLoKyQ2XkTqGNXy3oYNWJQhAnsLHqLgPIA==
+	t=1797671146;
+	b=0Dh/c9wgwicwHyQ9rVREiBfUwpxzmamiT+wfu/Oi+eZO0v7aEgqWPSVi3DVfz5mSToZa
+	 uAicnpBafjxIFAQ7CL8KtEZgMSTNzfYTcbYzkyu9nTXVPnDPOb0pcqLt5pr6vhgxlqWSw
+	 6zOoXMV6v1kd/10pn9K6oANbt20uF+XdiA1uoqMGhxQrGK5ls8yxJ1VZzJj+Zhwb7HeWT
+	 jI6Ih2uvNhqXcqUcIeULLjP5Y41s8cH+jhwpZg0LgDnvKHgTwjNQNLHgU7R5lbeTrfpLK
+	 sHVXPvyQJNveDKagmnC2WXpGWDac8Tw95Up6AkpHcPsfJ8ZPFYCzmTQP3lZuW/zbbiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797670843;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RbrAdxmRvkwB9lBdAL7KlRCM40RkIv7ThVVViR+5GWI=;
-	b=TSBlcZr7fW7fyUDblykY6rfVLfR36XOFlOPj5GDlQvDrKq0psAnAOtdxGGZU2eaHZQHN
-	 gRnpfILoog3m5vOvpjyD+38GokrBkz61vUBKoD2UPujKXqpAPA6vOZA+wCWOpeuCnszXU
-	 ssOTRKDildzmcm4f9ccy9mXNyqC8S/KAJej7ETt2gXQoJXhU2knkcrIf7iUV1Q2Ag2Jl4
-	 GNV1NUvzdp5XDzM5zO01j42lG776Lk/km11Spa8vQwOnDcUenWJk4/gc7ed8fWsUYeIaf
-	 SBXDYQRSxVdkX7XY3/mmAKFIYrQ2nVrDpY0GxB6T6eCEZ2Ta6hH4MefZoPrIIUvuXZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797671146;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=McJCikQIwBFwy9iowjOt1F/vvceKl70w+B7Kde118OM=;
+	b=cgzEIoB0m8oifjQGBmbSTMD+rZ5ik7waov6My8DpJZfAUtjn0NfPrD1CDUbowG2EGT+w
+	 EOdDAFXi9o0KspctJTqSHU6PRsXRmsydgBTQcJGR1AwW/B1EgDwizkb4FMOQ8DnJWhPMy
+	 tJ9RAYlt6EUZY/tnqXtIZc/DQmL4y9n0eS5cOQwL3pFwefazZKCG40+wy1kC0c8HA41dG
+	 xeWGFRhOIzyFSNX7HAEHfGBX1FYREltug4XhCMrn+Gdhqu51FuW+Ts/Yf8w27FQrhIe6E
+	 Ti8SkwSNQRa70/w+o7vYIC+kUvrQtOhmFai5TO64JOt/pdspc1oqim/8IcUJs/L+o+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vFF3vk6+;
-	arc=none smtp.remote-ip=95.215.58.154
-Received: from mta1.migadu.com (out-154.mta1.migadu.com [95.215.58.154])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=oXtruJA9;
+	arc=none smtp.remote-ip=115.124.28.3
+Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3E1606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 09:00:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C3E1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5001B606A32F;
+	Sat, 19 Dec 2026 09:05:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5001B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vFF3vk6+
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=IWfOKvJmUgeaoPlsi7t4EGt5TKVDRaWPCqcJ0xpSTWU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797670839; v=1; x=1798275639;
- b=vFF3vk6+bGnsLRT4DS9a/4ehCtbuSXwsH513M+XrfcSJgLT36SPmHxR2vnQb8EqKkPpU1w31
- hCsOAGMZcphPCOfkUBqxNsTCEH42a9OI5YveALIWHh7JHPw/1U2Pbbq9SLuQrQ9Q31ckKg6MDRj
- tFD6mrR9XBSI3gGgCo/fd5lw=
-X-Envelope-To: stable@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id f9c885a457e2a9de;
-	Sat, 19 Dec 2026 09:00:39 +0000
-X-Mizu-Trace-ID: f9c885a457e2a9de
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <3444ce9b-940e-4cc5-9e47-b2d6d1d85192@linux.dev>
-Date: Sat, 19 Dec 2026 09:00:38 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=oXtruJA9
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797671136; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=McJCikQIwBFwy9iowjOt1F/vvceKl70w+B7Kde118OM=;
+	b=oXtruJA9wjz4iJwu/HT7jaoobM+OBuOIScaQ0aSpwExuBt1z06dqtg7MbHqt1S8cbKea6RoG+FY8WKsbKQuDtPSn58nZ7peGVSCHoW7GKgYu+oXlN+C9NRspKiJvkFQNGtudlP8uF8zPTMkehM4naYaERMbUGjkBJGoMukb0P+E=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07458159|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00972648-0.00179915-0.988474;FP=4357638481270916759|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kRZsSI6_1797671134;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRZsSI6_1797671134 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Sat, 19 Dec 2026 17:05:35 +0800
+From: Liu Chao <liuc63@xiaopeng.com>
+To: Robin Murphy <robin.murphy@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Lin Qiaojie <linqj@xiaopeng.com>,
+	Liu Chao <liuc63@xiaopeng.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] perf: arm-ni: check the node id reported by the hardware
+Date: Sat, 19 Dec 2026 17:05:34 +0800
+Message-ID: <20261219090534.1866489-1-liuc63@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,62 +65,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] scsi: libsas: Bound the host name copy in manufacturer
- information
-To: XinCheng Wang <26031212453@stu.xidian.edu.cn>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: Jason Yan <yanaijie@huawei.com>, linux-scsi@vger.kernel.org,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org,
- Bin Yu <byu@xidian.edu.cn>, Shuo Qin <23159100078@stu.xidian.edu.cn>
-References: <179764674802.5948.15185438668387031531@stu.xidian.edu.cn>
-Content-Language: en-US
-From: John Garry <john.garry@linux.dev>
-In-Reply-To: <179764674802.5948.15185438668387031531@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/19/26 02:19, XinCheng Wang wrote:
-> The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
-> from the SCSI host template name. If the name is shorter than the
-> vendor ID field, memcpy() can read past the end of the string, as
-> reported by KASAN.
-> 
-> Limit the copy to the smaller of the name length and the field width.
-> The response buffer is allocated with kzalloc(), so any unused bytes
-> remain zero.
-> 
-> Fixes: b98e66fa0b68 ("[SCSI] libsas: add host SMP processing")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: XinCheng Wang <26031212453@stu.xidian.edu.cn>
+arm_ni_probe_domain() reads the node id from the node type register of the
+domain, and arm_ni_init_cd() uses it as the index of the component into
+the array of components:
 
-Reviewed-by: John Garry <john.garry@linux.dev>
+    node->id = FIELD_GET(NI_NODE_TYPE_NODE_ID, reg);
+    ...
+    struct arm_ni_cd *cd = ni->cds + node->id;
 
-> ---
-> Changes in v2:
-> - Use memcpy() with min(strlen(...), SAS_EXPANDER_VENDOR_ID_LEN)
->    instead of memcpy_and_pad() since resp_data is already zeroed,
->    as suggested by John Garry.
-> 
-> v1: https://lore.kernel.org/linux-scsi/179758374445.5948.6748716032853142323@stu.xidian.edu.cn/
-> 
->   drivers/scsi/libsas/sas_host_smp.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/scsi/libsas/sas_host_smp.c b/drivers/scsi/libsas/sas_host_smp.c
-> index 2ecb8535634c1558b53772423daaec75fe6ee247..a7c3f17980e0bed546a040ecba97cf5236ef4ed9 100644
-> --- a/drivers/scsi/libsas/sas_host_smp.c
-> +++ b/drivers/scsi/libsas/sas_host_smp.c
-> @@ -268,7 +268,7 @@ void sas_smp_host_handler(struct bsg_job *job, struct Scsi_Host *shost)
->   	case SMP_REPORT_MANUF_INFO:
->   		resp_data[2] = SMP_RESP_FUNC_ACC;
->   		memcpy(resp_data + 12, shost->hostt->name,
-> -		       SAS_EXPANDER_VENDOR_ID_LEN);
-> +		       min(strlen(shost->hostt->name), SAS_EXPANDER_VENDOR_ID_LEN));
->   		memcpy(resp_data + 20, "libsas virt phy",
->   		       SAS_EXPANDER_PRODUCT_ID_LEN);
->   		reslen = 64;
+    cd->id = node->id;
+    cd->num_units = node->num_components;
+
+The array is allocated for as many components as the hardware reports
+through the child node count registers, which is not the same number as
+the highest node id, and nothing keeps the two in step.  A domain that
+reports an id above the number of components makes the probe write the
+component structure past the end of the allocation, and the error path
+then uses the same id again to clear pmu_base.
+
+Refuse an id that does not name a component, and keep the error path from
+using it either.
+
+Fixes: 4d5a7680f2b4 ("perf: Add driver for Arm NI-700 interconnect PMU")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+---
+ drivers/perf/arm-ni.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/perf/arm-ni.c b/drivers/perf/arm-ni.c
+index 03a1c6bf9223..3ae2e9ba103f 100644
+--- a/drivers/perf/arm-ni.c
++++ b/drivers/perf/arm-ni.c
+@@ -524,9 +524,13 @@ static void __iomem *arm_ni_get_pmusel(struct arm_ni *ni, void __iomem *unit_bas
+ 
+ static int arm_ni_init_cd(struct arm_ni *ni, struct arm_ni_node *node, u64 res_start)
+ {
+-	struct arm_ni_cd *cd = ni->cds + node->id;
++	struct arm_ni_cd *cd;
+ 	const char *name;
+ 
++	if (node->id >= ni->num_cds)
++		return -EINVAL;
++
++	cd = ni->cds + node->id;
+ 	cd->id = node->id;
+ 	cd->num_units = node->num_components;
+ 	cd->units = devm_kcalloc(ni->dev, cd->num_units, sizeof(*(cd->units)), GFP_KERNEL);
+@@ -746,7 +750,8 @@ static int arm_ni_probe(struct platform_device *pdev)
+ 				arm_ni_probe_domain(base + reg, &cd);
+ 				ret = arm_ni_init_cd(ni, &cd, res->start);
+ 				if (ret) {
+-					ni->cds[cd.id].pmu_base = NULL;
++					if (cd.id < ni->num_cds)
++						ni->cds[cd.id].pmu_base = NULL;
+ 					arm_ni_remove(pdev);
+ 					return ret;
+ 				}
+-- 
+2.50.1
 
