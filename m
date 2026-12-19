@@ -1,101 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797667103;
-	b=AE6m3buyUABml95OM//CvVOKNynaSJk2xgy7srrljBdkk4xjnAG0uQDcJGXoFmr+do3m
-	 1Ehh7++wG/N9V+UrO9K0fXZxSctHWaJrICQmVRwom3eAql0M2VO4cMIcKLvPvUT+C/LAH
-	 OjIWLqqLO5SbRpsRTcAwpuZ39+B6TWwYQJ5FCyKfB/6Si/r97MDNodefqW54TawtrHUqU
-	 GofAXuJReeYwwclW5SZe7aeTvpviXbFGqeSh4+AE74G6DKrSYrMcNYA0IK9J/SpjEFODy
-	 jPWvA+jxsRof6HChw+AmSDiQ/bQbH05+nDqRCuccfj43GdeBCqRFwDQkKU8EkfArtjA==
+	t=1797667133;
+	b=i5SpZZTBWJUBfp/3hb28e2pC3lMRYNAO+ujHI6T542Fb3QWmciVq3GerKEeT3xoFy0vH
+	 H3LimruLJMKKAxJ/gMd4iRsZjJUWZ/8IR7pzXlKH6SuCw33Wpr2FgpD66E6dWOyaT7KpV
+	 KDegM5Wc0OQg93mqjQf/kNyAuFo3Eaa8yWahCxLyzkLstQmsl+eTa0ZpcSdnYOPhp9T13
+	 YPCdapA1F8ii1kyBe5zSzaprkAO7Ch4vQl6Gqr14nziKfM6UieUkAbyJbHdqOnbkFLtWN
+	 NgHpZsppudJjQfy9AVInCtILavE5LqmttHNpBGe8meRggjZbGhVWsobyBhFEyd/oZOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797667103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797667133;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Pg6ANjegTbo4IjujZq03yyqArw13pDkp/qtb/aDZLGU=;
-	b=zQvuCQXX4dLGz6PtbH4KGFNqh+FJpnd2s3J+6sMhITrd498NzSQMdfvqO2z3ZevOcalX
-	 UEo61ThKlafYuXUqc5ohTetapk5Ng8tETu8dAlLwcQsiTMEfLNLGH5O+Hq+dZ/JzE6Ymi
-	 jTDZE+YFdxZWUZDnwOdh/wpis5RlcH90nXTt5RwNfyg1BP80zwH+yJhUHyK9ebFBFp4ds
-	 8WGAV+1q9A7HfFLOmfwkymiO5IexygB6zaRufuP1SdGX2dvW7WA1kijHu7Cy4Q4iaVh9M
-	 CSxXQKmUmzR5D44AvNW2Fk5Y4XvkLtRVYe4yA4OeDNR2GnwR2OfgBmDeU5BWt2oe50A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
+	b=R7XlMj94/zUUF1NxglawXp3u0nmtJYqF0L9G0nhauvcV6pFnx5K6sgLm2N/vc70ZI+x8
+	 Qt2FdoxHhhcL+yEebWunrLeugFKMlKHCtGk670PxQCuvhuj0zGJlWDP8gvW3Y2W0mxFSR
+	 76J/LwxMA7JyA7qDIPV9ZgbHDSmtxG79j3O5GWI3IWsvxD5tLXeCBMv9H9cj9KzXtAE+e
+	 jcwpBG6gn/3pNfb9n3wkmcjtXsTc/Sel/KcTKz/J67g+cfxpSvSAr/A7i55a/2e8QzIqN
+	 vdOTM115iK2G1O+EF19oce+rq/W/G2k992mBZLDLGpKVrbsKFGAaMJILwdv2aDsxTKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZRQzWJCw;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VXzq1h18;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF85606A332
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 07:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CF85606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13549606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 07:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13549606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZRQzWJCw
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso676748f8f.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 23:58:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VXzq1h18
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b546061d58so6664460c88.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 23:58:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797667102; x=1798271902; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Pg6ANjegTbo4IjujZq03yyqArw13pDkp/qtb/aDZLGU=;
-        b=ZRQzWJCwcRa5Bj0wjIL0FrZAFNmJQU8PJOqv8UE4iawEu8IIY5hzD2V/3pmxapnsg2
-         wl87TLDvR6oWg6uWQl6zq2+DsRuBihEsG3N1H5FuY2N9xHg1fFnZrmgI5dn1MRPyTOkp
-         J7kJ86ujfAmz4ru6T/d6V7TZxYE7sfSrPe5ERn0AJRcw/6s4D65sAHmAkCZXdvMVJfQQ
-         eBCFEKSWRrOaWkGwrvrVa/ZRFGhOy/SOD8hgsYTacZAiFJQZiwDyr7oZjhEOQkZmuOZW
-         TL9rDdZFJ5FStfyYa2vNhJm8R6S3WfvWQTZ36Bfk1Kvifdy2vhVfc3uYHEDmhCN6z+z5
-         bL3A==
+        d=gmail.com; s=20260707; t=1797667132; x=1798271932; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
+        b=VXzq1h18W8f71291ZIUXxngMiz8CIve4s7LgR2VgkghHpizoPBxzIpsDmDkW1UaVRs
+         q4002DZ+t04JlkFJ5nysPo+lIqyyykORlCzGPsKgE8gDGpmrlknTAF+/zsCsmVwBwPSy
+         /7VjOWVCzccSyo9rB/Xd4+Zim3jbddiBFwc5KYMmW0raBdTnCb9FJExubQtmQXVhoJ96
+         rl4s3hQ/WYyffSzeyQqJr/XA9V2uChWjk7UqR93kl+An5IYp7NGh9hcoUCIrXKd/93JP
+         F2drzfN0BWQw45bwvRbgmbSRYt1ZA0SDLtHyjZYHM1KFmIU0obA1U3mcNEdKjUi453DZ
+         3Mpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797667102; x=1798271902;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Pg6ANjegTbo4IjujZq03yyqArw13pDkp/qtb/aDZLGU=;
-        b=1hL0EcSMCkf+qrhDA7E6dg/IZcnDT8YWyuaDhvyjw5UmSizdSw/YNZj8UV6Zq9Swn5
-         EnndY7YOL86d6yGdRdeUzCFNjr+j0zQHaRSH6uA+jFRlTa/AD5e7SH9H5m9AimM0yn+Y
-         b+yg+kKZUpLPEsI2QcVQDCm+BK3kmq/oPgDQUgfLrxWoGIW7aTlrwFETPb421jk/ryQ0
-         Q/pfsJyp7ZfYlfkab4Iqpka0twEy5X3pCRDP08sG/a1dhCA3vhOXQRsTORxcNC1KBxyT
-         igPwJQIGb9tBrvprqDjuqLRGY7RAkG6FH35dJkS6fksFDuYXKXpAVdsr7NsmlRol7g/C
-         RiKA==
-X-Forwarded-Encrypted: i=1; AL+hErGXTZVm1ddp/A5mtUbnOTJu5IOX/jROUrs4/3qiP1YuGOuwhxypvWRQp2FvuFZ3saYnVHHJj/I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGW4NYPyMm6VYfhwrtzRUO6bhHEi7DmIGCst3F+90ZNj15+7JTN
-	BB3s28KJcquve7Q+YtScwLdicOjv0i6cIaiXoOJoHNmD6YNJpim8ARZT
-X-Gm-Gg: AZFdTZc+4Q8kcln5xaskdfsXvyXvl3fl4o09IoTajh3kV7OgdN1W3mDB6f5p8ZoqSYZ
-	ExWtaUOJGbNXfOLDa0yp2D0zIqUL3J4qtePCILX9T6tcjPIx4TrP92blEr2/2K8dIf1M0/MOkyX
-	jW6BMYneVyjFa+y7AF9y8DPnMEDq8TpP9DOjzzDD12ksdAnovEFOq1bA5ozW+SCoNMJXrPeuUDQ
-	7n+TBj9ifc5SlZBo6j5GpbQVxaedsGn7ZL1Az44LJKmd1McxN5LnQCwLEDYUCG+BiSDGmiqbyyI
-	kx1GKbnJBj/9WSt7JRQPKSxGxq9peOECu5pNFtt1XoVvStgE+TMy9Y6GEwm2SLoQIZOzFMnxQLK
-	FiUyteZ/f3NffZjC7bPTAtBXJauanEt+Dng+iRB14nYA7BCbi8LfbHjU2f6j7dxAohJtTluSMhy
-	4ZYre9Q5hf72bacaaNcN4BJ483nbZ2Yz25vJOBZkVrr2nbMl1b6LJq4NplrRJq8Ba/Saj9hTQ3w
-	3b88y2KHWYGj/Ci02poTUEBJErFdiBHOfCbikgxSUJET7ubomsGw8t8VwWw8t86ScHIeUfVmBEF
-	2HxEBHPtLfavEwfLbppr2UP4hVCLP4U3L7KnT3ZVDHBn9r46MsX/LYSw8cC0Ww==
-X-Received: by 2002:a05:6000:26c1:b0:4ed:3542:562c with SMTP id ffacd0b85a97d-4eef34a0905mr1191112f8f.3.1797667101512;
-        Fri, 18 Dec 2026 23:58:21 -0800 (PST)
-Received: from foxbook (bez169.neoplus.adsl.tpnet.pl. [83.28.37.169])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm212258f8f.21.2026.12.18.23.58.19
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Fri, 18 Dec 2026 23:58:21 -0800 (PST)
-Date: Sat, 19 Dec 2026 08:58:27 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Colin Miller <jearil@gmail.com>
-Cc: superm1@kernel.org, philipp.plocke@delta4.net, acaringi@redhat.com,
- bhelgaas@google.com, gregkh@linuxfoundation.org, linux-pci@vger.kernel.org,
- linux-usb@vger.kernel.org, mathias.nyman@linux.intel.com,
- niklas.neronin@linux.intel.com, rishabh.jain1198@gmail.com,
- regressions@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Message-ID: <20261219085827.17a9423f.michal.pecio@gmail.com>
-In-Reply-To: <20261218195629.18104-1-jearil@gmail.com>
-References: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org>
-	<20261218014519.33726-1-jearil@gmail.com>
-	<20261218153922.7c9ce73c.michal.pecio@gmail.com>
-	<20261218193937.0d289b7b.michal.pecio@gmail.com>
-	<20261218195629.18104-1-jearil@gmail.com>
+        d=1e100.net; s=20260707; t=1797667132; x=1798271932;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UOILuQUJtXgJ+p5DwiuqZYfDT1M/LG5zX2S0L71N1g4=;
+        b=wYe7sMxt4+Hr5E5qNNTSxA9FMCVwNPZLEboRyilu/hzK2S5Q1HLL2EabKYkZEBbcjh
+         MITUuckkIcRmg7L4PMBMy5M4hD5kazXirpPYQtfUBVyO3Ic/TI9wkyPirvGAxZeoIQ/c
+         3j/oelQaAG5z6vbrLPyS6YsJdQvJm2UnoiwpNDzlcSLLZ2U2YGvI+jioruITBS9yfmcF
+         NVWyHE9AP0L8rLzcZRCsOKNb6NPaXJEqw5WTQLkwVR4WZP1OZ2JW1ksa+nuxw8CCFccm
+         lRuku0/ufGsUdev/cSaQFwas+TVEALzopLkVgSxEjyjCBhHWadNlmr7OSJruIgioWffg
+         wftw==
+X-Forwarded-Encrypted: i=1; AL+hErHfC6nLYvNQdFURTd/Qfb0KkzyLyXJrnzz8ZU/EQR6y8DNb9Ytn9pNm91DtpZT2ijy7lV1eGto=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIyn9bPDEr3JxQ+8+wHw55JNNwQfwlH6qj+NNR9B6uQYxjsGVr
+	Vm+XxLXDajbkqJlMteTaV0SKhc7rsyCUKTqcCvi65rcpNBURmgRT+gft
+X-Gm-Gg: AZFdTZe4jvpaaqR1GpSsLJusuweVJTEIeMSAao5+UkDF6kmxBpe4zPGGW0Pe/avpeyN
+	mfgw5LfZs2yQoUI3Ct0jHq1HUIlJ2KYIU21qL5INeOkvgk/5ZAA6WpDDuGKbcgymEtIUaS7ueC/
+	kSytRzW4fFRNPrtHaKnmaeOseVkR6KY8GAoe6S5z02BWbN4mqhlCeaxdLMHux89vtGPP8gc7uUy
+	ftqEmzh3ec6u+lZFaPFCWTs7XyIfpiYOYZNIrQyd9WLT1CpmGF/NHX+sUervGYxJyWqCXOqUQOG
+	S9VhVjB1yaQHqXrvz33XGHUgKfwYUT7HrOLsSShvMZu2SSkJST9TTn6wY3Zc6v9o2LZCrtxLl4q
+	g/WiQjW9BCEJLJ8+RZvPGvXMXkXCPS2q6kd3vkeDL652ULHd+BG+pS66l22e+K65bmPfnRQHnKR
+	3hA4v/eo5Yu5WZTlHvKqsu6S5KJhk7btp1aaXL/FbXVwPg4bIcVl16m2WJ6gjI6AEXm7OEDi1SS
+	W1LDpvtgRBiKGeIii6gxUUa/kw1mXlBP6QBz93I+mBZ7rPl116M9ktEA4PTIuC8MbAnH1girfLt
+	l6y+QGB3H+s2qRXTySv1J2nAdwT52TU/kFpnfPjzOsaPBnSL0S2ERsxrIepWRZzFOO88/x5MONm
+	gyaUdktnkK5RI8a5IhG0I0S9WZIY2CW1LLsoQHzhNhC7xIAHx5GcoUcZf4MfHjw==
+X-Received: by 2002:a05:701a:cc03:10b0:1b7:7637:2500 with SMTP id a92af1059eb24-1c1c25a561emr732244c88.13.1797667132091;
+        Fri, 18 Dec 2026 23:58:52 -0800 (PST)
+Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm4947167c88.11.2026.12.18.23.58.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 23:58:51 -0800 (PST)
+From: HyeongJun An <sammiee5311@gmail.com>
+To: stefan.ghetu@nxp.com
+Cc: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Jyri Sarha <jyri.sarha@linux.intel.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	sound-open-firmware@alsa-project.org,
+	linux-sound@vger.kernel.org,
+	imx@lists.linux.dev,
+	LnxRevLi@nxp.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ASoC: SOF: sof-client-probes: Fix probe_points debugfs leak on unbind
+Date: Sat, 19 Dec 2026 16:58:46 +0900
+Message-ID: <20261219075846.4154712-1-sammiee5311@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218074006.2955435-1-stefan.ghetu@nxp.com>
+References: <20261218074006.2955435-1-stefan.ghetu@nxp.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,50 +111,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 11:56:29 -0800, Colin Miller wrote:
-> On Fri, 18 Dec 2026 19:39:37 +0100, Michal Pecio wrote:
-> > [    1.323657] pci 0000:02:00.0: USBLEGSUP 00000801
-> > [    1.323659] pci 0000:02:00.0: USBLEGCTLSTS c0000000  
-> [...]
-> > I have utterly no idea why 800 chipsets don't display this symptom,
-> > until OS-owned is set and then they do.  
-> 
-> My 800 chipset controllers read exactly the same values as your
-> ASMedia chips. I tested your set-on-suspend/clear-on-resume patch,
-> and it looks like the bit does not have to stay set. Having it set
-> across one S3 cycle is enough, and clearing it on resume does not
-> undo the damage. Details below.
+On Fri, Dec 18, 2026 at 09:40:06AM +0200, Stefan Ghetu wrote:
+> The probe_points_available entry was stored in dfs_points, which
+> overwrote the probe_points entry. Only the last dentry was removed on
+> unbind, so probe_points was left behind and re-creating it on bind
+> logged 'already exists'.
 
-Hmm, OK, thanks for all the testing.
+Hello Stefan,
 
-And by the way, are your webcams usable on ASM4242, does ASM4242
-break if OS-owned is set?
+I tested this on a Dell Latitude 9420 (Tiger Lake, SOF IPC3,
+sof-soundwire card), on v7.4-rc6 with the patch applied to the
+snd-sof-probes module.
 
-And do you have the original problem which caused "always assert
-xHCI OS ownership" to be written, namely failure to resume cleanly
-and "xHC error in resume, USBSTS 0x411, Reinit" message when this
-commit is reverted (or on old kernels that didn't have it)?
+I loaded snd_sof_probes with enable=1, unbound and rebound
+snd_sof.hda-probes.0 three times, then unbound it once more and
+unloaded the module.
 
-It would be genuinely unhappy if there are motherboards where no
-OS-owned breaks resume and OS-owned breaks UVC. If it's the same UVC
-bug that affects older ASMedia and Promontory chips, we could work
-around it with something like:
+Without the patch, probe_points stayed in /sys/kernel/debug/sof after
+every unbind and after the unload, and each rebind logged "debugfs:
+'probe_points' already exists in 'sof'". With the patch, the three
+probe entries were created on every bind and all removed on every
+unbind, and the message did not appear. Neither run logged a warning.
 
-https://lore.kernel.org/linux-usb/179750761244.7.16958346693573846025.1869202912@yasunobu.dev/
+I did not test the error paths in the probe function, or probe
+streaming itself.
 
-But I don't feel good about it, because OS-owned clearly has a side
-effect of "breaking", "downgrading" or "reconfiguring" those chipsets
-in some manner and full extent of damage isn't known.
+Tested-by: HyeongJun An <sammiee5311@gmail.com>
 
+Tested with Claude Code.
 
-Mario, any chance somebody at AMD could look what's going on here?
-
-And if there is any simple tweak we could apply to older Promontory
-chips like B350 (which has always had similar UVC symptoms unless
-patched as above) that would be nice too.
-
-Regards,
-Michal
+Best regards,
+HyeongJun An
