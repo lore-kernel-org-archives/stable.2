@@ -1,71 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.107
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797692691;
-	b=4eJouLxAcQt/1iiahPs3qRhdcWdtLqdmvjyMniAjATrEeNtjjxtrAVRPBFYmqYOAJjZr
-	 Ow5rC89ywJh9ddRaHV/tPpwVW4rlLsbMcCt0A7uw+pZGDi6gftYZjMN1uXfpoJSyfQOQZ
-	 P61Xh8MeKtHzeUWcVVkiLvBj3Vq+ty20sD+twAJr09qrVcR79YQMEE292oo3oh4So7H6L
-	 TXyMxlEzTzcXD5PP+OZNEySNh9hVGE6hdsyJSEAo5ttdGeEwCqCAL84xq8Smf22+6/dIe
-	 1wOo7XRQUm4IxIiI5pIulA+AqSmslta6RhOe3FKLj/3eRG/DeQiFnzEdPca7RU/tfhw==
+	t=1797693268;
+	b=Fkd4Y889sfnJVPds6H56ZPGC5pzpCGFzR0K+4KUvi+/jHQow2tek7VRXfY3xblUj7NSG
+	 h6lkAG2tDUsHR4WQ8/rstSdR+iUOR8bs9s7oT82uXFZP9CsqX/PzF8dL19uqX/M/VHXcQ
+	 TZludr+1BH4Z7i6Yx0MQQWHm1y7DQVIv4NMO2AfR7qK7+Xm+I1hUOu1CXa/oiQo6AgTq4
+	 X0QkbtPw1IPwX+2/w6bzx4IrCijkEPTehc0xnGCYKkn0vMkTeAq0JZCESnIZJ6INWUeAP
+	 UZ8+ZPnP7h80uZONvrKa69bIRx4ny3xgsFpQ9j2hiVy8NnHtpCfUgIOFrtRrwIHZuBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797692691;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-Debian-User;
-	bh=Eo/BY3msb+IaPLcVaveeQI1WVCYlToIm3Zxhwmx8DoU=;
-	b=Tj2diNdib0TWCRly+QrA56hXPGsYGYKTRrGkJRmAtnPuBnYM3rqmByB5p0CeAaY20Gd0
-	 wIJM7xyAdN+RBbc9eP/qzsqOkRE8ouzMuJ6Q38imb4NOYf0PqjzIPQovJrdzI5NEXfh+t
-	 6c8tr1p8ju6iw0vpB4H3GdymuLAp3rUG7zf8foFzaHI8vCWR4tll8pyDPtmwj2WTfNdp3
-	 rLI4nmVtE4XX/2dsMTHIyLud5+DIOoocNv8pUyH+HOh8M/7ACz3ryJPjNzBRT37G0Nyfe
-	 ba4jB3rn32ub6qxUbt3nkq/265x8cANlxe1ewb+Zpg+4rPFLBhAr2+LuiyixCMIr+xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797693268;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=BpJSDRDCQFTr2SAoOwrQOkCPAfzg6qOP+hv/SmKiI4k=;
+	b=5opc7qv9Mn6yJSUNxKW3dNhEj3lK2UD7xsEMjXj+s7Q3rqJCZD16nQPxSrrEwRR4rHEq
+	 FDfoZSOUS5jFdmskUPx04vR+ZzDNpWEJT/7YlcR6IYuxBWb6EHk/JBt+KNIE+RCtlWiIk
+	 STOYlZYH6C36cd4rWTQqirjGIrDAe6kju0sE3ndJqzhI35y2Sb+BuJbiIqINhgSbgYCde
+	 sgHghDJW+5IWy9HNFtSWAMkwlrUHKO4A4COHUb95PLDwNug/SMGnDPhYXZ/mlcIdwFdvL
+	 IsYqk04kvS07CtRhFH0N990GzErPiHD2ayRtm8aWpkiqxqaZi0ePF2w6A12+ydchVcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=cv99z9wF;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dmarc=pass header.from=softbase.tech;
+	spf=pass smtp.mailfrom=softbase.tech;
+	dkim=pass header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=tdgu7AqO;
+	arc=none smtp.remote-ip=109.224.244.107
+Received: from mail-244107.protonmail.ch (mail-244107.protonmail.ch [109.224.244.107])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07506606A32F;
-	Sat, 19 Dec 2026 15:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07506606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F4A606A332;
+	Sat, 19 Dec 2026 15:14:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72F4A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=softbase.tech
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=softbase.tech
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=cv99z9wF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Type:MIME-Version:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=Eo/BY3msb+IaPLcVaveeQI1WVCYlToIm3Zxhwmx8DoU=; b=cv99z9wFMOJ8E2A6hytm5oRHMS
-	Ue+4IA/uFDxnQ8DuIbxyf58OeBM0O4uPCMGPoP9NDZxTTEa+4vM6Y0IaaUKJGGipqcvYEcYZfvBKy
-	Lu+EqGtjWuw1hEG+a9KOYBTzeNN5rQlfvv/TnOZHmeQRjK3G7Ed1txQ2rWmS1mdEfDhhZWoFyy3Bx
-	zj78Iw3DWATHsv4MVW4xpNXgau7xBNI3FE1Otd6VEOs3CgZEWDVvA+DkSC7yxZJN+eaKuSlcU/vQt
-	G4a05Lg92OhkS6Bn3i6NYBICz/cE07dsqbOzO/FI2+zyF+KrnKxKMD388WF13JjSoPF5kW+e9f34o
-	ojEEO8iw==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <carnil@debian.org>)
-	id 1xevzK-001Mac-1c;
-	Sat, 19 Dec 2026 15:04:46 +0000
-Received: by eldamar.lan (Postfix, from userid 1000)
-	id A673ADC148F; Sat, 19 Dec 2026 16:04:45 +0100 (CET)
-Date: Sat, 19 Dec 2026 16:04:45 +0100
-From: Salvatore Bonaccorso <carnil@debian.org>
-To: Avi Weiss <thnkslprpt@gmail.com>, Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
-	Chuck Lever <cel@kernel.org>
-Cc: Linux kernel -stable discussions <stable@vger.kernel.org>,
-	Linux kernel regressions <regressions@lists.linux.dev>,
-	linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [regression] After backport of 702d55edc017 ("SUNRPC: wake poll
- waiters when an empty pipe is unlinked") to at least 6.12.y and earlier:
- "nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe" log spam
- when nfsd shutdown
-Message-ID: <ayadDbOGggKFTKqj@eldamar.lan>
+	dkim=pass (2048-bit key, unprotected) header.d=softbase.tech header.i=@softbase.tech header.a=rsa-sha256 header.s=protonmail header.b=tdgu7AqO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=softbase.tech;
+	s=protonmail; t=1797693265; x=1797952465;
+	bh=BpJSDRDCQFTr2SAoOwrQOkCPAfzg6qOP+hv/SmKiI4k=;
+	h=From:Subject:Date:Message-Id:To:Cc:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=tdgu7AqOx8l/+gdeat1cAX3WN3NwNRQQXB2WUcvKfoBiKykHFsYkKgETH4YvN6V4j
+	 mJqfTL+PI5iYnC6bTKrhdxTy0B2pqyrSofgRovbTsW6yaowJ3VrTqFvcik0DTF+Mnd
+	 lsXYmCZep0br+p7wfYBTRGReATj2YhQZIJJIWH4B5YYOmIPoiCcu2XAU/9wxom6bqy
+	 zQFdLr2N0yjL/B2FTME6li5Q4N0lPk0Vz7hkxQif/BpSsJSk0RCb6EO3ekj4jKls53
+	 ArXWB+LoNWe1b800o06yuAAUszpBNlAyvM4RPBxUzKuK42sHvC3B8uZPjk0oPy13TB
+	 ew5/wPLi8VzJw==
+X-Pm-Submission-Id: 4js7ND1tRjz2ScNX
+From: "Beat M. Liechti" <beat@softbase.tech>
+Subject: [PATCH v4 0/3] drm/msm: fix CTL/LM swap on color management
+ changes
+Date: Sat, 19 Dec 2026 16:14:18 +0100
+Message-Id: <20261219-dpu-no-resource-swap-v3-v4-0-bc2ca86ca387@softbase.tech>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,37 +59,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Debian-User: carnil
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2NQQ6CMBBFr0K6dggtLQIr72FYlGGQuqCkU1BDu
+ LuAicuXvP/+KpiCIxZ1sopAi2Pnxx30JRE42PFB4LqdhcpUIZWU0E0zjB4CsZ8DEvDLTrDkcNX
+ GYFUiVlSKfT0F6t37LN+bH/PcPgnjkTuMwXH04XNeL/nh/V+ywhQ6T6U2KgMJLdl4Y9/H1jKlk
+ XAQzbZtXyzsYWu9AAAA
+X-Change-ID: 20261211-dpu-no-resource-swap-v3-7455c98cc9e8
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Federico Amedeo Izzo <federico@izzo.pro>, 
+ Zhongyuan Zhang <zhongyuan026@gmail.com>, 
+ Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ "Beat M. Liechti" <beat@softbase.tech>, stable@vger.kernel.org, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
 
-Hi
+Closing the lid of an X1E laptop under GNOME with an external display
+attached moves the still active external CRTC to other CTL/LM blocks
+without a modeset, which ends in SMMU faults and a hung display
+pipeline. Zhongyuan Zhang hit the same bug on SM8550 with KWin, and
+Vladislav Poplavskiy hit it on SM8250 with GNOME.
 
-Reproduced it in 7.3.10, but as well down to 6.12.y and 6.1.y
-backports. After the 702d55edc017 ("SUNRPC: wake poll waiters when an
-empty pipe is unlinked") and its backports to stable series, when
-shutting down nfsd, log get high frequently spammed with:
+Patch 1 restores the clearing of the CRTC mixer state on resource
+assignment, so that mixers[].hw_dspp no longer points to released
+DSPPs. Patch 2 fixes the CTL/LM swap in DPU and only requires a modeset
+when a CRTC without DSPPs needs them. Patch 3 removes the CTM-only
+allow_modeset hack in msm_atomic_check(), which patch 2 makes
+redundant.
 
-Dec 19 14:17:06 hostname systemd[1]: Stopping nfs-server.service - NFS server and services...
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-Dec 19 14:17:06 hostname nfsdcld[718]: cld_pipe_read_msg: pipe read failed: Broken pipe
-[...]
+Testing: ThinkPad T14s Gen 6 (X1E78100), GNOME 50 / mutter on Wayland,
+LG 4K60 monitor on the HDMI port (DP to HDMI bridge). Without the
+series every lid close reproduces the corruption and hang. With v4 (on
+the 7.0.0-48 Ubuntu kernel), lid close/open, Night Light toggled with
+the lid open and closed, and switching the color profiles of both
+outputs produced no SMMU faults, vblank timeouts or frame done timeouts,
+and with drm.debug=0x16 no commit was rejected for requiring a modeset.
+Two cold boots with the monitor attached, one of them closing the lid
+right after login, were clean as well. A small libdrm test that clears
+GAMMA_LUT and CTM and sets them again without allowing a modeset passed
+on both outputs. On msm-next the series has been compile tested (W=1, no
+new warnings).
 
-This possibly could be fixed as well in nfs-utils, as per report in
-https://lore.kernel.org/linux-nfs/18b45da6abb51186d62cc0f8fb559fe8fa2bd0d2.1795106790.git.bcodding@hammerspace.com/
-but is at least percieved as regression from the above commit.
+Setting a LUT or CTM on a CRTC without reserved DSPPs still needs a
+modeset. Zhongyuan saw KWin's TEST_ONLY commits for Night Light rejected
+for this reason on v2 and v3; KWin then applies the color itself.
 
-Should it be fixed in nfs-utils or is reporting this a regression the
-right thing?
+The root cause analysis, the fixes and the changelogs were developed
+with an AI coding assistant (Claude by Anthropic). I reviewed the
+changes and tested them on the hardware above.
 
-#regzbot introduced: 702d55edc017632a0c39c1d4bdd579bdbadfd730
+Signed-off-by: Beat M. Liechti <beat@softbase.tech>
+---
+Changes in v4:
+- New patch 1: clear stale mixer state in dpu_crtc_assign_resources(),
+  which was lost when the code moved to dpu_crtc.c (Sashiko review)
+- Patch 2: require a modeset when CTM or GAMMA_LUT is set on a CRTC
+  without reserved DSPPs, instead of checking the old CTM/GAMMA_LUT
+  values, so re-enabling them after clearing needs no modeset (Sashiko
+  review)
+- Patch 3: commit message adjusted to patch 2; picked up Tested-by
+  (Vladislav)
+- Patches 1 and 2: Tested-by tags given for v3 (Zhongyuan, Vladislav) not
+  carried over, as patch 1 is new and the check in patch 2 changed
+- Link to v3: https://patch.msgid.link/20261211065643.14520-1-beat@softbase.tech
 
-Regards,
-Salvatore
+Changes in v3:
+- Patch 1: require a modeset only when CTM/GAMMA_LUT gets enabled, not
+  when it gets disabled; drop the verbose comments (Dmitry)
+- Patch 1: Zhongyuan's Tested-by not carried over, as the check changed
+- Patch 2: commit message adjusted to the relaxed check in patch 1;
+  picked up Reviewed-by (Dmitry) and Tested-by (Zhongyuan)
+- Link to v2: https://lore.kernel.org/r/20261101122943.8155-2-beat@softbase.tech
+
+Changes in v2:
+- Patch 1: don't set allow_modeset on behalf of userspace (Dmitry)
+- Patch 2: new, drops the legacy CTM check (Sashiko review)
+- Link to v1: https://lore.kernel.org/r/20261101095754.33840-1-beat@softbase.tech
+
+---
+Beat M. Liechti (3):
+      drm/msm/dpu: clear stale mixer state when reassigning CRTC resources
+      drm/msm/dpu: don't reassign resources on color management changes
+      drm/msm: drop the CTM modeset hack from msm_atomic_check()
+
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 10 ++++++++--
+ drivers/gpu/drm/msm/msm_atomic.c         | 17 +----------------
+ 2 files changed, 9 insertions(+), 18 deletions(-)
+---
+base-commit: ba970587a0e1203b6a0934b5b9174886b4c4d24c
+change-id: 20261211-dpu-no-resource-swap-v3-7455c98cc9e8
+
+Kind regards,
+-- 
+Beat M. Liechti <beat@softbase.tech>
+
