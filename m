@@ -1,72 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797672257;
-	b=fzqolwbIgTklaIz2W8kDV9NyidBElVYqSQ7C9U/+lXVflJQbXRND42WoCE75347qPgmu
-	 WnnyobUmYaCI9bqsKrk7xg20SiBNcNX8c9F2E+t9sB7doYRSpz83wfPKXOeamVZbD0eC+
-	 LSiJfzUwwEG9tU1/4B9sEnTTYzBnlUzwLzCgJUZ21Ynm0U25FKvbuW/cCleTHKkL0yT3p
-	 8jCDuSxdGNE9x2gf67wXmY2MYh3VIveTZ+l7kXjTkhu5YpreQ/ain//m+by/vRjGIZBwt
-	 PcNEuJzzLpPGJPcmgLB0CmJ0rHZTMs4lNQUx2hmFeMiitiv8xfdUHRNDZ0H4xGhQwGQ==
+	t=1797673208;
+	b=GYFEl6xoW5qR89xi8yFPSKHBpdVoM9oZ0CdwPLwM6Yp4GxA7tAIwLTT0i8AOv0uECvaI
+	 uh4KyMTNFkXFWVjeMX2qV7Er3csoF0hyAcW0ER11Oeh7TXKqNVDnp2M6wiZuNv+bNgY/p
+	 6MiDZtMqkPjpo2x7keu/lImzHMxj4rIhENorie6Cigt+iCreEGU+PPH33XQK/U5lW6BTO
+	 R/wBbX5aHzmJbR/QuipDjNCMeIqyS6j3BuvSktDYWG6lAW6t+uNvkTP8TgMmWJwS2NEiZ
+	 6qkUMWRH0d23ux8FcP6s9BcScgk9GieyumkTh4CYYZIpg4vsF4a4QplFxh+8O4sHPKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797672257;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=shXAbjL3IhsndeNlkmARx2P6LaKEfRzXS738uPCuLKc=;
-	b=FxMTRurFu5JMnELjMXOgxN8cR5C9QvyK1alMcLjhmf/YUQ6XGdJ7oXAzV3gv38jQpR16
-	 O1bdtsK8zm8F+0rX2O6MfuHz7R8d3cKymWrZa+d+/FpzfzUsD4blSk0SD7SL1zQDURXHu
-	 CeDoK8Rtoh13jDMVlFkf5sR5VmDgw7gc0SvwiGXNhyrsFcBtGur3E7I+BidzO5ugQ+Odu
-	 k+oLUv4hwlrDIpyTlNb1QRejPESQAG3J/5MVig4pgbjtn4TcnNDnKREEenzOlo2zxHtQq
-	 5GMqyeDU14vrlQMCQW5ODEAEfLbQhlOBtUQeHmpiHzDLDFvXzSuldYuChvcZOdbB7UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797673208;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=L7FGxGvInB9kwCrdVy3Ew9r50r2s6USezdPxSuCWSeA=;
+	b=pzIGN/xFSX6plEUUdHQT+cg+7P+FwTsNb56hy+ihe71YbVYE69EqHf4oNXIoxkwmw9TW
+	 lRjTIAIoz6KXIjxEyAi/5OCP5QCBrQzrY6II3hoAvI2tcKzqjGYoEDhdws+Ys4C9gzvBB
+	 MY585hAagnY1JDFMPjMe498nJo8aiysb6y0++791kDKkL1auRRCgbAQ6DNFaaXNzxi6Di
+	 B1QMkiIaVwqrtrxMhicWkKMziZ/sHnnTzrx9uNs1WMKIB42Sg2/WoF01WRi0cLPwLnfGu
+	 0pAAfIniadEGE15K8hR+pLeGJJ1nGWi0pJDxeql5EonlRh73+DjQDL/vODHeNenHP8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=gso6dVtW;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NxuTaJc+;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WavFFwwp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB9D606A32F;
-	Sat, 19 Dec 2026 09:24:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB9D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0919606A32F;
+	Sat, 19 Dec 2026 09:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=gso6dVtW;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NxuTaJc+
-Date: Sat, 19 Dec 2026 10:24:08 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797672253;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=shXAbjL3IhsndeNlkmARx2P6LaKEfRzXS738uPCuLKc=;
-	b=gso6dVtW1r66p9zfT2XLsXN510vzMZQiugX+jQHy8WWmfCWem0i6zf97w09FCG1KfBiZ6J
-	zRED7JrfaEmp8yxTizu5r8XfRXkvaUTqaDv/vBOA2yqQ/V7OWY9Et7uJalTwa0xBYvGlqC
-	UoCs0BNHzptP5HMTX1/9BqN5oM3RfKEsrnsEjiy4OLhD6zc9OaaYPeomI+YFfHrIouLcgt
-	bA4rUDprQyOtN9eK6/jK6ZwD7RAO2RmvurOtEn1+fktKKigm8PjdBe9+uDFsUNNDIgoYAt
-	h5t8cUd8g4ExadBlEsv6AcdePDs3Y1b6b5v9MLfxyj/qyHhe6CnxZ87+Bt6weA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797672253;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=shXAbjL3IhsndeNlkmARx2P6LaKEfRzXS738uPCuLKc=;
-	b=NxuTaJc+JnOWpBfPCJRSB4qvAq7F4K7ScOgkiuIB0NGZN8FJS5lrb5JG5vtc1nl3b/mlPA
-	XkM8zbZRMD//h1CA==
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
-	Avi Weiss <thnkslprpt@gmail.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] timekeeping: Validate the offset for auxiliary clocks as
- timespec64
-Message-ID: <20261219102345-ae170b7c-213f-427b-afcd-20ad1455e948@linutronix.de>
-References: <20261218-timekeeping-aux-inject-offset-v1-1-4dcfd1140947@linutronix.de>
- <CAGEkeHe7R9kD6pDKX4pEEhGbER6BSbBz0wyo9UOskhCYoRG91A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WavFFwwp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C011F000D9;
+	Sat, 19 Dec 2026 09:40:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797673207;
+	bh=L7FGxGvInB9kwCrdVy3Ew9r50r2s6USezdPxSuCWSeA=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=WavFFwwp++BXHny2l7E3G5rFoO5Ku4O6uwz3A7bjDf11Cjq66BG2LHyhpi2VZEUem
+	 aanShW2RromfzRsWHPAdcBNIw80iXL7knemJ6DAKB5sUqqfZ2X+Wpq11zAVlGeM5ZQ
+	 +u0ua5pvbuai7PjsxN1Li1h9g1FJuSFBb0mLv/KdGoQqBbU8DJBF7yUTijU/KD9VKp
+	 obDskw+yI2U+T163WdpkvlFovOJXTKCLLh3N3g3FtPJ71CD3828Npr+UagB2VighIV
+	 mHzAMI8r7cqkAt8mMhJYAwzj+IeZDnAuu/sAu/NlbSF8nNKfnaG6Tz+LTkSWjPtmSc
+	 HYjoeLagdYGWQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACD1E39302CD;
+	Sat, 19 Dec 2026 09:40:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,24 +53,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAGEkeHe7R9kD6pDKX4pEEhGbER6BSbBz0wyo9UOskhCYoRG91A@mail.gmail.com>
+Subject: Re: [PATCH net v3] net: mana: Clamp the recorded RX queue in
+ mana_select_queue()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179767320650.2238846.5584201052914490499.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 09:40:06 +0000
+References: <20261213232829.3313276-1-jmaxwell37@gmail.com>
+In-Reply-To: <20261213232829.3313276-1-jmaxwell37@gmail.com>
+To: Jonathan Maxwell <jmaxwell37@gmail.com>
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ ernis@linux.microsoft.com, dipayanroy@linux.microsoft.com,
+ longli@microsoft.com, gargaditya@linux.microsoft.com,
+ hamzamahfooz@linux.microsoft.com, hamza@kernel.org,
+ stephen@networkplumber.org, linux-hyperv@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-On Fri, Dec 18, 2026 at 02:37:02PM -0800, Hungyu Lin wrote:
-> On Fri, Dec 18, 2026 at 3:38 AM Thomas Weißschuh
-> <thomas.weissschuh@linutronix.de> wrote:
-> [...]
-> > +               if (timespec64_compare(&aux_to_monotonic, ts) > 0 ||
-> > +                   !timespec64_valid_settod(&tmp)) {
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
+
+On Mon, 14 Dec 2026 10:28:27 +1100 you wrote:
+> mana_select_queue() falls back to the RX queue recorded in the skb when
+> the socket-cached TX queue is unusable:
 > 
-> I tried phc2sys syncing a freshly enabled CLOCK_AUX0 to a PHC that
-> was created after it, and the first step back now gets EINVAL. Since
-> timespec64_valid_settod() already rejects a negative tmp, could the
-> compare be dropped, or am I missing something?
+> 	txq = sk_tx_queue_get(skb->sk);
+> 
+> 	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
+> 		if (skb_rx_queue_recorded(skb))
+> 			txq = skb_get_rx_queue(skb);
+> 		else
+> 			txq = mana_get_tx_queue(ndev, skb, txq);
+> 	}
+> 
+> [...]
 
-You are right, thanks, I'll drop that for v2.
+Here is the summary with links:
+  - [net,v3] net: mana: Clamp the recorded RX queue in mana_select_queue()
+    https://git.kernel.org/netdev/net/c/48a871a505d8
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
-Thomas
