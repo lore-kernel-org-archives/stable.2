@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797699739;
-	b=qj+NblwO+K0D1lR4dRScAaCpBPbBrqmVz1YEIaR1N+SJcQjw9JJIAkZl263uqgvz5snP
-	 qUlsfqjztFjLWxVJUZ25m+gaX5IaWsJRSAJEtbd3oWc07+wt6w3OOizXpaDNpLEYBq/kE
-	 kpQHwNKD9HexYgh1dRsGqetnR+8EpFm5byA1uutG6tGVrSA9BIqmB5yUdCn3MWRPLRbW+
-	 ScuXmrGScGN/Lzrf8jr42y+wXjpsFjAVKfaaDw54Wfb+a7mk9VsgpS4K59Ry33/4oTh4U
-	 jxB2a19O79vbu87v5LjzEVl5Z51/PlQJH3sXpcvCzLHEXYlWTT6n+1POtuFMi1pvz5Q==
+	t=1797700396;
+	b=q5wj5tDJw4J7p/MqIFIxrtMx4oJaGIX0ZitohIl8ym39BsJ7velWzcXnPbX2yTE3hImT
+	 FuOsiR6Z3f/3dsJEWMH2M/7eNmk+BVKXC2Dq4D7YoUv31W0huifhvH77NCf+K4x/JZIcv
+	 NWY5nrtzLJEbJcXN/2CE+nat663dy8l3SdmnOZNFHvj7uBHC0qngze00cufN99lziMXd1
+	 egCH5K+MA+YTBWtmsWd3vbh/trP1k70ZDFtlLhzYidPjizCNWr2ak9BTAJXn4SMV3HHd1
+	 TbpVzPcZArVY/VZAuycQWBRq7AIr4x8rxQITHpCXNURkiiwlNvkDEFWIQQY0MM2ZK4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797699739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797700396;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=R0ZMVX+ozTMcBPnHCOn+hoYln+I0mU/T4rDatiut1iU=;
-	b=pmiy8up34MdmdL3FdEELXJWbO6PKiDsPO7l3oxVwmjtEV4KOnpk/QkwJD/XzpO/QF6ox
-	 dOdUR3BU913UqtX9ZmBHEL+BWbw2R5D/BOrPYdJezFITPulZ1/PV0992bYhE3YtHOfX2x
-	 28S1RoYMVHDcPA6m0mW83ITI6biz7qX7qK4JFY4sNmIPgUN03nxSHSJMj3+HKX8TEI1kK
-	 h6XkTeN6f1i7Abv7+5wxha2qVH6/5Gbbu2tCEJDx7q2bGVETKlFzO3OdS/pqLms27tQ3T
-	 V4zyHj/lyfSsuYWcWHlEn2aR7kcal600zoQAXfTjCaJj55rHFYeHwLCN7gk5C23igZQ==
+	bh=bytZ7umHlQnjNh5w2mre+rscABdZeQNvFWvFDgmDLhY=;
+	b=w5HFyogubntqGeC++8sOwY0aYR5Mu6ARpHsqRWOcIP3d1sq4F1/9rieVAt0sXfcks0OL
+	 4TIPZlz8WWZXi3G5QV2QiQWMI56Ki13kTLMrEyJFWO7mSV1hJDQBrEdvfwxPixCVjMKW6
+	 +YmEO7XgirNX6vN7sCzo8CPeckg4HDMH+eJcrAvlWU/AHJGZflUduyGp0VA+VzF2aRZpG
+	 mVGWQ7+OBAwwirz4g2m+fNek2Yzibj6aGivy9r1ewBPYyskqXAmNEG1HS9bWmlIEYehrG
+	 p/mzucKCynVOUPWY2Uq88HLnmrmHhQXw64+ys+BGgAtWKCo6ntnLcfibSAW0FSOlyag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CfN+r/yf";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbnvnzTb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83C0606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 17:02:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76427606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 17:13:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CfN+r/yf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11E121F000D9;
-	Sat, 19 Dec 2026 17:02:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbnvnzTb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 716B51F000D9;
+	Sat, 19 Dec 2026 17:13:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797699739;
-	bh=R0ZMVX+ozTMcBPnHCOn+hoYln+I0mU/T4rDatiut1iU=;
+	s=k20260515; t=1797700396;
+	bh=bytZ7umHlQnjNh5w2mre+rscABdZeQNvFWvFDgmDLhY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CfN+r/yf+DVJ/kqX0n0CvJFSOrmNy3wJhP3O3huvrg7wV/raAlSCRJAyxALRIJc5S
-	 Dk/tLNBRATaZdSbJkcXk/1CGXGC3Sqd1SVIXdC4jJN0Xb5nqj9haWzygKoepxpiAP2
-	 ohSR1I7/h0uSVNfJcqK7pMxg9qQl3PKQA+tGnn13Ub0JO0CB9q/m9LGoTHtGikzM4d
-	 omWR7jzjZ/AFgpNiXbnrd7M0PCNM3LkZJoOCVack9kLfHOHoFVECj5C+X9/O5gCnMc
-	 b4syojZDeJtXmz1AUwfCMTbZciUgoR/fVFVZiCR+xipyGkavYKYiyPjBdcHLMcr4F7
-	 WRVv6mGI+GqeQ==
+	b=jbnvnzTbCRO6PNJ43zkiIoCh1qo4gyZtt2R9veUCurl1zmwuC/1JJvzvSjofUH2HZ
+	 j06tgiYviDuxhAa6J02aXPc0zlI55HjKekTmwUIuwNKE7Kf3S/ID7kyFdUpwScFMmd
+	 HPY+K5wIuvO95eTkXZrEw8ANjQwqOLgAr2PAAV1hwNEvwuMRKyENm9oP4G7tnquGfP
+	 kdMDxCuMn4qoyrmExSSckw7CI5keZUYf/p8kObCPuiM4EMlQqbra1VbJSlFVwymQH3
+	 RH25GyxNDpoU9icqPasvgNEtnxfXVgyCgg+X8oR1Klph7euO3gGruADilG5o/+oXGW
+	 pOFG7Se9jVF/Q==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Jiale Yao <yaojiale02@163.com>,
-	Kameron Carr <kameroncarr@linux.microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
+Cc: Eric Biggers <ebiggers@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Andrey Albershteyn <aalbersh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] Drivers: hv: vmbus: copy dynamic IDs before dropping the lock
-Date: Sat, 19 Dec 2026 12:02:18 -0500
-Message-ID: <20261219170154.4051469-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] fsverity: Hold inode lock while building the Merkle tree
+Date: Sat, 19 Dec 2026 12:13:14 -0500
+Message-ID: <20261219171241.449762-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121902-eldest-product-bbcf@gregkh>
-References: <2026121902-eldest-product-bbcf@gregkh>
+In-Reply-To: <2026121937-keep-gurgle-eb35@gregkh>
+References: <2026121937-keep-gurgle-eb35@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,142 +62,270 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jiale Yao <yaojiale02@163.com>
+From: Eric Biggers <ebiggers@kernel.org>
 
-[ Upstream commit 3b82a2c423180456a2b0c18510d00a63caebdc75 ]
+[ Upstream commit dd909128b1cd7866516c8e1874f849d2d441a0bb ]
 
-Dynamic IDs are freed by remove_id_store() while holding dynids.lock, so a
-pointer into a dynamic ID entry is valid only while that lock is held.
-hv_vmbus_dynid_match() currently returns such a pointer after unlocking. A
-concurrent remove_id write can therefore free the entry before a driver
-probe dereferences it.
+FS_IOC_ENABLE_VERITY drops i_rwsem while building the Merkle tree,
+relying on deny_write_access() to keep the file from changing.
 
-Copy a matching dynamic ID under the lock and pass the caller-owned copy to
-the probe callback. This follows the lifetime handling added for PCI by
-commit 3ffc4c9690c3 ("PCI: Fix UAF when probe runs concurrent to dyn ID
-removal") and for USB by commit ef8154d8b52d ("usb: fix UAF when probe runs
-concurrent to dyn ID removal"). Document that the ID is valid only for the
-duration of probe.
+However, that doesn't exclude operations that take i_rwsem without
+needing a writable fd.  Some of these are available to the file owner
+(or, in the case of F2FS_IOC_SET_PIN_FILE, to anyone who can open the
+file) and interfere with enabling verity:
 
-Because matching and probing perform separate lookups, removal can also
-happen between them. Reject the probe if the second lookup no longer finds
-an ID instead of passing NULL to drivers which dereference it. Keep the
-hvsock exception because it does not use an ID table or inspect the ID.
+- On ext4, clearing EXT4_EXTENTS_FL on a small file converts it to
+  indirect block mapping.  Yet, enabling verity still completes.  The
+  next time the inode is loaded, EXT4_ERROR_INODE() is called, which can
+  remount the filesystem read-only or panic.
 
-This issue was found by static analysis of the dynamic ID lifetime.
+- On f2fs, F2FS_COMPR_FL or F2FS_IOC_SET_PIN_FILE can be set on a file
+  that has no blocks allocated yet.  That flips its compression or
+  pinning state while the Merkle tree is being written.
 
-Fixes: fc76936d3ea5 ("vmbus: add support for dynamic device id's")
+Also, ext4 and f2fs write the Merkle tree using buffered writes to the
+pagecache.  That isn't safe without i_rwsem; e.g., concurrently changing
+EXT4_JOURNAL_DATA_FL can corrupt the journal or the tree.
+
+Fix this by holding i_rwsem from ->begin_enable_verity() through
+->end_enable_verity().
+
+Since ->read_iter() takes i_rwsem for read for O_DIRECT on ext4 and
+btrfs, read the file data using filemap_read() instead of
+__kernel_read().  Note: a side effect is that these internal reads no
+longer generate fsnotify access events or count towards I/O stats.
+
+This reverses the original decision not to hold i_rwsem during the
+build.  chmod, chown, unlink, O_DIRECT reads, etc. on the file will now
+wait -- possibly long enough to trigger hung task warnings on very large
+files.  That risk is accepted: correctness requires the lock, and
+enabling verity is rare and normally done on files not otherwise in use.
+
+A concurrent FS_IOC_ENABLE_VERITY on the same file no longer fails with
+EBUSY, but rather waits on the lock (killably) then fails with EEXIST
+(or continues on, if the first call failed).  This breaks xfstest
+generic/572, which tests the EBUSY case and will need to be updated; it
+isn't known to break any real users.  The now-unreachable EBUSY checks
+in the filesystems will be removed by later commits.
+
+Fixes: 3fda4c617e84 ("fs-verity: implement FS_IOC_ENABLE_VERITY ioctl")
+Link: https://lore.kernel.org/r/20261209073318.GJ2380@sol
 Cc: stable@vger.kernel.org
-Tested-by: Kameron Carr <kameroncarr@linux.microsoft.com>
-Reviewed-by: Kameron Carr <kameroncarr@linux.microsoft.com>
-Signed-off-by: Jiale Yao <yaojiale02@163.com>
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
-Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
-[ sashal: retained non-const driver pointers, eliminating the need for a cast in hv_vmbus_dynid_match() ]
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Andrey Albershteyn <aalbersh@kernel.org>
+Link: https://patch.msgid.link/20261209231745.53819-1-ebiggers@kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+[ sashal: Inlined the read_data_block() helper into build_merkle_tree(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hv/vmbus_drv.c | 34 ++++++++++++++++++++--------------
- include/linux/hyperv.h |  1 +
- 2 files changed, 21 insertions(+), 14 deletions(-)
+ Documentation/filesystems/fsverity.rst |  8 ++-
+ fs/verity/enable.c                     | 73 +++++++++++++++-----------
+ include/linux/fsverity.h               |  9 ++--
+ 3 files changed, 51 insertions(+), 39 deletions(-)
 
-diff --git a/drivers/hv/vmbus_drv.c b/drivers/hv/vmbus_drv.c
-index a09844057f04f..644b372533a12 100644
---- a/drivers/hv/vmbus_drv.c
-+++ b/drivers/hv/vmbus_drv.c
-@@ -643,21 +643,21 @@ hv_vmbus_dev_match(const struct hv_vmbus_device_id *id, const guid_t *guid)
- }
+diff --git a/Documentation/filesystems/fsverity.rst b/Documentation/filesystems/fsverity.rst
+index f879e052d4ecc..705c35719b8e9 100644
+--- a/Documentation/filesystems/fsverity.rst
++++ b/Documentation/filesystems/fsverity.rst
+@@ -153,7 +153,12 @@ FS_IOC_ENABLE_VERITY causes the filesystem to build a Merkle tree for
+ the file and persist it to a filesystem-specific location associated
+ with the file, then mark the file as a verity file.  This ioctl may
+ take a long time to execute on large files, and it is interruptible by
+-fatal signals.
++fatal signals.  The inode lock is held for the duration, so other
++operations on the file that need it (e.g. chmod, chown, unlink, and
++direct I/O reads) will wait until the ioctl finishes.  This includes a
++concurrent FS_IOC_ENABLE_VERITY on the same file, which waits and then
++fails with EEXIST if the first one succeeded.  (Older kernels instead
++fail immediately with EBUSY in this case.)
  
- static const struct hv_vmbus_device_id *
--hv_vmbus_dynid_match(struct hv_driver *drv, const guid_t *guid)
-+hv_vmbus_dynid_match(struct hv_driver *drv, const guid_t *guid,
-+		     struct hv_vmbus_device_id *id_copy)
- {
--	const struct hv_vmbus_device_id *id = NULL;
--	struct vmbus_dynid *dynid;
-+	scoped_guard(spinlock, &drv->dynids.lock) {
-+		struct vmbus_dynid *dynid;
+ FS_IOC_ENABLE_VERITY checks for write access to the inode.  However,
+ it must be executed on an O_RDONLY file descriptor and no processes
+@@ -172,7 +177,6 @@ FS_IOC_ENABLE_VERITY can fail with the following errors:
+ - ``EACCES``: the process does not have write access to the file
+ - ``EBADF``: the file descriptor is not open for reading
+ - ``EBADMSG``: the builtin signature is malformed
+-- ``EBUSY``: this ioctl is already running on the file
+ - ``EEXIST``: the file already has verity enabled
+ - ``EFAULT``: the caller provided inaccessible memory
+ - ``EFBIG``: the file is too large to enable verity on
+diff --git a/fs/verity/enable.c b/fs/verity/enable.c
+index 197564ecd3ef6..09c9c07779ec2 100644
+--- a/fs/verity/enable.c
++++ b/fs/verity/enable.c
+@@ -11,6 +11,7 @@
+ #include <linux/mount.h>
+ #include <linux/sched/signal.h>
+ #include <linux/uaccess.h>
++#include <linux/uio.h>
  
--	spin_lock(&drv->dynids.lock);
--	list_for_each_entry(dynid, &drv->dynids.list, node) {
--		if (guid_equal(&dynid->id.guid, guid)) {
--			id = &dynid->id;
--			break;
-+		list_for_each_entry(dynid, &drv->dynids.list, node) {
-+			if (guid_equal(&dynid->id.guid, guid)) {
-+				memcpy(id_copy, &dynid->id, sizeof(*id_copy));
-+				return id_copy;
-+			}
- 		}
+ struct block_buffer {
+ 	u32 filled;
+@@ -28,8 +29,8 @@ static int hash_one_block(struct inode *inode,
+ 
+ 	/*
+ 	 * Safety check to prevent a buffer overflow in case of a filesystem bug
+-	 * that allows the file size to change despite deny_write_access(), or a
+-	 * bug in the Merkle tree logic itself
++	 * that allows the file size to change despite deny_write_access() and
++	 * i_rwsem being held, or a bug in the Merkle tree logic itself
+ 	 */
+ 	if (WARN_ON_ONCE(next->is_root_hash && next->filled != 0))
+ 		return -EINVAL;
+@@ -109,13 +110,26 @@ static int build_merkle_tree(struct file *filp,
+ 
+ 	/* Hash each data block, also hashing the tree blocks as they fill up */
+ 	for (offset = 0; offset < data_size; offset += params->block_size) {
++		struct kvec iov;
++		struct kiocb kiocb;
++		struct iov_iter iter;
+ 		ssize_t bytes_read;
+-		loff_t pos = offset;
+ 
++		/*
++		 * Read directly from the pagecache.  We hold i_rwsem for write
++		 * and some ->read_iter() implementations (e.g. O_DIRECT on
++		 * ext4 and btrfs) take it for read.  Clear ki_flags so that
++		 * IOCB_DIRECT etc. aren't inherited from @filp.
++		 */
+ 		buffers[-1].filled = min_t(u64, params->block_size,
+ 					   data_size - offset);
+-		bytes_read = __kernel_read(filp, buffers[-1].data,
+-					   buffers[-1].filled, &pos);
++		iov.iov_base = buffers[-1].data;
++		iov.iov_len = buffers[-1].filled;
++		init_sync_kiocb(&kiocb, filp);
++		kiocb.ki_flags = 0;
++		kiocb.ki_pos = offset;
++		iov_iter_kvec(&iter, ITER_DEST, &iov, 1, iov.iov_len);
++		bytes_read = filemap_read(&kiocb, &iter, 0);
+ 		if (bytes_read < 0) {
+ 			err = bytes_read;
+ 			fsverity_err(inode, "Error %d reading file data", err);
+@@ -228,27 +242,25 @@ static int enable_verity(struct file *filp,
+ 		goto out;
+ 
+ 	/*
+-	 * Start enabling verity on this file, serialized by the inode lock.
+-	 * Fail if verity is already enabled or is already being enabled.
++	 * Hold the inode lock continuously from ->begin_enable_verity() through
++	 * ->end_enable_verity().  This serializes concurrent enables, and it
++	 * excludes operations that deny_write_access() doesn't, i.e. ones that
++	 * take i_rwsem but don't need a writable fd, such as FS_IOC_SETFLAGS.
++	 * It's also required because ->write_merkle_tree_block() may do
++	 * buffered writes to the pagecache.
+ 	 */
+-	inode_lock(inode);
+-	if (IS_VERITY(inode))
+-		err = -EEXIST;
+-	else
+-		err = vops->begin_enable_verity(filp);
+-	inode_unlock(inode);
++	err = inode_lock_killable(inode);
+ 	if (err)
+ 		goto out;
++	if (IS_VERITY(inode)) {
++		err = -EEXIST;
++		goto out_unlock;
++	}
++	err = vops->begin_enable_verity(filp);
++	if (err)
++		goto out_unlock;
+ 
+-	/*
+-	 * Build the Merkle tree.  Don't hold the inode lock during this, since
+-	 * on huge files this may take a very long time and we don't want to
+-	 * force unrelated syscalls like chown() to block forever.  We don't
+-	 * need the inode lock here because deny_write_access() already prevents
+-	 * the file from being written to or truncated, and we still serialize
+-	 * ->begin_enable_verity() and ->end_enable_verity() using the inode
+-	 * lock and only allow one process to be here at a time on a given file.
+-	 */
++	/* Build the Merkle tree. */
+ 	BUILD_BUG_ON(sizeof(desc->root_hash) < FS_VERITY_MAX_DIGEST_SIZE);
+ 	err = build_merkle_tree(filp, &params, desc->root_hash);
+ 	if (err) {
+@@ -269,13 +281,8 @@ static int enable_verity(struct file *filp,
+ 		goto rollback;
  	}
--	spin_unlock(&drv->dynids.lock);
  
--	return id;
-+	return NULL;
+-	/*
+-	 * Tell the filesystem to finish enabling verity on the file.
+-	 * Serialized with ->begin_enable_verity() by the inode lock.
+-	 */
+-	inode_lock(inode);
++	/* Tell the filesystem to finish enabling verity on the file. */
+ 	err = vops->end_enable_verity(filp, desc, desc_size, params.tree_size);
+-	inode_unlock(inode);
+ 	if (err) {
+ 		fsverity_err(inode, "%ps() failed with err %d",
+ 			     vops->end_enable_verity, err);
+@@ -292,7 +299,9 @@ static int enable_verity(struct file *filp,
+ 		 * after the filesystem has successfully enabled verity.
+ 		 */
+ 		fsverity_set_info(inode, vi);
+-
++	}
++	inode_unlock(inode);
++	if (!err) {
+ 		/*
+ 		 * Now that verity is enabled, report the signature (if any) to
+ 		 * LSMs.  We tolerate that a process racing with this ioctl can
+@@ -307,8 +316,8 @@ static int enable_verity(struct file *filp,
+ 	return err;
+ 
+ rollback:
+-	inode_lock(inode);
+ 	(void)vops->end_enable_verity(filp, NULL, 0, params.tree_size);
++out_unlock:
+ 	inode_unlock(inode);
+ 	goto out;
  }
- 
- static const struct hv_vmbus_device_id vmbus_device_null;
-@@ -667,7 +667,8 @@ static const struct hv_vmbus_device_id vmbus_device_null;
-  * If there is no match, return NULL.
-  */
- static const struct hv_vmbus_device_id *hv_vmbus_get_id(struct hv_driver *drv,
--							struct hv_device *dev)
-+							struct hv_device *dev,
-+							struct hv_vmbus_device_id *id_copy)
- {
- 	const guid_t *guid = &dev->dev_type;
- 	const struct hv_vmbus_device_id *id;
-@@ -679,7 +680,7 @@ static const struct hv_vmbus_device_id *hv_vmbus_get_id(struct hv_driver *drv,
- 		return NULL;
- 
- 	/* Look at the dynamic ids first, before the static ones */
--	id = hv_vmbus_dynid_match(drv, guid);
-+	id = hv_vmbus_dynid_match(drv, guid, id_copy);
- 	if (!id)
- 		id = hv_vmbus_dev_match(drv->id_table, guid);
- 
-@@ -802,13 +803,14 @@ ATTRIBUTE_GROUPS(vmbus_drv);
- static int vmbus_match(struct device *device, struct device_driver *driver)
- {
- 	struct hv_driver *drv = drv_to_hv_drv(driver);
-+	struct hv_vmbus_device_id id_copy;
- 	struct hv_device *hv_dev = device_to_hv_device(device);
- 
- 	/* The hv_sock driver handles all hv_sock offers. */
- 	if (is_hvsock_channel(hv_dev->channel))
- 		return drv->hvsock;
- 
--	if (hv_vmbus_get_id(drv, hv_dev))
-+	if (hv_vmbus_get_id(drv, hv_dev, &id_copy))
- 		return 1;
- 
- 	return 0;
-@@ -823,9 +825,13 @@ static int vmbus_probe(struct device *child_device)
- 	struct hv_driver *drv =
- 			drv_to_hv_drv(child_device->driver);
- 	struct hv_device *dev = device_to_hv_device(child_device);
-+	struct hv_vmbus_device_id dev_id_copy;
- 	const struct hv_vmbus_device_id *dev_id;
- 
--	dev_id = hv_vmbus_get_id(drv, dev);
-+	dev_id = hv_vmbus_get_id(drv, dev, &dev_id_copy);
-+	if (!dev_id && !is_hvsock_channel(dev->channel))
-+		return -ENODEV;
-+
- 	if (drv->probe) {
- 		ret = drv->probe(dev, dev_id);
- 		if (ret != 0)
-diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
-index 20f180a081235..c44cefc9f5a3e 100644
---- a/include/linux/hyperv.h
-+++ b/include/linux/hyperv.h
-@@ -1285,6 +1285,7 @@ struct hv_driver {
- 		struct list_head list;
- 	} dynids;
- 
-+	/* The device ID pointer is only valid during the probe callback. */
- 	int (*probe)(struct hv_device *, const struct hv_vmbus_device_id *);
- 	void (*remove)(struct hv_device *dev);
- 	void (*shutdown)(struct hv_device *);
+@@ -359,8 +368,8 @@ int fsverity_ioctl_enable(struct file *filp, const void __user *uarg)
+ 	if (err)
+ 		return err;
+ 	/*
+-	 * __kernel_read() is used while building the Merkle tree.  So, we can't
+-	 * allow file descriptors that were opened for ioctl access only, using
++	 * We need to read the file data while building the Merkle tree, so
++	 * reject file descriptors that were opened for ioctl access only using
+ 	 * the special nonstandard access mode 3.  O_RDONLY only, please!
+ 	 */
+ 	if (!(filp->f_mode & FMODE_READ))
+diff --git a/include/linux/fsverity.h b/include/linux/fsverity.h
+index 139a6f5c62171..54f16aae44356 100644
+--- a/include/linux/fsverity.h
++++ b/include/linux/fsverity.h
+@@ -35,8 +35,7 @@ struct fsverity_operations {
+ 	 * @filp: a readonly file descriptor for the file
+ 	 *
+ 	 * The filesystem must do any needed filesystem-specific preparations
+-	 * for enabling verity, e.g. evicting inline data.  It also must return
+-	 * -EBUSY if verity is already being enabled on the given file.
++	 * for enabling verity, e.g. evicting inline data.
+ 	 *
+ 	 * i_rwsem is held for write.
+ 	 *
+@@ -59,8 +58,8 @@ struct fsverity_operations {
+ 	 * inode, e.g. setting a bit in the on-disk inode.  The filesystem is
+ 	 * also responsible for setting the S_VERITY flag in the VFS inode.
+ 	 *
+-	 * i_rwsem is held for write, but it may have been dropped between
+-	 * ->begin_enable_verity() and ->end_enable_verity().
++	 * i_rwsem is held for write continuously from ->begin_enable_verity()
++	 * through ->end_enable_verity().
+ 	 *
+ 	 * Return: 0 on success, -errno on failure
+ 	 */
+@@ -114,7 +113,7 @@ struct fsverity_operations {
+ 	 * @size: the Merkle tree block size (in bytes)
+ 	 *
+ 	 * This is only called between ->begin_enable_verity() and
+-	 * ->end_enable_verity().
++	 * ->end_enable_verity(), with i_rwsem held for write.
+ 	 *
+ 	 * Return: 0 on success, -errno on failure
+ 	 */
 -- 
 2.53.0
 
