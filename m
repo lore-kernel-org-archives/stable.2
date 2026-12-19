@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797681951;
-	b=xVZcuErfFPl7BbwCYRLfYgclyC7IykC17xRNIfeKyJLFri5R1U/aFooZRL90bqYuLW3d
-	 jA/fH/jgyV3Jd5BBc7ScnzRgZBmSR/pu1yj6+1mo/RQvIoAFX0YBsAUIJUdUplDaYh6n+
-	 oaUcATfG7oesTJji8eZDmrXFHlElpWt1a3SsqIKBlJHL8C3eVrJVvkYkAdFc7ctn3hFIJ
-	 InfgrSn4S8N094BYnTXk0otkQXd01uZJDpdZaMVrnnM4IlYheIisOstPrMNDZ2Tv9Do69
-	 0wQ/lZWlrXah5AxzrQ0parhhQQ3tQAQ+C6I8LFXzYpcOhYcqBqjLaqbEfdo2t/8H55Q==
+	b=yBKryLh5Oe93MZX70CglXRLz+4t7MNT4SZmT4qDxh2vZ0/UzDmkMZ/W338FsdwLd4iNN
+	 gn6lkqJCTLHrTmZwB/vzPVeDEM12ewZevCxhMdRIxelyWFOiat1iv2Z87Up+mym2adcrg
+	 tEanKaeHKbWKfuSsCpY1X/YHgdSwdI7aENt3oHp6uOpg8N93G34SBRvHdAtGk8EAm1znr
+	 oPK8jNaGqQNdCAguhBCYaLTKDxjFcobsVSzYfWRb4lDGNmZ5oZE8mjZkKCm0dtGnmmCF5
+	 ULKoJbj1ph7eJDohWssFI7qC/TY8s67ARUamqIBguG/oBDob6yc4sHWUkqaYTaomm5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797681951;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=3DJ66cGW5Uk1ezwXJ1Y42+VgvHCvLJJYIFC4afzdb68=;
-	b=o7LrXNMWFEIZkOE6jc0gVHqKejrRrp6q5pyjTfvVMTSZUYKqDkvcQbkpLw+Ph69vIzhN
-	 Y+rtUoJVwte3H+x7cw+cFhWa0cdwARMuwA4023pHIpEU+oF5e3So5Eb/PnpNFD2Ba8X4n
-	 PG/Bum1xifGVn/9Qw3SsedMzmU2lm/Bg2NGAYG60jPYz3sbHj4k8ppsUsVFmRia1E0tRY
-	 rLIdn0qbCRE8jmPRH2g2siBaAO7mJvKlLRPA6AEmln44d1r4s+Er40MMsLQUvfi+HJ05I
-	 7dzVh1rnmsKlL89iFTRDyYlfS/ZQjXs6t5VRNVFfhVJ6Mr/aWZ8FGsjC10WNXkQVadA==
+	bh=qH25knwlf3sbeNvUoijrY8hDO5FtD9qr/WGWmreoN6Q=;
+	b=frZXhFYu3U8ZGUcGTR8PKI6tDuU52F43QPeGLIO3Tz+r1gm6xeH8z3iylmoN4pFZeKFY
+	 D2HC0uWEffjWz2RGnHrmCVT5/VJEgDJAv2zd1x+3zAgq3UYF2bKUgiZgeJOXUbILE74q/
+	 +q4xeum5zKnB1NzOhh1SmE34SQgKARbZQTuxzGG3L+rmVnZ0S30GkS0nn//v98AnFMyR6
+	 NJrmFdduzVEtm92in89CQyeYdqOdV/Y/+kBabNI5PTgkPg90dG6kUv4lvxyh27UE0doGO
+	 ZyW1pk7lRz0xGnH43E55IFQU9wSR80d1XscaHFlLPGmMeCHJ0ILyWiRytTwoTPvHupw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QygFceTG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BryPTqUq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A9D60A2636;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCE2760A3808;
 	Sat, 19 Dec 2026 12:05:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QygFceTG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C84A1F000DC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BryPTqUq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 886681F000DB;
 	Sat, 19 Dec 2026 12:05:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797681951;
-	bh=3DJ66cGW5Uk1ezwXJ1Y42+VgvHCvLJJYIFC4afzdb68=;
+	bh=qH25knwlf3sbeNvUoijrY8hDO5FtD9qr/WGWmreoN6Q=;
 	h=Date:From:To:Cc:Subject:References;
-	b=QygFceTG28NB2QFNnRxJTc4D3m1SjL05/ojsTWUnUOMkcig5fV8OvoYZniKG5NXQs
-	 4v2ymplapFm1ldWehaJpkZvTpb/8gECgoMEWT12IMIy114sB6QmBJ/3wHIcJDsrwc/
-	 wRGhEsfWp2DPyZBVqzO9r9XjrNHSXw4xIFpx8Esi61Fmy5GJLD2Ubg9M6AhW/sNXJn
-	 +TdlasTDcXzqjhHDbeCbNpZCzeCkhncKSNf9bCz3RYDZHrBELesAovzQWz+sPdTvIH
-	 ci9StvrI0Z7E2vPcumycwPrtn3PX4b0D4D85uI714v7uU2YceRYb7thBr9hnLxemoA
-	 FdibZY21xoozA==
+	b=BryPTqUqZf9JPmUaF84TNsK0nlBhahpLaV+Q6+Z5k/hQvtX7DoCWy/GRRFVti0wVr
+	 QVC+Se/vFFfHbwnRKA6qnP0kwauGVBEKce8/N9hGN2y4M6sfh0Jc62eTHHw9GnQ9vA
+	 l9yGDRCI6+EdFpv/IaH/AKq1iAPWj0O8G3MwhuWhAxRs/zvZpk9J+oj7W/ENbaFynd
+	 jegze9GdSMNUSqLxdC5YPvh2rmd4WKIIvJWshSdQ1C1203NioMmUymP+NL/KMnIxBy
+	 VlCm2U/Ugdink1+5Ifd6GNZHqq/onkBsl04lpwTEvpZKtAx1NudS0Ox1ruURsYXZYi
+	 pqx4t14W8u2cQ==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xetCA-00000006MmN-2n6C;
+	id 1xetCA-00000006Mmv-3bWF;
 	Sat, 19 Dec 2026 07:05:50 -0500
-Message-ID: <20261219120550.477544967@kernel.org>
+Message-ID: <20261219120550.684444652@kernel.org>
 User-Agent: quilt/0.69
-Date: Sat, 19 Dec 2026 07:05:33 -0500
+Date: Sat, 19 Dec 2026 07:05:34 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
@@ -53,7 +53,8 @@ Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
  Mark Rutland <mark.rutland@arm.com>,
  stable@vger.kernel.org
-Subject: [for-next][PATCH 09/16] tracing/trigger: Roll back trigger-mode refs on register failure
+Subject: [for-next][PATCH 10/16] tracing/hist: Do not call event_trigger_unregister() on
+ hist_trigger_enable() failure
 References: <20261219120524.122461600@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -68,67 +69,75 @@ Content-Type: text/plain; charset=UTF-8
 
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-In trace_event_trigger_enable_disable(), when enabling trigger mode,
-file->tm_ref is incremented and EVENT_FILE_FL_TRIGGER_MODE_BIT is set
-before calling trace_event_enable_disable(file, 1, 1). If that call
-fails, file->tm_ref and EVENT_FILE_FL_TRIGGER_MODE_BIT are left leaked.
+Commit 92383cef6679 ("tracing: Undo the registration when enabling the
+histogram trigger fails") made event_hist_trigger_parse() call
+event_trigger_unregister() when hist_trigger_enable() fails, which in
+turn calls trace_event_trigger_enable_disable(file, 0) to compensate for
+the tm_ref and sm_ref leaks on registration failure.
 
-This leak allows a subsequent trigger registration on the same file to
-bypass trace_event_enable_disable() (and TRACE_REG_REGISTER) via the
-refcount fast path (tm_ref > 1), leaving a trigger attached to an
-unregistered event.
+Now that trace_event_trigger_enable_disable() rolls back file->tm_ref
+and file->sm_ref itself on failure, calling event_trigger_unregister()
+from event_hist_trigger_parse() double-decrements and underflows both
+refcounts and can trigger an unmatched trace_buffered_event_disable().
+In addition, hist_trigger_enable() currently masks the real registration
+error with -1 (-EPERM).
 
-Reproducer (using trace-events-sample module to fail register_fprobe()):
-
-  cd /sys/kernel/tracing
-  modprobe trace-events-sample
-  echo 'f:fprobes/testfp sample_timer_cb' >> dynamic_events
-  rmmod trace-events-sample
-  mkdir instances/B
-  echo 'traceon' > instances/B/events/fprobes/testfp/trigger
-  echo 'traceon' > instances/B/events/fprobes/testfp/trigger
-
-Before:
-  After the first failed trigger write (-ENOENT), the second
-  `echo 'traceon' > .../trigger` bypasses TRACE_REG_REGISTER via
-  tm_ref > 1 and erroneously succeeds (exit status 0).
-
-Expected:
-  Both `echo 'traceon' > .../trigger` writes fail with -ENOENT.
-
-Clear EVENT_FILE_FL_TRIGGER_MODE_BIT and decrement file->tm_ref when
-trace_event_enable_disable(file, 1, 1) returns an error.
-
-Note that until the following hist and eprobe patches are applied,
-event_hist_trigger_parse() (see commit 92383cef6679 ("tracing: Undo the
-registration when enabling the histogram trigger fails")) calls
-event_trigger_unregister() on failure and enable_eprobe() ignores
-registration failure, both of which can underflow file->tm_ref and
-file->sm_ref.
+Unlink the trigger and update the cond flag directly in
+hist_trigger_enable() on failure, propagate the real error code, and
+release filter buffering and trigger_data at out_unreg instead of calling
+event_trigger_unregister().
 
 Cc: stable@vger.kernel.org
-Fixes: 85f2b08268c0 ("tracing: Add basic event trigger framework")
-Link: https://patch.msgid.link/20261217011654.75655-5-mhiramat@kernel.org
+Fixes: 92383cef6679 ("tracing: Undo the registration when enabling the histogram trigger fails")
+Link: https://patch.msgid.link/20261217011654.75655-6-mhiramat@kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- kernel/trace/trace_events_trigger.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ kernel/trace/trace_events_hist.c | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index a2487ad7fef8..af68ded77445 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -610,6 +610,10 @@ int trace_event_trigger_enable_disable(struct trace_event_file *file,
- 			return ret;
- 		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
- 		ret = trace_event_enable_disable(file, 1, 1);
-+		if (ret < 0) {
-+			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
-+			atomic_dec(&file->tm_ref);
-+		}
- 	} else {
- 		if (atomic_dec_return(&file->tm_ref) > 0)
- 			return ret;
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index ac1467400eb9..62915f72059d 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -6711,18 +6711,17 @@ static int hist_register_trigger(char *glob,
+ static int hist_trigger_enable(struct event_trigger_data *data,
+ 			       struct trace_event_file *file)
+ {
+-	int ret = 0;
++	int ret;
+ 
+ 	list_add_tail_rcu(&data->list, &file->triggers);
+ 
+ 	update_cond_flag(file);
+ 
+-	/*
+-	 * On failure the caller undoes the registration, and
+-	 * hist_unregister_trigger() can only find the trigger here.
+-	 */
+-	if (trace_event_trigger_enable_disable(file, 1) < 0)
+-		ret--;
++	ret = trace_event_trigger_enable_disable(file, 1);
++	if (ret < 0) {
++		list_del_rcu(&data->list);
++		update_cond_flag(file);
++	}
+ 
+ 	return ret;
+ }
+@@ -7011,8 +7010,11 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
+ 
+ 	return ret;
+  out_unreg:
+-	event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
+-	/* The unregister frees trigger_data, skip out_free */
++	hist_data = trigger_data->private_data;
++	if (hist_data->enable_timestamps)
++		tracing_set_filter_buffering(file->tr, false);
++	if (trigger_data->cmd_ops->free)
++		trigger_data->cmd_ops->free(trigger_data);
+ 	goto out;
+  out_free:
+ 	remove_hist_vars(hist_data);
 -- 
 2.53.0
