@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797703194;
-	b=DlBxxiBiH1XhANaVajK5f+6htqnUqks29JxhcnG4UDEba+u9RFxxZbvYTdw1AHAxHeZL
-	 rl8m9nDDk0zRQckoYtEUBCmTAU5xIjUnkuS2SbuRf6d/t4SCDdahH/jyr6ZfXaGZEZjH4
-	 9lV3Euu50DoG+yAgEGIp3oQu9mrxEY1ivHXd2jMCOCPZKvqxjNaRljI8IZ5UL3sQDk93u
-	 zkxHK58jsszvla8ZuvZGv9Rn7k0+f9soHGyo1bVZXbRv7pkc9mIKhlMR4/co8Bdq/BaP7
-	 kC+G/cIQ7S8O+IZ8WWv5KfMiFKrptf5Pqw7uCt7+4u14RLf86xwm1J8eoqAhxQtjNnQ==
+	t=1797703507;
+	b=C+YSkplkn/QaKYQqgYcQXE3xQ6tdH+caT7vMBFy+4J8Ix+EgodHNCooqqm1IBesOWRdI
+	 qnDLWpAWVF06KfsMl3Q8+wNCkfFhguNam2Zq9TfPSm9G4uwhEjuXh+p2QT3PgXU66T9xj
+	 yQUcgnq993vzK1dOKG5lxf2e6Om/JG2XOiBuQi+nqKS2NBPy04pSG2unwbEFUoWDVq+w7
+	 UBOB9VnvG9kG+zLa/ryxJueNZ9MZiRviEVNaHL95/dgqVgOJOnAL4hcuHZ1qjBmD8/scu
+	 bjQcuYCAUE1q6GReL5yVBAFnexFp+xmmSRJ5V5WoP3BkRCF50y45mdLjNEkJduQReqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797703194;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=itIX+EVGs3FPXf4e4SZAumxVG3gOf7WLAeYdjoj3J+c=;
-	b=Xp/jVRJjp8/D36qXJFiZjmWqPHKFD51j5arhvfFGz4zLZ6yminbJPEw4VvkEIz85nDy8
-	 R2OWwAE9bg4jduvXpbolIE1+XjaS1+yNDnslJmV8/DrTevTcNk/fRL7nIPF2Za8/L6Llu
-	 cQTQuJtaglQOolaBervR7LHSFNOFzc7DVIxLvhTo0PTyGsVmBZ1QQ3b23duSoHvp3gOUX
-	 ysGnpFzPmGG24j1N/JD0DuRTJLdmkGo71g2FF9nad3jK24i1LwueUaS+GjumLoMDCUcp9
-	 EbcKfffBmgycC+yqaQaxA9lwmE2jQTnIZyJm5PdAVs33NEN4eKBWZV/XHQqvkj0S/mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797703507;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=3Cc6/vKR1PnISmVN/k1Rqx+K6y/TBpBn/rI68ytCkls=;
+	b=mK95Hsdr3fBjUsbKRFLBbpSVTODSC9ajNSa+Xjylu1rxxxs2dMlxOBKFBE6NfR3lyhmM
+	 7PuD/v1MrE3c2mN83Ww9XjJT+5mXhzPD1RGJlGAUGhmYDvlEXWfWk3l1gEHRZZDLfZmMZ
+	 rKmwI96JyognsUy2KmenFKcZQcXyD1sq4bkzaUU1waY3taFVRS7p1BQIYVlu4pLWm22bs
+	 H1HNnHk1oSSJ+xR61MTJ91YHoEPnKKyYkhk7FFZyiyTgjDJycxJpJq0pPcf2TY0q5HYA9
+	 tnGveGz4KEzXyBlBxF5juHSx8ifUuN/ia2rldD/u/R/dturG8LtQmu4A3llJMtNeq9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lm3XBcCF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+ZDxDpf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D16606A32F;
-	Sat, 19 Dec 2026 17:59:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2A6606A32F
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 18:05:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lm3XBcCF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558021F000D9;
-	Sat, 19 Dec 2026 17:59:53 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+ZDxDpf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52FB91F000DB;
+	Sat, 19 Dec 2026 18:05:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797703194;
-	bh=itIX+EVGs3FPXf4e4SZAumxVG3gOf7WLAeYdjoj3J+c=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lm3XBcCFaSEaIjVl5OKKmY2sqqaRueuf7TvU3l+vs+qMTU1vqQ5ghhgZQoFrBejuh
-	 JRNLFGBSG7LTZl05sBs41jVcpOMPvMPgAKVmyQRxrOPwdQvVM2TmPVzDxoPWRtp2qI
-	 aXiRlHV34jKC5LZe4LvD6rdkySakSWLD0FvhIVGIKZjlsxPfH1DbFq2AFsPAC4PoGW
-	 HjcwFDAEeQKrbpn970fQahTCZ8YikwhFxow4WxVm8Uv5BIyLVtdNowV0MqN6SDDQCM
-	 5tWx1JHQbVOzfdTsdbcpC59I/m0EEOfui1vp6HQKZOMcODU1prhnUBAGMJnQKB+e5m
-	 69gjVqhzebtIQ==
-Subject:
- Re: [PATCH net] net: dst: release the child of an xfrm queueing bundle
-From: netdev-bot+sashiko@kernel.org
-To: devnexen@gmail.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- ipsec@lists.linux.dev, stable@vger.kernel.org
-Date: Sat, 19 Dec 2026 17:59:52 +0000
-Message-ID: <179770319285.3147.13571522478618520266@kernel.org>
-In-Reply-To: <20261218072605.64955-1-devnexen@gmail.com>
-References: <20261218072605.64955-1-devnexen@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797703506;
+	bh=3Cc6/vKR1PnISmVN/k1Rqx+K6y/TBpBn/rI68ytCkls=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=J+ZDxDpfRgwJ2HxypBSf4StLSDoANe5yK9c7PGvRKXurPZzQcuXlfN1kg4JJuxuiG
+	 U5K8r6lCqT7JKE0Mn9HNU8vXxJhNWe7KrFXFOfaXKMI1fUCIN/Pl2mv/tM/p+N4NJx
+	 QP5JQI854weyTdVrawyi8711oTK6FjYCiNy55zyG+FTdJd7R/dsxkMWfkClpYS/Ezr
+	 voUGVI/r3bc6sQtqighofgAo4lujCb65k2Vn3PiUeu0cP9C6ddHeVzZSk6TbzFgv0F
+	 goTxb+TtT/58WNMlfwRjX6N9Ua0tePeKCBVByhmKXAGfNYtzrNENPtKKE6ZJ1xh57C
+	 G7FGrWOlSmiZA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Chris Mason <mason@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] ovl: check ownership before changing system.* xattrs
+Date: Sat, 19 Dec 2026 13:05:05 -0500
+Message-ID: <20261219180440.950097-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121943-platinum-photo-ac2c@gregkh>
+References: <2026121943-platinum-photo-ac2c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,83 +59,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+From: Chris Mason <mason@kernel.org>
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+[ Upstream commit 355f76d45b4bddf95e15aab6f2ea9a036450386c ]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+A missing permission check for system.* xattrs can let a task copy up
+files that it doesn't own, and change xattrs that the upper fs reserves
+for the owner.
 
-- [High] net: dst: percpu_counter UAF in dst_count_dec() during IPv6
-  netns exit
+overlayfs works on the layers with the mounter's creds, so it has to
+check the caller on the overlay inode first. But xattr_permission()
+leaves system.* names to the filesystem, and only the POSIX ACLs get a
+check, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:
 
---
+    vfs_setxattr()
+      xattr_permission()                  0 for system.*
+      ovl_other_xattr_set()
+        ovl_xattr_set()
+          ovl_copy_up()                   as the mounter
+          ovl_do_setxattr()               as the mounter
+            f2fs_xattr_advise_set()
+              inode_owner_or_capable()    tests the mounter
 
-> diff --git a/net/core/dst.c b/net/core/dst.c
-> --- a/net/core/dst.c
-> +++ b/net/core/dst.c
-> @@ -99,17 +99,10 @@ EXPORT_SYMBOL(dst_alloc);
->  
->  static void dst_destroy(struct dst_entry *dst)
->  {
-> -	struct dst_entry *child = NULL;
-> +	struct dst_entry *child = xfrm_dst_child(dst);
->  
->  	smp_rmb();
->  
-> -#ifdef CONFIG_XFRM
-> -	if (dst->xfrm) {
-> -		struct xfrm_dst *xdst = (struct xfrm_dst *) dst;
-> -
-> -		child = xdst->child;
-> -	}
-> -#endif
->  	if (dst->ops->destroy)
->  		dst->ops->destroy(dst);
->  	netdev_put(dst->dev, &dst->dev_tracker);
+The copy up stays even if the upper fs doesn't support the name.
 
-[Severity: High]
-This fixes the leak, but it also means the IPv6 child route of a
-queueing bundle is now released from inside dst_destroy_rcu(), and I
-think that can run after the per-netns IPv6 dst counter is gone.
+The fix used here is to require the owner or CAP_FOWNER on the overlay
+inode first, as ovl_set_acl() does.
 
-During netns teardown, xfrm_net_pre_exit() -> xfrm_policy_flush() ->
-xfrm_policy_kill() purges polq.hold_queue. Freeing those skbs drops
-the DST_XFRM_QUEUE bundles through dst_release(), which queues
-dst_destroy_rcu() with call_rcu_hurry(). ops_undo_list() then only
-does synchronize_rcu_expedited(), which does not wait for queued
-callbacks. It then goes on to ip6_route_net_exit(), where
-dst_entries_destroy(&net->ipv6.ip6_dst_ops) frees the percpu counter
-and clears fbc->counters. The rcu_barrier() in cleanup_net() only
-comes after ops_undo_list() returns.
+Other tasks can no longer set or remove these xattrs on a fuse or NTFS
+upper fs. Where their calls failed with EOPNOTSUPP, ENODATA or
+EOVERFLOW, they now fail with EPERM.
 
-When dst_destroy_rcu() finally runs, xfrm6_dst_destroy() drops
-xdst->route, and the new dst_release_immediate(child) drops the last
-reference on a counted IPv6 route (for example one from
-ip6_rt_cache_alloc() without DST_NOCOUNT). dst_count_dec(child) then
-calls dst_entries_add() on net->ipv6.ip6_dst_ops, and
-percpu_counter_add_batch() dereferences freed or NULL per-cpu memory.
+Fixes: 1175b6b8d963 ("ovl: do operations on underlying file system in mounter's context")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+[ sashal: Applied the same change to ovl_other_xattr_set() in its original location before the xattr refactor. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/overlayfs/super.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Before this patch the child was simply leaked, so this path was never
-reached for queueing bundles. Commit ac888d58869b already pointed out
-the same gap for bundles with dst->xfrm set. This change extends it
-to DST_XFRM_QUEUE bundles, which only need xfrm_larval_drop=0 and an
-IPv6 policy without states. With user namespaces that looks reachable
-by an unprivileged user tearing down its own netns, and it would
-oops the host.
-
-Switching to dst_release() for the child would not help, since the
-count is still dropped from an RCU callback after
-ip6_route_net_exit(). How do you want to close this? Something like
-an rcu_barrier() before the IPv6 route counters are destroyed, or
-releasing the child outside the RCU callback? Either way I think this
-needs to be handled together with the leak fix rather than after it,
-given the stable tag.
-
+diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+index 8f902ef3aadbe..fec4699dd0d95 100644
+--- a/fs/overlayfs/super.c
++++ b/fs/overlayfs/super.c
+@@ -466,6 +466,14 @@ static int ovl_other_xattr_set(const struct xattr_handler *handler,
+ 			       const char *name, const void *value,
+ 			       size_t size, int flags)
+ {
++	/*
++	 * The VFS leaves system.* to the filesystem, and the real filesystem
++	 * only gets to check the mounter's creds.
++	 */
++	if (strncmp(name, XATTR_SYSTEM_PREFIX, XATTR_SYSTEM_PREFIX_LEN) == 0 &&
++	    !inode_owner_or_capable(idmap, inode))
++		return -EPERM;
++
+ 	return ovl_xattr_set(dentry, inode, name, value, size, flags);
+ }
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218072605.64955-1-devnexen%40gmail.com
+2.53.0
+
