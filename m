@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797718955;
-	b=xc+AfIpEIqCKR766isAFylei49cPTaIefu1wx73kShm9s31q020GJh3Lop3+pQupoMGh
-	 a8Yr+WNRdyp48a1GeqZ3CiN5CvFAuUpQ5pzEWbDIe0Xt4Lojptl1zHbM50rCFxLBQ+zK3
-	 c6X0otvNJlCOQGEsd6lXXYArPEjfQP4k9ptZiogXy+td7HPYIOc8Hl5cv5bwsOL7v0e7d
-	 Ag/ge7dbaeJIl9Il4ho/U40lJCF9m1KgdDCyzfurM/i2rLEFhpdxzn+Cn6Wh4cSulEzZ/
-	 kRFYxNKGF93qezq2wXcyxi/GzQDmNOXnDClLTEp77JTGMmskeLvD2EmoYp9Wq6GtbGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797718955;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zvfbPocRWoXdy99Cj92w2qsL/6hNI5a/WY3x3UfJ6xg=;
-	b=QXTKNFqkU6O0QJFOjtBu2XJ/nj/eblq4H8qYEW9nqifJaYbMJtLbg/Zn/rApHGMq+4xb
-	 cdBwVrufJjSI+vCIxLi9yfI1IFX0Yuw/aElSKdgjcbvkytDIpADoLohWP69J7opQPwWS5
-	 kHYgGR/MAxcoe14P3At2CJyFLU0xsCj2j0PBjYufyvM5M6x06nOdLy6aUNBZabqWrrlZW
-	 5mUVR/s0T1Tfn33sbWWhZDe0kjbkCxD5RNfRDEdDMA3bVV8vK8gtwL4tyfJJS7AeXLvpu
-	 BcGgJB0vkzMFc2fY6rDtoXKcbAVSRHObiaqgYZz/S4basMTXxbZ8GkEXZ7CPKi1raYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQyoUP1A;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797719292;
+	b=i390zneahFcmiSyFn27nvYwW575XGhfMRatO+4hnI1dnLhf0HY5qbQ9EtKPj5X6YbyAg
+	 IqvzMe9NaCYbjbBLGDR3XDm/mpZQ1y5E0QCi9H8upfHvKTb9Jv12qO06iDXxlx7ns03tm
+	 y08lIajY2i+ohBgSf6RLuUQ0ZJur4WkT+cehKY9maGo+J9bbrlHVPTeD45BtcnFg3XqhG
+	 BQs8HB5c9Qi4BE+W1Hit+4iXgaZDXvsQ45NZ1oAHUC7qKYxmUQrygzRyWO3Jav/7X6Sv8
+	 buN9ZiUI9PZByJfSt7+Okv2gt9TULm7rYNhP/i5n9xtg+pHpcgLZaGQCz5Odgj+RoMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797719292;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
+	b=SlCrw+6GULZOPD+oHLwZIvta4EMU3yW1C2xJQdL+Ee35kvATXFtlSic5azFOY9Uj7LAy
+	 RynNsJUPpgeKZvdx3g0mDIvkgwGHLnf/NKtmpTOnTOR7ZcS4WQW9LLFxN/lduPiaCP0lA
+	 Eevzx+ZZkM57RD3FGX7IXxoehaATsH2Ct3IH3rQ79n/TD7aNny7EwoHgweKRiHa9iLnaI
+	 p3hZl4xc12/lVd5xgyzIcf3kq7BShcO7kXwPeum+0NVOxW4XyvMfnypEqcGrISjw1c283
+	 z9FI+QAFoYSBaAYBBLXrfGK43u/4DWRSiexfZs0HHe9Gux0aUtZLR2wMT23ggysM6dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gxkt6qM5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F9F7606A32F
-	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 22:22:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB1F606A334
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 22:28:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DB1F606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RQyoUP1A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B8201F000D9;
-	Sat, 19 Dec 2026 22:22:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797718955;
-	bh=zvfbPocRWoXdy99Cj92w2qsL/6hNI5a/WY3x3UfJ6xg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RQyoUP1ATianXuIxk9hCItRu2VW4vvMtDSjMKkbXUHN8yD0pB0RHGE+MwrNsYNhi4
-	 y1sPDNUO/68TTOTjIIfQACjlbSywaHg9mfnlFx4WKQlp7Il8HQcoZvigQWpQzqk7hN
-	 hgi+UVHRc7kwfiRucFh7x6Ax2nNt5lrgKMJc6Aa+si+a9yl67Efban+XTf+WHTDTuN
-	 mSXED51XZkTvptQRSOgF9dKzu5fH6uHVlNxsk16ZdWcdSk16b0N1+xoVSO/VkG0IQb
-	 ukjGl6sqFaE05+nAZhoq2LYpMgrMt7blH6NtqhpCEpBYh5GVs8zZ/3NFSUSxxouQYn
-	 KdVDkLP5pfBdw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Fengnan Chang <changfengnan@bytedance.com>,
-	Christoph Hellwig <hch@lst.de>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] iomap: only poll direct I/O that is a single bio
-Date: Sat, 19 Dec 2026 17:22:33 -0500
-Message-ID: <20261219222203.3040052-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121900-hazing-existing-c7d1@gregkh>
-References: <2026121900-hazing-existing-c7d1@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gxkt6qM5
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b7d0db49c8so28791327b3.0
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 14:28:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797719290; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BHLOywdeG0jpoiY+nDkH6sfiHHd6tnUe9WMC6vlWyB7SxCGv+Zu+o4ywCX47z+j9z2
+         jq0ZLmEJNNqMQhX1ly6T32pYHppKe9jDjm8FZqDEmYqKHYAePSCTro4xEo3aatX2uXta
+         aHPYM3aPjQNLRfXqmJC84ZrZ0qJfipMbPywuljAAFmFj/LdSnYY6fhzptsBuydqKwI1g
+         seuuRZQDpuY/lqLHAN4852OIsb3iEZ/u1GsrgYJqy5GtSG/Gs8zbcE9qj4hyYwyb2ya6
+         FEfeYjDv35pZW1yV8kJy616gLPAid7XughQpjqE2kCBz2P6fMgC1DzaATz6ugqGQOK2/
+         /m+w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
+        fh=pMJ4fMaGXof0ISa2BG8ROOueyfKb6l2zdVDcbjiCDBM=;
+        b=kgIZeubYFKKiiXfkkel+E0sTewfRmjYkyOEcMOGbaR9C8QZ6P6CFr9x3emcUSdtqJ6
+         /wHHcfpo/CBMHu4acyrUBaf1HXFiMFgBnB4JA6nmqkSsM87HNhrFysivdWwwbk+Yq6V/
+         kcevKGtpcYZjeCCufAVRdGdYy8FbWcFB4yPxczPdNDvxhb8lzrAeEeSKbbzuZxUg9pMt
+         DMJdEqZjhrTvrQJX6BKiGeRCRBJ0npo1fgdxugqedTmqvKLwaxmPKFTbPMjAjMNmsNAW
+         RS/R4KUyRfkxvjmFEm6b8c5RpRKA04TBNSDx7DF6juXgoMXYr466+dTFPOgMxnQIxzav
+         cMbA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797719290; x=1798324090; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
+        b=Gxkt6qM5ZkEDC4zT0NPNbVsL7W41+yzzf9WTAPYEd8QpMFhNH1Njh933+zp8oh2Hbz
+         3wRBPO6oD+vBOxsNplVtM9YU0FYE758bsut44uHFz5xa72mOjLoaxSUVpbM+Qw+/QHcR
+         IXwxx652nEyjedM2Cs/B41VYMat8VVkHyiX0dE+I4Rw3TEfC15MNoWDxjlXgOkI0E2TN
+         Hzb2xI2R0qMSJ6kmzZhMLhxoKjCeKBHc15c85dwj18Rhxpgy67akNUy0L1KGMXcf7/Kc
+         i8FYnCXLP6hkIO1MNfDmZtINIoQQx4ZnPzeCSxOuexEtPoC0xgc+4XDXWv6it031vPCC
+         ixPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797719290; x=1798324090;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Pr1Om7KuOWzn3Ob6fzZiz/orH1FMfVtxxpjs3y1Vi88=;
+        b=mPIcYRMYlZyAs+d4UFDKorC7k/0n9pCy0TA/11zNT24wzIGqO+kD8qVChF7guxi3zd
+         IHothgmy9ZszFjisC7+IZnzQe2qkSHTVmhz7wz8liEEMYEhQTMQ++aLi7KwOJFA2t1Pu
+         KxxZRoSpWnyZE22ikqMmvPy49J/PiPmmdKEUn7IncpAtthZvdt0UthDOQOMGsxUcAYzE
+         LutiKvjVY++OAFE7wNvkKWsnOXxiwgs+nhMmPzfyBdahIiwqcYUIlm5qLixlhC7Aal6T
+         OLRD0Ozfx7JC7yfqtdWBmHASz9YOX0HbN8iq6Em17sB0NC4gx36+toof34yIvj0W0bFI
+         sGfQ==
+X-Forwarded-Encrypted: i=1; AL+hErHbq5Vh0JXS15xBSARgyzUKfwMKOlCvaQnzHU0MqkEKpvyP04+BNvj70vvPBf8sNV8EbcQ6Y10=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfQuG/ZCDi82l6hI10LQAcd8hxW8T2HeV3zC+7Ubzkse/+UscZ
+	swGl+PWFVanmgiJXeSlDpqOUleq5Eti+HvTL/tPtK2yKwTWnxKdx21uriYJEIeqpAYJsmrUiUDl
+	eiLvzgFa7dqfvdfY497Qykt6qTw4jhy41bDUAW8I=
+X-Gm-Gg: AZFdTZdWrWrNzR2q2p6FoMj6DeyOnFcCiBifuAC9cssO4og26dU0WkcyIqD9fWpEgsy
+	dYacQVybXhveVo7TpJklZT35ULWJFM+7OlrrvnMKjHPgPiRDK50zJXg47yZYAx7kBGcaMFf1F1+
+	QlrZJ3BOTybNPBJGhyL3CXJ7LIWFnNSZzzQVaiY6g09q80N/c9Rqi0lCxPYezKvwBTpAVgRxvD5
+	RNQgTnRQcYAB/UjZUc1Ltfefs4C/zk9jWBlPdEKdLKDzS618MKplSV2AvdwJB/jIg5kUHy0zuuL
+	htfWa0RaNBUY8PqejFkInJUkdrF/C8kesF742rhcdV4g59nT0gelfJpfNyyeF9px6KGO4jefEnb
+	dQw51VZSQ/57Kwj8FEzn4Ln0/ogQpFeurMfybso+O/gdZrFaFXUe4BYfI
+X-Received: by 2002:a05:690e:1385:b0:67d:a511:5e71 with SMTP id
+ 956f58d0204a3-681d9f7e39dmr701031d50.150.1797719290336; Sat, 19 Dec 2026
+ 14:28:10 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,186 +103,162 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261219023133.45-1-ndokutovich@gmail.com> <CABJonzb9P2sQ9gOPLV-A=bonpd2D+d1kRqNyh_9uR1J647DH1Q@mail.gmail.com>
+In-Reply-To: <CABJonzb9P2sQ9gOPLV-A=bonpd2D+d1kRqNyh_9uR1J647DH1Q@mail.gmail.com>
+From: Roman Rus <rus.roman@gmail.com>
+Date: Sat, 19 Dec 2026 17:27:59 -0500
+X-Gm-Features: Aa3M54qhptAZ5WZlCgkLfcOPSfobMYso63eDaVSPfdtEcikc7BjHO7p0ad8Oa0M
+Message-ID: <CABJonzaHQSWPR1fs6Hqi=UgLunxuSds8iJ+LWsmUC3wxMDZTEw@mail.gmail.com>
+Subject: Re: [PATCH] netfs: Retry atomic copy after source pages are reclaimed
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: David Howells <dhowells@redhat.com>, Paulo Alcantara <pc@manguebit.org>, netfs@lists.linux.dev, 
+	linux-fsdevel@vger.kernel.org, linux-cifs@vger.kernel.org, 
+	regressions@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Fengnan Chang <changfengnan@bytedance.com>
+Hi Nikolai,
 
-[ Upstream commit c71970a5af4a3fb8fb233a802215dc6da023663b ]
+I tested your patch against my isolated two-VM CIFS reproducer using
+identical v7.4-rc5 builds (kernel 7.4.0-rc5-cifslab, same .config,
+taint=0, separate fixed-kernel Samba 4.17.12 server VM on 6.1.0-54)
+swapping only the signed netfs.ko module (pre-patch blob 42ca521fcad3,
+patched blob cab03444b9d5).
 
-An io_uring IOPOLL ring sets IOCB_HIPRI, and iomap marks a bio
-REQ_POLLED and stores it in iocb->private. A polled bio raises no
-interrupt, and the caller can only poll it after __iomap_dio_rw()
-returns. If __iomap_dio_rw() instead waits for the dio itself, nothing
-polls the bio and the I/O stalls until the request times out. NVMe then
-reaps the completion from its timeout handler, after 30 seconds by
-default.
+1. With controlled memcg reclaim pressure and default dirty ratios
+   (MemoryHigh=2500M, MemoryMax=4G, MemorySwapMax=4G,
+    vm.dirty_ratio=20, vm.dirty_background_ratio=10):
+   - Unpatched: FAIL, write() returned -EFAULT at 2,782,920,704 bytes
+     (netfs_perform_write returned -14; source buffer readable and
+     matched; ~4.6 MiB swap; high 166, max 0, oom 0).
+   - Patched: PASS, full 10 GiB (10,737,418,240 bytes) copied, fsync
+     and SHA-256 verified in 292.3s (~4.6 MiB swap; high 31009, max 0,
+     oom 0). A kprobe on the new copy_failed branch recorded 2,432
+     retries (2,445 in kprobe_profile) with zero negative returns from
+     netfs_perform_write across 24,883 calls.
 
-__iomap_dio_rw() already does not poll sync kiocbs, and a mapping that
-needs completion work clears IOCB_HIPRI. But it can still wait for a
-dio that has a polled bio:
+2. With my original lab settings (MemoryMax=4G, MemorySwapMax=4G,
+   vm.dirty_ratio=80, vm.dirty_background_ratio=10):
+   - Unpatched: FAIL with -EFAULT at 4,598,005,760 bytes (no OOM).
+   - Patched (2/2 runs): hit copy_failed 36 and 13 times with zero
+     negative returns from netfs_perform_write across 4,403 calls, but
+     then hit a memcg OOM kill at 4,616,880,128 bytes with
+     file_dirty=4,261,412,864 and file_writeback=12,582,912.
+   - Note: this same memcg OOM also occurred earlier on unpatched 6.10
+     when avoiding -EFAULT via mlock (file_dirty=4,276,813,824), so it
+     appears unrelated to your retry patch (just dirty cache exhausting
+     the 4 GiB cgroup once -EFAULT no longer aborts the write early).
 
-- IOMAP_DIO_FORCE_WAIT: for example, an XFS unaligned write ending at
-  or past i_size (such as 512 bytes at offset 7680 of an 8 KiB file,
-  which needs neither completion work nor tail zeroing), or an ext4
-  unaligned write over a written block followed by an unwritten block.
-  The first bio is submitted as polled before the dio waits for it.
+With the caveat about the separate dirty_ratio=80 + MemoryMax=4G OOM
+above, your patch fixes the CIFS -EFAULT regression in my tests.
 
-- A short I/O that sets wait_for_completion after submission: -EFAULT
-  with IOMAP_DIO_PARTIAL (gfs2) and -ENOTBLK (gfs2 and f2fs direct
-  writes to a hole). The bio for the first mapping may already be
-  polled.
+Tested-by: Roman Rus <rus.roman@gmail.com>
 
-In addition, a non-extending sub-block write ending at an unaligned
-i_size does not set IOMAP_DIO_COMP_WORK, so iomap_dio_bio_iter()
-submits a second tail-zeroing bio via iomap_dio_zero() after the data
-bio. Clearing IOCB_HIPRI before the loop in that case keeps the rule
-simple and strict: a polled dio never submits more than one bio.
-
-Move the single-bio polling check into iomap_dio_bio_iter_one(), keeping
-iomap_dio_zero() out of the polling path completely: only poll a bio
-that starts at iocb->ki_pos and carries all of iter->len, and only if
-!dio->wait_for_completion. Once that bio is submitted the iteration is
-done, so nothing can make __iomap_dio_rw() wait for it. Clear
-IOCB_HIPRI in iomap_dio_bio_iter() when a sub-block write at or beyond
-i_size will emit a tail-zeroing bio, initialize dio->wait_for_completion
-up front, and drop the now-redundant IOCB_HIPRI clears.
-
-Normal single-bio I/Os remain polled. Multi-mapping I/Os (such as
-fragmented files or reads whose initial mapped extent is followed by a
-hole or unmapped space past EOF) are no longer partially polled.
-
-Reproduced with io_uring IOPOLL on null_blk with poll queues and on
-NVMe:
-- XFS: a 512-byte write at offset 7680 of an 8 KiB file
-  (IOMAP_DIO_FORCE_WAIT, single bio).
-- gfs2: an 8 KiB read of a file whose second block is a hole, into a
-  buffer whose second page is not faulted in (-EFAULT with
-  IOMAP_DIO_PARTIAL), and an 8 KiB write over a mapped block followed
-  by a hole (-ENOTBLK).
-- ext4: a 4 KiB write at offset 2 KiB over a written block followed by
-  an unwritten one (IOMAP_DIO_FORCE_WAIT), and a 512-byte overwrite at
-  offset 512 ending at an unaligned 1024-byte i_size (verified via
-  submit_bio kprobe that neither data nor tail-zeroing bio sets
-  REQ_POLLED).
-Each case completes in sub-millisecond latency without timeouts and
-reads back correctly. 4 KiB random read and write with io_uring IOPOLL
-on ext4 stay polled with unchanged IOPS, and xfstests (-g aio -g rw
--g io_uring) shows no regressions on ext4, XFS, or gfs2.
-
-Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
-Cc: stable@vger.kernel.org
-Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
-Link: https://patch.msgid.link/20261202121922.1633960-1-changfengnan@bytedance.com
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Placed the polling check in the iomap_dio_bio_iter() loop because iomap_dio_bio_iter_one() is absent. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- fs/iomap/direct-io.c | 43 +++++++++++++++++++++----------------------
- 1 file changed, 21 insertions(+), 22 deletions(-)
-
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index a26369fda873b..5736a08056817 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -71,16 +71,8 @@ static struct bio *iomap_dio_alloc_bio(const struct iomap_iter *iter,
- static void iomap_dio_submit_bio(const struct iomap_iter *iter,
- 		struct iomap_dio *dio, struct bio *bio, loff_t pos)
- {
--	struct kiocb *iocb = dio->iocb;
--
- 	atomic_inc(&dio->ref);
- 
--	/* Sync dio can't be polled reliably */
--	if ((iocb->ki_flags & IOCB_HIPRI) && !is_sync_kiocb(iocb)) {
--		bio->bi_opf |= REQ_POLLED;
--		WRITE_ONCE(iocb->private, bio);
--	}
--
- 	if (dio->dops && dio->dops->submit_io)
- 		dio->dops->submit_io(iter, bio, pos);
- 	else
-@@ -302,6 +294,7 @@ static loff_t iomap_dio_bio_iter(const struct iomap_iter *iter,
- {
- 	const struct iomap *iomap = &iter->iomap;
- 	struct inode *inode = iter->inode;
-+	struct kiocb *iocb = dio->iocb;
- 	unsigned int fs_block_size = i_blocksize(inode), pad;
- 	loff_t length = iomap_length(iter);
- 	loff_t pos = iter->pos;
-@@ -373,10 +366,15 @@ static loff_t iomap_dio_bio_iter(const struct iomap_iter *iter,
- 	/*
- 	 * The rules for polled IO completions follow the guidelines as the
- 	 * ones we set for inline and deferred completions. If none of those
--	 * are available for this IO, clear the polled flag.
-+	 * are available for this IO, or if a sub-block write at or beyond EOF
-+	 * will submit a tail-zeroing bio (matching the check below), clear the
-+	 * polled flag.
- 	 */
--	if (!(dio->flags & (IOMAP_DIO_INLINE_COMP|IOMAP_DIO_CALLER_COMP)))
--		dio->iocb->ki_flags &= ~IOCB_HIPRI;
-+	if (!(dio->flags & (IOMAP_DIO_INLINE_COMP | IOMAP_DIO_CALLER_COMP)) ||
-+	    ((dio->flags & IOMAP_DIO_WRITE) &&
-+	     ((pos + length) & (fs_block_size - 1)) &&
-+	     pos + length >= i_size_read(inode)))
-+		iocb->ki_flags &= ~IOCB_HIPRI;
- 
- 	if (need_zeroout) {
- 		/* zero out from the start of the block to the write offset */
-@@ -409,7 +407,7 @@ static loff_t iomap_dio_bio_iter(const struct iomap_iter *iter,
- 					  GFP_KERNEL);
- 		bio->bi_iter.bi_sector = iomap_sector(iomap, pos);
- 		bio->bi_write_hint = inode->i_write_hint;
--		bio->bi_ioprio = dio->iocb->ki_ioprio;
-+		bio->bi_ioprio = iocb->ki_ioprio;
- 		bio->bi_private = dio;
- 		bio->bi_end_io = iomap_dio_bio_end_io;
- 
-@@ -439,10 +437,16 @@ static loff_t iomap_dio_bio_iter(const struct iomap_iter *iter,
- 		nr_pages = bio_iov_vecs_to_alloc(dio->submit.iter,
- 						 BIO_MAX_VECS);
- 		/*
--		 * We can only poll for single bio I/Os.
-+		 * Only async bios can be polled, and polling is only supported
-+		 * for a single bio covering the entire request.  Once that bio
-+		 * is submitted the iteration is done, so a short I/O can't make
-+		 * __iomap_dio_rw() wait for it later.
- 		 */
--		if (nr_pages)
--			dio->iocb->ki_flags &= ~IOCB_HIPRI;
-+		if ((iocb->ki_flags & IOCB_HIPRI) && !dio->wait_for_completion &&
-+		    pos == iocb->ki_pos && bio->bi_iter.bi_size == iter->len) {
-+			bio->bi_opf |= REQ_POLLED;
-+			WRITE_ONCE(iocb->private, bio);
-+		}
- 		iomap_dio_submit_bio(iter, dio, bio, pos);
- 		pos += n;
- 	} while (nr_pages);
-@@ -601,6 +605,7 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	dio->error = 0;
- 	dio->flags = 0;
- 	dio->done_before = done_before;
-+	dio->wait_for_completion = wait_for_completion;
- 
- 	dio->submit.iter = iter;
- 	dio->submit.waiter = current;
-@@ -687,15 +692,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	inode_dio_begin(inode);
- 
- 	blk_start_plug(&plug);
--	while ((ret = iomap_iter(&iomi, ops)) > 0) {
-+	while ((ret = iomap_iter(&iomi, ops)) > 0)
- 		iomi.processed = iomap_dio_iter(&iomi, dio);
- 
--		/*
--		 * We can only poll for single bio I/Os.
--		 */
--		iocb->ki_flags &= ~IOCB_HIPRI;
--	}
--
- 	blk_finish_plug(&plug);
- 
- 	/*
--- 
-2.53.0
-
+On Sat, 19 Dec 2026 at 01:29, Roman Rus <rus.roman@gmail.com> wrote:
+>
+> Hi Nikolai,
+>
+> Sorry, not a kernel dev here :)
+> Tried to run some repeat tests on my proxmox using the same
+> `7.4.0-rc5-cifslab` kernel, with and without your patch:
+>
+> | Result | Unpatched | Patched |
+> | --- | --- | --- |
+> | Data written | 4.28 GiB | 4.30 GiB |
+> | `EFAULT` | Yes | **No** |
+> | Retry branch triggered | N/A | **36 times** |
+> | OOM killed | No | Yes |
+> | Full 10 GiB copy | Failed | Incomplete |
+>
+> Will try to get more details, but Codex is refusing to do anything,
+> considers it cyberthreat
+>
+> On Fri, 18 Dec 2026 at 21:31, Nikolai Dokutovich <ndokutovich@gmail.com> wrote:
+> >
+> > netfs_perform_write() faults in the source iov before grabbing the
+> > destination folio, then copies with copy_folio_from_iter_atomic().  The
+> > faulted-in pages are not pinned and can be reclaimed again between the
+> > fault-in and the atomic copy, for example while waiting for the folio or
+> > under memory pressure.  If that happens, the atomic copy can return zero
+> > and netfs_perform_write() returns -EFAULT when no bytes were written in
+> > the syscall, even though the source buffer is valid; retrying the write
+> > with the same buffer succeeds.
+> >
+> > This was reported for CIFS buffered writes under memory-cgroup pressure,
+> > where the write fails with -EFAULT after several GiB while the mapped
+> > source buffer remains readable afterwards.  The bug was introduced when
+> > netfs_perform_write() was added in v6.8 (c38f4e96e605); 9p has used this
+> > path since then, while CIFS only began routing buffered writes through it
+> > in v6.10 (3ee1a1fc3981, "cifs: Cut over to using netfslib"), which is when
+> > the regression appeared.  On the unpatched kernel the same race can also
+> > end the syscall as a short write.  The failure is reproducible on 9p with
+> > concurrent reclaim of the source pages: write() returns -EFAULT and a
+> > retry of the same buffer succeeds, so the same mechanism can explain the
+> > reported CIFS regression.
+> >
+> > Mirror generic_perform_write(): on a zero-byte atomic copy, unlock and
+> > drop the folio, reduce the chunk size if allowed, fault the source pages
+> > back in on the next iteration and retry the loop.  Only return -EFAULT
+> > if the source pages cannot be faulted in.
+> >
+> > At the minimum chunk size, retries continue until the source pages stay
+> > resident or the task is interrupted.  Each retry passes through
+> > balance_dirty_pages_ratelimited_flags(); when that does not return an
+> > error, cond_resched() allows the task to reschedule.  Signals are checked
+> > after acquiring the folio.  A genuinely unreadable source still returns
+> > -EFAULT at the loop-top prefault when no bytes were written, and partial
+> > progress is returned as a short write.  On the same base kernel with this
+> > patch applied, the 9p reproducer completes 2048 MiB without -EFAULT, with
+> > the invalid-buffer, resident-buffer, fsync and readback controls passing.
+> >
+> > Reported-by: Roman Rus <rus.roman@gmail.com>
+> > Closes: https://lore.kernel.org/regressions/CABJonzZYerAPD02qvdDUh+RJBYeL7ps9M6p+cBRcC_F671auYw@mail.gmail.com/
+> > Fixes: c38f4e96e605 ("netfs: Provide func to copy data to pagecache for buffered write")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+> > ---
+> >
+> > Roman, could you please test this patch against your original CIFS
+> > reproducer? I reproduced the same failure mode on 9p, but have not yet
+> > confirmed the fix with your CIFS workload.
+> >
+> >  fs/netfs/buffered_write.c | 16 ++++++++++++++--
+> >  1 file changed, 14 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/fs/netfs/buffered_write.c b/fs/netfs/buffered_write.c
+> > index 42ca521fcad3..cab03444b9d5 100644
+> > --- a/fs/netfs/buffered_write.c
+> > +++ b/fs/netfs/buffered_write.c
+> > @@ -368,6 +368,20 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
+> >                         break;
+> >
+> >                 cond_resched();
+> > +               continue;
+> > +
+> > +copy_failed:
+> > +               /*
+> > +                * The source pages can be reclaimed after the fault-in above,
+> > +                * e.g. under memory pressure, in which case the atomic copy
+> > +                * above can return zero.  Drop the folio, fault the source back
+> > +                * in on the next iteration and retry instead of returning
+> > +                * -EFAULT.
+> > +                */
+> > +               folio_unlock(folio);
+> > +               if (max_chunk > PAGE_SIZE)
+> > +                       max_chunk /= 2;
+> > +               goto retry;
+> >         } while (iov_iter_count(iter));
+> >
+> >  out:
+> > @@ -384,8 +398,6 @@ ssize_t netfs_perform_write(struct kiocb *iocb, struct iov_iter *iter,
+> >         _leave(" = %zd [%zd]", written, ret);
+> >         return written ? written : ret;
+> >
+> > -copy_failed:
+> > -       ret = -EFAULT;
+> >  error_folio_unlock:
+> >         folio_unlock(folio);
+> >         folio_put(folio);
+> > --
+> > 2.43.0
+> >
