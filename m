@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785393;
-	b=UcMfnqe2qa5dokjYmkt9+HrFrlfZLdKWyZqYcPL+04LENOcqEWzOH3GHuZy/i8w+Et00
-	 JBgfPNc2fnqpn4gHUq93sytem5eLhNZmNlzLPS5NJXTZ6MoslRwybVItYH+Ggq4/w7KW+
-	 3rjLnS95IZ2euNct+Eh4SRPdxkSV5f/nH8/QDGNWi13rH4ilyhp1i3wwiECyOexKi0qj+
-	 TUt3awifpVCI9YBtrKkAQjj8JBil/ueUGdsPt6gmTSAPvtCAO5sksjT9MSA+qPugw77HL
-	 6Do9dnXf9+Mys66e+Sf1I4NWW5egh3d3jyAwgqZjo8J99wv5O2Mde+n70l/381YNICQ==
+	t=1797785396;
+	b=pD2V9FOyJPYJCsFyrWCZ2RJKQGkonUoFUNmmLTaSqJ3o1zMkZfs1H2F/JH9rZOwdmpb3
+	 v6ki4FIQs+YkSAmtKAhgVU4N1Aw13s8nX9G10xH2yanZuP35sAsAFP1jNLhU1pVKdgDIQ
+	 of4E9zEnJc84Bu4T9p4VL+iEw5IRaBDogTl7DKP2AYc80pV0M+STA/olWDeviAvxA3LF/
+	 fgLdF/M+iFm/rHDU9rxX6JGqsc7POqCJF7nL3CzROMFmsnwIwgZxt9Zqn4qbkzIu5+s28
+	 U5r19jQJjxPsKrhMQLXUQOHK5yP6GkRCfWuleD66UM9A07IuSLXc9JeCA9afCTZRnlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785396;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=anOBsBFshRiB/sKbIgFDlivR4SNcm90fzGjAQ9fK3rE=;
-	b=Ddsv57CZGLFunDFbQFsS6qtqpYZ4kU35SFXx7jTpxEP589qqnPIg7FDVHZaseruLSJoW
-	 4ch4rZvjXE9xIzaR5JEpMc4C7PmctYfFAnz0e1rMsvVyenQIhskbtpjv4Cs7DNuD7UcW6
-	 uZwNyZwJ/jUntar5i9SLyQUtqUaUSjof68kyB6/FjFnkyCd9T98N9WTTkBRJxqUv5jc8a
-	 4VGPWZADibsHX0IMv2THTUrEXC6WhTxeJfS8tSC+1tGo+SMWZu5PMoAKXbHTYIeGObCkK
-	 6R6eDv2unMq3kK63vtaHcyDIYCtaggkC6BZziy6dPNkRvyHTIAQRGwvCX00/eXOzIwQ==
+	bh=Wba50gNlwKyaOJLAlYbI6amv0A6q87pJ/vHoNkJrIRo=;
+	b=bVoBzxN7SGl/B+gJWSkEawMEJAD8vK3Qrdwsp7J6A8idVjbBFQQF9mx5JOLZNA2dAwTI
+	 xnsm+mkMj4/SK6fwW7rm26Vf8IH+b/ayf/aYAxgwrnMwfuGbgbE0b9JQcVeAmMaro46A9
+	 yKdV48VOuEpP/seLA1WaXpqkeQ7mswIDc9Dz6xyOcErDPDikK24fCAWr+OM8SIB6sZi3D
+	 NJYbNhSfS0RK83Z82XohoQTv1s6rbweQ/YEFIxsWwgoKC2YRQCIZJt2C2mYsJ1185aEfc
+	 fireKkBPEgtaZRfT7sDCL5+gdW72CQylhDqJJazqFeo8Tgz+7AXcVm05Behy9wNtQpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pu4rDHJr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yKJOuiut;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B49BD606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:49:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B15F606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:49:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pu4rDHJr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 055801F000D9;
-	Sun, 20 Dec 2026 16:49:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yKJOuiut
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDB691F000D9;
+	Sun, 20 Dec 2026 16:49:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785393;
-	bh=anOBsBFshRiB/sKbIgFDlivR4SNcm90fzGjAQ9fK3rE=;
+	s=korg; t=1797785396;
+	bh=Wba50gNlwKyaOJLAlYbI6amv0A6q87pJ/vHoNkJrIRo=;
 	h=Subject:To:Cc:From:Date;
-	b=pu4rDHJrCA+kQHuFHeedeF/baJTJx7k1tt2rJiWYy0vs2U51pAMS7ZOoyACiVAdrP
-	 K1yMpUG2hCBAthnj7k/9PoV8z0mQxJOyqTRnUoVSiDvLKOs2rbps0SXrfaF+LAS9qR
-	 bt+vgfDltECvySSCGeK7JYth/t2bEKzwDM6rMiyE=
-Subject: FAILED: patch "[PATCH] watchdog: orion: clear pending timer events when stopping on" failed to apply to 6.12-stable tree
+	b=yKJOuiuteFmS+QJHPKYjGtmf7lQO9GpyTFzm9w9kN8RlNgrynovbxCGVkb9oA2jX9
+	 1flSC2o3U4d7g1+stQlNEfelFC8xmhf4p5/MORcK1ViFUSXJje/573nU/QACfIQXOt
+	 +AQ4vkG8jaNbiCHQrnMMJdgfHi8kkNHFHBU3ZH5w=
+Subject: FAILED: patch "[PATCH] watchdog: orion: clear pending timer events when stopping on" failed to apply to 6.6-stable tree
 To: rosenp@gmail.com,linux@roeck-us.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:42:00 +0100
-Message-ID: <2026122000-margarita-celtic-9a7a@gregkh>
+Date: Sun, 20 Dec 2026 17:42:01 +0100
+Message-ID: <2026122001-degrease-sulfite-aad6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 196df36d1e82c408dc1c2783bac2a2d9f9b8800c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122000-margarita-celtic-9a7a@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122001-degrease-sulfite-aad6@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
