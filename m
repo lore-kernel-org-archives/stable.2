@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774181;
-	b=l6GWKKlm+zlt741nxpWjvqntwdhw03mpKRSK2a3CG5ykEwnrbFeCpgHAMbizEni01kZ1
-	 Barq2cPuYInogJuN3vYAhXprGCkvvuI++QDsMvlPdxvTeUFusfv4qVVAVNnYjhraIRbOn
-	 FB+1AsK3bcqeJwv5Kakc9KOE0VDPdklCBekFGJ5p5Uj7Styt8mCLVE+ZkOe3SvjCzseNq
-	 e0Xvqo9XOShDgC/caMy7nj0ERh7V/RA+5DCCe4BAClVRW7pd90KI09Un5dRoJo74DxuE5
-	 sFpbkYG/nCKc3281wHmYya8kUB7zTb5zzQ6FDUqm4nIwCtI5jEsGCyFXzPbZ97/4kxw==
+	t=1797774186;
+	b=SET+4H+ZpC0yExCzaY3DJdNHKsnvbxUujs46AnwAp39rJn2eC3nKY10Up4GYrHCC++U/
+	 HRO76/oiTfMrKtSt0KSq0K6kcevfqyk6XPlId8Lg8H+ltqrgZfW9MWpke5JykhUKH/74F
+	 bzVX3cPrPwOJnGgJSC685/oFEzfNJl8KFCL1Vble5erEhzRsUem2lQBpmFq6v6GzOA2DX
+	 8hF7gbjEwzJJp3ggPdncLWykL0TxnUwIVGXLjwgBfi5KQO0gfy/PGQjzjoe/XJ4wTDQkY
+	 Rv7EaUotjBM0Ib6YaI+aFC+EIFG35HR9daNCjTtin2GcV31Zc84GKMUIsvfj/5cMtTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774186;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=9GESIfo17NPFmO4m4ZABwHYVUH3FXT8mp21UUlXPMOw=;
-	b=Swsq1d8cnsOa3W/Jz/M5OU+CFFt2Rb5STEgmEg7P0l1qoXqKdagzvkSTeY7DV73DV8aL
-	 noq1n7qdmiJQmkcFnJo1bvy68Y48fg6vbNAaqEpR2xyyQqOZpguFC9WvnNI6yEIgpaXcG
-	 /xNfy4TLKh3DRYd/+2ISvrz0WPxhA9erK/RfUiCOwj8WXMfgQ7KsPd4johGAIR/WPKw/6
-	 NfSxJJeg7veC+EPLSU6PcwAydImHelg/PMCpw0gZfo2dNo3fmngfGrywwChLS+74Bg0r0
-	 7c2MZ/cO9oO8jzpEz18Vm7qs46yxkY0cVnpQDo697eDOG6HnBo2fPuiqT76l588u7YA==
+	bh=r2wOEEjZ46iRfdCXREdK+KsOSDAEzTQSkUcEaDSkmPQ=;
+	b=4OX7uM/Hq0lYIPdqbcnLLX/symYfya6oRQxbt03Vzf8RGtUwclaf1/utNEVd62WLQexh
+	 694sBTkMdn+IXbNmrmcPoJakbYvho18O6Rx4RNsXG6Yl+CIoesjKH6UtVOhjOeJEprNas
+	 cSh3mZeled8kGgJ8pGhU9dT75sG588BC90T5pRnJrWnrZ/Q6vX9LaDifZ329YBLVSRuZn
+	 c/rKemS0+L59VHdO7DMCm8oBbLRXIKf5SRRA7fcceUmmWHDTvVF259aUmc6jCE7BNich7
+	 LrJjMGROhl4491+WZ8xaPnth3quta7eSTlcAYEM2IqfJynBOToBuAgySPmMUmcOncyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=seu.edu.cn;
 	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b="JBs7M8/h";
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Y1oPgBxP;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC7E606A695;
-	Sun, 20 Dec 2026 13:42:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC7E606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3E8606A69A;
+	Sun, 20 Dec 2026 13:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE3E8606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=JBs7M8/h
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Y1oPgBxP
 Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71925c10c;
-	Sun, 20 Dec 2026 21:42:55 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71925ea46;
+	Sun, 20 Dec 2026 21:43:01 +0800 (GMT+08:00)
 From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans Verkuil <hverkuil@kernel.org>,
-	linux-media@vger.kernel.org,
+To: Ayush Sawal <ayush.sawal@chelsio.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Runyu Xiao <runyu.xiao@seu.edu.cn>,
 	Jianhao Xu <jianhao.xu@seu.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] media: cx25821: Hold dev->slock in cx25821_buffer_queue()
-Date: Sun, 20 Dec 2026 22:42:55 +0900
-Message-Id: <20261220134255.4173740-1-runyu.xiao@seu.edu.cn>
+Subject: [PATCH net] ch_ipsec: Fix uld_ctx_list locking and teardown ordering
+Date: Sun, 20 Dec 2026 22:43:01 +0900
+Message-Id: <20261220134301.4173829-1-runyu.xiao@seu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -58,68 +62,97 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293b0ee8803a1kunmb930a350b4dd0
+X-HM-Tid: 0aa293b105eb03a1kunmb63bba86b4de3
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGhlIVkpPGBlPTB9LTB1NHVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSxodVkJMShkdHxgaGR8aTFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pPSExVSktLVUpCS0tZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=JBs7M8/hNN0Q1MJTouhUX3KnlHCwOeUOpWz+9UNOhrdfQFdSIR5WXcdANVTohinvRew6ivbzQTI5qyPMVBSPkzjdr27Ywb6nl8vcYGNZYI9tUjulcMv1ZYXhOAfPjXhhorqv2jxQKiWzh07TxAaYjD+nVjyUCsqgIpI4eTqLIoM=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=9GESIfo17NPFmO4m4ZABwHYVUH3FXT8mp21UUlXPMOw=;
+	b=Y1oPgBxPwZw+CovvFEmTwi+wXa2mD2GRVqlFo0N8UNr/vOkUEQnQYYOahcACj85RtdRloJOo1ydVzhDdBig7fLqm0UvLAqHRIEKqi2WHfqB1Mgq/DeTnukac6FdLpjamWrYefpivATqFTvYsy2TYg8ByVwzFq0/xr8n5fDOxkrg=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=r2wOEEjZ46iRfdCXREdK+KsOSDAEzTQSkUcEaDSkmPQ=;
 	h=date:mime-version:subject:message-id:from;
 
-cx25821_video_irq() (hard IRQ) and cx25821_stop_streaming() protect
-dma_vidq.active with dev->slock. However, the vb2 .buf_queue callback
-cx25821_buffer_queue() checks and appends to q->active without holding
-dev->slock, racing with the interrupt handler when buffers are queued
-during streaming.
+uld_ctx_list is protected by dev_mutex in CXGB4_STATE_UP and
+ch_ipsec_exit(), but ch_ipsec_uld_state_change() calls
+list_del(&u_ctx->entry) without holding dev_mutex in the
+CXGB4_STATE_START_RECOVERY, CXGB4_STATE_DOWN, and CXGB4_STATE_DETACH
+cases. In addition, ch_ipsec_exit() frees u_ctx entries on uld_ctx_list
+before calling cxgb4_unregister_uld(CXGB4_ULD_IPSEC), allowing a
+concurrent state_change callback to dereference a freed u_ctx.
 
-Protect the q->active list manipulation in cx25821_buffer_queue() with
-spin_lock_irqsave(&dev->slock, flags).
+Initialize u_ctx->entry in ch_ipsec_uld_add(), guard list_add_tail()
+with list_empty(&u_ctx->entry) in CXGB4_STATE_UP, serialize removal
+with dev_mutex using list_del_init(&u_ctx->entry), and call
+cxgb4_unregister_uld(CXGB4_ULD_IPSEC) before draining and freeing
+uld_ctx_list in ch_ipsec_exit() (matching chcr_crypto_exit()).
 
 This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no cx25821 PCI hardware was
-available). An LLM assisted with this patch.
+code inspection (not reproduced at runtime). An LLM assisted with this
+patch.
 
-Compile-tested only (x86_64 allmodconfig W=1 build of
-drivers/media/pci/cx25821/cx25821-video.o with GCC 15.2.0, zero
-warnings).
+No Chelsio Terminator hardware was available for runtime testing.
+Compile-tested only (x86_64 allyesconfig and allmodconfig W=1 builds
+with GCC 15.2.0 and CONFIG_WERROR disabled; zero warnings in
+drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c).
+Kernel selftests were not run.
 
-Fixes: b671ae6bdc1a ("[media] cx25821: convert to vb2")
+Fixes: 76f919ebffe2 ("cxgb4/ch_ipsec: Registering xfrmdev_ops with cxgb4")
 Cc: stable@vger.kernel.org
 Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
 ---
- drivers/media/pci/cx25821/cx25821-video.c | 3 +++
- 1 file changed, 3 insertions(+)
+ .../chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c       | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/pci/cx25821/cx25821-video.c b/drivers/media/pci/cx25821/cx25821-video.c
-index 84aa1209e7171..4af3984c28568 100644
---- a/drivers/media/pci/cx25821/cx25821-video.c
-+++ b/drivers/media/pci/cx25821/cx25821-video.c
-@@ -241,12 +241,14 @@ static void cx25821_buffer_queue(struct vb2_buffer *vb)
- 	struct cx25821_dev *dev = chan->dev;
- 	struct cx25821_buffer *prev;
- 	struct cx25821_dmaqueue *q = &dev->channels[chan->id].dma_vidq;
-+	unsigned long flags;
- 
- 	buf->risc.cpu[1] = cpu_to_le32(buf->risc.dma + 12);
- 	buf->risc.jmp[0] = cpu_to_le32(RISC_JUMP | RISC_CNT_INC);
- 	buf->risc.jmp[1] = cpu_to_le32(buf->risc.dma + 12);
- 	buf->risc.jmp[2] = cpu_to_le32(0); /* bits 63-32 */
- 
-+	spin_lock_irqsave(&dev->slock, flags);
- 	if (list_empty(&q->active)) {
- 		list_add_tail(&buf->queue, &q->active);
- 	} else {
-@@ -256,6 +258,7 @@ static void cx25821_buffer_queue(struct vb2_buffer *vb)
- 		list_add_tail(&buf->queue, &q->active);
- 		prev->risc.jmp[1] = cpu_to_le32(buf->risc.dma);
+diff --git a/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c b/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c
+index efbe07a3ba07d..c7998d3052cc1 100644
+--- a/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c
++++ b/drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c
+@@ -109,6 +109,7 @@ static void *ch_ipsec_uld_add(const struct cxgb4_lld_info *infop)
+ 		u_ctx = ERR_PTR(-ENOMEM);
+ 		goto out;
  	}
-+	spin_unlock_irqrestore(&dev->slock, flags);
++	INIT_LIST_HEAD(&u_ctx->entry);
+ 	u_ctx->lldi = *infop;
+ out:
+ 	return u_ctx;
+@@ -123,14 +124,17 @@ static int ch_ipsec_uld_state_change(void *handle, enum cxgb4_state new_state)
+ 	case CXGB4_STATE_UP:
+ 		pr_info("%s: Up\n", pci_name(u_ctx->lldi.pdev));
+ 		mutex_lock(&dev_mutex);
+-		list_add_tail(&u_ctx->entry, &uld_ctx_list);
++		if (list_empty(&u_ctx->entry))
++			list_add_tail(&u_ctx->entry, &uld_ctx_list);
+ 		mutex_unlock(&dev_mutex);
+ 		break;
+ 	case CXGB4_STATE_START_RECOVERY:
+ 	case CXGB4_STATE_DOWN:
+ 	case CXGB4_STATE_DETACH:
+ 		pr_info("%s: Down\n", pci_name(u_ctx->lldi.pdev));
+-		list_del(&u_ctx->entry);
++		mutex_lock(&dev_mutex);
++		list_del_init(&u_ctx->entry);
++		mutex_unlock(&dev_mutex);
+ 		break;
+ 	default:
+ 		break;
+@@ -801,6 +805,8 @@ static void __exit ch_ipsec_exit(void)
+ 	struct ipsec_uld_ctx *u_ctx, *tmp;
+ 	struct adapter *adap;
+ 
++	cxgb4_unregister_uld(CXGB4_ULD_IPSEC);
++
+ 	mutex_lock(&dev_mutex);
+ 	list_for_each_entry_safe(u_ctx, tmp, &uld_ctx_list, entry) {
+ 		adap = pci_get_drvdata(u_ctx->lldi.pdev);
+@@ -809,7 +815,6 @@ static void __exit ch_ipsec_exit(void)
+ 		kfree(u_ctx);
+ 	}
+ 	mutex_unlock(&dev_mutex);
+-	cxgb4_unregister_uld(CXGB4_ULD_IPSEC);
  }
  
- static int cx25821_start_streaming(struct vb2_queue *q, unsigned int count)
+ module_init(ch_ipsec_init);
 -- 
 2.34.1
 
