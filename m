@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797786605;
-	b=oWVTY/OU4wl5XvZKULFBiv14nJUB1DH0yW3d1msCN5/+2VOrVcBtEiphNvPO7bGmHPm2
-	 NmQh8I7fd0YTTrJnpS7fiP3jFYVD3fL04+wLsPtuhMemfSv84OMVuZGbiH/YW9F15+aSm
-	 yy1XBpQc4Zcvqjxh9zmPLB4EB7yDU3tnD4Dp283POk3pl5qgy7AyzkUtF7hiO6Ch4ab0H
-	 u4B5IEhqOdMVwdq4jo3BMFupAxn/EoR6yOlG4jGABjUFxBYMPdMWtAVSH+AArG7ZRkBA1
-	 vI/TeRU0Vc2GGDhr8nM6Yd5fM9TsaivwTIgxdaNGLJZ4eDSzc6/uOFd7nqOiN8EGJQA==
+	t=1797786608;
+	b=KhyVv08d2PnLLDpfWWu30TEJMlQk313aSKQ7mO1h9jfjqDKjkT1zbddY2ptZcoZ+w9K8
+	 Cc+uQ4woR9OXCcxdQQJRR13bY3aRyv4mnU7ypbL6qwLRDJ9dXRR5+18p38/58NybL5wCK
+	 IHFxYeNKN7n9rXgSz+qt6ivB1pfI0UtvK8+QGS452B667HrKKxYP9KgjHDNk1eP9ypKHa
+	 NaHKMoPfgPYQTNd5MA7sVoJPSz0RlTNA9IigIZDU0yTBZp85q13G0OcHRh4ZOu9pIofTu
+	 0jgHRTzCSHLPDI06GHInTz+h5RlrhHDMIwL50a4wiKGjog23H9xj/zSw+KeC91eEpBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786608;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=g2hhPUVvzOjusG02JBLS5CXXcpBmBa68B3qMyfoDYgM=;
-	b=SR0rhp6qt5rPVz4yMbK6NN5ptySwxxlNg0hb8FEbb590oinlmdamaWbKGedfccIXQGws
-	 zTQe09KEesHP+Hoidmar+l9fjSu4uICGqUOfrp23tBmhmlbK3P37wOLag1Rzyg+iHq8rV
-	 uGpBkKCFFThxuDpF7ALCOL6wVcVnKz8AvIiCZetySjIQoQ1QLxfdgTcpve5XiYjuYCU5N
-	 7MLBEmj+OveUKcHJYZXU+c6oVTWtjMwjGXkZTx+pSLZXbLVG6EEmfM6Y45iYmM3y2hi8/
-	 BJYkD52wN9FnGfU/g2FaQ5NZWSB7TugIKfy3bZrvWpJ/AtJm81YwMr2dg/+XxuEQr7w==
+	bh=VXtXlABXC1daEfj4TdrJH2VOy00eoMbus6no/zFtZfE=;
+	b=t+Mg+IyLqnBzZcMinYKi+ElMFhcYVW9bDatqquPbJUmNHFE7sUVNSxP28zV2JtpgIh4R
+	 iY0XiwySR0IcWJzGoTZj3f3bZb9JMujvg9m+9vJFkdDC/2UokEQzc7TvFLp60SXq3PgPX
+	 SvUz24YLV90o7YjzKEDw1sbrgMISFTSytw3PaSnE6luskrcGGY5PZoQ5k8fK+IZ5s0ET+
+	 VJe7/FDmjW+lYVl96kMwFL438zc1r4YNBcI7r3dtIWTagMTAN/icgytNTobpf2Y3euTJC
+	 QmoQ+hie5wbHg5FtAaXIDUa+7XtZnmPjCbC1oVErh+PVj3y+m/9i7Wl4Q6/KR3D1o9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKnH+fXo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="z/C+YZU1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F40B606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA41606A334
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:10:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kKnH+fXo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA3531F000DC;
-	Sun, 20 Dec 2026 17:10:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z/C+YZU1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90A51F000D9;
+	Sun, 20 Dec 2026 17:10:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797786605;
-	bh=g2hhPUVvzOjusG02JBLS5CXXcpBmBa68B3qMyfoDYgM=;
+	s=korg; t=1797786608;
+	bh=VXtXlABXC1daEfj4TdrJH2VOy00eoMbus6no/zFtZfE=;
 	h=Subject:To:Cc:From:Date;
-	b=kKnH+fXowTCUWI/TT2i/znbsr1wU/noRNM1FgsJz1tH7eT1uiNIxiAAEzmBJHdcg6
-	 fTqCr2+ySGPq+YhjsIdcGgFwgZb9hugLnNZi9HH6czJZD5ho78PI2DqPKXgakHs3lT
-	 hEJ4ZxkwjMXlylwpj+3Ve9h6SlFuaiG2Vb8kCXRk=
-Subject: FAILED: patch "[PATCH] LoongArch: Fix PCALA64 relocations across a page in modules" failed to apply to 6.12-stable tree
+	b=z/C+YZU1+UGbV4ixim4T84tMD01WAudDNiIvCfB3V7pkQSJBU7GVG5pxn8BQnozrr
+	 i1ervC78eTQBAA8V/OGVn8YBE8eIvljssZJh7gU41y90G8BYQLM9LeFmWy09AuRrkl
+	 LbunVD7DFKQTOrmRHYPhML8xDOB1L1ZolOGbWYeI=
+Subject: FAILED: patch "[PATCH] LoongArch: Fix PCALA64 relocations across a page in modules" failed to apply to 6.1-stable tree
 To: guodongtai@kylinos.cn,chenhuacai@loongson.cn,hejinyang@loongson.cn
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 18:04:52 +0100
-Message-ID: <2026122052-magnitude-carload-1021@gregkh>
+Date: Sun, 20 Dec 2026 18:04:53 +0100
+Message-ID: <2026122053-ethics-itinerary-cfb9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x c04d2157ec0a5a9034af5eb2bc4114821e08ac51
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122052-magnitude-carload-1021@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122053-ethics-itinerary-cfb9@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
