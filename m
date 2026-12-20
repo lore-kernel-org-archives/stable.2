@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795321;
-	b=Rqmk+A4dVaokzGyHVYzagMhysn0LgfNxl3DKddHzm1yfUb0HxXcmrgDh57ULNvUDSy/O
-	 xX9ewok3Wz/kRIxMSsRGzOA2tDwiyhl5yP3UCamEsKECFxOGiH5bL04zGL1OV/gepfnhE
-	 gx4Y04lBPaUXleAhs8nG6HVJP+iIUCo9g/Z4zHxEZpcebKhD231KrGAtChJE3GtDWFNW1
-	 DJrkTh+YScNF6ZAdPSyttqPOiOL8ZFS9+o05BM/rMQzHt0Lu6S1Eyt3TsPdkm99PziRJ/
-	 gUpDKlQI0Wt7QqxrDy6aFJb7MmjN4G4uRomgou3DDSED7UKKiaHMW9v5VEzEGehBBTQ==
+	t=1797795323;
+	b=T6yepMqWnsq/AxskNlIRlw66UCaIbCFsTIdM85N6YkyeUyVRWVMaZMXBczoc+H0K7NRr
+	 6CV2CVPnp+iqgrkxXR+9lXHgiuWN1Zksar8O12nl+xK/JgsEwBTKHuRMAJ8t0SPB0gUdm
+	 +NIQOTyaRBrzQQrh785APTNpTi8NvGOKlHzBA/Xkl87fj+af4w0L+uPXrI3K1SyzbFKEi
+	 Up3wUFOUfmEUlCJHO7bedeZGieNHKPSrTbPIR1NletEtCNkXLy5/7nIQTb8ZHCJJr/Nhf
+	 iq3cV4u0qwjmLtveOa6zg0EsE35FFJJ4Jx35w9Cd3jdaTRkX6A2pPqqTd/7Sln4Nmvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795323;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dhixN/NFuJ6rSqqjl4H5J49GuVgwzvegQEpVW9ol93c=;
-	b=RSsEfeXUZVcO+C7nOLv+p1982E9I9W9Aqbz7MT/KXBdMq283/SbDk7nkoJJqd4+CWcid
-	 PljMxDaaPkV08ETg42dFS92kq6rFhcKHQ9ntOb3bgixXt2/9sXW9MUMJ2xqk6NJodVuJn
-	 GRr1xDv6P0UD9dAFWgfAGbTN8pz6tKciK7aVONishnI4VhUgBJClL2oAu/R0TKRTng4lm
-	 Is0LkBUDyZk0/tOVD102JrHZPiJbLbWnCaYSolk2EhaU/rMXqH3DnIi9ODS74ZQwojNeL
-	 QOkTPamil+NDKUdgKSClJb6TyA6Oe7rL9HEhdrZvAXI7qExHeWdtKbfbYp9qX/3uNlw==
+	bh=NOxItgESACar8aAXimAysodr6A1WHLUHx6oiLPltd9c=;
+	b=24UytHdt+qPPYccbxvI8Mh8msetVB+Q0L5oET728IBsATaaQJMZ6pftZj6AkuXdOWJSP
+	 p5jUBcui0Xx7GLhAhTfqkxb7+RWeGkQASAoszTBGgwEHDs0T8V4aotWn/ubi6Cf5f09nA
+	 n+GadDsTqpjV/qUT5w0Le/8BrbfQjO43q0y9j+iGAL7FWYs50WwRbBpzVsTxJGClZRGoV
+	 z39XhqKIZ42R1csX7BwgQsRnanzdwqXK9am6i764RsJKQ8wE3UixDsV97sGyR3+cxAHis
+	 FRsZoMr2GGcPxIh0mfsOHW19VBxd5x/y/FpDXxSsdlkj8cyUwUZRpIjt5/HXWr2+lxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOvLs8RY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="UR47/3PJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6249A606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:35:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C964C606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:35:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOvLs8RY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97E471F000D9;
-	Sun, 20 Dec 2026 19:35:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UR47/3PJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 217141F000D9;
+	Sun, 20 Dec 2026 19:35:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797795321;
-	bh=dhixN/NFuJ6rSqqjl4H5J49GuVgwzvegQEpVW9ol93c=;
+	s=korg; t=1797795323;
+	bh=NOxItgESACar8aAXimAysodr6A1WHLUHx6oiLPltd9c=;
 	h=Subject:To:Cc:From:Date;
-	b=mOvLs8RYWbu/PYe4q4V26qi3aapO4CaWYz7q8HaZ21n6gdnm6IpZvVCV96EZBpVCS
-	 o5Fv7/Gbtrbqh4YskTjDnR7wdRankz3EXnad4rxRmlOAWIx4zEmQYtnxYGBSUeog5X
-	 6xposfxNKVJNViLLFrJtbinyihUHdaxG/rMBTl8k=
-Subject: FAILED: patch "[PATCH] drm/amdkfd: bound APU available memory by host available" failed to apply to 6.12-stable tree
+	b=UR47/3PJCF5nvgwfnnTq8q92gqIGtOw5ipDi5VjAylGdyc3EoH2hxzQzcIPb4P8lF
+	 HBwgsa5fFxxW3ot7nbQ9pYnCyF/bbQJhg+9Wa7ut7PwSPhTWtuFnmNTDcwrAZefUZd
+	 COc/KdVTCeZai+QqeKxGVU66OOi6IoXpD1Wp8CRg=
+Subject: FAILED: patch "[PATCH] drm/amdkfd: bound APU available memory by host available" failed to apply to 6.6-stable tree
 To: Priya.Hosur@amd.com,alexander.deucher@amd.com,felix.kuehling@amd.com,strahinja.stamenkovic@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 20:21:35 +0100
-Message-ID: <2026122035-itinerary-tutu-0298@gregkh>
+Date: Sun, 20 Dec 2026 20:21:36 +0100
+Message-ID: <2026122036-esteemed-crept-756f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 3f0f7c8ddb4b2a0c3ab50b0badb225f268848882
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122035-itinerary-tutu-0298@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122036-esteemed-crept-756f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
