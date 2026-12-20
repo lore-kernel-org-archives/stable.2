@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797751850;
-	b=ygJmUKG+gfZ97FAm+uiOZEw5LQ9A8FC9AvC0qxaeqaIZ5dRd1cTokUb/dBZH42l92KEg
-	 1SNve+kp0dIkj8s0A338tigzrnYsGGBTqvPk3Xq4ygFuEM0xEXWByPQ/kGZ0HwEylaaF0
-	 K0XTYnyedt4W4+8zshMyDNbypqTQJuPaUcShJ/tY6XaL1RhUroMcxBD/DgYbXcrFVN64G
-	 0a6gAVJhZ7615RRKQ/gexEKCKxNRFnVQeLY7CrkUCL/V6KGh2H6OwIAqVwXxt4ykikT34
-	 GUhhwvHi3cTpjXDSzNhPnIagPgh8dzbfgjQcC8nIDH6edgmRSlkltmDLioLmatuKVNw==
+	t=1797754358;
+	b=P1JCECJ92bfDQ6gd1g3z02eVBQe8mD8bH1HCqD1ltyF74vNibjsrrciTvEgTV/V7UeHY
+	 Y595XIJcsX4RtM00LROkqCyLpL+tiK6+sAsANecRqKZmAW5XhWgPN+ZzO+yhyvl5MlUw5
+	 +4pNApDH95CgOpV7YNNwcedADWTjSJIuvXs0L/SlqaKuQwBbuE+gVGSpQkiwvSnQmWZ/3
+	 M0wmAPqAVgF9Z7VsBPbeHJ57MBkfJZ0YjiyG1KkZsnlmfq6MfvfUiCXAUqZXwagmt4YfQ
+	 0f7VzxK1l4xHMmpJL84qqNDwB5hQ4uniws5EUhFJnDjOI5pdQrbA0vgQPLpasnOCRyg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797751850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797754358;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=B4lkRTpcZzHBzibuMqL3oSfwSrVklSaeOB/FaFCH/do=;
-	b=ZHLKq11fwsXCKTFYybznP7p13NXIcaO1DHTu5ev6f2aN/8mTUyCHJj/A33zYIkgFJCRW
-	 igcGKBDIFdD8V63/O5W9p6Vdw8e33fYuqT4bgFEDLCY8wy4pWKBiM76n9etEfjuh4QKuO
-	 Mttd9NG60kYL7PsPfCtlaZFAuR72sCRHbcx7QXmyAdbpgFGFS8Mas79xZWqguME2q9RAk
-	 WO5Hl58rYrc+vqp8HWNqiAz8dbCocs4rGffhsV5xMVXVuB8xGbPXEOMSdF07TmdqFC+xO
-	 Zxwc5DCmhpDwi/OhfZWXdN9vcnAtbSpfigYRmvc8AQMrUQhFvDw0G4XEyS2TZE3TpPQ==
+	bh=Cmo1uaoV4uuHbOMW2+NDE7sseXUzM3M5W61h7XYH1d4=;
+	b=ikITezTRXwAGFjPOt0rhyVyPR3ZU01KLXIHmee/ekIf8K9RRnGd6WTkpqVeQkTgh4lD3
+	 7zupUvn47I4KCLnRt03GIX6r2AWRabZDXNQ3xDSS73pOBmhs/A5yzc7dxtEkb3BejqzLR
+	 UAQU7d4VUQJmdPUqv7kQJzzJzD1uP3++S9H8bxy/TVxlmPBsmqQMyZdjlIg04zqk1YJuP
+	 Pxq/e+6pwKJ0cxPOL0hqGqrZTtEx/lVOURyze9E0snWcD+LIu5F149FBTtD+Q8N0T3t+L
+	 AeQ4WkGPg/IWYavIJOkd20kfBz/SRloOaQyPD88ANzxNRpyM+nKkRm0l/RIws/LWdpw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWKr1jiD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.135
-Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mm9aPPiW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCAF606A32F
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 07:30:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CCAF606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27D8606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 08:12:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A27D8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pWKr1jiD
-Received: by mail-yx2-f7.google.com with SMTP id 00721157ae682-8b7eaa6aad2so8770727b3.0
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 23:30:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797751849; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mm9aPPiW
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so24130985e9.1
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 00:12:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797754356; cv=none;
         d=google.com; s=arc-20260327;
-        b=kw8qCdrThYqkh7v+RqN3bBMoIcqf4NQoYJvjIljxqcqSr3khr3a47QvqbmnvfX1x9/
-         89hYyqwmfAN0JDY98in41d9sv9bq2xLlnh68iTM+ezjKvrjQZTLruvqFP9NEQOjsXa3p
-         GlWBIQtELRb0XaqhM3RcjE4U/ufSqO6DvLE94d0glQKO0rF1cCFayduPWLw1biaQcYEG
-         ISP3VRPqcnqyleeCLIHeOgCjJN18B2B/9mAkRs3RZIjCiFXqMonCQy839dihDbCMUD3V
-         5+jwgpKXWS6U2KxUIcfedJACGBiHItJhUPPqibQXvwuRF6E9q/c/Om07ZIAfJm8YxfD0
-         c/lA==
+        b=EdJqIdnlu95zOceX6y9EWNsaNyVP8CE+7EHqou/GoEXvJ/VA3HpHyz4Ors1vM+DiZY
+         KY9SZLX8tJ3mQF/Yy+l6Ts2wNysRrt9tdFbdzlHUnXXYpfcm/t9guvM+fDMczMGMfJ0c
+         uvtd4M5lP4ufwk7lFeKm7k0mO27BshPP+6EPMpK69mQT186rUqYwlKzjlYbajauzcRkd
+         kNpF3HmrkIM+6/F6GA92t+iWiM2MeBP0BpFR09LGl5U8bgWEAlzg7GfH0LXeMBtiO8C1
+         JcS9zui5l9C/RGUn7nqM922jWQb69BALu/rB2rTPfesG1sEzxJGci0ZBzKEZYVJXKCPB
+         R9WQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=B4lkRTpcZzHBzibuMqL3oSfwSrVklSaeOB/FaFCH/do=;
-        fh=r974u6QFAdCM4LxAblQlwLndWC3ZYFYeYKlFemUEHS8=;
-        b=KnbkWXk2wgBH4YpqlEiyrsJ75HQdYImMmmSh7wt/LZzjB42R94ThZMdXLYMLULZzaN
-         N6oV942xYBJwhoPvCYFkp64POt0e3K+Q9n9F5gt2Bb9kfEP2Ammys2t2bTkRyEm7DR6D
-         PFD0L0vxpZPRm5PN2usJioMsmDvW2WQ4TMwvuHGZ/nKqubhPqeuSxZQmmiRYRgWHHS4l
-         OajkB/K5CLE5kH+IG4OmuGVvLkwBPtkdHSUmgTNBFFlyWOcxeo8H2FwBJnllExx8l0gH
-         fRL0NuJFOFAVO0PFIS3eoIg9PXn7A7D1ohsxtD2502zuppz1Kc/OHPZzDbyF0qj9r50i
-         7QsQ==;
+        bh=Cmo1uaoV4uuHbOMW2+NDE7sseXUzM3M5W61h7XYH1d4=;
+        fh=xuuTTZDT0Qdzos8RvB9oyA10+sjew3v259h8phOfk2E=;
+        b=Icwu5h1WhPI08XtBhAbd7ZiRTqrYbPU39Empfq+aUyjdMB85Z0aqHr0lF5Jsy4+LDU
+         RbxQnvGrHmqs+bYfkpJyLQ5qWmyQezTq8O1VTLW0EXnpYMZjFXdc3UM0/CchLrk0A4ew
+         jgPcBBJPZ5kSRkTCVY8rR4dAH6imf3W6MDrBE//y6wwjjb8yULskHcIq7sbItQlK06JY
+         ygPUz/RYkD8jvn4t165WSrOAY13Z2ChA1JqM/ZJO4kXpISuaPbVia+nVG5RZoOfU7gwc
+         GYyWjrwLNdD7eV3deF3E6F+Kl0ghIXGdwYE0yT+q1AebG9/CVDJztlrBvlNslsfbtSCK
+         xTcA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797751849; x=1798356649; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797754356; x=1798359156; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=B4lkRTpcZzHBzibuMqL3oSfwSrVklSaeOB/FaFCH/do=;
-        b=pWKr1jiD2bxGq4KAMNjQeRRSWPPb9BJXelQZw4Gg2yIsudRO71NsR9gCnMrzXMlyCm
-         9A4lCWTVBKaXkExYweB6WsH40WTB6HFC+lmBfm9nWDAKLxmVoCNEOupO2CzxUyEt33Bl
-         CykYJzIW70J2KzIIyQjBHHmCyuC3oW0C5s/xMzwtToKJnjVLc1M0kljjqgcmI2zh7F0R
-         HwnFIaB2dZffyJh2J6A8QtpYng6JHsZP93xvcRfLRQafabP4tgekjIeSRTTC6+J7ncIu
-         dSuqK3RiFKtZOFsRXa3S/eUkQtmn1hUs+94zWt/YDpC3gXplxSP62tBsEqmqy40Hx3z4
-         QHDQ==
+        bh=Cmo1uaoV4uuHbOMW2+NDE7sseXUzM3M5W61h7XYH1d4=;
+        b=Mm9aPPiWAjT41RfKXjd8KRq5f4CrY66AVHSUWhIc3Q9zedcsWPlm9HHngYAA9feSkh
+         RIpd+ZDTiXajahaIHn7lT9PvPS9DqY1jfS275XZ4opa1va5bBeNluD5F171+cHPP/zuF
+         44/MQOl+QroIQR1n4o7DNH4HO/aNpRC559EB8sEwD9YZmM//nWMQcLDBKkZmrJ8a7ams
+         2KVztd954O8vLqVmdJarSYb3Ihn33IpJXwsxfwoE23tB+OjBn48AwCNWe2uFx65NBJID
+         UJ7SPxbqOnhte1ojtAeVkLu44SmrDCms0T3x/rHM8a6cqjGPF1WDJLPwt/kEeqfBvyU7
+         Rjzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797751849; x=1798356649;
+        d=1e100.net; s=20260707; t=1797754356; x=1798359156;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=B4lkRTpcZzHBzibuMqL3oSfwSrVklSaeOB/FaFCH/do=;
-        b=dxwOJYZGpA5FCPnzKHyWOXwBh79R4/22G/vpX2b+DYrsT7d6Aq57QLaxeWO0BnQ4j6
-         Rvt8Gw/zORy4hfPliARgDGUGlRwYI6sc+XHpduHz9vipFBuPUBpLXX3vCVPz/ch6C87Q
-         +X8T60/oTPKDN0900dU2cTqm23pgDoaodtiNdsP62PVSZTnPrnyx4Y5r3/bXk/RsrXRD
-         9GSm+MhRGqAwdFbZvEfC9xvOcvx6UDMB7RB4IXZxiFL261fTuHAx8FuiYtzePPGQc0qF
-         WRtq7Opkaw2DdD5H8xbg7X5vD6DqbSjyZg9EqSOk/cbh8LJPDg+qw5GH0OtwTz0Bhsd2
-         rMeg==
-X-Forwarded-Encrypted: i=1; AL+hErEjq+ENlVGG9YsYJVVOC0MB2Ihr0bmsAzkjbDsJsrFozBcwNl4FOtP62pw/suWIwjN9AnimNVE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+BT6HvxdfS4OCS+iRnkKjIi7jTpxAdCaLy3nkGu7SqJkivawD
-	RGwTrA9Tq6l82KnU/MJBc85FaJ9KDzNaP41xtnlpS7HFeKWK/9NL8RQwxAKMdplClGTSIsOQxbp
-	Q4Ini15z6H7bVWr8MMDuTPbO6ynv2VBw=
-X-Gm-Gg: AZFdTZeObQMAMf9+3N3Uo+8MJhbg0MkoVssd9bR/nzCWLIC6Y+h/EEmA9MK5qvar4Yt
-	kXMIpWVf7hMsEFgT+g3xQYUNI9m6bAaxoC+vaKJsWcYFKcilUIz9apwsyyNASgy8zjnOHJG3H1U
-	rYgL05A4ue0v2JsvqXOSyBfkJqwn9bl28Ma3rpvEMzf31YzHqnoy4ZNwOcikDTFAHnnHuklsnoz
-	8iySo+9Z94mUXYXyHwKlHHMW1tzv17SyJSdixtPpk98z2CIa1k8adaXDbCtz6kAWo3c3MJg1rRf
-	WJvnYN4ccLk6ySOv4xl/oDnplToppAkN1+xqs1M4FujC9LtuTA7aveCcKqMmeALm3j04ztrj5YR
-	C8g96Dk+1g2G7hBCOXmpd/MW6ErBvDC7nAdmRVZdIlWGSUZOv2H1AsRB8HQk=
-X-Received: by 2002:a05:690c:4f92:b0:8b1:6e9d:5e1 with SMTP id
- 00721157ae682-8b8e2d8cbecmr11118897b3.0.1797751849462; Sat, 19 Dec 2026
- 23:30:49 -0800 (PST)
+        bh=Cmo1uaoV4uuHbOMW2+NDE7sseXUzM3M5W61h7XYH1d4=;
+        b=XNSNkMDDxgYaPohqAd4L2OYVvTkTCqkZXF27uU1WsWiqqZQtXqf/F4RJ7K8MZK7Swo
+         0IIhIXpFOPaRVpCxsVu2hApTkmQDQNek2VxUoI/eNv6aHYPM06RGTPKPMXSZfn8efSGs
+         jtAiyH8xek6hf0ewNuFeJcr17KeArRW2jBM9SkzcopxJlpEHmONkmH4IqhE/VATHxrdx
+         p/YrqmGpqf6vIkD9xB195vLjzT+OpyLkphNpcXx+wL3Rp9wB/nSUB3CUh6ZSNAq4xNF0
+         jPgftYDRRL21nUevcueY9WGyyEF3IENCpYJzno81W/LfCUsxCqp3UdHaL61/CEthYWCP
+         9Krw==
+X-Forwarded-Encrypted: i=1; AL+hErHxXsz1Jppz9rA/CdKLuyzBLqg2id0pW+MzrhnPuuf1CtrCE2dwYqdg7pUCtyrM7roaFjlSobk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwn1etzYOLj2DZGmmizy4nrKK0I5B0eQHPuV73srOtHWr043O9
+	OLyXcbi/2r32volPiNAjLW0rP4LQKF69BWqayMxoDI/U0CxZ17qmpekP/zdrVe/IISdMqgMFJul
+	/uG54XuACXamMr3l4+M2Xr8PVHzVRPsFUkaEzhfg=
+X-Gm-Gg: AZFdTZeiuFGd/4Q9F5MIAZ7uPxIVqFo/Dpn0JbNnB18Z5lxb0KYTEVBOtijbf+0UCLU
+	S7HwpzqFFq2twhlrxmMl5yhj2uKL46wa0OmC+QUz5Yt7G25EN2ot+ZZLPJK3X77W0iah1hxUvJy
+	WNVqu/zxmvTzpTA0NVUbCM3LTsOItsBLRt4got1Y10KgMe3UkuQGUoo+33F4K/AMvxwW8FOsBls
+	/J/ufpvh+tP9LcouR24z9oBUPEpcT+HNBC2vdxYPuZKtyjF4pX9kX8ym8L9CRW5blRwu3HU2iZi
+	zuNjl2qmeRrl9ef3fvDRR1tzmMoru5z12dbe3+pt3yJkdNK1SiDvSLhkK44uzWS1Ds2W8efyR/5
+	3opuBQuh/Cdt1DcbRhOwnKkkYj0kb6BII02mvZZCUMcF5DmUD32YjcXOZ9JY=
+X-Received: by 2002:a05:600c:3b2a:b0:4bc:8888:bef1 with SMTP id
+ 5b1f17b1804b1-4bdb253d3c2mr66112075e9.17.1797754355712; Sun, 20 Dec 2026
+ 00:12:35 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,73 +104,97 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219044318.3905191-1-l1za0.sec@gmail.com> <20261219061005.GC989762@ZenIV>
- <20261219102809.1340911-1-l1za0.sec@gmail.com>
-In-Reply-To: <20261219102809.1340911-1-l1za0.sec@gmail.com>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Sun, 20 Dec 2026 15:30:36 +0800
-X-Gm-Features: Aa3M54rDW6-LXUUgkM_ByT6i578GfrIlo-RdxVwywP3ZVXcu2WrQNFidoxC2Y8U
-Message-ID: <CAAwbnpdhhv4yr74P6QoK1qFj4mabe8T3EPRof9Rp1N08GyUDNg@mail.gmail.com>
-Subject: Re: [PATCH v2] fs: defer filesystem inode freeing after
- initialization failure
-To: viro@zeniv.linux.org.uk
-Cc: brauner@kernel.org, jack@suse.cz, rostedt@goodmis.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
+References: <d040bea9-711d-4638-9d64-50516709b41b@grimberg.me>
+ <20260912053921.49151-1-kumar.shivam43666@gmail.com> <CA+ysrS+a_fsst35-V0YDD00LWT9NaHkO0A9Zrko9EQ8NEwzRBQ@mail.gmail.com>
+ <CA+ysrS+xp10hJeCKy70BirjEDengQvZw_o6X6fSUAh5kVGYCeA@mail.gmail.com>
+In-Reply-To: <CA+ysrS+xp10hJeCKy70BirjEDengQvZw_o6X6fSUAh5kVGYCeA@mail.gmail.com>
+From: Shivam Kumar <kumar.shivam43666@gmail.com>
+Date: Sun, 20 Dec 2026 03:12:24 -0500
+X-Gm-Features: Aa3M54pR44ZxvBuTsH8pXHVjKBGiRLayJDY4xmjiQBVPjbGv4Or-YIr-nl8ukwg
+Message-ID: <CA+ysrSKnQfmRU3Ls_U3Pzzwq6c3rnoua__Zav0uuERR7=Cj84g@mail.gmail.com>
+Subject: Re: [PATCH v2] nvmet-tcp: fix a hang on queue teardown with data digest
+To: linux-nvme@lists.infradead.org, Sagi Grimberg <sagi@grimberg.me>, 
+	Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>, Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Greg KH <greg@kroah.com>, security@kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 19, 2026 at 6:28=E2=80=AFPM Haocheng Yu <l1za0.sec@gmail.com> w=
-rote:
+On Mon, Sep 28, 2026 at 11:30=E2=80=AFAM Shivam Kumar
+<kumar.shivam43666@gmail.com> wrote:
 >
-> A filesystem alloc_inode callback can publish its inode on an RCU
-> protected list before inode_init_always() succeeds. For example, tracefs
-> adds the inode to tracefs_inodes, which remount traverses under RCU.
->
-> If inode_init_always() fails, alloc_inode() calls the filesystem's
-> destroy_inode callback to unlink the inode, but then invokes i_callback()
-> synchronously. The free_inode callback can therefore free the object
-> while an RCU reader still holds it.
->
-> Use call_rcu() unconditionally at the tail of this failure path, just as
-> destroy_inode() does. This also defers generic inode freeing, avoiding a
-> special case on an already slow error path. Filesystems that handle
-> freeing in destroy_inode without a free_inode callback still return early=
-.
->
-> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> Fixes: 0b6743bd60a5 ("tracefs: Use generic inode RCU for synchronizing fr=
-eeing")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> ---
-> v2:
-> - Use call_rcu() without testing ops->free_inode, as suggested by Al Viro=
-.
->   Keep the failure cleanup consistent with the tail of destroy_inode().
->
->  fs/inode.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/fs/inode.c b/fs/inode.c
-> --- a/fs/inode.c
-> +++ b/fs/inode.c
-> @@ -349,7 +349,7 @@
->                                 return NULL;
->                 }
->                 inode->free_inode =3D ops->free_inode;
-> -               i_callback(&inode->i_rcu);
-> +               call_rcu(&inode->i_rcu, i_callback);
->                 return NULL;
->         }
->
->
-> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> --
-> 2.43.0
+> On Mon, Sep 21, 2026 at 1:06=E2=80=AFPM Shivam Kumar
+> <kumar.shivam43666@gmail.com> wrote:
+> >
+> > On Sat, Sep 12, 2026 at 1:39=E2=80=AFAM Shivam Kumar
+> > <kumar.shivam43666@gmail.com> wrote:
+> > >
+> > > A command that has received all its data but whose data digest is sti=
+ll
+> > > outstanding is stalled in NVMET_TCP_RECV_DDGST, where
+> > > nvmet_tcp_need_data_in() is false. nvmet_tcp_uninit_data_in_cmds()
+> > > therefore skips it during teardown, leaking its submission queue
+> > > reference, and nvmet_sq_destroy() then blocks forever waiting on it.
+> > >
+> > > Release such a command in nvmet_tcp_uninit_data_in_cmds(), and reset
+> > > rcv_state after that call.
+> > >
+> > > Fixes: 872d26a391da ("nvmet-tcp: add NVMe over TCP target driver")
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Shivam Kumar <kumar.shivam43666@gmail.com>
+> > > ---
+> > >  drivers/nvme/target/tcp.c | 10 ++++++++--
+> > >  1 file changed, 8 insertions(+), 2 deletions(-)
+> > >
+> > > diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
+> > > index e59810175262..3bf344b184e8 100644
+> > > --- a/drivers/nvme/target/tcp.c
+> > > +++ b/drivers/nvme/target/tcp.c
+> > > @@ -1608,6 +1608,11 @@ static void nvmet_tcp_uninit_data_in_cmds(stru=
+ct nvmet_tcp_queue *queue)
+> > >                         nvmet_req_uninit(&cmd->req);
+> > >         }
+> > >
+> > > +       if (queue->rcv_state =3D=3D NVMET_TCP_RECV_DDGST && queue->cm=
+d &&
+> > > +           !nvmet_tcp_need_data_in(queue->cmd) &&
+> > > +           !(queue->cmd->flags & NVMET_TCP_F_INIT_FAILED))
+> > > +               nvmet_req_uninit(&queue->cmd->req);
+> > > +
+> > >         if (!queue->nr_cmds && nvmet_tcp_need_data_in(&queue->connect=
+)) {
+> > >                 /* failed in connect */
+> > >                 nvmet_req_uninit(&queue->connect.req);
+> > > @@ -1636,11 +1641,12 @@ static void nvmet_tcp_release_queue_work(stru=
+ct work_struct *w)
+> > >         nvmet_tcp_restore_socket_callbacks(queue);
+> > >         cancel_delayed_work_sync(&queue->tls_handshake_tmo_work);
+> > >         cancel_work_sync(&queue->io_work);
+> > > -       /* stop accepting incoming data */
+> > > -       queue->rcv_state =3D NVMET_TCP_RECV_ERR;
+> > >
+> > >         nvmet_sq_put_tls_key(&queue->nvme_sq);
+> > >         nvmet_tcp_uninit_data_in_cmds(queue);
+> > > +       /* stop accepting incoming data */
+> > > +       queue->rcv_state =3D NVMET_TCP_RECV_ERR;
+> > > +
+> > >         nvmet_sq_destroy(&queue->nvme_sq);
+> > >         nvmet_cq_put(&queue->nvme_cq);
+> > >         cancel_work_sync(&queue->io_work);
+> > > --
+> > > 2.53.0
+> > >
+> > Gentle ping on this one.
+> Gentle ping.
 
-Please hold off on applying this patch for now. I need to properly reproduc=
-e
-and verify the issue before resending it.
+Ping on this one.
 
-Sorry for the inconvenience.
+Worth noting it's more than a hostile-host case now, with
+e7996e849940 ("nvme-tcp: stop sending after a truncated PDU") the
+initiator itself drops the connection when a digest can't be sent,
+which leaves the data delivered and the digest never sent. Chris
+listed this hang as unfixed in that series' cover letter.
+
+Happy to send a v3 rebased on nvme-7.5 if that's easier.
+
+Thanks,
+Shivam
