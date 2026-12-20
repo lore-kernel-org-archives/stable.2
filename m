@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787201;
-	b=LPeznpR1SLU1a0Tt7yuR3OAnEHbPgIccggMDfb1dNRgwh+Rn7h+rh/cMAqq19ZA2G9Ro
-	 tehEKy0HF+DEB+rrCYJFch3YYgNDTCxt3sT1lUlU6EOqkdKhTPBLOLPxUmfGJmWYl3NHx
-	 ZNkcXJtb6vZPXqrdiw5E95FGdp6XS5sf42gJ2MnAe0WhYeXi/CRVZAbOWX1ICwjJQVVTl
-	 Gvb8Leome8E5GXcSS3prdnkRiTEG0yWSHzEK8+fxjBlAEObmZ4uSl3Lfvt5+LU6Y/OQ78
-	 s/ZOg+tVqe9IuaQB1K47wSy8x7cXxJz0ceCSCkD8zkJgm3OD853cgcDM0shlv6kIfaQ==
+	t=1797787210;
+	b=Ma+DFZbkhsnHj7AUAwcN2eO9BQS4OL7SS1ywjiqFNLYxZX5ZWhKjMRdtccZqVFwVGLPM
+	 wayhmoRB7geZozn0ZUzR2F7hvgr604FsDy1Rze4JXeK/hk81zfDyA91yv+WNBAD65Qq54
+	 QQliOaAXUs7gfoTQm1fmNoM6j1YRmMkm4RTvv5NYSKp4kMSIkwmEnbRoMTDRCmNPmRF5J
+	 m+2R6Fa0xSB/k/TtXSoHC2+5ikAVwNgChuCzHOUemQA09ARcm2VLLrHKnXO/3G3iyV7Eg
+	 NodwdeCaseftA4rm6VLlmaO7bu9JwY2r01997dzqjtf8zYHHNqYk0dY1+/dPn3HI49A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787201;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=yOefk8ajLknmvWexjXvjGPPM6E8Y+6ap9LaIXsPTQRs=;
-	b=22Ld5dvUQ5+wnvMze3iVKJyz9QKr5XUIlOBSXZP5NYho70COrMgRIX1bFehH0igouKbs
-	 Wyqfm87cJOogrGXbz9Vrs5O7JqXzQffTIEMfoMcYaeIVsJ4WIRXKsuAhNzv28tTuTtbin
-	 xh1xNLCAs7VAk9ptX5LLzcgMGNAWtjCbpxj+8C2LxbvS4G9ir0gqpoQFhCbFgoSdAEkp3
-	 lm4N//2UytpqTNZ4sCKN2I52FQ9CXVDTMrSGqQ/mytoAZNEoYz5zmcCkaKc/CNaWHtoeE
-	 9bbYv20xVBmwhckLqG+YlzZEuTqFzr+T+Q64Vu9VP3i8h3p+vCiv43/gsQgkqppnhSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787210;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=T3IswHNDHOc5LOmJ4Yjy6Pb2gGqjwhgFDDLfnuSzb/A=;
+	b=N+XIx68QbprMkIeeYNEqkL5UD/YsrSnfyLwz+kJvV5DBqfz7VYMfrwErQlrKPKTuBoXU
+	 PY4DLpuwD2skkZvJ3uY4z1Gdol1zVpt6VPOiWXJBRJPFef08t1Ih3+KbohvskgMOeynPv
+	 tUG8O+mfgGd/mUX4WUYbulx8GWo3fWgXM1UvAaGL6Po1ip6anV0JicYXuVsYc+IPRunbb
+	 JQUCus3EsiLVPRQ5ptIWoc+7xB6c7oBHvG76eVJDThX321WPTFFP+awTo0rjHO4xwNnyj
+	 p6SGKkaPoeuByLNSZytUAE6gFl6JZfSD74Sw3Jvk/VlmYovyWD+W/hHaJMK0/gQuPng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NwZ4QJJ2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Wsagc4J/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13295606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:20:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F63606A334
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NwZ4QJJ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ED671F00AEB;
-	Sun, 20 Dec 2026 17:19:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797787200;
-	bh=yOefk8ajLknmvWexjXvjGPPM6E8Y+6ap9LaIXsPTQRs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NwZ4QJJ2hd+EhdelEOIV7A+iJGaaGhDog7joRPYryrJzMvuoPqMeDAgfF1ASbd2zx
-	 vpvGkonliT+yeXz/yJoIyZ/YnLpLM3gryFLV/pDlI9RrdE3Gpd9bQzl743oyhnlllr
-	 BJDQiyHkZ2Yk1CpntJa5JRXWGCcbtNXcNDAlphXQ5/PcN+tAVCzsC6JhN64i57HXM6
-	 zOBmJtJVCPtiU4EswU/jTguOmnsOZlxn/5+0WNZLgv8V8TBSr47nlHb7FOmxRJDIn3
-	 8YPg4eE/fq/YzpRWVZX0vwB5Y8UusTVLTjct443ZlmVtz3EKjRoEZFqK0ethvlYrkP
-	 Fk121h1Ptl7dg==
-From: Nathan Chancellor <nathan@kernel.org>
-To: gregkh@linuxfoundation.org,
-	sashal@kernel.org,
-	stable@vger.kernel.org
-Cc: n.schier@fritz.com,
-	ndesaulniers@google.com,
-	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 7.3] kbuild: Move clang's -Wunsequenced-volatile to W=2
-Date: Sun, 20 Dec 2026 10:19:49 -0700
-Message-ID: <20261220171949.3811315-1-nathan@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026122008-skimmed-underwear-7e7f@gregkh>
-References: <2026122008-skimmed-underwear-7e7f@gregkh>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wsagc4J/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E2731F000DA;
+	Sun, 20 Dec 2026 17:20:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797787210;
+	bh=T3IswHNDHOc5LOmJ4Yjy6Pb2gGqjwhgFDDLfnuSzb/A=;
+	h=Subject:To:Cc:From:Date;
+	b=Wsagc4J/tW/C0brLBYSvUkQ7XMQKgElvDQUc5/UsGQVkcMUblSO5vBGgV1IvTX/Aj
+	 vkGtnT0UY6afVNC07VcGl5gjZYPw3WkT9wKL9/qvgdznZeBLkpkPj/bQI4twrezsKA
+	 28s+CiqEbwWnWJBc6LIyldrpmv1qJ3/fAMmcZNUA=
+Subject: FAILED: patch "[PATCH] pmdomain: sunxi: Unregister D1 PPU domains on driver removal" failed to apply to 6.6-stable tree
+To: 202300460064@mail.sdu.edu.cn,ulfh@kernel.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Sun, 20 Dec 2026 18:16:02 +0100
+Message-ID: <2026122002-coastal-fringe-e37f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,78 +51,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-commit 78630b946bdd7b6ff208d49aaab4aa1a5294620c upstream.
 
-Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of
--Wunsequenced, to warn when accessing a volatile object multiple times
-unsequenced, which is undefined behavior per C11 5.1.2.3.p2 and 6.5.p2.
+The patch below does not apply to the 6.6-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-The side effects in an initializer list are indeterminately sequenced
-relative to each other (C11 6.7.9p23), not unsequenced, resulting in a
-bogus warning in kernel/sched/topology.c.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-  In file included from kernel/sched/build_utility.c:86:
-  kernel/sched/topology.c:2008:29: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
-   1998 |                 .last_balance           = jiffies,
-        |                                           ~~~~~~~
-   1999 |                 .balance_interval       = sd_weight,
-   2000 |
-   2001 |                 /* 50% success rate */
-   2002 |                 .newidle_call           = 512,
-   2003 |                 .newidle_success        = 256,
-   2004 |                 .newidle_ratio          = 512,
-   2005 |                 .newidle_stamp          = now,
-   2006 |
-   2007 |                 .max_newidle_lb_cost    = 0,
-   2008 |                 .last_decay_max_lb_cost = jiffies,
-        |                                           ^
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git checkout FETCH_HEAD
+git cherry-pick -x 9b3137eb3d70b01eb1d8c75d26515232620d12dc
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122002-coastal-fringe-e37f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
-There is a proposed fix on the LLVM side [3] but there is no guarantee
-it is accepted or applied in a timely manner. This warning appears in
-every clang build because build_utility.c always includes topology.c and
-is built unconditionally, breaking the build with CONFIG_WERROR=y / W=e
-(such as with x86_64_defconfig).
+thanks,
 
-Most of the other instances of -Wunsequenced-volatile found in tree
-involve jiffies, which is marked volatile merely to avoid coalescing
-loads, not because it has other side effects. Those instances were
-generally in old code, so while they may be pointing out undefined
-behavior on paper, they do not appear to be problems in practice.
+greg k-h
 
-Move -Wunsequenced-volatile to W=2. While it does not happen all that
-often, many developers and maintainers uses W=1, so they'd continue to
-see this bogus warning. If this warning is fixed not to warn like above,
-this could be re-enabled to see how frequently these warnings happen in
-new development.
+------------------ original commit in Linus's tree ------------------
 
+From 9b3137eb3d70b01eb1d8c75d26515232620d12dc Mon Sep 17 00:00:00 2001
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Date: Sat, 28 Nov 2026 19:02:22 +0800
+Subject: [PATCH] pmdomain: sunxi: Unregister D1 PPU domains on driver removal
+
+The D1 PPU driver leaves its provider and power domains registered on
+module unload. Delete the provider and remove each domain that was
+initialized. Also unwind these domains if provider registration fails.
+
+This issue was found by our static analysis tool under development.
+
+Fixes: 0e30ca5ab0a8 ("soc: sunxi: Add Allwinner D1 PPU driver")
 Cc: stable@vger.kernel.org
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Link: https://github.com/llvm/llvm-project/commit/46512279b688d3db7fbda7e97420b9a398d1333 [2]
-Link: https://github.com/llvm/llvm-project/pull/248346 [3]
-Reviewed-by: Nicolas Schier <n.schier@fritz.com>
-Acked-by: Nick Desaulniers <ndesaulniers@google.com>
-Link: https://patch.msgid.link/20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
----
- scripts/Makefile.warn | 1 +
- 1 file changed, 1 insertion(+)
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 
-diff --git a/scripts/Makefile.warn b/scripts/Makefile.warn
-index 5216a0ffd41c..329d0c30c7f5 100644
---- a/scripts/Makefile.warn
-+++ b/scripts/Makefile.warn
-@@ -163,6 +163,7 @@ KBUILD_CFLAGS += -Wno-shift-negative-value
+diff --git a/drivers/pmdomain/sunxi/sun20i-ppu.c b/drivers/pmdomain/sunxi/sun20i-ppu.c
+index 6af1dcad4a76..7a539e09f614 100644
+--- a/drivers/pmdomain/sunxi/sun20i-ppu.c
++++ b/drivers/pmdomain/sunxi/sun20i-ppu.c
+@@ -99,6 +99,19 @@ static int sun20i_ppu_pd_power_off(struct generic_pm_domain *genpd)
+ 	return sun20i_ppu_pd_set_power(pd, false);
+ }
  
- ifdef CONFIG_CC_IS_CLANG
- KBUILD_CFLAGS += -Wno-enum-enum-conversion
-+KBUILD_CFLAGS += $(call cc-option,-Wno-unsequenced-volatile)
- endif
++static void sun20i_ppu_remove_domains(struct genpd_onecell_data *ppu)
++{
++	for (unsigned int i = 0; i < ppu->num_domains; i++)
++		if (ppu->domains[i])
++			pm_genpd_remove(ppu->domains[i]);
++}
++
++static void sun20i_ppu_remove(struct platform_device *pdev)
++{
++	of_genpd_del_provider(pdev->dev.of_node);
++	sun20i_ppu_remove_domains(platform_get_drvdata(pdev));
++}
++
+ static int sun20i_ppu_probe(struct platform_device *pdev)
+ {
+ 	const struct sun20i_ppu_desc *desc;
+@@ -164,10 +177,12 @@ static int sun20i_ppu_probe(struct platform_device *pdev)
+ 	}
  
- ifdef CONFIG_CC_IS_GCC
-
-base-commit: ea5adf2e9e933a41805de530979d773340ee0cc0
--- 
-2.56.1
+ 	ret = of_genpd_add_provider_onecell(dev->of_node, ppu);
+-	if (ret)
++	if (ret) {
+ 		dev_warn(dev, "Failed to add provider: %d\n", ret);
++		sun20i_ppu_remove_domains(ppu);
++	}
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static const char *const sun20i_d1_ppu_pd_names[] = {
+@@ -224,6 +239,7 @@ MODULE_DEVICE_TABLE(of, sun20i_ppu_of_match);
+ 
+ static struct platform_driver sun20i_ppu_driver = {
+ 	.probe	= sun20i_ppu_probe,
++	.remove	= sun20i_ppu_remove,
+ 	.driver	= {
+ 		.name			= "sun20i-ppu",
+ 		.of_match_table		= sun20i_ppu_of_match,
 
