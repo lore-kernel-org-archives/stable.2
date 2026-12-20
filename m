@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784744;
-	b=KnnASmqv1neSHSVf5L5nHiY+gv389Me/rLID4TCUOnsYKnZzxJanIxSYSallENeXN8Ek
-	 p63T1UR1fHzFLygvnFZ9k708dz6+EnEvw0kk9sEfVXcrXyLT8rA0MSuFV8pV+ridX/Cjt
-	 Pblyl330io4MkBWO6H0HENW+yYbnVxEkMdgOCI60ukEVTT6cFH3TH8Y7X2RBBZY6K6gHG
-	 9lfyprT9k7pX2zjAQ6kFgkgiBOU3VGdgBKhaHI+aN+iI0lXf0IplBAAcJkQly93gtutC9
-	 rN64jsG2RmrsMP1KMYoszoY0FT3qsQFm4HBvNNfD822ICrd+sv+NObSchPPj+szpFzw==
+	t=1797784746;
+	b=iVmsjQBdKQvPgmBoTvswYIr65iGXUyp2odnju4hCK+hu3Q0DG+4aZMpm8NUxegCk2j1p
+	 TRc/9Q2hcjIvYCgW5RVSDq3TwFaSWYvoI0eqovyBRt4vxX0y0zi+QuVLICOlbHA7OvPyD
+	 H2HENK6RkXMsQGfdaUu6ajZ4E3NiZGwO0SjKWOKPkvmeXu8LSRCf5r2nbymlc1L1o2ZuK
+	 trQznUXySMZ/gOOielqkzY+tICdtzbOexSL6vLbvbAcxfSEYK7dzdm2bML0pB17VxLeqR
+	 JByX41/7NWAjIT4xFhTaoyoCLZSIycvZA6ujX1Q6h/NzifkKQgtHCtqGc8W0w9K7ieQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784746;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=10WXIXaLJOkXJj80o/5MrAF264cwaOHUQiI92ejanzQ=;
-	b=VInJsGlzLPP/Wehg6UVpjAJZ6ZcmmZ9I6+87oM7VG8QanyKwaeTfCEPVol2JCSlqGh3N
-	 D/r9ZuvRjI7nFKGMg5NmbH71gsbFA9Agyi3222NdQz1rrH5ap9ppOxLLJ75Io5DvfPDsD
-	 /ic9r2ZJM+eFEVfMlg9EnUso87NH8Wa6eW2XTZl5dF06W4cuFsvZUzN6W86GlQns0/zHI
-	 o1RteCf/if8boQNyegr6McLi3CdPHQ+EeVeLRAl3pIjfHdbiJEFvNCoUhAjOeBX1DJ/eb
-	 AY/6bzIDgQScwglUaRCQL0rWfSMV5UUbIhkAu36Ld5FK/samuChnTLXZFuGCuNFFDFg==
+	bh=l1JSJMEuHqBHg/QrY/nnajgmKd2SUBLI8rbAYzMsBIc=;
+	b=DXC40PFj6v8WyDDwJTn+x8Vuetn1GUVXGqiyQCeHH23X6CY0G5bvJ40WVzHU9USSw+YD
+	 ouJ98rlWnS4Ond0WtKA8Rz41sx0/TZcGkWg5tM5EQHmsIJZfq4fbIO/O3Nen8dFUUVovz
+	 3PH3rRs8HubaUc8huPNWMF2jvnjzd1FetEKXic96iIHsfUEvm4XKLx2BL6pVzvwFKAula
+	 oya/oPtz24Egg668aSoKlvBzbjN16XES5hQBexc9KnmTKbL7eSP+mOA/HET3zZtSFo/72
+	 6S4qvLakj4GsTjdgMdoGeuJL+ivnQiHDf1QjOcXBiAaGWW35k9nLWQckY+tfF+3Xwig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eItrJeNp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lOIgKAsM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C11B606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D402B606A332
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:39:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eItrJeNp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ADB31F000DA;
-	Sun, 20 Dec 2026 16:39:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lOIgKAsM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8361F000D9;
+	Sun, 20 Dec 2026 16:39:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797784744;
-	bh=10WXIXaLJOkXJj80o/5MrAF264cwaOHUQiI92ejanzQ=;
+	s=korg; t=1797784746;
+	bh=l1JSJMEuHqBHg/QrY/nnajgmKd2SUBLI8rbAYzMsBIc=;
 	h=Subject:To:Cc:From:Date;
-	b=eItrJeNpTMcfHeLzjCCtIa2fVvdvY8EVsa7o7C93nEXPgIb2USp5J6TOSE9baqfPs
-	 pXwqS4Te3xF+FSu9jQ52aONSefTtVwZwJ3TjKjCqzFg+tnw97yOSu0TOYY+daLnRa6
-	 +m2KSkJsW+R/F2qRqsG8xeC4JmVfhIE2S+MIOjpM=
-Subject: FAILED: patch "[PATCH] i2c: imx: unmap the DMA buffer when a transfer is terminated" failed to apply to 7.3-stable tree
+	b=lOIgKAsMh1BloWokP3gjYdmYAwkBopC2RUzrzi3QTyl5rJhWiLHpr6Rgs67+vk5TG
+	 /U+Q8PTiqcCqHcdPlD3c5Yifp4XapgQwqpr6eZaBqmFnNMn+1Fx+CoEyUhukOqNJpX
+	 o6tOk9QOe89u8kfHDfynMdRgupjCW30cl7kArGes=
+Subject: FAILED: patch "[PATCH] i2c: imx: unmap the DMA buffer when a transfer is terminated" failed to apply to 6.12-stable tree
 To: mehmet.fide@screeningeagle.com,Frank.Li@nxp.com,andi.shyti@kernel.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:36:12 +0100
-Message-ID: <2026122012-utensil-exert-d9e1@gregkh>
+Date: Sun, 20 Dec 2026 17:36:13 +0100
+Message-ID: <2026122013-tusk-scooter-e867@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 603d50c9660e3a1ea29c97183c4ea48e1582ac73
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122012-utensil-exert-d9e1@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122013-tusk-scooter-e867@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 thanks,
 
