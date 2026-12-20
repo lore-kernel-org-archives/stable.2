@@ -1,100 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797774054;
-	b=CiAtsLH06kb/OS/BpYd0fjrSd3cC0k291Z+lRDubzWl0wAIfc1sRDQwGHhlXaJN95bct
-	 vb0Veu4cI9HnJJBhzDtiLWHTHFALKH2CxvD2ChBJheoROO/UVsebtzQu0qrkMyN6tY5fZ
-	 3ugtQRG1/OOMOuHc//tymQi9Ef/laRsmyLhtOTzRdKGrmtM4RYewjxVYwS6BJXYmB5x18
-	 1fc7oSEWhX0EosJj1xWGayGRCpC9wucucfsev2kxkRwTeYObQrnXft2rhx75QcUPtDWc5
-	 wlXytM+cDEY2jzJMxMnHH/aeWU4iucYMNjeXvuWVnSCUyW9EN6k155BbbgB3qCz8QIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774054;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=F6PEhMTQYssH0l12fMBwYccLqoQUqM2IQDW3L2seevA=;
-	b=2g7H6bdZ8pJ6EOpntCcoN9++XXeUvDksgSJGkXsYW8TM5zK2cvqHw0j5zs3FokFT5wO7
-	 PTRzDPOski66S3TcI/nw2Y36kYLw1go0vRmGoAYyvoBOZNDwj6w+KDTBUikUbqzaCJFQj
-	 ZGWfTvzc6phZvRPDUrRqkrTfz2P91i8IPuZkACwx86Q6LTDLvq5kckXIoHoTyQ16uv8Rs
-	 SulUZnSuc+k9Q+ezkK7RZdxKQcB62gMGBegKNg9Z61GMM5xY/XJd8Dq31fBULDp3Rgcfe
-	 kKFgzyRzHaZV4FU+d16KOvsSNF8nu54kBgcwc4IaAzxdVIOGEPw9jXsjyTn/CZkqZAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Gh+WTOYM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.71
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013071.outbound.protection.outlook.com [40.107.159.71])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797774163;
+	b=rO75p/c12RX2L15DlRae1/2nbF43erhOMHRoaxcjfgzTnN0AiYOuqZbGPN1jO0YmOMPz
+	 YFA4QrWbCq7MjcpZU6FYNqOlXBHbouGjvnBgqw2ny3Djq5HVaLmPqcpct6lRohlXXJWXz
+	 uCucDJ4v4bZifuCPls2Yq7fDuGv2iFmt/qQgLkZiG1VZ50HeNJpxUhmQV3A7lo5EoeCJX
+	 1lf+PkG5tCE0EXgdlEXzfAJA/fBjyMBUKQWhV0eSjhF2p7V2vAQNWbWuAvMpZ0IeNkFP3
+	 W0722Pwq9iwy6dcB7tukTnZJMUN+lDAnat5SdLwWlqfImIKF29w1NviHXtpPLSlEY0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797774163;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=nKaqeOl7qS+eGQfTNQlsnlSiMzMZVlCeFsTi7ovQEYs=;
+	b=fbKnoKEDjYPTtz1xtDjNYHIr4J/aKHY9bYd0Krb/NjHb247iAHppG9SUQbjiYIWw2ASm
+	 YQlLCqhhb36BMtH+vtQh4lXu0vBYMVwTyi3oi0sNagC0Qlag/m5aUZrt6UDjbeO7QNH81
+	 ZTmZTMMMZ5QYZHBRavZpH61M5+0LAhUifgaz3XLTkXIsSmXdisIyeon1fV2y+SlZ3GzzK
+	 iYnm21EUCHmDQWwZ3EiWkK6acCaNyxMYvjRACZldsPFlGBdSD677KDqdbvO3paFF8psBE
+	 M6L0NtLZjEXT8UBah8+hXU7uuBH3Xhk/eIXkvX42B2iINTXDP1TVyf27kmuBhJjDxNw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Z2xBdrtN;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81105606A325;
-	Sun, 20 Dec 2026 13:40:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81105606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3256D606A332;
+	Sun, 20 Dec 2026 13:42:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3256D606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Gh+WTOYM
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ELREDgNdnzc9l8ofP4MR+TCXgn3J4gGgXdhpO9AZhYsLFUQJhOnwiQEMqZALFWjQYIoLx04xrMn/1jxj+8ffOGwIGFe3y/3MwiWTQDu8MXojKl5AXd2FA+5/qP7ree+2KwaXADcc+2HDqP+zZHDXdTX3ciKQ2d9309UMX07g5Cna+EmHBV9kUFnEOdWj2WPt/pDiwz+YwInkOcjEI5d5MnIRQHaytJlO/VxPlbQk4VH/cFaaRerrtnePNe7/jZrL5F6eHfASFPwqQgWNLBPVyTjGn/milzhr/VL3+rBXU4wuJP/123TA+dijgx/MKzfupSztwPXw/dWq8w05R6N1pQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=F6PEhMTQYssH0l12fMBwYccLqoQUqM2IQDW3L2seevA=;
- b=Ewra8+Df2QE/iLzYPHrNKN0sT3D+0k2fNlsn/5YWau4Gq4Er/egEGm4Y91GNzhhErYrnSV37MQUkypao9MvuBBIXz6C7iR+w19pQgNmBnIj/CBaVH2t5dtltWjJY1dftLd4ZdraRY516H6ato0YnhKWgg+U/ZwGNjDg4yGXC7iEYILJxccLV4YtgZmOH1OQrdJosqgMd2KarWTw7dfirBpCwoN60p4qala8j62THkCgHzoQpiNi9j34T+Apn+i3HfccfBBL6BXhZ3uSoXhBo2DZI1Zg474DRCPY60W+A8SXJpgYfhRNGJh4XLgMHztNSh92L5hr7mWu1zOkcElrFcw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=F6PEhMTQYssH0l12fMBwYccLqoQUqM2IQDW3L2seevA=;
- b=Gh+WTOYMT7n5On6QkTcUWvD2iKz9yj8OolaDqUo6kMuN3Nt3IG7ECvpsDgBlpD6/LOCSeguAcnpDjOlgrmNNbXbpHIs/n3vr6PPCb8CstEn4IQJfUK/TOZGgyse9L9rv/FhTrU99bJQ4pD1Qo2jbPhN1MAhL4Hd6XgxOUCKM60F9ww4X1OwCAmCTM25qh+K0KpCmU8raQk2aIu9e3VKBGBcqJ/rw+CDYMFDHmbUBoHxemzYOe687AsDJsddL0O12Nwh9asYpw78JmGzsxxORHH/5rA5/5DYgSV8UfBymgR+QdesNIsEQQ/AaZ9qFtLKg22PFAFZe3dCvtK4Jbpjfbg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
- by DBAPR04MB7318.eurprd04.prod.outlook.com with HTTP via P2P; Sun, 20 Dec
- 2026 13:40:48 +0000
-Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
- ([fe80::aed9:e8b9:c352:9ba0%4]) with mapi id 15.21.0731.010; Sun, 20 Dec 2026
- 13:40:47 +0000
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Z2xBdrtN
+Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71925df16;
+	Sun, 20 Dec 2026 21:42:37 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>,
+	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
+	Dan Williams <djbw@kernel.org>,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	imx@lists.linux.dev,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH] drm/bridge: adv7511: defer before creating the ancillary I2C devices
-Date: Sun, 20 Dec 2026 15:40:37 +0200
-Message-ID: <20261220134037.611617-1-stefan.ghetu@nxp.com>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR2P281CA0001.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:a::11) To AM6PR04MB4472.eurprd04.prod.outlook.com
- (2603:10a6:20b:23::20)
+Subject: [PATCH] dmaengine: txx9dmac: Protect dc->free_list in txx9dmac_terminate_all()
+Date: Sun, 20 Dec 2026 22:42:36 +0900
+Message-Id: <20261220134236.4173393-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,113 +59,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|DBAPR04MB7318:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 6298c4e9-390d-44b5-b562-2177e60f31d3
-request-id: de80a5b7-6561-43c7-caab-08df5e9edab3
-X-MS-Office365-Filtering-Correlation-Id: de80a5b7-6561-43c7-caab-08df5e9edab3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|376014|1800799024|7416014|366016|18002099003|10067099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|261009223027099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	+2NjFVPxe3UG7xjYJ0TtODs++biX3lUBEjErLsZypCIzPxMK7DNx09/F5N2Fep4f2Q6JuS4lW0zXr3pUy0qUJEoJWnYgGOhRmRke65BjQz2QQnbdGgpqVXWOzB2Zo5AKFyiBJUC2cmXwT2RKxp9sDwAaO5gpILUwAAHT1fEpK1kHfKv7ifWkOLpnA7TyBYnJggBxA9ZCeNsZawRFc53uNpK4gdNoFz1VWQca3s8YOPZns1zaweY/XLjvE/hQOi9hVn3Jf/4XUoVhwgpRmjnu+CvS0lfZhQYzPMz8tZuENuuQLcz68kIyEds3aoxKUYdFi+Ph3a+RKNvcxFfo8GD8jaG+sswrgY+C8gMdeXbDZMjh9y+AqXbjE7cwDvTUPEt6+iHOIrFOt5j+q3gTdX/IubzdHSTn1QGGH95cOapEq6kChIJb33acBBfj8YahthMnjcXKmaJUR3CODVU0wV2CA9up+korgZwIdD35gAyJhl9fYPNodayxW1Q9Nv6GWVcyFbMqovkC8LVKQmoHememiKdS3TmCaYB4wHtvlTGLUun+QcjWAfL0M1X+Dn3aOVxm8crxeDpC5SrjJOObISlwwHZS3jM50CjpAmqMXZbDC1wtsHWZZXUcxbhEtK3JYwWmTumRHLa82dK2sxdhglIlNWyzrxWgN0lR51oSQuBSw50=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(376014)(1800799024)(7416014)(366016)(18002099003)(10067099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(261009223027099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?0ltMr05HqdJEzD0gq3+b/Xdu489D47d5kOiTFdS/rfatdp6RNE9BxNvFMpuO?=
- =?us-ascii?Q?m0EtYwADufUQZLHh3cV7U3JSaY8NRAb79cbPNYxE5uladIKVdyfjrQVp6Anm?=
- =?us-ascii?Q?/pvSRzPK7jOOJx8SXHpXVWB8LwEfPcL17NTRbteFWbqowOf3IOY4mpjseiry?=
- =?us-ascii?Q?BqtABlXuS6YHUjwRysCZP+yga7XWeWIrofBYKA41rYcopXlm8EmZQKZQkSed?=
- =?us-ascii?Q?M8yc0EBNlK5alH1NtxIkARjU6fh2WqAs0dnnulfaY+RrDwHHAw9/7HGcYkrm?=
- =?us-ascii?Q?M5To0orS6p57Wya82pYsHIY9QFmUT5hL8xxaX58uD2MXb324AYGORneOa9ra?=
- =?us-ascii?Q?V1D7HLObJ2dohIO0/WzMhv49LlXlK24S6l/+RqkhemdOUcxS9wnvqumlr60z?=
- =?us-ascii?Q?mby51XkX/uTiw4HlSPqwW39j1ZSzMHeY6xuWBlCdXlti24Vzf7X2+0IBs9tj?=
- =?us-ascii?Q?5pzHed54zZ/rXCZZ/5AyND67dS4PPXsWVJE62QlfNcdYKx/tEdob2JDHBBys?=
- =?us-ascii?Q?mnLwcc6lKIBmUDlNyEAdIGRrHEhbWD8kjn31ZYQBDqEpzrmnuwdxBy0QLT0t?=
- =?us-ascii?Q?82eqbqo3J3olhMfCDXSyiFelB2qDjxd21TufuGuzriqgCz+rk0tsJWX0+BNs?=
- =?us-ascii?Q?Hp1lq6ibWWet/ffIP1Dksnm+t4MoA9o5PZXuexKQL+B9hFoCSXXZDID+oOHE?=
- =?us-ascii?Q?RlF55QWzXFv197cWVdyT6Z8BoQedtOLs5WD0SEsRVHj9J481IVV5qNekTca7?=
- =?us-ascii?Q?biJoCsP1pF5TZIeqZTuZI+DjfUFCJIJa/XpDOI0VFKdNYTWqyjJSR1c/mgi6?=
- =?us-ascii?Q?5rl3RbRsEaEqa9xsqw8RijxjEFikQshPdKaYHa9oszMk5mdBP/sSLOAsinzp?=
- =?us-ascii?Q?Gc8wey/yUaQbO9CNycrQwlmWJRNG94TayxN7YMAo9w0DWWy8Kzf4r6WCv9f9?=
- =?us-ascii?Q?I2GWStmXFH2KPUwAgth82H0jWcGrtADYz7HLgDIU+m3a/5vet+6TQAYK0SEx?=
- =?us-ascii?Q?7eJbPrkI2PAcLWzkBR3RIO7Q3N2+PcRD3wbA3AsZmLNTGvIkIUF7Eo+2rSwI?=
- =?us-ascii?Q?0AZWM4082QSnDzp5Zl/+wpjl499mMvRcbRcnsnMjeFWZsXPDczi8rOelD59E?=
- =?us-ascii?Q?zpBDNywdblH8o5fsjBCmOexYOYuQy+lhSJkwzymdwM8dZ1uCPMcegvkxik3L?=
- =?us-ascii?Q?67G5zE/Iu4cs22M9aYPsAD3R2X1c232/osCU71NPHnAyFdb3tzg4bkinvdYa?=
- =?us-ascii?Q?qfdHN1H/Qd5a4OHIFh3U41X6PKncRzU4jBsivZJXjaoDBRFhYxeDmjO4OWOl?=
- =?us-ascii?Q?NpM2fwBuUtfzM0lmVi9ZlCTMMfQ0n/cCaaoOwmd1EmNZ8ktEQggmJx1xtX/O?=
- =?us-ascii?Q?c2yUT4dvNMEGIwD0h32Wn6XYyFgnNnVbg7ljc5pRbb+YG9MMb5NHzeij6LT/?=
- =?us-ascii?Q?RcZCkV0TiIVHk1GQ4eFKItaHzI1KR/ZqtmYPpRa8VKo6PgTOM5jCvkx3OXM8?=
- =?us-ascii?Q?7lEilMJtCbt5Vlsto8BwjBsOW0mzhAPR8u8zns48VGZc4eeULxVJiJn3xjqg?=
- =?us-ascii?Q?086Cv9NR9PddXcHYUtlGoU1vU0wqCUXnqAz8i+wZF6QUZl7MPsbk53wbvcmy?=
- =?us-ascii?Q?Tb6jpA3aVdhbh/omdJreTMVa+AsO2hYqsIecJSLzh77OpULYzFS8aO7a1Key?=
- =?us-ascii?Q?UuFaAOCW9A63NTJFp/Iy3OXuWYzs1gv1BXCefJdjMLa/c4Y/h5+rCgyOi2hx?=
- =?us-ascii?Q?F827WLwCDA=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: de80a5b7-6561-43c7-caab-08df5e9edab3
-X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 20 Dec 2026 13:40:47.8471
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pWkFWD3mZG6hAhbvP1qPAWFXaBD0LntWINHSgN8AnVri5j7KC1+3mTtg6PkSNOvxvSwNkQlopAOR/Odh0bfxbw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR04MB7318
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa293b0a5ff03a1kunm0f8332cab4d7a
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCShkaVkxJTEkYS0lCQx5CSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pPSExVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=Z2xBdrtNoGFX5AZQ6FP308B0p2TQ+rXYvv70+a2dG9DsCHrq2E1IlVzc2+J7KfW246nPlu6w+sn+ws2OxitCyLj+hiVKhwgjputJN6vfWoWCi4+lCC7gnbTP3MDPOC4XRAJInZEk15EY6RMPEHf868i3c/PCPqB2rF7/l8F9ufM=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=nKaqeOl7qS+eGQfTNQlsnlSiMzMZVlCeFsTi7ovQEYs=;
+	h=date:mime-version:subject:message-id:from;
 
-adv7511_probe() creates the EDID, packet and CEC I2C devices, which
-bind to the dummy driver, and only then looks up the DSI host of an
-ADV7533/ADV7535. If the host is not registered yet, the probe defers
-and removes those devices again. Their binding has already retriggered
-deferred probing, so the probe runs again at once, and this repeats for
-as long as the host is missing.
+In txx9dmac_terminate_all(), dc->lock is released before looping over
+the spliced descriptor list and calling txx9dmac_descriptor_complete(),
+which modifies chan->completed_cookie and splices descriptors back onto
+dc->free_list without holding dc->lock. This races with concurrent
+txx9dmac_desc_get(), txx9dmac_desc_put(), and tasklet descriptor
+completion.
 
-With the driver built in and no DSI host driver, as on an i.MX8MP EVK
-with the MIPI-DSI to HDMI adapter and DRM_SAMSUNG_DSIM disabled,
-deferred_probe_initcall() never finishes and the boot hangs.
+Holding dc->lock across txx9dmac_descriptor_complete() would risk a
+recursive spinlock deadlock if dma_run_dependencies() or a client
+completion callback submits a transfer or queries channel status on the
+same channel. Instead, complete the cookies under dc->lock before
+unlocking, then for each detached descriptor unmap it and run
+dma_run_dependencies() unlocked, return it to dc->free_list via
+txx9dmac_desc_put() (which acquires dc->lock), and invoke the
+completion callback outside dc->lock.
 
-Look up the DSI host right after parsing the device tree, before
-anything is created. The DSI device is still registered and attached
-at the end of the probe.
+This issue was found by a static analysis tool and validated by manual
+code inspection (not reproduced at runtime; no TXx9 hardware was
+available). An LLM assisted with this patch.
 
-Tested on an i.MX8MP EVK with the adapter: without DRM_SAMSUNG_DSIM the
-board boots and adv7511 stays deferred with "failed to find dsi host";
-with it, the DSI device attaches and the HDMI connector registers as
-before.
+Compile-tested only (ARCH=mips 64-bit rbtx49xx_defconfig +
+CONFIG_TXX9_DMAC W=1 build of drivers/dma/txx9dmac.o with Clang 21.1.8,
+zero warnings).
 
-Fixes: 864c49a31d6b ("drm/bridge: adv7511: Register and attach our DSI device at probe")
+Fixes: ea76f0b37592 ("DMA: TXx9 Soc DMA Controller driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
 ---
- drivers/gpu/drm/bridge/adv7511/adv7511_drv.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/dma/txx9dmac.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c b/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
-index d3964adbb1067..bdcb3b71bcc69 100644
---- a/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
-+++ b/drivers/gpu/drm/bridge/adv7511/adv7511_drv.c
-@@ -1245,6 +1245,16 @@ static int adv7511_probe(struct i2c_client *i2c)
- 	if (ret)
- 		return ret;
+diff --git a/drivers/dma/txx9dmac.c b/drivers/dma/txx9dmac.c
+index 04de7f7ef31d8..56a2a01ecd623 100644
+--- a/drivers/dma/txx9dmac.c
++++ b/drivers/dma/txx9dmac.c
+@@ -904,11 +904,23 @@ static int txx9dmac_terminate_all(struct dma_chan *chan)
+ 	list_splice_init(&dc->queue, &list);
+ 	list_splice_init(&dc->active_list, &list);
  
-+	/*
-+	 * Defer before the ancillary I2C devices are created: their binding
-+	 * would retrigger deferred probing and loop while the host is missing.
-+	 */
-+	if (adv7511->info->has_dsi &&
-+	    !of_find_mipi_dsi_host_by_node(adv7511->host_node)) {
-+		ret = dev_err_probe(dev, -EPROBE_DEFER, "failed to find dsi host\n");
-+		goto err_of_node_put;
-+	}
++	list_for_each_entry(desc, &list, desc_node)
++		dma_cookie_complete(&desc->txd);
 +
- 	ret = adv7511_init_regulators(adv7511);
- 	if (ret) {
- 		dev_err_probe(dev, ret, "failed to init regulators\n");
-
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+ 	spin_unlock_bh(&dc->lock);
+ 
+ 	/* Flush all pending and queued descriptors */
+-	list_for_each_entry_safe(desc, _desc, &list, desc_node)
+-		txx9dmac_descriptor_complete(dc, desc);
++	list_for_each_entry_safe(desc, _desc, &list, desc_node) {
++		struct dmaengine_desc_callback cb;
++		struct dma_async_tx_descriptor *txd = &desc->txd;
++
++		list_del(&desc->desc_node);
++		dmaengine_desc_get_callback(txd, &cb);
++		dma_descriptor_unmap(txd);
++		dma_run_dependencies(txd);
++		txx9dmac_desc_put(dc, desc);
++		dmaengine_desc_callback_invoke(&cb, NULL);
++	}
+ 
+ 	return 0;
+ }
 -- 
-2.53.0
+2.34.1
 
