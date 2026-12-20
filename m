@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797747290;
-	b=L/XWn3leDywAv+4aFEhL9Urbnku+jVWskuxPZafAeN+wx02K4cAkErf4lIoK6Bk+lkMz
-	 2SlWjkmt8T4vAEIz30OPflGakdBL+ERFdkyE8UHTEASSrqZNvTpvdxqz7nB7iwPs+a8+2
-	 PNNNmZPZDjauCZxWXuCIUConf3OnwqvLVqMg/kkUoAwp96azU031AkAA+Ss1qq3+ASCb0
-	 xoziUckI0oh3+0rMOFbqLtEb/WqdpdTK/uGCMIsQC2d5xG35b0hctk2ORjTO8vqPlL5Bf
-	 L39dSOKuuGSZKdrVaGeUQsR0Lmj5RMtPguNymM7b2KGt2dEb1csRK1yMbIL931j/Dqw==
+	t=1797747309;
+	b=LJje4CPuDeTGru1KiyfYF04sh3aCclPfjru1v7eTTvIlLUQQXIR0ZziQCuAqCWVyJ2Hx
+	 2l+FKn0zVHqYUsaFRvnW0cfPDPGDNVCKzBfOMULor1/xNRW58IRhVYaaU81AlQGuPC/Sc
+	 pnMkEA1nUAzT2XTr4SLRqy8PNMD8FYvkq7SpewKShiNN/BRimQDLWVIgVQjA9ioIakS9u
+	 0mJa5s9DIq4KV5Ds1GN+uR55vLPQdDzFRG3CqErvz8ZYbMsX1ARS3FDmdQ7i+hmsYKhQR
+	 g+Kqez0Jlg5jgGS/T3nFRoil43Og87YdDIUKiV9oDOKqyWp/08A9a8p0LGubX8YI9lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797747290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797747309;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=qwW1M/i6Mh+fL9IdN2AnT3tI/JoNw06LSi5NL2CciBt87FU2/kGTgfLYScWLNru/LMDb
-	 23nVFIQqLfegs74c2RtGW1xeoD5U/glB1XuBV1bKl5mPPOu3LbfPiHZ0oObIfAgPkCqK0
-	 a+r2K+onKoWHnoR332qZywjVkvOxJkg7TANlevx8swJDaJ/NWEUbMtvUuNLaLx7tHLPnP
-	 uusdYuf1o5Suth5Q8aMTTf/ZNRO7sTAq6xF0ft7gi9wMDJJgGLJmkmFfJQcJU1zEk1YBL
-	 L5Y0R8nMVOjW6WCeD3/UWWQXHcAMSyWWyvEUhVE9cReiJ3e7oEbDSRcj5ZF2llM792Q==
+	b=clGw9O+0m7y9bx7kMJCEdizguXjHlexhplRcTJY/2M5bSv8ah2olR/KqrSvIx3HHKzJP
+	 +w3XSOMmd8FOdoCJrXlwOSzFq5TAUE8TKkDA0sqE6Gqb1jGY7FAY1QhQJwwOmYIjmsZ7W
+	 tQvn2kLowfT5rWE+pm5ZrdLeSiuVzPIMnToCMoIKd3fWsDD9tR3FUGRjY2djr3LcfxV/x
+	 uHzbwohFBAGy5rgCQDCzBRp5mc5nd+cnox07v6XLHA8LpQPA6n26lZ9sSwOwUJuxl0wh+
+	 F9tyALkaBb3UEFaj83zMiZ6svSbJ+0f5d8pPGCX+gehsEpEzQjf5W2ze/uvo51hJIWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgLNo3nT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEkyDcUD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64A1606A31A;
-	Sun, 20 Dec 2026 06:14:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EB2606A31A;
+	Sun, 20 Dec 2026 06:15:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgLNo3nT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C54711F000D9;
-	Sun, 20 Dec 2026 06:14:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEkyDcUD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EED8B1F000D9;
+	Sun, 20 Dec 2026 06:15:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797747290;
+	s=k20260515; t=1797747308;
 	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UgLNo3nTXQngroq8G5XwmE2qSS4AGK20i0udDnTIBEUyPXKJ854FMiBjd3A4gID2j
-	 HL7KDgmv5szb9PEFtjVvDe/UT4GxmoOlljxqBv6mfNVFPF+0ehhjZa9fGWDiVjr9EO
-	 es89cOzOC0/SaszAU3VT2qU5a9WwYpetV6bDUUIwKydGNfXH8pxUWcsBOCwaf4gM2z
-	 TLtdSuZwOxWk7oGcOJiwjYf0uLGV9fB47tiA97ElYU88gaYmq77B69R/OxJhPpiwzH
-	 jAwh+FFaGL8Wsv7hL19sYy5hfACEsp7/WRLf5PElzYnjQLES8LS0scZgIn0SJBS6s+
-	 9EYxMGKWWO6Xg==
+	b=NEkyDcUDnDFvhSlOBDmde92KTl3x8o/HtbA/mNk7EpCwfAEPZXaCm/tlJFEs2o6wN
+	 90PhhPJuaEFae6eTfOsAbE/cC2mwSOs/I09unzUpuFpFAW2glWgwUHeiq8GwVX3aS0
+	 56uZx+UEGzFludOpLPQYqzKie76pnbGhxXqz9Pk4gboIcww2/MQXtjqn3uQXuexD6v
+	 AWYNNtnWqBpxw+BtnefZf8YbBK8HRw2o9FnhOo+WoNx4xdE2b2rRnDYKB+4RmaMa0z
+	 zsncvhjhbcm+Ew42QDn10MaIuz4GfMCgxBSb53QuhHU17Tbx2t6TTGZ6ihfM/2quri
+	 eznZSqrLgvxNw==
 From: netdev-bot+sinfo@kernel.org
 To: Liu Chao <liuc63@xiaopeng.com>
-Cc: David Dillow <dave@thedillows.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+Cc: Ion Badulescu <ionut@badula.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
  "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
  Lin Qiaojie <linqj@xiaopeng.com>, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: typhoon: validate the receive descriptors before
- using them
-Date: Sun, 20 Dec 2026 06:14:49 +0000
-Message-ID: <179774728932.382735.11154713627822901180@kernel.org>
-In-Reply-To: <20261220060905.1692872-1-liuc63@xiaopeng.com>
-References: <20261220060905.1692872-1-liuc63@xiaopeng.com>
+Subject: Re: [PATCH net] net: starfire: reject receive descriptors with an out
+ of range entry
+Date: Sun, 20 Dec 2026 06:15:07 +0000
+Message-ID: <179774730750.382735.5046909835589685879@kernel.org>
+In-Reply-To: <20261220060917.1694293-1-liuc63@xiaopeng.com>
+References: <20261220060917.1694293-1-liuc63@xiaopeng.com>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
