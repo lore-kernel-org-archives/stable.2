@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785386;
-	b=3gqztxm8w0oPsLv42hOMbAjw67/WnGUC9ioAtamlSeFJ4E5vAotcUrnxyORkuu5z3nkH
-	 QP5y+gTfGjRZcxbmBtAOP7/lgA7dG2dhN2GZbfa9vlbjHgKDgEImfiQwK6e11bXYm1lOz
-	 79NL3RD/vI5zY3JkeFLdjooS5OOX1qQJpkBuuDGyilyIS/Ki3JLL+Mt4wLUuyMAu3ud+k
-	 S7WYJJ83onGuV9dHjvuY+bi0k5xwCYEri9bpxH6/RXFaNcDaflGJAPoAtYw99GcHfbq4F
-	 wTI+bhuoZ2B1HByRB6fj1mAEDvBQzUbKg6Z6Gy09UHMRG1pKkda2Hwt4ywKHCrKrzww==
+	t=1797785388;
+	b=koYM9R9Oq8u+0uTvvAzYRYe9hFlv2DvTRvNg+X65gG4bRU+qunXlikUvCEgP/T7KmP8I
+	 8rF52t7LTKZwafZhOXvjEm3caVcnNuyWhLnuLb2ylbrACNlmzt8xq7gDVeXpVRIKkIkMX
+	 96uTjFZmVQQTo+SQJ1DQbC8G79sQOamchIX9BaFb1khe7h5M+2Pi0JXRFIJo7zLCaoBEh
+	 MO7mUrSVbJ5Nibm7YDb1NJ5srdZgztRl+qLB3Cc+js9wYXyIMmMjYUWsNdYh6DVrXNa0a
+	 4qMRgCoRLQIJEBfJ3bOudlHAsIYlcXObEsc9aXpd99vH9TEfnUTMoTA+hDGaZO9ZSkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785388;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cVWuQcWgRjAVGE3d3B04AIR026+TLNlYpA/0d1gBif0=;
-	b=ETVdilJK5MOEmsBdjnpQ3Z6Rp7pm+fdGPSZ46Yaf+/aVD38r6BNfI32UbpS/Q2x/ZH1D
-	 oj4lNTDC+TkRvtv+dj0X2ZrgbouPISUSYeUVVxsPCqLtuECLm4jdHNCMmPyCQjP9fkX1O
-	 fKPeooCaidDJjB8cNJiGzdbyRC6ZUDJHlHomoSa85ZEyEfjNFAIz0EhYt3W7ZAzSMmmkN
-	 w5NoMC3ExjfyOI5LgZ+YV9zZ10UCfPyEPknRKXqjnuN+HHDFM4fw+RgS0hUzXpAPKIisN
-	 INrFifuKTzkzj/lvr4uka2BZwXOFwsBvLoyvX+Pou6fO3pftzB4ILwIRCcblHVh8P7w==
+	bh=Do3FcwuMJi6RpzGcGJBKSq/0V5+jZwLZpkidicdgZzY=;
+	b=EpHt/lk4m/zPNmQJgbsao4/z/84hvuKRx/P/xbbp8Ce+zy2/2YP8zAQtP98kDu0KX2uU
+	 T89KLGguyzQxbGp6D5gZY3ttJ+jgDAo7za4i4S5zsJNXQtcBdhrJhXOVvV12UAVNk5Mxm
+	 9JRJ1YzUFRUVz0XG+tRzH4jCXvuDd7BjxKB2ing+WN540z05ymxfN9bUbF/3V8qpVD7FL
+	 7L382d0WiKyOUuRJxVARwZPfDk4GpYBKX66SYATOe+FvUFsOvCLc0jrc+Kuj43IPj0Jif
+	 QCYdzLONTXOzLdEI7+t6qaEXjKJm37/kJKkWyw6jj2kH3Q8grhgFYaj/NAP3dhTXOjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YiHLcTwS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2AFdfjhd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB5F606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:49:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A047606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:49:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YiHLcTwS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1271F000D9;
-	Sun, 20 Dec 2026 16:49:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2AFdfjhd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1D0F1F000D9;
+	Sun, 20 Dec 2026 16:49:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785385;
-	bh=cVWuQcWgRjAVGE3d3B04AIR026+TLNlYpA/0d1gBif0=;
+	s=korg; t=1797785388;
+	bh=Do3FcwuMJi6RpzGcGJBKSq/0V5+jZwLZpkidicdgZzY=;
 	h=Subject:To:Cc:From:Date;
-	b=YiHLcTwSnXfaJBpxcyeyFxLM+nduwg64qjWmZgbwCo8BgksFKFMwCbmweOVcqoReR
-	 S8DE5L66AxFBOtt4RxlukfUDa/nifpl1f4DW+LfC2Hkk5ltVofXjjxDnDIihC6mKnY
-	 DB1uMv35r8TFsB5nqWAYx6UfG0X8byiFTngV/8eE=
-Subject: FAILED: patch "[PATCH] watchdog: imx2_wdt: Allow deferred probe" failed to apply to 6.1-stable tree
+	b=2AFdfjhdC87jK7XOhVfv4F3LEcBjvFlRxyYa5PVc2nFKdfww+bepWgEbQFpvZw0sC
+	 lHO5oV9a8nPHXaqdvlDCNEU6R0Ip8FzhK9CKf3WL+AzCSxVbxzmyoEUZm1u0obNMf6
+	 /KcPePo++lklFbZIkj8nzgw6Gjor5jsCPZdoayr8=
+Subject: FAILED: patch "[PATCH] watchdog: imx2_wdt: Allow deferred probe" failed to apply to 6.6-stable tree
 To: alice.guo@nxp.com,Frank.Li@nxp.com,linux@roeck-us.net,stefan.ghetu@nxp.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Sun, 20 Dec 2026 17:41:19 +0100
-Message-ID: <2026122019-impromptu-awning-809e@gregkh>
+Message-ID: <2026122019-ahoy-calamari-6336@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 7707bec0811b883e0147b2aba628c69b492e3a59
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122019-impromptu-awning-809e@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122019-ahoy-calamari-6336@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
