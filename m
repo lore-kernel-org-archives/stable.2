@@ -1,54 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797772925;
-	b=5Djz3e+EKm4I6IbxJSRxZTJqTcorgfBzbacGRVc5xW3zD7y2BudwhgyZezudNjRc1Wyu
-	 U1KDxfdriXK0rq864JTvaS72L/ySr35kODPFvejD00aoiCRJpVr6IbiUoyfjO3wEqFsl1
-	 0o14SEBSE7xvOnihV1jmJV841UqWGrSiTOEBZLeyilH+0jEdFEmb1wnMuaK68V0p9M1wh
-	 6TKgk9KEljegKEC1veX08xvQuO8Yi9hmlL9QHfX1GTS5/NISxAh257dfkUgazlbg2vv9O
-	 6jhZKFqI0N6VeX24fvbMZUdml2ardwIvnphAMPE+FAcyFTebfs+GFT7rJeUxXQwU4/w==
+	t=1797773298;
+	b=l6IDnM4ClBkQhf3Wx6pe4oOCmnvrElrNk1bUtZj8TSBRsFxJ9YJKnypRSpsuakG22dny
+	 5EJMBZNEyzPRO3DMCwgqh3TSeX0fQHYwX210/uQawua/J6+nbYuR24Esxvpxfu1fk521j
+	 8CCjiSvWF0lyaa9I5wRCRblfmitNBn67LwX0akVbljnxuJ8oGE/Ktj9d3uegSgihHK9N4
+	 RGOkG9I0dgbgf3PEgcjGd6kf6vDxxz4KwjLfzZ4F29eewdNjY0GTNoGxw6gLNfyEGWOrc
+	 8zMHqYugdGNNuyyZ1RATCVOBFCiaik3OLT7rRl02jfRMruJ03xYcmrVG9lg3rWAXn8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797772925;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=nv1UyU8NrTZZCJ5z9k6nYY7EJEezRuAUTffPnF/TDcQ=;
-	b=UZFz5aUBQ6haLE4v0u9EtgaUHL8g7DLcIGVzyNRS4O5kL2ZzugjUm+JtunR8GBfZA0GW
-	 dfMtZZP1Jy2AK9wFUlkxXxonVMbFXFk4/hO1aFycXU5qQRpinbTc3WKRZqAxt6R/ghdYu
-	 FLOcl+/xrIXrFtnw45esy3cgrcvyOhOBjjlbrfqy1WK2owv6tCM9a1G2HDKGH3qot0lr0
-	 Bs8KB/hJinpeNjPgtrxC3zCdLqfbXdP/1ipBo4joy+MmAXBb/MXHiCo2rwGO3RIs9kWdB
-	 8YSAJIYYNEHqi2FjEn0XnzlYrpohrfWhTERrQWU1x7415E/auSswfhnvHvEc0DA/+xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797773298;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/DJMhLh2Ybwf+sqdsHI3sLvURLXrJ5OXGrtMqz9VEhs=;
+	b=F9I7lhDC26uEnwiZl+7l2GtiK8nvrhX1jYNeR/szy1wxuMO/Dk02J3YZx9+tp27MJneg
+	 48GAn9ex3QkCxmiFSGw/v5z7aVG6bV1QjTyD0yJDlhURRIs6xXtfnAe4CaU2DO8WqYr1l
+	 eSxjDaSD7q9aGzqu4tVsrrsvTPAlxZw6CRQxuwvtfrM+Y72KSKyUmq1IcTrinxsk0tosM
+	 knHxRZCT3q/OBxgwVJXho/7Q+YgPaES4mWtgAzoeOdj3BgKCSgGV+0bDA+2J96lb0ksD6
+	 5AuiB58968EUdjrl4Om1ADReimyd9+NH278RRQPPhw4wFAawaD0Nxi/hAsDvnJmk1SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Y2JDaQFW;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFSrphYa;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66440606A325;
-	Sun, 20 Dec 2026 13:22:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66440606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E75B606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 13:28:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E75B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Y2JDaQFW
-Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71923733a;
-	Sun, 20 Dec 2026 21:21:57 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DFSrphYa
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bb70e0be6fso273058a91.2
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 05:28:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797773297; x=1798378097; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/DJMhLh2Ybwf+sqdsHI3sLvURLXrJ5OXGrtMqz9VEhs=;
+        b=DFSrphYag2Vii//1dANUEu6I5hbxfzKQLPvS6EAAaXdZbKFtQq0xhQO/cLaA11sbyc
+         /sdp7wUsQWqtqfC2XXfa9jDflsq1AN7Mbg6KfqlBS9qOAPp2lnvpl9D2dvJ0O/D7njKq
+         LDk/6ihK13QpWrox5KWzL56Lta0bMRCxE/9Emxfhl/s3wse7wKvu5P0ZLhHByZwYvrlX
+         W837wgGTSL8EUFVZrT09afrJlXteyPovwU+it9uRTldYABLXrSWVRiqslt/anljNN433
+         T2MJqDsXqhl1ZmjogwlwlYEfo1oj6juxN9eMjfYfTx7nT1Rv5rYPixBxgDcCqw89Nvx0
+         I3LA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797773297; x=1798378097;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/DJMhLh2Ybwf+sqdsHI3sLvURLXrJ5OXGrtMqz9VEhs=;
+        b=F4da4W4f6jK92j0mDqRBBKfetTSIgEzALH+GUeHAqiCrPmW2OXzgcScvCgkrUUi85f
+         w1TtEEBUORdK4aywtQxh3NjnF4GLd9yArnk5by8jtV+ym73CWdOPWdTE8BkRA8G2MRLi
+         fzpY0ZHuTFR+bsWlpHaaJ6ZfI/n3TaCEJ52Ux/cDfC+mKNnwxBMK55G9YrQ+H8WGWcxu
+         RQATArAkQ+WomUEVNFcRkgA9842jI1nfISvCPo8M5+li5B4xRMuOsKCEvXhqEiGHvtOL
+         K5zNcxIS3AhdBL8SlGXUS0vtcAFFozOgMrkMhT1W/YsI9ZDLu6jWnKnnbQlpzOugJ7/0
+         f8AA==
+X-Forwarded-Encrypted: i=1; AL+hErFJ0TtuVz2DUgPFM/ONKAOpirsHS46sbAvZD5/SpsXDP0awarEBSKSNaZA7Peb2YcTcOV+e9aU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHtnfq07X7Exdtq+d/W3GiOmOGb8h3TVQh2rRulNxARL85P1rRM
+	0FD2orvPLUp9iLVsroGbLy2JDU8TGmA5qPhspe5gDlpoTg1KUN2Emv8w
+X-Gm-Gg: AZFdTZcCk1HHWIDiUXxzZ5QAwDuOyuDIkkL6PiJ24L+co0RhYDAhAaSZ/QvCM3x0Qy5
+	vMaqninGGiJUNsRgRWzHGlnzda+VqLgQ1j1kqFVEpH/E+dnARn5Cy7BPyzRDQqVPsnFyes54jms
+	gAYHhtJiN4WcPQJq0hBioYj/v/RjnplelIz0gAL2U6vX+GR4lFqdrkvSj4Dwwdb2NXWhUdGZFBs
+	GhjXXyuKNVKPHuhHAlnD2ZDUxpiBiHZmV1aAZrlQgPP9h/HiQNWDn8K5/IxcHym9CVkfSoOpGFs
+	fBaJ6LOqHjnJpWRZDgxC8vnklXz6m/Ao8K2ruNZyiMhLqDOBQGllmJU9IH0m4NVb0dRU8GAi8mw
+	HNSU3SQ8zQHQRtIEvG8npvZ7b2kIkBfnKzkfxSkEMOQAfCDP00/c4PZeBmQnXPrj4GSSu3yilSM
+	Rjh6p1APGvPifzq5zppqOriXEpHx2YgfQKjuS62ZVHGCr85xVH/GBLCgbOfCH0i4ymudbaCj3ZP
+	whF4pZtdax+MOc8N5kKZssLH52g6svS7AJ4UMM2c22kV3baztKyStPucw9xvI/SnFQ6NbsQGT8h
+	fQKZXTIB+rZCMNnv3oEZOQ4bBMw8Hu1iwnKT98B6TvdBuzvWNl9Imd6NhWkwEfcBnRI+163NogW
+	adRjgoUojdnNjNt3sd/zdbGxJ2Own/A==
+X-Received: by 2002:a17:90b:1d46:b0:3b9:4248:3847 with SMTP id 98e67ed59e1d1-3b9b4493480mr3338528a91.62.1797773297212;
+        Sun, 20 Dec 2026 05:28:17 -0800 (PST)
+Received: from masaki-eng.taile96923.ts.net ([2400:4152:5865:9b00:ed02:4e84:cba4:27fb])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9893b2baasm7333421a91.1.2026.12.20.05.28.15
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 20 Dec 2026 05:28:16 -0800 (PST)
+From: Masaki Yamada <masakyamad0815@gmail.com>
+To: Phillip Lougher <phillip@squashfs.org.uk>
+Cc: linux-kernel@vger.kernel.org,
+	Masaki Yamada <masakyamad@pasona.co.jp>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] dmaengine: qcom: gpi: Split IEOB masking and quiesce IRQs across registration
-Date: Sun, 20 Dec 2026 22:21:12 +0900
-Message-Id: <20261220132112.4162379-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+Subject: [PATCH] squashfs: reject xz dictionary sizes larger than the maximum block size
+Date: Sun, 20 Dec 2026 22:28:09 +0900
+Message-ID: <20261220132809.69531-1-masakyamad0815@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,232 +97,56 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2939dba6003a1kunm5cd190a9b3f2c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT0sZVk4fTktCGRlCS0xKTlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=Y2JDaQFW16cCjuPaoVPT3uwDlfYpXq7eLYX1aCZQiYewF28dA1KgX1iAHo6JUU/2ZcKvXp8fZfNodFpxR21zFbqD2/u5GXviUvoZ9KWbMKlL4m2BO4cZbGFYyzSBAHMsaMfAGIKu/fpjjen5d4+b5340P+uutFM3MPnMr7RlYxI=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=nv1UyU8NrTZZCJ5z9k6nYY7EJEezRuAUTffPnF/TDcQ=;
-	h=date:mime-version:subject:message-id:from;
 
-gpi_config_interrupts() calls devm_request_irq() and enables hardware
-interrupts before setting gpii->configured_irq = true and initializing
-gpii->cntxt_type_irq_msk. Both the hardirq handler gpi_handle_irq() (via
-gpi_process_ieob()) and gpi_ev_tasklet() call gpi_config_interrupts()
-with MASK_IEOB_SETTINGS. If an interrupt fires before
-gpii->configured_irq is set, the IRQ or tasklet path re-enters
-devm_request_irq() in atomic context and updates GPII_n_CNTXT_TYPE_IRQ_MSK
-with an uninitialized cntxt_type_irq_msk.
+From: Masaki Yamada <masakyamad@pasona.co.jp>
 
-Split IEOB masking out into a dedicated gpi_enable_ieob_irq() helper
-that never touches IRQ registration, and drop the now-unused enum
-gpii_irq_settings. In gpi_config_interrupts(), mask all interrupt
-enable/mask registers while keeping wired IRQ mode (CNTXT_INTSET = 1)
-and flush the posted MMIO writes with a readback before calling
-devm_request_irq(). After IRQ registration succeeds, enable the
-individual interrupt sources, publish gpii->cntxt_type_irq_msk with a
-wmb(), and unmask GPII_n_CNTXT_TYPE_IRQ_MSK last.
+Mounting a corrupted xz squashfs image can make the kernel vmalloc up to
+1.5 GiB per decompressor until umount: squashfs_xz_comp_opts() does not
+limit the dictionary squashfs_xz_init() preallocates to what a block needs.
 
-An LLM assisted with this patch. Our static analysis tool flagged this
-issue.
+Reject dictionaries above SQUASHFS_FILE_MAX_SIZE (1 MiB), not above the
+block size: gensquashfs writes dictionaries up to 1 MiB regardless of it.
 
-Compile-tested only (ARCH=arm64 defconfig + CONFIG_QCOM_GPI_DMA=m W=1
-build of drivers/dma/qcom/gpi.o with Clang 21.1.8, zero warnings);
-runtime behavior was not tested.
+Tested in QEMU on mainline after v7.4-rc7: three dictionary sizes above 1
+MiB fail with -EIO without allocating. Tried images act as before: xz from
+mksquashfs 4.6.1 and gensquashfs 1.3.2; mksquashfs gzip, lzo, lz4, zstd.
+Found and fixed with the help of an LLM-based coding assistant.
 
-Fixes: 5d0c3533a19f ("dmaengine: qcom: Add GPI dma driver")
+Fixes: ff750311d30a ("Squashfs: add compression options support to xz decompressor")
 Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+Signed-off-by: Masaki Yamada <masakyamad@pasona.co.jp>
 ---
-Changes in v2:
-- Split MASK_IEOB_SETTINGS out into gpi_enable_ieob_irq() and remove
-  enum gpii_irq_settings.
-- Keep GPII_n_CNTXT_INTSET set to 1 (wired IRQ mode) instead of writing
-  0 (MSI mode), and mask the actual IRQ mask/enable registers plus flush
-  posted writes with a readback across devm_request_irq().
-- Publish gpii->cntxt_type_irq_msk with wmb() before unmasking
-  GPII_n_CNTXT_TYPE_IRQ_MSK last.
-- Link to v1: https://lore.kernel.org/all/20261220102716.4083259-1-runyu.xiao@seu.edu.cn/
 
- drivers/dma/qcom/gpi.c | 119 +++++++++++++++++++++++------------------
- 1 file changed, 67 insertions(+), 52 deletions(-)
+Notes:
+    An image from another tool that records a dictionary above 1 MiB
+    would no longer mount.
 
-diff --git a/drivers/dma/qcom/gpi.c b/drivers/dma/qcom/gpi.c
-index d3c3d0f35afbe..9468e8e677a5c 100644
---- a/drivers/dma/qcom/gpi.c
-+++ b/drivers/dma/qcom/gpi.c
-@@ -287,11 +287,6 @@ union __packed gpi_event {
- 	struct __packed gpi_ere gpi_ere;
- };
- 
--enum gpii_irq_settings {
--	DEFAULT_IRQ_SETTINGS,
--	MASK_IEOB_SETTINGS,
--};
--
- enum gpi_ev_state {
- 	DEFAULT_EV_CH_STATE = 0,
- 	EV_STATE_NOT_ALLOCATED = DEFAULT_EV_CH_STATE,
-@@ -603,16 +598,54 @@ static void gpi_disable_interrupts(struct gpii *gpii)
- 	gpii->configured_irq = false;
- }
- 
-+/*
-+ * GPII only uses one EV ring per gpii so we can globally
-+ * enable/disable the IEOB interrupt.
-+ */
-+static void gpi_enable_ieob_irq(struct gpii *gpii, bool enable)
-+{
-+	if (enable)
-+		gpii->cntxt_type_irq_msk |= GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB;
-+	else
-+		gpii->cntxt_type_irq_msk &= ~GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB;
-+
-+	gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, gpii->cntxt_type_irq_msk);
-+}
-+
- /* configure and enable interrupts */
--static int gpi_config_interrupts(struct gpii *gpii, enum gpii_irq_settings settings, bool mask)
-+static int gpi_config_interrupts(struct gpii *gpii)
- {
- 	const u32 enable = (GPII_n_CNTXT_TYPE_IRQ_MSK_GENERAL |
--			      GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB |
--			      GPII_n_CNTXT_TYPE_IRQ_MSK_GLOB |
--			      GPII_n_CNTXT_TYPE_IRQ_MSK_EV_CTRL |
--			      GPII_n_CNTXT_TYPE_IRQ_MSK_CH_CTRL);
-+			    GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB |
-+			    GPII_n_CNTXT_TYPE_IRQ_MSK_GLOB |
-+			    GPII_n_CNTXT_TYPE_IRQ_MSK_EV_CTRL |
-+			    GPII_n_CNTXT_TYPE_IRQ_MSK_CH_CTRL);
- 	int ret;
- 
-+	/* Keep interrupts masked in wired IRQ mode across devm_request_irq() */
-+	gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, 0);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK, 0);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_CH_IRQ_MSK_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK, 0);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK, 0);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_GLOB_IRQ_EN_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK, 0);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_GPII_IRQ_EN_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK, 0);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_LSB_OFFS(gpii->gpii_id), U32_MAX, 0);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_MSB_OFFS(gpii->gpii_id), U32_MAX, 0);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_0_OFFS(gpii->gpii_id), U32_MAX, 0);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_1_OFFS(gpii->gpii_id), U32_MAX, 0);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_INTSET_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_INTSET_BMSK, 1);
-+	gpi_update_reg(gpii, GPII_n_ERROR_LOG_OFFS(gpii->gpii_id), U32_MAX, 0);
-+	gpi_read_reg(gpii, gpii->regs + GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id));
-+	gpii->cntxt_type_irq_msk = 0;
-+
- 	if (!gpii->configured_irq) {
- 		ret = devm_request_irq(gpii->gpi_dev->dev, gpii->irq,
- 				       gpi_handle_irq, IRQF_TRIGGER_HIGH,
-@@ -622,48 +655,30 @@ static int gpi_config_interrupts(struct gpii *gpii, enum gpii_irq_settings setti
- 				gpii->irq, ret);
- 			return ret;
+ fs/squashfs/xz_wrapper.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/fs/squashfs/xz_wrapper.c b/fs/squashfs/xz_wrapper.c
+index 6610af241..796a4724b 100644
+--- a/fs/squashfs/xz_wrapper.c
++++ b/fs/squashfs/xz_wrapper.c
+@@ -64,6 +64,16 @@ static void *squashfs_xz_comp_opts(struct squashfs_sb_info *msblk,
+ 			err = -EIO;
+ 			goto out;
  		}
-+		gpii->configured_irq = true;
- 	}
- 
--	if (settings == MASK_IEOB_SETTINGS) {
--		/*
--		 * GPII only uses one EV ring per gpii so we can globally
--		 * enable/disable IEOB interrupt
--		 */
--		if (mask)
--			gpii->cntxt_type_irq_msk |= GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB;
--		else
--			gpii->cntxt_type_irq_msk &= ~(GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB);
--		gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
--			       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, gpii->cntxt_type_irq_msk);
--	} else {
--		gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
--			       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, enable);
--		gpi_update_reg(gpii, GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_OFFS(gpii->gpii_id),
--			       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK,
--			       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK);
--		gpi_update_reg(gpii, GPII_n_CNTXT_SRC_CH_IRQ_MSK_OFFS(gpii->gpii_id),
--			       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK,
--			       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK);
--		gpi_update_reg(gpii, GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_OFFS(gpii->gpii_id),
--			       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK,
--			       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK);
--		gpi_update_reg(gpii, GPII_n_CNTXT_GLOB_IRQ_EN_OFFS(gpii->gpii_id),
--			       GPII_n_CNTXT_GPII_IRQ_EN_BMSK,
--			       GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
--		gpi_update_reg(gpii, GPII_n_CNTXT_GPII_IRQ_EN_OFFS(gpii->gpii_id),
--			       GPII_n_CNTXT_GPII_IRQ_EN_BMSK, GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
--		gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_LSB_OFFS(gpii->gpii_id), U32_MAX, 0);
--		gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_MSB_OFFS(gpii->gpii_id), U32_MAX, 0);
--		gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_0_OFFS(gpii->gpii_id), U32_MAX, 0);
--		gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_1_OFFS(gpii->gpii_id), U32_MAX, 0);
--		gpi_update_reg(gpii, GPII_n_CNTXT_INTSET_OFFS(gpii->gpii_id),
--			       GPII_n_CNTXT_INTSET_BMSK, 1);
--		gpi_update_reg(gpii, GPII_n_ERROR_LOG_OFFS(gpii->gpii_id), U32_MAX, 0);
--
--		gpii->cntxt_type_irq_msk = enable;
--	}
-+	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK,
-+		       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_CH_IRQ_MSK_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK,
-+		       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK,
-+		       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_GLOB_IRQ_EN_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK,
-+		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
-+	gpi_update_reg(gpii, GPII_n_CNTXT_GPII_IRQ_EN_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK, GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
 +
-+	gpii->cntxt_type_irq_msk = enable;
-+	/* Ensure cntxt_type_irq_msk is visible before unmasking interrupts */
-+	wmb();
-+	gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
-+		       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, enable);
- 
--	gpii->configured_irq = true;
- 	return 0;
- }
- 
-@@ -739,7 +754,7 @@ static void gpi_process_ieob(struct gpii *gpii)
- {
- 	gpi_write_reg(gpii, gpii->ieob_clr_reg, BIT(0));
- 
--	gpi_config_interrupts(gpii, MASK_IEOB_SETTINGS, 0);
-+	gpi_enable_ieob_irq(gpii, false);
- 	tasklet_hi_schedule(&gpii->ev_task);
- }
- 
-@@ -1147,7 +1162,7 @@ static void gpi_ev_tasklet(unsigned long data)
- 	gpi_process_events(gpii);
- 
- 	/* enable IEOB, switching back to interrupts */
--	gpi_config_interrupts(gpii, MASK_IEOB_SETTINGS, 1);
-+	gpi_enable_ieob_irq(gpii, true);
- 	read_unlock(&gpii->pm_lock);
- }
- 
-@@ -1930,7 +1945,7 @@ static int gpi_ch_init(struct gchan *gchan)
- 	write_lock_irq(&gpii->pm_lock);
- 	gpii->pm_state = PREPARE_HARDWARE;
- 	write_unlock_irq(&gpii->pm_lock);
--	ret = gpi_config_interrupts(gpii, DEFAULT_IRQ_SETTINGS, 0);
-+	ret = gpi_config_interrupts(gpii);
- 	if (ret) {
- 		dev_err(gpii->gpi_dev->dev, "error config. interrupts, ret:%d\n", ret);
- 		goto error_config_int;
++		/*
++		 * The decompressor allocates the whole dictionary at mount
++		 * time.  mksquashfs and gensquashfs do not write one larger
++		 * than SQUASHFS_FILE_MAX_SIZE, so reject anything larger.
++		 */
++		if (opts->dict_size > SQUASHFS_FILE_MAX_SIZE) {
++			err = -EIO;
++			goto out;
++		}
+ 	} else
+ 		/* use defaults */
+ 		opts->dict_size = max_t(int, msblk->block_size,
+
+base-commit: 01501348095533e86c662735e2b45e32950f77a6
 -- 
-2.34.1
+2.54.0 (Apple Git-157)
 
