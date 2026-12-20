@@ -1,60 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797748059;
-	b=RIXQAG3BAWs0Wtncy1VB/xK22xPdwiaRh1AnpePcvv0Kdf1f/l9rOBO4DF5Hxs9pyUdc
-	 phho7RMKk+8xA3I/LwbHw53065CURDIWsNPe3bEx5EedrNWTTRgzeREqh37HTmNr8iWlx
-	 15XWuvzWaSyyknK2GWbCdYhZRVqhY7u34ghI9KKVWgHiXZbGUeJ/HI0eYg5mYXtYk/Lpy
-	 UCAkYp9Y0lb7DsPVVo1C/gL4zVAt99ASCCooCsPXnNdhElujWDEitvOc5DWi/UEXObRbE
-	 nN+dSfTkZ+k3X8Yck+wCcLckOs/VNuAy1cjAayuSXANrwp0nIJdjjyUXZUqC4gwO6tg==
+	t=1797748904;
+	b=gcgN+1aX6UaGkBCwwFjINFci94BupV8Fn/giWmbWRV3X5rFs30QyQHSJXvLACJNZL8gu
+	 Whfj6U6tHfjQV5yufXwxp2onm6uEnISfxO1s7hXUF3Xjn9ezkt13w+oQ/kDLw0OpHCpfq
+	 4rGw9gBQ1OOlQZ5Iadcn9DVixNd3bNFRi6XSx4bSrVThf1gb7ggqeW0clK9OFynvitb0q
+	 yMKg4fQxJvE2VTVUM1/qxJ+eHoIK52wRCJUQwy8ShHHQwhcM5DfJV1ArSd80uihXsPhrw
+	 PlR2lWifC7/lHr2ntuQh8tsHPKCW9IUYX/u6Q/QtQhOSNOKd4POphnMgDdLkzFxDTug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797748059;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wd0cn7DFYU0G8f5e0ciH+l95iXH5R8SlqOiJ065MqfY=;
-	b=HzcgXUIXJhSQYnwVpwXuMVX3HxQmrPp9FVQ/UCXtCvJ0Me449ICqdHOjHymjAoPXz5sa
-	 PW8NO8nUfCYQ959BkRXyazaDBhY/3SeugC6G1G+oJCGQmWyIUjyojkq5mRUU8IrN74mdl
-	 Y1egF7fKP9ws6qsYhGqUDhoLbkK/oFjH83+yEL2k4ahN2uUoOy1UNbG02WOvp0nOyKqy5
-	 0xKjRK+KIFtgJvMkMjr6Fbvpg0Q0qAAiF+ohIC1Q03GdtusAr/SHIQDlv9aAHzdW3Ii0T
-	 2Ma1IdEsA1ybUthccr5axmM116MPNLr8ph1PrsK67tgHnP2L3aLQbDjxD70G4TQp4bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797748904;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qXoL3QFiCH5dlGzzz6U578Igw8moqbvXf5ZukANviuI=;
+	b=qgXhXYUzpmT6teIiLSAVONwzOHeqsQWPs4TCa6Igf4liKv4ScuzV71bsCdDRGdqTd+Ci
+	 SaGl3oMMM+lLfJPBN6yP1QuD/k1oSxVcOLFlmIcUOeHKGGM0gJO2ucJ+Oots2hnVSu+L7
+	 4P8URppF19GCYInzm+t0iJKTp5ix2yTlUlpXixha9jidLCbRjrf6DozW86ikP8QG4rJgz
+	 NsRidX7c9QYXEOjO/raWVRLNOlH4C2e7cNdBzO5tAiTC8bVwlsWIuynYrT2f5hD55+8vB
+	 +RnUP/JlQIhDbhF2Q0q/709irsipuY/yvjASMYOMoVq1Kb5If6Qj9V+jrWlr3EIcRSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=FwSrhJ0Q;
-	arc=none smtp.remote-ip=79.135.106.103
-Received: from mail-106103.protonmail.ch (mail-106103.protonmail.ch [79.135.106.103])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=buoidEdJ;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A18F606A325
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 06:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A18F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E725606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 06:41:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E725606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=FwSrhJ0Q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797748056; x=1798007256;
-	bh=wd0cn7DFYU0G8f5e0ciH+l95iXH5R8SlqOiJ065MqfY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=FwSrhJ0QSaydTI7i7GeCXu7VFTGOwHyEtG8/rKJfGyJMBxMkt5XeTtwJjiBgx/lh6
-	 3vx5suuiFz4l2kLTpUobrSISvGXVSLgw46YL7lFAMJsISHWC3DDemVgm5pVrNI4Y4V
-	 ENo6iqy4TR9IM9nmtdJ4ge/dN5KKHrV8CdfvdmtvPNHUBn6nkRyJ40FV+H3YdFehP1
-	 AQ6JWyKD81cAgwYuXJ7WkHj3/gAzZMLglO0knWQDeD5sUYvtuoDsCzgShjwGx40PjY
-	 DFyCHTPkov7U1EdGuVTNBQx1+UVApNDz99Ac8inBa58drCHr0yKEDQAFsoDTq6vFla
-	 0l/Cf23wK7/Fg==
-Date: Sun, 20 Dec 2026 06:27:31 +0000
-To: Rong Zhang <i@rong.moe>
-From: wizard28 <wiz28@protonmail.com>
-Cc: Ike Panhc <ikepanhc@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v3 0/6] platform/x86: ideapad-laptop: Report battery temperature and manufacture date
-Message-ID: <XKd5Nfh-DAxHNimNFVAs6StEVrtwJxRJFxjJEakftPerfiHBklRFLs-602GidWbud91no8i7wMqi1IEdzeJbAv1FLyLU8i2xnuQ3PI5gusw=@protonmail.com>
-In-Reply-To: <20261218-ideapad-battery-temp-v3-0-b6f5feef30da@rong.moe>
-References: <20261218-ideapad-battery-temp-v3-0-b6f5feef30da@rong.moe>
-Feedback-ID: 34868085:user:proton
-X-Pm-Message-ID: 189d7cec6a6c12c1804fa6521d0249488fe7460f
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=buoidEdJ
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f715e64388so1662865ad.0
+        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 22:41:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797748903; x=1798353703; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qXoL3QFiCH5dlGzzz6U578Igw8moqbvXf5ZukANviuI=;
+        b=buoidEdJ2+iSqJCMuYWsmv5rSwOnU1Qj8QeDPBvjO+rk9VVH6cwthgjtLkTxk5T1lA
+         03TfN/PZmyiXsVPPDet9+Ip3ZyW+tOReACgEOYadfLRS8kocLH62VV4UUeceWMegrN8X
+         ILV2p3gO8+xXMRiS7tnC/CGkkdvnh+1SyoeflYdtPgCuqkt/MDplnrUHemZouUzr/7P3
+         klquvSCmTV9DtL7G+GihUn4oQQMCB+GzlQ4ileDrD2f/CcfQOT8wzbnC/sQa71cOTis5
+         GZEBIlGa21mIC/ECNepPbd3bVYBon7LIRSMuRGfhS+SdfFLVDg3LgNh989elljoRj29S
+         IpMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797748903; x=1798353703;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qXoL3QFiCH5dlGzzz6U578Igw8moqbvXf5ZukANviuI=;
+        b=vVzVy9hja5CumLLs98e55F04bSLP0AtwrmdVMybixuFiOtKtFpo118wWrw52JoRHwt
+         uM9KzQGNUPUtc8lQ8zjjXXHbpAuThlp0vcgeuAEpOeI2bI/o/Onek2rUmLnFLeTE7027
+         BMbOQeQK2mhekMRWf54AshOnjQYkRudyNMeuuokc7JWCgqJzQz7P/Gs892ypIhevOCsV
+         +Qiin+nShgSrEsTgH3M1ATspjAxOYpM9z6HzHHIt/AWka2g6/LIS3pijAmytTKVB3Tsu
+         dk7DHYmXSXGDvEPutupnSYndW2naNNuYUiAxXiYGrgid/akvfnhW84vsw+HCf7rbfTf+
+         jrcA==
+X-Forwarded-Encrypted: i=1; AL+hErGjEDC2sJepzwy8ayewzFmFIaZIB0x4fktyqma8UmBHdPtV6hgPenEPdZ7xYK+YlmiMSK/Nsxc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxE8dAyWXR1oJck2iSXvJGfyuBoF58ki6/8pOJStlXszzHFKqM
+	9ekyNQC6Gmv8++2vW4SObbPl9A5WaslEBbrYhs5UaH7+xtmXYosoOxp1
+X-Gm-Gg: AZFdTZeFN9vC5N54G0CsJq1KiZ/PC1oa8mqNNS1Rm9Y5gSufAvHf5DIcAKeuD0wxpP+
+	rX+ilqE6Rqunjn53x+mKdPvIuCsexxHlkKhEanwuk9dGRpVYZT4Rh2l+FSHl1Z81m+6yejXnK/7
+	+cYTPlziqjzzHIaXE6AaU55goG2SM/kN3uxdrNvlMDDp1BLfL09Wu+D5f04yQs7K69noLlw8Hhp
+	QFQlovdpy/Dy+eN9qUzToeMQtLvQ88wSypi6kGU+J8ZTUXQLFaGkoaVFrLuHY8XjFo/okiE9YTp
+	upXsyY+VxRb769tNBHJMPkCBAYn1tCpuVo7+3/1sPB0T+rb0omCorAGawiuuaImqzIvXw8Zr4pP
+	yBKGZdSSI8pOon8fzOaApREv6xTCmv7LYEo9IXtPOtEWOa9BCgHl6K32sBpp+0j3rg+XHb0gVo9
+	fNRz4P6BNRqra5SMsqjiucbuMmTtrgAbBwrwDEA+lH8kd00su5zAnEaIRAj0baNdmVeNDUjSx4q
+	CisZCOxrefHovOk/pMkzUGU/ZLcxDnnNjKWWX3AQ2KXBwgIU7SHxz6huRN8jnLvw62Up9WeYG5v
+	EPA3sxfEQffKZOctprWQn5PKLW6n0/QCat45fQ1zJ57fgiyZ5l8DTIvnnw/G9b0vynWNhNhRJCd
+	xKpnRUt6CKN2I9TuIbcegplY=
+X-Received: by 2002:a17:903:2983:b0:2db:733c:fd1f with SMTP id d9443c01a7336-2f58f947332mr27433505ad.8.1797748903518;
+        Sat, 19 Dec 2026 22:41:43 -0800 (PST)
+Received: from NV-J4GCB44.nvidia.com ([103.74.125.162])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52c7ebsm21584505ad.73.2026.12.19.22.41.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 22:41:41 -0800 (PST)
+From: Jianyue Wu <wujianyue000@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>
+Cc: Jianyue Wu <wujianyue000@gmail.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	linux-mm@kvack.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] mm/swap: skip swap areas without a block device for hibernation
+Date: Sun, 20 Dec 2026 14:41:06 +0800
+Message-ID: <20261220064108.9457-1-wujianyue000@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,27 +107,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Rong,
+Attempting to hibernate a system with an active swapfile on a network
+filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
+dereference.
 
-I tested v3 on my IdeaPad 3 15ALC6 Ub (82KU) where BAT0 is
-the only battery. I applied the six patches on top of for-next and
-booted a clang 23.1.7 build.
+Network-backed swapfiles have no underlying block device, so
+claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
+__find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
+SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
+kernel, automatic hibernation crashes in find_first_swap() and
+SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
+the NFS swapfile precedes a valid block swap device:
 
-It all works for me:
+  BUG: kernel NULL pointer dereference, address: 0000000000000034
+  RIP: 0010:find_first_swap+0x64/0x80
 
-  - temp started at 22 C and went up to 25 C under CPU load on battery
-  - the manufacture date still reads 2021/12/13
-  - charge_types switches between Fast, Standard and Long_Life and back
-  - thousands of repeated and parallel reads gave the same values
-  - unloading and reloading the module and a suspend cycle were fine
-    and dmesg stayed clean
+  BUG: kernel NULL pointer dereference, address: 0000000000000034
+  RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
 
-I could only try BAT0 on this one machine.
+Skip active swap areas with sis->bdev == NULL in both lookup helpers.
+Regular swapfiles on block-backed filesystems remain eligible because
+their sis->bdev is non-NULL.
 
-Tested-by: Sourajyoti Basak <wiz28@protonmail.com>
+Verified with an in-kernel loopback NFSv4 swapfile:
+- NFS swapfile only: automatic test_resume returns -ENODEV without oops.
+- NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
+  /dev/vda, and automatic test_resume skips the NFS swapfile and completes
+  snapshot write and restore on /dev/vda.
 
-Thanks,
-Sourajyoti
+Fixes: 21bd900572f3 ("mm: split swap_type_of")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
+---
+ mm/swapfile.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index 697ee88f7010..b3dfe68d81f7 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -2308,7 +2308,7 @@ static int __find_hibernation_swap_type(dev_t device, sector_t offset)
+ 	for (type = 0; type < nr_swapfiles; type++) {
+ 		struct swap_info_struct *sis = swap_info[type];
+ 
+-		if (!(sis->flags & SWP_WRITEOK))
++		if (!(sis->flags & SWP_WRITEOK) || !sis->bdev)
+ 			continue;
+ 
+ 		if (device == sis->bdev->bd_dev) {
+@@ -2495,7 +2495,7 @@ int find_first_swap(dev_t *device)
+ 	for (type = 0; type < nr_swapfiles; type++) {
+ 		struct swap_info_struct *sis = swap_info[type];
+ 
+-		if (!(sis->flags & SWP_WRITEOK))
++		if (!(sis->flags & SWP_WRITEOK) || !sis->bdev)
+ 			continue;
+ 		*device = sis->bdev->bd_dev;
+ 		spin_unlock(&swap_lock);
+-- 
+2.43.0
