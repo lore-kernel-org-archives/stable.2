@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797772656;
-	b=BB1le99u9t22kzKQ79p2H6K5uHGJPzTIgSGe/eo9nXgj9UkieHvfeCb6GdFRbvZymhjT
-	 +3eOrd3ldNvF+rFgIgzMG3DL2cXhRJtoxRvryVRgUxbsR/hoLfvN0KpaZak6aJpq0bnbh
-	 ckFr8zMfR/um1nyghg/BQBDWCMXnbE/+6PIITog7lS67yOr3UAJXyAouvBfQOAkUKnYdx
-	 4dATHazg5CuREyHwr58uoFSzoBREnP/8Ar5jd0j1asfm3SPVMdoV1ujMXqisYPrNEMi/V
-	 iQShclX8QkVXv44m09evoxAQlspYQ77gGIipR5kv0jUeeubN9Q11pdcIQTRZ+xGCIBA==
+	t=1797772926;
+	b=XNtAqVI/5XhguKSdwu+S6AttPbiCDvrMT93xtQK9T4lArpgoLJ7MEGZHdH9bfRGC5ebi
+	 YHPvTl1XmbV7sAWH+VPA0pCllmQCBzif+KufocqActFywWVJPvjRRjsKq+FoxUCUuAg1x
+	 326Dsn7N5JtFxg50J64kh/kNbldUXqWQ3Yfs+3BW91JSWyVu4yh3ftAPrfRSygBwz04k3
+	 Fx/KcuIJ3mp/+qCIYdnULT8xnCopkdlnLpQaVtkUpDOMTZazcbvC+HoYaWkOgDHBpzVSr
+	 b/UcXxm7y5qMu4cWO7mOsrlH7YhEfjQFKSDu9Ro7H3MJi6e2ZZeNf5rz3YQS2A14L0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797772656;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=vjt+NRCAF2x3l7B3FpvqBqVBpg5Jf8ds9uYnnupPiGQ=;
-	b=vn1HoXq5dIFbSoCkWWn34Ob7B+FHhllCHYa6fcZ2VWA+7bk3FlOtMlYNSjEoyh03Cug/
-	 XGD/9R3NZl5AhuLCOxlsUZk3+AyMFfRHx9rzHWP2tmkOCIgWxFFIGjR4FHSZUkAP6l/P8
-	 oIS/E1qzGCRbpVTvJNu/clIABK8YdUI2Yd4iBcVKtcS+vyrmF4eswZjUyxaC+vnOillcL
-	 4E6IH7xVoFrADBRe0NkrX+ikzk6ywUztNdjEJcTKJ7Lq3eSJtRTbG9lK5KhtEXKp+Q4dY
-	 00OTR/6sitd4Bu1RVnMKX3/CV7J/0xvHa2j5O/SMsJodwVfQaTX86PHlMBg3nSFmUCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797772926;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=F0ILyYA6M3yuXM2tS9zuMnsThuPr3tA3bQVbhOjbsC4=;
+	b=tzBDHgvih2P0czufyhgy91MYY7jnAwE3TN8SlWTP5BnyIBp1hXy+VurHAjUWCn42Es32
+	 WH3xN9JNRFoFle5ujAbcNAmfigHGsxl2zOaeSHAa1mRM4Aqvuas9KYzvlXvmobBkQu2G3
+	 QN6Qsv7vpY27RoryKw4MmZUAoAl5SZ2b2XRgAreF19qcZC4lVNW5da3ut8W+BTsRVcoQ7
+	 X757Jq45nJbEaVJhr0E6IDKRmw/tNVGEfLgSQcKrlnuy3+v9wHRKAf2J47/PvTkc+rUm1
+	 3Yflg8QjSD8TQhVaDlt9pla2Rx1eQohYXLN+ehMt1d5HPQRPrL67Mtym7Axv3NXLNfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hh8e3sf3;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=LGOrdEkb;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4952606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 13:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4952606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910D2606A32F;
+	Sun, 20 Dec 2026 13:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 910D2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hh8e3sf3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=vj
-	t+NRCAF2x3l7B3FpvqBqVBpg5Jf8ds9uYnnupPiGQ=; b=hh8e3sf3PS8S2MNDU7
-	dhiFXSbqa1rqRuSfHIc0tziW5KKg6BtJ3t9mLhgfTSI91n4cnCU8iKGOQWy8cuJT
-	GM3vHMkC7bD6vjUjD94KtP/xsi33oU+u3eWd3FiRS245efvWAh3M317HEXKFOU4l
-	NHI0xk/EwqeVQ2MwTPGI8IE7Y=
-Received: from SYPC (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3HxdW1SdrgGMwQA--.8691S2;
-	Sun, 20 Dec 2026 21:17:10 +0800 (CST)
-From: Yang Siyuan <hsyysy@163.com>
-To: stable@vger.kernel.org
-Cc: Bastian Germann <bage@debian.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Subject: [PATCH 6.18.y] reset: core: honour optional resets when the GPIO fallback returns -ENOENT
-Date: Sun, 20 Dec 2026 21:17:02 +0800
-Message-ID: <20261220131702.2498160-1-hsyysy@163.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=LGOrdEkb
+Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7192359da;
+	Sun, 20 Dec 2026 21:22:00 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Russell King <linux@armlinux.org.uk>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ARM: sunxi: mc_smp: Drop boot_lock while polling for cluster L2 WFI
+Date: Sun, 20 Dec 2026 22:21:58 +0900
+Message-Id: <20261220132158.4162926-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,65 +61,100 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3HxdW1SdrgGMwQA--.8691S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AFyfJF1UXFy3Zw4ruw4DArb_yoW8uw1UpF
-	s8Jr4rAFZ5Wrs8Cr4UZ3yxZFWFva1rKr4UGrW8Ca48uw43XrW5try5K3WYqr4DArW8uayY
-	vF47JF1xZFyvyw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDHUgUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hYvY2sn1VaD0AAA3o
+X-HM-Tid: 0aa2939dc5a503a1kunm6a2c3a03b3f34
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGUhNVh5DSU9MGUoYGkwYSFYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pPSExVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=LGOrdEkbH+HTSrXlJg2SiWMrBLoftwntn0nAyYsjIjselUD49htgbTSIxuOF18pXCmlIXLwjAQeGnaC5EM+FwwYk4EERd3w/l6Lm9lKE14MsiVw5yltHWquSmwyZGfTJiSN+wLO4M7jZYR2LbxNP0xMQwtjUU4AJY8xjEbnZneY=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=F0ILyYA6M3yuXM2tS9zuMnsThuPr3tA3bQVbhOjbsC4=;
+	h=date:mime-version:subject:message-id:from;
 
-commit 586a87701101ba11477c8b5cdc1528413318ab77 upstream.
+sunxi_mc_smp_cpu_kill() acquires boot_lock with spin_lock_irq() and then
+calls readl_poll_timeout() with a non-zero sleep interval (POLL_USEC =
+100 us) while waiting for cluster L2 WFI. Because readl_poll_timeout()
+sleeps via usleep_range(), calling it while holding a spinlock with
+interrupts disabled triggers a sleeping-in-atomic bug.
 
-__fwnode_reset_control_get() honours RESET_CONTROL_FLAGS_BIT_OPTIONAL by
-returning NULL when the requested reset is not described in the device
-tree.  The reset-gpio fallback breaks this: when
-__reset_add_reset_gpio_device() fails with -ENOENT, the error is returned
-even for an optional reset.
+Using readl_poll_timeout_atomic() under boot_lock would avoid sleeping
+in atomic context, but could spin with interrupts disabled for up to
+TIMEOUT_USEC (100 ms) if L2 WFI times out. Instead, follow the same
+polling pattern used for CPU WFI right above in sunxi_mc_smp_cpu_kill():
+check CPUCFG_CX_STATUS_STANDBYWFIL2 under boot_lock, drop boot_lock
+around usleep_range(POLL_USEC / 2, POLL_USEC) when L2 is not yet idle,
+and recheck sunxi_mc_smp_cluster_is_down(cluster) and
+CPUCFG_CX_STATUS_STANDBYWFIL2 after reacquiring boot_lock before calling
+sunxi_cluster_powerdown(). Remove the now-unused <linux/iopoll.h>
+include.
 
-This is reachable on Allwinner SoCs, whose pinctrl uses three-cell GPIO
-specifiers.  The reset-gpio fallback only supports two cells, so it
-returns -ENOENT and a consumer asking for an optional reset fails to
-probe instead of falling back to its own GPIO handling.  mmc-pwrseq-simple
-on the Anbernic RG35XX family hits this: its wifi_pwrseq node has
-reset-gpios but no resets, so the SDIO WiFi adapter never probes.
+An LLM assisted with this patch. Our static analysis tool flagged this
+issue.
 
-Return NULL only for -ENOENT when the reset was requested as optional.
-A reset that is described but cannot be used is still an error, so
--EPROBE_DEFER and all other failures are propagated.
+Compile-tested only (ARCH=arm sunxi_defconfig W=1 build of
+arch/arm/mach-sunxi/mc_smp.o with Clang 21.1.8, zero warnings);
+runtime behavior was not tested.
 
-Signed-off-by: Yang Siyuan <hsyysy@163.com>
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
-Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
-Reported-by: Bastian Germann <bage@debian.org>
+Fixes: 7cbea6327e76 ("ARM: sun9i: smp: Support CPU/cluster power down and hotplugging for cpu1~7")
+Cc: stable@vger.kernel.org
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
 ---
-This applies to 6.18.y.  6.18.y uses __of_reset_control_get() with
-of_phandle_args instead of the fwnode version, so the hunk is adapted.
-6.12.y is not affected: the bug was exposed by 73bf4b7381f7 ("mmc:
-pwrseq_simple: add support for one reset control") in v6.13.
+Changes in v2:
+- Drop boot_lock around usleep_range() while polling for cluster L2 WFI
+  instead of busy-waiting up to 100 ms with interrupts disabled via
+  readl_poll_timeout_atomic(), and recheck cluster state under boot_lock
+  before calling sunxi_cluster_powerdown().
+- Remove the now-unused <linux/iopoll.h> include.
+- Link to v1: https://lore.kernel.org/all/20261220102556.4082589-1-runyu.xiao@seu.edu.cn/
 
-diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index 22f67fc..6264367 100644
---- a/drivers/reset/core.c
-+++ b/drivers/reset/core.c
-@@ -1044,7 +1044,16 @@ __of_reset_control_get(struct device_node *node, const char *id, int index,
+ arch/arm/mach-sunxi/mc_smp.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/arch/arm/mach-sunxi/mc_smp.c b/arch/arm/mach-sunxi/mc_smp.c
+index 277f6aa8e6c25..7f4e2e5424f9f 100644
+--- a/arch/arm/mach-sunxi/mc_smp.c
++++ b/arch/arm/mach-sunxi/mc_smp.c
+@@ -15,7 +15,6 @@
+ #include <linux/cpu_pm.h>
+ #include <linux/delay.h>
+ #include <linux/io.h>
+-#include <linux/iopoll.h>
+ #include <linux/irqchip/arm-gic.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+@@ -581,17 +580,26 @@ static int sunxi_mc_smp_cpu_kill(unsigned int l_cpu)
+ 		goto out;
  
- 		ret = __reset_add_reset_gpio_device(&args);
- 		if (ret) {
--			rstc = ERR_PTR(ret);
-+			/*
-+			 * The GPIO provider may just not be available yet, so
-+			 * EPROBE_DEFER must always be propagated. Any other
-+			 * failure means that the fallback cannot be used,
-+			 * which is not an error for an optional reset.
-+			 */
-+			if (ret == -EPROBE_DEFER || !optional)
-+				rstc = ERR_PTR(ret);
-+			else
-+				rstc = NULL;
- 			goto out_put;
- 		}
+ 	/* wait for cluster L2 WFI */
+-	ret = readl_poll_timeout(cpucfg_base + CPUCFG_CX_STATUS(cluster), reg,
+-				 reg & CPUCFG_CX_STATUS_STANDBYWFIL2,
+-				 POLL_USEC, TIMEOUT_USEC);
+-	if (ret) {
++	for (tries = 0; tries < count; tries++) {
++		reg = readl(cpucfg_base + CPUCFG_CX_STATUS(cluster));
++		if (reg & CPUCFG_CX_STATUS_STANDBYWFIL2)
++			break;
++
++		spin_unlock_irq(&boot_lock);
++		usleep_range(POLL_USEC / 2, POLL_USEC);
++		spin_lock_irq(&boot_lock);
++
++		if (!sunxi_mc_smp_cluster_is_down(cluster))
++			goto out;
++	}
++
++	if (tries >= count) {
+ 		/*
+ 		 * Ignore timeout on the cluster. Leaving the cluster on
+ 		 * will not affect system execution, just use a bit more
+ 		 * power. But returning an error here will only confuse
+ 		 * the user as the CPU has already been shutdown.
+ 		 */
+-		ret = 0;
+ 		goto out;
  	}
-
+ 
 -- 
-2.56.1
+2.34.1
 
