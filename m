@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787365;
-	b=I5j+AajMaQ1dpyXCVVEoe7FHEvZwZksHQ89f30D10GygOntcvydUmpdIDXh+B+H+k+Fd
-	 qFgoVRPXT8R+SJnPC0RDx2HrcIXz0uJWtLZ8can5FSBPT5bFKwrEogTEFCyPoWFCmCuC5
-	 lKJVnTtrmVSmpAZdLEwKNcp63evXvdupcmwZedYKCtb6ovmiHNfGISsGEmaVczkqId72m
-	 uwxnHu54XJXE/4cg86NxS/9kW6wSJb99FVsjXGt0WODtC2v1qgylOxvZx4xUd8E+i8UPq
-	 73z0SdRTWVj9b2swE5Dh+dHvzA17icBkdbyiRLftbwKmg8Bn1JzS2z5cN6NLgcutCFg==
+	t=1797788353;
+	b=doene32CcQv/lxUq6CbajYCSOQFbNIi34yxXGeL4TLqCjoVkqJQTTesrps/S3vwsnBjZ
+	 DhuPHBZP9dmiVc6sWRNyMtkBG1PLYn1Rl2j8I9ltLoeWMfW6vI8i+0wcN1Z9f2sqJavCS
+	 F6NNs0T801Cb1l9KRGwwD3JsBvf3VWmA7/Mcl3FL4g0mqZZ5TWon5ilM41kwSnaGMq63w
+	 z3Z+h6Yp6evPvpETmzku623AHLIfzgtGMTYzHqzR+dNcNOI19adLT3gMzRhIRBNAxWwIn
+	 9wzgTne0/FVnLHISOoqZ3D7eiCp8J31ABKwfL235Ozs9fRVh/A+KpZmrt5L9n0whp7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787365;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sFoBChv/CRAW9g9pAhmruhBT2HbiX4Uva8BgDXrMq8Y=;
-	b=3t8QrqUeRc2IkZF7g/CH0nVhNK1Tqr264u77nsIYpjWzVRKK9HrnDXO2VsfxIm/ZPIU1
-	 TJZ9TwgDbJHsDs2NWBhBpxbQBAyv8Vd0qfCZXVVqKGIWh+8U+v6ONfcMxGWZ+aPt7T13z
-	 YjCdazei9pxG5DV0mdW/GKyJRJdUDBLhXTqtRFbL6+loyTTMm/PxsA15iActkpn7pjYfy
-	 RMZBsguEbYNogA/tySSm/CBmEcgvtkHhjFgET7GwYw5sOytsWut+VsQye/2f8dWseE4Um
-	 2Cqv/QNX3onuyIHQne1Ds+2jAxEyya2hX2IrUd5hWVD+G/kanmwhM1W/2Wnok+4i2ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797788353;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=08JwybvQWsj3b3VEkWFc6L0O+coltLqRPhmibMNqzJA=;
+	b=LsMfiegjk5wzo4xpiaYWf3UeZVhdiM7jv1tl05OCayGhKqJV/7ysi9p9tl3/KvFAI5rT
+	 SRV5S8tv2Z3cPSKTLaGSTzrjYAwmtAVJJj5eTGPEiltzVDs7D4i2fH1HGGebiE6WiiWJq
+	 xZqpfI8ZXGp+rmgccvPFStBCLPomwuwOSMPsLtG3qnkalBaZMzKV7fKsdzK6TvKfBT6yf
+	 PRM1meTLZltbprY7XfFuKpbb1rRVe3x68zJcKy6zSxTvNkvzRJ95ql1CNIdR0pnCX70RV
+	 UgMSz7t2p6+RytxZiFnhy0PBXim7M5YFD3pg8jvTHZG3i9I2FVUrlp+1YUhzogRp/Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juZ68YAw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zwj26pJI;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD07606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:22:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C6D7606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:39:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C6D7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juZ68YAw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E353A1F000D9;
-	Sun, 20 Dec 2026 17:22:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797787365;
-	bh=sFoBChv/CRAW9g9pAhmruhBT2HbiX4Uva8BgDXrMq8Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=juZ68YAw04u94nS6OKPcuizGNTOguN0chE5+xrf2cBTXpU1w1p5DSgDq2aVKmg0YD
-	 Z3eGYDHcFXfuDOw6SHLWopr9G4gSD1nAvCkMx2wfhHtQGMu+UR8gBcqXhc5f53S7TJ
-	 7JIuw/2MWZiUDovwl7W3nfS6EDVkUg/9YHBfHx0Dutgkz7Pbl6r2kzoJ7DfMEhVOKR
-	 PXvBA7sDyV07coffmioq/fOKHdc/TYFKNK0OZnhv1MQD8T8ETgLN0lyyutFa5FAiQS
-	 zUcQcDu1uIGRpCo/H+ACqMJF0PqXLpPwQ799uqLR5fxeOPNLc+WaFQe7yryYxnE/Go
-	 LtTsKLp1NzTHw==
-From: Nathan Chancellor <nathan@kernel.org>
-To: gregkh@linuxfoundation.org,
-	sashal@kernel.org,
-	stable@vger.kernel.org
-Cc: n.schier@fritz.com,
-	ndesaulniers@google.com,
-	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 6.1] kbuild: Move clang's -Wunsequenced-volatile to W=2
-Date: Sun, 20 Dec 2026 10:22:38 -0700
-Message-ID: <20261220172238.3812009-1-nathan@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026122012-bankable-primarily-e50b@gregkh>
-References: <2026122012-bankable-primarily-e50b@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zwj26pJI
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so24829505e9.3
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 09:39:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797788351; x=1798393151; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=08JwybvQWsj3b3VEkWFc6L0O+coltLqRPhmibMNqzJA=;
+        b=Zwj26pJIsrwlQoBlNUA3MqgQSKA5d9gu1y2x/j2c8kal/6dynGs0LcyH1/uCfQdwsa
+         ug6cUh1RpGsh3wNVc5wRSlHdhF+YBYCmrwvsziT2EDQ579FMV7+QnW7tfifjMd0QD6Sd
+         n/2W3jb4aEEDiEasHcuSm2FPvYUfujL2obvFwHbBieUwzNxb+r9OsYQ13LzzsqHRHbzu
+         YYSVygV7dJCME6C6St6H6iOh0kEj3P4PXaSR2nVZ3kUHZa6G3Am2aBQAlx5VIVrUmfC+
+         8H3RGPy29k37yEZhUD9S0BIXRlcy8x1fmeNR1Q2JNRoe7y5EsHUtibVCJCD5/5n29gU5
+         1v/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797788351; x=1798393151;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=08JwybvQWsj3b3VEkWFc6L0O+coltLqRPhmibMNqzJA=;
+        b=vbbKfbkgbI/PA9mZTxXGXaFUVJrRFll1vS2IXkTyNtYnM5WV9sCwkqDJwZnxP+qB4T
+         j5JKCI7VIKg4O9dZ/aO10bTnvm5pTtyVgbfqYW5IYaXp/ovxN9c+Xn2E26Q0IYNJCdo/
+         c6mO3IFCqhAHMbEKOIb1PpdiTgnDbLXAZT+0PkK/Mt7DgVciAkkKhpwelsHed6ek7jLZ
+         7qgRIbuOmub6gRAdjkwGcdb2l0e9EQnHBj+bScs00002TIfPFTSk85pwM3a2Tj7CixOp
+         NHhuJsUhsAHn4LXaYmQrIZz2XpQ8w54tei8e8p/G0Howp9YWKYwbxPOSpGQfYZOysXzm
+         NvfQ==
+X-Gm-Message-State: AB4q+uEsPDF5+3UNr7FdippcgOA/eFCfYSph0sb/LdFctjyvFwxDRcMi
+	NEYeXfq7w4b/7N/vi1CYfXUiqXxMcizLU/4/t48Z5jVii9RtOWBBAL+qLDp5qA==
+X-Gm-Gg: AZFdTZcMPL70i6IxPVnA2BaW6XWSS2xJCDMs0PYqNeeSqjChG82dUYy/j8VN9xAsWkR
+	N+La415+BJMOUWA/jE5u0wfKqQlD2lgtsViyvQnTkPdk7n9IYslz/FX2N8o0WK07+OjlZY73mo3
+	4QqO1/GSM55GaNvzN8mSnp9YQCNmKMS7cwfjLEY7tnGjATwNZdV1c6wv1gokUGkL1ia7UP9Pq1z
+	pyXDLo/LIMGcIlOpj2l5/pRE5rFNDw1I/XnjfuTO5wgKp5cxyrFd6ZtzViWpp/KNhLQb8leCIPm
+	zq/7JZaPhlnqvSv3UJXtVk/PgZ7VmQIGW9cc76wjKwseKl4RmyRSq+TXmnxEP3b3S8k/htnSkrA
+	DXkw5VOppZl8SFUrN5soW39ejW+XcNVDT+i7fq+wPI3nzob3yLnoH+TdIpiEF0roK/+awIOYVr1
+	Nuid1/rNMuUchHNSISgQ9YGXCpusaRXNrvhztYy1MOdkGC5PBh/iQT1xHvbc7bfHsGdD4adPLgu
+	aTCrcZlHogHRCAOrquuz8GXlgIQtqwta3to3Uj4SkUV9pyumwse05ZTJ3dB5JzNjfrcHiG0WsDO
+	ICtRlSbwYkgoHEWMLecYHjGoWVEgnaBljFZcD9nlZtWYuhouDC3qnGXBKVCXj9EoAGqYMeVBNfG
+	+U0/V9uAalt8IQ9KTnGQb49Mja+xYeKVap4eKtVR4c6y1jWmNgp8Aw9nSmLkh
+X-Received: by 2002:a05:600c:3e10:b0:4bd:848b:553c with SMTP id 5b1f17b1804b1-4bdb2890e09mr75192495e9.8.1797788351454;
+        Sun, 20 Dec 2026 09:39:11 -0800 (PST)
+Received: from al.lan ([2a00:23c8:73de:301:df50:26c8:317a:30e3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb734a072sm81108855e9.8.2026.12.20.09.39.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 09:39:11 -0800 (PST)
+From: Aaron Lloyd <aaron.ilift@gmail.com>
+To: aaron@iterationlab.io
+Cc: stable@vger.kernel.org
+Subject: [PATCH] ALSA: hda/realtek: Enable mute LED on Acer Predator PT314-51s
+Date: Sun, 20 Dec 2026 17:39:01 +0000
+Message-ID: <20261220173901.38248-1-aaron.ilift@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,86 +94,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-commit 78630b946bdd7b6ff208d49aaab4aa1a5294620c upstream.
+From: Aaron Lloyd <aaron@iterationlab.io>
 
-Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of
--Wunsequenced, to warn when accessing a volatile object multiple times
-unsequenced, which is undefined behavior per C11 5.1.2.3.p2 and 6.5.p2.
+The mute LED on the Acer Predator Triton 300 SE PT314-51s (SSID
+1025:1525, ALC295) stays lit whether or not the output is muted, as
+no quirk entry registers it.
 
-The side effects in an initializer list are indeterminately sequenced
-relative to each other (C11 6.7.9p23), not unsequenced, resulting in a
-bogus warning in kernel/sched/topology.c.
+Probing with hda-verb shows the LED on GPIO2, lit when the pin is
+high. Add a fixup that sets it up as the mute LED and use it for this
+model.
 
-  In file included from kernel/sched/build_utility.c:86:
-  kernel/sched/topology.c:2008:29: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
-   1998 |                 .last_balance           = jiffies,
-        |                                           ~~~~~~~
-   1999 |                 .balance_interval       = sd_weight,
-   2000 |
-   2001 |                 /* 50% success rate */
-   2002 |                 .newidle_call           = 512,
-   2003 |                 .newidle_success        = 256,
-   2004 |                 .newidle_ratio          = 512,
-   2005 |                 .newidle_stamp          = now,
-   2006 |
-   2007 |                 .max_newidle_lb_cost    = 0,
-   2008 |                 .last_decay_max_lb_cost = jiffies,
-        |                                           ^
-
-There is a proposed fix on the LLVM side [3] but there is no guarantee
-it is accepted or applied in a timely manner. This warning appears in
-every clang build because build_utility.c always includes topology.c and
-is built unconditionally, breaking the build with CONFIG_WERROR=y / W=e
-(such as with x86_64_defconfig).
-
-Most of the other instances of -Wunsequenced-volatile found in tree
-involve jiffies, which is marked volatile merely to avoid coalescing
-loads, not because it has other side effects. Those instances were
-generally in old code, so while they may be pointing out undefined
-behavior on paper, they do not appear to be problems in practice.
-
-Move -Wunsequenced-volatile to W=2. While it does not happen all that
-often, many developers and maintainers uses W=1, so they'd continue to
-see this bogus warning. If this warning is fixed not to warn like above,
-this could be re-enabled to see how frequently these warnings happen in
-new development.
+Tested on the PT314-51s: hda::mute is registered and the LED follows
+the mute key.
 
 Cc: stable@vger.kernel.org
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Link: https://github.com/llvm/llvm-project/commit/46512279b688d3db7fbda7e97420b9a398d1333 [2]
-Link: https://github.com/llvm/llvm-project/pull/248346 [3]
-Reviewed-by: Nicolas Schier <n.schier@fritz.com>
-Acked-by: Nick Desaulniers <ndesaulniers@google.com>
-Link: https://patch.msgid.link/20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org
-[nathan: Adjust patch for 6.1 backport of 4d8996081dd1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
 ---
- scripts/Makefile.extrawarn | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ sound/hda/codecs/realtek/alc269.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
-index 7d2b6910ac0a..f307bd4d0fff 100644
---- a/scripts/Makefile.extrawarn
-+++ b/scripts/Makefile.extrawarn
-@@ -89,9 +89,15 @@ KBUILD_CFLAGS += $(call cc-option, -Wunused-macros)
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 2cc76b251dea..c0508c2b8eff 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -3607,6 +3607,12 @@ static void alc287_fixup_acer_micmute_led(struct hda_codec *codec,
+ 	}
+ }
  
- KBUILD_CPPFLAGS += -DKBUILD_EXTRA_WARN2
- 
--else ifdef CONFIG_CC_IS_GCC
-+else
- 
-+ifdef CONFIG_CC_IS_GCC
- KBUILD_CFLAGS += $(call cc-disable-warning, constant-logical-operand)
-+endif
++static void alc295_fixup_acer_mute_led(struct hda_codec *codec,
++				       const struct hda_fixup *fix, int action)
++{
++	alc_fixup_hp_gpio_led(codec, action, 0x04, 0);
++}
 +
-+ifdef CONFIG_CC_IS_CLANG
-+KBUILD_CFLAGS += $(call cc-option,-Wno-unsequenced-volatile)
-+endif
+ /* for alc295_fixup_hp_top_speakers */
+ #include "../helpers/hp_x360.c"
  
- endif
+@@ -4577,6 +4583,7 @@ enum {
+ 	ALC256_FIXUP_ASUS_SPEAKER_COEFS,
+ 	ALC245_FIXUP_MINISFORUM_V3_MIC_NO_PRESENCE,
+ 	ALC287_FIXUP_TAS2781_I2C_DAC,
++	ALC295_FIXUP_ACER_MUTE_LED,
+ };
  
+ /* A special fixup for Lenovo C940 and Yoga Duet 7;
+@@ -7518,6 +7525,10 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC245_FIXUP_BASS_HP_DAC
+ 	},
++	[ALC295_FIXUP_ACER_MUTE_LED] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = alc295_fixup_acer_mute_led,
++	},
+ };
+ 
+ static const struct hda_quirk alc269_fixup_tbl[] = {
+@@ -7566,6 +7577,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1025, 0x1430, "Acer TravelMate B311R-31", ALC256_FIXUP_ACER_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1025, 0x1466, "Acer Aspire A515-56", ALC255_FIXUP_ACER_HEADPHONE_AND_MIC),
+ 	SND_PCI_QUIRK(0x1025, 0x151e, "Acer Nitro AN515-45", ALC2XX_FIXUP_HEADSET_MIC),
++	SND_PCI_QUIRK(0x1025, 0x1525, "Acer Predator PT314-51s", ALC295_FIXUP_ACER_MUTE_LED),
+ 	SND_PCI_QUIRK(0x1025, 0x1534, "Acer Predator PH315-54", ALC255_FIXUP_ACER_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x1025, 0x1539, "Acer Nitro 5 AN515-57", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1025, 0x159c, "Acer Nitro 5 AN515-58", ALC287_FIXUP_ACER_MICMUTE_LED),
 
-base-commit: bba45698ca6fbf59c8640ade52f99d6085ef2b71
+base-commit: 48f4c2276a92de7f89ecd1dd1c6609bd20658ed3
 -- 
-2.56.1
+2.53.0
 
