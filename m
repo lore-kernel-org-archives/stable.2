@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733131;
-	b=DWGXc5hYA2E64IlRdDm0mlD60wv354ZCk/lll9GAYJjmfVZjYFU6qGndkv71z/0R8iEa
-	 DDaqNgVEZNm9WzeMSEGmFE1A9kdX0RBA/A3LQpb9QBozYYYzqKf9vS47sX2b7N1xNqF6d
-	 U3byd7x4RRcWCVH20occG6TttD0s7DgVPSAE1AIDWnuofmNV6q+AXqfYNe63AYE2Mdm13
-	 0Qy8ngQtm9nAbaQ0iyQ5LW6QtM3Gf8YypPIMe5Zl2bCnAcEoTW26HOolJ4BXZg5kKYQ1a
-	 OW1VgJ54BNbiISqF4/iYpESZYaLEAGQ26g4EGO9ayjUStzjYK49gMkCCWxugosrO+Sg==
+	t=1797733133;
+	b=x7lkhOf3LZzUHAK/m+dtgRdrJ8SQ8fKrIsQqq/BsaRUMssL+1A3zGn5xMhnZFuu9fNVH
+	 0OCAJ84B4nKy+r3B7w6zVJAZk0Rwg6QwNEf660sLMQNuoS8vYz7VyEYh/AIQkeb1CUPFy
+	 yEqKiAnSSsD2YiwuOrLWyp8Bd3P4tC+5HQQhpUPYauWvPeg5FElOQAjewUpCMCQwwa/xb
+	 Cv5WtPOcXYFhDzZfs5HAvFZ6mkM4ng6tyxwzrFAPJJKUtkB/jCiXFMe6wO3JTuPRjywAk
+	 u5fHxe3tmoifbTvg6y+Lf8xJ675ImKb8IHDdKP0yS5zAg5VPPE2/JjLWcvZ+WAWPy6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797733133;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6zT9c6JQIEQCECXnT5qb50son9KTbaRh/Xj9JUNZUiI=;
-	b=lpoyukxyw3WQsFPAPAqw1SUQ3xRVj/optDs5VlleEZAV9MYQDKq47yrn421vTSx4sb//
-	 2AQoywTRD1S+JthR4Db0L70eHWf5WEZtZBeqCUZBhNKN2jR8T9PrOkzAr9HQt0wZWfGWL
-	 d9LQ362XdEW6G/OjXo7NYKbqBjqMR1ZcbxbIdPQsdAx56gU7GMQKkll9nC0Wff/lOvr/z
-	 +vxaDMxW6W+vlUWSnH03Te8z9cEBbfBa8DpjTNI1SWMVwRWPmeZndZkGNnvOouN15dDM2
-	 xJaOLca5rEISQMw71lI3UR42qNo8kpnfEL7vOsZ2T/M+VCDCqZ39U6WgLFa3ruG2pEg==
+	bh=7f4YnnT96EtdzwJC74MVCjJLUlh4gnXYVaLi9pacxeM=;
+	b=wD1ZoWHI6gX6cNfpFoZMuJUzrqKA9IDpo2/ikKyCgQ32zYO1i5mbK3E9XGwY/H8WHp02
+	 9KKsZ2zVO98MCDGhYh1LZGMJKU84YHtCbdxo6VMgtHwj2tfcDHNUHq3nO2QWkryIT2PmE
+	 bz6p61Cy26KeG/OvW95rQiPJVuE2J7wmc0RT3OPEgnxzQCpvtUTEVRNvUiugbAUvWpjJW
+	 EsptSbXmm/Yr9fvhMztndNoRxHstJRQ5lLcytIykfxZdMTm5rQdTZLdPR8vEbdlbOD055
+	 wnKpnixGb1W0ZXH8/NyO5XWyZpbo2seD0vi1e3MKGGZb54JutZczzrVBtwSyDDhTDTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3oD5lSl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBs61RMN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757D6606A32F
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 02:18:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDFC606A332;
+	Sun, 20 Dec 2026 02:18:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3oD5lSl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B1851F000D9;
-	Sun, 20 Dec 2026 02:18:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBs61RMN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 952111F000DA;
+	Sun, 20 Dec 2026 02:18:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733131;
-	bh=6zT9c6JQIEQCECXnT5qb50son9KTbaRh/Xj9JUNZUiI=;
+	s=k20260515; t=1797733132;
+	bh=7f4YnnT96EtdzwJC74MVCjJLUlh4gnXYVaLi9pacxeM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y3oD5lSlACFHBA41YXxhf4dApCj1JtWtdNDAACcayiRbJReo4Yh79mb2Szy/DS5nY
-	 3HxsF5imamJGHw+pDFUFCQ2UcOMPdB/41D2ia4UZQ0WQfvemXb2XY1YpGO6TZw2mNT
-	 juONTfTtdSmEyP9BlLahiH1g8uOjclbT1MT9ToE5c+va4RG0bIUpx0BhiIYEf02FEl
-	 WhVuuQbcy0zu3qEK1SNhRvQ1JcNfZDdTbBVypUOFStIXEsmp/JN/6bPgxJ2Tq0KkOq
-	 lUm9yzNBVfd+bPU+PgB0oG32Xy4euqR509HDoBfpxNH58dP2IRyVfAOOzcJ3lhQz3T
-	 QNSVZfPwgDgSw==
+	b=PBs61RMNlv0rF3aIqCTOpXmbs74moIcFfVa1GqB5Dr7jfwEy0cII8xYKpyoNsQ14E
+	 q0SbHRzfYcrAgyX5uj0yqwu0I0JfWgDKFMY1s+Six5Q49mH8ufPjqMnSB01d1QMC2X
+	 pP31Nfd7Y0lggOdQyVd2pxi4JJb7NS2gv1K3erJT6UxcFObVloYXHYEajCCqGVValF
+	 fjC4d6rxUFrKh7Rrn2b3J3ZgUJUk9eaJO23VhthjmwAm8I2AV0vYLtJdIaNg8gKEab
+	 jLyA2OoYjfj+HBGN3MusqlLzMWHWw1rnjcPMY/G/vinIg2wqw/e7RSt4CWo98ZZPj/
+	 G1O1yuxNKF3kQ==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Kuniyuki Iwashima <kuniyu@google.com>
 Cc: Sasha Levin <sashal@kernel.org>,
-	Ratnaker Gautam <ratnaker.gautam@kuleuven.be>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Mark Bundschuh <mkbund@amazon.com>
-Subject: Re: [PATCH 6.1.y] smb: client: validate NT transaction response layout and offsets
-Date: Sat, 19 Dec 2026 21:18:18 -0500
-Message-ID: <2026-12-19-1-daily-reply-0005@kernel.org>
+	Willem de Bruijn <willemb@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	James Sawyer <jamessawyer@outlook.com>
+Subject: Re: [PATCH v1 net] tcp: Don't queue skb to listener's backlog.
+Date: Sat, 19 Dec 2026 21:18:19 -0500
+Message-ID: <2026-12-19-1-daily-reply-0006@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217222705.359087-1-mkbund@amazon.com>
-References: <20261217222705.359087-1-mkbund@amazon.com>
+In-Reply-To: <DU4P194MB29711C194F8159B8FFC39508A75C2@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+References: <DU4P194MB29711C194F8159B8FFC39508A75C2@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,13 +69,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 10:27:13PM +0000, Mark Bundschuh wrote:
-> [ Upstream commit 83d0d5e0ca22233c75daf139ec0063b9d2ff1ac7 ]
->
-> validate_ntransact() assumes that the response uses the fixed 18-word NT
-> transaction layout.
+On Fri, Dec 18, 2026 at 07:56:47PM +0000, James Sawyer wrote:
+> Stable team: once 5fa1d7b4f529 reaches Linus' tree, please consider it
+> for the trees that contain ade9628ed049 ("tcp: drop dst in
+> tcp_add_backlog()").
 
-Queued for 6.1, thanks.
+Queued for 6.18, 6.12, 6.6 and 6.1, thanks. 7.3 already had it queued.
+
+tcp_add_backlog() returns bool on those four trees, so the backport sets
+*reason and returns true there instead of returning the drop reason.
 
 -- 
 Thanks,
