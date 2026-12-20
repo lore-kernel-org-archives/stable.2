@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797786760;
-	b=xnVRRhiRD0dBfd5geVAluvTNLkK6c7gAVZTq6HeOqnTdApZmNAcVx1OkoK8bvxBxWs9u
-	 7LnZcw6e7GYCuH7AiioSkepRfitjW1KxHMWs1X9UwJ++qVhjfnZZrxh5AS7FfT+M1hOzP
-	 yku4Zp9/R8tVLb/hB6ZTFwSQ+q7kXmvgC98h90Cwa3u9gmydttV5SHFa7ZzhxLHA6NSOz
-	 dTlWQvrEJ40ii3ayUEvOnFDW2c/rTKtRk5OHRlouf3fLcLJ6zScraD7ZkUzLTwC6EcRh8
-	 uq/gDTdbx/TzMosHHHULubyScZuvTlXNvTkFjyMQqjUCp9xgQUwEr+trfqDkzyS+Qsg==
+	t=1797786882;
+	b=HNy7ihthx/CyaI7y6pJ/sOpTAnbYz79A88Gtx46T4DXcQiWdBaDpLwE2KzIo/i5zAHkp
+	 b3E4zFhClXjtftZq1NKcSfjK/aZlKBrpwRA/QJ4nCQzEFEs80X4G9INLSblrdT/IyVku8
+	 mghznW4wCa4SVQL6hy/GVcBNbF4mtkAMLws3K4+oOSA89Y8ku5Kuf++XtggNyVWaWOxRL
+	 +bn3vfQacKFcfIiAZBKz1O11P34x26XY4r7mmm6xX4zNnojiKLOv2Ze0+S9zcEuvDZdBy
+	 Qm+oKMhwnlYIia5uQexC3NL/64JHFLRI0VLuDsyFOEakEOSrVsVpZJBXK8lWnpnS7Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786760;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kls3Z/wbxaARRTWLx3r6mVMQ+K15e6lNKxVcxns8PYk=;
-	b=k4XGNZeVHSxy3Tt+OTocGzkbzXq3WV4P+oulllMABVX9OlP5NPqbp6JqRIwBRudIwlSO
-	 2YpQ56SzOUybgf/9pFgrLqzolefcIaPt8Tg5FrOMTXUvlxKhRpIW6g4F/OKUwNt0VM36q
-	 0iaijeATizgL1eGM8HFgdFFUUUbjRvIwXIVjPZf3z+dSCFw7mKlr5p6zL/0TVJeSUvs0y
-	 f3pNUOUYdS1KzC6ZvKN8dsCRuctC2hUwcVfzXVPK2Mr3j6+3LHCNZcZjDOWZewv6ziXxJ
-	 AhM8T02o9usZD3xuuP4EbDhuAMNpBL9HP7+9yNXW1w2S8Pf63FErhGLbADCl6nG4yMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786882;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=dBXMO6aZM6gU8a094H01WTdTNAKa1Dhoo+OkH42Eu48=;
+	b=cSMWZt1Ft/vnugeoHTRlL4j3lImyEz0CG7Q0JDQhPl9FsFLT0CGmoEotfw+Dp2wBrXfp
+	 OsU6889xTLco8Xx0oci4WUbRoO/khHCcWtvEKpshXJTzVCNRDOB29GGyXCP/jgoROYLpX
+	 M/i4KEeJ4p6CyEU5WWM/kUmw47lIOU+pHoI3lXUkcfF6cep3aMAttowloiq9ET229d+tt
+	 IY4IEJb1CVL1eCZFlgTl3eIAWPhblm/rAXjCN+SjI9Ac8zAI04mMUHFEV6IsU/XM/z0iG
+	 IssZY7yFQ01X1FtUhxm13IdOqg1IlkQP0IWUnCG9O/HTWcoQNWYSqgvd6fTwGekRYCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sny8cttY;
-	arc=none smtp.remote-ip=209.85.222.174
-Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x+vWJn4N;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69930606A696
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:12:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69930606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03620606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:14:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sny8cttY
-Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-95275a6db79so110387485a.0
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 09:12:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797786759; x=1798391559; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kls3Z/wbxaARRTWLx3r6mVMQ+K15e6lNKxVcxns8PYk=;
-        b=Sny8cttYy5tn6D6HopsAXTtMdccX2eoe2MIsRqhHx6dOJ7wrHvEXLSxWCZfpLtW3ZX
-         mnFIG7Ee2F/l6clD4oJ1f+A4ZxtYbfcT3bArN8OSesEB5tAabZejZ4n0xUX/fAtfIfU+
-         hxLJ1triiyL+284mM/cF/2XBdyt8mi+ng2Hogi/4809iTcOzlbiK5DmZacstpWisUWQW
-         UcvEhM5Ab4Vlwm9EqzPqFDhaD5VwnXYFWzcYbsFkFzJL3dEAoFjm/bZKSHCGhHk+4/jL
-         w0NeR2rX6lf3ee5gBJUymPNjQFqg99yIjumWOUxCFDUGv28HDMcNc/7SS++Ud8ESGj26
-         mMfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797786759; x=1798391559;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kls3Z/wbxaARRTWLx3r6mVMQ+K15e6lNKxVcxns8PYk=;
-        b=BLrcu/6a3sCoFWtxHrhNcjc3mW1jt75lps4ty/wj+wlVFV+OLkRm5wloCMkVN9om3P
-         wMKO8RXfQYFw5UDEwAflkHppijlfNO4UZi93nHbfIrk1ZNOcLgHQATVVDQIUs0Uw1/rl
-         R0Gd05r15oXsqQ5j5Ga6kARPKEdCDMhN9TbdQzwaCYcymD0CucWxW1kw/SVCLgmjB2g8
-         lsQOZGr/l6OcTC+G9T2WHWV0tGCSKZ1xVrNe9rNTbYYOHbHfUVbRjWxo7MXglyXbexnf
-         n1TiMOjHXRZ3VF70sJrV5BdzMo14+lD+fbAKKluonUEafU3rIAPfQPat5wrSE7e1m8Hx
-         d9pg==
-X-Forwarded-Encrypted: i=1; AL+hErGi44zM7ftBFB7DtvYhmC9Isri6k8IbqshDKqFFFuNTDFRqTIWMaIire6gIs7xmyf5SRYgmRSI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxZoYVWjsM/7n4Uvzp2QZQu+8AiBiKXZZ0t/TCcy/B/zki/Rj+
-	TqDDs4hs8XExXARH9ou0U95p8rjd/+Zb81NVpDnFTqtXq4NsV4t7wCqJ
-X-Gm-Gg: AZFdTZdgLoe8UkJ0mJIAWnvW2PuvQrYt/ohJ/Py1INlFfT4hOsgOlF3evMydwCQPh9e
-	d91FMdNzddCAslYdfpQFWORjRVxGe2seTzEDHJGls7OjApGI1hF6GXENXw862vM+0X/FzcCjvDi
-	BBO+dx4fXCU5G9QCcKj1ajxJzba7O9TxMWkt/EZBKHEiUPwVGrQPU1pVXFFuWwKg1D2XhXIZ/NH
-	Vq3i27elO/59zZAvey4wOUExADmv2yRFy8kZoyUn6574H8yHXw3FjOfKY47Ldgil4gzcUHL//3E
-	b21Fy7O+TtFI7azICb/M1Vn/2mvh9LOoDBtiAZlgPOdB9zd0GsyryTr3MwuTPkt2t8zr3XwuDRr
-	2TAyjFOtAhjbKmVm+9M82+vdTUk8LyziFGxim7s3gSC/KdE5kISyS4uqGy3ZA/8RqhdW5fMFGuZ
-	PNEwP7pN6F3naosVe+dK7xzUhxyrygdoiWJuuEtu9cRxusdSV70CeKtZTE1qDbK7BJWAUoZwjB4
-	MWLYLsAYMZYuDSYe1aoH77fLRAc8w6F2DUgUTM0hSLuZpSkXTv9B0+VfS3YnpH12XG1OFn4WuuT
-	GspgfakKfvU6dNMMJ0JOgx4upVoIq0RzMEBQ2hZLfrUIKRrnvmA0H3A3csbM942u5e8X7zY/C/q
-	ccOWhi7soh3CswohZOqhdhzy9jA==
-X-Received: by 2002:a05:620a:2412:20b0:947:920d:662d with SMTP id af79cd13be357-951dcdf26abmr593045985a.35.1797786759458;
-        Sun, 20 Dec 2026 09:12:39 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-95426a5efc9sm41749285a.11.2026.12.20.09.12.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 09:12:39 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	kvm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	weibeu <deepakrajko14@gmail.com>,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/4] KVM: SVM: Check EXITINT_INFO valid bit when deciding if vectoring
-Date: Sun, 20 Dec 2026 20:12:28 +0300
-Message-ID: <20261220171229.35156-4-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220171229.35156-1-ndokutovich@gmail.com>
-References: <20261220144818.1169-1-ndokutovich@gmail.com>
- <20261220171229.35156-1-ndokutovich@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x+vWJn4N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CAEB1F000D9;
+	Sun, 20 Dec 2026 17:14:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797786881;
+	bh=dBXMO6aZM6gU8a094H01WTdTNAKa1Dhoo+OkH42Eu48=;
+	h=Subject:To:Cc:From:Date;
+	b=x+vWJn4NIox75DR12Pj7pbSGoKuLCtkL/DnwbTUFzomZv1M8LW449aCPy99rRBDAT
+	 6qdtZyz40DjQ7rNKZ4udkc9SjGiIrIsKu/jkO2krIouGhqax4C3HNgdx+zBDuOPiPc
+	 AOxVs8gNhHdoob3mhdxF/UI+DpsXRSA2RLB7RgHU=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Offset the DSC fairness vars by link in the" failed to apply to 6.6-stable tree
+To: chiahsuan.chung@amd.com,alex.hung@amd.com,alexander.deucher@amd.com,daniel.wheeler@amd.com,ivan.lipski@amd.com,ray.wu@amd.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Sun, 20 Dec 2026 18:10:47 +0100
+Message-ID: <2026122047-elm-attentive-9f81@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,41 +51,161 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-svm_check_emulate_instruction() tests SVM_EXITINTINFO_TYPE_MASK to detect
-event vectoring, but an external interrupt has type 0, so a #NPF while
-delivering an external interrupt is misclassified as non-vectoring and
-emulation proceeds.  Test SVM_EXITINTINFO_VALID instead, matching VMX's
-use of VECTORING_INFO_VALID_MASK.
 
-Note: on trees that contain
-commit 01cde4eaaeca ("KVM: SVM: Add support for expedited writes to the fast MMIO bus"),
-apply "KVM: SVM: Report event vectoring error on NPF" first.  Without that
-fix, the newly detected vectoring return would hit the old early return 1
-in npf_interception().  Trees without that commit (e.g. 6.18.y) can
-take this patch alone.
+The patch below does not apply to the 6.6-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-Fixes: 7bd7ff99110a ("KVM: SVM: Handle event vectoring error in check_emulate_instruction()")
+To reproduce the conflict and resubmit, you may use the following commands:
+
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git checkout FETCH_HEAD
+git cherry-pick -x ba46ec1a74acdaea693b210c768660558f7fc1e2
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122047-elm-attentive-9f81@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From ba46ec1a74acdaea693b210c768660558f7fc1e2 Mon Sep 17 00:00:00 2001
+From: Tom Chung <chiahsuan.chung@amd.com>
+Date: Tue, 17 Nov 2026 01:19:53 +0800
+Subject: [PATCH] drm/amd/display: Offset the DSC fairness vars by link in the
+ MST loops
+
+[why]
+compute_mst_dsc_configs_for_link() shares one vars array across MST
+links, with each link's streams starting at index k. increase_dsc_bpp()
+and try_disable_dsc() read vars[i + k] but update the picked stream
+through vars[next_index], without the offset. For any link after the
+first, the loops change the PBN, bpp and DSC state of the first link's
+streams, which then get payloads computed for another link.
+
+[how]
+Index the picked stream as vars[next_index + k], as the rest of both
+functions already does.
+
+Found by CodeQL (CERT-C INT32-C and INT31-C).
+
+Fixes: a550bb165b3f ("drm/amd/display: dsc engine not disabled after unplug dsc mst hub")
+Cc: Ray Wu <ray.wu@amd.com>
+Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
+Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Reviewed-by: Alex Hung <alex.hung@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 4d3b5bdaf0a02bd15e9bf7064fed45e217ee2e77)
 Cc: stable@vger.kernel.org
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
----
- arch/x86/kvm/svm/svm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index 65eff5793220..db897a7d70d6 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -5289,7 +5289,7 @@ static int svm_check_emulate_instruction(struct kvm_vcpu *vcpu, int emul_type,
- 	u64 error_code;
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+index f803ee6cb31c..d17437d574b4 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+@@ -1100,44 +1100,47 @@ static int increase_dsc_bpp(struct drm_atomic_commit *state,
+ 			remaining_to_increase * dfixed_trunc(mst_state->pbn_div);
  
- 	/* Check that emulation is possible during event vectoring */
--	if ((svm->vmcb->control.exit_int_info & SVM_EXITINTINFO_TYPE_MASK) &&
-+	if ((svm->vmcb->control.exit_int_info & SVM_EXITINTINFO_VALID) &&
- 	    !kvm_can_emulate_event_vectoring(emul_type))
- 		return X86EMUL_UNHANDLEABLE_VECTORING;
+ 		if (initial_slack[next_index] > fair_pbn_alloc) {
+-			vars[next_index].pbn += fair_pbn_alloc;
++			vars[next_index + k].pbn += fair_pbn_alloc;
+ 			ret = drm_dp_atomic_find_time_slots(state,
+ 							    params[next_index].port->mgr,
+ 							    params[next_index].port,
+-							    vars[next_index].pbn);
++							    vars[next_index + k].pbn);
+ 			if (ret < 0)
+ 				return ret;
  
--- 
-2.43.0
+ 			ret = drm_dp_mst_atomic_check(state);
+ 			if (ret == 0) {
+-				vars[next_index].bpp_x16 = bpp_x16_from_pbn(params[next_index], vars[next_index].pbn);
++				vars[next_index + k].bpp_x16 =
++					bpp_x16_from_pbn(params[next_index],
++							 vars[next_index + k].pbn);
+ 			} else {
+-				vars[next_index].pbn -= fair_pbn_alloc;
++				vars[next_index + k].pbn -= fair_pbn_alloc;
+ 				ret = drm_dp_atomic_find_time_slots(state,
+ 								    params[next_index].port->mgr,
+ 								    params[next_index].port,
+-								    vars[next_index].pbn);
++								    vars[next_index + k].pbn);
+ 				if (ret < 0)
+ 					return ret;
+ 			}
+ 		} else {
+-			vars[next_index].pbn += initial_slack[next_index];
++			vars[next_index + k].pbn += initial_slack[next_index];
+ 			ret = drm_dp_atomic_find_time_slots(state,
+ 							    params[next_index].port->mgr,
+ 							    params[next_index].port,
+-							    vars[next_index].pbn);
++							    vars[next_index + k].pbn);
+ 			if (ret < 0)
+ 				return ret;
+ 
+ 			ret = drm_dp_mst_atomic_check(state);
+ 			if (ret == 0) {
+-				vars[next_index].bpp_x16 = params[next_index].bw_range.max_target_bpp_x16;
++				vars[next_index + k].bpp_x16 =
++					params[next_index].bw_range.max_target_bpp_x16;
+ 			} else {
+-				vars[next_index].pbn -= initial_slack[next_index];
++				vars[next_index + k].pbn -= initial_slack[next_index];
+ 				ret = drm_dp_atomic_find_time_slots(state,
+ 								    params[next_index].port->mgr,
+ 								    params[next_index].port,
+-								    vars[next_index].pbn);
++								    vars[next_index + k].pbn);
+ 				if (ret < 0)
+ 					return ret;
+ 			}
+@@ -1195,31 +1198,32 @@ static int try_disable_dsc(struct drm_atomic_commit *state,
+ 			break;
+ 
+ 		DRM_DEBUG_DRIVER("MST_DSC index #%d, try no compression\n", next_index);
+-		var_pbn = vars[next_index].pbn;
+-		vars[next_index].pbn = kbps_to_peak_pbn(params[next_index].bw_range.stream_kbps, fec_overhead_multiplier_x1000);
++		var_pbn = vars[next_index + k].pbn;
++		vars[next_index + k].pbn = kbps_to_peak_pbn(params[next_index].bw_range.stream_kbps,
++							    fec_overhead_multiplier_x1000);
+ 		ret = drm_dp_atomic_find_time_slots(state,
+ 						    params[next_index].port->mgr,
+ 						    params[next_index].port,
+-						    vars[next_index].pbn);
++						    vars[next_index + k].pbn);
+ 		if (ret < 0) {
+ 			DRM_DEBUG_DRIVER("%s:%d MST_DSC index #%d, failed to set pbn to the state, %d\n",
+ 						__func__, __LINE__, next_index, ret);
+-			vars[next_index].pbn = var_pbn;
++			vars[next_index + k].pbn = var_pbn;
+ 			return ret;
+ 		}
+ 
+ 		ret = drm_dp_mst_atomic_check(state);
+ 		if (ret == 0) {
+ 			DRM_DEBUG_DRIVER("MST_DSC index #%d, greedily disable dsc\n", next_index);
+-			vars[next_index].dsc_enabled = false;
+-			vars[next_index].bpp_x16 = 0;
++			vars[next_index + k].dsc_enabled = false;
++			vars[next_index + k].bpp_x16 = 0;
+ 		} else {
+ 			DRM_DEBUG_DRIVER("MST_DSC index #%d, restore optimized pbn value\n", next_index);
+-			vars[next_index].pbn = var_pbn;
++			vars[next_index + k].pbn = var_pbn;
+ 			ret = drm_dp_atomic_find_time_slots(state,
+ 							    params[next_index].port->mgr,
+ 							    params[next_index].port,
+-							    vars[next_index].pbn);
++							    vars[next_index + k].pbn);
+ 			if (ret < 0) {
+ 				DRM_DEBUG_DRIVER("%s:%d MST_DSC index #%d, failed to set pbn to the state, %d\n",
+ 							__func__, __LINE__, next_index, ret);
 
