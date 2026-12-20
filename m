@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797747045;
-	b=GuEtWEuq7oVZYsluoZpmg3GfNkZiaKqD2OoKoM6h10mTphIrGpAhVRuvx+UeQtTFe9AK
-	 qi1cPP+A49TRGfa18OhL55MeTqVB8v6mBM7fMFpzC49Ubj3I7HD0qBlzSwYNo9eCzmdZM
-	 YUVfimfcXEzY2GSlGCdVTo9S6l4wRzmMx6igxonVxf4swkj+avKFSDzEKBODy8grZvGvS
-	 kSHxm/9tsrF+ldeIBqbVgkvcJISZRdiHQMNABtFUiEFXOa9oUZk4l+u4YsA7CY+4ykd0o
-	 5zC+ENK7RLVrJfO4vkQzxzuK8ZOQGjLYau7ZE2E2Mdeq8i0qwvAK/7xxGLd3X1zAhKg==
+	t=1797747136;
+	b=2q2JBMQN20NwhH3mtP20FU4M1lmddiw8ze9YCJh6xZXDHuPWzGqbJralDeI3n/PY1sFL
+	 B6UlSrwjeqZ5MPN+qxulEx4Dyruu3WRk0B4WC7TIbNgJfgSaM0trkcKFhyBJOorcfBEk4
+	 tjLJBFlNuovS7m87g3xPjueDFqZKM/IEg6701ksHywtMjI3SQ4el6RgQxgjNoM5Yl/m4V
+	 1lhfwfwSlbUF7HmcERfzHtzYJZ/1ymG1u7ZlfFkQjd2WkMypGrP7bYMxQiZ4R3ORx6OeD
+	 saupUZdYxcj3DCHwPSWsR+scdahKqwPnjEs64x8jsymM8ix+g089iV9mljDXquHy8bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797747045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797747136;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ybZho3BCM9Uk3MR7SsV/Xtr2ulaHZlSAvb01I9wZEGI=;
-	b=xOnP2Cw8CGyg3r2I2ibtYlbK3J9mgX11DVdWV79ftaw6WoBiQOcJQy1cZOvg+rT2u5Zg
-	 W4MVjuPm69vjacZ91m1MBwRikmBY2KQ4JKxiXZFAYKIdfsAxE8EBY44hxufWUtTBsZxYf
-	 Kf0z55Z7Xlf0Js1DPNqADMIdTQLLohfTILTwruvlNoW4qr2hCmm6KOODkMVP0vqRkdrPk
-	 bHw3qJb5xZ/glda9PQYLzCk078S3MQG43aLEdNeKTcJ2/6nWfrvjuNCBEskaC440Wdctj
-	 GzyppT00+hb3ASYF1fObIwVnD1ajAeS9H8ln4fGIv8S4ErV8/NaauhCP++LGe1+xibA==
+	bh=iJ628Q+Yy1Gz3ji5lXPRdd6aj04ol+Jo6BC/STZwK2w=;
+	b=WBhzKNV/75keOxR8vyMTWRFOInXedLrH66DljlO9b9+vd7Twa9qWyfDNF3WUgJNz2p4A
+	 5zx/g8JF7NqTFblr3NQnuHE+vaykfkMLJxrIHrFHyBft6bYoWo+hmXugd/kaw43Dw5v92
+	 zlwdfVhR5DcKjmkZFy2hNmX9jMoEdz/1Gp8saOjlZXmhNDeTmrSpxwp+HddXRyxK+ZgCJ
+	 VghwQ0a/pv1zGBPDzAd7XN+UYez6V+/QoaxFd9GkCHfFasepKPcJfJfbRcVgiF28UFA4p
+	 8z5YTGdv6dACWyPu9KpB1WvC8ciJDY3yuulHLbB4sWPiPep68w5eDe3hWkwxRZ96tqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Gs2ZmYkY;
-	arc=none smtp.remote-ip=115.124.28.3
-Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=DBI774eC;
+	arc=none smtp.remote-ip=115.124.28.1
+Received: from out28-1.mail.aliyun.com (out28-1.mail.aliyun.com [115.124.28.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA15606A31A;
-	Sun, 20 Dec 2026 06:10:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA15606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932CD606A332;
+	Sun, 20 Dec 2026 06:11:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932CD606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=Gs2ZmYkY
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=DBI774eC
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797747041; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=ybZho3BCM9Uk3MR7SsV/Xtr2ulaHZlSAvb01I9wZEGI=;
-	b=Gs2ZmYkYr6e4QU5lLx1ej5GJSnEagV6o73lkhB7zf7y0ug/BApz2O9zSpUP3txBOL/YY1OSfRm43ivY4N9clH9X31K+W2w8a8eJRfbadXmdNIaVnvPu3n9xdESSnaa5P6g9CEnMjqJdU1A2JtWr00UbrfeB3uj9KMnls6nXeR8s=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1508812|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00470929-0.011202-0.984089;FP=16596595778779848953|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kRyncHL_1797747040;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRyncHL_1797747040 cluster:ay29)
+	t=1797747065; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=iJ628Q+Yy1Gz3ji5lXPRdd6aj04ol+Jo6BC/STZwK2w=;
+	b=DBI774eC9mHHNx7is+dX0YV3/jyrL2mDMy1KIPzHsgRYZTHrlN3jAga/6v81BB8gJvgaSqGesHilLQWUnr2rUf35J3+nNudwI/UgVef19Ao4Ytsu9DBuJOcXRmqNkrZMvAWKzvtU32QWZ+kHIVsjzPWDsP9avFgJeNCycEkEBjk=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07799037|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00196323-0.000488984-0.997548;FP=10195413976682832998|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kS0doNp_1797747064;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kS0doNp_1797747064 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 14:10:41 +0800
+          Sun, 20 Dec 2026 14:11:05 +0800
 From: Liu Chao <liuc63@xiaopeng.com>
-To: Jean-Marie Verdun <verdun@hpe.com>,
-	Nick Hawkins <nick.hawkins@hpe.com>,
-	Andi Shyti <andi.shyti@kernel.org>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>
 Cc: Liu Chao <liuc63@xiaopeng.com>,
 	Lin Qiaojie <linqj@xiaopeng.com>,
-	linux-i2c@vger.kernel.org,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] i2c: gxp: ignore slave events when no slave is registered
-Date: Sun, 20 Dec 2026 14:10:40 +0800
-Message-ID: <20261220061040.1707055-1-liuc63@xiaopeng.com>
+Subject: [PATCH] thermal: intel: int340x: mask the written value to the target bitfield
+Date: Sun, 20 Dec 2026 14:11:04 +0800
+Message-ID: <20261220061104.1710132-1-liuc63@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -66,46 +68,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The interrupt handler hands slave events to gxp_i2c_slave_irq_handler()
-whenever the event register reports a slave command or slave data event,
-without checking that a slave has been registered:
+The store callbacks generated by RFIM_STORE() read user input, clear the
+bits of the target field in the register and then or in the new value:
 
-    if (value & (MASK_SLAVE_CMD_EVENT | MASK_SLAVE_DATA_EVENT)) {
-            if (gxp_i2c_slave_irq_handler(drvdata))
-                    return IRQ_HANDLED;
+    mask = GENMASK(mmio_regs[ret].shift + mmio_regs[ret].bits - 1,
+                   mmio_regs[ret].shift);
+    reg_val = readl(...);
+    reg_val &= ~mask;
+    reg_val |= (input << mmio_regs[ret].shift);
 
-The handler then passes drvdata->slave to i2c_slave_event(), which
-dereferences it. drvdata->slave is only set from reg_slave() and cleared
-again in unreg_slave(). Slave events are masked at init and only unmasked
-by reg_slave(), so an event latched before unreg_slave() masked them can
-still reach the handler through the shared interrupt in the window after
-unreg_slave(), dereferencing NULL.
+Nothing limits input to the width of the field, so a value that does not
+fit shifts bits past the precomputed mask and overwrites the neighbouring
+bits of the same register. Writing 32 to the 3-bit vco_ref_code_lo field
+(bits 11-13) of the 0x5A18 register, for example, also sets bit 16, the
+lowest bit of the adjacent vco_ref_code_hi field. The register is then
+written back and the other settings in it are silently corrupted.
 
-Return early when no slave is registered, as the other drivers with
-shared master/slave interrupts do.
+Mask the shifted value with the field mask, the same way the read path
+uses it.
 
-Fixes: 4a55ed6f89f5a877a39b7d06620457f0c4913c42 ("i2c: Add GXP SoC I2C Controller")
+Fixes: 473be51142ad ("thermal: int340x: processor_thermal: Add RFIM driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 ---
- drivers/i2c/busses/i2c-gxp.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/i2c/busses/i2c-gxp.c b/drivers/i2c/busses/i2c-gxp.c
-index 6a5cef7e4383..8518e23a1b43 100644
---- a/drivers/i2c/busses/i2c-gxp.c
-+++ b/drivers/i2c/busses/i2c-gxp.c
-@@ -359,6 +359,9 @@ static bool gxp_i2c_slave_irq_handler(struct gxp_i2c_drvdata *drvdata)
- 	u8 buf;
- 	int ret;
- 
-+	if (!drvdata->slave)
-+		return false;
-+
- 	value = readb(drvdata->base + GXP_I2CEVTERR);
- 
- 	/* Received start or stop event */
+diff --git a/drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c b/drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c
+index 96279756177f..6c5fa457d35f 100644
+--- a/drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c
++++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c
+@@ -260,7 +260,7 @@ static ssize_t suffix##_store(struct device *dev,\
+ 	mask = GENMASK(mmio_regs[ret].shift + mmio_regs[ret].bits - 1, mmio_regs[ret].shift);\
+ 	reg_val = readl((void __iomem *) (proc_priv->mmio_base + mmio_regs[ret].offset));\
+ 	reg_val &= ~mask;\
+-	reg_val |= (input << mmio_regs[ret].shift);\
++	reg_val |= (input << mmio_regs[ret].shift) & mask;\
+ 	writel(reg_val, (void __iomem *) (proc_priv->mmio_base + mmio_regs[ret].offset));\
+ 	return count;\
+ }
 -- 
 2.50.1
 
