@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.248.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797770401;
-	b=iVabqHaGvHS5G9wm1KpXb4rQui1jnWfmR+8BA4RZrY3WO1ZmK7eiZN9c23P9du+qUoxn
-	 MAaxoARV0J2HVytQvt2StxVM4XB246krv7QKRKerIzjUPoKVjoCR3MClmNQkvyddeNGp/
-	 4J2iatUzMWxbP7jy+yzA4I5X6I6m1Kbhw79hr/NI9Q3t3jYICpSXT4dJ5GpO5FIDgdE15
-	 61q9OiGkZbpJEZn1fmMP3QfZv6+OpNbNYV+C0XbnTy8OuFRvs8z2Id8IQ90Tf2AKa4lfp
-	 jGrmHr+dgLLOmQnjJf+TykEMGGAo0Ba54sNJ5JB+LeFYrwfroorwTWjos5DY6bmY96g==
+	t=1797771696;
+	b=L3o1Ou1fK1K3BIBhRelnZ//J/hqud9kdCoZfiwZT9JUYVRGtvbfJERxp8clti9mOh+Ri
+	 +nX/pg/0iJV+8Dk7WxHZKs6eUMTMHF/oGD1h+0dLkvGt5I6C6J4RgcvqvTISlu0yNURjC
+	 P4RAwSqCG7hLOmtYUJMiNZjr91qIv59SZr3LuH3ivpcp5P1RtOBgtYxQHxGah8bY87Mru
+	 B5fJGypMa7TPkWozPGLkNnxHD3f+EmpgHZCG8lgRP83YMPnuQYdyUwLh1O4JMeYbkWcHj
+	 z4DUoPbUYoB37Achm5cpzNdrpGR8ulC/Bw91NxOXa6yQz1H98Uzk5crx4b57ULv+ltw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797770401;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-gpg-fingerprint:X-gpg-key;
-	bh=At30RqpIgp5HHCLhwbE9lA804kXoID1uq+EFv2AO0g8=;
-	b=ZokVesbUljeDM8NQapMpiybdL4Kueh3A8EKIKEBcoAnIFYqEKT6HMxapGQSaOo9nkGoo
-	 OGtwTgbLA092pTkt/SHWeIFCFdLBo9IAh5Ctwc70QQPFJQ2GoN3DdK9IWE0oMjgPAvIdz
-	 idHNqVm0LGHmoVNHTSMdwIF6cuoKEFJM5DEavrFdnZrQKZBJ1QthKdsgChnSVNPebRWWB
-	 c5coyuf95nnmyLn4di06rQwAf4n/Hm6GH7/tdA0GLx4S/Z/5pNQTs76heGfdQGHzgsP7R
-	 w+vAb5NSvZMOAzSQKFWMNKWRKOIFwTr3TtTwZYr1H6/5dcm8IbILWILO8gR51rLADNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771696;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=I5ObyFGaVPhz0TcS8FSrpdAnp+5hZ41oVZNGZnlTKAk=;
+	b=UfTdpghVdaIrVNFXzuX5k5sK1DNDI5zsQsOE1g3MItUuO/L4f3dDhpWGmhrAHPzjsMEe
+	 QDZu1QzlcujrciqZkZErz6FST3uFHJyhXKuuxYSms1RdEAv5f3g0chX8pX1X69V9nYlST
+	 x2M8/PVD3yjA/Ck2AcYONzIMzNNjz5aaER9XuvhhDYmN9JM28tlN0T95ehNhBWyrfplnc
+	 JBBFWbmAZFcFgX7Eb8HBsLhKSFBrsdYSWmBUJwGfvgpeKJdAJ2OAYeKNEgDFMC9VPNIVw
+	 TiEAut8UpWLGtw6XvVkMaNM1JgqMOqar5gFvSTOOkrCgoy5O/HnEzX4jk98o/lif4DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=miggy.org;
-	spf=pass smtp.mailfrom=miggy.org;
-	dkim=pass header.d=miggy.org header.i=@miggy.org header.a=rsa-sha256 header.s=20170316 header.b=C3ZanXlf;
-	arc=none smtp.remote-ip=87.98.248.19
-Received: from river.fysh.org (river.fysh.org [87.98.248.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3349B606A31A;
-	Sun, 20 Dec 2026 12:39:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3349B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=miggy.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=miggy.org
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=QYNHgJ08;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41725606A334;
+	Sun, 20 Dec 2026 13:01:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41725606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=miggy.org header.i=@miggy.org header.a=rsa-sha256 header.s=20170316 header.b=C3ZanXlf
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=miggy.org;
-	s=20170316; h=Content-Type:MIME-Version:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=At30RqpIgp5HHCLhwbE9lA804kXoID1uq+EFv2AO0g8=; b=C3ZanXlfuS8/Ln4xhykltNQP9T
-	wqMO74XkXBdn8G2x5S36LWMk9fKbzD+eyjyK7hqGFb0X05s+FvLysSNghMRNn0YWUh+Jcml74chrm
-	zEClggZFSCNbx7acq9FMb2K2TqY4XYajurjCYuCTDRg+0Khe9L3sX1XM5Em5oE1QqhQU=;
-Received: from athan by river.fysh.org with local (Exim 4.98.2 #2 (Debian))
-	(envelope-from <link@miggy.org>)
-	id 1xfGCc-00000000JJN-3oZR;
-	Sun, 20 Dec 2026 12:39:50 +0000
-Date: Sun, 20 Dec 2026 12:39:50 +0000
-From: Athanasius <link@miggy.org>
-To: linux-kernel <linux-kernel@vger.kernel.org>
-Cc: stable@vger.kernel.org
-Subject: 6.18.69 - ICMP ping often not working
-Message-ID: <ayfMlkuF8_AEwBTu@fysh.org>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=QYNHgJ08
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=QYNHgJ08toPBs3lrnbpbAg5xfjsiH7JTj5sm/KinfFcHOPXITufbhVrClTVuaBINPsn/tMt4b9oYU
+	 8xqALAWxbyikiO8n3++shzdFnYnNFQOYxf6161wSdyarfU74VL7BB41zz5tlzbRCjXr6NtKIQgFEg7
+	 td3UqWZYTbbytG1E=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b27d1a4e00-2ebd1;
+	Sun, 20 Dec 2026 21:01:25 +0800 (CST)
+X-RM-TRANSID:2ee56b27d1a4e00-2ebd1
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b27d18ee6d-ce0af;
+	Sun, 20 Dec 2026 21:01:25 +0800 (CST)
+X-RM-TRANSID:2ee46b27d18ee6d-ce0af
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	netdev@vger.kernel.org
+Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Kees Cook <kees@kernel.org>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v4 2/3] virtio_net: restore the VLAN filter table on resume
+Date: Sun, 20 Dec 2026 05:01:02 -0800
+Message-ID: <20261220130103.12506-3-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com>
+References: <20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,41 +86,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-gpg-fingerprint: E218CE1D
-X-gpg-key: http://www.fysh.org/~athan/gpg-key
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-  I'm not currently subscribed to either list, so please CC.
+Suspend resets the device, emptying its VLAN filter table, and
+virtnet_restore() doesn't re-add the VLAN IDs, so the device drops tagged
+packets once promiscuous mode is off.
 
-  I rebooted a KVM host and its guests to 6.18.69 this morning.
+Track the IDs added through ndo_vlan_rx_add_vid() and re-add them before
+the queues are enabled. The core VLAN list can't be used: it is only
+pushed through 8021q.ko, which a VLAN-filtering bridge doesn't load, and
+it also holds 802.1ad IDs that virtio_net never sees.
 
-  icinga2, running in one of the guests started complaining it couldn't
-ping various hosts, both remote and local.   Initially this appeared to
-only affect ICMPv6, but then IPv4 as also affected.
+Found by code review, reproduced in QEMU: after an s2idle cycle ARP on
+VLAN 100 got no reply; with the fix all are answered.
 
-  The outbound ping packets aren't affected.
+Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
+Cc: stable@vger.kernel.org
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Tested-by: Kees Cook <kees@kernel.org>
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+ drivers/net/virtio_net.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-  Replies are coming from the other host(s).
-
-  tcpdump shows the replies coming in.
-
-  Firewall rules are not dropping the packets (double-checked with a
-temporary INPUT chain ACCEPT to be sure, and watch the counter).
-
-  ping's recvmsg() gets EAGAIN.  This doesn't appear to be a configured
-timeout, as it takes well under a second:
-
-1797770195.269584 sendto(3, "\200\0\0\0\377\377\0\2\323\313'k\0\0\0\0\1\35\4\0\0\0\0\0\20\21\22\23\24\25\26\27"..., 64, 0, {sa_family=AF_INET6, sin6_port=htons(58), sin6_flowinfo=htonl(0), inet_pton(AF_INET6, "2001:41d0:303:e2f1::1", &sin6_addr), sin6_scope_id=0}, 28) = 64
-1797770195.269798 recvmsg(3, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
-
-That's 214 microseconds, versus 45 (as shown in tcpdump) for the reply to come back.
-
-  The affected hosts were using 6.18.66 kernel before this reboot, so
-the issue could be anywhere between those two versions.
-
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index cb336f9cc5b3..99d74e66d3ee 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -473,6 +473,9 @@ struct virtnet_info {
+ 
+ 	struct virtio_net_rss_config_hdr *rss_hdr;
+ 
++	/* VLAN IDs in the device filter table, added again after a reset */
++	unsigned long active_vlans[BITS_TO_LONGS(VLAN_N_VID)];
++
+ 	/* Must be last as it ends in a flexible-array member. */
+ 	TRAILING_OVERLAP(struct virtio_net_rss_config_trailer, rss_trailer, hash_key_data,
+ 		u8 rss_hash_key_data[NETDEV_RSS_KEY_LEN];
+@@ -3996,6 +3999,7 @@ static int virtnet_vlan_rx_add_vid(struct net_device *dev,
+ 	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
+ 				  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
+ 		dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
++	set_bit(vid, vi->active_vlans);
+ 	return 0;
+ }
+ 
+@@ -4006,6 +4010,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
+ 	__virtio16 *_vid __free(kfree) = NULL;
+ 	struct scatterlist sg;
+ 
++	clear_bit(vid, vi->active_vlans);
++
+ 	_vid = kzalloc_obj(*_vid);
+ 	if (!_vid)
+ 		return -ENOMEM;
+@@ -5807,6 +5813,15 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
+ 
+ static int init_vqs(struct virtnet_info *vi);
+ 
++static void virtnet_restore_vlans(struct virtnet_info *vi)
++{
++	unsigned int vid;
++
++	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID)
++		if (virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid))
++			netdev_warn(vi->dev, "Failed to restore VLAN ID %u\n", vid);
++}
++
+ static int virtnet_restore_up(struct virtio_device *vdev)
+ {
+ 	struct virtnet_info *vi = vdev->priv;
+@@ -5825,6 +5840,7 @@ static int virtnet_restore_up(struct virtio_device *vdev)
+ 	rtnl_lock();
+ 
+ 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
++	virtnet_restore_vlans(vi);
+ 
+ 	if (netif_running(vi->dev))
+ 		err = virtnet_open(vi->dev);
 -- 
-- Athanasius (he/him) = Athanasius(at)miggy.org / https://miggy.org/
-                  GPG/PGP Key: https://miggy.org/gpg-key
-	   "And it's me who is my enemy. Me who beats me up.
-Me who makes the monsters. Me who strips my confidence." Paula Cole - ME
+2.43.0
+
+
+
