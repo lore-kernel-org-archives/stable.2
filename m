@@ -1,59 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797747140;
-	b=MjmyeHYn9WjGbkof1+rqy+oEe0ywjysGDoX0aRqVHkBr/aNHZ/G2OcPiIbGtghPOSYWC
-	 JZ2cz5SpXVBoVJCFtVcgxonws4OBEgHVAl3INwRzsyvYFa+ZTdVRWv/N8DM701EispnNV
-	 doxlhFAbVLwlgHKbwRBjVpP36jAOHNvMBTzaiHJI9ZYMSmB9wjp1vmft9r0sHhCcdPOZy
-	 vfEBvCf4AVpTy42yBlnLoniNmCizxOJwsQePq2fEpPnSZwIsKZFBfmla4PJsFLP/x6Ajm
-	 dAGFpE8eTwPxZlDGJCw9/ZIPt4/uW7dWRJSwSapSS/JNGUIeNXW1ptc0HZlwqi4B4gg==
+	b=D0Jsyr9WhdyntBmCL3h3V5Fy+Cvb+ZkPUAWNeFkCkHftde84f4KJD4QqxIiY5fNJCKH4
+	 FS9Vg21l3dptW8Kt6bKc4sT+HvncGDs27HafXObNpbqaa4gQwt/RKafLCIdXwddjDV5GG
+	 7TzyhLmj9axee86YUWD7f0QmylIqNAMu1bN8ohWW8bl4VW/gaWUCTJix6JE+emZizoqRV
+	 Uu74+6mNfRhN6+w8qJ/2r1blifHbADuUXXLVYKBiHyfa4CgdZ6yiY142ZfDXRVD5wO0eE
+	 mLXyK7FaE1XXZusR1AJmBfZV8M0mZXZ9rUVtaLEWPNddNJduXHJX+ZvaFjUTWvBlRPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797747140;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aAHhgwj9+WQpi+YtV7c+DTL6LUr09SXb6LFsVuoSYm8=;
-	b=Efo73Aeh6bJRCMMiwSFZTBRT/J7gh9s0z1E1MCov3xL3Y7cI38fb3jpUdnTkAzMEepC2
-	 8JvDvfrnbkaGnjfvxpU53vxmnYd9x2T1OkZPi1e2LEcwzmVfdbLt7XLI8KwnC8uMaE/lz
-	 EBqIoEvoR4p3n4nU6q2qCcTTXzYGn6vlgi7uNhWc8iC/ty/QKwAj0XWzsDzjjz4lkOxvb
-	 MniwWjmN324baqIaKOR1MwMyrLGkdLfTxQUAvJVRjbxkNigrrtXDtrgNV+9vjkVhkUXMa
-	 ObtKwiAG1qNSM6D05elt9vHOnIiHu7KzdQkm6zt83Q/rtuMEM2I8v3bo0Sz2prhW99Q==
+	bh=VL4EfW0HhLygai5r5v4VdTbmGZcokzHXd+TdWVsbyOY=;
+	b=YHrdDQYKtZebiCVpKuRckKVzeGdDRjYx8yyCanqqkc493GizjzzJ1v8Dcea/e5AcE55I
+	 KP7WO0eRQUhHk83pQz3ZEaTs8/3QUyYYw7s11U357Ztp/9qXhP0VmnmDEMMNMgKYLMTQL
+	 hnwhyTTuuZPYfvN98eYug7imnUcVIyNbO+VCfgH16l8tPoPaQ6uu3c1MAf1W61jR/23dD
+	 ZRizzVWA1+Nvf67MGxFCFYNh64LcEzL+bm3bjvIenimT9ragEp5A7JZFBgPalF+bOSXtg
+	 bVs9cIdUHQjlafIQ7kkKUYAcj6b4lW9jRkEThYK2zRfZ4fTzuVBsh2/rlNF5oJfAN5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=tyKKDFbP;
-	arc=none smtp.remote-ip=115.124.28.51
-Received: from out28-51.mail.aliyun.com (out28-51.mail.aliyun.com [115.124.28.51])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=MWwgAG+8;
+	arc=none smtp.remote-ip=115.124.28.197
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AD9606A68E;
-	Sun, 20 Dec 2026 06:12:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05AD9606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23671606A69C;
+	Sun, 20 Dec 2026 06:12:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23671606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=tyKKDFbP
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=MWwgAG+8
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797747126; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=aAHhgwj9+WQpi+YtV7c+DTL6LUr09SXb6LFsVuoSYm8=;
-	b=tyKKDFbPh49DKPjsxTOKBKAKkO81FeM7zHWI0SpfL4wIE9wnJ4zOynohReIxy7Us4p1HfT6SOb7HdMG2GpsbVZv6nKZ4qfBshSbLcIQAlmE3HOEFTBCFnPmGZac77AdWx14YPcM2pROPJyGz6owtHtD8FvHplMuDJtgvWGGNlEA=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.165631|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00858549-0.000958895-0.990456;FP=18104457491494104194|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kS1qN-q_1797747125;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kS1qN-q_1797747125 cluster:ay29)
+	t=1797747113; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=VL4EfW0HhLygai5r5v4VdTbmGZcokzHXd+TdWVsbyOY=;
+	b=MWwgAG+8XfUBTB1pqf4AcOlwpxe+uBjslJTJa55Nv40LUw4UyBVJGPnElt+CUE9CqWWKcNhDpbu1iU8gyVILDdCaUBsGV4wAkvOxoDifuzB6H1V/XfUhq8gLmtmYEsgKnCCJQMupA/hVqpflfSCIXV+LWwjatzNR7wkYsYdrCl8=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.4259538|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00613575-0.000580316-0.993284;FP=3278324193543771860|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kS0dp0Y_1797747112;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kS0dp0Y_1797747112 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 14:12:06 +0800
+          Sun, 20 Dec 2026 14:11:52 +0800
 From: Liu Chao <liuc63@xiaopeng.com>
-To: Linus Walleij <linusw@kernel.org>
+To: Steen Hegelund <Steen.Hegelund@microchip.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	UNGLinuxDriver@microchip.com,
+	Linus Walleij <linusw@kernel.org>
 Cc: Liu Chao <liuc63@xiaopeng.com>,
 	Lin Qiaojie <linqj@xiaopeng.com>,
-	Asmaa Mnebhi <asmaa@nvidia.com>,
-	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Lars Povlsen <lars.povlsen@microchip.com>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] pinctrl: mlxbf3: report one group per function
-Date: Sun, 20 Dec 2026 14:12:05 +0800
-Message-ID: <20261220061205.1719361-1-liuc63@xiaopeng.com>
+Subject: [PATCH] pinctrl: microchip-sgpio: reject an ill-formed port range
+Date: Sun, 20 Dec 2026 14:11:51 +0800
+Message-ID: <20261220061151.1717174-1-liuc63@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -66,40 +70,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mlxbf3_pmx_get_groups() hands the group array of a function to the pin
-control core:
+microchip_sgpio_get_ports() validates every range it reads from the device
+tree and then folds it into the mask of the ports:
 
-    *groups = mlxbf3_pmx_funcs[selector].groups;
-    *num_groups = MLXBF3_MAX_GPIO_PINS;
+    if (start > end || end >= SGPIO_BITS_PER_WORD) {
+            dev_err(dev, "Ill-formed port-range [%d:%d]\n",
+                    start, end);
+    }
+    priv->ports |= GENMASK(end, start);
 
-The array itself holds a single name, "swctrl" or "hwctrl", and the pin
-control core reads as many entries as the reported count. It therefore
-walks 56 entries of a one element array whenever the groups of a function
-are listed.
+The error is only reported. With end past the width of the word GENMASK()
+shifts by more than the width of the operand, and the resulting mask no
+longer describes any port of the device.
 
-Report the number of groups that the function actually has.
+Reject the range instead of using it.
 
-Fixes: d11f932808dc ("pinctrl: mlxbf3: Add pinctrl driver support")
+Fixes: 7e5ea974e61c ("pinctrl: pinctrl-microchip-sgpio: Add pinctrl driver for Microsemi Serial GPIO")
 Cc: stable@vger.kernel.org
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 ---
- drivers/pinctrl/pinctrl-mlxbf3.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/pinctrl/pinctrl-microchip-sgpio.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/pinctrl/pinctrl-mlxbf3.c b/drivers/pinctrl/pinctrl-mlxbf3.c
-index 1b285c9ee05a..4943ba500867 100644
---- a/drivers/pinctrl/pinctrl-mlxbf3.c
-+++ b/drivers/pinctrl/pinctrl-mlxbf3.c
-@@ -180,7 +180,7 @@ static int mlxbf3_pmx_get_groups(struct pinctrl_dev *pctldev,
- 				 unsigned int * const num_groups)
- {
- 	*groups = mlxbf3_pmx_funcs[selector].groups;
--	*num_groups = MLXBF3_MAX_GPIO_PINS;
-+	*num_groups = mlxbf3_pmx_funcs[selector].ngroups;
- 
- 	return 0;
- }
+diff --git a/drivers/pinctrl/pinctrl-microchip-sgpio.c b/drivers/pinctrl/pinctrl-microchip-sgpio.c
+index aa0f7c809978..4c583eb7915d 100644
+--- a/drivers/pinctrl/pinctrl-microchip-sgpio.c
++++ b/drivers/pinctrl/pinctrl-microchip-sgpio.c
+@@ -627,6 +627,7 @@ static int microchip_sgpio_get_ports(struct sgpio_priv *priv)
+ 		if (start > end || end >= SGPIO_BITS_PER_WORD) {
+ 			dev_err(dev, "Ill-formed port-range [%d:%d]\n",
+ 				start, end);
++			return -EINVAL;
+ 		}
+ 		priv->ports |= GENMASK(end, start);
+ 	}
 -- 
 2.50.1
 
