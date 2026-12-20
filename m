@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797796970;
-	b=aKnsiF8qI3xUCek91OrcHFIset5QxPlLR9jAkCbsG7NBt330nbChoi/Ki4i+lSto6oAf
-	 EU4hBcZNTcRlambmWb/UaKyqZoI52jqq0b6xwyzXzijSng1H5kGBs94IMragrKfrE1hy0
-	 YWQ+F5c6IRGtRE4OVDeKEX+Ylctrfpvr+pbwqKQr2a67WEbhYuIjSVU70Nrs+G5xb7nzt
-	 jcC/uIspMD6vqovm266yBdDJWoORhrsOg5O1JSzBiwQ3drTquoxmOmryMN5VVGUUXqxz4
-	 lZrXYRWNgvDO/M5bY7CU/7v5g5cbXYHqPQ4brZiEdU9gSI5uyFt1IhA82Vp9yXo65eg==
+	t=1797796973;
+	b=K7RlfSqgzSzAVKANoeNpdEp/7H+lXEEszNcqroiXqZLYEbzB/V3wA1YiYVsLayrnSHrp
+	 tydJvLnYbfOxCwvZbxwOzQd6ixAEwgl7K2uaBOEmA2vzHwrEHzLZI/lhM7taha2yoKYom
+	 H34ll1JPu/dtYZOQlNszaCkLPnBbSw8qnWY4oT4WsesA/I0QO9+JA0YmhNgKfD6uZq3TB
+	 w6EXPRLopyo/sr8M25YMr2U9bFFCZSGiguriM7c+XNaunKKMJRAdHIVpBfcpE3t29vjsw
+	 YFnWpUPM3i60PWtMSi4S8AQShFLs1Y3YtQnTsyH4UTbld5snZ6cRyDRpqgza1oZRpDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797796970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797796973;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ZIWE1PCg0g7Vf8UDkBv0PEGzIowoBBY5Tvytf6sOGhc=;
-	b=FnkERlCFw85fifFo+a55xd7Xsp7H+UoFODBvGDhwA+g9Jw6Yk3ryJti7xT11RD8GY/JW
-	 PMJJxZGGC0Kpp0Wdi77TRvNipfxF/BU5o8+IpQYy/TkIp6cAiOfkwMXrRY17ubaQJqyUo
-	 P2fZ2KqHP7CxV+pm5OVdBN15VSD/1LguY+qgoWgz1d5TL61GDEGSq5vrF5evyn9yC0alz
-	 d38pF8v025x+Zk3sPvbEjbFox2+DLH95Svb5Fqr2aYgNxdRmc6UxcAWigA2m5/PxmdfW1
-	 gmoQ8jN4WBfyDsrJIFkCRo+oy7aW/8lEATEqRYFU+/KGLCbYk8466VJ5ztLjEHdngcA==
+	bh=LbY9V/81If/SZQvgP44LnN6nmCdX7/1wxcVeEdQAbFg=;
+	b=4WgqRYG/2s863uguHFRzU5F6wuwQTHjS4lqDHoEepRw0uA6cdTTshyyg1ppuBL24V9cG
+	 z/8vCak4h6v2BCVvZu+bvM6Wh/S5afo/BpwtyDp0G/CzLe2eNFZvpgPH6TmISoTr+4iEi
+	 lPh5XvRNmpDrMjg7vv0GeVWTl1Sy58G2zAWgfYo85p4Q09Meu7/a1PJGCbOlYM3U+5vzh
+	 txRBEWxe5ycVUkOiQ7d1e7QbdZQXseEZMmb5ULfkuxVSSsSmp8CI6phYy5UJqUNWuAk3f
+	 9dIGKdrhHHWS6TaY4/TIfQ7koHtpEQ7FnSjm5p8wnlKro6ijGgVKbe2F0EYxXW38OHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bz7IhjVA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vZoFvW+j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2379606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:02:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27CF606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:02:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bz7IhjVA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40C0C1F000D9;
-	Sun, 20 Dec 2026 20:02:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vZoFvW+j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C10711F000D9;
+	Sun, 20 Dec 2026 20:02:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797796970;
-	bh=ZIWE1PCg0g7Vf8UDkBv0PEGzIowoBBY5Tvytf6sOGhc=;
+	s=korg; t=1797796973;
+	bh=LbY9V/81If/SZQvgP44LnN6nmCdX7/1wxcVeEdQAbFg=;
 	h=Subject:To:Cc:From:Date;
-	b=Bz7IhjVAW2hMC2rhRDtq0tlt7rJwo6g9a5Z1ivpFQGClHKQJlLKHwDTtv8cbgTSqP
-	 kKSBm16pA8J71HfYTzs7DJA/swJfiN6TVyuZZ1bTSc2h7HLML4s+jZ4yNKSlYEyBDB
-	 OiAcXq6EBgWmqzHMeYwtCOACa/nvzdHJag0jTzbg=
-Subject: FAILED: patch "[PATCH] KVM: arm64: Do not free split_page_cache in" failed to apply to 6.6-stable tree
+	b=vZoFvW+j7+/dOi+SjZ+MYu+cLmTJxowPFGQYp8aEsH90G1XMeLqEgCvO+GIEJ/xqf
+	 3FxVXeq3HBPGfYNaPhMI3mn9H4GoFGc9mOd4kzIoYYFImVimlrNC1zo18YnbnqjDuO
+	 3sXizf71pS3/6mS2f/9Myo5GUVsyJ7YCLl11RrK4=
+Subject: FAILED: patch "[PATCH] KVM: arm64: Do not free split_page_cache in" failed to apply to 6.12-stable tree
 To: aashish@aashishsharma.net,maz@kernel.org,weilin.chang@arm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Sun, 20 Dec 2026 20:55:03 +0100
-Message-ID: <2026122003-mystify-atop-47f3@gregkh>
+Message-ID: <2026122003-deviator-hungry-d675@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 69d2d6dede2d6e424c58d74031a2680994374b73
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122003-mystify-atop-47f3@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122003-deviator-hungry-d675@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 thanks,
 
