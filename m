@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785467;
-	b=Qc14JHvUhI6/i5x9ebWBQBDX5fxnt9I/pCLR6taXIukyhyTdKZbZOPFDIA6K6ctTnbp8
-	 sq1pr2M8rSTUSPA/jAotJegLhTeTbmmXrVUL3ip/Axv267WpGRQh8Jh3qI+iBtE57m+cI
-	 7IZVniixz6gRS4VeX7P8KbnAR/D+Mo9TQ6vK4xDajMw+IvIf94u4VCBmSPG4uzJg6fO+8
-	 6mYj3AQe6FC5rnPs477T8e70Qe0FxHw7+y5d8dp+hKnlh1f0P47zoE8cVUwEJE/UNNjHw
-	 zqplKfCyMq7aP2p4oXEVhmTQdkdQIjaIlzEWHvBN7DDY7YoJHfFWbDYzoWumgvPnSMw==
+	t=1797785470;
+	b=GuaVJjc54HCkS/zma7aimdwVcUKOadDKxBcdkO1vkjcMEzXl8hLZJA4h70FpHebOMGOb
+	 go9o5dPTUWu13ftnrmvIviZbWS9nrnFLgRL7eJCOA66PapGgpPfo6LuGOulgvKwWXVlAl
+	 tALiUyxUVeRjsJ9IFKA8OO4SIxfM7KpBOxDSLrDK+9TzGp8IdEUBP/rJg1tlVNslzYO2r
+	 5O0Wynp1QBKpZcezQqzyiVxRGeK8FxQhI4OdUCGeSuUFY4Ix1/o+g+xjvWOV6saaWYFWL
+	 O9r7ddpJG5rzcPRb/34dhyVBpBJxe/sqWXU/AyYKzff16YwwMNf4pG8pvVu2TKKXh6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785470;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iC2bnIgISz+fPJh79Yh2zlJyW51/QetBLwp4Lng/gYQ=;
-	b=ZsjS3SZB7Laa/Z/uY4VIJN+BoIFZW6zT0tLeva3+2s+lX9ZM3XyGWUTQGpJHFJix7+f5
-	 hrLK5P0CM3WjwZrAbKRw68wgKhLWyk6fFH6+/FOyItYtd5exl7Znevm+hmjyvzyH6YLBM
-	 yilBt4m8BgXq9mUzjL/my+nJckOf7VkPubbuzU7lCyiBFkZ3CqRjqzRT5HCHSKzv5phz5
-	 Ml7UkkBNPPXU2OakcfpgsgTRkmUYLonid4zX+C9rloRVOjTy2vDnrMJpWqsgpc4p6PMXK
-	 Mu72uH/NVx9JmQ+UAETE1KI75Qgvh/OE6P/9uUne8a1p3ZujdiZU5RKNmArkwGzq+bw==
+	bh=JaQ9zNoLcbj564JT/ajeRNpEI29+XaO3XbKpEuUB8l4=;
+	b=xt77/dWaFZ1utbxqpMH/UK99vJaQuKIHp80QYQBECirRAJaztgD2PwJYg07JkvGBcDFO
+	 oqNpHJkbkhruGaJN95Pfa5Sj4651CnDxl1KJ4IFKW7r+8orR05AqlXVF7RfoPOGVJcTkU
+	 ll+OkHeciJ7mVhBFZHOzZXFWOWY/P7+YarvewiqxPyGdsQP7UBZzVV2AgeHhqXGKrNqrS
+	 Zthi1RISqvG38XBx/H4MYOEU1vA7aze7Gwz8f6IAIzlLODMui5Sjs/3j5QodREFpq1X0t
+	 Y9dRZW61+rglUuccfESU24T+UOceFyMTo42V6Zg/f0xJRPmLQNIbXEal168B+t1YuuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rBpxiR4S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NeUV9EcP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B94606A33D
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:51:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8105C606A325
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:51:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rBpxiR4S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 329B91F000DB;
-	Sun, 20 Dec 2026 16:51:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NeUV9EcP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6DAE1F000DA;
+	Sun, 20 Dec 2026 16:51:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785467;
-	bh=iC2bnIgISz+fPJh79Yh2zlJyW51/QetBLwp4Lng/gYQ=;
+	s=korg; t=1797785470;
+	bh=JaQ9zNoLcbj564JT/ajeRNpEI29+XaO3XbKpEuUB8l4=;
 	h=Subject:To:Cc:From:Date;
-	b=rBpxiR4SCnBBcdDwlGmKM3yBVVR5wbmDVjFCMpNfbfirTo1VmSSn8JBVTfT/pgslx
-	 7IIAVbplWs+rxcMkiHbjM7YT++z8PS6SeJg7ZonmyINr47BiJBUNgRzd+ovwfblH/b
-	 AUExXjUpnonOed/Q6WI/KkYdTdSIM4PRi0tgJ49k=
-Subject: FAILED: patch "[PATCH] pmdomain: ti: Unregister TI SCI power domains on removal" failed to apply to 6.6-stable tree
+	b=NeUV9EcP2CbcjOdoeyWzo36dvSIOY3I2+LwM+XayQRbFqgP9SPPjZkvCbcSMaaxTa
+	 4g4NGopPghcJqOcpqMk7/PcQofngVJgfkfb6Pp8O6eTS/b4hpQiR/2xuTuyvFoqpNE
+	 al5TTFu+MxtPYl6zDquNkLFtEWs2AD829YuPVHVQ=
+Subject: FAILED: patch "[PATCH] pmdomain: ti: Unregister TI SCI power domains on removal" failed to apply to 6.1-stable tree
 To: 202300460064@mail.sdu.edu.cn,ulfh@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Sun, 20 Dec 2026 17:48:03 +0100
-Message-ID: <2026122003-stinging-radiation-1bed@gregkh>
+Message-ID: <2026122003-attach-scrubbed-dae2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x c98b3663acd34ecda3c1e983932b43750d129be5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122003-stinging-radiation-1bed@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122003-attach-scrubbed-dae2@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
