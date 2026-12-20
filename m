@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797786624;
-	b=R06Dmne7zEsoDlo+jtv4/S7son/Pf1qJ42W13fG/meJsCNHWgsSTA93upy7saVfNM7Lh
-	 Ynq3JUoO2cK32V49SgG8RwfaocvNMibB7DKhg7LO6tmeIyAUDNmU6750Mtnz9jSOBWz8h
-	 HF2yZSmPGEzGIGDfKSs2ep6t4W4IsrQTWuOVSUjAkJUnoCB30xzLQMpzxRCyjz9lj32jv
-	 Fd0T7AfNuzr4ekRZZlfXdtQxN+fUGH2YjOd6P1cG/qnOxPpUDtBDpOvHxGt1eDjgTsdIZ
-	 zwmL4zJXtDS0Rjg9551+5NDW4duj8W7guhyhU6slo+5/VyWAYaW342zNHVjtYuA0czw==
+	t=1797786627;
+	b=FDfpN7zzIu31jaCYygN50RiPrMyGeA58Rehe0PNxw/gclheLBS31WekQli/MBfSRHPOD
+	 +j0vHr/23XJT0F+SgRWFtP4IZvOl+Fb5ydwZEZ7MpdPR9YgZYEMBqH2/2ZMXWiTb5R3gU
+	 vxLzCqidCtd9n5NalX7eB+P+mEIxHX04I7Bp7t5YmiuCpnjx8DRcaKTC2J578SEXz2Hyp
+	 BHN0Q4Mv8i3qQ5OhujXk/ARe/1XxxeYMdIfpRllsZKvAYdXkTny8VLb4OafEo9BXdG3+v
+	 xwoiysAqcIVcM9b1Lx55fPyFo20Do4utc0o0qw6cdLGLu8BmmsOYRArvrTC3Ql2gxqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786627;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SBBPjC+sgcvUcUWG/J6d8rrNjFpieYlcFKpIk65R9hU=;
-	b=L9KAtHsvKGHyNALG8WbwqC6fi7+rvSPEHq6cfbLiwhLTsX7CH7FX4MxRjIW9wlzv+08W
-	 LDO7D+WTCeCRZX7b/6qZTl1epduC0Gt9Mpiqz0+E1wrbnES9RF0cR6ZQLJvrsxUx3CYwQ
-	 wMKUK9OH39Faw8vwDYCb16N5cCTqAXGzUqVPOrG1U66TLuZMNw8HkywJ3mgxxXKvLl0sk
-	 kTynksU1VHfP2pJLrnLKHDNFA37BIOQHiVjCQsmYAfrkuDlqMvZTU/X2a4lYFTH/BcllR
-	 2WU1CyBu3TfG51pyIxO7C4YQfRvgnjVoc5peFNbN6guEkqg2t8gVTUsh1FRwkCHBYFQ==
+	bh=LCa7YxrG1dgxfX6ld5JV9/lm7OrqqpzwTP6GonM8u5w=;
+	b=L0kJp4NxDXC7HmTKiwEdMcIYIMTFlPJCH9an1XYWjfRDo/rE0zV2fYumf7nGBO8ViDLi
+	 sMWRTnQENAM131EJ319Mw95mxuWa7251zLPGgBrNvsgv8N9P5JLBGU1wa2nIoH/AHj9YF
+	 Pf2wTfberk4lPqUXTyb9eqhEXUhdOy3K2H1nKmKqjKlZ4MUXzmdFUMVDLjWb6xRjaxJYr
+	 20nUVPiXKbgrxf4SshoauEgQDa3DdA5zBnIAwsHjGhWfahAZv3aD3mWdpeAoICLHPg4FA
+	 o3HN0IKCUJYDKGZcdkJPVyXW5CzkKdSlC3Qaw4q9tVnaDWzJYZ4MvztC4zyL6kuvYYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="O/vkC6Nt";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kyUqqrIW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD103606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:10:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACAF606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:10:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O/vkC6Nt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A8F21F000D9;
-	Sun, 20 Dec 2026 17:10:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kyUqqrIW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB1331F000D9;
+	Sun, 20 Dec 2026 17:10:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797786624;
-	bh=SBBPjC+sgcvUcUWG/J6d8rrNjFpieYlcFKpIk65R9hU=;
+	s=korg; t=1797786627;
+	bh=LCa7YxrG1dgxfX6ld5JV9/lm7OrqqpzwTP6GonM8u5w=;
 	h=Subject:To:Cc:From:Date;
-	b=O/vkC6Nt3+MkwtKBIEVX+OyBKDwAQ3oFclq8ORGNGuttUJgjddvjn9VQfj52qQRpj
-	 HzQaoS23sTwkYvBIy3y1skytbsox77f7AhM0RYZzkn4jJdLstJZSEEjXdPTuKFoWj8
-	 tju001f7mN0B8U4yMBWjnlnAjoTRWKdiRilxhN6Q=
-Subject: FAILED: patch "[PATCH] drm/amd/pm: fix hwmon power1_input above 2147 W" failed to apply to 6.18-stable tree
+	b=kyUqqrIWfLUR9SrXz/hS+4FiGnqBKgna5eWI14ZSOxDmFxqwxwtSlOFKvvmUrkhgC
+	 /YkJGvhf2kmmCSq+Nfv+gyXG7LrTBiGqRnQ54a9sOfr2zbgFXkE1aXHVlsXbkp5lXY
+	 ml0+AdBkcKUYlCjQhvKGwqyxUomiaWUF+kONZRRY=
+Subject: FAILED: patch "[PATCH] drm/amd/pm: fix hwmon power1_input above 2147 W" failed to apply to 6.6-stable tree
 To: asad.kamal@amd.com,alexander.deucher@amd.com,lijo.lazar@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 18:08:07 +0100
-Message-ID: <2026122007-headset-upchuck-c78d@gregkh>
+Date: Sun, 20 Dec 2026 18:08:08 +0100
+Message-ID: <2026122008-unshaved-relight-77d9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 8960ebedbee908a08dc1bf4484447423bc96e745
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122007-headset-upchuck-c78d@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122008-unshaved-relight-77d9@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
