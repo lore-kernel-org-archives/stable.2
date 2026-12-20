@@ -1,58 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797733151;
-	b=4L0lOiZDmECdxJMOBaqL/sPivbT19h5UFWoB+Cksae0rT7MIkot5N8Kp0V7qKHldl4g5
-	 1KV4umIxy2ILvZoiq8xgSsC2FYsnAJG+UBSSVfTkOrh3u3PLAC22sy63sz+jHSurOtPhb
-	 p7i+dA+naWK6ajAtX/CYiKXasUXcnjoMwVV/huAjL5XUIzPs/gd7f00vbsMe9kp9ywzfD
-	 sBaNircISvOBWSBnHPfSmOb27pCFfR5RUr5rL7cBKeA9aFTtgU8lkUVylZ7D+IZGRRMMS
-	 66+BhBO09OfLnuOUa9AYeMgP0RcYqn24VmY+EjI0/MlfkL4xhfaYtUqG3mZWVOWC5RA==
+	b=O76vuUDYZg3FKnxtk3tJIGw3YDRntPyeGS8wxmMoZaeNEY//srvSsu/CSkn25R8Oh8hy
+	 +OiBnQWL4EiDHplT9StBDGlVHcbEfaANGExUuRJOnh+vCtklWYYv0dLAPuZIfIuV66vrE
+	 sRPjvDnYrL5UOLV2CrbSItHGn4YZ7cCCnvVrwfeLXivQOvjKHUNIqIdPRN2zHe2i8QdS2
+	 qVK5uih0uasTndhn8Rp/SD2rbkWpLaCqFUEbfbtfHU/sh9fnsQZiSWEbfYGEGPhMLSIXA
+	 aRKfvDOQgIK0UBecGY2lC/zk5kd6j2etjveNpy4HpCR0QkHasPQodfiwoY76K3Gf1xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797733151;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SnARYG6T3NpGUjbD/WiFshQB9OemXn2k+zV7TLJTZrQ=;
-	b=mBwaGjedwSD/jHqQ0REI8yVompHQlIKNBiOj9fcyghW/mftlTMu50nK5+b4LGiwiBU09
-	 VHPOayvvzNQo9EvtvVI8RNSgKgewuAjT9VCB3A/tCAnq7ZzV4SX0ib8UIMvNMXKghYEpO
-	 pxZ6B0pEdPmHSoC+Lr0/nu3tQW6EuZ39PQhn2bU7FwXIx8bvyL5W1YM4kqWGb9VFR58Ge
-	 ZlWRxCpYwpf1W+NM75dD+A/BZcFjDpufRMjoVREnwMxVg84XGACYHyByh+jr36s0HuU2w
-	 jq+X5Z2x1kI8cQKZuUhK5VBqFLY9tYljBRa4QbetA/8ebdtX0yXdDilcbbTWXDer4WQ==
+	bh=BP5WffrjJBtJF+qH81OgWDF5S0A5Qn9wG+rnMiNE9Zs=;
+	b=24KabKe8ZSeN56rMoIPeVYEPrilFBdN+sKYZxO1wCJ1mBFSVZ8C/FPgw4nRM9CJegjCi
+	 IbSo3kj551rQZKHYdyfO9vwgMBTccWckZUvHQ7yCHIX0ur+eG1bD/+qzSv447hH0UCD3F
+	 uboxruH77ZSicGyY67oUQHXUcRzzTvxW4caW2qUhnY7Dfm8IBWFo5fiAEj7dmWy4CAaE8
+	 Wlv+1eMzpvhYLfFVG9uNVC7mKdBCeaDmkxAxNXBTAjHgdogX1ZZynuYluP6W60tii0lRk
+	 V3JuhrkP8cyMzND2voVhS5b0F6nR2RT9733iXyqdqkgdJPAmWxZeW3F4YpfwXHKg16A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqDJwATc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WMp/9sb2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15633606A332;
-	Sun, 20 Dec 2026 02:19:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6A8606A332
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 02:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QqDJwATc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1271F000DB;
-	Sun, 20 Dec 2026 02:19:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WMp/9sb2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 314961F000D9;
+	Sun, 20 Dec 2026 02:19:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733150;
-	bh=SnARYG6T3NpGUjbD/WiFshQB9OemXn2k+zV7TLJTZrQ=;
+	s=k20260515; t=1797733151;
+	bh=BP5WffrjJBtJF+qH81OgWDF5S0A5Qn9wG+rnMiNE9Zs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QqDJwATccfjBpfHBIP3ekj1VqjdAmuAoyXaB0fZwd9aZm+HNtSRUrqSblVbs7dsl1
-	 PHGiUaQGDUw1tFpl9QHBu7+Q7p/f4JSEuiG8eknJxusy3RsdJfb+aDvc2TnyuRK04B
-	 NgjqBVaRW0ZZPGMOOyrmhg1Mtg1k+kssWWr+Q1+moQPT9e9TO0yoY2kEYd5B33O8Kk
-	 SSpI66N++wnRG8sWSTQgKR146Ji8KVWNdI+2Tzbd6jpNEcLqYart0EnoiMEi9H34U9
-	 LYByeQIJ3JUMPSuRddYZ9jGMIQj6xohUNYdX4G7Y5bvlQ540xlSCrvFoxuGR8g155f
-	 OUdklnhp8A6Sg==
+	b=WMp/9sb2aKbkM/BvfwY501P8wGV2HswNhKy+h1GEcu1LKr7D4Mc/SrCJmfciZGcgu
+	 XBTdgVHpZ4Ani/PUuO8MuAOJijFmqIxe+d32DcaSyjqhh2D5dQXouQx5SAB4XitYZF
+	 mKGayPSPY1v8IrhTHSfe9De1WiT/wDeXecmQY9xfo1Ar+n40yXs/Qy+f3zqQipfw5W
+	 jcOKtbURC6fp3r2DSiDz7fYm9sNTDcMEMbAEO0g6hYmt2k9XEppilFp9n4mQ3Uoc8p
+	 ZvJ4Z6mVUMBKZSV/gU6+3BK5RdWWYoDZkkU2+qi1ZQyuCYUPVizcH0HSUeIFCzHxGJ
+	 FWVHR2JcmmOew==
 From: Sasha Levin <sashal@kernel.org>
-To: sashiko-reviews@lists.linux.dev
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	linux-sound@vger.kernel.org,
-	broonie@kernel.org,
-	Vijendar.Mukunda@amd.com,
-	stable@vger.kernel.org,
-	=?UTF-8?q?=D0=93=D0=B5=D0=BE=D1=80=D0=B3=D1=96=D0=B9=20=D0=AF=D0=BA=D0=BE=D0=B2=D0=B5=D0=BD=D0=BA=D0=BE?= <realbloodik@gmail.com>
-Subject: Re: [PATCH] ASoC: amd: yc: Add DMI quirk for HP 255R G10
-Date: Sat, 19 Dec 2026 21:18:37 -0500
-Message-ID: <2026-12-19-1-daily-reply-0024@kernel.org>
+	werdy27 <werdy77@gmail.com>
+Subject: Re: [PATCH 6.18 0/2] drm/amdgpu/gfx9: deactivate all compute HQDs before MODE2 on APUs
+Date: Sat, 19 Dec 2026 21:18:38 -0500
+Message-ID: <2026-12-19-1-daily-reply-0025@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAJP3crWEd20zk4uaEZy+yBbeMdvOG89x+Wxzwbudz2Ze5yfH6A@mail.gmail.com>
-References: <CAJP3crWEd20zk4uaEZy+yBbeMdvOG89x+Wxzwbudz2Ze5yfH6A@mail.gmail.com>
+In-Reply-To: <74A69D12-A084-4A32-AF0C-016610E07884@gmail.com>
+References: <74A69D12-A084-4A32-AF0C-016610E07884@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,12 +60,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 19, 2026 at 07:11:04AM +0000, Heorhii Yakovenko wrote:
-> As that commit was merged without Cc: stable, it would be nice to
-> have it backported: on 7.0 the internal DMIC of this laptop does
-> not work without it.
+On Sat, Dec 19, 2026 at 11:03:39AM +0000, werdy27 wrote:
+> These two commits are in mainline but not in any stable tree, and gfx9
+> APUs (tested on an Aoostar WTR Pro with AMD Ryzen 7 5825U, Barcelo, pci
+> id 1002:15E7, gfx_v9_0) keep wedging KFD after a MODE2 GPU reset without
+> them:
+>
+>   851fb23c38be drm/amdgpu/gfx9: deactivate all compute HQDs before MODE2 on APUs
+>   6aa8bc0cd6f3 drm/amdgpu/gfx9: deactivate the KIQ before MODE2 on APUs
 
-Queued for 6.18, 6.12, 6.6 and 6.1, thanks.
+Queued both for 6.18, thanks. I took them from mainline, so there is no
+need to resend. 7.3 already has them queued.
 
 -- 
 Thanks,
