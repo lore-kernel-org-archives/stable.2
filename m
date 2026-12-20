@@ -1,59 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797759275;
-	b=fFNXp5Uuwx2j/aHGuQp4KgdcBBOPMoocd8XcO3NKVrJmOGSEAna8FrO+gRjXbSnFTYMh
-	 UH48G5d22OVinG5ZtvLUDa/mJ0dPjM7dLyi6ZNPIfDqIXP770WIyE3VD203b1EkvMHZjZ
-	 CGVJpzMUIF5E+H+MmzIgrZyUiZv/NS8lTW3FNwIyLpGLrYKKIw5poXeDjlP1F/vJToum7
-	 agjO3CarGWuftGSDJ4YsmqnWsKkgou0kgWkL1U0CveuIMJ3kDodYPddtEvMgdhxR4kNxa
-	 vcfYjYREcKxEaVZGF64P1rza057UoMeWgAuAPACbrRZK6Y2jmd46Vrx5T6ml6Td7kAg==
+	t=1797759326;
+	b=bpoSN9pdOyRJzVkC39q1WztY7LPuxCAupzMpfT5dAkxHDLA1eXaz0RczZPJDa/DdFJOj
+	 yuZ0P1/Z4wa/q6JH1hxHdlzfSJZwoi1fMy+2HDre3C47hnbS4H0DTBAcSWBFRPQO2xVnS
+	 fqQOaru0kKd0vsoIKu/oy0NXUU3zyeT9bs1SUJDMveLOzQGMMRtzj8kenxnrN7UDtGKq8
+	 0LclAsg1SzUtnZuOCsoy+wF/oVJdTUL3eGYQ1MwZgKGaAeH8RiTqKvvrSOjdVbKBSOvwb
+	 EehIPOnp1vFRUUc9gMtWAoxHRKA/y6iUAH0I38EEyq4Af70ODhatw2m6EL0KB04cJRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797759275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797759326;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=q2CqYOagPgzTolBRzFduDMmUURKvpg27Vaq8qUlp4wQ=;
-	b=0sSlXJOzAd38u6crqajUIMYjX+uVopzm+Yd60nhv/IZRDHkwWjUmiLelAS36AFfXGtB0
-	 OT7k5YHheCgXZl2Q6+Gkt/qp4sq1IkiSZ1akeK52FM3F5Lr3Z+bZtAGtzFaJ0XjQLErET
-	 COyzAAdBDq6lOZTgWrz50IpLfIgv8/CBvRKnvSpdrK8I5vbmmfTG/yc5LkUkfpba7ADPL
-	 fB1W8TgS4dWPLzzSrDaQ48/lVugcZcEwOzAPQM8lrnQDlkWzF8pdo8Lq/l08aarLzE+yl
-	 Rdem2c8WOE+oKrJyavZtUixbp2HmgI9dOK0ovd5GUPofYLhkn+2kaFQvhWr3g/8tMPA==
+	bh=XsL62U9q0DsMGYRDmHnQLU4/gE6m/MUEDj6BHlaR6bI=;
+	b=NDuy/zUQB5pFe2OzDbLWUXirTszLrmSjvfJaFY4eLOFBchOh3M77fiK3yOa7Oh2MZVfN
+	 4foJXK4IdUmCJLLCO578Wd2Za+Bo5HBK5wUqKDhKQTgPz0Bb83Kle4sc7U9Y+FzCH24dA
+	 i9cfQiHDoWmz/AC8hcsZ8BgG0HztsNDzF+l+h9h0hMOT/UFMhjHZqdVG1TI2eQKvLhSKS
+	 BlreFOtW9Z78oDzPY7Vs1ZmssHrbnisZN6rt8Cbpcplr2AceM2bsQeoG5jlTBnb0JGAJ6
+	 X0nELIl1+kz2F1PfMP/0DAwtMMT2mYzvusu6gw78a7Ni9h016dyBXSajECDli6VFSjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P6KqpAHY;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Nrw8tPm+;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62AAB606A31A;
-	Sun, 20 Dec 2026 09:34:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62AAB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7C8606A31A;
+	Sun, 20 Dec 2026 09:35:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F7C8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P6KqpAHY
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Nrw8tPm+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=q2
-	CqYOagPgzTolBRzFduDMmUURKvpg27Vaq8qUlp4wQ=; b=P6KqpAHY30KmEdG0dg
-	w/xlko97AG79/xSbJNXPyn88Q5VzPww/8qbwectKR1HgrWWuxlPspm/kipEA3upm
-	fpPEhmbeDLx2atEhK7Rd0+vk3udU41rO1jxm3lewZj16oQMy3TANZY36fn4XRPJS
-	vg0L1eg5aSpVG7oyaluIYGg+8=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Xs
+	L62U9q0DsMGYRDmHnQLU4/gE6m/MUEDj6BHlaR6bI=; b=Nrw8tPm+DbgEx+b9xQ
+	kaDj0c3mHW75z1IQPbSt80nThOZpvBlhh+OOLOrivQPOqsmALjcZz3bhQshXqNFY
+	YdlCiBhSmpAQ8VfDjos1mXZJZCZ5v7nYAnUG1FPzXxSMCHTcVu9I9zxJ/emKi8Yq
+	HpCdXtCl3TgseO+VGX3y3c4Sk=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wCXhjgOoSdrPqIUQQ--.35205S2;
-	Sun, 20 Dec 2026 17:34:07 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wAX3cwjoSdrmOsKPw--.1477S2;
+	Sun, 20 Dec 2026 17:34:28 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-renesas-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Sean Paul <sean@poorly.run>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
 	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] clk: renesas: r9a06g032: store NULL on fixed-factor registration error
-Date: Sun, 20 Dec 2026 17:34:06 +0800
-Message-ID: <20261220093406.183318-1-zihengw03@163.com>
+Subject: [PATCH] drm/msm/a5xx: NULL hlsqregs after crashdumper free
+Date: Sun, 20 Dec 2026 17:34:27 +0800
+Message-ID: <20261220093427.183398-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -65,55 +72,44 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCXhjgOoSdrPqIUQQ--.35205S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw1DWF17Zr1UKw4fCry8Krg_yoW8AFy5pF
-	4DGr4Yyr1jq3yUua10qa18ZF9Yk3Z7KFWUury8tw1xur1DuF97XF4SqFyFyF98ArZ5A3yj
-	va1qgw48uF4DZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UAl1PUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q8QYGsnoQ+MNAAA3I
+X-CM-TRANSID:_____wAX3cwjoSdrmOsKPw--.1477S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw1kKrWkCF4DCF1UXFy7KFg_yoW8JF43pF
+	4DKayIkr48Aw1Sgw47XF1I9FyUCa43AFWI9rW8J3sxuF45ZFy5Cr98Z343Kry5ZFW8Cr1a
+	yr97J39xuFWYkwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UgqXLUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QQWZmsnoSSOggAA3c
 
-r9a06g032_clocks_probe() stores each registered clock in
-clocks->data.clks[] and later looks up parent names via
-__clk_get_name(), which returns NULL only for a NULL pointer and
-dereferences ERR_PTR values. The four driver helpers
-r9a06g032_register_{gate,div,bitsel,dualgate}() all convert
-registration failures to NULL, whereas clk_register_fixed_factor()
-(K_FFC) returns an ERR_PTR.
+a5xx_gpu_state_get_hlsq_regs() allocates a5xx_state->hlsqregs and, if
+a5xx_crashdumper_run() fails, frees the buffer without clearing the
+pointer. a5xx_show() then treats the dangling pointer as valid, and
+a5xx_gpu_state_destroy() frees it again.
 
-The first entries in r9a06g032_clocks[] (CLKOUT_D10, CLKOUT_D16, etc.)
-are K_FFC clocks referenced as parents by later descriptors. If
-clk_register_fixed_factor() fails, the stored ERR_PTR is dereferenced
-by __clk_get_name() on a subsequent iteration.
+Set hlsqregs to NULL after the error-path kfree().
 
-Convert IS_ERR(clk) to NULL in the K_FFC branch to match the four
-sibling helpers without returning early and leaking previously
-registered non-devm clocks.
-
-Fixes: 4c3d88526eba ("clk: renesas: Renesas R9A06G032 clock driver")
+Fixes: 50f8d21863b9 ("drm/msm/adreno: Add a5xx specific registers for the GPU state")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
 Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
 not tested on real hardware.
 
- drivers/clk/renesas/r9a06g032-clocks.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas/r9a06g032-clocks.c
-index 871a915c2..51abb609f 100644
---- a/drivers/clk/renesas/r9a06g032-clocks.c
-+++ b/drivers/clk/renesas/r9a06g032-clocks.c
-@@ -1364,6 +1364,8 @@ static int __init r9a06g032_clocks_probe(struct platform_device *pdev)
- 							parent_name, 0,
- 							d->ffc.mul,
- 							d->ffc.div);
-+			if (IS_ERR(clk))
-+				clk = NULL;
- 			break;
- 		case K_GATE:
- 			clk = r9a06g032_register_gate(clocks, parent_name, d);
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+index 4af6501ef463..548bb6c61e77 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+@@ -1563,6 +1563,7 @@ static void a5xx_gpu_state_get_hlsq_regs(struct msm_gpu *gpu,
+ 
+ 	if (a5xx_crashdumper_run(gpu, &dumper)) {
+ 		kfree(a5xx_state->hlsqregs);
++		a5xx_state->hlsqregs = NULL;
+ 		msm_gem_kernel_put(dumper.bo, gpu->vm);
+ 		return;
+ 	}
 -- 
-2.43.0
+2.54.0 (Apple Git-157)
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
 
