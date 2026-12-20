@@ -1,62 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797763204;
-	b=dUVtEujZxd7g5iLJUHtnCkdMqIZlRtlih2WfaqHlEzzuVQFz/SDosBagB8og7l3siK0R
-	 c7r+p4r1FOqH1p2kx1CRckiuWQzkZ364Lew3G7LgvNEXhAmRUPc3CEq0JLTSFsDtu5W4t
-	 mf5CPp1mRTEgnc872lU7yiX7/YXmjIEhQ7lJb+kNCMiZ7ong3cjqMJhRuiLKzmDUfMHDs
-	 2VpleAJNFqBfElYIOQdJa7WRxa3w+Derjr/iaLCqrwQUEKXZE7pmKNSg/BOYbKs4WxwSi
-	 8IEt5VQkI18hkexDf5iXcGYQ33NsAxBZdPHzreUJGDEahJBJfNapMfCpFEEObKeuV2A==
+	t=1797764367;
+	b=m9M4dvMG8EzEsjVmzMKJeR49Jpf1lKj5JCIZlb39aPVcSiJ5NIOSTImswo+sglMlmuh6
+	 CH4d1Kj1XYo6FwsTnSobS9HoGBb6kF4skTu8tx5wVTgkj2OS3HmoYA2aamFwMwKmpF0+s
+	 NvyUWpNSUNuTqE45gBkiL47AJVPb51IpRMXaFc2j6Zaw2VxZHcabYr334CT/D8CZ2JY7z
+	 +ZSY7uqSChW88MiXVswLTIMbl51Xfs4EAlcruYMC2Kv851cMYVXhzF6DLobn3EUrpdVvN
+	 uATLJWPzTehUgFnJQ7PBRizKZIuEhmjHah1Ecq+FjIznhlxlFAQTMz43/dPRD9ZmQxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797763204;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=wQLpuAWzcUnCq4og5g7aIpmn5JmLbsbjnLGu0LZ9V5U=;
-	b=DX5N9WW4rKuojKHTK+ttOLKAb1WDhUDg9SUloJIz/H66rZSeOo5jGig8qqNgPP4/4YhM
-	 ZNayKXSxOocLRIFl7o5LRdgq+eRpfYZE7elCIEGflbYOtrX9suuhNGI7KBKNmccAmwWlo
-	 33GS4b2Rh61x4fZlrJP4c0+ZR647hOtDQY9o7Z0KIUJLLYWzXJRb+avJnny7fscw52aVN
-	 Vq2T2umF1UTvh8GRKiXZ7kKP0RtYQ+1cx2ynwRvsj/6VV19ov4cBj9L0/g3nuiBv9ribS
-	 hyedpiZlgIGUbUMqsQVgIUz1KcLc0X34WdVr0qL5SYiLP2fMwSc6K6/l1p1flxDYOpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797764367;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=3JOdHfp5t1DPUG7+wXKWkF3Pt6OJlpfth+yK2B33kBE=;
+	b=b/b25kw8Lll/DFL9YjInRg5t83rWDkNAXPrvEStIMcDsPrGRIc/ckj+AM2N3vnPx27So
+	 UU+7vRjBaH4WBpGIREQ/vRisReyZKgm0G6QoAWBUIwv+EFdKbVZPCIEuS5fTpgFnEf0gd
+	 +8rr7ofMQd6mjfYQAsviAwfwEY6uVGE/Tf4fD80qOyDLSlTJFuyXBD/jQB/oOk4aJPKI4
+	 vStsQBcon05irpbGZwk9kebHM5utUP6PCTYdLpcnwAlYH3UiIwCkxPvQW2bJiP2kpf8YQ
+	 MkL+v0a4hISd286j61Wu22MZLMd9cDGhLXc0e2tAu1TUITq55aPxkFSWkcXcEYbNTKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bDSPUYSz;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=gAUd+d+5;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31ED7606A31A;
-	Sun, 20 Dec 2026 10:40:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31ED7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C69C7606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 10:59:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C69C7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bDSPUYSz
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=wQLpuAWzcUnCq4og5g7aIpmn5JmLbsbjnLGu0LZ9V5U=; b=bDSPUYSz0/ZT+pCCopfuVIlXe9
-	jzEuFlCg5OWnUZG0PPTY9wkmPmeXH9PHEh4adHx+2OmyGiFlTqw0O4Qz8NEm6V5WRBLiLkV0IBHo5
-	LaDpzcXDYQFNawgGyleFBJFRV+/1cvkROGBUfhBweiyBqyaPjLT+T/CGYFAtzrRFY8co=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfEKZ-006Dlo-3o; Sun, 20 Dec 2026 11:39:55 +0100
-Date: Sun, 20 Dec 2026 11:39:55 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: matt.d.place@gmail.com
-Cc: Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, Oleksij Rempel <o.rempel@pengutronix.de>,
-	Florian Fainelli <f.fainelli@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: dsa: qca: ar9331: write MDIO_CTRL lower half
- first
-Message-ID: <6fed4799-6257-4b40-9db4-e2405f86e3c5@lunn.ch>
-References: <20261219-ar9331-mdio-ctrl-v1-1-e0de10fdace7@gmail.com>
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=gAUd+d+5
+Received: from [192.168.2.219] (p57bd99da.dip0.t-ipconnect.de [87.189.153.218])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id ED47E4C2F4010F;
+	Sun, 20 Dec 2026 11:58:44 +0100 (CET)
+Message-ID: <51f27001-b8a3-44cf-a79f-0cf768b2ab52@molgen.mpg.de>
+Date: Sun, 20 Dec 2026 11:58:44 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,34 +51,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219-ar9331-mdio-ctrl-v1-1-e0de10fdace7@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/i915/cdclk: Don't WARN for a missing DPLL0
+ override bit on SKL/derivatives
+To: Ville Syrjala <ville.syrjala@linux.intel.com>
+Cc: intel-gfx@lists.freedesktop.org, stable@vger.kernel.org,
+ =?UTF-8?Q?Mateusz_Jo=C5=84czyk?= <mat.jonczyk@o2.pl>,
+ "Barry K. Nathan" <barryn@pobox.com>, Holger Raschke <hraschke@freenet.de>,
+ regressions@lists.linux.dev
+References: <20261204231720.922-1-ville.syrjala@linux.intel.com>
+ <20261207192937.23703-1-ville.syrjala@linux.intel.com>
+Content-Language: en-US
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+In-Reply-To: <20261207192937.23703-1-ville.syrjala@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1797764325; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=3JOdHfp5t1DPUG7+wXKWkF3Pt6OJlpfth+yK2B33kBE=; 
+	b=gAUd+d+5JxKDQPGLNaiPnEUl6o5+KenYQo7W0XKKdF6K5qumliBDyby/6a9ol8yTTCOy5XzqEtbb
+	b26PL9Sq5K3U+DY//bdhAubYHddPOnU6dD/NZa46bx9kYUnv9ZW7KN4JfsKnjkb1N7TahvpJdM/NJb
+	NmVy9gAeT5ZV/x6x8nXxVOMU343hDBRUwGgDkUsSN6Rj4fglJO+G3d4GGuArv/rZ+2xpjTcu3OmX2Q
+	EruCP0sBlzIQcWnpTdb70sR3fq5D74nysUlCPWCtI+PIWYPFKTbZQuCj8mwzxcFBZnXHbesOsR1QF4
+	eWUAfTMpFpYqa1vZcwZTaZ3yK9JzN+Pw==
 
-On Sat, Dec 19, 2026 at 09:37:02PM -0500, Matt Place via B4 Relay wrote:
-> From: Matt Place <matt.d.place@gmail.com>
+[Cc: +regressions@]
+
+Dear Ville,
+
+
+Thank you for the patch.
+
+Am 07.12.26 um 20:29 schrieb Ville Syrjala:
+> From: Ville Syrjälä <ville.syrjala@linux.intel.com>
 > 
-> Commit d1a58c013a58 ("net: dsa: qca: ar9331: reorder MDIO write
-> sequence") made ar9331_mdio_write() write the upper 16 bits of every
-> 32-bit register before the lower 16 bits. That is right for registers
-> with the trigger bit in the lower half, such as the forwarding database
-> ones it was written for.
-> 
-> AR9331_SW_REG_MDIO_CTRL is the opposite: its trigger,
-> AR9331_SW_MDIO_CTRL_BUSY (bit 31), is in the upper half and the PHY
-> data is in the lower half.
+> Apparently most (all?) SKL/derivative systems come back from
+> S3 with DPLL0 enabled and locked but without the override bit
+> being set.
 
-ar9331.c:#define AR9331_SW_MDIO_CTRL_BUSY		BIT(31)
-qca8k.h:#define   QCA8K_MIB_BUSY				BIT(17)
-qca8k.h:#define   QCA8K_MDIO_MASTER_BUSY			BIT(31)
-qca8k.h:#define   QCA8K_ATU_FUNC_BUSY				BIT(31)
-qca8k.h:#define   QCA8K_VTU_FUNC1_BUSY				BIT(31)
+Also on the Dell XPS 13 9360 (Kaby Lake, 8086:5916) with system firmware 
+2.21.0. With Debian’s 7.4~rc6-1~exp1 the WARN at intel_cdclk.c:1022 
+fires on every S3 resume, 23 of 23 in one boot. 
+  
 
-I've not looked at the details, but as you say,
-AR9331_SW_MDIO_CTRL_BUSY is bit 31.
+  
+  
 
-What about these other _BUSY symbols. Does the same problem exist for
-them using BIT(31)?
+With v7.4-rc6 plus this commit (cherry-picked from drm-intel-next, 
+7e04057507ed) there was no WARN in 35 S3 resumes over two boots, one of 
+them with `intel_iommu=on,igfx_off`, and the kernel stays untainted. 
+  
 
-     Andrew
+  
+  
 
+Tested-by: Paul Menzel <pmenzel@molgen.mpg.de> # Dell XPS 13 9360
+
+[…]
+
+> Fixes: a6e9767ca2e3 ("drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitization")
+  
+  
+
+As a6e9767ca2e3 reached v7.4-rc4 as 9e7a9295c90e (tagged for stable), 
+the WARN is a regression in 7.4. Could this go through drm-intel-fixes 
+so that 7.4 does not ship with it?
+
+
+Kind regards,
+
+Paul
