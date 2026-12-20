@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787237;
-	b=x5NKlNB0E0ChbmFt0O3BBkWIiRqnMJOQX1ghIY6ggRBWtKm1gxVex5xA3t4tntbdghd2
-	 O4gHr/8KBQYEWDrw+izGg/ceF7fZuWiGw2rEZdieKDaVzwsOKBJ6MX4++WwcvQCAxTIL4
-	 SJ2THK4NpdkEpVtw/DQ+sf4hdb66+NxEG+UJuwb/M58fVE6JffHJZ+rt2jmOaD+pzRj0y
-	 bw17CgTYBtOCimm/C8+Vg7iJNAqWEcULbJdVob13GgFMXI2DpaRIwdMZ1YFXFGb9Q88nG
-	 l2xNO5lR7VxJduiSKU4DHozj+8BzLFCuDyMre1w7AP3cotUnL97Fip1VlVh8rvfdXqw==
+	t=1797787303;
+	b=yfm4TdUlu4HbbK63ud4kjPiJdPNv0Vx/KlYZQR8f+7s0DZl9+WOD0UkatE9Vnkv+DsQp
+	 GriNYCi2ItdQaTkbkPWjtvxJdBV4zk37SmOyGn4iEfmWIR/O0vZbxRRqOv6O72pWrrKtl
+	 XqoEBJxlRdOb1ymw3bfHGEYeJoGE1mVlGckzglnvva9HsgshTEk+IlrzMBf/pOArr7hZB
+	 SzmijFga6uPDNjKpZ2r2QZN81BFyLm7tc+Pkdk0Z/hn0/uXB6nIUDOXVhgINW3F3Ltg2E
+	 WBONo9TEeYP0OGbSbl3nQXCpykIfyQRVbSlUJrbtqcCtSOkCWr7YDM/PLf1ycNktjRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787303;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=f+v/5fViTa2xZpNI6DDhqFvrIpDMGM+lmBd2TXRtFps=;
-	b=tZfHJoNNhq3XJ5wxtE7Yau09Y4IoFjKSMGXL8Lqxe2pFujXVT1FP5T8EwrjYEudjwPkl
-	 +nLUjk4LiLqCYymoIhRuRCrA68CFF/6blvuKJaTSZRS4LND6t74JHiIpDvam8ym/MyAOK
-	 WY+60c+HxBvSWb+9PDtEOUm2U7XjDw9QsZXFB5PFFWGMAi+zX2L9iBj0qBAssRYRhKRQT
-	 SI+AKVqtSuzZyzyYm9IDVsLmSJVz1ZedniWbezG34BdT/kEN3+wdtnfMtXcki3pTJHfJK
-	 EpDJOW9iUBHyg//P3xkeLn4axkuIP2AchCJrEz2X9CGk+TgVUwjkJOqGkOY15JtDeVw==
+	bh=Oxbvk+ni/chxvpn1vTPZUymFRST4rM2njVxw4ccUVXU=;
+	b=gtm2LgH9tdficRJJUSq0q2P2khkQcJWHEraMBbiBkzufQ5P2hryw/IxbNNFNNTOejy4M
+	 0eFEt8nfi5GGCxq+0QikwLFh27ryqaAL5ARrtDmFg56byy2OJh7qx4FtP+ivS+CmN+dEB
+	 UiXNrMnnGbx47FnJNlTuisNXkFblTJ3cZURaYgbQaV+EA6lrrmGGj7x7xJX4HNCfDxbZI
+	 lpOzhQSweGcS7DYGvKA/EaddQzuwp5/xjpgW3FQgO8s4YCqxlrbGuocwnvSZRZVNCu32p
+	 QFx6q6ECx+TCQi41AbyDINMwk5eqGBg1Zo01pMNunDPs8y4wmGe09Jz946bKmwV4Wlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H18mVsZ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bArevQkM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478DF606A338
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE92606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:21:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H18mVsZ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AA3C1F000DA;
-	Sun, 20 Dec 2026 17:20:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bArevQkM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725C51F000D9;
+	Sun, 20 Dec 2026 17:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797787236;
-	bh=f+v/5fViTa2xZpNI6DDhqFvrIpDMGM+lmBd2TXRtFps=;
+	s=k20260515; t=1797787302;
+	bh=Oxbvk+ni/chxvpn1vTPZUymFRST4rM2njVxw4ccUVXU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H18mVsZ4Dge9B+sPwxlZb6dMFqc8Q9FL494+riNDOgKkrVdoj7hQblfPOlMdPLc8W
-	 La7YYo7fKDYUt0PWceWWImpSo5lifsmWoHiDqVQ9rpJO0esuIA9WXU2KhjnzDp6zCV
-	 /SSh++W2OT4ymonn1xX3ns8HMQ8fxBHVLT4Q44mPPUdGI1C8a7YUdbTE3VUk+j74Lv
-	 XPfvCO0q0S/CisgteMDyCV/6C+LEPkIc5IrT4zN/lQc67q2UwaoLebtJQxERITlTBV
-	 DvEFBGDSPjoBolPEB9RUSOMLMUrE8e85OsEJR6WlCyDzOxyqrNQRRqAXVSkV6wGXyV
-	 9RRXb3tzxAb3w==
+	b=bArevQkMq3V2/UPYY/S6NHQ4/Upd7ejLhO1x1atHz2ZcqTtvGTxER1eIEnecUKsAv
+	 kDS7oKrXeNbd3UzW9QEJUtQMMTXj6aoHlIxVihlbpHAh098D9nFn0pq1f18Eciv36E
+	 jSoBLb6w9zw0l9sgNFdFIWf2+ceyL/rH35+EIHePeBxpPBn5OkG1IbCqIgPYdbxVJQ
+	 CBThZ0wg3QjEgBs+uutbK2OB6bLhnmVMV8cvQOsns5v6boqkxO0p5mG8pPwoj5LqEe
+	 4+VHNF/oqpJPW3Ks0pFwrPAQP7VPKznsBdStNsn961LmpgFVulXE/kUPg9jg2qUPZm
+	 oOhl/Kz06NtrQ==
 From: Nathan Chancellor <nathan@kernel.org>
 To: gregkh@linuxfoundation.org,
 	sashal@kernel.org,
@@ -46,12 +46,12 @@ To: gregkh@linuxfoundation.org,
 Cc: n.schier@fritz.com,
 	ndesaulniers@google.com,
 	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 6.18] kbuild: Move clang's -Wunsequenced-volatile to W=2
-Date: Sun, 20 Dec 2026 10:20:29 -0700
-Message-ID: <20261220172029.3811500-1-nathan@kernel.org>
+Subject: [PATCH 6.12] kbuild: Move clang's -Wunsequenced-volatile to W=2
+Date: Sun, 20 Dec 2026 10:21:01 -0700
+Message-ID: <20261220172101.3811675-1-nathan@kernel.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026122009-scale-jogging-6f40@gregkh>
-References: <2026122009-scale-jogging-6f40@gregkh>
+In-Reply-To: <2026122010-winking-unsigned-b3d7@gregkh>
+References: <2026122010-winking-unsigned-b3d7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -120,7 +120,7 @@ Signed-off-by: Nathan Chancellor <nathan@kernel.org>
  1 file changed, 1 insertion(+)
 
 diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
-index d2d8b898fe80..cb2c4fbc4637 100644
+index f1cd2f4292db..c7ad40fc3633 100644
 --- a/scripts/Makefile.extrawarn
 +++ b/scripts/Makefile.extrawarn
 @@ -177,6 +177,7 @@ KBUILD_CFLAGS += -Wno-shift-negative-value
@@ -132,7 +132,7 @@ index d2d8b898fe80..cb2c4fbc4637 100644
  
  ifdef CONFIG_CC_IS_GCC
 
-base-commit: 359caa91964a05083003897172d71d822cf93e98
+base-commit: 013075f5de70b3c9e3d12bd3fd15e18faad91552
 -- 
 2.56.1
 
