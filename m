@@ -1,54 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797775885;
-	b=KGxmUaQ3Jq/4DlEC2lVR/BdSAefoad5JM1wgH0fbMnSD6B2XNEqU0DPQfIIX/K0Cv0WB
-	 rKyuq/0a7EN+GHUcz+0sXCntMDz5ToR+NTBP7mX4/7yO+1FkqpZo/WchylTxla/u6XYq4
-	 3Rvk8kP2AmvOYqmRAcKmTZ0qcEZUfEmRnDQ0krQzTDx760rr9+gqmZYmQAm9wwOoRK7RV
-	 cfmCT/lyxBsKzp/BRyojYCEyNCrNwqhmtVqmcZdY0XEgF2hdEZyiQSuAXUXCk1qEtLF2I
-	 Pgjxet+77orv9qGLwnqb1ZOTzEctrHUo84zC9N2BIQIGFRw/+l3u8OmGnDh9a0hLK8w==
+	t=1797776106;
+	b=0u4hN0t1HX+SpbIF3AMweSn1+Ae3kYPMAPs609N2m4+cvzF3WP3tOZ+3L8lZCkDY5PMU
+	 e8oQEMl1xxSuhju1L+cyj0nrokIgpcNMt7kt8FFwNpO9JPym+ga8vUFtQHNeQAd5+z+8J
+	 VJ8/MLAf0QR2XH3LFuX+V9aYrij27hi8mZzqGFfLttMEieFvZa+4W4ETf0SWBTcre3VVj
+	 mplj2OGQtJ6Xp5e9CODXeDwmA3lwRNtdNqiuiXwr3J5fsvwITQqPruOhGf1wPMGHpzciR
+	 upTETMeQzySfJGN2pHQ8XP8LQ0AMj5Wttdgg+H6toUb5vq7oWLyYzCBZer/bNMPqUYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775885;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=GF76AAv42xu4uh7pPP7qbjjcjjCRL9FUYBKMcKyeaAo=;
-	b=5Nv5EYownlvlrU7C/AdHynah87z2nluQA4uzk0AumpO0PYSQztoxlpSQx0ukMv8Xs55N
-	 nZDqdTyKAPOT5rVMvYgtsbdRSyAVBkpbhmcdJ3lvUzrjKAnMUPDqp5aryECwC10TQGwj6
-	 /9LkDgaA1jjfJ4u/4RZVWkNuGq31Zj6+GUwVtYhQz6DVssjPlX2n2eyUOTWhI96GYEqs+
-	 C6iUinLEDqX9RDVaIkQnInmICUT5ioHz3eKCXHP+V68qovP8qkqlx6G/1IZobohf3NysD
-	 cjXMKfHh1LCTW1y5jRwUqWe+zw8gFlV/kA8mZYCMpptHPQrYf0x6JlQmXbZbUn1LeRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776106;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=PgLEtZ2gAI5VZTR5mP+llyuOOYbCTlye2orhPJYk9AY=;
+	b=k+Q7N/NF0E9Gss+gUnQ2LJm/tzwdSuAS6A2stdW9st4fm8XhDOY4Ur4JEedVYnij5ZGW
+	 +O9N1XnibIbyvFeJhRA65zPM+LlFtfiWKVmq+pVnddxEnQUePfxDGzP/Km8aW47uvz3xL
+	 xUZUkTcdluzqUrmkohEhSvVuEB6XXUJymTHPASCSeVj3E0KBWT0LzhgePyVbHcKdJpacg
+	 XlRlHwnMKj8OIopDjkmyaNzDxV4HLI7/N0ZmJlQSmv01l+rim9tS49RbMrQMyZI3OtCEE
+	 xSchBwD4G+pG0wSS4lTfjaKeQm8sNYBLFWzaRtTdZMTgfPlVWcMeIw1b3JqMU5hIjqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Tv19cRb9;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=ohHOQPWD;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QLB8UyoM;
+	arc=none smtp.remote-ip=103.168.172.159
+Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D50606A31A;
-	Sun, 20 Dec 2026 14:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D50606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9603B606A334
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 14:15:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9603B606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Tv19cRb9
-Received: from PC-202605011814.localdomain (unknown [58.241.16.34])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7192946e0;
-	Sun, 20 Dec 2026 22:11:16 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Priyank Rathod <rathodpriyank@google.com>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	Ziwen Wang <ziwenwang@seu.edu.cn>,
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=ohHOQPWD;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=QLB8UyoM
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id C2E281400421
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 09:15:04 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Sun, 20 Dec 2026 09:15:04 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797776104;
+	 x=1797862504; bh=PgLEtZ2gAI5VZTR5mP+llyuOOYbCTlye2orhPJYk9AY=; b=
+	ohHOQPWDWIStnWg0aIKEjrwpfo64LKacgK9SWJ0gpip+BAQLFnehof4OYIp6Bc6z
+	hHlgZYoa/z2MKfIrGySygPu6oq5E42kPTEIE/z5Ssygi+kWmPI2tfjVzSO2eUzem
+	rLOH3BYccb1UipWLlQcfr1rqmN8Mz2VmyolpFy7pg1Cye1AOWwIN2dSbnSe6GVJk
+	tGM9Q74T+zFMdilaQG1OzJybyUkNvWZ9b85CvLY184wQOKMgVJNVMqt0VqNKRryi
+	CH5CHOqYDtjkCkCc0oXjRedIdJ0t2op/95Ib5YQr0NkNoxR2RvbS7dLwoFLjEVOD
+	/+2OhtC8Zk1VyaLQ4jaY2w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797776104; x=
+	1797862504; bh=PgLEtZ2gAI5VZTR5mP+llyuOOYbCTlye2orhPJYk9AY=; b=Q
+	LB8UyoMg4QkJR85J9YHpinu1hARe4vVVbDNA5wMG3PwM1gzA+tghIw2XC/tf83OB
+	x5stnO9JShZ2P+e3XVQhGJm+r7IuMazQ0v/G7idHEQrNPpBMY45E2b5LNijtKyh1
+	Gpwtwxq9LJeBlOdMKCiBRBY3xLLulxCGJNzMNdU42FeNUjc1OaPQQbIHT06rUWAI
+	q2p5jXWEpIxqmoHmyx7kJDjVprbpwqs0PteQnXR7KDx54Xxv6n96mKWpWelk1d7u
+	2AbMeW1PB/BtA1b9+rLbPFuXuntEsiCBvxshUyiSOCf2Enjkts+kEWiyZ/nU/mkl
+	8neoUGvavvfhko1cjBtWg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797776104; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:wGZP02y24WNb/B8ZbhIy9EJVRKBh9w9pBXM3F0N+LIxMsIP
+	gby3XiEp1Cp9h9hPKdP99t04LEu77OSx2KJRMuG6ZsPudmXPhR7AX0ReqaDb9Xvd
+	igkbHTZQUUqLIjmVuqJHfRwPK/MRK20fX+hLiDTB8m1Xnicdsgy2Gm4XJDqMQ1fK
+	KX/KJzQGiWdX2hlJ0yUU1QKSKKcxJngKCTOAPjikUDRXXrZffSQj9IrCWV+3GYWb
+	Sl9Wsome68CBtp9qSzGpRYuKMcExaxIJ5m2QdStArNITRl/IWh8TJY/t/4BtU+Ex
+	swl5cKklyegZHaJazOgP69ftzUaMYvNT/JR2Weg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:GoaF+PVOXTOypnjpyeQrMfZKSuNWTdk0rpRZohXJ1rI=:iVm865DyrtjipiTEGOV5NkSVsGNk78SX8Ujj/eUwcS8=;
+X-ME-Sender: <xms:6OIna0ZoxJdJUp2eC_1S1UjPJtZUXnbMzzNRlEyTWo9eIOBk7-D1KQ>
+    <xme:6OIna8Qe9W--uQluO6Gk3EUcVZQNv3a3Xa4iCItvyjDNCWO3kGmY9LJCpXnxtHVSD
+    vpDLvjZhOn42vbSLPRlGZhzIpo2z7ie5QZ87rOf5fmepRm94vESDq_9>
+X-ME-Received: <xmr:6OIna-vmPkdRbP6Pp_lGYVXtKhfzNNcUj0eYesY4n0nAGg9ax4PfCGEi-r5AUsOb_8FG7ZS0uX7wjBO2ESxRt8yNxSouJPc>
+X-ME-Proxy-Cause: dmFkZTEvDQ3hNvEAZiXZznqxwFK8JijZQeBYvbgvH+iVTRncI0ZL4cIGBf2SH/LTJC5rvV
+    Xn+whDFLfIP1nbeQ0ZBsexayoEuJ5slKmRf/G0sOReqW0izHLPBKzv71NGAMdsVxY1nc++
+    +TprInGfQK94NnL5wB4fxQelZ5CbgBtcUBYFwF1YhY99PHu4t1hv8OHQB3IPqApvinnj0I
+    EtNXctu1YrKhJyDyzQrMbH/kEtTo/Gg18bi5PptBB0XfcaFFdNbNN8KFa81LZkhbvS7r0c
+    PvmOn9DiU8FzRZ3tu5t735hOWhvnbmmExXOjwaYhmXrtcalkRXa8ULqL3wYuWKH6I3Y/gz
+    ZCwhK7UANX+nAOb1BC2K0bO9OCMzU599ogx21mKelVf/IsbMcfpxEXz0xyYCKiibJj8wz7
+    fAmR/gXiLcljwZgbrJ+eFYDjTP3Q44aT+BdZez/xH6HnGVkEg7L5tI/BqFyZbwXJ1VFyKT
+    cV1kJu9RqhY/4JYLW1DgOjO9oaTqIRsPy4OIN+ssonPp9V0YChivG7Sx+HXclo8Sr5Txrn
+    NUR2nUSqfAnKtHPF3dhkNwVP8JdacCaYiODz+gWJ+83q0pv0tr2WpNrDUTOPLkCnDPmxO7
+    t3KfEBTaJHrRQ5w6yR0yu9THA9QpqyOqLgqvowX22YqqA16gzPBp9gFzCX6Q
+X-ME-Proxy: <xmx:6OIna-GjYwXPSzMyNu93xBBaYnbFRqI64VB8suedUmprOAr7TgOMfA>
+    <xmx:6OIna_yithOOx5U1qU-v0VMaEp5OIF9ZizzxUkhJwnEI2I0BB_-Lbw>
+    <xmx:6OIna43JiAzWu13Qww7uj5kfSguiXZWgMwkDuti27e7PRbSEcbgUoA>
+    <xmx:6OIna_plGsduyDzTNbEPF-4QQBPMn7LZlCwa8RGl_R53KMaLOG3MiA>
+    <xmx:6OIna2G-uYYF-yHOG-Me1iqj1EvL96hsNVlZnMsfZwNH52ARY4ccFcnf>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 20 Dec 2026 09:15:04 -0500 (EST)
+Date: Sun, 20 Dec 2026 15:15:01 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3] PCI: shpchp: Fix poll timer teardown and cleanup ordering
-Date: Sun, 20 Dec 2026 23:11:15 +0900
-Message-Id: <20261220141115.4186657-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+Subject: Re: [PATCH v3 3/3] media: rcar-isp: Fail buffer preparation if the
+ ConfigDMA buffer is full
+Message-ID: <20261220141501.GP1104229@ragnatech.se>
+References: <20261219184950.913310-1-hyeonjunhong330@gmail.com>
+ <20261219184950.913310-4-hyeonjunhong330@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,274 +130,107 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293cae0b103a1kunm35f1c9a1b6167
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZThlMVh0fSB4fSkxNT0NMGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJT0pVSk1VSE9ZV1kWGg8SFR0UWUFZT0tIVUpLSEpPSE
-	xVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=Tv19cRb9aCoaW3ooqYmd2sAiVit2DokvfUh4vVPNF13gsqCXsiMxcldlkUMPphYSlD4mfFuAXq0rYPzx/1G7/HeNk1XqOFIHMMlM78V4gB+cmVI3MbQ3EOPAeO4yH3JUI1QsGoSoZHTlaQVIfXevD3oUXvLJJtSMQ6V9qCVAZr4=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=GF76AAv42xu4uh7pPP7qbjjcjjCRL9FUYBKMcKyeaAo=;
-	h=date:mime-version:subject:message-id:from;
+In-Reply-To: <20261219184950.913310-4-hyeonjunhong330@gmail.com>
 
-When shpchp is loaded with shpchp_poll_mode=1, int_poll_timeout()
-calls shpc_isr(0, ctrl) and unconditionally rearms ctrl->poll_timer via
-start_int_poll_timer() -> add_timer(). However, shpchp_release_ctlr()
-cancels the timer with asynchronous timer_delete(), which neither waits
-for an in-flight callback on another CPU nor prevents rearming before
-iounmap(ctrl->creg) and kfree(ctrl) in shpc_remove() and shpc_probe()
-error paths.
+Hi Hyeonjun,
 
-In addition, teardown has several ordering races:
-- shpchp_release_ctlr() calls cleanup_slots(ctrl) before stopping the
-  poll timer or quiescing slot event dispatch (and shpc_probe() also
-  calls cleanup_slots(ctrl) before shpchp_release_ctlr() on the sysfs
-  creation error path), allowing shpc_isr() to traverse ctrl->slot_list
-  and access freed slots or destroyed workqueues. Meanwhile, freeing the
-  IRQ before cleanup_slots(ctrl) in default interrupt mode would break
-  CMD_INTR_PENDING wakeups for shpc_wait_cmd() while draining in-flight
-  SHPC commands.
-- cleanup_slots() deletes each slot from ctrl->slot_list before
-  deregistering sysfs and draining slot->wq, so a draining remove_board()
-  calling shpchp_find_slot() can hit NULL or traverse a removed node. It
-  also uses non-sync cancel_delayed_work() before draining slot->wq,
-  allowing an already-queued INT_BUTTON_PRESS item to re-arm the 5 s
-  slot->work timer right before slot->wq and slot are freed.
-- Masking SLOT_REG(i) or SERR_INTR_ENABLE while shpc_isr() can still run
-  races with shpc_isr()'s read-modify-write updates to those registers.
-- shpchp_poll_mode is a 0644 writable module parameter; changing it
-  between shpc_init() and shpchp_release_ctlr() causes teardown to skip
-  poll_timer deletion or run it on an uninitialized timer while leaking
-  or falsely freeing the IRQ.
+Thanks for your patch.
 
-Snapshot ctrl->poll_mode in shpc_init(). In shpchp_release_ctlr(), set
-ctrl->releasing and call timer_shutdown_sync() (in poll mode) or
-synchronize_irq() (in interrupt mode) before cleanup_slots(ctrl),
-skipping slot event dispatch in shpc_isr() while ctrl->releasing is set
-so CMD_INTR_PENDING wakeups and RW1C slot status clears continue working
-during drain. In cleanup_slots(), run a first pass over ctrl->slot_list
-to deregister sysfs, flush slot->wq (draining any queued
-INT_BUTTON_PRESS items), synchronously cancel slot->work with
-cancel_delayed_work_sync(), and destroy slot->wq before unlinking and
-freeing slots in a second pass. After cleanup_slots() finishes, free the
-IRQ so shpc_isr() can no longer run, mask all slot and controller
-interrupts/SERRs, and then disable MSI. Also drop the premature
-err_cleanup_slots step in shpc_probe().
+On 2026-12-20 03:49:50 +0900, Hyeonjun Hong wrote:
+> risp_conf_dma_prepare() returns -ENOMEM when the ConfigDMA buffer is
+> full, but none of the rppx1 block handlers that call it checks the
+> result of the write callback. rppx1_params() then returns 0, the
+> remaining register writes are dropped without notice and the truncated
+> configuration is queued.
+> 
+> Keep counting the pairs in the writer once the buffer is full, without
+> storing them, and fail risp_io_params_buffer_prepare() with -ENOMEM if
+> the count is above the number of pairs that fit.
+> 
+> As the result of the write callback is not used by any caller, change
+> rppx1_reg_write to return void to make that clear. The rcar-isp writer
+> is its only implementation.
+> 
+> Not tested on hardware. Build tested for arm64 with W=1, and the writer
+> and the prepare path were checked in a userspace model built with
+> AddressSanitizer.
+> 
+> Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
+> Suggested-by: Niklas Söderlund <niklas.soderlund@ragnatech.se>
+> Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
 
-An LLM assisted with this patch.
+Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org # v6.2+
-Link: https://lore.kernel.org/r/c7d31a4.1b587.1a18b257651.Coremail.xuhx@hust.edu.cn
-Co-developed-by: Ziwen Wang <ziwenwang@seu.edu.cn>
-Signed-off-by: Ziwen Wang <ziwenwang@seu.edu.cn>
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
-Changes in v3 (addressing review feedback from Priyank Rathod):
-- Reorder cleanup_slots() into two passes: deregister sysfs,
-  flush_workqueue(slot->wq), cancel_delayed_work_sync(&slot->work), and
-  destroy_workqueue(slot->wq) while ctrl->slot_list stays intact (so
-  draining remove_board() calls to shpchp_find_slot() cannot hit NULL or
-  a removed list node and queued INT_BUTTON_PRESS items cannot re-arm
-  slot->work after cancel), then unlink and free all slots.
-- Move SLOT_REG(i) and SERR_INTR_ENABLE masking after
-  timer_shutdown_sync()/free_irq() (and before pci_disable_msi()) so
-  register read-modify-write updates cannot race with shpc_isr().
-- Drop non-standard Assisted-by trailer (kept disclosure in prose).
-- Link to v2: https://lore.kernel.org/all/20261217082106.2056676-1-runyu.xiao@seu.edu.cn/
+> ---
+>  .../media/platform/renesas/rcar-isp/core-io.c | 21 ++++++++++++-------
+>  include/media/rppx1.h                         |  2 +-
+>  2 files changed, 14 insertions(+), 9 deletions(-)
+> 
+> diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> index 611dfbea52ad..1385d070f88e 100644
+> --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
+> +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> @@ -503,20 +503,21 @@ struct risp_conf_dma_write_desc {
+>  	unsigned int count;
+>  };
+>  
+> -static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
+> +static void risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
+>  {
+>  	struct risp_conf_dma_write_desc *desc = priv;
+>  
+> -	/* Bounds check */
+> -	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
+> -		return -ENOMEM;
+> +	/*
+> +	 * Increment the number of pairs but ignore the write if it would
+> +	 * overflow the buffer. The count is checked before the buffer is
+> +	 * used to detect the overflow.
+> +	 */
+> +	desc->count++;
+> +	if (desc->count > RISP_IO_PARAMS_MAX_PAIRS)
+> +		return;
+>  
+>  	(*desc->buf++) = desc->base | offset;
+>  	(*desc->buf++) = value;
+> -
+> -	desc->count++;
+> -
+> -	return 0;
+>  }
+>  
+>  static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
+> @@ -541,6 +542,10 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
+>  	if (ret)
+>  		return ret;
+>  
+> +	/* The writer can not fail, check that all pairs fit in the buffer. */
+> +	if (desc.count > RISP_IO_PARAMS_MAX_PAIRS)
+> +		return -ENOMEM;
+> +
+>  	/* Fill params header. */
+>  	cpu_addr[0] = desc.count;
+>  	cpu_addr[1] = 0x0;
+> diff --git a/include/media/rppx1.h b/include/media/rppx1.h
+> index 2e761046db38..0ea4c7e41265 100644
+> --- a/include/media/rppx1.h
+> +++ b/include/media/rppx1.h
+> @@ -27,7 +27,7 @@ int rppx1_stop(struct rppx1 *rpp);
+>  
+>  bool rppx1_interrupt(struct rppx1 *rpp, u32 *isc);
+>  
+> -typedef int (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
+> +typedef void (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
+>  int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
+>  		 rppx1_reg_write write, void *priv);
+>  
+> -- 
+> 2.34.1
+> 
 
-Changes in v2:
-- Keep CMD_INTR_PENDING wakeups and IRQ registration active during
-  cleanup_slots() in interrupt mode so in-flight workqueue items and
-  sysfs callers issuing shpc_write_cmd() do not stall for the 1000 ms
-  timeout.
-- Add ctrl->releasing and synchronize_irq() before cleanup_slots() to
-  stop slot event dispatch while still clearing RW1C slot status bits.
-- Link to v1: https://lore.kernel.org/all/20261214055035.643728-1-runyu.xiao@seu.edu.cn/
-
- drivers/pci/hotplug/shpchp.h      |  2 ++
- drivers/pci/hotplug/shpchp_core.c | 14 ++++----
- drivers/pci/hotplug/shpchp_hpc.c  | 55 +++++++++++++++++--------------
- 3 files changed, 41 insertions(+), 30 deletions(-)
-
-diff --git a/drivers/pci/hotplug/shpchp.h b/drivers/pci/hotplug/shpchp.h
-index a425530e09393..9813231d45c4a 100644
---- a/drivers/pci/hotplug/shpchp.h
-+++ b/drivers/pci/hotplug/shpchp.h
-@@ -86,6 +86,8 @@ struct controller {
- 	unsigned long mmio_size;
- 	void __iomem *creg;
- 	struct timer_list poll_timer;
-+	bool poll_mode;
-+	bool releasing;
- };
- 
- /* Define AMD SHPC ID  */
-diff --git a/drivers/pci/hotplug/shpchp_core.c b/drivers/pci/hotplug/shpchp_core.c
-index 8d6f8eea599d5..57697807a0c15 100644
---- a/drivers/pci/hotplug/shpchp_core.c
-+++ b/drivers/pci/hotplug/shpchp_core.c
-@@ -127,11 +127,15 @@ void cleanup_slots(struct controller *ctrl)
- {
- 	struct slot *slot, *next;
- 
-+	list_for_each_entry(slot, &ctrl->slot_list, slot_list) {
-+		pci_hp_deregister(&slot->hotplug_slot);
-+		flush_workqueue(slot->wq);
-+		cancel_delayed_work_sync(&slot->work);
-+		destroy_workqueue(slot->wq);
-+	}
-+
- 	list_for_each_entry_safe(slot, next, &ctrl->slot_list, slot_list) {
- 		list_del(&slot->slot_list);
--		cancel_delayed_work(&slot->work);
--		destroy_workqueue(slot->wq);
--		pci_hp_deregister(&slot->hotplug_slot);
- 		kfree(slot);
- 	}
- }
-@@ -282,13 +286,11 @@ static int shpc_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 
- 	rc = shpchp_create_ctrl_files(ctrl);
- 	if (rc)
--		goto err_cleanup_slots;
-+		goto err_out_release_ctlr;
- 
- 	pdev->shpc_managed = 1;
- 	return 0;
- 
--err_cleanup_slots:
--	cleanup_slots(ctrl);
- err_out_release_ctlr:
- 	shpchp_release_ctlr(ctrl);
- err_out_free_ctrl:
-diff --git a/drivers/pci/hotplug/shpchp_hpc.c b/drivers/pci/hotplug/shpchp_hpc.c
-index 183bf43510a10..b4d1bf6e2187c 100644
---- a/drivers/pci/hotplug/shpchp_hpc.c
-+++ b/drivers/pci/hotplug/shpchp_hpc.c
-@@ -268,7 +268,7 @@ static inline int shpc_wait_cmd(struct controller *ctrl)
- 	unsigned long timeout = msecs_to_jiffies(1000);
- 	int rc;
- 
--	if (shpchp_poll_mode)
-+	if (ctrl->poll_mode)
- 		rc = shpc_poll_ctrl_busy(ctrl);
- 	else
- 		rc = wait_event_interruptible_timeout(ctrl->queue,
-@@ -539,8 +539,20 @@ void shpchp_release_ctlr(struct controller *ctrl)
- 	int i;
- 	u32 slot_reg, serr_int;
- 
-+	WRITE_ONCE(ctrl->releasing, true);
-+	if (ctrl->poll_mode)
-+		timer_shutdown_sync(&ctrl->poll_timer);
-+	else
-+		synchronize_irq(ctrl->pci_dev->irq);
-+
-+	cleanup_slots(ctrl);
-+
-+	if (!ctrl->poll_mode)
-+		free_irq(ctrl->pci_dev->irq, ctrl);
-+
- 	/*
--	 * Mask event interrupts and SERRs of all slots
-+	 * Mask event interrupts and SERRs of all slots and controller after
-+	 * shpc_isr() can no longer run and race on register read-modify-write.
- 	 */
- 	for (i = 0; i < ctrl->num_slots; i++) {
- 		slot_reg = shpc_readl(ctrl, SLOT_REG(i));
-@@ -552,23 +564,14 @@ void shpchp_release_ctlr(struct controller *ctrl)
- 		shpc_writel(ctrl, SLOT_REG(i), slot_reg);
- 	}
- 
--	cleanup_slots(ctrl);
--
--	/*
--	 * Mask SERR and System Interrupt generation
--	 */
- 	serr_int = shpc_readl(ctrl, SERR_INTR_ENABLE);
- 	serr_int |= (GLOBAL_INTR_MASK  | GLOBAL_SERR_MASK |
- 		     COMMAND_INTR_MASK | ARBITER_SERR_MASK);
- 	serr_int &= ~SERR_INTR_RSVDZ_MASK;
- 	shpc_writel(ctrl, SERR_INTR_ENABLE, serr_int);
- 
--	if (shpchp_poll_mode)
--		timer_delete(&ctrl->poll_timer);
--	else {
--		free_irq(ctrl->pci_dev->irq, ctrl);
-+	if (!ctrl->poll_mode)
- 		pci_disable_msi(ctrl->pci_dev);
--	}
- 
- 	iounmap(ctrl->creg);
- 	release_mem_region(ctrl->mmio_base, ctrl->mmio_size);
-@@ -759,7 +762,7 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
- 
- 	ctrl_dbg(ctrl, "%s: intr_loc = %x\n", __func__, intr_loc);
- 
--	if (!shpchp_poll_mode) {
-+	if (!ctrl->poll_mode) {
- 		/*
- 		 * Mask Global Interrupt Mask - see implementation
- 		 * note on p. 139 of SHPC spec rev 1.0
-@@ -798,24 +801,26 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
- 		ctrl_dbg(ctrl, "Slot %x with intr, slot register = %x\n",
- 			 hp_slot, slot_reg);
- 
--		if (slot_reg & MRL_CHANGE_DETECTED)
--			shpchp_handle_switch_change(hp_slot, ctrl);
-+		if (!READ_ONCE(ctrl->releasing)) {
-+			if (slot_reg & MRL_CHANGE_DETECTED)
-+				shpchp_handle_switch_change(hp_slot, ctrl);
- 
--		if (slot_reg & BUTTON_PRESS_DETECTED)
--			shpchp_handle_attention_button(hp_slot, ctrl);
-+			if (slot_reg & BUTTON_PRESS_DETECTED)
-+				shpchp_handle_attention_button(hp_slot, ctrl);
- 
--		if (slot_reg & PRSNT_CHANGE_DETECTED)
--			shpchp_handle_presence_change(hp_slot, ctrl);
-+			if (slot_reg & PRSNT_CHANGE_DETECTED)
-+				shpchp_handle_presence_change(hp_slot, ctrl);
- 
--		if (slot_reg & (ISO_PFAULT_DETECTED | CON_PFAULT_DETECTED))
--			shpchp_handle_power_fault(hp_slot, ctrl);
-+			if (slot_reg & (ISO_PFAULT_DETECTED | CON_PFAULT_DETECTED))
-+				shpchp_handle_power_fault(hp_slot, ctrl);
-+		}
- 
- 		/* Clear all slot events */
- 		slot_reg &= ~SLOT_REG_RSVDZ_MASK;
- 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
- 	}
-  out:
--	if (!shpchp_poll_mode) {
-+	if (!ctrl->poll_mode) {
- 		/* Unmask Global Interrupt Mask */
- 		serr_int = shpc_readl(ctrl, SERR_INTR_ENABLE);
- 		serr_int &= ~(GLOBAL_INTR_MASK | SERR_INTR_RSVDZ_MASK);
-@@ -987,7 +992,9 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
- 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
- 	}
- 
--	if (shpchp_poll_mode) {
-+	ctrl->poll_mode = READ_ONCE(shpchp_poll_mode);
-+
-+	if (ctrl->poll_mode) {
- 		/* Install interrupt polling timer. Start with 10 sec delay */
- 		timer_setup(&ctrl->poll_timer, int_poll_timeout, 0);
- 		start_int_poll_timer(ctrl, 10);
-@@ -1028,7 +1035,7 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
- 			      CON_PFAULT_INTR_MASK | SLOT_REG_RSVDZ_MASK);
- 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
- 	}
--	if (!shpchp_poll_mode) {
-+	if (!ctrl->poll_mode) {
- 		/* Unmask all general input interrupts and SERR */
- 		tempdword = shpc_readl(ctrl, SERR_INTR_ENABLE);
- 		tempdword &= ~(GLOBAL_INTR_MASK | COMMAND_INTR_MASK |
 -- 
-2.34.1
-
+Kind Regards,
+Niklas Söderlund
