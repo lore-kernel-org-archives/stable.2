@@ -1,89 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797804806;
-	b=qZY539TcTkm0KqUbV0ksYZva021QaHHrbwFmPo84Roiygf7jlk+w9sVJG4f2HGJbbdmh
-	 kbv5WYUjY/X8JKZWvkuYaMEzkqf54rb14AJFRNyjpvRsAxszgHF08ETt5ZgBvNEz1oWwg
-	 lfbWCMzOHOa7mYhW+/hsW1Gwj/ch3cHzocMzOi1iTRu3Sjo3ZdA9lri2MDIE2DVXN6OGn
-	 rGXnMEAiW+LIFArg1UikybPzLu/QwYODMPKbyfOoXMaS5eaiEM2iqvGxcVL3Qq+ZpdsTQ
-	 Mbr+NLYBbSjihKUP2Ho8mXAMrQXAaPZJux6GWh6gUMjUWEsI8O3UHalT0Nz0UsoqvAA==
+	t=1797804809;
+	b=5jQvEBfFLca8/6CEdAKh94FotTnqYifFgXPvpXkMPVIEjyyYF/a9Im/MLqCp1/Tbb4oC
+	 yKj5nvt/K4dbpxSCcDmcgk732Rrl1pIX/dmR2l66XXDykw/lpo28skcRVnIJZN3t0QjHi
+	 xOk3wSwtz51mmmVw1EcjzMN+CryT+2H68BEEzAmvX2Ei84op3nvG2C1HgVBODKHMSkw/C
+	 ZAMuYZRG52ACpHATHkU4N0bVebBrvVh5rnf8yj2YGn6cxo5FOKgcMbBqi0dzplfi4OVPx
+	 +bWBt0fk2PMRhS/3BPsAZaJ/g+oNNrPiNmzueQklnroIY/pjJgSDNV5jsZV/LUuEP8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797804806;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=2zd5CvrNf3FcxeymsRSxxQW7OmBMqtB/lL6As0Kphp8=;
-	b=UHGSnIxtUUo1ijBSMybGkXw2vZ5F978YfUB4rB3TLZtGsIaY3OgmyzOO7+g+BCWv9EAN
-	 gxjRx+aXabjiqEYhbwszynh99lBVorX32QaEOXZAms85wjwHz00T+L2Hxt82sAShNSSFx
-	 g6BvYmzZrhj2I+HkBylZ8Ln578I64EllRS9EvLoovKKXZbPScTaRkzai7BE6Kg16LmwVh
-	 ZMkmfbUR5AVxkMHUomd+SsP6EvW0vccAtq9Wd/ngUYE7GXViBzDLQE1VbDnoymLpQJa72
-	 B0WAZfGPBPKKsyHUucP92BBspyoyIqlAi8Tae+jMTE+YK1Dze772Mq1pIVGNaAN3C7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797804809;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=qdFGxSF1hoILYmYW8dAEAXYBQbRU0Uv9Az3djW4npU4=;
+	b=D3JGeY3a4Wd2hZMDGFo6CAlEdzNCGNtlWbgiVmE9RFdkKmygST50KMfA3wVII+FNUFHt
+	 GcV1NG37j2zZ+/QEBtMwgfioMWo8eGN6Q3TXePOsRKycsAw/7MUrIx5JsRvfVXtW7bbYQ
+	 Y/34FJ3qAbsZQ70XkMJkp+UbGmUcBjAPrUEof+CToVqaSnBUwrWDditItm/F19VZNJ2oq
+	 zDOU+WXsK9Qm4gqL5+lCBbDPuzNKmU2hbO9WjexOb4Pi8Xwtde/BJABb1qvq2x6Igs6sA
+	 Mq4HLykjn+8R43KF7DBtyxKYvPbKqXZDBzvLpsXKhq3UErqtDfKoxQWlnpPvj2/CVYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dy4Nv8cY;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ln2X3a7O;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8952F606A336
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 22:13:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8952F606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D5A606A335
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 22:13:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dy4Nv8cY
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ec69f21c42so2542521f8f.2
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 14:13:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797804805; x=1798409605; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2zd5CvrNf3FcxeymsRSxxQW7OmBMqtB/lL6As0Kphp8=;
-        b=dy4Nv8cYP4Wc1bZEytaLNfld1qoGJl/AKexSYYebMDHx1RgK4U+LYsgDqzZj9Xka9E
-         k25tK+bKQ1xU8haW7IMMigTMCvtDUo9fwpefXjDIshxLbepvyOamPjWuVhJGN/bNBaTo
-         QXMB+PIPxY3k51SCZ2QX35DoeA6xXMzJAc7XD9RBtVbfj700Uvl9Mml833+o9otHXlvU
-         +a2qo35bhp0vB3kWCaWnTnqaHkAh5LwZNBGrGUPrRmx3XEK0hG+mLK6PORAjTDTpe3Cv
-         q/mnkSOfNSl9kWONvGpeuvqw/xSF452BwPJACnUrlAfJOniqlJxrRwrUBkniNY8bbviI
-         qCaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797804805; x=1798409605;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2zd5CvrNf3FcxeymsRSxxQW7OmBMqtB/lL6As0Kphp8=;
-        b=eceQxQ7QzZPCFpo1dlsK/cB9f0Bbu75aXJFJdFVqrv7rieqDoa+Y5fdUiaT0bayxSz
-         SodsOivvVwIoYKPbgXla5qD9poZWigWiciTnj0T1SLDHV7EWhb0yI6tfkq9iXvrdN+Cq
-         wLWKv3+p/jILtcmkptjz+eGgqO0l6PFk3CHk5BMdKs6E6Yhr5fasNsdAJvT6tLiMf7PY
-         HX7ZK8VOJeJbfY/Zvvh2iH7DXfupSN5ONwjmITG3ZQLUuLAZuYYRnR1xnLDjUMht/MK6
-         Nzn/JEr5O0WOHVoaT4iPrZMpjJK15abxYvgGGW1nWn6F2BHqGPb+xzgIsYgWX4NnV3A3
-         gIUw==
-X-Forwarded-Encrypted: i=1; AL+hErGxl9Jecvy2Lcog5djwrttx167B/kICZngG6bktvxP8uY2kmpE+l8/H1oe8OzB4w11Uzvw+z7I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6jzW4JzzbAYBoc85N4woDowgZy9VAxBlbwWeYZTbQkqQVhrt3
-	dyxLEJd8FBEAZqwXvdY7NOXfQfpF8K7teBQ0iuO+cfNZoEba+pDOe8YJ
-X-Gm-Gg: AZFdTZdt3G8lQo24KvVtc1Wut54wQYohxIi/g4yBXC1bRCRohWNXLjxr9U2hoTJvtSc
-	cYutCr55tnuOWhsduSFekcUpIgSeQuz+vVs6NZqHJpzLnh/o3mjtAOKQvZ1Koyi4dBjGMhK6cVs
-	8bi+YKq+tzna5s4DtM9YTrCHoWPB+s29HcdS8DAQ7lQuTAkEeLiO4lDAlBVvgFdhybXHOZEyAGf
-	HJJH1JMQrc9HEiF+7RxJOKWlJoFfLg8HCdbrTL8gUohnha9SuHy9LXWmODU1G6Xw58X4T+MvxMD
-	SLLk/bS2QYbYYA+m1Nal35OjoIMPjkUgKpkHOCr5uKI1s1sNAVql5gKs83TfADNRFtptZQj1CbN
-	lKuJigNS5OvxWtrIiNpaOWuksI0OWWBgs7QMM2qcQHfXswHHvoK8cX7w2skgLVImj68ECxtCIGJ
-	z116LdPY9t4NehbbIVrxUVGrQ/Ybyo6/nO7d5LrpNpDUuvXIyUl+nfBmwDwCwzLpyF4hQYVWeeM
-	ojagxhJ4VZgtqXJfMCZMPO9WvNWfiBtorXvGrwII6btNkeGKCiokn4wqTHpht0YOm3XAqNvZy9/
-	BRlyOD65HEXYm70PMqerPqGVjPGqvG6X7h96bRus/2dUbCJhhEsqk8kQ7pf0bStJqvBDV6F8MvF
-	E7mrDf7XDhXheyhwUX8NNMuQB367iCm0f5Qytioz2EpY2hAQEH51h4wbLnATZdVak5mrI1liA
-X-Received: by 2002:a05:6000:2405:b0:4ab:6077:32a5 with SMTP id ffacd0b85a97d-4eee1cc0b4fmr9184645f8f.30.1797804804945;
-        Sun, 20 Dec 2026 14:13:24 -0800 (PST)
-Received: from localhost.localdomain (80-108-121-211.cable.dynamic.surfer.at. [80.108.121.211])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm13305442f8f.23.2026.12.20.14.13.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 14:13:23 -0800 (PST)
-From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Sun, 20 Dec 2026 23:13:13 +0100
-Subject: [PATCH v3 3/9] drm/etnaviv: Don't set up a GPU on resume that is
- not initialized
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ln2X3a7O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC3861F000DA;
+	Sun, 20 Dec 2026 22:13:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797804808;
+	bh=qdFGxSF1hoILYmYW8dAEAXYBQbRU0Uv9Az3djW4npU4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ln2X3a7OyQGg/4lbfRq2vfXdKNMasBwnaMvtQdQAINO9qs3xebZishW36DL+ZiS0L
+	 ehYhQXW9nMFCi4H0YL4ahXC19ULFpTZhxleA+0q3XFWfxXO3qG9v2aTMCKoWEki1ez
+	 L0AwI/YW5EjgtTYMaYlClRW0xQgUWFbR2xrVLCp1nFzv0ylSlvXznhGWnpAwc05Tuz
+	 10RgvtGqmEdND2zH4PGoQcXhPe2pJKaq4PFcmln5CnMtnZnunuV+pWyTB9oRTrdLYb
+	 Lg2ho43FMlrXS92ScUWWa6GSWK0E9HbxN2Ed+S64PlNYRkecl7aLpO/B3HfLNG/Cj5
+	 L5mcDshtG0IRg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Chris Mason <mason@kernel.org>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] mptcp: arm the rtx timer if a push leaves data behind
+Date: Sun, 20 Dec 2026 17:13:26 -0500
+Message-ID: <20261220221304.2325865-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122001-desktop-sessions-4de6@gregkh>
+References: <2026122001-desktop-sessions-4de6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,82 +60,102 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-etnaviv-gpu-freq-trace-v3-3-87db5bb351af@igalia.com>
-References: <20261220-etnaviv-gpu-freq-trace-v3-0-87db5bb351af@igalia.com>
-In-Reply-To: <20261220-etnaviv-gpu-freq-trace-v3-0-87db5bb351af@igalia.com>
-To: Lucas Stach <l.stach@pengutronix.de>, 
- Russell King <linux+etnaviv@armlinux.org.uk>, 
- Christian Gmeiner <christian.gmeiner@gmail.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: kernel-dev@igalia.com, etnaviv@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Simona Vetter <simona.vetter@ffwll.ch>, 
- Christian Gmeiner <cgmeiner@igalia.com>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
+Content-Transfer-Encoding: 8bit
 
-From: Christian Gmeiner <cgmeiner@igalia.com>
+From: Chris Mason <mason@kernel.org>
 
-etnaviv_gpu_init(..) can fail, for example for a VG core with FE2.0,
-which is ignored on purpose. The device stays bound and is runtime
-suspended and resumed later.
+[ Upstream commit 29a4a1f948e9b0e59f450c33523ab34e160b71b4 ]
 
-etnaviv_gpu_rpm_suspend(..) sets the state to identified without
-looking at the old state. So the next resume programs the clock and
-runs etnaviv_gpu_hw_init(..) on a GPU that is not initialized. An
-unbound GPU keeps the identified state as well, so the next bind sets
-it up before it is reset.
+In a memory shortage, send() on an idle MPTCP socket can succeed but
+leave its data unsent, and the connection stays stalled after the
+shortage has ended.
 
-Go back to the unknown state when etnaviv_gpu_init(..) fails and in
-etnaviv_gpu_unbind(..), and keep it in etnaviv_gpu_rpm_suspend(..).
+send() puts its data in the write queue of the MPTCP socket, and the
+push to a subflow leaves the data there if the memory charge to the
+subflow is refused or no skb can be allocated. A push that leaves data
+in the write queue has to be tried again, on the acknowledgment of data
+in flight or from the handler of the MPTCP retransmission (rtx) timer.
+But __mptcp_push_pending() and __mptcp_subflow_push_pending() arm that
+timer only if they have pushed data, so with no data in flight and no
+timer pending, the data waits for another event, such as the next
+send().
 
-Seen on an i.MX6Q with its ignored GC355, and with its GC320 on every
-bind after the first.
+The fix used here is to also arm the timer, in both functions, if unsent
+data is left in the write queue.
 
-Fixes: 647d817d8071 ("drm/etnaviv: better track GPU state")
-Cc: stable@vger.kernel.org # 6.6+
-Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
+This does not help a socket that has fallen back to TCP, as its rtx
+timer is disabled since commit e2ab913f68c7 ("mptcp: do not reschedule
+the RTX timer for fallback sockets"). A later fix will avoid a refused
+charge in this case, but not a failed skb allocation.
+
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch,
+with fault injection: one skb allocation made to fail during a send().
+Without this patch, the data accepted by this send() was only sent with
+the next one, 60 seconds later here:
+
+  3.007 s: CLIENT send() of 1,000 bytes returned 1000. Allocations that were made to fail in it: 1
+  [...]
+  63.008 s: CLIENT the second send(), of 100 bytes, returned 100
+  63.008 s: SERVER has 1200 bytes
+  RESULT-FAILSLAB [...] the_1000_bytes_at_the_server_at=never [...]
+  [...] arrived_before_the_second_send=no [...]
+
+Fixes: 2ea6190f42d0 ("mptcp: schedule rtx timer only after pushing data")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ Shorter comment. Commit message: sockets that fell back to TCP are not
+  covered + how the issue was found, and its symptoms. ]
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-1-60e7d20d3bb6@kernel.org
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: Preserved the out: label in __mptcp_push_pending() that upstream no longer uses. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ net/mptcp/protocol.c | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-index af0db49d351e..a5ad7a13cddc 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-@@ -951,6 +951,8 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
- 	return 0;
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 3778fdfe8999e..fc935c2234f78 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -1731,14 +1731,11 @@ void __mptcp_push_pending(struct sock *sk, unsigned int flags)
+ 		mptcp_push_release(ssk, &info);
  
- fail:
-+	/* the init failed, treat the GPU as in an unknown state */
-+	gpu->state = ETNA_GPU_STATE_UNKNOWN;
- 	pm_runtime_mark_last_busy(gpu->dev);
- pm_put:
- 	pm_runtime_put_autosuspend(gpu->dev);
-@@ -1870,6 +1872,9 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
- 		etnaviv_gpu_clk_disable(gpu);
- 	}
- 
-+	/* an unbound GPU is in an unknown state */
-+	gpu->state = ETNA_GPU_STATE_UNKNOWN;
-+
- 	if (gpu->mmu_context)
- 		etnaviv_iommu_context_put(gpu->mmu_context);
- 
-@@ -2015,7 +2020,8 @@ static int etnaviv_gpu_rpm_suspend(struct device *dev)
- 
- 	etnaviv_gpu_hw_suspend(gpu);
- 
--	gpu->state = ETNA_GPU_STATE_IDENTIFIED;
-+	if (gpu->state > ETNA_GPU_STATE_IDENTIFIED)
-+		gpu->state = ETNA_GPU_STATE_IDENTIFIED;
- 
- 	return etnaviv_gpu_clk_disable(gpu);
+ out:
+-	/* Avoid scheduling the rtx timer if no data has been pushed; the timer
+-	 * will be updated on positive acks by __mptcp_cleanup_una().
+-	 */
+-	if (copied) {
+-		if (!mptcp_rtx_timer_pending(sk))
+-			mptcp_reset_rtx_timer(sk);
++	/* also retry later if unsent data is left: no ack may trigger it */
++	if ((copied || mptcp_send_head(sk)) && !mptcp_rtx_timer_pending(sk))
++		mptcp_reset_rtx_timer(sk);
++	if (copied)
+ 		mptcp_check_send_data_fin(sk);
+-	}
  }
-
+ 
+ static void __mptcp_subflow_push_pending(struct sock *sk, struct sock *ssk, bool first)
+@@ -1792,13 +1789,15 @@ static void __mptcp_subflow_push_pending(struct sock *sk, struct sock *ssk, bool
+ 	if (copied) {
+ 		tcp_push(ssk, 0, info.mss_now, tcp_sk(ssk)->nonagle,
+ 			 info.size_goal);
+-		if (!mptcp_rtx_timer_pending(sk))
+-			mptcp_reset_rtx_timer(sk);
+ 
+ 		if (msk->snd_data_fin_enable &&
+ 		    msk->snd_nxt + 1 == msk->write_seq)
+ 			mptcp_schedule_work(sk);
+ 	}
++
++	/* see __mptcp_push_pending() */
++	if ((copied || mptcp_send_head(sk)) && !mptcp_rtx_timer_pending(sk))
++		mptcp_reset_rtx_timer(sk);
+ }
+ 
+ static void mptcp_set_nospace(struct sock *sk)
 -- 
-2.56.1
+2.53.0
 
