@@ -1,61 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797771922;
-	b=ihQsPbxq34jMf2KA9jSB/Fy3szAN+9ch1Me+jfHV3EOu8eQE1HGowh9/EbzEA+uvwdnT
-	 dehaf5ezZ26gOTWMP7/skNahT1Iuq+SKaJrQ3HqCC47F5pR87GHyjdjhY8vRjpAyazodg
-	 4gXa4A1IcSzkbWODPuHREr+GINtONEY6+uZEszGgDbGNtS7hrUI5QGipcPjQsgKPsTaA/
-	 Sro4q3LenV6rt7AVcwJWIMdelV5Pv5OfCTI97j4Puw+OMJa1GNsfnextCNSmYRu0FzsOR
-	 F9XiMemJWCCBdqjkFJtq5sl4PnPjRoRulGrq/eik25/jia0kBF14O31i/er0uxmJD7Q==
+	t=1797771942;
+	b=UHZC1xkt9xBfwrzObc73PuT+4wPtr/x6+FuRhOOMYEFBhoAqZQS1iI+E8QAS4T1gyFi7
+	 51QLX6Lv1YCdQNdTbUOXTdI6blNqUlF2D+hLJaLF8LUfxY0DcqVWt7SgShEk9Bsgy3vyH
+	 11HdaNX0cbMNc9gAHyht37Rm4OAwnsbo1Ry6eXIcw5U8jWk4oyeR7grG5eNempnkCw4WY
+	 3GXGfmd0ylKzoE/5276aQwNOkpofLBK9wqwRXrzMift0OZQWjDMcPXUBX5ul/ru5GBvRO
+	 TCaRGo3jqWHNyO62NPkjVtfjcgwBSxC2x48P22VbHLC+kzPU/PC3aovsi4rbqI3e6cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797771922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797771942;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=1QgHekFa2i7IO0BynrawIIcdslcdfDQehrjMSRG3la0=;
-	b=fYt5rKqVtmPEkWsSzOaU6G6FEYqmda4ipvklDZaurjunD2uIxEeIv6E22AW6GLC9lQ9S
-	 qgt9u3BxPtazNqNgW+9y5EAGrm4CYYZ8LfkWAL7n+XKA++flCdFpCbPpkmq1HkL+gri4/
-	 ZUL1EOCIkJCNmJmplunQqhlBTS8qWRRKZqKMj4WxMj9Z3eyHueEXA9CXPjpzHUfmPujjt
-	 BbDYrHjiqjwgrXI97X1vypol9ZeVAAgQeJCUhnoV0Cob3nb6wMiXVNVsa81NMoHelBBLj
-	 mPqej+rutg4Ym4LbHyEiXG5ydr00kP4ANBytGyFNMi0RZ1TX+drLh0CGAE0b2pA0VHQ==
+	bh=XKIASvVQIBIBiOSYTLvCwJ1V7pVs1RWyRT75KprQCrk=;
+	b=3MwFVyvRKlPLU+tgoiqIY8c4ww3Sc7BiT3yc990nNhadACuXpj5h1bL5+iqO4jlOpRAw
+	 KkXWll3JCtHiQjyGP6AsqmdXpX3TkCnSWi923rP5ZqaZfH7PyBT/ULmlGf/fXsaxnSxwa
+	 ZJkboHkYKh2vzIwaPNlq+RD21/D2ynAkzYAT128dLuA+2i88j5S8aJjEAqjt0QSWMSXGr
+	 As+Jl9syNPxD2JWC9Kh6JSRLs7BIU2YkiN1Ialu9ZMAW1R0VXa52YBRy8rYx+KdvXvuwU
+	 IHfh2onlalIMsdtzjaER1kEX6eeGQOnXaiEITXTKKggqfMNHUi784IS9t3RJXxihF2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Up+lZ0Ni;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=j4f59AQJ;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7A9606A32F;
-	Sun, 20 Dec 2026 13:05:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF7A9606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FDFD606A325;
+	Sun, 20 Dec 2026 13:05:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FDFD606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Up+lZ0Ni
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=j4f59AQJ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1Q
-	gHekFa2i7IO0BynrawIIcdslcdfDQehrjMSRG3la0=; b=Up+lZ0NiPnQAIxr8wU
-	s2uJ7VAHP7mnr9C9c6r1LaUwbW7KHmQK7w1cytaw/Fwgc4D77rKuasxVM9WelOxB
-	Gz1MvmTPpMcwYgzARphyH7BAhsRiDWI1svZMshMTj8AorvzNOlYUhXqAOADRqwKb
-	cmw+6lzcAb/hi9PTWMgAaL8f8=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XK
+	IASvVQIBIBiOSYTLvCwJ1V7pVs1RWyRT75KprQCrk=; b=j4f59AQJ3T6b2N0H5e
+	cEkDgIx+yKyX1/o7/8rM4q67ejYiEv8DtvIRbMqWkrK5RioKjc9pGYm8VR+heQtO
+	dTM7DPwt1WT/PxWrXaoQCEPFMTGRmyEpXCPwqysPJMbzfCOy6KVdmgPw0TFHEpVs
+	kAkX1inT1Z4hDrdMh8cDU+WkI=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgAXYHFX0idrH2pKLg--.21171S2;
-	Sun, 20 Dec 2026 21:04:23 +0800 (CST)
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wAnBSJw0idrpgk_QA--.50816S2;
+	Sun, 20 Dec 2026 21:04:48 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: linux-mtd@lists.infradead.org,
+To: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: linux-renesas-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mtd: rawnand: toshiba: handle NV-DDR in BENAND ECC status read
-Date: Sun, 20 Dec 2026 21:04:22 +0800
-Message-ID: <20261220130422.209542-1-zihengw03@163.com>
+Subject: [PATCH v2] clk: renesas: r9a06g032: check parent clock before registering children
+Date: Sun, 20 Dec 2026 21:04:46 +0800
+Message-ID: <20261220130446.209560-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220093324.183232-1-zihengw03@163.com>
-References: <20261220093324.183232-1-zihengw03@163.com>
+In-Reply-To: <20261220093406.183318-1-zihengw03@163.com>
+References: <20261220093406.183318-1-zihengw03@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,113 +68,84 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgAXYHFX0idrH2pKLg--.21171S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxur1ktr4UAw4fXFyUJFWDJwb_yoWrtrWfp3
-	yYkayakr1UXryfZr18Aa1rKry3uan5ArW7Cr93W3sxu3Z8Gr45Z3sxZry2v3WUCrZrJryU
-	Wa4Iga4jgFsrC3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UBuWJUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Rpvv2sn0lo74wAA37
+X-CM-TRANSID:_____wAnBSJw0idrpgk_QA--.50816S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZFyDXw4UuF17GrW3AFWDurg_yoW5ZFWUpF
+	s7Kr15Aw4jqw48uwsFv3WDAF95G3Z5KayUAr4rJ3WfZryUZry8AF4xWa4FyFZ8ArZ5Aw4j
+	vFsYgw4v9r4DZFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jFjgxUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RB1xWsn0nA+UAAA3N
 
-toshiba_nand_benand_read_eccstatus_op() passes
-PSEC_TO_NSEC(sdr->tADL_min) without checking the return value of
-nand_get_sdr_timings(). That helper returns ERR_PTR(-EINVAL) when the
-configured interface is not SDR. Because nand_choose_best_nvddr_timings()
-also tries NV-DDR mode 0 for non-ONFI devices on controllers that accept
-it, a BENAND ECC status read on an NV-DDR interface dereferences an
-ERR_PTR.
+r9a06g032_clocks_probe() stores each registered clock in
+clocks->data.clks[] and later passes clocks->data.clks[d->source - 1]
+directly to __clk_get_name(). While the four driver helpers
+r9a06g032_register_{gate,div,bitsel,dualgate}() return NULL on failure,
+clk_register_fixed_factor() (K_FFC) returns an ERR_PTR. Because
+__clk_get_name() only handles NULL and dereferences ERR_PTR values, a
+K_FFC registration failure crashes when a later child clock looks up
+its parent name.
 
-In addition, 8-bit status reads with force_8bit receive every byte
-twice in NV-DDR mode (once per clock edge). Without doubling the read
-length into a temporary buffer and keeping every even byte,
-ecc_status[] only captures the first half of the sectors duplicated,
-so toshiba_nand_benand_eccstatus() double-counts bitflips for the first
-half of the page and silently misses ECC status (including uncorrectable
-errors) for the second half.
+Converting K_FFC errors to NULL would hide failures from DT consumers
+(since of_clk_src_onecell_get() returns clocks->data.clks[idx] verbatim
+and the clock core treats NULL as a valid 0-Hz dummy clock) and would
+register detached child clocks with no parent or a NULL parent name.
 
-Use NAND_COMMON_TIMING_NS(conf, tADL_min) so both SDR and NV-DDR
-interface configurations supply tADL_min. Guard chip->ecc.steps against
-TOSHIBA_NAND_MAX_ECC_STEPS (returning -EOPNOTSUPP), and when
-nand_interface_is_nvddr(conf) is true, read 2 * chip->ecc.steps bytes
-into a temporary buffer and copy every even byte back into ecc_status[]
-on success, matching nand_status_op(), nand_get_features_op(), and
-nand_readid_op() in nand_base.c.
+When d->source is non-zero, check IS_ERR_OR_NULL(parent) before calling
+__clk_get_name(parent). If the parent clock is missing or an ERR_PTR,
+propagate parent into clocks->data.clks[d->index] and skip registering
+the child, avoiding the __clk_get_name() dereference while preserving
+error reporting through of_clk_src_onecell_get() and
+create_add_module_clock().
 
-Fixes: a9ecc8c814e9 ("mtd: rawnand: Choose the best timings, NV-DDR included")
+Fixes: 4c3d88526eba ("clk: renesas: Renesas R9A06G032 clock driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
 Changes in v2:
-- Point Fixes: to a9ecc8c814e9 ("mtd: rawnand: Choose the best timings,
-  NV-DDR included") instead of fca88925d769, because only SDR existed
-  at fca88925d769 and older stable trees lack NAND_COMMON_TIMING_NS()
-  from d7a773e8812b.
-- Handle NV-DDR double-byte 8-bit status reads in
-  toshiba_nand_benand_read_eccstatus_op() using a temporary 2x buffer
-  and copying even bytes back into ecc_status[], and guard
-  chip->ecc.steps against TOSHIBA_NAND_MAX_ECC_STEPS.
-- v1: https://lore.kernel.org/r/20261220093324.183232-1-zihengw03@163.com
+- Keep ERR_PTR values in clocks->data.clks[] instead of converting
+  K_FFC registration failures to NULL, so DT consumers and
+  create_add_module_clock() still observe errors rather than a 0-Hz
+  dummy clock.
+- Check IS_ERR_OR_NULL(parent) before calling __clk_get_name(parent),
+  propagate parent into clocks->data.clks[d->index], and skip
+  registering the child clock so no detached child clocks are created.
+- v1: https://lore.kernel.org/r/20261220093406.183318-1-zihengw03@163.com
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1).
-Not tested on real BENAND hardware; runtime-tested in QEMU (x86_64,
-KASAN + lockdep) with a temporary in-module selftest calling
-toshiba_nand_benand_eccstatus() against a mock ->exec_op() that models
-NV-DDR double-clock-edge byte duplication (each status byte emitted
-twice):
-- v1 on NV-DDR 4-sector [1, 2, 3, 0x0F]: read len=4, returned
-  max_bitflips=2, corrected=6, failed=0 (silently missed 0x0F).
-- v2 passed all 5 cases with zero KASAN or lockdep reports:
-  NV-DDR 4-sector (len=8, max=3, corrected=6, failed=1, delay_ns=400),
-  NV-DDR 8-sector (len=16, max=6, corrected=21, failed=1),
-  SDR 4-sector (len=4, max=3, corrected=6, failed=1, delay_ns=400),
-  NV-DDR -EIO fallback to nand_status_op(), and
-  ecc.steps=9 (-EOPNOTSUPP) fallback to nand_status_op().
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1,
+CONFIG_COMPILE_TEST=y, CONFIG_CLK_R9A06G032=y); not tested on real
+hardware.
 
- drivers/mtd/nand/raw/nand_toshiba.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ drivers/clk/renesas/r9a06g032-clocks.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/mtd/nand/raw/nand_toshiba.c b/drivers/mtd/nand/raw/nand_toshiba.c
-index 32062b26a1f6..8519003032be 100644
---- a/drivers/mtd/nand/raw/nand_toshiba.c
-+++ b/drivers/mtd/nand/raw/nand_toshiba.c
-@@ -32,16 +32,34 @@ static int toshiba_nand_benand_read_eccstatus_op(struct nand_chip *chip,
- 	u8 *ecc_status = buf;
+diff --git a/drivers/clk/renesas/r9a06g032-clocks.c b/drivers/clk/renesas/r9a06g032-clocks.c
+index 871a915c24b8..f0f252430702 100644
+--- a/drivers/clk/renesas/r9a06g032-clocks.c
++++ b/drivers/clk/renesas/r9a06g032-clocks.c
+@@ -1353,11 +1353,21 @@ static int __init r9a06g032_clocks_probe(struct platform_device *pdev)
  
- 	if (nand_has_exec_op(chip)) {
--		const struct nand_sdr_timings *sdr =
--			nand_get_sdr_timings(nand_get_interface_config(chip));
-+		const struct nand_interface_config *conf =
-+			nand_get_interface_config(chip);
-+		u8 ddrbuf[TOSHIBA_NAND_MAX_ECC_STEPS * 2];
- 		struct nand_op_instr instrs[] = {
- 			NAND_OP_CMD(TOSHIBA_NAND_CMD_ECC_STATUS_READ,
--				    PSEC_TO_NSEC(sdr->tADL_min)),
-+				    NAND_COMMON_TIMING_NS(conf, tADL_min)),
- 			NAND_OP_8BIT_DATA_IN(chip->ecc.steps, ecc_status, 0),
- 		};
- 		struct nand_operation op = NAND_OPERATION(chip->cur_cs, instrs);
-+		unsigned int i;
-+		int ret;
+ 	for (i = 0; i < ARRAY_SIZE(r9a06g032_clocks); ++i) {
+ 		const struct r9a06g032_clkdesc *d = &r9a06g032_clocks[i];
+-		const char *parent_name = d->source ?
+-			__clk_get_name(clocks->data.clks[d->source - 1]) :
+-			__clk_get_name(mclk);
++		const char *parent_name;
+ 		struct clk *clk = NULL;
+ 
++		if (d->source) {
++			struct clk *parent = clocks->data.clks[d->source - 1];
 +
-+		if (chip->ecc.steps > TOSHIBA_NAND_MAX_ECC_STEPS)
-+			return -EOPNOTSUPP;
-+
-+		/* ECC status bytes are received twice in NV-DDR mode */
-+		if (nand_interface_is_nvddr(conf)) {
-+			instrs[1].ctx.data.len *= 2;
-+			instrs[1].ctx.data.buf.in = ddrbuf;
++			if (IS_ERR_OR_NULL(parent)) {
++				clocks->data.clks[d->index] = parent;
++				continue;
++			}
++			parent_name = __clk_get_name(parent);
++		} else {
++			parent_name = __clk_get_name(mclk);
 +		}
 +
-+		ret = nand_exec_op(chip, &op);
-+		if (!ret && nand_interface_is_nvddr(conf)) {
-+			for (i = 0; i < chip->ecc.steps; i++)
-+				ecc_status[i] = ddrbuf[i * 2];
-+		}
- 
--		return nand_exec_op(chip, &op);
-+		return ret;
- 	}
- 
- 	return -ENOTSUPP;
+ 		switch (d->type) {
+ 		case K_FFC:
+ 			clk = clk_register_fixed_factor(NULL, d->name,
 -- 
 2.43.0
 
