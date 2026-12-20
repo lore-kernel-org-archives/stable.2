@@ -1,98 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784015;
-	b=aW21dVLb156X1MjeAScek11bHqNLdBcCVymVZtV3E3wz11r7BpBfC/fxYGK69VQeDoYQ
-	 T7kgCeSKeyryK9VXF6IIEbmxbgJzjeqKaiU+2a3rFdw6Qifm17dzirv8HpQ5ysIRaKPhf
-	 l51bu7ytPulMJJ+7JJ9/om8CXEeKdbBqbjmQpYGroKZ7f3rWNu9RcgU8nZGZkm6gEA+04
-	 smJXg8yFDMPLhO1ZUt3BoVl1+g+pDCdCBcQ2Uh3BHzQWADBHWIDyhK20VR3bMLQzs7AUq
-	 wgEu6e+8RBgvfjeZdCxuYCJ4IeENumBb8zyYzW7RYk4zJGLq8mCFcZaqJGbmVcnqZlQ==
+	t=1797784078;
+	b=ru96as3ER+chIpPbykE1eZFTxMQ3KHg9d80o1Q6CwB6ba9J7VrJAIOMLxZhHF/UNCx40
+	 TwiYvEGCSPTY2GRKCTUJPmMbHpa0h0N73V5Um8pMemVEhP9qQRdU+7SXAgmNekt06Tanq
+	 TNkoLP+DcL9v0Y3aVtBSKMCfaAyvaD2k/oEuDHXbDxQB4DkljfC3+JR1F2ISrcZjubrcn
+	 gkjSCERYPbPDfcZmm5E2lUwRUECRCh4dAymzVwPrYwLAsDVYcqkAMwsmcs3/L8rjtWJgq
+	 LQuHE/5zg8gAr0N87meVpnEuJSLy+plLJKqZFoN+BLmRSA3Aj/x5um6xoHL55tDHIDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784015;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DkKJULpToepAvMZkR26Uxvc5vjNDlTg52YLy5vz48ek=;
-	b=Sgtri5bj80RjpUltfv9DZyd5TBhUsR8UX6IeRo2eq/6o9Gu3afdkUf2zX7vhSMuVja7l
-	 RODKT2aJy6hv+ABnGGHXFcjXhuYO2VWIvxDwZYQSUHEIDxuX21f9EEGlAxGCa2zdmBXtI
-	 aGtwq29v+aHF+gUNFUg8lHqX6iBEdw5mlWSWVmZRsvDmMCJ8i0AJIoTgSBQVwhbrGRaTf
-	 uljn4G1vpUmoScSlXhTwCjqk70+AaJrPnZvicGWExOX0ZpijiNBpRMFACxjJUNhRVWUwC
-	 tObINA2UyLvG+11Sdx9ttW1GSW1xf2Es4KybA2lLoKTBXrxpv4RWnaNSJ4KxE+ZOnKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784078;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3pniUouOtnqiV4MtsMphCrjrajpoiaeZLd5+FRBTZL4=;
+	b=ZX1ddTQdODXQ9OsVhrw87uFlMYLvXCrgQFXq/FJNHWrE6OTjSSUqggLpoIUBjU1mJBUO
+	 XqcrJezAuYZTvN9Sxbjc7CEI93G7jFDQq39XYOct1fWjbJ7stKbYOipWIZebY3fWSc/Wl
+	 UujpKalTjF+D3rbeoaXPgHWnhXkgP59KU1zBHC/mgY+epGjUnUFk5W4VHwYxGKsYfwgbH
+	 xhZy9uhBX4VclQ3argSsae9ladT8n9Ie4oGrcTQ2yIaYRFnP4z5ByibbS2QCIbzrGzCYs
+	 MXWWPOUpEiMaz7xJs4XXXPmy+QxK9syfs6nd6gI+5o2+MOYNlhH85q/KWkYp20L8p/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QUw49LTA;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="u/Zz0I0h";
+	arc=none smtp.remote-ip=203.205.221.236
+Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A83C606A325
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A83C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E56CC606A31A;
+	Sun, 20 Dec 2026 16:27:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E56CC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QUw49LTA
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4ed55f28ac3so1361026f8f.2
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 08:26:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797784013; x=1798388813; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DkKJULpToepAvMZkR26Uxvc5vjNDlTg52YLy5vz48ek=;
-        b=QUw49LTAoUg1ySeDsRYlC8hekkRJPJJPAy+wzeOLWiqR6alzXv986SJXFt2ZK0OC7y
-         /A5+oZ98fWyHFXihRMFXTwN4DoQaqb3dZoczMpVGyo/0jD8y5/CQ6Yc++S9LdOPLRuvN
-         aDZIVLj00Z66x9v7lcnKvi63dwT8vt8J3bUT1MaEOaGt2FyPVZwitSZShJ+/TKwZLYdq
-         yqwLt2EWgV0q3NA3akl5LXEV9BUp/GQeOrvvEfv32Y0cTWTpAZd9XhTE6XO8+u8fLBSx
-         Uf3kzXQUGJTmZTY+j64jstcEpkknDLbWWxRi7usaG5d0UbVvH5hFePA85AHFyGj8hYwR
-         Z3oQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797784013; x=1798388813;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DkKJULpToepAvMZkR26Uxvc5vjNDlTg52YLy5vz48ek=;
-        b=NwoCY+I0ChL2g3eO43JHpVnVl8nyWdI8AAY2MZ9hei7qu9yOst6LcGE1v+c5xkqse7
-         6ZOeD4SOKP7LLK8WOLTd2alIzsxvHGDTigP4pZCNIQfMneOATpYkeDnkuBhQl9zlFvdX
-         Ki24kml7teCxKiBnrRksxWZjzwSUW+fpp3oVsa6u06hc0/ssXU1ed+mL+exmxOwdkkZJ
-         Qh1EkBQSAckX8rOSp5rk6+SyEHe7WSp7nYAoTt2wzWo80XLd/pdpEkefGtI87OWRlty5
-         rGqWIonvHKEV30FB7zr+9BLykjb6jQNYBBqam/HmkNMdMEiJkeQ2ZUSxk5knLYDDXAnu
-         +5WA==
-X-Forwarded-Encrypted: i=1; AL+hErEmoMTCTZdltxO6M/xwdJZwN3wgsaP0Ge6gfPmV8FmlDddwOwK5zGKP42t2KurkASsMcycUeHE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4B62ED8VrlBHDowXbQZgKS6gif95LUsI5oVGHaz9rMuC5yEZE
-	UgKLyh5eiacHEs1taQNH4luEe4sM7Fidkig3KUdy7bsOJqc0f7x8SIRy
-X-Gm-Gg: AZFdTZfWULus0kBLYr5toBoTSLHfk9Inh+znQrJfwQS7CIOs+Al3aSpZq9XMztZmcHq
-	j0j7ubBU01n3Vd+Tnn3oSnvFJn3nHhT8/bpMdvkhjIMTVnvHVRK+RL6OtOmgs4J6NUQFEL0c+Tt
-	Vv4aJ0hcnnXfcBeEV+ZJQx/Yw/M52uQrcn8mrhvWLO+tq6oa2K21EXrdZVtKG+NMNgNDAuHMoqY
-	9Bd0oCzpWABKODFtWoFRZ7Qk6KR3PcvqcfDPvFWgKAZhmrZ8J4Hgh6s77tqaEs2svbWKjPslg45
-	3474KUW7/fEZsLEGu9vmXQA6OTcTj07nE7wu0/+5AGyeTTPW4NOAsy977NnrY/njJgZKDQeH7tH
-	WDC+nTF7s5EffXga1dVuAyb9uqmn9QQaMJH/ND/d8tsqgwwxch9q6Z9d4dFvTRNsB0JxBB+bzqn
-	+PneNJqFxn6RW6RDpOdFiSNW0BpuMIRUJ+yWAlQXa4efSRZoT5Nvz/PV08+OclOJlEJeJc132bb
-	fYP9egXkP2T7dqk+9b4XAD5yMDGc/RYR9hVkEPUWrLFAa5KDOfYPsmjaxWqRmfa6GxHqe3FLtAu
-	LFNYQgYpW89pogX/RnGH+9Xdg1GaESXET97vucGWqse02kVgylasRQaIexl6x4hqpJJCLxBKQcs
-	4LR3EXj07u83riNUAvNQXKsMhzu8wBjYheXhsl6wA4MIEVdotIe5Qhxz4UTxU26H3j7I5MWpcoV
-	yZqoYKCuk=
-X-Received: by 2002:a05:6000:4516:b0:491:f150:caa7 with SMTP id ffacd0b85a97d-4eee4aff738mr5278025f8f.54.1797784013294;
-        Sun, 20 Dec 2026 08:26:53 -0800 (PST)
-Received: from fre3dom.speedport.ip (p200300e37f19a929575d499d96d557f0.dip0.t-ipconnect.de. [2003:e3:7f19:a929:575d:499d:96d5:57f0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1ccee78sm11138035f8f.48.2026.12.20.08.26.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 08:26:51 -0800 (PST)
-From: Javid Rzayev <javid.rzyv@gmail.com>
-To: karol.wachowski@linux.intel.com,
-	andrzej.kacprowski@linux.intel.com,
-	dawid.osuchowski@linux.intel.com
-Cc: ogabbay@kernel.org,
-	jacek.lawrynowicz@linux.intel.com,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=u/Zz0I0h
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797784072;
+	bh=3pniUouOtnqiV4MtsMphCrjrajpoiaeZLd5+FRBTZL4=;
+	h=From:To:Cc:Subject:Date;
+	b=u/Zz0I0hWtw4lWqxHf3FwSD2397iajvoFY+xQBxGBbegUE6ekr+Qud3vmBO1AMHvR
+	 0IbhLL8EHeKIOQzHFc9PwMErN7C3fIgeSLwYYPrL4ReSEwu70rhJtMrq5VpXqEOV5k
+	 Wz7PSzBlKMNrxTDiZCHOBK1MNIr8cfNTewU9E/L4=
+Received: from DESKTOP-Q6DHU79 ([183.95.251.123])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 6F097840; Mon, 21 Dec 2026 00:27:48 +0800
+X-QQ-mid: xmsmtpt1797784068t7axrgmim
+Message-ID: <tencent_99CEBCD3FBC66DF8E1376853CB84A59E8309@qq.com>
+X-QQ-XMAILINFO: MDbayGdXPuoeTNXzKHntFRB79VnhjQTtQIm9lqiIufy9SXJ+TO8Uf4jmqvV2Tb
+	 vZask6mH4nO9hOujbYK6s2Zt9faXelmQWEHDqVKGqZ/eORNnj81nbfpspY3f+yIb6+/qGyVABlZy
+	 uWlJLQ8KFLnNph7VHvAITfjRMC8A1IzuDpePebk814NjgTuvonwhUClitIcB53WAmtfAkUIglcV5
+	 txJCBkkYY4p2Z5XifHnpPAqzN4cUWHo4Ay8oIhjPp3Ve9DuDpxREcH14KWL4pkKCgbAOVq9UCf2S
+	 zCninBY9k23Sgrw6TkKuETgkupqDEgp1F6B3sJ4kSloZsN8I47d2CzjYKVowVEPj42r17j/BPx/o
+	 +jnCUxPBbx5KBRqi/DFRVuM//8kI7pn/5MXGxC5ACfXFcQxLeXmvFJYAY7lwN7uleoUIsj+E6DTy
+	 tKMp2dgfYm8EqrbMZAa6Wpd9dA2sokrO6XI+tDwCuv1ERtRTeHpOmrfHsABmE5EsTZJHzy5rdTUg
+	 3sX3dBgqfK0kEmZoxnl4yYgTwadTLMOdONgsDK85X5dbNV9h1Bu+Etlfz/2rY5CLaM5oN/41KtKI
+	 ds6DY8xAIerS+Ja1TkycEkwB6/1Nr/6/Aa/sJciO9pgaHocCprUw4sZko8upnrf8Zs2toCFZ+jnd
+	 dhMMNXs6D2nmMLP3X76Nt9Tn13VB2lZkFwoF7Z9Gk4bwSUL05PKp94+gwAV6LEIhmv96zhkWtLVI
+	 q2qrjLyetnCOFB3DVF6zAXpCQraQU9O1E3TycqdeHvEiCOs1cspt8y3/MKjpyckz7475LjqG5pR2
+	 SYWYZdcKkbzR3DhKmQIhDKyZol2oZxicJ0b4iL5Q8dekRpvBSqvMECFoZJ6XgbJ003JsQAbz5abz
+	 adoRJd98yquz/sQnYzjnqCqhLKNQGg0DsC6y9Df2ygdIstw7skKAD+xWZXlOEjkDCPLzbYXH06tW
+	 ANcCGsBm015+ALhdfr5D9l5JYs8j/BE/rQBFD4Foq31oEYf+c+Io+0HYYaq3GWok1/4AU0mnw+zq
+	 zn8g4n9nsZ/3gsYXCnJQMTaFpeubCC11Y3j4RK8S2R5hpdXA3VugrhhsqoeSFWUeUrf8W+VwfXjS
+	 cfs2Gw
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Xiaobo Jin <jinxiaobo25@foxmail.com>
+To: Jian Shen <shenjian15@huawei.com>,
+	Jijie Shao <shaojijie@huawei.com>
+Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Javid Rzayev <javid.rzyv@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] accel/ivpu: Add PCI shutdown callback
-Date: Sun, 20 Dec 2026 17:26:44 +0100
-Message-ID: <20261220162644.6857-1-javid.rzyv@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	Shuaisong Yang <yanghuaisong@h-partners.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	stable@vger.kernel.org,
+	Xiaobo Jin <jinxiaobo25@foxmail.com>
+Subject: [PATCH net v2] net: hns3: fix copper link down on skipped MAC config
+Date: Mon, 21 Dec 2026 00:27:49 +0800
+X-OQ-MSGID: <20261220162749.1235-1-jinxiaobo25@foxmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,102 +86,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver has no shutdown callback so when system shuts down or reboots
-NPU stays running and PCI core even wakes it first. So when NPU attached
-in to VM, after virsh shutdown or a clean poweroff inside the VM, the
-host's FLR on the NPU freezes the whole host.
+Commit c711f6d1cee9 ("net: hns3: fix permanent link down deadlock after
+reset") changed the explicit MAC speed/duplex configuration condition from
+"!mac.autoneg" to "!mac.req_autoneg", so that the user-requested autoneg
+state is used instead of the hardware state read back from the firmware.
 
-Add a new PCI shutdown in ivpu_pm.c, same way like
-ivpu_pm_reset_prepare_cb. First disabling PM recovery, setting
-reset_pending, disabling runtime PM and taking reset_lock, which stays
-held so no new jobs can be submitted after shutdown. Then if NPU is not
-suspended, preparing for reset and doing shutdown. Current jobs are
-aborted at the end, when NPU is already stopped.
+For copper ports, however, the new condition is never true:
 
-Fixes: 35b137630f08 ("accel/ivpu: Introduce a new DRM driver for Intel VPU")
-Cc: stable@vger.kernel.org
-Signed-off-by: Javid Rzayev <javid.rzyv@gmail.com>
+ - hclge_configure() initializes req_autoneg to AUTONEG_ENABLE, and
+   hclge_init_ae_dev() only re-syncs it from the firmware for non-copper
+   media, since autoneg on copper is handled by the external PHY;
+ - support_autoneg is only reported by hclge_get_sfp_info(), which
+   hclge_update_port_info() never reaches for copper media, so it stays 0.
+
+As a result hclge_cfg_mac_speed_dup_hw() is never called, the IMP
+firmware reports the MAC rate as unconfigured and keeps the port link
+down.
+
+The link-up path cannot recover either. hclge_mac_adjust_link() calls
+hclge_cfg_mac_speed_dup(), which returns early when the requested speed
+equals the cached mac->speed. Since the cache is pre-populated with
+cfg.default_speed, a PHY that negotiates exactly that speed results in
+the command being silently dropped, and tx_timeout storms follow.
+
+Fix this by additionally requiring support_autoneg, so that ports whose
+MAC does not do autoneg always get their MAC speed/duplex configured
+explicitly. Fiber behavior is unchanged, as support_autoneg is set for
+those ports.
+
+While at it, harden the newly reachable path: normalize the duplex with
+hclge_check_speed_dup(), keep mac->speed/mac->duplex in sync after
+programming the hardware, skip the configuration when req_speed is not a
+valid speed instead of failing the reset, and leave IMP-managed PHYs
+alone so that PHY autoneg and MAC configuration stay consistent.
+
+Tested on a 4-PF HNS3 NIC (19e5:a224) with a YT8521 copper PHY: f0 and
+f2 both link up at 1000Mb/s and tx_timeout stops increasing.
+
+The v2 changes only add guards on the error paths and leave this path
+unchanged; the test platform is no longer available, so they were not
+re-tested on hardware.
+
+An AI coding assistant (Claude Code 1.2.2, glm-5.2) helped analyze the
+root cause and draft this changelog; the fix was reviewed and tested by
+the submitter.
+
+Fixes: c711f6d1cee9 ("net: hns3: fix permanent link down deadlock after reset")
+Cc: stable@vger.kernel.org # 7.2+
+Closes: https://atomgit.com/openeuler/kernel/issues/9784
+Signed-off-by: Xiaobo Jin <jinxiaobo25@foxmail.com>
 ---
 Changes in v2:
-- Moved shutdown to ivpu_pm.c, based on ivpu_pm_reset_prepare_cb,
-  after Sashiko AI review
-- Take reset_lock and keep it held, so no new jobs after shutdown
-- Disable recovery and runtime PM before stopping NPU
-- Skip HW access if NPU is already suspended
-- Abort jobs after NPU is stopped, same order as in recovery
-- v1: https://lore.kernel.org/all/20261219011055.6522-1-javid.rzyv@gmail.com/
+ - Normalize req_duplex with hclge_check_speed_dup() before programming
+   the MAC, so that an unsupported 1000M half-duplex cannot reach the
+   firmware (Sashiko).
+ - Keep mac->speed/mac->duplex in sync after hclge_cfg_mac_speed_dup_hw()
+   so that a later hclge_cfg_mac_speed_dup() does not skip the command
+   because of a stale cache (Sashiko).
+ - Skip the configuration when req_speed is not a valid speed instead of
+   failing the reset (Sashiko).
+ - Exclude IMP-managed PHYs from the forced MAC configuration, preserving
+   the c711f6d1cee9 behavior for that topology (Sashiko).
+Link: https://lore.kernel.org/netdev/tencent_BF18E02D69DDCAFEA56A8228BC99FA366D09@qq.com/
+---
+ .../hisilicon/hns3/hns3pf/hclge_main.c        | 38 ++++++++++++++++---
+ 1 file changed, 32 insertions(+), 6 deletions(-)
 
-Tested on Arrow Lake NPU 8086:ad1d, host kernel 7.4-rc7, NPU passed
-to a KVM guest. Guest kernel without this patch (base bc1673beace7)
-hangs the host. With v2: alive 3 out of 3 (2 poweroff, 1 virsh
-shutdown), with v1: alive 6 out of 6.
-
-How to reproduce: in the guest run npuload (a small program that
-opens /dev/accel/accel0 and creates buffers in a loop) followed by
-poweroff right away.
-
- drivers/accel/ivpu/ivpu_drv.c |  1 +
- drivers/accel/ivpu/ivpu_pm.c  | 20 ++++++++++++++++++++
- drivers/accel/ivpu/ivpu_pm.h  |  1 +
- 3 files changed, 22 insertions(+)
-
-diff --git a/drivers/accel/ivpu/ivpu_drv.c b/drivers/accel/ivpu/ivpu_drv.c
-index 2c761a6aa6ca..456d52b06944 100644
---- a/drivers/accel/ivpu/ivpu_drv.c
-+++ b/drivers/accel/ivpu/ivpu_drv.c
-@@ -959,6 +959,7 @@ static struct pci_driver ivpu_pci_driver = {
- 	.id_table = ivpu_pci_ids,
- 	.probe = ivpu_probe,
- 	.remove = ivpu_remove,
-+	.shutdown = ivpu_pm_shutdown_cb,
- 	.driver = {
- 		.pm = &ivpu_drv_pci_pm,
- 	},
-diff --git a/drivers/accel/ivpu/ivpu_pm.c b/drivers/accel/ivpu/ivpu_pm.c
-index 9daecee4046e..51a0db5682c7 100644
---- a/drivers/accel/ivpu/ivpu_pm.c
-+++ b/drivers/accel/ivpu/ivpu_pm.c
-@@ -401,6 +401,26 @@ void ivpu_pm_reset_done_cb(struct pci_dev *pdev)
- 	ivpu_dbg(vdev, PM, "Post-reset done.\n");
- }
+diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+index e6af939c1c19..0f30cd9e8d7f 100644
+--- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
++++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+@@ -9480,20 +9480,46 @@ static int hclge_set_wol(struct hnae3_handle *handle,
  
-+void ivpu_pm_shutdown_cb(struct pci_dev *pdev)
-+{
-+	struct ivpu_device *vdev = pci_get_drvdata(pdev);
-+
-+	disable_work_sync(&vdev->pm->recovery_work);
-+	atomic_set(&vdev->pm->reset_pending, 1);
-+	pm_runtime_disable(vdev->drm.dev);
-+
-+	down_write(&vdev->pm->reset_lock);
-+	ivpu_stop_job_timeout_detection(vdev);
-+
-+	if (!pm_runtime_status_suspended(vdev->drm.dev)) {
-+		ivpu_prepare_for_reset(vdev);
-+		ivpu_shutdown(vdev);
-+		pm_runtime_set_suspended(vdev->drm.dev);
-+	}
-+
-+	ivpu_jobs_abort_all(vdev);
-+}
-+
- void ivpu_pm_init(struct ivpu_device *vdev)
+ static int hclge_set_autoneg_speed_dup(struct hclge_dev *hdev)
  {
- 	struct device *dev = vdev->drm.dev;
-diff --git a/drivers/accel/ivpu/ivpu_pm.h b/drivers/accel/ivpu/ivpu_pm.h
-index 2f07bb0b43be..32f437a4c13a 100644
---- a/drivers/accel/ivpu/ivpu_pm.h
-+++ b/drivers/accel/ivpu/ivpu_pm.h
-@@ -34,6 +34,7 @@ int ivpu_pm_runtime_resume_cb(struct device *dev);
++	struct hclge_mac *mac = &hdev->hw.mac;
++	u32 speed_fw;
++	u8 duplex;
+ 	int ret;
  
- void ivpu_pm_reset_prepare_cb(struct pci_dev *pdev);
- void ivpu_pm_reset_done_cb(struct pci_dev *pdev);
-+void ivpu_pm_shutdown_cb(struct pci_dev *pdev);
+-	if (hdev->hw.mac.support_autoneg) {
+-		ret = hclge_set_autoneg_en(hdev, hdev->hw.mac.req_autoneg);
++	if (mac->support_autoneg) {
++		ret = hclge_set_autoneg_en(hdev, mac->req_autoneg);
+ 		if (ret)
+ 			return ret;
+ 	}
  
- int __must_check ivpu_rpm_get(struct ivpu_device *vdev);
- void ivpu_rpm_put(struct ivpu_device *vdev);
-
-base-commit: bc1673beace7c40712458c6811c2a44363e57333
+-	if (!hdev->hw.mac.req_autoneg) {
+-		ret = hclge_cfg_mac_speed_dup_hw(hdev, hdev->hw.mac.req_speed,
+-						 hdev->hw.mac.req_duplex,
+-						 hdev->hw.mac.req_lane_num);
++	/* A kernel-managed PHY does the autoneg on copper, so
++	 * support_autoneg stays 0 while req_autoneg remains
++	 * AUTONEG_ENABLE. The MAC speed/duplex must then be programmed
++	 * explicitly, otherwise the firmware reports the port link down
++	 * and tx_timeout storms follow. Ports with an IMP-managed PHY are
++	 * left to the firmware.
++	 */
++	if (!mac->req_autoneg ||
++	    (!mac->support_autoneg && !hnae3_dev_phy_imp_supported(hdev))) {
++		if (hclge_convert_to_fw_speed(mac->req_speed, &speed_fw)) {
++			dev_warn(&hdev->pdev->dev,
++				 "invalid MAC speed %u, skipping config\n",
++				 mac->req_speed);
++			return 0;
++		}
++
++		duplex = hclge_check_speed_dup(mac->req_duplex,
++					       mac->req_speed);
++		ret = hclge_cfg_mac_speed_dup_hw(hdev, mac->req_speed,
++						 duplex, mac->req_lane_num);
+ 		if (ret)
+ 			return ret;
++
++		/* Keep the cache in sync, otherwise a later
++		 * hclge_cfg_mac_speed_dup() may skip the command and leave
++		 * the MAC at the wrong rate.
++		 */
++		mac->speed = mac->req_speed;
++		mac->duplex = duplex;
+ 	}
+ 
+ 	return 0;
 -- 
-2.47.3
+2.52.0.windows.1
 
