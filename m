@@ -1,80 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784078;
-	b=ru96as3ER+chIpPbykE1eZFTxMQ3KHg9d80o1Q6CwB6ba9J7VrJAIOMLxZhHF/UNCx40
-	 TwiYvEGCSPTY2GRKCTUJPmMbHpa0h0N73V5Um8pMemVEhP9qQRdU+7SXAgmNekt06Tanq
-	 TNkoLP+DcL9v0Y3aVtBSKMCfaAyvaD2k/oEuDHXbDxQB4DkljfC3+JR1F2ISrcZjubrcn
-	 gkjSCERYPbPDfcZmm5E2lUwRUECRCh4dAymzVwPrYwLAsDVYcqkAMwsmcs3/L8rjtWJgq
-	 LQuHE/5zg8gAr0N87meVpnEuJSLy+plLJKqZFoN+BLmRSA3Aj/x5um6xoHL55tDHIDg==
+	t=1797784173;
+	b=bElXnCWCx9rBsQEWrRKbK2CagVOQJjPSoILb1CCnyNLciezeF9c4sHLb7PEv1eMWGm9s
+	 edmvuAZhoggjkwg4d5N93ie5F1qGaDb7atdZWgP+67vTPsXVTqTfj2K4ozVvtVJqIgv2e
+	 o4sdKYrPR1mgqQDtFqolXK1/27xjomQCAO9CLWvXdMGf5CG5Zq0m2vf539OimmFM3e6lF
+	 b5r2yJ+Ba1oWcPWPTyTR5pleshQEVcwItVlzwpkihc0wb5ufZyZpW/1XpwqG3L3g3QUdV
+	 EWFJq7+kGsK6jl7UM9lpYc5WIAGahd3EuPZQKbAdOg00ksdJrGv705RJl9R1BqTEo6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784078;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=3pniUouOtnqiV4MtsMphCrjrajpoiaeZLd5+FRBTZL4=;
-	b=ZX1ddTQdODXQ9OsVhrw87uFlMYLvXCrgQFXq/FJNHWrE6OTjSSUqggLpoIUBjU1mJBUO
-	 XqcrJezAuYZTvN9Sxbjc7CEI93G7jFDQq39XYOct1fWjbJ7stKbYOipWIZebY3fWSc/Wl
-	 UujpKalTjF+D3rbeoaXPgHWnhXkgP59KU1zBHC/mgY+epGjUnUFk5W4VHwYxGKsYfwgbH
-	 xhZy9uhBX4VclQ3argSsae9ladT8n9Ie4oGrcTQ2yIaYRFnP4z5ByibbS2QCIbzrGzCYs
-	 MXWWPOUpEiMaz7xJs4XXXPmy+QxK9syfs6nd6gI+5o2+MOYNlhH85q/KWkYp20L8p/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784173;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=SkAF5YD9qOqeWEbKFUfsNuD7SGv0NdvLw2PR6x/AAPU=;
+	b=TI52xO+S9J6rBOcjAKABUwPJSrQWuuCWolb/2CRVNq2GxzfPI2TvCeJApL5sOlgOreg3
+	 GR71fpO7yEyaNr4tSfJpwcK2T5Vivyf+NkaNFRR/kNrLyUb3nytjMHAZfnmr+LQNLat96
+	 2/AMhtqkndeiGXfag4b9dHF+iqJZ/7BJAN5s2izewbMn97C1seEoWfoXtfOfyWhJtHOdc
+	 9F4z3vloEDVDYbwAS9LZy0Gh1zLjrL8wolCYZcwgypqvLKM7LzqWn0RDfsWk1g0PQRByH
+	 pzyvshDsu50IFDfysSzuICnx03s9Fxkinwfj51vfdjak4jqM9KPaUjrGGdXmHDLhf0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="u/Zz0I0h";
-	arc=none smtp.remote-ip=203.205.221.236
-Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fZIn33qT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E56CC606A31A;
-	Sun, 20 Dec 2026 16:27:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E56CC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D59606A31A;
+	Sun, 20 Dec 2026 16:29:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=u/Zz0I0h
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797784072;
-	bh=3pniUouOtnqiV4MtsMphCrjrajpoiaeZLd5+FRBTZL4=;
-	h=From:To:Cc:Subject:Date;
-	b=u/Zz0I0hWtw4lWqxHf3FwSD2397iajvoFY+xQBxGBbegUE6ekr+Qud3vmBO1AMHvR
-	 0IbhLL8EHeKIOQzHFc9PwMErN7C3fIgeSLwYYPrL4ReSEwu70rhJtMrq5VpXqEOV5k
-	 Wz7PSzBlKMNrxTDiZCHOBK1MNIr8cfNTewU9E/L4=
-Received: from DESKTOP-Q6DHU79 ([183.95.251.123])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 6F097840; Mon, 21 Dec 2026 00:27:48 +0800
-X-QQ-mid: xmsmtpt1797784068t7axrgmim
-Message-ID: <tencent_99CEBCD3FBC66DF8E1376853CB84A59E8309@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoeTNXzKHntFRB79VnhjQTtQIm9lqiIufy9SXJ+TO8Uf4jmqvV2Tb
-	 vZask6mH4nO9hOujbYK6s2Zt9faXelmQWEHDqVKGqZ/eORNnj81nbfpspY3f+yIb6+/qGyVABlZy
-	 uWlJLQ8KFLnNph7VHvAITfjRMC8A1IzuDpePebk814NjgTuvonwhUClitIcB53WAmtfAkUIglcV5
-	 txJCBkkYY4p2Z5XifHnpPAqzN4cUWHo4Ay8oIhjPp3Ve9DuDpxREcH14KWL4pkKCgbAOVq9UCf2S
-	 zCninBY9k23Sgrw6TkKuETgkupqDEgp1F6B3sJ4kSloZsN8I47d2CzjYKVowVEPj42r17j/BPx/o
-	 +jnCUxPBbx5KBRqi/DFRVuM//8kI7pn/5MXGxC5ACfXFcQxLeXmvFJYAY7lwN7uleoUIsj+E6DTy
-	 tKMp2dgfYm8EqrbMZAa6Wpd9dA2sokrO6XI+tDwCuv1ERtRTeHpOmrfHsABmE5EsTZJHzy5rdTUg
-	 3sX3dBgqfK0kEmZoxnl4yYgTwadTLMOdONgsDK85X5dbNV9h1Bu+Etlfz/2rY5CLaM5oN/41KtKI
-	 ds6DY8xAIerS+Ja1TkycEkwB6/1Nr/6/Aa/sJciO9pgaHocCprUw4sZko8upnrf8Zs2toCFZ+jnd
-	 dhMMNXs6D2nmMLP3X76Nt9Tn13VB2lZkFwoF7Z9Gk4bwSUL05PKp94+gwAV6LEIhmv96zhkWtLVI
-	 q2qrjLyetnCOFB3DVF6zAXpCQraQU9O1E3TycqdeHvEiCOs1cspt8y3/MKjpyckz7475LjqG5pR2
-	 SYWYZdcKkbzR3DhKmQIhDKyZol2oZxicJ0b4iL5Q8dekRpvBSqvMECFoZJ6XgbJ003JsQAbz5abz
-	 adoRJd98yquz/sQnYzjnqCqhLKNQGg0DsC6y9Df2ygdIstw7skKAD+xWZXlOEjkDCPLzbYXH06tW
-	 ANcCGsBm015+ALhdfr5D9l5JYs8j/BE/rQBFD4Foq31oEYf+c+Io+0HYYaq3GWok1/4AU0mnw+zq
-	 zn8g4n9nsZ/3gsYXCnJQMTaFpeubCC11Y3j4RK8S2R5hpdXA3VugrhhsqoeSFWUeUrf8W+VwfXjS
-	 cfs2Gw
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Xiaobo Jin <jinxiaobo25@foxmail.com>
-To: Jian Shen <shenjian15@huawei.com>,
-	Jijie Shao <shaojijie@huawei.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Shuaisong Yang <yanghuaisong@h-partners.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	stable@vger.kernel.org,
-	Xiaobo Jin <jinxiaobo25@foxmail.com>
-Subject: [PATCH net v2] net: hns3: fix copper link down on skipped MAC config
-Date: Mon, 21 Dec 2026 00:27:49 +0800
-X-OQ-MSGID: <20261220162749.1235-1-jinxiaobo25@foxmail.com>
-X-Mailer: git-send-email 2.52.0.windows.1
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fZIn33qT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96CE91F000D9;
+	Sun, 20 Dec 2026 16:29:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797784173;
+	bh=SkAF5YD9qOqeWEbKFUfsNuD7SGv0NdvLw2PR6x/AAPU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=fZIn33qTm+UvMLIiIdEqceIcYyHJ0KNjnOhib2GX2J0lz6hbLO1lwVLixOVqZutwc
+	 FLd80aaluqesgbYodYEjSbPw7SqnLEhqmj/ge07BHEDR8WoTZTk22Xedo4CvceFs1n
+	 zoWjbNUSxgkgzo8Gww21d37C4VuwRz2ZLzuhyvkc=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: linux-kernel@vger.kernel.org,
+	akpm@linux-foundation.org,
+	torvalds@linux-foundation.org,
+	stable@vger.kernel.org
+Cc: lwn@lwn.net,
+	jslaby@suse.cz,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: Linux 6.18.70
+Date: Sun, 20 Dec 2026 17:29:19 +0100
+Message-ID: <2026122019-recolor-envious-b329@gregkh>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <2026122019-dance-cocoa-009c@gregkh>
+References: <2026122019-dance-cocoa-009c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,129 +61,266 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit c711f6d1cee9 ("net: hns3: fix permanent link down deadlock after
-reset") changed the explicit MAC speed/duplex configuration condition from
-"!mac.autoneg" to "!mac.req_autoneg", so that the user-requested autoneg
-state is used instead of the hardware state read back from the firmware.
-
-For copper ports, however, the new condition is never true:
-
- - hclge_configure() initializes req_autoneg to AUTONEG_ENABLE, and
-   hclge_init_ae_dev() only re-syncs it from the firmware for non-copper
-   media, since autoneg on copper is handled by the external PHY;
- - support_autoneg is only reported by hclge_get_sfp_info(), which
-   hclge_update_port_info() never reaches for copper media, so it stays 0.
-
-As a result hclge_cfg_mac_speed_dup_hw() is never called, the IMP
-firmware reports the MAC rate as unconfigured and keeps the port link
-down.
-
-The link-up path cannot recover either. hclge_mac_adjust_link() calls
-hclge_cfg_mac_speed_dup(), which returns early when the requested speed
-equals the cached mac->speed. Since the cache is pre-populated with
-cfg.default_speed, a PHY that negotiates exactly that speed results in
-the command being silently dropped, and tx_timeout storms follow.
-
-Fix this by additionally requiring support_autoneg, so that ports whose
-MAC does not do autoneg always get their MAC speed/duplex configured
-explicitly. Fiber behavior is unchanged, as support_autoneg is set for
-those ports.
-
-While at it, harden the newly reachable path: normalize the duplex with
-hclge_check_speed_dup(), keep mac->speed/mac->duplex in sync after
-programming the hardware, skip the configuration when req_speed is not a
-valid speed instead of failing the reset, and leave IMP-managed PHYs
-alone so that PHY autoneg and MAC configuration stay consistent.
-
-Tested on a 4-PF HNS3 NIC (19e5:a224) with a YT8521 copper PHY: f0 and
-f2 both link up at 1000Mb/s and tx_timeout stops increasing.
-
-The v2 changes only add guards on the error paths and leave this path
-unchanged; the test platform is no longer available, so they were not
-re-tested on hardware.
-
-An AI coding assistant (Claude Code 1.2.2, glm-5.2) helped analyze the
-root cause and draft this changelog; the fix was reviewed and tested by
-the submitter.
-
-Fixes: c711f6d1cee9 ("net: hns3: fix permanent link down deadlock after reset")
-Cc: stable@vger.kernel.org # 7.2+
-Closes: https://atomgit.com/openeuler/kernel/issues/9784
-Signed-off-by: Xiaobo Jin <jinxiaobo25@foxmail.com>
----
-Changes in v2:
- - Normalize req_duplex with hclge_check_speed_dup() before programming
-   the MAC, so that an unsupported 1000M half-duplex cannot reach the
-   firmware (Sashiko).
- - Keep mac->speed/mac->duplex in sync after hclge_cfg_mac_speed_dup_hw()
-   so that a later hclge_cfg_mac_speed_dup() does not skip the command
-   because of a stale cache (Sashiko).
- - Skip the configuration when req_speed is not a valid speed instead of
-   failing the reset (Sashiko).
- - Exclude IMP-managed PHYs from the forced MAC configuration, preserving
-   the c711f6d1cee9 behavior for that topology (Sashiko).
-Link: https://lore.kernel.org/netdev/tencent_BF18E02D69DDCAFEA56A8228BC99FA366D09@qq.com/
----
- .../hisilicon/hns3/hns3pf/hclge_main.c        | 38 ++++++++++++++++---
- 1 file changed, 32 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-index e6af939c1c19..0f30cd9e8d7f 100644
---- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-+++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
-@@ -9480,20 +9480,46 @@ static int hclge_set_wol(struct hnae3_handle *handle,
+diff --git a/Makefile b/Makefile
+index 811337c26086..1c5aef42c674 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,7 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ VERSION = 6
+ PATCHLEVEL = 18
+-SUBLEVEL = 69
++SUBLEVEL = 70
+ EXTRAVERSION =
+ NAME = Baby Opossum Posse
  
- static int hclge_set_autoneg_speed_dup(struct hclge_dev *hdev)
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index e2d587be2201..60638889db9c 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -135,7 +135,6 @@ struct tun_file {
+ 	struct fasync_struct *fasync;
+ 	/* only used for fasnyc */
+ 	unsigned int flags;
+-	bool nofilter;			/* attached with IFF_NOFILTER */
+ 	union {
+ 		u16 queue_index;
+ 		unsigned int ifindex;
+@@ -175,8 +174,8 @@ struct tun_prog {
+ };
+ 
+ /* Since the socket were moved to tun_file, to preserve the behavior of persist
+- * device, sndbuf and vnet header size were restore when the file were attached
+- * to a persist device.
++ * device, socket filter, sndbuf and vnet header size were restore when the
++ * file were attached to a persist device.
+  */
+ struct tun_struct {
+ 	struct tun_file __rcu	*tfiles[MAX_TAP_QUEUES];
+@@ -195,7 +194,9 @@ struct tun_struct {
+ 	int			vnet_hdr_sz;
+ 	int			sndbuf;
+ 	struct tap_filter	txflt;
+-	struct sock_fprog	fprog;		/* header, for TUNGETFILTER */
++	struct sock_fprog	fprog;
++	/* protected by rtnl lock */
++	bool			filter_attached;
+ 	u32			msg_enable;
+ 	spinlock_t lock;
+ 	struct hlist_head flows[TUN_NUM_FLOW_ENTRIES];
+@@ -210,7 +211,6 @@ struct tun_struct {
+ 	struct bpf_prog __rcu *xdp_prog;
+ 	struct tun_prog __rcu *steering_prog;
+ 	struct tun_prog __rcu *filter_prog;
+-	struct tun_prog __rcu *cbpf_prog;	/* from TUNATTACHFILTER */
+ 	struct ethtool_link_ksettings link_ksettings;
+ 	/* init args */
+ 	struct file *file;
+@@ -708,7 +708,7 @@ static void tun_detach_all(struct net_device *dev)
+ }
+ 
+ static int tun_attach(struct tun_struct *tun, struct file *file,
+-		      bool nofilter, bool napi, bool napi_frags,
++		      bool skip_filter, bool napi, bool napi_frags,
+ 		      bool publish_tun)
  {
-+	struct hclge_mac *mac = &hdev->hw.mac;
-+	u32 speed_fw;
-+	u8 duplex;
- 	int ret;
+ 	struct tun_file *tfile = file->private_data;
+@@ -734,6 +734,15 @@ static int tun_attach(struct tun_struct *tun, struct file *file,
  
--	if (hdev->hw.mac.support_autoneg) {
--		ret = hclge_set_autoneg_en(hdev, hdev->hw.mac.req_autoneg);
-+	if (mac->support_autoneg) {
-+		ret = hclge_set_autoneg_en(hdev, mac->req_autoneg);
- 		if (ret)
- 			return ret;
+ 	err = 0;
+ 
++	/* Re-attach the filter to persist device */
++	if (!skip_filter && (tun->filter_attached == true)) {
++		lock_sock(tfile->socket.sk);
++		err = sk_attach_filter(&tun->fprog, tfile->socket.sk);
++		release_sock(tfile->socket.sk);
++		if (!err)
++			goto out;
++	}
++
+ 	if (!tfile->detached &&
+ 	    ptr_ring_resize(&tfile->tx_ring, dev->tx_queue_len,
+ 			    GFP_KERNEL, tun_ptr_free)) {
+@@ -784,7 +793,6 @@ static int tun_attach(struct tun_struct *tun, struct file *file,
+ 	 * initialized tfile; otherwise we risk using half-initialized
+ 	 * object.
+ 	 */
+-	WRITE_ONCE(tfile->nofilter, nofilter);
+ 	if (publish_tun)
+ 		rcu_assign_pointer(tfile->tun, tun);
+ 	rcu_assign_pointer(tun->tfiles[tun->numqueues], tfile);
+@@ -1019,7 +1027,6 @@ static netdev_tx_t tun_net_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	int txq = skb->queue_mapping;
+ 	struct netdev_queue *queue;
+ 	struct tun_file *tfile;
+-	struct tun_prog *prog;
+ 	int len = skb->len;
+ 
+ 	rcu_read_lock();
+@@ -1044,21 +1051,9 @@ static netdev_tx_t tun_net_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		goto drop;
  	}
  
--	if (!hdev->hw.mac.req_autoneg) {
--		ret = hclge_cfg_mac_speed_dup_hw(hdev, hdev->hw.mac.req_speed,
--						 hdev->hw.mac.req_duplex,
--						 hdev->hw.mac.req_lane_num);
-+	/* A kernel-managed PHY does the autoneg on copper, so
-+	 * support_autoneg stays 0 while req_autoneg remains
-+	 * AUTONEG_ENABLE. The MAC speed/duplex must then be programmed
-+	 * explicitly, otherwise the firmware reports the port link down
-+	 * and tx_timeout storms follow. Ports with an IMP-managed PHY are
-+	 * left to the firmware.
-+	 */
-+	if (!mac->req_autoneg ||
-+	    (!mac->support_autoneg && !hnae3_dev_phy_imp_supported(hdev))) {
-+		if (hclge_convert_to_fw_speed(mac->req_speed, &speed_fw)) {
-+			dev_warn(&hdev->pdev->dev,
-+				 "invalid MAC speed %u, skipping config\n",
-+				 mac->req_speed);
-+			return 0;
-+		}
-+
-+		duplex = hclge_check_speed_dup(mac->req_duplex,
-+					       mac->req_speed);
-+		ret = hclge_cfg_mac_speed_dup_hw(hdev, mac->req_speed,
-+						 duplex, mac->req_lane_num);
- 		if (ret)
- 			return ret;
-+
-+		/* Keep the cache in sync, otherwise a later
-+		 * hclge_cfg_mac_speed_dup() may skip the command and leave
-+		 * the MAC at the wrong rate.
-+		 */
-+		mac->speed = mac->req_speed;
-+		mac->duplex = duplex;
- 	}
+-	/* Classic filter set with TUNATTACHFILTER.  A queue attached with
+-	 * IFF_NOFILTER does not run it.
+-	 */
+-	prog = rcu_dereference(tun->cbpf_prog);
+-	if (prog && !READ_ONCE(tfile->nofilter)) {
+-		/* A filter returning 0 drops the packet, any other value is
+-		 * the length to keep.  pskb_trim() does nothing when that
+-		 * length is larger than the skb.
+-		 */
+-		len = bpf_prog_run_clear_cb(prog->prog, skb);
+-		if (!len || pskb_trim(skb, len)) {
+-			drop_reason = SKB_DROP_REASON_SOCKET_FILTER;
+-			goto drop;
+-		}
+-	}
++	if (tfile->socket.sk->sk_filter &&
++	    sk_filter_reason(tfile->socket.sk, skb, &drop_reason))
++		goto drop;
  
+ 	len = run_ebpf_filter(tun, skb, len);
+ 	if (len == 0) {
+@@ -2323,7 +2318,6 @@ static void tun_free_netdev(struct net_device *dev)
+ 	security_tun_dev_free_security(tun->security);
+ 	__tun_set_ebpf(tun, &tun->steering_prog, NULL);
+ 	__tun_set_ebpf(tun, &tun->filter_prog, NULL);
+-	__tun_set_ebpf(tun, &tun->cbpf_prog, NULL);
+ }
+ 
+ static void tun_setup(struct net_device *dev)
+@@ -2888,6 +2882,7 @@ static int tun_set_iff(struct net *net, struct file *file, struct ifreq *ifr)
+ 		tun->vnet_hdr_sz = sizeof(struct virtio_net_hdr);
+ 
+ 		tun->align = NET_SKB_PAD;
++		tun->filter_attached = false;
+ 		tun->sndbuf = tfile->socket.sk->sk_sndbuf;
+ 		tun->rx_batched = 0;
+ 		RCU_INIT_POINTER(tun->steering_prog, NULL);
+@@ -2989,34 +2984,39 @@ static int set_offload(struct tun_struct *tun, unsigned long arg)
  	return 0;
--- 
-2.52.0.windows.1
-
+ }
+ 
+-static int tun_attach_filter(struct tun_struct *tun, void __user *data)
++static void tun_detach_filter(struct tun_struct *tun, int n)
+ {
+-	struct sock_fprog fprog;
++	int i;
+ 	struct tun_file *tfile;
+-	struct bpf_prog *prog;
+-	int i, ret;
+ 
+-	if (copy_from_user(&fprog, data, sizeof(fprog)))
+-		return -EFAULT;
++	for (i = 0; i < n; i++) {
++		tfile = rtnl_dereference(tun->tfiles[i]);
++		lock_sock(tfile->socket.sk);
++		sk_detach_filter(tfile->socket.sk);
++		release_sock(tfile->socket.sk);
++	}
+ 
+-	ret = bpf_prog_create_from_user(&prog, &fprog, NULL, false);
+-	if (ret)
+-		return ret;
++	tun->filter_attached = false;
++}
+ 
+-	ret = __tun_set_ebpf(tun, &tun->cbpf_prog, prog);
+-	if (ret) {
+-		bpf_prog_destroy(prog);
+-		return ret;
+-	}
++static int tun_attach_filter(struct tun_struct *tun)
++{
++	int i, ret = 0;
++	struct tun_file *tfile;
+ 
+ 	for (i = 0; i < tun->numqueues; i++) {
+ 		tfile = rtnl_dereference(tun->tfiles[i]);
+-		WRITE_ONCE(tfile->nofilter, false);
++		lock_sock(tfile->socket.sk);
++		ret = sk_attach_filter(&tun->fprog, tfile->socket.sk);
++		release_sock(tfile->socket.sk);
++		if (ret) {
++			tun_detach_filter(tun, i);
++			return ret;
++		}
+ 	}
+ 
+-	/* Only TUNGETFILTER reads it */
+-	tun->fprog = fprog;
+-	return 0;
++	tun->filter_attached = true;
++	return ret;
+ }
+ 
+ static void tun_set_sndbuf(struct tun_struct *tun)
+@@ -3212,7 +3212,7 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 
+ 		if (tfile->detached)
+ 			ifr.ifr_flags |= IFF_DETACH_QUEUE;
+-		if (tfile->nofilter || !rcu_access_pointer(tun->cbpf_prog))
++		if (!tfile->socket.sk->sk_filter)
+ 			ifr.ifr_flags |= IFF_NOFILTER;
+ 
+ 		if (copy_to_user(argp, &ifr, ifreq_len))
+@@ -3367,7 +3367,11 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 		ret = -EINVAL;
+ 		if ((tun->flags & TUN_TYPE_MASK) != IFF_TAP)
+ 			break;
+-		ret = tun_attach_filter(tun, argp);
++		ret = -EFAULT;
++		if (copy_from_user(&tun->fprog, argp, sizeof(tun->fprog)))
++			break;
++
++		ret = tun_attach_filter(tun);
+ 		break;
+ 
+ 	case TUNDETACHFILTER:
+@@ -3375,7 +3379,8 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 		ret = -EINVAL;
+ 		if ((tun->flags & TUN_TYPE_MASK) != IFF_TAP)
+ 			break;
+-		ret = __tun_set_ebpf(tun, &tun->cbpf_prog, NULL);
++		ret = 0;
++		tun_detach_filter(tun, tun->numqueues);
+ 		break;
+ 
+ 	case TUNGETFILTER:
+diff --git a/include/linux/filter.h b/include/linux/filter.h
+index 0751a30aa298..623092e20305 100644
+--- a/include/linux/filter.h
++++ b/include/linux/filter.h
+@@ -1143,13 +1143,10 @@ static inline int sk_filter(struct sock *sk, struct sk_buff *skb)
+ 	return sk_filter_trim_cap(sk, skb, 1, &ignore_reason);
+ }
+ 
+-static inline enum skb_drop_reason
+-sk_filter_reason(struct sock *sk, struct sk_buff *skb)
++static inline int sk_filter_reason(struct sock *sk, struct sk_buff *skb,
++				   enum skb_drop_reason *reason)
+ {
+-	enum skb_drop_reason drop_reason;
+-
+-	sk_filter_trim_cap(sk, skb, 1, &drop_reason);
+-	return drop_reason;
++	return sk_filter_trim_cap(sk, skb, 1, reason);
+ }
+ 
+ struct bpf_prog *bpf_prog_select_runtime(struct bpf_prog *fp, int *err);
+diff --git a/net/core/sock.c b/net/core/sock.c
+index a948f25decbd..280368ed92dc 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -527,8 +527,8 @@ sock_queue_rcv_skb_reason(struct sock *sk, struct sk_buff *skb)
+ 	enum skb_drop_reason drop_reason;
+ 	int err;
+ 
+-	drop_reason = sk_filter_reason(sk, skb);
+-	if (drop_reason)
++	err = sk_filter_reason(sk, skb, &drop_reason);
++	if (err)
+ 		return drop_reason;
+ 
+ 	err = __sock_queue_rcv_skb(sk, skb);
