@@ -1,66 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797759326;
-	b=bpoSN9pdOyRJzVkC39q1WztY7LPuxCAupzMpfT5dAkxHDLA1eXaz0RczZPJDa/DdFJOj
-	 yuZ0P1/Z4wa/q6JH1hxHdlzfSJZwoi1fMy+2HDre3C47hnbS4H0DTBAcSWBFRPQO2xVnS
-	 fqQOaru0kKd0vsoIKu/oy0NXUU3zyeT9bs1SUJDMveLOzQGMMRtzj8kenxnrN7UDtGKq8
-	 0LclAsg1SzUtnZuOCsoy+wF/oVJdTUL3eGYQ1MwZgKGaAeH8RiTqKvvrSOjdVbKBSOvwb
-	 EehIPOnp1vFRUUc9gMtWAoxHRKA/y6iUAH0I38EEyq4Af70ODhatw2m6EL0KB04cJRw==
+	t=1797759334;
+	b=x9ZozAlfc/AJdMsRF6o9eOPSG5Z9PzyYo4qvOjNTt4wPCkcB6CJ+/YJVIguzGBL5nkyP
+	 XwexF0rzgpNiDP4i0t0FS+SEnvZfMXF30pPU4ooa83UBj7E65jsmIh6oPVN3G8knbSdq9
+	 MWWv6smdLCjr6kwkrXPeuzHHoWZeyXJ6FE5d5u9zMLKFP9He4zeY+EHi04DNtadFvBj4n
+	 Nw5GPfp03r1Q33cfijTPrS620DM+blUNLpWco7BRGxU+ZSg/eh1OAg9ToNJSrgTGnvcET
+	 TBq2FDE9/75jJRd3chNrT0V3vMGQYrHXYCqXhbx/uWeHo6ki+lGWQRZG3ILxnUVzMjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797759326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797759334;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=XsL62U9q0DsMGYRDmHnQLU4/gE6m/MUEDj6BHlaR6bI=;
-	b=NDuy/zUQB5pFe2OzDbLWUXirTszLrmSjvfJaFY4eLOFBchOh3M77fiK3yOa7Oh2MZVfN
-	 4foJXK4IdUmCJLLCO578Wd2Za+Bo5HBK5wUqKDhKQTgPz0Bb83Kle4sc7U9Y+FzCH24dA
-	 i9cfQiHDoWmz/AC8hcsZ8BgG0HztsNDzF+l+h9h0hMOT/UFMhjHZqdVG1TI2eQKvLhSKS
-	 BlreFOtW9Z78oDzPY7Vs1ZmssHrbnisZN6rt8Cbpcplr2AceM2bsQeoG5jlTBnb0JGAJ6
-	 X0nELIl1+kz2F1PfMP/0DAwtMMT2mYzvusu6gw78a7Ni9h016dyBXSajECDli6VFSjQ==
+	bh=CM0nb1Zbcx8Q9jCyDevHhqaZ7ZWmcX2sO4vWOyHH0YM=;
+	b=m8nYUbnWmmvWP3j1YxuEzNKIPZMbQzO+5pqwDuc5Vy+1QSSkboJPG74MHl/znrVk1VEK
+	 XKqAx2nzUJqZ/hQNezFj2XMvt5c/mteJp4x4/X+d9IQuD57WKEsRZT2d1SOmHGa+sFGcl
+	 GKJEmY/zrc1oXiuIOSfSMKMK5NyMRktz/05/qLpSXLSdz4ryM4HUkSVSlp1XUDNeFq11+
+	 Vgj6OCgE7bc9CDJrPLTkY5Uc+FihnBrKYGxnnB+/8+A35qxkfvN2ABV9gZYOizIq7Obnv
+	 o23y/Na0F9nHMU4a/Rf2y2QSripNJBMJ3cw1Lu5xNniU3mXGvS9u2dht+tX5PPpEFcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Nrw8tPm+;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ca2UYV1e;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7C8606A31A;
-	Sun, 20 Dec 2026 09:35:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F7C8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64444606A325;
+	Sun, 20 Dec 2026 09:35:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64444606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Nrw8tPm+
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ca2UYV1e
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Xs
-	L62U9q0DsMGYRDmHnQLU4/gE6m/MUEDj6BHlaR6bI=; b=Nrw8tPm+DbgEx+b9xQ
-	kaDj0c3mHW75z1IQPbSt80nThOZpvBlhh+OOLOrivQPOqsmALjcZz3bhQshXqNFY
-	YdlCiBhSmpAQ8VfDjos1mXZJZCZ5v7nYAnUG1FPzXxSMCHTcVu9I9zxJ/emKi8Yq
-	HpCdXtCl3TgseO+VGX3y3c4Sk=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=CM
+	0nb1Zbcx8Q9jCyDevHhqaZ7ZWmcX2sO4vWOyHH0YM=; b=Ca2UYV1ewGSX/KExnA
+	HCyY/+XdNpsbgBfnvadMUgweEZ7NGmi/rLsdJHjrj1YGVk7I5EwtAIu6sIjbmA6Y
+	0gkw1kAPZF0eWmkRbWPKBBGwpJL23CpZx65TEpxJZXbsNOxFHzYWnBZUabBsNe8b
+	h3bSn+tE+ufQrICfMAhu3olQ4=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wAX3cwjoSdrmOsKPw--.1477S2;
-	Sun, 20 Dec 2026 17:34:28 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Sean Paul <sean@poorly.run>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgAHPBs5oSdrsPWSMA--.34537S2;
+	Sun, 20 Dec 2026 17:34:50 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
 	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/msm/a5xx: NULL hlsqregs after crashdumper free
-Date: Sun, 20 Dec 2026 17:34:27 +0800
-Message-ID: <20261220093427.183398-1-zihengw03@163.com>
+Subject: [PATCH net] libie: clear FW log state and guard data path on init failure
+Date: Sun, 20 Dec 2026 17:34:48 +0800
+Message-ID: <20261220093448.183432-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -72,44 +69,91 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wAX3cwjoSdrmOsKPw--.1477S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw1kKrWkCF4DCF1UXFy7KFg_yoW8JF43pF
-	4DKayIkr48Aw1Sgw47XF1I9FyUCa43AFWI9rW8J3sxuF45ZFy5Cr98Z343Kry5ZFW8Cr1a
-	yr97J39xuFWYkwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UgqXLUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QQWZmsnoSSOggAA3c
+X-CM-TRANSID:PSgvCgAHPBs5oSdrsPWSMA--.34537S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZFW8AFykXw1xWF4kGF4fuFg_yoW5trWkpa
+	yrKry5Wr98Zr4xCF1DXF4rAF90yas8WrWUKF4fZ3y5Cr1jkayUZw45tFy3GFyDuFs8KFya
+	vFyDur1UZrn5AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jptC7UUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+BobrmsnoTr25wAA3R
 
-a5xx_gpu_state_get_hlsq_regs() allocates a5xx_state->hlsqregs and, if
-a5xx_crashdumper_run() fails, frees the buffer without clearing the
-pointer. a5xx_show() then treats the dangling pointer as valid, and
-a5xx_gpu_state_destroy() frees it again.
+In libie_fwlog_init(), if libie_aq_fwlog_get(), the rings allocation,
+or libie_fwlog_alloc_ring_buffs() fails, fwlog->supported remains true.
+When buffer allocation fails, the error path also frees
+fwlog->ring.rings without clearing the pointer or fwlog->ring.size.
 
-Set hlsqregs to NULL after the error-path kfree().
+Both ice_init_hw() and ixgbe_probe() continue after a libie_fwlog_init()
+failure and later call libie_fwlog_deinit(). On the buffer-allocation
+failure path, deinit sees the dangling non-NULL rings pointer and frees
+it again; on all three failure paths, leaving fwlog->supported true also
+allows deinit to issue FW teardown commands against an uninitialized
+instance. In addition, libie_get_fwlog_data() indexes fwlog->ring.rings
+and computes (item + 1) & (size - 1) without checking that the ring is
+initialized.
 
-Fixes: 50f8d21863b9 ("drm/msm/adreno: Add a5xx specific registers for the GPU state")
+Clear fwlog->supported on all three libie_fwlog_init() failure paths,
+clear fwlog->ring.rings and fwlog->ring.size after freeing them on the
+buffer-allocation failure path, and return early in libie_get_fwlog_data()
+when rings is NULL or size is zero.
+
+Fixes: 9d3535e71985 ("ice: add ability to read and configure FW log data")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
-not tested on real hardware.
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1).
+Not tested on real Intel hardware; runtime-tested in QEMU (x86_64,
+KASAN + lockdep) with a temporary in-module selftest injecting -ENOMEM
+in libie_fwlog_alloc_ring_buffs() and calling libie_fwlog_init(),
+libie_get_fwlog_data(), and libie_fwlog_deinit(): unpatched triggered
+KASAN slab-use-after-free in libie_get_fwlog_data() and a GPF; patched
+cleared supported/rings/size and exited cleanly with zero warnings.
 
- drivers/gpu/drm/msm/adreno/a5xx_gpu.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/ethernet/intel/libie/fwlog.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-index 4af6501ef463..548bb6c61e77 100644
---- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-+++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
-@@ -1563,6 +1563,7 @@ static void a5xx_gpu_state_get_hlsq_regs(struct msm_gpu *gpu,
+diff --git a/drivers/net/ethernet/intel/libie/fwlog.c b/drivers/net/ethernet/intel/libie/fwlog.c
+index 96bba57c8..48aaa684e 100644
+--- a/drivers/net/ethernet/intel/libie/fwlog.c
++++ b/drivers/net/ethernet/intel/libie/fwlog.c
+@@ -1032,13 +1032,16 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
  
- 	if (a5xx_crashdumper_run(gpu, &dumper)) {
- 		kfree(a5xx_state->hlsqregs);
-+		a5xx_state->hlsqregs = NULL;
- 		msm_gem_kernel_put(dumper.bo, gpu->vm);
- 		return;
- 	}
+ 		/* read the current config from the FW and store it */
+ 		status = libie_aq_fwlog_get(fwlog, &fwlog->cfg);
+-		if (status)
++		if (status) {
++			fwlog->supported = false;
+ 			return status;
++		}
+ 
+ 		fwlog->ring.rings = kzalloc_objs(*fwlog->ring.rings,
+ 						 LIBIE_FWLOG_RING_SIZE_DFLT);
+ 		if (!fwlog->ring.rings) {
+ 			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log rings\n");
++			fwlog->supported = false;
+ 			return -ENOMEM;
+ 		}
+ 
+@@ -1050,6 +1053,9 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+ 			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log ring data buffers\n");
+ 			libie_fwlog_free_ring_buffs(&fwlog->ring);
+ 			kfree(fwlog->ring.rings);
++			fwlog->ring.rings = NULL;
++			fwlog->ring.size = 0;
++			fwlog->supported = false;
+ 			return status;
+ 		}
+ 
+@@ -1111,6 +1117,9 @@ void libie_get_fwlog_data(struct libie_fwlog *fwlog, u8 *buf, u16 len)
+ {
+ 	struct libie_fwlog_data *log;
+ 
++	if (!fwlog->ring.rings || !fwlog->ring.size)
++		return;
++
+ 	log = &fwlog->ring.rings[fwlog->ring.tail];
+ 
+ 	memset(log->data, 0, PAGE_SIZE);
 -- 
 2.54.0 (Apple Git-157)
 
-base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 
