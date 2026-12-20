@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797809055;
-	b=3s8BByrv/7NB0afcWp2l+GSuXwyXwQBlC82/JrH0PTw6QYDHlOJ++yaK0hvIml4jEOvx
-	 mUcHFEtzdlupYnitWOZ+UPF0SwvislmHRRQbgojDG+VKcrWq4bONiuigDwGHjJht+I3yR
-	 kzG654dpcQq/vB1NDLN1kH/diAebRUDnIzisuw9YpjhliMSTTNd6AjWOuK8ft6jOgNrdG
-	 ZgWGDSpJNZHvIHb71/vupUTbGrIDeXXbI9dfFLe18pktUfJHK/L51L9njSx0b1zUQ/zUb
-	 r7QAlJ2bN6DyIk5vuqg2uo8Dk35zyqavUrWkrJe9sKsRQ2o0brlN7pjmghB54Ej4iVA==
+	t=1797809372;
+	b=T5y+LrouD9MBYu1yet01C4QivLHcTqCEPHityAjNOOLhS9jcr7oUqmHp2/7LKxLE1Q3a
+	 YksriFQ7+/LVOIQlliXg7xBVn+O/mEWyJp/SvpceJkPHT+ww13tvYXlOiPeyyv6ZQypcL
+	 4Dq7/ebfPQVjPGKjKWYx3dzallcx7beJcPXrStwjsgmIXocHeHsk4mgadacVS07+f/9Bh
+	 zGkDnpA+Yq3f4+TOmLzKK5t2JTGba+jzR9RlFtFzcPr87ejzeA/kEHl9uahkxg6/BmGWz
+	 oMpyVbuTUol0W8ZQGB1qoq/4nxbn2KffvkymEa9Co9maVDaqnWYfSCxsdK/UumDthDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797809055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797809372;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=l6bHPurJYmLw/IK6QDzmryyBsqelmKhz3X4w+XsBgV8=;
-	b=hM+dfmZtBmIHrSDUIQeJ+E1maPJy8KLWxWTdCTs6eYB3a1/xr9E2Fcd4FiTm5iF3M31m
-	 EbKgupqQNzJRdePHtI2krxjjVHeDm2fdr8Hx8e2SV4THU61EoLHrt+nKU0Tk6KC1wkb52
-	 YdUf7R8e7Okf5OiTOR+0qe5SxTtqv0aYCJGYSx2jU3LQOVJhNVtVApXqKSp+YhdW9iqi/
-	 nMEt3rsg7/pGfMzq1ZIykKAzVDy6/piiXE8bk5O40FMjbIEWRHuXcUL9/BwqifVkQzsCy
-	 qmJlHnAjyG/SSmLBwFKyxn4+YoYTqDa+HA/Hmh+hdAasVEOGQV5EdqgI8I1v/MIuz3w==
+	bh=97KoIR01F6W7aAb/hbcmbsxPm7AVuObi/6I5p2PN+5M=;
+	b=SqoUI7rZ0nmovaVT9briH3wR5rz2Twt8kPXrC4Z/ANyJWLbxaTMNnfUy5NhXtl6KCenp
+	 Kb/Px6kh3Q7y1go6J1QCGLSM7YDlBCcJ4RG1GqjMztHZ8mZ8iIQEHQYcFvcP440NWIgQI
+	 yttU3dp7tpVWrQNMFAUEIyR7qSuPXUI1aQcKXDk1sODNvHb61ufhsS3XUbxVy8xH7vQa9
+	 ZENCVPMvOcwYzfzOnQnelSPoOy2qE8VLoJ0L7lzJFadzwE/I3/h7N+6BlObqSfEW47jio
+	 3euzXIBybbxX8TMQoAaOJoAl/aV9Je9hX5vK+fFvNa8RXqUZroD2xB0fzCYF9qbYNRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gEOU/uB3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6LHC2tq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BCB606A32F
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:24:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF44606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEOU/uB3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D1B51F000D9;
-	Sun, 20 Dec 2026 23:24:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6LHC2tq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 757E71F000D9;
+	Sun, 20 Dec 2026 23:29:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797809055;
-	bh=l6bHPurJYmLw/IK6QDzmryyBsqelmKhz3X4w+XsBgV8=;
+	s=k20260515; t=1797809372;
+	bh=97KoIR01F6W7aAb/hbcmbsxPm7AVuObi/6I5p2PN+5M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gEOU/uB36zcJ7MsjKrAlHWa+pawijZLFQwhsFcx+bMP722+s0acu1bCBEPp4LLPiQ
-	 xEnSKZKpKlUzIz9np/OVH1yhI4eOHnAmlGk45bICbYG0fi7HFpWR8WpTSwF/XvJtk+
-	 ZwB4T72dnW6VRmbfns97WAAJO80o1dBFQBAMi7b0aq6AlBy+3GrpiSVT4Go+zXCoD5
-	 T7ivSjcK5B8htWDDS6OekYTcyfDJ8E2aWjq+1s3lt9z0Us37m07WXAqjvgfLYSNVob
-	 XV0N2kmWvotArNd6s9LV+/KHVj31UlYSoJC3n4yNP9pPsQJNIXEY7UT0touahr17cY
-	 bmNZBy7/ZgfZA==
+	b=h6LHC2tqg+qEAwV0lHin5qRGgfLMMBwtrr58srwnzCcnLze++nOhQY13J/VDw2brs
+	 Q+QLZJezxjAUCWFRNm6dE6r49DaK6pmR5Cv7EOGklSJajFwo5hYNghPA5UcOlOLgQq
+	 yo5j7+1bRkMKxzgai3O7VyivZejelFcyezqAeJ1wTacEFs/MYHPx+fS06Evq8BPX60
+	 ytB6yaqIz4xiZm3HhzbIPOekYU1si5QH7ZkqFWgUlZTh5Sz0cfhKXQcs77n0smHKnI
+	 7Mjh5XHftUAXdJ1FkuYbiNFnPXI8JHS+kceZ839CRJAyNpgwLfL1haiI987/4xEM8e
+	 ejBjvvltAfpSw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Chris Mason <mason@kernel.org>,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] mptcp: do not fallback while old data is in flight
-Date: Sun, 20 Dec 2026 18:24:13 -0500
-Message-ID: <20261220232332.3388903-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] mptcp: do not fallback while old data is in flight
+Date: Sun, 20 Dec 2026 18:29:30 -0500
+Message-ID: <20261220232825.3470916-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122018-encrypt-trifle-61fa@gregkh>
-References: <2026122018-encrypt-trifle-61fa@gregkh>
+In-Reply-To: <2026122020-prevent-amuck-7d9d@gregkh>
+References: <2026122020-prevent-amuck-7d9d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -153,7 +153,7 @@ Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-7-60e7d20d3bb6@kernel.org
 Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Kept the existing __mptcp_try_fallback(msk) signature without the upstream fb_mib argument. ]
+[ sashal: Adjusted context for the existing subflow layout and single-argument __mptcp_try_fallback() call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  net/mptcp/options.c  |  6 ++++++
@@ -162,10 +162,10 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
  3 files changed, 32 insertions(+), 3 deletions(-)
 
 diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-index e193a014a975b..6f18f5c15240f 100644
+index bf74309cbef3e..94d11a416b4a2 100644
 --- a/net/mptcp/options.c
 +++ b/net/mptcp/options.c
-@@ -1314,6 +1314,12 @@ bool mptcp_incoming_options(struct sock *sk, struct sk_buff *skb)
+@@ -1310,6 +1310,12 @@ bool mptcp_incoming_options(struct sock *sk, struct sk_buff *skb)
  			return true;
  	}
  
@@ -179,10 +179,10 @@ index e193a014a975b..6f18f5c15240f 100644
  	 * monodirectional flows will stuck
  	 */
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 456c3d9c6d93e..055ae21f225b8 100644
+index 3778fdfe8999e..1e2ef355f0546 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -1326,9 +1326,16 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+@@ -1379,9 +1379,16 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
  	/* After the fallback, the MSS no longer includes the DSS option of the
  	 * infinite mapping: send it in a single segment.
  	 */
@@ -200,7 +200,7 @@ index 456c3d9c6d93e..055ae21f225b8 100644
  	skb = tcp_write_queue_tail(ssk);
  	if (skb && copy > skb->len) {
  		/* Limit the write to the size available in the
-@@ -1405,6 +1412,12 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+@@ -1458,6 +1465,12 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
  	TCP_SKB_CB(skb)->end_seq += copy;
  	tcp_skb_pcount_set(skb, 0);
  
@@ -213,7 +213,7 @@ index 456c3d9c6d93e..055ae21f225b8 100644
  	/* on skb reuse we just need to update the DSS len */
  	if (reuse_skb) {
  		TCP_SKB_CB(skb)->tcp_flags &= ~TCPHDR_PSH;
-@@ -1434,7 +1447,10 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
+@@ -1487,7 +1500,10 @@ static int mptcp_sendmsg_frag(struct sock *sk, struct sock *ssk,
  out:
  	if (READ_ONCE(msk->csum_enabled))
  		mptcp_update_data_checksum(skb, copy);
@@ -226,28 +226,28 @@ index 456c3d9c6d93e..055ae21f225b8 100644
  	trace_mptcp_sendmsg_frag(mpext);
  	mptcp_subflow_ctx(ssk)->rel_write_seq += copy;
 diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 22389824c0659..9cace4d5b510a 100644
+index d610ab1ceb9b8..ce26f32f7dbd3 100644
 --- a/net/mptcp/protocol.h
 +++ b/net/mptcp/protocol.h
-@@ -513,7 +513,8 @@ struct mptcp_subflow_context {
+@@ -495,7 +495,8 @@ struct mptcp_subflow_context {
+ 		stale : 1,	    /* unable to snd/rcv data, do not use for xmit */
  		valid_csum_seen : 1,        /* at least one csum validated */
- 		is_mptfo : 1,	    /* subflow is doing TFO */
  		resetting : 1,	    /* subflow is resetting */
--		__unused : 8;
+-		__unused : 9;
 +		old_data_pending : 1, /* old_data_end not acked with a DSS */
-+		__unused : 7;
- 	bool	data_avail;
- 	bool	scheduled;
++		__unused : 8;
+ 	enum mptcp_data_avail data_avail;
  	bool	pm_listener;	    /* a listener managed by the kernel PM? */
-@@ -536,6 +537,7 @@ struct mptcp_subflow_context {
+ 	bool	close_event_done;   /* has done the post-closed part,
+@@ -512,6 +513,7 @@ struct mptcp_subflow_context {
+ 	u8	reset_transient:1;
+ 	u8	reset_reason:4;
  	u8	stale_count;
- 
- 	u32	subflow_id;
 +	u32	old_data_end;	    /* TCP write_seq after the last old data */
  
  	unsigned long	fail_tout;
  
-@@ -1173,6 +1175,11 @@ static inline bool mptcp_try_fallback(struct sock *ssk)
+@@ -1040,6 +1042,11 @@ static inline bool mptcp_try_fallback(struct sock *ssk)
  	struct mptcp_sock *msk;
  
  	msk = mptcp_sk(sk);
