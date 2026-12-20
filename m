@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797797063;
-	b=jjlUPYLkVc2eH+hb0rN4sQY64WrAl6S6x6FH13jZ543g8gLFA6w37GonK04pI+zizVey
-	 S1z2rqw/fR2jCLBLqcO+21TxBxvHlOwbhm49ocF/0xI7O9UvZd1yCHnEPpeqy772DA/wT
-	 jHwVDcF8gn/5h++Bh7vcxmQcYnWSxomagM4CG6Qfv7AAou3dRgDix2VACbwBb4ExooOGw
-	 N4o/yE7GzZ9wd3Ci+N3CN7kXZWOVnM0CzWhZ6y1JhKVqW3j/N0LuA2Oxm1mT+Ync5fHD0
-	 dMvtK89iOds2wxdKJQRKYGGnFZcn8ZgQFPU4bgBqi/dQEs3eSwi+8Tr0M4VfnwsC/8g==
+	t=1797797066;
+	b=VhDMCL7x0BGFBzJ8N6bv7heMCLXWAZu8OI8MuM7SaNtyELY/jdSpBvcImzm1w8GztTUB
+	 kxcVkDSv3tx22LqoOQSht5+VoYisrHDoB77I6eUryy/dIsCSnHnQ5Uaytwyxn9Y+1iDL1
+	 xf9t63Lb0GWHsFRGBzddE35Vhf6NRtrRrOxUs72zEYm3YjAdRXuufe/zLb3NZ9tD9rxSt
+	 tcUMjNDP0dGl3bju9on527HZFQCbPShfxlezPSUmDVWkJzGL8JXkpcEn6JXBYjaNdUmFY
+	 WpoFbcmeD8eghEoVNkzoLrNVFsslJDvt3sV83iyjbDS44GtOx8TIlEyRTfDRXb45Ixg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797797063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797066;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sKrHecjEFqSy6IUh8gaTAbEkvEltL8pEdEqEtMN2hrw=;
-	b=g+1hnLYF+PCRZtANnbZk2Of4Kz03tR880O/evuPPSzX5c0PceGSKH+lVUIR0c7Tw49Tp
-	 52az4CtJD2lahmmuiXhCLVpLjBDzP4x6S9DdYXMVh83h3lccDm8trVChQ624VGvPLGvhb
-	 wGg3XsVu1xtG4oUZ0Wz+2PqeJKi8tqJVLPRbisqa6mMMDtSBti6NJ1DhnoSuGDUzTlMeO
-	 bXCzXeXAOcQ1TnnQ2FKAp6xi8gSt19w27xPLFKzlmIwXUzF+HRbjt28AoI+5IE9x8AjS2
-	 Wscervvq8jAFcBrrF/JYAADXIgIMoEKsqlYejmAVT78XybcxOiKrNHArrne8P+xOD4w==
+	bh=hjKXqi9VmeIOLfjyCSbkUqCAYsfGtNaDmbLWISo60ao=;
+	b=cYqLXHz9POVoOh3CSpGsrzSm/vNMr4ObjlwhhjlowMrxdcNwqx0AVHs69x+0KSRE7yux
+	 J9+oS+sMH6lBj/MKsgAgQDOHhsMpUNP8UM/ug/ybZJF/SZ4kZdUFj2DNC56fsU5ozU0JT
+	 dks0GXPmfWKE9aUEhdXCSl+d987gse+qt2qixWtf0rhG8OFgUvqnmgiriiJEMk3/pbhiR
+	 DLkc4a9ro71NVzIqZmRfgztjcb8x6sugsJsS0Js7K9LK/zSNoHw9VcLn352HPv7X/XBdR
+	 Ghlit/n9ERj/GiZhV39sPfhgL82VxXVvOc7aBlNIgq4xL8QkiBWs1g1zw8tpftX0GtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vf3OGyfw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="mmBE/gsJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 583B760A2616
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:04:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 307A8606A334
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vf3OGyfw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6B791F000D9;
-	Sun, 20 Dec 2026 20:04:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mmBE/gsJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EEBE1F000D9;
+	Sun, 20 Dec 2026 20:04:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797797063;
-	bh=sKrHecjEFqSy6IUh8gaTAbEkvEltL8pEdEqEtMN2hrw=;
+	s=korg; t=1797797066;
+	bh=hjKXqi9VmeIOLfjyCSbkUqCAYsfGtNaDmbLWISo60ao=;
 	h=Subject:To:Cc:From:Date;
-	b=Vf3OGyfw15R4PKK3AlV/tldhQlmESQ4jWW3u2ma3jmtZBQa/JRR1KUfFc82VQ8W5N
-	 y0Xfu1Wj2IOtBY/ds6Nt+zS1GMqacLqpXSGARColaAbXv+vSi9Co/vEwkvMiKuE8Dv
-	 UrUEY+qfgPSS1gECQw3ehz+h9C1lmCAoy6FD0GNc=
-Subject: FAILED: patch "[PATCH] KVM: s390: Fix potential leak in kvm_s390_get_io_int()" failed to apply to 6.12-stable tree
+	b=mmBE/gsJykytCRBP3A7+XE1eHVZdp22KuntEVrF/b3pc34kUhoIh8qkzdXlZar0wF
+	 72ChVIJ97lm2tYwqFVhcIL8LGXoDBk0dpAaEauYC7KEpYzbtAkVgEhokxb31mjc1GX
+	 27qtCDIdIM9pi9F6vrsu0eAqjFyQb3P9D0gXPtdc=
+Subject: FAILED: patch "[PATCH] KVM: s390: Fix potential leak in kvm_s390_get_io_int()" failed to apply to 6.1-stable tree
 To: imbrenda@linux.ibm.com,borntraeger@linux.ibm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 20:59:53 +0100
-Message-ID: <2026122052-aptitude-smokeless-8a3b@gregkh>
+Date: Sun, 20 Dec 2026 20:59:54 +0100
+Message-ID: <2026122054-cannabis-peroxide-e79c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x a6cc7c2a5f0a9e0a0e9d584ff5b4b7f760b112f5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122052-aptitude-smokeless-8a3b@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122054-cannabis-peroxide-e79c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
