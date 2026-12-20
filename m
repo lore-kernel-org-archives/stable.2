@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733133;
-	b=x7lkhOf3LZzUHAK/m+dtgRdrJ8SQ8fKrIsQqq/BsaRUMssL+1A3zGn5xMhnZFuu9fNVH
-	 0OCAJ84B4nKy+r3B7w6zVJAZk0Rwg6QwNEf660sLMQNuoS8vYz7VyEYh/AIQkeb1CUPFy
-	 yEqKiAnSSsD2YiwuOrLWyp8Bd3P4tC+5HQQhpUPYauWvPeg5FElOQAjewUpCMCQwwa/xb
-	 Cv5WtPOcXYFhDzZfs5HAvFZ6mkM4ng6tyxwzrFAPJJKUtkB/jCiXFMe6wO3JTuPRjywAk
-	 u5fHxe3tmoifbTvg6y+Lf8xJ675ImKb8IHDdKP0yS5zAg5VPPE2/JjLWcvZ+WAWPy6A==
+	t=1797733135;
+	b=vovPwrkqfTPwpVnjNdo/5GyCaU/r7sq+Lq0VYYClgQ82A/MEHbCVwc/6vxQmKFBRvtie
+	 W4CbO3MzqFEx2JhnA90qQCfGzwiCUrABEcJWJ9PbnFqZLOStOrWYq7gcpXx2KRynB856k
+	 696r6f+oM8uMshG8Qp+FfPrEAUhpCGvNREgfTr3L90jfBba6W56lA6F0asifNLWCX77lc
+	 Yhec/S2VXl+jp59PZIFQUG7e0+BcTAHbtBk4anP7e2GPMZfM1lCuS60HFNKcSCabB/AIJ
+	 0EtBLxejpJ+c/dW6tJ3O8G12KUVt3L1yYKxpFKlJHwFCSYtA7DCEYPw8l+SYSgIu+Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797733135;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7f4YnnT96EtdzwJC74MVCjJLUlh4gnXYVaLi9pacxeM=;
-	b=wD1ZoWHI6gX6cNfpFoZMuJUzrqKA9IDpo2/ikKyCgQ32zYO1i5mbK3E9XGwY/H8WHp02
-	 9KKsZ2zVO98MCDGhYh1LZGMJKU84YHtCbdxo6VMgtHwj2tfcDHNUHq3nO2QWkryIT2PmE
-	 bz6p61Cy26KeG/OvW95rQiPJVuE2J7wmc0RT3OPEgnxzQCpvtUTEVRNvUiugbAUvWpjJW
-	 EsptSbXmm/Yr9fvhMztndNoRxHstJRQ5lLcytIykfxZdMTm5rQdTZLdPR8vEbdlbOD055
-	 wnKpnixGb1W0ZXH8/NyO5XWyZpbo2seD0vi1e3MKGGZb54JutZczzrVBtwSyDDhTDTw==
+	bh=qAGpR6O+Eo/fGukYEmqvu6VLaVANC6tWXGAx7KbXs2o=;
+	b=sFrEpCoE7KwkjpfGNTeTISo4bpYe5JGosRMQSuJwZrPE8FRkJV2aSC0wYyud1C8qOZe1
+	 iPjx5N/WWSAvKGSWy5F0Z3Nxt5J+tpb5AGi28MvEflzroBy5bjA6dUkw72JrOetpyUqUr
+	 0ckRHg4BkOCeUH+Kw+yyPg+RZspfKGEAT1eZWXf/cXhWHzHChrqvGyxM0KPCoQI0iza5Q
+	 59pxbh6qPRZHX+r6FzylmX8mtfWR+Jfx29czmo9Lqrvad0kp8dlnhOoG2SLs51XXwsLHX
+	 XMa8Iwuu60ByvgxcByD8+O785u8UBKUFUx/eQaaajD3ygOAuQ05n5GNE3bjT52nfA/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBs61RMN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLHpOssB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDFC606A332;
-	Sun, 20 Dec 2026 02:18:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C04F606A32F;
+	Sun, 20 Dec 2026 02:18:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PBs61RMN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 952111F000DA;
-	Sun, 20 Dec 2026 02:18:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLHpOssB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575DC1F000DA;
+	Sun, 20 Dec 2026 02:18:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733132;
-	bh=7f4YnnT96EtdzwJC74MVCjJLUlh4gnXYVaLi9pacxeM=;
+	s=k20260515; t=1797733135;
+	bh=qAGpR6O+Eo/fGukYEmqvu6VLaVANC6tWXGAx7KbXs2o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PBs61RMNlv0rF3aIqCTOpXmbs74moIcFfVa1GqB5Dr7jfwEy0cII8xYKpyoNsQ14E
-	 q0SbHRzfYcrAgyX5uj0yqwu0I0JfWgDKFMY1s+Six5Q49mH8ufPjqMnSB01d1QMC2X
-	 pP31Nfd7Y0lggOdQyVd2pxi4JJb7NS2gv1K3erJT6UxcFObVloYXHYEajCCqGVValF
-	 fjC4d6rxUFrKh7Rrn2b3J3ZgUJUk9eaJO23VhthjmwAm8I2AV0vYLtJdIaNg8gKEab
-	 jLyA2OoYjfj+HBGN3MusqlLzMWHWw1rnjcPMY/G/vinIg2wqw/e7RSt4CWo98ZZPj/
-	 G1O1yuxNKF3kQ==
+	b=OLHpOssBCfxJJaQT9H0tzaTgd57IP/JSjAQzSmiMoBwjPTS9y9dFAU4XTER42cC5o
+	 0YWjjlw0TES1Wsq3f9iSuoY3xe/Tw0fKlD98eca2iqlQBEDsN6DmbjXlF+tJTzn7hT
+	 KQjm2Y4RXX4164HYCQYIqofWmTF0xM+dte8rrxjYGjFHmiozJ9N9AWw9cSgrVt8aoV
+	 3l6iJZ8+P+2iK0L2aDCoK1ifixN1bZ8dJ091S1kwaiqbZ6AnaFWGhNQAra7cWg7qM4
+	 mSEywyCRcKmeG7I1pLLAj7upfM8A/4IUrYGA0GQ0Qefy6cLFPbpSqQ/K9p910mh9zY
+	 UDJPzSb2hWQNQ==
 From: Sasha Levin <sashal@kernel.org>
-To: Kuniyuki Iwashima <kuniyu@google.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	James Sawyer <jamessawyer@outlook.com>
-Subject: Re: [PATCH v1 net] tcp: Don't queue skb to listener's backlog.
-Date: Sat, 19 Dec 2026 21:18:19 -0500
-Message-ID: <2026-12-19-1-daily-reply-0006@kernel.org>
+	patches@lists.linux.dev,
+	syzbot+5897b3c764f5989ea942@syzkaller.appspotmail.com,
+	Jeremy Dean Clifton <deaner92@yahoo.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Subject: Re: [PATCH 6.12 289/747] Bluetooth: hci_sync: Disable connection works before draining
+Date: Sat, 19 Dec 2026 21:18:21 -0500
+Message-ID: <2026-12-19-1-daily-reply-0008@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <DU4P194MB29711C194F8159B8FFC39508A75C2@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-References: <DU4P194MB29711C194F8159B8FFC39508A75C2@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+In-Reply-To: <9c7d6f65-d7e2-4a89-8c43-c02af23d1115@oracle.com>
+References: <9c7d6f65-d7e2-4a89-8c43-c02af23d1115@oracle.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,15 +65,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 07:56:47PM +0000, James Sawyer wrote:
-> Stable team: once 5fa1d7b4f529 reaches Linus' tree, please consider it
-> for the trees that contain ade9628ed049 ("tcp: drop dst in
-> tcp_add_backlog()").
+On 12/17/26 19:36, Harshit Mogalapalli wrote:
+> Upstream's preceding 56abe5c17b4d ("Bluetooth: hci_conn: Refuse new
+> connections once HCI_UP is cleared") supplies the missing guard;
+>
+> Nothing to drop, maybe we should apply this commit ?
 
-Queued for 6.18, 6.12, 6.6 and 6.1, thanks. 7.3 already had it queued.
-
-tcp_add_backlog() returns bool on those four trees, so the backport sets
-*reason and returns true there instead of returning the drop reason.
+Queued for 7.3, 6.18 and 6.12, thanks.
 
 -- 
 Thanks,
