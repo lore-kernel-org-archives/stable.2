@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797793546;
-	b=H2g4ZuTEVa+qNB+XEfNCsPgUxubvyKkYMSfdkC4Kz9qJ23wsfw2dqdF6tqn1hW6yRTnu
-	 ouSilD03TfrJ5SkPphQB+D7he5vd64W8nddsmKdGvJTpA6n19sxDeS1YT9a0VeTqQyQMz
-	 0Lg6reObk73XSAMNA2EKO8eBs5kOp4YhVGorBF25s7u49LzosvKW9ZW5o+KJQFoW/TkUr
-	 P917VMM3xwwtzN0gSPqt/KimU6WquTK7T6vBqr7iy/+QWjXh69lfWD6FSXBf48KeR5yFL
-	 awVmColyyetFyvn2dz5Bvj4Ajby9usUDxSppGOmkAXpv6lE2LwpkHaATRRzS79jtpcA==
+	t=1797793567;
+	b=CHB3bk/kdmVt8yVgsIomEMOpxt1gAankgp1TGGhIFiGgKCyH10AHHcs/+hopZCf+4DNw
+	 ckz6pLEeMkfytzDXGVd6GElnWF2SdpnjrPFehLDMPZP7DtcuwTKx8MO11yNwojZSyHeZ0
+	 vnWdehsiqMsbeaxtguYQK93lyqiCMPS8V8nbw+5SB0jAZURLTkOcDUg4G2uOEddUOKNIy
+	 cDEHx/i4peKf4RAzpuvELP/7t5Dp9hrn/eoYMt92FoLmT6r0I8tcN23C7jz+4huI75e28
+	 +laB0TruyMQebAI0y2CAVaXolGvZGd53BS9+2EisolVGXzFaAXPbPI3BabwGfChVeyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797793546;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5tuJXgDnoe7Su4mX+WV5LhXL12j/2Gyd3lA8TlXhw+I=;
-	b=XAtpKA6Ypmcz5Mdd5dfn4bGbnKFnPCVjW+IiGZls7W5ELNvZQ/3ZDEN8AkRRmR0LQf8i
-	 ccw69RzeP/d24maQ4OBSMHA6BYAwxoXmwMpHnH53gK5s3TQA4W5EgmKkbxUGRG1WbQoaE
-	 6gIZXfeeAiT6NoosymU6ESvAvHeJPOS6FIiE65BGq/wG7PK/TtWQ1GScvrl1Sq+3L2Dzy
-	 qHbRkuoAV2wcnWi0Rw6GEri5uju+JcLn1Bvd5hY3YM0PukOTjBmweT+3TvisjB2bDpXmT
-	 pHKLB0ZczQ4PLxIBKfszygyJgl5Vv1cvwRvB2TLgCIZHFrho2vNPr+8mPmysaSLFBNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797793567;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-Rspamd-Queue-Id;
+	bh=xLCibPUQ0ykvdt+BmS5anTk8gwf6NGgzKxjORunJXPE=;
+	b=rFqeSKDX3jDqbWWu4I1Bzhl4q8TWzfOADrrbslTYQSrU5OsKkphAxFxixXNRdLNEaMrw
+	 2zXBFbA6T5LgGL/6ovygyj+D9whfGoP81dkT/u+vpt4b0nhBp43/+3ZspWvL0exxhsri7
+	 rXt359vGMYOQAPTHnZoBKIhnl7EUmE/W1nfsVCOJEjl2xvZaRc4Kq20Lfzo1ld9dbFE4a
+	 kwArlEqZb5r4ce3uI58IyBvT+h6XVxei0FJ4aPHl76oeJzbITCBVnRvQ8sdAPOrkKRc3K
+	 N8GIvNyk7WqErY2fOjbl/jCpgdkLml+7ywAot+JF4z1C+yOu6Q7LwHTUVcUxxL3Gnyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXImB1BE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=steffen.cc;
+	spf=pass smtp.mailfrom=steffen.cc;
+	dkim=pass header.d=steffen.cc header.i=@steffen.cc header.a=rsa-sha256 header.s=MBO0001 header.b=XibVxa8x;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853E3606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:05:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA947606A31A;
+	Sun, 20 Dec 2026 19:06:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA947606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=steffen.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=steffen.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXImB1BE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBC891F000DC;
-	Sun, 20 Dec 2026 19:05:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797793546;
-	bh=5tuJXgDnoe7Su4mX+WV5LhXL12j/2Gyd3lA8TlXhw+I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aXImB1BEjyVc8/ViytcyycVnkzsl88fx7fjjfPeo9fL2YlECxPlfr7nx7qwxJtWlr
-	 dwM2PZxWlNdMCqMwHhSoX5rGuzmTkn4HS8ibxLvO/halxlkCn5pyg4rlJ4JnrSlrFM
-	 SSVOiC62b50U0nHm1RKaJfOxI7UjgFLkKByxooi14uLEGM5GjF1RGcVK0EsZJdNYe+
-	 n/38GGL+xxiVOEL50iYIGCve3h9dOzTlb6PDVbeS7VoNKmDk/+SOcnbKmUaIqP7WcV
-	 GGAzgykhpcwyrcHpqf35kUj2ld5RhjcG/PSqMrGlz8DIcNJK2lhCxCo4CJ98PQan0q
-	 vbqIP2MNOu4VQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/2] i2c: imx: unmap the DMA buffer when a transfer is terminated
-Date: Sun, 20 Dec 2026 14:05:43 -0500
-Message-ID: <20261220190538.190331-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220190538.190331-1-sashal@kernel.org>
-References: <2026122013-jawline-hangnail-874d@gregkh>
- <20261220190538.190331-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=steffen.cc header.i=@steffen.cc header.a=rsa-sha256 header.s=MBO0001 header.b=XibVxa8x
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jsrT70VRJz8vk4;
+	Sun, 20 Dec 2026 20:06:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=steffen.cc; s=MBO0001;
+	t=1797793563;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xLCibPUQ0ykvdt+BmS5anTk8gwf6NGgzKxjORunJXPE=;
+	b=XibVxa8xdwdy7P+KlyQZdnmFfbmF+Bv7SSHX+MsrSVymN5O9WOjdw1HMwnOpZbS2blVL9O
+	KH/N9VBklvJhFniKgGVHssGXT4lxeDgx+Z7aWqoYe20yvmAdBz4xh+UOtLBHcsp1yIcdu/
+	cz/AMV4r1MXHM2K69k/d5VGTT3EDu3znZQjR2WxVh1Pl8+88ElP2vW51RAAWRve/dGDhzn
+	2OObCXwTGmyidbVAaeHA3+fAeYSDXMdJnMMPPQJaZlZDh8/d/X6daoK9NLhJHp/b4f7VWv
+	FCGTMnA9FFE49RHJE7s71LvrrlWj7/DXuzmVbR76s+ZZdGOTu8CISgOUx6wMgA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of lists@steffen.cc designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=lists@steffen.cc
+Message-ID: <d2a044bd9f47e503ff3073c40af9338931171c75.camel@dirkwinkel.cc>
+Subject: Re: [PATCH iwl-net 0/5] intel: fix a Tx hang at boot on I219 and Tx
+ hang recovery
+From: Steffen Dirkwinkel <lists@steffen.cc>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel	
+ <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>, David Ertman
+ <david.m.ertman@intel.com>, Toke =?ISO-8859-1?Q?H=F8iland-J=F8rgensen?=	
+ <toke@redhat.com>, Willem de Bruijn <willemb@google.com>
+Cc: Curtis McBurney <cmcburney@telcobridges.com>, 
+	intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Helge Deller <deller@kernel.org>, Kurt
+ Kanzenbach	 <kurt@linutronix.de>, Steffen Dirkwinkel
+ <s.dirkwinkel@beckhoff.com>, 	stable@vger.kernel.org
+Date: Sun, 20 Dec 2026 20:05:30 +0100
+In-Reply-To: <20261123-e1000e-tx-hang-v1-0-ecb4309942f1@beckhoff.com>
+References: <20261123-e1000e-tx-hang-v1-0-ecb4309942f1@beckhoff.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,53 +84,18 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jsrT70VRJz8vk4
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+On Mon, 2026-11-23 at 10:55 +0100, Steffen Dirkwinkel wrote:
+> Patch 2 fixes why such a hang, or any other e1000e Tx hang, never
+> recovers: since v6.12 every hang report refreshes trans_start, so
+> dev_watchdog() never calls ndo_tx_timeout.
+>
+> Patches 3 to 5 make the same change in igb, igc and e1000, which stop
+> the queue on every hang report too.
 
-[ Upstream commit 603d50c9660e3a1ea29c97183c4ea48e1582ac73 ]
+Curtis fixed this in the core in the meantime, with commit 593142f8baa5
+("net: keep txq->trans_start on repeated netif_tx_stop_queue()")
+So please ignore patches 2 to 5.
 
-The buffer of a DMA transfer is unmapped in the DMA completion callback
-only. When the wait for the completion times out the transfer is
-terminated, the callback does not run and the mapping is never released.
-
-Unmap the buffer in i2c_imx_dma_wait(), after the transfer has completed
-or has been terminated.
-
-Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
-Requires: 2c5dc3ef342c ("i2c: imx: wait for a DMA transfer in one helper")
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
-Cc: <stable@vger.kernel.org> # v3.19+
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261208181036.1795541-4-mehmet.fide@gmail.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/i2c/busses/i2c-imx.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index f788eaab1a79a..da13ec65b630c 100644
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -469,8 +469,6 @@ static void i2c_imx_dma_callback(void *arg)
- 	struct imx_i2c_struct *i2c_imx = (struct imx_i2c_struct *)arg;
- 	struct imx_i2c_dma *dma = i2c_imx->dma;
- 
--	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
--			dma->dma_len, dma->dma_data_dir);
- 	complete(&dma->cmd_complete);
- }
- 
-@@ -485,6 +483,8 @@ static int i2c_imx_dma_wait(struct imx_i2c_struct *i2c_imx)
- 
- 	if (result)
- 		dmaengine_terminate_sync(dma->chan_using);
-+	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
-+			 dma->dma_len, dma->dma_data_dir);
- 
- 	return result;
- }
--- 
-2.53.0
-
+Patch 1 (I219 ignoring the global reset) is still relevant.
