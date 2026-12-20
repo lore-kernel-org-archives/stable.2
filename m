@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797772644;
-	b=1ekCoF4iAwnsjOn+y9BtisS+jiphU9qkVCDeHXsfNCUAEvdTgH19tD2iNZexk6/mpw+w
-	 w8eXDyFuUXWaiXeks5Twh/Z0wOm29dwKyRDCrE/baJgWcXOQhyqy+bapvYPX5YOhXFU9+
-	 F/JXSSSXtMibA9WKXOdiD/AyGaGP4Y82XRQ6NnVtL5FGhnF8evoIujNBsxYK/cSdD+pA0
-	 +2qYQImfnqo/ZBpfpCIHRatA2WQRxCBghCoq8v/9ge7kiLvWWNkZM7rDw3P7bS/tR1hAi
-	 0wiFQDYRm6nN0jBV+tqgD8QV5yF+YeMRj2grw1KZZL+HObt0l7G5kzgpYdIOcNEyHMg==
+	t=1797772656;
+	b=BB1le99u9t22kzKQ79p2H6K5uHGJPzTIgSGe/eo9nXgj9UkieHvfeCb6GdFRbvZymhjT
+	 +3eOrd3ldNvF+rFgIgzMG3DL2cXhRJtoxRvryVRgUxbsR/hoLfvN0KpaZak6aJpq0bnbh
+	 ckFr8zMfR/um1nyghg/BQBDWCMXnbE/+6PIITog7lS67yOr3UAJXyAouvBfQOAkUKnYdx
+	 4dATHazg5CuREyHwr58uoFSzoBREnP/8Ar5jd0j1asfm3SPVMdoV1ujMXqisYPrNEMi/V
+	 iQShclX8QkVXv44m09evoxAQlspYQ77gGIipR5kv0jUeeubN9Q11pdcIQTRZ+xGCIBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797772644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797772656;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=LUGByErlh3QxDgHkNioFTXZx4szM2HtUW/o9vci+3+w=;
-	b=iOFVxzi9N3VEfZ5VS4xEw/R6XSDTlIQF+qA71vfh/afk14dxZHDvnmG3MFCS+hhojMRo
-	 EHKIpgo2je6JSBO/abJzAFJRw0kwg0kaGN82wrnvL8dZsvP4+bo43678F2gk4MAJjTiWr
-	 hSpPZq09USb3rYRBIWMUGm+/z2PETfPLO+apwvG9Jx6jXQf+iLJn/u5NIaxP6zUiy48KW
-	 i2+XsPlHIlk8Fho92+AGrAUBIKHjwy60uJfeyweNOmC4/tsZENQcliHZAXBV+Fka1sBQ6
-	 Fp8yPaDaTFn+25iR1DcFuKHtNeXtUMBJWE765Ys5c+Se6nqHc5F/HB7PYj/RuTV2Qxg==
+	bh=vjt+NRCAF2x3l7B3FpvqBqVBpg5Jf8ds9uYnnupPiGQ=;
+	b=vn1HoXq5dIFbSoCkWWn34Ob7B+FHhllCHYa6fcZ2VWA+7bk3FlOtMlYNSjEoyh03Cug/
+	 XGD/9R3NZl5AhuLCOxlsUZk3+AyMFfRHx9rzHWP2tmkOCIgWxFFIGjR4FHSZUkAP6l/P8
+	 oIS/E1qzGCRbpVTvJNu/clIABK8YdUI2Yd4iBcVKtcS+vyrmF4eswZjUyxaC+vnOillcL
+	 4E6IH7xVoFrADBRe0NkrX+ikzk6ywUztNdjEJcTKJ7Lq3eSJtRTbG9lK5KhtEXKp+Q4dY
+	 00OTR/6sitd4Bu1RVnMKX3/CV7J/0xvHa2j5O/SMsJodwVfQaTX86PHlMBg3nSFmUCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bmN2NrJY;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hh8e3sf3;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4976C606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 13:17:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4976C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4952606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 13:17:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4952606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bmN2NrJY
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hh8e3sf3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=LU
-	GByErlh3QxDgHkNioFTXZx4szM2HtUW/o9vci+3+w=; b=bmN2NrJYSvsqsfVEuJ
-	SdRXP5AUfD21g+GtdjB2e//1HYpJSImzn1GyqzS1gSAUqYJ7e3I+3VHPn7Hd4TDx
-	h0D2POKRYFQ5OkFJ9PpcowUuXujxDpDx8BEEOnfMJ+Tl0H3M6lOF+eMnzLEaMBvW
-	EA4AHzpD19ivF+/ARx0xQCa9Y=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=vj
+	t+NRCAF2x3l7B3FpvqBqVBpg5Jf8ds9uYnnupPiGQ=; b=hh8e3sf3PS8S2MNDU7
+	dhiFXSbqa1rqRuSfHIc0tziW5KKg6BtJ3t9mLhgfTSI91n4cnCU8iKGOQWy8cuJT
+	GM3vHMkC7bD6vjUjD94KtP/xsi33oU+u3eWd3FiRS245efvWAh3M317HEXKFOU4l
+	NHI0xk/EwqeVQ2MwTPGI8IE7Y=
 Received: from SYPC (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDXH4VN1Sdr2WyBQQ--.59550S2;
-	Sun, 20 Dec 2026 21:17:01 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3HxdW1SdrgGMwQA--.8691S2;
+	Sun, 20 Dec 2026 21:17:10 +0800 (CST)
 From: Yang Siyuan <hsyysy@163.com>
 To: stable@vger.kernel.org
 Cc: Bastian Germann <bage@debian.org>,
 	Philipp Zabel <p.zabel@pengutronix.de>
-Subject: [PATCH 7.3.y] reset: core: honour optional resets when the GPIO fallback returns -ENOENT
-Date: Sun, 20 Dec 2026 21:16:53 +0800
-Message-ID: <20261220131653.2498068-1-hsyysy@163.com>
+Subject: [PATCH 6.18.y] reset: core: honour optional resets when the GPIO fallback returns -ENOENT
+Date: Sun, 20 Dec 2026 21:17:02 +0800
+Message-ID: <20261220131702.2498160-1-hsyysy@163.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -60,12 +60,12 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDXH4VN1Sdr2WyBQQ--.59550S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AFyfJF1UXFy3Zw4ruw4DArb_yoW8ur45pF
-	s8Jr4rAr9Ygr45Gr4UZrWxZF1Fva15KFW7GFW8C348uw43XrW3try5K3WYqrWUArWkuayY
+X-CM-TRANSID:_____wD3HxdW1SdrgGMwQA--.8691S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AFyfJF1UXFy3Zw4ruw4DArb_yoW8uw1UpF
+	s8Jr4rAFZ5Wrs8Cr4UZ3yxZFWFva1rKr4UGrW8Ca48uw43XrW5try5K3WYqr4DArW8uayY
 	vF47JF1xZFyvyw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UqAp5UUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7g4tYWsn1U6C9AAA3N
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UDHUgUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hYvY2sn1VaD0AAA3o
 
 commit 586a87701101ba11477c8b5cdc1528413318ab77 upstream.
 
@@ -91,20 +91,20 @@ Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 Signed-off-by: Philipp Zabel <p.zabel@pengutronix.de>
 Reported-by: Bastian Germann <bage@debian.org>
 ---
-This applies to 7.3.y.  6.12.y is not affected: the bug was exposed by
-73bf4b7381f7 ("mmc: pwrseq_simple: add support for one reset control") in
-v6.13.
+This applies to 6.18.y.  6.18.y uses __of_reset_control_get() with
+of_phandle_args instead of the fwnode version, so the hunk is adapted.
+6.12.y is not affected: the bug was exposed by 73bf4b7381f7 ("mmc:
+pwrseq_simple: add support for one reset control") in v6.13.
 
 diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index 4a58272..6a9c318 100644
+index 22f67fc..6264367 100644
 --- a/drivers/reset/core.c
 +++ b/drivers/reset/core.c
-@@ -1216,7 +1216,17 @@ __fwnode_reset_control_get(struct fwnode_handle *fwnode, const char *id, int ind
- 		ret = __reset_add_reset_gpio_device(fwnode, &args);
+@@ -1044,7 +1044,16 @@ __of_reset_control_get(struct device_node *node, const char *id, int index,
+ 
+ 		ret = __reset_add_reset_gpio_device(&args);
  		if (ret) {
- 			fwnode_handle_put(args.fwnode);
--			return ERR_PTR(ret);
-+
+-			rstc = ERR_PTR(ret);
 +			/*
 +			 * The GPIO provider may just not be available yet, so
 +			 * EPROBE_DEFER must always be propagated. Any other
@@ -112,12 +112,12 @@ index 4a58272..6a9c318 100644
 +			 * which is not an error for an optional reset.
 +			 */
 +			if (ret == -EPROBE_DEFER || !optional)
-+				return ERR_PTR(ret);
-+
-+			return NULL;
++				rstc = ERR_PTR(ret);
++			else
++				rstc = NULL;
+ 			goto out_put;
  		}
  	}
- 
 
 -- 
 2.56.1
