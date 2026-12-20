@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797797080;
-	b=0KrhTfWUHLd2ldTZpckp8BETNHY3hSNBDJ10ahiN+Cc08OSBJoQjwCpDFjcGpbGKzXei
-	 4p3ly5l07IRWcNNklrbxrKHtmqFLxwnqBYkq/ppocgt6s8LsFXq3eFq3RqUD0WXla9nGr
-	 02kEclGERSd43c4CN7GBCXi65PrxdVW9K40wd7lyReZYy3erkqYo1La5xowQ2JBzwODrX
-	 7QwucTQ+yeit4j9MRYdTPg6lI3ikVtVBFQKLMFYqgifXvMtIntckoeNuxSfjWWay1mhFL
-	 rtTG7zL7rtOGAtGzMwIzqAuQ7GijLeccuOzJRDe6sXlyc0rm5pLqwjaSXkHh6Aih8PQ==
+	t=1797797247;
+	b=yadUGMgv8BHGg9FXJbrjuX23I66HbvRjnSu5zOfWO8FoKA1q41U+e0djmiUa1C0e+43i
+	 DRvc4APB8e0J5XZh1yA5pEW15HBXwfZZB9C/AhnTPiQDKXmAOvYS69gDmCcRpvhdi7Vrc
+	 zhFmdkVp+t5H+gic4iXAfRAGzfar+W8Ygiw1eEKrFf7a1XUao/CuV/VZXyrjyj/gvXRa6
+	 4cqi2XtvdIq73wfT4p5mrd/sRwZ8JLt9qbOIg0nE7pOnbmnXVYVKmJZtF2c4mCu6ldih9
+	 Q1GO91xxGxyj9mXioZUOc3fTM+bMxrWI9luHljl9zTiWdsoZJvjAd7diatADRRc/IHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797797080;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LMzRx+sTiep9lwPg+9H41G+no8O1ExjITqZ5prg7/rY=;
-	b=qdQPZ+k34R9FBuoGlf7fTGCia3fPT+dH0NwMjHZqFJQpADIbLVJKAtdD5DwGwYqPJmoW
-	 TKoEzyRcCu6sP0QQX6/6ecunGfiBzntwm3gCwBSYYDOFpx+M5sgXpS6MNHnSbPmT+VRim
-	 Rw/U4MFG3yuNb8p2fdpsyF5TcO+5yNnSWjBuLP11djk3tBfs9izFBXIHSs2yC1kLJQtCN
-	 WUqhDY9mP1LhUvHTsxP6IBM0laP8M3TSPupdD8F4k//5rIheqa/k1jPiqfc0KwV6LpfXV
-	 zdE8lw5kqD0B5O3YbsIf7w+A+YUlAz5fBZ//qnI44zfBpwCp2yv+Qc3krFQTs26+gEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797247;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=de3esUzvF3wxJ3fVnelg0W14kDpn1pSZ2ANZdl874fA=;
+	b=r7xMOC15ek0A08UuGHENIBWTLK4pClmIYxNQ35JvL5t3X6Ovo4P5KWPgFcx4FZLm5vIY
+	 zPUA4iZQX9lK5Uh3SMHZrEF8PTb+mRJP8KqO2oDW+IWVnmACQcnCyKwytpgBp8uFAdJjG
+	 ISu/EJJ58c7agZRfS93AnAKgnAo38ZAKUriSRNUjduaqVKfR5qey8IUY7LsY+dgWjRN4M
+	 2w6+Lam8YvQLKrvrfi38lq5bs8vGvtAB0LePphWKIqkZvmiBK6nwSelDJJgYUB0DwLuvS
+	 KivnP4VZJLxU3UZig1L8DuMuRbMxXpHo3f1pSZ7sav/Tg90fDyNjjlVupRoUU+7DByQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PfbUAcFy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JE0zscm5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A41E606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:04:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B13E606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:07:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PfbUAcFy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DF581F000DA;
-	Sun, 20 Dec 2026 20:04:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797797080;
-	bh=LMzRx+sTiep9lwPg+9H41G+no8O1ExjITqZ5prg7/rY=;
-	h=Subject:To:Cc:From:Date;
-	b=PfbUAcFy+Pi8lcBr1l9sq8TlKDqhPw3QRXh/LhN5v1Ul8bD4+zeOc5qBeucSqP851
-	 trnQd2S4M7EBjPYKao2o6S2YtbljFLGYzDA8zuz2oWYsiuIcA88Uw50iOC8YEM0gtM
-	 jO/LqZuviB1oAb1kIV89aYoUM9f1m3YUveS5/dAc=
-Subject: FAILED: patch "[PATCH] KVM: s390: Do not unnecessarily drop the soft-dirty bit" failed to apply to 7.3-stable tree
-To: imbrenda@linux.ibm.com,borntraeger@linux.ibm.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 21:01:51 +0100
-Message-ID: <2026122051-salvage-stifle-93d8@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JE0zscm5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CB81F000D9;
+	Sun, 20 Dec 2026 20:07:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797797247;
+	bh=de3esUzvF3wxJ3fVnelg0W14kDpn1pSZ2ANZdl874fA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JE0zscm5iZnmG/faCsncMU5oG/+lpt9flNhJvudk9sBo+cx6tkBqeODYcfR/dZkYi
+	 +QVSxwzjJVlOmOOj2Zyv4/osigaHyURgT6t0dLwTZVuxwQOP9U7dWZx1yth6gRGPa3
+	 YoDOz8rziG7NAUv5BYp/3C/VCxzAsr3IDEqjTiZA0WVMA/X/d+00SsozyGul4oOMgj
+	 hUT4tuXFmerIWW/kDHSAnSULindQ//FjJARv/Mddzyfakj815QI1mvDzu05tuo7osr
+	 9vJga5uDY9wdWOiufRStith2GWZY0RE3erHKqBN7oGOyIutVxA3Z5LhQUuKadm34oQ
+	 VuddLXDuq06Cg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Dragos Tatulea <dtatulea@nvidia.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] vdpa/mlx5: Don't flush the workqueue under reslock
+Date: Sun, 20 Dec 2026 15:07:25 -0500
+Message-ID: <20261220200710.827964-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122030-mystify-unified-a713@gregkh>
+References: <2026122030-mystify-unified-a713@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,179 +61,172 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+From: Dragos Tatulea <dtatulea@nvidia.com>
 
-The patch below does not apply to the 7.3-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+[ Upstream commit 13fabb4426578993ab4b1947c30f62549a249894 ]
 
-To reproduce the conflict and resubmit, you may use the following commands:
+The control VQ work (mlx5_cvq_kick_handler()) runs on mvdev->wq and
+takes reslock. Device reset and the error path of .set_status take
+reslock and then call unregister_link_notifier() which flushes the same
+workqueue. A deadlock occurs if a CVQ kick arrives just before the reset
+for the CVQ work.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
-git checkout FETCH_HEAD
-git cherry-pick -x e1cf5defb934bf118bbf7b3241f4111bf64fb937
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122051-salvage-stifle-93d8@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+Lockdep caught this when QEMU quits (pkill qemu) and closes the
+vhost-vdpa device:
 
-thanks,
+ ======================================================
+ WARNING: possible circular locking dependency detected
+ ------------------------------------------------------
+ qemu-system-x86/5785 is trying to acquire lock:
+ ff110001cd292940 ((wq_completion)mlx5_vdpa_wq){+.+.}-{0:0}, at: touch_wq_lockdep_map+0x7a/0x180
 
-greg k-h
+ but task is already holding lock:
+ ff11000136eb4928 (&ndev->reslock){+.+.}-{4:4}, at: mlx5_vdpa_compat_reset+0xed/0x760 [mlx5_vdpa]
 
------------------- original commit in Linus's tree ------------------
+ which lock already depends on the new lock.
 
-From e1cf5defb934bf118bbf7b3241f4111bf64fb937 Mon Sep 17 00:00:00 2001
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Date: Thu, 3 Dec 2026 17:15:24 +0100
-Subject: [PATCH] KVM: s390: Do not unnecessarily drop the soft-dirty bit
+ the existing dependency chain (in reverse order) is:
 
-Properly preserve the soft-dirty bit when performing unmaps or other
-similar operations.
+ -> #2 (&ndev->reslock){+.+.}-{4:4}:
+        lock_acquire+0x126/0x330
+        down_write+0x87/0x1d0
+        mlx5_cvq_kick_handler+0xb1/0x1180 [mlx5_vdpa]
+        process_one_work+0x8df/0x1660
+        worker_thread+0x62c/0x1030
+        kthread+0x377/0x490
+        ret_from_fork+0x4d7/0x720
+        ret_from_fork_asm+0x11/0x20
 
-The soft-dirty bit is only cleared by gmap_sync_dirty_log(), which also
-properly marks the dirty pages as such in the dirty bitmap.
+ -> #1 ((work_completion)(&ndev->cvq_ent.work)){+.+.}-{0:0}:
+        lock_acquire+0x126/0x330
+        process_one_work+0x874/0x1660
+        worker_thread+0x62c/0x1030
+        kthread+0x377/0x490
+        ret_from_fork+0x4d7/0x720
+        ret_from_fork_asm+0x11/0x20
 
-The previous behaviour could lose the soft-dirty bit in some
-circumstances.
+ -> #0 ((wq_completion)mlx5_vdpa_wq){+.+.}-{0:0}:
+        check_prev_add+0xe8/0xdb0
+        __lock_acquire+0x1801/0x23e0
+        lock_acquire+0x126/0x330
+        touch_wq_lockdep_map+0x93/0x180
+        __flush_workqueue+0xed/0x1090
+        unregister_link_notifier+0x10c/0x170 [mlx5_vdpa]
+        mlx5_vdpa_compat_reset+0xfe/0x760 [mlx5_vdpa]
+        mlx5_vdpa_reset+0x15/0x30 [mlx5_vdpa]
+        _compat_vdpa_reset+0x29b/0x3b0 [vhost_vdpa]
+        vhost_vdpa_release+0x16f/0x380 [vhost_vdpa]
+        __fput+0x36a/0xaa0
+        task_work_run+0x111/0x1f0
+        do_exit+0x7ba/0x2590
+        do_group_exit+0xb8/0x250
+        get_signal+0x1f46/0x2020
+        arch_do_signal_or_restart+0x79/0x4a0
+        exit_to_user_mode_loop+0xbe/0x450
+        do_syscall_64+0x257/0x4f0
+        entry_SYSCALL_64_after_hwframe+0x4b/0x53
 
-Fixes: d71e7918b459 ("KVM: s390: Improve unmapping of large ranges")
-Fixes: a2c17f9270cc ("KVM: s390: New gmap code")
-Cc: stable@vger.kernel.org # depends on "KVM: s390: Fix soft-dirty handling in _gmap_link()"
-Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+ other info that might help us debug this:
 
-diff --git a/arch/s390/kvm/gmap/gmap.c b/arch/s390/kvm/gmap/gmap.c
-index 3d381f63e4e8..304646990c67 100644
---- a/arch/s390/kvm/gmap/gmap.c
-+++ b/arch/s390/kvm/gmap/gmap.c
-@@ -389,6 +389,7 @@ static long _gmap_unmap_pte(union pte *ptep, gfn_t gfn, gfn_t next, struct dat_w
- 	struct folio *folio = NULL;
- 	unsigned long vmaddr;
- 	union pgste pgste;
-+	union pte newpte;
+ Chain exists of:
+   (wq_completion)mlx5_vdpa_wq --> (work_completion)(&ndev->cvq_ent.work) --> &ndev->reslock
+
+  Possible unsafe locking scenario:
+
+        CPU0                    CPU1
+        ----                    ----
+   lock(&ndev->reslock);
+                                lock((work_completion)(&ndev->cvq_ent.work));
+                                lock(&ndev->reslock);
+   lock((wq_completion)mlx5_vdpa_wq);
+
+  *** DEADLOCK ***
+
+ locks held by qemu-system-x86/5785: 3, last CPU#9:
+  #0: ff1100021d7c2068 (&dev->mutex#3){+.+.}-{4:4}, at: vhost_vdpa_release+0x4b/0x380 [vhost_vdpa]
+  #1: ff11000136eb44c8 (&vdev->cf_lock){++++}-{4:4}, at: _compat_vdpa_reset+0x16b/0x3b0 [vhost_vdpa]
+  #2: ff11000136eb4928 (&ndev->reslock){+.+.}-{4:4}, at: mlx5_vdpa_compat_reset+0xed/0x760 [mlx5_vdpa]
+
+vhost_vdpa_release() resets the device before stopping the kick
+handlers, so CVQ kicks can still be queued while the reset runs.
+
+The fix is to move unregister_link_notifier() calls outside of
+reslock. The function doesn't need the reslock.
+
+Fixes: c384c2401eed ("vdpa/mlx5: Avoid losing link state updates")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dragos Tatulea <dtatulea@nvidia.com>
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261123135646.3962652-5-dtatulea@nvidia.com>
+[ sashal: Moved the extra unregister_link_notifier() call in the suspend path before acquiring reslock. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/vdpa/mlx5/net/mlx5_vnet.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet.c
+index b217aac870aed..e0685ad04fb36 100644
+--- a/drivers/vdpa/mlx5/net/mlx5_vnet.c
++++ b/drivers/vdpa/mlx5/net/mlx5_vnet.c
+@@ -2538,6 +2538,8 @@ static void unregister_link_notifier(struct mlx5_vdpa_net *ndev)
  
- 	pgste = pgste_get_lock(ptep);
- 	if (ptep->s.pr && pgste.usage == PGSTE_GPS_USAGE_UNUSED) {
-@@ -397,7 +398,9 @@ static long _gmap_unmap_pte(union pte *ptep, gfn_t gfn, gfn_t next, struct dat_w
- 	}
- 	if (ptep->s.pr && test_bit(GMAP_FLAG_EXPORT_ON_UNMAP, &priv->gmap->flags))
- 		folio = pfn_folio(ptep->h.pfra);
--	pgste = gmap_ptep_xchg(priv->gmap, ptep, _PTE_EMPTY, pgste, gfn);
-+	newpte = _PTE_EMPTY;
-+	newpte.s.sd = ptep->s.sd;
-+	pgste = gmap_ptep_xchg(priv->gmap, ptep, newpte, pgste, gfn);
- 	pgste_set_unlock(ptep, pgste);
- 	if (folio)
- 		uv_convert_from_secure_folio(folio);
-@@ -408,8 +411,8 @@ static long _gmap_unmap_pte(union pte *ptep, gfn_t gfn, gfn_t next, struct dat_w
- static long _gmap_unmap_crste(union crste *crstep, gfn_t gfn, gfn_t next, struct dat_walk *walk)
+ 	ndev->nb_registered = false;
+ 	mlx5_notifier_unregister(ndev->mvdev.mdev, &ndev->nb);
++	/* mlx5_cvq_kick_handler() work needs the reslock. */
++	lockdep_assert_not_held(&ndev->reslock);
+ 	if (ndev->mvdev.wq)
+ 		flush_workqueue(ndev->mvdev.wq);
+ }
+@@ -2818,6 +2820,7 @@ static void mlx5_vdpa_set_status(struct vdpa_device *vdev, u8 status)
  {
- 	struct gmap_unmap_priv *priv = walk->priv;
-+	union crste newcrste, old = *crstep;
- 	struct folio *folio = NULL;
--	union crste old = *crstep;
- 	bool ok;
+ 	struct mlx5_vdpa_dev *mvdev = to_mvdev(vdev);
+ 	struct mlx5_vdpa_net *ndev = to_mlx5_vdpa_ndev(mvdev);
++	bool unregister_nb = false;
+ 	int err;
  
- 	if (!old.h.fc)
-@@ -417,6 +420,9 @@ static long _gmap_unmap_crste(union crste *crstep, gfn_t gfn, gfn_t next, struct
+ 	print_status(mvdev, status, true);
+@@ -2848,12 +2851,14 @@ static void mlx5_vdpa_set_status(struct vdpa_device *vdev, u8 status)
+ 	return;
  
- 	if (old.s.fc1.pr && test_bit(GMAP_FLAG_EXPORT_ON_UNMAP, &priv->gmap->flags))
- 		folio = phys_to_folio(crste_origin_large(old));
-+
-+	newcrste = _CRSTE_EMPTY(old.h.tt);
-+	newcrste.s.fc1.sd = old.s.fc1.sd;
- 	/*
- 	 * No races should happen because kvm->mmu_lock is held in write mode,
- 	 * but the unmap operation could have triggered an unshadow, which
-@@ -425,11 +431,11 @@ static long _gmap_unmap_crste(union crste *crstep, gfn_t gfn, gfn_t next, struct
- 	 * had the vsie_notif bit set. A second failure is not allowed, for
- 	 * the reasons above.
- 	 */
--	ok = gmap_crstep_xchg_atomic(priv->gmap, crstep, old, _CRSTE_EMPTY(old.h.tt), gfn);
-+	ok = gmap_crstep_xchg_atomic(priv->gmap, crstep, old, newcrste, gfn);
- 	if (!ok) {
- 		KVM_BUG_ON(!old.s.fc1.vsie_notif, priv->gmap->kvm);
- 		old.s.fc1.vsie_notif = 0;
--		ok = gmap_crstep_xchg_atomic(priv->gmap, crstep, old, _CRSTE_EMPTY(old.h.tt), gfn);
-+		ok = gmap_crstep_xchg_atomic(priv->gmap, crstep, old, newcrste, gfn);
- 		KVM_BUG_ON(!ok, priv->gmap->kvm);
- 	}
- 	if (folio)
-@@ -459,7 +465,7 @@ static bool gmap_unmap_gfn_range_slow(struct gmap *gmap, struct kvm_memory_slot
- 
- static long _gmap_unmap_pud_fast(union crste *crstep, gfn_t gfn, gfn_t next, struct dat_walk *w)
- {
--	union crste old = *crstep;
-+	union crste newcrste, old = *crstep;
- 
- 	/* We only care about large puds */
- 	if (!old.h.fc)
-@@ -480,14 +486,17 @@ static long _gmap_unmap_pud_fast(union crste *crstep, gfn_t gfn, gfn_t next, str
- 		idte_crste(crstep, gfn, IDTE_GUEST_ASCE, w->asce, 0);
- 	else
- 		idte_crste(crstep, gfn, 0, w->asce, 0);
--	*crstep = _CRSTE_EMPTY(old.h.tt);
-+
-+	newcrste = _CRSTE_EMPTY(old.h.tt);
-+	newcrste.s.fc1.sd = old.s.fc1.sd;
-+	WRITE_ONCE(*crstep, newcrste);
- 
- 	return 0;
+ err_driver:
+-	unregister_link_notifier(ndev);
++	unregister_nb = true;
+ err_setup:
+ 	mlx5_vdpa_destroy_mr(&ndev->mvdev);
+ 	ndev->mvdev.status |= VIRTIO_CONFIG_S_FAILED;
+ err_clear:
+ 	up_write(&ndev->reslock);
++	if (unregister_nb)
++		unregister_link_notifier(ndev);
  }
  
- static long _gmap_unmap_pmd_fast(union crste *crstep, gfn_t gfn, gfn_t next, struct dat_walk *w)
- {
--	union crste old = *crstep;
-+	union crste newcrste, old = *crstep;
- 	struct page_table *pt;
- 	gfn_t first, last;
- 	unsigned int i;
-@@ -500,7 +509,10 @@ static long _gmap_unmap_pmd_fast(union crste *crstep, gfn_t gfn, gfn_t next, str
- 			idte_crste(crstep, gfn, IDTE_GUEST_ASCE, w->asce, 0);
- 		else
- 			idte_crste(crstep, gfn, 0, w->asce, 0);
--		WRITE_ONCE(*crstep, _CRSTE_EMPTY(old.h.tt));
-+
-+		newcrste = _CRSTE_EMPTY(old.h.tt);
-+		newcrste.s.fc1.sd = old.s.fc1.sd;
-+		WRITE_ONCE(*crstep, newcrste);
+ static void init_group_to_asid_map(struct mlx5_vdpa_dev *mvdev)
+@@ -2872,9 +2877,9 @@ static int mlx5_vdpa_reset(struct vdpa_device *vdev)
  
- 		return 0;
- 	}
-@@ -523,11 +535,15 @@ static long _gmap_unmap_pmd_fast(union crste *crstep, gfn_t gfn, gfn_t next, str
- 		idte_crste(crstep, gfn, 0, w->asce, 0);
+ 	print_status(mvdev, 0, true);
+ 	mlx5_vdpa_info(mvdev, "performing device reset\n");
++	unregister_link_notifier(ndev);
  
- 	for (i = first; i <= last; i++) {
-+		union pte newpte;
-+
- 		if (pte_hole(pt->ptes[i]))
- 			continue;
- 		if (!pt->ptes[i].h.i && uses_skeys(w->priv))
- 			pt->pgstes[i] = dat_save_storage_key_into_pgste(pt->ptes[i], pt->pgstes[i]);
--		pt->ptes[i] = _PTE_EMPTY;
-+		newpte = _PTE_EMPTY;
-+		newpte.s.sd = pt->ptes[i].s.sd;
-+		pt->ptes[i] = newpte;
- 		pt->pgstes[i].vsie_notif = 0;
- 		pt->pgstes[i].vsie_gmem = 0;
- 		pt->pgstes[i].zero = 0;
-@@ -1117,6 +1133,7 @@ static long _gmap_split_crste(union crste *crstep, gfn_t gfn, gfn_t next, struct
- 			gmap_unmap_prefix(gmap, gfn, next);
- 		if (crste.s.fc1.vsie_notif)
- 			gmap_handle_vsie_unshadow_event(gmap, gfn);
-+		newcrste.s.fc1.sd = crste.s.fc1.sd;
- 		if (dat_crstep_xchg_atomic(crstep, crste, newcrste, gfn, walk->asce))
- 			break;
- 		crste = READ_ONCE(*crstep);
-@@ -1292,6 +1309,7 @@ int gmap_protect_rmap(struct kvm_s390_mmu_cache *mc, struct gmap *sg, gfn_t p_gf
- 		return -EAGAIN;
- 	pte = ptep->s.pr ? *ptep : _pte(pfn, wr, false, false);
- 	pte.h.p = 1;
-+	pte.s.sd |= ptep->s.sd;
- 	pgste = _gmap_ptep_xchg(sg->parent, ptep, pte, pgste, p_gfn, false);
- 	pgste.vsie_notif = 1;
- 	pgste_set_unlock(ptep, pgste);
+ 	down_write(&ndev->reslock);
+-	unregister_link_notifier(ndev);
+ 	teardown_driver(ndev);
+ 	clear_vqs_ready(ndev);
+ 	mlx5_vdpa_destroy_mr(&ndev->mvdev);
+@@ -3161,9 +3166,9 @@ static int mlx5_vdpa_suspend(struct vdpa_device *vdev)
+ 	int i;
+ 
+ 	mlx5_vdpa_info(mvdev, "suspending device\n");
++	unregister_link_notifier(ndev);
+ 
+ 	down_write(&ndev->reslock);
+-	unregister_link_notifier(ndev);
+ 	for (i = 0; i < ndev->cur_num_vqs; i++) {
+ 		mvq = &ndev->vqs[i];
+ 		suspend_vq(ndev, mvq);
+-- 
+2.53.0
 
