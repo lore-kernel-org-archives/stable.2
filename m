@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733128;
-	b=en8ij+EJY3tTcwezv8/oxwzxg0pNXGo3JGrSaWNtBdZFn68GzyGT1DoARKMAGoBgKnhg
-	 e1kXZLHE8W5sjzUC6Quwxj5Q/HSBHna7mFwMGhVMkcjgfGhSfqrrylhTxbrZPAEmD9eQe
-	 q6hnEoJvh0l4dD9oydbbf4NGhbLI9TL6TsUrYb5HgNgAZIWHpzDRj8QC3pjwMdxmyCH/E
-	 F089s6fUuX7uDlY7ODhbm/wmDs5zqpK04IXqbfxSxl0hU0bBaRosB6FfDKp+QysfNWgAy
-	 Jkst5Dd/qGzww/rPfpylihIpzI4w9RcgpYJtvjJNCrWpx4c7nXxyk+7NfdJKS0/iyNQ==
+	t=1797733129;
+	b=yhk+vYqABGgb0nf5OYf/q91Ph+hpPPl3b/YCyIc7EuQT57/lsGCqvhVaKKx6qMZ/Kzu6
+	 mZiYbRQ6y68KUwoDCDHhKDG1S69p52dfryoagfVeI2FcENHQegNwNxXVmDSR4mq+FLNCw
+	 FkXLyp47ABRdx/EgrZkrEByTzSoGyw5Kvi2xOr6/KuOU4is6geg3x3IxJVjWwNryTusiP
+	 u/Jz+u2w3Fic8SLr3l46bTkpamwWo22ZNlWqtYIWqCMqF6gTwu6RN9dEOCqjSbmKtS1Jx
+	 kmoLt5eDggcB4gjAI1GjTH+QlpXAzQDtalgYXilnKbwfxzNaw6yZ7U/FIYJHvnHDjgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797733129;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PlQqBkxHt/UAXfsgxByeAmfds9uzrCvH0TOmp6tLrYo=;
-	b=Z7ZnO5u3NxFmu3cJvi23rJlLnHOlNOJlEtfSUq0KFQMSx3u7DPqIEa18cbtvPFDSjZD6
-	 On6ACuML0+LaVwQgFSIiuWcJeQlo0Q6lRx9E7peoOJlUAEbpzokCZysqHRbaDIkP1Q3gy
-	 NCyc14omIB4UJKIhAvOfgzw4kNhU3IOOwxaQa7p9FUvd97WeBAhSgf+UqL/EnIfbClMTi
-	 ZoS4IbxznrWAvXWO/SbYFU+/hl+LUmH9Z6E928LqGIfCAjON4DZLvXRFKlsEQPLrWjzjh
-	 zpf5o4tpvbmqZx8F9AcQlyuPeu/H1nO3zF9aDTv310rREjfCO/TEWUwvCDJHdqBPtng==
+	bh=X3sB017+GQAOCkh0W+37EDBbs5qfXPNr5ExiGQbZvTM=;
+	b=as6QCsjn91iJriEOnKujTF3peNAWY8BkT+u+YMRaYIvtZ4uLmeR4zk5vMIFW48T3PEJA
+	 6rq0/+qzMXLFnB0UuoFsWVvP2FjUOXNMF5XIaE2LFai0jUZx3k33oMnd5jUSzpLPHZ+AX
+	 91bSt6AerL5F2niNLcX0rSlLdIMtd69nvjajJ25dEwVsWvnGmaRAPmey0J+Zr+P/oMOLA
+	 CDiNSg5fo9rMQvqW+g2ch1Luu/JKlrJVvbJvn9MOaV4OtrwiGIccscsxmrvMu2bbvotQa
+	 4D2Jk0bu1wO3wCIxfYAoxzTwdfnf7+MFrZQa1Kku+NXnzql2AXfT08zd5nTScrwOLjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8uWcXvp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCg0E4Aw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D40606A332;
-	Sun, 20 Dec 2026 02:18:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE995606A332
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 02:18:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8uWcXvp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 778191F000DA;
-	Sun, 20 Dec 2026 02:18:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VCg0E4Aw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3591F000DB;
+	Sun, 20 Dec 2026 02:18:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733128;
-	bh=PlQqBkxHt/UAXfsgxByeAmfds9uzrCvH0TOmp6tLrYo=;
+	s=k20260515; t=1797733129;
+	bh=X3sB017+GQAOCkh0W+37EDBbs5qfXPNr5ExiGQbZvTM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A8uWcXvpC9RLZtCTzuSHVM1+U9ntFvachtYOLJIL7wVcxDMAVWFcrvcS8c7Dt7JSp
-	 c/wxSHOD4jORw1LlTHzHmWzNdHVITWdVkAopIBHylol1SFNhcbGKQr+V4v83wJicBL
-	 HS9imtyhFViDQxU5aVsz2h2jYCLcy90dlyjpO6tz4l/8KKBXHICqwFdFdzFkQXBGnl
-	 SXCUW5/04hStzXvkcLcQlWJQDTuo47qPbaidX0rOAoB3FkgkkdEfOqLL7xXiE+lGTK
-	 eGZspNK5hDkPFzMfPjk3gKSfPrW2gNXF4mqhjfv34dkzX/X8fY0ygOMFtZ8BK8Ahky
-	 lH4KOoCKCOr1g==
+	b=VCg0E4Aw2U6Lh1gWOTDvoLqdEXesDgwA9HH6QHGYzF0Nh0iDYIab0Dl+R6j3DYVUH
+	 vZxoQmctcb3zY5RxU+MsWylz8hMu+LlJ4v994fuQCJlELInAaCQ0U3/6BCdx1czfUI
+	 dzMdALZGC+wXrcZEWfbN/OSCtQMO9g9fAwPpRnjJzP17R8LVpYyRmDpJZzMloZVHfi
+	 g6wSV1ashi5pem9Uryc2HyQIyeFFHFTLenkOg2bBQ+sy/LrmMNPLqiyhIxLW1OGluZ
+	 CojaJVh8sI+80d0C+29Tk15WfInPWcCWnFfmJnfz9egXNA436WIYJiMEWamLY4bf9h
+	 7ZQ0rWRsVlpSA==
 From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	patches@lists.linux.dev,
-	Shay Drory <shayd@nvidia.com>,
-	Moshe Shemesh <moshe@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: Re: [PATCH 6.12 286/747] net/mlx5e: rep, Fix races between devcom PAIR event and uplink close
-Date: Sat, 19 Dec 2026 21:18:15 -0500
-Message-ID: <2026-12-19-1-daily-reply-0002@kernel.org>
+	Ratnaker Gautam <ratnaker.gautam@kuleuven.be>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Mark Bundschuh <mkbund@amazon.com>
+Subject: Re: [PATCH 6.12.y] smb: client: validate NT transaction response layout and offsets
+Date: Sat, 19 Dec 2026 21:18:16 -0500
+Message-ID: <2026-12-19-1-daily-reply-0003@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <84e0b8d1-fd1e-4eef-89fb-2a839dcad95d@oracle.com>
-References: <84e0b8d1-fd1e-4eef-89fb-2a839dcad95d@oracle.com>
+In-Reply-To: <20261217222518.275220-1-mkbund@amazon.com>
+References: <20261217222518.275220-1-mkbund@amazon.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,17 +63,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 12/17/26 19:14, Harshit Mogalapalli wrote:
-> Upstream already has 8f82f89550da ("net/mlx5: Refactor devcom to return
-> NULL on failure"); 6.12 lacks that failure contract. Both new helpers
-> assume it.
+On Thu, Dec 17, 2026 at 10:25:27PM +0000, Mark Bundschuh wrote:
+> [ Upstream commit 83d0d5e0ca22233c75daf139ec0063b9d2ff1ac7 ]
 >
-> Let us probably backport this missing prerequisite or drop this for now ?
+> validate_ntransact() assumes that the response uses the fixed 18-word NT
+> transaction layout.
 
-Good catch. The 6.12 copy already went out in 6.12.123, so I queued a
-6.12-only follow-up instead: mlx5_devcom_comp_read_lock() and
-mlx5_devcom_comp_read_unlock() now test IS_ERR_OR_NULL(devcom), like the
-other devcom helpers in 6.12 already do. 7.3 and 6.18 are not affected.
+Queued for 6.12, thanks.
+
+The 6.18 copy that is already released still counts the offsets from
+4 bytes too early, so I also queued a 6.18 follow-up that uses
+&pSMBr->hdr.Protocol as the base, as your version does.
 
 -- 
 Thanks,
