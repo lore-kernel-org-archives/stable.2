@@ -1,88 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797777295;
-	b=agdizzBoT4pVH0wVKYm+SiXAWu6+1K7zN34dzmUZyl8PzRDGKFftZnqxRzjcTgKSbd8Z
-	 C0TOMuj+SB616oXHojbOUm5RLL9DoDXWr3aZHCLKcR0962zrFXfD4fIYId4nqTQLTEL1r
-	 zZPJble3yZK23De5IwHSTmpVP2rgQhTX9N0OGykIxErUcNgFNGBY0BsiwOPJsHU+pZZx9
-	 5Q5eDVC/g+hQf1xkHFE2ct3sRCL/HCQdTYixiJil1Mworyli/APmQs00g1w+DsPpFkyP8
-	 /tc4et+1bs40IQgD7vpXjFp4XDfnqqLby5WI3K6C0l5jn8SUoMDVnoccfUJK11E9SkQ==
+	t=1797778098;
+	b=hic/PwQ19nkxgT2ixsW+6Ju/MgWRVdlP/KGZwj+KMo8GQusjVjGRHp+G3XEPAfFYLLyE
+	 tlCj1GPV75y0x4vuXAjIDTwzl2wDoejKduzdzDSJ9mJzX03zvsVu9Jvn+ouTvEKLzSw78
+	 lGs2KphPXDDopEaBUoAnDcJSr+90wG7vQ3X14qMjVHsuuH1WISTzZ63kRSa34SGbxv8uq
+	 uPmRTLakv3AO6sW+IPopARM7+pjG5WZIcqRQJ2kAmGVp0mXgkd/YLgPHfxrQRPDq68A+r
+	 WfscXcCpbOpRpuuYUcMuAR4UGXtU1OR6zGrhNkFA1NZ66++SEZhDCn8xOiU+NK1ycFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797777295;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:User-Agent:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778098;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KbK+irHDzlkke9yLf35ZnhO0HJ4duJn+hNMQzYpdmrQ=;
-	b=y3fxQlwarqxrxqWILTEpYS8bqsClFgIJsJlqahy+nqbWkBw520lIxqq3FCsZJ8Wkpt0R
-	 bx0iAUEFkCG2ekuGmy6COHeKAcwT1Vasf+jFr8zhDiQjbQd4qH4faWm3w+lR62PYFhqt6
-	 qATifEkiWHgeeD6EEvMpzD75a14eeqL84UnYcvg+fUETRA9x1znUy9eVwLIp4rQM6E227
-	 pQlYe8501ATqteMiIt+x+A87AN3GLxqPjc9sWoDeM4HSiXGoZ/Mb/IH57OeBaU6zIVSVh
-	 9+51r/GBbAtbB9wTDzC+yvyVAAmYQJa2Y83W9Azj/En1olmzmel1+iUq20IcWxNsQtQ==
+	bh=qkuwP5AVcjmL+yszgMTHIuT0uXZtwMGygHHecmngVyc=;
+	b=evQPJC9/CoZm0fXFaSGiusBPmvSWIbRv5BRt7j7S4FjEDfrqDNogWwkFQgt8PnaTEJYT
+	 tXNAyRDgmuI5am6hcIlEhSEOXcumggfzkJMJBSYURdh3XD69+Ry2sud6/dVLD5VeZkwA9
+	 Eep9BI8bhwuyz3ECPEXDU92vCr1ZruwPqM+lhGG/uaz3beJ3JpORwEUFk0PIPDD+RGA8v
+	 Kafp280hWsnVrcTluwEVCNuEk3kysWAFq/juKRCWS1gaKBwfJKlKb08O/tweW/aCrwLZQ
+	 rf0jF4t+VYbrje8we42u4kESXrxmYKIpHvs42hP7t20hyNeEg/ObScIYSDfh1cI41oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=fvCNC1FE;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LrsqUuHg;
-	arc=none smtp.remote-ip=121.127.44.73
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Or3YZhMQ;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CB4606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 14:34:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CB4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 737F6606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 14:48:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 737F6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=fvCNC1FE;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LrsqUuHg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Transfer-Encoding: Content-Type: MIME-Version: Message-ID: Date:
- References: In-Reply-To: Subject: Cc: To: From: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=fe-13eddc7e57; t=1797777288;
- bh=KbK+irHDzlkke9yLf35ZnhO0HJ4duJn+hNMQzYpdmrQ=;
- b=fvCNC1FED0CamFQGs/APPua4Mjsb2lNF872QeJKlzQAp3jliAO3+BdP9gNiTds06BRLlnxaF/
- u+RtlFtXIIg8ENpF06+upMsUAFmjX+or4Ih9DvMfl7lSEcuzOWwClh0eNZ6clboqd61ERNXmjGN
- rYgslqA/wx3nEb/mGnkH5cU=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: MIME-Version: Message-ID: Date:
- References: In-Reply-To: Subject: Cc: To: From: CFBL-Address:
- CFBL-Feedback-ID; q=dns/txt; s=default; t=1797777288;
- bh=KbK+irHDzlkke9yLf35ZnhO0HJ4duJn+hNMQzYpdmrQ=;
- b=LrsqUuHgzm456KDjJTDCRtqBwE4oNkTkZ55G16xfeuwioPHzQ3P1AslMsojvjilyfohnZZnjR
- b7IWTjTcCq4G84Ca334YTLGmiiXEwHdB/PIBTH/daVdsu2CnOTL7MnmhI7NdaRPTQeYNP+miJQD
- a0A09rdW9MqK5WrQR/QMuQo=
-CFBL-Feedback-ID: 6b27e787ec5ede25b9861376:78ba86d757c1efbc9ba30e0019757bb7
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b27e787ec5ede25b9861376
-X-Forward-Email-Sender: rfc822; aconole@ovn.org, smtp.forwardemail.net,
- 121.127.44.73
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Aaron Conole <aconole@ovn.org>
-To: Li Zao via dev <ovs-dev@openvswitch.org>
-Cc: netdev-bot+sinfo@kernel.org,  Li Zao <l1za0.sec@gmail.com>,
-  aconole@redhat.com,  echaudro@redhat.com,  i.maximets@ovn.org,
-  davem@davemloft.net,  edumazet@kernel.org,  kuba@kernel.org,
-  pabeni@redhat.com,  horms@kernel.org,  netdev@vger.kernel.org,
-  dev@openvswitch.org,  linux-kernel@vger.kernel.org,  Yihe Zhang
- <l1zao@zju.edu.cn>,  stable@vger.kernel.org
-Subject: Re: [ovs-dev] [PATCH] net: openvswitch: only export ND data for
- zero ICMPv6 code
-In-Reply-To: <CAAwbnpds-iL92051dNibgr_DXpobiumbQ78yR7Qr+w3h2tqzNw@mail.gmail.com>
-	(Li Zao via dev's message of "Sun, 20 Dec 2026 15:26:00 +0800")
-References: <20261219043310.3857143-1-l1za0.sec@gmail.com>
-	<179765524472.382735.10746955999223823198@kernel.org>
-	<CAAwbnpcmHS35tdbWNTPv1Gde=7R1nXMe3JOQZ1HrefLgwxLaoQ@mail.gmail.com>
-	<CAAwbnpds-iL92051dNibgr_DXpobiumbQ78yR7Qr+w3h2tqzNw@mail.gmail.com>
-Date: Sun, 20 Dec 2026 09:34:45 -0500
-Message-ID: <87tsk8hvga.fsf@bytheb.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Or3YZhMQ
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94c9138f7edso414493685a.1
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 06:48:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797778097; x=1798382897; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qkuwP5AVcjmL+yszgMTHIuT0uXZtwMGygHHecmngVyc=;
+        b=Or3YZhMQ+jDuuJqPVK5VU8HOWTRNADfq4I1kZAfBGvk3Ob++1uFxZkNshYNLbmRKga
+         hmPnLSDldvMIdeXi2ApZzR8UxpDOy7HvRKUG9ivTadkyo8J5RLX2IbAX0/w3QJdLUqYN
+         3Eer/1XKUPUkggCbAbhF8qUOkP8BYvbiNRbs6Cp2DIDLD8lqGj31JXzBigDzFQfsFotF
+         /h8H5+XIrM8swSpPbCYDFjoPWMF7+dpER5o+W/8eUNPJnyXo/WGAxHPehvXkPLG+ujiw
+         Rl/V3MrPqET+KcIX7JyxF+/fsDAr2yZfPtPLZy80m/iFuKLj/cq17PNHTuUxNOVh6GEo
+         Svgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797778097; x=1798382897;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qkuwP5AVcjmL+yszgMTHIuT0uXZtwMGygHHecmngVyc=;
+        b=R7zwUHasFKgdsLi4Mz30U6uMKeb+AEq2tqosiYRTuPpro3faiN7JZEMKZYETjxh+sK
+         vV6KZ2YPUL0cRXh+WH0ycL85gkOgrufKhftcADVq3BDVpqqn9fyCqA5PIe4cDLSd7q6h
+         nXn9BV2MKEcIoOcaLkMkuqBqWXAoQkWFn5KQq85kVsZZitIhTOOA8s4mAYA3vaOpSuz4
+         Vrr2ufzrZ5UoKfudCr6xVr+MivKev//qPRghWWsmyTgTOkfPC7OEm+MBWnTDU1+Xats6
+         8MquTjpDwluztwMYe0rgd4wVabP20FQOhNy8ZKZqc9n9V4BmUBi5HYRa4zEy6ML4CLHy
+         GeHw==
+X-Gm-Message-State: AB4q+uGdtkCAz9VdwzKK1IPBFcN4jenxUd9QZVLXNMENucEWnh7svFKn
+	oGD0R4S5dsld/NK4T4pP2BQv/8Y/4KReIa/2u6vCVyHSRKwmVr2mutwBcgYEcJ28E5A=
+X-Gm-Gg: AZFdTZeQ3Upt0ldIw6dE4G48rupjqLmZj/5oYQebWtg5dqXiy+7i/8Vji4O5om6NvB8
+	r+81h/lY9XcjVoGqX1xN3qG6Z/CuHt5UPhGqanzHwv0mTDKJz+a9IJoAMU1AnYtsLK1D3UWVgwJ
+	wSPrdeZtFt8u1GMEea7Nsy1xzvkdImj2NlNBpSnrNVtuSBX9l31FntKOMmQFr8YDZHpdBzdKCIB
+	0DzSrseIK+HQnOb+jHr/WhyTjAETo+2yXihvAXJV6gydpVAjGByno/cioWsG0GQmaCcGO+W/MO3
+	kJnrSYGOGScP/I7HxZc6R78Lqyy2CV50M9jKjNKNA0xj5YLHAFSXGh+hAge2JcH4ZQ2JPrehEMR
+	W7x6QMw5jZudInTfA084ajKpFRw4EbiEpTfCoBHw9s+arIgzzmBieffKUZ/8WCUdKmQSYbsKfP2
+	JUR1WsDNX088iDr0F/PL6dFI+CXGbZDdoZGzCTmvuLvkIycsfu+T0XZaO5I5yfWv4R/9eDYUdLD
+	1SB8Qq/l0ZMh9l6YPa1d50h/bfsqjMv3yTKWYeVZslZI83PGn+z5YCGK+CBPYGonyQte1Jp2B1e
+	xzgnzx2MNX+O0F2zt2+K3hKkD0+syS5yN8VHc1X79zT9PVuGYV/nOEVKmullH12wxSBcuHAANHc
+	27VUnQh0IdxWxD7R6NZlPHuXrZg==
+X-Received: by 2002:a05:620a:ac07:b0:952:e017:380c with SMTP id af79cd13be357-952e01752edmr330161885a.17.1797778097395;
+        Sun, 20 Dec 2026 06:48:17 -0800 (PST)
+Received: from localhost ([138.197.109.108])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc34bdb9sm352842485a.6.2026.12.20.06.48.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 06:48:17 -0800 (PST)
+From: Nikolai Dokutovich <ndokutovich@gmail.com>
+To: stable@vger.kernel.org
+Cc: netdev@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Daniel Suchy <danny@danysek.cz>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] net: always set reason in sk_filter_trim_cap()
+Date: Sun, 20 Dec 2026 17:48:14 +0300
+Message-ID: <20261220144814.1154-1-ndokutovich@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <a8c58e67-97be-4a33-b145-cf3925eebe10@danysek.cz>
+References: <a8c58e67-97be-4a33-b145-cf3925eebe10@danysek.cz>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,65 +101,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Li Zao via dev <ovs-dev@openvswitch.org> writes:
+From: Eric Dumazet <edumazet@google.com>
 
-> On Sat, Dec 19, 2026 at 5:17=E2=80=AFPM Li Zao <l1za0.sec@gmail.com> wrot=
-e:
->>
->> On Sat, Dec 19, 2026 at 12:40=E2=80=AFPM <netdev-bot+sinfo@kernel.org> w=
-rote:
->> >
->> > Hi!
->> >
->> > This is an automated message. This series looks like a fix, but its
->> > commit messages seem to be missing some information:
->> >
->> >  - How the issue was discovered, e.g. hit in production, hit during
->> >    development, syzbot report, manual code inspection, LLM or static
->> >    analysis tool scan.
->> >
->> >  - Whether the issue was actually triggered, or is only theoretical
->> >    (e.g. found by LLM and not proven at runtime). If it was triggered
->> >    please include the symptoms, like the stack trace or kernel message=
-s.
->> >
->> > Please do not repost the series just to address the above. Instead,
->> > reply to this email with the missing information, so that reviewers
->> > can take it into account.
->> >
->> > *IMPORTANT*: If you do repost (for other reasons) - please include
->> > the relevant info in the cover letter or commit messages.
->> > --
->> > The evaluation is done by an LLM so it may be wrong, if you think
->> > that is the case please reply and explain.
->>
->> Hi,
->>
->> The issue was identified by a tool developed by our research group.
->> The tool combines static analysis with LLM-based analysis to identify
->> potential bugs in Linux kernel drivers.
->>
->> These issues were identified through analysis only and have not been
->> triggered or reproduced at runtime. Therefore, we do not have runtime
->> symptoms or corresponding kernel logs to report.
->>
->> Best regards,
->> Haocheng, Yihe
->
-> Please hold off on applying this patch for now. I need to properly reprod=
-uce
-> and verify the issue before resending it.
+[ Upstream commit 734ea7e324ad1cee2a21f909f756b5e2d903a224 ]
 
-I rolled a quick test using scapy and ovs-dpctl.py listening and was
-able to upcall a code=3D1 packet, but on my system I wasn't able to get
-any kind of primed stack bytes back.  Maybe that's the same issue you're
-running into.  I'll spend time tomorrow looking over the patch again.
+sk_filter_trim_cap() will soon return the drop reason by value.
 
-> Sorry for the inconvenience.
-> _______________________________________________
-> dev mailing list
-> dev@openvswitch.org
-> https://mail.openvswitch.org/mailman/listinfo/ovs-dev
+Make sure *reason is cleared when no error is returned,
+to ease this conversion.
+
+$ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
+add/remove: 0/0 grow/shrink: 0/1 up/down: 0/-7 (-7)
+Function                                     old     new   delta
+sk_filter_trim_cap                           889     882      -7
+Total: Before=29722668, After=29722661, chg -0.00%
+
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Link: https://patch.msgid.link/20260409145625.2306224-3-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reported-by: Daniel Suchy <danny@danysek.cz>
+Closes: https://lore.kernel.org/regressions/a8c58e67-97be-4a33-b145-cf3925eebe10@danysek.cz/
+[ 6.18.69 backported c78bcbd51976 as aef506d0978d ("net: change
+  sk_filter_reason() to return the reason by value") without this
+  prerequisite.  sk_filter_reason() then returns an uninitialized
+  drop_reason on success; sock_queue_rcv_skb_reason() can drop accepted
+  packets, breaking RAW ICMP/ICMPv6 receive.  Reproduced on 6.18.69 with
+  CONFIG_INIT_STACK_NONE=y: a RAW IPv4 ICMP loopback echo receives no
+  reply before this patch and succeeds after it. ]
+Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+---
+Daniel already identified and tested the missing prerequisite in the
+original report.  I independently confirmed the regression and verified
+the backport on 6.18.69.  Sending the patch for convenience.
+
+ net/core/filter.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/net/core/filter.c b/net/core/filter.c
+index b21b3cd2e448..29c94ef10c06 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -122,7 +122,7 @@ EXPORT_SYMBOL_GPL(copy_bpf_fprog_from_user);
+  *	@sk: sock associated with &sk_buff
+  *	@skb: buffer to filter
+  *	@cap: limit on how short the eBPF program may trim the packet
+- *	@reason: record drop reason on errors (negative return value)
++ *	@reason: record drop reason
+  *
+  * Run the eBPF program and then cut skb->data to correct size returned by
+  * the program. If pkt_len is 0 we toss packet. If skb->len is smaller
+@@ -169,11 +169,10 @@ int sk_filter_trim_cap(struct sock *sk, struct sk_buff *skb,
+ 		pkt_len = bpf_prog_run_save_cb(filter->prog, skb);
+ 		skb->sk = save_sk;
+ 		err = pkt_len ? pskb_trim(skb, max(cap, pkt_len)) : -EPERM;
+-		if (err)
+-			*reason = SKB_DROP_REASON_SOCKET_FILTER;
+ 	}
+ 	rcu_read_unlock();
+ 
++	*reason = err ? SKB_DROP_REASON_SOCKET_FILTER : 0;
+ 	return err;
+ }
+ EXPORT_SYMBOL(sk_filter_trim_cap);
+-- 
+2.43.0
+
