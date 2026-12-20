@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797796419;
-	b=Sjmtur+fQtthQCTAdBmOufVY5C6rK7NyxB0jF8Tdpd9UW4aFlIM3co4UixYhjnoHnB9+
-	 2/PH54R4kZudY+fIx8rh0BZA9GkXZNskgXuTtQHMfzbnBNMZnxY0o/jXYsczmJOrKmisp
-	 F67pbXYJKT9iICdUXy7A31VzxIUY8lUv34/TtzJq1efMNjnzVj/29puBr+5xQuhfMjbwX
-	 PPqIoQ2IZZl9oZm39PUwkpXSgpnkXAejfAopWTxbvQvofd6E2HVGDUJUSeOuYr4W92Br4
-	 OpJ8m9MqF5glgIH2cufvkdR3wnkQuFsEBB/qTefRKPCIRSZKNPzBCz+eXvZ4v514FJg==
+	t=1797796421;
+	b=ovf2PQioc5aSzFT4tQNL85SVAosoJ9xPUXeUrqPukwF6BGJI89GlC9g7tHKWtQGN6Qf7
+	 CgdHc0DWIv6Gc25JrHh9BbLf6uFB14MLdLhDycatdM6wnnvMrIlAPyZM8hTT1RXOz3gRs
+	 uQdrTpVLoeTH16b9ybUIb/0XSsl/JLbNynXxxHgynu4X/B3Orot5kTn4Beekz2Xiu0zDC
+	 mDtdFBDbY9RqXtdIfREwAbfLp9Y6MXZYnaV3bvemxwRz5/11HVaaRA2eD8E2cRq5FqbgZ
+	 jy8rJUyIOZPo63HMfW3+XaCZbqCRTfN1NOKiB3HjG5pneq8tYJulV02JHcMwcackCOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797796419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797796421;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=HHSJZNL3pcjNgaxRA9UONCwBSJ9cyT6Bo/jwWueT/yg=;
-	b=GJonbhHT1u+Jso113YIMW5qVwBtq7/1fbx4BVFFy/tt83fctkKiCTHPG1ZorjLAMV+Ow
-	 9VwN1Ku71YYBsXQWOK2C6ON8HjovGhBYcU/5FxlwahddxornrBzcXywBH168jdIIyxZHr
-	 4WxuU3mQZbe8qO1/TWmrRQSMKd0ppNjoPaD/kJp2y96sVvqlFK0qnVg+2Q9VmSQvsEy6S
-	 G18dY/AOWQYcr3qdRNk0s0zm+pzxJacacbAggnQr96k0epiRVa++sD3VMhjQjqP+z447q
-	 2MIKhxOHTyiw+vqTAFkJluAo36j/OCNhyUiFlWqWXTVGY+fPSASEq1ql/M/Axu4j3mQ==
+	bh=q7aV/tesz+kh6+mBi9/gUJNHuk/9qus1c9ZkCFOn7ww=;
+	b=e6aHBfZ1IRjB1jzxN3wS5eyyHhbpdSRObsH6vg+A8CG297H2ynv8l11TITtQ4LKhyeXZ
+	 Dc+UCJ+wwP5G51cufgzqZLUCv+0uGNhFHAp1AL4sjHCpscYxO/8LhN9axaz4hHxJxhtUv
+	 4oLOx161NEijmUNfE+Oq957RgKSrm4A/kJb2vkRJ7y5rnZodtaJ5J99OBb3kcwQe/YkDR
+	 uumgulHLT2Vhjul5wwMHlbvSfRPXN/mxeEKdx1N16Gfci9Cn9/JDcdUjQGJ8u/xOZgZSS
+	 5+YwrEBhagU3Q0JMXm6kNLSJKQgIxF8mmQ6KLEakq3xnFeSYOKM5+flr5QLIH1dhD9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nyXUTcSu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bmzD0EVn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4DA606A32F
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:53:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D3B606A32F
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:53:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nyXUTcSu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A75C1F000D9;
-	Sun, 20 Dec 2026 19:53:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bmzD0EVn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9B2A1F000DA;
+	Sun, 20 Dec 2026 19:53:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797796418;
-	bh=HHSJZNL3pcjNgaxRA9UONCwBSJ9cyT6Bo/jwWueT/yg=;
+	s=korg; t=1797796421;
+	bh=q7aV/tesz+kh6+mBi9/gUJNHuk/9qus1c9ZkCFOn7ww=;
 	h=Subject:To:Cc:From:Date;
-	b=nyXUTcSuThWNl1f4Z+xYLwnJHYQMmB+kjxojA5lsZmSEsvx9Nlh4tPq2sa+FUBJGV
-	 wXyvV5+u7qCTVcTrNDYORx7d9Hioof9Hl2EyDDeqXc4p2vlVSaCM9zh5L5oErt/g5Q
-	 gAHJ97AueFW7ySg1tYW5dHT4/ayupEv2Za57Lcv4=
-Subject: FAILED: patch "[PATCH] KVM: x86/mmu: Allocate shadow paging metadata under" failed to apply to 6.12-stable tree
+	b=bmzD0EVnFjTWHbH03PYPVEk/e+783CJwcGiCeXQwFPGuxO4OSYtwBqOfeSOiGCFCj
+	 fQDBxqeNjY8rnN9heMWbQrC83mH/lQXcdrYKy0Ie0WIEuxO+GnNDulAmo6f/dms3CI
+	 QljqQbIa+/7kqnMtYYD2Tk0EJTzgtiPv/axzy63w=
+Subject: FAILED: patch "[PATCH] KVM: x86/mmu: Allocate shadow paging metadata under" failed to apply to 6.6-stable tree
 To: seanjc@google.com,fane@google.com,hareh4ru@gmail.com,mason@kernel.org,pbonzini@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 20:50:20 +0100
-Message-ID: <2026122020-placard-geography-8ed2@gregkh>
+Date: Sun, 20 Dec 2026 20:50:22 +0100
+Message-ID: <2026122022-saturate-lustrous-d91a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x b8d5fa9aed0d2d1f497331b827e0ce9f33436401
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122020-placard-geography-8ed2@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122022-saturate-lustrous-d91a@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
