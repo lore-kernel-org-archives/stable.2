@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797786882;
-	b=HNy7ihthx/CyaI7y6pJ/sOpTAnbYz79A88Gtx46T4DXcQiWdBaDpLwE2KzIo/i5zAHkp
-	 b3E4zFhClXjtftZq1NKcSfjK/aZlKBrpwRA/QJ4nCQzEFEs80X4G9INLSblrdT/IyVku8
-	 mghznW4wCa4SVQL6hy/GVcBNbF4mtkAMLws3K4+oOSA89Y8ku5Kuf++XtggNyVWaWOxRL
-	 +bn3vfQacKFcfIiAZBKz1O11P34x26XY4r7mmm6xX4zNnojiKLOv2Ze0+S9zcEuvDZdBy
-	 Qm+oKMhwnlYIia5uQexC3NL/64JHFLRI0VLuDsyFOEakEOSrVsVpZJBXK8lWnpnS7Fw==
+	t=1797786884;
+	b=I+lDKCTQImAzB0p6Evx8rocqWA0lkyh0MLCNa/eTE18Ewm5PkaXDLKfrKUVeju+ld8vk
+	 u/4F1K+mHB/y6gPQSIf6BCOD3RF6Ohkvj5GSA1P+IZ12OoRszsd4I/DjaKplVYl5rA8z1
+	 qNqvfVSu7tOR/UXMrM5Ra1dsbm+vMeHLWaGLqcsyY6EaoohrR8TTF9tLOZJ8dW8SIT7k5
+	 va22osZqeaJ9VxAvEL1j1XBbYKzhYc6C7epTnB5bvfJUgs6bnz9QxdcT9HVHKwA67YpJw
+	 s3mzyR8b/sgDObmE5Smv57QEEr73z7atP7cvbf1oqQeKrYXBTouJW0ss2IPL7+gzqdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786884;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dBXMO6aZM6gU8a094H01WTdTNAKa1Dhoo+OkH42Eu48=;
-	b=cSMWZt1Ft/vnugeoHTRlL4j3lImyEz0CG7Q0JDQhPl9FsFLT0CGmoEotfw+Dp2wBrXfp
-	 OsU6889xTLco8Xx0oci4WUbRoO/khHCcWtvEKpshXJTzVCNRDOB29GGyXCP/jgoROYLpX
-	 M/i4KEeJ4p6CyEU5WWM/kUmw47lIOU+pHoI3lXUkcfF6cep3aMAttowloiq9ET229d+tt
-	 IY4IEJb1CVL1eCZFlgTl3eIAWPhblm/rAXjCN+SjI9Ac8zAI04mMUHFEV6IsU/XM/z0iG
-	 IssZY7yFQ01X1FtUhxm13IdOqg1IlkQP0IWUnCG9O/HTWcoQNWYSqgvd6fTwGekRYCw==
+	bh=WDX1p2SrKAlk8h/qAiNVXwaD0A+TOT7XIO4rZ1JOaGk=;
+	b=MRrrxXb+IqPWY+29iOG+H/TtAqw5E88MDPKZFbSDldS56fy1IRs6iGXOBPN1411zSlnf
+	 bq4vTcSCVkOa4lWIVE/9TRfP7YAu4F5y0nXj3GMBR1m95EbZ/SdkdZPf2MSZYE3gErR9n
+	 WFBfgZuAVbeiDRz2oXyB9cvCYOxM70nwFsqAPRm9YpNbLCMMkMS4vH0foVCD/gszlmgUv
+	 qFs06KrTKISa1ufDNsJ3/QjVE/kM5q1ozkGDGWz6KcVnPM/KFrOtnxxw07jglWnzVM6tc
+	 XQM2q1ZQBIKpG03/uQQNl/2zAju3l1KcDZzxk4y2ZHotCCECyImVv5mX5S4QDJNXYcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x+vWJn4N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hb49MuA6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03620606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4BD5606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:14:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x+vWJn4N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CAEB1F000D9;
-	Sun, 20 Dec 2026 17:14:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hb49MuA6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE601F000D9;
+	Sun, 20 Dec 2026 17:14:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797786881;
-	bh=dBXMO6aZM6gU8a094H01WTdTNAKa1Dhoo+OkH42Eu48=;
+	s=korg; t=1797786884;
+	bh=WDX1p2SrKAlk8h/qAiNVXwaD0A+TOT7XIO4rZ1JOaGk=;
 	h=Subject:To:Cc:From:Date;
-	b=x+vWJn4NIox75DR12Pj7pbSGoKuLCtkL/DnwbTUFzomZv1M8LW449aCPy99rRBDAT
-	 6qdtZyz40DjQ7rNKZ4udkc9SjGiIrIsKu/jkO2krIouGhqax4C3HNgdx+zBDuOPiPc
-	 AOxVs8gNhHdoob3mhdxF/UI+DpsXRSA2RLB7RgHU=
-Subject: FAILED: patch "[PATCH] drm/amd/display: Offset the DSC fairness vars by link in the" failed to apply to 6.6-stable tree
+	b=hb49MuA6wzqYjOHe4SUqfhgSVxX7gklyEQ0EHd+rkhSAtCmfwWHH/+J4QGR8F5udw
+	 s+5z1Yt3Fdy0a4d/fgkLLQqjLuTTWC2xdvijq9mRDXRxkyTNj06toCf6Y0glmT3bSk
+	 rs3tV1z+n0kvDirMMIV6gIN/72xGmYxZaMiE/lh4=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Offset the DSC fairness vars by link in the" failed to apply to 6.1-stable tree
 To: chiahsuan.chung@amd.com,alex.hung@amd.com,alexander.deucher@amd.com,daniel.wheeler@amd.com,ivan.lipski@amd.com,ray.wu@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 18:10:47 +0100
-Message-ID: <2026122047-elm-attentive-9f81@gregkh>
+Date: Sun, 20 Dec 2026 18:10:48 +0100
+Message-ID: <2026122048-barbell-lustiness-56af@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x ba46ec1a74acdaea693b210c768660558f7fc1e2
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122047-elm-attentive-9f81@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122048-barbell-lustiness-56af@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
