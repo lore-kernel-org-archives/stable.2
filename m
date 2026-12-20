@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776550;
-	b=F9pLVhM5lfSYbBmpv5pjVZvxkGoycU2THWG0Vn4XuIoW/TnA7Wd42rlrig9EhEQYSQzX
-	 zGQfju6GyyhduvVJwhSCohdT5SVJ16z0VPWT54Onbo/sbf8cISQ3VE3cU75p5zg30aG5n
-	 UHN7DJjur+gxd5Wd4h+DZcP6YvkI05AzzPJPfLEDgadlsmV4AWkR6avvnQBE4fFRl9OBY
-	 cLKlhE0F2xt0uW8KNIxQLmRUh7NHG+eRQYTqeOB4KD1mebWJdRaBFBx45c0uVRM7cn3zN
-	 OupYvux3dwtwTG69JJu4HBr25p88HbacyXdqprJu2RMghIOJ+a8qJlWW2OpQVIi+kmg==
+	t=1797776554;
+	b=QPnqzI1BHEuFg/lsIYtrlkOlzqXp1MDsMHsZq0fkUGFqPT1wqeLpyeXxRLYWccodO5UM
+	 3Swp4rujUCbmIC4zKJs5YWp0ouJ8mqIteF3j/Jz8Qt0O1y0ho0K2KB/GMxmQSh9Fl7jad
+	 2Yip/yfMzYFRHzkaLkOevR0CfJshegTT1BVF4NFevK2jjk+IuN22SIegnctBYc4+jggQK
+	 jN/SQUzk48rDhLQ0sEF+QaWvQqnrHSnneh3IeS0X7zgto+fJoTLX9HCNEDHhMoC7ly35T
+	 rccOYYjEWhBmrG4xC9m1H5L4wmOLsx1rGwiWLgL5uo9As2YsN8UFvJXfEkFRyctFuvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776554;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ziYG6MHD0YesUqa14RI77/tGdLJRCgHFEAxxo9/SqIQ=;
-	b=XniOItaZlKO/yqMJzHKYYPArnk/YHunlFwKYuLV4inQs2Qhk7+6ua6Mw/AqbDvoWhSwB
-	 5mvN44Ckx2vDogq2W8FU3jWusi53L7sKw+MFCzUMoyMnGdHbhQdGJRMI75NAv7EhoTZPD
-	 l0u8sHYiMISGNRz+4N/Q6nXzZfO/jOQ1/mskhVyxawAlsd11TQlaT4q/UAkrcCmiVL7Fj
-	 Pqr7bPUjRVn58PQbiMgVmrTu+Ixiq2BOQr/Z7WvhmPALMUJ3uVIXFi1mqFia7y4TGE8K0
-	 c/JdwHo5yotfL5BjExDz/X+3Rft6HaamRV0dg10Ez6Foo/fFaCo14UZTccocDflkYoQ==
+	bh=4kGuEsMSLgK+Bo60jG4AHcTFbTo6Jg9waWisERdjI8U=;
+	b=Bml4bFJtIjhTQbHVidvetKYAp6eOX3cBNOpvKd/pgcDOq6s6d+8gALQIOnBCSxfu7dmz
+	 53fzvELgre5FOb1rS08UAzJ4+XrWR49lU2wqG2O/rmnNzRReW1yyZCxhdd7/E+7ElZaTv
+	 VRqJdlZMbDSuZOHpLF6qIDFVXjJD9yfPDkzhgY0bD0hwSrqSY20FgSwR6VyZSDUXMOjbM
+	 GkECeKmBk7Rr0983/0I0d8SU8MZ7T2rswD3BkeTbyPfJ3+8TrHtGqRLal0LQF04g8RhIy
+	 F1C7+DDJ0riamKEXM06zEALmemX2asNpraK3JWiZqC3QcClivOrAdtChObWi8yFDjqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=seu.edu.cn;
 	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=XxTqjzKx;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=USX9b0GX;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1DC606A325;
-	Sun, 20 Dec 2026 14:22:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C1DC606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A63606A33B;
+	Sun, 20 Dec 2026 14:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A63606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=XxTqjzKx
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=USX9b0GX
 Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7192aad22;
-	Sun, 20 Dec 2026 22:22:26 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7192a91a7;
+	Sun, 20 Dec 2026 22:22:29 +0800 (GMT+08:00)
 From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>,
-	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
-	Dan Williams <djbw@kernel.org>,
-	dmaengine@vger.kernel.org,
+To: Jani Nikula <jani.nikula@linux.intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Zhenyu Wang <zhenyuw.linux@gmail.com>,
+	Zhi Wang <zhi.wang.linux@gmail.com>,
+	Pei Zhang <pei.zhang@intel.com>,
+	Colin Xu <colin.xu@intel.com>,
+	intel-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	Runyu Xiao <runyu.xiao@seu.edu.cn>,
 	Jianhao Xu <jianhao.xu@seu.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] dmaengine: txx9dmac: Protect dc->free_list in txx9dmac_terminate_all()
-Date: Sun, 20 Dec 2026 23:22:26 +0900
-Message-Id: <20261220142226.4193379-1-runyu.xiao@seu.edu.cn>
+Subject: [PATCH v2] drm/i915/gvt: Hold gvt->sched_lock in intel_vgpu_queue_workload()
+Date: Sun, 20 Dec 2026 23:22:29 +0900
+Message-Id: <20261220142229.4193422-1-runyu.xiao@seu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -60,88 +67,101 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293d51b4503a1kunme41f1cb2b690a
+X-HM-Tid: 0aa293d5274303a1kunm19214fa2b6913
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSUJOVkMdQkNLQxkYTxhITVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGhpIVk5KHkhOTEsfQhpIHVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pPSExVSktLVUpCS0tZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=XxTqjzKxl3W9eg85QPA/KDBt28sjEUGvV2yrTkEWnwX4EX5GAlSI0WwLdKjNiiAlWGZRQ/OXEi7NRFLyJ+XMqT6AfTIGw2LAHpC6+KwolWtj5m02a/FuA2p79gPdUJuBLYTry8JCGCHHk5RrhyYZo8INopLpl+XvKh4B+3ZGrs4=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=ziYG6MHD0YesUqa14RI77/tGdLJRCgHFEAxxo9/SqIQ=;
+	b=USX9b0GXhfRLPcOYRxJBOedkG3qIyTpBYyuU0vVg2dxbru30YFJg9q6+2Gzp2KuB7qd8zF9i1NEoJB+lSdYOCst6LHusX1UQ0j0MZ2B8OQxbNPwBf3z1Rx0Utw1AXqPVH/pQ5R1hZNknvTSOcyhrCCX3RvQPc1Es4NOGwjJcFfs=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=4kGuEsMSLgK+Bo60jG4AHcTFbTo6Jg9waWisERdjI8U=;
 	h=date:mime-version:subject:message-id:from;
 
-In txx9dmac_terminate_all(), dc->lock is released before looping over
-the spliced descriptor list and calling txx9dmac_descriptor_complete(),
-which modifies chan->completed_cookie and splices descriptors back onto
-dc->free_list without holding dc->lock. This races with concurrent
-txx9dmac_desc_get(), txx9dmac_desc_put(), and tasklet descriptor
-completion.
+All other operations on workload_q_head(vgpu, engine) (including
+pick_next_workload(), complete_current_workload(), and
+vgpu_has_pending_workload()) hold gvt->sched_lock. However,
+intel_vgpu_queue_workload() inserts the workload with list_add_tail()
+before intel_gvt_kick_schedule() acquires gvt->sched_lock, racing with
+concurrent scheduler list traversal.
 
-Holding dc->lock across txx9dmac_descriptor_complete() would risk a
-recursive spinlock deadlock if a client completion callback or
-dma_run_dependencies() submits a transfer or queries channel status on
-the same channel. Instead, unmap each descriptor and complete its
-cookie under dc->lock before unlocking (so cache invalidation precedes
-advancing completed_cookie on non-coherent TXx9 platforms), then for
-each detached descriptor invoke the completion callback and
-dma_run_dependencies() outside dc->lock before returning the descriptor
-to dc->free_list via txx9dmac_desc_put().
+Acquire gvt->sched_lock in intel_vgpu_queue_workload() across both
+list_add_tail() and intel_gvt_request_service(gvt,
+INTEL_GVT_REQUEST_EVENT_SCHED), and remove the now-unused
+intel_gvt_kick_schedule() wrapper so gvt->sched_lock is not dropped and
+immediately re-acquired on every workload submission.
 
 This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no TXx9 hardware was
+code inspection (not reproduced at runtime; no Intel GVT-g hardware was
 available). An LLM assisted with this patch.
 
-Compile-tested only (ARCH=mips 64-bit rbtx49xx_defconfig +
-CONFIG_TXX9_DMAC W=1 build of drivers/dma/txx9dmac.o with Clang 21.1.8,
-zero warnings).
+Compile-tested only (x86_64 allmodconfig W=1 build of
+drivers/gpu/drm/i915/gvt/scheduler.o and sched_policy.o with GCC
+15.2.0, zero warnings).
 
-Fixes: ea76f0b37592 ("DMA: TXx9 Soc DMA Controller driver")
+Fixes: 9a512e23f173 ("drm/i915/gvt: Use sched_lock to protect gvt scheduler logic.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
 ---
 Changes in v2:
-- Call dma_descriptor_unmap() before dma_cookie_complete() under
-  dc->lock so cache invalidation completes before completed_cookie
-  advances on non-coherent TXx9 platforms.
-- Preserve the original callback-before-dependencies order by invoking
-  dmaengine_desc_callback_invoke() before dma_run_dependencies() and
-  txx9dmac_desc_put().
-- Link to v1: https://lore.kernel.org/all/20261220134236.4173393-1-runyu.xiao@seu.edu.cn/
+- Call intel_gvt_request_service(gvt, INTEL_GVT_REQUEST_EVENT_SCHED)
+  directly under the same gvt->sched_lock critical section and remove
+  the now-unused intel_gvt_kick_schedule() helper to avoid dropping and
+  immediately re-acquiring gvt->sched_lock.
+- Link to v1: https://lore.kernel.org/all/20261220134243.4173531-1-runyu.xiao@seu.edu.cn/
 
- drivers/dma/txx9dmac.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/i915/gvt/sched_policy.c | 7 -------
+ drivers/gpu/drm/i915/gvt/sched_policy.h | 2 --
+ drivers/gpu/drm/i915/gvt/scheduler.c    | 8 ++++++--
+ 3 files changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/dma/txx9dmac.c b/drivers/dma/txx9dmac.c
-index 04de7f7ef31d8..d6e160f7958d8 100644
---- a/drivers/dma/txx9dmac.c
-+++ b/drivers/dma/txx9dmac.c
-@@ -904,11 +904,24 @@ static int txx9dmac_terminate_all(struct dma_chan *chan)
- 	list_splice_init(&dc->queue, &list);
- 	list_splice_init(&dc->active_list, &list);
+diff --git a/drivers/gpu/drm/i915/gvt/sched_policy.c b/drivers/gpu/drm/i915/gvt/sched_policy.c
+index b353fedc0ba0d..63c0d86fde929 100644
+--- a/drivers/gpu/drm/i915/gvt/sched_policy.c
++++ b/drivers/gpu/drm/i915/gvt/sched_policy.c
+@@ -433,13 +433,6 @@ void intel_vgpu_start_schedule(struct intel_vgpu *vgpu)
+ 	mutex_unlock(&vgpu->gvt->sched_lock);
+ }
  
-+	list_for_each_entry(desc, &list, desc_node) {
-+		dma_descriptor_unmap(&desc->txd);
-+		dma_cookie_complete(&desc->txd);
-+	}
+-void intel_gvt_kick_schedule(struct intel_gvt *gvt)
+-{
+-	mutex_lock(&gvt->sched_lock);
+-	intel_gvt_request_service(gvt, INTEL_GVT_REQUEST_EVENT_SCHED);
+-	mutex_unlock(&gvt->sched_lock);
+-}
+-
+ void intel_vgpu_stop_schedule(struct intel_vgpu *vgpu)
+ {
+ 	struct intel_gvt_workload_scheduler *scheduler =
+diff --git a/drivers/gpu/drm/i915/gvt/sched_policy.h b/drivers/gpu/drm/i915/gvt/sched_policy.h
+index 3dacdad5f5292..8675320e23acb 100644
+--- a/drivers/gpu/drm/i915/gvt/sched_policy.h
++++ b/drivers/gpu/drm/i915/gvt/sched_policy.h
+@@ -60,6 +60,4 @@ void intel_vgpu_start_schedule(struct intel_vgpu *vgpu);
+ 
+ void intel_vgpu_stop_schedule(struct intel_vgpu *vgpu);
+ 
+-void intel_gvt_kick_schedule(struct intel_gvt *gvt);
+-
+ #endif
+diff --git a/drivers/gpu/drm/i915/gvt/scheduler.c b/drivers/gpu/drm/i915/gvt/scheduler.c
+index 15fdd514ca836..4f0496271cc92 100644
+--- a/drivers/gpu/drm/i915/gvt/scheduler.c
++++ b/drivers/gpu/drm/i915/gvt/scheduler.c
+@@ -1788,8 +1788,12 @@ intel_vgpu_create_workload(struct intel_vgpu *vgpu,
+  */
+ void intel_vgpu_queue_workload(struct intel_vgpu_workload *workload)
+ {
++	struct intel_gvt *gvt = workload->vgpu->gvt;
 +
- 	spin_unlock_bh(&dc->lock);
- 
- 	/* Flush all pending and queued descriptors */
--	list_for_each_entry_safe(desc, _desc, &list, desc_node)
--		txx9dmac_descriptor_complete(dc, desc);
-+	list_for_each_entry_safe(desc, _desc, &list, desc_node) {
-+		struct dmaengine_desc_callback cb;
-+		struct dma_async_tx_descriptor *txd = &desc->txd;
-+
-+		list_del(&desc->desc_node);
-+		dmaengine_desc_get_callback(txd, &cb);
-+		dmaengine_desc_callback_invoke(&cb, NULL);
-+		dma_run_dependencies(txd);
-+		txx9dmac_desc_put(dc, desc);
-+	}
- 
- 	return 0;
++	mutex_lock(&gvt->sched_lock);
+ 	list_add_tail(&workload->list,
+ 		      workload_q_head(workload->vgpu, workload->engine));
+-	intel_gvt_kick_schedule(workload->vgpu->gvt);
+-	wake_up(&workload->vgpu->gvt->scheduler.waitq[workload->engine->id]);
++	intel_gvt_request_service(gvt, INTEL_GVT_REQUEST_EVENT_SCHED);
++	mutex_unlock(&gvt->sched_lock);
++	wake_up(&gvt->scheduler.waitq[workload->engine->id]);
  }
 -- 
 2.34.1
