@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797797071;
-	b=lb+ucHlfUVuilxA5XbLI3Vv5j13ZHw/opWjhFYFuS1kPhsAJM2fKidgDgHooGDmFWh7s
-	 RaWW4ihBH4B6QQJbDaYwshP2jGkAG/92qMmYqB5WklMvQF103vNE7uA/gLWkjUGwgw7/j
-	 diiA1ZgJ0Gwsd8nHY+seV6dq6Y6hwYngZzZVe3jDtgZ39mJoIDYQWP5XlNlifC9myzuwe
-	 2xKQzcau2WISL1VbmGqq1I//R6f0STFAmwhoWTmelMxFY/0bmWFl+PwDT5pOOmm2p7pvk
-	 kzSwWJ9Ffvqs79wNr7i0bUS994GUszwpcirCAhx2uFwItZr6IVwz9wID+t7xFfaweRA==
+	t=1797797074;
+	b=R6PMP2dg41EPlfpmdZdlnhiACfubodJHEko1e8iT6BJ4jwMvwM70Jf6P1sy7vsa6l1vC
+	 Um2MYDqrZg+nTzhWXqchSNJTSM74hTJdFN3pz40J7g/BfsS8Ovix2w6uq3np7ohNke8YB
+	 3h4Hqsm2OYmB+whOKPYl06gkrRDFvjOSpRiPkUr15ZmkgUVSPdKkCrxtKkaYO/fEzYYN7
+	 3R1kNrtROuFQ2hJNJbxW6BdJPI8sWlfiDeur2huCAl8brtqGDYMugG9EAatEP4bUL63dw
+	 QY/VJ0EDATyNWDTMmmfqxLXAHlsLxCJGdppdDm2rxu1RMXEoWHkZk+MHuItMwcGjXGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797797071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797074;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BlomS64+Ypx7JrJSVvKfk3rc9ENbtUb8JIR2pa77sdo=;
-	b=bnPZkBt0LVzIUtWS0TZ1ddrabLpqVUZdX4fQjy8BWhqzKWOJuNBct91L4KDh41LfoFCv
-	 iVXBBpwgN3GITAWAWuouywmKe5dX71g4TIiAN23AXqzaMmj5xWb5Wt5RY4oMnLjiiqAzz
-	 Lhe/LThQc2sO5QvgyV1bcvEbjJqj2yxfsLPyH3V1Xhl88hVBbFWzAKbL9t5QMJLxyVhiD
-	 U0Ldzr6mbHfvpyVZ0dv33wXFwasnVfn7wHgo4yQGKiPYiQraWHRhmfcSWWrnQ7CRTYgiU
-	 HOd5YOMX85IEvBAJaaAkxIDZV3XLqy3LA/p98aidLNgqK/lc89EZ5frYjcHd00/es8Q==
+	bh=Ag24v1M3i0zTpcTgj5mKU3NXROn4uGsU3eW0oBqzjMU=;
+	b=e1N9kzzW6kcUOn3BvlnqOGt1ESJZ8bfxZyAug//+WtfHIM8798TU/LIGIzfD6VWY99zP
+	 T2qkibyLRtNt5n/eSGi32owkTUQWaWKMvaXzm7K+dPLKG6pDzrqYq3l41SruZ5QIq9L+T
+	 q7VAwHPNeCLQYFFOSYaFgEwoWGguXKNWjM5/pq/qmtodlWhsLEinkcpfraE3tqeea3TyY
+	 XN3I0IueiXGK2ZyRr+7pxUXaReuAipGeMSShpBfkso9deyTtz+WaFanP/nl7fjwvoZpgv
+	 hXX9a/Z/NOB2i0h4M69e34WKgShrHY1Ml88Vm9gBF0pj/OOIGJ+87YGt+i+Ptt3KX1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MYwpDAWC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OQR5t8yL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D775F606A68A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:04:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6439606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:04:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MYwpDAWC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B89B1F000D9;
-	Sun, 20 Dec 2026 20:04:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OQR5t8yL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB60A1F000D9;
+	Sun, 20 Dec 2026 20:04:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797797071;
-	bh=BlomS64+Ypx7JrJSVvKfk3rc9ENbtUb8JIR2pa77sdo=;
+	s=korg; t=1797797074;
+	bh=Ag24v1M3i0zTpcTgj5mKU3NXROn4uGsU3eW0oBqzjMU=;
 	h=Subject:To:Cc:From:Date;
-	b=MYwpDAWCB4CsfZohXdXnfYXd5r8qFCwdBK11SbuMY3m691HBYMSyFr5hEDMaf9m8O
-	 /i/TkPOFWB+ssUrDA/1GQKkJd5TPhpR2yhH4DAWNC4yTAGcIp/vUjtEsLQvq739SPI
-	 CAx98OBfWa7kl1N8FQdgCSPdvbNq9STBBiOJik7Q=
-Subject: FAILED: patch "[PATCH] KVM: s390: Fix NULL ptr dereferences in case of gisa race" failed to apply to 6.18-stable tree
+	b=OQR5t8yLTAVXgnzJeCZvdZPVtk0Iy6wNoCOxmVSLF0laYFQw0Vyi7qO3AIImhfTe5
+	 xMitNAdKYadHe8voKyQ40EXqhDQgtsy69OtmAH87hH3VuAO927QTXFqHZKVggWVVt5
+	 rld/oICJtEf4KCFQlmRbimnyn13BUXoQpczdwmHM=
+Subject: FAILED: patch "[PATCH] KVM: s390: Fix NULL ptr dereferences in case of gisa race" failed to apply to 6.1-stable tree
 To: imbrenda@linux.ibm.com,borntraeger@linux.ibm.com,frankja@linux.ibm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 21:01:36 +0100
-Message-ID: <2026122035-thee-suffice-1419@gregkh>
+Date: Sun, 20 Dec 2026 21:01:37 +0100
+Message-ID: <2026122037-petty-onshore-da07@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 3e8d4c1f0354b759557c782f35eb410fc442fef0
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122035-thee-suffice-1419@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122037-petty-onshore-da07@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
