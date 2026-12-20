@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785377;
-	b=jwmZhKeq0+zakAjPvOBdpEKhK1C+D4GFpjWd4FcRCSiuTlMkjiXpj+7b8O6xw5XX9vf7
-	 LjvjWZCeQMHgDQ35Ogt9NFVYAXoVdyImnJndyc5SiPklaXpg4Z4RXQznJZLs9dQGFpSxy
-	 TX+CmnRLg4EQbnUPKjoLGPI4tDdN0if/L3+zfhH6rZp+VwYtxwrppbTM3B2cDB+fIcB1L
-	 X+oza+m6Kni0tzmHlfhc6Og+oQJZpiqj1LE7wAF75X2aM63UdWT0hr8JtTdlIgKN1MGc0
-	 tNN6nOyLwe1EGFOoMOg81Ag2Ypl9vtAPvzbm3IWoIybZMTSxOPt9Si4dgiZPPx+y0zA==
+	t=1797785380;
+	b=SHkeZScvV2aNlwZhFGsC/MZ9NkxSPkiDuiCUGqtA2OQJmu0JHQDdJiOHFZ4t74kchTx5
+	 +7EeBOeXW3e/h319XxKdQfTl+vJ1hTbPVN8ciVvQeHKxJLO2Zb/f4LulDV4VbVq3tRnNr
+	 Uoz5epIK1BhI75dSHg47eYNzY0B7mG1YVBJTL9/pQtjXcZmDUm8RWhoxQ2ug1C81GGzh5
+	 5NRkdAlMK7QXaTrIl0fJLLVeb8t0mSXgtX+DQ3LXkXOiK/1ay+Mta5JQuJvbLFKGt/s3m
+	 R/CDEH55/g3aHghFNoyi1SqDF3DnXAoqa2Va1Rhk2BjmJ9L/i4/fR6JMu8viXSSwoag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785380;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XLGA5wfjbvuZpJGDWwOCNvFGLZWpO1E9qzgJUffC3/Y=;
-	b=xTYmtzsPBWqekD8cnyZHQYPwGwxac03RfMLpDHuwRtp+1zrJmsqMUs0FeNwPqsl1z+N0
-	 uvsB6P0X4ZLFbbkSfdslrSCmA+A7eW2llH/fHFf0XWt1lUOc/Q3Cys7n2HxVHA5vZf7jn
-	 WhoCNhpq5vuzJJG8yz9Pn4eSDAPT8KLw8koA7XRkMH1vrjBA/oGqY7IzLsdeNWnh7Z9pm
-	 56m5QTbacqdTmZQ7mNd42erTnzsqbFRoKKxBiOxFIfI5o8vTg9yyW2adzylrPVyWyr7mx
-	 nMIJmIkWVEoQqaNW1wIEVJ/M8OMXStHoA04yFDblLx9yK/zvvc1LVNuRDG4mQ8cMCvg==
+	bh=wXxExQhVNXJsAzkToQfyzJrf7ROuZhDiH4u4pxPRavI=;
+	b=p4xyhKFD7Y4mYD2qIRnHqvosjx8ZQXWfKe+DwXJ9PM69KFFfydZTwG4jmh/EMQ9+HGFX
+	 TYzN7yrKSMZVI0GG90+hsFJL/8N8Mu4w73KMF3sk1N7RY6fLaT1zaJi8vnXQ6wwLbK1jH
+	 WCLlQC+ILR4pq52LP7CbKsymovF0bwrpkFZYhwuxBmczst9udPF0Im8KfKbIPTI6fBqXN
+	 lzEbcvDWYdJsBj4Zzf0gtVEY9jmpVOP+yfxcgsM+wRyijWIay9h4zQXwX6jLzxdHPxqlq
+	 XEVIxJKYYrTk9VNPmJTXbteC+vBSQ2gMkxiYtekJciXHXv8nzxPIZ1QfVXAYts4Ndhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fPvore2i;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NGBnwmb9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA4D606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:49:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80B1F606A332
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fPvore2i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEB1F1F000D9;
-	Sun, 20 Dec 2026 16:49:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NGBnwmb9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A00DA1F000D9;
+	Sun, 20 Dec 2026 16:49:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785377;
-	bh=XLGA5wfjbvuZpJGDWwOCNvFGLZWpO1E9qzgJUffC3/Y=;
+	s=korg; t=1797785380;
+	bh=wXxExQhVNXJsAzkToQfyzJrf7ROuZhDiH4u4pxPRavI=;
 	h=Subject:To:Cc:From:Date;
-	b=fPvore2iZaYkB4v0tM8chHnHiXEXAtdIXsi7mg4Az/GMf92Xvkk6SSi4hZym1eO/P
-	 5ldMQKoYddGxmLTb08+9dyBnEP5NzqImtB6sQhHWXKpsmNmGRZ4qAyD1ZA1lXVXmNZ
-	 sGSiuvhL03b/DoMRapy9ltCyAWc1hnYaCgDyKZAs=
-Subject: FAILED: patch "[PATCH] vdpa/mlx5: Bound the KLM count of the user MR" failed to apply to 6.6-stable tree
+	b=NGBnwmb9lCPxbYst9apsWHCYuCmkC9ZiAUEOVImxKHPJA/xAYetQz8SoqOISoJEyC
+	 +FrKaDFI7JNqxshDi+W+dTh+Y9tffOZ3oKNR/eeHRx7saYJEEdCwoX/t8IaI/JLl+I
+	 J5cFhJcewkMmsLZ3ifZQ05elAh/QPY+lvp+z79GA=
+Subject: FAILED: patch "[PATCH] vdpa/mlx5: Bound the KLM count of the user MR" failed to apply to 6.1-stable tree
 To: vladimir@dfb.sh,dtatulea@nvidia.com,mst@redhat.com,nikolai@kalinidze.me
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:38:35 +0100
-Message-ID: <2026122035-mustang-rice-5e9d@gregkh>
+Date: Sun, 20 Dec 2026 17:38:36 +0100
+Message-ID: <2026122036-veto-unbroken-ee96@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 8ce544de43bf4fe732a9d45f1fbc98ef77b3a34a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122035-mustang-rice-5e9d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122036-veto-unbroken-ee96@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
