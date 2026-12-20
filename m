@@ -1,47 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795323;
-	b=T6yepMqWnsq/AxskNlIRlw66UCaIbCFsTIdM85N6YkyeUyVRWVMaZMXBczoc+H0K7NRr
-	 6CV2CVPnp+iqgrkxXR+9lXHgiuWN1Zksar8O12nl+xK/JgsEwBTKHuRMAJ8t0SPB0gUdm
-	 +NIQOTyaRBrzQQrh785APTNpTi8NvGOKlHzBA/Xkl87fj+af4w0L+uPXrI3K1SyzbFKEi
-	 Up3wUFOUfmEUlCJHO7bedeZGieNHKPSrTbPIR1NletEtCNkXLy5/7nIQTb8ZHCJJr/Nhf
-	 iq3cV4u0qwjmLtveOa6zg0EsE35FFJJ4Jx35w9Cd3jdaTRkX6A2pPqqTd/7Sln4Nmvw==
+	t=1797795395;
+	b=XXQW7b1zyKyJWR4dkxqAzdnoK4cllPmDB/zHHLVr7OHiuyJGaVrQLXlPrXWBW8u0H+34
+	 YDis4AHknSW8020sYZLeU2TbxbNMrcIS8mf0DcwYI8e1tMYLmg233A9GcUGXRjl/fPo83
+	 9k7EDmQ+R+L4F7QKk8wLopGiVueiGSTzhExKw+GOJGtfEMCtk4RFosDcUFiauqF7x1PIT
+	 EQv3jFkDhB9ChmkFjGmj8/EmTUu+zwtbCuilGl36ZQKSBaI/86wXPtiJkpM7LlFA0Nt76
+	 6y9SdFzy93lJ2R8rohzmQxG25wSn2q4ZXGiSwdmUHQTY9Mp4ZxrcSLqM+qYRyg1lAcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795323;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NOxItgESACar8aAXimAysodr6A1WHLUHx6oiLPltd9c=;
-	b=24UytHdt+qPPYccbxvI8Mh8msetVB+Q0L5oET728IBsATaaQJMZ6pftZj6AkuXdOWJSP
-	 p5jUBcui0Xx7GLhAhTfqkxb7+RWeGkQASAoszTBGgwEHDs0T8V4aotWn/ubi6Cf5f09nA
-	 n+GadDsTqpjV/qUT5w0Le/8BrbfQjO43q0y9j+iGAL7FWYs50WwRbBpzVsTxJGClZRGoV
-	 z39XhqKIZ42R1csX7BwgQsRnanzdwqXK9am6i764RsJKQ8wE3UixDsV97sGyR3+cxAHis
-	 FRsZoMr2GGcPxIh0mfsOHW19VBxd5x/y/FpDXxSsdlkj8cyUwUZRpIjt5/HXWr2+lxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795395;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=UxDoIn5h+TnGE6SAIvZ7MmYN1puzwCNyuOMojbsxU2s=;
+	b=05Wp5/xUVRxZkeJrnLkj1baNyaBp/SEIxr3gbWLN6L7h9Y/IuZgLLVg9g4aer8W+cr4g
+	 gAHA5MmG6n6VUdW3GQ9S2WcsRXyfnpfW0CcSg2DyFajIMeJk9w7WvHGyiNYe2MwF6obqO
+	 9iH2YMksFdsCyRHae269aWlcD/jI030W3cdflfEsRlGZXCzQZ8CIeQCTKXtPpQRdpQTh+
+	 UgopYRNA+t2QMdlAf1c+xr5+G5OsnR69g/N1yOWdnoU65bi31e+WHcIPwmNRJtdg0Ft8+
+	 TYZhXJw8l0Dh1veNjIFChojbPRCxFNZd8LGn/iPXeg5Sm5xCE1cy1ScXmEjUiE80tfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="UR47/3PJ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxRr719V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C964C606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7CC606A31A;
+	Sun, 20 Dec 2026 19:36:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UR47/3PJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 217141F000D9;
-	Sun, 20 Dec 2026 19:35:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797795323;
-	bh=NOxItgESACar8aAXimAysodr6A1WHLUHx6oiLPltd9c=;
-	h=Subject:To:Cc:From:Date;
-	b=UR47/3PJCF5nvgwfnnTq8q92gqIGtOw5ipDi5VjAylGdyc3EoH2hxzQzcIPb4P8lF
-	 HBwgsa5fFxxW3ot7nbQ9pYnCyF/bbQJhg+9Wa7ut7PwSPhTWtuFnmNTDcwrAZefUZd
-	 COc/KdVTCeZai+QqeKxGVU66OOi6IoXpD1Wp8CRg=
-Subject: FAILED: patch "[PATCH] drm/amdkfd: bound APU available memory by host available" failed to apply to 6.6-stable tree
-To: Priya.Hosur@amd.com,alexander.deucher@amd.com,felix.kuehling@amd.com,strahinja.stamenkovic@amd.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 20:21:36 +0100
-Message-ID: <2026122036-esteemed-crept-756f@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxRr719V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D58041F000D9;
+	Sun, 20 Dec 2026 19:36:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797795395;
+	bh=UxDoIn5h+TnGE6SAIvZ7MmYN1puzwCNyuOMojbsxU2s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IxRr719VGaq3OLp4x05lRL/lFJW/EccNb4Wk8+Gi8BuNd5KqJItwpitGP2xXD19+C
+	 bzcgkKSaT0GQm1yCqFOx6sshUAPURSTUqvk5YK/UFVzK9mFaUWV1OU7qJpZ6jU0jLH
+	 vfy/bS069+pjnkiBJl4+3etY4bfAIZMrCco3x8HEsPrjb0qRJhtL/ruRJrlbKNQJvP
+	 q/y6SL3tlFO5w7hxWuM9N3Ak2prXZXghc2KNhRen6NUwEhylVmQiLLKAuCukCUE1uT
+	 QV1ETfhr2xBJ8SWnDp85L2a5J/MeuZmreqIrbdtyvaTpNi5KJJNNFHslvUa/2qSig4
+	 7lN8nD7Topv+g==
+Subject: Re: [PATCH net v2 1/2] net/ncsi: validate table sizes in Get
+ Parameters responses
+From: netdev-bot+sashiko@kernel.org
+To: aambrozewicz@nvidia.com
+Cc: netdev@vger.kernel.org, sam@mendozajonas.com, fercerpav@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, gshan@redhat.com, joel@jms.id.au,
+ michael.bommarito@gmail.com, stable@vger.kernel.org,
+ netdev-bot+sashiko@kernel.org
+Date: Sun, 20 Dec 2026 19:36:34 +0000
+Message-ID: <179779539442.3147.16281049164231595369@kernel.org>
+In-Reply-To: <20261216191048.1672042-2-aambrozewicz@nvidia.com>
+References: <20261216191048.1672042-2-aambrozewicz@nvidia.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,88 +65,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-To reproduce the conflict and resubmit, you may use the following commands:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x 3f0f7c8ddb4b2a0c3ab50b0badb225f268848882
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122036-esteemed-crept-756f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+- [Medium] net/ncsi: pskb_may_pull() on shared skb in
+  ncsi_rsp_handler_gp()
 
-thanks,
+--
 
-greg k-h
+> diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
+> --- a/net/ncsi/ncsi-rsp.c
+> +++ b/net/ncsi/ncsi-rsp.c
+> @@ -864,6 +869,35 @@ static int ncsi_rsp_handler_gp(struct ncsi_request *nr)
+>  	if (!nc)
+>  		return -ENODEV;
+>  
+> +	/* Check the fixed part before reading the table sizes, then that the
+> +	 * tables fit the packet, their enable flags (DSP0222 1.2.1 Tables 95
+> +	 * and 96) and the tables sized from Get Capabilities.
+> +	 */
+> +	len = ntohs(rsp->rsp.common.length);
+> +	if (len < NCSI_RSP_GP_FIXED_LEN ||
+> +	    !pskb_may_pull(nr->rsp, sizeof(struct ncsi_pkt_hdr) + len))
+> +		return -EINVAL;
+> +
+> +	/* The pull may have moved the data */
+> +	rsp = (struct ncsi_rsp_gp_pkt *)skb_network_header(nr->rsp);
+> +	mac_cnt = rsp->mac_cnt;
+> +	vlan_cnt = rsp->vlan_cnt;
+> +	ncmf = &nc->mac_filter;
+> +	ncvf = &nc->vlan_filter;
+> +	/* No tables: Get Capabilities has not run, or failed to allocate */
+> +	if (!ncmf->addrs || !ncvf->vids)
+> +		return -EINVAL;
+> +
+> +	if (mac_cnt > BITS_PER_TYPE(rsp->mac_enable) ||
+> +	    mac_cnt > ncmf->n_uc + ncmf->n_mc + ncmf->n_mixed ||
+> +	    vlan_cnt > BITS_PER_TYPE(rsp->vlan_enable) ||
+> +	    vlan_cnt > ncvf->n_vids)
+> +		return -ERANGE;
+> +
+> +	if (len < NCSI_RSP_GP_FIXED_LEN + mac_cnt * ETH_ALEN +
+> +		  vlan_cnt * sizeof(__be16))
+> +		return -EINVAL;
+> +
+>  	/* Modes with explicit enabled indications */
+>  	if (ntohl(rsp->valid_modes) & 0x1) {	/* BC filter mode */
+>  		nc->modes[NCSI_MODE_BC].enable = 1;
 
------------------- original commit in Linus's tree ------------------
+[Severity: Medium]
+ncsi_rcv_rsp() stores the skb it was handed straight into nr->rsp
+without skb_share_check(). This hunk adds the first pskb_may_pull()
+call in net/ncsi. If another ETH_P_NCSI packet_type follows ndp->ptype
+on the device, deliver_skb() takes an extra reference before calling
+ncsi_rcv_rsp(). An AF_PACKET socket bound to ETH_P_NCSI is one
+example. So nr->rsp can be shared when ncsi_rsp_handler_gp() pulls it.
 
-From 3f0f7c8ddb4b2a0c3ab50b0badb225f268848882 Mon Sep 17 00:00:00 2001
-From: Priya Hosur <Priya.Hosur@amd.com>
-Date: Fri, 27 Nov 2026 13:12:11 +0530
-Subject: [PATCH] drm/amdkfd: bound APU available memory by host available
- memory
+That goes wrong in two ways.
 
-On APUs where the VRAM carve-out is smaller than GTT (apu_prefer_gtt),
-KFD serves VRAM allocations from GTT, which is ordinary system memory.
-amdgpu_amdkfd_get_available_memory() then reports the minimum of the
-static KFD system limit, the TTM limit and the XCP size, each reduced
-only by KFD's own allocations. Memory used by the rest of the system is
-never subtracted, so AMDKFD_IOC_AVAILABLE_MEMORY, and hipMemGetInfo() on
-top of it, overstates what can be allocated.
+If __pskb_pull_tail() has to expand or unclone the head, or
+CONFIG_FAIL_SKB_REALLOC forces a realloc, pskb_expand_head() hits its
+skb_shared() check. It warns through DEBUG_NET_WARN_ON_ONCE() and
+returns -EINVAL, so a valid Get Parameters response gets rejected.
 
-On a Ryzen AI MAX+ 395 (gfx1151, 62 GiB RAM, ttm.pages_limit 80 GiB)
-with 40 GiB held by another process, hipMemGetInfo() reports 59.67 GiB
-free while MemAvailable is 20.39 GiB. Applications that size buffers
-from it (e.g. a KV cache) overcommit and, without swap, trigger the OOM
-killer instead of failing cleanly.
+If no expansion is needed on a shared non-linear skb,
+__pskb_pull_tail() rewrites tail, data_len and the frags in place.
+The other consumer still holds a reference to that same skb.
 
-Bound the reported value by si_mem_available() when apu_prefer_gtt is
-set, unless no_system_mem_limit is set, which explicitly allows KFD to
-overcommit system memory. si_mem_available() includes reclaimable page
-cache, so this does not under-report on an idle system.
+The notes leave unsharing to Yuxiao Zhang's series. But this patch
+carries Fixes: and Cc: stable, so it can be backported on its own and
+bring the pull without the unshare.
 
-Apply the bound in amdgpu_amdkfd_get_available_memory() rather than in
-__get_available_memory(), which is also used by the allocation path for
-is_app_apu. Allocation limits are unchanged; only the reported value is
-affected.
+Should ncsi_rcv_rsp() call skb_share_check(skb, GFP_ATOMIC) before
+assigning nr->rsp as part of this fix? Or should this patch be
+explicitly ordered after that series for stable?
 
-Co-developed-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
-Signed-off-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Priya Hosur <Priya.Hosur@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 04b6dfda4dd6df2f6f55e5f28ea6d4412a318d0a)
-Cc: stable@vger.kernel.org
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-index 5e0e9daf7cdf..bea7185e90a2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
-@@ -1736,6 +1736,16 @@ size_t amdgpu_amdkfd_get_available_memory(struct amdgpu_device *adev,
- 					   adev->kfd.vram_used_aligned[xcp_id]);
- 	spin_unlock(&kfd_mem_limit.mem_limit_lock);
- 
-+	/*
-+	 * In GTT mode, KFD allocations are backed by ordinary system pages, so
-+	 * memory used elsewhere on the host is not available to the GPU either.
-+	 * KFD only tracks its own usage, so also bound the reported value by the
-+	 * host's available memory. This affects reporting only, not the limits.
-+	 */
-+	if (adev->apu_prefer_gtt && !no_system_mem_limit)
-+		available = min_t(size_t, available,
-+				  (size_t)si_mem_available() << PAGE_SHIFT);
-+
- 	return available;
- }
- 
-
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216191048.1672042-1-aambrozewicz%40nvidia.com
