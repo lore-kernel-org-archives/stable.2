@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784741;
-	b=rlgstbMtK9rN+L+SxwRe9bBrbD/Czmu7i2eBMWhzOfecnAhRQTqYrsOiEzo3IesMtIuh
-	 5P6LPQrS9rResUmcBd60ZPu3Jgk/VE75tSbvjxMEl+vlXDLFNv9u+PBc9TcPTgLpeOmN8
-	 alXKvJfr+qMaOHBoUaw+hDfuRbNgreG972Hy95ZH87fQZJf4jc++TIVEfYcwsM9XVrIqX
-	 jz1G7KTwtZJ8umo9GjenO1ibzqRIuDitdOl6nV1pswN34FedW69loBnL4JCPeSYpJDL2f
-	 +EY294eKxQ+9/uH7ktTd+t8/fH+als7ZCRp60i8xgMhjen+i+q+PoAyDZBLQZvzAvXA==
+	t=1797784744;
+	b=KnnASmqv1neSHSVf5L5nHiY+gv389Me/rLID4TCUOnsYKnZzxJanIxSYSallENeXN8Ek
+	 p63T1UR1fHzFLygvnFZ9k708dz6+EnEvw0kk9sEfVXcrXyLT8rA0MSuFV8pV+ridX/Cjt
+	 Pblyl330io4MkBWO6H0HENW+yYbnVxEkMdgOCI60ukEVTT6cFH3TH8Y7X2RBBZY6K6gHG
+	 9lfyprT9k7pX2zjAQ6kFgkgiBOU3VGdgBKhaHI+aN+iI0lXf0IplBAAcJkQly93gtutC9
+	 rN64jsG2RmrsMP1KMYoszoY0FT3qsQFm4HBvNNfD822ICrd+sv+NObSchPPj+szpFzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784744;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=h39J7YIrqBcDre5b9ujYXRmzW5e7FA5ldawdcGA7M3Q=;
-	b=LggvDe825/HW6SsG3EHwEZTVNK32QlI6ZFhr1nJZyTlaqm9lHYtY7SN+SO92GCvISoxq
-	 O149HbXpD0MmxFq4l7smNGWp0Oa2nshI5Bj8kv9FVnm/41FcDCPghkTHka9ahQcWATdoS
-	 tiNaM9UfExVvCDzPPhOBAH/zvfHBicMFC+QHRwqzz5JNQZEG8mY+ma7nWBDpEoxFC+HVs
-	 rxFcYiMSfKry9dnS65z1RPIXSAd6UMO++M7HSVAN3S5p9I/7iikVlHxN+pqxFAK9BYTt6
-	 PEcy3Z2gkggCsqOWNdXPERPEgeqLIzxR8cGErzgxJ+4lgl+zvP5LsyAe+Nel0Lg+ASg==
+	bh=10WXIXaLJOkXJj80o/5MrAF264cwaOHUQiI92ejanzQ=;
+	b=VInJsGlzLPP/Wehg6UVpjAJZ6ZcmmZ9I6+87oM7VG8QanyKwaeTfCEPVol2JCSlqGh3N
+	 D/r9ZuvRjI7nFKGMg5NmbH71gsbFA9Agyi3222NdQz1rrH5ap9ppOxLLJ75Io5DvfPDsD
+	 /ic9r2ZJM+eFEVfMlg9EnUso87NH8Wa6eW2XTZl5dF06W4cuFsvZUzN6W86GlQns0/zHI
+	 o1RteCf/if8boQNyegr6McLi3CdPHQ+EeVeLRAl3pIjfHdbiJEFvNCoUhAjOeBX1DJ/eb
+	 AY/6bzIDgQScwglUaRCQL0rWfSMV5UUbIhkAu36Ld5FK/samuChnTLXZFuGCuNFFDFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RlsJ1Q2c;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eItrJeNp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 853F1606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:39:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C11B606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RlsJ1Q2c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D99691F000DA;
-	Sun, 20 Dec 2026 16:39:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eItrJeNp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ADB31F000DA;
+	Sun, 20 Dec 2026 16:39:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797784741;
-	bh=h39J7YIrqBcDre5b9ujYXRmzW5e7FA5ldawdcGA7M3Q=;
+	s=korg; t=1797784744;
+	bh=10WXIXaLJOkXJj80o/5MrAF264cwaOHUQiI92ejanzQ=;
 	h=Subject:To:Cc:From:Date;
-	b=RlsJ1Q2csVC5y/ycLO56oOE/AyHk6c8/hFX52lzYjvU7LKyf6AesiAOpomMLLGSXz
-	 At5cZrqmN7I+y7Pc9FDKBdKcdNrh9Btt417TJg+qESvCoXQK2psSW6uLnmvAyIp61W
-	 NhVv2RVIkuRTwONJbcTPgo5EU2RmYUWjrpB+FwfE=
-Subject: FAILED: patch "[PATCH] s390/kprobes: Disable probing of ssm,lpsw,lpswe and lpswey" failed to apply to 6.1-stable tree
-To: svens@linux.ibm.com,agordeev@linux.ibm.com,hca@linux.ibm.com
+	b=eItrJeNpTMcfHeLzjCCtIa2fVvdvY8EVsa7o7C93nEXPgIb2USp5J6TOSE9baqfPs
+	 pXwqS4Te3xF+FSu9jQ52aONSefTtVwZwJ3TjKjCqzFg+tnw97yOSu0TOYY+daLnRa6
+	 +m2KSkJsW+R/F2qRqsG8xeC4JmVfhIE2S+MIOjpM=
+Subject: FAILED: patch "[PATCH] i2c: imx: unmap the DMA buffer when a transfer is terminated" failed to apply to 7.3-stable tree
+To: mehmet.fide@screeningeagle.com,Frank.Li@nxp.com,andi.shyti@kernel.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:35:39 +0100
-Message-ID: <2026122039-tightwad-engorge-9067@gregkh>
+Date: Sun, 20 Dec 2026 17:36:12 +0100
+Message-ID: <2026122012-utensil-exert-d9e1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 5489d503c8931565a39d28daaf55e0227722a7c4
+git cherry-pick -x 603d50c9660e3a1ea29c97183c4ea48e1582ac73
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122039-tightwad-engorge-9067@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122012-utensil-exert-d9e1@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 thanks,
 
@@ -75,86 +75,46 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 5489d503c8931565a39d28daaf55e0227722a7c4 Mon Sep 17 00:00:00 2001
-From: Sven Schnelle <svens@linux.ibm.com>
-Date: Wed, 9 Dec 2026 11:38:31 +0100
-Subject: [PATCH] s390/kprobes: Disable probing of ssm,lpsw,lpswe and lpswey
+From 603d50c9660e3a1ea29c97183c4ea48e1582ac73 Mon Sep 17 00:00:00 2001
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Date: Tue, 8 Dec 2026 19:10:35 +0100
+Subject: [PATCH] i2c: imx: unmap the DMA buffer when a transfer is terminated
 
-These instructions can modify the PER bit and confuse kprobe
-handling. Therefore forbid to place probes at these instructions. A
-user can simply probe before the instruction.
+The buffer of a DMA transfer is unmapped in the DMA completion callback
+only. When the wait for the completion times out the transfer is
+terminated, the callback does not run and the mapping is never released.
 
-Fixes: 4ba069b802c2 ("[S390] add kprobes support.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sven Schnelle <svens@linux.ibm.com>
-Acked-by: Heiko Carstens <hca@linux.ibm.com>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Unmap the buffer in i2c_imx_dma_wait(), after the transfer has completed
+or has been terminated.
 
-diff --git a/arch/s390/include/asm/kprobes.h b/arch/s390/include/asm/kprobes.h
-index 01f1682a73b7..048a7d52d6a8 100644
---- a/arch/s390/include/asm/kprobes.h
-+++ b/arch/s390/include/asm/kprobes.h
-@@ -20,10 +20,9 @@
+Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
+Requires: 2c5dc3ef342c ("i2c: imx: wait for a DMA transfer in one helper")
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Cc: <stable@vger.kernel.org> # v3.19+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261208181036.1795541-4-mehmet.fide@gmail.com
+
+diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+index d8b4b1df2fa8..fbfabceb29ac 100644
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -469,8 +469,6 @@ static void i2c_imx_dma_callback(void *arg)
+ 	struct imx_i2c_struct *i2c_imx = (struct imx_i2c_struct *)arg;
+ 	struct imx_i2c_dma *dma = i2c_imx->dma;
  
- #define BREAKPOINT_INSTRUCTION	0x0002
+-	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
+-			dma->dma_len, dma->dma_data_dir);
+ 	complete(&dma->cmd_complete);
+ }
  
--#define FIXUP_PSW_NORMAL	0x08
--#define FIXUP_BRANCH_NOT_TAKEN	0x04
--#define FIXUP_RETURN_REGISTER	0x02
--#define FIXUP_NOT_REQUIRED	0x01
-+#define FIXUP_PSW_NORMAL	0x04
-+#define FIXUP_BRANCH_NOT_TAKEN	0x02
-+#define FIXUP_RETURN_REGISTER	0x01
+@@ -485,6 +483,8 @@ static int i2c_imx_dma_wait(struct imx_i2c_struct *i2c_imx)
  
- int probe_is_prohibited_opcode(u16 *insn);
- int probe_get_fixup_type(u16 *insn);
-diff --git a/arch/s390/lib/probes.c b/arch/s390/lib/probes.c
-index 66221ec16822..b637326e22c5 100644
---- a/arch/s390/lib/probes.c
-+++ b/arch/s390/lib/probes.c
-@@ -16,8 +16,10 @@ int probe_is_prohibited_opcode(u16 *insn)
- 	switch (insn[0] >> 8) {
- 	case 0x0c:	/* bassm */
- 	case 0x0b:	/* bsm	 */
--	case 0x83:	/* diag  */
- 	case 0x44:	/* ex	 */
-+	case 0x80:	/* ssm   */
-+	case 0x82:	/* lpsw  */
-+	case 0x83:	/* diag  */
- 	case 0xac:	/* stnsm */
- 	case 0xad:	/* stosm */
- 		return -EINVAL;
-@@ -26,10 +28,18 @@ int probe_is_prohibited_opcode(u16 *insn)
- 		case 0x00: /* exrl   */
- 			return -EINVAL;
- 		}
-+		break;
-+	case 0xeb:
-+		switch (insn[2] & 0xff) {
-+		case 0x71: /* lpswey */
-+			return -EINVAL;
-+		}
-+		break;
- 	}
- 	switch (insn[0]) {
- 	case 0x0101:	/* pr	 */
- 	case 0xb25a:	/* bsa	 */
-+	case 0xb2b2:	/* lpswe */
- 	case 0xb240:	/* bakr  */
- 	case 0xb258:	/* bsg	 */
- 	case 0xb218:	/* pc	 */
-@@ -70,13 +80,6 @@ int probe_get_fixup_type(u16 *insn)
- 	case 0x87:	/* bxle	*/
- 		fixup = FIXUP_BRANCH_NOT_TAKEN;
- 		break;
--	case 0x82:	/* lpsw	*/
--		fixup = FIXUP_NOT_REQUIRED;
--		break;
--	case 0xb2:	/* lpswe */
--		if ((insn[0] & 0xff) == 0xb2)
--			fixup = FIXUP_NOT_REQUIRED;
--		break;
- 	case 0xb9:	/* bctgr */
- 		if ((insn[0] & 0xff) == 0x46)
- 			fixup = FIXUP_BRANCH_NOT_TAKEN;
+ 	if (result)
+ 		dmaengine_terminate_sync(dma->chan_using);
++	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
++			 dma->dma_len, dma->dma_data_dir);
+ 
+ 	return result;
+ }
 
