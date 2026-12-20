@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797802551;
-	b=ZiH2RfMoXWBXgLxklsxV1b0NjUR+zQEXgfY+9h02C8dKTukigNXVcag6TFY0nfYH25KZ
-	 JQqcnED1Raio12rm1Ywk05p6qzv0+CUHnTta4zq8xBVSAEfkQ53LNBYIAPOvyQN8EtcXS
-	 9ImQW64lIzsGSIB0hSQPUHHMqpdkOkCn57hi7md31q96li819E3p8PRxFux4k3ibxHcAl
-	 fIGUp5AJpaNLEZ8MCP6JIO1Lt8/pjZIc5Y8zOGBLpJeob2ramKMIMp0GXImGL7nUiYezz
-	 58qjfrGLg+AHrBqHXv7M8HfTJGpmMuoAog9JrKiv9uF0oZYbpED+8hhaR9t60J+VYCw==
+	t=1797803319;
+	b=qM6Bqa3K8p4VzVgL/YYL7yJpZaU1acdqzMLNcDtpFEZiHa15DyxrePTkW/k/JZsgsIM+
+	 u8L+EMd7qIb/8Wd1R45OBLH9rsBD331jC3uwE50vzfaalCDY9HH533Gvuvg4Jk18MD+nV
+	 MkgJdVlefm3dpMQ0DvlrxEMWJwHLjYEqDoNXFowZ/WyzxnDRgmJN6IEzObDxkouH4fE9y
+	 5Uq9DXcSMhAjFl4q8mcNJK84vy3sK8tMcrpIUehIGPP0o6q9f2uE73zsusV+tvlmPVE5M
+	 Ez9zO6+OYK21zvDPfroneRZmwrtFj/dlILwbc2YvZPc3DyGFLfehumL9epPZ2qzMXcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797802551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797803319;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NrojMQvUs1J7VksYhERE8kxY1r5kuoFmKuy4DShbqKg=;
-	b=BYLirqDyeiMHRrhhdR3oY8KoMqisYrrzCah5QO/YoV4jGdzfk7FyyBTVfhNECXX+Uz9e
-	 m6txZCJ0gkdpLp1FSPgyo/e2OlQr9g96g/XvbRYHiOKJALJge9qOQ4VP/b76L7LPPnaUx
-	 OwPAfAH85pUUTv/S+FFYBi/ty3M0n7WneWQ92tGpc20XovZORr/tlS19uRkXeuKmUsu54
-	 LYIDKG0IPoVrX/LEahsmnwLI82t/kBzr8cAHBX/TcQNRI5W1DCDuYoZkur6rftLAD0qJy
-	 oVgApAKoZkK3M39kyVhIcoj8IRbk7g8xDFsvqDN3nqcV3DhTv56W61K63TwKPR0pDlg==
+	bh=zfowlCEikmAjKRt9S1Gd7dhXnRAXlO1+uH37k4+nTeA=;
+	b=hA2FetU65z2Dl7Dc9IEPP7gzkkz9m1tXNdjMXlmlGmptpV5uKkhOKjZghNPV/XQlPHwE
+	 reZZwCvWYx43w42+6Iqs+NfYDjU1cgli8QKFAY1bLR9FIV/UClQFYi0ElXJXYGMfGRIyN
+	 bcxsdqn+CpqJSGe1pvbz/nzMmlpCMOOHdIfq4MewAmAbDgLmzqzsOGWBVdCCQrTn17zsz
+	 zjnp/xg9MVl1NruEpFSPKQMZSA1L3ONRCgNqn43W/15y5cgkf0GnJQ1eVGKyES4xpVNwU
+	 ymlF1DovlUSl/zMB/3tHwD8AWZNOe/QU2Qf56l86BOS0Mu+BxKUoeA4lHg0SYT+07/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4tH4Qqr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRXppVur;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD81B606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 21:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0860606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 21:48:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4tH4Qqr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBE641F000D9;
-	Sun, 20 Dec 2026 21:35:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRXppVur
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D48A41F000D9;
+	Sun, 20 Dec 2026 21:48:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797802551;
-	bh=NrojMQvUs1J7VksYhERE8kxY1r5kuoFmKuy4DShbqKg=;
+	s=k20260515; t=1797803319;
+	bh=zfowlCEikmAjKRt9S1Gd7dhXnRAXlO1+uH37k4+nTeA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L4tH4Qqr4kIgchw1Md8uZogofK0db8hH9IwealZNMmf9oYysyy6z/XtmxZLHUJ5+0
-	 /akjFYLbnJgC/Y730Q5+r6GNJPfYefOaRx26UGXEJ7T7eUgVM5J2pOpl+W0GPYOuQS
-	 Y652knSh76yoYjjHXmgCrPmZGqk6DwOBll2OxvkhKFjPhgzSGcdBbGUeNK16E6nb+t
-	 f2JDjy8R1cQrg3Jj3B1fBNnffG+LgmSQQTQv8sSuPNFfQp5a2rFmh1SV6UnUay9Wus
-	 /xB0nS/GeByUtqp+0Jbo1negr+ohl8C1kvsI6De0vPjoN57aAAJjUp2yyuHx6OA+zp
-	 71ArAKkqqHS8Q==
+	b=iRXppVur+LEgzvC8u641vKfgFRK8//lOaWodTfRwCLrDzrFKDiNMLK048UQIFT2c5
+	 aEWxhTkqgUJRkD3JyBJJz2RtbP9vXPGLQYMVNbFx9zT8gO7nd4VPL2wzf3ON3AkQ8L
+	 8xeFEg/cZYgAny704nUTlrfOo6nP0LPAGJ5CuqnKbIDZQOn1rIrz3dEV539FV0CUGg
+	 tAJpp1HlYFXVWH5nuz7cBKJQeqcl5zhmYHEieBwkXRQ7robVCq1Tvbc5QjwfhcuNg3
+	 FObXWYcEfUXmqZ1xM3Jfn9IKYk408NDpGIt3ADy5Lky487M7CDtJgEDu22C6yt1Zk3
+	 MjU0m4V/wrNrw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Rosen Penev <rosenp@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] watchdog: orion: arm the pretimeout timer only when a pretimeout is set
-Date: Sun, 20 Dec 2026 16:35:49 -0500
-Message-ID: <20261220213037.1221616-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] watchdog: orion: arm the pretimeout timer only when a pretimeout is set
+Date: Sun, 20 Dec 2026 16:48:37 -0500
+Message-ID: <20261220214749.1978195-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122028-excretory-repaint-0c1f@gregkh>
-References: <2026122028-excretory-repaint-0c1f@gregkh>
+In-Reply-To: <2026122029-creation-detention-3709@gregkh>
+References: <2026122029-creation-detention-3709@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,7 +94,7 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 Link: https://patch.msgid.link/20261211221604.263555-3-rosenp@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Skipped removing the TIMER1 write because armada370_start() already lacked it. ]
+[ sashal: Skipped removing the TIMER1_VAL_OFF write because it was already absent from armada370_start(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  drivers/watchdog/orion_wdt.c | 63 ++++++++++++++++++++++++++++--------
