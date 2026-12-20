@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785412;
-	b=C2eXzM/yd7eyPY8kBD5SU2niO+DT5vCplzb8MFFIgB6YbuBFhMmo5kXYda2BALUYaD5F
-	 XwAf6WA9ZjBNgvk83n7+NM6szsjX5LdeK2f5BADPx3LJ4ADIXwmf8NypVtgm37vhKravx
-	 HC6oj6dPi+RtaGwe20s2cOQDMmwR+Z2i1RPhWgPGncDydywkC3fcagexv28vuXeM0+NAj
-	 CNGZYXKRyQkWiUsU4nqMdaBBqorZVjPHYwmPktoaJe2c7al9kftrqgMthw2V0UP2rWJwT
-	 CDGq/zm3JGTPsubgMG/ksSqFeHIcosL3j35WFxlGY47m9EQDIXNxSs6qGscGspSZeQA==
+	t=1797785415;
+	b=FM9l1p7ZlOCebLrUDMJpEBV9wW3GPptBixv4esHcWWMudXfMRN5puocfE4Gsc/QEcjoh
+	 IeBtYVfe/y1Aj+WKxZZWi5U6fmfOvF3RTalBld+401VwLcc7j5YAO7soprySUOodwkTOa
+	 SDuDrbwiNIGezpbdS5g2wxycZMqMtT/ozZylrumwvDvpd7P39EI9D0KPQLSTVh8y9xmGP
+	 3B+c4LhuCOB9jg/u1y+pl2h3BKfRyIvTt3Jr6iSISqL7rOHpgXs7CdYTsCdjyWFrxyJ8G
+	 kBy40VkmfdzyRdi0uvmb59J2igC1aihFJ/lcbueKu3X2oO9NoyOc+cx8wAxssu8A5JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785415;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AHIdfKnxsssxRY8qMehDPWH3kA4J64HJ8mhNlZAeGeU=;
-	b=Z5YgcvlcH15A8cpUMHXxV8z6RkSNXT4O9IReeS8R+ve4zRqsjvcMz3lxJh4tAdW+8TKA
-	 EcxMdn4IWvde83Gtumb1a+B5zb/IMlIAriEl9udVdc488ACSxyZlH40Mi7NjkFHsxMng9
-	 EptMvsohzgcEdV/1T6D/aWhD7ULuyangb/AF29jRPKoB25vHwF7P/CHVn1SsnfsLov2N9
-	 FRc814d/ZVH+fzJtFt6E1G05nahGcfQ3r6fwAFz7V3tJp8/P67dM/eWQ+8Lyn6BI1/M7r
-	 WwE+oqPx71cr3iXsLGGoHy/MQfa2n+e3X7EPqDX9u4zCDvq6xTshcG4qfSUnuteA4nA==
+	bh=bs1dd1TQlk6QLK3PCdMdJbEDHW4z7BselVmemY8gkc4=;
+	b=3I55ZzhUwn5mEE3myH+mxu7BZ0zHtoSo1QIAef3K7mup28Z/WZO3pvGx/GTawwaMIXS+
+	 hAFQMsWq7Jc14Ma9vbhuH+UghLfM15d7UyUxo9euvtoC8nA0TlAp/slqEoBlWyVHrQadN
+	 dgjKTBDk4yrnh8lssGbZT1pRM7qIwBtn5FZ3Et/yzGOMq4gmkdFfQsCTdXhGyMQbck8fU
+	 C22Mls24erd22FIYvMS9gxmsKl5GcepBX936cxByIU7evz5JcY4Nef+xVU+e2pN54DnR8
+	 dcRRK73E6H0zaAAGlcRzyJ94yx48PgXRpkID7+UBfpUCZ5t0PINxlinMv4B5wmBy31Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tj1r4tyy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hROehlaV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73256606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C413606A325
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tj1r4tyy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C83521F000D9;
-	Sun, 20 Dec 2026 16:50:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hROehlaV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B9D41F000DB;
+	Sun, 20 Dec 2026 16:50:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785412;
-	bh=AHIdfKnxsssxRY8qMehDPWH3kA4J64HJ8mhNlZAeGeU=;
+	s=korg; t=1797785414;
+	bh=bs1dd1TQlk6QLK3PCdMdJbEDHW4z7BselVmemY8gkc4=;
 	h=Subject:To:Cc:From:Date;
-	b=Tj1r4tyyHbo/rGOHTOEzSALR4aCN0Ed/WjvIPP2idFrl3SGH3N/fnmXoSkSxpBw/4
-	 YYXlieOgapH5h9wukRCAVZGdKwQ4t2eOUO8MJpv6VGextPaFoBBKJMD/88bElFdV7e
-	 vNHTXUsN1S4YUP6IOuOpq61b800ToVuHBfb0vfcE=
-Subject: FAILED: patch "[PATCH] watchdog: orion: arm the pretimeout timer only when a" failed to apply to 6.1-stable tree
-To: rosenp@gmail.com,linux@roeck-us.net
+	b=hROehlaVLlgLVTCBOY5YPjAKy5XWKZgw4PCPuOqFQwndKhIcXixYCpW9SEDpQkL+M
+	 yW5PZ31R709tGdCvoAds0kEHZRbJ95rJqvh98NykNauIhzBwSsFHsfKBoqx36EMjE9
+	 0sSuCM4x8kIrKidqnU4Gd4AmjeaAUQbRDPz56qFk=
+Subject: FAILED: patch "[PATCH] mptcp: arm the rtx timer if a push leaves data behind" failed to apply to 6.1-stable tree
+To: mason@kernel.org,matttbe@kernel.org,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:42:30 +0100
-Message-ID: <2026122030-glazing-afternoon-5d95@gregkh>
+Date: Sun, 20 Dec 2026 17:43:01 +0100
+Message-ID: <2026122001-desktop-sessions-4de6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x bfa3d0ae02448aa2b3713c3c7eddf5135fd05f3c
+git cherry-pick -x 29a4a1f948e9b0e59f450c33523ab34e160b71b4
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122030-glazing-afternoon-5d95@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122001-desktop-sessions-4de6@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
@@ -75,182 +75,94 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From bfa3d0ae02448aa2b3713c3c7eddf5135fd05f3c Mon Sep 17 00:00:00 2001
-From: Rosen Penev <rosenp@gmail.com>
-Date: Fri, 11 Dec 2026 14:16:01 -0800
-Subject: [PATCH] watchdog: orion: arm the pretimeout timer only when a
- pretimeout is set
+From 29a4a1f948e9b0e59f450c33523ab34e160b71b4 Mon Sep 17 00:00:00 2001
+From: Chris Mason <mason@kernel.org>
+Date: Wed, 9 Dec 2026 13:28:47 +0100
+Subject: [PATCH] mptcp: arm the rtx timer if a push leaves data behind
 
-On Armada XP and 38x, TIMER1 provides the pretimeout. The start and
-ping paths load and enable it whenever the pretimeout interrupt exists,
-including when no pretimeout is set. TIMER1 then gets the full timeout
-and expires together with the watchdog, so every watchdog reset comes
-with a pretimeout notification nobody asked for (with the panic
-governor, a panic racing the reset).
+In a memory shortage, send() on an idle MPTCP socket can succeed but
+leave its data unsent, and the connection stays stalled after the
+shortage has ended.
 
-On a Linksys WRT3200ACM (Armada 385) with a 5 s timeout, no pretimeout
-and reset output disabled, letting the watchdog expire logged
-"watchdog0: pretimeout event" about 5 ms before the expiry interrupt.
-In one run the expiry interrupt was lost entirely: the pretimeout
-handler acknowledges TIMER1 with a read-modify-write of the
-write-0-to-clear status register, which also clears an expiry event
-raised in between.
+send() puts its data in the write queue of the MPTCP socket, and the
+push to a subflow leaves the data there if the memory charge to the
+subflow is refused or no skb can be allocated. A push that leaves data
+in the write queue has to be tried again, on the acknowledgment of data
+in flight or from the handler of the MPTCP retransmission (rtx) timer.
+But __mptcp_push_pending() and __mptcp_subflow_push_pending() arm that
+timer only if they have pushed data, so with no data in flight and no
+timer pending, the data waits for another event, such as the next
+send().
 
-Load and enable TIMER1 only while a pretimeout is set, and disable it
-otherwise, using one helper for the ping and both start paths. The start
-paths keep enabling TIMER1 in the same TIMER_CTRL write as the watchdog,
-so that TIMER1 never counts down while the watchdog is stopped. The
-shutdown callback stops the watchdog without the watchdog core's lock,
-so serialize the TIMER1 update in ping against stop with a driver lock,
-and only enable TIMER1 there while the watchdog is still enabled. A ping
-racing with shutdown then cannot restart TIMER1 after the stop.
+The fix used here is to also arm the timer, in both functions, if unsent
+data is left in the write queue.
 
-Fixes: e07a4c79ca75 ("watchdog: orion_wdt: use timer1 as a pretimeout")
+This does not help a socket that has fallen back to TCP, as its rtx
+timer is disabled since commit e2ab913f68c7 ("mptcp: do not reschedule
+the RTX timer for fallback sockets"). A later fix will avoid a refused
+charge in this case, but not a failed skb allocation.
+
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch,
+with fault injection: one skb allocation made to fail during a send().
+Without this patch, the data accepted by this send() was only sent with
+the next one, 60 seconds later here:
+
+  3.007 s: CLIENT send() of 1,000 bytes returned 1000. Allocations that were made to fail in it: 1
+  [...]
+  63.008 s: CLIENT the second send(), of 100 bytes, returned 100
+  63.008 s: SERVER has 1200 bytes
+  RESULT-FAILSLAB [...] the_1000_bytes_at_the_server_at=never [...]
+  [...] arrived_before_the_second_send=no [...]
+
+Fixes: 2ea6190f42d0 ("mptcp: schedule rtx timer only after pushing data")
 Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261211221604.263555-3-rosenp@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ Shorter comment. Commit message: sockets that fell back to TCP are not
+  covered + how the issue was found, and its symptoms. ]
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-1-60e7d20d3bb6@kernel.org
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 
-diff --git a/drivers/watchdog/orion_wdt.c b/drivers/watchdog/orion_wdt.c
-index 1f95b5c6765e..8b4ff639f0e7 100644
---- a/drivers/watchdog/orion_wdt.c
-+++ b/drivers/watchdog/orion_wdt.c
-@@ -22,6 +22,7 @@
- #include <linux/err.h>
- #include <linux/of.h>
- #include <linux/of_device.h>
-+#include <linux/spinlock.h>
- #include <linux/stringify.h>
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index cef861ea026e..c866fcb72ad0 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -1809,14 +1809,11 @@ void __mptcp_push_pending(struct sock *sk, unsigned int flags)
+ 	if (ssk)
+ 		mptcp_push_release(ssk, &info);
  
- /* RSTOUT mask register physical address for Orion5x, Kirkwood and Dove */
-@@ -75,6 +76,8 @@ struct orion_watchdog {
- 	unsigned long clk_rate;
- 	struct clk *clk;
- 	const struct orion_watchdog_data *data;
-+	/* Serializes TIMER1 enable updates in ping against stop */
-+	spinlock_t lock;
- };
- 
- static int orion_wdt_clock_init(struct platform_device *pdev,
-@@ -181,15 +184,44 @@ static int armadaxp_wdt_clock_init(struct platform_device *pdev,
- 	return 0;
+-	/* Avoid scheduling the rtx timer if no data has been pushed; the timer
+-	 * will be updated on positive acks by __mptcp_cleanup_una().
+-	 */
+-	if (copied) {
+-		if (!mptcp_rtx_timer_pending(sk))
+-			mptcp_reset_rtx_timer(sk);
++	/* also retry later if unsent data is left: no ack may trigger it */
++	if ((copied || mptcp_send_head(sk)) && !mptcp_rtx_timer_pending(sk))
++		mptcp_reset_rtx_timer(sk);
++	if (copied)
+ 		mptcp_check_send_data_fin(sk);
+-	}
  }
  
-+/*
-+ * TIMER1 provides the pretimeout. Only run it while a pretimeout is set,
-+ * otherwise it expires together with the watchdog and reports a
-+ * pretimeout that was never asked for. Load its counter if needed and
-+ * return the TIMER1_ENABLE_BIT value for TIMER_CTRL.
-+ */
-+static u32 orion_wdt_load_pretimeout(struct watchdog_device *wdt_dev)
-+{
-+	struct orion_watchdog *dev = watchdog_get_drvdata(wdt_dev);
-+
-+	if (!wdt_dev->pretimeout)
-+		return 0;
-+
-+	writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
-+	       dev->reg + TIMER1_VAL_OFF);
-+	return TIMER1_ENABLE_BIT;
-+}
-+
- static int orion_wdt_ping(struct watchdog_device *wdt_dev)
- {
- 	struct orion_watchdog *dev = watchdog_get_drvdata(wdt_dev);
- 	/* Reload watchdog duration */
- 	writel(dev->clk_rate * wdt_dev->timeout,
- 	       dev->reg + dev->data->wdt_counter_offset);
--	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
--		writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
--		       dev->reg + TIMER1_VAL_OFF);
-+	if (wdt_dev->info->options & WDIOF_PRETIMEOUT) {
-+		/*
-+		 * The shutdown callback stops the watchdog without the
-+		 * watchdog core's lock, so a ping can race with it. Only
-+		 * update TIMER1 while the watchdog is still enabled, so that
-+		 * a late ping cannot restart TIMER1 after the stop.
-+		 */
-+		spin_lock(&dev->lock);
-+		if (readl(dev->reg + TIMER_CTRL) & dev->data->wdt_enable_bit)
-+			atomic_io_modify(dev->reg + TIMER_CTRL,
-+					 TIMER1_ENABLE_BIT,
-+					 orion_wdt_load_pretimeout(wdt_dev));
-+		spin_unlock(&dev->lock);
-+	}
+ static void __mptcp_subflow_push_pending(struct sock *sk, struct sock *ssk, bool first)
+@@ -1878,13 +1875,15 @@ out:
+ 	if (copied) {
+ 		tcp_push(ssk, 0, info.mss_now, tcp_sk(ssk)->nonagle,
+ 			 info.size_goal);
+-		if (!mptcp_rtx_timer_pending(sk))
+-			mptcp_reset_rtx_timer(sk);
  
- 	return 0;
+ 		if (msk->snd_data_fin_enable &&
+ 		    msk->snd_nxt + 1 == msk->write_seq)
+ 			mptcp_schedule_work(sk);
+ 	}
++
++	/* see __mptcp_push_pending() */
++	if ((copied || mptcp_send_head(sk)) && !mptcp_rtx_timer_pending(sk))
++		mptcp_reset_rtx_timer(sk);
  }
-@@ -202,17 +234,14 @@ static int armada375_start(struct watchdog_device *wdt_dev)
- 	/* Set watchdog duration */
- 	writel(dev->clk_rate * wdt_dev->timeout,
- 	       dev->reg + dev->data->wdt_counter_offset);
--	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
--		writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
--		       dev->reg + TIMER1_VAL_OFF);
-+	reg = dev->data->wdt_enable_bit;
-+	if (wdt_dev->info->options & WDIOF_PRETIMEOUT)
-+		reg |= orion_wdt_load_pretimeout(wdt_dev);
  
- 	/* Clear the watchdog expiration bit */
- 	atomic_io_modify(dev->reg + TIMER_A370_STATUS, WDT_A370_EXPIRED, 0);
- 
--	/* Enable watchdog timer */
--	reg = dev->data->wdt_enable_bit;
--	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
--		reg |= TIMER1_ENABLE_BIT;
-+	/* Enable watchdog timer, and TIMER1 with it for a pretimeout */
- 	atomic_io_modify(dev->reg + TIMER_CTRL, reg, reg);
- 
- 	/* Enable reset on watchdog */
-@@ -232,17 +261,14 @@ static int armada370_start(struct watchdog_device *wdt_dev)
- 	/* Set watchdog duration */
- 	writel(dev->clk_rate * wdt_dev->timeout,
- 	       dev->reg + dev->data->wdt_counter_offset);
--	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
--		writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
--		       dev->reg + TIMER1_VAL_OFF);
-+	reg = dev->data->wdt_enable_bit;
-+	if (wdt_dev->info->options & WDIOF_PRETIMEOUT)
-+		reg |= orion_wdt_load_pretimeout(wdt_dev);
- 
- 	/* Clear the watchdog expiration bit */
- 	atomic_io_modify(dev->reg + TIMER_A370_STATUS, WDT_A370_EXPIRED, 0);
- 
--	/* Enable watchdog timer */
--	reg = dev->data->wdt_enable_bit;
--	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
--		reg |= TIMER1_ENABLE_BIT;
-+	/* Enable watchdog timer, and TIMER1 with it for a pretimeout */
- 	atomic_io_modify(dev->reg + TIMER_CTRL, reg, reg);
- 
- 	/* Enable reset on watchdog */
-@@ -311,7 +337,9 @@ static int armada375_stop(struct watchdog_device *wdt_dev)
- 		mask |= TIMER1_ENABLE_BIT;
- 		status |= TIMER1_STATUS_BIT;
- 	}
-+	spin_lock(&dev->lock);
- 	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
-+	spin_unlock(&dev->lock);
- 
- 	/* Don't leave an expiry or pretimeout event pending */
- 	atomic_io_modify(dev->reg + TIMER_A370_STATUS, status, 0);
-@@ -336,7 +364,9 @@ static int armada370_stop(struct watchdog_device *wdt_dev)
- 		mask |= TIMER1_ENABLE_BIT;
- 		status |= TIMER1_STATUS_BIT;
- 	}
-+	spin_lock(&dev->lock);
- 	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
-+	spin_unlock(&dev->lock);
- 
- 	/* Don't leave an expiry or pretimeout event pending */
- 	atomic_io_modify(dev->reg + TIMER_A370_STATUS, status, 0);
-@@ -578,6 +608,8 @@ static int orion_wdt_probe(struct platform_device *pdev)
- 	if (!dev)
- 		return -ENOMEM;
- 
-+	spin_lock_init(&dev->lock);
-+
- 	match = of_match_device(orion_wdt_of_match_table, &pdev->dev);
- 	if (!match)
- 		/* Default legacy match */
+ static int mptcp_disconnect(struct sock *sk, int flags);
 
