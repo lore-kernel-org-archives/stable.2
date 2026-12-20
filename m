@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784731;
-	b=fP6pNhz9w/YeyVDSRIEhML8uJNjf5MuI3M1oQUpeZBTFA7gN12+UxIPunz+CxxKdVFbn
-	 Zgu0th3Lqt4gu5h4CWHLgqQp7KQBbyUYlk2o5OGhbmJdpvNmdzoopR2y1atcpK0aW5+J/
-	 8vCAc5YPoQej4CpSqjcVdZ1f4XWr6I+5W4M2R7YmRIGKxS2gxGkanTO91luvy/7nAWESj
-	 eBsdbt2nuDo+PtBJUvf0QCMpWjVTIANshSQa3XXWNrULXXwPtGS4uApcjZPbXACikhc1+
-	 5x4rr1x32FAeXn2FLoHc47xIY4D2mAnvfTIrycW/yAA2WLT0W+a6X3WLu5SrXATHnZw==
+	t=1797784733;
+	b=IbRLIMKfttqR8TKIt+R5sB3Q7DPoGQeWZH1uCQBcyqckMihGMcaPpch1A1YavMim4Ut+
+	 CHSzLB7K0y/JB3Wq0qxqNMGg6CByzynAfbWHRQeFCmiTPcgZ/GasTeJc9EQ6tvXXL4Xvl
+	 EbJfWf4RjBPPHd5+4+x+IgrWWuVKJZPKhiw0QLtt8FjW7ia683aswoD/sMm5J3UKyF3He
+	 nitw2xPWQhbvUjYO2/zzt+aPMa7yBQ4b5XLZgVbCGRBBLZup+XUpLA0cPdSfJsG9k++0I
+	 WO0n4bmuO5Bg/NJrgYb+MpiX4JHU4K5Uw3sFQdkeYjYBADziABI3bbozGmM5lC/dxPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784733;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0gYhiGC3M9VVfjeZRjJRn+oes8jKTNEGv1FPcoGnWTw=;
-	b=FpUKWDkpQjarzE2rhOb155p33Fi95JY5xihCeAGJBLYIrMm8A8PS7nN4TUBeSzmvP8Z8
-	 7z/251u87MsXT8jsTVdxp0UYDY+6MKA/bl2g+vrSVx6n5dUfDyPVcxyWxgICVXtH/gAI8
-	 tu1q1mjxlt9O1fcpo9KHaFfL+4On8XC8JSL9mJeenwQgaSrjuG+SS3nF8pAQFonRFBals
-	 dvrhail3Qh38pwLKGTpq+CVNOugWnNoHX8Lonji6m4IEAdOJIEKNTdShgl25+ERNbw2g4
-	 j8CgNRSvG3/JMieXo3u12BAx12Eoi+S7f0ISBeumYHnjTUlBh0f7H++hemSACQizwdQ==
+	bh=IrOHU3TxDyGBSh0ZoeE1zAbJGapGEbJ+7/NiHVvAV4s=;
+	b=lBRItszL9d4WoqZpQT+94dIeRbDJzpu2ROMP+7RohYNTo9XSZ/qGxmKxBu39IhiMP2ol
+	 rKs8ifFlQmf1LD5ItOjwCmfaqwx1Lb04+K+JOBtC5s5GxTwHesHjXYv2WqTvsiO8QJ7wK
+	 FZ2iScikZoJEDAJZlRx7Ps/yTt+X2awR0dXdCX72ngYhdKdTEbhaWfIQG1mEVvxGzrwUA
+	 wE6RkJStCDzUqSkn/dXazShJzv4DO9I3GeAVqbLstu7VyDUBqH9I0lANgz/UKZMobqLJB
+	 BpVMTCPw5WQz5Nv6AvkEC6mTiPJiQWfwf1UM3MKgXRiy7JfjpQ+nwSvXxON9WS4Aevw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T0cYCTiV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dl+n5c01;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24436606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EAE5606A332
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:38:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T0cYCTiV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 454BF1F000DA;
-	Sun, 20 Dec 2026 16:38:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dl+n5c01
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA94B1F000DA;
+	Sun, 20 Dec 2026 16:38:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797784730;
-	bh=0gYhiGC3M9VVfjeZRjJRn+oes8jKTNEGv1FPcoGnWTw=;
+	s=korg; t=1797784733;
+	bh=IrOHU3TxDyGBSh0ZoeE1zAbJGapGEbJ+7/NiHVvAV4s=;
 	h=Subject:To:Cc:From:Date;
-	b=T0cYCTiVpEhbSCwX3P0zaAwuEY/vGQ3lQOnlG1uvhUDi5a4UYH8CNX8mmkhYL2SmT
-	 rZxHK2DiQ0CSXXduheNFCcNW+Cf3CFQnl2Ft12ipokvBoX4SYtuVaS7xSgUSAL3azf
-	 4AhFDDC520tdLHcZQX9Rx5ZDV+RuRkeAJIAwYpNw=
-Subject: FAILED: patch "[PATCH] s390/kprobes: Disable probing of ssm,lpsw,lpswe and lpswey" failed to apply to 7.3-stable tree
+	b=dl+n5c01farjQnerCKZN+zMn0WEpXgDQ/qhETp2+BmP2jzKtfjKV2Cb4mYzJ1qAPh
+	 GQtZKtRXElkk9upfigMRH4KUIhxPE0oiTds9Gm7xsqyy57FCYNKSlhGd1zs+H5JX+7
+	 hqvEiBx1WNGLFvGC1xiskaPlyq7QXOXQNpjLZvVM=
+Subject: FAILED: patch "[PATCH] s390/kprobes: Disable probing of ssm,lpsw,lpswe and lpswey" failed to apply to 6.12-stable tree
 To: svens@linux.ibm.com,agordeev@linux.ibm.com,hca@linux.ibm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:35:37 +0100
-Message-ID: <2026122037-depth-landside-b33b@gregkh>
+Date: Sun, 20 Dec 2026 17:35:38 +0100
+Message-ID: <2026122038-cameo-likeness-b238@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5489d503c8931565a39d28daaf55e0227722a7c4
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122037-depth-landside-b33b@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122038-cameo-likeness-b238@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 thanks,
 
