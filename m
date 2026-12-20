@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776554;
-	b=QPnqzI1BHEuFg/lsIYtrlkOlzqXp1MDsMHsZq0fkUGFqPT1wqeLpyeXxRLYWccodO5UM
-	 3Swp4rujUCbmIC4zKJs5YWp0ouJ8mqIteF3j/Jz8Qt0O1y0ho0K2KB/GMxmQSh9Fl7jad
-	 2Yip/yfMzYFRHzkaLkOevR0CfJshegTT1BVF4NFevK2jjk+IuN22SIegnctBYc4+jggQK
-	 jN/SQUzk48rDhLQ0sEF+QaWvQqnrHSnneh3IeS0X7zgto+fJoTLX9HCNEDHhMoC7ly35T
-	 rccOYYjEWhBmrG4xC9m1H5L4wmOLsx1rGwiWLgL5uo9As2YsN8UFvJXfEkFRyctFuvA==
+	t=1797776847;
+	b=ppONbUXkoFqZz7T7baog2O+NjaqQnIahM49AM37vrn9kCetMowSp3xpBkIoEh30WDbmN
+	 tMbqep+mkh+js+Qgnz38LgvxbRrxG2tTTOa7QfocU6K8RWYaDXiaGqj7bkAavzbJ3ORfs
+	 GidPiRcVNs7ctbiXboysMvbE3s7K80IrbkP8pkbtVbBqxUPuMpDaj0hqNzxRmtDEmO8Zl
+	 hEuuUHtStcnX9MGnlBq5FaWeKXB5aVjnWuB9zlyhnUxSgEQ8xh8UffmXOerB6iMNgu3oP
+	 Xoo2OFBICytiIJR4TD8NgYgvfEiwNvqjqV1z1eZzz1lkhgjZAMZyKKhdS859UkdxIoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776554;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=4kGuEsMSLgK+Bo60jG4AHcTFbTo6Jg9waWisERdjI8U=;
-	b=Bml4bFJtIjhTQbHVidvetKYAp6eOX3cBNOpvKd/pgcDOq6s6d+8gALQIOnBCSxfu7dmz
-	 53fzvELgre5FOb1rS08UAzJ4+XrWR49lU2wqG2O/rmnNzRReW1yyZCxhdd7/E+7ElZaTv
-	 VRqJdlZMbDSuZOHpLF6qIDFVXjJD9yfPDkzhgY0bD0hwSrqSY20FgSwR6VyZSDUXMOjbM
-	 GkECeKmBk7Rr0983/0I0d8SU8MZ7T2rswD3BkeTbyPfJ3+8TrHtGqRLal0LQF04g8RhIy
-	 F1C7+DDJ0riamKEXM06zEALmemX2asNpraK3JWiZqC3QcClivOrAdtChObWi8yFDjqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G1ao4WETT76BVWMj5vhYY/SuSTJQQwbAV99QAzW4yi8=;
+	b=fYrJ3v/7CTzoY2zDZ6mbBd8ZA8j02ddFt6l5cULN6v2R/0MKsznLAM7zsdjsPVTXYYSb
+	 +1ypXlV5udpnXiil6w+dVbd4IB3d+CbltdgeMuYkEQ7lKXQHtwP1QBGm/TS3BAJrD+tuW
+	 2s0g3gCEaOBd8EucfnyP49qwqpV9Kdhq2kI79ipHGbbc3XXEcqmLLgSjXnJlcDFOpXsnf
+	 l74AgLYUG8RjchsgaGk7rMhmKnJmuzkwBAHdhf8Vhb3B+GL73MvPXBa8NL7DpRPvsuifY
+	 xYnBX4Q/9y6LV1QErbrI6voHCeOqUg0JC134KUcc7JPo9DnEjXhJz25pKhQhU5KUMXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=USX9b0GX;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TT8yvVR2;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A63606A33B;
-	Sun, 20 Dec 2026 14:22:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A63606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F708606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 14:27:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F708606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=USX9b0GX
-Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7192a91a7;
-	Sun, 20 Dec 2026 22:22:29 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Jani Nikula <jani.nikula@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: Zhenyu Wang <zhenyuw.linux@gmail.com>,
-	Zhi Wang <zhi.wang.linux@gmail.com>,
-	Pei Zhang <pei.zhang@intel.com>,
-	Colin Xu <colin.xu@intel.com>,
-	intel-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TT8yvVR2
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f59f770a06so4362465ad.1
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 06:27:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797776846; x=1798381646; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G1ao4WETT76BVWMj5vhYY/SuSTJQQwbAV99QAzW4yi8=;
+        b=TT8yvVR2Pxuc0Y3PMNnVmHb7DtdhzNEbVWILtgRQrUZvu3avYgyjDMrz/J1I65SZbd
+         wEn8JvkydGsz6ihIHKW1V70ZNy9WGnPXMHiPfqRu+wMGjEEBF95tVNF1D4n1lGxyhC8o
+         zNE0cNYF+K5aozEePJc9BdS+tkxyafQzuo0DQEQYuUdCwwEB48Bh2riOarqlOkyrHMYs
+         EwqS4DKJqk+/Xfozpl269zNRjHjdaQIuz6NPDGqX78zqtUC/ezT5bkeB/dn2fSs3M7Fs
+         YiBussi8rCvilEIIAzB2Y0spnoN0mSib/2BloEwQXoZX0YVLcca84VQIn53D5HdQnpxd
+         H3kQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797776846; x=1798381646;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G1ao4WETT76BVWMj5vhYY/SuSTJQQwbAV99QAzW4yi8=;
+        b=D5IaQJCUpaq/swh07K92WRLXYc+7eaoUZALPRHQyRnKbxZqPoq5TgZaUP5JxU0Rs+F
+         mLh+DRUhaYjPplX7WbC8L2UyHXzerrNtBlS6KrDhowGIYS/YUQiDzlYypPX8OcIFDwmU
+         GZTSEVhRdH3uDZSmNYFwnbWs9+5f7NaU8xYSYayGBz2msxyiv0OECB+VdqoW/PZIIU6/
+         DRitJY9Czw57wNEnAWfIJBK+BGuGKh9TIjrQkF35vNvJ7bYvcndCWN6CqHSnPejD7kkX
+         Yr6Yqxo0UGeXjTVDP/EGaoPZgrrYZL/40rEEafMEUAqxTAknIkRYWRbBywwBNmWittDT
+         9gGg==
+X-Forwarded-Encrypted: i=1; AL+hErF1D7TyCO2fitfAbTddecP78FW/AMq5EGtBbfWJ6x6yhFDpWKtzNGkEUEmd7WVIa+gGHk4I9pU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE89Na/akyqwUj7bl9Y7AsdvfhIGDDxFs+fuf6x6Kvq3VtxnjeT
+	xwetVbqzZzwG8lzvt0BRNBjxhQoQdasPY8HCdONFKWFU0UUkSNMBLXkG
+X-Gm-Gg: AZFdTZcRbhPigChWzG13pbDpmdk9nEUa36yytwGYpHY2ilLyWvfCAQPxWbbjmvCfhZ1
+	7kw4dux8L9/uEvXjG+Ij83qWdN6TPplp00J2jJr5TO0/4UBkG3U+xy0jPr6DA7b2nPcZsbbqVmb
+	53I99UWNxUe3WRZEu+WHIsXzrdkxZEiZp1OkI7meX4wBjdDxucAQpdlbIvOwHDxX0GU1EbLUCvg
+	lQoiayd3EzN3E1frogKfqQodCcHcoc9FAZrDB5xJg9aH+Tnn51Ot+mq/EX8w1Gr/9gMU/06cC2X
+	cbIUYzf1b2De6oQ9K2g+5RcsEGQz5Ho+jdqUurGGt/lxssUdyiesAuPl5QYTEp+pamC5MNdLFsb
+	1fpCnGhMRvzfSspBbKGp4WNqhphIaOQePbQA28qAEKIzr2PueBDhAt4Q27GhDxeYpKxA0NskDFS
+	aFVhZ+2+Prp2C6+SmH8mfegiaOgwToa9uRI2Y0jKbGBMQhU4l1AEOjyZt+koCK/ooTy+0rV+d/m
+	kA5WGvX/+Fs6XumieR4UKgdUVcTG3WfG7TsHqHBkfnyLvOyZVtJmAZtABABfNVWgGDT1pwuH31D
+	jHQ5/t9SwIkafrMCiBG5C7Mu8zBZdn3TFgr1EYooVq1RPn2TUCGi8d8rDKnuoRl/MillxplPFjt
+	kJkmThA==
+X-Received: by 2002:a17:902:c94e:b0:2f7:202b:1da8 with SMTP id d9443c01a7336-2f7202b2519mr8822725ad.22.1797776845985;
+        Sun, 20 Dec 2026 06:27:25 -0800 (PST)
+Received: from HFGF46V04Q.bytedance.net ([203.208.189.7])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59ff74681sm18474875ad.50.2026.12.20.06.27.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 20 Dec 2026 06:27:25 -0800 (PST)
+From: Lian Wang <lianux.mm@gmail.com>
+To: linux-mm@kvack.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Kunwu Chan <kunwu.chan@linux.dev>,
 	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] drm/i915/gvt: Hold gvt->sched_lock in intel_vgpu_queue_workload()
-Date: Sun, 20 Dec 2026 23:22:29 +0900
-Message-Id: <20261220142229.4193422-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+Subject: [PATCH] mm/swap: mask the off-list bit when checking whether swap is full
+Date: Sun, 20 Dec 2026 22:26:52 +0800
+Message-ID: <20261220142710.2727-1-lianux.mm@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,102 +104,49 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293d5274303a1kunm19214fa2b6913
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGhpIVk5KHkhOTEsfQhpIHVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=USX9b0GXhfRLPcOYRxJBOedkG3qIyTpBYyuU0vVg2dxbru30YFJg9q6+2Gzp2KuB7qd8zF9i1NEoJB+lSdYOCst6LHusX1UQ0j0MZ2B8OQxbNPwBf3z1Rx0Utw1AXqPVH/pQ5R1hZNknvTSOcyhrCCX3RvQPc1Es4NOGwjJcFfs=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=4kGuEsMSLgK+Bo60jG4AHcTFbTo6Jg9waWisERdjI8U=;
-	h=date:mime-version:subject:message-id:from;
 
-All other operations on workload_q_head(vgpu, engine) (including
-pick_next_workload(), complete_current_workload(), and
-vgpu_has_pending_workload()) hold gvt->sched_lock. However,
-intel_vgpu_queue_workload() inserts the workload with list_add_tail()
-before intel_gvt_kick_schedule() acquires gvt->sched_lock, racing with
-concurrent scheduler list traversal.
+If try_to_unuse() fails before freeing any slots on a full swap
+device, swapoff calls reinsert_swap_info() while the device is
+still full.
 
-Acquire gvt->sched_lock in intel_vgpu_queue_workload() across both
-list_add_tail() and intel_gvt_request_service(gvt,
-INTEL_GVT_REQUEST_EVENT_SCHED), and remove the now-unused
-intel_gvt_kick_schedule() wrapper so gvt->sched_lock is not dropped and
-immediately re-acquired on every workload submission.
+add_to_avail_list() clears SWAP_USAGE_OFFLIST_BIT with
+atomic_long_fetch_and_relaxed(), which returns the old value with
+the bit still set. Comparing that value directly with si->pages
+puts the full device back on the available list, so subsequent
+allocations can keep trying a device with no free slots.
 
-This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no Intel GVT-g hardware was
-available). An LLM assisted with this patch.
+Mask the state bit when comparing the page count. Keep the existing
+cmpxchg so that a concurrent free can still make the device available.
 
-Compile-tested only (x86_64 allmodconfig W=1 build of
-drivers/gpu/drm/i915/gvt/scheduler.o and sched_policy.o with GCC
-15.2.0, zero warnings).
-
-Fixes: 9a512e23f173 ("drm/i915/gvt: Use sched_lock to protect gvt scheduler logic.")
+Fixes: b228386cf237 ("mm, swap: clean up plist removal and adding")
+Link: https://lore.kernel.org/all/f53b388e1bcf6840457fe5041e989a3c0d0cc4df@linux.dev/
 Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+Acked-by: Chris Li <chrisl@kernel.org>
+Signed-off-by: Lian Wang <lianux.mm@gmail.com>
 ---
-Changes in v2:
-- Call intel_gvt_request_service(gvt, INTEL_GVT_REQUEST_EVENT_SCHED)
-  directly under the same gvt->sched_lock critical section and remove
-  the now-unused intel_gvt_kick_schedule() helper to avoid dropping and
-  immediately re-acquiring gvt->sched_lock.
-- Link to v1: https://lore.kernel.org/all/20261220134243.4173531-1-runyu.xiao@seu.edu.cn/
+This was patch 10/19 in the v5 swap queue series [1]. I'm sending it
+separately because it also fixes the current plist allocator. The
+one-line change is the same. The commit message now describes the
+swapoff error path.
 
- drivers/gpu/drm/i915/gvt/sched_policy.c | 7 -------
- drivers/gpu/drm/i915/gvt/sched_policy.h | 2 --
- drivers/gpu/drm/i915/gvt/scheduler.c    | 8 ++++++--
- 3 files changed, 6 insertions(+), 11 deletions(-)
+The xswap v8 series also includes this fix [2].
 
-diff --git a/drivers/gpu/drm/i915/gvt/sched_policy.c b/drivers/gpu/drm/i915/gvt/sched_policy.c
-index b353fedc0ba0d..63c0d86fde929 100644
---- a/drivers/gpu/drm/i915/gvt/sched_policy.c
-+++ b/drivers/gpu/drm/i915/gvt/sched_policy.c
-@@ -433,13 +433,6 @@ void intel_vgpu_start_schedule(struct intel_vgpu *vgpu)
- 	mutex_unlock(&vgpu->gvt->sched_lock);
- }
- 
--void intel_gvt_kick_schedule(struct intel_gvt *gvt)
--{
--	mutex_lock(&gvt->sched_lock);
--	intel_gvt_request_service(gvt, INTEL_GVT_REQUEST_EVENT_SCHED);
--	mutex_unlock(&gvt->sched_lock);
--}
--
- void intel_vgpu_stop_schedule(struct intel_vgpu *vgpu)
- {
- 	struct intel_gvt_workload_scheduler *scheduler =
-diff --git a/drivers/gpu/drm/i915/gvt/sched_policy.h b/drivers/gpu/drm/i915/gvt/sched_policy.h
-index 3dacdad5f5292..8675320e23acb 100644
---- a/drivers/gpu/drm/i915/gvt/sched_policy.h
-+++ b/drivers/gpu/drm/i915/gvt/sched_policy.h
-@@ -60,6 +60,4 @@ void intel_vgpu_start_schedule(struct intel_vgpu *vgpu);
- 
- void intel_vgpu_stop_schedule(struct intel_vgpu *vgpu);
- 
--void intel_gvt_kick_schedule(struct intel_gvt *gvt);
--
- #endif
-diff --git a/drivers/gpu/drm/i915/gvt/scheduler.c b/drivers/gpu/drm/i915/gvt/scheduler.c
-index 15fdd514ca836..4f0496271cc92 100644
---- a/drivers/gpu/drm/i915/gvt/scheduler.c
-+++ b/drivers/gpu/drm/i915/gvt/scheduler.c
-@@ -1788,8 +1788,12 @@ intel_vgpu_create_workload(struct intel_vgpu *vgpu,
-  */
- void intel_vgpu_queue_workload(struct intel_vgpu_workload *workload)
- {
-+	struct intel_gvt *gvt = workload->vgpu->gvt;
-+
-+	mutex_lock(&gvt->sched_lock);
- 	list_add_tail(&workload->list,
- 		      workload_q_head(workload->vgpu, workload->engine));
--	intel_gvt_kick_schedule(workload->vgpu->gvt);
--	wake_up(&workload->vgpu->gvt->scheduler.waitq[workload->engine->id]);
-+	intel_gvt_request_service(gvt, INTEL_GVT_REQUEST_EVENT_SCHED);
-+	mutex_unlock(&gvt->sched_lock);
-+	wake_up(&gvt->scheduler.waitq[workload->engine->id]);
- }
--- 
-2.34.1
+[1] https://lore.kernel.org/all/0d61898075921b05c626accfa34a60e16472b556.1795439990.git.lianux.mm@gmail.com/
+[2] https://lore.kernel.org/all/20261203164336.864691-3-baoquan.he@linux.dev/
 
+ mm/swapfile.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index 29a53951b628..3c79ff7f53ff 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -1326,7 +1326,7 @@ static void add_to_avail_list(struct swap_info_struct *si, bool swapon)
+ 	 * that updater happen to be here, just skip adding.
+ 	 */
+ 	pages = si->pages;
+-	if (val == pages) {
++	if ((val & SWAP_USAGE_COUNTER_MASK) == pages) {
+ 		/* Just like the cmpxchg in del_from_avail_list */
+ 		if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
+ 					    pages | SWAP_USAGE_OFFLIST_BIT))
