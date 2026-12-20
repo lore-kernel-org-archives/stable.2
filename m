@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733145;
-	b=mvLgDAXGNWzBsIXJz8din7R0nvmxzMfkGfVC4T/erOYh7PAlo78+y2D7rvQ5M1+vLWkF
-	 VaZvIQjyTPFRHx/sUmoOJnztxk/zUc0IJSREScx4uVOCVSJ8fpNZSAsYxdDm8sn3ndg5M
-	 mQmGDITmGPuF43gnB6UKd5uKB6lUDc1yrBgQT90efT6F6ed9NCcQGg1zR9ZtmMDRTlef+
-	 Gl/4PTrmiVq2ZrfkmKUDkGgAMyKrc0/Mytu86S0/6E4CoyEN3BHAFgkLgpTZZCF5aMcuQ
-	 h/zVQ/l1rU+4RHW2t0/q3jcuZIaG9/+kTraNvGUse8FL6N6zAUs6aRiRAjp5m0xLcRQ==
+	t=1797733146;
+	b=uQ7zGxvarYbiH/4ElM7jelHLhWz0OV56VnIoBK+hknAIGAyPiWNXif0VfPF0SGQm2J3O
+	 d2sI1K/CRvqlDk8fv3bQpK0rUa97O7eMjSWZ7XL19q5ET9srvniEKJ/Ex1y1w9WBjZTmy
+	 zwcr+UHhY2CavbeZjE6nRQSkdejQ4vYO1aw/dQLBRrh2FZavIYjB7gKAgWkdY5jJZqJsV
+	 JKeD5rulqwbqkxoYwX361Amg+Go6EQFialbgBF50h9t30GaICLpdqyJnbt69VDCUPM/fP
+	 4yHisF5biFde1fpKCSm1mkkhiSiTEyUBCLi0+Hj5VwxLrsFi0vHFlIcQBiTAIc50yzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797733146;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7u194ocLAmj/Z/Hp2IcsYTibNYwEmRAFTgsNTnnf9so=;
-	b=mJj3wK02RFN2RKcaWSi9lhebAq+Bn3Oj9k2o2auNhqgSWRwwOQqZmHHmc8Aj+De4hy1E
-	 mV9d8LxOmqRIsNzwOE4+willZWVsR0GWu5kzUh0g/BANZ8DlBDla3eHesUI+gEKyArfoK
-	 outhN8hXCSzkndmwG3HNKzmz0DoZgdGkzCla6CprXnwKwzQrCTg4lHyWo6eJnnrJ+oAZJ
-	 V7pbh6wqechS6eNfga9CfCkTjhL/HCYwji7oYVbmcf0kJ/lOq5rO0m7azD5Hw1AsyEPqV
-	 ok4UNGAd60XClGbg7zEJYEGPBF8JDM7UJZ7mzo9cE4/kU1ZhSnD8ZoAg9M3ZIJttT0A==
+	bh=tQCG2NaR6JFIqSXXmeiOebj8sF/fdDnW7DxC4jdFl9Y=;
+	b=J2jSq3J8yEueJvIcpYajCVePKyjp4cGo43/6Eo/Qvy7PysuOE79fltQY8zvEjqQDFcWp
+	 zGly4ZWxLrqESCdnZ3jc/ezdG+HQ/mddwulVTNKcNbqARbiwXldE4LMK4trtqdsBG3svg
+	 tByUnixIV1tqiJbsroBVBWu3WKEsMahopsEc86Q6A70wciHDld9zr4ThHfXtduLnw3Mq2
+	 8SKusLCbqlxZ8A/D5ElavLx/Io4xkQ2UcN8XqpiULrb7oRe4sH0EI0PLnIhzgypnDS2Fn
+	 dMtlyAadQty5eOEytH0zNE2Hm7HFk0tYFdiEVDC2dxq8i5aOvvRyz/dT/uZyUhhzeKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9FBfXIZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewjQaVCk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 461C4606A333
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 02:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E9B606A337;
+	Sun, 20 Dec 2026 02:19:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9FBfXIZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF6EE1F000D9;
-	Sun, 20 Dec 2026 02:19:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewjQaVCk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33C361F000DA;
+	Sun, 20 Dec 2026 02:19:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733144;
-	bh=7u194ocLAmj/Z/Hp2IcsYTibNYwEmRAFTgsNTnnf9so=;
+	s=k20260515; t=1797733145;
+	bh=tQCG2NaR6JFIqSXXmeiOebj8sF/fdDnW7DxC4jdFl9Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L9FBfXIZ0ZHQvuihvc/zreeFyuOMg8op7h7WVxkudRn6QH92RKjndXS1GENsRE2Q1
-	 ykzQHL1x8cQdtKZsfwXzSamB9gJ25t9V+DaUIoZUVbIOvPf7nPqajpTyZT7xoU5DGA
-	 igf2zqH/BlgUpYGuXFTBQAuKis1chkkav+UB6jaxyd68CFkMyRV4u7+/9zere8+y72
-	 GjpCELuvzDOQgCym6tNqshpTx/jAGockgIFzTgKfPD/KrLe++BYz42ws0YLwNwmTiR
-	 2pLAR6BSmF54Eb9ojY42TlONxek4HxWjPtjiOAhpAxkuTO7zB3UmAFeiyrWskIIiAP
-	 CIX9uOSkTZHeg==
+	b=ewjQaVCkWPdNvHSAWG2zi7YmjMfuJIkmSCuUoSwKCcyCoFp2Ch2p2ZmYdDerDJRnZ
+	 35trF8fVkZh5WowGl8fhP78njuB8B/wzFHlxlyxZFjgSxGTTc0dVPwUN056pbLuxLA
+	 6+CEjEBHy9BETqgMQ/M0zYr7omnF5fRB46uGZmtB6w8fJmqrT3q6fMduyrtSg/+g2n
+	 U8Os6icqbvwMFxIraK1bUkJ98tYd6ovV72B9NRcQbkHCBvoytxv4/tGqUzBxlISENz
+	 +luDB5q+B1f4FEdodPrtAFqTwmZ101ViH9N9ak6UkT20XXOgaKZdueSpjtXRdd8+yz
+	 cYHnojrN8fYxg==
 From: Sasha Levin <sashal@kernel.org>
-To: git@hardfalcon.net
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org,
-	tj@kernel.org,
-	jserv@ccns.ncku.edu.tw,
-	chia7712@gmail.com,
-	Andrea Righi <arighi@nvidia.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: Re: [PATCH 7.3.y] sched_ext: Fix the stall watchdog testing and blaming the wrong sched under bypass
-Date: Sat, 19 Dec 2026 21:18:31 -0500
-Message-ID: <2026-12-19-1-daily-reply-0018@kernel.org>
+	io-uring@vger.kernel.org,
+	gregkh@linuxfoundation.org,
+	Jens Axboe <axboe@kernel.dk>
+Subject: Re: [PATCH 6.12.y 1/1] io_uring/waitid: return -EAGAIN for a non-blocking pidfd
+Date: Sat, 19 Dec 2026 21:18:32 -0500
+Message-ID: <2026-12-19-1-daily-reply-0019@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218160726.9419-1-cheng-yang.chou@linux.dev>
-References: <20261218160726.9419-1-cheng-yang.chou@linux.dev>
+In-Reply-To: <20261218164734.4152225-2-axboe@kernel.dk>
+References: <20261218164734.4152225-2-axboe@kernel.dk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,10 +62,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 04:07:26PM +0000, Cheng-Yang Chou wrote:
-> [PATCH 7.3.y] sched_ext: Fix the stall watchdog testing and blaming the wrong sched under bypass
+On Fri, Dec 18, 2026 at 04:47:34PM +0000, Jens Axboe wrote:
+> Commit c82621eb2c9a00b514a459951609e04843d467bb upstream.
+>
+> IORING_OP_WAITID on a pidfd opened with PIDFD_NONBLOCK completes at
+> once with res 0 and an all-zero siginfo when the child has not changed
+> state, although WNOHANG was not requested.
 
-Queued for 7.3, thanks.
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
