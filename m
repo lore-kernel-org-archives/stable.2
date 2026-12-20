@@ -1,89 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797804814;
-	b=xMcqxei+6NihbRkWj+64dy9O/jeEGhxtSNR/MbmALEIpqEew5W/75sSgvoGsCpKbvPQN
-	 sLYH5ejrUtzSM6wQI/HecFFoA9+XLdcXnARc4aCoMImUG9Njzm7Y3emNab30UD5iYhXCq
-	 Mc1trdiSdCq+W26spnWPTOttsiIfGG+KQDdpZdO93CbTls5uQGgbNAllWxCG5U4Mi8sxE
-	 RKWxdc4XKcYU1RFHKWWVSfgB77bzVcQrq3OqwGeF5Cx19R3el8gzyUjPqrEgE1Hs8uYlc
-	 trEns15/EohZw1enCTY77zo3dKBmeBI/iZS+ZI3VuJx1QTaIm6YcKnEaMvwwlcSG9UQ==
+	t=1797804817;
+	b=GWakxcuzv+gzzbplGZCVpxGgTa8N/GIt4EHouuOxLfUi4YiE1XmW/x1LU5OmjsIHjRkO
+	 zvn5fglSAuNr6kifMyZ4nn8POzUEZ5uGLgDNHGy2DFeOqOz7YhKtFdZUr32cRq4JbpGQa
+	 /itEM1Q9E3IWDzTFH2PAV2oCE/vaRvYVRG6LAIH2QVjvjkcyHuDpLQDpL5UT6SzXDzKx4
+	 9SVixxdEsKOa7YAJnT7Z5TeGEn3rJqle5mHmZPZYICWvaONEzXKYjfqCzRmTs5hd3vXpE
+	 yyGrWWRyC7g1kcMvQheiNN4ycXkS42ClCeFGc8zmd/1lSf/2+9el5r9eSX+fMioqCDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797804814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797804817;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=GJxrzePN1qZp4aLWQU+tKWaYRG9OtP/AHoE8romVf/s=;
-	b=iU8E7vtUzs51Z+yzCeE9r4CAAwFcM5KDaAnH35xK0Bifn6busWjdjVRb8DYyvDgKH+up
-	 r5+viLFU+/qj1T1GPvlP4g9rOiE9SD++rpI2QJqr5yqpWfOh7cRJcTmoALUi/QxXBHOq0
-	 1n540QS+0+sVh+85fvuSZRmehhRqm8Vtc4X8vuLQB7Ad1gLZJ/tUlvn159hwhRJqiDDIz
-	 9PlxjbU8MUi+ZS1JlqZBgdqh9EBmaJut5CvqQGZJjRv+eVygKYojk+uAZoyT36veqlUQM
-	 uZ/sznmL5BtNKyRU2fJ+3flX6WH708TyS6G8kihQmfLJ/iZljci2z9YJ+WxAhvxDvJQ==
+	bh=CL74bNgokyxkCeLMFPTvuEngeubi1/CavFzBUN33GM8=;
+	b=I3AW4xsIKHr0jiiCFUjHDLdW7VOqvuEioCKdyQnsUDQXGVO3lKfPXjaCaJW2Qhma555c
+	 yWX7rq5+rRcPcBQFqE0uvf13uyenwRbOKvXhKiSy/xG0VF1oAELQYXWLpBBXV1cJ4RJfS
+	 YNm+XHU6FJPd+ZoQPDinNMPyjRJ9zgM7ccx55gJgChcGCv/VSc9tdUR2akWUM/Qk/EtbB
+	 55AEPuN8reNv3lpJdUQLg/ZD3RThQvXWkC8cu33hvNh0ty6ueN7Ct047LoZOwVRg27WGb
+	 VlMGFBFqJ4088NgJz7+i1knOTAgDBqzM3mIhXV51qBRGpzSAlKVEBbjBBuzjceACuyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tT5XKoNr;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2aMh07C;
 	arc=none smtp.remote-ip=209.85.128.45
 Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC89F606A33E
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 22:13:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC89F606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08755606A33A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 22:13:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08755606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tT5XKoNr
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so33529635e9.0
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 14:13:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m2aMh07C
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-49d05d51553so22993365e9.2
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 14:13:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797804812; x=1798409612; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797804815; x=1798409615; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GJxrzePN1qZp4aLWQU+tKWaYRG9OtP/AHoE8romVf/s=;
-        b=tT5XKoNruXcap0zkXadwg5Iss21etA1o9cDXjkSJc2vvDcH9xEbUblf4AXwwAWDs5M
-         a2DsTYtyD+YglygOH1TWxCv+jPLL8M96q492GMMG8E0OcUjnv22oS14P2+fX5Dg/CadK
-         LRfcdl+hmxUnMqIojtg+wYBENusOC6bFnXxdEDXb9VVIfLmCdLMBUsm1x0B6TFZ6aWZz
-         YaD70UsS+hfDa/ZEz+8OFoKuGk9HzYVNVkdIik8S2dpFApPgCxoKxJMPy+Q6dAi6GuSG
-         weYNQ/qWYaNET24t1A6r7LzGNVaKDvwAmZkOSVKU6T8cxaY9MDudl4gvAYpyAG/ZtNez
-         nCGw==
+        bh=CL74bNgokyxkCeLMFPTvuEngeubi1/CavFzBUN33GM8=;
+        b=m2aMh07CULhIBp8/el04zcUU2w+0DwR2CxXjfdH6n+w/gh1u77mEJjCEj1GGhDUY3x
+         r4CGtkF0pFUVhmuXmMm+VZYzJccr3pdOR0x6v5GX4mxsMmM5GApypOUbZM1OeLOxuje7
+         ptnFmPApK6y4N9AwTxjer08tA9jwnAvcjnnjvvBj7DuofBLXsWCzQad7cd8GbCRnd8eh
+         7e4Vx4jF6cCDO/sIq5RJ56yCMRd9aySgsCPplXQQJrXe8pZ9fsUpO7skwV/QvaS5ce9L
+         PzW3OvDrlqsj6Q2Nye2dOe7dUBpyQAuxcKUEIdPaJoqYCiTVg8n8VfcJ9hElMoZ1rLm8
+         kOqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797804812; x=1798409612;
+        d=1e100.net; s=20260707; t=1797804815; x=1798409615;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GJxrzePN1qZp4aLWQU+tKWaYRG9OtP/AHoE8romVf/s=;
-        b=joltn4xZLi0uIfJxBNr8acVag7lz0okGVaM6pmKxOpWhL2c04seyLC18HzlrPz/0rh
-         CYfReILuIaCKKwOs0g5uEx/U4FPI44ctanUPaNRt40c22sw8mTx94Y2x/ljuoTbtGt39
-         fd+dra/UrDmg2wwLEpnyw+3MTPp4YFDwSk8U1e1JWhy5KWbPOEdRw/1gsCztfLpeAK2V
-         WHRSvrgFgwFLafEjUL5vZfrSXf1W85y/gTQfzPfA0r+z45yaNmJXkcorJKyhR1+k0yNY
-         ZDOgZKBbAMyFPH+eKbqe7rv3Y9Yiz4znP/ctDbxd9FPhDfw/Qq2uU8XXUSk32HpMxuUl
-         xdxA==
-X-Forwarded-Encrypted: i=1; AL+hErHJeXOJx4vIv1LhRQpOy29MI9POYnJ85SuQAUFIonPhxuh/pHojY4BdsDiOMzLUtEL8gFmRySA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjYVnj21CsooCzXpT0u8kSsAFCkcdaZj56pTuoew94SiQ+5kBg
-	09T8VLNpyVG3K5S4c2KzZMMyH2cDinsjV0UBgr58DourLbhh1HvUtLBf
-X-Gm-Gg: AZFdTZd62zBJL1XlztJt4Q9mBoRxGLlSDExlCJAm10JGl/H+zj5i0RS77l3zjpsk+am
-	5VzXs2WNwix6k4qr4fx8/J+0JDmVmCkyRhWl287lXNqpPzkaDeD/ujalvjcuIy0eU4p2ivEtyC1
-	pbfIxoHr05Vzgi6JXAcVi1r2UwGHx1+3Ysk26TFhhFwfDe4PBJ9rjxq+vjkYTeg0oZkfJRqljHa
-	5IkDMjjRLH8wBCGx0HATxc7K0zkBYdcwd8rAq7p0zUPW6eVCiEJpI7ghsFlSHv6giMOTDR7eub+
-	/s3G4854utVKWJh08cWzC5bGfLlNZc3l3FFKRBz0vb/8VMDmdlesH52xrsBmAKf/lfL2Hrxkoo+
-	hqlX//kxJU1pTrc0WKwmRUUjFXs/Kq2T5L9p9b3a+D/KPa+kyib0wHqJFoTIlbjqYm1crbXmNoN
-	/be7A6+lPemSbpSctR8NaIuTZF5soqnU6GSm611Brc1Ruj0eOSutLm06m76CwFCPqz6vfw7SxNt
-	oEOoD/8SMN8wNLOKNgNc16v9GYiIFSLMBbPAa+J19nOx41ogQCYfIUlDK1R0hzJqGOU2W0LACP5
-	nWJ9y2EPYmnfPd7TRZLfh2M/JQjgTij3b5KBaN1jBjEf1YF6mBByts/J2hnDscRceGk2cODfkuR
-	khtx5an7eXax4gD0fIGav47XcVfJZO+uMPOXMA3THlggDkBfwgdk2FYe+3mWY4m+eKfMPGZqK
-X-Received: by 2002:a05:600c:a00f:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bdb25585a5mr98855735e9.20.1797804812031;
-        Sun, 20 Dec 2026 14:13:32 -0800 (PST)
+        bh=CL74bNgokyxkCeLMFPTvuEngeubi1/CavFzBUN33GM8=;
+        b=ThcB++KWWUVToTfz9a4WztdSYUWLEyStLyfmeiGn2z8vLWyBAnnLV3qUyfFs+6fXvJ
+         MiSupzfMSsd+HUuz5zcSqf4Mw6P4lAqB3bPPE8pkxT0KR22aWHXLvS7rBbrDTxLs4dzE
+         GkjzNSE72V3XdiwdjlfT6FDuLrAgxoN/Q7B67iiqmLarKSvSVQXTCmd/+lSh3ePLocMz
+         rgjvSrF9Qiuo5KBYbtSr6LwMcLz9nmUIpQzgiUDODY69qp3GHGhMhgX5KF6a4R5igFH3
+         ngLswgOPgzAsY7Q9oPS6oFi0o4sAydD+BsxZM4u40/LoKBMPiKztq+t8RZDN+Js3l/X2
+         J+sw==
+X-Forwarded-Encrypted: i=1; AL+hErFRc02oEB1pxTA/KLXefNZvTRvF2u4pIw4bqUljDjk11xwuUaqdpEDA2VNUc66sCVngGEt83Y0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIQ2mlXuJucyMP7kApwuJXbkV0KWbOW1IH1CkbzKIIw/Oq4rH9
+	hxg9jccZx1vYDUC/nrNLzShUfVmhqyt6IZTiHsDMVE77tHc8E3kWGhtW
+X-Gm-Gg: AZFdTZdL8RfQQbjh4ey2GwhS89HCBXMTgnC30d+eckmcX7TA7te2CEjz3c5w73gytR7
+	jrOmhWnIF05XW9rXr6YtWhNHdtr+gpPxCqvf08XVNg6uEwbZMYJzUPv96bfGZ3M2Px7z62QId8D
+	d89aEH6+R64/LOTYS/JNL8lUZNl6bGGW3aarKJVYwlrCDXNI4XPCBg6plTDnJcXQdOFpmX3DYpc
+	QdSg8SYkHLLtNhsvgwg1AobItQXM5bOsFwje1N8HLHLcM4eBzIHsWx63jS3NIsDUZ7hYYqBDJiO
+	XhuuEK4Usrg14Kr6lP9f6+auM/Zlhb4FF+c3j3cKHiZryvE71NhznXWWCckhILs06QwOEo7sRFU
+	1UTVj11AogtLVPoHInW0J4txrrqwFFtieMHComTC+yr7t7fEd3Vy2SZgG0YXKbBKiZizat+QUrb
+	xPym7e+bvmbhse0863pwLNe9XuLoQIm+YkzO3r8LPn4IRgoN8z1f4j19Mv/PY+nDJhfMFGvU98H
+	WG4zt6XX92gBDedoM2DwvrMIoUVmcnfut2ipUffJnKEemZSXq19a3fuobexazCiykVtEl3d8RT4
+	ja1eFBaT8MFdqnpFinhHhVaIN4ziqK3VyFjPxCwvXRuV33hJRKvIdkgoQZ2aBPkbGwjAGAwmdW8
+	UblyI7SNyKyudUZHu93o5346AdOzE+/KZjwcuPJIbI2xsgANw+xVWy1JlKOrwoMB+LRA7+0bu
+X-Received: by 2002:a05:600c:4e56:b0:4bd:86e1:712c with SMTP id 5b1f17b1804b1-4bdb25548ccmr81776625e9.27.1797804815396;
+        Sun, 20 Dec 2026 14:13:35 -0800 (PST)
 Received: from localhost.localdomain (80-108-121-211.cable.dynamic.surfer.at. [80.108.121.211])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm13305442f8f.23.2026.12.20.14.13.30
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm13305442f8f.23.2026.12.20.14.13.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 14:13:31 -0800 (PST)
+        Sun, 20 Dec 2026 14:13:33 -0800 (PST)
 From: Christian Gmeiner <christian.gmeiner@gmail.com>
-Date: Sun, 20 Dec 2026 23:13:16 +0100
-Subject: [PATCH v3 6/9] drm/etnaviv: Don't change the clock of a suspended
- GPU
+Date: Sun, 20 Dec 2026 23:13:17 +0100
+Subject: [PATCH v3 7/9] drm/etnaviv: Change the GPU clock between jobs
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-etnaviv-gpu-freq-trace-v3-6-87db5bb351af@igalia.com>
+Message-Id: <20261220-etnaviv-gpu-freq-trace-v3-7-87db5bb351af@igalia.com>
 References: <20261220-etnaviv-gpu-freq-trace-v3-0-87db5bb351af@igalia.com>
 In-Reply-To: <20261220-etnaviv-gpu-freq-trace-v3-0-87db5bb351af@igalia.com>
 To: Lucas Stach <l.stach@pengutronix.de>, 
@@ -112,120 +111,153 @@ X-Mailer: b4 0.14.3
 
 From: Christian Gmeiner <cgmeiner@igalia.com>
 
-pm_runtime_suspended(..) only looks at the runtime PM status and takes
-no reference. It returns false while a suspend or resume is in flight,
-and nothing stops a suspend from starting right after the check. So the
-cooling device can write the clock while the GPU turns its clocks off.
+Thermal throttling changes the core clock while a job is running. This
+can hang the GPU. On a GC7000 rev 6009 I toggled the cooling state
+every 200 ms during glmark2 runs and got 25 hang recoveries in 24 runs.
 
-Check gpu->state under gpu->lock instead. The state is RESET or higher
-only after the runtime resume or the init reset has programmed the
-clock. A GPU that is suspended or not reset yet only stores the new
-scale, and the next resume or the init reset applies it.
+Change the clock of a running GPU in a sync point instead. The cooling
+device only stores the new scale, and the next submit queues the sync
+point in front of its job. Like the perfmon sync points, it stops the
+FE once the queued jobs have passed the PE, and restarts it after the
+change. A GPU that is initialized but not started changes the clock
+right away.
 
-The state must only change under gpu->lock. Then a cooling request that
-has passed the check finishes its clock write before the state goes
-down. etnaviv_gpu_init(..) holds the lock for the whole init,
-etnaviv_gpu_rpm_suspend(..) also across the hardware suspend, and
-etnaviv_gpu_unbind(..) after the runtime suspend. Only the IRQ handler
-still sets FAULT without it, which keeps the state at RESET or higher.
+As the submit allocates the event, the scheduler keeps it apart from
+the hang recovery, and the thermal core never waits for a free event.
+The perfmon sync points now drop their own submit reference, so
+sync_point_worker(..) works for events without a submit.
 
 Fixes: bcdfb5e56dc5 ("drm/etnaviv: add etnaviv cooling device")
 Cc: stable@vger.kernel.org # 6.6+
 Signed-off-by: Christian Gmeiner <cgmeiner@igalia.com>
 ---
- drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 50 ++++++++++++++++++++++++++++++++---
+ drivers/gpu/drm/etnaviv/etnaviv_gpu.h |  2 ++
+ 2 files changed, 48 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-index 872e0cb61c9e..fb7013609ea0 100644
+index fb7013609ea0..f2089d7c77a0 100644
 --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
 +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-@@ -842,6 +842,8 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
- 		goto pm_put;
+@@ -522,6 +522,9 @@ static void etnaviv_gpu_update_clock(struct etnaviv_gpu *gpu)
+ 		etnaviv_gpu_load_clock(gpu, clock);
  	}
  
-+	mutex_lock(&gpu->lock);
++	gpu->applied_scale = gpu->freq_scale;
++	WRITE_ONCE(gpu->clock_change_pending, false);
 +
- 	ret = etnaviv_gpu_reset_deassert(gpu);
- 	if (ret) {
- 		dev_err(gpu->dev, "GPU reset deassert failed\n");
-@@ -941,8 +943,8 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
- 		complete(&gpu->event_free);
+ 	/*
+ 	 * Choose number of wait cycles to target a ~30us (1/32768) max latency
+ 	 * until new work is picked up by the FE when it polls in the idle loop.
+@@ -1387,6 +1390,8 @@ static void sync_point_perfmon_sample_pre(struct etnaviv_gpu *gpu,
+ 	sync_point_perfmon_sample(gpu, event, ETNA_PM_PROCESS_PRE);
  
- 	/* Now program the hardware */
--	mutex_lock(&gpu->lock);
- 	etnaviv_gpu_hw_init(gpu);
-+
  	mutex_unlock(&gpu->lock);
- 
- 	pm_runtime_mark_last_busy(gpu->dev);
-@@ -953,6 +955,7 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
- fail:
- 	/* the init failed, treat the GPU as in an unknown state */
- 	gpu->state = ETNA_GPU_STATE_UNKNOWN;
-+	mutex_unlock(&gpu->lock);
- 	pm_runtime_mark_last_busy(gpu->dev);
- pm_put:
- 	pm_runtime_put_autosuspend(gpu->dev);
-@@ -1720,11 +1723,11 @@ int etnaviv_gpu_wait_idle(struct etnaviv_gpu *gpu, unsigned int timeout_ms)
- 
- static void etnaviv_gpu_hw_suspend(struct etnaviv_gpu *gpu)
- {
-+	lockdep_assert_held(&gpu->lock);
 +
- 	if (gpu->state == ETNA_GPU_STATE_RUNNING) {
- 		/* Replace the last WAIT with END */
--		mutex_lock(&gpu->lock);
- 		etnaviv_buffer_end(gpu);
--		mutex_unlock(&gpu->lock);
++	etnaviv_submit_put(event->submit);
+ }
  
- 		/*
- 		 * We know that only the FE is busy here, this should
-@@ -1788,7 +1791,8 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_cooling_device *cdev,
+ static void sync_point_perfmon_sample_post(struct etnaviv_gpu *gpu,
+@@ -1412,6 +1417,16 @@ static void sync_point_perfmon_sample_post(struct etnaviv_gpu *gpu,
+ 
+ 		*pmr->bo_vma = pmr->sequence;
+ 	}
++
++	etnaviv_submit_put(event->submit);
++}
++
++static void sync_point_clock_change(struct etnaviv_gpu *gpu,
++				    struct etnaviv_event *event)
++{
++	mutex_lock(&gpu->lock);
++	etnaviv_gpu_update_clock(gpu);
++	mutex_unlock(&gpu->lock);
+ }
+ 
+ 
+@@ -1420,7 +1435,8 @@ struct dma_fence *etnaviv_gpu_submit(struct etnaviv_gem_submit *submit)
+ {
+ 	struct etnaviv_gpu *gpu = submit->gpu;
+ 	struct dma_fence *gpu_fence;
+-	unsigned int i, nr_events = 1, event[3];
++	unsigned int i, nr_events = 1, event[4];
++	bool clock_change;
+ 	int ret;
+ 
+ 	/*
+@@ -1433,6 +1449,15 @@ struct dma_fence *etnaviv_gpu_submit(struct etnaviv_gem_submit *submit)
+ 	if (submit->nr_pmrs)
+ 		nr_events = 3;
+ 
++	/*
++	 * A clock change needs a sync point in front of the job. The flag is
++	 * checked again under the lock, a change that comes later waits for the
++	 * next submit.
++	 */
++	clock_change = READ_ONCE(gpu->clock_change_pending);
++	if (clock_change)
++		nr_events++;
++
+ 	ret = event_alloc(gpu, nr_events, event);
+ 	if (ret) {
+ 		DRM_ERROR("no free events\n");
+@@ -1456,6 +1481,18 @@ struct dma_fence *etnaviv_gpu_submit(struct etnaviv_gem_submit *submit)
+ 		etnaviv_iommu_context_put(submit->prev_mmu_context);
+ 	submit->prev_mmu_context = etnaviv_iommu_context_get(gpu->mmu_context);
+ 
++	if (clock_change) {
++		unsigned int clock_event = event[nr_events - 1];
++
++		if (gpu->clock_change_pending) {
++			gpu->event[clock_event].sync_point = &sync_point_clock_change;
++			etnaviv_sync_point_queue(gpu, clock_event);
++			WRITE_ONCE(gpu->clock_change_pending, false);
++		} else {
++			event_free(gpu, clock_event);
++		}
++	}
++
+ 	if (submit->nr_pmrs) {
+ 		gpu->event[event[1]].sync_point = &sync_point_perfmon_sample_pre;
+ 		kref_get(&submit->refcount);
+@@ -1489,7 +1526,6 @@ static void sync_point_worker(struct work_struct *work)
+ 	u32 addr = gpu_read(gpu, VIVS_FE_DMA_ADDRESS);
+ 
+ 	event->sync_point(gpu, event);
+-	etnaviv_submit_put(event->submit);
+ 	event_free(gpu, gpu->sync_point_event);
+ 
+ 	/* restart FE last to avoid GPU and IRQ racing against this worker */
+@@ -1791,8 +1827,14 @@ etnaviv_gpu_cooling_set_cur_state(struct thermal_cooling_device *cdev,
  	}
  
  	gpu->freq_scale = state;
--	if (!pm_runtime_suspended(gpu->dev))
-+	/* a suspended or not yet reset GPU picks up freq_scale later */
-+	if (gpu->state >= ETNA_GPU_STATE_RESET)
+-	/* a suspended or not yet reset GPU picks up freq_scale later */
+-	if (gpu->state >= ETNA_GPU_STATE_RESET)
++
++	/*
++	 * A job that runs across a clock change can hang the GPU. Unless the
++	 * FE is not started yet, the next resume, reset or submit applies
++	 * freq_scale.
++	 */
++	WRITE_ONCE(gpu->clock_change_pending, state != gpu->applied_scale);
++	if (gpu->state == ETNA_GPU_STATE_INITIALIZED)
  		etnaviv_gpu_update_clock(gpu);
  	mutex_unlock(&gpu->lock);
  
-@@ -1877,7 +1881,11 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
- 	if (IS_ENABLED(CONFIG_PM)) {
- 		pm_runtime_get_sync(gpu->dev);
- 		pm_runtime_put_sync_suspend(gpu->dev);
--	} else {
-+	}
-+
-+	mutex_lock(&gpu->lock);
-+
-+	if (!IS_ENABLED(CONFIG_PM)) {
- 		etnaviv_gpu_hw_suspend(gpu);
- 		etnaviv_gpu_clk_disable(gpu);
- 	}
-@@ -1893,6 +1901,8 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
+index e89d591d7404..44c7e9788bc0 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
++++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
+@@ -162,6 +162,8 @@ struct etnaviv_gpu {
+ 	struct reset_control *rst;
  
- 	gpu->drm = NULL;
- 	xa_destroy(&gpu->user_fences);
-+
-+	mutex_unlock(&gpu->lock);
- }
- 
- static const struct component_ops gpu_ops = {
-@@ -2024,10 +2034,11 @@ static int etnaviv_gpu_rpm_suspend(struct device *dev)
- 		return -EBUSY;
- 	}
- 
-+	mutex_lock(&gpu->lock);
- 	etnaviv_gpu_hw_suspend(gpu);
--
- 	if (gpu->state > ETNA_GPU_STATE_IDENTIFIED)
- 		gpu->state = ETNA_GPU_STATE_IDENTIFIED;
-+	mutex_unlock(&gpu->lock);
- 
- 	return etnaviv_gpu_clk_disable(gpu);
- }
+ 	unsigned int freq_scale;
++	unsigned int applied_scale;
++	bool clock_change_pending;
+ 	unsigned int fe_waitcycles;
+ 	unsigned long base_rate_core;
+ 	unsigned long base_rate_shader;
 
 -- 
 2.56.1
