@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795622;
-	b=Gnr090vsw7X+e1MXv1yWX8KeiVSoKbOtxleIp4HnsTFpWD9i9nZ5CuMoN4/RZpwaevKB
-	 7frQy/HNkLzP5q7TwmN3y94deBjFglrjCjrHpti/hlMMRKHw8c+trYdjdzlRtfBwY2SAL
-	 h8m8NvpN0mOjDq9iXDNFHyy7+UDrhbHW17srOIhUbkryobEwElRz3VUIyHb34SXLJVQdY
-	 0yVKYlKaHkUMxd4lUGqzgzk7Gqd96AHqfZ0NFVgwdWto9J1uKh2t5mbaNxXlN9X5qnWlA
-	 81rD5M7PW4R3vE+DMu+WIRWq1ZrK9TMM2cplV6M6esmrS9/RZXfAKjlgoFzRi76ZIrA==
+	t=1797795623;
+	b=QvXYcm/Ajw+qOlEgFJ251zTK0OKaz/CJHJGqvozuMFdT3SI55i4njLgfaQW0Qpfm3KIK
+	 SvATL+l2U3LFvc9AXYGmwy2K20YZSAWbbvXHVWTXyPg9VRB4u6vhAwX1D3OydL9iUIdRA
+	 8GRJgHQU/HDlJ15Ifyl3jIvjGt+ahrlzR4vmRgMcWiLS10Xhu4VsMBUK6agPjQrBwMUuO
+	 FFi/rB3JWY2La5oLX1dZY+QU0qREuJpqcibgNdWANcIhWElL9XazOiZnnoyOuW0LHhkc0
+	 lQVweYd+lbBW0TTEHs+Xz/QGK3f35OoNlLPdVqMlh8cFcWJGQ9XnBBMSZ91kH1EUGEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795623;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NBQd4R9sLT+TykaJVum1wNxzldI2hHkGir02iON15As=;
-	b=kySQJ5jshEYGQj9SIcdzhGCHC5bT+iWckxI3cKAqPHps29W/eKDzIzy4RTF3Ky8c6E5D
-	 uF+sf5R+Wj1gOnjzwLBGT/vD8hERxsPEx4fSfNx6H1l9PpFe29jKCQXvJMFa+J8BCye75
-	 ogRirjT8Yag0sciLl4VeKwLJkX7WSJwGPE2DgDP3yj02wjD0axnFaPHpj9M5foyltSuxC
-	 c17ZU1dUfqRTy60yAmVwJgD643vXWvNY1qMbP0pG0s9zXHhIaqtHv2iQPgObx13LrRVcV
-	 aiL4wfUFAJLBe6zMlhjUQZTV7X/RDaRD/yDLiL4Iz/H1XYrL7FaQldX3KCXqsBMdm7w==
+	bh=yb5nHSWFjPmUo9S/lDq1u7aJsN5ruIBR+LjrfNdrxdg=;
+	b=VSfOXEsSJFPVH1h1dKQDY59AoRbqI768ybdz+Nm3l8nbAwy25tupWVMdu+mdAXNHkEaD
+	 2I3zDs+ty7SPy4wG9w2dflaA0vIXf3dseTEbFyrvRE/WHxe9pIkjpF2FvJhoh/MYG0mc2
+	 KCsZncoYf3wHUmhWiFCpudTnL61bII+P/fp9WutKb/RdpW1n1HVZ5UVCwDuDXqK85DYe1
+	 81nL3G5ZnFVUZGlMNaJzp6hfH26HCwQOKSgENC8TfTCc+oSoUvMqYQbFkayffgRGkwQFj
+	 1XhU4XdXl3gr4yNJbbWhSmPjYj4IwLj6hiqtSzRFsrSC/Pk01hd+vlMHIW2F3UorYRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZZa8Mkz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0FSWhio;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 598E7606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18BC1606A31A
 	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UZZa8Mkz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66BA21F000DB;
-	Sun, 20 Dec 2026 19:40:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0FSWhio
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 410371F000DA;
+	Sun, 20 Dec 2026 19:40:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797795622;
-	bh=NBQd4R9sLT+TykaJVum1wNxzldI2hHkGir02iON15As=;
+	bh=yb5nHSWFjPmUo9S/lDq1u7aJsN5ruIBR+LjrfNdrxdg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UZZa8MkzbrfBHE46HgJuy4h3Ztey6J1IssimsRdVtC1qHgUnh76v5vTRQlPlSIzAL
-	 meyKv34NgCNQzCnU2y3NjTWFvQ+8aiCwPnKlBuQiF9HiU/BK4PmyP+RCKcXh1VK/EQ
-	 COD7Q0x/A/HziEdYg/KqDpj75lg/OjmDCe0n9RrK+S/Nn1YJPUKXpPoAvR0RrQ+/PN
-	 OlcKpyEqrCKjz2lvA5dLyW4Ylp14yJHSZDBMvbBkocjF56wDiAeaEQKyN8S7S8oJcB
-	 2EC8TXkq9i2Axg3T6bxFjiCpJrYkmNRBCg5nAh9BdPWyAhh4Uh88sWr7NrggaS1pdU
-	 VVl3K1YjVq+vQ==
+	b=D0FSWhioVtuu9/5BQkXmTg9HHN7dUWQ0o5mWIN1Hrpg1KKhpyuugNa9lv1sbr6ygy
+	 m0dBby2qZv/gkr/dHGr0HQ/7krF4qdWdsQaxzVKnfoGVGQ1n6iTZKEMcE/25BLTXbH
+	 1/Xdf1xsjDHGZdYQzADWdrR9NsybUWc6IY0hJC/LTSCoRh6Yn4QemLJHF4oBM8P9F9
+	 TCBYvP+y8Xomp59oI68E598ts6EoEBZ7nvhiTuoYwbSPyVi0KgcgebkksJOmLhL5LX
+	 dO2is0t3tLMIbShD766kxabV7YYhmpnxbic33kA9Tf275gcI1VvPu6NHB18/D3FRfU
+	 tiduirUorLPrA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Stefan Eichenberger <stefan.eichenberger@toradex.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
+Cc: Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Frank Li <Frank.Li@nxp.com>,
 	Andi Shyti <andi.shyti@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/4] i2c: imx: prevent rescheduling in non dma mode
-Date: Sun, 20 Dec 2026 14:40:17 -0500
-Message-ID: <20261220193943.534030-2-sashal@kernel.org>
+Subject: [PATCH 6.1.y 3/4] i2c: imx: wait for a DMA transfer in one helper
+Date: Sun, 20 Dec 2026 14:40:18 -0500
+Message-ID: <20261220193943.534030-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220193943.534030-1-sashal@kernel.org>
 References: <2026122014-mashing-esophagus-7c9c@gregkh>
@@ -63,443 +63,166 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Stefan Eichenberger <stefan.eichenberger@toradex.com>
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-[ Upstream commit 5f5c2d4579ca6836f5604cca979debd68ecfe23f ]
+[ Upstream commit 2c5dc3ef342c1c41b5a4d1f95f6858c7f13fcd1a ]
 
-We are experiencing a problem with the i.MX I2C controller when
-communicating with SMBus devices. We are seeing devices time-out because
-the time between sending/receiving two bytes is too long, and the SMBus
-device returns to the idle state. This happens because the i.MX I2C
-controller sends and receives byte by byte. When a byte is sent or
-received, we get an interrupt and can send or receive the next byte.
+The DMA read and the DMA write wait for the completion of their
+transfer in the same way and terminate it on a timeout. Move this into
+i2c_imx_dma_wait(). No functional change.
 
-The current implementation sends a byte and then waits for an event
-generated by the interrupt subroutine. After the event is received, the
-next byte is sent and we wait again. This waiting allows the scheduler
-to reschedule other tasks, with the disadvantage that we may not send
-the next byte for a long time because the send task is not immediately
-scheduled. For example, if the rescheduling takes more than 25ms, this
-can cause SMBus devices to timeout and communication to fail.
-
-This patch changes the behavior so that we do not reschedule the
-send/receive task, but instead send or receive the next byte in the
-interrupt subroutine. This prevents rescheduling and drastically reduces
-the time between sending/receiving bytes. The cost in the interrupt
-subroutine is relatively small, we check what state we are in and then
-send/receive the next byte. Before we had to call wake_up, which is even
-less expensive. However, we also had to do some scheduling, which
-increased the overall cost compared to the new solution. The wake_up
-function to wake up the send/receive task is now only called when an
-error occurs or when the transfer is complete.
-
-Signed-off-by: Stefan Eichenberger <stefan.eichenberger@toradex.com>
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261208181036.1795541-3-mehmet.fide@gmail.com
+
+DMA reads and writes both wait for completion and terminate the
+transfer synchronously on timeout. Share that sequence in the existing
+i2c_imx_dma_xfer() helper so both paths have one place to release the
+mapping after the wait.
+
+For writes, enable DMA and send the address with i2c_8bit_addr_from_msg()
+after issuing the descriptor and before waiting. Reads already set up
+the controller before submitting the transfer. Keep the setup error
+paths separate from the wait so they still unmap the buffer on failure.
+
 Stable-dep-of: 603d50c9660e ("i2c: imx: unmap the DMA buffer when a transfer is terminated")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/i2c/busses/i2c-imx.c | 272 ++++++++++++++++++++++++++++++++---
- 1 file changed, 249 insertions(+), 23 deletions(-)
+ drivers/i2c/busses/i2c-imx.c | 71 ++++++++++++++++--------------------
+ 1 file changed, 31 insertions(+), 40 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index a9158b6db54f3..e0c963458f660 100644
+index e0c963458f660..c44b413c16f0e 100644
 --- a/drivers/i2c/busses/i2c-imx.c
 +++ b/drivers/i2c/busses/i2c-imx.c
-@@ -198,6 +198,17 @@ struct imx_i2c_dma {
- 	enum dma_data_direction dma_data_dir;
- };
- 
-+enum imx_i2c_state {
-+	IMX_I2C_STATE_DONE,
-+	IMX_I2C_STATE_FAILED,
-+	IMX_I2C_STATE_WRITE,
-+	IMX_I2C_STATE_DMA,
-+	IMX_I2C_STATE_READ,
-+	IMX_I2C_STATE_READ_CONTINUE,
-+	IMX_I2C_STATE_READ_BLOCK_DATA,
-+	IMX_I2C_STATE_READ_BLOCK_DATA_LEN,
-+};
-+
- struct imx_i2c_struct {
- 	struct i2c_adapter	adapter;
- 	struct clk		*clk;
-@@ -221,6 +232,12 @@ struct imx_i2c_struct {
- 	struct i2c_client	*slave;
- 	enum i2c_slave_event last_slave_event;
- 
-+	struct i2c_msg		*msg;
-+	unsigned int		msg_buf_idx;
-+	int			isr_result;
-+	bool			is_lastmsg;
-+	enum imx_i2c_state	state;
-+
- 	bool			multi_master;
- 
- 	/* For checking slave events. */
-@@ -917,11 +934,156 @@ static int i2c_imx_unreg_slave(struct i2c_client *client)
- 	return ret;
- }
- 
-+static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx)
-+{
-+	i2c_imx->isr_result = 0;
-+
-+	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
-+		i2c_imx->state = IMX_I2C_STATE_FAILED;
-+		i2c_imx->isr_result = -ENXIO;
-+		wake_up(&i2c_imx->queue);
-+	}
-+
-+	return i2c_imx->isr_result;
-+}
-+
-+static inline int i2c_imx_isr_write(struct imx_i2c_struct *i2c_imx)
-+{
-+	int result;
-+
-+	result = i2c_imx_isr_acked(i2c_imx);
-+	if (result)
-+		return result;
-+
-+	if (i2c_imx->msg->len == i2c_imx->msg_buf_idx)
-+		return 0;
-+
-+	imx_i2c_write_reg(i2c_imx->msg->buf[i2c_imx->msg_buf_idx++], i2c_imx, IMX_I2C_I2DR);
-+
-+	return 1;
-+}
-+
-+static inline int i2c_imx_isr_read(struct imx_i2c_struct *i2c_imx)
-+{
-+	int result;
-+	unsigned int temp;
-+
-+	result = i2c_imx_isr_acked(i2c_imx);
-+	if (result)
-+		return result;
-+
-+	/* setup bus to read data */
-+	temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
-+	temp &= ~I2CR_MTX;
-+	if (i2c_imx->msg->len - 1)
-+		temp &= ~I2CR_TXAK;
-+
-+	imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
-+	imx_i2c_read_reg(i2c_imx, IMX_I2C_I2DR); /* dummy read */
-+
-+	return 0;
-+}
-+
-+static inline void i2c_imx_isr_read_continue(struct imx_i2c_struct *i2c_imx)
-+{
-+	unsigned int temp;
-+
-+	if ((i2c_imx->msg->len - 1) == i2c_imx->msg_buf_idx) {
-+		if (i2c_imx->is_lastmsg) {
-+			/*
-+			 * It must generate STOP before read I2DR to prevent
-+			 * controller from generating another clock cycle
-+			 */
-+			temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
-+			if (!(temp & I2CR_MSTA))
-+				i2c_imx->stopped =  1;
-+			temp &= ~(I2CR_MSTA | I2CR_MTX);
-+			imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
-+		} else {
-+			/*
-+			 * For i2c master receiver repeat restart operation like:
-+			 * read -> repeat MSTA -> read/write
-+			 * The controller must set MTX before read the last byte in
-+			 * the first read operation, otherwise the first read cost
-+			 * one extra clock cycle.
-+			 */
-+			temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
-+			temp |= I2CR_MTX;
-+			imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
-+		}
-+	} else if (i2c_imx->msg_buf_idx == (i2c_imx->msg->len - 2)) {
-+		temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
-+		temp |= I2CR_TXAK;
-+		imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
-+	}
-+
-+	i2c_imx->msg->buf[i2c_imx->msg_buf_idx++] = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2DR);
-+}
-+
-+static inline void i2c_imx_isr_read_block_data_len(struct imx_i2c_struct *i2c_imx)
-+{
-+	u8 len = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2DR);
-+
-+	if (len == 0 || len > I2C_SMBUS_BLOCK_MAX) {
-+		i2c_imx->isr_result = -EPROTO;
-+		i2c_imx->state = IMX_I2C_STATE_FAILED;
-+		wake_up(&i2c_imx->queue);
-+	}
-+	i2c_imx->msg->len += len;
-+}
-+
- static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx, unsigned int status)
- {
--	/* save status register */
--	i2c_imx->i2csr = status;
--	wake_up(&i2c_imx->queue);
-+	/*
-+	 * This state machine handles I2C reception and transmission in non-DMA
-+	 * mode. We must process all the data in the ISR to reduce the delay
-+	 * between two consecutive messages. If the data is not processed in
-+	 * the ISR, SMBus devices may timeout, leading to a bus error.
-+	 */
-+	switch (i2c_imx->state) {
-+	case IMX_I2C_STATE_DMA:
-+		i2c_imx->i2csr = status;
-+		wake_up(&i2c_imx->queue);
-+		break;
-+
-+	case IMX_I2C_STATE_READ:
-+		if (i2c_imx_isr_read(i2c_imx))
-+			break;
-+		i2c_imx->state = IMX_I2C_STATE_READ_CONTINUE;
-+		break;
-+
-+	case IMX_I2C_STATE_READ_CONTINUE:
-+		i2c_imx_isr_read_continue(i2c_imx);
-+		if (i2c_imx->msg_buf_idx == i2c_imx->msg->len) {
-+			i2c_imx->state = IMX_I2C_STATE_DONE;
-+			wake_up(&i2c_imx->queue);
-+		}
-+		break;
-+
-+	case IMX_I2C_STATE_READ_BLOCK_DATA:
-+		if (i2c_imx_isr_read(i2c_imx))
-+			break;
-+		i2c_imx->state = IMX_I2C_STATE_READ_BLOCK_DATA_LEN;
-+		break;
-+
-+	case IMX_I2C_STATE_READ_BLOCK_DATA_LEN:
-+		i2c_imx_isr_read_block_data_len(i2c_imx);
-+		i2c_imx->state = IMX_I2C_STATE_READ_CONTINUE;
-+		break;
-+
-+	case IMX_I2C_STATE_WRITE:
-+		if (i2c_imx_isr_write(i2c_imx))
-+			break;
-+		i2c_imx->state = IMX_I2C_STATE_DONE;
-+		wake_up(&i2c_imx->queue);
-+		break;
-+
-+	default:
-+		i2c_imx->i2csr = status;
-+		i2c_imx->state = IMX_I2C_STATE_FAILED;
-+		i2c_imx->isr_result = -EINVAL;
-+		wake_up(&i2c_imx->queue);
-+	}
- 
- 	return IRQ_HANDLED;
- }
-@@ -968,6 +1130,8 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
- 	struct imx_i2c_dma *dma = i2c_imx->dma;
+@@ -449,12 +449,13 @@ static int i2c_imx_dma_xfer(struct imx_i2c_struct *i2c_imx,
+ 	struct dma_async_tx_descriptor *txdesc;
  	struct device *dev = &i2c_imx->adapter.dev;
+ 	struct device *chan_dev = dma->chan_using->device->dev;
++	int result = 0;
  
-+	i2c_imx->state = IMX_I2C_STATE_DMA;
+ 	dma->dma_buf = dma_map_single(chan_dev, msgs->buf,
+ 					dma->dma_len, dma->dma_data_dir);
+ 	if (dma_mapping_error(chan_dev, dma->dma_buf)) {
+ 		dev_err(dev, "DMA mapping failed\n");
+-		goto err_map;
++		return -EINVAL;
+ 	}
+ 
+ 	txdesc = dmaengine_prep_slave_single(dma->chan_using, dma->dma_buf,
+@@ -462,27 +463,44 @@ static int i2c_imx_dma_xfer(struct imx_i2c_struct *i2c_imx,
+ 					DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
+ 	if (!txdesc) {
+ 		dev_err(dev, "Not able to get desc for DMA xfer\n");
+-		goto err_desc;
++		goto err_unmap;
+ 	}
+ 
+ 	reinit_completion(&dma->cmd_complete);
+ 	txdesc->callback = i2c_imx_dma_callback;
+ 	txdesc->callback_param = i2c_imx;
+-	if (dma_submit_error(dmaengine_submit(txdesc))) {
+-		dev_err(dev, "DMA submit failed\n");
+-		goto err_submit;
+-	}
+-
+-	dma_async_issue_pending(dma->chan_using);
+-	return 0;
++	if (!dma_submit_error(dmaengine_submit(txdesc)))
++		goto start;
+ 
+-err_submit:
++	dev_err(dev, "DMA submit failed\n");
+ 	dmaengine_terminate_sync(dma->chan_using);
+-err_desc:
++err_unmap:
+ 	dma_unmap_single(chan_dev, dma->dma_buf,
+-			dma->dma_len, dma->dma_data_dir);
+-err_map:
++			 dma->dma_len, dma->dma_data_dir);
+ 	return -EINVAL;
 +
- 	dma->chan_using = dma->chan_tx;
- 	dma->dma_transfer_dir = DMA_MEM_TO_DEV;
- 	dma->dma_data_dir = DMA_TO_DEVICE;
-@@ -1021,15 +1185,14 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
++start:
++	dma_async_issue_pending(dma->chan_using);
++
++	if (dma->dma_transfer_dir == DMA_MEM_TO_DEV) {
++		unsigned int temp;
++
++		temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
++		imx_i2c_write_reg(temp | I2CR_DMAEN, i2c_imx, IMX_I2C_I2CR);
++
++		/* The CPU must send the address byte to start the write. */
++		imx_i2c_write_reg(i2c_8bit_addr_from_msg(msgs), i2c_imx,
++				  IMX_I2C_I2DR);
++	}
++
++	if (!wait_for_completion_timeout(&dma->cmd_complete,
++					 msecs_to_jiffies(DMA_TIMEOUT)))
++		result = -ETIMEDOUT;
++
++	if (result)
++		dmaengine_terminate_sync(dma->chan_using);
++
++	return result;
  }
  
- static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
--				struct i2c_msg *msgs, bool atomic,
--				bool use_dma)
-+				struct i2c_msg *msgs, bool use_dma)
+ static void i2c_imx_dma_free(struct imx_i2c_struct *i2c_imx)
+@@ -1124,7 +1142,6 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
+ 					struct i2c_msg *msgs)
  {
  	int result;
+-	unsigned long time_left;
  	unsigned int temp = 0;
- 
- 	/* write slave address */
- 	imx_i2c_write_reg(i2c_8bit_addr_from_msg(msgs), i2c_imx, IMX_I2C_I2DR);
--	result = i2c_imx_trx_complete(i2c_imx, atomic);
-+	result = i2c_imx_trx_complete(i2c_imx, !use_dma);
- 	if (result)
- 		return result;
- 	result = i2c_imx_acked(i2c_imx);
-@@ -1067,7 +1230,9 @@ static int i2c_imx_dma_read(struct imx_i2c_struct *i2c_imx,
+ 	unsigned long orig_jiffies = jiffies;
  	struct imx_i2c_dma *dma = i2c_imx->dma;
- 	struct device *dev = &i2c_imx->adapter.dev;
- 
--	result = i2c_imx_prepare_read(i2c_imx, msgs, false, true);
-+	i2c_imx->state = IMX_I2C_STATE_DMA;
-+
-+	result = i2c_imx_prepare_read(i2c_imx, msgs, true);
+@@ -1140,23 +1157,6 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
  	if (result)
  		return result;
  
-@@ -1148,8 +1313,8 @@ static int i2c_imx_dma_read(struct imx_i2c_struct *i2c_imx,
- 	return 0;
- }
- 
--static int i2c_imx_write(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
--			 bool atomic)
-+static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
-+				struct i2c_msg *msgs)
+-	temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
+-	temp |= I2CR_DMAEN;
+-	imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
+-
+-	/*
+-	 * Write slave address.
+-	 * The first byte must be transmitted by the CPU.
+-	 */
+-	imx_i2c_write_reg(i2c_8bit_addr_from_msg(msgs), i2c_imx, IMX_I2C_I2DR);
+-	time_left = wait_for_completion_timeout(
+-				&i2c_imx->dma->cmd_complete,
+-				msecs_to_jiffies(DMA_TIMEOUT));
+-	if (time_left == 0) {
+-		dmaengine_terminate_sync(dma->chan_using);
+-		return -ETIMEDOUT;
+-	}
+-
+ 	/* Waiting for transfer complete. */
+ 	while (1) {
+ 		temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR);
+@@ -1224,7 +1224,6 @@ static int i2c_imx_dma_read(struct imx_i2c_struct *i2c_imx,
+ 			struct i2c_msg *msgs, bool is_lastmsg)
  {
- 	int i, result;
- 
-@@ -1158,7 +1323,7 @@ static int i2c_imx_write(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
- 
- 	/* write slave address */
- 	imx_i2c_write_reg(i2c_8bit_addr_from_msg(msgs), i2c_imx, IMX_I2C_I2DR);
--	result = i2c_imx_trx_complete(i2c_imx, atomic);
-+	result = i2c_imx_trx_complete(i2c_imx, true);
- 	if (result)
- 		return result;
- 	result = i2c_imx_acked(i2c_imx);
-@@ -1172,7 +1337,7 @@ static int i2c_imx_write(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
- 			"<%s> write byte: B%d=0x%X\n",
- 			__func__, i, msgs->buf[i]);
- 		imx_i2c_write_reg(msgs->buf[i], i2c_imx, IMX_I2C_I2DR);
--		result = i2c_imx_trx_complete(i2c_imx, atomic);
-+		result = i2c_imx_trx_complete(i2c_imx, true);
- 		if (result)
- 			return result;
- 		result = i2c_imx_acked(i2c_imx);
-@@ -1182,20 +1347,45 @@ static int i2c_imx_write(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
- 	return 0;
- }
- 
--static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs)
-+static int i2c_imx_write(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs)
- {
--	return i2c_imx_write(i2c_imx, msgs, true);
-+	dev_dbg(&i2c_imx->adapter.dev, "<%s> write slave address: addr=0x%x\n",
-+		__func__, i2c_8bit_addr_from_msg(msgs));
-+
-+	i2c_imx->state = IMX_I2C_STATE_WRITE;
-+	i2c_imx->msg = msgs;
-+	i2c_imx->msg_buf_idx = 0;
-+
-+	/*
-+	 * By writing the device address we start the state machine in the ISR.
-+	 * The ISR will report when it is done or when it fails.
-+	 */
-+	imx_i2c_write_reg(i2c_8bit_addr_from_msg(msgs), i2c_imx, IMX_I2C_I2DR);
-+	wait_event_timeout(i2c_imx->queue,
-+			   i2c_imx->state == IMX_I2C_STATE_DONE ||
-+			   i2c_imx->state == IMX_I2C_STATE_FAILED,
-+			   (msgs->len + 1) * HZ / 10);
-+	if (i2c_imx->state == IMX_I2C_STATE_FAILED) {
-+		dev_dbg(&i2c_imx->adapter.dev, "<%s> write failed with %d\n",
-+			__func__, i2c_imx->isr_result);
-+		return i2c_imx->isr_result;
-+	}
-+	if (i2c_imx->state != IMX_I2C_STATE_DONE) {
-+		dev_err(&i2c_imx->adapter.dev, "<%s> write timedout\n", __func__);
-+		return -ETIMEDOUT;
-+	}
-+	return 0;
- }
- 
--static int i2c_imx_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
--			bool is_lastmsg, bool atomic)
-+static int i2c_imx_atomic_read(struct imx_i2c_struct *i2c_imx,
-+			       struct i2c_msg *msgs, bool is_lastmsg)
- {
- 	int i, result;
+ 	int result;
+-	unsigned long time_left;
  	unsigned int temp;
- 	int block_data = msgs->flags & I2C_M_RECV_LEN;
- 	int block_err = 0;
- 
--	result = i2c_imx_prepare_read(i2c_imx, msgs, atomic, false);
-+	result = i2c_imx_prepare_read(i2c_imx, msgs, false);
+ 	unsigned long orig_jiffies = jiffies;
+ 	struct imx_i2c_dma *dma = i2c_imx->dma;
+@@ -1247,14 +1246,6 @@ static int i2c_imx_dma_read(struct imx_i2c_struct *i2c_imx,
  	if (result)
  		return result;
  
-@@ -1205,7 +1395,7 @@ static int i2c_imx_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
- 	for (i = 0; i < msgs->len; i++) {
- 		u8 len = 0;
- 
--		result = i2c_imx_trx_complete(i2c_imx, atomic);
-+		result = i2c_imx_trx_complete(i2c_imx, true);
- 		if (result)
- 			return result;
- 		/*
-@@ -1248,7 +1438,7 @@ static int i2c_imx_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
- 				temp &= ~(I2CR_MSTA | I2CR_MTX);
- 				imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
- 				if (!i2c_imx->stopped)
--					i2c_imx_bus_busy(i2c_imx, 0, atomic);
-+					i2c_imx_bus_busy(i2c_imx, 0, true);
- 			} else {
- 				/*
- 				 * For i2c master receiver repeat restart operation like:
-@@ -1279,10 +1469,46 @@ static int i2c_imx_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
- 	return block_err;
- }
- 
--static int i2c_imx_atomic_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
--			       bool is_lastmsg)
-+static int i2c_imx_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
-+			bool is_lastmsg)
- {
--	return i2c_imx_read(i2c_imx, msgs, is_lastmsg, true);
-+	int block_data = msgs->flags & I2C_M_RECV_LEN;
-+
-+	dev_dbg(&i2c_imx->adapter.dev,
-+		"<%s> write slave address: addr=0x%x\n",
-+		__func__, i2c_8bit_addr_from_msg(msgs));
-+
-+	i2c_imx->is_lastmsg = is_lastmsg;
-+
-+	if (block_data)
-+		i2c_imx->state = IMX_I2C_STATE_READ_BLOCK_DATA;
-+	else
-+		i2c_imx->state = IMX_I2C_STATE_READ;
-+	i2c_imx->msg = msgs;
-+	i2c_imx->msg_buf_idx = 0;
-+
-+	/*
-+	 * By writing the device address we start the state machine in the ISR.
-+	 * The ISR will report when it is done or when it fails.
-+	 */
-+	imx_i2c_write_reg(i2c_8bit_addr_from_msg(msgs), i2c_imx, IMX_I2C_I2DR);
-+	wait_event_timeout(i2c_imx->queue,
-+			   i2c_imx->state == IMX_I2C_STATE_DONE ||
-+			   i2c_imx->state == IMX_I2C_STATE_FAILED,
-+			   (msgs->len + 1) * HZ / 10);
-+	if (i2c_imx->state == IMX_I2C_STATE_FAILED) {
-+		dev_dbg(&i2c_imx->adapter.dev, "<%s> read failed with %d\n",
-+			__func__, i2c_imx->isr_result);
-+		return i2c_imx->isr_result;
-+	}
-+	if (i2c_imx->state != IMX_I2C_STATE_DONE) {
-+		dev_err(&i2c_imx->adapter.dev, "<%s> read timedout\n", __func__);
-+		return -ETIMEDOUT;
-+	}
-+	if (!i2c_imx->stopped)
-+		return i2c_imx_bus_busy(i2c_imx, 0, false);
-+
-+	return 0;
- }
- 
- static int i2c_imx_xfer_common(struct i2c_adapter *adapter,
-@@ -1358,14 +1584,14 @@ static int i2c_imx_xfer_common(struct i2c_adapter *adapter,
- 			else if (use_dma && !block_data)
- 				result = i2c_imx_dma_read(i2c_imx, &msgs[i], is_lastmsg);
- 			else
--				result = i2c_imx_read(i2c_imx, &msgs[i], is_lastmsg, false);
-+				result = i2c_imx_read(i2c_imx, &msgs[i], is_lastmsg);
- 		} else {
- 			if (atomic)
- 				result = i2c_imx_atomic_write(i2c_imx, &msgs[i]);
- 			else if (use_dma)
- 				result = i2c_imx_dma_write(i2c_imx, &msgs[i]);
- 			else
--				result = i2c_imx_write(i2c_imx, &msgs[i], false);
-+				result = i2c_imx_write(i2c_imx, &msgs[i]);
- 		}
- 		if (result)
- 			goto fail0;
+-	time_left = wait_for_completion_timeout(
+-				&i2c_imx->dma->cmd_complete,
+-				msecs_to_jiffies(DMA_TIMEOUT));
+-	if (time_left == 0) {
+-		dmaengine_terminate_sync(dma->chan_using);
+-		return -ETIMEDOUT;
+-	}
+-
+ 	/* waiting for transfer complete. */
+ 	while (1) {
+ 		temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR);
 -- 
 2.53.0
 
