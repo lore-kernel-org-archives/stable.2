@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797805340;
-	b=oUUC1Jq5QjmQQyyWyy0xlsfyTKlevvfadSzLGG2eVy4FMioa2WMfMv6euOsDOQko2JaA
-	 MTP9pmugTKqj9MT29hMxtJYUbMj4JXJnWMQ1AOcqo7TI0w2DK+8h78SY7ZenCq6vyCm/v
-	 0HB8AnEsv2xNLzHsZA27z6wOkJRRL3usU60mrEAr7HDM5ktg2D/CuqMZQX4lSuRR/YRfI
-	 f+eqytTAdJpBijGomNGfDo5j/vwRxOqlw4bbBGulpfjT6dGUS4vxi+9f9zD6hqkXve7vC
-	 HV2gn17WzI8Un/+rvYaFQuhRx7HOuHsFfIskH/lL4mXs/OTPBILMjEgEShpKCV+gI0g==
+	t=1797806461;
+	b=hguQ2aPgUAXhRFOJiyjNHyGkjZ8S4AtxnZnmSE1Fy+5ajYZV6R5zt7tlvlfTD6HyWD1g
+	 afcA8VBtCm3SiGHHpEALMvtJH2rdL/sJr/40j5PRemzIUyXGacSEAMoV19MHuipuqLQ2L
+	 IlHJnViq8QuP66jgXSjdwzMek0aiVUQBUrlzWKBoyUhzMPHtoyDjV5hhmuZ5vqLs7Y5HH
+	 jgaZYt0z8GBPnzTPJuQ25y8T8JaKfuC+KHZ5J2Fw74NBJjhxFEV5W1CtXMpMmlbTzsQb0
+	 Ovlk3+zUN+9INAFHDe83THOiVSqo4vbvTDLGzdD4QXwItmyd8wiWr5Fs4oIAqzXTeoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797805340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806461;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cZlDnQ2Xsdbh7OHqzVoqjfXW30492c+35I7iE33ezMs=;
-	b=5MxjrjXOMGjoJXhT6xFA1SwITUnT4pQHAd657Hn2glYZtXZm9iZ9ce7jXEGViMJs3YvR
-	 UsT17YJWkjQjNNXR8WUCQL6j4eMnCA67I1RgyNgdwhBNSA1hkeIyUnsHaOgfwcVbd3Dyq
-	 QYsU2+iOA/ppenEwukPkLlAMp8kMsWMmJORmxskIzIFxbIK7xgJspFwZyyAupLNirkj93
-	 ZaKegGwn+uhezVl6O4C6uM/9d/easDNX/g0cjQDXG2WlRqhpKzNG3YOfD9HN6cSPAJ2+l
-	 10jgtbs0F9biczaMnZIiIR6DAjTFT2n5/4DzNtoXPlQrEW/wyH7/c8Oz45ceOxXavDA==
+	bh=sgj0zXP9lQus+yZnqaLm3GpSgqULZwwvv8/H5fQjBwM=;
+	b=OUYUp9gs47Ep8zDjsZOd/ykERMzdyK9uN2hDvbe9OZdol5mZC8vHstS88jF+l4uOvmTs
+	 Hbpaut8q+hmNeJG8OD82/xCmVLq99y68eMDllJ8YVv4mfr6yQBX+4gLEAJA2WlVbqpJXU
+	 xmJdDOUMJwVEV31Va5ZbGgklzAljutqHLFtFsmCkzkFBSO22c8GHTrnrlu2hje28avhLP
+	 AryUPv1i0ckU6hVqX2M91gdVz+MgjVTLysZ9y9qDfqTEgY4zSjlftF8Fh9S8xHMumVCCq
+	 FoeF4vyZ3P1jMCXY1ouNXLCNYh6d/8GuoPFeYl+bCR8jDtjHF7Jn7N/x8Ztcfl0MPuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/u5S3Yi";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hr5Rjwvw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21C0606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 22:22:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3180C606A68B
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 22:41:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/u5S3Yi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB4241F000D9;
-	Sun, 20 Dec 2026 22:22:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hr5Rjwvw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB4EF1F000D9;
+	Sun, 20 Dec 2026 22:40:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797805339;
-	bh=cZlDnQ2Xsdbh7OHqzVoqjfXW30492c+35I7iE33ezMs=;
+	s=k20260515; t=1797806460;
+	bh=sgj0zXP9lQus+yZnqaLm3GpSgqULZwwvv8/H5fQjBwM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F/u5S3Yiqlof1vYzowBQOUX7hn3pRgo1ZnqGedI+w70EUDVRQHQseXeMF6100L4zg
-	 LudQAyZqMfraj03yIrUz/38dj/NxjviwFfd0CUTGkzdUpUFNTuTKBucNNQqdeuj4iM
-	 0fDKowIlQk9kZkW92MB72OVqoGIuEw2r65Ft7SUHe+Uv8XAkVQC9+H/ikvheLTR3ol
-	 3aRjBuu+z4bAm4mmh2XXz7KILLcCHwjnscni6x/aHGmKG9P9jzD1xzvOW4piHWZS03
-	 mk+07UOL/rxXcs1sIWmAsSw6kMInMAwT74cvFiP3Ys+KIcPJmCiEMEVW2RkK3B7YzD
-	 k0ytiG4aSG8aw==
+	b=hr5RjwvwBx8yOqA2pinqm6vYZPAi7qNPGM0dNFiI3fAjIfhVMkJilsggiok7mhX78
+	 q67DyZTBOFVyJNKEU26QWvEvtDqFxej4VemxFbhsypuMZrpiNUpHNEDj1aJVbh1Qyo
+	 bJlUUZGyq/kJawLOwED7lC0Y+zO7RfBbCPOoDcjctuk6SmEN3ZxKxMm2exqOH+nYMp
+	 sTjVeUuyBMn2K3DwAmmMYwGAlv/LAdWu8EeR1xxoEVK1zhpEOm9Iyz3+g/qSU1u5O5
+	 hZThgnnBmPW6cvqKeiyW04scf+LTgqwZn5+X8csnJd2o/kOQzFxSmPhc8vCeBaoETr
+	 CzW8gQtUfDI6w==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Chris Mason <mason@kernel.org>,
@@ -46,12 +46,12 @@ Cc: Chris Mason <mason@kernel.org>,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] mptcp: close a subflow reset for a bad mapping
-Date: Sun, 20 Dec 2026 17:22:17 -0500
-Message-ID: <20261220222156.2504844-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] mptcp: close a subflow reset for a bad mapping
+Date: Sun, 20 Dec 2026 17:40:58 -0500
+Message-ID: <20261220224036.2669801-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122018-coasting-wafer-59f6@gregkh>
-References: <2026122018-coasting-wafer-59f6@gregkh>
+In-Reply-To: <2026122018-gondola-flying-4da7@gregkh>
+References: <2026122018-gondola-flying-4da7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,17 +103,17 @@ Reviewed-by: Geliang Tang <geliang@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-5-60e7d20d3bb6@kernel.org
 Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Adjusted context for the shorter mptcp_try_fallback() signature and existing tcp_send_active_reset() path. ]
+[ sashal: Adjusted only the patch context to match the existing subflow reset code. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  net/mptcp/subflow.c | 5 +++--
  1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 13e581a176de8..a4b605309e570 100644
+index 444766e62abca..566a52564b2d8 100644
 --- a/net/mptcp/subflow.c
 +++ b/net/mptcp/subflow.c
-@@ -1463,8 +1463,8 @@ static bool subflow_check_data_avail(struct sock *ssk)
+@@ -1373,8 +1373,8 @@ static bool subflow_check_data_avail(struct sock *ssk)
  		}
  
  		if (!mptcp_try_fallback(ssk)) {
@@ -124,10 +124,10 @@ index 13e581a176de8..a4b605309e570 100644
  			 */
  			subflow->reset_transient = 0;
  			subflow->reset_reason = MPTCP_RST_EMPTCP;
-@@ -1476,6 +1476,7 @@ static bool subflow_check_data_avail(struct sock *ssk)
+@@ -1386,6 +1386,7 @@ static bool subflow_check_data_avail(struct sock *ssk)
  				sk_eat_skb(ssk, skb);
  			tcp_send_active_reset(ssk, GFP_ATOMIC);
- 			WRITE_ONCE(subflow->data_avail, false);
+ 			WRITE_ONCE(subflow->data_avail, MPTCP_SUBFLOW_NODATA);
 +			subflow_sched_work_if_closed(msk, ssk);
  			return false;
  		}
