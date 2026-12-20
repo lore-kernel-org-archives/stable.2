@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797793003;
-	b=4UFBWPsZihS7Wt07ICWJXsWffuibtqPFn9mVf85xfkBOvLu2G6fyDpqCAWt2nEktd7yZ
-	 KdN+6xOik2z8w6NX5gROUuwEhDM56q+9Ddph3n2G9YKpV1YpXgvuzOGpbrO3xFKhB7eZ/
-	 +n6YfnjaaZOQ37OeFgHX+48Nz4ZfYQVLkdLAeHUnsEPXVficTSH0Bnx11eMFuwI439kZq
-	 TUgdJ4f96UbtMjD7FQ2rPy02g5wlGZGtWVA99RigDn7bMltNNcR4nlVBzIQ3tfL09ESC8
-	 0+PdcLxNCGuNw9GyYbF58MRJIihnTxuLauSTuIDc9aW7nx1nPcKGlsPX7WCM/osGQXA==
+	b=PCVCb/bCphuayohlJdY0AOduJDxD4+fqd37tyyeNasEkwOaZjQwtZqcktyH39706Lnzw
+	 Zt0wkla78pVLQoTDxz6VbIEsr2Crzdl3Qh2n0C8ved/XxRM+cOM4DeEDeDngOmJ0HYCZF
+	 6H+ESiy5s8PykTAOXZ5/NRz39/t5Xs5tilz+2YyxsMyrFBhkWMI6iJx6lHuMj+ExloJp5
+	 M1Mb1vnzNTz94D5hxnFoNWaNiIBpQBAg7YYpLDT/btZ4ZRe6QQCcRY2sejLDXFsR+E8A2
+	 BVn37+p70UqL8Svj3Jh3qekfnYQ1lAxhAbpFvEoGFe3CJMBrCsr1BdAVhjPPkV6QHgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797793003;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VnkccsuIEAi92OTwN7tXwxYki9nOALn45/lCI8Zg2z0=;
-	b=pk2/xBofQJhTPInNDKbuf/yQuwc0aB6Cj1ASheO5VTTkY8X2SF1qcqQ81w5yt4ug6X4E
-	 jMDdVjZVHXLEbK/wYi2vekVsMSllLj81p0PQVhMAicnz2tmwaecQwmFwG2RPVqIFrj3dP
-	 RF7MLLLh1vWPz6rqo+gaYBLZRlkmOFHJ2/JQg/82bvVc1Fqh8qtmqGXBhipa0zwqIQazK
-	 nhfO3puXGMp9jUsOH5nRzDsORX/6nisMifEMBPEs3C/uGA2Xix6OEuHCZzfO2iZEUuR5h
-	 eYUSddtMKYh32qn42fNn2Dws3tBHNNo6VdsHJASE4aRokMdOQ7vJ8IVjeVGqCyTiVpw==
+	bh=BdfgPfzmF6C5tObgRuRVVf3YCzx/5p4dKrvYK7VcJks=;
+	b=TACU3U/0G87P4QW+17dpZWS7Cm8oWBG3A1JOoRKc4DU0oEk0bF14UVJod7viJvpynKZA
+	 wQylRKpRQukwrb1tQ75QSdD1dVWsoNebF3saJysZYuN15s84dAIifngkF6xB4KgyqUwy7
+	 wnP0tfOcCtr8wVabCqnxbiWtbi1sXm1mKC7kCfYPMVyqEhXYMxr5wKBAHX2Jj1rZAxRDJ
+	 HacrZliBHDtpBiXqOZcHFAtgHw7XMNmpa7YzBqdDSMgZ8qBvLqjs88GcrUoA5vSfr4oQO
+	 AsuqBg5aYI2heWvmv38qzO0f3+RMp5r06ean662e7mb7XGVFbwMElMWpHVdfTkoq6wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5aAa+C4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEpqWYEl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B424606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA475606A31A
 	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 18:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5aAa+C4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A34C1F000D9;
-	Sun, 20 Dec 2026 18:56:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEpqWYEl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259651F000DB;
+	Sun, 20 Dec 2026 18:56:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797793002;
-	bh=VnkccsuIEAi92OTwN7tXwxYki9nOALn45/lCI8Zg2z0=;
+	s=k20260515; t=1797793003;
+	bh=BdfgPfzmF6C5tObgRuRVVf3YCzx/5p4dKrvYK7VcJks=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a5aAa+C411ugcvB3F5LVPxXa2tnYXF0ryXIeBwWk5u+jjcSeHG0MTFQMeiiq3/JAa
-	 sTnM9YJji174PFYASOKAIDtkHXuk1q21X2CLWNhBtcduwyHy44ZQIFK+Qc5gIEHiQU
-	 har9U58eh2DbuLAukMViHjOTVpt6sdq7hwL+i3CJ2Hhxw7ShJIxPMNAQZxZ3bIlJ2Y
-	 eKHfOU7ox589F46w9B8lK8YueHfFufcXoKc1dG3hTq7KjoiA0KHTZ+zvcTbyxiDZB3
-	 hAWTsQNTHANXgBBYmiZMlklMW3Useiocjtt3i3/NILSX84lEuxYhqhc4z7zsbgNIRi
-	 Umu58Nh5fDGwg==
+	b=iEpqWYEldXQfkZVyM7RRuwA2l8Vm5e75Tu2vKMawMbBLMVYg5nJYwqNu3iISQkAJk
+	 +Vn4THIT4FyC8mV14tfzPcSeDrrH5Upk/+cP5w3bmH8/dRIh5maV9LJm8epsgm71De
+	 dhQjTiO8FwQrabNY91/6EaektZ6jrNpaLMzrKGeeS++cJG1PKC02cuwGL+7DJs5Agy
+	 7Z/boBfP//O0HJusFrUcBgGDhNuvzdmJT4juGZ5EeyD0yjxS54JvjeMIMeXLOdSybX
+	 vzQ6EOWDYDdrW8tol9DTgsJ2PkOqh7ibeXCUxl/sB06xXZp/yr2AKMjSEz8PkVwh7C
+	 b04c6AX50ubsQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Mehmet Fide <mehmet.fide@screeningeagle.com>,
 	Frank Li <Frank.Li@nxp.com>,
 	Andi Shyti <andi.shyti@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 1/2] i2c: imx: wait for a DMA transfer in one helper
-Date: Sun, 20 Dec 2026 13:56:40 -0500
-Message-ID: <20261220185635.134826-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y 2/2] i2c: imx: unmap the DMA buffer when a transfer is terminated
+Date: Sun, 20 Dec 2026 13:56:41 -0500
+Message-ID: <20261220185635.134826-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122012-utensil-exert-d9e1@gregkh>
+In-Reply-To: <20261220185635.134826-1-sashal@kernel.org>
 References: <2026122012-utensil-exert-d9e1@gregkh>
+ <20261220185635.134826-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,98 +65,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-[ Upstream commit 2c5dc3ef342c1c41b5a4d1f95f6858c7f13fcd1a ]
+[ Upstream commit 603d50c9660e3a1ea29c97183c4ea48e1582ac73 ]
 
-The DMA read and the DMA write wait for the completion of their
-transfer in the same way and terminate it on a timeout. Move this into
-i2c_imx_dma_wait(). No functional change.
+The buffer of a DMA transfer is unmapped in the DMA completion callback
+only. When the wait for the completion times out the transfer is
+terminated, the callback does not run and the mapping is never released.
 
+Unmap the buffer in i2c_imx_dma_wait(), after the transfer has completed
+or has been terminated.
+
+Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
+Requires: 2c5dc3ef342c ("i2c: imx: wait for a DMA transfer in one helper")
 Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Cc: <stable@vger.kernel.org> # v3.19+
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261208181036.1795541-3-mehmet.fide@gmail.com
-Stable-dep-of: 603d50c9660e ("i2c: imx: unmap the DMA buffer when a transfer is terminated")
+Link: https://patch.msgid.link/20261208181036.1795541-4-mehmet.fide@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/i2c/busses/i2c-imx.c | 37 ++++++++++++++++++++----------------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+ drivers/i2c/busses/i2c-imx.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index 6d1e7f0fc5820..6b2dd0706a46f 100644
+index 6b2dd0706a46f..ba31d3866abca 100644
 --- a/drivers/i2c/busses/i2c-imx.c
 +++ b/drivers/i2c/busses/i2c-imx.c
-@@ -474,6 +474,21 @@ static void i2c_imx_dma_callback(void *arg)
+@@ -469,8 +469,6 @@ static void i2c_imx_dma_callback(void *arg)
+ 	struct imx_i2c_struct *i2c_imx = (struct imx_i2c_struct *)arg;
+ 	struct imx_i2c_dma *dma = i2c_imx->dma;
+ 
+-	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
+-			dma->dma_len, dma->dma_data_dir);
  	complete(&dma->cmd_complete);
  }
  
-+static int i2c_imx_dma_wait(struct imx_i2c_struct *i2c_imx)
-+{
-+	struct imx_i2c_dma *dma = i2c_imx->dma;
-+	int result = 0;
-+
-+	if (!wait_for_completion_timeout(&dma->cmd_complete,
-+					 msecs_to_jiffies(DMA_TIMEOUT)))
-+		result = -ETIMEDOUT;
-+
-+	if (result)
-+		dmaengine_terminate_sync(dma->chan_using);
-+
-+	return result;
-+}
-+
- static int i2c_imx_dma_xfer(struct imx_i2c_struct *i2c_imx,
- 					struct i2c_msg *msgs)
- {
-@@ -1176,7 +1191,6 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
- 					struct i2c_msg *msgs)
- {
- 	int result;
--	unsigned long time_left;
- 	unsigned int temp = 0;
- 	unsigned long orig_jiffies = jiffies;
- 	struct imx_i2c_dma *dma = i2c_imx->dma;
-@@ -1201,13 +1215,9 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
- 	 * The first byte must be transmitted by the CPU.
- 	 */
- 	imx_i2c_write_reg(i2c_8bit_addr_from_msg(msgs), i2c_imx, IMX_I2C_I2DR);
--	time_left = wait_for_completion_timeout(
--				&i2c_imx->dma->cmd_complete,
--				msecs_to_jiffies(DMA_TIMEOUT));
--	if (time_left == 0) {
--		dmaengine_terminate_sync(dma->chan_using);
--		return -ETIMEDOUT;
--	}
-+	result = i2c_imx_dma_wait(i2c_imx);
-+	if (result)
-+		return result;
+@@ -485,6 +483,8 @@ static int i2c_imx_dma_wait(struct imx_i2c_struct *i2c_imx)
  
- 	/* Waiting for transfer complete. */
- 	while (1) {
-@@ -1276,7 +1286,6 @@ static int i2c_imx_dma_read(struct imx_i2c_struct *i2c_imx,
- 			struct i2c_msg *msgs, bool is_lastmsg)
- {
- 	int result;
--	unsigned long time_left;
- 	unsigned int temp;
- 	unsigned long orig_jiffies = jiffies;
- 	struct imx_i2c_dma *dma = i2c_imx->dma;
-@@ -1299,13 +1308,9 @@ static int i2c_imx_dma_read(struct imx_i2c_struct *i2c_imx,
  	if (result)
- 		return result;
+ 		dmaengine_terminate_sync(dma->chan_using);
++	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
++			 dma->dma_len, dma->dma_data_dir);
  
--	time_left = wait_for_completion_timeout(
--				&i2c_imx->dma->cmd_complete,
--				msecs_to_jiffies(DMA_TIMEOUT));
--	if (time_left == 0) {
--		dmaengine_terminate_sync(dma->chan_using);
--		return -ETIMEDOUT;
--	}
-+	result = i2c_imx_dma_wait(i2c_imx);
-+	if (result)
-+		return result;
- 
- 	/* waiting for transfer complete. */
- 	while (1) {
+ 	return result;
+ }
 -- 
 2.53.0
 
