@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733146;
-	b=uQ7zGxvarYbiH/4ElM7jelHLhWz0OV56VnIoBK+hknAIGAyPiWNXif0VfPF0SGQm2J3O
-	 d2sI1K/CRvqlDk8fv3bQpK0rUa97O7eMjSWZ7XL19q5ET9srvniEKJ/Ex1y1w9WBjZTmy
-	 zwcr+UHhY2CavbeZjE6nRQSkdejQ4vYO1aw/dQLBRrh2FZavIYjB7gKAgWkdY5jJZqJsV
-	 JKeD5rulqwbqkxoYwX361Amg+Go6EQFialbgBF50h9t30GaICLpdqyJnbt69VDCUPM/fP
-	 4yHisF5biFde1fpKCSm1mkkhiSiTEyUBCLi0+Hj5VwxLrsFi0vHFlIcQBiTAIc50yzw==
+	t=1797733147;
+	b=hVkJnEK/WLCn75UCX4Ux4KWYyX9WmgPC5pBvU1Dv73trvFdxha/ThGs+YhT6zptc4zo9
+	 779pDnAX1TIU/Y7WX/3ZOscHlBnpnpSn0P0ZXFrRIOmC223l0hFP9b1sGptDpzQjZnsGT
+	 +rVDy8arYC3st4F+tZa8qhL6X7SX5G8+0V+VjJQ3Oy9RBRlXIF6mFGJ8Lk2UkUinPyk31
+	 y0tFVTYTyasquRlkWUAFOU24o36/DjyNwWSbCVF1VwLpQj5cYZyP20w5TbYqvUzT18UpE
+	 hjCeMtxTlVL7vyUgy08gkVLutiiIGsV5RRYiOb/h3nI2oJcTvQWj3ZXiy6GWtMpb6eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797733147;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tQCG2NaR6JFIqSXXmeiOebj8sF/fdDnW7DxC4jdFl9Y=;
-	b=J2jSq3J8yEueJvIcpYajCVePKyjp4cGo43/6Eo/Qvy7PysuOE79fltQY8zvEjqQDFcWp
-	 zGly4ZWxLrqESCdnZ3jc/ezdG+HQ/mddwulVTNKcNbqARbiwXldE4LMK4trtqdsBG3svg
-	 tByUnixIV1tqiJbsroBVBWu3WKEsMahopsEc86Q6A70wciHDld9zr4ThHfXtduLnw3Mq2
-	 8SKusLCbqlxZ8A/D5ElavLx/Io4xkQ2UcN8XqpiULrb7oRe4sH0EI0PLnIhzgypnDS2Fn
-	 dMtlyAadQty5eOEytH0zNE2Hm7HFk0tYFdiEVDC2dxq8i5aOvvRyz/dT/uZyUhhzeKg==
+	bh=nPuD2n4hcTMo5IbWiSJC+CF6FiLRLElWr4noO+slcWI=;
+	b=Wl/o8mweBikTx7XoVJ5hFqM5ETgF5Arj5FvYjsNE6PaTmKCcxBiyOFH2MWhQO8OVVUzh
+	 TSqu9cpFolKJhwb5HBtc1pl+vgcs8c/JG2Lv89I+VSo0UJ2+Bj+D3uYar7kU31QDMDmY1
+	 yMCshpRXejGyHz1bmBfVfJXxlQ2ZH1PP/jyhKieTx0hJZNdzY9ButNiMDn+uSKnQC2DSE
+	 UEpciQ5V3ZLOscL3vzteGWBK8+Tlrpnl7optV6hdfAkIBoVsvlA1g5kfigEWYaDYl12Rq
+	 QftFNVbi6bTCWYDXuw7G9v2zIycivaPH28ptF0MZQLkWWxwndn24Dyu36tXs9tvzEXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewjQaVCk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2a24jgl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E9B606A337;
-	Sun, 20 Dec 2026 02:19:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E3D606A339;
+	Sun, 20 Dec 2026 02:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewjQaVCk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33C361F000DA;
-	Sun, 20 Dec 2026 02:19:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2a24jgl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60571F000DB;
+	Sun, 20 Dec 2026 02:19:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733145;
-	bh=tQCG2NaR6JFIqSXXmeiOebj8sF/fdDnW7DxC4jdFl9Y=;
+	s=k20260515; t=1797733147;
+	bh=nPuD2n4hcTMo5IbWiSJC+CF6FiLRLElWr4noO+slcWI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ewjQaVCkWPdNvHSAWG2zi7YmjMfuJIkmSCuUoSwKCcyCoFp2Ch2p2ZmYdDerDJRnZ
-	 35trF8fVkZh5WowGl8fhP78njuB8B/wzFHlxlyxZFjgSxGTTc0dVPwUN056pbLuxLA
-	 6+CEjEBHy9BETqgMQ/M0zYr7omnF5fRB46uGZmtB6w8fJmqrT3q6fMduyrtSg/+g2n
-	 U8Os6icqbvwMFxIraK1bUkJ98tYd6ovV72B9NRcQbkHCBvoytxv4/tGqUzBxlISENz
-	 +luDB5q+B1f4FEdodPrtAFqTwmZ101ViH9N9ak6UkT20XXOgaKZdueSpjtXRdd8+yz
-	 cYHnojrN8fYxg==
+	b=C2a24jgl1vJtg4Ewmcqk2KFQ5KDZIIFDFSr3trZkdCVu7coNEgooKGNefHksO9jOo
+	 FGGkFfDxdCvkyy8z0x5VXPynudp+3sXrcrKYz/lMKd36aet6KSFBrxc3RFn+5EOCoN
+	 vq8hmuOmALvviNPcBoN4aZawyuzIGRmousIGUjBRDOzIrSjHeDi6W7FT6sNcvBFHmu
+	 4141sjAjWb9a9CV4SktST/Hbo1NpCu+ooqLRbU8OdZPdUzNV7nJzA1i1iBFYNxWPqa
+	 1KsH+4QUJjrw1f0rXKllQ5ioiUFqJK9C9fsO2i4z5CENa8k98AOUFfvaafunqHXMt8
+	 LZ23neQqO7fGg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
 	io-uring@vger.kernel.org,
 	gregkh@linuxfoundation.org,
 	Jens Axboe <axboe@kernel.dk>
-Subject: Re: [PATCH 6.12.y 1/1] io_uring/waitid: return -EAGAIN for a non-blocking pidfd
-Date: Sat, 19 Dec 2026 21:18:32 -0500
-Message-ID: <2026-12-19-1-daily-reply-0019@kernel.org>
+Subject: Re: [PATCH 6.18.y 0/7] io_uring fixes for 6.18-stable
+Date: Sat, 19 Dec 2026 21:18:34 -0500
+Message-ID: <2026-12-19-1-daily-reply-0021@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218164734.4152225-2-axboe@kernel.dk>
-References: <20261218164734.4152225-2-axboe@kernel.dk>
+In-Reply-To: <20261218165821.1683067-1-axboe@kernel.dk>
+References: <20261218165821.1683067-1-axboe@kernel.dk>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,14 +62,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 04:47:34PM +0000, Jens Axboe wrote:
-> Commit c82621eb2c9a00b514a459951609e04843d467bb upstream.
->
-> IORING_OP_WAITID on a pidfd opened with PIDFD_NONBLOCK completes at
-> once with res 0 and an all-zero siginfo when the child has not changed
-> state, although WNOHANG was not requested.
+On Fri, Dec 18, 2026 at 04:58:14PM +0000, Jens Axboe wrote:
+> Here are 7 io_uring patches for 6.18-stable, all older mainline commits
+> that 6.18 is missing:
 
-Queued for 6.12, thanks.
+Queued the series for 6.18, thanks.
 
 -- 
 Thanks,
