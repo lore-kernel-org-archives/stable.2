@@ -1,63 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797756451;
-	b=ytJYyb5ICSDJ4nKq9dbaYfCnBO4uUD/CimHkiL7TSKXBiESy6tueKhjosBPZKFLZ+BKF
-	 cd50VBKNOx6YVRcm1Gn77UnerOfTaOJHy+wPu2cy1zIX8FHy5tXkkvK5i6K/4Cf5Hbjjh
-	 mhaZIrq16GDiuRaxzF8AQ9NlwLjIWN5OFnGxcmKW0WmFgF7+GAYzTHsDQQSuMqIhlRQt7
-	 lIMy0ogiJyNNPlKKpw3ngH1Eughg6Xd3KQKZq9KrKmaXtVq7JUZTIRtCIaCI1rBIOGo+n
-	 9GWND6eE97vzgNBQnPGgZI2I7LtEKQrQhhghVOBmcUfUIV8yZ1dKOMLqPxljujfOnAQ==
+	t=1797756492;
+	b=ZGHHNHMaNQJXl4Dp4bSKYucD3B1OIb9m7t7CAABgZKhQEJhFsjeOPBR12JqIF4mfrJiB
+	 9hIw+zTUEAOAgJ1EhJTvz70RvSeVVf9HHSpVH86FbcGUiHI/BYirWSb62Mnqw4ZW9plJp
+	 UV+6WENnUxEqZk/xmQBFZQFZVbfZQzo8eRPr9/C3EBUdd1rmlsEDdbtC/rM/9P3JG2fxT
+	 7GOBIV2cwJCphunu/ulSIe4eXvLwwGSeNZduhnOGaj5QktGTRezwsNmlVS0Cdqq3bWkh8
+	 W/RXpDe+S9uE7XWSlE5krwG/RNLiqD885uNVgfzZRxymS8xPEIgsW574HudzzWPWkCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797756451;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=1mvb4dbmjIXsoF/RjkHHtd++aOQtZrYtNGApmKCACp0=;
-	b=pE5O+C3j0+CPh/MtanrB25Stz+P+CFhoT9PwbzkHAvGt10l2+pT+M8BdEvejzTMhSaYG
-	 5HLVXEBjTqVpvxUfiLpXw7Xh7mhVbG4VSNJt5Qu9luBUD83foyEo9o4QVhXKR+DUSPFiy
-	 CG8NT4wquqxYM2EeU7tfBMAp8MG//6Wb/T3DCJhiaheyryNrHoP57CqMdp2tgzehGcuPN
-	 Tl3KqOJJoVmDhoaEjGwtkKs0BcDuhTFlgBTUagEXBoznt+qCruTN4cDJw4WTxuEhzWwnM
-	 pCkTKvJ8YQjjQe+UBUy9PDpI+a1Cgj9dtV4BjygjwHZ/fj9BLl/8AqOTRatMvcF699Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756492;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+3qxHVuJ8m2okWrdXEMLFB8gVgHVCxjJyQzMp1Ay0SU=;
+	b=2SyZggmu7hpbBoYQBk/XpvvVWsitEKFWIRP40TE6lS1DPj2f0O5QZhsPNp2aOMNh2wN9
+	 9p0t3N+9wlnM7jL9xgUomEPosoXmh4k9wdcrXAHQnj6DNTE7G/tsMozF7PhT+3K//Roa/
+	 00l4mVAYj2nPcFMFUeWT0Sq0Jrlrb8VQZ2BIUwxiyVAKj2PkcTgPTa7wrxQHtlDT1BP5O
+	 aiAfOKT3cCScqA7/qs0XKtvpMih+D4jT0VtkjRGrGYDCWIomeHKENkJvT8npkLj74xMf2
+	 fBjebzXOPr38noxcmkFRFUlpc84HsPs+dHVWUXLZOZFIIfilM4qwvRhDuZPv1frr7dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KiyIxxcJ;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cbeoYIlQ;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B3D4606A31A;
-	Sun, 20 Dec 2026 08:47:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B3D4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89D2606A32F
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 08:48:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E89D2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KiyIxxcJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1m
-	vb4dbmjIXsoF/RjkHHtd++aOQtZrYtNGApmKCACp0=; b=KiyIxxcJbOgivCFEhl
-	mR3EUsuDehFoTLCKzRJ/ewOky++MH8YAmSl3nFWHVL3BhqjYyZ73I8DTYjAAOaht
-	M+P5aPRHYddL+fTWII5SnX3Cu39AOHS6ad3ZuaeHgsbHk4KcTbJhqr+5sko2PI1v
-	MaPZWr1DAi8PsqE4wrpGezqbc=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDnxhL5lSdrFrAIQA--.2474S2;
-	Sun, 20 Dec 2026 16:46:50 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cbeoYIlQ
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab58f2d41so400310eec.0
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 00:48:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797756491; x=1798361291; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+3qxHVuJ8m2okWrdXEMLFB8gVgHVCxjJyQzMp1Ay0SU=;
+        b=cbeoYIlQd2TqnIq21aucHaypQwZaOqivySKRLmDwIAPHsF4/EzxjATKVTpDn8YigHk
+         cEInsYFVxlDqTvi565e0nUBCRWhp6IwP7RrVQczlpU/ArH3EVrOnrQUiRG5HN2NREtsB
+         6bJ6KYd1bMlwGxPxt7RImfemMdpibtkucP/WegvxqVNrg0Ked3k1DNHYSylNF4Rqq6gY
+         oaMi8BzwCHh3DbHAaqtZ3jvr8nuGxEU8jIQCcv7Y6HLKofSjKzgeQqwfcIajb5vVGAtg
+         szYj31D+QONfCt0wdkSFeye7Yo7Zh1HEJ7JCbp617UC9u7IN5jQjfSjIQMAfErGo50yu
+         QkPQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797756491; x=1798361291;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+3qxHVuJ8m2okWrdXEMLFB8gVgHVCxjJyQzMp1Ay0SU=;
+        b=VhBDBbG/sRHTykmR0CSWk1blC6R5ibLl6uX4fmnjb8b7aBe8pI47Cjce4jkBdlw58s
+         eNpjJo0csEza6DSNqArky8oJo/VklFk2KtnVXIMwDybpNKRf5s10rdLjwwtQC7Kmsrib
+         o2m/kaghZbEAIavOpaVhd7UeVw/wky9jwfyy5QETDJehG4Eg+PEGSRsfogPyhiL4FXbA
+         4iFNBM4QAYy1h0OScGVcXmADXkcNPyM/u6UIBRXoJl2BOnr1uPUQ64fDNRQ71HUiSbZg
+         M+bLg+TV3nEDPWDTeIzdZR5N2n9A6RU98HtjvxJe8lhxfF6ljwZOjNWQqWJLpY5Qj6y1
+         3GQQ==
+X-Forwarded-Encrypted: i=1; AL+hErEr4hX6ABLthqMu8h+4uqKV8niMLa5DTBj60CO+c5r/QU6qxSs0FCAZIhY3jPy4z7WWxSfJpUI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEh5G+iAzIE2qwn5h4ftXYmGWCSwwn1wMe8mYBMXZ5wXj5+Dlge
+	c6A4dV3qsITp+qTTZB/sak0EFAoskEYQmT+sOfSfNnCtwFsZg9sNJIgD
+X-Gm-Gg: AZFdTZf+LjDYWVsj5XfNma4oYlre4C8ZQDkp5QXzhLhU2NJ1RIY6kXot8AQ80hMlkkq
+	H71lG6X+NW5+OJYfw2oUC4IqweCrzY2rwJV6aLBWXjTr7xCPqRcoe8FdBd+w3T1AhFBlXWecCYl
+	kjLX/J1tnh2oXcvkJ+U/XToNlhdpL3nuh+LZUp8yVrUlWylgwGfmpu9tBL3DdbqnlEGB9HLYj08
+	sHgn0YxtG2SFvSQP5zroRBGUINibWDVF+6Sp4osnRH6XOep6YyweVbhWsg/llViyAxG33AEkgzC
+	ty63F1hUyCzYyu6cgu8Z+YMTokYNy04hNp9SndVI84fiRBDVEi3cdpsOd9XSSDWCwD6L5G8TS38
+	bL7HsG2cXaiTkXsd3p0zD5CJLLaiseL3pkrHIdAWpr2ACvsX0VpQOnd9r3sMj+Y3wotxvIbAHMO
+	gntRn7ZZ1zw1kPc62dZqj+Tvo3/a8aHeSriyt/0Aglg9H+d8ROlhEPvlzq/qyIg01rKCqBFJWiG
+	VoIgddTJvhmayI84W7DFA1o18dbNXqJIpYR27KVFgvppUGMm/Cb0dhrTgPyNqoC7FCyiv8amhtp
+	L8ryqZxcyrPp4Gz0xYKxXPYou1aFNLtqnOZI6YwhfXKDhM6msj2iE0lRRO4yho8t+d3fKmKyjdj
+	3HfI=
+X-Received: by 2002:a05:7300:6d08:b0:38a:b962:e631 with SMTP id 5a478bee46e88-38ab962e82bmr257650eec.28.1797756490964;
+        Sun, 20 Dec 2026 00:48:10 -0800 (PST)
+Received: from DESKTOP-0MCCH07.localdomain ([103.250.137.32])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fe9dfesm12778306eec.2.2026.12.20.00.48.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 00:48:10 -0800 (PST)
+From: Prachoday Sutar <prachodaysutar7@gmail.com>
+To: shawn.lin@rock-chips.com,
+	jh80.chung@samsung.com,
+	ulfh@kernel.org
+Cc: linux-mmc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net v2] e1000e: close interface if reopen fails after offline self-test
-Date: Sun, 20 Dec 2026 16:46:49 +0800
-Message-ID: <20261220084649.83189-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH v2] mmc: dw_mmc: Always prepare a stop/abort command for data commands
+Date: Sun, 20 Dec 2026 14:17:53 +0530
+Message-Id: <20261220084753.5727-1-prachodaysutar7@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,155 +99,101 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnxhL5lSdrFrAIQA--.2474S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3AF15WF1UAF1UAF18ZFykGrg_yoWxGr4kpa
-	1UKayqkrn5trnrWwn7Z3W8CF98Aa18ta95CF4fu3sI9Fy5Jr1FgrW3KFWj9F4Uuws7Xr93
-	tw1DZw1fCFn8X3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jjLvNUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RpImGsnlfpeAQAA3b
 
-In e1000_diag_test(), the offline self-test calls e1000e_close()
-directly (keeping IFF_UP and netif_running() set so routes and
-addresses survive a normal self-test) and later calls e1000e_open()
-without checking its return value.
+dw_mci_prep_stop_abort() prepares a stop/abort command only for block
+read/write, tuning, GEN_CMD and SDIO CMD53 transfers. For any other data
+command, such as CMD8 (SEND_EXT_CSD), SD CMD6 (SWITCH_FUNC), ACMD13
+(SD_STATUS) or ACMD51 (SEND_SCR), it zeroes host->stop_abort and returns
+0.
 
-If e1000e_open() fails, its error unwind frees rings, removes the PM
-QoS request, releases IRQs, and leaves NAPI disabled, while IFF_UP and
-netif_running() remain set.  A subsequent e1000e_close() (from ifdown,
-unregister_netdev(), or another offline self-test) or other
-netif_running()-gated paths (e1000_set_ringparam(), e1000_change_mtu(),
-e1000e_reinit_locked(), suspend) then call e1000e_down() on an
-already-closed adapter: hanging in napi_synchronize() under RTNL on SMP,
-faulting in e1000_clean_tx_ring()/e1000_clean_rx_ring() on !SMP
-(use-after-free on dangling buffer_info or NULL dereference), and
-double-tearing down IRQs, NAPI, and PM QoS.
+send_stop_abort() still sends host->stop_abort with host->stop_cmdr as
+the command register value. That writes CMD = START with opcode 0, so
+the controller sends CMD0 (GO_IDLE_STATE) to the card, without the
+stop/abort flag and without waiting for the data transfer. The card
+drops back to the idle state and loses its RCA, bus width and timing,
+and every following command fails until the card is re-initialized.
 
-Check the return value of e1000e_open() in e1000_diag_test().  On
-failure, log the error, mark ETH_TEST_FL_FAILED, release AMT hardware
-control if FLAG_HAS_AMT is set (skipped by the earlier close while
-__E1000_TESTING was set), and call netif_close() under the RTNL lock
-already held by dev_ethtool() (using netif_close() rather than
-dev_close() since dev_ethtool() already calls netdev_lock_ops()) so
-IFF_UP and netif_running() are cleanly cleared.
+This happens on a data error in one of these commands, for example a
+data CRC error while reading EXT_CSD, and on a command error such as a
+response timeout. A single failed EXT_CSD read during initialization
+thus turns into a card reset in the middle of the init sequence.
 
-Track open state with __E1000_OPEN (set at the end of e1000e_open(),
-tested and cleared at the start of e1000e_close()) so the ndo_stop()
-callback invoked by netif_close() becomes a safe no-op when
-e1000e_open() already unwound, without interfering with suspend/resume
-or reset paths where __E1000_DOWN is set while rings, NAPI, and PM QoS
-remain active.  Also clear ring->buffer_info to NULL after vfree() in
-e1000e_setup_tx_resources() and e1000e_setup_rx_resources() error paths.
+The stop command sent after a data error is a controller workaround
+rather than something the protocol requires: the controller may not
+raise DTO while data is left in the FIFO, and a command with
+SDMMC_CMD_STOP set flushes the data path. That is why single-block
+reads and writes, tuning and GEN_CMD already get CMD12. Do the same for
+every data command other than SDIO CMD53, which keeps its CCCR abort.
+host->stop_cmdr is then never 0 for a data command, and the error
+handling in dw_mci_work_func() stays as it is.
 
-Fixes: d5ea45da1f04 ("e1000e: call ndo_stop() instead of dev_close() when running offline selftest")
+If the card has already gone back to the transfer state, it may reject
+CMD12, as it already may after a failed single-block read. The response
+error is ignored there, as before.
+
+Fixes: 90c2143a8f6d ("mmc: dw_mmc: guarantee stop-abort cmd in data errors")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Suggested-by: Shawn Lin <shawn.lin@rock-chips.com>
+Signed-off-by: Prachoday Sutar <prachodaysutar7@gmail.com>
 ---
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1).
-Not tested on physical Intel hardware; runtime-tested in QEMU (x86_64
-SMP, -device e1000e, KASAN + lockdep + hung-task detector) both with an
-unmodified v2 module (up -> offline self-test -> down -> rmmod) and
-with temporary fault-injection hooks in e1000e_open() (tx ring alloc,
-rx ring alloc, and request_irq failures): unpatched left IFF_UP set
-after offline self-test and hung on the subsequent ifdown; v2 cleared
-IFF_UP, handled follow-up ifdown/ringparam/MTU/offline-test/re-open/
-rmmod cleanly, and produced zero KASAN or lockdep reports.
+Changes in v2:
+- Use the approach suggested by Shawn Lin: make CMD12 the default stop
+  command in dw_mci_prep_stop_abort() instead of skipping the stop
+  command, so the error handling in dw_mci_work_func() is unchanged and
+  the data path is still flushed after a data error.
+- New subject, since the fix is now different.
+- Link to v1: https://lore.kernel.org/r/20261219092008.18685-1-prachodaysutar7@gmail.com
 
-v1 -> v2:
-- Fix the root cause by checking e1000e_open() failure in
-  e1000_diag_test(), calling netif_close(), and gating e1000e_close() on
-  __E1000_OPEN instead of only adding NULL guards in ring free helpers
-  (reported by Sashiko AI review).
-- Keep buffer_info = NULL cleanup on ring setup error paths, update the
-  crash-site description accurately, and point Fixes: to d5ea45da1f04.
-- Leave the pre-existing e1000e_open() err_req_irq RX-disable-before-free
-  ordering issue for a separate patch.
+Found on a board with a vendor DesignWare MMC controller running a vendor
+4.9 kernel: a data CRC error on the EXT_CSD read sent CMD0 and reset the
+eMMC. The same code is still in mainline. This patch is build-tested only
+(x86_64 COMPILE_TEST, W=1); I don't have a mainline-supported dw_mmc board
+to test it on.
 
-v1: https://lore.kernel.org/r/20261214132621.227871-1-zihengw03@163.com
- drivers/net/ethernet/intel/e1000e/e1000.h   |  3 ++-
- drivers/net/ethernet/intel/e1000e/ethtool.c | 14 ++++++++++++--
- drivers/net/ethernet/intel/e1000e/netdev.c  |  7 +++++++
- 3 files changed, 21 insertions(+), 3 deletions(-)
+ drivers/mmc/host/dw_mmc.c | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/e1000e/e1000.h b/drivers/net/ethernet/intel/e1000e/e1000.h
-index 63ebe0037..aa45c6153 100644
---- a/drivers/net/ethernet/intel/e1000e/e1000.h
-+++ b/drivers/net/ethernet/intel/e1000e/e1000.h
-@@ -476,7 +476,8 @@ enum e1000_state_t {
- 	__E1000_TESTING,
- 	__E1000_RESETTING,
- 	__E1000_ACCESS_SHARED_RESOURCE,
--	__E1000_DOWN
-+	__E1000_DOWN,
-+	__E1000_OPEN
- };
+diff --git a/drivers/mmc/host/dw_mmc.c b/drivers/mmc/host/dw_mmc.c
+index 24caae7e830..319761c946e 100644
+--- a/drivers/mmc/host/dw_mmc.c
++++ b/drivers/mmc/host/dw_mmc.c
+@@ -453,22 +453,23 @@ static u32 dw_mci_prep_stop_abort(struct dw_mci *host, struct mmc_command *cmd)
+ 	cmdr = cmd->opcode;
+ 	memset(stop, 0, sizeof(struct mmc_command));
  
- enum latency_range {
-diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
-index 6f45a37b1..28634b036 100644
---- a/drivers/net/ethernet/intel/e1000e/ethtool.c
-+++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
-@@ -1854,8 +1854,18 @@ static void e1000_diag_test(struct net_device *netdev,
- 		e1000e_reset(adapter);
- 
- 		clear_bit(__E1000_TESTING, &adapter->state);
--		if (if_running)
--			e1000e_open(netdev);
-+		if (if_running) {
-+			int err = e1000e_open(netdev);
-+
-+			if (err) {
-+				e_err("Failed to reopen interface after offline test: %d\n",
-+				      err);
-+				eth_test->flags |= ETH_TEST_FL_FAILED;
-+				if (adapter->flags & FLAG_HAS_AMT)
-+					e1000e_release_hw_control(adapter);
-+				netif_close(netdev);
-+			}
-+		}
+-	if (cmdr == MMC_READ_SINGLE_BLOCK ||
+-	    cmdr == MMC_READ_MULTIPLE_BLOCK ||
+-	    cmdr == MMC_WRITE_BLOCK ||
+-	    cmdr == MMC_WRITE_MULTIPLE_BLOCK ||
+-	    mmc_op_tuning(cmdr) ||
+-	    cmdr == MMC_GEN_CMD) {
+-		stop->opcode = MMC_STOP_TRANSMISSION;
+-		stop->arg = 0;
+-		stop->flags = MMC_RSP_R1B | MMC_CMD_AC;
+-	} else if (cmdr == SD_IO_RW_EXTENDED) {
++	/*
++	 * Send a stop/abort command for every data command, not only for
++	 * those that strictly need one. After a data error the controller
++	 * may not raise DTO while data is left in the FIFO; a command with
++	 * SDMMC_CMD_STOP set flushes the data path. It also keeps the command
++	 * register value non-zero: a zero value would send CMD0 and reset
++	 * the card.
++	 */
++	if (cmdr == SD_IO_RW_EXTENDED) {
+ 		stop->opcode = SD_IO_RW_DIRECT;
+ 		stop->arg |= (1 << 31) | (0 << 28) | (SDIO_CCCR_ABORT << 9) |
+ 			     ((cmd->arg >> 28) & 0x7);
+ 		stop->flags = MMC_RSP_SPI_R5 | MMC_RSP_R5 | MMC_CMD_AC;
  	} else {
- 		/* Online tests */
- 
-diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-index 6f85dab5c..c4955da29 100644
---- a/drivers/net/ethernet/intel/e1000e/netdev.c
-+++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-@@ -2370,6 +2370,7 @@ int e1000e_setup_tx_resources(struct e1000_ring *tx_ring)
- 	return 0;
- err:
- 	vfree(tx_ring->buffer_info);
-+	tx_ring->buffer_info = NULL;
- 	e_err("Unable to allocate memory for the transmit descriptor ring\n");
- 	return err;
- }
-@@ -2422,6 +2423,7 @@ int e1000e_setup_rx_resources(struct e1000_ring *rx_ring)
+-		return 0;
++		stop->opcode = MMC_STOP_TRANSMISSION;
++		stop->arg = 0;
++		stop->flags = MMC_RSP_R1B | MMC_CMD_AC;
  	}
- err:
- 	vfree(rx_ring->buffer_info);
-+	rx_ring->buffer_info = NULL;
- 	e_err("Unable to allocate memory for the receive descriptor ring\n");
- 	return err;
- }
-@@ -4734,6 +4736,8 @@ int e1000e_open(struct net_device *netdev)
  
- 	e1000e_trigger_lsc(adapter);
- 
-+	set_bit(__E1000_OPEN, &adapter->state);
-+
- 	return 0;
- 
- err_req_irq:
-@@ -4767,6 +4771,9 @@ int e1000e_close(struct net_device *netdev)
- 	struct pci_dev *pdev = adapter->pdev;
- 	int count = E1000_CHECK_RESET_COUNT;
- 
-+	if (!test_and_clear_bit(__E1000_OPEN, &adapter->state))
-+		return 0;
-+
- 	while (test_bit(__E1000_RESETTING, &adapter->state) && count--)
- 		usleep_range(10000, 11000);
- 
+ 	cmdr = stop->opcode | SDMMC_CMD_STOP |
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+base-commit: 7cc687aec9c3ea7a341d9e3f691266c67ac5c2f3
 -- 
-2.43.0
+2.25.1
 
