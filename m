@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797786608;
-	b=KhyVv08d2PnLLDpfWWu30TEJMlQk313aSKQ7mO1h9jfjqDKjkT1zbddY2ptZcoZ+w9K8
-	 Cc+uQ4woR9OXCcxdQQJRR13bY3aRyv4mnU7ypbL6qwLRDJ9dXRR5+18p38/58NybL5wCK
-	 IHFxYeNKN7n9rXgSz+qt6ivB1pfI0UtvK8+QGS452B667HrKKxYP9KgjHDNk1eP9ypKHa
-	 NaHKMoPfgPYQTNd5MA7sVoJPSz0RlTNA9IigIZDU0yTBZp85q13G0OcHRh4ZOu9pIofTu
-	 0jgHRTzCSHLPDI06GHInTz+h5RlrhHDMIwL50a4wiKGjog23H9xj/zSw+KeC91eEpBA==
+	t=1797786611;
+	b=fRM+KafDh1jjsdeNkKFYOHRAF+3MPjU1wjEMuofIAtNubGBNzBBz4/Oow7GVXZ3YySwO
+	 tGB4/dXkbtig8tSwsiQD572DFPcbjdBeLo4lbJtdaAhv5RDXS5wyFbcyQgbC2N7W+OrhF
+	 BRlPap+69GTQlycPseksyJ/Wl/TAyH472JFyud5Y69SrwlRgtRCN4uOw4/uwj41Kn2tB+
+	 fh2Jp0FztpF5/I7JSNjWR49DNfhSv0miwJRj+rBrXY9I2QbftTfJ1k3pFRuTs811BBAZa
+	 Ca3F+VuoRu5DoeixWbkY2ESqf6zURKPVrE4bDKmwrCD0mhLmDisBaJUUTmqIbwZ3LHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786611;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=VXtXlABXC1daEfj4TdrJH2VOy00eoMbus6no/zFtZfE=;
-	b=t+Mg+IyLqnBzZcMinYKi+ElMFhcYVW9bDatqquPbJUmNHFE7sUVNSxP28zV2JtpgIh4R
-	 iY0XiwySR0IcWJzGoTZj3f3bZb9JMujvg9m+9vJFkdDC/2UokEQzc7TvFLp60SXq3PgPX
-	 SvUz24YLV90o7YjzKEDw1sbrgMISFTSytw3PaSnE6luskrcGGY5PZoQ5k8fK+IZ5s0ET+
-	 VJe7/FDmjW+lYVl96kMwFL438zc1r4YNBcI7r3dtIWTagMTAN/icgytNTobpf2Y3euTJC
-	 QmoQ+hie5wbHg5FtAaXIDUa+7XtZnmPjCbC1oVErh+PVj3y+m/9i7Wl4Q6/KR3D1o9Q==
+	bh=XrOHP0tc1vE3jTtrZRsH6IROF3aGDY/dUTVbqSl1vYc=;
+	b=zc6HINY3oA/2TcsN1HLJqoysooXV6eTNWK+tNUMM3tnb2KuqtazdsPPfXvuz+OLq097g
+	 p/zysIbeI0hiWyDNdyVnXiOkVQWgdYCfuPEBpfxGtmTgyBI1mPdRkqvXavoIFwVJzxkLr
+	 PgIFJOFCY5dBBPtUaM2HGyyjvoV/9OisgQbviSfJ+TaUD3InrX6cBtC2S32tM2jI7DMgP
+	 fqmZShNyb724soFImMJW2swfG16lX0gHRjO+Ib8u6ywLbiUMjSJIGSN3t/BGU5XtSYyXj
+	 jPLdyaTmd0MHkTSV/IkpHLLq01gdcgjHewdMED9UMib60ED0KlcOaw7QRj3+IfD5zOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="z/C+YZU1";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFEwZ8tl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA41606A334
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6917B606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:10:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z/C+YZU1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90A51F000D9;
-	Sun, 20 Dec 2026 17:10:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFEwZ8tl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807E31F000D9;
+	Sun, 20 Dec 2026 17:10:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797786608;
-	bh=VXtXlABXC1daEfj4TdrJH2VOy00eoMbus6no/zFtZfE=;
+	s=korg; t=1797786611;
+	bh=XrOHP0tc1vE3jTtrZRsH6IROF3aGDY/dUTVbqSl1vYc=;
 	h=Subject:To:Cc:From:Date;
-	b=z/C+YZU1+UGbV4ixim4T84tMD01WAudDNiIvCfB3V7pkQSJBU7GVG5pxn8BQnozrr
-	 i1ervC78eTQBAA8V/OGVn8YBE8eIvljssZJh7gU41y90G8BYQLM9LeFmWy09AuRrkl
-	 LbunVD7DFKQTOrmRHYPhML8xDOB1L1ZolOGbWYeI=
-Subject: FAILED: patch "[PATCH] LoongArch: Fix PCALA64 relocations across a page in modules" failed to apply to 6.1-stable tree
-To: guodongtai@kylinos.cn,chenhuacai@loongson.cn,hejinyang@loongson.cn
+	b=PFEwZ8tlhM9F5b/imZixbJWlcQ6WW66TgOd6ij9gplq04qv1N1D31Zqwm/juhniSP
+	 AywIQjD9YXK3xApWuHB8VVsIoSI1Y0w8E2zNOs9H7fWf11g7njfjBMjmW9tYyQP2j3
+	 pOxwgdeLEpBqerZPboFF9Of5Rpn4oVoh2oeEglzk=
+Subject: FAILED: patch "[PATCH] drm/vblank: Stop drm_crtc_wait_one_vblank() when vblank is" failed to apply to 6.12-stable tree
+To: Prike.Liang@amd.com,tzimmermann@suse.de,ville.syrjala@linux.intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 18:04:53 +0100
-Message-ID: <2026122053-ethics-itinerary-cfb9@gregkh>
+Date: Sun, 20 Dec 2026 18:06:23 +0100
+Message-ID: <2026122023-debatable-latrine-1038@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x c04d2157ec0a5a9034af5eb2bc4114821e08ac51
+git cherry-pick -x ae39eae1ee001c33057fd07bd3b6cea232073f31
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122053-ethics-itinerary-cfb9@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122023-debatable-latrine-1038@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 thanks,
 
@@ -75,82 +75,90 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From c04d2157ec0a5a9034af5eb2bc4114821e08ac51 Mon Sep 17 00:00:00 2001
-From: George Guo <guodongtai@kylinos.cn>
-Date: Wed, 16 Dec 2026 22:35:38 +0800
-Subject: [PATCH] LoongArch: Fix PCALA64 relocations across a page in modules
+From ae39eae1ee001c33057fd07bd3b6cea232073f31 Mon Sep 17 00:00:00 2001
+From: Prike Liang <Prike.Liang@amd.com>
+Date: Wed, 11 Nov 2026 10:46:33 +0800
+Subject: [PATCH] drm/vblank: Stop drm_crtc_wait_one_vblank() when vblank is
+ turned off
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The extreme code model builds an address with
+drm_crtc_vblank_off() turns off the vblank interrupt even while someone
+holds a vblank reference and waits for a vblank. It then wakes up the
+vblank wait queue. DRM_IOCTL_WAIT_VBLANK stops waiting at this point,
+because its wait condition also checks whether vblank is still enabled.
 
-  pcalau12i  rd, %pc_hi20(sym)
-  addi.d     rt, $zero, %pc_lo12(sym)
-  lu32i.d    rt, %pc64_lo20(sym)
-  lu52i.d    rt, rt, %pc64_hi12(sym)
+drm_crtc_wait_one_vblank() only checks whether the vblank count has
+changed. Once vblank is off, the count doesn't change, so the woken
+waiter sleeps again until the wait times out after one second and warns
+"vblank wait timed out". This happens, for example, when the fbdev
+damage worker or FBIO_WAITFORVSYNC waits for a vblank while the driver
+turns the CRTC off for suspend or a GPU reset.
 
-Modules use it for per-CPU variables.
+Make drm_crtc_wait_one_vblank() also stop waiting when vblank is turned
+off, and return -EINVAL if no vblank passed, the same error that
+drm_vblank_get() returns when vblank is off. The wait condition is
+checked before going to sleep, so this also covers vblank being turned
+off between drm_vblank_get() and the wait. Waits that see a vblank or
+time out behave as before.
 
-LoongArch psABI computes R_LARCH_PCALA64_LO20 and R_LARCH_PCALA64_HI12
-relative to the page of the pcalau12i as lld and BFD do, but currently
-apply_r_larch_pcala() uses the page of the lu32i.d or lu52i.d itself.
-When the sequence crosses a page boundary and the 32-bit offset to the
-symbol wraps between the two pages, lu32i.d or lu52i.d gets upper bits
-that are off by one, and then the sequence silently addresses the wrong
-memory.
+The two cases differ in that drm_crtc_wait_one_vblank() warns "vblank
+not available" if drm_vblank_get() fails, but doesn't warn if
+drm_crtc_vblank_off() ends the wait. That is intentional: it's a
+failure to call the function while vblank is off, but a waiter, such as
+the fbdev damage worker, can't keep the CRTC from being turned off
+meanwhile. The error only tells the caller that no more vblanks are
+coming.
 
-LoongArch psABI requires the four instructions to be adjacent, so the
-pcalau12i is at PC - 8 for PCALA64_LO20 and PC - 12 for PCALA64_HI12.
-Use its address for these two relocations.
+Link: https://lore.kernel.org/r/20261119082424.554841-1-Prike.Liang@amd.com
+Fixes: e8450f51a4b3 ("drm/irq: Implement a generic vblank_wait function")
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Assisted-by: Copilot:claude-opus-5.5
+Signed-off-by: Prike Liang <Prike.Liang@amd.com>
+Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+(cherry picked from commit e858ef4ccce94bc1a766efe7a5f7c352e2a0fd9a)
+Cc: stable@vger.kernel.org # v7.3
 
-Cc: stable@vger.kernel.org
-Fixes: 9bd1e38032fb ("LoongArch: Support PC-relative relocations in modules")
-Reviewed-by: Jinyang He <hejinyang@loongson.cn>
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
-Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
-
-diff --git a/arch/loongarch/kernel/module.c b/arch/loongarch/kernel/module.c
-index 7d4d571ee55e..2981de0f2839 100644
---- a/arch/loongarch/kernel/module.c
-+++ b/arch/loongarch/kernel/module.c
-@@ -355,13 +355,36 @@ static int apply_r_larch_pcadd(struct module *mod, u32 *location, Elf_Addr v,
- static int apply_r_larch_pcala(struct module *mod, u32 *location, Elf_Addr v,
- 			long *rela_stack, size_t *rela_stack_top, unsigned int type)
- {
-+	s32 offset_hi20;
-+	Elf_Addr pc = (Elf_Addr)location;
- 	union loongarch_instruction *insn = (union loongarch_instruction *)location;
--	/* Use s32 for a sign-extension deliberately. */
--	s32 offset_hi20 = (void *)((v + 0x800) & ~0xfff) -
--			  (void *)((Elf_Addr)location & ~0xfff);
- #ifdef CONFIG_64BIT
--	Elf_Addr anchor = (((Elf_Addr)location) & ~0xfff) + offset_hi20;
--	ptrdiff_t offset_rem = (void *)v - (void *)anchor;
-+	Elf_Addr anchor;
-+	ptrdiff_t offset_rem;
-+
-+	/*
-+	 * In the 64-bit sequence
-+	 *
-+	 *	pcalau12i  rd, %pc_hi20(sym)
-+	 *	addi.d     rt, $zero, %pc_lo12(sym)
-+	 *	lu32i.d    rt, %pc64_lo20(sym)
-+	 *	lu52i.d    rt, rt, %pc64_hi12(sym)
-+	 *
-+	 * the upper bits are relative to the page of the pcalau12i, not of
-+	 * lu32i.d or lu52i.d (psABI v2.30).  The sequence may cross a page
-+	 * boundary, so compute them from the pcalau12i.
-+	 */
-+	if (type == R_LARCH_PCALA64_LO20)
-+		pc -= 8;
-+	else if (type == R_LARCH_PCALA64_HI12)
-+		pc -= 12;
-+#endif
-+
-+	/* Use s32 for a sign-extension deliberately. */
-+	offset_hi20 = (void *)((v + 0x800) & ~0xfff) - (void *)(pc & ~0xfff);
-+#ifdef CONFIG_64BIT
-+	anchor = (pc & ~0xfff) + offset_hi20;
-+	offset_rem = (void *)v - (void *)anchor;
- #endif
+diff --git a/drivers/gpu/drm/drm_vblank.c b/drivers/gpu/drm/drm_vblank.c
+index c26464ca4a12..a3544e6b913a 100644
+--- a/drivers/gpu/drm/drm_vblank.c
++++ b/drivers/gpu/drm/drm_vblank.c
+@@ -1303,7 +1303,9 @@ EXPORT_SYMBOL(drm_crtc_vblank_put);
+  *
+  * This waits for one vblank to pass on @crtc, using the irq driver interfaces.
+  * It is a failure to call this when the vblank irq for @crtc is disabled, e.g.
+- * due to lack of driver support or because the crtc is off.
++ * due to lack of driver support or because the crtc is off. The wait terminates
++ * early with an error if drm_crtc_vblank_off() disables the vblank irq before
++ * a vblank passes.
+  *
+  * Returns: 0 on success, negative error on failures.
+  */
+@@ -1323,14 +1325,22 @@ int drm_crtc_wait_one_vblank(struct drm_crtc *crtc)
+ 	last = drm_vblank_count(dev, pipe);
  
- 	switch (type) {
+ 	ret = wait_event_timeout(vblank->queue,
+-				 last != drm_vblank_count(dev, pipe),
++				 last != drm_vblank_count(dev, pipe) ||
++				 !READ_ONCE(vblank->enabled),
+ 				 msecs_to_jiffies(1000));
+ 
+ 	drm_WARN(dev, ret == 0, "vblank wait timed out on crtc %i\n", pipe);
+ 
++	if (!ret)
++		ret = -ETIMEDOUT;
++	else if (last == drm_vblank_count(dev, pipe))
++		ret = -EINVAL; /* drm_crtc_vblank_off() ended the wait */
++	else
++		ret = 0;
++
+ 	drm_vblank_put(dev, pipe);
+ 
+-	return ret ? 0 : -ETIMEDOUT;
++	return ret;
+ }
+ EXPORT_SYMBOL(drm_crtc_wait_one_vblank);
+ 
 
