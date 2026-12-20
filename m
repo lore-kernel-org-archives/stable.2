@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795395;
-	b=XXQW7b1zyKyJWR4dkxqAzdnoK4cllPmDB/zHHLVr7OHiuyJGaVrQLXlPrXWBW8u0H+34
-	 YDis4AHknSW8020sYZLeU2TbxbNMrcIS8mf0DcwYI8e1tMYLmg233A9GcUGXRjl/fPo83
-	 9k7EDmQ+R+L4F7QKk8wLopGiVueiGSTzhExKw+GOJGtfEMCtk4RFosDcUFiauqF7x1PIT
-	 EQv3jFkDhB9ChmkFjGmj8/EmTUu+zwtbCuilGl36ZQKSBaI/86wXPtiJkpM7LlFA0Nt76
-	 6y9SdFzy93lJ2R8rohzmQxG25wSn2q4ZXGiSwdmUHQTY9Mp4ZxrcSLqM+qYRyg1lAcA==
+	t=1797795397;
+	b=czi0dC9J04qYxbpVme/PMF8ke8yItft7yBXpBFfXhFvgXnNhrQW62GNBfflKXKN7Jptg
+	 yqM80ghUN3aWjhl+RNQTx1m2gQC84DtqfFduPjOcuRobB72HqDqf/tS5XXaqWXMyyZOGB
+	 nI9gjAy1w+VoiEtDI1D3a1n8Vwk+pkWUxfa8UVlk5y9KrltEAsN8FKgpZjk+ya3D/kwWb
+	 cSx+SLc+eI9HoUMIFqrRov2zzejJDkrGDAGkTd6uC5IODZbArntA5jbczX8okG1fvz+cE
+	 iEufKz+5x+7571EZ3/be7jXgydQmtu+PU3wZ9t2LS0kOZv8Ne/lRcirYvranxw7d4Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795397;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=UxDoIn5h+TnGE6SAIvZ7MmYN1puzwCNyuOMojbsxU2s=;
-	b=05Wp5/xUVRxZkeJrnLkj1baNyaBp/SEIxr3gbWLN6L7h9Y/IuZgLLVg9g4aer8W+cr4g
-	 gAHA5MmG6n6VUdW3GQ9S2WcsRXyfnpfW0CcSg2DyFajIMeJk9w7WvHGyiNYe2MwF6obqO
-	 9iH2YMksFdsCyRHae269aWlcD/jI030W3cdflfEsRlGZXCzQZ8CIeQCTKXtPpQRdpQTh+
-	 UgopYRNA+t2QMdlAf1c+xr5+G5OsnR69g/N1yOWdnoU65bi31e+WHcIPwmNRJtdg0Ft8+
-	 TYZhXJw8l0Dh1veNjIFChojbPRCxFNZd8LGn/iPXeg5Sm5xCE1cy1ScXmEjUiE80tfQ==
+	bh=d4iM2xrNbU74Qhw4FRQgXa77I5++e7Ue2xQw4NAc6mo=;
+	b=vgiL2CRvomCvWTO5PrTlvFplwW89VkCNKZXEbPv2+RL1YNYOCHptOv4Enx4tF9IlwyD8
+	 +/44C8wtNBgJ7wZikzcXlfKDj4uncuM0dhICoh1NSyO7mZce687Sy6UCo8lxJcicZ2XYb
+	 ip/tMhqQO4ks/xUvFVvQNyvwwGClc4CZhByLoFS9IdeH8iDqrv/oBW1OzBDC3Dmrbh8Q+
+	 i9H0Lfl8/4XfdyrROHjztlvw4QF4rq2Qnq3UI9OhtLCfbiVv/4MDWn3Sxh5riue0BBE1e
+	 KYnk5M2OjqXpAlwiFawT2izShslWOqJsqhWZIExsWZSOrUWGk9047d81pQvLAxD+wNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxRr719V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qq3gQ0wI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7CC606A31A;
-	Sun, 20 Dec 2026 19:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24164606A33C;
+	Sun, 20 Dec 2026 19:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxRr719V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D58041F000D9;
-	Sun, 20 Dec 2026 19:36:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qq3gQ0wI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 374431F000DA;
+	Sun, 20 Dec 2026 19:36:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797795395;
-	bh=UxDoIn5h+TnGE6SAIvZ7MmYN1puzwCNyuOMojbsxU2s=;
+	s=k20260515; t=1797795397;
+	bh=d4iM2xrNbU74Qhw4FRQgXa77I5++e7Ue2xQw4NAc6mo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IxRr719VGaq3OLp4x05lRL/lFJW/EccNb4Wk8+Gi8BuNd5KqJItwpitGP2xXD19+C
-	 bzcgkKSaT0GQm1yCqFOx6sshUAPURSTUqvk5YK/UFVzK9mFaUWV1OU7qJpZ6jU0jLH
-	 vfy/bS069+pjnkiBJl4+3etY4bfAIZMrCco3x8HEsPrjb0qRJhtL/ruRJrlbKNQJvP
-	 q/y6SL3tlFO5w7hxWuM9N3Ak2prXZXghc2KNhRen6NUwEhylVmQiLLKAuCukCUE1uT
-	 QV1ETfhr2xBJ8SWnDp85L2a5J/MeuZmreqIrbdtyvaTpNi5KJJNNFHslvUa/2qSig4
-	 7lN8nD7Topv+g==
-Subject: Re: [PATCH net v2 1/2] net/ncsi: validate table sizes in Get
- Parameters responses
+	b=Qq3gQ0wI66NCVx03JHplyvpKF7GUHt8hRORhr96Y57XwaSf+M8z+CXoiyt4zpUkhP
+	 hdUhQcIsTWseid2DS04K6Dr1fy+8ZvOg2I26doKcH//vqPXOOEiFvuFHhjK8EWlnLm
+	 paquG5ceUZoQm3qoFOkMZlXR1EqsjI/ekUczE51fetiMoG6M+BF/qsW0TJ8QMHR9Bh
+	 J/WQ6ecDaxf/PsTWIa2suaBSOuousM4OM0HNHTTirSpgz6xqjSQSmWKR/6SBeJofW9
+	 YN7lFv4/BDSe/hXX4yOgTeGQnzXrxameJxTUYIgB0xKv/eELN2hjsBJupzPFPMXxOE
+	 uu0vcNUliVlwg==
+Subject:
+ Re: [PATCH net v2 2/2] net/ncsi: bound filter indices by the bitmap width
 From: netdev-bot+sashiko@kernel.org
 To: aambrozewicz@nvidia.com
 Cc: netdev@vger.kernel.org, sam@mendozajonas.com, fercerpav@gmail.com,
@@ -49,11 +49,11 @@ Cc: netdev@vger.kernel.org, sam@mendozajonas.com, fercerpav@gmail.com,
  willemb@google.com, horms@kernel.org, gshan@redhat.com, joel@jms.id.au,
  michael.bommarito@gmail.com, stable@vger.kernel.org,
  netdev-bot+sashiko@kernel.org
-Date: Sun, 20 Dec 2026 19:36:34 +0000
-Message-ID: <179779539442.3147.16281049164231595369@kernel.org>
-In-Reply-To: <20261216191048.1672042-2-aambrozewicz@nvidia.com>
-References: <20261216191048.1672042-2-aambrozewicz@nvidia.com>
-X-sashiko-severity: Medium
+Date: Sun, 20 Dec 2026 19:36:35 +0000
+Message-ID: <179779539578.3147.15347686385082765163@kernel.org>
+In-Reply-To: <20261216191048.1672042-3-aambrozewicz@nvidia.com>
+References: <20261216191048.1672042-3-aambrozewicz@nvidia.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -66,88 +66,197 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] When a controller reports more than 64 VLAN filters, the new
+  clamp in ncsi_rsp_handler_gc() (net/ncsi/ncsi-rsp.c:826-843) sets…
 
-- [Medium] net/ncsi: pskb_may_pull() on shared skb in
-  ncsi_rsp_handler_gp()
+Pre-existing issues:
+- [Medium] ncsi_rsp_handler_gc() (net/ncsi/ncsi-rsp.c) stores each new
+  allocation directly into nc->mac_filter.addrs (line 818) and…
+- [Medium] Each time ncsi_rsp_handler_gc() (net/ncsi/ncsi-rsp.c) runs, it
+  stores new kzalloc() buffers in nc->mac_filter.addrs (line 818) and…
+- [Medium] ncsi_rsp_handler_gc() (net/ncsi/ncsi-rsp.c:818-843) sets
+  nc->vlan_filter.vids, then bitmap = U64_MAX, then n_vids = vlan_cnt,…
 
 --
 
+net/ncsi: bound filter indices by the bitmap width
+
+This commit limits the VLAN filter count from Get Capabilities to the
+64-bit width of the vlan_filter bitmap and logs a warning when it does.
+It also makes the Set MAC Address response handler reject indices past
+the mac_filter bitmap width. Both changes stop bitmap operations from
+flipping bits in the table pointer that follows the bitmap.
+
+Closes: https://lore.kernel.org/r/179717027905.3136.17962750747770288452@kernel.org
+
 > diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
+> index 3187513d62e15..3e410ba6864a7 100644
 > --- a/net/ncsi/ncsi-rsp.c
 > +++ b/net/ncsi/ncsi-rsp.c
-> @@ -864,6 +869,35 @@ static int ncsi_rsp_handler_gp(struct ncsi_request *nr)
->  	if (!nc)
->  		return -ENODEV;
+
+[ ... ]
+
+> @@ -820,15 +822,25 @@ static int ncsi_rsp_handler_gc(struct ncsi_request *nr)
+>  	nc->mac_filter.n_mc = rsp->mc_cnt;
+>  	nc->mac_filter.n_mixed = rsp->mixed_cnt;
 >  
-> +	/* Check the fixed part before reading the table sizes, then that the
-> +	 * tables fit the packet, their enable flags (DSP0222 1.2.1 Tables 95
-> +	 * and 96) and the tables sized from Get Capabilities.
-> +	 */
-> +	len = ntohs(rsp->rsp.common.length);
-> +	if (len < NCSI_RSP_GP_FIXED_LEN ||
-> +	    !pskb_may_pull(nr->rsp, sizeof(struct ncsi_pkt_hdr) + len))
-> +		return -EINVAL;
-> +
-> +	/* The pull may have moved the data */
-> +	rsp = (struct ncsi_rsp_gp_pkt *)skb_network_header(nr->rsp);
-> +	mac_cnt = rsp->mac_cnt;
+> +	/* One u64 bitmap tracks the VLAN filters; DSP0222 allows 15 */
 > +	vlan_cnt = rsp->vlan_cnt;
-> +	ncmf = &nc->mac_filter;
-> +	ncvf = &nc->vlan_filter;
-> +	/* No tables: Get Capabilities has not run, or failed to allocate */
-> +	if (!ncmf->addrs || !ncvf->vids)
-> +		return -EINVAL;
+> +	if (vlan_cnt > BITS_PER_TYPE(nc->vlan_filter.bitmap)) {
+> +		netdev_warn(ndp->ndev.dev,
+> +			    "NCSI: Channel %u reports %u VLAN filters, using %zu\n",
+> +			    nc->id, vlan_cnt,
+> +			    BITS_PER_TYPE(nc->vlan_filter.bitmap));
+> +		vlan_cnt = BITS_PER_TYPE(nc->vlan_filter.bitmap);
+> +	}
+
+[Severity: Low]
+When a controller reports more than 64 VLAN filters, n_vids becomes 64
+and bitmap is U64_MAX. The first configuration state then only clears
+selectors 1 to 64:
+
+net/ncsi/ncsi-manage.c:clear_one_vid() {
+    ...
+	index = find_first_bit(bitmap, ncf->n_vids);
+	if (index >= ncf->n_vids) {
+		spin_unlock_irqrestore(&nc->lock, flags);
+		return -1;
+	}
+    ...
+}
+
+What happens to NC filter entries 65 and above that are already
+programmed? They could come from firmware defaults, an earlier boot
+stage, or raw netlink Set VLAN Filter commands. No Set VLAN Filter
+disable is sent for them.
+
+When VIDs are registered, ncsi_configure_channel() then sends Enable
+VLAN:
+
+	nca.type = NCSI_PKT_CMD_EV;
+	nca.bytes[3] = NCSI_CAP_VLAN_NO;
+
+Would this enable filtering while those untracked entries are still
+active, so tagged traffic that matches them keeps reaching the BMC?
+
+This only affects controllers outside DSP0222. Could the clear phase
+send a disable for every selector up to rsp->vlan_cnt? If not, could the
+warning say that the extra hardware filters are left as they are? Right
+now it only says "using %zu".
+
 > +
-> +	if (mac_cnt > BITS_PER_TYPE(rsp->mac_enable) ||
-> +	    mac_cnt > ncmf->n_uc + ncmf->n_mc + ncmf->n_mixed ||
-> +	    vlan_cnt > BITS_PER_TYPE(rsp->vlan_enable) ||
-> +	    vlan_cnt > ncvf->n_vids)
-> +		return -ERANGE;
-> +
-> +	if (len < NCSI_RSP_GP_FIXED_LEN + mac_cnt * ETH_ALEN +
-> +		  vlan_cnt * sizeof(__be16))
-> +		return -EINVAL;
-> +
->  	/* Modes with explicit enabled indications */
->  	if (ntohl(rsp->valid_modes) & 0x1) {	/* BC filter mode */
->  		nc->modes[NCSI_MODE_BC].enable = 1;
+>  	nc->vlan_filter.vids = kzalloc_objs(*nc->vlan_filter.vids,
+> -					    rsp->vlan_cnt, GFP_ATOMIC);
+> +					    vlan_cnt, GFP_ATOMIC);
+>  	if (!nc->vlan_filter.vids)
+>  		return -ENOMEM;
 
 [Severity: Medium]
-ncsi_rcv_rsp() stores the skb it was handed straight into nr->rsp
-without skb_share_check(). This hunk adds the first pskb_may_pull()
-call in net/ncsi. If another ETH_P_NCSI packet_type follows ndp->ptype
-on the device, deliver_skb() takes an extra reference before calling
-ncsi_rcv_rsp(). An AF_PACKET socket bound to ETH_P_NCSI is one
-example. So nr->rsp can be shared when ncsi_rsp_handler_gp() pulls it.
+This is a pre-existing issue and was not introduced by this patch. What
+happens if this GFP_ATOMIC allocation fails when ncsi_rsp_handler_gc()
+runs a second time on a channel that is already set up?
 
-That goes wrong in two ways.
+nc->vlan_filter.vids is then NULL, but n_vids and bitmap (U64_MAX from
+the first run) keep their old values. The same happens to
+nc->mac_filter.addrs a few lines above, where n_uc, n_mc and n_mixed
+keep their old values:
 
-If __pskb_pull_tail() has to expand or unclone the head, or
-CONFIG_FAIL_SKB_REALLOC forces a realloc, pskb_expand_head() hits its
-skb_shared() check. It warns through DEBUG_NET_WARN_ON_ONCE() and
-returns -EINVAL, so a valid Get Parameters response gets rejected.
+	nc->mac_filter.addrs = kzalloc(size, GFP_ATOMIC);
+	if (!nc->mac_filter.addrs)
+		return -ENOMEM;
 
-If no expansion is needed on a shared non-linear skb,
-__pskb_pull_tail() rewrites tail, data_len and the frags in place.
-The other consumer still holds a reference to that same skb.
+Later users check indices only against those stale counts, then write
+through the table. For example, ncsi_rsp_handler_svf():
 
-The notes leave unsharing to Yuxiao Zhang's series. But this patch
-carries Fixes: and Cc: stable, so it can be backported on its own and
-bring the pull without the unshare.
+	if (cmd->index == 0 || cmd->index > ncf->n_vids)
+		return -ERANGE;
+	...
+		ncf->vids[cmd->index - 1] = ntohs(cmd->vlan);
 
-Should ncsi_rcv_rsp() call skb_share_check(skb, GFP_ATOMIC) before
-assigning nr->rsp as part of this fix? Or should this patch be
-explicitly ordered after that series for stable?
+and clear_one_vid():
+
+	index = find_first_bit(bitmap, ncf->n_vids);
+	...
+	vid = ncf->vids[index];
+	clear_bit(index, bitmap);
+	ncf->vids[index] = 0;
+
+ncsi_rsp_handler_sma() and set_one_vid() do the same with addrs and
+vids. Of these accessors, only ncsi_rsp_handler_gp() checks for a NULL
+addrs or vids.
+
+Can this end in a write through a NULL pointer from the rx softirq or
+from the NCSI work item?
+
+There are two ways the handler can run again. ncsi_rcv_rsp() picks the
+handler from hdr->type and the request from hdr->id only, so a GC-type
+response matched to any outstanding request runs it. A Get Capabilities
+sent with NCSI_CMD_SEND_CMD over netlink also reaches nrh->handler(nr).
+
+Would it help to allocate into local variables and update the channel
+only after both allocations succeed?
+
+[Severity: Medium]
+This is also a pre-existing issue and not something this patch
+introduced. Does a repeated Get Capabilities response leak the old
+nc->vlan_filter.vids and nc->mac_filter.addrs tables?
+
+Both pointers are overwritten without a kfree(). The only place they are
+freed is ncsi_remove_channel(), which frees only the current pointers:
+
+	kfree(nc->mac_filter.addrs);
+	kfree(nc->vlan_filter.vids);
+
+A CAP_NET_ADMIN user can send Get Capabilities at any time through
+ncsi_send_cmd_nl(), which sets nca.type = hdr->type. A controller can
+also answer any outstanding request with a GC-type response, because
+ncsi_validate_rsp_pkt() does not compare types.
+
+Each extra response leaks up to 255 * ETH_ALEN bytes plus the VLAN
+table, and the memory stays lost until the channel is removed.
+
+>  	/* Set VLAN filters active so they are cleared in the first
+>  	 * configuration state
+>  	 */
+>  	nc->vlan_filter.bitmap = U64_MAX;
+> -	nc->vlan_filter.n_vids = rsp->vlan_cnt;
+> +	nc->vlan_filter.n_vids = vlan_cnt;
+
+[Severity: Medium]
+This is a pre-existing issue as well. ncsi_rsp_handler_gc() sets vids,
+bitmap and n_vids (and addrs and the MAC counts) from the rx softirq
+without taking nc->lock. clear_one_vid(), set_one_vid() and the SVF and
+SMA handlers all access these fields under
+spin_lock_irqsave(&nc->lock).
+
+Suppose a second GC runs while the NCSI work item is in clear_one_vid()
+on another CPU, and the controller now reports fewer VLAN filters than
+before. Can the reader see the new, smaller vids array together with the
+old n_vids and bitmap?
+
+CPU0 (work item)                    CPU1 (rx softirq)
+clear_one_vid()
+  spin_lock_irqsave(&nc->lock)
+  index = find_first_bit(bitmap,
+                         ncf->n_vids)
+                                    ncsi_rsp_handler_gc()
+                                      nc->vlan_filter.vids = <new, smaller>
+  vid = ncf->vids[index]
+  ncf->vids[index] = 0
+                                      nc->vlan_filter.n_vids = vlan_cnt
+
+Would this write past the end of the new vids allocation? On weakly
+ordered BMC CPUs, these stores can also become visible out of order.
+
+Should the GC handler update these fields under nc->lock?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216191048.1672042-1-aambrozewicz%40nvidia.com
