@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784725;
-	b=dx4RaAYWE2k+6htpQI2b0hvBDA96d5YzS5UUeW+/e7/3+lDtNxnM9hdJyp8t/suFxwKw
-	 5xcX64rrXJouzGQef/KF8SXCU+JySMQtyOrDvQe7307qMgeevQekWZ+Z/zycS05yNZn/+
-	 ltjFlVwkzWnF7LVjZIW9HQriLx98QrN5uN5NRtzXpFvF30YjC4Tb4o3XwkM0mT5XSs2Bx
-	 t6iwvFsh8bERkWWdZPj46Bk735Z26+dJKjxDKUe1cy+ALj8DFbhrJ5q41bkuQuTlYi+Sp
-	 bBrs348KhDaglFGgGO89amIbWkkeUAQaBULAiL19oRc2RjaGFp6TdHsI3jAem5EMw+g==
+	t=1797784728;
+	b=oQ6pn+GX7oESJHycVE+R8jWM9VvHJrHpCwaHkHWMaVgZshwSME40Iy7U1Nn2mTOH8toh
+	 gXbgilK2jB8ePol3IkfKQ4VvSw4+rOhuHxC5POuYUJ7rPDJ+nhrLIeB1gKkw9XV+bplJ3
+	 zl8cOGhQVeMEjIJpznLn3MoF0FRB3YFDTz7VzK4Z69uFBzSlGjktNjhNrppUSkGzthPeD
+	 epYKRyrwS34zPCvsRn+zf4DQdLc03XWaI2jtZMqbDPC5DptbLHGQ5cl6Ub/maudOcrwYw
+	 c8ZMQ9ZGQEw+K1Tc6W4ZvEJiOjg4+uJzeWvLvgOR42U7S2fCLp0zjmL50uDRErKeUTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797784728;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lpYTrU/QhrUd5jQGYOl1ayrqgMbOp9jnBDGEe7vux4Y=;
-	b=w6C0rh8vEX4daG+A5bBUkmZpRNO5LAoG03wMNHsk5AAP+FwjacA4Y7cklnmx5UGo9xd5
-	 Rc5BFsIGUvAd7bzvs5G9HO8CwdNbaD2Eb/lK9ZxO75s6bgbyfylxQUlGhAcz0qsm/s9JW
-	 BACxS2rZqww/KANcGgsDVBegi3OT8YJrO4s1Y6txKlOjsUEkcE6/F9KL/UR0p9hrtuWd8
-	 EVLbNN9a/AEK5MxwiOxEgT95nbfRN5X8G5RohzidFQT72GzIJ16cKh8zVGTHLroPpQQK8
-	 Hw8xoFSsCwxqUqiZ5WGtq7Rjg0MFK/0wraWOfPWxcnSDN0HR7XkyaiCyK1+JRC8DkMw==
+	bh=MDxmuizXVgv/WGbvYOf+WwYbpp5cRIvyWrw0a7LS96w=;
+	b=zbIMXIw5EBqajFB4BTgjIoiljlzhZm3pVMYPCycyxxq4oZ0AvpyT7ifHc7CtH28+j+ID
+	 2znLvCBlxRpx4oOvaVoweFtNXt/qrOb/vx1b7Y+7Mr7L2P0oRJ3d957bYkGqnISA3I1Nq
+	 p+aV953K09a2A9Mp809rpev4qBLp3GojEVz56/RtudGHx/hOBT3tRKwxDVUjYl/EmIMEA
+	 Lr7fLV9Yuiph6NUr87G0J9F1J15weIFFWpEdu1obXCMYBso3N0Te+KqBIJ5T6Z6xWL9xg
+	 Za8UKA7RgOUWrmoEQfLFkrjKIob89wPKbJtCew0ZIfY9rwo65obL/VAPGQxI4t0xYKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OKKaUnDQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nOsvmFdL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5118606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC70606A325
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:38:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OKKaUnDQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0266A1F000D9;
-	Sun, 20 Dec 2026 16:38:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nOsvmFdL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A397F1F000D9;
+	Sun, 20 Dec 2026 16:38:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797784725;
-	bh=lpYTrU/QhrUd5jQGYOl1ayrqgMbOp9jnBDGEe7vux4Y=;
+	s=korg; t=1797784728;
+	bh=MDxmuizXVgv/WGbvYOf+WwYbpp5cRIvyWrw0a7LS96w=;
 	h=Subject:To:Cc:From:Date;
-	b=OKKaUnDQjq65fC8/D9b5Y+rcXXigHc0S+mdNxX5gVkzpZDl0w/snF0URzWlVxL7gY
-	 rAfuPgbOPVDfCoDA8yI6Cf0XWWDlyr5fBUbaMWnmamGPLAmL6n6kAOEUfIMX5BEhu8
-	 13CmokrJKjctgTF/dhrFCyKMtcY/Qe4udpsKyyRw=
-Subject: FAILED: patch "[PATCH] kbuild: Move clang's -Wunsequenced-volatile to W=2" failed to apply to 6.6-stable tree
+	b=nOsvmFdL63tShhXwF3MmuGa7Mz/J77AXOQTsrt/2xbrbNlsEdSE0k8jRBcWOM3KFc
+	 t2H8vGV7IGxhqzvfBCgorxi2lwxN69kMGIYe+Z1cN151BLkANne/vgTvlgx1sFZAp6
+	 rfQbmEJ7QnhwXOlbZjhOZozMXtxMI59KsODFf0T4=
+Subject: FAILED: patch "[PATCH] kbuild: Move clang's -Wunsequenced-volatile to W=2" failed to apply to 6.1-stable tree
 To: nathan@kernel.org,n.schier@fritz.com,ndesaulniers@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:34:11 +0100
-Message-ID: <2026122011-penalty-identify-a570@gregkh>
+Date: Sun, 20 Dec 2026 17:34:12 +0100
+Message-ID: <2026122012-bankable-primarily-e50b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 78630b946bdd7b6ff208d49aaab4aa1a5294620c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122011-penalty-identify-a570@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122012-bankable-primarily-e50b@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
