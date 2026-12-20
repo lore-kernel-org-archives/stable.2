@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797756372;
-	b=HqIgDZLQJ7RbuvI+TQDp7swdpA/kk7G1GrPLDVkfV7NdnBH8doMZ2HY/wUwDfCgEoVtv
-	 MLbWQlOLA/BpLM8yxnRLK4E9D46L1aecEcp92/B8i486H7onLxF/Gogh69ygY4EuV7Q8y
-	 HeVSfo86K4YjsLtPdh9ZgRvWKq7LmisUVcNbCNfuT4nEU191ajmVCRjDKI1MZ2DmH0G9V
-	 VFft2NsHz1nVeoPHiZMmeJktxi9mlRgmPDSEsI884u/IqmeqUWFXE64EdQQhXNiq6mYbf
-	 mDrBDkRwIqaC14ID2M0NoDTh6fUGqweqCM6umsT0Z3MjKsKFreQg28VaUyz90h5I9tw==
+	t=1797756377;
+	b=Y3W0vIaFoBEmFqY9otc2P8JcEhhzDofLcGrQwIedDPDy4t7yfLSe6cV8fxLvqd2qvPKg
+	 4xFSKi8MFkc1LUQ4iLaoQQjXqr8RgBVNCAmRXzVXY+wUSVReqS7hFEvPSS4Wq0b9ZD4W+
+	 XCm6MeQcOROml5EXjGNjE8nWgNlOReUtg+gP6iMK54fSw4dyX9QdimBNEtzX9GrQ6alh+
+	 F7dZ74tecOP5FeDWwaQt/zpfunTZD7ECOkFVDHdATVmrxcxb6/O9daYTeTfcOynSrXImm
+	 59zuLL/Bze79vFsh8bchQfmUlW+sbJ5vgC+h4kirX6C45BudAelextcRTstLiNajC7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797756372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756377;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=oJcAjpmmuMdIr74LlCCS8tdMqSxvs5mqk1TjT/1UGZs=;
-	b=RbK3V/yDCezmNaAg0KFEzMGGEtJFhiu/KfkoCPMHS6iDNMbddvCM4RIaIEj/jdo3rsIh
-	 jgnOQiJUI/HDsvBmdGxoRFythiIrH1F9FaWQ+ECBdbwyrgEr41AVE6sVuZdns06GewkT3
-	 z2/Mjb1inx3hAoLmvmTjzdGv4tKLAhvYgT+PO99m4Hhd6mmXaqiUqZsAAvfyiFFdJMTOW
-	 EW+o1xfuv6dBswT+l3dwErL2Myt6WiLGdGKh12S9YF2kJuw3RHd3ED9ZyxUOgN0JMowFh
-	 Qb2sQ0P+O4HxppZokVveVxkmsOUPXqq7KYBnr7tKijoL6oL34XVjWQTP4hMbljHvndQ==
+	bh=TELauMxw9rzMO+5SrN75Sune7i9Quckcv8N7DxPSxbQ=;
+	b=PxjhZ7f2lCFoq7PqNHLtJd6lAv0d+QFAJKKpW42U5VZX36S4l22LSBEalb+YbUEw7onp
+	 oOOx2hDkrqMVuzGAVlPzTAdauJ5xfVKv7gG9Pj9MurJCwYFrvJPLN7p9dpUbwukbp335B
+	 lnp9mAuSAmxz4aDlrogDMgcDjQ/BYPSNAbsrCE8MABLshel5nCkUQWCu9zHA/exaDc8Hb
+	 IFWeskh8XqlAckNbth3lVLwSwxP0t6HJfr+bmK17Du7gCqr4ti9q10tWVe3VzJMEop9OL
+	 TSXusD27QWa7Pg7NhuWi+ex4yQxL+v1/9vW+0/UO+kaEGtkPQPxPBczHhtOvEuvxf7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=h9ATxvd4;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gCdkvse3;
 	arc=none smtp.remote-ip=220.197.31.3
 Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C76606A31A;
-	Sun, 20 Dec 2026 08:46:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4C76606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB50C606A325;
+	Sun, 20 Dec 2026 08:46:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB50C606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=h9ATxvd4
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gCdkvse3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=oJ
-	cAjpmmuMdIr74LlCCS8tdMqSxvs5mqk1TjT/1UGZs=; b=h9ATxvd4IsrkWF6KrV
-	KKbhq0e4CmM2gegVOCUUl4SZKlw64j48EPn5utpCMP1n+v0mXYIWAIVIpmHvblBY
-	EuVE33+CTF4aWzW+566JZh1jBL74GXd5pBz9qO8K+0+waFkMCVpJU0XWUHUDjcwq
-	S5h6QgTHbWJP9TAn4i06JG4xE=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=TE
+	LauMxw9rzMO+5SrN75Sune7i9Quckcv8N7DxPSxbQ=; b=gCdkvse3v7+MNutOw+
+	OOygsabVzgzsgwWoqPEoQySD4dIJ0c+RHx85YgvyrKPv9FhgMFfx5vuTpJiYW0Hq
+	r1WQis3Q8u4RoceQHPqD2u+0m536wWq4FBDHAaVJYPvjtX6L33V6bqW9eF/KXJOs
+	3yzHf6At862OEdMF4/7ksGfCw=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3X1WilSdrJvvoPg--.31267S2;
-	Sun, 20 Dec 2026 16:45:23 +0800 (CST)
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3v9S5lSdrfrsDPw--.6239S2;
+	Sun, 20 Dec 2026 16:45:45 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
 To: netdev-bot+sashiko@kernel.org
-Cc: sgoutham@marvell.com,
-	rkannoth@marvell.com,
-	gakula@marvell.com,
-	sbhatta@marvell.com,
+Cc: PrashanthKumar.K.R@amd.com,
 	andrew+netdev@lunn.ch,
 	davem@davemloft.net,
 	edumazet@kernel.org,
@@ -57,12 +54,12 @@ Cc: sgoutham@marvell.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v2] octeontx2-af: mcs: validate ctrlpktrule index, type, and ownership
-Date: Sun, 20 Dec 2026 16:45:20 +0800
-Message-ID: <20261220084520.82993-1-zihengw03@163.com>
+Subject: Re: [PATCH net v2] net: amd-xgbe: clear skb after freeing on RX error path
+Date: Sun, 20 Dec 2026 16:45:43 +0800
+Message-ID: <20261220084543.83054-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179715750780.3136.4916792940106043374@kernel.org>
-References: <20261209100339.2310082-1-zihengw03@163.com> <179715750780.3136.4916792940106043374@kernel.org>
+In-Reply-To: <179751418950.3147.12388514332602945369@kernel.org>
+References: <20261214132926.228160-1-zihengw03@163.com> <179751418950.3147.12388514332602945369@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,70 +70,40 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X1WilSdrJvvoPg--.31267S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWw1fZF4fKr1fuF48Xw4rAFb_yoW5Ww13p3
-	y0gayUKF43Jw4I9rn7AF4jqFyUurs7KFy7uw1Fqr9ru3W3ZryFqFW7KayjgrWDGr1ktrya
-	gFs2g34xXa1DZa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRzHqsUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gMygmsnlaNIeQAA3W
+X-CM-TRANSID:_____wD3v9S5lSdrfrsDPw--.6239S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7XFyfJr17Gry8Jr1Utw4Utwb_yoWkKFXE9a
+	4qgwnrtw45JF17AanayrZIqrZrGF4jgry8XrnFqrnrW34rArZ5XF4kGr9Y9F1fJa1ftrZF
+	kwsF9r15GwnIvjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUUHmh7UUUUU==
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Rk4iGsnlblX5AAA3X
 
-On Sun, Dec 13, 2026, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: High]
-> Do the new ownership and range checks stop one function from writing
-> another rule's registers here? In mcs_reg.h the DA_RANGE macros step 8
-> bytes per rule, but the MAX base is only 8 bytes after the MIN base:
-[...]
-> This makes DA_RANGE_MINX(1) the same address as DA_RANGE_MAXX(0).
->
-> The COMBO macros (MIN 0x4080, MAX 0x4088, ET 0x4090) overlap in the same
-> way:
-[...]
-> The commit message says the old code allowed "overwriting another rule's
-> registers". For that to be fixed, does the per-rule stride also need to
-> change (for example 0x10 for DA_RANGE and 0x18 for COMBO, checked against
-> the hardware manual)?
+On Thu, Dec 17, 2026, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Low]
+> This isn't a bug, but this paragraph is above the --- line, so it will
+> end up in the git history. Could the testing status and the v1/v2 notes
+> move below the --- line?
+> [...]
+> It may also be worth saying in the message that CDA is only set when RX
+> hardware timestamping is enabled.
 
-Thanks for the detailed catch.  The 8-byte stride in the mcs_reg.h macros
-for DA_RANGE_MINX/DA_RANGE_MAXX (0x4040/0x4048 + a * 0x8 and 0x5d8/0x5e0
-when mcs_blks > 1, plus TX 0x4be0/0x4be8 and 0x858/0x860) and
-COMBO_{MIN,MAX,ET}X (0x4080/0x4088/0x4090 + a * 0x8 and 0x648/0x650/0x658,
-plus TX 0x4c20/0x4c28/0x4c30 and 0x8c8/0x8d0/0x8d8) is indeed a
-pre-existing macro overlap.
+Thanks for the review.  I will move the discovery/testing status and
+version notes below the --- line, drop the inaccurate QEMU/KASAN note,
+and note that CDA is set when RX hardware timestamping is enabled.
 
-v2 intentionally leaves mcs_reg.h untouched for two reasons:
+> [Severity: Medium]
+> Would it be better to also test packet->errors in the drain check, so
+> the context descriptor is consumed in the same iteration as the errored
+> frame? The frame would then only reach next_packet after its context
+> descriptor, and the save block would not see context_next set for it.
 
-1. This patch specifically targets the software validation and mailbox
-   race bugs in mcs.c and mcs_rvu_if.c: uninitialized offset on unknown
-   rule_type, allocation spillover across rule types, out-of-bounds
-   ctrlpktrule2pf_map[] accesses, ignored mcs_free_rsrc() errors,
-   rule_idx underflow and BIT_ULL(rule_idx) shift UB, cross-PF ownership
-   bypass, shared BAR4 double-fetch / in-place writes, and missing
-   rvu->rsrc_lock serialization on writes.  With v2 applied, out-of-bounds
-   and underflowed MMIO accesses are blocked across all five rule types,
-   and per-function isolation holds for ETH (ETYPE_CFGX), DA (DAX), and
-   MAC rules.
-
-2. Fixing the DA_RANGE and COMBO register strides in mcs_reg.h requires
-   verifying the exact CN10K-B and CNF10K-B register map against Marvell
-   hardware documentation and testing on real hardware.  Guessing a
-   0x10/0x18 stride without hardware confirmation risks breaking valid
-   register offsets in a -net / stable bugfix, so that should be
-   handled in a separate patch by the Marvell maintainers or with
-   hardware verification.
-
-> [Severity: High]
-> This isn't a bug introduced by this patch, but the pattern fixed here
-> still exists in rvu_mbox_handler_mcs_free_resources() in mcs_rvu_if.c:
-[...]
-> Since this patch is tagged for stable as MCS mailbox hardening, should
-> these paths be covered too?
-
-Those issues in rvu_mbox_handler_mcs_free_resources() and the other
-general MCS resource handlers (flow_ids, secy, sc, sa) are separate
-pre-existing bugs that were intentionally left out of scope to keep this
-stable fix focused on the ctrlpktrule alloc/free/write path.  They can
-be addressed in a separate follow-up patch.
+Yes, that is legitimate.  I will respin as v3 to unify error and
+packet->errors draining in xgbe_rx_poll() (freeing skb, clearing
+skb = NULL, setting error = 1, and jumping to read_again whenever
+!last || context_next is set) so the trailing timestamp context
+descriptor is drained cleanly too.
 
 Thanks,
 Ziheng Wei
+
+pw-bot: cr
 
