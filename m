@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797796991;
-	b=3yNSNlb1Jka/3AdmXzIqM6345dQQ/waKmsTiVhUnNZ8nFEhdd1VpSw+h/Mj+vg3FXkgI
-	 r5gs9boViX1/XScdM/j4JBRbT4Er85D2MDWV1gNrORbu/ZQA2ImN5KrQZ0uKIZTPXEWzw
-	 Tt2aKdFAK0kB6lx1BuK392XscHA0tb3Z9y+y09wFtvGdTpOiRKvJnRO/+eMGHb/ad1Jo5
-	 fWjVIocD7kQEMUpvu6ybTICGWoaV/qStFRc5usJZx+HjCxy8WB+noIutGBAaJFhZQ3ZBd
-	 ZSv9FYjGpAVyZiVTiWFxpWmryeAl+XasxnFlLFEo1O030syL0kHc/DBPO2yrhgpiwsg==
+	t=1797796997;
+	b=trg80Gqt3zvlTiW6dyv4smHG/7toLYoAK6yIP599vyBrsDErSBcoSFQHsS/W1Nu/JXjH
+	 B+T/JSceqauS8/SmAvG6fA6863/hlCwhuHuzZQ0+W9+Zz6uNIIktxhO2r5REUCnlYUpp8
+	 pgX0or45AKPyIs4yZiR6Uf87HZa2cvs8j7oumyVOL8DAvkDa/Dnfpu7NT8qnMyMpp8GZV
+	 EHllXe2X6wMUXMfmnD/QJInkxQ1MBqS+ESUDcVbr4h6fXd9jAeDDLzTJlqRpnD8wmg3NB
+	 s2d7Lgvp7VOOG3vA9zt3Yy6FROHT33O5U0jhH75XJ+rkXgC7Tpmj1gOmQJEKjaIrY2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797796991;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=KqHyCb7lzeVFYd7uSRm564Sm87of6tcX8Bzfc4Mw7/Y=;
-	b=yO3JSpJiYyVqWRdufch48ErDdVEYnRnTZNes+GC4L+XNplKZnS0vQ6+575ixkhCgmh2F
-	 Q7ewCsNm4khqMztOxAwr0b84wLd3N9Zzzi9gmGCgFlyI5u2PADpElhsFD9zhg9ur2ZcIE
-	 s7t7mhkgEuKcXntxJTK1AsdobRbhqZryhGOMVhzVtT6jadEUI/c6hM6QPhT46ydIKiWyJ
-	 9tK+4aWeUs894S8JH8zlWvcoQ8Z2o1jNYA6jKHT4o2J8t6rYLHSyva66SDujkivV6hDxu
-	 xi16TDuK+u2+3NP+UD1n9vnytXF7VlWEDdbbhNIc8uVQxCOCC/thDtKyy1ChivRpt2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797796997;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=YHJEeYOVPZV6p9JytvWUENrLQmp0hpHZEINMRnh5JxA=;
+	b=er4RHkUPxEm8HUkNi2Lz+O9jVASDDosUMQyBcPmdbifb6MJJHgfw43gcT1QQUxdMzdei
+	 cB75pjaZWm76mz2XwmNAnr3dGJikvGrEF9fpRewPsRzuqph/BAbWExyHgclwX9aCctCBD
+	 QsXXLm2NLeXF7nOdVapzW4KQtHl7wQedXlCQbMS28DDh/K+BB+RZEPO6VyFF21Qvtej7m
+	 TIvorQ880GslFmkreLmm6Sw/uR04S1UM3ti9y58CeZy36jUHLBzi/8Wc/9zHo9BgtvulL
+	 NdwxmRIU2zl/WVBff3WbVkYL/UpnKCzqb9lKNDKooKRlPb+BYeQBI/MJN8SSdWpdCgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PZw1TIGb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdkDzCwn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A442F606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:03:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32344606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:03:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PZw1TIGb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D2831F000D9;
-	Sun, 20 Dec 2026 20:03:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797796991;
-	bh=KqHyCb7lzeVFYd7uSRm564Sm87of6tcX8Bzfc4Mw7/Y=;
-	h=Subject:To:Cc:From:Date;
-	b=PZw1TIGbs0IaGRNS+Pg5Ted/LCdo5RI7km7iY04pQ6e2x5nQYJsMra9QTAxJwrNGm
-	 tWidEKXgT56JEFqORFl8o4sgv8gfCZFKZiIXGxUG/8kyxc9VuKunXvFeoIk4l06oSb
-	 KZvgpBn9G4TEJYJYdnXN43P52mNZk+Fy1x91Uvzk=
-Subject: FAILED: patch "[PATCH] KVM: arm64: nv: Update the shadow MMU's VMID for AT emulation" failed to apply to 6.18-stable tree
-To: dan@pereq.eu,maz@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 20:57:26 +0100
-Message-ID: <2026122025-extenuate-legend-09ac@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdkDzCwn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 123E11F000D9;
+	Sun, 20 Dec 2026 20:03:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797796996;
+	bh=YHJEeYOVPZV6p9JytvWUENrLQmp0hpHZEINMRnh5JxA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=BdkDzCwn/fh0KNYpIFalZG2+PqYxeYWYA77ev1LXnT5+QWhs4i3+mnTPtBiTVRi8B
+	 msD4cJPSy1IYjIxtvfZA0YdO8g/tfAuJjZzHpKbpK21hNaiEVRxl3fWkTMRr815qBz
+	 nuELTYYlmxW4bO2hVPkLbhRiQCfDRR9bwiAgSzJjtCpC7Eh+9mwmBI6BRzKw0lJ2Jm
+	 L4LCHjWQx2t504M2Jg/3MQdcRqW3FAl1p0Ig7kp56+28xwSN4PUBaSWkh7thDlj3/y
+	 wqe4IbP0in5xlcKgvuEyXNRkgqyFbtTXq5n4Ncya8Sq6F7wS+BtJOvoYE+Ox5B0PTP
+	 HGBK4ks8Cpu6w==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Vladimir Petrzhikovskii <vladimir@dfb.sh>,
+	Nikolai Kalinin <nikolai@kalinidze.me>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] vdpa/mlx5: Bound the KLM count of the user MR
+Date: Sun, 20 Dec 2026 15:03:15 -0500
+Message-ID: <20261220200251.734814-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122036-veto-unbroken-ee96@gregkh>
+References: <2026122036-veto-unbroken-ee96@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,88 +61,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
+From: Vladimir Petrzhikovskii <vladimir@dfb.sh>
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+[ Upstream commit 8ce544de43bf4fe732a9d45f1fbc98ef77b3a34a ]
 
-To reproduce the conflict and resubmit, you may use the following commands:
+create_user_mr() builds one indirect MKey that covers the whole vhost
+IOTLB. It fills each gap between two mappings with null KLMs, one per
+GiB, and never checks the total number of KLMs against the device
+limit, MLX5_CAP_GEN(log_max_klm_list_size).
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x 838cc55b3c647bec9f604ab72e770d44db26bf18
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122025-extenuate-legend-09ac@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+With a virtio-IOMMU the guest chooses the IOVAs: the VMM (QEMU)
+forwards each map the guest makes to the vhost-vDPA device. If the
+guest maps one page at IOVA 0 and one at IOVA 2^58, the driver needs
+more than 2^28 KLMs. create_indirect_key() computes the buffer size in
+an int, which overflows: the driver allocates 336 bytes, and
+fill_indir() then writes 16 bytes per KLM, 4 GiB in total, far past
+the end of the buffer.
 
-thanks,
+For a huge gap the count is also wrong: the number of null KLMs of one
+gap does not fit in the int that holds it, and rounding the gap up to
+whole GiB wraps.
 
-greg k-h
+Refuse a map that needs more KLMs than the device supports, or more
+than fit in a CREATE_MKEY command, before any key is created. A normal
+guest is unaffected: memory at 0-3 GiB and 4-68 GiB needs 68 KLMs.
 
------------------- original commit in Linus's tree ------------------
+Found by an LLM code review agent auditing vhost-vDPA backends. We have
+no mlx5 hardware, so the fix is untested on it.
 
-From 838cc55b3c647bec9f604ab72e770d44db26bf18 Mon Sep 17 00:00:00 2001
-From: Dan Carpenter <dan@pereq.eu>
-Date: Wed, 2 Dec 2026 13:08:58 +0300
-Subject: [PATCH] KVM: arm64: nv: Update the shadow MMU's VMID for AT emulation
-
-There is a missing kvm_arm_vmid_update() before the __load_stage2()
-in __kvm_at_s1e01_fast().  The bug affects nested virtualization on
-arm64.
-
-In KVM a "stage 2" refers to the VM's page table mappings. The
-__kvm_at_s1e01_fast() function emulates the AT instruction, which
-translates a virtual address the way the MMU would and returns the
-result.
-
-Each stage 2 has a VMID, which the hardware uses to tag TLB and
-walk-cache entries, so that one VM never uses another's entries.  There
-are only 2^8 or 2^16 VMIDs, which is quite limited, so vmid.c hands
-them out by generation.  When they run out, a rollover starts a new
-generation and flushes the TLBs: the VMIDs active on a CPU at that
-moment are kept, and every other VMID can be given to another VM.
-
-The kvm_arm_vmid_update() function checks the VMID's generation, takes
-a new VMID if it is from an old generation, and marks it as active on
-this CPU.  Without this, the shadow MMU's VMID could be an old one that
-now belongs to another VM, or a rollover on another CPU could hand it
-to another VM while we are using it.  Either way the AT fills TLB entries
-tagged with another VM's VMID.
-
-To fix this, call kvm_arm_vmid_update() to update the VMID before loading
-the shadow stage 2.  That marks it as active on the CPU.  Then at the end
-of the function, undo that.  Restore the original VMID as active while
-checking for and handling rollover.
-
-Fixes: 477e89cabb14 ("KVM: arm64: nv: Add basic emulation of AT S1E{0,1}{R,W}")
+Fixes: 94abbccdf291 ("vdpa/mlx5: Add shared memory registration code")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
-Link: https://patch.msgid.link/20261202-nv-tcr2-v4_send-v4-3-6baf9cfdae8e@pereq.eu
-Signed-off-by: Marc Zyngier <maz@kernel.org>
+Co-developed-by: Nikolai Kalinin <nikolai@kalinidze.me>
+Signed-off-by: Nikolai Kalinin <nikolai@kalinidze.me>
+Signed-off-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261120-b4-mlx5-klm-v2-1-5b37ace483ff@dfb.sh>
+[ sashal: Replaced the unavailable DIV_ROUND_UP_POW2() macro with equivalent overflow-safe arithmetic. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/vdpa/mlx5/core/mlx5_vdpa.h |  2 +-
+ drivers/vdpa/mlx5/core/mr.c        | 19 ++++++++++++++++---
+ 2 files changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-index f28791bc35ac..6d5f45ed29a5 100644
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -1484,6 +1484,7 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 		}
- 	}
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, SCTLR_EL1),	SYS_SCTLR);
-+	kvm_arm_vmid_update(&mmu->vmid);
- 	__load_stage2(mmu);
+diff --git a/drivers/vdpa/mlx5/core/mlx5_vdpa.h b/drivers/vdpa/mlx5/core/mlx5_vdpa.h
+index 9727b4352c40b..2615a367c3b5e 100644
+--- a/drivers/vdpa/mlx5/core/mlx5_vdpa.h
++++ b/drivers/vdpa/mlx5/core/mlx5_vdpa.h
+@@ -32,7 +32,7 @@ struct mlx5_vdpa_mr {
+ 	/* list of direct MRs descendants of this indirect mr */
+ 	struct list_head head;
+ 	unsigned long num_directs;
+-	unsigned long num_klms;
++	u64 num_klms;
+ 	/* state of dvq mr */
+ 	bool initialized;
  
- skip_mmu_switch:
-@@ -1523,6 +1524,8 @@ skip_mmu_switch:
- 	write_sysreg_hcr(HCR_HOST_VHE_FLAGS);
+diff --git a/drivers/vdpa/mlx5/core/mr.c b/drivers/vdpa/mlx5/core/mr.c
+index 2c0e3ae87476a..7e109b2ca626d 100644
+--- a/drivers/vdpa/mlx5/core/mr.c
++++ b/drivers/vdpa/mlx5/core/mr.c
+@@ -182,6 +182,9 @@ static int klm_byte_size(int nklms)
+ 	return 16 * ALIGN(nklms, 4);
+ }
  
- 	if (mmu_cs) {
-+		kvm_arm_vmid_update(&vcpu->arch.hw_mmu->vmid);
-+		config.vttbr = kvm_get_vttbr(vcpu->arch.hw_mmu);
- 		__mmu_config_restore(&config);
- 	} else {
- 		if (tcr2_cs)
++#define MLX5_VDPA_MAX_KLMS_INLEN \
++	ALIGN_DOWN((INT_MAX - MLX5_ST_SZ_BYTES(create_mkey_in)) / 16, 4)
++
+ static int create_indirect_key(struct mlx5_vdpa_dev *mvdev, struct mlx5_vdpa_mr *mr)
+ {
+ 	int inlen;
+@@ -370,9 +373,13 @@ static int create_user_mr(struct mlx5_vdpa_dev *mvdev, struct vhost_iotlb *iotlb
+ 	u64 ps = U64_MAX;
+ 	u64 pe = U64_MAX;
+ 	u64 start = 0;
++	u64 klm_limit;
+ 	int err = 0;
+-	int nnuls;
++	u64 nnuls;
+ 
++	klm_limit = min_t(u64, BIT_ULL(MLX5_CAP_GEN(mvdev->mdev, log_max_klm_list_size)),
++			  MLX5_VDPA_MAX_KLMS_INLEN);
++	mr->num_klms = 0;
+ 	INIT_LIST_HEAD(&mr->head);
+ 	for (map = vhost_iotlb_itree_first(iotlb, start, last); map;
+ 	     map = vhost_iotlb_itree_next(map, start, last)) {
+@@ -385,8 +392,7 @@ static int create_user_mr(struct mlx5_vdpa_dev *mvdev, struct vhost_iotlb *iotlb
+ 					/* We have a hole in the map. Check how
+ 					 * many null keys are required to fill it.
+ 					 */
+-					nnuls = MLX5_DIV_ROUND_UP_POW2(map->start - pe,
+-								       LOG_MAX_KLM_SIZE);
++					nnuls = (map->start - pe - 1) / MAX_KLM_SIZE + 1;
+ 					mr->num_klms += nnuls;
+ 				}
+ 				err = add_direct_chain(mvdev, ps, pe - ps, pperm, iotlb);
+@@ -402,6 +408,13 @@ static int create_user_mr(struct mlx5_vdpa_dev *mvdev, struct vhost_iotlb *iotlb
+ 	if (err)
+ 		goto err_chain;
+ 
++	if (mr->num_klms > klm_limit) {
++		mlx5_vdpa_warn(mvdev, "map needs %llu KLMs, limit is %llu\n",
++			       mr->num_klms, klm_limit);
++		err = -E2BIG;
++		goto err_chain;
++	}
++
+ 	/* Create the memory key that defines the guests's address space. This
+ 	 * memory key refers to the direct keys that contain the MTT
+ 	 * translations
+-- 
+2.53.0
 
