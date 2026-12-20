@@ -1,64 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797784893;
-	b=XAqVzDXou6sW+TCeo/0z4Lk5VyYsMCqc0GI+7kSKidj6sEkTNewaksZ0Hc2cM97FGSuf
-	 nlfE7SZ3xSfIPt5U4JeMbICyCpq4Cn8l1+X44m7E/eIMooxzDKLGgLGOmcnHL0n0WTJvG
-	 qxkZbBjyOPoLwmBcI2Z7fQUCHSaYAkEbyVqNRbOLypo1A4RqilINe/bK+9WFyxtvbgY3w
-	 UFvEzc/RbfJmnQMp0Zh4r5uVSIuHwMW49hORt64I+VJhe25oOV5eWeR+mCFHAFgZBD5ry
-	 iORXQB2UCJb0kI3NQuKPDB6rRzl8SOPKs9Bm/rd5Ysmvaz2BOpSzvjEVROaMlhYJMGw==
+	t=1797785377;
+	b=jwmZhKeq0+zakAjPvOBdpEKhK1C+D4GFpjWd4FcRCSiuTlMkjiXpj+7b8O6xw5XX9vf7
+	 LjvjWZCeQMHgDQ35Ogt9NFVYAXoVdyImnJndyc5SiPklaXpg4Z4RXQznJZLs9dQGFpSxy
+	 TX+CmnRLg4EQbnUPKjoLGPI4tDdN0if/L3+zfhH6rZp+VwYtxwrppbTM3B2cDB+fIcB1L
+	 X+oza+m6Kni0tzmHlfhc6Og+oQJZpiqj1LE7wAF75X2aM63UdWT0hr8JtTdlIgKN1MGc0
+	 tNN6nOyLwe1EGFOoMOg81Ag2Ypl9vtAPvzbm3IWoIybZMTSxOPt9Si4dgiZPPx+y0zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797784893;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=NikrIrTHcLp25blYeUSg/p+j3y9qAVW1+URq2C5Pakk=;
-	b=zJaOudriJ6O5rGdGpPBnBZrKExUVQmeWfLBOnh6QqliXKGd1Hy6yEsMOf3wViBDypbV8
-	 MTtOoWlf4HQIbfSXRu2v8DyhVSr04PJp2cEvTXsARxj3/8AJSNZ3ECWxb3raUb4HnYLqo
-	 LRUgvikWcv1XzFVohf/E1rCOAKBGbs4uOE9he9KG719yCR5ze18JM/n3FeAYSxm9osBf7
-	 x5VcR96Rh1VrCSwUM8aaegHbC9nK3rA5GBdpU6ueTQCz5Y1tYZetOhAN22/TsjBH2g59j
-	 n7+xL012LLZ/TYWP9HARl9Y3wIJL/aZ0R55XvvgKuwpK/uShNZGA3pGqWDQ3C405PJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785377;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=XLGA5wfjbvuZpJGDWwOCNvFGLZWpO1E9qzgJUffC3/Y=;
+	b=xTYmtzsPBWqekD8cnyZHQYPwGwxac03RfMLpDHuwRtp+1zrJmsqMUs0FeNwPqsl1z+N0
+	 uvsB6P0X4ZLFbbkSfdslrSCmA+A7eW2llH/fHFf0XWt1lUOc/Q3Cys7n2HxVHA5vZf7jn
+	 WhoCNhpq5vuzJJG8yz9Pn4eSDAPT8KLw8koA7XRkMH1vrjBA/oGqY7IzLsdeNWnh7Z9pm
+	 56m5QTbacqdTmZQ7mNd42erTnzsqbFRoKKxBiOxFIfI5o8vTg9yyW2adzylrPVyWyr7mx
+	 nMIJmIkWVEoQqaNW1wIEVJ/M8OMXStHoA04yFDblLx9yK/zvvc1LVNuRDG4mQ8cMCvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MJwQY7lO;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fPvore2i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12F8606A31A;
-	Sun, 20 Dec 2026 16:41:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C12F8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA4D606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:49:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=MJwQY7lO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=NikrIrTHcLp25blYeUSg/p+j3y9qAVW1+URq2C5Pakk=; b=MJwQY7lOOta+fEVIkX9c46ylhk
-	vmPdv/B0eFvoJtZXkl0fmYqxj89axG/lVKTs38PnauhF+Fwdm/j6sL8bbHencYX0cLCo/VkL8zU3n
-	sUUOOtwu2FeAJJIHXHxx3dmSDalhujRJfHmLuW4qQJBbtlyLAWRy0npVAHMd4shaEXs4=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfJyO-006Gkb-Du; Sun, 20 Dec 2026 17:41:24 +0100
-Date: Sun, 20 Dec 2026 17:41:24 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: willie.wiholm@tritechsolutions.se
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
-	netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v2 2/2] net: phy: dp83867: clear latched WoL
- interrupt before suspend
-Message-ID: <2a3455c6-6964-47f8-bdce-12aec2ccb5cf@lunn.ch>
-References: <20261220-wol-net-v2-0-d8cf66d9a264@tritechsolutions.se>
- <20261220-wol-net-v2-2-d8cf66d9a264@tritechsolutions.se>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fPvore2i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEB1F1F000D9;
+	Sun, 20 Dec 2026 16:49:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797785377;
+	bh=XLGA5wfjbvuZpJGDWwOCNvFGLZWpO1E9qzgJUffC3/Y=;
+	h=Subject:To:Cc:From:Date;
+	b=fPvore2iZaYkB4v0tM8chHnHiXEXAtdIXsi7mg4Az/GMf92Xvkk6SSi4hZym1eO/P
+	 5ldMQKoYddGxmLTb08+9dyBnEP5NzqImtB6sQhHWXKpsmNmGRZ4qAyD1ZA1lXVXmNZ
+	 sGSiuvhL03b/DoMRapy9ltCyAWc1hnYaCgDyKZAs=
+Subject: FAILED: patch "[PATCH] vdpa/mlx5: Bound the KLM count of the user MR" failed to apply to 6.6-stable tree
+To: vladimir@dfb.sh,dtatulea@nvidia.com,mst@redhat.com,nikolai@kalinidze.me
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Sun, 20 Dec 2026 17:38:35 +0100
+Message-ID: <2026122035-mustang-rice-5e9d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,46 +51,141 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220-wol-net-v2-2-d8cf66d9a264@tritechsolutions.se>
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 04:16:17PM +0100, Willie Wiholm via B4 Relay wrote:
-> From: Willie Wiholm <willie.wiholm@tritechsolutions.se>
-> 
-> WOL_INT in ISR is latched until ISR is read. When the PHY has no IRQ,
-> nothing reads ISR, so a magic packet received while the system is
-> running leaves the WoL interrupt pending and INT/PWDN_N asserted. The
-> next suspend then does not wake up on a magic packet, as the pin is
-> already active.
-> 
-> With WoL enabled, phy_suspend() does not call the driver's suspend
-> callback, so the driver has no chance to clear the interrupt. Set
-> PHY_ALWAYS_CALL_SUSPEND and, when WoL is enabled, only read ISR in
-> dp83867_suspend(). ISR is only read when the PHY has no IRQ, so that
-> pending interrupts are not lost when it has one. Without WoL the
-> behaviour is unchanged.
-> 
-> bcm54xx_suspend() acknowledges the WoL interrupt before suspend in the
-> same way.
 
-That is something different. If you look at the code:
+The patch below does not apply to the 6.6-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-return phy_interrupt_is_valid(phydev) || priv->wake_irq >= 0;
+To reproduce the conflict and resubmit, you may use the following commands:
 
-There needs to be a normal interrupt, or a special interrupt just to
-wake the system up. This is not a valid argument.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git checkout FETCH_HEAD
+git cherry-pick -x 8ce544de43bf4fe732a9d45f1fbc98ef77b3a34a
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122035-mustang-rice-5e9d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
-As you pointed out in the previous patch, the pin is only set as an
-output when interrupt is valid. So we know there are no systems today
-that work with WoL and polling. So we can restrict get_wol and set_wol
-to return WoL is not supported unless there is an interrupt. That
-cannot cause regressions. And that will fix a number of devices which
-say they support WoL but in fact don't.
+thanks,
 
-You either need to support interrupts, so WoL just works as this PHY
-driver intends, or you need to somehow tell the PHY your board is
-special. I would prefer the first, otherwise you are just making the
-WoL mess worse.
+greg k-h
 
-	Andrew
+------------------ original commit in Linus's tree ------------------
+
+From 8ce544de43bf4fe732a9d45f1fbc98ef77b3a34a Mon Sep 17 00:00:00 2001
+From: Vladimir Petrzhikovskii <vladimir@dfb.sh>
+Date: Fri, 20 Nov 2026 14:23:44 +0100
+Subject: [PATCH] vdpa/mlx5: Bound the KLM count of the user MR
+
+create_user_mr() builds one indirect MKey that covers the whole vhost
+IOTLB. It fills each gap between two mappings with null KLMs, one per
+GiB, and never checks the total number of KLMs against the device
+limit, MLX5_CAP_GEN(log_max_klm_list_size).
+
+With a virtio-IOMMU the guest chooses the IOVAs: the VMM (QEMU)
+forwards each map the guest makes to the vhost-vDPA device. If the
+guest maps one page at IOVA 0 and one at IOVA 2^58, the driver needs
+more than 2^28 KLMs. create_indirect_key() computes the buffer size in
+an int, which overflows: the driver allocates 336 bytes, and
+fill_indir() then writes 16 bytes per KLM, 4 GiB in total, far past
+the end of the buffer.
+
+For a huge gap the count is also wrong: the number of null KLMs of one
+gap does not fit in the int that holds it, and rounding the gap up to
+whole GiB wraps.
+
+Refuse a map that needs more KLMs than the device supports, or more
+than fit in a CREATE_MKEY command, before any key is created. A normal
+guest is unaffected: memory at 0-3 GiB and 4-68 GiB needs 68 KLMs.
+
+Found by an LLM code review agent auditing vhost-vDPA backends. We have
+no mlx5 hardware, so the fix is untested on it.
+
+Fixes: 94abbccdf291 ("vdpa/mlx5: Add shared memory registration code")
+Cc: stable@vger.kernel.org
+Co-developed-by: Nikolai Kalinin <nikolai@kalinidze.me>
+Signed-off-by: Nikolai Kalinin <nikolai@kalinidze.me>
+Signed-off-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261120-b4-mlx5-klm-v2-1-5b37ace483ff@dfb.sh>
+
+diff --git a/drivers/vdpa/mlx5/core/mlx5_vdpa.h b/drivers/vdpa/mlx5/core/mlx5_vdpa.h
+index 42f2f44b383c..1d84824ca429 100644
+--- a/drivers/vdpa/mlx5/core/mlx5_vdpa.h
++++ b/drivers/vdpa/mlx5/core/mlx5_vdpa.h
+@@ -32,7 +32,7 @@ struct mlx5_vdpa_mr {
+ 	/* list of direct MRs descendants of this indirect mr */
+ 	struct list_head head;
+ 	unsigned long num_directs;
+-	unsigned long num_klms;
++	u64 num_klms;
+ 
+ 	struct vhost_iotlb *iotlb;
+ 
+diff --git a/drivers/vdpa/mlx5/core/mr.c b/drivers/vdpa/mlx5/core/mr.c
+index b0c5ff23d022..d902f7ee9ab6 100644
+--- a/drivers/vdpa/mlx5/core/mr.c
++++ b/drivers/vdpa/mlx5/core/mr.c
+@@ -206,6 +206,15 @@ static int klm_byte_size(int nklms)
+ 	return 16 * ALIGN(nklms, 4);
+ }
+ 
++#define MLX5_VDPA_MAX_KLMS_INLEN \
++	ALIGN_DOWN((INT_MAX - MLX5_ST_SZ_BYTES(create_mkey_in)) / 16, 4)
++
++static u64 max_klms(struct mlx5_vdpa_dev *mvdev)
++{
++	return min_t(u64, BIT_ULL(MLX5_CAP_GEN(mvdev->mdev, log_max_klm_list_size)),
++		     MLX5_VDPA_MAX_KLMS_INLEN);
++}
++
+ #define MLX5_VDPA_MTT_ALIGN 16
+ 
+ static int create_direct_keys(struct mlx5_vdpa_dev *mvdev, struct mlx5_vdpa_mr *mr)
+@@ -501,6 +510,7 @@ static int create_user_mr(struct mlx5_vdpa_dev *mvdev,
+ {
+ 	struct mlx5_vdpa_direct_mr *dmr;
+ 	struct mlx5_vdpa_direct_mr *n;
++	u64 klm_limit = max_klms(mvdev);
+ 	struct vhost_iotlb_map *map;
+ 	u32 pperm = U16_MAX;
+ 	u64 last = U64_MAX;
+@@ -508,7 +518,7 @@ static int create_user_mr(struct mlx5_vdpa_dev *mvdev,
+ 	u64 pe = U64_MAX;
+ 	u64 start = 0;
+ 	int err = 0;
+-	int nnuls;
++	u64 nnuls;
+ 
+ 	INIT_LIST_HEAD(&mr->head);
+ 	for (map = vhost_iotlb_itree_first(iotlb, start, last); map;
+@@ -522,8 +532,8 @@ static int create_user_mr(struct mlx5_vdpa_dev *mvdev,
+ 					/* We have a hole in the map. Check how
+ 					 * many null keys are required to fill it.
+ 					 */
+-					nnuls = MLX5_DIV_ROUND_UP_POW2(map->start - pe,
+-								       LOG_MAX_KLM_SIZE);
++					nnuls = DIV_ROUND_UP_POW2(map->start - pe,
++								  MAX_KLM_SIZE);
+ 					mr->num_klms += nnuls;
+ 				}
+ 				err = add_direct_chain(mvdev, mr, ps, pe - ps, pperm, iotlb);
+@@ -539,6 +549,13 @@ static int create_user_mr(struct mlx5_vdpa_dev *mvdev,
+ 	if (err)
+ 		goto err_chain;
+ 
++	if (mr->num_klms > klm_limit) {
++		mlx5_vdpa_warn(mvdev, "map needs %llu KLMs, limit is %llu\n",
++			       mr->num_klms, klm_limit);
++		err = -E2BIG;
++		goto err_chain;
++	}
++
+ 	err = create_direct_keys(mvdev, mr);
+ 	if (err)
+ 		goto err_chain;
+
