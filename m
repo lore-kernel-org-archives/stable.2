@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787210;
-	b=Ma+DFZbkhsnHj7AUAwcN2eO9BQS4OL7SS1ywjiqFNLYxZX5ZWhKjMRdtccZqVFwVGLPM
-	 wayhmoRB7geZozn0ZUzR2F7hvgr604FsDy1Rze4JXeK/hk81zfDyA91yv+WNBAD65Qq54
-	 QQliOaAXUs7gfoTQm1fmNoM6j1YRmMkm4RTvv5NYSKp4kMSIkwmEnbRoMTDRCmNPmRF5J
-	 m+2R6Fa0xSB/k/TtXSoHC2+5ikAVwNgChuCzHOUemQA09ARcm2VLLrHKnXO/3G3iyV7Eg
-	 NodwdeCaseftA4rm6VLlmaO7bu9JwY2r01997dzqjtf8zYHHNqYk0dY1+/dPn3HI49A==
+	t=1797787213;
+	b=S6xe2P5EKReXUxHQRBYCagdP2vORPcfCch7vIkrLkgx2aEn4/LrVGSJ0+kRGAeFy9UKE
+	 on/MnTOQTKLdujyP1STXMVspEmSQDZhY/WDdrGu0BW/Z82QFK8sUmh8ZGHFpXNBq/x5FD
+	 g5bcwfsu/JtQh5ixrPLpAs8A71mLk/SmZGWDKKPD6svTKTf1IQL3AARgNfeU9WL7DkCK7
+	 xIpSdGl0+WTppyMLzZsgxIHJe2/YiJzPFJ79Zr7xtarwHmMkBJFbElquGOCQcUccCrpTL
+	 wCxl71NY5MDPP39f6OkCcs/ZQKU8euIP8VFiiNG+W7TQHzlFxg/9+4laFIfv5WBqNnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787213;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=T3IswHNDHOc5LOmJ4Yjy6Pb2gGqjwhgFDDLfnuSzb/A=;
-	b=N+XIx68QbprMkIeeYNEqkL5UD/YsrSnfyLwz+kJvV5DBqfz7VYMfrwErQlrKPKTuBoXU
-	 PY4DLpuwD2skkZvJ3uY4z1Gdol1zVpt6VPOiWXJBRJPFef08t1Ih3+KbohvskgMOeynPv
-	 tUG8O+mfgGd/mUX4WUYbulx8GWo3fWgXM1UvAaGL6Po1ip6anV0JicYXuVsYc+IPRunbb
-	 JQUCus3EsiLVPRQ5ptIWoc+7xB6c7oBHvG76eVJDThX321WPTFFP+awTo0rjHO4xwNnyj
-	 p6SGKkaPoeuByLNSZytUAE6gFl6JZfSD74Sw3Jvk/VlmYovyWD+W/hHaJMK0/gQuPng==
+	bh=FbdTBbx1+aBY1q1qGpiR63rnZYFHUxFF6KRYQPTkYIA=;
+	b=QQnx3mj9gwooxPgEQdEqr50xyBVDPT5mGLCHQ4F4DM5uwdz+7d68MvNWeqXmjMbXg/SD
+	 U4K5IfoBFN2Q51B28g2xVN1LRo2QVjAgS8YHxl1aC3qMI+b9y2CDiQD0p3L9tjn8HxH3R
+	 fynyr0DXPNXhQlCdVOK/teiYVtSy1LKtS+FQD9gkFK6b8CLI8g3yDgq9S27uXGy+dXLGq
+	 VwE/9Ym1wX8pSkJxCT9fgLNzmUzTk8sePMQsYy1Jh0QoJaAozMJhsLv7/8HQ82lFufiO1
+	 oM8KFyOtKvl2OEZeY7dKCP0I6MPRv/TkfauLyWqP6LZcIkDd3YN+BZ0MGthL1tkp7zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Wsagc4J/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rlpCkga0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F63606A334
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4CB606A688
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:20:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wsagc4J/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E2731F000DA;
-	Sun, 20 Dec 2026 17:20:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rlpCkga0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A10E1F000DC;
+	Sun, 20 Dec 2026 17:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797787210;
-	bh=T3IswHNDHOc5LOmJ4Yjy6Pb2gGqjwhgFDDLfnuSzb/A=;
+	s=korg; t=1797787212;
+	bh=FbdTBbx1+aBY1q1qGpiR63rnZYFHUxFF6KRYQPTkYIA=;
 	h=Subject:To:Cc:From:Date;
-	b=Wsagc4J/tW/C0brLBYSvUkQ7XMQKgElvDQUc5/UsGQVkcMUblSO5vBGgV1IvTX/Aj
-	 vkGtnT0UY6afVNC07VcGl5gjZYPw3WkT9wKL9/qvgdznZeBLkpkPj/bQI4twrezsKA
-	 28s+CiqEbwWnWJBc6LIyldrpmv1qJ3/fAMmcZNUA=
-Subject: FAILED: patch "[PATCH] pmdomain: sunxi: Unregister D1 PPU domains on driver removal" failed to apply to 6.6-stable tree
-To: 202300460064@mail.sdu.edu.cn,ulfh@kernel.org
+	b=rlpCkga0ArpwEzsO+wNP+/PFAH9a2dGQE0rtV8G+bZjeuPgyu4fozRfrnNsju4KWB
+	 txoL5/Zja44LOghrw63xxryc/ARbEOTFqp2X4NSGGVWIUQc2Z3ZkFV5GLOf/TlS9fi
+	 pNR6BlgugibJIeedwKOqnVEqkM2BR91RxDxqasKg=
+Subject: FAILED: patch "[PATCH] mptcp: start close timeout on initial sf shutdown" failed to apply to 6.1-stable tree
+To: matttbe@kernel.org,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 18:16:02 +0100
-Message-ID: <2026122002-coastal-fringe-e37f@gregkh>
+Date: Sun, 20 Dec 2026 18:19:03 +0100
+Message-ID: <2026122003-ethanol-washday-7ecd@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 9b3137eb3d70b01eb1d8c75d26515232620d12dc
+git cherry-pick -x 7ec9d7df2f8c3a027e4f2733007f796b31eec7ee
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122002-coastal-fringe-e37f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122003-ethanol-washday-7ecd@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
@@ -75,67 +75,59 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 9b3137eb3d70b01eb1d8c75d26515232620d12dc Mon Sep 17 00:00:00 2001
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Date: Sat, 28 Nov 2026 19:02:22 +0800
-Subject: [PATCH] pmdomain: sunxi: Unregister D1 PPU domains on driver removal
+From 7ec9d7df2f8c3a027e4f2733007f796b31eec7ee Mon Sep 17 00:00:00 2001
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Date: Wed, 9 Dec 2026 13:28:49 +0100
+Subject: [PATCH] mptcp: start close timeout on initial sf shutdown
 
-The D1 PPU driver leaves its provider and power domains registered on
-module unload. Delete the provider and remove each domain that was
-initialized. Also unwind these domains if provider registration fails.
+When the initial subflow is closed while it is not in TCP_CLOSE, e.g.
+after a FIN without DATA_FIN from the peer, it is only shut down, and
+stays in the connection list. The check for an MPTCP socket without
+subflows then missed it: it only looks for an initial subflow in
+TCP_CLOSE, and when this subflow reaches this state later on,
+mptcp_close_ssk() ignores it, as it has already been processed. A
+socket still owned by the application then stayed without any usable
+subflow, without close timeout nor error, and with blocked send() or
+recv() calls, for good.
 
-This issue was found by our static analysis tool under development.
+When only this shut down initial subflow remains, start the close
+timeout, if it is not running yet.
 
-Fixes: 0e30ca5ab0a8 ("soc: sunxi: Add Allwinner D1 PPU driver")
+This issue has been found by an AI code review agent, while reviewing a
+similar fix, and also reported by Sashiko. It has been confirmed with a
+new Packetdrill test: the peer closes the only subflow with a FIN,
+without DATA_FIN. Without this patch, send() stayed blocked:
+
+  subflow_fin_blocked_send.pkt:26: runtime error: exiting while a blocking system call is in progress
+
+The check only looks at TCP_CLOSE since the commit below, and
+mptcp_close_ssk() ignores this subflow in this state since commit
+d82809b6c5f2 ("mptcp: avoid duplicated SUB_CLOSED events"), which is in
+all the stable versions having the commit below.
+
+Fixes: 27e5ccc2d5a5 ("mptcp: fix dangling connection hang-up")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-3-60e7d20d3bb6@kernel.org
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 
-diff --git a/drivers/pmdomain/sunxi/sun20i-ppu.c b/drivers/pmdomain/sunxi/sun20i-ppu.c
-index 6af1dcad4a76..7a539e09f614 100644
---- a/drivers/pmdomain/sunxi/sun20i-ppu.c
-+++ b/drivers/pmdomain/sunxi/sun20i-ppu.c
-@@ -99,6 +99,19 @@ static int sun20i_ppu_pd_power_off(struct generic_pm_domain *genpd)
- 	return sun20i_ppu_pd_set_power(pd, false);
- }
- 
-+static void sun20i_ppu_remove_domains(struct genpd_onecell_data *ppu)
-+{
-+	for (unsigned int i = 0; i < ppu->num_domains; i++)
-+		if (ppu->domains[i])
-+			pm_genpd_remove(ppu->domains[i]);
-+}
-+
-+static void sun20i_ppu_remove(struct platform_device *pdev)
-+{
-+	of_genpd_del_provider(pdev->dev.of_node);
-+	sun20i_ppu_remove_domains(platform_get_drvdata(pdev));
-+}
-+
- static int sun20i_ppu_probe(struct platform_device *pdev)
- {
- 	const struct sun20i_ppu_desc *desc;
-@@ -164,10 +177,12 @@ static int sun20i_ppu_probe(struct platform_device *pdev)
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 5493f8ec7f31..79fcebefcea5 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2756,6 +2756,14 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ 		} else {
+ 			mptcp_start_tout_timer(sk);
+ 		}
++	} else if (list_is_singular(&msk->conn_list) && msk->first &&
++		   mptcp_subflow_ctx(msk->first)->closing &&
++		   !inet_csk(sk)->icsk_mtup.probe_timestamp &&
++		   sk->sk_state != TCP_CLOSE) {
++		/* The initial subflow has only been shut down, and its later
++		 * close will be ignored: start the close timeout now.
++		 */
++		mptcp_start_tout_timer(sk);
  	}
- 
- 	ret = of_genpd_add_provider_onecell(dev->of_node, ppu);
--	if (ret)
-+	if (ret) {
- 		dev_warn(dev, "Failed to add provider: %d\n", ret);
-+		sun20i_ppu_remove_domains(ppu);
-+	}
- 
--	return 0;
-+	return ret;
  }
  
- static const char *const sun20i_d1_ppu_pd_names[] = {
-@@ -224,6 +239,7 @@ MODULE_DEVICE_TABLE(of, sun20i_ppu_of_match);
- 
- static struct platform_driver sun20i_ppu_driver = {
- 	.probe	= sun20i_ppu_probe,
-+	.remove	= sun20i_ppu_remove,
- 	.driver	= {
- 		.name			= "sun20i-ppu",
- 		.of_match_table		= sun20i_ppu_of_match,
 
