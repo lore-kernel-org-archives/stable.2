@@ -1,99 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797757497;
-	b=kx6l3KfiaBAKTU5VpJQ1OauEePeQw2fZXOj38TRbhwlJhHkcNUPTaJe/uGhD4NRIASg4
-	 X7x5KcFu0td9rRIcBynXANpqKfkYnB5Uu3mL+F/41WdHJ3LFhvBNEXXV3Ypb2qfegXvtC
-	 3/335gSOTnI6gbVd/r/5iWVov8OP89Shl6WaFBS2elyOwR6x6B3lC0BM1cg3S/RpVhhIS
-	 OXBZ/x64kiITfZmA3QH1ZzcKczkwgqdQU61bhPAn7OSvy40mJ+f/9Q8twd1IILZRRb1HW
-	 MW/JUAdITF0yTir2+Ikiqv4mCsQFsrbqD2MqESazr4T6HQAiUCBylr7OAit7UGOTDEg==
+	t=1797758900;
+	b=ZF/G8oZlUCAs4rmafqmqwlKZCYSRO/tYMeySHOJCwhkCNyQs1NeRMLff6SjN0wqS5XKa
+	 Lv7NfSXk0IwLJQNUYy2s44suOZiJXH06BhzQ9mW8Y0lafdvC1VPPK740DNmpQ+qbRMrC/
+	 m9p/syrKBTDG0ScsXV/wB5sNynoRUNeSu/Zj7ZR1DrqA5EQmzyoMbiJ33W3cjMRx0bb2u
+	 Y0YKxmFbYEFUz67jy4NUwhMjxNqGV/2gH4Let/w7OW1tA6kf29SMUNtI3h8NasA3nQm+k
+	 iUw8y7ORSnLIX98gUMCSaLP07ioBtWLS+9IJaqq+C+g7hmkusnKc4A4neTX0Bb09FZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797757497;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-ID:In-Reply-To:References:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5KZQJ0BVpjlWiW/Nma5/D5u9fRe1RCWkIh1CecLfI5w=;
-	b=A90n5iRqxwwrzn0gDSNXHKp6fg7gN6Fulj7rh/MDin8UZWMegs36nsLuHFtU/014f0a8
-	 iHj+vTYY5r8Nbjmx4HlUT5A3Mpqlm+FqLtr9C/zcMi3Q75yxdYjGT2y+iJgFi/Pjz8Ayg
-	 T8hkTRQZPZdC6kQKRAPBPBB+0omhMDS7y/fEgX4/t3vPcYD5TbB1wIYlE5qsctScjymRB
-	 omycCLNVagqfzJOfo5bbw8rIgONRIId2ZfhCX4LRzbfYYUih9ugBfphHJX/rCXGJdUfEi
-	 0f3ArkVtcIKd8tsPXcwv2HPPd8ng2D9SyRfd2bdXTWww9OJIhqqd1GrcxHXZdqMTBKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797758900;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Iw7ml5Ze5VI4ILsNfqujTzeKU8rt/GFDA6Dj76Kr7a0=;
+	b=DGhr1nIgSLRNFvBil/dISyeS0BE14HIwk8Emtu5t/JTbd4LH54bOiAuTMPOO2WBTdsmn
+	 bNbtJdvn36Zsj5GUOhlRDSeKyLGQykBP/aZifnwL6hGAaJ9vi6kkptm0CYMxjHOS7Ho4j
+	 S9j8CPT5NgOfAVpwelVLBPwLV+B48sC4wHS4/VYHjzUjqiaoAaU1wvQJohsCNlyYJ3mF+
+	 S0FAWQg+9s/9KJ2gwpjjNmihzN0rNdpDtkTB73inqxhMYHlQkoNjmqxJ6Vnzva8bmfvHo
+	 tPZ+imJ4xSwJTrFzrOPScNuQgIZc8o3FxkHjVjtbm10N6NkGu0OCOJLtPFC0/l0o4dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z6JaoP82;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYNhpow6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F4FD606A32F
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 09:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F4FD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D65606A31A;
+	Sun, 20 Dec 2026 09:28:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z6JaoP82
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so2481689b3a.1
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 01:04:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797757497; x=1798362297; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :references:in-reply-to:message-id:date:subject:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5KZQJ0BVpjlWiW/Nma5/D5u9fRe1RCWkIh1CecLfI5w=;
-        b=Z6JaoP823DhNX3LRJy2Vb9/W5Eb84rgBRUfS5iWwz5/F40dJd/jN73DQimXl881NEN
-         m8YZPKjxUqngM8rNmvH20RjyVd7Ya1GSJn9BWcrL6H3P7ARMnaEZUYR/4xD15lPtZNHF
-         LhjDUnF//Fe+4/aKoTnM5JrdNxMTYQX/8JOq+5wV+8oSzhVTCVL0JFeJS5E8y4VolfCO
-         Q/x8pWjvZ9LxFAr1+7DLofzqEyItZJgWoRKW/eH7dqaQcEL23jfKewOd4SXAWDKqZOfF
-         w4VEohtYryyQXEmnTFtF0YYmtm2aPk2YNMWKg1eEZUfB6kOd1yj17aMNO6M8+pUFPTIL
-         apTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797757497; x=1798362297;
-        h=mime-version:content-transfer-encoding:content-type:cc:to
-         :references:in-reply-to:message-id:date:subject:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5KZQJ0BVpjlWiW/Nma5/D5u9fRe1RCWkIh1CecLfI5w=;
-        b=PtUZMZkURv9a3q6D56onWDNyDdFPMOmcHklKnKheeEQIYCJJ4v84yDr0IRlLphhkKd
-         cp8wR71G0xjbfsKBxO1nPzvXm97aCjHNs/aKr4uMnmKYbTn195vtffT2U75mvVF1atQg
-         oKQgpOsWR8L7G0gn1VVtDqDroQmTWMsrKwS8dT8Y13/BQCQC56DAppVJs+h5xWZ3prnZ
-         LnTIU2tXfiZbBvpxBQ7trDkrO1i5iTIdg6bzSOTwPpZXssHRQMjpnz8l8Du6f5dl9sWi
-         BPaXGHI4kR7vsvhDNXDRitLTDwdbRHLJIgN8Cu7vKm8klG62huEmUBkrai+kiH/Q/VCd
-         staQ==
-X-Gm-Message-State: AB4q+uFR/9wTQ2KFRDFBugA3dXFUTG3x8mzcviDkjV5NONCoHi49SHNr
-	i7VpgNPWHnheqBhHMak9gSXPYKZEMD9NP7sppzxgVReqhXybRRRfuenD6/vnJR+G/bI=
-X-Gm-Gg: AZFdTZfVDvW8yjPeTMkIs1oZWNrljQ+hkHrtwF4bxbOHaW7PKXjXsuf8tvpJE2jZqbs
-	x+lB3iSwm87Fpevwf4YZ4L3Y9msUBa7Y4b5HS7haSpfBdR7XglVjVYkKp59AyAsOQf9Ww/jPzmn
-	t17lruiLJmxm8U5fQJ2HOxVhXM4ymDVVHUNHkQ9O4UGD06uRj8vZm9+yCo6NqvPzncT3T/DnOuA
-	hIFnQSMRBJsWzJmZ3I3MViOF3RupfLBl0MuehExKFMlMLFZBCf4H5i8tmsY5dwscW3hSP1lczke
-	nRN2zJD3he0x6GWF4ZHxlJ9aDNpUwZKjXHLJdEjYjj0fRuvixU0KlrIspZNt8Vh+vWT5QKK8Hsv
-	yT+/Z1kUhY+udi//+L2KgFm6vt+jUARCU2ALr2amlyUUI8oTI1y4PPqKwBQC1Bq4Rizvg2Zs+iy
-	bMerPGlwaWYCSVqVc5V+hJHNedl0d0bi6f7ahMW2uPPea84CFF744J+8T7lzQ5t73wnjSuHazmW
-	MV0mhEVxQBuZH035+8cH1RtDhPCbcEQo7ikNiwiMWKIOqha9NODvpY0wyAF5xx4Ki8jFsHhtJyl
-	BmV6orKFsNk9TwC4rkqlOuddMSSN+dZEkuKgnV5dQWx0Dx77d8RBYfGPDaqL4GNLXZ+nG6IMBPM
-	syyQIIk7YGBZI6dDyc6D9686Jk2wXgqLNMNYKofnfKxpn49B8txV/qxzTXMPMTSWGtS1Tz6wLHb
-	yCEcp7h2uE56miHlUP0BYZjS08TSuqFeLr0F9pSgWXqaU1DrUqvu789QXolnHeNuzXCYuDoo0DN
-	90Kr4N9mGcWXa7tqBXYksvELWwI3/6cH5H6UFkx23FVE2T9
-X-Received: by 2002:a05:6a00:430b:b0:8f2:37e6:29cf with SMTP id d2e1a72fcca58-8f24612e00bmr3116879b3a.49.1797757496596;
-        Sun, 20 Dec 2026 01:04:56 -0800 (PST)
-Received: from ip-10-0-136-149.us-west-2.compute.internal (ec2-3-42-157-139.us-west-2.compute.amazonaws.com. [3.42.157.139])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b372sm2770407b3a.13.2026.12.20.01.04.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 01:04:56 -0800 (PST)
-From: Yang Luohan <ylh440104@gmail.com>
-Subject: [PATCH v4 3/4] md/raid0: use kvzalloc/kvfree for strip_zone and
- devlist allocations
-Date: Sun, 20 Dec 2026 09:04:55 +0000
-Message-ID: <20261220-raid0-v4-3@ylh440104.gmail.com>
-In-Reply-To: <20261220-raid0-cover-v4@ylh440104.gmail.com>
-References: <20261220-raid0-cover-v4@ylh440104.gmail.com>
-To: stable@vger.kernel.org
-Cc: linux-raid@vger.kernel.org, Song Liu <song@kernel.org>,
- Yu Kuai <yukuai3@huawei.com>, Sasha Levin <sashal@kernel.org>,
- Markus Elfring <Markus.Elfring@web.de>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYNhpow6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03BA21F000D9;
+	Sun, 20 Dec 2026 09:28:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797758899;
+	bh=Iw7ml5Ze5VI4ILsNfqujTzeKU8rt/GFDA6Dj76Kr7a0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=PYNhpow6PMLM6Zw3pJ+CKvUrkRYmd98UqOjsrEIN8xbh+9C9B5y1Jzapmfhj01aAM
+	 4IheAKl4CBDM+l7OlvCan6bwbor+myA0K2OBZ9flNdaYS/rNXfSO0mEWO+XVSmw0CH
+	 N621jAFQBTJWQf5MVohSKQAn9kAgzsppY1koy2TsAX0bmuLyAcjykgbMgSmni373b7
+	 8ENMBqNKz/lJlzZUEWdAPwQzBBI3Yk59eKPEN0HUD0vCnA3+ZOe0cmObZOYK32n5mV
+	 aM1p831bVncJqJXRD/TbbhoKs8hsGYZAuzdwZh03a5XcJEKn0gBe6HFGFgVOPeukAR
+	 CRp7G/uUCvwkg==
+Date: Sun, 20 Dec 2026 11:28:14 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Abhijit Gangurde <abhijit.gangurde@amd.com>
+Cc: jgg@ziepe.ca, nikhil.agarwal@amd.com, linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [for-next v1 1/1] RDMA/umem: Fix pinned_vm accounting when the
+ IOVA page offset differs
+Message-ID: <20261220092814.GA21659@unreal>
+References: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,81 +57,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
 
-commit 078d1d8e688d75419abfedcae47eab8e42b991bb upstream.
+On Wed, Dec 16, 2026 at 01:54:53PM +0530, Abhijit Gangurde wrote:
+> __ib_umem_get_va() adds the number of pages it pins to mm->pinned_vm and
+> ib_umem_release() subtracts it again. Both take the number from
+> ib_umem_num_pages(), which is computed from umem->iova.
+> 
+> umem->iova starts out as the user address, but ib_umem_find_best_pgsz()
+> replaces it with the IOVA the driver asks for, and does so before it can
+> fail.
 
-syzbot reported a WARNING at mm/page_alloc.c:__alloc_frozen_pages_noprof()
-triggered by create_strip_zones() in the RAID0 driver.
+I recall that we decided to set the IOVA there.
 
-When raid_disks is large, the allocation size exceeds MAX_PAGE_ORDER (4MB
-on x86), causing WARN_ON_ONCE_GFP(order > MAX_PAGE_ORDER).
+> When that IOVA has a different offset into the page than the user
+> address, the range spans a different number of pages, and the number
+> subtracted at release is not the number that was added.
+> 
+> Drivers that need a user buffer to start on a page boundary ask for an
+> IOVA of 0, for example mana_ib_create_queue() and bnxt_re_setup_sginfo().
+> With 4K pages, a buffer of 0x1000 bytes at an address ending in 0x800
+> pins two pages. ib_umem_find_best_pgsz() sets the IOVA to 0 and returns
+> 0, the driver releases the umem, and one page is subtracted. Every such
+> call leaves one page in pinned_vm until the mm is destroyed, so a process
+> can reach RLIMIT_MEMLOCK with nothing pinned. The count can also change
+> when the call succeeds, if the device page size is smaller than
+> PAGE_SIZE, because only the offset into the device page has to match.
+> 
+> ib_umem_num_pages() is for callers that work on CPU pages, and the pages
+> that are pinned are those of the user address range, whichever IOVA the
+> driver picks later. Compute it from umem->address and umem->length
+> again, as it was before ib_umem_num_dma_blocks() was split out of it.
+> 
+> ib_umem_dmabuf_get_with_dma_device() used ib_umem_num_pages() to reject
+> a zero size. 
 
-Convert the strip_zone and devlist allocations from kzalloc/kzalloc_objs to
-kvzalloc/kvzalloc_objs, which first attempts a contiguous allocation with
-__GFP_NOWARN and then falls back to vmalloc for large sizes. Convert the
-corresponding kfree calls to kvfree.
+Interesting where AI got this idea. It is not supposed to be true.
 
-Both arrays are pure metadata lookup tables (arrays of pointers and zone
-descriptors) accessed only via indexing, so they do not require physically
-contiguous memory.
+> That only worked because umem->iova is still 0 there;
+> counted from the offset, a zero size at an unaligned offset is one page.
+> Check the size directly.
 
-Reported-by: syzbot+924649752adf0d3ac9dd@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/69adaba8.a00a0220.b130.0005.GAE@google.co=
-m/
-Signed-off-by: Gregory Price <gourry@gourry.net>
-Reviewed-by: Yu Kuai <yukuai@fnnas.com>
-Reviewed-by: Li Nan <linan122@huawei.com>
-Link: https://lore.kernel.org/linux-raid/20260308234202.3118119-1-gourry@gour=
-ry.net/
-Signed-off-by: Yu Kuai <yukuai@fnnas.com>
-Signed-off-by: Yang Luohan <ylh440104@gmail.com>
----
- drivers/md/raid0.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Size must be valid from the beginning.
 
-diff --git a/drivers/md/raid0.c b/drivers/md/raid0.c
-index efff5c4..cdfc7e8 100644
---- a/drivers/md/raid0.c
-+++ b/drivers/md/raid0.c
-@@ -139,12 +139,12 @@ static int create_strip_zones(struct mddev *mddev, stru=
-ct r0conf **private_conf)
- 	}
-=20
- 	err =3D -ENOMEM;
--	conf->strip_zone =3D kcalloc(conf->nr_strip_zones,
-+	conf->strip_zone =3D kvcalloc(conf->nr_strip_zones,
- 				   sizeof(struct strip_zone),
- 				   GFP_KERNEL);
- 	if (!conf->strip_zone)
- 		goto abort;
--	conf->devlist =3D kzalloc(array3_size(sizeof(struct md_rdev *),
-+	conf->devlist =3D kvzalloc(array3_size(sizeof(struct md_rdev *),
- 					    conf->nr_strip_zones,
- 					    mddev->raid_disks),
- 				GFP_KERNEL);
-@@ -289,8 +289,8 @@ static int create_strip_zones(struct mddev *mddev, struct=
- r0conf **private_conf)
-=20
- 	return 0;
- abort:
--	kfree(conf->strip_zone);
--	kfree(conf->devlist);
-+	kvfree(conf->strip_zone);
-+	kvfree(conf->devlist);
- 	kfree(conf);
- 	*private_conf =3D ERR_PTR(err);
- 	return err;
-@@ -371,8 +371,8 @@ static void raid0_free(struct mddev *mddev, void *priv)
- {
- 	struct r0conf *conf =3D priv;
-=20
--	kfree(conf->strip_zone);
--	kfree(conf->devlist);
-+	kvfree(conf->strip_zone);
-+	kvfree(conf->devlist);
- 	kfree(conf);
- }
-=20
---=20
-2.43.0
+> 
+> The remaining callers have an IOVA with the same page offset as the
+> address, for which the result does not change.
+> 
+> Fixes: a665aca89a41 ("RDMA/umem: Split ib_umem_num_pages() into ib_umem_num_dma_blocks()")
 
+Please rewrite the commit message to clearly explain what is broken. Include
+real-world examples showing what failed before this change and how it works
+afterward.
+
+Thanks
+
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
+> ---
+>  drivers/infiniband/core/umem_dmabuf.c | 5 +----
+>  include/rdma/ib_umem.h                | 8 +++++++-
+>  2 files changed, 8 insertions(+), 5 deletions(-)
