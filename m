@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785425;
-	b=ASAFIeRyskaJEN0J3f5WpK8vUxWODMjfiUT0BtbFBXd1mLQIWhOu73P1t6hdA8q2NHq6
-	 JY3N/DfGomRo2lptZpXcSm4p1WE64ZebvFIp0dcFqZ6nPDqb4u+5HUI14SVF5p8i5Dxaw
-	 rj4fwFnSQOLV02yznp/2l5GK75AjIJU6E2Z+96V7l4cNx7+4dRXl3S/QCx+Pl6OG0JrEu
-	 0n85Tj//f26sMP2yXd1OhfNZvVqjFSOqjNeEygFewzNfm4Ljd8bNGPvYz7J8FGUFCTDBk
-	 V53FsQbzdr5BQLBuT2c+njG4gBOsvEWpz0YXldXnhpTR4qijhheEJ/b8WKj+PuY2zBQ==
+	t=1797785428;
+	b=BhnB+AsjrMLkadcMLBi05tGTZt/4VlsLxwxGw6zWCLoTDZRw4ZYp/JxnFX2T0MKEy7k2
+	 qgisIfZ07c/HEQy4Zp0I0LkXoWKzliz6SJGxGUJs9LROPvSM3l5nJhImhB32t4c62tJU1
+	 G8Fyo+4T1lutOiRRspv6HasPuI94PNUViC9V3iilSB7z0zQ9EkmAS/OTFf64t7+dPTAQ8
+	 iUKT0temSIrYutqiW1SvEmFYGmUXnjgQjrkIMxxouPRtVUtIPXPiJ9sVU9HhQoei1rvHh
+	 DoeKGTw/qiz1Tcwzg2o+TkpZ+rRhj3miPudaIZanSIeR5Q1yoN4Ee1j9PLxHr+FifnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785428;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/3XDn3AQhrGxNFPwYPV0lgom/9gscVjJBd8NPC855xE=;
-	b=McHFjSufS8sSjOHzSs+q5q0vSG8ZAyKAHWnumHTZve684LxymXfIYpdY7+upTF7RnY8A
-	 9z57sXzMfAJg+I8XOeGgvBcvuMQAH5kYkJYVD8nL7VFsxUeityvL/FKJUHNvjrYnjaXA+
-	 B0L5b0DemIQZbV/FyUiJjBhCF3ueC8wD+sGbMlJdgmT4poQSd1ZqmY48mz8Pj3dzDDDfV
-	 MHWvgHNZWtBS/fDgh+MT+heelfUfMuyapwQPyZjJdVZqCVT6Xk6PwKXPWuJVYZkduS1sL
-	 IurnlUHMkJnV8vyGQRnjXZbcdDHlpbd1cUNfUhq/PS8P8ADlP280Ow2Fr1CpbZeT+zA==
+	bh=NBQHfelCQkOHsLabv2BU9T0uuWHAGbOH5eXQ+Btrbgk=;
+	b=BTx8c0ASfsGtHSQyvekCy0eBt+9aKDBecko44un1H9v3tFuEpptq/GnwIvJ0X7kjPTyI
+	 y6SwpsIpUEJ+xfvEpsc3SgnEgLMIu6grEEoWhXcZtfvPXCQZ/W9W4eZWValdcYwp5bfgR
+	 E9WLVeMy9QwM1soAHTSpwJeRh+jFbTc0FabTkF85LMi6oD+LLTWZD8F2xcY2HKqrd+Izo
+	 xwtNhFCqW2yNmVHUf90zQ4qI9QulxDDNe8GDj8HPovnOQ+Fn77KpveaBFJnhykrb7tvJF
+	 WOZweIcguKwtlrT/PdDYTJwu0Qlh+T+P8GR2UVfAm1RUb361DulTUcCl+52oYjbMnqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="h/tnomxz";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cc9ypu18;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C207A606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66337606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h/tnomxz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26B841F000D9;
-	Sun, 20 Dec 2026 16:50:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cc9ypu18
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C36D51F000DA;
+	Sun, 20 Dec 2026 16:50:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785425;
-	bh=/3XDn3AQhrGxNFPwYPV0lgom/9gscVjJBd8NPC855xE=;
+	s=korg; t=1797785428;
+	bh=NBQHfelCQkOHsLabv2BU9T0uuWHAGbOH5eXQ+Btrbgk=;
 	h=Subject:To:Cc:From:Date;
-	b=h/tnomxzCQDLl2yWYyv4yYlcKNafjq8X9uMNMcHDSleAi91/auUAnxGQkRYT2CjBl
-	 B2qQpFd7VffcTFz9dblZam9vqkGPxNstAlmGo2dyjBN1x4kWA3TIA+FUXeWA23szY9
-	 GjaVRqWsJ2hmN2x82YzvDY+gw56DKdatO7j2VEJk=
-Subject: FAILED: patch "[PATCH] mptcp: drop non-MP_JOIN cookie ACKs on PM listeners" failed to apply to 6.12-stable tree
+	b=cc9ypu18aUWM6dVGrzU416dVRWyjUqpdpAI9/sJ176tt4CuRDj5s7QyU5Wn7sZiub
+	 ffhHvw1L5oQdyMA16AvSsm0k5IzH4A+IuIX0Jcf/BmWrUz83FVSFcV4GFTQk6q7Spn
+	 LmYz26Id3FySqDY0W4gvSZHUlJ5op25QzOcjqefU=
+Subject: FAILED: patch "[PATCH] mptcp: drop non-MP_JOIN cookie ACKs on PM listeners" failed to apply to 6.6-stable tree
 To: mason@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:44:39 +0100
-Message-ID: <2026122039-equivocal-handwork-84ad@gregkh>
+Date: Sun, 20 Dec 2026 17:44:40 +0100
+Message-ID: <2026122040-chaos-hurried-4090@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 7655122a008a496b160de6d422919bfc0dfe5295
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122039-equivocal-handwork-84ad@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122040-chaos-hurried-4090@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
