@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797808048;
-	b=cZiHwTUeJTTMJJ1rC06BtNswJuHwQb6qrnRs9AaBae8uGhooBUdM3rfNd9xS/TcchaTH
-	 WOIcKeI3zZ7Oekkte1NQ0NYYo/sh6BRDNIfsR7TEXTpu+/O0c+2v9Lh/XVC19qRNT3yq4
-	 utAk0+qvEm+hlYCn2uYPzQOva3ln0oBNS5QEqshobAHuDUNWVvZIRZBh3MVYhlM1elKhr
-	 RXtrMd8FAV7SG4i71CU6S0oGUy5eARpkUstT2nL8eJgHfpVsSmwWUA3W6BzcMdgHHgAWO
-	 XS5dsBwR0S9+0Wu3/GXMXzYdedyPYQ5yqdceR4cYNQ+Z3b8lHE6HPNTNM7GV3LnNcLQ==
+	t=1797808049;
+	b=5QX84QrqjWE9XktqnQJoA2l8YjtYtouk7t9BloZvumFealBtxcab5yysuS87sxvwEP6h
+	 bdNUv/ooxBILaKv2+y+AkmXq2Qu6VrMijXdGaP+HRQeKMDba03WJ01ds85wbDjuoWWpv9
+	 Nr2uftscwO0X8uEZtQon3jol7VesDvNMFHyDyG7K4zvNCwWmOlaa77/yRupBEXXQqOs8H
+	 nqdBpJ9ucYRK8qt/mo5iGopibeJup2QwKrWdmJcdyZS1VbznU/TkgAczFp8g/36162t8o
+	 QfWynatSsTFg48tnLoSfmKWO2YacNkARy5j5XfX4KQoMX0pYVzZzqbz0ByZSIcbjklg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797808048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797808049;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=d0aCsUDgQ8yWAzDCiSovwn903W5DQY/pgQCIIBTIubk=;
-	b=OhGktviDrgGgdam5AGmXZjrRiZMyttvcOwc/mWtCucf6EWM/yf4H+nRz9sEVyJZGn+PY
-	 Gm1ii7oiOk4v3NGkpg2LBM8fLg/kv0ECwOEfy5Hrn1aWc8sNIzboRYMDwYLXHDB9iKoZU
-	 fsHixB93TNjsRv8S5/YhAZSx/KKlbjtrXxntk/cYAK85GyxtQXEqZOg7f986naagw1etI
-	 dJJBGt2GGhucY4mEkcDXlePUdU9o59UobHkIsdfRm+EiDyEy+19+szeE2XtBeqWsZV64E
-	 wTGJKNbU1LVIP5svAnZFQVTv8QwbCgEY6NgmaR574WOwJ+yMylwpalezORw+9zmDpkw==
+	bh=vYLoX30I8499PbV3wvgN/H08aq6lUcwiCS4HQ29PWdg=;
+	b=aqPObjq8CoVX3mNLism9Plc47SLCKelyjOeEzg1/yo8SUJAw3Laq85UyH/hbaZ30z9GT
+	 ps2B4TUQO04YMd53BXHPQvTAj3LGa78QwjJy1VKTnSom36N3hl9BQQfOb58oMneP+Fwu0
+	 HNO2y/s/nkOA1U/XC0ZsfYV5w2Z9HA1igi/ZZI4xN5lyg/x+HWADd+VfJ0/uEtUoPM60n
+	 ORvohTcP/cGLBJSviMZAGqBf6W8eabx6cFx55EJ764Hm9FUOd/DVWGU9/SAPJyxs/PQJs
+	 NfFO/HFW8BI5ehsh0isuHspy0f0v65LAn7ip+lUjeQr3Q/Ysi7GLhSXIannfHrbQ93A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILXkUwTN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kstjhAG0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 723BE606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:07:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F02F606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:07:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILXkUwTN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87C1A1F000D9;
-	Sun, 20 Dec 2026 23:07:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kstjhAG0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F05F1F000DC;
+	Sun, 20 Dec 2026 23:07:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797808048;
-	bh=d0aCsUDgQ8yWAzDCiSovwn903W5DQY/pgQCIIBTIubk=;
+	s=k20260515; t=1797808049;
+	bh=vYLoX30I8499PbV3wvgN/H08aq6lUcwiCS4HQ29PWdg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ILXkUwTNCaKVH2+pU5KKzavPcNyIdPF7NPTKim2O18ahSstyW1hU7uODHC+0U/XTQ
-	 +1SzftcW46NhtBgeLI5JtFTpPgJoIIjfV6CYk9MO2iPTTwPNqGLJ24n3gGYNrZYmXY
-	 J4tdJtYuMEZNPMBmV6XMj9mjATm59KR5yLF0uGK7fOOseQTtQiva2L6eMw7STVU1Yc
-	 aOWYJ2KIVeLQPKQQfSb/Yj09IEsnDcdO1Sf1q4f137WxdGNxWIbn/FPZe7Ll25AR+j
-	 bPbkgbxkTDLnvLhgGB3xOa54jZNmj6CtqS48kcmKx3wmG11zglmZYNtS/j385hpe2K
-	 N4MTy/fQLIYfg==
+	b=kstjhAG0H8RIcTvzLxv2RgzUAf0l0GPQflxmZ/zWi6Pp3G59CfDfcez6Ck6YyQlNV
+	 SFCV5LYJFYF5a9qsdIq9WM7bQFR5YD8PQdQKwPAy+Z/kGav/KrPUDdzpFnr3aeAPct
+	 BNM4BS+FBrKtJ6ldYJhZC7OQy9uw84Kr1kjsD3QHjGeQwWO5+IT0bK0EdqroDNR9Vj
+	 sZPR3t+C5kMUr54niomtXfgqezp3OccrCsRUglaSaXg8FIIamW3ZFcm3iu8WhEaBZy
+	 sUpkfQXAxdUsS1jSu/ZFbUeQxAr6RDe+3Q6hKBA7d1PLGqBeqLNyD/iWaM9IkLCfhY
+	 gccn7HeKRoENA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Chris Mason <mason@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/2] mptcp: remove MPC && MPJ check
-Date: Sun, 20 Dec 2026 18:07:25 -0500
-Message-ID: <20261220230719.3231233-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 2/2] mptcp: drop non-MP_JOIN cookie ACKs on PM listeners
+Date: Sun, 20 Dec 2026 18:07:26 -0500
+Message-ID: <20261220230719.3231233-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122039-equivocal-handwork-84ad@gregkh>
+In-Reply-To: <20261220230719.3231233-1-sashal@kernel.org>
 References: <2026122039-equivocal-handwork-84ad@gregkh>
+ <20261220230719.3231233-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,45 +64,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 900e6d80548e69be7ffd358122790fbaa458a9b4 ]
+[ Upstream commit 7655122a008a496b160de6d422919bfc0dfe5295 ]
 
-After the parent commit ("mptcp: avoid combining some incoming
-suboptions"), the parsing step no longer allow to have both the
-MP_CAPABLE and MP_JOIN suboptions set together.
+With SYN cookies enabled, a port-based MPTCP signal endpoint can stop
+accepting new subflows until it is deleted.
 
-These chunks are now unreachable, these checks can then be removed.
+Nobody calls accept() on the listener that the in-kernel path manager
+opens for such an endpoint, so it must create only MP_JOIN subflows,
+which never enter the accept queue. The listener is marked pm_listener,
+and since commit 3d041393ea8c ("mptcp: prevent MPC handshake on
+port-based signal endpoints") subflow_check_req() refuses a SYN with no
+MP_JOIN option on it. But a SYN cookie does not record the MPTCP option
+of the SYN, so mptcp_subflow_init_cookie_req() picks the kind of child
+from the options of the ACK, without looking at pm_listener:
 
+    ACK with a valid cookie and no MP_JOIN option
+      creates a plain TCP child, or an MPTCP one if it has MP_CAPABLE
+        which stays on the accept queue until the endpoint is deleted
+          once the queue is full, the listener drops MP_JOIN SYNs too
+
+These children also hold a reference on the netns: since commit
+724ee40d2dda ("mptcp: pm: don't let listeners pin their netns"), they
+are what keeps it alive for ever once its last process is gone, unless
+somebody deletes the endpoint, as noted by Clashiko on that commit.
+
+The fix used here is to refuse an ACK with no MP_JOIN option on such a
+listener in mptcp_subflow_init_cookie_req(), so that the request sock is
+freed and the ACK is dropped.
+
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer shared with the original version of this patch:
+a client sent 1025 ACKs with valid SYN cookies and no MP_JOIN to the
+listener of such an endpoint. Without this patch, its accept queue
+stayed full, and another client could not create its additional subflow,
+even 130 seconds later:
+
+  TCP: request_sock_subflow_v4: Possible SYN flooding on port 10.9.0.2:6666. Sending cookies.
+  [...]
+  C2         4.007  [130 s after C1 has gone] RESULT: subflows established 1, in SYN_SENT 1, the service works
+  --- V, after that try of C2
+      listener 10.9.0.2:6666 Recv-Q 1025 Send-Q 1024
+
+With the same reproducer, adapted to delete the namespace of the
+listener after a few of these ACKs, this namespace was not freed:
+
+  srv: listener of the endpoint: Recv-Q 4
+  srv: deleted, then NOT taken down after 60 s
+
+Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ Shorter comment, the details are in the commit message. Commit
+  message: how the issue was found, its symptoms, and the netns pinned
+  by the queued children. ]
+Reviewed-by: Geliang Tang <geliang@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20260803-net-mptcp-misc-fixes-7-2-rc6-v2-3-b8f496d71664@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: 7655122a008a ("mptcp: drop non-MP_JOIN cookie ACKs on PM listeners")
+Link: https://patch.msgid.link/20261209-net-mptcp-misc-fixes-7-4-rc8-v1-4-60e7d20d3bb6@kernel.org
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/subflow.c | 5 -----
- 1 file changed, 5 deletions(-)
+ net/mptcp/subflow.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index adb20056addbc..5d73159744332 100644
+index 5d73159744332..db3c5c08a16e0 100644
 --- a/net/mptcp/subflow.c
 +++ b/net/mptcp/subflow.c
-@@ -212,8 +212,6 @@ static int subflow_check_req(struct request_sock *req,
- 
- 		if (unlikely(listener->pm_listener))
- 			return subflow_reset_req_endp(req, skb);
--		if (opt_mp_join)
--			return 0;
- 	} else if (opt_mp_join) {
- 		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINSYNRX);
- 
-@@ -314,9 +312,6 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
+@@ -312,6 +312,11 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
  
  	opt_mp_capable = !!(mp_opt.suboptions & OPTION_MPTCP_MPC_ACK);
  	opt_mp_join = !!(mp_opt.suboptions & OPTION_MPTCP_MPJ_ACK);
--	if (opt_mp_capable && opt_mp_join)
--		return -EINVAL;
--
++
++	/* PM listeners only take MP_JOIN, like in subflow_check_req() */
++	if (unlikely(listener->pm_listener) && !opt_mp_join)
++		return subflow_reset_req_endp(req, skb);
++
  	if (opt_mp_capable && listener->request_mptcp) {
  		if (mp_opt.sndr_key == 0)
  			return -EINVAL;
