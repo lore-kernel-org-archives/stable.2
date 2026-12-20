@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785388;
-	b=koYM9R9Oq8u+0uTvvAzYRYe9hFlv2DvTRvNg+X65gG4bRU+qunXlikUvCEgP/T7KmP8I
-	 8rF52t7LTKZwafZhOXvjEm3caVcnNuyWhLnuLb2ylbrACNlmzt8xq7gDVeXpVRIKkIkMX
-	 96uTjFZmVQQTo+SQJ1DQbC8G79sQOamchIX9BaFb1khe7h5M+2Pi0JXRFIJo7zLCaoBEh
-	 MO7mUrSVbJ5Nibm7YDb1NJ5srdZgztRl+qLB3Cc+js9wYXyIMmMjYUWsNdYh6DVrXNa0a
-	 4qMRgCoRLQIJEBfJ3bOudlHAsIYlcXObEsc9aXpd99vH9TEfnUTMoTA+hDGaZO9ZSkg==
+	t=1797785391;
+	b=n08wjGqNFfXlHJztNHvk/Vp3t8XprMblDb3o2W6nPUm9CSEZs3kUAmUuMMFxODbTojoz
+	 dmDymzeAf84TUuFrg1vhxx+VmcMKU0ziwNrsqGOuVWWJaIJNmq5DpKzYTqA85rD1toyLF
+	 PoKElvs2Fzz/9c2sWaXPBzNWvHMM+JfiiRhtVgCYCpKM3P62W51MTGMcb1DxWyvpYTbt+
+	 gUE/Dg088b8XdIu0Ka5tSD1dLpAcAE2n7w7B2p4lz2Hu6LRdAJZ+ErWn4OU4vdFlb054f
+	 gixLhwhb+DhQqgXqOj351s7YkRTm+3LqhdOdEg0vxkplpXrMSy4bieKPcuk2dIp+7iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785391;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Do3FcwuMJi6RpzGcGJBKSq/0V5+jZwLZpkidicdgZzY=;
-	b=EpHt/lk4m/zPNmQJgbsao4/z/84hvuKRx/P/xbbp8Ce+zy2/2YP8zAQtP98kDu0KX2uU
-	 T89KLGguyzQxbGp6D5gZY3ttJ+jgDAo7za4i4S5zsJNXQtcBdhrJhXOVvV12UAVNk5Mxm
-	 9JRJ1YzUFRUVz0XG+tRzH4jCXvuDd7BjxKB2ing+WN540z05ymxfN9bUbF/3V8qpVD7FL
-	 7L382d0WiKyOUuRJxVARwZPfDk4GpYBKX66SYATOe+FvUFsOvCLc0jrc+Kuj43IPj0Jif
-	 QCYdzLONTXOzLdEI7+t6qaEXjKJm37/kJKkWyw6jj2kH3Q8grhgFYaj/NAP3dhTXOjA==
+	bh=UFtX0FJslwsMmZM0oRSrL4pPhvfh4/DxP5ka3j27iSY=;
+	b=nkiJ402flK/+qbL459huNT3QfdsaVHEvyljbJaRC+XwL8rl/iRb/S5He/CjnQe0PsstV
+	 xCeeeSYnCmYpMDX7Cq7K45S/s8HQ/pVkmjJE3UWemArPZzBNnG21bb5u5EJlisyuoHG2o
+	 i0ByGNDI8B7W51AyVlwuv3ku/JVcplEPnOy/RkzDCot+DtMZUWJNrtc9P7pSmRYI08kWF
+	 ezWzgdDGYD/aNBWwfMdAaWzAA3chRUp36hRVMhJaT/Pjq/+dfGA0vrYd6i5IRTz/gabV+
+	 qXAebS61d6YV7VEe10DvlHgqVUyYz7JHjrsuCSCcpn+rd89vt8c+yLQ9Z+/uujKNi4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2AFdfjhd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L9owfSvE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A047606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:49:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08362606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:49:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2AFdfjhd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1D0F1F000D9;
-	Sun, 20 Dec 2026 16:49:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L9owfSvE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 641731F000D9;
+	Sun, 20 Dec 2026 16:49:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785388;
-	bh=Do3FcwuMJi6RpzGcGJBKSq/0V5+jZwLZpkidicdgZzY=;
+	s=korg; t=1797785390;
+	bh=UFtX0FJslwsMmZM0oRSrL4pPhvfh4/DxP5ka3j27iSY=;
 	h=Subject:To:Cc:From:Date;
-	b=2AFdfjhdC87jK7XOhVfv4F3LEcBjvFlRxyYa5PVc2nFKdfww+bepWgEbQFpvZw0sC
-	 lHO5oV9a8nPHXaqdvlDCNEU6R0Ip8FzhK9CKf3WL+AzCSxVbxzmyoEUZm1u0obNMf6
-	 /KcPePo++lklFbZIkj8nzgw6Gjor5jsCPZdoayr8=
-Subject: FAILED: patch "[PATCH] watchdog: imx2_wdt: Allow deferred probe" failed to apply to 6.6-stable tree
-To: alice.guo@nxp.com,Frank.Li@nxp.com,linux@roeck-us.net,stefan.ghetu@nxp.com
+	b=L9owfSvEBTPgWKYhAd9xskb2RXDHZNqZFIlSlPx6/RGm0NJuE21cIuEv+7BY2NO8o
+	 Z92D3dAxux6TXaCrsb/Pc16LTE4WE26TdpEcgoZusFqGN7/y31PzDj0q/Cvz3H4HbD
+	 zhKg9yjLEYtjg/X9zrvUj6wu1+RMYyrbh3OoLEII=
+Subject: FAILED: patch "[PATCH] watchdog: orion: clear pending timer events when stopping on" failed to apply to 6.18-stable tree
+To: rosenp@gmail.com,linux@roeck-us.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:41:19 +0100
-Message-ID: <2026122019-ahoy-calamari-6336@gregkh>
+Date: Sun, 20 Dec 2026 17:41:59 +0100
+Message-ID: <2026122059-hardcopy-canal-967a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 7707bec0811b883e0147b2aba628c69b492e3a59
+git cherry-pick -x 196df36d1e82c408dc1c2783bac2a2d9f9b8800c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122019-ahoy-calamari-6336@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122059-hardcopy-canal-967a@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 thanks,
 
@@ -75,67 +75,145 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 7707bec0811b883e0147b2aba628c69b492e3a59 Mon Sep 17 00:00:00 2001
-From: Alice Guo <alice.guo@nxp.com>
-Date: Tue, 15 Dec 2026 14:50:24 +0200
-Subject: [PATCH] watchdog: imx2_wdt: Allow deferred probe
+From 196df36d1e82c408dc1c2783bac2a2d9f9b8800c Mon Sep 17 00:00:00 2001
+From: Rosen Penev <rosenp@gmail.com>
+Date: Fri, 11 Dec 2026 14:16:00 -0800
+Subject: [PATCH] watchdog: orion: clear pending timer events when stopping on
+ Armada
 
-The driver is registered with module_platform_driver_probe(), which
-tries to probe the device only once at registration time and discards
-the probe function afterwards. If a resource such as the watchdog
-clock is not yet available, devm_clk_get() returns -EPROBE_DEFER and
-the device is never probed again.
+On Armada SoCs the expiry and pretimeout interrupts are driven by the
+WDT expired and TIMER1 bits of the timer events status register, and
+nothing clears them while the watchdog is stopped. Probe stops a
+watchdog that is not running and then requests both interrupts, so a
+pending event left behind by an earlier user is delivered right away:
+the expiry handler panics the machine, and the pretimeout handler
+reports a pretimeout for a watchdog that is not even registered yet.
 
-This is seen on i.MX8MQ when the CCM clock driver is probed after the
-watchdog driver, leaving the system without a watchdog.
+Seen on a Linksys WRT3200ACM (Armada 385) by letting the watchdog
+count down with reset output disabled, then loading the driver: the
+expiry interrupt fired during probe and the board rebooted from the
+panic. With a pending TIMER1 event, probe logged "watchdog0: pretimeout
+event".
 
-Switch to module_platform_driver() and drop the __init annotation from
-the probe function so that deferred probing works.
+Clear both bits in the Armada stop paths, so a stopped watchdog never
+has an event pending and the interrupts are requested without one.
+Only clear the TIMER1 bit when the pretimeout interrupt is in use, as is
+already done for the TIMER1 enable bit.
 
-module_platform_driver_probe() also set suppress_bind_attrs, which
-prevented unbinding the device through sysfs. The hardware watchdog
-cannot be stopped once started, and unbinding it while running would
-leave it unserviced and leak the watchdog core references. Keep
-suppress_bind_attrs set to preserve the current behaviour.
+The stop paths disable TIMER1 only when WDIOF_PRETIMEOUT is set, but
+probe set it after stopping the watchdog, so a TIMER1 left running was
+not stopped and could raise a new event after its status was cleared.
+Look up the pretimeout interrupt before stopping the watchdog, and still
+request it afterwards.
 
-Fixes: bb2fd8a844d3 ("watchdog: Driver for the watchdog timer on Freescale IMX2 (and later) processors.")
+Fixes: 463f96e0cdac ("watchdog: orion: Add support for Armada 370 and Armada XP SoC")
+Fixes: e07a4c79ca75 ("watchdog: orion_wdt: use timer1 as a pretimeout")
 Cc: stable@vger.kernel.org
-Signed-off-by: Alice Guo <alice.guo@nxp.com>
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20261215125024.2253228-4-stefan.ghetu@nxp.com
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://patch.msgid.link/20261211221604.263555-2-rosenp@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 
-diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-index 4a2e058afd83..8ab25505b69f 100644
---- a/drivers/watchdog/imx2_wdt.c
-+++ b/drivers/watchdog/imx2_wdt.c
-@@ -265,7 +265,7 @@ static void imx2_wdt_action(void *data)
- 	clk_disable_unprepare(data);
+diff --git a/drivers/watchdog/orion_wdt.c b/drivers/watchdog/orion_wdt.c
+index 83a24f58011e..1f95b5c6765e 100644
+--- a/drivers/watchdog/orion_wdt.c
++++ b/drivers/watchdog/orion_wdt.c
+@@ -295,7 +295,7 @@ static int orion_stop(struct watchdog_device *wdt_dev)
+ static int armada375_stop(struct watchdog_device *wdt_dev)
+ {
+ 	struct orion_watchdog *dev = watchdog_get_drvdata(wdt_dev);
+-	u32 reg, mask;
++	u32 reg, mask, status;
+ 
+ 	/* Disable reset on watchdog */
+ 	atomic_io_modify(dev->rstout_mask, dev->data->rstout_mask_bit,
+@@ -306,17 +306,23 @@ static int armada375_stop(struct watchdog_device *wdt_dev)
+ 
+ 	/* Disable watchdog timer */
+ 	mask = dev->data->wdt_enable_bit;
+-	if (wdt_dev->info->options & WDIOF_PRETIMEOUT)
++	status = WDT_A370_EXPIRED;
++	if (wdt_dev->info->options & WDIOF_PRETIMEOUT) {
+ 		mask |= TIMER1_ENABLE_BIT;
++		status |= TIMER1_STATUS_BIT;
++	}
+ 	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
+ 
++	/* Don't leave an expiry or pretimeout event pending */
++	atomic_io_modify(dev->reg + TIMER_A370_STATUS, status, 0);
++
+ 	return 0;
  }
  
--static int __init imx2_wdt_probe(struct platform_device *pdev)
-+static int imx2_wdt_probe(struct platform_device *pdev)
+ static int armada370_stop(struct watchdog_device *wdt_dev)
  {
- 	struct device *dev = &pdev->dev;
- 	struct imx2_wdt_device *wdev;
-@@ -477,15 +477,17 @@ static const struct of_device_id imx2_wdt_dt_ids[] = {
- MODULE_DEVICE_TABLE(of, imx2_wdt_dt_ids);
+ 	struct orion_watchdog *dev = watchdog_get_drvdata(wdt_dev);
+-	u32 reg, mask;
++	u32 reg, mask, status;
  
- static struct platform_driver imx2_wdt_driver = {
-+	.probe		= imx2_wdt_probe,
- 	.shutdown	= imx2_wdt_shutdown,
- 	.driver		= {
- 		.name	= DRIVER_NAME,
- 		.pm     = pm_sleep_ptr(&imx2_wdt_pm_ops),
- 		.of_match_table = imx2_wdt_dt_ids,
-+		.suppress_bind_attrs = true,
- 	},
- };
+ 	/* Disable reset on watchdog */
+ 	reg = readl(dev->rstout);
+@@ -325,10 +331,16 @@ static int armada370_stop(struct watchdog_device *wdt_dev)
  
--module_platform_driver_probe(imx2_wdt_driver, imx2_wdt_probe);
-+module_platform_driver(imx2_wdt_driver);
+ 	/* Disable watchdog timer */
+ 	mask = dev->data->wdt_enable_bit;
+-	if (wdt_dev->info->options & WDIOF_PRETIMEOUT)
++	status = WDT_A370_EXPIRED;
++	if (wdt_dev->info->options & WDIOF_PRETIMEOUT) {
+ 		mask |= TIMER1_ENABLE_BIT;
++		status |= TIMER1_STATUS_BIT;
++	}
+ 	atomic_io_modify(dev->reg + TIMER_CTRL, mask, 0);
  
- MODULE_AUTHOR("Wolfram Sang");
- MODULE_DESCRIPTION("Watchdog driver for IMX2 and later");
++	/* Don't leave an expiry or pretimeout event pending */
++	atomic_io_modify(dev->reg + TIMER_A370_STATUS, status, 0);
++
+ 	return 0;
+ }
+ 
+@@ -560,7 +572,7 @@ static int orion_wdt_probe(struct platform_device *pdev)
+ 	struct orion_watchdog *dev;
+ 	const struct of_device_id *match;
+ 	unsigned int wdt_max_duration;	/* (seconds) */
+-	int ret, irq;
++	int ret, irq, pre_irq;
+ 
+ 	dev = devm_kzalloc_obj(&pdev->dev, struct orion_watchdog);
+ 	if (!dev)
+@@ -596,6 +608,18 @@ static int orion_wdt_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, &dev->wdt);
+ 	watchdog_set_drvdata(&dev->wdt, dev);
+ 
++	/*
++	 * Optional 2nd interrupt for pretimeout. Look it up before stopping
++	 * the watchdog, so that the stop also stops TIMER1.
++	 */
++	pre_irq = platform_get_irq_optional(pdev, 1);
++	if (pre_irq < 0 && pre_irq != -ENXIO) {
++		ret = pre_irq;
++		goto disable_clk;
++	}
++	if (pre_irq > 0)
++		orion_wdt_info.options |= WDIOF_PRETIMEOUT;
++
+ 	/*
+ 	 * Let's make sure the watchdog is fully stopped, unless it's
+ 	 * explicitly enabled. This may be the case if the module was
+@@ -624,15 +648,8 @@ static int orion_wdt_probe(struct platform_device *pdev)
+ 			goto disable_clk;
+ 	}
+ 
+-	/* Optional 2nd interrupt for pretimeout */
+-	irq = platform_get_irq_optional(pdev, 1);
+-	if (irq < 0 && irq != -ENXIO) {
+-		ret = irq;
+-		goto disable_clk;
+-	}
+-	if (irq > 0) {
+-		orion_wdt_info.options |= WDIOF_PRETIMEOUT;
+-		ret = devm_request_irq(&pdev->dev, irq, orion_wdt_pre_irq,
++	if (pre_irq > 0) {
++		ret = devm_request_irq(&pdev->dev, pre_irq, orion_wdt_pre_irq,
+ 				       0, pdev->name, dev);
+ 		if (ret < 0)
+ 			goto disable_clk;
 
