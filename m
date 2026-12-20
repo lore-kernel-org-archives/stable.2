@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762923;
-	b=eHZWL5v2+VmuAdex1lXcpinWb6Q9JHZlk2Rjl29BGL/PrjQZjZaBYhLYn2TLl1K5yWwn
-	 OIzI5s4kofoF0XZHQlw+oCgfDd9XK+eL/R3vVbvzB3hDnZCzIopGirKCUGCusV6jcBNCA
-	 cEuUfaqiJWiZc4YKGUQwpn5RgQ8BeTwThBd52VY5utyAOvgSlnuFiPaEP6zKb1l0RzXk8
-	 lIi50uxqf50Rkrc/6mAphQMBmXMtyBvF/Wj9x85loDFptRMsjiUeh+NNzHS471l4+xjr5
-	 qXRftgohToV9FSTSTthEZ+3o8+ZiuLMcx20iaJb22pwQ7Wj2Y7l2AN80XglMrRrLleQ==
+	t=1797763204;
+	b=dUVtEujZxd7g5iLJUHtnCkdMqIZlRtlih2WfaqHlEzzuVQFz/SDosBagB8og7l3siK0R
+	 c7r+p4r1FOqH1p2kx1CRckiuWQzkZ364Lew3G7LgvNEXhAmRUPc3CEq0JLTSFsDtu5W4t
+	 mf5CPp1mRTEgnc872lU7yiX7/YXmjIEhQ7lJb+kNCMiZ7ong3cjqMJhRuiLKzmDUfMHDs
+	 2VpleAJNFqBfElYIOQdJa7WRxa3w+Derjr/iaLCqrwQUEKXZE7pmKNSg/BOYbKs4WxwSi
+	 8IEt5VQkI18hkexDf5iXcGYQ33NsAxBZdPHzreUJGDEahJBJfNapMfCpFEEObKeuV2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762923;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=RrnBGhfEMQeoTxcMvteW0UbeBcvTtowvRNc2ZsYPdYc=;
-	b=ehiexe3VwREGbRuENVVR4BwnF6m6O9M8VQRmhrf94zlGfJSKc4DH7+UHjZEnyWHzk2/i
-	 K+wCsCFlLQ3hwfvVZeDwzbFSqrYG5uSJh6RIUl2XCrZ1L+WKUXJoGlewK3/cndHZW1AhP
-	 l5gPsrGcrPOnYsJExP8usJMLEC7XUC4nAwtEWPF5BQ3z78n/ssqVVDq+6lLvBhu1M5YjZ
-	 kxTb7jBKjsywZEbuGLkZvkw2V6BLwGPrIcLPkBBGN7Oqolfb+9T7T1Upqu5uHOlsUwWH+
-	 o0nuTaL/ZkYhEwKc3LGqc++eYSAET3foeXFf5GNpsxG5gizuO1Q55bYZkiUW40wCTXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763204;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=wQLpuAWzcUnCq4og5g7aIpmn5JmLbsbjnLGu0LZ9V5U=;
+	b=DX5N9WW4rKuojKHTK+ttOLKAb1WDhUDg9SUloJIz/H66rZSeOo5jGig8qqNgPP4/4YhM
+	 ZNayKXSxOocLRIFl7o5LRdgq+eRpfYZE7elCIEGflbYOtrX9suuhNGI7KBKNmccAmwWlo
+	 33GS4b2Rh61x4fZlrJP4c0+ZR647hOtDQY9o7Z0KIUJLLYWzXJRb+avJnny7fscw52aVN
+	 Vq2T2umF1UTvh8GRKiXZ7kKP0RtYQ+1cx2ynwRvsj/6VV19ov4cBj9L0/g3nuiBv9ribS
+	 hyedpiZlgIGUbUMqsQVgIUz1KcLc0X34WdVr0qL5SYiLP2fMwSc6K6/l1p1flxDYOpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=al6CIoiI;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bDSPUYSz;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88578606A31A;
-	Sun, 20 Dec 2026 10:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88578606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31ED7606A31A;
+	Sun, 20 Dec 2026 10:40:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31ED7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=al6CIoiI
-Received: from PC-202605011814.localdomain (unknown [223.112.146.162])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7190f7701;
-	Sun, 20 Dec 2026 18:35:17 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Keith Busch <kbusch@kernel.org>
-Cc: Guixin Liu <kanie@linux.alibaba.com>,
-	Dmitry Bogdanov <d.bogdanov@yadro.com>,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] nvmet: pr: Use non-RCU list traversal under pr_sem
-Date: Sun, 20 Dec 2026 19:35:17 +0900
-Message-Id: <20261220103517.4087009-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=bDSPUYSz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=wQLpuAWzcUnCq4og5g7aIpmn5JmLbsbjnLGu0LZ9V5U=; b=bDSPUYSz0/ZT+pCCopfuVIlXe9
+	jzEuFlCg5OWnUZG0PPTY9wkmPmeXH9PHEh4adHx+2OmyGiFlTqw0O4Qz8NEm6V5WRBLiLkV0IBHo5
+	LaDpzcXDYQFNawgGyleFBJFRV+/1cvkROGBUfhBweiyBqyaPjLT+T/CGYFAtzrRFY8co=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xfEKZ-006Dlo-3o; Sun, 20 Dec 2026 11:39:55 +0100
+Date: Sun, 20 Dec 2026 11:39:55 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: matt.d.place@gmail.com
+Cc: Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, Oleksij Rempel <o.rempel@pengutronix.de>,
+	Florian Fainelli <f.fainelli@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: dsa: qca: ar9331: write MDIO_CTRL lower half
+ first
+Message-ID: <6fed4799-6257-4b40-9db4-e2405f86e3c5@lunn.ch>
+References: <20261219-ar9331-mdio-ctrl-v1-1-e0de10fdace7@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,134 +66,34 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa29305247503a1kunm5bef96b6ac211
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHR4YVkhLGEhLThofS0JOQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSkpJVUpPTVVKTUlZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=al6CIoiIya47G3as0NwC6E9BFxNQpEgLIlJ7znEeZdUq/92tFBi50xTW25hr8gxR7pdYhb78lAfDpBIoD2KJ/GoFTq3cdaCUTlW8lEXA3yyY3RZT7FRHSEjI5VV9H0+HU8/fkoQ66pI2vt2IH+AgaG4AL4DYf0v71+8Cu7OOcFE=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=RrnBGhfEMQeoTxcMvteW0UbeBcvTtowvRNc2ZsYPdYc=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219-ar9331-mdio-ctrl-v1-1-e0de10fdace7@gmail.com>
 
-Several reservation control paths hold down(&pr->pr_sem) without
-rcu_read_lock() and traverse pr->registrant_list using the 3-argument
-list_for_each_entry_rcu():
+On Sat, Dec 19, 2026 at 09:37:02PM -0500, Matt Place via B4 Relay wrote:
+> From: Matt Place <matt.d.place@gmail.com>
+> 
+> Commit d1a58c013a58 ("net: dsa: qca: ar9331: reorder MDIO write
+> sequence") made ar9331_mdio_write() write the upper 16 bits of every
+> 32-bit register before the lower 16 bits. That is right for registers
+> with the trigger bit in the lower half, such as the forwarding database
+> ones it was written for.
+> 
+> AR9331_SW_REG_MDIO_CTRL is the opposite: its trigger,
+> AR9331_SW_MDIO_CTRL_BUSY (bit 31), is in the upper half and the PHY
+> data is in the lower half.
 
-- nvmet_pr_unregister()
-- nvmet_pr_replace()
-- nvmet_execute_pr_acquire()
-- nvmet_execute_pr_release()
-- nvmet_pr_find_registrant(), when called from nvmet_pr_register() and
-  nvmet_pr_resv_released()
+ar9331.c:#define AR9331_SW_MDIO_CTRL_BUSY		BIT(31)
+qca8k.h:#define   QCA8K_MIB_BUSY				BIT(17)
+qca8k.h:#define   QCA8K_MDIO_MASTER_BUSY			BIT(31)
+qca8k.h:#define   QCA8K_ATU_FUNC_BUSY				BIT(31)
+qca8k.h:#define   QCA8K_VTU_FUNC1_BUSY				BIT(31)
 
-Because pr_sem is a semaphore rather than an RCU read-side lock, this
-triggers suspicious RCU usage warnings under CONFIG_PROVE_RCU_LIST.
+I've not looked at the details, but as you say,
+AR9331_SW_MDIO_CTRL_BUSY is bit 31.
 
-Use plain list_for_each_entry() for these pr_sem-serialized updater
-traversals (matching the existing list_for_each_entry_safe() loops under
-pr_sem in the same file), and add nvmet_pr_find_registrant_rcu() for the
-rcu_read_lock()-protected reader in nvmet_pr_check_cmd_access().
+What about these other _BUSY symbols. Does the same problem exist for
+them using BIT(31)?
 
-This issue was found by a static analysis tool and reproduced at runtime
-in QEMU on x86_64 7.4.0-rc6 with CONFIG_PROVE_LOCKING=y,
-CONFIG_PROVE_RCU=y, CONFIG_PROVE_RCU_LIST=y, and
-CONFIG_NVME_TARGET_LOOP=y using an nvmet-loop namespace with
-resv_enable=1 over /dev/ram0. Issuing NVMe Reservation Register,
-Acquire, Report, Release, Replace, and Unregister commands via
-NVME_IOCTL_IO_CMD triggered "WARNING: suspicious RCU usage" ("RCU-list
-traversed in non-reader section!!") at all five pr_sem-held sites before
-this patch, and all six commands succeeded with zero RCU or lockdep
-warnings (debug_locks=1) after applying it. Also build-tested with
-x86_64 allyesconfig and allmodconfig W=1 builds (GCC 15.2.0,
-CONFIG_WERROR disabled; zero warnings in drivers/nvme/target/pr.c). An
-LLM assisted with this patch.
-
-Fixes: 5a47c2080a73 ("nvmet: support reservation feature")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
- drivers/nvme/target/pr.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/nvme/target/pr.c b/drivers/nvme/target/pr.c
-index 63ea607d48646..dc87d340a1598 100644
---- a/drivers/nvme/target/pr.c
-+++ b/drivers/nvme/target/pr.c
-@@ -29,6 +29,18 @@ nvmet_pr_find_registrant(struct nvmet_pr *pr, uuid_t *hostid)
- {
- 	struct nvmet_pr_registrant *reg;
- 
-+	list_for_each_entry(reg, &pr->registrant_list, entry) {
-+		if (uuid_equal(&reg->hostid, hostid))
-+			return reg;
-+	}
-+	return NULL;
-+}
-+
-+static struct nvmet_pr_registrant *
-+nvmet_pr_find_registrant_rcu(struct nvmet_pr *pr, uuid_t *hostid)
-+{
-+	struct nvmet_pr_registrant *reg;
-+
- 	list_for_each_entry_rcu(reg, &pr->registrant_list, entry) {
- 		if (uuid_equal(&reg->hostid, hostid))
- 			return reg;
-@@ -306,7 +318,7 @@ static u16 nvmet_pr_unregister(struct nvmet_req *req,
- 	struct nvmet_pr_registrant *reg;
- 
- 	down(&pr->pr_sem);
--	list_for_each_entry_rcu(reg, &pr->registrant_list, entry) {
-+	list_for_each_entry(reg, &pr->registrant_list, entry) {
- 		if (uuid_equal(&reg->hostid, &ctrl->hostid)) {
- 			if (ignore_key || reg->rkey == le64_to_cpu(d->crkey)) {
- 				status = NVME_SC_SUCCESS;
-@@ -375,7 +387,7 @@ static u16 nvmet_pr_replace(struct nvmet_req *req,
- 	}
- 
- 	down(&pr->pr_sem);
--	list_for_each_entry_rcu(reg, &pr->registrant_list, entry) {
-+	list_for_each_entry(reg, &pr->registrant_list, entry) {
- 		if (uuid_equal(&reg->hostid, &ctrl->hostid)) {
- 			if (ignore_key || reg->rkey == le64_to_cpu(d->crkey))
- 				status = nvmet_pr_update_reg_attr(pr, reg,
-@@ -707,7 +719,7 @@ static void nvmet_execute_pr_acquire(struct nvmet_req *req)
- 
- 	status = NVME_SC_RESERVATION_CONFLICT | NVME_STATUS_DNR;
- 	down(&pr->pr_sem);
--	list_for_each_entry_rcu(reg, &pr->registrant_list, entry) {
-+	list_for_each_entry(reg, &pr->registrant_list, entry) {
- 		if (uuid_equal(&reg->hostid, &ctrl->hostid) &&
- 		    reg->rkey == le64_to_cpu(d->crkey)) {
- 			status = __nvmet_execute_pr_acquire(req, reg,
-@@ -818,7 +830,7 @@ static void nvmet_execute_pr_release(struct nvmet_req *req)
- 
- 	status = NVME_SC_RESERVATION_CONFLICT | NVME_STATUS_DNR;
- 	down(&pr->pr_sem);
--	list_for_each_entry_rcu(reg, &pr->registrant_list, entry) {
-+	list_for_each_entry(reg, &pr->registrant_list, entry) {
- 		if (uuid_equal(&reg->hostid, &ctrl->hostid) &&
- 		    reg->rkey == le64_to_cpu(d->crkey)) {
- 			status = __nvmet_execute_pr_release(req, reg,
-@@ -999,14 +1011,14 @@ u16 nvmet_pr_check_cmd_access(struct nvmet_req *req)
- 	case NVME_PR_WRITE_EXCLUSIVE_REG_ONLY:
- 	case NVME_PR_WRITE_EXCLUSIVE_ALL_REGS:
- 		if ((nvmet_is_req_write_cmd_group(req)) &&
--		    !nvmet_pr_find_registrant(pr, &ctrl->hostid))
-+		    !nvmet_pr_find_registrant_rcu(pr, &ctrl->hostid))
- 			status = NVME_SC_RESERVATION_CONFLICT | NVME_STATUS_DNR;
- 		break;
- 	case NVME_PR_EXCLUSIVE_ACCESS_REG_ONLY:
- 	case NVME_PR_EXCLUSIVE_ACCESS_ALL_REGS:
- 		if ((nvmet_is_req_read_cmd_group(req) ||
- 		    nvmet_is_req_write_cmd_group(req)) &&
--		    !nvmet_pr_find_registrant(pr, &ctrl->hostid))
-+		    !nvmet_pr_find_registrant_rcu(pr, &ctrl->hostid))
- 			status = NVME_SC_RESERVATION_CONFLICT | NVME_STATUS_DNR;
- 		break;
- 	default:
--- 
-2.34.1
+     Andrew
 
