@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785433;
-	b=RYA5ppyD6lBph8UgKYxbNdFgeB2cCh0Kw8eU2fuSBdHXZl/7z0+bVy2sm8eDNlg5jyEZ
-	 tDfvQjl39iMzcBCoy+eUS/wXcCXtuHyerHOZFsLybMj8B0e3iUH4mvcvXBp1SbiLqzfIO
-	 7n0z5hu4U0s2n+CG2KdnVZYDsNqWs26zye1d2BMO4MV9L/TTEithe9yEkZvB004/DaKOy
-	 iC+mbDWkPpBKGHd3MI+1kw4QjcnODBx3puHkgSgJNRyrpCVfD/2j6vr5pB/nmP5tVEVXU
-	 eLg35PH4McBZXXXvaYO0mIUbzhy2jhqLSANJqq+PPRlSwksJmacGJ2kyeO4Wx1t14/Q==
+	t=1797785436;
+	b=REPxMhyEBeL6gh75JX/gXAuhu8uo87b1gzIJBYkzFR88bKQ0E/hb/gQQucq82tjB9xYt
+	 2t+4LdzRcf0IWBdGgOrnq433SJSZ2Jr/s0kRa69iD1fqM4x+6N/Ulej8XOJgiiTgluqe/
+	 sx5fSVdnhXJ6rhXTppcedzxf5LzGoVP+bTSJzIX41EJeGygIcG4m+ghYlkLsXjTrKHRmk
+	 nBa5kSS+uSxsLOuFPRAgDPZZGzZnQsj0YXCs/QrNT8GFFKGEaQrIXx0FBI+I+5YIAMU0x
+	 F8wmrull3bN76loNqUoDtbzzU6z3PEaHvivEPeXEWwONZbRXo/fIo5LJ/mKdE4cAzpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785436;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UGrDyt+Qnsvnl/DOBzkirT8hPmUjcwEuT+/zEujg4sA=;
-	b=qeuJ2DXzA2MjALnl48A5EhSOY96gWLhRSxjFJGZo93jvqovoGW8yL7f++SjuWXNG88Oc
-	 1GVOczsfZPpZ4WCYnmjchNazSH13daXv3dc6sKIHSuO4/+QaqZ5b6DLAGGxRUJJTJxizw
-	 x/M4oe/JS8eLbbEzCEcKbqfZw1aUPw07/+kVl7IPHWD4UHFDiK1BOUcqeJXGJRQDzO466
-	 YuMGd8Aylk21Nyq4OszmVszR0RvFKkf43UQB7HT9x+hicVNuIejBRJZ9UmDUjnM9PAaZN
-	 4Yz3IReloB7G1lNBJDwb3syMzoimw8r6ytPcoi7rsmKY8g/1kxb1VrZUeOpGgf0vN3Q==
+	bh=rRg46FX717GikrUv9Yea8pG8phNvXu1xm7u+hOVC5zc=;
+	b=YKBgxigBVjF9zrINUg8V/toVctgba5EIMBX8uKJSCRdqQmv/8z434/tYEjNVHomD3Xyx
+	 3xT1U6tpsFBphx8HFpbXlz2p02H42HVuxYBqPq7szhV20zLO3SQvtQ67FCa6ICaK4KAoa
+	 rSF94ckW6mT2V7eo4cNQ9BScDvBvAelSaOaqXj4QtC9gl4RQQTmUai/PPDhXjD6zKH8NC
+	 nS9clzxHui191tRXQGvJdILuY0E3ZeDFiuJvxfEU+K/sZnVgcTWh9LkWI7IbZWlZJy2RR
+	 CmBkLJSKQ5suG0LLDbz27CFOIcwnTigL1WjMGFOjD+TVCmijqva9GiP4qnBBTpUQwwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pNy4ptnE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BP2j+Gvl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFDD606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49631606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pNy4ptnE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21CEE1F000DA;
-	Sun, 20 Dec 2026 16:50:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BP2j+Gvl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A92431F000DA;
+	Sun, 20 Dec 2026 16:50:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785433;
-	bh=UGrDyt+Qnsvnl/DOBzkirT8hPmUjcwEuT+/zEujg4sA=;
+	s=korg; t=1797785436;
+	bh=rRg46FX717GikrUv9Yea8pG8phNvXu1xm7u+hOVC5zc=;
 	h=Subject:To:Cc:From:Date;
-	b=pNy4ptnEib1oNnpoxMLCcVSEohbQyb4L3L4rQQGzV1ATPU+8JPV0kykeAoulzbz2Z
-	 UHBlv12+NDjmJ1OW99LUmLcoLQfGYbCkfOdh1Q5R4dZjYiXHdIs05OBLHyAtLPDyAG
-	 HcNpeeZup3bycklJEnfZzePr0WrsfmxR93YdgOHE=
-Subject: FAILED: patch "[PATCH] mptcp: do not fallback while old data is in flight" failed to apply to 6.12-stable tree
+	b=BP2j+GvlGsBWOs4m0/TPL01/Kp+zc4mTzRyvguGYmRpHGFqR5a+iZgF+4pV93Wejp
+	 QWPIkv/ACL0idZCMi3roJIR9agpwkDlt0dNWNGD5aQchbnyhlrZKDJ4o9h45DsReiJ
+	 xFOy2B0Rwn4t7pEk1JinUKr58vLFA2qIAmNsQOLI=
+Subject: FAILED: patch "[PATCH] mptcp: do not fallback while old data is in flight" failed to apply to 6.6-stable tree
 To: mason@kernel.org,matttbe@kernel.org,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:45:16 +0100
-Message-ID: <2026122016-unclothed-rifling-1ab3@gregkh>
+Date: Sun, 20 Dec 2026 17:45:18 +0100
+Message-ID: <2026122018-encrypt-trifle-61fa@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x a153469511b7cfba829ba6bd3e3b20e1a2b02cf4
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122016-unclothed-rifling-1ab3@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122018-encrypt-trifle-61fa@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
