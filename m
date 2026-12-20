@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787340;
-	b=uYsHAkB3APKdtAOCsWsRCRt1ApDKwHUPIoldXKr28CsArOxq8019ECK+vzRnPfwYnY+K
-	 ubFvf765US2Lp8r0tH16l0+iaPN/gGbK4PeEUYfFOUjAJYmvIa1PeKL6oZ4buY7CFYQTI
-	 gHK5u5tzsaM2NzuF8XSgfRLOUPaQG2f/nsGuvfNcKQ8Mna5MWJh5W8Zd1kBDbM3Qg0Sfr
-	 H48dM6dKKtBCE/1Bb0tW6wGOzsCE08kx/YEKcdPfBp0ygUTpsoMOVxQCH0/ZONBni4Ye6
-	 Nr7EFr+Dk/Nzxy57Na4g4MHBucgl8CqXRI0Uxj3iSIsb7l+BV2/Zgonacugn6pPcvxA==
+	t=1797787365;
+	b=I5j+AajMaQ1dpyXCVVEoe7FHEvZwZksHQ89f30D10GygOntcvydUmpdIDXh+B+H+k+Fd
+	 qFgoVRPXT8R+SJnPC0RDx2HrcIXz0uJWtLZ8can5FSBPT5bFKwrEogTEFCyPoWFCmCuC5
+	 lKJVnTtrmVSmpAZdLEwKNcp63evXvdupcmwZedYKCtb6ovmiHNfGISsGEmaVczkqId72m
+	 uwxnHu54XJXE/4cg86NxS/9kW6wSJb99FVsjXGt0WODtC2v1qgylOxvZx4xUd8E+i8UPq
+	 73z0SdRTWVj9b2swE5Dh+dHvzA17icBkdbyiRLftbwKmg8Bn1JzS2z5cN6NLgcutCFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787365;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+BYsrpfUU7qSIEIu3kKAsNlSpTyiDNJF+bRcWqyg8gI=;
-	b=UrXEIDvpVOxrWkE3w8ksuoSiyCzQtzdmrZnftpfkhHdHcGyFm/q4qamoFI5Gyb6atgiw
-	 8Dl1uNUZLGVcjCJ4wvWtLrpSUAhvtcHNuc50jb/n5O/wZYiFMDDoohruwNRdsm9X6HGbF
-	 nIgBuuPHLT1J4baHNFFr+RtPGbIlWFKDjbn/vzV95u3v7is8uk7+Z2bay8BmWx/jTtpg+
-	 GkdrbSaHM1Z2EzAyMp08WkyKX7Jp+NGXWzqQb4rjPEtam+vDHAyQgAmPsMzs6RqBnvCd6
-	 kEIdbeaxEK47DOHg6Omb0/reWIpQG3FQ756M7izpEpSM6ToZz1AUV4Ob4NxeyuFmksg==
+	bh=sFoBChv/CRAW9g9pAhmruhBT2HbiX4Uva8BgDXrMq8Y=;
+	b=3t8QrqUeRc2IkZF7g/CH0nVhNK1Tqr264u77nsIYpjWzVRKK9HrnDXO2VsfxIm/ZPIU1
+	 TJZ9TwgDbJHsDs2NWBhBpxbQBAyv8Vd0qfCZXVVqKGIWh+8U+v6ONfcMxGWZ+aPt7T13z
+	 YjCdazei9pxG5DV0mdW/GKyJRJdUDBLhXTqtRFbL6+loyTTMm/PxsA15iActkpn7pjYfy
+	 RMZBsguEbYNogA/tySSm/CBmEcgvtkHhjFgET7GwYw5sOytsWut+VsQye/2f8dWseE4Um
+	 2Cqv/QNX3onuyIHQne1Ds+2jAxEyya2hX2IrUd5hWVD+G/kanmwhM1W/2Wnok+4i2ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A9ctRDym;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juZ68YAw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE97606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:22:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD07606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:22:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A9ctRDym
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D73441F000D9;
-	Sun, 20 Dec 2026 17:22:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juZ68YAw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E353A1F000D9;
+	Sun, 20 Dec 2026 17:22:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797787340;
-	bh=+BYsrpfUU7qSIEIu3kKAsNlSpTyiDNJF+bRcWqyg8gI=;
+	s=k20260515; t=1797787365;
+	bh=sFoBChv/CRAW9g9pAhmruhBT2HbiX4Uva8BgDXrMq8Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A9ctRDymx2anhb5fLi81nwi16MCeXui8jwqOxlDWsyeQI2aqH+KsN0QngPP6U4twf
-	 tNmjyX9fT1tfey3i5nD6JD4qGDCziYyrfCvoS4LH200cMVVey8oSK/VyI5MvyfxDII
-	 Ej6EBJd/sXxb/NEjqZq2xxf5l/ACE+3ykpAM8ZzNHEC//3i2ZcUDjnaHeRlKNbFR0p
-	 G04tSCDtnILrr8WdTfnng+tAMmbCSfMo+xAG2jcop4jI+xKqZcVHikkCkSKWw5AvsO
-	 v5kBshqZ057PtEzxXWCvZ5kvZBYlAhh2FKYXl60dn/Rs6ggF7XC+XjWX8w2srcwYeK
-	 +2ZN+dgqfxcaw==
+	b=juZ68YAw04u94nS6OKPcuizGNTOguN0chE5+xrf2cBTXpU1w1p5DSgDq2aVKmg0YD
+	 Z3eGYDHcFXfuDOw6SHLWopr9G4gSD1nAvCkMx2wfhHtQGMu+UR8gBcqXhc5f53S7TJ
+	 7JIuw/2MWZiUDovwl7W3nfS6EDVkUg/9YHBfHx0Dutgkz7Pbl6r2kzoJ7DfMEhVOKR
+	 PXvBA7sDyV07coffmioq/fOKHdc/TYFKNK0OZnhv1MQD8T8ETgLN0lyyutFa5FAiQS
+	 zUcQcDu1uIGRpCo/H+ACqMJF0PqXLpPwQ799uqLR5fxeOPNLc+WaFQe7yryYxnE/Go
+	 LtTsKLp1NzTHw==
 From: Nathan Chancellor <nathan@kernel.org>
 To: gregkh@linuxfoundation.org,
 	sashal@kernel.org,
@@ -46,12 +46,12 @@ To: gregkh@linuxfoundation.org,
 Cc: n.schier@fritz.com,
 	ndesaulniers@google.com,
 	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 6.6] kbuild: Move clang's -Wunsequenced-volatile to W=2
-Date: Sun, 20 Dec 2026 10:22:12 -0700
-Message-ID: <20261220172212.3811861-1-nathan@kernel.org>
+Subject: [PATCH 6.1] kbuild: Move clang's -Wunsequenced-volatile to W=2
+Date: Sun, 20 Dec 2026 10:22:38 -0700
+Message-ID: <20261220172238.3812009-1-nathan@kernel.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026122011-penalty-identify-a570@gregkh>
-References: <2026122011-penalty-identify-a570@gregkh>
+In-Reply-To: <2026122012-bankable-primarily-e50b@gregkh>
+References: <2026122012-bankable-primarily-e50b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,25 +114,35 @@ Link: https://github.com/llvm/llvm-project/pull/248346 [3]
 Reviewed-by: Nicolas Schier <n.schier@fritz.com>
 Acked-by: Nick Desaulniers <ndesaulniers@google.com>
 Link: https://patch.msgid.link/20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org
+[nathan: Adjust patch for 6.1 backport of 4d8996081dd1]
 Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 ---
- scripts/Makefile.extrawarn | 1 +
- 1 file changed, 1 insertion(+)
+ scripts/Makefile.extrawarn | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
-index 32cc19635634..25ba93967dee 100644
+index 7d2b6910ac0a..f307bd4d0fff 100644
 --- a/scripts/Makefile.extrawarn
 +++ b/scripts/Makefile.extrawarn
-@@ -188,6 +188,7 @@ KBUILD_CFLAGS += -Wno-shift-negative-value
+@@ -89,9 +89,15 @@ KBUILD_CFLAGS += $(call cc-option, -Wunused-macros)
  
- ifdef CONFIG_CC_IS_CLANG
- KBUILD_CFLAGS += -Wno-enum-enum-conversion
+ KBUILD_CPPFLAGS += -DKBUILD_EXTRA_WARN2
+ 
+-else ifdef CONFIG_CC_IS_GCC
++else
+ 
++ifdef CONFIG_CC_IS_GCC
+ KBUILD_CFLAGS += $(call cc-disable-warning, constant-logical-operand)
++endif
++
++ifdef CONFIG_CC_IS_CLANG
 +KBUILD_CFLAGS += $(call cc-option,-Wno-unsequenced-volatile)
++endif
+ 
  endif
  
- ifdef CONFIG_CC_IS_CLANG
 
-base-commit: 92d8838b168bf8ed26c1ac4cc2704287f121cb75
+base-commit: bba45698ca6fbf59c8640ade52f99d6085ef2b71
 -- 
 2.56.1
 
