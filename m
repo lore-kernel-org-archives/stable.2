@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797747442;
-	b=kcRIOHgAQq3RR7lbWjXbMynCpbWHvL5ezGkK0F594AJESZ8oVqge+VTXg/Zwa2T9/X2D
-	 dLgLPdHQnDdwL4XYbDW3/OjFSQ18i2VRn1D4SRHPg9Mz5cohvsONIzwgTOSTIos6FTvWa
-	 0+8FzJGxCvxUbuWCbdQWpDJy6agf4n5myHgW1zZEWuJgkGln/reEnlL2q9og9HhvYF2UX
-	 Qhvu5gCefR0wWTsEcxjUsQBzUaCd919ejqsw3wngt5t/ghvKAjGO4SkMHcPOXpfGtvAdc
-	 BBIzr/IOBzF7U2AR4S34KR8TaBHYh+tRRmb8KtqsCKsXy5FtJbd1WNRhb3QZ/vmDNCQ==
+	t=1797748059;
+	b=RIXQAG3BAWs0Wtncy1VB/xK22xPdwiaRh1AnpePcvv0Kdf1f/l9rOBO4DF5Hxs9pyUdc
+	 phho7RMKk+8xA3I/LwbHw53065CURDIWsNPe3bEx5EedrNWTTRgzeREqh37HTmNr8iWlx
+	 15XWuvzWaSyyknK2GWbCdYhZRVqhY7u34ghI9KKVWgHiXZbGUeJ/HI0eYg5mYXtYk/Lpy
+	 UCAkYp9Y0lb7DsPVVo1C/gL4zVAt99ASCCooCsPXnNdhElujWDEitvOc5DWi/UEXObRbE
+	 nN+dSfTkZ+k3X8Yck+wCcLckOs/VNuAy1cjAayuSXANrwp0nIJdjjyUXZUqC4gwO6tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797747442;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=pt+ll5iDQ1nnVMuhHfPlhxZHhMhrXqYjfgN9baZ3P30=;
-	b=TCv2cBHPy9HlaZLYEF99z0+0bCZyXVuF54zln1QQ2I2ydM/3r02UF0H9TH3PfY6k4RC0
-	 D+RCBV2DzBcLlBe9EfsXp8bDs5daHbKj2G2a4VdN64eaUHrEFqhIVQt/MXmp3YzPi9+fP
-	 NftDlV1QHwK2t27r8yfpJ+2GtbXnSf2486JIyIptaQxgqpueZoBpVD9/uA5TsIeYTGk/g
-	 bWll8/in+rcz9li3uAG3kXynvM6f9HUEAu+m61MAxtOTAc3xEq09SrueExFZXRO9SZTVa
-	 uzxCwLDDWn1oMKKZNoP6vz0th4d4F9jBYwDgfM438LttlpoWpMOQYHiDm8PiGs3fCdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797748059;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=wd0cn7DFYU0G8f5e0ciH+l95iXH5R8SlqOiJ065MqfY=;
+	b=HzcgXUIXJhSQYnwVpwXuMVX3HxQmrPp9FVQ/UCXtCvJ0Me449ICqdHOjHymjAoPXz5sa
+	 PW8NO8nUfCYQ959BkRXyazaDBhY/3SeugC6G1G+oJCGQmWyIUjyojkq5mRUU8IrN74mdl
+	 Y1egF7fKP9ws6qsYhGqUDhoLbkK/oFjH83+yEL2k4ahN2uUoOy1UNbG02WOvp0nOyKqy5
+	 0xKjRK+KIFtgJvMkMjr6Fbvpg0Q0qAAiF+ohIC1Q03GdtusAr/SHIQDlv9aAHzdW3Ii0T
+	 2Ma1IdEsA1ybUthccr5axmM116MPNLr8ph1PrsK67tgHnP2L3aLQbDjxD70G4TQp4bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbB8xXjl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=FwSrhJ0Q;
+	arc=none smtp.remote-ip=79.135.106.103
+Received: from mail-106103.protonmail.ch (mail-106103.protonmail.ch [79.135.106.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6CF606A338;
-	Sun, 20 Dec 2026 06:17:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A18F606A325
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 06:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A18F606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbB8xXjl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0C7D1F000DB;
-	Sun, 20 Dec 2026 06:17:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797747442;
-	bh=pt+ll5iDQ1nnVMuhHfPlhxZHhMhrXqYjfgN9baZ3P30=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EbB8xXjlR8xWl4FYB1J7xWjJy3778c0WpzrdsrvxXH4FMK85w7q4f3nj8spxhAWjf
-	 qQ59oIyq4mOEPOBcmIfHnGKcNo+18Z3flTpR0iTE8G55xmxgYB6oPrViNT3ZFpYlfj
-	 A0TCCjhihKjAJJYp3fuFl+GP7qGOkf+Zbn+bRzJnhjsZHBR7VeUOQtEVWROrNfIYKi
-	 LZecJ1fJs31v21SiOVm11qVMuqMHwCjWwpXlmkGRi3wbblAWh3WdONE+TEMchphKiK
-	 AqubsQ0d4wlq55aff5JTQmrUrYFyL26gn4sMUPep+8QA4JhUVrb7Bz/7XuQ0ZM6eOz
-	 m6EOTAe0tYYKg==
-Subject: Re: [PATCH net-next 8/8] can: gw: avoid losing statistics updates on
- concurrent receive
-From: netdev-bot+sashiko@kernel.org
-To: mkl@pengutronix.de
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
- kernel@pengutronix.de, 25031212351@stu.xidian.edu.cn, stable@vger.kernel.org,
- byu@xidian.edu.cn, wencheng@xidian.edu.cn
-Date: Sun, 20 Dec 2026 06:17:21 +0000
-Message-ID: <179774744141.3144.8594760406566998771@kernel.org>
-In-Reply-To: <20261218111320.787409-9-mkl@pengutronix.de>
-References: <20261218111320.787409-9-mkl@pengutronix.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=FwSrhJ0Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797748056; x=1798007256;
+	bh=wd0cn7DFYU0G8f5e0ciH+l95iXH5R8SlqOiJ065MqfY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=FwSrhJ0QSaydTI7i7GeCXu7VFTGOwHyEtG8/rKJfGyJMBxMkt5XeTtwJjiBgx/lh6
+	 3vx5suuiFz4l2kLTpUobrSISvGXVSLgw46YL7lFAMJsISHWC3DDemVgm5pVrNI4Y4V
+	 ENo6iqy4TR9IM9nmtdJ4ge/dN5KKHrV8CdfvdmtvPNHUBn6nkRyJ40FV+H3YdFehP1
+	 AQ6JWyKD81cAgwYuXJ7WkHj3/gAzZMLglO0knWQDeD5sUYvtuoDsCzgShjwGx40PjY
+	 DFyCHTPkov7U1EdGuVTNBQx1+UVApNDz99Ac8inBa58drCHr0yKEDQAFsoDTq6vFla
+	 0l/Cf23wK7/Fg==
+Date: Sun, 20 Dec 2026 06:27:31 +0000
+To: Rong Zhang <i@rong.moe>
+From: wizard28 <wiz28@protonmail.com>
+Cc: Ike Panhc <ikepanhc@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v3 0/6] platform/x86: ideapad-laptop: Report battery temperature and manufacture date
+Message-ID: <XKd5Nfh-DAxHNimNFVAs6StEVrtwJxRJFxjJEakftPerfiHBklRFLs-602GidWbud91no8i7wMqi1IEdzeJbAv1FLyLU8i2xnuQ3PI5gusw=@protonmail.com>
+In-Reply-To: <20261218-ideapad-battery-temp-v3-0-b6f5feef30da@rong.moe>
+References: <20261218-ideapad-battery-temp-v3-0-b6f5feef30da@rong.moe>
+Feedback-ID: 34868085:user:proton
+X-Pm-Message-ID: 189d7cec6a6c12c1804fa6521d0249488fe7460f
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,49 +64,27 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hi Rong,
 
-Low priority / nit picks for your consideration:
+I tested v3 on my IdeaPad 3 15ALC6 Ub (82KU) where BAT0 is
+the only battery. I applied the six patches on top of for-next and
+booted a clang 23.1.7 build.
 
-- [Low] The commit fixes a real data race but has no Fixes: tag.
+It all works for me:
 
---
+  - temp started at 22 C and went up to 25 C under CPU load on battery
+  - the manufacture date still reads 2021/12/13
+  - charge_types switches between Fast, Standard and Long_Life and back
+  - thousands of repeated and parallel reads gave the same values
+  - unloading and reloading the module and a suspend cycle were fine
+    and dmesg stayed clean
 
-can: gw: avoid losing statistics updates on concurrent receive
+I could only try BAT0 on this one machine.
 
-This commit converts the handled_frames, dropped_frames and deleted_frames
-counters in struct cgw_job (net/can/gw.c) from plain u32 to atomic_t. The
-reason is that can_can_gw_rcv() can run concurrently on several CPUs for the
-same job. cgw_put_job() reads each counter once into a u32 for the netlink
-dump.
+Tested-by: Sourajyoti Basak <wiz28@protonmail.com>
 
-Link: https://patch.msgid.link/20261111062907.16857-1-zhujun2@cmss.chinamobile.com
-
-> can_can_gw_rcv() can run on multiple CPUs for the same gateway job. RCU
-> protects the job's lifetime, but does not serialize its frame counters.
-> Concurrent plain increments can lose updates, and netlink dumps race with
-> the counter updates as well.
-
-[Severity: Low]
-This describes a real race on the counters in struct cgw_job, but the commit
-has no Fixes: tag. Should one be added so stable trees can pick up the fix?
-
-The racy plain u32 counters, and the increments in can_can_gw_rcv(), were
-added by these commits:
-
-  c1aabdf379bc ("can-gw: add netlink based CAN routing")
-    handled_frames and dropped_frames
-
-  e6afa00a1409 ("can: gw: indicate and count deleted frames due to
-  misconfiguration")
-    deleted_frames
-
-The older commit covers every affected kernel, so would this tag work?
-
-Fixes: c1aabdf379bc ("can-gw: add netlink based CAN routing")
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218111320.787409-2-mkl%40pengutronix.de
+Thanks,
+Sourajyoti
