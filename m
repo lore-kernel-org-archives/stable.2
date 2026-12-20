@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797759343;
-	b=XHX0USUx7jkXxmKYjdJT4DtsXxsDcDh4a32sRUS0EhYsq4mQFc9yBVyoqnaHc3zl7o4T
-	 0xlAPo2YQ1Ye1eGP5wyguSaqykEJlxGEdI7CEPAShxSdONx1YynbUzN94K+Qf4D+BGHL4
-	 DD24x/HwwEf67x0e9B7dGbSPyoASq5qYjwR9fEku0bPqtG3wobLHjVy5VMBggIgw77v+m
-	 nurVKpJ7IAzkNTz2GIlrkjcicbbkGK6Df1cSF+pZf292mQOGuFiYy+oz5ExHC3QEMBNY3
-	 pPdjw4JFCIyBiUMiXDINlxtkb9LKiE11K9mDmOtyk6FbKhhmgnUg70GpPnTH3k/emCw==
+	t=1797760604;
+	b=oBVgjZ/yunGW83NFskYerhHWlKfcoqsdCqWxAqB5SrqkGJMumRFJksPwUosVv3G/LzHF
+	 S6lfyakfv/i9mP2KkJNQdKta6CD5NOw28sEntDr/KQ5Qnc/YGfQLAhJHPdvtb44RQybiX
+	 1zemZEfO2nN214PJlKFqyjcZ/+NFN5k7gXCdMYpB8YL+NFMtDPxhWTdEGnwagCD7C7ROc
+	 3RBkzCEWDDXWrg4qwQxwBUMk7vPG+9iwmm+K4o/i0D4l+IHjKCgrl/mQrkNfPNmuqsuJt
+	 gkoTeFX/k6dstyrv63VSx2SdYWuUFOgeSifUhYB2uZ6SikgScBloob0UyPC/if5RyyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797759343;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Qoealh7UWkW2zvDMMHm/5V5K4i23exGpZ3JvEGRk8vw=;
-	b=CVHrQeguaWk7FI0G2+ZTLBkno82V1p+sfHumIgJoMyL8muTNks9Yqq3dvi1w2rK01Ort
-	 QCDgqvmNspfVMTkguZRFNI0v4ChP89gB7oQdJymdLJHIGqpuj2V0mB6iItTwC/0VNqQ+0
-	 PvNwn1CoRp6NK9UftmLVEM1rMR7sVHcy69c3CNgsreGOd2I8OJYPcEV2eCqjRMPlgSrAB
-	 5Y5X/FiteIUhhDFSWaxhLhNMgK3/H3BiNDLm83/0TCMQc1EmgrO0VFXFDVA2G5ZLIlgO8
-	 x1pGqLGdUCNVzGCgcNyya1mM1oFNQ73s3oDohmlt415NLB9FtGvnbMNllfMQYFkTDdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797760604;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NybpLYAndRr/WVgIghwvssozfX7OdMOYm4br43DYKb4=;
+	b=4gGdYIZHLwkochy4h9SGksFx2Dkgc82YtDSVoXfqa7ZC0T/EAusVaxQmsIv60lkPSIYV
+	 RC2EWxieLhHmgn3VFSTmwu3AzxVFiAg6c9WXLCW9TjZRWWsTiGdhjFb0mU1PI2uKQgL7z
+	 L7K1qCvbTWepQSyoU7WCHp1gLTVJnm50Znw8MUA0UgWQiQ5+6/anXQVm7FJGNuaKs8VWC
+	 J4cTovb+XyxZCRj97u4cqJMphQGX23qOqdY6IUGWxEN7z6GVaDt/1wOFr7E/g15HdFvep
+	 64MMqs26wlK2q3IJbReLFp0bBg2uoXiR4Iol5yy32/OhgHnSYpA1F2LIzeI385J9vrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="RRYa3/S3";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPluL0kc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF9A606A33B;
-	Sun, 20 Dec 2026 09:35:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF9A606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D84606A338;
+	Sun, 20 Dec 2026 09:56:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RRYa3/S3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Qo
-	ealh7UWkW2zvDMMHm/5V5K4i23exGpZ3JvEGRk8vw=; b=RRYa3/S3gNg1jZXsq0
-	nOlFg2WN3FuIMPxNd7mav3zDkHzswYcuQjLJOsp7+5pMxSCu+LrnUvcQtXsZB4CQ
-	YdXRQ4tKwZb81BwRYYyMcGAcHnEviiNKgRbzY2eRUGT6aAlsaRizt5xLLAcqJRlQ
-	vKuRvS9u12pESXfmPIuU07oWk=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgDnzyZkoSdr1wqTMA--.33806S2;
-	Sun, 20 Dec 2026 17:35:32 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Cc: linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless] wifi: iwlwifi: mvm: keep RCU lock across RX station use
-Date: Sun, 20 Dec 2026 17:35:32 +0800
-Message-ID: <20261220093532.183574-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NPluL0kc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 408601F000DB;
+	Sun, 20 Dec 2026 09:56:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797760604;
+	bh=NybpLYAndRr/WVgIghwvssozfX7OdMOYm4br43DYKb4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NPluL0kcuu3FVlAfBD6OSrfCFl1pD8syQC1KL1LZoDEAqRuplphZXavfKXsF7/rx7
+	 YU1bIhXwvoP9ESvVr3OwP7K/cUMPDHcNySI4yixon4cCi2FY+JWWQ4723Lh7knTjYe
+	 j+BzzPXPyZXDsd7JTYHGqWPbiSg9MiK9FB+EMULTwg4xMc8QXlxgWk1EWOl6GqCJvA
+	 MJrkmQLf0VslDsLKhjyNkJbDkxurc0JBf/Agt8/D68q55ME79PLQLkpo9dNh+NntRk
+	 UkAa83tQN0LaD/2XsTgKpQufu9ofB/kploBWuvVum23mE4N3UQYW3SPF6Ql7O7Aze3
+	 eIiF+x5YrNFGA==
+Date: Sun, 20 Dec 2026 11:56:39 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Jiri Pirko <jiri@resnulli.us>,
+	Etienne AUJAMES <eaujames@ddn.com>, Parav Pandit <parav@nvidia.com>,
+	zhenwei pi <zhenwei.pi@linux.dev>, Rosen Penev <rosenp@gmail.com>,
+	linux-rdma@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH rdma-rc] RDMA/core: keep the GID table alive for GID
+ entry references
+Message-ID: <20261220095639.GB21659@unreal>
+References: <20261216105522.79998-2-mjambigi@linux.ibm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,61 +59,176 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgDnzyZkoSdr1wqTMA--.33806S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww48Kr4DJry5tw18Kr1kuFg_yoW8ZFWrpF
-	WUGayUKr4jqw48u340yF4ruFy5XayrJa9xCF95Kw13CF13tw1rAw1I9FyUXa4rtFWfW3W3
-	ZF4qyF45uF15ZrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j-4SrUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+AQmuWsnoWT4vwAA3t
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216105522.79998-2-mjambigi@linux.ibm.com>
 
-iwl_mvm_rx_rx_mpdu() looks up sta under rcu_read_lock(), then drops
-the lock before calling iwl_mvm_pass_packet_to_mac80211(). That helper
-passes sta ? &sta->deflink : NULL into ieee80211_rx_napi(), where a
-concurrent station removal can free sta before ieee80211_rx_list()
-dereferences link_pubsta.
+On Wed, Dec 16, 2026 at 04:25:23PM +0530, Mahanta Jambigi wrote:
+> free_gid_work() re-derives the GID table from
+> device->port_data[port].cache.gid. A client can hold a GID attribute
+> reference (rdma_get_gid_attr()/rdma_hold_gid_attr()) past device
+> unregistration; release_gid_table() warns about the entry and frees the
+> table, and gid_table_release_one() then clears cache.gid. When the
+> client later drops its reference, the delayed free_gid_work() runs
+> without a table and dereferences NULL in mutex_lock(), panicking the
+> kernel.
+> 
+> Give the table a reference count, store it in the GID entry and take a
+> reference for every entry. release_gid_table() drops the owner reference
+> and the table is freed when the last entry is freed, after the table
+> lock is dropped in the work path. The release-time leak scan runs under
+> table->lock so it cannot race a concurrent entry free, and the work uses
+> entry->table instead of looking it up through port_data. The dev_dbg()
+> in the free path is dropped: it dereferences the device, which may
+> already be freed when the delayed free runs.
+> 
+> Found by code inspection; reproduced by holding a GID attribute
+> reference across device removal: the release reports the GID entry ref
+> leak and the delayed free oopses in mutex_lock().
 
-Hold the RCU read lock until after the packet is passed to mac80211,
-matching the rxmq receive path. Also unlock on the invalid-rate early
-return.
+So WARN_ON() did its job and caught a bug in the caller?
 
-Fixes: 43ec72b75a88 ("iwlwifi: mvm: pass station to mac80211 RX where known")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
-not tested on real hardware.
+You're adding code that masks bugs in the caller, as your reproducer
+demonstrated.
 
- drivers/net/wireless/intel/iwlwifi/mvm/rx.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Thanks
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rx.c b/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
-index 8c197a090c2b..91de63a666ef 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
-@@ -457,7 +457,6 @@ void iwl_mvm_rx_rx_mpdu(struct iwl_mvm *mvm, struct napi_struct *napi,
- 		if (ieee80211_is_data(hdr->frame_control))
- 			iwl_mvm_rx_csum(sta, skb, rx_pkt_status);
- 	}
--	rcu_read_unlock();
- 
- 	/* set the preamble flag if appropriate */
- 	if (phy_info->phy_flags & cpu_to_le16(RX_RES_PHY_FLAGS_SHORT_PREAMBLE))
-@@ -516,6 +515,7 @@ void iwl_mvm_rx_rx_mpdu(struct iwl_mvm *mvm, struct napi_struct *napi,
- 			 "Invalid rate flags 0x%x, band %d,\n",
- 			 rate_n_flags, rx_status->band)) {
- 			kfree_skb(skb);
-+			rcu_read_unlock();
- 			return;
- 		}
- 		rx_status->rate_idx = rate;
-@@ -539,6 +539,7 @@ void iwl_mvm_rx_rx_mpdu(struct iwl_mvm *mvm, struct napi_struct *napi,
- 
- 	iwl_mvm_pass_packet_to_mac80211(mvm, sta, napi, skb, hdr, len,
- 					crypt_len, rxb);
-+	rcu_read_unlock();
- }
- 
- struct iwl_mvm_stat_data {
-base-commit: a970e67a3d506df5cde346100bfa6a81ff32ca72
-
+> 
+> Fixes: b150c3862d21 ("IB/core: Introduce GID entry reference counts")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> ---
+>  drivers/infiniband/core/cache.c | 42 +++++++++++++++++++++++----------
+>  1 file changed, 29 insertions(+), 13 deletions(-)
+> 
+> diff --git a/drivers/infiniband/core/cache.c b/drivers/infiniband/core/cache.c
+> index 647a547e2d7f..3c65e989bd4a 100644
+> --- a/drivers/infiniband/core/cache.c
+> +++ b/drivers/infiniband/core/cache.c
+> @@ -84,6 +84,7 @@ struct roce_gid_ndev_storage {
+>  
+>  struct ib_gid_table_entry {
+>  	struct kref			kref;
+> +	struct ib_gid_table		*table;
+>  	struct work_struct		del_work;
+>  	struct ib_gid_attr		attr;
+>  	void				*context;
+> @@ -97,6 +98,7 @@ struct ib_gid_table_entry {
+>  };
+>  
+>  struct ib_gid_table {
+> +	struct kref			kref;
+>  	int				sz;
+>  	/* In RoCE, adding a GID to the table requires:
+>  	 * (a) Find if this GID is already exists.
+> @@ -234,14 +236,18 @@ static void put_gid_ndev(struct rcu_head *head)
+>  	kfree(storage);
+>  }
+>  
+> -static void free_gid_entry_locked(struct ib_gid_table_entry *entry)
+> +static void free_gid_table(struct kref *kref)
+>  {
+> -	struct ib_device *device = entry->attr.device;
+> -	u32 port_num = entry->attr.port_num;
+> -	struct ib_gid_table *table = rdma_gid_table(device, port_num);
+> +	struct ib_gid_table *table =
+> +			container_of(kref, struct ib_gid_table, kref);
+>  
+> -	dev_dbg(&device->dev, "%s port=%u index=%u gid %pI6\n", __func__,
+> -		port_num, entry->attr.index, entry->attr.gid.raw);
+> +	mutex_destroy(&table->lock);
+> +	kfree(table);
+> +}
+> +
+> +static void free_gid_entry_locked(struct ib_gid_table_entry *entry)
+> +{
+> +	struct ib_gid_table *table = entry->table;
+>  
+>  	write_lock_irq(&table->rwlock);
+>  
+> @@ -265,8 +271,14 @@ static void free_gid_entry(struct kref *kref)
+>  {
+>  	struct ib_gid_table_entry *entry =
+>  			container_of(kref, struct ib_gid_table_entry, kref);
+> +	struct ib_gid_table *table = entry->table;
+>  
+>  	free_gid_entry_locked(entry);
+> +	/*
+> +	 * del_gid() only runs while the device owns the table, so dropping
+> +	 * the entry reference here cannot be the last table reference.
+> +	 */
+> +	kref_put(&table->kref, free_gid_table);
+>  }
+>  
+>  /**
+> @@ -281,17 +293,17 @@ static void free_gid_work(struct work_struct *work)
+>  {
+>  	struct ib_gid_table_entry *entry =
+>  		container_of(work, struct ib_gid_table_entry, del_work);
+> -	struct ib_device *device = entry->attr.device;
+> -	u32 port_num = entry->attr.port_num;
+> -	struct ib_gid_table *table = rdma_gid_table(device, port_num);
+> +	struct ib_gid_table *table = entry->table;
+>  
+>  	mutex_lock(&table->lock);
+>  	free_gid_entry_locked(entry);
+>  	mutex_unlock(&table->lock);
+> +	/* the table may be freed here, after its lock is released */
+> +	kref_put(&table->kref, free_gid_table);
+>  }
+>  
+>  static struct ib_gid_table_entry *
+> -alloc_gid_entry(const struct ib_gid_attr *attr)
+> +alloc_gid_entry(struct ib_gid_table *table, const struct ib_gid_attr *attr)
+>  {
+>  	struct ib_gid_table_entry *entry;
+>  	struct net_device *ndev;
+> @@ -312,6 +324,8 @@ alloc_gid_entry(const struct ib_gid_attr *attr)
+>  	}
+>  	kref_init(&entry->kref);
+>  	memcpy(&entry->attr, attr, sizeof(*attr));
+> +	entry->table = table;
+> +	kref_get(&table->kref);
+>  	INIT_WORK(&entry->del_work, free_gid_work);
+>  	entry->state = GID_TABLE_ENTRY_INVALID;
+>  	return entry;
+> @@ -443,7 +457,7 @@ static int add_modify_gid(struct ib_gid_table *table,
+>  	if (rdma_is_zero_gid(&attr->gid))
+>  		return 0;
+>  
+> -	entry = alloc_gid_entry(attr);
+> +	entry = alloc_gid_entry(table, attr);
+>  	if (!entry)
+>  		return -ENOMEM;
+>  
+> @@ -776,6 +790,7 @@ static struct ib_gid_table *alloc_gid_table(int sz)
+>  		return NULL;
+>  
+>  	table->sz = sz;
+> +	kref_init(&table->kref);
+>  
+>  	mutex_init(&table->lock);
+>  	rwlock_init(&table->rwlock);
+> @@ -790,6 +805,7 @@ static void release_gid_table(struct ib_device *device,
+>  	if (!table)
+>  		return;
+>  
+> +	mutex_lock(&table->lock);
+>  	for (i = 0; i < table->sz; i++) {
+>  		if (is_gid_entry_free(table->data_vec[i]))
+>  			continue;
+> @@ -799,9 +815,9 @@ static void release_gid_table(struct ib_device *device,
+>  			  dev_name(&device->dev), i,
+>  			  kref_read(&table->data_vec[i]->kref));
+>  	}
+> +	mutex_unlock(&table->lock);
+>  
+> -	mutex_destroy(&table->lock);
+> -	kfree(table);
+> +	kref_put(&table->kref, free_gid_table);
+>  }
+>  
+>  static void cleanup_gid_table_port(struct ib_device *ib_dev, u32 port,
+> -- 
+> 2.50.1 (Apple Git-155)
+> 
