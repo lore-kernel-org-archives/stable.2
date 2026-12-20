@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797732178;
-	b=XqHJVVyZE1PvEk8Ibvqkub6xMF1Gw/kLAP5JOUatQFrbgLYEcDj1Tr20F774NMnzregk
-	 GwUnlEonRUDTfg7NZ6bPHjct+kahRsY9ujXqyhhMUeKRQEpmyuKX+/Obp1rd66EtzhbbB
-	 fec65twY2kzFQNQUCVTOg5DTrYTelyQke4dFaPF5mf4amisAkZVFLIiI9HV2UPLcR9zfH
-	 wHgyOwYMddTYtjBZ/gzNDcYytlPg1MpAExBUZnrvRNvE77MUs06fz/32n04nhxo8nhJaB
-	 Tqjd59Sl7XQ5Q8VheH1vX4e+/T0PmF9P3/P91hKjPd0eyiu/nEBEI+eceMGvQsWe3hg==
+	t=1797732183;
+	b=2oDIOuay+5pCNzEhtzVbpaKLSVfe3HKLeEoIpGNwRDnDhqUBJZegdLnLP7TNNIwL72mo
+	 iN6iAm3FMeiNmQY2ey2DMBI2NBzf/72+N8CXa1xj3RTz024af9hwv3qEBfrNlUE5ondVp
+	 rdA8jLiFv9KRWnOwbfFbRy5kMVLbL07Y3uNo7T++VJC/zMjAwej+zvF0QyGehpbNhUg7m
+	 +CMi9UIE6lKwvqKW7nTfXq7/KiKS2ymvYHw1PcZ1Y/lmY/zRUtbnBO51wn/CGmiOX3XsN
+	 lYAry/qjfH7AO8UJYezuWD6ISFE7zl5VLfyRJTZgQQF9b8eGaBBY0eTZpiOTegYjhkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797732178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797732183;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pred/+rLGaiOobnapWI5wBtmeZlhAYY4MZLD5Hpve+0=;
-	b=nfJ2wvINnDdPX2NO/R0f9Ybfbja7PX2BPyJ+9ESG7Zp6v7PuWSkK6+qvP6Bygx64mM0G
-	 DP50nxYrX71AXnoXZyOiusl5WpCKIiWbJkvcKVEP7wYUTd1g6g20cJtk93O6GoP5Nnss9
-	 pIF3g44/VNUv0i5LnONyVx94Eowub7RNEfj0lng77Sh6UwHKTm5CiQ5/jxYHAG6jeH/IA
-	 YAE0nalQGwV79dbckpdQvRh5uDwXQvM4Dmev8oTkxTfdGxBc0mnWJ7q6nMKyMAGKjZyWM
-	 UZJLHtIrPxLz8zhHrn2eMZPg3SjTSDWq1VJP2TpN1TwAIbCNxItrlLR1Xd1xvGzw1sA==
+	bh=oCOMiZC7hPS2ZnBkNI0acsKE43EEVRMKNfjAV9oGgI4=;
+	b=kLPNI+N8U650Uq9HX6kNtz6lzKtN3N8kz0ADQ6484BDgm9aZhTu+M28YhJ45g1olYTXU
+	 lJTE8KRAKc6XVedOSMwoNAyugp80inVCaTB9sPtZO5sjRFQoPCPgAbGQQiMTOxMcS9TQL
+	 JPZUJpaTeVxBt6WZTE/ByBteFOzQwobVQcbVjf2/Qs758+Xd9JJ3/QZOvbpSrGEQjNdv0
+	 VVtld65rjmTdW/YTtIfTPYEBMpbf5QnwNi5+xUNhN9WfiFMocRHQfk/vGfaE7SVencp+L
+	 UUzRIsrnrMbjHKHTwyakDgy6DNJsenbkt+yz2C0UVtYODmdBodO1nQP0wrhmRcYQJ5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HOkORSMt;
-	arc=none smtp.remote-ip=95.215.58.185
-Received: from mta1.migadu.com (out-185.mta1.migadu.com [95.215.58.185])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=feYNVKXC;
+	arc=none smtp.remote-ip=95.215.58.192
+Received: from mta1.migadu.com (out-192.mta1.migadu.com [95.215.58.192])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63994606A332
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 02:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63994606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06DF0606A32F
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 02:03:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06DF0606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=HOkORSMt
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=feYNVKXC
 X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PxHgR2CfjppcXXexdagaofV3pJYIzIzYyYlWDfFgTvM=;
+DKIM-Signature: a=rsa-sha256; bh=3JucCelhbjA/ItKVrZP7iiuTNl7XAEUWBOYo8VlRKds=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797732175; v=1; x=1798336975;
- b=HOkORSMtjk4vqUjzh5ik9DkXn+o6UTnb5Hjw0R71jkY83tCHzB+hrfmIsDVsb7EJojlssHV/
- A6I7+SXue2K35c1UiRJ4NF0myW7sabq4EQ4IbCYCbtJKfxqSIqxuNAHJ3CZBhnRIKIuFjXeZ5sX
- nwttongkNaD/STyWj/dlMOTQ=
+ t=1797732181; v=1; x=1798336981;
+ b=feYNVKXCtWxcLpnN/UuGLDMpG7CZ02QuvN10tjgXPIQATFo5iRvsn2eLbFsHso+8X6YxoUhJ
+ 5dsxSCXQqym+MpTiqO6diPnZKbBQv+orOYXaASF58lqILN/RRo9GiOhLpLJ9uZ+XhkIuJtjnWgf
+ w+U0SNrDQZfxT6s/v+/xkQXk=
 X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 047f3e3441a4c836;
-	Sun, 20 Dec 2026 02:02:55 +0000
-X-Mizu-Trace-ID: 047f3e3441a4c836
+Received: by smtp.migadu.com with ESMTPS id 3cb835b2e510cea6;
+	Sun, 20 Dec 2026 02:03:00 +0000
+X-Mizu-Trace-ID: 3cb835b2e510cea6
 X-Migadu-Flow: FLOW_OUT
 From: Shakeel Butt <shakeel.butt@linux.dev>
 To: Tejun Heo <tj@kernel.org>
@@ -64,11 +64,12 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	cgroups@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>,
 	stable@vger.kernel.org,
 	Chris Down <chris@chrisdown.name>
-Subject: [PATCH v5 1/8] cgroup: kill a child forked while cgroup.kill runs
-Date: Sat, 19 Dec 2026 18:02:33 -0800
-Message-ID: <20261220020240.1706607-2-shakeel.butt@linux.dev>
+Subject: [PATCH v5 2/8] cgroup: refuse cgroup.kill in invalid domain cgroups
+Date: Sat, 19 Dec 2026 18:02:34 -0800
+Message-ID: <20261220020240.1706607-3-shakeel.butt@linux.dev>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261220020240.1706607-1-shakeel.butt@linux.dev>
 References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
@@ -83,166 +84,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A process forked while cgroup.kill is walking its parent's cgroup can
-survive the kill:
+cgroup.kill refuses threaded cgroups, because killing is a process
+directed operation: killing one thread takes down its whole process.
+But it accepts an invalid domain below a threaded cgroup, which can hold
+threads of processes that live outside of it:
 
-  kill                               fork
-  ----                               ----
-  kill_seq++
-                                     cgroup_can_fork() reads kill_seq
-  iterator returns the parent
-  and moves on
-                                     copy_process() sees no SIGKILL yet
-                                     and commits to the fork
-  send SIGKILL to the parent
-                                     cgroup_post_fork() links the child
-                                     behind the iterator; kill_seq is
-                                     unchanged, so the child lives
+  mkdir -p A/B/C
+  echo threaded > A/B/C/cgroup.type    B becomes a thread root
+  echo threaded > A/cgroup.type        C joins the root's domain, and B
+                                       becomes "domain invalid"
+  echo <tid> > A/B/C/cgroup.threads    a thread of a process in the root
+  echo 1 > A/B/cgroup.kill             succeeds and kills that process
 
-The fork read kill_seq after the kill started, so the check from commit
-b69bb476dee9 ("cgroup: fix race between fork and cgroup.kill") misses it.
-The window is the gap between the iterator step and send_sig(), and
-preemption can stretch it.
+When a cgroup turns threaded, the threaded cgroups below it join its new
+domain, also those below a thread root such as B. Only a valid domain,
+whose cgroup.type is "domain" or "domain threaded", contains whole
+processes. Allow cgroup.kill only there, with the same test that
+cgroup.type uses. This also refuses the domains below a thread root,
+which can't have tasks, so they had nothing to kill.
 
-Make kill_seq a seqcount and hold it for writing while __cgroup_kill()
-walks the tasks. cgroup_post_fork() kills the child if
-read_seqcount_retry() fails, that is, if a walk was running when the fork
-sampled kill_seq or one started since. A walk that ended before the
-sample has already sent SIGKILL to the parent, so the fork fails. A walk
-that starts after the child is linked finds the child. CLONE_INTO_CGROUP
-forks hold cgroup_mutex across both reads, so the check never fires for
-them.
+Reproduced in a VM. A selftest follows later in this series.
 
-The walk is preemptible and the readers never wait for the count to
-become even, so use the raw write helpers.
-
-Reproduced in a VM with a sleep between the iterator and send_sig(): the
-child survived in 5 of 5 runs, and in 0 of 5 with this patch.
-
-Fixes: b69bb476dee9 ("cgroup: fix race between fork and cgroup.kill")
+Fixes: 661ee6280931 ("cgroup: introduce cgroup.kill")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-241838@kernel.org
 Cc: stable@vger.kernel.org # v5.14+
 Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
 Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 ---
- include/linux/cgroup-defs.h |  6 +++---
- kernel/cgroup/cgroup.c      | 37 +++++++++++++++++++++++--------------
- 2 files changed, 26 insertions(+), 17 deletions(-)
+ Documentation/admin-guide/cgroup-v2.rst | 6 +++---
+ kernel/cgroup/cgroup.c                  | 8 +++++---
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index 01b7b6ae1a07..ae0ff2d7bd4b 100644
---- a/include/linux/cgroup-defs.h
-+++ b/include/linux/cgroup-defs.h
-@@ -543,10 +543,10 @@ struct cgroup {
- 	int nr_threaded_children;	/* # of live threaded child cgroups */
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index 2f792ff29425..0a2b6459c184 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -1059,9 +1059,9 @@ All cgroup core files are prefixed with "cgroup."
+ 	Killing a cgroup tree will deal with concurrent forks appropriately and
+ 	is protected against migrations.
  
- 	/*
--	 * Sequence number for cgroup.kill. Incremented with both cgroup_mutex
--	 * and css_set_lock held. Readers hold either one.
-+	 * Held for writing while cgroup.kill walks the cgroup's tasks, see
-+	 * __cgroup_kill(). Writers hold cgroup_mutex.
- 	 */
--	unsigned int kill_seq;
-+	seqcount_t kill_seq;
+-	In a threaded cgroup, writing this file fails with EOPNOTSUPP as
+-	killing cgroups is a process directed operation, i.e. it affects
+-	the whole thread-group.
++	Writing this file fails with EOPNOTSUPP unless cgroup.type is
++	"domain" or "domain threaded", as killing cgroups is a process
++	directed operation, i.e. it affects the whole thread-group.
  
- 	struct kernfs_node *kn;		/* cgroup kernfs entry */
- 	struct cgroup_file procs_file;	/* handle for "cgroup.procs" */
+   cgroup.pressure
+ 	A read-write single value file that allowed values are "0" and "1".
 diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index aa745ca1853d..a5b2e418663b 100644
+index a5b2e418663b..3a5a7b8c4631 100644
 --- a/kernel/cgroup/cgroup.c
 +++ b/kernel/cgroup/cgroup.c
-@@ -2314,6 +2314,7 @@ static void init_cgroup_housekeeping(struct cgroup *cgrp)
- 	INIT_LIST_HEAD(&cgrp->cset_links);
- 	INIT_LIST_HEAD(&cgrp->pidlists);
- 	mutex_init(&cgrp->pidlist_mutex);
-+	seqcount_init(&cgrp->kill_seq);
- 	cgrp->self.cgroup = cgrp;
- 	cgrp->self.flags |= CSS_ONLINE;
- 	cgrp->dom_cgrp = cgrp;
-@@ -4511,9 +4512,16 @@ static void __cgroup_kill(struct cgroup *cgrp)
+@@ -4571,10 +4571,12 @@ static ssize_t cgroup_kill_write(struct kernfs_open_file *of, char *buf,
  
- 	lockdep_assert_held(&cgroup_mutex);
- 
--	spin_lock_irq(&css_set_lock);
--	cgrp->kill_seq++;
--	spin_unlock_irq(&css_set_lock);
-+	/*
-+	 * The walk can signal a forking parent after copy_process() passed its
-+	 * fatal_signal_pending() check, and can pass the parent before the
-+	 * child is linked. So hold kill_seq for writing during the walk:
-+	 * cgroup_post_fork() kills the child if a walk was running when
-+	 * cgroup_css_set_fork() sampled kill_seq, or if one started since. The
-+	 * raw helpers don't require preemption to be off, which this walk
-+	 * needs, and the readers never wait for the count to become even.
-+	 */
-+	raw_write_seqcount_begin(&cgrp->kill_seq);
- 
- 	css_task_iter_start(&cgrp->self, CSS_TASK_ITER_THREADED, &it);
- 	while ((task = css_task_iter_next(&it))) {
-@@ -4528,6 +4536,8 @@ static void __cgroup_kill(struct cgroup *cgrp)
- 		send_sig(SIGKILL, task, 0);
- 	}
- 	css_task_iter_end(&it);
-+
-+	raw_write_seqcount_end(&cgrp->kill_seq);
- }
- 
- static void cgroup_kill(struct cgroup *cgrp)
-@@ -7163,7 +7173,7 @@ static int cgroup_css_set_fork(struct kernel_clone_args *kargs)
- 	spin_lock_irq(&css_set_lock);
- 	cset = task_css_set(current);
- 	get_css_set(cset);
--	kargs->kill_seq = cset->dfl_cgrp->kill_seq;
-+	kargs->kill_seq = raw_seqcount_begin(&cset->dfl_cgrp->kill_seq);
- 	spin_unlock_irq(&css_set_lock);
- 
- 	if (!(kargs->flags & CLONE_INTO_CGROUP)) {
-@@ -7227,7 +7237,7 @@ static int cgroup_css_set_fork(struct kernel_clone_args *kargs)
- 
- 	put_css_set(cset);
- 	kargs->cgrp = dst_cgrp;
--	kargs->kill_seq = dst_cgrp->kill_seq;
-+	kargs->kill_seq = raw_seqcount_begin(&dst_cgrp->kill_seq);
- 	return ret;
- 
- err:
-@@ -7347,7 +7357,7 @@ void cgroup_post_fork(struct task_struct *child,
- 		      struct kernel_clone_args *kargs)
- 	__releases(&cgroup_threadgroup_rwsem) __releases(&cgroup_mutex)
- {
--	unsigned int cgrp_kill_seq = 0;
-+	bool kill_raced = false;
- 	unsigned long cgrp_flags = 0;
- 	bool kill = false;
- 	struct cgroup_subsys *ss;
-@@ -7361,13 +7371,12 @@ void cgroup_post_fork(struct task_struct *child,
- 
- 	/* init tasks are special, only link regular threads */
- 	if (likely(child->pid)) {
--		if (kargs->cgrp) {
--			cgrp_flags = kargs->cgrp->flags;
--			cgrp_kill_seq = kargs->cgrp->kill_seq;
--		} else {
--			cgrp_flags = cset->dfl_cgrp->flags;
--			cgrp_kill_seq = cset->dfl_cgrp->kill_seq;
--		}
-+		struct cgroup *cgrp = kargs->cgrp ?: cset->dfl_cgrp;
-+
-+		cgrp_flags = cgrp->flags;
-+		/* see __cgroup_kill() */
-+		kill_raced = read_seqcount_retry(&cgrp->kill_seq,
-+						 kargs->kill_seq);
- 
- 		WARN_ON_ONCE(!list_empty(&child->cg_list));
- 		css_set_add_nr_tasks(cset, 1);
-@@ -7402,7 +7411,7 @@ void cgroup_post_fork(struct task_struct *child,
- 		 * child down right after we finished preparing it for
- 		 * userspace.
- 		 */
--		kill = kargs->kill_seq != cgrp_kill_seq;
-+		kill = kill_raced;
- 	}
- 
- 	spin_unlock_irq(&css_set_lock);
+ 	/*
+ 	 * Killing is a process directed operation, i.e. the whole thread-group
+-	 * is taken down so act like we do for cgroup.procs and only make this
+-	 * writable in non-threaded cgroups.
++	 * is taken down. Only a valid domain (cgroup.type "domain" or "domain
++	 * threaded") contains whole processes. The subtree of a threaded
++	 * cgroup or of an invalid domain can hold threads of processes outside
++	 * of it, so refuse those.
+ 	 */
+-	if (cgroup_is_threaded(cgrp))
++	if (!cgroup_is_valid_domain(cgrp))
+ 		ret = -EOPNOTSUPP;
+ 	else
+ 		cgroup_kill(cgrp);
 -- 
 2.53.1-Meta
 
