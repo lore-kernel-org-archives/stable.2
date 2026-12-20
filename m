@@ -1,51 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797756230;
-	b=Dx2gZTagf1ow9Rk+UIAO/8KGVIv/QdgdZctNMWXE05gMEjz03j5MZ32gLmHCsxaFhEIV
-	 fXwk+5R/2fnwRsVBoPPjsHsWWCxuT5uMvTmvapub/EcYj53xQVA8Ralxnv4CkkCEISFbT
-	 CF/804nc14lDMOz8YHsXHvxvi5n3YOCb6ZHNtmUslMCqP3lZF8g2fv7TQYZ/mInPhtToM
-	 rR8o8Al468jvCurUfsbbpA0mmO+uUJ7Ud+rUgjfP0mXi28vx6p4dnQhVUJVWOGsDCVq4u
-	 8c2+1WnRitF6LWaWM1G9HBte8WtnslWmF2Yga9F6ktPW2CVWv27NPAxO9C8VxNhGUyQ==
+	t=1797756351;
+	b=A2kZ6zrUpG9jTo2g++ehPCpj3EPw2djF2YpHKzzRFsTFxa+yjhCd/D7S8pAbKFpd/Bm4
+	 UkgufyvJ1/Wir3orHXwp07y6Ytkb7y2BS653ej97VgDCslEtoxogb+/Z08Rq9k4otQ+MM
+	 +T4Qd0WVvhCksM+fY7ukF98kX7W7WWwhberwhkGshKYzPIMdGtqd9xC3XoWCMnI7Lxs/3
+	 N7p6Pk3WwDU4zPjpvn7DCXhY07sd8w1T9RImlqnAtLOELgfsk4UmWYKn1NgUfhqZEIVjb
+	 7iYYJcsYf/5cZq13ITeGoTosp8mUi+ioA5viXNJN9PuPS8iI/Fq/7YgGhcJOpMedgqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797756230;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=wU+PluCHPi3F3Hvt2cbtdUzvNOOvnTibxN3k8B9iDQE=;
-	b=zyI0N/+3OTPxrAzhQErzPS34s88l/9k5WApx2B2B314AlmOR6mEC8f/a7djP6ViysOHY
-	 MNem0Cw0sp5MauaDp4Tqx7dvDVYtEaL4f8RcxslHcfUY4JqfWXN4fnvuDxSmtoKh74ceZ
-	 ycsmhR5TSrSL2cHhqQTeKaMg+knDHwdGl/Oz7RyyotABXwH07dDbIGsG8ynZ6qSnfJbwI
-	 viFqRHyBiMuXSMBzqe+AnAINp4fJZ01QpxTWdlgrKaHt769EZGQyotfPBWa0Soc9fwrBf
-	 hWzq9U3oJapdaug9SpuutzSEzp5ULZ7F59R1IoHlW13AnnInZAZ2EApFQPTKfvXWjeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756351;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=M3m3IIVGKS7usW2ym2ne137rvHdEHN9FO8XZSXAmqeM=;
+	b=x/BHpTGLwwqVTBXICHLu2ZCFhEkp+8+2ChT5i1sy9b+trYQZBJXtnXYkkORjUHfOv0FW
+	 snLBfCjQyP7iuuXeSpf/PRzo7Xg0yXSLzCQCXWaaSNUNOzaiuSfxSzG24KOrVv0uf9VLY
+	 hOevEsvO3iPpuQXzVoFjo+Fh/EJG8aKCzurXLEeoX3ZB8X/B3ZM6CPnOjTAEcDfG86MMX
+	 hsj2WqudKgfPyI5dZ0szBy8G4mYd9u5lIaBQ5WJwrgwCGrjf7tjd0tPdckxAvgLjOalUh
+	 jEtpJtC1vgm1MC5OZxMACeZpjy5zY+frBTI1kjDHb3+qxbyhLZvSn5S2a3+pbzmS5Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cKXKbCcU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ziNFkwqu;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD600606A31A;
-	Sun, 20 Dec 2026 08:43:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953BA606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 08:45:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 953BA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cKXKbCcU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262B41F000D9;
-	Sun, 20 Dec 2026 08:43:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ziNFkwqu
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3282db206d3so8471802eec.0
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 00:45:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797756229;
-	bh=wU+PluCHPi3F3Hvt2cbtdUzvNOOvnTibxN3k8B9iDQE=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=cKXKbCcUFY2WgohZQGAQPJagsF+fySHNpKVDyyd/eUgbBRpb3JN0V139w/V7JujJT
-	 s7ms2iJk09KjNm1tt/Ov4aGSomwO5JaZ+dp2k4zgWr1/qD4OoqDqryLUCxNhPFMtM5
-	 aiDyVUb/k+fCbLlgXHTxrFwsqAvFtoxTW2RIOM9U=
-Date: Sun, 20 Dec 2026 00:43:48 -0800
-To: mm-commits@vger.kernel.org,youngjun.park@lge.com,stable@vger.kernel.org,
-	shikemeng@huaweicloud.com,rafael@kernel.org,pavel@kernel.org,
-	nphamcs@gmail.com,kasong@tencent.com,chrisl@kernel.org,baoquan.he@linux.dev,
-	baohua@kernel.org,akpm@linux-foundation.org,wujianyue000@gmail.com
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261220064108.9457-1-wujianyue000@gmail.com>
-References: <20261220064108.9457-1-wujianyue000@gmail.com>
-Subject: + mm-swap-skip-swap-areas-without-a-block-device-for-hibernation.patch added to mm-hotfixes-unstable branch
-Message-Id: <20261220084349.262B41F000D9@smtp.kernel.org>
+        d=gmail.com; s=20260707; t=1797756350; x=1798361150; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M3m3IIVGKS7usW2ym2ne137rvHdEHN9FO8XZSXAmqeM=;
+        b=ziNFkwquXdqMRUuRzcNRk40MS4TzM16MPc+Ywpm2oUdZoNaBL1mA35j8SbHqTZeU0g
+         P5GGWNLcKH8VFbD3Tasc9g6JJ1Ephbf4aW3Y2qxMPbRYmLhl/KAJgctI4y7UQc7mQ1OL
+         YR1fKA1E9HTkA9/5AHQ/YG1x8weqKyhsL8HgRFMaLccD84DeF+96sYaRlChYQ2LedENI
+         qKTbEjs+rJqpRm7bHJEaIcz0Q1ZydrcOz2ow1Ne48TST3IFNm7ax7PKaSfCWq0al9in7
+         UV5Y556e3IqbkyAofTcSTvwXe5YSFTAyyf2T9nlszC5ri0Xtbip626KZZDDcSUUidFE0
+         yU7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797756350; x=1798361150;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=M3m3IIVGKS7usW2ym2ne137rvHdEHN9FO8XZSXAmqeM=;
+        b=goUHMUEZ1uyigDhBg8oXKNpqRnOqtMarITks0e5hztMKltZm2Ge2YkWc1Jcn+qtea7
+         HzAr46hXKVy0TF0IiY86NDLhDJIPsUmGkKKc6lIHySFzrK3QJzMcs+kUWzYGVnPGcewh
+         /IuAuC752b3YOCpBHT76W85nteBOD8h0JhWIMRoIGrf8x1DyAJXECp4a0dxCQWn9SXFZ
+         Oh3P7EF6oZg7gw+GoKEynLJ1Yss3R4rLewTl8lwaKTnR2p9wf/pFbTJ0JR0+RMjt7H+Y
+         HEmKUlO0doXr+Y96GNY+o6sVQqRm0XLU3U+KgIYzIs4ZPUjomIwGjwYOV4D6FeVun3CM
+         dLHw==
+X-Forwarded-Encrypted: i=1; AL+hErH65s0BsMh03FxIATczTP6zfwzgYma7eFcfRTXC015bvOQPCOw+D2Cm0wBSN6yXK0BDQzD591Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJLYAzFv3+lXXFrRT56dL9Yb7gM6FkWusKiqtW76chb7AF8fnD
+	f/kUkpC41D0il9v7S5zRYddtEMb7bcz9GepsWN1FDEa0GrwnRn5e5fEZ
+X-Gm-Gg: AZFdTZc5oCGK9QAlUjK7t0vZOBZ9MlP+edUmBkyPraJby0mdezhsxwDAoWHQsPPdHM/
+	0h8t9cn5DI8z6acm+aUCYuZ5+2KqagzPO7ju1+F3NxOdv+ms4MfxzbcnVC37wj5kVCi3ZrbIojT
+	TrQ6kOZOyvEMMcbXspYgpsR7v00X1xma6ddzRrsz3v8hn69BljmdfLGfMNPKCTS4QWLSxo089AR
+	w4/q2WxkpRsIBZ5boQ0rtr10jGnPALyFICKNIdDgd58Vwlx3B34VD8in1k0+hKU/UOQB/uhkG1w
+	deth3zTRoCYwUp5+ZxwWQpbZuNUOXoSp6hzW+j5XrZOGaWKL26gE/fzCQcooa/rAH/Gi8c2J+q7
+	hWQtj+GTpYJUV4wl5iDg6fmOiHTuNy5JKPxvvtxEsXh1NV2ALDDSjKQHLk+HnELTpu3QWDyR3HZ
+	NOVipNVXTIxDfsU1j9JdtS/xcThsS42M4otMDEE8jbb7oCMJIy4oG2SpsHXRXCWHUslBgX+E8NY
+	IeXmOEnnwgV5/Mk8/CIcx4SETH0tq32J2G74Tnpo+2i6gQu6l25NUYbRLAB2wf3sEquSMfwicLQ
+	nI6jU2T3dG3tMzLslPgZQqcGwKU0LZ7/B4VDU5L/iPHW7wCP0VcZUjmwS8IluObk9erUzoJhts5
+	wMMk=
+X-Received: by 2002:a05:7300:1496:b0:387:6822:49c with SMTP id 5a478bee46e88-38a9a4c7798mr6228995eec.31.1797756349581;
+        Sun, 20 Dec 2026 00:45:49 -0800 (PST)
+Received: from DESKTOP-0MCCH07.localdomain ([103.250.137.32])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm13944976eec.13.2026.12.20.00.45.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 00:45:49 -0800 (PST)
+From: Prachoday Sutar <prachodaysutar7@gmail.com>
+To: shawn.lin@rock-chips.com
+Cc: linux-mmc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Jaehoon Chung <jh80.chung@samsung.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: Re: [PATCH] mmc: dw_mmc: don't send CMD0 when no stop/abort command is prepared
+Date: Sun, 20 Dec 2026 14:15:32 +0530
+Message-Id: <20261220084532.5637-1-prachodaysutar7@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <14aa66ff-4301-4e0e-bfc4-7e835f8bea09@rock-chips.com>
+References: <20261219092008.18685-1-prachodaysutar7@gmail.com> <14aa66ff-4301-4e0e-bfc4-7e835f8bea09@rock-chips.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,106 +100,44 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+Hi Shawn,
 
-The patch titled
-     Subject: mm/swap: skip swap areas without a block device for hibernation
-has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
-     mm-swap-skip-swap-areas-without-a-block-device-for-hibernation.patch
+On 12/19/26 18:13, Shawn Lin wrote:
+> The reason dw_mci_prep_stop_abort() prepares a stop command even for
+> non-multiple-block data commands (single-block read/write, tuning,
+> GEN_CMD, etc.) is a controller workaround, not a strict SD/eMMC protocol
+> requirement.  On the dw mmc IP, after a data error the controller
+> may not generate the Data Transfer Over (DTO) interrupt if there is data
+> left in the FIFO/data path; issuing a stop/abort command with
+> SDMMC_CMD_STOP flushes the data path and guarantees the transfer can be
+> completed and cleaned up.
+>
+> Given that this is already a controller-level workaround rather than
+> protocol-mandated behavior, why not prepare a CMD12 stop for all
+> non-CMD53 data commands in dw_mci_prep_stop_abort()?  That keeps
+> stop_cmdr non-zero for every data command (so we never send CMD0),
+> leaves the state machine in dw_mci_work_func() untouched, and only
+> requires changing dw_mci_prep_stop_abort() to default to CMD12 instead
+> of returning 0.  It is also consistent with the existing handling of
+> single-block READ/WRITE, tuning and MMC_GEN_CMD.
+>
+> What do you think about it?
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-swap-skip-swap-areas-without-a-block-device-for-hibernation.patch
+Thanks for the review and the explanation. I agree, that is the better
+fix: it is smaller, it leaves the state machine alone, and it still
+flushes the data path after a data error, which my version skipped for
+these commands.
 
-This patch will later appear in the mm-hotfixes-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+If the card has already gone back to the transfer state, it may reject
+the CMD12, but that can already happen after a failed single-block read,
+and the stop command's error is not reported there, so I don't see a
+problem with it.
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+I'll send a v2 that makes CMD12 the default in dw_mci_prep_stop_abort(),
+with a Suggested-by tag for you.
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Jianyue Wu <wujianyue000@gmail.com>
-Subject: mm/swap: skip swap areas without a block device for hibernation
-Date: Sun, 20 Dec 2026 14:41:06 +0800
-
-Attempting to hibernate a system with an active swapfile on a network
-filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
-dereference.
-
-Network-backed swapfiles have no underlying block device, so
-claim_swapfile() leaves sis->bdev as NULL.  Both find_first_swap() and
-__find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
-SWP_WRITEOK swap area.  With an active NFSv4 swapfile on an unpatched
-kernel, automatic hibernation crashes in find_first_swap() and
-SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when the
-NFS swapfile precedes a valid block swap device:
-
-  BUG: kernel NULL pointer dereference, address: 0000000000000034
-  RIP: 0010:find_first_swap+0x64/0x80
-
-  BUG: kernel NULL pointer dereference, address: 0000000000000034
-  RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
-
-Skip active swap areas with sis->bdev == NULL in both lookup helpers. 
-Regular swapfiles on block-backed filesystems remain eligible because
-their sis->bdev is non-NULL.
-
-Verified with an in-kernel loopback NFSv4 swapfile:
-- NFS swapfile only: automatic test_resume returns -ENODEV without oops.
-- NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
-  /dev/vda, and automatic test_resume skips the NFS swapfile and completes
-  snapshot write and restore on /dev/vda.
-
-Link: https://patch.msgid.link/20261220064108.9457-1-wujianyue000@gmail.com
-Fixes: 21bd900572f3 ("mm: split swap_type_of")
-Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: Rafael J. Wysocki <rafael@kernel.org>
-Cc: Pavel Machek <pavel@kernel.org>
-Cc: <stable@vger.kernel.org>
-
- mm/swapfile.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
---- a/mm/swapfile.c~mm-swap-skip-swap-areas-without-a-block-device-for-hibernation
-+++ a/mm/swapfile.c
-@@ -2308,7 +2308,7 @@ static int __find_hibernation_swap_type(
- 	for (type = 0; type < nr_swapfiles; type++) {
- 		struct swap_info_struct *sis = swap_info[type];
- 
--		if (!(sis->flags & SWP_WRITEOK))
-+		if (!(sis->flags & SWP_WRITEOK) || !sis->bdev)
- 			continue;
- 
- 		if (device == sis->bdev->bd_dev) {
-@@ -2495,7 +2495,7 @@ int find_first_swap(dev_t *device)
- 	for (type = 0; type < nr_swapfiles; type++) {
- 		struct swap_info_struct *sis = swap_info[type];
- 
--		if (!(sis->flags & SWP_WRITEOK))
-+		if (!(sis->flags & SWP_WRITEOK) || !sis->bdev)
- 			continue;
- 		*device = sis->bdev->bd_dev;
- 		spin_unlock(&swap_lock);
-_
-
-Patches currently in -mm which might be from wujianyue000@gmail.com are
-
-mm-swap-skip-swap-areas-without-a-block-device-for-hibernation.patch
-
+Thanks,
+Prachoday
