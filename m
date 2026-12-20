@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797798866;
-	b=Y9MBv6rcIlTU+pj+miy+nZ9bSTFiJkubaKYkolCsbbpDymz8HctFnFZsisB6Gzm/je1O
-	 F0cWOcQK7jXKiYvsXOHG648KgQ68ih0NRI6n05mPTnIIwC3SysgaB7ZvzTftAlWl4K8Fi
-	 D/XcP84DmqHZy61jz1sB5mMYeAov0r3Rbywq67DMGg2JKeo5v0efMSc2M6wgbGme/o4WY
-	 iTdwknDlZI9EnBcB0owyBCnKAyP/dasHbxAibrPgQENTKiJomE+UuglQtPohUCIXLnw7w
-	 XD4w8grtg6n85k9269RKVop1dlnjT+hyhU+MYZuFmvjPwgAFkCdRawJRZvYpxOjostw==
+	t=1797799036;
+	b=104uSliheQRE8xXbsCj1F6qPgX1oYNzOhGhXFxuD+Xg/ps2JrETsSbOnaFra2GoULBci
+	 krTcUnXphao59wKrOMd6JCRiuXET9ncwTu5hjJBdVR79X5vbMJhl0NBFNkk0EjP1HXiQJ
+	 fUXhbxhAQaBhO1tLrg9RTyv5wfbzwu8xGK1ZTYkT5h1ecV2SdqSSEADH5ZwykoyoaVoyo
+	 xpMk6l4fYCji46IdHA9smxlOf06Ybi8aWHlbop6wzSZnF58PdQSDNTDb2xAaXy0dENkzf
+	 NmexSZZoJuf5agxG9yhvfftmTGLz+j1s0bJJwl0nfw7LLnLjLztL4Pcl4geFIKaMVAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797798866;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sf2PQsGzz5300AZENjgOK90RwyNRA1TYdxEWeYx2KM8=;
-	b=5NuPdvWr+VnYp74x9Gm4+LTfAHeg1PgVZKGeyoMHQnKOteNx0vnm580g52bZiPNjDlo5
-	 fsv3gYzXOUDCKt3jDnwU9D4WKVKsyOTaFmMYCZLuBHxxyud/xW7sLAn+qyOyrELIzOoSP
-	 9nIRhdF5oncwmTtoYZmnPsyDIUGcsF3UrkwEVPLqHVJdlhgo2g3C9p89s2MdJvc7A1jeW
-	 75Uq6YOD1vTYKkIsTA2R2ULF4PZ66q5XgDlTG6zSpjkgkfgOwrXGySCcxtJNxWPZOY78m
-	 UnyHyx5GZx+96B9g+1R2/MKBuLlMZPzQ4JhtHZtE44/0c9+X/FpqaCetswM01TafmqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797799036;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=OySNdd6O05dVnSPQjDzNb3QJBs/RpFpekuij0wvIQNg=;
+	b=kwykVP6nnpjO43MvjwfdOoa8jp/3wWV12ejrjVc9kSfeoMHM0I+QLNptdi5NxZ4tbrYI
+	 Ar2a2RnTwmiVNFHvNzJppOksFIwWJghGRluiNoVdsg6GPWVmZaWBbA7s/+xFE+tBqsdTK
+	 OwYTCL3fErWxfmlRTANnaYjWjBFcut2k5SR2vFZ3CzIRGzlJ1MtSh9tmP21J4ByBfSnY+
+	 fHZJmxVS7p9k88Mw7EJrzHwTxh/3WEoANnKYADj5+XeweXWbz6iufX0mlzF4+8ezHCwet
+	 IVVR/jvKYqN0Yew+s62aNzzDePNQN5VFXxHB6Lg7u2OkYbTNuRXSTuo/F109ChpUNGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0fuJrVO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd7nZhN8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2D3606A31A;
-	Sun, 20 Dec 2026 20:34:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB71606A335
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:37:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J0fuJrVO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD2531F000D9;
-	Sun, 20 Dec 2026 20:34:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd7nZhN8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC3301F000DB;
+	Sun, 20 Dec 2026 20:37:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797798866;
-	bh=sf2PQsGzz5300AZENjgOK90RwyNRA1TYdxEWeYx2KM8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=J0fuJrVOeLl+erYwg/X+FjKKufkO7C2PxqCBIFnXHid0vUwXtsVWDOIT6ypwWVb+y
-	 odYxtZNlBdNyviJv7KnBX+e/idRIG0DfAZDve3YDtK8dru6k+epQ8EaIKTKIeqgF4m
-	 rQQgyFXHkpKom+wXzgKb12/usBPyim10iGHiFITmBByTrEFLeebd8DTeNWzVgEoJV4
-	 xtt/ZPQCfnfbMXoEUOwUsRTNIlimGlKFqHCDUVf3rBdOeBJb2EH+YAaN/ig3uo4TZx
-	 6Ruym/X0t4qjrMi1pzZw6o9coaoToWSYFvQO3nuPVEv2OIQgUyBGA/r+9WNfMaFVmW
-	 vyF0K/4kQ5a2w==
-Date: Sun, 20 Dec 2026 20:34:17 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Vineet Thakran <vineet789thakran@gmail.com>, David Lechner
- <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, Alisa-Dariana Roman
- <alisa.roman@analog.com>, linux@analog.com, linux-iio@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: ad7192: reject sampling frequencies the
- divider cannot represent
-Message-ID: <20261220203417.419f14fc@jic23-hlaptop>
-In-Reply-To: <88475940-1db0-4697-81dd-7c6f3f80456d@kernel.org>
-References: <20261217180020.486449-1-vineet789thakran@gmail.com>
-	<88475940-1db0-4697-81dd-7c6f3f80456d@kernel.org>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797799036;
+	bh=OySNdd6O05dVnSPQjDzNb3QJBs/RpFpekuij0wvIQNg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Dd7nZhN8X8myjbrGryZ/iPYOuYXYBkQlWKnN2Ld4muKdUBTq0CQaOmamHo2+FjVHZ
+	 8ruDEilNo85jogeiwIk7YUdncNB7wZ5iW6ytoc3+sfRVm45Moa/1k78FWtyCnbWeB2
+	 10lh1DCO++QeU7JyHQKmNalawgcSYYwmMMxph49/LZ4z1CLZM+no8EhU+ONKQVbO4q
+	 pt+iDbJ2GCErZ0jqhIXrrifo/L4eZWBm4ofV+xqoTczUNm0QdDX5UR/DxPvgqrM7Rs
+	 z9FbT/DHO+1/OA1KxJFboEYNeyBJOTDSDrVO6L/Qo5ardiro/7+zpa16j+fcXGtq7P
+	 QcMys2YetmB0w==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Petr Pavlu <petr.pavlu@suse.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/2] watchdog: Replace __MODULE_STRING() with __stringify()
+Date: Sun, 20 Dec 2026 15:37:13 -0500
+Message-ID: <20261220203621.938918-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122027-scrooge-moustache-2feb@gregkh>
+References: <2026122027-scrooge-moustache-2feb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,42 +60,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 09:51:02 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
+From: Petr Pavlu <petr.pavlu@suse.com>
 
-> On 17-Dec-26 19:00, Vineet Thakran wrote:
-> > __ad7192_write_raw() computes the divider for sampling_frequency as
-> > 
-> > 	div = st->fclk / (val * ad7192_get_f_order(st) * 1024);
-> > 
-> > with val a user supplied int. The product is an int, so a large val makes
-> > it wrap. For f_order 1, writing 4194304 wraps it to exactly 0 and the
-> > division by zero oopses; f_order 4 does the same for 1048576. A wrapped
-> > product that lands in a valid range makes the driver accept a bogus
-> > frequency instead, for example 4199104 or -4189504 both select a divider
-> > of 1. Negative values were never rejected either, only 0 was.
-> > 
-> > A divider of at least 1 needs val * f_order * 1024 <= fclk, so any val
-> > above fclk / 1024 is invalid anyway. Reject val <= 0 and val > fclk / 1024
-> > before multiplying. f_order is at most 19, so the product then stays far
-> > below INT_MAX and every value that was accepted before without overflow
-> > gives the same divider as before.
-> > 
-> > Fixes: a13e831fcaa7 ("staging: iio: ad7192: implement IIO_CHAN_INFO_SAMP_FREQ")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
-> > ---  
-> 
-> Makes sense.
-> 
-> Reviewed-by: Joshua Crofts <crofts@kernel.org>
-> 
+[ Upstream commit b152ca999c5f11fefdd156a1182e022fa22ebed3 ]
 
-Applied to the fixes-togreg-for-7.5 branch of iio.git.
+__MODULE_STRING() has been an alias for __stringify() since "[PATCH]
+MODULE_PARM support for older modules" [1] in 2002-12. That change also
+moved it to the graveyard section at the end of linux/module.h
 
-Thanks,
+Replace the remaining uses of __MODULE_STRING() with __stringify() in
+preparation for its removal.
 
-Jonathan
+Link: https://git.kernel.org/tglx/history/c/136839a1b4 [1]
+Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Link: https://patch.msgid.link/20260922-module-string-v1-1-c18766690185@suse.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+
+Use __stringify() directly for the Orion watchdog's nowayout default.
+__MODULE_STRING() is an alias, so the parameter description stays the
+same. Limit the conversion to Orion, where the pretimeout fix expects
+the stringify header.
+
+Include Igor Velkov's change to load TIMER1 in armada370_start() when
+a pretimeout interrupt is available. This path already enables TIMER1
+but can start it with a stale count. Loading it as armada375_start()
+does gives the subsequent fix the same sequence to replace in both
+start paths.
+
+Stable-dep-of: bfa3d0ae0244 ("watchdog: orion: arm the pretimeout timer only when a pretimeout is set")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/watchdog/orion_wdt.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/watchdog/orion_wdt.c b/drivers/watchdog/orion_wdt.c
+index 4fbe842b5c14c..9663127177250 100644
+--- a/drivers/watchdog/orion_wdt.c
++++ b/drivers/watchdog/orion_wdt.c
+@@ -22,6 +22,7 @@
+ #include <linux/err.h>
+ #include <linux/of.h>
+ #include <linux/of_device.h>
++#include <linux/stringify.h>
+ 
+ /* RSTOUT mask register physical address for Orion5x, Kirkwood and Dove */
+ #define ORION_RSTOUT_MASK_OFFSET	0x20108
+@@ -246,6 +247,9 @@ static int armada370_start(struct watchdog_device *wdt_dev)
+ 	/* Set watchdog duration */
+ 	writel(dev->clk_rate * wdt_dev->timeout,
+ 	       dev->reg + dev->data->wdt_counter_offset);
++	if (dev->wdt.info->options & WDIOF_PRETIMEOUT)
++		writel(dev->clk_rate * (wdt_dev->timeout - wdt_dev->pretimeout),
++		       dev->reg + TIMER1_VAL_OFF);
+ 
+ 	/* Clear the watchdog expiration bit */
+ 	atomic_io_modify(dev->reg + TIMER_A370_STATUS, WDT_A370_EXPIRED, 0);
+@@ -720,7 +724,7 @@ MODULE_PARM_DESC(heartbeat, "Initial watchdog heartbeat in seconds");
+ 
+ module_param(nowayout, bool, 0);
+ MODULE_PARM_DESC(nowayout, "Watchdog cannot be stopped once started (default="
+-				__MODULE_STRING(WATCHDOG_NOWAYOUT) ")");
++				__stringify(WATCHDOG_NOWAYOUT) ")");
+ 
+ MODULE_LICENSE("GPL v2");
+ MODULE_ALIAS("platform:orion_wdt");
+-- 
+2.53.0
+
