@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795019;
-	b=KC+N+LUL+XrpD9RZvdpFUSJ/cikFtOkMJhVQQ2okKdrNBIVU599TBczDEtUC0eM7rT56
-	 muRLlOmw2qSdiZeLVRjgwoS5re3hftGcNuGFbxSgW7pdSjMKw7Ru1HktgqA0DdDRsu8ys
-	 HZ2+xZ+U9j/EF1y+PHFRunBuilxfInkUYC5PcXclPfxu5s/oe6fSDiwtBfZ5uWKNAJb3g
-	 6mC3K1ZWgb/esy9euhnYaWHNeVLrUWhhK+tTTwq5MU2PjMcHbKFDVuuqrls1D+Znm0HLy
-	 SNP4IOnDOATcrpW25SEnucEJ3XI+SkcCMq/wOgMd9QWz4g0VqQs3VBDtqLnGHFR9rMA==
+	t=1797795321;
+	b=Rqmk+A4dVaokzGyHVYzagMhysn0LgfNxl3DKddHzm1yfUb0HxXcmrgDh57ULNvUDSy/O
+	 xX9ewok3Wz/kRIxMSsRGzOA2tDwiyhl5yP3UCamEsKECFxOGiH5bL04zGL1OV/gepfnhE
+	 gx4Y04lBPaUXleAhs8nG6HVJP+iIUCo9g/Z4zHxEZpcebKhD231KrGAtChJE3GtDWFNW1
+	 DJrkTh+YScNF6ZAdPSyttqPOiOL8ZFS9+o05BM/rMQzHt0Lu6S1Eyt3TsPdkm99PziRJ/
+	 gUpDKlQI0Wt7QqxrDy6aFJb7MmjN4G4uRomgou3DDSED7UKKiaHMW9v5VEzEGehBBTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795019;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8V0WJ7DDId6XVOTRWF8X/CtQSpPmP5zR/6vDLiRicao=;
-	b=ES3lBJOEzbN3rAM+HNq/3iIc6CpoXdYORii+tmbnfT4Vrv0be4z/Y19pTZcgbGt6z/H+
-	 GvL73D6p1I/66/NTSi+7datzl4trVES/R3ZDJ1pLb8HR0iyezlduYv5e1gGFsjpantAPb
-	 7N/XbJtPaOEFXi6A+y/2D4S9jCLqQxFmqCwK84mbYk5MKGEFCXKd3HzGrNENQz7uUeGYb
-	 u4m39a24Fk57tpJtkmOPUn0CiR95ArTx80TPAdR2NZiCppV+yXiA8m7tuFAn62rnhhU8L
-	 D7oi873wR5W3P7/dfMftG7EujK6BWjfzi5mgvpMUqTxNgdyAiwiMoDIsYGBtUjTxImg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795321;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=dhixN/NFuJ6rSqqjl4H5J49GuVgwzvegQEpVW9ol93c=;
+	b=RSsEfeXUZVcO+C7nOLv+p1982E9I9W9Aqbz7MT/KXBdMq283/SbDk7nkoJJqd4+CWcid
+	 PljMxDaaPkV08ETg42dFS92kq6rFhcKHQ9ntOb3bgixXt2/9sXW9MUMJ2xqk6NJodVuJn
+	 GRr1xDv6P0UD9dAFWgfAGbTN8pz6tKciK7aVONishnI4VhUgBJClL2oAu/R0TKRTng4lm
+	 Is0LkBUDyZk0/tOVD102JrHZPiJbLbWnCaYSolk2EhaU/rMXqH3DnIi9ODS74ZQwojNeL
+	 QOkTPamil+NDKUdgKSClJb6TyA6Oe7rL9HEhdrZvAXI7qExHeWdtKbfbYp9qX/3uNlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7NiHxrN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOvLs8RY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D69EB606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6249A606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:35:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a7NiHxrN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2499F1F000DA;
-	Sun, 20 Dec 2026 19:30:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797795019;
-	bh=8V0WJ7DDId6XVOTRWF8X/CtQSpPmP5zR/6vDLiRicao=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a7NiHxrNTGa3ERBiyx4X7rwouVviNk6tnaO6zxPklZ0vwlxE+sNb5zsbKlPMERfRW
-	 Ez64MVFM2yYJ0qTp8qyewLI3QHExEUI0oz14ovHIqEmjCqePv4PhfqPfYvdGNYUNHO
-	 NSQwn/0nISyexWEt2pm+UnZMRoRdlu9dQyZk+kkWyiK193Na14b4uIN3VstsxQjag0
-	 N8ecehyTa5/lhNzA1cPRB7v8ED5I9L0ooAZ0n83TVDxJb3owOHz5chHTkwE4x4aq9G
-	 bQJlPu2Kzb0Krq6W4aXIOpkXpH2elfuFfcBnFDVdQeaBpG9rYV9nZPW7W0CF3cbeQ4
-	 Cgddwrh6lTSNQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 4/4] i2c: imx: unmap the DMA buffer when a transfer is terminated
-Date: Sun, 20 Dec 2026 14:30:15 -0500
-Message-ID: <20261220192953.499987-4-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220192953.499987-1-sashal@kernel.org>
-References: <2026122014-smoky-twiddling-36da@gregkh>
- <20261220192953.499987-1-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOvLs8RY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97E471F000D9;
+	Sun, 20 Dec 2026 19:35:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797795321;
+	bh=dhixN/NFuJ6rSqqjl4H5J49GuVgwzvegQEpVW9ol93c=;
+	h=Subject:To:Cc:From:Date;
+	b=mOvLs8RYWbu/PYe4q4V26qi3aapO4CaWYz7q8HaZ21n6gdnm6IpZvVCV96EZBpVCS
+	 o5Fv7/Gbtrbqh4YskTjDnR7wdRankz3EXnad4rxRmlOAWIx4zEmQYtnxYGBSUeog5X
+	 6xposfxNKVJNViLLFrJtbinyihUHdaxG/rMBTl8k=
+Subject: FAILED: patch "[PATCH] drm/amdkfd: bound APU available memory by host available" failed to apply to 6.12-stable tree
+To: Priya.Hosur@amd.com,alexander.deucher@amd.com,felix.kuehling@amd.com,strahinja.stamenkovic@amd.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Sun, 20 Dec 2026 20:21:35 +0100
+Message-ID: <2026122035-itinerary-tutu-0298@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,53 +51,88 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-[ Upstream commit 603d50c9660e3a1ea29c97183c4ea48e1582ac73 ]
+The patch below does not apply to the 6.12-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-The buffer of a DMA transfer is unmapped in the DMA completion callback
-only. When the wait for the completion times out the transfer is
-terminated, the callback does not run and the mapping is never released.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-Unmap the buffer in i2c_imx_dma_wait(), after the transfer has completed
-or has been terminated.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git checkout FETCH_HEAD
+git cherry-pick -x 3f0f7c8ddb4b2a0c3ab50b0badb225f268848882
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122035-itinerary-tutu-0298@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
-Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
-Requires: 2c5dc3ef342c ("i2c: imx: wait for a DMA transfer in one helper")
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
-Cc: <stable@vger.kernel.org> # v3.19+
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261208181036.1795541-4-mehmet.fide@gmail.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/i2c/busses/i2c-imx.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+thanks,
 
-diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
-index de2b68bdf8e87..c0f586744d4e4 100644
---- a/drivers/i2c/busses/i2c-imx.c
-+++ b/drivers/i2c/busses/i2c-imx.c
-@@ -436,8 +436,6 @@ static void i2c_imx_dma_callback(void *arg)
- 	struct imx_i2c_struct *i2c_imx = (struct imx_i2c_struct *)arg;
- 	struct imx_i2c_dma *dma = i2c_imx->dma;
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 3f0f7c8ddb4b2a0c3ab50b0badb225f268848882 Mon Sep 17 00:00:00 2001
+From: Priya Hosur <Priya.Hosur@amd.com>
+Date: Fri, 27 Nov 2026 13:12:11 +0530
+Subject: [PATCH] drm/amdkfd: bound APU available memory by host available
+ memory
+
+On APUs where the VRAM carve-out is smaller than GTT (apu_prefer_gtt),
+KFD serves VRAM allocations from GTT, which is ordinary system memory.
+amdgpu_amdkfd_get_available_memory() then reports the minimum of the
+static KFD system limit, the TTM limit and the XCP size, each reduced
+only by KFD's own allocations. Memory used by the rest of the system is
+never subtracted, so AMDKFD_IOC_AVAILABLE_MEMORY, and hipMemGetInfo() on
+top of it, overstates what can be allocated.
+
+On a Ryzen AI MAX+ 395 (gfx1151, 62 GiB RAM, ttm.pages_limit 80 GiB)
+with 40 GiB held by another process, hipMemGetInfo() reports 59.67 GiB
+free while MemAvailable is 20.39 GiB. Applications that size buffers
+from it (e.g. a KV cache) overcommit and, without swap, trigger the OOM
+killer instead of failing cleanly.
+
+Bound the reported value by si_mem_available() when apu_prefer_gtt is
+set, unless no_system_mem_limit is set, which explicitly allows KFD to
+overcommit system memory. si_mem_available() includes reclaimable page
+cache, so this does not under-report on an idle system.
+
+Apply the bound in amdgpu_amdkfd_get_available_memory() rather than in
+__get_available_memory(), which is also used by the allocation path for
+is_app_apu. Allocation limits are unchanged; only the reported value is
+affected.
+
+Co-developed-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
+Signed-off-by: Strahinja Stamenkovic <strahinja.stamenkovic@amd.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Priya Hosur <Priya.Hosur@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 04b6dfda4dd6df2f6f55e5f28ea6d4412a318d0a)
+Cc: stable@vger.kernel.org
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+index 5e0e9daf7cdf..bea7185e90a2 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_amdkfd_gpuvm.c
+@@ -1736,6 +1736,16 @@ size_t amdgpu_amdkfd_get_available_memory(struct amdgpu_device *adev,
+ 					   adev->kfd.vram_used_aligned[xcp_id]);
+ 	spin_unlock(&kfd_mem_limit.mem_limit_lock);
  
--	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
--			dma->dma_len, dma->dma_data_dir);
- 	complete(&dma->cmd_complete);
++	/*
++	 * In GTT mode, KFD allocations are backed by ordinary system pages, so
++	 * memory used elsewhere on the host is not available to the GPU either.
++	 * KFD only tracks its own usage, so also bound the reported value by the
++	 * host's available memory. This affects reporting only, not the limits.
++	 */
++	if (adev->apu_prefer_gtt && !no_system_mem_limit)
++		available = min_t(size_t, available,
++				  (size_t)si_mem_available() << PAGE_SHIFT);
++
+ 	return available;
  }
  
-@@ -452,6 +450,8 @@ static int i2c_imx_dma_wait(struct imx_i2c_struct *i2c_imx)
- 
- 	if (result)
- 		dmaengine_terminate_sync(dma->chan_using);
-+	dma_unmap_single(dma->chan_using->device->dev, dma->dma_buf,
-+			 dma->dma_len, dma->dma_data_dir);
- 
- 	return result;
- }
--- 
-2.53.0
 
