@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797796427;
-	b=Yb9oZ2itEjX2ei9AGoVgrIE63pCvuROWknY5nLEOiH/YmkKQoPqrz/il2eI2sdoLTsqv
-	 bmNaEURipaB9eHgWr4fkyvO+LvvGcKXr3OgtK29GvQ1P/n2Ny2f9WdaZ8RsUAulRRP0NY
-	 nCNxuWknv3lZ0Rrb02BwjXYdbJsA18W7HcdDmTZ+AVvZy6rfX2ROqiwn0tDXEYL+gcefN
-	 kWobwcrglVfKXQF9wBvmz/IVvYzNUqcWWX8wNXuly6PsZ+NEJvy/Slw4YksvBDz3fv/st
-	 PadQJ+WRxfXy7f1NXFfGYpOW3FXnL6b73YMd9yxB8h31IIahfqsWXvWiYN9DxRvMBog==
+	t=1797796429;
+	b=24l7DR2fs7FjoiD9WBVazAjdsV3IzuFGwfF6fi5gB9qT4pFG9lr8DowjhN0+SYrVH0Dh
+	 tT2od9i6aOGPq6NkrWMOQkTLA9IzLVJxvS4b6MZmbqd96xa2RJjCOfqAwiG+2S4EL3uog
+	 r//YPjuxRwcq7kr9ijKfbE6d8g2bbd7TkJYqe/snB0GURJfR5rD2+xrokal0jyi5GWaaT
+	 0pHSco5TFUdSe+hk5rOhUy2RFQc0KtbXt3jS1h/TYtrn2vbURHweDoy82K1IulSXNGrnd
+	 0ZGATr7ODF8AmMFcnc6m0lkCXAxKwbS+ZQBUey0ZQDHZOQ8PaGCWJJ09yent2tR8jhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797796427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797796429;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=gD/kc7g74pWFRzd9J5XHNHQJknBzTxj4lKcZEdQqBEE=;
-	b=AgBjIHUc7cPSVuiuGGdY5AjmTfk/WD/1x2f7L/pl54RLYnNWEV/ILLw70U1hQ4gXhMwQ
-	 JFFL6oMlmiooIpgYT17yhNDMgsLLbH2EanP39F2dV/DW0qdWtrbeILko84Umq+dl0+qf6
-	 WG9vVXHl6j+qG+cMDjqq7iWPw5yTsJPG5KngbR7iX7Fh2QrqsGqvcBRGqffgrFI/Kwqzx
-	 isbtchsQbs2Tc1Y8ETNSKDwiR5icmDxYRlsydqyxC9K57lgN5M5yKKosMsonzRwb6kZmz
-	 eGpanD2YyE9jhcKv0HVN3K6uoTiUC1PqJxsJ5ZjPiMofenf5qtBtg1zZPvMDaeNC5CA==
+	bh=Ca/dcYgtUqwBGPNE0eS7vk1wcDHyGSJYJ2KVOegH0MY=;
+	b=UwtuyzPLSdWLLB243v3Kq29gOn9RmY0U6rr++Tq1T/9yyFFWc3+MFic1MwulmRnbNIRp
+	 D4hti0NI7NrWbf5zZT/QstkGsBAKPSeCM27yyjUeUvwMbjOPiHO1sDqUnpRLXuuPL0q14
+	 Gf+nyio9IJPgjTo6KJVYWzffAUyHM+o42NDEsTxjHq3loriOvMqNOzPvjJtd8BMoRq+1r
+	 y7CYWug7im54KFBJKn5b+JRwff43c6P4YYFXvgZEGN/HeFeIBhJNR5QRa1uiXclbydKQZ
+	 zERVZeJ6hBjRzqpttwDJVtJ8+yFaWsG057ITgANRucTLI98MH9W+3qpk243BoEnH84A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QlJF9nH+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oOc36NIM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11992606A332
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA941606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:53:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QlJF9nH+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0EA1F000E7;
-	Sun, 20 Dec 2026 19:53:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oOc36NIM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7E31F000D9;
+	Sun, 20 Dec 2026 19:53:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797796426;
-	bh=gD/kc7g74pWFRzd9J5XHNHQJknBzTxj4lKcZEdQqBEE=;
+	s=korg; t=1797796429;
+	bh=Ca/dcYgtUqwBGPNE0eS7vk1wcDHyGSJYJ2KVOegH0MY=;
 	h=Subject:To:Cc:From:Date;
-	b=QlJF9nH+/Ketsjz7kztqqJRe8C8kqPhnnquCqhcGWSH9mg7CYQOc+J5phAHaMD9s1
-	 pHDsTrf75obS5uCNQciX28aSx0rgt8e8jPaXMLqyXZqhIXuZuxNxLAXGavkYj/lxQs
-	 rmgLpk3ucQO/tYHQS1/30aBoLqOz1IoTlMbdjMlI=
-Subject: FAILED: patch "[PATCH] KVM: x86: Compute the LVTT mask on-demand" failed to apply to 6.12-stable tree
+	b=oOc36NIMKLTcMiJ7yB4NKHpfHieyMCKQnFHOLA/Qc5V684gGuqPHplh9GpUgQvAyj
+	 0gMZpxge2DtNCd9LUl/gp3lTd4EGhIAqhFC1w2j3hZ5xWAvKFXogxemkSIc35zyUit
+	 K/XjP8xvlVILt5C0CvvLlMYDyvYk8OK21zir58uE=
+Subject: FAILED: patch "[PATCH] KVM: x86: Compute the LVTT mask on-demand" failed to apply to 6.6-stable tree
 To: seanjc@google.com,pbonzini@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 20:51:05 +0100
-Message-ID: <2026122005-graveness-scabby-76d4@gregkh>
+Date: Sun, 20 Dec 2026 20:51:06 +0100
+Message-ID: <2026122006-bulldog-footsie-b442@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 534811e91ece8f5a7b75d59e9a48a96426c45b6a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122005-graveness-scabby-76d4@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122006-bulldog-footsie-b442@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
