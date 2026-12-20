@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797786611;
-	b=fRM+KafDh1jjsdeNkKFYOHRAF+3MPjU1wjEMuofIAtNubGBNzBBz4/Oow7GVXZ3YySwO
-	 tGB4/dXkbtig8tSwsiQD572DFPcbjdBeLo4lbJtdaAhv5RDXS5wyFbcyQgbC2N7W+OrhF
-	 BRlPap+69GTQlycPseksyJ/Wl/TAyH472JFyud5Y69SrwlRgtRCN4uOw4/uwj41Kn2tB+
-	 fh2Jp0FztpF5/I7JSNjWR49DNfhSv0miwJRj+rBrXY9I2QbftTfJ1k3pFRuTs811BBAZa
-	 Ca3F+VuoRu5DoeixWbkY2ESqf6zURKPVrE4bDKmwrCD0mhLmDisBaJUUTmqIbwZ3LHQ==
+	t=1797786614;
+	b=kbWGn85AciysByVWRCVFqVMK/2Ei/engwSK76KwCgTolnzcKtL6r+BlY7XLYTvDuwzwI
+	 2aH9qTO8DeU5qDa39zlE82YkuPXd41bM1dnRVG6byWvY9rmN46VdoHb8peQlVpcAlS2NW
+	 1sc5xR2fupUumR5rZlKZQkiVXdua7tOnNHdGH0JUMYtX/gVM1BXIumQ4gHrSVaFuZoccz
+	 UjpA05NiZUWRSQCdvhx6tp/jLviuxfRpw8Xz65ygY2S0gXQ0cMHZ1BNrVDDB/jK7p1VFz
+	 syHgfUqOSr1PwCWlLl/sUAREVqlfxq8NwknVy+2/gPXVBpmLaY3dQOhBCR18A3lyyDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786614;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XrOHP0tc1vE3jTtrZRsH6IROF3aGDY/dUTVbqSl1vYc=;
-	b=zc6HINY3oA/2TcsN1HLJqoysooXV6eTNWK+tNUMM3tnb2KuqtazdsPPfXvuz+OLq097g
-	 p/zysIbeI0hiWyDNdyVnXiOkVQWgdYCfuPEBpfxGtmTgyBI1mPdRkqvXavoIFwVJzxkLr
-	 PgIFJOFCY5dBBPtUaM2HGyyjvoV/9OisgQbviSfJ+TaUD3InrX6cBtC2S32tM2jI7DMgP
-	 fqmZShNyb724soFImMJW2swfG16lX0gHRjO+Ib8u6ywLbiUMjSJIGSN3t/BGU5XtSYyXj
-	 jPLdyaTmd0MHkTSV/IkpHLLq01gdcgjHewdMED9UMib60ED0KlcOaw7QRj3+IfD5zOQ==
+	bh=m+TsNB/hrX8Uex31f+pDDrNj02KeDrdOy9dVotnLqvo=;
+	b=yrA1i4ZT2uapP+LtUWxpXiBqawUXfXbyOoSt4j0uaUG88kYDbdPrBXMMJ1GCuXGgft7g
+	 6qL37Z07GM6KRWD71CRZH5YalcpJQuR4rMiKOEsTufw1IZxqbocwsCGyklOU/1EyZ7r4s
+	 sLgSfNupxyXiHcvACb+TA+XNIhIniQireQ2XD+WASrdI6pVuMMoE3pIp6LYtk+3zw1hsX
+	 GEUM2ljtcwT45sqdQXZdrcCAaCZY8yNBAmqfWS/hK8hLJ+Vg+D9kwrsa/ImS/8RdtwRfg
+	 WGx3XV7VQtoxF+xMt++CyaYntNo/hyRUaG5v5K0Zc/QHo8ZKfB2YGQQSZFjgZbM7v/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFEwZ8tl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oTFCVvR+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6917B606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:10:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC06606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:10:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFEwZ8tl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807E31F000D9;
-	Sun, 20 Dec 2026 17:10:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oTFCVvR+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 327A51F000D9;
+	Sun, 20 Dec 2026 17:10:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797786611;
-	bh=XrOHP0tc1vE3jTtrZRsH6IROF3aGDY/dUTVbqSl1vYc=;
+	s=korg; t=1797786613;
+	bh=m+TsNB/hrX8Uex31f+pDDrNj02KeDrdOy9dVotnLqvo=;
 	h=Subject:To:Cc:From:Date;
-	b=PFEwZ8tlhM9F5b/imZixbJWlcQ6WW66TgOd6ij9gplq04qv1N1D31Zqwm/juhniSP
-	 AywIQjD9YXK3xApWuHB8VVsIoSI1Y0w8E2zNOs9H7fWf11g7njfjBMjmW9tYyQP2j3
-	 pOxwgdeLEpBqerZPboFF9Of5Rpn4oVoh2oeEglzk=
-Subject: FAILED: patch "[PATCH] drm/vblank: Stop drm_crtc_wait_one_vblank() when vblank is" failed to apply to 6.12-stable tree
+	b=oTFCVvR+ypCK10CRE9eDkKxyNLAhHW0PPfwFRgROisddWGYOwx+vbBdae1ylUQaeU
+	 Qc57W9BZ2XXdWPBGMA/XKZAcYI4nfYJmnKcYnU4QGI1vil2vr0/GQBsC59CaLYgeRk
+	 F3iZCKPZKKpm8cGUXCu0e0W3+UHAOqWWmbVNnKJI=
+Subject: FAILED: patch "[PATCH] drm/vblank: Stop drm_crtc_wait_one_vblank() when vblank is" failed to apply to 6.18-stable tree
 To: Prike.Liang@amd.com,tzimmermann@suse.de,ville.syrjala@linux.intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Sun, 20 Dec 2026 18:06:23 +0100
-Message-ID: <2026122023-debatable-latrine-1038@gregkh>
+Message-ID: <2026122022-quicken-grieving-1bbe@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x ae39eae1ee001c33057fd07bd3b6cea232073f31
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122023-debatable-latrine-1038@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122022-quicken-grieving-1bbe@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 thanks,
 
