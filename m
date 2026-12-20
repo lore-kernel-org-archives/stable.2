@@ -1,61 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797747136;
-	b=2q2JBMQN20NwhH3mtP20FU4M1lmddiw8ze9YCJh6xZXDHuPWzGqbJralDeI3n/PY1sFL
-	 B6UlSrwjeqZ5MPN+qxulEx4Dyruu3WRk0B4WC7TIbNgJfgSaM0trkcKFhyBJOorcfBEk4
-	 tjLJBFlNuovS7m87g3xPjueDFqZKM/IEg6701ksHywtMjI3SQ4el6RgQxgjNoM5Yl/m4V
-	 1lhfwfwSlbUF7HmcERfzHtzYJZ/1ymG1u7ZlfFkQjd2WkMypGrP7bYMxQiZ4R3ORx6OeD
-	 saupUZdYxcj3DCHwPSWsR+scdahKqwPnjEs64x8jsymM8ix+g089iV9mljDXquHy8bA==
+	t=1797747140;
+	b=MjmyeHYn9WjGbkof1+rqy+oEe0ywjysGDoX0aRqVHkBr/aNHZ/G2OcPiIbGtghPOSYWC
+	 JZ2cz5SpXVBoVJCFtVcgxonws4OBEgHVAl3INwRzsyvYFa+ZTdVRWv/N8DM701EispnNV
+	 doxlhFAbVLwlgHKbwRBjVpP36jAOHNvMBTzaiHJI9ZYMSmB9wjp1vmft9r0sHhCcdPOZy
+	 vfEBvCf4AVpTy42yBlnLoniNmCizxOJwsQePq2fEpPnSZwIsKZFBfmla4PJsFLP/x6Ajm
+	 dAGFpE8eTwPxZlDGJCw9/ZIPt4/uW7dWRJSwSapSS/JNGUIeNXW1ptc0HZlwqi4B4gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797747136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797747140;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iJ628Q+Yy1Gz3ji5lXPRdd6aj04ol+Jo6BC/STZwK2w=;
-	b=WBhzKNV/75keOxR8vyMTWRFOInXedLrH66DljlO9b9+vd7Twa9qWyfDNF3WUgJNz2p4A
-	 5zx/g8JF7NqTFblr3NQnuHE+vaykfkMLJxrIHrFHyBft6bYoWo+hmXugd/kaw43Dw5v92
-	 zlwdfVhR5DcKjmkZFy2hNmX9jMoEdz/1Gp8saOjlZXmhNDeTmrSpxwp+HddXRyxK+ZgCJ
-	 VghwQ0a/pv1zGBPDzAd7XN+UYez6V+/QoaxFd9GkCHfFasepKPcJfJfbRcVgiF28UFA4p
-	 8z5YTGdv6dACWyPu9KpB1WvC8ciJDY3yuulHLbB4sWPiPep68w5eDe3hWkwxRZ96tqA==
+	bh=aAHhgwj9+WQpi+YtV7c+DTL6LUr09SXb6LFsVuoSYm8=;
+	b=Efo73Aeh6bJRCMMiwSFZTBRT/J7gh9s0z1E1MCov3xL3Y7cI38fb3jpUdnTkAzMEepC2
+	 8JvDvfrnbkaGnjfvxpU53vxmnYd9x2T1OkZPi1e2LEcwzmVfdbLt7XLI8KwnC8uMaE/lz
+	 EBqIoEvoR4p3n4nU6q2qCcTTXzYGn6vlgi7uNhWc8iC/ty/QKwAj0XWzsDzjjz4lkOxvb
+	 MniwWjmN324baqIaKOR1MwMyrLGkdLfTxQUAvJVRjbxkNigrrtXDtrgNV+9vjkVhkUXMa
+	 ObtKwiAG1qNSM6D05elt9vHOnIiHu7KzdQkm6zt83Q/rtuMEM2I8v3bo0Sz2prhW99Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=DBI774eC;
-	arc=none smtp.remote-ip=115.124.28.1
-Received: from out28-1.mail.aliyun.com (out28-1.mail.aliyun.com [115.124.28.1])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=tyKKDFbP;
+	arc=none smtp.remote-ip=115.124.28.51
+Received: from out28-51.mail.aliyun.com (out28-51.mail.aliyun.com [115.124.28.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932CD606A332;
-	Sun, 20 Dec 2026 06:11:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932CD606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AD9606A68E;
+	Sun, 20 Dec 2026 06:12:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05AD9606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=DBI774eC
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=tyKKDFbP
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797747065; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=iJ628Q+Yy1Gz3ji5lXPRdd6aj04ol+Jo6BC/STZwK2w=;
-	b=DBI774eC9mHHNx7is+dX0YV3/jyrL2mDMy1KIPzHsgRYZTHrlN3jAga/6v81BB8gJvgaSqGesHilLQWUnr2rUf35J3+nNudwI/UgVef19Ao4Ytsu9DBuJOcXRmqNkrZMvAWKzvtU32QWZ+kHIVsjzPWDsP9avFgJeNCycEkEBjk=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07799037|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00196323-0.000488984-0.997548;FP=10195413976682832998|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kS0doNp_1797747064;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kS0doNp_1797747064 cluster:ay29)
+	t=1797747126; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=aAHhgwj9+WQpi+YtV7c+DTL6LUr09SXb6LFsVuoSYm8=;
+	b=tyKKDFbPh49DKPjsxTOKBKAKkO81FeM7zHWI0SpfL4wIE9wnJ4zOynohReIxy7Us4p1HfT6SOb7HdMG2GpsbVZv6nKZ4qfBshSbLcIQAlmE3HOEFTBCFnPmGZac77AdWx14YPcM2pROPJyGz6owtHtD8FvHplMuDJtgvWGGNlEA=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.165631|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00858549-0.000958895-0.990456;FP=18104457491494104194|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kS1qN-q_1797747125;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kS1qN-q_1797747125 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 14:11:05 +0800
+          Sun, 20 Dec 2026 14:12:06 +0800
 From: Liu Chao <liuc63@xiaopeng.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>
+To: Linus Walleij <linusw@kernel.org>
 Cc: Liu Chao <liuc63@xiaopeng.com>,
 	Lin Qiaojie <linqj@xiaopeng.com>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	linux-pm@vger.kernel.org,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] thermal: intel: int340x: mask the written value to the target bitfield
-Date: Sun, 20 Dec 2026 14:11:04 +0800
-Message-ID: <20261220061104.1710132-1-liuc63@xiaopeng.com>
+Subject: [PATCH] pinctrl: mlxbf3: report one group per function
+Date: Sun, 20 Dec 2026 14:12:05 +0800
+Message-ID: <20261220061205.1719361-1-liuc63@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -68,45 +66,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The store callbacks generated by RFIM_STORE() read user input, clear the
-bits of the target field in the register and then or in the new value:
+mlxbf3_pmx_get_groups() hands the group array of a function to the pin
+control core:
 
-    mask = GENMASK(mmio_regs[ret].shift + mmio_regs[ret].bits - 1,
-                   mmio_regs[ret].shift);
-    reg_val = readl(...);
-    reg_val &= ~mask;
-    reg_val |= (input << mmio_regs[ret].shift);
+    *groups = mlxbf3_pmx_funcs[selector].groups;
+    *num_groups = MLXBF3_MAX_GPIO_PINS;
 
-Nothing limits input to the width of the field, so a value that does not
-fit shifts bits past the precomputed mask and overwrites the neighbouring
-bits of the same register. Writing 32 to the 3-bit vco_ref_code_lo field
-(bits 11-13) of the 0x5A18 register, for example, also sets bit 16, the
-lowest bit of the adjacent vco_ref_code_hi field. The register is then
-written back and the other settings in it are silently corrupted.
+The array itself holds a single name, "swctrl" or "hwctrl", and the pin
+control core reads as many entries as the reported count. It therefore
+walks 56 entries of a one element array whenever the groups of a function
+are listed.
 
-Mask the shifted value with the field mask, the same way the read path
-uses it.
+Report the number of groups that the function actually has.
 
-Fixes: 473be51142ad ("thermal: int340x: processor_thermal: Add RFIM driver")
+Fixes: d11f932808dc ("pinctrl: mlxbf3: Add pinctrl driver support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 ---
- drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c | 2 +-
+ drivers/pinctrl/pinctrl-mlxbf3.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c b/drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c
-index 96279756177f..6c5fa457d35f 100644
---- a/drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c
-+++ b/drivers/thermal/intel/int340x_thermal/processor_thermal_rfim.c
-@@ -260,7 +260,7 @@ static ssize_t suffix##_store(struct device *dev,\
- 	mask = GENMASK(mmio_regs[ret].shift + mmio_regs[ret].bits - 1, mmio_regs[ret].shift);\
- 	reg_val = readl((void __iomem *) (proc_priv->mmio_base + mmio_regs[ret].offset));\
- 	reg_val &= ~mask;\
--	reg_val |= (input << mmio_regs[ret].shift);\
-+	reg_val |= (input << mmio_regs[ret].shift) & mask;\
- 	writel(reg_val, (void __iomem *) (proc_priv->mmio_base + mmio_regs[ret].offset));\
- 	return count;\
+diff --git a/drivers/pinctrl/pinctrl-mlxbf3.c b/drivers/pinctrl/pinctrl-mlxbf3.c
+index 1b285c9ee05a..4943ba500867 100644
+--- a/drivers/pinctrl/pinctrl-mlxbf3.c
++++ b/drivers/pinctrl/pinctrl-mlxbf3.c
+@@ -180,7 +180,7 @@ static int mlxbf3_pmx_get_groups(struct pinctrl_dev *pctldev,
+ 				 unsigned int * const num_groups)
+ {
+ 	*groups = mlxbf3_pmx_funcs[selector].groups;
+-	*num_groups = MLXBF3_MAX_GPIO_PINS;
++	*num_groups = mlxbf3_pmx_funcs[selector].ngroups;
+ 
+ 	return 0;
  }
 -- 
 2.50.1
