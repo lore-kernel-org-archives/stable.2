@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797733147;
-	b=hVkJnEK/WLCn75UCX4Ux4KWYyX9WmgPC5pBvU1Dv73trvFdxha/ThGs+YhT6zptc4zo9
-	 779pDnAX1TIU/Y7WX/3ZOscHlBnpnpSn0P0ZXFrRIOmC223l0hFP9b1sGptDpzQjZnsGT
-	 +rVDy8arYC3st4F+tZa8qhL6X7SX5G8+0V+VjJQ3Oy9RBRlXIF6mFGJ8Lk2UkUinPyk31
-	 y0tFVTYTyasquRlkWUAFOU24o36/DjyNwWSbCVF1VwLpQj5cYZyP20w5TbYqvUzT18UpE
-	 hjCeMtxTlVL7vyUgy08gkVLutiiIGsV5RRYiOb/h3nI2oJcTvQWj3ZXiy6GWtMpb6eA==
+	t=1797733148;
+	b=0ltNMokO0/nKRTuw4BKNGovzQRCkv8XUWhUIsVYnE/D/FKtnmdPzDEUr//J+v8g7tKBt
+	 J991khFQUExxPe6qI4+UcfZgabOKZ0yvtOdNwpwykHF15Mj5hrCxe3FO95VybFnYLzCDa
+	 ga9C8r5n8/2haFxU3e+uPxaNMm+vsgNelTjWpQifI4B6Oc1Ly4EomP3VNsRnPJgKLN23m
+	 K4FsXS60lTHYuVthVn9aEcmUauQJbKOB5REpqKAufeLGMbfVQmP+zHLYvR2pTemN+RsNI
+	 zVp9RfoyhltFCwjulAR7AeesnObT9B9dkiLyBe8JfLaEKo7cHOmprWOeLQPLyHgGfkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797733147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797733148;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nPuD2n4hcTMo5IbWiSJC+CF6FiLRLElWr4noO+slcWI=;
-	b=Wl/o8mweBikTx7XoVJ5hFqM5ETgF5Arj5FvYjsNE6PaTmKCcxBiyOFH2MWhQO8OVVUzh
-	 TSqu9cpFolKJhwb5HBtc1pl+vgcs8c/JG2Lv89I+VSo0UJ2+Bj+D3uYar7kU31QDMDmY1
-	 yMCshpRXejGyHz1bmBfVfJXxlQ2ZH1PP/jyhKieTx0hJZNdzY9ButNiMDn+uSKnQC2DSE
-	 UEpciQ5V3ZLOscL3vzteGWBK8+Tlrpnl7optV6hdfAkIBoVsvlA1g5kfigEWYaDYl12Rq
-	 QftFNVbi6bTCWYDXuw7G9v2zIycivaPH28ptF0MZQLkWWxwndn24Dyu36tXs9tvzEXw==
+	bh=l1zTQsCHbAksmeDJl3YrGAyXbdgPs1t99N2r4x/N+uE=;
+	b=ExW4CJyNI+7mQSlDtJSxTpEwr/ta4R6D+VLQzSviz4OwS7DT03H5cutNmAkDFQdzAk3q
+	 r7eiFUiv69LdWxRQSKoRyyB4fga4+0wQoN9NtU2PVE2n6W7PVZdLHy59EMQP7Q/dgcm0o
+	 kBdFOFTiPj0vCLkLvNNT91Ck7FzCjdQwMMMJBKDdsko6OiE+E+D5xHDVMKbRtCzNJS+dk
+	 Bv4XA+i78ELCRdkVnEjTR/mcg9qpyB3QMZIxHiiDw/tS1yQ8+OQ84lAWaSdkUIUUcB5Q0
+	 Bzq84hEPgS6xH2ECqA+3szA8ZwPtQLLCGpqh9xl6gMkroa0a5wGLEAOJDnfkkFRns3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2a24jgl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfNqalYK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E3D606A339;
-	Sun, 20 Dec 2026 02:19:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0D1606A339;
+	Sun, 20 Dec 2026 02:19:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C2a24jgl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60571F000DB;
-	Sun, 20 Dec 2026 02:19:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HfNqalYK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C799D1F000DC;
+	Sun, 20 Dec 2026 02:19:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797733147;
-	bh=nPuD2n4hcTMo5IbWiSJC+CF6FiLRLElWr4noO+slcWI=;
+	s=k20260515; t=1797733148;
+	bh=l1zTQsCHbAksmeDJl3YrGAyXbdgPs1t99N2r4x/N+uE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C2a24jgl1vJtg4Ewmcqk2KFQ5KDZIIFDFSr3trZkdCVu7coNEgooKGNefHksO9jOo
-	 FGGkFfDxdCvkyy8z0x5VXPynudp+3sXrcrKYz/lMKd36aet6KSFBrxc3RFn+5EOCoN
-	 vq8hmuOmALvviNPcBoN4aZawyuzIGRmousIGUjBRDOzIrSjHeDi6W7FT6sNcvBFHmu
-	 4141sjAjWb9a9CV4SktST/Hbo1NpCu+ooqLRbU8OdZPdUzNV7nJzA1i1iBFYNxWPqa
-	 1KsH+4QUJjrw1f0rXKllQ5ioiUFqJK9C9fsO2i4z5CENa8k98AOUFfvaafunqHXMt8
-	 LZ23neQqO7fGg==
+	b=HfNqalYKbO4UQ277dYZTaKcs8nFbZf4gtUftN0xPDN3z2x0pW4IVDL4QVODPBTwCH
+	 DyHQ9U0oKnbqK0LtP3GjG4cGwEG6REiuP4pLqFrq4pdqenczVJpybrFmPPEO+BzzOX
+	 0Fe2g5E8WuHcpd5dCVaDIzo6XG/bKhxfIiTSpKApdZ27n6xir2G5Yn9m+tuFB+6jWo
+	 d1iQZP/d9yqK6WB6CXbTDZOp63omEl8SOtYLlEZrpoDEm0OcSUWlw4cjrYu9VlRU1J
+	 RsskknmPsQOvEh9QWXYl4LVzo/SX019srWx1xWuESRUf8rrG3HKRcwFitLPS7BcNZm
+	 IbQ5KoyM1TQsA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	io-uring@vger.kernel.org,
-	gregkh@linuxfoundation.org,
-	Jens Axboe <axboe@kernel.dk>
-Subject: Re: [PATCH 6.18.y 0/7] io_uring fixes for 6.18-stable
-Date: Sat, 19 Dec 2026 21:18:34 -0500
-Message-ID: <2026-12-19-1-daily-reply-0021@kernel.org>
+	linux-sound@vger.kernel.org,
+	broonie@kernel.org,
+	dragan arsic <draganarsic1999012@gmail.com>
+Subject: Re: [PATCH 6.18/6.12/6.6] Backport request: ASoC: amd: yc: Add DMI quirk for MSI Bravo 15 C7VE
+Date: Sat, 19 Dec 2026 21:18:35 -0500
+Message-ID: <2026-12-19-1-daily-reply-0022@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218165821.1683067-1-axboe@kernel.dk>
-References: <20261218165821.1683067-1-axboe@kernel.dk>
+In-Reply-To: <CAPMshkBSYPMRVuTfXvMwi5dFrKsBOKK5XbSPjbU4QVzTC47G6g@mail.gmail.com>
+References: <CAPMshkBSYPMRVuTfXvMwi5dFrKsBOKK5XbSPjbU4QVzTC47G6g@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,11 +62,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 04:58:14PM +0000, Jens Axboe wrote:
-> Here are 7 io_uring patches for 6.18-stable, all older mainline commits
-> that 6.18 is missing:
+On Fri, Dec 18, 2026 at 05:14:06PM +0000, dragan arsic wrote:
+> Please consider backporting the following upstream commit to the 6.18.y,
+> 6.12.y, and 6.6.y LTS branches:
+>
+> 0e60d9661664 ("ASoC: amd: yc: Add DMI quirk for MSI Bravo 15 C7VE")
 
-Queued the series for 6.18, thanks.
+Queued for 6.18, 6.12 and 6.6, thanks.
 
 -- 
 Thanks,
