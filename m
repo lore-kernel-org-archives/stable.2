@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806941;
-	b=R+PINTQpX/3oyh0s0joqIqx95CgT8SWIrkg23JQOxEuQqqGJCvmau9LX7PnpZagPdR9o
-	 yHH0m+UJqb+Pdr18qda+QJtXy2cHFqpDWRcKuvepLIIJ+S+qVlo50tivGzHPtiFIcXMXR
-	 J19zm0aUVtBV/c63sAeZtotyfsk0p9q+wYNHlx7ByR0cTujQv3lIcg5ARJj1oFjduqKUJ
-	 Gz5F+TYWQjIZ3zyV2J4pAzEjQqZkun40vArmEJv7RQWLLzRwmV57BZn+kdaf8xrEFzflq
-	 RAsWwzhPXe3hLCF6yVg6aW0Xk/OukmqiVcyEa+smptxTzXyYdpKfcZ6zMduZkYEtuEw==
+	t=1797807453;
+	b=E4a26fnqGIdCFHgDevkDBUNIqmVMGBMGWJF7x8fo0kVwE83y8ztDSaB3auJlfjDfD83k
+	 eSh7xi/bEhfMNLg5Kod2xEyxQ7Q3B6szzLPl+psf04LJ4Jmq5tcClzyAh6gAsSwecBWZL
+	 ZzgOuzdSJbAqmFPKbdI4GxkLxdZ/reB7Z7xXcPxRME48tYjW15mKFPjQt5nsTxpx76Ynt
+	 +P3GFReaeis0o6b9d0TUyLE9hSbOwr7ryPG+3ErYhIftbbsPb7JcmXxPFAh3z2EdjF8vx
+	 ThNrPXFd7TPk+gFXYuBBMChHckxDNiM6cWpe0GWuWa94V4MIc5zpujFqFtKv8R25l4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806941;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hHwMacgKJVjeNesVJ5bjOyktIWUDOnX/2fP+h9e7CMg=;
-	b=wqyQr6/dKKzQfYBfudS70r1CxTzc5RxS94AgBjWeW+zx1K2MCyMTeoXQX0nn6Bi7Vn8t
-	 plAhCRYa1yukfUbhAGp0VOWxhfipK12jZeD8ygiJig3fzuNICE0pU9iQP/A14AB3RKYRt
-	 H6CSk2s+Bw9WKqb4bUXZhaiet6j/eXGMPA05sdD5c1r+C7xEyMiJdauRC85cEzZBn9Zt7
-	 KckBMSNlS1Rlg4kX49WOweiCpegteFNa+rgl4nY3z5a49lz+fuCEBCZn+W/gv7lcej9Tp
-	 TqhsIU1Z9i7kigNzXiuWikfqz4ArwbSnzdLd7YAC5T1/VBmkb4DpQ9zMuRoYTgeEL3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797807453;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=QA4S2P53SLsZDU9Kgre3nmjxHDwbiWzCfv6y8UuWB6w=;
+	b=Hx9KukwvflxIZTCIUUSNMnA9V1YHVbHMNJhTNJbw3vOVlJPtSK0FDnAJ0HS1Czy6S1tj
+	 rMv+7wRTAavxz+XBAQuduz9tKooCL6PZb0mEj8YYJl6NEYsb0xKoJg+81k/7G9VS1rRiV
+	 Leazt0zTIvLM/4oOQkFhNu0PNLHWPrV8gochrLLHb0HXkMT2E0S0NwMVOY43YQM9ULYX8
+	 v44JBs/YxmdKGh4uYSWFiANJkExqMw7TqXB9zb8FE3Kyi6csTN5hJ7pT5eQMOS/Dv3NnB
+	 lnASMpYh6i+mUMSM2xLzWHABgJMDf2vbXxXKWBd1BSHxLpt7sPUHotoxjSzK806iUQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1MpFD94;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3XcNa0V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66549606A32F
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 22:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17118606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 22:57:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1MpFD94
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDB161F000D9
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 22:49:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b3XcNa0V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B99F1F000D9;
+	Sun, 20 Dec 2026 22:57:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797806941;
-	bh=hHwMacgKJVjeNesVJ5bjOyktIWUDOnX/2fP+h9e7CMg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=j1MpFD948CR+89UXw4GtUBoLFGedxsCN27/8HOt/BQUaHWwBBBPvNcQrjZaWkUxtJ
-	 5r9zeN3WqA6CbhDraIVesGTNOkb17UjkrJghmAo7nXSzN6TW/snbxdqKDkoa9+hMl6
-	 e4kzZYvMmPDWlLMxDLE+7EHKnrjXjiffTgQyBoKbKWz6uOMSHK4vIgpjrJIVuPwm9V
-	 uxM2vHKPOtpPUFYe8XKDF3agZapUiL1nc/qP0MYf/j1s99zwqhYjtm6ZtHJQJ1tpnI
-	 6GDbnKEcfixGrs5L+4STkppqhRHrSFuqTPfIGK9VdPLYvVZ9R0QdpZ96ub/UyAGsLp
-	 wgDF+jUuXpRbA==
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-9524f0aecfdso155280885a.2
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 14:49:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGZAbzx+z6cwnmwaIJsG8EQhPZayLgOgCJwntXs0qlBmYFmUBDtiaMip2mjCGV8iz1tVlKBFJQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFREZs75DMv1emqor9rhIMG9N+eBYtNI8e2o6s+wPGgx42aHPNj
-	W1qiwOJ1FClF+8W479W13SLuY8ndxB64BS9SRC5DKpp1GeQA1Pt7l4xgKEBH13qWEDAdBlqy6uk
-	q1VQMRwDb0gWiVgeghR734eSO/yyjMIU=
-X-Received: by 2002:a05:620a:2a09:b0:93e:6c4f:bdf1 with SMTP id
- af79cd13be357-951dc72b435mr1032530985a.17.1797806940401; Sun, 20 Dec 2026
- 14:49:00 -0800 (PST)
+	s=k20260515; t=1797807452;
+	bh=QA4S2P53SLsZDU9Kgre3nmjxHDwbiWzCfv6y8UuWB6w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=b3XcNa0V0tmtNULBrQBXbi4UFh9POeXq9W3BHHHuNrkAGGpuqpHhjh7P8pbS2WLtI
+	 8jgUWXC61qODJ73EXqyDU0KFZWw4JwJJCLJkNYpTEVnF5QdfnQJgU4XuPDb1RIkKN8
+	 3wJ9W+B/eFH4LIcTg1N/E5ilb4fZ5/fPrYI9QLoayUU4G8HGwxtvB7DNJ+vEyCr2R2
+	 YXNmgb25DAFNYVqKYpFzD2s/huoEhWHe/Xr08YF2oC8XDU6ufxPGBGb2Ef9bJ2cGao
+	 Nx2hz3crXaTKKeljAVvNJtiLTUcss3gLfog+459Kd4kWKcKyfglpmcN+EiHPPOX8FT
+	 K8YzFYiQXIMFQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/2] mptcp: remove MPC && MPJ check
+Date: Sun, 20 Dec 2026 17:57:30 -0500
+Message-ID: <20261220225703.3008677-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122038-bundle-anointer-5ce0@gregkh>
+References: <2026122038-bundle-anointer-5ce0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,62 +59,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220064108.9457-1-wujianyue000@gmail.com>
-In-Reply-To: <20261220064108.9457-1-wujianyue000@gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Mon, 21 Dec 2026 06:48:48 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-X-Gm-Features: Aa3M54q6TuXw9dKnLW5eRhRPjznLdQ7LS30hVfB_1xivtdwgr_7rzrz8axFWQ20
-Message-ID: <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-Subject: Re: [PATCH] mm/swap: skip swap areas without a block device for hibernation
-To: Jianyue Wu <wujianyue000@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Pavel Machek <pavel@kernel.org>, linux-mm@kvack.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 2:41=E2=80=AFPM Jianyue Wu <wujianyue000@gmail.com>=
- wrote:
->
-> Attempting to hibernate a system with an active swapfile on a network
-> filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
-> dereference.
->
-> Network-backed swapfiles have no underlying block device, so
-> claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
-> __find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
-> SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
-> kernel, automatic hibernation crashes in find_first_swap() and
-> SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
-> the NFS swapfile precedes a valid block swap device:
->
->   BUG: kernel NULL pointer dereference, address: 0000000000000034
->   RIP: 0010:find_first_swap+0x64/0x80
->
->   BUG: kernel NULL pointer dereference, address: 0000000000000034
->   RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
->
-> Skip active swap areas with sis->bdev =3D=3D NULL in both lookup helpers.
-> Regular swapfiles on block-backed filesystems remain eligible because
-> their sis->bdev is non-NULL.
->
-> Verified with an in-kernel loopback NFSv4 swapfile:
-> - NFS swapfile only: automatic test_resume returns -ENODEV without oops.
-> - NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
->   /dev/vda, and automatic test_resume skips the NFS swapfile and complete=
-s
->   snapshot write and restore on /dev/vda.
->
-> Fixes: 21bd900572f3 ("mm: split swap_type_of")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
-> ---
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+[ Upstream commit 900e6d80548e69be7ffd358122790fbaa458a9b4 ]
 
-I'm also curious what would happen if the hibernation device were
-zram, which is a block device but not persistent storage.
+After the parent commit ("mptcp: avoid combining some incoming
+suboptions"), the parsing step no longer allow to have both the
+MP_CAPABLE and MP_JOIN suboptions set together.
+
+These chunks are now unreachable, these checks can then be removed.
+
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20260803-net-mptcp-misc-fixes-7-2-rc6-v2-3-b8f496d71664@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 7655122a008a ("mptcp: drop non-MP_JOIN cookie ACKs on PM listeners")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/mptcp/subflow.c | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index aa381ab38107d..a60af210345f6 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -212,8 +212,6 @@ static int subflow_check_req(struct request_sock *req,
+ 
+ 		if (unlikely(listener->pm_listener))
+ 			return subflow_reset_req_endp(req, skb);
+-		if (opt_mp_join)
+-			return 0;
+ 	} else if (opt_mp_join) {
+ 		SUBFLOW_REQ_INC_STATS(req, MPTCP_MIB_JOINSYNRX);
+ 
+@@ -315,9 +313,6 @@ int mptcp_subflow_init_cookie_req(struct request_sock *req,
+ 
+ 	opt_mp_capable = !!(mp_opt.suboptions & OPTION_MPTCP_MPC_ACK);
+ 	opt_mp_join = !!(mp_opt.suboptions & OPTION_MPTCP_MPJ_ACK);
+-	if (opt_mp_capable && opt_mp_join)
+-		return -EINVAL;
+-
+ 	if (opt_mp_capable && listener->request_mptcp) {
+ 		if (mp_opt.sndr_key == 0)
+ 			return -EINVAL;
+-- 
+2.53.0
+
