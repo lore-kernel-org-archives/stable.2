@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795653;
-	b=VTbmK200WZZ194oUIlgpcCsyrOLIOuy9F6SYyTyvaoyWlC0DlfU2RQS69pqmu54NNtZD
-	 hDxm4tWj5cHOyUaZ/nEbuwxkh4+hGbXP/INbi6TGwILTxWXUh9wAcfBEFP92TrgjU+zuW
-	 Oyjf/PFDzkDQ4Gazg5E/t+owWwOe/UjGrbggRV5rSmYeSyEHlwLZtOyfj+47rFsujo0Uk
-	 B+ijQjb25a3AMPskWl//wZrYCuzK044Lj3DlFOEZvSvgylAyDt8gG74R5KOt/fWxRLI6w
-	 7/fVPsRzhFxcfIWkTIEFBJCuKGKFmPrcRlvTVoN0lPkEr3e8ST4fqh5sntoKFJOjR4g==
+	t=1797796101;
+	b=MwSsTlyCIRbymCL6nEWidMBAOzpAEl7eC/UVwp7t0x22HQcA9wwKif/9Uv85VHNC7mnY
+	 DfZQbROS2mkNGNNrW8V+x9fPPh7P12ma1Esawol5SxsJtnkl1swOfmES2I9MGztP0jw4e
+	 BYVt7Qq2s9EoxAK9wVUc7eGuQ3JQoYYjn6ewChl1motf4xR+upZNhLEuDXGGU+K4ZEjVE
+	 Wi0IQJ4RJWtZx9PQ1Oh9aATd1GFEICtUR1xES7++dlONLBwKsCX7AkhQxbexM9Q3SHVfX
+	 Ftu+mMtsniy9BrIoZLhqru3LVIrM9qSiouHFRaOncWPsxqja0Ur9KJbXbLUXWjdFzMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795653;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jwY4upqZtJeExt8RkrAg+erSIin36vLTBcn6Nr5dI9M=;
-	b=A+lCwPmtNYPL72obMLVnZmX3jz4yFN282nUsVkMc2+N2Vk5z7d2FrG7C3FqGwMsI+GWc
-	 xWeAh8yYmJIdxvARp+zi+4Ds9NKcSB01vAQOQ6+qPU06Ii4mjh4TAclsviymPUT5Jchy6
-	 aODPzCi9WrqOC1YlY/T5s4ezOo3QfEdBUQAxTTbXtzQT+f5G7foO7zyzOsAbHgvpryTZL
-	 ylfPxYWAeb+blpcYTAYpNTa2LNKSMGhStsOj5l3yqQ7DRh0WOKBxhpLn+HBkJpV2AeK8V
-	 g/0wICF12pUtPVMD/3RiU4M1tlwe6rY2MSYDV9JksVeIp+gs89IgwYaPy5hB3+hG2Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797796101;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JoHC7d89fcYC8PdSFz6V6Q83jSvbBi0DZJKhnQqHjaI=;
+	b=0xWAgti4OG4FhDmLSHq6QG7xrC83+LRPZ4zwYcikDDN0j8bDsacQmaBLOWmcRG/a4TWy
+	 oLkDKSBgNVLJbNix5RwwXKC3ifKZip8Wy/TArPdS7x+IXrLJvIH+ETd/5u0L4yXXyIskE
+	 hiDMoA7Jjb/8gfNbuYiikPRQrTmAIuMaczKeXwEuI9v50JgoAkR2scvKMwrC47WK0w4BI
+	 WitGDBGb2O4GiIstipVm26IPgqYf9NXgY0tEMiucuBJAmiUGGRgNge67oLp8t/4YScPvI
+	 ILqON7d99SqPPzUR5Y+saQyT6UkD0Tjvfw1SuTezGdlKP1L1UXf0aDvh2WbZ69zuS4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jau0QttW;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiUrZ5jo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C23606A336
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97C23606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A98606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jau0QttW
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94c649bfeb0so351565785a.3
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 11:40:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795651; x=1798400451; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jwY4upqZtJeExt8RkrAg+erSIin36vLTBcn6Nr5dI9M=;
-        b=Jau0QttWOBBv9Q0Pfhf5zDJu+iePeYbM1U4Ms5rLy0Go8WraYqwZm60T9CJDVfOvQw
-         JDKFjk/GpUtVPNUI6Yy9KBIcNuq8MPbpjxkDS4cDwraqDQMPIbXtf1w8JfQyl8nLVvsv
-         VoGPXsGXlhfqm4H5KSuOTRDd8PLUKH7yn1gxsZVcKEfek83pWaeQUMK48vyRUs9xTjSz
-         QZcbJAMgrSY0zzi/WPCiHRsvyD3LhuiGM5GUs2YgbX4Ck3nROws9eTfqzeegAa/5t2LW
-         4xytW+Z0nb6l2da0Sgn70A4k4z+WgBj3w61bQxj89q2Uy6v6uX6gVOlgenxxXROCTZBc
-         GQVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795651; x=1798400451;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jwY4upqZtJeExt8RkrAg+erSIin36vLTBcn6Nr5dI9M=;
-        b=bin3Z+OOXiht/HYhyEwEVjmR+0mMCcrEuhzVVRlefxXk+TwpEVc7oV+55zyYFRRSjz
-         AmD0bWopOHDJ7Gu53d+P+y2+LlsZdHtIEIZeMhMGlhAH5x2GQRYiPugL+igsc2ypdfQr
-         knX2HIj/xWEiMnQ6MXuMRlHHI5O1V5YinfjP8UjCYxj5GXZYxqqU2b3ngpOu7gVhVmPs
-         DJ0QUffEgghUOiO0qfm3S447sgKrx86dsVyqIAlsnkBA1+lcsSVw8pSc+mGYgvEUc0Ah
-         IvEzykEuk8MtYznnGT3jlW5XdAl3E3bXQTQJS8ZiyZsBbYiqk4MlmFgd8ybUf6XkRTIB
-         V+aQ==
-X-Forwarded-Encrypted: i=1; AL+hErFjBNW/6dY1pBXgZkvRJNDbiSlYkH74pcCWHg0hnu2e94LICXcIZflZLYF0A36emghvIfLMq8k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDYrd2PU4WBC0fX7ikQjWAhGMfy0l6ZaPsNI1jqNK4T7uqOC2L
-	rHUUCxzWzvPnXqWWNe67VocHM2EBvucMMZiN8sl+Eesavu/KCrH1D+kb
-X-Gm-Gg: AZFdTZcxdTZ1dqun0PW2IoEySce5wJLfvEcFGu1mf9drdMir0gQ/HB68wHsUIXfUVHS
-	4TFyj1bZ0w2ea/d0/662UMy40FTcDFZ1rlj+pLriPGNeiqtPMV3AmIh2Ee4RVKXx8RqVcQ5bgom
-	ApCFa81lkaSFr7cyJYte/DJN8HvB/7YsMHujfWdgBtfcGsgurz46ajVuRr2DB0rVFtBePR+ODAC
-	3wtN/gkvpVC5kyo4tDZvLpLsB+JZBHex1iJDiDsIbuwacOyoFFYaJXB9OKIe9EHTStodnqNDojf
-	cQpdZ6oCxIzEgIKdwy54Eyz17Wb4Jpb7nvZlD4meFJC0cEBlibzeq5mAyWx1Rmfn9kfD/2/nFLU
-	37yAR8KYe8ejQFL48mmUcJ1w+hbXw+XMY1Q+SZllqe5IAf3V5JXzh2TGghr0cII17w9pWlL6W3H
-	JByvC9sDa6nVq6+5RAFx+FcXSdxCBfboEkyM9Wbp5wRRh9ErcteGdjeHR+bxgVc6SiRw2MdLIQ+
-	dWNUKdadEKNfMibaYSIXx1h3iOYn01LewC0rbS9MuX3ZzBDOTgnM7fmmUxFYhjaCYyMnzWL0oX5
-	68yJ5mlUoPGB9xqS5k0f90/5W6d76uUCoP8goGALgXbR7e1SOgzY4Jb/ImcgFT5M0/oVOJOUlzu
-	FwU5Q5uP2h7luvQCeFNp+onvcAA==
-X-Received: by 2002:a05:620a:2309:20b0:949:ba11:9612 with SMTP id af79cd13be357-951ddf94b57mr665546485a.69.1797795651661;
-        Sun, 20 Dec 2026 11:40:51 -0800 (PST)
-Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-952e6bdbbe0sm248735085a.7.2026.12.20.11.40.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 11:40:51 -0800 (PST)
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	kvm@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	weibeu <deepakrajko14@gmail.com>,
-	regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH v3 3/4] KVM: SVM: Check EXITINT_INFO valid bit when deciding if vectoring
-Date: Sun, 20 Dec 2026 22:40:37 +0300
-Message-ID: <20261220194038.58967-4-ndokutovich@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220194038.58967-1-ndokutovich@gmail.com>
-References: <20261220194038.58967-1-ndokutovich@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiUrZ5jo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80B891F000D9;
+	Sun, 20 Dec 2026 19:48:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797796101;
+	bh=JoHC7d89fcYC8PdSFz6V6Q83jSvbBi0DZJKhnQqHjaI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NiUrZ5johvIDjTzxKkh+Ztw+XUmemYlpbLkVi7xryEHa7CFtFPB0TWBVNQXIZAB54
+	 4Ae8K3Ht4dZxxk042JuyCY2N9mzXm8+G9huSidRxX5DY7shbLcV36sbf6d9NS23kYI
+	 TnZRmlabNvvI7jhi6/4ToQem2j8jpMYrezmVQFVv+kO8XXTsPMwp801RxwEcQOMMnT
+	 8sNqWO3ziPFW5z29ReIgkSPUYWZ0W96erQIiiVtuFFUrWwr1m+iCkFBTpPzskLG4S/
+	 70wStks7lW7qtT90JU6zuF9mRFMujn3WW7phdQTJ+gr0rbB48/mWi9XKf5Av3vVsR5
+	 L1zyyqXDH/QqA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sanman Pradhan <psanman@juniper.net>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] i2c: muxes: pca954x: free parent IRQ before dismantling IRQ domain
+Date: Sun, 20 Dec 2026 14:48:19 -0500
+Message-ID: <20261220194759.588385-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122012-morbidly-roundup-d7da@gregkh>
+References: <2026122012-morbidly-roundup-d7da@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,39 +61,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-svm_check_emulate_instruction() tests SVM_EXITINTINFO_TYPE_MASK to detect
-event vectoring, but an external interrupt has type 0, so a #NPF while
-delivering an external interrupt is misclassified as non-vectoring and
-emulation proceeds.  Test SVM_EXITINTINFO_VALID instead, matching VMX's
-use of VECTORING_INFO_VALID_MASK.
+From: Sanman Pradhan <psanman@juniper.net>
 
-Note: on trees that contain
-commit 01cde4eaaeca ("KVM: SVM: Add support for expedited writes to the fast MMIO bus"),
-apply "KVM: SVM: Report event vectoring error on NPF" first.  Without that
-fix, the newly detected vectoring return would hit the old early return 1
-in npf_interception().  Trees without that commit (e.g. 6.18.y) can
-take this patch alone.
+[ Upstream commit d4f750317ec2bee784c3ee64f598883b737ba622 ]
 
-Fixes: 7bd7ff99110a ("KVM: SVM: Handle event vectoring error in check_emulate_instruction()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+When the chip has an interrupt, the parent IRQ threaded handler reads the
+mux status register and dispatches nested child IRQs via
+handle_nested_irq(irq_find_mapping(data->irq, ...)).  The parent IRQ is
+requested with devm_request_threaded_irq(), so without an explicit free
+it is only released after pca954x_remove() returns, i.e. after the IRQ
+domain has already been removed in pca954x_cleanup().  A parent interrupt
+arriving in that window would look up a mapping in a domain that no
+longer exists.
+
+Track whether the parent IRQ was requested and free it in
+pca954x_cleanup() before the IRQ domain is torn down.  The parent IRQ is
+requested with IRQF_SHARED, so free it only after the child adapters have
+been removed: this lets the child drivers quiesce their own interrupt
+sources first and avoids leaving the shared line asserted with no handler
+while children still exist.  This keeps the ordering as: remove child
+adapters, free the parent IRQ, dispose the child mappings and remove the
+domain, then disable the regulator.
+
+The flag also keeps the probe error-unwind path correct, since
+pca954x_cleanup() is reused there and the parent IRQ may not have been
+requested yet.
+
+Fixes: f2114795f721 ("i2c: mux: pca954x: Add interrupt controller support")
+Signed-off-by: Sanman Pradhan <psanman@juniper.net>
+Cc: <stable@vger.kernel.org> # v4.11+
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20260903234410.1896930-3-sanman.pradhan@hpe.com
+[ sashal: Moved the existing i2c_mux_del_adapters() call before IRQ cleanup to match upstream ordering. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/svm/svm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/i2c/muxes/i2c-mux-pca954x.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index be43c6ece2c8..2f8eb10889a7 100644
---- a/arch/x86/kvm/svm/svm.c
-+++ b/arch/x86/kvm/svm/svm.c
-@@ -5296,7 +5296,7 @@ static int svm_check_emulate_instruction(struct kvm_vcpu *vcpu, int emul_type,
- 	u64 error_code;
+diff --git a/drivers/i2c/muxes/i2c-mux-pca954x.c b/drivers/i2c/muxes/i2c-mux-pca954x.c
+index a5f458b635df6..04c2c896227fa 100644
+--- a/drivers/i2c/muxes/i2c-mux-pca954x.c
++++ b/drivers/i2c/muxes/i2c-mux-pca954x.c
+@@ -88,6 +88,7 @@ struct pca954x {
+ 	struct irq_domain *irq;
+ 	unsigned int irq_mask;
+ 	raw_spinlock_t lock;
++	bool irq_requested;
+ };
  
- 	/* Check that emulation is possible during event vectoring */
--	if ((svm->vmcb->control.exit_int_info & SVM_EXITINTINFO_TYPE_MASK) &&
-+	if ((svm->vmcb->control.exit_int_info & SVM_EXITINTINFO_VALID) &&
- 	    !kvm_can_emulate_event_vectoring(emul_type))
- 		return X86EMUL_UNHANDLEABLE_VECTORING;
+ /* Provide specs for the PCA954x types we know about */
+@@ -382,6 +383,13 @@ static void pca954x_cleanup(struct i2c_mux_core *muxc)
+ 	struct pca954x *data = i2c_mux_priv(muxc);
+ 	int c, irq;
  
++	i2c_mux_del_adapters(muxc);
++
++	if (data->irq_requested) {
++		devm_free_irq(&data->client->dev, data->client->irq, data);
++		data->irq_requested = false;
++	}
++
+ 	if (data->irq) {
+ 		for (c = 0; c < data->chip->nchans; c++) {
+ 			irq = irq_find_mapping(data->irq, c);
+@@ -389,7 +397,6 @@ static void pca954x_cleanup(struct i2c_mux_core *muxc)
+ 		}
+ 		irq_domain_remove(data->irq);
+ 	}
+-	i2c_mux_del_adapters(muxc);
+ }
+ 
+ static int pca954x_init(struct i2c_client *client, struct pca954x *data)
+@@ -502,6 +509,7 @@ static int pca954x_probe(struct i2c_client *client,
+ 						"pca954x", data);
+ 		if (ret)
+ 			goto fail_cleanup;
++		data->irq_requested = true;
+ 	}
+ 
+ 	/*
 -- 
-2.43.0
+2.53.0
 
