@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797796997;
-	b=trg80Gqt3zvlTiW6dyv4smHG/7toLYoAK6yIP599vyBrsDErSBcoSFQHsS/W1Nu/JXjH
-	 B+T/JSceqauS8/SmAvG6fA6863/hlCwhuHuzZQ0+W9+Zz6uNIIktxhO2r5REUCnlYUpp8
-	 pgX0or45AKPyIs4yZiR6Uf87HZa2cvs8j7oumyVOL8DAvkDa/Dnfpu7NT8qnMyMpp8GZV
-	 EHllXe2X6wMUXMfmnD/QJInkxQ1MBqS+ESUDcVbr4h6fXd9jAeDDLzTJlqRpnD8wmg3NB
-	 s2d7Lgvp7VOOG3vA9zt3Yy6FROHT33O5U0jhH75XJ+rkXgC7Tpmj1gOmQJEKjaIrY2Q==
+	t=1797797055;
+	b=BYag4V760lb8/rTjKDyfQMkOeF21mOGjuy+Q+q6H/0gOPmI2kk3C3oQUhBzVsUNSsfxp
+	 ZPH3CowT2QsHp1Xg9vFKHz3oSODSdiwCYINOk3CzBSaF1r1TzZ/P/oN8g2FoHJ7VrTTYw
+	 t02zCktUBiqpn4F9SE37hdh+s/ROWhILLP2rUFrGex3Cczi+wlDBEtdKeOYtk/X4U9yI1
+	 bJ1LEEXYfCn+RnG/AS0B1FIgXrWUiVbf7H5izenZTsRNwhYI3mfB6svukrEnwXcFW0j5/
+	 mF7VcjRAK/5rDCyGbht6OKdFhCohUrarLInpasQCJY3gVWev2UYLcUT3NwQ7wcxlDWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797796997;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YHJEeYOVPZV6p9JytvWUENrLQmp0hpHZEINMRnh5JxA=;
-	b=er4RHkUPxEm8HUkNi2Lz+O9jVASDDosUMQyBcPmdbifb6MJJHgfw43gcT1QQUxdMzdei
-	 cB75pjaZWm76mz2XwmNAnr3dGJikvGrEF9fpRewPsRzuqph/BAbWExyHgclwX9aCctCBD
-	 QsXXLm2NLeXF7nOdVapzW4KQtHl7wQedXlCQbMS28DDh/K+BB+RZEPO6VyFF21Qvtej7m
-	 TIvorQ880GslFmkreLmm6Sw/uR04S1UM3ti9y58CeZy36jUHLBzi/8Wc/9zHo9BgtvulL
-	 NdwxmRIU2zl/WVBff3WbVkYL/UpnKCzqb9lKNDKooKRlPb+BYeQBI/MJN8SSdWpdCgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797055;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=aLj4Bcb8gUOoyoZ1KddPzjTIIod0lTfNFTZr4b7W0Do=;
+	b=KQ7IJLLlySegJQK69T+eMsohSDAU9mtEId5IhQxqTIn9s9EFqpZeAV/9zjbu8UkVE4Ei
+	 7RuzadyLWMzy9e6QWHiPQGuXCzCSVRQ1bfJ91apN2xaCTGoD3KLzYxLqHOu8Jfum56YSj
+	 VMSaWkYWX/Bg321y2kcVXdbdlYMUjKGLsEM5oIUHf0wiWOa/5z1C3ATkIRlYuhueb2SvY
+	 RyhluX7ZT9b5/t2GhhyBd5KIn972ifpvWidGCij31+DVDEGmTOFu/Gh7THcFC4XQVFM5m
+	 g4UZBx2RXnitfonsiI6zqB47gbRFz63EnaDXtTEy1dvkdXHMWttnweCOkOhrceK4gnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdkDzCwn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iltMu+dW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32344606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:03:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4784560A260A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdkDzCwn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 123E11F000D9;
-	Sun, 20 Dec 2026 20:03:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797796996;
-	bh=YHJEeYOVPZV6p9JytvWUENrLQmp0hpHZEINMRnh5JxA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BdkDzCwn/fh0KNYpIFalZG2+PqYxeYWYA77ev1LXnT5+QWhs4i3+mnTPtBiTVRi8B
-	 msD4cJPSy1IYjIxtvfZA0YdO8g/tfAuJjZzHpKbpK21hNaiEVRxl3fWkTMRr815qBz
-	 nuELTYYlmxW4bO2hVPkLbhRiQCfDRR9bwiAgSzJjtCpC7Eh+9mwmBI6BRzKw0lJ2Jm
-	 L4LCHjWQx2t504M2Jg/3MQdcRqW3FAl1p0Ig7kp56+28xwSN4PUBaSWkh7thDlj3/y
-	 wqe4IbP0in5xlcKgvuEyXNRkgqyFbtTXq5n4Ncya8Sq6F7wS+BtJOvoYE+Ox5B0PTP
-	 HGBK4ks8Cpu6w==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Vladimir Petrzhikovskii <vladimir@dfb.sh>,
-	Nikolai Kalinin <nikolai@kalinidze.me>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] vdpa/mlx5: Bound the KLM count of the user MR
-Date: Sun, 20 Dec 2026 15:03:15 -0500
-Message-ID: <20261220200251.734814-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122036-veto-unbroken-ee96@gregkh>
-References: <2026122036-veto-unbroken-ee96@gregkh>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iltMu+dW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DEDC1F000DD;
+	Sun, 20 Dec 2026 20:04:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797797055;
+	bh=aLj4Bcb8gUOoyoZ1KddPzjTIIod0lTfNFTZr4b7W0Do=;
+	h=Subject:To:Cc:From:Date;
+	b=iltMu+dWL5QuTsdKE9VmnVRJ13lDrUMJGt+Wocv89V4l7U5WFraJRij/m7iFO40uZ
+	 EkbnZXoWPcxLygvddHPWP+x2qB0dTNH5njYsq1PqsfTsfEldVU6fTCgByFpRCbNi0A
+	 SfWle8yaGi3JzIaE6HVROhVA9JsvwdxQtRd/3k48=
+Subject: FAILED: patch "[PATCH] KVM: s390: Fix noinstr for sie64a()" failed to apply to 6.18-stable tree
+To: imbrenda@linux.ibm.com,frankja@linux.ibm.com,seiden@linux.ibm.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Sun, 20 Dec 2026 20:59:29 +0100
+Message-ID: <2026122029-frigidly-snort-42e1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,117 +51,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-From: Vladimir Petrzhikovskii <vladimir@dfb.sh>
 
-[ Upstream commit 8ce544de43bf4fe732a9d45f1fbc98ef77b3a34a ]
+The patch below does not apply to the 6.18-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-create_user_mr() builds one indirect MKey that covers the whole vhost
-IOTLB. It fills each gap between two mappings with null KLMs, one per
-GiB, and never checks the total number of KLMs against the device
-limit, MLX5_CAP_GEN(log_max_klm_list_size).
+To reproduce the conflict and resubmit, you may use the following commands:
 
-With a virtio-IOMMU the guest chooses the IOVAs: the VMM (QEMU)
-forwards each map the guest makes to the vhost-vDPA device. If the
-guest maps one page at IOVA 0 and one at IOVA 2^58, the driver needs
-more than 2^28 KLMs. create_indirect_key() computes the buffer size in
-an int, which overflows: the driver allocates 336 bytes, and
-fill_indir() then writes 16 bytes per KLM, 4 GiB in total, far past
-the end of the buffer.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git checkout FETCH_HEAD
+git cherry-pick -x 98fdfb5130f70a143a59f6f9c674e8901062c746
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122029-frigidly-snort-42e1@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
-For a huge gap the count is also wrong: the number of null KLMs of one
-gap does not fit in the int that holds it, and rounding the gap up to
-whole GiB wraps.
+thanks,
 
-Refuse a map that needs more KLMs than the device supports, or more
-than fit in a CREATE_MKEY command, before any key is created. A normal
-guest is unaffected: memory at 0-3 GiB and 4-68 GiB needs 68 KLMs.
+greg k-h
 
-Found by an LLM code review agent auditing vhost-vDPA backends. We have
-no mlx5 hardware, so the fix is untested on it.
+------------------ original commit in Linus's tree ------------------
 
-Fixes: 94abbccdf291 ("vdpa/mlx5: Add shared memory registration code")
+From 98fdfb5130f70a143a59f6f9c674e8901062c746 Mon Sep 17 00:00:00 2001
+From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Date: Fri, 11 Dec 2026 15:19:11 +0100
+Subject: [PATCH] KVM: s390: Fix noinstr for sie64a()
+
+The sie64a() wrapper for __sie64a() converts the virtual address of the
+state description to a physical address using virt_to_phys(), and is
+called by kvm_s390_enter_exit_sie(), which is marked noinstr.
+
+But virt_to_phys() is not inline, is not marked noinstr, and calls
+common code that is not marked noinstr.
+
+Fix by passing the physical address to kvm_s390_enter_exit_sie() as
+parameter, so it can be evaluated with instrumentation.
+
+The wrapper is now useless and can be removed, since __sie64a() is now
+called directly.
+
+Fixes: 57d88f02eb44 ("KVM: s390: Rework guest entry logic")
 Cc: stable@vger.kernel.org
-Co-developed-by: Nikolai Kalinin <nikolai@kalinidze.me>
-Signed-off-by: Nikolai Kalinin <nikolai@kalinidze.me>
-Signed-off-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261120-b4-mlx5-klm-v2-1-5b37ace483ff@dfb.sh>
-[ sashal: Replaced the unavailable DIV_ROUND_UP_POW2() macro with equivalent overflow-safe arithmetic. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/vdpa/mlx5/core/mlx5_vdpa.h |  2 +-
- drivers/vdpa/mlx5/core/mr.c        | 19 ++++++++++++++++---
- 2 files changed, 17 insertions(+), 4 deletions(-)
+Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
+Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
 
-diff --git a/drivers/vdpa/mlx5/core/mlx5_vdpa.h b/drivers/vdpa/mlx5/core/mlx5_vdpa.h
-index 9727b4352c40b..2615a367c3b5e 100644
---- a/drivers/vdpa/mlx5/core/mlx5_vdpa.h
-+++ b/drivers/vdpa/mlx5/core/mlx5_vdpa.h
-@@ -32,7 +32,7 @@ struct mlx5_vdpa_mr {
- 	/* list of direct MRs descendants of this indirect mr */
- 	struct list_head head;
- 	unsigned long num_directs;
--	unsigned long num_klms;
-+	u64 num_klms;
- 	/* state of dvq mr */
- 	bool initialized;
+diff --git a/arch/s390/include/asm/kvm_host_s390.h b/arch/s390/include/asm/kvm_host_s390.h
+index f7802600b3fb..c439bea102b1 100644
+--- a/arch/s390/include/asm/kvm_host_s390.h
++++ b/arch/s390/include/asm/kvm_host_s390.h
+@@ -696,17 +696,12 @@ void kvm_arch_crypto_set_masks(struct kvm *kvm, unsigned long *apm,
+ int __sie64a(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *sie_block, u64 *rsa,
+ 	     unsigned long gasce);
  
-diff --git a/drivers/vdpa/mlx5/core/mr.c b/drivers/vdpa/mlx5/core/mr.c
-index 2c0e3ae87476a..7e109b2ca626d 100644
---- a/drivers/vdpa/mlx5/core/mr.c
-+++ b/drivers/vdpa/mlx5/core/mr.c
-@@ -182,6 +182,9 @@ static int klm_byte_size(int nklms)
- 	return 16 * ALIGN(nklms, 4);
+-static inline int sie64a(struct kvm_s390_sie_block *sie_block, u64 *rsa, unsigned long gasce)
+-{
+-	return __sie64a(virt_to_phys(sie_block), sie_block, rsa, gasce);
+-}
+-
+ extern char sie_exit;
+ 
+ bool kvm_s390_pv_is_protected(struct kvm *kvm);
+ bool kvm_s390_pv_cpu_is_protected(struct kvm_vcpu *vcpu);
+ 
+-extern int kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
++extern int kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *scb,
+ 				   u64 *gprs, unsigned long gasce);
+ 
+ extern int kvm_s390_gisc_register(struct kvm *kvm, u32 gisc);
+diff --git a/arch/s390/kvm/s390/s390.c b/arch/s390/kvm/s390/s390.c
+index 264db39ad271..b62344cdd0cb 100644
+--- a/arch/s390/kvm/s390/s390.c
++++ b/arch/s390/kvm/s390/s390.c
+@@ -4749,7 +4749,7 @@ static int vcpu_post_run(struct kvm_vcpu *vcpu, int sie_return)
+ 	return vcpu_post_run_handle_fault(vcpu);
  }
  
-+#define MLX5_VDPA_MAX_KLMS_INLEN \
-+	ALIGN_DOWN((INT_MAX - MLX5_ST_SZ_BYTES(create_mkey_in)) / 16, 4)
-+
- static int create_indirect_key(struct mlx5_vdpa_dev *mvdev, struct mlx5_vdpa_mr *mr)
+-int noinstr kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
++int noinstr kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *scb,
+ 				    u64 *gprs, unsigned long gasce)
  {
- 	int inlen;
-@@ -370,9 +373,13 @@ static int create_user_mr(struct mlx5_vdpa_dev *mvdev, struct vhost_iotlb *iotlb
- 	u64 ps = U64_MAX;
- 	u64 pe = U64_MAX;
- 	u64 start = 0;
-+	u64 klm_limit;
- 	int err = 0;
--	int nnuls;
-+	u64 nnuls;
+ 	int ret;
+@@ -4761,7 +4761,7 @@ int noinstr kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
+ 	 * tracing that entry to the guest will enable host IRQs, and exit from
+ 	 * the guest will disable host IRQs.
+ 	 */
+-	ret = sie64a(scb, gprs, gasce);
++	ret = __sie64a(sie_block_phys, scb, gprs, gasce);
  
-+	klm_limit = min_t(u64, BIT_ULL(MLX5_CAP_GEN(mvdev->mdev, log_max_klm_list_size)),
-+			  MLX5_VDPA_MAX_KLMS_INLEN);
-+	mr->num_klms = 0;
- 	INIT_LIST_HEAD(&mr->head);
- 	for (map = vhost_iotlb_itree_first(iotlb, start, last); map;
- 	     map = vhost_iotlb_itree_next(map, start, last)) {
-@@ -385,8 +392,7 @@ static int create_user_mr(struct mlx5_vdpa_dev *mvdev, struct vhost_iotlb *iotlb
- 					/* We have a hole in the map. Check how
- 					 * many null keys are required to fill it.
- 					 */
--					nnuls = MLX5_DIV_ROUND_UP_POW2(map->start - pe,
--								       LOG_MAX_KLM_SIZE);
-+					nnuls = (map->start - pe - 1) / MAX_KLM_SIZE + 1;
- 					mr->num_klms += nnuls;
- 				}
- 				err = add_direct_chain(mvdev, ps, pe - ps, pperm, iotlb);
-@@ -402,6 +408,13 @@ static int create_user_mr(struct mlx5_vdpa_dev *mvdev, struct vhost_iotlb *iotlb
- 	if (err)
- 		goto err_chain;
+ 	guest_state_exit_irqoff();
  
-+	if (mr->num_klms > klm_limit) {
-+		mlx5_vdpa_warn(mvdev, "map needs %llu KLMs, limit is %llu\n",
-+			       mr->num_klms, klm_limit);
-+		err = -E2BIG;
-+		goto err_chain;
-+	}
-+
- 	/* Create the memory key that defines the guests's address space. This
- 	 * memory key refers to the direct keys that contain the MTT
- 	 * translations
--- 
-2.53.0
+@@ -4811,7 +4811,8 @@ xfer_to_guest_mode_check:
+ 		guest_timing_enter_irqoff();
+ 		__disable_cpu_timer_accounting(vcpu);
+ 
+-		sie_return = kvm_s390_enter_exit_sie(vcpu->arch.sie_block,
++		sie_return = kvm_s390_enter_exit_sie(virt_to_phys(vcpu->arch.sie_block),
++						     vcpu->arch.sie_block,
+ 						     vcpu->run->s.regs.gprs,
+ 						     vcpu->arch.gmap->asce.val);
+ 
+diff --git a/arch/s390/kvm/s390/vsie.c b/arch/s390/kvm/s390/vsie.c
+index 426724830c58..552046ee04d0 100644
+--- a/arch/s390/kvm/s390/vsie.c
++++ b/arch/s390/kvm/s390/vsie.c
+@@ -1217,7 +1217,8 @@ xfer_to_guest_mode_check:
+ 			goto xfer_to_guest_mode_check;
+ 		}
+ 		guest_timing_enter_irqoff();
+-		sie_return = kvm_s390_enter_exit_sie(scb_s, vcpu->run->s.regs.gprs, sg->asce.val);
++		sie_return = kvm_s390_enter_exit_sie(virt_to_phys(scb_s), scb_s,
++						     vcpu->run->s.regs.gprs, sg->asce.val);
+ 		guest_timing_exit_irqoff();
+ 		local_irq_enable();
+ 	}
 
