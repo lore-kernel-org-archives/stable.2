@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797796976;
-	b=GReXU7NlmY1n8Z+5dbIlqKL1tcdZxVfqIOU8E7rAJkqLthIn0ydEWkF6XZNpKN52L93c
-	 BLiCwb5vA0NSeOdA0EvxI3fuibDciqStFp9W9axvU0wYK4Rbl5xE1FffNUxes+Q35Riw0
-	 UTXm+3YiaqVGxCKbNBR5UIaTjwpLkX706dtRSxiCcl6MyB3LPr01gVrWp38wIaJ1qvUGR
-	 23KmmnX2+RbBjsgIDqL/kl1W4p1r81hNl+5HjCgxClfKOpDMlNFujusuTzDgC6gONCUTo
-	 +N4ruUpMfDkH+h1gSZP7D7gE01gKQQP5DKOo6q3Ah/gOm6Ns8SXsT8r368wscoQfJzg==
+	t=1797796978;
+	b=cfyamvrD6M/dNj6nyGMn0uvGgeUw3p4RDfIq5gLyNvdJsdMY7WssKZaif+/wlJqRD1bw
+	 FaUV9N185xOBmyEFPGPwXZuP23jT7+SDbKUCgD5EldOP8XXKsE7YB7Je9YrDyWjsO2Xpz
+	 8UY4tjTSN3dazCFQXwnFe7CwWGnq3YjDoPvUYbZwIhPOBh32S7V+QZoRCcchUVSf4ZM9y
+	 XusZYIXMfrtukVndADS8RUQSp3+IWg4IK9hu7Q/Cy0yrOuoAIwxHJWjhaxzn5RQrVUBSI
+	 yeOaf2uYaD0j2pL5emvRnR8xbHQK9qy9TlUxBj/n1wxtsh2fQYgOZ99i6khScGmWupA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797796976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797796978;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LRnpA7n/Cs+z5OBf/m7hcU+mG+OjfFkUhl3GZxRqZ/w=;
-	b=sHumO0I+B+8jFmh7sccrBHCuQA8XF2MMMBwZlywdlWNF1humfIgmslYFZY2BChcjpx+Q
-	 H068cME63jPyooFpBHFIOe4bz3l8Q5XQsuOQSJvDylsWQ4Bmx2X6Wi7gXtB/uQ/qRU7Wz
-	 WT3StC8gnwrRHPCoe0Kj5qsOhJHd3ns6ry/i/xv2m/tniveRlIM9qSiu1hp+vHNKXWkvl
-	 wXgjHKv+E2GUN85tUQRCaj3VT1A5T4LvS6/Mg1wwgTIsWqluZdUkPvRNJBt0VoyjDrQ88
-	 RHF1f9kyry1TN90jtQ0T6ftt+RaouQWz+vmxqK/I91v0oad+GQ83z2UXr851NmamHmA==
+	bh=BMiEpba/E+C8Xpq72TOwJfiY+oXdmcbNOtZytWwHlEM=;
+	b=5LNsTbPT/m35ONg07LZhfclA7Mh5VGoZkYYpJsoXIwRZANClLiLnfqYKE3G9ZzIpf206
+	 d3//wQQAK3gOiFx380F7X6neQtnM22MxBKoCCPr1DP2srzv5ge8pA6MCarxRL9GWbbdky
+	 NU9zMpuoPOx8I0hKHwZOaokdg12OsCLV6T/3Lz4fn0t/OSXO2lWJ91WQ9NAWI+7Cz9wD6
+	 Nlxfi37W+/5rTm44RatgF/WU7LnWISxgBza20wpcIgHZ1K1lLwnZuUcaso4PbjWol5weA
+	 5aNsJVwAiCFBWM7RUTFQp0nr1LgDLGWCiRBpyFhbL0Ld+sUurnYDnF9cRuzTzjhp7pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lzWoPtDQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uHe+IGuf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD56606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:02:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB18606A32F
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:02:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lzWoPtDQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D1D1F000D9;
-	Sun, 20 Dec 2026 20:02:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uHe+IGuf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE3961F000D9;
+	Sun, 20 Dec 2026 20:02:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797796975;
-	bh=LRnpA7n/Cs+z5OBf/m7hcU+mG+OjfFkUhl3GZxRqZ/w=;
+	s=korg; t=1797796978;
+	bh=BMiEpba/E+C8Xpq72TOwJfiY+oXdmcbNOtZytWwHlEM=;
 	h=Subject:To:Cc:From:Date;
-	b=lzWoPtDQf0lqgXqrFmDKM/AIvOfKaFxqQMamaTep1o4q5mkifdmNT96Z8MoAaS6BX
-	 bmxlDyTpMM7lDTbhTGet7lmB/crW+I4/KBM51YKazhgQPfPxUXDdF7KKWgTzSjK2aM
-	 OCYLu91m+3uyz6abHMRhcdki5umVNnq9Pgj6ltx4=
-Subject: FAILED: patch "[PATCH] KVM: arm64: Fix THP block mapping when the PMD level is" failed to apply to 6.18-stable tree
+	b=uHe+IGufIRAjUCe8ETFefE20E8SPwqhRwcnnlDaa6aJr20tXrdJzLMICVznmtPaLy
+	 Zt8BxyuvPY7IA3PfNjI+QSETP1wnbR91yMqm4O8EyFRyHuWqO1nbD37Gzwcau9UOak
+	 JwHRvXfMpNBDUBJHOZWlCjKOh2l8VL8If6E5SZEM=
+Subject: FAILED: patch "[PATCH] KVM: arm64: Fix THP block mapping when the PMD level is" failed to apply to 6.12-stable tree
 To: fuad.tabba@linux.dev,maz@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 20:55:24 +0100
-Message-ID: <2026122024-relative-thorn-7ac6@gregkh>
+Date: Sun, 20 Dec 2026 20:55:25 +0100
+Message-ID: <2026122025-carving-epidural-2c27@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x fb92b5981ae3c0c2ecea37c234c73d821cfff005
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122024-relative-thorn-7ac6@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122025-carving-epidural-2c27@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 thanks,
 
