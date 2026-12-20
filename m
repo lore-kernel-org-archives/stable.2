@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797747018;
-	b=XWgnHdhcQ53lNm7DS44fcknXNbfGnhE+4GbhsVnMPKx2x2R2Oa9bxjaiFJLH2KzIEQ9X
-	 OsIDEMytpuH6kOpKGi/E9HUQfLUsgNFfVZn7kMNAB5+lon9Tq7PNdrejpiJj1TtqQtXMa
-	 KamdRXgaHdOQ8GCtrJ1qrDG7mkdY5yburZ6NQZZ9/HfcAK1Y6tLx1SzKZbXLS4tbKsRE5
-	 42TohWVSsjAPSdJP0abDxE4D/LQlePNtpiiaytgAC9PCTqIe1uHMPm00BWnKqe0YppKkp
-	 wMvqIJShqt1qJnJZh0z5+DNbGolVs19/zRV3d7msRCUgsZnm5dVKixG+nsKo0NmxMeg==
+	t=1797747038;
+	b=Btwe5lrBJzGm+r3vDrGWp6LXILEaHy7VlVo2OGiUzzwCp2uqSJOrHHc61I+ehZL8ISLa
+	 9FttcWaO4HUpeEDHW8Yu5Avi2+jt9xNuFHlVFHmxm3sQz2grHOpdl3PxMbL66IFrwYQuM
+	 qyEVVLqd/6o+mmcsUuT5M4OymnYSjDeuMT0PMGFTKGRZ48J4727oOLq0f/ue8yUmf6cFU
+	 OZTsJFTxvDwZ/mbsLjJNp7g4QZmvxa9pCaAmlmUR1LBEls3k428NdLzouDrkqEscQWR0R
+	 E6RZXjm+NBKutpmA/BIlSd3kvNyc0gVLbEgBuxYa6d0fqshhwlG85CVr9LAGl7L8KeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797747018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797747038;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lNiCbwC89Rua1IZZA7KEpyKUqMpWF1W4UeVyr8C5bpI=;
-	b=pY2tMm3dk8omtczaqptCebMVF22N71pZ5FDDfGNpfx87B3aZcHZgpxr5UeZrAVY5z6JO
-	 3TALz4pyTzyGCjubh21s05+3oeVjuRerP5l69bS7CQUs79SU/A5Ap4zRvmugAhWKYmRy2
-	 oiX6YT3ywzTl88EXEL+OJjGyyy4Gu/PleY9NTBmk3jQ0NiYX+POggrXBYO83BLoZLiLy2
-	 dWThRV1TOgATf+Xeyf1qHC4UA9CZZLfufrE8ZikFqxquCR03xphjHnGKcGpG60R5g69vH
-	 0ePzDyHiSNx1GFKIX3tKmXT4/rbilRzIcYk1HP6rI47jlRTJMgDxrWhCCC5Avo6tABw==
+	bh=UjrdH9VLde1k5hqXpoeym2V/xTa5UIqFrvVRCReOy8M=;
+	b=NBQ7CvxJ5PZ8ckMpjTKTtB4ZqkpGfWP5QmDzR9kug1PS+IOsfDEtu7anSutxPYWPRz3E
+	 xQGY/rd+zclY0aubdxpmWizoTDAGyNB8i1j5QXaMD2KC8JfNUifN0AjhGS6mrL96c4RDj
+	 zwCLwmDJNfvI+ZysmJinUeW9Dy96jxwwt074qD/rElC8TD0+ym4lz3jAElWJRyaSsZFY1
+	 FhK/CM1g1DNA1AE/LCHvLRZ2gmMT672eHTxJnN5RQaBEPS5L5+kch95kAX5j89Kp7HrLW
+	 Yi4W3W4xLv2iR9S7lbhYWq9SHp3cExYP4jnIH4g9fZr+TlP0yTSTOPm5p35cJbH53fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XUmKJsM3;
-	arc=none smtp.remote-ip=115.124.28.145
-Received: from out28-145.mail.aliyun.com (out28-145.mail.aliyun.com [115.124.28.145])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dADojtEM;
+	arc=none smtp.remote-ip=115.124.28.76
+Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97D8606A31A;
-	Sun, 20 Dec 2026 06:10:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C97D8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9D3606A31A;
+	Sun, 20 Dec 2026 06:10:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D9D3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XUmKJsM3
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=dADojtEM
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797747014; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=lNiCbwC89Rua1IZZA7KEpyKUqMpWF1W4UeVyr8C5bpI=;
-	b=XUmKJsM3DfZyxrz1g8KKf9VE1GQVHbcE0CiL6hgOMI+sIcRPb6p7rdSZqEdgOp6RdlVhKO1bRpbKhSAribg5QIohHUPGpdaPEEZ9I3WunKRo8ADHDHLOR7lVbX52lAQd/bZfJ5Vv62xENUTTFigg/EbT7HtKHGUutl+kD5fLOk0=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0872124|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0048588-0.00255145-0.99259;FP=16885036914643053810|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033071069091;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kS-me8o_1797747012;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kS-me8o_1797747012 cluster:ay29)
+	t=1797747028; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=UjrdH9VLde1k5hqXpoeym2V/xTa5UIqFrvVRCReOy8M=;
+	b=dADojtEMijLLPVkFZk8k9cPi6CBMGJB4hDPfXx3xJ3RxaHSOm+lI47KNYTCdGNSEOP4IILr2gAmdoaKlQWbuyPU7ln2nte3oIucVXV7UqJ15u1AS9egciph2mV5eot6NJSZZ9XgeJkqBuVlUure+HtgmzjtWFs+BIuDRUxEdZ9M=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08187443|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00180625-0.00112855-0.997065;FP=11483611309053454577|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kRxSCfx_1797747026;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRxSCfx_1797747026 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 14:10:13 +0800
+          Sun, 20 Dec 2026 14:10:27 +0800
 From: Liu Chao <liuc63@xiaopeng.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
+To: Jean-Marie Verdun <verdun@hpe.com>,
+	Nick Hawkins <nick.hawkins@hpe.com>,
+	Andi Shyti <andi.shyti@kernel.org>
 Cc: Liu Chao <liuc63@xiaopeng.com>,
 	Lin Qiaojie <linqj@xiaopeng.com>,
-	linux-watchdog@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] watchdog: pcwd_pci: do not report a timeleft the card never sent
-Date: Sun, 20 Dec 2026 14:10:12 +0800
-Message-ID: <20261220061012.1702953-1-liuc63@xiaopeng.com>
+Subject: [PATCH] i2c: gxp: drop the transfer state when the engine times out
+Date: Sun, 20 Dec 2026 14:10:26 +0800
+Message-ID: <20261220061026.1705041-1-liuc63@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -65,42 +66,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pcipcwd_get_timeleft() builds the remaining time of the watchdog from the
-two bytes returned by the card:
+When the completion times out the driver returns straight to the
+caller, leaving the message and buffer pointers in place together with a
+state that still says a transfer is running.  The interrupt handler keeps
+using those pointers, so a late completion writes into memory the caller
+has already released.
 
-    send_command(CMD_READ_WATCHDOG_TIMEOUT, &msb, &lsb);
+Clear the state and the event register on timeout.
 
-    *time_left = (msb << 8) + lsb;
-
-send_command() only fills in those bytes when the card answers and returns
-zero when it does not. The return value is ignored here, so the caller is
-handed a value built from two uninitialised stack variables.
-
-Fail the request when the card did not answer, the way the temperature
-helper reports a device that cannot be read.
-
-Fixes: 58b519f3e5e4 ("[WATCHDOG] add WDIOC_GETTIMELEFT ioctl")
+Fixes: 4a55ed6f89f5a877a39b7d06620457f0c4913c42 ("i2c: Add GXP SoC I2C Controller")
 Cc: stable@vger.kernel.org
+
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 ---
- drivers/watchdog/pcwd_pci.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/i2c/busses/i2c-gxp.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/watchdog/pcwd_pci.c b/drivers/watchdog/pcwd_pci.c
-index a489b426f2ba..451ccac5289c 100644
---- a/drivers/watchdog/pcwd_pci.c
-+++ b/drivers/watchdog/pcwd_pci.c
-@@ -417,7 +417,8 @@ static int pcipcwd_get_timeleft(int *time_left)
+diff --git a/drivers/i2c/busses/i2c-gxp.c b/drivers/i2c/busses/i2c-gxp.c
+index 6a5cef7e4383..a1b57ad9be7b 100644
+--- a/drivers/i2c/busses/i2c-gxp.c
++++ b/drivers/i2c/busses/i2c-gxp.c
+@@ -126,8 +126,14 @@ static int gxp_i2c_master_xfer(struct i2c_adapter *adapter,
+ 	time_left = wait_for_completion_timeout(&drvdata->completion,
+ 						adapter->timeout);
+ 	ret = num - drvdata->msgs_remaining;
+-	if (time_left == 0)
++	if (time_left == 0) {
++		writew(MASTER_EVT_CLR, drvdata->base + GXP_I2CMCMD);
++		drvdata->state = GXP_I2C_IDLE;
++		drvdata->curr_msg = NULL;
++		drvdata->buf = NULL;
++		drvdata->buf_remaining = 0;
+ 		return -ETIMEDOUT;
++	}
  
- 	/* Read the time that's left before rebooting */
- 	/* Note: if the board is not yet armed then we will read 0xFFFF */
--	send_command(CMD_READ_WATCHDOG_TIMEOUT, &msb, &lsb);
-+	if (!send_command(CMD_READ_WATCHDOG_TIMEOUT, &msb, &lsb))
-+		return -EIO;
- 
- 	*time_left = (msb << 8) + lsb;
- 
+ 	if (drvdata->state == GXP_I2C_ADDR_NACK)
+ 		return -ENXIO;
 -- 
 2.50.1
 
