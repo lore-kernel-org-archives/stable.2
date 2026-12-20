@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797796424;
-	b=G5VD2815YE5wuDw8nfiiN3aTDb2lKqARtm1O7mBDD19rnjytrnL8QcN0G9BYy7W/jdfB
-	 XzlXIWPM1/T0VXvRC5M/ufyb0bZG5Iwu8SYlOK/itYUfTiA8jcU237/EdNCb6gXLTvtx6
-	 R1+jePQz0HA5WVYJD/tbrP33KJHa5kwanDtplxGjB22LIkghTsRMMYwMsmCpZYU7oZQhh
-	 2IG4q0iIICVi8HiKY+qaQDbyprCXMyTKrlR86Z0Awz2nPzxdLK+oGFvGu3PmSjNFMnt8w
-	 f6D5QDo7H8omrCX83XmdXxUDH3t33MduFhaxPJLr/5Uw7heE3mgoc1GygOt8VWZruFQ==
+	t=1797796427;
+	b=Yb9oZ2itEjX2ei9AGoVgrIE63pCvuROWknY5nLEOiH/YmkKQoPqrz/il2eI2sdoLTsqv
+	 bmNaEURipaB9eHgWr4fkyvO+LvvGcKXr3OgtK29GvQ1P/n2Ny2f9WdaZ8RsUAulRRP0NY
+	 nCNxuWknv3lZ0Rrb02BwjXYdbJsA18W7HcdDmTZ+AVvZy6rfX2ROqiwn0tDXEYL+gcefN
+	 kWobwcrglVfKXQF9wBvmz/IVvYzNUqcWWX8wNXuly6PsZ+NEJvy/Slw4YksvBDz3fv/st
+	 PadQJ+WRxfXy7f1NXFfGYpOW3FXnL6b73YMd9yxB8h31IIahfqsWXvWiYN9DxRvMBog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797796424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797796427;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TNgFjvuUy/2XUpOdJSPEX02uDNLxPiCeStEl+rmnPQA=;
-	b=O0M3iEQJ1hBEWErIYQpr5FinuxfX9h0/WTsykY3gJ156erKU3uIWcFRT+5WJLm7jMEUY
-	 w8lyV5zE1xsMFc4hAJ3Tqq21Y3EWGMFLsgjzJNIvv3PgMwmXSCHcF5wKVukfrVfGD60iU
-	 i3NKCoPEpyRfTiMZKGAlrGsIE+3msHM38AJGY+bsCg2Le1BESaXPBNu9VshQJv3boPECs
-	 M6wOGm8jB7oxvzqwL/OE/S+lxxRpiSsuarrPkLNWgoSg8CpfpyOIJBO0Fqb2ubjnNXhQr
-	 /ENOjuCRcJlk1AI2O6zVPeBE4cr/UMkoZGLJmBwSYR8PXUJsQAkIHr3QuV4qfU0SXpg==
+	bh=gD/kc7g74pWFRzd9J5XHNHQJknBzTxj4lKcZEdQqBEE=;
+	b=AgBjIHUc7cPSVuiuGGdY5AjmTfk/WD/1x2f7L/pl54RLYnNWEV/ILLw70U1hQ4gXhMwQ
+	 JFFL6oMlmiooIpgYT17yhNDMgsLLbH2EanP39F2dV/DW0qdWtrbeILko84Umq+dl0+qf6
+	 WG9vVXHl6j+qG+cMDjqq7iWPw5yTsJPG5KngbR7iX7Fh2QrqsGqvcBRGqffgrFI/Kwqzx
+	 isbtchsQbs2Tc1Y8ETNSKDwiR5icmDxYRlsydqyxC9K57lgN5M5yKKosMsonzRwb6kZmz
+	 eGpanD2YyE9jhcKv0HVN3K6uoTiUC1PqJxsJ5ZjPiMofenf5qtBtg1zZPvMDaeNC5CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rmRgHrkv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QlJF9nH+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B70606A33C
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11992606A332
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 19:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rmRgHrkv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A711F000DA;
-	Sun, 20 Dec 2026 19:53:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QlJF9nH+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0EA1F000E7;
+	Sun, 20 Dec 2026 19:53:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797796424;
-	bh=TNgFjvuUy/2XUpOdJSPEX02uDNLxPiCeStEl+rmnPQA=;
+	s=korg; t=1797796426;
+	bh=gD/kc7g74pWFRzd9J5XHNHQJknBzTxj4lKcZEdQqBEE=;
 	h=Subject:To:Cc:From:Date;
-	b=rmRgHrkvO8OAosRYn401XcxQo0LAo+6eS+R9cUOeXsSt4YxFdkxGMPn/thgeMsfY4
-	 Bx49X4DbsqinIv1sHTcuWTq1aT1RW3n9875ObdkSVBk2Map9A/WLncNdb4BFxxC4aH
-	 Cy9YiY4JcdY63mSAfdnMPLDaWjlUDwXGBV1NwNfY=
-Subject: FAILED: patch "[PATCH] KVM: x86/mmu: Allocate shadow paging metadata under" failed to apply to 6.1-stable tree
-To: seanjc@google.com,fane@google.com,hareh4ru@gmail.com,mason@kernel.org,pbonzini@redhat.com
+	b=QlJF9nH+/Ketsjz7kztqqJRe8C8kqPhnnquCqhcGWSH9mg7CYQOc+J5phAHaMD9s1
+	 pHDsTrf75obS5uCNQciX28aSx0rgt8e8jPaXMLqyXZqhIXuZuxNxLAXGavkYj/lxQs
+	 rmgLpk3ucQO/tYHQS1/30aBoLqOz1IoTlMbdjMlI=
+Subject: FAILED: patch "[PATCH] KVM: x86: Compute the LVTT mask on-demand" failed to apply to 6.12-stable tree
+To: seanjc@google.com,pbonzini@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 20:50:23 +0100
-Message-ID: <2026122023-mammal-crisply-241f@gregkh>
+Date: Sun, 20 Dec 2026 20:51:05 +0100
+Message-ID: <2026122005-graveness-scabby-76d4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x b8d5fa9aed0d2d1f497331b827e0ce9f33436401
+git cherry-pick -x 534811e91ece8f5a7b75d59e9a48a96426c45b6a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122023-mammal-crisply-241f@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122005-graveness-scabby-76d4@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 thanks,
 
@@ -75,166 +75,100 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From b8d5fa9aed0d2d1f497331b827e0ce9f33436401 Mon Sep 17 00:00:00 2001
+From 534811e91ece8f5a7b75d59e9a48a96426c45b6a Mon Sep 17 00:00:00 2001
 From: Sean Christopherson <seanjc@google.com>
-Date: Mon, 7 Dec 2026 16:05:37 -0800
-Subject: [PATCH] KVM: x86/mmu: Allocate shadow paging metadata under
- slots_lock, not slots_arch_lock
+Date: Wed, 16 Dec 2026 07:44:50 -0800
+Subject: [PATCH] KVM: x86: Compute the LVTT mask on-demand
 
-Protect on-demand shadow paging metadata allocations, e.g. for rmaps and
-write tracking, with slots_lock, not slots_arch_lock.  Guarding the overall
-slots and individual slot metadata with separate locks is fundamentally
-flawed, as it allows for a race where KVM can allocate metadata for the
-inactive slots.  KVM has papered over that flaw since the very beginning
-(of support for on-demand metadata allocation), by copying the metadata
-from the inactive slot to the new, active slot.
+Compute the mask of legal bits for the LVTT (APIC Timer) on-demand instead
+of generating and caching the mask in response to guest CPUID changes.  If
+userspace sets CPUID multiple times, first with TSC_DEADLINE enabled and
+then without CPUID.0x1 at all, then KVM will incorrectly leave bit 18 set
+in the LVTT mask.
 
-However, eventual consistency doesn't suffice, as readers can see and use
-the active slots in the window between setting shadow_root_allocated (or
-external_write_tracking_enabled) and copying the metadata to the active
-slot.  If that happens, KVM will hit a NULL pointer dereference due to the
-metadata being invalid.  E.g. if the race is hit by a page fault handler:
+Note!  Dropping bit 18 when TSC_DEADLINE isn't supported is subtly required
+for architectural correctness on both Intel and AMD, as the timer mode is
+controlled *only* by bit 17 when TSC_DEADLINE isn't supported.  Per the SDM:
 
-  BUG: unable to handle page fault for address: 0000000000007000
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  PGD 11ecfe067 P4D 12118c067 PUD 12118d067 PMD 0
-  Oops: Oops: 0000 [#1] SMP
-  CPU: 2 UID: 1000 PID: 1069 Comm: null_rmap Not tainted 7.3.0-rc7-5a9bd5177c75d-x86_pre_alloc_meta-lock #5 PREEMPTLAZY
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
-  RIP: 0010:kvm_gfn_is_write_tracked+0x37/0x230 [kvm]
-  Call Trace:
-   <TASK>
-   mmu_try_to_unsync_pages+0x2b/0x3f0 [kvm]
-   make_spte+0x377/0x570 [kvm]
-   kvm_tdp_mmu_map+0x65a/0xa60 [kvm]
-   kvm_tdp_page_fault+0x12f/0x170 [kvm]
-   kvm_mmu_do_page_fault+0x102/0x200 [kvm]
-   kvm_mmu_page_fault+0x84/0x910 [kvm]
-   vt_handle_exit+0x1e/0x50 [kvm_intel]
-   kvm_arch_vcpu_ioctl_run+0x1891/0x23a0 [kvm]
-   kvm_vcpu_ioctl+0x2d4/0xa30 [kvm]
-   __x64_sys_ioctl+0x90/0xd0
-   do_syscall_64+0xc8/0x600
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   </TASK>
+  If CPUID.01H:ECX.TSC_DEADLINE[24] = 0, the mode is determined by bit 17
+  of the register.
 
-Or in the case of external write tracking, as spelled out by Chris:
+and the APM:
 
-        KVMGT                   memslot update        vCPU
-        =====                   ==============        ====
-        srcu_read_lock()
-        old = gfn_to_memslot()
-                                activate new
-                                drop slots_arch_lock
-                                synchronize_srcu()
-                                                      take slots_arch_lock
-                                                      allocate new's rmaps
-                                                      set the flag
-        write_lock(&kvm->mmu_lock)
-        kvm_mmu_slot_gfn_write_protect(old)
-          the flag is set
-          rmap_write_protect(&old->arch.rmap[0][idx])
+  The timer can operate in two modes, periodic and one-shot, under the
+  control of bit 17 (Timer Mode) in APIC Timer Local Vector Table Register.
 
-Simply ignoring the missing pointers is not an option, as that would lead
-to all manner of impossible-to-predict behavior.
-
-Forcing page faults to retry, e.g. by bumping the MMU invalidation sequence
-counter, would address the most obvious problem, but wouldn't be a complete
-fix as there multiple paths that query write-tracking without any guards
-beyond holding kvm->srcu (because that is supposed to be _the_ guard).
-
-The only remotely viable alternatively would be copy metadata from the
-inactive slot to the active slot, but that would pile on more complexity
-and hacks, and would require bleeding information across the core memslot
-routines and x86 shadow paging logic.
-
-Lastly, using slots_lock will allow KVM to drops slots_arch_lock entirely.
-
-Fixes: d501f747ef5c ("KVM: x86/mmu: Lazily allocate memslot rmaps")
-Fixes: deae4a10f166 ("KVM: x86: only allocate gfn_track when necessary")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Reported-by: Kyeongmin Kim <hareh4ru@gmail.com>
-Reported-by: Chris Mason <mason@kernel.org>
+Fixes: a3e06bbe8445 ("KVM: emulate lapic tsc deadline timer for guest")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261208000541.76134-3-seanjc@google.com
+Link: https://patch.msgid.link/20261216154456.93771-3-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 901b93b8a618..549cfea32681 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -2491,7 +2491,7 @@ static struct kvm_mmu_page *__kvm_mmu_get_shadow_page(struct kvm *kvm,
- 	/*
- 	 * No need for memory barriers, unlike in kvm_get_mmu_page_hash(), as
- 	 * mmu_page_hash must be set prior to creating the first shadow root,
--	 * i.e. reaching this point is fully serialized by slots_arch_lock.
-+	 * i.e. reaching this point is fully serialized by slots_lock.
- 	 */
- 	BUG_ON(!kvm->arch.mmu_page_hash);
- 	sp_list = &kvm->arch.mmu_page_hash[kvm_page_table_hashfn(gfn)];
-@@ -4146,13 +4146,19 @@ static int kvm_mmu_alloc_page_hash(struct kvm *kvm)
- 	return 0;
+diff --git a/arch/x86/kvm/cpuid.c b/arch/x86/kvm/cpuid.c
+index e267454b6c3d..7fc5e210d0d8 100644
+--- a/arch/x86/kvm/cpuid.c
++++ b/arch/x86/kvm/cpuid.c
+@@ -431,14 +431,8 @@ void kvm_vcpu_after_set_cpuid(struct kvm_vcpu *vcpu)
+ 	guest_cpu_cap_change(vcpu, X86_FEATURE_GBPAGES, allow_gbpages);
+ 
+ 	best = kvm_find_cpuid_entry(vcpu, 1);
+-	if (best && apic) {
+-		if (cpuid_entry_has(best, X86_FEATURE_TSC_DEADLINE_TIMER))
+-			apic->lapic_timer.timer_mode_mask = 3 << 17;
+-		else
+-			apic->lapic_timer.timer_mode_mask = 1 << 17;
+-
++	if (best && apic)
+ 		kvm_apic_set_version(vcpu);
+-	}
+ 
+ 	vcpu->arch.guest_supported_xcr0 = cpuid_get_supported_xcr0(vcpu);
+ 	vcpu->arch.guest_supported_xss = cpuid_get_supported_xss(vcpu);
+diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
+index 4040f76742fa..a9bd18002a81 100644
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -647,6 +647,12 @@ void kvm_apic_after_set_mcg_cap(struct kvm_vcpu *vcpu)
+ 	kvm_apic_set_version(vcpu);
  }
  
--static int mmu_first_shadow_root_alloc(struct kvm *kvm)
-+static int mmu_first_shadow_root_alloc(struct kvm_vcpu *vcpu)
- {
-+	struct kvm *kvm = vcpu->kvm;
- 	struct kvm_memslots *slots;
- 	struct kvm_memory_slot *slot;
- 	int r = 0, i, bkt;
- 
--	mutex_lock(&kvm->slots_arch_lock);
-+	kvm_vcpu_srcu_read_unlock(vcpu);
++static __always_inline unsigned int kvm_apic_get_lvtt_mode_mask(struct kvm_lapic *apic)
++{
++	return BIT(17) |
++	       (guest_cpu_cap_has(apic->vcpu, X86_FEATURE_TSC_DEADLINE_TIMER) ? BIT(18) : 0);
++}
 +
-+	lockdep_assert_once(!debug_lockdep_rcu_enabled() ||
-+			    !srcu_read_lock_held(&kvm->srcu));
-+
-+	mutex_lock(&kvm->slots_lock);
- 
- 	/* Recheck, under the lock, whether this is the first shadow root. */
- 	if (kvm_shadow_root_allocated(kvm))
-@@ -4200,7 +4206,8 @@ out_success:
- 	smp_store_release(&kvm->arch.shadow_root_allocated, true);
- 
- out_unlock:
--	mutex_unlock(&kvm->slots_arch_lock);
-+	mutex_unlock(&kvm->slots_lock);
-+	kvm_vcpu_srcu_read_lock(vcpu);
- 	return r;
- }
- 
-@@ -4397,7 +4404,7 @@ err_pml4:
- 
- int __kvm_mmu_prepare_shadow_root(struct kvm_vcpu *vcpu)
+ static const unsigned int apic_lvt_mask[KVM_APIC_MAX_NR_LVT_ENTRIES] = {
+ 	[LVT_TIMER] = LVT_MASK,      /* timer mode mask added at runtime */
+ 	[LVT_THERMAL_MONITOR] = LVT_MASK | APIC_MODE_MASK,
+@@ -1925,7 +1931,7 @@ static void kvm_lapic_reset_timer(struct kvm_lapic *apic)
+ static void apic_update_lvtt(struct kvm_lapic *apic)
  {
--	return mmu_first_shadow_root_alloc(vcpu->kvm);
-+	return mmu_first_shadow_root_alloc(vcpu);
- }
+ 	u32 timer_mode = kvm_lapic_get_reg(apic, APIC_LVTT) &
+-			apic->lapic_timer.timer_mode_mask;
++			 kvm_apic_get_lvtt_mode_mask(apic);
  
- static bool is_unsync_root(hpa_t root)
-diff --git a/arch/x86/kvm/mmu/page_track.c b/arch/x86/kvm/mmu/page_track.c
-index f12558dfcd81..29182fd3e69e 100644
---- a/arch/x86/kvm/mmu/page_track.c
-+++ b/arch/x86/kvm/mmu/page_track.c
-@@ -197,7 +197,7 @@ static int kvm_enable_external_write_tracking(struct kvm *kvm)
- 	if (kvm->arch.vm_type == KVM_X86_TDX_VM)
- 		return -EOPNOTSUPP;
- 
--	mutex_lock(&kvm->slots_arch_lock);
-+	mutex_lock(&kvm->slots_lock);
- 
- 	/*
- 	 * Check for *any* write tracking user (not just external users) under
-@@ -231,7 +231,7 @@ out_success:
- 	 */
- 	smp_store_release(&kvm->arch.external_write_tracking_enabled, true);
- out_unlock:
--	mutex_unlock(&kvm->slots_arch_lock);
-+	mutex_unlock(&kvm->slots_lock);
- 	return r;
- }
- 
+ 	if (apic->lapic_timer.timer_mode != timer_mode) {
+ 		if (apic_lvtt_tscdeadline(apic) != (timer_mode ==
+@@ -2559,7 +2565,7 @@ static int kvm_lapic_reg_write(struct kvm_lapic *apic, u32 reg, u32 val)
+ 	case APIC_LVTT:
+ 		if (!kvm_apic_sw_enabled(apic))
+ 			val |= APIC_LVT_MASKED;
+-		val &= (apic_lvt_mask[LVT_TIMER] | apic->lapic_timer.timer_mode_mask);
++		val &= (apic_lvt_mask[LVT_TIMER] | kvm_apic_get_lvtt_mode_mask(apic));
+ 		kvm_lapic_set_reg(apic, APIC_LVTT, val);
+ 		apic_update_lvtt(apic);
+ 		break;
+diff --git a/arch/x86/kvm/lapic.h b/arch/x86/kvm/lapic.h
+index db071d0b172d..c44764aa207f 100644
+--- a/arch/x86/kvm/lapic.h
++++ b/arch/x86/kvm/lapic.h
+@@ -84,7 +84,6 @@ struct kvm_timer {
+ 	s64 period; 				/* unit: ns */
+ 	ktime_t target_expiration;
+ 	u32 timer_mode;
+-	u32 timer_mode_mask;
+ 	u64 tscdeadline;
+ 	u64 expired_tscdeadline;
+ 	u32 timer_advance_ns;
 
