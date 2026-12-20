@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.248.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797769366;
-	b=j97nFJTBxC/i/T4A2Tz1NHT/Mf94C5IFic0FrqtAf60dYU2Kt6QmqUVJ3ztF/Pgw//Nb
-	 FBkDl/mbJ6QdNHFzjuPrKWcZdkCZgIgmxRzPnsmXGh5MjIL8O+nQyXft7yNDACXI9nHM7
-	 smjPt8dLpz2BBIvwxg8wxjdzsSvXwLtT/Q+yfVQYZQnC4YRiE9F0DHTONG25YeOz32sl0
-	 DkksTnyekk26uhqzDhX04NmSghJQcuNCDPpCcZjTW2UzbxVjeMhhv/GLQHYqLQUc7at+q
-	 9jiNPWkw5s0Jlv533X7ks6+4A6up2Fox+Kp7K0tlGjYmLWnv7WQT57tcFJ6BjTQof8A==
+	t=1797770401;
+	b=iVabqHaGvHS5G9wm1KpXb4rQui1jnWfmR+8BA4RZrY3WO1ZmK7eiZN9c23P9du+qUoxn
+	 MAaxoARV0J2HVytQvt2StxVM4XB246krv7QKRKerIzjUPoKVjoCR3MClmNQkvyddeNGp/
+	 4J2iatUzMWxbP7jy+yzA4I5X6I6m1Kbhw79hr/NI9Q3t3jYICpSXT4dJ5GpO5FIDgdE15
+	 61q9OiGkZbpJEZn1fmMP3QfZv6+OpNbNYV+C0XbnTy8OuFRvs8z2Id8IQ90Tf2AKa4lfp
+	 jGrmHr+dgLLOmQnjJf+TykEMGGAo0Ba54sNJ5JB+LeFYrwfroorwTWjos5DY6bmY96g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797769366;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=Cptf74hsCzLX7E8NJI9HFE9iCR60oTm1IPy4QUg4yr0=;
-	b=LwiihqluIoXZz4wPco9SwnWhbHDNWXDmfbZyP7cN9deRNzQP8iMujufP8DsJgEiZ9Yze
-	 FMlf56MA2yGB8dhXW7ty1sr6kqyBq5bN8EshVrbyKRcX4YqNA86n6qbpLaL1EL/1r4T70
-	 WUYzwGu7eyPQGGn0ueIlEVmE4YWwrhs1X+99f6QMHxS9LfWMWkvbfG3bRp7+Ty0UsWZR/
-	 XQjZUqO2ZtgAbNjo1QpzA7ky4junHLQegIxM73hybaVtMUyvNQTFxZFfzcXjVwuNRuNRn
-	 eEE9ox2e5YoqgvrJzgVaYTHI6X0cRJfOEV9JKQ3LWaT8f7ih0eTfdcL2cRWhZVD8Q/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797770401;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 X-gpg-fingerprint:X-gpg-key;
+	bh=At30RqpIgp5HHCLhwbE9lA804kXoID1uq+EFv2AO0g8=;
+	b=ZokVesbUljeDM8NQapMpiybdL4Kueh3A8EKIKEBcoAnIFYqEKT6HMxapGQSaOo9nkGoo
+	 OGtwTgbLA092pTkt/SHWeIFCFdLBo9IAh5Ctwc70QQPFJQ2GoN3DdK9IWE0oMjgPAvIdz
+	 idHNqVm0LGHmoVNHTSMdwIF6cuoKEFJM5DEavrFdnZrQKZBJ1QthKdsgChnSVNPebRWWB
+	 c5coyuf95nnmyLn4di06rQwAf4n/Hm6GH7/tdA0GLx4S/Z/5pNQTs76heGfdQGHzgsP7R
+	 w+vAb5NSvZMOAzSQKFWMNKWRKOIFwTr3TtTwZYr1H6/5dcm8IbILWILO8gR51rLADNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aM2R9okW;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=miggy.org;
+	spf=pass smtp.mailfrom=miggy.org;
+	dkim=pass header.d=miggy.org header.i=@miggy.org header.a=rsa-sha256 header.s=20170316 header.b=C3ZanXlf;
+	arc=none smtp.remote-ip=87.98.248.19
+Received: from river.fysh.org (river.fysh.org [87.98.248.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E78606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 12:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79E78606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3349B606A31A;
+	Sun, 20 Dec 2026 12:39:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3349B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=miggy.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=miggy.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aM2R9okW
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso148421f8f.0
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 04:22:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797769365; x=1798374165; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Cptf74hsCzLX7E8NJI9HFE9iCR60oTm1IPy4QUg4yr0=;
-        b=aM2R9okWgQVvAK6qPQJqXqIwDr99gLlDakDf5qjN+UVvZTOP/c7jMMhDoa9qj+8iQk
-         1MrvAR28z+5F3eGSZ5GJmMeajqYhtByTknp9bN/n9u35On7MkCat8IibkqTOtwKsEnzN
-         NxuR96UsvIBjS06luOKV5p0At/CmDJMR9e6agzFIwNg+L75qJymkIq68J4aMOSXZioY0
-         5udLzguk0yPmj7bLg14x2cn0OMkmK72cJ9lJVG88CWvbnwP8EA3Bm65Rwp58u0Tonaqq
-         OqrlY7yI046Ob5LNweWFDqqhR+w297Gklj8PFGvlRvgkN4P5fQk1vfCh6L/P8nm92EXR
-         k42w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797769365; x=1798374165;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Cptf74hsCzLX7E8NJI9HFE9iCR60oTm1IPy4QUg4yr0=;
-        b=HaV9KvnEsmFNMdlxRq1BOa8xYdvOD+S0c3RGSEFAH0oH3vv7jM+c+WtFLLXyf383EA
-         kvW8ccKqY4n6b/xlOXBWrPHBjlCsLmWhhmuH34lTHfOtKM6QHsiShJP0xEZ3PmbSjRa2
-         AJpf5Jmf9MRiZcPpYXkdm1rY5FXP4laQfnVWeFkDhbbbvuwpQpVtowaknGtt4vqNgaJo
-         XdrIVqEmCZPB/rz5c/dhcupF4uIoS2Qc5OWRothLV8kBBGsD7MMTtg0bTZ81XpSXzx2P
-         aQKvM8ZiJPiyKvhrLrUoA0E0NofyB4dPcI/MdDV5q1EmaOVXWMh+cAyYqUDbOf2wExNx
-         NOzQ==
-X-Forwarded-Encrypted: i=1; AL+hErFyX/G8784H0Dxe+2Mn4FDM0wNdQ/MLHmHoHiXn8TeQbIjOUnEXQDd4GB4EvUJw6Sabz3BUr18=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELvcvt5veoTroARomVgSgnhC2gf9RMDVfNP9C3Km2ybEr9H9B0
-	wGKrOAjJB1TbPU66n7zKbjBn48PbUbiKSX0NnM1+v5NNM971JrEd1oK0
-X-Gm-Gg: AZFdTZfkJmkTtzQv5aYpr5eWVxENtuwtiTW1GsvlHYx4EnNG9LuOzIfZXVC5F/SCVwb
-	I5Dj9lHjfCCoLxftz9lJDjzo9xqHBFeZsgePe04Sbg5NDfCHfh06cRRdU5aBt3E7YD5YdmBaGPR
-	qz4JIGbFz/BmnJ94gjJVbNONQhpvGjlkG2zHOIpB+7pejomfPmB9pEWdlBg2bJOBcrZBUd3BZv9
-	k+K7WyjyEMrDiUIaxKnoTBI7Ubb+qYzM77BTW6ozMXtg6f9XNHhFslzaNRe9Yh2Hnn6NRen9UST
-	NknrGMamfA/hw51BmXJKr9o2Omj9IMhkpls+56A60v8U28ksTPLznvunKIa8uDC6acomLOJfug2
-	9aI6aYBPxMF5CWAMT4Cfit6k5h7FVPBQUD70sqISw02yt82rDJUZoNoc+6U8CIvsj5id1GE5mRg
-	VxSHkuwDF9oQ5phD0ITdeft8sH4NddpItkAFJe0ouJHcewvI2vE9qiTDD3Jjaw5OzD/wqlROn2H
-	UerMxlVmzsRijmMYbeZj0vOhqErdj7RxTd5kbjz7AYvQS2uRKo70xUcsdQ0ywOrbQH6cEynH9ZO
-	H+nK8aZo3vd+bZDbQrAbplalsDaOXRKxVIXKLL+uWtutiSTrZmrMY2bJVMReST0Y9HoWNUtviJh
-	E6l5tuEe/xei5YrMPkDw=
-X-Received: by 2002:a05:600c:692:b0:4bc:38fc:8140 with SMTP id 5b1f17b1804b1-4bdaddce8fcmr77675975e9.2.1797769364803;
-        Sun, 20 Dec 2026 04:22:44 -0800 (PST)
-Received: from [192.168.100.235] ([154.182.98.151])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0354sm9900479f8f.41.2026.12.20.04.22.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:22:44 -0800 (PST)
-From: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Date: Sun, 20 Dec 2026 14:21:15 +0200
-Subject: [PATCH v7 01/10] iio: adc: at91_adc: skip unpopulated triggers on
- teardown
+	dkim=pass (1024-bit key, unprotected) header.d=miggy.org header.i=@miggy.org header.a=rsa-sha256 header.s=20170316 header.b=C3ZanXlf
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=miggy.org;
+	s=20170316; h=Content-Type:MIME-Version:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=At30RqpIgp5HHCLhwbE9lA804kXoID1uq+EFv2AO0g8=; b=C3ZanXlfuS8/Ln4xhykltNQP9T
+	wqMO74XkXBdn8G2x5S36LWMk9fKbzD+eyjyK7hqGFb0X05s+FvLysSNghMRNn0YWUh+Jcml74chrm
+	zEClggZFSCNbx7acq9FMb2K2TqY4XYajurjCYuCTDRg+0Khe9L3sX1XM5Em5oE1QqhQU=;
+Received: from athan by river.fysh.org with local (Exim 4.98.2 #2 (Debian))
+	(envelope-from <link@miggy.org>)
+	id 1xfGCc-00000000JJN-3oZR;
+	Sun, 20 Dec 2026 12:39:50 +0000
+Date: Sun, 20 Dec 2026 12:39:50 +0000
+From: Athanasius <link@miggy.org>
+To: linux-kernel <linux-kernel@vger.kernel.org>
+Cc: stable@vger.kernel.org
+Subject: 6.18.69 - ICMP ping often not working
+Message-ID: <ayfMlkuF8_AEwBTu@fysh.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,77 +61,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-at91-adc-v7-v7-1-9ef936d4e3d9@gmail.com>
-References: <20261220-at91-adc-v7-v7-0-9ef936d4e3d9@gmail.com>
-In-Reply-To: <20261220-at91-adc-v7-v7-0-9ef936d4e3d9@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Maxime Ripard <mripard@kernel.org>
-Cc: linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- stable@vger.kernel.org, Joshua Crofts <crofts@kernel.org>, 
- Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797769358; l=1561;
- i=abdelnasserhussein11@gmail.com; s=20261130; h=from:subject:message-id;
- bh=Nb81AOL7NSJXv6lqp1t0+o2TkpGCdYcJeZI+PP4db/w=;
- b=x9qF2RTVNxDOWvmWjNGFY69cCNSgg88EsJz3yErgtCUXL4Q6yk/Km9giv6KWeFpQAQBRRUHa9
- oenrlan1dd4CqVB1m8hrIhaoQcMgqd6JpWZV32ddeNpC4PO/kTOzcbr
-X-Developer-Key: i=abdelnasserhussein11@gmail.com; a=ed25519;
- pk=Dmo6Edgd8J/+KWpQVKEL2K7SRVNAVmPL14Bhmt3tWrY=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-gpg-fingerprint: E218CE1D
+X-gpg-key: http://www.fysh.org/~athan/gpg-key
 
-The driver keeps an array of triggers and leaves the slots for external
-triggers unpopulated (NULL) when the "atmel,adc-use-external-triggers"
-property is not set. Both the error rollback path in
-at91_adc_trigger_init() and at91_adc_trigger_remove() walk the whole
-array and call iio_trigger_unregister() and iio_trigger_free() on every
-entry, including the empty ones, which dereferences NULL.
+  I'm not currently subscribed to either list, so please CC.
 
-Skip unpopulated trigger slots in both loops.
+  I rebooted a KVM host and its guests to 6.18.69 this morning.
 
-Make a minimal fix to simplify backporting. Moving over to device managed
-cleanup will shortly remove this code.
+  icinga2, running in one of the guests started complaining it couldn't
+ping various hosts, both remote and local.   Initially this appeared to
+only affect ICMPv6, but then IPv4 as also affected.
 
-Fixes: 0e589d5fb317 ("ARM: AT91: IIO: Add AT91 ADC driver.")
-Cc: stable@vger.kernel.org
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
-Signed-off-by: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
----
- drivers/iio/adc/at91_adc.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+  The outbound ping packets aren't affected.
 
-diff --git a/drivers/iio/adc/at91_adc.c b/drivers/iio/adc/at91_adc.c
-index 59d6ee25c30e..ad9b1c4796ba 100644
---- a/drivers/iio/adc/at91_adc.c
-+++ b/drivers/iio/adc/at91_adc.c
-@@ -661,6 +661,9 @@ static int at91_adc_trigger_init(struct iio_dev *idev)
- 
- error_trigger:
- 	for (i--; i >= 0; i--) {
-+		if (!st->trig[i])
-+			continue;
-+
- 		iio_trigger_unregister(st->trig[i]);
- 		iio_trigger_free(st->trig[i]);
- 	}
-@@ -674,6 +677,9 @@ static void at91_adc_trigger_remove(struct iio_dev *idev)
- 	int i;
- 
- 	for (i = 0; i < st->caps->trigger_number; i++) {
-+		if (!st->trig[i])
-+			continue;
-+
- 		iio_trigger_unregister(st->trig[i]);
- 		iio_trigger_free(st->trig[i]);
- 	}
+  Replies are coming from the other host(s).
+
+  tcpdump shows the replies coming in.
+
+  Firewall rules are not dropping the packets (double-checked with a
+temporary INPUT chain ACCEPT to be sure, and watch the counter).
+
+  ping's recvmsg() gets EAGAIN.  This doesn't appear to be a configured
+timeout, as it takes well under a second:
+
+1797770195.269584 sendto(3, "\200\0\0\0\377\377\0\2\323\313'k\0\0\0\0\1\35\4\0\0\0\0\0\20\21\22\23\24\25\26\27"..., 64, 0, {sa_family=AF_INET6, sin6_port=htons(58), sin6_flowinfo=htonl(0), inet_pton(AF_INET6, "2001:41d0:303:e2f1::1", &sin6_addr), sin6_scope_id=0}, 28) = 64
+1797770195.269798 recvmsg(3, {msg_namelen=128}, 0) = -1 EAGAIN (Resource temporarily unavailable)
+
+That's 214 microseconds, versus 45 (as shown in tcpdump) for the reply to come back.
+
+  The affected hosts were using 6.18.66 kernel before this reboot, so
+the issue could be anywhere between those two versions.
 
 -- 
-2.56.1
-
+- Athanasius (he/him) = Athanasius(at)miggy.org / https://miggy.org/
+                  GPG/PGP Key: https://miggy.org/gpg-key
+	   "And it's me who is my enemy. Me who beats me up.
+Me who makes the monsters. Me who strips my confidence." Paula Cole - ME
