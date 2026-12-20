@@ -1,101 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.73
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797776421;
-	b=OAO2lcomWcLpT25j0VaNNt6/QrtA9wFjLzcFSOYk/XseC82oNgbcYkhNRQWIQI4XT+XP
-	 zAgfxjPDv/SBJIxSGM2gK7NvVTLAI6V/5H/fh7GN0pqOmBoIOzEraYphSmFd059FMh7fj
-	 ykL41iQ9+B4tfipQKmu9EdDy5gOakeSWztH7xVM8MeGC2EvjzBjtGxwdaLxmcAXgeZmpx
-	 n0nsw6aM0x1VNt99lskgtFAfNLrswImFLINZd6gRPHLTK9jHcVGXSLAev3jxoqN+YlFFn
-	 ntrgjonkBYGxfH/q/4SgwcjpUI+i+zNfHpA87TaEQh7NZxRTgyZPBbW4krSsjtu4g0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776421;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7PlmEGmPwj34XERYO1lYZD2qyxvU2S/af3FqZJ/CqJM=;
-	b=wtzvqrN2YlVUV6KVrznc/OEYBQCxPTxgoQfRQbJJePRRLzvS2mOWq1tatEpvfY8D4hjA
-	 ta5vht4rYmpYgePiQFn6E/VOTj6OANllQvF2AFQ4cFRZMJhPk7usigkoo2uTYjg8jNV/t
-	 GZGxVyTRSL4QXLfdKjpAN/OXPciX8o5aEEJNEPwfKaiEaLTlVzdbJjny1DG4PrXRzDxOV
-	 jGuO4wPSLUaJsinRYlE5BeQTbaAVeZkdgnAEttZf4K4w/Ej3SlF2TE+Pub7pcw4Onc57F
-	 Bow7Ocz/lkzc8/dEmm+Dg24jZm6/q+lPFrNO85QhSQq2QezxB+dqcVjv1EjrMAF2dOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3GQzQxw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.225.73
-Received: from mail-wr2-f9.google.com (mail-wr2-f9.google.com [74.125.225.73])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797776550;
+	b=a+0eDpFOFwEWdMyNm3W2Tn5OZ2oMSZIvvpHVMZVwBZlxdX033ZBvXTWlLPWrken/9da6
+	 Q53a0yHtWz5CTseSBcwARLmHLt4vvM49z+wkkEPZCdpWNlXVlLJgvI7a/ClC0dsJ0ugGN
+	 H+08p/8/ycfH7p1yQ6DEcdzvWBsL4/tED/qp7h2T8hpx2/w6pENauA9eq3+wywAiyCqG1
+	 3IuBDa6Z7VVf2kVUWuHuh4CvPHsP8d9CzDHAFtkBmA6dUUCuMqgAwYrbspi7SNiseEM1w
+	 Ap4iXTZRtbsDX0rklgcGe5Ovas9s5hzZmznmQZP0ZBr8RxjdNWYf3mTUcqXef0Ih4MQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776550;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=JHiwlqi11NNbd8FY6rHE66Msnl97oZfNL3PEkX9LdPI=;
+	b=lq1K7kY5w77AUWvzs5hRn1O2sTRTHL6UD8obQCPzw51rsZL8LDoy1ZkL99GQcO80Y/tH
+	 DA7eFUKr+K4EoCOBlGZLNWcLe7bdeCXv+cho517Y0OhdtRFuH0GeofpNu+tyigxsgnHaX
+	 GeZDoVUmMLu+Nur3jzRITxY+o5JmWrxxAb8kkk/HtUg3t2NBQ0z4T0j3LMND0ISNZMaWF
+	 mazqzA0WikGlZpPaSj1m2o7eVkg3BH0E8npIRTljK6IX4W5q+1DI0nH17ANr623JepOvk
+	 lKjZY8XKBGXZK63ABGi/Tj4/Wz1K7IQP4B9/9y41eTwH/E20ekPjoot8Pg9RM9Xff+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=ie0FG6Iy;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D591F606A325
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 14:20:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D591F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7389606A31A;
+	Sun, 20 Dec 2026 14:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7389606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3GQzQxw
-Received: by mail-wr2-f9.google.com with SMTP id ffacd0b85a97d-4efa420fb0fso232057f8f.0
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 06:20:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797776419; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Hq7xOne6WUFUWWVWiuy0+3/K0mzVA/9TAvtHY/FRaC9tONjcdlsV8OOx+6Pkc9T/JC
-         /15/UOxXTgST0vS6lG+F7Q7esiVDoQVNzR/puEIHS1bwJFuQHbzA8obXLwMcincoNKP9
-         H8F1nE0hirRvkBi8HTwJ26zgQnHxHlNp5vK5WObI1baJtlma676ILprqqjovAyIjP8zq
-         OCrjmoOiBu6MQiQFx1BL9w0ObNfRpCIEBbO/U+B3AvP4jvw1H3a7NIBA1p6oJ5bBXG/E
-         srQaqCaCZ8SoE4S449e9D1gBDYg2Ez7xnkuRFCJD+3jBjIqCHRrFQDDYtkO0bJHkXNLw
-         7TeQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=7PlmEGmPwj34XERYO1lYZD2qyxvU2S/af3FqZJ/CqJM=;
-        fh=FOtEJ6Sr57Cq2fPsxMXfC5qu/9ByVV/E9QYvs83MKj8=;
-        b=KS+BuOgXpxjEBqNDG4RxdiZsElc3iZjD1xyDduSK7zA/zeStfgfX8nqrQZJQNQ882T
-         jhXnNRSK8L32qMpJyNwiOGxZkWr7jLSlUZO3iPrkoS6QhRYTx37k2Tf3OpEcXaDcLgDm
-         Axdj9X00z6t0CoLUJLPYK+/XXqq4feU6VdwzSKRYSr96wNEACnTOUluoBpiIvLU7y0W+
-         q2KQTZ7wz/raxlWEFP5QWmAs/L0Gd9U9uFOFniSW3xMRfyAZpB3Z0kXrMi6cNbk9DhBS
-         4J3xvDv3Z/kdO5d8nU2vy1tEfNQwbARkVs0q5zSqPQn7lB59Wew+XRGhOBO5z20XxsAU
-         Z+ZQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797776419; x=1798381219; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7PlmEGmPwj34XERYO1lYZD2qyxvU2S/af3FqZJ/CqJM=;
-        b=y3GQzQxwXr2IV2LSW5epw+Geaq59cEm9re+BB6glnZA+uS5fiar61Tt5gShFRUZnDD
-         0tKrksG7EQoOUPx7Fki6ehNKzj3vrjUqhSy38ak6dxWIGx2QjLIJzQaFLYXErLr/Zvdn
-         rt75Sg8QYsWgfc59cQQRetV0GWl95FvtmxVdu4H+VPz1JTboAZDQoeLmt6GY2qqYrabN
-         mlAvLmfVLgHQlP05o4q3X5uoXIyIoif3BslikpTYUOdOy8WH6oI/i04lMIg+2wmGVrmh
-         OLN/QKt3YjPvaGdYfKnJEICZpdzOWrE5PMd4oBX9TDV155DBNiSJL+LuSsYbmSDul9QX
-         olWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797776419; x=1798381219;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7PlmEGmPwj34XERYO1lYZD2qyxvU2S/af3FqZJ/CqJM=;
-        b=JQqb0cMCp3HQA+vMqlyZnGsTjdZz0kaT3zx0EfsWuKie84oCEzLTfGyFbBRWzObyYC
-         DewuvVv8KVcU+mirWERcMhW5gSvLpq0h77UxPv95XhcgCLx6H3V7vfrMjQUEN3s2IL/J
-         8ZLEQD9OyqUa97dmBr/weMUqeHPN7uZogko6a9M9f4UDsh0BZumCVV6lw9mc5Wld2doy
-         qPfuUOvllQ7fAzZO3dLyav5CNFPl2uxG8iwh2wUfKx72lAjiZH9VD6Dxgp2Pg1bj2l/r
-         1/sAWvwVToIA56+nTOaOe4buDKJiXDpnFGsXd3fpHxnDYVTFu8CStx5qe1aDZQD7E4lt
-         YK8w==
-X-Forwarded-Encrypted: i=1; AL+hErHRMIoSYARZFZ4FnOmb0+uiFnTw+rXT5iywEMRQdq/66gRzux+mzEkIU1m9Gm6kpZ0q39pXDzI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFE6mxTTMHsCjKbz9UBBZ+NWEqrhmxsDf4h2Vaiw9fjyUhhSEst
-	DBft0USq0J+6xenE4wiBhedWdXizBee9ziSs63BOFNPoO9nrQt9UJw57rdFS4VCZjsgTUvEAslZ
-	FfuCgopNFkyv5p3WTrviz5PmTBj4NmJQ=
-X-Gm-Gg: AZFdTZckpRs+iOTUo1aORw9XETDnjRhYKojYVs/u75GYJXOeRUeWJmUsXbs9rAWxweQ
-	vfyf10rsW/uXZsya7veMJbncY2tRQ7rzdpASGelO996ztQ0Nm9mWRrdJETq3Qd71otDUSKCxZ3d
-	+tyUpuWsHZTdFSU6MEht4Staek7mKv+fEUI65YSWfxwgQaOwtQ8O00fWNZefaCXm+jeOiZ9nWb6
-	qLXUBPXuFk1qrHj4HUH0LhnzgYiGsoRBx8ViwNK48wtHnWm+3aoNxEvyXHiz+/18g9gC6hqt5I4
-	nPAmEHaZ0dRRfe3IESYyO7hCZRdZP5GBsisgyyWI/68nK1CzhXbO+qi4+HN/84oKSy3I6YlMkhK
-	8XWUfO2e7sZpTAtd4G17R54S8+LPmwUktjeXLIaa7ocILAJQMxol0kxCflsd7qHYf1Uw9aB0lW8
-	U4vYcYUaVSbL2Tmb8=
-X-Received: by 2002:a05:6000:41dd:b0:4ed:8a48:62e2 with SMTP id
- ffacd0b85a97d-4eef68d05demr6969564f8f.16.1797776419027; Sun, 20 Dec 2026
- 06:20:19 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=ie0FG6Iy
+Received: from PC-202605011814.localdomain (unknown [58.241.16.34])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7192a78fe;
+	Sun, 20 Dec 2026 22:22:23 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: Carlos Chinea <carlos.chinea@nokia.com>,
+	linux-kernel@vger.kernel.org,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] hsi: omap_ssi: Fix omap_port->errqueue initialization, locking, and teardown
+Date: Sun, 20 Dec 2026 23:22:23 +0900
+Message-Id: <20261220142223.4193327-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,34 +56,181 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219-ar9331-mdio-ctrl-v1-1-e0de10fdace7@gmail.com> <6fed4799-6257-4b40-9db4-e2405f86e3c5@lunn.ch>
-In-Reply-To: <6fed4799-6257-4b40-9db4-e2405f86e3c5@lunn.ch>
-From: Matt Place <matt.d.place@gmail.com>
-Date: Sun, 20 Dec 2026 09:20:06 -0500
-X-Gm-Features: Aa3M54qTSibADZCp6S2lU4MKAyU-JiUnGyFVLMfv_j7Kir2iKiQDKXfK_T5Bq_0
-Message-ID: <CADZxGNtAQHrGtZHuY9RNerm-swR1_yKOM06Tj3+0Md4cSY_yMw@mail.gmail.com>
-Subject: Re: [PATCH net] net: dsa: qca: ar9331: write MDIO_CTRL lower half first
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Vladimir Oltean <olteanv@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	netdev@vger.kernel.org, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Florian Fainelli <f.fainelli@gmail.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa293d50f2c03a1kunm6f5d1790b68f4
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGB8aVhlOSElISU5PHkNOHVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJT0pVSk1VSE9ZV1kWGg8SFR0UWUFZT0tIVUpLSEpPSE
+	xVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=ie0FG6IysWhPysUrz58bpx4BJ37W3cH/Yk4UrGt1NPgYj6Hb7W7qiVK9BuHAjyRaddadymmOEnTQKZxmhDisEqd6KA/rXjzlUOa1ug7IP/E2tgSV3/45A17xfwQy+d5tw8T2PHktT67mwtqh6fQUz4ZtOl/n4CxweK/GUPKso+k=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=JHiwlqi11NNbd8FY6rHE66Msnl97oZfNL3PEkX9LdPI=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sun, Dec 20, 2026 at 5:40=E2=80=AFAM Andrew Lunn <andrew@lunn.ch> wrote:
-> What about these other _BUSY symbols. Does the same problem exist for
-> them using BIT(31)?
+omap_port->errqueue and errqueue_work have several bugs on the DMA
+timeout error path:
 
-Hi Andrew,
+1. ssi_queues_init() initializes txqueue, rxqueue, and brkqueue, but
+   never calls INIT_LIST_HEAD(&omap_port->errqueue), causing a NULL
+   pointer dereference on the first DMA timeout.
+2. In ssi_gdd_complete() (tasklet context), the message is dequeued
+   under omap_port->lock, the lock is dropped, and the message is then
+   added to omap_port->errqueue without holding any lock. In addition,
+   for HSI_MSG_WRITE transfers, ssi_gdd_complete() retains a runtime PM
+   reference for ssi_pio_complete(), which is leaked on the early return
+   after a DMA timeout.
+3. In ssi_process_errqueue() (workqueue context), omap_port->errqueue
+   is traversed and mutated without omap_port->lock, and
+   msg->complete(msg) is invoked before removing the entry from the
+   list.
+4. ssi_flush() and ssi_release() (via ssi_cleanup_queues()) neither
+   flush omap_port->errqueue nor wait for an in-flight errqueue_work,
+   allowing msg->complete(msg) to run after the client has flushed or
+   released the port. Similarly, ssi_port_remove() cancels
+   errqueue_work before unregistering clients and synchronizing against
+   ssi_gdd_tasklet, and does not drain remaining errqueue messages.
 
-I do not believe so, I don't have any qca8k hardware to test on
-myself, but looking at the code it appears the qca8k driver writes the
-halves in the other order.
+Initialize omap_port->errqueue in ssi_queues_init(). In
+ssi_gdd_complete(), move timed-out messages onto omap_port->errqueue
+under omap_port->lock with list_move_tail() and drop the runtime PM
+reference for write transfers. In ssi_process_errqueue(), splice
+omap_port->errqueue onto a local list under
+spin_lock_bh(&omap_port->lock) before detaching and completing each
+message outside the lock. Flush omap_port->errqueue and call
+flush_delayed_work(&omap_port->errqueue_work) outside omap_port->lock
+in ssi_flush() and ssi_release(). Finally, in ssi_port_remove(),
+unregister clients and synchronize against omap_ssi->gdd_tasklet before
+canceling errqueue_work and flushing any remaining errqueue entries.
 
-Looking at qca8k-8xxx.c, qca8k_mii_write32() writes the lower 16 bits
-before the upper 16. So QCA8K_ATU_FUNC_BUSY, QCA8K_VTU_FUNC1_BUSY, etc
-will not experience the issue observed on ar9331.
+This issue was found by a static analysis tool and validated by manual
+code inspection (not reproduced at runtime; no OMAP SSI hardware was
+available). An LLM assisted with this patch.
 
-In ar9331.c, MDIO_CTRL appears to be the only register with a busy bit
-that the driver writes.
+Compile-tested only (ARCH=arm CONFIG_COMPILE_TEST + CONFIG_OMAP_SSI W=1
+build of drivers/hsi/controllers/omap_ssi_core.o and omap_ssi_port.o
+with Clang 21.1.8, zero warnings).
+
+Fixes: 4e552310cdf0 ("HSI: omap_ssi: call msg->complete() from process context")
+Cc: stable@vger.kernel.org
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+---
+Changes in v2:
+- Flush omap_port->errqueue and call flush_delayed_work(&omap_port->errqueue_work)
+  outside omap_port->lock in ssi_flush() and ssi_release() so no
+  errqueue completion runs after client flush/release.
+- Drop the write-DMA runtime PM reference in ssi_gdd_complete() on
+  SSI_CSR_TOUR timeout.
+- In ssi_port_remove(), unregister clients and synchronize against
+  omap_ssi->gdd_tasklet before canceling errqueue_work and draining
+  remaining errqueue entries.
+- Update Fixes tag to 4e552310cdf0 ("HSI: omap_ssi: call msg->complete()
+  from process context").
+- Link to v1: https://lore.kernel.org/all/20261220134246.4173589-1-runyu.xiao@seu.edu.cn/
+
+ drivers/hsi/controllers/omap_ssi_core.c |  6 +++---
+ drivers/hsi/controllers/omap_ssi_port.c | 23 +++++++++++++++++++----
+ 2 files changed, 22 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/hsi/controllers/omap_ssi_core.c b/drivers/hsi/controllers/omap_ssi_core.c
+index d0269793d2628..8a78ce3c1a6b1 100644
+--- a/drivers/hsi/controllers/omap_ssi_core.c
++++ b/drivers/hsi/controllers/omap_ssi_core.c
+@@ -192,10 +192,10 @@ static void ssi_gdd_complete(struct hsi_controller *ssi, unsigned int lch)
+ 		msg->status = HSI_STATUS_ERROR;
+ 		msg->actual_len = 0;
+ 		spin_lock(&omap_port->lock);
+-		list_del(&msg->link); /* Dequeue msg */
++		list_move_tail(&msg->link, &omap_port->errqueue);
+ 		spin_unlock(&omap_port->lock);
+-
+-		list_add_tail(&msg->link, &omap_port->errqueue);
++		if (dir == DMA_TO_DEVICE)
++			pm_runtime_put(omap_port->pdev);
+ 		schedule_delayed_work(&omap_port->errqueue_work, 0);
+ 		return;
+ 	}
+diff --git a/drivers/hsi/controllers/omap_ssi_port.c b/drivers/hsi/controllers/omap_ssi_port.c
+index a6d654be8c4a5..ea89666bd5abd 100644
+--- a/drivers/hsi/controllers/omap_ssi_port.c
++++ b/drivers/hsi/controllers/omap_ssi_port.c
+@@ -169,13 +169,18 @@ static void ssi_process_errqueue(struct work_struct *work)
+ 	struct omap_ssi_port *omap_port;
+ 	struct list_head *head, *tmp;
+ 	struct hsi_msg *msg;
++	LIST_HEAD(list);
+ 
+ 	omap_port = container_of(work, struct omap_ssi_port, errqueue_work.work);
+ 
+-	list_for_each_safe(head, tmp, &omap_port->errqueue) {
++	spin_lock_bh(&omap_port->lock);
++	list_splice_tail_init(&omap_port->errqueue, &list);
++	spin_unlock_bh(&omap_port->lock);
++
++	list_for_each_safe(head, tmp, &list) {
+ 		msg = list_entry(head, struct hsi_msg, link);
+-		msg->complete(msg);
+ 		list_del(head);
++		msg->complete(msg);
+ 	}
+ }
+ 
+@@ -560,11 +565,13 @@ static int ssi_flush(struct hsi_client *cl)
+ 		ssi_flush_queue(&omap_port->rxqueue[i], NULL);
+ 	}
+ 	ssi_flush_queue(&omap_port->brkqueue, NULL);
++	ssi_flush_queue(&omap_port->errqueue, NULL);
+ 
+ 	/* Resume SSI communication */
+ 	pinctrl_pm_select_default_state(omap_port->pdev);
+ 
+ 	spin_unlock_bh(&omap_port->lock);
++	flush_delayed_work(&omap_port->errqueue_work);
+ 	pm_runtime_put_autosuspend(omap_port->pdev);
+ 
+ 	return 0;
+@@ -663,6 +670,7 @@ static void ssi_cleanup_queues(struct hsi_client *cl)
+ 	u32 tmp;
+ 
+ 	ssi_flush_queue(&omap_port->brkqueue, cl);
++	ssi_flush_queue(&omap_port->errqueue, cl);
+ 	if (list_empty(&omap_port->brkqueue))
+ 		status |= SSI_BREAKDETECTED;
+ 
+@@ -779,6 +787,7 @@ static int ssi_release(struct hsi_client *cl)
+ 		WARN_ON(omap_port->wk_refcount != 0);
+ 	}
+ 	spin_unlock_bh(&omap_port->lock);
++	flush_delayed_work(&omap_port->errqueue_work);
+ 	pm_runtime_put_sync(omap_port->pdev);
+ 
+ 	return 0;
+@@ -1062,6 +1071,7 @@ static void ssi_queues_init(struct omap_ssi_port *omap_port)
+ 		INIT_LIST_HEAD(&omap_port->rxqueue[ch]);
+ 	}
+ 	INIT_LIST_HEAD(&omap_port->brkqueue);
++	INIT_LIST_HEAD(&omap_port->errqueue);
+ }
+ 
+ static int ssi_port_get_iomem(struct platform_device *pd,
+@@ -1216,10 +1226,15 @@ static void ssi_port_remove(struct platform_device *pd)
+ 	ssi_debug_remove_port(port);
+ #endif
+ 
+-	cancel_delayed_work_sync(&omap_port->errqueue_work);
+-
+ 	hsi_port_unregister_clients(port);
+ 
++	tasklet_disable(&omap_ssi->gdd_tasklet);
++	tasklet_enable(&omap_ssi->gdd_tasklet);
++	cancel_delayed_work_sync(&omap_port->errqueue_work);
++	spin_lock_bh(&omap_port->lock);
++	ssi_flush_queue(&omap_port->errqueue, NULL);
++	spin_unlock_bh(&omap_port->lock);
++
+ 	port->async	= hsi_dummy_msg;
+ 	port->setup	= hsi_dummy_cl;
+ 	port->flush	= hsi_dummy_cl;
+-- 
+2.34.1
+
