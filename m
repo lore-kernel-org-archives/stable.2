@@ -1,49 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778807;
-	b=oq1+9FUs79GYp6xEf5JdYaYBN9K0UNo21t9TVEY33aUSpHR+Bq01DWBAHxNYUdKhRpKv
-	 nYlNCoKjEX/bNB9JnW99hRUrTLwnCGc9Dboe/QK61PecJmsFdDOZOUxL5SqnVJrq/oyHO
-	 l0WdndM9GrabSIgZSlzAIUGqyu9kh/0pYEUwNLZdlqTSYPy6sb7dEurVpr9W096VBBwFT
-	 AJDedPXWo/pceSolVGw/M6PV2dI8GhgJNnCF69G2hV0EQH6R7GA+twCo/0dDhJs5xLl9M
-	 zaj5YiVVO/CTFBfINNCXboPUPXLmyg6wrrzR8zMCo9rXfSH9QGKSWLbjOyLSKZtbSog==
+	t=1797778898;
+	b=eifX8I0bhiXWboI5bkbza1o2Ua3aT5rduGmNzBGGz3slIxCHt6wp3TemJ4WGyuA7O2fX
+	 fB0QmxDzCGZRA9EKh71+uvTECjBgwRtblDI5XkTNsbPg4ZP6zL98E/pso/G1jngJudT9O
+	 pYJgno34IaApzrCoYClHJ5LLvPEcgDZ1gbgv5pfVTs3qNA0QgLg0dIell+tGFcskvY6tJ
+	 44LsdrML5ajxlgOPU2KC9qbLD4SSazZ80xjK0F+Rm7DmXSffv2F3kG2/z6uvD5pgVBQmh
+	 FwnwcpyONRDkkMfxyK0YoegI2pJou38pKY+fxMbZ5gpWWFEDKX5q4GKMiOZ80xl9lOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778807;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=Gl+NFDyvEIY72GwCn8QQmll41gHGONeqRooWPTQXFXM=;
-	b=ePkn9E2HwGrFQXWX1yuHXx9TUUgDqX9z6y/OE5zC9Aoe221dPDh001gPEwlpvWHRbEQn
-	 Y+COmXgINXKQzarvGPMSGx19zXuGzdJtgxqKF4uwJmhLRGXUnBTmzCOXB5LCAA1kBGtyK
-	 iDjQUblYqvwxbWGoVYhTIjsV9R7RC/wGuojuPGtgp9HmVBBTteW51GGegTv4ab9STWo62
-	 cMzBpMgQIJi8ErnYAlMeUX1pIfm+TnUvtDY3Of/nO8HbaFWic0mbHqTp4QQgfuCyBNxtr
-	 Xx/sC+X1bEkeCALQsXrKuIQdE5kVCn3xPv8ZHwsKFW3SH5isz+Mai+o9cG6H50tc5Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778898;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=GTn5zelnkzXeqUTRvwNzQLvrq0BCK3+979fkqQ3anBo=;
+	b=5LRcalYXR3vcXjpgSr6vU+uBOMRY3wTWGZD7U2AzEvGC+Wc8lwTB+kem4A+lJBHfMp9M
+	 Kgm3SMdi97H1S5q8j+XIjDVRhzERgRMjfXTBnKZaH/y8sjpZ5ayNCQbZNzrLwjzy0w0ry
+	 N5hrX8OxilYZtugIgqxQdVr+6Po2e3LY/pgtEuN8vu2Q/r3FtKljoWFGKC0XsOMZ2hUao
+	 4VA5GWPzcFWbjvTAizjTdQQ37zP/Ei5szrq6JxqAl1PYz0iU1HWk94IzDrwq8ZgJLJ6MQ
+	 MdaMj0l2sah/MljfWHzDw/jcWts6pTExqJRq5xLN7JvNAl0hINhGTd/pND7dQRMnynA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lE/9RGDd";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=A0uKD8Yy;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FD1606A32F;
-	Sun, 20 Dec 2026 15:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 586A9606A332;
+	Sun, 20 Dec 2026 15:01:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 586A9606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lE/9RGDd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850691F000D9;
-	Sun, 20 Dec 2026 15:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797778806;
-	bh=Gl+NFDyvEIY72GwCn8QQmll41gHGONeqRooWPTQXFXM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=lE/9RGDdcUW8JmVDeoZ1sSmOhN4k7A8W0+H8K3v8Tqdp0xDY44ru5iSbDnsJLMlRe
-	 objjQCp0ROFC2GBjfKOAQaHqrGzE8m57/YElEEeSpAJFbVMv0I3nobnFx9CFLXlFB4
-	 dE1Bkm2ebTVOxm3RrS5ymutvyYa5OeCCW+EROamiHhJT1vxNkj+DRsTwf0DhNqc+Ym
-	 s+PP4S/xaf/PbDdKtDTIpq0mG9j9O83Po/qxDJZvAj65KF3/C2mjcgcru+kmXCBBQE
-	 hShHgZ/7S2wykzdHr5CM8inGMvWzFCqGQbsuRDlKLrRVynQ19WiraiHr0BA/H1hkg0
-	 0wVeuLxgKID0g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC0E3809A18;
-	Sun, 20 Dec 2026 15:00:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=A0uKD8Yy
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
+	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
+	In-Reply-To:References; bh=GTn5zelnkzXeqUTRvwNzQLvrq0BCK3+979fkqQ3anBo=; b=A0
+	uKD8YySBqT4p0Fc3ZS33uJU5ef7MMJ3rknf4dEmEWzdBQqRzD4IqJaPRikvQ0ohs5s6lw6/sZG7n8
+	WWOdV0O6ttxnTaQjt8fwH+7PgBM+FFLxvxBwnMgBD/FKdxG29j3aUuNUWxCwO1DclbiHbtWlrfyBF
+	CafqcVTRrFDQXuE=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xfIPj-006FeI-9H; Sun, 20 Dec 2026 16:01:31 +0100
+Date: Sun, 20 Dec 2026 16:01:31 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Matt Place <matt.d.place@gmail.com>
+Cc: Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, Oleksij Rempel <o.rempel@pengutronix.de>,
+	Florian Fainelli <f.fainelli@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: dsa: qca: ar9331: write MDIO_CTRL lower half
+ first
+Message-ID: <dd05e2d9-609a-452d-a425-9c16f1b5f0c7@lunn.ch>
+References: <20261219-ar9331-mdio-ctrl-v1-1-e0de10fdace7@gmail.com>
+ <6fed4799-6257-4b40-9db4-e2405f86e3c5@lunn.ch>
+ <CADZxGNtAQHrGtZHuY9RNerm-swR1_yKOM06Tj3+0Md4cSY_yMw@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,45 +69,31 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v3] eea: do not credit TX completions without a matching
- descriptor
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179777880501.2817243.14246023953560623830.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 15:00:05 +0000
-References: <20261216022918.36188-1-guohongyu@cmss.chinamobile.com>
-In-Reply-To: <20261216022918.36188-1-guohongyu@cmss.chinamobile.com>
-To: guohongyu <guohongyu@cmss.chinamobile.com>
-Cc: netdev@vger.kernel.org, xuanzhuo@linux.alibaba.com,
- guwen@linux.alibaba.com, lulie@linux.alibaba.com, 13057616121@163.com,
- stable@vger.kernel.org
+In-Reply-To: <CADZxGNtAQHrGtZHuY9RNerm-swR1_yKOM06Tj3+0Md4cSY_yMw@mail.gmail.com>
 
-Hello:
-
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Wed, 16 Dec 2026 10:29:18 +0800 you wrote:
-> From: Hongyu Guo <guohongyu@cmss.chinamobile.com>
+On Sun, Dec 20, 2026 at 09:20:06AM -0500, Matt Place wrote:
+> On Sun, Dec 20, 2026 at 5:40 AM Andrew Lunn <andrew@lunn.ch> wrote:
+> > What about these other _BUSY symbols. Does the same problem exist for
+> > them using BIT(31)?
 > 
-> eea_clean_tx() credits num_free for every completion it takes off the
-> CQ, even when it maps to no in-flight descriptor: an id outside the
-> ring, or a meta whose data is NULL. num_free is the only transmit
-> throttle, so a device that emits such completions inflates the credit
-> count past the free descriptors: the queue never stops, the free-meta
-> list runs dry, and __eea_tx_desc_fill() dereferences the NULL returned
-> by eea_tx_meta_get().
+> Hi Andrew,
 > 
-> [...]
+> I do not believe so, I don't have any qca8k hardware to test on
+> myself, but looking at the code it appears the qca8k driver writes the
+> halves in the other order.
+> 
+> Looking at qca8k-8xxx.c, qca8k_mii_write32() writes the lower 16 bits
+> before the upper 16. So QCA8K_ATU_FUNC_BUSY, QCA8K_VTU_FUNC1_BUSY, etc
+> will not experience the issue observed on ar9331.
+> 
+> In ar9331.c, MDIO_CTRL appears to be the only register with a busy bit
+> that the driver writes.
 
-Here is the summary with links:
-  - [v3] eea: do not credit TX completions without a matching descriptor
-    https://git.kernel.org/netdev/net/c/037d5ea78604
+Thanks for checking.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 
-
+    Andrew
