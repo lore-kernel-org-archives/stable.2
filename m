@@ -1,79 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797734272;
-	b=4+dXFSTYWDSPB/Z1quFL6K4CRBBTi0RXyV6vjWYfe6xq5iwVk+toX21OwnzBrBUSewcL
-	 7YMoBdk6IDuMzh9EeVdHAsx6ZbWOkvKtgAeU1kwF1iKII3BsizGxkbk3avKue6vdMt4/e
-	 74OG9GYX149dNEyLorGupUseNfGR/2HPpYBFmeQlQ0Q3EUfbmN8UOwIEH8BCnFSO7A5wJ
-	 WtRZNaJ4+JlW0F6mK9a/lD79k0qoy2+mW2jSwJy5mk7UL7i+Ida3XzfzSWNHNihllKWWv
-	 ZU50untLnGfvwO2Ga+ryx4DwPrwIKMPpcdxm8iupR2y2UsjFmOwudvz6+PCzYCB+38w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734272;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Mxa+iT9fQ9uoeUJOx/HPxjSTAdDHrAOVDF8LSEyjVsg=;
-	b=BWcC+OC5A5L7PFaHdaQzF1vwelpOvB08WHLQ3P08fOuZfGztMTNZV/w+L9+8/yx5Tuo7
-	 CfozfryPBx/xQ+omFs8VPBCovIUFkpjKqwwZSG/uVIJoZ7b3O90C/6TEM8NCqeIVjKjbv
-	 xKC5acuV/0IEbfaQcTOQBT2p/fHoc23MEUsqjuLLRF2p6IdLlCoh0u2LTHlwF4g1ItDOI
-	 wWjYLFC4d3HqaFIprMAfa5h3svBCwD4EUxhliDeoiNM1qtUzznSY8c1YRhJhIQHyvQO08
-	 ask3p0ygKbdOMHpoXoPtRR7CVbzbpiEVdqQUjwW+ibqrrbCnXNgz93n+yoa+hLGlayw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ5USbi+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75436606A31A;
-	Sun, 20 Dec 2026 02:37:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ5USbi+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797734272;
-	b=PWsaAZ1b54OIGn+1JT0CcYOwipXb3EtuMLjgudM4BHDcMbjMNDfAkTQVmcajAfp4VlEB
-	 6W9xzPsG16iOftkg5JJN+TlBzx5Z9azV+zyu2RHA09UDa8PbskUZA70AQ4OQTEVHaGu0K
-	 t3cVgknEXA8UTKGuZrYxKHwJYQXbWfVIQJVXIiXtkGPXEVl7I0+z9y1SormuDLJYf4gjP
-	 oIyUUxfXrmRxn4ek/13R3OeZ4HCUluoFa39GA6lHaV2JvhpQLg0gfkMwrOrL6XqG+1Vz9
-	 QtykxhflQcLComzdLr14+llNg8zYTo7uD3BKF91/Inpe4RdbsPYRgEafXoRqR6W8c6Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797734272;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Mxa+iT9fQ9uoeUJOx/HPxjSTAdDHrAOVDF8LSEyjVsg=;
-	b=pSGGTwhKQ+cjDx83r0AZ6TjYOljzbA4DFVjH+EvRnEb+W0DSkbVyLEeiQI6LEMhh1nEl
-	 Z1qJPg/R/h028sTget3lYbvv38LcTjTbVw/5MTTiGDLA7V52eBZkNElELPb6xesIQstJ5
-	 al++UW+HUheQBW01/B+jFJ/r1izCihwrIqW0tSBjNQm+AUxpi/tXUEBJTDJmEH5FhXbRO
-	 dVmORZ6tmAqImY3akcob9BNQKruDHydFckhVu3r2VDoQgO4NvvLuZFGZKZH+PoGPdpdYI
-	 M5nGXOqEZEGuPmEm5N5HKsyz++vDlSkHHWro3DR7uUeHyFrrsQPtTRYUm0837d0xabw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797735535;
+	b=cvQ4iwEgGVG9+i0P3WnGh/ZsBvhLDgySdTEQGysDyHsFUfcyNVdK1ASFiF/ng6ora2Qg
+	 uyBwohPktYPPHLPhk0oV3Qd7uRWJETXL50dEVxUFvCpuHxqveBv6N82pXhUhtdLbCqU1N
+	 yzxvVKU7rRl7cOzkw564v2/fDKNJRwaAne1nFQnIW5sVyHGT/DHcjpRiYGHUF3cRa4+VV
+	 zIF6JjA0iId5a5VMrFfC+znJs4YxLjynPYjv8tcWsV857+jpTOGZ85dW8q6NPUrU2e0qV
+	 gDB71V63R9XQnF3BlIFtKNaxitL1JGV04rgzp5vLOMxYua8v6XwavWUM0ZgVp7wzBRA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797735535;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Fsa65V3F23A0OYdofZnfZVezpzeinvn9UoB3ON9XLB8=;
+	b=OD6dNNVI4tbkFqhckDwhXmTybNpJTt/eHwIHbKrbL1pa0qgvqDCQDbRPMSWyB/EPSvtj
+	 MQ7e0i4A7DXY/pZn+v6ASN7LP+l/RJ4VkpcJMrZEVIDx+U5S89bRGB87g/fYxTivcbNjL
+	 U723bNTfuZJBeUCYq/9QqUgBDi6AhaG9EukprtKgW1ZlHkoQHxjXAm8YWaw8v1C/ucU6R
+	 h5xSn3ZeX7eLUeEt9klrB4M4FuQ7zBhgaOD3yS7M4JwHEfYs0l2dSYZ6/W53x1KFJFirk
+	 pjFPKvDXsmMeDl2aN4y3jCCs8DjfX21b0d8LLk3S8LFcUDpmzJoWNsNzewHByc+O2rw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kumba.dev;
+	spf=pass smtp.mailfrom=kumba.dev;
+	dkim=pass header.d=kumba.dev header.i=@kumba.dev header.a=rsa-sha256 header.s=fm2 header.b=BcnOD5wz;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dZBrsqXl;
+	arc=none smtp.remote-ip=202.12.124.154
+Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3CA961F000D9;
-	Sun, 20 Dec 2026 02:37:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734272;
-	bh=Mxa+iT9fQ9uoeUJOx/HPxjSTAdDHrAOVDF8LSEyjVsg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=aJ5USbi+fBdXvIcRN2EqjI+1yKrtsiY7+fW2TqYvCvVQ/1dJgP+lO0TfZpAo5H5YG
-	 4fYdAFZiooGimfN6+yIdViSXOhmgdMfPVfqXXTMVjiTfT0GPWp5+ZpTFAq5VOzidEv
-	 n5zD8CvBGUGyejjA7CXK/WXKUQiE9CJg+1V+37Zt0z6DAytNgfFdN1NhQu8+IklT5U
-	 WqiKp15HKlmDrSnp7F0JFxp+7Fz9CriZlGQ7+17bwwuOYd1Hp0eBrpNlZhLhneIr8O
-	 HQUf/V3gfhidOrnD3jf8Ra9j7301LflgRRfqaRQp75Z0lOjITSrpSvZKkEtxYB9WMT
-	 JKDfHgxrtB/dQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 92F4E55AAD;
-	Sun, 20 Dec 2026 02:37:50 +0000 (UTC)
-From: Matt Place via B4 Relay <devnull+matt.d.place.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 21:37:02 -0500
-Subject: [PATCH net] net: dsa: qca: ar9331: write MDIO_CTRL lower half
- first
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACBF606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 02:58:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AACBF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kumba.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kumba.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kumba.dev header.i=@kumba.dev header.a=rsa-sha256 header.s=fm2 header.b=BcnOD5wz;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dZBrsqXl
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 3F25B7A0157
+	for <stable@vger.kernel.org>; Sat, 19 Dec 2026 21:58:53 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Sat, 19 Dec 2026 21:58:53 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kumba.dev; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1797735532;
+	 x=1797821932; bh=Fsa65V3F23A0OYdofZnfZVezpzeinvn9UoB3ON9XLB8=; b=
+	BcnOD5wzMLMFFYlwUB5nO9mw1awTp9F0KOsqBIRiwdD6FWWHYP605m3ncyis5saL
+	8U1uNourt4WGy6RJnLyeExfUH1asoaBQAdV9VCtraWSwSIjsUDm7WNmHqs3qp07P
+	gffJ5JfCUhazX1dvahGFbT2Qfl5gWPS+eWpEiNS+rbn9pFo+okU202Ou42AcWcB2
+	fKh0xWg9zhCMZ9PLLmeVBfJQtwcr/qd5b8rlRuJO7kEkMOJ5PR5kO5huO1+ZER8o
+	DGtKNyiLV+HpILkQ2suCJ8fCm4W+GND1+FmcWHsM1rD4UCn5ttLZGWfY/lG5MBZy
+	VqViB1qwEt1CRM3V6jX/hA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797735532; x=
+	1797821932; bh=Fsa65V3F23A0OYdofZnfZVezpzeinvn9UoB3ON9XLB8=; b=d
+	ZBrsqXl41FlJQ36HXb+BvpgxMKO7+bxyLvu/w9ehU5G6A4rPqhmA1zBvymoaUIy2
+	TjcbwiHQJCtwCeAC8zswPk12Bi4L7HYrer+rRr0igaoWYe7BJ0fO2FnAJ4s9kcJa
+	3wnX/+XguzR43qII9XKEMIWmz0e4BtDMaGLK8Oz1PzK0I00h1nBIC+DY4HTXYOPS
+	ZD2IFbcrcxaPF7jptSDIRW7iqq5YWa8aAooakRETlMRrkhlq8z7NKKJgkLUF4MAP
+	t15fDlLUu9IbCkcRfmolsfKxljIexFRFrmoeNJKO37zFjirlrs2h23m8hXDwVIrq
+	QMAQeDk8B8yZxj42TQ6FA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kumba.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797735532; d=kumba.dev;
+	mf=PGxpbnV4QGt1bWJhLmRldj4=;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:gVbjLD8UG7JL7cJ+gmPovaXGnQjmLsifxvOCPIL7CBp9Rpn
+	09cQEx2YJovlsgtc9fZx2Hkb7lZDR7SwOnRLu/FDXa4FDRiw4UiuVXMr7DLhL7Rp
+	vEFTFcsNpLVoVhB4xmFFHV2+GNd0+PtXjw9gTdsmYy0DIrd3X0y9E6K4NsRUa1Ii
+	386AaKjqKXFsKHx8a7Rettpl2dnOzOMExyXIiBZVgfjziolCEqlBtYxlFOHUFsjK
+	o6c05V2t7vjBDUYQ3J31sVAHcvxq5n1cl66lu+ENl8agLUkYGGJuHZ1jNV/SZh+7
+	wMsX2sqk9MTtxVXHM38LO575BGdGSd6n51KPjAw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:ph30bQ0Nb1hJI+APWpkI3KsP/V+mtLHaY5OYeHDejn0=:yL/bGNKHtX0eDc1qb/8iDkCcE7yzcMB8uAVA3ykZMaM=;
+X-ME-Sender: <xms:bEQna-jnFOGkyIL2LbNNIJ-VWphQd0x9CG7aSI0slFCP1zKyVaAAaQ>
+    <xme:bEQna7Ar2Xiwo0QSACCU37fTtnJs-hY9cIrtNVPELBfNtnDn1FnPn2zx1Dh0Z5Hq_
+    l825ZKFY9TmkRSn6Ib6dRT5cQLeybVvtknt9dXKx3-MDDWw-prcNfQ>
+X-ME-Received: <xmr:bEQna4QKu_pJVlr-aowg9Wluxe_rb_xkQHpacAPV2xCvYpLwe2HXwj40GvjEKAd397duVsgfQ9Zh4WKi73xfcJa-6iW1DduJMjSyNoGTtl4dNwA>
+X-ME-Proxy-Cause: dmFkZTER6FJgAE1q/SsEm9wL54sXaQeIlhxULRtaZK3VXhtnYeNY+LjcyhYAE8fVZA3noe
+    u3yv703KSyRMEshFnGANrPq4vGUXnRoo8hy54JJRI7FY1SDxWCRtKHXbVc0FYLdDwD3sAf
+    WWoruBH9mVn3pfn4RYtOl4+K1BpucMkcGwLfRi+ztvT8XG2J/Ic79XbHkUNDa1z8qZSs3/
+    A8MwgzsqlrY5kwoFEyXqjkS+B5L7cZJy7XsrrJVo1Rn5qCselQ/DuLFgJ+q+ldaRBs1aMD
+    57HbzGeZbS5TYzq1FZCGCMWds1ux8pgiSYIjTOSQGcXUZYU7wnVfcnZJIxhzgLFc8B4CNL
+    JZelvh8Uv6C9qxDBQljv8G2s95H3EIdS23Gt8kfkkx6lLprf9HaXG4Nd4IsnTIB11nEOL+
+    t5b2hCH9LibglVjRsfpk7h9WWyrfxj2QosL+IDkyb4THCWvRxKpFV0G+lOlwjTMR9glD7I
+    RCcp3cMSZ3i1r8+sGXIXblolmKiZPpHJwb3s9et1bYk0Gpk8LLWJaD7y2kZjvWDxtUCDp6
+    lZmfRdgnoiCIQTG676jxgi/HqnXMbASYLou17Rn0yPxXwnkW5iIEijUd2FjlVXJQ02klfx
+    0t7xe3syVVRi+5zo5IBA9OoreUpfajwpsHnjhVwQGcECuQPAROAHBYXad5iw
+X-ME-Proxy: <xmx:bEQna4XyeSlJC4EbQC3r1unMZHuAeXZVeiPDBcrlc3LK5V49dO1mWw>
+    <xmx:bEQna5eViai5MWeQgs7F7WqH_Gs1hIsdASJWqoF25BCjOgbTyt7_wQ>
+    <xmx:bEQna8IQu0XyV5hpYRnrXqoLUqJxPUZMf1dv4QCr1qSWD4a-erEg1A>
+    <xmx:bEQna2yeDPLgRbuyOOQ2Ho31BzLoXO5xdxDX7jjxFfGEpgzLwS_2ow>
+    <xmx:bEQna7MH36xxugQEEiMkI7yCov62N0ypHvVtWRpHxFEHnUmMvlPkjURf>
+Feedback-ID: if8114916:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sat,
+ 19 Dec 2026 21:58:52 -0500 (EST)
+Message-ID: <0380511c-7c32-4050-98d2-a3db5685ec03@kumba.dev>
+Date: Sat, 19 Dec 2026 21:57:07 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,191 +119,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-ar9331-mdio-ctrl-v1-1-e0de10fdace7@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MWwrCMBAF0K0M97sDTlIkzVbEjz4mOqCpTIoIp
- XsveBZwdjR104ZMO1y/1mytyCQdYX6O9aFsCzIhXMJVggw8+hCj8HuxlefNX5xKTKmX0utU0BE
- +rsV+//KGqhvux3ECX7E6umcAAAA=
-X-Change-ID: 20261219-ar9331-mdio-ctrl-8f38841f4ebf
-To: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- netdev@vger.kernel.org
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>, 
- Florian Fainelli <f.fainelli@gmail.com>, stable@vger.kernel.org, 
- Matt Place <matt.d.place@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797734270; l=6793;
- i=matt.d.place@gmail.com; s=20261219; h=from:subject:message-id;
- bh=t6iCQbq0xPi+CoN55zk//V2ttqw3UBO5b6+E3wzKxGc=;
- b=cigfQG0eo5nFFNiK5Xk1uCL7PtnevjQZK8Tmn7o897FjlDKSnyv+2FXDmdKADEekmzfidUFZr
- cZ3+4qD7v2zDqwU7n8sZuTrB9n2Vn3lgaPZdIv53FnfCjezx8uQfwjm
-X-Developer-Key: i=matt.d.place@gmail.com; a=ed25519;
- pk=bTvDh5s6bkrWEIucLVVoXdrR7cFHVKF9WTnYkD1x5LU=
-X-Endpoint-Received: by B4 Relay for matt.d.place@gmail.com/20261219 with
- auth_id=1935
-X-Original-From: Matt Place <matt.d.place@gmail.com>
-Reply-To: matt.d.place@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 08/10] rtc: ds1685: check driver data for NULL in
+ ds1685_rtc_poweroff()
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Imre Kaloz <kaloz@kernel.org>,
+ linux-rtc@vger.kernel.org,
+ Matthias Fuchs <matthias.fuchs@esd-electronics.com>
+References: <cover.1796242916.git.lee@kernel.org>
+ <41127c05af67966df97cc011ae12d16f4f7abac1.1796242916.git.lee@kernel.org>
+Content-Language: en-US
+From: Joshua Kinard <linux@kumba.dev>
+In-Reply-To: <41127c05af67966df97cc011ae12d16f4f7abac1.1796242916.git.lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Matt Place <matt.d.place@gmail.com>
+On 12/02/2026 15:22, Lee Jones wrote:
+> ip32_poweroff() invokes ds1685_rtc_poweroff() with the static
+> ip32_rtc_device platform device.  If ds1685_rtc_probe() previously
+> failed or the device was unbound, platform_get_drvdata() returns NULL
+> even though pdev is non-NULL, causing a NULL pointer dereference at
+> rtc->irq_num instead of entering the intended fallback spin loop.
+> 
+> Verify that platform_get_drvdata() is non-NULL alongside pdev before
+> dereferencing rtc.
+> 
+> Fixes: aaaf5fbf56f1 ("rtc: add driver for DS1685 family of real time clocks")
+> Closes: https://sashiko.dev/#/bug/linux-0a1838c9-65d2-4d1c-bc21-35a6a2582144
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+> 
+> v1 => v2:
+>   - No changes
+> 
+> Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
+> Cc: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Imre Kaloz <kaloz@kernel.org>
+> Cc: Joshua Kinard <linux@kumba.dev>
+> Cc: linux-rtc@vger.kernel.org
+> Cc: Matthias Fuchs <matthias.fuchs@esd-electronics.com>
+> 
+>   drivers/rtc/rtc-ds1685.c | 6 ++----
+>   1 file changed, 2 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/rtc/rtc-ds1685.c b/drivers/rtc/rtc-ds1685.c
+> index 3d0f491d0e88..4af63cd9e479 100644
+> --- a/drivers/rtc/rtc-ds1685.c
+> +++ b/drivers/rtc/rtc-ds1685.c
+> @@ -1370,14 +1370,12 @@ ds1685_rtc_poweroff(struct platform_device *pdev)
+>   	struct ds1685_priv *rtc;
+>   
+>   	/* Check for valid RTC data, else, spin forever. */
+> -	if (unlikely(!pdev)) {
+> +	rtc = pdev ? platform_get_drvdata(pdev) : NULL;
+> +	if (unlikely(!rtc)) {
+>   		pr_emerg("platform device data not available, spinning forever ...\n");
+>   		while(1);
+>   		unreachable();
+>   	} else {
+> -		/* Get the rtc data. */
+> -		rtc = platform_get_drvdata(pdev);
+> -
+>   		/*
+>   		 * Disable our IRQ.  We're powering down, so we're not
+>   		 * going to worry about cleaning up.  Most of that should
 
-Commit d1a58c013a58 ("net: dsa: qca: ar9331: reorder MDIO write
-sequence") made ar9331_mdio_write() write the upper 16 bits of every
-32-bit register before the lower 16 bits. That is right for registers
-with the trigger bit in the lower half, such as the forwarding database
-ones it was written for.
 
-AR9331_SW_REG_MDIO_CTRL is the opposite: its trigger,
-AR9331_SW_MDIO_CTRL_BUSY (bit 31), is in the upper half and the PHY
-data is in the lower half. Writing the upper half first starts the PHY
-access before the lower half is written. When a PHY read completes
-before the lower half arrives, that write (zeros, for a read)
-overwrites the result. MDIO_CTRL then reads back with BUSY clear, the
-address fields intact and the data field 0, and no error is reported.
-For BMSR, ar9331_sw_mbus_read() returns 0x10000 (the data mask also
-covers the low bit of the register number), genphy_update_link() sees
-no link, and phylib logs "Link is Down", then "Link is Up" on the next
-poll about one second later.
+Thanks for finding and fixing this!
 
-By inspection, a PHY write has the same window, as the access can
-start before its data is written. That has not been observed.
-
-Write the lower half of MDIO_CTRL first, as before d1a58c013a58, and
-keep the order of all other registers. ar9331_mdio_write() only sees
-the offset in the regmap page window, and offset 0x98 is MDIO_CTRL
-only in page 0; in pages 0x100 to 0x102 it is a MIB counter. The
-driver only reads those counters, so the page check is defensive, but
-it limits the exception to the one register. Track the page last
-written for it.
-
-The issue was observed on a device in real use: a Logitech Harmony
-Pro 2400 hub (AR9331 SoC, ag71xx, built-in switch PHYs polled by the
-Generic PHY driver) running 6.18.65 with out-of-tree board support
-(none of it touching ar9331.c) lost the link of its only connected
-port for about one second at irregular intervals. The cause was then
-found by code inspection with an AI assistant (see below).
-
-It was validated on that device in three ways:
-
-- Unmodified kernel: 3 link drops in 24 minutes.
-- With an out-of-tree test PHY driver that counts and repeats BMSR
-  reads that have no capability bit set: 46 such reads in 82 minutes,
-  logged as 0x10000, and no link drop.
-- With a modified ar9331.c in which the write order and a udelay()
-  between the two half-writes can be set at runtime. The delay was
-  applied to reads of PHYs 1-4 (no link) and not to PHY 0, which has
-  the link and makes about 1 in 9 of the BMSR reads. BMSR reads, and
-  those with a data field of 0:
-
-    order        delay     reads  empty
-    upper first  none       1062      3
-    upper first  5 us        531      1
-    upper first  20 us       525    466
-    upper first  200 us     1053    937
-    lower first  none       1584      0
-    lower first  200 us     1053      0
-    lower first  2000 us     531      0
-
-  From 20 us up, the number of non-empty reads matches the number of
-  PHY 0 reads, so every delayed read was empty. A raw MDIO_CTRL value
-  of an empty read: 0x48410000.
-
-Testing on the same device: on 6.18.65 with this patch and the
-Generic PHY driver, no link drop in 90 minutes. ar9331.c in 6.18.65
-differs from mainline in one unrelated line.
-
-On net (7.4.0-rc7, booted from RAM with a minimal initramfs, all
-switch drivers built in): this patch alone ran 85 minutes with no link
-drop. The delay build, ported to net (four PHYs polled there, delay on
-PHYs 1-3, PHY 0 making 1 in 7 of the BMSR reads), behaved the same
-way: with the upper half first, 174 of 203 reads were empty at 20 us
-and 264 of 308 at 200 us, the rest matching the number of PHY 0 reads;
-with the lower half first, no empty read with no delay or with 200 us
-or 2000 us. Without a delay no empty read occurred on net in a 2 minute
-run (0 of 819), so the failure on an unmodified kernel was only
-observed on 6.18.65. No selftests were run.
-
-An AI coding assistant (Claude Code with Claude Opus 5.5) was used for
-this work: it found the cause from the symptom and the code, wrote the
-change, the test code and the first version of this changelog, and
-ran the tests on my device over SSH. I reported the symptom, ruled
-out the cabling and network hardware, and reviewed the change, the
-results and this text.
-
-Fixes: d1a58c013a58 ("net: dsa: qca: ar9331: reorder MDIO write sequence")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matt Place <matt.d.place@gmail.com>
----
-A revert of d1a58c013a58 would also fix this, since no register the
-driver writes today has its trigger in the lower half. This patch
-keeps the order that commit introduced for the registers it was meant
-for.
-
-The patch builds without new warnings with W=1 (gcc, clang), sparse
-and kernel-doc on x86_64, i386 and MIPS.
-
-The delay build and the test PHY driver are test code only:
-https://gist.github.com/SlyBlueFox/6f4b7ce8aed91a9ae89cf63baae2857f
-With the delay build, "echo 0 > exp_lower_first; echo 200 >
-exp_read_delay_us" under /sys/module/ar9331/parameters/ makes every
-delayed read (all PHYs but PHY 0) return 0 in the data field.
-
-AR9331_SW_MDIO_CTRL_DATA_M being one bit too wide is not part of the
-bug; a cleanup for net-next will follow separately.
----
- drivers/net/dsa/qca/ar9331.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
-
-diff --git a/drivers/net/dsa/qca/ar9331.c b/drivers/net/dsa/qca/ar9331.c
-index 0222cba5b..ddaef3b77 100644
---- a/drivers/net/dsa/qca/ar9331.c
-+++ b/drivers/net/dsa/qca/ar9331.c
-@@ -236,6 +236,8 @@ struct ar9331_sw_port {
- };
- 
- struct ar9331_sw_priv {
-+	/* last value written to AR9331_SW_REG_PAGE, under sbus->mdio_lock */
-+	u32 page;
- 	struct device *dev;
- 	struct dsa_switch ds;
- 	struct dsa_switch_ops ops;
-@@ -908,6 +910,28 @@ static int ar9331_mdio_write(void *ctx, u32 reg, u32 val)
- 		if (ret < 0)
- 			goto error;
- 
-+		priv->page = val;
-+		mutex_unlock(&sbus->mdio_lock);
-+
-+		return 0;
-+	}
-+
-+	/* Unlike the registers described below, MDIO_CTRL (offset 0x98 of
-+	 * page 0) has its trigger bit, BUSY, in the upper half. Write its
-+	 * lower half first, or the PHY access starts before the lower half is
-+	 * written and a read result is overwritten by it.
-+	 */
-+	if (priv->page == 0 && reg == AR9331_SW_REG_MDIO_CTRL) {
-+		ret = __ar9331_mdio_write(sbus, AR9331_SW_MDIO_PHY_MODE_REG,
-+					  reg, val);
-+		if (ret < 0)
-+			goto error;
-+
-+		ret = __ar9331_mdio_write(sbus, AR9331_SW_MDIO_PHY_MODE_REG,
-+					  reg + 2, val >> 16);
-+		if (ret < 0)
-+			goto error;
-+
- 		mutex_unlock(&sbus->mdio_lock);
- 
- 		return 0;
-
----
-base-commit: f9586e5537ad77b981cc3d4647fe3de68c49c69c
-change-id: 20261219-ar9331-mdio-ctrl-8f38841f4ebf
-
-Best regards,
--- 
-Matt Place <matt.d.place@gmail.com>
-
+Acked-by: Joshua Kinard <linux@kumba.dev>
 
