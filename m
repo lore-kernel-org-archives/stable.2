@@ -1,103 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797748904;
-	b=gcgN+1aX6UaGkBCwwFjINFci94BupV8Fn/giWmbWRV3X5rFs30QyQHSJXvLACJNZL8gu
-	 Whfj6U6tHfjQV5yufXwxp2onm6uEnISfxO1s7hXUF3Xjn9ezkt13w+oQ/kDLw0OpHCpfq
-	 4rGw9gBQ1OOlQZ5Iadcn9DVixNd3bNFRi6XSx4bSrVThf1gb7ggqeW0clK9OFynvitb0q
-	 yMKg4fQxJvE2VTVUM1/qxJ+eHoIK52wRCJUQwy8ShHHQwhcM5DfJV1ArSd80uihXsPhrw
-	 PlR2lWifC7/lHr2ntuQh8tsHPKCW9IUYX/u6Q/QtQhOSNOKd4POphnMgDdLkzFxDTug==
+	t=1797750900;
+	b=y/09r0sKzDDdAn3IEN2hnnFhJRrgzpRXWsa6cprRdErbXXlKFP5lRT7d1gsmwyeZoje1
+	 frz4TOpwr2J0Q61jIosFHgEX1Oxo/1DQrZZ2oqIQHjgjsA49KeSsNn2qas9CDQB7dpEBr
+	 mchtwP7qKefsHd4aibozdJHjiTZm9Q2998usomZIldmmC1FGaAoEQ2sIUFuQG+rXtwZ2U
+	 /HHcQ+qxxmY4jxBdGfM0UmaIzg5vPwBOQUnrJIMryxf32y1dTKYG18rmoWxJCWj2oRFSh
+	 knO52cGQwwIRp6F8mxN14/rquH325+zDKdx9uxfFJCFmR2njomXeqD8MqdwlTh3ho9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797748904;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qXoL3QFiCH5dlGzzz6U578Igw8moqbvXf5ZukANviuI=;
-	b=qgXhXYUzpmT6teIiLSAVONwzOHeqsQWPs4TCa6Igf4liKv4ScuzV71bsCdDRGdqTd+Ci
-	 SaGl3oMMM+lLfJPBN6yP1QuD/k1oSxVcOLFlmIcUOeHKGGM0gJO2ucJ+Oots2hnVSu+L7
-	 4P8URppF19GCYInzm+t0iJKTp5ix2yTlUlpXixha9jidLCbRjrf6DozW86ikP8QG4rJgz
-	 NsRidX7c9QYXEOjO/raWVRLNOlH4C2e7cNdBzO5tAiTC8bVwlsWIuynYrT2f5hD55+8vB
-	 +RnUP/JlQIhDbhF2Q0q/709irsipuY/yvjASMYOMoVq1Kb5If6Qj9V+jrWlr3EIcRSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797750900;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VqOW3NruGY0ULDqJy7xoRJCUOkdiwaE0BTxzWRoLeII=;
+	b=E95+818nFIlmHc6IJta3sMuzZcxkKdS4w45/X9EWySRQcDixKnluCINsvl4qBbn6Vd5k
+	 tU325ELMzB7AwYNb7uEPP1F56JOd9HU76ZrzMbae+lWevyj2nRnT8waHreOP/wgjDtXCz
+	 KSDifwSszNqz8HkNh3hZKpdm56McCjAYMU7sZGmQkcMTLP638xFgyumwY+ldw1t/FJodX
+	 JWOYElrTkmS89e/vMOgoTeRtAsLU79Qm60YfNqejAJ2ROJERfUCAKebLglPDBLyNxjptN
+	 exIwA33jGMJydd+W0fnZ1I11d2bEZ0UUXR/Dmhby8X/Xqm47Jc/xHJ9Ruwej0027K5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=buoidEdJ;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FgBfPCWr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E725606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 06:41:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E725606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8E4606A336;
+	Sun, 20 Dec 2026 07:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=buoidEdJ
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f715e64388so1662865ad.0
-        for <stable@vger.kernel.org>; Sat, 19 Dec 2026 22:41:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797748903; x=1798353703; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qXoL3QFiCH5dlGzzz6U578Igw8moqbvXf5ZukANviuI=;
-        b=buoidEdJ2+iSqJCMuYWsmv5rSwOnU1Qj8QeDPBvjO+rk9VVH6cwthgjtLkTxk5T1lA
-         03TfN/PZmyiXsVPPDet9+Ip3ZyW+tOReACgEOYadfLRS8kocLH62VV4UUeceWMegrN8X
-         ILV2p3gO8+xXMRiS7tnC/CGkkdvnh+1SyoeflYdtPgCuqkt/MDplnrUHemZouUzr/7P3
-         klquvSCmTV9DtL7G+GihUn4oQQMCB+GzlQ4ileDrD2f/CcfQOT8wzbnC/sQa71cOTis5
-         GZEBIlGa21mIC/ECNepPbd3bVYBon7LIRSMuRGfhS+SdfFLVDg3LgNh989elljoRj29S
-         IpMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797748903; x=1798353703;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qXoL3QFiCH5dlGzzz6U578Igw8moqbvXf5ZukANviuI=;
-        b=vVzVy9hja5CumLLs98e55F04bSLP0AtwrmdVMybixuFiOtKtFpo118wWrw52JoRHwt
-         uM9KzQGNUPUtc8lQ8zjjXXHbpAuThlp0vcgeuAEpOeI2bI/o/Onek2rUmLnFLeTE7027
-         BMbOQeQK2mhekMRWf54AshOnjQYkRudyNMeuuokc7JWCgqJzQz7P/Gs892ypIhevOCsV
-         +Qiin+nShgSrEsTgH3M1ATspjAxOYpM9z6HzHHIt/AWka2g6/LIS3pijAmytTKVB3Tsu
-         dk7DHYmXSXGDvEPutupnSYndW2naNNuYUiAxXiYGrgid/akvfnhW84vsw+HCf7rbfTf+
-         jrcA==
-X-Forwarded-Encrypted: i=1; AL+hErGjEDC2sJepzwy8ayewzFmFIaZIB0x4fktyqma8UmBHdPtV6hgPenEPdZ7xYK+YlmiMSK/Nsxc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxE8dAyWXR1oJck2iSXvJGfyuBoF58ki6/8pOJStlXszzHFKqM
-	9ekyNQC6Gmv8++2vW4SObbPl9A5WaslEBbrYhs5UaH7+xtmXYosoOxp1
-X-Gm-Gg: AZFdTZeFN9vC5N54G0CsJq1KiZ/PC1oa8mqNNS1Rm9Y5gSufAvHf5DIcAKeuD0wxpP+
-	rX+ilqE6Rqunjn53x+mKdPvIuCsexxHlkKhEanwuk9dGRpVYZT4Rh2l+FSHl1Z81m+6yejXnK/7
-	+cYTPlziqjzzHIaXE6AaU55goG2SM/kN3uxdrNvlMDDp1BLfL09Wu+D5f04yQs7K69noLlw8Hhp
-	QFQlovdpy/Dy+eN9qUzToeMQtLvQ88wSypi6kGU+J8ZTUXQLFaGkoaVFrLuHY8XjFo/okiE9YTp
-	upXsyY+VxRb769tNBHJMPkCBAYn1tCpuVo7+3/1sPB0T+rb0omCorAGawiuuaImqzIvXw8Zr4pP
-	yBKGZdSSI8pOon8fzOaApREv6xTCmv7LYEo9IXtPOtEWOa9BCgHl6K32sBpp+0j3rg+XHb0gVo9
-	fNRz4P6BNRqra5SMsqjiucbuMmTtrgAbBwrwDEA+lH8kd00su5zAnEaIRAj0baNdmVeNDUjSx4q
-	CisZCOxrefHovOk/pMkzUGU/ZLcxDnnNjKWWX3AQ2KXBwgIU7SHxz6huRN8jnLvw62Up9WeYG5v
-	EPA3sxfEQffKZOctprWQn5PKLW6n0/QCat45fQ1zJ57fgiyZ5l8DTIvnnw/G9b0vynWNhNhRJCd
-	xKpnRUt6CKN2I9TuIbcegplY=
-X-Received: by 2002:a17:903:2983:b0:2db:733c:fd1f with SMTP id d9443c01a7336-2f58f947332mr27433505ad.8.1797748903518;
-        Sat, 19 Dec 2026 22:41:43 -0800 (PST)
-Received: from NV-J4GCB44.nvidia.com ([103.74.125.162])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52c7ebsm21584505ad.73.2026.12.19.22.41.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 22:41:41 -0800 (PST)
-From: Jianyue Wu <wujianyue000@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>
-Cc: Jianyue Wu <wujianyue000@gmail.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	linux-mm@kvack.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] mm/swap: skip swap areas without a block device for hibernation
-Date: Sun, 20 Dec 2026 14:41:06 +0800
-Message-ID: <20261220064108.9457-1-wujianyue000@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FgBfPCWr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 496DB1F000DA;
+	Sun, 20 Dec 2026 07:14:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797750899;
+	bh=VqOW3NruGY0ULDqJy7xoRJCUOkdiwaE0BTxzWRoLeII=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FgBfPCWry20IqWlFhMu3ECvnKSTA6KEq+Cbetx2/yMmLcNztMhpyjx3Gb+g7qXDZv
+	 GevajAWVZdvee4K34BUTJcV0gTkxte+4InTbVYZ/1+xIJFvAMNicnMpzhAb6Y0oJnr
+	 F20X/+7QFYx0V4TetjfRbZJOziS2J5aVP3mlQfhY=
+Date: Sun, 20 Dec 2026 08:05:53 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
+	driver-core@lists.linux.dev, linux-usb@vger.kernel.org,
+	stable@vger.kernel.org,
+	syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
+Subject: Re: [PATCH v2] driver core: bind an already claimed device even if
+ drivers_autoprobe is 0
+Message-ID: <2026122037-entwine-varmint-6914@gregkh>
+References: <20261219174243.288845-1-vineet789thakran@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,64 +56,126 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219174243.288845-1-vineet789thakran@gmail.com>
 
-Attempting to hibernate a system with an active swapfile on a network
-filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
-dereference.
+On Sat, Dec 19, 2026 at 05:42:43PM +0000, Vineet Thakran wrote:
+> usb_driver_claim_interface() can be called on an interface that has not
+> been registered yet. cdc_ncm does this for the data interface from the
+> probe of the control interface. In that case it only sets dev->driver
+> and leaves the bind to the later device_add() of that interface.
+> 
+> device_add() ends in device_initial_probe(), which does nothing at all
+> when drivers_autoprobe of the bus is 0. device_bind_driver() is then
+> never called for the claimed interface: it has dev->driver set, but it
+> is not on the klist of the driver and has no sysfs links. When the
+> device is disconnected, cdc_ncm_unbind() releases the interface with
+> usb_driver_release_interface(), klist_remove() is called for a
+> knode_driver that was never added, and klist_put() dereferences the
+> NULL n_klist.
+> 
+> A device that already has a driver was chosen explicitly, not matched by
+> autoprobing, so it must be bound whatever drivers_autoprobe says. Do not
+> test dev->driver in device_initial_probe() for that: it is read without
+> the device lock, and a concurrent manual bind through sysfs can set it
+> and clear it again on a failed probe before __device_attach() takes the
+> lock, which would autoprobe a device on a bus with drivers_autoprobe 0.
+> 
+> Always call __device_attach() instead, and let it apply drivers_autoprobe
+> under the device lock, in the branch that looks for a driver. A device
+> that already has a driver is only bound with device_bind_driver(), and a
+> device without one still honours drivers_autoprobe.
+> 
+> Fixes: b8c5cec23d5c ("Driver core: udev triggered device-<>driver binding")
+> Reported-by: syzbot+cea0030a649d7f1f8039@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=cea0030a649d7f1f8039
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+> ---
+> 
+> Notes:
+>     Changes in v2 (sashiko review):
+>      - v1 tested dev->driver in device_initial_probe() without the device
+>        lock. A manual bind through sysfs can set dev->driver and clear it
+>        again on a failed probe before __device_attach() takes the lock, and
+>        __device_attach() would then autoprobe the device although the bus has
+>        drivers_autoprobe == 0 (it is also an unlocked read of a WRITE_ONCE()
+>        field). __device_attach() now gets the drivers_autoprobe value and
+>        applies it under the device lock, in the branch that scans the drivers.
+>     
+>     v1: https://lore.kernel.org/r/20261219171711.234455-1-vineet789thakran@gmail.com
+>     
+>     Testing, QEMU arm64, KASAN, lockdep, next-20261211 base:
+>     
+>     A. The race the review describes
+>        There is no way to hit it on stock code, the window is a few
+>        microseconds. So a TEST-ONLY patch (not part of this series) widens it:
 
-Network-backed swapfiles have no underlying block device, so
-claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
-__find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
-SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
-kernel, automatic hibernation crashes in find_first_swap() and
-SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
-the NFS swapfile precedes a valid block swap device:
+So this isn't a "real" issue?  It's only manually triggered by a fake
+device and root permissions?
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000034
-  RIP: 0010:find_first_swap+0x64/0x80
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000034
-  RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
+>        bus_probe_device() sleeps 2 s for one platform device, and a test
+>        platform driver has a probe that sleeps 5 s and fails with -ENODEV.
+>        The test writes 0 to /sys/bus/platform/drivers_autoprobe, waits for the
+>        device, and does "echo ptest > drivers/ptest/bind". The manual probe
+>        holds the device lock and has dev->driver set when the delayed
+>        device_initial_probe() runs, then fails and clears it. The number of
+>        probe calls is counted, 1 is correct.
+>        - base (no fix):   1 probe
+>        - v1:              2 probes in 3 runs out of 3, the second one is an
+>                           autoprobe with drivers_autoprobe == 0
+>        - v2:              1 probe in 3 runs out of 3
+>     
+>     B. The syzbot case, same test as in v1 (raw-gadget CDC MBIM emulation,
+>        drivers_autoprobe written while the data interface is claimed but not
+>        registered), on v2: 3 runs out of 3 without KASAN/lockdep/WARNING,
+>        1-1:1.1 is linked to cdc_mbim and listed by the driver, the
+>        disconnect is clean. Control run (autoprobe left at 1) unchanged, and
+>        with drivers_autoprobe = 0 before the device is connected nothing is
+>        bound and nothing crashes, as before.
+>     
+>     Not covered: KCSAN (not run, the unlocked read is gone by construction),
+>     other buses, real USB hardware.
+> 
+>  drivers/base/dd.c | 16 ++++++++--------
+>  1 file changed, 8 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/base/dd.c b/drivers/base/dd.c
+> index 06ebe7ee8b8f3..268d947890fe1 100644
+> --- a/drivers/base/dd.c
+> +++ b/drivers/base/dd.c
+> @@ -1099,7 +1099,7 @@ static void __device_attach_async_helper(void *_dev, async_cookie_t cookie)
+>  	put_device(dev);
+>  }
+>  
+> -static int __device_attach(struct device *dev, bool allow_async)
+> +static int __device_attach(struct device *dev, bool allow_async, bool autoprobe)
+>  {
+>  	int ret = 0;
+>  	bool async = false;
+> @@ -1119,7 +1119,7 @@ static int __device_attach(struct device *dev, bool allow_async)
+>  			device_set_driver(dev, NULL);
+>  			ret = 0;
+>  		}
+> -	} else {
+> +	} else if (autoprobe) {
+>  		struct device_attach_data data = {
+>  			.dev = dev,
+>  			.check_async = allow_async,
+> @@ -1175,23 +1175,23 @@ static int __device_attach(struct device *dev, bool allow_async)
+>   */
+>  int device_attach(struct device *dev)
+>  {
+> -	return __device_attach(dev, false);
+> +	return __device_attach(dev, false, true);
 
-Skip active swap areas with sis->bdev == NULL in both lookup helpers.
-Regular swapfiles on block-backed filesystems remain eligible because
-their sis->bdev is non-NULL.
+You can agree that having random boolean values in function parameters
+is a horrible thing to do, right?  This forces everyone to always
+manually look things up for what the function does.  Having 1 was bad
+enough, two just makes the mess ^2
 
-Verified with an in-kernel loopback NFSv4 swapfile:
-- NFS swapfile only: automatic test_resume returns -ENODEV without oops.
-- NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
-  /dev/vda, and automatic test_resume skips the NFS swapfile and completes
-  snapshot write and restore on /dev/vda.
+thanks,
 
-Fixes: 21bd900572f3 ("mm: split swap_type_of")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
----
- mm/swapfile.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 697ee88f7010..b3dfe68d81f7 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -2308,7 +2308,7 @@ static int __find_hibernation_swap_type(dev_t device, sector_t offset)
- 	for (type = 0; type < nr_swapfiles; type++) {
- 		struct swap_info_struct *sis = swap_info[type];
- 
--		if (!(sis->flags & SWP_WRITEOK))
-+		if (!(sis->flags & SWP_WRITEOK) || !sis->bdev)
- 			continue;
- 
- 		if (device == sis->bdev->bd_dev) {
-@@ -2495,7 +2495,7 @@ int find_first_swap(dev_t *device)
- 	for (type = 0; type < nr_swapfiles; type++) {
- 		struct swap_info_struct *sis = swap_info[type];
- 
--		if (!(sis->flags & SWP_WRITEOK))
-+		if (!(sis->flags & SWP_WRITEOK) || !sis->bdev)
- 			continue;
- 		*device = sis->bdev->bd_dev;
- 		spin_unlock(&swap_lock);
--- 
-2.43.0
+greg k-h
