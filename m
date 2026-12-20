@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785441;
-	b=ObQy/H/nltTjanN32uJVjV4dpO0uPmNg/I4vROARE8ly0jhseXA3aZWKKQMk17fhNp7/
-	 EzVNtCuxRUAlZLWr/UA06G1+wkgisZ1b/HFmf3LL8pmE/JMWFFto3fvaLwck5oC7iiIH0
-	 1/KlagXBRDBBPlUvsk3fHeebrsHcBDipNntb/y7S59FKo3A+2eWAof6x0X5UPOk2ErZAG
-	 z1H321LsZaHPEUiQCHpaHtk9j0/q9PFh9gb9jqVWiHWe1UisP9dQbAYomZLFN4qb/xFIe
-	 0V6g3i7Xsoamyy6SwSt9YhRUIzPf/grfLHXkChjG5GnjICfEQ1InNH13RR2PXLNttjg==
+	t=1797785444;
+	b=TsqAI02d4/l7TANFF2+6IejKUgAEX7TiPEImxs06hOb+hKxMtUOJz5SWIJ9BIrIckT4F
+	 px+08qbOPNkIQrs/R0z2d+jFJA1jT9edUbT/StcFSq+RLKvMckIVPqjowxeFl3vgiCfU0
+	 5lsswEnsh8HbRx6t0ozKjg3Z2WpAbs0uP5cGaaDkiVeGgFrrY+F0wD0zXcHIoehPN18k7
+	 8DOWlxZGQIzgeocrDPNKvsUX+EtRZohdUe3x1+Cf9DqllSFnuZXHU0XVxreyXkkEaWfdA
+	 LAER0e6X3TSKHoenpPhamuV2AewNrFDm3qY3yJE5xU20EYjbxUIsno1IpEXC30e0/eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785444;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dEP1xLUuDxi/S4LYRUEWd7T9YsyK+gjfVL2Rv7FwZIY=;
-	b=bqIKiSCY35GLXx+mMNRrAJfIm4AJ26Q4AUixsHwrfSxLU9VD6yymHR6+zJnB0Mbx6wJx
-	 CGiQzaX1AdpBH07GP+rm+x4n+zYMGQU8KSCIcovToiNLKk7Z5snfHTMox6d/loc/X+YDZ
-	 HoRQWz5lhWMDV9o9BM+lSzOUfUuR0lFHSK+5oylXDPoHYUiod+e2zDNob6YVaZ/AeMlxy
-	 tRE837pnW6SgcpEpPabYrlH8/zU5dLNQbqFZuoU3ssytCsqzdT/+tVgIjW1K37a77Z8Xs
-	 8poJKCY/k4FGLA82YuWhv5yEthsok4jR0mkkxxsVQLNl7wePpf49xlJ4icj/agokxtA==
+	bh=XerFRCjLxKmSdosDUkhrMzkNK32ehp2yWghAHGiwL0U=;
+	b=RPU5dIHsbJRIXK6tEEHU93uAZPuIcbZv4GLk0uLvV2Z6lh803hoc7SzFdROtqz8y2J0M
+	 O2wSBSLSj7BP6UYW4yEF8DCL/e4+fnmwiwHB0qrEhVyVDUU0B2VPsTaX93CzuwXJ8uEs2
+	 xbIh0JsSFK+fzfv2CxG0F6aUG0dzw3muCUrJyYnbE8Gbs7xRgP03zZhfNmbQ+lqVj1mmV
+	 c0uwZc41VeKCNEXMmczrE8SYaMABmalnyAWt7yP64nwLXA/3gxJoUUTi2FDLApxCevEJp
+	 LKRvD5+vHdPhEmUT4PrRSTumiscQC2sp0DIPD3GgHnzr2l3A7GsI+dnfULNhWsH1KGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cqkeIPSs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=me6fMlor;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA83606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E0E606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cqkeIPSs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE82D1F000DA;
-	Sun, 20 Dec 2026 16:50:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=me6fMlor
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6579B1F000DA;
+	Sun, 20 Dec 2026 16:50:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785441;
-	bh=dEP1xLUuDxi/S4LYRUEWd7T9YsyK+gjfVL2Rv7FwZIY=;
+	s=korg; t=1797785443;
+	bh=XerFRCjLxKmSdosDUkhrMzkNK32ehp2yWghAHGiwL0U=;
 	h=Subject:To:Cc:From:Date;
-	b=cqkeIPSsxXvmDur28EpJ6ThrWqmgGfnvv8SBS+Mu9o41jeUDtgxSX3cOAa84PF8dh
-	 Bnx8hARmK2db/bhGCvTnLsct1gxm51rwIMkGrsjJGw1jaZVi5o/2zBTyMZe5Ljktqo
-	 htKh5Iw5joLgk43dXHu9fNGEwFicQOOPxnj1JvYM=
-Subject: FAILED: patch "[PATCH] mptcp: stop resending data to a peer that fell back" failed to apply to 6.12-stable tree
+	b=me6fMlorD5abT1kRlURY+zbYl9JMZq16mOUkc6PiF5BVuP08D6sS+aimUMmYXBN5O
+	 Yw8Ux1hw7NPyNWDHcUmGnZfrzHtcPxdh1uFmnT7G+zjnkN0h4rVUnxHS/GsDXiXtan
+	 jgwWKZpuba7LQKG7j2E8Lgim26z9iazZRxbk1rXA=
+Subject: FAILED: patch "[PATCH] mptcp: stop resending data to a peer that fell back" failed to apply to 6.6-stable tree
 To: mason@kernel.org,matttbe@kernel.org,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:45:42 +0100
-Message-ID: <2026122042-nearby-constable-52bc@gregkh>
+Date: Sun, 20 Dec 2026 17:45:44 +0100
+Message-ID: <2026122044-landslide-eggplant-ef4f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 95c616c962fb8c342eff12a4be56ae7ec4eb61c1
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122042-nearby-constable-52bc@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122044-landslide-eggplant-ef4f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 thanks,
 
