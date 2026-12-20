@@ -1,77 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797788711;
-	b=JfoWvXiraVgzD/+nDwTo8bOkrYnpvrL6qViCeJiEvDAL72d7j5f196GQgDBlpyfSUNBx
-	 iBrbHBOlNt86/2Z16XOpyMsw7p318xp8NyppRkWe3yBMnFun5+UduSbUMIUpAc7AKO9qt
-	 B8h2ZKfVtvK3IyRUS7Ym19a6FOSByrxsa1z3nJpczcWO7qJTLl61P2Sdn4F2eQ0er8ItE
-	 tsE9+rceuRsRhi7JUGBM4SCmt+NZTHy4/a2ysT9R3tRNDmjYKYIn5Fn6kl7/2KC/5x7zV
-	 LC4zYUmrE5ee5n282GhRet+nUrfWXdHoishFQY/h+E9b/sFTzecIH+//6pTB7Mt2y/g==
+	t=1797789139;
+	b=IOrffjWXX+hlED1IAB14Ar2bzGIjTKOdLueDPJuo0/EbXWxwN+oaJEZF2Ljp+MGUlNIi
+	 Ns8oL9Tf+pdZRPX8k5V0gl7o3q5XbBSvOxCXcSHXyTSozIPa0QudEqnBRDyWmxmtFj+rA
+	 9pjSQiYZa8s5FGkKOR5qiefzZUhJRlpgm429IB7aJmwjvfoZiYaqQK4Q35Z0qN16RcMmT
+	 DOKbZ7xmnDmjvhMGN8fTiCHwzPs1og837OFVINjLOMflg3nEO6DrgGllF/4TCNcfp7mgZ
+	 aShyhBRZ05/ach9tRUgK9ZuwzcSBMDbUu4qFjjp0amzho7xFOZDwPfD6cloAhUmZ21Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797788711;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gmail-Original-Message-ID:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=e1S2u4y4sxPQGFLXq18Pc1lvFGHFw2czKuyPvyUrR0M=;
-	b=qNLaQo7RPB2W6/XowAcjDGfAt7o6qg6/gML9cl1OuzfNQ1j3efOqFsT1bKaX9seTF6oB
-	 MYY5xUh94t2ie/dYmbrz4wuwN9OZPO0ztWiUhqxAgvnIV//B3ZMftvGq0I5tTkkCiR+29
-	 Jcuh3SHOfrNkvuEkvtTvllrcq/i0ThZTAFwe3qA8KNbsAUXPmv3R+wemJZSOxts13aUyR
-	 pjGS+DIGRz9rEmBz0Sull+ZuPM1/O94OcTfr6NnxVvUoZpetpT19D2XW2Fz9momRemyu2
-	 g6YSpXvwvGcXY7Yx7yGF9AQcNcv1rXwnjKTTpLaWzwCpkCgHNllsMsBfSFN0SH6mDNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797789139;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=wkIkLjsYil4uqf1v4UsE98HDXeYkMvaznjRJo9MFP3s=;
+	b=B0YdDbRM+Qr0QqwYRqd4B5PNmJ6sKTprh3Uo6o0uhJDFa2rF1DT3FWDEhbnDxeEySig4
+	 Mbygb9b22TxjB0x2tICBnhuv/90FWiUSC+0XgJcNX3ic+gqr395sZhhQPPNp4Ab5mUgqZ
+	 BSyMfs+FejGgL6eJ29ITZ0eFBJkC58e17ULsbXSb2/BUsysSDx8YecGimPgTS60njopxN
+	 TuoZqpXnjmo/DgX3FZ9wF+aMLQq2STzHmOHYgSWO8XFM196+ZJVuf6N1elkzaTB4zhYjM
+	 JId6gssl+hrfGBjjMlk+puWS2YOSk3H7tz2CFWlsbdPn0mXIDXPROkBPiYzgnVyts1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iterationlab.io;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.210.44
-Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=e5akfsP6;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 391E6606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:45:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 391E6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iterationlab.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-8654b652497so2265954a34.0
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 09:45:11 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797788710; x=1798393510;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e1S2u4y4sxPQGFLXq18Pc1lvFGHFw2czKuyPvyUrR0M=;
-        b=ouTptcbe4hcniEdzjA3Nj4Z0UapR6xdi7fPWwMvCVnTemMUclmKnNO3CRNZsHZCOwP
-         Ji8rv4Wl2+dK3qKK5Mcaxd2YVf+RWRM7vBy0RyeEpaKCp2ZXx8DTie5v43mfb+wTD1xn
-         uYH5u2dGeJB+fret8cmSJ33QvsCzKgdG/GPL82qWcIiL8ZsvJKJUkHCQ6reOQdODBEQE
-         L1qySf5m4aTUtgzjt0kNF7JzabZN4bEKgDTLd9OHyLOWqSTfxbaWI5PJcVV9Yh5aO047
-         e2g5VlDzGz3Zqhy2TyyuwQpTC2RyFvcBMRYyQ9g9E/hnafobsGcr/8tEnlqQZSO0d1hK
-         BRpg==
-X-Gm-Message-State: AB4q+uGN/wizZgEOTzCummpaNdFl/Pwy+hc5uX+GEFCKc0/fBQJxRyJu
-	3Q2qUYSwl8quDxlYiuEOaP1H7MRyRkicnNerJpZGMZjhN5cy1lymydrByaHqWA==
-X-Gm-Gg: AZFdTZc3TfPqb8tk0Z3/SpjR/VIIAyKi9l4XW59c2/uYL3gLFcjeSb7K8FXUHD0b8h9
-	hXbogFirq8OQ6V98cV/Il06+vE2ErH+Xdc7QeBOe2Gy77a3aUMRozy00nWKAkbCAGv1K1M8n2nX
-	54CwIgvUkSkc2eOL8JHxJBM+0FCtXjW1beWZdZHINnhBuc79MP2opEr+wBBPWFgk1hWJ1LaDTem
-	bar523shIk1WZ43PG7XN3/uMCADsMm8hMvx3mZqYDT5cr+On/wTKHPLn2Ne77NHF95/bSUmrjHk
-	EnG6hwrBTAlNUmV96AfH+pXSa8T/3WbD7VSQ5MS8pWTXlQRiEmB+GAckXOz79dRHKqkdGYWqOtl
-	b67KUa8E+8OqBrfrdOWMKi30/0xGefzWx0xnecnI7CVYI286PW6SnTTM1zjjiiYZ610pgwdvhAB
-	BD/foggD6IBKjwxtX8iLCPV8JBcjMnj1M/CXkBMD5Ui19PJlcX1HqxDhI1gbHsisTiEAYfe1PDL
-	8eL9LphoEujACkYMuo9KnCuueHekBmqfQAvjlt6QNVLhb2iO78pbJKn4M9HQlxEqNWnj+KAeWK3
-	wy5Uq6VpW+c7Irh4q4QPUDkTGeDsVq5ag6bmabPmB1RSwYa++5MI7YHFa6xqG+iokcs8N06c1Zx
-	hbrWU5JSbQUjqn2emy9cfbPtEHMPn2dyPvqdV2v8XMmgHpKl9xdLhLhnQ4uye0R4+m9mtpmNkk8
-	7YgQU/2w==
-X-Received: by 2002:a05:6830:a201:20b0:864:5109:216c with SMTP id 46e09a7af769-8664ba97a1emr2802116a34.18.1797788709992;
-        Sun, 20 Dec 2026 09:45:09 -0800 (PST)
-Received: from mail-ot1-f48.google.com (mail-ot1-f48.google.com. [209.85.210.48])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86659ba63fbsm3002316a34.15.2026.12.20.09.45.09
-        for <stable@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 09:45:09 -0800 (PST)
-Received: by mail-ot1-f48.google.com with SMTP id 46e09a7af769-8654b652497so2265948a34.0
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 09:45:09 -0800 (PST)
-X-Received: by 2002:a05:6830:34a7:b0:866:61f3:1a9d with SMTP id
- 46e09a7af769-86661f31d15mr1501009a34.12.1797788709548; Sun, 20 Dec 2026
- 09:45:09 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8336D606A31A;
+	Sun, 20 Dec 2026 17:52:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8336D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=e5akfsP6
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BKE25R22898264;
+	Sun, 20 Dec 2026 17:52:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=wkIkLjsYil4uqf1v4
+	UsE98HDXeYkMvaznjRJo9MFP3s=; b=e5akfsP6GWxaYfRqLSx3M1qDpZxtI6grH
+	77Eup8Rrnjo2hH2yHm4rxuo+dqwKtKKe636XUBpHTWNVPnlID06LLgp3wH/CUpSm
+	V7OqEW1U9tgClttH/Ce3ufcE2xWFmoIYZ8z+9iili6TiatExVcgAxrbOpFL/g9ow
+	iCKpIIDuCdhX5PCAQev1N8Z4NV0AkOOcAYa7w4Izbqi/D0nWSSNcGhkPNw0rX3Ya
+	Swzi5iqi58va6eeQjR+E/iePjOCZo33Xb9NYI8+mnHdmAwWYnwnBfXas6q8QGmPN
+	wACXk4B3tUlSgXZ84CwrCOTPW45h9fBzid2BMAoyI/Css5rFEkklw==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusmy8p-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Sun, 20 Dec 2026 17:52:04 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BKHnxef1487976;
+	Sun, 20 Dec 2026 17:52:03 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp4mva486-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 20 Dec 2026 17:52:03 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BKHq21S26608128
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Sun, 20 Dec 2026 17:52:02 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 723E858057;
+	Sun, 20 Dec 2026 17:52:02 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AFDCF58058;
+	Sun, 20 Dec 2026 17:51:56 +0000 (GMT)
+Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.84.154])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Sun, 20 Dec 2026 17:51:56 +0000 (GMT)
+From: Srish Srinivasan <ssrish@linux.ibm.com>
+To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org
+Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
+        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
+        zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
+        linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
+        rnsastry@linux.ibm.com, ssrish@linux.ibm.com, stable@vger.kernel.org
+Subject: [PATCH v9 1/9] keys/trusted_keys: propagate wrapping key generation errors
+Date: Sun, 20 Dec 2026 23:21:31 +0530
+Message-ID: <20261220175139.503636-2-ssrish@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261220175139.503636-1-ssrish@linux.ibm.com>
+References: <20261220175139.503636-1-ssrish@linux.ibm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,105 +97,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220173901.38248-1-aaron.ilift@gmail.com>
-In-Reply-To: <20261220173901.38248-1-aaron.ilift@gmail.com>
-From: Aaron <aaron@iterationlab.io>
-Date: Sun, 20 Dec 2026 17:44:58 +0000
-X-Gmail-Original-Message-ID: <CAPBNqWv==Pqj=7v0bH25rkG+Xb=tzyuf-FwaNXEHsYjwkoJ8VA@mail.gmail.com>
-X-Gm-Features: Aa3M54pDEV4q-2AsZ7U2TY2wRPiSzaugFKZx2MN3lgzVPlaOH2SQqkS_0UA1bdA
-Message-ID: <CAPBNqWv==Pqj=7v0bH25rkG+Xb=tzyuf-FwaNXEHsYjwkoJ8VA@mail.gmail.com>
-Subject: Re: [PATCH] ALSA: hda/realtek: Enable mute LED on Acer Predator PT314-51s
-To: aaron@iterationlab.io
-Cc: stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIwMDA0OSBTYWx0ZWRfX4/9JttzsI0a+
+ hKMdQVQoRWJ5TFyXQoNq/jPGd5XAVminOJ+2J78UqlJNWVMrCa5V82nwUYFnoyfVB0/ofoB0WpK
+ zRHC5gaAfDpo4UjLuv5yHyRy8jxy3OiaNuZ4+lDVIkqo+/zLG1X5lwvuqxWdHnrl/2+8RIcfJaF
+ RC+/zMOqU9JlQq8PqRgzbXLVP18T+PFkIxzLYwTUo4XO7OI1P4WT/OAFMuDeKq09nAeqvPAjLQu
+ eIiswZpqaIaU2Ct89wBRWhSPcLF2D2p3uKHb40e7G76wRYCyRYunxKyAn1vKsCZGUO9ie4O2DfI
+ 7jb1sGvCdeVQ1UffcQHN/0ERws+ZvZur8bYQQO8LvjWKutFRCkK+brvlsHdwWtx7uYqSh9TTbUf
+ tDhdc+m39UPxtSw7iubXjjaKb7iTZ0uENWpZ5D/rRlG8q566J+LbT+2G1Ww+iwqI+q+lgeD37tc
+ h7eHCngl/X4jClTsR6w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIwMDA0OSBTYWx0ZWRfX5RI1numFTRLP
+ TcqgB04x1yrHCPCjFgQb8vHp2oRQ2dN+I7pMvBx+rd/ZMITKX0s/toZ3IwXj5FZSRpRtTYcHTFQ
+ 41GRJhtKgXio/AuRKJaEJL+oKIIsGC4=
+X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b2815c5 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=lcsrKwFQpPVmGjjwOa4A:9
+X-Proofpoint-ORIG-GUID: E5DgDWMbxrpbpf5nlNqM6wS7C2EViFzB
+X-Proofpoint-GUID: oMFvZPmmECe2BjSdWHRgQYTb2EOSp4fS
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-20_04,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
+ malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612200049
 
-Please disregard this one. I sent it to the stable list by mistake
-while testing git send-email. The patch is going to the sound
-maintainers and linux-sound for review, and will reach stable through
-its Cc: tag once it is merged.
+plpks_gen_wrapping_key() returns a negative errno when default wrapping key
+generation fails. However, trusted_pkwm_init() returns -EINVAL for all such
+failures, discarding the original error.
 
+Propagate the error returned by plpks_gen_wrapping_key() unchanged.
 
-On Sun, Dec 20, 2026 at 5:39=E2=80=AFPM Aaron Lloyd <aaron.ilift@gmail.com>=
- wrote:
->
-> From: Aaron Lloyd <aaron@iterationlab.io>
->
-> The mute LED on the Acer Predator Triton 300 SE PT314-51s (SSID
-> 1025:1525, ALC295) stays lit whether or not the output is muted, as
-> no quirk entry registers it.
->
-> Probing with hda-verb shows the LED on GPIO2, lit when the pin is
-> high. Add a fixup that sets it up as the mute LED and use it for this
-> model.
->
-> Tested on the PT314-51s: hda::mute is registered and the LED follows
-> the mute key.
->
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Aaron Lloyd <aaron@iterationlab.io>
-> ---
->  sound/hda/codecs/realtek/alc269.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
->
-> diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek=
-/alc269.c
-> index 2cc76b251dea..c0508c2b8eff 100644
-> --- a/sound/hda/codecs/realtek/alc269.c
-> +++ b/sound/hda/codecs/realtek/alc269.c
-> @@ -3607,6 +3607,12 @@ static void alc287_fixup_acer_micmute_led(struct h=
-da_codec *codec,
->         }
->  }
->
-> +static void alc295_fixup_acer_mute_led(struct hda_codec *codec,
-> +                                      const struct hda_fixup *fix, int a=
-ction)
-> +{
-> +       alc_fixup_hp_gpio_led(codec, action, 0x04, 0);
-> +}
-> +
->  /* for alc295_fixup_hp_top_speakers */
->  #include "../helpers/hp_x360.c"
->
-> @@ -4577,6 +4583,7 @@ enum {
->         ALC256_FIXUP_ASUS_SPEAKER_COEFS,
->         ALC245_FIXUP_MINISFORUM_V3_MIC_NO_PRESENCE,
->         ALC287_FIXUP_TAS2781_I2C_DAC,
-> +       ALC295_FIXUP_ACER_MUTE_LED,
->  };
->
->  /* A special fixup for Lenovo C940 and Yoga Duet 7;
-> @@ -7518,6 +7525,10 @@ static const struct hda_fixup alc269_fixups[] =3D =
-{
->                 .chained =3D true,
->                 .chain_id =3D ALC245_FIXUP_BASS_HP_DAC
->         },
-> +       [ALC295_FIXUP_ACER_MUTE_LED] =3D {
-> +               .type =3D HDA_FIXUP_FUNC,
-> +               .v.func =3D alc295_fixup_acer_mute_led,
-> +       },
->  };
->
->  static const struct hda_quirk alc269_fixup_tbl[] =3D {
-> @@ -7566,6 +7577,7 @@ static const struct hda_quirk alc269_fixup_tbl[] =
-=3D {
->         SND_PCI_QUIRK(0x1025, 0x1430, "Acer TravelMate B311R-31", ALC256_=
-FIXUP_ACER_MIC_NO_PRESENCE),
->         SND_PCI_QUIRK(0x1025, 0x1466, "Acer Aspire A515-56", ALC255_FIXUP=
-_ACER_HEADPHONE_AND_MIC),
->         SND_PCI_QUIRK(0x1025, 0x151e, "Acer Nitro AN515-45", ALC2XX_FIXUP=
-_HEADSET_MIC),
-> +       SND_PCI_QUIRK(0x1025, 0x1525, "Acer Predator PT314-51s", ALC295_F=
-IXUP_ACER_MUTE_LED),
->         SND_PCI_QUIRK(0x1025, 0x1534, "Acer Predator PH315-54", ALC255_FI=
-XUP_ACER_MIC_NO_PRESENCE),
->         SND_PCI_QUIRK(0x1025, 0x1539, "Acer Nitro 5 AN515-57", ALC2XX_FIX=
-UP_HEADSET_MIC),
->         SND_PCI_QUIRK(0x1025, 0x159c, "Acer Nitro 5 AN515-58", ALC287_FIX=
-UP_ACER_MICMUTE_LED),
->
-> base-commit: 48f4c2276a92de7f89ecd1dd1c6609bd20658ed3
-> --
-> 2.53.0
->
+Fixes: c99fcb0d735b ("keys/trusted_keys: establish PKWM as a trusted source")
+Cc: stable@vger.kernel.org # 7.0
+Tested-by: R Nageswara Sastry <rnsastry@linux.ibm.com>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
+---
+ security/keys/trusted-keys/trusted_pkwm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/security/keys/trusted-keys/trusted_pkwm.c b/security/keys/trusted-keys/trusted_pkwm.c
+index bf42c6679245..422f752598e1 100644
+--- a/security/keys/trusted-keys/trusted_pkwm.c
++++ b/security/keys/trusted-keys/trusted_pkwm.c
+@@ -170,7 +170,7 @@ static int trusted_pkwm_init(void)
+ 	ret = plpks_gen_wrapping_key();
+ 	if (ret) {
+ 		pr_err("Failed to generate default wrapping key\n");
+-		return -EINVAL;
++		return ret;
+ 	}
+ 
+ 	return register_key_type(&key_type_trusted);
+-- 
+2.52.1
+
