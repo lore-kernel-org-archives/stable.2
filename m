@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797759334;
-	b=x9ZozAlfc/AJdMsRF6o9eOPSG5Z9PzyYo4qvOjNTt4wPCkcB6CJ+/YJVIguzGBL5nkyP
-	 XwexF0rzgpNiDP4i0t0FS+SEnvZfMXF30pPU4ooa83UBj7E65jsmIh6oPVN3G8knbSdq9
-	 MWWv6smdLCjr6kwkrXPeuzHHoWZeyXJ6FE5d5u9zMLKFP9He4zeY+EHi04DNtadFvBj4n
-	 Nw5GPfp03r1Q33cfijTPrS620DM+blUNLpWco7BRGxU+ZSg/eh1OAg9ToNJSrgTGnvcET
-	 TBq2FDE9/75jJRd3chNrT0V3vMGQYrHXYCqXhbx/uWeHo6ki+lGWQRZG3ILxnUVzMjQ==
+	t=1797759340;
+	b=pLlt2zRxARwXwpZZxwpbB9bHI8e8Z2tDQ3t0J6YHch9B9qA9vgkrkQVmj9CJhiEgEkKA
+	 BhnRMr06N+4e9vz0Kaaeb98mj7egnvnK3GrjDUgmbd8GhsxKQoZn6W7uHmg3CLi80UYfL
+	 jYJNroEaysIZXAlx1Geixig80aB3dg89DgPG229xtbsOle3MwZliQG7TT0pL1erDEOiuV
+	 RMVV9IX8G8svgWvAnMF73nV59ganuWyh5wupg+YFaO5FjZ0s2qH/C/pP+93V3/asb2Kjg
+	 ZIe1VnnARTYBa+/lVixdXkMkSTkyWtlUFfenTwZ83njf4k92cJ3tYd2Ydgv4tXVHKPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797759334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797759340;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=CM0nb1Zbcx8Q9jCyDevHhqaZ7ZWmcX2sO4vWOyHH0YM=;
-	b=m8nYUbnWmmvWP3j1YxuEzNKIPZMbQzO+5pqwDuc5Vy+1QSSkboJPG74MHl/znrVk1VEK
-	 XKqAx2nzUJqZ/hQNezFj2XMvt5c/mteJp4x4/X+d9IQuD57WKEsRZT2d1SOmHGa+sFGcl
-	 GKJEmY/zrc1oXiuIOSfSMKMK5NyMRktz/05/qLpSXLSdz4ryM4HUkSVSlp1XUDNeFq11+
-	 Vgj6OCgE7bc9CDJrPLTkY5Uc+FihnBrKYGxnnB+/8+A35qxkfvN2ABV9gZYOizIq7Obnv
-	 o23y/Na0F9nHMU4a/Rf2y2QSripNJBMJ3cw1Lu5xNniU3mXGvS9u2dht+tX5PPpEFcw==
+	bh=ST9B64g819ZnjY7e3W8yHuNBB+mwxyR5sRyPyVoxxMI=;
+	b=jYTZfMfT5JQgZllCWZdlexOWE/IwNjN9QwX9476Al+m3DsksZaaRRAx+6b0O4j6gimTA
+	 MoqQ/QZ3qwTHq1D/wZGdQNysw5UBfFN4h8JvTW6lc2CcnMPRjXlaAxYEfC0zlXcfoW39Q
+	 x22FtaiM6aHudSiyMSuOo0a3N3SCdaGOZIgic/yjXDTdMVrE52NYk6HwUWV2SMPZaeJAV
+	 0/lyu2RIJLMhF4UGHzir77CpumPj/1eWyCxpfqsRLpb60FU9cmdF+H6/6ewWIMVgDUYHN
+	 gUCMS35pi4X7ExM1oCoevqEliblLY6I8gyb0bv7ITpyGPqe5/JhT7HnOT6ObvndiHGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ca2UYV1e;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MMcBVh2T;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64444606A325;
-	Sun, 20 Dec 2026 09:35:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64444606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962F3606A332;
+	Sun, 20 Dec 2026 09:35:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962F3606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ca2UYV1e
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MMcBVh2T
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=CM
-	0nb1Zbcx8Q9jCyDevHhqaZ7ZWmcX2sO4vWOyHH0YM=; b=Ca2UYV1ewGSX/KExnA
-	HCyY/+XdNpsbgBfnvadMUgweEZ7NGmi/rLsdJHjrj1YGVk7I5EwtAIu6sIjbmA6Y
-	0gkw1kAPZF0eWmkRbWPKBBGwpJL23CpZx65TEpxJZXbsNOxFHzYWnBZUabBsNe8b
-	h3bSn+tE+ufQrICfMAhu3olQ4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ST
+	9B64g819ZnjY7e3W8yHuNBB+mwxyR5sRyPyVoxxMI=; b=MMcBVh2T90462xDTxY
+	hKxQRu+9R3zJb89CwWotDyiJ7VoAkUJFxPZ2WYnp3/1VTJMc0+Zwe2OlcnFFcn4H
+	8RXAoHA1fIMspAwQ30AzFzB9699fZs3guHsxwnWi9S0SKz1kOB8ji8GrKy2yajiD
+	GnKxKHvH8oUAG8IG4iqME11yk=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgAHPBs5oSdrsPWSMA--.34537S2;
-	Sun, 20 Dec 2026 17:34:50 +0800 (CST)
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDnz2JPoSdrTWLlPQ--.19308S2;
+	Sun, 20 Dec 2026 17:35:11 +0800 (CST)
 From: Junlin Li <junlin_0118@163.com>
-To: Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	intel-wired-lan@lists.osuosl.org,
-	netdev@vger.kernel.org,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
 	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net] libie: clear FW log state and guard data path on init failure
-Date: Sun, 20 Dec 2026 17:34:48 +0800
-Message-ID: <20261220093448.183432-1-junlin_0118@163.com>
+Subject: [PATCH net] net/mlx5e: save NIC TC table error before unlock
+Date: Sun, 20 Dec 2026 17:35:10 +0800
+Message-ID: <20261220093510.183504-1-junlin_0118@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -69,91 +70,49 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgAHPBs5oSdrsPWSMA--.34537S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZFW8AFykXw1xWF4kGF4fuFg_yoW5trWkpa
-	yrKry5Wr98Zr4xCF1DXF4rAF90yas8WrWUKF4fZ3y5Cr1jkayUZw45tFy3GFyDuFs8KFya
-	vFyDur1UZrn5AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jptC7UUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+BobrmsnoTr25wAA3R
+X-CM-TRANSID:_____wDnz2JPoSdrTWLlPQ--.19308S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww4DKrykXrWUJw4UAF15XFb_yoW8WF48pF
+	WUGFy7Kr10qr1xXa4kXw4kua4rC398Kayq93Wft3WrZw1DJr17ur18K3y3uFyUCryxWa90
+	yr4UZwn09FZ5JaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jWOJ5UUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xAhtGsnoVCxMwAA3h
 
-In libie_fwlog_init(), if libie_aq_fwlog_get(), the rings allocation,
-or libie_fwlog_alloc_ring_buffs() fails, fwlog->supported remains true.
-When buffer allocation fails, the error path also frees
-fwlog->ring.rings without clearing the pointer or fwlog->ring.size.
+mlx5e_add_offloaded_nic_rule() creates the NIC TC root table while
+holding tc->t_lock. If creation fails, it drops the lock and then
+reads tc->t again to form the error return. mlx5e_setup_tc() sets
+unlocked_driver_cb, and tc_setup_cb_add() skips rtnl_lock() when
+lockeddevcnt is zero, so flower replace can run concurrently. A
+second add can replace the saved error pointer with a valid table,
+and the failed caller then returns that table pointer as a rule
+handle.
 
-Both ice_init_hw() and ixgbe_probe() continue after a libie_fwlog_init()
-failure and later call libie_fwlog_deinit(). On the buffer-allocation
-failure path, deinit sees the dangling non-NULL rings pointer and frees
-it again; on all three failure paths, leaving fwlog->supported true also
-allows deinit to issue FW teardown commands against an uninitialized
-instance. In addition, libie_get_fwlog_data() indexes fwlog->ring.rings
-and computes (item + 1) & (size - 1) without checking that the ring is
-initialized.
+Save ERR_CAST(tc->t) before mutex_unlock() and return that value.
 
-Clear fwlog->supported on all three libie_fwlog_init() failure paths,
-clear fwlog->ring.rings and fwlog->ring.size after freeing them on the
-buffer-allocation failure path, and return early in libie_get_fwlog_data()
-when rings is NULL or size is zero.
-
-Fixes: 9d3535e71985 ("ice: add ability to read and configure FW log data")
+Fixes: b6fac0b46a1a ("net/mlx5e: Protect tc flow table with mutex")
 Cc: stable@vger.kernel.org
 Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
-Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1).
-Not tested on real Intel hardware; runtime-tested in QEMU (x86_64,
-KASAN + lockdep) with a temporary in-module selftest injecting -ENOMEM
-in libie_fwlog_alloc_ring_buffs() and calling libie_fwlog_init(),
-libie_get_fwlog_data(), and libie_fwlog_deinit(): unpatched triggered
-KASAN slab-use-after-free in libie_get_fwlog_data() and a GPF; patched
-cleared supported/rings/size and exited cleanly with zero warnings.
+Found by LLM-assisted static analysis. Compile-tested on x86_64 (W=1);
+not tested on real hardware.
 
- drivers/net/ethernet/intel/libie/fwlog.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/libie/fwlog.c b/drivers/net/ethernet/intel/libie/fwlog.c
-index 96bba57c8..48aaa684e 100644
---- a/drivers/net/ethernet/intel/libie/fwlog.c
-+++ b/drivers/net/ethernet/intel/libie/fwlog.c
-@@ -1032,13 +1032,16 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+index 1d35c97aea0b..27641a6dded0 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+@@ -1301,10 +1301,10 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
+ 			mlx5_chains_get_table(nic_chains, 0, 1, MLX5E_TC_FT_LEVEL);
  
- 		/* read the current config from the FW and store it */
- 		status = libie_aq_fwlog_get(fwlog, &fwlog->cfg);
--		if (status)
-+		if (status) {
-+			fwlog->supported = false;
- 			return status;
-+		}
- 
- 		fwlog->ring.rings = kzalloc_objs(*fwlog->ring.rings,
- 						 LIBIE_FWLOG_RING_SIZE_DFLT);
- 		if (!fwlog->ring.rings) {
- 			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log rings\n");
-+			fwlog->supported = false;
- 			return -ENOMEM;
+ 		if (IS_ERR(tc->t)) {
++			rule = ERR_CAST(tc->t);
+ 			mutex_unlock(&tc->t_lock);
+ 			netdev_err(priv->netdev,
+ 				   "Failed to create tc offload table\n");
+-			rule = ERR_CAST(tc->t);
+ 			goto err_ft_get;
  		}
- 
-@@ -1050,6 +1053,9 @@ int libie_fwlog_init(struct libie_fwlog *fwlog, struct libie_fwlog_api *api)
- 			dev_warn(&fwlog->pdev->dev, "Unable to allocate memory for FW log ring data buffers\n");
- 			libie_fwlog_free_ring_buffs(&fwlog->ring);
- 			kfree(fwlog->ring.rings);
-+			fwlog->ring.rings = NULL;
-+			fwlog->ring.size = 0;
-+			fwlog->supported = false;
- 			return status;
- 		}
- 
-@@ -1111,6 +1117,9 @@ void libie_get_fwlog_data(struct libie_fwlog *fwlog, u8 *buf, u16 len)
- {
- 	struct libie_fwlog_data *log;
- 
-+	if (!fwlog->ring.rings || !fwlog->ring.size)
-+		return;
-+
- 	log = &fwlog->ring.rings[fwlog->ring.tail];
- 
- 	memset(log->data, 0, PAGE_SIZE);
--- 
-2.54.0 (Apple Git-157)
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+ 	}
+base-commit: a970e67a3d506df5cde346100bfa6a81ff32ca72
 
