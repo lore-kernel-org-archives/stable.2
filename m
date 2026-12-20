@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785401;
-	b=GfBgZv/w/N87ZMCWnND4e04TVYqRIh80fxH5lBQA+iPMVeEF5tP+2rRAzlVa93wBPWBo
-	 5lKP6nrHs+9nkpaB8C8aCXgsBEvxDXhud2NkcWwgpMOW/TjNrBvu3kmZ+t920xx7WFLzt
-	 UDNwAiLe5I0u52OJCRG0KD+UOquv3Gi/WEjDvlAPQhkmJWyJfZ9GKHKWdR2AP/HBW8WV5
-	 aSMZcBNHmYmbvFyRamrTyjChyDssxLcigrRUHZAiNFy0LgMhxWuITv1rD4pjCoeEdwWzq
-	 AWMGykzXSUIOuSYu8Ul1yJ016EhqEo8nPvynqxP9HMwkJwYuLrm88XW23d2JwIa3KLg==
+	t=1797785404;
+	b=JCBl8tb8rNnswWViFFtgAWXFuXo88WjB3mLQDrtS/dCD+4ESr1aM3OVeIskRmSLgAeVx
+	 hhmhEjZ6LZPvRPn0vOKsoJgPk8ztl0zMLuH4EMT8mgX/8vgnsmg3W5D5UqdD5E2jqWW1v
+	 oksKL2cLt0ODWJpAauCa777FCtEnUmWjA8G7f7ltX3cT2V0j2R3uuqYepzOOhPHCmLE4L
+	 1spHmO6cSxJCGkO5yiZOMjMU3wMr0F2Z1buWLE3aJA44uozX7zLrjR3NUroBgO35xE4nx
+	 f4EMDbmTVOaUX9+0RwzwNc6ytnHOT6n+h9Fv42z9oXBxJp9bBJMe1xXTQHDPskpPG6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785404;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BVfi+nAacqWm12GwlO6VnZKdtop/z/hNtukSU658QCM=;
-	b=Rbp0Knc4FQG4I3KhQ5NlsqiWnC77iYZks+jJBzwtFxLUsQEsmjtNH4+rvScTzuDgvPty
-	 dOvtSuZSE8iUKstLMyq/wSXAEIjk+9+URw3kAVJ3IwJlU7N6bpTrMnTcqzfU5SRzAPnC/
-	 7anzPeRHwjh8XGOcHlEXOuN+TPiYo3qoKuxi7TL3Eym3h1PceRX72Wu5Z2N2BzQda32GF
-	 DCxF8yg0GWgohXSB/Tmd3mxfTWUh2aT7LUGy7VGBMOOac0v5uvgVP208PKvUHY6FKtjwT
-	 fscyVIN0nkepXDLjaUrBzkYR2hOO56xaNS8+QKXt2NYkztRgOxd8HrcD/v7sY6KK6qw==
+	bh=HLvHVMPGEg2ruvlcfnSS8mEY2jDM/NNiLdI4o9HC3Xo=;
+	b=R5s1Z9UHyB4Jj6b50jbcH9oWFwBP3vyJE5mauxD4M231bjzpKtuMatKrPU9fa1Em90oQ
+	 FKdJbdbn+uNqepYAXEz87HDrCI8/TGhwT5c6evuLE2/JB87DFiPWXPMz+24rsdZzTtmAp
+	 /Ub4nrhFvqQrsu5+P1ImB1wB6hs7jphou1RQlhBEzj9Dv8L5+v07kbfBW2sCrn1u2/0di
+	 ORgXxY+8Gdg1gWjohtvhWhFYT6PsiyvAKlS8d0/JWXdbIJrgjnohVYf9rMEbzgI+yu/HI
+	 6o7dqSQQZArRDQy6FyVm0Jat6rrYcQBtO3gi5ZvjkcYzI39fC/GQDjMKF+dfA57Go0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mIcqHbYR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sw17STJt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE198606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CAF606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mIcqHbYR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29B491F000D9;
-	Sun, 20 Dec 2026 16:50:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sw17STJt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD8001F000DA;
+	Sun, 20 Dec 2026 16:50:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785401;
-	bh=BVfi+nAacqWm12GwlO6VnZKdtop/z/hNtukSU658QCM=;
+	s=korg; t=1797785404;
+	bh=HLvHVMPGEg2ruvlcfnSS8mEY2jDM/NNiLdI4o9HC3Xo=;
 	h=Subject:To:Cc:From:Date;
-	b=mIcqHbYR7qK5F3KwVGpTGxhQsDIVMJsWG5kdbzWyCc8IqjAdhEysyV1P75aajghsj
-	 Duloqve8uYjKrc1c8G+DAPL8mI3+KBMB0mwwfZu9EI0387iyDh2jb6Y8pAILfCPtIb
-	 6kwyE3E1C0myA4c0BAPJjQiz3VWK1LWxxh7kPLPw=
-Subject: FAILED: patch "[PATCH] watchdog: orion: arm the pretimeout timer only when a" failed to apply to 7.3-stable tree
+	b=sw17STJtpwFPhYtM8gcFjLkkQCBAcgFLpM/WkA84P7OI4+v82Jd+m8hWuPV0sZJmx
+	 QHTSiPLdG1IRaymn3a1/SZ3yFHpCpdMV4MxniJssoJmHTStsT79HF4v1sWHgkYazkg
+	 bKqy/d83OUlxucWoeBimy4UEzXgXvyK+p02aKsCU=
+Subject: FAILED: patch "[PATCH] watchdog: orion: arm the pretimeout timer only when a" failed to apply to 6.12-stable tree
 To: rosenp@gmail.com,linux@roeck-us.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:42:27 +0100
-Message-ID: <2026122027-scrooge-moustache-2feb@gregkh>
+Date: Sun, 20 Dec 2026 17:42:28 +0100
+Message-ID: <2026122028-excretory-repaint-0c1f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x bfa3d0ae02448aa2b3713c3c7eddf5135fd05f3c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122027-scrooge-moustache-2feb@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122028-excretory-repaint-0c1f@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 thanks,
 
