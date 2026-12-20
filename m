@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797747441;
-	b=Bod7WubIMs+JSksPw6zi6sfAumw8nkkmKA9NoyobLl3Brf7EGM2dtrN/XwPwKqbs0tL1
-	 fJ/HDev55sHJIxxyvfm45irLp1r6mJe3AayUwx2zzb60OeEz3j1G0Zcv3gMfqGGMV2aKY
-	 SJGEldGdOJRTErHCVV270ql+beqN7vwaPWg/4/NlYVpfJ6/nw/qBs6noIZkSdTvkyIcHc
-	 89PBDxAsYQZCHfICXXQw1W9wdeEVaLGA1qG6E28MLPE/II5fy4USuNNQqrZga0zdcgt3a
-	 JfvjM5ICh1GJEfuY7nIKDRVSHFTp0hGgsamKn+sFVAYbo+xtPrV/gY0h4Jqx0bxGSGQ==
+	t=1797747442;
+	b=kcRIOHgAQq3RR7lbWjXbMynCpbWHvL5ezGkK0F594AJESZ8oVqge+VTXg/Zwa2T9/X2D
+	 dLgLPdHQnDdwL4XYbDW3/OjFSQ18i2VRn1D4SRHPg9Mz5cohvsONIzwgTOSTIos6FTvWa
+	 0+8FzJGxCvxUbuWCbdQWpDJy6agf4n5myHgW1zZEWuJgkGln/reEnlL2q9og9HhvYF2UX
+	 Qhvu5gCefR0wWTsEcxjUsQBzUaCd919ejqsw3wngt5t/ghvKAjGO4SkMHcPOXpfGtvAdc
+	 BBIzr/IOBzF7U2AR4S34KR8TaBHYh+tRRmb8KtqsCKsXy5FtJbd1WNRhb3QZ/vmDNCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797747441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797747442;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=sXJ1lOtU6gBqszQhGe9Fs+1HueWuZucxhNz46PKCjT0=;
-	b=X3Kojgbf1rqibhp0Gh3ZNAGhD8Gxcsc8/pQEwXOeLhpv2pYGHFxeF7qZFhEtJbqvPjXt
-	 7FlwKCtq83c1QZix3eYRvKNCMp4C5dEvxDrzxfP3JebdkAtA+bbGYoL8LAmNqHBobF2C0
-	 8GjAUhwyImP60d1Rdh6k2u5w29C8wFrdVAncvEPmcVIH/8a2mvKQb1byPWm8EcO/TYW3I
-	 KP3f1LhMU/UjvThHEINhZe/U6SJ3Cgm+mWXEibTBp2LwOJbzJSUCrLalzrFdXhpuXZiLQ
-	 ezj45mEAMgSVvyMCpjYd3jS2UrwaPYlsVm6yxY6eqBPihTis0y1nUOQ4/S2xjtbyfTw==
+	bh=pt+ll5iDQ1nnVMuhHfPlhxZHhMhrXqYjfgN9baZ3P30=;
+	b=TCv2cBHPy9HlaZLYEF99z0+0bCZyXVuF54zln1QQ2I2ydM/3r02UF0H9TH3PfY6k4RC0
+	 D+RCBV2DzBcLlBe9EfsXp8bDs5daHbKj2G2a4VdN64eaUHrEFqhIVQt/MXmp3YzPi9+fP
+	 NftDlV1QHwK2t27r8yfpJ+2GtbXnSf2486JIyIptaQxgqpueZoBpVD9/uA5TsIeYTGk/g
+	 bWll8/in+rcz9li3uAG3kXynvM6f9HUEAu+m61MAxtOTAc3xEq09SrueExFZXRO9SZTVa
+	 uzxCwLDDWn1oMKKZNoP6vz0th4d4F9jBYwDgfM438LttlpoWpMOQYHiDm8PiGs3fCdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rkm3V+H5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbB8xXjl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F9A1606A680;
-	Sun, 20 Dec 2026 06:17:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6CF606A338;
+	Sun, 20 Dec 2026 06:17:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rkm3V+H5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9576F1F000D9;
-	Sun, 20 Dec 2026 06:17:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbB8xXjl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0C7D1F000DB;
+	Sun, 20 Dec 2026 06:17:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797747441;
-	bh=sXJ1lOtU6gBqszQhGe9Fs+1HueWuZucxhNz46PKCjT0=;
+	s=k20260515; t=1797747442;
+	bh=pt+ll5iDQ1nnVMuhHfPlhxZHhMhrXqYjfgN9baZ3P30=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Rkm3V+H5iYEzvHWuUqxkkq+Md9+DSXxV7uKODZARcvMk6LiLGmYoQ3OReU2BRWvQX
-	 v1XBcYSamIpGzEuZponiMe5Nru9nA7x7ICz/22SBcW45TVFNrL1tE8cm9BgNY/+Z+i
-	 CWtFf5771YktKNQ7nZg6hiMetiBwbFGafZWtglAu05enaJClhmLIK3vT3P6/ODIywZ
-	 RZxFCg70cwOI5mr9zHzEcBvyMzQTt76ZkhnPAf9A2i6nKd5AelJJbZzzmvjLUL4COY
-	 /6jF7nwYlM51zVJobZ4f8ZEY6f58B3BO1OyYQ+K6wycMEVy0tmMVl+Eyk5204N6sci
-	 dlPZ0WKK5AeKw==
-Subject: Re: [PATCH net-next 7/8] can: bcm: add TX_TIMER_FORWARD for phase
- stable cyclic transmissions
+	b=EbB8xXjlR8xWl4FYB1J7xWjJy3778c0WpzrdsrvxXH4FMK85w7q4f3nj8spxhAWjf
+	 qQ59oIyq4mOEPOBcmIfHnGKcNo+18Z3flTpR0iTE8G55xmxgYB6oPrViNT3ZFpYlfj
+	 A0TCCjhihKjAJJYp3fuFl+GP7qGOkf+Zbn+bRzJnhjsZHBR7VeUOQtEVWROrNfIYKi
+	 LZecJ1fJs31v21SiOVm11qVMuqMHwCjWwpXlmkGRi3wbblAWh3WdONE+TEMchphKiK
+	 AqubsQ0d4wlq55aff5JTQmrUrYFyL26gn4sMUPep+8QA4JhUVrb7Bz/7XuQ0ZM6eOz
+	 m6EOTAe0tYYKg==
+Subject: Re: [PATCH net-next 8/8] can: gw: avoid losing statistics updates on
+ concurrent receive
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
  kernel@pengutronix.de, 25031212351@stu.xidian.edu.cn, stable@vger.kernel.org,
  byu@xidian.edu.cn, wencheng@xidian.edu.cn
-Date: Sun, 20 Dec 2026 06:17:20 +0000
-Message-ID: <179774744016.3144.17041963050726864926@kernel.org>
-In-Reply-To: <20261218111320.787409-8-mkl@pengutronix.de>
-References: <20261218111320.787409-8-mkl@pengutronix.de>
+Date: Sun, 20 Dec 2026 06:17:21 +0000
+Message-ID: <179774744141.3144.8594760406566998771@kernel.org>
+In-Reply-To: <20261218111320.787409-9-mkl@pengutronix.de>
+References: <20261218111320.787409-9-mkl@pengutronix.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,67 +71,42 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The new uAPI documentation in Documentation/networking/can.rst
-  (section "Broadcast Manager Transmission Timers") says without…
+- [Low] The commit fixes a real data race but has no Fixes: tag.
 
 --
 
-can: bcm: add TX_TIMER_FORWARD for phase stable cyclic transmissions
+can: gw: avoid losing statistics updates on concurrent receive
 
-This adds a TX_TIMER_FORWARD flag for TX_SETUP. With the flag set,
-bcm_tx_timeout_handler() advances the cyclic transmission timer from the
-previous expiry with hrtimer_forward_now(), instead of rearming it
-relative to the current time. Without the flag the behaviour is unchanged.
+This commit converts the handled_frames, dropped_frames and deleted_frames
+counters in struct cgw_job (net/can/gw.c) from plain u32 to atomic_t. The
+reason is that can_can_gw_rcv() can run concurrently on several CPUs for the
+same job. cgw_put_job() reads each counter once into a u32 for the netlink
+dump.
 
-Link: https://patch.msgid.link/20261212181840.89864-1-socketcan@hartkopp.net
+Link: https://patch.msgid.link/20261111062907.16857-1-zhujun2@cmss.chinamobile.com
 
-> diff --git a/Documentation/networking/can.rst b/Documentation/networking/can.rst
-> index d6289851fc4a0..2530209c4def5 100644
-> --- a/Documentation/networking/can.rst
-> +++ b/Documentation/networking/can.rst
-
-[ ... ]
-
-> @@ -901,6 +906,15 @@ decremented anyway. Therefore, a ``TX_EXPIRED`` notification (requested
->  with ``TX_COUNTEVT``) only indicates that the ``count`` transmissions
->  at ``ival1`` have been processed, not that they were successfully sent.
->  
-> +By default the next expiry of the timer is the current time plus the
-> +interval, calculated after the CAN frame has been sent. The latency of the
-> +timer and the time for the transmission add up in every period, so the
-> +mean period is longer than the interval. With the TX_TIMER_FORWARD flag the
-> +next expiry is calculated from the previous expiry: the mean period equals
-> +the interval and the latency only causes jitter. When the timer is delayed
+> can_can_gw_rcv() can run on multiple CPUs for the same gateway job. RCU
+> protects the job's lifetime, but does not serialize its frame counters.
+> Concurrent plain increments can lose updates, and netlink dumps race with
+> the counter updates as well.
 
 [Severity: Low]
-Does the statement "the mean period equals the interval" hold for every
-interval?
+This describes a real race on the counters in struct cgw_job, but the commit
+has no Fixes: tag. Should one be added so stable trees can pick up the fix?
 
-With TX_TIMER_FORWARD, bcm_tx_timeout_handler() in net/can/bcm.c calls
-hrtimer_forward_now(hrtimer, ival). hrtimer_forward() then raises the
-interval to the timer resolution:
+The racy plain u32 counters, and the increments in can_can_gw_rcv(), were
+added by these commits:
 
-kernel/time/hrtimer.c:hrtimer_forward() {
-    ...
-	if (interval < hrtimer_resolution)
-		interval = hrtimer_resolution;
-    ...
-}
+  c1aabdf379bc ("can-gw: add netlink based CAN routing")
+    handled_frames and dropped_frames
 
-hrtimer_resolution starts as LOW_RES_NSEC, which is one tick. It only
-becomes HIGH_RES_NSEC once high-res mode is switched on. That means it
-stays at one tick in three cases: with CONFIG_HIGH_RES_TIMERS=n, when the
-system is booted with highres=off, and before the switch to high-res mode.
+  e6afa00a1409 ("can: gw: indicate and count deleted frames due to
+  misconfiguration")
+    deleted_frames
 
-bcm_is_invalid_tv() accepts intervals below that value. For example, at
-HZ=250 an ival1/ival2 of 1 ms with TX_TIMER_FORWARD would give a mean
-period of 4 ms, not 1 ms.
+The older commit covers every affected kernel, so would this tag work?
 
-The commit message covers this ("uses at least the timer resolution as
-interval"), but the uAPI documentation does not. Could this paragraph also
-mention that the timer resolution sets a lower limit on the interval?
-
-[ ... ]
+Fixes: c1aabdf379bc ("can-gw: add netlink based CAN routing")
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218111320.787409-2-mkl%40pengutronix.de
