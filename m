@@ -1,54 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797772926;
-	b=qQoS6VA5oZ0Yh7jwz25kcOn7C0TagbarE4qEgwL68oS0zlMDsLafeAr1sN9mIAzVbjOp
-	 uwfJ3VvoqdYcZqvzid/qDiKQP7xP+zEQgcgkEgC+iOt0nNRKBiOno5BRZalmiQTnqFVNF
-	 83SjPFhcl9bQpNyp4WjIix6wUCvBjrIXC8xfUAaAx46I17lgrrzRw1DQwyBAVF5/MUc4g
-	 vUPGetxHI1jNk3jH0lI/T53Cpdr2Wc/TztR3Azs8HrIKj3FTp+CoytChf+uAVCJVO1rIj
-	 aTPSaqUJGoHSua4m6zIw/geOEU9eh5YvFZ8wsK+c5eCCx0PD3yGFByNcbShdKt5J8tA==
+	t=1797772925;
+	b=5Djz3e+EKm4I6IbxJSRxZTJqTcorgfBzbacGRVc5xW3zD7y2BudwhgyZezudNjRc1Wyu
+	 U1KDxfdriXK0rq864JTvaS72L/ySr35kODPFvejD00aoiCRJpVr6IbiUoyfjO3wEqFsl1
+	 0o14SEBSE7xvOnihV1jmJV841UqWGrSiTOEBZLeyilH+0jEdFEmb1wnMuaK68V0p9M1wh
+	 6TKgk9KEljegKEC1veX08xvQuO8Yi9hmlL9QHfX1GTS5/NISxAh257dfkUgazlbg2vv9O
+	 6jhZKFqI0N6VeX24fvbMZUdml2ardwIvnphAMPE+FAcyFTebfs+GFT7rJeUxXQwU4/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797772926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797772925;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=8+99AyEKMh4EZlgKv0A/r0a+kNS/hJulvtZ+sJpmpNg=;
-	b=d8F0XQoPMu9mk5A1PQ3TskyK3lLJPs6AY9fRGxcmQMMfdxQ46AN9h2/lvakT3hblKzgi
-	 NKjaOLa1GsjaJfs3uEA8RZ4d+Eek8qSeYFXmO91FphYlCK+gxT1r7+iEfddPtSXwnvVbD
-	 2249ZR010icW9Tz6XCgxtcLyPtLvCOhFiEViV2paP2BEh+bFDZsaU5U13puryLE3ETiGF
-	 rFcW6QscXbRVOxAumiF6AJbu1/yvNuimr147LtjMQcyYf+P8rM8exyv20fEj2jxmvN8U2
-	 aIcZttdfLw2IFV6Bk99o84iYxGtj+KdLLsiJsaIN//anZLJBxC1mtRG/ruyaiDCrajQ==
+	bh=nv1UyU8NrTZZCJ5z9k6nYY7EJEezRuAUTffPnF/TDcQ=;
+	b=UZFz5aUBQ6haLE4v0u9EtgaUHL8g7DLcIGVzyNRS4O5kL2ZzugjUm+JtunR8GBfZA0GW
+	 dfMtZZP1Jy2AK9wFUlkxXxonVMbFXFk4/hO1aFycXU5qQRpinbTc3WKRZqAxt6R/ghdYu
+	 FLOcl+/xrIXrFtnw45esy3cgrcvyOhOBjjlbrfqy1WK2owv6tCM9a1G2HDKGH3qot0lr0
+	 Bs8KB/hJinpeNjPgtrxC3zCdLqfbXdP/1ipBo4joy+MmAXBb/MXHiCo2rwGO3RIs9kWdB
+	 8YSAJIYYNEHqi2FjEn0XnzlYrpohrfWhTERrQWU1x7415E/auSswfhnvHvEc0DA/+xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=seu.edu.cn;
 	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=ldLqy+t5;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Y2JDaQFW;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99097606A31A;
-	Sun, 20 Dec 2026 13:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99097606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66440606A325;
+	Sun, 20 Dec 2026 13:22:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66440606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=ldLqy+t5
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=Y2JDaQFW
 Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7192353a6;
-	Sun, 20 Dec 2026 21:22:01 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71923733a;
+	Sun, 20 Dec 2026 21:21:57 +0800 (GMT+08:00)
 From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Brad Warrum <bwarrum@linux.ibm.com>,
-	Ritu Agarwal <rituagar@linux.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Steven Royer <seroyer@linux.vnet.ibm.com>,
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Runyu Xiao <runyu.xiao@seu.edu.cn>,
 	Jianhao Xu <jianhao.xu@seu.edu.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] misc: ibmvmc: Copy user data before acquiring hmc->lock in ibmvmc_write()
-Date: Sun, 20 Dec 2026 22:22:01 +0900
-Message-Id: <20261220132201.4162990-1-runyu.xiao@seu.edu.cn>
+Subject: [PATCH v2] dmaengine: qcom: gpi: Split IEOB masking and quiesce IRQs across registration
+Date: Sun, 20 Dec 2026 22:21:12 +0900
+Message-Id: <20261220132112.4162379-1-runyu.xiao@seu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -60,170 +59,232 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2939dcc2203a1kunm38d4f5eeb3f40
+X-HM-Tid: 0aa2939dba6003a1kunm5cd190a9b3f2c
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCS0xJVh8aHUseTU4fGkoeTVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaT0sZVk4fTktCGRlCS0xKTlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
 	pPSExVSktLVUpCS0tZBg++
 DKIM-Signature: a=rsa-sha256;
-	b=ldLqy+t5OFQ1rGWt/6h/zD+N8WvFlSA8pvMCNH7X1fLaJcEr6HSqPDiHbAL+IPI2rOCryK4skYmi5uiZyiCBSE7AE9yLjPRkizyO6sBfaA7W2+fH8YX5mXLOXr8xM6LSvJcGB/OHIiVKUJxr6/KJSDB8zT1+zvYOUI2gDZ4TIEk=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=8+99AyEKMh4EZlgKv0A/r0a+kNS/hJulvtZ+sJpmpNg=;
+	b=Y2JDaQFW16cCjuPaoVPT3uwDlfYpXq7eLYX1aCZQiYewF28dA1KgX1iAHo6JUU/2ZcKvXp8fZfNodFpxR21zFbqD2/u5GXviUvoZ9KWbMKlL4m2BO4cZbGFYyzSBAHMsaMfAGIKu/fpjjen5d4+b5340P+uutFM3MPnMr7RlYxI=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=nv1UyU8NrTZZCJ5z9k6nYY7EJEezRuAUTffPnF/TDcQ=;
 	h=date:mime-version:subject:message-id:from;
 
-ibmvmc_write() acquires hmc->lock with spin_lock_irqsave() and then
-calls copy_from_user() while holding the spinlock with interrupts
-disabled. Because copy_from_user() may page-fault and sleep, calling it
-in atomic context is invalid and triggers a sleeping-in-atomic bug.
+gpi_config_interrupts() calls devm_request_irq() and enables hardware
+interrupts before setting gpii->configured_irq = true and initializing
+gpii->cntxt_type_irq_msk. Both the hardirq handler gpi_handle_irq() (via
+gpi_process_ieob()) and gpi_ev_tasklet() call gpi_config_interrupts()
+with MASK_IEOB_SETTINGS. If an interrupt fires before
+gpii->configured_irq is set, the IRQ or tasklet path re-enters
+devm_request_irq() in atomic context and updates GPII_n_CNTXT_TYPE_IRQ_MSK
+with an uninitialized cntxt_type_irq_msk.
 
-Dropping hmc->lock around a copy directly into vmc_buffer->real_addr_local
-would risk a use-after-free if a concurrent HMC reset frees the DMA
-buffers under hmc->lock. Instead, validate the write size against
-ibmvmc.max_mtu (bounded by MAX_MTU, 16 KiB) and copy the user payload
-into a temporary staging buffer with memdup_user() before acquiring
-hmc->lock, then memcpy() into vmc_buffer->real_addr_local under the
-lock and release the staging buffer with kfree_sensitive() after
-unlocking. Pair READ_ONCE(ibmvmc.max_mtu) in ibmvmc_write() with
-WRITE_ONCE(ibmvmc.max_mtu, ...) in ibmvmc_process_capabilities().
+Split IEOB masking out into a dedicated gpi_enable_ieob_irq() helper
+that never touches IRQ registration, and drop the now-unused enum
+gpii_irq_settings. In gpi_config_interrupts(), mask all interrupt
+enable/mask registers while keeping wired IRQ mode (CNTXT_INTSET = 1)
+and flush the posted MMIO writes with a readback before calling
+devm_request_irq(). After IRQ registration succeeds, enable the
+individual interrupt sources, publish gpii->cntxt_type_irq_msk with a
+wmb(), and unmask GPII_n_CNTXT_TYPE_IRQ_MSK last.
 
 An LLM assisted with this patch. Our static analysis tool flagged this
 issue.
 
-Compile-tested only (ARCH=powerpc pseries_defconfig + CONFIG_IBMVMC=m
-W=1 build of drivers/misc/ibmvmc.o with Clang 21.1.8, zero warnings);
+Compile-tested only (ARCH=arm64 defconfig + CONFIG_QCOM_GPI_DMA=m W=1
+build of drivers/dma/qcom/gpi.o with Clang 21.1.8, zero warnings);
 runtime behavior was not tested.
 
-Fixes: 0eca353e7ae7 ("misc: IBM Virtual Management Channel Driver (VMC)")
+Fixes: 5d0c3533a19f ("dmaengine: qcom: Add GPI dma driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
 ---
 Changes in v2:
-- Use kfree_sensitive(kbuf) instead of kfree(kbuf) so staged HMC payload
-  data is wiped before being freed.
-- Pair READ_ONCE(ibmvmc.max_mtu) in both checks in ibmvmc_write() with
-  WRITE_ONCE(ibmvmc.max_mtu, ...) in ibmvmc_process_capabilities().
-- Link to v1: https://lore.kernel.org/all/20261220102345.4081305-1-runyu.xiao@seu.edu.cn/
+- Split MASK_IEOB_SETTINGS out into gpi_enable_ieob_irq() and remove
+  enum gpii_irq_settings.
+- Keep GPII_n_CNTXT_INTSET set to 1 (wired IRQ mode) instead of writing
+  0 (MSI mode), and mask the actual IRQ mask/enable registers plus flush
+  posted writes with a readback across devm_request_irq().
+- Publish gpii->cntxt_type_irq_msk with wmb() before unmasking
+  GPII_n_CNTXT_TYPE_IRQ_MSK last.
+- Link to v1: https://lore.kernel.org/all/20261220102716.4083259-1-runyu.xiao@seu.edu.cn/
 
- drivers/misc/ibmvmc.c | 56 +++++++++++++++++++++++++------------------
- 1 file changed, 33 insertions(+), 23 deletions(-)
+ drivers/dma/qcom/gpi.c | 119 +++++++++++++++++++++++------------------
+ 1 file changed, 67 insertions(+), 52 deletions(-)
 
-diff --git a/drivers/misc/ibmvmc.c b/drivers/misc/ibmvmc.c
-index d03aeb8dea8fd..83a72e1400e0c 100644
---- a/drivers/misc/ibmvmc.c
-+++ b/drivers/misc/ibmvmc.c
-@@ -1036,7 +1036,7 @@ static unsigned int ibmvmc_poll(struct file *file, poll_table *wait)
-  *	0 - Success
-  *	Non-zero - Failure
-  */
--static ssize_t ibmvmc_write(struct file *file, const char *buffer,
-+static ssize_t ibmvmc_write(struct file *file, const char __user *buffer,
- 			    size_t count, loff_t *ppos)
- {
- 	struct inode *inode;
-@@ -1044,12 +1044,9 @@ static ssize_t ibmvmc_write(struct file *file, const char *buffer,
- 	struct ibmvmc_file_session *session;
- 	struct crq_server_adapter *adapter;
- 	struct ibmvmc_hmc *hmc;
--	unsigned char *buf;
- 	unsigned long flags;
--	size_t bytes;
--	const char *p = buffer;
--	size_t c = count;
--	int ret = 0;
-+	void *kbuf = NULL;
-+	ssize_t ret = 0;
+diff --git a/drivers/dma/qcom/gpi.c b/drivers/dma/qcom/gpi.c
+index d3c3d0f35afbe..9468e8e677a5c 100644
+--- a/drivers/dma/qcom/gpi.c
++++ b/drivers/dma/qcom/gpi.c
+@@ -287,11 +287,6 @@ union __packed gpi_event {
+ 	struct __packed gpi_ere gpi_ere;
+ };
  
- 	session = file->private_data;
- 	if (!session)
-@@ -1059,6 +1056,22 @@ static ssize_t ibmvmc_write(struct file *file, const char *buffer,
- 	if (!hmc)
- 		return -EIO;
- 
-+	if (count > READ_ONCE(ibmvmc.max_mtu)) {
-+		spin_lock_irqsave(&hmc->lock, flags);
-+		if (hmc->state != ibmhmc_state_free && hmc->adapter)
-+			dev_warn(hmc->adapter->dev,
-+				 "invalid buffer size 0x%lx\n",
-+				 (unsigned long)count);
-+		spin_unlock_irqrestore(&hmc->lock, flags);
-+		return -EIO;
-+	}
-+
-+	if (count > 0) {
-+		kbuf = memdup_user(buffer, count);
-+		if (IS_ERR(kbuf))
-+			return PTR_ERR(kbuf);
-+	}
-+
- 	spin_lock_irqsave(&hmc->lock, flags);
- 	if (hmc->state == ibmhmc_state_free) {
- 		/* HMC connection is not valid (possibly was reset under us). */
-@@ -1072,7 +1085,7 @@ static ssize_t ibmvmc_write(struct file *file, const char *buffer,
- 		goto out;
- 	}
- 
--	if (count > ibmvmc.max_mtu) {
-+	if (count > READ_ONCE(ibmvmc.max_mtu)) {
- 		dev_warn(adapter->dev, "invalid buffer size 0x%lx\n",
- 			 (unsigned long)count);
- 		ret = -EIO;
-@@ -1107,22 +1120,17 @@ static ssize_t ibmvmc_write(struct file *file, const char *buffer,
- 		ret = -EIO;
- 		goto out;
- 	}
--	buf = vmc_buffer->real_addr_local;
+-enum gpii_irq_settings {
+-	DEFAULT_IRQ_SETTINGS,
+-	MASK_IEOB_SETTINGS,
+-};
 -
--	while (c > 0) {
--		bytes = min_t(size_t, c, vmc_buffer->size);
--
--		bytes -= copy_from_user(buf, p, bytes);
--		if (!bytes) {
--			ret = -EFAULT;
--			goto out;
--		}
--		c -= bytes;
--		p += bytes;
-+	if (count > vmc_buffer->size) {
-+		dev_warn(adapter->dev, "invalid buffer size 0x%lx\n",
-+			 (unsigned long)count);
-+		ret = -EIO;
-+		goto out;
- 	}
--	if (p == buffer)
-+	if (!count)
- 		goto out;
- 
-+	memcpy(vmc_buffer->real_addr_local, kbuf, count);
-+
- 	inode = file_inode(file);
- 	inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
- 	mark_inode_dirty(inode);
-@@ -1135,12 +1143,13 @@ static ssize_t ibmvmc_write(struct file *file, const char *buffer,
- 		goto out;
- 	}
- 	vmc_buffer = NULL;
--	ret = p - buffer;
-+	ret = count;
-  out:
- 	if (vmc_buffer)
- 		vmc_buffer->free = 1;
- 	spin_unlock_irqrestore(&hmc->lock, flags);
--	return (ssize_t)(ret);
-+	kfree_sensitive(kbuf);
-+	return ret;
+ enum gpi_ev_state {
+ 	DEFAULT_EV_CH_STATE = 0,
+ 	EV_STATE_NOT_ALLOCATED = DEFAULT_EV_CH_STATE,
+@@ -603,16 +598,54 @@ static void gpi_disable_interrupts(struct gpii *gpii)
+ 	gpii->configured_irq = false;
  }
  
- /**
-@@ -1724,7 +1733,8 @@ static void ibmvmc_process_capabilities(struct crq_server_adapter *adapter,
- 		return;
++/*
++ * GPII only uses one EV ring per gpii so we can globally
++ * enable/disable the IEOB interrupt.
++ */
++static void gpi_enable_ieob_irq(struct gpii *gpii, bool enable)
++{
++	if (enable)
++		gpii->cntxt_type_irq_msk |= GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB;
++	else
++		gpii->cntxt_type_irq_msk &= ~GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB;
++
++	gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, gpii->cntxt_type_irq_msk);
++}
++
+ /* configure and enable interrupts */
+-static int gpi_config_interrupts(struct gpii *gpii, enum gpii_irq_settings settings, bool mask)
++static int gpi_config_interrupts(struct gpii *gpii)
+ {
+ 	const u32 enable = (GPII_n_CNTXT_TYPE_IRQ_MSK_GENERAL |
+-			      GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB |
+-			      GPII_n_CNTXT_TYPE_IRQ_MSK_GLOB |
+-			      GPII_n_CNTXT_TYPE_IRQ_MSK_EV_CTRL |
+-			      GPII_n_CNTXT_TYPE_IRQ_MSK_CH_CTRL);
++			    GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB |
++			    GPII_n_CNTXT_TYPE_IRQ_MSK_GLOB |
++			    GPII_n_CNTXT_TYPE_IRQ_MSK_EV_CTRL |
++			    GPII_n_CNTXT_TYPE_IRQ_MSK_CH_CTRL);
+ 	int ret;
+ 
++	/* Keep interrupts masked in wired IRQ mode across devm_request_irq() */
++	gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_CH_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_GLOB_IRQ_EN_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_GPII_IRQ_EN_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_LSB_OFFS(gpii->gpii_id), U32_MAX, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_MSB_OFFS(gpii->gpii_id), U32_MAX, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_0_OFFS(gpii->gpii_id), U32_MAX, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_1_OFFS(gpii->gpii_id), U32_MAX, 0);
++	gpi_update_reg(gpii, GPII_n_CNTXT_INTSET_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_INTSET_BMSK, 1);
++	gpi_update_reg(gpii, GPII_n_ERROR_LOG_OFFS(gpii->gpii_id), U32_MAX, 0);
++	gpi_read_reg(gpii, gpii->regs + GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id));
++	gpii->cntxt_type_irq_msk = 0;
++
+ 	if (!gpii->configured_irq) {
+ 		ret = devm_request_irq(gpii->gpi_dev->dev, gpii->irq,
+ 				       gpi_handle_irq, IRQF_TRIGGER_HIGH,
+@@ -622,48 +655,30 @@ static int gpi_config_interrupts(struct gpii *gpii, enum gpii_irq_settings setti
+ 				gpii->irq, ret);
+ 			return ret;
+ 		}
++		gpii->configured_irq = true;
  	}
  
--	ibmvmc.max_mtu = min_t(u32, ibmvmc_max_mtu, be32_to_cpu(crq->max_mtu));
-+	WRITE_ONCE(ibmvmc.max_mtu,
-+		   min_t(u32, ibmvmc_max_mtu, be32_to_cpu(crq->max_mtu)));
- 	ibmvmc.max_buffer_pool_size = min_t(u16, ibmvmc_max_buf_pool_size,
- 					    be16_to_cpu(crq->pool_size));
- 	ibmvmc.max_hmc_index = min_t(u8, ibmvmc_max_hmcs, crq->max_hmc) - 1;
+-	if (settings == MASK_IEOB_SETTINGS) {
+-		/*
+-		 * GPII only uses one EV ring per gpii so we can globally
+-		 * enable/disable IEOB interrupt
+-		 */
+-		if (mask)
+-			gpii->cntxt_type_irq_msk |= GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB;
+-		else
+-			gpii->cntxt_type_irq_msk &= ~(GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, gpii->cntxt_type_irq_msk);
+-	} else {
+-		gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, enable);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK,
+-			       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_SRC_CH_IRQ_MSK_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK,
+-			       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK,
+-			       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_GLOB_IRQ_EN_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_GPII_IRQ_EN_BMSK,
+-			       GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_GPII_IRQ_EN_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_GPII_IRQ_EN_BMSK, GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_LSB_OFFS(gpii->gpii_id), U32_MAX, 0);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_MSB_OFFS(gpii->gpii_id), U32_MAX, 0);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_0_OFFS(gpii->gpii_id), U32_MAX, 0);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_1_OFFS(gpii->gpii_id), U32_MAX, 0);
+-		gpi_update_reg(gpii, GPII_n_CNTXT_INTSET_OFFS(gpii->gpii_id),
+-			       GPII_n_CNTXT_INTSET_BMSK, 1);
+-		gpi_update_reg(gpii, GPII_n_ERROR_LOG_OFFS(gpii->gpii_id), U32_MAX, 0);
+-
+-		gpii->cntxt_type_irq_msk = enable;
+-	}
++	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK,
++		       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_CH_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK,
++		       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK);
++	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK,
++		       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK);
++	gpi_update_reg(gpii, GPII_n_CNTXT_GLOB_IRQ_EN_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK,
++		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
++	gpi_update_reg(gpii, GPII_n_CNTXT_GPII_IRQ_EN_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK, GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
++
++	gpii->cntxt_type_irq_msk = enable;
++	/* Ensure cntxt_type_irq_msk is visible before unmasking interrupts */
++	wmb();
++	gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
++		       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, enable);
+ 
+-	gpii->configured_irq = true;
+ 	return 0;
+ }
+ 
+@@ -739,7 +754,7 @@ static void gpi_process_ieob(struct gpii *gpii)
+ {
+ 	gpi_write_reg(gpii, gpii->ieob_clr_reg, BIT(0));
+ 
+-	gpi_config_interrupts(gpii, MASK_IEOB_SETTINGS, 0);
++	gpi_enable_ieob_irq(gpii, false);
+ 	tasklet_hi_schedule(&gpii->ev_task);
+ }
+ 
+@@ -1147,7 +1162,7 @@ static void gpi_ev_tasklet(unsigned long data)
+ 	gpi_process_events(gpii);
+ 
+ 	/* enable IEOB, switching back to interrupts */
+-	gpi_config_interrupts(gpii, MASK_IEOB_SETTINGS, 1);
++	gpi_enable_ieob_irq(gpii, true);
+ 	read_unlock(&gpii->pm_lock);
+ }
+ 
+@@ -1930,7 +1945,7 @@ static int gpi_ch_init(struct gchan *gchan)
+ 	write_lock_irq(&gpii->pm_lock);
+ 	gpii->pm_state = PREPARE_HARDWARE;
+ 	write_unlock_irq(&gpii->pm_lock);
+-	ret = gpi_config_interrupts(gpii, DEFAULT_IRQ_SETTINGS, 0);
++	ret = gpi_config_interrupts(gpii);
+ 	if (ret) {
+ 		dev_err(gpii->gpi_dev->dev, "error config. interrupts, ret:%d\n", ret);
+ 		goto error_config_int;
 -- 
 2.34.1
 
