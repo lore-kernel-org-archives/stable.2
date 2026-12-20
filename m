@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785457;
-	b=DyZpNfzofDiS95Q0jS3V88vdO91Bwv5SG6il+P/YhiaKNZyg9R9hsZ1n4r1QPNCyxPpk
-	 pWYvSBR/nUoWmNs2tVcpO5XBcoCVjhSC8neBITZYqStqeM3KQS9ec5BhybaGWE21E8Pux
-	 +IVxnHH7WpaXjZw+HI8g+2xVSw0NC+RSS7jDN34Vi9VrFcHDtXJnLSbLvBiZ93dSdkR4Y
-	 7jW3AyTZ1FhDge6GyewKKMQDthDDj0B4zBGS3RIaGs3d6OJ3lCAKj4/KBEiwYzlyQKRbc
-	 GG8ii4GO1MkztR423sWwkvMuSUnI0QDTXMs+wjx4tE5yzo2mKQGv5ACx/rgR9WlV2UA==
+	t=1797785460;
+	b=RRN/RzzjSh6sfp1UKnuaIp1wH2FeTPorxYFOcaWOIRIelpLeoDsc1H40AD87ZGCPozAf
+	 nwfDQhav8CqAVsMvJ2TXVAFvBhLAyKJOCmLuUEsb1jN3lbLLR+Gm3ny1fe3SABYXTLSAJ
+	 xLkupBCE+Dkq0DfYhrIj5toDoOYJVuOLtYc16UlBk54GL+8tQIdtrDk705zhRAV8RicZW
+	 Wq1U8DHba2aUrhIoRfl1Oa0y+T9/yzyvTospzT0Kl5Dm6UuFxHOo8CtJq0CzMoXHYA9JL
+	 ivt5Ma+V/7y+EXKui0mQqZxlXgArszeYdZKGj5mV+y+ioTD7yw+8L2pv+EGe4aGqWfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785460;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3yOqJJQ3m+XjepTLF3/zE8xhFQgn+JkD+K8sFBGMe0w=;
-	b=s82Mah8r5Ba3Bdqlpyv/Tj0KV3I6bVEGVugxp6WsTFIK8I64MN1FWpZoP80BCKcFEBCi
-	 d88qlnvW5ezNXuZEXMBV5zbFzPN6oITEOsK0FhKUWylQB6GY1H166gE2acxUSkHqHwDnz
-	 E7rNrdRX2bPgw6xfa7/HJJwhU6dBAtdvrZQb4RcFGeCjyODLVfRM1d4MmLHbL0XWyhzMy
-	 K6SnwVNzvi99gXetnGnKdfeCutRjvmsqH2yIevmXMLQ3x3ukLJIuhzlKiiIDZS+BVHgUC
-	 JgArXCpWHX5xyhGF9zULkmNGuOXHQboAPT9sQczBmChFyQPvixEplSDGTmo9MrBD3lQ==
+	bh=XtYpSac+8HMOySGAILxk0lI3znoO4UfiADz4ZfEpkoE=;
+	b=Eas0jL1SXWllUAgNs/oECfQw9SpmT7jNhnQ80Irmfx9ioFWpmrD1DXNZ/BWzvDVS63fd
+	 q8oNg6m1+xzVTZOiSoVhFfhSYN5XZ0R50MplntLmxdydksSIGaVn3zQ4U14NSUvijFLjN
+	 +VzwoDAaeG+xAH75rjtxS20YfPnKw+SdGJEnJzeHk/Z2tmDeRoVetIoTPl6Cy4NYxXEYC
+	 Ry6ke9BNkBdnwxq8IJqw4uy5xpmDz/ZC3nhkHsFgndQaNH4aXOxeqW7rlxWZcHfUdMphh
+	 jMmLJt3v0WQPipFDwSgzB8MOtabxFzKqok0wXXqg6nTXRAY6ppELK6Ee4J5OS8+iLSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fENFLAbd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qgxyLRT7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C3C6606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0664606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fENFLAbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA8631F000DA;
-	Sun, 20 Dec 2026 16:50:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qgxyLRT7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C5021F000DA;
+	Sun, 20 Dec 2026 16:50:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785457;
-	bh=3yOqJJQ3m+XjepTLF3/zE8xhFQgn+JkD+K8sFBGMe0w=;
+	s=korg; t=1797785459;
+	bh=XtYpSac+8HMOySGAILxk0lI3znoO4UfiADz4ZfEpkoE=;
 	h=Subject:To:Cc:From:Date;
-	b=fENFLAbdPMp2BKqX2t2H8C922LHqrpW0nHKgG+Cnks2bSxlLKka3HZwTwt05z/b5c
-	 2KUz3LhPNs0prEU+ndz8u6YC1dg2QIuPR4k9ynm4erzeNXMkxn1smVrk6GYgu/cfGL
-	 J2yiA4B6y30F3yawoU0UXQAAySnEmkn4Dq7DObD0=
-Subject: FAILED: patch "[PATCH] pmdomain: imx: gpc: Abort power-on on reset clock failure" failed to apply to 6.1-stable tree
-To: liu1298662399@gmail.com,ulfh@kernel.org
+	b=qgxyLRT724YIfhWkLuXVzgf3wLWTYwFbhoEovT10hVn96aUnQlbh+p/k8xguUaBLE
+	 pIdEeeTE5ECyrCJhynbeOsVpVyZkQPTRqQjTYNT9LLIEMOGMXZZQ/25AhLB9gmHU9+
+	 oCMpPE8Xwrin1BAyItKq0MqHSd8P1QqENaioevEo=
+Subject: FAILED: patch "[PATCH] pmdomain: rockchip: remove subdomain links before the domains" failed to apply to 6.1-stable tree
+To: aiyengar1990@gmail.com,ulfh@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:46:41 +0100
-Message-ID: <2026122040-tiptop-barn-3d81@gregkh>
+Date: Sun, 20 Dec 2026 17:46:58 +0100
+Message-ID: <2026122058-geranium-glorify-7c7d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 7da45eb5258e22755aa877e35053a64a207a8a2c
+git cherry-pick -x 7d60e6dbb7333d10e101095f7f0c36aa9fa34e44
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122040-tiptop-barn-3d81@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122058-geranium-glorify-7c7d@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
@@ -75,107 +75,73 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 7da45eb5258e22755aa877e35053a64a207a8a2c Mon Sep 17 00:00:00 2001
-From: Jiawen Liu <liu1298662399@gmail.com>
-Date: Sun, 29 Nov 2026 19:25:33 +0000
-Subject: [PATCH] pmdomain: imx: gpc: Abort power-on on reset clock failure
+From 7d60e6dbb7333d10e101095f7f0c36aa9fa34e44 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Thu, 26 Nov 2026 10:01:19 +0000
+Subject: [PATCH] pmdomain: rockchip: remove subdomain links before the domains
+ on error
 
-The i.MX6 GPC needs the domain's reset clocks running during power-up
-so reset can propagate to its peripherals. On i.MX6SX, the PU domain's
-GPU clock can fail to prepare when it uses a PLL3-derived parent and
-PLL3 times out waiting for lock on first prepare. The driver still
-requests power-up, disables and unprepares the failed clock, and reports
-success. The unmatched cleanup can trigger clock framework warnings.
+When probe fails after some domains were registered, the cleanup calls
+pm_genpd_remove() in domain id order. That fails with -EBUSY for every
+domain that is still a parent. Reversing the order does not help: on
+RK3588 RKVDEC0/1 have a parent with a lower and one with a higher id.
+devm then frees those domains while they are still on gpd_list.
 
-Abort before issuing the GPC request if clk_prepare_enable() fails.
-Unwind the previously enabled clocks in reverse order, call
-regulator_disable() if the domain supply was enabled, and return the
-original error. Have both DT initialization paths release their clock
-handles and return the error before initializing or registering the
-domain.
+Remove the parent/child links first, depth first over the DT nodes.
 
-The tool traced the error paths,
-ran git diff --check and checkpatch, and built the ARM i.MX6 GPC object
-with generic PM domains enabled and with PM disabled. Runtime and
-hardware reproduction were not performed.
-
-Fixes: 00eb60a8b4f7 ("ARM: imx6: gpc: Add PU power domain for GPU/VPU")
+Fixes: 79d12b7a7f22 ("soc: rockchip: power-domain: use pm_genpd_remove in error cleanup")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 
-diff --git a/drivers/pmdomain/imx/gpc.c b/drivers/pmdomain/imx/gpc.c
-index e0027459ad58..5e70997eb135 100644
---- a/drivers/pmdomain/imx/gpc.c
-+++ b/drivers/pmdomain/imx/gpc.c
-@@ -101,8 +101,11 @@ static int imx6_pm_domain_power_on(struct generic_pm_domain *genpd)
- 	}
- 
- 	/* Enable reset clocks for all devices in the domain */
--	for (i = 0; i < pd->num_clks; i++)
--		clk_prepare_enable(pd->clk[i]);
-+	for (i = 0; i < pd->num_clks; i++) {
-+		ret = clk_prepare_enable(pd->clk[i]);
-+		if (ret)
-+			goto disable_clks;
-+	}
- 
- 	/* Gate off domain when powered down */
- 	regmap_update_bits(pd->regmap, pd->reg_offs + GPC_PGC_CTRL_OFFS,
-@@ -126,6 +129,14 @@ static int imx6_pm_domain_power_on(struct generic_pm_domain *genpd)
- 		clk_disable_unprepare(pd->clk[i]);
- 
- 	return 0;
-+
-+disable_clks:
-+	while (i--)
-+		clk_disable_unprepare(pd->clk[i]);
-+	if (pd->supply)
-+		regulator_disable(pd->supply);
-+
-+	return ret;
+diff --git a/drivers/pmdomain/rockchip/pm-domains.c b/drivers/pmdomain/rockchip/pm-domains.c
+index 563614a7bf66..81a9163b43cc 100644
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -993,12 +993,45 @@ static void rockchip_pm_remove_one_domain(struct rockchip_pm_domain *pd)
+ 	/* devm will free our memory */
  }
  
- static int imx_pgc_get_clocks(struct device *dev, struct imx_pm_domain *domain)
-@@ -191,8 +202,11 @@ static int imx_pgc_power_domain_probe(struct platform_device *pdev)
- 	}
- 
- 	/* initially power on the domain */
--	if (domain->base.power_on)
--		domain->base.power_on(&domain->base);
-+	if (domain->base.power_on) {
-+		ret = domain->base.power_on(&domain->base);
-+		if (ret)
-+			goto put_clocks;
++static struct generic_pm_domain *
++rockchip_pm_node_to_genpd(struct rockchip_pmu *pmu, struct device_node *node)
++{
++	u32 id;
++
++	if (of_property_read_u32(node, "reg", &id) ||
++	    id >= pmu->genpd_data.num_domains)
++		return NULL;
++
++	return pmu->genpd_data.domains[id];
++}
++
++/* Remove the links depth first, so each child has no subdomains left. */
++static void rockchip_pm_remove_subdomains(struct rockchip_pmu *pmu,
++					  struct device_node *parent)
++{
++	struct generic_pm_domain *parent_domain, *child_domain;
++
++	parent_domain = rockchip_pm_node_to_genpd(pmu, parent);
++
++	for_each_child_of_node_scoped(parent, np) {
++		rockchip_pm_remove_subdomains(pmu, np);
++
++		child_domain = rockchip_pm_node_to_genpd(pmu, np);
++		if (parent_domain && child_domain)
++			pm_genpd_remove_subdomain(parent_domain, child_domain);
 +	}
++}
++
+ static void rockchip_pm_domain_cleanup(struct rockchip_pmu *pmu)
+ {
+ 	struct generic_pm_domain *genpd;
+ 	struct rockchip_pm_domain *pd;
+ 	int i;
  
- 	if (IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)) {
- 		pm_genpd_init(&domain->base, NULL, false);
-@@ -207,6 +221,7 @@ static int imx_pgc_power_domain_probe(struct platform_device *pdev)
- 
- genpd_err:
- 	pm_genpd_remove(&domain->base);
-+put_clocks:
- 	imx_pgc_put_clocks(domain);
- 
- 	return ret;
-@@ -375,7 +390,9 @@ static int imx_gpc_old_dt_init(struct device *dev, struct regmap *regmap,
- 			if (ret)
- 				goto clk_err;
- 
--			domain->base.power_on(&domain->base);
-+			ret = domain->base.power_on(&domain->base);
-+			if (ret)
-+				goto put_clocks;
- 		}
- 	}
- 
-@@ -394,6 +411,7 @@ static int imx_gpc_old_dt_init(struct device *dev, struct regmap *regmap,
- genpd_err:
- 	for (i = 0; i < num_domains; i++)
- 		pm_genpd_remove(&imx_gpc_domains[i].base);
-+put_clocks:
- 	imx_pgc_put_clocks(&imx_gpc_domains[GPC_PGC_DOMAIN_PU]);
- clk_err:
- 	return ret;
++	/* pm_genpd_remove() refuses a domain that still has subdomains */
++	for_each_available_child_of_node_scoped(pmu->dev->of_node, np)
++		rockchip_pm_remove_subdomains(pmu, np);
++
+ 	for (i = 0; i < pmu->genpd_data.num_domains; i++) {
+ 		genpd = pmu->genpd_data.domains[i];
+ 		if (genpd) {
 
