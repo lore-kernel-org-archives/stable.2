@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797786887;
-	b=IuDLlEmkj4yEuDtYMjPS8nDSj0VAR+K8iAWLWWE8MI9ptWHyJjw1pZy7KDp6st0jsba4
-	 PQoZ5T4f0LgS2Mifd5T9gek9XTYnETw2O1tCpSs9O0GxnTuECQ2CIotbUE7kFQjCANDs6
-	 QZRUrAOKTnvmhw3q2KcaDwcLbg1toxoZjGM/ZNWYt8InBqTQBjTw+Ewhavu38y/m1Uwjz
-	 Vtsk/HKQmbwsy9x3FNWquuYs6mtN0OMYW1b0YW/TqLEPpyczKKvCzPgjfVjgI6ijYePEn
-	 BR0RerNtfTI0FXLSJhR6VmM4k07BRCXFphSjCVsAQfeQ7wHX6uD5NXexMdYE9WiNWzg==
+	t=1797787201;
+	b=LPeznpR1SLU1a0Tt7yuR3OAnEHbPgIccggMDfb1dNRgwh+Rn7h+rh/cMAqq19ZA2G9Ro
+	 tehEKy0HF+DEB+rrCYJFch3YYgNDTCxt3sT1lUlU6EOqkdKhTPBLOLPxUmfGJmWYl3NHx
+	 ZNkcXJtb6vZPXqrdiw5E95FGdp6XS5sf42gJ2MnAe0WhYeXi/CRVZAbOWX1ICwjJQVVTl
+	 Gvb8Leome8E5GXcSS3prdnkRiTEG0yWSHzEK8+fxjBlAEObmZ4uSl3Lfvt5+LU6Y/OQ78
+	 s/ZOg+tVqe9IuaQB1K47wSy8x7cXxJz0ceCSCkD8zkJgm3OD853cgcDM0shlv6kIfaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797786887;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LU654mAngiElhw7aVUPk0mx4cx0MVEpi6flquQaYbio=;
-	b=hJ9t4+zQPdztr+TwI53Jm8N3RtbmnmOL+Fy1m3EZHgAUwTOjUHTdAJO/ItCbGbaVIKia
-	 Aqx6OoX3ZXqGyDUzBIOqftjwABpv35iesvSKXW+dgAKSmteuMqveb3n0zZHpZTjG6xFqR
-	 /yOYfKHuEclZ5pLW/Txu1fo5r6ZXaThj53blD3Qeb1Xe/+Sa3VQWOoEX8PPCB+k8eKdEd
-	 prQkv8hXBu6IiJ22dK+QtV9ONN46gwEo6aXkq0gcdPuOenFkhFKrBiOQ5Lf6MQYbox3U3
-	 ylxGRUgnc6rCEFXJZanzmZCgCMXV8Nfwzo0ZMR9LeQK5UUV2jM50zV/KvsAW4Q5py0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797787201;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=yOefk8ajLknmvWexjXvjGPPM6E8Y+6ap9LaIXsPTQRs=;
+	b=22Ld5dvUQ5+wnvMze3iVKJyz9QKr5XUIlOBSXZP5NYho70COrMgRIX1bFehH0igouKbs
+	 Wyqfm87cJOogrGXbz9Vrs5O7JqXzQffTIEMfoMcYaeIVsJ4WIRXKsuAhNzv28tTuTtbin
+	 xh1xNLCAs7VAk9ptX5LLzcgMGNAWtjCbpxj+8C2LxbvS4G9ir0gqpoQFhCbFgoSdAEkp3
+	 lm4N//2UytpqTNZ4sCKN2I52FQ9CXVDTMrSGqQ/mytoAZNEoYz5zmcCkaKc/CNaWHtoeE
+	 9bbYv20xVBmwhckLqG+YlzZEuTqFzr+T+Q64Vu9VP3i8h3p+vCiv43/gsQgkqppnhSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tppqjsGP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NwZ4QJJ2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C038A606A332
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:14:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13295606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 17:20:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tppqjsGP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DCA71F000D9;
-	Sun, 20 Dec 2026 17:14:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797786887;
-	bh=LU654mAngiElhw7aVUPk0mx4cx0MVEpi6flquQaYbio=;
-	h=Subject:To:Cc:From:Date;
-	b=tppqjsGP6rxTCOOV5S9sxQZxzvGQyedkbnPqbPldTqMNahQyHZ7tfzRK/iHjqNVrF
-	 NcjvtYWTSWTHltcjXrxIaIB1scG/WNP1+V0+qjz2TTlejENxNR1OgW6WhZ2YthOOjp
-	 R2NzD2wv9ANLbz+gW+KmRd7Vvi+bigZTNnYIioxM=
-Subject: FAILED: patch "[PATCH] drm/amdkfd: Report the full SDMA firmware version" failed to apply to 6.1-stable tree
-To: Jesse.Zhang@amd.com,alexander.deucher@amd.com,felix.kuehling@amd.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 18:13:10 +0100
-Message-ID: <2026122010-proclaim-faceplate-8b90@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NwZ4QJJ2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ED671F00AEB;
+	Sun, 20 Dec 2026 17:19:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797787200;
+	bh=yOefk8ajLknmvWexjXvjGPPM6E8Y+6ap9LaIXsPTQRs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NwZ4QJJ2hd+EhdelEOIV7A+iJGaaGhDog7joRPYryrJzMvuoPqMeDAgfF1ASbd2zx
+	 vpvGkonliT+yeXz/yJoIyZ/YnLpLM3gryFLV/pDlI9RrdE3Gpd9bQzl743oyhnlllr
+	 BJDQiyHkZ2Yk1CpntJa5JRXWGCcbtNXcNDAlphXQ5/PcN+tAVCzsC6JhN64i57HXM6
+	 zOBmJtJVCPtiU4EswU/jTguOmnsOZlxn/5+0WNZLgv8V8TBSr47nlHb7FOmxRJDIn3
+	 8YPg4eE/fq/YzpRWVZX0vwB5Y8UusTVLTjct443ZlmVtz3EKjRoEZFqK0ethvlYrkP
+	 Fk121h1Ptl7dg==
+From: Nathan Chancellor <nathan@kernel.org>
+To: gregkh@linuxfoundation.org,
+	sashal@kernel.org,
+	stable@vger.kernel.org
+Cc: n.schier@fritz.com,
+	ndesaulniers@google.com,
+	Nathan Chancellor <nathan@kernel.org>
+Subject: [PATCH 7.3] kbuild: Move clang's -Wunsequenced-volatile to W=2
+Date: Sun, 20 Dec 2026 10:19:49 -0700
+Message-ID: <20261220171949.3811315-1-nathan@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <2026122008-skimmed-underwear-7e7f@gregkh>
+References: <2026122008-skimmed-underwear-7e7f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,78 +61,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
+commit 78630b946bdd7b6ff208d49aaab4aa1a5294620c upstream.
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Clang recently added -Wunsequenced-volatile [1][2], a sub-warning of
+-Wunsequenced, to warn when accessing a volatile object multiple times
+unsequenced, which is undefined behavior per C11 5.1.2.3.p2 and 6.5.p2.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+The side effects in an initializer list are indeterminately sequenced
+relative to each other (C11 6.7.9p23), not unsequenced, resulting in a
+bogus warning in kernel/sched/topology.c.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x 0241bc6db2207b2998b1d0b8a17e2f327dace167
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122010-proclaim-faceplate-8b90@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+  In file included from kernel/sched/build_utility.c:86:
+  kernel/sched/topology.c:2008:29: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced-volatile]
+   1998 |                 .last_balance           = jiffies,
+        |                                           ~~~~~~~
+   1999 |                 .balance_interval       = sd_weight,
+   2000 |
+   2001 |                 /* 50% success rate */
+   2002 |                 .newidle_call           = 512,
+   2003 |                 .newidle_success        = 256,
+   2004 |                 .newidle_ratio          = 512,
+   2005 |                 .newidle_stamp          = now,
+   2006 |
+   2007 |                 .max_newidle_lb_cost    = 0,
+   2008 |                 .last_decay_max_lb_cost = jiffies,
+        |                                           ^
 
-thanks,
+There is a proposed fix on the LLVM side [3] but there is no guarantee
+it is accepted or applied in a timely manner. This warning appears in
+every clang build because build_utility.c always includes topology.c and
+is built unconditionally, breaking the build with CONFIG_WERROR=y / W=e
+(such as with x86_64_defconfig).
 
-greg k-h
+Most of the other instances of -Wunsequenced-volatile found in tree
+involve jiffies, which is marked volatile merely to avoid coalescing
+loads, not because it has other side effects. Those instances were
+generally in old code, so while they may be pointing out undefined
+behavior on paper, they do not appear to be problems in practice.
 
------------------- original commit in Linus's tree ------------------
+Move -Wunsequenced-volatile to W=2. While it does not happen all that
+often, many developers and maintainers uses W=1, so they'd continue to
+see this bogus warning. If this warning is fixed not to warn like above,
+this could be re-enabled to see how frequently these warnings happen in
+new development.
 
-From 0241bc6db2207b2998b1d0b8a17e2f327dace167 Mon Sep 17 00:00:00 2001
-From: Jesse Zhang <Jesse.Zhang@amd.com>
-Date: Mon, 7 Dec 2026 14:31:41 +0800
-Subject: [PATCH] drm/amdkfd: Report the full SDMA firmware version
-
-On Navi48, KFD topology truncates the SDMA firmware version from
-0x00798e96 to 0x8e96. Store the full 32-bit value returned by
-amdgpu_amdkfd_get_fw_version(). Use the same width for MEC and MEC2,
-which KFD reads through the same getter.
-
-v3: Also widen the MEC and MEC2 firmware version fields to 32 bits
-v4: Print firmware versions as unsigned in the PCI atomics diagnostic.
-
-Fixes: 5ade6c9c35a8 ("drm/amdkfd: Report SDMA firmware version in the topology")
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 9bf16f80de2226e6d797c6603fc9fc69e7fb1b05)
 Cc: stable@vger.kernel.org
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Link: https://github.com/llvm/llvm-project/commit/46512279b688d3db7fbda7e97420b9a398d1333 [2]
+Link: https://github.com/llvm/llvm-project/pull/248346 [3]
+Reviewed-by: Nicolas Schier <n.schier@fritz.com>
+Acked-by: Nick Desaulniers <ndesaulniers@google.com>
+Link: https://patch.msgid.link/20261217-kbuild-unsequenced-volatile-v1-1-996659b09cf7@kernel.org
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+---
+ scripts/Makefile.warn | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-index 0f96c9e3fa4d..587a808a08b5 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
-@@ -780,7 +780,7 @@ bool kgd2kfd_device_init(struct kfd_dev *kfd,
- 	    (!kfd->device_info.no_atomic_fw_version ||
- 	     kfd->mec_fw_version < kfd->device_info.no_atomic_fw_version)) {
- 		dev_info(kfd_device,
--			 "skipped device %x:%x, PCI rejects atomics %d<%d\n",
-+			 "skipped device %x:%x, PCI rejects atomics %u<%u\n",
- 			 kfd->adev->pdev->vendor, kfd->adev->pdev->device,
- 			 kfd->mec_fw_version,
- 			 kfd->device_info.no_atomic_fw_version);
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-index 09a6b82cc809..fb9b76f4f7dc 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -354,9 +354,9 @@ struct kfd_dev {
- 	bool init_complete;
+diff --git a/scripts/Makefile.warn b/scripts/Makefile.warn
+index 5216a0ffd41c..329d0c30c7f5 100644
+--- a/scripts/Makefile.warn
++++ b/scripts/Makefile.warn
+@@ -163,6 +163,7 @@ KBUILD_CFLAGS += -Wno-shift-negative-value
  
- 	/* Firmware versions */
--	uint16_t mec_fw_version;
--	uint16_t mec2_fw_version;
--	uint16_t sdma_fw_version;
-+	uint32_t mec_fw_version;
-+	uint32_t mec2_fw_version;
-+	uint32_t sdma_fw_version;
+ ifdef CONFIG_CC_IS_CLANG
+ KBUILD_CFLAGS += -Wno-enum-enum-conversion
++KBUILD_CFLAGS += $(call cc-option,-Wno-unsequenced-volatile)
+ endif
  
- 	/* CWSR */
- 	bool cwsr_enabled;
+ ifdef CONFIG_CC_IS_GCC
+
+base-commit: ea5adf2e9e933a41805de530979d773340ee0cc0
+-- 
+2.56.1
 
