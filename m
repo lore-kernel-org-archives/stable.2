@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778733;
-	b=efPVhSziHlz7clu/+yBM+5sKpooVO8oIoPyHA4crA/KCVeGcasXAbAykc3UYvTBLSNlQ
-	 oTD7YpVS3r+PraIpwwR1Htau3ipIvykFSQ8zd6+k+QheMPb+XMiDjUvc3Bi6OeFWIujwW
-	 iX9J2xKDnXbzL4nvFYMHezt25SdYVHiS2UDi4z5kP9gNZMaVJosB1wNrKJjAlLpjTeSeO
-	 bhzY9UM1STJJbu9k7G12Y7v/7vfB0uipO8orzwSdqbQJe4LheC51ZGbPfwfCmfdK9j2EA
-	 JwJDqIeApdoFiO77F4SMpaPmg6UnWetbSj+qqvMBAOgyyD9w4qo5vvmp2dGYSy81Fwg==
+	t=1797778807;
+	b=oq1+9FUs79GYp6xEf5JdYaYBN9K0UNo21t9TVEY33aUSpHR+Bq01DWBAHxNYUdKhRpKv
+	 nYlNCoKjEX/bNB9JnW99hRUrTLwnCGc9Dboe/QK61PecJmsFdDOZOUxL5SqnVJrq/oyHO
+	 l0WdndM9GrabSIgZSlzAIUGqyu9kh/0pYEUwNLZdlqTSYPy6sb7dEurVpr9W096VBBwFT
+	 AJDedPXWo/pceSolVGw/M6PV2dI8GhgJNnCF69G2hV0EQH6R7GA+twCo/0dDhJs5xLl9M
+	 zaj5YiVVO/CTFBfINNCXboPUPXLmyg6wrrzR8zMCo9rXfSH9QGKSWLbjOyLSKZtbSog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778733;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FG36EzTO447EMalUSKwmoqLgxTxwSGTZy2MeJvoEx/g=;
-	b=ykm4vVQOSo8MBNtd6BEgJpOASq1FQGRJ1YcYXBVU0puOZbTOmpX/dQYBSqjs+/zSxRmC
-	 b4TqViAC0RgeU63KkVeb/z7qB0cMvTncly90xWR3wTQB5RGtNShxNLfxFtdoHq/7w86II
-	 P3vhQNw4+Mi+8K++SSRgDx4Yb3w8yAcVWkuqiTJgSjwAMRE5erOTrncJuAcrH88CIV1hy
-	 PehjAnoBXFw0bssCxz+VPv2JZK1d8PYe6o2r1FMk72nMSFCRBf6eRScMmJd6g9rL0wzVj
-	 UpJVZLwjzYSGh2RMEvYnXj05N6r4cLksDg0P8HIXvGrYy7JaQzF3pv+nAIQRdFH+m+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778807;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Gl+NFDyvEIY72GwCn8QQmll41gHGONeqRooWPTQXFXM=;
+	b=ePkn9E2HwGrFQXWX1yuHXx9TUUgDqX9z6y/OE5zC9Aoe221dPDh001gPEwlpvWHRbEQn
+	 Y+COmXgINXKQzarvGPMSGx19zXuGzdJtgxqKF4uwJmhLRGXUnBTmzCOXB5LCAA1kBGtyK
+	 iDjQUblYqvwxbWGoVYhTIjsV9R7RC/wGuojuPGtgp9HmVBBTteW51GGegTv4ab9STWo62
+	 cMzBpMgQIJi8ErnYAlMeUX1pIfm+TnUvtDY3Of/nO8HbaFWic0mbHqTp4QQgfuCyBNxtr
+	 Xx/sC+X1bEkeCALQsXrKuIQdE5kVCn3xPv8ZHwsKFW3SH5isz+Mai+o9cG6H50tc5Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uzG5r3tC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lE/9RGDd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53E5606A31A;
-	Sun, 20 Dec 2026 14:58:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FD1606A32F;
+	Sun, 20 Dec 2026 15:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uzG5r3tC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3F831F000DB;
-	Sun, 20 Dec 2026 14:58:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797778733;
-	bh=FG36EzTO447EMalUSKwmoqLgxTxwSGTZy2MeJvoEx/g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=uzG5r3tCIkgzECAeurSLZwc+LY9NP1v7eFSVd/uS+vgzrw5j74j4G6lh/u0xa+YjQ
-	 fD/hUyXoOCiKINbKz3gHizhQWlOyM/opgn5U1v//PCTCPzaBO1YCrantEju4ixVwaI
-	 R1LrJtxdR51oV2vuxLSyi3VhEX8BzVJpLlh1jD9M=
-Date: Sun, 20 Dec 2026 15:52:17 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Runyu Xiao <runyu.xiao@seu.edu.cn>
-Cc: Brad Warrum <bwarrum@linux.ibm.com>,
-	Ritu Agarwal <rituagar@linux.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Steven Royer <seroyer@linux.vnet.ibm.com>,
-	linux-kernel@vger.kernel.org, Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] misc: ibmvmc: Copy user data before acquiring
- hmc->lock in ibmvmc_write()
-Message-ID: <2026122027-salon-agreeable-86b3@gregkh>
-References: <20261220132201.4162990-1-runyu.xiao@seu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lE/9RGDd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850691F000D9;
+	Sun, 20 Dec 2026 15:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797778806;
+	bh=Gl+NFDyvEIY72GwCn8QQmll41gHGONeqRooWPTQXFXM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=lE/9RGDdcUW8JmVDeoZ1sSmOhN4k7A8W0+H8K3v8Tqdp0xDY44ru5iSbDnsJLMlRe
+	 objjQCp0ROFC2GBjfKOAQaHqrGzE8m57/YElEEeSpAJFbVMv0I3nobnFx9CFLXlFB4
+	 dE1Bkm2ebTVOxm3RrS5ymutvyYa5OeCCW+EROamiHhJT1vxNkj+DRsTwf0DhNqc+Ym
+	 s+PP4S/xaf/PbDdKtDTIpq0mG9j9O83Po/qxDJZvAj65KF3/C2mjcgcru+kmXCBBQE
+	 hShHgZ/7S2wykzdHr5CM8inGMvWzFCqGQbsuRDlKLrRVynQ19WiraiHr0BA/H1hkg0
+	 0wVeuLxgKID0g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FC0E3809A18;
+	Sun, 20 Dec 2026 15:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,36 +53,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220132201.4162990-1-runyu.xiao@seu.edu.cn>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v3] eea: do not credit TX completions without a matching
+ descriptor
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179777880501.2817243.14246023953560623830.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 15:00:05 +0000
+References: <20261216022918.36188-1-guohongyu@cmss.chinamobile.com>
+In-Reply-To: <20261216022918.36188-1-guohongyu@cmss.chinamobile.com>
+To: guohongyu <guohongyu@cmss.chinamobile.com>
+Cc: netdev@vger.kernel.org, xuanzhuo@linux.alibaba.com,
+ guwen@linux.alibaba.com, lulie@linux.alibaba.com, 13057616121@163.com,
+ stable@vger.kernel.org
 
-On Sun, Dec 20, 2026 at 10:22:01PM +0900, Runyu Xiao wrote:
-> ibmvmc_write() acquires hmc->lock with spin_lock_irqsave() and then
-> calls copy_from_user() while holding the spinlock with interrupts
-> disabled. Because copy_from_user() may page-fault and sleep, calling it
-> in atomic context is invalid and triggers a sleeping-in-atomic bug.
-> 
-> Dropping hmc->lock around a copy directly into vmc_buffer->real_addr_local
-> would risk a use-after-free if a concurrent HMC reset frees the DMA
-> buffers under hmc->lock. Instead, validate the write size against
-> ibmvmc.max_mtu (bounded by MAX_MTU, 16 KiB) and copy the user payload
-> into a temporary staging buffer with memdup_user() before acquiring
-> hmc->lock, then memcpy() into vmc_buffer->real_addr_local under the
-> lock and release the staging buffer with kfree_sensitive() after
-> unlocking. Pair READ_ONCE(ibmvmc.max_mtu) in ibmvmc_write() with
-> WRITE_ONCE(ibmvmc.max_mtu, ...) in ibmvmc_process_capabilities().
-> 
-> An LLM assisted with this patch. Our static analysis tool flagged this
-> issue.
-> 
-> Compile-tested only (ARCH=powerpc pseries_defconfig + CONFIG_IBMVMC=m
-> W=1 build of drivers/misc/ibmvmc.o with Clang 21.1.8, zero warnings);
-> runtime behavior was not tested.
+Hello:
 
-Please actually test with real hardware.  You all _AGAIN_ flooded us
-with a ton of untested and incorrect patches.  Please do not, I've now
-just added your domain to my "never apply" list, odds are other
-maintainers have as well.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-greg k-h
+On Wed, 16 Dec 2026 10:29:18 +0800 you wrote:
+> From: Hongyu Guo <guohongyu@cmss.chinamobile.com>
+> 
+> eea_clean_tx() credits num_free for every completion it takes off the
+> CQ, even when it maps to no in-flight descriptor: an id outside the
+> ring, or a meta whose data is NULL. num_free is the only transmit
+> throttle, so a device that emits such completions inflates the credit
+> count past the free descriptors: the queue never stops, the free-meta
+> list runs dry, and __eea_tx_desc_fill() dereferences the NULL returned
+> by eea_tx_meta_get().
+> 
+> [...]
+
+Here is the summary with links:
+  - [v3] eea: do not credit TX completions without a matching descriptor
+    https://git.kernel.org/netdev/net/c/037d5ea78604
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
