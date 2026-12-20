@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797797365;
-	b=pG9eDRFZ2qkKjKm5Ex9RM8Rb1imLzykstAQ1thesNttAgh9lQTUoN0x6SAfDPTlsmZFP
-	 KMXgr95wb8Ew4cBnPpFCEC6BdYBPTzGgjT8ymf7+yZN54CkZve7uzxWcno2epBFsRpzly
-	 Je4H/LGUcd7xgQKgQ0bBJBH8vE3LB+FmIs/Za2qqa/SEMIrKpeWfjGWh31Z0JksTfa1/A
-	 z0X9ougF0fMM70O288OUqQXHF+2L7TgX0pjD3/YXwQjNqYGevCLyBsdoIxKmPWLuQSPIO
-	 hKuixE76UMw/65gIeVocWHVHGducd2YwvQ+APDAsQreovL92MNkrHhgtZOms+OQTs/Q==
+	t=1797797494;
+	b=5MkPAsdW5bRhjDFTkkyOI0egS5xcJ+OQTfjbE+HbYqegteZeNjcRC/9as+FLUTwcTPJW
+	 bcPepDccobiTN6YPGj3V7OxKzIdq4X7HxzlYpBfnuOVnDQS0BEbGYg7Wk6V5hd2axRwpr
+	 yQyTVDnTQ9gFniiCqKdxFRA697BU0idde8ZGENygQISdC9pYfbG653LEKCmzaoPS+weWW
+	 gFqvfalgbiY0Qh8GgQJ3RuUeDyoA2SCIU8CkAkkQIFuoHkMx1s289rnHyhqEF16yTdBYO
+	 C4TdHdwycJp/QyLHA+yqvE46j3JPmsRQIaRHHjoyEYaAT/DXC3gOrZathRX29zExG7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797797365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797797494;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UuzjJ+iVV/gvPsD27vuHNlDeGjvF6jNWjgAMD1i2BhI=;
-	b=RYPREVxI6dRuLJVOAnon/knN6aUqHZmF8Nj7mf4Ncpup3Le841PV8VHEakXoWqUJjxlM
-	 zGl13jIUZzc09nqfqZ37aaA1g+NrxHC030/datTGUge66GghTEm5M4gb/4yPMWV8o8iIa
-	 jY8Hcm50J0kOOKAoIF/rQKJWp/RECs93qvMKOr3HDXtZud8zrh5QJefSwfO4iEUX4S02+
-	 B9ap5R7F17frV9L5hNxDoDbX1BHLhgKWaqkFXe/rdlwMEtDvMsElLdjQKDxn3KQupggai
-	 F0asx0Lz/5bG3ae+Ox7NPNKxLUSsibI7EckmDNE+YCcRfKPJ2Rv9JD10RWBfKMpbiRQ==
+	bh=SpZctQ3UdvQemf79IOpCS8w4nWUoniY1naZfhod3LD8=;
+	b=1DMH+uggbv+utyll6c/yCbXu/Tz4lXhgV+nw0KlkHP83oq4h1K4F04Y7sCcI2HQlrHHr
+	 eUlqg8W4cYOaZl34/jf44vzNv5+7GOKkfGVihrTs+Armu+EsbciHL2jUo1SiHyjVCwbfy
+	 v4h9+NAHVmam+gKSgXIXHrlEYmXN4rGmuxbL6EmBry1LW2jh7fSOMjztOgmSA6kAwJltI
+	 7b7HUg1LZYBKAN2J2uMqcYfePLJMq++xbZWaVsgC/tQMpZ9YDxifY+E4ZFxr0zp+jbOy9
+	 VuQ92tA51VWng6K+F8bg+8TTeM5jqLcLIDqAFvdTlZ+RF1VXYedQMyPRbUzM5zDrDzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmLUFGqt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBHQ27Os;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 496CA606A31A
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:09:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9539C606A31A
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 20:11:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jmLUFGqt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D0341F000D9;
-	Sun, 20 Dec 2026 20:09:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBHQ27Os
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64431F000D9;
+	Sun, 20 Dec 2026 20:11:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797797365;
-	bh=UuzjJ+iVV/gvPsD27vuHNlDeGjvF6jNWjgAMD1i2BhI=;
+	s=k20260515; t=1797797494;
+	bh=SpZctQ3UdvQemf79IOpCS8w4nWUoniY1naZfhod3LD8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jmLUFGqtqQ8/5nSo3litiULC66DfYF0zsPEc+nTLaKj+zW83pTpRM8UYkFTjtSE53
-	 l6Gns4FTD23vOhtoeV6n9ayukcNDHISAWL8j2rGj9vUkYnTC8wwzGdk0wtI3v65QjH
-	 86YO1MWVC1/NTLwpQvoZEyNNX1C2se5l8vpbGkqEbM81NjN8+5ha762DmnOGpVSNN0
-	 NpiizyR2EfDAoMFrYW3BRdcjsAWmxbBl02ZxdoXj0yxHq1E1+GTlzovc4jeNIHxaOB
-	 F5mjV1JYbWHIliJK2s8YOmVYo2bFBkePIyChp4pFz6g2kJOCqPmh3HS/Gjc2/7yn3S
-	 u0MgQredthpzA==
+	b=VBHQ27Os8y0lPCOrJGJduRc9SedBZFqz46pFMJ+qnWd2gRFUMh8wvh3U7bj5THD3A
+	 wSm+Z8JAyf7Hc3HJfpw56bYuLNRB/X5Irddx/jZGRZMD9N5CXW4NLQMwnawC0YwQi9
+	 AYnsCA/zMU451IILDiBhSnMYLpm3cO/lZhcskVxzr2fpLXuhfz2DQ+U0YJ4ROXHOxX
+	 tf6Q8PoJa78419FBOMrNfmdtnlJUCmVpY3Lu35K/2mhzVtoEO3qIgrdZT7P9ym2Y5b
+	 08BoY8WgHWKHKA68XbolMicEKRbvd3jtEVpztmLfnZ0qjfqpCqiIlq/qm1LQ2kbgzH
+	 M/DDtjdk3MhIQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Alice Guo <alice.guo@nxp.com>,
@@ -46,12 +46,12 @@ Cc: Alice Guo <alice.guo@nxp.com>,
 	Frank Li <Frank.Li@nxp.com>,
 	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] watchdog: imx2_wdt: Allow deferred probe
-Date: Sun, 20 Dec 2026 15:09:23 -0500
-Message-ID: <20261220200917.884290-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] watchdog: imx2_wdt: Allow deferred probe
+Date: Sun, 20 Dec 2026 15:11:32 -0500
+Message-ID: <20261220201127.886155-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122019-ahoy-calamari-6336@gregkh>
-References: <2026122019-ahoy-calamari-6336@gregkh>
+In-Reply-To: <2026122019-impromptu-awning-809e@gregkh>
+References: <2026122019-impromptu-awning-809e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,10 +98,10 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
  1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-index 1223d0c38f1d2..4e9dacbd2c059 100644
+index 0e2a486861f5c..b38a4c39d433b 100644
 --- a/drivers/watchdog/imx2_wdt.c
 +++ b/drivers/watchdog/imx2_wdt.c
-@@ -264,7 +264,7 @@ static void imx2_wdt_action(void *data)
+@@ -254,7 +254,7 @@ static void imx2_wdt_action(void *data)
  	clk_disable_unprepare(data);
  }
  
@@ -110,7 +110,7 @@ index 1223d0c38f1d2..4e9dacbd2c059 100644
  {
  	struct device *dev = &pdev->dev;
  	struct imx2_wdt_device *wdev;
-@@ -476,15 +476,17 @@ static const struct of_device_id imx2_wdt_dt_ids[] = {
+@@ -428,15 +428,17 @@ static const struct of_device_id imx2_wdt_dt_ids[] = {
  MODULE_DEVICE_TABLE(of, imx2_wdt_dt_ids);
  
  static struct platform_driver imx2_wdt_driver = {
