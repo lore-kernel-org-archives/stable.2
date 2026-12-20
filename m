@@ -1,63 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797783419;
-	b=QHOoLeyZ9A/brmUgXwhqqgStfLFIST9JXENT/6A2E0X4tVKn3SIMXXXmhYobg4NqFXlp
-	 0cTPhUEGg2mYLczDUvG7AOqCjwGcoXFDQjLQP1sP0R1zcIYA11GBib5Wv5PhpOV2UURmw
-	 xkr56xayWELoO+iJavsQhXhtFxAMIDYT/JjCS47fNzrlhkk2MvOiCb2wCcL6R2VNysrUI
-	 RVjHrWwqRUOWo1lk2BtvwTwnBQeJH+TKWnpmhPCib2GMQEQvc+wjit8kC7P/UmIWRSD1s
-	 5G9kLFqlOxVEp7ZeZESHukSL1PPnrzIHXEshfvJGu1m+DahJPedjUacqrkrhI/xb1yg==
+	t=1797783469;
+	b=U2XAgLoxN8UhU2guSR66/7Y3lyfYQLxTw8b+4hqZacUFDuumnXQUvlLIfscVxAfUyIj4
+	 YMvXaynHJYBE+JvRl3mSjo2uBDn3Z97OhpC0qXca2IK9yHgql2FpVN51IJCgzruBMb1KJ
+	 SpmFr10ROCLbYoWO++r8kjU4y2Etpoe8EwzbnlcXs8R6aiudSH9VYdcZv9UEZ5dnfHyqO
+	 sxITCwr436hdfiwINHYUHwY3E1XCviCYMXelWg4H89zBDcFEbVIZQb1l3XFEZKICR+OMu
+	 lFBfguEsmM1VbR1QW1lpfSiBLrHWp0InA39K6ublCK1yyDEGtbBTRytrcPGMVsLtyWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797783419;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Sm1YHLKXjIK2rGkHMAvBwbTLZqDrNiWDsc5oI4YtjyA=;
-	b=oxY7FuJB02G50KRPxjZ5nD7fI3+MWi0E3FhMLH40zmMSKFqgPHU1sRScOJiu0t+2fbtc
-	 ug6xOk5ZTixnzS9Irv/EAeRLFrP+exsJDPXQgQZroMNKRa8DxNTMMjKOoMe0fh+2qAy+g
-	 R3xVMvYo69839BT/dcLnD2F5ZA4vIPSekEVJzKxBTgx6wnV3YCmpX2OJYM4IzXMNVRNFM
-	 aN2bO1iNwNCFWz7v4vTEXISsQFQPhqz5QgjQIbVxgchNf5vCOCiNtTSSEXOzVLhKhzXru
-	 Wvi22cVINbTNV/Ug082kUFyhXLz8hhRjWjLovUO3w7oEeY0TSxtOTx/KHCxQiy0tTBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797783469;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IH5Cz6XU4/kktEOstN56Dijj/K+Jo6cgpYbhLmMS758=;
+	b=zXgPRpLnptAAlI2HSuv4e6rUuknB3Zh/kgr087qrmvczjqT2ZiSl8v6UA+zyCNwgYKa5
+	 v5nxjJi4q0K2y4BwJaeI4Y2nfKYADQD5BDAdiySOxiwR733aHYjGo7d2O2oSuRSk5I/w3
+	 lEZ4zM+ujjTAAwJCctabEctT5MRbpZ7roChQo13yVbBHxXO7AsSviNjkPeN4Ccy5e8f6u
+	 XJlxre0xqivoumZGSGost94QL6XpExc/6YM5h4M9Xib/VbGWuR9HPWQBHCNrJoitJnffm
+	 Z5xm7WL0uxM4TvGkt9J+8FnyVswPW9/Qo+0sfej3HUHDHCyYQtkru8HuXcZvYp8+xRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=olllmEei;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ME6yOccm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6299606A31A;
-	Sun, 20 Dec 2026 16:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6299606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2653606A31A;
+	Sun, 20 Dec 2026 16:17:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=olllmEei
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=Sm1YHLKXjIK2rGkHMAvBwbTLZqDrNiWDsc5oI4YtjyA=; b=olllmEei9svYVbWUZb2V0vim8s
-	tJIpR8396+GIHCM+joR7+1U5VE1/NxL6FhBFLfmiIeNjMwGdGF8H9+RUWv705cE3qLlw7MFSYjI5s
-	vVYBMkOBWk1XlJM+OXfAYkLzx6FaHlcaaJKXPVZqR1Qv+9mkDonmCZe4Z89N88OmjyIo=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfJae-006GSj-2C; Sun, 20 Dec 2026 17:16:52 +0100
-Date: Sun, 20 Dec 2026 17:16:52 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: willie.wiholm@tritechsolutions.se
-Cc: Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
-	netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v2 0/2] net: phy: dp83867: fix Wake-on-LAN without a
- PHY IRQ
-Message-ID: <f1ab4fae-e0f4-434e-9f48-7c9cb081284a@lunn.ch>
-References: <20261220-wol-net-v2-0-d8cf66d9a264@tritechsolutions.se>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ME6yOccm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66BB71F000D9;
+	Sun, 20 Dec 2026 16:17:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797783468;
+	bh=IH5Cz6XU4/kktEOstN56Dijj/K+Jo6cgpYbhLmMS758=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ME6yOccmw3dyHvvff65LYDvQSLnnhkLzSqEnijqNhds1N0ZnNAt/NjlrckWTcGBCp
+	 AdEZKmJdF1c+13xID41IBZkF+eBC4VBd5JfzfMgp6rOgRnZpmYjkl2EfpY08rWNBHa
+	 PjNC9Vh+YURdu0ppMd9hVqik0gQor+u2j7mAZkODtRg8tk8Wn4HTUCUTIEWQn7y0L0
+	 9sePinp3gMiz2IfVzHqdLeKGE7SNglT/ty4nbunquLgBMa3nF4jV6bIVbmwHw6gwVf
+	 Ikxi9SxraTI7CjUJvnJ/Fmz/vvmnU9cZDoNbMnbSNFdFF9NyIl5BHiPmcN1UKCTPkJ
+	 8O14lsxa6gbuw==
+Date: Sun, 20 Dec 2026 16:17:39 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, shuaijie wang
+ <wangshuaijie@awinic.com>, linux-iio@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] iio: proximity: aw96103: fix firmware memory leak on
+ allocation failure
+Message-ID: <20261220161739.26920c27@jic23-hlaptop>
+In-Reply-To: <20261218-aw96103-memleak-fix-v1-1-ace5188c4b0a@kernel.org>
+References: <20261218-aw96103-memleak-fix-v1-1-ace5188c4b0a@kernel.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,17 +62,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220-wol-net-v2-0-d8cf66d9a264@tritechsolutions.se>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 20, 2026 at 04:16:15PM +0100, Willie Wiholm via B4 Relay wrote:
-> Wake-on-LAN from S3 is broken on an Intel Elkhart Lake board (congatec
-> conga-SA7, dwmac-intel with a DP83867 over RGMII). The system does not
-> wake up from the first suspend after boot or after a link down/up, nor
-> from a suspend after a magic packet was received while running.
+On Fri, 18 Dec 2026 15:43:09 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
 
-This never worked, so this is not a regression fix. Please post to
-net-next in the next cycle.
+> If kzalloc() fails in aw96103_cfg_all_loaded(), the function returns
+> -ENOMEM before calling release_firmware(), leaking the firmware object.
+> 
+> Move release_firmware() to aw96103_cfg_update() so the firmware is
+> always released regardless of whether loading succeeds or fails.
+> 
+> Fixes: 07b241262dca ("iio: proximity: aw96103: Add support for aw96103/aw96105 proximity sensor")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Joshua Crofts <crofts@kernel.org>
+Applied to the fixes-togreg branch of iio.git.
 
-	 Andrew
+Thanks
+
+Jonathan
