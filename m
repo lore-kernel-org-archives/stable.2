@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797747142;
-	b=soYgSJW2afTlU658/eCsBpJ8Slg5Rv/ddfxcYNqlnBoIlMIKzUcWfNgmBIj+xdEOpeqE
-	 +cV1iVx0klVUknpKB38Zq5PeX9IZVbheZy7EBfqVXt9/+KXAvtuCXZ3V+//+whULBHzI+
-	 OGCb/6tBaqOCPG/uMGDoE5JYBsSSh5xqECDqNba+pakJp48P9XcnyCbZwTq+c4IpJv/Di
-	 4C5cBQ1rwyZsLSbix5pmaSPp58u8PH6MJu30tiUANGPOOw6ciK2KBIUqai/sZXTPvCvYW
-	 8FdyPqPHU86YQnOZABolgCUctX8uly8DUiZOAUvKWMDrdBI+tY2O6LpdF+z8kE8+RrA==
+	t=1797747290;
+	b=L/XWn3leDywAv+4aFEhL9Urbnku+jVWskuxPZafAeN+wx02K4cAkErf4lIoK6Bk+lkMz
+	 2SlWjkmt8T4vAEIz30OPflGakdBL+ERFdkyE8UHTEASSrqZNvTpvdxqz7nB7iwPs+a8+2
+	 PNNNmZPZDjauCZxWXuCIUConf3OnwqvLVqMg/kkUoAwp96azU031AkAA+Ss1qq3+ASCb0
+	 xoziUckI0oh3+0rMOFbqLtEb/WqdpdTK/uGCMIsQC2d5xG35b0hctk2ORjTO8vqPlL5Bf
+	 L39dSOKuuGSZKdrVaGeUQsR0Lmj5RMtPguNymM7b2KGt2dEb1csRK1yMbIL931j/Dqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797747142;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gbrU8gkQDqjYNj5pkZkGn4LnPEdnDMXy0mwhyA09jpo=;
-	b=Rbzk4Y7Ur8jkkB7yTAsBidTCifd8eemrjz8a/cmattptaBNTeDxiAUZNs7SscCgg2F5I
-	 S4Xf845RNp8jUjC6znPthqMjWUp65x3CWmX/CmiXNPArJVry2PXFKPQda9ZDykGaf3NJX
-	 di56uuYAqHhUQkyQrPSz+hhLa3WjGe94OnwXxi08rQXoMw3C9M0mtdjZ53rHc3CWhTZPH
-	 FI9wX90uGcLCJSEs5XSQSjiYS5TE5/PmQxmTWqtTVmnKmmonExHTdlDnWnS+woHqTa5uH
-	 S5YEuoqLKJS+W2HBMCZpXb5UxGZHIAu1MHPCEMZvN7sTW8DMkTEMkgRODMdErTpE4uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797747290;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=qwW1M/i6Mh+fL9IdN2AnT3tI/JoNw06LSi5NL2CciBt87FU2/kGTgfLYScWLNru/LMDb
+	 23nVFIQqLfegs74c2RtGW1xeoD5U/glB1XuBV1bKl5mPPOu3LbfPiHZ0oObIfAgPkCqK0
+	 a+r2K+onKoWHnoR332qZywjVkvOxJkg7TANlevx8swJDaJ/NWEUbMtvUuNLaLx7tHLPnP
+	 uusdYuf1o5Suth5Q8aMTTf/ZNRO7sTAq6xF0ft7gi9wMDJJgGLJmkmFfJQcJU1zEk1YBL
+	 L5Y0R8nMVOjW6WCeD3/UWWQXHcAMSyWWyvEUhVE9cReiJ3e7oEbDSRcj5ZF2llM792Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XIL9EGi+;
-	arc=none smtp.remote-ip=115.124.28.122
-Received: from out28-122.mail.aliyun.com (out28-122.mail.aliyun.com [115.124.28.122])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgLNo3nT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2146606A6B2;
-	Sun, 20 Dec 2026 06:12:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2146606A6B2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64A1606A31A;
+	Sun, 20 Dec 2026 06:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XIL9EGi+
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797747139; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=gbrU8gkQDqjYNj5pkZkGn4LnPEdnDMXy0mwhyA09jpo=;
-	b=XIL9EGi+mlp9OeGMQnvV4i4CQfpQG7rqJYulp/rHIVcja+WsSxLGHD4Q0pwsYldmhQqAXDtfWUj6MXh64ZgvZRcIiirk1SDiTwEfHOEhKpKvkAOjknU45XtQNS1/y7vL7PpQq2wfCjFoh6NoY2yO3brIhsq7jIpKpR8J95mLKoE=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07790531|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.000513883-0.000157478-0.999329;FP=4358329902775037870|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kRxvJRk_1797747137;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRxvJRk_1797747137 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 14:12:18 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Justin Chen <justin.chen@broadcom.com>,
-	Al Cooper <alcooperx@gmail.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>
-Cc: Liu Chao <liuc63@xiaopeng.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	Kishon Vijay Abraham I <kishon@kernel.org>,
-	linux-phy@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] phy: broadcom: brcm-usb: reject phandle arguments without a phy type
-Date: Sun, 20 Dec 2026 14:12:17 +0800
-Message-ID: <20261220061217.1720847-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UgLNo3nT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C54711F000D9;
+	Sun, 20 Dec 2026 06:14:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797747290;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UgLNo3nTXQngroq8G5XwmE2qSS4AGK20i0udDnTIBEUyPXKJ854FMiBjd3A4gID2j
+	 HL7KDgmv5szb9PEFtjVvDe/UT4GxmoOlljxqBv6mfNVFPF+0ehhjZa9fGWDiVjr9EO
+	 es89cOzOC0/SaszAU3VT2qU5a9WwYpetV6bDUUIwKydGNfXH8pxUWcsBOCwaf4gM2z
+	 TLtdSuZwOxWk7oGcOJiwjYf0uLGV9fB47tiA97ElYU88gaYmq77B69R/OxJhPpiwzH
+	 jAwh+FFaGL8Wsv7hL19sYy5hfACEsp7/WRLf5PElzYnjQLES8LS0scZgIn0SJBS6s+
+	 9EYxMGKWWO6Xg==
+From: netdev-bot+sinfo@kernel.org
+To: Liu Chao <liuc63@xiaopeng.com>
+Cc: David Dillow <dave@thedillows.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Lin Qiaojie <linqj@xiaopeng.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: typhoon: validate the receive descriptors before
+ using them
+Date: Sun, 20 Dec 2026 06:14:49 +0000
+Message-ID: <179774728932.382735.11154713627822901180@kernel.org>
+In-Reply-To: <20261220060905.1692872-1-liuc63@xiaopeng.com>
+References: <20261220060905.1692872-1-liuc63@xiaopeng.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,40 +65,30 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-brcm_usb_phy_xlate() switches on args->args[0] without checking that the
-consumer passed an argument at all.  When the PHY provider node declares
-"#phy-cells = <0>", of_parse_phandle_with_args() succeeds with
-args_count == 0 and never writes args[], so the switch tests an
-uninitialized stack value from _of_phy_get().  Depending on that value
-the caller may get the USB2 PHY, the USB3 PHY or -ENODEV, instead of a
-clean error for the invalid binding.
+Hi!
 
-Reject the phandle before looking at the argument.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Fixes: 49859e55e364 ("phy: usb: phy-brcm-usb: Add Broadcom STB USB phy driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/phy/broadcom/phy-brcm-usb.c | 3 +++
- 1 file changed, 3 insertions(+)
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-diff --git a/drivers/phy/broadcom/phy-brcm-usb.c b/drivers/phy/broadcom/phy-brcm-usb.c
-index 59d756a10d6c..665d301b2aa2 100644
---- a/drivers/phy/broadcom/phy-brcm-usb.c
-+++ b/drivers/phy/broadcom/phy-brcm-usb.c
-@@ -183,6 +183,9 @@ static struct phy *brcm_usb_phy_xlate(struct device *dev,
- 	 * values 0 and 1 are for backward compatibility with
- 	 * device tree nodes from older bootloaders.
- 	 */
-+	if (args->args_count < 1)
-+		return ERR_PTR(-EINVAL);
-+
- 	switch (args->args[0]) {
- 	case 0:
- 	case PHY_TYPE_USB2:
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.50.1
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
