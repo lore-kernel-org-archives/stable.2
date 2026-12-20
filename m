@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797785417;
-	b=PIzhkCfbRGusfwP1qJNq6ChTcIPQs1TARJIaZwaMkKXrvfWb9XkNTaP11EA2iQ40Bdqc
-	 MFh62sXN1su0UVT5WRf5nHDqbhGEbyZk57I/HMg+bMvJHqPFXxS4vsx0vaZG+JIqXRQH+
-	 tmDEboU2dYcQRn81ALYLJUc682n4RPcGiltr1xprU07sfTgcaUpa70SAJb58KS722aVri
-	 gN05un8d9w0ogvKaIEEguPgWqcCnU2XdgkRMx06SNz8EAHuQ678BcrzJJGlU8s3YWDlYi
-	 JyFCwkiNAW0g/Ixty3SNyv6flW0cWFuAnohlKTPUBr/pWNoRHko7rVbNVaUNHAUIpmQ==
+	t=1797785420;
+	b=wDF0DLdPEwFHrw2ZxnROsHuTeqVg6W4+6cwSzS1SpLxiwGocki0QmfUraM2NI9BYbpXb
+	 vgXdbP27SvqgLFiiOm+sbLvyhdVSe1lsWfDmYPrC9WT6OHSEjRnrD61l6Is1vqgQb/Oup
+	 NMwFca9YulA/aVcapOtU9uLb+AVqwhCzqCxv5eTJmJVY9ZN3CFnpITZ8w8ksJyk8Q3Q7P
+	 hw0fYtWKPCyXvcCEIXXHTKyO29k/JmwECw6JlzBcwGCNQTASqlBSgzwFIxwZsxTC9P3bP
+	 mFd3sqTl6L7PK9TfIZ0BO/8ts1MJkVkY7jbs5So9S/Qhuk1QMbJScsEUc3tT2SEUe3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797785417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797785420;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ag9bcBZJF2ltBU3tZNzD0hUxye80hmr+8pWForOXCb8=;
-	b=jqntdLYbHxljify57PvDDGLG00fCBMwYRU1KE4QSOdY79i/v9YD/sObSLwAtHxIyGaMe
-	 EzRd0x/E7VTRKHtKZeBbNdFonWjVqNmuGaCxOg7BhaNiJbs3ZJpcK05Z7Jgl++uqxLuxM
-	 6a1LRHNLDYStPJFAqKKFul2xg9y6a5g4ycE/I7vTsan2SCWNeqpYkPIbGq5moKYptUYBI
-	 EtUxTSFbwpYSg2fuqebCuzV9RhrjtaqUh8d1kVVrGV6uoKoO44GBD9klbSHrma8XGSwin
-	 iXBIwunzoz+oDRw/HYwDqw1pMMaulQlEFnGqMD78pKe6AWp7Hc5aQ4XA4e6n+TakkmQ==
+	bh=ywMQLnnEeNBjUjEOtDaPulnBewvCpEeOATSCe+WQ6yM=;
+	b=Vd21gXHp9++77X9pOfHEdsQnG3NoRLYog/BfPdkWd5+1BDwa9rSJHFLakw/XF4tZ2oCr
+	 NesXLQP9fNoHQtjo+heuLJDXLPr1MnOGxJOnFvsm9iU8du8JQRtEos1ejS36LxsVsKwL+
+	 ZapESOfUqbWyAh4NPcpLTKMNfgNp6bEhxO5+zyyX5b64heKs9tBPJ+M9Frw7w5CmorVzB
+	 Uis+AcRiq9Yg1cDiRGqCZ8ey6piRBAwp9j6WjHcU5R4gHi02sDOXbR8EMZX03+VdqDT8s
+	 FpLjkbjH7NfGvEQR1NBK5zAuTye+VD6nSSd0va9+R3bFzYbK54miX3Lzf/1TSrKGsog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jqRV1zAR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m++L2Yef;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A93606A32F
-	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AA1606A32F
+	for <stable@vger.kernel.org>; Sun, 20 Dec 2026 16:50:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jqRV1zAR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285C11F000D9;
-	Sun, 20 Dec 2026 16:50:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m++L2Yef
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5DE91F000D9;
+	Sun, 20 Dec 2026 16:50:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797785417;
-	bh=Ag9bcBZJF2ltBU3tZNzD0hUxye80hmr+8pWForOXCb8=;
+	s=korg; t=1797785420;
+	bh=ywMQLnnEeNBjUjEOtDaPulnBewvCpEeOATSCe+WQ6yM=;
 	h=Subject:To:Cc:From:Date;
-	b=jqRV1zARBZ6uUczwKtuF0wuzjERJbOsUvhvi+aMV644Ze2sarrhEofNBQfgaLNk99
-	 ktxkSF4GzcBd9ndMw23f1sx1zb9GJgxW5aO/BGxi9pVm0c/s4M4zDICSr4B8/qIVpo
-	 2udCRebIkV7WUfLTBB2YDa/NgCWfipnNcj7IVMIw=
-Subject: FAILED: patch "[PATCH] mptcp: close a subflow reset for a bad mapping" failed to apply to 6.6-stable tree
+	b=m++L2YefsWTLoymz6Om7645qVQZpEYcTEbtnxOCAxmCMRY3n6V70GQgime4V4vU+V
+	 +PNO29tio+/W8Wybf25/Dgj5sZBUzgAn7btBP4hjErQ4NaD4nOW+E9rkYXJ6lGXP9D
+	 jciOhu8E8Rc9pPLI8eP4xmNR4cXDkKEHb19rnVX0=
+Subject: FAILED: patch "[PATCH] mptcp: close a subflow reset for a bad mapping" failed to apply to 6.1-stable tree
 To: mason@kernel.org,geliang@kernel.org,matttbe@kernel.org,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Sun, 20 Dec 2026 17:44:18 +0100
-Message-ID: <2026122018-coasting-wafer-59f6@gregkh>
+Date: Sun, 20 Dec 2026 17:44:19 +0100
+Message-ID: <2026122018-gondola-flying-4da7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 41cded202ca5568228236a121af8b3a2e3899565
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122018-coasting-wafer-59f6@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026122018-gondola-flying-4da7@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 thanks,
 
