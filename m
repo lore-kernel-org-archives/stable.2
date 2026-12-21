@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874135;
-	b=XLe8v2Z9D+fY1P12nJVi46dCPJ8rcxwVFNhVrLa1VhhBXR7bJ0DNXM9aJTvWECi6lVb5
-	 mbHCvvUEsXXIBVUNrthGmGkZuj2Jp2tUmgqxWqp9aMSmaKGyk4UvUhHsjl6XgT5k0G3CN
-	 8C4FtEijnMUwVOFxtaERfJKkSUhQKxMWQdcUhnX5uhSd0l9ISPNfl7KKonxomPf0zxxmd
-	 PD+k90r4jc6Ku7ku1bXMALvXS2+N9TWn7XwCnsjHfEGXLjYYmIouDxLSqEbTjVUjg6bUV
-	 7/8p6x6W6PlN4I1Anxv9iEkR2C4dEYZAjDeUMHhODY5+npEAM8zOt/itlfp49HWR9pg==
+	t=1797874131;
+	b=Q7bITYyN7MtUEL9VBR9s/hiZAt+u8KUILOfR6thpmfUrbVfqhoRECNdoEH3kmPOv6HP3
+	 HiMXeUmBu3WjYJp/1i/MZmheaXLBb5zwmgphqkqaAIvnGDJgELG3ZDFIaZheE9u+SSRp9
+	 gmgpRd9no+J5+5daZhmveQqv87QLwl8ynxaX09IP402Q9bI+4Bp3z1Jn7nMwP5okMirom
+	 UhLm0GTV6F0A6pXLhkcfNrIgiOmIEEfSYJVamLUbA8vnTKC1IKJixIgFUd0er6PlYRy/3
+	 GeYZWhPZSnJKYK1eZCmCPu5jTmJSyZ6sduEeN988KMPOa9RyGzjYXhbVYY3XzWQiMow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874131;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GUX5+fAxN8i93BO6lyVCHWKJuoa9uptftgkhtEX1qgg=;
-	b=LGGoC6og2JnNx9HQplcE1KuwrAIA3PGt1eg4lvrI5Dp2fG/RPmSiGULL7NBWc7ZgwYwR
-	 PsoAdISMZuTl/uYUisrYhzoFMfgpuyI/VkJXLgHlK1j3J/5mMhk2CmhL253CqSzB5859O
-	 qaf9pMJfBDBN5iZ9lroZKA97EPZEkcuKBBcJt5acPI6GY/aLniN8R8GxvsSH+OttB6DmN
-	 QombfYSWzwvJ6nksFqnTsWrCn49VpatGTppZ6JHh3FckhhkvTzjLdmzG9sCnJeJfhXK4h
-	 jDpdC0XDFr21XAoeGmR92nzust2Z6JC4zU7ZPc6TCzVdfUKbVlH0gXtL136yQSOaHfQ==
+	bh=QfrMCm7XwyTU8qabrBV5GY/sclUnczJeG3HzOIVh4MA=;
+	b=CHDSDR7jI9pqUFSqB1zi9326YOyHHCYb0ClurqWtG2qCG8Ls0Cfr3yRl3+ca0P00ufwD
+	 dxGrhAUVVMIt8BlkQBmBaAHoVgqp0G86/VSqd+WKhNy6F6A8bXvUbbhV8ksvuHVEMdyoq
+	 7mE03ossqwGkU822jUD+Q/CljSh7aFszA2jlrF0DnQ3qbUDHJAEmFObELuU5KMLW4Sxr3
+	 BUTgyb//VFWFUz9HcrtyzAMqZk/I7okHirwNBZXzP/VrDaDUQrlcrSlgz1qxh41jZFDK6
+	 rO+/4n/MSdjzs+3zEK75n+oelOmEf2RXaFU3+oGLNinsyru5PrK/H/BwHwuN3mLvv0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/X4EpkZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqNjTlfa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A029606A69C;
-	Mon, 21 Dec 2026 17:28:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 810CE606D417;
+	Mon, 21 Dec 2026 17:28:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/X4EpkZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 573241F000DB;
-	Mon, 21 Dec 2026 17:28:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqNjTlfa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B06E1F008B4;
+	Mon, 21 Dec 2026 17:28:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874135;
-	bh=GUX5+fAxN8i93BO6lyVCHWKJuoa9uptftgkhtEX1qgg=;
+	s=k20260515; t=1797874131;
+	bh=QfrMCm7XwyTU8qabrBV5GY/sclUnczJeG3HzOIVh4MA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P/X4EpkZHlEGjE19C9E2iYXdSjxI8SJ4bEVuYgvwqu69HsSdeU/TmAZ74VrxpQgR9
-	 0TEcZeNurcUhh62f6qXUmwVY36dcIvF3ftWlqXzuH3T2q7BB4xi6qmsodx6GGSoqYp
-	 JUOFJqBD5qa65JMHPoXn9+pGqQ4fUTQu3RcZ4KNI61JNXZ1yws0NhSvfxRYgN/BhAA
-	 AnvbGIw6j8jwUnAqAMEpSDoIwQc1ZPHeQcoiJKkC0SKiUx+RVzjiiLpTb2GdTOrKKY
-	 egRIAWTIMjw4Aszc/Mks6eEt3qVEtbhOfJvHUVMi7vlQbdDm+POiTvy6lWfEcZx72T
-	 eNniU4CHiJp+Q==
+	b=NqNjTlfaJe9wXLhXu6wXCqYKOI8/Sh3ErQBjZPsC94yvyKspiLmex7JfMA+B6CA7l
+	 IXDm+WSR5xqxHn2Vsp0w/IYN4dPX4+6RsqYsW98XO4gY72TJ5UbJ4IWGT+bcJXZRJ1
+	 6pdM2VF37dk1NpsQE6kE0YukxGNgeahAfxiJ9lHtQQWhH7FivbCkPwRrBhTPRGTek7
+	 juuz7rtKF+7l80lCY+WXa28HLVcmkOdgzjPxiywz5L8KmgReoZwuxHLvgrpnic8JYx
+	 J8aVqq62oQfKb1X2/SE5f6bQvYpfnx9j61mroMnOcOSZ5YVcqPpI4a/heWzj7yHlc/
+	 2qY2ZQ7ABCIUQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sven Peter <sven@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-usb@vger.kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: typec: tipd: Disable mode control for CD321x
-Date: Mon, 21 Dec 2026 11:56:52 -0500
-Message-ID: <20261221171316.1184659-497-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] samples/bpf: Build the BPF programs with -fms-extensions
+Date: Mon, 21 Dec 2026 11:56:50 -0500
+Message-ID: <20261221171316.1184659-495-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,312 +71,323 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sven Peter <sven@kernel.org>
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
 
-[ Upstream commit 052024d03b263b7e649021f3e02098928aea249c ]
+[ Upstream commit 12aa64bbce1247d24f410843e2b71dbc8316e3e7 ]
 
-Apple's CD321X firmware controls which alternate mode is entered and
-cannot be influenced from Linux. Set the no_mode_control capability to
-accurately reflect this to the typec subsystem.
+Commit 835a50753579 ("selftests/bpf: Add -fms-extensions to bpf build
+flags") gave the selftests the flag because the kernel is built with
+it, and the generated vmlinux.h carries anonymous members declared by
+tag:
 
-Signed-off-by: Sven Peter <sven@kernel.org>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Link: https://patch.msgid.link/20260906-b4-tipd-mode-ctrl-v1-1-71032eaaa452@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+  struct slab {
+  	...
+  	struct freelist_counters;
+  };
+
+samples/bpf did not get it. clang without the flag reads such a line as
+a declaration that declares nothing, one warning per line for every
+sample that includes vmlinux.h:
+
+  ./vmlinux.h:34528:3: warning: declaration does not declare anything
+  [-Wmissing-declarations]
+
+and lays the struct out without the member, so the BTF of the object
+describes a struct the kernel does not have, and a program that touches
+the member does not build at all.
+
+Add the flag, and -Wno-microsoft-anon-tag with it, the way the
+selftests do.
+
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20260925154937.3677406-1-eva.kurchatova@virtuozzo.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `052024d03b263` to the checked-out Linux v7.3.6 tree.** On
-Apple CD321x ports, userspace can write a DisplayPort or Thunderbolt
-`priority` and read the new value back, even though the controller
-firmware chooses the mode independently. The patch removes that
-misleading control. It applies cleanly, the patched driver object
-builds, and a focused before-and-after test confirmed that only CD321x
-loses the `priority` attribute. [Local priority write
-handler](/home/sasha/linux-cve/drivers/usb/typec/class.c:502) ·
-[Firmware behavior described by the
-author](https://lists.openwall.net/linux-kernel/2026/09/06/453)
+**Backport commit `12aa64bbce12` to the checked-out Linux v7.3.6 tree.**
+With a header generated from this checkout’s own `struct slab`, the
+existing sample flags produced BTF that described a 64-byte kernel
+structure as 48 bytes. They also caused Clang to reject access to its
+`freelist` member. The proposed one-line change corrected both results
+and passed `git apply --check` without adjustment.
 
 ## Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `usb: typec: tipd`. Action `Disable`. The
-  subject refers to Linux control over the choice of alternate mode on
-  CD321x.
-- **1.2 Record:** `Signed-off-by: Sven Peter <sven@kernel.org>`,
-  `Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>`,
-  `Link: https://patch.msgid.link/20260906-b4-tipd-mode-
-  ctrl-v1-1-71032eaaa452@kernel.org`, `Signed-off-by: Greg Kroah-Hartman
-  <gregkh@linuxfoundation.org>`. These are the complete commit trailers.
-- **1.3 Record:** The author explains that CD321x firmware decides which
-  alternate mode to enter. The driver omits the capability that tells
-  the Type‑C core about that restriction. The message gives no affected
-  version, crash, reproduction procedure, or user report. [Original
-  submission](https://lists.openwall.net/linux-kernel/2026/09/06/453)
-- **1.4 Record:** This is a user-visible correctness fix. The local code
-  supplies the symptom omitted from the subject: sysfs accepts a mode
-  preference the hardware cannot honor.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `samples/bpf` is the subsystem and “Build” is the
+action. The stated intent is to compile BPF samples with the C dialect
+their generated kernel header requires. |
+| 1.2 Tags | `Signed-off-by: Eva Kurchatova
+<eva.kurchatova@virtuozzo.com>` and `Signed-off-by: Alexei Starovoitov
+<ast@kernel.org>`. The sole other trailer is the `Link` to the [original
+submission](https://patch.msgid.link/20260925154937.3677406-1-
+eva.kurchatova@virtuozzo.com). |
+| 1.3 Body | The author reports that Clang warns about a tagged
+anonymous member in `vmlinux.h`, omits it from the enclosing structure,
+and rejects code that accesses the member. The body cites selftests
+commit `835a50753579` as precedent and names no affected release. |
+| 1.4 Hidden fix | The build-oriented subject understates the effect.
+Suppressing a warning alone would leave the layout wrong. The dialect
+flag restores the member, as the compiler and BTF tests below verified.
+|
 
-## Phase 2 — Diff
+## Phase 2 — Diff and correctness
 
-- **2.1 Record:** One file, `drivers/usb/typec/tipd/core.c`, **3
-  insertions, 0 deletions**. One function changes,
-  `tps6598x_register_port()`. The other two hunks change a private
-  structure and a static device-data initializer.
-- **2.2 Record:** Hunk 1 gives `struct tipd_data` a `no_mode_control`
-  field. Hunk 2 copies it into the previously zero-initialized
-  `typec_cap` during normal port registration. Hunk 3 sets it to `true`
-  in `cd321x_data`. The other static variant initializers retain their
-  zero default.
-- **2.3 Record:** The bug is an inverted capability default. The class
-  computes `port->mode_control = !cap->no_mode_control`. The omitted
-  driver assignment therefore advertises OS control. Setting the flag
-  makes the class hide the port alternate-mode `priority` file.
-  [Capability consumer](/home/sasha/linux-
-  cve/drivers/usb/typec/class.c:2870) · [Attribute
-  visibility](/home/sasha/linux-cve/drivers/usb/typec/class.c:533)
-- **2.4 Record:** Regression risk is low. The patch adds no controller
-  command, locking, allocation, or error path. Its observable
-  compatibility effect is that software enumerating CD321x port modes
-  will no longer find `priority`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `samples/bpf/Makefile`, **+1/−0**. One hunk
+changes the `$(obj)/%.bpf.o` pattern rule. No C function changes. |
+| 2.2 Before and after | The normal `.bpf.c` compilation invokes `clang
+-g -O2 --target=bpf`. The patch adds `-fms-extensions -Wno-microsoft-
+anon-tag` to that invocation. This rule compiles the BPF object side of
+the samples. [Sample build rule](/home/sasha/linux-
+cve/samples/bpf/Makefile:342) |
+| 2.3 Mechanism | Without the extension, Clang treats `struct
+freelist_counters;` inside `struct slab` as a declaration that
+contributes no member. `-fms-extensions` restores anonymous embedding.
+Testing that flag alone produced the correct layout and a `-Wmicrosoft-
+anon-tag` diagnostic. The second flag suppressed that specific
+diagnostic. |
+| 2.4 Quality | Both flags serve a verified purpose. Their scope is one
+compiler invocation, and the local BPF selftests use the same pair. All
+13 affected sample objects compiled with the change. [Selftest
+flags](/home/sasha/linux-cve/tools/testing/selftests/bpf/Makefile:472) |
 
 ## Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the zero-initialized registration
-  helper to `8f999ce60ea3d` and CD321x DisplayPort/Thunderbolt
-  registration to `7b1d318506839`, present by v6.18. The user-visible
-  `priority` mismatch dates to the v7.0 development cycle:
-  `dfd7b082c0a22` added the mode-control capability and `027b304ca3f69`
-  exposed alternate-mode priority. Both are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes:` target. I traced the relevant
-  commits through blame and checked their ancestry directly.
-- **3.3 Record:** Recent local changes include `e24e3370356bd`,
-  correcting CD321x Thunderbolt VDOs, and `88c7e458af53f`, initializing
-  a partner descriptor. Neither supplies the missing capability. The
-  candidate is standalone.
-- **3.4 Record:** Sven Peter is listed as an ARM/Apple maintainer. His
-  prior TIPD changes include registering the two CD321x port modes and
-  fixing their Thunderbolt VDOs. Heikki Krogerus, who reviewed this
-  patch, is the listed USB Type‑C class maintainer. [Apple
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:2620) · [Type‑C class
-  maintainer](/home/sasha/linux-cve/MAINTAINERS:28414)
-- **3.5 Record:** The required driver match data, shared registration
-  helper, public capability field, and class consumer all exist locally.
-  No prerequisite backport is needed.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `3f19956010d2` introduced the sample rule in the v5.15
+development cycle. `3993ca9d6495` introduced the specific anonymous
+`freelist_counters` member in the v6.19 development cycle. Both are
+ancestors of local `HEAD`. The second commit establishes when the
+demonstrated slab case became relevant. |
+| 3.2 Fixes target | There is no `Fixes` trailer. I inspected the body’s
+cited commit, `835a50753579`. It added these two flags to the selftests
+alone and is an ancestor of this checkout. |
+| 3.3 File history | The local Makefile history includes `548762f05d19`
+for LoongArch compilation and `94f53edc64e1` for `VMLINUX_BTF` path
+selection. The local file still has the original flag omission. Its
+entire contents match the candidate’s upstream parent. |
+| 3.4 Author | The path-limited author search through the candidate
+found this submission and no other Eva Kurchatova commit in the BPF
+paths searched. Alexei Starovoitov, who signed off and committed it, is
+a listed maintainer for `samples/bpf/`. [BPF
+maintainers](/home/sasha/linux-cve/MAINTAINERS:4950) |
+| 3.5 Dependencies | The added line references no new variable, helper,
+generated file, or API. The selftests change provides precedent. The
+candidate applied and built independently. |
 
-## Phase 4 — Mailing list
+## Phase 4 — Mailing list and reports
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. `-a` found one
-  standalone v1 dated September 6, 2026. The retrieved thread contained
-  the submission and Krogerus’s September 7 review. His reply gave
-  `Reviewed-by` without a change request, objection, test report, or
-  stable nomination. [Submission](https://lore.kernel.org/linux-
-  usb/20260906-b4-tipd-mode-ctrl-v1-1-71032eaaa452@kernel.org/) ·
-  [Review reply](https://lists.openwall.net/linux-
-  kernel/2026/09/07/1667)
-- **4.2 Record:** `b4 dig -w` and the message headers showed Heikki
-  Krogerus and Greg Kroah-Hartman as direct recipients. The Asahi, Linux
-  USB, and Linux kernel lists were copied, along with the author.
-- **4.3 Record:** The `Link:` points to the patch submission. The thread
-  and subject search yielded no separate incident report, measured
-  severity, or affected-user count.
-- **4.4 Record:** The separately posted Apple USB4/Thunderbolt series
-  includes work to publish partner alternate modes. The local CD321x
-  driver already registers the **port** modes that expose `priority`, so
-  that series is unnecessary for this fix. [Separate
-  series](https://lore.landau.one/lkml/20260906-b4-apple-soc-
-  tbt-v2-0-1f80085f93fb@kernel.org/T/) · [Local port-mode
-  registration](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:1287)
-- **4.5 Record:** Searches for CD321x mode control or alternate-mode
-  priority found no stable-specific nomination or objection. Direct Lore
-  web access returned HTTP 403. The stable-scoped public-inbox search
-  returned its no-match response. This establishes what the searches
-  found, not an exhaustive mailing-list history.
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the submission by exact
+patch ID. `-a` found one revision, v1. Both the saved thread and the
+directly fetched lore thread contained only the submission. Neither
+contained a reviewer objection, requested change, or stable nomination.
+[Original thread](https://lore.kernel.org/bpf/20260925154937.3677406-1-
+eva.kurchatova@virtuozzo.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the recipients included
+BPF maintainers Alexei Starovoitov, Daniel Borkmann, Andrii Nakryiko,
+Eduard Zingerman, and Kumar Kartikeya Dwivedi, along with the BPF, LLVM,
+and Linux kernel lists. The commit records Alexei’s sign-off and
+contains no `Reviewed-by` or `Tested-by` trailer. |
+| 4.3 Bug report | The linked submission contains the compiler
+diagnostic. A lore search for the diagnostic, `freelist_counters`, and
+`samples/bpf` returned the submission itself. I found no independent
+reporter or verified count of affected users. |
+| 4.4 Series | The original subject was `[PATCH bpf-next]`, unnumbered.
+Revision and author searches found a standalone patch. |
+| 4.5 Stable discussion | **Unverified.** The stable archive’s direct
+search returned HTTP 403, including on retry. Stable-list-filtered
+mailbox queries returned HTTP 404, and a separate web search found no
+result. I gave this no weight in the verdict. |
 
-## Phase 5 — Code semantics
+## Phase 5 — Build-path analysis
 
-- **5.1 Record:** `tps6598x_register_port()` is the only modified
-  function. No function is added.
-- **5.2 Record:** During I²C probe, `apple,cd321x` selects
-  `cd321x_data`. Probe calls its `register_port` callback,
-  `cd321x_register_port()`, which calls the modified helper. TPS6598x
-  and TPS66993 use the helper directly. TPS25750 has a separate
-  registration function. [Probe dispatch](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:1887) · [Variant callbacks and match
-  table](/home/sasha/linux-cve/drivers/usb/typec/tipd/core.c:2022)
-- **5.3 Record:** The helper reads `TPS_REG_SYSTEM_CONF`, fills
-  `typec_cap`, and calls `typec_register_port()`. The CD321x wrapper
-  then registers DisplayPort and Thunderbolt alternate modes.
-  Separately, `cd321x_typec_update_mode()` configures the mux from
-  controller-reported status. [Registration helper](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:1236) · [Controller-status
-  handling](/home/sasha/linux-cve/drivers/usb/typec/tipd/core.c:675)
-- **5.4 Record:** Successful port-mode registration exposes `priority`
-  through `typec_altmode_attr_is_visible()`. A valid write reaches
-  `priority_store()` and `typec_mode_set_priority()`, updates the
-  class’s stored priority, and returns the write length. The CD321x
-  mode-handling path does not consume that priority. The patch hides
-  `priority`; the visibility rule for the port’s own `active` file still
-  returns its existing permissions. [Priority update and visibility
-  logic](/home/sasha/linux-cve/drivers/usb/typec/class.c:475)
-- **5.5 Record:** UCSI provides a local precedent. It sets
-  `no_mode_control` when its firmware lacks
-  `UCSI_CAP_ALT_MODE_OVERRIDE`. [UCSI capability
-  assignment](/home/sasha/linux-cve/drivers/usb/typec/ucsi/ucsi.c:1897)
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The changed executable logic is the
+`.bpf.o` make recipe. |
+| 5.2 Callers | The checkout contains 13 `samples/bpf/*.bpf.c` files.
+They include `vmlinux.h` directly or, for `xdp_sample.bpf.c`, through
+`xdp_sample.bpf.h`. The build reached the affected rule for all 13. |
+| 5.3 Callees | The prerequisite rule runs `bpftool btf dump ... format
+c` or copies a supplied `VMLINUX_H`. Clang then compiles the sample
+against that header. The XDP skeleton rules subsequently consume the
+compiled objects. [Header generation and object
+rules](/home/sasha/linux-cve/samples/bpf/Makefile:313) |
+| 5.4 Reachability | The documented user entry point is `make
+M=samples/bpf`. An ordinary user can reach the fault by compiling a
+sample. I ran the builds as UID 1000 without loading a BPF program.
+[Build instructions](/home/sasha/linux-cve/samples/bpf/README.rst:59) |
+| 5.5 Sibling patterns | The selftests already pass both flags. The
+local kernel build also selects an anonymous-member dialect through
+`CONFIG_CC_MS_EXTENSIONS`. The separate legacy sample `%.o` recipe has
+its own compiler pipeline. [Kernel dialect selection](/home/sasha/linux-
+cve/Makefile:814) |
 
-## Phase 6 — Local applicability
+## Phase 6 — Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138e`; the Makefile independently reports 7.3.6. This
-  checkout has the faulty driver default and the class code that exposes
-  `priority`.
-- **6.2 Record:** `git apply --check --verbose` passed. Two hunks moved
-  by line offsets of −2 and +1. The patch also applied to a temporary
-  copy of the driver from `HEAD`, where Kbuild produced `tps6598x.o`. No
-  backport edits were needed.
-- **6.3 Record:** The path-limited history search found no equivalent
-  TIPD fix. Direct inspection and the before-patch visibility test
-  confirmed that this checkout still exposes the attribute.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The sample rule omits both flags and `mm/slab.h`
+contains the tagged anonymous member. I compiled a reference object
+against this checkout and generated a BTF header from it to test that
+exact declaration. [Local slab definition](/home/sasha/linux-
+cve/mm/slab.h:124) |
+| 6.2 Backport difficulty | **Clean apply.** The local Makefile and the
+upstream parent both have blob ID `95a4fa1f1e447`. `git apply --check`
+passed on the actual candidate diff. |
+| 6.3 Equivalent fix | The local selftest Makefile has the fix for its
+own builds. Inspection of the sample command, its file history, and an
+unmodified sample build confirmed that those flags do not reach this
+rule. |
 
 ## Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
-  affected code is the Apple CD321x variant of the USB Type‑C TIPD
-  controller driver. The device-tree match and Apple board descriptions
-  identify the hardware population. [Driver match](/home/sasha/linux-
-  cve/drivers/usb/typec/tipd/core.c:2101) · [Example Apple
-  board](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/apple/t8112-j415.dts:79)
-- **7.2 Record:** The Type‑C subsystem is active. Its 20 most recent
-  local path-history entries include TIPD, UCSI, TCPM, and Type‑C port-
-  mapper fixes.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects the
+optional BPF sample build. The modified file contains no running-kernel
+BPF or allocator code. |
+| 7.2 Activity | The latest 20 local `samples/bpf` history entries show
+intermittent maintenance, including compilation fixes, removals, and
+cleanups. The sample recipe predates the slab declaration that exposes
+the defect. |
 
 ## Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users have a CD321x port bound to the TIPD
-  driver, built under `CONFIG_TYPEC_TPS6598X`.
-- **8.2 Record:** The misleading attribute appears on successful
-  registration of the port modes, without a cable event or timing race.
-  Ordinary users can see it. Its default `0644` permissions restrict
-  writes to the owner. [Attribute declaration](/home/sasha/linux-
-  cve/drivers/usb/typec/class.c:522) · [Permission
-  definition](/home/sasha/linux-cve/include/linux/device.h:210)
-- **8.3 Record:** **LOW severity.** Software can report a successful
-  preference change even though firmware retains the choice. The
-  evidence establishes an incorrect control interface. It establishes no
-  crash, data loss, security impact, or failed display connection.
-- **8.4 Record:** **Modest benefit, very low regression risk.** Removing
-  a demonstrably ineffective setting is worthwhile because the change is
-  confined to the affected hardware and uses the class’s existing
-  mechanism.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | People compiling BPF samples against a generated
+kernel header containing tagged anonymous members. |
+| 8.2 Trigger | Including the header is enough to produce the warnings.
+Accessing a field supplied by the discarded member produces a hard
+compilation error. Both conditions were demonstrated with Clang 21.1.8
+targeting BPF. |
+| 8.3 Severity | **MEDIUM, build correctness.** All 13 shipped sample
+objects built before and after. Using the host’s full BTF as input, they
+produced 117 `-Wmissing-declarations` warnings before and zero after.
+None of those objects emitted `struct slab`. A separate test against the
+**v7.3.6 checkout’s own definition** verified the incorrect BTF and the
+hard member-access failure. |
+| 8.4 Risk versus benefit | **Low regression risk, concrete benefit.**
+One recipe gains the flag pair already used by selftests. All affected
+objects built, the measured layout matched the kernel reference, and
+member access compiled. Cross-architecture and other compiler-version
+testing remain unverified. |
 
-## Phase 9 — Synthesis
+The local reference test distinguishes the compiler bug from the
+warnings observed in the shipped samples. Offsets below are in bytes.
 
-- **9.1 Record:** Evidence for backporting includes the observable sysfs
-  mismatch, the driver’s status-driven mode handling, subsystem-
-  maintainer review, clean application, successful compilation, and the
-  visibility test. Limiting factors are the narrow hardware population
-  and low failure severity. Physical CD321x testing and the number of
-  users who encountered the problem remain unverified.
-- **9.2 Record:** The six requested stable criteria are evaluated below.
-  The local rules expressly include hardware quirks among qualifying
-  problems. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+| v7.3.6 reference test | `sizeof(struct slab)` | `__page_type` offset |
+`slab->freelist` |
+|---|---:|---:|---|
+| Kernel reference BTF | 64 | 48 | Member present |
+| BPF compilation with existing flags | 48 | 32 | Compile error |
+| BPF compilation with candidate flags | 64 | 48 | Compiles |
+
+## Phase 9 — Stable rules and decision
+
+**9.1 Record:** The case for backporting rests on a measured type-layout
+error, a verified compilation failure, successful builds of all affected
+sample objects, and an exact preimage match. The limiting evidence is
+that the shipped samples compiled before the patch and did not directly
+exercise the slab member. Independent user impact, broader toolchain
+coverage, and stable-list discussion remain unverified.
+
+**9.2 Record:** The local stable rules explicitly recognize build
+errors. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:17)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The flag matches documented
-firmware behavior. The patched object built, and the focused visibility
-test passed. |
-| Fixes a real user-visible bug | PASS | Sysfs accepts and displays a
-preference CD321x firmware cannot honor. |
-| Important enough for stable | PASS | A hardware-specific correction
-removes a false writable control. Severity is low. |
-| Small and contained | PASS | Three additions in one driver file. |
-| No new feature or API | PASS | Uses an existing Type‑C capability and
-existing visibility logic. |
-| Applies to this checkout | PASS | Clean application to v7.3.6 with
-line offsets only. |
+| Obviously correct and tested | PASS | The corrected BTF matches the
+kernel reference, member access compiles, and all 13 sample objects
+build. |
+| Fixes a real user-facing bug | PASS | An ordinary build emitted the
+reported warnings, and the checkout-derived header reproduced the
+compiler error. |
+| Important issue | PASS | Silently incorrect type metadata and a hard
+build failure meet the build-fix criterion. |
+| Small and contained | PASS | One added line in one Makefile recipe. |
+| No new feature or API | PASS | Only compiler options for existing
+targets change. |
+| Applies to the local tree | PASS | Identical parent blob and
+successful `git apply --check`. |
 
-- **9.3 Record:** Hardware-specific capability correction for an
-  existing controller, within the hardware-quirk exception.
-- **9.4 Record:** The demonstrated userspace benefit and narrow, tested
-  effect justify backporting to v7.3.6.
+**9.3 Record:** The applicable exception is a **build fix**.
+
+**9.4 Record:** Backport the upstream change unchanged to this checkout.
 
 ## Verification
 
-| Phase | Checks performed and results |
-|---|---|
-| 1 | Matched the subject and supplied blob IDs to `052024d03b263`. Read
-the complete Git message and trailers. |
-| 2 | Inspected `git show --numstat`, all three hunks, each variant
-initializer, and the class flag consumers. Confirmed `+3/−0` and the
-polarity of the flag. |
-| 3 | Ran line-limited blame on the driver and class, inspected the
-originating commits, checked release and `HEAD` ancestry with `git
-merge-base --is-ancestor`, and reviewed path-limited file and author
-histories. These establish the v7.0-era mismatch and local
-prerequisites. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both mbox messages and
-the archived reviewer reply. Cross-checked the separate Apple series and
-searched for reports and stable discussion. Direct web archive access
-failed; `b4` retrieved the original thread. The stable-scoped search
-yielded no match. |
-| 5 | Used local source searches and function reads to trace I²C match
-data, registration, both port modes, sysfs visibility, the priority
-setter, firmware-status handling, and the UCSI precedent. |
-| 6 | Checked the tag, Makefile, local source, and file history. Dry-ran
-the upstream patch, applied it to a temporary `HEAD` copy, and compiled
-the patched x86-64 driver object against the prepared v7.3.6 headers
-with Type‑C and role-switch support enabled for the compile. `nm`
-confirmed both registration functions in the object. The reviewed source
-files remained clean. |
-| 7 | Checked `MAINTAINERS`, the driver Kconfig and Makefile, Apple
-device trees, and the last 20 local Type‑C commits. |
-| 8 | Checked the documented `priority` ABI, the `0644` permission
-definition, and the successful write path. A host-side test using the
-source capability assignments and actual class visibility callback, with
-device objects stubbed, returned `0644` before and hidden after for
-CD321x. TPS6598x, TPS66993, and TPS25750 returned `0644` in both runs. |
-| 9 | Compared those results with the checked-out stable rules and
-confirmed upstream ancestry. No physical CD321x runtime test or
-independently reported incident was verified. |
+- **Phase 1.** Located `12aa64bbce12` by a path-limited subject search
+  and read `git show --format=fuller`. The subject, message, author,
+  sign-offs, and link matched the supplied candidate.
+- **Phase 2.** Inspected the upstream patch, local sample recipe,
+  selftest flags, and kernel dialect selection. Tested the original
+  flags, the extension alone, and the candidate pair to distinguish
+  layout correction from warning suppression.
+- **Phase 3.** Ran line-limited blame on the sample Makefile,
+  `mm/slab.h`, and the selftest Makefile. Inspected the introducing and
+  cited commits. Bounded release-tag ancestry checks established the
+  introduction cycles, and `git merge-base --is-ancestor` confirmed
+  local presence. Path-limited file, subject, and author searches
+  supplied the history above.
+- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the saved
+  mailbox and the separately fetched compressed lore thread. Both
+  contained one message. Author and diagnostic queries found the
+  original patch. The stable-list searches had the access limitations
+  recorded in step 4.5.
+- **Phase 5.** Enumerated the tracked `.bpf.c` files, traced their
+  includes, and read the documented build entry point, header-generation
+  rule, Clang invocation, and skeleton dependencies. Source searches
+  found no direct use of the slab type or its freelist in those
+  programs.
+- **Phase 6.** Checked the kernel version and `HEAD`, compared Makefile
+  blob IDs, inspected the local declaration, and ran `git apply
+  --check`. The working-tree Makefile and slab header remained
+  unchanged.
+- **Phase 7.** Read the `BPF [GENERAL]` entry in `MAINTAINERS` and the
+  latest 20 path-limited `samples/bpf` history entries.
+- **Phase 8.** Built all 13 object targets through Kbuild in temporary
+  copies of the checkout’s samples, using the running host’s full BTF.
+  Both builds exited successfully. Separately compiled the checkout’s
+  own `mm/slab.h` into a reference object, encoded its BTF with
+  `pahole`, generated its C header with `bpftool`, and compared Clang’s
+  emitted BTF and member-access diagnostics. The two tests used distinct
+  BTF inputs as identified above. [Original build log](/tmp/bpf-cflags-
+  review.iZnaev0u/before-build.log) · [Patched build log](/tmp/bpf-
+  cflags-review.iZnaev0u/after-build.log)
+- **Phase 9.** Checked the measured results and patch scope against the
+  local stable rules, including their explicit build-error criterion.
+  All verification commands finished before the decision.
 
 **YES**
 
- drivers/usb/typec/tipd/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ samples/bpf/Makefile | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/usb/typec/tipd/core.c b/drivers/usb/typec/tipd/core.c
-index 4835391851778..02539378ffeda 100644
---- a/drivers/usb/typec/tipd/core.c
-+++ b/drivers/usb/typec/tipd/core.c
-@@ -150,6 +150,7 @@ struct tipd_data {
- 	irq_handler_t irq_handler;
- 	u64 irq_mask1;
- 	size_t tps_struct_size;
-+	bool no_mode_control;
- 	void (*remove)(struct tps6598x *tps);
- 	int (*register_port)(struct tps6598x *tps, struct fwnode_handle *node);
- 	void (*unregister_port)(struct tps6598x *tps);
-@@ -1249,6 +1250,7 @@ tps6598x_register_port(struct tps6598x *tps, struct fwnode_handle *fwnode)
- 	typec_cap.driver_data = tps;
- 	typec_cap.ops = &tps6598x_ops;
- 	typec_cap.fwnode = fwnode;
-+	typec_cap.no_mode_control = tps->data->no_mode_control;
- 
- 	switch (TPS_SYSCONF_PORTINFO(conf)) {
- 	case TPS_PORTINFO_SINK_ACCESSORY:
-@@ -2025,6 +2027,7 @@ static const struct tipd_data cd321x_data = {
- 		     APPLE_CD_REG_INT_DATA_STATUS_UPDATE |
- 		     APPLE_CD_REG_INT_PLUG_EVENT,
- 	.tps_struct_size = sizeof(struct cd321x),
-+	.no_mode_control = true,
- 	.remove = cd321x_remove,
- 	.register_port = cd321x_register_port,
- 	.unregister_port = cd321x_unregister_port,
+diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
+index 95a4fa1f1e447..c28e65046986d 100644
+--- a/samples/bpf/Makefile
++++ b/samples/bpf/Makefile
+@@ -342,6 +342,7 @@ $(obj)/xdp_router_ipv4.bpf.o: $(obj)/xdp_sample.bpf.o
+ $(obj)/%.bpf.o: $(src)/%.bpf.c $(obj)/vmlinux.h $(src)/xdp_sample.bpf.h $(src)/xdp_sample_shared.h
+ 	@echo "  CLANG-BPF " $@
+ 	$(Q)$(CLANG) -g -O2 --target=bpf -D__TARGET_ARCH_$(SRCARCH) \
++		-fms-extensions -Wno-microsoft-anon-tag \
+ 		-Wno-compare-distinct-pointer-types -I$(srctree)/include \
+ 		-I$(srctree)/samples/bpf -I$(srctree)/tools/include \
+ 		-I$(LIBBPF_INCLUDE) $(CLANG_SYS_INCLUDES) \
 -- 
 2.53.0
 
