@@ -1,79 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797841658;
-	b=kx5pjLOn1OA3xBvwMa7WcOGu07K0ek2UndM8l7oK0WY/EDgH4RacBVr0oim9lMD8FK56
-	 pBhn8eum72NA63/ig9Kk28wIWuXAzbrhpRkjOCYZ8W/9WobWvJr87ws5FGVhkWhxYGej0
-	 p/tYNTofB0BXZeXVI20ydkA6h+z6EUhTWYMNoGC3zZINo4zqOZWuyFmHveqLRCb28u17b
-	 uK1z27xjo36orJvBy/g/hAh/6WD2KILqCAir1hOAhrCK4zqp6lRdUgeV/o5mzxZyMG3oL
-	 pu7LlahKZUCkEyU3LwPn/7oC4huQCNsZ0tUyG7ZMbKEP1HPtvaUfk1420Suoh7omrZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841658;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DYpySPE5F6cJzEBn1HJM2Ma5fCYD25m//tf8gHKtHS0=;
-	b=Cbs4P/iZdCNzpfeApQ9NrgkPDXuEAQMcSHm/vaQDi1fL0bm+pnIPVZj6n2GmaGkd8zH+
-	 M7WtwDqU4SerR66tSxx+vR9NLLs/esa++whiCi1S9GfB8TGYUjs00zCGkoDKuDizEIPVY
-	 eugSwoXFGlhhSKXMLU2dVBpNSv7s8zRCk/BZN/uy4ACLdizndnYVvNfXjA5JsTsJQcVpz
-	 nUHcc8In+DDsGj2us48gQJTXL2Qj9kCoTcJGxKHHYLuhw6hb8Ivp3FCC5Oc/Bv+Lsyb0L
-	 sZ530yi4VVBe53072OLJ7d1yXnff2vrhI9QJsD3NylUVzG3U25/MQBDgBv/2Fl2cGCw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lcZ6T1zB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EABE606A33E;
-	Mon, 21 Dec 2026 08:27:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lcZ6T1zB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797841658;
-	b=TduxCTu1LbeVKXY5E1SQy4jesvoHGg3VNTk/sCZTdUs3mT6F4TLV/GEQFGxALVo7RfWm
-	 ZbMfmt5L5kcLcxgBfKLDb1/zIm5v7K8LuPSsLPm5h3NNPGXJ24Bb7WrtJyo3sm/wGJOnL
-	 y1EkQScbsYnDMk4bL48ERZF7rahMLHeFCgBKm8G1OJl/+GPCV57NxuViEnUFGJ+jt+udW
-	 DZ112NdYiocZ6YULAm3D0nb50wEu0tPjpIo/GchqQ4ZdraS9cTZ6yk4AEwhRx/8rgO7UO
-	 3teQkm4UA2p3LEpLhKm8S97Xbk0r2mgI/opDfoKAJSMkx4lchhB+Rre7CeJ0Kw9M7rw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797841658;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797841976;
+	b=NaHFdb5fGMszyjofj8lQeTbEDbzf2CmxXDSqDoTcZWHneIFWnXQxOGVyUH64+J/vf3bC
+	 nkX0ryYhRP6Fa5zsB/lg5Xqdi/Qzz3KYpnAyZFvwI5gLKwr+b9hLJMqUoV82HpYP4fOAS
+	 8R0D6jMk0Vcfcta0Vq9IciIKzKO6idc9eG679GLoTEVb3fDwNagNJ/GAbSzDbXX8n4/CL
+	 bcuMoI4WFePBy6ZpEVtzzwqImTrQZdcoydoDgv9uvLlHzscUjw18+xBDc9Gjk5PRpucJR
+	 bwmPWY1C99nYcVSlr8XsyPS1VRu0/RSENdyo27uiMg0fpIG1w3DsohALd4q1o+acMSQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841976;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DYpySPE5F6cJzEBn1HJM2Ma5fCYD25m//tf8gHKtHS0=;
-	b=qS547dT94Hw4BeRuciR7vVe1DA857bK6XjtKulRWmUYyrbDtp2LHOR1aVO+IZzem8PR4
-	 nklU/j+/7uCu4MI5+pTsH0jdC5g4fsRLeSryBL4GToDYrapLaJueLdXrUpHK+aVVdGRuE
-	 /TSNbz4qWhkVmx9BmF1OVrphScWEU17qoUHLT93/1J86M+QFzb/j3ihaOKMkS3jKBJNzV
-	 Ez6ssN0obCGDPJrDlaBxR4Lz6P/9Uxh3CgUjLDdBXXleOmrWgGyJHdOR94ATfDRZHb7Lb
-	 cp9fQWNrB2LDjOLDS+TqL2EH2Hj/1eZLKRh/Prhb25OTKmVNfKTjQAYm7v4IG4mbTFg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	bh=4ZehWbE3pthRScX/XKWuAgtqZQxIP+sqDsx57G1hEWo=;
+	b=3y/d1AAlNzQ9Bf7yKPFaGGF6EFoCG31Xe4ANmcjICuta8FkMr1SuOIIGcmbPMP9YRfVJ
+	 z424XNztqNWE5tI0uZ5c5g/8wFHK98rC9mu17/wukGMr0in4B1mpooqw7id9xFfZTxPPO
+	 qcbw0B0pMSz0URN+K73cDxQ522Ytd2Nnhvwuhbs1u/wMcyxR12sS+SFNvFEH1COHBJM2y
+	 gFNZGQsyU97ArhdoH/WWThy3vQdR0aGqOds9Ze3pVBS9Z+wdTxJkm1h6gruhaeunFnfrz
+	 0kXSp6xtVXdXSR8wYULmOrFuijzmwEL4ggRnULxSvn5pK36uM8yhyBSauiRS2jKz1zg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 098311F000DA;
-	Mon, 21 Dec 2026 08:27:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797841657;
-	bh=DYpySPE5F6cJzEBn1HJM2Ma5fCYD25m//tf8gHKtHS0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lcZ6T1zBZZVe/wvr+zgwi4CROHd9DzJwnrx1SjdY1kKX6HZnX8pgv0+LVeYcHBu6W
-	 Av2BOqd6PxsaEGGCkVhFKiZsVe304JBOtb618YwJisjWL8A1xx3xOZNncc9RLXhlf6
-	 2dpYSbwmV+fnCjjGrnCQr3yBsoRiqIkK0mJ9Oltutwk/OXDiY2ctx+sSxHYe/3+wTg
-	 RGtk4ebj7ypJl5HgPe2KNgXG3YI1lHSBC35HblGQgxtR14SuX1qbEh7UCvUEjr60t0
-	 d+oMLEj+eTgOjqmdD4s5250S1zooQ6kTWfDTdAh1IgijqwFEMczGw3HNDscx7Scy4A
-	 +fZpi1faaKGKQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5EFF755A37;
-	Mon, 21 Dec 2026 08:27:36 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Mon, 21 Dec 2026 17:27:36 +0900
-Subject: [PATCH v2] xfs: punch delalloc blocks past EOF before mapping a
- pNFS layout
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD65606A336;
+	Mon, 21 Dec 2026 08:32:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD65606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 1b4a4b7cfd1911f19a56ed5b684f684d-20261221
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:f04b2378-8a30-405b-a0b9-9e3c0db10b4d,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:796895443fe38ca2476622908acef694,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
+	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 1b4a4b7cfd1911f19a56ed5b684f684d-20261221
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1234461029; Mon, 21 Dec 2026 16:32:49 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v12 5/6] ntfs: read initialized_size under size_lock in the mmap prepare path
+Date: Mon, 21 Dec 2026 16:32:42 +0800
+Message-Id: <20261221083243.603671-6-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261221083243.603671-1-zenghongling@kylinos.cn>
+References: <20261221083243.603671-1-zenghongling@kylinos.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,121 +74,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-xfs-pnfs-delalloc-eof-v2-1-a6448b23eb5d@samsung.com>
-X-B4-Tracking: v=1; b=H4sIAPfiKGsC/4WNQQqDMBBFryKz7hSTkohd9R7FRYwTDWgimTZYx
- Ls39QLdfHgf/vs7MCVPDPdqh0TZs4+hgLxUYCcTRkI/FAZZSy2E1Lg5xjWUGGg28xwtUnTYqP4
- mdW3I9hbKdk3k/HZ6n13hyfMrps95k8Wv/WfMAgWquh2ob1ojlXqwWfgdxquNC3THcXwB8TTei
- bwAAAA=
-To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
-Cc: "Darrick J. Wong" <djwong@kernel.org>, Dave Chinner <dgc@kernel.org>, 
- Christoph Hellwig <hch@lst.de>, Chuck Lever <cel@kernel.org>, 
- Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, pdaejun@gmail.com, stable@vger.kernel.org, 
- Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797841655; l=3390;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=JsDPam6KvlaWJ30EOVIn/wJS6n26HTIVBJn4X+9JYKg=;
- b=k4q18iFhZ5HqiCNFry7m8ZVRWZ/WtfqKmvV6Rs/xbiRA5Ds6cbvUZ1jcI+kNG1KcdpmHO86Vb
- 7cKDJrI702fBF08muUc0kK6RnWsPfNpkPbI0pvOGVT6z67eNKh0GSA/
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Daejun Park <daejun7.park@samsung.com>
+ntfs_file_mmap_prepare() reads ni->initialized_size without the
+size lock when deciding whether a shared writable mapping needs
+its initialized size extended before the faults start. The field
+is published under size_lock, so the read is a data race on the
+protocol the other readers follow: a stale low value causes a
+redundant call that __ntfs_extend_initialized_size() re-checks
+under the lock, and a stale high value skips the extension and
+leaves it to the write faults.
 
-Writeback on fragmented free space can leave speculative preallocation
-past EOF as delalloc. A LAYOUTGET over it warns in nfsd and fails. A
-LAYOUTCOMMIT beyond it moves EOF past it. Reclaiming the inode then
-leaks the reservation, and the free block count on disk stays too low
-after a clean unmount. XFS_DEBUG kernels assert in both cases.
+Take the snapshot under size_lock like the other readers.
 
-Wait for direct I/O to settle i_size, then punch these blocks before the
-lookup. Also clear the eofblocks tag of preallocated and append-only
-files, as xfs_free_eofblocks() does.
-
-Fixes: 527851124d10 ("xfs: implement pNFS export operations")
+Fixes: 9c87959601e8 ("ntfs: update file operations")
 Cc: stable@vger.kernel.org
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 ---
-Changes in v2:
- - Wait for direct I/O after taking the iolock (Christoph).
- - Clear the eofblocks tag after the punch (Christoph), but only for
-   preallocated and append-only files. With the tag cleared for all
-   files, XFS_IOC_FREE_EOFBLOCKS left 512 KiB allocated past EOF.
- - Rebase to for-next, and describe the effect without XFS_DEBUG.
+ fs/ntfs/file.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Tested with pynfs on XFS_DEBUG: a LAYOUTGET over the delalloc blocks no
-longer asserts, and xfs_repair -n no longer finds sb_fdblocks 132 blocks
-too low after a LAYOUTCOMMIT past them. pynfs and fstests over pNFS show
-no new failures. generic/075, 112 and 127 fail with NFSv4.2 either way,
-and pass with two NFS client fixes that are not in this tree.
----
- fs/xfs/xfs_pnfs.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
-
-diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
-index de7b8ac884f..e77c24ed69b 100644
---- a/fs/xfs/xfs_pnfs.c
-+++ b/fs/xfs/xfs_pnfs.c
-@@ -11,6 +11,8 @@
- #include "xfs_inode.h"
- #include "xfs_trans.h"
- #include "xfs_bmap.h"
-+#include "xfs_bmap_util.h"
-+#include "xfs_icache.h"
- #include "xfs_iomap.h"
- #include "xfs_pnfs.h"
- #include <linux/exportfs_block.h>
-@@ -159,6 +161,9 @@ xfs_fs_map_blocks(
- 	 */
- 	xfs_ilock(ip, XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL);
+diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+index 8b948b946f61..b5b851b35364 100644
+--- a/fs/ntfs/file.c
++++ b/fs/ntfs/file.c
+@@ -1266,14 +1266,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
  
-+	/* Wait on dio to ensure i_size has settled. */
-+	inode_dio_wait(inode);
-+
- 	/*
- 	 * We can't export inodes residing on the realtime device.  The realtime
- 	 * device doesn't have a UUID to identify it, so the client has no way
-@@ -192,6 +197,26 @@ xfs_fs_map_blocks(
- 	if (WARN_ON_ONCE(error))
- 		goto out_unlock;
+ 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
+ 		struct inode *inode = file_inode(file);
++		struct ntfs_inode *ni = NTFS_I(inode);
+ 		loff_t from, to;
++		loff_t initialized_size;
++		unsigned long flags;
+ 		int err;
  
-+	/*
-+	 * Writeback stops allocating a delalloc extent once the page it writes
-+	 * is covered, so speculative preallocation past EOF can stay delalloc.
-+	 * Delalloc past EOF never holds data. Punch all of it, as
-+	 * xfs_free_eofblocks() does for preallocated files, so that neither a
-+	 * layout nor the LAYOUTCOMMIT of its blocks has to deal with it.
-+	 */
-+	if (ip->i_delayed_blks)
-+		xfs_bmap_punch_delalloc_range(ip, XFS_DATA_FORK,
-+				round_up(XFS_ISIZE(ip), mp->m_sb.sb_blocksize),
-+				LLONG_MAX, NULL);
-+
-+	/*
-+	 * Preallocated and append-only files keep their allocated blocks past
-+	 * EOF, so blockgc has nothing left to free in them. In other files it
-+	 * may.
-+	 */
-+	if (ip->i_diflags & (XFS_DIFLAG_PREALLOC | XFS_DIFLAG_APPEND))
-+		xfs_inode_clear_eofblocks_tag(ip);
-+
- 	end_fsb = XFS_B_TO_FSB(mp, (xfs_ufsize_t)offset + length);
- 	offset_fsb = XFS_B_TO_FSBT(mp, offset);
+ 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
+ 		to = min_t(loff_t, i_size_read(inode),
+ 			   from + desc->end - desc->start);
  
-
----
-base-commit: 22d6f14a698a1c2d5cc96be523c466e928016272
-change-id: 20261126-xfs-pnfs-delalloc-eof-75b3260aecbc
-
-Best regards,
+-		if (NTFS_I(inode)->initialized_size < to) {
++		read_lock_irqsave(&ni->size_lock, flags);
++		initialized_size = ni->initialized_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		if (initialized_size < to) {
+ 			err = ntfs_extend_initialized_size(inode, to, to);
+ 			if (err)
+ 				return err;
 -- 
-Daejun Park <daejun7.park@samsung.com>
-
+2.25.1
 
