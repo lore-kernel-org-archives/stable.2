@@ -1,111 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873975;
-	b=vq6OMO5DyjqLBGPX3WX731aghQ5Sa1oEf5WwyXeHpHLxTx9QOdk8oEh1x4K7MtjIII86
-	 gh3qEDKSEkYfUtVFgFZSL7zSOW8hoCOT43M4egmFHCbX7OIgz13RxTv7E4TRyWoKeTFoY
-	 JSSE2HLmC/w+hYqjrS1zfn2M32CvNV7bSJeDVoKLkeA6UXO4MSRdkxSa27l8Qi8G31Rri
-	 Hkm07fWybpQNkjCxkY9ZL8ZW2ZYRYr3eRW/42P231afqKvYR1Y9mGged7diFTEMJwL5Dp
-	 OwHuN3mrEA8tGS+shKbhqSS7ddlsGdNTeUKeVfmfAemHrJl/Sl8vCjIg8zQ3B9zDiPg==
+	t=1797873971;
+	b=qC85rmaYFcd+UJG0dEVE/84xOlH+VsbpJUN05lwDcDcifZtZnYlF0tsCK3JLyvcfteVu
+	 GOqv1h8c6YT0s5lrGaa4xMu7z25fl/V8OpcB4mQnluRZQqXhOYeFsrVkCGPdVMY4PTnkm
+	 D8HtUBxuEgUsKdEbpP1qQgLQY/4aM0E44dUjEehBPqf/Rkj4Xu/EBN8hkUw0nouHJFaTO
+	 vZLnWs3YVn4ylrqPs7UrmRzdht3xGbqZq30F/nPLP1uoeAk+hthEzwlqe8SDQ2CHnCJ47
+	 D5LAi5jXgdmY5cvh1+je9siZJbwBc9zABiXyF2EjVMEf6BCNDuy/4cT4gmBbfCjmOJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873975;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=z/2nY5bsG1/aI7obyrwZv0IK1wLfZIv+Pd8C9iQFd4Y=;
-	b=xxRXyUpEbskxCtSmYHFoBM930puiFkeBFu1Wz+EWqt0BlHtDki13kKb7BOKksaEET2iR
-	 St027EqbIsXXwFUEOjaNM6Lq7Z3pK6zlaG53Q2Lyj3Z4JqzPxXJIC4TrTHxJq2pnfnzNg
-	 Cfw6V74PQMXFzexVPqxsXs46VecQusrIrFtvxh5iHwyyS96fuE4y9LYYwPDNyMH90QI62
-	 mbothyF0ISJ7r5ithg4yBOs3Dzb8p6UMmtbtUgK9jphu2u8bSxrMNB/Kv/yKyKcwWLwCy
-	 /IRoT/klGkb0f57VH1D2BJy4Cm5o2TdzRMM4b0rIsSvIVwMv5Vf449ALcoBH4GpJZ6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873971;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=LuPnOyoWpluL3JAj8r5HQn1OYGKMm+CwXIj/CJJV3mY=;
+	b=swRCqgv2/+ae2mZOIpZIjsD6csvRbLc2qsfvb9x1j2LEUEykrh+2LZ8LEvKp7B2PhFJT
+	 5b0D1+ETbis33Wjt7ERJ8I1Gyc9OFCZTQ0Sh/LxQeZNcyfEqvyU12uSKeTIl4/8FbhNLg
+	 myC+OmpyT0VwBo+PcIIHVkrGTw36j4BixYdFDJ1g4Ddh6PTyLbf0+nGbAH/sMLMpRGTvr
+	 hADscsEgI1DHiZKkvBzN0oX95pLRuDAtc/36xYWG5JJGf6MRu2IMquMi+XKPMsyYT+nGN
+	 om84H1rwMV36EU6XIoZvidxeXfU4to0HitXZnKIgv30RasuY+5pK5LV3aJpS2Ww8GNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="OaT3/ehf";
-	arc=none smtp.remote-ip=209.85.217.97
-Received: from mail-vs1-f97.google.com (mail-vs1-f97.google.com [209.85.217.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwHOuJaF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41DD4608BA68
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41DD4608BA68
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672996074D9D;
+	Mon, 21 Dec 2026 17:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=OaT3/ehf
-Received: by mail-vs1-f97.google.com with SMTP id ada2fe7eead31-7d2eba2b74aso2586786137.2
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:26:15 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873974; x=1798478774;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z/2nY5bsG1/aI7obyrwZv0IK1wLfZIv+Pd8C9iQFd4Y=;
-        b=Zoyrp4nY4GKssJk79O1K8nhKntoGJ/gKEyDjXGVzgDfIlVslw7z0pm0QWurBLZVAef
-         Rl4J0L+HB5w1FSuDq1Y05GStvmcgYP0CeJx/9j2rILUonXg2H97mJ88B2G1x5YUcr3hG
-         HYRgjq+eXv/Mh+DZ/4ogL6IJihesBbUlxsqOmattIfH6AL5m9aHjgeX9FR13o097IDG5
-         yGQbaOGHzpzn/6vchIeVUInNP6Jypu8cM/ktqp42Jqeb8Nlplvd1n08c8Bu8uhCWHCkC
-         wLMfDDBcg+xPIfnMqSbZjoftopdlbWVOeLUjjY2AIYFaH1pvRJ5fD9JMLZ3RJTLuz4DM
-         pB8A==
-X-Forwarded-Encrypted: i=1; AL+hErGmVt72XdVPzJw8ImVmwRhXT6dCSxfhtN00GRhJYuTrT2tCbTQ3YrG5+ZQ+dT1cUOMJQv2GGwg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE23LG+RC3rA8yDIRtobGxAvNrMkkTZkTLZSmt8PKDq9iSB56SW
-	AbOWD5Zp2J9Nb3nmdHeiS7aKjTuBanLftUyfDBVhqNNqRTSZyldwbtQ1hBIBMKDj7dKq9phY6Z0
-	0geV/1WfDm2kJihTKgPY2o90D+dlBJDmSiG7eeH7fb66f4O9Exsj+immcq/JydJoU41TNuus/S3
-	fB6n8MJhuLEgUUnB/lKDlzskp7OIzFYTeu0jCvvnVMa0468y4fldF1cqqhhIKMHtlYlbU2vbZm7
-	BHBrgvHH/QaYw==
-X-Gm-Gg: AZFdTZd8E/jbhVkUA4CwOED0bQRBrcPl8m+BPVQ3Hy7VAuxtA/mgWh8wyKoDqWi0kHt
-	Aqje9/EtBWZyhwNw/heoi7lPNSMg7v+Jk6+IXCyP1qjFoqUH257AfH6drzaal5snlR118fT9ZdT
-	VqKpCEKh2RvXS+iDiVcyY/z08hhAgTmOI5H4BxXecK8uuQ1HnNgxMlzpn30bpS1HZFnuNgeZ3ty
-	xV3EGQjClbkjVBzGQSE/saY4H7M0hva51qdXuNgkHxZEOBdqXbty0/ouAopxcEu9w0OvAjDsGcN
-	SzxbzmFUyBdIjxDq/x7yvTnt5FNZPDoZnXtB0Yq5XOubp3PrFGelwJ37D+yNMVERnzW1L7ANrlg
-	YBxQ9/XNDRQgztSu45CHLcleKACbR1L0u4LSnCEYPs80oYdOTPdT7FlyRJrRyb86P1pD/RwFV8y
-	QGDpgYpGETpf8G5usSOQsMS1+NqCS9VoWaTtlP6UMvaf7Idkmz
-X-Received: by 2002:a05:6102:1499:b0:7a1:f7d2:e82a with SMTP id ada2fe7eead31-7dd9092435fmr2765528137.35.1797873972955;
-        Mon, 21 Dec 2026 09:26:12 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id ada2fe7eead31-7dd8ff8fe3fsm210227137.0.2026.12.21.09.26.12
-        for <stable@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 21 Dec 2026 09:26:12 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38aa7b42477so3317791eec.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:26:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797873972; x=1798478772; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z/2nY5bsG1/aI7obyrwZv0IK1wLfZIv+Pd8C9iQFd4Y=;
-        b=OaT3/ehfualw3Ibax1I3LDmkdK2KThqQJwzKSTMyaHBrjzOtStZXEgC37xI2QknQkH
-         6RIahBAqSD5ieBcnQ3/pv9jMzZ3C7VsMFnhWSbHIDBQC4Q/YSHXNwRVC/hewMm4WnhP8
-         PHz6UuQyJ4gWze88U2dtBPXp+E6F/23Ye68hU=
-X-Forwarded-Encrypted: i=1; AL+hErHAEEdYJQQGJJlNdqM5bEQZ/JKWGyAA/JDMKcStdS0amQPKttvGEzI92N+3fH1fYjy8FLAeOig=@vger.kernel.org
-X-Received: by 2002:a05:7023:88e:b0:1bc:64fe:a247 with SMTP id a92af1059eb24-1c150a8f171mr7325516c88.25.1797873971408;
-        Mon, 21 Dec 2026 09:26:11 -0800 (PST)
-X-Received: by 2002:a05:7023:88e:b0:1bc:64fe:a247 with SMTP id a92af1059eb24-1c150a8f171mr7325488c88.25.1797873970662;
-        Mon, 21 Dec 2026 09:26:10 -0800 (PST)
-Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm15997222c88.2.2026.12.21.09.26.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:26:10 -0800 (PST)
-From: Sweeti Vandure <sweeti.vandure@broadcom.com>
-To: linux-scsi@vger.kernel.org,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
-	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
-	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwHOuJaF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CBEC1F000DA;
+	Mon, 21 Dec 2026 17:26:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873971;
+	bh=LuPnOyoWpluL3JAj8r5HQn1OYGKMm+CwXIj/CJJV3mY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bwHOuJaFOn2R/hEPL0acOD7JgeZ7LcvTX/+bPou9mZD3Ui6Z0Lf1NBSHvIdmQfdZO
+	 d0pnCrodR97nO9hmfJgCr+PGVHNcUTQhby7dx6DO/LAgqCQkpjKPwL/Hxg4GukPdsc
+	 1s1EIoZHfxsOGTUTJUHX0WZ/VDq4I339vcVLo6MTA0YyBK1bv9w9RMKMjAw9ntoNqB
+	 YoWtkv4zfVgzbR4dtTtyFlVVarx/ehj7Y1lm+5chuIicDrW320joqHi0sBKRAdY3I2
+	 ZYc9+rsZYCgN12jNWnSYP0SFAmx+r/qLglU+IeG2zRkwF1cpin4K8ei5DS/twUvmt9
+	 HsUjI9EcFIVcw==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH 01/12] scsi: megaraid_sas: validate firmware device/target IDs before array indexing
-Date: Tue, 22 Dec 2026 07:04:49 +0530
-Message-ID: <20261222013500.1464892-2-sweeti.vandure@broadcom.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
-References: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
+Cc: Takashi Iwai <tiwai@suse.de>,
+	Sasha Levin <sashal@kernel.org>,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: hda: Stop unsol events and jack polling before codec removal
+Date: Mon, 21 Dec 2026 11:55:28 -0500
+Message-ID: <20261221171316.1184659-413-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,80 +66,350 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-A firmware-supplied device/target ID is used directly as an array
-index without checking it against the array bounds, so a misbehaving
-controller can drive an out-of-bounds write.
+From: Takashi Iwai <tiwai@suse.de>
 
-Validate the ID before using it as an index.
+[ Upstream commit f2c6e4f4575ff5318865c77da0153eb64809e8b8 ]
 
-Fixes: 81e403ce3c6a ("[SCSI] megaraid_sas: infrastructure to get PDs from FW")
-Fixes: f6fe57310811 ("scsi: megaraid_sas: Add support for DEVICE_LIST DCMD in driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sweeti Vandure <sweeti.vandure@broadcom.com>
+The ASoC HD-audio codec driver has the same race as the legacy HDA
+codec driver unbind: hda_codec_remove() calls the codec's remove
+callback that releases the driver resources, followed by
+snd_hda_codec_cleanup_for_unbind(), while the unsolicited event work
+and the jack polling work may still run concurrently and access the
+released resources, leading to a UAF.
+
+Apply the same fix as done for the legacy driver: call
+snd_hdac_device_disable_unsol() and cancel jackpoll_work at the
+beginning of hda_codec_remove(), and clear the unsol_disabled flag
+again at hda_codec_probe() so that the events get delivered after the
+codec is re-registered.
+
+Assisted-by: LLM
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261007215650.159871-3-tiwai@suse.de
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/megaraid/megaraid_sas_base.c | 30 +++++++++++++++++++----
- 1 file changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
-index 8ffcc9a25fb0..75972a16097c 100644
---- a/drivers/scsi/megaraid/megaraid_sas_base.c
-+++ b/drivers/scsi/megaraid/megaraid_sas_base.c
-@@ -4726,16 +4726,24 @@ megasas_get_pd_list(struct megasas_instance *instance)
- 				MEGASAS_MAX_PD * sizeof(struct megasas_pd_list));
+LLM Generated explanations, may be completely bogus:
+
+Backport `f2c6e4f4575f` to the checked-out **v7.3.6** tree. ASoC can
+remove a sound card while its HDA codec device remains bound. That path
+bypasses the tree’s existing device-detach protection and can free codec
+state while a jack callback is still using it. The seven-line patch
+closes that gap, applies exactly, and compiled with the affected driver
+enabled. Hardware runtime validation remains unverified.
+
+### Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ASoC: codecs: hda`. Action **Stop**. The
+stated intent is to stop unsolicited events and jack polling before
+codec removal. |
+| 1.2 Tags | The complete commit trailers are `Assisted-by: LLM`,
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`, and `Link:
+https://patch.msgid.link/20261007215650.159871-3-tiwai@suse.de`. There
+are no reporter, tester, reviewer, acknowledgement, `Fixes`, or stable
+trailers in the commit. A review was posted separately. |
+| 1.3 Body | The author identifies a possible use-after-free. The codec
+driver releases resources before common cleanup, while two asynchronous
+workers can still access them. The message gives no affected version,
+crash trace, or observed user symptom. |
+| 1.4 Hidden fix | This is an explicit lifetime fix. The probe change
+also restores event delivery when a removed component is registered
+again. |
+
+### Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `sound/soc/codecs/hda.c`, **+7/−0**. Two
+existing functions change, with three executable statements in total. |
+| 2.2 Before and after | **Probe:** immediately before the codec
+driver’s probe callback, clear `unsol_disabled`. The event worker still
+requires `registered`. **Remove:** after `pm_runtime_forbid()` and
+before DAI teardown or the codec driver’s remove callback, disable and
+drain unsolicited events, then synchronously cancel `jackpoll_work`. |
+| 2.3 Mechanism | The bus worker releases `reg_lock` before invoking the
+event callback. The helper sets the per-codec flag under that lock,
+drops the lock, then flushes the bus work. This covers a callback that
+already passed the flag check. Jack polling uses a separate delayed work
+item and needs its own synchronous cancellation. [HDA bus worker and
+helper](/home/sasha/linux-cve/sound/hda/core/bus.c:166) |
+| 2.4 Quality and risk | The ordering addresses both workers before the
+first resource teardown. Reprobe restores delivery through the existing
+registration check. The principal cost is that removal can wait for bus
+work already in progress. The patch adds no interface and changes no PCM
+operation. |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `b5df2a7dca1c` introduced this ASoC
+driver with `patch_ops.free()` before
+`snd_hda_codec_cleanup_for_unbind()`. Ancestry places it after v5.19 and
+in v6.0-rc1, making **v6.0** the first final release with this ordering.
+`6bf917e9aacc` and `691351de3168` account for the current remove-
+callback spelling and guard. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. The introducing
+commit was identified from blame, its original diff, and release
+ancestry. |
+| 3.3 Related changes | `e7255c00b10e` added the unregistered-codec
+event check. Local `e651c7dea72b` supplied the unsolicited-event helper.
+Local `4709c30bf793` moved the protection ahead of extended-bus device
+detach. The ASoC component remove callback still has its original
+ordering. |
+| 3.4 Author | `MAINTAINERS` lists Takashi Iwai as a SOUND maintainer.
+His path-limited history includes the companion HDA unbind, shutdown,
+and extended-bus detach fixes. |
+| 3.5 Prerequisites | Upstream patch 1, `f3607b6952ca`, introduced the
+helper and flag. Their implementation is present locally through
+`e651c7dea72b`. The candidate can be applied alone to this checkout. |
+
+### Phase 4 — Mailing list
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch ID to **v1,
+patch 2/3**, posted October 7, 2026. The revision lookup found only v1.
+Cezary Rojewski suggested consolidating synchronization in common
+cleanup and accepted fixing the ordering first. The retrieved thread
+contains no NAK or stable nomination. [Original submission](https://lore
+.kernel.org/r/20261007215650.159871-3-tiwai@suse.de) · [Review discussio
+n](https://lore.kernel.org/r/8a57e670-2b8f-480f-b313-
+850561bc9090@intel.com) |
+| 4.2 Reviewers | The original message went to `linux-sound`, with
+`linux-kernel` copied. Rojewski, the original driver author and a listed
+Intel ASoC maintainer, explicitly said he reviewed the first two patches
+and supplied `Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>`.
+[Reviewer’s reply](https://lore.kernel.org/r/eba0472e-5bf0-471d-beb2-
+bcc0bdc13a7d@intel.com) |
+| 4.3 Bug report | The cover letter attributes the original legacy-
+driver finding to Sashiko and says the ASoC case was identified while
+developing that fix. When asked about reproduction, Iwai described the
+issue as hypothetical. I found no independent ASoC crash report,
+sanitizer trace, or affected-user count. [Cover
+letter](https://lore.kernel.org/r/20261007215650.159871-1-tiwai@suse.de)
+· [Author’s reply](https://lore.kernel.org/r/87bj945rkv.wl-
+tiwai@suse.de) |
+| 4.4 Series | Patch 1 supplies the required HDA support. Patch 3,
+`af027278d8d9`, separately converts `registered` from a bitfield to a
+plain `bool`. The candidate precedes patch 3 and builds with the local
+bitfield. [Series cover
+letter](https://lore.kernel.org/r/20261007215650.159871-1-tiwai@suse.de)
+|
+| 4.5 Stable discussion | Targeted stable-archive searches found the
+related extended-device-detach patch. I found no candidate-specific
+nomination or objection. [Related stable discussion](https://lore.kernel
+.org/r/20261118150345.115291142@linuxfoundation.org) |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `hda_codec_probe()` and `hda_codec_remove()`. |
+| 5.2 Callers | `hda_hdev_attach()` installs both as ASoC component
+callbacks. The ASoC core invokes them through
+`snd_soc_component_probe()` and `snd_soc_component_remove()` during card
+or component lifecycle operations. [Callback
+registration](/home/sasha/linux-cve/sound/soc/codecs/hda.c:344) · [ASoC
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
+| 5.3 Callees and shared state | A concrete example is the ALC262
+driver. Its event handler dispatches jack callbacks, including generic
+headphone auto-mute on applicable pins. Auto-mute reads `codec->spec`,
+and the driver’s remove callback frees that same allocation. Polling can
+dispatch the same jack callbacks. [ALC262 operations](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc262.c:182) · [Auto-mute
+callback](/home/sasha/linux-cve/sound/hda/codecs/generic.c:4564) ·
+[Resource release](/home/sasha/linux-
+cve/sound/hda/codecs/generic.c:6047) · [Jack polling](/home/sasha/linux-
+cve/sound/hda/common/jack.c:768) |
+| 5.4 Reachability | `snd_soc_unregister_card()` →
+`snd_soc_unbind_card()` → `soc_cleanup_card_resources()` →
+`soc_remove_link_components()` → component removal →
+`hda_codec_remove()`. This path does not pass through
+`hda_codec_driver_remove()`. Card disconnection sets `card->shutdown`,
+which an incoming event handler checks, but it does not wait for a
+callback already past that check. The ASoC delayed-work flush covers PCM
+runtime work; it does not drain either HDA worker. [Card
+teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) · [ASoC work
+flush](/home/sasha/linux-cve/sound/soc/soc-core.c:612) · [HDA shutdown
+check](/home/sasha/linux-cve/sound/hda/common/bind.c:42) |
+| 5.5 Similar patterns | The local HDA device remove and probe-error
+paths already use the same disable-and-cancel pair. Common codec cleanup
+clears `registered` and cancels polling, but ASoC reaches it **after**
+the driver has released its resources. [HDA device
+removal](/home/sasha/linux-cve/sound/hda/common/bind.c:159) · [Common
+cleanup](/home/sasha/linux-cve/sound/hda/common/codec.c:758) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Its component removal calls `driver->ops->remove(codec)`
+before common cleanup, with neither worker drained at that boundary.
+[Local removal sequence](/home/sasha/linux-
+cve/sound/soc/codecs/hda.c:267) |
+| 6.2 Backport difficulty | **Clean apply.** The local file and the
+upstream patch’s input have the identical Git blob `237b0b060457`. `git
+apply --check` passed. Applying the patch in an isolated checkout
+produced the exact upstream result, `5188c9d74c8b`. |
+| 6.3 Existing coverage | Local `4709c30bf793` protects physical codec-
+driver detach, `f0c4e3f2a25b` covers HDA error and shutdown paths, and
+`a74e097b78b8` checks for a missing driver pointer. None drains
+callbacks at independent ASoC card removal. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, driver- and configuration-specific.
+`CONFIG_SND_SOC_HDA` enables this driver. The Intel AVS HDA machine
+driver selects it and registers an ASoC card using it. [Codec
+Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1367) · [AVS
+machine Kconfig](/home/sasha/linux-
+cve/sound/soc/intel/avs/boards/Kconfig:43) |
+| 7.2 Activity | The last 20 local `sound/soc/codecs` commits include
+runtime-PM, teardown, and driver fixes. The target file’s own history
+retains the remove-before-cleanup ordering from its introduction. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users running the ASoC HDA codec driver on matching
+hardware, including Intel AVS HDA configurations. |
+| 8.2 Trigger | Component teardown must overlap an active unsolicited-
+event callback or jack polling. Polling requires a nonzero
+`jackpoll_interval`. Administrative driver unbind is a userspace entry
+point. An unprivileged trigger and the frequency of the overlap are
+unverified. |
+| 8.3 Severity | **HIGH.** The code permits a kernel use-after-free
+involving codec-private state. No observed crash or privilege escalation
+was established. |
+| 8.4 Trade-off | **High benefit for affected systems, low backport
+risk.** The fix protects a demonstrated resource lifetime boundary, uses
+synchronization already present in this tree, and restores events on
+reprobe. The remaining uncertainty is hardware behavior and teardown
+latency under load. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The strongest evidence for backporting is the
+independent card-removal path, the verified shared allocation, the
+satisfied prerequisite, the driver author’s review, and the successful
+build. The evidence limiting confidence is the timing-dependent trigger
+and lack of a hardware runtime test. Incidence and observed user impact
+remain unquantified.
+
+**9.2 Record:** Applying the requested checklist and the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8):
+
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **FAIL** on demonstrated runtime
+testing. The synchronization order was verified and the affected objects
+compiled. Neither the thread nor this review establishes a hardware
+unbind/rebind test. |
+| 2. Fixes a real bug affecting users | **PASS.** The enabled driver has
+a reachable teardown path that can free state still accessible to a
+worker. |
+| 3. Important issue | **PASS.** Kernel memory safety, with a possible
+use-after-free. |
+| 4. Small and contained | **PASS.** Seven additions in two callbacks in
+one file. |
+| 5. No new feature or API | **PASS.** The patch uses existing fields,
+work items, and interfaces. |
+| 6. Applies to this tree | **PASS.** Exact input and output blobs,
+successful apply check, and successful targeted compilation. |
+
+**9.3 Record:** No exception category applies. This is an ordinary
+memory-safety fix.
+
+**9.4 Record:** The verified callback lifetime and the narrow, build-
+checked change support backporting to v7.3.6 despite the outstanding
+runtime validation.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit in `origin/master` with a file-limited subject
+search. Read its full message and trailers with `git show` and compared
+them with the supplied text. |
+| 2 | Inspected the upstream diff, stat, both local callback bodies, the
+bus helper and worker, and the workqueue cancellation implementation.
+Confirmed both hunks and the synchronization order. |
+| 3 | Used bounded `git blame`, the original driver diff, path-limited
+file and author histories, `MAINTAINERS`, and `git merge-base --is-
+ancestor`. Verified introduction, release boundary, author role,
+mainline ancestry, and local prerequisite. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all nine messages in
+the matched thread. Direct web access failed and some `b4` lookups
+returned HTTP 503. The saved thread contained the submission and quoted
+review exchanges. Read-only `lei` searches checked the sound and stable
+archives for revisions, reports, and related discussion. |
+| 5 | Semantic MCP tools were unavailable. Source searches traced
+component registration and dispatch, AVS card release, both HDA workers,
+the shutdown guard, jack callbacks, and codec resource release. Searches
+using obsolete source paths were repeated against the paths in this
+checkout. |
+| 6 | Verified `HEAD` and the Makefile version, compared Git blobs, ran
+`git apply --check`, and applied the candidate in an isolated checkout.
+The first temporary checkout exhausted `/tmp` inodes, and the initial
+sparse build omitted a host-tool header. Retrying on disk with that
+header present succeeded. With `CONFIG_SND_SOC_HDA=y`, `hda.o`, `bus.o`,
+`codec.o`, and `bind.o` compiled. `nm` confirmed the helper reference
+and definition. |
+| 7 | Checked codec and AVS Kconfig entries, the machine driver,
+maintainer entries, and the last 20 local subsystem commits. |
+| 8 | Checked card shutdown and disconnect semantics, the polling
+interval condition, driver-unbind permissions, and the worker’s access
+to released state. Trigger frequency, unprivileged reachability,
+hardware runtime behavior, and an observed crash remain **unverified**.
+|
+| 9 | Checked the six criteria against the local rules, removed the
+temporary build and mail directories, and verified the reviewed files
+still match local `HEAD`. |
+
+**YES**
+
+ sound/soc/codecs/hda.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/sound/soc/codecs/hda.c b/sound/soc/codecs/hda.c
+index 237b0b060457e..5188c9d74c8be 100644
+--- a/sound/soc/codecs/hda.c
++++ b/sound/soc/codecs/hda.c
+@@ -218,6 +218,9 @@ static int hda_codec_probe(struct snd_soc_component *component)
+ 		goto err;
+ 	}
  
- 		for (pd_index = 0; pd_index < le32_to_cpu(ci->count); pd_index++) {
--			instance->local_pd_list[le16_to_cpu(pd_addr->deviceId)].tid	=
--					le16_to_cpu(pd_addr->deviceId);
--			instance->local_pd_list[le16_to_cpu(pd_addr->deviceId)].driveType	=
-+			u16 dev_id = le16_to_cpu(pd_addr->deviceId);
++	/* unsol events are still blocked until registered */
++	codec->core.unsol_disabled = false;
 +
-+			if (dev_id >= MEGASAS_MAX_PD) {
-+				dev_warn(&instance->pdev->dev,
-+					 "Skipping PD entry %d with out of range deviceId 0x%x\n",
-+					 pd_index, dev_id);
-+				pd_addr++;
-+				continue;
-+			}
-+			instance->local_pd_list[dev_id].tid	= dev_id;
-+			instance->local_pd_list[dev_id].driveType	=
- 					pd_addr->scsiDevType;
--			instance->local_pd_list[le16_to_cpu(pd_addr->deviceId)].driveState	=
-+			instance->local_pd_list[dev_id].driveState	=
- 					MR_PD_STATE_SYSTEM;
- 			if (megasas_dbg_lvl & LD_PD_DEBUG)
- 				dev_info(&instance->pdev->dev,
- 					 "PD%d: targetID: 0x%03x deviceType:0x%x\n",
--					 pd_index, le16_to_cpu(pd_addr->deviceId),
-+					 pd_index, dev_id,
- 					 pd_addr->scsiDevType);
- 			pd_addr++;
- 		}
-@@ -5067,6 +5075,12 @@ megasas_host_device_list_query(struct megasas_instance *instance,
- 		for (i = 0; i < count; i++) {
- 			target_id = le16_to_cpu(ci->host_device_list[i].target_id);
- 			if (ci->host_device_list[i].flags.u.bits.is_sys_pd) {
-+				if (target_id >= MEGASAS_MAX_PD) {
-+					dev_warn(&instance->pdev->dev,
-+						 "Skipping PD entry %d with out of range targetID 0x%x\n",
-+						 i, target_id);
-+					continue;
-+				}
- 				instance->local_pd_list[target_id].tid = target_id;
- 				instance->local_pd_list[target_id].driveType =
- 						ci->host_device_list[i].scsi_type;
-@@ -5077,6 +5091,12 @@ megasas_host_device_list_query(struct megasas_instance *instance,
- 						 "Device %d: PD targetID: 0x%03x deviceType:0x%x\n",
- 						 i, target_id, ci->host_device_list[i].scsi_type);
- 			} else {
-+				if (target_id >= MEGASAS_MAX_LD_IDS) {
-+					dev_warn(&instance->pdev->dev,
-+						 "Skipping LD entry %d with out of range targetID 0x%x\n",
-+						 i, target_id);
-+					continue;
-+				}
- 				instance->ld_ids[target_id] = target_id;
- 				if (megasas_dbg_lvl & LD_PD_DEBUG)
- 					dev_info(&instance->pdev->dev,
+ 	ret = driver->ops->probe(codec, codec->preset);
+ 	if (ret < 0) {
+ 		dev_err(&hdev->dev, "codec init failed: %d\n", ret);
+@@ -276,6 +279,10 @@ static void hda_codec_remove(struct snd_soc_component *component)
+ 	/* Don't allow any more runtime suspends */
+ 	pm_runtime_forbid(&hdev->dev);
+ 
++	/* stop asynchronous jack handling before freeing driver resources */
++	snd_hdac_device_disable_unsol(hdev);
++	cancel_delayed_work_sync(&codec->jackpoll_work);
++
+ 	hda_codec_unregister_dais(codec, component);
+ 
+ 	if (driver->ops->remove)
+-- 
+2.53.0
+
