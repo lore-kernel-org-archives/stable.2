@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797819735;
-	b=Cpxpr3toaX72HBjR9G5bDR3B8O91UA10U1is3T+vYCTKXF6ZYwjTGAYfZrPoIfUdt0ci
-	 f/TSHZHPRd+8Eu7gGcoCXWyYLna/b3rx4uDIwTTPwofL9jbTBuI7xqPJdLQrPepDi1ryR
-	 4i56ocvnD+qhEfu/oqDjxTP9DqYdgeFRcdLWGFoMkbIhMmJZcKdVhlviw2oUC9Zn48145
-	 68CBNejuJomR9SyuBRLzz25mhsosCE3CQt/sU2e915EWLcizxL4WMI/KOn4c6uhfzkPbj
-	 Pa/siVIddh2m4oORZ6OHK2igGNqn2P7fF9n5/leznC3bMRshxn0iSOfFv8otZuvNC/w==
+	t=1797819983;
+	b=w+z3cD6+ZNoU09baEn1YKU4ZvTtzWuxEzFW58SRlJkOKmAW+tCXCXPou+f6Z87o04rIa
+	 VkS2MC8eLI0/W46U6pOZlI8kLOwhAcy0EqPHdqBY8c5ueYto6u+cPKoNpF8ixhe+rzaU5
+	 ++Jd39FHma1oAre9iHBaO6kMRUBwEzdzgGENGy+lSxJMwg4pRvvqn5BXAv1ezIT48eq8Q
+	 Fyx8Q10H37Sh7ajCg2Qp1nJZOGGPWszWcD0WVmzMujGUYTVNArYPrOH3zODCqJXYin+AP
+	 B+qINVsEW/MHyNJk4CDHHP8jHAY+pSIJCgJiKcWaayT73a7S5APMdy8wrhq5KS3BXww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797819735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797819983;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=niVaWavpVvDStJad+HIJZGQ7cGC6jj/TQoUW+E3dlG4=;
-	b=OskgarXZh3hSJwEFHKZaAN43TkUwWHuQlzKn0NCXP/gl+aCflW4DSi5cBZZgtSz9VPLF
-	 HF7XO8I0gcl5Ujd9J53MGHlLIMFDpIpfrSit6RV3lMMguAaF4goJbS5LLiF/bqz57AVsG
-	 X8VvmAo1RJFuiAfePF4+PWMh52+EE8bLMSpuGXzhMz3HsoKyOsnHzlrhdxUBixJd/d6TF
-	 N1VI3fWKELi2ZiolEgR7z6KNmjQWkFbADRB6EWpzFrW53ZiKRn0BdHxg0owSmcGqSz9bW
-	 r+FShMwLz9jqTr4QdFUAT4XA0x0ENjam5MjHpoXG+cZupOVnV5JMcr2U3aCFWGeH94g==
+	bh=WLPv5MjCkQT0GCkrBLojJGJO4Z60QqWRJVwx9YL5fNc=;
+	b=rXWphGZMOZFxV69z6MOQHdKwLPPyISHSbU2iPxU0Bcjs07R6GAgh7v5r7Ozq9oDu9vpZ
+	 u2H9m4NB828LW7/ISxt+TFkp9Vi6SDWpby4L0Hwz/ao+nKflvXXgWC+3+fnnbIkJskKdK
+	 sYEi8Ofxq8GcpncTfX/amr7YAX9QAS4M1hwbn0PlIAY7IJrtaF23/vLwDO7lsNfm9qEAo
+	 +bOR2iFf2RQTikLtNr5sLjXwlDuqt9UL0j9JrfJex4kH1/hJvrbNeZGqtFoagKqJgPwpf
+	 yF1fZH8qm09CGeznbFVDYANItNBMVdjpjchAvV8s0rroAw6of5BzLB42vVOWDQB19mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jd/fwlWV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJD0eSZt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F49E606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:22:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC34E606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:26:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jd/fwlWV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8164F1F000D9;
-	Mon, 21 Dec 2026 02:22:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJD0eSZt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF17D1F000DA;
+	Mon, 21 Dec 2026 02:26:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797819735;
-	bh=niVaWavpVvDStJad+HIJZGQ7cGC6jj/TQoUW+E3dlG4=;
+	s=k20260515; t=1797819983;
+	bh=WLPv5MjCkQT0GCkrBLojJGJO4Z60QqWRJVwx9YL5fNc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jd/fwlWVePH5wOqhGnYHxntfER2BVbCTZSTYK2VNZ2o4sUzeSiil12JrezI5mp0YU
-	 H+ucv8jxKz2unVUjD6bk9FQXclFPXXq7ifQsVFR3X4aJncMjvbjRCRxhhWAkJurQkq
-	 pCl/oMCrltZpBXThf1Ll7APQleqvAWNixJDSFw7ujkzkzV7uWg4aIJRzx28g03L3vT
-	 JAJ2bp5LX/hQhdsQKBh5RVG8VievowzEzDAHQN44/iYRcd0PAKelvjUfCPPAk6dBIn
-	 KVI71qgsXbJOmShOUyQ0kXdCJAjh78aug2W0iM0zWPSmuhZ204DmekHOGFORbnFEVq
-	 DSf0ADIw/eDhQ==
+	b=HJD0eSZt7D/PaWmTUXIfWRI03pJwa2cfhDs/hcWZiDS82CYTY3vol0we1GW4G0EDE
+	 fzq9QccqsXbaSNsXGLgJDUokHIZFrm9rioXsXV5WmJUaYrLlnazEHAYacmKXYP4AZ0
+	 BQ2y6KxDreK2v87+Bt+dg8cUrWi3cN2L8tENlcA7EexEJdFe5+/tunLqsqnVGslj46
+	 PtH6azXDDWdD5zYLmCB9sMpAs5kCYJmCY3isoY6OW/udwbCXwyPB4LPeMrUz/HEdmv
+	 pvnZ/gKlZwJdTvFLFdtSqM7c+wHoMa71DJrPsBAa/Q5ivNnFphV+V0mdDBXbGl8Uds
+	 56xNcwQGZQ+lw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Asad Kamal <asad.kamal@amd.com>,
-	Lijo Lazar <lijo.lazar@amd.com>,
+Cc: Tom Chung <chiahsuan.chung@amd.com>,
+	Ray Wu <ray.wu@amd.com>,
+	Ivan Lipski <ivan.lipski@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Hung <alex.hung@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] drm/amd/pm: fix hwmon power1_input above 2147 W
-Date: Sun, 20 Dec 2026 21:22:13 -0500
-Message-ID: <20261221022142.1288675-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] drm/amd/display: Offset the DSC fairness vars by link in the MST loops
+Date: Sun, 20 Dec 2026 21:26:21 -0500
+Message-ID: <20261221022603.1381319-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122008-unshaved-relight-77d9@gregkh>
-References: <2026122008-unshaved-relight-77d9@gregkh>
+In-Reply-To: <2026122047-elm-attentive-9f81@gregkh>
+References: <2026122047-elm-attentive-9f81@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,91 +65,134 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Asad Kamal <asad.kamal@amd.com>
+From: Tom Chung <chiahsuan.chung@amd.com>
 
-[ Upstream commit 8960ebedbee908a08dc1bf4484447423bc96e745 ]
+[ Upstream commit ba46ec1a74acdaea693b210c768660558f7fc1e2 ]
 
-hwmon power1_input and power1_average return microwatts through an int,
-so values above 2147.48 W look like errors. Return the status separately
-and pass the value back through a u32.
+[why]
+compute_mst_dsc_configs_for_link() shares one vars array across MST
+links, with each link's streams starting at index k. increase_dsc_bpp()
+and try_disable_dsc() read vars[i + k] but update the picked stream
+through vars[next_index], without the offset. For any link after the
+first, the loops change the PBN, bpp and DSC state of the first link's
+streams, which then get payloads computed for another link.
 
-Fixes: a5600853167a ("drm/amd/pm: fix error flow in sensor fetching")
-Signed-off-by: Asad Kamal <asad.kamal@amd.com>
-Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+[how]
+Index the picked stream as vars[next_index + k], as the rest of both
+functions already does.
+
+Found by CodeQL (CERT-C INT32-C and INT31-C).
+
+Fixes: a550bb165b3f ("drm/amd/display: dsc engine not disabled after unplug dsc mst hub")
+Cc: Ray Wu <ray.wu@amd.com>
+Signed-off-by: Tom Chung <chiahsuan.chung@amd.com>
+Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Reviewed-by: Alex Hung <alex.hung@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 29d00aa47c46771fdbc2f4b970ea3eda830ef625)
+(cherry picked from commit 4d3b5bdaf0a02bd15e9bf7064fed45e217ee2e77)
 Cc: stable@vger.kernel.org
-[ sashal: Adapted the existing packed-power conversion to store microwatts directly in the u32 output parameter. ]
+[ sashal: Kept the existing PBN recalculation in try_disable_dsc() instead of restoring the saved value from var_pbn. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/pm/amdgpu_pm.c | 28 ++++++++++++++++------------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+ .../display/amdgpu_dm/amdgpu_dm_mst_types.c   | 37 +++++++++++--------
+ 1 file changed, 21 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-index 470d5d5e21f04..55922d32bf607 100644
---- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-+++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-@@ -2783,32 +2783,35 @@ static ssize_t amdgpu_hwmon_show_vddnb_label(struct device *dev,
- }
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+index 2b5556892ce98..f98f68550feb9 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_mst_types.c
+@@ -978,44 +978,47 @@ static int increase_dsc_bpp(struct drm_atomic_state *state,
+ 			(63 - link_timeslots_used) / remaining_to_increase * mst_state->pbn_div;
  
- static int amdgpu_hwmon_get_power(struct device *dev,
--				  enum amd_pp_sensors sensor)
-+				  enum amd_pp_sensors sensor, u32 *val)
- {
- 	struct amdgpu_device *adev = dev_get_drvdata(dev);
--	unsigned int uw;
- 	u32 query = 0;
- 	int r;
+ 		if (initial_slack[next_index] > fair_pbn_alloc) {
+-			vars[next_index].pbn += fair_pbn_alloc;
++			vars[next_index + k].pbn += fair_pbn_alloc;
+ 			ret = drm_dp_atomic_find_time_slots(state,
+ 							    params[next_index].port->mgr,
+ 							    params[next_index].port,
+-							    vars[next_index].pbn);
++							    vars[next_index + k].pbn);
+ 			if (ret < 0)
+ 				return ret;
  
-+	if (!val)
-+		return -EINVAL;
-+
- 	r = amdgpu_hwmon_get_sensor_generic(adev, sensor, (void *)&query);
- 	if (r)
- 		return r;
+ 			ret = drm_dp_mst_atomic_check(state);
+ 			if (ret == 0) {
+-				vars[next_index].bpp_x16 = bpp_x16_from_pbn(params[next_index], vars[next_index].pbn);
++				vars[next_index + k].bpp_x16 =
++					bpp_x16_from_pbn(params[next_index],
++							 vars[next_index + k].pbn);
+ 			} else {
+-				vars[next_index].pbn -= fair_pbn_alloc;
++				vars[next_index + k].pbn -= fair_pbn_alloc;
+ 				ret = drm_dp_atomic_find_time_slots(state,
+ 								    params[next_index].port->mgr,
+ 								    params[next_index].port,
+-								    vars[next_index].pbn);
++								    vars[next_index + k].pbn);
+ 				if (ret < 0)
+ 					return ret;
+ 			}
+ 		} else {
+-			vars[next_index].pbn += initial_slack[next_index];
++			vars[next_index + k].pbn += initial_slack[next_index];
+ 			ret = drm_dp_atomic_find_time_slots(state,
+ 							    params[next_index].port->mgr,
+ 							    params[next_index].port,
+-							    vars[next_index].pbn);
++							    vars[next_index + k].pbn);
+ 			if (ret < 0)
+ 				return ret;
  
- 	/* convert to microwatts */
--	uw = (query >> 8) * 1000000 + (query & 0xff) * 1000;
-+	*val = (query >> 8) * 1000000 + (query & 0xff) * 1000;
+ 			ret = drm_dp_mst_atomic_check(state);
+ 			if (ret == 0) {
+-				vars[next_index].bpp_x16 = params[next_index].bw_range.max_target_bpp_x16;
++				vars[next_index + k].bpp_x16 =
++					params[next_index].bw_range.max_target_bpp_x16;
+ 			} else {
+-				vars[next_index].pbn -= initial_slack[next_index];
++				vars[next_index + k].pbn -= initial_slack[next_index];
+ 				ret = drm_dp_atomic_find_time_slots(state,
+ 								    params[next_index].port->mgr,
+ 								    params[next_index].port,
+-								    vars[next_index].pbn);
++								    vars[next_index + k].pbn);
+ 				if (ret < 0)
+ 					return ret;
+ 			}
+@@ -1071,24 +1074,26 @@ static int try_disable_dsc(struct drm_atomic_state *state,
+ 		if (next_index == -1)
+ 			break;
  
--	return uw;
-+	return 0;
- }
+-		vars[next_index].pbn = kbps_to_peak_pbn(params[next_index].bw_range.stream_kbps, fec_overhead_multiplier_x1000);
++		vars[next_index + k].pbn = kbps_to_peak_pbn(params[next_index].bw_range.stream_kbps,
++							    fec_overhead_multiplier_x1000);
+ 		ret = drm_dp_atomic_find_time_slots(state,
+ 						    params[next_index].port->mgr,
+ 						    params[next_index].port,
+-						    vars[next_index].pbn);
++						    vars[next_index + k].pbn);
+ 		if (ret < 0)
+ 			return ret;
  
- static ssize_t amdgpu_hwmon_show_power_avg(struct device *dev,
- 					   struct device_attribute *attr,
- 					   char *buf)
- {
--	int val;
-+	u32 val;
-+	int r;
- 
--	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER);
--	if (val < 0)
--		return val;
-+	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER, &val);
-+	if (r)
-+		return r;
- 
- 	return sysfs_emit(buf, "%u\n", val);
- }
-@@ -2817,11 +2820,12 @@ static ssize_t amdgpu_hwmon_show_power_input(struct device *dev,
- 					     struct device_attribute *attr,
- 					     char *buf)
- {
--	int val;
-+	u32 val;
-+	int r;
- 
--	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER);
--	if (val < 0)
--		return val;
-+	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER, &val);
-+	if (r)
-+		return r;
- 
- 	return sysfs_emit(buf, "%u\n", val);
- }
+ 		ret = drm_dp_mst_atomic_check(state);
+ 		if (ret == 0) {
+-			vars[next_index].dsc_enabled = false;
+-			vars[next_index].bpp_x16 = 0;
++			vars[next_index + k].dsc_enabled = false;
++			vars[next_index + k].bpp_x16 = 0;
+ 		} else {
+-			vars[next_index].pbn = kbps_to_peak_pbn(params[next_index].bw_range.max_kbps, fec_overhead_multiplier_x1000);
++			vars[next_index + k].pbn = kbps_to_peak_pbn(params[next_index].bw_range.max_kbps,
++								    fec_overhead_multiplier_x1000);
+ 			ret = drm_dp_atomic_find_time_slots(state,
+ 							    params[next_index].port->mgr,
+ 							    params[next_index].port,
+-							    vars[next_index].pbn);
++							    vars[next_index + k].pbn);
+ 			if (ret < 0)
+ 				return ret;
+ 		}
 -- 
 2.53.0
 
