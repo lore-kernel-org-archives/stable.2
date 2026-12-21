@@ -1,95 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869429;
-	b=a8ipD1h+31jmIVkGQOnAfLniM4o83sp8JqgmqsqUwJM2laJ/ay2laOMtWcbq+EuGTOZs
-	 h7FChn0kosTMa/r1tsN3U0C5QDajmbZH0pKTljjGzu750TAsFB9zN+/GYbbONAQT6oFbn
-	 JI1mv7ba5qU6DMCUpnssTs5yd4qYIsGWizsK5OB02B3WtxzhARHgBQ+l6UxS1a74+u+Rv
-	 z7tY0oAxaBiE/UTGkL07g8M16divoybbUvq0vd8okt6CzUj1E0ARWBIydkLXBDdVmSc4B
-	 tKxrYS5dlycqAQm76NJvdkBOJFc0MKJaLFTkT/l0YH6hy47tyjSHYv/7cwGcDaLyZ0w==
+	t=1797869430;
+	b=hReTmwNLjeVu232o9amAFitjZLehnZNsdB+KZXfFeqT+k9Opl0S0PyK5vRzsEZxFCZ+I
+	 /HTT1Cd9diaeMtwkv9l6sCtDmAW5OxN4CE40pZwhCwd5umUTqgmIg15P36evTECHJ2FjR
+	 cQeX2qX3V+4rMc8bhelyyJK3azzNP4LeXVHe7o9sf1Kf22YG4euXlQF1aQzs+PrRaMA7p
+	 zhCUO9ftjX4fcNRWiMlT8cws6xuVl5FZI7obKKJaBZFEGuaTCQdLXTMVPIb5AN6yzA7lQ
+	 b6724xmrU8HgW8vGUxgTEA/fCxwUFzSJpX3n2YE45kDPEl1EI0K5I0HmAcmLlLNDlSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869429;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VlxePShxo+1xXRU94XTpEZimJE8k0APA1Sg1Kko+QXc=;
-	b=z7OlHCvMv21OMz/rJHbmVC6KrWnCJFMNlMaSWgQfxoyQAdnYpW+tvJcVcycPkHoMwjeq
-	 rmn9KYYA+dBMaPiTL2FmncTK87swSS1JQDVk/mjmupdRKv1Sa3ExXjKGpz7DptQuB9FZ1
-	 tm9AFfx8UHRwc5SR1k5L7oiWQ9TosJpSATy+5dvBD+p7xHTlDYFz7EXu8r31ihZEXT5/t
-	 SGQfTdEha4uqE/hjb2Gmgl4omXTTucYSRT+WG0ntmaWWSTC5oH5gniSsH0wCQaDb5FXMq
-	 EhP2Pz5GBRqfq29K7KlOvncDaqy9UdR+6Ysc8kdAO0pB6vgKsXVPsL8VPkr2LioolDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869430;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3zpvT/scKauCpfWKYji35o5CfSoZsyNJUJPZQpbu6L8=;
+	b=s4gs3rbPKOGKr+ZvQKQuP/Qr5DNsZPfYIsIUk9ZSHkXyJphOKeo1xCzxrtVqAixHjqNc
+	 9G2vFnFat94yWx2b8ohfPqUr14x2S1q2xLZkJkMB5Gpf0LYzC7CrZIDnbNWnXun8QFlia
+	 fEQ338hZJwFW/4rpZQFY+yfdMuw3TQt3AbpNeKVmm+yp5v1jwWe/CeV2BDwOPOW/DPdJ/
+	 n4SPeELdRSDtPLzOKSXTQyi2g8o/xYS1jfP7i671TLakoVfgejD00ZxBjXLocyZvjZpcY
+	 HAeX0p78Es9PhIswJjyz4TTO3PV2JK3OIi1dpGthOwXNt7mX9Y0uGfIaFt4OPoQnwEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0feTH00;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SnLcWdCq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F60F606A333
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:10:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F60F606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B606606A333;
+	Mon, 21 Dec 2026 16:10:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v0feTH00
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1b324c772so2432943a12.2
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 08:10:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797869428; x=1798474228; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VlxePShxo+1xXRU94XTpEZimJE8k0APA1Sg1Kko+QXc=;
-        b=v0feTH00ARzTyespHcrnlymsIFHV6L2rDCO/E32sGFez0W3o0LH+6reuCZgOQMDgUz
-         fAja5xx3Jsx0sLp6tgg/unGPcOBkB9SqYsoC05pCav05fga2Ia5+gZktImgrwrxmpmyO
-         LMDgEC4TlFO8YjDESE5fVbF7OldgsZsujh/aLwunNZQgFiNjxeojxwaSJfb2R3izyDqS
-         1mYZzZiT7DLIS14uIyLTyCL9vA2BkwWHkJcYwq4ZP1rR5gMNXVEVToZrT5zYqKhEVQKh
-         voLhzAeehkSmkTOWUPSq1aWQiungPvN7wS/MwyLlCrqa6+9ZqA+ivBSdIt7q7R08YKmx
-         AVIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869428; x=1798474228;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VlxePShxo+1xXRU94XTpEZimJE8k0APA1Sg1Kko+QXc=;
-        b=nVNVKERTK+gStZA/NMgSElUvTJ45rSYnmJBbxq/TxdX0qfdfoJ5w/tIdaNkTbBNHmw
-         iI7IKWF69ZaXqO07Zsg1OLtVP6KNqDqAUZfXfwfv4xYzo/xqGrVKBam7hA3rxERIiEMD
-         qoWM/kIeReJso2SKW0QH21qIeWuLmBfXlTLreIzI1xzIMCdytr6VuGp068J+i3MUcauX
-         gGhJeYDmlZUdygH19/B5ACqexLm93g/5aL3bFgbTqF+/FIcUIO9ykE3UNG3YhlqqNzfJ
-         egXgB6cUQnM9y4TS4IboqAyKSN4GTGrY2EaGUme2LR+ZxT0GIY4bJD4iVBJR57C6KyDr
-         ZysQ==
-X-Forwarded-Encrypted: i=1; AL+hErHbKU4cBFKtmQIlbAL6DgukmvvBwWMyOH3K/B0GEcuEwGPlrOunQTGn8ytR6Bo5Ys0czndf5/c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5uAeVOGsgONZ5aO8p754VjakiR0iYbSeVEGwchmONrVLi/bNT
-	qZJaOtg8RcmM1QTX0A41ZDpecCjdmMEaQdqJwXdYXK+KkYUc/M3XMIZU
-X-Gm-Gg: AZFdTZeffTtpmXsUoOwZ6WxJCIBUT99HzyrzfU+i5oxJFEOYmaPkqcVvLbSjUfOBa0i
-	2P895qs9pC7rZhEi0Gt3MHTTMHPaZ6zuGylM4PleWwIP5VliForbZG1dTsU+0jVQVncIV7VTjcj
-	KrDLPPTOtQDCrT8ysGbyoHcMabS1nzEFn8kKoG/DMq5zw2VytnUfshtaUzHrmApfWqdjR/0MKiI
-	aNpCY3O7vZACNicsoQP03A2vJIenTXqsI3vgBxtCj3Cs5MlnZfCMX0hagmtCbfC8IJG3WcxzSzz
-	khEqwGII2+249NlJDEqpwem5qhEpf1JAa/3Dfgl7CCvRF1kSnd5zTb86wgKwjk+GNn3oK68nley
-	kASTiU/nK+3+CR+DO0ykNxvVk6JLJAJ4OAbuq3GtzK2Qr20gp0wnsoqZ1w9+dpqqfAH2bcfIaO8
-	ldZXGl+Z/eym8KJ3o8hjcn0yy4IBOwaDx0MDJ4YpF7yHj2cCDTYJlAi/6kfRYkXQk8RHtVit9py
-	rd5eVa3rJjZQAxvlF2PtqaJzQOTl4wr9i5YM/+k9qUr4pc+J1dfTw+tgmGJ8wnhCHjS9XjPtRDZ
-	gF80xeSEsjfuYQFzFtND9kxLZYOGgmgEixkL6BGugnOmZMZbeCBgqc/AtPYaB2uErGvKuRM8SSV
-	4fN9crhjwok4l5aw=
-X-Received: by 2002:a17:90b:4c4b:b0:3b1:8300:f48e with SMTP id 98e67ed59e1d1-3b9b3c2c428mr6302058a91.49.1797869428192;
-        Mon, 21 Dec 2026 08:10:28 -0800 (PST)
-Received: from dell.vpn.host.chaitin.net (n220246052065.netvigator.com. [220.246.52.65])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm4403362a91.3.2026.12.21.08.10.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:10:27 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/x86: think-lmi: free signature buffers in kobj release
-Date: Tue, 22 Dec 2026 00:10:22 +0800
-Message-ID: <20261221161022.557060-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SnLcWdCq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8CB1F000DB;
+	Mon, 21 Dec 2026 16:10:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797869430;
+	bh=3zpvT/scKauCpfWKYji35o5CfSoZsyNJUJPZQpbu6L8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SnLcWdCqPG4LiyWeeeQPVG03pCHT0WUp5nujWnHhr89LtOGBioJlCMcXGO3Psh99g
+	 Vabg5lBTeN45vmJCikqo6b5l8MmW4sm6EGoPDTXx+wnlLaebSs1m5PVP4rq+Xi9ybz
+	 kGJJ8t9iE9kASeFI1x4vwXIVbsvZ6YpdO0fLwFTg=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Jim Broadus <jbroadus@gmail.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 009/336] tpm: tpm_tis: Add settle time for some TPMs
+Date: Mon, 21 Dec 2026 16:49:10 +0100
+Message-ID: <20261221155103.533889526@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
+References: <20261221155103.306125005@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,55 +64,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tlmi_release_attr() frees signature and save_signature for pwd_admin
-and pwd_system before dropping the kobject references held in
-authentication_kset. A concurrent sysfs write to signature or
-save_signature that already holds a kernfs reference races with
-tlmi_release_attr() and frees the buffer a second time:
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-  BUG: KASAN: double-free in signature_store
-  kfree
-  signature_store
-  kobj_attr_store
-  sysfs_kf_write
+------------------
 
-Free setting->signature and setting->save_signature inside
-tlmi_pwd_setting_release() instead, matching
-commit 23dcd7497c22 ("platform/x86: think-lmi: Move kfree(setting->possible_values) to tlmi_attr_setting_release()").
+From: Jim Broadus <jbroadus@gmail.com>
 
-Fixes: 36560efeab32 ("platform/x86: think-lmi: certificate support clean ups")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+[ Upstream commit 661f4d304960e3b093fae5211504e0e8c9fd4f23 ]
+
+Some TPMs fail to grant locality when requested immediately after being
+relinquished. In this case, the TPM_ACCESS_REQUEST_USE bit of the
+TPM_ACCESS register is cleared immediately without setting
+TPM_ACCESS_ACTIVE_LOCALITY.
+
+This issue can be seen at boot since tpm_chip_start, called right
+after locality is relinquished, will fail. This causes the probe to
+fail:
+
+tpm_tis MSFT0101:00: probe with driver tpm_tis failed with error -1
+
+This occurs on some older Dell Latitudes. For the Nuvoton TPM used in
+these machines, add a delay after locality is relinquished.
+
+Signed-off-by: Jim Broadus <jbroadus@gmail.com>
+Link: https://lore.kernel.org/r/20260526232245.5409-3-jbroadus@gmail.com
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/platform/x86/lenovo/think-lmi.c | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ drivers/char/tpm/tpm_tis_core.c | 6 ++++++
+ drivers/char/tpm/tpm_tis_core.h | 1 +
+ 2 files changed, 7 insertions(+)
 
-diff --git a/drivers/platform/x86/lenovo/think-lmi.c b/drivers/platform/x86/lenovo/think-lmi.c
---- a/drivers/platform/x86/lenovo/think-lmi.c
-+++ b/drivers/platform/x86/lenovo/think-lmi.c
-@@ -1263,6 +1263,8 @@ static void tlmi_pwd_setting_release(str
+diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
+index e831b849f9ae4..b8dd419303abd 100644
+--- a/drivers/char/tpm/tpm_tis_core.c
++++ b/drivers/char/tpm/tpm_tis_core.c
+@@ -178,6 +178,9 @@ static int __tpm_tis_relinquish_locality(struct tpm_tis_data *priv, int l)
  {
- 	struct tlmi_pwd_setting *setting = to_tlmi_pwd_setting(kobj);
+ 	tpm_tis_write8(priv, TPM_ACCESS(l), TPM_ACCESS_ACTIVE_LOCALITY);
  
-+	kfree(setting->signature);
-+	kfree(setting->save_signature);
- 	kfree(setting);
++	if (test_bit(TPM_TIS_SETTLE_AFTER_RELINQUISH, &priv->flags))
++		tpm_msleep(TPM_TIMEOUT);
++
+ 	return 0;
  }
  
-@@ -1458,14 +1460,6 @@ static void tlmi_release_attr(void)
+@@ -1174,6 +1177,9 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
+ 	if (vendor_id == TPM_VID_IFX)
+ 		set_bit(TPM_TIS_STATUS_VALID_RETRY, &priv->flags);
  
- 	kset_unregister(tlmi_priv.attribute_kset);
++	if (vendor_id == TPM_VID_WINBOND && device_id == 0x00FE)
++		set_bit(TPM_TIS_SETTLE_AFTER_RELINQUISH, &priv->flags);
++
+ 	if (is_bsw()) {
+ 		priv->ilb_base_addr = ioremap(INTEL_LEGACY_BLK_BASE_ADDR,
+ 					ILB_REMAP_SIZE);
+diff --git a/drivers/char/tpm/tpm_tis_core.h b/drivers/char/tpm/tpm_tis_core.h
+index f2c77844062a8..aa6d78898ef31 100644
+--- a/drivers/char/tpm/tpm_tis_core.h
++++ b/drivers/char/tpm/tpm_tis_core.h
+@@ -90,6 +90,7 @@ enum tpm_tis_flags {
+ 	TPM_TIS_DEFAULT_CANCELLATION	= 2,
+ 	TPM_TIS_IRQ_TESTED		= 3,
+ 	TPM_TIS_STATUS_VALID_RETRY	= 4,
++	TPM_TIS_SETTLE_AFTER_RELINQUISH	= 5,
+ };
  
--	/* Free up any saved signatures */
--	kfree(tlmi_priv.pwd_admin->signature);
--	kfree(tlmi_priv.pwd_admin->save_signature);
--	if (tlmi_priv.pwd_system) {
--		kfree(tlmi_priv.pwd_system->signature);
--		kfree(tlmi_priv.pwd_system->save_signature);
--	}
--
- 	/* Authentication structures */
- 	list_for_each_entry_safe(pos, n, &tlmi_priv.authentication_kset->list, entry)
- 		kobject_put(pos);
+ struct tpm_tis_data {
 -- 
-2.47.3
+2.53.0
+
+
+
