@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797819303;
-	b=cff+eLZMXO+IS16T4gKwgND2vHuF1CO7IqVMCeqZwuSXzsIuolKkpuohERLme4od0OM+
-	 A8v5H0vF7ob0PNcxFORCmMoNA8Fd8sQ8jriSw+PF8xVZ6UQKO1nK04pkzq7o2hGxb1jD2
-	 3LPj3WT3kvKl327kfH+dDKCYDV9ldaw454QA/II6BfZj4TeRR+a7jsvWG/1yngism84Lf
-	 DeIuBUWy6XX2UJPxZK040mdUKC3fDBFst9Ad6w1VEjdeXnIIhhbzLPe6MHY9LS5+DfEK8
-	 +0zwQ7v+dYMGKzHQohpFXNDAFijS3cO7amRv2ufoVFcHiJnhgEMwmVpklvFUw9rq/pQ==
+	t=1797819439;
+	b=3c0MYnUwGZwaow73jCppGf7Z9t3I/U+1RaCNFI8PtriIoDAD0cN/Y7ZtOpPIw7f2RIdr
+	 crmuXa2CIT31cSyyE1utvY0bxBKo5mh1EmUJRX9MoIfUsdHTV4yLPitkYPOiZt2hEy+cn
+	 ihQ9+5xmuloozTUYyTVStiXMRSXk/tG6eWAMq06o1JTR1FemO8PkzQSuwBpr4Ltsu531P
+	 nDNfGyU3eb0D6f/vV4Kak+jxZhVeE2kEuP4xBkMRwBpcaW5yFtfbo1FoXgTYqLWGPUSS+
+	 vxYynAhK5reR4rNCdQ1rPpMGSbYIvAgGDjOjaMyPNHN6F3aUkzcOUsRqt0wne23+S7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797819303;
-	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:
-	 Received:X-Original-SENDERIP:X-Original-MAILFROM:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hjVi0Zmj0W+G1hWpSjm9EXsh4XJpK2pjMi/SxY/ItxY=;
-	b=zRxQdj0J9mdwrnrdtZD0I0gDro7BlpgifmuXXqlVEkg8UOahoy06aKdpdiXGS3MJgvMe
-	 mS3DucbmfdM1XXjrwNQhrWaq4JylMIIruDXlFHEWMGr8gwPIFpkZYxD3NWDpkP5sNf6BD
-	 +ddVDQuV5Czzj5AjXDkriWnIA2aB7JOOooyIibb3OriBxdJYKu4EqHzrrtLINQf+En+0j
-	 Ik0wATkfS/Q9W6hDYlow2RGxJKCl7cb0HN/L/hp8T+9jCXsQh6iVxko9HBsMkX+EvWOVT
-	 DyRVn9vMgopd9eC0zPeap+Y/nSKejdtsosOvp5iqfF2FbjEPgTHSVlDEoYjnqkEa4hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797819439;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=/m9QrkzDCpGl5unr52Gkog2F2p/ICgYJeX43E+yzuwI=;
+	b=x/if2ZLvh3qbqIGPswUuFw3KXRY2vkAP5SW3aQg0pNabqFx5cwS+eWNpFgAjVQNhJaPk
+	 Tz2QhBPUKojUm5/kzslfHT/yy1W+wdpmu3XTPCZRZU7BJIcOE67+awtyY2CmB6moZb4Ce
+	 uqHNou8M7BFKOktYTHeQSIxBTs9JMOuVCeBlp8EMGge9uLMzcaIobA/7Y281OhPOZxmLg
+	 jSbwk79SMlIy1u9cZz+5bCAGGEUUygXw0ZN3W0AaDsU6Kvc0RA9D++fHUcbc0Cda63qY3
+	 HZDMMRBEqjmD29RDOj8sBhTuMza8iY/89syGzfikQFr1I81+mwD+oUAV+I8pqtMGg6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lge.com;
-	spf=pass smtp.mailfrom=lge.com;
-	arc=none smtp.remote-ip=156.147.23.52
-Received: from lgeamrelo12.lge.com (lgeamrelo12.lge.com [156.147.23.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X4I6O0HI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E777B606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:15:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E777B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
-Received: from unknown (HELO lgemrelse6q.lge.com) (156.147.1.121)
-	by 156.147.23.52 with ESMTP; 21 Dec 2026 11:14:52 +0900
-X-Original-SENDERIP: 156.147.1.121
-X-Original-MAILFROM: youngjun.park@lge.com
-Received: from unknown (HELO yjaykim-PowerEdge-T330) (10.177.112.156)
-	by 156.147.1.121 with ESMTP; 21 Dec 2026 11:14:52 +0900
-X-Original-SENDERIP: 10.177.112.156
-X-Original-MAILFROM: youngjun.park@lge.com
-Date: Mon, 21 Dec 2026 11:14:52 +0900
-From: Youngjun Park <youngjun.park@lge.com>
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>, Kunwu Chan <kunwu.chan@linux.dev>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] mm/swap: mask the off-list bit when checking whether
- swap is full
-Message-ID: <ayiLnOAV/tueUSia@yjaykim-PowerEdge-T330>
-References: <20261220142710.2727-1-lianux.mm@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402E7606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:17:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X4I6O0HI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D9F21F000D9;
+	Mon, 21 Dec 2026 02:17:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797819439;
+	bh=/m9QrkzDCpGl5unr52Gkog2F2p/ICgYJeX43E+yzuwI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=X4I6O0HIfItQmyTYNUcqPgC5ZNZV2J1FESxO9uLL6dsWycY09GzvxmrcE9YAav9gX
+	 jSZ6umBUppIkR8ODhOZPb6zn1Mch6G29X7OLHTUk6sEANbG+wW3nRFHrFZfvdi4PVH
+	 srNJR+fYdw4VZhVsC0xsiIyay5fslupeMTWcbJEJUw4V7pt+c13PNX8LzTsq9FYSUM
+	 6PLTr2IOGAT+l/gCjGd26tH5Pz58lzL+cVWH/wW1289b0rPa6Z3gcQFIMk6SCVLvON
+	 JUdnq9vMSEQ7IjN6gPmaq4uOSmx5U2L/4t0wb3QVQ8o7sQI1Cz8znVgqC0qO0KLu1n
+	 H6hk/z7q1t0Bg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Asad Kamal <asad.kamal@amd.com>,
+	Lijo Lazar <lijo.lazar@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] drm/amd/pm: fix hwmon power1_input above 2147 W
+Date: Sun, 20 Dec 2026 21:17:17 -0500
+Message-ID: <20261221021645.1206532-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122008-boaster-arrival-792b@gregkh>
+References: <2026122008-boaster-arrival-792b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,60 +60,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220142710.2727-1-lianux.mm@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 10:26:52PM +0800, Lian Wang wrote:
-> If try_to_unuse() fails before freeing any slots on a full swap
-> device, swapoff calls reinsert_swap_info() while the device is
-> still full.
-> 
-> add_to_avail_list() clears SWAP_USAGE_OFFLIST_BIT with
-> atomic_long_fetch_and_relaxed(), which returns the old value with
-> the bit still set. Comparing that value directly with si->pages
-> puts the full device back on the available list, so subsequent
-> allocations can keep trying a device with no free slots.
-> 
-> Mask the state bit when comparing the page count. Keep the existing
-> cmpxchg so that a concurrent free can still make the device available.
-> 
-> Fixes: b228386cf237 ("mm, swap: clean up plist removal and adding")
-> Link: https://lore.kernel.org/all/f53b388e1bcf6840457fe5041e989a3c0d0cc4df@linux.dev/
-> Cc: stable@vger.kernel.org
-> Acked-by: Chris Li <chrisl@kernel.org>
-> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
-> ---
-> This was patch 10/19 in the v5 swap queue series [1]. I'm sending it
-> separately because it also fixes the current plist allocator. The
-> one-line change is the same. The commit message now describes the
-> swapoff error path.
+From: Asad Kamal <asad.kamal@amd.com>
 
-Yeah. The swapoff error path looks like the only way to reach this in the
-current plist allocator, since frees hold ci->lock.
+[ Upstream commit 8960ebedbee908a08dc1bf4484447423bc96e745 ]
 
-> The xswap v8 series also includes this fix [2].
-> 
-> [1] https://lore.kernel.org/all/0d61898075921b05c626accfa34a60e16472b556.1795439990.git.lianux.mm@gmail.com/
-> [2] https://lore.kernel.org/all/20261203164336.864691-3-baoquan.he@linux.dev/
-> 
->  mm/swapfile.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 29a53951b628..3c79ff7f53ff 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -1326,7 +1326,7 @@ static void add_to_avail_list(struct swap_info_struct *si, bool swapon)
->  	 * that updater happen to be here, just skip adding.
->  	 */
->  	pages = si->pages;
-> -	if (val == pages) {
-> +	if ((val & SWAP_USAGE_COUNTER_MASK) == pages) {
->  		/* Just like the cmpxchg in del_from_avail_list */
->  		if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
->  					    pages | SWAP_USAGE_OFFLIST_BIT))
+hwmon power1_input and power1_average return microwatts through an int,
+so values above 2147.48 W look like errors. Return the status separately
+and pass the value back through a u32.
 
-LGTM :)
+Fixes: a5600853167a ("drm/amd/pm: fix error flow in sensor fetching")
+Signed-off-by: Asad Kamal <asad.kamal@amd.com>
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 29d00aa47c46771fdbc2f4b970ea3eda830ef625)
+Cc: stable@vger.kernel.org
+[ sashal: Kept power_2_mwatt(query) * 1000 to convert packed readings from amdgpu_hwmon_get_sensor_generic(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c | 31 ++++++++++++++++++------------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
-Reviewed-by: Youngjun Park <youngjun.park@lge.com>
+diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
+index 1e6818a859c56..2dc89164da823 100644
+--- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
++++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
+@@ -3200,44 +3200,51 @@ static ssize_t amdgpu_hwmon_show_vddnb_label(struct device *dev,
+ }
+ 
+ static int amdgpu_hwmon_get_power(struct device *dev,
+-				  enum amd_pp_sensors sensor)
++				  enum amd_pp_sensors sensor, u32 *val)
+ {
+ 	struct amdgpu_device *adev = dev_get_drvdata(dev);
+ 	u32 query = 0;
+ 	int r;
+ 
++	if (!val)
++		return -EINVAL;
++
+ 	r = amdgpu_hwmon_get_sensor_generic(adev, sensor, (void *)&query);
+ 	if (r)
+ 		return r;
+ 
+ 	/* convert to microwatts */
+-	return power_2_mwatt(query) * 1000;
++	*val = power_2_mwatt(query) * 1000;
++
++	return 0;
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_avg(struct device *dev,
+ 					   struct device_attribute *attr,
+ 					   char *buf)
+ {
+-	ssize_t val;
++	u32 val;
++	int r;
+ 
+-	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER);
+-	if (val < 0)
+-		return val;
++	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER, &val);
++	if (r)
++		return r;
+ 
+-	return sysfs_emit(buf, "%zd\n", val);
++	return sysfs_emit(buf, "%u\n", val);
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_input(struct device *dev,
+ 					     struct device_attribute *attr,
+ 					     char *buf)
+ {
+-	ssize_t val;
++	u32 val;
++	int r;
+ 
+-	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER);
+-	if (val < 0)
+-		return val;
++	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER, &val);
++	if (r)
++		return r;
+ 
+-	return sysfs_emit(buf, "%zd\n", val);
++	return sysfs_emit(buf, "%u\n", val);
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_cap_generic(struct device *dev,
+-- 
+2.53.0
+
