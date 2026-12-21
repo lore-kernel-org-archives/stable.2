@@ -1,82 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835467;
-	b=AB1sDwu7h+nNIGECqYHGp2NFnBBj+/BHAoaX7Vj+b+8+v+b7xfxnYHl4sPzJNm1IobOM
-	 eo1Hlp5HCpbIAyyfj1M0uSlQWTceoiLX4oqHJrW7SMBKbivSGRJkPL98ST4KdhS5cyzNi
-	 MepO8yCJdQNzGWrVsnOeFMERv7n9Ey4g5J2ZvqAmczgNPTSex1toYLsX4tyKEMUkBfYoh
-	 dlFs3Lo5kefEnmY4kmSEo4+Gvid4k+Q3mzqytlCFRbC7gSovugpXg7kFeDjWbK9Kvm1+V
-	 29ER/HoH2ZiMDyjIAeOFPxCzvX5vDQ0LMuSv9UvKmpqUCkbHGxhVpqMm2ZUw839flng==
+	t=1797835538;
+	b=UWEz923Ozx7v61KA8buZSQiubVtYyH7Pa28QVmQgZiY5OjIU9ncAPO4L4FxbRP/7B8oC
+	 ls+tCaRuKv2Sg6TAWi56OT2Q+s8ErJzgEtdWixyY+2YeaK/lYzuFo011cd/WS8yrw4IP1
+	 n2WP/9b0dfy4yOoNNd8bivSKNysouYI1lMm5X36SfonSi+OU9qrbeSnBHqI9VooCE++Ps
+	 ZJd0ikzSR+Oe6+/7SazkCyNjhi6fEXsLesJsE9/puOlz7m1JdhpqvZO3M7bfZ6wa3rDkZ
+	 dHBUF9TPmIeMFi8f40VrFj2K8B9NTFgVJWZfqzNDVyDrjIZfTmycSEzPDZtnn9VRh8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835467;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VmxbdQ+Xybo8O6JFuhPsANXV6wisOc1FUp4qRWBy0AA=;
-	b=a4h67Vv7WcdCJS1n47RvCeh+7Dg0SCw7rVa0mGC7Cy5JNdo68Uc5Yk7CTTMyE4EIjdrw
-	 x/YAZFhmpoesGjEep5rD+V7WgsHTQ5Zb5OyY5kfyYwzgyq4+14v0fWZq35cSLxvyEI577
-	 eCJnAwhNSVe2UO8OPK6ImOdghg1nJmEFAT1qGzd5BE7qG5RdE9/Ifey7ZaIKWZC77LhCi
-	 J+zvgI268jolQiTct8M/1nHwL7ombhWMJyYquO7ir+mDfZ+iUNg6t54VVy3qNteTlTAGs
-	 SnsHdTNXMDWudkgSnpXpaPkwQvnEYT/olGmW+QSltqpce4pHx06gcqN9pjMEBMK5MpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835538;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3/aO1rNO0xCLmTKyin5ns/xzzBxH9i4hRW75vEHQ6XM=;
+	b=gzWaITy9EeuSVjbKZoXGfnvfwPgy1oKJXHdovVEpDjzSKThwoenO3o6OH8Xdyzn3c6MC
+	 bAjJ2Af05cF0XoCTG3WTcPNXDD9iEdAExa5X108jAuo6GRCzdrY5MQlKgxplCJ3WLCid2
+	 pgbnjMcgfzbm+2Py24ciR8XwINyxoYXA90GdeI5w9lKXvnE/24g97+VyE6XNMMqvmnbni
+	 oHVTID+ofj/Cut77YxfZb+jeJNXoyT9kmSGxf0Ded37LlQNcC2o9TG2eYGH3ix1CFVBYX
+	 JCXj6nYzbCMHTHA7TWyh3UlJ30IJKv7dda26UkPSItMH/0w0Ztkq3Pc9+jpCveod4iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NE7utibR;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDh+DGKi;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6167D606A333;
-	Mon, 21 Dec 2026 06:44:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6167D606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B840606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 06:45:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B840606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=NE7utibR
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50GN6653840;
-	Mon, 21 Dec 2026 06:44:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=VmxbdQ
-	+Xybo8O6JFuhPsANXV6wisOc1FUp4qRWBy0AA=; b=NE7utibRph47+HI9SnqOUP
-	ClMQZosmRx9VdWfkedAIM3sFU5pf5ClzlMMBnZElTmZGmIAA85rbdFstjEbW283E
-	3elUgyUyNcjHwt5UpZWWFxHZN4rRQPFcM4H6eb9V/6kel1K6E8mlIXG+EY1H8jYM
-	21a/uXdyQLvfgjPW+IYVtoZMHx+YMJ/5Tj+bUwc0cDR9UCPLLGTSrgpRuV6Fo7Pn
-	bf2PvzvSFKUawHkSYlsRwzxjnA2+8R0afUsepypAshsWtLqSd7Pnl3GVUrT/WEA8
-	gT9g6I+aN0dZjL6cCzzF0hqcPb6wmWza0QFsbs9n+o8crTy6lBU+K8HQ8MeKu+sw
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkp4ydj1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 06:44:16 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4acRm1774504;
-	Mon, 21 Dec 2026 06:44:15 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffuhsd-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 06:44:15 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (smtpav05.wdc07v.mail.ibm.com [10.39.53.232])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL6iEwt23593712
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 21 Dec 2026 06:44:14 GMT
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BF46258059;
-	Mon, 21 Dec 2026 06:44:14 +0000 (GMT)
-Received: from smtpav05.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 48C3958043;
-	Mon, 21 Dec 2026 06:44:11 +0000 (GMT)
-Received: from [9.123.8.4] (unknown [9.123.8.4])
-	by smtpav05.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 21 Dec 2026 06:44:10 +0000 (GMT)
-Message-ID: <e8363609-9903-4459-98fd-428909e487b5@linux.ibm.com>
-Date: Mon, 21 Dec 2026 12:14:09 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hDh+DGKi
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so33632725e9.3
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 22:45:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797835536; x=1798440336; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3/aO1rNO0xCLmTKyin5ns/xzzBxH9i4hRW75vEHQ6XM=;
+        b=hDh+DGKicWRQdfWCJDSfL+FzEVpsbHK5ogeZzXkX0w7EsQtnvGFXO5Ci7ya2xdHkSI
+         tKoFtWMbtPDOzaFZS6lQPh97KJstR005PWLatsdOcLwgPvLp7rz+GC4f4eSJRdsc5YR2
+         kj/jy6H7ZWH/gdvRFu8jqZCip81J4zYdTNdTUctbL0ywi9r+OKtx663WXiwu6f3aTolK
+         6QZO2VTRIKhiq+lVBLKg6l55wf7LhkAppTdlASsdArbeuuzQrgEnNYPtHMcljkI3zAkT
+         TNc9rnyrN5rm6wfqQW5X8Y6CQryZrOAb5hd19R9j0b1GiD0MgGA2KjWq9c+IzPEUzXz8
+         8Zlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797835536; x=1798440336;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3/aO1rNO0xCLmTKyin5ns/xzzBxH9i4hRW75vEHQ6XM=;
+        b=avPrft4izfVEVMJJzSwDc6ZK7JuGWT/8hv8xXW8o3oSi3AVbxZHh8TMI/Ghs1dlPHE
+         Kz0Y7oi/FJfJm/iTHL747XVlRd5T3z9StjcGCoLUjZGmpIJG+4kfDq0FuRaLCzsixLXq
+         LKw4Fiv8a3T92TnFigi8CJnGhtmtUKJ5HHO/DxIjNPOImxRHOHIm7lmYbEvWtTfNHOyh
+         NuYTcIJXA7WRy3Srev/sIUlK0dr935egr6poitm7/Ka3vjIEJu+KZ56gHovkiH99+TDc
+         0OeX0nAOiIrsZi3SC1gTxt3dT0LB5sD6uHE7101h6rQDIydCuSCiaK3ZYRruM3PlwwZH
+         0H9w==
+X-Gm-Message-State: AB4q+uEjA7hrmAYzN0eLRX4GkoVcjCROJUKMaPhwaObAdFkaRmqoLA4k
+	HP0rQrhYbUtrJTgmKikRTr5m+bl2Au10tFenBecjgwT53o/sgZWSZPAZ
+X-Gm-Gg: AZFdTZfcv8qOazPF8yEV9sorP/XfEJISqhi07BMLcoyzj06SUxAUIlu39o42JdvjMCU
+	1sh4uKhwczGwn8f99aDygW0nlggEiRoP+s+SroPdnG2+GgypuRTRy03rPTs6k+ZvJ6mYL3qDoOQ
+	o7HPZIMxfYvSh2AX0AVmff5XQGKxHpvmqEqSb7tDGF+/7QlWyIp7+8rl8FbpyIy9sT1VjUewyLj
+	71vtMga7IRJ+ACTWreo9Oq6Tlg/JEXp0/Vwk8C5LA2/c9c9/9Ywit502egySTLWiqGYE4+shDIj
+	5Pof/W7uNI0mGPGJQqzUuH7aeFxshgOXq25VATLHe/nB1jXDCWoYMwITe2qpNrQbxN4k1wyRqWn
+	ppiUS2qKrbVBJnvxKPNw4KfXTAcd+9zau4pbwFWDcyPHtGObNRlwPh09fG7RSza9DBjFvhPn+gk
+	MPJ60rCAg7fGT+yvlG2W86JWYz8L6LIk6tYjeCOmIFekSA1gbLRGrGSioLRHDtMZUky+58NV8/Z
+	z92G7nIAdp7JhmlyPIEfCpG+anEGWBLYX5o4IDB+f0bGsacHQtuF25cWm/1nseNfpYdv+R5pAmT
+	UFRnddTtFCUKuBofwwtegSUgWP09Zsf9c0aSwHYjIg2TJCLv9rE=
+X-Received: by 2002:a05:600c:601:b0:4bd:b775:74f7 with SMTP id 5b1f17b1804b1-4bdb77577a4mr53138225e9.5.1797835536296;
+        Sun, 20 Dec 2026 22:45:36 -0800 (PST)
+Received: from Omama.local ([87.70.5.141])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm225331995e9.2.2026.12.20.22.45.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 22:45:35 -0800 (PST)
+From: Jeremy Fareau <jeremy.fareau@gmail.com>
+To: jeremy.fareau@gmail.com
+Cc: stable@vger.kernel.org
+Subject: [PATCH rtw-next v2] wifi: rtw88: restore the control frame filter after restart in monitor mode
+Date: Mon, 21 Dec 2026 08:45:23 +0200
+Message-ID: <20261221064523.29243-1-jeremy.fareau@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,100 +91,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-rc] RDMA/core: keep the GID table alive for GID entry
- references
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Jiri Pirko <jiri@resnulli.us>,
-        Etienne AUJAMES <eaujames@ddn.com>, Parav Pandit <parav@nvidia.com>,
-        zhenwei pi <zhenwei.pi@linux.dev>, Rosen Penev <rosenp@gmail.com>,
-        linux-rdma@vger.kernel.org, stable@vger.kernel.org
-References: <20261216105522.79998-2-mjambigi@linux.ibm.com>
- <20261220095639.GB21659@unreal>
-Content-Language: en-US
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-In-Reply-To: <20261220095639.GB21659@unreal>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX/xgUmjwgiptx
- JAeqzutvIa1rrEuRMJTjpY9sEbPuFsLqOj9YfiHFe/tcn/jVAU8uhSalWIiVy/O8RnqLlBtimKn
- 9FEpZ/tV0Org2oErE/v5xAvzMuSDxOU=
-X-Proofpoint-GUID: Jr30CAySlQj7ZVx3_-buSLF_JIrQJdb3
-X-Proofpoint-ORIG-GUID: 9OmHzApkB6yUnjduxl1Hu5TDHoxDG76G
-X-Authority-Analysis: v=2.4 cv=ccZHPXDM c=1 sm=1 tr=0 ts=6b28cac0 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=8q9OhEQ5L1nY5iXMWTsA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxNyBTYWx0ZWRfX2EMR8u4pUaE6
- 49D/Mq1q8r3p+xUsLK6wPsyudZ4zLI8nuxaLFoH0bfDrZXg8zo/2bWyz2wJHDEW4FeQYPpqzOQX
- xns7yqz9ze8fL7U1WnisJDVT4yoLMUOdq03OcPUqT9qik7pdmpJvgETCdHfyHqFHZez7nTbla54
- 7+hlW2v79EDB54eoK1WF3v0dc6BjNNpXaFojhnQzSTxfj2CALxFH4P8lR6yQspxSDGNwL9Dvzuw
- 7A/Bk3PxYLUOkPnFyIOYV290+zQxDwmG74EJl63fp2oYP0Bk4srVGGCgT5ZweHZLgchlrdYQYD6
- Brz1XX3e0TH9kR9QhuFfjAgHRJExEXaJhYEDjrCMEqj6wDht7MdeuF5HQmhsggR0TeYT+Lj0hCm
- X8JIDaht9iQ3Mi5Dwias3Av+eT/r7aTKBmCvNIGj6KDco7ccMwTL9NReZZtKk3TPwpKb80CTB+n
- z5LufGkFaWsBOH50IwQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 adultscore=0 impostorscore=0 priorityscore=1501
- phishscore=0 clxscore=1015 malwarescore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210017
+Content-Transfer-Encoding: 8bit
 
+In monitor mode, after an interface down/up cycle, the card does not
+receive any control frame anymore: no RTS, no CTS and no ACK.
 
+This happens because REG_RXFLTMAP1, the register that filters these
+frames, is reset to the chip default when the chip is powered back on.
+mac80211 does not call configure_filter() again, because from its point
+of view nothing has changed.
 
-On 20/12/26 3:26 pm, Leon Romanovsky wrote:
-> On Wed, Dec 16, 2026 at 04:25:23PM +0530, Mahanta Jambigi wrote:
->> free_gid_work() re-derives the GID table from
->> device->port_data[port].cache.gid. A client can hold a GID attribute
->> reference (rdma_get_gid_attr()/rdma_hold_gid_attr()) past device
->> unregistration; release_gid_table() warns about the entry and frees the
->> table, and gid_table_release_one() then clears cache.gid. When the
->> client later drops its reference, the delayed free_gid_work() runs
->> without a table and dereferences NULL in mutex_lock(), panicking the
->> kernel.
->>
->> Give the table a reference count, store it in the GID entry and take a
->> reference for every entry. release_gid_table() drops the owner reference
->> and the table is freed when the last entry is freed, after the table
->> lock is dropped in the work path. The release-time leak scan runs under
->> table->lock so it cannot race a concurrent entry free, and the work uses
->> entry->table instead of looking it up through port_data. The dev_dbg()
->> in the free path is dropped: it dereferences the device, which may
->> already be freed when the delayed free runs.
->>
->> Found by code inspection; reproduced by holding a GID attribute
->> reference across device removal: the release reports the GID entry ref
->> leak and the delayed free oopses in mutex_lock().
-> 
-> So WARN_ON() did its job and caught a bug in the caller?
+Write REG_RXFLTMAP1 when monitor mode is enabled, to let all control
+frames through, and set it back to the normal value when monitor mode
+is disabled. Skip the write when the chip is powered off.
 
-In that reproducer, yes: the test module holds the attribute across
-unregister on purpose. The patch does not silence the warning, it still
-fires. What changes is that the table then lives as long as the leaked
-reference, so a caller that never drops it leaks the table instead of
-oopsing. I agree that is masking the consequence of caller misuse, and I
-do not want that either.
+Tested on an RTL8814AU and an RTL8812AU: after a down/up cycle, both
+cards receive control frames again.
 
-> 
-> You're adding code that masks bugs in the caller, as your reproducer
-> demonstrated.
+Fixes: ed51a86b787f ("wifi: rtw88: Enable receiving control frames in monitor mode")
+Cc: stable@vger.kernel.org # 7.3.x: a8429ce158ef: wifi: rtw88: restore channel when leaving idle in monitor mode
+Signed-off-by: Jeremy Fareau <jeremy.fareau@gmail.com>
+---
+Hello,
 
-The reference I was targeting is the core's own: del_gid() queues the
-entry free through the kref, and the table can be released while that
-work is still pending, so free_gid_work() runs against a freed table
-with no caller involved. The original oops came from a syzbot rxe run,
-not from the synthetic holder, though I have not proven that the held
-reference there was the pending work rather than a client.
+Here is the second version of the patch, sorry for the delay between
+both versions. Let me know if you have any question.
 
-Two ways forward:
+v2:
+- Drop patch 1/2: the channel issue is fixed in rtw-next by commit
+  a8429ce158ef ("wifi: rtw88: restore channel when leaving idle in
+  monitor mode"). This patch depends on it.
+- Write REG_RXFLTMAP1 from config() on IEEE80211_CONF_CHANGE_MONITOR,
+  so the forced value only applies in monitor mode (Ping-Ke).
+- Drop rxfltmap1_cur: bf.c changes hal.rxfltmap1, and a second cached
+  copy would undo these changes at the next restart (Luka).
+- Comment style fixed, commit message reworded.
 
-1. Drop this patch and chase the caller from the original oops instead.
-2. Rework it to drain the pending entry work before releasing the table,
-so the internal case is fixed and a genuine caller leak still fails loudly.
+Testing: RTL8814AU and RTL8812AU (USB), v7.0 with ed51a86b787f and
+a8429ce158ef backported. After a down/up cycle, REG_RXFLTMAP1 stays at
+0xffff and both cards receive control frames (none without this patch).
+Monitor removed while a station stays associated: back to 0x0400.
+Bench data and scripts:
+https://github.com/jeremyfa55/rtw88-monitor-fixes/blob/main/bench-2026-12-20/RESULTS.md
+Not tested: PCI, SDIO, lockdep, and beamforming (config_bfee is NULL
+on 8814A and 8812A, so bf.c never runs on these chips).
 
-Which do you prefer?
+Question: with two monitor interfaces, removing the one with the
+control flag drops REG_RXFLTMAP1 to 0x0400 while the other monitor is
+still up, because configure_filter() sees FIF_CONTROL go away. This
+comes from ed51a86b787f. Should configure_filter() also follow the
+"monitor mode means 0xffff" rule?
+
+The diagnosis and the code were written with the help of an AI coding
+assistant. The measurements were taken on real hardware.
+
+v1: https://lore.kernel.org/linux-wireless/20261007091225.413-1-jeremy.fareau@gmail.com/
+
+ drivers/net/wireless/realtek/rtw88/mac80211.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
+index 0349fc5bc5cd..814026bf9926 100644
+--- a/drivers/net/wireless/realtek/rtw88/mac80211.c
++++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
+@@ -110,6 +110,19 @@ static int rtw_ops_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
+ 		}
+ 	}
+ 
++	/*
++	 * power_on() resets REG_RXFLTMAP1, and mac80211 skips
++	 * configure_filter() when the filter flags are unchanged, so
++	 * follow the monitor state here.
++	 */
++	if (changed & IEEE80211_CONF_CHANGE_MONITOR &&
++	    test_bit(RTW_FLAG_POWERON, rtwdev->flags)) {
++		if (hw->conf.flags & IEEE80211_CONF_MONITOR)
++			rtw_write16(rtwdev, REG_RXFLTMAP1, 0xffff);
++		else
++			rtw_write16(rtwdev, REG_RXFLTMAP1, rtwdev->hal.rxfltmap1);
++	}
++
+ 	if ((changed & IEEE80211_CONF_CHANGE_IDLE) &&
+ 	    (hw->conf.flags & IEEE80211_CONF_IDLE) &&
+ 	    !test_bit(RTW_FLAG_SCANNING, rtwdev->flags))
+-- 
+2.56.1
+
