@@ -1,99 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877853;
-	b=KElOFpG2r1hmpnCdPeqyrp6uoJ7OslCArWDu29WORqOvOSCIK2gbD+njX/jkHTDiW60+
-	 JjnF8iGtgT0djoaIELpEcOYkBfXDLMuOLiz9WJCZqvUKrmhL0KkYgCn/Ldg0XmDTCNWPB
-	 0rQ2/bTEttqKQfS97LYM88lRUHaoVFVQaV0DKSaFD5bYIRW3M5NDBOgQc6esf00Y9fiYC
-	 qPlwI8gcbEm+CZTPZagyzqPzX0e8h8eI1U9TDFeq/DwSseHJ0uTPp0Z1aChfYDc2hIvme
-	 qdCxBQkTZwdEovinjJWnkf51S0CihrlawooOn+kPky6qPq8mov0PhjK0R/ThbCbYstg==
+	t=1797878938;
+	b=Sh24nxarzxcq2+lFXJS0a+cel3EhlLX8YEP9ClnX+gr2e1VfnUcBqkxe2GDMBnwcYhZA
+	 UQyJUhqbD+AHkt5LL7eqN70B33c9lVXs8YA7jV1PZv0lHdSoLNhJDtmmdlEm93DS9rN95
+	 gV8RRKCGQiPlRkca2DO+yZttDcONc5dm+zFTQ3H5vy7n+kJSSm2g63rbfgmSq78Z3KUI2
+	 07gN+jEWPrD/QT1XjERy5slbpX2ppuvThgvymSRpe7xJdi+bcgH48+WKwntjbmmyUZogd
+	 l0BIZDBlVVADuMIR1tQoBrVCEvMTs7kxiVuoWQrzUSfa/D7Cs7fG+qSH3dcNxbcQzvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877853;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ah69R/NP2JsOpqjXI37aPzy9iat+hUS9I1Iajb56cOY=;
-	b=LmZ7uzXPTgd8lFQlxW8XQNCMGncVHbIzLmgmaisvO3O1VK3OB805JFW2gbYTKTvLyeJ1
-	 GIrHLRfaHqqhlIBYuQZkZdXa9XIPcvL2uvoFhvpZ/XYi12Ot/8QlgaXDwXDie1YUVY0/M
-	 XSsZ8L+FsU65kHVXJQqzv/eJz+f1lfFTIn2N3w443jxTG7qu1/4Jt/rj3zOYcQXmEu1rN
-	 +mSTp86iOt6TEckIJwkz+6JLSJWcsDqXKGXTsz5cSgxzHvZgRHVnq81T16nHmvGSBYIHg
-	 z1oKvz4LoY1z6wCyVqGIhDMH6d6uwfRvCrmuhVnYgIm6xyUqubeQ0d5hNnrt9QzzCIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878938;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=7SDX/5J6kIlLkOk5+5QtoDfLkD5BWTnYRF7LlEezy+g=;
+	b=Mh+MiDmCj0Sq6/QBeVNhcOBzGRfipBp6ywCNjldMEOOqOE5Pu92NyExFYTIvbTsUeqJA
+	 KRIjW4wM9l9XpCKWiCCtrjifNNWzf5xQ47RBa5xuuzbldY2CUE3DeWosVjlqv6tOmfOAo
+	 CyxR6nL6esysIfMbLGTiIcn9uD3OEX25kmO8ALUug59IXT8NoIhSacgcPiCEUWU9WyMDc
+	 p/gde8SguUV2F+0oiXBtO1OTInFcS1d3M4aHAl7t3xR9QnLN/xlz6gUraxbnzPU/0dBh/
+	 aMhmztSdAMMnrfAoo2cV90aRUSdsPeE9DDlsUxPzfIr5cJ5hoorHdjAU2UsUNll30uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="A6EV/o8m";
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RA/816Ce";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9355E606F66E
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 18:30:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9355E606F66E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7907D606AB01;
+	Mon, 21 Dec 2026 18:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A6EV/o8m
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38aad6102a7so357498eec.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:30:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797877852; x=1798482652; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ah69R/NP2JsOpqjXI37aPzy9iat+hUS9I1Iajb56cOY=;
-        b=A6EV/o8mkimJG5vQXUpkyvM2SKZCmHmX3gQxFUIH8D5F5cEEPynw44KXumAqF81zMw
-         aSxbx0pkffJFM2oDfADU/jC5KIQVOfhhKU8+QObsjOE+YEDvCVTzJUWcfz9q9fQJB2Tv
-         AHr51Tf7PAa94iPXUGrtzpmP9y9stnZTkFMR4xb2dZTTKnKBMCahnqHRZrmNKLlLsNwE
-         QUzKofbD1tJRwnntqSI3/bPYalU/ke7HTLjQJuku00pdkj9t+tZZv1m1iRHTVZ5jP8Hq
-         Mak3qWVoo8MsRsb8NAI3pdmaXQ5bq46gUn0f2nASvdZ8IH04YUIvLQA6YgnTKJkAcLJ3
-         TvRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797877852; x=1798482652;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ah69R/NP2JsOpqjXI37aPzy9iat+hUS9I1Iajb56cOY=;
-        b=E4Og+V4KGZGkL5Wp0V3j10fDOJ3kVRz+YezdXcWTTCUD2Ot/QAxbTeQ8exhYC3qg10
-         iHRqdnKeBRlK6qVDbQ1qBLj/uNQPPpHw65mzoqnmndHA8n3W5jXdNyepxJ+b0hQnHtpG
-         EiTc2OjMAXscMctQMfkqXMTJ+UP8JxMqmWWNOct8Y5CoCPxVVFtiMlseb1MS2isO+xo9
-         9vuKImm7YwSPg6qPJN4MI34zy7PvMKQwHxOM59qgFEcUxfSsFoWS9FnP5YVGJI+fPikv
-         6SV4NngjXu9k1seLgMMGoLiARt5507OG9HPt9VwUWFgRpGjvgPgmtXwi7oHoN7ZSdAUY
-         8jpA==
-X-Forwarded-Encrypted: i=1; AL+hErHybJJm76M4mHalhSqPQTRbhcr6MY5rzDCSKue48kNPGYGohE7+H2Av/cIHdoabqFAqcd2VLPk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNFoMAzx60jzoY0ao04qFeqUlYJakEItvtGm/r1cJE6Qzo2XFc
-	zXOyROMFADB79mlZ8GeyJc0vqlkJG/VMHbia9J6XziUKw37z6CPQpGgI
-X-Gm-Gg: AZFdTZdPB+0OYgJIjSD2q3mBbOsbRYX+EidE8V77Z9KH0d4nZhoeGtyIPHHAEOxVOfJ
-	sP0N6onJEcITL/Vc9KlQ0jEDDFPYVXm8QcMr49m9d+Dud2hl61N0yQ+0YG60yo+C7c+7MBsrZuf
-	7aZldz3a9NqDbAIYnk5D6VTm324juhCDhg510TugWkWJrGkPu3yRE9c7INWCwOBJ7Bzb0fSy2Cd
-	PcFK768zLsnKEAgziOwTaLugs6rJbkPLN/ROy7CpFeHL95BWiIc1vyoIWLuirqUI3cHhobqoXNG
-	1C890PsX4aRMzwD+PhqhPrl5F45C4L8MEnCMR13icNpzj4q8w8oXjIf96Y8jLXGExQTBf7wK+H2
-	UQ0QBC57mjv5A32cwEeGqyY6FGN9/+3TsrTzv2W4zQNpbwdfvex2LCE6wH1RFm+RICk3zaJnidO
-	RBY2ZpdQU2a1WK4OGVb+y7C3b8qyecqt1PGk9ZnBudvXCK3Fg5lDXDCsoR9lJ1M7cgNFS9j4eKf
-	ZMHFX1s7e46nCW69lygPJTxVF5yqPw1R5AOstXq4P5S33Rccso9ZJb0xxcj4xij6+5vVUiSQnip
-	8GZ4WkuCAQDVGZ8syzvquC66TepUxTFyUUZVUJxSEnI+92imoJGtCxMfcewtSEW8KJmc3Dlj0bV
-	QtaDm9Queiwowg/MrCzqy/0w=
-X-Received: by 2002:a05:7300:8bac:b0:386:9ff1:7f7d with SMTP id 5a478bee46e88-38ad46ab608mr1066197eec.4.1797877851482;
-        Mon, 21 Dec 2026 10:30:51 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a337b35sm28425452eec.12.2026.12.21.10.30.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:30:51 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RA/816Ce
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 922711F000DA;
+	Mon, 21 Dec 2026 18:48:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797878938;
+	bh=7SDX/5J6kIlLkOk5+5QtoDfLkD5BWTnYRF7LlEezy+g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RA/816CemaVzJqjsl2FN8SN+qspogEctIbkYRpP18wL0NaDzWm1KpxUvG4dryLiKu
+	 4vR0QDK9ACOtX9CC+oEG2O+kwNO2GQNUnC0IwGrnTiz8+siQ2FzSBvF3v7yQXhm1gl
+	 OKeyo4o3+6mkFLeGk8SW2CEg4AKKWWNmDhgmtlG4PwUtnnxFty/dRcCuXeW17pKCOk
+	 UKcpUQTekZef4esyId1mtKKWgPXWOjF5nSpzQpDSLwL5nLPp+Q0Y1Zh2SBnvgUIm77
+	 iY6b/fCfAjVXI+rdLAmEr/J6keUoPltTTPS1tiPvYL7J2j2ha2mIHRVz6mx30FauPp
+	 BI2CI/XKX9HAw==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	co+e2314469e27fe82e@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net] gre: derive GSO outer header length from GRE entry mac_header
-Date: Mon, 21 Dec 2026 10:08:57 -0800
-Message-ID: <20261221180854.2398402-4-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+Subject: [PATCH net v3 1/2] net: stmmac: Explicitly limit normal descriptor buffer sizes
+Date: Tue, 22 Dec 2026 02:48:33 +0800
+Message-ID: <20261221184837.3003136-2-wens@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221184837.3003136-1-wens@kernel.org>
+References: <20261221184837.3003136-1-wens@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,88 +71,209 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-gre_gso_segment() computes outer_hlen via skb_tnl_header_len(skb) after
-skb_mac_gso_segment() returns, measuring from SKB_GSO_CB(skb)->mac_offset
-to the parent skb's current mac_header. When GRE is stacked with
-nsh_gso_segment() (ETH_P_NSH), inner NSH leaves the parent
-skb->mac_header advanced past the NSH header while restoring only the
-segments, and outer NSH keeps SKB_GSO_CB(skb)->mac_offset at the
-outermost frame start while advancing skb->mac_header to GRE's outer
-header. In either direction outer_hlen double-counts the NSH layer; when
-that excess exceeds outer headroom, __skb_push() moves skb->data below
-skb->head, skb_reset_mac_header() truncates the negative delta into the
-16-bit skb->mac_header, and the outer L3 GSO caller writes out of bounds:
+Normal descriptors use an 11-bit buffer size field (RDES1/TDES1 bits
+10:0, maximum 2047), and the DWMAC documentation [1] requires RX buffer
+sizes to be a multiple of the DMA bus width (4, 8, or 16 bytes for 32-,
+64-, or 128-bit buses); otherwise hardware behavior is undefined.
 
-  BUG: KASAN: slab-out-of-bounds in inet_gso_segment (net/ipv4/af_inet.c:1447)
-  Write of size 2 at addr ffff888024b8a640 by task exploit/196
-  Call Trace:
-   inet_gso_segment (net/ipv4/af_inet.c:1447)
-   skb_mac_gso_segment (net/core/gso.c:53)
-   __skb_gso_segment (net/core/gso.c:129)
-   validate_xmit_skb (net/core/dev.c:4240)
-   __dev_queue_xmit (net/core/dev.c:5089)
-   ip_finish_output2 (include/linux/netdevice.h:3485 include/net/neighbour.h:538 include/net/neighbour.h:552 net/ipv4/ip_output.c:236)
-   __ip_finish_output (net/ipv4/ip_output.c:258 net/ipv4/ip_output.c:309)
-   ip_finish_output (net/ipv4/ip_output.c:326)
-   ip_output (include/linux/netfilter.h:314 net/ipv4/ip_output.c:437)
-   ip_local_out (include/net/dst.h:471 net/ipv4/ip_output.c:131)
-   iptunnel_xmit (net/ipv4/ip_tunnel_core.c:97)
-   ip_tunnel_xmit (net/ipv4/ip_tunnel.c:854)
-   __gre_xmit (net/ipv4/ip_gre.c:488)
-   gre_tap_xmit (net/ipv4/ip_gre.c:783)
-   ...
-   __tcp_transmit_skb (net/ipv4/tcp_output.c:1772)
-   tcp_write_xmit (net/ipv4/tcp_output.c:3126)
-   __tcp_push_pending_frames (net/ipv4/tcp_output.c:3309)
-   tcp_sendmsg_locked (net/ipv4/tcp.c:1408)
-   tcp_sendmsg (net/ipv4/tcp.c:1467)
-   inet6_sendmsg (net/ipv6/af_inet6.c:638)
-   __sock_sendmsg (net/socket.c:800 net/socket.c:818)
-   __sys_sendto (net/socket.c:2283)
-   __x64_sys_sendto (net/socket.c:2290)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+Currently, stmmac_setup_dma_desc() sizes normal-descriptor RX buffers
+through stmmac_set_bfsize() using BUF_SIZE_2KiB (2048) and larger steps.
+As a result:
 
-Compute outer_hlen as skb->mac_header - mac_offset (and gre_offset from
-it) before skb_mac_gso_segment(), pushing only GRE's own outer headers
-while preserving SKB_GSO_CB(skb)->mac_offset for skb_segment() and
-udp6_ufo_fragment(). 
+- ndesc_init_rx_desc() works around the 11-bit overflow with
+  BUF_SIZE_2KiB - 1 (2047), producing an unaligned RX buffer size. On
+  Allwinner H616 (dwmac-sun8i, 32-bit DMA, chain mode) at MTU 2030,
+  RDES1 = 0x10007ff (RBS1 = 2047) only fills 2044 bytes per buffer [2]:
+  2042..2044 B frames (w/ FCS) pass while 2045..2047 B frames spill into
+  a second descriptor and are dropped (rx_length++).
+- ndesc_rx_set_on_ring() splits buffers >= 2048 B by programming a
+  non-zero RBS2, even though the second buffer address (RDES3) is never
+  programmed for normal descriptors. On Rockchip RK3328 (DWMAC1000
+  v3.50a, 64-bit DMA, ring mode) at MTU 2030, hardware truncates
+  RBS1 = 2047 to 2040 B, writes trailing bytes to 0x0, and passes stale
+  unwritten buffer data back to userspace with CHECKSUM_UNNECESSARY and
+  zero errors.
 
-Prepared with AI coding assistant support and
-compile-tested with W=1 (prior QEMU reproduction verified on v7.4-rc5).
+Leave BUF_SIZE_2KiB (2048) unchanged so enhanced-descriptor, GMAC4, and
+XGMAC cores are unaffected, and explicitly limit normal descriptor
+buffer sizes from their 11-bit descriptor masks:
 
-Fixes: c411ed854584 ("nsh: add GSO support")
+- Add a new macro for the 16-byte-aligned 11-bit RX buffer size limit
+  (2032 bytes) and use it for allocating RX buffers and setting the buffer
+  size field in normal RX DMA descriptors.
+- In stmmac_setup_dma_desc(), use either the default buffer size or the
+  new limit for normal descriptors without calling stmmac_set_bfsize(),
+  and remove the broken RBS2 programming from ndesc_rx_set_on_ring().
+- Replace BUF_SIZE_2KiB - 1 with FIELD_MAX(TDES1_BUFFER1_SIZE_MASK)
+  (2047) in norm_set_tx_desc_len_on_ring() so the normal-descriptor TX
+  buffer 1 limit is likewise derived directly from the 11-bit mask.
+
+Note that until normal descriptors either cap max_mtu to one aligned RX
+buffer or support multi-descriptor RX, reducing RBS1 from 2047 (2044
+effective bytes on 32-bit DMA) to the spec-compliant 2032 means RX
+frames of 2033..2044 bytes span two descriptors and are dropped by
+ndesc_get_rx_status().
+
+This patch was inspired by Arun Iyengar's recent patches. The author
+found the referenced manuals and reviewed the bus width alignment
+requirement; the patch and commit message were drafted with Antigravity
+(AI coding assistant) under the author's direction and review.
+Hardware-tested on Rockchip RK3328/RK3568 and Allwinner
+H3/H616/T527/A733.
+
+[1] STMicroelectronics STM32F4 Reference Manual (RM0090 Rev 22),
+    section 33.6.8 "Rx DMA configuration" (RDES1 RBS1/RBS2);
+    Intel Arria 10 Hard Processor System Technical Reference Manual
+    (683711, 2023.07.23), section 18.5.3.2.2, Table 192 (RDES1):
+    https://docs.altera.com/r/docs/683711/22.3/intel-arria-10-hard-processor-system-technical-reference-manual/mac
+[2] Arun Iyengar, "[PATCH net-next v2 2/2] net: stmmac: dwmac-sun8i":
+    https://lore.kernel.org/r/20261112-sun8i-emac-jumbo-v2-2-aca0cf23cf17@gmail.com
+
+Fixes: 48febf7e6476 ("stmmac: allow mtu bigger than 1500 in case of normal desc (V4)")
+Fixes: 583e63614149 ("net: stmmac: use correct DMA buffer size in the RX descriptor")
 Cc: stable@vger.kernel.org
-Reported-by: <co+e2314469e27fe82e@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 ---
- net/ipv4/gre_offload.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Changes since v2:
+- Leave BUF_SIZE_2KiB at 2048 so enhanced-descriptor, GMAC4, and XGMAC
+  cores are unaffected (no order-0 -> order-1 bump for MTU 2007..2022),
+  and define NDESC_RX_BUF_MAX =
+  ALIGN_DOWN(FIELD_MAX(RDES1_BUFFER1_SIZE_MASK), 16) for normal
+  descriptors in stmmac_setup_dma_desc() and ndesc_init_rx_desc()
+  (addresses Sashiko Low finding, per discussion with Maxime).
+- Correct first Fixes tag from 286a83721720 to 48febf7e6476.
+- Fold runtime reproduction symptoms (H616 RDES1=0x10007ff drop and
+  RK3328 RDES3=0 silent payload corruption) into the commit message.
+- Drop Maxime's and Lorenzo's Reviewed-by tags due to code changes in v3.
 
-diff --git a/net/ipv4/gre_offload.c b/net/ipv4/gre_offload.c
-index c8129782d39d..327262285219 100644
---- a/net/ipv4/gre_offload.c
-+++ b/net/ipv4/gre_offload.c
-@@ -54,6 +54,9 @@ static struct sk_buff *gre_gso_segment(struct sk_buff *skb,
- 	offload_csum = !!(need_csum && !need_ipsec &&
- 			  (skb->dev->features & NETIF_F_HW_CSUM));
- 
-+	outer_hlen = skb->mac_header - mac_offset;
-+	gre_offset = outer_hlen - tnl_hlen;
-+
- 	/* segment inner packet. */
- 	segs = skb_mac_gso_segment(skb, features);
- 	if (IS_ERR_OR_NULL(segs)) {
-@@ -64,8 +67,6 @@ static struct sk_buff *gre_gso_segment(struct sk_buff *skb,
- 
- 	gso_partial = !!(skb_shinfo(segs)->gso_type & SKB_GSO_PARTIAL);
- 
--	outer_hlen = skb_tnl_header_len(skb);
--	gre_offset = outer_hlen - tnl_hlen;
- 	skb = segs;
- 	do {
- 		struct gre_base_hdr *greh;
+Changes since v1:
+- Remove broken RBS2 programming in ndesc_rx_set_on_ring() and cap
+  dma_buf_sz for normal descriptors in stmmac_setup_dma_desc().
+- Switch norm_set_tx_desc_len_on_ring() to
+  FIELD_MAX(TDES1_BUFFER1_SIZE_MASK).
 
+Testing details:
+- Ring mode (normal descriptors): Rockchip RK3328 (ROC-RK3328-CC,
+  DWMAC1000 v3.50a) verified on unmodified kernels at MTU 2022/2030
+  with UDP frames across 2032..2047 B (RDES1 = 0x800007f0, RBS1 = 2032,
+  RBS2 = 0, RDES3 = 0).
+- Chain mode (normal descriptors): Allwinner H616 (Orange Pi Zero 2)
+  verified on unmodified kernels at MTU 2022/2030 across 2032..2047 B,
+  and Allwinner H3 (Banana Pi M2+, arm32) verified at MTU 2020..9000
+  (RDES1 = 0x010007f0, RBS1 = 2032).
+- DWMAC4/5 (BUF_SIZE_2KiB = 2048 unchanged at MTU 2020): Allwinner T527
+  (Orange Pi 4A, v5.20a), Allwinner A733 (Radxa Cubie A7A, v5.30a), and
+  Rockchip RK3568 (ROCK 3A, v5.10a) verified across MTU 2020..9000.
+- Compile-tested with W=1 C=1 (sparse) on arm and arm64.
+---
+ drivers/net/ethernet/stmicro/stmmac/descs.h     |  4 ++++
+ drivers/net/ethernet/stmicro/stmmac/descs_com.h | 12 ++----------
+ drivers/net/ethernet/stmicro/stmmac/norm_desc.c |  4 ++--
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c   | 17 +++++++++++------
+ 4 files changed, 19 insertions(+), 18 deletions(-)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/descs.h b/drivers/net/ethernet/stmicro/stmmac/descs.h
+index 0af819a98fda..f513dd2e72d1 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/descs.h
++++ b/drivers/net/ethernet/stmicro/stmmac/descs.h
+@@ -10,6 +10,8 @@
+ #ifndef __DESCS_H__
+ #define __DESCS_H__
+ 
++#include <linux/align.h>
++#include <linux/bitfield.h>
+ #include <linux/bitops.h>
+ 
+ /* Normal receive descriptor defines */
+@@ -36,6 +38,8 @@
+ #define	RDES0_OWN		BIT(31)
+ 			/* RDES1 */
+ #define	RDES1_BUFFER1_SIZE_MASK		GENMASK(10, 0)
++#define	NDESC_RX_BUF_MAX		\
++	ALIGN_DOWN(FIELD_MAX(RDES1_BUFFER1_SIZE_MASK), 16)
+ #define	RDES1_BUFFER2_SIZE_MASK		GENMASK(21, 11)
+ #define	RDES1_SECOND_ADDRESS_CHAINED	BIT(24)
+ #define	RDES1_END_RING			BIT(25)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+index 9d1a94a4fa49..9ac37f53d556 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
++++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+@@ -55,16 +55,8 @@ static inline void enh_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+ }
+ 
+ /* Normal descriptors */
+-static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, int bfsize)
++static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end)
+ {
+-	if (bfsize >= BUF_SIZE_2KiB) {
+-		int bfsize2;
+-
+-		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
+-		p->des1 |= cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MASK,
+-						  bfsize2));
+-	}
+-
+ 	if (end)
+ 		p->des1 |= cpu_to_le32(RDES1_END_RING);
+ }
+@@ -80,7 +72,7 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
+ /* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
+ static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+ {
+-	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
++	unsigned int buffer1_max_length = FIELD_MAX(TDES1_BUFFER1_SIZE_MASK);
+ 
+ 	if (unlikely(len > buffer1_max_length)) {
+ 		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
+index d19bf7ca4db3..8ce97a8fdec3 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
++++ b/drivers/net/ethernet/stmicro/stmmac/norm_desc.c
+@@ -115,13 +115,13 @@ static void ndesc_init_rx_desc(struct dma_desc *p, int disable_rx_ic,
+ 
+ 	p->des0 |= cpu_to_le32(RDES0_OWN);
+ 
+-	bfsize1 = min(bfsize, BUF_SIZE_2KiB - 1);
++	bfsize1 = min_t(int, bfsize, NDESC_RX_BUF_MAX);
+ 	p->des1 |= cpu_to_le32(bfsize1 & RDES1_BUFFER1_SIZE_MASK);
+ 
+ 	if (descriptor_mode == STMMAC_CHAIN_MODE)
+ 		ndesc_rx_set_on_chain(p, end);
+ 	else
+-		ndesc_rx_set_on_ring(p, end, bfsize);
++		ndesc_rx_set_on_ring(p, end);
+ 
+ 	if (disable_rx_ic)
+ 		p->des1 |= cpu_to_le32(RDES1_DISABLE_IC);
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 296ada1990f9..3517f1718552 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -4125,13 +4125,18 @@ stmmac_setup_dma_desc(struct stmmac_priv *priv, unsigned int mtu)
+ 
+ 	len = mtu + ETH_HLEN + 2 * VLAN_HLEN + ETH_FCS_LEN;
+ 
+-	/* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
+-	bfsize = stmmac_set_16kib_bfsize(priv, len);
+-	if (bfsize < 0)
+-		bfsize = 0;
++	if (!dwmac_is_xmac(priv->plat->core_type) && !priv->plat->enh_desc) {
++		bfsize = len > DEFAULT_BUFSIZE ? NDESC_RX_BUF_MAX :
++						 DEFAULT_BUFSIZE;
++	} else {
++		/* Returns 0 or BUF_SIZE_16KiB if len > 8KiB and dwmac4 or ring mode */
++		bfsize = stmmac_set_16kib_bfsize(priv, len);
++		if (bfsize < 0)
++			bfsize = 0;
+ 
+-	if (bfsize < BUF_SIZE_16KiB)
+-		bfsize = stmmac_set_bfsize(len);
++		if (bfsize < BUF_SIZE_16KiB)
++			bfsize = stmmac_set_bfsize(len);
++	}
+ 
+ 	dma_conf->dma_buf_sz = bfsize;
+ 	/* Chose the tx/rx size from the already defined one in the
 -- 
-2.56.1
+2.53.0
 
