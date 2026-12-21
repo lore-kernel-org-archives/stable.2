@@ -1,67 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873940;
-	b=wYf8bfC6pWUrvYHNgnvSLJoW65g4NpJu84rxjXSXNPpq25e3XrmsVMcKIRRADgbLIkoA
-	 TwQBNhGxKsk3kSIn3Y+hyG5LUfueDi6rMex0xilzYYrTYr6pG2JIWQSaB8ujds6V2Lx5z
-	 7IPOsoSqkGYH3ZTWkCBo8nrbe6rUEiTGN0yNByqGD0umV+SWBHEhGYx9kP9mDIaQCwJap
-	 TPonl7AX1cLEKY1dx4UvA6bBoZJ4qc6nyHA13NO6+YiAmWjhBeG5sBKTTfTMfjyBDnf7B
-	 F3Fnax867TB7vTrj5GE3iXUlHsp66myuXVzTWKOxD1hAh6qO5lrDVrcgorcxMXPMuTg==
+	t=1797873948;
+	b=twS11Ta16OSVjH5r+IkaF8j9/PvQ/qeht70/fnX+tloNlWmleXByMzmi4x08u0rGM8Wi
+	 FATs7kYSSebNMp1+8asP3JLRYZmozJb4qWB7c/yrRWe9vqmr8BHDZoORR3Zu0ERjJa4T9
+	 MVWJaFdjwVgxvm4WPW34+GNX/wY8XUP5Tuhceno+gzfNFskO9prZ5lRxKyvBsEAEH9BM5
+	 DMiSBgIOGkq1TanZTKf81Qj+6/VQsY200eM832+jkIhazI84quVlfs1y9EkeF+D0Yl++b
+	 P9HW3HDtHVDgzUGPwC7IFsy7L5X2gLvy+IS156aDHGDKTj9eGlxyPsdmEvjTKOD4VdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873948;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6ycKSJIvFb93Sm+Z8FmjHDSVxFc5vB7blAy585Z1WYE=;
-	b=CJBPvK8AJVrLb/ljK2LvjkPTCMnbPbHpivqasK2CQTZYT9eH+fJjhaDr2xMlkfsiDCMq
-	 HZhmchd6/qZ6YwwFZWIzuun9nZeFEnKzIJ0tkC8+B02VFE7ot8WVWXBFVHlooSLXrb+8R
-	 zv4Rg2sPlhwqCyzHmWkyNohsiXNjfwAN4pOf4ULNmM7iJRTzMRZJOqU3V4+1fTnW7fQnJ
-	 pdkI/T5k+QVsCLtxMFL1hNTHvzekuWjcbYV1CaHQWXDbZH8axvzr9q47hEKSfgYJVT9Fo
-	 7otchSVXim+dhwtob/YZG+VTq5M3J+/HpVtTE9YyuivFs5CFGDptJT0pyESjSWING8A==
+	bh=+sR1RzwpUSw5h+RwmjzWjjr2e4CG0vduTLWzw4QQH38=;
+	b=VXlLlpWdbvQYlGW3PlFFuz0mMpCygtN45+uSXKxxancXKLPNj0EXMD+o3Q5i6YPfVkDE
+	 IIGHDQr0zjroGWluFlavfexGFPA25KHU7Sqgi3tF46k1327BS1Axb9Pk0nOe8BVC175gI
+	 ME6C9pdIR+1y1KtKtFHQEC7SgrVinyprWy0qAhDtfZ0vEq13tBO7NYhqpT4VPcUFQl9Hi
+	 Cd4knSbBPap4l3FgJpsYc2dC7eia73m1tLSESdqBQz6cCEiLlIZE6yD8DWqbj3a6hvDlR
+	 pP5/rqiRU15JmJvni4yK5+vE0S8EqD7d7E4P8flSk/I5v84UR+702eJz55MeDeozjkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp7BzdwO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hXMgc/tf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7361A608A8C3;
-	Mon, 21 Dec 2026 17:25:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FFE5608A8C8;
+	Mon, 21 Dec 2026 17:25:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp7BzdwO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC131F000D9;
-	Mon, 21 Dec 2026 17:25:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXMgc/tf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE5F1F000DC;
+	Mon, 21 Dec 2026 17:25:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873940;
-	bh=6ycKSJIvFb93Sm+Z8FmjHDSVxFc5vB7blAy585Z1WYE=;
+	s=k20260515; t=1797873948;
+	bh=+sR1RzwpUSw5h+RwmjzWjjr2e4CG0vduTLWzw4QQH38=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lp7BzdwOav9nJjN4vOkSfMs2EEAzkhYL7fv0U/0Fq+qXQvmrgLYo3+9MZN0/dsWIo
-	 x9UlmLztqJNXYYqw8qo+Y5qGrL2M9FRO0w46qlS735N5TiQajBYxSP1egPcXjwy/3F
-	 w2c4i93FWZhuh469MXdhN/2aTl6hjr1hB7f3eEedTI/uxzy91yVC8NnUbYs18QRlRR
-	 jYJmMwsyl9zNuTN0hm6XgOUiYZIpIMunfHBt4u1RsmQac6zVjFQWI7G8acR/BVebCy
-	 l1deW7jqOUKNLfgne7isS4qc/UHXwII5c6jqeyKM0/3d10AkMJZrCm0a9tEQI8b8ih
-	 XEltuD3VA4oPw==
+	b=hXMgc/tfkcbHJ3WV2HxlkAel9G5nUzT/KTDHkuouzPr7eIfF45HOj7wiSg0CmTny/
+	 nW3t/ohtcDp0WESVRiM3H2OVjQc152HB4XJG4gV5yWwQg4/yrIwTTaKtlXNS5wS4n0
+	 vf7wCCYqNtlwXREGQQzY+zYLE9vWezgk4E3adYZWCJ/Z8EZ+lSLE3E8gUMhhZ8zw7u
+	 teW4oLG/O8wcWY4X7ir/l3ZXva51yuWkFkh+tyqaUnoz7y+VgPGd9WvG6aK/WRY836
+	 qY1mQJUAzHAc7mi8CTEd+iJtt3/3r5qSSREVMAcIbeBHWWSEHdwizTzoYk9IXzoDCo
+	 NoA5b36lWSBzg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hangbin Liu <liuhangbin@kylinos.cn>,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: YuanShang <YuanShang.Mao@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mathew.j.martineau@linux.intel.com,
-	matthieu.baerts@tessares.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	mptcp@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
+	Felix.Kuehling@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests: net: update netfilter netlink config
-Date: Mon, 21 Dec 2026 11:55:14 -0500
-Message-ID: <20261221171316.1184659-399-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdkfd: mark queues as reset after a full GPU reset
+Date: Mon, 21 Dec 2026 11:55:17 -0500
+Message-ID: <20261221171316.1184659-402-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,295 +75,357 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+From: YuanShang <YuanShang.Mao@amd.com>
 
-[ Upstream commit c2437bf72a371a6b4d4442c3e946187eafae09fc ]
+[ Upstream commit 7bea1821f93c8bac02ae95b951d30ad8b86ab3ca ]
 
-Since commit d4349ba9872d ("netfilter: allow nfnetlink built-in only"),
-NETFILTER_NETLINK was changed to a bool. Use 'y' instead of 'm'.
-Otherwise the build emits:
+During a GPU reset, evict_process_queues_cpsch() calls remove_queue_mes()
+per queue, which fails with -EIO because the recovery path already holds
+the reset domain write lock. The loop aborts on the first queue, leaving
+the rest with is_active still set while the reset wipes the MES queue
+table.
 
-  .config:5688:warning: symbol value 'm' invalid for NETFILTER_NETLINK
+When the process later exits, process_termination_cpsch() sends
+REMOVE_QUEUE for doorbells MES no longer knows about. MES rejects them,
+the driver reports it as a timeout and concludes MES is unrecoverable,
+so it requests another GPU reset.
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
-Acked-by: Pablo Neira Ayuso <pablo@netfilter.org>
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20260917-selftest_config-v1-1-bf25ccbfb18e@kylinos.cn
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+  Failed to evict queue 2
+  GPU reset(1) succeeded!
+  failed to remove queue from MES, doorbell=0x1002
+  MES might be in unrecoverable state, issue a GPU reset
+  GPU reset begin!. Source:  3
+
+Mark every queue as reset in kgd2kfd_post_reset(). This clears is_active,
+corrects the queue counts and sets is_reset so the queue is skipped later.
+
+Add a verbose argument to set_queue_as_reset() so the full reset path
+does not log a message for every queue.
+
+Signed-off-by: YuanShang <YuanShang.Mao@amd.com>
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c2437bf72a37` to the checked-out v7.3.6 tree.** Both the
-MPTCP and netfilter selftest fragments request `m` for a boolean symbol.
-I reproduced the warning with each fragment and verified that it stops
-`olddefconfig` when `KCONFIG_WERROR=1`. The two-line fix made both
-strict builds pass. For each suite, the ordinary build produced a byte-
-identical `.config` before and after the fix.
+## drm/amdkfd: mark queues as reset after a full GPU reset (upstream
+7bea1821f93c8) for 7.3.6
 
-### Phase 1 — Commit message
+The verdict is **YES** for this tree. On every MES-based AMD GPU (all
+GFX11 and GFX12 parts), a full GPU reset leaves KFD queues marked active
+even though the reset has erased them in the firmware. When the compute
+process exits, the driver tries to remove those queues, takes the
+rejection for a hang, and starts a second full GPU reset. The fix is 33
+added and 7 removed lines that only run on the reset path. It applies
+cleanly to 7.3.6, and the touched files compile.
 
-- **1.1 Record:** Subsystem `selftests: net`. Action `update`. The patch
-  corrects the requested value of `CONFIG_NETFILTER_NETLINK` in two
-  networking selftest configurations.
-- **1.2 Record:** The committed trailers are listed below. The commit
-  has no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc` trailer.
+### Phase 1: Commit message
+- **1.1 Subject:** subsystem `drm/amdkfd`; verb "mark … as reset". It is
+  a state-correction fix: queues must be marked dead after a full reset.
+- **1.2 Tags:**
+  - Signed-off-by from YuanShang (AMD).
+  - Acked-by and Signed-off-by from Alex Deucher (amdgpu maintainer).
+  - No Fixes:, Reported-by:, Link: or Cc: stable tags.
+- **1.3 Body:** during a reset, `evict_process_queues_cpsch()` calls
+  `remove_queue_mes()`. That returns -EIO because the recovery path
+  holds the reset-domain write lock, so the loop stops at the first
+  queue and the rest keep `is_active=true`. Meanwhile the reset wipes
+  the firmware scheduler's (MES) queue table. At process exit,
+  `process_termination_cpsch()` sends REMOVE_QUEUE for doorbells MES no
+  longer knows. MES rejects them, and the driver treats that as
+  unrecoverable and asks for another GPU reset. The commit includes a
+  dmesg trace. v1 said it was seen on Navi32 SR-IOV, where the extra
+  reset resets the whole card and disturbs the other VFs.
+- **1.4 Hidden fix?** It is an explicit bug fix with a log signature.
 
-  | Trailer | Value |
-  |---|---|
-  | `Signed-off-by` | Hangbin Liu `<liuhangbin@kylinos.cn>` |
-  | `Reviewed-by` | Fernando Fernandez Mancera `<fmancera@suse.de>` |
-  | `Acked-by` | Pablo Neira Ayuso `<pablo@netfilter.org>` |
-  | `Acked-by` | Matthieu Baerts (NGI0) `<matttbe@kernel.org>` |
-  | `Link` | [Original submission](https://patch.msgid.link/20260917-
-  selftest_config-v1-1-bf25ccbfb18e@kylinos.cn) |
-  | `Signed-off-by` | Jakub Kicinski `<kuba@kernel.org>` |
+### Phase 2: Diff
+- **2.1 Scope:** three files, +33/−7.
+  - `kgd2kfd_post_reset()`: +3 lines.
+  - New `kfd_dqm_set_queues_as_reset()`: about 19 lines.
+  - `set_queue_as_reset()` gains a `verbose` argument; its three
+    existing callers pass `true`.
+  - One prototype added to the header.
+- **2.2 Flow:** post-reset now walks every process and every queue on
+  each node under `dqm_lock` and calls `set_queue_as_reset(…, false)`.
+  That sets `is_reset` and `has_reset_queue`, and if the queue is still
+  active it clears `is_active` and decrements the counts. This happens
+  before `kfd_resume()` restarts the queue manager. Existing callers
+  behave as before.
+- **2.3 Bug class:** a logic and state-consistency error that causes a
+  spurious second full GPU reset.
+- **2.4 Quality:** the change is small and reuses the existing helper.
+  `remove_queue_mes_on_reset_option()` already returns early on
+  `is_reset` (line 294). The termination and destroy paths only call
+  `remove_queue_mes()` for `is_active` queues (lines 3122 and 2874). The
+  lock order (reset sem, then `dqm_lock`) already exists in pre-reset
+  eviction, so no new ordering is introduced. Calling
+  `set_queue_as_reset()` twice on a queue is harmless.
 
-- **1.3 Record:** The author reports `symbol value 'm' invalid for
-  NETFILTER_NETLINK` and identifies `d4349ba9872d` as the change that
-  made the symbol boolean. The message gives the diagnostic and its
-  cause without naming a release or reporting a runtime failure.
-- **1.4 Record:** The subject says “update,” but the body describes a
-  reproducible configuration defect. The strict-build failure gives it a
-  concrete consequence beyond the warning.
+### Phase 3: Git history
+- **3.1 Blame:**
+  - The `is_reset` skip came from eed95012c71ad ("Reset queue/pipe in
+    MES"), first in v7.2-rc1, and is in this tree.
+  - The evict loop's `goto out` on failure came from 079ae5118e1f0 (6.18
+    fixes).
+  - The `down_read_trylock` returning -EIO came from 1802b042a343c
+    (6.11).
+  - All three are ancestors of HEAD.
+- **3.2 Fixes: tag:** none to follow.
+- **3.3 Related history:** v7.3..HEAD touched these files twice
+  (6a0eed6acab0b, b01c68b7f1ec7), and neither conflicts. Upstream has no
+  follow-up that references 7bea1821f93c8, and the upstream code still
+  uses the function unchanged. It is a standalone patch, not part of a
+  series.
+- **3.4 Author:** an AMD engineer with prior amdkfd/amdgpu fixes; the
+  patch was acked by the subsystem maintainer.
+- **3.5 Dependencies:** none beyond what is already in 7.3.
 
-### Phase 2 — Diff
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds v1 (2026-08-20) and v2 (2026-08-28). The
+  committed version is v2.
+  - Alex Deucher asked of v1 "Why is this MES specific? Shouldn't this
+    be true for KIQ as well?"
+  - v2 dropped the `enable_mes` check and added the `verbose` flag. The
+    author explained that the older KIQ scheduler path does not hit the
+    bug, because its evict loop cannot fail, and that marking there only
+    keeps the state accurate.
+  - Alex acked v2. There were no NAKs and no stable nomination.
+- **4.2** The patch was posted to amd-gfx, and the maintainer reviewed
+  and acked it.
+- **4.3** No external bug report. The trace in the commit came from the
+  author's own testing.
+- **4.4** Single patch.
+- **4.5** A lei search of the stable list found no discussion of this
+  patch.
 
-- **2.1 Record:** The patch changes one assignment in each of two files,
-  totaling **+2/−2**. It modifies no functions. [MPTCP
-  fragment](/home/sasha/linux-
-  cve/tools/testing/selftests/net/mptcp/config:21) · [Netfilter
-  fragment](/home/sasha/linux-
-  cve/tools/testing/selftests/net/netfilter/config:47)
-- **2.2 Record:** The MPTCP hunk changes `CONFIG_NETFILTER_NETLINK=m` to
-  `y`. The netfilter hunk makes the same substitution and leaves the
-  separately defined `CONFIG_NETFILTER_NETLINK_QUEUE=m` intact. Both
-  changes affect kernel configuration for selftests.
-- **2.3 Record:** This is a Kconfig type mismatch. `NETFILTER_NETLINK`
-  is a promptless `bool`. Kconfig rejects the input `m` and accepts `y`.
-  Both fragments request `NF_TABLES=m`, and `NF_TABLES` selects
-  `NETFILTER_NETLINK`. [Symbol definition](/home/sasha/linux-
-  cve/net/netfilter/Kconfig:24) · [Selector](/home/sasha/linux-
-  cve/net/netfilter/Kconfig:455) · [Value parser](/home/sasha/linux-
-  cve/scripts/kconfig/confdata.c:309)
-- **2.4 Record:** The fix is surgical and its regression risk is very
-  low. Both suites resolved to `CONFIG_NETFILTER_NETLINK=y` before and
-  after the change in the ordinary configuration tests. The entire
-  resulting config matched for each suite.
+### Phase 5: Code semantics
+- **5.1 Functions:** `kgd2kfd_post_reset`, `set_queue_as_reset`, the new
+  `kfd_dqm_set_queues_as_reset`, and the callers `reset_queue_mes`,
+  `reset_hung_queues` and `set_sdma_queue_as_reset`.
+- **5.2 Callers:** `kgd2kfd_post_reset` runs after every full GPU reset
+  (job timeout, RAS, or KFD's own `kfd_hws_hang`).
+- **5.3 Callees:** `kfd_hws_hang()` calls `amdgpu_amdkfd_gpu_reset()`,
+  which is the second reset.
+- **5.4 Reachability:**
+  - Any GPU hang that triggers a full reset while a ROCm/KFD process has
+    queues sets this up.
+  - The second reset then fires when that process exits.
+  - An unprivileged user with /dev/kfd access can create queues.
+- **5.5 Similar code:** `kfd_hws_hang()` already marks `has_reset_queue`
+  for every queue; the new code extends that to `is_reset` and
+  `is_active`.
 
-### Phase 3 — Git history
+### Phase 6: This tree (v7.3.6)
+- **6.1** The buggy code is present. The evict loop (lines 1460–1478),
+  the termination path (3116–3134), the `is_reset` skip (294) and
+  `set_queue_as_reset()` (2412) match upstream's pre-patch context
+  exactly.
+- **6.2** `git apply --check` succeeds with only line offsets. In a
+  scratch worktree with W=1, `kfd_device.o` and
+  `kfd_device_queue_manager.o` compiled with no warnings or errors.
+- **6.3** No other fix for this problem is in the tree.
 
-- **3.1 Record:** Blame attributes the MPTCP assignment to
-  `8d014eaa9254` and the assignment at the current netfilter path to
-  `3f189349e52a`. Those assignments became invalid with Pablo Neira
-  Ayuso’s `d4349ba9872d`. Ancestry checks place the type change in the
-  v7.2 development cycle, present by v7.2-rc1, and confirm it is an
-  ancestor of this checkout.
-- **3.2 Record:** The commit body identifies the introducing SHA, and
-  the original mailing-list submission explicitly tagged it `Fixes`. Its
-  diff changed `tristate` to `bool` and moved `nfnetlink.o` into the
-  netfilter build object. The intervening local history contains no
-  correction to these two assignments.
-- **3.3 Record:** Recent fragment history includes config sorting
-  (`2aa74c625897`) and an nft offload test (`5394aa0bb00d`). Neither is
-  a missing prerequisite. Both local fragment blobs exactly match the
-  candidate’s parent.
-- **3.4 Record:** Hangbin Liu is a recurring networking selftest
-  contributor. Path-limited author history includes an earlier MPTCP
-  config change (`b83d98c1db29`) and an rtnetlink test fix
-  (`3047957cc686`).
-- **3.5 Record:** The built-in-only conversion is the relevant
-  prerequisite and is present locally. The candidate applies standalone.
+### Phase 7: Subsystem
+- **7.1** amdgpu/amdkfd is an important driver. MES is enabled for GC
+  11.0.x, 11.5.x, 11.7.x, 12.0.x and 12.1.0, which covers RDNA3 and
+  RDNA4 discrete cards and the Phoenix and Strix APUs.
+- **7.2** The area is very active, and its reset handling is being fixed
+  continuously.
 
-### Phase 4 — Mailing-list evidence
+### Phase 8: Impact and risk
+- **8.1 Who is affected:** users of GFX11/GFX12 hardware running KFD
+  compute (ROCm), on bare metal and SR-IOV.
+- **8.2 Trigger:** any full GPU reset while KFD queues exist, followed
+  by that process exiting. That is the normal sequence after a reset,
+  since KFD keeps such processes evicted until they terminate.
+- **8.3 Severity:** medium-high. One hang becomes two full GPU resets,
+  so every GPU context, including graphics and the desktop, is lost a
+  second time. On SR-IOV the whole card resets and the other VFs are
+  disturbed.
+- **8.4 Benefit vs. risk:** the benefit is moderate to high and the risk
+  is low.
+  - The new code runs only in post-reset, so normal operation is
+    untouched.
+  - Side effect: `has_reset_queue` now also gets set on non-MES GPUs.
+    That makes later queue-update calls from an already-dead process
+    return -EACCES, and it is otherwise only consulted on the per-queue
+    reset paths. Both effects only touch processes that cannot run on
+    the GPU again anyway.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
-  revision, v1. The six-message thread contains Fernando’s review,
-  Pablo’s and Matthieu’s acknowledgments, and an MPTCP CI report listing
-  successful KVM and performance checks. I found no objection, requested
-  revision, or explicit stable nomination in the thread. [Review thread]
-  (https://lore.kernel.org/netdev/20260917-selftest_config-v1-1-
-  bf25ccbfb18e@kylinos.cn/) · [CI report](https://lore.kernel.org/mptcp/
-  520d28e7-3efb-b479-86b8-6641379aa790@gmail.com/)
-- **4.2 Record:** Original recipients included the netfilter and MPTCP
-  maintainers, networking maintainers, and the `netdev`, `netfilter-
-  devel`, `mptcp`, and `linux-kselftest` lists. Local `MAINTAINERS`
-  confirms Pablo’s netfilter role and Matthieu’s MPTCP role.
-- **4.3 Record:** The linked submission contains the author’s build
-  diagnostic. I found no separate report establishing how many builders
-  encountered it.
-- **4.4 Record:** The author submitted both edits together because they
-  correct the same issue. The revision and thread searches identified a
-  single patch without companion changes.
-- **4.5 Record:** I found no stable-specific discussion. Direct stable-
-  archive queries returned HTTP 403/404, so the broader stable-list
-  history remains unverified and carries no weight in the verdict.
+### Phase 9: Synthesis
+- **For:**
+  - Real, reproduced bug with a clear log signature.
+  - Small and contained, maintainer-acked, and the reviewed v2 is what
+    was merged.
+  - Prerequisites are present; it applies cleanly and compiles.
+  - Broad affected hardware.
+- **Against:** it adds a small internal helper and a new warning message
+  (not a user-facing API), and the non-MES state change described above.
+- **Unresolved:** I could not run it on hardware.
 
-### Phase 5 — Code semantics
+**Stable rules checklist:**
 
-- **5.1 Record:** Both changed files are declarative config fragments.
-  There are no modified functions.
-- **5.2 Record:** The build-time consumer is the selftest configuration
-  merge. `make kselftest-merge` discovers fragments, invokes
-  `merge_config.sh -y -m`, and runs `olddefconfig`. Its `-y` option can
-  preserve a pre-existing `y`, so the warning depends on `m` reaching
-  Kconfig. [Make target](/home/sasha/linux-cve/Makefile:1645)
-- **5.3 Record:** In `olddefconfig`, `conf_read()` calls
-  `conf_read_simple()`, which passes the assignment to
-  `conf_set_sym_val()`. The boolean case warns on `m`. `conf_errors()`
-  makes the warning fatal when `KCONFIG_WERROR` is set.
-  [Parser](/home/sasha/linux-cve/scripts/kconfig/confdata.c:309) ·
-  [Error handling](/home/sasha/linux-cve/scripts/kconfig/conf.c:805)
-- **5.4 Record:** A user can reach this path by configuring a kernel in
-  a writable build directory. I reproduced it as UID 1000. No boot,
-  packet traffic, or timing condition was required.
-- **5.5 Record:** Across the checked-out selftest tree, these were the
-  only two explicit `CONFIG_NETFILTER_NETLINK=m` assignments. The BPF
-  selftest fragment already requests `y`. [BPF
-  fragment](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/config:111)
+| Rule | Result |
+|---|---|
+| Obviously correct | PASS |
+| Fixes a real bug | PASS |
+| Important (repeated full GPU reset, multi-tenant disruption) | PASS |
+| Small and contained | PASS |
+| No new features or APIs | PASS |
+| Applies to this tree | PASS |
 
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138e`. Its Kconfig declares the boolean and both local
-  fragments contain the stale value.
-- **6.2 Record:** `git apply --check --verbose` passed for both files.
-  The matching parent blobs confirm that no context adjustment is
-  needed.
-- **6.3 Record:** The path-limited history search found no equivalent
-  correction, and the before-patch test reproduced the defect on this
-  tree.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT** — networking selftest build
-  infrastructure for MPTCP and netfilter. The patch’s scope is limited
-  to the configurations used to test those subsystems.
-- **7.2 Record:** Networking selftests are actively maintained. The last
-  20 local subsystem commits include changes to MPTCP tests and a
-  netfilter zone-subtest fix.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Affected users are developers and CI builders
-  configuring kernels with either fragment.
-- **8.2 Record:** The trigger is deterministic when the merged input
-  contains `m`. I tested each fragment separately against the checkout’s
-  x86-64 defconfig input. Real-world frequency is unverified.
-- **8.3 Record:** **MEDIUM severity.** Ordinary configuration warns and
-  completes. A warnings-as-errors configuration stops before the kernel
-  can be built. The results were the same for both suites.
-
-  | Configuration test | Original fragment | Corrected fragment |
-  |---|---|---|
-  | Ordinary `olddefconfig` | Exit 0, invalid-value warning | Exit 0, no
-  warning |
-  | `KCONFIG_WERROR=1` | Exit 2 from `make` | Exit 0, no warning |
-
-- **8.4 Record:** The benefit is concrete for strict builds. Regression
-  risk is very low given the two assignment changes, clean application,
-  and byte-identical resolved configs. The limited population affected
-  narrows the benefit.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for backporting includes the local build
-  failure, successful before-and-after verification, exact
-  applicability, maintainer acknowledgments, and CI results. The
-  limiting consideration is scope: ordinary builds complete and the
-  defect affects selftest configuration. Broader stable-list history and
-  the number of affected builders remain unverified.
-- **9.2 Record:** The [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10) explicitly
-  recognize build errors.
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Valid boolean value, both
-  strict config tests pass, upstream CI reported success |
-  | Fixes a real user-facing bug | PASS | Reproduced the diagnostic with
-  each local fragment |
-  | Important issue | PASS | Strict builds stop during configuration |
-  | Small and contained | PASS | One assignment in each of two test
-  fragments |
-  | No new feature or API | PASS | Only existing configuration values
-  change |
-  | Applies to this tree | PASS | Both hunks passed `git apply --check`
-  |
-
-- **9.3 Record:** The **build-fix exception** applies. The patch
-  corrects an invalid Kconfig input that prevents warnings-as-errors
-  builds from proceeding.
-- **9.4 Record:** Backport the candidate unchanged to this checkout.
+**Exception category:** none applies.
 
 ### Verification
-
-- **Phase 1:** Read the full commit message and trailers from `git
-  show`. Matched the subject, diagnostic, author, and sign-offs to the
-  supplied candidate.
-- **Phase 2:** Checked `--numstat`, both patch hunks, the Kconfig
-  definitions, and the selectors. Compared the generated configs with
-  `cmp`.
-- **Phase 3:** Ran line-limited blame, inspected both files changed by
-  `d4349ba9872d`, tested ancestry with `git merge-base --is-ancestor`,
-  and checked path-limited fragment, symbol, and author history.
-- **Phase 4:** Ran `b4 dig -c c2437bf72a37` and its `-a`, `-w`, and `-m`
-  forms. Read the retrieved mailbox and cross-checked recipients against
-  `MAINTAINERS`. Direct web fetches failed, but mailbox retrieval
-  succeeded. Stable-specific searches did not establish a separate
-  discussion.
-- **Phase 5:** Traced the Makefile target, merge script, parser, and
-  warning handling in source. Searched all tracked selftest fragments
-  for the assignment.
-- **Phase 6:** Verified the release with `git describe HEAD` and the
-  Makefile version fields. Compared fragment blob IDs, checked local
-  history, and dry-ran the exact patch.
-- **Phase 7:** Inspected the networking maintainer entries and the last
-  20 commits under `tools/testing/selftests/net`.
-- **Phase 8:** The first out-of-tree build detected existing in-tree
-  build artifacts. I used a temporary export of the checked-out
-  configuration sources and ran eight `olddefconfig` tests covering both
-  suites, both patch states, and both warning modes. Local testing
-  covered configuration. Runtime test results came from the published
-  MPTCP CI report.
-- **Phase 9:** Checked the measured failure and patch scope against the
-  checkout’s `Documentation/process/stable-kernel-rules.rst`.
+- [Phase 1] `git show 7bea1821f93c8`: tags are author SoB and Alex
+  Deucher's Acked-by/SoB only; it first appears in next-20261006 and is
+  an ancestor of v7.4-rc1.
+- [Phase 2] Read the diff and the local `set_queue_as_reset`,
+  `decrement_queue_count`, `destroy_queue_cpsch` and
+  `process_termination_cpsch`: REMOVE_QUEUE is gated on `is_active` and
+  skipped when `is_reset` is set.
+- [Phase 3] `git blame` plus `merge-base --is-ancestor`: eed95012c71ad,
+  079ae5118e1f0 and 1802b042a343c are all in HEAD; the `is_reset` skip
+  first appears in v7.2-rc1.
+- [Phase 3] `git log 7bea1821f93c8..origin/master` on the three files:
+  no follow-ups or Fixes: references.
+- [Phase 4] `b4 dig -a`: found v1 and v2. Read both threads with lei:
+  Alex's KIQ comment, the author's reply, Alex's ack on v2, no NAKs.
+- [Phase 4] lei search of stable.vger.kernel.org: no discussion of this
+  patch.
+- [Phase 5] Read `kfd_hws_hang()`: it calls `amdgpu_amdkfd_gpu_reset()`.
+  Read `kgd2kfd_pre_reset` → `kgd2kfd_suspend` →
+  `kfd_suspend_all_processes`, and confirmed post-reset does not restore
+  processes.
+- [Phase 5] `amdgpu_discovery.c`: `enable_mes` is set for GC 11.0.x,
+  11.5.x, 11.7.x, 12.0.x and 12.1.0.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds
+  with offsets only. W=1 build of both touched objects is clean; the
+  scratch worktree and outputs were removed afterwards.
+- UNVERIFIED: not tested on real hardware; whether bare-metal MES
+  rejects the stale REMOVE_QUEUE exactly as in the SR-IOV report rests
+  on the author's description and the code path, not on a reproduction.
 
 **YES**
 
- tools/testing/selftests/net/mptcp/config     | 2 +-
- tools/testing/selftests/net/netfilter/config | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_device.c       |  3 ++
+ .../drm/amd/amdkfd/kfd_device_queue_manager.c | 36 +++++++++++++++----
+ .../drm/amd/amdkfd/kfd_device_queue_manager.h |  1 +
+ 3 files changed, 33 insertions(+), 7 deletions(-)
 
-diff --git a/tools/testing/selftests/net/mptcp/config b/tools/testing/selftests/net/mptcp/config
-index 59051ee2a9860..bb9c4c97c6206 100644
---- a/tools/testing/selftests/net/mptcp/config
-+++ b/tools/testing/selftests/net/mptcp/config
-@@ -18,7 +18,7 @@ CONFIG_NET_CLS_ACT=y
- CONFIG_NET_CLS_FW=m
- CONFIG_NETFILTER=y
- CONFIG_NETFILTER_ADVANCED=y
--CONFIG_NETFILTER_NETLINK=m
-+CONFIG_NETFILTER_NETLINK=y
- CONFIG_NETFILTER_XTABLES=m
- CONFIG_NETFILTER_XTABLES_LEGACY=y
- CONFIG_NETFILTER_XT_MATCH_BPF=m
-diff --git a/tools/testing/selftests/net/netfilter/config b/tools/testing/selftests/net/netfilter/config
-index c3c121b6f300a..629b2b29ed1a3 100644
---- a/tools/testing/selftests/net/netfilter/config
-+++ b/tools/testing/selftests/net/netfilter/config
-@@ -44,7 +44,7 @@ CONFIG_NET_CLS_U32=m
- CONFIG_NETDEVSIM=m
- CONFIG_NETFILTER=y
- CONFIG_NETFILTER_ADVANCED=y
--CONFIG_NETFILTER_NETLINK=m
-+CONFIG_NETFILTER_NETLINK=y
- CONFIG_NETFILTER_NETLINK_QUEUE=m
- CONFIG_NETFILTER_SYNPROXY=m
- CONFIG_NETFILTER_XTABLES=m
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device.c b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+index b30f72fda2ff9..7730435c9c258 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device.c
+@@ -1039,6 +1039,9 @@ int kgd2kfd_post_reset(struct kfd_dev *kfd)
+ 	if (!kfd->init_complete)
+ 		return 0;
+ 
++	for (i = 0; i < kfd->num_nodes; i++)
++		kfd_dqm_set_queues_as_reset(kfd->nodes[i]->dqm);
++
+ 	for (i = 0; i < kfd->num_nodes; i++) {
+ 		ret = kfd_resume(kfd->nodes[i]);
+ 		if (ret)
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+index dd2c8ac7cb9c4..b86ba50161418 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.c
+@@ -75,7 +75,7 @@ static int reset_queues_on_hws_hang(struct device_queue_manager *dqm, bool is_sd
+ static struct queue *find_queue_by_doorbell_offset(struct device_queue_manager *dqm,
+ 						   u32 doorbell_offset);
+ static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q,
+-			       struct qcm_process_device *qpd);
++			       struct qcm_process_device *qpd, bool verbose);
+ static int reset_queues_mes(struct device_queue_manager *dqm, struct queue *q);
+ 
+ static inline
+@@ -433,7 +433,7 @@ static int reset_queue_mes(struct device_queue_manager *dqm, struct queue *q,
+ 		return r;
+ 	/* Proceed remove_queue with reset=true */
+ 	remove_queue_mes_on_reset_option(dqm, q, &pdd->qpd, true, true);
+-	set_queue_as_reset(dqm, q, &pdd->qpd);
++	set_queue_as_reset(dqm, q, &pdd->qpd, true);
+ 	return 0;
+ }
+ 
+@@ -2410,12 +2410,14 @@ static int map_queues_cpsch(struct device_queue_manager *dqm)
+ }
+ 
+ static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q,
+-			       struct qcm_process_device *qpd)
++			       struct qcm_process_device *qpd, bool verbose)
+ {
+ 	struct kfd_process_device *pdd = qpd_to_pdd(qpd);
+ 
+-	dev_err(dqm->dev->adev->dev, "queue id 0x%0x at pasid %d is reset\n",
+-		q->properties.queue_id, pdd->process->lead_thread->pid);
++	if (verbose)
++		dev_err(dqm->dev->adev->dev,
++			"queue id 0x%0x at pasid %d is reset\n",
++			q->properties.queue_id, pdd->process->lead_thread->pid);
+ 
+ 	pdd->has_reset_queue = true;
+ 	q->properties.is_reset = true;
+@@ -2425,6 +2427,26 @@ static void set_queue_as_reset(struct device_queue_manager *dqm, struct queue *q
+ 	}
+ }
+ 
++void kfd_dqm_set_queues_as_reset(struct device_queue_manager *dqm)
++{
++	struct device_process_node *cur;
++	struct qcm_process_device *qpd;
++	struct queue *q;
++
++	dqm_lock(dqm);
++	if (dqm->processes_count)
++		dev_warn(dqm->dev->adev->dev,
++			 "GPU reset: queues of %d process(es) are no longer usable\n",
++			 dqm->processes_count);
++
++	list_for_each_entry(cur, &dqm->queues, list) {
++		qpd = cur->qpd;
++		list_for_each_entry(q, &qpd->queues_list, list)
++			set_queue_as_reset(dqm, q, qpd, false);
++	}
++	dqm_unlock(dqm);
++}
++
+ static int detect_queue_hang(struct device_queue_manager *dqm)
+ {
+ 	int i;
+@@ -2540,7 +2562,7 @@ static int reset_hung_queues(struct device_queue_manager *dqm)
+ 			goto reset_fail;
+ 		}
+ 
+-		set_queue_as_reset(dqm, q, &pdd->qpd);
++		set_queue_as_reset(dqm, q, &pdd->qpd, true);
+ 		reset_count++;
+ 	}
+ 
+@@ -2587,7 +2609,7 @@ static bool set_sdma_queue_as_reset(struct device_queue_manager *dqm,
+ 			if ((q->properties.type == KFD_QUEUE_TYPE_SDMA ||
+ 			     q->properties.type == KFD_QUEUE_TYPE_SDMA_XGMI) &&
+ 			     q->properties.doorbell_off == doorbell_off) {
+-				set_queue_as_reset(dqm, q, qpd);
++				set_queue_as_reset(dqm, q, qpd, true);
+ 				return true;
+ 			}
+ 		}
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
+index c9f9f7a871117..8ddde9f75541b 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_device_queue_manager.h
+@@ -333,6 +333,7 @@ int debug_refresh_runlist(struct device_queue_manager *dqm);
+ bool kfd_dqm_is_queue_in_process(struct device_queue_manager *dqm,
+ 				 struct qcm_process_device *qpd,
+ 				 int doorbell_off, u32 *queue_format);
++void kfd_dqm_set_queues_as_reset(struct device_queue_manager *dqm);
+ int kfd_reset_queue_mes(struct device_queue_manager *dqm, int queue_type,
+ 			int pipe, int queue, unsigned int db);
+ size_t mqd_size_from_queue_type(struct device_queue_manager *dqm,
 -- 
 2.53.0
 
