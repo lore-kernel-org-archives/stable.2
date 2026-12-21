@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873296;
-	b=g5mJbJMHP+Xmg6wLl9AuLWIL4Vx8oW6jzf21Q0mQ6IWVour15S76UtT8B9zctLUCwRLm
-	 a5zsh6a3by1pb5ZEX13fWJDblpM0dV/eVK6/Sfi6tHzg71nqilUhoaMrTFc+nzWYsZnvH
-	 He5VmwzC69ngHLBLjg8L84GaOqC6bNDciV9SxZGincRHJ1qugXzdy0cjFaOSH/wYTSYfq
-	 Wa/3VoVkRyNFSsy0Z7eSz02a8vrFRVEPXKgx1NkOo1xNsU8JmtneshHGfr6SGyVibexmB
-	 /Zvl/7UUQpeg+avEHe5wnUeIBp1GSKL0Aiuwa/c2ycvbMkoRzJNZZHuJVAYNqkhqqmA==
+	t=1797873299;
+	b=FauOY1sov81nhNHVB8kW5ViwX9tFGdzFlFVRoxlQmCpPo2/29cRrHqZaUdhaf/L5WQkQ
+	 defGrpaZonQ5usvIwSmth9BR2OkadXLVpxCDU5eH2oFWtvHCuSnVyX0ZLPMzDYAt7NRGR
+	 FC868sT+LlP5I0GdafZ9Jo0EuYBNERPtzsHhE/pnolovmwoq36UgnSDuiy1t8pMLm7xM+
+	 XPnYbFYQJWu5CnA1gAi5/kNDidK+rJoDabWGWVM6NutS3ShUDiLRCKR77G372BsUK3hkY
+	 QMqEPstIY0VY3IQpXzsxCXEQIzjzljR9wsU0HCinkFm4pmATFlWKc5PWqOH1OoheRfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873299;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=K62CwJib3MsaT2+WcgbDWWjoCIkHYbFrxtRT2siPlT8=;
-	b=1wpO8QtVTOoewm4RpTovI2DR7I5SWR2Srz2HboUhRfb+4LS7dYuXjulscHOqlDMuKZWN
-	 CuleqpROzSSz+Fzkr5KeVzGXxHTMOC0+oJRnHIEwtQMlIJAUOVpwvqGUVqeUakdFRPXAt
-	 38unFW+Vc/+nhwPT+ouAh2xDxYP8U7EDKP7EoryVjAQ4EBc+moc6lVM52jXtPtz1Vhtnu
-	 Q9I4HOfL2erxoDSo/vsUauVWhMgE3kKU7RYSc2msbpph/ggpxD30uPhPxNDWGEugpH0GO
-	 0d8kMVIWVKOu8ZV+YtOSMrM4DZqN/ybmz91LDVIbl37Rc1D/yd55ajzNq+M6OUe3Law==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
+	b=Zuh8aTmzTfp8YBEFWzsM5d2BoSkfv7YJmQckiGw30e25LpL60/OqRjPNl5NO0zLPTIt3
+	 4ixm8urAKQ2HkKI/AyVAJCLg8FKfMcSB2PDJJ+AXEaejoxt5Cv5yAXhquowu8CJq9m/kG
+	 5ERaHRttMwjLyhw82uDs+ElshalMOTETH+DjBmOwAWmPIJBEehz458/kfSy61tfRu4/Qg
+	 wGaoM0VZ/fFh9GZeRrAZo1/3E7p/PAAISm+/4R99YBRcoAg9tc7tBltR29Cf4gTmeiWmG
+	 kq1g03ONemyMKptVhxMe9SsyYAXQl8VQ+mECgnhNW3lA97NN2zpgWBpniCaIexYxGlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfK8m0re;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE05606BA5A;
-	Mon, 21 Dec 2026 17:14:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C52A60A3807;
+	Mon, 21 Dec 2026 17:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfK8m0re
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58A61F000DB;
-	Mon, 21 Dec 2026 17:14:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA48C1F000D9;
+	Mon, 21 Dec 2026 17:14:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873295;
-	bh=K62CwJib3MsaT2+WcgbDWWjoCIkHYbFrxtRT2siPlT8=;
+	s=k20260515; t=1797873298;
+	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IfK8m0reKyD4g6UTlK3PgrsKXgjXFKWtvMEOSRiVt/h7A3PMgCGAPob/3Vin4aHzp
-	 AmjFE8m4tajnLiz7zXBc2z2iWNRedmMVftDRFiP2JKu6cVVEthPTRreE0EzkLfUS1M
-	 J0MWLbzqZAgU6TZiLM/enQSIuOk9s1nomIc5QOpqMXeuK+3sgdT6HZ9bQDbeD4IXQd
-	 7oaTazXT9503qSACr0ySv/5N93k83amvCcNFlp9TJIvS0e8Zfr+WChIiTTQq4Wr2u5
-	 fVvMWZj9ABlWEfGNRG2SY7Y5cuKOaxD8fTEWacB6t+C/XuAKjYEMa9DhnI7qvo4hwb
-	 wQxjHA4y6jXdQ==
+	b=cXh0vA1V+J9fqFB6ePLUbU+ahNbeLRcNR1D13GPfKkFy7ya5EVkns3N4HE3lwypC+
+	 RVeMrwC/zHkhmmw37sgLl3IMsZsMm1buA5T7YBw6zo/TnpURnI2CLc39yD0NZjP1UX
+	 HfKuKXc1fgtm8WzNtUy+4de0nhjjgE/NXu/pZ1rMQAhVD0edgae9abwSvBl6/EfjLt
+	 bYrtO1JFxjgshzUlaDq48LmGwU2OcwBZqNdDFY8x3VvJyww2aq8teaAH+FUi9KmvvS
+	 1Jn2y/+fDiBKlJjpCaF45a5TywE1MM/QtIYLcViPtcN090UU/6l/9rWNa1k2+iIBn+
+	 rgRZcglDQpKug==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Guo Zihao <guozh23@xiaopeng.com>,
-	Liu Chao <liuc63@xiaopeng.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] media: saa7146: bound the page table build against its size
-Date: Mon, 21 Dec 2026 11:49:28 -0500
-Message-ID: <20261221171316.1184659-53-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] platform/x86: x86-android-tablets: Use acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 11:49:30 -0500
+Message-ID: <20261221171316.1184659-55-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,356 +66,344 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Guo Zihao <guozh23@xiaopeng.com>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 07a721fe202f904f7b391c0675788a02ee8f1f1a ]
+[ Upstream commit 2058cd0f59caf475c8efad843b900a3119eb3a5c ]
 
-saa7146_pgtable_build_single() writes one entry per page of the DMA
-buffer into the page table, without checking that the table has room for
-them:
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-        ptr = pt->cpu;
-        for_each_sg_dma_page(list, &dma_iter, sglen, 0) {
-                *ptr++ = cpu_to_le32(sg_page_iter_dma_address(&dma_iter));
-                nr_pages++;
-        }
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
 
-        /* safety; fill the page table up with the last valid page */
-        fill = *(ptr-1);
-        for (i = nr_pages; i < 1024; i++)
-                *ptr++ = fill;
-
-The table is allocated by saa7146_pgtable_alloc(), which asks
-dma_alloc_coherent() for exactly PAGE_SIZE bytes and records the same
-size in pt->size:
-
-        pt->size = PAGE_SIZE;
-
-That is 1024 __le32 entries, the number the fill loop already uses as a
-literal. Buffers larger than 1024 pages therefore write past the end of
-the coherent allocation, and the fill loop cannot compensate: by the
-time it runs, ptr has already moved past the end.
-
-The buffer size is reachable from userspace. vidioc_try_fmt_vid_cap()
-accepts any bytesperline below (2 * PAGE_SIZE * depth) / 8 and any height
-below the PAL/NTSC maximum, and derives sizeimage from them:
-
-        if (f->fmt.pix.bytesperline > (2 * PAGE_SIZE * fmt->depth) / 8)
-                f->fmt.pix.bytesperline = calc_bpl;
-
-        f->fmt.pix.sizeimage = f->fmt.pix.bytesperline * f->fmt.pix.height;
-
-With BGR32 (depth 32), bytesperline 32768 and height 576, sizeimage is
-18874368 bytes, or 4608 pages. queue_setup() hands that size to vb2, so
-a 4608 page buffer is allocated and the page table build writes 3584
-entries past its end.
-
-Reject a page table build that would not fit, and reject formats whose
-sizeimage cannot fit in the tables, so the format is refused at
-VIDIOC_S_FMT time rather than during buffer setup.
-
-No Fixes tag. The page table layout and the 1024 entry literal come from
-the original saa7146 driver.
-
-Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Link: https://patch.msgid.link/3912360.MHq7AAxBmi@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `07a721fe202f` to the checked-out Linux v7.3.6 tree with one
-arithmetic adjustment.** The tree contains a userspace-reachable kernel
-memory overwrite, and the candidate’s write-side check stops it. The
-format-side check needs a `u64` byte limit. As submitted, its
-multiplication wraps to zero on a supported 32-bit PowerPC configuration
-and rejects every nonempty capture format. I verified that the adjusted
-patch applies cleanly. [Checked backport
-diff](/tmp/saa7146-review.5CdQgXAy/wide.patch)
+I recommend backporting `2058cd0f59ca` to the checked-out **Linux
+v7.3.6** tree. The tablet probe dereferences a physical device before it
+owns a reference to it. The patch acquires that reference under the same
+mutex that protects device removal. It applies unchanged, and the
+patched driver object builds with `CONFIG_X86_ANDROID_TABLETS=m`. I
+verified the lifetime error in source. A crash on affected hardware
+remains unverified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `media: saa7146`, verb `bound`. The stated intent is
-  to keep DMA page-table writes within the allocated table and reject
-  oversized capture formats early.
-- **1.2 Record:** `Reviewed-by: Liu Chao <liuc63@xiaopeng.com>`.
-  `Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>`. `Signed-off-by:
-  Hans Verkuil <hverkuil+cisco@kernel.org>`. These are the complete
-  trailers. There is no reporter, test, or bug-report trailer.
-- **1.3 Record:** The author describes one 32-bit write per DMA page
-  into a one-page allocation. On a 4 KiB-page kernel the table holds
-  1,024 entries. Capture format negotiation can accept a buffer
-  requiring more. The fill loop runs after those writes and cannot
-  repair an overrun. The message gives a size calculation but no
-  affected release, crash trace, or hardware test result.
-- **1.4 Record:** This is an explicit memory-safety fix. The allocation,
-  unchecked write, and subsequent fill are all visible in the local
-  source. [Allocator and builder](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_core.c:221)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `platform/x86: x86-android-tablets`. The verb is “Use.”
+The stated intent is to switch the tablet GPIO lookup to
+`acpi_bus_get_primary_device()`. |
+| 1.2 Tags | `Signed-off-by: Rafael J. Wysocki
+<rafael.j.wysocki@intel.com>`. `Reviewed-by: Ilpo Järvinen
+<ilpo.jarvinen@linux.intel.com>`. `Reviewed-by: Hans de Goede
+<johannes.goede@oss.qualcomm.com>`. The fourth and final trailer is the
+[Link to the submission](https://patch.msgid.link/3912360.MHq7AAxBmi@raf
+ael.j.wysocki). |
+| 1.3 Body | The author identifies a potential use-after-free if the
+physical device is removed after the old helper drops
+`physical_node_lock`. The message gives no affected version, crash
+trace, reproducer, or observed user symptom. |
+| 1.4 Hidden fix | The subject reads like an API migration. The body and
+diff establish an independent bug fix: the caller needs a live physical
+device between lookup and first use. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff and ownership
 
-- **2.1 Record:** `saa7146_core.c` adds 9 lines in
-  `saa7146_pgtable_build_single()`. `saa7146_video.c` adds 11 in
-  `vidioc_try_fmt_vid_cap()`. There are no deletions. Both hunks are
-  confined to this driver.
-- **2.2 Record:** The builder previously wrote every iterated entry. It
-  now returns `-EIO` before the first write beyond capacity. Format
-  negotiation previously accepted the computed `sizeimage`. It now
-  returns `-EINVAL` above the byte limit. `S_FMT` propagates that error
-  before storing the new format. [Format validation and
-  setter](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:404)
-- **2.3 Record:** The defect is an out-of-bounds CPU write into coherent
-  kernel memory. Counting entries at the write site protects the actual
-  allocation even when the mapped buffer size differs from the
-  negotiated image size.
-- **2.4 Record:** The write guard passed exact-fit and over-capacity
-  tests. The format guard has an independently verified regression. With
-  256 KiB pages its mathematical limit is 16 GiB, and the submitted
-  32-bit unsigned product evaluates to zero. The checked adjustment
-  computes `const u64 max_sizeimage = (u64)(PAGE_SIZE / sizeof(__le32))
-  * PAGE_SIZE` before comparing `sizeimage`. [Kernel page-size
-  definition](/home/sasha/linux-cve/include/vdso/page.h:15)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/platform/x86/x86-android-
+tablets/core.c`, with two insertions and two deletions. Only
+`gpio_secondary_fwnode_init()` changes. |
+| 2.2 Before and after | The first edit removes the function-scope
+`phys_dev` declaration. The second makes `phys_dev` local to each loop
+iteration, initializes it with the reference-taking helper, and attaches
+`__free(put_device)`. This is the normal GPIO setup path. A missing
+physical device still returns `-ENODEV`. |
+| 2.3 Mechanism | Both helpers select the same first entry under
+`physical_node_lock`. The old helper returns its pointer without a
+reference. The caller then runs `set_secondary_fwnode()`, which
+dereferences `dev`, **before** its existing `get_device()` for teardown.
+The new helper takes a reference while it still holds the mutex. |
+| 2.4 Quality | The two references have distinct owners. The lookup
+reference lasts through the iteration, including early return. The
+existing reference passed to devres lasts until `gpio_secondary_unset()`
+clears the fwnode and calls `put_device()`. If action registration
+fails, `devm_add_action_or_reset()` invokes that cleanup immediately.
+Both paths balance. |
 
-### Phase 3 — Git history
+### Phase 3 — Git history and prerequisites
 
-- **3.1 Record:** The initial Git import, `1da177e4c3f4`
-  (`v2.6.12-rc2`), already contains the one-page allocation, unchecked
-  builder, 1,024-entry fill, and stride-derived image size. This is the
-  earliest verified version. `b3b2dd372902` introduced the current DMA
-  iterator, first released in v6.4.
-- **3.2 Record:** There is no `Fixes:` target. Direct inspection of the
-  original source and ancestry checks establish that the defect predates
-  this checkout.
-- **3.3 Record:** Relevant local changes include `0b6e30bd37ae` for
-  videobuf2 conversion and `ff6dad2f95fb` for minimum format dimensions.
-  Neither enforces table capacity.
-- **3.4 Record:** Guo Zihao authored the patch. The scoped author search
-  found no earlier local SAA7146 commit by Guo. Hans Verkuil, the final
-  signatory, is the listed SAA7146 maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24253)
-- **3.5 Record:** No prerequisite commit is needed. Both affected files
-  at local `HEAD` are byte-for-byte identical to the candidate’s pre-
-  patch files.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame` identifies `dd519eb8f66e` as introducing the
+borrowed physical-device lookup. It corrected an earlier bug where the
+driver set the fwnode on the ACPI companion. Ancestry checks place it
+after `v7.3-rc2`, in `v7.3-rc3`, and in local `HEAD`. |
+| 3.2 `Fixes` target | The candidate has no `Fixes:` trailer. I
+inspected the introducing commit from blame and checked its path history
+through `HEAD`. There were no subsequent commits to this file in that
+range. |
+| 3.3 Related changes | `144113b0a70f` added the reference held for
+teardown. `aab060ec969c` parameterized the node group, and
+`7872c625cd83` added Crystal Cove support. The teardown reference is
+acquired too late to protect the initial dereference introduced by
+`dd519eb8f66e`. |
+| 3.4 Author | `MAINTAINERS` lists Rafael J. Wysocki as ACPI maintainer.
+His nearby platform/x86 commits include conversions of the Yoga Book
+driver (`574799253d15`) and serdev helpers (`790b502a4b01`). Both
+reviewers are listed x86 platform maintainers. |
+| 3.5 Dependencies | `72530e1f72b0`, which introduced and exported
+`acpi_bus_get_primary_device()`, is an ancestor of `HEAD`. The tablet
+driver also already uses `__free(put_device)`. No prerequisite backport
+is needed. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to the September
-  18, 2026 submission. `-a` found only v1. The retrieved thread
-  contained one message, with no reply raising an objection or
-  requesting stable inclusion. [Original
-  submission](https://lore.kernel.org/linux-
-  media/20260918071743.2421975-1-guozh23@xiaopeng.com/)
-- **4.2 Record:** `b4 dig -w` identified Guo Zihao, Mauro Carvalho
-  Chehab, Hans Verkuil, Liu Chao, `linux-media`, and `linux-kernel`.
-  Liu’s review trailer appears in the original submission.
-- **4.3 Record:** The submission supplies the author’s code analysis. It
-  identifies no separate bug report, affected-user count, or observed
-  crash.
-- **4.4 Record:** The archive identifies a standalone `[PATCH]`. The
-  revision and author searches found no companion patch.
-- **4.5 Record:** Exact-subject archive search returned the media
-  submission. I could not verify a separate stable-list discussion.
-  Direct stable-archive access returned HTTP 403, and stable-specific
-  exact queries produced no matching message.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+**v1 08/17**, submitted September 21, 2026. Its revision search returned
+only v1. The two direct review replies endorsed the patch. Neither
+requested changes, raised an objection, or nominated it for stable.
+[Original thread](https://lore.kernel.org/all/3912360.MHq7AAxBmi@rafael.
+j.wysocki/) |
+| 4.2 Reviewers | `b4 dig -w` confirmed that both platform maintainers,
+`platform-driver-x86`, `linux-acpi`, and LKML were included. Ilpo
+Järvinen and Hans de Goede each sent a `Reviewed-by`. [Ilpo’s review](ht
+tps://lore.kernel.org/all/b5e7637d-e189-6ac7-6e47-
+9f4a21aab2ca@linux.intel.com/) · [Hans’s review](https://lore.kernel.org
+/all/e6d30881-c590-43db-8912-dbf03c459032@kernel.org/) |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+retrieved correspondence provided no separate tablet crash report,
+sanitizer finding, reproducer, or affected-user count. |
+| 4.4 Series context | Patch 01/17 makes the ACPI bus header available
+with `CONFIG_ACPI` disabled. That commit is absent locally, but this
+driver explicitly depends on `ACPI`, and the local ACPI-enabled header
+already exposes the helper. The isolated build confirmed that 08/17
+works alone. The sibling conversions and final removal of the old API
+are unnecessary for this backport. [Series cover letter](https://lore.ke
+rnel.org/all/7995179.EvYhyI6sBW@rafael.j.wysocki/) |
+| 4.5 Stable discussion | I found no stable-specific discussion in the
+retrieved thread or indexed search results. Direct stable-archive
+searches returned HTTP 403/404, so the existence of a separate stable
+discussion remains unverified and carries no weight in the verdict. |
 
-### Phase 5 — Code semantics
+### Phase 5 — Code paths
 
-- **5.1 Record:** The two modified functions are the single-table
-  builder and capture-format validator identified in Phase 2.
-- **5.2 Record:** The builder has three direct in-tree callers: packed-
-  video table construction, VBI buffer initialization, and
-  `saa7146_vmalloc_build_pgtable()`. The format validator serves the
-  `TRY_FMT` callback and is called by `S_FMT`.
-- **5.3 Record:** The builder iterates mapped DMA pages and stores
-  little-endian addresses. Video and VBI initialization free their page
-  tables on builder failure. The vmalloc caller unmaps and unwinds its
-  allocations. [Video cleanup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:606) · [VBI
-  cleanup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_vbi.c:263) · [Vmalloc
-  cleanup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_core.c:186)
-- **5.4 Record:** V4L2 format dispatch reaches the setter. The capture
-  queue passes the saved `sizeimage` to videobuf2, whose buffer
-  initialization invokes the driver’s table builder. This establishes
-  reachability through ordinary capture-device operations. [Driver queue
-  setup](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:556) · [Videobuf2
-  initialization](/home/sasha/linux-
-  cve/drivers/media/common/videobuf2/videobuf2-core.c:537)
-- **5.5 Record:** Planar video has a separate table-writing loop. The
-  format check covers negotiated planar `sizeimage`, but that loop does
-  not gain the per-write guard. The candidate therefore provides a
-  stronger guarantee for the shared single-table builder. [Planar
-  builder](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/saa7146_video.c:137)
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | `gpio_secondary_fwnode_init()` is the sole
+modified function. |
+| 5.2 Callers | `x86_android_tablet_probe()` has both call sites. One
+handles the selected SoC GPIO group. The other handles Crystal Cove when
+the board data requests it. |
+| 5.3 Callees | `acpi_bus_find_device_by_name()` references the **ACPI
+companion**. The subsequent physical lookup returns a distinct `struct
+device`. `set_secondary_fwnode()` accesses that physical device, and
+`gpio_secondary_unset()` later clears its secondary node and releases
+the devres-held reference. |
+| 5.4 Reachability | Module initialization creates the platform bundle
+and invokes the probe. A DMI match and a configured GPIO group lead to
+the lookup. On the removal side, ACPI platform removal can unregister
+the physical device. `device_del()` reaches
+`acpi_device_notify_remove()` and `acpi_unbind_one()`, which unlinks the
+physical node under the same mutex and drops its binding reference.
+Device unregistration can then release the object when its last
+reference is dropped. I verified both paths in source. A direct
+unprivileged trigger was not established. |
+| 5.5 Similar patterns | Local `drivers/acpi/scan.c` already pairs
+`acpi_bus_get_primary_device()` with `__free(put_device)`. The local
+serdev helper has a separate borrowed lookup addressed by another series
+patch. Object inspection confirmed that the changed GPIO function itself
+calls the new helper. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Local-tree applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both the unchecked write and the permissive format
-  calculation are present.
-- **6.2 Record:** `git apply --check` passed for both the submitted
-  patch and the width-corrected backport. No context adaptation was
-  required.
-- **6.3 Record:** Path-limited history and inspection of the current
-  function bodies found no equivalent capacity check.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The borrowed lookup is at line 421, the fwnode
+dereference at line 427, and the later teardown reference at line 429.
+[Local probe code](/home/sasha/linux-
+cve/drivers/platform/x86/x86-android-tablets/core.c:421) |
+| 6.2 Backport difficulty | **Clean apply.** The local `core.c` blob
+matches the candidate’s parent exactly. `git apply --check --index`
+passed. In a temporary source tree, I applied the patch, verified that
+the resulting file matched the upstream postimage, and built the
+composite `x86-android-tablets.o` with the driver enabled as a module. |
+| 6.3 Alternative fix | File history, the current code, and a focused
+history search found the earlier teardown-reference fix. The local code
+still lacks a reference across lookup and first use. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, the SAA7146 PCI media driver. Capture
-  exposure requires the corresponding hardware and driver configuration.
-  [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/media/common/saa7146/Kconfig:2)
-- **7.2 Record:** The last 20 driver-directory changes show continuing
-  maintenance, including IRQ initialization, allocation cleanup, and
-  V4L2 fixes. The table-capacity defect spans those changes.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by affected population. The changed
+code belongs to the DMI-matched x86 Android tablet platform driver. The
+patch changes one consumer of the ACPI API. |
+| 7.2 Activity | The latest 20 commits under `x86-android-tablets`
+include recent GPIO fwnode matching, Crystal Cove support, teardown
+ownership, and the physical-device correction. This particular lookup
+dates to the v7.3 release cycle. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Users of enabled SAA7146 capture devices are affected.
-  The checkout’s existing x86 `.config` disables media support. I
-  separately verified a valid configuration enabling the driver, PCI,
-  and 256 KiB pages together.
-- **8.2 Record:** The overwrite requires a mapped capture buffer with
-  more pages than its table can hold. It is independent of timing. The
-  inspected capture path has no driver-specific privilege check beyond
-  access to the device. Real-world frequency is unverified.
-- **8.3 Record:** **CRITICAL** for kernel memory corruption. The
-  unchecked store establishes the failure mode directly. A hardware
-  crash or privilege escalation was not observed or used to reach the
-  verdict.
-- **8.4 Record:** Benefit is high for affected users. The unchanged
-  candidate carries a demonstrated format-negotiation regression on
-  PPC32. With the byte limit widened, the remaining backport risk is
-  low: the write-site change is bounded, existing callers handle its
-  error, and the format check preserves ordinary formats in the
-  configurations tested.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** The case for backporting rests on the verified
-  overwrite, userspace reachability, existing cleanup paths, and exact
-  source match. The case against taking the patch unchanged is the PPC32
-  arithmetic regression. Remaining uncertainties are hardware behavior,
-  incident frequency, and the extent of protection on the separate
-  planar path.
-- **9.2 Record:** The checklist below applies to this checkout. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
-
-| Stable criterion | Result |
+| Step | Record: |
 |---|---|
-| Obviously correct and tested | **FAIL as submitted. PASS with the
-verified arithmetic adjustment** for the targeted bounds. Testing
-covered compilation and isolated boundary behavior. |
-| Fixes a real user-reachable bug | **PASS** — capture buffer
-initialization reaches the unchecked write. |
-| Fixes an important issue | **PASS** — kernel memory corruption. |
-| Small and contained | **PASS** — 20 added lines in two driver files
-upstream, plus one local declaration for the adjusted limit. |
-| No new feature or API | **PASS** — existing operations reject sizes
-that exceed capacity. |
-| Applies to this checkout | **PASS** — both apply checks succeeded. |
+| 8.1 Population | Systems using `CONFIG_X86_ANDROID_TABLETS` with a
+matching board and a Bay Trail, Cherryview, or optional Crystal Cove
+GPIO node group. The local DMI and board tables identify Lenovo Yoga
+Tablet 2 models as concrete examples. |
+| 8.2 Trigger | Physical-device removal must overlap the brief interval
+during tablet probe before the caller has a physical-device reference.
+The code establishes the interval and removal path. Its frequency on
+deployed tablets and unprivileged reachability are unverified. |
+| 8.3 Severity | **HIGH, conditional on removal dropping the last
+reference.** The probe can then access freed kernel memory while
+assigning the secondary fwnode. No observed panic, exploitation, or data
+loss was verified. |
+| 8.4 Trade-off | The benefit is preventing that use-after-free on
+affected systems. Regression risk is low: the patch selects the same
+device, preserves the missing-device error, and balances the additional
+reference without extending the mutex across fwnode setup. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  memory-corruption fix.
-- **9.4 Record:** Take the width-corrected backport for v7.3.6. The
-  adjusted comparison preserves ordinary capture on the verified PPC32
-  configuration while retaining the entry bound.
+### Phase 9 — Synthesis and stable rules
+
+**9.1 Record:** The evidence for backporting is the local lifetime
+error, a removal path that can release the object, a two-line
+replacement, an available helper, two maintainer reviews, and a
+successful apply and build. The limiting evidence is the narrow probe-
+time overlap and the absence of verified hardware incidence or runtime
+testing. The source-level ownership error is sufficient to recommend the
+fix.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Lock and reference ownership
+verified on success and failure, two maintainer reviews, patched driver
+compiled and linked into its composite object. Testing here was build-
+only. |
+| Fixes a real bug affecting users | **PASS** | A DMI-reachable probe
+uses a physical-device pointer after lookup protection ends and before
+taking a reference. |
+| Important issue | **PASS** | Potential kernel use-after-free with a
+concrete removal path. |
+| Small and contained | **PASS** | Two insertions and two deletions in
+one function. |
+| No new feature or API | **PASS** | Uses a helper already exported by
+v7.3.6. |
+| Applies to the local tree | **PASS** | Exact preimage, clean apply,
+and successful x86-64 driver-object build. |
+
+**9.3 Record:** No exception category is needed. This is a device-
+lifetime fix.
+
+**9.4 Record:** Backport `2058cd0f59ca` unchanged to this checkout.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject on `origin/master`, read the commit
-body and trailers with Git, and verified upstream ancestry. |
-| 2 | Inspected both blob diffs, line counts, allocation, iterator,
-setter, and error returns. Both patched translation units compiled as
-x86-64 kernel objects. |
-| 3 | Ran line-limited blame, inspected the initial import and later
-commits, checked release ancestry with `merge-base --is-ancestor`, and
-searched path-limited file and author history. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes.
-Independently fetched the thread with `b4 mbox -c` and searched the
-archive by subject, author, and stable-list context. The direct web
-fetch failed; the `b4` thread retrieval succeeded. |
-| 5 | Traced V4L2 dispatch, driver queue registration, videobuf2
-allocation and initialization, all three shared-builder callers, their
-error handling, and the separate planar loop in local source. |
-| 6 | Verified the tag and Makefile version, compared the two pre-patch
-blob IDs, and ran both apply checks. The reviewed driver files remained
-unchanged in the checkout. |
-| 7 | Read `MAINTAINERS`, driver Kconfig, board configuration, and the
-last 20 driver-directory commits. |
-| 8 | Ran the patched builder with a mock DMA iterator at 1, 1,023,
-1,024, and 1,025 entries on 4 KiB pages. Return values, padding, and the
-end sentinel all passed. Resolved a PPC32/256 KiB/Hexium configuration
-with Kconfig. Compiler checks on the actual format function showed an
-ordinary 640×480 format returning `-EINVAL` with the submitted
-expression and success with the named `u64` limit. |
-| 9 | Checked the adjusted arithmetic on PPC32 with 64 KiB and 256 KiB
-pages and on x86-64 with 4 KiB pages. Compiled the adjusted video object
-and checked it against the local stable rules. Full hardware capture and
-independent runtime-test reports remain unverified. |
+- **Phase 1.** A file-limited subject search located the upstream
+  commit. `git show` verified its author, subject, complete body, and
+  four trailers.
+- **Phase 2.** `git show --numstat`, the full diff, and `git diff
+  --check` verified the scope. I read both lookup implementations,
+  `get_device()`, `put_device()`, the scoped cleanup definition, the
+  fwnode setter, and the devres failure path. [ACPI lookup
+  implementations](/home/sasha/linux-cve/drivers/acpi/bus.c:778) ·
+  [Fwnode setter](/home/sasha/linux-cve/drivers/base/core.c:5273) ·
+  [Devres failure handling](/home/sasha/linux-
+  cve/include/linux/device/devres.h:169)
+- **Phase 3.** Line-limited blame, `git show`, path-limited file and
+  author histories, and `git merge-base --is-ancestor` established the
+  introducing commit, release-candidate boundary, helper prerequisite,
+  and related changes. I checked the author and reviewer roles against
+  the local maintainer entries. [ACPI maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:278) · [x86 platform
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:29629)
+- **Phase 4.** I ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes,
+  downloaded the 38-message lore mbox, and read the cover letter,
+  submission, and direct replies. Some individual lookups returned 503,
+  but the target messages were recovered. Broader stable-list searches
+  remained inconclusive. [Archived series](https://lore.kernel.org/all/7
+  995179.EvYhyI6sBW@rafael.j.wysocki/)
+- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and source
+  inspection established the callers, initialization path, device-
+  removal path, and sibling uses. [Probe and both call
+  sites](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
+  tablets/core.c:470) · [ACPI platform removal](/home/sasha/linux-
+  cve/drivers/acpi/acpi_platform.c:46) · [ACPI unlink and reference
+  drop](/home/sasha/linux-cve/drivers/acpi/glue.c:324)
+- **Phase 6.** `git describe`, the Makefile version, blob comparison,
+  ancestry checks, and the indexed apply check verified the target. An
+  isolated Kbuild run produced both `core.o` and `x86-android-
+  tablets.o`. `objdump -dr` confirmed the new call inside
+  `gpio_secondary_fwnode_init()`.
+- **Phase 7.** I checked the driver Kconfig and Makefile, the DMI and
+  board tables, and the latest 20 directory commits. [Driver
+  dependencies](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
+  tablets/Kconfig:6) · [Example DMI entries](/home/sasha/linux-
+  cve/drivers/platform/x86/x86-android-tablets/dmi.c:118) · [Board GPIO
+  selection](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
+  tablets/lenovo.c:447)
+- **Phase 8.** I checked lookup, unlink, unregister, final release, and
+  the first dereference against the local source. These support the
+  conditional severity. Hardware incidence, trigger frequency, an
+  unprivileged trigger, and a runtime result remain **unverified**.
+  [Platform-device release](/home/sasha/linux-
+  cve/drivers/base/platform.c:597) · [Device
+  unregistration](/home/sasha/linux-cve/drivers/base/core.c:4005)
+- **Phase 9.** I read the local stable rules and checked the candidate’s
+  mainline ancestry, size, ownership semantics, build result, and
+  applicability against them. [Local stable-kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7)
 
 **YES**
 
- drivers/media/common/saa7146/saa7146_core.c  |  9 +++++++++
- drivers/media/common/saa7146/saa7146_video.c | 11 +++++++++++
- 2 files changed, 20 insertions(+)
+ drivers/platform/x86/x86-android-tablets/core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/common/saa7146/saa7146_core.c b/drivers/media/common/saa7146/saa7146_core.c
-index 70d6ca00513f8..b705c4bcaffa9 100644
---- a/drivers/media/common/saa7146/saa7146_core.c
-+++ b/drivers/media/common/saa7146/saa7146_core.c
-@@ -252,6 +252,15 @@ int saa7146_pgtable_build_single(struct pci_dev *pci, struct saa7146_pgtable *pt
+diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
+index cfff7f5eac5d7..2c262f117235b 100644
+--- a/drivers/platform/x86/x86-android-tablets/core.c
++++ b/drivers/platform/x86/x86-android-tablets/core.c
+@@ -390,7 +390,6 @@ static int gpio_secondary_fwnode_init(struct device *parent,
+ {
+ 	const struct software_node *const *swnode;
+ 	struct fwnode_handle *fwnode;
+-	struct device *phys_dev;
+ 	int ret;
  
- 	ptr = pt->cpu;
- 	for_each_sg_dma_page(list, &dma_iter, sglen, 0) {
-+		/*
-+		 * The page table is exactly PAGE_SIZE large, i.e. it holds
-+		 * PAGE_SIZE / sizeof(__le32) entries. Buffers needing more
-+		 * pages would overflow it.
-+		 */
-+		if (nr_pages >= PAGE_SIZE / sizeof(__le32)) {
-+			pr_err("page table too small\n");
-+			return -EIO;
-+		}
- 		*ptr++ = cpu_to_le32(sg_page_iter_dma_address(&dma_iter));
- 		nr_pages++;
- 	}
-diff --git a/drivers/media/common/saa7146/saa7146_video.c b/drivers/media/common/saa7146/saa7146_video.c
-index 733e18001d0d4..c895c90b13785 100644
---- a/drivers/media/common/saa7146/saa7146_video.c
-+++ b/drivers/media/common/saa7146/saa7146_video.c
-@@ -410,6 +410,17 @@ static int vidioc_try_fmt_vid_cap(struct file *file, void *fh, struct v4l2_forma
- 		f->fmt.pix.bytesperline = calc_bpl;
+ 	if (!node_group)
+@@ -418,7 +417,8 @@ static int gpio_secondary_fwnode_init(struct device *parent,
+ 		if (WARN_ON(!fwnode))
+ 			return -ENOENT;
  
- 	f->fmt.pix.sizeimage = f->fmt.pix.bytesperline * f->fmt.pix.height;
-+
-+	/*
-+	 * The DMA page tables hold one entry per page and are exactly
-+	 * PAGE_SIZE large. Reject formats whose buffer would need more
-+	 * entries than the tables can hold.
-+	 */
-+	if (f->fmt.pix.sizeimage > PAGE_SIZE / sizeof(__le32) * PAGE_SIZE) {
-+		DEB_D("sizeimage %d too large\n", f->fmt.pix.sizeimage);
-+		return -EINVAL;
-+	}
-+
- 	DEB_D("w:%d, h:%d, bytesperline:%d, sizeimage:%d\n",
- 	      f->fmt.pix.width, f->fmt.pix.height,
- 	      f->fmt.pix.bytesperline, f->fmt.pix.sizeimage);
+-		phys_dev = acpi_get_first_physical_node(to_acpi_device(dev));
++		struct device *phys_dev __free(put_device) =
++				acpi_bus_get_primary_device(to_acpi_device(dev));
+ 		if (!phys_dev)
+ 			return dev_err_probe(parent, -ENODEV,
+ 					     "No physical device for ACPI GPIO dev: %pfwP\n",
 -- 
 2.53.0
 
