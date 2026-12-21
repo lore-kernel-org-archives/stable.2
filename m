@@ -1,57 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872172;
-	b=n5DiPU6S8zuZrKk8Fltz14JOwll9N1gETKlhgRicvcL5uBQS7qEWvo023Nes6NaeSJD/
-	 76onU8hx1+OWyL8Hy2NEapa2Hdfp9WgJNx2EeCD1EEdM/AGnHRmRyV4oKcLk3wU1LieyP
-	 ySu3T0rN8M5a5nZ0pu+L+Lcp9slLbPAI/sObjKKRpn5A409bnGi1AvPyziODojJG6W785
-	 e9CV58I3RNS7zy/DTKAuNAMCAal9cYSXjosG6Ykku3bjjdAGXzwhv/OV43niT6KSy2VUk
-	 01fV+JFMoir8EKBMWgrILNOvFVaGeefShO8Wtne+0jIzPobtjAdfhNWzyt4PAgBy2Kw==
+	t=1797872347;
+	b=HiDVEMe602pY242hOZvoOO0CyZfOPnf/GQkBpCVju6pSbJtXmc5w01RwZxsRPtvxZmxW
+	 XbjiVnxV9yXvC68oUtKUobrxb7LURK5VZXM5wmeU011Ozew1RhovFISuibaQgLcJTaGQI
+	 ngkN0LA387PM59dFNp5lnCiuPxf49Loy7i3UzR+HXinrsMgTqkZqOWDzgo8xnykMrzu3t
+	 kTeCjPQEWe4403s+vIUtojpPG9CjqdCP55aU1Ypky792CAPN60FfOYwC45C8VJJWqlOhi
+	 t4/kpfdWR+RvvPQJ9KoiEPp0CcRvs9eu3Rv4EGfCcIYztE70zxbqM9ZR1fz16yrzQ9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872172;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=NJIMLDqrLane+x6fjvhAnsqkSTPsflwNX59b2GR6fek=;
-	b=3VnR5UHWsmAX5laN9SIXiWx9MNczJpA5bigjfOCjhavLxn/VsltJuqr6KCMdfOwDl0vP
-	 t4fA8W66CTlI9yEuXPqH/XsHXYb0zWKPrmWimnmKRWpK2hbgnn0FhDEgLTfdwtfEaKcQz
-	 DTOQa2/zJ6DlThMbhcSPPsm8SyZH5lYKjYzzitjCf4sVxDmERmJSQLBGq2xykm5g//7IX
-	 BK1QAvgIBplstqQEwfODaQ6bO7oM55p0j1hGP3L29ey9JKnaUdqZD8jOQz299hNQTIKmb
-	 LBO1iVE/1YjPhZ41qElFAs+7m8xvUyFlTqGuYh4PjGix0Q0CeeZCJHoYIYF+AIVtGFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872347;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
+	 Date:Message-ID;
+	bh=Z1zKEBL/WzX/gPKS1s0R2V6MTXLKY5PlhWzqAzwHdbo=;
+	b=3rnpx3rhTjGcykpWc+E2MfHsnSFwBXJEiCoIekrAOtyNmhXJg8o20S3E2TSwgMDFGAN4
+	 3KaN9GDqJDIcAzUAxvX/7mw+RKv+dPFY+gPdvkkPnbVv6cynaTjXN7PJNoawoXW+o0fPC
+	 dsNJgzXOimMd9pP8KPmeqRn4//zT1bkfE+vcIPQgp3hVFcqZQy3VyzfurNkZAvgVwsZse
+	 kHNU/M0esjxWJyaosmuydsBL9ZEPnYhHhdaAgZzNOILIvJJ5pCCssuKoDkzmQs2x+9/Gq
+	 5y/PRBNuNOvnLkay4N1v5hDiUWCj7US/xZ29EorsGZlJg/CCp8AGwnHjgOl5CDk5CEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbdKsFDA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b="Ub0rVy/9";
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A898C606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:56:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6895606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:59:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6895606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbdKsFDA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC6AB1F000DB;
-	Mon, 21 Dec 2026 16:56:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797872172;
-	bh=NJIMLDqrLane+x6fjvhAnsqkSTPsflwNX59b2GR6fek=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HbdKsFDAuvWZPFbHwujct+AF1HbJhaZbj5ALpK6PYvPrMHoLix3WXKU/gPo/ZGRGI
-	 lpix/LfJELji4zHZf6ZjxxnBo8VK4eOm0VrCAHrebOxuEoiHUxd9zMMxuyXomP1dVi
-	 /q+gRCIjJfvdSicUgbcbX0OHbG5SRlFB5Lu5fdP8uJgEXjIjAm9yLeCbHfc8fNRjBJ
-	 FCi44ByaucfqKn5uPZwzgMrMRFQOzuOs4m0VC4U4VGQn9K34IPhR9sF91XKrMHfLj0
-	 Xa8CJlUeQnEpGQ8f/pl3Qsj2RI9y6xVk8a5ckaAQKvDs0lC9yigKPMCHPlOsy4owG1
-	 ihLJS4a9ilUiQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Claudio Imbrenda <imbrenda@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Janosch Frank <frankja@linux.ibm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/2] KVM: s390: Fix NULL ptr dereferences in case of gisa race
-Date: Mon, 21 Dec 2026 11:56:09 -0500
-Message-ID: <20261221165552.768548-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221165552.768548-1-sashal@kernel.org>
-References: <2026122035-thee-suffice-1419@gregkh>
- <20261221165552.768548-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=Ub0rVy/9
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38abd922fc3so1913166eec.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 08:59:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernelci.org; s=google; t=1797872346; x=1798477146; darn=vger.kernel.org;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Z1zKEBL/WzX/gPKS1s0R2V6MTXLKY5PlhWzqAzwHdbo=;
+        b=Ub0rVy/9IaZ5t/lXgTnknjRNQElAKEgXO0+aKpagi1/ncD1w0NpkLbdsFqy2+UCbFX
+         roZ1eV0/C8Mvb+QSpMkoYcINxl+D0REDfsWMBNOO3HwW5FOk080lwfu5jwID7eTF9WMO
+         nCtEvQdpslhik3VPnwxhYiTQY+mHn29sr2HjCdLdO28opOx/+R3YFTi9RDfYxAPzqeZ+
+         pUTPt4V3qcsuMAZ3oMAG9V8BeGPYec34rCMek3ZKFjs6Bs/fxYVsSilUm4OcqvxSHeF/
+         IEPqP8qyVClILfpduRgscTdjLxnbo5x05heZX5SUs7W21lAl3SVHVI3WE5kDfcHFiizz
+         1npg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797872346; x=1798477146;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z1zKEBL/WzX/gPKS1s0R2V6MTXLKY5PlhWzqAzwHdbo=;
+        b=wUuvTusdNrlRgE8PbfyCNP0eFqMGWbcpwSKNoXdh3PJ3rwRzop3WHqVVISyrr6wp8W
+         qCgwFZ4z1kiXHQfZnO/6H3/rJ3Gk8nLXDhs4oy9Ze4OduxMjOI5WaE6RCctCkIxdBYtv
+         diq3W5bzXou2G0NPGmvgK7cc/MaygwQLyTl9N12y7g7xjmq6nHy3076EdzclSDKCFNjW
+         U0WDxU1p5bsYPbGDBE1EPINrLG9BFn8SLLPZg14ppyyAPMap+gv2YtG0qbi3kpE84q9H
+         M2WbhCTylDomd8paPMm0q085a2smw2OBPB94/iNVfZWr3yeiju3jV3/KKNOOYqXRAlgZ
+         VesQ==
+X-Gm-Message-State: AB4q+uFsyV+5egyH5Jvr0i/QqB5QusS+oxlSoK6cSc+7P3xpgs6QCZOL
+	gKBZ+uo9r6ouoAM96kQ5FIRu+nAA/O1g21pHLOj3YHJYC5dSgIWFMMT+rZnIqR9c5TU=
+X-Gm-Gg: AZFdTZeE7gE1jTmbsH3T7qVk+9SUPChDB05lrT0KeigHL9OLTDYNsBZdc+IskJXyNJz
+	IdqwkmLv0RQ/wjYaYjs3XGeh5nUpJI3/ZUJpQAgEqanVYTW3L1TGx2pKJHLjIPR0kq5aA+V2g1a
+	IwMXO21XROJyUzGggeZtjKF+YibBfR+VDaXM9EhF2i/DFIAQVU1axnCZPQ2Aoip/w8SwJ0SLJXg
+	r3PEO6H+2tMC7QKpOef0GLMh0IopxCRJT5+ohlkB38uDA1ySDeAku44FQlD3Ort0wp0q5kWPZEu
+	dVIRqS+07S0r50LXRPuoA6P5JrlB6sA4Twj/Fx0rnfvIQbjDBAsyehqpvHZT3WRdKGIIYyZhdow
+	pe8dwYK4tEEYFXdH8WHJNoV0i5knOnA6ggaFMcgFXWmZR/DPvI03AgYPjDupt3m1HoOJyx6GZhL
+	dIgw039hn8Ejx3IAsGOe1I7FCeyuO8QpSCCP5XCr8C0iru+26SIqAXDm0yHVXZMiw8+Bft4MKoA
+	LdFue5NyiXjfC4wd0p1vlNPiKtkJypscYFCutVNmOoXzqcTMtrmVW44FWBqE6zl1rv4D1VFUFAF
+	CTVI2l6czm/Zf5bAsGeG20ZR3Wtap/I0z+G9S+G02mU=
+X-Received: by 2002:a05:7300:72c3:b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38a99c8bdbfmr10463634eec.0.1797872345572;
+        Mon, 21 Dec 2026 08:59:05 -0800 (PST)
+Received: from 9d4d863af3b0 ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300527sm27889979eec.6.2026.12.21.08.59.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:59:05 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,214 +89,62 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
-
-[ Upstream commit 3e8d4c1f0354b759557c782f35eb410fc442fef0 ]
-
-When kvm_s390_gisa_disable() runs, it sets gi->origin to NULL. In
-several place there are checks for NULL, but only at the beginning, and
-no other locking exists to prevent the pointer from becoming NULL and
-being dereferenced later on.
-
-Read gi->origin only once at the beginning, and use the cached value
-throughout the functions. This prevents the NULL pointer dereference.
-The memory pointed to by the cached pointer will not be freed anyway.
-
-Opportunistically fix a minor case of UB in get_top_gisa_isc().
-
-Fixes: ee6a569d3bf6 ("KVM: s390: pv: make use of ultravisor AIV support")
+Subject: 
+ =?utf-8?b?W1JFR1JFU1NJT05dIHN0YWJsZS1yYy9saW51eC02LjYueTogKGJ1aWxkKWltcGxp?=
+ =?utf-8?b?Y2l0IGRlY2xhcmF0aW9uIG9mIGZ1bmN0aW9uIOKAmGlzX3NpZ25lZF9pbW0xNA==?=
+ =?utf-8?b?4oCZOyBkaWQgeW91IG1lYW4g4oCYaS4uLg==?=
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci-results@groups.io
 Cc: stable@vger.kernel.org
-Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reply-To: kernelci@lists.linux.dev
+Date: Mon, 21 Dec 2026 16:59:05 -0000
+Message-ID: <179787234430.587261.15330350814110350230@kernelci.org>
+
+Cc from: regression/stable-rc.yaml
+
+New build issue found on stable-rc/linux-6.6.y:
+
 ---
- arch/s390/kvm/interrupt.c | 52 +++++++++++++++++++++++----------------
- 1 file changed, 31 insertions(+), 21 deletions(-)
+implicit declaration of function ‘is_signed_imm14’; did you mean ‘is_signed_imm12’? [-Wimplicit-function-declaration] in arch/loongarch/net/bpf_jit.o (arch/loongarch/net/bpf_jit.c) [logspec:kbuild,kbuild.compiler.error]
+---
 
-diff --git a/arch/s390/kvm/interrupt.c b/arch/s390/kvm/interrupt.c
-index d1cc7847e164d..056365a612f8e 100644
---- a/arch/s390/kvm/interrupt.c
-+++ b/arch/s390/kvm/interrupt.c
-@@ -281,17 +281,21 @@ static inline void gisa_clear_ipm(struct kvm_s390_gisa *gisa)
-  */
- static inline u8 gisa_get_ipm_or_restore_iam(struct kvm_s390_gisa_interrupt *gi)
- {
-+	struct kvm_s390_gisa *origin;
- 	u8 pending_mask, alert_mask;
- 	u64 word, _word;
- 
--	word = READ_ONCE(gi->origin->u64.word[0]);
-+	origin = READ_ONCE(gi->origin);
-+	if (!origin)
-+		return 0;
-+	word = READ_ONCE(origin->u64.word[0]);
- 	do {
- 		alert_mask = READ_ONCE(gi->alert.mask);
- 		pending_mask = (u8)(word >> 24) & alert_mask;
- 		if (pending_mask)
- 			return pending_mask;
- 		_word = (word & ~0xffUL) | alert_mask;
--	} while (!try_cmpxchg(&gi->origin->u64.word[0], &word, _word));
-+	} while (!try_cmpxchg(&origin->u64.word[0], &word, _word));
- 
- 	return 0;
- }
-@@ -1162,6 +1166,7 @@ static int __must_check __deliver_io(struct kvm_vcpu *vcpu,
- 	struct kvm_s390_float_interrupt *fi;
- 	struct kvm_s390_gisa_interrupt *gi = &vcpu->kvm->arch.gisa_int;
- 	struct kvm_s390_interrupt_info *inti = NULL;
-+	struct kvm_s390_gisa *origin;
- 	struct kvm_s390_io_info io;
- 	u32 isc;
- 	int rc = 0;
-@@ -1203,7 +1208,8 @@ static int __must_check __deliver_io(struct kvm_vcpu *vcpu,
- 		goto out;
- 	}
- 
--	if (gi->origin && gisa_tac_ipm_gisc(gi->origin, isc)) {
-+	origin = READ_ONCE(gi->origin);
-+	if (origin && gisa_tac_ipm_gisc(origin, isc)) {
- 		/*
- 		 * in case an adapter interrupt was not delivered
- 		 * in SIE context KVM will handle the delivery
-@@ -1307,7 +1313,7 @@ int kvm_s390_handle_wait(struct kvm_vcpu *vcpu)
- 		return -EOPNOTSUPP; /* disabled wait */
- 	}
- 
--	if (gi->origin &&
-+	if (READ_ONCE(gi->origin) &&
- 	    (gisa_get_ipm_or_restore_iam(gi) &
- 	     vcpu->arch.sie_block->gcr[6] >> 24))
- 		return 0;
-@@ -1740,25 +1746,23 @@ static struct kvm_s390_interrupt_info *get_top_io_int(struct kvm *kvm,
- 	return inti;
- }
- 
--static int get_top_gisa_isc(struct kvm *kvm, u64 isc_mask, u32 schid)
-+static int get_top_gisa_isc(struct kvm_s390_gisa *origin, u64 isc_mask, u32 schid)
- {
--	struct kvm_s390_gisa_interrupt *gi = &kvm->arch.gisa_int;
- 	unsigned long active_mask;
- 	int isc;
- 
- 	if (schid)
--		goto out;
--	if (!gi->origin)
--		goto out;
-+		return -EINVAL;
-+	if (!origin)
-+		return -EINVAL;
- 
--	active_mask = (isc_mask & gisa_get_ipm(gi->origin) << 24) << 32;
-+	active_mask = (isc_mask & (unsigned long)gisa_get_ipm(origin) << 24) << 32;
- 	while (active_mask) {
- 		isc = __fls(active_mask) ^ (BITS_PER_LONG - 1);
--		if (gisa_tac_ipm_gisc(gi->origin, isc))
-+		if (gisa_tac_ipm_gisc(origin, isc))
- 			return isc;
- 		clear_bit_inv(isc, &active_mask);
- 	}
--out:
- 	return -EINVAL;
- }
- 
-@@ -1779,11 +1783,13 @@ struct kvm_s390_interrupt_info *kvm_s390_get_io_int(struct kvm *kvm,
- {
- 	struct kvm_s390_gisa_interrupt *gi = &kvm->arch.gisa_int;
- 	struct kvm_s390_interrupt_info *inti, *tmp_inti;
-+	struct kvm_s390_gisa *origin;
- 	int isc;
- 
-+	origin = READ_ONCE(gi->origin);
- 	inti = get_top_io_int(kvm, isc_mask, schid);
- 
--	isc = get_top_gisa_isc(kvm, isc_mask, schid);
-+	isc = get_top_gisa_isc(origin, isc_mask, schid);
- 	if (isc < 0)
- 		/* no AI in GISA */
- 		goto out;
-@@ -1795,7 +1801,7 @@ struct kvm_s390_interrupt_info *kvm_s390_get_io_int(struct kvm *kvm,
- 	/* both types of interrupts present */
- 	if (int_word_to_isc(inti->io.io_int_word) <= isc) {
- 		/* classical IO int with higher priority */
--		gisa_set_ipm_gisc(gi->origin, isc);
-+		gisa_set_ipm_gisc(origin, isc);
- 		goto out;
- 	}
- gisa_out:
-@@ -1815,12 +1821,12 @@ struct kvm_s390_interrupt_info *kvm_s390_get_io_int(struct kvm *kvm,
- 			 * interrupt entirely.
- 			 */
- 			kfree(tmp_inti);
--			gisa_set_ipm_gisc(gi->origin, isc);
-+			gisa_set_ipm_gisc(origin, isc);
- 			goto out;
- 		}
- 		inti = tmp_inti;
- 	} else
--		gisa_set_ipm_gisc(gi->origin, isc);
-+		gisa_set_ipm_gisc(origin, isc);
- out:
- 	return inti;
- }
-@@ -1913,6 +1919,7 @@ static int __inject_io(struct kvm *kvm, struct kvm_s390_interrupt_info *inti)
- {
- 	struct kvm_s390_gisa_interrupt *gi = &kvm->arch.gisa_int;
- 	struct kvm_s390_float_interrupt *fi;
-+	struct kvm_s390_gisa *origin;
- 	struct list_head *list;
- 	int isc;
- 
-@@ -1925,9 +1932,10 @@ static int __inject_io(struct kvm *kvm, struct kvm_s390_interrupt_info *inti)
- 	 * This is ok as the code will pick interrupts from both "lists"
- 	 * for delivery.
- 	 */
--	if (gi->origin && inti->type & KVM_S390_INT_IO_AI_MASK) {
-+	origin = READ_ONCE(gi->origin);
-+	if (origin && inti->type & KVM_S390_INT_IO_AI_MASK) {
- 		VM_EVENT(kvm, 4, "%s isc %1u", "inject: I/O (AI/gisa)", isc);
--		gisa_set_ipm_gisc(gi->origin, isc);
-+		gisa_set_ipm_gisc(origin, isc);
- 		kfree(inti);
- 		return 0;
- 	}
-@@ -2263,6 +2271,7 @@ static int get_all_floating_irqs(struct kvm *kvm, u8 __user *usrbuf, u64 len)
- 	struct kvm_s390_gisa_interrupt *gi = &kvm->arch.gisa_int;
- 	struct kvm_s390_interrupt_info *inti;
- 	struct kvm_s390_float_interrupt *fi;
-+	struct kvm_s390_gisa *origin;
- 	struct kvm_s390_irq *buf;
- 	struct kvm_s390_irq *irq;
- 	int max_irqs;
-@@ -2284,14 +2293,15 @@ static int get_all_floating_irqs(struct kvm *kvm, u8 __user *usrbuf, u64 len)
- 
- 	max_irqs = len / sizeof(struct kvm_s390_irq);
- 
--	if (gi->origin && gisa_get_ipm(gi->origin)) {
-+	origin = READ_ONCE(gi->origin);
-+	if (origin && gisa_get_ipm(origin)) {
- 		for (i = 0; i <= MAX_ISC; i++) {
- 			if (n == max_irqs) {
- 				/* signal userspace to try again */
- 				ret = -ENOMEM;
- 				goto out_nolock;
- 			}
--			if (gisa_test_ipm_gisc(gi->origin, i)) {
-+			if (gisa_test_ipm_gisc(origin, i)) {
- 				irq = (struct kvm_s390_irq *) &buf[n];
- 				irq->type = KVM_S390_INT_IO(1, 0, 0, 0);
- 				irq->u.io.io_int_word = isc_to_int_word(i);
-@@ -3239,7 +3249,7 @@ void kvm_s390_gisa_destroy(struct kvm *kvm)
- 	if (gisa_set_iam(gi->origin, gi->alert.mask))
- 		process_gib_alert_list();
- 	hrtimer_cancel(&gi->timer);
--	gi->origin = NULL;
-+	WRITE_ONCE(gi->origin, NULL);
- 	VM_EVENT(kvm, 3, "gisa 0x%p destroyed", gisa);
- }
- 
--- 
-2.53.0
+Log excerpt:
+=====================================================
+/tmp/kci/linux/arch/loongarch/net/bpf_jit.c:915:36: error: implicit declaration of function ‘is_signed_imm14’; did you mean ‘is_signed_imm12’? [-Wimplicit-function-declaration]
+  915 |                         } else if (is_signed_imm14(off)) {
+      |                                    ^~~~~~~~~~~~~~~
+      |                                    is_signed_imm12
 
+=====================================================
+
+When fixing this issue, please attribute this report according to the
+patch submission rules:
+
+Reported-by: kernelci.org bot <bot@kernelci.org>
+
+For complete logs and details about the environment used, see the issue
+on the KernelCI dashboard:
+
+- dashboard: https://d.kernelci.org/i/maestro:e004fd0f4cdc91cb05e47c4d1c35dc558a4e8a17
+- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+- commit HEAD:  a6d57f8f6c3992ee0ae71658f9a5e2311bd40410
+
+# Builds where the incident occurred:
+
+## defconfig on (loongarch):
+- compiler: gcc-14
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b29376cc296ef0aaa8855f3
+
+## defconfig on (loongarch):
+- compiler: gcc-15
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b293771c296ef0aaa8855f6
+
+#kernelci issue maestro:e004fd0f4cdc91cb05e47c4d1c35dc558a4e8a17
+
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
