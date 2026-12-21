@@ -1,60 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873884;
-	b=QG+AaH2AdQVfPBSUbBpLCzyMpwL8g8EFcaK5qTIYGpBnRZvItmDUofbwvUJ6CFP6FmYR
-	 S0gHBrxaz/rboBQ08AgbFWuGsd0KsmgnmeD1pEUgF+lrhDzHUeaNPDG8EV0dhAcjiKw1N
-	 IZJszlta1sKsGBNkGpuvVbd+h/eWeFrIrMSfVtR7damPoBYSyICIRRwopBeRMRmLpWn89
-	 uzY1cHtQJ/a/VsmdR7fDzReEQWBgmHbyxBYTMziLcWLiBEQKPLOfgiTyPgmvQC22/Ha3/
-	 GlLv+z4oyr9mtN/2g7tIkeoHUidS8X1c816QMr+EqGCMzlky+aKaCPopQB6XNzPnstQ==
+	t=1797873894;
+	b=WmSlEZV+TXLfzaRKwh9y0O5/dVYs5AwoAon0TNDX4SLTimpZ3Z3MczddssEMi4K0noc+
+	 sI4QQcBjalpCCkCgpoTToxmtDIy+TcFuuK4B2IdzGiegdzuW8RpZFyhnAZi22S4YxT6jB
+	 wfFNs/EsEHGd5eUk5UXHyffN3HMM8RsMt56PAMyncMuJOzFCMgTZZGzhhpMug/KG8Pnka
+	 Uyqh8m27yJ2bV70DwCtwSHg/wQ9CVqzJ7LHpGi4prmCcp/zY2cqYZXE6C+VZNv/ieuPNH
+	 6G55IbShj0z1TVtqChaDFhenF6/gE+mHuHPn15TsZNoNcQ1zl929O3B47Ggnx/Lr/4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873894;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=k23sVnxj2WJbDnjKoW1qYIWB3zxyPwrQiC63UaikgoA=;
-	b=guWsGYekSzfMN9ic84QtP6iaLZn4lu1X1vZSnPwAwjt64ARQEnr4nU9W1ye8yTmMPm2y
-	 fOHFW6ymtjr98XEvVRxRxYg+1AW2N6z87Srh+5iZFNZZWpEnDiCbLmMy8JgbwSwmchdRv
-	 XbpG70Hh1v59PgSbcnHnxgxSDNIyutnGUx7ef5ujrLt+gI7EQ4WU4xZm84lyyHZBSSo/c
-	 aaQEcUChpKplTswZ69pqxdQfVir+hk39APo9bJ87aBAe/Ss7/VtsqrutzDBTKegbYHuzA
-	 VCLDjSNv48fImJm/s3zATXCWZ2nDiRqAbWB6YzPpqHO6BfUNb4dep4cbPVGLT3HKHgA==
+	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
+	b=X9SOoaxZmJXj/e+PYUXUEzgwXVsuRi4IzPsJ0pGMLnWNxEFNxgpSBdZ5U9U2LyZ3844D
+	 bErGSH2spVmPWxa++ufBLm4tsj4lQkZQ31hUfCg+FNI8J/qK/yK1E61By3jPJNnHN0UBN
+	 7Trl65GmtVkwjyey6bY1mKfeFIruZ1aafjdZeYE0ZDoyhl5/GAotJyPC36hhX8le3m/sv
+	 LeiqyfPQnE01ljH+eUPSupJrDW/xqC7fYEFBu7PKOLBZB5d0q1JAxgf8+jjgV8uXYVgx8
+	 gkR0MDEUW21gBavsNOq5ScNDL0WEckuswfxEHP4EoEcYkK3RMaiQFfj2TXnzNxNmC2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4xuP4YW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dS6SvLxd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15DE56073503;
-	Mon, 21 Dec 2026 17:24:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8097D60C857D;
+	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4xuP4YW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D551F000D9;
-	Mon, 21 Dec 2026 17:24:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dS6SvLxd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A10781F000DA;
+	Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873883;
-	bh=k23sVnxj2WJbDnjKoW1qYIWB3zxyPwrQiC63UaikgoA=;
+	s=k20260515; t=1797873894;
+	bh=dX0cikQve1+Y52M+h8DSvxZgB5kR1wmOMSvly+wEwXY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d4xuP4YWMVaFzZF1NDC4BoiS3uVFXCuIc4Jfc7dEoLbUb1v5gboNDLlYHZgOI2EIj
-	 6saM9iq1FplRC3mdjA5Ay5sVLP1UGaYbyiStz/Tl83eSDlnpqfguziZlk815m5wBOT
-	 PepJ31UlQ3tNtHKOA00zU/r/bmlch4zRbo2FAzW7nbcYZU97CtopvPa3vqGM/VElpJ
-	 xwjPnSsmSc81ZvVNvvtLdfMCiQcikTwEkhNuar4D2idFIOXfe3Usp7vK4cQisl4fhV
-	 po09GDii0b6gQH3OX5qYeOR+UKP3ja3mUerapuQskOXrZzoe+G0K/BHMYKkO/EaEwJ
-	 RzlDcZBTWHVng==
+	b=dS6SvLxdZwP5YpmegqaP3XFD9N6IhjxS34WG5NCWUfxFA/NPXt4IiZqqRCaYjZ8Bn
+	 uOuRVHXat3KbV5rCmWNTwID5jmaMCXwQZSstjdkfmDOIuU5K4h1cGGSdQCqd2lMD29
+	 jykwjxT80ql9c91VWuavVSWqpGtQnH7SI678AxvhGFiimlfmHUA88R64OsGc4Z8tGA
+	 0Z5jexOC0HjBmsS26XYOOu7WOqx6mzufJziNtw2//hW6AMDvjS+UxhyRzC5Pve5iV6
+	 jNrzIL/jPrCn6u2Ud7LYtBAr6I9vQte2G91hTkf7MyuVz+o9EHyex+bILQPuWWq2HO
+	 jC4/3gqbu83bw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Richard Guy Briggs <rgb@redhat.com>,
-	Roman Dolgikh <rmd4work@mail.ru>,
-	Ricardo Robaina <rrobaina@redhat.com>,
-	Bradley Morgan <include@grrlz.net>,
-	Paul Moore <paul@paul-moore.com>,
+Cc: Sven Eckelmann <sven@narfation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	eparis@redhat.com,
-	audit@vger.kernel.org,
+	mareklindner@neomailbox.ch,
+	sw@simonwunderlich.de,
+	a@unstable.cc,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	b.a.t.m.a.n@lists.open-mesh.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] audit: free proctitle in context so it can be re-set by fork on exec_binprm
-Date: Mon, 21 Dec 2026 11:54:47 -0500
-Message-ID: <20261221171316.1184659-372-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] batman-adv: tt: remove only the entry which was looked up from the hash
+Date: Mon, 21 Dec 2026 11:54:52 -0500
+Message-ID: <20261221171316.1184659-377-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,338 +76,435 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Richard Guy Briggs <rgb@redhat.com>
+From: Sven Eckelmann <sven@narfation.org>
 
-[ Upstream commit b09cfc161840ad3544812ad17537b4dc0e40506e ]
+[ Upstream commit bbfb0d2cf03538d3db0580849720bc5fe773d515 ]
 
-Between the actual process startup (fork systemd) and the executable file
-replacement (exec), systemd sets a temporary file name (executable file
-name in parentheses). If an auditable system call occurs at this point,
-the audit context will latch the temporary process name into the cache.
-This name will not change again. The patch clears proctitle into the
-audit cache when the exec call is made, allowing the new process name to
-be latched.
+batadv_hash_remove() searches a bucket with a compare callback and unlinks
+the first matching entry. batadv_compare_tt() matches any entry for the
+same MAC address and VLAN, not the object which was passed in, and the
+callers in batadv_tt_local_remove() and batadv_tt_global_free() are not
+serialized against the rest of the translation table in any way.
 
-Suggested-by: Roman Dolgikh <rmd4work@mail.ru>
-Link: https://github.com/linux-audit/audit-kernel/issues/170
-Signed-off-by: Richard Guy Briggs <rgb@redhat.com>
-Reviewed-by: Ricardo Robaina <rrobaina@redhat.com>
-Reviewed-by: Bradley Morgan <include@grrlz.net>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+So when the looked up entry was already unlinked by another context and a
+new entry for the same client was added in the meantime, these two
+functions unlink that new entry instead.
+
+Add batadv_compare_tt_entry(), which matches the very object which is
+searched for, and use it for both removals. Nothing is unlinked when the
+entry is gone already, batadv_hash_remove() then simply returns NULL and
+only the reference of the calling context is dropped.
+
+As a side effect the returned hlist_node can no longer belong to a
+different object, so both functions can operate on the entry they were
+given.
+
+Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The proctitle cache in this 7.3.6 tree is never dropped on exec, so a
-cmdline sampled between fork and exec stays in every later audit record
-for that task. The two-line fix belongs in this tree.
+The whole-tree mainline search timed out with no data. A narrower lookup
+of `net/batman-adv/translation-table.c` had already found the commit, so
+the timeout does not change the result.
+
+The buggy translation-table removal path is still present in this 7.3.6
+tree, and the mainline fix applies cleanly. It stops a live client entry
+from being unlinked when an older lookup races with a replacement.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** [audit] [free] proctitle in the per-task audit context on
-exec so a later record can sample the new cmdline.
+**Step 1.1:** Record: [batman-adv: tt] [remove] [unlink only the
+translation-table object that was looked up, instead of any entry with
+the same MAC and VLAN]
 
-**Step 1.2:** Tags on `b09cfc161840` ("audit: free proctitle in context
-so it can be re-set by fork on exec_binprm"):
-- Suggested-by: Roman Dolgikh <rmd4work@mail.ru>
-- Link: https://github.com/linux-audit/audit-kernel/issues/170
-- Signed-off-by: Richard Guy Briggs <rgb@redhat.com>
-- Reviewed-by: Ricardo Robaina <rrobaina@redhat.com>
-- Reviewed-by: Bradley Morgan <include@grrlz.net>
-- Signed-off-by: Paul Moore <paul@paul-moore.com> (audit maintainer)
-- No Fixes: tag and no Cc: stable. That is expected for a commit in this
-  review queue, not a reason to reject it.
+**Step 1.2:** The message as given has one tag: `Signed-off-by: Sven
+Eckelmann <sven@narfation.org>`. Sven Eckelmann is a batman-adv
+maintainer (`MAINTAINERS`). There is no `Reported-by:`, `Tested-by:`,
+`Reviewed-by:`, `Link:`, or `Cc: stable` in that text. The same change
+in mainline is `bbfb0d2cf035` ("batman-adv: tt: remove only the entry
+which was looked up from the hash", authored and committed 2026-08-30).
+The out-of-tree batman-adv.git copy (`742a0e3573e5`) adds `Fixes:
+af912d77181f ("batman-adv: protect tt_local_entry from concurrent delete
+events")`. That standalone hash is this tree's `ef72706a0543`, which is
+an ancestor of `HEAD`.
 
-**Step 1.3:** systemd, between fork and exec, installs a temporary
-cmdline (the executable name in parentheses). If any auditable syscall
-runs in that window, `audit_log_proctitle()` stores that string in
-`context->proctitle` and never replaces it. Symptom: `AUDIT_PROCTITLE`
-stays on the temporary name for the rest of the task, while `comm=` and
-`exe=` already show the real binary. Issue #170 shows this on
-NetworkManager (`proctitle=(kManager)` with
-`exe=/usr/sbin/NetworkManager`), systemd-hostnamed, and syslog-ng. The
-reporter's own patch, tested on their 6.1 kernel, changed the post-exec
-record to `proctitle=/usr/sbin/NetworkManager --no-daemon`.
+**Step 1.3:** Record: `batadv_hash_remove()` unlinks the first bucket
+entry for which the compare callback returns true. `batadv_compare_tt()`
+matches MAC plus VLAN, so a lookup that has already lost the race
+unlinks a newer entry for the same client. Symptom: that newer entry
+disappears from the local or global translation table. Root cause:
+`batadv_tt_local_remove()` and `batadv_tt_global_free()` are not
+serialized with the rest of the table between lookup and removal.
 
-**Step 1.4:** Not a hidden bug fix. The subject and body describe a
-real, user-visible audit-record bug.
+**Step 1.4:** Record: This is an explicit race fix. The subject is a
+removal of the wrong object, and the body describes the interleaving.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** One file, `kernel/auditsc.c`, +2 lines. Function modified:
-`__audit_bprm()`. Single-file surgical fix.
+**Step 2.1:** Record: `net/batman-adv/translation-table.c`, +26/−12. New
+static helper `batadv_compare_tt_entry()`. Modified functions:
+`batadv_tt_global_free()`, `batadv_tt_local_remove()`. Single-file,
+surgical.
 
-**Step 2.2:** Before, `__audit_bprm()` only set `context->type =
-AUDIT_EXECVE` and `context->execve.argc`. After, it first calls
-`audit_proctitle_free(context)`, which `kfree`s the cached string, sets
-`value` to NULL, and sets `len` to 0. The next `audit_log_proctitle()`
-sees an empty cache and calls `get_cmdline()`. This runs on the
-successful-exec path, not on an error path.
+**Step 2.2:** Record:
+- Compare helper: `batadv_compare_tt()` stays key-based (MAC and VLAN)
+  for inserts and lookups. The new helper returns true only when `node
+  == &tt->hash_entry`.
+- `batadv_tt_global_free()`: removal uses the identity compare. On
+  success it drops the hash reference on the object it was given. If
+  that object is already gone, it returns without dropping another
+  reference.
+- `batadv_tt_local_remove()`: same identity removal for the immediate
+  purge of a `BATADV_TT_CLIENT_NEW` entry. The lookup reference is still
+  dropped on the `out` path.
 
-**Step 2.3:** Logic/correctness bug in a cache that outlives the data it
-describes. `audit_reset_context()` does not free `proctitle`. Only
-`audit_free_context()` does, and that runs at task exit.
-`audit_log_proctitle()` fills the cache once and then reuses it. Exec
-replaces `mm->arg_start`/`mm->arg_end` (ELF: `setup_arg_pages()` then
-`create_elf_tables()`) but leaves the cache. The helper is NULL-safe
-(`kfree(NULL)`), and it NULLs the pointer, so the later free in
-`audit_free_context()` cannot double-free.
+**Step 2.3:** Record: Race / logic fix. Key compare during a non-atomic
+lookup-then-remove unlinks a successor object. Identity compare makes
+`batadv_hash_remove()` a no-op when the looked-up object is already
+unlinked. `batadv_hash_add()` still uses `batadv_compare_tt()`, so
+duplicate MAC/VLAN inserts stay rejected.
 
-**Step 2.4:** Obviously correct and minimal. `__audit_bprm()` is only
-reached from `audit_bprm()` when `audit_dummy_context()` is false, so
-`context` is non-NULL and not a dummy. The audit context is per-task.
-`audit_log_proctitle()` copies into the audit buffer and is only called
-from `audit_log_exit()` at syscall exit, which is after `exec_binprm()`
-has called `audit_bprm()`. No new API, no lock, no behavior change
-except resampling the cmdline after a successful exec. Regression risk
-is very low: one extra `get_cmdline()` per successful exec when auditing
-is on, which is what the cache was avoiding at the cost of staying
-stale.
+**Step 2.4:** Record: The change is obviously correct for this tree.
+`hash_entry` is embedded in `struct batadv_tt_common_entry`
+(`net/batman-adv/types.h`). The caller holds a kref, so the pointer is
+stable. A successful remove still drops exactly the hash reference; the
+caller's lookup reference is dropped by `batadv_tt_global_del()`,
+`batadv_tt_local_add()`, and the `out` label of
+`batadv_tt_local_remove()`. `batadv_tt_local_entry_put(NULL)` is already
+safe. No new lock, so no new deadlock. `git apply --check` succeeds
+(hunk offsets only).
 
 ## Phase 3: Git history
 
-**Step 3.1:** `git blame` on `__audit_bprm()`: the function body dates
-to `d9cfea91e97d5` (Richard Guy Briggs, 2013) and `cdfb6b341f0f2`
-(2018). `audit_proctitle_free()` was added in `3f1c82502c299` (William
-Roberts, 2014, "audit: Audit proc/<pid>/cmdline aka proctitle"). The
-lifetime bug was introduced by `c3f3ea8af44d0` (2022-08-26, "audit: free
-audit_proctitle only on task exit"), which removed
-`audit_proctitle_free()` from `audit_reset_context()` and left it only
-in `audit_free_context()`. That commit's own message says the cache
-exists to avoid regenerating the string. It is a performance cache, not
-a security latch.
+**Step 3.1:** Record: `git blame` places the key-based
+`batadv_hash_remove()` calls in `f131a56880d1` (global, 2019-02-23) and
+`3d65b9accab4` / `ef72706a0543` (local, 2019 and 2015).
+`batadv_compare_tt()` has matched MAC and VLAN since 2011–2015. Both
+2019 commits are ancestors of `HEAD`.
 
-**Step 3.2:** No Fixes: tag. The introducing commit `c3f3ea8af44d0` is
-an ancestor of HEAD. `git log --oneline --grep=proctitle --
-kernel/auditsc.c` shows no later fix of this cache in this tree.
+**Step 3.2:** Record: Those 2019 commits already describe this window.
+`f131a56880d1` says `batadv_tt_global_free()` is not protected against
+another modification between search and `batadv_hash_remove()`, so the
+removed object may not be the needle, and putting the needle underflows
+the refcount (`Reported-by: Martin Weinelt <martin@linuxlounge.net>`,
+"refcount_t: underflow; use-after-free"). They fixed the underflow by
+putting whichever object was actually unlinked. They left the key
+compare in place, so the successor entry is still unlinked. This commit
+closes that remaining hole.
 
-**Step 3.3:** Recent `kernel/auditsc.c` history is unrelated audit/LSM
-work. This fix is standalone. Upstream submission was a single patch
-(v2, then v3), not a multi-patch series. The "1/5" label on the audit-
-tree merge is just pull order next to unrelated audit commits.
+**Step 3.3:** Record: Recent history of this file in 7.3.6 includes
+later TT fixes (`326bea8dbc9d` and neighbors, dated 2026-11-17) stacked
+on code that still has the 2019 remove path. `git log --grep` for this
+subject and for `compare_tt_entry` under `net/batman-adv/` is empty.
+Standalone fix; not a "patch X/Y" series. Mainline later refactors the
+same functions (2026-08-30 extracts and 2026-09 lock-ordering cleanups).
+Those refactors are not in this tree and are not prerequisites: the pre-
+refactor functions here match the patch.
 
-**Step 3.4:** Richard Guy Briggs is a long-time audit contributor (he
-also wrote `c3f3ea8af44d0`). Paul Moore, the audit maintainer, committed
-it.
+**Step 3.4:** Record: Sven Eckelmann is a listed batman-adv maintainer
+and the author of the 2019 refcount fixes and of the TT fixes already in
+this tree.
 
-**Step 3.5:** No prerequisite. `audit_proctitle_free()` is `static
-inline` in the same file and already used by `audit_free_context()`.
-`git diff cee9395acd804 HEAD -- kernel/auditsc.c` is empty: this file
-has not changed since Linux 7.3-rc1, which is the parent of
-`b09cfc161840`. The fix cherry-picks cleanly.
+**Step 3.5:** Record: Depends only on `batadv_hash_remove()`,
+`batadv_choose_tt()`, and the embedded `hash_entry`. All of those exist
+here. `git merge-base --is-ancestor bbfb0d2cf035 HEAD` fails, so the fix
+itself is absent.
 
 ## Phase 4: Mailing list and external research
 
-**Step 4.1:** `b4 dig -c b09cfc161840` found https://patch.msgid.link/ef
-5bf18a4b3805ec0fe5fb638963ccbdfc01d6fe.1787077711.git.rgb@redhat.com.
-`b4 dig -a` shows v2 (2026-08-06) and v3 (2026-08-18). v3 is what was
-merged. An earlier draft exported `__audit_proctitle_free()` and called
-it from `fs/exec.c`. v2 moved the call into `__audit_bprm()`. v3 reused
-the local `context` pointer instead of calling `audit_context()` twice.
-Paul Moore merged v3 into audit/dev-staging, then audit/dev, and dropped
-a redundant attachment link. No NAKs. He did not add Cc: stable. Bradley
-Morgan replied "LGTM" with Reviewed-by.
+**Step 4.1:** Record: `b4 dig` could not be used because `bbfb0d2cf035`
+is not an object in this repository. lore.kernel.org returned an Anubis
+challenge (403). The commit text was taken from mainline cgit and from
+git.open-mesh.org. Mainline log order shows this change immediately
+before unrelated TT refactors, not as a patch that was replaced by a
+later revision.
 
-**Step 4.2:** `b4 dig -w` recipients: linux-audit, LKML, linux-fsdevel,
-audit@vger.kernel.org, Paul Moore, Eric Paris, Steve Grubb, Roman
-Dolgikh, Ricardo Robaina. The maintainer was on the patch and applied
-it.
+**Step 4.2:** Record: Mainline committer is Sven Eckelmann.
+`MAINTAINERS` lists Marek Lindner, Simon Wunderlich, Antonio Quartulli,
+and Sven Eckelmann, with the list `b.a.t.m.a.n@lists.open-mesh.org`.
+Reviewer mail on lore was not retrieved.
 
-**Step 4.3:** Issue #170, opened 2025-06-04 by rmd4ctf, labeled "bug" by
-Paul Moore. Real audit logs from a running system. The reporter traced
-`prctl(PR_SET_NAME, "(yslog-ng)")` in the systemd child, then
-`do_execveat_common` of `/usr/sbin/syslog-ng`, and showed that an
-audited syscall in between latches the temporary name. Their tested fix
-on 6.1 produced the correct post-exec proctitle, including arguments.
+**Step 4.3:** Record: No new bug-report URL on this commit. The same
+window was user-reported in 2019 as a refcount underflow
+(`f131a56880d1`).
 
-**Step 4.4:** Standalone. The other commits in that audit pull
-(capability storage, filter accounting, skb length, `unlikely` hints) do
-not touch this path.
+**Step 4.4:** Record: In mainline this commit stands alone. Follow-up
+refactor commits are not required for the identity compare.
 
-**Step 4.5:** No stable-list discussion found for this subject. Nothing
-on record says it was rejected for stable.
+**Step 4.5:** Record: No stable-list discussion was retrieved. The
+mainline message has no `Cc: stable` line. That absence is not treated
+as a negative signal.
 
 ## Phase 5: Code semantic analysis
 
-**Step 5.1:** Modified function: `__audit_bprm()`. Helper used:
-`audit_proctitle_free()`. Consumer of the cache:
-`audit_log_proctitle()`.
+**Step 5.1:** Record: `batadv_compare_tt_entry()` added.
+`batadv_tt_global_free()` and `batadv_tt_local_remove()` modified.
 
-**Step 5.2:** Call chain, verified in this tree:
-- `exec_binprm()` (`fs/exec.c`) calls `audit_bprm()` only after
-  `search_binary_handler()` returns success.
-- `audit_bprm()` (`include/linux/audit.h`) calls `__audit_bprm()` only
-  when the context is not dummy.
-- `audit_log_proctitle()` has one caller: `audit_log_exit()`, and only
-  when `context->context == AUDIT_CTX_SYSCALL`.
-- `audit_log_exit()` runs from `__audit_syscall_exit()` / the uring exit
-  path's syscall side, at syscall exit, after exec has installed the new
-  mm.
+**Step 5.2:** Record:
+- `batadv_tt_global_free()` is called from `batadv_tt_local_add()` (roam
+  canceled) and from `batadv_tt_global_del()` (last originator gone, or
+  client roamed to this node).
+- `batadv_tt_local_add()` is the mesh transmit path (`batadv` xmit in
+  `mesh-interface.c`), plus VLAN and MAC-address updates.
+- `batadv_tt_global_del()` runs from `_batadv_tt_update_changes()`,
+  which applies TT changes from OGMs and full-table responses.
+- `batadv_tt_local_remove()` is also called from
+  `batadv_tt_global_add()`, multicast listener retract, MAC address
+  change, and VLAN teardown.
 
-**Step 5.3:** `audit_proctitle_free()` only `kfree`s and clears the two
-fields. `audit_log_proctitle()` then `kmalloc`s and `get_cmdline()`,
-which reads `mm->arg_start`/`arg_end` under `mm->arg_lock`. Those are
-set by `setup_arg_pages()` and `create_elf_tables()` before the binfmt
-handler returns, so the resample sees the new image.
+**Step 5.3:** Record: Removal takes the per-bucket `spin_lock_bh` inside
+`batadv_hash_remove()` (`net/batman-adv/hash.h`) and then
+`hlist_del_rcu()`. The lookup uses `rcu_read_lock()` plus
+`kref_get_unless_zero()`. Release is `kfree_rcu()`. Concurrent unlinkers
+that do not go through these two functions hold the same bucket lock
+only for their own `hlist_del_rcu()`: `batadv_tt_global_purge()` from
+the delayed `batadv_tt_purge` worker, `batadv_tt_global_del_orig()`, and
+the table-free paths.
 
-**Step 5.4:** Reachable from `execve`/`execveat` whenever syscall
-auditing is enabled. systemd enables audit on typical distro systems
-(the comment on `audit_uring_entry()` in this tree says so). A fresh
-`fork` gets a zeroed context from `audit_alloc()` → `kzalloc_obj()`, so
-a child that execs with no audited syscall in between is unaffected. The
-broken path is any audited syscall in the same task before exec.
-systemd's child does that on purpose (mounts, `prctl`, and so on) before
-exec. The same task that later serves requests keeps the stale cache
-until exit.
+**Step 5.4:** Record: Reachable from ordinary mesh traffic and from the
+periodic TT worker. No single lock is held from
+`batadv_tt_global_hash_find()` / `batadv_tt_local_hash_find()` until
+`batadv_hash_remove()`. `tt.commit_lock` covers commit of the changelog,
+not these removals. After the looked-up object is unlinked,
+`batadv_hash_add()` accepts a new object for that MAC and VLAN because
+its compare no longer sees the old one. The stale
+`batadv_hash_remove(batadv_compare_tt)` then unlinks that new object.
 
-**Step 5.5:** No sibling copy of this cache. `comm` and `exe` are read
-live at log time. Only proctitle is cached for the life of the task.
+**Step 5.5:** Record: The only `batadv_hash_remove()` callers in
+`translation-table.c` are these two. Other `batadv_compare_tt()` uses
+are inserts, where key matching is the intended duplicate check. Bridge-
+loop-avoidance has its own hash and is untouched.
 
 ## Phase 6: This tree
 
-**Step 6.1:** `git describe HEAD` is `v7.3.6` (`Makefile`: VERSION 7,
-PATCHLEVEL 3, SUBLEVEL 6). `__audit_bprm()` in this checkout does not
-call `audit_proctitle_free()`. `b09cfc161840` is in the object store and
-is **not** an ancestor of HEAD. Its parent is `cee9395acd804` ("Linux
-7.3-rc1"), which **is** an ancestor. The bug introduced by
-`c3f3ea8af44d0` (2022) is present here.
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION 7`,
+`PATCHLEVEL 3`, `SUBLEVEL 6`). `batadv_compare_tt_entry()` is absent.
+Both remove sites still pass `batadv_compare_tt`. The bug has been in
+this lineage since the 2019 refcount fixes.
 
-**Step 6.2:** `kernel/auditsc.c` is identical between 7.3-rc1 and 7.3.6.
-Clean apply, no context adjustment.
+**Step 6.2:** Record: Clean apply. `git apply --check` succeeded; hunk 2
+offset −3, hunk 3 offset +22. The functions still have the pre-refactor
+shape this diff was written against.
 
-**Step 6.3:** No other proctitle-refresh fix in this tree's history for
-this file.
+**Step 6.3:** Record: No other commit in this tree's `net/batman-adv/`
+history fixes this wrong-object unlink. The 2019 commits fixed only the
+refcount side of the same race.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** `kernel/auditsc.c` is the syscall-audit subsystem.
-Criticality: IMPORTANT. It does not run on every machine, but it is the
-security audit trail on enterprise and distro kernels, and a wrong
-cmdline is a wrong security record.
+**Step 7.1:** Record: `net/batman-adv/`, `CONFIG_BATMAN_ADV`. Important
+for mesh users, peripheral for everyone else.
 
-**Step 7.2:** The file is actively maintained (audit and LSM changes
-through 2026). The buggy cache behavior has been in place since 2022,
-not added after 7.3 branched.
+**Step 7.2:** Record: Active. This file has maintainer fixes through
+2026-11-17 in this tree, and the same subsystem continued in mainline
+after 7.3 branched.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Config-specific (`CONFIG_AUDIT` / syscall auditing) and
-then common: every systemd-started service that hits an audit rule
-between fork and exec, plus any process that is audited and then execs
-in the same task. That is normal service startup, not a rare error path.
+**Step 8.1:** Record: Users of batman-adv meshes. The translation table
+is the client forwarding database.
 
-**Step 8.2:** Trigger is ordinary service start, not a crafted race.
-Unprivileged users do not have to do anything special. The window is the
-systemd child setup, which routinely issues audited calls such as
-`mount`. Once latched, the bad proctitle is logged on every later
-audited syscall of that process.
+**Step 8.2:** Record: Normal mesh operation. A global entry is looked
+up, then a purge or `batadv_tt_global_del_orig()` unlinks it, then a TT
+add inserts a replacement, then `batadv_tt_global_free()` removes the
+replacement. The local immediate-purge path does the same for
+`BATADV_TT_CLIENT_NEW` entries while `batadv_tt_local_add()` runs from
+transmit. The 2019 underflow report shows this window has been hit. It
+is not an unprivileged privilege-escalation primitive; mesh peers and
+local traffic exercise it as part of the protocol.
 
-**Step 8.3:** Failure mode is a permanently wrong `AUDIT_PROCTITLE` (the
-full command line, including arguments). `comm` and `exe` stay correct,
-so the binary path is not lost, but the arguments and the real argv are.
-Severity: HIGH for audit integrity, not a crash or memory corruption.
-Stable rules cover this as a real bug that bothers users and an "oh,
-that's not good" issue: the audit record does not describe the process
-that actually ran.
+**Step 8.3:** Record: The successor entry is removed from the hash and
+its hash reference is dropped. Lookups take a kref and free uses
+`kfree_rcu()`, so this remaining bug is a lost forwarding entry rather
+than another refcount underflow. Effect is client blackholing until a
+later announcement or packet recreates the entry. Severity HIGH for that
+mesh client, not a kernel oops.
 
-**Step 8.4:** Benefit is high for anyone relying on audit logs. Risk is
-very low (2 lines, existing helper, same-task, NULL-safe, file unchanged
-since 7.3-rc1). The reporter already tested the equivalent change and
-the maintainer merged this version.
+**Step 8.4:** Record: Benefit is high for batman-adv users and zero
+elsewhere. Risk is very low: one file, under 40 lines, pointer equality,
+no API or lock-order change, already in mainline since 2026-08-30.
+Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**For:** User-reported and reproduced; maintainer merged it; two
-reviewers signed off; the introducing commit is in this tree; the fix is
-two lines and applies cleanly; it restores the cmdline audit is supposed
-to record, including arguments `comm`/`exe` do not carry; the stale
-value lasts for the life of long-running services.
+**Step 9.1:** For: real race, previously seen as a refcount underflow,
+still able to delete a live TT entry; tiny maintainer fix; present buggy
+code; clean apply; in mainline. Against: optional mesh config;
+consequence is lost connectivity rather than a panic; no `Cc: stable`
+and no new reporter on this specific follow-up; lore review thread not
+retrieved. Unresolved: the lore thread itself.
 
-**Against:** Not a crash, leak, or privilege escalation. `comm` and
-`exe` remain accurate. No Cc: stable on the upstream commit. Those do
-not outweigh a wrong security log on the common systemd startup path,
-given how small and local the fix is.
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Pointer identity is locally
+   verifiable; the change has been in mainline since 2026-08-30.
+2. Fixes a real bug that affects users? PASS. Wrong TT entry removed
+   during roaming, OGM updates, and the purge worker.
+3. Important issue? PASS. Lost mesh forwarding entry ("oh, that's not
+   good"), same window as a reported refcount underflow. Severity HIGH
+   for affected clients.
+4. Small and contained? PASS. +26/−12, one file.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. `git apply --check` succeeded on
+   v7.3.6.
 
-**Unresolved:** No stable-list thread either nominating or rejecting it.
-v1's exact lore message was not in the `b4 dig -a` list (v2 and v3
-were); the earlier three-file draft was only seen on a patch-CI page,
-and it is not what was merged.
+**Step 9.3:** Record: No device-id, quirk, devicetree, build, or
+documentation exception. It qualifies as a bug fix.
 
-Stable-rules checklist:
-1. Obviously correct and tested? **PASS** — maintainer applied v3;
-   reporter tested the same behavior change.
-2. Fixes a real bug that affects users? **PASS** — issue #170, with
-   logs.
-3. Important issue? **PASS** — durable corruption of the audit cmdline
-   field ("oh, that's not good"), not a crash.
-4. Small and contained? **PASS** — +2 lines, one function.
-5. No new features or APIs? **PASS** — the merged patch does not export
-   anything.
-6. Applies to this tree? **PASS** — `auditsc.c` matches the parent of
-   the fix.
-
-Exception category: none. It qualifies as a normal bugfix.
-
-This should be backported to the checked-out 7.3.6 tree.
+**Step 9.4:** Backport it to this tree. The 2019 fixes stopped the
+refcount underflow and left the key compare, so a stale removal still
+deletes the client that replaced the looked-up entry. This tree still
+has that code, and the mainline fix drops only the object the caller
+actually holds.
 
 Verification:
-- [Phase 1] `git show b09cfc161840`: subject, body, Suggested-by, Link
-  to issue #170, two Reviewed-by, Paul Moore's Signed-off-by. No Fixes:,
-  no Cc: stable.
-- [Phase 2] Diff is two lines in `__audit_bprm()` calling
-  `audit_proctitle_free()`. Helper at `kernel/auditsc.c:916` kfree's,
-  NULLs `value`, sets `len` to 0. `audit_reset_context()` does not touch
-  proctitle. `audit_free_context()` does.
-- [Phase 2] `audit_log_proctitle()` (`:1573`) caches only when
-  `proctitle.value` is NULL, via `get_cmdline()`.
-- [Phase 3] `git blame`: cache lifetime changed by `c3f3ea8af44d0`
-  (2022-08-26). `git merge-base --is-ancestor c3f3ea8af44d0 HEAD`
-  succeeded. `3f1c82502c299` is also an ancestor.
-- [Phase 3] `git log --grep=proctitle -- kernel/auditsc.c`: no later
-  refresh fix in this tree.
-- [Phase 4] `b4 dig -c b09cfc161840`: v3 thread at the msgid link above.
-  `b4 dig -a`: v2 then v3, merged version is v3. `b4 dig -w`: Paul Moore
-  and linux-audit were on the submission.
-- [Phase 4] Patchew thread: Bradley Morgan "LGTM"; Paul Moore merged to
-  audit/dev-staging then audit/dev; no NAK.
-- [Phase 4] GitHub issue #170: real logs, reporter's before/after test,
-  label "bug".
-- [Phase 4] Stable-list search for this subject: no relevant hits.
-- [Phase 5] `audit_bprm()` only from `fs/exec.c:1839` after a successful
-  `search_binary_handler()`. `audit_log_proctitle()` only from
-  `audit_log_exit()` at `:1786`. `get_cmdline()` in `mm/util.c` reads
-  `arg_start`/`arg_end`. ELF sets those in `setup_arg_pages()` and
-  `create_elf_tables()` before the handler returns.
-- [Phase 6] `git describe HEAD` = v7.3.6. `__audit_bprm()` at `:2600`
-  has no free. `git merge-base --is-ancestor b09cfc161840 HEAD` failed
-  (not in this tree). Parent `cee9395acd804` is "Linux 7.3-rc1" and is
-  an ancestor. `git diff` of `kernel/auditsc.c` between that parent and
-  HEAD is empty.
-- [Phase 8] Failure mode verified from the issue logs and from the cache
-  lifetime in this tree: wrong `proctitle` for the rest of the task, not
-  an oops.
-- UNVERIFIED: exact v1 lore URL (only v2/v3 came back from `b4 dig -a`).
-  Not used in the decision.
+- [Phase 1] Parsed the given message: subsystem `batman-adv: tt`, action
+  `remove`, only `Signed-off-by: Sven Eckelmann`. No `Reported-by`,
+  `Fixes:`, or `Cc: stable` in that text.
+- [Phase 1] Mainline cgit `bbfb0d2cf03538d3db0580849720bc5fe773d515`
+  matches this diff, including index `88aeefa97db6e..66456a2d45e26`,
+  dated 2026-08-30. Found via the file-scoped log of `translation-
+  table.c`, not the timed-out whole-tree search.
+- [Phase 1] open-mesh `742a0e3573e53034b39491bea416fec22afd4e90` is the
+  same change plus `Fixes: af912d77181f`.
+- [Phase 2] Read `batadv_compare_tt()`, `batadv_tt_global_free()`,
+  `batadv_tt_local_remove()`, and `batadv_hash_remove()` in this tree.
+  Key compare unlinks the first MAC+VLAN match under the bucket lock.
+- [Phase 2] `struct batadv_tt_common_entry` embeds `hash_entry`
+  (`types.h`). Release paths use `kfree_rcu()`.
+- [Phase 2] `git apply --check` succeeded on the current file.
+- [Phase 3] `git blame` on the remove sites: `f131a56880d1`,
+  `3d65b9accab4`, `ef72706a0543`. `git merge-base --is-ancestor`
+  confirms both 2019 commits and `ef72706a0543` are in `HEAD`.
+  `bbfb0d2cf035` is not.
+- [Phase 3] `git show -s f131a56880d1` and `3d65b9accab4`: user-reported
+  refcount underflow when the removed object is not the needle.
+  `Reported-by: Martin Weinelt`.
+- [Phase 3] `git log --oneline -30 -- net/batman-adv/translation-
+  table.c` and `git log --grep` for this subject: fix not present.
+  Author's recent commits are other TT fixes by Sven Eckelmann.
+- [Phase 4] lore fetch blocked by Anubis. `b4 dig` not run: commit
+  object is not local. Commit text verified via kernel.org and open-mesh
+  cgit. Mainline file history lists this commit before later refactors
+  that are absent here.
+- [Phase 4] Whole-repository mainline subject search timed out after 30
+  seconds with 0 bytes. The file-scoped log succeeded and is the source
+  used above.
+- [Phase 5] Callers: `batadv_tt_local_add` from mesh xmit;
+  `batadv_tt_global_del` from `_batadv_tt_update_changes`;
+  `batadv_tt_local_remove` from global add, multicast retract, MAC
+  change, VLAN destroy. Purge worker calls `batadv_tt_global_purge`,
+  which `hlist_del_rcu`s under the bucket lock.
+- [Phase 5] No `commit_lock` or bucket lock held across lookup and
+  `batadv_hash_remove()` in these two functions.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. `batadv_compare_tt_entry`
+  grep: no matches. Blob `HEAD:net/batman-adv/translation-table.c` is
+  `ed8dcb8a66b1`, different from the patch's preimage, but the hunks
+  still apply.
+- [Phase 7] `MAINTAINERS` batman-adv entry lists Sven Eckelmann.
+- [Phase 8] Failure mode verified as unlink plus `batadv_tt_*_entry_put`
+  of the matched object. After 2019 that put matches the unlinked
+  object, so the leftover bug is deletion of the replacement client.
+- UNVERIFIED: lore review comments, `Tested-by`, and any stable-list
+  discussion. Those gaps do not change the code-level result.
 
 **YES**
 
- kernel/auditsc.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/batman-adv/translation-table.c | 38 ++++++++++++++++++++----------
+ 1 file changed, 26 insertions(+), 12 deletions(-)
 
-diff --git a/kernel/auditsc.c b/kernel/auditsc.c
-index 2b9ce0b525111..ee7e53d2cd523 100644
---- a/kernel/auditsc.c
-+++ b/kernel/auditsc.c
-@@ -2601,6 +2601,8 @@ void __audit_bprm(struct linux_binprm *bprm)
- {
- 	struct audit_context *context = audit_context();
- 
-+	/* clear proctitle in audit context to allow replacement */
-+	audit_proctitle_free(context);
- 	context->type = AUDIT_EXECVE;
- 	context->execve.argc = bprm->argc;
+diff --git a/net/batman-adv/translation-table.c b/net/batman-adv/translation-table.c
+index ed8dcb8a66b13..2fd4b7702a999 100644
+--- a/net/batman-adv/translation-table.c
++++ b/net/batman-adv/translation-table.c
+@@ -95,6 +95,26 @@ static bool batadv_compare_tt(const struct hlist_node *node, const void *data2)
+ 	return (tt1->vid == tt2->vid) && batadv_compare_eth(data1, data2);
  }
+ 
++/**
++ * batadv_compare_tt_entry() - check if a hash node is a specific TT entry
++ * @node: the list element pointer of the TT entry stored in the bucket
++ * @data2: pointer to the tt_common_entry which is looked for
++ *
++ * Unlike batadv_compare_tt(), this only matches the very object which is
++ * passed as @data2 and not just any entry for the same TT client. It is meant
++ * for batadv_hash_remove() callers which must not unlink an entry they did not
++ * look up themselves.
++ *
++ * Return: true if @node belongs to @data2, false otherwise
++ */
++static bool batadv_compare_tt_entry(const struct hlist_node *node,
++				    const void *data2)
++{
++	const struct batadv_tt_common_entry *tt = data2;
++
++	return node == &tt->hash_entry;
++}
++
+ /**
+  * batadv_choose_tt() - return the index of the tt entry in the hash table
+  * @data: pointer to the tt_common_entry object to map
+@@ -572,7 +592,6 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
+ 				  struct batadv_tt_global_entry *tt_global,
+ 				  const char *message)
+ {
+-	struct batadv_tt_global_entry *tt_removed_entry;
+ 	struct hlist_node *tt_removed_node;
+ 
+ 	batadv_dbg(BATADV_DBG_TT, bat_priv,
+@@ -580,18 +599,16 @@ static void batadv_tt_global_free(struct batadv_priv *bat_priv,
+ 		   tt_global->common.addr,
+ 		   batadv_print_vid(tt_global->common.vid), message);
+ 
++	/* remove exactly this object when still present in hash */
+ 	tt_removed_node = batadv_hash_remove(bat_priv->tt.global_hash,
+-					     batadv_compare_tt,
++					     batadv_compare_tt_entry,
+ 					     batadv_choose_tt,
+ 					     &tt_global->common);
+ 	if (!tt_removed_node)
+ 		return;
+ 
+ 	/* drop reference of remove hash entry */
+-	tt_removed_entry = hlist_entry(tt_removed_node,
+-				       struct batadv_tt_global_entry,
+-				       common.hash_entry);
+-	batadv_tt_global_entry_put(tt_removed_entry);
++	batadv_tt_global_entry_put(tt_global);
+ }
+ 
+ /**
+@@ -1314,7 +1331,6 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
+ 			   unsigned short vid, const char *message,
+ 			   bool roaming)
+ {
+-	struct batadv_tt_local_entry *tt_removed_entry;
+ 	struct batadv_tt_local_entry *tt_local_entry;
+ 	struct hlist_node *tt_removed_node;
+ 	u16 curr_flags = BATADV_NO_FLAGS;
+@@ -1347,18 +1363,16 @@ u16 batadv_tt_local_remove(struct batadv_priv *bat_priv, const u8 *addr,
+ 	 */
+ 	batadv_tt_local_event(bat_priv, tt_local_entry, BATADV_TT_CLIENT_DEL);
+ 
++	/* remove exactly this object when still present in hash */
+ 	tt_removed_node = batadv_hash_remove(bat_priv->tt.local_hash,
+-					     batadv_compare_tt,
++					     batadv_compare_tt_entry,
+ 					     batadv_choose_tt,
+ 					     &tt_local_entry->common);
+ 	if (!tt_removed_node)
+ 		goto out;
+ 
+ 	/* drop reference of remove hash entry */
+-	tt_removed_entry = hlist_entry(tt_removed_node,
+-				       struct batadv_tt_local_entry,
+-				       common.hash_entry);
+-	batadv_tt_local_entry_put(tt_removed_entry);
++	batadv_tt_local_entry_put(tt_local_entry);
+ 
+ out:
+ 	batadv_tt_local_entry_put(tt_local_entry);
 -- 
 2.53.0
 
