@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860725;
-	b=fX2MiPuXlimBgDIbL5timKAL9YGMqTEeAyMhSJHYNbRqWlfgTxApt9i9bDJ/Yhsu5j40
-	 jJqyXTXaBRvcEf0gmYrsPi71tubSDyOo4Z924BksxmGNu+ZunUt3TNiLCwFm05DXcP6bw
-	 fKyoi5SNfSBTZnwEJ6tk2iE9fq0m0hMoU6q2Ec0rjQjruUdwK92Jvg2+w3M3+zak8S40O
-	 uYXRBidm7O/FzcGARtOtch/mksuCG359+L8iE0EbZ3TRb3HPQU3meWekMfGcLUkVlMLjF
-	 Y/R1vsXEd4qXN5lCUfrHuzLm2PxfriAxo5vhV9Qx23moZBFQ0CPfXmVytQhj1wZ0B7A==
+	t=1797861007;
+	b=dB+LTOLFvaK+V5ioWKitDJD/gCBcxZIsoZS56QZCp4nZpahWubLplYka1SYlOaR9jMQc
+	 n/lLhPRZSrUTJgp7gD0JdIe6IccXfXuixHOATUk2pgNJ4l2GI9awEhbWIkxPVQ+1dw8l2
+	 sVsipHU1BUTUILSFh68NELQYNKN6WdnSuIBfKDtXqYjHQSYUqAe0Be2lLmjoqe670EINK
+	 O40eieHPMsb72+6ii8RigXIQdVfzhfuXwnarvjolA8f5K9CzRmql3b/gHX6aIo9nj1Hy4
+	 JtqLYlJl7OeBK1UKjtOGoeVPWVzoBb+vQ+Nr47rLpr7glsq4OjR4U5C/9uceQplvbOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860725;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DJeKHh6qzrblulweSECYMqPRbTwIzrgOtidsiFAM8k0=;
-	b=Nl9+61IfwQfttOEcIZi53Vcezptez/b3CWQ+wE1zgwTuRJ4w0EVJQIVINBJSVbd0xstg
-	 3m5dMHZjp/A+eQpkyLkl9CKdlyz/SxHTOnyx8g3cPxFT77UlBJSVEovGf/lE1Gg6evO2u
-	 8NK1wV1+xoXX923htD/fTOPsqXMEvwqQ9b1wSIXkcnKT6j2kH+5wFBtmr4WrUx5dQ6+Ps
-	 9FlnuIieffrUG3UFOgxv8hFHxJO2Zob+WwweLj1aupQfnwehbxUdKzO2IeHfPXdlVDoHv
-	 T62lTqFtK6K7HhjM+wUEQkTbdOFNthtw94iaVvEXJl2MnEG6/lq6egUZ+SUrQTxrT0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861007;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fUrvQEiD4qDmdrASTUZjM+Vj7McP+0Bt5yxNGOcstGU=;
+	b=Wc1BpM35sF7OTlysDD0THqDs1j0ySdppeMHDMfVGuHARl6RmKTlCtCi8HG7uZyrryQbA
+	 jd7an63jGzjKO7I7yfirKplV9eISq6RrBrPvqWl4uM8BVwJ73lxMNps/OTKmx/u9TV98r
+	 iFgfH7WUqoMI5fPkJtfaQTBNO+aIb/ksSzd7vm33kKYophUJ5C7wPAUGY80/ZB/KDrkuY
+	 u6QD01sOGyoKiFHY17JZl3X1mu9B0eD6zo8OnjJZ1x0lTzkSz8TEM75OsIi9/luipVvBl
+	 BzvekMfSIpI+Y5BRMqk3xiMPQEcs6+BEgupC+2qJSnQwNK4QoLJhKfKXrc2EGZCyF9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rq2So1oa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=MIikGjrn;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F5E5606A684
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 13:45:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE155606A336
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 13:50:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE155606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rq2So1oa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CF1A1F008B3;
-	Mon, 21 Dec 2026 13:45:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797860724;
-	bh=DJeKHh6qzrblulweSECYMqPRbTwIzrgOtidsiFAM8k0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rq2So1oaXOA0MKJpIqpYqlgCHWUaVUE5Ea8N9PRGaas9IgH1/FjYa7IrKVlkXuW2l
-	 sQv0jI7OlXFw7fs3GIVwcV3fUQ8Xz/Pgh14jp4ZELuAr07QOFuAvyZXOr2FGs6HkZe
-	 F5XyPSJqJT6PR1aQqNCX6j8sfJPu8uPxHTQB8qnRefCIqHqGY/Ib9PGv6/Xiu6Wfbl
-	 69qpRy9uFEQHoPm1QKZI7k8vJbMhUj1zhJccB06w2xpGbrKz8c9fcXqG+GzwMuGAp6
-	 mHiR/qhRJkrNgHZT1Z7ykE540a63YraeIDxRQCIyzuqeXYcfBideCX39pSgx7fAMKA
-	 yEAGr5cTeOC/g==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	Stefan Teodorescu <fane@google.com>,
-	Kyeongmin Kim <hareh4ru@gmail.com>,
-	Chris Mason <mason@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] KVM: x86/mmu: Allocate shadow paging metadata under slots_lock, not slots_arch_lock
-Date: Mon, 21 Dec 2026 08:45:23 -0500
-Message-ID: <20261221134345.1984848-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=MIikGjrn
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so34000655e9.2
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 05:50:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ionos.com; s=google; t=1797861005; x=1798465805; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fUrvQEiD4qDmdrASTUZjM+Vj7McP+0Bt5yxNGOcstGU=;
+        b=MIikGjrn+5b5odYmbDPgz0z3pfAmd8eCwnuDESn6tRUv5prnI7UiIurm0dL03tR49y
+         A5Qde/SB0kGdfbP5HxhpKgFvYQuXzfv0DtCRaLjk7fjhrAAl8/OKQFrnh7F/qQUmv4wa
+         GvmxoT6UXMWza52XSwhA034F2W4UVOdywNAMigt1HXABNLR6pGUuZfucDzKn2QEfd4QQ
+         o+1QFsK7EMTqJrCeaooO/nnpqI0lIP4smCLCAtdvcm0ukR5LmZHidNfSn2aSo/IlkSCH
+         Q1i2p3DmMJVxr2TmyjqDJDyGp/0hPxXIWejM8p4s31HpIUpF3LI6OSIOq+feoBsNlv5k
+         hJ0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797861005; x=1798465805;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fUrvQEiD4qDmdrASTUZjM+Vj7McP+0Bt5yxNGOcstGU=;
+        b=V6c1MgWdhz1Kg4D7+k+CdFHIJ5mnNnr/545qIQWzQoNz47Qkt+Bl4dd2Wbsbrg91rk
+         4tIbAFTEVS9/dVYwkskMmBGHD60MNQvT+Ib4Z3lp1zFdfx8qK2d1+LdH5YsdNdueN7PN
+         IIwJjW5yNR7f2yaZ9OodQ8z9J8CFSKqEMvazdwA8bx1rStxFKd2oE4CcUiJl7m3HA3Yl
+         2XlxBRBzHI04b355kc18ij4Tji9EDr5bm7UltFWl8XMixO0oDZ/9aKB5fSvdYoYK4GZy
+         RMDRchf4wgi0q+pEGORmTB+wjAs/mZ+dw0Dos4VjiV11Kg8IZ6n5in5PJY3UG4gRoK3o
+         FO9w==
+X-Forwarded-Encrypted: i=1; AL+hErGNUqLOP/pF/YUAxWKNmfbpS8eBY0uJtssaj7GxZjUgOCnB0zNp/J0HdA/EdHjHxbRTdbRhs1M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYlNgg1vUP4nQxtRgtu/bbI5f4Z4nxRJNXq7wrE/XQe0Qx3RuC
+	sCo//0ybbu84KuZeIXHm5o0mQCoxwQ4z44lVkV2yjf33Pb+p3WYMffG2KjWq5eIPOuM=
+X-Gm-Gg: AZFdTZcxa3GI6YCKbXrRleolu0q7GWJ/52TmlX0qiRLsoN9/jYkZ2lD3/UhokcPKhlg
+	ySKSDjsOxdkMz4WclbZzz6OyF1Wlz+onq7lrecge9SQ1FO9i3uKXfpugzVKSYjJvRZhWuWoN9ug
+	FCFEf9dcl3Yq+nvmTWKnh82OCq31KZUBBabRslW0ZdZWwVw/5Cp60+qLyGTIhGNgQiR4/xxqAc8
+	7/3tKwa2d+sjpmkK3BYBg9FC+faYKME+BKLJLLAl375ZKde/RK7q9sqMKM9m1vHcwcLKkdMzxXl
+	TZ7IwKZ4m2FAsTCvKAPBX9PalAqr26MyXTds1jDRoWc0czmJ9e38hXgS+n/VmAOKwIW3RueSMgM
+	cnSGfZkfPU4spt2OKsHx3iGzsApK3oV/fQBerOHp8sI/C4DOFaCKRebw+tZsYDlSAmJHUWNeHhs
+	v+AFM7T1NUpTmjP9ud9Q1OzmhgAlj6lfF10eaczLIDSnopgni6KITiRQmGnvkcmGvtYqwLPrXZH
+	enf2nojYhbUFlHIGG/7zuGsXUOkYHwutn+KDi75wU2Xxgcfk1RnVLFHnDwxlwmWTJNTfyBbqq0y
+	q0hVBdJlIDircbpul6cpcBOVx8nbGHiDlSsTC2qgxtY/8vl0VAmt7fSN+qik9HKeiQv7WfHjyJh
+	dTnWKfsmxzCGDOygXxL8R409Jxbw106swJ7c1NB8hLoDUPDt7xPo=
+X-Received: by 2002:a05:600c:3b01:b0:4bd:831c:e8d1 with SMTP id 5b1f17b1804b1-4bdb256f2a8mr128817065e9.26.1797861005220;
+        Mon, 21 Dec 2026 05:50:05 -0800 (PST)
+Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda46d19f1sm117271755e9.2.2026.12.21.05.50.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:50:04 -0800 (PST)
+From: Max Kellermann <max.kellermann@ionos.com>
+To: idryomov@gmail.com,
+	amarkuze@redhat.com,
+	xiubo.li@clyso.com,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Max Kellermann <max.kellermann@ionos.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/3] ceph: move the MDS reply result clamp to a helper
+Date: Mon, 21 Dec 2026 14:49:56 +0100
+Message-ID: <20261221134958.810317-2-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122019-chant-vascular-ab33@gregkh>
-References: <2026122019-chant-vascular-ab33@gregkh>
+In-Reply-To: <20261221134958.810317-1-max.kellermann@ionos.com>
+References: <20261221134958.810317-1-max.kellermann@ionos.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,189 +104,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Sean Christopherson <seanjc@google.com>
+Since commit ec8d583469ed ("ceph: clamp MDS reply result code to the
+errno range"), ceph_mdsc_wait_request() turns a reply result outside
+the errno range into -EIO.  The async create and unlink callbacks read
+head->result as well and need the same check.  Move it to
+ceph_mdsc_reply_result().
 
-[ Upstream commit b8d5fa9aed0d2d1f497331b827e0ce9f33436401 ]
-
-Protect on-demand shadow paging metadata allocations, e.g. for rmaps and
-write tracking, with slots_lock, not slots_arch_lock.  Guarding the overall
-slots and individual slot metadata with separate locks is fundamentally
-flawed, as it allows for a race where KVM can allocate metadata for the
-inactive slots.  KVM has papered over that flaw since the very beginning
-(of support for on-demand metadata allocation), by copying the metadata
-from the inactive slot to the new, active slot.
-
-However, eventual consistency doesn't suffice, as readers can see and use
-the active slots in the window between setting shadow_root_allocated (or
-external_write_tracking_enabled) and copying the metadata to the active
-slot.  If that happens, KVM will hit a NULL pointer dereference due to the
-metadata being invalid.  E.g. if the race is hit by a page fault handler:
-
-  BUG: unable to handle page fault for address: 0000000000007000
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  PGD 11ecfe067 P4D 12118c067 PUD 12118d067 PMD 0
-  Oops: Oops: 0000 [#1] SMP
-  CPU: 2 UID: 1000 PID: 1069 Comm: null_rmap Not tainted 7.3.0-rc7-5a9bd5177c75d-x86_pre_alloc_meta-lock #5 PREEMPTLAZY
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
-  RIP: 0010:kvm_gfn_is_write_tracked+0x37/0x230 [kvm]
-  Call Trace:
-   <TASK>
-   mmu_try_to_unsync_pages+0x2b/0x3f0 [kvm]
-   make_spte+0x377/0x570 [kvm]
-   kvm_tdp_mmu_map+0x65a/0xa60 [kvm]
-   kvm_tdp_page_fault+0x12f/0x170 [kvm]
-   kvm_mmu_do_page_fault+0x102/0x200 [kvm]
-   kvm_mmu_page_fault+0x84/0x910 [kvm]
-   vt_handle_exit+0x1e/0x50 [kvm_intel]
-   kvm_arch_vcpu_ioctl_run+0x1891/0x23a0 [kvm]
-   kvm_vcpu_ioctl+0x2d4/0xa30 [kvm]
-   __x64_sys_ioctl+0x90/0xd0
-   do_syscall_64+0xc8/0x600
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   </TASK>
-
-Or in the case of external write tracking, as spelled out by Chris:
-
-        KVMGT                   memslot update        vCPU
-        =====                   ==============        ====
-        srcu_read_lock()
-        old = gfn_to_memslot()
-                                activate new
-                                drop slots_arch_lock
-                                synchronize_srcu()
-                                                      take slots_arch_lock
-                                                      allocate new's rmaps
-                                                      set the flag
-        write_lock(&kvm->mmu_lock)
-        kvm_mmu_slot_gfn_write_protect(old)
-          the flag is set
-          rmap_write_protect(&old->arch.rmap[0][idx])
-
-Simply ignoring the missing pointers is not an option, as that would lead
-to all manner of impossible-to-predict behavior.
-
-Forcing page faults to retry, e.g. by bumping the MMU invalidation sequence
-counter, would address the most obvious problem, but wouldn't be a complete
-fix as there multiple paths that query write-tracking without any guards
-beyond holding kvm->srcu (because that is supposed to be _the_ guard).
-
-The only remotely viable alternatively would be copy metadata from the
-inactive slot to the active slot, but that would pile on more complexity
-and hacks, and would require bleeding information across the core memslot
-routines and x86 shadow paging logic.
-
-Lastly, using slots_lock will allow KVM to drops slots_arch_lock entirely.
-
-Fixes: d501f747ef5c ("KVM: x86/mmu: Lazily allocate memslot rmaps")
-Fixes: deae4a10f166 ("KVM: x86: only allocate gfn_track when necessary")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Reported-by: Kyeongmin Kim <hareh4ru@gmail.com>
-Reported-by: Chris Mason <mason@kernel.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261208000541.76134-3-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-[ sashal: Moved the direct allocation call before visibility checks in mmu_alloc_shadow_roots() because __kvm_mmu_prepare_shadow_root() is absent. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- arch/x86/kvm/mmu/mmu.c        | 24 ++++++++++++++++--------
- arch/x86/kvm/mmu/page_track.c |  4 ++--
- 2 files changed, 18 insertions(+), 10 deletions(-)
+ fs/ceph/mds_client.c | 10 +---------
+ fs/ceph/mds_client.h | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index fb06a8da79025..1053a464b081a 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -2411,7 +2411,7 @@ static struct kvm_mmu_page *__kvm_mmu_get_shadow_page(struct kvm *kvm,
- 	/*
- 	 * No need for memory barriers, unlike in kvm_get_mmu_page_hash(), as
- 	 * mmu_page_hash must be set prior to creating the first shadow root,
--	 * i.e. reaching this point is fully serialized by slots_arch_lock.
-+	 * i.e. reaching this point is fully serialized by slots_lock.
- 	 */
- 	BUG_ON(!kvm->arch.mmu_page_hash);
- 	sp_list = &kvm->arch.mmu_page_hash[kvm_page_table_hashfn(gfn)];
-@@ -4030,8 +4030,9 @@ static int kvm_mmu_alloc_page_hash(struct kvm *kvm)
- 	return 0;
- }
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 3a208accd422..0325c2a32245 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -4065,15 +4065,7 @@ int ceph_mdsc_wait_request(struct ceph_mds_client *mdsc,
  
--static int mmu_first_shadow_root_alloc(struct kvm *kvm)
-+static int mmu_first_shadow_root_alloc(struct kvm_vcpu *vcpu)
+ 	/* only abort if we didn't race with a real reply */
+ 	if (test_bit(CEPH_MDS_R_GOT_RESULT, &req->r_req_flags)) {
+-		err = le32_to_cpu(req->r_reply_info.head->result);
+-		if (err > 0 || err < -MAX_ERRNO) {
+-			/*
+-			 * The result is server-controlled.  Values outside
+-			 * the errno range are turned into bogus pointers by
+-			 * the ERR_PTR() users among the callers.
+-			 */
+-			err = -EIO;
+-		}
++		err = ceph_mdsc_reply_result(req);
+ 	} else if (err < 0) {
+ 		doutc(cl, "aborted request %lld with %d\n", req->r_tid, err);
+ 
+diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
+index ff9ba09f3b59..af261a4b4a3e 100644
+--- a/fs/ceph/mds_client.h
++++ b/fs/ceph/mds_client.h
+@@ -654,6 +654,20 @@ extern int ceph_mdsc_do_request(struct ceph_mds_client *mdsc,
+ 				struct ceph_mds_request *req);
+ extern void ceph_mdsc_release_dir_caps(struct ceph_mds_request *req);
+ extern void ceph_mdsc_release_dir_caps_async(struct ceph_mds_request *req);
++
++/*
++ * The reply's result code.  It is server-controlled; values outside the
++ * errno range would become bogus pointers in ERR_PTR() users.
++ */
++static inline int ceph_mdsc_reply_result(const struct ceph_mds_request *req)
++{
++	int err = le32_to_cpu(req->r_reply_info.head->result);
++
++	if (err > 0 || err < -MAX_ERRNO)
++		return -EIO;
++	return err;
++}
++
+ static inline void ceph_mdsc_get_request(struct ceph_mds_request *req)
  {
-+	struct kvm *kvm = vcpu->kvm;
- 	struct kvm_memslots *slots;
- 	struct kvm_memory_slot *slot;
- 	int r = 0, i, bkt;
-@@ -4043,7 +4044,12 @@ static int mmu_first_shadow_root_alloc(struct kvm *kvm)
- 	if (kvm_shadow_root_allocated(kvm))
- 		return 0;
- 
--	mutex_lock(&kvm->slots_arch_lock);
-+	kvm_vcpu_srcu_read_unlock(vcpu);
-+
-+	lockdep_assert_once(!debug_lockdep_rcu_enabled() ||
-+			    !srcu_read_lock_held(&kvm->srcu));
-+
-+	mutex_lock(&kvm->slots_lock);
- 
- 	/* Recheck, under the lock, whether this is the first shadow root. */
- 	if (kvm_shadow_root_allocated(kvm))
-@@ -4091,7 +4097,8 @@ static int mmu_first_shadow_root_alloc(struct kvm *kvm)
- 	smp_store_release(&kvm->arch.shadow_root_allocated, true);
- 
- out_unlock:
--	mutex_unlock(&kvm->slots_arch_lock);
-+	mutex_unlock(&kvm->slots_lock);
-+	kvm_vcpu_srcu_read_lock(vcpu);
- 	return r;
- }
- 
-@@ -4103,6 +4110,11 @@ static int mmu_alloc_shadow_roots(struct kvm_vcpu *vcpu)
- 	int quadrant, i, r;
- 	hpa_t root;
- 
-+	/* First-time allocation drops SRCU, so do it before checking GFNs. */
-+	r = mmu_first_shadow_root_alloc(vcpu);
-+	if (r)
-+		return r;
-+
- 	root_pgd = kvm_mmu_get_guest_pgd(vcpu, mmu);
- 	root_gfn = (root_pgd & __PT_BASE_ADDR_MASK) >> PAGE_SHIFT;
- 
-@@ -4126,10 +4138,6 @@ static int mmu_alloc_shadow_roots(struct kvm_vcpu *vcpu)
- 		}
- 	}
- 
--	r = mmu_first_shadow_root_alloc(vcpu->kvm);
--	if (r)
--		return r;
--
- 	write_lock(&vcpu->kvm->mmu_lock);
- 	r = make_mmu_pages_available(vcpu);
- 	if (r < 0)
-diff --git a/arch/x86/kvm/mmu/page_track.c b/arch/x86/kvm/mmu/page_track.c
-index 7e8195a311bb0..6ece6ecbbca09 100644
---- a/arch/x86/kvm/mmu/page_track.c
-+++ b/arch/x86/kvm/mmu/page_track.c
-@@ -195,7 +195,7 @@ static int kvm_enable_external_write_tracking(struct kvm *kvm)
- 	if (kvm->arch.vm_type == KVM_X86_TDX_VM)
- 		return -EOPNOTSUPP;
- 
--	mutex_lock(&kvm->slots_arch_lock);
-+	mutex_lock(&kvm->slots_lock);
- 
- 	/*
- 	 * Check for *any* write tracking user (not just external users) under
-@@ -229,7 +229,7 @@ static int kvm_enable_external_write_tracking(struct kvm *kvm)
- 	 */
- 	smp_store_release(&kvm->arch.external_write_tracking_enabled, true);
- out_unlock:
--	mutex_unlock(&kvm->slots_arch_lock);
-+	mutex_unlock(&kvm->slots_lock);
- 	return r;
- }
- 
+ 	kref_get(&req->r_kref);
 -- 
 2.53.0
 
