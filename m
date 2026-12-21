@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797855312;
-	b=GSmxLgtMeiyR+aMgLnrTM0O08osZt+obdG9mGutlcLimWmM5Ia7DEvvRcQh/u7k3vVta
-	 +Ai8ipSlr5glBAJx4sOoAF7VqJiIoAz6Xeie0YFDaQPg7OqY8GpBNf93yEV7bFeLEr+/G
-	 R7cNJ51UYq6J10+xr5bSNLGUeRGfpCkjMAQN7TzNczNU9vvOjvXULw284ubTGUu4RLoaK
-	 hh/Q909mhxHgyC4wJABqApbIfCdglYgu2chpQU1jkfCh39xX5g6tXSKQG+tvgcIe68XiD
-	 a974Fn7ubYaZn0s1oSnns2kEcI6tIl8/8FeTq86q/WujiqHI4Rtag7kSzNlZRKkc7cA==
+	t=1797855728;
+	b=aTUieD+KiDPJR64jtwtktXskGhFKquy1bIg3c9PXuRVcrsViHhqorSclORyjYv8dnhut
+	 wIWOxq7HYI9DNbmIQs9U+tqALczbmvaFHBfQMUJuOr++I4MS+HhEM66zb8x0M6QqUiz7f
+	 fng5aNvHsFLEijkkvfVQrnahZOc6GQeTqxsrFjV4qzuFYYJC8Ly88vEovLeP9NZRs6ovM
+	 Fttte6wC3mqZ8xwn4mm5Sfx1yk1K18lpD+YjowybAgEbSLkoaglF/xTRmcb1+d45L7d2R
+	 xBYRLy8U8Hfg74g3CK9kzyfLNO/uuuzOkPi3fZe3rwYktKT7Bi9Pu9i5lF1EfL6Fnbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797855312;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0NX4w+P5ti196O9AqHruYkRA3EFZcNiTaQCAQ3xDmqQ=;
-	b=ZdtMUBe65FObTv+fCL8LdJyABGm295tu8jtn7UqrZfVQ6xDqUw6aMsDe3uEDWCHK8oMR
-	 hXKgNIlqaTLmjmwtExkQqqUbduFEowsApMZ4ApSw9UIw19tXsuamBadNGSwo5N8tKIwvR
-	 YdlqY7qhj1fR2kqbSYRr3cB2U73sajRwWt1Uh+l4xaUW+sxw3OM/N+jv+/NIca3K+nyVp
-	 2hp7WLeBbQw/oS8NnDXhQ60kIrbb77GfB6VGYyE2T34TIJH6KEfOOtEEdmSV3kvpOfI76
-	 Z+TcDNzJvFXt3cuheQH8jyWvjVQISMo03JFjMgte3cs0Y1509cXmDXqxJc0TdQ9nOcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855728;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=NHvCOg4RndY4bUzNn+G6fb+v9xhnTL7aCWajYnWqagY=;
+	b=UPgQmSyMVH2AeDSRvYLydRk3aBBL7QXTE9WoIXfawazaKW/94M5lKfPVTBt7AgBdXSs+
+	 c6RKpt/9RRldxw5YsGzYIJrMjKNj7d4R2U03Spk2MIVeeMpBo1fLdFXFBWJp8vWqroU1E
+	 CRhQIvO1BMAkZz47J39JcCaTF/uGSmiQA18Nhylw8D/DiZYpO1vPH7uwc+EdQcT27qJDv
+	 EKQeeCzZa0v9J3tY4GaGyEHs2inegllsFtuizS03OvYyKhxxqLBvywWLkzprHVXMAwsLq
+	 nhgjDCh9Hd5CjaKWltYyXfoh8WUYKpZ79fSh73NbHGb3y6HjwtvZTZuIij7PksVb4aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWDzBlwy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FzLHHj9e;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59A5A606A332;
-	Mon, 21 Dec 2026 12:15:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A1C606A333;
+	Mon, 21 Dec 2026 12:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6A1C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWDzBlwy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEE5A1F000D9;
-	Mon, 21 Dec 2026 12:15:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797855312;
-	bh=0NX4w+P5ti196O9AqHruYkRA3EFZcNiTaQCAQ3xDmqQ=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=OWDzBlwyZPtg3P3yfd3+kVs4fF5R7KY1qbXJBERVmyrUP7BhiK1I1paVK1HAOIu0h
-	 kQ0TjgX7ZtetoWr9uO0v4TnzUORh79+/a4r93ioKEm5TJQ3K25g+mH+le+MjvXFzw8
-	 Rq3+EwTOjaW91D4FzUitS7bAQzn7KrDMZCWusL7EciVmvpYSwAowe+rDp8VQHtjpjI
-	 JZKFvr0j6l+a6ksG46oDBAoyjYlH3ZVlVPLVOUr9SejHxvccImvfuJcucHRxbzsV0T
-	 xCEkiTod6p+MAwagXrtN2MQ721vgf6VpPbe5LfP1GgQcAw2ufHgz7UVlMKkrfqSS/o
-	 eQm6iZozqaxRQ==
-Message-ID: <953b151e-4168-4392-acf6-22c69fbe0063@kernel.org>
-Date: Mon, 21 Dec 2026 20:15:07 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=FzLHHj9e
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jtHSQ2xg4z8vWl;
+	Mon, 21 Dec 2026 13:21:58 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797855718; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NHvCOg4RndY4bUzNn+G6fb+v9xhnTL7aCWajYnWqagY=;
+	b=FzLHHj9eaxNWiGmaBCi6AGbpa1KJ29ZPUB9AwGKscF609k+wd46PgWPRRCngUfcvPOA9pJ
+	yF9w242rywleRk/SZE1rJrdzIHTi7cRb6AXKlZddOm2BCv8uzLlzbs5Hls2ruTz7a/Fm5m
+	LODg+YGSR0msdY0Xwd6vWXwDzhCa/92JGNmuqxwIlh4esFWDHR+iya+6SeX1gflfso+ZFX
+	IocwVcu32UHvTNzyVilUl19jgCzHqfXfWe5gxlRgOtL95LsKCbnPHDVcMI+2+8lcezcEo/
+	WuKMWy2ekiH4IueJTQrbNaTgb2k/XWGIHdrdM2GTMCsW1ahRuEvthYhyJv/qWw==
+Message-ID: <8c5d81f1db2d31428593c8890cf17b9db3dbd446.camel@mailbox.org>
+Subject: Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during
+ teardown
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, Matthew Brost	
+ <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>, Philipp
+ Stanner	 <phasta@kernel.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <ckoenig.leichtzumerken@gmail.com>, Maarten Lankhorst	
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Boris Brezillon
+ <boris.brezillon@collabora.com>, Thomas =?ISO-8859-1?Q?Hellstr=F6m?=	
+ <thomas.hellstrom@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
+Date: Mon, 21 Dec 2026 13:21:54 +0100
+In-Reply-To: <LbUgZsVORuuoWKAUIr3UGQ@collabora.com>
+References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+	 <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
+	 <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
+	 <LbUgZsVORuuoWKAUIr3UGQ@collabora.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,165 +86,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
- linux-ext4@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- linux-mtd@lists.infradead.org, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] fscrypt: don't report errors as policy violation in
- permitted context check
-To: Xiubo Li <xiubo.li@clyso.com>, linux-fscrypt@vger.kernel.org,
- Eric Biggers <ebiggers@kernel.org>
-References: <20261218120533.2866891-3-chao@kernel.org>
- <20261218120533.2866891-4-chao@kernel.org>
- <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <b08c8359-0a79-4dae-ace4-34b1de4a9556@clyso.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 33908ff67c5add6a441
+X-MBO-RS-META: 9ai5eqgbr3f5gou9h65ct48ejtnjyxne
 
-Xiubo,
+On Thu, 2026-12-17 at 17:53 +0100, Nicolas Frattaroli wrote:
+> On Thursday, 17 December 2026 13:54:11 Central European Standard Time Phi=
+lipp Stanner wrote:
+> > On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
+> > > a single atomic register does not a mutual exclusion primitive
+> > > make.
+> >=20
+> > Hm, what does that mean?
+>=20
+> That making pause_submit alone atomic would not fix the issue with the
+> approach taken in this patch, and the SRCU is needed to make sure any
+> concurrent starts that haven't seen the new atomic value are done.
 
-Thanks for the review.
+What I was hinting at is that the sentence's grammar is broken /
+confusing ;)
 
-On 12/19/26 14:41, Xiubo Li wrote:
-> On Fri, Dec 18, 2026 at 12:05:35PM +0000, Chao Yu wrote:
->> Let's introduce fscrypt_check_permitted_context() which returns 0 if
->> permitted, -EPERM if forbidden, or another -errno code on error, and
->> convert all callers to it, so that they only warn on and report a real
->> policy violation, and propagate the real error otherwise.
-> 
-> I tested this on ceph-client testing (52117d176e39, 7.4.0-rc2, KASAN),
-> with a full kernel built with and without the series.  The test
-> injected -ENOMEM with failslab, limited to stacks through
-> fscrypt_get_encryption_info():
-> 
->   ceph open, uncached child:  before 1/2: EIO + WARNING
->                               1/2 only:   EPERM
->                               1/2 + 2/2:  ENOMEM
->   ceph rename into subdir:    EXDEV -> ENOMEM
->   ext4/f2fs lookup of subdir: EPERM + "Inconsistent encryption
->                               contexts" -> ENOMEM, no warning
->   ext4/f2fs rename and link:  EXDEV -> ENOMEM
-> 
-> A real policy mismatch (another key, or an unencrypted child) still
-> gives EPERM on open and EXDEV on link/rename, on ceph.  There was no
-> KASAN report in any run.  fs/{crypto,ceph,ext4,f2fs,ubifs} also build
-> with W=1 and no new warnings, with UBIFS enabled and with
-> CONFIG_FS_ENCRYPTION=n.
-> 
-> Two other changes are not in the table in the commit message:
-> 
-> 1) ceph: if the MDS sends an fscrypt_auth that ceph_crypt_get_context()
->    cannot parse, it returns -ENOBUFS.  I set such a value from libcephfs:
->    1 byte long in one test, an unknown cfa_version in the other.  On the
->    first open(), link() and rename(), the error changes:
-> 
->      open:         EPERM -> ENOBUFS
->      link/rename:  EXDEV -> ENOBUFS
-> 
->    The "Inconsistent encryption context" message is gone; only
->    "fscrypt (ceph, inode ...): Error -105 getting encryption context"
->    is left.  To be fair, a second open() of the same file already
->    failed with ENOBUFS before this patch, through
->    fscrypt_file_open() -> fscrypt_require_key().  Is ENOBUFS what we
->    want to return to userspace for a broken context?
+> > The print tries allocate?? O=C3=B4
+>=20
+> AFAIK generally yes, kprint may allocate. I've been told off before for
+> having them as part of -ENOMEM paths for this reason.
 
-Seems even w/o patch 2/2, previously, open() may return ENOBUFS when dentry
-cache exists, then after patch 2/2, it becomes more consistent for all error
-paths now.
+Who said that? Code?
 
-openat()
-  -> path_openat()
-    -> vfs_open()
-      -> ceph_open()                              [fs/ceph/file.c:386]
-        -> fscrypt_file_open()                    [fs/crypto/hooks.c:47]
-          -> fscrypt_require_key()                [fs/crypto/keysetup.c]
-            -> fscrypt_get_encryption_info(inode, false)
-              -> ceph_crypt_get_context()         [fs/ceph/crypto.c] => -ENOBUFS
+A kprint prints into the statically allocated ringbuffer, always
+overriding the oldest entry. Prints are used all over the place, also
+in interrupt handlers and so on, so=E2=80=A6
 
-And ENOBUFS comes directly from ceph_crypt_get_context(), fscrypt_require_key()
-and fscrypt_get_encryption_info() just propagate it to caller, I guess if it's
-not appropriate to indicate the error ceph suffers in ceph_crypt_get_context(),
-yeah, we can change it.
+>=20
+> > Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
+> > these in the past.
+>=20
+> In my opinion, it would not make sense to change the wording of the print
+> in this patch to not assume ENOMEM, just to then get rid of it altogether
+> in a subsequent patch.
 
-For the log, we can return -EPERM from ceph_crypt_get_context() to keep caller
-to print "Inconsistent encryption context" message, or maybe we can print more
-details in below error path inside ceph_crypt_get_context()? Do you have any
-suggestion on this? :)
+My point is that your removal of the print is unrelated to the bug
+you're addressing.
 
-static int ceph_crypt_get_context(struct inode *inode, void *ctx, size_t len)
-{
-	struct ceph_inode_info *ci = ceph_inode(inode);
-	struct ceph_fscrypt_auth *cfa = (struct ceph_fscrypt_auth *)ci->fscrypt_auth;
-	u32 ctxlen;
+> > The semantic meaning of -1 did not get clear to me.
+> >=20
+> > What do you need the third state for? Shouldn't true and false be
+> > sufficient?
+>=20
+> No. We need to ensure wqueue_start does not see running=3D=3D0 and decide
+> to restart it, we need to have a state other than 1 and 0 for the
+> cmpxchg to do its job and return early on starts where it's already
+> started as well as starts where teardown is indicated, but *not*
+> return early on stops where teardown is indicated (but return early
+> when it's already stopped).
+>=20
+> So, for wqueue_stop:
+> - Entering with running=3D=3D0=C2=A0 -> exit early without touching queue=
+s
+> - Entering with running=3D=3D1=C2=A0 -> normal, disable the queues
+> - Entering with running=3D=3D-1 -> normal, disable the queues
+>=20
+> and for wqueue_start:
+> - Entering with running=3D=3D0=C2=A0 -> normal, re-enable and queue
+> - Entering with running=3D=3D1=C2=A0 -> exit early without touching queue=
+s
+> - Entering with running=3D=3D-1 -> exit early without touching queues
 
-	/* Non existent or too short? */
-	if (!cfa || (ci->fscrypt_auth_len < (offsetof(struct ceph_fscrypt_auth, cfa_blob) + 1)))
-		return -ENOBUFS;
+Let's take a step back here. The bug you're addressing, where does it
+occur?
 
-	/* Some format we don't recognize? */
-	if (le32_to_cpu(cfa->cfa_version) != CEPH_FSCRYPT_AUTH_VERSION)
-		return -ENOBUFS;
 
-	ctxlen = le32_to_cpu(cfa->cfa_blob_len);
-	if (ctxlen > ci->fscrypt_auth_len -
-		     offsetof(struct ceph_fscrypt_auth, cfa_blob))
-		return -ENOBUFS;
+>=20
+> >=20
+> > > +	/* Wait for all concurrent starts that haven't seen the teardown fl=
+ag */
+> > > +	synchronize_srcu(&sched->srcu);
+> >=20
+> > I think the comment would be unnecessary if 'srcu' had a better name.
+> > 'is_running_srcu_syncer' or sth, and running -> is_running?
+> >=20
+>=20
+> It allows drm_sched_fini to synchronise_srcu() to ensure that no
+> drm_sched_wqueue_starts are occurring that still operate based on
+> running !=3D -1. It is *the* mutual exclusion primitive used to make
+> this entire thing sound.
 
-> 
-> 2) ext4: I removed the encryption xattr of a subdirectory offline with
->    "debugfs -w -R 'ea_rm <ino> c'" and kept the encrypt flag. Lookup
->    now fails with ENODATA instead of EPERM, and the "Inconsistent
->    encryption contexts" warning is gone; only "Error -61 getting
->    encryption context" is left.  The kernel-doc says the lookup/open
->    check is there for "malicious offline violations".  Eric, should a
->    missing context on an inode that has the encrypt flag still be
->    treated as a violation?  Either way, the row "error getting
->    context/policy, e.g. -ENOMEM" reads as if only transient errors
->    change.
+I don't like the sound of this. Are you saying that the driver is
+trying to kick a scheduler which itself has terminated?
 
-In an earlier version I mapped -ENODATA to -EPERM, and Eric suggested
-returning err directly since IS_ENCRYPTED() is already true for both
-inodes, making -ENODATA an unexpected error, let's see what Eric thinks.
+// Thread A
+drm_sched_wqueue_start(sched);
 
-Either way, I'll update the commit message table to not imply only
-transient errors will be propagated.
+// Thread B
+drm_sched_fini(sched);
+kfree(sched);
 
-> 
->> -EXPORT_SYMBOL(fscrypt_has_permitted_context);
->> +EXPORT_SYMBOL_GPL(fscrypt_check_permitted_context);
-> 
-> The export change is not mentioned in the commit message.
-> 
->> Cc: stable@vger.kernel.org
-> 
-> This does not apply to v6.12 or v6.18: fs/crypto/hooks.c and
-> fs/ext4/namei.c conflict there, even with 1/2 applied.  Together with
-> the errno changes above, maybe it is better without Cc: stable.  1/2
-> alone already fixes the ceph WARNING/EIO, and it applies to v6.12 and
-> v6.18 as is.
-> 
-> Nit: checkpatch --strict reports 6 "Alignment should match open
-> parenthesis" checks: fs/ceph/file.c:994,998, fs/crypto/hooks.c:118,125,
-> fs/ext4/namei.c:1801 and fs/f2fs/namei.c:546.
-> 
-> Not caused by this series, but I noticed it while testing:
-> ceph_atomic_open() is the only place where ceph does this check.
-> ceph_lookup() does not do it (ext4, f2fs and ubifs do it in lookup).
-> So for a directory with a mismatched or missing context, only the
-> first uncached open() fails.  The second open() of the same directory
-> succeeds, and so does stat() followed by open().  This happens without
-> the series, with 1/2 alone, and with both.  Regular files are still
-> refused by fscrypt_file_open().  That is a separate ceph issue.
 
-Thanks for catching that, I will update them in v2.
+Then the srcu would not only address a work item being restarted, but
+also work around the driver having broken lifetime handling.
 
-Thanks,
+> > But in general we're going to the right direction here, thx for working=
+ on it
+>=20
+> Fwiw Boris disagrees with the direction, he pointed out that since wqueue=
+_start
+> can never make the queue disables less than 0, a reordering to disable wo=
+rk_tdr
+> before then disabling the other two work items such that we know we're on=
+e
+> disable above whatever the driver is doing with wqueue_start/stop is enou=
+gh.
+> This would rid us of the need for srcu entirely. That's an alternate appr=
+oach
+> that may ultimately be simpler.
 
-> 
-> Thanks,
-> - Xiubo
-> 
 
+Is there a link or was this an off-list discussion?
+
+
+P.
