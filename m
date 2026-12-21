@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874367;
-	b=BKmMCI24JGbc0SpJRwKppzRidMdmOGMyai7fxC4hWM2RR9G7ozZENF10tNeTFKls0lAR
-	 Vvep2z9jgQzBiohdArCp6dMgOv2/BNRtm082locTmfwg7IVF/PwJEvOHX3TRslG3V5T1K
-	 PZJbj4ojK6jGGLeLDQ/niDvNL/pIr3IXEqvV5nKsi+61HdO9Ki+ELWuqZACdCcNm+xOWs
-	 YJUthrLcNrTQx4gmreDXVxORuPh+ivI6tmUGr/FqPCy5UEZAaQI7aZYB5kPyHL3lmlpMV
-	 sWPS47Lsd1ISDZNx7d6wYS3iq4tetPTtieBWOHbBAXprYV6RRkcv/FmJcmC5CqaAA9Q==
+	t=1797874363;
+	b=GuRUpSza6dgil1tjoNipJ1LgwOwi6quBXd5Wz8IbNzvxT6XvGeZrAilPbxMVbjaB5fHC
+	 CdVevVc+ZNAwwvEYHYpdiTMYAl1SyHw/zzKTrKBVcCJv/V4n3OhSEbsXYcce6+orI8jzb
+	 e8+TGfYjUPmmcl0WhW08UETw4puVrqaA6pOi8qXANn9TRqPGEoi01mJLQpVWIlRtT7+z+
+	 NIcxKUJAYySaTSlM5DHRLS/W0p8umgY4b/5R4qCirFpbPtLUm6Ryy/qIQPwvphtkXX8Tt
+	 +uKlCR2VCgJX0oBR4GKZCdSfKfLBnrUsC5ZXtX4Lcfxtiie3hOMZjOseBBYUS/OQgSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874363;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ZC4+1Nkh8zNBgw2nLesWJKZv+8ptwD0td7yqOM6pZB8=;
-	b=ow/dA8I800JdgxyIfqGF3kLXldtn45T42aOdb+8dMLREBWJ9b2gs21+CjR6TXWp0/k/R
-	 RrBjZjv7SwVwLkoh7Ku8D4lywLl12Yk/IMrXncYAAgrKHV7WPUR7cGUXZ/pSiCPOnu82H
-	 9Hv2pxzZcsfACJlDgv0WyDNL4RPQwYeQXWoeQg1EPYcVCzsquf0FV0ZNjwJx2nSzcTwfP
-	 663+YaLET46a4tIhVkTkRt/QdF4LEtuJk+oBbSuXNJbJx0cpSmmFzSeVxe7UEPyXJZAYp
-	 SLlLzSPnh1aKxcni0SVH8ghDBN8bIlsoLx20CHjHWDllr4aHtF8JerlJ4CZavyupBOQ==
+	bh=QuxQ9kNAMtQo9K3NOluTLcbRJnO0+G/YqiZx+38YJQw=;
+	b=bu03FzXd9+Hys0K+cHBWzu8hNCuH5IO0JeYnCgVhGBn7KFVsSfMxX7ZwVQ7Y23QathTz
+	 e/FiXEtkQ2u/HC6zQVuCUN8u5hpJmx2NeGRGOz1D8AIfu7y5Y0aZgjEYzt6O/b+79zWwf
+	 DJzzejzDCRaxysI0C4sQ/f4QWJ+j6/lEsoi9l5nPd8+bu3nWJN8DpqEurU0M/ndgWXyUY
+	 RrQURtXaE9NHm1HUTPLhQr3Sb0nKStnK5aClzmRL07n9syLPNsSf9lq7xCqzB2rPzzHZF
+	 m6xuX3oQTD27EWo13MGsEaqVpOmLGPb6tyt73ckWWIMj1O0dRGV3DixmOl+Z4LCsgfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGmRgpVV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaxo+DUi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F061607BAB4;
-	Mon, 21 Dec 2026 17:32:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8483607BAA5;
+	Mon, 21 Dec 2026 17:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGmRgpVV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ECD31F000DD;
-	Mon, 21 Dec 2026 17:32:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaxo+DUi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 602DC1F000DA;
+	Mon, 21 Dec 2026 17:32:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874366;
-	bh=ZC4+1Nkh8zNBgw2nLesWJKZv+8ptwD0td7yqOM6pZB8=;
+	s=k20260515; t=1797874362;
+	bh=QuxQ9kNAMtQo9K3NOluTLcbRJnO0+G/YqiZx+38YJQw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GGmRgpVVXIYK9LbeFkSIwruRf07ttYn+PUTzDGd1Tb7H9O2+a66tRUNBUEgSbn95Z
-	 r3e6Ro7Pa2AVrPUwAYyUKJxIU1+ga3otbxE/YeubQTQeMarVLv+R4tF9F+9ITfTpGy
-	 AaDUXMg9wS0NL6A8/iGrpsMv3T3VMQVqV9/SWpv9ivBRSrk0D3lkldKTf8e3UzyDTq
-	 UOiioCFkEfYfsOsxe3DyASQ/f0kQcFVgzWViEhn+MQMjqWEHV8w+PLPnHCsJF2jSdw
-	 E7TnGFfVjDWQJdj7CTv4xV9MV4SAPv5tKV0GfpHwc3IrYdhjvrR4Qc+uuZWrAmLtko
-	 mdz3YLJDxotlA==
+	b=iaxo+DUiuLdXASBhaMFqBOKuSmTjocjw9nt+2jlI/byVH4UrQw6DODQb9qvccC49e
+	 Lndkdlat1hyp+bKZ5Cbg78wGRp9r54xyktiyo8g20XnzIOmKzoDcjAe4u+IE/q0bKk
+	 KhoUmI8CamkYw/wuYEIwhWXMaTiSQ2GBbsgatzgkrhMTW7CVqPWSd6LM3MnfV7vxOa
+	 N1QOkG99tFsGfJl1YJgVeLG0A1fBMnhrjxFBLP0oNx2Wa26ZyeKwVDwWf4MqY41MKZ
+	 ASzA0riigt6spBntVGr3PYl6mWAmuRPkDM7BCoy1mziqQupI3c/PbmiGqi8+qmM5Ys
+	 0irZIfw3pl4cA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Aniket Randive <aniket.randive@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Praveen Talari <praveen.talari@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	agross@kernel.org,
-	andersson@kernel.org,
-	jirislaby@kernel.org,
+	robdclark@gmail.com,
+	quic_abhinavk@quicinc.com,
+	dmitry.baryshkov@linaro.org,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
 	linux-arm-msm@vger.kernel.org,
-	linux-serial@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] serial: qcom-geni: Avoid double-free of PM domain list
-Date: Mon, 21 Dec 2026 11:58:58 -0500
-Message-ID: <20261221171316.1184659-623-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/msm/a2xx: Add hangcheck progress detection
+Date: Mon, 21 Dec 2026 11:58:56 -0500
+Message-ID: <20261221171316.1184659-621-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,349 +76,372 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Aniket Randive <aniket.randive@oss.qualcomm.com>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-[ Upstream commit 4a86249c87ec07c0fa89671c39f7b3c1075394fc ]
+[ Upstream commit a43726b835b2b3779f87f8da773834dccc5b6754 ]
 
-The SA8255P UART variants attach PM domains through
-devm_pm_domain_attach_list(), which registers a devres cleanup action
-to detach and free the PM domain list automatically on probe failure
-or device removal.
+A2xx has no progress callback, so any submit still running when the
+hangcheck timer expires is declared hung, no matter whether the CP is
+advancing. A false lockup is particularly expensive here: a2xx recovery
+is unreliable, and a second reset shortly after the first one leaves
+a2xx_hw_init() failing for good, so everything submitted afterwards
+fails as well.
 
-Remove the manual dev_pm_domain_detach_list() calls from the probe
-error path and remove callback. These calls can operate on memory
-that has already been freed by the devres-managed cleanup, resulting
-in a potential double-free. Also remove the unused pm_domain.h header.
+Compare the CP IB1/IB2 base and remaining size between timer
+expirations, like a6xx does.
 
-Suggested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Aniket Randive <aniket.randive@oss.qualcomm.com>
-Reviewed-by: Praveen Talari <praveen.talari@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260901-probe_cleanup_uart-v1-1-0bc2b00c970e@oss.qualcomm.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Assisted-by: LLM
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/757299/
+Message-ID: <20260930-adreno-progress-v2-1-3882f0fcd7b4@oss.qualcomm.com>
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4a86249c87ec` to the checked-out v7.3.6 tree.** On SA8255P
-UART probe failure and device removal, the driver frees a PM-domain list
-that the driver core still owns. The core subsequently passes the freed
-pointer to the same detach routine. The patch removes both manual calls,
-applies cleanly, and builds for ARM64 with the UART and console enabled.
+**Backport `a43726b835b2` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** A valid A2xx submission can still be executing when
+its completion fence is sampled. The local driver treats an unchanged
+fence as a GPU hang and can reset the GPU and retire that submission
+before it finishes. The patch gives advancing work more time while
+preserving the existing three-extension limit. It applies unchanged,
+cross-compiles for ARM, and passed a test of the progress and retry
+logic. Physical A2xx behavior was not independently tested. [Local
+hangcheck handler](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:654) · [Recovery
+worker](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:461) ·
+[Upstream submission](https://lore.kernel.org/all/20260930-adreno-
+progress-v2-1-3882f0fcd7b4@oss.qualcomm.com/)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `serial: qcom-geni`. The action is **avoid**. The stated
-intent is to prevent duplicate release of the PM-domain list. |
-| 1.2 Tags | `Suggested-by` Konrad Dybcio
-`<konrad.dybcio@oss.qualcomm.com>`. `Signed-off-by` Aniket Randive
-`<aniket.randive@oss.qualcomm.com>` and Greg Kroah-Hartman
-`<gregkh@linuxfoundation.org>`. `Reviewed-by` Praveen Talari
-`<praveen.talari@oss.qualcomm.com>`, Konrad Dybcio
-`<konrad.dybcio@oss.qualcomm.com>`, and Abel Vesa
-`<abel.vesa@oss.qualcomm.com>`. One `Link` points to the [original submi
-ssion](https://patch.msgid.link/20260901-probe_cleanup_uart-v1-1-
-0bc2b00c970e@oss.qualcomm.com). No `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailer appears. |
-| 1.3 Body | The author identifies duplicate cleanup after managed
-attachment. The message supplies no affected release, crash trace, or
-reproducer. The ordinary ordering verified in this checkout is **manual
-detach first, devres detach second**. |
-| 1.4 Hidden fix | The double-free is the explicit purpose of the
-commit. Removing the unused header follows from deleting its two call
-sites. |
+- **1.1 Record:** Subsystem `drm/msm/a2xx`, verb `Add`. The claimed
+  intent is to distinguish a long-running submission from a stalled
+  Adreno command processor.
+- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
+  off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`,
+  `Patchwork: https://patchwork.freedesktop.org/patch/757299/`,
+  `Message-ID: <20260930-adreno-
+  progress-v2-1-3882f0fcd7b4@oss.qualcomm.com>`, and `Signed-off-by: Rob
+  Clark <robin.clark@oss.qualcomm.com>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or
+  stable `Cc` trailers.
+- **1.3 Record:** The author reports false resets on unfinished work and
+  says a second reset in quick succession can leave `a2xx_hw_init()`
+  failing on subsequent work. The message gives no affected release,
+  A2xx workload, or crash trace. The local source confirms the false-
+  reset path and the hardware-init error path. The persistence of the
+  second-reset failure is the author’s observation. [Patchwork
+  submission](https://patchwork.freedesktop.org/patch/757299/) · [A2xx
+  recovery](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/a2xx_gpu.c:269) · [Adreno
+  reinitialization](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/adreno_gpu.c:715)
+- **1.4 Record:** Despite the additive subject, this fixes a correctness
+  bug. A2xx emits its completion fence after the indirect buffers and a
+  wait-for-idle command. An unchanged fence therefore cannot distinguish
+  advancing work from a stall. [A2xx submission
+  sequence](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/a2xx_gpu.c:13)
 
-### Phase 2 — Diff and ownership
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/tty/serial/qcom_geni_serial.c`,
-with **0 additions and 4 deletions** across three hunks. The affected
-functions are `qcom_geni_serial_probe()` and
-`qcom_geni_serial_remove()`. |
-| 2.2 Hunk behavior | The first hunk drops `<linux/pm_domain.h>`. The
-second drops the manual detach at the probe `error` label. The third
-drops the manual detach and an adjacent blank line at the end of remove.
-The probe still returns its original error. |
-| 2.3 Mechanism | After successful attachment,
-`devm_pm_domain_attach_list()` registers the **list pointer itself** as
-the cleanup action’s argument. Each manual detach frees `list->pd_devs`
-and `list`. The registered action still holds that pointer. Its next
-detach reads `list->num_pds` from freed memory and can reach a second
-free. [Managed attachment](/home/sasha/linux-
-cve/drivers/base/power/common.c:329) · [Detach
-implementation](/home/sasha/linux-cve/drivers/base/power/common.c:377) |
-| 2.4 Quality | The patch leaves one owner responsible for release
-throughout both lifecycles. Successful SA8255P resource initialization
-requires successful managed attachment. The generic UART variants use a
-different initializer that does not allocate this list. The deletions
-therefore introduce no missing detach in the paths examined. [GENI
-initialization](/home/sasha/linux-cve/drivers/soc/qcom/qcom-geni-
-se.c:1166) |
+- **2.1 Record:** One file, `drivers/gpu/drm/msm/adreno/a2xx_gpu.c`,
+  **+18/−0**. The two hunks add `a2xx_progress()` and register it in
+  `a2xx_gpu_funcs`.
+- **2.2 Record:** The first hunk reads the base and remaining-size
+  registers for both indirect-buffer levels, compares all four values
+  with the previous per-ring sample, saves the new sample, and returns
+  whether it changed. The second hunk connects that result to the
+  existing hangcheck timer. Previously `made_progress()` returned false
+  immediately for A2xx because the callback was absent. [Posted
+  diff](https://patchwork.freedesktop.org/patch/757299/) · [Local
+  callback handling](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_gpu.c:639)
+- **2.3 Record:** The bug is a false hang diagnosis. When a fence is
+  unchanged and work is outstanding, a changed command-processor sample
+  now earns an extension. An unchanged sample or an exhausted retry
+  budget still permits recovery.
+- **2.4 Record:** The change is surgical. All snapshot fields are
+  initialized, the four register offsets already appear in the A2xx
+  register-dump ranges, and the callback adds no allocation, lock, or
+  hardware write. The timing change matters: registering the callback
+  halves the nominal default period from 500 to 250 ms. Work that keeps
+  the same four values can therefore still time out, while an initial
+  sample differing from saved state can grant a stalled job an
+  extension. The timer rounds expiry and the core caps progress
+  extensions at three. [Register definitions](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/registers/adreno/adreno_common.xml:238) ·
+  [Timer setup](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:916)
+  · [Period and retry constants](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_gpu.h:237)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both local detach lines blame to `5a425dcd533b4`, “Use
-common GENI resource initialisation helpers.” Its parent used unmanaged
-`dev_pm_domain_attach_list()`, for which manual detach was appropriate.
-The commit switched both SA8255P variants to the managed helper and
-retained both detaches. Ancestry places the regression in the v7.3
-development cycle, by v7.3-rc1. |
-| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
-Inspection independently identified `5a425dcd533b4` as the ownership
-change and `f1a325d281279` as the introduction of the managed GENI
-helper. Both are ancestors of local `HEAD`. |
-| 3.3 File history | Intervening local changes include runtime-PM, baud-
-rate, and console fixes. Both detach calls survive at `HEAD`. The
-upstream parent also has `37d7703dbd6ab`, a separate port-ID cleanup
-touching nearby code. |
-| 3.4 Author | Path-limited author history identifies Aniket Randive as
-a repeat GENI UART contributor, including fixes for port-ID handling,
-close timeout, and debug-console probing. `MAINTAINERS` lists Greg
-Kroah-Hartman and Jiri Slaby for TTY/serial, and Konrad Dybcio among the
-Qualcomm maintainers. |
-| 3.5 Prerequisites | The managed helper and the UART conversion are
-present. `37d7703dbd6ab` is absent from local ancestry, and the
-candidate applies and compiles without it. No additional prerequisite
-was found. |
+- **3.1 Record:** `21af872cd8c69` introduced A2xx support in the v5.0
+  development cycle. The hangcheck at that commit already diagnosed a
+  hang from an unchanged, outstanding fence. `d73b1d02de085` added the
+  optional progress mechanism in the v6.2 cycle and implemented it for
+  A6xx. Blame attributes the current A2xx table layout to
+  `491fadb2b818e`, a later move into the GPU catalogue. Both the
+  original A2xx driver and the progress framework are ancestors of local
+  `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. The driver
+  introduction, the contemporary hangcheck code, and the later framework
+  commit establish the history directly.
+- **3.3 Record:** The recent A2xx file history includes the catalogue
+  move, an A225 shader fix (`6a7b0a670ba4d`), and removal of obsolete
+  performance infrastructure (`6477bd5ef0f69`). The candidate is patch 1
+  of 3. Its sibling commits implement callbacks in other GPU drivers.
+- **3.4 Record:** Dmitry Baryshkov is a regular MSM contributor and a
+  listed Qualcomm display maintainer. The Adreno-specific entry lists
+  Rob Clark as maintainer. Clark committed and signed the patch. His
+  sign-off is distinct from a `Reviewed-by` or `Tested-by` statement.
+  [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:8278)
+- **3.5 Record:** The callback signature, `msm_cp_state`, per-ring
+  storage, register definitions, and retry policy all exist in v7.3.6.
+  The A3xx and A5xx patches supply no dependency. [Callback
+  interface](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.h:89) ·
+  [Snapshot and ring state](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_ringbuffer.h:43)
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists and external evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the upstream commit by
-patch ID. It found one revision, a standalone v1 dated September 1,
-2026. The five-message thread contains three human review endorsements.
-An automated reply raised pre-existing runtime-PM, port-ID, and wake-IRQ
-concerns. No reviewer objected to removing the two detaches or requested
-stable inclusion in that thread. [Patch and
-replies](https://lore.kernel.org/linux-serial/20260901-
-probe_cleanup_uart-v1-1-0bc2b00c970e@oss.qualcomm.com/T/) |
-| 4.2 Recipients | `b4 dig -w` identified Greg Kroah-Hartman, Jiri
-Slaby, Konrad Dybcio, Praveen Talari, Naresh Maramaina, and the `linux-
-serial`, `linux-arm-msm`, and `linux-kernel` lists. Praveen also
-authored the commit that introduced the ownership mismatch. |
-| 4.3 Bug report | The issue surfaced during review of the port-ID
-patch. Konrad identified the duplicate detach and suggested removing the
-manual calls. This was a code-review finding. I found no field crash,
-sanitizer report, hardware test, or affected-user count in the examined
-threads. [Konrad’s review](https://lore.kernel.org/linux-
-serial/5bb31efb-3855-41e7-b011-1a5a94fee59f@oss.qualcomm.com/) |
-| 4.4 Related patches | Aniket explained that the PM-domain bug already
-existed independently of the port-ID changes. Praveen and Konrad agreed
-to handle it in a separate patch. This agrees with the clean local
-application without the port-ID commit. [Author’s
-explanation](https://lore.kernel.org/linux-
-serial/5be318fd-5413-4d6e-a8c0-f1b1eb35393a@oss.qualcomm.com/) |
-| 4.5 Stable discussion | Subject- and helper-specific stable archive
-searches returned no matching discussion. I found no independent stable
-nomination or technical objection in those searches. |
+- **4.1 Record:** `b4 dig` matched the committed diff by exact patch ID.
+  The September 27 v1 covered A3xx and A5xx. The September 30 v2 added
+  A2xx as patch 1. V2 was the latest revision found. The retrieved
+  thread contained no A2xx objection, review request, or stable
+  nomination. [V1 cover](https://lore.kernel.org/all/20260927-adreno-
+  progress-v1-0-f0bbbd6a4ac7@oss.qualcomm.com/) · [V2
+  cover](https://lore.kernel.org/all/20260930-adreno-
+  progress-v2-0-3882f0fcd7b4@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included Rob Clark,
+  Sean Paul, Konrad Dybcio, Akhil P Oommen, and the `linux-arm-msm`,
+  `dri-devel`, `freedreno`, and `linux-kernel` lists. The A2xx thread
+  contains no independent test result. [Original
+  message](https://lore.kernel.org/all/20260930-adreno-
+  progress-v2-1-3882f0fcd7b4@oss.qualcomm.com/)
+- **4.3 Record:** Searching for `a2xx_hw_init`, reset, and hangcheck
+  found the author’s patch. I found no independent A2xx report,
+  affected-user count, or hardware trace. The concrete rendering
+  workload measured on A306 belongs to the A3xx patch. [A3xx
+  report](https://lore.kernel.org/all/20260930-adreno-
+  progress-v2-2-3882f0fcd7b4@oss.qualcomm.com/)
+- **4.4 Record:** Patch 2 implements A3xx sampling. Patch 3 uses an
+  additional performance counter on A5xx. The replies about continuing
+  SDM660 hangs were attached to patch 3. Neither sibling is required to
+  build or use the A2xx change. [Series
+  thread](https://lore.kernel.org/all/20260930-adreno-
+  progress-v2-0-3882f0fcd7b4@oss.qualcomm.com/)
+- **4.5 Record:** Searches of the stable archive found no discussion
+  specifically nominating or rejecting this A2xx change. This is a
+  bounded search result and carries no weight in the verdict.
 
-### Phase 5 — Call paths
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The patch changes the probe and remove callbacks. Both
-are registered on `qcom_geni_serial_platform_driver`. [Driver
-registration](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:2220) |
-| 5.2 Callers | The platform bus invokes the callbacks through
-`platform_probe()` and `platform_remove()`. They run during device
-binding and removal. [Platform callbacks](/home/sasha/linux-
-cve/drivers/base/platform.c:1481) |
-| 5.3 Callees | Probe selects `geni_se_domain_attach()` for the SA8255P
-entries. The helper attaches the `power` and `perf` domains. After a
-later failure, such as `uart_add_one_port()` returning an error, probe
-enters the affected cleanup. Remove calls `uart_remove_one_port()`,
-handles RX DMA cleanup, then reaches the other manual detach.
-[Probe](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:1921) ·
-[Remove](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:2038) |
-| 5.4 Reachability | A failed driver probe returns to `really_probe()`,
-whose failure path calls `device_unbind_cleanup()` and
-`devres_release_all()`. On ordinary unbind, `__device_release_driver()`
-calls `device_remove()` before `device_unbind_cleanup()`. In both cases
-devres invokes the saved detach action after the driver’s manual
-release. Administrative device unbind is a verified userspace route.
-[Probe failure](/home/sasha/linux-cve/drivers/base/dd.c:707) · [Removal
-order](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Managed
-cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
-| 5.5 Siblings | The local GENI I²C and SPI drivers also select
-`geni_se_domain_attach()`. Neither driver contains a manual
-`dev_pm_domain_detach_list()` call. [I²C](/home/sasha/linux-
-cve/drivers/i2c/busses/i2c-qcom-geni.c:1334) · [SPI](/home/sasha/linux-
-cve/drivers/spi/spi-geni-qcom.c:1232) |
+- **5.1 Record:** `a2xx_progress()` is the only new function. The other
+  change is the A2xx operations-table entry.
+- **5.2 Record:** `made_progress()` is the sole caller through
+  `gpu->funcs->progress`. It runs from `hangcheck_handler()` in timer
+  context when the completed fence is unchanged and behind the submitted
+  fence. A2xx initializes one ring, and `adreno_active_ring()` returns
+  ring zero. [Hangcheck handler](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_gpu.c:654) · [Active
+  ring](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/adreno_gpu.c:710)
+- **5.3 Record:** The callback calls `gpu_read()` four times and
+  `memcmp()` once, then writes the snapshot into `ring->last_cp_state`.
+  `gpu_read()` uses `readl()` on the GPU register mapping. The ring is
+  zero-allocated. [MMIO accessor](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_gpu.h:654) · [Ring
+  allocation](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_ringbuffer.c:82)
+- **5.4 Record:** Ordinary userspace submissions reach this path.
+  `MSM_GEM_SUBMIT` allows render-node access. Its handler queues a DRM
+  scheduler job, `msm_job_run()` calls `msm_gpu_submit()`, and that
+  function submits to A2xx and arms the timer. The special privileged-
+  submit flag is unnecessary. [Ioctl registration](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_drv.c:804) · [Scheduler
+  callback](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_ringbuffer.c:14) · [Submit and timer
+  arm](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:793)
+- **5.5 Record:** Local A6xx uses the same per-ring comparison, with
+  generation-specific handling for power collapse and prefetched
+  commands. The A3xx sibling uses the same four registers as the
+  candidate. [Local A6xx implementation](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/a6xx_gpu.c:2414) · [A3xx
+  sibling](https://lore.kernel.org/all/20260930-adreno-
+  progress-v2-2-3882f0fcd7b4@oss.qualcomm.com/)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138e`. The checked-out source contains the managed attachment
-and both manual releases. [Probe-error detach](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:2034) · [Remove
-detach](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:2059) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded. The
-two function hunks moved by 31 and 30 lines. Applying the patch to an
-isolated copy with zero fuzz produced exactly the four expected
-deletions. The patched ARM64 driver object compiled with GENI UART and
-console support enabled. |
-| 6.3 Equivalent fix | The local file history and current ownership
-paths show no equivalent fix. Both manual calls still coexist with the
-registered cleanup action. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, consistent
+  with the Makefile. The A2xx operations table has no `.progress` entry,
+  and the generic code still returns false for a missing callback. The
+  bug is present. [Local A2xx table](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/a2xx_gpu.c:537)
+- **6.2 Record:** **Clean apply.** The local target file and upstream
+  parent have the identical blob `df4cded9143f8`. `git apply --check`
+  passed. In an isolated source tree, the patched file matched upstream
+  byte for byte and built as a 32-bit ARM object with
+  `CONFIG_DRM_MSM=m`. `llvm-nm` confirmed the object contains
+  `a2xx_progress`.
+- **6.3 Record:** The scoped local history search and direct inspection
+  found no equivalent A2xx fix. The existing A6xx callback is registered
+  only in other operations tables.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
-defect is in a platform-specific Qualcomm serial driver. The patch
-changes neither serial core nor PM core. |
-| 7.2 Activity | The most recent 20 local serial-subsystem commits
-include active fixes across multiple drivers. The GENI file history also
-shows recent console and runtime-PM changes. Blame identifies the
-specific regression despite that surrounding activity. |
+- **7.1 Record:** **Peripheral, hardware-specific.** The affected
+  subsystem is the DRM/MSM Adreno A2xx GPU driver. The catalogue assigns
+  this operations table to A200, its i.MX51 variant, A220, and A225.
+  [A2xx catalogue](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/adreno/a2xx_catalog.c:12)
+- **7.2 Record:** The Adreno subsystem is active. Its latest 20 local
+  path-history entries include resume, runtime power management, and
+  register-access fixes. The A2xx fence-only behavior predates that
+  recent work.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Devices matching the SA8255P-compatible GENI UART or
-debug UART, with `CONFIG_SERIAL_QCOM_GENI` enabled. The debug-console
-match additionally requires `CONFIG_SERIAL_QCOM_GENI_CONSOLE`.
-[Kconfig](/home/sasha/linux-cve/drivers/tty/serial/Kconfig:916) ·
-[Device matches](/home/sasha/linux-
-cve/drivers/tty/serial/qcom_geni_serial.c:2197) |
-| 8.2 Trigger | Successful PM-domain attachment followed by a probe
-error reaching the cleanup label, or removal of a successfully bound
-port. The duplicate release requires no timing race. The sysfs unbind
-attribute is owner-write-only (`0200`). I found no ordinary unprivileged
-TTY I/O path to these callbacks. Field frequency is unknown. [Unbind
-permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **HIGH.** The second invocation dereferences freed
-kernel memory and can free it again. A particular crash outcome on
-hardware remains unverified. |
-| 8.4 Trade-off | **High benefit for affected devices, low regression
-risk.** Four deletions restore single ownership on two reachable
-teardown paths. The managed action retains everything required to detach
-the domains and free the list. |
+- **8.1 Record:** Affected users are those running the MSM driver on a
+  supported A2xx GPU. The change is confined to that hardware’s callback
+  table.
+- **8.2 Record:** The trigger is outstanding work whose completion fence
+  remains unchanged at a hangcheck observation even though the command
+  processor has advanced. A process with access to the render node can
+  submit such work through the ordinary interface. Its frequency on
+  deployed A2xx systems is unverified.
+- **8.3 Record:** **High severity for affected GPU clients.** If the job
+  is still outstanding when recovery runs, the worker advances its
+  fence, resets the GPU, retires the presumed offending job, and replays
+  the remaining jobs. This establishes a concrete consequence even
+  without relying on the reported persistent failure after repeated
+  resets. [Recovery worker](/home/sasha/linux-
+  cve/drivers/gpu/drm/msm/msm_gpu.c:461)
+- **8.4 Record:** **High benefit for affected workloads, low backport
+  risk.** The patch can prevent a valid job from being discarded. The
+  main trade-off is the shorter sampling period for work that shows no
+  change in the four observed registers. The existing retry cap bounds
+  how long changing samples can postpone recovery.
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-**9.1 Record:** Evidence for backporting includes a verified local
-ownership regression, two reachable cleanup paths, three human reviews,
-clean application, and a successful ARM64 build. The limitation is
-runtime evidence. Neither a hardware teardown test nor failure frequency
-was established. The recommendation rests on the local release sequence.
-
-**9.2 Record:** Applying the requested checklist against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) gives the following results.
+- **9.1 Record:** Evidence for backporting includes the reachable false-
+  reset path, loss of the presumed offending submission, existing
+  bounded retry logic, identical source context, successful ARM
+  compilation, and passing logic checks. The principal uncertainty is
+  hardware coverage: A2xx register movement under real workloads, field
+  frequency, and the persistent second-reset failure were not
+  independently verified.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Ownership and cleanup order
-verified in source. Patched ARM64 object compile-tested, including
-console support. Hardware execution remains unverified. |
-| Fixes a real user-affecting bug | PASS | Removal of a bound affected
-UART reaches duplicate cleanup. A post-attachment probe failure can
-reach it as well. |
-| Important issue | PASS | Kernel use-after-free and potential double-
-free. |
-| Small and contained | PASS | One driver file, four deletions, two
-callbacks. |
-| No new feature or API | PASS | The patch only removes code. |
-| Applies to this checkout | PASS | Direct applicability check, zero-
-fuzz application, and ARM64 compilation succeeded. |
+| Obviously correct and tested | PASS | ARM object build and executable
+tests of the actual callback and retry logic passed. Hardware coverage
+remains unverified. |
+| Fixes a real user-visible bug | PASS | Normal render submissions can
+be falsely reset and retired. |
+| Fixes an important issue | PASS | A false GPU reset can interrupt
+valid rendering work. |
+| Small and contained | PASS | 18 additions in one hardware-specific
+file. |
+| No new feature or API | PASS | Implements an existing internal
+watchdog callback. |
+| Applies to the local tree | PASS | Identical preimage, clean apply,
+successful target-object build. |
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-driver memory-safety fix.
-
-**9.4 Record:** Backport the upstream patch as written to the checked-
-out tree. It removes both duplicate releases without requiring the
-neighboring port-ID change.
+- **9.3 Record:** The ordinary hang/correctness rule applies. No device-
+  ID, quirk, device-tree, build, or documentation exception is needed.
+- **9.4 Record:** The verified loss of valid GPU work justifies taking
+  the standalone patch for v7.3.6.
 
 ### Verification
 
-- **Phases 1–2.** Located the exact upstream commit by a path-limited
-  subject search. `git show`, `--numstat`, the pre- and post-image
-  blobs, and `git diff --check` confirmed the message, trailers, three
-  hunks, and four deletions. Read the local attach, action-registration,
-  and detach implementations to establish pointer identity and both
-  frees.
-- **Phase 3.** Ran line-limited blame on both detaches, the header, and
-  the common helper. Inspected the introducing diffs, release-boundary
-  ancestry, local and upstream file histories, path-limited author and
-  helper searches, and `MAINTAINERS`. The helper conversion is in local
-  ancestry. The neighboring port-ID fix is outside it.
-- **Phase 4.** Ran `b4 dig -c 4a86249c87ec` and its `-a`, `-w`, and `-m`
-  modes. Read the complete five-message thread and the earlier port-ID
-  discussion. Direct web and HTTP archive requests failed, including
-  HTTP 403 responses. The `b4` and `liblore` archive paths recovered the
-  original correspondence. Targeted stable queries returned no match.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body reads to trace driver registration, platform dispatch,
-  managed attachment, both cleanup paths, devres action execution, and
-  administrative unbind. Compared the GENI I²C and SPI call sites.
-- **Phase 6.** Verified the tag, HEAD SHA, Makefile version, working
-  driver against `HEAD`, recent file history, and patch applicability. A
-  temporary build initially hit a filesystem space error. The retry
-  completed in an isolated build directory. `file` identified the result
-  as an AArch64 relocatable object. `nm` found both callbacks and the
-  managed GENI helper reference, with no reference to
-  `dev_pm_domain_detach_list`. A direct line diff confirmed the exact
-  four deletions.
-- **Phases 7–8.** Checked the path-limited serial history, Kconfig,
-  Makefile, device-tree binding, match table, error branches, and unbind
-  permissions. These establish the affected configuration and reachable
-  lifecycle events. Hardware crash behavior, field frequency, and an
-  unprivileged trigger remain unverified.
-- **Phase 9.** Compared those results with the checked-out
-  `Documentation/process/stable-kernel-rules.rst`. The worktree driver
-  remained identical to `HEAD` throughout verification.
+| Phase | Actions and results |
+|---|---|
+| 1 | Used a path- and date-limited subject search to identify the
+upstream object. `git show` confirmed the subject, body, author,
+committer, and trailers. |
+| 2 | Inspected both diff hunks and `--numstat`, the register XML, all
+three A2xx dump tables, the state layout, and timer setup. Confirmed
++18/−0, four register reads, a halved nominal interval, and three
+permitted extensions. |
+| 3 | Ran targeted blame, file and author histories, function/subject
+searches, `git show` on the driver and framework introductions, and
+`merge-base --is-ancestor` checks against release boundaries and `HEAD`.
+Verified the v5.0 and v6.2 history, catalogue move, and local
+prerequisites. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Read
+both series and the eight-message v2 thread. Direct browser access
+failed, but the lore mbox and Patchwork page were retrieved separately.
+Scoped `lei` searches found the author’s report and no A2xx-specific
+stable discussion. |
+| 5 | Semcode was unavailable. Traced the ioctl, scheduler, submit,
+timer, callback, and recovery paths with source searches and direct
+reads. Compared A6xx and the A3xx sibling. |
+| 6 | Checked the version, blobs, ancestry, local history, and clean
+application. Built `a2xx_gpu.o` with LLVM and ARM `multi_v7_defconfig`.
+`file`, `llvm-nm`, and a byte comparison verified the object
+architecture, callback symbol, and patched source. The checkout’s driver
+file remained unchanged. |
+| 7 | Read `MAINTAINERS`, Kconfig, the A2xx catalogue, and the latest 20
+Adreno history entries to verify ownership, hardware scope, and
+activity. |
+| 8 | Inspected fence publication and recovery ordering. Ran the actual
+callback and `made_progress()` against mock register reads. The checks
+passed for a missing callback, each register changing independently,
+repeated identical samples, retry exhaustion, and retry reset. No A2xx
+hardware was available. |
+| 9 | Compared those results with the checked-out stable rules. The
+verdict rests on the verified false-reset and job-retirement path,
+independently of the unverified repeated-reset outcome. |
 
 **YES**
 
- drivers/tty/serial/qcom_geni_serial.c | 4 ----
- 1 file changed, 4 deletions(-)
+ drivers/gpu/drm/msm/adreno/a2xx_gpu.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/drivers/tty/serial/qcom_geni_serial.c b/drivers/tty/serial/qcom_geni_serial.c
-index dbb1bb7160cc1..81a250538df13 100644
---- a/drivers/tty/serial/qcom_geni_serial.c
-+++ b/drivers/tty/serial/qcom_geni_serial.c
-@@ -20,7 +20,6 @@
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/panic_notifier.h>
--#include <linux/pm_domain.h>
- #include <linux/pm_opp.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-@@ -2031,7 +2030,6 @@ static int qcom_geni_serial_probe(struct platform_device *pdev)
- 				 DMA_RX_BUF_SIZE, DMA_FROM_DEVICE);
- 		port->rx_dma_addr = 0;
- 	}
--	dev_pm_domain_detach_list(port->se.pd_list);
- 	return ret;
+diff --git a/drivers/gpu/drm/msm/adreno/a2xx_gpu.c b/drivers/gpu/drm/msm/adreno/a2xx_gpu.c
+index df4cded9143f8..59d2f1684e6a4 100644
+--- a/drivers/gpu/drm/msm/adreno/a2xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a2xx_gpu.c
+@@ -489,6 +489,23 @@ static u32 a2xx_get_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return ring->memptrs->rptr;
  }
  
-@@ -2055,8 +2053,6 @@ static void qcom_geni_serial_remove(struct platform_device *pdev)
- 				 DMA_RX_BUF_SIZE, DMA_FROM_DEVICE);
- 		port->rx_dma_addr = 0;
- 	}
--
--	dev_pm_domain_detach_list(port->se.pd_list);
- }
- 
- static int __maybe_unused qcom_geni_serial_runtime_suspend(struct device *dev)
++static bool a2xx_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
++{
++	struct msm_cp_state cp_state = {
++		.ib1_base = gpu_read(gpu, REG_AXXX_CP_IB1_BASE),
++		.ib2_base = gpu_read(gpu, REG_AXXX_CP_IB2_BASE),
++		.ib1_rem  = gpu_read(gpu, REG_AXXX_CP_IB1_BUFSZ),
++		.ib2_rem  = gpu_read(gpu, REG_AXXX_CP_IB2_BUFSZ),
++	};
++	bool progress;
++
++	progress = !!memcmp(&cp_state, &ring->last_cp_state, sizeof(cp_state));
++
++	ring->last_cp_state = cp_state;
++
++	return progress;
++}
++
+ static struct msm_gpu *a2xx_gpu_init(struct drm_device *dev)
+ {
+ 	struct a2xx_gpu *a2xx_gpu = NULL;
+@@ -553,6 +570,7 @@ const struct adreno_gpu_funcs a2xx_gpu_funcs = {
+ 		.gpu_state_put = adreno_gpu_state_put,
+ 		.create_vm = a2xx_create_vm,
+ 		.get_rptr = a2xx_get_rptr,
++		.progress = a2xx_progress,
+ 	},
+ 	.init = a2xx_gpu_init,
+ };
 -- 
 2.53.0
 
