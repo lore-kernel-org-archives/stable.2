@@ -1,63 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874630;
-	b=IMQ1x+jL1s9nROUQR0qqvepC0WkvWR26yvYztLVAVMMbIrk3SinWf5tzNiXOgWnStaXI
-	 8kPl9jtrz0OIzIQf5zGU2qKDm8pZOqzqNMfQxDHApnu3lFD6UnZEWXsTrsIp+NoZshN2G
-	 cvietc0cVZy2TJiZVqDaejS3WLePlGgWXMeB5iDmBpC2vnqYbVCYxVFy4rfKTjIeNYfZS
-	 Emgt9al6v3RUGbMfQ62d9eX+hYL3K3qXGPLq1OBoE1jwO7ms8JfDHzmsFe3OQLhHcTlK9
-	 +MnjLVEVLEtuAtwb7Gcz3W324WSz33GZ26EIcgd7sDuZjOHIIqbEZcym+mzCupdvtLQ==
+	t=1797874635;
+	b=00+qqWdpGLnBVWlOHypemXYtNioO4wfqsSkgEXSiIG5JEcW4KzmtEB8hufD7TdgL26TU
+	 MOJeWAHtU5FvsftqGDwtwwx6Lt/G9gKnkSFPxxzExoyQfud0mLQf+CkbnsYE0h1WopYLf
+	 F0/s6a00gCSqTYRrNeY4gBMeFy/ppa4ssU/cUUvxIMfPj633sWecA17EnOf9FZ7NWVsq7
+	 cLRGBFBI+esMX2uyoZR0ToHRz+B5cV6LDv4nKmdD8zs1vKqSymFPkLiXqFSTlQ+eFCBxB
+	 u17OpZVmRgq9nTLND/WzG8V5A8nuUmFmXJ4QR6YTDyGhG7e1cKMlMjR67+bGPB4vcjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874635;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4Plg1JkJn98oM+2ddqgWbXP7yzVL7b3Dd0nFga6UzW8=;
-	b=wGpRhCY26F4w/ZKiwfYxAiZfVC6qOhxg5MTX0Z5sLmc74CpQFC2RcqrFoD0Jvy4XXwXV
-	 m35Bn2Bqs6UjHAIm4CioLcHX1n+BzC13rDPFsZAiDHzYJyovjrU7NcjPw5Dhr0C2W8Y8p
-	 OBIYcKmrLSCDK9YdgC7LpJ6mfBcNuZoJUqNW18cGD4YF3Wi3IFjrqIuF/mpU2qkJRfRm5
-	 XP2o61eaqOhs4ATetqH4f3/Vbqa7QFONumE8XF3zM/9UcwZYwsxw4srlVW4Efhviyxm3Q
-	 tHsUJsQSY5AIvHQakIbwiqImU7K5gqumsukuL7olIg5JWKlWK5gSbyFPSF06lPp7yUQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=n+g69q3qWAT0Pch1c+fHth+OG6tsKOIz3oCcBiU5dXc=;
+	b=bYT43P9JxYFIMcVRMNA7m1fS7Xl5bfYIs4xJVYxHLpfUwJA3QPDUzKSw67B3yXTwKYys
+	 DF8OBZptadhrwq/5qZbWrQZ/2b0kpX1fCT53wDRbr1eHO+0WuDlyueMfVLQh+dPPZ2HUH
+	 Lo1lrEPV0KRi1fen61FOHub9NmgxJOLO25AJ6R6+8noPe9NShSaBxu4LunsQFTqrZsHNm
+	 jsRp/n1s2UKduqpaQwqeYZMbHbMyDaS/1qhJuebZK6n6Ex8qWosFa6haWMbApdbNahCeq
+	 k0Zl+mgkChW1Uy5iTr6HKrR/M1tA63gIdbJz/Q/OCX4suCQ7qwQ8q01o/qKwM4Ew/lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tyxg9rW9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEfpWv0z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063756133DDD;
-	Mon, 21 Dec 2026 17:37:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 111BE607146B;
+	Mon, 21 Dec 2026 17:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tyxg9rW9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C9A1F000D9;
-	Mon, 21 Dec 2026 17:37:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEfpWv0z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C47CA1F000D9;
+	Mon, 21 Dec 2026 17:37:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874629;
-	bh=4Plg1JkJn98oM+2ddqgWbXP7yzVL7b3Dd0nFga6UzW8=;
+	s=k20260515; t=1797874634;
+	bh=n+g69q3qWAT0Pch1c+fHth+OG6tsKOIz3oCcBiU5dXc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tyxg9rW9zxkeDvqgUwHBUwgZsQKMeW4bxHeJz6hDEo5Ubz16d6apOaRSrmaOwChln
-	 CuPCXW3so26VY2N8VbqYAEU7gCaFj3rcHYS1IKv0R9zyWGZT2kI95oBIMPdYrAbkEe
-	 +cm3o/GWPckoD6IZaAr409BUo6fboJbg/6WK8/by1UojiyN4DH7b7Dy8ryrVumwo9o
-	 irU6zH8g6H4lCoBiS8KtsfYsgl5hKGL6yQp8vuhg6Pwu7jat4Zz4YShJx4VkCbqmFU
-	 gmddohZQMfbEtXad8ocsj71+QkkeFKKk7T9i/hiF9hulw2tXhadESdeeYEBc9GwTX4
-	 Jf2Ac0LScLmdw==
+	b=IEfpWv0z/BnAbRgYakuga7qimZdDbgmHBFQkZPT66urEduDOiU0q5m9vslunYSuuq
+	 XFZIYtFx550kPnRg0hQSGIvHT9j4ubdjPgV8xRUGq2mFOzIv4gIDrwCz/WoKwPRvjR
+	 5JXYB46ac7megGERI+sIVXgXji0SyhjrfvK5yMWP5thDJCQ+kSMeCaMNYJFBw9NlUd
+	 dXbR4BC+gJCNRfbaw3YGNitjW5mTjv+9KMAafzOqmjkKn0xxwFbOAenLauvSGtqdn2
+	 WgxmTjMsGb7+L4L2RQW8fopdEkJnxgcLy2bqUuaLEZzEIA7EKwMNCWTONWTbhH1x1C
+	 WtzuKWP1zbQbA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+	Thomas Gleixner <tglx@kernel.org>,
+	John Stultz <jstultz@google.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	tglx@linutronix.de,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: mld: avoid leaking error recovery buffer
-Date: Mon, 21 Dec 2026 12:01:28 -0500
-Message-ID: <20261221171316.1184659-773-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] timekeeping: Use READ_ONCE/WRITE_ONCE() for ktime_sec to prevent tearing
+Date: Mon, 21 Dec 2026 12:01:31 -0500
+Message-ID: <20261221171316.1184659-776-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,245 +64,296 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 
-[ Upstream commit d9504926b43d721659db69c81eae534b09c63d32 ]
+[ Upstream commit bc5b66c300b87544e6861b8dff8c45958603cba5 ]
 
-If we allocated a recovery buffer, but didn't eventually send the
-recovery command (for example because we failed to load the FW),
-We won't free the buffer until the module is unloaded.
-If in between another FW error occured, we will override the pointer
-with a new allocated buffer without freeing the previous one.
+The timekeeper update path uses a bulk memcpy() to synchronize the
+timekeeper structure, which is not guaranteed to be atomic. This allows for
+torn reads in ktime_get_seconds() which bypasses the sequence counter
+protection for performance.
 
-Fix this by freeing a previous buffer before allocating a new one.
+To prevent reading a torn ktime_sec value, enforce atomic-like
+access by using WRITE_ONCE() for the critical field before the bulk
+memcpy() in timekeeping_update_from_shadow(). Correspondingly, use
+READ_ONCE() in ktime_get_seconds() to ensure a fresh, consistent load
+from memory.
 
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Link: https://patch.msgid.link/20260922144819.36e637b8162a.Ida6e834d7f5d1e69d46c47e2e46db1e87a57ac71@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+The same was done for xtime_sec and ktime_get_real_seconds() in commit
+d7fc133bf91f ("timekeeping: Use READ_ONCE/WRITE_ONCE() for xtime_sec to
+prevent tearing").
+
+Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Acked-by: John Stultz <jstultz@google.com>
+Link: https://patch.msgid.link/20260903-timekeeping-ktime_sec-v1-1-b33017536aa9@linutronix.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# iwlwifi mld: free the old error recovery buffer before allocating a
-new one (v7.3.6): backport YES
+# Backport analysis: "timekeeping: Use READ_ONCE/WRITE_ONCE() for
+ktime_sec to prevent tearing" (upstream bc5b66c300b87) for v7.3.6
 
-This is a 7-line, clearly correct fix for a memory leak on the firmware
-error-recovery path. The leak happens when a recovery fails and a later
-firmware error starts another one. The buggy code is in this tree and
-the upstream commit applies cleanly here.
+My verdict is YES, but the benefit is small. This is a two-line, zero-
+risk fix for a lockless data race. No real-world tearing has been
+reported. The same fix for `xtime_sec` (d7fc133bf91f) came from a syzbot
+KCSAN report. It is already in v7.3, so this commit makes the two fields
+consistent.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Subsystem is `wifi: iwlwifi: mld`. The verb is "avoid
-  leaking", and the claimed intent is to stop the error recovery buffer
-  from leaking.
-- **1.2 Tags.**
-  - Reviewed-by: Johannes Berg (iwlwifi/wireless maintainer).
-  - Link: patch.msgid.link/20260922144819.36e637b8162a…@changeid.
-  - SoB: Miri Korenblit (iwlwifi maintainer, who wrote the driver).
-  - No Reported-by, Tested-by or Fixes: tag. No syzbot.
-- **1.3 Body.** The recovery buffer is allocated when a firmware error
-  triggers a SW reset. If the recovery command is never sent (for
-  example, firmware load fails), the buffer stays allocated. The next
-  firmware error overwrites `mld->error_recovery_buf` with a new
-  allocation and loses the old one. The symptom is a kernel memory leak.
-  No affected versions are named.
-- **1.4 Hidden fix?** No. It is plainly a leak fix.
+- **Step 1.1 Record:** Subsystem is `timekeeping:` (kernel/time). The
+  verb is "Use … to prevent tearing", a race/data-integrity fix. Intent:
+  stop torn reads of `ktime_sec` in `ktime_get_seconds()`.
+- **Step 1.2 Record:** Tags:
+  - Signed-off-by: Thomas Weißschuh (author, linutronix)
+  - Signed-off-by: Thomas Gleixner (timers maintainer)
+  - Acked-by: John Stultz (timekeeping maintainer)
+  - Link: patch.msgid.link/20260903-timekeeping-ktime_sec-v1-1-…
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **Step 1.3 Record:** `timekeeping_update_from_shadow()` publishes the
+  shadow timekeeper with a bulk `memcpy()` inside the seqcount write
+  section. `ktime_get_seconds()` reads `ktime_sec` with no seqcount.
+  Because `memcpy()` is not guaranteed to store each word atomically, a
+  concurrent reader can see a torn value. The commit points to
+  d7fc133bf91f, which fixed the same thing for `xtime_sec`. No affected
+  versions are given; the reader dates from 2014.
+- **Step 1.4 Record:** This is a data-race fix written as an annotation.
+  It applies the same pattern as the earlier, syzbot-reported sibling to
+  the one remaining lockless seconds reader.
 
 ## Phase 2: Diff
 
-- **2.1 Scope.** One file (`mld/mld.c`), +7/-0, in one function:
-  `iwl_mld_read_error_recovery_buffer()`.
-- **2.2 Before and after.**
-  - Before: it allocates with `kzalloc(src_size, GFP_ATOMIC)` and
-    assigns `mld->error_recovery_buf` unconditionally on success, so any
-    earlier buffer is lost.
-  - After: it calls `kfree(mld->error_recovery_buf)` and sets the
-    pointer to NULL before allocating.
-- **2.3 Mechanism.** A resource leak: a pointer is overwritten without
-  being freed. The buffer is normally freed in only two places:
-  - `iwl_mld_send_recovery_cmd()` (fw.c:411). This runs from
-    `iwl_mld_start_fw` only when `in_hw_restart` is set, and after the
-    firmware load and several config commands have succeeded. Any
-    earlier `return ret` skips it.
-  - `iwl_op_mode_mld_stop()` (mld.c:530) on module unload.
-- **2.4 Quality.** `kfree(NULL)` is safe, and the pointer is cleared
-  right after the free. I checked whether the new kfree could free a
-  buffer while it is being sent:
-  - `sw_reset` runs from `iwl_trans_restart_wk`. That worker first calls
-    `iwl_op_mode_dump_error` with `IWL_ERR_CONTEXT_WORKER` (iwl-
-    trans.h:1012), which takes `wiphy_lock` in `iwl_mld_dump_error`. So
-    it waits for any in-flight `start_fw`, which holds the wiphy lock
-    and frees the buffer itself.
-  - The restart path is single-threaded: one delayed work, and
-    `ieee80211_restart_hw` is only called from `restart_nic`.
-  - I found no new risk.
+- **Step 2.1 Record:** One file, `kernel/time/timekeeping.c`, +3/−1 (one
+  comment line, one `WRITE_ONCE`, one `READ_ONCE`). Functions touched:
+  `timekeeping_update_from_shadow()` and `ktime_get_seconds()`. A small,
+  surgical change.
+- **Step 2.2 Record:**
+  - **Hunk 1:** Before, `ktime_sec` reached `tk_core` only through
+    `memcpy`. Now `WRITE_ONCE(tkd->timekeeper.ktime_sec, tk->ktime_sec)`
+    runs first. The later `memcpy` then rewrites the same bytes, so even
+    a byte-wise copy can't expose a mixed value.
+  - **Hunk 2:** The plain `return tk->ktime_sec` becomes `READ_ONCE()`,
+    a single marked load.
+- **Step 2.3 Record:** Category (b), a data race fixed with
+  `READ_ONCE`/`WRITE_ONCE`. The broken part is the lockless reader
+  racing a non-atomic `memcpy` writer. The fix stores the new value
+  atomically before the bulk copy.
+- **Step 2.4 Record:** The fix is obviously correct and identical in
+  shape to the `xtime_sec` lines just above it. Regression risk is
+  essentially none: one extra aligned store per timekeeper update, and
+  the reader still returns the same value.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** All of `iwl_mld_read_error_recovery_buffer` comes from
-  d1e879ec600f9b (Miri Korenblit, 2025-02-16), the initial mld driver
-  import, merged for v6.15. It is unchanged since then.
-- **3.2 Fixes: tag.** Not applicable (none present). The effective
-  origin is d1e879ec600f9b, which is in this tree.
-- **3.3 File history.** The recent mld.c commits in v7.3.6 are unrelated
-  (NAN, BIOS, hcmd names, recovery state reset). The same 15-patch
-  series has patch 11/15, c5dda1236138b "log error when missing a
-  recovery buffer" (fw.c, logging only). It is not a prerequisite.
-- **3.4 Author.** Miri Korenblit is the iwlwifi maintainer and wrote
-  this code.
-- **3.5 Dependencies.** None. `git show d9504926b43d7 | git apply
-  --check` passes on v7.3.6.
+- **Step 3.1 Record:** `git blame` puts the `ktime_get_seconds()` body
+  in 9e3680b1750b9a (Heena Sirwani, 2014). The `WRITE_ONCE(xtime_sec)`
+  line and comment come from d7fc133bf91f; the `memcpy` line from
+  147ba943024e56 (2024). The racy reader has been in place since about
+  v3.19.
+- **Step 3.2 Record:** There is no Fixes: tag. The referenced sibling
+  d7fc133bf91f is in this tree: `git merge-base --is-ancestor` confirms
+  it is in v7.3-rc1 and v7.3.
+- **Step 3.3 Record:** Since v7.3, the tree has two later timekeeping
+  changes (ab32bad9df6f6, 427810d79c66a). Neither touches these hunks.
+  This is a standalone single patch.
+- **Step 3.4 Record:** The author is a regular timekeeping and vDSO
+  contributor at linutronix. It was applied by tglx and acked by John
+  Stultz, both maintainers.
+- **Step 3.5 Record:** The only dependency is the context from
+  d7fc133bf91f, which is present. `git apply --check` of the upstream
+  diff succeeds on v7.3.6.
 
 ## Phase 4: Mailing list
 
-- **4.1 Thread.** I fetched it with `b4 mbox` on the msgid. It is patch
-  12/15 of "[PATCH iwlwifi-next 00/15] wifi: iwlwifi: updates -
-  2026-09-22". The thread has 16 messages (cover letter plus 15 patches)
-  and no replies: no NAKs, no stable nomination, no review comments.
-- **4.2 Reviewers.** Johannes Berg's Reviewed-by is in the commit. It
-  went through iwlwifi-next.
-- **4.3 Bug report.** None. The bug was found internally.
-- **4.4 Series.** It is self-contained. The other patches in the series
-  are independent.
-- **4.5 Stable list.** A `lei` search for the subject returned nothing.
-  I found no stable discussion.
+- **Step 4.1 Record:** `b4 dig -a` finds only v1 (2026-09-03) plus the
+  tip-bot2 "timers/core" commit notice (2026-09-29). The full thread,
+  fetched with `lei`, has 3 messages: the patch, John Stultz's Acked-by,
+  and the tip-bot notice. There are no objections or NAKs and no stable
+  discussion. It went to timers/core, not timers/urgent, so the
+  maintainers didn't treat it as urgent.
+- **Step 4.2 Record:** Cc list: tglx, Stephen Boyd, John Stultz (the
+  timekeeping maintainers) and linux-kernel.
+- **Step 4.3 Record:** There is no bug report for `ktime_sec`. The
+  sibling's report (syzbot+72789cd1697965e714ca) is "KCSAN: data-race in
+  ktime_get_real_seconds / timekeeping_update_from_shadow". It was a
+  304-byte memcpy write reached from `clock_adjtime`, with "value
+  changed: 0x77359b00 -> 0x77359c00". `ktime_sec` sits in the same
+  memcpy and has the same exposure.
+- **Step 4.4 Record:** Not part of a series.
+- **Step 4.5 Record:** Neither this commit nor d7fc133bf91f appears in
+  ~/stable-queue, so the sibling has not gone to older stable trees.
+  That matters less for 7.3.y, which already has it from mainline.
 
 ## Phase 5: Code semantics
 
-- **5.1 Function.** `iwl_mld_read_error_recovery_buffer()`.
-- **5.2 Callers.** Only `iwl_mld_restart_nic()` (mld.c:642), which is
-  called from `iwl_mld_sw_reset()` (mld.c:729). That is called from
-  `iwl_trans_opmode_sw_reset()` in the trans restart worker (iwl-
-  trans.c:254) on every firmware error recovery while
-  `fw_status.running` is set and `restart_required` is set.
-- **5.3 Callees.** `kzalloc(GFP_ATOMIC)`, `iwl_trans_read_mem_bytes`,
-  `kfree`.
-- **5.4 Reachability.** The path runs when the device firmware asserts.
-  Users cannot trigger it directly; it depends on firmware or hardware
-  faults. The leak needs the recovery to fail before `send_recovery_cmd`
-  runs (firmware load failure, or an early config command failing),
-  followed by another firmware error.
-- **5.5 Similar code.** mvm has the same pattern unfixed (mvm/ops.c:2046
-  assigns without freeing first). That doesn't affect this decision.
+- **Step 5.1 Record:** Functions: `timekeeping_update_from_shadow()` and
+  `ktime_get_seconds()`.
+- **Step 5.2 Record:** `ktime_get_seconds()` is called from 34 files,
+  including btrfs transaction aging, nfsd (`nfs4state` bloom-filter swap
+  timing, export stats), ocfs2 orphan scan, ubifs, cgroup cpuset-v1 and
+  networking.
+- **Step 5.3 Record:** The writer runs on every timekeeper update: tick,
+  settimeofday, adjtimex, and clock_adjtime (as in the syzbot trace).
+- **Step 5.4 Record:** The race is reachable all the time (tick vs. any
+  reader), and an unprivileged user can trigger readers. Whether a torn
+  value actually shows up depends on how the arch's memcpy stores an
+  aligned word.
+- **Step 5.5 Record:** The only other lockless seconds reader,
+  `xtime_sec`, was already fixed the same way. Only `um` uses the
+  generic byte-wise `lib/string.c` memcpy; other arches use their own
+  word or wide copies.
 
-## Phase 6: This tree
+## Phase 6: This tree (v7.3.6)
 
-- **6.1 Code present?** Yes. v7.3.6 has the identical function at
-  mld.c:613-638.
-- **6.2 Backport difficulty.** It applies cleanly as-is.
-- **6.3 Related fixes already here?** None.
+- **Step 6.1 Record:** `git describe` reports v7.3.6. The buggy code is
+  here: line 1173 is `return tk->ktime_sec;` and lines 866–867 are
+  `WRITE_ONCE(xtime_sec)` then `memcpy`.
+- **Step 6.2 Record:** The patch applies cleanly (checked).
+- **Step 6.3 Record:** No equivalent `ktime_sec` fix is present.
 
 ## Phase 7: Subsystem
 
-- **7.1** iwlwifi mld is the driver for Intel Wi-Fi 7 parts (BE200/BE201
-  and later), common in current laptops. Criticality: IMPORTANT, driver-
-  specific.
-- **7.2** The driver is under very active development.
+- **Step 7.1 Record:** kernel/time timekeeping is CORE and affects all
+  users.
+- **Step 7.2 Record:** It is actively developed (aux clocks, NTP rework
+  in the 7.x cycle). This particular reader is mature and unchanged
+  since 2014.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** Users of Intel mld-driven Wi-Fi hardware.
-- **8.2 Trigger.** Repeated firmware errors where a recovery fails
-  partway. This is realistic on flaky firmware or hardware, where
-  firmware assert loops are a known field pattern. It cannot be
-  triggered by unprivileged users.
-- **8.3 Severity.** Each failed recovery cycle leaks one buffer of
-  `error_log_size` bytes, a size taken from the firmware TLV (iwl-
-  drv.c:1295). Leaks accumulate until the module is unloaded. Severity
-  is MEDIUM: a leak on an error path, not a crash.
-- **8.4 Risk vs benefit.** Benefit is modest. Risk is very low: two
-  statements, `kfree(NULL)` is safe, and the access is serialized as
-  described in 2.4.
+- **Step 8.1 Record:** Universal; every arch and config.
+- **Step 8.2 Record:**
+  - The concurrent race happens constantly and needs no privilege.
+  - A visible tear needs memcpy to split the aligned `unsigned long`
+    store while the value carries across a byte or word boundary.
+  - That is architecturally allowed (e.g. x86 `rep movsb` with FSRM) but
+    very unlikely in practice.
+  - KCSAN will flag it, as it did for `xtime_sec`.
+- **Step 8.3 Record:**
+  - If a tear happens, `ktime_get_seconds()` briefly returns a wrong
+    monotonic second count. It could jump back or forward by 256 seconds
+    or more.
+  - That could misfire timeouts in btrfs, nfsd or ocfs2.
+  - Severity: MEDIUM if hit, but the probability is low. Without the
+    fix, KCSAN reports it as a data race.
+- **Step 8.4 Record:** Benefit is low to medium (closes a real data race
+  in a core API and matches the sibling already in 7.3). Risk is very
+  low (3 lines, annotation only, no behaviour change on the normal
+  path). The ratio favours backporting.
 
 ## Phase 9: Synthesis
 
+**Step 9.1 Record:**
 - **For:**
-  - It is a real leak in code that is in this tree.
-  - The fix is trivially correct, written by the maintainer and reviewed
-    by Johannes Berg.
-  - It applies cleanly and has no dependencies.
+  - It fixes a real lockless data race of the same class syzbot/KCSAN
+    reported for `xtime_sec`.
+  - Core timekeeping API with many callers.
+  - Trivial and obviously correct; acked by the maintainers.
+  - Applies cleanly, and its context fix is already in 7.3.
 - **Against:**
-  - The trigger is limited to error recovery.
-  - There is no user report.
-  - The leak per event is bounded.
-- **Unresolved:**
-  - The typical `error_log_size` value. It is set by the firmware and I
-    couldn't check it without firmware images.
-  - How often failed recoveries happen in the field.
+  - No report for `ktime_sec` itself.
+  - Practical tearing on mainstream arches is unlikely.
+  - Maintainers queued it as non-urgent (timers/core) without Cc:
+    stable.
+  - The sibling wasn't backported to older trees.
+- **Unresolved:** Whether syzbot has a separate `ktime_get_seconds`
+  KCSAN report; I found none.
 
-**Stable rules checklist:**
-1. Obviously correct: PASS (two lines, `kfree` plus NULL).
-2. Fixes a real bug: PASS (the leak is verified by reading both free
-   sites).
-3. Important issue: PASS, marginal (a leak that repeats with every
-   failed recovery cycle).
-4. Small and contained: PASS (+7 lines, one function).
+**Step 9.2 Record:**
+1. Obviously correct: PASS. It mirrors the existing `xtime_sec` lines.
+2. Real bug: PASS. A KCSAN-class data race in which a torn read is
+   architecturally possible.
+3. Important issue: PASS, marginally. A torn monotonic time could
+   misfire timeouts.
+4. Small: PASS. +3/−1 in one file.
 5. No new features: PASS.
-6. Applies to this tree: PASS (`git apply --check` passes).
+6. Applies to this tree: PASS. `git apply --check` succeeds.
 
-No exception category applies.
+**Step 9.3 Record:** No exception category applies.
+
+**Step 9.4 Record:** Borderline but positive. The risk is essentially
+nil, it closes a real data race in a core time API, and it completes the
+pairing with the sibling fix already shipped in 7.3.
 
 ## Verification
-- [Phase 1] Read the upstream commit with `git show d9504926b43d7` (on
-  origin/master, `describe --contains` gives next-20261014). Tags are
-  Reviewed-by Johannes Berg and a Link; there is no Reported-by or
-  Fixes.
-- [Phase 2] Read mld.c:613-646 and fw.c:379-425. The only frees are
-  fw.c:411 (inside `send_recovery_cmd`) and mld.c:530 (`op_mode_stop`).
-  The `send_recovery_cmd` call at fw.c:497 sits after several early
-  `return ret` paths.
-- [Phase 2] Concurrency: the restart worker calls
-  `iwl_op_mode_dump_error` before `sw_reset` (iwl-trans.c:220 and 254).
-  The context is `WORKER` (iwl-trans.h:1012), so `iwl_mld_dump_error`
-  takes `wiphy_lock` (mld.c:701-704).
-- [Phase 3] `git blame` traces lines 613-646 to d1e879ec600f9b
-  (2025-02-16, merged for v6.15).
-- [Phase 3] `git log` on mld.c in v7.3.6 shows no related fix. `git
-  apply --check` on v7.3.6 is clean.
-- [Phase 4] `b4 mbox` on the msgid gives 16 messages and no replies. The
-  patch is 12/15 of an iwlwifi-next batch; patch 11/15 only touches
-  logging in fw.c.
-- [Phase 4] The `lei` lore search for the subject returned no other
-  postings.
-- [Phase 5] grep: the only caller chain is `sw_reset` → `restart_nic` →
-  `read_error_recovery_buffer`. `sw_reset` returns early unless
-  `fw_status.running` and `restart_required` are set.
-- [Phase 6] `git describe HEAD` is v7.3.6, and the identical buggy
-  function is present.
-- UNVERIFIED: the typical `error_log_size` value, and how often
-  recoveries fail in the field.
+
+- [Phase 1] Read the commit message and tags: Acked-by John Stultz, SoB
+  tglx; no Reported-by, Fixes: or Cc: stable.
+- [Phase 2] Diff: one `WRITE_ONCE` before the `memcpy` in
+  `timekeeping_update_from_shadow()`, one `READ_ONCE` in
+  `ktime_get_seconds()`, one comment line.
+- [Phase 3] `git describe` / Makefile: tree is v7.3.6.
+- [Phase 3] `git blame`: reader from 9e3680b1750b9a (2014);
+  `WRITE_ONCE(xtime_sec)` from d7fc133bf91f; `memcpy` from
+  147ba943024e56.
+- [Phase 3] `git merge-base --is-ancestor d7fc133bf91f7 v7.3-rc1`: true,
+  so the sibling is in this tree.
+- [Phase 3] `git log v7.3..HEAD -- kernel/time/timekeeping.c`: only
+  ab32bad9df6f6 and 427810d79c66a, neither touching these hunks.
+- [Phase 3] Located the upstream commit as bc5b66c300b87 on
+  origin/master; `git describe --contains` gives pm-7.4-rc1-2~8^2~5, so
+  it was merged for 7.4-rc1.
+- [Phase 3/6] `git apply --check` of the upstream diff on v7.3.6:
+  applies cleanly.
+- [Phase 4] `b4 dig -c bc5b66c300b87 -a`: v1 only, plus the tip-bot2
+  timers/core notice.
+- [Phase 4] `lei` fetch of the thread: 3 messages; John Stultz's Ack; no
+  objections; no stable discussion.
+- [Phase 4] `lei` fetch of the syzbot+72789cd1697965e714ca report: KCSAN
+  data-race between `ktime_get_real_seconds` and
+  `timekeeping_update_from_shadow`, 304-byte memcpy write from
+  `clock_adjtime`, value changed.
+- [Phase 4] Grepped ~/stable-queue and ~/stable-ai for d7fc133bf91f: no
+  hits, so the sibling was not queued for older stable trees.
+- [Phase 5] `git grep "ktime_get_seconds()"`: 34 files, including btrfs,
+  nfsd, ocfs2, ubifs and cpuset-v1.
+- [Phase 5] `include/linux/timekeeper_internal.h`: `ktime_sec` is
+  `unsigned long`, `xtime_sec` is `u64`.
+- [Phase 5] Generic byte-wise memcpy in lib/string.c is used only by
+  `um`; other arches define `__HAVE_ARCH_MEMCPY`.
+- UNVERIFIED: whether any production system has actually seen a torn
+  `ktime_sec`. No report found; the commit came from code inspection by
+  analogy. This did not drive the decision.
+- UNVERIFIED: whether syzbot has an open KCSAN report specifically for
+  `ktime_get_seconds`. None found.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/mld/mld.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ kernel/time/timekeeping.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mld.c b/drivers/net/wireless/intel/iwlwifi/mld/mld.c
-index 6e991fb99ff39..b7b1e3686336c 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/mld.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/mld.c
-@@ -621,6 +621,13 @@ static void iwl_mld_read_error_recovery_buffer(struct iwl_mld *mld)
- 	if (!src_size)
- 		return;
+diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+index bd0602103241d..be72cfd2b1ca0 100644
+--- a/kernel/time/timekeeping.c
++++ b/kernel/time/timekeeping.c
+@@ -862,8 +862,10 @@ static void timekeeping_update_from_shadow(struct tk_data *tkd, unsigned int act
+ 	 *
+ 	 * Write xtime_sec first so that even if the memcpy() tears the store
+ 	 * data integrity is provided for ktime_get_real_seconds().
++	 * The same goes for ktime_sec and ktime_get_seconds().
+ 	 */
+ 	WRITE_ONCE(tkd->timekeeper.xtime_sec, tk->xtime_sec);
++	WRITE_ONCE(tkd->timekeeper.ktime_sec, tk->ktime_sec);
+ 	memcpy(&tkd->timekeeper, tk, sizeof(*tk));
+ 	write_seqcount_end(&tkd->seq);
+ }
+@@ -1170,7 +1172,7 @@ time64_t ktime_get_seconds(void)
+ 	struct timekeeper *tk = &tk_core.timekeeper;
  
-+	/*
-+	 * If we have a the recovery buffer from a previous (failing) recovery -
-+	 * free it here
-+	 */
-+	kfree(mld->error_recovery_buf);
-+	mld->error_recovery_buf = NULL;
-+
- 	recovery_buf = kzalloc(src_size, GFP_ATOMIC);
- 	if (!recovery_buf)
- 		return;
+ 	WARN_ON(timekeeping_suspended);
+-	return tk->ktime_sec;
++	return READ_ONCE(tk->ktime_sec);
+ }
+ EXPORT_SYMBOL_GPL(ktime_get_seconds);
+ 
 -- 
 2.53.0
 
