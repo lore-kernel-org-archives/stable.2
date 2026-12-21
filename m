@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873606;
-	b=YIPZqI6HF2ViSb3nDjZ4+YvYMshFI5U7KCPjmV4HaueSDmY+Lje4pVCmNTEAd+kpBwqz
-	 gq2CcwqPwJB9+RFdIhUwGwRwTD4+2j7VFik4pDtPpZ1YSFMo+KO7Ia03pDPcxVmpkblnd
-	 zeyLf6S6voYJ09+y4Ko6XMe0AXkzCAApenVgZGMZDchyoQnK/thixeZmFYt2fX0gg6R/4
-	 QzU1vcv2ATBRM9s+09Wp4NxQqCkAO1Y8f2e6x4SL459/1EYR9jCbG0EkvzVKSAW0SU7Dm
-	 n6NtbcHginpsHNWOb8ogQwiGjIclGrWJGrbNRZL/dcavxyHnJahJ38HvRineqPb0eFA==
+	t=1797873592;
+	b=g6k0vhOBHxlYAVIEMAyVtTQiSzBL8DM45LO7Oi4lmfTnrRgw/hLdruGosSU0b2q06T2s
+	 vTIFJ3YKzh+fZ36ro4/NEK0NgCPLEOGqeM/69vZXMAN6IHPA+K4xilPi5Uvc1YsihHCrz
+	 plcVJOvhio54xvYvBL7rqDIdiZr+o4WaTTsdmz32LTp86dT/2M0inAQv+oJSpDsE/CVG3
+	 d6THphAgdSu//GxkcBsqDN+aiTNsWX3bHVdwETc2ccPQMG3Pwg84tDm5jKCAvEBtcrIo+
+	 WCwKY1pgc9IjIGp6VRA9tD3vMy+bI/nMFkSkLb26QHSqNviABEclocTsEYUo0ni+Fhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873592;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=aD+b6q9xZGE3NJ3erjCSQGFr31fpzy1Ky9hUmTqTSG0=;
-	b=um+1zBLylnx6nEtJzoPMoKmZBwcLrgU46bD92VyruylmWU9Z1TSYXHbzGdljkKz6eSgV
-	 QS8WkXDMM6gxcsvSbWejhxVPzy7XLwdEsbdwxQgTbNQIfFaPLm4U0FoXZW0c/xwSFz74t
-	 vNzj0lUOaPHsYRLcpe/MjEtcLLzMzrFRej0qhCIOkjIpiTOABde6uyGcBwwWOyNLU1EPB
-	 guZOES9g/hGOs1ThOe9fmCIM34ZdoxxUPKxlFVwCTqyMaJh5FpUV+teyYG2kEDPD11PSx
-	 LOcVkGZNK3DxpKc0xukXeUNca3hn+MxFlIfFNQ8VlJPE9suhuYJBOYrDdbGIr9RUULA==
+	bh=yRTUCyUDen8dk8WYu71XR3vmIBeEl66yjjIRIdGFy4Y=;
+	b=ivM1L4g91D7K9TpkYbLYfxceHFvlTQrYLGkUHM2DBmgp6k64ZPPyYmZD2HIKhwMeC8aH
+	 o4a9VZc3G/vMFv+cQjO3SaVMaqRoG2q8t+npGpaxJbFazViQq6VxvFII9ONFAq6eoZk7m
+	 k2D3wSjwlJ6c4qxKvcWYjQuEAQvrihtF/ujj+Z03AIByG0RlLoy4YxCWTly2OOTLOWeyY
+	 UInigqc7Agw7mCNgBfnkVy/zreA81jk3GgfldhEZydVjZWw86gXc3upeCOXmpNCVpMhM7
+	 Y2G0RIcUShnAa1ebloFoSGoOJgi2kfIqkk2V4G3jbm9bEhKgyzWwD5TlyXo1aLEbAUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWKFl5F2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+ICSJ3l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C516079618;
-	Mon, 21 Dec 2026 17:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A225606DA66;
+	Mon, 21 Dec 2026 17:19:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QWKFl5F2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499101F000D9;
-	Mon, 21 Dec 2026 17:20:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+ICSJ3l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA8351F000D9;
+	Mon, 21 Dec 2026 17:19:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873606;
-	bh=aD+b6q9xZGE3NJ3erjCSQGFr31fpzy1Ky9hUmTqTSG0=;
+	s=k20260515; t=1797873591;
+	bh=yRTUCyUDen8dk8WYu71XR3vmIBeEl66yjjIRIdGFy4Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QWKFl5F2GTvbHlkkdaOUh0EUjdf3HLhbZQlU84zAOLsMS3AoEozMrdVwR0yoMgC1D
-	 fhThgmIky0w75OkxTdQlDx3QNwYVVv1JtPW+8i447iCt4utr8WyENS19/u470hTjZp
-	 fzADzGdgbFyRvnVAfDXZImjWWJMVcwH0Lr8QOJFbgPmHJNPlEt4ZsQpWlShlxp6I/T
-	 4FcmOAFA0OjaW2lcjnrJ7vOmegxpSoDVxTxSPQcWyAQaYvadngMk42E5hg8LoGYLcF
-	 kY85Cn/ByN9k8LKxWD0zz0mgXFSdpNGrTNkeretFEc52cGWtbUj0zrWVWwXWJqDX2N
-	 8E3SRcHn3Ms4A==
+	b=T+ICSJ3lEXL4l/fOtn9uKD3ayu5H6N34NJmsUccnvVTDu2V8c31BcVcyi4bO8zplb
+	 rJrmfnQanPJ/ZXChkmMG5YDVJU1Chg11pHAdxk0DFLP1tS/FsjP2XoLoNmgmqvSLAL
+	 1Ga+p9d5E35aF+03YjZC3FGdXszjIFtuwwSpMsrIxrtKish/Lp1L1DIRvHhCQalfG7
+	 kx5koBUeB/V4FKMKhpouk1ceHEO+ihmcZjkVhkCX7kShX9cxPG750GnUlu/ha4DXCd
+	 G6kfzqKDuRSyg3/yg2VIK0eMGOe3fpaPGnORUgauINzVpRk7H+7n1OXLVEGebA0WUi
+	 JYwtzdT6veXag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Wanwu Li <liwanwu@kylinos.cn>,
-	Tejun Heo <tj@kernel.org>,
+Cc: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Alex Williamson <alex@shazbot.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
+	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] sched_ext: Make scx_locked_rq() return NULL from NMI
-Date: Mon, 21 Dec 2026 11:52:16 -0500
-Message-ID: <20261221171316.1184659-221-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] PCI: Add device-specific reset for Qualcomm SDX62/SDX65 modems
+Date: Mon, 21 Dec 2026 11:52:07 -0500
+Message-ID: <20261221171316.1184659-212-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,452 +71,408 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Wanwu Li <liwanwu@kylinos.cn>
+From: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>
 
-[ Upstream commit 8848333264b73cb6617fc04e11c245ab1bd22b28 ]
+[ Upstream commit 39e0f013dbe2a3267fda037cd84f8ae344282803 ]
 
-scx_locked_rq() reads the per-CPU scx_locked_rq_state, which tracks the
-rq locked by the context running on the CPU. Tracing progs can call
-kfuncs from NMI, and an NMI interrupts - rather than replaces - the
-context that set scx_locked_rq_state, so a non-NULL read from NMI
-falsely tells the caller that it holds the interrupted context's rq
-lock.
+Qualcomm SDX62/SDX65 5G modems (17cb:0308) lack working reset methods for
+VFIO passthrough scenarios. These devices have no FLR capability, advertise
+NoSoftRst+ (blocking PM reset), and have broken bus reset.
 
-Three "any"-category kfuncs read scx_locked_rq() on their success path
-and take an unsafe fast path on a non-NULL return:
+Standard reset methods were already disabled for these devices by commit
+6a4f64c3a3ad ("PCI: Avoid SBR for Qualcomm WCN6855/WCN7850 WiFi,
+SDX62/SDX65 modems") because they were not working (quirk_no_bus_reset).
 
- - scx_bpf_task_set_slice() writes p->scx.slice directly, racing
-   update_curr_scx()'s non-atomic read-modify-write of the same field.
- - scx_bpf_dsq_nr_queued() resolves %SCX_DSQ_LOCAL to
-   (scx_locked_rq() ?: this_rq()) and can report the interrupted
-   context's local DSQ length instead of the caller's.
- - scx_bpf_locked_rq() hands the interrupted context's rq to the BPF
-   program, which may then operate on it as if it owned the rq lock.
+VFIO attempts to reset devices on every reassignment. Without a proper
+reset capability, these devices never successfully initialize even on first
+VM assignment.
 
-Make scx_locked_rq() return NULL from NMI so that all three take their
-unlocked paths: scx_bpf_task_set_slice() stashes the request into the
-atomic p->scx.slice_oob for application under the rq lock,
-scx_bpf_dsq_nr_queued() falls back to this_rq(), and
-scx_bpf_locked_rq() reports an error and aborts the scheduler through
-the NMI-safe exit path.
+Add a device-specific reset method using BAR-space hardware reset registers
+that exist in these devices.
 
-The kfuncs that take scheduler locks reject NMI calls through
-scx_kf_allowed_ctx() before reaching scx_locked_rq(), and the internal
-callers only run from struct_ops callbacks, which never run in NMI, so
-no other caller is affected.
+SDX62/SDX65 modem devices use MHI SoC reset via BAR0 (sequence from MHI
+driver: mhi_soc_reset(), mhi_pci_reset_prepare()):
 
-Suggested-by: Tejun Heo <tj@kernel.org>
-Link: https://lore.kernel.org/r/d84b31727f04e1ed0d40042ba1c09e61@kernel.org
-Signed-off-by: Wanwu Li <liwanwu@kylinos.cn>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+  - Write reset request to offset 0xb0
+  - Wait 2 seconds for reset completion
+
+These are true hardware reset mechanisms (not power management or firmware
+error recovery), providing proper device reset for VFIO scenarios, allowing
+to enforce isolation between successive passthrough users.
+
+Testing shows stable operation over 109 VM crash/reset cycles. Device-
+specific reset is position #1 in the reset hierarchy, so these Qualcomm
+devices will use hardware reset as their primary reset method.
+
+Signed-off-by: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
+Acked-by: Alex Williamson <alex@shazbot.org>
+Link: https://patch.msgid.link/20261005105436.83962-2-jtornosm@redhat.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The v7.3.6 tree still has the bug: an NMI tracing program can observe
-another context’s runqueue lock and take the locked fast paths. The fix
-is a four-line `in_nmi()` reject in `scx_locked_rq()` and is safe to
-take on its own here.
+Backport `39e0f013dbe2` to the checked-out **v7.3.6** tree. This tree
+disables the broken secondary bus reset for Qualcomm `17cb:0308` and has
+no device-specific replacement. The author reports that the modem fails
+to initialize even on first VM assignment and that the hardware reset
+worked across **109 VM crash/reset cycles**. Both patch hunks apply
+without edits, and I compiled the patched PCI quirks object against this
+checkout. [Modem patch and test report](https://lore.kernel.org/all/2026
+1005105436.83962-2-jtornosm@redhat.com/)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [sched_ext] [Make] `scx_locked_rq()` return NULL from NMI so
-callers stop treating the interrupted context’s rq lock as their own.
+- **1.1 Record:** Subsystem `PCI`, action `Add`. The claimed intent is
+  to restore working reset for SDX62/SDX65 modems used with VFIO
+  passthrough.
+- **1.2 Record:** `Signed-off-by: Jose Ignacio Tornos Martinez
+  <jtornosm@redhat.com>`, `Signed-off-by: Bjorn Helgaas
+  <bhelgaas@google.com>`, `Reviewed-by: Manivannan Sadhasivam
+  <mani@kernel.org>`, `Acked-by: Alex Williamson <alex@shazbot.org>`,
+  and the `Link` below. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, or stable `Cc` trailers. The test result appears in the body.
+  [Commit’s Link trailer](https://patch.msgid.link/20261005105436.83962-
+  2-jtornosm@redhat.com)
+- **1.3 Record:** The author identifies three hardware constraints. The
+  modem lacks PCIe Function Level Reset (FLR), advertises `NoSoftRst+`,
+  and fails secondary bus reset (SBR). The reported symptom is failed
+  **guest modem initialization**. The message names the earlier SBR
+  quirk, gives no first affected kernel version, and reports no host
+  crash or stack trace.
+- **1.4 Record:** Despite the verb “Add,” this fixes an observed failure
+  on supported hardware. The host gains a way to reset the modem without
+  a bound MHI driver. [Author’s explanation of the first-assignment fail
+  ure](https://lore.kernel.org/all/20260917065918.13357-1-
+  jtornosm@redhat.com/)
 
-**Step 1.2**
-Record: Tags present:
-- Suggested-by: Tejun Heo <tj@kernel.org> (sched_ext maintainer)
-- Link:
-  https://lore.kernel.org/r/d84b31727f04e1ed0d40042ba1c09e61@kernel.org
-- Signed-off-by: Wanwu Li <liwanwu@kylinos.cn>
-- Signed-off-by: Tejun Heo <tj@kernel.org>
+### Phase 2 — Diff
 
-No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
-stable. That absence is expected for this review and is not a reason to
-reject the patch. No syzbot report.
+- **2.1 Record:** `drivers/pci/quirks.c` is the sole file, with **40
+  insertions and zero deletions**. The first hunk adds two constants and
+  `reset_qualcomm_modem()`. The second adds one reset-table entry.
+  `reset_hinic_vf_dev()` appears only as surrounding context.
+- **2.2 Record:** In the first hunk, a capability probe returns success
+  without touching the modem. An actual reset requires D0, saves
+  `PCI_COMMAND`, enables memory decoding, and maps BAR0. Mapping failure
+  restores the command word and returns `-ENODEV`. Success writes bit 0
+  at offset `0xb0`, reads the register to flush the posted write, waits
+  two seconds, unmaps BAR0, and restores the command word. The second
+  hunk routes only `17cb:0308` to this callback.
+- **2.3 Record:** This is a hardware reset quirk. It makes the modem’s
+  existing MHI SoC reset available through the PCI reset framework. The
+  local MHI code corroborates the register, bit, readback, and delay.
+  [MHI register definitions](/home/sasha/linux-
+  cve/drivers/bus/mhi/host/internal.h:15) · [MHI reset
+  implementation](/home/sasha/linux-cve/drivers/bus/mhi/host/main.c:171)
+  · [MHI reset preparation](/home/sasha/linux-
+  cve/drivers/bus/mhi/host/pci_generic.c:1518)
+- **2.4 Record:** The change is contained and balances the mapping and
+  command-register changes. Its main limitation is that the readback
+  flushes the write and the delay allows completion, but the callback
+  does not independently verify completion. An actual reset adds a two-
+  second wait for the matching device.
 
-**Step 1.3**
-Record: Tracing BPF programs may call sched_ext kfuncs from NMI. NMI
-nests on the context that wrote per-CPU `scx_locked_rq_state`, so a non-
-NULL read falsely claims that rq lock. Three “any”-category kfuncs then
-take an unsafe fast path:
-- `scx_bpf_task_set_slice()` stores `p->scx.slice` directly and races
-  `update_curr_scx()`’s non-atomic read-modify-write
-- `scx_bpf_dsq_nr_queued()` reports the interrupted context’s local DSQ
-  length for `%SCX_DSQ_LOCAL`
-- `scx_bpf_locked_rq()` returns that rq to BPF as if the caller owned
-  the lock
+### Phase 3 — Git history
 
-The intended result is the existing unlocked paths: stash the slice in
-atomic `p->scx.slice_oob`, fall back to `this_rq()`, or `scx_error()`
-and abort through the NMI-safe exit path. No kernel version range is
-named.
+- **3.1 Record:** Blame attributes the local `0x0308` SBR prohibition to
+  `6a4f64c3a3ad`, first present in v7.2-rc1. That commit documented an
+  existing hardware failure. The modem’s MHI ID goes back to
+  `49d38ebb6faa`, first present in v5.13-rc1. Neither date establishes
+  the first failed VFIO assignment. [Local SBR quirk](/home/sasha/linux-
+  cve/drivers/pci/quirks.c:3820)
+- **3.2 Record:** There is no `Fixes` target. I followed the body’s
+  reference instead. `6a4f64c3a3ad` is an ancestor of local `HEAD`; its
+  entire modem change was to disable SBR. The intervening local file
+  history contains no replacement modem reset.
+- **3.3 Record:** The companion commit `2973773a8c01` adds a separate
+  WLAN reset and has the modem commit as its parent. Recent local quirks
+  changes concern other devices, including an NVMe MMIO fix. The modem
+  patch stands alone.
+- **3.4 Record:** Jose Ignacio Tornos Martinez also authored the
+  Qualcomm SBR quirk and the MediaTek MT7925 FLR quirk. Local
+  `MAINTAINERS` identifies Bjorn Helgaas as PCI maintainer, Manivannan
+  Sadhasivam as MHI maintainer, and Alex Williamson as VFIO maintainer.
+  [PCI](/home/sasha/linux-cve/MAINTAINERS:21116) ·
+  [MHI](/home/sasha/linux-cve/MAINTAINERS:17644) ·
+  [VFIO](/home/sasha/linux-cve/MAINTAINERS:28654)
+- **3.5 Record:** The reset table, callback signature, IOMMU
+  prepare/done wrapper, and MMIO helpers exist locally. The candidate
+  calls no MHI driver symbol and needs neither the WLAN patch nor the
+  general D3cold infrastructure proposed in earlier revisions. [Local
+  reset dispatcher](/home/sasha/linux-cve/drivers/pci/quirks.c:4286)
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a cleanup. The subject and body
-describe a false lock claim and the races that follow.
+### Phase 4 — Mailing-list evidence
 
-## Phase 2: Diff analysis
+- **4.1 Record:** `b4 dig` matched v15 patch 1/2 by patch ID. `b4 dig
+  -a` found v5–v9, v11–v13, and v15. Direct archive research located the
+  earlier proposals, v10, and v14. V14 split modem and WLAN support. V15
+  clarified the earlier SBR quirk and isolation rationale. The v14 and
+  v15 modem diffs have identical patch IDs. V15 was the latest revision
+  found. No final NAK appeared in the reviewed thread. [V14 cover](https
+  ://lore.kernel.org/all/20260917071651.14174-1-jtornosm@redhat.com/) ·
+  [V15 cover](https://lore.kernel.org/all/20261005105436.83962-1-
+  jtornosm@redhat.com/)
+- **4.2 Record:** `b4 dig -w` confirmed the PCI, MHI, and VFIO
+  maintainers were included, alongside the PCI, MHI, wireless, ath11k,
+  ath12k, and kernel lists. Williamson acknowledged the patch and
+  distinguished the demonstrated repeatability from the hardware
+  assurance needed for isolation. An automated reviewer questioned
+  whether restoring `PCI_COMMAND` could enable decoding with cleared
+  BARs. The author explained that this internal reset preserves PCI
+  configuration, and the MHI maintainer confirmed that the PCIe link
+  remains available during SoC reset. [VFIO review](https://lore.kernel.
+  org/all/20261002170949.59c3d47a@shazbot.org/) · [Author’s BAR response
+  ](https://lore.kernel.org/all/20261005120059.111630-1-
+  jtornosm@redhat.com/) · [MHI maintainer’s explanation](https://lore.ke
+  rnel.org/all/d35ftvppjovbyb3va5ok3yy2l5ng2jliqidqa4szp7hrgalrf4@rbhj2e
+  hrff3l/)
+- **4.3 Record:** The linked submission and earlier author reply
+  document the first-assignment failure. The author reports 109
+  successful cycles with the fix. I found no independent reporter,
+  affected-user count, or separate modem-specific test log. [Failure rep
+  ort](https://lore.kernel.org/all/20260917065918.13357-1-
+  jtornosm@redhat.com/) · [Test report](https://lore.kernel.org/all/2026
+  1005105436.83962-2-jtornosm@redhat.com/)
+- **4.4 Record:** Patch 2/2 covers WLAN IDs `17cb:1103` and `17cb:1107`
+  with a different register sequence. It supplies no prerequisite for
+  the modem. [Companion patch](https://lore.kernel.org/all/2026100510543
+  6.83962-3-jtornosm@redhat.com/)
+- **4.5 Record:** The stable archive returned discussion of the earlier
+  SBR quirk. Searches for the modem-reset subject and for `17cb:0308`
+  with VFIO found no separate stable nomination or objection for this
+  candidate. [Earlier SBR quirk on the stable list](https://lore.kernel.
+  org/stable/20260930152438.805769021@linuxfoundation.org/)
 
-**Step 2.1**
-Record: One file, `kernel/sched/ext/internal.h`. One function,
-`scx_locked_rq()`. About +9/−0. Single-file surgical change.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.2**
-Record: Before, `scx_locked_rq()` always returned
-`__this_cpu_read(scx_locked_rq_state)`. After, `unlikely(in_nmi())`
-returns NULL first. Every caller, NMI or not, goes through this inline.
-Non-NMI behavior is unchanged.
+- **5.1 Record:** `reset_qualcomm_modem()` is the only new function. The
+  other change registers it in `pci_dev_reset_methods[]`.
+- **5.2 Record:** During enumeration, `pci_init_reset_methods()` probes
+  the available methods. `device_specific` is first in the default
+  order. Actual function resets use `__pci_reset_function_locked()`,
+  which asserts the device lock and permits sleeping.
+  `pci_dev_specific_reset()` matches the vendor/device pair, then its
+  wrapper invokes the callback. [Reset ordering and
+  execution](/home/sasha/linux-cve/drivers/pci/pci.c:5190) ·
+  [Enumeration](/home/sasha/linux-cve/drivers/pci/probe.c:2684)
+- **5.3 Record:** The callback uses PCI config reads/writes,
+  `pci_iomap()`, `iowrite32()`, `ioread32()`, `msleep()`, and
+  `pci_iounmap()`. Only the actual reset performs MMIO or sleeps. The
+  existing PCI wrapper handles IOMMU preparation and completion.
+- **5.4 Record:** VFIO device open reaches `vfio_pci_core_enable()` and
+  `pci_try_reset_function()`. An unsupported reset leaves `reset_works`
+  false and open can continue, explaining why guest initialization is
+  the relevant symptom. `VFIO_DEVICE_RESET` checks `reset_works`; close
+  also attempts function reset when supported and locking succeeds. PCI
+  sysfs `reset` is another caller. [VFIO open](/home/sasha/linux-
+  cve/drivers/vfio/pci/vfio_pci_core.c:598) · [VFIO reset
+  ioctl](/home/sasha/linux-cve/drivers/vfio/pci/vfio_pci_core.c:1301) ·
+  [VFIO close](/home/sasha/linux-
+  cve/drivers/vfio/pci/vfio_pci_core.c:778) · [PCI
+  sysfs](/home/sasha/linux-cve/drivers/pci/pci-sysfs.c:1556)
+- **5.5 Record:** The native MHI reset is the closest analogue. The NVMe
+  quirk also temporarily enables memory decoding, and the HiNIC quirk
+  maps BAR0. One consequence outside VFIO is visible in the call chain:
+  with the native MHI driver bound, a PCI reset that invokes its
+  `reset_prepare` callback can run the MHI reset and delay there, then
+  again in the new quirk. That is additional reset latency on this
+  device. [PCI reset preparation](/home/sasha/linux-
+  cve/drivers/pci/pci.c:5134) · [MHI callback
+  registration](/home/sasha/linux-
+  cve/drivers/bus/mhi/host/pci_generic.c:1623)
 
-**Step 2.3**
-Record: [Race / false lock ownership]. Mechanism: per-CPU lock tracking
-does not distinguish the interrupted context from the NMI. Returning
-NULL forces the unlocked paths that already exist for “no rq lock held.”
+### Phase 6 — Local applicability
 
-**Step 2.4**
-Record: The change is obviously correct for the three kfuncs named in
-the message. `in_nmi()` is the same test this tree already uses in
-`scx_kick_cpu()` and `scx_finish_exit()`. Regression risk on the non-NMI
-path is none. Risk is only if some caller that really runs in NMI
-dereferences the result or takes a lock when it sees NULL. That was
-checked in Phases 5–6: those callers are not reachable from NMI in this
-tree.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
+  `1a0388846138`. The Makefile agrees. This checkout contains the modem
+  ID and SBR prohibition, and its device-specific reset table has no
+  Qualcomm modem entry. Its PCI code rejects FLR without the capability
+  and rejects PM reset when `PCI_PM_CTRL_NO_SOFT_RESET` is set. [Local
+  reset table](/home/sasha/linux-cve/drivers/pci/quirks.c:4268) · [FLR
+  check](/home/sasha/linux-cve/drivers/pci/pci.c:4484) · [PM
+  check](/home/sasha/linux-cve/drivers/pci/pci.c:4569)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
+  a 35-line offset and no edits. I applied the diff to a temporary copy
+  of the exact `HEAD` file and compiled it against the checkout’s
+  configured x86-64 headers. `nm` confirmed `reset_qualcomm_modem` in
+  the object.
+- **6.3 Record:** The local table, matching-ID search, and path-limited
+  history show no equivalent PCI reset. The native MHI helper requires
+  an MHI controller and does not register a PCI reset method for VFIO.
 
-## Phase 3: Git history
+### Phase 7 — Subsystem context
 
-**Step 3.1**
-Record: `scx_locked_rq()` was introduced by `0c2b8356e43022` (Tejun Heo,
-2025-09-03) and is unchanged in this tree. The direct slice write that
-makes a non-NULL result unsafe landed in `46a85ae6fe5b46` (2026-07-13,
-“Tie cpu occupancy to SCX_CAP_BASE through the task slice”).
-`%SCX_DSQ_LOCAL` resolution via `scx_locked_rq()` landed in
-`3dd52416e44a70` (2026-08-11). Both are ancestors of HEAD. The bug is in
-code this tree already has, not in something added after 7.3 branched.
+- **7.1 Record:** **IMPORTANT** for affected users. The code lives in
+  PCI core quirks, but the callback matches one vendor/device pair.
+  `CONFIG_PCI_QUIRKS` builds it and defaults on. [PCI
+  Kconfig](/home/sasha/linux-cve/drivers/pci/Kconfig:62) · [PCI
+  Makefile](/home/sasha/linux-cve/drivers/pci/Makefile:22)
+- **7.2 Record:** PCI is actively maintained. The latest 20 local PCI
+  commits include controller, endpoint, sysfs, power-control, and
+  device-quirk fixes. The device-specific dispatch table itself dates to
+  2009.
 
-**Step 3.2**
-Record: No Fixes: tag. Not applicable. The introducing behavior is the
-combination of per-CPU lock tracking (2025) and the locked fast paths
-(July–August 2026), all present here.
+### Phase 8 — Impact and risk
 
-**Step 3.3**
-Record: Recent `kernel/sched/ext/` history is active bugfix work
-(stalls, UAF, bypass). This change is patch 1/2 of “two more context-
-safety fixes.” Patch 2/2 is a separate idle-nodemask irqsave fix and is
-not a prerequisite. An earlier for-7.4 commit, “Reject NMI calls to
-lock-taking kfuncs,” adds `scx_kf_allowed_ctx()`, which this message
-cites. That symbol is not in this tree (`git log --grep` on
-`kernel/sched/ext/` is empty). The patch does not depend on it for
-correctness here; see Phase 6.
+- **8.1 Record:** The demonstrated impact is on VFIO passthrough users
+  of SDX62/SDX65 modems with ID `17cb:0308`. Other callers of PCI
+  function reset on that same ID also gain the method.
+- **8.2 Record:** First assignment is sufficient in the author’s tests.
+  A VM crash and a timing race are unnecessary. An unprivileged process
+  can reach the VFIO path when granted access to the relevant group or
+  device. [VFIO access model](/home/sasha/linux-
+  cve/Documentation/driver-api/vfio.rst:159)
+- **8.3 Record:** **HIGH** for affected users: the guest cannot
+  initialize its assigned modem. A working host-initiated reset also
+  matters for reuse between guests. Cross-guest disclosure, host
+  corruption, and host panic were not demonstrated and do not drive the
+  verdict.
+- **8.4 Record:** **High benefit, low regression risk.** The fix
+  restores an otherwise unusable passthrough configuration with a
+  narrowly matched, hardware-tested sequence. The concrete costs are
+  reset latency and reliance on a fixed delay. The 109-cycle report
+  supports repeatability; it does not independently establish complete
+  erasure of device state.
 
-**Step 3.4**
-Record: Author Wanwu Li has only comment/NULL-deref fixes in this tree.
-Tejun Heo, the sched_ext maintainer, suggested the approach and signed
-off. He applied the series to `sched_ext/for-7.4`.
+### Phase 9 — Synthesis
 
-**Step 3.5**
-Record: The diff only needs `in_nmi()`, `scx_locked_rq_state`, and the
-existing unlocked paths (`slice_oob`, `this_rq()`, `scx_error()`). All
-of those exist. `scx_claim_exit()` is documented in this tree as lock-
-free and safe from NMI (`f883dbb64ca53` is an ancestor). The patch can
-apply standalone.
+- **9.1 Record:** Evidence for backporting includes the first-assignment
+  failure, the local reset gap, the matching native MHI sequence, the
+  hardware test report, maintainer review, clean application, and
+  successful object compilation. The main reservations are the fixed
+  delay and possible duplicate reset with native MHI bound. Independent
+  hardware testing, affected-user count, and complete isolation remain
+  unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. The
+  local rules explicitly recognize hardware quirks. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
 
-## Phase 4: Mailing list
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Matches the existing MHI
+sequence. Author reports 109 cycles. Patched object compiles locally. |
+| Fixes a real user-visible bug | PASS | The modem fails to initialize
+on first VM assignment. |
+| Important issue | PASS | Complete loss of modem functionality in the
+affected passthrough configuration. |
+| Small and contained | PASS | One file, 40 added lines, one device ID.
+Standard diff is 58 lines including headers and context. |
+| No new feature or API | PASS | Supplies a hardware quirk through the
+existing PCI reset interface. |
+| Applies to this tree | PASS | Both hunks apply without edits to
+v7.3.6. |
 
-**Step 4.1**
-Record: lore.kernel.org returned 403. The submission is message-id
-`20260903035719.721445-1-liwanwu@kylinos.cn` (Thu, 3 Sep 2026), patch
-1/2. Tejun applied 1–2 to `sched_ext/for-7.4` (reply
-`7567d46cf1bbae3377b0c84aa5e4a030@kernel.org`). The v7.4 pull (19 Oct
-2026) lists this commit among NMI/IRQ nesting hardening that “could
-hard-lock the CPU or pick a wrong idle CPU.” No NAK. No stable
-nomination in the thread. The committed diff matches the submitted diff.
+- **9.3 Record:** The applicable exception is a **device-specific
+  hardware workaround**.
+- **9.4 Record:** The demonstrated functional failure and tested,
+  standalone fix justify backporting to this checkout.
 
-**Step 4.2**
-Record: Recipients were Tejun Heo, Andrea Righi, David Vernet, Changwoo
-Min, Emil Tsalapatis, `sched-ext@lists.linux.dev`, and `linux-kernel`.
-The maintainer applied it. `b4 dig -c` was not run: the commit is not in
-this checkout and no SHA was supplied.
+### Verification
 
-**Step 4.3**
-Record: No Reported-by, bugzilla, or syzbot link. The bug was found by
-an NMI kfunc audit, not a user crash report. Severity is from the code,
-not a reporter count.
-
-**Step 4.4**
-Record: Series mate is “Protect the idle-search scratch nodemask with
-irqsave” (different bug). Prerequisite-by-narrative is “Reject NMI calls
-to lock-taking kfuncs” (`20260902093611.52651-1`), which adds
-`scx_kf_allowed_ctx()` and rejects NMI in `scx_bpf_destroy_dsq`,
-`scx_bpf_dsq_reenq`, `scx_bpf_cpuperf_set` / `scx_bpf_cidperf_set`, DSQ
-iterators, and sub-cap grant/revoke. That commit is for 7.4 and is not
-in v7.3.6. This patch does not need it to compile or to be safe; see
-Phase 6.
-
-**Step 4.5**
-Record: No stable-list discussion found. The v7.4 pull describes the NMI
-series as lockup hardening, not as something deliberately kept out of
-stable.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1**
-Record: Only `scx_locked_rq()` is modified. Callers in this tree:
-`switch_rq_lock()`, `scx_dsq_move()`, `scx_bpf_task_set_slice()`,
-`scx_bpf_dsq_nr_queued()`, `scx_bpf_dsq_reenq()`, `scx_cpuperf_set()`,
-`scx_bpf_locked_rq()`, the `SCX_CALL_OP*` macros,
-`scx_bpf_sub_dispatch()`, and `select_cpu_from_kfunc()`.
-
-**Step 5.2**
-Record: `BPF_PROG_TYPE_TRACING` may call the “any”, “idle”, and “cid”
-sets unless the kfunc is in `scx_kfunc_ids_no_tracing`
-(`scx_kfunc_context_filter()`). Registered for tracing and calling
-`scx_locked_rq()`:
-- `scx_bpf_task_set_slice` — NULL takes `set_task_slice_oob()`
-  (atomic64). No lock.
-- `scx_bpf_dsq_nr_queued` — `scx_locked_rq() ?: this_rq()` is a read.
-- `scx_bpf_dsq_reenq` — uses `locked_rq ?: this_rq()`. NULL selects
-  `schedule_deferred()` (irq_work) instead of
-  `schedule_deferred_locked()`, which writes `rq->scx.flags` under the
-  assumption the caller holds the rq lock. The `deferred_reenq_lock`
-  acquisition is pre-existing and happens either way.
-- `scx_bpf_locked_rq` — NULL calls `scx_error()` and returns NULL.
-  `scx_claim_exit()` is lock-free and marked NMI-safe;
-  `scx_finish_exit()` already skips `stack_trace_save()` when
-  `in_nmi()`.
-
-Not reachable from tracing, so not from an NMI BPF program:
-- `scx_bpf_cpuperf_set` / `scx_cpuperf_set` are in
-  `scx_kfunc_ids_no_tracing`. A NULL result would take the rq lock;
-  tracing cannot call them.
-- `scx_bpf_dsq_move` is only in the unlocked and dispatch sets.
-- `scx_bpf_sub_dispatch` is dispatch-only. A NULL rq would be
-  dereferenced (`cpu_of(rq)`), but tracing cannot call it.
-- select_cpu kfuncs take `pi_lock` when `scx_locked_rq()` is NULL, and
-  `idle.c` registers them only for `STRUCT_OPS` and `SYSCALL`, with a
-  comment that they must stay out of tracing.
-
-`SCX_CALL_OP*` and `switch_rq_lock()` run from scheduler ops while the
-rq lock is held. Those ops are task, softirq, or hardirq context. The
-NMI hardlockup path (`scx_hardlockup()` → `handle_lockup()` →
-`scx_vexit()`) does not call `scx_locked_rq()`.
-
-**Step 5.3**
-Record: The inline itself only calls `in_nmi()` and `__this_cpu_read()`.
-The unlocked callees are `set_task_slice_oob()` (`atomic64_set`),
-`this_rq()` plus `READ_ONCE` of `local_dsq.nr`, and `scx_error()` →
-`scx_vexit()` → `scx_claim_exit()` plus `irq_work_queue()`.
-
-**Step 5.4**
-Record: Reachable from userspace only as a privileged BPF tracing
-program (`BPF_PROG_TYPE_TRACING` is explicitly allowed to call these
-kfuncs) attached to a function that runs in NMI, and only when that NMI
-interrupts an SCX section that has set `scx_locked_rq_state`. The rq
-lock is taken with IRQs disabled, so hardirq cannot nest; NMI can. That
-is a real window, not a hypothetical one, but it is config- and
-workload-specific (`CONFIG_SCHED_CLASS_EXT` plus such a tracing
-program).
-
-**Step 5.5**
-Record: The same NMI rule already exists for `scx_bpf_kick_cpu()`
-(`in_nmi()` → `scx_error()`). Lock-taking siblings (`destroy_dsq`, DSQ
-iteration, cpuperf set, sub-cap grant/revoke) are still unguarded in
-this tree; that is the other for-7.4 patch, not a hole this one opens.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`. `scx_locked_rq()` at
-`kernel/sched/ext/internal.h:2326` is the unfixed read. All three fast
-paths and `slice_oob` exist. The bug is in this tree.
-
-**Step 6.2**
-Record: Clean apply. The function body matches the patch context.
-`internal.h` includes `../sched.h`, which includes `<linux/interrupt.h>`
-and `<linux/sched.h>` (and thus `in_nmi()`). No backport edit needed.
-
-**Step 6.3**
-Record: No later commit in this tree adds an `in_nmi()` check to
-`scx_locked_rq()`. `git log --grep='scx_kf_allowed_ctx' --
-kernel/sched/ext/` is empty. Nothing else fixes this false-lock bug.
-
-`scx_kf_allowed_ctx()` missing does not make this patch unsafe. In
-v7.3.6 the kfuncs that would take a scheduler lock on a NULL
-`scx_locked_rq()` are not registered for `BPF_PROG_TYPE_TRACING`, and
-struct_ops callbacks do not run in NMI (Tejun’s note on the sibling
-patch: `ops.tick()` is the tick interrupt, not NMI). The one tracing-
-reachable caller that both reads `scx_locked_rq()` and takes a lock,
-`scx_bpf_dsq_reenq()`, takes `deferred_reenq_lock` on both the old and
-new paths; NULL only stops it from calling `schedule_deferred_locked()`
-and writing rq flags it does not own.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: Scheduler class `kernel/sched/ext/`. Criticality IMPORTANT: it
-is the sched_ext class, config-gated by `CONFIG_SCHED_CLASS_EXT`, not a
-universal path, and not staging.
-
-**Step 7.2**
-Record: Active. The last 30 commits on these files are 7.3-rc fixes
-(stalls, UAF, bypass, proxy exec). The buggy fast paths are recent
-(July–August 2026) and already merged here.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Config-specific. Users running a sched_ext scheduler who also
-run a tracing program that calls these kfuncs from NMI.
-
-**Step 8.2**
-Record: Trigger is an NMI while `scx_locked_rq_state` is set (normal
-during rq-locked SCX ops; IRQs are off, so only NMI nests) and a tracing
-program calls one of those kfuncs. Privileged BPF only. Not a syscall
-any unprivileged user can hit. The window is realistic on machines with
-an NMI watchdog or perf NMIs if a tracing program is attached to an NMI-
-context function; it is not the common sched_ext path.
-
-**Step 8.3**
-Record: Failure mode is a data race on `p->scx.slice` against
-`update_curr_scx()` (lost slice update; the July commit treats slice as
-the CPU-occupancy grant, including `SCX_CAP_BASE` revocation), a wrong
-local DSQ count, and a rq pointer the caller does not own.
-`scx_bpf_dsq_reenq()` can also take `schedule_deferred_locked()` and set
-`SCX_RQ_BAL_CB_PENDING` without the rq lock. That is scheduler-state
-corruption and can stall or mis-schedule tasks. It is not, by itself, a
-guaranteed oops. Severity HIGH.
-
-**Step 8.4**
-Record: Benefit is high for the sched_ext + tracing-from-NMI case and
-zero for everyone else (the check is `unlikely(in_nmi())`). Risk is very
-low: one predicate, existing unlocked paths, non-NMI behavior unchanged,
-maintainer-applied. Ratio favors backport.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real false lock ownership; slice RMW race; rq handed out without
-the lock; rq-flag update from `schedule_deferred_locked()`; tiny and
-obviously correct; unlocked and NMI-safe exit paths already in this
-tree; Tejun suggested and applied it; applies cleanly to v7.3.6.
-
-Against: narrow trigger (privileged tracing BPF in NMI, not every
-sched_ext user); no crash report; the hard-lockup of lock-taking kfuncs
-is a different commit that this tree also lacks. That other bug is not
-introduced or widened by this patch.
-
-Unresolved: the git SHA of the for-7.4 commit was not in this checkout,
-so `b4 dig` was not run. The submitted patch text was verified from the
-mailing-list copy.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS — one predicate; maintainer
-   applied it to for-7.4; behavior outside NMI is unchanged.
-2. Fixes a real bug that affects users? PASS — false rq-lock ownership
-   on a path the kernel registers for tracing programs.
-3. Important? PASS — scheduler-state race (slice and rq flags), severity
-   HIGH, not a cosmetic wrong count alone.
-4. Small and contained? PASS — one inline, about nine lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS — buggy code and the unlocked fallbacks
-   are present; no context conflict.
-
-**Step 9.3**
-Record: Not a device-id, quirk, DT, build, or documentation exception.
-It qualifies as a normal bugfix.
-
-**Step 9.4**
-Backport it to this 7.3.6 tree. The false lock claim is real, the repair
-is the unlocked paths this tree already has, and callers that would take
-a lock or dereference NULL when `scx_locked_rq()` is NULL cannot run
-from NMI here.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the given message: Suggested-by
-  and Signed-off-by Tejun Heo; Link to lore; no Fixes/Reported-
-  by/syzbot/Cc stable
-- [Phase 2] Diff is the `in_nmi()` early return in `scx_locked_rq()`
-  only
-- [Phase 2] Confirmed current body at `kernel/sched/ext/internal.h:2326`
-  is the bare `__this_cpu_read`
-- [Phase 2] Confirmed `scx_bpf_task_set_slice()` (`ext.c:9944`) writes
-  `p->scx.slice` only when `scx_locked_rq()` matches, else
-  `set_task_slice_oob()`
-- [Phase 2] Confirmed `update_curr_scx()` (`ext.c:1420`) does a non-
-  atomic `curr->scx.slice -= ...`
-- [Phase 2] Confirmed `scx_bpf_dsq_nr_queued()` (`ext.c:10131`) uses
-  `scx_locked_rq() ?: this_rq()`
-- [Phase 2] Confirmed `scx_bpf_locked_rq()` (`ext.c:10934`) returns that
-  rq or calls `scx_error()`
-- [Phase 3] `git blame`: `scx_locked_rq()` from `0c2b8356e43022`
-  (2025-09-03); direct slice path from `46a85ae6fe5b46` (2026-07-13);
-  DSQ local resolution from `3dd52416e44a70` (2026-08-11)
-- [Phase 3] `git merge-base --is-ancestor` for those two later commits
-  against HEAD: both ancestors
-- [Phase 3] `git log --grep='scx_kf_allowed_ctx' -- kernel/sched/ext/`:
-  no match. `git grep scx_kf_allowed_ctx`: no match
-- [Phase 3] `git log --oneline --grep=NMI -- kernel/sched/ext/`:
-  `e06ece82d7b07` and `f883dbb64ca53` are present (NMI kick error and
-  lock-free exit claim)
-- [Phase 4] lore.kernel.org fetch of the Link URL: 403. Patch and
-  Tejun’s “Applied 1-2 to sched_ext/for-7.4” retrieved from lore mirrors
-  / openwall / lkml archives. Message-ids `20260903035719.721445-1` and
-  `7567d46cf1bbae3377b0c84aa5e4a030`
-- [Phase 4] Sibling patch `20260902093611.52651-1` adds
-  `scx_kf_allowed_ctx()` and is not in this tree. v7.4 pull text
-  describes NMI nesting as a hard-lock hazard
-- [Phase 4] `b4 dig` not run: commit is not in this checkout and no SHA
-  was given
-- [Phase 5] `scx_kfunc_context_filter()` (`ext.c:11341`) allows tracing
-  only for any/idle/cid and rejects `scx_kfunc_ids_no_tracing`
-- [Phase 5] `scx_kfunc_ids_any` contains `scx_bpf_task_set_slice`,
-  `scx_bpf_dsq_nr_queued`, `scx_bpf_dsq_reenq`, `scx_bpf_locked_rq`.
-  Registered for `BPF_PROG_TYPE_TRACING` at `ext.c:11526`
-- [Phase 5] `scx_bpf_cpuperf_set` is in `scx_kfunc_ids_no_tracing`.
-  select_cpu kfuncs are not registered for tracing (`idle.c:1566`).
-  `scx_bpf_sub_dispatch` is dispatch-only
-- [Phase 5] `scx_claim_exit()` comment at `ext.c:7025`: “Lock-free and
-  safe to call from any context including NMI.” `scx_finish_exit()`
-  skips the backtrace when `in_nmi()`
-- [Phase 5] `scx_hardlockup()` does not call `scx_locked_rq()`
-- [Phase 5] `schedule_deferred_locked()` writes `rq->scx.flags` and
-  asserts the rq lock; `schedule_deferred()` queues irq_work
-- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`
-- [Phase 6] `in_nmi()` is provided via `preempt.h` / `interrupt.h`
-  included from `kernel/sched/sched.h`, which `internal.h` includes
-- [Phase 8] Trigger and failure mode verified from the kfunc bodies
-  above, not from a bug report
-- UNVERIFIED: mainline commit SHA (not in this tree). No user or syzbot
-  reproduction was found. Whether a given BPF program writes `struct rq`
-  fields after `scx_bpf_locked_rq()` depends on that program; the kernel
-  side of the false return was verified
+| Phase | Actions and results |
+|---|---|
+| 1 | Used `git describe HEAD`, `git rev-parse`, and the Makefile to
+establish the target. Located the non-merge candidate by exact subject
+and file path, then checked its body, author, and every trailer against
+the supplied message. |
+| 2 | Inspected the full patch, zero-context hunks, and `--numstat`.
+Verified both error exits, register restoration, MMIO sequence, table
+match, and line count. |
+| 3 | Blamed the SBR entry and reset table. Traced the MHI ID through
+its table reorder and file move to its original addition. Used `git
+show`, release-tag ancestry tests, path-limited file and author
+histories, and the WLAN commit’s parent to verify provenance and
+dependencies. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The web fetcher could not
+open the thread and HTML archive searches returned HTTP 403. Direct lore
+mboxes and public-inbox searches succeeded. `b4 -m` matched v14; direct
+comparison confirmed v14 and v15 share patch ID `645719810def`. Read the
+author, reviewer, and maintainer replies. Exact stable-list searches
+returned no match; the broader search found the SBR quirk. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace enumeration, VFIO open/ioctl/close, sysfs reset, PCI
+dispatch, the native MHI callbacks, and analogous quirks. |
+| 6 | Checked local file history, candidate ancestry, the unmodified
+target file, both apply-check offsets, and compilation of the temporary
+patched source. Verified the callback symbol with `nm` and confirmed the
+checkout’s `quirks.c` still matches `HEAD`. |
+| 7 | Checked `MAINTAINERS`, PCI Kconfig and Makefile, reset-table
+blame, and the latest 20 path-limited PCI commits. |
+| 8 | Checked the VFIO permission documentation and actual reset/error
+paths against the author’s hardware report. The local host exposed no
+matching modem, and the local build configuration has VFIO disabled.
+Runtime behavior and isolation were therefore not independently tested
+here. |
+| 9 | Read the checkout’s stable rules, counted the diff with context,
+and verified the candidate is in mainline history. The recommendation
+rests on the functional failure and local applicability. |
 
 **YES**
 
- kernel/sched/ext/internal.h | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/pci/quirks.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
-diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
-index f12d15b059f41..baa02f88ca098 100644
---- a/kernel/sched/ext/internal.h
-+++ b/kernel/sched/ext/internal.h
-@@ -2349,6 +2349,15 @@ static inline void scx_schedule_reenq_local(struct rq *rq, u64 reenq_flags)
-  */
- static inline struct rq *scx_locked_rq(void)
- {
-+	/*
-+	 * Tracing progs can call kfuncs from NMI. scx_locked_rq_state tracks
-+	 * the rq locked by the interrupted context, so a non-NULL read from
-+	 * NMI would falsely claim its lock. Return NULL from NMI so that
-+	 * callers take their unlocked paths.
-+	 */
-+	if (unlikely(in_nmi()))
-+		return NULL;
-+
- 	return __this_cpu_read(scx_locked_rq_state);
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 3affed5caa370..740ae8f6ca3bb 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -4265,6 +4265,45 @@ static int reset_hinic_vf_dev(struct pci_dev *pdev, bool probe)
+ 	return 0;
  }
+ 
++#define MHI_SOC_RESET_REQ_OFFSET		0xb0
++#define MHI_SOC_RESET_REQ			BIT(0)
++
++/*
++ * Qualcomm modem device-specific reset using MHI SoC reset via BAR0
++ * register.
++ */
++static int reset_qualcomm_modem(struct pci_dev *pdev, bool probe)
++{
++	void __iomem *bar;
++	u16 cmd;
++
++	if (probe)
++		return 0;
++
++	if (pdev->current_state != PCI_D0)
++		return -EINVAL;
++
++	pci_read_config_word(pdev, PCI_COMMAND, &cmd);
++	pci_write_config_word(pdev, PCI_COMMAND, cmd | PCI_COMMAND_MEMORY);
++
++	bar = pci_iomap(pdev, 0, 0);
++	if (!bar) {
++		pci_write_config_word(pdev, PCI_COMMAND, cmd);
++		return -ENODEV;
++	}
++
++	iowrite32(MHI_SOC_RESET_REQ, bar + MHI_SOC_RESET_REQ_OFFSET);
++	ioread32(bar + MHI_SOC_RESET_REQ_OFFSET);
++
++	/* Be sure device reset has been executed */
++	msleep(2000);
++
++	pci_iounmap(pdev, bar);
++	pci_write_config_word(pdev, PCI_COMMAND, cmd);
++
++	return 0;
++}
++
+ static const struct pci_dev_reset_methods pci_dev_reset_methods[] = {
+ 	{ PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_82599_SFP_VF,
+ 		 reset_intel_82599_sfp_virtfn },
+@@ -4280,6 +4319,7 @@ static const struct pci_dev_reset_methods pci_dev_reset_methods[] = {
+ 		reset_chelsio_generic_dev },
+ 	{ PCI_VENDOR_ID_HUAWEI, PCI_DEVICE_ID_HINIC_VF,
+ 		reset_hinic_vf_dev },
++	{ PCI_VENDOR_ID_QCOM, 0x0308, reset_qualcomm_modem }, /* SDX62/SDX65 modems */
+ 	{ 0 }
+ };
  
 -- 
 2.53.0
