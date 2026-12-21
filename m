@@ -1,72 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797824391;
-	b=omhQoNmRwFJy1TrfdfeYLJMUAVxcgrh/MHXQIPVPDOaIV1YGrUOsQVzl/oM5l7ngqGq3
-	 ewMW0T4xDD6/+NKY0SrJC33TDrAHy2tADV208mm3BbhFYgSw3ox7YbS6L/QC8SFttQTTN
-	 8M6i7nB7xuWLOR8f5Okw/ukjsp7a+cdzMMXQaIo3ho31KrNIvyQtYoi58exJvNjD3DM4M
-	 1qONCaVy6LESH+3VqXUm8cm6D0Q4lsbg9QgoP2GR590vuU3pnaHL7fdZd50N775/kaQmv
-	 dhdDtjiYV6PrKY8iWBYV0i7JAWVd+R1gZyfbKv2S0arGZEqO4BIYXvg/LgHsvomdMEg==
+	t=1797824420;
+	b=4KnNHsOrULdGJmDIlqu20elCx65sRyjPwYWxHYvQ9Ugb6ui3ja4B0q0z5LbVGGQTxBlk
+	 SlhS22fXdSt0yyEZgqtK3713+lD3cpWU3QEUA7f+5kbDve3mAYJGmb4TVy9pEZ6OyayEv
+	 eNoAi5Gsd5qF9lLKCQRYyChaDVJcEUCsMZqb4RJ2zyznGmereO/mtFqQ+UCKxMiNfbLCL
+	 8xCjJeKo5DevbB+C2tn3n4qomP6HOTH7mRlZcNv7fbZB38nM/4BhQVLumoC/kKxGmvxuj
+	 BeswYGuQcBwAtU0FEEeZ1KCngcD2LdqCNITfWB4MXvqfTEyY5g7fF1B8xg/wr4gz8kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797824391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797824420;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
 	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Ko3CuZEWWb74Xvb0EWOprMUdmbWveB8l0Rsr5Ndg4yY=;
-	b=kbTpqT0oMuRjgsJMIRJY5ivbzRHqJDy3Crf7mVg55Bd6RdNDWiWkyGVe/05nREBgIzT4
-	 Fd+4NTbVBF/nHEjzTM6ecNwav8caXSN37q5k88lWaJeuA4oGT5NdfvOI21R+kBiwqqlO9
-	 IbAdOeaTYRD6ZB8mVAYfvnfNp/z2WiVt9PmuJRD/XwjQQbV+YdM5lHzNJ1U55S5mJlOg/
-	 nEDQxfqXDZ00XA9EhdozSp22AyAPzmqnAQ4qm4iwXtETt8yyZgFlYEJsl5TJayRu2Gu1h
-	 iKLfNL48EOuVLlsDq5ZBcQzepwxqwe/8mmb5tK+IYlduJyeMMy6xtyUNx+Ypppht5EA==
+	bh=OlTRa7+6ZPr96lYGDeHy1ebNXUe2Vi8TU1xUeHkqwyA=;
+	b=CRVIr+NCoqulHy5c+rFrBleSmYPNDVuJ0UQ+45j/3LPOYq+rBOcFF5piAV0UfZUDW7hK
+	 KxzlVZCmhrfcqGJKhhvHrX6oOMrvZDMfFdvz2CiBYbocT7cJgo336HtcVJDkbEJBwfpQI
+	 V7hkLqdX30J55bAx1LiyD0ibAn8BmxUXyFVYps3LjUiedYW+oGmbxH6qAQt2G5j5VCpEf
+	 5QKOIO9w/svtyYzZyLNLbuyvk7Dmck9ScJgQ2f325mMKdmyxJxjmZolt7P5ZDnf3wlROs
+	 6rQGTHqxhhcaw2JEjnEJyprQt5cCb0ywb04aDMg7Idud7GnFEH7llJUojMaMCieP/sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DVxfMDMS;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IPjZnXBt;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A66606A31A;
-	Mon, 21 Dec 2026 03:39:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9A66606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03E8606A685;
+	Mon, 21 Dec 2026 03:40:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F03E8606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DVxfMDMS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IPjZnXBt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797824391; x=1829360391;
+  t=1797824419; x=1829360419;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=Ko3CuZEWWb74Xvb0EWOprMUdmbWveB8l0Rsr5Ndg4yY=;
-  b=DVxfMDMSFWP6f2iiGn6rfcSdz45JcICL41OQIGLmoSMsU0QB4a6eyJMM
-   /2Bza0x60fER/qfQuc8juKYKTemLTPZDzxahumNyJg7furP1hH/BssjUd
-   J8MirNgAtX2ZSqNABpSy/UiiQ05iUAXMKUBO1cAiEJL7700bqEPlfpkOa
-   tKCNs7bIqOwETNUTGg97uOmFPcwj80hsUomAmhehV8bU2ZrNk4O35kYu1
-   KslUscO79TaQn47Kc2XoGpzWYerERgr/ZbY4Z1aGYVpT+x/xVBLasC0wO
-   xZZbTBqrlFpfk3mkshsYvmCyr6nOH1ftf/YfRots6AG47Kyg10sZOlZ4F
-   w==;
-X-CSE-ConnectionGUID: 8Ovj6LvFQsCiCTCEffomng==
-X-CSE-MsgGUID: KWrVla+ETxeqyGH4vKbRbg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6877824"
+  bh=OlTRa7+6ZPr96lYGDeHy1ebNXUe2Vi8TU1xUeHkqwyA=;
+  b=IPjZnXBtHjPEaEliPN1aNIud9k03fKy0QIEZMn9E5cWrenTdiB1tMp+3
+   dhvWgGACHASS+hMJ24rfko0CPfUetui0SwHdkesY0QNkuZksSD6VG8eVC
+   8yEkKarc3AkbVwXR6UD01QkfS3gBMgEQNMBQaWY29x80e7M0MchJPRh8G
+   Z4Gt5kOEWm7G4a1A95Wr6InqGjotG/9grG/u/oVW+Rtq9erbCgvMC8MZ6
+   dBmIvFU4Mv5O9fH28rRDhDCexM56JElYEdAf5gPalcgkn/3AAFyTXKgpc
+   1fiOVEJplmaXG2PI4IDsQBm39QIPzl1FEwik/4QA9P7v75SzsLAN0Q7+C
+   g==;
+X-CSE-ConnectionGUID: BRulInRaSqqZu1mPmnHpvw==
+X-CSE-MsgGUID: BrIA/RuoSWevNUDSSytgOA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6819426"
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="6877824"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:39:50 -0800
-X-CSE-ConnectionGUID: CWeq5oPbRn6M8QUji2sZeA==
-X-CSE-MsgGUID: /dAWJapoTSeE50vavlAVYA==
+   d="scan'208";a="6819426"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:40:18 -0800
+X-CSE-ConnectionGUID: FaxSWE01ROmbVQpl0b0Dwg==
+X-CSE-MsgGUID: dEARFSvOTciUT4rK5k67iw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
-   d="scan'208";a="18861879"
+   d="scan'208";a="18491451"
 Received: from linux.intel.com ([10.54.29.200])
-  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:39:49 -0800
+  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 19:40:18 -0800
 Received: from [10.107.18.217] (unknown [10.107.18.217])
-	by linux.intel.com (Postfix) with ESMTP id D172120B8CEE;
-	Sun, 20 Dec 2026 19:39:45 -0800 (PST)
-Message-ID: <6ea887b2-82e0-4d70-9d22-e209e8693fc9@linux.intel.com>
-Date: Mon, 21 Dec 2026 11:39:44 +0800
+	by linux.intel.com (Postfix) with ESMTP id A37BF20B8CEE;
+	Sun, 20 Dec 2026 19:40:14 -0800 (PST)
+Message-ID: <80aaacf4-0201-4dcd-b3af-090c5dc43678@linux.intel.com>
+Date: Mon, 21 Dec 2026 11:40:13 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,8 +77,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 1/2] net: introduce helper to resolve hardware
- timestamps from skb
+Subject: Re: [PATCH net v2 2/2] af_packet: Fix wrong timestamps in tcpdump
 To: netdev-bot+sashiko@kernel.org
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  pabeni@redhat.com, willemb@google.com, horms@kernel.org, kuniyu@google.com,
@@ -86,11 +85,11 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org, vinicius.gomes@intel.com,
  yoong.siang.song@intel.com, hong.aun.looi@intel.com, khai.wen.tan@intel.com
-References: <20261210072314.3450417-2-khai.wen.tan@linux.intel.com>
- <179723489538.3136.13792339446721464993@kernel.org>
+References: <20261210072314.3450417-3-khai.wen.tan@linux.intel.com>
+ <179723489695.3136.2814158415167313369@kernel.org>
 Content-Language: en-US
 From: KhaiWenTan <khai.wen.tan@linux.intel.com>
-In-Reply-To: <179723489538.3136.13792339446721464993@kernel.org>
+In-Reply-To: <179723489695.3136.2814158415167313369@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
@@ -98,7 +97,7 @@ On 12/14/2026 3:54 PM, netdev-bot+sashiko@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 2 potential
 > issue(s) to consider.
 > 
-> Critical: 0 · High: 2 (1) · Medium: 0 · Low: 0
+> Critical: 0 · High: 1 (2) · Medium: 0 · Low: 1
 > 
 > If you believe none of the issues are legitimate, please reply to each
 > issue of Medium severity or higher and explain why the AI is wrong.
@@ -106,197 +105,216 @@ On 12/14/2026 3:54 PM, netdev-bot+sashiko@kernel.org wrote:
 > know by including "pw-bot: cr" as a separate line at the end of your reply
 > (one such reply per series is enough).
 > 
-> - [High] The fix is incomplete: TCP still exposes the netdev_data kernel
->    pointer as a hardware timestamp.
-> - [High] skb_get_hwtstamp() (net/core/skbuff.c:5929-5934) zeroes the
->    result only when dev_get_by_napi_id() returns NULL.
+> - [High] The kernel pointer leak can still reach userspace after this
+>    patch.
+> - [Low] The commit message describes the bug as "wrong receive
+>    timestamps" in tcpdump.
 > 
-Both looks valid. Will update these in v3.
 > Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but the late-
->    timestamp resolution path that this patch exports as a general helper…
+> - [High] The patch dereferences igc's netdev_data in a new place, and in
+>    two igc RX modes that pointer refers to memory the skb does not own.
+> - [High] pskb_expand_head() (net/core/skbuff.c, the shinfo memcpy up to
+>    frags[nr_frags]) copies tx_flags, including SKBTX_HW_TSTAMP_NETDEV,…
 > 
 > --
 > 
-> net: introduce helper to resolve hardware timestamps from skb
+> af_packet: Fix wrong timestamps in tcpdump
 > 
-> This moves hardware timestamp resolution, including late resolution via
-> netdev_get_tstamp(), out of net/socket.c and into a new exported helper,
-> skb_get_hwtstamp(). It also changes the lookup failure case. When late
-> resolution is requested and the device lookup fails, the helper now
-> returns 0 instead of the stored netdev_data pointer.
+> This patch changes tpacket_get_timestamp() to resolve raw hardware
+> timestamps through skb_get_hwtstamp(). Drivers that use .ndo_get_tstamp(),
+> such as igc, then report correct receive timestamps on mmap'ed AF_PACKET
+> sockets. SOF_TIMESTAMPING_BIND_PHC is still unsupported on that path.
 > 
->> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
->> index 8ac7ad1378a12..74cf3f771bb04 100644
->> --- a/net/core/skbuff.c
->> +++ b/net/core/skbuff.c
->> @@ -5916,6 +5916,35 @@ void skb_tstamp_tx(struct sk_buff *orig_skb,
->>   }
->>   EXPORT_SYMBOL_GPL(skb_tstamp_tx);
->>   
->> +ktime_t skb_get_hwtstamp(struct sk_buff *skb, u32 sk_tsflags, int *if_index)
->> +{
->> +	struct skb_shared_hwtstamps *shhwtstamps = skb_hwtstamps(skb);
->> +	bool cycles = sk_tsflags & SOF_TIMESTAMPING_BIND_PHC;
->> +	struct net_device *orig_dev;
->> +	ktime_t hwtstamp;
->> +
->> +	if (!(skb_shinfo(skb)->tx_flags & SKBTX_HW_TSTAMP_NETDEV))
->> +		return shhwtstamps->hwtstamp;
+>> The problem was noticed with the igc driver, which uses
+>> .ndo_get_tstamp() since commit 069b142f5819 ("igc: Add support for PTP
+>> .getcyclesx64()"): tcpdump showed wrong receive timestamps.
 > 
-> [Severity: High]
-> Is this fix complete for TCP and MPTCP? The commit message says the stored
-> value "may be driver data rather than a timestamp, so returning it could
-> expose a kernel pointer". TCP receive timestamps, however, never pass
-> through __sock_recv_timestamp() or this helper:
+> [Severity: Low]
+> Does "wrong receive timestamps" fully describe the old behavior? When igc
+> sets SKBTX_HW_TSTAMP_NETDEV, it stores ctx->rx_ts in the
+> skb_shared_hwtstamps union. That value is a pointer into the RX page:
 > 
-> include/net/tcp.h:tcp_update_recv_tstamps() {
-> 	tss->ts[0] = skb->tstamp;
-> 	tss->ts[2] = skb_hwtstamps(skb)->hwtstamp;
+> drivers/net/ethernet/intel/igc/igc_main.c:igc_construct_skb() {
+>      ...
+> 	skb_shinfo(skb)->tx_flags |= SKBTX_HW_TSTAMP_NETDEV;
+> 	skb_hwtstamps(skb)->netdev_data = ctx->rx_ts;
+>      ...
 > }
 > 
-> This reads the hwtstamp/netdev_data union without checking
-> SKBTX_HW_TSTAMP_NETDEV. tcp_recv_timestamp() then passes tss->ts[2] to
-> userspace via put_cmsg_scm_timestamping{,64}(). __mptcp_recvmsg_mskq() in
-> net/mptcp/protocol.c calls the same tcp_update_recv_tstamps().
+> The old tpacket_get_timestamp() passed shhwtstamps->hwtstamp (that pointer)
+> to ktime_to_timespec64_cond(). __packet_set_timestamp() then wrote it into
+> tp_sec/tp_nsec of the mmap ring, tagged TP_STATUS_TS_RAW_HARDWARE.
 > 
-> On igc, igc_construct_skb() sets both the flag and the pointer for every
-> timestamped RX frame:
+> Any CAP_NET_RAW process that set PACKET_TIMESTAMP with
+> SOF_TIMESTAMPING_RAW_HARDWARE could rebuild the kernel address from
+> tp_sec and tp_nsec. The preceding helper commit only mentions the
+> pointer leak for failed device lookups.
 > 
-> 	if (ctx->rx_ts) {
-> 		skb_shinfo(skb)->tx_flags |= SKBTX_HW_TSTAMP_NETDEV;
-> 		skb_hwtstamps(skb)->netdev_data = ctx->rx_ts;
-> 	}
+> Since this is Cc: stable, could the commit message say that it also closes
+> a kernel address disclosure?
 > 
-> igc maps any RX filter other than NONE to HWTSTAMP_FILTER_ALL. tsnep does
-> the same thing with rx_inline. On these NICs, every TCP segment therefore
-> carries the pointer.
-> 
-> Would an unprivileged TCP or MPTCP socket using SO_TIMESTAMPING with
-> RAW_HARDWARE then receive a direct-map address encoded as tv_sec/tv_nsec,
-> and never a real timestamp? This needs RX_HARDWARE as well, or no
-> OPT_RX_FILTER.
-> 
-> Later in the series, "af_packet: Fix wrong timestamps in tcpdump" converts
-> the af_packet consumer, tpacket_get_timestamp(). The TCP path is still not
-> converted by the end of the series.
-> 
-> Since this is tagged for stable, should tcp_update_recv_tstamps() also use
-> skb_get_hwtstamp() or an equivalent check?
-> 
+>> diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+>> index c93a7ff7bd89b..75ef31e11bcf7 100644
+>> --- a/net/packet/af_packet.c
+>> +++ b/net/packet/af_packet.c
+>> @@ -461,10 +461,13 @@ static __u32 tpacket_get_timestamp(struct sk_buff *skb, struct timespec64 *ts,
+>>   {
+>>   	struct skb_shared_hwtstamps *shhwtstamps = skb_hwtstamps(skb);
+>>   
+>> -	if (shhwtstamps &&
+>> -	    (flags & SOF_TIMESTAMPING_RAW_HARDWARE) &&
+>> -	    ktime_to_timespec64_cond(shhwtstamps->hwtstamp, ts))
+>> -		return TP_STATUS_TS_RAW_HARDWARE;
+>> +	if (shhwtstamps && shhwtstamps->hwtstamp &&
+>> +	    (flags & SOF_TIMESTAMPING_RAW_HARDWARE)) {
+>> +		ktime_t tstamp = skb_get_hwtstamp(skb, 0, NULL);
 >> +
->> +	rcu_read_lock();
->> +	orig_dev = dev_get_by_napi_id(skb_napi_id(skb));
->> +	if (orig_dev) {
->> +		if (if_index)
->> +			*if_index = orig_dev->ifindex;
->> +		hwtstamp = netdev_get_tstamp(orig_dev, shhwtstamps, cycles);
+>> +		if (ktime_to_timespec64_cond(tstamp, ts))
+>> +			return TP_STATUS_TS_RAW_HARDWARE;
 > 
 > [Severity: High]
-> Can this still return the netdev_data pointer when the lookup finds a
-> device without ndo_get_tstamp? Only igc and tsnep implement it, and
-> netdev_get_tstamp() otherwise falls back to the raw union:
+> Can a kernel pointer still reach the mmap ring through this branch?
 > 
+> skb_get_hwtstamp() assumes that the device returned by dev_get_by_napi_id()
+> is the driver that stored netdev_data:
+> 
+> net/core/skbuff.c:skb_get_hwtstamp() {
+>      ...
+> 	orig_dev = dev_get_by_napi_id(skb_napi_id(skb));
+> 	if (orig_dev) {
+> 		...
+> 		hwtstamp = netdev_get_tstamp(orig_dev, shhwtstamps, cycles);
+>      ...
+> }
+> 
+> If that device has no .ndo_get_tstamp, netdev_get_tstamp() returns the raw
+> union value:
+> 
+Looks like pointing to the same issue ([High] skb_get_hwtstamp() 
+(net/core/skbuff.c:5929-5934) zeroes the result only when 
+dev_get_by_napi_id() returns NULL.) in the first patch.
+
+Will follow up this issue in the first patch.
 > include/linux/netdevice.h:netdev_get_tstamp() {
-> 	...
+>      ...
 > 	if (ops->ndo_get_tstamp)
 > 		return ops->ndo_get_tstamp(dev, hwtstamps, cycles);
 > 
 > 	return hwtstamps->hwtstamp;
 > }
 > 
-> Here is one way this can happen. An igc or tsnep RX skb, carrying the flag
-> and the pointer, is bridged or routed to a veth. With CONFIG_XPS,
-> netdev_core_pick_tx() overwrites the shared napi_id/sender_cpu field:
+> This looks reachable when an igc skb with SKBTX_HW_TSTAMP_NETDEV is
+> bridged or routed to a veth. skb_scrub_packet() and ____dev_forward_skb()
+> leave tx_flags and hwtstamps alone. On transmit, netdev_core_pick_tx()
+> overwrites the igc napi_id through the sender_cpu union:
+> 
+> net/core/dev.c:netdev_core_pick_tx() {
+>      ...
+> 	u32 sender_cpu = skb->sender_cpu - 1;
 > 
 > 	if (sender_cpu >= (u32)NR_CPUS)
 > 		skb->sender_cpu = raw_smp_processor_id() + 1;
+>      ...
+> }
 > 
-> veth_forward_skb() and skb_scrub_packet() keep skb_shinfo()->tx_flags and
-> the hwtstamps. If the receiving veth uses NAPI (GRO, XDP or threaded
-> mode), the skb goes through veth_poll()->veth_xdp_rcv()->napi_gro_receive().
-> Then __skb_mark_napi_id() replaces the now-invalid id with the veth NAPI
-> id:
+> On the receiving veth with GRO enabled, the path is
+> veth_xdp_rcv()->napi_gro_receive()->__skb_mark_napi_id(). It stores the
+> veth NAPI ID, because the current value is not a valid NAPI ID.
 > 
-> 	if (!napi_id_valid(skb->napi_id))
-> 		skb->napi_id = gro->cached_napi_id;
+> dev_get_by_napi_id() then returns the veth. The veth has no
+> .ndo_get_tstamp, so the igc netdev_data pointer comes back as the
+> timestamp. The pointer is non-zero, so ktime_to_timespec64_cond() accepts
+> it, and tpacket_rcv() writes it into tp_sec/tp_nsec.
 > 
-> Next, a UDP, raw or AF_PACKET socket in the container that uses
-> SO_TIMESTAMPING with RAW_HARDWARE reaches
-> __sock_recv_timestamp()->skb_get_hwtstamp(). dev_get_by_napi_id() returns
-> the veth, and netdev_get_tstamp() returns the raw igc pointer. Because
-> "if (hwtstamp)" is true, the pointer ends up in tss.ts[2].
+> A container with CAP_NET_ADMIN and CAP_NET_RAW in its own netns could
+> enable GRO on its veth and read this. The recvmsg path through
+> __sock_recv_timestamp() uses the same helper and looks affected in the
+> same way.
 > 
-> After "af_packet: Fix wrong timestamps in tcpdump", tpacket_get_timestamp()
-> also uses this helper, so tcpdump on the veth would see the pointer too.
-> 
-> Should the helper return 0 whenever SKBTX_HW_TSTAMP_NETDEV is set and the
-> resolved device has no ndo_get_tstamp, rather than relying on the raw
-> fallback in netdev_get_tstamp()?
-> 
->> +	} else {
->> +		/* hwtstamps holds netdev_data, a kernel pointer; return
->> +		 * nothing to prevent leak when device lookup failed in
->> +		 * dev_get_by_napi_id().
->> +		 */
->> +		hwtstamp = 0;
->> +	}
->> +	rcu_read_unlock();
->> +
->> +	return hwtstamp;
->> +}
->> +EXPORT_SYMBOL_GPL(skb_get_hwtstamp);
+> Would it be better to fix this in skb_get_hwtstamp()? It could return 0
+> unless the resolved device really provides .ndo_get_tstamp. Another option
+> is to clear SKBTX_HW_TSTAMP_NETDEV when the skb is scrubbed or forwarded.
 > 
 > [Severity: High]
-> This is a pre-existing issue, not one introduced by this patch. Still, the
-> late resolution path exported here dereferences a pointer whose lifetime
-> the skb does not guarantee.
+> This is a pre-existing issue, but this call adds a new consumer of igc's
+> netdev_data. In two igc RX modes, that pointer refers to memory the skb
+> does not own. The recvmsg path through __sock_recv_timestamp() has hit
+> the same problem since 97dc7cd92ac6.
 > 
-> In igc_clean_rx_irq(), "ctx.rx_ts = pktbuf" points into the RX ring page.
-> igc_construct_skb() stores that pointer in netdev_data. Some frames fit
-> entirely in the copied header, for example PTP event messages and TCP
-> ACKs. For those, no frag is attached:
+> In legacy-rx mode, igc_construct_skb() points netdev_data into the RX
+> page. For frames up to IGC_RX_HDR_LEN, the data is copied into the skb and
+> the page is not attached:
 > 
 > drivers/net/ethernet/intel/igc/igc_main.c:igc_construct_skb() {
-> 	...
-> 	size -= headlen;
-> 	if (size) {
-> 		skb_add_rx_frag(skb, 0, rx_buffer->page,
-> 				(va + headlen) - page_address(rx_buffer->page),
-> 				size, truesize);
-> 		igc_rx_buffer_flip(rx_buffer, truesize);
+>      ...
+> 	skb_hwtstamps(skb)->netdev_data = ctx->rx_ts;
+>      ...
 > 	} else {
 > 		rx_buffer->pagecnt_bias++;
 > 	}
-> 	...
+>      ...
 > }
 > 
-> In that case the skb holds no reference to the page, and the page half
-> goes back into the ring without a flip. A later refill DMAs another
-> frame's inline timestamp over it, and an ifdown or reconfiguration frees
-> the page.
+> igc_clean_rx_irq() calls igc_put_rx_buffer() before napi_gro_receive().
+> If dev_page_is_reusable() is false (a pfmemalloc or remote-node page), the
+> page is freed there:
 > 
-> At recvmsg() or error-queue read time, the path is
-> skb_get_hwtstamp()->netdev_get_tstamp()->igc_get_tstamp(), which does:
+> drivers/net/ethernet/intel/igc/igc_main.c:igc_put_rx_buffer() {
+>      ...
+> 	dma_unmap_page_attrs(...);
+> 	__page_frag_cache_drain(rx_buffer->page,
+> 				rx_buffer->pagecnt_bias);
+>      ...
+> }
 > 
-> 	tstamp = hwtstamps->netdev_data;
+> Later, tpacket_rcv()->tpacket_get_timestamp()->skb_get_hwtstamp()->
+> igc_get_tstamp() reads tstamp->timer0 from the freed page and puts the
+> result in the mmap ring. If the page is reused instead, it goes back to
+> the NIC, and the read can return another frame's timestamp.
 > 
-> 	if (cycles)
-> 		timestamp = igc_ptp_rx_pktstamp(adapter, tstamp->timer1);
-> 	else
-> 		timestamp = igc_ptp_rx_pktstamp(adapter, tstamp->timer0);
+> In AF_XDP zero-copy XDP_PASS mode, igc_clean_rx_irq_zc() sets
+> ctx->rx_ts = bi->xdp->data, which points into the UMEM frame. It then calls
+> xsk_buff_free(bi->xdp) right after igc_dispatch_skb_zc().
 > 
-> Could this return another packet's timestamp? Could it read a freed page
-> that may have been reallocated, and pass the converted result to
-> userspace? With DEBUG_PAGEALLOC, the read might also fault.
+> The comment there says the hardware timestamp was copied into a local
+> variable, but nothing seems to copy it. Hardware or userspace can rewrite
+> that frame before the skb reaches tpacket_rcv().
 > 
-> This patch exports the dereferencing path, and "af_packet: Fix wrong
-> timestamps in tcpdump" adds another caller. More consumers now depend on
-> this lifetime assumption.
+> Should igc copy timer0/timer1 into storage the skb owns, instead of
+> keeping a pointer into the RX buffer?
 > 
-> tsnep does not seem to be affected, because its rx_inline lives in the
-> skb's own build_skb head.
+> [Severity: High]
+> This is a pre-existing issue, but can netdev_data also be left dangling
+> after pskb_expand_head()? The recvmsg path has used the same stale
+> pointer since 97dc7cd92ac6, and this patch adds the mmap ring as another
+> consumer.
 > 
-> [ ... ]
+> pskb_expand_head() copies shinfo into the new head, including tx_flags
+> and the hwtstamps/netdev_data union, and then releases the old head:
+> 
+> 	memcpy((struct skb_shared_info *)(data + size),
+> 	       skb_shinfo(skb),
+> 	       offsetof(struct skb_shared_info, frags[skb_shinfo(skb)->nr_frags]));
+> 
+> In igc's default build_skb mode, and in tsnep, netdev_data points into the
+> old head.
+> 
+> Suppose a generic XDP program without xdp.frags is attached to igc.
+> netif_receive_generic_xdp() sees headroom < XDP_PACKET_HEADROOM and calls
+> netif_skb_check_for_xdp(). For such programs, skb_cow_data_for_xdp()
+> always fails:
+> 
+> 	if (!prog->aux->xdp_has_frags)
+> 		return -EINVAL;
+> 
+> The code then falls back to pskb_expand_head() before the ptype_all taps
+> run. napi_id still resolves to igc, so
+> tpacket_rcv()->skb_get_hwtstamp()->igc_get_tstamp() reads timer0 from the
+> released buffer.
+> 
+> Usually igc has already recycled that half page to the NIC, so the
+> timestamp is stale. If the page was not reusable, skb_free_head() returns
+> it to the allocator. The read is then a use-after-free, and its result
+> reaches userspace.
 > 
 
