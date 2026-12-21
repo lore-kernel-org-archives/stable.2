@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874485;
-	b=t2hVD8HvyrXacAx1iascSmM+6ht0UPUrSGFWIqy3kInIrKFqoYEujXxFO2+dqDjMOs/E
-	 SmcY2tFKM7Cx1J+1NhWkjShx/oo7vgdd2n1kQjjrmT5WV4MAMnLKyNWWvsl5P6XkIFxPn
-	 wNImESx1doFk6g4uBOeUMgZCQEzQDjMkylTn5lrdY/nASyJvsZn3r5hqlSceTLd4Foyqk
-	 dVs4zlnk3lv957eknvdpbUHZp/F3cqY0OBqSUzcT12Os0iIRN5nGh9QxONZ1mAM5pDlgW
-	 PkidTouvO9+Dq26ZigNFGDTLFJQP/mQXbalVCMurz+AigibYxBqJCv5OhKx9b/BWiKQ==
+	t=1797874489;
+	b=dPXVMBSdpdD4r8hQKtEnwPvKnedRLtNQxQ/4WFc344OlyLRmYuQ9ZD+/vu0i86rRwUrI
+	 p2ucF/tj7hPT73/JIPP6MqabCL3BmpsKGIScZ6tN//EOTXMLiQz7V/EV+8QCw6smJlIba
+	 xqKpig/xz3C0m+dutIS5dAxEGLynQsa8aqxFG1Rp7WJ6dTOdrZ6/RBgp65vNfPJPmf2vs
+	 WTNaYEANEaUeIslmQQkHhX4UfWflcrXuPASYXx4NkK7BBJRH1Lr9H4QGql7IxwmPyCKoF
+	 3tg/6irMAlUUP0X5CxO6LLvtsQI5AsyBt4VVpPGm8+4TKq+t3ZRBU2/KFzUqfQYrhQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874489;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
-	b=ftp8uAEZlC/uKPNs4mPhOYEE4nGB2ROmvr3Uvkyb+8HyDkOIdmmqJ1aYcVOaG09nCbwf
-	 r0XFqC3LO/KCuBH0K327QJGLCmQA2QkAIqjz/13fOjPJUx2YL0aKK6+Y7Xl3s4JvXTd7q
-	 bWzSaTNmsBnJXlfpScKFJJ9TyChsNYuQDNyFG47kp2yfmT4d0K9sTFmBi9HfvQfCTXNJP
-	 zv8Y+PxY6ssMakxOfQWuyED730bq4ClxEWiEURINoM2EkhbylNDfNnJVLcF1Bz6SDpyaV
-	 wP03oVbtY/3stjjH6hNjmbpUic/53/bykkT0YnNakTuSOY4nIJ0wuyI3kUOaRdVwYyQ==
+	bh=Yr3Pd8zKuf+xKYuk7oStDBoJGi0/qDdTO4WhUbzIvLU=;
+	b=xovDIabginMvMmUlclYr0zhKDi+KJWFeTXtfkUo742u3KLdc+F6VL7brUYtE/SlttnEG
+	 HfcSkQVZazRvcuTmTD7KDOzz77M4K5rhadycaACC985aEkAkgyk0eygvsJIRl8KVtcA3C
+	 gOhZRgkp/5e2474aqGjPiryPoqWTKnfg5seWw+R9rTg1mY9eOwgFvaFTKDba71iyikpmm
+	 s7WYLy24t/wvXkgvX3YYQGx5UmfxRcDMZ2i4dG7k1ABZLUgQnPs88jIPBHo3OrrfQ+DjM
+	 pNHG9KFDkMIstIOMp51ETDSP85PoBlZe+6nkSk+v6/A2kvDITm8IrlUi/4QHD0BOLHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjaCnIR+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5670A60A9A6F;
-	Mon, 21 Dec 2026 17:34:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE1260A92E6;
+	Mon, 21 Dec 2026 17:34:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJJendfF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D76491F000DD;
-	Mon, 21 Dec 2026 17:34:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjaCnIR+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556911F000E8;
+	Mon, 21 Dec 2026 17:34:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874485;
-	bh=L51hlcSPpJ2eWSDAnn3mCKkEkg3mbrIlWa6KCG9ix6g=;
+	s=k20260515; t=1797874488;
+	bh=Yr3Pd8zKuf+xKYuk7oStDBoJGi0/qDdTO4WhUbzIvLU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cJJendfFMwx/kH3ZUKEZB5JMftghnqN5fslzce5cknc9UHnGyTzd8B5p7bTY5YB/b
-	 ir1s/+Z8dwJWZnpdRntlbykiOU9ngVMr8I98k0fAHW8DfRD4otEK7Lwhj0+Mi5T60E
-	 XB2ioamq3S6a+Nl3BsYtEE0TykUftSH3NFLwx1dgCudqROatgFfZaPgETkVdEsENoM
-	 JSQjTjEGk6BSGchtEe3r1YqlN/vczfKEhJFkHDNfYS3vL94SUiXzaOuwl5zvh7sX3H
-	 Z4wRTfzF4iYnhYJ6MWNkNKUHzBTDSX9kdjjr6824TtY3/WI7mRNdP/59x+c8bXa4UB
-	 4bYRkfc3CAqRQ==
+	b=TjaCnIR+V52nxvkE7nNRGL9WWkqw2QksyRTl7ndY6N5DXofuJT0Nm8Pi3tevWL+iB
+	 JhgdGynubVB1ntnrWUVv6XwR9nuf974ps8yZJc77eo51Gcs2koqH6Pnjoo2piiwdyY
+	 rYKrgIIxttZoigiCZKBpvDkE0JoOKiTa39DuaCUgpjAcEM2ZknjfmHaOyCWUuUIs4N
+	 lyr+EeL/vMLBwrlYzer4jlYYWv8LXt8vld94oBi1BPUjPUrMJS3kEBFYkGhgS9yZwi
+	 YvemH8lnVpTjJlS3kM/ZilXuwjCOt0C6ZK2f51Cry4qoMoknB75tpESdbavtp51DU7
+	 U4mwwjoHMep4A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Fabio Estevam <festevam@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Harinn <prinn.dev@pm.me>,
+	Mika Westerberg <westeri@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	shengjiu.wang@gmail.com,
-	Xiubo.Lee@gmail.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
-	linuxppc-dev@lists.ozlabs.org,
+	mika.westerberg@linux.intel.com,
+	wsa@kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: fsl_utils: Tolerate fractional PLL rate residue
-Date: Mon, 21 Dec 2026 12:00:08 -0500
-Message-ID: <20261221171316.1184659-693-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] i2c: acpi: Force ASUE140D touchpads to 100 kHz
+Date: Mon, 21 Dec 2026 12:00:10 -0500
+Message-ID: <20261221171316.1184659-695-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,266 +73,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Fabio Estevam <festevam@gmail.com>
+From: Harinn <prinn.dev@pm.me>
 
-[ Upstream commit cc3fc99f1bce93c3ae3771ef98cb91a566da857e ]
+[ Upstream commit 249fa862deccee0de8071e61fe9946f2fdeb3a8e ]
 
-fsl_asoc_constrain_rates() admits a sample rate only when an audio PLL
-divides it exactly. On i.MX8M Plus, fractional audio PLLs may read a few
-hertz off their nominal rate after clk_set_rate(). For example,
-audio_pll1 can read 393215997 Hz after restoring 393216000 Hz.
+The ASUE140D touchpad on the ASUS Zenbook UX3404VC (BIOS UX3404VC.303)
+starts lagging shortly after boot when the bus runs at the 400 kHz the
+DSDT asks for, and only recovers after rebinding i2c-hid. Forcing
+100 kHz fixes it.
 
-This residue can make the helper exclude a valid sample-rate family,
-causing a 48 kHz stream to fail or be resampled after PLL trimming.
-Accept remainders within 100 Hz of either end of the divisor range.
-The other rate family differs by tens of kilohertz, so the tolerance
-does not make the families overlap.
-
-Observed on a custom i.MX8MP-based board: after 44.1 kHz playback and
-PLL trimming, subsequent 48 kHz playback was silently resampled.
-
-Signed-off-by: Fabio Estevam <festevam@gmail.com>
-Link: https://patch.msgid.link/20261019224724.236388-1-festevam@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Harinn <prinn.dev@pm.me>
+Acked-by: Mika Westerberg <westeri@kernel.org>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261004-i2c-acpi-asue140d-100khz-v1-1-cc2dbad00470@pm.me
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: ASoC: fsl_utils: Tolerate fractional PLL rate residue
-(upstream cc3fc99f1bce9)
+**Backport `249fa862decce` to the checked-out Linux v7.3.6 tree.** Two
+users reported that 100 kHz restored reliable input on ASUS laptops with
+the `ASUE140D` touchpad. The upstream commit has a one-line context
+conflict, but the author’s original posted patch applies cleanly to
+v7.3.6. I compiled that version against the local kernel configuration.
+[Original submission](https://lists.openwall.net/linux-
+kernel/2026/10/04/382) · [Independent hardware
+test](https://lkml.iu.edu/2610.1/15732.html)
 
-### Phase 1: Commit message forensics
-- **1.1** Subsystem `ASoC: fsl_utils`. The verb is "Tolerate", which
-  here means it corrects an over-strict check. The commit stops the
-  helper from rejecting valid sample-rate families when an audio PLL
-  reads a few Hz off its nominal rate.
-- **1.2** Tags: only the author's SoB (Fabio Estevam), `Link:
-  patch.msgid.link/20261019224724.236388-1-festevam@gmail.com`, and Mark
-  Brown's SoB. There is no Reported-by, Tested-by, Reviewed-by, Fixes:
-  or Cc: stable.
-- **1.3** The bug: `fsl_asoc_constrain_rates()` only admits a rate when
-  a PLL rate divides it exactly. i.MX8MP fractional PLLs can read
-  slightly off after `clk_set_rate()`, for example 393215997 instead of
-  393216000. When that happens the whole 48 kHz family is dropped from
-  the hw constraint. The commit reports this was observed on a custom
-  i.MX8MP board: after 44.1 kHz playback and PLL trimming, 48 kHz
-  playback was silently resampled, and the message says the stream could
-  also fail.
-- **1.4** This is an explicit functional bug fix. It is not a feature.
+### Phase 1 — Commit message
 
-### Phase 2: Diff analysis
-- **2.1** One file, `sound/soc/fsl/fsl_utils.c`, +22/-3. It adds the
-  `FSL_RATE_CONSTR_TOL_HZ` define and changes only
-  `fsl_asoc_constrain_rates()`. Surgical.
-- **2.2** Before, a rate was accepted only if `do_div(clk_rate[j], rate)
-  == 0`. After, it is accepted if the remainder is ≤100 or ≥rate−100.
-  The rest of the logic is unchanged: zero-rate clocks are skipped, and
-  an empty result still falls back to the original list.
-- **2.3** Logic/correctness fix: exact-match arithmetic was applied to
-  clocks whose readback is quantized.
-- **2.4** The fix is obviously correct. `rate` is at least 8000, so
-  `rate - 100` cannot underflow, and the u32 remainder from `do_div` is
-  handled correctly. I simulated every rate in the SAI, MICFIL and XCVR
-  lists against 393216000/393215997, 361267200/361267197,
-  24.576M/22.5792M and 49.152M/45.1584M. The tolerance accepts exactly
-  the same set as an exact match, and the two families never mix. The
-  worst cross-family remainder for the PLLs is 3200 Hz or more.
-  Regression risk is very low.
+- **1.1 Record:** Subsystem `i2c: acpi:`. The verb is “Force.” The patch
+  selects 100 kHz for adapters serving an `ASUE140D` touchpad.
+- **1.2 Record:** The commit has four trailers. `Signed-off-by: Harinn
+  <prinn.dev@pm.me>`, `Acked-by: Mika Westerberg <westeri@kernel.org>`,
+  `Signed-off-by: Andi Shyti <andi.shyti@kernel.org>`, and the `Link`
+  below. The independent `Tested-by` arrived later in the discussion.
+  [Commit’s Link trailer](https://patch.msgid.link/20261004-i2c-acpi-
+  asue140d-100khz-v1-1-cc2dbad00470@pm.me)
+- **1.3 Record:** Harinn reported that the Zenbook UX3404VC, BIOS
+  `UX3404VC.303`, requests 400 kHz in its DSDT. The touchpad starts
+  lagging shortly after boot. Rebinding `i2c-hid` recovers it, and
+  forcing 100 kHz resolves the symptom. The message identifies neither a
+  first affected kernel nor the electrical or firmware cause. [Original
+  report](https://lists.openwall.net/linux-kernel/2026/10/04/382)
+- **1.4 Record:** This is an explicit hardware workaround. The author
+  describes both the user-visible failure and the result of changing the
+  bus speed.
 
-### Phase 3: Git history
-- **3.1** git blame: every line of the loop comes from 820bcaeb1ff57
-  "ASoC: fsl_utils: Add function to constrain rates" (Nov 2024, v6.14
-  cycle). SAI and XCVR started using it through 4edc98598be43 and
-  b622b677d255b; MICFIL was switched to it by daf7a173fc7c4.
-- **3.2** There is no Fixes: tag. Logically the bug dates back to
-  820bcaeb1ff57, which is in this tree.
-- **3.3** The file has had no churn since. The blob in v7.3.6
-  (`7651c64bc8373`) is identical to the upstream parent, so there are no
-  prerequisites. It is a standalone single patch.
-- **3.4** The author, Fabio Estevam, is a long-time i.MX contributor.
-  The patch was applied by Mark Brown, the ASoC maintainer.
-- **3.5** There are no dependencies.
+### Phase 2 — Diff
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig`: only v1 exists, and the applied version is that v1.
-  The thread has two messages: the patch and Mark's "Applied to
-  for-7.4". It then reached Linus through `asoc-fix-v7.4-merge-window`,
-  a fixes pull. There were no objections and no review comments.
-- **4.2** Recipients were Mark Brown, Shengjiu Wang (fsl ASoC reviewer)
-  and linux-sound.
-- **4.3** There is no external bug report beyond the author's own
-  observation.
-- **4.4** Not part of a series.
-- **4.5** A lei search found no stable-list discussion. 7.3.7, 6.18.66
-  and 6.12.120 do not carry it.
+- **2.1 Record:** One file, one insertion, zero deletions. The sole hunk
+  adds `{ "ASUE140D", 0 },` to `i2c_acpi_force_100khz_device_ids[]`. It
+  changes no function body. [Local quirk table](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:359)
+- **2.2 Record:** Before the change, this ID contributes no override, so
+  the reported configuration can select 400 kHz. Afterward, an ACPI
+  match on the adapter sets `force_speed` to
+  `I2C_MAX_STANDARD_MODE_FREQ`, defined as 100,000 Hz. The lookup
+  returns the forced rate ahead of the firmware-derived minimum. This
+  happens during bus configuration. [Speed lookup](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:381) · [Frequency
+  definition](/home/sasha/linux-cve/include/linux/i2c.h:44)
+- **2.3 Record:** The bug category is hardware compatibility. The fix
+  reuses the existing ACPI speed override for a touchpad reported to
+  malfunction at its firmware-requested rate.
+- **2.4 Record:** The change is minimal and uses the same initializer as
+  neighboring entries. Its material risk is scope: the ID match has no
+  model or BIOS restriction, and the selected speed applies to the
+  adapter, including any other clients on it. [Adapter filtering and
+  override](/home/sasha/linux-cve/drivers/i2c/i2c-core-acpi.c:390)
 
-### Phase 5: Semantic analysis
-- **5.1–5.2** The one modified function, `fsl_asoc_constrain_rates()`,
-  has three callers. All of them call it at probe:
-  - `fsl_sai.c:1608`, with pll8k/pll11k
-  - `fsl_micfil.c:1548`, with pll8k/pll11k/clkext3
-  - `fsl_xcvr.c:1657`, spdif_only parts
-- **5.3** The result feeds `snd_pcm_hw_constraint_list()` at stream
-  startup (`fsl_sai.c:999`, `fsl_micfil.c:714`). Whatever rate list is
-  computed at probe is what userspace can open.
-- **5.4** The bug is reached whenever one of these drivers probes while
-  a PLL reads a non-exact rate. That can happen through a module load or
-  a deferred probe after audio clock activity.
-  - I checked `clk-pll14xx.c` in this tree.
-    `imx_pll14xx_calc_settings()` takes a "kdiv-only" path when the
-    target is within range of the current m/p/s. That path produces
-    quantized rates; for example, m=262, p=2, s=3 gives 393215995.
-  - The full search happens to land on exact readings: 393216000 with
-    m=655, p=5, s=3, and 361267200 with m=497, p=33, s=0.
-  - So whether the bug shows up depends on prior PLL state.
-- **5.5** No other driver repeats this exact-division pattern; the
-  helper is the single shared implementation.
+### Phase 3 — Git history
 
-### Phase 6: Local tree
-- **6.1** The tree is v7.3.6. The helper and all three callers are
-  present, so the buggy code exists here.
-- **6.2** The patch passes `git apply --check` cleanly, and the base
-  blob is identical to upstream.
-- **6.3** No other fix for this problem is present.
+- **3.1 Record:** Blame identifies `bfd74cd1fbc02` as the commit that
+  introduced the 100 kHz table and match logic, first present in
+  mainline v6.14. It added a workaround for `ELAN06FA`. The history and
+  reports do not establish a Linux commit that introduced the `ASUE140D`
+  hardware symptom.
+- **3.2 Record:** The candidate has no `Fixes:` target to follow.
+- **3.3 Record:** Local history shows analogous additions for `DLL0945`
+  (`0b7c9528facdb`), `ELAN0678` (`9998e388be993`), and `ELAN1300`
+  (`9e9762e578db7`). The upstream parent also has `DELL0A86` from
+  `6bbac64095dfa`. That commit added a separate ID on the adjacent line.
+- **3.4 Record:** The author-email search in upstream `drivers/i2c`
+  found this candidate only. Local `MAINTAINERS` identifies Mika
+  Westerberg as the maintainer of this exact file and Andi Shyti as I²C
+  subsystem maintainer. [I²C ACPI maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:12231) · [I²C subsystem
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:12288)
+- **3.5 Record:** The speed table, matcher, constant, and consumer are
+  present in v7.3.6. `DELL0A86` is a patch-context difference only. The
+  successful application and build without that entry verify the ASUS
+  fix is standalone.
 
-### Phase 7: Subsystem
-- **7.1** ASoC driver for NXP i.MX8M/i.MX9 SoC audio. It is a peripheral
-  subsystem, but widely deployed in embedded and industrial boards.
-- **7.2** Active subsystem with steady fixes.
+### Phase 4 — Mailing list and bug report
 
-### Phase 8: Impact and risk
-- **8.1** Affected users: i.MX8MM, 8MN, 8MP and i.MX9x boards using SAI,
-  MICFIL or XCVR.
-- **8.2** Trigger: a PLL reads non-exact at probe time because of
-  earlier rate changes or bootloader PLL settings that steer the kdiv-
-  only path. It is not triggerable by unprivileged users in a security
-  sense.
-- **8.3** Failure mode: a whole sample-rate family is silently removed.
-  `hw:` opens at 48 kHz fail, or the plug layer resamples, which
-  degrades audio. Severity is MEDIUM: a functional audio regression with
-  no crash.
-- **8.4**
-  - Benefit: moderate. Correct rate exposure restores native 48k-family
-    playback and capture.
-  - Risk: very low. The change is 22 lines in one function, the
-    tolerance only widens acceptance by ≤100 Hz, and I verified that
-    rate families cannot overlap.
+- **4.1 Record:** `b4 dig` found the October 4 v1 submission. Mika
+  acknowledged it. Andi reported resolving a small context conflict and
+  asked the author to use the subsystem development base and a full name
+  for future submissions. The four-message thread contains no technical
+  objection. [Submission](https://patch.msgid.link/20261004-i2c-acpi-
+  asue140d-100khz-v1-1-cc2dbad00470@pm.me) · [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/10/06/1084)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that both
+  maintainers were addressed, with `linux-i2c`, `linux-acpi`, and
+  `linux-kernel` copied. [Original
+  headers](https://lists.openwall.net/linux-kernel/2026/10/04/382)
+- **4.3 Record:** James Heppell independently identified the same ACPI
+  ID on a Zenbook Flip UP3404VA. His touchpad could become unresponsive,
+  most often after leaving tablet mode, until a rebind or restart. He
+  built Fedora’s 7.2.10 kernel with the patch, reported that it appeared
+  to resolve the issue, and supplied `Tested-by: James Heppell
+  <formularsumo@outlook.com>`. That gives two identified machines with
+  this ID. [Hardware test](https://lkml.iu.edu/2610.1/15732.html) · [KDE
+  bug 480671](https://bugs.kde.org/show_bug.cgi?id=480671)
+- **4.4 Record:** `b4 dig -a` returned one revision of one patch. The
+  posted diff places the ASUS entry immediately before `DLL0945`,
+  exactly the context available locally. [Posted
+  diff](https://lists.openwall.net/linux-kernel/2026/10/04/382)
+- **4.5 Record:** Heppell explicitly requested a stable backport in his
+  test reply. The searchable stable-list mirror returned no separate
+  result for `ASUE140D` or `UX3404VC`. [Stable
+  request](https://lkml.iu.edu/2610.1/15732.html)
 
-### Phase 9: Synthesis
-- **For:**
-  - It fixes a real, observed bug that is visible to users.
-  - It is tiny, self-contained and applies cleanly.
-  - It went upstream through a fixes pull from the ASoC maintainer.
-  - The buggy helper has been present since v6.14 and is in this tree.
-  - There is no API or behavior change beyond correct rate admission.
-- **Against:**
-  - It is not a crash, security or corruption issue.
-  - The trigger depends on PLL state at probe time.
-  - There is a single reporter on a custom board.
-- **Stable rules:**
-  1. Correct: PASS, verified by reading the code and by arithmetic
-     simulation.
-  2. Real bug: PASS, observed by the author.
-  3. Important: PASS in its borderline form; audio streams fail or are
-     silently resampled.
-  4. Small: PASS, +22/-3 in one function.
-  5. No new feature or API: PASS.
-  6. Applies: PASS, clean.
-- **Exception category:** this is close to a hardware workaround, since
-  it tolerates fractional-PLL quantization.
+### Phase 5 — Code semantics
+
+- **5.1 Record:** Only the ID table changes. Its direct reader is
+  `i2c_acpi_lookup_speed()`, the callback passed to
+  `acpi_walk_namespace()` by `i2c_acpi_find_bus_speed()`. [Callback
+  registration](/home/sasha/linux-cve/drivers/i2c/i2c-core-acpi.c:429)
+- **5.2 Record:** Local callers of the speed helper include DesignWare,
+  AMD MP2, LS2X, SynQuacer, USBIO, and Zhaoxin I²C drivers, plus the
+  Atmel I²C crypto client’s probe. The ACPI callback checks the adapter
+  handle before applying an ID match. [Adapter check](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:390)
+- **5.3 Record:** `i2c_acpi_do_lookup()` reads the device resources.
+  `i2c_acpi_fill_info()` records the resource’s adapter handle and
+  `connection_speed`. The callback then calls `acpi_match_device_ids()`
+  to select an override. [Resource decoding](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:107) · [ID match](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:399)
+- **5.4 Record:** One verified path starts at `dw_i2c_plat_probe()`,
+  passes through `i2c_dw_fw_parse_and_configure()`,
+  `i2c_dw_adjust_bus_speed()`, and `i2c_dw_acpi_round_bus_speed()`, then
+  reaches the ACPI helper. Thus probe can configure the rate before
+  ordinary touchpad use. The reports establish user-visible reachability
+  without a special userspace operation. [Platform
+  probe](/home/sasha/linux-cve/drivers/i2c/busses/i2c-designware-
+  platdrv.c:133) · [Speed selection](/home/sasha/linux-
+  cve/drivers/i2c/busses/i2c-designware-common.c:467)
+- **5.5 Record:** Four local touchpad IDs already use the same 100 kHz
+  path. The adjacent `MSSL1680` table uses the same matching mechanism
+  for a 400 kHz override. [Sibling quirks](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:346)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. The checkout contains the
+  affected speed-selection path and lacks the `ASUE140D` entry. [Local
+  table](/home/sasha/linux-cve/drivers/i2c/i2c-core-acpi.c:359)
+- **6.2 Record:** `git apply --check` on the committed diff failed at
+  the missing `DELL0A86` context line. A three-way file merge isolated
+  the same conflict. The original v1 passed `git apply --check --index`,
+  and applying it to a temporary copy of the `HEAD` file produced
+  exactly one insertion before `DLL0945`. Kbuild compiled the patched
+  object, and the object contained `ASUE140D`.
+- **6.3 Record:** Local driver and x86 source searches found no
+  `ASUE140D`, `UX3404VC`, or `UP3404VA` match. File history identified
+  the sibling quirks and an unrelated adapter-reference fix. I found no
+  equivalent local workaround.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT**, I²C core ACPI support. Several drivers
+  consume this helper, while this change takes effect on adapters with a
+  matching device. [I²C ACPI support](/home/sasha/linux-
+  cve/MAINTAINERS:12231)
+- **7.2 Record:** The subsystem is active. The latest 20 local
+  `drivers/i2c` commits include controller and ACPI fixes in November
+  2026. The specific 100 kHz mechanism predates that activity.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is hardware- and
+  configuration-specific. The I²C core builds this file with
+  `CONFIG_ACPI`; the local configuration enables both I²C and ACPI. The
+  two documented ASUS machines identify their touchpad as `ASUE140D`.
+  [Build rule](/home/sasha/linux-cve/drivers/i2c/Makefile:7) ·
+  [Independent report](https://lkml.iu.edu/2610.1/15732.html)
+- **8.2 Record:** The reported triggers are ordinary use shortly after
+  boot and, on the convertible, returning from tablet mode. A user can
+  experience the failure without privileges. Neither report gives a
+  failure rate per boot or mode switch. [Original
+  report](https://lists.openwall.net/linux-kernel/2026/10/04/382) ·
+  [Convertible report](https://bugs.kde.org/show_bug.cgi?id=480671)
+- **8.3 Record:** **MEDIUM severity.** Persistent pointer lag or loss of
+  the built-in pointing device is a functional failure requiring
+  recovery. The reports describe input failure without a kernel crash or
+  data loss. [Hardware reports](https://lkml.iu.edu/2610.1/15732.html)
+- **8.4 Record:** **High benefit on affected machines, low regression
+  risk.** Two same-ID machines benefited. The residual risk is lower
+  bandwidth for another client on the bus or a different implementation
+  using the same ID. That concern has precedent: a tester measured lost
+  frames from a 100 kHz quirk on a different touchpad ID, `DLL0945`. The
+  reviewed `ASUE140D` thread contains no such report. [Related quirk
+  investigation](https://lists.openwall.net/linux-
+  kernel/2026/11/19/2014)
+
+### Phase 9 — Synthesis
+
+- **9.1 Record:** The evidence for backporting is the reported loss of
+  usable input, independent testing, file-maintainer acknowledgment, an
+  existing quirk mechanism, and a verified one-line backport. The
+  counterweight is adapter-wide speed selection across machines sharing
+  the ID. The physical cause, first affected kernel, and behavior on
+  other `ASUE140D` implementations remain unverified.
+- **9.2 Record:** The six stable criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Existing matcher selects 100,000
+Hz. Two hardware reports support the workaround, and the local object
+compiled. |
+| Fixes a real user bug | PASS | Lag on UX3404VC and unresponsive input
+on UP3404VA. |
+| Important issue | PASS | Loss of reliable built-in input qualifies as
+a real hardware quirk under the local rules. |
+| Small and contained | PASS | One initializer, one file, zero
+deletions. |
+| No new feature or API | PASS | Uses an existing internal table and
+speed-selection path. |
+| Applies to the local tree | PASS | The original posted hunk applies
+cleanly and builds on v7.3.6. |
+
+- **9.3 Record:** The applicable exception is a hardware-specific
+  workaround in existing code.
+- **9.4 Record:** Use the posted v1 hunk to add `ASUE140D` immediately
+  before `DLL0945`. It delivers the upstream behavior on this checkout
+  without importing the unrelated Dell entry. [Applicable
+  patch](https://lists.openwall.net/linux-kernel/2026/10/04/382)
 
 ### Verification
-- [Phase 1] Read the commit message and the patch mail in the thread
-  mbox. No below-fold notes; tags as listed above.
-- [Phase 2] Read the diff and the in-tree function at
-  `fsl_utils.c:168-199`. A Python simulation of the rate lists against
-  nominal and off-by-3 Hz PLL rates shows the tolerance never admits the
-  other family.
-- [Phase 3] `git describe HEAD` gives v7.3.6. git blame attributes the
-  loop to 820bcaeb1ff57, and `git describe --contains` places that in
-  the v6.14 cycle. The file blob equals
-  `cc3fc99f1bce9~1:sound/soc/fsl/fsl_utils.c`. Callers were adopted via
-  4edc98598be43, b622b677d255b and daf7a173fc7c4.
-- [Phase 4] `b4 dig -a` shows only v1. `b4 dig -w` shows broonie,
-  shengjiu.wang and linux-sound as recipients. The mbox shows only
-  Mark's "Applied" reply. `git log v7.3..origin/master` shows the commit
-  landed with the asoc-fix-v7.4-merge-window merge. The lei search found
-  no stable discussion and no stable release containing the fix.
-- [Phase 5] git grep found the three callers, all in probe paths, and
-  the constraint use at stream startup. Read `clk-pll14xx.c:110-238`:
-  the kdiv-only path and floor division in `pll14xx_calc_rate()` explain
-  the non-exact readback.
-- [Phase 6] `git apply --check` of the upstream patch on this tree
-  succeeds.
-- UNVERIFIED: I did not trace the exact upstream clock path by which
-  "PLL trimming" happens at runtime on i.MX8MP. The author's scenario
-  may involve board-specific or userspace-driven PLL rate changes. In
-  mainline, as in this tree, the helper only runs at probe, so in-tree
-  exposure needs a probe after the PLL was moved, or a bootloader-
-  dependent kdiv-only setting at boot.
-- UNVERIFIED: whether specific shipping boards hit this at boot.
 
-Conclusion: a small, clearly correct fix for a real audio bug in code
-this tree carries. It applies cleanly, and the regression risk is
-negligible.
+| Phase | Actions and results |
+|---|---|
+| 1 | Resolved the subject with path-limited Git searches. `git show`
+confirmed the SHA, message, author, committer, and four trailers. |
+| 2 | Inspected `git show --numstat --patch`, the local table, matcher,
+return path, and frequency definitions. Confirmed one data-only
+insertion and adapter-level scope. |
+| 3 | Ran line-range blame, path-limited file and author history,
+targeted commit inspection, and ancestry checks. Confirmed the quirk
+infrastructure is in `HEAD`, first present in mainline v6.14, and that
+`DELL0A86` is an independent addition. Checked both maintainer entries.
+|
+| 4 | Ran `b4 dig` and its `-a`, `-w`, and `-m` modes. Exact patch-ID
+lookup returned a server error, but subject/author matching recovered v1
+and all four messages. Direct lore web requests were unavailable. Read
+the saved thread, public mirrors, KDE report, and stable-list mirror
+search results. |
+| 5 | Searched local call sites and read the ACPI lookup, resource
+parser, and DesignWare probe and speed-selection functions. Confirmed
+the call chain, adapter check, seven driver consumers, and sibling
+quirks. |
+| 6 | Checked `git describe`, `HEAD`, Makefile version, local file
+history, source identifiers, and the diff against the upstream parent.
+Tested both patch forms and the three-way merge. Applied v1 to a
+temporary `HEAD` copy, verified its exact contents, compiled `i2c-core-
+acpi.o`, and checked the resulting object for the ID. The tracked source
+matched `HEAD` afterward. |
+| 7 | Read local `MAINTAINERS` and the latest 20 path-limited I²C
+commits to verify ownership and subsystem activity. |
+| 8 | Checked the Kbuild rule and local configuration. Compared the two
+ASUS reports and the separate Dell report to distinguish observed impact
+from residual risk. |
+| 9 | Checked the local stable rules against the reviewed diff, hardware
+evidence, apply checks, and object build. **Unverified:** runtime
+behavior on this exact v7.3.6 build, the physical cause, the first
+affected kernel, and the wider affected population. |
 
 **YES**
 
- sound/soc/fsl/fsl_utils.c | 25 ++++++++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+ drivers/i2c/i2c-core-acpi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/soc/fsl/fsl_utils.c b/sound/soc/fsl/fsl_utils.c
-index 7651c64bc8373..74c6ebc0e3d9f 100644
---- a/sound/soc/fsl/fsl_utils.c
-+++ b/sound/soc/fsl/fsl_utils.c
-@@ -153,6 +153,9 @@ void fsl_asoc_reparent_pll_clocks(struct device *dev, struct clk *clk,
- }
- EXPORT_SYMBOL(fsl_asoc_reparent_pll_clocks);
- 
-+/* Fractional audio PLLs may sit a few Hz off nominal */
-+#define FSL_RATE_CONSTR_TOL_HZ	100
-+
- /**
-  * fsl_asoc_constrain_rates - constrain rates according to clocks
-  *
-@@ -172,6 +175,7 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
- {
- 	int i, j, k = 0;
- 	u64 clk_rate[3];
-+	u32 rate, rem;
- 
- 	*target_constr = *original_constr;
- 	if (pll8k_clk || pll11k_clk || ext_clk) {
-@@ -181,10 +185,25 @@ void fsl_asoc_constrain_rates(struct snd_pcm_hw_constraint_list *target_constr,
- 			clk_rate[0] = clk_get_rate(pll8k_clk);
- 			clk_rate[1] = clk_get_rate(pll11k_clk);
- 			clk_rate[2] = clk_get_rate(ext_clk);
-+			rate = original_constr->list[i];
- 			for (j = 0; j < 3; j++) {
--				if (clk_rate[j] != 0 &&
--				    do_div(clk_rate[j], original_constr->list[i]) == 0) {
--					target_rates[k++] = original_constr->list[i];
-+				if (clk_rate[j] == 0)
-+					continue;
-+				rem = do_div(clk_rate[j], rate);
-+				/*
-+				 * The audio PLLs are fractional and cannot
-+				 * always reproduce their nominal rate: after
-+				 * any clk_set_rate() they may sit a few Hz
-+				 * off (observed on i.MX8M Plus: audio_pll1
-+				 * reads 393215997 after restoring 393216000),
-+				 * which must not disqualify the entire rate
-+				 * family. Accept near-integer ratios; the
-+				 * other family misses by tens of kHz, so a
-+				 * small tolerance cannot mix families.
-+				 */
-+				if (rem <= FSL_RATE_CONSTR_TOL_HZ ||
-+				    rem >= rate - FSL_RATE_CONSTR_TOL_HZ) {
-+					target_rates[k++] = rate;
- 					target_constr->count++;
- 					break;
- 				}
+diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c
+index 55830f629785b..c1e1acf44c6d1 100644
+--- a/drivers/i2c/i2c-core-acpi.c
++++ b/drivers/i2c/i2c-core-acpi.c
+@@ -371,6 +371,7 @@ static const struct acpi_device_id i2c_acpi_force_100khz_device_ids[] = {
+ 	 * the device works without issues on Windows at what is expected to be
+ 	 * a 400KHz frequency. The root cause of the issue is not known.
+ 	 */
++	{ "ASUE140D", 0 },
+ 	{ "DELL0A86", 0 },
+ 	{ "DLL0945", 0 },
+ 	{ "ELAN0678", 0 },
 -- 
 2.53.0
 
