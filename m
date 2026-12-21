@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874668;
-	b=B9vtLo+HnNwQ9KIG2GnLqasVHLP5wn/aWlMXGx5Otf4383RDB1bA1uFFdMQk8miTq4v8
-	 8PcqaESFAZXg2TH68OOHhO6jNSOEdcLsGAZ8lXKDlQobVwpuEi6z3D1nu4TDiZjKmH0IL
-	 ktzstB7ib1LdhLYVGbQU9ByQTyjfO9Gs+XwneAZJlqA7Rtd5iEvWDu3fTLpzU1XnnNl/w
-	 bg4AECva8kTbZC9hfQJhvhxKmMzdLZ3CJCgFHWl1S4+NnBoagh23pijZb0/96IRX7ZHmO
-	 nmcBC5o29/XdouKKRgiUj1JIvAOHp+39iZjjZDEixoef7bdgyNhsygEf92bKCTpqo9w==
+	t=1797874673;
+	b=YxEpnysN0nzj4IQCsFyvOB6HHlEBnfrNRuo9vUZ2O3/gn0H1BfV+usz6HWuxuZJOdFpx
+	 cDCjO41XqS7ecFOQYvDTCV7fD+LV9NslmKMV1FWl+Ub+tKZ9xoNvgW21mFLUzGM/XrF/o
+	 ftoG1OAhMyEEid/US0+IElJvL3Uh2VuM1epjcCVXiNTegdTykE7NcXqMfYC7Q/LxqbCi+
+	 4xaUqwHOtwgIU7YdFPwptkqjs/oafQRn0pDfZs00xIrRgFcV/w3AYDx1pzMObYPNLJQUB
+	 Yr+ZFOaQrb6ZVcOj4147UlHeVWhXIEAdVQ7ohRmC05v3N+KTLOfuMAUKqyUmUrhz6UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874673;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=JHHBOUdL0nS/Y353I7LxpPo+QQPfgbDdu3OSOJXdo8g=;
-	b=amhxVgGhvn0TqWBdmoIPZbRs9iB4SlyM4yGFlaeurYKG+r/hUz/GPDRHsBDNdLYGhKSl
-	 vd2ZePa9QSOhQ5pZOkSB8wtILkyBbNODLRfm48NkzLVQ1xtujXNZ8MERx3uBNZdJF4skl
-	 ZLBuDaqW1PAV4bB6gcBAeTezLOTA4pqcxTLk2cJCXY662/YBq5vO48v+m71FX1dXLDstZ
-	 d4syKlT9peYTgbJqvUx6nNpW5Agr0oAyoUnz+x63d09+HQ+yB5P5pblkEelzIXay3+jwe
-	 ao+6MhUrOBZ00K8GJ1hfuDgnaZPWA33vEJ9TvqRPcEQKIn/U7mP06oVgRtJYpaAYuFg==
+	bh=MLsYFLUIj42ZfxEvBcEjpFirTeJu7cW0M4vXef0/5Lk=;
+	b=lj6IdRGRwOcD168y/NP5oI6jba3e+NHgpq47+YuGCNBmLIGV2Taa9jWlUrjgr1AfoHBL
+	 E55agLxbMtNGGh6YOGh16TknFbpD+GxKzyoZpP3yVEdjYr4nAjDPJsF9uXaAKFyHb/62U
+	 /MA9No9Ie9MACfWxBIYmm3xycA6Olhu1tDhRvMiJXlqvxCHbgqVRmFn9wYR3zn+j5fAU6
+	 QJTQeye6GJFYEYOfNCjFOCggKZQFsQRoVx0bLWhDnZX/BJBt3WTAKS02IwTm96uogYXYh
+	 s+ALi+8DbteOocTnugPsGu/yz6DWjYyBqCvtw1ro6YPNSW9byGCCa+A+UpLTPzhiTPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKpVhrzo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBAQSM6h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3BF26081470;
-	Mon, 21 Dec 2026 17:37:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EBA606A333;
+	Mon, 21 Dec 2026 17:37:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKpVhrzo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 195B51F000DB;
-	Mon, 21 Dec 2026 17:37:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBAQSM6h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718721F000DD;
+	Mon, 21 Dec 2026 17:37:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874668;
-	bh=JHHBOUdL0nS/Y353I7LxpPo+QQPfgbDdu3OSOJXdo8g=;
+	s=k20260515; t=1797874673;
+	bh=MLsYFLUIj42ZfxEvBcEjpFirTeJu7cW0M4vXef0/5Lk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IKpVhrzojA6LjHGjC9anNSAo9IcMtTUvauOIBniIpk0EHFn3E8bnIvZyGJZRKdAfq
-	 TpeWVQLrImYBBqAITcSCBepi1P1ICP+nXFpuKGEFBOTt4PTpxWVOKylr63WH9Ta9xO
-	 jS40MiMKaku73CQqNSTAePkdActDc5tL+4A+gt4zyfbAhdsIqPibg5aEoLwQrNOAdR
-	 jdNVAVJDsicF/El3C5L6OYKtr0bMu4ZuyITwoOMQX8loo1MFnMxLNqaqAgDDlk27N+
-	 IpPd/Bq3cksp3jUJKldDZ/E4WPxg4kwzqrjP9aMNxzr7OVzOWgyyQY165dSXyNKsIl
-	 0N13EncNwc3FA==
+	b=DBAQSM6huPs2nN+7+ndgCW+8VJ3rcBXCb3Er+USFQHB9GJItszN2VUo5ZPHfcoqH9
+	 zOIi+ZyHs4H+/KdstxEIVbJrJYMQq+sI9IvYWEvslUJWKlkY1BEUCXbX9Sso3BMuIz
+	 PWmjtfkHAN7UWhWXFfFN7kHcNv1vzEXVGNHcDFzUwT4iF9ymAFwQmXQ1mFX9jMJg9O
+	 juUc5QwwrXU2ib843KGxw7I/+SG6CaBd+iXZaSBrOACTNDiaznr+Cpqi/W6f0alXMu
+	 ozp6l3MhTOCrFKLrCddCpuuqBA4ktSlefQZs6nRxgzSVCO3LIgaX20sgqbb4zpLj9l
+	 ONlh1sU8tQiag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alastair D'Silva <alastair@d-silva.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
-	wens@csie.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] clk: sunxi-ng: ccu_common: Use readl_relaxed_poll_timeout_atomic for PLL lock
-Date: Mon, 21 Dec 2026 12:01:51 -0500
-Message-ID: <20261221171316.1184659-796-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: amd: yc: Add DMI quirk for MSI Alpha 17 C7VF
+Date: Mon, 21 Dec 2026 12:01:54 -0500
+Message-ID: <20261221171316.1184659-799-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,331 +72,169 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alastair D'Silva <alastair@d-silva.org>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit 9ef62592b80c7ffb8cd987d889f659c1dc4f9f16 ]
+[ Upstream commit fcea06d4598ed7072dc201bd659a2f253a514fb6 ]
 
-The Allwinner sunxi-ng CCU driver currently uses
-readl_relaxed_poll_timeout() in ccu_helper_wait_for_lock() to wait for
-PLLs to lock.
+The DMIC does not work on the MSI Alpha 17 C7VF because the ACP6x
+machine driver lacks a matching DMI quirk. Add the DMI entry so the
+driver binds correctly and the DMIC is functional.
 
-This non-atomic poll macro relies on ktime_get() and the kernel
-timekeeping infrastructure. During early boot or sensitive clock
-transitions (such as CPUfreq DVFS scaling) where timer interrupts or
-timekeeping may be suspended or unstable, ktime_get() fails to advance.
-This turns the timeout calculation into an infinite busy-wait loop,
-causing RCU stalls and system freezes if the PLL lock bit does not
-assert immediately.
-
-Switch to readl_relaxed_poll_timeout_atomic(). This atomic variant relies
-on udelay() rather than timekeeping, making it safe to execute even when
-timekeeping is suspended or uninitialized.
-
-Assisted-by: LLM
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-Link: https://patch.msgid.link/20260916042910.382744-1-alastair@d-silva.org
-Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222112
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261016124030.664895-1-zhangheng@kylinos.cn
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9ef62592b80c7` to the checked-out v7.3.6 tree.** The local
-driver still uses a sleepable, timekeeping-dependent timeout for PLL
-lock. The author reports that the replacement resolved intermittent boot
-freezes and CPU-frequency lockups on Allwinner H616 and H618 hardware.
-The patch applies cleanly, and the local atomic polling implementation
-has the required timeout semantics. [Hardware test
-report](https://lkml.iu.edu/2609.2/00023.html) · [Local PLL
-wait](/home/sasha/linux-cve/drivers/clk/sunxi-ng/ccu_common.c:25) ·
-[Local atomic polling implementation](/home/sasha/linux-
-cve/include/linux/iopoll.h:85)
+## Analysis: ASoC: amd: yc: Add DMI quirk for MSI Alpha 17 C7VF
+(upstream fcea06d4598ed)
 
-### Phase 1 — Commit message forensics
+### Phase 1: Commit message
+- **1.1** Subsystem `ASoC: amd: yc`. Verb "Add". The patch adds a DMI
+  quirk so the internal digital microphone (DMIC) works on the MSI Alpha
+  17 C7VF.
+- **1.2** Tags:
+  - `Closes:` bugzilla.kernel.org #222112, a user-filed report.
+  - Author Zhang Heng (Kylin), with a Signed-off-by.
+  - Applied by Mark Brown, the ASoC maintainer.
+  - `Link:` to patch.msgid.
+  - No Fixes:, Reported-by:, Tested-by: or Cc: stable tags (missing
+    Fixes:/Cc: stable is expected for these candidates).
+- **1.3** Bug: the laptop's internal microphone does not work, because
+  the ACP6x machine driver only binds through a DMI match on this
+  machine. Symptom: no internal mic.
+- **1.4** This is a hardware quirk addition, not a hidden fix.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `clk: sunxi-ng: ccu_common`. Action verb
-`Use`. The intent is to make the PLL lock wait expire even when kernel
-timekeeping cannot provide a deadline. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Alastair D'Silva
-<alastair@d-silva.org>` · `Link:
-https://patch.msgid.link/20260916042910.382744-1-alastair@d-silva.org` ·
-`Signed-off-by: Chen-Yu Tsai <wens@kernel.org>`. These are all four
-trailers. Testing is documented in the submission notes. |
-| 1.3 Body | The author describes RCU stalls and freezes during boot or
-CPU-frequency changes. The proposed cause is a deadline based on
-`ktime_get()` that cannot expire if observed time stops advancing. The
-message gives no affected kernel version, stack trace, or reproducer. |
-| 1.4 Hidden fix | The neutral subject describes a real hang fix. The
-hardware observations appear below the `---` in the original submission,
-which explains why they are absent from the Git commit body. [Original
-v2 submission](https://lkml.iu.edu/2609.2/00023.html) |
+### Phase 2: Diff
+- **2.1** One file, +7/-0, one new entry in the `yc_acp_quirk_table[]`
+  initializer.
+- **2.2** Before: `dmi_first_match()` finds nothing for this machine. If
+  ACPI does not set the driver data either, `acp6x_probe()` returns
+  -ENODEV. After: the entry sets `acp6x_card` as driver data and the
+  card registers.
+- **2.3** Category (h): DMI quirk table entry.
+- **2.4** The change is obviously correct. It is the same shape as the
+  dozens of entries around it, and the same as the sibling "Bravo 15
+  C7VF" entry. It only takes effect when both the board vendor and the
+  product name match. Regression risk is close to zero.
 
-### Phase 2 — Diff analysis
+### Phase 3: Git history
+- **3.1** The quirk table and probe logic have been in the tree since
+  v5.x. The neighbouring MSI entries come from c6dce23ec993f (Bravo 15
+  C7VF, v6.8) and 0e60d96616640 (Bravo 15 C7VE, in this tree).
+- **3.2** No Fixes: tag. This is a quirk addition.
+- **3.3** The file sees steady quirk additions, and many are already in
+  7.3.y (b2249e3dd6050, d0cb7a7b2a490, d395e1b62d969, …). The patch is
+  standalone.
+- **3.4** The same author also wrote the sibling quirks 5195b34346115
+  (Crosshair A17), 9080b18ad561a and dfab155ecc7b2. None of them is a
+  prerequisite.
+- **3.5** No dependencies. `git apply --check` of the upstream patch on
+  v7.3.6 succeeds cleanly. The context in the shown diff includes the
+  Crosshair A17 entry, which this tree lacks, but that is outside the
+  3-line patch context.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/clk/sunxi-ng/ccu_common.c`. One
-insertion and one deletion in `ccu_helper_wait_for_lock()`. |
-| 2.2 Hunk | Previously, the helper read the register immediately and
-could sleep for 26–100 µs between unsuccessful reads, checking a
-`ktime_get()` deadline. The replacement also reads immediately, then
-uses `udelay(100)` and deducts each delay from a local budget. The
-register choice, lock mask, 70,000 µs parameter, zero-mask early return,
-and timeout warning are identical. [Polling macros](/home/sasha/linux-
-cve/include/linux/iopoll.h:34) |
-| 2.3 Mechanism | This is a timeout-progress bug. The old code can wait
-indefinitely if the bit stays clear and the deadline or timer-backed
-sleep cannot progress. The commit’s phrase “infinite busy-wait” is
-imprecise because the old loop calls `usleep_range()`. A late lock bit
-alone also does not establish a hang. [Sleep
-implementation](/home/sasha/linux-cve/kernel/time/sleep_timeout.c:362) |
-| 2.4 Quality and risk | The replacement directly removes both
-dependencies. Its cost is CPU time during unsuccessful polling. In a
-local test of the patched helper, an immediately locked PLL incurred
-zero delays, and a permanently clear bit produced 700 delays before the
-warning condition. The 70 ms is a nominal delay budget, not a measured
-wall-clock bound. |
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a`: a single v1 posted on 2026-10-16. A b4-ty
+  "applied" reply from the maintainer was found. No NAKs were seen.
+- **4.2** Applied by Mark Brown, the ASoC maintainer.
+- **4.3** The bug is in bugzilla #222112. I did not fetch it
+  (UNVERIFIED), and the verdict does not depend on it.
+- **4.4/4.5** Standalone single patch. No stable-specific discussion was
+  checked.
 
-### Phase 3 — Git history
+### Phase 5: Semantics
+- **5.1–5.4** `acp6x_probe()` calls
+  `dmi_first_match(yc_acp_quirk_table)` (line 979). If it gets a match,
+  it sets driver data and calls `devm_snd_soc_register_card()`. If not,
+  and ACPI did not provide a card, it returns -ENODEV. This runs once at
+  platform device probe.
+- **5.5** There is no existing "Alpha" entry, so no substring match
+  already covers this machine. The same pattern is used for many other
+  MSI Ryzen 7000-series laptops.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame attributes today’s line to `3de64bf187ce8`, which
-added a separate lock-status register. Its parent already used the
-sleepable poll. `1d80c14248d60` introduced that choice, and
-`156ad0d7eae48` corrected the lock-bit polarity. Both changes were
-present in the first released v4.8 and are ancestors of local `HEAD`. |
-| 3.2 Fixes tag | The candidate has no `Fixes:` trailer. The introducing
-commit and polarity correction were verified directly from their diffs.
-|
-| 3.3 File history | The polarity correction, separate-register support,
-and `02ae2bc6febd9` PLL notifier addition explain the present code.
-Recent changes include probe-error cleanup and allocation updates. The
-candidate changes none of those paths. |
-| 3.4 Author | The path-limited author search through the upstream
-release candidate returned this single sunxi-ng commit for Alastair
-D’Silva. Chen-Yu Tsai, the committer and final signatory, is a listed
-maintainer for `drivers/clk/sunxi-ng/`. [Local MAINTAINERS
-entry](/home/sasha/linux-cve/MAINTAINERS:2517) |
-| 3.5 Prerequisite | The important prerequisite is `7349a69cf3125`,
-which removed timekeeping from `read_poll_timeout_atomic()`. It is an
-ancestor of local `HEAD`, and the local header implements the countdown.
-The driver change can be taken alone. |
+### Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The table and probe code are present.
+- **6.2** The patch applies cleanly (verified).
+- **6.3** The quirk is not already here.
 
-### Phase 4 — Mailing list and external research
+### Phase 7: Subsystem
+The AMD ACP6x (Yellow Carp/Rembrandt) audio machine driver is a
+peripheral, laptop-specific driver. It is under active maintenance,
+mostly through quirk additions.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched v2 by patch ID. `-a`
-found v1 and v2. V1 proposed a handwritten loop with a 100 ms limit.
-Sashiko’s review suggested the existing atomic helper. V2 adopted it and
-retained the driver’s 70 ms parameter. The retrieved thread contains no
-outstanding objection or reviewer stable nomination. [V1 and review](htt
-ps://patchwork.armbian.eu/project/patchwork/patch/20260916041104.239999-
-1-alastair%40d-silva.org/) · [V2 thread](https://patch.msgid.link/202609
-16042910.382744-1-alastair@d-silva.org) |
-| 4.2 Recipients | `b4 dig -w` identified sunxi maintainers Chen-Yu
-Tsai, Jernej Skrabec, and Samuel Holland, clock maintainers Stephen
-Boyd, Brian Masney, and Jerome Brunet, and the clock, sunxi, ARM, and
-kernel lists. Chen-Yu replied confirming upstream application. Recipient
-status alone establishes no individual review. [V2 and maintainer reply]
-(https://patchwork.armbian.eu/project/patchwork/patch/20260916042910.382
-744-1-alastair%40d-silva.org/) |
-| 4.3 Hardware report | The author reports testing on Armbian with an
-H618 Mellow Fly-C5 and H616 boards. The reported outcomes were
-resolution of intermittent boot freezes and DVFS lockups. The thread
-gives no exact kernel build, occurrence rate, independent tester count,
-or trace of the stopped time source. [Author’s test
-notes](https://lkml.iu.edu/2609.2/00023.html) |
-| 4.4 Series | A standalone patch with two revisions. The maintainer’s
-reply identifies it as `[1/1]`. [Maintainer reply](https://patchwork.arm
-bian.eu/project/patchwork/patch/20260916042910.382744-1-alastair%40d-
-silva.org/) |
-| 4.5 Stable discussion | The retrieved thread and stable-specific
-searches yielded no separate nomination, objection, or reason to
-withhold it. Direct Lore web access was unavailable, so this is limited
-to the retrieved messages and indexed searches. |
+### Phase 8: Impact and risk
+- **Affected users:** owners of the MSI Alpha 17 C7VF.
+- **Trigger:** every boot on that laptop.
+- **Failure:** the internal mic does not work at all. That is a
+  functional hardware failure with medium severity.
+- **Benefit:** high for the affected users.
+- **Risk:** essentially zero. The change is a 7-line data-only table
+  entry matched on an exact vendor and product name.
 
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Function | `ccu_helper_wait_for_lock()` is the sole modified
-function. |
-| 5.2 Callers | Seven direct callers in the local source:
-`ccu_mult_set_rate`, `ccu_nk_set_rate`, `ccu_nkm_set_rate`,
-`ccu_nkmp_set_rate`, `ccu_nm_set_rate`, `ccu_frac_helper_set_rate`, and
-`ccu_pll_notifier_cb`. The rate setters release their local register
-spinlock before polling. The notifier waits after re-enabling the PLL on
-`POST_RATE_CHANGE`. [Multiplier rate setter](/home/sasha/linux-
-cve/drivers/clk/sunxi-ng/ccu_mult.c:140) · [PLL
-notifier](/home/sasha/linux-cve/drivers/clk/sunxi-ng/ccu_common.c:82) |
-| 5.3 Callees | Both versions perform `readl_relaxed()` and feed the
-timeout result to `WARN_ON()`. The old path uses `ktime_get()` and
-`usleep_range()`. The new path uses `udelay()` and local accounting. On
-arm64, `udelay()` itself uses the architectural counter, so the fix
-still requires that counter to run. [I/O polling](/home/sasha/linux-
-cve/include/linux/iopoll.h:85) · [arm64 delay
-implementation](/home/sasha/linux-cve/arch/arm64/lib/delay.c:35) |
-| 5.4 Reachability | The local CPUFreq DT target calls
-`dev_pm_opp_set_rate()`. The OPP clock setter reaches `clk_set_rate()`,
-and the clock core invokes the PLL rate operation. On H616, `CLK_CPUX`
-propagates rate changes to its parent, `pll-cpux` uses `ccu_mult_ops`
-with lock bit 28, and probe registers a post-change PLL notifier. H618
-board DTs use the H616 clock and OPP definitions. This establishes a
-concrete DVFS path. [CPUFreq target](/home/sasha/linux-
-cve/drivers/cpufreq/cpufreq-dt.c:51) · [H616 CPU PLL](/home/sasha/linux-
-cve/drivers/clk/sunxi-ng/ccu-sun50i-h616.c:38) · [H616 notifier
-registration](/home/sasha/linux-cve/drivers/clk/sunxi-ng/ccu-
-sun50i-h616.c:1239) |
-| 5.5 Similar code | The sunxi-ng rate setters converge on this helper.
-Samsung’s PLL driver also uses `readl_relaxed_poll_timeout_atomic()` and
-documents why its own hardware requires a zero-delay variant. [Samsung
-PLL wait](/home/sasha/linux-cve/drivers/clk/samsung/clk-pll.c:79) |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile agrees. The sleepable poll is present at
-line 38. [Local source](/home/sasha/linux-cve/drivers/clk/sunxi-
-ng/ccu_common.c:38) |
-| 6.2 Application | The local file’s Git blob, `43d8eca6abeed`, exactly
-matches the patch preimage. `git apply --check --index` succeeded. No
-adaptation is needed. |
-| 6.3 Equivalent fixes | The local file history and current source show
-the lock-polarity and register-selection fixes. The sleepable wait
-remains, so neither addresses this timeout failure. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT, platform-specific.** This helper serves
-multiple Allwinner PLL types, including the CPU PLL on the tested SoC
-family. [sunxi-ng configuration](/home/sasha/linux-
-cve/drivers/clk/sunxi-ng/Kconfig:2) |
-| 7.2 Activity | The latest 20 local sunxi-ng commits include timer-
-clock fixes, mux rate propagation, RTC work, and probe cleanup. The
-polling choice itself dates to the original CCU infrastructure. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of Allwinner platforms whose configured CCU
-polls a nonzero PLL lock mask. The hardware evidence specifically covers
-H616 and H618. |
-| 8.2 Trigger | A PLL rate transition reaches the wait while the lock
-bit is clear and timekeeping or timer-backed wakeups cannot make
-progress. The author calls the freezes intermittent. A CPUFreq policy
-write can request a transition with the userspace governor. The relevant
-sysfs attribute is mode `0644`; a direct unprivileged trigger was not
-established. [CPUFreq attribute permissions](/home/sasha/linux-
-cve/include/linux/cpufreq.h:335) |
-| 8.3 Severity | **CRITICAL when triggered.** The reported user-visible
-failure is a frozen system during boot or frequency scaling. The exact
-interrupt state and RCU sequence on the boards remain unverified.
-[Hardware report](https://lkml.iu.edu/2609.2/00023.html) |
-| 8.4 Trade-off | **High benefit, low regression risk.** A tested one-
-line change addresses system freezes. A slow or failed PLL now consumes
-CPU in 100 µs delay intervals, and actual elapsed time can exceed the
-nominal budget. A PLL already indicating lock returns on the first read.
-|
-
-### Phase 9 — Synthesis and stable rules
-
-**9.1 Record:** The strongest evidence for backporting is the reported
-hardware result, the verified local DVFS path, and the exact match
-between the local file and the patch preimage. The evidence against is
-the CPU cost while waiting for slow hardware. Open questions are the
-exact time-source failure on the tested systems and worst-case wall-
-clock latency. Neither is needed to establish the reported fix or its
-applicability.
-
-**9.2 Record:** The six requested criteria pass. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Local macro implements the
-required countdown. Author reports H616/H618 tests. Five local mocked
-cases passed. |
-| Real user-affecting bug | PASS | Intermittent boot freezes and DVFS
-lockups reported on hardware. |
-| Important issue | PASS | System hang. |
-| Small and contained | PASS | One replaced line in one driver helper. |
-| No new feature or API | PASS | Uses an existing polling macro. |
-| Applies to this tree | PASS | Exact preimage, clean indexed
-applicability check, prerequisite present. |
-
-**9.3 Record:** Ordinary runtime hang fix. No exception category is
-needed.
-
-**9.4 Record:** The hardware evidence and clean local applicability
-outweigh the bounded busy-wait cost on a slow PLL.
+### Phase 9: Synthesis
+- **For:** this is a standard hardware quirk (an exception category), it
+  has a user bug report, the maintainer applied it, it applies cleanly,
+  and similar entries are routinely backported to 7.3.y.
+- **Against:** none.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (bugzilla report).
+  3. Important: PASS, under the hardware-quirk exception (a broken mic).
+  4. Small: PASS (+7 lines).
+  5. No new API: PASS.
+  6. Applies: PASS.
 
 ### Verification
+- [Phase 1] Read the upstream commit fcea06d4598ed. Tags are Closes:
+  bugzilla 222112 and the SoBs of Zhang Heng and Mark Brown.
+- [Phase 2] The diff adds one DMI entry to `yc_acp_quirk_table`, +7
+  lines.
+- [Phase 3] `git blame` shows the adjacent MSI entries come from
+  c6dce23ec993f (v6.8) and 0e60d96616640 (in tree). `git log` shows
+  frequent quirk additions to this file in 7.3.y.
+- [Phase 3] 5195b34346115 and cadc502ad7ec4 are not in the tree, and
+  neither is needed.
+- [Phase 4] `b4 dig -c fcea06d4598ed -a` found a single v1 with a b4-ty
+  applied reply.
+- [Phase 5] Read `acp6x_probe()`. The DMI match decides whether the card
+  registers when ACPI does not provide it.
+- [Phase 5] `grep` finds no existing "Alpha" or matching entry in the
+  table.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
+  upstream patch: clean.
+- UNVERIFIED: the contents of bugzilla #222112 (not fetched).
 
-- **Phase 1.** Located the upstream commit by a path-limited subject
-  search. Read the full Git message, all trailers, and the original v2
-  submission.
-- **Phase 2.** Checked `git show --numstat`, the complete hunk, both
-  macro expansions, `ktime_get()`, and `usleep_range_state()`. Compiled
-  the patched driver object with the checkout’s configured x86-64
-  headers. Exercised the patched helper and local `iopoll.h` with mocked
-  MMIO and delay calls. Zero mask, immediate lock, delayed lock, final-
-  read success, and permanent unlock all passed. The last case returned
-  `-ETIMEDOUT` after 701 reads and 700 delays.
-- **Phase 3.** Ran line-scoped blame, inspected the introducing and
-  intermediate diffs, checked release and `HEAD` ancestry with `git
-  merge-base --is-ancestor`, and searched path-limited file, author, and
-  polling-header history. Confirmed the timekeeping-independent atomic
-  implementation is present.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four
-  retrieved messages and cross-checked the original submission in the
-  LKML mirror. Direct Lore web fetches failed, and stable-filtered
-  archive searches returned no matches. [V2 archive
-  copy](https://lkml.iu.edu/2609.2/00023.html)
-- **Phase 5.** Used Git grep and source inspection to enumerate the
-  seven callers, follow the CPUFreq/OPP/clock path, check H616 PLL and
-  notifier definitions, and compare Samsung polling and arm64 delay
-  behavior.
-- **Phase 6.** Checked `git describe HEAD`, the Makefile, local blob ID,
-  file history, and indexed patch applicability. The driver and polling
-  header have no local changes.
-- **Phase 7.** Read the sunxi and clock framework `MAINTAINERS` entries,
-  CCU Kconfig and Makefile, and 20 path-limited subsystem commits.
-- **Phase 8.** Checked the CPUFreq attribute mode, userspace governor,
-  board DT and OPP wiring, polling bounds, and author’s hardware
-  observations. Exact freeze timing, incidence, and any independent
-  board reproduction remain **unverified**.
-- **Phase 9.** Compared those results with the checked-out stable rules.
-  Local testing covered compilation and polling logic. The board-level
-  result comes from the author’s report.
+This is a trivial, data-only DMI quirk that makes the internal mic work
+on an existing laptop supported by an existing driver. It falls in the
+hardware-quirk exception and applies cleanly to this tree.
 
 **YES**
 
- drivers/clk/sunxi-ng/ccu_common.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/clk/sunxi-ng/ccu_common.c b/drivers/clk/sunxi-ng/ccu_common.c
-index 43d8eca6abeed..248e58c9562d8 100644
---- a/drivers/clk/sunxi-ng/ccu_common.c
-+++ b/drivers/clk/sunxi-ng/ccu_common.c
-@@ -35,7 +35,7 @@ void ccu_helper_wait_for_lock(struct ccu_common *common, u32 lock)
- 	else
- 		addr = common->base + common->reg;
- 
--	WARN_ON(readl_relaxed_poll_timeout(addr, reg, reg & lock, 100, 70000));
-+	WARN_ON(readl_relaxed_poll_timeout_atomic(addr, reg, reg & lock, 100, 70000));
- }
- EXPORT_SYMBOL_NS_GPL(ccu_helper_wait_for_lock, "SUNXI_CCU");
- 
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 81124d0a0e5aa..4a5a05877ce67 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -535,6 +535,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Bravo 15 C7VF"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "Micro-Star International Co., Ltd."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Alpha 17 C7VF"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
