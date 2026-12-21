@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874041;
-	b=IIFB3oPo3LxJDu55omEK5eyrlcqbwoynMCAeXXU3yQokgaY0YU/W74+DoBy+asc3/4Wb
-	 Oe0aalyiSJNJ6FhBn2he5ud/Z4OWdSD6KcJRaScvBNEOVSzkGXalThPx6cJKyMTG10t5y
-	 RHg0gjQxH8rzO+0VXDUhpmVTtrfAhcDUiXTZQbHnZbmkalzO9ZBwA9cqXjv2P1HegC690
-	 lLzHldg2SQCIUp37Sy9zMKP0wo76aeM3rE4Apuj0tWn6A1YbPSLnnHiP/lGpzNFlt3LFa
-	 U690C0Rcf8vRbZeraAvLkY/xM7K2yZXx8jdU09dq7O+SuXXD9ynx/7w8luYWOyhDtGw==
+	t=1797874046;
+	b=3V55ZSlVYanSpNINI+2Mja+im7hv0AOYMDdDI01dqqjAuoUTSRr9kIkX8AO/rMX/n3BF
+	 aLgCwUByUyUH2Vu1VeyHBR/frJRQhQ3mBAN6UuNYAn9+m/4dQQpvrIQUdQqn/09OZxGV3
+	 KK/1Lj+M+9/JI0r5F94tVxuiIUoiGU7vXvk8negoaUkQI5K9C1PGRAU3xV2XIMA+DK1Hr
+	 bK09SfxOmNjVcb3acPC7/3sYo1gsURMJmP7EzdzHfvy821N30eWOR/V9aaqG+pwgIYgr9
+	 DuN+/kkBBOsoYULoW2N01tfwkv6nrR5tJmJjRPsN68Bk7Vfd9NlSWpjrWlsf/sEoMzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874046;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=OMrVZsgvTVLVe8McFZ7knRZrClh2r85Yv1vKH6ZhCUI=;
-	b=ElCLhTZeyMchoJ8Ri0Q0Jgg+wAp2cUgGTJKzjCcAk0pz2su4G0c8gKhi3fE2oFDESToY
-	 NuqtTCtupANhORj54ZQXY0SP4iy4xYMG6tHBpSVSNXgMJW1lkLkRmQ3c0QgWO+XNgtClp
-	 Dil0hFgcqpGYFfk3Xoz7HebiEOh+wf3Q9VIy52H+7DhXmtMtvjf6l1+A/8++IyoUSe80J
-	 sJ76vyDcteYcEn3h6lNVbbuS+EZwgCBbeodjROWfO1FGz7EPym+6lvQW8Q15JwyjoGG9I
-	 qdDJaV9PaM7rsWXT6cTcJLqRI8TlHjwadJWZZIjOI683akvYrvBuTnvVvc8L5ajRceQ==
+	bh=IGRRgNOhWa/LVjxttSsmlz2oc/qm+LSzIO0T3/gs3UY=;
+	b=VxwrH+5t/b/Y9Psmv0IK0C5IwB5WmVz76vvyFv1ZX70St5j3lbHEjJSA11jU7LS90kEh
+	 IjvCK/iuR2LzFpDahRVO0wRn5RSsoIqrK0vB8MIsQy3WrFtQ1wn8V6IxIegQlBv1obRYL
+	 rVW10G5B1o0uYwwTr+06IO9bLd+bSFLhZZM2TVxGB8cgC3H3oqDIk6tAwJkzUSfHxc3SW
+	 0oH1wuN8RaL6neDZ6jIzQHrMFbbpNl52/ZYZPUxHEDMDVGv1+LDTmwnGdv7IEG+3qW0xm
+	 jjd5bst5rpLkj+t+LARkv5h6QDiY5++YFwnIMthGlafMQPMnp4xf4OdBtEVMx0Rx7HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1uuUruo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Js6/map6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD08A60DAA30;
-	Mon, 21 Dec 2026 17:27:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D1860DBD76;
+	Mon, 21 Dec 2026 17:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1uuUruo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A0F1F000DA;
-	Mon, 21 Dec 2026 17:27:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Js6/map6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A28B81F000DD;
+	Mon, 21 Dec 2026 17:27:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874041;
-	bh=OMrVZsgvTVLVe8McFZ7knRZrClh2r85Yv1vKH6ZhCUI=;
+	s=k20260515; t=1797874046;
+	bh=IGRRgNOhWa/LVjxttSsmlz2oc/qm+LSzIO0T3/gs3UY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S1uuUruoFqqxst/vQaAU6czXGMpEZUnHJDi8rIs4AeqF8iwsV345U/39TdTxGCOyv
-	 tltMBxAvkMeoFuMz4AaNfx4SGW6QmTPRtAGoWjc6heWoITHIA7un954jpACGiscXzr
-	 cido3HW62fHV6DBccEp+6Lz/Uw4nY0q4IWla1PUKUQaLEO5qGTxluEzEMA6xF8xOBB
-	 JGVRgSflAxa8quYjGqii2yXwJyYuBAcwo+lj4TLOGbRsGPpu81sOb+6chdRntNCobi
-	 ezdQdvqycJnbxZ7fzOKbQgrjTYqIR2wgajDtI+du8OCsFzHqycSTH2c4hmySHFmNH9
-	 ttj0t7K8nhxKA==
+	b=Js6/map6yh1ihj3hdosah6Udl01g1Sa3nKRaAetMSQwMR75kJLWDtRZy68wbCx+6u
+	 +SU+E2l5bVSb9A4HmY48Vyhz42AlfXD4pE6bo8prLsDbrluRT1W4bSZK91AmKnRS3V
+	 Gztwsc7yCPyc5orN+8KzutKvwNv0IAKIPMbL1c05OirT1Z0SzdcxWJ5CpfBRSavkBv
+	 pTPWChIhTxi0bjWZZDk0A0PwQ9YtA6xpGlBL6qUgc/7NYXxV7oUA1C5eTj0Ne2L0IU
+	 CYmN4wNWAbCiQqTyexvfsTnmUtS9ZAY6h1PCS3ZnRmko3yhofx1XWfVMxboHlL6syy
+	 wNLWuScuPYXXA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Huiwen He <hehuiwen@kylinos.cn>,
-	ChenXiaoSong <chenxiaosong@kylinos.cn>,
-	David Howells <dhowells@redhat.com>,
-	Paulo Alcantara <pc@manguebit.org>,
+Cc: Stjepan Poljak <stjepan.poljak@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	sfrench@samba.org,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
+	clemens@ladisch.de,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] smb: client: implement fileattr_set for compression flags
-Date: Mon, 21 Dec 2026 11:56:02 -0500
-Message-ID: <20261221171316.1184659-447-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: don't resubmit MIDI URBs at once on -EPIPE
+Date: Mon, 21 Dec 2026 11:56:05 -0500
+Message-ID: <20261221171316.1184659-450-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,500 +72,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Huiwen He <hehuiwen@kylinos.cn>
+From: Stjepan Poljak <stjepan.poljak@gmail.com>
 
-[ Upstream commit 273913b7c33a591e1747ffdc2bfc4daaf88bbb88 ]
+[ Upstream commit 316768d7e3fd77855ccf460918152d0f4ca21e45 ]
 
-CIFS handles FS_IOC_SETFLAGS in cifs_ioctl() because it does not
-implement ->fileattr_set. This causes the request to fall back from the
-generic fileattr path and bypass its permission and serialization checks.
+When a USB MIDI device answers with a stall, as a bus-powered keyboard
+does while it is being switched off, snd_usbmidi_urb_error() falls
+through to the default case: it logs "urb status -32" and returns 0, so
+the completion handler resubmits the URB at once. That fails the same
+way, so the URBs loop, logging every failure, until the disconnect is
+processed.
 
-Implement ->fileattr_set for regular files and directories and use the
-existing compression helper for FS_COMPR_FL. Accept an unchanged
-FS_CASEFOLD_FL reported by fileattr_get so chattr can update compression
-on case-insensitive shares.
+On a Raspberry Pi 3B+ with a keyboard behind the onboard hub, that
+disconnect is never processed. Printing to the framebuffer and serial
+consoles holds the loop to about 250 messages a second, and all
+interrupts are handled on CPU 0, so the hub's port change isn't handled:
+the keyboard stays silent until it is replugged. With loglevel=3, the
+same kernel processes the disconnect 0.04-0.24 s after the first error
+and the keyboard works again.
 
-Tested chattr +c and -c on files and directories against Samba. Non-owner
-and read-only mount requests were rejected by the VFS checks.
+Treat -EPIPE like the other errors seen while a device goes away: retry
+from the error timer after ERROR_DELAY_JIFFIES, without a message. An
+endpoint that is really halted wasn't cleared before either; it is now
+retried every 100 ms instead of continuously.
 
-Signed-off-by: Huiwen He <hehuiwen@kylinos.cn>
-Reviewed-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
-Reviewed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Tested on the Raspberry Pi 3B+ (rpi-6.12.y, dwc_otg) with the default
+console settings: after each off/on the disconnect is processed, the
+keyboard re-enumerates and plays, and nothing is logged for the stall.
+
+Assisted-by: LLM
+Signed-off-by: Stjepan Poljak <stjepan.poljak@gmail.com>
+Link: https://patch.msgid.link/20261029165701.2004391-1-stjepan.poljak@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: 273913b7c33a5 "smb: client: implement fileattr_set
-for compression flags" for v7.3.6
-
-My verdict is YES. On 7.3, a local user who can only read a file on a
-CIFS mount can change that file's compression setting on the server.
-This patch closes that hole. It also fixes `chattr +c`/`-c` on
-directories of case-insensitive shares. Both bugs came in with v7.2. The
-patch applies cleanly here and the patched files compile.
-
-## Phase 1: Commit message
-
-**1.1 Subject.** Subsystem is `smb: client`. The verb is "implement",
-which reads like a feature. The body says what it fixes: FS_IOC_SETFLAGS
-on CIFS skips the generic VFS permission and serialization checks.
-Record: [smb client] [implement] [route FS_IOC_SETFLAGS through
-->fileattr_set so the VFS checks apply]
-
-**1.2 Tags.** Signed-off-by Huiwen He (author). Reviewed-by
-ChenXiaoSong. Reviewed-by David Howells. Signed-off-by Paulo Alcantara,
-who committed it. No Fixes:, Reported-by:, Link: or Cc: stable.
-Record: two reviewers, one of them David Howells; nothing from a bot or
-a user report.
-
-**1.3 Body.**
-- CIFS handles FS_IOC_SETFLAGS in `cifs_ioctl()`, so the VFS owner check
-  and inode-lock serialization are skipped.
-- The patch also accepts an unchanged FS_CASEFOLD_FL, so chattr can
-  update compression on case-insensitive shares.
-- The author tested it against Samba: non-owner and read-only-mount
-  requests were rejected.
-
-Record: the bug is a missing owner/capability check plus a missing inode
-lock on the SETFLAGS path, and chattr failing on case-insensitive
-shares.
-
-**1.4 Hidden fix?** Yes. "Implement fileattr_set" here is the way to get
-the permission check, and the FS_CASEFOLD_FL handling fixes a real
-chattr failure.
-Record: a bug fix written up as an implementation change.
-
-## Phase 2: Diff
-
-**2.1 Inventory.** 3 files, +81/−14.
-- `ioctl.c`: `cifs_set_compression_by_path()` and
-  `cifs_ioctl_set_compression()` now take a dentry instead of a file
-  (the latter is renamed `cifs_set_compression()`). A new
-  `cifs_fileattr_set()` is added, plus a `!uniqueid` guard.
-- `cifsfs.c`: `.fileattr_set` is added to the dir and file
-  inode_operations. `cifs_fileattr_get()` now reads `cifsAttrs` with
-  READ_ONCE.
-- `cifsfs.h`: prototype.
-
-Record: a small change confined to the SMB client.
-
-**2.2 Flow.**
-- Before: `ioctl_setflags()` runs `mnt_want_write_file()`, then
-  `vfs_fileattr_set()`. With no `->fileattr_set` that returns
-  -ENOIOCTLCMD, and the call falls through to `cifs_ioctl()`. That
-  handler checks neither owner nor capability, takes no inode lock, and
-  rejects any bit other than FS_COMPR_FL.
-- After: `vfs_fileattr_set()` checks `inode_owner_or_capable()`, takes
-  `inode_lock`, runs `fileattr_set_prepare()` and the LSM hook, then
-  calls `cifs_fileattr_set()`. That function reuses the existing
-  compression helper.
-
-Record: the same compression operation, now behind the generic owner,
-LSM and lock checks.
-
-**2.3 Mechanism.** In this tree, `cifs_ioctl_set_compression()` (since
-5693347de107a, v7.2) does three things:
-1. It skips the caller's handle if that handle lacks FILE_WRITE_DATA.
-2. It calls `cifs_get_writable_file(FIND_FSUID_ONLY)`.
-   `__cifs_get_writable_file()` says "only filter by fsuid on multiuser
-   mounts", so on a normal mount this returns any user's writable
-   handle.
-3. Otherwise it reopens the file by path with FILE_WRITE_DATA, using the
-   mount credential.
-
-So on a normal single-credential mount, a local user who can only open a
-file read-only can set or clear its compression on the server. They
-don't need to own it.
-
-Separately, e50bc12f5a365 (v7.2) makes FS_IOC_GETFLAGS report
-FS_CASEFOLD_FL on directories. chattr writes that bit back and
-`cifs_ioctl` rejects it with EOPNOTSUPP, so `chattr +c dir` fails on
-case-insensitive shares.
-
-Record: a missing permission check (security) plus a logic bug in the
-flag check.
-
-**2.4 Quality.**
-- The code is simple and reuses the existing helper.
-- `vfs_fileattr_set()` already calls `fileattr_get` under the inode
-  lock, so the nested `cifs_fileattr_get()` call is safe.
-- The inode lock is now held across SMB open, FSCTL and close. I checked
-  `cifs_oplock_break()`: it doesn't take `i_rwsem`, so this adds no
-  deadlock with lease or oplock breaks.
-- There is a small change in errors returned. FS_IOC_FSSETXATTR now
-  gives EOPNOTSUPP (EPERM for non-owners) instead of ENOTTY.
-
-Record: low regression risk.
-
-## Phase 3: Git history
-
-**3.1 Blame.** The by-path fallback came from 5693347de107a, and the
-clear-compression path from 3ecad5de621ef. FS_CASEFOLD_FL reporting came
-from e50bc12f5a365. All three are first in v7.2 and all are in this
-tree.
-Record: the bug was introduced in v7.2 and is present in 7.3.6.
-
-**3.2 Fixes: tag.** None. The real origins are the three commits above,
-all in the tree.
-
-**3.3 Related commits.** Upstream follow-ups:
-- c38f4e84c9356 (patch 2/2) only removes the now-dead `cifs_ioctl`
-  handlers. It is optional.
-- 2c455ddca7827 is Linus's merge fix for the const idmap. It isn't
-  needed here: in 7.3, `i_op->fileattr_set` and `vfs_fileattr_set` still
-  take a non-const `struct mnt_idmap *`, which matches this patch.
-
-Record: the patch stands alone; no other commit is needed.
-
-**3.4 Author.** Huiwen He also wrote the three v7.2 commits that this
-patch corrects.
-Record: the author is fixing up their own earlier work.
-
-**3.5 Dependencies.** The patch relies on the `CIFS_SB()` _Generic macro
-(handles a dentry), `kzalloc_obj` and `cifs_fileattr_get`, all present
-in this tree. `git apply --check` succeeded with offsets only.
-Record: applies cleanly.
-
-## Phase 4: Mailing list
-
-**4.1 Submission.** `b4 dig` found v1 on 2026-07-22 and a RESEND on
-2026-08-05, both as a 2-patch series. The posted patch matches the
-commit, including the `!uniqueid` and READ_ONCE changes. The cover
-letter says the aim is to make "FS_IOC_SETFLAGS use the generic VFS
-permission and serialization checks". The only reply is Namjae Jeon:
-"Will apply these to #for-next". There were no objections and no stable
-nomination.
-
-**4.2 Reviewers.** linux-cifs and linux-fsdevel were Cc'd, along with
-Steve French, Paulo Alcantara, David Howells and others.
-
-**4.3 Bug report.** None. The bugs were found by the author during
-development.
-
-**4.4 Series.** Patch 2/2 is dead-code removal and isn't needed.
-
-**4.5 Stable list.** I found no stable discussion.
-
-## Phase 5: Code semantics
-
-- **5.1 Functions:** `cifs_fileattr_set` (new), `cifs_set_compression`,
-  `cifs_set_compression_by_path`, `cifs_fileattr_get`.
-- **5.2 Callers:** `ioctl_setflags`/`ioctl_fssetxattr`/`file_setattr()`
-  → `vfs_fileattr_set` → `cifs_fileattr_set`; the remaining `cifs_ioctl`
-  caller becomes dead for SETFLAGS.
-- **5.3 Callees:** `cifs_get_writable_file`, `server->ops->open`,
-  `query_file_info`, `set_compression`, `close`.
-- **5.4 Reachability:** any local user who can open a file on a CIFS
-  mount can call `ioctl(FS_IOC_SETFLAGS)`. Read-only mounts are already
-  rejected by `mnt_want_write_file()` in `ioctl_setflags()`, so the gap
-  that matters is the owner check and the lock.
-- **5.5 Similar code:** other filesystems with SETFLAGS go through
-  `->fileattr_set`; CIFS was the odd one out.
-
-Record: unprivileged users can reach the bug through a syscall.
-
-## Phase 6: This tree
-
-**6.1** The tree is v7.3.6 (mainline is v7.4-rc5, and 7.3 is the newest
-stable). The buggy code is present at `fs/smb/client/ioctl.c:70`, `:143`
-and `:512-556`, and `cifsfs.c:1193`.
-
-**6.2** The patch applies cleanly. A targeted build of
-`fs/smb/client/{ioctl,cifsfs,namespace}.o` (defconfig plus CIFS=y)
-passed with no warnings, in a scratch worktree under `~/build` that I
-removed afterwards.
-
-**6.3** No other fix for this is in v7.3..HEAD.
-
-## Phase 7: Subsystem
-
-**7.1** The SMB/CIFS client is IMPORTANT: widely used against Windows,
-Samba and Azure.
-
-**7.2** It is very active, with many 7.3.y fixes.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected:** CIFS users with `CONFIG_CIFS` on 7.3.
-
-**8.2 Trigger:** for the permission gap, any local user with read access
-on a default (non-multiuser) mount. For the chattr bug, `chattr +c` or
-`-c` on a directory of a case-insensitive share, such as a Windows
-server.
-
-**8.3 Severity:** MEDIUM.
-- The permission gap lets a user change a server-side attribute of files
-  they don't own. This is an integrity violation, but compression
-  doesn't change file data.
-- No inode-lock serialization.
-- chattr fails on case-insensitive shares.
-
-**8.4 Benefit vs risk:** moderate benefit for low risk. It fixes a
-regression in the release just before this tree, and nothing else is
-needed.
-
-## Phase 9: Synthesis
-
-**9.1 For:**
-- It closes a real permission bypass introduced in v7.2.
-- It fixes the v7.2 regression in chattr on case-insensitive share
-  directories.
-- It is small and self-contained, with two reviewers (one David
-  Howells).
-- It has been in mainline since 7.4-rc1 with no functional follow-up
-  fixes.
-- It applies cleanly and the patched files compile.
-
-**Against:**
-- It is framed as adding an inode operation.
-- The FSSETXATTR error code changes slightly.
-- The impact of the bypass is limited, since compression doesn't change
-  data.
-
-**Unresolved:** I did no runtime test against a server.
-
-**9.2 Stable rules:**
-1. Obviously correct and tested: PASS (reviewed, author-tested against
-   Samba, compiles here).
-2. Fixes a real bug: PASS (permission bypass and chattr regression).
-3. Important issue: PASS, at medium severity (permission bypass).
-4. Small and contained: PASS (+81/−14, smb client only).
-5. No new features or APIs: PASS (no new userspace API; the existing
-   ioctl now goes through the VFS checks).
-6. Applies to this tree: PASS.
-
-**9.3 Exception category:** none applies.
+**Backport commit `316768d7e3fd` to the checked-out Linux v7.3.6 tree.**
+Its USB MIDI driver logs every stalled input transfer and immediately
+resubmits it. On the reported hardware, that loop prevented disconnect
+processing and left the keyboard silent until someone replugged it. The
+patch routes one completion status through the driver’s existing retry
+timer. It applies cleanly, and the author verified that the keyboard
+recovered with the default console settings. [Hardware report and
+patch](https://lore.kernel.org/linux-
+sound/20261029165701.2004391-1-stjepan.poljak@gmail.com/)
 
 ## Verification
-- [Phase 1] Read the commit message and tags from `git show
-  273913b7c33a5`: two Reviewed-by, no Fixes, Reported-by or Cc: stable.
-- [Phase 2] Read the tree's `ioctl.c` lines 70–177 and 455–560 and
-  `cifsfs.c` 1193–1241. Confirmed `cifs_ioctl` has no owner check and
-  rejects any bit other than FS_COMPR_FL.
-- [Phase 2] Read `fs/file_attr.c`: `vfs_fileattr_set` returns
-  -ENOIOCTLCMD without `->fileattr_set`, and otherwise applies
-  `inode_owner_or_capable`, `inode_lock` and the LSM hook.
-  `ioctl_setflags` calls `mnt_want_write_file` first.
-- [Phase 2] Read `__cifs_get_writable_file`: it filters by fsuid only on
-  multiuser mounts, and returns -EBADF when no handle is found.
-- [Phase 2] Read `cifs_oplock_break`: it takes no `i_rwsem`.
-- [Phase 3] Ran `git merge-base --is-ancestor` on e50bc12f5a365,
-  5693347de107a and 3ecad5de621ef: all first in v7.2 and all in HEAD.
-- [Phase 3] Read follow-ups c38f4e84c9356 (cleanup) and 2c455ddca7827
-  (const idmap, not needed). Confirmed `include/linux/fs.h:2037` takes a
-  non-const idmap.
-- [Phase 4] Ran `b4 dig -a` and fetched both threads with lei: v1 and
-  RESEND, Namjae's "Will apply", no objections, no stable nomination.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeded. Targeted compile in a scratch worktree succeeded; worktree
-  and output removed.
-- UNVERIFIED: no runtime test against an SMB server.
+
+### Phase 1 — Commit message
+
+- **1.1 Record:** The subsystem is `ALSA: usb-audio`. The action is
+  “don't resubmit.” A path-limited subject search on `origin/master`
+  identified `316768d7e3fd77855ccf460918152d0f4ca21e45`. Its intent is
+  to defer USB MIDI retries after an endpoint stall.
+- **1.2 Record:** `git show` yielded four trailers, in order: `Assisted-
+  by: LLM`, `Signed-off-by: Stjepan Poljak <stjepan.poljak@gmail.com>`,
+  `Link: https://patch.msgid.link/20261029165701.2004391-1-
+  stjepan.poljak@gmail.com`, and `Signed-off-by: Takashi Iwai
+  <tiwai@suse.de>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+  `Reviewed-by`, `Acked-by`, or `Cc` trailers. Poljak documented his own
+  hardware test in the body. [Upstream commit](https://linux.googlesourc
+  e.com/linux/kernel/git/torvalds/linux/%2B/316768d7e3fd77855ccf46091815
+  2d0f4ca21e45)
+- **1.3 Record:** Poljak reported about 250 messages per second when a
+  bus-powered keyboard stalled during power-off on a Raspberry Pi 3B+
+  with `dwc_otg`, framebuffer and serial consoles, and interrupts on CPU
+  0. The keyboard stayed silent after power-on. With `loglevel=3`, the
+  unpatched kernel processed disconnect within 0.04–0.24 seconds of the
+  first error. With the patch and default logging, the keyboard re-
+  enumerated and played after each tested cycle. The reported test
+  kernel was `rpi-6.12.y`. [Original
+  submission](https://lore.kernel.org/linux-
+  sound/20261029165701.2004391-1-stjepan.poljak@gmail.com/)
+- **1.4 Record:** This is an explicit functional fix. The before-and-
+  after observation concerns whether the instrument works after power
+  cycling. The log flood explains how the failure arose.
+
+### Phase 2 — Diff and control flow
+
+- **2.1 Record:** `git show --numstat --patch` identified one hunk in
+  `snd_usbmidi_urb_error()` in `sound/usb/midi.c`, **+2/−1**. One line
+  adds `case -EPIPE`; the other edit updates the adjacent comment.
+  [Local error classifier](/home/sasha/linux-cve/sound/usb/midi.c:188)
+- **2.2 Record:** Before the patch, `-EPIPE` reaches `dev_err()` and
+  returns `0`. The input completion handler then immediately submits the
+  URB again. The output completion handler calls
+  `snd_usbmidi_do_output()`, which submits only if there is data. After
+  the patch, `-EPIPE` returns `-EIO` without that diagnostic. Both
+  callbacks arm `error_timer` and return. Input also sets
+  `error_resubmit`. [Input completion](/home/sasha/linux-
+  cve/sound/usb/midi.c:240) · [Output completion](/home/sasha/linux-
+  cve/sound/usb/midi.c:264)
+- **2.3 Record:** The bug is incorrect classification of a USB
+  **completion** status. The local USB documentation defines completion
+  `-EPIPE` as an endpoint stall. The driver already delays retries for
+  `-EPROTO`, `-ETIME`, and `-EILSEQ` by `HZ / 10`, nominally 100 ms, to
+  give the hub time to process disconnect. [USB status
+  definitions](/home/sasha/linux-cve/Documentation/driver-api/usb/error-
+  codes.rst:136) · [Retry interval and rationale](/home/sasha/linux-
+  cve/sound/usb/midi.c:67)
+- **2.4 Record:** The change is narrowly scoped. I compiled the exact
+  helper extracted from the local file before and after applying the
+  patch to a temporary copy, with logging replaced by a counter. All
+  nine status-and-log checks passed for each version. Only `-EPIPE`
+  changed classification. The trade-off is a delayed retry and loss of
+  the per-stall diagnostic. A persistently halted endpoint can still
+  require halt clearing.
+
+### Phase 3 — Git history and prerequisites
+
+- **3.1 Record:** `git blame -L 188,205` traces the delayed-error switch
+  and default return to `c88469704d637`. Ancestry checks place that
+  change after v2.6.13 and in v2.6.14-rc1. Inspecting the initial Git
+  snapshot, `1da177e4c3f4` (v2.6.12-rc2), showed that `-EPIPE` already
+  reached log-and-continue there and that the input completion could
+  resubmit. The behavior therefore predates the timer. Its exact pre-Git
+  introduction is unverified.
+- **3.2 Record:** There is no `Fixes:` target. I inspected
+  `c88469704d637` directly and verified it is an ancestor of local
+  `HEAD`. It introduced throttling for other unplug-related errors while
+  leaving stalls on the immediate path.
+- **3.3 Record:** The last 20 local changes to `midi.c` include Roland
+  input/control changes and earlier timer teardown fixes.
+  `0718a78f6a9f0` and `9f2c0ac1423d5` address timer lifetime. Neither
+  changes stall classification. The upstream file history and submission
+  identify this candidate as a standalone patch.
+- **3.4 Record:** Path-limited author searches under `sound/usb/` found
+  this candidate on `origin/master` and no Poljak commits on local
+  `HEAD`. The local `MAINTAINERS` file lists Takashi Iwai and Jaroslav
+  Kysela for sound. Poljak authored and tested the change, and Iwai
+  signed it off. [Sound maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25610)
+- **3.5 Record:** I checked path-limited history for the helper name,
+  resubmission, and stalls, then inspected the timer and both callers.
+  All required code exists locally. The patch needs no companion change.
+
+### Phase 4 — Mailing-list investigation
+
+- **4.1 Record:** `b4 dig -c 316768d7e3fd` matched the October 29
+  submission by patch ID. `b4 dig -a` found one revision under the final
+  subject. Reading the thread saved by `b4 dig -m` established that Iwai
+  endorsed the revised approach on October 31. The final thread contains
+  no objection or explicit stable nomination. [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/10/31/873)
+- **4.2 Record:** `b4 dig -w` and the message headers identify Iwai and
+  Kysela as direct recipients, with Clemens Ladisch, `linux-sound`, and
+  `linux-kernel` copied. Iwai’s reply establishes his assessment.
+  Recipient status alone gives no evidence that the others reviewed it.
+- **4.3 Record:** The linked submission is the firsthand bug report. The
+  earlier thread identifies the keyboard as a Nektar Impact LX49+ behind
+  the Pi’s onboard hub. Poljak also reported that mainline `dwc2`
+  processed disconnect on his setup. The persistent keyboard failure is
+  verified as an author observation on downstream `dwc_otg`; its
+  prevalence on other controllers is unverified. [Initial hardware
+  report](https://lore.kernel.org/linux-
+  sound/20261026125751.1700779-1-stjepan.poljak@gmail.com/) · [Final
+  report](https://lore.kernel.org/linux-
+  sound/20261029165701.2004391-1-stjepan.poljak@gmail.com/)
+- **4.4 Record:** Following the links below the patch description and
+  fetching both earlier threads with `b4 mbox` recovered a v1 and v2
+  under a different subject. They proposed resetting the USB device.
+  Iwai questioned doing that in the audio driver, and Poljak withdrew
+  the proposal after tracing the retry loop. Neither reset patch is a
+  prerequisite. [Author’s withdrawal](https://lists.openwall.net/linux-
+  kernel/2026/10/29/2162)
+- **4.5 Record:** Direct web access to lore failed, and direct stable-
+  list HTTP searches returned 403 on retry. The `b4` mailbox retrievals
+  succeeded. Targeted `liblore` stable-list searches for both subjects
+  and the helper/author combination returned no matches (404). A control
+  query on the same stable archive returned seven messages. I found no
+  stable-specific nomination or objection in those searches.
+
+### Phase 5 — Callers, callees, and reachability
+
+- **5.1 Record:** The diff modifies only `snd_usbmidi_urb_error()`.
+  Semcode was unavailable, so I used `git grep` and read the local
+  functions.
+- **5.2 Record:** The helper has exactly two direct callers,
+  `snd_usbmidi_in_urb_complete()` and `snd_usbmidi_out_urb_complete()`.
+  Endpoint setup installs them for both bulk and interrupt URBs. USB
+  core sets `urb->status` before invoking the completion callback.
+  [Input registration](/home/sasha/linux-cve/sound/usb/midi.c:1368) ·
+  [Output registration](/home/sasha/linux-cve/sound/usb/midi.c:1480) ·
+  [USB giveback](/home/sasha/linux-cve/drivers/usb/core/hcd.c:1650)
+- **5.3 Record:** The classifier’s only call is its default diagnostic.
+  Its callers select the recovery action. The timer checks
+  `disconnected`, skips input URBs already in use, resubmits eligible
+  input URBs, and services pending output. Disconnect sets the flag
+  under lock and synchronously shuts down the timer before killing URBs.
+  [Error timer](/home/sasha/linux-cve/sound/usb/midi.c:335) ·
+  [Disconnect](/home/sasha/linux-cve/sound/usb/midi.c:1546)
+- **5.4 Record:** Opening a raw MIDI input reaches `open_substream()`,
+  the USB MIDI `.open` callback, `substream_open()`, and
+  `snd_usbmidi_input_start_ep()`, which submits the input URBs. The
+  local DWC2 host driver can complete stalled bulk or interrupt
+  transfers with `-EPIPE`. This establishes reachability through normal
+  MIDI use on this tree. [Raw MIDI open](/home/sasha/linux-
+  cve/sound/core/rawmidi.c:348) · [Input submission](/home/sasha/linux-
+  cve/sound/usb/midi.c:2451) · [DWC2 stall handling](/home/sasha/linux-
+  cve/drivers/usb/dwc2/hcd_intr.c:1117)
+- **5.5 Record:** Searching `sound/usb/` found the directly comparable
+  handling in the same switch: three other errors already use the timer.
+  The `-EPIPE` cases found in `endpoint.c` and `misc/ua101.c` translate
+  errors into text. Neither supplies an alternative fix for this MIDI
+  completion path.
+
+### Phase 6 — Applicability to this checkout
+
+- **6.1 Record:** `git describe --exact-match HEAD` returned
+  **`v7.3.6`**, at `1a0388846138`. The Makefile reports `7.3.6`. The
+  local switch contains the log-and-continue path, and the relevant file
+  has no working-tree edits. [Kernel version](/home/sasha/linux-
+  cve/Makefile:2) · [Local switch](/home/sasha/linux-
+  cve/sound/usb/midi.c:188)
+- **6.2 Record:** `git apply --check --verbose` passed for the upstream
+  diff. Comparing the candidate’s parent to local `HEAD` showed only one
+  difference in the entire file, in the unrelated
+  `snd_usbmidi_input_trigger()` bit update. Backport difficulty is
+  **clean apply**.
+- **6.3 Record:** The local history includes `66139a48cee15` and
+  `9b7e5208a941e`, which protect recovery from resubmitting pending URBs
+  and from racing stream operations. Reading the current switch confirms
+  that neither handles `-EPIPE`. I found no equivalent local fix.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT, driver-specific.** `sound/usb/midi.c`
+  builds into `snd-usbmidi-lib`, used by `CONFIG_SND_USB_AUDIO` and the
+  UA101, USX2Y, and US122L configurations. The affected population is
+  users of MIDI endpoints handled by this library. [Build
+  rules](/home/sasha/linux-cve/sound/usb/Makefile:29)
+- **7.2 Record:** `git log -20 HEAD -- sound/usb/` shows active
+  maintenance, including endpoint, mixer, locking, and hardware fixes.
+  The history of this particular error path extends back to the initial
+  Git snapshot.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure requires a device using this MIDI transfer
+  path. The hardware report establishes loss of keyboard input on one
+  setup. It does not establish a failure rate across USB MIDI devices.
+- **8.2 Record:** The observed trigger was switching off a keyboard with
+  input URBs active. A user with raw MIDI device access can start those
+  transfers. The evidence establishes a device-generated stall; an
+  unprivileged software-only trigger is unverified.
+- **8.3 Record:** **HIGH for the affected device.** The instrument
+  remained unusable across an off/on cycle until physical replug, while
+  the kernel repeatedly logged transfer failures. The report establishes
+  loss of device service. It does not report a kernel panic, data
+  corruption, or system-wide lockup.
+- **8.4 Record:** **High benefit on affected setups, low regression
+  risk.** The change removes an unbounded immediate retry from the
+  stalled-input callback and restored automatic recovery in the hardware
+  test. A transient stall can now delay the next timer-driven attempt by
+  roughly 100 ms, and a persistent stall loses its repeated diagnostic.
+  Successful transfers bypass the modified branch.
+
+### Phase 9 — Stable rules and decision
+
+- **9.1 Record:** Evidence for backporting is the firsthand loss of
+  device service, successful hardware retest, maintainer endorsement,
+  verified local call path, and clean application. The principal
+  limitation is that the hardware test used the downstream Pi kernel. I
+  verified the local status dispatch before and after the patch, but did
+  not build or boot a patched v7.3.6 kernel or reproduce the hardware
+  failure locally.
+- **9.2 Record:** I checked the requested criteria against the local
+  stable rules and verified the candidate is in upstream
+  `origin/master`. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Both callbacks implement
+  delayed recovery for `-EIO`. Author hardware retest and local
+  classifier checks passed. |
+  | Fixes a real user-visible bug | PASS | Keyboard input failed after
+  power cycling and recovered with the patch. |
+  | Important issue | PASS | Persistent loss of instrument input
+  requiring physical intervention. |
+  | Small and contained | PASS | One function, one added case, one
+  edited comment, +2/−1. |
+  | No new feature or API | PASS | Reuses the existing classifier
+  result, timer, and callbacks. |
+  | Applies to the local tree | PASS | The unmodified upstream diff
+  passed `git apply --check` on v7.3.6. |
+
+- **9.3 Record:** No exception is needed. This qualifies as a normal
+  driver bug fix.
+- **9.4 Record:** The local driver has the faulty retry behavior and the
+  recovery machinery needed to correct it. The demonstrated benefit and
+  narrow change justify backporting to v7.3.6.
 
 **YES**
 
- fs/smb/client/cifsfs.c |  4 +-
- fs/smb/client/cifsfs.h |  2 +
- fs/smb/client/ioctl.c  | 89 ++++++++++++++++++++++++++++++++++++------
- 3 files changed, 81 insertions(+), 14 deletions(-)
+ sound/usb/midi.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
-index 2ee99d71c0eda..a6f01635f6089 100644
---- a/fs/smb/client/cifsfs.c
-+++ b/fs/smb/client/cifsfs.c
-@@ -1264,7 +1264,7 @@ int cifs_fileattr_get(struct dentry *dentry, struct file_kattr *fa)
- 	u32 attrs;
- 
- 	/* Preserve FS_COMPR_FL previously reported by cifs_ioctl(). */
--	if (CIFS_I(inode)->cifsAttrs & ATTR_COMPRESSED)
-+	if (READ_ONCE(CIFS_I(inode)->cifsAttrs) & ATTR_COMPRESSED)
- 		fa->flags |= FS_COMPR_FL;
- 
- 	/*
-@@ -1325,6 +1325,7 @@ const struct inode_operations cifs_dir_inode_ops = {
- 	.get_acl = cifs_get_acl,
- 	.set_acl = cifs_set_acl,
- 	.fileattr_get = cifs_fileattr_get,
-+	.fileattr_set = cifs_fileattr_set,
- };
- 
- const struct inode_operations cifs_file_inode_ops = {
-@@ -1336,6 +1337,7 @@ const struct inode_operations cifs_file_inode_ops = {
- 	.get_acl = cifs_get_acl,
- 	.set_acl = cifs_set_acl,
- 	.fileattr_get = cifs_fileattr_get,
-+	.fileattr_set = cifs_fileattr_set,
- };
- 
- const char *cifs_get_link(struct dentry *dentry, struct inode *inode,
-diff --git a/fs/smb/client/cifsfs.h b/fs/smb/client/cifsfs.h
-index e3d820c9778bc..1196acd78afc0 100644
---- a/fs/smb/client/cifsfs.h
-+++ b/fs/smb/client/cifsfs.h
-@@ -91,6 +91,8 @@ extern const struct inode_operations cifs_namespace_inode_operations;
- 
- struct file_kattr;
- int cifs_fileattr_get(struct dentry *dentry, struct file_kattr *fa);
-+int cifs_fileattr_set(struct mnt_idmap *idmap, struct dentry *dentry,
-+		      struct file_kattr *fa);
- 
- 
- /* Functions related to files and directories */
-diff --git a/fs/smb/client/ioctl.c b/fs/smb/client/ioctl.c
-index 2f152d76be7d8..7c7bffb805b24 100644
---- a/fs/smb/client/ioctl.c
-+++ b/fs/smb/client/ioctl.c
-@@ -10,6 +10,7 @@
- 
- #include <linux/fs.h>
- #include <linux/file.h>
-+#include <linux/fileattr.h>
- #include <linux/mount.h>
- #include <linux/mm.h>
- #include <linux/pagemap.h>
-@@ -67,11 +68,11 @@ static long cifs_ioctl_query_info(unsigned int xid, struct file *filep,
- 	return rc;
- }
- 
--static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
-+static int cifs_set_compression_by_path(unsigned int xid, struct dentry *dentry,
- 					struct cifs_tcon *tcon,
- 					__u16 compression_state)
- {
--	struct inode *inode = file_inode(filep);
-+	struct inode *inode = d_inode(dentry);
- 	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
- 	struct TCP_Server_Info *server = tcon->ses->server;
- 	struct cifs_open_parms oparms;
-@@ -92,11 +93,11 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
- 	    cifs_sb->mnt_cifs_serverino_autodisabled)
- 		return -EOPNOTSUPP;
- 
--	if (d_unhashed(filep->f_path.dentry))
-+	if (d_unhashed(dentry))
- 		return -ESTALE;
- 
- 	page = alloc_dentry_path();
--	full_path = build_path_from_dentry(filep->f_path.dentry, page);
-+	full_path = build_path_from_dentry(dentry, page);
- 	if (IS_ERR(full_path)) {
- 		free_dentry_path(page);
- 		return PTR_ERR(full_path);
-@@ -123,6 +124,10 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
- 		goto close;
- 
- 	uniqueid = le64_to_cpu(data.fi.IndexNumber);
-+	if (!uniqueid) {
-+		rc = -EOPNOTSUPP;
-+		goto close;
-+	}
- 	if (uniqueid != CIFS_I(inode)->uniqueid) {
- 		rc = -ESTALE;
- 		goto close;
-@@ -140,14 +145,14 @@ static int cifs_set_compression_by_path(unsigned int xid, struct file *filep,
- 	return rc;
- }
- 
--static int cifs_ioctl_set_compression(unsigned int xid, struct file *filep,
--				      struct cifs_tcon *tcon,
--				      struct cifsFileInfo *cfile,
--				      __u16 compression_state)
-+static int cifs_set_compression(unsigned int xid, struct dentry *dentry,
-+				struct cifs_tcon *tcon,
-+				struct cifsFileInfo *cfile,
-+				__u16 compression_state)
- {
- 	struct cifsFileInfo *wfile;
- 	struct cifs_tcon *wtcon;
--	struct inode *inode = file_inode(filep);
-+	struct inode *inode = d_inode(dentry);
- 	int rc;
- 
- 	if (!tcon->ses->server->ops->set_compression)
-@@ -172,10 +177,68 @@ static int cifs_ioctl_set_compression(unsigned int xid, struct file *filep,
- 		return rc;
- 	}
- 
--	return cifs_set_compression_by_path(xid, filep, tcon,
-+	return cifs_set_compression_by_path(xid, dentry, tcon,
- 					    compression_state);
- }
- 
-+int cifs_fileattr_set(struct mnt_idmap *idmap, struct dentry *dentry,
-+		      struct file_kattr *fa)
-+{
-+	struct cifs_sb_info *cifs_sb = CIFS_SB(dentry);
-+	struct inode *inode = d_inode(dentry);
-+	struct file_kattr current_fa = {};
-+	u32 allowed = FS_COMPR_FL;
-+	struct tcon_link *tlink;
-+	__u16 compression_state;
-+	bool enable_compression;
-+	struct cifs_tcon *tcon;
-+	unsigned int xid;
-+	int rc;
-+
-+	if (!fa->flags_valid)
-+		return -EOPNOTSUPP;
-+
-+	/*
-+	 * chattr writes back all flags returned by fileattr_get(). Accept
-+	 * FS_CASEFOLD_FL only when it reflects the share's casefold state.
-+	 */
-+	if (fa->flags & FS_CASEFOLD_FL) {
-+		rc = cifs_fileattr_get(dentry, &current_fa);
-+		if (rc)
-+			return rc;
-+		if (current_fa.flags & FS_CASEFOLD_FL)
-+			allowed |= FS_CASEFOLD_FL;
-+	}
-+	if (fa->flags & ~allowed)
-+		return -EOPNOTSUPP;
-+
-+	enable_compression = fa->flags & FS_COMPR_FL;
-+	compression_state = enable_compression ? COMPRESSION_FORMAT_DEFAULT :
-+						 COMPRESSION_FORMAT_NONE;
-+
-+	tlink = cifs_sb_tlink(cifs_sb);
-+	if (IS_ERR(tlink))
-+		return PTR_ERR(tlink);
-+	tcon = tlink_tcon(tlink);
-+
-+	xid = get_xid();
-+	rc = cifs_set_compression(xid, dentry, tcon, NULL, compression_state);
-+	free_xid(xid);
-+	cifs_put_tlink(tlink);
-+
-+	if (!rc) {
-+		spin_lock(&inode->i_lock);
-+		if (enable_compression)
-+			CIFS_I(inode)->cifsAttrs |= FILE_ATTRIBUTE_COMPRESSED;
-+		else
-+			CIFS_I(inode)->cifsAttrs &= ~FILE_ATTRIBUTE_COMPRESSED;
-+		spin_unlock(&inode->i_lock);
-+	}
-+
-+	cifs_dbg(FYI, "set compress flag rc %d\n", rc);
-+	return rc;
-+}
-+
- static long cifs_ioctl_copychunk(unsigned int xid, struct file *dst_file,
- 			unsigned long srcfd)
- {
-@@ -541,9 +604,9 @@ long cifs_ioctl(struct file *filep, unsigned int command, unsigned long arg)
- 				COMPRESSION_FORMAT_DEFAULT :
- 				COMPRESSION_FORMAT_NONE;
- 
--			rc = cifs_ioctl_set_compression(xid, filep, tcon,
--						pSMBFile,
--						compression_state);
-+			rc = cifs_set_compression(xid, filep->f_path.dentry,
-+						  tcon, pSMBFile,
-+						  compression_state);
- 			if (rc == 0) {
- 				spin_lock(&inode->i_lock);
- 				if (enable_compression)
+diff --git a/sound/usb/midi.c b/sound/usb/midi.c
+index 1099e5b814113..032214a154544 100644
+--- a/sound/usb/midi.c
++++ b/sound/usb/midi.c
+@@ -194,10 +194,11 @@ static int snd_usbmidi_urb_error(const struct urb *urb)
+ 	case -ESHUTDOWN:
+ 	case -ENODEV:
+ 		return -ENODEV;
+-	/* errors that might occur during unplugging */
++	/* errors that might occur during unplugging or switching off */
+ 	case -EPROTO:
+ 	case -ETIME:
+ 	case -EILSEQ:
++	case -EPIPE:
+ 		return -EIO;
+ 	default:
+ 		dev_err(&urb->dev->dev, "urb status %d\n", urb->status);
 -- 
 2.53.0
 
