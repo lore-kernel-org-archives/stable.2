@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873980;
-	b=PZhSblVq1kG7fiwT/GpvI4lVAqbvPqzn279tDAsZOHwxnjy/x0MlYo7sI1XsnTLbHTfU
-	 2FqnCt5gAv9EcPdYrMwD7M/XCzMvv3YlmLoyFFEpio5raJvEiSzYaJLjy8CnNNQAouZvq
-	 wLAW4cEPVAmnMSUd1DuxxPeXB9W5GmMznBsjDBIVQB4S8NfWp6vbdLCIBrEBrnv+6cHUU
-	 1qU2raBWQ/QLU24mRGvJiFIn/2mqguOrvnxAI//aA38dRJP+1PvvvAl0xpqW+Q2CL7R05
-	 SrMPmq9/kEehRapl/CBNTF4XVxIBB5U9gFg2oEKlfgMDfVnLBx3t395cs2xsNMNGKjw==
+	t=1797873984;
+	b=nZZmOIC5gZ11XgQ79zmj3LqVSIMaQ49ZMdyxfM4qP/p4+Jwb1qEQay1rHdMO6Gjak98/
+	 oHXBQxykHlCVHqv1sXcT+1sEMXMEQ6rZ09MR3SXcUdgOkn74Pv7Y/tzrOb+de67AhaC6C
+	 Rb7iduo7BJa9rZzklBEZ/q+5NY8Avem5OZeRFksrTM9lxJonr9bp4cXFQQepIvVXNIW7W
+	 rqVzqCZVv7CbKiFfhYYXEV4JQXPLneYXTWuYWCby5xF/Edq4z/yKyjfwiZXrpAkyxTfRh
+	 E56GoLec5uGp7wt+5FqqwythwRZY3x1aHjNnn6KTbGfb/J6vJs5AXOd5l93x33dKIiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873980;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=jyr+0JTljx6LUYnHAtIx5hN/exce7gMjo5bprX6IDT0=;
-	b=uxbA1CK/0dxkcJIVdieMojtonuU9rvRjeg4r8oxjt1Egj4rZpOMP+UBFo+4Xrd97AYN5
-	 2Lt+wNiC/uxX4wzMEoeZjXTWzYzVsxsGn1lo4o0J8NZOP7Ff7PzcUR9ueMaLkxjkGVIVJ
-	 9L5IPqc4zad/23lozWsG0IswfY3v788Peox6jn8v+c2wWyp4L2N/GGo4tXQOdsBrmKl1I
-	 G3mYKabrVAd/CRcSQYeC5rYvUWipOk2LczlzLWQ4WrEUQx0paXAW5nP9TsIDKSWwhKmFp
-	 FY4xCB9jWmdqf4xa66DNsYI2PW4fHTct9afWZW521eIN3gC2eRIU5ZdWmpKXlBsLe3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873984;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=EYlwnotWesQytmZXJrezT+DGrSSFxkajRRnnWG8P/Nk=;
+	b=gLnQsjmArJUQseIopBL3fKGh8esoeTi63V9PdosuumJfBFPzrpT5ddYgR3bQTy/bFaUy
+	 QLpBHI0M9bS/V07v6kOjvB9LFSGXI36+rMkJ6Fjw0xZ0J96rNJoEfX3lLsK6kWEoxKvEL
+	 QsvqZfPbe4EHG6mF5jbJXO2g02/TyBBqlrBmujCKwsJMbDWv5cylWb40xZmsVldABsc6j
+	 CaHJS4MmK01Fx0jrK0Bk1+XicC80D007Dld4JIJ9My2FF3KK5OrLTNozK1z5DX2yW5jqN
+	 3ES6oX+h47eUnxuQS+0e0W2RdPajXBdoSKO7RjkQItv236pc/JAlWkZOxnXs9N8PSGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=I8ICdsuP;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggASq9xE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8759360D31D8
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:26:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8759360D31D8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D168A606AF0C;
+	Mon, 21 Dec 2026 17:26:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=I8ICdsuP
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so337029a91.0
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:26:20 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873980; x=1798478780;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jyr+0JTljx6LUYnHAtIx5hN/exce7gMjo5bprX6IDT0=;
-        b=OihypQpYczWX9Lc9Sj4aikCt3NIX7NEmS6yJljnQVfsTU4RvFwvu790R1pWmGi7t5R
-         e4DdBTpWHUigmAXhSBIG0xDRgiO/qAp33JYuHy+aqjmRZ83xo6nf0ge9mA/KvIq8PWV9
-         ap/Cuge1psH0JG6E4GdqGr3ANN09L5/khB0/VfbLH9s53Xcuh8EkCzUcKD8slWwKolnQ
-         y868Bod+CFlfTl6Xr5GE89qqUNgZGlDi6+qxGbgHQyM9K3mhAUdhEcbqXEdGYWRU+uQx
-         KQa+g+SM0z/VfHvX5Hkz9e2eQEccw6rkQi1hztb4qYs2Uws/SM9Fkxyi2BGH4zMhLVlu
-         2Cfw==
-X-Forwarded-Encrypted: i=1; AL+hErESJ4EviE1mvMQPwt/vov+9IgI/uSr/hd4IZ0mWOZ1KnfML8phxAWX2sQWIH31CO4LtkQg/eSk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGA67JkPoKOPpCTnLBIsDVnKSPumcjcMq8pQkTJY1uNy6WRLcVm
-	wRcorwGgFHqhU86WQ9MeoAMbMeUKDYKw51k4dO8bu/Cn9AYU3ZctFTQkeuqvF2COusUu6aRUsuC
-	MpJTJ2+h2/V1nF8mujYiUPRNTkduCiZ1M1GYtlBhRwUE4crnQiieSqgtZ6jc8CT3T5Ho3HS8bih
-	gxX/14fO8CbioXojKG4zAhr/GlQvUTK/gaRaNQ/jzHdKhJMHPOKCBAC3kEGTF0sWXDYpEhhwD2z
-	lVSbJbb1K0Tuw==
-X-Gm-Gg: AZFdTZeuVIfnAqsk5MBDLbpw3HsJXhZUvczK90ZtMgeCPN2rR9CbZX21KpZGoKacWoU
-	DDXuytV5s/sj8VBwDr2lkw/DhNNs8htIe7u1x//QC60FbmSyWdsCJe99GqU78ab9HAj2D4zcoRy
-	DB5xQG4TCAdRrdC3/xCfZdDOFppoCvwQrCG//J6oaHqk8wd8XccWmdQxaUBgz7YXtKgpqwIzAw4
-	IIqOJIaDL9j+tPGxTRXc7wEf44SyZwRTT2eLYw1VKK35uFIr+ykt5ZBd6LEdlAO/brNN3RCRnmK
-	cwq+xpniLKuT4toZYrfgVbAm5roZNUwjoqGH8Bd4ikAEy9QuXhVQowVQuP98tV0pFSNdJWAb2XK
-	Z2tWHcbRiIwMDNfBokZ0ZQQ/kRqWuekTfjyujpviNdXeLA+F/oWEYiaNwiuC7aPithSzbb75IMD
-	XAxAR52JPI7tbXlxEf7u0E24M56SBoSL8b4zSrZdy7XUyZJxFwGOo=
-X-Received: by 2002:a17:90a:d2c7:b0:3a4:ca46:840f with SMTP id 98e67ed59e1d1-3b9b3878ae2mr5366305a91.8.1797873979885;
-        Mon, 21 Dec 2026 09:26:19 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b98c56ecf7sm3465962a91.5.2026.12.21.09.26.19
-        for <stable@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 21 Dec 2026 09:26:19 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1c04a487203so8456608c88.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:26:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797873978; x=1798478778; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jyr+0JTljx6LUYnHAtIx5hN/exce7gMjo5bprX6IDT0=;
-        b=I8ICdsuPLcBzvu26O4zxSdURdSGGsROngffRVm/gAG6xejA+HPap3Yn97P1QdlbYP8
-         iEEcZR9UkG/iKLGNMc0tkok2jMo2PvLYszstUVB9Yo6VaW65GLu2ob6gexlFxS13lBXx
-         qC0ipKcI1c+SXSEV43ERc+TqjH5iHeoLRdI9c=
-X-Forwarded-Encrypted: i=1; AL+hErHgcbQ6IFYrTKqIvs5tzZOlCBczS2fzrYF/3Y2/jU/f7NPfHIoBA7NI31DEN5HkgEwUKJU0ok0=@vger.kernel.org
-X-Received: by 2002:a05:701a:814d:10b0:1bb:388e:31be with SMTP id a92af1059eb24-1c14e5f568bmr7569213c88.7.1797873977953;
-        Mon, 21 Dec 2026 09:26:17 -0800 (PST)
-X-Received: by 2002:a05:701a:814d:10b0:1bb:388e:31be with SMTP id a92af1059eb24-1c14e5f568bmr7569170c88.7.1797873977263;
-        Mon, 21 Dec 2026 09:26:17 -0800 (PST)
-Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm15997222c88.2.2026.12.21.09.26.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:26:16 -0800 (PST)
-From: Sweeti Vandure <sweeti.vandure@broadcom.com>
-To: linux-scsi@vger.kernel.org,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
-	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
-	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ggASq9xE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDEC11F000D9;
+	Mon, 21 Dec 2026 17:26:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873984;
+	bh=EYlwnotWesQytmZXJrezT+DGrSSFxkajRRnnWG8P/Nk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ggASq9xEw6lrrrRTG6azi7YK1B08bhO879b+jN7M3l+4Ab0A1NQvT2Zfop08+LxE9
+	 FGxSidqHFb1VbKjFTEBGUUK3Ba8/s3PxHtFTWgfpNTRDR3wH30A10iHt5zH+x2LLkx
+	 31Y9QvD4xHvxpeQP2i6T74B2VgS5KGlPPjOkldSVntjOy0I9xDlc8KfidpJxlXZZZA
+	 SU61Xr37grw6Ttp7M9OB9RQymBwZv9qoj+CQDEE3WWZBRApHwQ798aFFI2UWxHNEMz
+	 aTsQ38UhluR/qUhgDv4vLe3TH9DxEGQuhAttDmjBn6wBnhU/9s1u2ikEvuyd7auQSg
+	 waRvhP9URK+9A==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH 02/12] scsi: megaraid_sas: validate sgl_off against frame size in megasas_mgmt_fw_ioctl
-Date: Tue, 22 Dec 2026 07:04:50 +0530
-Message-ID: <20261222013500.1464892-3-sweeti.vandure@broadcom.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
-References: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
+Cc: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Sasha Levin <sashal@kernel.org>,
+	sre@kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] power: supply: Fix power limit documentation
+Date: Mon, 21 Dec 2026 11:55:34 -0500
+Message-ID: <20261221171316.1184659-419-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,58 +64,305 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-The user-supplied SGL offset is used to locate the SGE array inside a
-fixed-size command frame without checking it against the frame size,
-so a crafted offset can write past the end of the frame.
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
 
-Validate the offset and SGE count against the frame size before use.
+[ Upstream commit 23a00d8fb0452a4b182f4fea01e244f47758f4ee ]
 
-Fixes: c4a3e0a529ab ("[SCSI] MegaRAID SAS RAID: new driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sweeti Vandure <sweeti.vandure@broadcom.com>
+The documentation for the input current and voltage limits recommends
+using those properties for problems that can be solved using a power
+limit. This contradicts the recommendation to prefer input_power_limit
+for such cases.
+
+Similarly, the input_power_limit documentation recommends using the
+current or voltage limits for problems that can be solved with a power
+limit, which conveys the opposite of the intended meaning.
+
+Fix the wording to clarify that input_power_limit should be preferred
+whenever a power limit can address the problem, while current or
+voltage limits should be used when it cannot.
+
+Signed-off-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260821153949.2914201-1-daniel.lezcano@oss.qualcomm.com
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/megaraid/megaraid_sas_base.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
 
-diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
-index 75972a16097c..ed5c58d33e05 100644
---- a/drivers/scsi/megaraid/megaraid_sas_base.c
-+++ b/drivers/scsi/megaraid/megaraid_sas_base.c
-@@ -8282,6 +8282,7 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
- 	void *sense_ptr;
- 	u32 opcode = 0;
- 	int ret = DCMD_SUCCESS;
-+	u32 sge_sz, sge_bytes;
+LLM Generated explanations, may be completely bogus:
+
+**Backport `23a00d8fb045` to the checked-out v7.3.6 tree.** Its ABI
+documentation tells readers to prefer `input_power_limit`, then directs
+them to current or voltage limits in the very cases where a power limit
+works. The patch corrects all three descriptions. It applies cleanly,
+and I verified that the resulting entries match upstream byte for byte.
+[Local ABI documentation](/home/sasha/linux-
+cve/Documentation/ABI/testing/sysfs-class-power:595)
+
+### Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `power: supply`. Action `Fix`. The stated
+intent is to correct the guidance for choosing an input limit. |
+| 1.2 Tags | `Signed-off-by: Daniel Lezcano
+<daniel.lezcano@oss.qualcomm.com>`, `Link:` to the original submission,
+and `Signed-off-by: Sebastian Reichel
+<sebastian.reichel@collabora.com>`. These are the complete commit
+trailers. [Original submission](https://patch.msgid.link/20260821153949.
+2914201-1-daniel.lezcano@oss.qualcomm.com) |
+| 1.3 Body | The author identifies a missing negation in all three
+descriptions. The symptom is contradictory advice to readers. The
+message identifies neither an affected release nor a runtime incident. |
+| 1.4 Hidden fix | The subject describes the fix directly. The missing
+word reverses the criterion for choosing a control. |
+
+### Phase 2 — Diff analysis
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `Documentation/ABI/testing/sysfs-class-
+power`, with 5 lines added and 5 removed across three hunks. The word
+diff consists of three insertions of `not`. |
+| 2.2 Before and after | **Current:** the fallback changes from problems
+a power limit *can* solve to those it *cannot* solve. **Voltage:** the
+same correction applies to the voltage fallback. **Power:** its own
+entry now reserves current or voltage limits for problems a power limit
+cannot solve. |
+| 2.3 Mechanism | This is a logic error in user-facing prose. The old
+condition contradicts the preference stated in the same entries. |
+| 2.4 Quality | Each hunk corrects one occurrence of the same error. The
+patch touches only description text, so its scope and regression risk
+are both small. |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | All five affected local lines trace to `a4496d52b343`,
+*power: supply: add input power and voltage limit properties*. It first
+appeared in the v5.3 release cycle and is an ancestor of local `HEAD`. |
+| 3.2 Origin | The candidate has no `Fixes:` trailer. Blame identified
+the introducing commit independently. Its message explains the
+distinction: power is the usual thermal-management constraint, while
+voltage itself matters on some regulators. Its diff introduced all three
+contradictory passages. |
+| 3.3 File history | Nearby upstream edits documented `load_switch` and
+revised the `Long Life` description. Local history includes changes to
+battery chemistry and USB types. These edits concern other entries. |
+| 3.4 Author | The path-limited author history shows an earlier driver
+change by Daniel Lezcano, `3d4e1bad7804b`, involving thermal-zone
+access. The listed power-supply maintainer is Sebastian Reichel, who
+reviewed this correction. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:21775) |
+| 3.5 Prerequisites | The patch needs only the three existing
+descriptions. The local applicability test confirmed it stands alone. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the submission by exact patch ID and
+found one revision, v1. Reichel wrote “Patch LGTM.” His only question
+concerned Lezcano signing twice with different addresses. Lezcano
+confirmed the duplicate was accidental. The thread contained no
+technical objection or stable nomination. [Maintainer
+review](https://lore.kernel.org/all/aqHQPhfxUkJlQJmv@venus/) · [Author’s
+reply](https://lore.kernel.org/all/b84c1dac-3774-4d17-a1cd-
+90323c7faced@oss.qualcomm.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Reichel, Lezcano at both
+addresses, `linux-pm`, and `linux-kernel`. Reichel’s reply verifies that
+the maintainer reviewed the wording. |
+| 4.3 Bug report | The commit link leads to the submission. The four-
+message thread documents the contradiction and gives no field incident
+or affected-user count. [Original thread](https://lore.kernel.org/all/20
+260821153949.2914201-1-daniel.lezcano@oss.qualcomm.com/) |
+| 4.4 Series | The maintainer’s closing message identifies the patch as
+`1/1` and gives the exact candidate SHA. [Maintainer follow-up](https://
+lore.kernel.org/all/179113599813.190565.1879048790781384569.b4-ty@b4/) |
+| 4.5 Stable discussion | Searches of the stable archive by subject and
+by the distinctive erroneous wording both returned “No results found.” |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The diff modifies three ABI descriptions and zero
+functions. |
+| 5.2 Callers | Inapplicable to description text. |
+| 5.3 Callees | Inapplicable for the same reason. |
+| 5.4 Reachability | A reader encounters the defect when consulting the
+ABI. All three named properties exist in the local power-supply sysfs
+attribute table. [Attribute definitions](/home/sasha/linux-
+cve/drivers/power/supply/power_supply_sysfs.c:197) |
+| 5.5 Similar patterns | A search of the ABI file and
+`Documentation/power` found the reversed recommendation in precisely the
+three entries covered by the patch. |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Presence | Local `HEAD` is `1a0388846138`, tagged `v7.3.6`. The
+incorrect advice is present at lines 603–604, 621–622, and 636.
+[Current](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-class-
+power:603) · [Voltage](/home/sasha/linux-
+cve/Documentation/ABI/testing/sysfs-class-power:621) ·
+[Power](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-class-
+power:636) |
+| 6.2 Application | `git apply --check --verbose` accepted all three
+hunks at a 29-line offset. I also applied the patch to a temporary copy
+of the local file and compared each complete corrected entry with
+upstream. All three matched exactly. |
+| 6.3 Equivalent fix | The local entries still contain the original
+error. The path-limited history search found the introducing commit and
+no equivalent correction. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — the file documents the power-supply
+class ABI. This particular defect affects guidance for three charging
+controls. |
+| 7.2 Activity | The last 20 local commits under `drivers/power/supply/`
+include recent charger, battery-reporting, and error-handling fixes.
+Blame establishes that the wording itself dates to 2019. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers choosing among input power, current, and
+voltage limits for a power supply. |
+| 8.2 Trigger | Consulting the affected descriptions exposes the
+contradiction. Reading it requires no privileged operation or particular
+timing. How often anyone acted on the advice is unverified. |
+| 8.3 Severity | **LOW.** The demonstrated failure is incorrect
+configuration guidance. The submission and discussion document no crash,
+corruption, or hardware failure attributable to it. |
+| 8.4 Trade-off | **Modest benefit, negligible regression risk.** Stable
+users gain a consistent rule for choosing an existing control. The
+entire semantic change is three words in the ABI reference. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The local defect, the original design rationale,
+maintainer review, and clean application favor backporting. The limiting
+factor is severity. Downstream misconfiguration and its frequency are
+unverified and carry no weight in the verdict.
+
+**9.2 Record:** The six requested criteria evaluate as follows. The
+local stable rules distinguish changes with concrete user benefit from
+trivial edits. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The new condition matches the
+introducing commit’s rationale. All three corrected local entries passed
+comparison with upstream. |
+| Fixes a real user-facing bug | PASS | The published instructions give
+conflicting directions for the same choice. |
+| Fixes a serious runtime issue | FAIL | The verified impact is low-
+severity documentation error. |
+| Small and contained | PASS | One documentation file, `+5/−5`, three
+inserted words. |
+| Introduces no feature or API | PASS | Only the descriptions of
+existing properties change. |
+| Applies to this tree | PASS | All three hunks applied without
+adjustment. |
+
+**9.3 Record:** The requested documentation-fix exception applies.
+Correcting the condition changes which control the reference advises
+readers to use.
+
+**9.4 Record:** Backport the standalone correction to v7.3.6. Its user
+benefit is directly visible in this checkout, and the verified patch
+requires no adaptation.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `git describe HEAD`, `HEAD` SHA, and
+Makefile version. The matching project had no memory index. A path-
+limited search on local `master` returned no match. The same search on
+`v7.4-rc1` located the candidate. `git show` and trailer parsing
+verified the subject, body, authorship, and all three trailers. |
+| 2 | Inspected the parent and resulting ABI entries, three-hunk diff,
+`--numstat`, and word diff. `git show --check` passed. |
+| 3 | Blamed all five local lines and read the introducing commit and
+diff. Ancestry checks placed it outside v5.2 and in v5.3-rc1, v5.3, and
+local `HEAD`. Reviewed path-limited file, author, and property history
+and checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes and
+read all four messages. The web reader failed to open lore directly.
+Direct HTTP retrieval succeeded, including the linked submission and the
+archive searches. Both stable searches explicitly reported zero matches.
+A control search verified the archive was responding. |
+| 5 | Semcode was unavailable. Used the diff and `git grep` to check
+modified functions, property enums, sysfs attributes, and occurrences of
+the erroneous wording. |
+| 6 | Inspected numbered local entries, file history, differences from
+the upstream parent, and candidate ancestry. Ran the clean-apply check
+and isolated application. An initial word-comparison script mishandled
+punctuation. A corrected token diff verified exactly three insertions of
+`not`, and all three byte comparisons passed. The checkout file has no
+diff from `HEAD`. |
+| 7 | Checked the maintainer entry and the latest 20 local power-supply
+driver commits to establish ownership and activity. |
+| 8 | Assessed audience, trigger, severity, and risk against the local
+descriptions, full patch, and retrieved discussion. **Unverified:**
+downstream incidents and affected-user count. |
+| 9 | Read the checkout’s stable rules, verified candidate ancestry in
+`origin/master`, and applied the requested documentation exception to
+the verified local change. |
+
+**YES**
+
+ Documentation/ABI/testing/sysfs-class-power | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/Documentation/ABI/testing/sysfs-class-power b/Documentation/ABI/testing/sysfs-class-power
+index 5641f1fd5fd6f..f73c50a019318 100644
+--- a/Documentation/ABI/testing/sysfs-class-power
++++ b/Documentation/ABI/testing/sysfs-class-power
+@@ -600,8 +600,8 @@ Description:
+ 		supply. Normally this is configured based on the type of
+ 		connection made (e.g. A configured SDP should output a maximum
+ 		of 500mA so the input current limit is set to the same value).
+-		Use preferably input_power_limit, and for problems that can be
+-		solved using power limit use input_current_limit.
++		Use preferably input_power_limit, and for problems that can not
++		be solved using power limit use input_current_limit.
  
- 	memset(kbuff_arr, 0, sizeof(kbuff_arr));
+ 		Access: Read, Write
  
-@@ -8302,6 +8303,26 @@ megasas_mgmt_fw_ioctl(struct megasas_instance *instance,
- 		return -ENOTSUPP;
- 	}
+@@ -618,8 +618,8 @@ Description:
+ 		input power to 5V when the screen is on to meet Google's skin
+ 		temperature targets). Note that this feature should not be
+ 		used for safety critical things.
+-		Use preferably input_power_limit, and for problems that can be
+-		solved using power limit use input_voltage_limit.
++		Use preferably input_power_limit, and for problems that can not
++		be solved using power limit use input_voltage_limit.
  
-+	/*
-+	 * ioc->sgl_off is user controlled and is added to cmd->frame (a
-+	 * fixed instance->mfi_frame_size byte DMA pool object) to compute
-+	 * kern_sge{32,64}[]. Without validating it against the frame size
-+	 * and the number of SGEs that will be written, a malicious offset
-+	 * lets the SGE population loop below write past cmd->frame into
-+	 * an adjacent DMA pool allocation.
-+	 */
-+	sge_sz = instance->consistent_mask_64bit ?
-+		 sizeof(struct megasas_sge64) : sizeof(struct megasas_sge32);
-+	sge_bytes = ioc->sge_count * sge_sz;
-+	if (ioc->sgl_off > instance->mfi_frame_size ||
-+	    sge_bytes > instance->mfi_frame_size - ioc->sgl_off) {
-+		dev_err(&instance->pdev->dev,
-+			"Invalid sgl_off %u (sge_count %u, sge_sz %u) for frame size %u\n",
-+			ioc->sgl_off, ioc->sge_count, sge_sz,
-+			instance->mfi_frame_size);
-+		return -EINVAL;
-+	}
-+
- 	cmd = megasas_get_cmd(instance);
- 	if (!cmd) {
- 		dev_printk(KERN_DEBUG, &instance->pdev->dev, "Failed to get a cmd packet\n");
+ 		Access: Read, Write
+ 
+@@ -633,7 +633,7 @@ Description:
+ 		in the supply. Normally this is configured based on
+ 		system-level knowledge or user input. Use preferably this
+ 		feature to limit the incoming power and use current/voltage
+-		limit only for problems that can be solved using power limit.
++		limit only for problems that can not be solved using power limit.
+ 
+ 		Access: Read, Write
+ 
+-- 
+2.53.0
+
