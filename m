@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873840;
-	b=pjrshYrQrI2cDUuomHsDL6BqoI9JL4SXDDxwzqD2rTYe0sLdBkDTLFwoLud26b12dsyA
-	 qrKmyWjOZmtLOz8eJOjSHuOT8WSNS6zn0B93FBGZIFW49gDd9QCVtQZq6TIODBGivY0Ju
-	 rGN8kLtEYB3zsyLdpWZak70s/8ZxU5oT9eN5il8wfGX3PhvtBMQtHtLB/pu9UZRGlg7L+
-	 Dbb68cSl73RWIk093ibkzRPa1Q7bSOsqFdfXvvCqw29xDoKWw/TKMLnzAb9a/ZptKSOej
-	 QWiaPbVBL/mQtWvx5YLxaTlPU2X+OlQ8VOQMob9IznfWxw+GKXBl9hPB+QOHoLi63CA==
+	t=1797873842;
+	b=jvon9IMFQzWIQN+OvgMzDc9O32O3z1prQkSiM/Y+V9DskkFLwH6Y3rqEzGb8OaCABOpn
+	 0SLTId1qunMqUhKXydf1veDgL8uL/AnTHCyscnnblNH1pWuJV7+2DRgBkBNZxxWe6YxSJ
+	 1fwOKYakEdOc9LbpPu2DZcP/Yil44ccMlhE9Nq9qJ6QN+VCT/hCAk9wcAccROEFuOMyje
+	 O2Z3nfIDcjs5f9VPLR5qh/kLfj4UMLrwnTFBGeEuEENffTuyZazC2viHhpYxLJLSz4nzN
+	 70EXEE5stcvE/ONRqp0eQhk4csAZmN7cjeTPncWM3dnaaEZYUtOHnyJ6iStuZ3W3tOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873842;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OTivbJXSyDF4p88TmGHJoFzhKDQmi+R1lmnoP6EC6/Q=;
-	b=EEAIkYpzNGZHnoiM4rqG7hWp4/E0oUATo8jXc2sI4HpMpIq+1huaDa9EEwUAgPAL+cYC
-	 piQtWgVcdTMefgG+kdirYgW3Alq6ZVowYwXFifYOI0jqaH5QRyZv9uJdvj+YuamjVy36V
-	 VwqG6LUzf4URZBAicnId2Cxzr+1eePmc/W3TEvvn8COpaTM6z1m0qcby+v42vsjICd+3u
-	 FzB75a729oGTiodLUyjPvjt3FYEWq6qZu8oN61sz4PZtmng4hNgU1GgcsaYoVlhQl7gi4
-	 6guVjr6YufNlvMTdbgyogLdoPK8uzaXQhdPQ1wMzE9r34ERLaSu/2YFgdRoyCkD43LQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=1zdmTKmryzIl6098cOBZa6nNC549k9qYMurR3HBVpAA=;
+	b=R6n314gpW+hct3qnXpqzkRCHLpGY/egPjTZEI6Tw1BLoQsfrTS5ijzRNNufFyZ7KrEU7
+	 M2PO9y1Y7U7fzX0fpSzbeAOohhLn7EZW9p1wAC83arz5NVYFLtNqdsEnyRIz1dQu/vWjz
+	 KDRmrPeQWIxDBPU4fcZJF7IoByHEkRJn9blJBjBu6ChEGgc1Ml6otM9H5ytaRPCpvTvmk
+	 a5To90D6/UNmpsyO+tYua0ZHvEA8dISwRtMVnDsgW/IfeWuiLCrZPP5Mi2uERTBf+lgUh
+	 xkCg1/QFVgVsx034fiSEaejrvkvBvBAvX5yk1bvueplFjzYzuwBASpO8T6eRYthZCJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh1BObFX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D93BOXaC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970606084F23
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:24:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E5F6084F38;
+	Mon, 21 Dec 2026 17:24:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hh1BObFX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBB3B1F000DA;
-	Mon, 21 Dec 2026 17:23:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D93BOXaC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828141F008B5;
+	Mon, 21 Dec 2026 17:24:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873840;
-	bh=OTivbJXSyDF4p88TmGHJoFzhKDQmi+R1lmnoP6EC6/Q=;
+	s=k20260515; t=1797873841;
+	bh=1zdmTKmryzIl6098cOBZa6nNC549k9qYMurR3HBVpAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hh1BObFXRqyKsXzymO75HIIO6Ce/i5XgFuVyuCkoXC/C0gKVPM9xYz/6n2bKxl3oZ
-	 5wjGgO1QCjR3rTDdN+NphA40NTldcoZl7O5v1M6+sT2Ld9RW2yGoIpnc6vIFMQ5H4t
-	 fRy0WYauDOWkOkzVVSRQdrBtjr+juDblkwa7DOk7Pa5m0CvCj3RQMFjH/ejgMYRp7y
-	 PTZrsUovMjL5KRvZiLC+xYJN4ITomqqqcpRRJODD2h6/9Pyz55zdMkcwFUhKfsa0Vo
-	 T7U9oHROLX6KlUq6XTzGkbg2O4Rd29OyYIj1S833kGbS9mSHKZayrMXIl7eWHtA8Wk
-	 6v+4OE7qDe7Pw==
+	b=D93BOXaC5xk9mFflZ2anDHeMFrf35+BdElmaC1pA9Z3t+tJ5rXfVdgcdRBp4wSMsB
+	 5nUPy9sVcAndQ8BXXYBvCxgyWVW0CygQocG4Byc03WXhv3kgMBk6U1P0Li4B926c2u
+	 9rVPTHoaf7BrsxZYO145Xb3+YavK6CrXt1bLRtLStafZ8jt9h3vIaU73Cd06tE9agb
+	 8b3uS5qsMXMjPA8nMxh357D07dET0yhSM2Vd9B4NIY/YgWSNzonNoYvmiaBlHimPgX
+	 39vbWk5eGC5GnqHS1h3gt1FxtMvSQekQLVYWmPSc/jlJk1fYYRg+DnrcOnpm+kFBhg
+	 gzSRqWQoODJew==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Claudio Imbrenda <imbrenda@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 2/2] KVM: s390: Do not unnecessarily drop the soft-dirty bit
-Date: Mon, 21 Dec 2026 12:23:57 -0500
-Message-ID: <20261221171740.1014817-2-sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Dennis Nilsson <kontakt@dennisnilsson.se>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sasha Levin <sashal@kernel.org>,
+	jlee@suse.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] platform/x86: acer-wmi: Add support for Acer Nitro AN16-41
+Date: Mon, 21 Dec 2026 11:54:27 -0500
+Message-ID: <20261221171316.1184659-352-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171740.1014817-1-sashal@kernel.org>
-References: <2026122051-salvage-stifle-93d8@gregkh>
- <20261221171740.1014817-1-sashal@kernel.org>
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,162 +66,212 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+From: Dennis Nilsson <kontakt@dennisnilsson.se>
 
-[ Upstream commit e1cf5defb934bf118bbf7b3241f4111bf64fb937 ]
+[ Upstream commit 164de1f81266bcac60ccc1580b02241447047621 ]
 
-Properly preserve the soft-dirty bit when performing unmaps or other
-similar operations.
+The Acer Nitro AN16-41 supports the Predator Sense v4 platform profile,
+hwmon sensors and fan control, but currently needs the predator_v4
+module parameter to expose them. Add a DMI quirk for it, reusing the
+Nitro AN515-58 quirk entry since the feature set is the same.
 
-The soft-dirty bit is only cleared by gmap_sync_dirty_log(), which also
-properly marks the dirty pages as such in the dirty bitmap.
+Tested on BIOS V1.03: all five platform profiles are offered by the
+firmware and switching them changes the fan curve, both fan speeds and
+the temperature sensors read correctly, and pwm1/pwm2 work in custom,
+maximum and automatic mode.
 
-The previous behaviour could lose the soft-dirty bit in some
-circumstances.
-
-Fixes: d71e7918b459 ("KVM: s390: Improve unmapping of large ranges")
-Fixes: a2c17f9270cc ("KVM: s390: New gmap code")
-Cc: stable@vger.kernel.org # depends on "KVM: s390: Fix soft-dirty handling in _gmap_link()"
-Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Assisted-by: LLM
+Signed-off-by: Dennis Nilsson <kontakt@dennisnilsson.se>
+Link: https://patch.msgid.link/20261017-acer-nitro-an16-41-v1-2-c2e7a0ee7303@dennisnilsson.se
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kvm/gmap/gmap.c | 36 +++++++++++++++++++++++++++---------
- 1 file changed, 27 insertions(+), 9 deletions(-)
 
-diff --git a/arch/s390/kvm/gmap/gmap.c b/arch/s390/kvm/gmap/gmap.c
-index b867327ea2706..a16376cf50734 100644
---- a/arch/s390/kvm/gmap/gmap.c
-+++ b/arch/s390/kvm/gmap/gmap.c
-@@ -385,6 +385,7 @@ static long _gmap_unmap_pte(union pte *ptep, gfn_t gfn, gfn_t next, struct dat_w
- 	struct folio *folio = NULL;
- 	unsigned long vmaddr;
- 	union pgste pgste;
-+	union pte newpte;
- 
- 	pgste = pgste_get_lock(ptep);
- 	if (ptep->s.pr && pgste.usage == PGSTE_GPS_USAGE_UNUSED) {
-@@ -393,7 +394,9 @@ static long _gmap_unmap_pte(union pte *ptep, gfn_t gfn, gfn_t next, struct dat_w
- 	}
- 	if (ptep->s.pr && test_bit(GMAP_FLAG_EXPORT_ON_UNMAP, &priv->gmap->flags))
- 		folio = pfn_folio(ptep->h.pfra);
--	pgste = gmap_ptep_xchg(priv->gmap, ptep, _PTE_EMPTY, pgste, gfn);
-+	newpte = _PTE_EMPTY;
-+	newpte.s.sd = ptep->s.sd;
-+	pgste = gmap_ptep_xchg(priv->gmap, ptep, newpte, pgste, gfn);
- 	pgste_set_unlock(ptep, pgste);
- 	if (folio)
- 		uv_convert_from_secure_folio(folio);
-@@ -404,8 +407,8 @@ static long _gmap_unmap_pte(union pte *ptep, gfn_t gfn, gfn_t next, struct dat_w
- static long _gmap_unmap_crste(union crste *crstep, gfn_t gfn, gfn_t next, struct dat_walk *walk)
- {
- 	struct gmap_unmap_priv *priv = walk->priv;
-+	union crste newcrste, old = *crstep;
- 	struct folio *folio = NULL;
--	union crste old = *crstep;
- 	bool ok;
- 
- 	if (!old.h.fc)
-@@ -413,6 +416,9 @@ static long _gmap_unmap_crste(union crste *crstep, gfn_t gfn, gfn_t next, struct
- 
- 	if (old.s.fc1.pr && test_bit(GMAP_FLAG_EXPORT_ON_UNMAP, &priv->gmap->flags))
- 		folio = phys_to_folio(crste_origin_large(old));
-+
-+	newcrste = _CRSTE_EMPTY(old.h.tt);
-+	newcrste.s.fc1.sd = old.s.fc1.sd;
- 	/*
- 	 * No races should happen because kvm->mmu_lock is held in write mode,
- 	 * but the unmap operation could have triggered an unshadow, which
-@@ -421,11 +427,11 @@ static long _gmap_unmap_crste(union crste *crstep, gfn_t gfn, gfn_t next, struct
- 	 * had the vsie_notif bit set. A second failure is not allowed, for
- 	 * the reasons above.
- 	 */
--	ok = gmap_crstep_xchg_atomic(priv->gmap, crstep, old, _CRSTE_EMPTY(old.h.tt), gfn);
-+	ok = gmap_crstep_xchg_atomic(priv->gmap, crstep, old, newcrste, gfn);
- 	if (!ok) {
- 		KVM_BUG_ON(!old.s.fc1.vsie_notif, priv->gmap->kvm);
- 		old.s.fc1.vsie_notif = 0;
--		ok = gmap_crstep_xchg_atomic(priv->gmap, crstep, old, _CRSTE_EMPTY(old.h.tt), gfn);
-+		ok = gmap_crstep_xchg_atomic(priv->gmap, crstep, old, newcrste, gfn);
- 		KVM_BUG_ON(!ok, priv->gmap->kvm);
- 	}
- 	if (folio)
-@@ -455,7 +461,7 @@ static bool gmap_unmap_gfn_range_slow(struct gmap *gmap, struct kvm_memory_slot
- 
- static long _gmap_unmap_pud_fast(union crste *crstep, gfn_t gfn, gfn_t next, struct dat_walk *w)
- {
--	union crste old = *crstep;
-+	union crste newcrste, old = *crstep;
- 
- 	/* We only care about large puds */
- 	if (!old.h.fc)
-@@ -476,14 +482,17 @@ static long _gmap_unmap_pud_fast(union crste *crstep, gfn_t gfn, gfn_t next, str
- 		idte_crste(crstep, gfn, IDTE_GUEST_ASCE, w->asce, 0);
- 	else
- 		idte_crste(crstep, gfn, 0, w->asce, 0);
--	*crstep = _CRSTE_EMPTY(old.h.tt);
-+
-+	newcrste = _CRSTE_EMPTY(old.h.tt);
-+	newcrste.s.fc1.sd = old.s.fc1.sd;
-+	WRITE_ONCE(*crstep, newcrste);
- 
- 	return 0;
- }
- 
- static long _gmap_unmap_pmd_fast(union crste *crstep, gfn_t gfn, gfn_t next, struct dat_walk *w)
- {
--	union crste old = *crstep;
-+	union crste newcrste, old = *crstep;
- 	struct page_table *pt;
- 	gfn_t first, last;
- 	unsigned int i;
-@@ -496,7 +505,10 @@ static long _gmap_unmap_pmd_fast(union crste *crstep, gfn_t gfn, gfn_t next, str
- 			idte_crste(crstep, gfn, IDTE_GUEST_ASCE, w->asce, 0);
- 		else
- 			idte_crste(crstep, gfn, 0, w->asce, 0);
--		WRITE_ONCE(*crstep, _CRSTE_EMPTY(old.h.tt));
-+
-+		newcrste = _CRSTE_EMPTY(old.h.tt);
-+		newcrste.s.fc1.sd = old.s.fc1.sd;
-+		WRITE_ONCE(*crstep, newcrste);
- 
- 		return 0;
- 	}
-@@ -519,11 +531,15 @@ static long _gmap_unmap_pmd_fast(union crste *crstep, gfn_t gfn, gfn_t next, str
- 		idte_crste(crstep, gfn, 0, w->asce, 0);
- 
- 	for (i = first; i <= last; i++) {
-+		union pte newpte;
-+
- 		if (pte_hole(pt->ptes[i]))
- 			continue;
- 		if (!pt->ptes[i].h.i && uses_skeys(w->priv))
- 			pt->pgstes[i] = dat_save_storage_key_into_pgste(pt->ptes[i], pt->pgstes[i]);
--		pt->ptes[i] = _PTE_EMPTY;
-+		newpte = _PTE_EMPTY;
-+		newpte.s.sd = pt->ptes[i].s.sd;
-+		pt->ptes[i] = newpte;
- 		pt->pgstes[i].vsie_notif = 0;
- 		pt->pgstes[i].vsie_gmem = 0;
- 		pt->pgstes[i].zero = 0;
-@@ -1116,6 +1132,7 @@ static long _gmap_split_crste(union crste *crstep, gfn_t gfn, gfn_t next, struct
- 			gmap_unmap_prefix(gmap, gfn, next);
- 		if (crste.s.fc1.vsie_notif)
- 			gmap_handle_vsie_unshadow_event(gmap, gfn);
-+		newcrste.s.fc1.sd = crste.s.fc1.sd;
- 		if (dat_crstep_xchg_atomic(crstep, crste, newcrste, gfn, walk->asce))
- 			break;
- 		crste = READ_ONCE(*crstep);
-@@ -1291,6 +1308,7 @@ int gmap_protect_rmap(struct kvm_s390_mmu_cache *mc, struct gmap *sg, gfn_t p_gf
- 		return -EAGAIN;
- 	pte = ptep->s.pr ? *ptep : _pte(pfn, wr, false, false);
- 	pte.h.p = 1;
-+	pte.s.sd |= ptep->s.sd;
- 	pgste = _gmap_ptep_xchg(sg->parent, ptep, pte, pgste, p_gfn, false);
- 	pgste.vsie_notif = 1;
- 	pgste_set_unlock(ptep, pgste);
+LLM Generated explanations, may be completely bogus:
+
+I have what I need. Writing up the analysis.
+
+## Analysis: platform/x86: acer-wmi: Add support for Acer Nitro AN16-41
+(upstream 164de1f81266b)
+
+**Tree:** `git describe HEAD` gives v7.3.6 (Makefile 7.3.6).
+
+### Phase 1: Commit message
+- **1.1** Subsystem `platform/x86: acer-wmi`. The verb is "Add support
+  for". This is a DMI model quirk that turns on features the driver
+  already has.
+- **1.2** Tags: Assisted-by: LLM, Signed-off-by from the author (Dennis
+  Nilsson), Link: patch.msgid.link/…-v1-2-…, plus Reviewed-by and
+  Signed-off-by from Ilpo Järvinen (pdx86 maintainer). There is no
+  Fixes:, Reported-by:, or Cc: stable.
+- **1.3** On the AN16-41, the Predator Sense v4 platform profile, hwmon
+  sensors and fan control only work if the user passes the
+  `predator_v4=1` module parameter. Without it, users get no platform
+  profiles, no fan/temperature sensors and no fan control. The author
+  tested it on the hardware (BIOS V1.03): all 5 profiles, both fans,
+  temperatures, and pwm1/pwm2 in custom, maximum and automatic modes.
+- **1.4** This is not a hidden fix for a crash or corruption. It is a
+  hardware-enablement quirk, which falls under the stable "quirks /
+  device IDs" exception.
+
+### Phase 2: Diff
+- **2.1** One file, +9 lines. It adds one `dmi_system_id` entry to
+  `acer_quirks[]` (`__initconst`).
+- **2.2** Before: the AN16-41 matches no entry, so `quirks` stays at
+  `quirk_unknown` and the features stay off. After: `dmi_matched()` sets
+  `quirks = &quirk_acer_nitro_an515_58`.
+- **2.3** Category (h), hardware quirk / DMI match entry.
+- **2.4** The change is obviously correct and data-only. In this tree,
+  `quirk_acer_nitro_an515_58` is `{ .predator_v4 = 1, .pwm = 1 }` (acer-
+  wmi.c:458). Through `set_quirks()` that enables
+  `ACER_CAP_PLATFORM_PROFILE | ACER_CAP_HWMON | ACER_CAP_PWM`. Upstream,
+  after the 4bee415640e9f split, the same entry enables platform_profile
+  + hwmon + pwm, so the behaviour here is identical. `DMI_MATCH` does a
+  substring match on "Nitro AN16-41", and no existing entry overlaps
+  with it. The only thing at risk is the AN16-41 itself, and that
+  hardware was tested.
+
+### Phase 3: Git history
+- **3.1** The quirk it reuses came from 549fcf58cf583 (add AN515-58
+  support) and 40901719bd28a (platform-drivers-x86-v6.19-3, which added
+  `.pwm`). Both are in this tree. The fan control code (0cc5153f13391)
+  and the capability fixes (4b11f2336e23d, caf8342512c30) are also
+  present.
+- **3.2** No Fixes: tag, so not applicable.
+- **3.3** Mainline (origin/master, 7.4-rc5) carries several acer-wmi
+  changes that this tree lacks: 93f8ae8a26ba5 (bool fields),
+  4bee415640e9f (hwmon split), 3bd07ec2893be, 9319f8ff83941 (ANV15-51),
+  c9efe2acd24da, and d92df6048d227 (patch 1/2 of this series). None of
+  them is needed for this entry, because it references a struct that
+  already exists here with equivalent semantics.
+- **3.4** The author is an occasional contributor. The maintainer
+  reviewed and applied the patch.
+- **3.5** Prerequisites: none. `git format-patch -1 164de1f81266b | git
+  apply --check` succeeds at offset -28 with no fuzz.
+
+### Phase 4: Mailing list
+- **4.1** `b4 dig` found v1 only: a 2-patch series (0/2, 1/2 "Cycle
+  platform profile on mode key 0x4", 2/2 this patch). Ilpo applied both
+  on 2026-10-21 with no objections. The cover letter says both were
+  tested together on an AN16-41 running **7.0**, which is older than
+  this tree.
+- **4.2** The patch was sent to the acer-wmi and pdx86 maintainers (Lee
+  Chun-Yi, Hans de Goede, Ilpo) and to the platform-driver-x86 list.
+- **4.3** There is no separate bug report. The motivation is the owner's
+  own hardware.
+- **4.4** Patch 1/2 makes the mode key (key_num 0x4) cycle profiles. It
+  is independent of this patch. Without it, the mode key does nothing,
+  which is also the case today with `predator_v4=1`. This quirk does not
+  need it.
+- **4.5** Precedent: the AN515-58 DMI quirk addition shipped in stable
+  (`~/stable-queue/releases/6.12.14/` and `6.13.3/platform-x86-acer-wmi-
+  add-support-for-acer-nitro-an5.patch`).
+
+### Phase 5: Code semantics
+- `dmi_matched()` runs once from `dmi_check_system(acer_quirks)` at
+  module init (`__init`). `set_quirks()` then sets the capability bits.
+  All of this is reached only on hardware whose DMI matches.
+- The `predator_v4` module parameter path (line 861) already enables the
+  same profile/hwmon code on any machine, and the author verified those
+  features on this one.
+
+### Phase 6: Local tree
+- The driver and the reused quirk struct are both present. The patch
+  applies cleanly with an offset, and no equivalent entry already
+  exists.
+
+### Phase 7: Subsystem
+- This is a platform/x86 laptop driver (peripheral, but common on Acer
+  gaming laptops). The subsystem is under active development.
+
+### Phase 8: Impact and risk
+- **Who benefits:** only owners of the Acer Nitro AN16-41.
+- **When it matters:** every boot on that model.
+- **What they get:** platform profiles, sensors and fan control work
+  without a module parameter. The severity is functional, not a crash,
+  but it is the kind of hardware enablement the quirk exception exists
+  for.
+- **Risk:** very low. It is a 9-line table entry scoped to one DMI
+  product name and reuses an already-validated quirk.
+
+### Phase 9: Synthesis
+- **For:** it is a DMI quirk for an existing driver; it is small and
+  data-only; the maintainer reviewed it; it was tested on real hardware
+  on an older kernel (7.0); it applies cleanly; a sibling AN515-58 quirk
+  went to stable.
+- **Against:** it fixes no crash. It enables existing features on one
+  model.
+- **Unresolved:** I did not test whether patch 2 alone was ever run
+  without patch 1. The code shows the two are independent.
+- **Stable rules:**
+  1. Correct and tested: PASS.
+  2. Real user issue (features missing on this hardware): PASS.
+  3. Importance: PASS under the quirk exception.
+  4. Small: PASS (+9 lines).
+  5. No new APIs: PASS.
+  6. Applies here: PASS.
+- **Exception category:** hardware quirk / DMI match addition to an
+  existing driver.
+
+### Verification
+- [Phase 1] Read the commit message with `git show 164de1f81266b`: tags
+  as listed, no Fixes:/Reported-by:.
+- [Phase 2] Read acer-wmi.c:400-500 and 640-730 in this tree:
+  `quirk_acer_nitro_an515_58 = {.predator_v4=1, .pwm=1}` exists, and
+  `set_quirks()` maps it to PLATFORM_PROFILE|HWMON|PWM.
+- [Phase 3] `git log -- acer-wmi.c` on HEAD and on origin/master:
+  40901719bd28a, 4b11f2336e23d and caf8342512c30 are present;
+  4bee415640e9f, 9319f8ff83941 and d92df6048d227 are absent and not
+  needed.
+- [Phase 3] `git describe --contains 164de1f81266b` gives platform-
+  drivers-x86-v7.4-1~11.
+- [Phase 4] `b4 dig -a` found a single v1 2-patch series. The saved
+  thread mbox has the cover letter (tested on 7.0) and Ilpo's applied
+  note. No NAKs.
+- [Phase 4] Read d92df6048d227: it only changes how key_num 0x4 is
+  handled in `acer_wmi_notify()`, so it is independent of this patch.
+- [Phase 4] The stable-queue releases contain the AN515-58 quirk
+  addition (6.12.14, 6.13.3).
+- [Phase 6] `git apply --check` passes (Hunk #1 at offset -28).
+- UNVERIFIED: runtime behaviour on the AN16-41 with this exact 7.3.y
+  tree. The tester's results on 7.0 cover the same code paths.
+
+This is a small, maintainer-reviewed DMI quirk for an existing driver.
+It makes an existing feature set work on a specific laptop and applies
+cleanly here, which puts it in the standard quirk exception for stable.
+
+**YES**
+
+ drivers/platform/x86/acer-wmi.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
+index 61ae622c93d94..5b5fdc939d9cc 100644
+--- a/drivers/platform/x86/acer-wmi.c
++++ b/drivers/platform/x86/acer-wmi.c
+@@ -653,6 +653,15 @@ static const struct dmi_system_id acer_quirks[] __initconst = {
+ 		},
+ 		.driver_data = &quirk_acer_travelmate_2490,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "Acer Nitro AN16-41",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN16-41"),
++		},
++		.driver_data = &quirk_acer_nitro_an515_58,
++	},
+ 	{
+ 		.callback = dmi_matched,
+ 		.ident = "Acer Nitro AN515-58",
 -- 
 2.53.0
 
