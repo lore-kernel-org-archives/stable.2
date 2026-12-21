@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874859;
-	b=5O1OaYPyoGhxCy07f+vePH2VZauPHFXMWwqR2wT9udNSg6XqVkjy6gExL81pkzoR34u7
-	 fVkS9C4OuC2xYBtkwHoENyekAXbI/BqfoBg7Uf80QltqdmKQ/3p4ut/XHIctVYHGxIsws
-	 xgIO2+AGNRbvVQULfr36MTpT33WIL0umf78rSJbxcGzWovHUdUTV3qDHeVEp8kmRV+QNk
-	 o6zNKJ9J/mzMjlWHpYqtst91hqit6o5LuM3Jb7sMHn64au/yED2wFdzbaFTf1QmQsqpRL
-	 ztPaaYH+EEGbVdknbU4778QU6ZjlTPdT4JqnGuL8MM6JYfD18rSfvks7+SCltg8D0/g==
+	t=1797874855;
+	b=UJScus91WTm+g5dHhekEsDkiRhr5J/HRdtjQASYx+NWB5KxD/K9u1v8gGf5OS/ndzsGX
+	 8ha2G2f8v0VOcnqYDeyPkO+ZGGPdeLf1k0CIgPB26m0Rh0b2vNggAT2er2b6pNGJlGlGW
+	 GlqYQQiB3ebqrpbJCj2FhQixqhlLhbFVT6Qca5IqADjDdif49ojimy2Qk1OKvaduEH4oK
+	 2N6Sgle0y4s4JChFeufO0WlVQTUyozJ8c6a/ZBAnKNc0VkQ1iAtyOVaJEmGfZmc+P1FBF
+	 sipfX9iRy4PbH2+XJbdqrcnMQPvzIvoLl78pehl2JeqZz1mgtkQV+7nXyY2wKlLbTqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874855;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=2hgM7xZ6klXlr53CBBExwWBs1hYPJVEdzgSAg95fio4=;
-	b=JUeaiR18OFDZuHyxop6GLeEeAfi9ecRoivHID76CgzgMAspog1o+xUWjK2eQyrMGvCmk
-	 K0KUymNwmVacKlAwHxm3AYY2Qgk750J0D7qnAikiwoJ7xjq/XKIDrJLWoNd92AB0+U9AC
-	 DM04rC5QWiNTVzkEH7i2RCturbzM+HzvhjTkOnOfp0Z4rL290XfPxvhjJj/0se/Nqmfg3
-	 MgI9haMbJqnWLRFB4DKypBckWSUY3gqagLmibNtkCtvlwgOdf5r+0EQZ8G57IRMqyuLTo
-	 T5eVJhHHt8eCx26GSqx3lWKwAlMaF/psqSCfo0HjoXQWafUQcs18ZOzqYp7rdgHemhg==
+	bh=hnbCQrn0HBHgVv5nUjYXY8GLPuTAtLGG3Yq8NDB+6Bs=;
+	b=R7bujCVz5uAF9T9rUkjaM1NCht4H3xVMgmNVim1LddAqLvhoZ5QlmhsjirJNwJ0oLoQP
+	 rT2F12Z36aSwzZdhvW84uM4fDQmpyxMpnfPYxr5iY1WgFFopnDir7oSA3iwsIC9zrnm9w
+	 tLBL/wEv14Q9ugudHJjVEtppJHz69YXl32h4o9wECQV7QiGRDBu4osUdMlcXPFYb8ZVvN
+	 Es7sHjXJscfew1RdwcBXY8OXBYfuw+FOW67m1MZvE3918MhQDYSQZpmJ28h0wwY24wdYd
+	 2O3Iw94MRjxQIoQaRPntDrX3caemwfytqDVOavAtCt/mR7ARFsl8bDiIKz4NMOQofAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4uqN60S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FArYCddc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FC960BE4E0;
-	Mon, 21 Dec 2026 17:40:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEA560BE4DA;
+	Mon, 21 Dec 2026 17:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4uqN60S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830371F008B4;
-	Mon, 21 Dec 2026 17:40:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FArYCddc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7E781F000DA;
+	Mon, 21 Dec 2026 17:40:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874859;
-	bh=2hgM7xZ6klXlr53CBBExwWBs1hYPJVEdzgSAg95fio4=;
+	s=k20260515; t=1797874855;
+	bh=hnbCQrn0HBHgVv5nUjYXY8GLPuTAtLGG3Yq8NDB+6Bs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l4uqN60SV+J0NL97Up7L5aP7re38qH4JuSXmkXKyvDAOsXi5THCkb5ivKI0FlJVtH
-	 ovFaOpIf8tzt7lF4mtEixm0Oa6EytwBp5hkN7t9i0j/q+eK3Sg+LJ1Vf+GktUOffFy
-	 r02xhCKOfhdHru5VeyNqE7qIORbIGjW0/SWVKAhzvJb61xJvz7UYTTn1CN8HJvemzh
-	 30cQMyl4DdozqbYVC1nOt1iZjcT23ZhSoPWkOLhYiHglBgbmKVY1zlw+HXkCZPOn8p
-	 FPTeMgWnQA7CgO+2+MoVchUgAibN2l+3gmIFxSTdtZCbXvzTB8aSfu/yY9JV0Pc+u7
-	 yoA+HWVSLci0w==
+	b=FArYCddcY9S/DiqCOg+w7QzptaYrlMfCXoluIR1q80+mAfNQnSz+SdqPDxQxRbN04
+	 /go89/jkEXA9O3GB0ePvrQdpECaqpSEHEw3VjPB+K47bZ3LIRmrB3yESBfaS4Fwuq7
+	 0bbHEv+fKLNXZqxsZM2hFZNvat/pt0661AKQLOxPZHg1K1UWhFoRSy6y6jkoo8SiNd
+	 07h3U5hJFLdjVQ8dudj1mhRjcInWIRnmQzK8awHnxgp5cBJo7Rp7P7URUZaBreXYzJ
+	 8LixfV4pkFqvuVu0RHzEEJ3IWRpjudSYsjO2C/SAOW4sHeUpZfh3w8ZxBoBynR4RmQ
+	 WTOrPxKOZYdKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Jens Axboe <axboe@kernel.dk>,
+Cc: Avraham Stern <avraham.stern@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-block@vger.kernel.org,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] null_blk: reset cache state before device setup
-Date: Mon, 21 Dec 2026 12:03:37 -0500
-Message-ID: <20261221171316.1184659-902-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: mld: config TLC only after attaching station to a link
+Date: Mon, 21 Dec 2026 12:03:35 -0500
+Message-ID: <20261221171316.1184659-900-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,307 +76,300 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
+From: Avraham Stern <avraham.stern@intel.com>
 
-[ Upstream commit 5a4236bf22622c291a96c139bfe54117f4cf1af6 ]
+[ Upstream commit 0a0e3d4923e03f0acb058b8839835f316265c09d ]
 
-The CACHE flag belongs to nullb_device, which outlives each powered-on
-nullb instance. Power-off discards the runtime cache but leaves the flag
-set. If cache_size changes from 1 to 0 before the next power-on, the
-queue advertises write-through while new page writes still go into the
-cache tree. A completed write can then disappear at the next power-off.
+When a NAN link is activated, the TLC config command was sent for all
+the NAN stations. The TLC config was sent on all phys used by NAN.
+However, when a new NAN channel is added when there is already a NAN
+station (e.g. during schedule update), the station is not yet
+attached to the link of this phy (until the new schedule is
+applied by firmware). Sending a TLC command for the station on the
+new phy at this stage results in an assert because in firmware the
+station is not yet attached with the phy of this channel.
+Fix it by sending the TLC command only after configuring the station
+for the new phy.
 
-Clear CACHE before creating the new instance. The existing cache_size
-setup sets it again when the new instance needs a cache.
-
-Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Link: https://patch.msgid.link/20261025161133.59344-1-pocj8ur4in@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Avraham Stern <avraham.stern@intel.com>
+Link: https://patch.msgid.link/20260921233730.24cefdd72e7d.Ib32c29716c805531f881c61d13931f5b3d7084a9@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5a4236bf2262` to the checked-out v7.3.6 tree.** A memory-
-backed `null_blk` device can acknowledge a write while advertising
-write-through, then lose that write at its next configfs power-off. The
-author demonstrated the loss before the fix and verified that all 4 KiB
-survived afterward. The local driver matches the upstream preimage byte
-for byte. The one-line patch applies cleanly and the patched source
-compiles against this checkout. [Original submission and test results](h
-ttps://lore.kernel.org/all/20261025161133.59344-1-pocj8ur4in@gmail.com/)
+# Should "wifi: iwlwifi: mld: config TLC only after attaching station to
+a link" go to the local v7.3.6 tree?
 
-### Phase 1 — Commit message
+**Short answer: yes.** It is a 5-line-added, 13-line-removed fix in one
+file. It stops the iwlwifi firmware from asserting, which forces a
+device restart, when a NAN schedule update adds a channel while a NAN
+data peer exists. The code it fixes has been in the tree since v7.2-rc1,
+and the patch applies cleanly to v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `null_blk`. Action `reset`. Reinitialize the
-cache-active flag before setting up each powered-on device instance. |
-| 1.2 Tags | `Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>` ·
-`Reviewed-by: Christoph Hellwig <hch@lst.de>` · `Link:
-https://patch.msgid.link/20261025161133.59344-1-pocj8ur4in@gmail.com` ·
-`Signed-off-by: Jens Axboe <axboe@kernel.dk>`. These are all the
-trailers. The author’s test results appear below the separator in the
-submission. |
-| 1.3 Body | The configfs device retains its flags across power cycles.
-After `cache_size` changes from 1 to 0, queue setup advertises write-
-through, but the stale flag still directs new page writes into volatile
-cache storage. Power-off discards those pages. The body names no
-affected release. |
-| 1.4 Hidden fix | The subject describes initialization, but the body
-explicitly identifies the user-visible failure: loss of a completed
-write. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **Step 1.1 Record:** Subsystem is `wifi: iwlwifi: mld:` (the Intel Wi-
+  Fi driver, newer firmware API). The verb is "config … only after",
+  which is an ordering fix. The stated intent is to send the rate-
+  control (TLC) config for a NAN station only after the firmware has
+  attached that station to the new link/PHY.
+- **Step 1.2 Record:**
+  - Author: Avraham Stern (Intel). Signed-off-by Miri Korenblit, the
+    iwlwifi maintainer in MAINTAINERS.
+  - Link: patch.msgid.link/20260921233730.24cefdd72e7d…
+  - There are no Fixes:, Reported-by:, Tested-by: or Reviewed-by: tags,
+    and no Cc: stable.
+- **Step 1.3 Record:**
+  - When a NAN link is activated, TLC config was sent for every NAN
+    data-path (NDI) peer, on every NAN PHY.
+  - If a new NAN channel is added while a NAN station already exists
+    (for example during a schedule update), the station is not yet
+    attached to the new link in the firmware.
+  - The TLC command then makes the firmware assert.
+  - The symptom is a firmware crash followed by device recovery. No
+    kernel version is named.
+- **Step 1.4 Record:** This is an open bug fix. The message names the
+  firmware assert explicitly.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/block/null_blk/main.c`, **+1/−0**.
-One hunk in `null_add_dev()`. |
-| 2.2 Before and after | Previously, successful configuration validation
-led straight to runtime allocation, preserving any old CACHE bit. The
-added `clear_bit()` resets it before allocation. Existing setup sets it
-again when the validated `cache_size` is positive. |
-| 2.3 Mechanism | This is a device-lifetime logic bug. Queue limits are
-constructed afresh at power-on, while `null_cache_active()` reads a flag
-on the longer-lived `nullb_device`. The fix makes both decisions reflect
-the current configuration. |
-| 2.4 Quality | The change runs during setup, before disk registration.
-Both callers hold the configuration mutex. It changes one bit, adds no
-lock or allocation, and leaves the positive-cache-size setup intact.
-Regression risk is very low. [Local setup code](/home/sasha/linux-
-cve/drivers/block/null_blk/main.c:1964) |
+## Phase 2: The diff
 
-### Phase 3 — Git history
+- **Step 2.1 Record:** One file, `mld/nan.c`, +5/−13.
+  - `iwl_mld_nan_link_set_active()` loses the TLC loop and a stale TODO
+    comment.
+  - `iwl_mld_nan_vif_cfg_changed()` gains a conditional
+    `iwl_mld_config_tlc()` call.
+  - Scope: a surgical change in one file.
+- **Step 2.2 Record:**
+  - **Before:** in `set_active(true)`, which runs right after
+    `iwl_mld_nan_link_add()` and before the station update, TLC config
+    was sent for every NDI peer.
+  - **After:** TLC config is sent inside the existing `for_each_station`
+    loop, right after `iwl_mld_add_modify_sta_cmd()`. That call updates
+    the station's `link_mask` to include the new link. It is gated on
+    `added_links`, which is the same condition as before.
+- **Step 2.3 Record:** This is a logic/ordering bug against the firmware
+  protocol.
+  - `iwl_mld_get_nan_link_mask()` in `sta.c` builds the station's link
+    mask from all valid NAN links. `_iwl_mld_config_tlc_nan` in `tlc.c`
+    walks the same valid links that have a chanctx.
+  - So before the fix, TLC went out for the new link's PHY before
+    STA_CONFIG had attached the station to that link. That is exactly
+    the firmware assert the commit describes.
+- **Step 2.4 Record:** The fix is obviously correct.
+  - It only reorders an existing call to after the station is attached.
+  - The removed links already have `fw_id` set to invalid at that point,
+    so `for_each_mld_nan_valid_link` skips them.
+  - It adds no new locking and no new APIs, and only NAN code paths are
+    affected. Regression risk is very low.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `deb78b419dfda` introduced cache
-emulation in v4.14, including the persistent bit. At that point, the
-configured flag still blocked changes to `cache_size` after first power-
-on. `00a8cdb84fcb6`, first present in the v4.19 development cycle,
-cleared that flag at power-off and made the reported reconfiguration
-possible. Both commits are ancestors of local `HEAD`. |
-| 3.2 Fixes tag | No `Fixes:` trailer to follow. Inspection of both
-historical implementations independently established when the reported
-path became reachable. |
-| 3.3 File history | `1122c0c1cc71f` moved queue cache capabilities into
-queue limits. More recent `4e1f23f9c33c1` serialized configfs updates
-with setup. Serialization still allows the offline configuration change.
-The cache reset is standalone. |
-| 3.4 Author | The path-limited author search found this candidate as
-Baek Kyu, Kim’s only `drivers/block/` commit through the candidate
-revision. `MAINTAINERS` lists signatory Jens Axboe as the block-layer
-maintainer. |
-| 3.5 Prerequisites | The patch references no prerequisite. The local
-tree already has the flag, bit operations, validation, and conditional
-setup it uses. The identical preimage and clean application confirm that
-no preparatory change is needed. |
+## Phase 3: Git history
 
-### Phase 4 — Mailing list
+- **Step 3.1 Record:** `git blame` shows the TLC loop in `set_active`
+  came from bc2f28ead224 ("add TLC support for NAN stations"), which
+  landed in v7.2-rc1 (`describe --contains`: `v7.2-rc1~143^2~…`). The
+  link management (ef9d9c1c1609) and NAN interface support
+  (6e373b916a60) also landed in v7.2-rc1.
+- **Step 3.2 Record:** There is no Fixes: tag. The effective culprit is
+  bc2f28ead224, which is in this tree.
+- **Step 3.3 Record:** In linux-next, the later commits to `nan.c` are
+  c4286559de5a ("don't use bss_conf in NAN") and 1fd7d9295494 ("remove
+  NAN keys…"). Neither touches these hunks and neither is a
+  prerequisite. The fix stands alone.
+- **Step 3.4 Record:** The author is a regular iwlwifi contributor,
+  including 6f55c4f3ca2b (deferred NAN schedule). The patch was applied
+  by the iwlwifi maintainer.
+- **Step 3.5 Record:** There are no dependencies. `git apply --check`
+  passes on v7.3.6.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID and
-found one revision, v1. The three-message thread contains the
-submission, Hellwig’s review, and Axboe’s upstream application reply. It
-contains no requested change, objection, or stable nomination. [Patch th
-read](https://lore.kernel.org/all/20261025161133.59344-1-
-pocj8ur4in@gmail.com/T/) |
-| 4.2 Review | `b4 dig -w` identified Jens Axboe, `linux-block`, and
-`linux-kernel` among the original recipients. Christoph Hellwig supplied
-the review in a reply.
-[Review](https://lore.kernel.org/all/aumyOhGLn5uosCbL@infradead.org/) |
-| 4.3 Report and test | The author tested a 4 KiB direct write to a new
-page on ARM64 QEMU/KVM. Immediate readback succeeded on both kernels,
-and both queues advertised write-through. After a simulated power cycle,
-the baseline lost the pattern and the patched kernel retained all 4 KiB.
-This verifies one tester’s observation. Wider incidence is unknown.
-[Author’s test report](https://lore.kernel.org/all/20261025161133.59344-
-1-pocj8ur4in@gmail.com/) |
-| 4.4 Related work | The cache patch was submitted individually. A later
-patch for `NULLB_DEV_FL_THROTTLED` cites the cache reset as its
-precedent and changes a different bit. It is not a prerequisite.
-[Throttling patch](https://lore.kernel.org/all/20261105014245.436826-1-
-mc@raidlab.org/) |
-| 4.5 Stable discussion | The stable archive returned no exact-subject
-match. A broader search found a release diff. Neither search surfaced a
-nomination, objection, or technical reason to withhold this fix. |
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- **Step 4.1 Record:** `b4 dig -a` finds only v1. It is patch 03/15 of
+  "[PATCH iwlwifi-next 00/15] wifi: iwlwifi: updates - 2026-09-21". The
+  saved thread has 16 messages: the cover letter plus 15 patches, with
+  no replies, no NAKs and no stable nomination.
+- **Step 4.2 Record:** The series was sent by the maintainer, Miri
+  Korenblit, to the iwlwifi-next tree.
+- **Step 4.3 Record:** There is no external bug report. Intel found the
+  assert internally.
+- **Step 4.4 Record:** The other patches in the series are unrelated.
+  This one is independent.
+- **Step 4.5 Record:** The `lei` lore search returned nothing. Stable-
+  list history is unverified.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `null_add_dev()` is the only function changed.
-|
-| 5.2 Callers | `nullb_device_power_store()` calls it during configfs
-power-on. `null_create_dev()` calls it when `null_init()` creates
-default devices. The configfs caller reuses the device object across
-power cycles. |
-| 5.3 Callees | `null_add_dev()` validates the configuration, allocates
-the runtime instance, sets up queues and tags, passes the resulting
-limits to `blk_mq_alloc_disk()`, and registers the disk with
-`add_disk()`. The fix precedes all allocation and registration. |
-| 5.4 Reachability | An ordinary non-zoned write reaches
-`null_queue_rq()` → `null_handle_cmd()` → `null_process_cmd()` →
-`null_handle_memory_backed()` → `null_handle_data_transfer()` →
-`null_transfer()` → `copy_to_nullb()`. For a new page without FUA, the
-stale bit makes `null_insert_page()` insert into `dev->cache`. The copy
-can return `BLK_STS_OK`. At power-off, `null_del_dev()` frees the cache
-tree, while the backing-data tree survives until device release. [Write
-path](/home/sasha/linux-cve/drivers/block/null_blk/main.c:1150) ·
-[Power-off teardown](/home/sasha/linux-
-cve/drivers/block/null_blk/main.c:1766) |
-| 5.5 Similar patterns | Local setup also conditionally sets THROTTLED
-from `mbps`. The separate follow-up confirms the analogous lifetime
-issue. Its failure mode is independent of the cache data loss assessed
-here. |
+## Phase 5: Code semantics
 
-### Phase 6 — Local applicability
+- **Step 5.1 Record:** The functions involved are
+  `iwl_mld_nan_link_set_active`, `iwl_mld_nan_vif_cfg_changed` and
+  `iwl_mld_config_tlc`.
+- **Step 5.2 Record:** `iwl_mld_nan_vif_cfg_changed` runs when mac80211
+  reports `BSS_CHANGED_NAN_LOCAL_SCHED`, which happens when userspace
+  changes the NAN local schedule. `set_active(true)` is called from it
+  for every newly added link.
+- **Step 5.3 Record:** `iwl_mld_config_tlc` leads to
+  `_iwl_mld_config_tlc_nan`, which sends TLC_MNG_CONFIG once per valid
+  NAN link chanctx.
+- **Step 5.4 Record:** The bug is reachable from userspace through NAN
+  schedule configuration on hardware with firmware that supports NAN.
+  `iwl_mld_nan_supported()` checks the firmware capability TLVs and
+  command versions.
+- **Step 5.5 Record:** The only other `iwl_mld_config_tlc` call in
+  `nan.c` (around line 952) is a different path, which the patch leaves
+  alone.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` reports **v7.3.6** at
-`1a0388846138`. The local driver sets CACHE for positive `cache_size`,
-reads it on writes and teardown, and never clears it at setup or power-
-off. |
-| 6.2 Backport difficulty | **Clean apply.** Local `HEAD`, the working
-file, and the candidate’s parent all have driver blob `6beb1f5b71acc`.
-Both working-tree and index `git apply --check` passed. A patched
-temporary copy matched upstream blob `ec0d7ba4d9387` and compiled to an
-x86-64 object using this checkout’s prepared Kbuild configuration. |
-| 6.3 Equivalent fix | File history and inspection of the flag accesses
-found no equivalent correction. The existing mutex prevents concurrent
-reconfiguration but cannot correct a stale bit across two successive,
-serialized power cycles. |
+## Phase 6: The local tree
 
-### Phase 7 — Subsystem
+- **Step 6.1 Record:** The local tree is v7.3.6. The exact buggy code is
+  at `drivers/net/wireless/intel/iwlwifi/mld/nan.c:585-592`.
+- **Step 6.2 Record:** It applies cleanly.
+- **Step 6.3 Record:** Since v7.3 the only iwlwifi/mld change in this
+  tree is 13107a8c842e ("include VI packets in low latency detection"),
+  which is unrelated. No other fix for this bug is present.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this assessment.
-`CONFIG_BLK_DEV_NULL_BLK` enables a test block driver and selects
-configfs. The affected storage is the emulated device’s memory backing.
-[Driver Kconfig](/home/sasha/linux-cve/drivers/block/null_blk/Kconfig:6)
-|
-| 7.2 Activity | The latest 20 driver commits in this checkout include
-work on configfs serialization, device power-off, queue setup, and
-zoned-device handling. The driver has recent maintenance activity. |
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **Step 7.1 Record:** This is a wireless driver, IMPORTANT tier. Intel
+  Wi-Fi is very common, but the NAN data path is a new, niche feature.
+- **Step 7.2 Record:** NAN support in iwlwifi/mld is under very active
+  development.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of memory-backed configfs `null_blk` devices
-who disable a previously enabled cache. The driver documents zero as the
-default cache size. [Driver documentation](/home/sasha/linux-
-cve/Documentation/block/null_blk.rst:75) |
-| 8.2 Trigger | The same configured device must be powered down,
-switched from a positive cache size to zero, and powered up again. A new
-non-FUA page write can then be lost at a subsequent power-off. This
-requires no timing race. The power and cache-size attributes are owner-
-writable and root-owned by default, so ordinary block-device write
-access alone cannot initiate the configuration sequence. |
-| 8.3 Severity | **CRITICAL for data integrity on the affected emulated
-device.** A successful write and immediate readback can both conceal the
-loss until the next power cycle. The author observed this directly. |
-| 8.4 Balance | **High benefit for affected users, very low regression
-risk.** One setup-time bit reset restores the advertised write-through
-behavior and preserves the existing cache-enabled path. The trigger
-limits exposure, while the consequence justifies the backport. |
+## Phase 8: Impact and risk
 
-### Phase 9 — Synthesis
+- **Step 8.1 Record:** Only iwlwifi/mld users who run NAN with NAN data
+  peers, on firmware that advertises NAN, are affected.
+- **Step 8.2 Record:**
+  - **Trigger:** a NAN schedule update that adds a channel while an NDI
+    peer exists. That is a normal operation, not an error path.
+  - **Who can trigger it:** it needs NAN control privileges in
+    userspace.
+- **Step 8.3 Record:** The firmware asserts, which forces a firmware
+  dump and NIC restart and drops every Wi-Fi connection on the device.
+  Severity is MEDIUM-HIGH, a device-level crash.
+- **Step 8.4 Record:** The benefit is moderate, and the risk is very low
+  because the change only reorders a call on the NAN path. The trade-off
+  favours backporting.
 
-**9.1 Record:** The evidence for backporting is the observed loss of
-acknowledged data, the matching local code path, successful before-and-
-after testing, independent review, and an exact one-line backport. The
-limiting factor is the narrow population using this test-driver
-configuration. I compiled the patched source locally. The runtime result
-is the author’s, and the number of affected users is unverified.
+## Phase 9: Synthesis
 
-**9.2 Record:** The six requested stable criteria all pass. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+**Step 9.1 Record:**
+- **For:**
+  - It fixes a firmware assert in a normal operation.
+  - The buggy code is in v7.3.6.
+  - It is tiny and self-contained, applies cleanly, and went in through
+    the maintainer.
+- **Against:**
+  - NAN data is a new and niche feature.
+  - It was sent to -next rather than -fixes.
+  - Nobody has tested it on stable.
+- **Unresolved:**
+  - How many shipping firmware builds actually enable NAN.
+  - Whether anyone discussed it on the stable list.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The bit is initialized before
-use and set again when needed. The author’s power-cycle test
-distinguished baseline from fixed behavior. |
-| Real user-visible bug | PASS | A direct write succeeded and its
-contents subsequently disappeared. |
-| Important failure | PASS | Silent loss of acknowledged data under an
-advertised write-through policy. |
-| Small and contained | PASS | One insertion in one driver setup
-function. |
-| No new feature or API | PASS | Uses an existing internal flag and
-changes no interface. |
-| Applies to this tree | PASS | Identical preimage, successful dry runs,
-matching postimage, and successful object compilation. |
+**Step 9.2 Record:** Stable rules checklist.
 
-**9.3 Record:** No exception is needed. The patch qualifies under the
-ordinary data-integrity criterion.
+| # | Rule | Result | Evidence |
+|---|------|--------|----------|
+| 1 | Obviously correct | PASS | The order now matches what the firmware
+requires |
+| 2 | Real bug | PASS | The firmware asserts, per the author |
+| 3 | Important | PASS | Firmware crash and device restart |
+| 4 | Small | PASS | +5/−13 in one file |
+| 5 | No features | PASS | No new code paths |
+| 6 | Applies to the local tree | PASS | `git apply --check` is clean |
 
-**9.4 Record:** Backport the upstream change as written to v7.3.6.
+**Step 9.3 Record:** No exception category applies. It is a plain bug
+fix.
 
-### Verification
+**Step 9.4 Record:** This is a fix for a firmware assert in a code path
+that ships in this tree, with very low risk. The verdict is YES.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit by exact subject on `origin/master` after local
-`master` returned no match. `git show` confirmed its identity, full
-body, authorship, and four trailers. |
-| 2 | Compared the supplied blob IDs and inspected the commit diff,
-numstat, and whitespace check. Confirmed one added `clear_bit()` and no
-other edits. |
-| 3 | Ran line-limited blame on cache setup, cache lookup, teardown, and
-power-off. Inspected the historical source and the `00a8cdb84fcb6` diff.
-`merge-base --is-ancestor` checks bounded both introductions by release
-and confirmed both ancestors of `HEAD`. Path-limited file, author, and
-function-history searches established the surrounding changes. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all three messages.
-Direct browser opens failed, and one raw `linux-block` URL returned 403.
-The `b4` mbox and the working lore `/all/` raw endpoint supplied the
-original test and review. Searched the general and stable archives and
-inspected the related throttling patch and broader search hits. |
-| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
-both setup callers, ordinary write completion, page insertion, power-off
-teardown, and final device release. Checked `queue_wc_show()` and
-`blk_queue_write_cache()` to verify the write-through advertisement. |
-| 6 | Checked the Git tag, `HEAD`, Makefile version, file hashes, flag
-references, clean application to worktree and index, and the patched
-temporary object build. **Unverified locally:** runtime power-cycle
-behavior on a booted v7.3.6 kernel. |
-| 7 | Read `MAINTAINERS`, the driver Kconfig and documentation, and the
-most recent 20 driver-directory commits. An initial documentation-path
-lookup missed; the relevant documentation is
-`Documentation/block/null_blk.rst`. |
-| 8 | Checked configfs attribute permissions and default ownership,
-cache-size validation, the new-page write path, and the separate
-teardown of cache and backing data. Cross-checked the failure against
-the author’s test. Deployment frequency remains unknown. |
-| 9 | Compared the verified behavior, diff scope, test evidence, and
-local application results against `Documentation/process/stable-kernel-
-rules.rst`. |
+## Verification
+
+- [Phase 1] Read the upstream commit 0a0e3d4923e0 in linux-next/master.
+  Tags are only author/maintainer SoBs and a Link:.
+- [Phase 2] Read the local `nan.c:573-610` and `:670-880`. The diff
+  context matches exactly.
+- [Phase 2] Read `tlc.c:640-720`. NAN TLC walks all valid NAN links that
+  have a chanctx.
+- [Phase 2] Read `sta.c:448-502`. The NAN station `link_mask` is built
+  from valid NAN links and is only updated by
+  `iwl_mld_add_modify_sta_cmd`.
+- [Phase 3] `git blame`: the TLC loop comes from bc2f28ead224, which
+  `describe --contains` places in v7.2-rc1.
+- [Phase 3] `git log 0a0e3d4923e0..linux-next/master -- nan.c tlc.c`: no
+  follow-up fix references this commit.
+- [Phase 3] `merge-base --is-ancestor`: the fix is not in HEAD.
+- [Phase 4] `b4 dig -a`: v1 only, patch 03/15 of the iwlwifi-next
+  series.
+- [Phase 4] `b4 dig -m`: 16 messages, no replies.
+- [Phase 5] `mac80211.c:371`: NAN is enabled only when
+  `iwl_mld_nan_supported()` (`nan.c:19`) finds the firmware
+  capabilities.
+- [Phase 6] `git describe HEAD` gives v7.3.6.
+- [Phase 6] `git apply --check` succeeds.
+- [Phase 6] `git log v7.3..HEAD -- mld/` shows one unrelated change.
+- [Phase 7] MAINTAINERS lists Miri Korenblit as iwlwifi maintainer.
+- UNVERIFIED: the lore/stable search (`lei q`) returned nothing.
+- UNVERIFIED: whether public linux-firmware releases enable NAN, which
+  decides how many users are exposed.
+- UNVERIFIED: the firmware-assert symptom rests on the author's
+  description. I did not reproduce it.
 
 **YES**
 
- drivers/block/null_blk/main.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/wireless/intel/iwlwifi/mld/nan.c | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
-index 6beb1f5b71acc..ec0d7ba4d9387 100644
---- a/drivers/block/null_blk/main.c
-+++ b/drivers/block/null_blk/main.c
-@@ -1976,6 +1976,7 @@ static int null_add_dev(struct nullb_device *dev)
- 	rv = null_validate_conf(dev);
- 	if (rv)
- 		return rv;
-+	clear_bit(NULLB_DEV_FL_CACHE, &dev->flags);
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/nan.c b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
+index dbe7a54a38b71..8853fcb2b4ecd 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/nan.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
+@@ -576,21 +576,11 @@ static int iwl_mld_nan_link_set_active(struct iwl_mld *mld,
+ 				       bool active)
+ {
+ 	struct iwl_link_config_cmd cmd;
+-	struct ieee80211_sta *sta;
+ 	int ret;
  
- 	nullb = kzalloc_node(sizeof(*nullb), GFP_KERNEL, dev->home_node);
- 	if (!nullb) {
+ 	if (nan_link->active == active)
+ 		return 0;
+ 
+-	if (active) {
+-		for_each_station(sta, mld->hw) {
+-			struct iwl_mld_sta *mld_sta = iwl_mld_sta_from_mac80211(sta);
+-
+-			if (mld_sta->sta_type == STATION_TYPE_NAN_PEER_NDI)
+-				iwl_mld_config_tlc(mld, mld_sta->vif, sta);
+-		}
+-	}
+-
+ 	nan_link->active = active;
+ 
+ 	iwl_mld_nan_link_prep_cmd(mld, nan_link, &cmd,
+@@ -602,10 +592,8 @@ static int iwl_mld_nan_link_set_active(struct iwl_mld *mld,
+ 		return ret;
+ 	}
+ 
+-	if (!active) {
++	if (!active)
+ 		nan_link->chanctx = NULL;
+-		/* TODO: when FW is ready, Update phy in TLC to invalid after */
+-	}
+ 
+ 	return 0;
+ }
+@@ -847,6 +835,10 @@ void iwl_mld_nan_vif_cfg_changed(struct iwl_mld *mld,
+ 			if (mld_sta->sta_type == STATION_TYPE_NAN_PEER_NMI ||
+ 			    mld_sta->sta_type == STATION_TYPE_NAN_PEER_NDI)
+ 				iwl_mld_add_modify_sta_cmd(mld, &sta->deflink);
++
++			if (added_links &&
++			    mld_sta->sta_type == STATION_TYPE_NAN_PEER_NDI)
++				iwl_mld_config_tlc(mld, mld_sta->vif, sta);
+ 		}
+ 
+ 		/*
 -- 
 2.53.0
 
