@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874302;
-	b=y2qJvF+uniAyidgx7de4PR/ZyM0vMYsiAANyuxV7CgXXnxJ8D9YSr/FimcKVPnh+lgj0
-	 mRImN2ur3wgnE8STIhhdU50FkOH9yAswVF4dJgHvwzyInVFUw3Z3c5PCPlecb7r0wMnJO
-	 kFRoOhyAxaleHZCQUV1lr3tnFobSop8RMIBm2M7Q37KUcA4GoHE+/Yr+g9nRUB93t7E3L
-	 O/zatoSuCOEQ+ZnnRmITWKTPbo2Kxkmd/ngYB5dtPg2t6zd05pFBeZud6uG2dCywgY92d
-	 BeqmV9ng8qGxEcO6hDtUIhsUIRNB4Ekk8bUkgYYcu/RgM5EDteijvYkxLTbPLj0xvOA==
+	t=1797874308;
+	b=x/E40cSgklz+mec7cvRTmEJFi178qB9ekDgS6gSru+FMhO8X9tZdeCo9wNVl8ZW42nEo
+	 ABuHryJS8j/clprcxKISUHcDYVfm+/lxPFmI+4xG4ik5REiZJglTcftRZlJcmq3bOKosF
+	 X4XCpSFxVhP3f64isafr8ciBa68RrjTFGTz9VxtBwgoR7+kD4q8vqA435gnQz62qKjZ1o
+	 XyC5BnqZzbl9EddaESBwlBB4coN3n700n8so91DCX+lx8TaSBqPaxBB4d0xDJTW3GGEUx
+	 kaLq8EAq4cJMPuf0W+QZpKUUTtXdxSHYJ/1L9IP3PmW05oXP64WoVkMPE5dg+DmezbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=V9sw3jyYO0BzprPYI2HhJwI1oKpdRwmU7f03gZLOPow=;
-	b=hKEuMkVxEd0SiIWRkvJbzuDJEBrEowfJ1o1vI3HUwqwTLawOd8tiL1KdfBJXigQprT3p
-	 0o3y+0bgf+OVho3ep9iJJmvm/2DOouvo/VEV2Pucu9V3RkwznabKjj4p/kAx/sHuv5PlM
-	 hmC6jXWaaUimvyQruK9tuvdsYXuCuqRpS7Rfm9EXz13RD9OEilia7gO9LdsEBHXvHcCE3
-	 6J6HMGF7+UTBcLNb9aYEDJLYnf4E6xDxdv8CwAD+iQgOzVLstufDPwwYuonHLPO99JQ5o
-	 ZuiOYWG/fRoJg8QkHvH/T4lFbiSUQ54VkX8Bp9/kRcFeGcGezYSMNxR6TUbJ9HtRUBw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
+	b=OZUzaIC8mqIcyLd6sBsz4DRhWq20905o73HWso3JNndJ8nIt3zNBkxIX/NAeXDHvAlbi
+	 ar4yw9QPfp2p5OmUFZsG/Zhae3RW/6geDmzUQEM2uYwtajosPKFOW6PaKzB4ukZctB5I/
+	 /VAQdWpM3MV2Ov8otHN3DMaK+mcpwr9MUZoTLq5SUt7lm7m6u0qj5qPelzkFKjBWyMFS7
+	 nQJYGJyDyHTXQYkgUf5cPdi8/WpuMyaPsDinNOHOpd7rQn3rXe44kg+sZ0waEpxg8+mA3
+	 MRa2mbIR5CgFiULaRIGI6OI3i/AkWN/+8jscVwYln/sOD5LMqvbA83aXp0TmEP5Xjlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdHLpByU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272B4606E10E;
-	Mon, 21 Dec 2026 17:31:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3455B606E10F;
+	Mon, 21 Dec 2026 17:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdHLpByU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C9141F000DA;
-	Mon, 21 Dec 2026 17:31:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E0A1F000D9;
+	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874302;
-	bh=V9sw3jyYO0BzprPYI2HhJwI1oKpdRwmU7f03gZLOPow=;
+	s=k20260515; t=1797874307;
+	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PdHLpByUs6svoXdmBYGTBdbeQuhoTAkpUNp1l4z4ngStiRLg1HaAThv92GQ1TziXI
-	 m4YepzZCpYS57Dn2xdBxMBdPetp4yaI7FkCqO+RO37wxIkIr8lcvO11MyMNHdVHUBl
-	 qC674eDYze9Af5GrT3C4ckEwOS1e+wbkGgQH926+Ej/GkqAaQ3DGuHDvuVUBexXTGT
-	 AzrWcD7BfAcPW3WslPQMoN8gC/kRWO8hjbzN3x8rOGUWM83ej/HgwppM0vzQKaoh/D
-	 Me7SMVa4FT2VfOCzDooXRvP/L4CXtY74cQSzZ+ypqshCSg1DIEJCx24VnsuhR+AxXn
-	 af1nTp+28FkPw==
+	b=jMT8CmhRtJXbeiZInvKUqjM12cKCnHghN6TUc2WKOxOSFfLipNql6JKa2d3WKIZRx
+	 e33zIA5PKgayUnwdJcKfymMeXScjA/brCLy+jModhjo098NhJq8tFnbRh5kSxw/kXX
+	 uF9EYWATq74YivWpCXmU3oFuE8EqhWC4QjF0ewoXdK/vPnpPfoAdsxiFEzv/SX0T0Q
+	 hdMhBcJH4zEykynRz0CjwL+gxJ2GSJwf11wW1KYydyCXOS0Mk/4LzeX9ejUfnW+lkI
+	 lj7UVhxa1sN72VuEKLCxWrTcHnnYpzQew0hvxsc65juXPrG/BGol5uuBqggx1C8xZP
+	 UpyLDT6qtpwuQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sandro Pischinger <kernel@sandropischinger.de>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Golla Nagendra <nagendra.golla@amd.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	michal.simek@xilinx.com,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add iface reset quirk for TASCAM US-16x08
-Date: Mon, 21 Dec 2026 11:58:24 -0500
-Message-ID: <20261221171316.1184659-589-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: zynqmp_dma: Fix stale kerneldoc comments
+Date: Mon, 21 Dec 2026 11:58:27 -0500
+Message-ID: <20261221171316.1184659-592-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,284 +69,350 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sandro Pischinger <kernel@sandropischinger.de>
+From: Golla Nagendra <nagendra.golla@amd.com>
 
-[ Upstream commit 293821f3c53eb89d1ee6a92925750164d04826be ]
+[ Upstream commit 67bb1c0e00cfd6988bad3c29491b753945431e8a ]
 
-When suspending and resuming the playback stream, audible
-glitching/chirping appears on the audio interface's output for several
-seconds.
+Correct kerneldoc comments that no longer matched the code.
 
-On playback stream resumption, I observed an increase in feedback rate
-up to 48,038Hz. This stabilized back to 48,000Hz after ~20s.
-
-This is mitigated by applying an interface reset on stream resumption,
-as introduced by John Keeping on the TASCAM Model 12.
-
-Link: https://lore.kernel.org/20221129130100.1257904-1-john@metanate.com
-
-Signed-off-by: Sandro Pischinger <kernel@sandropischinger.de>
-Link: https://patch.msgid.link/20261012124255.10485-1-kernel@sandropischinger.de
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260814045616.1661199-5-nagendra.golla@amd.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Analysis: ALSA: usb-audio: Add iface reset quirk for TASCAM US-16x08
-(upstream 293821f3c53eb), for the local v7.3.6 tree
+Backport `67bb1c0e00cf` to the checked-out **v7.3.6** tree under the
+documentation-fix exception. Its generated kernel-doc tells readers that
+runtime resume puts the device into low power and always succeeds. The
+local implementation enables two clocks and can return an error from
+either operation. The patch corrects that contract and the description
+of descriptor recycling. It applies cleanly, and I verified the
+corrected text with the local kernel-doc tool.
 
-This is a hardware quirk entry for a device the tree already supports.
-It applies cleanly and has a clear failure mode the user can hear. My
-answer is YES.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: finding |
+|---|---|
+| 1.1 Subject | `dmaengine: zynqmp_dma:` is the subsystem prefix. The
+verb is “Fix.” The stated intent is to bring stale kernel-doc into
+agreement with the driver. |
+| 1.2 Tags | `Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>` ·
+`Reviewed-by: Frank Li <Frank.Li@nxp.com>` · `Link:` to the [original su
+bmission](https://patch.msgid.link/20260814045616.1661199-5-
+nagendra.golla@amd.com) · `Signed-off-by: Vinod Koul
+<vkoul@kernel.org>`. These are all four trailers. |
+| 1.3 Body | The author identifies a mismatch between comments and code.
+The message gives no affected version, reporter, runtime symptom, trace,
+or reproduction procedure. |
+| 1.4 Hidden fix | The diff confirms the stated purpose. Every changed
+line is a comment or a blank line. |
 
-**1.1 Subject.** Record: subsystem `ALSA: usb-audio`; verb "Add"; it
-adds an interface-reset quirk for the TASCAM US-16x08 (USB ID
-0644:8047).
+### Phase 2 — Diff analysis
 
-**1.2 Tags.** Record:
-- `Link:` to John Keeping's 2022 Tascam Model 12 patch, which introduced
-  the flag.
-- Author's SoB: Sandro Pischinger.
-- `Link:` to the patch.msgid of the submission.
-- Maintainer SoB: Takashi Iwai.
-- There is no Reported-by, Tested-by, Fixes: or Cc: stable tag. The
-  missing Fixes:/Cc: stable is expected for this review and is not held
-  against it.
+| Step | Record: finding |
+|---|---|
+| 2.1 Inventory | One file, `drivers/dma/xilinx/zynqmp_dma.c`, with 6
+insertions and 7 deletions across five hunks. Four hunks edit kernel-doc
+and one removes a blank line. |
+| 2.2 Hunk behavior | **1.** Normalizes the `@idle` field markup and
+removes trailing punctuation. **2.** Describes
+`zynqmp_dma_free_descriptor()` as returning a descriptor to the free
+pool. **3.** Removes a blank line before
+`zynqmp_dma_chan_desc_cleanup()`. **4.** Specifies that
+`zynqmp_dma_chan_probe()` returns zero or a negative error. **5.**
+Corrects the operation, clock effect, and return contract of
+`zynqmp_dma_runtime_resume()`. |
+| 2.3 Mechanism | Two descriptions give materially wrong guidance. The
+descriptor helper moves the parent and its children onto `free_list` and
+increments `desc_free_cnt`. Runtime resume enables the main and APB
+clocks, propagates either enable error, and disables the main clock if
+APB enable fails. [Descriptor helper](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:442) · [Runtime
+resume](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1051) |
+| 2.4 Quality | The new descriptions agree with the local function
+bodies. Both source versions passed `scripts/kernel-doc -Wall -Werror`.
+Comparing the rendered output showed exactly the intended text
+corrections. This establishes a documentation benefit without claiming a
+build failure. |
 
-**1.3 Body.** Record:
-- Symptom: after the playback stream is paused and resumed, the output
-  glitches and chirps for several seconds.
-- The author measured the explicit-feedback rate climbing to 48,038 Hz
-  and taking about 20 s to settle back to 48,000 Hz.
-- Fix: force an interface reset when the stream restarts. This is the
-  same workaround as the Model 12.
+### Phase 3 — Git history
 
-**1.4 Hidden fix?** Record: it is not hidden. It is an openly stated
-hardware workaround for a misbehaving device.
+| Step | Record: finding |
+|---|---|
+| 3.1 Blame | `b0cc417c163719` introduced the driver, including the
+descriptor, `idle`, and probe wording, first released in v4.8.
+`64c6f7da8c2cab` introduced runtime PM with the incorrect resume
+description, first released in v4.16. Both are ancestors of local
+`HEAD`. |
+| 3.2 Fixes target | There is no `Fixes:` trailer to follow. Blame
+identified the origins independently. |
+| 3.3 File history | Local history includes PM rollback
+(`1af5e66d6bb2`), descriptor-allocation cleanup (`dd0d85dfcf77`), and
+probe/remove error handling (`c91df62a47c8`). The candidate was a
+separate documentation patch in the same upstream series. |
+| 3.4 Author | Golla Nagendra also authored those three driver fixes and
+the earlier `zynqmp_dma_remove()` documentation correction,
+`f7e89cba18a1`. Local `MAINTAINERS` names Vinod Koul as DMAengine
+maintainer and Frank Li as reviewer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:7700) |
+| 3.5 Prerequisites | The candidate introduces no symbol or API and
+names no prerequisite. All documented operations exist locally. The
+unmodified patch passes the local application check. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list research
 
-**2.1 Inventory.** Record: one file, `sound/usb/quirks.c`, +3 lines in
-`quirk_flags_table[]`. No functions change; it is a single table entry.
+| Step | Record: finding |
+|---|---|
+| 4.1 Submission and review | `b4 dig` found v1 patch 3/6 and v2 patch
+4/8. Both submissions and the commit have the same Git patch ID. Frank
+Li reviewed v1. The automated replies raised possible pre-existing
+issues in cleanup and PM code. Those reports are unverified here and do
+not describe effects of the comment edits. I found no objection to the
+wording or stable nomination in the retrieved discussion. [Frank Li’s
+review](https://lore.kernel.org/r/anStE5woQ3UWc08k@SMW015318) · [V2
+submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.2 Recipients | `b4 dig -w` identified Vinod Koul, Frank Li, and
+Michal Simek as recipients, along with the DMAengine, ARM kernel, and
+Linux kernel lists, AMD’s Git address, and the author. [Submission
+headers](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.3 Bug report | The commit link identifies the patch submission. It
+gives no independent user report, affected-user count, or runtime
+failure attributable to these comments. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.4 Series | The cover letter identifies patch 4 as the kernel-doc
+correction and describes the allocation, probe, and transfer fixes
+separately. Vinod Koul acknowledged the series. [Cover
+letter](https://lists.openwall.net/linux-kernel/2026/08/14/253) ·
+[Maintainer reply](https://lists.infradead.org/pipermail/linux-arm-
+kernel/2026-September/1168245.html) |
+| 4.5 Stable discussion | The retrieved review and indexed search
+yielded no stable-specific rationale for or against this change. Direct
+stable-archive queries failed, so the wider archive history is
+**unverified** and carries no weight in the verdict. |
 
-**2.2 Behaviour change.** `snd_usb_init_quirk_flags_table()`
-(quirks.c:2739) stops at the first entry that matches.
-- Before: 0644:8047 fell through to `VENDOR_FLG(0x0644, /* TEAC Corp. */
-  QUIRK_FLAG_CTL_MSG_DELAY | QUIRK_FLAG_IFACE_DELAY)`.
-- After: the new `DEVICE_FLG` entry matches first. It carries
-  `CTL_MSG_DELAY | IFACE_DELAY | FORCE_IFACE_RESET`.
-- So the two flags the device already had are kept. The only new
-  behaviour is `FORCE_IFACE_RESET`.
+### Phase 5 — Code semantics
 
-**2.3 Mechanism.** Record: hardware workaround (category h). In
-`snd_usb_endpoint_stop()` (endpoint.c:1711), the flag makes playback
-(OUT) endpoints set `ep->need_prepare = true` and `iface_ref->need_setup
-= true`. On the next start, the interface is switched to alt 0 and back,
-which clears the device's stale feedback state.
+| Step | Record: finding |
+|---|---|
+| 5.1 Symbols | The documented symbols are `struct zynqmp_dma_chan`,
+`zynqmp_dma_free_descriptor()`, `zynqmp_dma_chan_probe()`, and
+`zynqmp_dma_runtime_resume()`. The blank-line edit falls between
+`zynqmp_dma_start_transfer()` and `zynqmp_dma_chan_desc_cleanup()`. |
+| 5.2 Callers | `zynqmp_dma_free_desc_list()` and
+`zynqmp_dma_chan_desc_cleanup()` call the descriptor helper. Platform
+probe calls channel probe. Runtime resume is registered in `dev_pm_ops`
+and is also called directly by probe when runtime PM is disabled.
+[Descriptor callers](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:466) · [Completion
+cleanup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:643) ·
+[PM registration](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:1072) · [Probe
+calls](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1134) |
+| 5.3 Callees | `list_move_tail()` implements descriptor recycling.
+Channel probe can return `-ENOMEM`, `-EINVAL`, or a propagated resource,
+property, or IRQ error before its final `return 0`. Runtime resume
+checks both `clk_prepare_enable()` calls. [Channel
+probe](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:913) |
+| 5.4 Reachability | A completion IRQ schedules the tasklet, which calls
+descriptor cleanup and reaches the recycling helper. Device binding and
+power management reach the other documented functions. The documentation
+defect itself is observable by rendering the file, without hardware,
+privileges, or a timing condition. [IRQ handler](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:737) · [Tasklet](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:776) |
+| 5.5 Similar patterns | The old descriptor summary also appears on
+`zynqmp_dma_issue_pending()`, which actually starts pending work. The
+old resume description duplicates the adjacent runtime-suspend
+description, where disabling clocks and returning zero accurately
+describe the implementation. [Issue pending](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:667) · [Runtime
+suspend](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1027) |
 
-**2.4 Quality.** Record: the patch is obviously correct and minimal. The
-flag only acts on this device, and only on playback-endpoint stop. The
-same flag is already used here by Esoteric D-05X, TEAC Model 12, UD-701,
-UD-507, Esoteric XD, AB13X and SPACETOUCH. Regression risk is very low:
-at worst one device does an extra interface re-setup on stream restart.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: finding |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile confirms 7.3.6. All four original comment
+blocks and the extra blank line are present in that revision. |
+| 6.2 Backport difficulty | **Clean apply.** The sole difference in this
+file between the candidate’s parent and local `HEAD` is an unrelated
+label deletion in `zynqmp_dma_probe()`. `git apply --check --verbose`
+passed, and the patch applied to a temporary copy of the local source. |
+| 6.3 Equivalent fix | Local history includes earlier kernel-doc fixes
+for removal and the tasklet. Direct inspection and the pre-patch
+rendering establish that these specific descriptions still need
+correction. |
 
-**3.1 Blame.** Record: `QUIRK_FLAG_FORCE_IFACE_RESET` and its consumer
-came from 67df411db3f02, "ALSA: usb-audio: Add quirk for Tascam Model
-12" (in for-linus-2022122101, the v6.2 cycle). It is in this tree.
+### Phase 7 — Subsystem context
 
-**3.2 Fixes: tag.** Record: none. This adds a quirk entry, so there is
-no buggy commit to trace.
+| Step | Record: finding |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is the
+Xilinx ZynqMP DMA driver, built under `CONFIG_XILINX_ZYNQMP_DMA`. The
+affected audience is readers of that driver’s documentation.
+[Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [Build
+rule](/home/sasha/linux-cve/drivers/dma/xilinx/Makefile:4) |
+| 7.2 Activity | The latest 20 local commits under `drivers/dma/xilinx/`
+include descriptor, IRQ, probe, and PM work. The misleading descriptions
+predate that recent maintenance, as the line blame confirms. |
 
-**3.3 File history.** Record: recent changes to `quirks.c` in v7.3..HEAD
-are all independent quirk entries. Upstream, the commit sits among other
-standalone quirk additions in the v7.4 merge window. It is not part of a
-series and has no prerequisites.
+### Phase 8 — Impact and risk
 
-**3.4 Author.** Record: this is Sandro Pischinger's only commit under
-`sound/`. It was applied by subsystem maintainer Takashi Iwai.
+| Step | Record: finding |
+|---|---|
+| 8.1 Population | Developers and maintainers consulting this driver’s
+source or generated kernel-doc, particularly when investigating
+descriptor reuse or clock-enable failures. |
+| 8.2 Trigger | Reading or rendering the affected documentation exposes
+the incorrect statements deterministically. Runtime frequency and
+unprivileged syscall reachability do not apply to a documentation
+defect. |
+| 8.3 Severity | **LOW.** The observable failure is incorrect technical
+guidance. The patch changes no executable statement. |
+| 8.4 Trade-off | The benefit is modest and directly demonstrated in the
+rendered output. Runtime regression risk is negligible, and the clean
+application requires no backport adjustment. |
 
-**3.5 Dependencies.** Record: none. The flag, the vendor entry and the
-endpoint logic are all present. `git apply --check` succeeds on v7.3.6
-with only a -246 line offset.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+**9.1 Record:** The evidence for backporting is the incorrect local
+documentation, the verified replacement text, subsystem review, and
+clean application. The limiting consideration is severity: this corrects
+a driver reference and provides no crash, security, or runtime fix.
+Wider stable-list discussion remains unverified.
 
-**4.1 Thread.** Record:
-- `b4 dig -a` found one revision only: v1 on 2026-10-12. lore returned
-  503 for the full thread fetch.
-- I fetched the thread with `lei` instead: two messages, the patch and
-  Takashi's reply "Applied to for-next branch now. Thanks."
-- No NAKs, objections or stable nominations.
+**9.2 Record:** Applying the requested stable criteria gives the
+following results.
 
-**4.2 Reviewers.** Record: sent to tiwai, with Cc to perex, John Keeping
-(author of the original flag), linux-sound and LKML. The maintainer
-applied it.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Checked against the
+implementations and rendered before and after with warnings treated as
+errors. |
+| Fixes a real bug affecting users | PASS | The generated reference
+gives readers incorrect descriptor semantics and an incorrect runtime-
+resume contract. |
+| Fixes an important runtime issue | FAIL | Documentation severity is
+low. |
+| Small and contained | PASS | One driver file, 6 insertions and 7
+deletions. |
+| No new features or APIs | PASS | Only kernel-doc and whitespace
+change. |
+| Applies to this tree | PASS | The exact patch passed the dry run and
+applied to a copy of v7.3.6 source. |
 
-**4.3 Bug report.** Record: no separate report. The author describes
-their own hardware with measured feedback rates, which is effectively
-their testing.
+**9.3 Record:** The documentation-fix exception specified for this
+review applies. The corrections to descriptor recycling and resume error
+handling establish a concrete benefit beyond the punctuation and
+whitespace edits.
 
-**4.4 Series.** Record: standalone patch.
+**9.4 Record:** Include the patch in this tree on that documentation
+merit.
 
-**4.5 Stable list.** Record: searching lore/stable for "US-16x08" found
-only stable postings of unrelated US-16x08 mixer fixes. This commit has
-no stable discussion and no known rejection.
+### Verification
 
-## Phase 5: Code semantics
-
-**5.1 Functions.** Record: none modified. Data-only change.
-
-**5.2 Callers.** Record: `snd_usb_init_quirk_flags_table()` runs at
-device probe. The flag is read in `snd_usb_endpoint_stop()` on every
-stream stop.
-
-**5.3 Callees.** Record: the flag drives `need_prepare` and
-`need_setup`, which the endpoint prepare path (endpoint.c:1369/1429)
-handles by re-running interface setup.
-
-**5.4 Reachability.** Record: any user who pauses or resumes playback,
-or hits an xrun, on this device triggers the path. That is ordinary use.
-
-**5.5 Similar patterns.** Record: 7+ existing TEAC/Esoteric and other
-entries use the same flag. The Model 12 precedent describes the
-identical feedback-rate climb after a stream pause.
-
-## Phase 6: Local tree
-
-**6.1 Code present?** Record:
-- The tree is v7.3.6 (`git describe`, Makefile).
-- US-16x08 is supported: mixer_quirks.c:4431 handles `USB_ID(0x0644,
-  0x8047)`.
-- The flag and its consumer exist.
-- The upstream commit is not an ancestor of HEAD.
-
-**6.2 Backport difficulty.** Record: applies cleanly with an offset.
-
-**6.3 Related fixes already here.** Record: none for this device ID.
-
-## Phase 7: Subsystem
-
-**7.1 Subsystem.** Record: `sound/usb`, a common USB audio driver,
-PERIPHERAL. Only this device is affected.
-
-**7.2 Activity.** Record: active subsystem, with frequent quirk
-additions that routinely go to stable.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected.** Record: owners of the TASCAM US-16x08 only.
-
-**8.2 Trigger.** Record: pausing or resuming playback, or an xrun. This
-is common in normal use, especially pro-audio and DAW workflows.
-
-**8.3 Severity.** Record: audible glitches lasting several seconds on a
-professional audio interface, a functional defect. The Model 12 commit
-also reports occasional cases where the rate never recovers and output
-goes silent. That was observed on the Model 12, not verified on the
-US-16x08. Severity: MEDIUM.
-
-**8.4 Risk vs. benefit.** Record: medium benefit for affected users,
-very low risk (3-line table entry, one device, existing well-used flag).
-The ratio is favourable.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- For:
-  - Device-specific quirk, which is an explicit stable exception
-    category.
-  - Fixes a real defect the author measured.
-  - Uses an existing flag already applied to six other TEAC/Esoteric
-    entries in the same table.
-  - Keeps the device's existing vendor flags.
-  - Maintainer-applied with no objections.
-  - Applies cleanly.
-- Against:
-  - The severity is audio glitches, not a crash.
-  - It went to for-next rather than for-linus, so Takashi did not treat
-    it as urgent.
-- Unresolved: whether US-16x08 playback and capture use separate
-  interfaces. Model 12 does, and that is why the reset there doesn't
-  disturb capture. The author tested on real hardware.
-
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS. Trivial table entry, tested by
-   the author on the device.
-2. Fixes a real bug: PASS. Reproducible glitching with measured
-   feedback-rate drift.
-3. Important issue: PASS under the hardware-quirk exception. The
-   device's audio is broken after a pause or resume.
-4. Small and contained: PASS. +3 lines.
-5. No new features or APIs: PASS. Existing flag, existing driver.
-6. Applies to the local tree: PASS. Clean apply verified.
-
-**9.3 Exception category.** Record: hardware quirk/workaround (USB audio
-quirk flag).
-
-**9.4 Decision.** This is a classic hardware quirk for a device the 7.3
-tree already supports. The flag it relies on has been here since v6.2,
-it keeps the device's existing flags, and it applies cleanly. It fits
-the stable rules' hardware-quirk exception and the risk is minimal.
-
-## Verification
-- [Phase 1] Parsed tags: two Link:s and the author/maintainer SoBs. No
-  Reported-by, Tested-by or Fixes:.
-- [Phase 2] Read `snd_usb_init_quirk_flags_table()`
-  (quirks.c:2739-2761): first match returns, so the device entry
-  overrides the TEAC vendor entry. The new entry keeps
-  CTL_MSG_DELAY|IFACE_DELAY, so only FORCE_IFACE_RESET is new.
-- [Phase 2] Read `snd_usb_endpoint_stop()` (endpoint.c:1700-1716): the
-  flag sets need_prepare/need_setup only for OUT pipes.
-- [Phase 2] Read the flag documentation in usbaudio.h:215.
-- [Phase 3] `git show 67df411db3f02`: the Model 12 commit added the
-  flag, in for-linus-2022122101. It describes the same feedback-rate
-  climb after a pause.
-- [Phase 3] Upstream commit 293821f3c53eb found on origin/master, first
-  in next-20261013 (v7.4 merge window).
-- [Phase 3] The author has only this one commit under `sound/`.
-- [Phase 4] `b4 dig -a`: one revision only (v1). The full thread fetch
-  got 503, so I used `lei q`: the patch plus Takashi's "Applied to for-
-  next branch now".
-- [Phase 4] Cc list includes John Keeping, perex, linux-sound and LKML.
-- [Phase 4] lore/stable search for "US-16x08": only unrelated mixer-fix
-  postings.
-- [Phase 5] grep found the flag used by D-05X, Model 12, UD-701, UD-507,
-  Esoteric XD, AB13X and SPACETOUCH entries in this tree.
-- [Phase 6] `git describe HEAD` = v7.3.6. `merge-base --is-ancestor`
-  says the commit is not in the tree. `git apply --check` succeeds
-  (offset -246). mixer_quirks.c:4431 confirms US-16x08 support.
-- UNVERIFIED: whether US-16x08 uses separate playback and capture
-  interfaces (it matters for whether the reset could disturb a running
-  capture). The author's hardware testing reduces the concern.
-- UNVERIFIED: whether the "rate never recovers" case seen on the Model
-  12 also happens on the US-16x08. It did not affect the decision.
+- **Phase 1.** Located the commit with a subject search restricted to
+  the driver path. Read its subject, body, author, and complete trailers
+  with `git log`.
+- **Phase 2.** Used `git show --numstat --patch`, read all five hunks
+  and their surrounding function bodies, and ran `git diff --check`.
+  Confirmed one file, the 6/7 line counts, and comment-only changes plus
+  one blank line.
+- **Phase 3.** Ran line-range `git blame` against both the candidate
+  parent and `HEAD`. Inspected both originating commits and checked
+  ancestry against `HEAD` and adjacent release tags with `git merge-base
+  --is-ancestor`. File-, function-, and author-scoped history
+  established the related work.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and saved-
+  thread modes. Read the v1 review and v2 thread, checked the public
+  mailing-list copy, and compared both emailed patches with the commit
+  using `git patch-id --stable`. Direct Lore access returned HTTP
+  errors. The saved threads verified the review history. The separate
+  stable-list search remains inconclusive.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and read the
+  driver’s call sites, callback registrations, error returns, list
+  operations, clock calls, and neighboring comments.
+- **Phase 6.** Checked the tag, Makefile, `HEAD` hash, and driver blob.
+  Compared the candidate parent with the local file, ran `git apply
+  --check --verbose`, and applied the patch to a temporary copy. The
+  checkout’s driver file remained unchanged.
+- **Phases 7–8.** Read Kconfig, Kbuild, `MAINTAINERS`, and the last 20
+  commits scoped to the Xilinx DMA directory. Ran `scripts/kernel-doc
+  -Wall -Werror` on both local-source copies. Both exited zero without
+  diagnostics. The output diff verified the corrected `idle`,
+  descriptor, probe, and resume descriptions.
+- **Phase 9.** Compared those findings with the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8) and the documentation exception in the request.
+  Validation covered the changed documentation. No kernel build or
+  hardware test was performed.
 
 **YES**
 
- sound/usb/quirks.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/dma/xilinx/zynqmp_dma.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index b16d510463cba..7f5e2cd9c1786 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -2503,6 +2503,9 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
- 	DEVICE_FLG(0x0644, 0x8044, /* Esoteric D-05X */
- 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY |
- 		   QUIRK_FLAG_IFACE_DELAY | QUIRK_FLAG_FORCE_IFACE_RESET),
-+	DEVICE_FLG(0x0644, 0x8047, /* TASCAM US-16x08 */
-+		   QUIRK_FLAG_CTL_MSG_DELAY | QUIRK_FLAG_IFACE_DELAY |
-+		   QUIRK_FLAG_FORCE_IFACE_RESET),
- 	DEVICE_FLG(0x0644, 0x804a, /* TEAC UD-301 */
- 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY |
- 		   QUIRK_FLAG_IFACE_DELAY),
+diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
+index 56464b6dc283f..41620facab31d 100644
+--- a/drivers/dma/xilinx/zynqmp_dma.c
++++ b/drivers/dma/xilinx/zynqmp_dma.c
+@@ -208,7 +208,7 @@ struct zynqmp_dma_desc_sw {
+  * @irq: Linux IRQ number, or -1 when not registered
+  * @is_dmacoherent: Tells whether dma operations are coherent or not
+  * @tasklet: Cleanup work after irq
+- * @idle : Channel status;
++ * @idle: Channel status
+  * @desc_size: Size of the low level descriptor
+  * @err: Channel has errors
+  * @bus_width: Bus width
+@@ -435,7 +435,7 @@ zynqmp_dma_get_descriptor(struct zynqmp_dma_chan *chan)
+ }
+ 
+ /**
+- * zynqmp_dma_free_descriptor - Issue pending transactions
++ * zynqmp_dma_free_descriptor - Return a descriptor to the free pool
+  * @chan: ZynqMP DMA channel pointer
+  * @sdesc: Transaction descriptor pointer
+  */
+@@ -617,7 +617,6 @@ static void zynqmp_dma_start_transfer(struct zynqmp_dma_chan *chan)
+ 	zynqmp_dma_start(chan);
+ }
+ 
+-
+ /**
+  * zynqmp_dma_chan_desc_cleanup - Cleanup the completed descriptors
+  * @chan: ZynqMP DMA channel
+@@ -908,7 +907,7 @@ static void zynqmp_dma_chan_remove(struct zynqmp_dma_chan *chan)
+  * @zdev: Driver specific device structure
+  * @pdev: Pointer to the platform_device structure
+  *
+- * Return: '0' on success and failure value on error
++ * Return: 0 on success and negative error code on failure
+  */
+ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
+ 			   struct platform_device *pdev)
+@@ -1042,11 +1041,11 @@ static int __maybe_unused zynqmp_dma_runtime_suspend(struct device *dev)
+ }
+ 
+ /**
+- * zynqmp_dma_runtime_resume - Runtime suspend method for the driver
++ * zynqmp_dma_runtime_resume - Runtime resume method for the driver
+  * @dev:	Address of the device structure
+  *
+- * Put the driver into low power mode.
+- * Return: 0 always
++ * Enable device clocks.
++ * Return: 0 on success and failure value on error
+  */
+ static int __maybe_unused zynqmp_dma_runtime_resume(struct device *dev)
+ {
 -- 
 2.53.0
 
