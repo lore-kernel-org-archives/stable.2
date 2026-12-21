@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875072;
-	b=HxGwf/KYoRCrUd8aQAGz9SmcoYXxHp9qH8RFiXPXTeUj8gAgXO/tctT//NyNpEqRA26B
-	 VpQJtFV3BFR5/Eo65deo3Nyaz9K3hAEfF/qhEuoYKAHQnKLphN+X6sBzu0SDWwsitFsgb
-	 Mc/BCrtLlBpyk8UwUoP3wkk+QuM/IxMocdZZJsZqHOfo+7r5eMzUwgsPZzjBdwwaPLzFq
-	 hV1NWBieG8QdT3JKsKErli6qNV9QX6gQP7d+H/XU3M6mL9jjz8Gegelk5Gtb58iM9O21E
-	 xZWZZR8YGTaYO0v6+fU9ABHAtLQU86NcU5YwOKp3o6Eeff8Upi69it/lKeWOydP1jEg==
+	t=1797875076;
+	b=4cOm5P8dKQMup85Y7vsLMEXTUC3ikK8DFClMZjFHrSdnRn5c5WYhLakqsBDLX6phGcMp
+	 9pp0diNP6+aGLL9LYnl7e3ugwy9Nhg7KTl7cUMAUMWz5qr/jMQGl+fi9d3ydOX61AQ+hx
+	 xy9BmworksYcuMyO+kn4uBSwRiN1QlFygiE8vsJMpQZQecmUYKMwfbTt1b2OqREF9MKL/
+	 /D43omyOb+GqZGWiPmZ6PbrSsa+gx84rYW3D+Te3rdvTRLksVe7XVz8qEHdo7xOIWl06s
+	 pKwdabbOMoFOmlDfV+RSUz83/PZWSKtLNfzVexni/Pzvh/ugeFduo0ZlRlR0nz7z51Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4oB4MNciYv2+U2oAwDUdgRFSvYRubrw4qQlYrF52uw4=;
-	b=EudhfiFDZ3JptNjS3bx5S6bcA9fEX6TofyhizCUg0l0hW3vQkYyyHsx5j0AUw0jMhI0G
-	 HQqMdTvFx/H9WuG+DBd/dyp+9ZF2IeaxWdSzI9Q/b6hP4Xg2hAnZfatFyMcXFur6HDUp0
-	 oYikeWayrycyt1mtpVGRWax//FPWJ1InRpSg3C6UM4dGnKW4HFNbvFqIjb7Bc1L9+Fka1
-	 9cVXsab8BEg360PjS7IpKodiU/WFboYyyb0iCgxSnHqpaLjrsfH7J+iBjl2ZUeYgtyfW+
-	 3UBOlFfz39WQyFOVouiuex/emdVz3I5smTXbWte81ZiXe8NDgpfsCeif0Mvu/QLSIow==
+	bh=F/DlBGEF/H0W9Qcf/uEhrAdwLA8dLfCCE1MaUAZ7xCk=;
+	b=mqRPx+Tff0fcy8qR4i6biupsAdpQav0+gC3S5wAxkzNHfRfGMdF2Jw+1Uo9qRJU6prWX
+	 nItKw+rb6re9cUHVqy/mztqCqSxbrhaPeZC4wboKidee6P7yeFBZHWKkSmWjtmpdUvc48
+	 wABuqCXXsS5QjTjzjR37fqYbL2tg0PGXxNLLq3v+ZAvnMIIj4rBPuPmtr7Lb9UYYCAU/R
+	 nkp6/evqwaT1mSaDT/920Xx5AC3inCC3jjLcl9GHj4SCSscfe3inO3A6T3r1yG8gS6jg8
+	 FRi4dk3XzS481z3Dq2v6BR99PmjZvOIrhDvwi8RfuLyArDVbFxmCBrLr2MNKhkWT1jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyrscCD4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYinEFMz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 515B16073522;
-	Mon, 21 Dec 2026 17:44:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835466178E57;
+	Mon, 21 Dec 2026 17:44:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyrscCD4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 164F61F00AE8;
-	Mon, 21 Dec 2026 17:44:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jYinEFMz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D9101F000DB;
+	Mon, 21 Dec 2026 17:44:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875072;
-	bh=4oB4MNciYv2+U2oAwDUdgRFSvYRubrw4qQlYrF52uw4=;
+	s=k20260515; t=1797875076;
+	bh=F/DlBGEF/H0W9Qcf/uEhrAdwLA8dLfCCE1MaUAZ7xCk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MyrscCD4hFanklJ7LyR5WS/YRRs/Sy4KN1x16EgxFaFH097qYlw0/aFuaLl//iu/5
-	 QehlP8RM44LESr+jL+WobF6hEA1IXpzxW+4YfJn7kpj55qxbx2Z054pTp3coWTlYDj
-	 kGNmg1fN4B7KAbF3ga+vs/kk8iKfB0IP+MEuV8Dgz12IUWpYe1a+ZGZKJjnCUUqn+7
-	 +VK7JA43jclLnTzXcT5jtooLM/BXtcn3ROlTrzoGe1jh4k4kLslV1Kv6tkzBiyzj3F
-	 Gb3w5F6AvRxgkj6xc2ZXfZoZzEsM1YQX72OBNrvppJ97eu/Gfg75tzP7eHCuwC7EcU
-	 CXwmR7aTxR7+w==
+	b=jYinEFMzRYvdK65EaK9zXLW9GV4TbBwycAiyrj0V36cAymX01prcvRxPqLXLum7BB
+	 jUCPlSUi9X8HXZ5JNOM8hv/EoOqwQ56gYjqbmhhvxLq2+w+3C+9hClmI7Wi7m48giy
+	 CVGa0TeYzXtk1ri63HeWZkj5YklWppAc7oGQ0tdDENyXahLVsZ5ZcmUtVCv9h3f4bz
+	 M8nSGEVC33LvBKzKeRGFPRj4oX4rQQycOqu4+KZVOu2bMQvXUbhPsjIcUxgCFerXyF
+	 HjLJT5ne7Gce6kT9HX1KXlqtr1GEsp7uE26tKEveS48Ugy5odd9hvS+/wQ2S9Tf4hU
+	 5yc91ijy8jYAg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+Cc: Michal Luczaj <mhal@rbox.co>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] btrfs: do not insert the data reloc tree into fs_roots_radix
-Date: Mon, 21 Dec 2026 12:05:40 -0500
-Message-ID: <20261221171316.1184659-1025-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] bpf, sockmap: Restrict iter-context sockmap updates to iter/sockmap
+Date: Mon, 21 Dec 2026 12:05:42 -0500
+Message-ID: <20261221171316.1184659-1027-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,424 +74,377 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Qu Wenruo <wqu@suse.com>
+From: Michal Luczaj <mhal@rbox.co>
 
-[ Upstream commit fb6eeb6a4bba0e027cf772859a3455ef5bacceb8 ]
+[ Upstream commit 18f6c47d1097b703814e97c79239ce9dafb160f8 ]
 
-The reasons not to do so are:
+Among tracing progs, allow only iter/sockmap to update sockmaps and
+sockhashes. Previously, any BPF_TRACE_ITER program could perform these
+updates, which caused locking issues in specific scenarios [1][2][3]. This
+tightening is part of the broader effort to lock down the BPF API [4].
 
-- There is already a global pointer fs_info->data_reloc_root
-  And data reloc tree itself has TRACK_DIRTY flag set, thus its treated
-  as a COW-only root, not a SHAREABLE root, unlike regular subvolume
-  trees.
+[1]: commit 4d328dd69538 ("bpf, sockmap: Fix af_unix iter deadlock")
+[2]: commit 64c2f93fc325 ("bpf, sockmap: Take state lock for af_unix iter")
+[3]: https://msgid.link/87echn2fhd.fsf@cloudflare.com
+[4]: https://msgid.link/akRZ_e7DJh2aP-2i@john-p8
 
-- 32-bit conflicts
-  Radix tree keys are unsigned longs, and therefore on 32-bit platforms
-  they are 32 bits wide
-
-  This means a subvolume with id 0xfffffff7, will conflict with the
-  truncated data reloc tree id (0xfffffffffffffff7 -> 0xfffffff7).
-
-  This will prevent btrfs from reading or creating such subvolume.
-  Thankfully this should be very rare, as the subvolume id is reusable,
-  and it's very hard to keep so many subvolumes before hitting other
-  limits (e.g. anon_dev limits).
-
-So change the code to not insert data reloc tree into fs_roots_radix:
-
-- Load the tree with a dedicated helper
-  The new helper, read_data_reloc_root() will call
-  btrfs_read_tree_root(), with refs check, then call
-  btrfs_init_fs_root().
-
-  It skips the fs_roots_radix tree insert completely.
-
-- Grab data_reloc_tree as a global root
-
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Suggested-by: Jakub Sitnicki <jakub@cloudflare.com>
+Signed-off-by: Michal Luczaj <mhal@rbox.co>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261107-sockmap-update-limit-iter-v3-2-7c0bad1ad036@rbox.co
+Closes: https://msgid.link/20260626205814.BAC3C1F000E9@smtp.kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Linux v7.3.6 should receive commit `fb6eeb6a4bba`.** On a 32-bit
-kernel, this checkout can return the Btrfs data relocation root when a
-caller asks for the valid subvolume ID `0xfffffff7`. The patch gives the
-relocation root its own lookup path and leaves that radix-tree slot
-available for the subvolume. All five hunks apply cleanly. I compiled
-the patched Btrfs object for i386 and tested the new helper’s success
-and error paths. Full filesystem runtime testing remains unverified.
+**Backport `18f6c47d1097` to the checked-out v7.3.6 tree.** Its verifier
+still treats every tracing iterator as a safe context for sockmap
+mutation. The two earlier AF_UNIX fixes are present, but their locks
+protect the UNIX socket iterator. They do not supply socket ownership to
+`iter/task_file`, the specific gap the sockmap maintainers identified.
+The candidate closes that gap at program load time and applies cleanly.
+
+Carry the selftest adjustment `271e7fdce958` with the fix. For
+regression coverage, also take `e16c83fa764f` and its GCC BPF test
+correction `7543d8d314b2`. I verified that all three test changes apply
+in sequence to this checkout.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | `btrfs` is the subsystem. “Do not insert” removes the
-data relocation root from the subvolume cache. |
-| 1.2 Tags | In order, `Reviewed-by: Filipe Manana <fdmanana@suse.com>`,
-`Signed-off-by: Qu Wenruo <wqu@suse.com>`, `Reviewed-by: David Sterba
-<dsterba@suse.com>`, `Signed-off-by: David Sterba <dsterba@suse.com>`.
-These are the complete trailers. |
-| 1.3 Body | The author identifies a 32-bit key collision that
-interferes with reading or creating one particular subvolume. The
-message describes the case as very rare and supplies the conflicting
-IDs. It gives no affected release, incident report, stack trace, or
-runtime test result. |
-| 1.4 Hidden fix | The subject sounds like cache housekeeping, but the
-body identifies an explicit correctness bug. The local cache-hit path
-confirms it can return a different root from the one requested. |
+| 1.1 Subject | `bpf, sockmap` · `Restrict` · Among tracing iterators,
+permit only `iter/sockmap` to mutate sockmaps and sockhashes. |
+| 1.2 Trailers | `Reported-by` Sashiko `<sashiko-bot@kernel.org>`.
+`Suggested-by` Jakub Sitnicki `<jakub@cloudflare.com>`. `Signed-off-by`
+Michal Luczaj `<mhal@rbox.co>` and Alexei Starovoitov
+`<ast@kernel.org>`. `Reviewed-by` Jiayuan Chen
+`<jiayuan.chen@linux.dev>`. `Link` points to the [v3
+submission](https://patch.msgid.link/20261107-sockmap-update-limit-
+iter-v3-2-7c0bad1ad036@rbox.co). `Closes` points to the [Sashiko
+report](https://msgid.link/20260626205814.BAC3C1F000E9@smtp.kernel.org).
+No `Fixes`, `Tested-by`, `Acked-by`, or stable `Cc` appears. |
+| 1.3 Body | The author identifies the blanket iterator permission as
+the root cause and cites two earlier AF_UNIX locking fixes, a discussion
+of socket ownership, and the broader BPF API restriction effort. The
+message gives no affected release or new crash trace. [Ownership
+discussion](https://msgid.link/87echn2fhd.fsf@cloudflare.com) · [API
+discussion](https://msgid.link/akRZ_e7DJh2aP-2i@john-p8) |
+| 1.4 Hidden fix | The locking purpose is explicit. One detail is
+clearer in the code than in the subject: the restriction covers generic
+**delete** as well as **update**. |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `fs/btrfs/disk-io.c`, with 44 insertions and
-9 deletions across five hunks. Four existing functions change and one
-static helper is added. |
-| 2.2 Hunk behavior | **1.** `btrfs_get_global_root()` gains a
-referenced lookup through `fs_info->data_reloc_root`. **2.**
-`btrfs_get_root_ref()` removes the relocation ID’s exception to the
-subvolume-only fallback. **3.** New `read_data_reloc_root()` reads the
-root item, rejects zero refs, initializes the root, and releases it on
-failure. It bypasses the generic orphan-item probe and radix insertion.
-**4.** `btrfs_read_roots()` uses the helper in the non-`REMAP_TREE`
-mount path and retains `TRACK_DIRTY` and `IGNOREBADROOTS` handling.
-**5.** `open_ctree()` drops the obsolete radix removal on mount failure.
-|
-| 2.3 Mechanism | Both insertion and lookup cast a 64-bit object ID to
-`unsigned long`. On i386, `-9ULL` and `0xfffffff7` produce the same key.
-A cache hit checks the root’s reference count when requested, but never
-compares its full ID with the requested ID. [Local lookup and
-insertion](file:///home/sasha/linux-cve/fs/btrfs/disk-io.c) |
-| 2.4 Quality | The fix removes the conflicting cache entry at its
-source. The global pointer already owns a reference,
-`btrfs_free_fs_info()` releases it, and relocation recovery explicitly
-performs orphan-inode cleanup through that pointer. Those checks matter
-because removing the root from the radix also removes it from radix
-walks. [Root release](/home/sasha/linux-cve/fs/btrfs/disk-io.c:1260) ·
-[Relocation recovery](/home/sasha/linux-cve/fs/btrfs/relocation.c:5791)
-|
+| 2.1 Inventory | One file, `kernel/bpf/verifier.c`, **+3/−1**. Only
+`may_update_sockmap()` changes. |
+| 2.2 Before and after | The first edit reads the attachment name from
+`prog->aux`. The second changes the tracing condition from accepting any
+`BPF_TRACE_ITER` to requiring the exact suffix `sockmap` after
+`bpf_iter_`. Other iterator targets reach the existing rejection
+diagnostic. This happens during normal program verification. |
+| 2.3 Mechanism | This corrects a permission check whose safety
+assumption depends on the iterator target. Both socket-map types use
+that check for generic mutation. Lookup, redirect, and the dedicated
+socket helpers have separate verifier cases. |
+| 2.4 Quality and risk | The local verifier validates the BTF target
+name and iterator prefix before it examines helper calls. The suffix
+comparison therefore has the precondition it needs. The material
+regression risk is compatibility: a previously accepted non-sockmap
+iterator using either mutation helper will fail to load. [Local
+verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:9088) · [Iterator
+target validation](/home/sasha/linux-cve/kernel/bpf/bpf_iter.c:346) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and origin | Blame identifies `fc7cbcd4890e` at the current
-radix lookup and `8620da16fb6b` at the current mount branch. The
-mechanism predates both. `1a40e23b95da` introduced the `-9ULL` root and
-passed it to the narrowing cache path, first released in v2.6.29.
-`aeb935a45581` introduced the dedicated pointer and mount-time load in
-v5.8. Both commits are ancestors of this checkout. |
-| 3.2 Fixes tag | None to follow. The introduction dates above come from
-the historical diffs and release-tag ancestry. |
-| 3.3 File history | `9e3aa8054453` added the mount-failure removal
-specifically to release the extra radix reference. That explains why
-removing the insertion and removal together is correct. The submitted
-fix was patch 1 of 2. |
-| 3.4 Author | Qu Wenruo authored the global-pointer change and has
-numerous other Btrfs commits in local history. The checkout names
-reviewer David Sterba as Btrfs maintainer.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:5675) |
-| 3.5 Dependencies | The pointer, read and initialization helpers,
-reference helpers, and teardown are present locally. Patch 2,
-`5588a3dd3c65`, handles ordinary subvolume IDs above `ULONG_MAX`. The
-specific subvolume ID fixed here **fits** in 32 bits. Patch 1 works
-independently. |
+| 3.1 Blame | `0126240f448d` introduced the broad iterator permission.
+`6550f2dddfab` enabled updates using the BTF socket pointers available
+to iterators. Both first appear in the v5.10 release cycle.
+`98e948fb60d4` later routed deletion through the same policy. All three
+are ancestors of local `HEAD`. |
+| 3.2 Introducing fix reference | The candidate has no `Fixes` trailer.
+I followed both body references. `4d328dd69538` records a recursive
+AF_UNIX socket lock. `64c2f93fc325` records a KASAN use-after-free
+involving the UNIX peer during a state transition. Both fixes are in
+v7.3.6, and its UNIX iterator takes `lock_sock()` and
+`unix_state_lock()` around the callback. [Local UNIX
+iterator](/home/sasha/linux-cve/net/unix/af_unix.c:3755) |
+| 3.3 Related history | `be39165224d0` already restricts mutation from
+several packet-processing program types. It leaves the tracing-iterator
+allowance intact. The candidate is patch 2 of an eight-patch series. Its
+immediate neighbors adjust the old positive selftest and add a negative
+one. |
+| 3.4 Author | Local history shows Michal Luczaj contributed multiple
+sockmap fixes, including `66efd3368ae1` for unhashed UDP sockets and
+`ed1fc5d76b81` for element replacement versus close. The local sockmap
+maintainer entry lists Jakub Sitnicki, Jiayuan Chen, and John Fastabend.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:5005) |
+| 3.5 Prerequisites | The cover letter identifies two iterator-target
+validation changes that allowed v2 to drop an extra program-type check.
+Their local equivalents, `b741414a94a7` and `85ffb0a65f29`, are both
+present. The latter rejects iterator programs with a target program
+before their target name can be used here. No missing runtime
+prerequisite was found. [Series cover
+letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
+iter-v3-0-7c0bad1ad036@rbox.co/) |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and external evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the November 2
-submission by author and subject after its patch-ID search returned a
-server error. `-a` found v1. Filipe Manana requested clearer wording
-about `unsigned long` in the message and code comment, then gave his
-review. The committed wording incorporates that feedback. The recovered
-thread contains no NAK or stable nomination. [Original
-patch](https://lore.kernel.org/linux-btrfs/737ab44fb9a8821281422f2bcdd64
-93c79b8853f.1793611601.git.wqu@suse.com/) · [Review
-reply](https://lore.kernel.org/linux-btrfs/CAL3q7H41bE7_b6jXQn5vj26eQavd
-qTkT5yqqF6XRX057MAnV=g@mail.gmail.com/) |
-| 4.2 Recipients and reviewers | `b4 dig -w` and the original headers
-identify Qu as sender and `linux-btrfs@vger.kernel.org` as recipient.
-Filipe replied on-list. David’s review and sign-off are recorded in the
-commit. |
-| 4.3 Bug report | The cover letter traces discovery to examination of
-`btrfs_ioctl_subvol_sync()`. Neither the commit nor the recovered thread
-identifies an affected user or gives an independent runtime result.
-[Series cover letter](https://lore.kernel.org/linux-
-btrfs/cover.1793611601.git.wqu@suse.com/) |
-| 4.4 Series | The cover letter separates the internal-root collision
-from the ordinary-subvolume width limit. The second patch builds on the
-first. [Patch 2](https://lore.kernel.org/linux-btrfs/33be0954dbdf0c1abe5
-80d422ad6bbfa6025b191.1793611601.git.wqu@suse.com/) |
-| 4.5 Stable discussion | Exact-subject and `fs_roots_radix` searches of
-the stable archive returned “No results found.” I found no stable-
-specific technical objection or nomination in the material retrieved. |
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
+found v1 on October 16, v2 on November 2, and v3 on November 7, 2026. V1
+discussion raised target-name validation and whether the retained
+`iter/sockmap` context guarantees the provenance of every socket
+argument. V3 is the matched revision. Jiayuan reviewed patch 2. I found
+no NAK or stable nomination for it in the retrieved v3 thread. [V1 discu
+ssion](https://lore.kernel.org/bpf/DM6O08VBRY20.1PFUYACCZ38JL@gmail.com/
+) · [V3 review](https://lore.kernel.org/bpf/47eae9bc-6d8b-4b73-8fe7-
+869753ef9600@linux.dev/) |
+| 4.2 Recipients | `b4 dig -w` identified all three local sockmap
+maintainers, BPF maintainer Alexei Starovoitov, iterator maintainer
+Yonghong Song, and the BPF, netdev, and kselftest lists among the
+recipients. Jiayuan’s review is independently present in the thread. |
+| 4.3 Report | Sashiko’s report concerned socket state and reference
+handling. In the replies, Michal identified `iter/task_file` as a
+context without exclusive socket access. Jakub agreed and proposed this
+restriction. John endorsed it. This establishes a concrete locking gap.
+The thread gives no production-user count or v7.3.6 crash attributable
+to that path. [Michal’s analysis](https://lore.kernel.org/bpf/26ecbce0-
+48ad-4b53-a0b7-34b59870e010@rbox.co/) · [Jakub’s
+conclusion](https://msgid.link/87echn2fhd.fsf@cloudflare.com) · [John’s
+endorsement](https://lore.kernel.org/bpf/akWbSP5aMxLYSmM8@john-p8/) |
+| 4.4 Series and tests | Patch 1 removes a now-invalid update from the
+UNIX iterator selftest. Patch 3 adds rejection coverage. Later patches
+cover iterator documentation, `bpf_sock_destroy()`, trusted pointers,
+and a build issue. The standard `test_progs` jobs passed on x86-64,
+arm64, and s390x. Two GCC BPF jobs failed specifically on the new
+negative test. `7543d8d314b2` identifies the CO-RE relocation error that
+prevented that test from reaching the verifier check. Both GCC BPF jobs
+passed in the correction’s CI run. [Original
+CI](https://github.com/kernel-patches/bpf/actions/runs/42401258507) ·
+[Test correction](https://patch.msgid.link/20261117122417.340562-1-
+jiayuan.chen@linux.dev) · [Corrected CI](https://github.com/kernel-
+patches/bpf/actions/runs/44083943280) |
+| 4.5 Stable history | The archive search located historical stable
+postings of the earlier AF_UNIX deadlock fix. Searches for an
+independent stable nomination or objection to **this** restriction were
+inconclusive. Neither result determines the verdict. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | `btrfs_get_global_root()`, `btrfs_get_root_ref()`,
-`read_data_reloc_root()`, `btrfs_read_roots()`, and `open_ctree()`. |
-| 5.2 Callers | `btrfs_fill_super()` calls `open_ctree()`, which reaches
-`btrfs_read_roots()` through `init_tree_roots()`. The patched mount path
-calls the new loader. `btrfs_get_fs_root()` and
-`btrfs_get_new_fs_root()` call `btrfs_get_root_ref()`. Both that
-function and the commit-root backref lookup call
-`btrfs_get_global_root()`. [Mount entry](/home/sasha/linux-
-cve/fs/btrfs/super.c:974) · [Backref lookup](/home/sasha/linux-
-cve/fs/btrfs/backref.c:611) |
-| 5.3 Callees | The loader uses `btrfs_read_tree_root()`,
-`btrfs_root_refs()`, `btrfs_init_fs_root()`, and `btrfs_put_root()`.
-Global lookup uses `btrfs_grab_root()`, which is NULL-safe and
-increments a live reference. [Reference helper](/home/sasha/linux-
-cve/fs/btrfs/disk-io.h:100) |
-| 5.4 Reachability | Ordinary directory lookup reaches
-`fixup_tree_root_location()`, which requests the subvolume by ID.
-Subvolume creation calls `btrfs_get_new_fs_root()` after inserting the
-on-disk root item. Both paths use the affected cache. [Directory
-lookup](/home/sasha/linux-cve/fs/btrfs/inode.c:5847) · [Subvolume
-creation](/home/sasha/linux-cve/fs/btrfs/ioctl.c:709) |
-| 5.5 Similar patterns | Quota and UUID roots already use dedicated
-global lookups. The subvolume-sync ioctl independently documents the
-radix width limit and rejects IDs above `U32_MAX`. Its guard admits
-`0xfffffff7`, so it does not resolve this collision. [Ioctl width
-check](/home/sasha/linux-cve/fs/btrfs/ioctl.c:5135) |
+| 5.1 Modified function | `may_update_sockmap()` is the sole modified
+function. |
+| 5.2 Callers | Its two call sites are the `BPF_MAP_TYPE_SOCKMAP` and
+`BPF_MAP_TYPE_SOCKHASH` branches of `check_map_func_compatibility()`,
+reached from `check_helper_call()`. [Verifier call
+sites](/home/sasha/linux-cve/kernel/bpf/verifier.c:9256) |
+| 5.3 Callees | The predicate resolves the effective program type,
+checks the helper and attachment, and issues the existing `verbose()`
+diagnostic on rejection. Its new operation is a string comparison. It
+acquires no socket or map lock. |
+| 5.4 Reachability | `BPF_PROG_LOAD` reaches `bpf_prog_load()` and
+`bpf_check()`. At execution time, a read of an iterator FD dispatches
+its `show` callback. The task-file callback runs the program with a file
+reference and takes no socket ownership. The local socket-map update
+operation takes `bh_lock_sock()` and checks socket state. That spinlock
+does not establish exclusive process-context ownership. This agrees with
+the maintainer discussion. [Program load](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:2940) · [Task-file callback](/home/sasha/linux-
+cve/kernel/bpf/task_iter.c:345) · [Map update](/home/sasha/linux-
+cve/net/core/sock_map.c:600) |
+| 5.5 Similar patterns | The local TCP and UDP iterators explicitly take
+the socket lock for full TCP sockets and UDP sockets respectively. The
+UNIX iterator also takes its state lock. These callbacks demonstrate why
+`BPF_TRACE_ITER` alone cannot establish a common locking guarantee. The
+local positive `iter/sockmap` selftest exercises the retained
+permission. [TCP](/home/sasha/linux-cve/net/ipv4/tcp_ipv4.c:3233) ·
+[UDP](/home/sasha/linux-cve/net/ipv4/udp.c:3558) · [Positive verifier
+test](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/progs/verifier_sockmap_mutate.c:108) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Tree and defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile agrees. The local mount path loads the
-relocation root with `btrfs_get_fs_root()`, which inserts it into
-`fs_roots_radix`. [Mount code](/home/sasha/linux-cve/fs/btrfs/disk-
-io.c:2267) · [Cache insertion](/home/sasha/linux-cve/fs/btrfs/disk-
-io.c:1365) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
-five hunks with line offsets only. I applied the diff to an isolated
-copy of the exact checkout and built `fs/btrfs/disk-io.o` with
-`CONFIG_X86_32=y` and `CONFIG_BTRFS_FS=y`. The result was an ELF i386
-object. |
-| 6.3 Existing fixes | Source inspection and path-limited history found
-no equivalent separation of the relocation root. The older mount-failure
-fix releases the cache reference during teardown, after the collision
-can already occur. |
+| 6.1 Tree and code | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138`. The Makefile agrees. The broad condition is present at
+[verifier.c:9102](/home/sasha/linux-cve/kernel/bpf/verifier.c:9102). |
+| 6.2 Application | `git apply --check --verbose` accepted both
+candidate hunks with a line-number offset and no conflict. The current
+UNIX selftest calls the newly forbidden helper and expects program load
+to succeed. I applied the three companion test changes to temporary
+copies of the local files in sequence. All applied cleanly. [UNIX
+selftest](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/progs/bpf_iter_unix.c:87) · [Load
+expectation](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/bpf_iter.c:593) |
+| 6.3 Equivalent fixes | The AF_UNIX locking fixes, UDP state check, and
+restrictions on other program types are present. Inspection of the
+actual predicate confirms that none implements this iterator-target
+restriction. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT.** This is Btrfs filesystem code that
-selects which root a subvolume operation uses. Its impact is filesystem-
-specific. |
-| 7.2 Activity | The latest 20 local `fs/btrfs/` commits include fixes
-to extent maps, defrag, logging, qgroups, and subvolume operations. The
-subsystem is active, while the narrowing cache behavior has a separately
-verified, much older origin. |
+| 7.1 Criticality | **IMPORTANT.** The changed file is the BPF verifier.
+The behavior change is confined to socket-map operations from tracing
+iterators. |
+| 7.2 Activity | The last 20 path-limited commits show active verifier
+maintenance, including stack validation, callback restrictions, and
+iterator-target checks. Blame establishes that this particular
+permission substantially predates that recent work. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Btrfs users on 32-bit kernels with a filesystem using
-the data relocation tree. The relevant mount branch runs when
-`REMAP_TREE` is disabled. |
-| 8.2 Trigger | A lookup for the colliding ID while the relocation root
-is cached is sufficient. There is no timing requirement. A user with
-ordinary directory access can reach the lookup on an existing subvolume.
-Creation uses a kernel-allocated ID and checks parent-directory
-permissions. The author describes the ID as rare. Its prevalence in
-deployed filesystems is unverified. |
-| 8.3 Failure severity | **High functional impact for the affected
-subvolume.** Btrfs can select the wrong in-memory tree before reading
-the requested root from disk, preventing correct access to a valid
-subvolume. The evidence establishes wrong-root selection. A crash, on-
-disk corruption, or security impact was not verified. |
-| 8.4 Trade-off | The benefit is narrow but concrete. Regression risk is
-low: the diff changes one file, preserves root initialization and
-ownership, and builds on the affected architecture. The remaining
-uncertainty is runtime behavior across mount, relocation, and unmount. |
+| 8.1 Population | Config- and workload-specific: kernels supporting the
+BPF syscall and networking, running tracing iterators that mutate
+sockmaps or sockhashes. The workspace `.config` has `CONFIG_BPF_SYSCALL`
+disabled. The v7.3.6 source supports affected configurations. |
+| 8.2 Trigger | A suitably authorized user loads a tracing iterator
+using a generic socket-map mutation helper, and the iterator executes on
+read. Tracing-program load checks BPF and performance-monitoring
+capability, with the kernel’s capability fallback and token rules.
+Ordinary unprivileged load is rejected. Deployment frequency is
+unverified. [Capability checks](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:2983) · [Token rules](/home/sasha/linux-
+cve/kernel/bpf/token.c:11) |
+| 8.3 Severity | **High for locking correctness.** The remaining
+ownership gap is verified in local source and confirmed in review. The
+cited deadlock and KASAN use-after-free demonstrate the seriousness of
+incorrect socket-lock assumptions. Both historical failures have their
+own fixes in this tree. A fresh crash or leak through `iter/task_file`
+on v7.3.6 is unverified. |
+| 8.4 Balance | **Benefit outweighs the compatibility risk.** The
+verifier can exclude the identified context before execution, with four
+changed lines and no change to runtime locking. The cost is concrete:
+programs relying on mutation from another iterator will fail
+verification, including the existing UNIX selftest until updated. |
 
 ### Phase 9 — Synthesis and stable rules
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** deterministic wrong-root selection in local
-code, user-reachable paths, existing global ownership, two reviews,
-clean application, i386 compilation, and focused helper tests.
-**Against:** a rare ID and a change to mount-time root ownership.
-**Unresolved:** field incidence and full filesystem runtime validation.
-|
-| 9.2 Stable rules | The six findings are recorded below. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exception | None needed. The patch qualifies as a filesystem
-correctness fix. |
-| 9.4 Decision basis | Correct access to a valid subvolume warrants the
-contained change in this checkout. The separate upper-bound patch is
-unnecessary for this verdict. |
+**9.1 Record:** The case for backporting rests on the local ownership
+gap, agreement from the sockmap maintainers, validated attachment names,
+retained `iter/sockmap` coverage, and clean application. The evidence
+against is the deliberate narrowing of accepted programs and the need to
+carry the test adjustment. Production prevalence, a new local crash, and
+independent stable-list nomination remain unverified. The candidate
+restricts iterator targets; it does not establish the provenance of
+every pointer a permitted program can obtain.
 
-| Criterion | Result and evidence |
-|---|---|
-| 1. Obviously correct and tested | **PASS.** Ownership and error
-handling agree with the local code. The i386 object built, and focused
-32-bit and 64-bit helper tests passed with mocked disk and reference
-operations. |
-| 2. Real user-visible bug | **PASS.** Directory lookup and subvolume
-creation can receive the relocation root for a valid subvolume ID. |
-| 3. Important issue | **PASS.** Losing correct access to a valid
-subvolume is a material filesystem failure even at low incidence. |
-| 4. Small and contained | **PASS.** One file, 44 additions and 9
-deletions. The standard three-line-context diff is 93 lines including
-headers. |
-| 5. No new feature or API | **PASS.** The added helper is static. The
-patch changes internal root loading and lookup. |
-| 6. Applies to this tree | **PASS.** The applied diff matched the
-upstream patch ID and compiled for i386. |
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Target validation precedes
+the comparison. Local predicate checks and upstream standard BPF test
+jobs passed. The GCC negative-test failure was identified and corrected.
+|
+| Fixes a real bug | **PASS** | The verifier admits a context that lacks
+the required socket ownership. Local code and the maintainer exchange
+agree. |
+| Important issue | **PASS** | The faulty permission concerns socket-
+state synchronization during map mutation, with documented serious
+failures in this class. |
+| Small and contained | **PASS** | One verifier function, +3/−1. |
+| No new features or APIs | **PASS** | Narrows an existing helper
+permission. |
+| Applies to this tree | **PASS** | Clean application to v7.3.6. Both
+attachment-validation prerequisites are present. |
+
+**9.3 Record:** No exception category is needed. This is a verifier
+correctness fix.
+
+**9.4 Record:** Include the runtime fix and align the selftests as
+described above.
 
 ### Verification
 
-- **Phase 1.** Located the non-merge commit on `origin/master` with a
-  subject- and path-limited search. Read its full message and trailers.
-- **Phase 2.** Checked `git show --numstat`, all five hunks, the radix
-  API signatures, the object-ID definition, and the local lookup,
-  initialization, reference, teardown, and relocation-recovery bodies.
-- **Phase 3.** Ran line-limited blame, file and author histories,
-  historical source reads, and `merge-base --is-ancestor` checks against
-  `HEAD` and release boundaries. The early relocation path was verified
-  in `extent-tree.c`, where it lived before `relocation.c` existed.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes.
-  Direct HTML access failed and some `b4` requests returned server
-  errors. The saved mailbox contained the cover, both patches, and both
-  review replies. Compared the submitted and committed executable
-  additions. Queried the stable archive through its mailbox search
-  endpoint as well.
-- **Phase 5.** Traced mount, ordinary directory lookup, creation, and
-  backref callers in the local source. Inspected other radix consumers,
-  the ioctl guard, and explicit relocation orphan cleanup.
-- **Phase 6.** Checked the tag, commit, Makefile, worktree diff, clean
-  application, and matching patch IDs. Built in an isolated checkout.
-  The first sparse build lacked a SELinux build header; including the
-  omitted source directory resolved it. The user’s checkout remained
-  unmodified.
-- **Phase 7.** Checked `MAINTAINERS`, author history, and the latest 20
-  subsystem commits.
-- **Phase 8.** Checked the i386 key narrowing, valid subvolume range,
-  mount feature gate, and directory permission path. Exercised the
-  patched loader and global lookup for successful load, read failure,
-  zero refs, initialization failure, and reference acquisition. The
-  32-bit test ran under `qemu-i386` as a freestanding binary because
-  32-bit libc development headers were unavailable. The 64-bit test ran
-  natively.
-- **Phase 9.** Compared the evidence with the checked-out stable rules
-  and counted the contextual diff. **Unverified:** no full kernel boot,
-  filesystem mount or relocation test, affected-user count, or observed
-  corruption. None of those claims drives the verdict.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the checkout root and project memory location. No matching
+`memory/` directory existed. A bounded search on local `master` returned
+no match. A path-limited search including `origin/master` identified
+`18f6c47d1097b703814e97c79239ce9dafb160f8`. `git show` verified its
+author, subject, references, and trailers. |
+| 2 | `git show --numstat` and the full diff verified +3/−1. Read the
+local predicate, both callers, the BTF name assignment, the prefix
+check, and the order of attachment and instruction validation. |
+| 3 | Ran line-limited blame, path-limited file and author history,
+targeted message searches, `git show` on the introducing and related
+commits, and `merge-base --is-ancestor` against `HEAD` and release tags.
+These established the v5.10 origin, later delete policy, earlier fixes,
+and local prerequisite equivalents. Cross-checked reviewer roles in
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web fetches failed
+and an initial mbox request returned HTTP 503. A retry retrieved v3, and
+`b4 mbox` retrieved v1, v2, the report, and both linked discussions.
+Stable-index queries encountered HTTP 403/404; a configured archive
+query recovered postings of the historical fix. Cross-checked Patchwork,
+GitHub job results, failure annotations, the test correction, and its
+successful CI jobs. Raw GitHub job logs required repository-admin
+access. |
+| 5 | No semcode tool was available. Traced callers, helper dispatch,
+target registration, iterator reads, callback locking, socket lookup,
+and map operations directly in local source. Compared UNIX, TCP, UDP,
+and task-file iterator callbacks and the positive sockmap test. |
+| 6 | Verified `HEAD` and Makefile version. Dry-ran the runtime patch
+and applied the companion diffs to temporary copies. Compiled the exact
+baseline and patched predicate bodies in an isolated harness with
+program-type resolution and logging stubbed: **33 assertions passed
+before and 33 after**. This tested the decision logic. No patched v7.3.6
+kernel was booted. |
+| 7 | Read the BPF, iterator, and sockmap maintainer entries and
+inspected the last 20 path-limited commits for the verifier and
+subsystem. |
+| 8 | Checked Kbuild, `.config`, load authorization, iterator execution,
+socket locking, the earlier lockdep and KASAN reports, and the local
+selftest’s load expectation. No production incident count or new v7.3.6
+runtime failure was verified. |
+| 9 | Checked the conclusion against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7), confirmed upstream ancestry, and verified that the tracked
+checkout remained clean. |
 
 **YES**
 
- fs/btrfs/disk-io.c | 53 ++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 44 insertions(+), 9 deletions(-)
+ kernel/bpf/verifier.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index a7210ba6de26a..628faa95fabf5 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -1171,6 +1171,8 @@ static struct btrfs_root *btrfs_get_global_root(struct btrfs_fs_info *fs_info,
- 		return btrfs_grab_root(fs_info->stripe_root);
- 	case BTRFS_REMAP_TREE_OBJECTID:
- 		return btrfs_grab_root(fs_info->remap_root);
-+	case BTRFS_DATA_RELOC_TREE_OBJECTID:
-+		return btrfs_grab_root(fs_info->data_reloc_root);
- 	default:
- 		return NULL;
- 	}
-@@ -1308,8 +1310,15 @@ static struct btrfs_root *btrfs_get_root_ref(struct btrfs_fs_info *fs_info,
- 	 *
- 	 * This is namely for free-space-tree and quota tree, which can change
- 	 * at runtime and should only be grabbed from fs_info.
-+	 *
-+	 * The data reloc tree is also such a tree.  It is loaded at mount time
-+	 * by read_data_reloc_root() and never inserted into the radix tree, as
-+	 * radix tree keys are of type `unsigned long`, which is 32 bits wide
-+	 * on 32-bit platforms.
-+	 * Casting the objectid to `unsigned long` can therefore result in a
-+	 * conflict with a subvolume.
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 8af8d02332a41..57424172f8548 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -9114,6 +9114,7 @@ static bool may_update_sockmap(struct bpf_verifier_env *env, int func_id)
+ {
+ 	enum bpf_attach_type eatype = env->prog->expected_attach_type;
+ 	enum bpf_prog_type type = resolve_prog_type(env->prog);
++	const char *afname = env->prog->aux->attach_func_name;
+ 
+ 	if (func_id != BPF_FUNC_map_update_elem &&
+ 	    func_id != BPF_FUNC_map_delete_elem)
+@@ -9124,7 +9125,8 @@ static bool may_update_sockmap(struct bpf_verifier_env *env, int func_id)
  	 */
--	if (!btrfs_is_fstree(objectid) && objectid != BTRFS_DATA_RELOC_TREE_OBJECTID)
-+	if (!btrfs_is_fstree(objectid))
- 		return ERR_PTR(-ENOENT);
- again:
- 	root = btrfs_lookup_fs_root(fs_info, objectid);
-@@ -1424,6 +1433,39 @@ struct btrfs_root *btrfs_get_new_fs_root(struct btrfs_fs_info *fs_info,
- 	return btrfs_get_root_ref(fs_info, objectid, anon_dev, true);
- }
- 
-+/* Read and initialize the data reloc tree. */
-+static struct btrfs_root *read_data_reloc_root(struct btrfs_fs_info *fs_info)
-+{
-+	struct btrfs_key key = {
-+		.objectid = BTRFS_DATA_RELOC_TREE_OBJECTID,
-+		.type = BTRFS_ROOT_ITEM_KEY,
-+		.offset = (u64)-1,
-+	};
-+	struct btrfs_root *root;
-+	int ret;
-+
-+	root = btrfs_read_tree_root(fs_info->tree_root, &key);
-+	if (IS_ERR(root))
-+		return root;
-+
-+	if (btrfs_root_refs(&root->root_item) == 0) {
-+		ret = -ENOENT;
-+		goto fail;
-+	}
-+
-+	/*
-+	 * This tree can share blocks with some other fs tree during
-+	 * relocation and we need a proper setup by btrfs_init_fs_root().
-+	 */
-+	ret = btrfs_init_fs_root(root, 0);
-+	if (ret)
-+		goto fail;
-+	return root;
-+fail:
-+	btrfs_put_root(root);
-+	return ERR_PTR(ret);
-+}
-+
- /*
-  * Return a root for the given objectid.
-  *
-@@ -2274,12 +2316,7 @@ static int btrfs_read_roots(struct btrfs_fs_info *fs_info)
- 				   PTR_ERR(root));
- 		}
- 	} else {
--		/*
--		 * This tree can share blocks with some other fs tree during
--		 * relocation and we need a proper setup by btrfs_get_fs_root().
--		 */
--		root = btrfs_get_fs_root(tree_root->fs_info,
--					 BTRFS_DATA_RELOC_TREE_OBJECTID, true);
-+		root = read_data_reloc_root(fs_info);
- 		if (IS_ERR(root)) {
- 			if (!btrfs_test_opt(fs_info, IGNOREBADROOTS)) {
- 				location.objectid = BTRFS_DATA_RELOC_TREE_OBJECTID;
-@@ -3841,8 +3878,6 @@ int __cold open_ctree(struct super_block *sb, struct btrfs_fs_devices *fs_device
- 	btrfs_put_block_group_cache(fs_info);
- 
- fail_tree_roots:
--	if (fs_info->data_reloc_root)
--		btrfs_drop_and_free_fs_root(fs_info, fs_info->data_reloc_root);
- 	free_root_pointers(fs_info, true);
- 	invalidate_and_check_btree_folios(fs_info);
- 
+ 	switch (type) {
+ 	case BPF_PROG_TYPE_TRACING:
+-		if (eatype == BPF_TRACE_ITER)
++		if (eatype == BPF_TRACE_ITER &&
++		    !strcmp(afname + strlen(BPF_ITER_FUNC_PREFIX), "sockmap"))
+ 			return true;
+ 		break;
+ 	case BPF_PROG_TYPE_SOCK_OPS:
 -- 
 2.53.0
 
