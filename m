@@ -1,80 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861230;
-	b=w2olKR9c+5xV0uuS0wRbbsrKjPh/Tde+bRktR8d/Sa95fRZBoQGP3MJ7rnyFWkhgW2G8
-	 004bPPPZBq6BVZ71M235+8bykmRrxZjEfD190JPh8JUMeLlrdxZ/5x5gSXgLtxrOLKriy
-	 I8LmUsintfGxQAt2wWlRCUliwkPwmRzNEe4jA3EAPGbnxECqTy2Mh3W5x6EdrCOld4bev
-	 9M9+bKusBAoRAbp+Q00eINKLSklOxals00pkrqsjU7cFH8pASJ6ifq/vDAJzyDKk1dE1W
-	 5m8Mr8sr9Ow0RDkGtYSoNU9XNvi0kzbhzGViciWzJN+lkDDHyWy6LJ2sIq4nKA0wPvQ==
+	t=1797861526;
+	b=xgfCTX+5qyzAsohn40jNf36Q9G7XHW5H5M2FSvkw4vcLvY8rORADCKQWwW5JmcHQfp34
+	 Xo1kCjIbKyKegK5razGlQzkwzKyWMbcXjXl1iEypmILU/CwYQ/pt7V8g8ZnLxjQl63QeL
+	 ifhvUYD7cmRko6xBgUjseANbAeWdp/FI3nwyOnJNZe15YMD96L8c05RVMu3/mR34AfXzY
+	 6YSvHK8k2k/PmOpVthe8PRrewku5XmZyPeDZ2q0bji1pPUFZUQTav0nV4qUJ4u8CaEwAt
+	 WLInftg6rvq7svw+mFFn2XoWpl0MLN5ULoqt+rj3kuPi2XgMtiYmSEvsVWw38lE0oPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861230;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=DBNGp033BmWEOVlhKBX0L9brE7IpfnMtnZSO/qJRbBY=;
-	b=o2W87tVP1WNV/6l47ixrrLlmXhse4/KuzXrJBHXPzYRCe52jyKwTakD7ru93yWjvMvIb
-	 /e89siBr7WfzB1rS70iQPhVmaONFuhGKru0jxiFPhbe3IfD/UA+noT7qOkQLmrGFROvHT
-	 KIN4UyEO3d2eqjD/A7j3c2oCMCsqyhyXkNoJ2OLv6eWlQyTgrbMAapMKgfPcntUqacTeJ
-	 ggCMSNn4FDzyh0VUH3liTmvFcWL9qBM46Pot7J8HuHZSti4T3G+gyUYV5JYyzzpbYoQsV
-	 AmVaFK4I06R5vGzULRrwXPGnynYr3Q867gOSdvIn7l4hdOTNfPB5qb5Wgws8gGsnXPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861526;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=TI5hhQUdc7IgIQ5wwrk7LPWYnQg6WXO+xRAYx4rd4UI=;
+	b=MFUm5pn3ZRNb9tn/btIAbv1uK8SfH04H6GHwAFxMasgLU4I1FcADbxe733q4JMCne1Af
+	 dgnt+sihy74GdUsy/PyxxbKW8rFC7wAv1zpT9QMavm24RC+BdHFcv8/jPrT9YxDsCoskI
+	 9HXsdXO90o2Aw0tY37ClGmsVXTl17A5jkCDL4Lu5PB53/PeVyASkxHitK4ZiMFtPqkDVY
+	 tB8hVL1oeYimg4ZcW3B8A8Q5ujrCuOpct598BkT8wOaDPCItttWTawaCHVD//GuhogNvJ
+	 R6UXHmrDQ39yy8Qd8OgMs9I2YGYVLlB5rsvREBAn28zLYoKN567nsOotSZ2i6DEGlkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDMpEOQz;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGAnjjEn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EBD606A31A;
-	Mon, 21 Dec 2026 13:53:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4EBD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F992606A337
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 13:58:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DDMpEOQz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797861230; x=1829397230;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=DBNGp033BmWEOVlhKBX0L9brE7IpfnMtnZSO/qJRbBY=;
-  b=DDMpEOQzq05WocA+U9O+LYjEXkRAlDgOXdTnYgWRlrvqLNMm0nCN9tgm
-   xw4/qlSasp63+y22xn1qYiwZ/sEsPLDVEbRfNn9Pu//CleGsMSUuilm4U
-   5LMOwXnd1b08PkS7P+QL3tr8t3cUaCnOPRfB+//+T4lR4AXKI/1OTzEhq
-   HT6/FjDpbYg0eMiSjlyK/TJnLYKtzMQf5x29N73/bWjXUg9Tl1c/pk865
-   +fos+e711827USLD5rGp/k5rXglIAtC99OdEaIRrW0KIw+jBSwmtYKmtN
-   zoRCs/4fxmIixrUemHNAVt7NAo4eVnpp1LpGEkJx1jQbB5MZ4jBfUbSyS
-   A==;
-X-CSE-ConnectionGUID: 0Xe4C+ctQx+jMcNCxNnUzg==
-X-CSE-MsgGUID: ja9v/a0hRci9GjxwP9WBSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6812498"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="6812498"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:53:49 -0800
-X-CSE-ConnectionGUID: AK+Na+ygSta9BKelPDPanw==
-X-CSE-MsgGUID: zX+7UkokQO+XQrdJH1Fh6Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
-   d="scan'208";a="18519386"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa004.jf.intel.com with ESMTP; 21 Dec 2026 05:53:47 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id A2A1B99; Mon, 21 Dec 2026 14:53:45 +0100 (CET)
-Date: Mon, 21 Dec 2026 14:53:45 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Madhavadas Pottekkat <madhavadas@google.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Benson Leung <bleung@chromium.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] usb: typec: ucsi: Handle GET_ERROR_STATUS as a
- bitmask
-Message-ID: <aykvaZN48Yx_Ywg7@black.igk.intel.com>
-References: <20261217185756.3837321-1-madhavadas@google.com>
- <20261217185756.3837321-2-madhavadas@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGAnjjEn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50A081F000D9;
+	Mon, 21 Dec 2026 13:58:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797861525;
+	bh=TI5hhQUdc7IgIQ5wwrk7LPWYnQg6WXO+xRAYx4rd4UI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NGAnjjEnR3XS7Hx/oDaU9ce+OeKnGrd0OanWwtc0Kp+X8kCZtiQ13ruil3g/eXpZT
+	 DCRbvOO6xpbz+8BxK3Wx86fpoFzp5ixmlxWDG4qksA6gyQFVoYzhm2J2wufBQU6tVl
+	 A8JqZwOJ//MW+g4gYcnOTcatKDDcHyiwcwVSEe8YMqBCt8VOI8DZ6wNXNfVGSzGEc+
+	 FMahHmNpTQPSYnRprdtW7OeKPC4ihtTsHQ8J66F9vLbasq32QG+QR++J6GJFYkL01g
+	 Fhb/HbQ0tV8mfzm1xXrCL1A+T7DlWlMngq2e7rDebRS1/Wq8vtJhw1smfn0TjFHrxD
+	 iND1QnMeGgLtA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] KVM: x86: Compute the LVTT mask on-demand
+Date: Mon, 21 Dec 2026 08:58:43 -0500
+Message-ID: <20261221135716.2095116-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122005-graveness-scabby-76d4@gregkh>
+References: <2026122005-graveness-scabby-76d4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,144 +59,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217185756.3837321-2-madhavadas@google.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 06:57:55PM +0000, Madhavadas Pottekkat wrote:
-> Per the UCSI specification, the Error Information field returned by
-> GET_ERROR_STATUS is a 16-bit bitmask rather than a single enum value,
-> and a PPM may set multiple error bits simultaneously (for example,
-> UCSI_ERROR_OVERCURRENT | UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90).
-> 
-> ucsi_read_error() currently evaluates the returned value with a scalar
-> switch statement. When multiple error bits are set, execution falls
-> through to the default branch, logging "unknown error" and returning
-> -EIO instead of reporting each set condition and returning an
-> appropriate error code such as -ECOMM.
-> 
-> Evaluate all defined UCSI_ERROR_* bits with bitwise checks so every
-> active condition is logged, specific errno mappings (-EINVAL, -EPERM,
-> -EOPNOTSUPP, -ECOMM, -EPROTO) are preserved for both single-bit and
-> composite error masks, and zero or unknown error bits are logged at the
-> end before returning.
-> 
-> Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Google Gemini
-> Signed-off-by: Madhavadas Pottekkat <madhavadas@google.com>
+From: Sean Christopherson <seanjc@google.com>
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+[ Upstream commit 534811e91ece8f5a7b75d59e9a48a96426c45b6a ]
 
-> ---
->  drivers/usb/typec/ucsi/ucsi.c | 74 +++++++++++++++++++----------------
->  1 file changed, 41 insertions(+), 33 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-> index 9e453d216c16..dbf3a80c9561 100644
-> --- a/drivers/usb/typec/ucsi/ucsi.c
-> +++ b/drivers/usb/typec/ucsi/ucsi.c
-> @@ -168,6 +168,21 @@ static int ucsi_run_command(struct ucsi *ucsi, u64 command, u32 *cci,
->  
->  static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
->  {
-> +	const u16 driver_bug_errors = UCSI_ERROR_INVALID_CON_NUM |
-> +				      UCSI_ERROR_UNREGONIZED_CMD |
-> +				      UCSI_ERROR_INVALID_CMD_ARGUMENT;
-> +	const u16 known_errors = driver_bug_errors |
-> +				 UCSI_ERROR_INCOMPATIBLE_PARTNER |
-> +				 UCSI_ERROR_CC_COMMUNICATION_ERR |
-> +				 UCSI_ERROR_DEAD_BATTERY |
-> +				 UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL |
-> +				 UCSI_ERROR_OVERCURRENT |
-> +				 UCSI_ERROR_PARTNER_REJECTED_SWAP |
-> +				 UCSI_ERROR_HARD_RESET |
-> +				 UCSI_ERROR_PPM_POLICY_CONFLICT |
-> +				 UCSI_ERROR_SWAP_REJECTED |
-> +				 UCSI_ERROR_REVERSE_CURRENT_PROTECTION |
-> +				 UCSI_ERROR_SET_SINK_PATH_REJECTED;
->  	u64 command;
->  	u16 error;
->  	u32 cci;
-> @@ -179,49 +194,42 @@ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
->  	if (ret < 0)
->  		return ret;
->  
-> -	switch (error) {
-> -	case UCSI_ERROR_INCOMPATIBLE_PARTNER:
-> -		return -EOPNOTSUPP;
-> -	case UCSI_ERROR_CC_COMMUNICATION_ERR:
-> -		return -ECOMM;
-> -	case UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL:
-> -		return -EPROTO;
-> -	case UCSI_ERROR_DEAD_BATTERY:
-> -		dev_warn(ucsi->dev, "Dead battery condition!\n");
-> -		return -EPERM;
-> -	case UCSI_ERROR_INVALID_CON_NUM:
-> -	case UCSI_ERROR_UNREGONIZED_CMD:
-> -	case UCSI_ERROR_INVALID_CMD_ARGUMENT:
-> +	if (error & driver_bug_errors)
->  		dev_err(ucsi->dev, "possible UCSI driver bug %u\n", error);
-> -		return -EINVAL;
-> -	case UCSI_ERROR_OVERCURRENT:
-> +	if (error & UCSI_ERROR_DEAD_BATTERY)
-> +		dev_warn(ucsi->dev, "Dead battery condition!\n");
-> +	if (error & UCSI_ERROR_OVERCURRENT)
->  		dev_warn(ucsi->dev, "Overcurrent condition\n");
-> -		break;
-> -	case UCSI_ERROR_PARTNER_REJECTED_SWAP:
-> +	if (error & UCSI_ERROR_PARTNER_REJECTED_SWAP)
->  		dev_warn(ucsi->dev, "Partner rejected swap\n");
-> -		break;
-> -	case UCSI_ERROR_HARD_RESET:
-> +	if (error & UCSI_ERROR_HARD_RESET)
->  		dev_warn(ucsi->dev, "Hard reset occurred\n");
-> -		break;
-> -	case UCSI_ERROR_PPM_POLICY_CONFLICT:
-> +	if (error & UCSI_ERROR_PPM_POLICY_CONFLICT)
->  		dev_warn(ucsi->dev, "PPM Policy conflict\n");
-> -		break;
-> -	case UCSI_ERROR_SWAP_REJECTED:
-> +	if (error & UCSI_ERROR_SWAP_REJECTED)
->  		dev_warn(ucsi->dev, "Swap rejected\n");
-> -		break;
-> -	case UCSI_ERROR_REVERSE_CURRENT_PROTECTION:
-> +	if (error & UCSI_ERROR_REVERSE_CURRENT_PROTECTION)
->  		dev_warn(ucsi->dev, "Reverse Current Protection detected\n");
-> -		break;
-> -	case UCSI_ERROR_SET_SINK_PATH_REJECTED:
-> +	if (error & UCSI_ERROR_SET_SINK_PATH_REJECTED)
->  		dev_warn(ucsi->dev, "Set Sink Path rejected\n");
-> -		break;
-> -	case UCSI_ERROR_UNDEFINED:
-> -	default:
-> +
-> +	if (error & driver_bug_errors)
-> +		ret = -EINVAL;
-> +	else if (error & UCSI_ERROR_DEAD_BATTERY)
-> +		ret = -EPERM;
-> +	else if (error & UCSI_ERROR_INCOMPATIBLE_PARTNER)
-> +		ret = -EOPNOTSUPP;
-> +	else if (error & UCSI_ERROR_CC_COMMUNICATION_ERR)
-> +		ret = -ECOMM;
-> +	else if (error & UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL)
-> +		ret = -EPROTO;
-> +	else
-> +		ret = -EIO;
-> +
-> +	if (!error || (error & ~known_errors))
->  		dev_err(ucsi->dev, "unknown error %u\n", error);
-> -		break;
-> -	}
->  
-> -	return -EIO;
-> +	return ret;
->  }
->  
->  static int ucsi_send_command_common(struct ucsi *ucsi, u64 cmd,
-> -- 
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
-> 
+Compute the mask of legal bits for the LVTT (APIC Timer) on-demand instead
+of generating and caching the mask in response to guest CPUID changes.  If
+userspace sets CPUID multiple times, first with TSC_DEADLINE enabled and
+then without CPUID.0x1 at all, then KVM will incorrectly leave bit 18 set
+in the LVTT mask.
 
+Note!  Dropping bit 18 when TSC_DEADLINE isn't supported is subtly required
+for architectural correctness on both Intel and AMD, as the timer mode is
+controlled *only* by bit 17 when TSC_DEADLINE isn't supported.  Per the SDM:
+
+  If CPUID.01H:ECX.TSC_DEADLINE[24] = 0, the mode is determined by bit 17
+  of the register.
+
+and the APM:
+
+  The timer can operate in two modes, periodic and one-shot, under the
+  control of bit 17 (Timer Mode) in APIC Timer Local Vector Table Register.
+
+Fixes: a3e06bbe8445 ("KVM: emulate lapic tsc deadline timer for guest")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261216154456.93771-3-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[ sashal: replaced guest_cpu_cap_has() with guest_cpuid_has() for X86_FEATURE_TSC_DEADLINE_TIMER ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ arch/x86/kvm/cpuid.c |  8 +-------
+ arch/x86/kvm/lapic.c | 10 ++++++++--
+ arch/x86/kvm/lapic.h |  1 -
+ 3 files changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/arch/x86/kvm/cpuid.c b/arch/x86/kvm/cpuid.c
+index 24a8242024284..3f688569c5715 100644
+--- a/arch/x86/kvm/cpuid.c
++++ b/arch/x86/kvm/cpuid.c
+@@ -395,14 +395,8 @@ static void kvm_vcpu_after_set_cpuid(struct kvm_vcpu *vcpu)
+ 		guest_cpu_cap_set(vcpu, X86_FEATURE_GBPAGES);
+ 
+ 	best = kvm_find_cpuid_entry(vcpu, 1);
+-	if (best && apic) {
+-		if (cpuid_entry_has(best, X86_FEATURE_TSC_DEADLINE_TIMER))
+-			apic->lapic_timer.timer_mode_mask = 3 << 17;
+-		else
+-			apic->lapic_timer.timer_mode_mask = 1 << 17;
+-
++	if (best && apic)
+ 		kvm_apic_set_version(vcpu);
+-	}
+ 
+ 	vcpu->arch.guest_supported_xcr0 =
+ 		cpuid_get_supported_xcr0(vcpu->arch.cpuid_entries, vcpu->arch.cpuid_nent);
+diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
+index 9373b52b5ea39..0145372482976 100644
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -623,6 +623,12 @@ void kvm_apic_after_set_mcg_cap(struct kvm_vcpu *vcpu)
+ 	kvm_apic_set_version(vcpu);
+ }
+ 
++static __always_inline unsigned int kvm_apic_get_lvtt_mode_mask(struct kvm_lapic *apic)
++{
++	return BIT(17) |
++	       (guest_cpuid_has(apic->vcpu, X86_FEATURE_TSC_DEADLINE_TIMER) ? BIT(18) : 0);
++}
++
+ static const unsigned int apic_lvt_mask[KVM_APIC_MAX_NR_LVT_ENTRIES] = {
+ 	[LVT_TIMER] = LVT_MASK,      /* timer mode mask added at runtime */
+ 	[LVT_THERMAL_MONITOR] = LVT_MASK | APIC_MODE_MASK,
+@@ -1816,7 +1822,7 @@ static void kvm_lapic_reset_timer(struct kvm_lapic *apic, bool is_full_reload)
+ static void apic_update_lvtt(struct kvm_lapic *apic)
+ {
+ 	u32 timer_mode = kvm_lapic_get_reg(apic, APIC_LVTT) &
+-			apic->lapic_timer.timer_mode_mask;
++			 kvm_apic_get_lvtt_mode_mask(apic);
+ 
+ 	switch (timer_mode) {
+ 	case APIC_LVT_TIMER_ONESHOT:
+@@ -2460,7 +2466,7 @@ static int kvm_lapic_reg_write(struct kvm_lapic *apic, u32 reg, u32 val)
+ 	case APIC_LVTT:
+ 		if (!kvm_apic_sw_enabled(apic))
+ 			val |= APIC_LVT_MASKED;
+-		val &= (apic_lvt_mask[0] | apic->lapic_timer.timer_mode_mask);
++		val &= (apic_lvt_mask[LVT_TIMER] | kvm_apic_get_lvtt_mode_mask(apic));
+ 		kvm_lapic_set_reg(apic, APIC_LVTT, val);
+ 		apic_update_lvtt(apic);
+ 		break;
+diff --git a/arch/x86/kvm/lapic.h b/arch/x86/kvm/lapic.h
+index a0668b0b1d36b..7893a8242e36e 100644
+--- a/arch/x86/kvm/lapic.h
++++ b/arch/x86/kvm/lapic.h
+@@ -47,7 +47,6 @@ struct kvm_timer {
+ 	s64 period; 				/* unit: ns */
+ 	ktime_t target_expiration;
+ 	u32 timer_mode;
+-	u32 timer_mode_mask;
+ 	u64 tscdeadline;
+ 	u64 expired_tscdeadline;
+ 	u32 timer_advance_ns;
 -- 
-heikki
+2.53.0
+
