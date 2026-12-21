@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875152;
-	b=cfuMzxslhdgVbjQ9gS63TmtAvJWAGKUmiLyKejERC4nmW37AtcxJBc0TaXGq/l/x9a21
-	 jwzHr7v3Q129ynI/MHUPRefFmcAk4PvUlluzZozvBD0FiHP0eT/6jXaR5UlD3ZYocgJZL
-	 dzBBe9SxezLjoy8p3eNsrdoyr8fbNbm1f3ST7Qxjpm8+AszG2oYm7OR7KCWod61V8X0ku
-	 AuOIe7wyelvkpGPOCWR6gbfa3xDhKWkch1UEieSGv4D1HxhzOxNLwPYpn8maRba6kcx7E
-	 ZMgBDCn3TKJplrdJ5bPnECwhwAVhXX0LDUBEyjP4FvIp2nR/+vrRcb6OyW0E4M0yh/Q==
+	t=1797875158;
+	b=ZpViksfhXlbILydKp2NXwpk99/Eu9dz3+ouaPfTGh2IQ0wODGf2GtmYDN60vFxXr8Q3m
+	 lryQoAzvGO1MC5ic5D2htT41nyRiVMHFRg9TMZJXvwl9UJl9A7ryX3DRimIuYuNhar6vp
+	 U5d6OEM3HRjuRSatzpbTyDDthFKquh4X2XIqolUHgwFeEDlUZWDUBMcAlI6IoV7Ndz/Gn
+	 9KhUHV60kId3A7L6lUF5hPG7b4C8BP9TG17Twq3U3wgZmw8VfKXILF+pGj2a9pdVoLyrN
+	 t7/KRNe9KU9Uar6oj/WrjPRXLxcR42I8/8Bq8NW/AOQUaVHD5tXvAApWpDAq81i4Eow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875158;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cKJ3tOEmABGkyP166VWihxtLB9QK530qwvilXF9cWPM=;
-	b=0e9IYah5bhMO5a3/xzdzWqdZv2qEu+fT3g64hjXq73Eh6v0PC5i4vrBongUmBa5nWSDh
-	 3wJMG9zZsIpbrPGw267D1qEs/hOXCPgFs1LNnVQcUf79ond4TbiPu+bFgmz54OApsu+Z5
-	 zqxT6WMx8JQDqRYhD4dtivCG8ceZgebf4zhkvC8H2QrDtNf0Jh7A4wZ1I3mIgkKXPuVGx
-	 iR/zcwHqeFXV+xHb2Gakl1lJWxX8zIH3EFkxVUjBn9lc0bTpqa4fhYn8LOb6uee/Z4N4W
-	 Zq87XmXGwhI7PHCuLQC05ZkoBRsTzCkYsb2ohQ5n470lX4akYSubq5j3/QRJb33cBQw==
+	bh=pUawr0QCTpaq5Cl9QStWzYNci7ZaTP2ZImIWZhruplc=;
+	b=B3sgOJAsmAqVEDxytZ60N+nGfiaPgkAnhmn416sO9ldXC2wfw3mQo4DJygV7B7Ctxnhb
+	 26GZfAc+MiP5okXiWqxJnxw3lN1OO93IttDdrFvOF1O4jjRpRkXECb/FlcBXxbIwZfsX8
+	 DzeFr0eD0mgfdm6QbR838VX1fnvSPXXDbxdEzbTN4+SGwS0Vl9VJLaUuu74UFPCW+jPP4
+	 x0GAbJHlotLfzVXpgBoAHo5L3DvGJ6IkVDGxsUHH2Td5pPeZNcX0CWmcWWOb0ZjfYEUP0
+	 P6U45l2+l/Gwpnr59bAOu81iuYqjZvuj1BLYxs3j7u0mQNoV/0t9C7Epu21RdSb8gLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5I1GfsD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jsmwbvuc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8576C608A220;
-	Mon, 21 Dec 2026 17:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563536184CAC;
+	Mon, 21 Dec 2026 17:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5I1GfsD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 660A21F000DD;
-	Mon, 21 Dec 2026 17:45:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jsmwbvuc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262F21F000DE;
+	Mon, 21 Dec 2026 17:45:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875152;
-	bh=cKJ3tOEmABGkyP166VWihxtLB9QK530qwvilXF9cWPM=;
+	s=k20260515; t=1797875158;
+	bh=pUawr0QCTpaq5Cl9QStWzYNci7ZaTP2ZImIWZhruplc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E5I1GfsDw20K1SVl8gTO3GiOzTvAIhAnjzkc2XgGoFXrENaYTkuJQE+o8/LS6UCet
-	 NRCB94M1gGAwruEb6wfW/kpkTZ5TMA2kK7x9YgWkVbIPSIaGcrMz6Uos7BKs0os2Hh
-	 BywFLziuoV3iQVH64xXjwpC6LgzRbnMQfD6WnIajUpFeTqFlNPK5hZLT0xeXUwlwdP
-	 hT2Gh+ZlY05K8d0jYa+WnhvLMjB3R5I28PGWCG65vWAPKgTRoUWf6+OKx4stBLQMCJ
-	 nwDhjB2lAX2psgw1TvKZBTE5thAC/fg48d7ExA1b0G4mFjkBIcYSm9FA4vqYbEWYDQ
-	 hmwrsOF/M+NBw==
+	b=JsmwbvucGcO7ttHcdKHRzccMO/FhKXRtMng/THxts0+liMVj2NyFTZkEzvopJvM7U
+	 XKLdfBtaKWRtcPCFRW0FcV5Pc2tPiBB1ypUQlyyDpikVQb0Qmr1b7GRev2e2iXatRi
+	 Qchl79UyFytSpZSA7dzt5Lmxrs0+68OotdbVwkjqREnGa3IKOuonYjkISBJuBhDhGx
+	 8D4NGew/JBRMCN/VgHxUAaId956s9Hu7Q4bdaCqnyuz89ep1Um/jUoTBMwpQNMUbP0
+	 MIlEloqBtajws5altjDEpt2YGMCIp1ffkkMyyNoiwzEWvx7rnOZENKRMvFdX6jMXDR
+	 hMyeejYnhzqfQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Slavin Liu <bolin.liu@seu.edu.cn>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Jammy Huang <jammy_huang@aspeedtech.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	dmaengine@vger.kernel.org,
+	airlied@redhat.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: fsl-edma: check channel acquisition before use
-Date: Mon, 21 Dec 2026 12:06:25 -0500
-Message-ID: <20261221171316.1184659-1070-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/ast: DisplayPort edid supports 256 bytes
+Date: Mon, 21 Dec 2026 12:06:28 -0500
+Message-ID: <20261221171316.1184659-1073-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,321 +72,447 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Slavin Liu <bolin.liu@seu.edu.cn>
+From: Jammy Huang <jammy_huang@aspeedtech.com>
 
-[ Upstream commit bfd958664fccd794377a8adb74b492498c824643 ]
+[ Upstream commit b35be235d92b2826e1111bff4c85e080ffd8ca28 ]
 
-dma_get_slave_channel() can return NULL when acquiring a channel fails,
-for example if fsl_edma_alloc_chan_resources() cannot request an IRQ.
-fsl_edma3_xlate() dereferences that return value to update privatecnt.
+DisplayPort supports EDID up to 256 bytes (blocks 0 and 1). Update the
+block check to allow these two blocks. For any block beyond that
+(i.e. the monitor's EDID is larger than the 256 bytes ASPEED DP can
+hold), report it as an all-zero block instead of a read failure.
 
-Acquire and check the channel before publishing its source ID and
-request parameters. A NULL-only check after the existing source-ID
-assignment would leave the failed request marked as in use, causing
-fsl_edma_srcid_in_use() to reject a subsequent request for that source.
-The channel resource-allocation callback does not consume these request
-parameters, so set them only after acquisition succeeds. The existing
-scoped mutex release and successful-channel return are preserved.
+Also remove the manual checksum/extension-count patch of block 0's
+last four bytes. That code was already dead, so the condition can never
+be true.
 
-Detected by static analysis and reviewed with AI-assisted source auditing.
-
-Assisted-by: LLM
-Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260911060902.94153-1-bolin.liu@seu.edu.cn
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Jammy Huang <jammy_huang@aspeedtech.com>
+Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Link: https://patch.msgid.link/20260819-upstream_ast_dp_edid-v3-1-15d36c28afe2@aspeedtech.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bfd958664fcc` to the checked-out v7.3.6 tree.** A failed IRQ
-request can make `dma_get_slave_channel()` return NULL, which this
-tree’s eDMA driver immediately dereferences. The patch handles that
-failure before recording the channel as in use, so a later request for
-the same source can succeed. It applies cleanly, compiles for ARM64, and
-passed a focused failure-and-retry test.
+The ASPEED DisplayPort EDID reader in this 7.3.6 tree rejects every
+extension block, and the DRM EDID helper then throws away the whole
+EDID. This commit fixes that.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `dmaengine: fsl-edma`. Action `check`. The
-  stated intent is to verify channel acquisition before using the
-  result.
-- **1.2 Record:** The committed trailers are `Assisted-by: LLM`,
-  `Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>`, `Reviewed-by:
-  Frank Li <Frank.Li@nxp.com>`, `Link:
-  https://patch.msgid.link/20260911060902.94153-1-bolin.liu@seu.edu.cn`,
-  and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The commit has no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer. The original submission does identify the introducing commit.
-  [Original submission](https://patch.msgid.link/20260911060902.94153-1-
-  bolin.liu@seu.edu.cn)
-- **1.3 Record:** The author identifies an IRQ allocation failure as a
-  concrete path to a NULL dereference at `chan->device->privatecnt++`.
-  The message also explains why the acquisition must precede the source-
-  ID assignment. Static analysis found the defect. The message supplies
-  no crash trace, affected-version range, or hardware test result.
-- **1.4 Record:** This is an explicit correctness fix. The less obvious
-  part is preserving retry behavior after the immediate crash is fixed.
+**Step 1.1**
+Record: [drm/ast] [supports / update] Allow the ASPEED DisplayPort EDID
+reader to return the 256 bytes the hardware actually stores (blocks 0
+and 1), and stop failing reads past that.
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: Tags present:
+- Signed-off-by: Jammy Huang <jammy_huang@aspeedtech.com> (author,
+  ASPEED)
+- Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de> (ast reviewer in
+  MAINTAINERS)
+- Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+- Link: https://patch.msgid.link/20260819-upstream_ast_dp_edid-v3-1-
+  15d36c28afe2@aspeedtech.com
 
-- **2.1 Record:** One file, `drivers/dma/fsl-edma-main.c`, with four
-  lines added and one removed. The single hunk changes only
-  `fsl_edma3_xlate()`.
-- **2.2 Record:** Previously, the translator selected a channel, wrote
-  five request fields, acquired the channel, and dereferenced the result
-  unconditionally. The patch first acquires the selected channel and
-  returns NULL on failure. On success it writes the same five fields,
-  increments `privatecnt`, and returns the acquired channel. [Local
-  translator](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:294)
-- **2.3 Record:** The primary bug is a NULL pointer dereference. The
-  ordering also matters because `fsl_edma_srcid_in_use()` checks every
-  channel for a matching **nonzero** source ID. A NULL check placed
-  after the assignment would allow a failed request to block its own
-  retry. [Source-ID check](/home/sasha/linux-cve/drivers/dma/fsl-edma-
-  main.c:235)
-- **2.4 Record:** The allocation callback uses the channel clock,
-  descriptor pool, and IRQ information. It consumes none of the five
-  deferred fields. The existing scoped mutex covers the new return. The
-  principal limitation is that a failed acquisition ends this
-  translation attempt, even on hardware that could offer another
-  channel. [Allocation callback](/home/sasha/linux-cve/drivers/dma/fsl-
-  edma-common.c:842)
+No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. That
+absence is expected for this review and is not a negative signal. The
+message-id is a single-patch v3 (`v3-1`), not patch 1 of a multi-patch
+series.
 
-### Phase 3 — Git history
+**Step 1.3**
+Record: The message says DisplayPort EDIDs are up to 256 bytes, so the
+driver should accept blocks 0 and 1. Anything larger than the ASPEED
+buffer should come back as an all-zero block rather than a read error.
+It also says the manual rewrite of block 0 bytes 126–127 is dead and can
+be deleted. No stack trace, no version range, no user report in the
+message itself. The failure mode is implied: extension reads currently
+fail.
 
-- **3.1 Record:** Blame assigns the current dereference to
-  `2e7b5cf72e51`, but its parent already contained the same unchecked
-  operation. Inspecting `72f5801a4e2b` showed that it introduced
-  `fsl_edma3_xlate()` with the dereference. Ancestry checks place its
-  first mainline release at v6.6 and confirm it is in local `HEAD`.
-- **3.2 Record:** The committed message has no `Fixes` trailer. The
-  original RFC names `72f5801a4e2b` (“dmaengine: fsl-edma: integrate v3
-  support”), consistent with the introducing diff. Later local changes
-  added duplicate-source detection (`9542961494bf`) and moved the
-  source-ID write ahead of acquisition (`2e7b5cf72e51`). Both are
-  ancestors of this checkout.
-- **3.3 Record:** The file history also contains `3fa53518ad41`, an
-  earlier channel-selection fix, and `90d21f6e57a8`, the scoped-mutex
-  conversion. Both are present. The candidate is a standalone change.
-- **3.4 Record:** The path-limited author search found no earlier Slavin
-  Liu commit under `drivers/dma/` in local `HEAD`. The relevant driver
-  maintainer is Frank Li, who reviewed this patch and authored the
-  original translator. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:10394)
-- **3.5 Record:** No prerequisite backport is needed. The helper,
-  source-ID check, selection logic, and mutex guard are present. The
-  local driver blob matches the candidate’s parent blob exactly.
+**Step 1.4**
+Record: This is a real bug fix written as a capability update. "Supports
+256 bytes" is the hardware limit the driver was not honoring. Removing
+the checksum rewrite is dead-code removal, not a behavior change,
+because the condition can never fire.
 
-### Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-- **4.1 Record:** `b4 dig` matched the RFC by patch ID. It found one
-  revision, v1. Frank Li suggested removing the RFC label and including
-  Joy Zou, who had changed this logic. He then gave `Reviewed-by`. The
-  five-message thread contains no human NAK or stable nomination.
-  [Initial
-  review](https://lore.kernel.org/r/aqQWpnGmv1NxUGcr@SMW015318/) ·
-  [Final review](https://lore.kernel.org/r/aqgZmtQwpZoxuTzd@lizhi-
-  Precision-Tower-5810/)
-- **4.2 Record:** Original recipients included Frank Li, DMAengine
-  maintainer Vinod Koul, and the `imx`, `dmaengine`, and `linux-kernel`
-  lists. Vinod confirmed mainline application. [Maintainer reply](https:
-  //lore.kernel.org/r/178949379263.248239.2249782721178774310.b4-
-  ty@kernel.org/)
-- **4.3 Record:** The targeted bug-report search returned this patch
-  thread. It yielded no independent crash report, hardware reproduction,
-  or affected-user count. An automated reviewer asked whether
-  multiplexed allocation should try another channel and flagged pre-
-  existing concerns about `privatecnt`, legacy-translator cleanup, free-
-  time state updates, and pool allocation. The thread did not establish
-  those other concerns as consequences of this patch. [Automated review]
-  (https://lore.kernel.org/r/20260911062609.D49AE1F00893@smtp.kernel.org
-  /)
-- **4.4 Record:** `b4 dig -a`, the author/subject archive search, and
-  the maintainer’s `[1/1]` reply identified a single patch. No companion
-  change was found.
-- **4.5 Record:** Stable-list searches by exact subject and by the
-  specific dereference found no matching discussion. A broader search
-  found discussion of the earlier fixed-channel parameter change. No
-  stable-specific technical objection to this candidate surfaced.
+**Step 2.1**
+Record: One file, `drivers/gpu/drm/ast/ast_dp.c`. One function,
+`ast_astdp_read_edid_block()`. About +8 / −16 lines. Single-file
+surgical change.
 
-### Phase 5 — Code semantics
+**Step 2.2**
+Record:
+- Hunk 1, probe path used by `get_modes`: `block > 0` returned `-EIO`
+  before any I/O. After the change, blocks 0 and 1 fall through into the
+  existing register read. `block > 1` does `memset(buf, 0, len)` and
+  returns 0, without taking `modeset_lock`.
+- Hunk 2, same read loop: deletes the `if (i == 31)` rewrite that added
+  byte 126 into the checksum and forced the extension count to 0.
 
-- **5.1 Record:** `fsl_edma3_xlate()` is the only modified function.
-- **5.2 Record:** `fsl_edma_probe()` registers it as the device-tree DMA
-  translation callback when `drvdata->dmamuxs` is zero. The OF DMA core
-  invokes that callback during channel requests and can also dispatch
-  through an OF DMA router. The direct request path runs under a mutex.
-  [Driver registration](/home/sasha/linux-cve/drivers/dma/fsl-edma-
-  main.c:885) · [OF request dispatch](/home/sasha/linux-
-  cve/drivers/dma/of-dma.c:292)
-- **5.3 Record:** The translator checks source ownership and calls
-  `dma_get_slave_channel()`. That helper calls `dma_chan_get()`, which
-  invokes the driver’s resource allocator. A negative allocator result
-  propagates back to the helper, which unwinds its private count and
-  returns NULL. Both per-channel IRQ request error paths in the driver
-  can return such an error. [DMA core acquisition](/home/sasha/linux-
-  cve/drivers/dma/dmaengine.c:455) · [NULL return](/home/sasha/linux-
-  cve/drivers/dma/dmaengine.c:710)
-- **5.4 Record:** An in-tree example is i.MX93 LPUART. Its device tree
-  specifies eDMA channels for RX and TX. Serial-port startup calls
-  `lpuart_request_dma()`, then `dma_request_chan()`, OF DMA, and the
-  translator. A user with device access can reach startup through
-  ordinary TTY use. The ability of an unprivileged user to *cause
-  acquisition to fail* was not established. [i.MX93 DMA
-  wiring](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/freescale/imx91_93_common.dtsi:299) · [UART
-  channel request](/home/sasha/linux-
-  cve/drivers/tty/serial/fsl_lpuart.c:1728)
-- **5.5 Record:** The sibling `fsl_edma_xlate()` already checks the
-  acquired pointer before dereferencing it. Both translators contain a
-  driver-side `privatecnt` increment on success, in addition to the core
-  increment. The candidate preserves that existing behavior. [Sibling
-  translator](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:273)
+**Step 2.3**
+Record: Logic / correctness fix, plus dead-code removal.
+- The hardware EDID window is 64 dwords (256 bytes). The loop already
+  computes `offset = (i + block * EDID_LENGTH) / 4` and rejects `offset
+  >= 64`. Block 1 uses offsets 32–63, which that check already allows.
+  The `block > 0` test was an extra software refusal.
+- `for (i = 0; i < rdlen; i += 4)` never takes `i == 31`, so the
+  extension-count rewrite never ran. Deleting it does not change runtime
+  behavior.
+- Returning 0 with a zeroed buffer is deliberate. `_drm_do_get_edid()`
+  treats any non-zero return from the block callback as
+  `EDID_BLOCK_READ_FAIL`, and that status `goto fail`s the entire EDID,
+  including block 0.
 
-### Phase 6 — Local applicability
+**Step 2.4**
+Record: The block-0/1 change is obviously correct and matches the
+existing offset guard. Dead-code removal is obviously correct. The zero-
+block path is a small, contained workaround so a monitor whose EDID is
+larger than 256 bytes does not lose blocks 0 and 1. Regression risk is
+low: monitors with no extensions never request block 1; monitors with
+one extension start returning the block the hardware already captured.
+No new API, no lock-order change, no change to the I/O sequence for
+blocks the driver already read.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
-  `1a0388846138`. The Makefile agrees. Lines 335–336 contain the
-  unchecked acquisition and dereference. [Affected
-  lines](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:335)
-- **6.2 Record:** `git apply --check` passed. Applying the patch to an
-  isolated copy with zero fuzz produced blob `6934ac8826976`, exactly
-  matching the upstream result. No adjustment is required.
-- **6.3 Record:** The local history includes related selection and
-  parameter fixes. Direct inspection confirms the failure remains in
-  `HEAD`.
+One nuance, verified in this tree: an all-zero extension has a checksum
+of 0, and `edid_block_check()` only returns `EDID_BLOCK_ZERO` when the
+checksum does not match. A zero extension therefore comes back as
+`EDID_BLOCK_OK` and is kept, not filtered by
+`edid_filter_invalid_blocks()`. The detailed-timing walker ignores tag 0
+(`default: break`), so this does not oops. For EDIDs larger than 256
+bytes the tail blocks are blank but the real blocks remain usable. That
+is still better than discarding the EDID.
 
-### Phase 7 — Subsystem
+## Phase 3: Git history
 
-- **7.1 Record:** **PERIPHERAL** under the requested classification.
-  This is the Freescale/NXP eDMA platform driver. The patch changes one
-  translator and leaves the generic DMA core untouched.
-- **7.2 Record:** `drivers/dma/` is active. Its latest 20 local commits
-  include multiple driver fixes. The narrower eDMA history distinguishes
-  the long-standing dereference from the later parameter-ordering
-  change.
+**Step 3.1**
+Record: `git blame` on `ast_astdp_read_edid_block()`:
+- `if (block > 0) return -EIO` and `for (i = 0; i < rdlen; i += 4)` come
+  from `0e35457eb4b75` (Thomas Zimmermann, 2024-08-22), "drm/ast: astdp:
+  Use struct drm_edid and helpers". That commit is an ancestor of HEAD.
+- `if (i == 31)` was introduced with the DP driver in `594e9c04b5864`
+  (KuoHsiang Chou, 2022-05-03). Before `0e35457eb4b75` the loop was `for
+  (i = 0; i < 32; i++)`, so `i == 31` really did clear byte 126 and fix
+  the checksum, and the driver handed DRM a single 128-byte EDID. The
+  2024 conversion stepped `i` by 4 and added the `block > 0` failure,
+  which made the clear dead and made any advertised extension fatal.
 
-### Phase 8 — Impact and risk
+**Step 3.2**
+Record: No Fixes: tag. The introducing commit is `0e35457eb4b75`, and it
+is in this tree. Its message even says the device "does not seem to
+support EDID extensions" because the driver cleared that field, and "a
+later update might fix that." The clear was already dead in that same
+commit.
 
-- **8.1 Record:** Exposure is platform- and configuration-specific. It
-  requires `CONFIG_FSL_EDMA`, an OF DMA consumer, and a controller using
-  this translator. The local match table includes affected i.MX8QM,
-  i.MX8ULP, i.MX93, and i.MX95 configurations. [Driver
-  configuration](/home/sasha/linux-cve/drivers/dma/Kconfig:218) ·
-  [Platform data](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:562)
-- **8.2 Record:** An eligible channel must fail acquisition. IRQ
-  allocation is a verified error path. The defect requires no timing
-  race. Its field frequency is unknown.
-- **8.3 Record:** **CRITICAL under the supplied oops rubric.** The
-  unchecked access can turn a recoverable resource failure into a kernel
-  NULL dereference. No actual system-wide panic or security exploit was
-  verified.
-- **8.4 Record:** **High benefit, low regression risk.** The patch
-  removes a crash path and keeps the source available for retry. A
-  multiplexed request can still fail on its first eligible channel, as
-  the reviewer observed. The new failure return is understood by the OF
-  caller, and the successful path passed the focused test.
+**Step 3.3**
+Record: Recent history of `ast_dp.c` is modeset and locking work.
+Nothing else changes this EDID block check. `git log --grep=EDID --
+drivers/gpu/drm/ast/` shows no later fix for this failure. Standalone
+patch, not part of a multi-commit series.
 
-### Phase 9 — Synthesis
+**Step 3.4**
+Record: Jammy Huang is an ASPEED engineer with earlier ast fixes in this
+tree (black screen after resume, DP modeset failure, soft lockup).
+Thomas Zimmermann is the listed ast reviewer and the author of the 2024
+conversion that introduced the bug.
 
-- **9.1 Record:** Evidence for backporting includes the concrete error
-  propagation, local presence, exact patch fit, driver-maintainer
-  review, ARM64 compilation, and successful retry test. The remaining
-  limitations are the first-channel failure behavior, unknown field
-  incidence, and lack of a hardware run.
-- **9.2 Record:** The six requested stable checks yield the following
-  results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 3.5**
+Record: No prerequisite commit. The patch only edits
+`ast_astdp_read_edid_block()`, which exists here and is passed to
+`drm_edid_read_custom()` from `ast_astdp_connector_helper_get_modes()`.
+It applies on its own.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Verified allocator contract,
-  ARM64 compile, and mocked failure/retry test of the patched functions
-  |
-  | Fixes a real user-affecting bug | PASS | A normal driver request
-  reaches an unchecked nullable return |
-  | Important failure | PASS | Kernel NULL dereference on resource
-  failure |
-  | Small and contained | PASS | One function, one hunk, +4/−1 |
-  | No new feature or API | PASS | Existing helper, fields, lock, and
-  callback contract |
-  | Applies to this tree | PASS | Clean application and exact upstream
-  result blob |
+## Phase 4: Mailing list
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver crash fix.
-- **9.4 Record:** The local tree contains the defect and accepts the
-  reviewed fix without adaptation. The remaining test limitation does
-  not outweigh the verified failure path.
+`b4 dig` was not usable: the commit is not in this checkout, so there is
+no local hash to match. lore.kernel.org returned an Anubis challenge.
+The thread was read from the dri-devel archive on lists.freedesktop.org.
 
-### Verification
+**Step 4.1**
+Record: v1 (2026-03-13), v2 (2026-03-17), v3 (2026-08-19). The committed
+text is v3, the latest revision.
+- v1 only changed `block > 0` to `block > 1` and still returned `-EIO`.
+- Thomas pointed at the extension-count rewrite and asked for the count
+  to be clamped so DRM would accept a shortened EDID.
+- Jammy reported that rewrite is dead because `i += 4`.
+- Jani Nikula (Intel, EDID) said the kernel should stop modifying EDIDs.
+  Ville Syrjälä said mangling belongs in `drm_edid.c`, and that a
+  successful read of a zeroed block should surface as `EDID_BLOCK_ZERO`
+  and be filtered. That checksum assumption is not true for extension
+  blocks in this tree (see Phase 2).
+- Jammy's follow-up, quoted in the August thread, is the actual bug:
+  `_drm_do_get_edid()` treats `EDID_BLOCK_READ_FAIL` as fatal for every
+  block, so `-EIO` on block 1 drops the entire EDID whenever the monitor
+  reports more than one block.
+- v3 zeros the buffer for `block > 1` and returns 0, and deletes the
+  dead rewrite.
+- Thomas's v3 reply: "I know it's controversial, but there appears to be
+  no better solution now." Then Reviewed-by. No NAK of v3. No Cc: stable
+  suggestion.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the supplied message and the path-matched upstream Git
-commit. Compared the committed trailers with the original RFC. |
-| 2 | Checked the blob diff and `--numstat`. Read the translator,
-duplicate-ID lookup, complete allocator, and mutex-guard definitions. |
-| 3 | Ran targeted blame, inspected the introducing and reworking diffs,
-searched file and author history, and checked ancestry against `HEAD`
-and release tags. This distinguished the original defect from the later
-line attribution. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all five
-messages. Direct web/HTML fetches failed. Lore’s mailbox search
-interface succeeded for the author, bug-report, and stable-list queries.
-|
-| 5 | Semcode was unavailable. Source searches traced the OF dispatch
-sites, DMA core, IRQ allocation callback, sibling translator, TTY
-startup, and device-tree consumer. |
-| 6 | Checked `git describe`, the Makefile, driver blob IDs, local
-history, and `git apply --check`. A zero-fuzz application in an isolated
-copy reproduced the expected result. |
-| 7 | Read the DMAengine and Freescale entries in `MAINTAINERS`, driver
-Kconfig and platform data, and the latest 20 subsystem commits. |
-| 8 | Cross-compiled `fsl-edma-main.o` and `fsl-edma-common.o` with
-ARM64 defconfig and `CONFIG_FSL_EDMA=y`. Initial sandbox and isolated-
-build attempts hit exhausted `/tmp` inodes, missing build inputs, and an
-unavailable aggregate object target. Both individual ARM64 objects
-subsequently compiled. |
-| 9 | Ran the patched translator and source-ID helper with mocked
-acquisition in fixed and multiplexed modes. Failed acquisition preserved
-request state, same-source retry succeeded, and a duplicate request was
-rejected. Checked the six criteria against the local rules and removed
-the temporary test files. |
+**Step 4.2**
+Record: Reviewers on the thread were Thomas Zimmermann (ast), Jani
+Nikula, and Ville Syrjälä. The maintainer path that merged it is
+Thomas's Reviewed-by and Signed-off-by. dri-devel is the list in
+MAINTAINERS for this driver.
 
-**Unverified:** On-hardware behavior, real-world failure frequency,
-affected-user count, and whether an unprivileged user can induce the
-underlying resource failure. The verdict relies on the local code path
-and the verified patch behavior.
+**Step 4.3**
+Record: No separate bugzilla or syzbot report. The author described real
+monitors: most of the ones he sees have exactly two EDID blocks, which
+is the case this patch makes work. Severity is loss of EDID, not a crash
+report.
+
+**Step 4.4**
+Record: One patch, three revisions. No sibling patches are required.
+
+**Step 4.5**
+Record: No stable-list discussion found. lore stable search was blocked
+by the same Anubis wall; the dri-devel thread itself does not mention
+stable.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1**
+Record: Only `ast_astdp_read_edid_block()` is modified.
+
+**Step 5.2**
+Record: The only caller is `ast_astdp_connector_helper_get_modes()`, via
+`drm_edid_read_custom()`. That helper is `.get_modes` on the AST DP
+connector. DRM calls it from probe and from userspace mode enumeration
+when the connector's physical status is connected. Not an interrupt
+handler. It is the normal path for a plugged-in DP monitor.
+
+**Step 5.3**
+Record: On blocks 0 and 1 it takes `ast->modeset_lock`, programs CRTC
+index registers `0xe4`/`0xe5`, and reads `0xd6`–`0xdb`. On `block > 1`
+it only memsets and returns. Callees of the failure path are
+`edid_block_read()` → `_drm_do_get_edid()`.
+
+**Step 5.4**
+Record: Connected AST DP monitor → `get_modes` →
+`drm_edid_read_custom()` → read block 0. If byte 126
+(`edid->extensions`) is non-zero, the core reads block 1. Today that
+returns `-EIO`, `edid_block_read()` returns `EDID_BLOCK_READ_FAIL`, and
+`_drm_do_get_edid()` frees the EDID and returns NULL.
+`_drm_edid_connector_add_modes()` then returns 0 because `drm_edid` is
+NULL. The connected branch of `ast_astdp_connector_helper_get_modes()`
+has no `drm_add_modes_noedid()` fallback; that fallback exists only when
+the monitor is disconnected. Reachable from normal display setup.
+Unprivileged users who can open the DRM device can trigger it; the
+practical trigger is a connected monitor.
+
+**Step 5.5**
+Record: `git grep` found `extension headers not supported` only in
+`ast_dp.c`. VGA, SIL164, and DP501 do not share this check.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`. The buggy code is present at
+`drivers/gpu/drm/ast/ast_dp.c` lines 91–92 and 157–169. The bug arrived
+with `0e35457eb4b75` (August 2024), which is an ancestor of this tree.
+The fix is not in the tree (`block > 1` does not appear).
+
+**Step 6.2**
+Record: The pre-patch text matches this file. Expected backport
+difficulty: clean apply, at most a line-offset fuzz. No conflicting
+local edit of this function.
+
+**Step 6.3**
+Record: No other fix for this EDID failure is in `drivers/gpu/drm/ast/`.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: DRM, AST server graphics (`drivers/gpu/drm/ast/`). MAINTAINERS:
+Dave Airlie maintainer, Thomas Zimmermann and Jocelyn Falempe reviewers,
+status Supported. Criticality: IMPORTANT for machines with an ASPEED BMC
+GPU and the AST DP output (AST2600 sets `AST_TX_ASTDP` and calls
+`ast_dp_launch()`). Not core MM/VFS, but this is the display path on a
+very common server BMC.
+
+**Step 7.2**
+Record: The ast driver is still actively changed in this tree (format
+handling, register cleanups, DP modeset). The EDID bug has been present
+since the 2024 helper conversion, not from last month's code.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific. Users of the ASPEED proprietary DisplayPort
+output. VGA and other AST transmitters are unaffected.
+
+**Step 8.2**
+Record: Trigger is a connected DP monitor whose base block advertises at
+least one extension. That is the normal EDID for DisplayPort monitors;
+the author said most monitors he sees have two blocks. It happens on
+every mode probe while the monitor is connected, not only on an error
+path. A local user with the DRM node can trigger it; the usual trigger
+is just plugging the monitor in.
+
+**Step 8.3**
+Record: Failure mode is total loss of EDID modes on a connected output
+(`get_modes` returns 0). No oops, deadlock, or memory corruption.
+Severity: HIGH. The display cannot be programmed from the monitor's
+timings. Before `0e35457eb4b75`, the same monitors at least got the
+base-block modes, because the extension count was cleared and only 128
+bytes were parsed. This is a regression, not a theoretical missing
+feature.
+
+**Step 8.4**
+Record: Benefit is high for that hardware: EDID and modes work again,
+including the second 128-byte block the firmware already stored. Risk is
+low: one function, no API change, the I/O path for block 0 is untouched,
+and the new block-1 path uses the offset window the driver already
+considered valid. The zero-fill for blocks beyond 256 bytes is the
+reviewed compromise; it can leave blank-but-checksum-valid tail blocks
+in an oversized EDID, which mode parsing ignores.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For backporting:
+- Real regression since August 2024, present in this tree.
+- Connected monitors with a standard extension EDID get no modes at all.
+- Fix is small, matches hardware, and was reviewed by the ast reviewer
+  after v1 was rejected.
+- Applies to the code that is actually in 7.3.6.
+- Dead rewrite removal cannot change behavior.
+
+Against:
+- Not a crash, leak, or security bug.
+- Jani objected to intentionally synthesizing zero blocks as a long-term
+  EDID design. Thomas accepted v3 anyway because any error return fails
+  the whole EDID.
+- In this tree those zero extensions are kept as valid blocks, not
+  filtered. That only affects EDIDs larger than 256 bytes, and it does
+  not bring back the current total failure.
+- No Tested-by tag. The author did describe behavior on monitors he has.
+
+Unresolved: lore.kernel.org itself could not be fetched (Anubis). The
+dri-devel archive copies of v1–v3 and the review replies were read
+instead. No stable@ thread was found.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Block 1 fits the existing
+   256-byte window; the deleted condition is unreachable; v3 was
+   reviewed by the ast reviewer. No separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Extension reads fail the
+   entire EDID, so `get_modes` returns 0 while a monitor is connected.
+3. Important issue? PASS. HIGH: display modes disappear. Not a panic,
+   but a regression that makes the connected output unusable for mode
+   setting.
+4. Small and contained? PASS. One function, net deletion.
+5. No new features or APIs? PASS. It returns EDID bytes the hardware
+   already holds and avoids a hard failure past that. No new uapi.
+6. Can apply to the local tree? PASS. The pre-patch code is in v7.3.6
+   and the introducing commit is an ancestor.
+
+**Step 9.3**
+Record: Not a device-id, quirk, DT, build, or documentation exception.
+It qualifies as a normal bug fix.
+
+**Step 9.4**
+This should be backported to this tree. A connected ASPEED DP monitor
+that advertises an EDID extension currently loses every mode, because
+the 2024 conversion both refuses extension blocks and no longer clears
+the extension count. The patch reads the two blocks the hardware stores
+and keeps an oversized EDID from failing closed. It is small, reviewed,
+and already matches the code in 7.3.6.
+
+Verification:
+- [Phase 1] Parsed the provided subject and tags: Jammy Huang author,
+  Thomas Zimmermann Reviewed-by and Signed-off-by, msgid
+  `20260819-upstream_ast_dp_edid-v3-1-...`. No Fixes/Reported-by/Cc:
+  stable.
+- [Phase 2] Read `ast_astdp_read_edid_block()` in this tree: `block > 0`
+  returns `-EIO`; `i` steps by 4; `if (i == 31)` is present and
+  unreachable.
+- [Phase 2] Read `_drm_do_get_edid()`: `EDID_BLOCK_READ_FAIL` on any
+  extension does `goto fail` and returns NULL.
+  `drm_edid_connector_add_modes()` returns 0 when there is no EDID.
+- [Phase 2] Read `edid_block_compute_checksum()` / `edid_block_check()`:
+  an all-zero extension checksum matches, so status is `EDID_BLOCK_OK`,
+  not `EDID_BLOCK_ZERO`. Tag 0 hits `default: break` in
+  `drm_for_each_detailed_block()`.
+- [Phase 3] `git blame` attributes the refusal and the `i += 4` loop to
+  `0e35457eb4b75`. `git show` of that commit shows the old loop was `for
+  (i = 0; i < 32; i++)` and that it added `block > 0`.
+- [Phase 3] `git merge-base --is-ancestor 0e35457eb4b75f HEAD`
+  succeeded. `git log --oneline` on `ast_dp.c` and `git log --grep=EDID
+  -- drivers/gpu/drm/ast/` show no later fix.
+- [Phase 4] lore fetch blocked by Anubis. Read v1/v2/v3 and replies from
+  lists.freedesktop.org dri-devel (March messages 555459, 555838,
+  555860, 555866, 555992, 556020, 556025, 556026, 556042, 556046,
+  556050; August 589882, 589889, 590069, 590073, 590396). Thomas's v3
+  reply is Reviewed-by, noting the approach is controversial.
+- [Phase 4] Patchwork API confirmed v3 id 747259, v2 id 712363, v1 id
+  711606, same diff as the commit. Comment HTML on patchwork was also
+  Anubis-blocked.
+- [Phase 5] Only caller is `ast_astdp_connector_helper_get_modes()` at
+  line 425, registered as `.get_modes`. Connected path has no no-EDID
+  fallback; the disconnected path does.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7/3/6. Pre-patch strings still in
+  `ast_dp.c`. `block > 1` is absent.
+- [Phase 7] MAINTAINERS "DRM DRIVER FOR AST SERVER GRAPHICS CHIPS":
+  Thomas Zimmermann is a reviewer. `ast_2600.c` calls `ast_dp_launch()`
+  for `AST_TX_ASTDP`.
+- [Phase 8] Failure mode verified as zero modes on a connected DP
+  connector, not a panic.
+- UNVERIFIED: Could not open the lore.kernel.org thread directly. The
+  freedesktop archive copies were used instead. No separate user bug
+  report beyond the author's description of monitors with two EDID
+  blocks.
 
 **YES**
 
- drivers/dma/fsl-edma-main.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/ast/ast_dp.c | 24 ++++++++----------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/dma/fsl-edma-main.c b/drivers/dma/fsl-edma-main.c
-index d9fb717b5b53c..6934ac8826976 100644
---- a/drivers/dma/fsl-edma-main.c
-+++ b/drivers/dma/fsl-edma-main.c
-@@ -326,13 +326,16 @@ static struct dma_chan *fsl_edma3_xlate(struct of_phandle_args *dma_spec,
- 		if ((dma_spec->args[2] & FSL_EDMA_ODD_CH) && !(i & 0x1))
- 			continue;
+diff --git a/drivers/gpu/drm/ast/ast_dp.c b/drivers/gpu/drm/ast/ast_dp.c
+index 5f266a05419ba..f22c0c215a216 100644
+--- a/drivers/gpu/drm/ast/ast_dp.c
++++ b/drivers/gpu/drm/ast/ast_dp.c
+@@ -88,8 +88,14 @@ static int ast_astdp_read_edid_block(void *data, u8 *buf, unsigned int block, si
+ 	int ret = 0;
+ 	unsigned int i;
  
-+		chan = dma_get_slave_channel(chan);
-+		if (!chan)
-+			return NULL;
-+
- 		fsl_chan->srcid = dma_spec->args[0];
- 		fsl_chan->priority = dma_spec->args[1];
- 		fsl_chan->is_rxchan = dma_spec->args[2] & FSL_EDMA_RX;
- 		fsl_chan->is_remote = dma_spec->args[2] & FSL_EDMA_REMOTE;
- 		fsl_chan->is_multi_fifo = dma_spec->args[2] & FSL_EDMA_MULTI_FIFO;
+-	if (block > 0)
+-		return -EIO; /* extension headers not supported */
++	if (block > 1) {
++		/* ASPEED DP's EDID buffer holds blocks 0 and 1 only (256
++		 * bytes). Report anything beyond that as an all-zero block
++		 * rather than a read failure.
++		 */
++		memset(buf, 0, len);
++		return 0;
++	}
  
--		chan = dma_get_slave_channel(chan);
- 		chan->device->privatecnt++;
- 		return chan;
+ 	/*
+ 	 * Protect access to I/O registers from concurrent modesetting
+@@ -154,20 +160,6 @@ static int ast_astdp_read_edid_block(void *data, u8 *buf, unsigned int block, si
+ 		ediddata[2] = ast_get_index_reg(ast, AST_IO_VGACRI, 0xda);
+ 		ediddata[3] = ast_get_index_reg(ast, AST_IO_VGACRI, 0xdb);
+ 
+-		if (i == 31) {
+-			/*
+-			 * For 128-bytes EDID_1.3,
+-			 * 1. Add the value of Bytes-126 to Bytes-127.
+-			 *		The Bytes-127 is Checksum. Sum of all 128bytes should
+-			 *		equal 0	(mod 256).
+-			 * 2. Modify Bytes-126 to be 0.
+-			 *		The Bytes-126 indicates the Number of extensions to
+-			 *		follow. 0 represents noextensions.
+-			 */
+-			ediddata[3] = ediddata[3] + ediddata[2];
+-			ediddata[2] = 0;
+-		}
+-
+ 		memcpy(buf, ediddata, min((len - i), 4));
+ 		buf += 4;
  	}
 -- 
 2.53.0
