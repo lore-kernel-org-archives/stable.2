@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874306;
-	b=fULRLbcYXx4MzycxlbtyXfPvQzUqrBogd2tNpzVDtsUnGHV8eDLzigqNi125Kj/g4Ce/
-	 cEYyuUbIoh743ZArzM8Ad96DzOHBAP9w1Zu/94iIq6gJVJlfVKvjp7DZ1raXvzolh4uOG
-	 nns6/Ghb5WDXy5Lpb/diHlh8Fp8/j6jOctSAaeALroWEeuRtaCHgGn0QW/ML3pWy4qDTP
-	 9pUGZxeUmnhI46E/CtRJuYmp91a2X/BCv3pcm7Nbd6tkY/AQm8DmYM4tUiw4vPRrl+lTW
-	 70uEWSBSac/63jYNRrAXOQQBb5vK9t2iBo4TuKhw9NLt6Y3/aU9eAGc5X9uNvKwi8YQ==
+	t=1797874302;
+	b=y2qJvF+uniAyidgx7de4PR/ZyM0vMYsiAANyuxV7CgXXnxJ8D9YSr/FimcKVPnh+lgj0
+	 mRImN2ur3wgnE8STIhhdU50FkOH9yAswVF4dJgHvwzyInVFUw3Z3c5PCPlecb7r0wMnJO
+	 kFRoOhyAxaleHZCQUV1lr3tnFobSop8RMIBm2M7Q37KUcA4GoHE+/Yr+g9nRUB93t7E3L
+	 O/zatoSuCOEQ+ZnnRmITWKTPbo2Kxkmd/ngYB5dtPg2t6zd05pFBeZud6uG2dCywgY92d
+	 BeqmV9ng8qGxEcO6hDtUIhsUIRNB4Ekk8bUkgYYcu/RgM5EDteijvYkxLTbPLj0xvOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874302;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
-	b=OW5AfAYM6UaVm1dayXIbvfKwfVlLW4lQMFZh7v7xuqz9jvFjI4kvBqzwjR7lgyY6K9xr
-	 9cL0HSlPAvEmUvQoxuhTvXB06VWpAvb4W2X4hJjPWy/OQwqrWj6TJcl0IvB93I+sjl1cr
-	 DxBjjhuXKAwNoDd17qeYE1JAclgK/iSgbCztN0UBi+VzQBk4Ltxb1UpO8jilofHwpOTtF
-	 pcnNTBfADNhOYH3nHr4MkOeBrOT1cyeRUy0FBs67aJi+xxYBn2elSRPIohsE1SJEEqSHS
-	 +f13IUxNix8cQKs/Xg0bs1mXh0WcDIRka8AxdNr8lcx2sDJmJ97bPu0/6Ma34LrKwZw==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=V9sw3jyYO0BzprPYI2HhJwI1oKpdRwmU7f03gZLOPow=;
+	b=hKEuMkVxEd0SiIWRkvJbzuDJEBrEowfJ1o1vI3HUwqwTLawOd8tiL1KdfBJXigQprT3p
+	 0o3y+0bgf+OVho3ep9iJJmvm/2DOouvo/VEV2Pucu9V3RkwznabKjj4p/kAx/sHuv5PlM
+	 hmC6jXWaaUimvyQruK9tuvdsYXuCuqRpS7Rfm9EXz13RD9OEilia7gO9LdsEBHXvHcCE3
+	 6J6HMGF7+UTBcLNb9aYEDJLYnf4E6xDxdv8CwAD+iQgOzVLstufDPwwYuonHLPO99JQ5o
+	 ZuiOYWG/fRoJg8QkHvH/T4lFbiSUQ54VkX8Bp9/kRcFeGcGezYSMNxR6TUbJ9HtRUBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdHLpByU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21A25609B08D;
-	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272B4606E10E;
+	Mon, 21 Dec 2026 17:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnlqQywr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABB901F00AEB;
-	Mon, 21 Dec 2026 17:31:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdHLpByU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C9141F000DA;
+	Mon, 21 Dec 2026 17:31:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874306;
-	bh=4/mBFMwwFJNqwraUZFiH0AcD/9U1pE5y7xlSTKsAzQE=;
+	s=k20260515; t=1797874302;
+	bh=V9sw3jyYO0BzprPYI2HhJwI1oKpdRwmU7f03gZLOPow=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MnlqQywrq8nMFiQNzZNudo5o72wTXg6BEZ44OK0pKjtTQ/JRd9E1Q/cltBTMcauTX
-	 BtBny7edi9aZEqiqX+W6Io8f4tPJsHeBwbYMY7d9qpuX3uopFZ2ECgzBHrTG7xnKte
-	 chNStBFYWwMtrURmze+dbWOwZk4geBYutQ33bOwJBU9Bh3xGEysA7sywyUCjr3DXdI
-	 F9hY5STaIXnTDhbpxuxNIUhgT7aTS4GDlZ/FUL/itLQRwFar5FjxSfLns5UROBS4oz
-	 Knfs1ewOZhVCEqSvkJ1QRYrJdmHdX91ag1GbAT9QhU1vZsExRpGnNXDJD98XXBioP6
-	 JE+LTbeDyfMSw==
+	b=PdHLpByUs6svoXdmBYGTBdbeQuhoTAkpUNp1l4z4ngStiRLg1HaAThv92GQ1TziXI
+	 m4YepzZCpYS57Dn2xdBxMBdPetp4yaI7FkCqO+RO37wxIkIr8lcvO11MyMNHdVHUBl
+	 qC674eDYze9Af5GrT3C4ckEwOS1e+wbkGgQH926+Ej/GkqAaQ3DGuHDvuVUBexXTGT
+	 AzrWcD7BfAcPW3WslPQMoN8gC/kRWO8hjbzN3x8rOGUWM83ej/HgwppM0vzQKaoh/D
+	 Me7SMVa4FT2VfOCzDooXRvP/L4CXtY74cQSzZ+ypqshCSg1DIEJCx24VnsuhR+AxXn
+	 af1nTp+28FkPw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Sandro Pischinger <kernel@sandropischinger.de>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	jiri@nvidia.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] netlink: specs: devlink: complete the port function nest
-Date: Mon, 21 Dec 2026 11:58:26 -0500
-Message-ID: <20261221171316.1184659-591-sashal@kernel.org>
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] ALSA: usb-audio: Add iface reset quirk for TASCAM US-16x08
+Date: Mon, 21 Dec 2026 11:58:24 -0500
+Message-ID: <20261221171316.1184659-589-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,399 +68,284 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Sandro Pischinger <kernel@sandropischinger.de>
 
-[ Upstream commit 4ced66fc97bf7f979f76256ee04a180f65261b7e ]
+[ Upstream commit 293821f3c53eb89d1ee6a92925750164d04826be ]
 
-dl-port-function stops at caps, but the nest also carries
-DEVLINK_PORT_FN_ATTR_DEVLINK (5) and DEVLINK_PORT_FN_ATTR_MAX_IO_EQS (6)
-both put by devlink_nl_port_function_attrs_put() on every port-get
-do and dump. YNL raises
+When suspending and resuming the playback stream, audible
+glitching/chirping appears on the audio interface's output for several
+seconds.
 
-  Space 'dl-port-function' has no attribute with value '6'
+On playback stream resumption, I observed an increase in feedback rate
+up to 48,038Hz. This stabilized back to 48,000Hz after ~20s.
 
-for any port reporting max_io_eqs or a nested devlink handle,
-i.e. for mlx5 SFs and VFs.
+This is mitigated by applying an interface reset on stream resumption,
+as introduced by John Keeping on the TASCAM Model 12.
 
-Commit 5af3e3876d56 ("devlink: Support setting max_io_eqs") added the
-uAPI value and the hand written policy but never touched the spec.
+Link: https://lore.kernel.org/20221129130100.1257904-1-john@metanate.com
 
-Add the missing attributes, subsequent commit reworks the code
-to use the YNL-generated policy.
-
-Link: https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Sandro Pischinger <kernel@sandropischinger.de>
+Link: https://patch.msgid.link/20261012124255.10485-1-kernel@sandropischinger.de
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4ced66fc97bf` to the checked-out Linux v7.3.6 tree.** I
-reproduced both decoding failures with this checkout’s Python YNL
-decoder. Before the patch, a port reply containing attribute 5 or 6
-raised an exception. After applying the candidate to a temporary copy,
-the same replies decoded as a peer devlink handle and `max-io-eqs: 32`.
-All three files applied cleanly, both generated files matched the local
-generator’s output byte for byte, and the generated C object compiled.
+# Analysis: ALSA: usb-audio: Add iface reset quirk for TASCAM US-16x08
+(upstream 293821f3c53eb), for the local v7.3.6 tree
 
-### Phase 1 — Commit message forensics
+This is a hardware quirk entry for a device the tree already supports.
+It applies cleanly and has a clear failure mode the user can hear. My
+answer is YES.
 
-| Step | Record: |
-|---|---|
-| 1.1 | **Subsystem** `netlink: specs: devlink:`. **Verb** `complete`.
-The stated intent is to describe two existing attributes missing from
-the port-function nest. |
-| 1.2 | The complete trailers are `Link:
-https://patch.msgid.link/20260915161341.1053476-5-kuba@kernel.org` and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
-reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable Cc
-trailers. |
-| 1.3 | The author reports that YNL fails to decode port-get replies
-carrying a peer handle or maximum I/O event-queue count. The body
-identifies `5af3e3876d56` as the origin of the queue-count omission and
-gives the exception for attribute 6. It names mlx5 subfunctions and
-virtual functions, gives no affected release number, and describes the
-policy rewrite as subsequent work. |
-| 1.4 | This is a functional fix under a descriptive subject. An unknown
-attribute aborts strict YNL decoding of the reply. I reproduced that
-behavior separately for each attribute. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff analysis
+**1.1 Subject.** Record: subsystem `ALSA: usb-audio`; verb "Add"; it
+adds an interface-reset quirk for the TASCAM US-16x08 (USB ID
+0644:8047).
 
-| Step | Record: |
-|---|---|
-| 2.1 | `Documentation/netlink/specs/devlink.yaml` **+8/−0**,
-`net/devlink/netlink_gen.c` **+10/−1**, `net/devlink/netlink_gen.h`
-**+2/−1**. Total **+20/−2**. One spec and its two generated artifacts
-change. No function body changes. |
-| 2.2 | **YAML:** the list ending at `caps` gains `devlink` as a `dl-
-nested-devlink` nest and `max-io-eqs` as `u32`. **C:** a peer-handle
-policy is generated and the port-function policy gains entries for IDs 5
-and 6. **Header:** the new policy is declared and the port-function
-array bound grows to `DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1`. |
-| 2.3 | **Protocol-description mismatch.** The kernel’s UAPI and reply
-formatter already support both fields. The old spec gives YNL no mapping
-for either ID. The new entries supply the existing wire types at the
-correct positions. |
-| 2.4 | The fix is narrow and its correctness is directly testable. The
-generated policy also participates in `port-set` request validation, so
-there is a kernel-side effect. The local setter still performs its own
-strict nested parse, omits the output-only peer field from its input
-policy, and checks support before setting the queue count. Regression
-risk is low. |
+**1.2 Tags.** Record:
+- `Link:` to John Keeping's 2022 Tascam Model 12 patch, which introduced
+  the flag.
+- Author's SoB: Sandro Pischinger.
+- `Link:` to the patch.msgid of the submission.
+- Maintainer SoB: Takashi Iwai.
+- There is no Reported-by, Tested-by, Fixes: or Cc: stable tag. The
+  missing Fixes:/Cc: stable is expected for this review and is not held
+  against it.
 
-### Phase 3 — Git history
+**1.3 Body.** Record:
+- Symptom: after the playback stream is paused and resumed, the output
+  glitches and chirps for several seconds.
+- The author measured the explicit-feedback rate climbing to 48,038 Hz
+  and taking about 20 s to settle back to 48,000 Hz.
+- Fix: force an interface reset when the stream restarts. This is the
+  same workaround as the Model 12.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame identifies `0b7a2721e36c` as introducing the peer-handle
-UAPI and `f2f9dd164db0` as introducing the spec and generated policy
-ending at `caps`. Both first appeared in v6.7, so the peer handle was
-missing from the spec at its introduction. `5af3e3876d56` added the
-queue-count field in v6.10. All three commits are ancestors of this
-checkout. |
-| 3.2 | There is no formal `Fixes:` trailer. I followed the body
-reference anyway. `5af3e3876d56` added the UAPI enum entry, reply
-emission, handwritten input policy, and setter support. Its diff did not
-update `devlink.yaml`. The current local spec confirms the omission
-persisted. |
-| 3.3 | This was patch 4 in a series. The relevant preceding change
-defined `dl-nested-devlink`, which is present locally through
-`d9a8d1dc40a6`. The following change, `3ec610a6bb12`, converts the
-setter to generated policy. The decoder test passed without that
-conversion. |
-| 3.4 | `MAINTAINERS` lists Jakub Kicinski as a general networking
-maintainer and Jiri Pirko as the devlink maintainer. Path-limited author
-history shows Kicinski also authored the initial partial devlink spec,
-`74bf6477c18b`, and related spec corrections. |
-| 3.5 | The reusable nested-handle type, both UAPI constants, and the
-generated index-range validator exist in v7.3.6. Applying, regenerating,
-and compiling the candidate independently confirmed that no additional
-patch is needed here. |
+**1.4 Hidden fix?** Record: it is not hidden. It is an openly stated
+hardware workaround for a misbehaving device.
 
-### Phase 4 — Mailing-list investigation
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the patch ID. It found v1 **4/8** on September
-10 and v2 **4/9** on September 15, 2026. The v2 submission records no
-change to this patch. The automated review suggested origin tags for
-stable tracking, a description for `max-io-eqs`, and noted the inherited
-`netns-id` signedness issue. I found no NAK in either retrieved patch
-discussion. [v1 submission](https://lore.kernel.org/netdev/2026091020031
-2.2665792-5-kuba@kernel.org/) · [v2 submission](https://lore.kernel.org/
-netdev/20260915161341.1053476-5-kuba@kernel.org/) · [v2 review](https://
-lore.kernel.org/netdev/178958612108.22033.8567015919160539222@kernel.org
-/) |
-| 4.2 | `b4 dig -w` confirmed that netdev, Jiri Pirko, the networking
-maintainers, Donald Hunter, and NVIDIA recipients were included. The
-retrieved patch replies were automated. I found no independent human
-review or test endorsement for this patch. |
-| 4.3 | The commit link leads to the submission. An archive search for
-the decoder error returned the patch discussions. I found no separate
-user report or affected-user count. Local decoder testing independently
-confirmed the symptom. |
-| 4.4 | The cover letter and patches 3–5 establish the dependency
-direction. Patch 3 supplies the nested-handle description. Patch 4 fixes
-decoding. Patch 5 separates writable attributes and replaces the
-handwritten setter policy. [Series cover letter](https://lore.kernel.org
-/netdev/20260915161341.1053476-1-kuba@kernel.org/) · [Setter conversion]
-(https://lore.kernel.org/netdev/20260915161341.1053476-6-
-kuba@kernel.org/) |
-| 4.5 | The v1 automated reviewer explicitly suggested tags so affected
-stable trees would pick up the fix. Searches of the stable archive by
-subject and by attribute names returned no matches. I found no separate
-maintainer nomination or objection there. [v1 review](https://lore.kerne
-l.org/netdev/178915747642.219967.2565421837062696358@kernel.org/) |
+**2.1 Inventory.** Record: one file, `sound/usb/quirks.c`, +3 lines in
+`quirk_flags_table[]`. No functions change; it is a single table entry.
 
-### Phase 5 — Code semantics and reachability
+**2.2 Behaviour change.** `snd_usb_init_quirk_flags_table()`
+(quirks.c:2739) stops at the first entry that matches.
+- Before: 0644:8047 fell through to `VENDOR_FLG(0x0644, /* TEAC Corp. */
+  QUIRK_FLAG_CTL_MSG_DELAY | QUIRK_FLAG_IFACE_DELAY)`.
+- After: the new `DEVICE_FLG` entry matches first. It carries
+  `CTL_MSG_DELAY | IFACE_DELAY | FORCE_IFACE_RESET`.
+- So the two flags the device already had are kept. The only new
+  behaviour is `FORCE_IFACE_RESET`.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The changed C objects are `devlink_dl_port_function_nl_policy`
-and the new `devlink_dl_nested_devlink_nl_policy`. The validation
-function visible in the diff context is untouched. |
-| 5.2 | On input, `devlink_port_set_nl_policy` references the generated
-port-function policy. On output, both `devlink_nl_port_get_doit()` and
-the dump callback `devlink_nl_port_get_dump_one()` use
-`devlink_nl_port_fill()`. The notification and port-creation reply paths
-also reuse that formatter. |
-| 5.3 | `devlink_nl_port_function_attrs_put()` calls
-`devlink_port_fn_max_io_eqs_fill()`, which writes a `u32` when the
-driver getter succeeds. It also calls
-`devlink_rel_devlink_handle_put()`, which emits a nested handle when the
-peer relation resolves. The formatter checks both on each fill. Their
-presence in the reply is conditional. |
-| 5.4 | A userspace `DEVLINK_CMD_PORT_GET` request reaches the single-
-port or dump handler, then the common formatter. Neither GET operation
-has an admin-permission flag. YNL decodes the returned attributes using
-the operation’s attribute set and recursively enters `dl-port-function`.
-An unprivileged reader with visibility of an affected port can encounter
-the error. |
-| 5.5 | The local spec already uses `dl-nested-devlink` for device-level
-`nested-devlink` and for `parent-dev` replies. The candidate reuses that
-representation. Its inherited `netns-id` is `u32`, while the kernel
-emits it with `nla_put_s32()`. The author addressed the negative-
-sentinel display issue separately in the series discussion. [Author’s re
-sponse](https://lore.kernel.org/netdev/20260917182146.228f838f@kernel.or
-g/) |
+**2.3 Mechanism.** Record: hardware workaround (category h). In
+`snd_usb_endpoint_stop()` (endpoint.c:1711), the flag makes playback
+(OUT) endpoints set `ep->need_prepare = true` and `iface_ref->need_setup
+= true`. On the next start, the interface is switched to alt 0 and back,
+which clears the device's stale feedback state.
 
-### Phase 6 — Applicability to the local tree
+**2.4 Quality.** Record: the patch is obviously correct and minimal. The
+flag only acts on this device, and only on playback-endpoint stop. The
+same flag is already used here by Esoteric D-05X, TEAC Model 12, UD-701,
+UD-507, Esoteric XD, AB13X and SPACETOUCH. Regression risk is very low:
+at worst one device does an extra interface re-setup on stream restart.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The local UAPI defines IDs 5 and 6, the formatter emits them, and the
-local spec stops at ID 4. [UAPI enum](/home/sasha/linux-
-cve/include/uapi/linux/devlink.h:738) · [Port-function
-spec](/home/sasha/linux-
-cve/Documentation/netlink/specs/devlink.yaml:960) · [Reply
-formatter](/home/sasha/linux-cve/net/devlink/port.c:453) |
-| 6.2 | `git apply --check --verbose` passed for all three files. Only
-the YAML hunk moved, by 13 lines. I applied the exact diff to a
-temporary copy, regenerated the C and header with this checkout’s
-generator, compared both byte for byte, and compiled `netlink_gen.o`. No
-backport adjustments were necessary. |
-| 6.3 | Related local fixes describe other nests. None adds either field
-to `dl-port-function`. The unmodified local decoder raised the expected
-exceptions for both IDs, ruling out an equivalent fix for this path. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**3.1 Blame.** Record: `QUIRK_FLAG_FORCE_IFACE_RESET` and its consumer
+came from 67df411db3f02, "ALSA: usb-audio: Add quirk for Tascam Model
+12" (in for-linus-2022122101, the v6.2 cycle). It is in this tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT** — devlink is a networking device-management
-interface. The affected operation reads port information. The failure
-affects clients decoding that information. |
-| 7.2 | The last 20 path-limited `net/devlink/` commits include active
-work on port attributes, resource reporting, rate management, and
-reference leaks. Blame and the release ancestry checks establish the age
-of this particular mismatch. |
+**3.2 Fixes: tag.** Record: none. This adds a quirk entry, so there is
+no buggy commit to trace.
 
-### Phase 8 — Impact and risk
+**3.3 File history.** Record: recent changes to `quirks.c` in v7.3..HEAD
+are all independent quirk entries. Upstream, the commit sits among other
+standalone quirk additions in the v7.4 merge window. It is not part of a
+series and has no prerequisites.
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users run spec-driven YNL against devlink ports
-exposing one of these fields. The mlx5 PF/VF and SF operation tables
-both register the queue-count getter, and the mlx5 SF code establishes
-peer devlink relations. The devlink subsystem is gated by
-`CONFIG_NET_DEVLINK`. [mlx5 port operations](/home/sasha/linux-
-cve/drivers/net/ethernet/mellanox/mlx5/core/esw/devlink_port.c:132) ·
-[SF peer registration](/home/sasha/linux-
-cve/drivers/net/ethernet/mellanox/mlx5/core/sf/devlink.c:474) |
-| 8.2 | The trigger is an ordinary GET or dump containing either field,
-decoded with unknown attributes treated as errors. It is deterministic
-for that payload. Device capabilities and peer registration determine
-which fields appear. YNL’s permissive mode can instead return an
-`UnknownAttr` entry. [YNL decoder](/home/sasha/linux-
-cve/tools/net/ynl/pyynl/lib/ynl.py:1045) |
-| 8.3 | **MEDIUM** — one valid field can abort the port query or dump in
-userspace. The observed failure was a decoder exception. The
-investigation found no kernel crash, corruption, or security impact. |
-| 8.4 | **Benefit is high for affected tooling; regression risk is
-low.** The change restores a routine management operation, matches the
-existing wire format, and passes focused before-and-after tests. The
-principal risk is the enlarged request-validation policy. The
-handwritten setter continues to enforce the writable subset. [Generated
-request policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:93) ·
-[Setter validation](/home/sasha/linux-cve/net/devlink/port.c:781) |
+**3.4 Author.** Record: this is Sandro Pischinger's only commit under
+`sound/`. It was applied by subsystem maintainer Takashi Iwai.
 
-### Phase 9 — Stable decision
+**3.5 Dependencies.** Record: none. The flag, the vendor entry and the
+endpoint logic are all present. `git apply --check` succeeds on v7.3.6
+with only a -246 line offset.
 
-**9.1 Record:** The evidence for backporting is the reproduced user-
-visible failure, matching on-wire types, available prerequisite, clean
-application, exact regeneration, and successful object build. The
-limiting factors are the hardware-dependent reach, the change to
-generated input validation, and the inherited namespace-ID signedness
-issue. I tested representative encoded replies offline. Live mlx5
-behavior and the number of affected installations remain unverified.
+## Phase 4: Mailing list
 
-**9.2 Record:**
+**4.1 Thread.** Record:
+- `b4 dig -a` found one revision only: v1 on 2026-10-12. lore returned
+  503 for the full thread fetch.
+- I fetched the thread with `lei` instead: two messages, the patch and
+  Takashi's reply "Applied to for-next branch now. Thanks."
+- No NAKs, objections or stable nominations.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The local decoder failed before
-and returned the expected values after. Generated artifacts matched and
-the C object compiled. |
-| Fixes a real user-visible bug | PASS | A valid peer handle or queue
-count independently caused a strict YNL read to fail. |
-| Important issue | PASS | Loss of a normal port-management query or
-dump qualifies as a functional failure under the local stable rules.
-Severity is medium. |
-| Small and contained | PASS | 20 additions and 2 deletions across one
-spec and its generated C and header. |
-| No new feature or API | PASS | Both UAPI values, their wire types, and
-the kernel emitters predate the candidate. |
-| Applies to this tree | PASS | Exact patch applied to v7.3.6 with a
-YAML line offset only. |
+**4.2 Reviewers.** Record: sent to tiwai, with Cc to perex, John Keeping
+(author of the original flag), linux-sound and LKML. The maintainer
+applied it.
 
-**9.3 Record:** The documentation/specification correction category
-applies. The machine-readable spec also drives executable decoding and
-kernel policy generation, so the functional tests matter.
+**4.3 Bug report.** Record: no separate report. The author describes
+their own hardware with measured feedback rates, which is effectively
+their testing.
 
-**9.4 Record:** The candidate fixes the demonstrated failure on this
-checkout as a standalone backport.
+**4.4 Series.** Record: standalone patch.
 
-### Verification
+**4.5 Stable list.** Record: searching lore/stable for "US-16x08" found
+only stable postings of unrelated US-16x08 mixer fixes. This commit has
+no stable discussion and no known rejection.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified HEAD with `git describe`, `git rev-parse`, and the
-Makefile version fields. Located the candidate by path-limited subject
-search and read its complete commit object and trailers. The matching
-project directory had no memory index. |
-| 2 | Read the full candidate diff and `--numstat`, then checked each
-schema field, array bound, and policy entry against the local UAPI and
-handwritten setter. |
-| 3 | Ran line-limited blame on the YAML, generated C/header, and UAPI
-enum. Inspected `0b7a2721e36c`, `f2f9dd164db0`, `5af3e3876d56`, the
-local nested-handle prerequisite, and the subsequent setter conversion.
-Used `merge-base --is-ancestor` for release boundaries and local
-presence. Checked file and author history and `MAINTAINERS`. |
-| 4 | The initial `b4` lookup received HTTP 503; the retry matched the
-patch ID. Ran `b4 dig -a`, `-w`, and `-m` separately after the tool
-rejected combining them. Read both revisions’ replies and the v2 series
-mailbox. Direct web requests failed, including HTTP 403 on the stable
-archive. Public-inbox mailbox searches retrieved the netdev discussions
-and returned no matches for the two stable queries. |
-| 5 | Semcode was unavailable. Used symbol searches and direct source
-reads to trace GET, dump, notifications, port creation, setters, mlx5
-callbacks, peer-handle encoding, Generic Netlink permissions, and YNL
-reply decoding. Checked sibling nests and the signed namespace-ID
-emitter. |
-| 6 | Checked relevant tracked files against HEAD. Ran a dry
-application, applied the candidate under `/tmp`, validated the spec,
-regenerated and compared both generated artifacts, and built the patched
-x86-64 object. The reviewed checkout files remained clean. |
-| 7 | Checked subsystem ownership, Kbuild gating, and the 20 most recent
-devlink commits. |
-| 8 | Fed the local decoder two encoded port-function replies
-independently. Before the patch, IDs 5 and 6 each raised the unknown-
-attribute exception. Afterward, ID 5 yielded the expected bus/device
-handle and ID 6 yielded `32`. Checked strict and permissive handling in
-source. No live hardware or full-kernel runtime test was performed. |
-| 9 | Checked the findings against the checkout’s stable rules and
-confirmed upstream ancestry. The decision rests on the local failure,
-fix, and applicability tests. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
+## Phase 5: Code semantics
+
+**5.1 Functions.** Record: none modified. Data-only change.
+
+**5.2 Callers.** Record: `snd_usb_init_quirk_flags_table()` runs at
+device probe. The flag is read in `snd_usb_endpoint_stop()` on every
+stream stop.
+
+**5.3 Callees.** Record: the flag drives `need_prepare` and
+`need_setup`, which the endpoint prepare path (endpoint.c:1369/1429)
+handles by re-running interface setup.
+
+**5.4 Reachability.** Record: any user who pauses or resumes playback,
+or hits an xrun, on this device triggers the path. That is ordinary use.
+
+**5.5 Similar patterns.** Record: 7+ existing TEAC/Esoteric and other
+entries use the same flag. The Model 12 precedent describes the
+identical feedback-rate climb after a stream pause.
+
+## Phase 6: Local tree
+
+**6.1 Code present?** Record:
+- The tree is v7.3.6 (`git describe`, Makefile).
+- US-16x08 is supported: mixer_quirks.c:4431 handles `USB_ID(0x0644,
+  0x8047)`.
+- The flag and its consumer exist.
+- The upstream commit is not an ancestor of HEAD.
+
+**6.2 Backport difficulty.** Record: applies cleanly with an offset.
+
+**6.3 Related fixes already here.** Record: none for this device ID.
+
+## Phase 7: Subsystem
+
+**7.1 Subsystem.** Record: `sound/usb`, a common USB audio driver,
+PERIPHERAL. Only this device is affected.
+
+**7.2 Activity.** Record: active subsystem, with frequent quirk
+additions that routinely go to stable.
+
+## Phase 8: Impact and risk
+
+**8.1 Who is affected.** Record: owners of the TASCAM US-16x08 only.
+
+**8.2 Trigger.** Record: pausing or resuming playback, or an xrun. This
+is common in normal use, especially pro-audio and DAW workflows.
+
+**8.3 Severity.** Record: audible glitches lasting several seconds on a
+professional audio interface, a functional defect. The Model 12 commit
+also reports occasional cases where the rate never recovers and output
+goes silent. That was observed on the Model 12, not verified on the
+US-16x08. Severity: MEDIUM.
+
+**8.4 Risk vs. benefit.** Record: medium benefit for affected users,
+very low risk (3-line table entry, one device, existing well-used flag).
+The ratio is favourable.
+
+## Phase 9: Synthesis
+
+**9.1 Evidence.**
+- For:
+  - Device-specific quirk, which is an explicit stable exception
+    category.
+  - Fixes a real defect the author measured.
+  - Uses an existing flag already applied to six other TEAC/Esoteric
+    entries in the same table.
+  - Keeps the device's existing vendor flags.
+  - Maintainer-applied with no objections.
+  - Applies cleanly.
+- Against:
+  - The severity is audio glitches, not a crash.
+  - It went to for-next rather than for-linus, so Takashi did not treat
+    it as urgent.
+- Unresolved: whether US-16x08 playback and capture use separate
+  interfaces. Model 12 does, and that is why the reset there doesn't
+  disturb capture. The author tested on real hardware.
+
+**9.2 Stable rules.**
+1. Obviously correct and tested: PASS. Trivial table entry, tested by
+   the author on the device.
+2. Fixes a real bug: PASS. Reproducible glitching with measured
+   feedback-rate drift.
+3. Important issue: PASS under the hardware-quirk exception. The
+   device's audio is broken after a pause or resume.
+4. Small and contained: PASS. +3 lines.
+5. No new features or APIs: PASS. Existing flag, existing driver.
+6. Applies to the local tree: PASS. Clean apply verified.
+
+**9.3 Exception category.** Record: hardware quirk/workaround (USB audio
+quirk flag).
+
+**9.4 Decision.** This is a classic hardware quirk for a device the 7.3
+tree already supports. The flag it relies on has been here since v6.2,
+it keeps the device's existing flags, and it applies cleanly. It fits
+the stable rules' hardware-quirk exception and the risk is minimal.
+
+## Verification
+- [Phase 1] Parsed tags: two Link:s and the author/maintainer SoBs. No
+  Reported-by, Tested-by or Fixes:.
+- [Phase 2] Read `snd_usb_init_quirk_flags_table()`
+  (quirks.c:2739-2761): first match returns, so the device entry
+  overrides the TEAC vendor entry. The new entry keeps
+  CTL_MSG_DELAY|IFACE_DELAY, so only FORCE_IFACE_RESET is new.
+- [Phase 2] Read `snd_usb_endpoint_stop()` (endpoint.c:1700-1716): the
+  flag sets need_prepare/need_setup only for OUT pipes.
+- [Phase 2] Read the flag documentation in usbaudio.h:215.
+- [Phase 3] `git show 67df411db3f02`: the Model 12 commit added the
+  flag, in for-linus-2022122101. It describes the same feedback-rate
+  climb after a pause.
+- [Phase 3] Upstream commit 293821f3c53eb found on origin/master, first
+  in next-20261013 (v7.4 merge window).
+- [Phase 3] The author has only this one commit under `sound/`.
+- [Phase 4] `b4 dig -a`: one revision only (v1). The full thread fetch
+  got 503, so I used `lei q`: the patch plus Takashi's "Applied to for-
+  next branch now".
+- [Phase 4] Cc list includes John Keeping, perex, linux-sound and LKML.
+- [Phase 4] lore/stable search for "US-16x08": only unrelated mixer-fix
+  postings.
+- [Phase 5] grep found the flag used by D-05X, Model 12, UD-701, UD-507,
+  Esoteric XD, AB13X and SPACETOUCH entries in this tree.
+- [Phase 6] `git describe HEAD` = v7.3.6. `merge-base --is-ancestor`
+  says the commit is not in the tree. `git apply --check` succeeds
+  (offset -246). mixer_quirks.c:4431 confirms US-16x08 support.
+- UNVERIFIED: whether US-16x08 uses separate playback and capture
+  interfaces (it matters for whether the reset could disturb a running
+  capture). The author's hardware testing reduces the concern.
+- UNVERIFIED: whether the "rate never recovers" case seen on the Model
+  12 also happens on the US-16x08. It did not affect the decision.
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml |  8 ++++++++
- net/devlink/netlink_gen.c                | 11 ++++++++++-
- net/devlink/netlink_gen.h                |  3 ++-
- 3 files changed, 20 insertions(+), 2 deletions(-)
+ sound/usb/quirks.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index 5a01304ef9715..7a7b6208c78ff 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -992,6 +992,14 @@ attribute-sets:
-         type: bitfield32
-         enum: port-fn-attr-cap
-         enum-as-flags: true
-+      -
-+        name: devlink
-+        type: nest
-+        nested-attributes: dl-nested-devlink
-+        doc: Handle of the peer devlink instance instantiated for this function.
-+      -
-+        name: max-io-eqs
-+        type: u32
- 
-   -
-     name: dl-dpipe-tables
-diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
-index 30f01901b5877..17d1edcdb935e 100644
---- a/net/devlink/netlink_gen.c
-+++ b/net/devlink/netlink_gen.c
-@@ -46,17 +46,26 @@ devlink_attr_param_type_validate(const struct nlattr *attr,
- }
- 
- /* Common nested types */
-+const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
-+	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
-+	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
-+	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
-+	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
-+};
-+
- const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1] = {
- 	[DEVLINK_ATTR_BUS_NAME] = { .type = NLA_NUL_STRING, },
- 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
- 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
- };
- 
--const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1] = {
-+const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1] = {
- 	[DEVLINK_PORT_FUNCTION_ATTR_HW_ADDR] = { .type = NLA_BINARY, },
- 	[DEVLINK_PORT_FN_ATTR_STATE] = NLA_POLICY_MAX(NLA_U8, 1),
- 	[DEVLINK_PORT_FN_ATTR_OPSTATE] = NLA_POLICY_MAX(NLA_U8, 1),
- 	[DEVLINK_PORT_FN_ATTR_CAPS] = NLA_POLICY_BITFIELD32(15),
-+	[DEVLINK_PORT_FN_ATTR_DEVLINK] = NLA_POLICY_NESTED(devlink_dl_nested_devlink_nl_policy),
-+	[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS] = { .type = NLA_U32, },
- };
- 
- const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1] = {
-diff --git a/net/devlink/netlink_gen.h b/net/devlink/netlink_gen.h
-index a70e0e4769aa5..75572a9a23f6f 100644
---- a/net/devlink/netlink_gen.h
-+++ b/net/devlink/netlink_gen.h
-@@ -13,8 +13,9 @@
- #include <uapi/linux/devlink.h>
- 
- /* Common nested types */
-+extern const struct nla_policy devlink_dl_nested_devlink_nl_policy[DEVLINK_ATTR_INDEX + 1];
- extern const struct nla_policy devlink_dl_parent_dev_nl_policy[DEVLINK_ATTR_INDEX + 1];
--extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_CAPS + 1];
-+extern const struct nla_policy devlink_dl_port_function_nl_policy[DEVLINK_PORT_FN_ATTR_MAX_IO_EQS + 1];
- extern const struct nla_policy devlink_dl_rate_tc_bws_nl_policy[DEVLINK_RATE_TC_ATTR_BW + 1];
- extern const struct nla_policy devlink_dl_selftest_id_nl_policy[DEVLINK_ATTR_SELFTEST_ID_FLASH + 1];
- 
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index b16d510463cba..7f5e2cd9c1786 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2503,6 +2503,9 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 	DEVICE_FLG(0x0644, 0x8044, /* Esoteric D-05X */
+ 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY |
+ 		   QUIRK_FLAG_IFACE_DELAY | QUIRK_FLAG_FORCE_IFACE_RESET),
++	DEVICE_FLG(0x0644, 0x8047, /* TASCAM US-16x08 */
++		   QUIRK_FLAG_CTL_MSG_DELAY | QUIRK_FLAG_IFACE_DELAY |
++		   QUIRK_FLAG_FORCE_IFACE_RESET),
+ 	DEVICE_FLG(0x0644, 0x804a, /* TEAC UD-301 */
+ 		   QUIRK_FLAG_ITF_USB_DSD_DAC | QUIRK_FLAG_CTL_MSG_DELAY |
+ 		   QUIRK_FLAG_IFACE_DELAY),
 -- 
 2.53.0
 
