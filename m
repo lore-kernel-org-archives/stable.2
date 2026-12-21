@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873987;
-	b=vJdjpxj7PBYDF0iEunKXVBkXyn/o/6N9160jpYQoW0KxWByH1bijxqu4uSZnTd0aanSX
-	 E1QKVflqtjERc5GiJda8qsbTS0YDeIZOgzJrPSPTls1cXMcaUX0zjffPOh7GaEZmRE2AN
-	 KUIZBQ2f/DwNxfSALwWj1l2xj4Q9Eec7WbWbkECiMdKr9LYUZhUomF0YRusTHSAdJ2N1B
-	 wPimoVhwchumJ9HltmY3MA5gP8quF8/eMyr3PeU9E4om/jMXiFu/EA5n0Fu1rOGffOWMm
-	 z2YIsVJDO4EopWtfOvbU6B2EK7Tl9HSJMwrzeoycVgh4bRW2IYrUkNTuOfm76JjY6Ow==
+	t=1797873982;
+	b=qHLqV4uTVaQCvMzoi0iECfH9sxohOBkUxW9xovN5wPejaCHxXEkztnBtXUTU9IutY2Wn
+	 wazlsQpTun7kzE7yYJqSgnu1H+zI7+1mTUGfV+wL90wGQ7uxU6MtJRpZHl1BFRyC+Jp65
+	 8v5vXu+9wRCCXxSKxO4vyTKTH2OXh7H1a3vjp8ROBIWbWKuDyAa0iWDoPqMFMXOltGOE5
+	 JfJT5j2aXoMYF2icjkwJPSwG68Ci952/o3TExhA7QL4lc+5PVa6j0jxSM+iEqVlnlQaNr
+	 ZBrPoI+rEitYj6pEzTZZNpE9az+FXzrYFLOKIiVo6w2nFNVj3of7BDgnaxKV0qWKMoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873982;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zo+m8C8GkeNqttt9wsX/J9ocrcx0CIFQyy89b4IjcFc=;
-	b=OxbDJ0jlkPQ6TIfzjhzrIJ2xUopv1CH1spGs/DfGaF608HTpHJqxrklqSeje9nkzogQt
-	 SFGYNmJfNWWW5dLmIpBcOIvVRhKDFzHneMC2/UzSXgWH3upzaiy8BSVd0IBqmVKj7VqgM
-	 nkVQ8J5ZsKF7U0DXLXGq4o+LKusCfAeQT4sPnE/mmRJMez+RPPmzcHU8gIHVgqznXFoNv
-	 Nulu+eDpmuU192sygFzEX7jq5Xm5ddnAeSAt+Y4F5a+9oUPzFdVCpSUvqDupT8iHQi/Ia
-	 JcF5bTBr49/gPkpI2wo3dor2Ms56Z+YYcwkVjhZCOVy5D/15tsEMmOCvsWuu1TLo51w==
+	bh=uj0GA4gPJAokV8hbLFAY86Dbn8d/q2Fac4BO6FKZHoI=;
+	b=tfpvAzoiEGqh/quZDM+m5xdAwE+efm869eOIPZQ6jHVBdgBRbUh7YUSkiMNW5m64B3nF
+	 I2mwmx3qVOZSphmk715vvIbnXdVrffbamZVo+Ahf3mVcxJgt4TuZEfaT020dbZBz5Flcp
+	 StnvQOcr7DdT416THoI68PY+WTVk0xG813bQH0xyBcK/PrUWeykCmzaqkm+Ma4VqFICG+
+	 UXGAu9VtsGCqgP3ZRqdLO/cYGTWIGAQRM7x5xTMAzWaB2nNfkdVGLoOjYlaZn99aJ5NXV
+	 dT2eOX0UdqSH7HD+MFiG+O8HVq6lZ4QSLs3uOHJOkxqoQ8z7rkritT9tlwox95T08qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Saorm4Ub;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLHuVidC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C91606AF27;
-	Mon, 21 Dec 2026 17:26:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B470C606A336;
+	Mon, 21 Dec 2026 17:26:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Saorm4Ub
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D11D21F000DA;
-	Mon, 21 Dec 2026 17:26:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLHuVidC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C85E11F000D9;
+	Mon, 21 Dec 2026 17:26:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873986;
-	bh=zo+m8C8GkeNqttt9wsX/J9ocrcx0CIFQyy89b4IjcFc=;
+	s=k20260515; t=1797873982;
+	bh=uj0GA4gPJAokV8hbLFAY86Dbn8d/q2Fac4BO6FKZHoI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Saorm4UbIskr8+tClgRLzat6KCxSqtjg0Xr4QLLSyKksPO9WhpY952yU27y/e65nS
-	 AN23vLIz+rOGxrvaOnXqujnT2orzo17vg1cCI1HlMUVTMpaJa4t1LKR67D0TlNAkIo
-	 SgkjFJUE8RhEsTwMFeDLf1ZdP+GTJSg55oNnbaCrFSDvW3b8J+G/7Ldckz3tIDUNUN
-	 m+QBcdLM44dc+ii440X9nHirWx4Cpw9rfmu0P+MXWxaH9sZNPrrfVoXqflogDKr/DD
-	 x9gEjt4TA4yEYu0G+3m6YhRMFNAvo1c6b3NSb8XrocAtaOkeqDe4h+GuN9w5iUHupK
-	 jJw1RHrckemXQ==
+	b=RLHuVidC5R12jOTAbZpYT50G3L/9hTd5bnV1hYrNBtqhKNWil/GeZ0ERjj94GFPlN
+	 /9HmuTaR2hQjBo5c3Ml1AbNPhsnz6hZULa/tVOrycCYDa7IrjtLxJmfwRr0liOr6Gs
+	 npEUuV/wZtj4KQws1nbhoH3wwJ81l0+dL/s24o+hvtrv2QQL/CYJ/eY+h4nI+Q29rr
+	 unjeUi7EDhDiJI4ExybjJyYfSFw/kofNEfTGxlkhcLoSMIdTl1qcpLsiVWaj93ujpf
+	 cHRZfjTIpHLTPcqfHLNUhJgx5d2iY4U77xqWAYm/uTcJ9cPm8X/ZmZXsPWDV4SSxia
+	 M9KA3H/ICte2g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>,
-	Sashiko <sashiko-bot@kernel.org>,
+Cc: Xuewen Wang <wangxuewen@kylinos.cn>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	haver@linux.ibm.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: seq: Don't lose partial read failure
-Date: Mon, 21 Dec 2026 11:55:35 -0500
-Message-ID: <20261221171316.1184659-420-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] misc: genwqe: free DDCB wait queues
+Date: Mon, 21 Dec 2026 11:55:33 -0500
+Message-ID: <20261221171316.1184659-418-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,311 +69,215 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Xuewen Wang <wangxuewen@kylinos.cn>
 
-[ Upstream commit 7e1f297fcef8fc3376774ed40e5f2b5ad9098e43 ]
+[ Upstream commit 01c2f21ae42938f3b06e2e8f19e613b55eaf5c27 ]
 
-snd_seq_read() returns an error even if one or more events have been
-successfully read before the error (except for -EAGAIN case), but this
-rather doesn't follow the POSIX standard that wants the processed
-bytes.  Change the behavior to return the processed bytes when it's
-positive, instead.
+free_ddcb_queue() does not release the per-DDCB wait queues,
+which leaks memory whenever the service layer is released.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261007172533.14667-8-tiwai@suse.de
+Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
+Link: https://patch.msgid.link/20260902075405.944687-1-wangxuewen@kylinos.cn
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7e1f297fcef8` to the checked-out `v7.3.6` tree.**
-`snd_seq_read()` can return `-EFAULT` after it has copied a complete
-event to userspace and removed that event from the FIFO. The caller
-loses the byte count, and retrying cannot recover the consumed event. In
-a focused test, the original function returned `-EFAULT` after one
-28-byte event. The patched function returned `28` and left the failed
-event available for retry. The patch applies cleanly, and the patched
-kernel object builds.
+**Analysis: should "misc: genwqe: free DDCB wait queues" (upstream
+01c2f21ae429) go to the v7.3.6 tree?**
 
-### Phase 1. Commit message
+## Phase 1: Commit message
+- **1.1** Subsystem `misc: genwqe`. Verb "free", meaning it adds a
+  missing release. The stated intent is to free the per-DDCB wait-queue
+  array in `free_ddcb_queue()`.
+- **1.2** Tags: the author's SoB (Xuewen Wang, kylinos), Greg KH's SoB,
+  and a Link: to the patch.msgid. It has no Reported-by, Tested-by,
+  Reviewed-by, Fixes: or Cc: stable.
+- **1.3** The message says `free_ddcb_queue()` never frees
+  `ddcb_waitqs`, so memory leaks every time the service layer is
+  released. It includes no stack trace and no version information.
+- **1.4** Not hidden. This is an open memory-leak fix.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ALSA: seq:` is the subsystem. “Don’t lose” means
-preserve the count of bytes successfully read before a later error. |
-| 1.2 Tags | `Reported-by: Sashiko <sashiko-bot@kernel.org>` · `Signed-
-off-by: Takashi Iwai <tiwai@suse.de>` · `Link:
-https://patch.msgid.link/20261007172533.14667-8-tiwai@suse.de`. These
-are the complete trailers. |
-| 1.3 Body | The author identifies the existing `-EAGAIN` exception and
-explains that other errors can hide completed reads. The message gives
-no affected version, crash trace, or runtime test. POSIX explicitly
-requires a byte count when a signal interrupts a read after progress.
-The concrete ALSA copy-fault case is verified independently below.
-[Original submission](https://patch.msgid.link/20261007172533.14667-8-
-tiwai@suse.de) · [POSIX `read()`](https://pubs.opengroup.org/onlinepubs/
-9799919799/functions/read.html) |
-| 1.4 Hidden fix | This is an explicit user-visible correctness fix. The
-evidence is the mismatch between the return value and events already
-consumed. |
+## Phase 2: Diff
+- **2.1** One file, `drivers/misc/genwqe/card_ddcb.c`, with 3 lines
+  added and none removed. The only function touched is
+  `free_ddcb_queue()`. It is a surgical fix.
+- **2.2** Before the change, `free_ddcb_queue()` freed `ddcb_req` and
+  the coherent DDCB ring but not `ddcb_waitqs`. `setup_ddcb_queue()`
+  allocates that array with `kzalloc_objs(wait_queue_head_t, ddcb_max)`.
+  After the change, `kfree(queue->ddcb_waitqs); queue->ddcb_waitqs =
+  NULL;` runs, mirroring the existing `ddcb_req` handling.
+- **2.3** The bug is a memory leak (category a). The allocation is
+  `GENWQE_DDCB_MAX` (32) × `sizeof(wait_queue_head_t)`, roughly 768
+  bytes without lockdep and more with it.
+- **2.4** The fix is obviously correct. I checked for a new use-after-
+  free and found none:
+  - `genwqe_stop()` runs `genwqe_finish_queue()`, which wakes and drains
+    in-flight DDCBs. It then runs `genwqe_device_remove()`, which kills
+    the processes holding the device open. Only then does it run
+    `genwqe_release_service_layer()`.
+  - `genwqe_release_service_layer()` does `free_irq()` and
+    `kthread_stop(card_thread)` before calling `free_ddcb_queue()`. So
+    no ISR, card thread or user waiter can touch `ddcb_waitqs` after it
+    is freed.
+  - When `genwqe_stop()` runs a second time, the
+    `ddcb_queue_initialized()` checks (`ddcb_vaddr != NULL`) return
+    early. `queue_wake_up_all()` therefore never sees the NULL array,
+    and the double `kfree(NULL)` is harmless.
+  - The regression risk is very low.
 
-### Phase 2. Diff
+## Phase 3: Git history
+- **3.1** `git blame`: the unfreed allocation came in with
+  eaf4722d4645c6 (Frank Haverkamp, 2013, "kvm-3.14-2~36^2~30", so v3.14
+  era). The free function is unchanged since that commit. The 7.3 tree
+  has had the leak since the driver was added.
+- **3.2** There is no Fixes: tag. Effectively it fixes the original
+  driver commit eaf4722d4645c6, which is in this tree.
+- **3.3** Recent file history in this tree is the kmalloc_obj
+  conversions (69050f8d6d075, bf4afc53b77ae, 32a92f8c89326), all
+  present. Upstream neighbours are d401772a9e18e (an unrelated SGL fix
+  in `card_utils.c`, already AUTOSEL'd) and a017697fe2af5 (comment
+  typos). The patch is standalone, not part of a series.
+- **3.4** The author is not the maintainer. Their other commits are in
+  unrelated areas (ntfs, damon).
+- **3.5** There are no dependencies. `git apply --check` of 01c2f21ae429
+  against v7.3.6 applies cleanly.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, one function, one hunk, **3 additions and 3
-deletions** in `snd_seq_read()`. [Local source](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:480) |
-| 2.2 Before and after | Before, only `-EAGAIN` yielded to a positive
-`result`. After, any positive `result` is returned. With zero completed
-bytes, a negative error is returned, or zero if there was no error. The
-existing call to put back the current cell still runs before the return
-decision. |
-| 2.3 Mechanism | A successful iteration frees its cell and counts its
-bytes. A later header or payload copy can fail with `-EFAULT`. The old
-return discarded the only count of those completed events. A partly
-copied event is excluded from that count. [Read loop](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:447) · [Payload
-copy](/home/sasha/linux-cve/sound/core/seq/seq_memory.c:147) |
-| 2.4 Quality | The change is confined to the return decision. The
-regression risk is the intentional difference a caller sees after
-partial progress. Event layout, locking, and FIFO ownership follow the
-same code on both sides of the patch. |
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds one revision only: [PATCH v1], 2026-09-02, h
+  ttps://patch.msgid.link/20260902075405.944687-1-wangxuewen@kylinos.cn.
+  The saved thread contains only the patch, with no replies, no NAKs and
+  no stable nomination.
+- **4.2** `b4 dig -w` shows it was sent to haver@linux.ibm.com (the
+  genwqe maintainer), Arnd, Greg and LKML. Greg applied it to char-misc.
+- **4.3** There is no bug report. The leak was found by code inspection.
+- **4.4** It is not part of a series.
+- **4.5** A lore search of the stable list since 2026-09 finds only
+  d401772a9e18e for genwqe. There is nothing for this commit and no
+  record of it being rejected.
 
-### Phase 3. Git history
+## Phase 5: Code semantics
+- **5.1** The modified function is `free_ddcb_queue()`.
+- **5.2** Its callers are `genwqe_release_service_layer()` and the error
+  path of `genwqe_setup_service_layer()`.
+  `genwqe_release_service_layer()` is called from `genwqe_stop()` and
+  from the error path of `genwqe_start()`.
+- **5.3** `genwqe_stop()` is called from:
+  - `genwqe_remove()` (unbind or hot-unplug)
+  - `genwqe_recover_card()`, via the health thread
+  - `genwqe_platform_recovery()`
+  - `genwqe_reload_bistream()`
+  - `genwqe_err_error_detected()` (AER)
+  - the error path of `genwqe_probe()`
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both the `-EAGAIN` exception and the error-first return
-trace to `1da177e4c3f41`, the `v2.6.12-rc2` Git import. I verified both
-lines in that snapshot. This establishes a lower bound on the bug’s age.
-Its pre-Git origin is unverified. |
-| 3.2 Introducing commit | There is no `Fixes:` target to follow. The
-import containing the behavior is an ancestor of local `HEAD`. |
-| 3.3 File history | Nearby changes include `705dd6dcbc0ea`, which
-cleared a variable-event pointer on read, and `c2c2489fb5dc4`, which
-changed `clientptr()` RCU handling. The local file still has the
-original return logic. |
-| 3.4 Author | Takashi Iwai is a listed SOUND maintainer. His local
-sequencer history includes the compat-ioctl fix `1c1967f098cf7` and the
-`clientptr()` change. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:25610) |
-| 3.5 Prerequisites | The entire local `seq_clientmgr.c` and the
-candidate’s parent version have the same Git blob, `ba5619d0b0b0b`. The
-patch uses only existing variables and helpers. It stands alone. |
+  The recovery paths restart the card with `genwqe_start()`, which
+allocates the array again.
+- **5.4** The leak recurs on every bind/unbind, every error recovery or
+  bitstream reload, and every AER event. Triggering it takes root (sysfs
+  unbind) or a hardware error. Unprivileged users cannot trigger it.
+- **5.5** The analogous `ddcb_req` array was always freed in the same
+  function. Only `ddcb_waitqs` was missed.
 
-### Phase 4. Mailing-list and external research
+## Phase 6: Local tree
+- **6.1** The tree is v7.3.6. The allocation is at
+  `drivers/misc/genwqe/card_ddcb.c:1055` and `free_ddcb_queue()` is at
+  `card_ddcb.c:1100`. The bug is present.
+- **6.2** The patch applies cleanly.
+- **6.3** `git merge-base --is-ancestor` confirms 01c2f21ae429 is not in
+  this tree, and no alternative fix is present.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched v3 patch 7/7. The read
-fix was v1 patch 5/5 and v2 patch 7/7. All three submissions have the
-same patch ID. Cezary Rojewski questioned whether the final `err < 0`
-test was redundant and explicitly called that concern nonblocking. Iwai
-preferred the explicit check at the userspace return boundary. No later
-revision appeared in the searches. [Submission](https://patch.msgid.link
-/20261007172533.14667-8-tiwai@suse.de) · [Review
-exchange](https://lore.kernel.org/linux-sound/87cxtk5rnq.wl-
-tiwai@suse.de/) |
-| 4.2 Recipients | `b4 dig -w` and the message headers identify Iwai,
-`linux-sound@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
-Rojewski participated in review. The commit carries no formal review or
-test trailer. |
-| 4.3 Report | Sashiko is the credited reporter. The linked message is
-the patch submission. The archive search did not establish a separate
-runtime report, a reporter severity rating, or an affected-user count. |
-| 4.4 Series | The six siblings address a compat ioctl, PCM test driver
-issues, proc/card cleanup, and loopback control flow. The cover letter
-attributes revision changes to those patches, and the read fix’s
-identical patch IDs confirm its diff stayed constant. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20261007172533.14667-1-tiwai@suse.de/) |
-| 4.5 Stable discussion | The original thread contained no stable
-nomination or objection. Exact-subject and broader stable-list searches
-found no substantive discussion of this fix. The broader hits were
-release material matching unrelated text. |
+## Phase 7: Subsystem
+- **7.1** `drivers/misc/genwqe` is the IBM GenWQE PCIe accelerator
+  driver. It is PERIPHERAL.
+- **7.2** The driver gets little activity, mostly treewide changes and
+  small fixes.
 
-### Phase 5. Code semantics
+## Phase 8: Impact and risk
+- **8.1** Only users with GenWQE hardware are affected.
+- **8.2** It triggers on each teardown cycle: driver unbind/rebind, PCI
+  error recovery, health-thread recovery, or bitstream reload. There is
+  no unprivileged trigger.
+- **8.3** The failure is a small leak (under 1 KB) per cycle, which
+  grows with repeated recovery or rebind. Severity is LOW-MEDIUM.
+- **8.4** The benefit is modest but real. The risk is minimal: 3 lines
+  that mirror the adjacent `ddcb_req` free, and I verified there is no
+  UAF exposure. The ratio favours backporting.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | `snd_seq_read()` is the sole changed function.
-|
-| 5.2 Callers | `snd_seq_f_ops.read` points to `snd_seq_read()`. The
-sequencer registers these operations on its character device. VFS
-invokes the callback for `read()` and through its `readv()` fallback.
-[Registration](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:2681) · [VFS read
-dispatch](/home/sasha/linux-cve/fs/read_write.c:572) · [Vectored
-dispatch](/home/sasha/linux-cve/fs/read_write.c:848) |
-| 5.3 Callees | `snd_seq_fifo_cell_out()` dequeues a cell.
-`copy_to_user()` and `snd_seq_expand_var_event()` transfer its contents.
-`snd_seq_cell_free()` releases a completed cell. On error,
-`snd_seq_fifo_cell_putback()` restores the current cell to the head when
-it still belongs to the active pool. [FIFO
-implementation](/home/sasha/linux-cve/sound/core/seq/seq_fifo.c:150) ·
-[Cell release](/home/sasha/linux-cve/sound/core/seq/seq_memory.c:233) |
-| 5.4 Reachability | `read()` → `ksys_read()` → `vfs_read()` →
-`snd_seq_read()`. Opening `/dev/snd/seq` for input creates a client
-FIFO. The path is reachable by an unprivileged process with device read
-access. [Syscall](/home/sasha/linux-cve/fs/read_write.c:705) ·
-[Sequencer open](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:305) |
-| 5.5 Similar code | The native sequencer write path and the OSS
-sequencer read path already give a positive transfer count precedence
-over a later error. [Native write](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:1116) · [OSS read](/home/sasha/linux-
-cve/sound/core/seq/oss/seq_oss_rw.c:75) |
+## Phase 9: Synthesis
+- **For:** it is a real, long-standing leak (present since v3.14) on
+  remove and recovery paths, not a one-time init leak. The fix is
+  trivially correct, applies cleanly, has no dependencies, and was sent
+  to the maintainer and applied by Greg.
+- **Against:** the driver is peripheral, the leak is small per
+  occurrence, nobody reported it, and the patch has no review tags.
+- **Unresolved:** none that affects the decision.
 
-### Phase 6. Local applicability
+Stable rules checklist:
+1. Obviously correct: PASS. It mirrors the existing `ddcb_req` free, and
+   the teardown order rules out a UAF.
+2. Fixes a real bug: PASS. The leak is confirmed in this tree's code.
+3. Important issue: PASS, but marginal. It is a recurring leak on
+   teardown and recovery paths, low severity.
+4. Small and contained: PASS. 3 lines, one function.
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS. `git apply --check` succeeds.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `HEAD` is exactly `v7.3.6`, commit `1a0388846138`.
-The old `-EAGAIN` exception and error-first return are present at lines
-483–487. [Local return path](/home/sasha/linux-
-cve/sound/core/seq/seq_clientmgr.c:483) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check --index`
-succeeded with the upstream diff. The complete patched `seq_clientmgr.c`
-also compiled to a kernel object using this checkout’s configuration and
-headers. |
-| 6.3 Equivalent fix | The path-limited history search found no
-equivalent partial-read fix. The old code and the observed `-EFAULT`
-result independently confirm the bug remains in this checkout. |
+No exception category applies. The decision is YES: a zero-risk,
+obviously correct leak fix in a teardown path that repeats on recovery
+and rebind cycles.
 
-### Phase 7. Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** for ALSA sequencer clients. This is
-the native sequencer’s userspace read interface. Its build is controlled
-by `CONFIG_SND_SEQUENCER`, enabled in the local configuration.
-[Sequencer Makefile](/home/sasha/linux-cve/sound/core/seq/Makefile:19) |
-| 7.2 Activity | The 20 most recent local sequencer commits include
-compat, locking, timer, and teardown fixes. Blame establishes that this
-particular return rule predates that recent work. |
-
-### Phase 8. Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Applications reading multiple events from the
-native ALSA sequencer in one call. |
-| 8.2 Trigger | At least one event completes, then a later event
-encounters a non-`EAGAIN` error such as a user-copy fault. This requires
-no timing race. An undersized variable-event payload buffer returns
-`-EAGAIN`, a case the old code already handled after progress. Field
-frequency is unverified. [Payload size check](/home/sasha/linux-
-cve/sound/core/seq/seq_memory.c:183) |
-| 8.3 Severity | **MEDIUM.** The application receives an error with no
-count for events it already consumed. Those events cannot be read again.
-The verified consequence is loss of sequencer input from the
-application’s perspective. |
-| 8.4 Trade-off | **Moderate benefit, very low regression risk.** The
-test distinguished the two behaviors on later copy faults and confirmed
-the existing results for first-event faults, `-EAGAIN`, zero-length
-reads, and successful reads. |
-
-### Phase 9. Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** demonstrable loss of the completed-event
-count, a long-standing reachable path, matching ALSA precedent,
-maintainer review discussion, a clean apply, a successful object build,
-and focused tests. **Limitations:** the trigger is narrow, field
-incidence is unknown, and testing used a harness with simulated FIFO and
-user-copy operations. |
-| 9.2 Stable rules | Results below. The local rules include user-visible
-correctness defects among qualifying issues. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exceptions | None applies. The ordinary bug-fix criteria cover
-this change. |
-| 9.4 Decision | The demonstrated loss of completed input justifies
-applying the upstream patch unchanged to this checkout. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | The return follows the
-completed-event counter. Ten focused cases ran on each version, and the
-patched object built. |
-| Fixes a real user-visible bug | **PASS** | A copy fault after one
-complete event produced `-EFAULT` on the local code and `28` on the
-patched code. |
-| Important issue | **PASS** | The consumed event cannot be recovered by
-retrying. Severity is medium. |
-| Small and contained | **PASS** | Three lines added, three removed, one
-function. |
-| No new feature or API | **PASS** | Corrects the result of the existing
-read operation. |
-| Applies to this tree | **PASS** | Identical preimage and successful
-indexed apply check. |
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked `HEAD`, the exact tag, and Makefile version. Located the
-candidate with a path-limited subject search and read its full commit
-message and trailers. |
-| 2 | Inspected `git show`, `--numstat`, the entire read loop, and the
-payload-copy helper. Confirmed the single hunk and the ordering of copy,
-cell release, accounting, and error return. |
-| 3 | Ran line-limited blame, inspected the Git import, checked
-ancestry, and searched file and author history with path limits.
-Compared the local and upstream-parent blob IDs and checked Iwai’s
-maintainer entry. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the saved
-review thread and cover letter, and computed the patch ID from each
-archived revision. Direct lore web requests returned HTTP 403, so I used
-`b4` and the public-inbox mirror to check the discussion and stable
-searches. Retrieved the POSIX text directly. [Archived
-thread](https://lore.kernel.org/linux-
-sound/20261007172533.14667-8-tiwai@suse.de/) |
-| 5 | Used `git grep` and source inspection for the callback,
-registration, syscall dispatch, FIFO operations, payload handling, and
-sibling return conventions. Semcode was unavailable. |
-| 6 | Ran `git apply --check --index`, checked local and subsequent file
-history, and built the patched translation unit with Kbuild in a
-temporary directory. The final tracked worktree check was clean. |
-| 7 | Inspected Kconfig, Makefiles, the local configuration,
-`MAINTAINERS`, and 20 path-limited subsystem commits. |
-| 8 | Compiled both versions of the actual read function in a userspace
-harness. Fixed-event and variable-payload copy faults after one event
-changed from `-EFAULT` to `28`. The other eight cases gave identical
-results, and retry assertions passed. The initial harness compile needed
-the kernel header’s `__packed` definition. There was no `/dev/snd/seq`
-for a live-device test. |
-| 9 | Checked the results against the local stable rules. A sandbox
-space error interrupted the final read-only checks. The retries
-completed and confirmed the `readv()` path, exact tag, clean tracked
-worktree, and built object. |
+## Verification
+- [Phase 1] Parsed the tags: author SoB, Greg SoB and Link: only. No
+  Reported-by, Tested-by, Reviewed-by or Fixes:.
+- [Phase 2] Read `setup_ddcb_queue()` and `free_ddcb_queue()` in the
+  tree (`card_ddcb.c:1021-1114`). Confirmed `ddcb_waitqs` is allocated
+  at line 1055 and never freed.
+- [Phase 2] Read `genwqe_finish_queue()`,
+  `genwqe_release_service_layer()` and `queue_wake_up_all()`
+  (`card_ddcb.c:1305-1410`), and `genwqe_stop()` (`card_base.c:562`).
+  Confirmed `free_irq`, `kthread_stop` and the device removal all happen
+  before the free, and that the `ddcb_queue_initialized()` guards
+  protect a second call.
+- [Phase 3] `git blame`: the allocation and free logic come from
+  eaf4722d4645c6 (2013), and `git describe --contains` places it in
+  v3.14-era history.
+- [Phase 3] `git log origin/master -- drivers/misc/genwqe/`: upstream
+  commit is 01c2f21ae42938f3b06e2e8f19e613b55eaf5c27, first in
+  next-20261002. It is standalone.
+- [Phase 3] `git apply --check` of the upstream patch on v7.3.6
+  succeeds.
+- [Phase 4] `b4 dig -a`: single v1. `b4 dig -w`: the maintainer
+  haver@linux.ibm.com, Arnd and Greg were on Cc. `b4 dig -m`: the thread
+  has only the patch, no replies.
+- [Phase 4] A lei search of card_ddcb.c patches since 2026-08 shows only
+  this patch and comment-typo patches. A search of the stable list finds
+  no genwqe item other than d401772a9e18e.
+- [Phase 5] grep found the `free_ddcb_queue()` callers and the six
+  `genwqe_stop()` callers in `card_base.c`.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git merge-base --is-
+  ancestor 01c2f21ae429 HEAD` confirms it is not in the tree.
+- [Phase 8] `GENWQE_DDCB_MAX` is 32 (`card_base.h:42`), so the leak is
+  32 wait-queue heads per teardown.
 
 **YES**
 
- sound/core/seq/seq_clientmgr.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/misc/genwqe/card_ddcb.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/sound/core/seq/seq_clientmgr.c b/sound/core/seq/seq_clientmgr.c
-index ff33f6d727288..38b823338cc56 100644
---- a/sound/core/seq/seq_clientmgr.c
-+++ b/sound/core/seq/seq_clientmgr.c
-@@ -480,11 +480,11 @@ static ssize_t snd_seq_read(struct file *file, char __user *buf, size_t count,
- 	if (err < 0) {
- 		if (cell)
- 			snd_seq_fifo_cell_putback(fifo, cell);
--		if (err == -EAGAIN && result > 0)
--			err = 0;
- 	}
+diff --git a/drivers/misc/genwqe/card_ddcb.c b/drivers/misc/genwqe/card_ddcb.c
+index 969178573940f..c7261b5883c55 100644
+--- a/drivers/misc/genwqe/card_ddcb.c
++++ b/drivers/misc/genwqe/card_ddcb.c
+@@ -1103,6 +1103,9 @@ static void free_ddcb_queue(struct genwqe_dev *cd, struct ddcb_queue *queue)
  
--	return (err < 0) ? err : result;
-+	if (result > 0)
-+		return result;
-+	return err < 0 ? err : 0;
- }
+ 	queue_size = roundup(queue->ddcb_max * sizeof(struct ddcb), PAGE_SIZE);
  
++	kfree(queue->ddcb_waitqs);
++	queue->ddcb_waitqs = NULL;
++
+ 	kfree(queue->ddcb_req);
+ 	queue->ddcb_req = NULL;
  
 -- 
 2.53.0
