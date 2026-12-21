@@ -1,77 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868322;
-	b=TO+V3OUoRrJBKMNg6r7z3E9xbSwElF8d9h9yiZadH34iz7DhSRsNDbZAOVOsdV6zFiln
-	 /JpCegbqKdtCYl+5u9VGIvZBhyGvcfC4xMhSm/3h7t2VuqJFtTPU37Ny2Nmb99pZCU/pa
-	 wCYmxfgjdBpfmLA6EW6pN7LD9jOaACyHoFtZRdY2Izd/Q8TVZN3rQLGTp+GLAunBT1RlJ
-	 tckZLj9AshP0kYHdl1hEYi44hZ+3D3CFGa8nMl4/gJY/WS4jLUDpvJr2aFH7i4Uj4m1au
-	 TW1n7p6+Lpbxo7Gg3HZTQYmDcH1XgY7vmlQvAvecarChEmVnPr4g0MwQhG+CStSmtDw==
+	t=1797868328;
+	b=caJdkUeXcQq/SFBLPFS8yE4AIkIqhPcOE24RMjzj2DPI0pq7QM84VWU2dtObE/woWbbx
+	 vdyR5hNPy8u2U6sHBRTYNUE8YbywwQmVCfnfeWBhOPE/LFA0n8cgz+QHN8GDcXgA1cp1b
+	 I6G6naoO4+QUrj/qEMGKflZ2vtzeFxPS7HRzz3A0QpiLHjV8OJLXb8ln1oQw+/eZ5bZtu
+	 NoR1DMTjujugaCHWZ5XMDegXXlSWXtJeMKCi12cIFNiDXbDiyUwZg0wvF6jW88FoefDWR
+	 vBdtRJv/G2GSHfDp0i4Hn+a5kBdT+YbaH+epU8lVqJpx8trW8wgr7kthrcl62AF1DRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868322;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868328;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=tG1kWwfBAKwKarBYUNA3HsM9fhrfMsBUHzd6oOMLzrw=;
-	b=UAO2wurkXdOIO0RnZv8kq3U4WvejRHfdyliFEhEWaGv6TSCsn6iY090rtzYAw5GRg9Db
-	 +UE+wJq0/c4cFa283OFRDe4VP5cfL6qEK3QkzD5g8X+gw1cA6Sn45kPzyF3FvaKFk36h8
-	 OWZUou7xo2G29dmTkCu/iZS7ZUniqHpvrjm+ZKfp8MHVXNcgrPCvnudX5l+lqj/EN7GMb
-	 zHMYbvAby+M3ZcshVCdprbD6Cql/xw3gfjFxAA6/lnzmBLmcvJyYu9wYRPpOx0pXH0WPE
-	 /gt6HT0Zqo9C12dwI+wXoXchazz9nqHwIYeluZEjoDOxbrlhJma8pgIKf5DJ1kx62AA==
+	bh=YNUEsTfDWvr5DjzRy4sUkS8xAOV2LCIh5FBJlZGHolQ=;
+	b=wMtyCa5Jc1dYuf0xYisL7PYiC8e1xzoTKn1Ov8BCMWDahc7/J5BQ7YYYv87F2xwwMS4d
+	 6KCeE/43dpw5Id1fjI+Uc469Elt2KGMVqK7xQRZ2Y1dZYOFyRU0CZYOmfxPNFkbsHNjKA
+	 FtrMs7IR/ux6R2JQNrly9WJGMlT0lPPHfcKspsv1R5KY+eNIEhhPKus7QcJR4dxdodAiv
+	 aa2X6+1CfAaip5/le+RwK5lmOJJf5ggW6cGzDyez+OZ8ptbaPImk+/Jm/ecWWaJxPnBBI
+	 XuW2UZYFM2ClBrh3gFK03XPp7No88sVCgqjAoApFQ9iOSk3EER8kYzi7IAzWfjAfrMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Kbzz0QHI;
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="ZLS0/T9c";
+	arc=none smtp.remote-ip=44.246.77.92
+Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1DA1606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1DA1606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A3E606A336
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33A3E606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Kbzz0QHI
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=ZLS0/T9c
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797868321; x=1829404321;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=tG1kWwfBAKwKarBYUNA3HsM9fhrfMsBUHzd6oOMLzrw=;
-  b=Kbzz0QHIOahyxF8cPjMco+0KktSZxhw7QfbIinEFUpCng7D+qiQXgLNL
-   Ze63lgM1jH+X0CNuIqFecADRfVBMehIqPXemEyA0rgqWHkOnBsWS6f9jI
-   lg/TPoXA+BVFzCZAtwuCUJL3wo93TREl/hxSfUKt868j6OtFCYQFP+xnt
-   XrvlUtbaPthG898f8GZp0eBJPB8A1ZxTCKAvPasmjSCYUlETQP6ESokvX
-   +smCqlwJDMlFBwIZwlw2bjn8ckiH7gCwUCYNDG4Zyvq2qXdWKg1AYByan
-   jt5WyFEj5p2LZ2LLqq+UrqwEyecq9jjwHM+9QzvXP7bS8aD1PagfZNzt3
-   w==;
-X-CSE-ConnectionGUID: xCyDMWQjRnGIdlXre1D9LA==
-X-CSE-MsgGUID: jVJFkmR7TVes1yvyJ//hdA==
+  t=1797868328; x=1829404328;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=YNUEsTfDWvr5DjzRy4sUkS8xAOV2LCIh5FBJlZGHolQ=;
+  b=ZLS0/T9cz8oLZ6hH1bf3vjpvVKp7tWAIWgqmTHGAArmIMQYe474lch3x
+   lJEBoCovDvKMdf32vEz764F86yfp9Bu3X5wY3XOKthuBMd0UIjecCZR8W
+   IbenszhjQiM80oJPfte8ikhvIhs2fCCTM2jz/cE1fcUOeVlOyttGDnzl5
+   odWhl9xpD3vJqSRYRVwUCfBoU0dfPcUAQdtufoTSLR5OfpfMVI74DG2gF
+   8dNzeyhun+Hw/o5PZPEy3Enx+bI/gO7i7Q52U7+OStZO4L+atxw5M8XDV
+   UAVEYmx/VlOq5YbmhUpJJPyfqjrDClMHebrwzbITz+P++n2mZqCv02H8w
+   g==;
+X-CSE-ConnectionGUID: Tgy8l3RxQaC77UCqDjDOcg==
+X-CSE-MsgGUID: OKhqJbIMT5qALvcBrluHZw==
 X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
-   d="scan'208";a="37662849"
+   d="scan'208";a="37565230"
 Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 15:52:01 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:3390]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.33.65:2525] with esmtp (Farcaster)
- id 9c68fe0b-fd9b-49c3-bcc7-428d49632e59; Mon, 21 Dec 2026 15:52:01 +0000 (UTC)
-X-Farcaster-Flow-ID: 9c68fe0b-fd9b-49c3-bcc7-428d49632e59
+  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 15:52:07 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:2387]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.47.108:2525] with esmtp (Farcaster)
+ id 5c35a83f-a1e0-4005-8587-7445b37e627e; Mon, 21 Dec 2026 15:52:07 +0000 (UTC)
+X-Farcaster-Flow-ID: 5c35a83f-a1e0-4005-8587-7445b37e627e
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 15:52:00 +0000
+ Mon, 21 Dec 2026 15:52:06 +0000
 Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
  by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 15:52:00 +0000
+ Mon, 21 Dec 2026 15:52:06 +0000
 From: Mark Bundschuh <mkbund@amazon.com>
 To: <stable@vger.kernel.org>
-CC: Mark Bundschuh <mkbund@amazon.com>
-Subject: [PATCH 6.12.y 0/3] smb: client: fix out-of-bounds reads in CIFSSMBRead()
-Date: Mon, 21 Dec 2026 15:51:55 +0000
-Message-ID: <20261221154943.773279-1-mkbund@amazon.com>
+CC: Diego Oliva <diego@bynar.io>, Paulo Alcantara <pc@manguebit.org>, "David
+ Howells" <dhowells@redhat.com>, Mark Bundschuh <mkbund@amazon.com>
+Subject: [PATCH 6.12.y 1/3] smb: client: reject short READ responses in CIFSSMBRead()
+Date: Mon, 21 Dec 2026 15:52:00 +0000
+Message-ID: <20261221154943.773279-2-mkbund@amazon.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261221154943.773279-1-mkbund@amazon.com>
+References: <20261221154943.773279-1-mkbund@amazon.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,14 +86,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-The fixes of the upstream series https://lore.kernel.org/all/20260902104207.1820332-1-diego@bynar.io/,
-in its order.
+From: Diego Oliva <diego@bynar.io>
 
-Also in this series:
-  - 5449fa133d3a ("smb: client: handle zero DataOffset in
-    CIFSSMBRead()") from v7.4-rc6 is included because it fixes a
-    regression of this commit, which rejects the DataOffset of 0 Windows
-    sends for reads at or beyond EOF.
+[ Upstream commit e6142a8bfc230c7263eb8b0475249c958ce49367 ]
+
+CIFSSMBRead() reads DataLengthHigh, DataLength and DataOffset out of
+the READ_RSP returned by the server without first checking that a
+whole READ_RSP was actually received. The length of the response is
+recorded in rsp_iov.iov_len, but nothing constrains it to be at least
+read_rsp_size before those fields are dereferenced.
+
+A malicious or compromised SMB1 server can return a response shorter
+than the READ_RSP header, so that parsing the header itself reads past
+the end of the receive buffer. SMB1 is not negotiated by default;
+reaching this code requires an explicit vers=1.0 mount.
+
+Reject the response unless it is at least read_rsp_size bytes long.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Suggested-by: Paulo Alcantara <pc@manguebit.org>
+Cc: stable@vger.kernel.org # 6.19.x
+Assisted-by: Bynario AI
+Signed-off-by: Diego Oliva <diego@bynar.io>
+Reviewed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ f80ac7eda1cf ("cifs: Add a tracepoint to log EIO errors") is not
+  backported because it adds the smb_EIO*() EIO tracepoint
+  infrastructure across 27 files, so a short response returns plain
+  -EIO, as the nearby checks do. ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+---
+ fs/smb/client/cifssmb.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index c893b9fed8a0..2a85367cc137 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -1468,6 +1468,13 @@ CIFSSMBRead(const unsigned int xid, struct cifs_io_parms *io_parms,
+ 	pSMBr = (READ_RSP *)rsp_iov.iov_base;
+ 	if (rc) {
+ 		cifs_dbg(VFS, "Send error in read = %d\n", rc);
++	} else if (rsp_iov.iov_len < tcon->ses->server->vals->read_rsp_size) {
++		/* check that the received response can hold a whole READ_RSP */
++		cifs_dbg(FYI, "%s: server returned short header. got=%zu expected=%zu\n",
++			 __func__, rsp_iov.iov_len,
++			 tcon->ses->server->vals->read_rsp_size);
++		rc = -EIO;
++		*nbytes = 0;
+ 	} else {
+ 		int data_length = le16_to_cpu(pSMBr->DataLengthHigh);
+ 		data_length = data_length << 16;
+
+base-commit: d55bde4653692400e0cbb40c5400b295da34bf82
+-- 
+2.39.5
+
