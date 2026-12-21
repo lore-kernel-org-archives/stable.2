@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873895;
-	b=P1jUJBwj2JN/gkHv1paPOF47r2K2gzZKF0YESdJu0PJ0nAla0ryf4FEnupsP+y7vmlOU
-	 mUMdkB3B8N/jajlPD8AA5QvzYqs7JRtRcmU4c8lVeD6ad0pvAI3UO+tjNc51Hd6vQqDWn
-	 7xTlUgsHkd+pDRcrJfbcZlfCEVPz+fNEZLlZ0/Xzoq+ly4/pFk8MZ+CidkJCnpscrX5Ee
-	 Dm+ozedsVr6G05Srh4WoBsgltBNwCqjfIRL8s1icoTu7VsZp7j/L4R8TtXE/i2v2BV6We
-	 WyjCfJd7JD7XrIFXIFWKfR7xHFCiWZl+4PN65QBPrZ5qp7t/aY2C9kgAEBs72aJYX9w==
+	t=1797873902;
+	b=eTYeXQln13WMC7/84C6wXhjKlM9TS7hv6Fk26WIWPSmWIveTqIuk/n6oKP8FPA/dzS2z
+	 i4Yhw9d+ufRyfoEiDg2HSD3TD+pUeV+QqBtnf4byh2B1OBH+Sxo74UBsgMREDF5NX1puE
+	 WOLnTJhmbSZtlN/FMx0HLYaSz8OumfPAXaC9LV7PSHptspPSxBpupaPmcCyalP6lp6BD5
+	 NKLIAxgac1Z3fB/DZwhe43OZgOV1AddWFzHDKSTEjjf7OJQJVv/Tl+Fk7vq94Lw2p0K2c
+	 jqH4Ogcs06ai0fP7soOzh+Xiaq2iAipkYY8sbmNmOp28jCDq1BuEeK/+DEVSQSUPW/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873902;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
-	b=jHrJkrNavh53SSpjm20h1D8ZX0exy6WZyCU6eoPpyzbha1FS1nTDgBevRbAn1Qbj8sK0
-	 mPUW6r54p7Pl/LyYto6NJkMwbIW/HYyxBv8dw4bFeH/FaRtkspOEieg4Od4ljhvkrJsEU
-	 k2j4FCpHNo6DtBDEXSj6hxPFHgub7zXOMU8okco82njTQIJYHGQ/idW11E09D4tT7+zI3
-	 O2al++wUQ95BpBB4JAq29VxeK4xlHFhJeAR1+eL9Cbt+dpa1OwsVyvHljFh1naNzhBwzQ
-	 uiaVRO188l9WD1/+E2C6RYOe5E8i1e0ZtcsSE55a/pDeTKU5un8Mp40prI3CSxA09aQ==
+	bh=eJiLy3epsCbsxcYiB1heUNlnZEtDEyqQKdy0TLPFDoo=;
+	b=l34pNGnHC51tW4VhJSXj4b58b4vIq6pccyuAcojgARhE057OVCHQt9H7tuATTScJKwF/
+	 vG1+BHyx/rFcb3i67Jv7RhiCsDHEIS7G0EJ4MBNxOKpFMWLQ28nuCsg90tm7Z/Rn/DLxC
+	 fWf6YKXaUsPKeGI2F7dOC/rkTSvlVJom+LfCTQ860f64YljCxkmnHJoql0CIvPWatfpTA
+	 MBc+M/nr+zxADHgI5xP+jufvJtVP5wER0NnprzintxDX/4JOvyt97EzdDKzrjWB7lTNz8
+	 fAi5yuRiKDTAO36OeDsTXtgEcFIeBXs7erubjAxsHa2A+CX6VhoABPgoNyihbKRK26A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DajSzKIe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B9D60C9817;
-	Mon, 21 Dec 2026 17:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177816073D07;
+	Mon, 21 Dec 2026 17:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F611F000DA;
-	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DajSzKIe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 756341F008B5;
+	Mon, 21 Dec 2026 17:25:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873895;
-	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
+	s=k20260515; t=1797873901;
+	bh=eJiLy3epsCbsxcYiB1heUNlnZEtDEyqQKdy0TLPFDoo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B75+ZdD0V5tfEeogoXiKTOTFMGpdWCY7tgmybusElsIUvKVaOhlHqvN+lBao/FWar
-	 JlImciOGom3Zo31EwP2qIkjnlyGny93ps5BY7w6FhrR4wNpMRuHdFafYIzwLeYTQdP
-	 ksqj77xopHrQ0VoyQ4RZjNN3LIoSvekZtPDjCUQhPd+cFGY1fPd3oZyLNrMNxpOAVD
-	 NazNWDh0ZQrUR0YHWZ5iMwW9Se6q9rJiKAZePMdcbXali5ukJa7fJZbj8ofXhp8ADU
-	 36sop5aTgoy39ze0jvQuEG7S6mb+78Yos1Oa16xn68WzkO1s/F+cFksy2xUvnuOg4c
-	 cBkn6guAT1MwQ==
+	b=DajSzKIeZrHzXD/x22FLs1t8UHGR9+5X0iPj+xbeEmYtj1YghYKLIV2co5ZlRFvnO
+	 pEUUYSBF6lzezvHlovtpCLlJq7ip8hNzsuW+wQgrl+lzCEtiKq7vS8EHIbkN9lg2Ym
+	 v0ErPb34/kPBwHpcWOJcR1Q9/rQSC5xuuUqzC94m4Iq7ZHkbnL+yvd039er2CIXnuz
+	 MD/S8cUi7szmLdCN9xXMt7kwaV9RjpA9AOjgfk0ogAkEeBzBH3RJIKEut/ktcho/uq
+	 CkvVVlodLZPFUPHtbyCKMMNr5PRgWKawucemOLt0fYCgsCHMQK4nFAnVYmgOhSum0b
+	 ylO9OEjpxi6OQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xiang Mei <xmei5@asu.edu>,
-	Joanne Koong <joannelkoong@gmail.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Shuming Fan <shumingf@realtek.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	miklos@szeredi.hu,
-	linux-fsdevel@vger.kernel.org,
+	oder_chiou@realtek.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] fuse: return -E2BIG for an oversized SETXATTR over io-uring
-Date: Mon, 21 Dec 2026 11:54:53 -0500
-Message-ID: <20261221171316.1184659-378-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: rt722: enable mono speaker on Dell SKU 0EBA
+Date: Mon, 21 Dec 2026 11:54:56 -0500
+Message-ID: <20261221171316.1184659-381-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,293 +73,257 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xiang Mei <xmei5@asu.edu>
+From: Shuming Fan <shumingf@realtek.com>
 
-[ Upstream commit ab38882862f7ca0fec35b1c85a48fb51b0ae9c65 ]
+[ Upstream commit ad45d5369c566d1ae332fb52e8d9ffabe85465fc ]
 
-fuse_dev_do_read() returns -E2BIG when a SETXATTR does not fit the
-server's buffer, since the value may legitimately be that large.  The
-io-uring transport fails the copy with -EIO instead.  Map it so both
-transports agree.
+Dell SKU 0EBA uses only the left audio channel and a single speaker.
+Add the corresponding settings to support this configuration.
 
-Assisted-by: Claude:claude-opus-4-8
-Reviewed-by: Joanne Koong <joannelkoong@gmail.com>
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Signed-off-by: Shuming Fan <shumingf@realtek.com>
+Link: https://patch.msgid.link/20261021090929.2135891-1-shumingf@realtek.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `ab38882862f7` to the checked-out **Linux
-v7.3.6** tree. A caller setting an extended attribute can receive `EIO`
-solely because the FUSE io-uring payload buffer is too small. The
-conventional FUSE transport reports `E2BIG` for that condition. The
-patch corrects the caller-visible error, its prerequisite is present,
-and it applies without adjustment. The companion fix already handles the
-panic.
+# Should "ASoC: rt722: enable mono speaker on Dell SKU 0EBA" go to
+7.3.6?
 
-### Phase 1 — Commit message
+Yes. It is a board quirk matched on DMI (the firmware's machine-identity
+table) for one shipping Dell machine. The driver it changes has been in
+the tree since v6.5. It applies cleanly to this tree and cannot affect
+any other system.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `fuse`, action `return`. The stated intent is to
-return `-E2BIG` for an oversized SETXATTR sent over io-uring. |
-| 1.2 | `Assisted-by: Claude:claude-opus-4-8` · `Reviewed-by: Joanne
-Koong <joannelkoong@gmail.com>` · `Signed-off-by: Xiang Mei
-<xmei5@asu.edu>` · `Signed-off-by: Miklos Szeredi
-<mszeredi@redhat.com>`. These are all the candidate’s trailers. |
-| 1.3 | The body identifies two transports reporting different errors
-when the server buffer cannot hold a SETXATTR request. It gives no
-affected version, crash trace, or separate bug report. |
-| 1.4 | This is an explicit correctness fix. The error travels back to
-the application that called `setxattr()`. |
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** `ASoC: rt722:`, verb "enable". It turns on the
+  correct speaker configuration for one Dell SKU.
+- **1.2 Tags.**
+  - Author: Shuming Fan (Realtek, who maintains the rt7xx codec
+    drivers).
+  - Link: patch.msgid.link/20261021090929.2135891-1-shumingf@realtek.com
+  - Applied by Mark Brown (ASoC maintainer).
+  - There are no Reported-by, Tested-by, Reviewed-by, Fixes or Cc:
+    stable tags.
+- **1.3 Body.** Dell SKU 0EBA wires only the left channel to a single
+  speaker, and the codec needs matching amp settings.
+  - Without them the codec drives the class-D amp as a normal stereo
+    pair while only the left output has a speaker.
+  - The exact audible symptom (right-channel content lost, or wrong amp
+    mode) is not stated.
+- **1.4 Hidden fix?** This is a hardware workaround for one board's
+  wiring, the same kind of change as HDA Realtek laptop speaker fixups.
+  It is not a feature.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One hunk in `fs/fuse/dev_uring.c`, inside
-`fuse_uring_args_to_ring()`. Six insertions, zero deletions. Four lines
-explain the change and two implement it. |
-| 2.2 | Previously the function returned the payload-copy error directly
-after `fuse_copy_finish()`. The patch translates `-EIO` to `-E2BIG` when
-the opcode is `FUSE_SETXATTR`. The check runs only after a payload-copy
-failure. |
-| 2.3 | The bug is incorrect error propagation. SETXATTR supplies the
-attribute name and value as ordinary input arguments. When they exhaust
-the destination iterator, `fuse_copy_fill()` receives zero bytes and
-returns `-EIO`. The ring uses an iterator here and does not configure
-pipe buffers. [SETXATTR arguments](/home/sasha/linux-
-cve/fs/fuse/xattr.c:28) · [Copy error](/home/sasha/linux-
-cve/fs/fuse/dev.c:1064) |
-| 2.4 | The opcode, error value, and location of the check bound the
-regression risk. Header-copy and setup errors return at their own sites.
-The change adds no allocation, locking, or buffer arithmetic. [Target
-function](/home/sasha/linux-cve/fs/fuse/dev_uring.c:847) |
+## Phase 2: The diff
 
-### Phase 3 — Git history
+- **2.1 Scope.** 20 lines added, none removed, in two files:
+  - `rt722-sdca.c` (+18): a new `dmi_dell_mono_spk_quirk_table` and a
+    conditional block in `rt722_sdca_amp_preset()`.
+  - `rt722-sdca.h` (+2): register defines `RT722_MISC_CTRL2` (0x0d) and
+    `RT722_CLSD_CTRL2` (0x38).
+- **2.2 Behaviour change.** Before the patch, amp preset ran the same
+  way on every machine. After it, on a machine matching `DMI_SYS_VENDOR
+  "Dell Inc"` and an exact `DMI_PRODUCT_SKU "0EBA"`, the codec also
+  writes CLSD_CTRL2=0x391a and sets bit 0x10 of MISC_CTRL2. This happens
+  inside the existing `FUNCTION_NEEDS_INITIALIZATION || !first_hw_init`
+  block.
+- **2.3 Category.** (h) hardware workaround via a DMI quirk table.
+- **2.4 Quality.** The change is minimal and uses existing helpers:
+  - `rt722_sdca_index_write`
+  - `rt722_sdca_index_update_bits` (rt722-sdca.c:66)
+  - `<linux/dmi.h>`, already included (line 12)
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces the ring’s direct `return err` to `c090c8abae4b`,
-present by v6.14-rc1. The **specific `-EIO` on exhaustion** came from
-`10a58bf0107a`, first present in this stable series at v7.3.2. The
-conventional transport’s `-E2BIG` handling traces to `1d3d752b471d` in
-2006. |
-| 3.2 | The candidate has no `Fixes:` trailer. Blame and the parent diff
-independently identify the relevant changes. |
-| 3.3 | The upstream parent, `c1338aae7b40`, changed the empty-iterator
-`BUG_ON` into a return of `-EIO`. Other file history includes copy
-cleanup, buffer pools, and zero-copy support. The candidate is patch 2
-of a two-patch series. |
-| 3.4 | Xiang Mei also authored the companion fix and `fd10f40af314`, a
-FUSE io-uring header-copy change. `MAINTAINERS` lists reviewer Joanne
-Koong and Bernd Schubert for FUSE io-uring, and Miklos Szeredi for FUSE
-core. [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:10758) |
-| 3.5 | The functional prerequisite is an exhaustion error that the
-candidate can translate. Local commit `10a58bf0107a` supplies it and is
-an ancestor of HEAD. This tree can take the candidate on its own. |
+  Any other machine sees one `dmi_check_system()` call that fails.
+Regression risk is close to zero.
 
-### Phase 4 — Mailing-list evidence
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the upstream patch ID to v8 2/2. The separate
-errno patch first appeared in v7. Koong reviewed it and suggested
-explaining why `-EIO` identifies a short payload here. V8 added that
-comment and retained the same two executable lines. Mei reported testing
-v7. Miklos Szeredi confirmed application of the v8 series upstream. [V7
-review](https://lore.kernel.org/fuse-devel/CAJnrk1b=WoRPqKLEex-
-WuTVxjjw95Aj77Azwzv=BeR9VTu4PSA@mail.gmail.com/) · [Author’s test
-report](https://lore.kernel.org/fuse-devel/CAPpSM+TySLViMxRPcN2zjXhcdTou
-wuYYYiQzqqLQEC-W4YZnjw@mail.gmail.com/) · [V8
-thread](https://lore.kernel.org/fuse-
-devel/20260910235110.3922068-2-xmei5@asu.edu/T/) |
-| 4.2 | `b4 dig -w` confirmed that both FUSE io-uring maintainers, the
-FUSE core maintainer, `fuse-devel`, and the stable list received the
-submission. Koong supplied the recorded review. |
-| 4.3 | The candidate has no `Reported-by:` or `Link:` trailer. The
-companion patch credits Weiming Shi and records a crash on the earlier
-exhaustion path. That report establishes that the path was reached. I
-found no separate field report or affected-user count for the errno
-mismatch. [Companion submission](https://lore.kernel.org/fuse-
-devel/20260910235110.3922068-1-xmei5@asu.edu/) |
-| 4.4 | In v6 review, Koong identified a zero-copy read regression in
-the proposed bounds check and recommended separating the panic fix from
-the SETXATTR errno correction. The final series follows that advice. The
-candidate contains no bounds check on reads. [V6
-review](https://lore.kernel.org/fuse-devel/CAJnrk1aXL9QuW+USSbx2La9qgNYU
-8jybqqpoSSRo6wEAAZqxAw@mail.gmail.com/) |
-| 4.5 | The stable-archive subject search returned the v7 submission,
-Koong’s review, and v8. I found no explicit stable nomination or
-objection specific to patch 2 in those messages. The explicit stable
-trailer belongs to patch 1. |
+- **3.1 Blame.** Most of `rt722_sdca_amp_preset()` comes from
+  91f4ca732495e (v6.16 cycle). The driver itself is 7f5d6036ca005
+  (v6.5-rc1). The `hw_vid == RT722_VB` context line comes from
+  a27539810e1e6 (v6.18-rc1). All of these are in this tree.
+- **3.2 Fixes: tag.** None, so not applicable.
+- **3.3 Related commits.** On the upstream side, only 4dd10fbbeb9c3 (a
+  treewide devm_kmalloc_obj conversion) has touched these files since.
+  Nothing has reverted or fixed this commit. It is standalone, v1 only,
+  with no series.
+- **3.4 Author.** Shuming Fan wrote most of the rt722 tuning code in
+  this file.
+- **3.5 Dependencies.** None. All symbols it uses already exist in
+  7.3.6.
 
-### Phase 5 — Code semantics
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 5.1 | `fuse_uring_args_to_ring()` is the sole modified function. |
-| 5.2 | Its sole direct caller is `fuse_uring_copy_to_ring()`, called by
-`fuse_uring_prepare_send()`. Both ring task work and the next-request
-fetch path call `fuse_uring_prepare_send()`. [Send
-preparation](/home/sasha/linux-cve/fs/fuse/dev_uring.c:1051) |
-| 5.3 | The relevant callees are `setup_fuse_copy_state()`,
-`copy_header_to_ring()`, `fuse_copy_args()`, and `fuse_copy_finish()`.
-SETXATTR’s ordinary arguments take the `fuse_copy_one()` path. [Argument
-copy](/home/sasha/linux-cve/fs/fuse/dev.c:1348) |
-| 5.4 | `setxattr()` goes through the VFS xattr handler to
-`fuse_xattr_set()`, `fuse_setxattr()`, and `fuse_simple_request()`. On a
-ring-copy failure, `fuse_uring_req_end()` stores the error in
-`req->out.h.error`. The waiting `fuse_simple_request()` returns that
-field, and `fuse_setxattr()` propagates it. [Request
-completion](/home/sasha/linux-cve/fs/fuse/dev_uring.c:175) · [Return to
-caller](/home/sasha/linux-cve/fs/fuse/dev.c:848) |
-| 5.5 | `fuse_dev_do_read()` is the direct precedent. It completes an
-oversized SETXATTR request with `-E2BIG` and restarts the daemon read.
-The errno belongs to the filesystem operation. [Conventional
-transport](/home/sasha/linux-cve/fs/fuse/dev.c:1612) |
+- **4.1** `b4 dig -a` found a single revision (v1, 2026-10-21). The only
+  reply is Mark Brown's "Applied to … for-7.4" b4-ty. There was no
+  review discussion, no objection and no stable nomination.
+- **4.2** `b4 dig -w` lists the Realtek codec team, Mark Brown, Liam
+  Girdwood, linux-sound, and two Dell engineers (Meenali.Gupta@dell.com,
+  Deep.Harsora@Dell.com). That points to a Dell product-enablement
+  request for a shipping machine.
+- **4.3** There is no public bug report.
+- **4.4** No series. Mainline has no other reference to `0EBA` under
+  `sound/`, so no companion machine-driver change is needed.
+- **4.5** Not checked against the stable list. It was applied to for-7.4
+  (merge window, `v7.4-rc1~7^2^2~22`), not to the fixes branch.
 
-### Phase 6 — Applicability to the checkout
+## Phase 5: Code paths
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. Both
-the exhausted-iterator `-EIO` and the unqualified ring error return are
-present. |
-| 6.2 | Clean apply. The local `dev_uring.c` blob is `c6dd420c4034a`,
-exactly the candidate’s preimage. `git apply --check --index` passed.
-The patched translation unit also compiled against this checkout’s
-headers with FUSE io-uring enabled for the object build. |
-| 6.3 | The local companion fix handles iterator exhaustion. Inspection
-of the ring path and a path-limited history search found no equivalent
-SETXATTR errno translation. |
+- **5.1** Functions touched: `rt722_sdca_amp_preset()` plus the new
+  static DMI table.
+- **5.2 Callers.** `rt722_sdca_amp_preset()` is called from
+  `rt722_sdca_io_init()` (rt722-sdca.c:1897). That is called from the
+  SoundWire `update_status` path (rt722-sdca-sdw.c:278) on enumeration
+  and re-attach.
+- **5.3 Callees.** Codec vendor-register index writes over SoundWire
+  regmap.
+- **5.4 Reachability.** It runs at every codec init and resume re-init,
+  but only matters on the quirked SKU.
+- **5.5 Similar patterns.** This is the first DMI quirk in rt722. It
+  matches the common ASoC/HDA pattern of laptop-specific quirks.
 
-### Phase 7 — Subsystem context
+## Phase 6: This tree (7.3.6)
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT**, with impact confined to the FUSE io-uring
-transport. `CONFIG_FUSE_IO_URING` depends on both `FUSE_FS` and
-`IO_URING`, and the connection negotiates use of the transport.
-[Kconfig](/home/sasha/linux-cve/fs/fuse/Kconfig:68) ·
-[Negotiation](/home/sasha/linux-cve/fs/fuse/inode.c:1408) |
-| 7.2 | The subsystem is active. The last 20 local `fs/fuse/` commits
-include November fixes for request handling, folio state, direct reads,
-and copy replies. |
+- **6.1** `git describe` gives v7.3.6. The rt722 driver and the exact
+  `amp_preset` block exist here. The Intel ACPI match tables for MTL,
+  LNL, ARL and PTL all carry rt722 entries, so recent Dell platforms
+  with this codec probe on 7.3.
+- **6.2** `git apply --check` of the upstream patch succeeds cleanly on
+  HEAD.
+- **6.3** No earlier or alternative fix for this SKU exists here (no
+  `0EBA` anywhere in `sound/`).
 
-### Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users are applications setting extended attributes on a
-FUSE filesystem using io-uring. |
-| 8.2 | The request must pass VFS size and permission checks, and its
-name plus value must exceed the ring payload capacity. A caller with
-ordinary write permission can reach this path for a `user.*` attribute.
-The condition depends on sizes, with no timing race. Field frequency is
-unverified. [Permission check](/home/sasha/linux-cve/fs/xattr.c:159) ·
-[VFS size check](/home/sasha/linux-cve/fs/xattr.c:642) |
-| 8.3 | **LOW severity on v7.3.6.** The operation fails in either case.
-The defect is that applications receive a generic I/O error for a size
-limitation. The verified local failure mode is an incorrect errno. |
-| 8.4 | **Modest benefit, very low risk.** Applications gain the same
-actionable size error under either transport. Two executable lines
-implement that correction on an existing failure path. An isolated test
-of the actual function passed eight cases before and after the change. |
+- **7.1** ASoC codec driver: peripheral, specific to SoundWire laptops
+  and desktops with the rt722.
+- **7.2** Actively maintained by Realtek, with steady tuning and fix
+  commits.
 
-### Phase 9 — Stable rules and decision
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** the wrong errno reaches userspace, the conventional
-transport establishes the intended behavior, the prerequisite is
-present, the exact hunk applies, and the code was reviewed and tested.
-**Against:** the affected configuration and failure condition are
-narrow, and the operation already fails safely. **Unresolved:** field
-frequency and an end-to-end run on a patched v7.3.6 mount. |
-| 9.2.1 — Correct and tested | **PASS.** The author reported testing v7.
-V8 has identical executable changes. The patched object compiled
-locally, and the isolated before-and-after test passed. |
-| 9.2.2 — Real user-visible bug | **PASS.** The request completion and
-syscall return paths preserve the incorrect `EIO`. |
-| 9.2.3 — Important issue | **FAIL** under the severe-impact criterion.
-The verified impact is an errno mismatch. The checked-out stable rules
-also admit concrete user-visible bugs below crash severity. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.2.4 — Small and contained | **PASS.** Six added lines in one
-function, including the four-line comment. |
-| 9.2.5 — No new feature or API | **PASS.** The change restores
-established FUSE error behavior. |
-| 9.2.6 — Applies to this tree | **PASS.** Exact preimage, successful
-apply check, and prerequisite verified in HEAD. |
-| 9.3 | No device-ID, hardware-quirk, device-tree, build, or
-documentation exception applies. |
-| 9.4 | Backport to v7.3.6. The established error contract and the
-tightly bounded change justify taking this correction despite its low
-severity. |
+- **8.1 Who is affected.** Only owners of the Dell Pro 5 Micro P5M1270
+  (SKU 0EBA).
+- **8.2 Trigger.** Every boot and resume on that machine.
+- **8.3 Severity.** Without the quirk the internal speaker runs in the
+  wrong channel mode for its wiring. That is a functional audio problem
+  on that machine: MEDIUM, not a crash or data issue. The exact symptom
+  is unverified.
+- **8.4 Balance.** The benefit is moderate for that machine's users. The
+  risk is close to zero: an exact DMI match, 20 lines, no change for any
+  other system.
 
-### Verification
+## Phase 9: Decision
 
-- **Phase 1.** Matched the subject in path-limited history and read the
-  full upstream commit with `git show`. Its message and trailers match
-  the supplied candidate.
-- **Phase 2.** Inspected the patch, numstat, surrounding function,
-  iterator handling, and conventional FUSE read path. Confirmed one
-  hunk, six insertions, and the two distinct errno paths.
-- **Phase 3.** Ran targeted blame, inspected the introducing and
-  companion commits, checked ancestry against HEAD and release tags, and
-  searched file and author history with path limits. Confirmed the ring
-  code’s origin, the local prerequisite, and the maintainer roles.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the v6, v7, and v8 mailboxes and compared the executable additions in
-  v7 and v8. Direct web archive views failed, but lore’s mailbox
-  endpoint returned the submissions, review, and stable-list search
-  results. The reporter search yielded no separate errno report.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to trace the VFS handler, request queue, both ring-send
-  contexts, copy helpers, completion, and return to the caller.
-- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
-  file blob identity, ancestry, related-fix history, and `git apply
-  --check --index`. Compiled the patched `dev_uring.o` in a temporary
-  directory with this checkout’s headers. The tracked FUSE sources were
-  clean afterward.
-- **Phase 7.** Read `MAINTAINERS`, Kconfig, the FUSE Makefile, transport
-  negotiation, and the latest 20 path-limited subsystem commits.
-- **Phase 8.** Checked VFS permissions, VFS size validation, ring
-  sizing, and error propagation. Compiled and ran the actual before-and-
-  after `fuse_uring_args_to_ring()` with mocked helpers. All eight cases
-  passed in each version, covering the intended translation, other
-  opcodes, other errors, success, and cleanup.
-- **Phase 9.** Compared the findings with the checked-out stable rules.
-  **Unverified:** a mounted-filesystem run on patched v7.3.6 and
-  production incidence. This environment has no `/dev/fuse`, and its
-  existing build configuration disables FUSE.
+- **9.1 Evidence.**
+  - For: a hardware-specific quirk with an exact DMI match; a tiny
+    patch; written by the codec vendor at the OEM's request; a long-
+    standing driver that is in this tree; applies cleanly.
+  - Against: not marked as a fix; merged through the merge window;
+    symptom not described in detail.
+  - Unresolved: what the two register writes mean, the exact pre-patch
+    symptom, and which CPU platform the machine uses.
+- **9.2 Stable rules checklist.**
+  1. Obviously correct and tested: PASS. Trivial, vendor-written, in
+     mainline since v7.4-rc1 with no follow-up fixes.
+  2. Fixes a real bug for users: PASS. Wrong speaker configuration on a
+     shipping Dell SKU.
+  3. Important issue: PASS under the quirk exception (hardware-
+     enablement quirk).
+  4. Small and contained: PASS (+20 lines, one driver).
+  5. No new features or APIs: PASS. No user-visible API change.
+  6. Applies to this tree: PASS (clean `git apply --check`).
+- **9.3 Exception category.** Hardware quirk or workaround with a DMI
+  match.
+
+## Verification
+
+- [Phase 1] Read the commit message and tags of ad45d5369c566 with `git
+  show`; no Fixes, Reported-by or Cc: stable.
+- [Phase 2] Diff: a DMI table plus a conditional block of two register
+  writes, and two new defines that do not collide with any existing
+  index define in `rt722-sdca.h`.
+- [Phase 3] `git describe --contains`: driver 7f5d6036ca005 is v6.5-rc1,
+  a27539810e1e6 is v6.18-rc1, and the patch itself is v7.4-rc1~7^2^2~22.
+- [Phase 3] `git log ad45d5369c566..origin/master` on the files shows
+  only the treewide devm conversion; no follow-up fix.
+- [Phase 4] `b4 dig -a`: v1 only. `b4 dig -w`: the Dell engineers were
+  Cc'd. The saved mbox has 2 messages, and the only reply is Mark
+  Brown's applied-to-for-7.4 note.
+- [Phase 5] Call path: `rt722_sdca_update_status` (rt722-sdca-sdw.c:278)
+  → `rt722_sdca_io_init` (:1856) → `rt722_sdca_amp_preset` (:1897).
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` is
+  clean. `git grep 0EBA` under `sound/` finds nothing locally, and only
+  this commit in mainline.
+- [Phase 6] rt722 is present in the arl, lnl, mtl and ptl match tables
+  in 7.3.6.
+- UNVERIFIED: the meaning of CLSD_CTRL2=0x391a and MISC_CTRL2 bit 4, the
+  exact symptom without the quirk, and which Intel platform the P5M1270
+  uses.
+- NOT DONE: a compile test. All helpers and headers it uses are
+  confirmed present, so a build risk is unlikely.
 
 **YES**
 
- fs/fuse/dev_uring.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ sound/soc/codecs/rt722-sdca.c | 18 ++++++++++++++++++
+ sound/soc/codecs/rt722-sdca.h |  2 ++
+ 2 files changed, 20 insertions(+)
 
-diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-index c6dd420c4034a..460776cd69cdc 100644
---- a/fs/fuse/dev_uring.c
-+++ b/fs/fuse/dev_uring.c
-@@ -893,6 +893,12 @@ static int fuse_uring_args_to_ring(struct fuse_req *req,
- 	fuse_copy_finish(&cs);
- 	if (err) {
- 		pr_info_ratelimited("%s fuse_copy_args failed\n", __func__);
-+		/*
-+		 * fuse-uring does not use pipe buffers, so -EIO here can only
-+		 * mean the in-args did not fit ent->payload
-+		 */
-+		if (err == -EIO && args->opcode == FUSE_SETXATTR)
-+			err = -E2BIG;
- 		return err;
- 	}
+diff --git a/sound/soc/codecs/rt722-sdca.c b/sound/soc/codecs/rt722-sdca.c
+index 149cb6617126f..1dad8012d904e 100644
+--- a/sound/soc/codecs/rt722-sdca.c
++++ b/sound/soc/codecs/rt722-sdca.c
+@@ -1652,6 +1652,17 @@ int rt722_sdca_init(struct device *dev, struct regmap *regmap, struct sdw_slave
+ 			&soc_sdca_dev_rt722, rt722_sdca_dai, ARRAY_SIZE(rt722_sdca_dai));
+ }
  
++static const struct dmi_system_id dmi_dell_mono_spk_quirk_table[] = {
++	{
++		.ident = "Dell Pro 5 Micro P5M1270",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_SKU, "0EBA"),
++		}
++	},
++	{}
++};
++
+ static void rt722_sdca_dmic_preset(struct rt722_sdca_priv *rt722)
+ {
+ 	unsigned int mic_func_status;
+@@ -1741,6 +1752,13 @@ static void rt722_sdca_amp_preset(struct rt722_sdca_priv *rt722)
+ 		if (rt722->hw_vid == RT722_VB)
+ 			regmap_write(rt722->regmap, 0x2f54, 0x00);
+ 
++		/* This Dell machine only uses the mono speaker */
++		if (dmi_check_system(dmi_dell_mono_spk_quirk_table)) {
++			rt722_sdca_index_write(rt722, RT722_VENDOR_REG, RT722_CLSD_CTRL2, 0x391a);
++			rt722_sdca_index_update_bits(rt722, RT722_VENDOR_REG,
++				RT722_MISC_CTRL2, 0x0010, 0x0010);
++		}
++
+ 		/* clear flag */
+ 		regmap_write(rt722->regmap,
+ 			SDW_SDCA_CTL(FUNC_NUM_AMP, RT722_SDCA_ENT0, RT722_SDCA_CTL_FUNC_STATUS, 0),
+diff --git a/sound/soc/codecs/rt722-sdca.h b/sound/soc/codecs/rt722-sdca.h
+index b654b14334d43..dd245ae9bd445 100644
+--- a/sound/soc/codecs/rt722-sdca.h
++++ b/sound/soc/codecs/rt722-sdca.h
+@@ -68,9 +68,11 @@ struct rt722_sdca_dmic_kctrl_priv {
+ #define RT722_ANALOG_BIAS_CTL3			0x04
+ #define RT722_MISC_CTRL1			0x07
+ #define RT722_JD_CTRL1				0x09
++#define RT722_MISC_CTRL2			0x0d
+ #define RT722_LDO2_3_CTL1			0x0e
+ #define RT722_LDO1_CTL				0x1a
+ #define RT722_HP_JD_CTRL			0x24
++#define RT722_CLSD_CTRL2			0x38
+ #define RT722_CLSD_CTRL6			0x3c
+ #define RT722_COMBO_JACK_AUTO_CTL1		0x45
+ #define RT722_COMBO_JACK_AUTO_CTL2		0x46
 -- 
 2.53.0
 
