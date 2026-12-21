@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873505;
-	b=xVjDDdC/DHEVb2xqo27gC/GQsWgIiaPt3YzpkiafnOVUWn9w1ySykfkDF3GpNDXQkfq9
-	 Q4OJ7hGBPq9izKf7l1GYYHHnZjfLzV9KOmgJJcSqCMC7MFWn2SJCEiP2CidZ7S+86mwlG
-	 pss0jB/Yz00veJsQTYC9FsWneALv0dGmeaoIincvl29RuCClZscbNniRqzBRcP/2TzGVT
-	 IV0gY2KUN21VrsNI6+L0MzVUj0htzUpfUiRu1HfnRxyys7NWaeZ7l/PSQ94guRGFkrU+K
-	 jzaNtd20fo4guyADibPi+6IC1sPUMsXRc++kX5YiwxMkKircpc7DwYmuQka7dLFt6og==
+	t=1797873515;
+	b=jpp8dv5LPKPpvq6qpU0KRkaze6XNmVtjVHd5JmiMFU6ea7R4edbVttQWAnt/8Uh9qzxn
+	 tQzd/3EfA1Eq7N0SMBtRNk6yYd5unXzUrLHgzKvTGFoz8lVfXfbqKJLqsk1L7lbdMW3db
+	 vIa5Ruyax1rgM/lho53NPXw4CFpaW1IyRpPkqKmwLRtZFEamCdYG78P5mpqgq5uIBr7rA
+	 hznbyfOlFAOXBYTKkb4nkrEMaYc4Ny2VM+VlPPgBYxBZhNW6ov3zCwDfSVe6E8MatN0s4
+	 XQ6ctW3kEDV8wpJS3+2/aCOQOUOASEuGepNC4/3Q8nKAkd0lhHXhyE6rMDj0pz+zbJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873515;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=zKHkY5wIZgI2ZGj69hegJ0b64PUUzmtfB5fW5iIPoEI=;
-	b=dUqD1qNBn8zmuxw01D00rjNRNc3X0ExSpdLDeySeWvjaHPx5Z7ZcVvHn2u9cHdqzgFT0
-	 ci9tbx16GuagKaNOqDzyB821qANcrh0wj4xzaE/YzQoLFyFvwYNjIcZYHhx88qlBEfoqx
-	 y8CP0wlpSOTVBA5WScS7h/TNkJa9cpQWu8/3VOSuTvtC7hhIzLjFwtcnc31k2NIQA/qj4
-	 SQwPSK0Bk9iFFxq6vVvgR77x2uvCqn0X0vGsFD/sht57MrpHuFM+jOfaXflBqv64D6UH4
-	 Do6kTr3shp59hU3XxgWX+vKvxym/5NEg8f0OKw+b91mZiUP8g46z5vUfGUZ9f9jpKPw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=22X1t+wqENqYVhf/CwpxTZN31+ytdD/zfZIGB1SnjnQ=;
+	b=D4MxZhD2Fe+JgyLwC5dXXenD1l/jrPMrkN93G9fidgLEyQ0HYFH9V1JAwCrJrnOfoPKw
+	 4RGx/H5euHi1forR4oxTUYcWz6IGCb4yDEFcyjG207usZBhtaJEoOq/LX1a/yMZAbAypO
+	 +30CfNh1THQHuCE5sju5qZ9EXrca0GTSgHFJ6lHNQ7CJO4G3tHiMTm0yGkU8FW+zI463Z
+	 CsDvy2Ek+gr9hRArBbOy1ez/qhDjUZjHVsJg+HGqMAGX1TQV5kJHfIkuGI6KmYhXAwhf8
+	 VTILmwrjrP25Onwej5U2AVg0K0jCSJyCFdPc0aYA+K3VnQjoATUNTAe0C9NpsXxKglA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gVLjV/fG";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jn1qQBpw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAC760894E9;
-	Mon, 21 Dec 2026 17:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C20A606AB31;
+	Mon, 21 Dec 2026 17:18:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVLjV/fG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3574E1F000DA;
-	Mon, 21 Dec 2026 17:18:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jn1qQBpw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3340A1F00ACA;
+	Mon, 21 Dec 2026 17:18:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873505;
-	bh=zKHkY5wIZgI2ZGj69hegJ0b64PUUzmtfB5fW5iIPoEI=;
+	s=k20260515; t=1797873515;
+	bh=22X1t+wqENqYVhf/CwpxTZN31+ytdD/zfZIGB1SnjnQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gVLjV/fG7oB/I2kTYWF7d0pFfjyCHrCveaVR/8sN8QknCCxzGP4SlgHJjdYI0rCgl
-	 p0HbJrF2ZeZ2jrsNT32bw0fNz+cD/ej6R73pSVbueuzvF08jSzAvMWBQLErx7YmBq0
-	 +m/J0vDE8Wd03EwjiRL1kcVECibhnvraPYDv5/cWX4M6KrExqajj8WK29AUEqrbm/u
-	 bWJc2c8PLIYkKUsUnCcv2/lVWMhpKDJslyV+RDlt9I9BxJx5jq8Lm57jb81keGNxE9
-	 M9rfzv0vhFv3fSSeYy31iimfkAyn2LKAMmi/5LgoIpZHyWE3NC0Dcj2GdkFuvz27tL
-	 AZoSy4Onw7w3g==
+	b=Jn1qQBpwXOTV3MbZxa41WrEjdN7RGorNRlp4yohJhZlkfYndi5RoAOM4qPwIfeZyf
+	 aVXs4jOaG7QtSZ0+bOxGeznSiloBDn1AVvnzV2uqENnueoHP9HmccCDQYMplr3CNcC
+	 kLVQiiIOXOZ8Xgi7EJ8lZNrJUkb2or0i9J0bGlDQ6pEVlDFwxu+cSqcKI/UUnCDvwB
+	 YQKAfLg6MpO66fQr7c+KFjTGhRV73mtvneedY16c6Wa6U0f40EeeNfQiC63qe0ZiyC
+	 usGCOPHWhDvp0pXbBRHF3V8djpARw1PkfSWdYhEEMnOWt10TsZnloUTI3oKN09SQVu
+	 +wgUmSWNfxqJA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>,
+	Douglas Anderson <dianders@chromium.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	thierry.reding@gmail.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: fix BT scoreboard update for non-C2H paths
-Date: Mon, 21 Dec 2026 11:51:21 -0500
-Message-ID: <20261221171316.1184659-166-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add BOE NV140FHM-T0A
+Date: Mon, 21 Dec 2026 11:51:27 -0500
+Message-ID: <20261221171316.1184659-172-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,295 +69,283 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>
 
-[ Upstream commit d6c34b67ad5c16159037ee0a7cbde814af7e0275 ]
+[ Upstream commit 45c7da8b15f6716f43143214eeb350d97623a608 ]
 
-The scoreboard update function was changed to always read from
-scbd_c2h, which is populated only by BTF_EVNT_BT_SCBD C2H events from
-the BT firmware. This caused two problems.
+The raw EDID:
 
-First, calling _update_bt_scbd at the NTFY_INIT notification with
-scbd_c2h still zero would set bt->enable.now to 0, overwriting the
-bt-on assumption that _ntfy_init_coex establishes for all chips. Remove
-the NTFY_INIT call to preserve that default.
+BOE NV140FHM-T0A
+00 ff ff ff ff ff ff 00 09 e5 ea 38 00 00 00 00
+1c 24 01 04 95 1f 11 78 03 28 65 97 59 54 8e 27
+1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 c0 39 80 18 71 38 28 40 30 20
+35 00 35 ae 10 00 00 1a 80 26 80 18 71 38 28 40
+30 20 35 00 35 ae 10 00 00 1a 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02
+00 0d 40 ff 0a 3c 7d 0c 10 21 7d 00 00 00 01 38
 
-Second, chips whose BT firmware does not send BTF_EVNT_BT_SCBD events
-have scbd_c2h stuck at zero indefinitely, making scoreboard updates
-non-functional. Restore a hardware register read path by adding
-_read_scbd() and an is_c2h flag to _update_bt_scbd. The
-NTFY_RADIO_STATE path passes is_c2h=false to read the hardware
-scoreboard register directly, ensuring correct BT state even without
-C2H support. Pass BTC_ALL_BT so both BT devices are refreshed on
-dual-BT chips.
+70 20 79 02 00 25 01 09 7f 41 02 7f 41 02 28 3c
+80 81 00 10 6f 1a 00 00 03 01 28 3c 00 00 4a 5a
+4a 5a 3c 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 c8 90
 
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260923071354.50864-5-pkshih@realtek.com
+Signed-off-by: Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>
+Reviewed-by: Douglas Anderson <dianders@chromium.org>
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Link: https://patch.msgid.link/20260910030432.1009658-1-terry_hsiao@compal.corp-partner.google.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: **YES** for 7.3.6. This is a small fix for a coexistence
-regression that v7.3 introduced. It applies cleanly and needs nothing
-else first.
-
-One process note first: a stray `git apply` in one of my commands wrote
-the fix into the linux-cve worktree's `coex.c`. Its patch-id matched
-d6c34b67ad5c exactly, and I restored the file with `git checkout`.
-Tracked files in that worktree are clean again.
-
-## Phase 1: Commit message forensics
-- **1.1** Record: [wifi: rtw89: coex] [fix] the BT scoreboard update
-  gets its value only from C2H events. This breaks the init and radio-
-  state paths.
-- **1.2** Record: Signed-off-by Ching-Te Ku (Realtek coex developer) and
-  Ping-Ke Shih (rtw89 maintainer). Link:
-  patch.msgid.link/20260923071354.50864-5-pkshih@realtek.com. There is
-  no Reported-by, Tested-by, Fixes: or Cc: stable tag.
-- **1.3** Record: The message describes two bugs:
-  - At NTFY_INIT, `scbd_c2h` is still 0, so the update sets
-    `bt->enable.now = 0` and overwrites the "BT on" default.
-  - On chips whose BT firmware does not send BTF_EVNT_BT_SCBD,
-    `scbd_c2h` stays at 0, so scoreboard updates never work.
-
-  The fix brings back a hardware register read (`_read_scbd`) for the
-radio-state path and removes the INIT call.
-- **1.4** Record: This is an explicit fix for a regression in the 7.3
-  refactor.
-
-## Phase 2: Diff analysis
-- **2.1** Record: one file, `coex.c`, +21/-7. It adds `_read_scbd()`,
-  gives `_update_bt_scbd()` an `is_c2h` argument, updates its 3 callers,
-  and changes one condition in `_run_coex()`. Surgical.
-- **2.2** Record:
-  - Both C2H callers pass `true`, so their behaviour is unchanged.
-  - `_run_coex` no longer calls the update at NTFY_INIT.
-  - At NTFY_RADIO_STATE it now reads the hardware register
-    (`chip->btc_sb.n[id].get`) for BTC_ALL_BT instead of the cached
-    `scbd_c2h`.
-  - The old code also passed `false`, which is 0 (BTC_BT_1ST), as the
-    bid. The new code passes BTC_ALL_BT, which loops over both BT
-    devices on dual-BT chips.
-- **2.3** Record: Logic/regression fix. In 7.3, BT state comes from a
-  stale or zero cache.
-  - A zero value sets `bt0.enable.now = 0`.
-  - `_run_coex` then takes `_action_bt_off()`, which does `_set_ant(...,
-    BTC_ANT_WONLY)` and sets policy OFF_BT. The antenna goes to WiFi
-    only and coex protection for an active BT link is dropped.
-- **2.4** Record: The fix is obviously correct. It restores the v7.2
-  behaviour, where `_update_bt_scbd` read the same register through
-  `rtw89_mac_get_sb()`. Regression risk is low.
-
-## Phase 3: Git history
-- **3.1** Record (git blame):
-  - The `val = bt->scbd_c2h` line comes from 36f90091ee57, "Update
-    scoreboard related logic for dual Bluetooth" (+370/-201).
-  - The NTFY_INIT/RADIO_STATE call comes from 04e91bb237a4.
-  - Both are in v7.3 (`merge-base --is-ancestor`).
-  - v7.2 read the hardware register (checked with `git show
-    v7.2:...coex.c`).
-- **3.2** Record: there is no Fixes: tag. The effective culprit is
-  36f90091ee57, which is in this tree.
-- **3.3** Record: this is patch 4/7 of "coex: update to support newer
-  firmware especially RTL8852C". The other six patches are features or
-  IO offload, and this fix does not depend on them.
-- **3.4** Record: the author does most of the rtw89 coex work and is the
-  author of the culprit commit. The patch came through the maintainer.
-- **3.5** Record: it needs only `btc_sb.n[].get`, `rtw89_read32` and
-  `BTC_ALL_BT`, all present in 7.3.6. `git apply --check` succeeds with
-  offsets only, and after a test apply on a copy of the file all three
-  call sites match the new signature.
-
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig` found the [PATCH rtw-next 4/7] thread. The
-  only reply is Ping-Ke's "7 patch(es) applied" note: no review
-  comments, no NAKs, and no stable nomination.
-- **4.2** Record: posted to linux-wireless and applied by the
-  maintainer.
-- **4.3** Record: b4 also pulled in a related lore thread, "BT connect
-  state differs between scoreboard and bt_info on RTL8851B" (Maxim
-  Skokov, 2026-09-15, kernel 7.3.0-rc1).
-  - The reporter sees WiFi authentication timeouts while A2DP plays, and
-    coex state flipping at NTFY_RADIO_STATE.
-  - They note that scoreboard state lost at driver reload is never
-    restored, because BT firmware only sends an update when something
-    changes.
-  - Ping-Ke replied "We found the problem recently" and attached a test
-    patch; going by the thread, it is this fix.
-  - The reporter confirmed that "the hardware read works". The remaining
-    connect-bit flapping is a separate BT firmware question.
-  - So the reporter does not show that this fix cured their symptom.
-- **4.4** Record: the patch is standalone within its series.
-- **4.5** Record: a lore subject search found no stable discussion. The
-  only other hit is the net 7.4 pull.
-
-## Phase 5: Code semantics
-- **5.1** Record: functions touched are `_update_bt_scbd`, `_read_scbd`
-  (new), `_run_coex`, `btc_fw_event` and `rtw89_btc_c2h_handle`.
-- **5.2** Record: `rtw89_btc_ntfy_init` is called from `core.c:6695` on
-  every core start (interface up or resume).
-  `rtw89_btc_ntfy_radio_state` is called from `core.c` on start/stop and
-  from `ps.c:139/158` on every LPS enter and leave, which is frequent.
-- **5.3** Record: `_reset_btc_var(BTC_RESET_BTINFO)` memsets `bt0` when
-  BT re-enables, which also zeroes `scbd_c2h`. The next radio-state run
-  then reads 0 and marks BT off again.
-- **5.4** Record: reached by normal WiFi operation (power save
-  transitions, interface up) on any rtw89 chip, since all seven set
-  `.scbd = 0x1`. No special privilege is needed.
-- **5.5** Record: n/a.
-
-## Phase 6: Local tree
-- **6.1** Record: the tree is v7.3.6 and the buggy code is present
-  (`coex.c:7841`, `8476`).
-- **6.2** Record: applies cleanly with offsets. The only 7.3.y change to
-  `coex.c` since v7.3 is 9c749a763bee0, which does not conflict.
-- **6.3** Record: nothing equivalent is in the tree, and no upstream
-  commit references d6c34b67ad5c as a fix-of-fix.
-
-## Phase 7: Subsystem
-- **7.1** Record: rtw89 WiFi driver. IMPORTANT: the RTL8852BE/CE, 8851BE
-  and 8922AE WiFi+BT combo cards are common in laptops.
-- **7.2** Record: coex code is actively developed and the 7.3 refactor
-  was large.
-
-## Phase 8: Impact and risk
-- **8.1** Record: users of an rtw89 combo card with BT in use.
-- **8.2** Record: triggered on every interface start and on power-save
-  transitions while BT is on. Whether a given chip's BT firmware sends
-  the scoreboard C2H changes how long the wrong state lasts.
-- **8.3** Record: MEDIUM-HIGH functional regression. Coex treats active
-  BT as off and puts the antenna in WiFi-only mode, giving BT audio
-  dropouts and WiFi/BT interference. No crash and no data corruption.
-- **8.4** Record: benefit is medium (fixes a coex regression on common
-  hardware in this exact series). Risk is low (28 lines, restores a
-  register read v7.2 already did).
-
-## Phase 9: Synthesis
-- **For:**
-  - It fixes a 7.3-only regression that is present in this tree, and the
-    mechanism can be checked by reading the code.
-  - It is small, standalone, from the vendor, and applies cleanly.
-  - It restores the v7.2 behaviour, and the tester confirmed the
-    hardware read works.
-- **Against:**
-  - The failure is functional, not a crash.
-  - There is no Tested-by showing a user symptom disappears.
-  - It is one patch out of a feature series.
-- **Unresolved:** I did not verify which chips' BT firmware never sends
-  BTF_EVNT_BT_SCBD.
-- **Stable rules checklist:**
-  1. Obviously correct: PASS
-  2. Real bug: PASS
-  3. Important: PASS (a functional regression of BT/WiFi coexistence)
-  4. Small: PASS
-  5. No new features: PASS
-  6. Applies: PASS
-- **Exception category:** none.
+**Backport `45c7da8b15f6` to the checked-out Linux v7.3.6 tree.** The
+supplied EDID identifies BOE product `0x38ea`. On this tree, probing
+that ID through the generic eDP driver raises `WARN_ON` and selects
+conservative power-sequencing delays. The candidate adds one device ID,
+applies cleanly, and selects an existing timing profile. I verified the
+ID and profile in the compiled driver object. Physical-panel timing
+remains unverified.
 
 ## Verification
-- [Phase 1] Read the commit message and tags. No Reported-by, Fixes: or
-  stable tag.
-- [Phase 2] Read the diff and confirmed `_action_bt_off()` sets
-  BTC_ANT_WONLY when `bt0.enable.now == 0` (`coex.c:8509`).
-- [Phase 3] `git blame`: the culprit lines are from 36f90091ee57 and
-  04e91bb237a4, both ancestors of v7.3 and present here. v7.2's
-  `_update_bt_scbd` used `_read_scbd()`.
-- [Phase 3] The upstream fix is d6c34b67ad5c on origin/master
-  (v7.4-rc4+). No follow-up commit references it.
-- [Phase 4] `b4 dig`: found the series thread with no objections. A lei
-  query found the RTL8851B report thread and the test patch exchange.
-- [Phase 5] Callers: `core.c:6695` (init); `core.c:6718/6739` and
-  `ps.c:139/158` (radio state). The `_reset_btc_var` memset zeroes
-  `scbd_c2h`.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeds. The
-  patch-id of the test-applied diff matched the upstream commit, and the
-  file was then restored.
-- UNVERIFIED: which chips lack BT scoreboard C2H events, and whether a
-  user-reported symptom goes away with this fix alone.
+
+### Phase 1 — Commit message
+
+- **1.1 Record:** Subsystem `drm/panel-edp`, action `Add`, intent to
+  recognize the BOE NV140FHM-T0A panel.
+- **1.2 Record:** `git show` identified four trailers. `Signed-off-by:
+  Terry Hsiao <terry_hsiao@compal.corp-partner.google.com>`, `Reviewed-
+  by: Douglas Anderson <dianders@chromium.org>`, `Signed-off-by: Douglas
+  Anderson <dianders@chromium.org>`, and the `Link:` to the [original su
+  bmission](https://patch.msgid.link/20260910030432.1009658-1-
+  terry_hsiao@compal.corp-partner.google.com). There are no `Reported-
+  by`, `Tested-by`, `Acked-by`, `Fixes`, or stable `Cc` trailers.
+- **1.3 Record:** The body supplies a raw EDID. It gives no observed
+  failure, reproduction steps, or affected kernel version. I decoded the
+  manufacturer bytes `09 e5` as BOE and the little-endian product bytes
+  `ea 38` as `0x38ea`. Both 128-byte EDID blocks pass their checksums.
+- **1.4 Record:** This is an explicit device-ID addition. Its additional
+  effect is visible in the local driver, where a missing table entry
+  triggers a warning and fallback timing. [Generic
+  probe](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:820)
+
+### Phase 2 — Diff and behavior
+
+- **2.1 Record:** `git show --numstat --patch` reports **one insertion
+  and zero deletions** in `drivers/gpu/drm/panel/panel-edp.c`. The sole
+  hunk modifies the static `edp_panels[]` table. It changes no function.
+- **2.2 Record:** Before the patch, a successful EDID read for this ID
+  finds no entry. The probe warns, sets `unprepare = 2000` and `enable =
+  200` milliseconds, and returns success. With the row present, the
+  probe copies `delay_200_500_e50`, which sets `hpd_absent = 200`,
+  `unprepare = 500`, and `enable = 50` milliseconds. [Fallback and
+  probe](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:755) ·
+  [Selected profile](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:1787)
+- **2.3 Record:** The mechanism is a missing hardware identifier in the
+  power-sequencing lookup. The new row supplies a name and delay
+  profile. Display modes continue to come from EDID. [Entry
+  definition](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:1929)
+- **2.4 Record:** The row is in vendor/product sort order, and its ID
+  matches the supplied bytes. The change is surgical. The residual risk
+  is whether the shorter delays suit this physical panel under repeated
+  power cycles. The submission and review provide no timing
+  measurements.
+
+### Phase 3 — Git history and prerequisites
+
+- **3.1 Record:** Line-limited `git blame` attributes the adjacent BOE
+  rows to `d4ae726fc080` and the generic lookup, fallback warning, and
+  reused timing profile to `5540cf8f3e8d`. Ancestry checks place that
+  infrastructure’s first release at v5.16 and confirm it is in `HEAD`.
+  The new model’s omission has no identifiable introducing commit.
+- **3.2 Record:** There is no `Fixes:` target to investigate.
+- **3.3 Record:** The last 20 file commits include other independent
+  panel IDs, a timing adjustment, and I²C adapter fixes. Comparing the
+  candidate’s parent with local `HEAD` found just three unrelated panel
+  rows of difference in this file. None supplies a prerequisite.
+- **3.4 Record:** An author-filtered panel history shows Terry Hsiao
+  repeatedly contributed panel identities and timing corrections,
+  including the adjacent BOE IDs in `d4ae726fc080` and a related BOE
+  model in `a58ff7da4835`.
+- **3.5 Record:** Path-limited history searches and inspection of the
+  local definitions confirmed that `EDP_PANEL_ENTRY`,
+  `find_edp_panel()`, and `delay_200_500_e50` are present. The candidate
+  stands alone.
+
+### Phase 4 — Mailing-list evidence
+
+- **4.1 Record:** `b4 dig -c 45c7da8b15f6` matched the submission by
+  patch ID. `b4 dig -a` found one revision, v1. I read the two messages
+  retrieved by `b4 dig -m`. Douglas Anderson gave `Reviewed-by` and
+  identified the patch as `[1/1]`. His reply contains no objection,
+  change request, stable nomination, or hardware-test result. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/09/10/237) ·
+  [Review reply](https://lists.openwall.net/linux-
+  kernel/2026/09/10/2461)
+- **4.2 Record:** `b4 dig -w` confirmed that Douglas Anderson, Neil
+  Armstrong, Jessica Zhang, `dri-devel`, and `linux-kernel` received the
+  patch. Local `MAINTAINERS` lists Anderson as the generic eDP reviewer
+  and Armstrong as a DRM panel maintainer. Anderson supplied the review.
+  [Generic eDP entry](/home/sasha/linux-cve/MAINTAINERS:8139) · [DRM
+  panel entry](/home/sasha/linux-cve/MAINTAINERS:9082)
+- **4.3 Record:** The commit link leads to the submission. Neither
+  message reports a black screen, failed resume, crash, or number of
+  affected users. A model-and-symptom archive search surfaced pull
+  summaries and did not establish a separate bug report.
+- **4.4 Record:** The revision search, author/subject search, and
+  `[1/1]` review reply agree that this was a single patch. No companion
+  change was identified.
+- **4.5 Record:** The original thread contains no stable-specific
+  discussion. Direct archive searches returned HTTP errors, and the web
+  search did not establish a separate stable discussion. The wider
+  stable-list history is **unverified** and has no weight in the
+  verdict.
+
+### Phase 5 — Code semantics and reachability
+
+- **5.1 Record:** No function changes. With semcode unavailable, I used
+  `git grep` and read the definitions and call sites for the table’s
+  consumer, `find_edp_panel()`, and its caller,
+  `generic_edp_panel_probe()`.
+- **5.2 Record:** The generic path runs from
+  `panel_edp_dp_aux_ep_probe()` through `panel_edp_probe()` for an `edp-
+  panel` firmware node, then through `generic_edp_panel_probe()` to
+  `find_edp_panel()`. The platform probe explicitly skips the generic
+  match. [Driver probe paths](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:2239)
+- **5.3 Record:** The generic probe powers the panel, reads the EDID
+  base block, extracts the ID, and looks up the table.
+  `find_edp_panel()` tries identity matching first, then vendor/product
+  ID. Thus the numeric ID suffices even without a matching monitor-name
+  descriptor. [Table lookup](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:2211) · [EDID match
+  implementation](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:5580)
+- **5.4 Record:** Device probing reaches the warning. Later,
+  `panel_edp_prepare_once()` enforces the minimum interval since power-
+  off, and `panel_edp_enable()` consumes the enable delay. This explains
+  why the fallback matters during display power transitions. I found no
+  direct unprivileged syscall trigger for the identification path.
+  [Power-on wait](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:462) · [Enable delay](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/panel-edp.c:562)
+- **5.5 Record:** Nearby BOE models NT140WHM-T05 (`0x0b85`) and
+  NV140FHM-N40 (`0x0c6f`) already use this exact profile. Other BOE rows
+  use different delays, which makes the exact product match important.
+  [BOE table entries](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
+  edp.c:2067)
+
+### Phase 6 — Applicability to the checkout
+
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile confirms `7.3.6`. `git grep` at `HEAD`
+  found neither `0x38ea` nor `NV140FHM-T0A` in the driver. The generic
+  fallback is present. [Kernel version](/home/sasha/linux-
+  cve/Makefile:2)
+- **6.2 Record:** The original diff passed `git apply --check --index`
+  without adjustment. I also applied it to a temporary copy of the local
+  source. A before/after check using the submitted EDID found zero
+  matching rows before and one afterward. The patched driver object
+  compiled against the prepared v7.3.6 tree with OF and DP AUX enabled
+  for that compilation, since the workspace `.config` disables OF.
+  Inspection of the compiled table confirmed exactly one encoded
+  `0x09e538ea` entry pointing to `NV140FHM-T0A` and the expected
+  200/500/50 ms profile. This was an object build and data check,
+  without a hardware run.
+- **6.3 Record:** A path-limited history search for the model and ID
+  found no equivalent fix. Direct table inspection confirms the missing
+  match. The tracked driver source remained unchanged during
+  verification.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL** by reach. This change affects a
+  specific display panel handled by `CONFIG_DRM_PANEL_EDP`. The driver
+  depends on OF, backlight support, and power management. [Driver
+  configuration](/home/sasha/linux-
+  cve/drivers/gpu/drm/panel/Kconfig:1248)
+- **7.2 Record:** `git log -20` limited to `drivers/gpu/drm/panel/`
+  shows active maintenance, including device additions, delay
+  corrections, and a November dependency fix.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is systems using the BOE
+  NV140FHM-T0A through the generic eDP driver. The match is specific to
+  BOE product `0x38ea`.
+- **8.2 Record:** The condition is deterministic when generic probe
+  successfully reads that EDID. The warning occurs at probe. Subsequent
+  power transitions use the selected timing values. The 500 ms
+  `unprepare` value is a **minimum interval since power-off**, so the
+  change does not imply a fixed 1.5-second saving on every resume.
+- **8.3 Record:** **MEDIUM** severity. The code establishes a kernel
+  warning and unnecessarily conservative delays for a known panel. Probe
+  continues. A display outage, data loss, or security impact is
+  unverified.
+- **8.4 Record:** **Moderate benefit for affected hardware, low
+  regression risk.** The row removes a predictable warning and reduces
+  the configured enable wait from 200 to 50 ms. Exact-ID matching
+  confines the timing change. On-device verification of those waits is
+  the remaining material uncertainty.
+
+### Phase 9 — Synthesis and stable criteria
+
+- **9.1 Record:** The evidence for backporting is the checksummed EDID,
+  the verified local warning path, the existing timing profile,
+  subsystem review, clean application, and compiled-table check. The
+  limitations are the lack of a documented hardware timing test and the
+  absence of a reported severe failure. Wider stable-list history is
+  inconclusive.
+- **9.2 Record:** The requested criteria evaluate as follows.
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS for the ID mapping | The submitted
+EDID resolves to the intended row and profile in the compiled object.
+Physical timing remains unverified. |
+| Fixes a real issue affecting users | PASS | The local driver warns and
+selects fallback waits for this identifiable panel. |
+| Fixes a serious failure | FAIL | The verified effects are a warning
+and longer delays. |
+| Small and contained | PASS | One row, one file, zero deletions. |
+| No new feature or API | PASS | Uses the existing device table,
+matching logic, and timing profile. |
+| Applies to this tree | PASS | Clean index applicability check and
+successful patched-object build. |
+
+- **9.3 Record:** The **device-ID exception** applies directly. The
+  checked-out stable rules explicitly accept a patch that “just add[s] a
+  device ID.” [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:15)
+- **9.4 Record:** The verified device identity, concrete improvement to
+  probe behavior, and isolated one-line change justify the backport to
+  v7.3.6.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 28 +++++++++++++++++------
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/panel/panel-edp.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index 8962b46dfe91b..28c02be94df90 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -1001,7 +1001,7 @@ static void _run_coex(struct rtw89_dev *rtwdev,
- 		      enum btc_reason_and_action reason);
- static void _write_scbd(struct rtw89_dev *rtwdev, u8 bid, u32 val, bool state);
- static u8 _sned_h2c_w2bscbd(struct rtw89_dev *rtwdev, bool force_exec, u8 bid);
--static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid);
-+static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid, bool is_c2h);
- static const char *id_to_h2c(u32 id);
+diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
+index bfb49b647b961..b66751df502c4 100644
+--- a/drivers/gpu/drm/panel/panel-edp.c
++++ b/drivers/gpu/drm/panel/panel-edp.c
+@@ -2084,6 +2084,7 @@ static const struct edp_panel_entry edp_panels[] = {
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x3879, &delay_200_500_e80, "NT116WHM-N21"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x388b, &delay_200_500_e80, "NV116FH1-M31"),
+ 	EDP_PANEL_ENTRY('B', 'O', 'E', 0x388c, &delay_200_500_e80, "NV116FH1-M30"),
++	EDP_PANEL_ENTRY('B', 'O', 'E', 0x38ea, &delay_200_500_e50, "NV140FHM-T0A"),
  
- static void _reset_h2c_macro(struct rtw89_btc *btc)
-@@ -3613,7 +3613,7 @@ void btc_fw_event(struct rtw89_dev *rtwdev, u8 evt_id, void *data, u32 len)
- 				    "[BTC], %s() bt%d:c2h->0x%08x, rb->0x%08x\n",
- 				    __func__, i, bt->scbd_c2h, bt->scbd_rb);
- 			bt->scbd_c2h = bt->scbd_rb;
--			_update_bt_scbd(rtwdev, i);
-+			_update_bt_scbd(rtwdev, i, true);
- 			btc->dm.scbd_b2w_update = false;
- 		}
- 	}
-@@ -7819,7 +7819,21 @@ static void _update_bt_ctrl_lps(struct rtw89_dev *rtwdev)
- 	}
- }
- 
--static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
-+static u32 _read_scbd(struct rtw89_dev *rtwdev, u8 id)
-+{
-+	const struct rtw89_chip_info *chip = rtwdev->chip;
-+	u32 val;
-+
-+	if (!chip->scbd)
-+		return 0;
-+
-+	val = rtw89_read32(rtwdev, chip->btc_sb.n[id].get);
-+	rtw89_debug(rtwdev, RTW89_DBG_BTC,
-+		    "[BTC], read scbd bt%d: 0x%08x\n", id, val);
-+	return val;
-+}
-+
-+static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid, bool is_c2h)
- {
- 	struct rtw89_btc_bt_link_info *bt_2g, *bt_56g;
- 	struct rtw89_btc *btc = &rtwdev->btc;
-@@ -7852,7 +7866,7 @@ static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
- 		if (!(rtwdev->chip->para_ver & BTC_FEAT_DUAL_BT) && id == BTC_BT_2ND)
- 			break;
- 
--		val = bt->scbd_c2h;
-+		val = is_c2h ? bt->scbd_c2h : _read_scbd(rtwdev, id);
- 
- 		if (val == 0xffffffff) {
- 			rtw89_debug(rtwdev, RTW89_DBG_BTC,
-@@ -8488,8 +8502,8 @@ void _run_coex(struct rtw89_dev *rtwdev, enum btc_reason_and_action reason)
- 
- 	_update_run_ctrl_info(rtwdev);
- 
--	if (reason == BTC_RSN_NTFY_INIT || reason == BTC_RSN_NTFY_RADIO_STATE)
--		_update_bt_scbd(rtwdev, false);
-+	if (reason == BTC_RSN_NTFY_RADIO_STATE)
-+		_update_bt_scbd(rtwdev, BTC_ALL_BT, false);
- 
- 	dm->freerun = false;
- 	dm->cnt_dm[BTC_DCNT_RUN]++;
-@@ -9829,7 +9843,7 @@ void rtw89_btc_c2h_handle(struct rtw89_dev *rtwdev, struct sk_buff *skb,
- 		rtw89_debug(rtwdev, RTW89_DBG_BTC,
- 			    "[BTC], handle C2H BT%d SCBD with data 0x%08x\n",
- 			    bid, bt->scbd_c2h);
--		_update_bt_scbd(rtwdev, bid);
-+		_update_bt_scbd(rtwdev, bid, true);
- 		_run_coex(rtwdev, BTC_RSN_UPDATE_BT_SCBD);
- 		break;
- 	case BTF_EVNT_BT_PSD:
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1130, &delay_200_500_e50, "N116BGE-EB2"),
+ 	EDP_PANEL_ENTRY('C', 'M', 'N', 0x1132, &delay_200_500_e80_d50, "N116BGE-EA2"),
 -- 
 2.53.0
 
