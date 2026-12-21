@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873697;
-	b=nSI5NlwVh4zam1b+qz0YhF0lx0dLB8rYNBoyVNitTT/ifH2JqXB76TRS6jWW8RtUImmK
-	 jcLGfpZh+dn0+CmQgtwdhmQ1MAP6Ch1o5HzzIUR48fjz/M+MxCe1b+Vo749zZMfxgJrRL
-	 QRndCAwKDPI2icJKmbA75Q3fe6reIu2hU2keS658a8C8X9iDaMfUUVWZpMjWXeKPFmkaW
-	 hu8ghOUtMLyarAeBzUUJIvNwHRWgprhBCcdi/wTa23NeaGjB49OCSgDWlcYhor7xcy8Mz
-	 tSpKJDLYwWoxV+A8uz0DvXX22vMdWabQZy86Wie91Pn4I1tvtY5YIICAOClLkJ1repg==
+	t=1797873703;
+	b=U9dueec6RaNl27rL0QKdyyz+hjai6b1sLxLqzJwD/fSwRGit+IvSlSuFjfpdA4VaT8Kh
+	 EWqN16oB2TTTTqsRfnXwrZmR32F9UhCodzT7h/c3syRmk7ibjtI6TfGX2oJrpw/3c+fBf
+	 dcVgb08aKPgFCbvJtwt8Bl2L0h2y3YvubliWu+qowOZTwNui1r+kkEbWrHe3LKL/34cu9
+	 5zvkc3VIg84xlFLMmMUaSqz8b1R/RgHOH4MYjFrdvuTkeklWNPG9uPbki/p4NsU3hk9nc
+	 2BHgQSyR5FB9NrmZAfXhatJok7EyNnKkWyVGmoddKL4iis63Iv6quOiHKTqioWP3xjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873703;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=WknFbDyjQ9NeQ4hgpLwRH3gFCseIs6BZSkRkTpO9QOQ=;
-	b=ATjj2Fof5OZc5iS+Dqh4J31JdFnkqbPnGdWEGNSooM0qeoQkdV56MQJbW31rVb6Tv2HT
-	 LDpx8DZGEJjgmMZz9B2ZqHgICAfp2CO0UmtL0zReTKkljSAjsFqIXfwK+aSvOaJpbMKhv
-	 PruXGUyA3cGYcNxaZZnuu/VZxtVoHE3xaEW5Rn5TT4352Hl7ztoM/L5NoQJZqLxue+zuc
-	 kpx5L7y3TSoK3febpXm43s+QhIDMwR/IRBZ9ksFa17PxKezHCBCpGNZ1MpGb01OF8SLGJ
-	 KY+vgzyTsJ8BS6L/Q2pmAIlRy22Hw9/+zxTG/TWjBI2996NSARnCnGXv+Q6jqibO3bA==
+	bh=7RFPRyrtUNGWeMsMlUvYaac0v2DmoeupkYR3nzp1tgg=;
+	b=dlMBrIi0GCx7UCfCMzzY21EgcngoAtHPKGEZdIjaQDaNdxPyqZAqttzFdtdbI++SGA1E
+	 ESxrx0FJgqOdnOLMF028mzGK/hd5WfrrQ7tYiU255zF2M5RqEkmSqvuLhb9F817zeMLo+
+	 tDUcxmZmgMpUboFJoxEyCuCpoIB0codEYJ+VFhdEM2p1pVcXu4ckO/6IqwCYEflysvMmJ
+	 VXRMZUZy0g6OH/9gdTVWn4WXd2+e+z/jXX0Dvw8LwFAyZPD7uEzL1ol0TLA0PTR++HRpo
+	 B18nP0NftoqgwFRyqZC9J6Az81a1oSoy/1lqV2SV8LeJu5nt9eEPy4cgvUAOc2Q/zwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIKhAmgT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ButLtz7D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AF6606EB3F;
-	Mon, 21 Dec 2026 17:21:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3449D60A92EA;
+	Mon, 21 Dec 2026 17:21:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIKhAmgT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921581F000E4;
-	Mon, 21 Dec 2026 17:21:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ButLtz7D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9B41F000E7;
+	Mon, 21 Dec 2026 17:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873696;
-	bh=WknFbDyjQ9NeQ4hgpLwRH3gFCseIs6BZSkRkTpO9QOQ=;
+	s=k20260515; t=1797873702;
+	bh=7RFPRyrtUNGWeMsMlUvYaac0v2DmoeupkYR3nzp1tgg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eIKhAmgTKZWPhQr2i2nvw2/aA18uaWbht4c4v4OewiMUIhujo7FtEeWjeHNMD0Rfz
-	 ESLrDS0e0M5qXJIOCqCkGNGe6j26eOHSCSfA6dikgy/6RVoTK55Hou4PiFXUEjriKh
-	 EqtKfpBWRo69uPuUDQ4zt00O8exNnATKyXpOTjM+nI1WeAD23Ww1jhw3ZaDFR6mAmz
-	 qqhJdH1oWNsQOCS/JoKfRPWSDPdMqfuw6uNjJK4Xs5fXpKk1oReQJXsOfa1/zdm0pe
-	 smEdpQgtaUABv2FN+99d4TSY8bQw2hVRR15YFcrC4XRFPEcvF0UhB7io9rOjuK+VAT
-	 15Y+tqdu/uB+g==
+	b=ButLtz7DifAHfT0Ejwqu9dmPUZHTETm4Cqtl4AA6gBCeJrXjkKKAE22JcISkLLTFg
+	 l1tqQ6z/++hXnsUyn0KURH8LqPJY5XKI8oIx+vlU9ORDyp5yoj5A3E4KY1jeBtFXZK
+	 +wop4knMpZ5V9POgCcr1kX9YVk+/mD3ej0vPei/kRCC7H956WhmGra8uSsX4jxkw42
+	 /vjdivewiEmYi7iUREAffeO4GAhse3PoK0h9DJt2b0cXunqK445DoPzMGdgu2nXpbH
+	 Sd7XTSaXckqbfyVoxoXNRqZt4pmF/ANS/nWm3KTm7opY019ucxT6jmVhzrmbqHha8x
+	 iE/DcYVWXRGPQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+Cc: Josef Bacik <josef@toxicpanda.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrew@lunn.ch,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: dsa: mxl-gsw1xx: force internal PHYs into a known reset state
-Date: Mon, 21 Dec 2026 11:53:06 -0500
-Message-ID: <20261221171316.1184659-271-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: skbuff: don't BUG() on a missing head_frag in skb_zerocopy()
+Date: Mon, 21 Dec 2026 11:53:09 -0500
+Message-ID: <20261221171316.1184659-274-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,443 +72,238 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 82e2c7db0830d67d335ed4d1174fb2a9a2becb34 ]
+[ Upstream commit 433380f5ab8f1b6bd6f10284c77c8a8031f68f6e ]
 
-When bootstrapped with PS_NOWAIT = 0 the internal PHYs stay held in
-reset, so the driver only worked with PS_NOWAIT = 1 where they are
-released automatically.
+skb_zerocopy() BUG()s if @from has no head_frag and the caller passed
+hlen == 0, meaning the caller didn't ask for the head to be copied and
+the head can't be referenced as a page either.  The check runs before
+anything is touched, and skb_zerocopy() already documents -EFAULT for
+bad skb geometry.  Return that, with a DEBUG_NET_WARN_ON_ONCE() for
+debug kernels.
 
-Add a ->setup() hook, run before the MDIO bus is registered so PHY IDs
-are readable during the bus scan, that programs the RST_REQ PHY reset
-lines: release the PHYs of used ports and hold all other internal PHYs
-in reset. Driving both directions yields the same state regardless of
-the PS_NOWAIT bootstrap and keeps unused PHYs from staying powered.
-
-A single 300ms settle delay is applied only when at least one PHY is
-released.
-
-Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-Link: https://patch.msgid.link/20260929125143.2890583-1-alexander.sverdlin@siemens.com
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261007-b4-skbuff-bug-on-v2-7-b9a5f732895b@toxicpanda.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `82e2c7db0830` to the checked-out v7.3.6 tree.** Its GSW1xx
-driver registers the MDIO bus while the internal PHYs can still be held
-in reset. On a board strapped with `PS_NOWAIT=0`, that prevents
-discovery of the PHYs used by its Ethernet ports. The patch supplies the
-reset sequence the hardware requires, applies cleanly, and builds
-against this checkout. The main cost is a 300 ms wait during switch
-setup on working `PS_NOWAIT=1` boards that use an internal PHY. [Local
-switch setup](/home/sasha/linux-
-cve/drivers/net/dsa/lantiq/lantiq_gswip_common.c:690) · [MaxLinear
-GSW141 datasheet, boot
-procedure](https://www.maxlinear.com/ds/617911_gsw141_ds_rev1.13.pdf)
+# Should 433380f5ab8f ("net: skbuff: don't BUG() on a missing head_frag
+in skb_zerocopy()") go into v7.3.6?
 
-### Phase 1 — Commit message
+Yes. In v7.3.6 the `BUG_ON` this commit removes can be hit by any user
+from inside their own user namespace, through Open vSwitch, and it
+brings the kernel down. The fix is a 4-line change, the patch applies
+cleanly here, and it needs nothing else from its series. There is a
+better follow-up, but it is only in net-next so far. It should be picked
+up later through its `Fixes:` tag.
 
-- **1.1 Record:** Subsystem `net: dsa: mxl-gsw1xx`. The verb is *force*.
-  The intent is to establish the required internal-PHY reset state
-  before MDIO discovery.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Alexander
-  Sverdlin <alexander.sverdlin@siemens.com>`, `Link: https://patch.msgid
-  .link/20260929125143.2890583-1-alexander.sverdlin@siemens.com`, and
-  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
-  reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
-  trailers. [Original submission](https://patch.msgid.link/2026092912514
-  3.2890583-1-alexander.sverdlin@siemens.com)
-- **1.3 Record:** The author describes two bootstrap settings. With
-  `PS_NOWAIT=1`, the hardware releases the PHYs automatically. With
-  `PS_NOWAIT=0`, the host must release them. The existing driver omits
-  that step, leaving PHY IDs unreadable during discovery. The message
-  gives no affected kernel version, crash trace, or measured power
-  saving. [Author’s submission](https://lkml.iu.edu/2609.3/12579.html)
-- **1.4 Record:** This is an explicit hardware-initialization fix.
-  Holding unused PHYs in reset is a secondary benefit. Restoring the
-  used ports is the reason to backport it.
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject:** `net: skbuff:`, verb "don't BUG()". It turns a
+  `BUG_ON` into an error return.
+- **1.2 Tags:** author Josef Bacik; SoB from Jakub Kicinski (net
+  maintainer); `Link:` to v2 7/8 of "net: skbuff: replace most BUG_ON()s
+  with error returns". There is no Reported-by, Fixes or Cc: stable.
+  Mina Almasry gave a Reviewed-by on v1; it was not carried into the
+  commit.
+- **1.3 Body:** says `skb_zerocopy()` BUG()s when `!from->head_frag &&
+  hlen == 0`, and that the check runs before anything is touched. The
+  fix returns the already documented `-EFAULT`, plus
+  `DEBUG_NET_WARN_ON_ONCE()`. The body treats the condition as a caller
+  bug and does not mention that userspace can reach it.
+- **1.4 Hidden fix?** Yes. It reads like hardening, but the review
+  thread shows the BUG is reachable from userspace (Phase 4).
 
-- **2.1 Record:** Four files under `drivers/net/dsa/lantiq/`, **49
-  insertions and zero deletions**. `lantiq_gswip.h` gains 2 lines,
-  `lantiq_gswip_common.c` gains 10, `mxl-gsw1xx.c` gains 35, and `mxl-
-  gsw1xx.h` gains 2. The executable changes are in `gswip_setup()` and
-  the new `gsw1xx_setup()`.
-- **2.2 Record:** The eight hunks add an optional private callback,
-  invoke it after disabling MDIO auto-polling and before registering the
-  bus, implement the callback, install it in four variant descriptors,
-  and define the per-port reset bit. A register-access error returns
-  from setup before discovery proceeds. [Upstream commit and
-  diff](https://git.kernel.org/netdev/net-next/c/82e2c7db0830)
-- **2.3 Record:** This fixes an initialization-order bug. `phy_mask`
-  selects the internal-port reset bits. Within that mask, `~active_mask`
-  clears reset for used ports and asserts it for unused ports. The
-  variant capability functions stop the loop before the first external
-  port. The SGMII shell reset at bit 5 is outside both resulting masks.
-  [Local capability functions](/home/sasha/linux-
-  cve/drivers/net/dsa/lantiq/mxl-gsw1xx.c:530) · [Regmap mask
-  semantics](/home/sasha/linux-cve/drivers/base/regmap/regmap.c:3270)
-- **2.4 Record:** The change is contained to switch setup. One timing
-  detail matters for stable: after a successful register update, the
-  code sleeps whenever `active_mask` is nonzero, even if the selected
-  PHYs were already out of reset. I also checked the two-PHY GSW120/125
-  variants. With their physically absent ports 2 and 3 unused, the patch
-  sets both corresponding bits to one, as both datasheets require.
-  [GSW120 reset
-  register](https://www.maxlinear.com/ds/617931_gsw120_ds_rev1.8.pdf) ·
-  [GSW125 reset
-  register](https://www.maxlinear.com/ds/620247_gsw125_ds_rev1.3.pdf)
+## Phase 2: The diff
 
-### Phase 3 — Git history
+- **2.1** One file, `net/core/skbuff.c`, +4/−1, in `skb_zerocopy()`.
+- **2.2** Before: `BUG_ON()` crashes the kernel. After: return `-EFAULT`
+  early, before any state is touched. A WARN fires only with
+  `CONFIG_DEBUG_NET`; otherwise the macro compiles to
+  `BUILD_BUG_ON_INVALID`.
+- **2.3** Category: a user-reachable kernel crash (BUG/oops) becomes a
+  clean error return.
+- **2.4** Obviously correct. Both callers already handle errors:
+  - nfnetlink_queue does `goto nla_put_failure`.
+  - OVS does `goto out`, which drops the upcall and counts it in
+    `n_lost`.
 
-- **3.1 Record:** Blame and the original source trace the omission to
-  `22335939ec90`, which introduced the GSW1xx driver. Its shell-reset
-  operations addressed SGMII only. Ancestry checks place the driver in
-  v6.19-rc1 and v6.19, and outside v6.18. It is an ancestor of this
-  checkout.
-- **3.2 Record:** There is no `Fixes:` target to follow. I inspected the
-  driver-introduction commit directly and verified its membership in
-  `HEAD`.
-- **3.3 Record:** Relevant local history includes `322a1e6f3d68` for the
-  common/MMIO split, `6d6228402249` for the capability switch
-  statements, and `afe813fd89ec` for GSW150 support. All the structures
-  used by the patch exist locally. The submission is a single patch.
-- **3.4 Record:** Sverdlin previously implemented this driver’s R(G)MII
-  slew-rate configuration in `dbf24ab58fec` and tested the original
-  driver. That earlier test applies to the driver introduction. Hauke
-  Mehrtens is the listed driver maintainer. [Local MAINTAINERS
-  entry](/home/sasha/linux-cve/MAINTAINERS:14725)
-- **3.5 Record:** The patch has no missing prerequisite. The exact
-  upstream diff applied to v7.3.6, and the resulting driver objects
-  compiled.
+  For skbs with a `head_frag`, nothing changes.
 
-### Phase 4 — Mailing-list investigation
+## Phase 3: Git history
 
-- **4.1 Record:** `b4 dig` matched v5 by patch ID. `-a` found v3–v5
-  under the final subject, and the changelog and downloaded threads
-  supplied v1 and v2. Andrew Lunn commented on v1. Daniel Golle
-  requested consistent reset state across strap settings, identified
-  unused ports missed by v3, and conditionally reviewed v4. V5 corrected
-  variant detection and included used DSA cascade ports. Sverdlin
-  explicitly omitted Golle’s v4 `Reviewed-by` after changing the loop.
-  V5 was the latest revision found. [V5
-  changelog](https://lkml.iu.edu/2609.3/12579.html) · [V4 discussion](ht
-  tps://lore.kernel.org/netdev/20260922104124.311334-1-
-  alexander.sverdlin@siemens.com/T/)
-- **4.2 Record:** `b4 dig -w` confirmed that Golle, Mehrtens, DSA
-  maintainers Lunn and Vladimir Oltean, networking maintainers including
-  Kicinski, Russell King, `netdev`, and `linux-kernel` received the
-  patch. The v5 thread contains the submission and application
-  notification. It supplies no independent hardware-test result.
-- **4.3 Record:** The commit links to the patch discussion. Sverdlin
-  reported the limitation himself and believed he was the only person
-  affected. An earlier message from Rasmus Villemoes independently
-  documents observing `PS_NOWAIT=0` hardware, but concerns SerDes
-  polarity. I found no second report of this specific PHY-discovery
-  failure. [Sverdlin’s
-  account](https://lists.openwall.net/netdev/2026/09/25/170) ·
-  [Villemoes’s
-  observation](https://lore.kernel.org/netdev/878qfivctr.fsf@prevas.dk/)
-- **4.4 Record:** V1–v5 are revisions of one patch. No companion patch
-  is required.
-- **4.5 Record:** **The author deliberately targeted net-next.** He said
-  the released driver worked on tested `PS_NOWAIT=1` hardware and viewed
-  `PS_NOWAIT=0` as extending board support. An automated v3 review also
-  raised the effect on working configurations. I found no stable-list
-  nomination or maintainer veto. The author’s objection is the strongest
-  evidence against backporting. [Author’s stable-suitability
-  explanation](https://lists.openwall.net/netdev/2026/09/25/170)
+- **3.1 Blame:** the `BUG_ON` comes from af2806f8f90a (Thomas Graf,
+  2013-12, v3.14). The trigger path needs `pop_eth`, added in
+  91820da6ae85 (v4.12 era). Both are in this tree.
+- **3.2** No `Fixes:` tag to follow.
+- **3.3 Series:** this is 7/8 of Josef's BUG_ON-removal series. Sibling
+  5/8 (`skb_copy_and_csum_dev`) is already in this tree as
+  5fe6757584ab7. The other siblings are not, and this patch does not
+  need them.
+- **3.4 Author:** Josef Bacik is an established contributor, active in
+  net/bpf. It went in through the netdev maintainers.
+- **3.5 Dependencies:** none. `DEBUG_NET_WARN_ON_ONCE` already exists
+  (`include/net/net_debug.h`) and is used 15 times in `skbuff.c` here.
 
-### Phase 5 — Code semantics
+## Phase 4: Mailing list
 
-- **5.1 Record:** The modified function is `gswip_setup()`. The added
-  function is `gsw1xx_setup()`. The existing capability functions supply
-  the variant-specific port layout.
-- **5.2 Record:** The MDIO driver’s `gsw1xx_probe()` calls
-  `gswip_probe_common()`, which registers the DSA switch. DSA parses the
-  available firmware ports and assigns port roles before calling
-  `ds->ops->setup()`. Consequently, the new callback can distinguish a
-  used port from an absent or disabled one at this point. [Driver
-  probe](/home/sasha/linux-cve/drivers/net/dsa/lantiq/mxl-gsw1xx.c:778)
-  · [DSA probe ordering](/home/sasha/linux-cve/net/dsa/dsa.c:1534)
-- **5.3 Record:** The callback queries `phylink_get_caps()`, checks
-  `dsa_is_unused_port()`, calls `regmap_update_bits()` once, and
-  conditionally calls `msleep(300)`. The shared capability function
-  marks indices 0–3 internal. The GSW150 function marks 0–4 internal.
-  [Port capabilities](/home/sasha/linux-cve/drivers/net/dsa/lantiq/mxl-
-  gsw1xx.c:539) · [DSA unused-port test](/home/sasha/linux-
-  cve/include/net/dsa.h:557)
-- **5.4 Record:** For a DT-described Clause 22 PHY without a supplied
-  ID, `gswip_mdio()` registers the bus, firmware-node PHY registration
-  calls `get_phy_device()`, and `get_phy_c22_id()` reads
-  `MII_PHYSID1/2`. The MDIO parser can report a missing PHY and
-  continue. The dependent user port can then fail PHY attachment before
-  its netdevice is registered. The verified impact is loss of the
-  affected ports. [MDIO setup](/home/sasha/linux-
-  cve/drivers/net/dsa/lantiq/lantiq_gswip_common.c:187) · [PHY ID
-  reads](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:1002) ·
-  [User-port setup](/home/sasha/linux-cve/net/dsa/user.c:2821)
-- **5.5 Record:** The sibling Lantiq GPHY firmware path already waits
-  300 ms before MDIO communication and documents reports of failed PHY
-  detection without a delay. The existing GSW1xx shell-reset writers
-  target the separate SGMII bit. [Sibling driver
-  delay](/home/sasha/linux-
-  cve/drivers/net/dsa/lantiq/lantiq_gswip.c:296)
+- **4.1** `b4 dig -a` finds v1 (2026-10-06, as 8/9) and v2 (2026-10-07,
+  as 7/8). The applied version is v2, whose change was WARN_ON_ONCE →
+  DEBUG_NET_WARN_ON_ONCE so that `panic_on_warn` systems don't panic.
+- **Key finding:** the Sashiko AI review of both v1 and v2 traced a
+  userspace-reachable path to the old BUG():
+  1. `OVS_PACKET_CMD_EXECUTE` only needs `GENL_UNS_ADMIN_PERM`, i.e.
+     CAP_NET_ADMIN in a user namespace.
+  2. It allocates the packet with `__dev_alloc_skb(..., GFP_KERNEL)`, so
+     the head is kmalloc'd and `head_frag` is 0.
+  3. A 14-byte Ethernet frame with action `POP_ETH` leaves the skb with
+     `len == 0`.
+  4. A following `USERSPACE` action reaches `queue_userspace_packet()`,
+     which calls `skb_zerocopy(user_skb, skb, 0, 0)` and hits the BUG().
+- **Author confirmation:** Josef's follow-up "net: skbuff: let
+  skb_zerocopy() copy a short skb without head_frag" (`Fixes:
+  433380f5ab8f`) states: "That used to BUG(), and now the upcall fails …
+  with the openvswitch module loaded any user can do this from their own
+  namespace."
+- **4.2 Reviewers:** Willem de Bruijn, Fernando Fernandez Mancera and
+  Mina Almasry reviewed the series. No NAKs.
+- **4.3** No external bug report. The bug was found by AI review, and
+  the author confirmed it.
+- **4.4 Follow-up:** 86cc1a8a942b1 moves the check below the small-
+  payload path, so a zero-length copy returns 0 instead of `-EFAULT`. It
+  is in net-next (applied 2026-11-11), not in mainline as of
+  origin/master 2026-11-29, so stable cannot take it yet. It builds on
+  this commit.
+- **4.5 Stable list:** a lore search turned up no stable discussion of
+  this patch.
 
-### Phase 6 — Local applicability
+## Phase 5: Code semantics
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The Makefile agrees. The checkout goes directly from
-  disabling auto-polling to configuring the MDIO clock and registering
-  the bus. [Local setup sequence](/home/sasha/linux-
-  cve/drivers/net/dsa/lantiq/lantiq_gswip_common.c:690)
-- **6.2 Record:** `git apply --check --verbose` succeeded for all four
-  files. Five hunks in `mxl-gsw1xx.c` had a one-line offset. No edits
-  were needed. In a temporary patched copy, Kbuild compiled the
-  MaxLinear driver, shared GSWIP code, and sibling Lantiq driver.
-- **6.3 Record:** The candidate is outside `HEAD` ancestry. Path-limited
-  history and direct inspection found no equivalent internal-PHY reset
-  fix in the checkout.
+- **5.1** Function changed: `skb_zerocopy()`.
+- **5.2 Callers:**
+  - `nfqnl_build_packet_message()` cannot trigger it: it calls only when
+    `data_len != 0`, so `hlen > 0` for `!head_frag` skbs.
+  - `queue_userspace_packet()` (OVS) can trigger it.
+- **5.3** I checked every step of the path above in this tree:
+  - `__netdev_alloc_skb` with `__GFP_DIRECT_RECLAIM` or a small length
+    goes to `__alloc_skb`, so no head_frag.
+  - For an unknown ethertype, `key_extract()` resets the network header
+    at offset 14.
+  - `skb_eth_pop()` passes its checks and pulls to len 0.
+  - The POP_ETH validation only requires Ethernet with no VLAN.
+  - `output_userspace` → `ovs_dp_upcall` (portid comes from the action,
+    so it is nonzero).
+  - In `queue_userspace_packet`, `skb_len = 0`. `hlen = 0` on both the
+    aligned and unaligned branches, because `skb_zerocopy_headlen()`
+    returns `from->len`, which is 0.
+- **5.4** Reachable from an unprivileged user namespace whenever the
+  openvswitch module is available.
+- **5.5** Part of the systematic BUG_ON cleanup in this file.
 
-### Phase 7 — Subsystem
+## Phase 6: This tree
 
-- **7.1 Record:** **PERIPHERAL** in scope. This is a hardware-specific
-  Ethernet switch driver under `drivers/net/dsa/lantiq/`. Only the four
-  GSW1xx variant descriptors install the callback.
-- **7.2 Record:** The local subsystem history shows ongoing maintenance,
-  including GSW150 support, chip-ID validation, SerDes fixes, and an
-  MDIO flow-control register correction. The missing PHY reset dates to
-  the original driver.
+- **6.1** `git describe` = v7.3.6. The `BUG_ON` is at
+  `net/core/skbuff.c:3892`.
+- **6.2** `git apply --check` succeeds (hunk offset −28).
+- **6.3** No other fix for this is present. 1a9c180cd8435 (shared-frag
+  marker in `skb_zerocopy`) is present and does not conflict.
 
-### Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-- **8.1 Record:** The affected population is boards using
-  `CONFIG_NET_DSA_MXL_GSW1XX` with used internal PHYs. The local
-  binding’s GSW125 example describes two LAN ports that depend on those
-  PHYs. [Driver configuration](/home/sasha/linux-
-  cve/drivers/net/dsa/lantiq/Kconfig:14) · [GSW125 binding
-  example](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/net/dsa/lantiq,gswip.yaml:300)
-- **8.2 Record:** The trigger is switch initialization with
-  `PS_NOWAIT=0` and PHY reset still asserted. It is determined by
-  hardware state at probe. I found no ordinary unprivileged packet or
-  syscall trigger. Deployment frequency is unknown.
-- **8.3 Record:** **HIGH for the affected board.** Its configured
-  internal Ethernet ports can be unusable. The evidence establishes a
-  connectivity failure, with no reported system crash, corruption, or
-  security impact.
-- **8.4 Record:** **High benefit on affected boards, low regression
-  risk.** The register update has a bounded mask, and the code runs at
-  setup. The measurable trade-off is the requested 300 ms sleep on each
-  successful setup that uses an internal PHY, including already-working
-  boards. Physical timing and power savings were not measured here.
+- **7.1** net/core, which is core networking. Only OVS users are
+  exposed, but any user namespace can be.
+- **7.2** Very active area; there are many recent skbuff hardening and
+  fix commits.
 
-### Phase 9 — Stable decision
+## Phase 8: Impact
 
-- **9.1 Record:** Evidence for backporting includes the vendor-
-  documented reset requirement, the missing operation in v7.3.6, loss of
-  usable ports, clean applicability, and successful build and logic
-  tests. Evidence against includes the author’s narrow assessment of
-  demand, the added delay on working boards, and the lack of a v5
-  hardware-test report. The number of affected deployments remains
-  unknown.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6)
+- **8.1 Who:** systems with openvswitch loaded (common on virtualization
+  and cloud hosts) and unprivileged user namespaces enabled.
+- **8.2 Trigger:** one crafted netlink request from a user namespace.
+  Deterministic, not a race.
+- **8.3 Severity:** CRITICAL. The kernel hits BUG() and oopses, so a
+  local user can crash the machine.
+- **8.4 Benefit vs risk:** high benefit and very low risk. The only
+  behavioural change is on the input that crashes today. That input now
+  returns `-EFAULT`; once the follow-up lands it will return 0.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Reset polarity and ordering
-match the datasheet. The objects compiled and 34,816 simulated setup
-cases passed. Physical-switch validation remains unverified. |
-| Fixes a real user-visible bug | PASS | The existing MDIO path needs a
-responding PHY to discover the device and attach the port. |
-| Important issue | PASS | Affected boards lose the use of their
-internal Ethernet ports. |
-| Small and contained | PASS | 49 added lines across four related driver
-files, 97 lines counting ordinary diff context. |
-| No new feature or public API | PASS | An optional driver-private
-callback programs an existing register on already-matched switch models.
-|
-| Applies to this tree | PASS | Exact upstream patch applied and
-compiled against v7.3.6. |
+## Phase 9: Decision
 
-- **9.3 Record:** The applicable category is hardware-specific
-  initialization for an existing driver.
-- **9.4 Record:** I give the documented loss of Ethernet service more
-  weight than the uncertain deployment count. The author identified a
-  real limitation, the hardware manual assigns the missing operation to
-  the host, and this checkout contains the code that omits it.
+- **For:**
+  - A kernel crash that unprivileged users can reach, with the
+    reachability confirmed by the author.
+  - A 4-line, self-contained change that applies cleanly.
+  - Reviewed upstream; a sibling patch from the same series is already
+    in this tree.
+- **Against:** none of substance. A zero-length OVS upcall without a
+  head_frag still fails with `-EFAULT` until the net-next follow-up
+  reaches mainline.
+- **Stable rules:**
 
-### Verification
-
-| Phase | Actions and results |
+| Rule | Result |
 |---|---|
-| 1 | Checked repository root, `git describe HEAD`, Makefile version,
-and commit trailers. Located the exact candidate by a path-limited
-subject search. The matching project-memory directory had no memory
-index. |
-| 2 | Read the complete upstream diff, counted files, hunks and lines,
-inspected regmap’s mask operation, and checked the GSW120/125 register
-specifications. `git diff --check` passed. |
-| 3 | Ran bounded blame on all four affected files, inspected the
-original driver and GSW150 commits, checked release and `HEAD` ancestry,
-and searched file, author, and function history with path limits. |
-| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Retrieved and read all five
-revision threads. Direct Lore HTML requests failed with HTTP 403, and an
-auxiliary search returned 503. The `b4` mailboxes recovered the
-discussion. A stable-list-filtered archive query found no match, and a
-control query returned known stable-list mail. |
-| 5 | Semcode was unavailable. Traced callers and callees in the local
-DSA, OF-MDIO, PHY, regmap, and driver sources. Checked port-role
-initialization, PHY-ID discovery, and the sibling delay. |
-| 6 | Ran a clean-apply check, applied the patch in a temporary copy,
-built all three driver objects, and verified the MaxLinear object
-contains `gsw1xx_setup`. The checkout’s driver files remained clean. |
-| 7 | Checked Kconfig, hardware match tables, `MAINTAINERS`, and the
-last 20 path-limited subsystem commits. |
-| 8 | Ran the actual setup and capability function bodies with simulated
-port state, register I/O, errors, and sleep. All 34,816 cases passed,
-including reset already released, all internal ports unused,
-preservation of other bits, and register failure. No GSW1xx device was
-available for a physical test. |
-| 9 | Compared the verified behavior, author’s objection, and test
-limits against the local stable rules. Hardware timing, power
-consumption, and deployment count remain unverified. |
+| 1. Obviously correct and tested | PASS |
+| 2. Fixes a real bug | PASS |
+| 3. Important (crash/DoS) | PASS |
+| 4. Small and contained (+4/−1) | PASS |
+| 5. No new features or APIs | PASS |
+| 6. Applies to this tree | PASS |
+
+- **Exception category:** none needed.
+- **Later action:** when 86cc1a8a942b1 reaches mainline, its `Fixes:
+  433380f5ab8f` tag should bring it in after this commit.
+
+## Verification
+
+- [Phase 1] `git show 433380f5ab8f1`: tags as listed; it is in v7.4-rc1.
+- [Phase 2] Diff: one hunk in `skb_zerocopy()`, BUG_ON replaced by WARN
+  plus `-EFAULT`.
+- [Phase 3] `git blame`: the BUG_ON is from af2806f8f90a (2013).
+  `pop_eth` comes from 91820da6ae85.
+- [Phase 3] Sibling 5fe6757584ab7 is in v7.3..HEAD. Siblings 1–4, 6 and
+  8 are absent and not needed.
+- [Phase 4] `b4 dig -a`: v1 and v2 found. `b4 mbox` of both threads:
+  Sashiko traced the OVS path in each version; Mina gave a Reviewed-by
+  on v1; no NAKs.
+- [Phase 4] `lei` search: Josef's follow-up with `Fixes: 433380f5ab8f`
+  confirms the old behaviour was a user-triggerable BUG(). It is in
+  sasha-next/net-next as 86cc1a8a942b1, not in origin/master or linux-
+  next/master.
+- [Phase 5] Read `ovs_packet_cmd_execute`, `__netdev_alloc_skb`,
+  `key_extract`, `skb_eth_pop`, POP_ETH validation, `ovs_dp_upcall` and
+  `queue_userspace_packet` in this tree. The path is valid.
+- [Phase 5] nfnetlink_queue is guarded by `if (data_len)`.
+- [Phase 6] `git describe` = v7.3.6; `git apply --check` succeeds;
+  `DEBUG_NET_WARN_ON_ONCE` is in `include/net/net_debug.h`.
+- UNVERIFIED: I did not run the OVS reproducer or build the patched
+  file. The crash path is confirmed by reading the code and by the
+  author's statement.
 
 **YES**
 
- drivers/net/dsa/lantiq/lantiq_gswip.h        |  2 ++
- drivers/net/dsa/lantiq/lantiq_gswip_common.c | 10 ++++++
- drivers/net/dsa/lantiq/mxl-gsw1xx.c          | 35 ++++++++++++++++++++
- drivers/net/dsa/lantiq/mxl-gsw1xx.h          |  2 ++
- 4 files changed, 49 insertions(+)
+ net/core/skbuff.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/dsa/lantiq/lantiq_gswip.h b/drivers/net/dsa/lantiq/lantiq_gswip.h
-index 0b75be14dc109..4f95877c59d1d 100644
---- a/drivers/net/dsa/lantiq/lantiq_gswip.h
-+++ b/drivers/net/dsa/lantiq/lantiq_gswip.h
-@@ -261,6 +261,8 @@ struct gswip_hw_info {
- 	const struct gswip_pce_microcode (*pce_microcode)[];
- 	size_t pce_microcode_size;
- 	enum dsa_tag_protocol tag_protocol;
-+
-+	int (*setup)(struct dsa_switch *ds);
- 	void (*phylink_get_caps)(struct dsa_switch *ds, int port,
- 				 struct phylink_config *config);
- 	struct phylink_pcs *(*mac_select_pcs)(struct phylink_config *config,
-diff --git a/drivers/net/dsa/lantiq/lantiq_gswip_common.c b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
-index 0e8eedf64d3a3..61624f251aeb3 100644
---- a/drivers/net/dsa/lantiq/lantiq_gswip_common.c
-+++ b/drivers/net/dsa/lantiq/lantiq_gswip_common.c
-@@ -689,6 +689,16 @@ static int gswip_setup(struct dsa_switch *ds)
- 	 */
- 	regmap_write(priv->mdio, GSWIP_MDIO_MDC_CFG0, 0x0);
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index aed6e71388ba8..27639af8f4d26 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -3919,7 +3919,10 @@ skb_zerocopy(struct sk_buff *to, struct sk_buff *from, int len, int hlen)
+ 	struct page *page;
+ 	unsigned int offset;
  
-+	/* GSW1xx will wake up the PHYs here, so it makes sense that it happens
-+	 * after the auto-polling deactivation above, but before the MDIO bus
-+	 * registration below
-+	 */
-+	if (priv->hw_info->setup) {
-+		err = priv->hw_info->setup(ds);
-+		if (err)
-+			return err;
+-	BUG_ON(!from->head_frag && !hlen);
++	if (unlikely(!from->head_frag && !hlen)) {
++		DEBUG_NET_WARN_ON_ONCE(1);
++		return -EFAULT;
 +	}
-+
- 	/* Configure the MDIO Clock 2.5 MHz */
- 	regmap_write_bits(priv->mdio, GSWIP_MDIO_MDC_CFG1, 0xff, 0x09);
  
-diff --git a/drivers/net/dsa/lantiq/mxl-gsw1xx.c b/drivers/net/dsa/lantiq/mxl-gsw1xx.c
-index a1104b2f92a92..13fc0b3ec76da 100644
---- a/drivers/net/dsa/lantiq/mxl-gsw1xx.c
-+++ b/drivers/net/dsa/lantiq/mxl-gsw1xx.c
-@@ -588,6 +588,37 @@ static void gsw150_phylink_get_caps(struct dsa_switch *ds, int port,
- 	gsw1xx_phylink_get_lpi_caps(config);
- }
- 
-+static int gsw1xx_setup(struct dsa_switch *ds)
-+{
-+	struct gsw1xx_priv *priv = container_of(ds->priv, struct gsw1xx_priv, gswip);
-+	struct gswip_priv *gswip_priv = ds->priv;
-+	u32 active_mask = 0;
-+	u32 phy_mask = 0;
-+	int port, ret;
-+
-+	for (port = 0; port < gswip_priv->hw_info->max_ports; port++) {
-+		struct phylink_config cfg = {};
-+
-+		gswip_priv->hw_info->phylink_get_caps(ds, port, &cfg);
-+		if (!test_bit(PHY_INTERFACE_MODE_INTERNAL, cfg.supported_interfaces))
-+			break;
-+
-+		phy_mask |= GSW1XX_RST_REQ_PHY(port);
-+
-+		if (!dsa_is_unused_port(ds, port))
-+			active_mask |= GSW1XX_RST_REQ_PHY(port);
-+	}
-+
-+	ret = regmap_update_bits(priv->shell, GSW1XX_SHELL_RST_REQ, phy_mask, ~active_mask);
-+	if (ret)
-+		return ret;
-+
-+	if (active_mask)
-+		msleep(300);
-+
-+	return 0;
-+}
-+
- static struct phylink_pcs *gsw1xx_phylink_mac_select_pcs(struct phylink_config *config,
- 							 phy_interface_t interface)
- {
-@@ -829,6 +860,7 @@ static const struct gswip_hw_info gsw12x_data = {
- 		[GSW1XX_MII_PORT] = GSWIP_MII_PCDU0,
- 		[GSW1XX_MII_PORT + 1 ... GSWIP_MAX_PORTS - 1] = -1,
- 	},
-+	.setup			= gsw1xx_setup,
- 	.mac_select_pcs		= gsw1xx_phylink_mac_select_pcs,
- 	.phylink_get_caps	= &gsw1xx_phylink_get_caps,
- 	.supports_2500m		= true,
-@@ -851,6 +883,7 @@ static const struct gswip_hw_info gsw140_data = {
- 		[GSW1XX_MII_PORT] = GSWIP_MII_PCDU0,
- 		[GSW1XX_MII_PORT + 1 ... GSWIP_MAX_PORTS - 1] = -1,
- 	},
-+	.setup			= gsw1xx_setup,
- 	.mac_select_pcs		= gsw1xx_phylink_mac_select_pcs,
- 	.phylink_get_caps	= &gsw1xx_phylink_get_caps,
- 	.supports_2500m		= true,
-@@ -873,6 +906,7 @@ static const struct gswip_hw_info gsw141_data = {
- 		[GSW1XX_MII_PORT] = GSWIP_MII_PCDU0,
- 		[GSW1XX_MII_PORT + 1 ... GSWIP_MAX_PORTS - 1] = -1,
- 	},
-+	.setup			= gsw1xx_setup,
- 	.mac_select_pcs		= gsw1xx_phylink_mac_select_pcs,
- 	.phylink_get_caps	= gsw1xx_phylink_get_caps,
- 	.port_setup		= gsw1xx_port_setup,
-@@ -894,6 +928,7 @@ static const struct gswip_hw_info gsw150_data = {
- 		[5] = 1,
- 		[6] = 11,
- 	},
-+	.setup			= gsw1xx_setup,
- 	.phylink_get_caps	= gsw150_phylink_get_caps,
- 	/* There is only a single RGMII_SLEW_CFG register in GSW150 and it is
- 	 * unknown if RGMII slew configuration affects both RGMII ports
-diff --git a/drivers/net/dsa/lantiq/mxl-gsw1xx.h b/drivers/net/dsa/lantiq/mxl-gsw1xx.h
-index caa8f1008587a..81bc00eabbfb3 100644
---- a/drivers/net/dsa/lantiq/mxl-gsw1xx.h
-+++ b/drivers/net/dsa/lantiq/mxl-gsw1xx.h
-@@ -110,6 +110,8 @@
- #define GSW1XX_SHELL_BASE			0xfa00
- #define  GSW1XX_SHELL_RST_REQ			0x01
- #define   GSW1XX_RST_REQ_SGMII_SHELL		BIT(5)
-+/* Valid only for internal-PHY ports (vary per switch type) */
-+#define   GSW1XX_RST_REQ_PHY(p)			BIT(p)
- #define  GSW1XX_SHELL_MANU_ID			0x10
- #define   GSW1XX_SHELL_MANU_ID_PNUML		GENMASK(15, 12)
- #define   GSW1XX_SHELL_MANU_ID_MANID		GENMASK(11, 1)
+ 	/* dont bother with small payloads */
+ 	if (len <= skb_tailroom(to))
 -- 
 2.53.0
 
