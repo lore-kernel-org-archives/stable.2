@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874139;
-	b=qHOWlDnhhfD4Ti8K/r9p68Uv+80aZK4JEc86jhJzGKBrPZZ1O5zaxxYDC/G0HWCerThd
-	 jMxk2M13M9hayTl6sVXAlRuaP53cRPl9HE8elZAsV+DdLOiv7ZYYymlpT4Zc7t/7Qe9rP
-	 HLDaqxi3gE1Ur/grV0gKaZcqFLpk6zY+LWFfzCdnv0/l41yOHADqwj3BxITaohLvIttGs
-	 0mrvGC1Dvyc14tFVMEf5LZkxJ22EvVWFNys/oTo5mFacGKVjmlcjAODhKLaHNWGV87+5y
-	 bF6gBC5/2dLXjUPMF5qurS4Do+TqruTXkWo96kD0ozzVu6OxwHrQGKOwS7U6iqWM91Q==
+	t=1797874143;
+	b=iMNSbeiYVaOqHa5OEZtWO5FqsWiNjVdNHX8v0X1ESIBORqWc/ZFORvRJMI2BV9w3ADex
+	 vWeP/HrPxo7l9TAOF6nH4qubmtmmEVDc5p3ReVEFV75NUN8505mn1tYR7Lz56kf1/7y8k
+	 RRHYqZsWanQ0awimEDjlon8RE1Kgk6MvKUG2K5ORcL/bxqzpD/GE4j7uPJbkAVDpS9/kR
+	 gsJBfjsJfxIDJWmHQKPUyClvG/heOQkWex08DyQ+4dUE3lECG1rmrGH2X6CHDB79fkD10
+	 V9b6X240LdN0XMWBE0IGTaYN47H3vhEBvaH6atCqD5tVv2fJuZAa1kAS+cze7cJmbYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874143;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=89FWdHziu3AS6CZq1GKyH9tslPnpK89/vZz6VZIgMVk=;
-	b=SI5W4Bh8BTgpCxbpGqE8kPJvBb0DWMwpZ0BO7qezUOaXxBPTkY4Zr6InIBYrkWPK/bSV
-	 PZuNPdryUJe6HHEEf0Tsug36U1Go0f1ODYpJ+DAwLHlgdUZwLyf/Sj4sipFyPEYOeWWl6
-	 vxbJwpR4C5Bxfc/RGS/pJ44iL1OJQUwX1ol/9tCuYWCnUuWUxsaS6NMUf2mw92M7R6dhe
-	 sUDF2wSgxcaXUVjiX72mEKOJFnW3BEeur5Ai/J80W2cG2Dq/vrmcn0mYmR3gQzzIctt+q
-	 h1SOk9MXyMYsENPyn/EvZMFMcSyzgGSEnbLnIQxJUJmty4L5DP1lW2k4C5c+o8Zg8Aw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=;
+	b=JcV2CyvwAkt8zppZXcyAvYxG0pEfBDEALCFFTFXOzRUbCqrutRWm1Y7IMCbETYgu2/sV
+	 fyNopfn2jVUxy8j+p6/5gC+SXUITEyyzSoOFyOS7XNtaiyHLdBy5pts+n8sfG8eFxiLZ9
+	 FXjv+Qp4f+3gId2sOEINpQBaNk+hTFOSg19MIFUOrQngTGYR2S+xT8Rv7eVn2MXJmVwhA
+	 ztkHC8qFINwF1KzN9YyrK0zL9nmyhGug2IT2gnt6WsV5epmJcIgfO521ojWK8EmjWCHwR
+	 cLtjnUGHSOtxg/lDTa61VE45CMCcs8OqTfysPWG4l9icsAfPh77lwgATzVWvFZECvkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBvQN4cu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h77jzogs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C68C60777AA;
-	Mon, 21 Dec 2026 17:28:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 306B86093160;
+	Mon, 21 Dec 2026 17:29:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBvQN4cu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237151F000DA;
-	Mon, 21 Dec 2026 17:28:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h77jzogs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8E51F00AC4;
+	Mon, 21 Dec 2026 17:29:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874139;
-	bh=89FWdHziu3AS6CZq1GKyH9tslPnpK89/vZz6VZIgMVk=;
+	s=k20260515; t=1797874143;
+	bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JBvQN4cuWTMeWsr6qqPLThgj7upyWkzTNOzcYLZyA1eDwnXrN5anhQM/9Hd7oxdUh
-	 rnZUma0sMi1ZvAuG2/Bt7dO0dr64aDkFMaV6NYgzw+YBu4gQvF7MHuyNpUammaD893
-	 C91QKtQecH82NcvQfn35H30HADBTqgBa4SVH5urbl8sYLySudkQrDs7vby46laHQCi
-	 sstuRIKROyeMZk7Ut2VFbgI9tEbDSHUXtRZ8fC924JFo9MJI6JXRMq2Rfm8Gc46XAa
-	 3KrD/HBVpcraYswk65YymNPiaxPgdQ8MUN1f1TUwEfP+1fMq540jAYKnCgv7BOU2Z3
-	 h8Azm/KJ4yXLA==
+	b=h77jzogsQCjcs7jWYD9pAm8b9eyg7KEUOFpQuDUr8AhD3s9BrJ+r54A5KI9+fYPrP
+	 VWN1BC+r/KklkJqPri55L/lAnOa0lRAKXCWypZwLQk0uZHaST9X5XCTU/BRx4C9Rpk
+	 ImYflhXgF3ieUHWAX0jXNRRkzki61a3I7z7bPMd0PEpmD5WOw7OnyILH+BVfCVcvgq
+	 BFgqSjNOSvS7hnOjkeX01OoTa7THRD+V3iPYidon1yNgX0SCL+rVvYGB8agIrxll6x
+	 ah42Ro4UH/RF3pRatAILRvtacyRAm2G7U2MAsRp4Q4G2vYxmAgQn5oeMXcR2/TlxSp
+	 eeJsD4rmJYSmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thorsten Blum <thorsten.blum@linux.dev>,
-	Mikulas Patocka <mpatocka@redhat.com>,
+Cc: Ju Nan <junan76@163.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	agk@redhat.com,
-	snitzer@kernel.org,
-	dm-devel@redhat.com,
+	linus.walleij@linaro.org,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	linux-gpio@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] dm-crypt: Use memzero_explicit() to wipe key material
-Date: Mon, 21 Dec 2026 11:56:54 -0500
-Message-ID: <20261221171316.1184659-499-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
+Date: Mon, 21 Dec 2026 11:56:56 -0500
+Message-ID: <20261221171316.1184659-501-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,367 +69,413 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thorsten Blum <thorsten.blum@linux.dev>
+From: Ju Nan <junan76@163.com>
 
-[ Upstream commit 624c30d967ac81e74f24230e6abbd4e62f0a4009 ]
+[ Upstream commit f33a24cc012d34f25bb9942681bd478a1757b806 ]
 
-The code still wipes key material with memset(). Use memzero_explicit()
-to prevent the compiler from optimizing these wipes away.
+stm32_gpio_domain_activate() writes the EXTI interrupt multiplexer
+through a regmap obtained from the generic syscon driver. The irq core
+calls .activate from __setup_irq() with the raw desc->lock held, so this
+happens in a raw atomic section. regmap-mmio sets fast_io, and syscon
+does not ask for a raw spinlock, so the regmap is protected by a
+spinlock_t. On PREEMPT_RT that is a sleeping lock, which must not be
+taken there. lockdep reports it as soon as a GPIO interrupt is
+requested:
 
-Also use size_t for the string length passed to memzero_explicit() and
-drop the redundant sizeof(u8) multiplications.
+ [ BUG: Invalid wait context ]
+ 7.1.13 #7 Not tainted
+ -----------------------------
+ kworker/u8:1/29 is trying to lock:
+ (syscon:117:(&syscon_config)->lock){....}-{3:3}, at: regmap_lock_spinlock
+ other info that might help us debug this:
+ context-{5:5}
+ 5 locks held by kworker/u8:1/29:
+  #0: ((wq_completion)async){+.+.}-{0:0}, at: process_one_work
+  #1: ((work_completion)(&entry->work)){+.+.}-{0:0}, at: process_one_work
+  #2: (&dev->mutex){....}-{4:4}, at: __device_attach_async_helper
+  #3: (&desc->request_mutex){+.+.}-{4:4}, at: __setup_irq
+  #4: (&irq_desc_lock_class){-...}-{2:2}, at: __setup_irq
 
-Signed-off-by: Thorsten Blum <thorsten.blum@linux.dev>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+The driver was already aware of running in atomic context there: it uses
+the _in_atomic() hwspinlock primitives around the very same access. The
+syscon lock is the one lock in that section it does not control.
+
+Program the mux from .alloc instead, which runs in a sleepable context.
+That callback already owns this resource: it reserves the mux line in
+pctl->irqmux_map under irqmux_lock, so writing the value it just claimed
+is a natural fit, and the value only depends on the bank.
+
+Nothing requires the mux to be reprogrammed at interrupt startup time:
+the domain has no .deactivate, .free() only releases the irqmux_map bit
+without touching the registers.
+
+Keep the access inside the existing irqmux_lock section rather than
+after it. hwspin_lock_timeout_in_atomic() deliberately skips the local
+lock that the other hwspinlock modes take, so its caller is responsible
+for disabling preemption and for excluding other local contexts; every
+other hwspinlock user in this driver relies on bank->lock for that.
+irqmux_lock plays the same role here, and it also turns the mux
+reservation and the mux write into a single critical section. Nesting
+the regmap spinlock_t inside irqmux_lock, itself a spinlock_t, is what
+the wait-context checker expects.
+
+Note that this bounds the semaphore hold time on !PREEMPT_RT only. On
+PREEMPT_RT spinlock_t disables neither interrupts nor preemption, so the
+hardware semaphore can be held across a preemptible section and a
+coprocessor contending for it may poll for an unbounded time. That is
+not introduced here: bank->lock is a spinlock_t too, so every existing
+hwspinlock user in this driver behaves the same way on PREEMPT_RT.
+Removing that exposure requires the EXTI mux regmap to be raw-spinlock
+based, which the syscon core does not currently offer, and is left for a
+separate change.
+
+While moving the code, release the mux reservation when the hwspinlock
+cannot be taken, which the .activate callback had no way of doing.
+
+Reported-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
+Closes: https://lore.kernel.org/all/20220202174430.pf37tt6lua2op3gc@pengutronix.de/
+Signed-off-by: Ju Nan <junan76@163.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `624c30d967ac` to the checked-out v7.3.6 tree.** All eight
-affected wipes are present. The patch applies cleanly, the patched
-driver compiles, and focused tests passed. It gives dm-crypt a compiler-
-enforced guarantee that key material is erased at the points where the
-driver already intends to erase it.
+# pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
+(upstream f33a24cc012d3), evaluated for v7.3.6
 
-GCC 16.2 retained all eight original wipes in its optimized output for
-the tested configuration. The reason to backport is the missing
-guarantee across builds. I found no verified instance of a disclosed
-key.
+**Recommendation: backport to this tree.** The patch fixes a raw-
+spinlock nesting violation on PREEMPT_RT that lockdep reports on
+stm32mp1 boards when a GPIO interrupt is requested. It applies cleanly
+here. Its one prerequisite is already in 7.3.6. I found one narrow
+suspend/resume edge case that the patch could break; it is not verified
+on hardware and is described under "Concerns".
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `dm-crypt`. Action verb `Use`. The stated
-intent is to make key-material erasure survive compiler optimization. |
-| 1.2 Tags | `Signed-off-by: Thorsten Blum <thorsten.blum@linux.dev>`
-and `Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>`. These are
-the only trailers. |
-| 1.3 Body | The author identifies ordinary `memset()` as the root
-cause. A compiler may eliminate a write whose result has no observable
-use. The body also explains the switch to `size_t` and removal of
-`sizeof(u8)`. It gives no affected build, version, incident, stack
-trace, or reproducer. |
-| 1.4 Hidden fix | The security purpose is explicit. The length-type and
-byte-count edits accompany the erasure fix. |
+- **1.1 Subject:** subsystem `pinctrl: stm32:`. The verb is "program …
+  from .alloc instead of .activate", a move of code that is really a
+  locking fix.
+- **1.2 Tags:**
+  - Reported-by: Uwe Kleine-König (Pengutronix).
+  - Closes: Uwe's 2022 lore report, titled "lockdep splat on stm32, v5.8
+    .. v5.17-rc1".
+  - Signed-off-by: Ju Nan (author) and Linus Walleij (pinctrl
+    maintainer).
+  - No Fixes:, Cc: stable, Tested-by or Reviewed-by tags. Sebastian
+    Siewior's Acked-by on v3 was not carried into the commit.
+- **1.3 Body:** `.activate` runs from `__setup_irq()` with the raw
+  `desc->lock` held. It writes through a syscon regmap that is fast_io
+  and protected by a `spinlock_t`. On PREEMPT_RT that lock sleeps, so
+  taking it there is invalid. The message includes the lockdep "Invalid
+  wait context" splat, reproduced on 7.1.13. As a side fix, the mux
+  reservation is now released when the hwspinlock times out.
+- **1.4 Hidden fix?** Yes. It reads like a code move, but it is a lock-
+  context fix for a long-standing bug that was reported in 2022.
 
-### Phase 2 — Diff analysis
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/md/dm-crypt.c` only, **9 insertions and 9
-deletions** across six functions. Eight replacements change wipes. The
-ninth changes the saved string length from `int` to `size_t`. |
-| 2.2 Before and after | `crypt_iv_lmk_wipe()` explicitly zeros the
-optional 64-byte LMK seed. `crypt_iv_tcw_wipe()` explicitly zeros the
-`iv_size`-byte seed and 16-byte whitening buffer. In `crypt_set_key()`,
-the length now retains the type returned by `strlen()`, and the common
-exit overwrites the consumed argument with NUL bytes in place of ASCII
-`0`. `crypt_wipe_key()` explicitly zeros `cc->key` after attempting to
-install the random replacement key. `crypt_ctr_cipher()` explicitly
-clears the keyring payload copy after IV initialization.
-`crypt_message()` explicitly clears the rejected argument on a size
-error and the temporary keyring payload after key replacement. |
-| 2.3 Mechanism | The local `memzero_explicit()` calls `memset(s, 0,
-count)` followed by `barrier_data(s)`. That compiler barrier supplies
-the erasure guarantee. [Helper definition](/home/sasha/linux-
-cve/include/linux/string.h:361) · [Barrier
-definition](/home/sasha/linux-cve/include/linux/compiler.h:102) |
-| 2.4 Quality and risk | The byte ranges match the local allocations.
-`cc->key` is a `u8` flexible array, so dropping `&` and `sizeof(u8)`
-preserves its start and byte count. I traced both ASCII-to-NUL changes.
-The affected argument has already been consumed, and subsequent
-arguments have their own pointers. The important ordering is preserved:
-IV initialization can still read the real key before erasure. [Key
-storage](/home/sasha/linux-cve/drivers/md/dm-crypt.c:237) · [Argument
-handling](/home/sasha/linux-cve/drivers/md/dm-table.c:743) |
+- **2.1 Scope:** one file, `drivers/pinctrl/stm32/pinctrl-stm32.c`,
+  +19/−27. It removes `stm32_gpio_domain_activate()`, adds the mux write
+  to `stm32_gpio_domain_alloc()` and drops `.activate` from
+  `stm32_gpio_domain_ops`. Surgical, single file.
+- **2.2 Flow change:**
+  - **Before:** `.alloc` reserves the `irqmux_map` bit under
+    `irqmux_lock`. On every `request_irq`, `.activate` takes the
+    hwspinlock and calls `regmap_field_write()` inside the raw
+    `desc->lock` region.
+  - **After:** `.alloc` reserves the bit, takes the hwspinlock, writes
+    the mux and releases the hwspinlock, all inside `irqmux_lock`. On
+    hwspinlock timeout it clears the bit again.
+  - The `-EBUSY` check still runs before the write, so a second bank
+    asking for the same line cannot overwrite the mux.
+- **2.3 Bug category:** synchronization / lock-context (wait-context)
+  violation, plus a small reservation leak on the error path.
+- **2.4 Quality:** small and readable, and the lock nesting is valid
+  (`spinlock_t` inside `spinlock_t`). The real behaviour change is
+  timing: the mux is now programmed once, when the mapping is allocated,
+  not on each `request_irq`.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The original explicit key-wipe operation dates to
-`e48d4bbf9697f` in v2.6.19. Its current post-randomization placement
-dates to `c82feeec9a014` in v4.12. The other sites trace to
-`34745785937a2` for LMK in v2.6.38, `de8be5ac70f50` for the consumed
-input string in v2.6.39, `ed04d98169f1c` for TCW in v3.13,
-`c538f6ec9f569` for size rejection in v4.10, and `dc94902bde1e1` for the
-two post-IV keyring wipes in v4.15. All are ancestors of local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Blame and
-the introducing diffs establish the history independently. |
-| 3.3 File history | `dc94902bde1e1` explains why clearing the keyring
-copy before IV initialization was incorrect. The candidate preserves
-that fix. Local commit `0be6c2b1c18f1` already supplies the `void` wipe
-callbacks shown in the patch. |
-| 3.4 Author | Blum also authored `ba56ca86f925f`, which changes raw-key
-length validation in `crypt_set_key()`. It was submitted separately.
-Mikulas Patocka, the candidate’s committer and second signatory, is
-listed as a device-mapper maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:7506) |
-| 3.5 Dependencies | The validation patch is independent. The wipe patch
-uses a helper already present in this driver, applies on its own, and
-builds on its own. |
+- **3.1 Blame:** `.activate` comes from 0eb9f683336d (2016). The regmap
+  write dates from 2018–2019 and the hwspinlock use from 290a9f937e5a
+  (2020). The code is present in this tree.
+- **3.2 Fixes: tag:** none, so there is nothing to follow.
+- **3.3 Series:** this is patch 2/2 of v4. Patch 1/2 is 544b3f8042dd7
+  ("Fix the unit of the hwspinlock timeout", which introduced the
+  `HWSPNLCK_TIMEOUT_MS` name). It is already in 7.3.6 as 60b667cd95104.
+- **3.4 Author:** Ju Nan, an occasional contributor. They also wrote the
+  irqchip/stm32mp-exti timeout fix d31fbbade43f8.
+- **3.5 Dependencies:** the only one is 1/2, which is present. The file
+  blob at the upstream parent (`241684cd383b5`) is identical to the blob
+  at HEAD, and `git apply --check` succeeds.
 
-### Phase 4 — Mailing-list evidence
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the original
-submission by patch ID. `-a` found one revision, v1, dated August 15,
-2026. The downloaded thread contains one message, with no review reply,
-objection, or stable nomination. [Original submission](https://lore.kern
-el.org/all/20260815110532.5343-3-thorsten.blum@linux.dev/) · [Archived
-thread](https://lore-kernel.gnuweeb.org/dm-
-devel/20260815110532.5343-3-thorsten.blum%40linux.dev/T/) |
-| 4.2 Recipients | `b4 dig -w` lists Alasdair Kergon, Mike Snitzer,
-Mikulas Patocka, Benjamin Marzinski, the author, `dm-devel`, and `linux-
-kernel`. All four listed device-mapper maintainers were addressed. The
-commit records Patocka’s sign-off. [Original mail
-headers](https://lists.openwall.net/linux-kernel/2026/08/15/409) |
-| 4.3 Bug report | The commit and original submission contain neither a
-reporter nor a linked incident. The number of affected users and any
-actual disclosure are unverified. |
-| 4.4 Series | The matching mail is an unnumbered standalone patch. The
-author search returned the malformed-key patch in a separate thread. |
-| 4.5 Stable discussion | I found no stable-specific nomination,
-objection, or rationale. The stable archive returned no matching posting
-for the subject. A control query found the v7.3.6 release mail, and the
-cross-list subject query found the original submission. |
+- **4.1 Thread:** `b4 dig` found v4 at
+  `20261014160917.139241-4-junan76@163.com`.
+  - v1 used a raw-spinlock regmap approach and was dropped after review.
+  - v2 and v3 moved the write to `.alloc`.
+  - Sebastian Andrzej Siewior (PREEMPT_RT) acked v3: "It makes sense."
+  - Antonio Borneo (ST) raised a concern on v3: PA5 and PB5 would both
+    write the mux. v4 answers it by writing only after the `irqmux_map`
+    check passes; I confirmed this in the diff.
+  - The sashiko AI review of v4 2/2 found no issues. Its v4 findings
+    were on 1/2 only, about the PREEMPT_RT hwspinlock behaviour that
+    already exists.
+  - Linus Walleij applied the series for 7.4 and said: "perfect is the
+    enemy of good… follow up with separate fixes."
+- **4.2 Reviewers:** the pinctrl maintainer, the ST pinctrl developer
+  and the RT maintainer were all involved.
+- **4.3 Bug report:** Uwe's 2022 report shows the splat on stm32mp1 DK2
+  while booting 5.17-rc1, triggered when the stpmic1 PMIC probe requests
+  its IRQ. That is a common boot path on that board.
+- **4.4 Related:** this is 2/2 of the v4 series; 1/2 (the timeout fix)
+  is already in 7.3.6 (Phase 3).
+- **4.5 Stable discussion:** a lore search for the subject found only
+  the v1–v3 posting threads, nothing on the stable list.
 
-### Phase 5 — Code semantics and reachability
+## Phase 5: Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `crypt_iv_lmk_wipe()`, `crypt_iv_tcw_wipe()`,
-`crypt_set_key()`, `crypt_wipe_key()`, `crypt_ctr_cipher()`, and
-`crypt_message()`. |
-| 5.2 Callers | `crypt_ctr()` calls `crypt_ctr_cipher()`. Both
-`crypt_ctr_cipher()` and `crypt_message()` call `crypt_set_key()`.
-`crypt_message()` handles `key wipe` through `crypt_wipe_key()`, which
-dispatches the LMK or TCW `.wipe` callback when configured. These are
-setup and key-management paths. [Constructor](/home/sasha/linux-
-cve/drivers/md/dm-crypt.c:3233) · [Message handler](/home/sasha/linux-
-cve/drivers/md/dm-crypt.c:3633) |
-| 5.3 Callees | Raw setup decodes hex and calls `crypt_setkey()`.
-Keyring setup copies the payload and retains a separate key description.
-`crypt_setkey()` programs the crypto transforms. Explicit wipe obtains
-random replacement bytes, invokes the IV wipe, attempts to reset the
-transform key, and clears the scratch buffer even when that attempt
-returns an error. [Key handling](/home/sasha/linux-cve/drivers/md/dm-
-crypt.c:2387) · [Explicit wipe](/home/sasha/linux-cve/drivers/md/dm-
-crypt.c:2632) |
-| 5.4 Reachability | `DM_TABLE_LOAD` reaches the target constructor
-through `table_load()`, `populate_table()`, and `dm_table_add_target()`.
-`DM_TARGET_MSG` reaches `crypt_message()` through `target_message()`.
-The userspace ioctl requires `CAP_SYS_ADMIN`, and dm-crypt requires a
-suspended target for key messages. [Ioctl dispatch](/home/sasha/linux-
-cve/drivers/md/dm-ioctl.c:1997) · [Capability check](/home/sasha/linux-
-cve/drivers/md/dm-ioctl.c:2179) |
-| 5.5 Similar patterns | The local driver already uses
-`memzero_explicit()` for TCW scratch space, Elephant key material, and
-the temporary authenc key. Earlier commit `1a71d6ffe18c0` adopted it for
-a dm-crypt stack buffer for the same compiler reason.
-[TCW](/home/sasha/linux-cve/drivers/md/dm-crypt.c:658) ·
-[Authenc](/home/sasha/linux-cve/drivers/md/dm-crypt.c:2421) |
+- **5.1 Functions:** `stm32_gpio_domain_alloc()` is modified;
+  `stm32_gpio_domain_activate()` is removed.
+- **5.2 Old and new callers:**
+  - Old path: `request_threaded_irq` → `__setup_irq`. That function
+    takes `raw_spin_lock_irqsave(&desc->lock)` at
+    `kernel/irq/manage.c:1596`, then calls `irq_activate()` at line
+    1744, which reaches `__irq_domain_activate_irq` → `ops->activate`.
+  - New path: `irq_create_fwspec_mapping()`, reached from
+    `stm32_gpio_to_irq()` or from DT interrupt parsing. That path
+    already sleeps (domain mutex).
+- **5.3 Callees:**
+  - The syscon regmap is fast_io; `drivers/mfd/syscon.c` sets no
+    `use_raw_spinlock`.
+  - On ARM, `PROVE_RAW_LOCK_NESTING` is `default y if ARCH_SUPPORTS_RT`
+    and cannot be turned off there. Every lockdep kernel on this
+    platform therefore hits the splat, and lockdep then disables itself.
+- **5.4 Reachability:** any GPIO IRQ request on STM32, typically at
+  boot.
+- **5.5 Similar code:** every other hwspinlock user in this driver
+  already runs under `bank->lock` (`spinlock_t`). The new `.alloc` code
+  follows the same pattern.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The Makefile agrees. All eight ordinary wipes exist in
-its tracked source. The workspace’s saved `.config` has
-`CONFIG_DM_CRYPT` disabled, so I built the driver object explicitly. |
-| 6.2 Application | `git apply --check` passed. The last three hunks
-moved by five lines because this tree has an additional LMK/AEAD check
-in `crypt_ctr_cipher_new()`. No edit or prerequisite was needed. The
-patched local source compiled as an x86-64 kernel object. |
-| 6.3 Equivalent fix | Local source inspection and path-limited history
-found no equivalent replacement at the eight sites. The existing
-explicit wipes cover other buffers. |
+- **6.1** The tree is v7.3.6 and the buggy `.activate` is present. ARM
+  and arm64 both `select ARCH_SUPPORTS_RT`, so PREEMPT_RT can be built
+  here.
+- **6.2** It applies cleanly (identical blob).
+- **6.3** No alternative fix is in the tree. Mainline is at 7.4-rc5 and
+  has no follow-up or Fixes: tag referencing f33a24cc012d3.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** dm-crypt provides transparent block-
-device encryption. The affected operations handle its keys and IV
-material. [Kconfig](/home/sasha/linux-cve/drivers/md/Kconfig:294) |
-| 7.2 Activity | The most recent 20 device-mapper changes in this
-checkout include active fixes to dm-crypt, dm-bufio, dm-snapshot, and
-dm-writecache. Line history independently establishes the age of these
-wipe sites. |
+- **7.1** STM32 pinctrl/GPIO IRQ, a peripheral driver. STM32MP1 is
+  widely used in industrial systems, which is where PREEMPT_RT is
+  common.
+- **7.2** The file is actively maintained, with several fixes in the
+  7.3.y line.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using `CONFIG_DM_CRYPT`. Raw-key input
-handling applies during ordinary key setup. The additional payload-copy
-sites concern keyring-backed keys, and the IV callbacks concern LMK or
-TCW mappings. |
-| 8.2 Trigger | Table construction, suspended-target key replacement,
-size rejection, or explicit `key wipe` reaches the relevant stores. The
-security consequence requires a build that elides a wipe. Trigger
-frequency is unverified. The traced userspace interface is privileged. |
-| 8.3 Severity | **High potential confidentiality impact.** An omitted
-wipe could leave an encryption-key copy in memory after its intended
-lifetime. The verified defect is the missing erasure guarantee. The
-original GCC 16.2 optimized output retained all eight writes in this
-build. |
-| 8.4 Balance | **Favorable.** The benefit is reliable key erasure.
-Regression risk is low because the patch preserves allocation bounds,
-key-installation order, error returns, and the block I/O path. |
+- **8.1 Who is affected:** STM32 (MP1, MP13, MP25, F4/F7/H7) users. The
+  real benefit goes to PREEMPT_RT and lockdep kernels.
+- **8.2 Trigger:** any GPIO interrupt request, for example at boot.
+- **8.3 Severity:**
+  - On RT, a sleeping lock is taken inside a raw, irqs-off section. That
+    produces a might-sleep/lockdep splat on every request.
+  - If the regmap lock is contended (async probing, which is the context
+    in the reported splat), it becomes scheduling while atomic. That
+    needs a race on a single register write.
+  - On lockdep kernels the splat at boot disables lockdep for the rest
+    of the run.
+  - On !RT production kernels there is no functional bug.
+- **8.4 Benefit vs. risk:** medium benefit for RT users, and the fix is
+  small and single-file. The risk is low to medium because it changes
+  when the hardware is programmed.
 
-### Phase 9 — Synthesis and stable rules
+## Concerns
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | In favor are the documented erasure intent, eight
-affected local sites, the kernel’s existing helper, a clean application,
-and passing focused tests. The limits are the lack of a reported
-disclosure, a build demonstrating an omitted wipe, or a live encrypted-
-volume test. |
-| 9.2 Stable criteria | **1 PASS** — helper semantics checked, object
-built, focused behavior tested. **2 PASS** — ordinary stores leave a gap
-in the driver’s key-erasure guarantee. **3 PASS** — encryption-key
-confidentiality is security-significant. **4 PASS** — one file, +9/−9,
-78 diff lines including context. **5 PASS** — no feature or API
-addition. **6 PASS** — clean application and compilation against v7.3.6.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8) |
-| 9.3 Exception | None applies or is needed. This qualifies on the
-technical merit of the security fix. |
-| 9.4 Decision basis | The patch enforces an existing security
-requirement on this checkout with a small, tested change. |
+These are inferred from reading the code and are not verified on
+hardware.
 
-### Verification
+1. **Suspend edge case.** `stm32_pinctrl_restore_gpio_regs()` restores
+   the irqmux only for pins where `gpiochip_line_is_irq()` is true at
+   resume_early. Consider an IRQ that was mapped earlier but is not
+   requested at suspend time, for example a gpio-cdev line event fd that
+   was released, or a driver that calls `free_irq()` in suspend and
+   `request_irq()` in resume. If the SoC loses EXTICR context, that IRQ:
+   - was reprogrammed by `.activate` before this patch;
+   - stays at the reset mux value after this patch.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Resolved the subject in path-limited mainline history, read the
-complete commit and trailers, and matched its blob IDs to the supplied
-diff. |
-| 2 | Inspected `git show --numstat`, every hunk, the allocation sizes,
-`cc->key`’s declaration, `memzero_explicit()`, and `barrier_data()`.
-Confirmed eight wipes and one type change. |
-| 3 | Ran line-limited `git blame`, inspected the introducing diffs, and
-checked ancestry against `HEAD` and adjacent release tags. Searched file
-and author history and inspected the separate raw-key validation change.
-|
-| 4 | Ran `b4 dig` by commit, then `-a`, `-w`, and `-m`. Read the mbox
-and checked the mirrored submission and archive queries. Direct Lore web
-fetches failed. The mbox and archive mirror verified the thread. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace callback registration, callers, callees, argument disposal, ioctl
-permissions, and neighboring explicit wipes. |
-| 6 | Checked the tag, Makefile, saved configuration, file history, and
-diff against the candidate’s parent. Ran `git apply --check`, applied to
-a temporary copy, and built `dm-crypt.o`. The tracked driver source
-remained unchanged. |
-| 7 | Read the device-mapper `MAINTAINERS` entry, Kconfig, target
-documentation, and 20 recent subsystem commits. |
-| 8 | Built the original and patched source using GCC 16.2. Optimized
-intermediate output retained all eight original wipes. Across the
-driver, inline explicit-wipe barriers increased from **5 to 13**. A
-temporary-filesystem inode shortage interrupted one repeat build, which
-succeeded on the workspace filesystem. |
-| 9 | Ran GCC- and Clang-optimized harnesses using the six patched
-function bodies with mocked kernel services. Both passed checks for IV
-erasure, raw-key success and error paths, size rejection, both post-IV
-keyring wipes, backend failure, and adjacent guard bytes. Live volume
-operation and an actual key disclosure remain unverified. |
+   The window is narrow, it exists in mainline too, and nobody has
+reported it.
+2. **Failed parent allocation.** When `irq_domain_alloc_irqs_parent()`
+   fails (for example `-EPERM` for an EXTI event reserved for the secure
+   world or another CID), the mux has now already been written. Whether
+   the hardware ignores non-secure writes for such lines is not
+   verified. Before this patch no write happened in that case. Reaching
+   it requires a DT misconfiguration.
+
+## Phase 9: Decision
+
+**9.1 Evidence**
+- For:
+  - It is a real, reported bug that has been reproducible since 5.8.
+  - The RT maintainer acked it, and the ST review concern was addressed.
+  - It is small, applies cleanly, and its prerequisite is already in the
+    tree.
+  - There is precedent for PREEMPT_RT sleeping-lock fixes in irq paths
+    going to stable, for example gpio: sch raw_spinlock.
+- Against:
+  - There is no functional benefit on !RT.
+  - It shifts hardware programming to a different time, which opens the
+    edge cases above.
+- Unresolved: whether EXTICR context is actually lost in the suspend
+  modes in use.
+
+**9.2 Stable rules checklist**
+
+| # | Criterion | Result | Notes |
+|---|-----------|--------|-------|
+| 1 | Obviously correct and tested | PASS | Reproduced and tested by the
+author; reviewed |
+| 2 | Fixes a real bug | PASS | Reported 2022, reproduced 2026 |
+| 3 | Important issue | PASS (medium) | Invalid atomic sleep on RT;
+possible scheduling while atomic |
+| 4 | Small and contained | PASS | +19/−27, one file |
+| 5 | No new features or APIs | PASS | |
+| 6 | Applies to the local tree | PASS | Clean apply |
+
+**9.3 Exception category:** none applies.
+
+**9.4 Decision:** YES, with the suspend edge case recorded as a known
+residual risk.
+
+## Verification
+
+- [Phase 1] Read the full upstream message with `git show
+  f33a24cc012d3`. It has Reported-by and Closes tags; Fixes: and Cc:
+  stable are absent.
+- [Phase 2] Diff: +19/−27 in `pinctrl-stm32.c`. The write happens only
+  after the `-EBUSY` check, and the bit is cleared on hwspinlock
+  failure.
+- [Phase 3] `git blame`: `.activate` from 0eb9f683336d (2016) and the
+  hwspinlock from 290a9f937e5a (2020). The prerequisite 544b3f8042dd7 is
+  present as 60b667cd95104 (`[ Upstream commit … ]`).
+- [Phase 3] `git log f33a24cc012d3..origin/master --
+  drivers/pinctrl/stm32/` shows only the unrelated treewide
+  4dd10fbbeb9c3, so there is no follow-up fix. Mainline is at 7.4-rc5.
+- [Phase 4] `b4 dig -a` found the v4 series. Read the v4 thread: the
+  sashiko review of 2/2 was clean and Walleij applied it. Read the v1–v3
+  thread: Siewior's Acked-by on v3, Antonio Borneo's PA5/PB5 concern,
+  and v4's cover letter addressing it.
+- [Phase 4] Read Uwe's 2022 report: the stm32mp1 DK2 boot splat via
+  stpmic1 → `__setup_irq` → `stm32_gpio_domain_activate`.
+- [Phase 4] A lore subject search found no stable-list discussion.
+- [Phase 5] `kernel/irq/manage.c:1596` and `:1744` confirm
+  `irq_activate` runs under the raw `desc->lock`. `irqdomain.c:1978`
+  shows `.activate` is optional.
+- [Phase 5] `syscon.c` sets no `use_raw_spinlock`. In
+  `lib/Kconfig.debug`, `PROVE_RAW_LOCK_NESTING` is forced on with
+  `ARCH_SUPPORTS_RT`.
+- [Phase 5] The resume restore at `pinctrl-stm32.c:2048` and `:2088`
+  keys on `gpiochip_line_is_irq()`. It was added by e2f3cf18c3e2 to cope
+  with register loss across suspend.
+- [Phase 5] The parent `stm32mp_exti_domain_alloc()` returns `-EPERM`
+  for reserved events (line 514).
+- [Phase 6] `git describe` gives v7.3.6. The blob is identical to the
+  upstream parent and `git apply --check` succeeds.
+- UNVERIFIED: whether the STM32 low-power modes in use actually lose
+  EXTICR, so whether Concern 1 can happen in practice.
+- UNVERIFIED: whether non-secure EXTICR writes for secure-reserved lines
+  are ignored by the hardware (Concern 2).
 
 **YES**
 
- drivers/md/dm-crypt.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ drivers/pinctrl/stm32/pinctrl-stm32.c | 46 +++++++++++----------------
+ 1 file changed, 19 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index 97d45e15cefb6..3bd14ed4a40c4 100644
---- a/drivers/md/dm-crypt.c
-+++ b/drivers/md/dm-crypt.c
-@@ -513,7 +513,7 @@ static void crypt_iv_lmk_wipe(struct crypt_config *cc)
- 	struct iv_lmk_private *lmk = &cc->iv_gen_private.lmk;
- 
- 	if (lmk->seed)
--		memset(lmk->seed, 0, LMK_SEED_SIZE);
-+		memzero_explicit(lmk->seed, LMK_SEED_SIZE);
+diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
+index 241684cd383b5..98cf9c6f4b598 100644
+--- a/drivers/pinctrl/stm32/pinctrl-stm32.c
++++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
+@@ -600,30 +600,6 @@ static int stm32_gpio_domain_translate(struct irq_domain *d,
+ 	return 0;
  }
  
- static void crypt_iv_lmk_one(struct crypt_config *cc, u8 *iv,
-@@ -630,8 +630,8 @@ static void crypt_iv_tcw_wipe(struct crypt_config *cc)
- {
- 	struct iv_tcw_private *tcw = &cc->iv_gen_private.tcw;
+-static int stm32_gpio_domain_activate(struct irq_domain *d,
+-				      struct irq_data *irq_data, bool reserve)
+-{
+-	struct stm32_gpio_bank *bank = d->host_data;
+-	struct stm32_pinctrl *pctl = dev_get_drvdata(bank->gpio_chip.parent);
+-	int ret = 0;
+-
+-	if (pctl->hwlock) {
+-		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
+-						    HWSPNLCK_TIMEOUT_MS);
+-		if (ret) {
+-			dev_err(pctl->dev, "Can't get hwspinlock\n");
+-			return ret;
+-		}
+-	}
+-
+-	regmap_field_write(pctl->irqmux[irq_data->hwirq], bank->bank_ioport_nr);
+-
+-	if (pctl->hwlock)
+-		hwspin_unlock_in_atomic(pctl->hwlock);
+-
+-	return ret;
+-}
+-
+ static int stm32_gpio_domain_alloc(struct irq_domain *d,
+ 				   unsigned int virq,
+ 				   unsigned int nr_irqs, void *data)
+@@ -645,10 +621,27 @@ static int stm32_gpio_domain_alloc(struct irq_domain *d,
+ 	if (pctl->irqmux_map & BIT(hwirq)) {
+ 		dev_err(pctl->dev, "irq line %ld already requested.\n", hwirq);
+ 		ret = -EBUSY;
+-	} else {
+-		pctl->irqmux_map |= BIT(hwirq);
++		goto unlock;
++	}
++
++	pctl->irqmux_map |= BIT(hwirq);
++
++	if (pctl->hwlock) {
++		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
++						    HWSPNLCK_TIMEOUT_MS);
++		if (ret) {
++			dev_err(pctl->dev, "Can't get hwspinlock\n");
++			pctl->irqmux_map &= ~BIT(hwirq);
++			goto unlock;
++		}
+ 	}
  
--	memset(tcw->iv_seed, 0, cc->iv_size);
--	memset(tcw->whitening, 0, TCW_WHITENING_SIZE);
-+	memzero_explicit(tcw->iv_seed, cc->iv_size);
-+	memzero_explicit(tcw->whitening, TCW_WHITENING_SIZE);
- }
++	regmap_field_write(pctl->irqmux[hwirq], bank->bank_ioport_nr);
++
++	if (pctl->hwlock)
++		hwspin_unlock_in_atomic(pctl->hwlock);
++
++unlock:
+ 	spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
+ 	if (ret)
+ 		return ret;
+@@ -683,7 +676,6 @@ static const struct irq_domain_ops stm32_gpio_domain_ops = {
+ 	.translate	= stm32_gpio_domain_translate,
+ 	.alloc		= stm32_gpio_domain_alloc,
+ 	.free		= stm32_gpio_domain_free,
+-	.activate	= stm32_gpio_domain_activate,
+ };
  
- static void crypt_iv_tcw_whitening(struct crypt_config *cc,
-@@ -2596,7 +2596,7 @@ static int get_key_size(char **key_string)
- static int crypt_set_key(struct crypt_config *cc, char *key)
- {
- 	int r = -EINVAL;
--	int key_string_len = strlen(key);
-+	size_t key_string_len = strlen(key);
- 
- 	/* Hyphen (which gives a key_size of zero) means there is no key. */
- 	if (!cc->key_size && strcmp(key, "-"))
-@@ -2628,7 +2628,7 @@ static int crypt_set_key(struct crypt_config *cc, char *key)
- 
- out:
- 	/* Hex key string not needed after here, so wipe it. */
--	memset(key, '0', key_string_len);
-+	memzero_explicit(key, key_string_len);
- 
- 	return r;
- }
-@@ -2647,7 +2647,7 @@ static int crypt_wipe_key(struct crypt_config *cc)
- 	kfree_sensitive(cc->key_string);
- 	cc->key_string = NULL;
- 	r = crypt_setkey(cc);
--	memset(&cc->key, 0, cc->key_size * sizeof(u8));
-+	memzero_explicit(cc->key, cc->key_size);
- 
- 	return r;
- }
-@@ -3076,7 +3076,7 @@ static int crypt_ctr_cipher(struct dm_target *ti, char *cipher_in, char *key)
- 
- 	/* wipe the kernel key payload copy */
- 	if (cc->key_string)
--		memset(cc->key, 0, cc->key_size * sizeof(u8));
-+		memzero_explicit(cc->key, cc->key_size);
- 
- 	return ret;
- }
-@@ -3659,7 +3659,7 @@ static int crypt_message(struct dm_target *ti, unsigned int argc, char **argv,
- 			/* The key size may not be changed. */
- 			key_size = get_key_size(&argv[2]);
- 			if (key_size < 0 || cc->key_size != key_size) {
--				memset(argv[2], '0', strlen(argv[2]));
-+				memzero_explicit(argv[2], strlen(argv[2]));
- 				return -EINVAL;
- 			}
- 
-@@ -3670,7 +3670,7 @@ static int crypt_message(struct dm_target *ti, unsigned int argc, char **argv,
- 				ret = cc->iv_gen_ops->init(cc);
- 			/* wipe the kernel key payload copy */
- 			if (cc->key_string)
--				memset(cc->key, 0, cc->key_size * sizeof(u8));
-+				memzero_explicit(cc->key, cc->key_size);
- 			return ret;
- 		}
- 		if (argc == 2 && !strcasecmp(argv[1], "wipe"))
+ /* Pinctrl functions */
 -- 
 2.53.0
 
