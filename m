@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875267;
-	b=0AqVqVbN0pa0bDaV224j6dt2PewZzB3TCeMktSsyEhvWC6h3XFyPvDDJUkVqAN2k5IRX
-	 s/T6TQluf5gSV0ceYou6m9gsL+aAXKQVEKpCIkJ3KcOf+ZX9Ta4ZIFjPRxHzXaYtWVTpN
-	 Smowv2HlszTOs44TLCaiLO55KnQIcdH6GfcfLLaC73WhCxYW6gNmg3QgsM7Bi6Uhkv3pw
-	 IO2DTG+SbPzxPfXHha65WrYd/L7r4nAu8JoDOagQadPTgKRirHAkE5dB06TRMJu09JEnA
-	 hf4hY9O+Tjq4L0THZLLMgw44G6oYljDXlXcYC8Vti4bw7f6+twlQJPJuRNy8LdDFaVQ==
+	t=1797875271;
+	b=GC9oUwGg7NNKtCgUyGXl1fWO7D3fI8+o4cJ1fpJkVq9tO+HxwnsZMAQOS1ZKjEe4i7mI
+	 EneHZHeEF4gCisgzD90dJKTBu6V4yWnNlBUGoSct5sBLHQoucI8weMlPNzOm7t5xeuIZ9
+	 yO+YYNI4C2veXk99wWUpNNwvoRvzmVeEPud5XQWmGnpYDw6bzP8tUOCLtCbpOfh+cPpps
+	 6DnTEuK+Kr5DV7buZnSaYVUBiC3cUl4XFotXcSourx4V0tvtkxfg5wMZUiK9zAqLoFf6d
+	 CMlWa+Oqa7cP7PseObdVgiCsrOz43gNGVeEdPtpMDPEdI9JMYJBUqm7cWcqH8dgTXFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875271;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=OPBYOS4EnE3LcfF2mTJ6LsqvUcDHvGgkoURycFnSblE=;
-	b=CZEM/QWI4a4Gpi2U9AKbkcY0h5c9lLg7yIQHpDOhaPfa1rIigJ7ivnAMRi6s0em9l64p
-	 UGzZPEqRAo4ZqJ3J7S3ZKWcTe6H/ySH8q5H2uq4r+hzdhhESihQE4CtB9TOkqcFzNz52F
-	 Apuq8ScR3KbC4nfpjPM7SH5u/xXI5n9fkVoIETKjDKZ/NSSMEBvBcltrzcpa+Hebj6dS6
-	 ebC7J0W7mnWIM6SBMBU2CzJlfHoraSGpmUSgvokhQDr5fTJABespCIUJzqX5rHjmz5Kwe
-	 gdacWyLKqrg6HSMIg1Z4mF0wucxZYK63/74cIJeuIyN8bPmD/VdzWAtURrQeYGEU5iA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=Edxmm1IsWFVzxLiYecCFWmNiTtZh+oa3JFeV4d7oqrk=;
+	b=ek+OoPM+uIS72oAenjnfmhgxMBS0PJNzvZbvjB7v2sHqEPxeGe2LGcgPMnLHW3AaoCm4
+	 IVoqvEQMMwFj2NHKGq6eYCBuGPQqPdH8S8C+SDGifY0HZpgaHczE7gxHzdHWP5xlIf0vT
+	 kqhBUj+k4/oXAdPgKJIgol3JK0BTk09qLYPBNnHtVZ20RnBjI/hA5nIPXDFo0bD0w0sfB
+	 LUKGZSqef5YjP9+h/FXkF6KS3vDPRoeJBzij6f6ChceQM7NWno0JpKG8Lhx+V07U/qT85
+	 Rj8JhQU/TK4KGxm7GuZfwz6LGncd0cp63IIQnMw/nRrXuV4IqiBh2S7EA3zG5jrCnKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1kxMN6w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhhm6qow;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82D86196BAD;
-	Mon, 21 Dec 2026 17:47:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFB560D31F5;
+	Mon, 21 Dec 2026 17:47:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1kxMN6w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0B6C1F000D9;
-	Mon, 21 Dec 2026 17:47:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nhhm6qow
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6F01F008B4;
+	Mon, 21 Dec 2026 17:47:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875267;
-	bh=OPBYOS4EnE3LcfF2mTJ6LsqvUcDHvGgkoURycFnSblE=;
+	s=k20260515; t=1797875271;
+	bh=Edxmm1IsWFVzxLiYecCFWmNiTtZh+oa3JFeV4d7oqrk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F1kxMN6wpSrMExevqxRL+/IMCIaLItjocVAeEc39QZeinyrgTEpSrvC4C4+UZfsEL
-	 NVccs//HaqlKHZJbfpFVcIbWeKA53dcU88blSAqZ6zaPvMkCFSF4c5VUVY41eGfZsI
-	 SuAZmSf7csLBJYOLgXiqTKipLZDHBOLIhxZpUV3BXiTAYyHm2g/IgwGLkfYkG40jB1
-	 8LDk0SqTkf3J+aqLgbxLJ1Jsqaay72BzTzi72kFzAQj7CI1JGgUMdYAQr9IhwqV6eU
-	 o3ZfWDlZJe60hCzRP6cn51m+2P1fSs6nuT/2jceD5PAQ+6um6q9zc8W3Q3WsugY8g8
-	 OEYg7R4pXgSog==
+	b=Nhhm6qowM2HZo0mbkhRgL3ssTiwdOhkbiohWD72qr/aURJmR7YV/sjosimwVG9cFj
+	 2kL2GFph1rVYAmyL8RosjVD/3ZhgWlkk1TQHZ0tccMqbGZXjqZok9dmiN8FEm4h/Ii
+	 RJ/k4XoIiHZ49l4GG4pbLsVdADn5DeQQW7seYuX7rHb2sPh2h9LPHpy3o0pmMj5v7K
+	 8IE454QldBj/BYY78PB1nx63j51FnvRBhQ5I3AfbLcGDiMrRvZJxlurg1FZmR30h+m
+	 tqY2AAt+yfP7jWoMlYqF+CyAZqgpEfBS6PgDoEEbpJQ7YLAsM2+AZ5RPMEDo0vGCII
+	 Sb6rzqMCu4RXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add fixup for Huawei MateBook X Pro 2019 (MACHR-WX9)
-Date: Mon, 21 Dec 2026 12:07:23 -0500
-Message-ID: <20261221171316.1184659-1128-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] selftests/bpf: Test narrow read of bpf_tcp_sock u64 fields
+Date: Mon, 21 Dec 2026 12:07:25 -0500
+Message-ID: <20261221171316.1184659-1130-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,315 +70,237 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit 11bdeb33df051f4c3a8504d78e113e1127f97b63 ]
+[ Upstream commit 5256161e3573e0e35ac5e12f8ca904cf51e77f5b ]
 
-On the MACHR-WX9 (ALC256, PCI SSID 19e5:3e13) the BIOS pin table
-disables the main speaker pair (pin 0x14), so only the tweeters on
-0x1b play.  Reusing the MACH_WX9 (19e5:3204) pin table restores all
-four speakers.
+Add a test that reads the two u64 fields bytes_received and bytes_acked
+at offset + 4 with a u32 load, to make sure such a narrower access is
+rejected with "invalid tcp_sock access".
 
-Pin 0x19 (headset mic) has broken presence detect on this board: it
-reports "plugged" even with the jack empty, so auto-mic routes capture
-to the empty jack and the internal mic goes silent.  Setting NO_PRESENCE
-on 0x19 (0x04a11140) suppresses the false reading.  Chaining to
-ALC269_FIXUP_HEADSET_MODE then infers headset-mic presence from the
-headphone jack (pin 0x21), whose detection works correctly.
-
-Add ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS with the MACH_WX9 pin table,
-chained to ALC269_FIXUP_HEADSET_MODE, registered for PCI SSID 19e5:3e13.
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261017143819.209510-2-jiayuan.chen@linux.dev
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is v7.3.6. Upstream commit 11bdeb33df051 (in
-next-20261019, not yet in this tree) is a codec quirk for one laptop
-model. It applies cleanly here and was tested on the real machine.
+I recommend YES. This commit only adds a test, and it goes with a fix
+that is already in this tree. In v7.3.6 the test applies cleanly, should
+pass, and changes nothing outside the selftests.
 
-## Phase 1: Commit message
-
-**Step 1.1** Record: [ALSA: hda/realtek] [verb "Add fixup"] Adds a pin-
-config quirk so the Huawei MateBook X Pro 2019 (MACHR-WX9) plays on all
-four speakers and its internal mic works.
-
-**Step 1.2** Record:
-- Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222126 (a bug
-  filed by a user)
-- Signed-off-by: Zhang Heng (Kylin, author); Signed-off-by: Takashi Iwai
-  (ALSA maintainer)
-- Link: patch.msgid.link/20261017095400.350164-1-zhangheng@kylinos.cn
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable tags.
-  That is expected for this review, and the bugzilla shows the reporter
-  tested it.
-
-**Step 1.3** Record:
-- **Bug 1:** the BIOS pin table disables the main speaker pair on pin
-  0x14, so only the tweeters on 0x1b play.
-- **Bug 2:** presence detect on the headset-mic pin 0x19 is broken. It
-  reports "plugged" with the jack empty, so auto-mic moves capture to
-  the empty jack and the internal mic goes silent.
-- **Fix:** reuse the MACH_WX9 pin table, set 0x19 to 0x04a11140 (no
-  presence detect), and chain to ALC269_FIXUP_HEADSET_MODE.
-- **Symptoms:** half the speakers missing and a silent internal mic.
-
-**Step 1.4** Record: this is a plain hardware quirk, not a fix in
-disguise. It fixes broken audio on one laptop model.
+## Phase 1: Commit message forensics
+- **1.1** Subsystem `selftests/bpf`; verb "Test"; adds verifier tests
+  that a u32 load at offset +4 into the u64 fields `bytes_received` and
+  `bytes_acked` of `bpf_tcp_sock` is rejected.
+  Record: [selftests/bpf] [test] [regression test for narrow-load
+  rejection on bpf_tcp_sock u64 fields]
+- **1.2** Tags: SoB Jiayuan Chen (author), SoB Alexei Starovoitov (BPF
+  maintainer, applied it), Link to patch.msgid.link `...209510-2-...`,
+  which is patch 2/2. There is no Fixes:, Reported-by: or Cc: stable on
+  this patch. Its companion, 1/2 (upstream `af873495cbcb0`), has `Fixes:
+  655a51e536c0` and three Reported-by tags from HUST.
+- **1.3** The body says the test makes sure the narrow access is
+  rejected with "invalid tcp_sock access". It describes no bug of its
+  own; it covers the bug fixed in 1/2. That bug: the verifier accepted
+  the 4-byte read, `bpf_tcp_sock_convert_ctx_access()` emitted no
+  instruction, and the fixup pass hit `verifier_bug()` ("error during
+  ctx access conversion (0)").
+- **1.4** Not a hidden fix. It is a regression test.
 
 ## Phase 2: Diff analysis
-
-**Step 2.1** Record: one file, sound/hda/codecs/realtek/alc269.c,
-+20/-0. It adds one enum value, one entry in `alc269_fixups[]` and one
-line in `alc269_fixup_tbl[]`. Scope: a quirk addition in a single file.
-
-**Step 2.2** Record:
-- **Enum:** new ID `ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS`.
-- **Fixup table:** an HDA_FIXUP_PINS entry. It is identical to MACH_WX9
-  except 0x19 = 0x04a11140, and it chains to ALC269_FIXUP_HEADSET_MODE.
-- **Quirk table:** SSID 19e5:3e13 now maps to the new fixup. Before,
-  this SSID only matched the vendor-wide entry
-  `SND_PCI_QUIRK_VENDOR(0x19e5, "Huawei Matebook",
-  ALC255_FIXUP_MIC_MUTE_LED)`.
-
-**Step 2.3** Record: category (h), hardware workaround. It corrects the
-BIOS pin table and disables the false jack detect for one PCI SSID.
-
-**Step 2.4** Record:
-- The data is obviously correct. The pin values copy the existing
-  MACH_WX9 table, and the 0x100 NO_PRESENCE bit follows the pattern used
-  elsewhere in the file.
-- The chain keeps the mic-mute LED: in this tree
-  ALC269_FIXUP_HEADSET_MODE chains to ALC255_FIXUP_MIC_MUTE_LED (lines
-  4897-4902), so the behaviour the vendor quirk gave before is not lost.
-- Only a machine with PCI SSID 19e5:3e13 can be affected, so regression
-  risk is essentially nil.
+- **2.1** One file, `tools/testing/selftests/bpf/progs/verifier_sock.c`,
+  +48/−0. It adds two `__naked` programs,
+  `skb_sk_tp_bytes_received_narrow` and `skb_sk_tp_bytes_acked_narrow`,
+  right after `skb_sk_beyond_last_field_2`. Scope: test only.
+- **2.2** Each program gets `skb->sk`, calls `bpf_tcp_sock`, and does
+  `*(u32*)(r0 + offsetof(field)+4)`. Both expect `__failure
+  __msg("invalid tcp_sock access")` and `__failure_unpriv`.
+- **2.3** Category: test coverage, not a code fix.
+- **2.4** It follows the existing `skb_sk_beyond_last_field_2` pattern
+  exactly and has zero kernel runtime risk.
 
 ## Phase 3: Git history
+- **3.1** `git log -L` on `bpf_tcp_sock_is_valid_access()` in this tree:
+  the switch came from `655a51e536c09` ("bpf: Add struct bpf_tcp_sock
+  and BPF_FUNC_tcp_sock", v5.1-era). It was then changed by
+  `e6171dcef8a8f`, the 7.3.y backport of `af873495cbcb0` (`[ Upstream
+  commit af873495cbcb0... ]`).
+- **3.2** No Fixes: on this commit. The companion's Fixes: target
+  `655a51e536c0` is in this tree, and so is the companion fix itself.
+- **3.3** Upstream in linus-next the commits are `af873495cbcb0` (fix)
+  followed by `5256161e3573e` (this test), a two-patch series. The fix
+  is in the tree and the test is not (`merge-base --is-ancestor` fails).
+- **3.4** The author has other recent BPF fixes. The maintainer, Alexei,
+  applied the series.
+- **3.5** The test needs only things already here: `__failure_unpriv`,
+  `__msg`, `__imm_const` (bpf_misc.h lines 135–146), the `bpf_tcp_sock`
+  uapi fields, and the verifier message format at
+  `kernel/bpf/verifier.c` ("%s invalid %s access off=%d size=%d"). `git
+  apply --check` succeeds.
 
-**Step 3.1** Record: the Huawei entries around the insertion point blame
-to aeeb85f26c3bbe (Takashi Iwai, 2025-07, the codec file split).
-MACH_WX9_PINS goes back to sound/pci/hda/patch_realtek.c (0fbf21c3b36a9
-era). The surrounding code has been stable for a long time.
+## Phase 4: Mailing list
+- **4.1** `b4 dig`: posted as "[PATCH bpf v2 2/2]". Revisions: v1 was
+  the fix alone (2026-10-16); v2 (2026-10-17) added this test as 2/2 and
+  is the version that was applied.
+- **4.2** The thread mbox has three messages: patch 1/2, patch 2/2 and
+  the patchwork-bot "applied" notice. There were no objections, NAKs or
+  stable discussion.
+- **4.3** The bug report (Closes: in the companion) is the HUST report
+  of the `verifier_bug` WARN.
+- **4.4** This is half of a two-patch series. The fix half is already in
+  this tree, so the test completes the pair.
+- **4.5** I found no stable-list discussion. I did not do a broader
+  search.
 
-**Step 3.2** Record: there is no Fixes: tag. It is a quirk for a machine
-that never had one.
-
-**Step 3.3** Record:
-- The local file's recent history is all independent quirk additions.
-- The patch is standalone, not part of a series.
-- The later upstream commit f82a447ceebd1 (MateBook X Pro 2020) cites
-  this fixup as the model for its own. It is a separate quirk, not a fix
-  of this one, and is not needed here.
-
-**Step 3.4** Record: Zhang Heng regularly sends HDA quirks (e.g.
-e23a825dcd530, 763183f76d6bc). Takashi Iwai, the maintainer, applied
-this one.
-
-**Step 3.5** Record: no dependencies. Every symbol it uses already
-exists in this tree: ALC269_FIXUP_HEADSET_MODE (line 4120 enum, 4897
-table) and ALC256_FIXUP_HUAWEI_MACH_WX9_PINS (4234 and 4925).
-
-## Phase 4: Mailing list and bug report
-
-**Step 4.1** Record: `b4 dig -a` found a single revision, v1 on
-2026-10-17, and the committed version is that v1. Takashi replied on
-2026-10-18: "Applied to for-next branch. Thanks." There were no
-objections or NAKs.
-
-**Step 4.2** Record: the ALSA maintainer applied it directly.
-
-**Step 4.3** Record: bugzilla 222126 has 11 comments.
-- The reporter's machine: MACHR-WX9, ALC256, codec SSID 19e5:3223, PCI
-  SSID 19e5:3e13.
-- The reporter tested several variants with a 1 kHz tone recorded
-  through the internal mic and a headset. With only the MACH_WX9 pins,
-  the false "Mic Jack" reading silenced the internal mic.
-- The final patch (attachment 311150) was tested on a 7.0.14 module.
-  Headset mic and internal mic both work, output switches to headphones
-  correctly, and dmesg shows the fixup being picked for SSID 19e5:3e13.
-
-**Step 4.4** Record: standalone patch, no series.
-
-**Step 4.5** Record: I did not search lore/stable for earlier stable
-discussion. A follow-up search upstream for a commit that cites
-11bdeb33df05 as fixed found nothing.
-
-## Phase 5: Code semantics
-
-**Steps 5.1-5.4** Record: no functions change; only data tables do. The
-fixup runs at codec probe through the normal `snd_hda_pick_fixup()` path
-and only when the PCI SSID is 19e5:3e13. It is reached on every boot of
-that laptop.
-
-**Step 5.5** Record: the same pattern (a Huawei pin table plus 0x19
-NO_PRESENCE chained to headset mode) appears in sibling fixups, and
-later upstream in f82a447ceebd1.
+## Phase 5: Semantic analysis
+- **5.1–5.4** No kernel functions change. The test exercises
+  `bpf_tcp_sock_is_valid_access()` through
+  `check_mem_access()`/`check_sock_access()` in the verifier. In this
+  tree, `off = offsetof(bytes_received)+4` with size 4 passes the `off %
+  size` check, falls inside `bpf_ctx_range(...bytes_received)`, and
+  fails `size == sizeof(__u64)`. That produces "invalid tcp_sock access
+  off=.. size=4", so the test should pass here. I did not run it.
+- **5.5** The test mirrors the neighbouring `skb_sk_beyond_last_field_*`
+  tests.
 
 ## Phase 6: Local tree
-
-**Step 6.1** Record: the driver and every referenced fixup exist in
-v7.3.6. Nothing in the tree matches 0x3e13 or 0x3223 yet, so this
-machine currently gets only the vendor-wide mic-mute-LED quirk and has
-the bug.
-
-**Step 6.2** Record: `git apply --check` against v7.3.6 succeeds. All
-three hunks apply with offsets (-89, -94, -140) and no fuzz or
-conflicts.
-
-**Step 6.3** Record: no earlier or alternative fix for this machine is
-in the tree.
+- **6.1** The tree is v7.3.6. The fixed code (`bpf_ctx_range` cases) is
+  present at `net/core/filter.c:7643-7644`.
+- **6.2** Clean apply (verified).
+- **6.3** The companion fix `e6171dcef8a8f` is already here. Without
+  this test, the 7.3.y selftests have no regression coverage for that
+  backported fix.
 
 ## Phase 7: Subsystem
-
-**Step 7.1** Record: sound/hda Realtek codec driver. PERIPHERAL in
-general, but the most common laptop audio codec family.
-
-**Step 7.2** Record: very active. Quirk additions land constantly and
-routinely go to stable.
+- **7.1** BPF verifier selftests. They don't run in the kernel, but they
+  are the regression coverage for an important subsystem.
+- **7.2** Very active subsystem.
 
 ## Phase 8: Impact and risk
-
-**Step 8.1** Record: only owners of the Huawei MateBook X Pro 2019 (PCI
-SSID 19e5:3e13) are affected.
-
-**Step 8.2** Record: the bug hits on every boot and needs no special
-trigger.
-
-**Step 8.3** Record: the failure is that two of four speakers are silent
-and the internal mic does not work while the jack is empty. It is a
-functional hardware failure. On the stable-severity scale it is a quirk-
-class hardware enablement fix.
-
-**Step 8.4** Record: benefit is high for the affected users. Risk is
-very low: 20 lines of table data limited to one SSID.
+- **8.1–8.3** No effect on users at runtime. The benefit is that people
+  who run BPF selftests on 7.3.y (CI, distros, KernelCI) get coverage
+  for a fix that was backported.
+- **8.4** Benefit: modest, as regression coverage. Risk: essentially
+  none, since this is test-only, 48 lines and applies cleanly.
 
 ## Phase 9: Synthesis
+- **For:** It is the companion test for a verifier fix already
+  backported to this tree, so it validates that backport. It applies
+  cleanly, needs no extra prerequisites, and carries no runtime risk.
+  Stable regularly takes selftests that go with backported fixes.
+- **Against:** It doesn't fix a bug itself.
+- **Unresolved:** I did not run the test in this tree. That it passes is
+  inferred from reading `bpf_tcp_sock_is_valid_access()` and the
+  verifier message format.
 
-**Step 9.1**
+Stable rules checklist:
+1. Obviously correct and tested: **PASS** (follows the existing test
+   pattern; applied by the maintainer).
+2. Real bug: **PASS**, indirectly: it covers a real verifier_bug WARN
+   that has been fixed in this tree.
+3. Important issue: **PASS**, by association: the companion fixes a
+   verifier WARN reachable when loading a BPF program.
+4. Small and contained: **PASS** (+48 lines, one test file).
+5. No new features or APIs: **PASS**.
+6. Applies to this tree: **PASS** (`git apply --check` is clean).
 
-For backporting:
-- It is a classic codec pin quirk, an explicit exception category for
-  stable.
-- It fixes broken speakers and a silent internal mic on a real laptop.
-- The user who filed the bug tested it on the hardware.
-- The ALSA maintainer applied it.
-- It applies cleanly to v7.3.6 with no prerequisites.
-
-Against: nothing found.
-
-Unresolved: I did not search the stable lore archive for earlier
-discussion.
-
-**Step 9.2**
-1. Obviously correct and tested: PASS. The pin table is copied from an
-   existing fixup, and the bugzilla records hardware testing.
-2. Real bug: PASS. Bugzilla 222126.
-3. Important issue: PASS under the quirk exception. Audio hardware does
-   not work properly.
-4. Small and contained: PASS. +20 lines, one file, one SSID.
-5. No new features or APIs: PASS. A quirk entry only.
-6. Applies to the local tree: PASS. Clean apply verified.
-
-**Step 9.3** Record: hardware quirk/workaround (an audio codec quirk in
-the Realtek driver).
-
-**Step 9.4** Decision: YES.
-
-**Why it matters for stable users:** without this fix, owners of this
-laptop get only the tweeters and lose the internal mic unless they
-override the model by hand. The fix is data-only and limited to one PCI
-SSID, so it cannot affect any other machine. It also keeps the mic-mute
-LED that the vendor-wide quirk provided, because HEADSET_MODE chains to
-MIC_MUTE_LED.
+Step 9.3: this falls under the usual practice of taking the selftest
+together with a backported fix, not under one of the listed exception
+categories.
 
 ## Verification
-- [Phase 1] Read the commit message of upstream 11bdeb33df051: Closes:
-  bugzilla 222126; SoBs from Zhang Heng and Takashi Iwai.
-- [Phase 2] Diff is +20/-0 in alc269.c: an enum, a fixup entry and a
-  quirk line, with no code logic.
-- [Phase 2] Read lines 4890-4945 locally: ALC269_FIXUP_HEADSET_MODE
-  chains to ALC255_FIXUP_MIC_MUTE_LED, so the LED is kept.
-- [Phase 3] `git blame` on the Huawei quirk lines: aeeb85f26c3bbe
-  (2025-07). The MACH_WX9 lineage goes back to patch_realtek.c.
-- [Phase 3] `git log --grep=11bdeb33df05 origin/master`: no upstream
-  follow-up fixes.
-- [Phase 3] f82a447ceebd1 is a later, separate quirk for a different
-  model and not a prerequisite.
-- [Phase 4] `b4 dig -a`: a single v1 revision, matching what was
-  committed.
-- [Phase 4] Thread mbox: Takashi Iwai, "Applied to for-next branch.
-  Thanks."; no objections.
-- [Phase 4] Bugzilla REST API: the reporter tested attachment 311150 on
-  7.0.14 and both internal and headset mic work; the PCI SSID is
-  19e5:3e13.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- [Phase 6] grep: all referenced fixups exist, and no existing entry
-  matches 0x3e13 or 0x3223.
-- [Phase 6] `git apply --check`: all three hunks apply cleanly with
-  offsets.
-- [Phase 6] `git merge-base --is-ancestor`: 11bdeb33df051 is not in
-  HEAD.
-- UNVERIFIED: earlier stable-list discussion of this bug (not searched).
-  It does not affect the decision.
+- [Phase 1] Read the commit and its companion `af873495cbcb0` in linus-
+  next: confirmed 2/2 of a series, the companion's Fixes: `655a51e536c0`
+  and its Reported-by tags.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] `git log -L` on `net/core/filter.c`: `e6171dcef8a8f` is the
+  7.3.y backport of `af873495cbcb0`, and the code now uses
+  `bpf_ctx_range`.
+- [Phase 3] `git merge-base --is-ancestor 5256161e3573e HEAD`: the test
+  is not in this tree.
+- [Phase 3/6] `git apply --check` of the format-patch: applies cleanly.
+- [Phase 3] grep of `bpf_misc.h`: `__failure_unpriv` and `__msg` are
+  present.
+- [Phase 3] grep of `include/uapi/linux/bpf.h`: both u64 fields are
+  present.
+- [Phase 4] `b4 dig -c`: found "[PATCH bpf v2 2/2]".
+- [Phase 4] `b4 dig -a`: v1 had the fix only; v2 added this test.
+- [Phase 4] Thread mbox: only the patches and the patchwork-bot
+  "applied" notice. No objections.
+- [Phase 5] Read `bpf_tcp_sock_is_valid_access()`
+  (`net/core/filter.c:7632-7649`) and the verifier error format: the
+  narrow load is rejected with the expected message.
+- UNVERIFIED: I did not run the BPF selftest in this tree.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ .../selftests/bpf/progs/verifier_sock.c       | 48 +++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index a9de50430f1c8..d33fd33244981 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -4304,6 +4304,7 @@ enum {
- 	ALC255_FIXUP_DUMMY_LINEOUT_VERB,
- 	ALC255_FIXUP_DELL_HEADSET_MIC,
- 	ALC256_FIXUP_HUAWEI_MACH_WX9_PINS,
-+	ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS,
- 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
- 	ALC295_FIXUP_HP_X360,
- 	ALC295_FIXUP_HP_PAVILION_X360,
-@@ -5015,6 +5016,24 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chained = true,
- 		.chain_id = ALC255_FIXUP_MIC_MUTE_LED
- 	},
-+	[ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS] = {
-+		.type = HDA_FIXUP_PINS,
-+		.v.pins = (const struct hda_pintbl[]) {
-+			{0x12, 0x90a60130},
-+			{0x13, 0x40000000},
-+			{0x14, 0x90170110},
-+			{0x18, 0x411111f0},
-+			{0x19, 0x04a11140}, /* use as headset mic, without its own jack detect */
-+			{0x1a, 0x411111f0},
-+			{0x1b, 0x90170112},
-+			{0x1d, 0x40759a05},
-+			{0x1e, 0x411111f0},
-+			{0x21, 0x04211020},
-+			{ }
-+		},
-+		.chained = true,
-+		.chain_id = ALC269_FIXUP_HEADSET_MODE
-+	},
- 	[ALC298_FIXUP_HUAWEI_MBX_STEREO] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc298_fixup_huawei_mbx_stereo,
-@@ -8618,6 +8637,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x19e5, 0x3204, "Huawei MACH-WX9", ALC256_FIXUP_HUAWEI_MACH_WX9_PINS),
- 	SND_PCI_QUIRK(0x19e5, 0x320f, "Huawei WRT-WX9 ", ALC256_FIXUP_ASUS_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x19e5, 0x3212, "Huawei KLV-WX9 ", ALC256_FIXUP_ACER_HEADSET_MIC),
-+	SND_PCI_QUIRK(0x19e5, 0x3e13, "Huawei MACHR-WX9", ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS),
- 	SND_PCI_QUIRK(0x1a58, 0x2023, "Razer Blade 16 (2025)",
- 		      ALC298_FIXUP_RAZER_BLADE16_2025_PINS),
- 	SND_PCI_QUIRK(0x1a58, 0x300e, "Razer Blade 16 (2025)",
+diff --git a/tools/testing/selftests/bpf/progs/verifier_sock.c b/tools/testing/selftests/bpf/progs/verifier_sock.c
+index bf9f6fb6582ca..d96463f57e414 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_sock.c
++++ b/tools/testing/selftests/bpf/progs/verifier_sock.c
+@@ -611,6 +611,54 @@ l1_%=:	r0 = *(u64*)(r0 + %[bpf_tcp_sock_bytes_acked__end]);\
+ 	: __clobber_all);
+ }
+ 
++SEC("cgroup/skb")
++__description("bpf_tcp_sock(skb->sk): narrow load of tp->bytes_received")
++__failure __msg("invalid tcp_sock access")
++__failure_unpriv
++__naked void skb_sk_tp_bytes_received_narrow(void)
++{
++	asm volatile ("					\
++	r1 = *(u64*)(r1 + %[__sk_buff_sk]);		\
++	if r1 != 0 goto l0_%=;				\
++	r0 = 0;						\
++	exit;						\
++l0_%=:	call %[bpf_tcp_sock];				\
++	if r0 != 0 goto l1_%=;				\
++	exit;						\
++l1_%=:	r0 = *(u32*)(r0 + %[off]);			\
++	r0 = 0;						\
++	exit;						\
++"	:
++	: __imm(bpf_tcp_sock),
++	  __imm_const(__sk_buff_sk, offsetof(struct __sk_buff, sk)),
++	  __imm_const(off, offsetof(struct bpf_tcp_sock, bytes_received) + 4)
++	: __clobber_all);
++}
++
++SEC("cgroup/skb")
++__description("bpf_tcp_sock(skb->sk): narrow load of tp->bytes_acked")
++__failure __msg("invalid tcp_sock access")
++__failure_unpriv
++__naked void skb_sk_tp_bytes_acked_narrow(void)
++{
++	asm volatile ("					\
++	r1 = *(u64*)(r1 + %[__sk_buff_sk]);		\
++	if r1 != 0 goto l0_%=;				\
++	r0 = 0;						\
++	exit;						\
++l0_%=:	call %[bpf_tcp_sock];				\
++	if r0 != 0 goto l1_%=;				\
++	exit;						\
++l1_%=:	r0 = *(u32*)(r0 + %[off]);			\
++	r0 = 0;						\
++	exit;						\
++"	:
++	: __imm(bpf_tcp_sock),
++	  __imm_const(__sk_buff_sk, offsetof(struct __sk_buff, sk)),
++	  __imm_const(off, offsetof(struct bpf_tcp_sock, bytes_acked) + 4)
++	: __clobber_all);
++}
++
+ SEC("cgroup/skb")
+ __description("bpf_tcp_sock(bpf_sk_fullsock(skb->sk)): tp->snd_cwnd")
+ __success __success_unpriv __retval(0)
 -- 
 2.53.0
 
