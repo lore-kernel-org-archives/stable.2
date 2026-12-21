@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797866867;
-	b=4rVnE98mAgHAf2OxaBoS1msxu23OmLrzj58/gOa4y+ld90SywPvWK3Yd2ypYLXwN4z3F
-	 jrqSXSp8PzuOYjTUA+0bdAYEpsniyCGd+NljURm/IP4PG09gYJ+M1nhEAfeDauDbkpBaE
-	 n9Bs6+SIWoo5ZyeVgCgQjqv7DRNJtcB1deEr/Y+VIg4M28WvH4cdoNI0rtgkRPHbQTKEb
-	 Qyg4G09WaJXYUihJqsEOvYtxKn1mqkL1A1Aud5ZE31/58AyUdhZu/fmHrMJp02/I/lY79
-	 lRdnYKGErfOkv2LPvZ7x4Z94FHkoKk+gu9MrXWZ4boo+jXyb/cs0j8ADBZBKQ3GHIcA==
+	t=1797867224;
+	b=t8lyWBwLZU1i01QxFqoI4g0zH/J3c0hzG7yRrwNMcSwFMy4gW3GE5z10L3wBI4DiRsJn
+	 X3D2/TSe+NcQImucUAyQpF1pKJsVmiGIthKPwE+wWYyv3phnC9ecL4jRhw+HB+ltCLaA5
+	 /CL4yTwRksA581DkvmSrQKWdkE16/QCTsvvVpC9lYhMoahhPlhKnEUgK76Fv6RRh4YJfj
+	 BqOrL9lOv6bw224qaq0TI7b6PoTxhuryQQe8dP5nTUlrgw3UTofeumy3wFCkGO6g/EsTy
+	 wQuHajxC/B7BaVLZ3HJ3fiWOGhPpivN+dfRICwNRVEGy3jmoBCuG1NVNdrUBXZXkovQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866867;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PbtybpOhsfVI16ke9BN3SFsG87ivYu9m4PaLT5JIkVo=;
-	b=MU3qw2CfUC8SG6cJJ8j1LdZ0MX800Sv6Lbg5rw4WBD3qQnnjMaDFbIxXFW0M9Ak5zxml
-	 Ua4smx23ySFC0VwFWwBNtw7BmeqUMQlZcZx6W/m0E13+BWwd4Nl9WkGETyyH1xcBMrret
-	 jgbaBetYmzWAEcJ1WPl75whTBdzISa+EsU2mYXr/Jnj/48rvgyTVxY7QJemNcUBT+5Lw5
-	 K2+Lg/kpiwoe23Dj/tBe+sTxxNMQLVjymUYiEkP/P+x8NrCGYDl735WXiVrGDNzoJRjeI
-	 D5OTZaYLIWaZt2Wixx5fHFchE7vvrKtelBiKaqs73eTMo7uuoUBC07z1OJL6mgQvM4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867224;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
+	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate-ID:
+	 X-purgate:X-purgate-type;
+	bh=//cNpwORoVSBGPo34xciE6gefIwtGtHYHqu3kdPPIRo=;
+	b=Gc29s0+1Z9BOKu+JQb26lHALfl80Jd6PrcQGNcAqUlaFrlY7SIiwrWg0sSyMVaqfY19q
+	 PEijH2RvgMFQ5bPT3P8ASYO7/mGe0NuLiCwpG3mV8/vYOlM0EyBLzEN8iOGBY0cGvcFdZ
+	 quEUtCGmJHxCSPLO48dPtbYsp/QI02N4xVVmC5Q4E3j6RX8CU6AE1zG/7dkh6TnxpFA3J
+	 jNRfyIWN8w5/96D3WKpAVXv7OJgVPqVhRXnWla2oWPL8WUaO+x8Lsl0PO4/v1RaHuz/Fi
+	 lNI/jU32wCjyzHmyCnBH8xdOKk+PsUyTazB4SBrR1b3Ter/SHzTDHhntv6EN2y+ec4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klC+ODH1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b="SLIOHy/j";
+	arc=none smtp.remote-ip=194.37.255.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E52B6606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:27:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BAF606A687;
+	Mon, 21 Dec 2026 15:33:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3BAF606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=klC+ODH1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90A31F000D9;
-	Mon, 21 Dec 2026 15:27:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797866866;
-	bh=PbtybpOhsfVI16ke9BN3SFsG87ivYu9m4PaLT5JIkVo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=klC+ODH11hjfZiqGxt/cDEB5SlJL7sKMUlj4XnSGUdJ/tpPOQ+WHSJj3z+hNgejeM
-	 xYh26GFsZPFMOTTBCTutWU6M+BlyifOAfFokHLtxnhAbenhVGc+bE7D67AQFjYJj8W
-	 cMXE6PKNocGpzuutx8kMu+OP/W//CXMyl5TGUm455WYOl1Lt8SxQxACPsWXBpL1Ge6
-	 xrrCR78l89Ifa84QTwJZjCa2E/xMkTvCDrj5ErJsgApEkzCifYBY4VlmEkTk6i/d71
-	 MZ+gfUfk3oq9HCzZYkZY0GG+9keJ4gyLlaXgdpA+GWhNuxeNUvYcJrlGTfG0HDqycK
-	 jqU4ce0UHIyFg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Aashish Sharma <aashish@aashishsharma.net>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] KVM: arm64: Do not free split_page_cache in kvm_arch_flush_shadow_all()
-Date: Mon, 21 Dec 2026 10:27:44 -0500
-Message-ID: <20261221152702.3504975-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122003-mystify-atop-47f3@gregkh>
-References: <2026122003-mystify-atop-47f3@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=SLIOHy/j
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.100.2)
+	(envelope-from <prvs=7829a42c10=ms@dev.tdt.de>)
+	id 1xffOK-0000000EHUq-2nyV;
+	Mon, 21 Dec 2026 16:33:36 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:SECP256R1)
+	(Exim 4.100.2)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xffOK-0000000DrkU-0Oxu;
+	Mon, 21 Dec 2026 16:33:36 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1797867213;
+	bh=//cNpwORoVSBGPo34xciE6gefIwtGtHYHqu3kdPPIRo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=SLIOHy/jxgKZW5WGQcZ8hTbUZ93ABpCy8FKaUF9ubSqUfSVet6T8JuLkoYvOVILE5
+	 IpLsa3RE98Ex97p99pCv7Af1g6VJWq0fPHfohe8DHwTA74FpKo/4DmdiBhSJOKKFaL
+	 s/Q2UnyuBMl2WOSEX0Q3x4dUd2kX3BmTaZ7XI1CHCQh213czGYiSgSanFoDwtaTrjW
+	 mA1qYgEw0fX79k8P6SFdY6WwslgF9tRJLr6ikveajB96Vllheuu3CkAeQvW1TQdcoR
+	 IWx8V/G3N4Dyyx5w/ppD7ICHQ6MAyV0XVg9sYj0/QtAAVJ4UHj2gVj5O9d7PiXKgkA
+	 P1/jcykgeAFmw==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id 1C099240041;
+	Mon, 21 Dec 2026 16:33:33 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id 0D90B240040;
+	Mon, 21 Dec 2026 16:33:33 +0100 (CET)
+Received: from mail.dev.tdt.de (localhost [IPv6:::1])
+	by mail.dev.tdt.de (Postfix) with ESMTP id 3E61D2BDE8;
+	Mon, 21 Dec 2026 16:33:32 +0100 (CET)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,93 +73,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Date: Mon, 21 Dec 2026 16:33:32 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+To: Hyeonwoo So <sid753855@gmail.com>
+Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/1] lapb: orphan skbs in lapb_data_request to
+ prevent UAF
+Organization: TDT AG
+In-Reply-To: <20261221145751.504-2-sid753855@gmail.com>
+References: <20261221143411.1737-1-sid753855@gmail.com>
+ <20261221145751.504-1-sid753855@gmail.com>
+ <20261221145751.504-2-sid753855@gmail.com>
+Message-ID: <d9cf7ff6e00e9cfe674c9da0516d1715@dev.tdt.de>
+X-Sender: ms@dev.tdt.de
+User-Agent: Roundcube Webmail/1.3.17
+X-purgate-ID: 151534::1797867216-70CF301D-1D24213D/0/0
+X-purgate: clean
+X-purgate-type: clean
 
-From: Aashish Sharma <aashish@aashishsharma.net>
+On Mon, 21 Dec 2026 15:57:51 +0100 (CET), Hyeonwoo So wrote:
+> When X.25 sends data through LAPB, lapb_kick() places the original
+> skb (with sock_wfree destructor) in the ack_queue while transmitting
+> a copy.  If the sending socket is closed before the LAPB acknowledgment
+> arrives, lapb_frames_acked() frees the queued skb, triggering
+> sock_wfree() -> sock_def_write_space() on an already-freed socket,
+> causing a slab-use-after-free in sock_inode_cache.
 
-[ Upstream commit 69d2d6dede2d6e424c58d74031a2680994374b73 ]
+Thanks for the report. I agree that the use-after-free is real, but I
+don't think LAPB is the place to fix it.
 
-kvm_arch_flush_shadow_all() is called from the MMU notifier ->release()
-callback, which can run concurrently from __mmu_notifier_release() and
-mmu_notifier_unregister() when the last mm and KVM fd references are
-dropped at the same time. Calling kvm_uninit_stage2_mmu() there invokes
-kvm_mmu_free_memory_cache() without locking, which is not thread-safe
-and can double-free split_page_cache.
+An skb that is charged to a socket keeps the struct sock alive through
+sk_wmem_alloc, but not the struct socket and its wait queue, which live
+in the socket inode. Protocols normally call sock_orphan() in their
+release function, which clears sk->sk_wq and sk->sk_socket, so that a
+later sock_wfree() -> sock_def_write_space() finds no wait queue.
+x25_release() does that only in X25_STATE_1, X25_STATE_3 and
+X25_STATE_4. In X25_STATE_0, X25_STATE_2 and X25_STATE_5 it jumps to the
+end and skips sock_orphan(), so sk->sk_wq still points into the socket
+inode after close() has freed it. That is the case when the peer has
+cleared the call before the socket is closed: x25_disconnect() moves it
+to X25_STATE_0 while its frames can still be in LAPB's queues.
 
-Remove kvm_uninit_stage2_mmu() and call kvm_free_stage2_pgd() directly
-in kvm_arch_flush_shadow_all() and on the kvm_arch_init_vm() error path
-(where split_page_cache is still empty). Keep freeing both the stage-2
-PGD and split_page_cache in kvm_arch_destroy_vm(), which runs once after
-mmu_notifier_unregister() completes and all VM references are gone (see
-commit a3ca3bfd01b7 ("KVM: arm64: Destroy stage-2 page-table in
-kvm_arch_destroy_vm()")).
+I can reproduce it here on net with a deterministic test: the
+callee's veth drops the caller's data frame (small MTU) while small
+frames still pass, the callee clears the call, and the caller is
+closed in X25_STATE_0. Once the MTU is back, LAPB's retransmission gets
+through, and KASAN reports a slab-use-after-free in sock_inode_cache,
+in skwq_has_sleeper() called from sock_def_write_space(). With
+sock_orphan() also in the X25_STATE_0, X25_STATE_2 and X25_STATE_5
+paths of x25_release(), the report is gone, as it is with your patch.
 
-Fixes: e7bf7a490c68 ("KVM: arm64: Split huge pages when dirty logging is enabled")
-Cc: stable@vger.kernel.org # 6.6.x: a3ca3bfd01b7: KVM: arm64: Destroy stage-2 page-table in kvm_arch_destroy_vm()
-Suggested-by: Wei-Lin Chang <weilin.chang@arm.com>
-Signed-off-by: Aashish Sharma <aashish@aashishsharma.net>
-Reviewed-by: Wei-Lin Chang <weilin.chang@arm.com>
-Link: https://patch.msgid.link/20261130221638.3810805-1-aashish@aashishsharma.net
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-[ sashal: Applied the cleanup calls directly in kvm_arch_destroy_vm() to match the older KVM teardown flow. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- arch/arm64/include/asm/kvm_mmu.h | 1 -
- arch/arm64/kvm/arm.c             | 2 ++
- arch/arm64/kvm/mmu.c             | 8 +-------
- 3 files changed, 3 insertions(+), 8 deletions(-)
+So please fix x25_release() instead, so that it orphans the socket in
+every state. That covers every skb still charged to the socket,
+wherever it is freed. Orphaning in lapb_data_request() hides the bug
+only for LAPB's queues, and it also takes the frames of other senders
+on a lapbether device, such as packet sockets, out of their send
+buffer accounting, while LAPB's write queue has no limit of its own.
 
-diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index 888c5f9020107..8309a432145e9 100644
---- a/arch/arm64/include/asm/kvm_mmu.h
-+++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -173,7 +173,6 @@ void __init free_hyp_pgds(void);
- 
- void stage2_unmap_vm(struct kvm *kvm);
- int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type);
--void kvm_uninit_stage2_mmu(struct kvm *kvm);
- void kvm_free_stage2_pgd(struct kvm_s2_mmu *mmu);
- int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
- 			  phys_addr_t pa, unsigned long size, bool writable);
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 9ff2984d203fe..b19c9e256aa1e 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -204,6 +204,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
- 	if (is_protected_kvm_enabled())
- 		pkvm_destroy_hyp_vm(kvm);
- 
-+	kvm_free_stage2_pgd(&kvm->arch.mmu);
-+	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
- 	kvm_destroy_vcpus(kvm);
- 
- 	kvm_unshare_hyp(kvm, kvm + 1);
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 47f76a78ba1f4..f293b28dcc03e 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -932,12 +932,6 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
- 	return err;
- }
- 
--void kvm_uninit_stage2_mmu(struct kvm *kvm)
--{
--	kvm_free_stage2_pgd(&kvm->arch.mmu);
--	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
--}
--
- static void stage2_unmap_memslot(struct kvm *kvm,
- 				 struct kvm_memory_slot *memslot)
- {
-@@ -2054,7 +2048,7 @@ void kvm_arch_memslots_updated(struct kvm *kvm, u64 gen)
- 
- void kvm_arch_flush_shadow_all(struct kvm *kvm)
- {
--	kvm_uninit_stage2_mmu(kvm);
-+	kvm_free_stage2_pgd(&kvm->arch.mmu);
- }
- 
- void kvm_arch_flush_shadow_memslot(struct kvm *kvm,
--- 
-2.53.0
+x25_release() has skipped this cleanup in those states since the
+beginning (it skipped clearing sk->sk_socket there), so the Fixes: tag
+stays the same.
 
+A few notes on the netdev process, see
+Documentation/process/maintainer-netdev.rst:
+- please mark the target tree in the subject, [PATCH net] for a fix,
+- send the patch to the maintainers that scripts/get_maintainer.pl
+  lists, not only to me,
+- wait at least 24 hours before posting a new version, and
+- describe the reproduction in the commit message, for the tree you
+  tested (v2 still says v7.4.0-rc6+).
+
+pw-bot: cr
