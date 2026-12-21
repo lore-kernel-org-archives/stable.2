@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873843;
-	b=CvEzbmSxQc1xUm3BXCvZoSMVRt/Zm+HoV87iecOEyVxy0NNlVJ9dBiJqkgKQnJ3xRDw6
-	 dvPLg3MUqufcaTjZLhvq/AVM00Re43N+SrrC9TEUzpPtGSQWvJXjdFFQuciAVL4ycJX89
-	 zZeglL45/LbyKAoq/vzMDfdozvgZy5ssG/0J1MdQmisYmMoOwSc2BkvI7ErrloZhINr9p
-	 HBn75Rtax/6yidsq8WbcXxLcbZxX7LxPD2m9s9DmjiMngxRjPcHPkLQ8jOoFDgbV/unL3
-	 a39CiSa9t+c2dOli2OzSfFTVfwzvAwOy9R7QxW7AE4WMC9Mq6ZRcSmlPsOfOMSIR0hQ==
+	t=1797873846;
+	b=UcKmCfTkxqkj8PDwcEk2sTIBMkNlRaLFA51sVMIfsXlKqfG2NDPWt0CcJEzGhgSoOd73
+	 gLoPcnVlSZghxHheLAl9z/nIT1AALhYeqjSRWe4rIBYr+OhV+IarBhgyHMONlbpHhWVtb
+	 0qRIkVvQdWssDT++92OSXS98yVL33Uod+exuUyC99kY9I2JWhw/PYzAU07B+t5gCB3rRU
+	 GKY/paHVY2eP/htkXrVa1+UppCiWVd9Zwdb0mrpRcx4FKA2wGOxfigXa5D9rTNyymjJD8
+	 +d2dhecqX1bCuUB9py6IIjiMOaaGuVf37eTDvAQ4uRs4YRaTVqRu4lAy8harqO7gtDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873846;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mvlUZznCoC1tRvDiE4FprKMFruxQGPg0LlWj2BcQP1g=;
-	b=U6YsdiEiopWipWthbci46DwcMcvfr1Y0TJ6l6pEkje3Yu4Dn+0s0MOU9heyfQLT04H2z
-	 xHCT0Czob8itJHZTyg47hUBvqL4bYD9N+Pswz6K9PkwjmbD+f7qtjI8Ru6QxzxUfCCRNr
-	 anicstRnXg5Cs8XQKAxJgUgFlhTFd9Tc+0mbh10401lzbSejqvukwM099sA/wKA7hrTA/
-	 dWjhEBVSXLRCQ/+tSo9EFI7xu/rskUxqiD561taFaFPoZqMCqPERKT179+l4pcLSNlDE1
-	 TjyudWhQphhgS93j0TgTEt7LmpA0hlH7woM93+M50rEZROpp1pbeuHy/wuJYS8afCAg==
+	bh=0xslL5qgDzLV3epc/7z23NY/nLGfacFMk2e2znoDAY0=;
+	b=oOMYGgP5/6GqpYM+QXj/T634oMSLHEJnhlHOq+7MV6BvzzB6L4aDhkV2cIuGHUVEqCRl
+	 CDpY5EkCHbPJ3Gc162Nj6EzFAgYzOdyMC7NCNcGtBd1OJTdjYYJqg0Tyvbo/ux6r/62M0
+	 a79ARERLl0GpcS/KAWKnGFFNKUvOj+kgz5yyMUS1SGvQ4UlDfSED7fHxpgTvQU/SCftql
+	 LYDvxhZ/U3+QGAsJd27JuErbnN1OiALN2Fu4gxqGrmN0Jqh7tOCepCuEnZS0EHoLuIMHG
+	 oe4QBQ0or2KoZCBZ3xGUbFJWlI4uHkWcK7BEyNa+iGvYhjCNwpSRcbzSn24EuGLsweA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9yG0QXW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJa7TRWN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8883D60C0450;
-	Mon, 21 Dec 2026 17:24:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D757E60C047F;
+	Mon, 21 Dec 2026 17:24:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9yG0QXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1741F000DA;
-	Mon, 21 Dec 2026 17:24:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TJa7TRWN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA43E1F000E4;
+	Mon, 21 Dec 2026 17:24:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873843;
-	bh=mvlUZznCoC1tRvDiE4FprKMFruxQGPg0LlWj2BcQP1g=;
+	s=k20260515; t=1797873846;
+	bh=0xslL5qgDzLV3epc/7z23NY/nLGfacFMk2e2znoDAY0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G9yG0QXWcj5hb2JiV2I8KIYYXyVc5FED7bvingn6GbrkhNQMqayP6zuOteZpgmgUf
-	 vs0NtKNoc/1S3wMiz6eBFthVbcj2Ehv/+t0XotwJ8Q2joSmmr8GCwX4oi5QlMS6Je5
-	 N+Efucs09qYrq6+bqQCVNg5YFk6B8XKh4UzvqtCaLKXdC8jXIpHYO38FWarxCVWyQx
-	 Cmc0o7kW4VN3OUaY7Bhu/ChvzQHRIP/TqWVD4uEQDEwi01olpw/fGdB5wRlFR+jxzT
-	 o1MM3I7kTK0zBgR5d2s3drYglrUvRTL8ZCGynIk4DpHyj+NWm8YZfd+gXE9jRgJGCY
-	 oB2aizxLfNcbA==
+	b=TJa7TRWNBcWXJK7+5OcRN++BZ/wtV+3DjchZgXHkPyNAQh8rusEEpBZcQktjkZjBn
+	 +sW1qbXxDFdq/bgUOpTH/ET6fKh4HW5rA9LZ8QJo7AP4S6mPIBzSUDIUZnrls/V54o
+	 wnVuebC1Ouwy0yShEtynAs9LZDT7hEZ2hlJ6ZdpYKaFK4g5I9TizdLtMzfoTJZkI3U
+	 ML3AHy8qAy/lxg6Kkfk/njyxEm97buL4ArPSvjGVOnvhkL6RGBa7KK+G6A+8wgzprz
+	 TuZ7Gu5yoFxv4J9suRMvKrx0pApQfd4wmu8w+Yi7FrlzI49Dh33edeVjJPD71OyJpv
+	 OuzmX02xivYZg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yongzhao Chen <yongzhao.derek@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Dennis Rijsdijk <hello@dennis.gg>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] net: dsa: qca8k: propagate MDIO errors
-Date: Mon, 21 Dec 2026 11:54:28 -0500
-Message-ID: <20261221171316.1184659-353-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: usb-audio: Add generic implicit feedback quirk for Elgato Wave:3
+Date: Mon, 21 Dec 2026 11:54:30 -0500
+Message-ID: <20261221171316.1184659-355-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,490 +71,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yongzhao Chen <yongzhao.derek@gmail.com>
+From: Dennis Rijsdijk <hello@dennis.gg>
 
-[ Upstream commit d11306ac26896ade50a0d706f781999eb2e37c5c ]
+[ Upstream commit 8871f7433d225c24b27c00a0a6130977b8b4c61e ]
 
-qca8k_mii_write32() ignores errors from both 16-bit half-word writes.
-Its callers (register writes and read-modify-write helpers) then return
-the earlier successful page selection or read result, incorrectly
-reporting success even when writing the switch register failed.
+The Elgato Wave:3 (0fd9:0070) records digital silence from its
+microphone when capture is started while playback to its headphone
+jack is already running. Starting capture first works. With PipeWire
+this makes the microphone go silent when an application starts
+recording while audio is playing.
 
-Propagate write errors from both the low and high half-words through the
-regmap paths and internal MDIO master transactions. Attempt to clear
-MASTER_EN even if a transaction fails, preserving the initial error, and
-report a cleanup failure if the transaction itself succeeded. Preserve
-the existing Ethernet-to-MDIO fallback order.
+The Elgato XLR Dock had the same problem and was fixed by enforcing the
+generic implicit feedback mode. The same flag fixes the Wave:3: with it,
+capture returns audio in both start orders. One case remains at 96 kHz,
+which the device advertises but Elgato's specifications do not list
+(only 48 kHz): when playback starts first right after the device ran at
+48 kHz, capture is still occasionally silent (2 of 10 tries, against
+every try without the flag). At a steady rate, and at 48 kHz in all
+cases tried, it did not happen.
 
-Propagate read errors through the internal and legacy MDIO bus callbacks
-instead of masking them as 0xffff. Returning 0xffff causes PHY
-read-modify-write callers to treat the failed read as valid register
-data, which can corrupt unrelated bits on writeback.
+Add a quirk entry for the device.
 
-Stop polling when reading the MDIO busy status fails, and return the
-error immediately. Because the read helper clears its output on failure,
-checking only the BUSY bit mistakes an unsuccessful read for transaction
-completion.
+The patch and this description were prepared with an AI coding
+assistant (Claude Code, Claude Opus 5.5); I reproduced the problem and
+tested the fix on the device.
 
-Code inspection found these problems. Fault injection into a userspace
-model of the driver's functions reproduces them; the corresponding cases
-pass after this change.
-
-qca8k_mii_write32() has not returned write errors since its introduction
-in commit 6b93fb46480a ("net-next: dsa: add new driver for qca8xxx
-family").
-
-Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Link: https://patch.msgid.link/20261003172405.342-2-yongzhao.derek@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://lore.kernel.org/all/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-ByMudzZ_6E0wQ@mail.gmail.com/
+Signed-off-by: Dennis Rijsdijk <hello@dennis.gg>
+Link: https://patch.msgid.link/20261124-b4-implicit-fb-v1-1-99c0526a01f0@dennis.gg
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `d11306ac2689` to the checked-out **Linux
-v7.3.6** tree. A failed PHY read can become a successful write of
-incorrect register data. In a fault test using this checkout’s driver
-and phylib functions, clearing one bit after an injected `-EIO` changed
-a simulated register from `0x1234` to `0xffdf`. With the candidate
-applied, phylib returned `-EIO` and issued no write. The patch applies
-cleanly.
+**Backport `8871f7433d225` to the checked-out v7.3.6 tree.** With
+headphone playback already running, the Wave:3 recorded silence in every
+unquirked 48 kHz trial. Enabling the existing implicit-feedback mode
+produced audio in more than 60 consecutive playback-first starts. The
+local backport needs only the two upstream lines with adjusted context.
+It passes `git apply --check`, and the patched `quirks.o` compiles.
+[Hardware test results](https://patch.msgid.link/20261124-b4-implicit-
+fb-v1-1-99c0526a01f0@dennis.gg) · [Verified v7.3.6
+backport](/tmp/wave3-review.jNRLTYQh/wave3-v7.3.6.patch)
 
-### Phase 1 — Commit message forensics
+**One correction matters for stable users.** Elgato lists both 48 and 96
+kHz for the original Wave:3. The remaining silence in 2 of 10 playback-
+first trials immediately after switching from 48 to 96 kHz is therefore
+a limitation at a supported rate. The quirk still improved that case and
+passed all 30 steady-rate 96 kHz trials. [Elgato
+specifications](https://help.elgato.com/hc/en-
+us/articles/360044557692-Elgato-Wave-3-MK-1-Technical-Specifications) ·
+[Author’s test matrix](https://patch.msgid.link/20261124-b4-implicit-
+fb-v1-1-99c0526a01f0@dennis.gg)
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `net: dsa: qca8k:` is the subsystem prefix. The verb is
-*propagate*. The stated intent is to deliver MDIO transaction failures
-to callers. |
-| 1.2 Tags | `Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>` ·
-`Reviewed-by: Andrew Lunn <andrew@lunn.ch>` · `Link:
-https://patch.msgid.link/20261003172405.342-2-yongzhao.derek@gmail.com`
-· `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. These are all four
-trailers. |
-| 1.3 Body | The author identifies three false-success paths: dropped
-half-word write errors, failed PHY reads returned as `0xffff`, and
-failed BUSY reads interpreted as completion. The evidence cited is code
-inspection and userspace fault injection. The body names the original
-driver commit `6b93fb46480a` and gives no affected release number, field
-report, or crash trace. |
-| 1.4 Hidden fix | The fix is explicit. The important consequence behind
-“propagate” is that a caller can act on fabricated register data and
-overwrite unrelated bits. |
+### Phase 1 — Commit message
 
-### Phase 2 — Diff analysis
+- **1.1 Record:** `ALSA: usb-audio` · `Add` · select generic implicit
+  feedback for Elgato Wave:3, USB ID `0fd9:0070`.
+- **1.2 Record:** The four trailers, in order, are `Link:` to the [XLR
+  Dock report](https://lore.kernel.org/all/CAOUQ8cqoTYm-
+  0xeh1jk6bPo7Qd81+rFBz+my-ByMudzZ_6E0wQ@mail.gmail.com/), `Signed-off-
+  by: Dennis Rijsdijk <hello@dennis.gg>`, `Link:` to the [Wave:3
+  submission](https://patch.msgid.link/20261124-b4-implicit-
+  fb-v1-1-99c0526a01f0@dennis.gg), and `Signed-off-by: Takashi Iwai
+  <tiwai@suse.de>`. There are no other trailers. The author reports
+  personal hardware testing in the body.
+- **1.3 Record:** Applications receive all-zero microphone samples when
+  capture starts after headphone playback. Capture-first works. The
+  author identifies stream order and feedback selection as the
+  conditions that change the result. The internal device cause and first
+  affected kernel are unknown. The submission identifies the test kernel
+  as v7.4-rc4 and the device release as `bcdDevice 1.24`.
+- **1.4 Record:** The subject says “Add,” but the body documents a
+  reproducible recording failure and measures the effect of the
+  workaround.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/net/dsa/qca/qca8k-8xxx.c`, **29
-insertions and 24 deletions** across seven existing functions. |
-| 2.2 Before and after | `qca8k_mii_write32()` changes from `void` to
-`int`, returning the low-half error immediately or the high-half result.
-`qca8k_write_mii()` and `qca8k_regmap_update_bits_mii()` return that
-result. `qca8k_mdio_busy_wait()` stops on a failed status read and
-returns its errno. `qca8k_mdio_write()` and `qca8k_mdio_read()` check
-the command write before polling, attempt cleanup, and return a cleanup
-error only when the transaction succeeded. `qca8k_internal_mdio_read()`
-returns the fallback read result directly. The legacy callback delegates
-to it. |
-| 2.3 Mechanism | These are I/O error-handling bugs. The high-half read
-helper zeroes its output on error, which satisfies the old BUSY-clear
-test. Separately, `0xffff` is valid 16-bit data. Phylib treats it as a
-successful read and computes the next register value from it. |
-| 2.4 Quality and risk | The patch preserves lock scope, access order,
-and Ethernet-first fallback. A genuine `0xffff` read still succeeds. A
-failed high-half write can leave the low half written, so the guarantee
-is accurate failure reporting. One pre-existing hazard remains when page
-selection itself fails, discussed in Phase 4. |
+### Phase 2 — Diff
+
+- **2.1 Record:** One hunk in `sound/usb/quirks.c`, two lines added,
+  zero removed. It changes the static `quirk_flags_table[]` initializer.
+  No function changes.
+- **2.2 Record:** Before the change, the default table lookup has no
+  Wave:3 match. Afterward, a match for `0fd9:0070` sets
+  `QUIRK_FLAG_GENERIC_IMPLICIT_FB` during card creation. Playback format
+  setup can then select a suitable capture endpoint as its feedback
+  source. [Table lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739)
+  · [Flag consumer](/home/sasha/linux-cve/sound/usb/implicit.c:352)
+- **2.3 Record:** This is a hardware workaround for order-dependent
+  silent capture. The driver already implements the endpoint handling.
+  The patch supplies the missing device-specific default.
+- **2.4 Record:** The match uses an exact vendor and product ID. The
+  regression surface is the Wave:3’s duplex behavior. The author also
+  tested capture-first, restarting playback during capture, and
+  headphone output. The principal qualification is the remaining rate-
+  transition failure.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | The original driver, `6b93fb46480a`, logged
-write errors through a `void` helper. It first appeared in the v4.9
-development cycle. Blame traces the current split helper to
-`cfbd6de588ef`, the high-half poll to `a4165830ca23`, and the explicit
-`0xffff` conversion to `6cfc03b60220`. |
-| 3.2 Introducing commit | The candidate has no `Fixes:` trailer. I
-followed the body’s reference and verified that `6b93fb46480a` is an
-ancestor of local `HEAD`. An important intervening change,
-`6cfc03b60220`, deliberately restored `0xffff` for consistency between
-the internal and legacy callbacks. That explains the existing behavior.
-The local phylib consumer demonstrates its drawback. |
-| 3.3 File history | Recent local changes include fixed-link support and
-phylink updates. The candidate is the first of three upstream MDIO
-patches. The next two address separate failures. |
-| 3.4 Author | Yongzhao Chen authored all three MDIO patches. The scoped
-author search found no earlier commit by Chen under `drivers/net/dsa/`
-in local `HEAD`. `MAINTAINERS` lists Christian Marangi for QCA8K and
-reviewer Andrew Lunn for DSA. |
-| 3.5 Prerequisites | All required helpers and callback signatures exist
-locally. The upstream parent differs from the local driver only by a
-trailing comma in the device-match table. Neither later series patch is
-a prerequisite for this one. |
+- **3.1 Record:** Blame attributes the neighboring Hauppauge entry to
+  `ce47d47e5cc8` and the generic-feedback flag check to `0f1f7a666139`.
+  Ancestry checks place the flag in v5.19-rc1 and in local `HEAD`.
+  Neither commit establishes when the Wave:3 first exhibited silent
+  capture.
+- **3.2 Record:** No `Fixes:` target exists to investigate. The XLR Dock
+  commit mentioned in the body is a precedent for the workaround.
+- **3.3 Record:** Local file history includes independent quirks for
+  PreSonus and Logitech devices. Upstream `84ea739fa99f` added the
+  adjacent XLR Dock row for `0fd9:00a6`. It is absent locally and
+  accounts for the patch-context conflict.
+- **3.4 Record:** The path-limited author search through the candidate
+  found only this `sound/usb` commit by Dennis Rijsdijk. He supplied the
+  hardware tests. Takashi Iwai, listed as a SOUND maintainer, committed
+  the change. [Local MAINTAINERS](/home/sasha/linux-
+  cve/MAINTAINERS:25610)
+- **3.5 Record:** The local tree contains the table macro, flag, parser
+  and endpoint implementation. The Wave:3 row has no dependency on the
+  XLR Dock row. The one-patch submission stands alone.
 
-### Phase 4 — Mailing list and external research
+### Phase 4 — Mailing list and external evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched v3 patch 1/3 by patch ID.
-Its revision search returned v2 and v3. The retrieved correspondence
-also identified v1. V2 added two companion fixes after review. V3
-reordered declarations and targeted `net-next` after Andrew Lunn asked
-whether anyone had reported actual MDIO failures. The author knew of
-none. Lunn reviewed v3. I found no later revision or stable nomination
-in the retrieved threads. [V3 submission](https://lore.kernel.org/netdev
-/20261003172405.342-2-yongzhao.derek@gmail.com/) · [Lunn’s routing feedb
-ack](https://lore.kernel.org/netdev/12875133-1659-4507-a007-
-c3cfa425ec76@lunn.ch/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that Christian Marangi, Andrew
-Lunn, Vladimir Oltean, Jakub Kicinski, other networking maintainers,
-original driver author John Crispin, `netdev`, and `linux-kernel` were
-included. Lunn supplied the review trailer. [Review reply](https://lore.
-kernel.org/netdev/314592e3-8c67-44e0-a4ce-08f5cb47fe50@lunn.ch/) |
-| 4.3 Reports and testing | The `Link:` leads to the submission. The
-author reported arm64 `W=1` builds and a fault model in which patch 1
-reduced failing cases from 15 to 10. A Redmi AX5400 with a QCA8337
-passed normal connectivity checks on v2. Its topology exercised normal
-paged register access. The internal MDIO master and management-Ethernet
-fault paths had model coverage only. Field incidence is unknown. [Series
-cover letter](https://lore.kernel.org/netdev/20261003172405.342-1-
-yongzhao.derek@gmail.com/) |
-| 4.4 Series context | `2fc23f832e30` prevents cleanup from writing to
-an unrelated register after failed page selection and invalidates the
-uncertain page cache. `fe0811dd1a33` fixes management-Ethernet polling
-so an error or timeout can reach fallback. Both problems predate this
-candidate. Patch 1 independently fixes failures once the MDIO path is in
-use. [Page-selection fix](https://lore.kernel.org/netdev/20261003172405.
-342-3-yongzhao.derek@gmail.com/) · [Ethernet polling fix](https://lore.k
-ernel.org/netdev/20261003172405.342-4-yongzhao.derek@gmail.com/) |
-| 4.5 Stable discussion | Targeted stable-list searches returned no
-matching discussion. The relevant reservation I could verify was Lunn’s
-question about field impact on `netdev`. His `Reviewed-by` establishes
-code review, not a stable endorsement. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
+  revision, v1, dated November 24. Iwai’s reply confirmed acceptance.
+  The retrieved thread contains no objection, revision request, or
+  stable nomination.
+  [Submission](https://patch.msgid.link/20261124-b4-implicit-
+  fb-v1-1-99c0526a01f0@dennis.gg) · [Maintainer
+  reply](https://lore.kernel.org/all/87v75l8ks1.wl-tiwai@suse.de/)
+- **4.2 Record:** `b4 dig -w` listed Dennis Rijsdijk, SOUND maintainers
+  Jaroslav Kysela and Takashi Iwai, `linux-sound`, and `linux-kernel`.
+  Iwai replied. The thread supplies no formal `Reviewed-by:` or
+  independent `Tested-by:`.
+- **4.3 Record:** Rijsdijk’s Wave:3 tests used direct ALSA playback and
+  capture as well as PipeWire 1.6.10. With the flag, PipeWire captured
+  audio in 6/6 trials at 48 kHz and 8/8 at forced 96 kHz. The linked
+  report from James Barnette concerns the **XLR Dock**. A separate
+  Wave:3 report concerns mixer probing. Neither supplies a second
+  reporter for this Wave:3 start-order failure. [Wave:3
+  tests](https://patch.msgid.link/20261124-b4-implicit-
+  fb-v1-1-99c0526a01f0@dennis.gg) · [Dock report](https://lore.kernel.or
+  g/all/CAOUQ8cqoTYm-0xeh1jk6bPo7Qd81+rFBz+my-
+  ByMudzZ_6E0wQ@mail.gmail.com/) · [Separate mixer
+  report](https://lore.kernel.org/all/CAPDzCUta6FOAVR1rVJjYrsTdqNKvU-
+  OTh=1UnjC1vn4vJu2rXA@mail.gmail.com/)
+- **4.4 Record:** The archive identifies the Wave:3 change as a single
+  patch. The XLR Dock patch had its own submission and revision history.
+  [XLR Dock submission](https://patch.msgid.link/20261123081549.2237366-
+  1-calmasacow@gmail.com)
+- **4.5 Record:** Stable-list and stable-recipient searches for the
+  product name and USB ID returned no matches. I found no stable-
+  specific technical objection or nomination.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The seven modified functions are identified
-individually in step 2.2. `qca8k_legacy_mdio_read()` inherits the change
-through delegation. |
-| 5.2 Callers | `qca8k_bulk_gather_write()` calls `qca8k_write_mii()`.
-The regmap update callback calls `qca8k_regmap_update_bits_mii()`. Both
-use `qca8k_mii_write32()`, as does `qca8k_mdio_write()`. The internal
-PHY read/write callbacks call `qca8k_mdio_read()` and
-`qca8k_mdio_write()` on Ethernet failure. Both MDIO transactions use
-`qca8k_mdio_busy_wait()`. Driver setup registers either the internal or
-legacy bus callbacks. |
-| 5.3 Callees | The half-word helpers call the parent bus’s `read` and
-`write` methods. The busy wait uses `read_poll_timeout()`. The
-transaction helpers hold `bus->mdio_lock` across page selection,
-command, poll, and cleanup. The MDIO core documents these operations as
-sleepable. |
-| 5.4 Reachability | An administrator’s bridge VLAN change reaches DSA’s
-`port_vlan_add`, then `qca8k_port_vlan_add()`, switch register writes,
-and the MDIO fallback. On the PHY side, generic autonegotiation uses
-`phy_modify_changed()`, which reaches `__mdiobus_modify_changed()`. That
-function aborts on a negative read and can write back a value derived
-from any nonnegative read. [QCA8K VLAN callback](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-common.c:1011) · [Phylib read-modify-
-write](/home/sasha/linux-cve/drivers/net/phy/mdio_bus.c:164) |
-| 5.5 Similar patterns | The driver’s ordinary register-read path
-already propagates MDIO errors. Its management-Ethernet busy poll has a
-related error test, addressed separately by `fe0811dd1a33`. |
+- **5.1 Record:** No function is added or modified. The direct reader of
+  the changed table is `snd_usb_init_quirk_flags_table()`.
+- **5.2 Record:** The initialization path is `usb_audio_probe()` →
+  `snd_usb_audio_create()` → `snd_usb_init_quirk_flags()` →
+  `snd_usb_init_quirk_flags_table()`. The lookup occurs during USB
+  device setup. [Card creation](/home/sasha/linux-
+  cve/sound/usb/card.c:792) · [Default lookup](/home/sasha/linux-
+  cve/sound/usb/card.c:724)
+- **5.3 Record:** During stream parsing,
+  `snd_usb_audioformat_set_sync_ep()` calls
+  `snd_usb_parse_implicit_fb_quirk()`. For asynchronous playback, the
+  generic helper checks adjacent interfaces for an asynchronous
+  isochronous IN endpoint. A match records the endpoint and sets
+  `fmt->implicit_fb`. [Endpoint selection](/home/sasha/linux-
+  cve/sound/usb/implicit.c:237) · [Format update](/home/sasha/linux-
+  cve/sound/usb/implicit.c:84)
+- **5.4 Record:** PCM hardware setup finds the matching capture format,
+  opens the sync endpoint and associates it with playback. In implicit-
+  feedback mode, playback can queue outgoing transfers from returning
+  capture transfers. Normal ALSA PCM operations reach this path, as the
+  direct ALSA and PipeWire tests confirm. [PCM setup](/home/sasha/linux-
+  cve/sound/usb/pcm.c:506) · [Transfer startup](/home/sasha/linux-
+  cve/sound/usb/endpoint.c:1603)
+- **5.5 Record:** Local Yamaha THR5, Steinberg UR22 and M-Audio Fast
+  Track entries already select this flag by device ID. [Yamaha and
+  Steinberg entries](/home/sasha/linux-cve/sound/usb/quirks.c:2296) ·
+  [M-Audio entries](/home/sasha/linux-cve/sound/usb/quirks.c:2362)
 
-### Phase 6 — Applicability to the checked-out tree
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The local file contains the `void` write helper,
-unchecked command writes, BUSY-only test, and `0xffff` conversion.
-[Write helper](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:133) · [Busy
-wait](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:794) ·
-[Read callback](/home/sasha/linux-
-cve/drivers/net/dsa/qca/qca8k-8xxx.c:912) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check` passed
-against the checkout. I also applied the upstream diff to a temporary
-copy of the local file and tested that result. No backport edits were
-necessary. |
-| 6.3 Equivalent fixes | A path-limited history search and direct
-inspection found no equivalent repair in local `HEAD`. The earlier
-`0xffff` compatibility change is present. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The local default table lacks `0fd9:0070`. Local
+  `sound/usb/implicit.c` is byte-identical to that of the author’s test
+  kernel. The missing default is verified locally. Physical reproduction
+  on v7.3.6 was unavailable.
+- **6.2 Record:** The upstream diff fails `git apply --check`, and a
+  three-way file merge conflicts at the missing XLR Dock row. Inserting
+  the exact two upstream lines between the local Hauppauge and
+  SteelSeries entries passes `git apply --check`. The adapted
+  translation unit compiled with local Kbuild. [Local insertion
+  point](/home/sasha/linux-cve/sound/usb/quirks.c:2410) · [Checked
+  patch](/tmp/wave3-review.jNRLTYQh/wave3-v7.3.6.patch)
+- **6.3 Record:** Searches of local USB-audio code and path-limited
+  history found no equivalent Wave:3 default. The existing `implicit_fb`
+  option can select the behavior manually. [Local option
+  documentation](/home/sasha/linux-cve/Documentation/sound/alsa-
+  configuration.rst:2269)
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL, hardware-specific.** The code manages
-Qualcomm Atheros DSA switches. The local match table covers QCA8327,
-QCA8328, QCA8334, and QCA8337. |
-| 7.2 Activity | The local QCA directory history shows ongoing fixed-
-link, LED, phylink, and locking work. The specific error-handling code
-has substantially older provenance, established by blame. |
+- **7.1 Record:** ALSA USB audio is an **IMPORTANT** device-driver
+  subsystem. This change affects one product in `snd-usb-audio`, built
+  under `CONFIG_SND_USB_AUDIO`. [Driver Makefile](/home/sasha/linux-
+  cve/sound/usb/Makefile:32)
+- **7.2 Record:** The latest 20 local `sound/usb` commits show active
+  maintenance, including device quirks, mixer fixes and transfer
+  handling. That history establishes subsystem activity. It does not
+  date the hardware issue.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using `CONFIG_NET_DSA_QCA8K` and matching
-hardware. Switch-register operations and internal PHY operations are
-distinct exposure paths. The latter depends on the board’s PHY wiring. |
-| 8.2 Trigger | An MDIO access must fail while the driver is using that
-transport. PHY register corruption additionally requires a read-modify-
-write that proceeds to a successful write. The verified VLAN
-configuration path requires `CAP_NET_ADMIN`. I found no evidence
-establishing an unprivileged fault trigger or the frequency of hardware
-failures. |
-| 8.3 Severity | **HIGH for configuration integrity when triggered.**
-The test demonstrated an incorrect PHY register write and false success.
-It established neither a kernel crash nor a field outage. |
-| 8.4 Trade-off | The benefit is concrete on a failing bus. Regression
-risk is low but observable: callers that historically saw `0xffff` can
-now receive an error. For example, a Clause 22 scan can stop on certain
-bus errors. That behavior follows the documented MDIO interface. Normal
-reads, genuine all-ones data, Ethernet success, fallback success, and
-BUSY timeout retained their expected results in the local model. |
+- **8.1 Record:** The affected population is users of USB ID `0fd9:0070`
+  who record through the microphone while playing through its headphone
+  output.
+- **8.2 Record:** Starting capture during playback triggers the failure
+  through ordinary audio operations. A user with access to the PCM
+  device or desktop audio session can encounter it. The unquirked 48 kHz
+  failure occurred on every reported playback-first attempt.
+- **8.3 Record:** **HIGH for the affected recording.** Capture delivers
+  all-zero samples, so the application misses the microphone audio for
+  that take. The report describes a device-function failure with no
+  kernel crash or system hang.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The exact-ID quirk eliminated observed 48 kHz failures and
+  improved 96 kHz behavior. The residual failures after a rate change
+  limit the benefit at 96 kHz. The baseline failed every trial in that
+  case. [Test matrix](https://patch.msgid.link/20261124-b4-implicit-
+  fb-v1-1-99c0526a01f0@dennis.gg)
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable criteria and decision
 
-**9.1 Record:** The strongest evidence for inclusion is the incorrect
-writeback demonstrated using local code, together with a clean
-application and independently useful error propagation. The strongest
-reasons for caution are the intentional historical sentinel, the
-maintainer’s field-impact question, and the limits of the hardware
-testing. The frequency of real MDIO faults and the number of affected
-users remain unverified.
+- **9.1 Record:** Evidence for backporting includes repeatable hardware
+  results, a single-device match, mature local feedback code, maintainer
+  acceptance and a compile-checked adaptation. The qualifications are
+  incomplete recovery after a 48→96 kHz transition and a minor context
+  conflict. The first affected release, internal device cause and
+  physical behavior on this exact checkout remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. The
+  local rules explicitly include hardware quirks among qualifying fixes.
+  [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Source inspection, DSA
-maintainer review, author-reported builds and fault tests, and
-independent before/after tests against local source. |
-| Fixes a real user-affecting bug | **PASS** | The local phylib consumer
-wrote incorrect register data after a simulated transport error. The
-driver also lost errors on switch configuration writes. |
-| Important issue | **PASS** | Silent PHY configuration corruption and
-falsely acknowledged switch programming. |
-| Small and contained | **PASS** | 53 edited lines in one driver. The
-default three-line-context diff has 131 changed-plus-context lines,
-above the documented 100-line guideline. With one context line the same
-edit has 85 changed-plus-context lines and also passes `git apply
---check`. |
-| No new feature or API | **PASS** | The signature change is confined to
-a static helper. Existing callbacks use their documented errno
-convention. |
-| Applies to this tree | **PASS** | The upstream diff applied to the
-v7.3.6 source without modification. |
+| Obviously correct and tested | PASS | Exact flag and ID, hardware A/B
+tests, local object compiled |
+| Fixes a real user-visible bug | PASS | Direct ALSA and PipeWire
+recordings contained silence |
+| Important issue | PASS | Loss of the device’s primary recording
+function |
+| Small and contained | PASS | One table entry, two added lines |
+| No new feature or API | PASS | Selects existing feedback behavior |
+| Applies to this tree | PASS | Context-adjusted patch passes `git apply
+--check` |
 
-**9.3 Record:** No exception category is needed. This is a driver
-correctness fix.
-
-**9.4 Record:** The demonstrated writeback gives this patch standalone
-value for v7.3.6. The two later series members explain the remaining
-limits of MDIO error handling, but neither is needed to prevent the
-incorrect write demonstrated here.
+- **9.3 Record:** The qualifying exception is a device-specific hardware
+  workaround in an existing driver.
+- **9.4 Record:** Backport the Wave:3 entry to v7.3.6 with the verified
+  context adjustment. The XLR Dock commit is unnecessary for this fix.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the subject in path-limited upstream history. `git show`
-verified the full message, author, four trailers, and candidate
-identity. |
-| 2 | Inspected the upstream diff, `--numstat`, local half-word helpers,
-polling macro, and cleanup paths. Confirmed seven functions, one file,
-and `+29/−24`. |
-| 3 | Ran line-limited `git blame`, inspected the original and
-intervening commits, checked ancestry with `git merge-base --is-
-ancestor`, and searched file and author history with path restrictions.
-Release-tag checks place the original write bug after v4.8 and by
-v4.9-rc1. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The first three identified
-the patch, revisions, and recipients. Direct web access failed, and `b4
--m` returned HTTP 503. `lei q --no-save` recovered eight v3 messages and
-18 messages across the revision threads. I read the cover letters,
-reviewer feedback, author replies, and follow-up patches. Two targeted
-stable-list searches returned zero messages. |
-| 5 | Semcode was unavailable. Traced callers directly through bridge,
-switchdev, DSA, QCA8K, regmap callbacks, and phylib. Checked the MDIO
-return contract, Clause 22 error handling, and the neighboring Ethernet
-poll. |
-| 6 | Checked `git describe HEAD`, the Makefile version, candidate
-ancestry, local file history, and the diff against the upstream parent.
-Verified clean application with both a dry run and a temporary copy. The
-checkout’s driver file remained unmodified. |
-| 7 | Read QCA Kconfig, Makefile, device-match table, and `MAINTAINERS`.
-Inspected the 20 most recent local QCA directory changes. |
-| 8 | Compiled the local and patched driver functions with the local
-polling macro and phylib modify helper against a scripted bus. **25
-expected observations passed on each version**, including the differing
-writeback result, cleanup-error precedence, and successful controls.
-These were userspace tests. Local kernel execution, on-device error
-injection, and field incidence remain unverified. [Test
-harness](/tmp/qca8k-stable-7.3.6-2rzE4oi4/model.py) |
-| 9 | Checked the local stable rules, verified mainline ancestry,
-counted changed and context lines, and weighed the demonstrated failure
-against the review and testing limits. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
+| 1 | Located the candidate by a subject search restricted to
+`sound/usb/quirks.c`. `git show` confirmed the author, committer, body
+and all four trailers. |
+| 2 | `git show --numstat` and the full hunk confirmed `+2/−0`.
+Inspected `DEVICE_FLG`, the table reader and the flag consumer. |
+| 3 | Used line-limited `git blame`, path-limited file and author
+history, `git show` on the flag and Dock commits, and `git merge-base
+--is-ancestor` against release tags and `HEAD`. Checked maintainer
+identities in `MAINTAINERS`. |
+| 4 | `b4 dig -c`, `-a`, `-w`, `-m` and `b4 mbox` recovered the exact
+submission, revision, recipients, reply and linked report. Direct web
+access to lore failed, and an initial Python b4 query failed to
+initialize its cache. The archive queries succeeded through liblore. A
+positive-control query confirmed stable-list search was working. Checked
+the sample rates against Elgato’s official specifications. |
+| 5 | Semcode was unavailable. Searched and read the probe, format
+parser, PCM callbacks, endpoint startup and sibling device entries.
+Traced PCM operation dispatch in `sound/core/pcm_native.c`. |
+| 6 | `git describe`, the Makefile and `git rev-parse` established the
+target. Compared parser blob IDs, searched for equivalent defaults,
+tested the upstream patch and three-way merge, then checked the adapted
+diff and compiled `quirks.o` in `/tmp`. |
+| 7 | Read USB-audio Kconfig and Makefile entries and the latest 20
+path-limited subsystem commits. |
+| 8 | Checked the reported outcomes by rate, start order and audio
+stack. Local USB enumeration showed no Wave:3, so hardware results are
+attributed to the author. |
+| 9 | Read the checked-out stable rules, verified upstream ancestry and
+evaluated all six criteria against the hardware report and local
+applicability checks. |
 
 **YES**
 
- drivers/net/dsa/qca/qca8k-8xxx.c | 53 +++++++++++++++++---------------
- 1 file changed, 29 insertions(+), 24 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/dsa/qca/qca8k-8xxx.c b/drivers/net/dsa/qca/qca8k-8xxx.c
-index 4c928983b8623..43cc0396c0066 100644
---- a/drivers/net/dsa/qca/qca8k-8xxx.c
-+++ b/drivers/net/dsa/qca/qca8k-8xxx.c
-@@ -129,13 +129,16 @@ qca8k_mii_read32(struct mii_bus *bus, int phy_id, u32 regnum, u32 *val)
- 	return ret;
- }
- 
--static void
-+static int
- qca8k_mii_write32(struct mii_bus *bus, int phy_id, u32 regnum, u32 val)
- {
--	if (qca8k_mii_write_lo(bus, phy_id, regnum, val) < 0)
--		return;
-+	int ret;
-+
-+	ret = qca8k_mii_write_lo(bus, phy_id, regnum, val);
-+	if (ret < 0)
-+		return ret;
- 
--	qca8k_mii_write_hi(bus, phy_id, regnum + 1, val);
-+	return qca8k_mii_write_hi(bus, phy_id, regnum + 1, val);
- }
- 
- static int
-@@ -462,7 +465,7 @@ qca8k_write_mii(struct qca8k_priv *priv, uint32_t reg, uint32_t val)
- 	if (ret < 0)
- 		goto exit;
- 
--	qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
- 
- exit:
- 	mutex_unlock(&bus->mdio_lock);
-@@ -492,7 +495,7 @@ qca8k_regmap_update_bits_mii(struct qca8k_priv *priv, uint32_t reg,
- 
- 	val &= ~mask;
- 	val |= write_val;
--	qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
- 
- exit:
- 	mutex_unlock(&bus->mdio_lock);
-@@ -794,19 +797,18 @@ static int
- qca8k_mdio_busy_wait(struct mii_bus *bus, u32 reg, u32 mask)
- {
- 	u16 r1, r2, page;
--	u32 val;
- 	int ret, ret1;
-+	u32 val;
- 
- 	qca8k_split_addr(reg, &r1, &r2, &page);
- 
--	ret = read_poll_timeout(qca8k_mii_read_hi, ret1, !(val & mask), 0,
-+	ret = read_poll_timeout(qca8k_mii_read_hi, ret1,
-+				ret1 < 0 || !(val & mask), 0,
- 				QCA8K_BUSY_WAIT_TIMEOUT * USEC_PER_MSEC, false,
- 				bus, 0x10 | r2, r1 + 1, &val);
- 
--	/* Check if qca8k_read has failed for a different reason
--	 * before returnting -ETIMEDOUT
--	 */
--	if (ret < 0 && ret1 < 0)
-+	/* Preserve an MDIO read error instead of treating it as ready. */
-+	if (ret1 < 0)
- 		return ret1;
- 
- 	return ret;
-@@ -817,8 +819,8 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
- {
- 	struct mii_bus *bus = priv->bus;
- 	u16 r1, r2, page;
-+	int ret, ret1;
- 	u32 val;
--	int ret;
- 
- 	if (regnum >= QCA8K_MDIO_MASTER_MAX_REG)
- 		return -EINVAL;
-@@ -836,14 +838,18 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
- 	if (ret)
- 		goto exit;
- 
--	qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
-+	if (ret < 0)
-+		goto exit;
- 
- 	ret = qca8k_mdio_busy_wait(bus, QCA8K_MDIO_MASTER_CTRL,
- 				   QCA8K_MDIO_MASTER_BUSY);
- 
- exit:
- 	/* even if the busy_wait timeouts try to clear the MASTER_EN */
--	qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	ret1 = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	if (!ret)
-+		ret = ret1;
- 
- 	mutex_unlock(&bus->mdio_lock);
- 
-@@ -855,8 +861,8 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- {
- 	struct mii_bus *bus = priv->bus;
- 	u16 r1, r2, page;
-+	int ret, ret1;
- 	u32 val;
--	int ret;
- 
- 	if (regnum >= QCA8K_MDIO_MASTER_MAX_REG)
- 		return -EINVAL;
-@@ -873,7 +879,9 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 	if (ret)
- 		goto exit;
- 
--	qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, val);
-+	ret = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, val);
-+	if (ret < 0)
-+		goto exit;
- 
- 	ret = qca8k_mdio_busy_wait(bus, QCA8K_MDIO_MASTER_CTRL,
- 				   QCA8K_MDIO_MASTER_BUSY);
-@@ -884,7 +892,9 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
- 
- exit:
- 	/* even if the busy_wait timeouts try to clear the MASTER_EN */
--	qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	ret1 = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, 0);
-+	if (!ret)
-+		ret = ret1;
- 
- 	mutex_unlock(&bus->mdio_lock);
- 
-@@ -919,12 +929,7 @@ qca8k_internal_mdio_read(struct mii_bus *slave_bus, int phy, int regnum)
- 	if (ret >= 0)
- 		return ret;
- 
--	ret = qca8k_mdio_read(priv, phy, regnum);
--
--	if (ret < 0)
--		return 0xffff;
--
--	return ret;
-+	return qca8k_mdio_read(priv, phy, regnum);
- }
- 
- static int
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 735e114962676..9e79f833122b2 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2594,6 +2594,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_FIXED_RATE),
+ 	DEVICE_FLG(0x0fd9, 0x0008, /* Hauppauge HVR-950Q */
+ 		   QUIRK_FLAG_SHARE_MEDIA_DEVICE | QUIRK_FLAG_ALIGN_TRANSFER),
++	DEVICE_FLG(0x0fd9, 0x0070, /* Elgato Wave:3 */
++		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
+ 	DEVICE_FLG(0x0fd9, 0x00a6, /* Elgato XLR Dock */
+ 		   QUIRK_FLAG_GENERIC_IMPLICIT_FB),
+ 	DEVICE_FLG(0x1038, 0x1294, /* SteelSeries Arctis Pro Wireless */
 -- 
 2.53.0
 
