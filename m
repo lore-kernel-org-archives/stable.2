@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873276;
-	b=Evj1FYOzYzxUH7SYKHpRe87Q3rGCTH73eClg8T2GuYh3do/jozMBFJHP/5cOP1wAQsmh
-	 p2eZ8Ab12AmTNet4A6llVv9/FPxYZLEzyvRNKOu3rOI5FbeO4C7tt0nZPR94HiXrHLMx+
-	 gEGxTaNznC0BKag38uq6vanITQSbjta5DIYmUZ9zWYPSGo+Kdnudbu/kNxaHxP2O2ZQ2h
-	 H7VUzPnCOuWkjngvgtXLy7nooBNWjmdZmh14RqJiqJABwmXckVx/wHUthY7QKaloTd6XC
-	 q4ohFJ4AZIxdi7ont6TQudbwH6SECNYfB+na7NDOd+zNOM/jrWpHWmdL4K6zyx0jImw==
+	t=1797873283;
+	b=Iba1oPCmNTgJqdqBX+hfOxxiKwMajlQP19YPA5O0pAOS38/CtvTrhTeJL7ddGBa28H0S
+	 TWA25dWEXtCeTtGL9rNnNs37bOGHJy+Qf+fse2+35HQVPF99KOPo0HvSMoVTw2ZXP1vfL
+	 AyycZ3y/DTwkKm1tRgxPz8WusFK0np08uNSC8b1EZLCS1J67QMQwm7qpIlJristNIjBJT
+	 Roouf+cnFXrO60U39XxdLSiMbQzxFI69BhkKXPW37/gykiYR/gTiOdQaCpHV5Gu/T5oM2
+	 ovBFvc3sllzb1KzWEqwAH1q8EAryW64flsr1r7jbvPa9oIE8gSXovrynG6MqNjsHKuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873283;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sO22s4bN5D3jEvpTtuzPd2kNXIjZxxWAc2F7I+CFJu4=;
-	b=XpShWstRV2YOJ4rY/UfTfyYsQIsVp/Tx7iphbzRidyQFj6gGaBTwPAaDS34PnLgk2JMP
-	 0pVKX/GUDHQMs31EUqHXjcwHTC1TBqtlKLUt3lGeJQdG3C3ro2dbkgXE3mJBPlkILCxjF
-	 iCDp+Qvgwp4kMo3ZPF10pW7Nv8P0bg1UDhcQlEkGNSUU7t4gsWjVS7RhuqXRsom6dU6HP
-	 27DnAl3/4rs4g5WQBctV9VqOeZBhKU3ml8Ci1H96JSXEM0vrbKOFYzcixhGU1xtLiPlR9
-	 DySd/bMEN0Ekm2HZ+HMZRaiWxpZNaS771CBHRqP6Z4BytKLDH7Ahe1SiuR72JHjzkOQ==
+	bh=JruWmeb/NPLVVS86c2jwn9vzOCVVOdxGoNMe4M4NHY8=;
+	b=nyxWqMDYk6QPJbvhRTUPUq32uIAJ7tVPxGJFcvlLMk9hOrU4NPHNHffni8ZLdc3DdgDV
+	 +XCmNAS1oc0dmWDKYwj2kFUuI7oN8SUtN8F6njfHWabwLixdAewOe/2bQooVvRyULaOWO
+	 /CndVftcf9D0VOXhNi9DIQDazzQRI05yP+k1QvWP4+iTkl/uJ4Qanvpq3IWMTVOig/gCE
+	 txILu5dHC/N3O0TaFJfnbnfoCkubtjNb5ynaqu5/bCg7rqMZh6SgZOWVVXaytzZMidgGN
+	 HSNimZGeotrb+6a4yy00Cv8ay1Iq5LqqK0Oib7qprvsE34e24Dq/Ws9W+q0NuxBS3Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k4/GWGOD";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy79nXVF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFAE606A68F;
-	Mon, 21 Dec 2026 17:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDB0606A689;
+	Mon, 21 Dec 2026 17:14:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4/GWGOD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF5931F000DA;
-	Mon, 21 Dec 2026 17:14:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy79nXVF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D679E1F000D9;
+	Mon, 21 Dec 2026 17:14:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873276;
-	bh=sO22s4bN5D3jEvpTtuzPd2kNXIjZxxWAc2F7I+CFJu4=;
+	s=k20260515; t=1797873282;
+	bh=JruWmeb/NPLVVS86c2jwn9vzOCVVOdxGoNMe4M4NHY8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k4/GWGOD5eI1PEs9C/BhbPkQuhXe2lP1UansWWGmBDjdzBNbDlxkyFA67fEnXx+bK
-	 CMkrU6xcXuFcdCQHtbtyq0nDVjym2g6UxoO1p3offJpkWvx8w+hGvkT1Lh+RlifbaZ
-	 gTHpHOLGKbXjAjfoYgpz3eJ4mI+IyXhJS0sqzLaftkev4zF6rt4hC5UN0noPsSlu7I
-	 y7lavlf82f0hDBbhQOQTi5qERqXY3eZ16HuqEO7HX9dk47nIH34cadQn4BhrQt5h7V
-	 80cw2qi73rltDh4OhnWk0YagWA/tEECYky/d0pUdlrAV5bgROHRt2gyqeigohlYRd8
-	 4kZOVekDvsM/Q==
+	b=oy79nXVFZ30OaedEcjzz6Yl66LBiTReuedbdkI+F3Wu3miCbEm2tN4hUMQ0VRF/bj
+	 JgQAN3Q71OAvjvx0v7waw9CpX/qSxDoKgTaUlVupzZB4j6rj9wtwO9lsMQ53H9wJHR
+	 jCWCFxIuitT7AC/EIIDKufkynh/UfcKwvZ77K0kHxB4fULkxeqLDr39lcpnmvptIRu
+	 86xs7N+sCnPvwHzCYTatBdCc+NtGUUsSxVYEkfMht5ViDm0+dpftJR86M48k+AYivf
+	 YtdqB/ZlopyRLysS2MC+UL/A3zWDsg4kYYvanqwNEhVw/jTks3EJtF/VGPYP9xZLRs
+	 fgVenybsvnfzA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: opl3: Initialize the timer before publishing a sequencer port
-Date: Mon, 21 Dec 2026 11:49:17 -0500
-Message-ID: <20261221171316.1184659-42-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] netlink: specs: dpll: add clock-quality-level to the device-get reply
+Date: Mon, 21 Dec 2026 11:49:21 -0500
+Message-ID: <20261221171316.1184659-46-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,290 +70,320 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit a71cef6f641152c7c7bbc17d86f33a3b45cd10a9 ]
+[ Upstream commit 0274de8b9fdc0d880b041588c9f08eccaadd4ca9 ]
 
-snd_opl3_seq_probe() initializes the delayed-note timer and its lock
-after snd_opl3_synth_create_port() has made the native port reachable.
-A direct NOTEON does not require a subscription, and a fixed-duration
-instrument makes it enter snd_opl3_start_timer().
+dpll_device_get_one() calls dpll_msg_add_clock_quality_level(), which
+puts DPLL_A_CLOCK_QUALITY_LEVEL into every device-get reply, dump entry
+and device-*-ntf of a device whose driver implements
+clock_quality_level_get() - mlx5 does. The &dev-attrs anchor lists 12
+attributes and not this one, so struct dpll_device_get_rsp has no field
+for it, dpll_device_get_rsp_parse() drops it and dpll.rst does not
+document it.
 
-On sequencer-driver rebind, the card-owned instrument bank remains
-available. An event delivered as soon as the port appears can race the
-late initialization:
+The attribute itself is correctly declared in the dpll attribute set,
+only the reply list was missing an entry. Missing since commit
+a1afb959add1 ("dpll: add clock quality level attribute and op").
 
-  Sequencer driver probe             Direct NOTEON
-  ----------------------             -------------
-  snd_opl3_synth_create_port()
-    snd_seq_event_port_attach()
-      publish port
-                                     snd_opl3_synth_event_input()
-                                       snd_opl3_note_on()
-                                         snd_opl3_start_timer()
-                                           use tlist and sys_timer_lock
-  timer_setup(tlist)
-  spin_lock_init(sys_timer_lock)
-  sys_timer_status = 0
-
-Initialize the timer, its lock and its status before creating the client
-and attaching either port. No event can then reach partially initialized
-timer state or have its newly armed timer reinitialized by the probe.
-
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/pm-pmb-4552c4e605507d8d9b16-v9-70247b8436e10e26d324-1@gmail.com
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Link: https://patch.msgid.link/20260904191023.3869690-2-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this commit to the local 7.3.6 tree.
+**Backport `0274de8b9fdc` to the checked-out v7.3.6 tree.** Its DPLL
+code already sends clock-quality values, but its generated YNL C parser
+silently discards them. I compiled the parser before and after the one-
+line change and gave both versions the same replies. The original parser
+produced identical results for zero, one, and two quality values. The
+corrected parser recovered the exact count and values in every case.
+Regenerating the kernel-side files and UAPI header produced byte-
+identical output.
 
-## Phase 1: Commit message
+## Phase 1 — Commit message
 
-- **1.1 Subject:** Subsystem `ALSA: opl3`. The verb is "Initialize ...
-  before publishing", which describes an init-ordering fix. The stated
-  intent is to set up the delayed-note timer before the sequencer port
-  can receive events.
-- **1.2 Tags:**
-  - `Assisted-by: LLM`.
-  - `Signed-off-by: Cen Zhang` (author) and `Signed-off-by: Takashi
-    Iwai` (the ALSA maintainer).
-  - `Link:` to the v4 1/3 posting.
-  - There is no Fixes:, Reported-by:, Tested-by: or Cc: stable tag.
-- **1.3 Body:** `snd_opl3_seq_probe()` runs `timer_setup(tlist)`,
-  `spin_lock_init(sys_timer_lock)` and `sys_timer_status = 0` only after
-  `snd_opl3_synth_create_port()` has made the port reachable.
-  - A direct NOTEON needs no subscription. With a fixed-duration
-    instrument it reaches `snd_opl3_start_timer()`.
-  - On a sequencer-driver rebind the card-owned instrument bank is still
-    loaded. An event that arrives during the probe window can therefore
-    arm `tlist` and take `sys_timer_lock`, which the probe then re-
-    initializes.
-  - The commit names no crash or reporter. The bug was found by code
-    analysis.
-- **1.4 Hidden fix?** This is a plain race fix: an object is made
-  visible before it is initialized.
+- **1.1 Record:** The subsystem is `netlink: specs: dpll` and the action
+  is `add`. The subject describes adding `clock-quality-level` to the
+  specification of a `device-get` reply.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Vadim
+  Fedorenko <vadim.fedorenko@linux.dev>`, `Link:
+  https://patch.msgid.link/20260904191023.3869690-2-kuba@kernel.org`,
+  and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The message
+  names the introducing commit in prose. It has no `Reported-by`,
+  `Tested-by`, `Acked-by`, `Fixes`, or stable `Cc` trailer.
+- **1.3 Record:** The author identifies two symptoms. The generated C
+  response has no field for clock quality, and the generated operation
+  documentation omits it from the reply lists. The stated cause is that
+  `a1afb959add1` defined the attribute and implemented its transmission
+  without adding it to `&dev-attrs`. The message gives no release
+  number, crash trace, or field report. [Original submission](https://pa
+  tch.msgid.link/20260904191023.3869690-2-kuba@kernel.org)
+- **1.4 Record:** This is a functional fix despite the verb *add*. The
+  missing schema entry determines which values a generated client can
+  read. The before-and-after parser test confirmed the consequence.
 
-## Phase 2: Diff
+## Phase 2 — Diff analysis
 
-- **2.1 Scope:** One file, `sound/drivers/opl3/opl3_seq.c`, +5/−5, all
-  in `snd_opl3_seq_probe()`. It is a surgical code move.
-- **2.2 Flow:** The three init statements move from after port creation
-  to before `snd_seq_create_kernel_client()`. Nothing else changes.
-- **2.3 Mechanism:** This is a race between publishing the port and
-  initializing the timer. On rebind, `tlist->function` is still set from
-  the previous bind, so a NOTEON in the window really arms the timer
-  (`mod_timer`). The probe then runs `timer_setup()` on a timer that is
-  pending, or being enqueued under the base lock. That rewrites the
-  hlist linkage while the timer is in the wheel, which corrupts the
-  timer wheel. `spin_lock_init()` can also hit a lock that
-  `start_timer()` is holding at that moment.
-- **2.4 Quality:** The fix is obviously correct. The init statements
-  depend only on `opl3`, which is valid at that point. On the error
-  paths an initialized but unarmed timer is harmless. Regression risk is
-  close to zero.
+- **2.1 Record:** `Documentation/netlink/specs/dpll.yaml` changes by
+  **+1/−0** in one hunk. No hand-written function changes. [Local reply
+  specification](/home/sasha/linux-
+  cve/Documentation/netlink/specs/dpll.yaml:627)
+- **2.2 Record:** The hunk adds the existing attribute to the shared
+  `device-get` reply list, taking it from 12 attributes to 13. The dump
+  aliases that list. Device create, delete, and change notifications all
+  reference `device-get`. These are normal reporting paths.
+- **2.3 Record:** The bug is a mismatch between the Netlink producer and
+  its machine-readable specification. The attribute already has a
+  repeatable `u32` declaration. Including it in the reply makes the C
+  generator emit a value array, a count, parsing code, and corresponding
+  cleanup. [Local attribute declaration](/home/sasha/linux-
+  cve/Documentation/netlink/specs/dpll.yaml:351)
+- **2.4 Record:** The fix is surgical and preserves the optional,
+  repeatable semantics. I verified the absent-value case as well as one
+  and two values. The compatibility consideration is the changed layout
+  of the generated userspace response structure. Consumers using it
+  should build against matching generated headers and code.
 
-## Phase 3: Git history
+## Phase 3 — Git history
 
-- **3.1 Blame:** The ordering dates back to `^1da177e4c3f41`
-  (2.6.12-rc2). `timer_setup` comes from Kees Cook's `bc47ba90b01afe`
-  (2017). The bug is in every stable tree.
-- **3.2 Fixes target:** None is given. The bug predates git history.
-- **3.3 Related commits:** This is 1/3 of the series "ALSA: opl3: Fix
-  sequencer timer and channel lifetimes".
-  - In mainline it is `a71cef6f64115`.
-  - The siblings are `02b1d5127f376` ("Clear voice channels before
-    freeing their sets") and `9194d8dd4196f` ("Shut down the timer after
-    draining sequencer ports", which adds `timer_shutdown_sync()` in
-    `remove`).
-  - This patch is a standalone code move and needs neither sibling. The
-    siblings fix separate UAF windows and should be evaluated on their
-    own.
-- **3.4 Author:** An external contributor. The maintainer applied the
-  patch.
-- **3.5 Prerequisites:** None. The pre-image blob `b77d8e8f12fb9` is
-  identical in v7.3.6 and in `a71cef6f64115~1`.
+- **3.1 Record:** `git blame` attributes the quality-level declaration
+  to Jiri Pirko’s `a1afb959add1`. The reply anchor predates it in
+  `3badff3a25d8`. The introducing diff confirms that it added the
+  declaration and encoder but omitted the reply entry. Release-tag
+  ancestry places the introduction in **v6.13**, already present at
+  v6.13-rc1.
+- **3.2 Record:** There is no formal `Fixes` trailer. I followed the
+  prose reference instead and verified that `a1afb959add1` is an
+  ancestor of local `HEAD`. An intervening fix, `70d99623d5c11`,
+  corrected the producer’s bitmap bound so it could report the highest
+  quality level. Its diff leaves the reply schema untouched.
+- **3.3 Record:** The last 20 changes to the YAML include
+  `520ad9e96937e`, which fixed the same kind of omission for `module-
+  name` and `clock-id` in `pin-get`. Later device and pin attribute
+  changes left this omission in place. The candidate was submitted first
+  in a four-patch series.
+- **3.4 Record:** `MAINTAINERS` lists Jakub Kicinski as a YNL and
+  general networking maintainer. Path-limited author history also shows
+  other Netlink specification corrections, including closely timed `fou`
+  and `handshake` changes. [YNL maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:30079)
+- **3.5 Record:** The existing declaration, UAPI identifier, driver
+  callback, encoder, and reply anchor supply all prerequisites. Applying
+  and testing patch 1 alone succeeded.
 
-## Phase 4: Mailing list
+## Phase 4 — Mailing-list evidence
 
-- **4.1** `b4 dig -a` shows revisions v2, v3 and v4. v1 was a different
-  single patch about stopping the timer before freeing chset. In its v1
-  reply Takashi only asked the author to address the Sashiko findings.
-- The v4 cover letter says "Keep the code in patches 1 and 3 unchanged",
-  so the patch 1 code was the same from v2 to v4.
-- On v4 Takashi replied "Applied all three patches now." The sashiko-bot
-  comments on v2 and v3 were about patch 2 only.
-- **4.2 Reviewers:** The thread was on linux-sound and the maintainer
-  applied it. There is no separate Reviewed-by.
-- **4.3** There is no bug report. The bug is analysis-found.
-- **4.4** The series context is covered above, and this patch is self-
-  contained.
-- **4.5** I found no stable-specific discussion and no stable
-  nomination.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
+  search found only v1, dated September 4, 2026. Vadim Fedorenko
+  reviewed patch 1. An automated review suggested a machine-readable
+  `Fixes` trailer and flagged a separate omission in the hand-written
+  driver guide. I found no NAK or explicit human stable nomination in
+  the retrieved thread. [Maintainer review](https://lore.kernel.org/netd
+  ev/65027d83-47e0-4ed6-828d-24c4ede4e7ab@linux.dev/) · [Automated revie
+  w](https://lore.kernel.org/netdev/178885158293.219967.4041020024393917
+  089@kernel.org/)
+- **4.2 Record:** `b4 dig -w` confirmed delivery to `netdev`, all three
+  listed DPLL maintainers, DPLL reviewer Ivan Vecera, and YNL co-
+  maintainer Donald Hunter. Fedorenko supplied the review recorded on
+  the commit. [DPLL maintainers](/home/sasha/linux-cve/MAINTAINERS:7914)
+- **4.3 Record:** The commit link leads to the patch submission. The
+  cover letter says the author found the issue during a specification
+  audit. I could not establish a separate field report or a count of
+  affected users. [Series cover letter](https://lore.kernel.org/netdev/2
+  0260904191023.3869690-1-kuba@kernel.org/)
+- **4.4 Record:** Patches 2–4 address `pin-set` request attributes,
+  `pin-get` dump filtering, and `MAINTAINERS`. None supplies code or
+  schema needed by patch 1. [Series contents](https://lore.kernel.org/ne
+  tdev/20260904191023.3869690-1-kuba@kernel.org/)
+- **4.5 Record:** Searches of the stable archive by exact subject and by
+  `clock-quality-level` plus `device-get` returned no match. A control
+  search located the separate bitmap fix. I found no stable-specific
+  rationale for or against this schema correction.
 
-## Phase 5: Code semantics
+## Phase 5 — Code semantics
 
-- **5.1 Functions:** `snd_opl3_seq_probe()`.
-- **5.2 Caller:** The snd_seq bus probe (`opl3_seq_driver.probe`). It
-  runs on bind and on rebind, meaning a sysfs unbind/bind or a reload of
-  the snd-opl3-synth module.
-- **5.3 Racing path:**
-  - Event path: `snd_opl3_synth_event_input()` →
-    `snd_midi_process_event()` → `snd_opl3_note_on()` →
-    `snd_opl3_start_timer()` → `mod_timer(&opl3->tlist)` under
-    `sys_timer_lock` when `fm->fix_dur` is set.
-  - Timer callback: `snd_opl3_timer_func()` walks the voices.
-- **5.4 Reachability:**
-  - Events come from any `/dev/snd/seq` client through direct delivery.
-    The port has `CAP_WRITE` and no subscription is needed.
-  - Instruments survive a rebind because `patch_table` is cleared only
-    in `snd_opl3_free()` (opl3_lib.c:303) or by an explicit hwdep reset.
-  - The rebind itself needs root.
-- **5.5 Similar patterns:** The two sibling commits fix related lifetime
-  problems in the same driver.
+- **5.1 Record:** The YAML changes generated
+  `dpll_device_get_rsp_parse()` and the generated single-response, list,
+  and notification cleanup functions. The relevant kernel producer is
+  `dpll_device_get_one()`. [Kernel producer](/home/sasha/linux-
+  cve/drivers/dpll/dpll_netlink.c:788)
+- **5.2 Record:** The producer has three direct callers:
+  `dpll_nl_device_get_doit()`, `dpll_nl_device_get_dumpit()`, and
+  `dpll_device_event_send()`. The event sender serves create, delete,
+  and change notifications. On the receiving side, the generated single-
+  get, dump, and all three notification handlers use the same response
+  parser. [Event sender](/home/sasha/linux-
+  cve/drivers/dpll/dpll_netlink.c:830)
+- **5.3 Record:** `dpll_device_get_one()` calls
+  `dpll_msg_add_clock_quality_level()`. That helper skips an absent
+  callback, propagates a callback error, and emits one
+  `DPLL_A_CLOCK_QUALITY_LEVEL` per set bit. The mlx5 callback reads
+  firmware clock status and sets a bit for a recognized quality level.
+  This qualifies the wording “every reply” in the commit message: a
+  value is emitted when the callback succeeds and supplies a set bit.
+  [Encoder](/home/sasha/linux-cve/drivers/dpll/dpll_netlink.c:268) ·
+  [mlx5 callback](/home/sasha/linux-
+  cve/drivers/net/ethernet/mellanox/mlx5/core/dpll.c:200)
+- **5.4 Record:** A userspace `DPLL_CMD_DEVICE_GET` request reaches the
+  single-get or dump handler and then the common producer. Both request
+  forms require `CAP_NET_ADMIN`. Notifications also reach userspace
+  through the `monitor` multicast group, which has no capability flag.
+  [DPLL operation registration](/home/sasha/linux-
+  cve/drivers/dpll/dpll_nl.c:103) · [Generic Netlink permission
+  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1182) · [Monitor
+  group](/home/sasha/linux-cve/drivers/dpll/dpll_nl.c:161)
+- **5.5 Record:** `mode-supported` is an existing repeatable `u32` on
+  the same reply and uses the same generated count-and-array pattern.
+  The earlier `pin-get` correction provides a second local example of a
+  reply-list omission affecting generated clients.
 
-## Phase 6: Local tree
+## Phase 6 — Applicability to this checkout
 
-- **6.1** The tree is v7.3.6 (`git describe` = v7.3.6). The buggy
-  ordering is at `opl3_seq.c:235-238`.
-- **6.2** `git apply --check` succeeds cleanly.
-- **6.3** No other fix for this bug is in the tree.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138`. The top-level Makefile agrees. The local encoder sends
+  the attribute and the local reply list omits it. [Kernel
+  version](/home/sasha/linux-cve/Makefile:2) · [Reply
+  list](/home/sasha/linux-cve/Documentation/netlink/specs/dpll.yaml:627)
+- **6.2 Record:** **Clean apply.** The local YAML blob matches the
+  upstream preimage, `cdc8c7b456df8`. `git apply --check` passed.
+  Applying the patch to a temporary copy produced the exact upstream
+  postimage, `64a45088c0273`. No adjustment is needed.
+- **6.3 Record:** Neither the bitmap correction nor the analogous `pin-
+  get` correction repairs this reply. Generating and running the
+  unpatched v7.3.6 parser confirmed that the omission still has a user-
+  visible effect.
 
-## Phase 7: Subsystem
+## Phase 7 — Subsystem context
 
-- ALSA OPL3 FM synth. It is used by 27 sound drivers, including the PCI
-  drivers cmipci, ymfpci, als4000, es1938, fm801, azt3328, cs4281,
-  riptide and sonicvibes, plus ISA. I rate it PERIPHERAL to IMPORTANT.
-- The driver is mature with little recent churn, so the bug has been
-  latent for a long time.
+- **7.1 Record:** **IMPORTANT**, with a hardware-specific audience. This
+  is the DPLL clock-monitoring interface exposed through Generic
+  Netlink. The local mlx5 driver supplies a concrete consumer-facing
+  path on supported ConnectX hardware. [mlx5 DPLL
+  configuration](/home/sasha/linux-
+  cve/drivers/net/ethernet/mellanox/mlx5/core/Kconfig:203)
+- **7.2 Record:** The subsystem is active. The last 20 local
+  `drivers/dpll/` commits include device-driver fixes, reference-pin
+  handling changes, and DPLL core work. Blame independently dates this
+  specific omission to the original quality-level implementation.
 
-## Phase 8: Impact and risk
+## Phase 8 — Impact and risk
 
-- **8.1 Affected users:** Systems with OPL3 hardware using the sequencer
-  synth.
-- **8.2 Trigger:**
-  - Requires a privileged rebind, a loaded fixed-duration patch, and a
-    NOTEON landing in a microsecond-scale window.
-  - That is rare, but a sender that keeps posting to the expected client
-    and port can hit it deterministically.
-  - On a first bind the struct comes from `kzalloc`, so `function ==
-    NULL` and `mod_timer` is a no-op. I checked the `!timer->function`
-    check at `timer.c:1058`. The only first-bind effect is a possible
-    lockdep warning about an uninitialized lock.
-- **8.3 Failure mode:** Re-initializing a pending timer corrupts the
-  timer wheel, which can crash later in timer softirq context. It can
-  also corrupt the state of a held spinlock. Severity is HIGH if hit;
-  probability is low.
-- **8.4 Benefit vs risk:** The benefit is low to moderate. The risk is
-  essentially zero (a 5-line move of init statements to before
-  publication). The ratio favours backporting.
+- **8.1 Record:** Affected users are consumers of the generated DPLL C
+  bindings that need clock quality from a reporting device, including
+  supported mlx5 configurations. Readers of the generated `device-get`
+  documentation also see an incomplete reply list.
+- **8.2 Record:** The loss is deterministic whenever a message contains
+  a quality value and the old generated parser decodes it. Direct get
+  and dump require administrative capability. An unprivileged monitor
+  can encounter the same omission when it receives a device event. The
+  frequency of such events in deployments is unverified.
+- **8.3 Record:** **MEDIUM severity.** A management client silently
+  loses hardware status that the kernel supplied. In the test, a reply
+  carrying two distinct quality values was indistinguishable from a
+  reply carrying none, even though the device ID decoded correctly. The
+  demonstrated failure is loss of monitoring information.
+- **8.4 Record:** **Meaningful benefit for affected users, low backport
+  risk.** One schema line restores that information across five message
+  forms. The generated kernel operation tables and UAPI header are byte-
+  identical before and after. Userspace consumers obtain the fix when
+  they regenerate and rebuild their bindings.
 
-## Phase 9: Synthesis
+## Phase 9 — Synthesis
 
-**For backporting:**
-- It is a real publish-before-init race with a severe consequence (timer
-  wheel corruption).
-- The code is 2.6.12-era, so the bug is present here.
-- The change is a trivially correct 5-line move that the maintainer
-  applied.
-- It applies cleanly and has no dependencies.
+- **9.1 Record:** Evidence for backporting includes the reproduced
+  client-visible loss, a concrete hardware producer, maintainer review,
+  exact preimage match, successful parser tests, and identical kernel
+  output. Weighing against it are the limited affected population and
+  the generated C layout change. Live-hardware behavior, deployment
+  counts, and any separately reported field incident remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
-**Against:**
-- The trigger needs root to rebind, plus a narrow window.
-- It was LLM-found with no reported incident, and nobody nominated it
-  for stable.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Compiled both parsers and
+  tested zero, one, and two valid quality values. |
+  | Fixes a real user-visible bug | PASS | The old parser silently
+  discarded values present in the reply. |
+  | Important issue | PASS | Deterministic loss of device-monitoring
+  information, assessed as medium severity. |
+  | Small and contained | PASS | One insertion in one YAML reply list. |
+  | No new feature or kernel API | PASS | The driver, wire attribute,
+  and UAPI identifier already exist. |
+  | Applies to the local tree | PASS | Clean apply and exact upstream
+  postimage on v7.3.6. |
 
-**Unresolved:** No reproducer or crash log exists.
-
-**Stable rules checklist:**
-
-| Criterion | Result |
-|---|---|
-| Obviously correct | PASS |
-| Real bug | PASS: a concrete race reachable via unbind/bind plus seq
-events |
-| Important | PASS (borderline): a timer-wheel corruption crash, but
-rare |
-| Small | PASS: 10 lines |
-| No new features | PASS |
-| Applies | PASS: clean |
-
-**Exception category:** None applies.
-
-**Decision:** The fix carries no meaningful regression risk and closes a
-real corruption window that has existed since 2.6.12. On balance it
-qualifies for stable.
+- **9.3 Record:** The documentation/specification correction exception
+  applies. The verified improvement to generated clients also gives the
+  change standalone functional value.
+- **9.4 Record:** Backport this commit independently to the checked-out
+  tree. Its benefit is directly testable, and the other three patches
+  are unnecessary for this fix.
 
 ## Verification
 
-- [Phase 1] Read the full commit message of `a71cef6f64115` with `git
-  show`. No Fixes:, Reported-by: or Cc: stable tag; maintainer SoB
-  present.
-- [Phase 2] Read `snd_opl3_seq_probe`, `snd_opl3_synth_event_input`,
-  `snd_opl3_note_on` (`fix_dur` → `start_timer`), `snd_opl3_start_timer`
-  and `snd_opl3_timer_func` in the local tree.
-- [Phase 2] Checked `kernel/time/timer.c:1058`: `mod_timer` on a timer
-  with `function == NULL` is a no-op. So the first bind is benign and
-  the rebind is the dangerous case.
-- [Phase 3] `git blame`: the ordering dates from `^1da177e4c3f41`;
-  `timer_setup` from `bc47ba90b01afe`.
-- [Phase 3] `git log origin/master -- sound/drivers/opl3/`: the siblings
-  are `02b1d5127f376` and `9194d8dd4196f`. Read the `9194d8dd4196f`
-  diff: it adds `timer_shutdown_sync` in `remove` and is independent of
-  this patch.
-- [Phase 4] `b4 dig -a`: v2, v3 and v4 exist. `b4 dig -m`: Takashi
-  "Applied all three patches now". The v1 thread (via lei) has only the
-  request to address Sashiko findings. The cover letter states the patch
-  1 code was unchanged in v4. The sashiko-bot replies concern patch 2
-  only.
-- [Phase 5] `patch_table` is cleared only in
-  `snd_opl3_free`/`snd_opl3_clear_patches` (opl3_lib.c:303,
-  opl3_synth.c:157), so patches persist across a seq-driver rebind.
-- [Phase 5] `git grep snd_opl3_hwdep_new`: 27 drivers use it.
-- [Phase 6] `git describe HEAD` = v7.3.6. The pre-image blob
-  `b77d8e8f12fb9` matches HEAD, and `git apply --check` passes.
-- UNVERIFIED: Whether an unprivileged user can trigger the first-time
-  seq driver probe after loading patches through hwdep (module autoload
-  path). This does not affect the verdict.
-- UNVERIFIED: Whether the timer-wheel corruption was ever observed in
-  practice. No report exists.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master` using a path-limited
+search. Read the full commit body and trailers and matched them against
+the submission. |
+| 2 | Inspected `git show --numstat` and the complete hunk. Parsed both
+YAML files, confirmed 12 versus 13 reply attributes, verified the dump
+alias, and resolved the three notification references. |
+| 3 | Ran line-limited blame, inspected the introducing and intervening
+diffs, checked ancestry against `HEAD` and release tags, and read path-
+limited file, subsystem, and author histories. Checked author and
+reviewer roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the 12-message thread,
+including the maintainer and automated reviews. Direct web fetches were
+inaccessible or returned HTTP 403. The b4 archive backend supplied the
+thread and stable-list searches. The stable searches returned the
+archive’s no-match 404, and the control query found the distinct bitmap
+correction. |
+| 5 | No semcode tool was available. Searched and read the local
+operation registrations, producer, callback, event sender, capability
+checks, and generated parser registrations. Compared the sibling `mode-
+supported` handling and inspected all three generated cleanup paths. |
+| 6 | Checked `git describe HEAD`, the Makefile, blob identities,
+ancestry, and `git apply --check`. Applied the diff only in a temporary
+copy and verified its hash. Corrected an initial temporary path-strip
+error and supplied the kernel-root layout required by the generator. The
+checkout’s YAML remained unchanged. |
+| 7 | Read the DPLL and mlx5 Kconfig entries and inspected the last 20
+commits under `drivers/dpll/`. |
+| 8 | Regenerated the userspace header, C source, RST, kernel source and
+header, and UAPI header. Compared outputs byte-for-byte. Compiled both
+parsers with AddressSanitizer. An initial test message omitted YNL’s
+buffer-capacity initialization. After correcting the fixture and
+asserting the encoded message lengths, all six parser cases passed with
+the results reported above. No live-hardware test was performed. |
+| 9 | Read the local stable rules and checked the six criteria against
+the diff, application test, generator output, and parser results. The
+separate hand-written driver guide still omits the attribute from its
+command table, as the reviewer observed. [Driver guide
+table](/home/sasha/linux-cve/Documentation/driver-api/dpll.rst:383) |
 
 **YES**
 
- sound/drivers/opl3/opl3_seq.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ Documentation/netlink/specs/dpll.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/drivers/opl3/opl3_seq.c b/sound/drivers/opl3/opl3_seq.c
-index d981c9067c217..99d53dd1a36ea 100644
---- a/sound/drivers/opl3/opl3_seq.c
-+++ b/sound/drivers/opl3/opl3_seq.c
-@@ -214,6 +214,11 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
- 
- 	spin_lock_init(&opl3->voice_lock);
- 
-+	/* Initialize the timer before an attached port can receive events. */
-+	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
-+	spin_lock_init(&opl3->sys_timer_lock);
-+	opl3->sys_timer_status = 0;
-+
- 	opl3->seq_client = -1;
- 
- 	/* allocate new client */
-@@ -232,11 +237,6 @@ static int snd_opl3_seq_probe(struct snd_seq_device *dev)
- 		return err;
- 	}
- 
--	/* setup system timer */
--	timer_setup(&opl3->tlist, snd_opl3_timer_func, 0);
--	spin_lock_init(&opl3->sys_timer_lock);
--	opl3->sys_timer_status = 0;
--
- #if IS_ENABLED(CONFIG_SND_SEQUENCER_OSS)
- 	snd_opl3_init_seq_oss(opl3, name);
- #endif
+diff --git a/Documentation/netlink/specs/dpll.yaml b/Documentation/netlink/specs/dpll.yaml
+index cdc8c7b456df8..64a45088c0273 100644
+--- a/Documentation/netlink/specs/dpll.yaml
++++ b/Documentation/netlink/specs/dpll.yaml
+@@ -632,6 +632,7 @@ operations:
+             - mode-supported
+             - lock-status
+             - lock-status-error
++            - clock-quality-level
+             - temp
+             - clock-id
+             - type
 -- 
 2.53.0
 
