@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875306;
-	b=B+gv0cGSmongaM6xI+vD2nktBg6EoCPmVTrkZ+uRIdxmrVla2cA08zExXvwKyVD1KU09
-	 Eshzu6gjB3sdIBUcy7xsoCTVoeAAOtCzJfVYBIlwSPo1ezytuN9Ry41ZmgLl2Hk/ktwOV
-	 zRniSL3sFFDgNSiw6qfWhjs2SYhyyXoMC01KziDn8Jlz+1LJJbFcITKxA7fa6JR85XgT7
-	 GykSvbx4GSeBJR0jb5KVce6aiq2yPNrL/zXqVMjjh4mi6AsRHdyVkKgO2NQw92AHT11yQ
-	 4Tk0wWD5uHJUgV0WhCN2bDOStS3QvmtaBwMtqnzI7gABGZc7tyq6UyPVUUy0fnauNYg==
+	t=1797875301;
+	b=ppKl6+5/x8jl4qvB/o1s3MHoUnt4OOMpg4Q7NVwDBbrPeV/VvwW7ZitPaI5p0sCG/5hW
+	 Xf9D3RH3mdyuqi3X/+Ec/c28M1yYQHX6E2jr/Ffb9v9bhm/OXj40pA74MUFmYSuol/63N
+	 DEeRweXG8Da7+RR5bjUgnye+AD2RQrlZTEQlOF07g0atx0mxhNy5RilZTWjQCHWX8v2Mv
+	 mD9HwcJgvBe++MvZCrPdDlrX+XRXO/+kgMiHqIX4JLQNXOge4v3axJ41z799j6KVTX45o
+	 kRqIDm1/4LYtq0Jj38+8MGssQhEOQ2B/4jqFtgn2tzEo5eZLhpXXfV9QKpyGQG4q80Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875301;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pFwVsfHUQ1uTO67BWtv58adgVCmanoU5pen8VBhIqR0=;
-	b=BKDmI2IaCHaFnDzYn+Uvqng7KtmGtj+rLf3dKcX3OU3Xld7jwLSutyYXJbKTmTAQF42v
-	 ZbMg3tz+WdytbaN75u94xIRzoRuHN1tSCDfCMK1EBMHEK6ctHU4NcCkEarn4Y3uIXj/v+
-	 mnM15Q7SI1X/M4z9K9is2U85z3ahWqn9TvUMMxLs7JQRRWrzOF4Adbft0M9j71MD8EGjk
-	 bx3wygOHorRhbfSL/YWccdkrtS7J4aRJAyfrGzlTk9NvqQ3+XJWwkW6uP3U8pGWbsWpbk
-	 JxKtnMzTjhvvHC8hPbHa4HZL82S2FAtNs5PEhiWyyWgt3qU+XlJfAGJ6fesW4USwilw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=XTSJSeI/vi790PzYwWfzun6jSLr+dxbQ3s2BFMNbxUU=;
+	b=DgpdK1OqAJvntNwDkv2TmozgK7L+J4p2LTRhBrkPiRZJjS6S/TYClmV1vFFAJ+c3TUrD
+	 xV/s8XqQwyVimsqTdlCHiWYjaZmQR6NzXAW9EUAETkwbrMu25zxw/ZnjQjiz6R/awOknr
+	 haAxo2yWjN++xspOWPZsjEKP+b3savZssn2RS02CeneQkMfAU+sD7l/O20VQSn5GeEot1
+	 5jNfzE/yJt54u1NSL7kmkfgX80zDXgovbMu0+cecj4JsRhPfwdWLNgzq5EiGX5/JDWdYY
+	 CWYp1O2OftabG7Dbnl87xOOF/tSqG4weAyNjBDN6AWMilzQ4LGv49sIeAsJWSmYphqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrtkPFev;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oz3vGPD1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C88619E498;
-	Mon, 21 Dec 2026 17:48:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0D660D56DD;
+	Mon, 21 Dec 2026 17:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QrtkPFev
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A45E61F000D9;
-	Mon, 21 Dec 2026 17:48:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oz3vGPD1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A451F000D9;
+	Mon, 21 Dec 2026 17:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875306;
-	bh=pFwVsfHUQ1uTO67BWtv58adgVCmanoU5pen8VBhIqR0=;
+	s=k20260515; t=1797875301;
+	bh=XTSJSeI/vi790PzYwWfzun6jSLr+dxbQ3s2BFMNbxUU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QrtkPFev1en52I7bshqMaDwkNv1SHiVV++8zDkOfhO/owmcpF9upHkcETLCnz7HbG
-	 Zz4ZjqCgTOxd+EUU29JTxe1qsMESJhHVf3J18tMyV37BTSrxVXnJ/XQdlL9mkp7p6u
-	 t4CAmN5Eu/0N5rKixpofZKpg84IJzqJPBEBGcooLV0RSdzKgAeRATXubQrQ+jIeASo
-	 eDs+GJL+xG6HUpCY3p2t2YFH4fEMOAdiNceTovI3m4Zk4RGXbxSgEQ+AgtTwgfLnG/
-	 nKANilclN5U7lhgAUoGDr6EXEYUsAGDcjdw9yIxQexPc0gq+uHq4ZHL9G0jjJRaqxX
-	 BXtEpOqY7xDUw==
+	b=oz3vGPD1cB6LJIWdoRlo3imiMbBwmhQ5FhGfTUqzy4U47nXKkDQXyZN8qhE3qMckQ
+	 nQ78xF0TB/OwCmXAE5nrSpY47Eh7LDSycM59WdlVlUjc98KQPw8T6q03cNzDWllt/F
+	 8OI1q5sQ/tMjn5An5BC5lG4e5wf7+e0sWC9zq49L2Tf0/NCRyV4XMSHb3yfbRp/0PN
+	 3yXWIAih/R70tAO2KoFas6PKDhvkdktfg7s7rmmKagm473XGMTm01CHhaAHwIePDDF
+	 u+JOXeJzabCFPwMFh4wDqbfrYe3y+UOUx4aUVDVkH1srdHGgb3zhVUSs3k7ApZ431N
+	 GNPioUB7wxaFQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Manish Dharanenthiran <manish.dharanenthiran@oss.qualcomm.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: =?UTF-8?q?Alen=20Ti=C5=A1ljar?= <alen.tisljar@gmail.com>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: Guard FILS discovery and unsolicited broadcast probe response
-Date: Mon, 21 Dec 2026 12:07:42 -0500
-Message-ID: <20261221171316.1184659-1147-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] ASoC: amd: yc: Add DMI quirk for HP 255R G10 (board 8D22)
+Date: Mon, 21 Dec 2026 12:07:39 -0500
+Message-ID: <20261221171316.1184659-1144-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,351 +67,325 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Manish Dharanenthiran <manish.dharanenthiran@oss.qualcomm.com>
+From: Alen Tišljar <alen.tisljar@gmail.com>
 
-[ Upstream commit bded6f5803dcb83b7ba2153bf9f83535c4066f73 ]
+[ Upstream commit b4378764a58960a016a42506992eac86d4d4eaf9 ]
 
-According to IEEE Std 802.11-2024, subclause 11.45.2.1 FILS Discovery
-frame transmission, only a transmitting BSS shall transmit a FILS
-Discovery frame. Currently, BSS_CHANGED_FILS_DISCOVERY is set
-unconditionally for all the BSSs. Hence, add a check to allow setting
-the FILS Discovery flag only for a transmitting BSS.
+The HP 255R 15.6 inch G10 Notebook PC (board 8D22, Ryzen 7 7735U)
+has an internal DMIC connected to the ACP6x. Without a quirk entry
+the acp6x machine driver doesn't register a card and the internal
+microphone doesn't work.
 
-Similarly, IEEE Std 802.11-2024, subclause 26.17.2.3.2 AP behavior for
-fast passive scanning, mentions that unsolicited broadcast probe
-response frame shall be transmitted only by a transmitting BSS. Hence,
-add a check to allow setting the BSS_CHANGED_UNSOL_BCAST_PROBE_RESP only
-for a transmitting BSS.
+Add a DMI entry for the board to enable it.
 
-Currently in user-space there is no restriction on sending this for
-non-transmitting BSS, thus it may send these for those BSSs as well.
-While this is not a valid configuration, returning an error here could
-be fatal because failing 'start_ap' or 'update_ap' operation would result
-in failure of bringing up those BSSs. Thus, to maintain the compatibility
-with existing user-space, ignore the config for non-transmitting BSS silently.
-
-Signed-off-by: Manish Dharanenthiran <manish.dharanenthiran@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261001-fils-v3-1-55c5628f9d1d@oss.qualcomm.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Alen Tišljar <alen.tisljar@gmail.com>
+Reviewed-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+Link: https://patch.msgid.link/20261124182329.20428-1-alen.tisljar@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bded6f5803dc` to the checked-out v7.3.6 tree.** This tree
-accepts discovery-frame settings for a nontransmitting BSS, and its
-ath11k driver can pass the resulting template and interval to firmware
-for that BSS. The maintainer confirmed that hostapd sends these
-settings. The patch corrects the driver configuration while allowing the
-AP operation to succeed. Both hunks apply cleanly, the patched file
-compiles, and focused tests passed. [Maintainer’s
-review](https://lore.kernel.org/linux-wireless/a1a5fa095dabb37ef67137bf1
-fb3ce2eb7e8d84e.camel@sipsolutions.net/) · [ath11k firmware
-configuration](/home/sasha/linux-
-cve/drivers/net/wireless/ath/ath11k/mac.c:3319)
+The HP 255R G10 board 8D22 quirk belongs in this 7.3.6 tree. It is a
+seven-line DMI match in the existing Yellow Carp machine driver, and
+without it that laptop’s internal microphone never comes up.
 
-## Verification
+## Phase 1: Commit message forensics
 
-### Phase 1 — Commit message
+**Step 1.1:** Record: [ASoC: amd: yc] [Add] [DMI quirk so the HP 255R
+G10, board 8D22, gets an ACP6x DMIC card].
 
-- **1.1 Record:** `git show` identified the subsystem as `wifi:
-  mac80211` and the action as “Guard.” The stated intent is to restrict
-  FILS Discovery and unsolicited broadcast Probe Response configuration
-  to a transmitting BSS.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Manish
-  Dharanenthiran <manish.dharanenthiran@oss.qualcomm.com>`, the `Link`
-  to the v3 submission, and `Signed-off-by: Johannes Berg
-  <johannes.berg@intel.com>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Linked subm
-  ission](https://patch.msgid.link/20261001-fils-v3-1-
-  55c5628f9d1d@oss.qualcomm.com)
-- **1.3 Record:** The author cites IEEE 802.11-2024 clauses 11.45.2.1
-  and 26.17.2.3.2. The reported defect is that mac80211 accepts updates
-  without checking the BSS role. The AP-start failure described in the
-  message is the consequence of *returning an error* to existing
-  userspace. The author did not report an existing outage, crash, packet
-  capture, or affected kernel version. [Original
-  submission](https://lore.kernel.org/linux-
-  wireless/20261001-fils-v3-1-55c5628f9d1d@oss.qualcomm.com/)
-- **1.4 Record:** This is an explicit correctness fix. The two guards
-  change which settings reach a driver.
+**Step 1.2:** Record:
+- Author Signed-off-by: Alen Tišljar \<alen.tisljar@gmail.com\>
+- Reviewed-by: Vijendar Mukunda \<Vijendar.Mukunda@amd.com\> (AMD ACP
+  machine-driver author)
+- Link:
+  https://patch.msgid.link/20261124182329.20428-1-alen.tisljar@gmail.com
+- Signed-off-by: Mark Brown \<broonie@kernel.org\>
+- No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable tag.
+  Absence of Fixes:/Cc: stable is expected for this review.
 
-### Phase 2 — Diff
+**Step 1.3:** Record: On the HP 255R 15.6 inch G10 (board 8D22, Ryzen 7
+7735U) the internal digital mic is wired to ACP6x. With no matching
+quirk, `acp6x_probe()` leaves the card unset and returns `-ENODEV`, so
+the internal microphone does not work. The change adds a board-name
+match that points at the existing `acp6x_card`. No kernel version range
+is named in the message.
 
-- **2.1 Record:** `git show --numstat` reports one file,
-  `net/mac80211/cfg.c`, with 18 insertions and 2 deletions. Sixteen
-  added lines are comments. The two executable changes extend existing
-  early-return conditions. [FILS helper](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:1136) · [Probe-response
-  helper](/home/sasha/linux-cve/net/mac80211/cfg.c:1172)
-- **2.2 Record:** In `ieee80211_set_fils_discovery()`, an update
-  previously wrote the minimum and maximum intervals, replaced or
-  cleared the template, and set `BSS_CHANGED_FILS_DISCOVERY`. In
-  `ieee80211_set_unsol_bcast_probe_resp()`, it wrote the probe-response
-  interval, replaced or cleared its template, and set
-  `BSS_CHANGED_UNSOL_BCAST_PROBE_RESP`. With the patch, each helper
-  returns success before any of those operations when
-  `link_conf->nontransmitted` is set.
-- **2.3 Record:** The bug is a missing BSS-role check on the normal
-  configuration path. The existing `params->update` check tells the
-  helper whether userspace supplied an update. It cannot establish
-  whether that update belongs on this BSS.
-- **2.4 Record:** The guard uses an existing per-link field. AP start
-  assigns the role before calling either helper, and AP stop clears the
-  templates, intervals, and role. The patch adds no lock, allocation,
-  error return, or interface. These facts support a low regression-risk
-  assessment. [Role assignment](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:165) · [AP start](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:1824) · [AP stop](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:2086)
+**Step 1.4:** Record: This is a hardware quirk, not a disguised cleanup.
+The subject’s “Add” is the usual wording for a DMI enablement entry.
 
-### Phase 3 — Git history
+## Phase 2: Diff analysis
 
-- **3.1 Record:** Targeted `git blame`, `git show`, and release-tag
-  ancestry checks date the two discovery helpers to `295b02c4be74` and
-  `632189a0180f` in v5.10. Commit `171964252189` added mac80211’s
-  nontransmitting AP role in v5.16. I checked the v5.16 source directly:
-  AP start could set both discovery flags from the requested intervals
-  without checking that role. That dates the combination underlying this
-  bug. The current `params->update` checks came later in `3b1c256eb4ae`.
-- **3.2 Record:** There is no `Fixes` target to follow. `git merge-base
-  --is-ancestor` confirmed that the feature and role-introduction
-  commits are ancestors of local `HEAD`.
-- **3.3 Record:** The path-limited file history showed related fixes for
-  template allocation failures (`286e52a799fa`, `1d067abcd370`) and AP-
-  stop interval cleanup (`607844761454`). They address different paths.
-  The candidate is a standalone patch.
-- **3.4 Record:** Author-filtered history showed prior ath12k
-  contributions by Manish Dharanenthiran, including `784f7dabf5d3` and
-  `aecb569d7fb6`. The candidate was his only `net/mac80211` commit found
-  through the candidate revision. `MAINTAINERS` identifies Johannes Berg
-  as the mac80211 maintainer. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:15661)
-- **3.5 Record:** Searches of the helper and flag history, followed by
-  inspection of their local declarations and callers, found every
-  required field and function in this checkout. The clean application
-  and compilation in phase 6 confirm that no prerequisite backport is
-  needed.
+**Step 2.1:** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/−0. One new
+element in `yc_acp_quirk_table[]`. Single-file, surgical.
 
-### Phase 4 — Mailing-list evidence
+**Step 2.2:** Record: Before, the table jumps from HP board `8A22` to HP
+board `8A3E`. After, a new entry between them matches `DMI_BOARD_VENDOR`
+`"HP"` and `DMI_BOARD_NAME` `"8D22"` and sets `.driver_data =
+&acp6x_card`. The affected path is platform probe of `acp_yc_mach`, when
+`dmi_first_match()` walks the table.
 
-- **4.1 Record:** `b4 dig -c bded6f5803dc` matched v3 by exact patch ID.
-  `b4 dig -a` found v1 on August 20, v2 on September 18, and v3 on
-  October 1, 2026. I read all three threads. Berg initially asked why
-  the kernel should accept the request. After the author explained the
-  compatibility issue, Berg asked for that rationale in the patch and
-  specifically identified hostapd as sending the erroneous settings. The
-  revisions clarified the comments and commit message. V3 was the latest
-  match. [V1 discussion](https://lore.kernel.org/linux-
-  wireless/20260820-fils-v1-1-56df490f5bb6@oss.qualcomm.com/) · [V2
-  discussion](https://lore.kernel.org/linux-
-  wireless/20260918-fils-v2-1-44e41f714f18@oss.qualcomm.com/) · [V3
-  submission](https://lore.kernel.org/linux-
-  wireless/20261001-fils-v3-1-55c5628f9d1d@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` identified Berg and `linux-
-  wireless@vger.kernel.org` among the recipients. His replies establish
-  direct review independently of his sign-off.
-- **4.3 Record:** The commit link leads to the patch. The archive search
-  found the hostapd discussion but no separate incident report,
-  affected-user count, or hardware test result. [Author’s compatibility
-  explanation](https://lore.kernel.org/linux-
-  wireless/ff91a2e3-fd29-46b8-ba63-7cfe0f8c8e26@oss.qualcomm.com/)
-- **4.4 Record:** Each revision was a single patch. The author mentioned
-  planned hostap changes. The kernel fix works with existing hostapd and
-  has no dependency on that work.
-- **4.5 Record:** Stable-list searches by subject and by the BSS-role
-  and discovery terms found no candidate-specific nomination, objection,
-  or reason to withhold the fix. Direct lore web fetches failed, but
-  `b4` retrieved the original messages and replies. I could not
-  independently verify the full IEEE clause text, so the clause
-  attribution above is to the submission.
+**Step 2.3:** Record: [Hardware quirk] The machine driver only registers
+the DMIC card when ACPI says the mic is connected or a DMI entry
+matches. Board 8D22 matches neither the existing HP board-name rows nor
+the older product-name row (that row requires board vendor `"Hewlett-
+Packard"`). `dmi_matches()` requires every slot to match, and it uses
+`strstr`. `"HP"` and `"Hewlett-Packard"` do not contain each other, so
+the September product-name entry does not cover a board whose vendor
+string is `"HP"`. The new row uses the same vendor string as the other
+HP board entries already in this file (20 of them on the v7.3.6 tag).
 
-### Phase 5 — Code semantics and reachability
+**Step 2.4:** Record: The fix is the same pattern as the surrounding
+entries, reviewed by the driver author and applied by the ASoC
+maintainer. It does not change other boards. A machine that already got
+`acp6x_card` from ACPI is assigned the same pointer again. Regression
+risk is limited to systems whose board vendor contains `"HP"` and whose
+board name contains `"8D22"`.
 
-- **5.1 Record:** Semcode was unavailable. I used the diff, `git grep`,
-  and direct source inspection to identify both setters and their
-  callers.
-- **5.2 Record:** Both setters are called by `ieee80211_start_ap()` and
-  `ieee80211_change_beacon()`. The probe-response setter also has
-  callers in `__ieee80211_channel_switch()` and
-  `ieee80211_color_change()`. The latter already rejects a
-  nontransmitting BSS before reaching the setter. These are
-  configuration operations. [AP start](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:1905) · [Beacon update](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:1998) · [Channel switch](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:4793) · [Color change](/home/sasha/linux-
-  cve/net/mac80211/cfg.c:5774)
-- **5.3 Record:** The setters call `kzalloc()` and `memcpy()` for a
-  supplied template, publish or clear the RCU pointer, and retire the
-  old template with `kfree_rcu()`. The guards precede all of this work
-  and the change-bit assignment.
-- **5.4 Record:** I traced `NL80211_CMD_START_AP` and
-  `NL80211_CMD_SET_BEACON` through attribute parsing, the cfg80211
-  callbacks, the setters, and `ieee80211_link_info_change_notify()` to
-  the driver. In ath11k, either change bit invokes
-  `ath11k_mac_fils_discovery()`. Given a nonzero interval and a valid
-  template, it can upload the template and issue `WMI_ENABLE_FILS_CMDID`
-  using that virtual device’s ID. This verifies a concrete firmware-
-  command path. Actual transmission over the air remains unverified.
-  [nl80211 parsers](/home/sasha/linux-cve/net/wireless/nl80211.c:6895) ·
-  [Driver dispatch](/home/sasha/linux-cve/net/mac80211/driver-ops.c:493)
-  · [ath11k flag handling](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath11k/mac.c:3863) · [WMI
-  command](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath11k/wmi.c:4063)
-- **5.5 Record:** The mt7915 and mt7996 discovery-offload functions
-  already skip nontransmitting BSSes. That limits the benefit on those
-  drivers and corroborates the intended behavior. [mt7915
-  guard](/home/sasha/linux-
-  cve/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c:1994) · [mt7996
-  guard](/home/sasha/linux-
-  cve/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c:3290)
+## Phase 3: Git history
 
-### Phase 6 — Local applicability and tests
+**Step 3.1:** Record: The insertion site is the HP board-name block.
+Neighbor `8A22` comes from `205efd4619b860` (2023-03-17, Ge-org
+Brohammer) and `8A3E` from `d1cf5d30b43f1a` (2023-09-02, Shubh). The
+Yellow Carp machine driver itself is `fa991481b8b22` (2021-10-18). That
+history is in this tree. `8D22` is absent from tag v7.3.6.
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138ed`. The Makefile independently reports 7.3.6. Both local
-  setters still test only `!params->update`. [Local
-  version](/home/sasha/linux-cve/Makefile:2) · [First
-  guard](/home/sasha/linux-cve/net/mac80211/cfg.c:1145) · [Second
-  guard](/home/sasha/linux-cve/net/mac80211/cfg.c:1180)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
-  a 17-line offset and no edits. I applied the exact patch to a
-  temporary copy of the local file and compiled it to `cfg.o` against
-  this checkout. I also ran the actual extracted helper bodies through
-  16 cases before and 16 after the patch, varying helper, BSS role,
-  update bit, and template presence. All assertions passed for return
-  values, change flags, intervals, template state, and allocation/free
-  behavior. The harness used allocation and RCU stubs. The kernel object
-  was compiled but not booted.
-- **6.3 Record:** The path-limited history search and direct inspection
-  found no equivalent guard in local mac80211. The existing AP-stop
-  cleanup and driver-specific guards do not cover the ath11k
-  configuration path. A final `git diff` confirmed that the checkout’s
-  `cfg.c` was unchanged.
+**Step 3.2:** Record: No Fixes: tag. Nothing to follow. The missing
+behavior is “no table entry,” not a single buggy commit.
 
-### Phase 7 — Subsystem
+**Step 3.3:** Record: The file is a long series of one-entry DMI quirks.
+Relevant prior entry already in v7.3.6: `00aef6b609bf2` (“ASoC: amd: yc:
+Add DMI entry for HP 255R G10 laptop”), which matches vendor `"Hewlett-
+Packard"` plus product name `"HP 255R 15.6 inch G10 Notebook PC"`. This
+patch is a separate match key, not a second copy of that row. `8D22`
+appears once. Standalone: not “patch X/Y”.
 
-- **7.1 Record:** **IMPORTANT** — mac80211 AP configuration is shared by
-  wireless drivers using mac80211. The affected behavior is specific to
-  multiple-BSSID AP operation with a supported discovery feature.
-  [mac80211 build configuration](/home/sasha/linux-
-  cve/net/mac80211/Kconfig:2)
-- **7.2 Record:** `git log -20 -- net/mac80211` showed active
-  development, including beacon, channel, and AP fixes. The historical
-  source inspection in phase 3 establishes that this particular defect
-  is longstanding.
+**Step 3.4:** Record: Alen Tišljar has this one commit under
+`sound/soc/amd/yc/`. Vijendar Mukunda wrote the driver (`fa991481b8b22`,
+`a80d7edadfa16`) and gave Reviewed-by. Mark Brown applied it.
 
-### Phase 8 — Impact and risk
+**Step 3.5:** Record: The hunk only needs `yc_acp_quirk_table`,
+`acp6x_card`, and `DMI_MATCH`, all present on v7.3.6. It does not depend
+on `c1418abd81f5a` (“Fall back to DMI quirk table when _WOV returns 0”),
+which is not in the v7.3.6 tag. On v7.3.6, `_WOV` read failure still
+reaches the table; `_WOV == 0` still returns `-ENODEV` before the table.
+The new row is effective on the same path the existing HP board-name
+quirks already use. If this laptop’s BIOS returns `_WOV = 0`, the mic
+stays off until that fallback is also present. The ACPI value for this
+board was not in the patch mail, so that specific path is unverified.
+The entry itself still applies and is correct for the path this tree
+already implements.
 
-- **8.1 Record:** The affected population is operators of mac80211 APs
-  with a nontransmitting BSS and FILS Discovery or unsolicited broadcast
-  Probe Response support. For example, ath11k advertises both discovery
-  features on 6 GHz-capable radios and exposes multiple-BSSID
-  capability. [ath11k capability registration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath11k/mac.c:10623)
-- **8.2 Record:** An AP manager supplies the relevant update for a
-  nontransmitting profile. The path is configuration-dependent and
-  deterministic. The nl80211 operations require `CAP_NET_ADMIN` in the
-  relevant namespace. Deployment frequency is unverified. [nl80211
-  command permissions](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:19893) · [Capability
-  enforcement](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-- **8.3 Record:** **MEDIUM** severity. The verified failure is that the
-  kernel accepts inappropriate per-BSS discovery state and can issue the
-  corresponding firmware command. I found no evidence of a crash,
-  security impact, client connectivity failure, or on-air transmission
-  attributable to this bug.
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  prevents a concrete driver misconfiguration from a documented
-  userspace behavior. The tested change affects only updates for the
-  nontransmitting role and preserves the successful return that existing
-  AP managers depend on.
+## Phase 4: Mailing list
 
-### Phase 9 — Stable rules and decision
+**Step 4.1:** Record: `b4 dig` found a single revision, v1,
+https://patch.msgid.link/20261124182329.20428-1-alen.tisljar@gmail.com
+(2026-11-24). Vijendar Mukunda replied Reviewed-by on 2026-11-25 with no
+changes requested. Mark Brown applied it on 2026-11-26 to
+`broonie/sound.git for-7.4` as `b4378764a589`. No NAK. No reviewer added
+Cc: stable. The applied diff matches v1.
 
-**9.1 Record:** The strongest evidence for backporting is the
-combination of a confirmed hostapd behavior, a reachable ath11k
-firmware-command path, and a two-condition fix that applies and builds
-locally. The limiting evidence is that some drivers already guard the
-operation and no hardware incident was documented. The decision does not
-depend on an assumed firmware response or client failure.
+**Step 4.2:** Record: Original recipients included Vijendar Mukunda,
+Mark Brown, Mario Limonciello, Venkata Prasad Potturu, Liam Girdwood,
+Jaroslav Kysela, Takashi Iwai, linux-sound, and alsa-devel.
 
-**9.2 Record:** I checked the candidate against the local stable rules,
-which include concrete functional defects among eligible fixes. [Stable
-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7)
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The report
+is the author’s description of a dead internal mic on this laptop.
+v7.3.6 was tagged 2026-11-23, the day before the patch was sent, so it
+missed that release.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Role established before use,
-patched object compiled, focused before-and-after tests passed. |
-| Fixes a real bug affecting users | PASS | Hostapd supplies the
-settings, and local mac80211 passes them toward drivers for the wrong
-BSS role. |
-| Important issue | PASS | Medium-severity AP configuration defect with
-a verified path to firmware programming. |
-| Small and contained | PASS | One file, two changed conditions, 18
-insertions and 2 deletions including comments. |
-| No new feature or API | PASS | Uses an existing role field and the
-existing success return. |
-| Applies to the local tree | PASS | Both hunks applied without
-modification to v7.3.6. |
+**Step 4.4:** Record: One-patch series. No companion patches required
+for the table entry.
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-functional bug fix.
+**Step 4.5:** Record: lore.kernel.org/stable search returned HTTP 403.
+No stable-list discussion was retrieved.
 
-**9.4 Record:** Backport the commit as written to this checkout.
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: Modified function is the data table
+`yc_acp_quirk_table`. The consumer is `acp6x_probe()`.
+
+**Step 5.2:** Record: `acp6x_probe` is bound with
+`module_platform_driver` to platform device name `acp_yc_mach`.
+`snd_acp6x_probe()` in `sound/soc/amd/yc/pci-acp6x.c` registers that
+device when the ACP pin config is the PDM/DMIC case (the `default` arm,
+after the non-PDM modes). PCI ID is `ACP_DEVICE_ID` `0x15E2` (“Yellow
+Carp device check”). This runs at driver probe, not from a syscall hot
+path. Config is `SND_SOC_AMD_YC_MACH`, which depends on
+`SND_SOC_AMD_ACP6x && ACPI` and `X86 && PCI`.
+
+**Step 5.3:** Record: On a match, probe stores `&acp6x_card`, then
+`devm_snd_soc_register_card()`. With no match and no ACPI DMIC flag, it
+returns `-ENODEV` and registers nothing. That is the failure the commit
+describes.
+
+**Step 5.4:** Record: Reachable on boot for Yellow Carp machines in PDM
+mode when the machine driver is built. The author’s report that the
+acp6x machine driver is what fails to register the card means this
+driver is already binding on that laptop.
+
+**Step 5.5:** Record: The file is a list of the same two-field DMI
+pattern. No second `8D22` entry exists. The older 255R product-name row
+stays as a different vendor match.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: Checkout is `v7.3.6-9106-gd1461b6bd0c5b`, Makefile
+`7.3.6`, branch `autosel`. Tag v7.3.6 does not contain `8D22`. It does
+contain `sound/soc/amd/yc/acp6x-mach.c`, `acp6x_card`, and the HP `8A22`
+/ `8A3E` pair the hunk sits between. The driver has been in this lineage
+since 2021.
+
+**Step 6.2:** Record: Clean apply. On v7.3.6 the `8A22` block is
+immediately followed by the `8A3E` block, which is the patch context. No
+rework needed.
+
+**Step 6.3:** Record: No earlier `8D22` fix. The product-name 255R entry
+is already in v7.3.6 and matches a different board-vendor string, so it
+does not replace this row.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: [sound/soc/amd/yc, ASoC AMD Yellow Carp]
+[PERIPHERAL: one x86 laptop family, but a shipping HP notebook and a
+driver distros build as a module].
+
+**Step 7.2:** Record: The quirk table is actively extended (many DMI-
+only commits on this file). The match mechanism itself has been stable
+for years.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific and DMI-specific. Users of the HP
+255R G10 board 8D22 with `CONFIG_SND_SOC_AMD_YC_MACH`.
+
+**Step 8.2:** Record: Trigger is driver probe on that board. Every boot
+on that hardware. Not an unprivileged-user attack surface.
+
+**Step 8.3:** Record: Internal microphone does not exist to userspace
+(`-ENODEV`, no card). Severity is a real device failure, not a crash or
+data corruption. This is the hardware-quirk class stable already carries
+for this driver.
+
+**Step 8.4:** Record: Benefit is high for owners of this laptop (mic
+works). Risk is very low: 7 lines, existing card object, one board id,
+same pattern as the HP rows already in v7.3.6. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real missing onboard mic; tiny obvious patch; AMD
+driver author reviewed it; ASoC maintainer applied it; identical
+precedent already in this tree; context matches v7.3.6; the older 255R
+product-name row does not match vendor `"HP"`.
+
+Against: not a crash or security bug; only one laptop board; if that
+BIOS returns `_WOV = 0`, v7.3.6 ignores the DMI table until the separate
+fallback commit is present. That fallback is not in the v7.3.6 tag. The
+new row does not need it to compile, and it works on the `_WOV` failure
+path this tree already has.
+
+Unresolved: no `dmidecode` in the thread, so the exact vendor string and
+`_WOV` value are the author’s report rather than an attached dump.
+Stable-list search could not be fetched (HTTP 403).
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Same structure as neighboring
+   entries; Reviewed-by from the driver author; applied by Mark Brown
+   with no revisions.
+2. Fixes a real bug that affects users? PASS. Internal mic does not work
+   on this laptop without a matching quirk.
+3. Important issue? PASS as a hardware quirk: the onboard mic is dead.
+   Not a panic or corruption bug.
+4. Small and contained? PASS. +7 lines, one file, one table row.
+5. No new features or APIs? PASS. No new ABI, module parameter, or card
+   type. Reuses `acp6x_card`.
+6. Can apply to the local tree? PASS. v7.3.6 has the surrounding `8A22`
+   / `8A3E` context and `acp6x_card`, and does not already have `8D22`.
+
+**Step 9.3:** Record: Hardware quirk / DMI workaround for an existing
+driver. This is an explicit stable exception.
+
+**Step 9.4:** Backport it. v7.3.6 already has the Yellow Carp DMIC
+driver and the HP board-name quirk table; this laptop’s board id is
+simply missing, and the older product-name row matches a different
+vendor string. The change is seven lines and only affects board 8D22.
+
+Verification:
+- [Phase 1] Parsed subject and tags from `git log -1 --format=fuller
+  be09340a9fc09`: Reviewed-by Vijendar Mukunda, Link to msgid
+  `20261124182329.20428-1`, Mark Brown Signed-off-by. No Fixes:,
+  Reported-by:, or Cc: stable.
+- [Phase 2] `git show be09340a9fc09`: +7 in `yc_acp_quirk_table`, vendor
+  `"HP"`, board `"8D22"`, `.driver_data = &acp6x_card`.
+- [Phase 2] Read `acp6x_probe()` in the tree and at tag v7.3.6: no DMI
+  match and no ACPI DMIC flag returns `-ENODEV`. v7.3.6 returns
+  `-ENODEV` immediately when `_WOV` evaluates to 0; read failure still
+  reaches `dmi_first_match()`.
+- [Phase 2] Read `dmi_matches()` in `drivers/firmware/dmi_scan.c`: every
+  slot must match; non-exact slots use `strstr`. `"HP"` is not a
+  substring of `"Hewlett-Packard"`.
+- [Phase 3] `git blame -L 756,775 sound/soc/amd/yc/acp6x-mach.c`:
+  neighbors from 2023; `8D22` lines from `be09340a9fc09`.
+- [Phase 3] `git log --follow --diff-filter=A`: driver added in
+  `fa991481b8b22` (2021-10-18). `git merge-base --is-ancestor
+  fa991481b8b22 v7.3.6` succeeded.
+- [Phase 3] `git show 00aef6b609bf2`: prior 255R entry uses vendor
+  `"Hewlett-Packard"` and a product name. `git merge-base --is-ancestor
+  00aef6b609bf2 v7.3.6` succeeded. `git grep 8D22 v7.3.6` found nothing.
+- [Phase 3] `git merge-base --is-ancestor c1418abd81f5a v7.3.6` failed.
+  That `_WOV == 0` fallback is not in the 7.3.6 tag. Quirk hunk does not
+  touch `acp6x_probe()`.
+- [Phase 4] `b4 dig -c be09340a9fc09`, `-w`, and `-a`: one revision;
+  lore URL above; maintainer and alsa lists were on the mail. Mbox
+  `/tmp/hp8d22.mbox`: Reviewed-by with no edits; Mark Brown applied it
+  to for-7.4.
+- [Phase 4] WebFetch of lore.kernel.org/stable returned HTTP 403.
+  UNVERIFIED: stable-list discussion.
+- [Phase 5] `pci-acp6x.c` registers platform device `acp_yc_mach` from
+  `snd_acp6x_probe()` for PDM pin configs. PCI id `0x15E2` in `acp6x.h`.
+  Kconfig `SND_SOC_AMD_YC_MACH` depends on ACP6x, ACPI, X86, PCI.
+- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `VERSION=7 PATCHLEVEL=3 SUBLEVEL=6`. Tag date 2026-11-23. v7.3.6
+  source shows `8A22` immediately followed by `8A3E`. `acp6x_card` is at
+  line 40 of that tag’s file.
+- [Phase 6] `git grep 255R v7.3.6` shows only the Hewlett-Packard
+  product-name row.
+- [Phase 8] Failure mode verified in probe: missing match returns
+  `-ENODEV` and does not call `devm_snd_soc_register_card()`.
+  UNVERIFIED: this unit’s raw DMI strings and `_WOV` return value (not
+  attached to the mail).
 
 **YES**
 
- net/mac80211/cfg.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index 50b1ab7cf3842..070c421a41974 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -1158,7 +1158,15 @@ static int ieee80211_set_fils_discovery(struct ieee80211_sub_if_data *sdata,
- 	struct fils_discovery_data *new, *old = NULL;
- 	struct ieee80211_fils_discovery *fd;
- 
--	if (!params->update)
-+	/*
-+	 * This configuration is only applicable to transmitting BSSes.
-+	 *
-+	 * Current user-space version may also set this for non-transmitting
-+	 * BSSes. While this is not a valid configuration, to maintain the
-+	 * compatibility with the existing user-space ignore the configuration
-+	 * for non-transmitting BSS silently.
-+	 */
-+	if (!params->update || link_conf->nontransmitted)
- 		return 0;
- 
- 	fd = &link_conf->fils_discovery;
-@@ -1193,7 +1201,15 @@ ieee80211_set_unsol_bcast_probe_resp(struct ieee80211_sub_if_data *sdata,
- {
- 	struct unsol_bcast_probe_resp_data *new, *old = NULL;
- 
--	if (!params->update)
-+	/*
-+	 * This configuration is only applicable to transmitting BSSes.
-+	 *
-+	 * Current user-space version may also set this for non-transmitting
-+	 * BSSes. While this is not a valid configuration, to maintain the
-+	 * compatibility with the existing user-space ignore the configuration
-+	 * for non-transmitting BSS silently.
-+	 */
-+	if (!params->update || link_conf->nontransmitted)
- 		return 0;
- 
- 	link_conf->unsol_bcast_probe_resp_interval = params->interval;
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 2fc16cc62cb8a..5325ecd0515db 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -745,6 +745,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "8A22"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8D22"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
