@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875045;
-	b=QeoCOR7lXqIkzeM4rCxSHTFPgH7WXxyh5r6YOrifHd2MfxUP426Ukpw+YDQi/fZ/Duck
-	 RDSlcy48Ebdhpeg+qYHviEkeAxoPd/zXXZMKkPElhrBub6yC1Dk5RlId7tQZhoj2vTwjG
-	 ZMioHxxJjMkLSyY6S6zPwGAgRO/P7pubQ3ibM/BZRqWgw0PPNkEMBAR9W84bjLErqxY2k
-	 aQz4uXkXcW4HFtKxJPozDuNmMO5hv5+EGfi6pG7ZLo5DXULkS2b5rMcS2goxiDdiY5gG5
-	 7PXHp5anfADNxyfVGsr3/DnWSxsoyi4PP56qGlK2goSRpqI5651ipCPqI92WeYBE3qQ==
+	t=1797875051;
+	b=tv0lUwTVk7egNfX4nKgAgs+0lZmmJ9+S4H15HT8KwqALlU2pc1w1edDNY8nxnQn3tI9/
+	 B9TuGRQJE3UCebAiJM10ydP7mx59DiJrs5w+KAu01fufW4xJ4FwP85ecezgoXMsbTYw2Y
+	 +1dQQ8qb61Uc+xPPoI30WwkLUYhMdvuDNn6PDcrOaU2nQT72n6sCvEG74pjU0apIWi4nb
+	 P8vs1Y6wHibslKzc6eCv8ysQDHtEiQU8OnJL0Qpbz/aTAwbFoFQb7R1eWIRZOFuCZcznQ
+	 MC6jmj0QDI87G3SRRG4j5IG39zrWNTwh7boaz423B4iR6n4O/EdB65FoS+cNEVPcrVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875051;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7J7lUVDOlGRC9HFCW8uqgwKKjLplhGLigvGqgJn6mjw=;
-	b=mq/jKynw9Dmu1vXY31vpCw4aHb0dwDDRt5CjlM8jKkne/Urc1cGmuNtsODNaIns6Tspp
-	 baIAE2vhjqMpl6v0vX7775+A0gCkCMZ8/WwfClPujFfdlUzc/HoxTA65LVjP+UUsmQuwz
-	 eaa4z/XSZax5gtwa+TVGboGiIO29ezRreDxhiirZtaLDNa2oQ6HemCMDAnI/+F2MfcPCb
-	 KiROtT+tD4+IMJQ09gDNmtLQXpH3EWdDe51s7HGNswfrqi7VMlla9VOPwrhyjRTg5Lk77
-	 ybVrNxjHUDwRpLFSxSro0erp0cGKpcuHguHof2I/OdqIIAgs5Y8xtSodqNhrQqMbLgw==
+	bh=cq70QVwfigKYuJbfYfmWkQWpS0ZNbg+8hYhnuPGKyRk=;
+	b=XpPPVdwtty2GF/ikMkRyNoXtgN1MpybktC1juGgN65T5vDN0SKMT5q4efsGi5gEfxajv
+	 3Cv8bBphQdFU1IQX78xGt/BGXPq31D/BILkhzJiEFC+GM6FVbv5i96XiM+sMqDTLl1cYg
+	 CdZd2Kq0/Sqb6yVX45QOsBoqwp/YPvAQ1JdQDcejXQqJjKEoyOm7sf85EXggTUbAL/3Nn
+	 3aI4ep1o8Y/Dv2Eh6L42E1aW/szsXxOxXJilXfq5iOClHgVccYsID/LBjcmWbVMKG8kuT
+	 p0oZ1g/MtD4DsBoXN2QYHvWv0mluoJWmm15q0NCleAJ/CBoXmT1QxIG5aC57BWOwMdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf4juVXE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3SZO0iy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC4060C9801;
-	Mon, 21 Dec 2026 17:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D151560C9C6D;
+	Mon, 21 Dec 2026 17:44:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mf4juVXE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E07681F000DA;
-	Mon, 21 Dec 2026 17:44:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3SZO0iy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959A51F000DE;
+	Mon, 21 Dec 2026 17:44:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875045;
-	bh=7J7lUVDOlGRC9HFCW8uqgwKKjLplhGLigvGqgJn6mjw=;
+	s=k20260515; t=1797875051;
+	bh=cq70QVwfigKYuJbfYfmWkQWpS0ZNbg+8hYhnuPGKyRk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mf4juVXEcAneA2MEKWZhR7wtKxWnpwPRyubsl9oZ+rUwTNpb3iEZaZdCF80d+4+Os
-	 hQtHDevqN2IXmDCWMmXyU6r9NJx/IeCd00nMbnOhsUm3xUJXA8dBiw27+/6uw63Kxj
-	 izwHotIb2WLinyIWf7GfCxK5M04DzhXeCO0ZPFmD2o3/6T/0bfjBPh0pivK8U/0scB
-	 QO6AsyJVJzXQk31dQQlJhxs9o9sCdCLxsU0lCW/v5WsDMR0fxH2zRojWNzcMTjlq8c
-	 yugucdF6dSYyP4ex1dtz9j/SD4yVX0C54a0dfkwC1a67P/Lvl9nlE+gl3pbnEteIpa
-	 THSqm+NgW80DA==
+	b=D3SZO0iyEwMN0CiWLVjL+SRuMc83JMlF0TnbGP20IY0O2VBgxSDB/48/lWqaZ5SNH
+	 E3xWWSQSrZ5aJBk5aEzvPZKgAQJgV0dv7daBEWEXaVInxwUjcg65JMG+c+QAxMeWaS
+	 dZWJjxEmHdG3exAAsxBuC4+d/5bJKQjlcv5owutvjCqTC5Gy1VgYmX1aDkIdao+64U
+	 jm81rNeiRtE5DQHZl6f0/asjQg9oI22DLh1KTup3WR5M9/dvY21B0ac1qcfbk8Zrug
+	 eVr+ngbmKEebkFVqOO1k0a5UCrbghBNy+TLRLRrEZSNhNwyvt8LWGpzCEmx6Gip1p4
+	 pWcgWbh/TUiWQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: ChenXiaoSong <chenxiaosong@kylinos.cn>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	sfrench@samba.org,
+	linux-cifs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211: fix TDLS setup frame length check
-Date: Mon, 21 Dec 2026 12:05:24 -0500
-Message-ID: <20261221171316.1184659-1009-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] smb/server: support compound fid in notify requests
+Date: Mon, 21 Dec 2026 12:05:28 -0500
+Message-ID: <20261221171316.1184659-1013-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,304 +70,253 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: ChenXiaoSong <chenxiaosong@kylinos.cn>
 
-[ Upstream commit 2f4bb025e9475e0f9f0b5c29127eccade418b141 ]
+[ Upstream commit 6a382d59995175136639bf502fd53050e45d5400 ]
 
-If TDLS setup packets are created by AF_PACKET or so, then
-the payload may not be present. Since we only care about
-those mac80211 generated (which are linear), just replace
-the skb->len check with a skb_headlen() check to avoid any
-out-of-bounds accesses.
+A Windows client can send a compound request containing:
 
-Assisted-by: LLM
-Link: https://patch.msgid.link/20261005224950.c3cf023d5191.Id537db8aca13e6df999938a3bc4cc6ce2a28f733@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+  Create Request, File: <share>; Notify Request
+
+The Notify Request uses FFFF...FFFF as the compound FID.
+
+Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2f4bb025e947` to the checked-out v7.3.6 tree.** Its TDLS
-classifier reads `skb->data[14]` after checking total packet length. A
-fragmented packet can pass that check with only the 14-byte Ethernet
-header in its linear head. The one-line fix checks the storage used by
-the read. It applies without edits, the patched transmit file compiles,
-and all six focused classifier tests passed. [Local
-classifier](/home/sasha/linux-cve/net/mac80211/tx.c:2601) · [Socket-
-buffer length definition](/home/sasha/linux-
-cve/include/linux/skbuff.h:2515)
+# Analysis: 6a382d599951 "smb/server: support compound fid in notify
+requests" for 7.3.y
 
-### Phase 1 — Commit message
+**Recommendation: backport (YES).** The commit removes a wrong special
+case that 152036e875e8 added in v7.3-rc1. That code is in this v7.3.6
+tree. It mishandles the normal way Windows clients ask for change
+notifications, and the person who wrote it later said on the list that
+it was a mistake. The patch only deletes code and applies cleanly here.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: mac80211`. Action `fix`. The stated
-intent is to correct the TDLS setup-frame length check. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>` · `Link:` [original submission](https://patch
-.msgid.link/20261005224950.c3cf023d5191.Id537db8aca13e6df999938a3bc4cc6c
-e2a28f733@changeid). These are the complete trailers. |
-| 1.3 Body | The author identifies AF_PACKET as a possible source of
-frames whose payload is outside the linear head. mac80211 generates its
-own setup frames linearly. The stated failure is an out-of-bounds
-access. The message gives no affected version, crash trace, or observed
-user symptom. |
-| 1.4 Hidden fix | The subject and body explicitly identify a bounds-
-check bug. |
+## Phase 1: Commit message
+- **1.1** Subsystem `smb/server` (ksmbd). The verb is "support", but the
+  change removes code that intercepts all-ones (FFFF) FileIds. Record:
+  ksmbd; "support"; honor the compound FileId in CHANGE_NOTIFY.
+- **1.2** Tags: only author and maintainer sign-offs (ChenXiaoSong,
+  Namjae Jeon). There is no Fixes:, Reported-by:, Link: or Cc: stable.
+  The patch is 1/3 of the series "ksmbd: refactor smb2_notify() to a
+  blocking wait".
+- **1.3** Windows sends the related compound `CREATE <share>;
+  CHANGE_NOTIFY`, and the Notify carries FFFF...FFFF, meaning "use the
+  FileId the Create just produced". The message does not describe a
+  symptom.
+- **1.4** Record: this is a hidden fix. The removed block treats every
+  FFFF Notify as a "macOS share-root sentinel" and completes it at once
+  with STATUS_NOTIFY_CLEANUP, even when FFFF stands for the handle the
+  Create just opened.
 
-### Phase 2 — Diff
+## Phase 2: The diff
+- **2.1** One file, `fs/smb/server/smb2pdu.c`: 41 lines removed, none
+  added, all in `smb2_notify()`.
+- **2.2** Before: any Notify with FFFF in both FileId fields got
+  STATUS_PENDING and then an immediate STATUS_NOTIFY_CLEANUP, and was
+  never attached to a handle. After: it goes through
+  `ksmbd_lookup_fd_slow()`, which maps FFFF to `work->compound_fid`. A
+  compound Notify is then parked on the Create's handle like any other
+  watch. A standalone FFFF Notify now gets STATUS_FILE_CLOSED.
+- **2.3** Record: logic/protocol correctness. A spurious special case
+  cut off the MS-SMB2 related-operation FileId inheritance.
+- **2.4** Record: the remaining path is the generic one this tree
+  already uses for every normal Notify. `in_work` and `in_hdr` are still
+  used further down, so no variable becomes unused. Regression risk is
+  very low.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `net/mac80211/tx.c`, one insertion and one
-deletion. The only modified function is `ieee80211_is_tdls_setup()`. |
-| 2.2 Before and after | The old predicate accepts `skb->len > 14` as
-permission to inspect byte 14. The new predicate requires
-`skb_headlen(skb) > 14`. C short-circuit evaluation skips the read when
-the head ends at the Ethernet header. This runs during transmit
-classification. |
-| 2.3 Mechanism | A buffer-bounds error. `skb_headlen()` is `skb->len -
-skb->data_len`. Bytes in fragments count toward `skb->len`, but direct
-indexing through `skb->data` addresses the linear head. |
-| 2.4 Quality | The comparison is exact for zero-based offset 14. A
-fragmented frame still qualifies if its marker is in the head. The patch
-adds no copy, allocation, lock, or API. mac80211’s own encapsulated TDLS
-constructor appends the marker linearly. [TDLS frame
-construction](/home/sasha/linux-cve/net/mac80211/tdls.c:803) |
+## Phase 3: Git history
+- **3.1** Blame: the block comes from 152036e875e8 ("ksmbd: defer
+  CHANGE_NOTIFY completion instead of STATUS_NOT_IMPLEMENTED"), which is
+  in v7.3-rc1 and not in v7.2. Line 12417 was later touched by
+  2a0e037648da (encrypted interim responses). Record: introduced in
+  v7.3-rc1 and present in this tree.
+- **3.2** No Fixes: tag. The effective target is 152036e875e8, which is
+  in this tree.
+- **3.3** Upstream the series is 6a382d599951 → fe16b8f4ce34 (blocking-
+  wait refactor) → 74e609fed57f. This patch stands alone: it needs
+  nothing from the refactor. Related prerequisites are already here:
+  477cb2b01949e (FileId inheritance for related requests, with
+  CHANGE_NOTIFY in `smb2_get_file_ids`) and
+  `smb2_send_interim_compound_prefix()`.
+- **3.4** ChenXiaoSong is actively working on ksmbd change notification
+  and Windows compound handling. Namjae Jeon, the ksmbd maintainer,
+  applied it.
+- **3.5** Record: no missing dependencies.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1** `b4 dig` shows revisions v3 (2026-08-08), v4 (2026-08-09) and
+  v5 (2026-08-25). The v5 thread is at patch.msgid.link/20260825135108.7
+  16663-2-chenxiaosong@chenxiaosong.com. The key exchange is in the
+  earlier v2 thread of Gael's blocking-wait patch:
+  - 2026-07-25, ChenXiaoSong: "When Windows is used as the client, this
+    check must be removed because Windows sends a compound request:
+    CREATE dir; CHANGE_NOTIFY, fid = compound fid."
+  - 2026-07-26, ChenXiaoSong tested a macOS client: "this check is not
+    needed either."
+  - 2026-07-26, Gael Blivet, who wrote the sentinel: "I also confirmed
+    after testing that it is not needed. The initial analysis was based
+    on packet capture and I mistook it as a macOS requirement."
+- **4.2** Recipients were Namjae Jeon, Tom Talpey, Sergey Senozhatsky
+  and linux-cifs. Namjae applied the series.
+- **4.3** No bug report link. ChenXiaoSong's earlier compound-prefix
+  series says Windows Explorer can stall when this Create+Notify
+  compound is mishandled.
+- **4.4** The smbtorture failures Namjae reported on v4 (session expire
+  tests) were traced to patch 2/3's signing path, not this patch.
+- **4.5** No stable-specific discussion found.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame assigns the current helper to `97ffe75791b3e`, which
-factored it out for v4.1. Following the expression through that refactor
-and `9deba04d0f0b4` identifies the actual origin as `941c93cd03985`,
-*mac80211: data path modification for TDLS peers*. It introduced both
-the total-length check and the byte-14 read. Ancestry places it in
-v3.2-rc1 and v3.2, after v3.1, and confirms it is in local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. The
-introducing commit above was verified from its diff and ancestry. |
-| 3.3 File history | The recent local `tx.c` history includes radiotap
-validation and encapsulation-offload fixes. The adjacent upstream patch,
-`a5f361bc57aed`, changes monitor injection in a different function. |
-| 3.4 Author | `MAINTAINERS` names Johannes Berg as mac80211 maintainer.
-The author-filtered history also shows his nearby transmit fixes,
-including radiotap validation and injected-rate bounds. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 3.5 Prerequisites | The candidate references no prerequisite. The
-existing local helper and `skb_headlen()` are sufficient. Applying and
-compiling this patch in isolation verified that conclusion. |
+## Phase 5: Code semantics
+- **5.1** Modified function: `smb2_notify()`.
+- **5.2** It is called through `smb2ops.c:231` for every SMB2
+  CHANGE_NOTIFY, so any authenticated client can reach it.
+- **5.3** Callees involved: `ksmbd_lookup_fd_slow()` (`vfs_cache.c:954`,
+  maps FFFF to `compound_fid`), `setup_async_work`,
+  `smb2_send_interim_resp` and the deferred `notify_pendings` path.
+- **5.4** Record: Windows Explorer watching a share sends this compound
+  in normal use.
+- **5.5** `init_chained_smb2_rsp()` sets `compound_fid` from a
+  successful CREATE response, so the generic lookup resolves the
+  compound case correctly.
 
-### Phase 4 — Mailing-list research
+## Phase 6: This tree
+- **6.1** The tree is v7.3.6, and the sentinel block is at
+  `fs/smb/server/smb2pdu.c:12383-12421`.
+- **6.2** `git apply --check` succeeds, hunk 1 at offset 446.
+- **6.3** No equivalent fix is already here. This tree has the companion
+  compound fixes (prefix send, FileId inheritance), and 73 ksmbd commits
+  have landed since v7.3.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the commit by patch ID
-to `[PATCH 10/10]` on October 5, 2026. `b4 dig -a` found v1 only. The
-downloaded thread contained the cover letter and ten patches, with no
-review reply, objection, or stable nomination for this patch. [Original
-submission](https://patch.msgid.link/20261005224950.c3cf023d5191.Id537db
-8aca13e6df999938a3bc4cc6ce2a28f733@changeid) |
-| 4.2 Recipients | `b4 dig -w` identified `linux-
-wireless@vger.kernel.org` and Johannes Berg at his submission and sign-
-off addresses. There is no independent `Reviewed-by:` or `Tested-by:`
-trailer. |
-| 4.3 Bug report | The cover letter says the series arose from private
-Sashiko reports. The public thread gives the mechanism but no user count
-or crash report. A wireless-archive search found the same series. [Cover
-letter](https://lore.kernel.org/linux-
-wireless/20261005204950.2303430-12-johannes@sipsolutions.net/) |
-| 4.4 Series | The other nine submissions address separate issues,
-including monitor injection, beacon allocation, and mesh accounting.
-Patch 10 applies independently. [Archived series](https://lore-
-kernel.gnuweeb.org/linux-wireless/20261005224950.3fdb8d0ff377.I851e79ac6
-25c4926e211642ee7a7e458728b0ad3%40changeid/T/) |
-| 4.5 Stable discussion | A stable-list search for the helper and
-replacement returned release threads. The exact-subject query returned
-HTTP 404. I could not verify a separate stable-specific technical
-discussion and gave this search no weight in the verdict. |
+## Phase 7: Subsystem
+- **7.1** ksmbd, the in-kernel SMB server. Record: IMPORTANT for anyone
+  serving Windows or macOS clients.
+- **7.2** Very active; 7.3.y tracks ksmbd fixes closely.
 
-### Phase 5 — Code semantics
+## Phase 8: Impact and risk
+- **8.1** Affected: ksmbd users with Windows clients.
+- **8.2** Triggered by the standard Windows Create+Notify compound when
+  a client watches a directory.
+- **8.3** The watch is completed with STATUS_NOTIFY_CLEANUP while its
+  handle is still open, which is wrong protocol behavior. The in-tree
+  comment says early completion makes macOS Finder re-enumerate the
+  directory forever. A similar loop or stall on Windows is plausible but
+  I could not verify it. Severity: MEDIUM interop bug, a regression from
+  v7.3-rc1.
+- **8.4** Benefit is moderate. Risk is very low: a pure removal that
+  falls back to an existing, already-used path. The one behavior change,
+  a standalone FFFF Notify now getting STATUS_FILE_CLOSED, was checked
+  against macOS by both developers.
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `ieee80211_is_tdls_setup()` is the sole
-modified function. |
-| 5.2 Callers | Its sole direct caller is `ieee80211_lookup_ra_sta()`.
-The lookup has five call sites in local `tx.c` covering ordinary
-transmit, 802.3 offload transmit, data-template construction, pending
-offload transmit, and control-port transmit. The lookup invokes the
-classifier only on its TDLS station branch. [Direct
-caller](/home/sasha/linux-cve/net/mac80211/tx.c:2661) |
-| 5.3 Callees and result | The new predicate calls only the inline
-length accessor. If classification fails for a TDLS peer awaiting
-authorization, the lookup returns `-EINVAL`. The ordinary transmit
-caller then takes its frame-disposal path. [Transmit
-lookup](/home/sasha/linux-cve/net/mac80211/tx.c:4530) |
-| 5.4 Reachability | Source inspection connects packet-socket transmit
-through netdevice dispatch to `ieee80211_subif_start_xmit()`, its
-internal transmit function, and station lookup. The packet-socket path
-can keep the link header linear and account for the remainder as
-fragments. Creating that socket requires `CAP_NET_RAW` in the user
-namespace governing the network namespace. [Packet
-transmit](/home/sasha/linux-cve/net/packet/af_packet.c:274) ·
-[Capability check](/home/sasha/linux-cve/net/packet/af_packet.c:3412) ·
-[mac80211 netdevice dispatch](/home/sasha/linux-
-cve/net/mac80211/iface.c:974) |
-| 5.5 Similar patterns | Nearby radiotap parsing already uses
-`skb_headlen()` before direct header reads. A search of `tx.c` found one
-`skb->data[14]` access, in this classifier. [Nearby head-length
-checks](/home/sasha/linux-cve/net/mac80211/tx.c:2468) |
+## Phase 9: Synthesis
+- **For:**
+  - Fixes behavior added in v7.3-rc1 that is present in this tree.
+  - The removed code's own author said it was based on a misread packet
+    capture.
+  - Deletion only, with the fallback path already in use.
+  - Applies cleanly and needs no other commits.
+- **Against:**
+  - The commit message gives no concrete symptom.
+  - It is part of a larger refactor series, though it does not depend on
+    the rest of it.
+- **Stable rules checklist:**
+  1. Obviously correct and tested: PASS. Tested against Windows and
+     macOS clients per the thread; the maintainer applied it.
+  2. Fixes a real bug: PASS. Windows' related-compound Notify is wrongly
+     completed at once.
+  3. Important issue: PASS, but marginal. This is client interop, not a
+     crash.
+  4. Small and contained: PASS. 41 lines removed.
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **Exception category:** none applies.
 
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Target and bug presence | `HEAD` is `1a0388846138e`, exactly
-tagged `v7.3.6`. The Makefile agrees. The checked-out source still has
-`skb->len > 14` immediately before the direct read.
-[Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
-line](/home/sasha/linux-cve/net/mac80211/tx.c:2606) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a three-line offset. The same diff applied to an isolated copy of the
-`HEAD` file, and the complete patched `tx.c` compiled against the
-checkout’s configured headers. No backport adjustment was needed. |
-| 6.3 Equivalent fix | The local predicate retains the faulty condition.
-Recent file history and a path-limited TDLS history search found no
-equivalent protection for this read. |
-
-### Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** mac80211 provides the shared software
-802.11 networking stack. This particular branch serves TDLS-capable
-station interfaces. [Kconfig](/home/sasha/linux-
-cve/net/mac80211/Kconfig:2) |
-| 7.2 Activity | The latest 20 local mac80211 commits include transmit,
-encryption, beacon, and mesh fixes. The subsystem is active, while blame
-establishes that this particular comparison is longstanding. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of mac80211 station interfaces with TDLS
-support. The local configuration enables both mac80211 and packet
-sockets. |
-| 8.2 Trigger | The lookup must find a TDLS peer awaiting authorization,
-and the classifier must see a TDLS EtherType with the marker outside the
-linear head. This is a packet-layout condition. The inspected AF_PACKET
-entry requires the capability described in Phase 5. Field frequency is
-unverified. |
-| 8.3 Failure and severity | **HIGH for memory safety.** The predicate
-can use a byte beyond the valid linear packet data to decide whether a
-frame qualifies for the setup exception. The evidence establishes the
-invalid read. It does not establish a kernel crash, disclosure, or
-privilege escalation. |
-| 8.4 Trade-off | **High benefit for the affected path, low regression
-risk.** The fix removes an invalid kernel read. The behavior change is
-confined to frames whose marker cannot be read directly. Source
-inspection and boundary tests confirm that an accessible marker is still
-recognized. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The evidence for backporting is the faulty guard in this
-exact tree, a verified transmit path, a one-line correction, clean
-application, successful compilation, and six passing classifier tests.
-The limits are narrow exposure, no independent test trailer, and no
-verified field incident or hardware test. None affects the demonstrated
-mismatch between the guard and the read.
-
-**9.2 Record:** The six requested stable criteria give the following
-results. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The guard now measures the
-indexed storage. The patched file compiled and six isolated classifier
-cases passed. |
-| Fixes a real user-reachable bug | PASS | Packet-socket transmit can
-supply a fragmented buffer to the affected classifier. |
-| Important issue | PASS | Prevents a kernel read outside valid linear
-packet data. |
-| Small and contained | PASS | One expression in one function, +1/−1. |
-| No new feature or API | PASS | Uses an existing inline accessor and
-preserves the function signature. |
-| Applies to this checkout | PASS | Exact upstream diff applied and
-compiled on v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-direct memory-safety fix.
-
-**9.4 Record:** The technical evidence supports backporting the upstream
-change as written to this checkout.
-
-### Verification
-
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Resolved the exact subject in path-limited Git history. `git show`
-verified author, message, all three trailers, and the supplied diff’s
-blob IDs. |
-| 2 | `git show --numstat` and the full hunk verified +1/−1. Read
-`skb_headlen()`, the classifier, and the TDLS constructor to verify the
-bounds and the generated-frame behavior. |
-| 3 | Ran line-limited blame on the current helper and its earlier
-inline forms. Inspected the introducing and refactoring diffs, checked
-release and `HEAD` ancestry, reviewed file and author history, and
-checked `MAINTAINERS`. The candidate is also an ancestor of the local
-upstream `origin/master` ref. |
-| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Read
-the cover letter and series. Direct web access to lore failed, while
-`b4`, a public archive mirror, and a public-inbox wireless query
-supplied the thread. The stable-list query limitations are recorded in
-4.5. A syzbot search hit contained the SHA in a Git log and supplied no
-incident evidence for this fix. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to enumerate the classifier and lookup callers, trace transmit dispatch,
-verify packet-fragment accounting and socket permissions, and compare
-nearby guards. |
-| 6 | Checked the exact tag, commit, Makefile, source against `HEAD`,
-local history, and dry-run application. Applied the diff to a temporary
-copy and compiled the full patched file. An initial temporary-file
-attempt failed because `/tmp` had exhausted its inodes. Workspace
-temporary storage succeeded, and the final scoped status check was
-clean. |
-| 7 | Checked the mac80211 Kconfig and maintainer entry and inspected
-the latest 20 path-limited subsystem commits. |
-| 8 | Verified interface, peer-state, EtherType, and capability
-conditions in source. Ran the patched predicate with local kernel
-headers across six cases covering a header-only frame, a marker outside
-the head, a fully linear marker, a marker in the head of a fragmented
-frame, a different EtherType, and a different marker. All passed after
-correcting a compiler annotation in the temporary test harness. |
-| 9 | Compared the findings with the checkout’s stable rules. Full-
-kernel runtime behavior on hardware, field incidence, and consequences
-beyond the invalid read remain unverified and did not drive the
-decision. |
+## Verification
+- [Phase 1] Read the full message of 6a382d599951 in fs-next: only two
+  sign-offs.
+- [Phase 2] Compared the diff with the local `smb2_notify()` (lines
+  12362-12530). `in_work` and `in_hdr` are still used after the removal.
+- [Phase 3] Blamed the block to 152036e875e8. It is an ancestor of v7.3
+  but not v7.2 (describe: v7.3-rc1~77^2~94). The candidate describes as
+  v7.4-rc1~91^2~86.
+- [Phase 3] `git show 477cb2b01949e`: it adds `SMB2_CHANGE_NOTIFY` to
+  the FileId-bearing commands and is in this tree.
+- [Phase 3] No commit in fs-next after the candidate references
+  6a382d599951 or 152036e875e8.
+- [Phase 4] Ran `b4 dig -a` and `-m`, and fetched the v3, v4 and July
+  threads with lei. The quotes from Gael and ChenXiaoSong above are
+  taken from those mails.
+- [Phase 5] `vfs_cache.c:954` maps FFFF to `compound_fid`.
+  `ksmbd_work.c:56` sets it to KSMBD_NO_FID for standalone requests.
+  `smb2pdu.c:584-587` sets it from the CREATE response.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds at
+  offset 446.
+- UNVERIFIED: what Windows clients actually do when the early
+  NOTIFY_CLEANUP arrives (loop, stall or silent stop). The commit does
+  not say.
+- UNVERIFIED: not compile-tested here. The change is a pure removal and
+  every remaining use of its variables is still in place.
 
 **YES**
 
- net/mac80211/tx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/smb/server/smb2pdu.c | 41 -----------------------------------------
+ 1 file changed, 41 deletions(-)
 
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index 0b04e66122ece..672fc264705df 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -2619,7 +2619,7 @@ static inline bool ieee80211_is_tdls_setup(struct sk_buff *skb)
- 	u16 ethertype = (skb->data[12] << 8) | skb->data[13];
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index ef64567ea0f57..74fc9e610fe55 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -12442,47 +12442,6 @@ int smb2_notify(struct ksmbd_work *work)
+ 		return -EIO;
+ 	}
  
- 	return ethertype == ETH_P_TDLS &&
--	       skb->len > 14 &&
-+	       skb_headlen(skb) > 14 &&
- 	       skb->data[14] == WLAN_TDLS_SNAP_RFTYPE;
- }
- 
+-	/*
+-	 * macOS backupd sends CHANGE_NOTIFY with FileId=FFFF...FFFF (share-root
+-	 * sentinel) to watch for changes on the share root without holding an
+-	 * open handle. Respond STATUS_PENDING + STATUS_NOTIFY_CLEANUP immediately;
+-	 * without this, backupd aborts Time Machine setup on STATUS_FILE_CLOSED.
+-	 */
+-	if (req->VolatileFileId == SMB2_NO_FID &&
+-	    req->PersistentFileId == SMB2_NO_FID) {
+-		in_work = ksmbd_alloc_work_struct();
+-		if (!in_work || allocate_interim_rsp_buf(in_work)) {
+-			if (in_work)
+-				ksmbd_free_work_struct(in_work);
+-			rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
+-			smb2_set_err_rsp(work);
+-			return 0;
+-		}
+-		if (setup_async_work(work, NULL, NULL)) {
+-			ksmbd_free_work_struct(in_work);
+-			rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
+-			smb2_set_err_rsp(work);
+-			return 0;
+-		}
+-		smb2_send_interim_resp(work, STATUS_PENDING);
+-		in_work->conn = work->conn;
+-		in_hdr = smb_get_msg(in_work->response_buf);
+-		memcpy(in_hdr, ksmbd_resp_buf_next(work),
+-		       __SMB2_HEADER_STRUCTURE_SIZE);
+-		in_hdr->Flags |= SMB2_FLAGS_ASYNC_COMMAND;
+-		in_hdr->Id.AsyncId = cpu_to_le64(work->async_id);
+-		smb2_set_err_rsp(in_work);
+-		in_hdr->Status = STATUS_NOTIFY_CLEANUP;
+-		in_work->async_id = work->async_id;
+-		work->async_id = 0;
+-		release_async_work(work);
+-		if (smb2_send_interim_work(in_work, work, false))
+-			ksmbd_debug(SMB, "failed to send notify cleanup\n");
+-		ksmbd_free_work_struct(in_work);
+-		work->send_no_response = 1;
+-		return 0;
+-	}
+-
+ 	/*
+ 	 * KSMBD does not implement a real change-notification backend.
+ 	 * Genuine SMB2 servers (and macOS smbfs) never complete a
 -- 
 2.53.0
 
