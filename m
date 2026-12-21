@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873227;
-	b=r3vCU2MoslBgVD0XWe7bJ3WVPowr0UWWWPHWlro73cWAtBkLDKCCjSuCfSxPZy3F701P
-	 97J0Zf1OQILPGt+li1Z9KeSym5N4pUaG/js+Pi7BfNqY+ajnLitRjWDWzsCFg890Gipfg
-	 labl38l1/IJv1EuDzdyXL6QK8qttSwVd/Szau/A6pH7Xyl4np+D7Vhu/RR6ovftEGumTY
-	 y9iajHRf88hQmiYCyZIU0NIUMWDxxeQ3k9VtJseB6XV0uu+OCTQhpZjBcXggaHIa43+4v
-	 8EnE8LhYAVo0kDeHlgK0Io03GNLFnVwyZHUWmLdHGdW7FaZmgyBvhkkU89y9XjzYkeg==
+	t=1797873222;
+	b=phVK5EsELaea7cv28zJBmAfV8WW2smsIGEt9X8ss8FzCe3gDZNBRt1uSbW7kIaJtVYov
+	 VQGsgXV5PE4UilLZ4mUIMUNkxZ54GnHOeqYgljueXgFg0peAQN0ugtCXNI4BmUxtQy1g5
+	 GvwJLIJQOcwPMWZOKOcF+bw5fxAsX0OM6wbjSlM3leufVCinqtNyDPblBmlKDwY7W5lfx
+	 fjwdtkmxMbELWmv+nYeExilKx7JeBP2NTGAPyJj6wkH+PZsKUfK4nR6NMp3SKRZKSFMMR
+	 gI/bGyBQ3gkqz+6Kbyl1r1KGK4NAp01/TIlpnTRY9x4+TNEWCDJAemhaafJwpXMQMQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873222;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=F/UYd5RrGScd0qsVRGgcyAdvixtDoE7hLuikI7go/Kc=;
-	b=PpimdrJLKQn6DGXos1+1wVod8+DaaKN1p/F1mn52KWTm6B9LswqN8M5SbDeCv6tFuEev
-	 Z/f6GFuT9EJFnzDp79eYtUIkuXtk6V8XK6ikQyv9lskqZB1JnYrO3xrJprKBw72+a+o2L
-	 G6rQ+9uLTXjIu6SG213BPGgkyEb07eWChWi07l7CyQQHLEG8cr+msIjoidY8OKvNHAmEl
-	 w5IwkoU/RGeix+msLU+F227SuLCRvUcb/Rn6aXWIbvtMuU1x3jalBzZX7pESDiRp8MFdJ
-	 p8a3IE1U412syA+76cqkxSEi5dXbC4mgyrALyqBpTvFMbMe9ROwyVbJewHXderGcrDg==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=P8LBerhs3AzvaPtXT5A+4js32GNL9freqki25UJc6t0=;
+	b=Iem0OoCxZm9Iv9oHaI+ndZPD7rZ1lXvsTkeOZyl1fJ8gktvdr6swbR/DGP1nNapQNpJw
+	 mpzlyTkPBYYDnISb/BGOyOpROYlH832lkENd4XpeQZQZ+U3tKiuR7gZHw1PzPEJz83UtM
+	 8GE4Pj0cgmbWlV9Q0gYi/iFV0uKDY6sTTP0OOGwWijRIupq5jKKkpLq5D05ncCbAzSezv
+	 bjRu9QoDrNq9WwiTF/23Z49UUbnScSUJ/4gCT16nzc0zuWqK6QjYuBSMM1qDS6rV+IpqM
+	 RfRZK+M77fRMROp1FSlZ/inp2Mga45/FR9l/ssldXXMEhHGs4JLgPgV+lIW2jZfUA7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQpOhmt2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kdR/qdr6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3940A606A6AD;
-	Mon, 21 Dec 2026 17:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F658606A68A;
+	Mon, 21 Dec 2026 17:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQpOhmt2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE4E81F000DB;
-	Mon, 21 Dec 2026 17:13:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdR/qdr6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749491F000DC;
+	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873226;
-	bh=F/UYd5RrGScd0qsVRGgcyAdvixtDoE7hLuikI7go/Kc=;
+	s=k20260515; t=1797873222;
+	bh=P8LBerhs3AzvaPtXT5A+4js32GNL9freqki25UJc6t0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WQpOhmt2pS2DDbMJ+m5hhRMB7UaG3Afc67KgIXzm61qLer+zczOGLmq3jaXs/+BGD
-	 HEt8mbtHg0umc6KXrKSXS/kEYXecu1x185KC5s6bagJM3mdav3Sm7ncuJyP6k+a/tV
-	 aHkSBSLkso31d2xQ4OO5Q0z1LGP5MSFpVokRPTO0xVS/3wIC0O6KMIgV7ANu4ByHZ/
-	 8ELG4NnC1OEL+lh9jSr32ImCZ+tDkwITKPy+YN9wuql0S0/la+8sI0ihWlQgOMANYB
-	 vZ2sbpqfEbY1oUYUL4ERy2lHBpfqH0ec84oN5Oexg7FaqBtuxoLzLJ+P2N00zab7k5
-	 qWjrjMpFwvnbQ==
+	b=kdR/qdr67cNfyrQdV2UIDekzmUnnLJO9LkHZJlKgEYbIUrw4+EccsOvqBBOSfAUOH
+	 ezWxjjnZm9QMKCTvUFDKI+YzsNuseh3QYcMMF7b+sfVnme0C4lVu+V5ycTMHNK9Nz6
+	 EMSbo6bSuBAEacULVkfLuYY5ntAwdjXglJ/ndYMdpK+bgFibhxhouFiBVZbadqN/hy
+	 WILuotTrIoBnE0lVVBdwbYlm4HBMDV6dAY2vGCsf6AzTCRryKRmZKvMqGKqZ2jOyu4
+	 EtJUcroV+/Me2vpWpd8X/e/3VOenDo6dtOigFvfIITXZljaUUpcmToeFQiV8WSenuA
+	 WhaFfdkjqT+KA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	dmaengine@vger.kernel.org,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: bestcomm: gen_bd: fix out-of-bounds access in PSC parameter lookup
-Date: Mon, 21 Dec 2026 11:48:52 -0500
-Message-ID: <20261221171316.1184659-17-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests: breakpoints: Skip step_after_suspend_test on systems without a wakeup capable RTC
+Date: Mon, 21 Dec 2026 11:48:50 -0500
+Message-ID: <20261221171316.1184659-15-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,304 +67,232 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
 
-[ Upstream commit a8d1f582fae8231bd0cf66164ef140cd410382d4 ]
+[ Upstream commit 368e5d4d12a802ee3708800319cd13904721286f ]
 
-The bcom_psc_params[] array has 6 entries (indices 0-5), but
-bcom_psc_gen_bd_rx_init() checked against MPC52xx_PSC_MAXNUM which can
-be 12 when CONFIG_PPC_MPC512x is set, allowing indices 6-11 to pass
-and read past the array. The tx init function had no bounds check at
-all.
+This test puts a system into suspend state and uses CLOCK_BOOTTIME_ALARM
+to wake the system up. This alarm can only wake up systems that have a
+wakeup capable RTC source. On systems without such an RTC (for example,
+most RISC-V boards), this test puts the system into suspend and just
+hangs, requiring power cycling.
 
-A malformed device tree with a large cell-index could therefore trigger
-an out-of-bounds read. The garbage initiator and ipr values would then
-be used for MMIO writes via out_8(&bcom_eng->regs->ipr[...], ...),
-potentially causing out-of-bounds MMIO accesses.
+clock_getres(CLOCK_BOOTTIME_ALARM) fails with EINVAL on such systems,
+so add a check based on that to skip this test on systems without a
+wakeup capable RTC source.
 
-Assisted-by: LLM
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260915072608.57887-1-rosenp@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Link: https://lore.kernel.org/r/20261002-breakpoints_rtc-v1-1-a3b6542a0fdf@oss.tenstorrent.com
+Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a8d1f582fae82` to the checked-out Linux v7.3.6 tree**
-(`1a0388846138e`). Its MPC5200 audio probe calls both BestComm helpers
-with the same device-tree index before checking either result. The patch
-makes both helpers reject an invalid index before reading the six-entry
-table. It applies cleanly, cross-compiles for PowerPC, and passed a
-boundary test for both helpers.
+## Analysis: selftests: breakpoints: Skip step_after_suspend_test on
+systems without a wakeup capable RTC
 
-### Phase 1 — Commit message
+The local tree is **v7.3.6**. Upstream this is commit `368e5d4d12a80`,
+merged for 7.4 (`next-20261021~27^2`), and it is not in this tree.
 
-- **1.1 Record:** `dmaengine: bestcomm: gen_bd` · `fix` · bound the
-  receive and transmit PSC parameter lookups.
-- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
-  off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-by: Frank Li
-  <Frank.Li@nxp.com>`, the `Link` below, and `Signed-off-by: Vinod Koul
-  <vkoul@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailer. [Original submission](https://patc
-  h.msgid.link/20260915072608.57887-1-rosenp@gmail.com)
-- **1.3 Record:** The author identifies two defects. RX uses a platform
-  limit that can exceed the table length. TX reads the table without
-  checking the index. The message describes a possible invalid MMIO
-  write and gives no observed crash, trace, or affected release.
-- **1.4 Record:** This is an explicit bounds fix. The diff directly
-  addresses both reads described in the message.
+### Phase 1: Commit message
+- **1.1** Subsystem is `selftests: breakpoints:`. The verb is "Skip".
+  The intent is to stop the test from hanging machines that have no
+  wakeup-capable RTC.
+- **1.2** Tags: a Link to the v1 posting, a Signed-off-by from the
+  author (Anirudh Srinivasan, Tenstorrent) and one from Shuah Khan, the
+  kselftest maintainer, who applied it. There are no Reported-by,
+  Tested-by, Reviewed-by, Fixes: or Cc: stable tags.
+- **1.3** The bug: the test arms a `CLOCK_BOOTTIME_ALARM` timerfd and
+  then writes `mem` to `/sys/power/state`. If no RTC can wake the
+  system, nothing ever resumes it. The machine stays suspended and needs
+  a power cycle. The author names most RISC-V boards as affected.
+- **1.4** This is an openly described fix for a test-induced hang, not a
+  hidden fix.
 
-### Phase 2 — Diff
+Record: a selftest hang fix that is clearly labelled.
 
-- **2.1 Record:** One file, `drivers/dma/bestcomm/gen_bd.c`, with four
-  lines added and one removed across two initialization helpers.
-- **2.2 Record:** In `bcom_psc_gen_bd_rx_init()`, the rejection
-  threshold changes from `MPC52xx_PSC_MAXNUM` to
-  `ARRAY_SIZE(bcom_psc_params)`. In `bcom_psc_gen_bd_tx_init()`, the
-  same check now precedes the first lookup. Both return `NULL` on
-  rejection. [Local helper definitions](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/gen_bd.c:315)
-- **2.3 Record:** The table has entries 0–5. With `CONFIG_PPC_MPC512x`,
-  the old RX limit is 12, so it admits 6–11. TX lacks a guard in either
-  configuration. Both reset routines subsequently use the retrieved
-  initiator to index the 32-byte `ipr` register array. An invalid MMIO
-  write is therefore possible if initialization reaches that write and
-  the retrieved initiator is out of range. [Platform
-  limit](/home/sasha/linux-
-  cve/arch/powerpc/include/asm/mpc52xx_psc.h:27) · [Register
-  definition](/home/sasha/linux-
-  cve/arch/powerpc/include/asm/mpc52xx.h:92)
-- **2.4 Record:** The checks precede task allocation and use the
-  caller’s existing failure convention. The valid path retains the same
-  lookup and arguments. Regression risk is low.
+### Phase 2: Diff
+- **2.1** One file, +11/-0. It adds `#include <time.h>`, a `struct
+  timespec res`, and a `clock_getres()` check in `suspend()`. Surgical.
+- **2.2** Before: `suspend()` always armed the alarm and suspended.
+  After: if `clock_getres(CLOCK_BOOTTIME_ALARM)` fails, the test exits
+  with `ksft_exit_skip`. This happens before any timer is created and
+  before `ksft_set_plan()`, so the skip/plan ordering problem fixed
+  earlier by `f000a39c27cc5` does not come back.
+- **2.3** Category: logic fix, a missing precondition check. I verified
+  the mechanism in this tree:
+  - `alarm_clock_getres()` returns `-EINVAL` when
+    `!alarmtimer_get_rtcdev()` (`kernel/time/alarmtimer.c:600-603`).
+  - `timerfd_create()` checks only the clockid and `CAP_WAKE_ALARM`,
+    never the RTC (`fs/timerfd.c:433-444`). So the old code's
+    `timerfd_create` succeeded even with no RTC.
+  - `alarmtimer_suspend()` returns 0 without programming anything when
+    there is no rtcdev (`alarmtimer.c:232-235`). Suspend therefore
+    proceeds with no wake source, which is the hang.
+- **2.4** Obviously correct. When an RTC is present, `getres` returns 0
+  and behaviour is unchanged. It touches only test code, so kernel
+  regression risk is zero.
 
-### Phase 3 — Git history
+### Phase 3: Git history
+- **3.1** `suspend()` dates from `bfd092b8c2728` (2016, v4.6 era). The
+  success check comes from `07b7c2b4eca3f` (2025). The hang has existed
+  as long as the test has.
+- **3.2** No Fixes: tag. The underlying assumption goes back to the
+  original 2016 test.
+- **3.3** The file's index in the patch is `ca2aaab9e4caa`, the same
+  blob as
+  `HEAD:tools/testing/selftests/breakpoints/step_after_suspend_test.c`.
+  The patch is standalone, not part of a series.
+- **3.4** The author is an occasional contributor (a RISC-V platform
+  vendor). The maintainer applied it.
+- **3.5** No dependencies.
 
-- **3.1 Record:** Blame identifies `7ba6d6dc8d58` as introducing the
-  six-entry table, RX check, and unchecked TX lookup in v2.6.27. The RX
-  limit first widened in v2.6.34 through `e9cb0a49247e`. Both commits
-  are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes` trailer to follow. The two origins
-  above were independently verified against adjacent release tags.
-- **3.3 Record:** Local file history shows the driver move, an SPDX
-  edit, and `adec566b05288`, which changed descriptor clearing to
-  `memset_io()`. None corrected the PSC lookups.
-- **3.4 Record:** Rosen Penev has other DMA contributions, including
-  BestComm changes. Local `MAINTAINERS` lists Vinod Koul as the DMA
-  maintainer and Frank Li as reviewer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:7700)
-- **3.5 Record:** Two nearby upstream commits, `152fd3f4a2456` and
-  `1ff9bed1b5547`, split the table declaration and made the generic init
-  helpers static, respectively. Neither is a prerequisite. The bounds
-  patch applied and compiled against the local definitions without
-  either cleanup.
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds only v1 (2026-10-02). The thread has one
+  other message, the author's "Gentle ping" (2026-10-16). There is no
+  other review, no NAK and no stable discussion.
+- **4.2** It went to Shuah Khan, linux-kselftest and LKML. The
+  maintainer applied it.
+- **4.3** No external bug report. The symptom is described by the
+  author, a platform vendor.
+- **4.4** Single patch.
+- **4.5** A `lei` search finds no stable-list discussion. There is
+  precedent: two earlier fixes to this same test went to stable.
+  `c66be905cda24` shipped in 6.1.113, 6.6.55, 6.10.14 and 6.11.3.
+  `07b7c2b4eca3f` shipped in 6.12.42, 6.15.10 and 6.16.1.
 
-### Phase 4 — Mailing-list evidence
+### Phase 5: Code semantics
+- **5.1-5.3** Only `suspend()` changes. It is called from `main()` only
+  when `-n` is not given.
+- **5.4** `step_after_suspend_test` is in `TEST_GEN_PROGS` for every
+  architecture (breakpoints Makefile line 6). So a full kselftest run on
+  a RISC-V board, or any other platform without a wakeup RTC, hits it.
+- **5.5** No other kselftest has the same pattern that needs fixing
+  here.
 
-- **4.1 Record:** `b4 dig` matched v4 by patch ID. Its revision search
-  found v2–v4, and a subject search recovered v1. Frank Li requested
-  that v2’s changes be split, then specifically questioned v3’s omission
-  of the TX check. V4 restored that check and received his review. An
-  automated v4 comment flagged the placement of the pre-existing `struct
-  psc;` declaration. The reviewed thread contains no NAK or stable
-  nomination.
-  [v1](https://patch.msgid.link/20260530030152.49759-1-rosenp@gmail.com)
-  · [v2 review](https://lore.kernel.org/r/aqQncwl99bTdW3av@SMW015318/) ·
-  [v3 review](https://lore.kernel.org/r/aqga2QY7UyRQuold@SMW015318/) ·
-  [v4 thread](https://lore.kernel.org/r/20260915072608.57887-1-
-  rosenp@gmail.com/)
-- **4.2 Record:** `b4 dig -w` identified Koul, Li, `dmaengine`, and
-  `linux-kernel` among the recipients. Li supplied the review and Koul
-  confirmed mainline application.
-- **4.3 Record:** The commit link leads to the patch submission.
-  Searches found patch discussion but no independent incident report,
-  hardware test result, or affected-user count.
-- **4.4 Record:** The maintainer’s reply identifies the patch as 1/1.
-  The earlier revisions are alternatives to the final patch, with no
-  companion patch required.
-- **4.5 Record:** Searches by stable list ID, stable recipient, subject,
-  and table name found no stable-specific discussion. This did not
-  affect the recommendation.
+### Phase 6: Local tree
+- **6.1** The buggy code is present in v7.3.6.
+- **6.2** `git apply --check` of the upstream patch succeeds, and the
+  pre-image blob is identical. Clean apply.
+- **6.3** This tree has no other fix for the same hang.
 
-### Phase 5 — Code semantics
+### Phase 7: Subsystem
+- **7.1** kselftest, test code only. It is peripheral to the kernel, but
+  it matters to stable validation: CI labs run kselftests against stable
+  RCs.
+- **7.2** The file changes rarely, about once a year.
 
-- **5.1 Record:** The only modified functions are
-  `bcom_psc_gen_bd_rx_init()` and `bcom_psc_gen_bd_tx_init()`.
-- **5.2 Record:** A checkout-wide C-source search found one direct
-  caller of each, `mpc5200_audio_dma_create()`. It calls RX, then TX,
-  then tests both task pointers. **An RX rejection alone cannot protect
-  TX.** [Call sequence and error handling](/home/sasha/linux-
-  cve/sound/soc/fsl/mpc5200_dma.c:353)
-- **5.3 Record:** Each wrapper passes its table values to the
-  corresponding generic initializer. That initializer allocates a task,
-  saves the initiator and priority, and calls reset. Both resets use the
-  saved values in `out_8()`. [RX write](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/gen_bd.c:151) · [TX write](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/gen_bd.c:235)
-- **5.4 Record:** The MPC5200 I²S and AC’97 platform probes both call
-  `mpc5200_audio_dma_create()`. It checks the presence and length of
-  `cell-index`, reads its value, and passes it to both helpers without a
-  range check. With the patch, an invalid index reaches the caller’s
-  existing `-ENODEV` path. This establishes device-probe reachability.
-  No ordinary unprivileged userspace trigger was verified. [Property
-  handling](/home/sasha/linux-cve/sound/soc/fsl/mpc5200_dma.c:337) ·
-  [I²S probe](/home/sasha/linux-cve/sound/soc/fsl/mpc5200_psc_i2s.c:171)
-  · [AC’97 probe](/home/sasha/linux-
-  cve/sound/soc/fsl/mpc5200_psc_ac97.c:269)
-- **5.5 Record:** RX and TX account for all accesses indexed by
-  `psc_num` in this table. Nearby BestComm FEC and ATA register writes
-  use fixed initiator constants.
+### Phase 8: Impact and risk
+- **8.1** Affected: anyone running kselftests as root on hardware
+  without a wakeup-capable RTC, which includes many RISC-V and some
+  embedded boards.
+- **8.2** Triggered deterministically on every run on such hardware. It
+  needs root.
+- **8.3** The test machine hangs in suspend until someone power-cycles
+  it. For CI labs that means a lost board and a stalled test run.
+  Severity is MEDIUM-HIGH for test infrastructure and none for
+  production kernels.
+- **8.4** Benefit is moderate. Stable-kernel CI on these boards stops
+  hanging. Risk is close to zero: 11 lines, userspace test only, and
+  unchanged behaviour where an RTC exists.
 
-### Phase 6 — Local applicability
+### Phase 9: Synthesis
+**For:**
+- It fixes a deterministic test-induced hang that needs a power cycle.
+- The kernel mechanism is verified in this tree.
+- It is tiny, test-only, and applies cleanly.
+- The maintainer applied it.
+- Earlier fixes to this exact test went to stable.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
-  Makefile confirms 7.3.6. Both faulty lookups are present in its
-  source.
-- **6.2 Record:** `git apply --check --verbose` accepted the exact
-  upstream diff. Both hunks matched four lines earlier in the local
-  file. No edit or prerequisite was needed.
-- **6.3 Record:** Inspection of the current helpers, the caller, and
-  path-limited history found no equivalent guard.
+**Against:**
+- No kernel runtime bug is fixed.
+- No external reports or reviews beyond the maintainer applying it.
 
-### Phase 7 — Subsystem
+**Unresolved:** none that affect the decision.
 
-- **7.1 Record:** **PERIPHERAL.** The affected code is the Freescale
-  MPC5200 BestComm DMA driver, reached here through PSC audio. Both
-  audio configurations select `PPC_BESTCOMM_GEN_BD`. [Audio
-  Kconfig](/home/sasha/linux-cve/sound/soc/fsl/Kconfig:227) · [BestComm
-  Kconfig](/home/sasha/linux-cve/drivers/dma/bestcomm/Kconfig:6)
-- **7.2 Record:** The last 20 local BestComm changes show intermittent
-  maintenance. The most recent change to `gen_bd.c` in this checkout was
-  the unrelated 2021 descriptor-clearing fix.
+**Stable rules:**
+1. Obviously correct: PASS. The kernel `-EINVAL` path is verified.
+2. Real bug: PASS. The test hangs the system.
+3. Important: PASS for test infrastructure; it is a hang.
+4. Small: PASS, +11 lines in one file.
+5. No new features: PASS.
+6. Applies to this tree: PASS, verified.
 
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The verified population is systems probing MPC5200
-  BestComm PSC audio. The RX mismatch additionally requires
-  `CONFIG_PPC_MPC512x`; the TX defect is independent of that option.
-- **8.2 Record:** The trigger is an out-of-range firmware-supplied PSC
-  index during device probe. The call sequence requires no race. Its
-  frequency in deployed device trees is unknown.
-- **8.3 Record:** **HIGH** for the affected probe path. The out-of-
-  bounds table read follows directly from the code. An unintended MMIO
-  write is a conditional consequence. No hardware corruption or system
-  crash was verified.
-- **8.4 Record:** The benefit is eliminating a reachable memory-safety
-  fault before hardware initialization. The risk is low because both
-  checks derive from the actual table length, preserve valid ports, and
-  use error handling the caller already implements.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes the verified probe
-  path, both defects in local source, subsystem review, clean
-  application, a PowerPC cross-build, and passing boundary tests. The
-  limiting factors are the platform-specific exposure and lack of a
-  documented field incident. Hardware behavior after an erroneous MMIO
-  access remains unverified.
-- **9.2 Record:** The six requested criteria were checked against the
-  local rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both patched wrappers passed
-valid- and invalid-index checks. Driver and callers cross-compiled for
-PowerPC. |
-| Fixes a real bug affecting users | PASS | Both audio probes pass a
-firmware value to the unchecked TX lookup. |
-| Important issue | PASS | Out-of-bounds read feeding hardware register
-programming. |
-| Small and contained | PASS | One file, two helpers, +4/−1 lines. |
-| No new feature or API | PASS | Existing signatures and `NULL` failure
-convention are preserved. |
-| Applies to this tree | PASS | Exact upstream diff passed the forward
-applicability check. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness fix.
-- **9.4 Record:** The standalone patch is suitable for the checked-out
-  v7.3.6 tree.
+**Exception category:** a selftest fix. These are routinely taken, and
+this file has precedent.
 
 ### Verification
+- [Phase 1] Read the full commit (`368e5d4d12a80`). Tags are Link plus
+  two Signed-off-by (author, Shuah Khan). No Reported-by or Tested-by.
+- [Phase 2] `alarmtimer.c:600-603`: `alarm_clock_getres` returns
+  `-EINVAL` without rtcdev. `timerfd.c:433-444`: no RTC check in
+  `timerfd_create`. `alarmtimer.c:232-235`: suspend returns 0 and
+  programs nothing without rtcdev. That is the hang mechanism.
+- [Phase 3] `git blame`: `suspend()` comes from `bfd092b8c2728` (2016),
+  with check lines from `07b7c2b4eca3f`/`c66be905cda24`. `git log` on
+  the file shows no dependent changes.
+- [Phase 3] `git merge-base --is-ancestor 368e5d4d12a80 HEAD`: not in
+  this tree. `git describe --contains` gives `next-20261021~27^2`.
+- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -m`: the thread has 2
+  messages (patch plus the author's ping). No review, NAK or stable
+  discussion.
+- [Phase 4] `lei q` on lore: no other discussion since 2026-10-01.
+- [Phase 4] stable-queue releases: `c66be905cda24` and `07b7c2b4eca3f`
+  (same test) shipped in 6.1/6.6/6.10/6.11 and 6.12/6.15/6.16 stable.
+- [Phase 5] Breakpoints Makefile: `step_after_suspend_test` is built for
+  every ARCH.
+- [Phase 6] `git describe HEAD` gives v7.3.6. The `HEAD` blob
+  `ca2aaab9e4caa` matches the patch's pre-image, and `git apply --check`
+  succeeds.
+- UNVERIFIED: how many specific RISC-V boards lack a wakeup RTC (taken
+  from the author's statement; it does not drive the decision).
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked `git describe HEAD`, the Makefile, and `git show -s
---format=fuller` for the candidate. These established the target,
-subject, body, author, committer, and trailers. The matching project
-directory had no memory index. |
-| 2 | Inspected the upstream diff and numstat, local table, both
-wrappers, both resets, and the PowerPC register and limit definitions.
-Verified the line counts, both guard changes, and conditional MMIO
-consequence. |
-| 3 | Ran line-limited blame on the wrappers, table, and platform limit.
-Checked ancestry against HEAD and adjacent release tags. Read path-
-limited file and author histories, the nearby diffs, and `MAINTAINERS`.
-|
-| 4 | Ran `b4 dig` in lookup, revision, recipient, and mbox modes. Read
-the archived revisions and replies and searched for related reports and
-stable-list messages. Direct web fetches failed. b4 recovered the
-archive evidence, including after initializing its configuration for the
-supplemental searches. |
-| 5 | Semcode was unavailable. Used `git grep` and direct source
-inspection to verify callers, probe ordering, property handling, error
-propagation, reset operations, and sibling driver patterns. |
-| 6 | Checked the upstream diff with `git apply --check --verbose`,
-applied it without fuzz to a disposable source copy, and checked local
-history for an equivalent change. |
-| 7 | Inspected the BestComm and audio Kconfig entries, Makefiles, and
-the last 20 path-limited BestComm commits. |
-| 8 | Cross-compiled the patched driver, shared DMA caller, and both
-audio probe objects. After correcting the initial test configuration,
-verified that `PPC_MPC52xx`, `PPC_MPC512x`, both audio drivers, and
-`PPC_BESTCOMM_GEN_BD` were enabled together. A separate host test using
-the patched wrapper bodies and stubbed hardware callees verified correct
-forwarding for all six valid IDs and rejection of all eight invalid test
-cases before delegation. |
-| 9 | Compared the evidence with the local stable rules. Removed the
-disposable build and test files and verified the reviewed driver files
-were unchanged. Initial sandbox launches had failed from temporary inode
-exhaustion; the checks subsequently completed. |
-
-**Unverified:** No physical-board run, field-incident count, observed
-hardware corruption, or unprivileged trigger was established. The
-decision rests on the verified out-of-bounds lookup in the local probe
-path.
+This small, verified-correct, test-only fix stops a selftest from
+hanging machines without a wakeup-capable RTC. It applies cleanly to
+v7.3.6 and matches earlier stable backports of fixes to this same test.
 
 **YES**
 
- drivers/dma/bestcomm/gen_bd.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../selftests/breakpoints/step_after_suspend_test.c   | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/dma/bestcomm/gen_bd.c b/drivers/dma/bestcomm/gen_bd.c
-index 61b5746e1a972..7bbe9cd7b39ce 100644
---- a/drivers/dma/bestcomm/gen_bd.c
-+++ b/drivers/dma/bestcomm/gen_bd.c
-@@ -321,7 +321,7 @@ static const struct bcom_psc_params bcom_psc_params[] = {
- struct bcom_task * bcom_psc_gen_bd_rx_init(unsigned psc_num, int queue_len,
- 					   phys_addr_t fifo, int maxbufsize)
- {
--	if (psc_num >= MPC52xx_PSC_MAXNUM)
-+	if (psc_num >= ARRAY_SIZE(bcom_psc_params))
- 		return NULL;
+diff --git a/tools/testing/selftests/breakpoints/step_after_suspend_test.c b/tools/testing/selftests/breakpoints/step_after_suspend_test.c
+index ca2aaab9e4caa..727790259429a 100644
+--- a/tools/testing/selftests/breakpoints/step_after_suspend_test.c
++++ b/tools/testing/selftests/breakpoints/step_after_suspend_test.c
+@@ -18,6 +18,7 @@
+ #include <sys/timerfd.h>
+ #include <sys/types.h>
+ #include <sys/wait.h>
++#include <time.h>
  
- 	return bcom_gen_bd_rx_init(queue_len, fifo,
-@@ -342,6 +342,9 @@ EXPORT_SYMBOL_GPL(bcom_psc_gen_bd_rx_init);
- struct bcom_task *
- bcom_psc_gen_bd_tx_init(unsigned psc_num, int queue_len, phys_addr_t fifo)
- {
-+	if (psc_num >= ARRAY_SIZE(bcom_psc_params))
-+		return NULL;
+ #include "kselftest.h"
+ 
+@@ -158,11 +159,21 @@ void suspend(void)
+ 	int err;
+ 	int count_before;
+ 	int count_after;
++	struct timespec res;
+ 	struct itimerspec spec = {};
+ 
+ 	if (getuid() != 0)
+ 		ksft_exit_skip("Please run the test as root - Exiting.\n");
+ 
++	/*
++	 * CLOCK_BOOTTIME_ALARM cannot wake up systems that don't have a
++	 * wakeup capable RTC from suspend. Check if we have a wakeup-capable
++	 * RTC to prevent this test from causing the system to hang after
++	 * it suspends.
++	 */
++	if (clock_getres(CLOCK_BOOTTIME_ALARM, &res) != 0)
++		ksft_exit_skip("No wakeup-capable RTC for CLOCK_BOOTTIME_ALARM\n");
 +
- 	struct psc;
- 	return bcom_gen_bd_tx_init(queue_len, fifo,
- 				   bcom_psc_params[psc_num].tx_initiator,
+ 	timerfd = timerfd_create(CLOCK_BOOTTIME_ALARM, 0);
+ 	if (timerfd < 0)
+ 		ksft_exit_fail_msg("timerfd_create() failed\n");
 -- 
 2.53.0
 
