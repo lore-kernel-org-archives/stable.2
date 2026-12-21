@@ -1,102 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797874589;
-	b=lYnUrz2PwzgfPLoIFy+n8cxZdBu7w8p213S4u3llpEGLNgBk+f3bg/rRdXmlMG10MY2O
-	 f1+L0inGL52/peBff85pfTMSWpmDp7vXsauHOFv91m6BP+ZhCeyTdBrgsFUlX0tUJqxM8
-	 rKNGjRzHnBiZrQkNAU9g+0hiqMKxwpZvm9XyH4EvxT3It3Pd/mf7BGwRljkPU7z9KUMsb
-	 vfzcF/EcqbpO+Sd379B67Uy4qjY4J3SWzg6eW+l6gNL/ciAQAgZwYYUTGVhtixuU3cLxV
-	 1xtIzDLC8A6hey9kXMqWN3gQHzXq71iba2d8uD5jj/83HyE4AML5r8M+sFepFmpb5aQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874589;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=rF9e8xwWlx38MJfYlrtuhuuvkE+mN/gGHJNn2d/X6/o=;
-	b=r7YeOpPjY9E8jt3kyO+Nxb0CeW2ZAtCgWa5SLojiy6TSCqxkM8D2nfA7U71YbE7GhwAg
-	 g/iNaXD+KyOZhzyJft/ckWdyZ/p+t3et3LeLOFZjp+6VRIR5Zw9cBG7eEnyga+E1rxvqe
-	 ex7OLT0bbPN1N7HbHd5nA7BJwjRYUqMnx0qAYV1jvSEmlPMuNlp1leQslku/i1emn64Q5
-	 1BVx46EmUVld16n0olIMauMVr7ykZHfWu7n0S/G20kAQAi8iN1OnKaJaR29DHGEmyGAtr
-	 JUYshcxqtymLimRmE8gZB/CHH6kqLr99NSNfnt6F7svrC/wVW7wppxQ1ma4cqJu9r6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vn4a5kML;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797874586;
+	b=c+d2UfJDiblmS9qTsuF/CXkFMA6UdJRsiDq4omdTAPLuSGXRCLBrd/SBELHq6a28mGbF
+	 sJGxH4rBdcagvbCq7M69cHi6D0nN7nLfDzZ19a3J0ivcWvlMWrGluq/CyJSLNdYpr2Tll
+	 mmunKyG4ivmbGNwyt73YrbB0028lKyti6pLKWJy3TFIGtEHNuztQ8VDbps6YFeG2y3tjY
+	 oYTZdqPWT9DIEJyRVo1fwuLaLHB/wY0rnthdXEZ1bOJQ4wz/jEfU05Kq7XN4prBdhdc9r
+	 B4FTVy/dYGLPkjXQE76Gqs8orXKd9/1GDJmoA0tBwk6zFaGTxniA7IpjD1gQjSwSABQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874586;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=VFaZqIDV5u/nF0OK0OgPRj3iTDW6Mb7g0w5URLakHMc=;
+	b=t20TiHV+rn3DxyvtWx/cgZBlCTkgxYgMw2uzsMeypaSNNSS3oXuYTi5GHsW28HfUviLG
+	 sTEKlm0YOTUCWPAN6feSvw8p+OqQ6kPkxozHoCjmhlgfF6PbwJIVo3lXrcGp0L6KldhLV
+	 hCaWzQPgtMzl7e+JPKGVQXJ7ZlVmgUY4K86cK06WMBXrh6uf1Nl4SbXxuH6e2m3y6ucbr
+	 C50wPz5pE+JguhZr1XhKXZDXDNf6WiKEeloiqlwrSDYpljPVDDDVz96nUKFYT7vfKEh2F
+	 9eo4rtWzvBJJH71yV7f3Ji+ctRKoX4YtLlFji27P5C1EsVB/JlWwRHdt8kQl8js/upw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgbcJcne;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D29608061A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5D29608061A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B008B612EB0E;
+	Mon, 21 Dec 2026 17:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vn4a5kML
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c56dbc6da9so190709e87.3
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:36:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797874587; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ju9ZMxF3yEQhYpvyJ/wQk1fUcEyCiPr7PJoZOWDeC44thvYOR8azN3XW54Hb2BqXjG
-         cs2qPE0WN1KXKqhfToDwRE1ip1UqTTNTp2r1xGKGVjP0fRrJEVP4uGSfvPO+fL6TvAcI
-         nHQCi3ZM3M9/7lkPlqFXTOT9C9vPxlxEXW8v5huaAKwmsLoavpH9bP5EzxQEVzrDfcBF
-         CYJ4wrg1485JYxW6y5lrBteCaZsy5v8UFwJBLqLRykrjgtVBy7zcdPfoMdPjbUPtAeKc
-         +Lpeb3Av9aemGylJBhvnXGjihHJ0QmL8D7rkTeX4pbOnGTxkDb3ydCXXOVJeVk1C1/Yt
-         RCjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rF9e8xwWlx38MJfYlrtuhuuvkE+mN/gGHJNn2d/X6/o=;
-        fh=LJwZOVvAHr2ZHG0KLdouUrIits+ykhmf6zvz55978EA=;
-        b=ZvojNXFMGMR5QZ0xXfpgh2KB1riBPxfh/LY08ka7yASJBSwPOP46OfV9DMdXMT6KFJ
-         S9Z/uDDRfkrs6g+DAdvbmaXlN4b09vgsrJfubXjGiWYZl1tbLRaus1TuMUELgWr2vebk
-         JLUyrEO8l0lZ/JrMl2tyJiravFZbUp8qlNvazCHNcL/p2UurArrLOTLi5xe2D0XDNpY/
-         5fpWTof3rkPw/Ek9gQW13nFhWuDJ0xzrpJ9s85ZrZbGGEerBtXDGup1i0vixizsLp7b7
-         PwU+dVYdPVi5QZW3nn9YtJcVGvtuJZaxU1fHZAPMZ2OCni9gLdCdeJCJGelmP6SwBX5z
-         p4Ng==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797874587; x=1798479387; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rF9e8xwWlx38MJfYlrtuhuuvkE+mN/gGHJNn2d/X6/o=;
-        b=vn4a5kMLBWmja1ezoo5Whu1QCyYMgv+0pLYGbSHbTWG8u34ho/0Z0HeYHI016tcs7f
-         M+lrAZurYMfw0LPvlrt9GCKfk0hXs329CGpuTgnwYW8Pl4hBq+FA3DOXeUz6InNTPPgn
-         eUnFGoG5MhNnjIoj4gdkK1Ehi5bjj5EQdSHizz9+vpTsjSgZZqnWy906s5PYgCkrJhwj
-         L+EbHhxEDliGOnYXi4VJPB6kA1IlnEYSUflPj3bWZlDrBn5GEsZdS2Saiabjk2sshjST
-         SnBzdWh5F8HwET5AzdGUY6kcikq2F7QxqDJdjB8NZYgcVG3TMjEQ0yLbD6oaWWjbKWu6
-         9Ljg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797874587; x=1798479387;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rF9e8xwWlx38MJfYlrtuhuuvkE+mN/gGHJNn2d/X6/o=;
-        b=rEr5vfftjXrqOsw89YxfVhn2/PtTQOAn3HCqZqdJAJFo7+jswkgmNUq6I0yzmzRYly
-         NQS7RwVYHdEvqUu9fEU92XeUMO5G9J9Sd2wsnkxp7YAylN8Cwm6KOcwo6KHP0+ZY83Q7
-         mQlLC0x2I7w7W1RFeVyMOH4hWA8lVwmngogoAQv0QqS+AS0JZ1CTsvCFjD15jzIqBRPZ
-         rQ37RFD6Neh8EExn9wEx2IO+gDAuxNMvDWfk3K1IDgZWIpePtfS4tY4l44jnV57F7EwN
-         Gx5OuSvYzY4h/2nNpk973k4auNSqh9EoKfrxAuuueyB3xnqf5wN0E7V4KLdtbbSu5vWW
-         pV1A==
-X-Gm-Message-State: AB4q+uEHbptfimhJEh9wpE6m6/F4EcKgjCZ6bgWdcZdKp4ew7MEI1ly0
-	rKvWFkAjxRIaA5xX47+Xt2MUMXtXGuozv4o8T3/40kUXKJg6zfXbeawSWTxMy101L6mm1lo0Ans
-	6KxB3LWct2BLyHsGf4JMNg8T2pWP6iJ013A==
-X-Gm-Gg: AZFdTZcuQw9uG+K1JxKsTySEODEUtnKQGaVXi2A32agj+Je2qG3JlYuFM+ObdwgJwtl
-	pU1Q6dDBIkW9JZGG2tSCyj2IpjtkA26jNvzwoe81IP9iZida8VL5CKNgLjEyYb365rFxLdC+RyW
-	aISxNKC92hE4fcK1Iv0sz/un/dFFGKrXp5I3lcQ8Y4lNMBNURRAelUi2ytLgbhLYU6DPvYa6Xtk
-	SXlGtmsJ9S7Bmsy0Q/F+/LWsUhq2Rh+nz8z5ldgCwCddOZOVoQVhIwsGBnOCDtyqk+ku114SnUy
-	oml2iR7JpEbwiKPBWQE+wqNzD9jeZz875zAZL/biNtrS6Ty9LIZW3oqKeQyXL4woTdb32Awpjwo
-	jIwnhyWrhAbCEGL6pImhDyVS56ZxlF7H9kNjUwS/3h1Fk84NfuLu2NCcrqozmKbBQZqfSlfRvzI
-	SofbRgxBhaTPf3FPcEXfb1Y/8gQ7PX2cL06pmliWFaoEUE8Y6SAMYAaG0t0geOBW0OreiY3pm5b
-	B9Q0HUp5udZVu8HpGOD8STOtwh5lyW9gpKgPU9UDUH1U0Ntqt2G5z8LLjZ7rEDbPdTsDuaYlZWT
-	pLNpYP4/oMiZCakc1A==
-X-Received: by 2002:a05:6512:220e:b0:5c1:57ce:d4b4 with SMTP id
- 2adb3069b0e04-5c5808df110mr1922231e87.2.1797874586558; Mon, 21 Dec 2026
- 09:36:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dgbcJcne
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0BF1F000DC;
+	Mon, 21 Dec 2026 17:36:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874586;
+	bh=VFaZqIDV5u/nF0OK0OgPRj3iTDW6Mb7g0w5URLakHMc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=dgbcJcnel9fuLT+ghXNAR/KlzRv7p7SPhWzmosDhdaCxsHPXG4/Lne3zDEiO00wpF
+	 dNsARrqnyoy5VMBF0EAR0xIZNyqDcjcujBbYfVUqPHJiPSfqyJnqa6Hd/wzsipRRG4
+	 Vvm/nToAoO5fFX+2Sg6TsdygWkXzSNbPRFsyqBLvy0A1QxIr3ij9WNDF6ymXGyhBrL
+	 wX9L8vbrNoDO+kItUiTqIRRN2cCEMrsW+8ukzrIsGkKmf4Koctbr9A5LH9/RLVIHFI
+	 l4emMQj2QkKKsw7d+CzzQJKOWmsdQK9FGRidzChi+iS6iPE25rm3tHTjHv1yX9x1X8
+	 i6hr9AIe7kAfA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Sasha Levin <sashal@kernel.org>,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: fw: fix integer overflow in INI dump size calc
+Date: Mon, 21 Dec 2026 12:01:05 -0500
+Message-ID: <20261221171316.1184659-750-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,27 +70,298 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221023050.1520955-1-sashal@kernel.org>
-In-Reply-To: <20261221023050.1520955-1-sashal@kernel.org>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Mon, 21 Dec 2026 18:36:14 +0100
-X-Gm-Features: Aa3M54pXy1xQD9DEXARASLKGfIVMH0ls-hmimiuHoScgl5yCvYVS6DnYbsDyBBA
-Message-ID: <CANiq72mDQokyTRB4e5Ux4es=NYuCXzEtLeyournNN+K18KGW-g@mail.gmail.com>
-Subject: Re: Patch "rust: introduce `.clippy.toml`" has been added to the
- 6.6-stable tree
-To: stable@vger.kernel.org
-Cc: stable-commits@vger.kernel.org, ojeda@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 3:30=E2=80=AFAM Sasha Levin <sashal@kernel.org> wro=
-te:
->
->     Stable-dep-of: 0af5ee5b900d ("kbuild: inhibit all Python bytecode wri=
-ting")
+From: Shahar Tzarfati <shahar.tzarfati@intel.com>
 
-Ditto, i.e. this should be fine as in 6.1.y even if the patches are unrelat=
-ed.
+[ Upstream commit 56fe437aef2dc9bd37ad2b0abd9404a65d69e102 ]
 
-Cheers,
-Miguel
+The INI debug dump get_size handlers compute the region size as
+hdr_size + ranges * (size + sizeof(range)) using u32 arithmetic.
+Both the per-range size and the number of ranges originate from
+debug TLVs with no upper bound, so the multiplication and additions
+can overflow u32. A small value passes the
+size < sizeof(*header) check in iwl_dump_ini_mem_prep().
+
+Add the size computation in each handler using
+check_add_overflow()/check_mul_overflow() and return 0 when the
+result would overflow. For the block handler the variable per-pair
+sizes are summed with check_add_overflow() before computing size,
+since that accumulation can overflow on its own.
+
+Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
+Assisted-by: GitHub-Copilot:claude-opus-4-8
+Link: https://patch.msgid.link/20260921233730.0644f76cd8af.Id0d26b11fcdb33a5eff7824343caa6dc23385fd5@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+
+LLM Generated explanations, may be completely bogus:
+
+**Phase 1: Commit message forensics**
+
+- **1.1 Subject.** Subsystem `wifi: iwlwifi: fw:`, verb "fix". It claims
+  to fix u32 overflow in the INI debug-dump `get_size` handlers.
+- **1.2 Tags.**
+  - Signed-off-by: Shahar Tzarfati (Intel, the author) and Miri
+    Korenblit (the iwlwifi maintainer who applied it).
+  - Assisted-by: GitHub-Copilot.
+  - Link: patch.msgid.link/20260921233730.0644f76cd8af…
+  - There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc:
+    stable tag.
+- **1.3 Body.** The region size is computed as `hdr + ranges * (size +
+  sizeof(range))` in u32 arithmetic. Both `size` and `ranges` come from
+  debug TLVs, and `size` has no upper bound. An overflow can produce a
+  small value that still passes the `size < sizeof(*header)` check in
+  `iwl_dump_ini_mem_prep()`. The fix computes the size with
+  `check_add_overflow()`/`check_mul_overflow()` and returns 0 on
+  overflow.
+- **1.4 Hidden fix?** No. It is an explicit memory-safety fix, and the
+  consequence (an undersized buffer followed by a large write) is only
+  implied in the message. I verified that consequence in Phase 2.
+
+**Phase 2: Diff analysis**
+
+- **2.1 Scope.** One file, `fw/dbg.c`, +31/−6. Three functions change:
+  `iwl_dump_ini_mem_get_size()`, `iwl_dump_ini_mem_block_get_size()` and
+  `iwl_dump_ini_mon_dbgi_get_size()`. This is a surgical, single-file
+  change.
+- **2.2 Before and after.** Each handler used to return a possibly
+  wrapped u32. Now each one returns 0 if any add or multiply overflows.
+  If nothing overflows, the result is exactly the same as before,
+  because the operations happen in the same order.
+- **2.3 Mechanism.** This is an integer overflow that leads to a heap
+  buffer overflow. I confirmed the path in this tree:
+  1. `iwl_dump_ini_mem_prep()` calls
+     `vzalloc(sizeof(*entry)+sizeof(*tlv)+size)` with the wrapped size.
+  2. `iwl_dump_ini_mem()` then calls `ops->fill_range()`.
+  3. For the device-memory regions, `iwl_dump_ini_dev_mem_iter()` calls
+     `iwl_trans_read_mem_bytes_no_grab(..., range->data,
+     le32_to_cpu(reg->dev_addr.size))`. That writes the full, unwrapped
+     size into the small buffer.
+  4. The `WARN(range_size > free_size)` check runs only after
+     `fill_range()` has written, so it does not prevent the overflow.
+
+  Example: `dev_addr.size = 0xFFFFFFF4`. Then `size + 12` wraps, the
+computed region size becomes just the header size, and the check passes.
+- **2.4 Quality.** The fix is obviously correct. Returning 0 is the
+  existing "skip this region" path that `mem_prep` already handles.
+  Regression risk is minimal, because the results for non-overflowing
+  values are unchanged.
+
+**Phase 3: Git history**
+
+- **3.1 Blame.** The code comes from 8d534e96b5000a and c9fe75e9f34704
+  (Shahar S Matityahu, 2018–2019), 66125c42fd59b4 (2023), and
+  34bc27783a31a0 for the dbgi handler (2022). So the bug is old and is
+  present in this tree.
+- **3.2 Fixes: tag.** None to follow.
+- **3.3 Related commits.** Upstream this is 56fe437aef2dc (first in
+  next-20261014, v7.4 merge window). It is patch 6/15 of the "iwlwifi
+  updates 2026-09-21" series. That series has related hardening patches:
+  - ef292778d590e "validate TLV length before reading fields"
+  - 90f99edd71697 "validate txq_id in txq_disable"
+  - 5450e8b28cb4b "validate dram_alloc_id from debug TLV"
+  - 1f602dd4678ab "Don't allocate a DRAM buffer with an invalid ID"
+
+  None of these is in this tree and none has a stable tag. This patch
+does not depend on any of them.
+- **3.4 Author.** Intel iwlwifi developer; applied by the iwlwifi
+  maintainer.
+- **3.5 Prerequisites.** None. `git apply --check` on v7.3.6 succeeds
+  cleanly. `check_add_overflow` and `check_mul_overflow` exist in
+  `include/linux/overflow.h` in this tree.
+
+**Phase 4: Mailing list**
+
+- **4.1 Original thread.** `b4 dig` found the submission as [PATCH
+  iwlwifi-next 06/15]. There was only one revision (v1). The thread mbox
+  has 16 messages: the cover letter plus the 15 patches, with no review
+  replies, NAKs or stable nominations.
+- **4.2 Reviewers.** The patch was posted to linux-wireless by the
+  maintainer. There is no separate review.
+- **4.3 Bug report.** There is no Reported-by. The bug was found by code
+  audit, AI-assisted.
+- **4.4 Series.** Covered in 3.3. This patch is standalone.
+- **4.5 Stable list.** A lei search found only the original posting and
+  no stable discussion.
+
+**Phase 5: Semantic analysis**
+
+- **5.1 Functions.** The three `get_size` ops changed.
+  `iwl_dump_ini_mem_get_size` is used by 6 region types and
+  `mem_block_get_size` by 2 (dbg.c ~1565–1640).
+- **5.2–5.4 Callers and reachability.** The call chain is
+  `iwl_dump_ini_mem_prep()`, reached from the INI dump on a firmware
+  error or a debug time point, or from the root-only debugfs dump. The
+  region TLVs come from the `.ucode` firmware file, parsed when
+  `enable_ini` is on, which is the default (`ENABLE_INI`). They can also
+  come from `iwl-debug-yoyo.bin`. `iwl_dbg_tlv_alloc_region()` validates
+  the id and type but does not bound `dev_addr.size`. An attacker would
+  have to control the firmware files, which needs root, so unprivileged
+  users cannot trigger this.
+- **5.5 Similar patterns.** The paging, txf and mon_dram `get_size`
+  handlers also do unchecked adds, but this patch leaves them alone.
+
+**Phase 6: Local tree**
+
+- **6.1** The tree is v7.3.6. All three buggy expressions are present
+  exactly as in the patch's preimage.
+- **6.2** The patch applies cleanly.
+- **6.3** No other fix for this bug is present.
+
+**Phase 7: Subsystem**
+
+- **7.1** iwlwifi, the Intel Wi-Fi driver. It is IMPORTANT and widely
+  deployed on laptops.
+- **7.2** The driver is very active. This dump code has been stable
+  since 2018–2022.
+
+**Phase 8: Impact and risk**
+
+- **8.1 Who is affected.** All iwlwifi users.
+- **8.2 Trigger.** It needs a malformed or corrupted firmware or debug
+  TLV with huge size fields, plus a dump being taken. That is rare in
+  practice and requires root to set up.
+- **8.3 Severity.** If triggered, it is a heap buffer overflow in a
+  vmalloc'd buffer: HIGH.
+- **8.4 Benefit vs risk.** The benefit is moderate: hardening against
+  out-of-bounds writes driven by the firmware file. The risk is very
+  low: 31 lines, results unchanged for valid input, and the existing
+  skip path is reused.
+
+**Phase 9: Synthesis**
+
+- **For backporting:**
+  - It closes a real kernel heap overflow, verified through
+    `dev_mem_iter`.
+  - The code has existed since 2018 and is in this tree.
+  - The fix is small, self-contained, obviously correct and applies
+    cleanly.
+  - It changes nothing for valid input.
+- **Against backporting:**
+  - Only a malformed or malicious firmware file (root-controlled) can
+    trigger it.
+  - There are no user reports and no stable nomination.
+- **Unresolved:** I did not compile-test it here; it only uses helpers
+  that exist in this tree.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (overflow leading to an out-of-bounds write).
+  3. Important: PASS (memory corruption), with the trigger limited by
+     privilege.
+  4. Small: PASS (+31/−6).
+  5. No new features: PASS.
+  6. Applies to this tree: PASS.
+- **Exception categories:** None apply.
+- **Decision:** This is a low-risk memory-safety hardening patch for a
+  widely used driver. Stable routinely takes this kind of fix for
+  firmware-TLV-driven out-of-bounds writes. The benefit outweighs the
+  near-zero regression risk.
+
+**Verification**
+- [Phase 1] `git show 56fe437aef2dc`: tags are as listed above, with no
+  Fixes/Reported-by/stable.
+- [Phase 2] I read `iwl_dump_ini_mem_prep()`, `iwl_dump_ini_mem()` and
+  `iwl_dump_ini_dev_mem_iter()` in this tree. The `vzalloc` uses the
+  computed size, the `read_mem_bytes` uses the raw TLV size, and the
+  WARN check comes after the write.
+- [Phase 3] `git blame`: the lines come from
+  8d534e96b5000a/c9fe75e9f34704 (2018–19), 66125c42fd59b4 (2023) and
+  34bc27783a31a0 (2022).
+- [Phase 3] `git describe --contains`: next-20261014. The sibling series
+  patches are not in HEAD and have no stable tags.
+- [Phase 3] `git apply --check` on v7.3.6: clean.
+- [Phase 4] `b4 dig -c`, `-a` and `-m`: series 06/15, v1 only, 16
+  messages, no replies.
+- [Phase 4] lei lore search: only the original posting, nothing on
+  stable.
+- [Phase 5] `iwl-dbg-tlv.c`: `iwl_dbg_tlv_alloc_region()` does not bound
+  the size. The `enable_ini` default is ENABLE_INI, and region TLVs are
+  parsed from the firmware file and `iwl-debug-yoyo.bin`.
+- [Phase 6] `git describe HEAD` = v7.3.6, and the preimage code is
+  identical.
+- UNVERIFIED: no local compile test was done; the risk is low because
+  only existing overflow helpers are used.
+
+**YES**
+
+ drivers/net/wireless/intel/iwlwifi/fw/dbg.c | 37 +++++++++++++++++----
+ 1 file changed, 31 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
+index 6621ef9358bce..a314fabbf06dc 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
+@@ -1016,8 +1016,16 @@ static u32 iwl_dump_ini_mem_get_size(struct iwl_fw_runtime *fwrt,
+ 	if (!size || !ranges)
+ 		return 0;
+ 
+-	return sizeof(struct iwl_fw_ini_error_dump) + ranges *
+-		(size + sizeof(struct iwl_fw_ini_error_dump_range));
++	if (check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
++			       &size) ||
++	    check_mul_overflow(ranges, size, &size) ||
++	    check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump),
++			       &size))
++		return 0;
++
++	return size;
+ }
+ 
+ static u32
+@@ -1028,15 +1036,24 @@ iwl_dump_ini_mem_block_get_size(struct iwl_fw_runtime *fwrt,
+ 	struct iwl_fw_ini_addr_size *pairs = (void *)reg->addrs;
+ 	u32 ranges = iwl_dump_ini_mem_block_ranges(fwrt, reg_data);
+ 	u32 size = sizeof(struct iwl_fw_ini_error_dump);
++	u32 range_hdrs;
+ 	int range;
+ 
+ 	if (!ranges)
+ 		return 0;
+ 
+ 	for (range = 0; range < ranges; range++)
+-		size += le32_to_cpu(pairs[range].size);
++		if (check_add_overflow(size, le32_to_cpu(pairs[range].size),
++				       &size))
++			return 0;
++
++	if (check_mul_overflow(ranges,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
++			       &range_hdrs) ||
++	    check_add_overflow(size, range_hdrs, &size))
++		return 0;
+ 
+-	return size + ranges * sizeof(struct iwl_fw_ini_error_dump_range);
++	return size;
+ }
+ 
+ static u32
+@@ -1112,8 +1129,16 @@ static u32 iwl_dump_ini_mon_dbgi_get_size(struct iwl_fw_runtime *fwrt,
+ 	if (!size || !ranges)
+ 		return 0;
+ 
+-	return sizeof(struct iwl_fw_ini_monitor_dump) + ranges *
+-		(size + sizeof(struct iwl_fw_ini_error_dump_range));
++	if (check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_error_dump_range),
++			       &size) ||
++	    check_mul_overflow(ranges, size, &size) ||
++	    check_add_overflow(size,
++			       (u32)sizeof(struct iwl_fw_ini_monitor_dump),
++			       &size))
++		return 0;
++
++	return size;
+ }
+ 
+ static u32 iwl_dump_ini_txf_get_size(struct iwl_fw_runtime *fwrt,
+-- 
+2.53.0
+
