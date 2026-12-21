@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873208;
-	b=XQYXs2CcSBb4c/xt6AmkU1TQCvTq9XWhE64Uuqh64ogTg8mpNrFbQbLuZew9FOImcWPj
-	 JCt9L0zEf17bWviJem2AJUEyHicUFOBZpVpMmTZIz7UJIwFELhDEf3rYDuLgXSjSstHcM
-	 CttTa7zDiZQ+w3RXHYJzFMkoaXFL2xPb3onXPULPHtP0fpJnO0c0DTs1FbQspC3mrvxAF
-	 Uy70yCnij4mbKFSnohh333tyqEQibsDwpSVmHYnpPIl/i5CVKCnsUUQz3iChq6SZZC5m8
-	 +nPUZ+p4pkxD+WT+tvZ1C8d8Qq41A/2Llyz6hqm53RNC1Atq4q8r9kWEV3DNJmjdfZw==
+	t=1797873211;
+	b=VEUqBE1PD4Pv+1sG7XFT0w6qcu6HdCt5GVLqLEmyBDBEaJAOcRBFWvmKI5cuRP8ME87Y
+	 4LspJxkOWpqShLbj9EtYHM/+PqRtFJx/V45RgUrHFTQUlFtlksgpxzBdf4vWM5t90UFDW
+	 UNt7WbK0aQbzV+LBXkwuG7EaxSYCVUeWNskrO3Z7aOl7V1mTbuGAM598cAQqXrM956iYt
+	 diKgDvE39iYy9nmr9/SmM4m65NWXwABuWAKL2mpwImcLOVGcTrV/7oPW5Lcqn2UtoMvj5
+	 aELoD46lorSYey3XorEjxZJpxbrnDYT4uCByjtDZOvKDMaNnDOhBCKVWu7qMVqqZZVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873211;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=l2EjdCwvFJf01vkEdP0nO+s5CoYHNyad60sxNioPW64=;
-	b=2BYpVuTZKmKUX1d8xm6OUcgOwQt9TUGWNc+L0487xEFV1mxMMioL5wGZvtg953bvx6Qe
-	 0j1DtQXZXoFRAsTxfUcXKvQTqz7iUmHn3ohM15bc8eU8N50uuXDYD0bvrwo9D/IA1AE1g
-	 +Hl8epA6W6Ghme1gw07UwvVbWMhx03UUNTbOe1ooyABPHIblrOTq+HIJxDT0gsvaD87Yz
-	 T0mM3p5rN2bbgLU75nhvk70Y0L0gBkejdkANG1rtQgeooM1ykAIVQN9zedRN5+iklVKB7
-	 1jD45Z2ImKwXYnOazh0DkWarFzPLxuVoFAOqBCx+VeV5FH6NPhrmv9/7k0OFwwfthYg==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=AEAO7zoCHcmxGlZmrHdTJJJwgGu/SQ08pJa9E/ndTa0=;
+	b=vADW4nWg4BJHqj8wmnNIYgOGse6t6sx7SWfiNs2B/nTULuPJ1L/suwogha0mcPXcfTB2
+	 fmOozEieK4ucNIafLXahCvM4qkhweCuJErrpMi7CZYfURAvx2AlnoYzMJHT0ItHY1W3rd
+	 NJ9v+tNYWUQRLf4/tiwLOTQMUM7CSmq1tZ46vSOonS5O2RB6FVfRInVwQbm/3GF7l92RZ
+	 7EORoD9TSoD228NkEIOWY3flQc2VMk4tRu4JErj4RRYOWt+MiAJBj0DneLNXA0B5lxFT7
+	 OuIwfICTh2X7JsJziGohmPHcGR98//p1TaPMVv1hTfuEHeiXzffPHik5na3DCAxe70w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgZ9Sg9Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PwD6URYP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C0A606A69F;
-	Mon, 21 Dec 2026 17:13:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B99E4606A69F;
+	Mon, 21 Dec 2026 17:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XgZ9Sg9Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABFA91F008B3;
-	Mon, 21 Dec 2026 17:13:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PwD6URYP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A97A1F00AE9;
+	Mon, 21 Dec 2026 17:13:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873208;
-	bh=l2EjdCwvFJf01vkEdP0nO+s5CoYHNyad60sxNioPW64=;
+	s=k20260515; t=1797873211;
+	bh=AEAO7zoCHcmxGlZmrHdTJJJwgGu/SQ08pJa9E/ndTa0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XgZ9Sg9ZJupKBbqdeiYogV65BlrU2NzUP47r900L7AIi32kla666w076q/TSWAiIE
-	 3kO9/Ty/WIn/9PvyY/NEbjHhnFAjDbeg/epG8+RY+oy733ZCUBJazm1+LzzxV5mEsx
-	 EeBX6RuxXPWwq7U7X4Dyoj+XaK+lfvRRhLVwIgA2oi6pjO82mDWISNzgVWaiKbN45O
-	 IsE8CAYc23QspI+6se2nDN8Il3tKROW+g0UgFwxuH/oFOSn39CCdto5/sW7rEHLnEm
-	 6TYtlUabPy89/HxVtZaerFHFZFWGSIEXk7zRCVQgZZyvW+tBVET6Q/33xKV0UdPeiM
-	 /iGfP9ajrYCcQ==
+	b=PwD6URYP/l5UE/X2HscouMlO+UN7Mln2QVhUnrjwIoweuhHa1d1c808I9NLdj7HsN
+	 843isbfec3jVcsbEYCMvHEzXlPF/OY793COS4jFvchwC2Wrs0EqWpPl82A/TwsZW6U
+	 huzEZMk+K84nnRnMb0uHwYskCAr1BDAbRo+erBLb9YGiHels2WMSVkVLLHMRuco06D
+	 TTzSoYNPzB0w2YqXqUS8qovUUqsfPwXLH3lIg+5Ah8r0d9YSP5cups/emMjoBWv9po
+	 /d7iB+540rd0nethJdpcgHQgsh3nBCSapacUCGfF66CHdLt/8+VQAEPWDt3D9GalZO
+	 PvXPCMjgTExyQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jozef Wludzik <jozef.wludzik@intel.com>,
-	Dawid Osuchowski <dawid.osuchowski@linux.intel.com>,
-	Karol Wachowski <karol.wachowski@linux.intel.com>,
+Cc: Matthew Brost <matthew.brost@intel.com>,
+	Maarten Lankhorst <dev@lankhorst.se>,
+	Francois Dugast <francois.dugast@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] accel/ivpu: Synchronize context abort work with device reset
-Date: Mon, 21 Dec 2026 11:48:42 -0500
-Message-ID: <20261221171316.1184659-7-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] drm/xe: reference VM from PT BOs
+Date: Mon, 21 Dec 2026 11:48:44 -0500
+Message-ID: <20261221171316.1184659-9-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -63,310 +66,329 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jozef Wludzik <jozef.wludzik@intel.com>
+From: Matthew Brost <matthew.brost@intel.com>
 
-[ Upstream commit 2c6be28cee1624b622d5dbd02f85c80bc7b8dbc5 ]
+[ Upstream commit b7368cd1cf22a38b67273acc77ec41ccb521ef09 ]
 
-Acquire pm->reset_lock in ivpu_context_abort_work_fn() to prevent it
-from running concurrently with a device reset. If the lock cannot be
-acquired immediately, skip the abort work to avoid racing with reset.
-The device power management is disabled during reset.
+PT BOs share the VM's dma-resv and therefore must keep the VM alive
+until all PT BOs are destroyed.
+ 
+Take a VM reference from PT BOs to ensure the shared dma-resv remains
+valid for the lifetime of the BOs. Scope the change to PT BOs rather
+than all kernel BOs to minimize risk and avoid extending VM lifetimes
+unnecessarily.
 
-Signed-off-by: Jozef Wludzik <jozef.wludzik@intel.com>
-Reviewed-by: Dawid Osuchowski <dawid.osuchowski@linux.intel.com>
-Signed-off-by: Karol Wachowski <karol.wachowski@linux.intel.com>
-Link: https://patch.msgid.link/20260914083006.892645-1-karol.wachowski@linux.intel.com
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Maarten Lankhorst <dev@lankhorst.se>
+Reviewed-by: Francois Dugast <francois.dugast@intel.com>
+Link: https://patch.msgid.link/20260925201526.1355279-2-matthew.brost@intel.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2c6be28cee16` to the checked-out v7.3.6 tree.** Its context-
-abort worker can run while device reset holds `reset_lock` for writing
-and has disabled runtime PM. The patch makes the worker return
-immediately in that case. That matters because reset itself waits for
-this worker and takes responsibility for aborting outstanding jobs. The
-patch applies without edits, the changed object compiles, and seven
-mocked control-flow tests passed. [Abort worker](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:1210) · [Reset
-path](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_pm.c:126) · [Work
-flush](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_drv.c:514)
-
-## Verification
+I recommend backporting `b7368cd1cf22` to the checked-out **Linux
+v7.3.6** tree. Xe page-table buffer objects borrow their VM’s
+`dma_resv`, but this tree takes a VM reference only for user buffer
+objects. TTM can still need the borrowed reservation during buffer
+destruction. The patch closes that lifetime gap with two matching
+condition changes. It applies cleanly, and the patched `xe_bo.o`
+compiled with Xe enabled.
 
 ### Phase 1 — Commit message
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 1.1 | Record: `git show` confirmed subsystem `accel/ivpu`, verb
-**Synchronize**, and intent to serialize context-abort work with device
-reset. |
-| 1.2 | Record: The complete trailers are `Signed-off-by: Jozef Wludzik
-<jozef.wludzik@intel.com>`, `Reviewed-by: Dawid Osuchowski
-<dawid.osuchowski@linux.intel.com>`, `Signed-off-by: Karol Wachowski
-<karol.wachowski@linux.intel.com>`, and `Link:` to the [original submiss
-ion](https://patch.msgid.link/20260914083006.892645-1-
-karol.wachowski@linux.intel.com). |
-| 1.3 | Record: The body identifies concurrent abort work and reset,
-explains that reset disables PM, and specifies skipping work on lock
-contention. It gives no affected version, crash trace, test result, or
-user report. [Upstream commit](https://cgit.freedesktop.org/drm-
-tip/commit/?id=2c6be28cee1624b622d5dbd02f85c80bc7b8dbc5) |
-| 1.4 | Record: This is an explicit synchronization fix. The locally
-verifiable symptom is `drm_WARN_ON` followed by early return when the PM
-get fails. [Worker entry](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:1218) |
+| 1.1 Subject | Subsystem `drm/xe`, verb `reference`. A page-table
+buffer object (PT BO) should hold its VM alive. |
+| 1.2 Tags | `Signed-off-by: Matthew Brost <matthew.brost@intel.com>`.
+`Reviewed-by: Maarten Lankhorst <dev@lankhorst.se>`. `Reviewed-by:
+Francois Dugast <francois.dugast@intel.com>`. The fourth and final
+trailer is the `Link` to the [original submission](https://patch.msgid.l
+ink/20260925201526.1355279-2-matthew.brost@intel.com). |
+| 1.3 Body | The author identifies a shared reservation whose owner can
+be released before its borrowers. The message gives no observed crash,
+stack trace, or affected release. |
+| 1.4 Hidden fix | The subject describes an ownership change. Its
+concrete purpose is to prevent a use-after-free of the shared
+reservation. |
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 2.1 | Record: `git show --numstat` found six insertions and one
-deletion in `drivers/accel/ivpu/ivpu_job.c`, all in
-`ivpu_context_abort_work_fn()`. |
-| 2.2 | Record: At entry, the worker previously went straight to
-`pm_runtime_get_if_active()`. It now tries the read lock first and
-returns on contention. At exit, a failed PM get goes directly to
-`up_read()`. Every path after a successful get performs the PM put
-before unlocking. [Upstream diff](https://cgit.freedesktop.org/drm-
-tip/commit/?id=2c6be28cee1624b622d5dbd02f85c80bc7b8dbc5) |
-| 2.3 | Record: This is a recovery-path race. The PM helper returns
-`-EINVAL` when runtime PM is disabled. A worker that obtained its PM
-reference earlier could also continue firmware or MMU operations as
-reset entered its write-side section. [PM
-implementation](/home/sasha/linux-cve/drivers/base/power/runtime.c:1232)
-· [Worker operations](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:1221) |
-| 2.4 | Record: The trylock is important. Reset can hold the write lock
-while calling `flush_work(&vdev->context_abort_work)`. A blocking reader
-there would make reset and the worker wait for each other. The patch
-also has a precise limit. Reset disables PM **before** taking the write
-lock and enables PM **after** releasing it. A PM warning remains
-possible in those intervals. [Reset ordering](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_pm.c:126) · [Flush site](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_drv.c:520) |
+| 2.1 Inventory | One file, `drivers/gpu/drm/xe/xe_bo.c`, with two
+insertions and two deletions across two functions. |
+| 2.2 Before and after | `__xe_bo_create_locked()` extends `xe_vm_get()`
+to a VM-associated BO carrying `XE_BO_FLAG_PAGETABLE`.
+`xe_ttm_bo_destroy()` extends `xe_vm_put()` to exactly the same class.
+These are the normal creation and final destruction paths. |
+| 2.3 Mechanism | `xe_bo_is_user()` tests `XE_BO_FLAG_USER`. Xe creates
+its page tables as kernel BOs with the separate `XE_BO_FLAG_PAGETABLE`
+bit, so they missed the existing reference despite receiving
+`xe_vm_resv(vm)`. |
+| 2.4 Quality | The get and put are balanced. VM close releases its root
+and scratch page tables before dropping its own reference, which breaks
+the ownership cycle during normal teardown. The change adds no lock,
+allocation, or interface. A migration-initialization error path has a
+residual risk described in Phase 8. |
 
 ### Phase 3 — Git history
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 3.1 | Record: Targeted `git blame`, `git show`, and `git merge-base
---is-ancestor` traced the separate abort work to `5bbccadaf33e` and its
-PM warning to `7806bad76ac3`. Both first appeared in the v6.15 mainline
-release and are ancestors of local `HEAD`. Reset-side PM disabling came
-from `41a2d8286c90`, present by v6.14. |
-| 3.2 | Record: There is no `Fixes:` trailer to follow. The history
-above establishes the origins of the relevant code independently. |
-| 3.3 | Record: The path-limited 20-commit logs include `9f6c63285737`,
-which balanced PM puts on engine errors, and `72b782097e53`, which
-separated timeout tracking. Local source inspection confirmed that the
-worker still enters without the reset lock. |
-| 3.4 | Record: The path-limited author search found this candidate as
-Jozef Wludzik’s only matching IVPU commit through the candidate revision
-and none through local `HEAD`. Local `MAINTAINERS` lists Karol Wachowski
-and Andrzej Kacprowski for IVPU. Karol signed off the commit.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:8003) |
-| 3.5 | Record: Path-limited history searches, symbol checks, and
-comparison with the upstream parent found no missing prerequisite. The
-entire local worker and both reset begin/complete helpers match their
-upstream-parent counterparts byte for byte. |
+| 3.1 Blame | Both user-only guards trace to `dd08ebf6c3525`, the
+initial Xe driver. Its original source already passed the VM reservation
+to kernel page-table BOs. Ancestry checks place it in v6.8-rc1, after
+v6.7, and in local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes` trailer. Blame and
+inspection of `dd08ebf6c3525` establish the origin independently.
+`b06d47be7c831` subsequently documented the VM-reference ownership rule
+during the GPUVA conversion. |
+| 3.3 File history | Recent local changes include `448e76cbdc665` for
+eviction and `3516f3fae6be3` for an imported DMA-buffer reference.
+Neither changes the PT ownership guards. |
+| 3.4 Author | Local `MAINTAINERS` lists Matthew Brost as an Intel Xe
+maintainer. His path-limited history also includes Xe VM and eviction
+fixes. |
+| 3.5 Prerequisites | The flag, VM helpers, constructor, and destructor
+all exist locally. This was the first patch in its series and builds
+independently of the subsequent CPU-bind changes. |
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 4.1 | Record: Direct Lore retrieval failed with HTTP 503 in `b4`.
-Retrying against the Lore mirror succeeded by exact patch ID. `b4 dig
--a` found one revision, v1. The thread contains the submission, Dawid’s
-review, and Karol’s reply. Neither reply raised an objection or
-nominated it for stable. [Original mail](https://lore-
-kernel.gnuweeb.org/dri-
-devel/20260914083006.892645-1-karol.wachowski@linux.intel.com/raw) ·
-[Review](https://lore-kernel.gnuweeb.org/dri-
-devel/c90719c7-ce9f-42f5-a182-82e00eaaeb31@linux.intel.com/raw) ·
-[Maintainer reply](https://lore-kernel.gnuweeb.org/dri-
-devel/ce048cc5-010b-4483-8b90-d1cf8e220875@linux.intel.com/raw) |
-| 4.2 | Record: `b4 dig -w` and the raw headers confirmed that Karol
-sent the patch to `dri-devel`, copying co-maintainer Andrzej Kacprowski,
-reviewer Dawid Osuchowski, author Jozef Wludzik, Oded Gabbay, Jeff Hugo,
-and Lizhi Hou. |
-| 4.3 | Record: The `Link:` leads to the patch. A separate archive
-search for the worker and PM helper found patch traffic. An independent
-bug report, affected-user count, and hardware test remain unverified. |
-| 4.4 | Record: The submission was a standalone `[PATCH]`. The
-author/date archive search showed the nearby timeout and file-close
-changes as separate submissions. |
-| 4.5 | Record: The stable archive returned no exact-subject match.
-Broader searches found the earlier runtime-suspend fix and an unrelated
-release-diff match. I found no stable-specific technical objection or
-nomination for this candidate. [Stable archive search](https://lore-kern
-el.gnuweeb.org/stable/?q=s%3A%22Synchronize+context+abort+work+with+devi
-ce+reset%22) |
+| 4.1 Submission and review | `b4 dig` matched the committed diff to
+**v8 01/24**. In v7, Dugast asked whether the author had observed a
+failure. Brost said he had not. Sashiko had flagged the lifetime issue,
+and he identified allocation failure during TTM reservation
+individualization as the UAF path. I found no patch-specific NAK or
+stable nomination in the retrieved review. [Reviewer’s
+question](https://lore.kernel.org/intel-xe/arZiVjq3XJHWFpyM@fdugast-
+desk/) · [Author’s reply](https://lore.kernel.org/intel-
+xe/aradAY+S0rWaAsen@gsse-cloud1.jf.intel.com/) |
+| 4.2 Participants | `b4 dig -w` returned Brost, the `intel-xe` list,
+Lankhorst, and Dugast. Dugast reviewed this patch individually.
+Lankhorst reviewed the series and reported running an earlier revision.
+[Series review](https://lore.kernel.org/intel-
+xe/f8917e0b-35e7-4462-8742-b0face89a7e6@lankhorst.se/) |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+author’s reply documents a static finding. No affected-user count, crash
+report, or runtime reproduction was verified. |
+| 4.4 Series and tests | The cover letter says v7 replaced an earlier
+asynchronous VM-put design with PT-held references. Patchwork’s latest
+listed revision, 10, contains the submitted v8 patch. Series KUnit and
+Xe BAT passed. Full Xe CI failed, including `xe_vm@bind-array-enobufs`
+on three platforms and a cursor-suspend abort. The reports do not
+attribute those failures to patch 1. [Cover
+letter](https://lore.kernel.org/intel-
+xe/20260925201526.1355279-1-matthew.brost@intel.com/) · [Patchwork
+revisions and CI](https://patchwork.freedesktop.org/series/149888/) |
+| 4.5 Stable discussion | **Unverified.** The stable archive returned
+HTTP 403 for subject and bug-description searches. Mirror attempts
+returned an access challenge or errors. Public search yielded no stable-
+specific discussion I could verify. |
 
-### Phase 5 — Call paths
+### Phase 5 — Code semantics
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 5.1 | Record: Both diff hunks modify `ivpu_context_abort_work_fn()`. |
-| 5.2 | Record: Semcode was unavailable. `git grep` found the
-`INIT_WORK` registration and three queueing sites: the MMU event IRQ
-handler, firmware job-error handling, and the hardware-scheduling
-timeout worker. The callback itself runs as workqueue work.
-[Registration](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_drv.c:610)
-· [MMU event](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_mmu.c:947) ·
-[Job error](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_job.c:597) ·
-[Timeout](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_pm.c:225) |
-| 5.3 | Record: The worker aborts faulty contexts and discards MMU
-events. Under hardware scheduling it also requests an engine reset and
-resume, then signals and destroys affected jobs. Full device reset
-independently walks all submitted jobs and signals their fences. [Abort
-worker](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_job.c:1210) ·
-[Fence signaling and reset cleanup](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:635) |
-| 5.4 | Record: Both submission ioctls reach `ivpu_submit()` and
-`ivpu_job_submit()`, which starts timeout detection. Separately, driver
-recovery work and PCI reset callbacks enter the write-side reset path.
-This establishes reachability during user workloads. An unprivileged
-user’s ability to force the overlap was not verified. [Submit
-ioctls](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_drv.c:392) · [Job
-timeout setup](/home/sasha/linux-cve/drivers/accel/ivpu/ivpu_job.c:786)
-· [PCI reset callbacks](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_pm.c:378) |
-| 5.5 | Record: Searching IVPU’s other `reset_lock` users found that job
-submission already takes the read side and device reset takes the write
-side. The patch extends that existing locking scheme to abort work.
-[Submission lock](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:943) |
+| 5.1 Functions | The two changed functions are
+`__xe_bo_create_locked()` and `xe_ttm_bo_destroy()`. |
+| 5.2 Callers | The constructor has five direct local callers:
+`xe_bo_create_locked()`, `xe_bo_create_novm()`, `xe_bo_create_user()`,
+`xe_bo_create_pin_range_novm()`, and
+`xe_bo_create_pin_map_at_aligned()`. Page-table creation uses the last
+of these through `xe_bo_create_pin_map()`. `xe_bo_init_locked()`
+registers the destructor with TTM and also calls it directly on a
+placement error. |
+| 5.3 Callees and ownership | `ttm_bo_init_reserved()` stores the
+supplied reservation pointer. On final release,
+`ttm_bo_individualize_resv()` copies fences before switching the BO to
+its private reservation. If the copy returns `-ENOMEM`, the BO retains
+the external pointer. TTM’s delayed-delete worker uses `bo->base.resv`.
+Meanwhile, final `drm_gpuvm_put()` releases the GEM object that owns the
+VM reservation. [TTM release and delayed deletion](/home/sasha/linux-
+cve/drivers/gpu/drm/ttm/ttm_bo.c:193) · [Fence-copy
+failure](/home/sasha/linux-cve/drivers/dma-buf/dma-resv.c:521) · [GPUVM
+reservation release](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_gpuvm.c:1158) |
+| 5.4 Reachability | The render-node VM-create ioctl allocates a root PT
+through `xe_vm_create()` and `xe_pt_create()`. VM destruction releases
+the tree through `xe_vm_close_and_put()`. Local DRM `fdinfo` accounting
+can independently hold a GEM reference to a client PT BO while accessing
+its reservation. Thus dropping the VM’s reference to a PT need not
+finish the BO’s lifetime. [PT allocation and accounting
+registration](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_pt.c:122) ·
+[Accounting reference](/home/sasha/linux-
+cve/drivers/gpu/drm/xe/xe_drm_client.c:238) · [VM
+teardown](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_vm.c:1990) |
+| 5.5 Similar patterns | User BOs already use paired VM references. The
+migration PT BO also carries the page-table flag and a VM. Display page
+tables use a no-VM constructor, so the non-null guard excludes them. |
 
 ### Phase 6 — Local applicability
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 6.1 | Record: `git describe HEAD` returned `v7.3.6` at `1a0388846138`.
-The Makefile independently reports 7.3.6. The unguarded PM check is
-present at local line 1218. [Makefile](/home/sasha/linux-cve/Makefile:2)
-· [Affected line](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_job.c:1218) |
-| 6.2 | Record: `git apply --check --verbose` accepted both hunks with
-an offset of 86 lines and no edits. I applied the patch to a temporary
-copy of the local driver and compiled `ivpu_job.o` against this
-checkout’s prepared x86-64 build tree. The tracked checkout remained
-clean. |
-| 6.3 | Record: The local file history, targeted subject searches, and
-direct source comparison found the earlier PM-reference protection. It
-leaves device reset unsynchronized with the abort worker. |
+| 6.1 Tree and code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Both original guards are present. [Destruction
+guard](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_bo.c:1979) ·
+[Creation guard](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_bo.c:2666)
+|
+| 6.2 Application | `git apply --check --verbose` accepted both hunks
+with line offsets only. I applied the patch to an isolated source copy,
+verified that the build input differed from `HEAD` only at the two
+guards, and compiled `drivers/gpu/drm/xe/xe_bo.o` with
+`CONFIG_DRM_XE=y`. |
+| 6.3 Related fixes | Local `24a22fb3c7314` orders contested VMA removal
+before page-table destruction. It addresses a separate teardown hazard
+and leaves BO-to-VM reference ownership unchanged. I found no equivalent
+fix in the local code. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 7.1 | Record: **PERIPHERAL, platform-specific.**
-`CONFIG_DRM_ACCEL_IVPU` selects the Intel NPU driver on supported x86-64
-PCI systems. The checkout’s current build configuration has
-`CONFIG_DRM_ACCEL` disabled. The verdict concerns users who enable this
-driver in the v7.3.6 source tree. [Driver Kconfig](/home/sasha/linux-
-cve/drivers/accel/ivpu/Kconfig:3) |
-| 7.2 | Record: The last 20 path-limited IVPU commits show active
-maintenance, including firmware validation, IRQ handling, and timeout
-fixes. |
+| 7.1 Criticality | **IMPORTANT.** This is Intel Xe GPU memory
+management. Exposure is specific to systems using the driver. |
+| 7.2 Activity | The latest 20 path-limited local Xe commits include
+page-fault, eviction, VM teardown, and runtime-PM fixes. The subsystem
+is active, while blame establishes that these particular guards are
+longstanding. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 8.1 | Record: The affected population is users of supported Intel NPUs
-running IVPU. |
-| 8.2 | Record: The trigger requires pending or running abort work to
-overlap device recovery or PCI reset. The driver’s separate queueing and
-reset paths establish that overlap is possible. Its field frequency is
+| 8.1 Population | Systems running `CONFIG_DRM_XE` on supported
+hardware. The additional `fdinfo` path requires `CONFIG_PROC_FS`. The
+workspace’s existing `.config` disables Xe, so I enabled it in the
+isolated build. |
+| 8.2 Trigger | The author’s TTM path requires a failed fence-copy
+allocation and BO cleanup that outlives the reservation owner. VM
+creation and destruction are available to users with render-node access.
+Trigger frequency and deliberate unprivileged reproduction are
 unverified. |
-| 8.3 | Record: **MEDIUM** for the verified failure mode. A worker
-entering during the write-locked reset can hit the PM warning and
-abandon its abort attempt. A worker already past the PM get can still be
-processing the engine when reset starts. The evidence establishes
-neither a system crash nor data loss. |
-| 8.4 | Record: **Moderate benefit, low regression risk.** Reset already
-aborts outstanding jobs, so skipping per-context work while reset owns
-the lock is justified. If the worker gets the lock first, reset waits
-for it, potentially including a firmware IPC wait. That cost is confined
-to overlapping recovery paths. [Reset cleanup](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_pm.c:135) · [IPC wait](/home/sasha/linux-
-cve/drivers/accel/ivpu/ivpu_ipc.c:252) |
+| 8.3 Severity | **HIGH.** A stale `dma_resv` can be accessed by kernel
+BO cleanup. The pointer lifetime and failure branch are verified in
+source. No resulting panic or privilege escalation was demonstrated. |
+| 8.4 Trade-off | **High benefit, low overall backport risk.** Two
+balanced checks protect an existing memory-safety boundary. One concrete
+caveat is `xe_migrate_init()`. If migration queue creation fails after
+`m->pt_bo` allocation, its error exit closes the VM before the normal BO
+cleanup action has been registered. That already-retained BO can retain
+a VM reference as well after this patch. Normal migration teardown drops
+the BO before closing the VM. [Migration initialization and
+unwind](/home/sasha/linux-cve/drivers/gpu/drm/xe/xe_migrate.c:477) ·
+[Normal migration cleanup](/home/sasha/linux-
+cve/drivers/gpu/drm/xe/xe_migrate.c:104) |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The local race, independent review, identical affected
-code, clean application, and balanced exits favor backporting. The
-limits are the PM transition windows outside the write lock and the
-absence of on-device runtime validation. Neither undermines the
-exclusion the patch provides while reset holds the lock.
+**9.1 Record:** The case for backporting rests on a verified ownership
+gap, a TTM error path that preserves the borrowed pointer, and a
+matching get/put pair that applies and builds independently. The
+counterweights are VM retention on the migration-init error path and
+mixed series-wide CI. An isolated hardware test, observed crash
+frequency, CI failure attribution, and stable-list discussion remain
+unverified.
 
-**9.2 Record:** I checked the six requested criteria against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10)
+**9.2 Record:**
 
-| Criterion | Result |
+| Stable criterion | Result |
 |---|---|
-| Obviously correct and tested | **PASS.** The changed object compiled.
-Seven tests of the actual patched worker with mocked kernel operations
-passed: writer contention, disabled PM, inactive device, engine-reset
-failure, software scheduling, engine-resume failure, and hardware-
-scheduling success. These checked lock and PM-reference balance. No
-hardware reset test was performed. |
-| Real bug affecting users | **PASS.** An actual device-recovery path
-can run the old worker into its PM warning. |
-| Important issue | **PASS.** The change corrects conflicting fault-
-recovery operations and a reachable kernel warning. Verified severity is
-medium. |
-| Small and contained | **PASS.** Six insertions and one deletion in one
-function. |
-| No new features or APIs | **PASS.** The patch reuses the driver’s
-existing reset semaphore. |
-| Applies to the local tree | **PASS.** Both hunks apply directly and
-the patched object builds. |
+| Obviously correct and tested | **PASS.** The paired lifetime change
+follows the existing user-BO rule, compiles locally, and received two
+reviews and series-level testing. Targeted runtime coverage remains
+unverified. |
+| Fixes a real bug affecting users | **PASS.** Render-client page tables
+share the reservation, and the local tree permits their BO lifetime to
+extend beyond VM close. |
+| Important issue | **PASS.** Kernel use-after-free risk in reservation
+handling. |
+| Small and contained | **PASS.** Two changed predicates in one driver
+file. |
+| No new features or APIs | **PASS.** Only internal reference ownership
+changes. |
+| Applies to the local tree | **PASS.** Both hunks apply cleanly and the
+affected object builds. |
 
 **9.3 Record:** No exception category is needed. This qualifies as a
-driver synchronization fix.
+memory-safety fix.
 
-**9.4 Record:** The verified benefit during device recovery outweighs
-the limited locking risk for v7.3.6.
+**9.4 Record:** Backport `b7368cd1cf22` by itself to this tree. The
+later CPU-bind and migration-queue features are unnecessary for the fix.
+
+### Verification
+
+- **Phase 1.** Matched the supplied subject and blob IDs to the upstream
+  Git object. Read the complete message and all four trailers.
+- **Phase 2.** Checked `git show --numstat`, both diff hunks, the flag
+  definitions, the creation error exits, and the final destructor.
+- **Phase 3.** Ran range-limited blame, inspected the original Xe and
+  GPUVA commits, tested release ancestry with `git merge-base --is-
+  ancestor`, and searched file and author history with paths restricted
+  to Xe.
+- **Phase 4.** Ran `b4 dig -c` and `-w`. The `-a` searches timed out.
+  Recovered the v7 review from b4’s archive cache and the v8 thread from
+  lore’s mbox. Cross-checked the latest listed revision using
+  Patchwork’s series page and v1.0 API after its v1.2 endpoint returned
+  404. Read the KUnit, BAT, and full-CI reports. Stable-archive access
+  failures are recorded in step 4.5.
+- **Phase 5.** Semcode was unavailable. Traced the constructors,
+  callback registration, render ioctls, client accounting, TTM fence
+  copy and delayed deletion, and GPUVM GEM-object release directly in
+  the checkout.
+- **Phase 6.** Checked the tag, Makefile version, local source against
+  `HEAD`, candidate ancestry, nearby fixes, and clean patch application.
+  Verified the isolated build input and confirmed both affected
+  functions in the compiled object.
+- **Phase 7.** Checked Xe’s Kconfig, `MAINTAINERS`, and the latest 20
+  local subsystem commits.
+- **Phase 8.** Inspected render permissions, accounting configuration,
+  VM-close ordering, and migration allocation, cleanup registration, and
+  error exits. `/dev/dri` was absent, so there was no local hardware
+  run.
+- **Phase 9.** Compared these findings with the [checked-out stable
+  kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7). The recommendation relies on the local code and
+  verified patch behavior.
 
 **YES**
 
- drivers/accel/ivpu/ivpu_job.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_bo.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/accel/ivpu/ivpu_job.c b/drivers/accel/ivpu/ivpu_job.c
-index 4689b8ab519d7..eb488e0cc4b8f 100644
---- a/drivers/accel/ivpu/ivpu_job.c
-+++ b/drivers/accel/ivpu/ivpu_job.c
-@@ -1215,9 +1215,12 @@ void ivpu_context_abort_work_fn(struct work_struct *work)
- 	unsigned long ctx_id;
- 	unsigned long id;
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index 2d3c9a1080256..f1cf758bce272 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -1976,7 +1976,7 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
+ 		xe_drm_client_remove_bo(bo);
+ #endif
  
--	if (drm_WARN_ON(&vdev->drm, pm_runtime_get_if_active(vdev->drm.dev) <= 0))
-+	if (!down_read_trylock(&vdev->pm->reset_lock))
- 		return;
+-	if (bo->vm && xe_bo_is_user(bo))
++	if (bo->vm && (xe_bo_is_user(bo) || bo->flags & XE_BO_FLAG_PAGETABLE))
+ 		xe_vm_put(bo->vm);
  
-+	if (drm_WARN_ON(&vdev->drm, pm_runtime_get_if_active(vdev->drm.dev) <= 0))
-+		goto unlock;
-+
- 	if (vdev->fw->sched_mode == VPU_SCHEDULING_MODE_HW)
- 		if (reset_engine_and_mark_faulty_contexts(vdev))
- 			goto runtime_put;
-@@ -1258,4 +1261,6 @@ void ivpu_context_abort_work_fn(struct work_struct *work)
+ 	if (bo->parent_obj)
+@@ -2674,7 +2674,7 @@ __xe_bo_create_locked(struct xe_device *xe,
+ 	 * by having all the vm's bo refereferences released at vm close
+ 	 * time.
+ 	 */
+-	if (vm && xe_bo_is_user(bo))
++	if (vm && (xe_bo_is_user(bo) || bo->flags & XE_BO_FLAG_PAGETABLE))
+ 		xe_vm_get(vm);
+ 	bo->vm = vm;
  
- runtime_put:
- 	pm_runtime_put_autosuspend(vdev->drm.dev);
-+unlock:
-+	up_read(&vdev->pm->reset_lock);
- }
 -- 
 2.53.0
 
