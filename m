@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874462;
-	b=T78bVWELI+bJsE+KYNVD5OcE9GPP+tV+6/HTiC+zReik6TnH7bccejMJQMbNKSKtSF0K
-	 liTzDfGd/s0i6vyRxKjEXKDrNAhpmm3HGLmPXSv8QyHpfglo8cB9GLQ4e+tmAaMQ1/d+g
-	 HjE/+0XYYrXVz7HpKPMWiT5yvuoVu1sUtBZfj1tyYJChiIU283V+vTeH/iJeF1iTJYOjC
-	 YP3kaZ60Pr4bkZFIWUc8WAjR7yECgzL0AeKIvp2ODElsEsQUD5KEkfHk6zd/n8BHoAH/7
-	 QeyUkIqbVgoaQN8Z8oiOg+ESLXCdmZ5L48KaoXrf74oqW8I19PxDS63ogbrYjKQvJxg==
+	t=1797874469;
+	b=sAPJBzX8x/UUQIKRnuTT9yBR+bmNBXYn0Ip8OjpNw+q2aUQTZ4K4clG+OW7aNwTuS7Ba
+	 cqKBb/7rB/WwHTmKgYLP3yykrgjL5PxzmyrKhnokbbmTDtvm5euZEv1rx/eZPFR9MJz3+
+	 p1Kcm6Fy37O0u/eW1uwjNXNpbUfblH5PhB4LJO09mApRuUv0embJU5KHICBkN5bkPmkok
+	 QTw1xE17+ZENByY82PC5QE0CcGrRx1ydLh6OwZU13LVif2yBgfmoq9MCLKmXT6xzqlgZh
+	 aPiSDdJyxFa9+4wyeGbjxaePITZdlO0MYUGuy86/Cq0V6UhvFlBFkrwIue/PO7KGWww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874469;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=T185eC+srzb2AxUlOqemEZT/BYhItQRi0vL2CieIe40=;
-	b=JOGZEJVKeandsQJgM3TARCJcJD9NL4O3Ph/iMNuBLrBkyE5I1t0v4qJPZuv0l0Fj2MDe
-	 ZKmI4LMuFwUzC+VOyDQ2EyyDvG/MNWF2XwqyxTrfgnVYC3bD/uY9nGflXJ+r+PblL5C2q
-	 +7TyEQLYduddVfV5IgRoBUuEEkQARaOKH6OHmK0NZJP6OytkC7iaqsMl/ZnnaATG6tLTH
-	 FsxSMARGg/PxT54V1w7nsUB9N9HSNhXmP5JiFWybTyfoB7KvclJujSf5u2A2mpi11hCOA
-	 UNLa/ARMTIS3SzIfN+74Y4ZTil0DLuLR4AMRJ81FVup1qCLSOmz7ywEnqHPgA2I8kGA==
+	bh=MLjeA8B8vlj+HknBwy2GwMw+dyQgbAtxpwUwCwe/C4w=;
+	b=APXuW1EKHBYhG2WKPxnp0jMf4pwD/rDADTxhympT8mLEvtUOJ86opbg977ccacrcj59S
+	 h3HHZFIy3X08LiR/3xfPZSxqFNFj6diI7ms57XC7wse3TL8yBnEthbvuefcNfiGv5+ntT
+	 4B2Q/XNk5RLN/lMkNnLYe4Kh07I3l3o9Eb2sJdYvRUOJ4zugrQp7+/kYCjj5zWOZCXXB7
+	 5ZJmftZB1pXbKNOH2oVAsVI45Rd0ocXiU3i7dMF0l9GZLifUvrj1SWHU0FdNh+TCIQLo9
+	 OZS/uINX6ky6XInEnbFduFx+xxbr6tx4iNDlgX7tazkN3pBG88XdNJ3PVaxQ/oMlXfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffXYodKp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4snuzxs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C201660A86CB;
-	Mon, 21 Dec 2026 17:34:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7BF60A8833;
+	Mon, 21 Dec 2026 17:34:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffXYodKp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A261E1F000D9;
-	Mon, 21 Dec 2026 17:34:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4snuzxs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBACB1F000DA;
+	Mon, 21 Dec 2026 17:34:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874462;
-	bh=T185eC+srzb2AxUlOqemEZT/BYhItQRi0vL2CieIe40=;
+	s=k20260515; t=1797874469;
+	bh=MLjeA8B8vlj+HknBwy2GwMw+dyQgbAtxpwUwCwe/C4w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ffXYodKpB0/tuap8o4NU1Nh1RqiQyhpaaoi2U4znaRaBxyAvMzo17iuEPOw5Vg/jg
-	 60D3JBm/GQRC5dQnUpHqKn6itOQD8p00f/lt/tP27pSWRK8aRT0xjv422Z52AcMqwN
-	 muen/mDlpZz47PqJEKcARRsolRkEVfs5BBa1FaNF2c/O9RrXFO/8BuyUPIAtsN0SxG
-	 Cpf4tdg1GJB7xjFqNPcotb/JKAnZqJg9YsHVIuT2ikHO05qP4vGr+vm1O5k+6kflZS
-	 4RG7B8cWdXnMVCWXM6wMYWHsOc98z/XrhghKFcYBvGTwlAVywHNjFKcOOAIzxQUmra
-	 1V20Shco80MKA==
+	b=B4snuzxsccS1n0lX3h8lqZlB7pRumNZpJQqfe5wissrnwrbLPcWfWE5Ya3KKLLueq
+	 BGr/WfJwieSp3tQx9NCPabZtvNgoHsjdW3JkPLtpdj0fgXMwkTdtQ42VojbOTbuQ3n
+	 x4pa2Rwi3QkEvJ2Ta1Y7HQQOYTGzV310fsc4nTgw2fVhwdrKVFMCMs+Fs+BAAU9uQf
+	 STLRYvHBsZbqLDnDGy2IaivKcELog5+OqXrf8n8UtplvqQvlwMW5VLtWwZlJhOvFEW
+	 nBfgjz90X8FsAYSzIOmMSzrZZ4z9zCM/foNYLcykgwq9mJ0w4Q0sAgeGauu1/t2MEF
+	 U5wLuUBBzljjw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Avi Weiss <thnkslprpt@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Shuming Fan <shumingf@realtek.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	viro@zeniv.linux.org.uk,
-	linux-fsdevel@vger.kernel.org,
+	yung-chuan.liao@linux.intel.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] fs: clamp FIONREAD result to int range
-Date: Mon, 21 Dec 2026 11:59:53 -0500
-Message-ID: <20261221171316.1184659-678-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] soundwire: intel_auxdevice: add rt766/rt767 codec to wake_capable_list
+Date: Mon, 21 Dec 2026 11:59:58 -0500
+Message-ID: <20261221171316.1184659-683-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,312 +70,295 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Shuming Fan <shumingf@realtek.com>
 
-[ Upstream commit d87631c337258a90e10ffa76eb76bb5b5d559a40 ]
+[ Upstream commit 2e9eff8847a46530ab937696f340b9d5bea2e4ef ]
 
-FIONREAD returns the difference between the file size and the current
-position in an int. When the difference is outside the int range, the
-result wraps, so a file with 4 GiB remaining can be reported as empty.
+rt766/rt767 have wake capability. Add it to the wake_capable_list.
 
-Clamp the result to the signed int range before returning it to userspace.
-Preserve negative counts for file positions past EOF.
-
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Link: https://patch.msgid.link/20261031072208.3096100-2-thnkslprpt@gmail.com
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Shuming Fan <shumingf@realtek.com>
+Link: https://patch.msgid.link/20260929-rt766-wake-v3-1-09c0b82c72a6@realtek.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d87631c33725` to the checked-out v7.3.6 tree.** Its regular-
-file FIONREAD handler can report zero with 4 GiB left to read. On the
-running host kernel, I observed the ioctl succeed with a count of zero,
-then read a byte from the same file descriptor. The checkout contains
-the exact faulty expression. The patch applies cleanly, compiles against
-the checkout, and preserves every count the existing `int` result can
-represent.
+**Backport `2e9eff8847a4` to the checked-out v7.3.6 tree.** Its codec
+driver already recognizes RT766 and RT767, but its Intel SoundWire
+controller can enumerate either codec before the driver supplies its
+wake capability. In that order, the controller skips the device-number
+allocation and register programming needed to recognize the codec’s wake
+signal. I verified that a three-way apply produces exactly the two
+intended table entries, compiled the resulting driver object, and tested
+the affected callbacks. Physical wake from either codec remains
+unverified.
 
-## Phase 1 — Commit message forensics
+## Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `fs`, action `clamp`. The patch bounds the
-regular-file FIONREAD result before writing it to userspace. |
-| 1.2 Tags | `Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>` · `Link:
-https://patch.msgid.link/20261031072208.3096100-2-thnkslprpt@gmail.com`
-· `Reviewed-by: Jan Kara <jack@suse.cz>` · `Signed-off-by: Christian
-Brauner (Amutable) <brauner@kernel.org>`. These are all four trailers. |
-| 1.3 Body | The file size and position yield a difference that can
-exceed the signed `int` output range. Narrowing can make a nonempty file
-appear empty. The author gives 4 GiB as a concrete example and
-explicitly preserves negative counts past EOF. The message names no
-affected release. |
-| 1.4 Hidden fix | The bug is explicit. The subject describes the remedy
-and the body identifies an observable wrong answer. |
+- **1.1 Record:** Subsystem `soundwire: intel_auxdevice`, verb `add`.
+  The stated intent is to identify RT766 and RT767 as wake-capable
+  peripherals.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Shuming Fan
+  <shumingf@realtek.com>`, the `Link:` to the v3 submission, and
+  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
+  trailers. [Original submission](https://patch.msgid.link/20260929-
+  rt766-wake-v3-1-09c0b82c72a6@realtek.com)
+- **1.3 Record:** The author states that both codecs support wake. The
+  message gives no affected version, user report, test result, or
+  observed failure. The enumeration-order explanation comes from the
+  code and the commit that introduced the table.
+- **1.4 Record:** This is a hardware-correctness fix expressed as an ID
+  addition. The table determines how the controller assigns numbers and
+  configures wake routing. [Upstream commit](https://code.googlesource.c
+  om/linux/torvalds/linux/%2B/2e9eff8847a46530ab937696f340b9d5bea2e4ef)
 
-## Phase 2 — Diff analysis
+## Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `fs/ioctl.c`, with 3 insertions and 2
-deletions. Two hunks affect one include and one function,
-`do_vfs_ioctl()`. |
-| 2.2 Before and after | The first hunk includes `<linux/minmax.h>`. The
-second changes the normal regular-file path from writing
-`i_size_read(inode) - filp->f_pos` directly to bounding that difference
-in `loff_t` before `put_user()` writes the `int`. |
-| 2.3 Mechanism | Signed integer narrowing at the userspace boundary. A
-positive difference above `INT_MAX` now yields `INT_MAX`. A difference
-below `INT_MIN` yields `INT_MIN`. Values between the bounds pass
-through, including zero at EOF and `-1` one byte past EOF. |
-| 2.4 Quality | The comparison happens at the width of the file offsets.
-The patch keeps the existing file-type guard, ioctl number, output type,
-and user-copy operation. The compatibility exposure is confined to
-callers observing formerly wrapped values. [Local FIONREAD
-handler](/home/sasha/linux-cve/fs/ioctl.c:549) · [Clamp
-implementation](/home/sasha/linux-cve/include/linux/minmax.h:181) |
+- **2.1 Record:** One file, one hunk, two insertions, zero deletions.
+  Only the initializer for `wake_capable_list[]` in
+  `drivers/soundwire/intel_auxdevice.c` changes. No function body
+  changes.
+- **2.2 Record:** Before the patch, both Realtek IDs miss the lookup.
+  Afterward, manufacturer `0x025d` with part `0x766` or `0x767` matches.
+  When `slave->prop.wake_capable` is already true, the existing code
+  already takes the wake-capable path.
+- **2.3 Record:** The defect is hardware misclassification during
+  enumeration. Peripheral properties start zeroed, and `sdw_bus_probe()`
+  reads the codec properties after the driver’s probe succeeds. If
+  enumeration comes first, the table is what tells Intel to reserve a
+  system-unique number and program the controller. The core retains that
+  number for subsequent assignments. [Probe ordering](/home/sasha/linux-
+  cve/drivers/soundwire/bus_type.c:119) · [Device-number
+  assignment](/home/sasha/linux-cve/drivers/soundwire/bus.c:752)
+- **2.4 Record:** The two pairs agree with the existing codec driver’s
+  IDs. The lookup compares both fields, and allocation, programming, and
+  release use the same wake-capability test. The principal resource
+  constraint is the existing pool of six wake-capable numbers. [Codec
+  IDs](/home/sasha/linux-cve/sound/soc/codecs/rt766-sdca-sdw.c:234) ·
+  [Pool definition](/home/sasha/linux-
+  cve/include/linux/soundwire/sdw_intel.h:454)
 
 ## Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame points to `0a061743af93`, but its diff shows that it
-**moved** the existing subtraction. The same subtraction and `int __user
-*` destination are visible in `1da177e4c3f4`, the Linux 2.6.12-rc2 Git
-import. That establishes a lower bound on the bug’s age. Its original
-introduction predates or coincides with that snapshot. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. The historical
-source and the local handler independently establish applicability. |
-| 3.3 Related history | `0a061743af93` changed FIONREAD dispatch for
-devices. `19bbfe7b5fcc` added the anonymous-inode guard. Both are
-ancestors of local `HEAD`. Neither bounds the count. |
-| 3.4 Author | The scoped `fs/` author history also found Avi Weiss’s
-unrelated Btrfs fix `d0285dfbc3b4`. The local VFS entry lists Christian
-Brauner as a maintainer and Jan Kara as a reviewer. Both participated in
-this patch. [VFS maintainers](/home/sasha/linux-cve/MAINTAINERS:10061) |
-| 3.5 Dependencies | No prerequisite backport identified. The local tree
-provides `clamp_t`, `loff_t`, and both integer limits. The full source
-file matches the candidate’s parent, and the patched file compiled. |
+- **3.1 Record:** Blame identifies `e66f91a2d10b` as the origin of the
+  table and lookup, first present in the v6.6 development cycle. Its
+  message explicitly documents enumeration preceding codec probe and the
+  need for a system-unique HDaudio address. The relevant omission for
+  these two codecs dates to their driver support in `b50ecf5873df`,
+  present by v7.3-rc1.
+- **3.2 Record:** There is no `Fixes:` target to follow. Ancestry checks
+  independently confirmed that the allocator, codec driver, and
+  subsequent codec ID update `60e73c07b3fc` are present in this
+  checkout.
+- **3.3 Record:** Recent history includes equivalent table additions for
+  RT721 (`8168dba757c0`) and CS42L44 (`d08e4d919739`). Upstream RT718
+  and TI codec additions account for the differing patch context.
+- **3.4 Record:** Shuming Fan authored the local RT766/RT767 driver and
+  its additional device IDs. His SoundWire history also includes stream
+  and debugfs changes. `MAINTAINERS` lists Vinod Koul and Bard Liao as
+  the SoundWire maintainers. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:25714)
+- **3.5 Record:** The candidate introduces no symbol or executable-code
+  dependency. The existing allocator, assignment callback, and release
+  callback are sufficient. The earlier series’ ASoC changes are
+  addressed below.
 
-## Phase 4 — Mailing list and external research
+## Phase 4 — Mailing-list investigation
 
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the submission by patch ID.
-It found one revision, v1, dated October 31, 2026. The three-message
-thread contains Jan Kara’s review and Christian Brauner’s maintainer
-reply. It contains no objection, revision request, or stable nomination.
-[Original submission](https://patch.msgid.link/20261031072208.3096100-2-
-thnkslprpt@gmail.com) · [Review](https://lists.openwall.net/linux-
-kernel/2026/11/05/1763) |
-| 4.2 Review coverage | `b4 dig -w` identified Brauner, Alexander Viro,
-Kara, and the `linux-fsdevel`, `linux-api`, and `linux-kernel` lists
-among the original participants. Kara supplied the `Reviewed-by`.
-[Maintainer reply and recipients](https://lists.openwall.net/linux-
-kernel/2026/11/05/3539) |
-| 4.3 Bug report | The commit link leads to the patch itself. The
-submission describes the false-zero case. The thread gives no
-independent reporter, affected-user count, or test result. I verified
-the observable failure separately. |
-| 4.4 Series | `b4` found a single patch, and Brauner identified it as
-`[1/1]`. The subsequent VFS pull request also describes the 4 GiB
-failure. [Maintainer reply](https://lists.openwall.net/linux-
-kernel/2026/11/05/3539) · [VFS pull request](https://lore.kernel.org/all
-/20261110-vfs-7.4-rc3.fixes-a971ed79be85@brauner/) |
-| 4.5 Stable discussion | I found no stable-specific rationale or
-objection for this change. The October–November stable-archive search
-returned five subjects mentioning FIONREAD, all concerning a different
-sockmap issue. This finding is limited to the searches performed. |
+- **4.1 Record:** `b4 dig` identified v1 on September 23, v2 on
+  September 24, and standalone v3 on September 29. Mark Brown asked for
+  threading and a cover letter on v1. Vinod Koul confirmed application
+  of v3. The retrieved threads contain no technical objection, hardware
+  test report, or stable nomination. A newer-revision check found no
+  later submission. The v3 email contains a stray v4 changelog template,
+  whose alternate message ID returned 404. [v1
+  discussion](https://lore.kernel.org/r/arPHDk4C5U4xAonI@sirena.co.uk) ·
+  [v3 maintainer reply](https://lore.kernel.org/r/179101569832.158974.16
+  885332546336665063.b4-ty@kernel.org)
+- **4.2 Record:** `b4 dig -w` confirmed that v3 went to Vinod Koul and
+  copied the Linux sound and kernel lists, Oder Chiou, and other Realtek
+  recipients. Koul’s reply confirms upstream acceptance. It contains no
+  independent testing endorsement.
+- **4.3 Record:** The commit links to the submission. I found no
+  separate RT766/RT767 wake-failure report, reproduction, or affected-
+  user count.
+- **4.4 Record:** In v2 this was patch 1/3. Patch 2 added generic ASoC
+  machine-driver codec information and routes. Patch 3 changed codec
+  initialization. Brown took patches 2 and 3 separately. The local tree
+  lacks those upstream commits and the generic RT766/RT767 route
+  entries. Intel bus numbering operates independently of those routes,
+  so this candidate fixes enumeration on its own. Full generic sound-
+  card setup is a separate matter. [v2 cover letter and discussion](http
+  s://lore.kernel.org/r/20260924-rt766-v2-0-e0b63606a5e8@realtek.com)
+- **4.5 Record:** Direct stable-archive queries returned HTTP 403. Two
+  archive mirrors returned no matches for `rt766`. I could not establish
+  a stable-specific discussion or objection.
 
-## Phase 5 — Code semantics and reachability
+## Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `do_vfs_ioctl()` is the only modified function. |
-| 5.2 Callers | The native `ioctl` syscall calls it after descriptor
-validation and the security hook. The `CONFIG_COMPAT` ioctl default path
-calls it after its corresponding checks and pointer conversion. [Native
-call](/home/sasha/linux-cve/fs/ioctl.c:583) · [Compat
-call](/home/sasha/linux-cve/fs/ioctl.c:638) |
-| 5.3 Callees | The affected branch reads the inode size through
-`i_size_read()`, subtracts the file’s `loff_t` position, and writes
-through `int __user *` with `put_user()`. Nonregular files and inodes
-marked `S_ANON_INODE` take the existing `vfs_ioctl()` branch. [Dispatch
-and output](/home/sasha/linux-cve/fs/ioctl.c:549) |
-| 5.4 Reachability | A process with an accessible regular-file
-descriptor can reach the calculation through an ordinary FIONREAD ioctl.
-I exercised this path as effective UID 1000. |
-| 5.5 Similar patterns | A search under `fs/` found this exact
-subtraction only in `fs/ioctl.c`. The pipe FIONREAD handler sums queued
-pipe-buffer lengths. It uses a separate calculation. [Pipe
-handler](/home/sasha/linux-cve/fs/pipe.c:700) |
+- **5.1 Record:** The changed object is `wake_capable_list[]`. Its only
+  lookup function is `is_wake_capable()`.
+- **5.2 Record:** The lookup has three callers.
+  `intel_get_device_num_ida()` selects the allocator,
+  `generic_new_peripheral_assigned()` validates the assigned number and
+  conditionally programs the controller, and
+  `intel_put_device_num_ida()` releases the number during removal.
+  [Intel callbacks](/home/sasha/linux-
+  cve/drivers/soundwire/intel_auxdevice.c:127)
+- **5.3 Record:** On a wake match, `ida_alloc_range()` reserves a
+  system-unique number from 6 through 11. On ACE2.x,
+  `intel_program_sdi()` sets the corresponding bit in the link’s
+  `LSDIID` register. Lunar Lake’s low-power wake check examines exactly
+  bits 6 through 11 of HDaudio `STATESTS`. [SDI
+  programming](/home/sasha/linux-
+  cve/drivers/soundwire/intel_ace2x.c:1118) · [Wake-status
+  filter](/home/sasha/linux-cve/sound/soc/sof/intel/lnl.c:136)
+- **5.4 Record:** The verified path is Cadence status work →
+  `sdw_handle_slave_status()` → `sdw_program_device_num()` →
+  `sdw_assign_device_num()` → Intel allocation and assignment callbacks.
+  This is normal hardware enumeration. It requires no userspace syscall.
+  On ACE2.x, SOF starts the bus during DSP probe, before its machine
+  check. [Status handling](/home/sasha/linux-
+  cve/drivers/soundwire/bus.c:1916) · [Intel startup](/home/sasha/linux-
+  cve/sound/soc/sof/intel/hda.c:923) · [SOF probe
+  ordering](/home/sasha/linux-cve/sound/soc/sof/core.c:375)
+- **5.5 Record:** RT721 and multiple Cirrus codecs use the same table
+  mechanism. The RT766/RT767 codec match table already contains both
+  manufacturer/part pairs for SoundWire device versions 3 and 4.
 
-## Phase 6 — Local-tree applicability
+## Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe --exact-match HEAD` returned `v7.3.6`,
-commit `1a0388846138`. Its FIONREAD branch writes the unbounded
-subtraction to the caller’s `int`. [Local faulty
-line](/home/sasha/linux-cve/fs/ioctl.c:553) |
-| 6.2 Backport difficulty | Clean application. `HEAD:fs/ioctl.c` and the
-upstream parent’s file have identical blob ID `1c152c2b1b67d`. `git
-apply --check` passed. The patched translation unit compiled with the
-checkout’s x86-64 headers and kernel compiler flags. |
-| 6.3 Equivalent fix | The local FIONREAD history shows the earlier
-dispatch fix. Direct inspection confirms the narrowing remains in the
-current handler. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138e`. Both IDs are present in the codec driver and absent
+  from the local Intel wake table. [Local wake table](/home/sasha/linux-
+  cve/drivers/soundwire/intel_auxdevice.c:53)
+- **6.2 Record:** Plain `git apply --check` failed because neighboring
+  RT718 and TI entries differ. An isolated `git apply --3way --index`
+  succeeded without conflict. Its output was byte-for-byte identical to
+  the reviewed two-line backport and compiled successfully.
+- **6.3 Record:** A path-limited history search and direct inspection
+  found no equivalent local ID fix. The property-based path covers the
+  case where probing has already established wake capability. The early-
+  enumeration case remains exposed.
 
 ## Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **CORE**. `fs/ioctl.o` is built into the VFS. The
-affected operation is specifically a byte-count query on ordinary
-regular files. [VFS build list](/home/sasha/linux-cve/fs/Makefile:10) |
-| 7.2 Activity | The latest 20 local `fs/` history entries show active
-maintenance. File-specific history and the matching parent blob
-establish that intervening work poses no application conflict here. |
+- **7.1 Record:** **IMPORTANT**, platform-specific. This is Intel
+  SoundWire peripheral enumeration and HDaudio wake routing.
+- **7.2 Record:** The last 20 local SoundWire changes show active
+  maintenance in enumeration, clock handling, bus validation, Intel
+  controller code, and hardware quirks. The wake table itself is an
+  established mechanism.
 
 ## Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Programs using FIONREAD on ordinary regular files.
-The relevant condition is the distance between the current position and
-EOF, so file size alone does not determine exposure. |
-| 8.2 Trigger | The difference falls outside `INT_MIN` through
-`INT_MAX`. The result is deterministic for a fixed size and position.
-The unprivileged host test exercised both sides of the range. Workload
-prevalence is unverified. |
-| 8.3 Severity | **MEDIUM**, a demonstrably wrong userspace result. On a
-4 GiB file at offset zero, the ioctl succeeded and wrote `0`. An
-immediate read returned the byte `B`. This assessment rests on the false
-count itself. |
-| 8.4 Trade-off | **Clear correctness benefit, low regression risk.**
-Saturation keeps a large positive count positive and a far-past-EOF
-count negative. Every representable count keeps its exact value. The
-only identified compatibility concern is software relying on the old
-wraparound. |
+- **8.1 Record:** The affected population is systems that enumerate an
+  RT766 or RT767 through the Intel SoundWire driver. The verified
+  register-level wake example is Lunar Lake.
+- **8.2 Record:** The trigger is device-number assignment while
+  `slave->prop.wake_capable` is false. Probe ordering can produce that
+  state. I found no field data on its frequency or evidence of a direct
+  unprivileged software trigger.
+- **8.3 Record:** **MEDIUM**, functional loss. The controller can skip
+  the routing needed to recognize a low-power codec wake. The verified
+  failure is the omitted programming. A missed headset event on a
+  particular machine was not documented.
+- **8.4 Record:** **Favorable benefit-to-risk ratio.** The fix gives two
+  supported codecs the routing their hardware requires. Effects on
+  allocation are confined to the existing six-slot wake pool. A full
+  pool can return `-ENOSPC`, but I found no affected topology reporting
+  exhaustion. [Allocator behavior](/home/sasha/linux-cve/lib/idr.c:368)
 
-The host syscall ran on `7.3.4+deb14-amd64`. The patched column comes
-from a separate executable test of the candidate expression with the
-checkout’s actual `i_size_read()` and `clamp_t` definitions.
+## Phase 9 — Synthesis
 
-| Bytes to EOF | Host ioctl output | Patched expression |
-|---:|---:|---:|
-| 4,294,967,296 | 0 | 2,147,483,647 |
-| 2,147,483,648 | −2,147,483,648 | 2,147,483,647 |
-| 0 | 0 | 0 |
-| −1 | −1 | −1 |
-| −2,147,483,649 | 2,147,483,647 | −2,147,483,648 |
+- **9.1 Record:** Evidence for backporting is the exact local ID match,
+  the documented probe-order problem, the verified wake-register path,
+  the successful three-way apply, and the passing object build and
+  callback tests. Limitations are the finite ID pool, absent generic
+  machine routes, and lack of a physical wake test or field report.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-## Phase 9 — Final synthesis
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Exact codec IDs verified,
+  driver object compiled, lookup and callback tests passed. Test
+  coverage was software-only. |
+  | Real bug affecting users | PASS | Early enumeration skips wake
+  routing for hardware the codec driver recognizes. |
+  | Important issue | PASS | Loss of peripheral wake is a functional
+  hardware issue covered by the stable quirk rule. |
+  | Small and contained | PASS | Two initializer entries in one file. |
+  | No new feature or API | PASS | Both IDs select an existing
+  controller behavior. |
+  | Applies to this tree | PASS | Verified clean three-way application
+  with exactly two insertions. |
 
-**9.1 Record:** The case for backporting rests on a directly observed
-false count, the identical faulty source in v7.3.6, a reviewed single-
-function fix, clean application, compilation, and passing boundary
-tests. The compatibility consideration is the change to previously
-wrapped results. I did not boot a patched v7.3.6 kernel or run a compat
-binary. The number of affected applications and the exact pre-Git origin
-remain unverified.
-
-**9.2 Record:** Assessment against the local [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9).
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | VFS review, successful
-x86-64 compilation, and 12 passing boundary cases using the candidate
-expression. |
-| Fixes a real user-visible bug | **PASS** | Successful ioctl reported
-zero immediately before a successful read. |
-| Important issue | **PASS** | False emptiness is a material correctness
-failure in an existing userspace interface. The local rules explicitly
-admit this class of practical problem. |
-| Small and contained | **PASS** | One include and one expression, 3
-insertions and 2 deletions in one file. |
-| No new feature or API | **PASS** | Existing command, argument, and
-signed `int` output. |
-| Applies to the local tree | **PASS** | Identical starting blob,
-successful application check, and successful compilation. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-direct bug fix.
-
-**9.4 Record:** Recommend backporting the upstream commit as written to
-v7.3.6.
+- **9.3 Record:** The applicable exception is a hardware-specific
+  device-ID addition to an existing driver’s quirk table.
+- **9.4 Record:** The existing codec support and independently reachable
+  bus-level fix justify the backport to v7.3.6.
 
 ## Verification
 
-- **Phase 1.** Located the commit by a path-limited subject search and
-  read its full message. Verified the author, four trailers, stated
-  failure, and past-EOF requirement.
-- **Phase 2.** Inspected `git show --numstat -p`, the local file and
-  offset types, the clamp definition, integer limits, and x86
-  `put_user()` conversion. Confirmed two hunks and the precise narrowing
-  point.
-- **Phase 3.** Ran line-limited blame, inspected the dispatch commit and
-  initial Git snapshot, checked ancestry, and searched path-limited
-  file, function, and author histories. An initial bad revision argument
-  was corrected using the import hash from the file history. Checked
-  reviewer roles against `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, then its revision, recipient, and mbox
-  modes. The installed version required separate `-a` and `-w` calls.
-  Read all three messages and the VFS pull request. Direct archive pages
-  returned access errors. The mbox, public mail mirror, and broader
-  archive queries supplied the discussion and stable-search results.
-- **Phase 5.** Semcode was unavailable. Searched the checkout for
-  callers, the exact subtraction, and sibling handlers. Read both
-  syscall entry points, the file-type guard, `i_size_read()`, and the
-  pipe handler.
-- **Phase 6.** Verified the exact tag, Makefile version, blob
-  identities, local history, clean patch application, and compilation of
-  the complete patched `fs/ioctl.c` in a temporary directory. Verified
-  the checkout’s file still matched `HEAD`.
-- **Phase 7.** Checked `fs/Makefile`, the VFS maintainer entry, and 20
-  path-limited `fs/` history entries.
-- **Phase 8.** Ran ten unprivileged host ioctl boundary cases,
-  independently checked the false-zero result against an actual read,
-  and ran 12 patched-expression cases covering both signed limits, in-
-  range values, and extreme file offsets. All assertions passed.
-- **Phase 9.** Read the checkout’s stable rules and confirmed mainline
-  ancestry of the candidate. The verdict uses the local source, observed
-  behavior, and scoped tests. Full patched-kernel runtime testing and
-  application prevalence remain unverified.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject in path-limited Git history. `git show`
+confirmed the author, message, trailers, and commit identity. |
+| 2 | Inspected the full diff, `--numstat`, local codec IDs, lookup,
+allocation, release, and assignment code. Confirmed one hunk and
+`+2/−0`. |
+| 3 | Ran line-limited blame, file and author histories,
+function/subject searches, `git show` on the introducing and related
+commits, and targeted ancestry checks. These established when the
+allocator and codec support appeared and which prerequisites are local.
+|
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 and v2
+mailboxes, and checked for newer revisions. Initial archive fetches
+returned 503. The retry recovered the matched thread. Read the replies
+and cover letter, followed the commit link, and searched for bug and
+stable discussion. The canonical stable search remained inaccessible. |
+| 5 | Traced callers and callees in the SoundWire core, codec probe,
+Intel controller, SOF startup, and Lunar Lake wake handler. Checked the
+register writer, status mask, pool constants, and analogous entries. |
+| 6 | Checked `HEAD`, Makefile version, relevant file contents and
+history, plain application, reduced-context application, and isolated
+three-way application. Compared the two successful outputs byte-for-
+byte. Kbuild produced an x86-64 `intel_auxdevice.o`. The checkout’s
+source file was untouched. |
+| 7 | Checked SoundWire and Realtek entries in `MAINTAINERS`, Intel
+driver Kconfig, and the last 20 path-limited SoundWire commits. |
+| 8 | Compiled the actual lookup before and after the change. Across all
+65,536 Realtek part IDs, only `0x766` and `0x767` changed. For those
+parts, every manufacturer ID was checked. All 12 before/after callback
+cases passed for the two codecs and an unlisted control, with the wake
+property both set and clear. ID allocation, release, and register
+programming used test doubles. |
+| 9 | Compared the evidence against the checkout’s stable rules.
+Physical wake behavior, field incidence, and the number of affected
+machines remain unverified. |
 
 **YES**
 
- fs/ioctl.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/soundwire/intel_auxdevice.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/ioctl.c b/fs/ioctl.c
-index 1c152c2b1b67d..ecc2a4cfe6100 100644
---- a/fs/ioctl.c
-+++ b/fs/ioctl.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/syscalls.h>
- #include <linux/mm.h>
-+#include <linux/minmax.h>
- #include <linux/capability.h>
- #include <linux/compat.h>
- #include <linux/file.h>
-@@ -550,8 +551,8 @@ static int do_vfs_ioctl(struct file *filp, unsigned int fd,
- 		if (!S_ISREG(inode->i_mode) || IS_ANON_FILE(inode))
- 			return vfs_ioctl(filp, cmd, arg);
- 
--		return put_user(i_size_read(inode) - filp->f_pos,
--				(int __user *)argp);
-+		return put_user(clamp_t(loff_t, i_size_read(inode) - filp->f_pos,
-+					INT_MIN, INT_MAX), (int __user *)argp);
- 
- 	case FS_IOC_GETFLAGS:
- 		return ioctl_getflags(filp, argp);
+diff --git a/drivers/soundwire/intel_auxdevice.c b/drivers/soundwire/intel_auxdevice.c
+index ece5fba7c6b76..608c3d792be76 100644
+--- a/drivers/soundwire/intel_auxdevice.c
++++ b/drivers/soundwire/intel_auxdevice.c
+@@ -73,6 +73,8 @@ static struct wake_capable_part wake_capable_list[] = {
+ 	{0x025d, 0x717},
+ 	{0x025d, 0x721},
+ 	{0x025d, 0x722},
++	{0x025d, 0x766},
++	{0x025d, 0x767},
+ 	{0x04b3, 0x9356},
+ 	{0x0102, 0x5572},
+ 	{0x0102, 0x5682},
 -- 
 2.53.0
 
