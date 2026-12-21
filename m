@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873822;
-	b=I1Nc0iidrmg9rekDQDX6zIJW/fIEn03jZHp8ZsBErnlVGcbTn8Ldu5VgDwgpE138IrF9
-	 CUDbzu0ImWnO9+MGuJyySiRRNVgLQ/PZxDmPz9J1UZL03BWAaR7WEJ4wtZ9/8YTj1BhX1
-	 g56zlEEe8hmZYFWtzKy9F1H1+f1ffEjeVGnGNsYmus0X3bFeWvOIX0fTyQ7D6tPNM6Sii
-	 i0P2T7scvyhmzGXdvg59atfvB/exj8q8ruvZt0JXsFLtFU1FMsIKL6FFfJ4z1KGVsn/BG
-	 ryv5mGVwWWi/ZkFhl1g957EYlojeVpd1YMcMlevTPVjGM0ZBX8kZhP+upqp4HLQLwIw==
+	t=1797873835;
+	b=D4i6o6XTDeyN7edDi7V1izISvMdiCSXgn1qyD+G5a3A+lOLxawpe8yPkkoXkbW+vJMjx
+	 RDcChP70Hix0/Gc2NcUBB9xuWb1ZZQRoC0XFXZvMWcSS7GSLXGryYsee1x9h/3e8p/6Xb
+	 Hj4hKAlijMSQdfZ6X7R8VgSSP1SjueukSz2hkfULC1uAPyng1LEx6rNjpXp3hJH1mxXgj
+	 F2Vw87DxylstAtgew9+tpQOxoklgTqKG1yw0YSauv7VCcnAqS4PtHmYQpAX0sQsnINFJK
+	 HFB9Oc5IRtO5nNko0+vDb/nEVQ4ly6cPJlLYTU/vZEWyCzdsrRFMUB+m1+4N8Tl6b0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873835;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
-	b=tohq2aPn8WrFK6ddYiXnQkOao+ED2ajqd2bh2lG0sLWACuPXigajYmbRVOj6fRc2t9Gr
-	 eCCIj1MERb1CfCMTCXIrsjDl4yateOeCJTZxO8KmdZx6fs2M2CwEVlqWZgpGYr3itbxiP
-	 lnbQVFnZEb3UC7AguCl0dm0h803UYFc/ZM0vmiRsH89lrcd4zEF2f18EKIcqN9SRWqioS
-	 bmtBvbx5NneqsCZ3kR1tlgsV7dHQZDYuE2FCoPX1CgNiMUBDkzQiUJQDKP2ODbmeIBCmc
-	 qdJcGSzB5QOGvID96AgNaNbYrbTXcZMei/GCm+p5YePDmFF6BsQCm72TVC8pIF3+hsw==
+	bh=G+NOdjHkHl9vN4iGljGuXIxxlcOYyOo/fR1xEYtCypc=;
+	b=a91KQ1QHQZJBnXb6zCXzimD3O7pOh3+u9P24iISTF8dR12ZFUMcnawvUQYWm6wDSzDd9
+	 ISIRNef8FcahAr4WpLjoTZ2Q9vEGtlj7mxCWSFPkbaEIL+POIfbrT4kpm9tZsukQpqR3O
+	 ELLooBQAOiPVsAVhUGd1rQBsGkNe53NTDCv0FoZ6X6k01k+6AAww/nfW3ZGeviiM+LHAQ
+	 YZRGNJqjf0ZxZsKMXnU1d9ZujQeqkD75aqQcWljVsKq3MaeXQCvcx8tVaeeuhUoGghCnn
+	 Q4CgipjUmaXVUXy0YWg4UbYoSGqaGqHsgWOGtq9ShmRkFWGdcu9HJXUubc4/Iu+52jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqLeRYZL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A22326084258;
-	Mon, 21 Dec 2026 17:23:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BD96072A0B;
+	Mon, 21 Dec 2026 17:23:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5mOsZHr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32AD61F00AC4;
-	Mon, 21 Dec 2026 17:23:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqLeRYZL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C018D1F000E4;
+	Mon, 21 Dec 2026 17:23:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873822;
-	bh=O49KjY42cMzxEF+mDK+/jnjuvUE01jOzTvQSILmnMMs=;
+	s=k20260515; t=1797873834;
+	bh=G+NOdjHkHl9vN4iGljGuXIxxlcOYyOo/fR1xEYtCypc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d5mOsZHrkzq3vW6q9SWFiWx7h6K1KPEjriTqVuaT4u2F1H+PaGUBw+giYvTnZH/Cv
-	 i0eLe8WzqHO12SjmYXejshxEScwY3dAy2bSNMs4RNhnMTfaGmPLzR/UNWeGdApHhl6
-	 l96ZOrJDaYwOGPlIRB98jCJEji9xxO4npbeXRkB0wi4zSRh9xUshoqfLkVPMvzL7xT
-	 6utruT3RzZIywHOQv/d35PGweXRxuxeB4CiUSLXj2IO7d6w27q6rLIJovwWTP91Hv9
-	 jcbup7vJjKDupbg1eY5ZiK1IogjOatofzowRmnaPlBmdqpLXd1zCODTwT4GXNcrwk6
-	 mlJXVOvHq8l6A==
+	b=fqLeRYZLJkOXpLbq9+coWqYSpw69pmoZfcdbpGS/hGtsDWeyOQfAODT9CVUITD9Gl
+	 ImEVwf25j59hUl7nhUVPrgeQ++/8Jas8edQTGQWRn47fNbc4Av64Bk8LFQ8aJQlNaS
+	 cwGrRQaQB4dORo0KcI34ieQixxdGretMnC6w/+8MR7T015OGLMXmWeXdCRGKtehHyK
+	 rC9aB3+L3VO6EH+vGlRseKzi58WacyQjhKzDqeXhRSbQ0Gf8od6FTQPDa5+IxwiioB
+	 MqY03fqAer5s7E1d9oRReIacDIBKdm6uliu3pvpLiu6IewoS3sUvyfUiN7JYxgNTAu
+	 6NkjY8bqtzekw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	jiri@nvidia.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] devlink: fix the enum behind DEVLINK_ATTR_RELOAD_LIMITS
-Date: Mon, 21 Dec 2026 11:54:15 -0500
-Message-ID: <20261221171316.1184659-340-sashal@kernel.org>
+	dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: bestcomm: ata: drop unused local variable 'inc'
+Date: Mon, 21 Dec 2026 11:54:22 -0500
+Message-ID: <20261221171316.1184659-347-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,346 +70,278 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 6c53effab88df871c5196b4f026cdac6943283e2 ]
+[ Upstream commit db1a748a3509da959c547689af40e8a064a19c6b ]
 
-DEVLINK_ATTR_RELOAD_LIMITS carries enum devlink_reload_limit, the spec
-says enum devlink_reload_action. The two are unrelated, and have
-a different set of values (bits 1, 2 vs bits 0, 1).
+bcom_ata_init() declared and assigned a struct bcom_ata_inc *inc that
+was never read, tripping clang -Wunused-but-set-variable:
 
-AFAICT this is a cosmetic change - both DEVLINK_RELOAD_LIMIT_UNSPEC
-and the out of bounds bit 2 will be rejected either way because drivers
-don't declare them as supported. User will see either a policy
-validation failure or "Requested limit is not supported by the driver".
+  drivers/dma/bestcomm/ata.c:58:23: error: variable 'inc' set but not
+  used [-Werror,-Wunused-but-set-variable]
+     58 |         struct bcom_ata_inc *inc;
+        |                              ^
 
-While at it annotate the right enum for reload-stats-limit
+Drop the declaration and the bcom_task_inc() call that fed it.
 
-Link: https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260908213334.593584-1-rosenp@gmail.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6c53effab88df` to the checked-out v7.3.6 tree.** The current
-kernel rejects the documented `devlink dev reload DEV action fw_activate
-limit no_reset` request before the driver sees it. iproute2 sends
-selector `0x3` and value `0x2`. In a focused test using v7.3.6’s own
-validator, that request returned `-EINVAL` with the current policy and
-passed with the candidate. This restores an existing administrative
-operation on supporting devices. [iproute2 request encoder](https://gith
-ub.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L2476-L2483) ·
-[Kernel reload documentation](/home/sasha/linux-
-cve/Documentation/networking/devlink/devlink-reload.rst:49) · [Bitfield
-validator](/home/sasha/linux-cve/lib/nlattr.c:66)
+**Backport `db1a748a3509d` to the checked-out v7.3.6 tree
+(`1a0388846138e`).** With Clang 21.1.8, the unmodified BestComm ATA
+object failed at `ata.c:58` under `W=1e`. Applying the two-line deletion
+made the same build pass. With default warning settings, both versions
+compiled and produced byte-identical `.text` and `.rela.text` sections.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `devlink`. Action `fix`. The stated intent is
-to associate `DEVLINK_ATTR_RELOAD_LIMITS` with the reload-limit enum. |
-| 1.2 Tags | The complete trailers are `Link:
-https://patch.msgid.link/20260915161341.1053476-2-kuba@kernel.org` and
-`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. |
-| 1.3 Body | The author identifies the wrong enum and expects only a
-difference in where unsupported values are rejected. The body also
-mentions annotating the statistics attribute. It gives no affected
-version, crash trace, or user report. |
-| 1.4 Hidden impact | The body considers which **value** bits drivers
-support. Netlink also validates the **selector** independently. iproute2
-sets selector bit 0 while leaving value bit 0 clear. That distinction
-explains the failure of a valid request. |
+- **1.1 Record:** `dmaengine: bestcomm: ata` is the subsystem prefix.
+  The verb is “drop.” The stated intent is to remove the unused local
+  pointer `inc` from `bcom_ata_init()`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Rosen Penev
+  <rosenp@gmail.com>`, `Reviewed-by: Frank Li <Frank.Li@nxp.com>`, the
+  link to the September submission, and `Signed-off-by: Vinod Koul
+  <vkoul@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
+  `Acked-by`, or stable `Cc` trailer. [Linked submission](https://patch.
+  msgid.link/20260908213334.593584-1-rosenp@gmail.com)
+- **1.3 Record:** The author reports that Clang rejects a pointer
+  assigned but never read when `-Wunused-but-set-variable` is treated as
+  an error. The message quotes the diagnostic and source line. It gives
+  no kernel version or runtime symptom.
+- **1.4 Record:** The subject reads like cleanup, but the body
+  identifies a build failure. The local compiler reproduced it.
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `Documentation/netlink/specs/devlink.yaml` changes by
-+14/−1 and `net/devlink/netlink_gen.c` by +1/−1. Total +15/−2. The only
-changed C object is the static policy table `devlink_reload_nl_policy`.
-|
-| 2.2 Hunks | The first YAML hunk defines `reload-limit` with `unspec=0`
-and `no-reset=1`. The second assigns that enum to the request bitfield.
-The third assigns it to the `u8` statistics field. The generated C hunk
-changes the request mask from `0x6` to `0x3`. |
-| 2.3 Mechanism | Request-validation logic error. For selector `0x3`,
-the existing check evaluates `0x3 & ~0x6` to `0x1` and returns
-`-EINVAL`. With mask `0x3`, validation passes and the handler extracts
-`0x2 & 0x3 = 0x2`, selecting `NO_RESET` alone. |
-| 2.4 Quality | The new mask matches `DEVLINK_RELOAD_LIMITS_VALID_MASK`
-in the local UAPI. The compatibility risk is specific: a client sending
-undefined selector bit 2 alongside a valid value can now receive
-`-EINVAL`. The statistics annotation also changes how schema-aware tools
-can display the existing `u8`. [UAPI definition](/home/sasha/linux-
-cve/include/uapi/linux/devlink.h:370) |
+- **2.1 Record:** One file and one function change.
+  `drivers/dma/bestcomm/ata.c` has zero additions and two deletions,
+  both in `bcom_ata_init()`. [Changed function](/home/sasha/linux-
+  cve/drivers/dma/bestcomm/ata.c:54)
+- **2.2 Record:** The first deletion removes the local declaration. The
+  second removes the assignment from `bcom_task_inc(tsk->tasknum)` on
+  the successful allocation path, immediately before
+  `bcom_load_image()`.
+- **2.3 Record:** This is a build-correctness fix. `bcom_task_inc()`
+  computes an address from the task variable table and a fixed offset.
+  Neither it nor its address-conversion helper writes hardware state.
+  The image loader separately obtains the increment-table address and
+  writes the task image there. [Address calculation](/home/sasha/linux-
+  cve/include/linux/fsl/bestcomm/bestcomm_priv.h:289) · [Image
+  loader](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:182)
+- **2.4 Record:** The deletion removes the cause of the diagnostic
+  without changing allocation, error handling, or ATA setup. The
+  matching machine-code and relocation sections provide a direct
+  regression check for the tested configuration.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `f2f9dd164db079` introduced both the wrong YAML enum and
-generated mask `6`. Its parent used the UAPI mask in the handwritten
-policy. `cebe7306073d4` removed the old small-ops table. The generated
-reload policy was in use by v6.7-rc1, and both commits are ancestors of
-local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspection of the blame-identified commit shows the error arose when
-devlink commands were described for generated split operations. |
-| 3.3 File history | Recent changes include devlink index support,
-resource dumping, and nested-device descriptions. The candidate is the
-first patch in its series and needs none of those other series patches
-to correct this mask. |
-| 3.4 Author | `MAINTAINERS` lists Jakub Kicinski as a general
-networking maintainer and Jiri Pirko as the devlink maintainer. Path-
-limited author history also shows Kicinski maintaining this
-specification, including its nested-device descriptions. |
-| 3.5 Prerequisites | The local tree already has the UAPI enum,
-`bitfield32` generator support, reload handler, and statistics field.
-Applying the candidate by itself and regenerating the C policy confirmed
-it is standalone. |
+- **3.1 Record:** Blame attributes both lines to `9ea68df515392`,
+  Sylvain Munaut’s 2007 commit `[POWERPC] bestcomm: ATA task support`.
+  Ancestry checks place the code’s first release at v2.6.24. That dates
+  the unused assignment, not the compiler diagnostic.
+- **3.2 Record:** There is no `Fixes` target. Inspection of the
+  introducing commit independently confirmed the declaration and
+  assignment, and the commit is an ancestor of local `HEAD`.
+- **3.3 Record:** Local file history shows the 2013 move into
+  `drivers/dma`, a 2021 boot-lockup fix in `bcom_ata_reset_bd()`, and a
+  2022 license-header change. None supplies a prerequisite for deleting
+  this local.
+- **3.4 Record:** Rosen Penev is a repeat DMA contributor. The scoped
+  history includes separate BestComm changes to `gen_bd` and probe
+  failure handling. `MAINTAINERS` identifies Vinod Koul as the DMA
+  maintainer and Frank Li as its designated reviewer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:7700)
+- **3.5 Record:** The candidate references no prerequisite, introduces
+  no symbol, and applies to the exact file content in this checkout. It
+  stands alone.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
-It found v1 1/8 on September 10 and v2 1/9 on September 15, 2026. For
-this patch, v2 added the commit-message sentence about statistics. In v2
-review, Sashiko identified the full-selector failure and suggested a
-`Fixes:` tag. Kicinski replied that bit 1 was the only practically
-useful limit. The iproute2 encoder confirms the selected value is bit 1
-**and** the selector includes bit 0. [v1](https://lore.kernel.org/netdev
-/20260910200312.2665792-2-kuba@kernel.org/) · [v2](https://lore.kernel.o
-rg/netdev/20260915161341.1053476-2-kuba@kernel.org/) · [Author’s reply](
-https://lore.kernel.org/netdev/20260917181926.5bb21a6b@kernel.org/) |
-| 4.2 Reviewers | `b4 dig -w` confirmed that netdev, Jiri Pirko,
-networking maintainers, and driver contributors were included. The
-retrieved discussion contains automated review and the author’s
-response. It establishes neither an independent human test nor a formal
-NAK. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-selector issue was raised in review. I found no independent field report
-or affected-user count. |
-| 4.4 Series | The other v2 patches concern port, nested-device, region,
-line-card, padding, and rate attributes. The local application and
-regeneration checks succeeded with patch 1 alone. [Series cover letter](
-https://lore.kernel.org/netdev/20260915161341.1053476-1-
-kuba@kernel.org/) |
-| 4.5 Stable discussion | The reviewer explicitly raised stable-backport
-implications on netdev. The successful stable-list search returned
-unrelated results, and narrower archive queries encountered server
-errors. A separate stable-list request remains unverified. [Review messa
-ge](https://lore.kernel.org/netdev/178958611873.22033.170375096187910352
-32@kernel.org/) |
+- **4.1 Record:** Archive research found a May posting, an August
+  posting, and the September v2 matching the commit. `b4 dig -a`
+  surfaced August v1. The commit link and retrieved mail established v2.
+  Frank Li reviewed the change and requested a clearer subject. V2
+  adopted his wording. The retrieved threads contain no technical
+  objection, NAK, or stable nomination. [May posting](https://lore.kerne
+  l.org/all/20260524024307.181634-1-rosenp@gmail.com/) · [August review
+  thread](https://lore.kernel.org/all/20260817015747.136689-1-
+  rosenp@gmail.com/) · [September v2](https://lore.kernel.org/all/202609
+  08213334.593584-1-rosenp@gmail.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that Koul, Li, LLVM recipients,
+  and the DMA, kernel, and LLVM lists were included. Li supplied the
+  review. Koul’s reply identifies the single patch and its upstream
+  commit. [Maintainer reply](https://lore.kernel.org/all/178904943598.11
+  8320.5959463863404222502.b4-ty@kernel.org/)
+- **4.3 Record:** The linked submission contains the author’s compiler
+  report. No separate reporter or affected-user count was established.
+- **4.4 Record:** Each retrieved submission carries the two-line ATA
+  change. The maintainer’s reply identifies it as `[1/1]`. No companion
+  patch is needed.
+- **4.5 Record:** No stable-specific discussion was verified. Direct
+  stable-archive requests returned HTTP 403, and archive-search
+  fallbacks returned 404 or 503. The decision does not rely on mailing-
+  list silence.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Affected code | No function body changes. `DEVLINK_CMD_RELOAD`
-references the modified `devlink_reload_nl_policy` table and dispatches
-to `devlink_nl_reload_doit()`. [Operation
-registration](/home/sasha/linux-cve/net/devlink/netlink_gen.c:992) |
-| 5.2 Callers | Generic Netlink parses the request attributes before
-invoking the operation’s `pre_doit` and `doit` callbacks. A policy
-failure returns immediately. [Dispatch](/home/sasha/linux-
-cve/net/netlink/genetlink.c:1092) |
-| 5.3 Callees | `validate_nla_bitfield32()` checks selector, value, and
-their consistency. Once parsing succeeds, `devlink_nl_reload_doit()`
-checks the selected limit, driver support, and action/limit combination
-before calling `devlink_reload()`. Statistics use
-`devlink_reload_stat_put()` to emit the limit as `u8`. [Reload
-handler](/home/sasha/linux-cve/net/devlink/dev.c:520) · [Statistics
-encoder](/home/sasha/linux-cve/net/devlink/dev.c:58) |
-| 5.4 Reachability | iproute2 parses `no_reset`, constructs
-`DEVLINK_CMD_RELOAD`, and emits the full UAPI selector. The command
-requires `CAP_NET_ADMIN`. Both mlx5 and bnxt implement a firmware live-
-patch path for `FW_ACTIVATE` with `NO_RESET`. [Permission
-check](/home/sasha/linux-cve/net/netlink/genetlink.c:1182) ·
-[mlx5](/home/sasha/linux-
-cve/drivers/net/ethernet/mellanox/mlx5/core/devlink.c:228) ·
-[bnxt](/home/sasha/linux-
-cve/drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c:468) |
-| 5.5 Sibling patterns | The flash-overwrite bitfield already uses its
-own enum and generated mask. The reload-actions-performed field
-correctly uses `reload-action`. The mismatch identified here is on
-`reload-limits`. |
+- **5.1 Record:** `bcom_ata_init()` is the sole modified function.
+- **5.2 Record:** A tree-wide C and header search found one in-tree
+  caller, `mpc52xx_ata_probe()`, during platform-device probe. [Call
+  site](/home/sasha/linux-cve/drivers/ata/pata_mpc52xx.c:762)
+- **5.3 Record:** The initializer disables prefetch, allocates a task,
+  resets its descriptors, loads its image, and configures the task and
+  interrupts. The deleted call only computed an unused pointer.
+- **5.4 Record:** The runtime chain is MPC52xx ATA platform probe →
+  `bcom_ata_init()`. The reported failure occurs earlier, while
+  compiling the driver. It requires neither a device probe nor a
+  userspace action on the running kernel.
+- **5.5 Record:** The ATA receive and transmit preparation functions use
+  their own `inc` pointers to write transfer increments. BestComm FEC
+  and generic buffer-descriptor code also write through theirs. Those
+  uses explain why the deletion belongs only in the ATA initializer.
+  [ATA receive and transmit setup](/home/sasha/linux-
+  cve/drivers/dma/bestcomm/ata.c:99)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe --exact-match HEAD` returned `v7.3.6`,
-commit `1a0388846138e`. Its YAML assigns `reload-action` to `reload-
-limits`, and the compiled-source policy still specifies `6`. [Local
-YAML](/home/sasha/linux-
-cve/Documentation/netlink/specs/devlink.yaml:776) · [Local
-policy](/home/sasha/linux-cve/net/devlink/netlink_gen.c:337) |
-| 6.2 Application | `git apply --check` passed for both files. I also
-applied the unmodified patch to temporary copies of the local files and
-regenerated the policy with this checkout’s YNL generator. The output
-matched the patched C file byte for byte. |
-| 6.3 Equivalent fixes | Path-limited history and direct inspection
-found no equivalent correction. The old mask is active in the registered
-reload operation. |
+- **6.1 Record:** `git describe HEAD` reports `v7.3.6`. The unused
+  declaration and assignment are present at lines 58 and 72 of the
+  checked-out file. [Local source](/home/sasha/linux-
+  cve/drivers/dma/bestcomm/ata.c:58)
+- **6.2 Record:** The local file and the candidate’s parent both have
+  blob ID `502a45d76adca`. `git apply --check` passed. Applying the
+  patch to the temporary build source produced the candidate’s result
+  blob, `40126f3f189ef`.
+- **6.3 Record:** Path-limited history found no equivalent fix. The
+  failing build on the original source confirms the diagnostic is still
+  present in this checkout.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — devlink is the networking device-
-management interface. This failure is confined to a privileged reload
-operation with an explicit limit. |
-| 7.2 Activity | The latest 20 local `net/devlink/` changes include
-active work on reload, regions, parameters, and rate management. The
-mask itself still blames to the original generated-policy change. |
+- **7.1 Record:** **PERIPHERAL.** The affected object implements the
+  BestComm ATA task for Freescale MPC52xx PowerPC systems.
+  `PATA_MPC52xx` selects `PPC_BESTCOMM_ATA`, which builds the affected
+  object. [ATA Kconfig](/home/sasha/linux-cve/drivers/ata/Kconfig:817) ·
+  [BestComm Makefile](/home/sasha/linux-
+  cve/drivers/dma/bestcomm/Makefile:7)
+- **7.2 Record:** The broader DMA subsystem shows recent fixes. The
+  BestComm directory changes infrequently, and the latest local change
+  to this ATA source was the 2022 license edit.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Administrators using iproute2 to request no-reset
-firmware activation on supporting devices. The local mlx5 and bnxt
-implementations establish concrete hardware paths. |
-| 8.2 Trigger | An authorized request with `action fw_activate limit
-no_reset`. The policy rejection is deterministic for iproute2’s encoding
-and occurs before hardware state matters. |
-| 8.3 Severity | **MEDIUM** — the kernel blocks a documented maintenance
-operation that lets an administrator require activation without reset or
-link flap. The observed failure is `-EINVAL` during validation. |
-| 8.4 Trade-off | **High benefit for affected users, low regression
-risk.** The patch restores the documented operation and confines
-stricter validation to an undefined selector bit. Passing validation
-still leaves firmware and device-specific checks in force. |
+- **8.1 Record:** The affected population is builders who enable
+  BestComm ATA and make this diagnostic fatal. The in-tree
+  `52xx/lite5200b_defconfig` selects the driver.
+- **8.2 Record:** On that configuration, Clang 21.1.8 compiled the
+  original object with default warnings and rejected it with `W=1e`.
+  Kbuild suppresses this diagnostic outside `W=1`, and `e` promotes
+  warnings to errors. [Warning selection](/home/sasha/linux-
+  cve/scripts/Makefile.warn:111) · [Warnings-as-errors
+  setting](/home/sasha/linux-cve/scripts/Makefile.warn:201)
+- **8.3 Record:** **MEDIUM severity.** The compiler stops and the
+  affected object cannot be built under those settings. The evidence
+  establishes a build failure, with no reported runtime crash,
+  corruption, or security impact.
+- **8.4 Record:** The benefit is concrete for strict builds and the
+  regression risk is very low. The patched object passed the previously
+  failing build, and the default build’s executable code and text
+  relocations matched byte for byte.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For** — an established client sends the rejected
-encoding, two local drivers implement the operation, the focused test
-confirms the failure and correction, and the patch applies cleanly.
-**Against** — clients using undefined selector bit 2 can lose previously
-accepted behavior, and schema-aware statistics output can change.
-**Unresolved** — field prevalence, independent hardware testing, and
-separate stable-list discussion. |
-| 9.2 Stable rules | **1 PASS** — UAPI agreement, six validator cases,
-and byte-identical regeneration. **2 PASS** — a real iproute2 command is
-affected. **3 PASS** — a supported no-reset maintenance operation is
-blocked, a functional regression of medium severity. **4 PASS** — +15/−2
-across one spec and its generated policy. **5 PASS** — the UAPI already
-defines the operation and enum. **6 PASS** — clean application to
-v7.3.6. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9) |
-| 9.3 Exceptions | No exception is needed. The documentation change
-accompanies a verified runtime fix. |
-| 9.4 Decision basis | Restoring the established userspace request
-warrants the small, independently applicable correction on this
-checkout. |
+- **9.1 Record:** The evidence for backporting is the reproduced
+  failure, successful patched build, exact source match, independent
+  review, and two-line scope. The limiting factor is reach: default
+  builds already succeed. The number of affected builders and any
+  separate stable-list discussion remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:11)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The discarded expression only
+  calculates an address. The before-and-after build test passed as
+  expected. |
+  | Fixes a real user-affecting bug | PASS | The original driver object
+  failed to compile under `W=1e`. |
+  | Important issue | PASS | The local stable rules explicitly include
+  build errors. |
+  | Small and contained | PASS | Two deletions in one function. |
+  | No new feature or API | PASS | Only a local declaration and its
+  assignment are removed. |
+  | Applies to this tree | PASS | Exact preimage, clean apply check, and
+  successful patched build. |
+
+- **9.3 Record:** The applicable exception is a **build fix**.
+- **9.4 Record:** The verified build benefit and very low regression
+  risk justify backporting the commit unchanged to this checkout.
 
 ### Verification
 
-- **Phase 1.** Matched the supplied subject against path-limited
-  upstream history and read the full commit body and trailers with `git
-  show`.
-- **Phase 2.** Inspected `git diff`, `--numstat`, both UAPI enums, and
-  the generated policy. Confirmed four logical hunks, two files, and one
-  changed C initializer.
-- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
-  commit and its parent, checked ancestry with `git merge-base --is-
-  ancestor`, and read path-limited file, author, and policy history.
-  This identifies the generated mask’s origin and the removal of the
-  handwritten policy.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
-  Read the archived v1 feedback, v2 thread, author response, and series
-  cover. Direct web access failed and some archive requests returned
-  HTTP 403/503. The retrieved mbox established the review discussion.
-  The stable-list results were inconclusive.
-- **Phase 5.** Traced registration, permission checking, attribute
-  parsing, handler dispatch, statistics encoding, and driver callbacks
-  in the checkout. Cross-checked the request construction against
-  iproute2’s released source and bundled UAPI header. [iproute2 encoder]
-  (https://github.com/iproute2/iproute2/blob/v6.12.0/devlink/devlink.c#L
-  2476-L2483) · [iproute2 UAPI header](https://github.com/iproute2/iprou
-  te2/blob/v6.12.0/include/uapi/linux/devlink.h#L362-L373)
-- **Phase 6.** Confirmed the exact release by Git tag and Makefile,
-  checked clean application, regenerated the C file from the patched
-  local YAML, and compared it byte for byte. The tracked files were
-  unchanged by the investigation.
-- **Phase 7.** Checked `MAINTAINERS`, devlink’s Kconfig entry, and the
-  latest 20 commits scoped to `net/devlink/`.
-- **Phase 8.** Compiled the checkout’s `validate_nla_bitfield32()` in a
-  focused harness. For `(selector, value) = (3, 2)`, the result changed
-  from `-22` to `0`. `(2, 2)` passed both policies, and `(6, 2)` changed
-  from `0` to `-22`, confirming the compatibility trade-off. All six
-  assertions passed. End-to-end firmware activation on physical hardware
-  was unverified.
-- **Phase 9.** Compared the verified operation failure, diff size, test
-  results, and local applicability against
-  `Documentation/process/stable-kernel-rules.rst`. The decision rests on
-  the userspace regression and its tested policy correction.
+| Phase | Verification actions and results |
+|---|---|
+| 1 | Located `db1a748a3509d` by subject and path. Read the Git commit
+body, diagnostic, and all trailers. |
+| 2 | Inspected the diff, `--numstat`, the address helpers, and the
+image loader. Confirmed two deletions and a separate write of the
+increment image. |
+| 3 | Ran line-limited blame, inspected `9ea68df515392`, checked release
+and `HEAD` ancestry, and reviewed path-limited file and author histories
+plus `MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`. Searched by author and subject and
+retrieved the May, August, and September threads with `b4 mbox`. Direct
+web retrieval failed, but the mailboxes supplied the review and revision
+history. The separate stable-list check remained inconclusive. |
+| 5 | Searched callers across C sources and headers. Read the probe,
+initializer, helper bodies, image loader, and sibling increment-table
+uses. |
+| 6 | Checked `git describe HEAD`, Makefile version, source blob IDs,
+local history, `git apply --check`, and patched blob identity. The
+checkout’s driver file remained unmodified. |
+| 7 | Read the Kconfig selections, object Makefile, and recent path-
+limited histories for DMA, BestComm, and the ATA file. |
+| 8 | Built `drivers/dma/bestcomm/ata.o` in a temporary tree with
+`ARCH=powerpc LLVM=1` and `52xx/lite5200b_defconfig`. Default builds
+passed before and after. `W=1e` failed before and passed after. `llvm-
+objcopy` and `cmp` confirmed identical 988-byte `.text` and 444-byte
+`.rela.text` sections in the default builds. Testing covered the driver
+object; a full kernel build and hardware boot were not performed. |
+| 9 | Checked the six criteria against the local stable rules, the exact
+patch, and the compiler results. |
 
 **YES**
 
- Documentation/netlink/specs/devlink.yaml | 15 ++++++++++++++-
- net/devlink/netlink_gen.c                |  2 +-
- 2 files changed, 15 insertions(+), 2 deletions(-)
+ drivers/dma/bestcomm/ata.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
-index 31667f43b8488..5a01304ef9715 100644
---- a/Documentation/netlink/specs/devlink.yaml
-+++ b/Documentation/netlink/specs/devlink.yaml
-@@ -174,6 +174,18 @@ definitions:
-         value: 1
-       -
-         name: fw-activate
-+  -
-+    type: enum
-+    name: reload-limit
-+    entries:
-+      -
-+        name: unspec
-+        doc: no constraints
-+      -
-+        name: no-reset
-+        doc: >-
-+          No reset allowed, no down time allowed, no link flap and no
-+          configuration is lost.
-   -
-     type: enum
-     name: param-cmode
-@@ -775,7 +787,7 @@ attribute-sets:
-       -
-         name: reload-limits
-         type: bitfield32
--        enum: reload-action
-+        enum: reload-limit
-         enum-as-flags: true
-       -
-         name: dev-stats
-@@ -793,6 +805,7 @@ attribute-sets:
-       -
-         name: reload-stats-limit
-         type: u8
-+        enum: reload-limit
-       -
-         name: reload-stats-value
-         type: u32
-diff --git a/net/devlink/netlink_gen.c b/net/devlink/netlink_gen.c
-index dec00133178d1..30f01901b5877 100644
---- a/net/devlink/netlink_gen.c
-+++ b/net/devlink/netlink_gen.c
-@@ -334,7 +334,7 @@ static const struct nla_policy devlink_reload_nl_policy[DEVLINK_ATTR_INDEX + 1]
- 	[DEVLINK_ATTR_DEV_NAME] = { .type = NLA_NUL_STRING, },
- 	[DEVLINK_ATTR_INDEX] = NLA_POLICY_FULL_RANGE(NLA_UINT, &devlink_attr_index_range),
- 	[DEVLINK_ATTR_RELOAD_ACTION] = NLA_POLICY_RANGE(NLA_U8, 1, 2),
--	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(6),
-+	[DEVLINK_ATTR_RELOAD_LIMITS] = NLA_POLICY_BITFIELD32(3),
- 	[DEVLINK_ATTR_NETNS_PID] = { .type = NLA_U32, },
- 	[DEVLINK_ATTR_NETNS_FD] = { .type = NLA_U32, },
- 	[DEVLINK_ATTR_NETNS_ID] = { .type = NLA_U32, },
+diff --git a/drivers/dma/bestcomm/ata.c b/drivers/dma/bestcomm/ata.c
+index 502a45d76adca..40126f3f189ef 100644
+--- a/drivers/dma/bestcomm/ata.c
++++ b/drivers/dma/bestcomm/ata.c
+@@ -55,7 +55,6 @@ bcom_ata_init(int queue_len, int maxbufsize)
+ {
+ 	struct bcom_task *tsk;
+ 	struct bcom_ata_var *var;
+-	struct bcom_ata_inc *inc;
+ 
+ 	/* Prefetch breaks ATA DMA.  Turn it off for ATA DMA */
+ 	bcom_disable_prefetch();
+@@ -69,7 +68,6 @@ bcom_ata_init(int queue_len, int maxbufsize)
+ 	bcom_ata_reset_bd(tsk);
+ 
+ 	var = (struct bcom_ata_var *) bcom_task_var(tsk->tasknum);
+-	inc = (struct bcom_ata_inc *) bcom_task_inc(tsk->tasknum);
+ 
+ 	if (bcom_load_image(tsk->tasknum, bcom_ata_task)) {
+ 		bcom_task_free(tsk);
 -- 
 2.53.0
 
