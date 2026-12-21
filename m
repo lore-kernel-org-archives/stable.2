@@ -1,55 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867356;
-	b=o4j4+lEIbIzq4VUPWOURkJowGVXS6eLNmbJrNEgEaEg/JwqHVU7jJKbJkUAPzad+zk5i
-	 4yOSx4V/5B6FWNRk0irPzgDWzvL44UrBPYu0HBVRq3S8/1xL/eeiUrQX3Y23ES2UW7rtv
-	 75qG7ssSGndq+ZOZXhiXPQqATzXatqaugfEhg4A5HLzJQBRP5Ima7mVDSCuFMCt/Gvl8S
-	 WNjqiBAGXrY2vZuhZX3tPfvZVFX9yAeDemQDITnRPfxbypB/Daig8by6gGE8939duD1TH
-	 Wzk4wKHjHmg6SkFJceKkgBeEqaQvbVdfOWxu1+t9XNgxc1izpL0rZ9Ixar3ZE2jstrg==
+	t=1797867568;
+	b=5dWOoRGy63C9hc+Ec+xz0JdMLyTXWwq0GGkkZMxaa4Qu2E3etw4f99MNVr7Z3VCPNwiU
+	 4no5ModWaoYchoogqLzbKC5KkiedbQ07SKlEny2Wj9WRuY7PBUwNlmTpbAr6ou9212rmw
+	 2clfYOLquPkhzaXlKNYhghQGOnvWg9VCnYSW6Xjzn7TZbxy54UYKqib67k16eZzqxlLbR
+	 lGZeqjmp1HBHzF1qKN8ntVEchZfw+eEw1R48tQNe1FPVNA3GycKJKGQ437ryJi4zG6Mmz
+	 lUz2YMy7VUpHecBD+O7JJUYlEsDxiMaOU29llMAI3XJhZx3TTVzILM4GzpgZAGOeifw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867356;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=yTnA+8PVlGI9OiWuxqAj0ZeIulLChCmUxpj/ZR8lIQ0=;
-	b=cX8EkfRGolq+R1JRBJUNVaR7sbQdf3BfSAlH0Puv3POW5jybA5r4PxO3fbUAjeNZ+F5a
-	 Fe49kQemlzbUJrmMDH1z6PEdhTQVD4pEpBWeptk8kuUUUuKE1nJZSc16vomT8ced9a3vs
-	 DCdZlChGD1GotxHisF5MjhRQASQLxKdaQAq9UyzravvVzj0V6XI5lt4Ko7lLVURkqJLWE
-	 NbppW4nygr6f5rEp1JtMJGsOAi23E07hpYMjcTyzZMu0gqliwVR2CIVKPZydP1Pwhw7HK
-	 vY6j/gF5VmYqx64V7IEoKi6ZP6mhIJrgWzhkQA8pSCG6V6SuZdIk6ogCYmCFUBMb1wQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797867568;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=6JczSRF7Bm4mxDS4URtm3185ON5SzdBNqaPjrO81wrs=;
+	b=F9PsIc3tcQlbhokkiG6YJvNKGzyiV9PAiYW4JVq9d5rzBz59j40h7PdgBpip6+YzBVxG
+	 yhnObWdgdj9coR0GtRhSJDvpXh9HSOip9VzOOeaOo0P3a/bnHAsd+AnH7TvzW5NQR85Mm
+	 im11xlFbhNClS2PYf15kppKA/b+fbLNkNH45lDEwWetgjClxMTS8IIOaZu6oGBAMO37un
+	 eg2oROn/F2ycbEYBU6mD21G3lg/bb2T//UoOavI9WE2NN7Y8BcadIeQUK8xY9DNy9X2nf
+	 2qv6hJCqUTtEx8Yxjy2kojMXBkOfmkr9Y+Puh52cuHvn419vPVXtv8sjzb1eBCCk44Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mosYSb06;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=fcLilbn6;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="27NBFl/a";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=fcLilbn6;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="27NBFl/a";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67031606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:35:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656EC606A31A;
+	Mon, 21 Dec 2026 15:39:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 656EC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mosYSb06
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAF071F000D9;
-	Mon, 21 Dec 2026 15:35:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797867356;
-	bh=yTnA+8PVlGI9OiWuxqAj0ZeIulLChCmUxpj/ZR8lIQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mosYSb066eANfk5hpgitP1Cm0BFreCf+D+ooOUWHg+TWpB7iYLAIAI0IOerlz+n4X
-	 2mnA/3Orqfh+qBs9g9cy6WK6F0tRfU3kFWIxGKHKVNoo3EJTQwN3+NNBOkg3cA9Ci6
-	 tZxZyzimvZJE165EiXaoeanTDrqVlAq/N+m1FPi4PGT9Uw4FtW7OxMpQOybuqqlLwY
-	 93oYiV6XB+VlexJ6rC+U60nN+zz1mdqFBmM61x9eVmKAVl/0RbZhfYHbqSBQXKEZak
-	 rIdmpXDYAsua0W1ertQFRTV/1akVjPKA77t+4RjE70ZxuI/4kA8q4GCtxDO5dOczRc
-	 OdBqG9RJe+Nag==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Dan Carpenter <dan@pereq.eu>,
-	Marc Zyngier <maz@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] KVM: arm64: Load no-access permissions when S1PIE or S1POE is hidden
-Date: Mon, 21 Dec 2026 10:35:54 -0500
-Message-ID: <20261221153522.3705234-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122015-antidote-failing-a0c0@gregkh>
-References: <2026122015-antidote-failing-a0c0@gregkh>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=fcLilbn6;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=27NBFl/a;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=fcLilbn6;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=27NBFl/a
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 76D1C1FD39;
+	Mon, 21 Dec 2026 15:39:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797867565; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6JczSRF7Bm4mxDS4URtm3185ON5SzdBNqaPjrO81wrs=;
+	b=fcLilbn63suDVh6b3fiEGaJImjegFMC0+k5M2H5LOlxjeYYDQceuBV58ZVc+h6vh3+gbyV
+	K0ledza+tXzQrwCBAjrqAKlNIbPVdV4epiJDZ+RYgd/HVOzwQMvBBpYTAj6Z6gubtvjXD+
+	kDTR7Eg+SP9cs4OxPKW1W9ahDoro51Q=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797867565;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6JczSRF7Bm4mxDS4URtm3185ON5SzdBNqaPjrO81wrs=;
+	b=27NBFl/aPUs8hIHhyY1O++d7Pzp406nlu0+zwvbYR7bW1OLo5e4KUcHtU6JFbOF2NPQLdu
+	WmWULD0ZK/6OiwBA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797867565; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6JczSRF7Bm4mxDS4URtm3185ON5SzdBNqaPjrO81wrs=;
+	b=fcLilbn63suDVh6b3fiEGaJImjegFMC0+k5M2H5LOlxjeYYDQceuBV58ZVc+h6vh3+gbyV
+	K0ledza+tXzQrwCBAjrqAKlNIbPVdV4epiJDZ+RYgd/HVOzwQMvBBpYTAj6Z6gubtvjXD+
+	kDTR7Eg+SP9cs4OxPKW1W9ahDoro51Q=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797867565;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6JczSRF7Bm4mxDS4URtm3185ON5SzdBNqaPjrO81wrs=;
+	b=27NBFl/aPUs8hIHhyY1O++d7Pzp406nlu0+zwvbYR7bW1OLo5e4KUcHtU6JFbOF2NPQLdu
+	WmWULD0ZK/6OiwBA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 5FF23134B1;
+	Mon, 21 Dec 2026 15:39:25 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id wmH7FS1IKWvgUwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 15:39:25 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id EF2C3192651; Mon, 21 Dec 2026 16:39:20 +0100 (CET)
+Date: Mon, 21 Dec 2026 16:39:20 +0100
+From: Jan Kara <jack@suse.cz>
+To: Lingxing Guo <lingxing.guo@linux.dev>
+Cc: tytso@mit.edu, adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, 
+	jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
+	yi.zhang@huawei.com, harshadshirwadkar@gmail.com, linux-ext4@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ext4: fix mount failure after fast commit of inline data
+ conversion
+Message-ID: <so3t3ziyblt6azfy3hsvf6i7juxvxxeb3p2ybnixb4ps3igd44@yi4txrvg6mbj>
+References: <20261207123453.915681-1-lingxing.guo@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,133 +112,118 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207123453.915681-1-lingxing.guo@linux.dev>
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_SEVEN(0.00)[11];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,vger.kernel.org];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.com:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-From: Dan Carpenter <dan@pereq.eu>
+On Mon 07-12-26 12:34:53, Lingxing Guo wrote:
+> When an inline data inode is converted to block-based storage,
+> ext4_destroy_inline_data_nolock() removes the inline data and clears
+> EXT4_INODE_INLINE_DATA. Some conversion paths then allocate data blocks
+> within the same transaction, causing ext4_fc_track_range() to record
+> the new block mappings. Its inline data check cannot prevent this,
+> because the inline flag has already been cleared. The removal of the
+> system.data xattr also bypasses the fast commit ineligibility mark in
+> ext4_xattr_set_handle(), since the conversion calls
+> ext4_xattr_ibody_set() directly.
+> 
+> If that conversion transaction is only fast committed before a crash,
+> recovery replays the ADD_RANGE record against the on-disk inode, which
+> is still in inline form. ext4_fc_replay_add_range() has no inline
+> check (unlike ext4_fc_replay_inode()), so it calls ext4_map_blocks()
+> on the inline inode, which misinterprets the inline data as block
+> mappings and fails with EFSCORRUPTED, e.g. "inode #12: block
+> 1684234849" (0x64636261, the first four bytes "abcd" of a 20-byte
+> inline file). The filesystem can no longer be mounted:
+> 
+>   JBD2: journal recovery failed
+>   EXT4-fs (vda): error loading journal
+> 
+> This was reproduced consistently: on a 64M filesystem freshly
+> created with mkfs.ext4 -O inline_data,fast_commit, creating a
+> 20-byte inline file, fsyncing it, ftruncating it to 100 bytes,
+> fsyncing again and then cutting power (simulated by killing the
+> VM) made the next mount fail in 4 out of 4 runs; the fast commit
+> area contained HEAD, ADD_RANGE, INODE, TAIL while the on-disk
+> inode still carried the inline flag.  With this patch all runs
+> mount cleanly and the file is recovered with its new size.
+> 
+> Fix this by marking the conversion transaction as fast commit
+> ineligible in ext4_destroy_inline_data_nolock(), immediately after
+> clearing EXT4_INODE_INLINE_DATA. This forces a full JBD2 commit,
+> preserving the inode format transition and xattr removal together.
+> 
+> Placing the check in the common inline data destruction path covers
+> all callers without depending on their individual fast commit
+> tracking behavior.
+> 
+> Fixes: 8016e29f4362e ("ext4: fast commit recovery path")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lingxing Guo <lingxing.guo@linux.dev>
 
-[ Upstream commit 5dad65aaafc66ecba797d09b6cbd05f48998b2ed ]
+Makes sense. Feel free to add:
 
-A VMM can offer FEAT_TCR2 to a guest but hide FEAT_S1PIE or FEAT_S1POE,
-for example to keep the VM migratable.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-But the complication is that the guest can still write to the PIE, POE
-and E0POE bits in TCR2_EL1, and when those bits are set the CPU uses
-the permission registers.  So the guest runs with the permissions that
-another VM left in PIR_EL1, PIRE0_EL1 and POR_EL1, or with the VMM's
-POR_EL0.  By checking which accesses fault, the guest can work out
-another VM's permission settings.  This is a kind of small information
-leak.
+								Honza
 
-Currently, KVM doesn't save or load PIR_EL1, PIRE0_EL1, POR_EL1 and
-POR_EL0 for a guest where S1PIE or S1POE is hidden.  After this patch,
-KVM switches these registers whenever the CPU has the feature, even for
-a guest that doesn't have it: PIR_EL1, PIRE0_EL1 and POR_EL1 when the
-vcpu is loaded and put, and POR_EL0, which the VMM uses, on every guest
-entry and exit.  For a guest that doesn't have the feature, KVM loads 0
-instead of the guest's value.  A permission of 0 allows no access, so if
-the guest sets PIE, POE or E0POE anyway, the accesses all fault and the
-information leak is gone.
-
-Fixes: 58627b722ee2 ("KVM: arm64: Make PIR{,E0}_EL1 UNDEF if S1PIE is not advertised to the guest")
-Fixes: b86c9bea6349 ("KVM: arm64: Save/restore POE registers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
-Link: https://patch.msgid.link/20261202-nv-tcr2-v4_send-v4-2-6baf9cfdae8e@pereq.eu
-[maz: slightly simplify the effective register value handling]
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-[ sashal: Inlined the permission checks using the existing host context pointer instead of adding helper functions. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h | 37 +++++++++++++++-------
- 1 file changed, 25 insertions(+), 12 deletions(-)
-
-diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-index 1579a3c08a36b..939f1d33b0b6c 100644
---- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-+++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-@@ -16,14 +16,12 @@
- #include <asm/kvm_hyp.h>
- #include <asm/kvm_mmu.h>
- 
--static inline bool ctxt_has_s1poe(struct kvm_cpu_context *ctxt);
--
- static inline void __sysreg_save_common_state(struct kvm_cpu_context *ctxt)
- {
- 	ctxt_sys_reg(ctxt, MDSCR_EL1)	= read_sysreg(mdscr_el1);
- 
- 	// POR_EL0 can affect uaccess, so must be saved/restored early.
--	if (ctxt_has_s1poe(ctxt))
-+	if (system_supports_poe())
- 		ctxt_sys_reg(ctxt, POR_EL0)	= read_sysreg_s(SYS_POR_EL0);
- }
- 
-@@ -93,12 +91,12 @@ static inline void __sysreg_save_el1_state(struct kvm_cpu_context *ctxt)
- 	if (ctxt_has_tcrx(ctxt)) {
- 		ctxt_sys_reg(ctxt, TCR2_EL1)	= read_sysreg_el1(SYS_TCR2);
- 
--		if (ctxt_has_s1pie(ctxt)) {
-+		if (cpus_have_final_cap(ARM64_HAS_S1PIE)) {
- 			ctxt_sys_reg(ctxt, PIR_EL1)	= read_sysreg_el1(SYS_PIR);
- 			ctxt_sys_reg(ctxt, PIRE0_EL1)	= read_sysreg_el1(SYS_PIRE0);
- 		}
- 
--		if (ctxt_has_s1poe(ctxt))
-+		if (system_supports_poe())
- 			ctxt_sys_reg(ctxt, POR_EL1)	= read_sysreg_el1(SYS_POR);
- 	}
- 	ctxt_sys_reg(ctxt, ESR_EL1)	= read_sysreg_el1(SYS_ESR);
-@@ -137,13 +135,21 @@ static inline void __sysreg_save_el2_return_state(struct kvm_cpu_context *ctxt)
- 		ctxt_sys_reg(ctxt, DISR_EL1) = read_sysreg_s(SYS_VDISR_EL2);
- }
- 
-+/*
-+ * A guest can turn on TCR2_EL1.PIE, POE or E0POE even when the feature is
-+ * hidden from it.  Give it permissions of 0, which allow no access, instead
-+ * of whatever another context left in the registers.
-+ */
- static inline void __sysreg_restore_common_state(struct kvm_cpu_context *ctxt)
- {
- 	write_sysreg(ctxt_sys_reg(ctxt, MDSCR_EL1),  mdscr_el1);
- 
- 	// POR_EL0 can affect uaccess, so must be saved/restored early.
--	if (ctxt_has_s1poe(ctxt))
--		write_sysreg_s(ctxt_sys_reg(ctxt, POR_EL0),	SYS_POR_EL0);
-+	if (system_supports_poe()) {
-+		bool hidden = host_data_ptr(host_ctxt) != ctxt && !ctxt_has_s1poe(ctxt);
-+
-+		write_sysreg_s(hidden ? 0 : ctxt_sys_reg(ctxt, POR_EL0), SYS_POR_EL0);
-+	}
- }
- 
- static inline void __sysreg_restore_user_state(struct kvm_cpu_context *ctxt)
-@@ -176,15 +182,22 @@ static inline void __sysreg_restore_el1_state(struct kvm_cpu_context *ctxt)
- 	write_sysreg_el1(ctxt_sys_reg(ctxt, TTBR0_EL1),	SYS_TTBR0);
- 	write_sysreg_el1(ctxt_sys_reg(ctxt, TTBR1_EL1),	SYS_TTBR1);
- 	if (ctxt_has_tcrx(ctxt)) {
-+		bool guest = host_data_ptr(host_ctxt) != ctxt;
-+
- 		write_sysreg_el1(ctxt_sys_reg(ctxt, TCR2_EL1),	SYS_TCR2);
- 
--		if (ctxt_has_s1pie(ctxt)) {
--			write_sysreg_el1(ctxt_sys_reg(ctxt, PIR_EL1),	SYS_PIR);
--			write_sysreg_el1(ctxt_sys_reg(ctxt, PIRE0_EL1),	SYS_PIRE0);
-+		if (cpus_have_final_cap(ARM64_HAS_S1PIE)) {
-+			bool hidden = guest && !ctxt_has_s1pie(ctxt);
-+
-+			write_sysreg_el1(hidden ? 0 : ctxt_sys_reg(ctxt, PIR_EL1), SYS_PIR);
-+			write_sysreg_el1(hidden ? 0 : ctxt_sys_reg(ctxt, PIRE0_EL1), SYS_PIRE0);
- 		}
- 
--		if (ctxt_has_s1poe(ctxt))
--			write_sysreg_el1(ctxt_sys_reg(ctxt, POR_EL1),	SYS_POR);
-+		if (system_supports_poe()) {
-+			bool hidden = guest && !ctxt_has_s1poe(ctxt);
-+
-+			write_sysreg_el1(hidden ? 0 : ctxt_sys_reg(ctxt, POR_EL1), SYS_POR);
-+		}
- 	}
- 	write_sysreg_el1(ctxt_sys_reg(ctxt, ESR_EL1),	SYS_ESR);
- 	write_sysreg_el1(ctxt_sys_reg(ctxt, AFSR0_EL1),	SYS_AFSR0);
+> ---
+>  fs/ext4/inline.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> 
+> diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+> index acdc65ce47960..1a6f0df1f35d0 100644
+> --- a/fs/ext4/inline.c
+> +++ b/fs/ext4/inline.c
+> @@ -502,6 +502,18 @@ static int ext4_destroy_inline_data_nolock(handle_t *handle,
+>  	}
+>  	ext4_clear_inode_flag(inode, EXT4_INODE_INLINE_DATA);
+>  
+> +	/*
+> +	 * Converting inline data changes the interpretation of i_block
+> +	 * and removes the system.data xattr. Some conversion paths then
+> +	 * allocate blocks and track ADD_RANGE records after the inline flag
+> +	 * has been cleared. During recovery, these records may be replayed
+> +	 * against the old inline inode, interpreting file contents as block
+> +	 * pointers and aborting journal recovery.
+> +	 *
+> +	 * Force a full commit of the conversion transaction.
+> +	 */
+> +	ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_XATTR, handle);
+> +
+>  	get_bh(is.iloc.bh);
+>  	error = ext4_mark_iloc_dirty(handle, inode, &is.iloc);
+>  
+> -- 
+> 2.34.1
+> 
 -- 
-2.53.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
