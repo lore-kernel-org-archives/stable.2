@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.229.205.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797819439;
-	b=3c0MYnUwGZwaow73jCppGf7Z9t3I/U+1RaCNFI8PtriIoDAD0cN/Y7ZtOpPIw7f2RIdr
-	 crmuXa2CIT31cSyyE1utvY0bxBKo5mh1EmUJRX9MoIfUsdHTV4yLPitkYPOiZt2hEy+cn
-	 ihQ9+5xmuloozTUYyTVStiXMRSXk/tG6eWAMq06o1JTR1FemO8PkzQSuwBpr4Ltsu531P
-	 nDNfGyU3eb0D6f/vV4Kak+jxZhVeE2kEuP4xBkMRwBpcaW5yFtfbo1FoXgTYqLWGPUSS+
-	 vxYynAhK5reR4rNCdQ1rPpMGSbYIvAgGDjOjaMyPNHN6F3aUkzcOUsRqt0wne23+S7A==
+	t=1797819528;
+	b=pDdiHMa4GIiyI2vZvosPh64r0BArm4Aj/5dGq2/fpyXX4T/YRyjmRgD4vfaF3wHabALm
+	 igVhmeQfLSB/xEPwn3weaxXMj7tDqRJmBWNA4zpvHPEIavkEJQE03ny7OPBFQenrjf8bR
+	 C8JeLCDvxXogFCQ4s8AXCkRvVNPRy8WYk3X+B75YV1Zf+50QY47GBjDe41njGWJsPtZzq
+	 kZOpy4PgYogVry0CsNrpJhubPPiRwYJkBAPitQ5rKiEU3+JRpEvbj+QMeXfj4W+UL2vVN
+	 7CzC7uBD3Wbe++/5VevlMWEpDDUQ9bAKOI1W6SlzGLf/z3XDRAsaPel3pV2vruSanbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797819439;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/m9QrkzDCpGl5unr52Gkog2F2p/ICgYJeX43E+yzuwI=;
-	b=x/if2ZLvh3qbqIGPswUuFw3KXRY2vkAP5SW3aQg0pNabqFx5cwS+eWNpFgAjVQNhJaPk
-	 Tz2QhBPUKojUm5/kzslfHT/yy1W+wdpmu3XTPCZRZU7BJIcOE67+awtyY2CmB6moZb4Ce
-	 uqHNou8M7BFKOktYTHeQSIxBTs9JMOuVCeBlp8EMGge9uLMzcaIobA/7Y281OhPOZxmLg
-	 jSbwk79SMlIy1u9cZz+5bCAGGEUUygXw0ZN3W0AaDsU6Kvc0RA9D++fHUcbc0Cda63qY3
-	 HZDMMRBEqjmD29RDOj8sBhTuMza8iY/89syGzfikQFr1I81+mwD+oUAV+I8pqtMGg6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797819528;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
+	 Date:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=EaNrhXLKo6lpYtA7f5ITiv9t5/dcRNDiPj4Ipj8AvzE=;
+	b=NuOqXvjd/k98LJmjbWXDJhxYl3CrhNSUyAcNdhe2k+DQwNhuv2RWO8HfsYRmc2/qBT5S
+	 FqSpK9cGDUxhqDWmDT418+ewyLI9HJ96137nJoZaGd+AZxhdwM0IbtJfKA5YxHgpZYROD
+	 oCK0u2lkXF8HMrH6aDl4UlQhlCIAKZh10FFV1O30/U/L19aCDyjfgRk4jBqVUf3Daq5mz
+	 Ae71OrXMoFgyGUEAzcWt1Bu91V5ZnLcrwKNvWg2BCwLm7q9QywrJRhc9LMQPiXyK2rBia
+	 NBwiM8oIjC/yGtzC4FQSJPGZiC0N9HqsqxccCwM3qLDTiA9wbR0wisYN62htGzEsnUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X4I6O0HI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 402E7606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:17:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X4I6O0HI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D9F21F000D9;
-	Mon, 21 Dec 2026 02:17:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797819439;
-	bh=/m9QrkzDCpGl5unr52Gkog2F2p/ICgYJeX43E+yzuwI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X4I6O0HIfItQmyTYNUcqPgC5ZNZV2J1FESxO9uLL6dsWycY09GzvxmrcE9YAav9gX
-	 jSZ6umBUppIkR8ODhOZPb6zn1Mch6G29X7OLHTUk6sEANbG+wW3nRFHrFZfvdi4PVH
-	 srNJR+fYdw4VZhVsC0xsiIyay5fslupeMTWcbJEJUw4V7pt+c13PNX8LzTsq9FYSUM
-	 6PLTr2IOGAT+l/gCjGd26tH5Pz58lzL+cVWH/wW1289b0rPa6Z3gcQFIMk6SCVLvON
-	 JUdnq9vMSEQ7IjN6gPmaq4uOSmx5U2L/4t0wb3QVQ8o7sQI1Cz8znVgqC0qO0KLu1n
-	 H6hk/z7q1t0Bg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Asad Kamal <asad.kamal@amd.com>,
-	Lijo Lazar <lijo.lazar@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] drm/amd/pm: fix hwmon power1_input above 2147 W
-Date: Sun, 20 Dec 2026 21:17:17 -0500
-Message-ID: <20261221021645.1206532-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122008-boaster-arrival-792b@gregkh>
-References: <2026122008-boaster-arrival-792b@gregkh>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=52.229.205.26
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.229.205.26])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 91E41606A31A;
+	Mon, 21 Dec 2026 02:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91E41606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Message-ID:Date; bh=EaNrhXLKo6lpYtA7f5ITiv9t5/dcRNDiPj4Ipj8AvzE=;
+	b=q1D1P6XbXAu+YW8D/fnNk+2DbxYrus0p8r/yTrLRJAM+wX6I6/Vrr18WRWNU3O
+	1cwzyqG6eIWLAZVhNFm8Hzy1vZ74mn8IB8Otbc/QNFmwJLBiowEOApbxHp5yM1/9
+	8wr44BK9wg76NOBATLlCHVa5Kcme1xoT3TC1oXl6yw8t8=
+Received: from [127.0.0.1] (unknown [113.200.174.23])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2XutwjChrfG8OAA--.48061S2;
+	Mon, 21 Dec 2026 10:18:25 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Elad Nachman <eladv6@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>,
+    netdev@vger.kernel.org,
+    stable@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    Bin Yu <byu@xidian.edu.cn>,
+    XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH net v2] net: marvell: prestera: Fix double destruction of FIB
+ hash tables
+Message-ID: <179781948576.20564.667073585469090929@stu.xidian.edu.cn>
+Date: Mon, 21 Dec 2026 10:18:05 +0800
+X-CM-TRANSID:BbQMCkC2XutwjChrfG8OAA--.48061S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGw48ZF17tr1kCw4rCryrXrb_yoW5Kr48pa
+	y0kFWayr17t3y8Z397J3yxZFyrXan8X3yjgw4kCw4Sva18Gr9rAryUua4xWFnxJr48Zry2
+	qr4Y93WDursxXw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBK14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8JV
+	W8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
+	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
+	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACjI8F5VA0II8E6IAqYI8I648v
+	4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r
+	4UMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_
+	Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x
+	0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8
+	JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIx
+	AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7VUb9NVDUUUUU=
+	=
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUOCWsn6oIwGwAAsM
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,97 +78,71 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Asad Kamal <asad.kamal@amd.com>
+KASAN reported a use-after-free in prestera_router_fini() during
+QEMU fuzzing. The free stack points to prestera_k_arb_abort(), which
+already destroys kern_fib_cache_ht. Code review showed the same
+problem with fib_ht in prestera_router_hw_fini().
 
-[ Upstream commit 8960ebedbee908a08dc1bf4484447423bc96e745 ]
+Both paths call rhashtable_free_and_destroy() with a callback and
+then call rhashtable_destroy() on the same table. The first call
+frees both the entries and the bucket table. The second call reads
+the freed bucket table and can free it again.
 
-hwmon power1_input and power1_average return microwatts through an int,
-so values above 2147.48 W look like errors. Return the status separately
-and pass the value back through a u32.
+Remove both redundant calls to rhashtable_destroy(). Keep the separate
+cleanup of kern_fib_cache_ht on the prestera_router_init() error path
+because it does not call prestera_k_arb_abort().
 
-Fixes: a5600853167a ("drm/amd/pm: fix error flow in sensor fetching")
-Signed-off-by: Asad Kamal <asad.kamal@amd.com>
-Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 29d00aa47c46771fdbc2f4b970ea3eda830ef625)
+AI assisted with code review and drafting. Compile-tested on x86_64
+with allmodconfig and allyesconfig. No hardware, reproducer or kernel
+selftests were run on the patched kernel.
+
+Link: https://lore.kernel.org/r/178952253180.22033.10137454952622538480@kernel.org
+Fixes: 333fe4d033fa ("net: marvell: prestera: Add strict cleanup of fib arbiter")
+Fixes: 1e7313e83ef7 ("net: marvell: prestera: Add cleanup of allocated fib_nodes")
 Cc: stable@vger.kernel.org
-[ sashal: Kept power_2_mwatt(query) * 1000 to convert packed readings from amdgpu_hwmon_get_sensor_generic(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reviewed-by: Elad Nachman <eladv6@gmail.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
- drivers/gpu/drm/amd/pm/amdgpu_pm.c | 31 ++++++++++++++++++------------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+v2:
+  - Combine the two fixes as requested by Jakub Kicinski.
+  - Explain how the second destroy can also double-free the bucket
+    table. The code changes are identical to the two v1 patches.
 
-diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-index 1e6818a859c56..2dc89164da823 100644
---- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-+++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-@@ -3200,44 +3200,51 @@ static ssize_t amdgpu_hwmon_show_vddnb_label(struct device *dev,
+v1:
+  https://lore.kernel.org/netdev/20261216062550.2959-1-23159100078@stu.xidian.edu.cn/
+  https://lore.kernel.org/netdev/20261216062550.2959-2-23159100078@stu.xidian.edu.cn/
+
+ drivers/net/ethernet/marvell/prestera/prestera_router.c    | 1 -
+ drivers/net/ethernet/marvell/prestera/prestera_router_hw.c | 1 -
+ 2 files changed, 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/marvell/prestera/prestera_router.c b/drivers/net/ethernet/marvell/prestera/prestera_router.c
+index 0c4f462baa6ef44deea97236b8c8066a0becc4f0..5d958e0737c7390a99c6d84e97cc1eaeac4cd3e8 100644
+--- a/drivers/net/ethernet/marvell/prestera/prestera_router.c
++++ b/drivers/net/ethernet/marvell/prestera/prestera_router.c
+@@ -1636,7 +1636,6 @@ void prestera_router_fini(struct prestera_switch *sw)
+ 	prestera_k_arb_abort(sw);
+ 
+ 	kfree(sw->router->nhgrp_hw_state_cache);
+-	rhashtable_destroy(&sw->router->kern_fib_cache_ht);
+ 	prestera_router_hw_fini(sw);
+ 	kfree(sw->router);
+ 	sw->router = NULL;
+diff --git a/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c b/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
+index ccf6cf98920f2f5fbe93aae3b28e0c81610be37d..63d34468abe49760f7b587acc466523f088c5ce9 100644
+--- a/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
++++ b/drivers/net/ethernet/marvell/prestera/prestera_router_hw.c
+@@ -102,7 +102,6 @@ void prestera_router_hw_fini(struct prestera_switch *sw)
+ 				    prestera_fib_node_destroy_ht_cb, sw);
+ 	WARN_ON(!list_empty(&sw->router->vr_list));
+ 	WARN_ON(!list_empty(&sw->router->rif_entry_list));
+-	rhashtable_destroy(&sw->router->fib_ht);
+ 	rhashtable_destroy(&sw->router->nexthop_group_ht);
+ 	rhashtable_destroy(&sw->router->nh_neigh_ht);
  }
- 
- static int amdgpu_hwmon_get_power(struct device *dev,
--				  enum amd_pp_sensors sensor)
-+				  enum amd_pp_sensors sensor, u32 *val)
- {
- 	struct amdgpu_device *adev = dev_get_drvdata(dev);
- 	u32 query = 0;
- 	int r;
- 
-+	if (!val)
-+		return -EINVAL;
-+
- 	r = amdgpu_hwmon_get_sensor_generic(adev, sensor, (void *)&query);
- 	if (r)
- 		return r;
- 
- 	/* convert to microwatts */
--	return power_2_mwatt(query) * 1000;
-+	*val = power_2_mwatt(query) * 1000;
-+
-+	return 0;
- }
- 
- static ssize_t amdgpu_hwmon_show_power_avg(struct device *dev,
- 					   struct device_attribute *attr,
- 					   char *buf)
- {
--	ssize_t val;
-+	u32 val;
-+	int r;
- 
--	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER);
--	if (val < 0)
--		return val;
-+	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER, &val);
-+	if (r)
-+		return r;
- 
--	return sysfs_emit(buf, "%zd\n", val);
-+	return sysfs_emit(buf, "%u\n", val);
- }
- 
- static ssize_t amdgpu_hwmon_show_power_input(struct device *dev,
- 					     struct device_attribute *attr,
- 					     char *buf)
- {
--	ssize_t val;
-+	u32 val;
-+	int r;
- 
--	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER);
--	if (val < 0)
--		return val;
-+	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER, &val);
-+	if (r)
-+		return r;
- 
--	return sysfs_emit(buf, "%zd\n", val);
-+	return sysfs_emit(buf, "%u\n", val);
- }
- 
- static ssize_t amdgpu_hwmon_show_power_cap_generic(struct device *dev,
 -- 
-2.53.0
+2.34.1
 
