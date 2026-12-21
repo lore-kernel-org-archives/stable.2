@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797842158;
-	b=NSOizo1MfLveQ1ZgreRTEGKuzO8YUIM28iET+vp5Cep5tCn+OSHGcbNd5mr3CY0myzUi
-	 485/olUE3YqKsyoTADkxAsWC84w4GeHa56qVcCQoauCqgtViMWXQgaKVK4A+zIohBUcXK
-	 KU8CLvTUVypdbZ/3YKgi0xBwLv07X3LqyML+r2oHMH9ted9Ikpr3IAgoywhzZav0//js0
-	 yNTXzGfXc5rkAehTpqr4uIQa5Ak3wJn9qggXq5pXxlEENaiq6VncBbwoDKfQYewWnb/5k
-	 VCmWnaI7Emyro0+6C1i9KdKcDypK280qhKIyEO0EfakUXTOJ4eII/SdsAIed+3zO/hA==
+	t=1797842159;
+	b=p0Ex6+d1dyGtcfAHTx+mvViUdwgHxeeSyMtVf0e3gxbcHxzgwBjnL196iJJ1vi7zpyBm
+	 XhVlrb6YpfPxYbSVQ+T/PX7wrH0LSiwke/WIh61NUVrtS7VTXXbFrbBIaSbXb+GakVLkC
+	 6kTSja2zDXTOJoAKz21EVZFeOftRJ2kVbZyMiS13C8lG2wWemIVFjHYLRnTbqKrbbYOvN
+	 hI3n/w4B0249kmZBMasyNKF6q27FlR1NPqkpaZu7zs9onHxsHQQlOwqPTzH/Fi6c2m/PZ
+	 h3uyHpq7LKylINHnKqqiAJdivLfuSWK9Rxj3ig8Pc2juD9YbR7zydrNppA9ojOJ1WZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842159;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=veOr8eSS2GHraQp+8UV1uTT0auIu6x9lrnYOJnoSkhg=;
-	b=H5qp4qPFdnm2EAv9+8T/xqAH1jjUs5SFojuMteXGeqMQpnLHCPfsABlIvANNYMxp2Gk3
-	 xS7xdWNi0Y0PG3dw6rHiu0Yr4NZO5+olE8ycereubJcYqO5ykIrBmVTJsLmTi0oi6UiZu
-	 +vbrm4iBxi0LRAC8QbtG8cXxKRFiKXi+Dn1kcN3ESeyqGdjMzD/k7oAi5UwU3LQg+sbLV
-	 M2kR/GftPAeg9NAeIRbkLbvKm9V8PWGisbW0D/W5+eqhZ1er3QQAREQwXPNpzwrLc9gK7
-	 mhfphKnmcX44SM6pXmG+QqpT9yK/LYYyMXAtU4G8ikqJLI8NIE1V4kQJGJ3cCV2If6A==
+	bh=bFfWSAdi7DUkNSN6QUUu54MJrLZ90nehcLZjUrpzIFU=;
+	b=YeqHa+FJ6Bnhtl3UVOXLEh983niAfWPhUHC4Dl/5h1v4IlcMBtG3rAUPf7nLRAzayn+s
+	 rfAC+t4KselBKXll6oa2XV6ftZgeRMmIsT0qBQ32RSdkKzZlFkHo7k12u9JL4CXqJhSiA
+	 /vzVTrcWEigTKxsINdlzZ7ssVuo6HyVjKSKTerzbJPhfS11WLefX17vZvKFVCipew1Ew7
+	 +y0ByuJKNZ5jUMAyVMmYHvxmN6LubEGkaXZ/tgwj9RFD+01KwI6GPW/t4eeBG2tWAT863
+	 wpZuKZfmaFGVkbqCdHMncaZL+B3ncJYP2hZ4nZQE+6zTIjJhpA1PyzNJj9dlyK7dubw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTKxOkHg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4orq4L+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCD9606A33E;
-	Mon, 21 Dec 2026 08:35:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90F8606A682;
+	Mon, 21 Dec 2026 08:35:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTKxOkHg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A6251F000DA;
-	Mon, 21 Dec 2026 08:35:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n4orq4L+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A851D1F00AC4;
+	Mon, 21 Dec 2026 08:35:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797842158;
-	bh=veOr8eSS2GHraQp+8UV1uTT0auIu6x9lrnYOJnoSkhg=;
+	s=k20260515; t=1797842159;
+	bh=bFfWSAdi7DUkNSN6QUUu54MJrLZ90nehcLZjUrpzIFU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JTKxOkHg5JWIwelEoBVn4dd+ankZL/F/zDCxK2j09JVZ+Cv7PguEad0YNqZOyS+kL
-	 U+/PphVCha6WJV/j9Jy2vLb3ZWzykEGznnKPfhjj3/HAYh5jFw2GJWdPvlMH18aSgm
-	 wZsbpeDMHsPn/ckTRRVBCo1+dMp/vYj7CEAO5FKjwuFN94OX5//VMuZU7G69kkRuNy
-	 9/LnpxqNYASj81yn/HvOl2aXj+yqIAM/RVZAaoldtLvJKUbhsTVSqLc7PsnWr0VrxP
-	 UrgaUnn2HcJnjXrJgms9PcWNyrWvd7MGl5X6gzUUDWIIp8i9pC/yLNqhesrgc/m/St
-	 y/n/8723g21IQ==
-Subject: Re: [PATCH net 1/2] net: dsa: let a longer ageing time take effect
+	b=n4orq4L+dDjCPoeH7nBiEZLZsFsbozwTKSrQQIy3+6gJP73jx99t65pfzHjzLWy+t
+	 N4e/jJuvMzuG1aNN+ccLi88zYF89jHARo2WMyFmUmO2SnqjSTQSn96QMFX7ISqda5F
+	 cZ959oz5wm3gWO8jfvf8P4weMBh7UbE9wpmT54cgaBjpXvCRUp2P7+hTnEvX7aZJhj
+	 Mq4UD+FJZChYO3lMD8FygGc6TWDac0oUFZOrUTUD1+YojOdv53w2iE9xuefPDplox0
+	 GZWubMuLA6uCh9qEaL5M++JEwAaB/o8ht4XuOHCCTcCKU2814+3Dp8X6OjmplssaP+
+	 dQ6kDkMZ+Bz2g==
+Subject: Re: [PATCH net 2/2] net: dsa: ignore the ageing time of ports outside
+ of a bridge
 From: netdev-bot+sashiko@kernel.org
 To: ms@dev.tdt.de
 Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
@@ -48,11 +49,11 @@ Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
  horms@kernel.org, jiri@resnulli.us, f.fainelli@gmail.com, linusw@kernel.org,
  vivien.didelot@gmail.com, john@phrozen.org, netdev@vger.kernel.org,
  stable@vger.kernel.org
-Date: Mon, 21 Dec 2026 08:35:56 +0000
-Message-ID: <179784215684.3147.13958373515770006068@kernel.org>
-In-Reply-To: <20261217-dsa-ageing-v1-1-d6f460b1b42f@dev.tdt.de>
-References: <20261217-dsa-ageing-v1-1-d6f460b1b42f@dev.tdt.de>
-X-sashiko-severity: Low
+Date: Mon, 21 Dec 2026 08:35:58 +0000
+Message-ID: <179784215825.3147.10268393727653917779@kernel.org>
+In-Reply-To: <20261217-dsa-ageing-v1-2-d6f460b1b42f@dev.tdt.de>
+References: <20261217-dsa-ageing-v1-2-d6f460b1b42f@dev.tdt.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -65,79 +66,95 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The driver-impact paragraph of the commit message is incomplete.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] When a port leaves its bridge, nothing reprograms the switch,
+  so the hardware keeps the ageing time of the bridge the port just left.
 
 --
 
-net: dsa: let a longer ageing time take effect
+net: dsa: ignore the ageing time of ports outside of a bridge
 
-This patch makes dsa_port_ageing_time() store the new ageing time in
-dp->ageing_time before it sends DSA_NOTIFIER_AGEING_TIME, and restores the
-old value if the notifier fails. dsa_switch_fastest_ageing_time() then sees
-the new value of the port being changed, so a raised ageing time takes
-effect right away.
+The commit changes dsa_switch_fastest_ageing_time() so it only counts
+ports that are currently in a bridge. A port that has left its bridge
+keeps a stale dp->ageing_time, and before this change that value could
+cap the ageing time of every bridge the switch offloads later. The commit
+message notes that the switch is still not reprogrammed when a port
+leaves its bridge.
 
-> Drivers get raised ageing times right away again. sja1105 reloads its
-> static config on every change of the ageing time, so it reloads again
-> when a topology change ends. ksz9477 refuses ageing times above 1785 s,
-> so a raise beyond that is now logged as an error, where the shorter time
-> used to stay in place silently.
+> diff --git a/net/dsa/switch.c b/net/dsa/switch.c
+> index a670a04edb723..4d2fe55eab930 100644
+> --- a/net/dsa/switch.c
+> +++ b/net/dsa/switch.c
+> @@ -25,8 +25,10 @@ static unsigned int dsa_switch_fastest_ageing_time(struct dsa_switch *ds,
+>  {
+>  	struct dsa_port *dp;
+>
+> +	/* Ports that left their bridge keep a stale ageing time */
+>  	dsa_switch_for_each_port(dp, ds)
+> -		if (dp->ageing_time && dp->ageing_time < ageing_time)
+> +		if (dp->bridge && dp->ageing_time &&
+> +		    dp->ageing_time < ageing_time)
+>  			ageing_time = dp->ageing_time;
 
-[Severity: Low]
-Is this list of driver effects complete?
+[Severity: Medium]
+Should the switch also be reprogrammed when a port leaves its bridge?
 
-Several drivers leave ds->ageing_time_max unset. For them, the core range
-check in dsa_switch_ageing_time() is skipped:
+The new dp->bridge filter only takes effect when this helper runs. That
+happens only from dsa_switch_ageing_time() on DSA_NOTIFIER_AGEING_TIME.
+dsa_port_ageing_time() sends that event, and it is called from two places
+only:
 
-net/dsa/switch.c:dsa_switch_ageing_time() {
-    ...
-	if (ds->ageing_time_max && ageing_time > ds->ageing_time_max)
-		return -ERANGE;
-    ...
-}
+  dsa_port_switchdev_sync_attrs() on bridge join:
+	err = dsa_port_ageing_time(dp, br_get_ageing_time(br));
 
-With this patch, the port's old value no longer masks a raised value. The
-raised value now goes straight to each driver's own handling.
+  the SWITCHDEV_ATTR_ID_BRIDGE_AGEING_TIME handler in net/dsa/user.c
 
-For sja1105, sja1105_set_ageing_time() has no range check before it writes
-the value into the 15-bit MAXAGE field:
+The leave path does not send it:
 
-drivers/net/dsa/sja1105/sja1105_main.c:sja1105_set_ageing_time() {
-    ...
-	maxage = SJA1105_AGEING_TIME_MS(ageing_time);
-    ...
-}
+  dsa_port_bridge_leave()
+    dsa_port_bridge_destroy()        /* dp->bridge = NULL */
+    dsa_broadcast(DSA_NOTIFIER_BRIDGE_LEAVE, &info)
+    dsa_port_switchdev_unsync_attrs()
 
-SJA1105_AGEING_TIME_MS() divides by 10, so the field holds at most
-327.67 s. Take a raise above that, for example to 600 s. Before this patch,
-the old value of the port clamped it. Now it reaches the driver directly.
+and dsa_port_switchdev_unsync_attrs() still ends with:
 
-Wouldn't __pack() then trigger its "Cannot store 0x%llx inside bits
-%zu-%zu - will truncate" WARN and program a truncated MAXAGE?
+	/* Ageing time may be global to the switch chip, so don't change it
+	 * here because we have no good reason (or value) to change it to.
+	 */
 
-The root cause predates this patch: a first bridge join with a large
-ageing time can already hit it. But this patch makes an ordinary raise
-trigger it too.
+Take lan1 in bridge A with 300 s and lan2 as the only port of bridge B
+with 10 s, so the switch is programmed with 10 s. If lan2 leaves B, or B
+is deleted, the switch stays at 10 s. Bridge A's FDB entries then age
+much faster than configured. This continues until bridge A's ageing time
+changes (from user config or an STP topology change) or a port joins a
+bridge. In a static setup without STP, that may never happen.
 
-Two more drivers have their own -EINVAL limits and now see raised values:
+The new comment calls a departed port's ageing time stale, but the
+hardware keeps applying it.
 
-  lan937x_set_ageing_time() rejects secs > 7 * MAX_TIMER_VAL. For values
-  that are not whole seconds, secs is in ms, so the limit is about 7340 s.
+With this patch, the minimum dp->ageing_time over ports where
+dp->bridge != NULL is well defined whenever other bridged ports remain on
+the switch. Does that weaken the "no good reason (or value)" reasoning in
+dsa_port_switchdev_unsync_attrs()? The value is only undefined when no
+bridged port remains, and then standalone ports have learning cleared
+anyway.
 
-  a5psw_set_ageing_time() rejects msecs > max, where max comes from the
-  clock rate and is days at typical rates.
+Could the leave path recompute and program the ageing time from the
+remaining bridged ports? That would cover the case where the departed
+port held the minimum.
 
-These limits are high, but a raise past them would now also be logged as
-an error.
-
-Since this is a stable-tagged fix that lists its driver impact, could the
-paragraph also cover these cases, in particular sja1105?
+>
+>  	return ageing_time;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-dsa-ageing-v1-0-d6f460b1b42f%40dev.tdt.de
