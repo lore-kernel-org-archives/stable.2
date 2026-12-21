@@ -1,60 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873945;
-	b=3Lso1ZfgCafKya6VuNsy4XBi3vfuXPR7zQbFWqBf+3kErnm5AvW+LlBZoC7nYf1W5tJP
-	 u1tyISLxqLVgF3gjDgxSV5bDVtaiJG4OqWkncOQwNZuxZmzl5vkYnP5yqOo77jMO6Ehzu
-	 y0lCLkgXjONRRjESIVMG2D8d5b0zepS2yYoy1dZc0DDjZoHW91EPzgTm8PMneS+XdIlIw
-	 HdYxLG73VSAI0RMgLYas9LqGjrJMPZYEjxgTtahy7C44nZe+TDmLWK9fYFiOGIpXwz1PC
-	 pxF4U8UXakVr153NvyN7ngcDj2KtZZTUBIAsnHqVJWebrpOAbBlLC8BWcMwgqIbKYWQ==
+	t=1797873940;
+	b=wYf8bfC6pWUrvYHNgnvSLJoW65g4NpJu84rxjXSXNPpq25e3XrmsVMcKIRRADgbLIkoA
+	 TwQBNhGxKsk3kSIn3Y+hyG5LUfueDi6rMex0xilzYYrTYr6pG2JIWQSaB8ujds6V2Lx5z
+	 7IPOsoSqkGYH3ZTWkCBo8nrbe6rUEiTGN0yNByqGD0umV+SWBHEhGYx9kP9mDIaQCwJap
+	 TPonl7AX1cLEKY1dx4UvA6bBoZJ4qc6nyHA13NO6+YiAmWjhBeG5sBKTTfTMfjyBDnf7B
+	 F3Fnax867TB7vTrj5GE3iXUlHsp66myuXVzTWKOxD1hAh6qO5lrDVrcgorcxMXPMuTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873940;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=S6cxCJ2qHK/P9FChBXdp3V0iFeJV/416mM2qfL9AL4U=;
-	b=o0Ke0Sxx5R+lOWpJWSFTZdin3nALvRoBhBxULj3r7ji8vQ/b4cpv7WiNC3U8ha8CMafG
-	 eR1d+Dvm202sAifKW0iOBuafO98U+UaonPIMtvNpIEQtCuWQa4nDXbvP46vBaRaEPsStg
-	 wJD7hJZLIk52H0cYKoK/ZRUPDP5N+egBJ8wXYu9hkNEDSHjqCMCLN/Nd4Kkk5h4c9wuk1
-	 fEHrcWb4qPK1V5Bj5ZnjIlWCqy61yO8PM3W4Bp7U/M8YzE2Y9XiHjmYypxigrMuEH/y/9
-	 kPojFzs+jgZFEQe46ftSxkCoHhnDfRnuGX8ugOJFVtiRx64vp0JMtEOgfnl3NI5/4yA==
+	bh=6ycKSJIvFb93Sm+Z8FmjHDSVxFc5vB7blAy585Z1WYE=;
+	b=CJBPvK8AJVrLb/ljK2LvjkPTCMnbPbHpivqasK2CQTZYT9eH+fJjhaDr2xMlkfsiDCMq
+	 HZhmchd6/qZ6YwwFZWIzuun9nZeFEnKzIJ0tkC8+B02VFE7ot8WVWXBFVHlooSLXrb+8R
+	 zv4Rg2sPlhwqCyzHmWkyNohsiXNjfwAN4pOf4ULNmM7iJRTzMRZJOqU3V4+1fTnW7fQnJ
+	 pdkI/T5k+QVsCLtxMFL1hNTHvzekuWjcbYV1CaHQWXDbZH8axvzr9q47hEKSfgYJVT9Fo
+	 7otchSVXim+dhwtob/YZG+VTq5M3J+/HpVtTE9YyuivFs5CFGDptJT0pyESjSWING8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCCS8dJ4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp7BzdwO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A1C606AB18;
-	Mon, 21 Dec 2026 17:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7361A608A8C3;
+	Mon, 21 Dec 2026 17:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCCS8dJ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C16171F000DC;
-	Mon, 21 Dec 2026 17:25:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lp7BzdwO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FC131F000D9;
+	Mon, 21 Dec 2026 17:25:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873945;
-	bh=S6cxCJ2qHK/P9FChBXdp3V0iFeJV/416mM2qfL9AL4U=;
+	s=k20260515; t=1797873940;
+	bh=6ycKSJIvFb93Sm+Z8FmjHDSVxFc5vB7blAy585Z1WYE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lCCS8dJ4ZxQkFmt8Ry3KbNggTr6ksg3fSJ7JuRRXQjH8a43OCzxrJYCS6O3w+z731
-	 OSJHZWHCRXtGn9sbp9iKKXCXGWbjdqCZXBIc55LlnkxdGq7QItlsZgtGgg+VgMacwA
-	 kc/LnafmwkkOFSEOTORkcsi0P3Uz5A0uYr9RT9qWZiIN0MDwMRhfzHsilWCSWdSdsH
-	 pTO38/WqFDQaqsDT3HFbfnaslV7XdtWK28lwRYzz7kWYsuFk+KAJiBNoaFgBUE2Rfv
-	 5HCUO+Vmi17IeAhZWu3D0oRrT7Ik388js53xr4ACIFW5IgbeoYIjnhXuE29U+a2jlh
-	 a/QfiqIjIT6DA==
+	b=lp7BzdwOav9nJjN4vOkSfMs2EEAzkhYL7fv0U/0Fq+qXQvmrgLYo3+9MZN0/dsWIo
+	 x9UlmLztqJNXYYqw8qo+Y5qGrL2M9FRO0w46qlS735N5TiQajBYxSP1egPcXjwy/3F
+	 w2c4i93FWZhuh469MXdhN/2aTl6hjr1hB7f3eEedTI/uxzy91yVC8NnUbYs18QRlRR
+	 jYJmMwsyl9zNuTN0hm6XgOUiYZIpIMunfHBt4u1RsmQac6zVjFQWI7G8acR/BVebCy
+	 l1deW7jqOUKNLfgne7isS4qc/UHXwII5c6jqeyKM0/3d10AkMJZrCm0a9tEQI8b8ih
+	 XEltuD3VA4oPw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhixing Chen <running910@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
+Cc: Hangbin Liu <liuhangbin@kylinos.cn>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	daniel@iogearbox.net,
+	mathew.j.martineau@linux.intel.com,
+	matthieu.baerts@tessares.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
 	shuah@kernel.org,
-	bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
+	mptcp@lists.linux.dev,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests/bpf: Guard link cleanup in fexit_bpf2bpf
-Date: Mon, 21 Dec 2026 11:55:16 -0500
-Message-ID: <20261221171316.1184659-401-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] selftests: net: update netfilter netlink config
+Date: Mon, 21 Dec 2026 11:55:14 -0500
+Message-ID: <20261221171316.1184659-399-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,294 +80,295 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhixing Chen <running910@gmail.com>
+From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-[ Upstream commit 80ed1435d97d1d77d706078f2f25c3d8673aac0a ]
+[ Upstream commit c2437bf72a371a6b4d4442c3e946187eafae09fc ]
 
-test_fexit_bpf2bpf_common() can jump to the common cleanup path before
-the link array is allocated, for example if bpf_prog_get_info_by_fd()
-fails. The cleanup loop still indexes link[i] unconditionally, which can
-dereference a NULL pointer and hide the original failure.
+Since commit d4349ba9872d ("netfilter: allow nfnetlink built-in only"),
+NETFILTER_NETLINK was changed to a bool. Use 'y' instead of 'm'.
+Otherwise the build emits:
 
-Guard the loop so the test reports the original failure instead.
+  .config:5688:warning: symbol value 'm' invalid for NETFILTER_NETLINK
 
-Signed-off-by: Zhixing Chen <running910@gmail.com>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20260917093928.48495-1-running910@gmail.com
+Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Acked-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20260917-selftest_config-v1-1-bf25ccbfb18e@kylinos.cn
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `80ed1435d97d` to the checked-out Linux v7.3.6 tree.** Two
-error paths reach cleanup with `link == NULL`, and all seven local
-callers pass a positive `prog_cnt`. Cleanup can therefore crash the
-userspace `test_progs` runner while it is handling an earlier failure.
-The patch applies cleanly, and a focused test verified that the guard
-handles a missing array while still destroying links after partial
-setup. [Local selftest](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:82)
+**Backport `c2437bf72a37` to the checked-out v7.3.6 tree.** Both the
+MPTCP and netfilter selftest fragments request `m` for a boolean symbol.
+I reproduced the warning with each fragment and verified that it stops
+`olddefconfig` when `KCONFIG_WERROR=1`. The two-line fix made both
+strict builds pass. For each suite, the ordinary build produced a byte-
+identical `.config` before and after the fix.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `selftests/bpf`. Action `Guard`. The stated
-intent is to protect link cleanup in `fexit_bpf2bpf`. |
-| 1.2 Tags | `Signed-off-by: Zhixing Chen <running910@gmail.com>` and
-`Signed-off-by: Andrii Nakryiko <andrii@kernel.org>`. The sole `Link:`
-points to the [original submission](https://lore.kernel.org/bpf/20260917
-093928.48495-1-running910@gmail.com/). There are no `Fixes`, `Reported-
-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers. |
-| 1.3 Body | The author identifies a failed `bpf_prog_get_info_by_fd()`
-call as one route to cleanup before allocation. The resulting NULL
-dereference can obscure the original test failure. The message gives no
-affected version, crash trace, or observed incident count. |
-| 1.4 Hidden fix | The bug is explicit. The message identifies both the
-invalid access and its consequence for the test runner. |
+- **1.1 Record:** Subsystem `selftests: net`. Action `update`. The patch
+  corrects the requested value of `CONFIG_NETFILTER_NETLINK` in two
+  networking selftest configurations.
+- **1.2 Record:** The committed trailers are listed below. The commit
+  has no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc` trailer.
+
+  | Trailer | Value |
+  |---|---|
+  | `Signed-off-by` | Hangbin Liu `<liuhangbin@kylinos.cn>` |
+  | `Reviewed-by` | Fernando Fernandez Mancera `<fmancera@suse.de>` |
+  | `Acked-by` | Pablo Neira Ayuso `<pablo@netfilter.org>` |
+  | `Acked-by` | Matthieu Baerts (NGI0) `<matttbe@kernel.org>` |
+  | `Link` | [Original submission](https://patch.msgid.link/20260917-
+  selftest_config-v1-1-bf25ccbfb18e@kylinos.cn) |
+  | `Signed-off-by` | Jakub Kicinski `<kuba@kernel.org>` |
+
+- **1.3 Record:** The author reports `symbol value 'm' invalid for
+  NETFILTER_NETLINK` and identifies `d4349ba9872d` as the change that
+  made the symbol boolean. The message gives the diagnostic and its
+  cause without naming a release or reporting a runtime failure.
+- **1.4 Record:** The subject says “update,” but the body describes a
+  reproducible configuration defect. The strict-build failure gives it a
+  concrete consequence beyond the warning.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c`, one function,
-`test_fexit_bpf2bpf_common()`, and one hunk. Four lines added and two
-removed. |
-| 2.2 Before and after | Previously every exit through `close_prog`
-evaluated `link[i]` for each expected program. The patch checks `link`
-before entering that loop. Both object closes and both `free()` calls
-still execute. |
-| 2.3 Mechanism | This is a NULL **array-base** dereference.
-`bpf_link__destroy()` accepts a NULL element, but C evaluates `link[i]`
-before calling it. A failed info query leaves the base NULL. A failed
-`calloc()` for `link` reaches the same label. [Allocation and error
-paths](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:83) · [libbpf
-destructor](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:11439) |
-| 2.4 Quality | The guard tests exactly the condition needed to index
-the array. Once allocation succeeds, `calloc()` supplies NULL entries
-for unfilled slots and the loop visits every slot, including links
-attached before a later failure. Regression risk is very low. |
+- **2.1 Record:** The patch changes one assignment in each of two files,
+  totaling **+2/−2**. It modifies no functions. [MPTCP
+  fragment](/home/sasha/linux-
+  cve/tools/testing/selftests/net/mptcp/config:21) · [Netfilter
+  fragment](/home/sasha/linux-
+  cve/tools/testing/selftests/net/netfilter/config:47)
+- **2.2 Record:** The MPTCP hunk changes `CONFIG_NETFILTER_NETLINK=m` to
+  `y`. The netfilter hunk makes the same substitution and leaves the
+  separately defined `CONFIG_NETFILTER_NETLINK_QUEUE=m` intact. Both
+  changes affect kernel configuration for selftests.
+- **2.3 Record:** This is a Kconfig type mismatch. `NETFILTER_NETLINK`
+  is a promptless `bool`. Kconfig rejects the input `m` and accepts `y`.
+  Both fragments request `NF_TABLES=m`, and `NF_TABLES` selects
+  `NETFILTER_NETLINK`. [Symbol definition](/home/sasha/linux-
+  cve/net/netfilter/Kconfig:24) · [Selector](/home/sasha/linux-
+  cve/net/netfilter/Kconfig:455) · [Value parser](/home/sasha/linux-
+  cve/scripts/kconfig/confdata.c:309)
+- **2.4 Record:** The fix is surgical and its regression risk is very
+  low. Both suites resolved to `CONFIG_NETFILTER_NETLINK=y` before and
+  after the change in the ordinary configuration tests. The entire
+  resulting config matched for each suite.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Origin | `8f9081c92523` replaced a fixed array with a heap
-allocation and indexed it during allocation-failure cleanup. Its
-original per-element check already evaluated `link[i]`. Tag ancestry
-places this change first in v5.5. `463c2149ede7`, present by v5.13-rc1,
-added the pre-allocation info-query exit. Both are ancestors of local
-`HEAD`. |
-| 3.2 `Fixes` target | No trailer to follow. Inspection of the
-introducing diff independently established the origin. |
-| 3.3 File history | `bad2e478af3b` simplified per-element destruction.
-`c5a237a4db21` switched to the typed info-query API. Neither addressed
-the missing array check. The more recent upstream file change
-`0b9fc795f83f` added a separate subtest outside this helper. |
-| 3.4 Author | A path-limited author search found this candidate as
-Zhixing Chen’s only BPF-selftest commit through the candidate revision,
-and no matches at local `HEAD`. The local maintainer entry names Andrii
-Nakryiko and Eduard Zingerman as selftest maintainers.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:5085) |
-| 3.5 Prerequisites | The patch uses the local `link` variable and
-existing destructor. It adds no dependency. Comparing the local file
-with the upstream preimage and checking the actual patch confirmed it
-can stand alone. |
+- **3.1 Record:** Blame attributes the MPTCP assignment to
+  `8d014eaa9254` and the assignment at the current netfilter path to
+  `3f189349e52a`. Those assignments became invalid with Pablo Neira
+  Ayuso’s `d4349ba9872d`. Ancestry checks place the type change in the
+  v7.2 development cycle, present by v7.2-rc1, and confirm it is an
+  ancestor of this checkout.
+- **3.2 Record:** The commit body identifies the introducing SHA, and
+  the original mailing-list submission explicitly tagged it `Fixes`. Its
+  diff changed `tristate` to `bool` and moved `nfnetlink.o` into the
+  netfilter build object. The intervening local history contains no
+  correction to these two assignments.
+- **3.3 Record:** Recent fragment history includes config sorting
+  (`2aa74c625897`) and an nft offload test (`5394aa0bb00d`). Neither is
+  a missing prerequisite. Both local fragment blobs exactly match the
+  candidate’s parent.
+- **3.4 Record:** Hangbin Liu is a recurring networking selftest
+  contributor. Path-limited author history includes an earlier MPTCP
+  config change (`b83d98c1db29`) and an rtnetlink test fix
+  (`3047957cc686`).
+- **3.5 Record:** The built-in-only conversion is the relevant
+  prerequisite and is present locally. The candidate applies standalone.
 
-### Phase 4 — Mailing-list and CI evidence
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the patch ID. `-a` found one
-revision, v1. The thread contains the submission, an automated review,
-and a maintainer-tree application notice. The review bot recognized the
-NULL dereference but suggested `cd241b77f5b7` as its origin. That object
-could not be resolved locally, and the original `8f9081c92523` diff
-establishes where the faulty allocation cleanup entered this history.
-The thread contains no NAK or stable nomination. [Review thread](https:/
-/lore.kernel.org/bpf/20260917093928.48495-1-running910@gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` and the original headers identify
-`bpf@vger.kernel.org`, Andrii Nakryiko, Eduard Zingerman, Ihor Solodrai,
-and the author. Nakryiko signed and committed the patch. |
-| 4.3 Report and testing | The linked message is the patch submission.
-No separate user or syzbot incident was verified. The CI commit contains
-the exact candidate hunk. Its BPF CI run passed `test_progs` jobs on
-x86-64, arm64, and s390x. The separate AI review workflow recorded a
-failure and raised the `Fixes` attribution question. [BPF CI
-run](https://github.com/kernel-patches/bpf/actions/runs/35207994234) ·
-[Automated review run](https://github.com/kernel-
-patches/bpf/actions/runs/35207993886) |
-| 4.4 Series | The patch-ID match, revision listing, and author/subject
-search identified a single standalone submission. |
-| 4.5 Stable discussion | No stable-specific discussion was verified.
-Direct archive requests returned HTTP 403 or 404, and the indexed search
-returned no results. This finding carries no weight in the verdict. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
+  revision, v1. The six-message thread contains Fernando’s review,
+  Pablo’s and Matthieu’s acknowledgments, and an MPTCP CI report listing
+  successful KVM and performance checks. I found no objection, requested
+  revision, or explicit stable nomination in the thread. [Review thread]
+  (https://lore.kernel.org/netdev/20260917-selftest_config-v1-1-
+  bf25ccbfb18e@kylinos.cn/) · [CI report](https://lore.kernel.org/mptcp/
+  520d28e7-3efb-b479-86b8-6641379aa790@gmail.com/)
+- **4.2 Record:** Original recipients included the netfilter and MPTCP
+  maintainers, networking maintainers, and the `netdev`, `netfilter-
+  devel`, `mptcp`, and `linux-kselftest` lists. Local `MAINTAINERS`
+  confirms Pablo’s netfilter role and Matthieu’s MPTCP role.
+- **4.3 Record:** The linked submission contains the author’s build
+  diagnostic. I found no separate report establishing how many builders
+  encountered it.
+- **4.4 Record:** The author submitted both edits together because they
+  correct the same issue. The revision and thread searches identified a
+  single patch without companion changes.
+- **4.5 Record:** I found no stable-specific discussion. Direct stable-
+  archive queries returned HTTP 403/404, so the broader stable-list
+  history remains unverified and carries no weight in the verdict.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | Only `test_fexit_bpf2bpf_common()` changes. |
-| 5.2 Callers | Seven local functions call it: `test_target_no_callees`,
-`test_target_yes_callees`, `test_func_replace`,
-`test_func_replace_verify`, `test_func_replace_multi`,
-`test_func_replace_void`, and `test_func_replace_global_func`. Each
-passes `ARRAY_SIZE()` of a nonempty array. |
-| 5.3 Callees | The helper loads a target, fetches program information,
-allocates the link and program arrays, and attaches tracing programs.
-Cleanup calls `bpf_link__destroy()`, `bpf_object__close()`, and
-`free()`. The libbpf destructor and object-close functions both accept
-NULL arguments. [Helper](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:57) · [Object
-close](/home/sasha/linux-cve/tools/lib/bpf/libbpf.c:9644) |
-| 5.4 Reachability | `test_progs` dispatches `run_one_test()` to
-`serial_test_fexit_bpf2bpf()`, which invokes the selected subtest and
-then the shared helper. The invalid access occurs in the userspace
-runner during that invocation. [Runner dispatch](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/test_progs.c:1436) · [Subtest
-registration](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:635) |
-| 5.5 Similar patterns | `bpf_obj_id.c` and `cgroup_link.c` also destroy
-indexed links during cleanup. Both declare their link arrays as local
-arrays, so their array storage exists when cleanup runs. |
+- **5.1 Record:** Both changed files are declarative config fragments.
+  There are no modified functions.
+- **5.2 Record:** The build-time consumer is the selftest configuration
+  merge. `make kselftest-merge` discovers fragments, invokes
+  `merge_config.sh -y -m`, and runs `olddefconfig`. Its `-y` option can
+  preserve a pre-existing `y`, so the warning depends on `m` reaching
+  Kconfig. [Make target](/home/sasha/linux-cve/Makefile:1645)
+- **5.3 Record:** In `olddefconfig`, `conf_read()` calls
+  `conf_read_simple()`, which passes the assignment to
+  `conf_set_sym_val()`. The boolean case warns on `m`. `conf_errors()`
+  makes the warning fatal when `KCONFIG_WERROR` is set.
+  [Parser](/home/sasha/linux-cve/scripts/kconfig/confdata.c:309) ·
+  [Error handling](/home/sasha/linux-cve/scripts/kconfig/conf.c:805)
+- **5.4 Record:** A user can reach this path by configuring a kernel in
+  a writable build directory. I reproduced it as UID 1000. No boot,
+  packet traffic, or timing condition was required.
+- **5.5 Record:** Across the checked-out selftest tree, these were the
+  only two explicit `CONFIG_NETFILTER_NETLINK=m` assignments. The BPF
+  selftest fragment already requests `y`. [BPF
+  fragment](/home/sasha/linux-
+  cve/tools/testing/selftests/bpf/config:111)
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` reports `v7.3.6` at
-`1a0388846138`. The Makefile agrees. The checked-out file matches its
-`HEAD` blob and still contains the unguarded loop at line 167. [Local
-cleanup](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c:166) |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
-local file differs from the candidate’s upstream preimage only in later
-subtest code. The patch also applied to a temporary copy of the local
-file without adjustment. |
-| 6.3 Equivalent fixes | The local history search found related API and
-cleanup changes. Direct inspection confirms that both NULL-base paths
-remain reachable in this checkout. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138e`. Its Kconfig declares the boolean and both local
+  fragments contain the stale value.
+- **6.2 Record:** `git apply --check --verbose` passed for both files.
+  The matching parent blobs confirm that no context adjustment is
+  needed.
+- **6.3 Record:** The path-limited history search found no equivalent
+  correction, and the before-patch test reproduced the defect on this
+  tree.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for runtime impact. The affected
-component is the userspace BPF selftest runner. The patch changes one
-test source file. |
-| 7.2 Activity | The latest 20 local commits touching
-`tools/testing/selftests/bpf/` include fixes to test timing, cleanup,
-and reporting. The subsystem is actively maintained. |
+- **7.1 Record:** **IMPORTANT** — networking selftest build
+  infrastructure for MPTCP and netfilter. The patch’s scope is limited
+  to the configurations used to test those subsystems.
+- **7.2 Record:** Networking selftests are actively maintained. The last
+  20 local subsystem commits include changes to MPTCP tests and a
+  netfilter zone-subtest fix.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | People and CI systems running the affected BPF
-selftests against the stable kernel. |
-| 8.2 Trigger | Target program load must first succeed. Then either the
-info query fails or the link-array allocation fails. A failed initial
-target load returns directly. The target program types have capability
-checks at load time. No ordinary unprivileged workload trigger or real-
-world failure frequency was established. [Target
-loader](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/testing_helpers.c:288) · [Kernel
-capability checks](/home/sasha/linux-cve/kernel/bpf/syscall.c:3006) |
-| 8.3 Severity | **MEDIUM overall.** A secondary userspace crash can
-interrupt the serial test run and obscure which assertion originally
-failed. The demonstrated impact is confined to test execution and
-diagnostics. |
-| 8.4 Risk versus benefit | The benefit is preserving the original
-failure and allowing the runner to continue. The regression risk is very
-low because the guard skips iteration only when no link array exists.
-Four focused cleanup cases passed, including partial attachment. |
+- **8.1 Record:** Affected users are developers and CI builders
+  configuring kernels with either fragment.
+- **8.2 Record:** The trigger is deterministic when the merged input
+  contains `m`. I tested each fragment separately against the checkout’s
+  x86-64 defconfig input. Real-world frequency is unverified.
+- **8.3 Record:** **MEDIUM severity.** Ordinary configuration warns and
+  completes. A warnings-as-errors configuration stops before the kernel
+  can be built. The results were the same for both suites.
+
+  | Configuration test | Original fragment | Corrected fragment |
+  |---|---|---|
+  | Ordinary `olddefconfig` | Exit 0, invalid-value warning | Exit 0, no
+  warning |
+  | `KCONFIG_WERROR=1` | Exit 2 from `make` | Exit 0, no warning |
+
+- **8.4 Record:** The benefit is concrete for strict builds. Regression
+  risk is very low given the two assignment changes, clean application,
+  and byte-identical resolved configs. The limited population affected
+  narrows the benefit.
 
 ### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** confirmed local defect, seven
-reachable callers, clean application, passing upstream CI, and focused
-cleanup tests. **Against:** the impact is limited to selftests and
-requires an earlier error. **Unresolved:** field frequency, stable-list
-discussion outside the retrieved thread, and whether upstream CI
-exercised either early error. |
-| 9.2 Stable criteria | **1 PASS** — the condition is directly justified
-and the cleanup cases were tested. **2 PASS** — the local code can
-access a NULL array. **3 PASS** — a test-runner crash can interrupt
-stable validation. **4 PASS** — one hunk, +4/−2. **5 PASS** — no feature
-or API addition. **6 PASS** — the upstream hunk applies cleanly. The
-candidate is also an ancestor of the Torvalds `origin/master` ref.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9) |
-| 9.3 Exceptions | No exception is needed. The patch qualifies as a
-direct fix for a userspace selftest crash. |
-| 9.4 Decision | Backport the upstream hunk unchanged to the local
-v7.3.6 tree. |
+- **9.1 Record:** Evidence for backporting includes the local build
+  failure, successful before-and-after verification, exact
+  applicability, maintainer acknowledgments, and CI results. The
+  limiting consideration is scope: ordinary builds complete and the
+  defect affects selftest configuration. Broader stable-list history and
+  the number of affected builders remain unverified.
+- **9.2 Record:** The [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10) explicitly
+  recognize build errors.
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Valid boolean value, both
+  strict config tests pass, upstream CI reported success |
+  | Fixes a real user-facing bug | PASS | Reproduced the diagnostic with
+  each local fragment |
+  | Important issue | PASS | Strict builds stop during configuration |
+  | Small and contained | PASS | One assignment in each of two test
+  fragments |
+  | No new feature or API | PASS | Only existing configuration values
+  change |
+  | Applies to this tree | PASS | Both hunks passed `git apply --check`
+  |
+
+- **9.3 Record:** The **build-fix exception** applies. The patch
+  corrects an invalid Kconfig input that prevents warnings-as-errors
+  builds from proceeding.
+- **9.4 Record:** Backport the candidate unchanged to this checkout.
 
 ### Verification
 
-- **Phase 1:** Matched the supplied subject, body, trailers, and blob
-  IDs to `git show 80ed1435d97d`. Initial subject searches at `HEAD` and
-  the local `master` found no match. A path-limited upstream-ref search
-  recovered the commit.
-- **Phase 2:** Compared both supplied blobs and the upstream commit
-  diff. Read the complete local helper, its assertions, and both libbpf
-  cleanup implementations.
-- **Phase 3:** Used line-limited `git blame`, inspected the introducing
-  and follow-up diffs, checked ancestry against release tags and `HEAD`,
-  and searched the affected file and author history. These checks
-  distinguish the original allocation bug from the later info-query
-  path.
-- **Phase 4:** Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read all three messages. Direct web and stable-archive searches
-  were unavailable or returned no matches. A Patchwork lookup timed out.
-  The GitHub API independently verified the exact CI hunk and the
-  separate build/test and automated-review results.
-- **Phase 5:** Semcode was unavailable. Used `git grep`, `rg`, and
-  source inspection to enumerate all seven callers, verify their
-  positive counts, trace serial dispatch, and compare sibling cleanup
-  loops.
-- **Phase 6:** Checked the release tag, Makefile version, local blob,
-  upstream preimage, file history, and patch applicability. Applied the
-  candidate only to a temporary copy. The repository file remained
-  clean.
-- **Phase 7:** Read the BPF selftests maintainer entry and the latest 20
-  path-limited subsystem commits.
-- **Phase 8:** Checked the target programs, loader, capability gates,
-  runner dispatch, and crash handler. Compiled the exact patched cleanup
-  block with UBSan and instrumented cleanup calls. Missing array,
-  allocated empty array, one live link, and three live links all passed.
-  An initial indentation warning in the harness was corrected before the
-  successful run. The full local `test_progs` binary was not run.
-- **Phase 9:** Compared the findings with the checked-out stable rules
-  and confirmed mainline ancestry. The recommendation rests on the local
-  failure paths, clean applicability, and verified cleanup behavior.
+- **Phase 1:** Read the full commit message and trailers from `git
+  show`. Matched the subject, diagnostic, author, and sign-offs to the
+  supplied candidate.
+- **Phase 2:** Checked `--numstat`, both patch hunks, the Kconfig
+  definitions, and the selectors. Compared the generated configs with
+  `cmp`.
+- **Phase 3:** Ran line-limited blame, inspected both files changed by
+  `d4349ba9872d`, tested ancestry with `git merge-base --is-ancestor`,
+  and checked path-limited fragment, symbol, and author history.
+- **Phase 4:** Ran `b4 dig -c c2437bf72a37` and its `-a`, `-w`, and `-m`
+  forms. Read the retrieved mailbox and cross-checked recipients against
+  `MAINTAINERS`. Direct web fetches failed, but mailbox retrieval
+  succeeded. Stable-specific searches did not establish a separate
+  discussion.
+- **Phase 5:** Traced the Makefile target, merge script, parser, and
+  warning handling in source. Searched all tracked selftest fragments
+  for the assignment.
+- **Phase 6:** Verified the release with `git describe HEAD` and the
+  Makefile version fields. Compared fragment blob IDs, checked local
+  history, and dry-ran the exact patch.
+- **Phase 7:** Inspected the networking maintainer entries and the last
+  20 commits under `tools/testing/selftests/net`.
+- **Phase 8:** The first out-of-tree build detected existing in-tree
+  build artifacts. I used a temporary export of the checked-out
+  configuration sources and ran eight `olddefconfig` tests covering both
+  suites, both patch states, and both warning modes. Local testing
+  covered configuration. Runtime test results came from the published
+  MPTCP CI report.
+- **Phase 9:** Checked the measured failure and patch scope against the
+  checkout’s `Documentation/process/stable-kernel-rules.rst`.
 
 **YES**
 
- tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ tools/testing/selftests/net/mptcp/config     | 2 +-
+ tools/testing/selftests/net/netfilter/config | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c b/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
-index 2523c07a16c65..99a81bbe66934 100644
---- a/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
-+++ b/tools/testing/selftests/bpf/prog_tests/fexit_bpf2bpf.c
-@@ -164,8 +164,10 @@ static void test_fexit_bpf2bpf_common(const char *obj_file,
- 		goto close_prog;
- 
- close_prog:
--	for (i = 0; i < prog_cnt; i++)
--		bpf_link__destroy(link[i]);
-+	if (link) {
-+		for (i = 0; i < prog_cnt; i++)
-+			bpf_link__destroy(link[i]);
-+	}
- 	bpf_object__close(obj);
- 	bpf_object__close(tgt_obj);
- 	free(link);
+diff --git a/tools/testing/selftests/net/mptcp/config b/tools/testing/selftests/net/mptcp/config
+index 59051ee2a9860..bb9c4c97c6206 100644
+--- a/tools/testing/selftests/net/mptcp/config
++++ b/tools/testing/selftests/net/mptcp/config
+@@ -18,7 +18,7 @@ CONFIG_NET_CLS_ACT=y
+ CONFIG_NET_CLS_FW=m
+ CONFIG_NETFILTER=y
+ CONFIG_NETFILTER_ADVANCED=y
+-CONFIG_NETFILTER_NETLINK=m
++CONFIG_NETFILTER_NETLINK=y
+ CONFIG_NETFILTER_XTABLES=m
+ CONFIG_NETFILTER_XTABLES_LEGACY=y
+ CONFIG_NETFILTER_XT_MATCH_BPF=m
+diff --git a/tools/testing/selftests/net/netfilter/config b/tools/testing/selftests/net/netfilter/config
+index c3c121b6f300a..629b2b29ed1a3 100644
+--- a/tools/testing/selftests/net/netfilter/config
++++ b/tools/testing/selftests/net/netfilter/config
+@@ -44,7 +44,7 @@ CONFIG_NET_CLS_U32=m
+ CONFIG_NETDEVSIM=m
+ CONFIG_NETFILTER=y
+ CONFIG_NETFILTER_ADVANCED=y
+-CONFIG_NETFILTER_NETLINK=m
++CONFIG_NETFILTER_NETLINK=y
+ CONFIG_NETFILTER_NETLINK_QUEUE=m
+ CONFIG_NETFILTER_SYNPROXY=m
+ CONFIG_NETFILTER_XTABLES=m
 -- 
 2.53.0
 
