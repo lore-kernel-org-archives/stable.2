@@ -1,60 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874940;
-	b=gf1oUq1RLle0oo8o3oVsILaWVZtk+0JjMsLqzSvLCgTycD3gH4v9ryzCvYKxBY7Px0c5
-	 xBv9T6mkft3AnYWZTv8xOYLh7F0P+4x/Tq928TMHytVTMyIJuR4AjpqDI5lVu5n6FSUQX
-	 RlUC5mUcKNRp+/vsYvvYVlzcPaHrBkVdxqXnM6prbSCIqQyfIDV0jpWZqQgPD8UYIEvHf
-	 6A09X480JmkLJQ+JB0fHZAwt5qTH8d9xs/gKpvQM7wXz0TB6AriW1bObsnlXRBKfE2Dn2
-	 ePG5cDpSHCt2ODHb1qkzBS/EE/OBHiUguroq7J9+yassliftmNcb+pmsfWAlwV9635A==
+	t=1797874936;
+	b=3274YdHKjAm9wsPTUuAMI77ypLZqXjGdBNag8OXNoKq/Y+/SbSQxsDNkfyTvQymJ+FkM
+	 w6bk6+QGy4wRMSzptUFGVUi+2yCxWHRZW1Eovyq24OZMGZyXx7OBCOpyshYCj5lnAhUmX
+	 Jic5KBQyhYYXDTxWAAvgJh45qE9MUJgmXuTSkDOnigweVlg3XrPrYcJkUewrk+5vzJeHE
+	 7J+i0PBoTpb7uXcyvNGZbDLzKm45rolvNKE/KVQtNBqnLNMXe3tu4LhVuKlI310GVTsZk
+	 06+thgMTnC1ksg1Yyi3CBMTfdkzce+bjHjeRDGJv8bkvC59TL8mcxyPRbcAkMtXHlfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874936;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=OjVGHDsgr5TSvtVYZLOuMUs0SsOykBVns3pN/c53Ih8=;
-	b=2exzuceXn8pBS/WNZ2bmNUVd7Fo7IkiHVXBTSwatCXMOtgm4dtz6/UnXOPhHThGt9vAZ
-	 VDVAyJg0m934AIbZy9ENzBzwXJtC4LjW+lSVQkjiR/JbXOpz26nsGUgOcTjUwvLn30tjb
-	 BhgGzKBJN10/oz77mhAe9IV8KD3uVmo+bLnpYSBJTveFl8mEP/Tw/YotzTOu2+LEzVJZd
-	 OxzbozJXm2Axs2lAIzWCmU5VBwHnFRRrC0NakGVN5ELu5oV33t78/cfufmIpXeYZr7mLA
-	 gyK/X4SOnRjYIx7yt/Ag+4LV68kCjOLIgHaraFiqjigc36wVe365ljY2RmDhXFPnVbA==
+	bh=Bdn09ax0gx6K5RZF0sWtBpPflz8rqLKTsqI53s55SXs=;
+	b=DTRrYfNwVtnbfqEdyfG3LImTY7jy4e/UQC1WA0e1QJd7eT6GJRyAKYMl6W2oiq379/C1
+	 40yoyAuoEGBnypK5r46fm4jWMleO53/qbwTNStuOhJjtmfn4TZryHCks3I9uLx33MWyEB
+	 p1x3jJAsonRdt1qtVQ/Gw4fvHrAU2WSu/n9L8ZIAsko4uxGM3qVMQU9NeigCxhLxXAWyc
+	 h7cddP6mdZMY05sNUmk3N1FHC9/5FDAkNsttxSYOYH9IJFS8I1rCf+PzVUMnJK0QAKsx3
+	 1SpTcC/DZ4nWIQ102iISCCRrwZkdOQfs7telccAI0MM84vDhRKSzyAKMtzd8WWvNnwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlJn+drs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IIi3TuE/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56AF46164626;
-	Mon, 21 Dec 2026 17:42:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE0266085E10;
+	Mon, 21 Dec 2026 17:42:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlJn+drs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09D751F000DA;
-	Mon, 21 Dec 2026 17:42:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IIi3TuE/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9FC1F000D9;
+	Mon, 21 Dec 2026 17:42:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874940;
-	bh=OjVGHDsgr5TSvtVYZLOuMUs0SsOykBVns3pN/c53Ih8=;
+	s=k20260515; t=1797874936;
+	bh=Bdn09ax0gx6K5RZF0sWtBpPflz8rqLKTsqI53s55SXs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JlJn+drswxjzjrOMgYLEbSwCUfNQ53VfvwqPZCEIp+kZU06rANlwv0yQCRSKGsidX
-	 JnVEoRP/N9qpzT9ZCeI9Kl/lEWJaMvkMGHa/0jwaa06ZtISIqLnN1lJznJnET9cyJf
-	 ps3OhvOjnn0IYvo8LSV86M/oMeUjIxBxVFcfPK7AJQaj+n2p8w892XiptaftKnWAgc
-	 3SRPzvZXFihFYlVgQjmbGyRapNmjLdSrriOtLv1d2/KhouYm8tJMGIE5B98SWgVYVH
-	 CmMRQp1dOWZdoYie8pa8H33QSDRAZX2R+H9eClUOocmeLrJkFrL/TF7p+UEFQeU7TY
-	 naRvfFkEJ3iyw==
+	b=IIi3TuE/jteDSmSns6r5E8FQT6YWiIWAP6IMs/ohtO0JHBrpEW45GfGBYwaBnR0VC
+	 vOHSpx6NpK5xVD+ZlRMRgo6/yPt3DD9OhGEnq+5yVVYIhsoSmvppMMjdLMlan5T4Y5
+	 pCQnHV8Rt4ltjtip0DGtFahJsyEvDoAjx9xYiOiNSDMSSw9gYhJrbj/LOmw71qQ/hS
+	 0oJHKVXJL0JoBU9cR81l1IiNJgfSe+81D7wsolesgI8EsfAKUKBTEjfdpvOIndvWsv
+	 B9QRZTRbhNQVMw+HuFyXIPhZxkQuDYfqeZFauo+T/GZ9Z0fRn4pOXK1o+MWNF2dxYw
+	 /Go/wUjIszYtw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Benjamin Coddington <ben.coddington@hammerspace.com>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+Cc: Matthew Stewart <Matthew.Stewart2@amd.com>,
+	Gabe Teeger <gabe.teeger@amd.com>,
+	George Zhang <george.zhang@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	trond.myklebust@hammerspace.com,
-	anna@kernel.org,
-	linux-nfs@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] NFSv4.1/pnfs: derive loga_maxcount from the LAYOUTGET reply buffer
-Date: Mon, 21 Dec 2026 12:04:24 -0500
-Message-ID: <20261221171316.1184659-949-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix DCN42B plane alpha
+Date: Mon, 21 Dec 2026 12:04:22 -0500
+Message-ID: <20261221171316.1184659-947-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,334 +80,295 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Benjamin Coddington <ben.coddington@hammerspace.com>
+From: Matthew Stewart <Matthew.Stewart2@amd.com>
 
-[ Upstream commit fcfcf04e9fb9c93b13dc51932ea995ff279c705f ]
+[ Upstream commit 972dc9b7c107648ce5087aea2963e5fce4c39547 ]
 
-The client advertises a fixed PNFS_LAYOUT_MAXSIZE (4096) in
-loga_maxcount no matter what reply buffer it actually allocated.  The
-two only happen to agree for layout drivers that cap
-max_layoutget_response at a single page.  Block and SCSI layouts
-allocate a session-sized reply buffer, yet still tell the server it
-must not send more than 4KB of layout: a server whose extent list
-encodes larger than a page returns NFS4ERR_TOOSMALL even though the
-client has ample room to receive it.
+Like DCN42, the alpha field is 12 bits compared to the 16 bit value in
+plane_state; must convert it.
 
-Set loga_maxcount from the size of the page array allocated for the
-reply.  The client never advertises more than it can receive, and any
-future change to the reply buffer sizing automatically carries its
-wire advertisement with it.
-
-Assisted-by: Claude:claude-opus-4-8
-Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Reviewed-by: Gabe Teeger <gabe.teeger@amd.com>
+Signed-off-by: Matthew Stewart <Matthew.Stewart2@amd.com>
+Signed-off-by: George Zhang <george.zhang@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `fcfcf04e9fb9` to the checked-out v7.3.6 tree.** Its pNFS
-client can allocate enough space for a block or SCSI layout and still
-tell the server that it can accept only 4096 bytes. A server that honors
-that limit can reject the request, causing an unnecessary fallback to
-I/O through the metadata server. The one-line fix advertises the
-capacity already allocated. It applies cleanly, and I compiled the
-patched `pnfs.o` against this checkout. [Local
-allocator](/home/sasha/linux-cve/fs/nfs/pnfs.c:1166) · [RFC 8881
-§18.43.3](https://www.rfc-editor.org/rfc/rfc8881.html#section-18.43.3)
+**Backport `972dc9b7c1076` to the checked-out v7.3.6 tree.** On DCN42B,
+a request for 50% overlay opacity produces `0x080` in a 12-bit field,
+about 3.1% of full scale. The patch produces `0x800`, the correct
+midpoint. The one-line change applies cleanly, and I verified the
+corrected conversion across all 65,536 possible DRM alpha values. [Local
+conversion](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c:121) ·
+[DCN42B register mask](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/include/asic_reg/dcn/dcn_4_2_1_sh_mask.h:19785)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | **NFSv4.1/pnfs · derive.** Set the LAYOUTGET request’s
-`loga_maxcount` from the reply buffer allocated for that request. |
-| 1.2 | All four trailers are `Assisted-by: Claude:claude-opus-4-8`,
-`Signed-off-by: Benjamin Coddington <bcodding@hammerspace.com>`,
-`Reviewed-by: Jeff Layton <jlayton@kernel.org>`, and `Signed-off-by:
-Anna Schumaker <anna.schumaker@hammerspace.com>`. There is no `Fixes`,
-`Reported-by`, `Tested-by`, `Acked-by`, `Link`, or stable `Cc` trailer.
-|
-| 1.3 | The author describes an extent list whose encoded layout exceeds
-4096 bytes but fits the client’s allocated pages. The server returns
-`NFS4ERR_TOOSMALL` because the request advertises 4096. The message
-identifies block and SCSI layouts and gives no affected release, crash
-trace, or individual incident report. |
-| 1.4 | The neutral verb “derive” describes a protocol-correctness fix.
-The body identifies both the incorrect request field and the server
-error it causes. |
+| 1.1 Subject | Subsystem `drm/amd/display`. Action `Fix`. The stated
+intent is to correct plane alpha on DCN42B. |
+| 1.2 Tags | `Reviewed-by: Gabe Teeger <gabe.teeger@amd.com>` · `Signed-
+off-by: Matthew Stewart <Matthew.Stewart2@amd.com>` · `Signed-off-by:
+George Zhang <george.zhang@amd.com>` · `Tested-by: Dan Wheeler
+<daniel.wheeler@amd.com>` · `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. These are all five trailers. |
+| 1.3 Body | The author identifies the width mismatch between the 16-bit
+DRM value and the 12-bit hardware field. The message gives no kernel
+version, user report, reproducer, or observed screen output. The opacity
+error above follows from the local code and register definition. |
+| 1.4 Hidden fix | The subject explicitly identifies a fix, and the diff
+corrects the value passed to the display hardware. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | `fs/nfs/pnfs.c`, **+1/−1**, one hunk in
-`pnfs_alloc_init_layoutget_args()`. |
-| 2.2 | On successful request initialization, the old code assigns
-`PNFS_LAYOUT_MAXSIZE` to `args.maxcount`. The patch assigns
-`args.layout.pglen`, which the function has already set to `max_pages *
-PAGE_SIZE` after allocating those pages. |
-| 2.3 | **Logic and protocol sizing.** `encode_layoutget()` sends
-`args.maxcount` as a 32-bit value. The RPC receive path independently
-uses `layout.pglen` as its page-buffer length. The fix makes those two
-values agree. |
-| 2.4 | **Low regression risk.** Both fields are `__u32`. The decoder
-checks the declared layout-body length against the bytes received, and
-the block/SCSI decoder reads extents from the page array. The change
-requires no new allocation, locking, or lifetime management. |
-
-Sources for the sizing and decoding checks are the [argument
-types](/home/sasha/linux-cve/include/linux/nfs_xdr.h:254), [wire
-encoder](/home/sasha/linux-cve/fs/nfs/nfs4xdr.c:2058), [RPC receive
-setup](/home/sasha/linux-cve/fs/nfs/nfs4xdr.c:3122), [reply
-decoder](/home/sasha/linux-cve/fs/nfs/nfs4xdr.c:6140), and [block/SCSI
-extent decoder](/home/sasha/linux-
-cve/fs/nfs/blocklayout/blocklayout.c:663).
+| 2.1 Inventory | One file,
+`drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c`, with one
+insertion and zero deletions. The only function changed is
+`amdgpu_dm_plane_fill_blending_from_plane_state()`. |
+| 2.2 Before and after | In the normal `alpha < 0xffff` path, display IP
+`4.2.1` currently reaches `alpha >> 8`. Adding its IP version to the
+existing condition selects `alpha >> 4`. Fully opaque input bypasses
+this conversion. |
+| 2.3 Mechanism | Hardware field-width mismatch. The old conversion can
+supply at most `0x0ff` to `MPCC_GLOBAL_ALPHA`, whose DCN42B mask is
+`0xfff`. This makes partially transparent overlays more transparent than
+requested. |
+| 2.4 Quality | The patch reuses the existing 12-bit conversion and adds
+one exact IP-version comparison. It introduces no allocation, locking,
+lifetime change, or API change. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame attributes the current assignment to `83026d80a16e`, a
-retry refactor. Earlier history shows `b1f69b754ee3` introduced the
-4096-byte advertisement in v2.6.37. `35124a0994fc` then added session-
-sized receive pages while retaining that assignment. The resulting
-mismatch dates to **v2.6.39**. Both commits are ancestors of local
-`HEAD`. |
-| 3.2 | The candidate has no `Fixes:` target. The introduction above was
-verified from the historical diffs and release-tag ancestry. |
-| 3.3 | The immediately preceding upstream commit, `28c950413605`,
-handles `NFS4ERR_TOOSMALL`. Its local counterpart is `db9ff4e24e34`.
-That change suppresses repeated layout requests after failure. The
-candidate prevents an avoidable failure on the first request. |
-| 3.4 | Benjamin Coddington is a regular NFS client contributor. His
-local history includes the companion error-handling fix and several
-filelayout and flexfiles fixes. `MAINTAINERS` lists Anna Schumaker and
-Trond Myklebust for the client, and Jeff Layton as a server co-
-maintainer. |
-| 3.5 | The candidate uses only fields and allocation logic already
-present. Subsequent series commits add retry, oversized-reply handling,
-and size learning. None is required to advertise the buffer that v7.3.6
-already allocates. |
+| 3.1 Origin | `0a5e0416e1915` wired DCN42B into Display Core.
+`c2630fdd65d8` enabled its display-manager IP block. Both first appear
+in the v7.2 release, where the plane helper still used `>> 8`
+unconditionally. The mismatch therefore dates to hardware enablement. |
+| 3.2 `Fixes` target | The commit has no `Fixes` trailer. The origin
+above was established through blame, commit inspection, and release
+ancestry. |
+| 3.3 File history | `829769f1cfe88` introduced 12-bit conversion for IP
+`4.2.0`. `992694ad28584` extended it to `6.0.0`. Both are ancestors of
+local `HEAD`. The later `7744262f5d63f` changed per-pixel format
+detection, a separate part of the helper. |
+| 3.4 Author | Matthew Stewart authored the DCN42B enablement and other
+DCN42B register fixes, including `77c9d06187f18` and `b7d69145907cd`.
+The checkout lists Harry Wentland and Leo Li as AMD Display Core
+maintainers and signatory Alex Deucher as an AMDGPU maintainer. |
+| 3.5 Prerequisites | The hardware support, IP lookup, 12-bit
+conversion, and register writer are all present in v7.3.6. The change
+stands alone. |
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` identified patch 2/6 in v1 on August 13 and v2 on
-September 4, 2026. Both submissions and the upstream commit have the
-same patch ID. V2 was the latest revision found. Jeff Layton reviewed
-the series. His comment concerned patch 1, as did Anna Schumaker’s later
-question about errno translation. I found no objection to patch 2 in
-either thread. [V1 review](https://lore.kernel.org/linux-
-nfs/87bd83fcbd5622579460411db8862b7e5fcbc076.camel@kernel.org/) · [V2
-patch](https://lore.kernel.org/linux-nfs/00b6104da8c79abb2213c3ef9deed7d
-b63330a55.1788453839.git.bcodding@hammerspace.com/) |
-| 4.2 | `b4 dig -w` identified Benjamin Coddington, Trond Myklebust,
-Anna Schumaker, `linux-nfs`, Jonathan Curley, Mike Snitzer, and Jeff
-Layton as original participants. Layton supplied the review trailer. |
-| 4.3 | The author reports wire testing against `reffs` at **2 and 64
-flexfiles stripes**, exercising both a server returning
-`NFS4ERR_TOOSMALL` and one sending an oversized reply. This is series-
-level testing. I found no separate block/SCSI runtime result or
-affected-user count. [Test report in the cover
-letter](https://lore.kernel.org/linux-
-nfs/cover.1788453839.git.bcodding@hammerspace.com/) |
-| 4.4 | Patch 1 handles fallback. Patch 2 corrects the advertisement.
-Patches 3–5 grow the buffer on retry, handle oversized replies, and
-remember a successful larger size. Patch 6 changes flexfiles stripe-
-array allocation. Patch 2 independently benefits layouts for which the
-initial allocation already exceeds 4096. |
-| 4.5 | The cover letter explicitly nominates patch 1 for stable. The
-stable-list search found the companion fallback fix. I found no separate
-reviewer nomination or objection for patch 2. |
+| 4.1 Submission and revisions | `b4 dig` returned server errors,
+including on retry. The archived September 16, 2026 submission contains
+the same one-line change. The thread shows zero direct replies to patch
+42. I found no patch-specific objection, change request, or later
+revision. Complete revision history remains unverified. [Original
+patch](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151529.html) · [Archived
+thread](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) |
+| 4.2 Review and testing | George Zhang sent the patch to `amd-gfx`,
+copying both Display Core maintainers, reviewer Gabe Teeger, and tester
+Dan Wheeler. Wheeler reported testing the series on two APU and two
+discrete-GPU systems. His report does not identify a DCN42B-specific
+alpha test. [Thread headers](https://lore-kernel.gnuweeb.org/amd-
+gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) · [Wheeler’s
+test report](https://mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151754.html) |
+| 4.3 Bug report | There is no `Reported-by` or `Link` trailer. I found
+no separate user report or affected-user count. |
+| 4.4 Series | This was patch 42 of 64 in an AMD display batch. Patch 12
+reorganized blending tests. Patch 42 uses only implementation already in
+the checkout and applies independently. [Series cover
+letter](https://www.mail-archive.com/amd-
+gfx%40lists.freedesktop.org/msg151503.html) |
+| 4.5 Stable discussion | The accessible archives and indexed searches
+yielded no stable-specific nomination or objection. Direct stable-list
+search was unavailable, so its full history is unverified. |
 
-### Phase 5 — Call paths
+### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 5.1 | `pnfs_alloc_init_layoutget_args()` is the only modified
-function. |
-| 5.2 | It has three direct callers: `pnfs_update_layout()` for ordinary
-layout acquisition, and `_lgopen_prepare_attached()` and
-`_lgopen_prepare_floating()` for OPEN compounds. The OPEN path requires
-the driver’s `PNFS_LAYOUTGET_ON_OPEN` flag. The local block and SCSI
-drivers use the ordinary I/O path. |
-| 5.3 | `max_response_pages()` derives a page count from the session
-forechannel response size. The allocator applies any driver cap, calls
-`nfs4_alloc_pages()`, then records the allocated byte count in `pglen`.
-|
-| 5.4 | An ordinary file read can reach NFS page I/O, the block driver’s
-`bl_pg_init_read()`, `pnfs_generic_pg_init_read()`,
-`pnfs_update_layout()`, and the changed allocator. The write path has
-corresponding callbacks. A user with file access on an established mount
-can reach this path. |
-| 5.5 | GETDEVICEINFO also derives its advertised limit from receive
-sizing, with its own overhead adjustment. For LAYOUTGET, the remaining
-`PNFS_LAYOUT_MAXSIZE` in `decode_layoutget_maxsz` contributes to XDR
-reply-size accounting. The receive page vector takes its length from
-`pglen`. |
-
-The relevant call sites are in [NFS page I/O](/home/sasha/linux-
-cve/fs/nfs/read.c:64), [block-layout dispatch](/home/sasha/linux-
-cve/fs/nfs/blocklayout/blocklayout.c:943), [layout
-acquisition](/home/sasha/linux-cve/fs/nfs/pnfs.c:2317), [OPEN
-preparation](/home/sasha/linux-cve/fs/nfs/pnfs.c:2498), and
-[GETDEVICEINFO sizing](/home/sasha/linux-cve/fs/nfs/pnfs_dev.c:107).
+| 5.1 Modified function |
+`amdgpu_dm_plane_fill_blending_from_plane_state()` translates DRM
+blending state into AMD display-plane settings. |
+| 5.2 Callers | `fill_dc_plane_info_and_addr()` is the sole direct
+production caller. It runs during plane-state construction and from
+`amdgpu_dm_commit_planes()` on plane flips. Five direct KUnit call sites
+also exercise the helper. [Production call](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c:3053) |
+| 5.3 Callees and consumers | The helper obtains the AMD device with
+`drm_to_adev()` and reads its display IP with `amdgpu_ip_version()`.
+DCN42B uses `dcn42_update_mpcc()`, which passes the value into the blend
+configuration. `mpc42_update_blending()` writes it to `MPCC_CONTROL2`.
+[Blend configuration](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/hwss/dcn42/dcn42_hwseq.c:323) ·
+[Register write](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/dc/mpc/dcn42/dcn42_mpc.c:55) |
+| 5.4 Userspace reachability | AMDGPU exposes the global `alpha`
+property on eligible overlay planes. A KMS client can set it through
+`DRM_IOCTL_MODE_ATOMIC`. DRM copies it to `state->alpha`, and the AMD
+atomic check or commit path reaches the helper. The ioctl requires DRM
+modesetting authority. [Overlay property](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c:2217) ·
+[Property setter](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_atomic_uapi.c:588) |
+| 5.5 Similar cases | IP `4.2.0` and `6.0.0` already use `>> 4` in the
+same helper. The local DCN4.2 KUnit case expects `0x800` for `0x8000` on
+`4.2.0`. It does not exercise `4.2.1`. [Existing
+test](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/amdgpu_dm/tests/
+amdgpu_dm_plane_test.c:1158) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-Makefile agrees. The checkout records the allocated capacity at
-`pnfs.c:1194`, then assigns the fixed limit at `pnfs.c:1213`. |
-| 6.2 | **Clean apply.** `git apply --check --index` accepted the
-upstream diff. I applied it to a temporary copy of the local source and
-compiled `pnfs.o` against the checkout’s x86-64 configuration with
-`CONFIG_NFS_V4=y` and `CONFIG_PNFS_BLOCK=y`. |
-| 6.3 | The existing fallback fix maps the error to `-EMSGSIZE`, sets
-the failure bit for the layout I/O mode, and returns no segment. Generic
-block-layout page I/O then uses the metadata server. The fixed 4096-byte
-advertisement is still present. |
+| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The checkout maps display IP `4.2.1` to
+`DMUB_ASIC_DCN42B`, defines its 12-bit field, and still selects the
+eight-bit fallback. [IP mapping](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_dmub.c:563) |
+| 6.2 Application | `git apply --check --verbose` succeeded at line 127
+with a −20-line offset. The earlier per-pixel format change accounts for
+nearby source differences. No backport edit is needed. |
+| 6.3 Equivalent fix | The path-limited history search found the DCN4.2
+global-alpha fix and the per-pixel format fix. Direct inspection and
+execution of the local helper confirm the DCN42B error persists. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **IMPORTANT, filesystem-specific.** The changed code belongs to
-the maintained NFS client and serves pNFS layout acquisition. |
-| 7.2 | The latest 20 local `fs/nfs/` commits include pNFS fallback,
-filelayout, flexfiles, and local-I/O fixes. The subsystem is active. The
-historical diffs establish the age of this particular bug. |
+| 7.1 Criticality | **IMPORTANT.** This is the AMD display driver’s
+hardware-composition path. The affected operation is specific to DCN42B
+overlays. |
+| 7.2 Activity | The latest 20 local commits under AMD display include
+fixes to bandwidth programming, writeback, display clocks, and connector
+detection. The subsystem is actively maintained. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | The clearest beneficiaries are pNFS block and SCSI clients.
-Their drivers leave `max_layoutget_response` unset and receive session-
-sized page arrays. Filelayout and flexfiles specify 4096, which rounds
-to one page. On a 4 KiB-page kernel they still advertise 4096 after this
-patch. On a larger-page kernel even those drivers can advertise more. |
-| 8.2 | The request must need a new layout, the server’s required
-encoded layout must exceed 4096 bytes, and the larger reply must fit the
-allocated pages and the session response limit. This is a size-dependent
-condition during normal I/O. Its deployment frequency is unverified. |
-| 8.3 | **MEDIUM.** The client can lose use of pNFS for an affected file
-and I/O mode. In this tree, the fallback sets a failure bit with a
-120-second retry interval, and reads or writes can proceed through the
-metadata server. The demonstrated consequence is loss of the intended
-data path. |
-| 8.4 | **Favorable.** The fix restores layout acquisition for the
-affected requests at the cost of changing one wire value. The practical
-limits are the existing fallback and servers that return only small
-layouts. For example, the local Linux NFS server caps block extent-list
-sizing at its own `PAGE_SIZE`. [Client retry logic](/home/sasha/linux-
-cve/fs/nfs/pnfs.c:536) · [I/O fallback](/home/sasha/linux-
-cve/fs/nfs/pnfs.c:2924) · [Server extent sizing](/home/sasha/linux-
-cve/fs/nfsd/blocklayout.c:118) |
+| 8.1 Affected users | Users of DCN42B with AMD Display Core and DCN
+support enabled, using hardware overlays with plane-wide opacity. DCN42B
+advertises the required universal-plane and alpha capabilities. [Plane
+capabilities](/home/sasha/linux-cve/drivers/gpu/drm/amd/display/dc/resou
+rce/dcn42b/dcn42b_resource.c:767) |
+| 8.2 Trigger | An authorized KMS client sets a non-opaque overlay alpha
+for which the two conversions differ. The result is deterministic. A
+render-only client cannot issue this modesetting ioctl. Frequency in
+deployed systems is unknown. |
+| 8.3 Severity | **MEDIUM**, visible display correctness. With global
+alpha alone, half opacity yields 128 out of 4,095 before the fix and
+2,048 out of 4,095 afterward. |
+| 8.4 Trade-off | **High benefit for affected users, very low regression
+risk.** In an isolated test of the actual helper, the patch corrected
+65,519 input values on `4.2.1`. All 65,536 outputs were identical before
+and after on each of the three comparison IPs tested. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The case for backporting is the verified wire mismatch,
-the avoidable fallback during ordinary file I/O, the existing multipage
-decoder, maintainer review, clean application, and successful local
-compilation. The limits are the narrower affected population,
-functioning metadata-server fallback, and series-level scope of the
-reported runtime tests. A dedicated block/SCSI interoperability run and
-deployment prevalence remain unverified.
-
-**9.2 Record:** Assessment against the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8).
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The advertised value matches the
-receive-page length. The author wire-tested the series, and the patched
-local source compiled. |
-| Fixes a real bug | PASS | The client advertises a smaller maximum than
-it allocated, giving a conforming server a reason to reject the request.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For** — supported hardware, reachable user-
+visible error, matching register definition, independent review, series
+testing, exhaustive conversion check, and clean application. **Against
+or unresolved** — the affected population is hardware-specific, field
+incidence is unknown, and DCN42B-specific physical display testing is
+unverified. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** The register
+mask, helper test, and series test report support the change. **2. Real
+user-facing bug — PASS.** The driver programs the wrong overlay opacity.
+**3. Important issue — PASS.** The magnitude of the visible blending
+error qualifies under the local rules for hardware correctness fixes.
+**4. Small and contained — PASS.** One line, one function, one file.
+**5. No feature or API addition — PASS.** It corrects an existing
+property. **6. Applies locally — PASS.** The upstream diff passed the
+dry run. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| 9.3 Exception category | Hardware-specific programming correction for
+an already-supported display engine. It also qualifies under the
+ordinary real-bug criterion. |
+| 9.4 Decision | Backport the upstream one-line change to this checkout.
 |
-| Important user impact | PASS | An affected file loses use of the pNFS
-data path. The existing fallback limits severity to medium. |
-| Small and contained | PASS | One assignment, one function, one file. |
-| No new feature or API | PASS | Uses existing request and reply fields
-in the existing LAYOUTGET operation. |
-| Applies to this tree | PASS | Exact upstream diff passed the
-index/worktree applicability check and the patched object built. |
-
-**9.3 Record:** No exception category is needed. This is a protocol-
-correctness fix.
-
-**9.4 Record:** Backport the single commit to v7.3.6. Its standalone
-benefit is correcting the first request whenever the client already has
-sufficient receive space.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show -s --format=fuller` confirmed the hash, author, body, and four
-trailers. |
-| 2 | `git show --numstat` and the full hunk confirmed +1/−1. Read the
-local allocator, field declarations, XDR encoder and decoder, SunRPC
-page setup, and block extent decoder. They establish allocation size,
-wire value, receive length, and decode bounds. |
-| 3 | Used line-limited blame, path-limited `git log -S` and `-G`,
-historical diffs, and release-tag ancestry checks to distinguish the
-original constant from the later multipage mismatch. Inspected the
-candidate’s parent, subsequent series commits, local file history,
-author history, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Read both
-threads and compared patch IDs. Both revisions and the commit yielded
-`f31226b343e6`. Direct lore web requests were denied and some individual
-thread fetches returned 503. The recovered mailboxes supplied the
-reviews, cover letter, and test report. An exact stable-list search
-returned no match, while a broader search found the companion fix.
-Verified the error semantics against [RFC 8881
-§18.43.3](https://www.rfc-editor.org/rfc/rfc8881.html#section-18.43.3).
-|
-| 5 | Semcode was unavailable. `git grep` found all three direct
-callers. Read file-operation dispatch, page-I/O setup, driver callbacks,
-OPEN guards, RPC construction, and GETDEVICEINFO sizing to verify
-reachability and the comparison. |
-| 6 | `git describe`, the Makefile, and `git rev-parse` identified
-v7.3.6. Read the unchanged local assignment and the companion fallback
-code. The apply check passed, the temporary patched object compiled, and
-the reviewed source files had no working-tree changes. |
-| 7 | Checked the NFS client entry in `MAINTAINERS` and the 20 most
-recent path-limited `fs/nfs/` commits for ownership and activity. |
-| 8 | Checked driver initializers, Kconfig, page rounding, error
-translation, failure-bit timeout, metadata-server fallback, and the
-Linux server’s extent cap. These establish the affected configurations
-and failure mode. **Unverified:** deployment frequency, number of
-affected users, and an end-to-end block/SCSI run on v7.3.6. |
-| 9 | Compared the verified behavior, size, testing, and applicability
-with the checkout’s stable rules. The recommendation rests on the client
-correctness defect and its local I/O consequence. |
+- **Phase 1.** Checked the repository root, `HEAD`, Makefile version,
+  and project-memory location. The matching project directory had no
+  memory index. The path-limited subject search found the candidate on
+  `origin/master`; `git show` confirmed the subject, body, author, and
+  trailers.
+- **Phase 2.** Inspected the complete commit inventory, unified diff,
+  and local function. Confirmed `+1/−0`, the `alpha < 0xffff` guard, and
+  both shifts.
+- **Phase 3.** Used line-limited blame on the conversion and hardware
+  dispatch, path-limited file and author histories, `git show`, and
+  release ancestry checks. Confirmed DCN42B enablement and the original
+  eight-bit conversion in v7.2. The historical DMUB mapping was in
+  `amdgpu_dm.c` before extraction to its current filename.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, and `-w`. All returned archive
+  errors. Direct lore queries also failed. Checked the matching patch,
+  recipients, reply count, cover letter, and tester’s reply through
+  archive mirrors, then searched for later revisions and stable
+  discussion. [Patch thread](https://lore-kernel.gnuweeb.org/amd-
+  gfx/20260916175301.368306-64-george.zhang%40amd.com/T/) · [Test
+  report](https://mail-archive.com/amd-
+  gfx%40lists.freedesktop.org/msg151754.html)
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  source inspection to trace the overlay property, atomic ioctl
+  permission check, production and test callers, IP lookup, DCN42B
+  hardware-sequencer inheritance, MPC construction, register write, and
+  all four MPCC alpha masks.
+- **Phase 6.** Checked the target file against `HEAD`, inspected related
+  alpha commits, and ran `git apply --check --verbose`. Confirmed the
+  working file matched `HEAD` and the candidate applied cleanly.
+- **Phase 7.** Read the AMD Display Core and AMDGPU `MAINTAINERS`
+  entries, the display Kconfig and resource Makefile, and the latest 20
+  path-limited subsystem commits.
+- **Phase 8.** Applied the patch to a temporary copy and compiled the
+  original and patched local helpers with stub device objects. Tested
+  every 16-bit input on IPs `4.2.1`, `4.2.0`, `6.0.0`, and `3.1.4`. All
+  comparisons passed. This was a helper-level test. I did not run a
+  kernel build, KUnit suite, or physical display test.
+- **Phase 9.** Checked the local stable rules and mainline ancestry. A
+  final batch of read-only checks initially hit a sandbox temporary-
+  space error and completed on retry. The verdict relies on the local
+  code, register semantics, and verified clean application.
 
 **YES**
 
- fs/nfs/pnfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
-index 0af3a02cea6fb..90ca629aedc09 100644
---- a/fs/nfs/pnfs.c
-+++ b/fs/nfs/pnfs.c
-@@ -1211,7 +1211,7 @@ pnfs_alloc_init_layoutget_args(struct inode *ino,
- 				lgp->args.minlength = i_size - range->offset;
- 		}
- 	}
--	lgp->args.maxcount = PNFS_LAYOUT_MAXSIZE;
-+	lgp->args.maxcount = lgp->args.layout.pglen;
- 	pnfs_copy_range(&lgp->args.range, range);
- 	lgp->args.type = server->pnfs_curr_ld->id;
- 	lgp->args.inode = ino;
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
+index a2b8f70336160..1d80b3a78690f 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
+@@ -127,6 +127,7 @@ void amdgpu_dm_plane_fill_blending_from_plane_state(const struct drm_plane_state
+ 		 * 16-bit, so scale it down to the width the hardware expects.
+ 		 */
+ 		if (amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(4, 2, 0)
++		    || amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(4, 2, 1)
+ 		    || amdgpu_ip_version(adev, DCE_HWIP, 0) == IP_VERSION(6, 0, 0))
+ 			*global_alpha_value = plane_state->alpha >> 4;
+ 		else
 -- 
 2.53.0
 
