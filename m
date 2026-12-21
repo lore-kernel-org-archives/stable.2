@@ -1,85 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839585;
-	b=3DzSWBOYvkeJwBPNmp6jP0xEY1Sq5rLhRkvEDJXUzMvdVzrYe/YqsgFYXyL6VMP37K6z
-	 MXKGJ1Nw/g34yg3PCEdDNZaniInOo/zVbHsg3ghqcwR0Gj5eBirMgWORS4jRhYGO0pOFA
-	 YPwfafdMBzCIVur4yz8jNbicI7xFPmSO7xdUpkL8GpSAxMGugOzavDPnjEyb6ZgE6otpP
-	 pdJ6sEORK5RGSTvSkoRtDnVc8DuGgroKmJzt92M97xAyh35hDHc+L1dV94U2B8Cqf/GIS
-	 P0sD6WcNurbCvQ6FHFweB+KcmOXT/4oD1PlvkSQtUx3PchW/zRMOFAl9Z50la+nENrg==
+	t=1797839586;
+	b=L8Ab625R6BLk2956Wnf2P5RYJfu6wsVEOZ1d/6UPdlG5u2Wu5CrsSkWaIqtx3w53nnd7
+	 mWGDxDRf6Uu8dqx3t5ZrKNNg60GvUt65mclSlnAYNAMOnzde7ofaF3iIrmcscmeq+DV5z
+	 68/qlCoabfkuWrIiYaDc0Q+UD1pwX6yCZKnSgd8ifRwwadIMEgOtT7HSQ6OonrpniXPw1
+	 0SQcIugzEmtjFDSfSKHaxgcqe4+T5iuLpxr/BCrLWZUqI0XIKkSm+OQOnfumnZovlpR+J
+	 pwfzP9s8z9vyHBHLR4Kx2W4013v+aLxvdd6p4OczBuUNEx09XecEzeJqj/dQaV0jtaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839586;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=C/mGRAmkvhVzQbSqpZ303jCAKblO/m5fvgiTqwJBlyE=;
-	b=tjHj3K+T0eHXnQN8RSEw3FBtsNPfa/qywWcgp9fhPmIKmAkkaBdYUMCMSI0nUzpneerm
-	 s7Kro/RgdZO3wOHWkaHttLeVb5wvIbmQ+yjalF4qwW1nNC9fWY9lQliAvNXGYKtarIR62
-	 WytGGOMko2iH6h+PAcyECTTEWR25Ql98kqLNJ/NKAYbtQJittaCK0FCJxsJrVY8FbTH/q
-	 OVrGaDug+O5BhJ2cI8mziqyn+VWQGlPqneOZOJNfwZnaKNDbcEMLse338Z+mYeilpaijH
-	 GDG+uePRS5FKz2DK0Gvkn1iYlYDSQjmE/l2snrnPVRaDOabCmtUOwGoCyNXWi9DnlDw==
+	bh=EPC26Ev7woi/kOwhKC6On4dbR4a4O6iIdi9/vyEOQCI=;
+	b=oO9wFpZ2hmtG2ans//pnXiSWHgRvUhUdFmG298JnqxFIhndPbwO+bi+PKRINrBSxN9Ww
+	 uB7NqQ4ehHrZlLgBm09RgQ+eKuuU5rfmBtyXcGHUiohxQQUdv1qIDmUH0gbwUJwUHDFH6
+	 uf1GNX3jJkb7+UeGebSiOUhoblakYJgyNhCm3wn7nBJ27loXGcwX3ICfgaLQqE+e/GbIq
+	 LAayE558ZryfDe5qrQT32PGpgMOuw+nBJhgqOMlS2izhSIsDAAp/J62gkizXVmxfA+WD3
+	 iksjxGOU5Lbx0j1cgS4RP1hsRDihjjNh57jQGXxuE8KMVUSXbaz+y7/T3JoX595mprw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=d54+H5Uk;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=LibwKelf;
 	arc=none smtp.remote-ip=209.85.221.42
 Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92183606B41F
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:53:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92183606B41F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3010B606B436
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:53:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3010B606B436
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=d54+H5Uk
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4efa36da9ccso608562f8f.0
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:53:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=LibwKelf
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so683838f8f.1
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:53:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797839584; x=1798444384; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797839585; x=1798444385; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=C/mGRAmkvhVzQbSqpZ303jCAKblO/m5fvgiTqwJBlyE=;
-        b=d54+H5UkUNOyjE+E6p7t+YxubIyQDzqpJ7IQwtWNXMuwQK19cVC0jIaVRrjHwBrS0H
-         1HgeazAw2V7oQYpGH+btwgW/j17LVMfhGft40jOS3W1EXkzG9k8ArVQ8OI0Gs7Nhp6DK
-         /xj/+9EoBH4Osv8wfZ8IOb0NjgmSodjK+5WVG7CbbV40Pk8h70X+QYqjHOldcj1p0g0o
-         yEQPNe81rGN1aSvaWs9hBLuM2IJ07iAB1MAn7aqKReoy9aNXMdy3NMGSsSR+QzsTRUmB
-         yCUSTfpqFwH58H9Kn0ERBA5SQIs9PGXqOZ2Py8+xR1ebpvHr4kulAm1r4Payea1N85yU
-         2V0w==
+        bh=EPC26Ev7woi/kOwhKC6On4dbR4a4O6iIdi9/vyEOQCI=;
+        b=LibwKelfDZC6SSVLFIDKCYKq25ZzZ7+C/9fGDGzAVEe31+TnJr6yyJpkri/0ofXIgZ
+         Z7wi6yOSw1Sd6H+1oAbcXY0BpEZCbwvL2sgNWDhS7d96w9V0DQUrrR8X90uqmPjZVn1L
+         DsznP4EyQBhoOmS/J20iIiXWjUkHz1RCYS/teNdyTHVuJpvAfZUleEWQVedpa332/nXV
+         gatKk91828coAVgOKhSuw6XAx9FXhyDyMU86dIGc1HxUH38o+kMGAJp5R/HZiL/EVF2Y
+         A/8Abra7V71tP7jiPPL2kUy5iogbDVoZnl5VnXbFRhSguNUXuRJvvX3lCSu7SvhEEfdp
+         U5JA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839584; x=1798444384;
+        d=1e100.net; s=20260707; t=1797839585; x=1798444385;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=C/mGRAmkvhVzQbSqpZ303jCAKblO/m5fvgiTqwJBlyE=;
-        b=GYjTy/krW2OqiQzmp9iSlGKrEnpBIpDG2d1t2A32lA1q1yzvjf8eQ3Fe/ufGZHeG49
-         GZRMznWLcZ3GP/GqhwyeWd1HscEw95C2t9FVVYjtJEw6EbkVzg8cdfMw8RkHY0HauPBy
-         zr1KqK+O4ea9OJ3DUH04VxdVqcaUDNhNG7f+B5ME5eWyOB01r+FW/ZEtLV3MwXgobhSB
-         MCWRQ8uTPlDNm1h49CxArs7P2RQiFBwWhmwnCgGZ/5RexDFTvoAR1198p2hF/lkqDEGc
-         VxkFGynVd8t6gHtUdL65w4W2plfXQQSlEJcaEgP7hlP2I3AmZp88cYLoaDcdC6TT18wS
-         GyiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpSEuzJmLyaHpR3HXBPpM+yoON4ZfJ525YP/pRZV0VB9tYiSLKp5+agxqQjYtkaVzyN5m8G2E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVjI91pTwhTMLwCVOO/aTw4z6DxtnnFFdGnz8srPeGOHe/TBMT
-	R4WhnpR5yyIrVYmwcvoW8+tOfPuA9bNPJn1dLuYgdafcfLb+1nNPeqKuO/h5Cch1oYTSjMghe1Z
-	ao63X21c=
-X-Gm-Gg: AZFdTZeR+CwcTqgZFQuBBeR+lKzHXNg7fkINENgp6VoPa3tzbgrMtEEl36JqGi/1rSp
-	UCZ31tNczGy5wWAgG7q/bYBbnFFQ2EGJMVJP9sMntXrYTWeTDZInh+2uu9O9FHvQOGbikboivwS
-	ttCOD18Z6oKzkTuny1gvklXk9U7RKiDEmfkCP4fdx3q3CYjd0bj+DWlwkHbfuGXIPQSqWtONbti
-	oygkKsPyUnIODCSFDxvztrmUQ8pTDBtaG89P15NiIjUfsPaYtGln759IYX5joJzqgberdmiHrVL
-	ZYQKS5tT72kPvU5F7Y06gFBneP/aXZ/nVLdvcyA9H0EBbsRqurhEUUhCUSQahyCYJTNp6+xKFz9
-	Pk7wu+9+t1JL+dioMNAznIui5cH+Q0RTOT4wXxL3YWGGfr5t1Qu3MtdImYuClPKPodA37XGUZPw
-	lYTBe+G1UX9K1RGv2n9bFANiZWwhdZZ2p5wVffwWSgipd2kU4yUstKKA3Bw/6M8t+sFaMYepW2Q
-	yHkALRnKC6dcoy2vmGbntBBZHicRqFQwjWAASVCyYhWBmJlWwUIZuW/qHbXvzUaw+/JcNOCzunt
-	Ij7emYp1YGQgQwjVqe009T2b/7mhpS2m0D7k8KQEfx6FcvHNQzh1xc+oBELHk1ANAtzr3sDrMNV
-	Bvj+PG+qEsGf8h5fDipTjV+fBMICqn9E98uIamkhiEeE2+31HKu4epl3q06l9H9JNhXtWBjU=
-X-Received: by 2002:a05:600c:4e0d:b0:4bd:b730:83b7 with SMTP id 5b1f17b1804b1-4bdb7308528mr83106945e9.5.1797839583971;
-        Sun, 20 Dec 2026 23:53:03 -0800 (PST)
+        bh=EPC26Ev7woi/kOwhKC6On4dbR4a4O6iIdi9/vyEOQCI=;
+        b=coY5OAaaODktMmInHONQtwTkFED3n8lHMC3J4fJsDoeJnfvUTRw2KE7+SPX/+Zwrx/
+         R66uiDbOq9saKgLAcdWzKh+iW4DuFWkOwv7mlR0a+G62opeBHOB9laBvUAnbyiPtTVsF
+         hfEoQqMRZ4LVtNwp8hsohEGWrTxXY+lVrsNlT/4CKD3mP4aC3Lg7er4RIXDLki20rv2P
+         69JIweOhAP8gtx2+qv+klFcwQiLgtcR22sIwgJ3YauEoOaSC//O+83FZBamdVweIpKSd
+         9z9lRDQs63CPmJB8LxBxpP0N/EzigruauG+272XabXZCATD7wsXEmd3wyQBtLVByBKl7
+         U/xg==
+X-Forwarded-Encrypted: i=1; AL+hErHe7V4IPJMNBJ2lys+Yje9S3o5swb7i62SSP8jyNU2CUaOMbwKVTVi6+w/67RrfUMN5ofj/Bf8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRTyMp/zqh3QNPPzaZDfdE5igS69YsAyAAM8CzTPG3m/6EeAIh
+	Tdp1c+6h9eDmNz3erJYq+wNeoc65UjoMa2X/1DYDItbGzZBAs5BWCgfammcam2cko52qSqy6npE
+	NNutiC3s=
+X-Gm-Gg: AZFdTZcWgNGZg5ztSjxsogKhxPx01l1MPmAsbL6UjYLbdRMLjkJOjHxrHUifiAlq47e
+	JNziW4gJBCk/+mPFSSlzwTT/mI0zTOAAjd1kXNfx7YCycjyrgFlUXvwhpCWiQOXfQNypYGIjJ7W
+	e2kE/pYMT3R6+4YpU5bmEmGPhely6W9vpw62s04cBA4tw0Xqxej09QAp2eXZI2Xgg7Sg5i78lJK
+	zA5Wzq7GTOLQXZEiGiYApT3ERwHtql87qOS+ZgunLoBk8dOowOTC7/5K3+JXZnc4IbywJwZn+OG
+	8h59UkRZKf6OyS0AwOWJc37Owfp48j0xB6vaPYpybToJhlmmwuaJroxQmZgcUMrSMQgYMhNDVkT
+	PgZhlFOq1LHhzoHM6c6GpLPYKhXtS5Lbmrbjgp3vttKlYVtOlqAEsjWpZh3iORCfRtdu4+g5hRe
+	o9hlvs+YIybbWvPAAwE3LRpcSJJtGHAzCDgIkCX1J4zRnbgQui+8IdkZsQJgMHhueVj/qpLkFKp
+	/pSRy0AIB46qUpwTzdNCYc8RVFrTW3kPYkh5YkzpK6BwLMkLwmn1vLx3bqBVwPSagHXPD8pSFn2
+	pbqbUSdpwsMvfpTkJbUTVqEwHE7JioMjW6XlLV4oqCaKVRVWSLO7/951eS2TEd8bPxOLwukYG6R
+	WKhsApQ4TYMdjXaev9+HOHt+3DdAmBIGhIwGSlyJGzCbrqB47IA==
+X-Received: by 2002:a05:6000:40e0:b0:4ca:79b7:2a5d with SMTP id ffacd0b85a97d-4eee2c2fdf7mr8631358f8f.26.1797839584647;
+        Sun, 20 Dec 2026 23:53:04 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.53.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.53.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:53:03 -0800 (PST)
+        Sun, 20 Dec 2026 23:53:04 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
 To: idryomov@gmail.com,
 	amarkuze@redhat.com,
@@ -88,9 +88,9 @@ To: idryomov@gmail.com,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 54/64] ceph: don't reconnect sessions when the client is fenced
-Date: Mon, 21 Dec 2026 08:51:59 +0100
-Message-ID: <20261221075220.308494-55-max.kellermann@ionos.com>
+Subject: [PATCH v6 55/64] ceph: don't open sessions after a forced unmount
+Date: Mon, 21 Dec 2026 08:52:00 +0100
+Message-ID: <20261221075220.308494-56-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221075220.308494-1-max.kellermann@ionos.com>
 References: <20261221075220.308494-1-max.kellermann@ionos.com>
@@ -105,85 +105,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-send_mds_reconnect() reopens the sessions of restarting MDS ranks even
-if the client is fenced and ceph_mdsc_close_sessions() is tearing them
-down, or after a forced unmount left them in CLOSING.
+register_session() and __open_session() refuse to open a session if
+the client is fenced, but not after a forced unmount, which sets
+CEPH_MOUNT_SHUTDOWN (overwriting CEPH_MOUNT_FENCE_IO).  A cap EXPORT,
+for example, may then open a session while the sessions are torn down.
 
-Skip the reconnect in both states, also when they are entered before
-the connection is reopened; afterwards, the teardown closes the
-connection when it unregisters the session.  Check for both states in
-mds_peer_reset() as well, and don't let check_new_map() warn about a
-skipped reconnect.
+Check for both states.
 
-Fixes: a68e564adcaa ("ceph: blocklist the kclient when receiving corrupted snap trace")
+Fixes: 48fec5d0a504 ("ceph: EIO all operations after forced umount")
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
-v6:
-- don't let check_new_map() warn about a skipped reconnect
-
-v5:
-- also after a forced unmount, and in mds_peer_reset()
----
- fs/ceph/mds_client.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ fs/ceph/mds_client.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 03df4ec4f409..dc87f1d2a925 100644
+index dc87f1d2a925..174a30367832 100644
 --- a/fs/ceph/mds_client.c
 +++ b/fs/ceph/mds_client.c
-@@ -5528,10 +5528,11 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
+@@ -1140,7 +1140,7 @@ static struct ceph_mds_session *register_session(struct ceph_mds_client *mdsc,
+ 	struct ceph_client *cl = mdsc->fsc->client;
+ 	struct ceph_mds_session *s;
  
- 	/* s_mutex -> mdsc->mutex matches cleanup_session_requests() order. */
- 	mutex_lock(&mdsc->mutex);
--	if (mds >= mdsc->max_sessions || mdsc->sessions[mds] != session) {
-+	if (mds >= mdsc->max_sessions || mdsc->sessions[mds] != session ||
-+	    ceph_sessions_torn_down(mdsc->fsc)) {
- 		mutex_unlock(&mdsc->mutex);
- 		pr_info_client(cl,
--			       "mds%d skipping reconnect, session unregistered\n",
-+			       "mds%d skipping reconnect, session unregistered or client fenced\n",
- 			       mds);
- 		mutex_unlock(&session->s_mutex);
- 		ceph_msg_put(reply);
-@@ -5572,7 +5573,8 @@ static int send_mds_reconnect(struct ceph_mds_client *mdsc,
- 	mutex_lock(&mdsc->mutex);
- 	if (mdsc->sessions[mds] != session ||
- 	    session->s_state != CEPH_MDS_SESSION_RECONNECTING ||
--	    !ceph_mdsmap_get_addr(mdsc->mdsmap, mds)) {
-+	    !ceph_mdsmap_get_addr(mdsc->mdsmap, mds) ||
-+	    ceph_sessions_torn_down(mdsc->fsc)) {
- 		/* not if it was closed meanwhile */
- 		if (session->s_state == CEPH_MDS_SESSION_RECONNECTING)
- 			session->s_state = old_state;
-@@ -6285,7 +6287,8 @@ static void check_new_map(struct ceph_mds_client *mdsc,
- 			mutex_unlock(&mdsc->mutex);
- 			clear_bit(i, targets);
- 			rc = send_mds_reconnect(mdsc, s);
--			if (rc)
-+			/* -ENOENT: skipped, e.g. because of fencing */
-+			if (rc && rc != -ENOENT)
- 				pr_warn_client(cl,
- 					       "mds%d reconnect failed: %d\n",
- 					       i, rc);
-@@ -6356,7 +6359,7 @@ static void check_new_map(struct ceph_mds_client *mdsc,
- 		doutc(cl, "send reconnect to export target mds.%d\n", i);
- 		mutex_unlock(&mdsc->mutex);
- 		err = send_mds_reconnect(mdsc, s);
--		if (err)
-+		if (err && err != -ENOENT)
- 			pr_warn_client(cl,
- 				       "mds%d export target reconnect failed: %d\n",
- 				       i, err);
-@@ -7502,7 +7505,7 @@ static void mds_peer_reset(struct ceph_connection *con)
- 	pr_warn_client(mdsc->fsc->client, "mds%d closed our session\n",
- 		       s->s_mds);
+-	if (READ_ONCE(mdsc->fsc->mount_state) == CEPH_MOUNT_FENCE_IO)
++	if (ceph_sessions_torn_down(mdsc->fsc))
+ 		return ERR_PTR(-EIO);
  
--	if (READ_ONCE(mdsc->fsc->mount_state) == CEPH_MOUNT_FENCE_IO ||
-+	if (ceph_sessions_torn_down(mdsc->fsc) ||
- 	    ceph_mdsmap_get_state(mdsc->mdsmap, s->s_mds) < CEPH_MDS_STATE_RECONNECT)
- 		return;
+ 	if (mds >= mdsc->mdsmap->possible_max_rank)
+@@ -1855,7 +1855,7 @@ static int __open_session(struct ceph_mds_client *mdsc,
+ 	int mstate;
+ 	int mds = session->s_mds;
  
+-	if (READ_ONCE(mdsc->fsc->mount_state) == CEPH_MOUNT_FENCE_IO)
++	if (ceph_sessions_torn_down(mdsc->fsc))
+ 		return -EIO;
+ 
+ 	/* wait for mds to go active? */
 -- 
 2.53.0
 
