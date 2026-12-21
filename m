@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873517;
-	b=s9XyBRSUTpZD8LlIfawUezsiKjGcDjhXvBUFfqD/bmAc+HkOGK6VpbsOlOvWIYrXUL7C
-	 oMe3zmxd6i2TPWExKD+TK89UPVaUon3Qz4Oy6sCDEWWA3/8MnYZX/w3wfwnROclcUciBu
-	 WtY5Tfc8CC62K/OrqHUvFqaHnrrtvYOpmVsH6iUGKOsKtP2KaDRFxTh3IpR9qdG/2p+2q
-	 nrCeTHhhD+2k2Jdcnhua2Kv35jAZWRLcTvMB0gLBRekceqOxrbjpoP5JR3z/1Yvnig9vu
-	 W1fh2TlQWWmTWSpnZdEIYl5eQAgIJygzlOaGoFtzHIVhIFWGHQuTq1Kg3B8ZQBFpvvQ==
+	t=1797873512;
+	b=3okkPrKUcnhtgmEaz02rjzIp6aAJ0TEOQgnCh7k0Y6vlmDBgB7uhQoxdZWSabKgEaMFZ
+	 B8St/n9HHvvp0rP9UcXfzPwzWYjAxo3MyPFNylmrfhqAaZ2XsC2EV6snJta0Vnh4ZIZZL
+	 knF7/m0kg5WM3ZXq4FNvsBDWF4X8cT8v9hNJ2d3sQxH8dGB3aXA2bR9b2VUeD4mwiqbnc
+	 aHHb5sa++HEG+va8GCpBO4iHUpQ8GrPa8w/Xm7S1NNmk19VitBhmIGlp+ZRyeGqqsSd6a
+	 MqQwZO/cXy5suK0b3AD0qZlCzXF0MzI6E1L804B7XJjNneckgdMJACCb8H6mWjcF8WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873512;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DBQOQz8KGl7OKfqurkDnIllfSId/51aJE2SUYw6LWnE=;
-	b=zk9EL8RoaV2XAszm5vKLRY9CVKs9jA7tOfoxjq/IPB+ehyM/0TJZVW0B+rhemDE8Ts8l
-	 2Hc8l1Iy9SV1ZPz3uzarNJnnO2GL/BZ3KMc6BEjwlV3YCtkes1axj5PK1yzzJZAIb/gZU
-	 Kj9xlP5UwwxraUk6ycMwvsNVRAA9OQx8CP7aK5y0c4IJNyB03ufO1yV7nPEYEC4mgf+W4
-	 bla9xYBpK31OXyjml2PDMWuEgtUX3IqJR6EmT5zH7B6W+ohPqtsieSsG42HawnRE7oke1
-	 jFhmQ8OoA4//LYqXWcjO1dwlz+iy1SGe3CHJKwwNMisym+Lod80eif/MBdcQrEPPg0g==
+	bh=U7+aBSO7IKCj/LI7yxL5iP1XDIRPLWM/8RGWy3LYmME=;
+	b=xRrJYKCFQOfLgZQ/0GvONVqru6bWo+cRhQ0bkt5EWwiNyWs5hDi8SJzK6Q5mJQjFjd6L
+	 QsWvrRFyyfD7QjaLz3fKuSVi/UDChUl1ZHZGh+g36MH8SnPcDw3KacyRZnyed39wTwh0l
+	 /3Ur1ZzHNelA/44zd8eQFKWfpsF1l1rmlAPiW/otoJChXZippdX0gf6y5EpqjhT8SchWl
+	 a4fHPugwoxxMoFuISLCd0DsgWEcp7gQN91b/eJLqb11MVXBuMh0oHf9qEpZ5qMTNQPZ7v
+	 ubuXxfabiuNylQS2HuF0f6v2tF3p+F8KLydXGDaTSP0TsoerHz5UdWLqhQ4y6wSMA9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGvZBPVO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciE+esdi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95876606BA42;
-	Mon, 21 Dec 2026 17:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCA3606AB27;
+	Mon, 21 Dec 2026 17:18:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGvZBPVO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F105F1F000DA;
-	Mon, 21 Dec 2026 17:18:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciE+esdi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEA51F00ACA;
+	Mon, 21 Dec 2026 17:18:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873517;
-	bh=DBQOQz8KGl7OKfqurkDnIllfSId/51aJE2SUYw6LWnE=;
+	s=k20260515; t=1797873512;
+	bh=U7+aBSO7IKCj/LI7yxL5iP1XDIRPLWM/8RGWy3LYmME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SGvZBPVOY44sgG6ge+dPh4xecKXYBVFxEKC0aZ5juPd/LU8n2pskc0GKpn45SQmc/
-	 V8SJSjQ//fC0DyHrjvsI2s8zLge6ttCxFibTQjQpsy7HIqfrvB0lyRGZwpNoj6FoWs
-	 4CdeTyy7iaEUCfwwqiXrxM0pTpqS3Lf0/WuSllW+KzrOgMkYtEpT2YFEUV+lpD+dFP
-	 Lzp7xG8o+PETY1QFPIdQg5Ao23NafE5v0deonyedqPvXxSAXBKlS39fK4WOK692Max
-	 oW1FqE2iyZy4dWTWVn6uQJSv8QCXAthWgmYGY5uqy6Ohv10WqEzD4aLfazkcKqOG9k
-	 WNlmD7IywUxrQ==
+	b=ciE+esdiA9cU3AiSDnv0IUDImYXQTsEldo3/TR2AJwmlz70i/iVhw1JRcW9gp1R2e
+	 eHj1/A4EwuBHv/yKsPHn5RlU3RRsVyaocIiqF7AkryuU2jjPedOLG33Pb3X5RRaNlH
+	 yKQgdpxoyCVO+LiT+mHAkylAf9f+5a1iGSlV98OfwJeLm2RG24T/Fl1uZkr08LP1cM
+	 gDV2p0AfOpQEUG8gogAHzC+z2U0H0JS5aYim0O0ntxQA9ZdzYBhoSRwfxiJ0CrtRC+
+	 pTzPltlQcyPxijN56/n1O9e3U369xAlsQ8BCV5zaSt03diyaAGSROnkrtk1PmtQpcy
+	 iUtm31k3cBk4w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hanson Wang <hanson.wang@ugreen.com>,
-	Simon Horman <horms@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Johan Almbladh <johan.almbladh@anyfinetworks.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	linux-usb@vger.kernel.org,
-	netdev@vger.kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	paulburton@kernel.org,
+	tsbogend@alpha.franken.de,
+	bpf@vger.kernel.org,
+	linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: usb: aqc111: fix set_mac_address return value
-Date: Mon, 21 Dec 2026 11:51:28 -0500
-Message-ID: <20261221171316.1184659-173-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] bpf, mips: Add JIT support for unconditional BSWAP
+Date: Mon, 21 Dec 2026 11:51:25 -0500
+Message-ID: <20261221171316.1184659-170-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,169 +74,328 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hanson Wang <hanson.wang@ugreen.com>
+From: Johan Almbladh <johan.almbladh@anyfinetworks.com>
 
-[ Upstream commit c3a1ddd5e116540912441606a2cd4b944be1622a ]
+[ Upstream commit 89d8e19811f2b18c273fe4056d193e82afaa6e1a ]
 
-aqc111_set_mac_addr() returns the result of aqc111_write_cmd() on
-success. That function wraps usb_control_msg(), which returns the
-number of bytes transferred (6 for ETH_ALEN) rather than zero.
+The unconditional BSWAP instruction from the eBPF v4 ISA was not
+implemented. This caused programs using the instruction to fall
+back to the interpreter.
 
-Callers such as netif_set_mac_address() and bonding treat any
-non-zero return value as failure when setting the MAC address.
+Implement the unconditional BSWAP instruction.
 
-Return 0 on success and propagate negative error codes on failure.
-
-Signed-off-by: Hanson Wang <hanson.wang@ugreen.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261016124858.1939743-1-hanson.wang@ugreen.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Johan Almbladh <johan.almbladh@anyfinetworks.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20260925231932.1063678-2-johan.almbladh@anyfinetworks.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Should c3a1ddd5e1165 ("net: usb: aqc111: fix set_mac_address return
-value") go to v7.3.6?
+**Backport `89d8e19811f2` to the checked-out Linux v7.3.6 tree.** Both
+MIPS JITs reject an unconditional byte swap that the local verifier
+accepts. When interpretation is available, the whole program falls back
+to the interpreter. With `CONFIG_BPF_JIT_ALWAYS_ON=y`, an otherwise
+valid program containing that instruction fails to load with
+`-ENOTSUPP`. The eight-line fix removes that failure. Both patched
+backends cross-compiled successfully. [Runtime
+selection](/home/sasha/linux-cve/kernel/bpf/core.c:2671) · [Patch with
+v7.3.6 context](/tmp/mips-bswap-review.awtWTp4T/bswap-v7.3.6.patch)
 
-Yes. Changing the MAC address on any aqc111 USB adapter has been broken
-since the driver gained MAC support in v5.0. Every change is reported as
-a failure even though the address was actually set. The fix is 5 lines,
-it applies cleanly to this tree, and it went in through the netdev fixes
-tree.
+### Phase 1 — Commit message
 
-### What the bug is
-- `aqc111_set_mac_addr()` (`drivers/net/usb/aqc111.c:464`) returns
-  whatever `aqc111_write_cmd()` returns.
-- That ends up as the result of `usb_control_msg()`, which on success is
-  the number of bytes written. For a MAC address that is 6, not 0.
-- `netif_set_mac_address()` (`net/core/dev.c:10135`) treats any non-zero
-  value from the driver as an error and returns early. By then
-  `eth_mac_addr()` has already changed `dev->dev_addr` and the hardware
-  has been programmed. Because of the early return:
-  - the `NETDEV_CHANGEADDR` notifier never runs, so bridge, IPv6
-    addrconf, ARP and other listeners never learn about the new address;
-  - `addr_assign_type` is not set to `NET_ADDR_SET`.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `bpf, mips`. Action `Add`. The stated intent
+is to implement native code generation for unconditional BSWAP. |
+| 1.2 Tags | `Signed-off-by: Johan Almbladh
+<johan.almbladh@anyfinetworks.com>` and `Signed-off-by: Alexei
+Starovoitov <ast@kernel.org>`. The `Link` trailer points to the
+[original submission](https://patch.msgid.link/20260925231932.1063678-2-
+johan.almbladh@anyfinetworks.com). These are the complete trailers. |
+| 1.3 Body | The author identifies a missing eBPF v4 instruction in the
+MIPS JIT and reports interpreter fallback. The message gives no kernel
+release, crash, or individual user report. |
+| 1.4 Hidden fix | The subject describes added support. The local
+runtime establishes a functional consequence beyond the reported
+fallback: configurations that require JIT compilation reject the program
+load. [JIT requirement](/home/sasha/linux-cve/kernel/bpf/core.c:130) ·
+[Load failure](/home/sasha/linux-cve/kernel/bpf/core.c:2705) |
 
-What users see:
-- **`ip link set dev X address ...`**: `do_setlink()` jumps to its error
-  exit and netlink acks with error = 6, so iproute2 reports a failure.
-- **Bonding**: when the adapter is enslaved, `bond_enslave()`
-  (`bond_main.c:2077`) logs "Error 6 calling set_mac_address" and the
-  enslave fails. As far as I can tell from reading `bond_enslave()`,
-  this happens in the default `fail_over_mac` mode, so these adapters
-  can't be bonded.
-- **Bond MAC changes**: `bond_set_mac_address()` (`bond_main.c:4857`)
-  unwinds the change.
-- **`SIOCSIFHWADDR` ioctl**: returns 6, which userspace counts as
-  success, but the notifier is still skipped. The new address is half-
-  applied.
+### Phase 2 — Diff
 
-### The fix
-Store the return value, pass on anything negative, and return 0
-otherwise. It is obviously correct: the error path is unchanged, the
-success path now returns 0, and the function's only caller is the
-`ndo_set_mac_address` hook. I see no regression risk.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `arch/mips/net/bpf_jit_comp32.c` and
+`arch/mips/net/bpf_jit_comp64.c` each gain four lines in `build_insn()`.
+Eight insertions, zero deletions, two backend implementations of the
+same operation. |
+| 2.2 Hunk behavior | On MIPS32, opcode `BPF_ALU64 \| BPF_END` goes from
+the unknown-opcode path to `emit_bswap_r64(ctx, dst, imm)` on a register
+pair. On MIPS64, the same change dispatches to the native 64-bit
+register helper. Both hunks affect compilation during program load.
+[MIPS32 dispatch](/home/sasha/linux-
+cve/arch/mips/net/bpf_jit_comp32.c:1634) · [MIPS64
+dispatch](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp64.c:803) |
+| 2.3 Mechanism | This is an opcode-dispatch omission. The verifier
+accepts widths 16, 32, and 64. The ISA specifies an unconditional swap
+for the `ALU64` encoding, so the new case correctly bypasses the host-
+endian test used by the adjacent conversion instructions.
+[Verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:19282) · [ISA
+definition](/home/sasha/linux-
+cve/Documentation/bpf/standardization/instruction-set.rst:438) |
+| 2.4 Quality | Both backends already use the selected helper for byte
+swapping. Each local helper is byte-identical to its counterpart in the
+candidate’s upstream parent. The verifier limits the immediate to the
+widths those helpers implement. Regression risk is low. |
 
-### History and tree checks
-- **Origin of the bug:** `git blame` puts all of `aqc111_set_mac_addr()`
-  in df2d59a2ab6c9 ("Add support for getting and setting of MAC
-  address", merged for v5.0). It is unchanged in v7.3.6.
-- **Upstream:** c3a1ddd5e1165 is on origin/master and was applied to
-  netdev/net. No other commit in this tree has fixed the same thing.
-- **Applying here:** `git format-patch | git apply --check` returns 0,
-  so it applies cleanly with no prerequisites.
-- **Hardware covered:** Aquantia AQC111U/AQC112U adapters, plus the
-  ASIX, TRENDnet and QNAP device IDs in this driver.
+### Phase 3 — Git history
 
-### Review on the list
-- **v1 (2026-07-03):** At Andrew Lunn's request, the author checked the
-  other `drivers/net/usb` drivers and found aqc111 was the only one with
-  this bug. Andrew Lunn gave his Reviewed-by.
-- **Jakub Kicinski** asked for an indentation fix only.
-- **v2 (2026-10-16):** Simon Horman gave his Reviewed-by. The sashiko
-  bot found no issues. There were no objections or NAKs, and nobody
-  discussed stable either way.
-- **Who hit it:** the author works at UGREEN, which sells adapters, so
-  this was apparently found by a vendor on real hardware. There is no
-  separate user bug report.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame traces the adjacent endian cases to
+`eb63cfcd2ee8` on MIPS32 and `fbc802de6b10` on MIPS64, both first
+released in v5.16. The support gap began in v6.6, when `0845c3db7bf5`
+introduced unconditional BSWAP in the verifier and interpreter. That
+commit is an ancestor of local `HEAD`. |
+| 3.2 Fixes trailer | The candidate has no `Fixes` trailer. The
+introduction above was established from the interpreter change and
+release-tag ancestry. |
+| 3.3 Related changes | Local history includes `8110ba0977787`, which
+corrected zero extension for 16- and 32-bit swaps on older MIPS64 CPUs.
+The corrected helper is present. The candidate was submitted as patch 1
+of 2. |
+| 3.4 Author | Johan Almbladh is a listed MIPS BPF JIT maintainer,
+authored both backend introductions, and authored the MIPS64 zero-
+extension fix. Alexei Starovoitov is a listed BPF core maintainer and
+the candidate’s committer. [MIPS JIT maintainers](/home/sasha/linux-
+cve/MAINTAINERS:4851) · [BPF core maintainers](/home/sasha/linux-
+cve/MAINTAINERS:4918) |
+| 3.5 Dependencies | The existing local emitters supply everything the
+new cases call. Upstream signed-division work changed an adjacent call’s
+arguments, which affects textual patch context. Neither that work nor
+the companion jump patch is required to compile the backport. |
 
-### Stable rules checklist
-| Rule | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Trivial return-value
-normalization; two netdev reviewers |
-| Fixes a real bug | PASS | `ip link` reports failure, enslaving to a
-bond fails, the notifier is skipped |
-| Important enough | PASS (medium) | MAC configuration and bonding are
-broken on this hardware; no crash or data loss |
-| Small and contained | PASS | +6/−2 lines in one function of one driver
+### Phase 4 — Mailing list
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch ID. Its
+revision search found v1 only. The retrieved thread contains the cover
+letter and two patches, with no reviewer objection or stable nomination.
+The author reported zero `test_bpf` failures across 12 QEMU targets
+covering MIPS32 and MIPS64, r1/r2/r6, and both byte orders. The tested
+configuration included the series and an additional MEMSX patch. [Series
+cover letter](https://lore.kernel.org/bpf/20260925231932.1063678-1-
+johan.almbladh@anyfinetworks.com/) |
+| 4.2 Review recipients | `b4 dig -w` confirmed that the submission
+included MIPS JIT co-maintainer Paul Burton, BPF maintainers Alexei
+Starovoitov and Daniel Borkmann, and the BPF, Linux MIPS, and kernel
+mailing lists. The thread contains no independent `Reviewed-by` or
+`Tested-by`. |
+| 4.3 Bug report | The commit link resolves to the patch submission. The
+retrieved thread supplies author testing but no separate bug report or
+affected-user count. |
+| 4.4 Series context | Patch 2, `f4f496decae1`, implements `JMP32_JA`.
+Its diff concerns jump handling. The isolated BSWAP backport built
+without it or MEMSX. [Companion patch](https://lore.kernel.org/bpf/20260
+925231932.1063678-3-johan.almbladh@anyfinetworks.com/) |
+| 4.5 Stable discussion | Exact-subject searches returned no match on
+the stable list. A broader MIPS byte-swap search found discussion of the
+separate MIPS64 zero-extension fix. I found no stable-specific technical
+objection to this candidate. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The modified function is `build_insn()` in each
+backend. The MIPS networking Makefile selects the implementation for the
+configured word size. [Backend selection](/home/sasha/linux-
+cve/arch/mips/net/Makefile:4) |
+| 5.2 Callers | The shared `build_body()` calls `build_insn()` for each
+instruction and propagates a negative return. `bpf_int_jit_compile()`
+calls `build_body()` and returns the program without setting `jited`
+when that pass fails. [Caller](/home/sasha/linux-
+cve/arch/mips/net/bpf_jit_comp.c:871) · [Compilation failure
+path](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp.c:941) |
+| 5.3 Callees | For 16- and 32-bit swaps, MIPS32 clears the upper
+register and MIPS64 zero-extends the result. Each backend has an
+existing full-width swap implementation for 64 bits. [MIPS32
+helper](/home/sasha/linux-cve/arch/mips/net/bpf_jit_comp32.c:599) ·
+[MIPS64 helper](/home/sasha/linux-
+cve/arch/mips/net/bpf_jit_comp64.c:274) |
+| 5.4 Userspace reachability | The ordinary single-program path is
+`BPF_PROG_LOAD` → `bpf_prog_load()` → `bpf_check()` →
+`__bpf_prog_select_runtime()` → `bpf_prog_jit_compile()` → MIPS JIT.
+Runtime selection returns `-ENOTSUPP` when JIT compilation is required
+and `jited` remains clear. This error propagates to the loader. [Load
+entry](/home/sasha/linux-cve/kernel/bpf/syscall.c:6410) · [Verifier
+handoff](/home/sasha/linux-cve/kernel/bpf/verifier.c:21746) · [Runtime
+decision](/home/sasha/linux-cve/kernel/bpf/core.c:2705) |
+| 5.5 Similar patterns | The local x86 JIT routes the unconditional
+encoding to its byte-swap implementation. The local interpreter
+explicitly implements all three widths. Both corroborate the MIPS
+dispatch change. [x86 JIT](/home/sasha/linux-
+cve/arch/x86/net/bpf_jit_comp.c:2197) · [Interpreter](/home/sasha/linux-
+cve/kernel/bpf/core.c:2141) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both backend files and their swap helpers exist. Both
+dispatch switches lack opcode `0xd7`. |
+| 6.2 Backport difficulty | Plain `git apply --check` rejected both
+upstream hunks because of the adjacent arithmetic calls. A three-way
+merge resolved both files cleanly. I verified that its output adds
+exactly the intended four lines per file, refreshed the patch context,
+and cross-compiled both resulting objects. [Verified v7.3.6
+patch](/tmp/mips-bswap-review.awtWTp4T/bswap-v7.3.6.patch) |
+| 6.3 Related fixes | The local MIPS64 zero-extension fix corrects the
+value emitted by the helper. Inspection of the switches and path-limited
+history confirmed that the unconditional instruction still cannot reach
+that helper in this checkout. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by the requested classification. The
+change is confined to the architecture-specific MIPS eBPF JIT. Its load
+failure matters to users of that backend. |
+| 7.2 Activity | The last 20 local `arch/mips/net` history entries
+include the MIPS64 byte-swap correction, a MIPS32 jump correction, JIT
+interface updates, and CPU errata work. The backends remain maintained.
 |
-| No new features | PASS | Nothing added |
-| Applies to this tree | PASS | Clean apply |
 
-Weighing it up: the benefit is moderate, since it affects users of this
-hardware rather than everyone, but the bug breaks a common operation
-completely. The risk is about as low as it gets. None of the exception
-categories (device IDs, quirks and so on) apply; it qualifies as a plain
-bug fix.
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | MIPS32 and MIPS64 systems using the eBPF JIT. MIPS
+selects `HAVE_EBPF_JIT` when `CPU_MICROMIPS` is disabled. I confirmed
+that both tested MIPS configurations accept
+`CONFIG_BPF_JIT_ALWAYS_ON=y`. [MIPS Kconfig](/home/sasha/linux-
+cve/arch/mips/Kconfig:71) · [BPF Kconfig](/home/sasha/linux-
+cve/kernel/bpf/Kconfig:58) |
+| 8.2 Trigger | An otherwise valid program reaches the JIT with an
+unconditional BSWAP. The failure is deterministic. An unprivileged
+caller can reach this path with an allowed program type, such as a
+socket filter, when system policy permits unprivileged BPF. Deployment
+frequency is unknown. [Load permission checks](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:2983) |
+| 8.3 Severity | **MEDIUM.** An affected program cannot load when the
+JIT is mandatory. With an available interpreter and fallback permitted,
+it can still execute with the specified byte-swap semantics. The
+evidence establishes a load failure and loss of native execution. |
+| 8.4 Risk–benefit | **High benefit for affected JIT-required loads, low
+regression risk.** The patch restores a valid operation through tested
+emitters and changes dispatch for one opcode. That functional benefit
+justifies the small backport. |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** deterministic load failure, existing ISA
+semantics, corrected local helpers, author-reported QEMU coverage, and
+successful local cross-compilation. **Against:** architecture-specific
+reach, working fallback for eligible programs, and minor context drift.
+**Unverified:** field prevalence and runtime execution of this isolated
+backport on v7.3.6 hardware or QEMU. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** Verified dispatch
+and helper semantics, upstream emulation results, and local builds. **2.
+Real user-visible bug — PASS.** A valid program load can fail. **3.
+Important issue — PASS.** A supported JIT-required configuration loses
+the ability to load affected programs. **4. Small and contained —
+PASS.** Eight insertions in two backend switches. **5. No new feature or
+API — PASS.** The userspace opcode and its meaning already exist in this
+tree. **6. Applies locally — PASS.** The context-adjusted patch passes
+`git apply --check` and builds. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | No exception category is needed. The ordinary
+functional-fix criterion applies. |
+| 9.4 Decision basis | Restoring successful program loads on JIT-
+required MIPS kernels is sufficient reason to backport the two dispatch
+cases independently. |
 
 ### Verification
-- [Phase 1] Read the subject, tags and body: Reviewed-by Simon Horman,
-  Link to the v2 posting, no Fixes: tag or Reported-by.
-- [Phase 2] Diff: one hunk in `aqc111_set_mac_addr()`, +6/−2 lines. Read
-  `__aqc111_write_cmd()` and `aqc111_write_cmd()` (lines 83–138) and
-  confirmed they pass the `usb_control_msg()` result straight back.
-- [Phase 2] `drivers/usb/core/message.c:147` documents that
-  `usb_control_msg()` returns the number of bytes transferred.
-- [Phase 3] `git blame` on lines 464–475 shows df2d59a2ab6c9; `git
-  describe --contains` puts it in the v5.0 merge window.
-- [Phase 3] Upstream commit is c3a1ddd5e1165 (`git describe --contains`:
-  next-20261026). The only earlier upstream change to the file,
-  069c8f5aebe4d, is already in HEAD.
-- [Phase 4] `b4 dig -a` found v1 (2026-07-03) and v2 (2026-10-16).
-  Pulled all 13 messages with `lei q`: Andrew Lunn's R-b and driver
-  audit, Jakub's indentation nit, Simon's R-b, sashiko clean, patchwork-
-  bot confirms netdev/net.
-- [Phase 5] Callers: `net/core/dev.c:10135`, `rtnetlink.c:3227` and its
-  error exit (netlink ack check at `af_netlink.c:2592`), `dev_api.c:96`,
-  `dev_ioctl.c:561`, `bond_main.c:2077` and `4857`. Each one treats non-
-  zero as failure.
-- [Phase 6] Tree is v7.3.6 (Makefile 7.3.6); the buggy code is present
-  and `git apply --check` returns 0.
-- [Phase 7] PERIPHERAL: one USB Ethernet driver. Device IDs read from
-  lines 1472–1476.
-- [Phase 8] Failure mode: MAC change reported as failed, bond enslave
-  fails, notifier skipped. Severity MEDIUM, functional rather than a
-  crash.
-- UNVERIFIED: how other userspace tools handle a positive netlink ack
-  error. Only the kernel side was traced.
-- UNVERIFIED: any end-user bug reports beyond the author's own.
+
+- **Phase 1.** Located the exact subject on `origin/master` and
+  inspected the commit object, body, author, committer, and trailers
+  with `git show`.
+- **Phase 2.** Inspected the diff, both local switches, both swap
+  helpers, the shared narrow-width emitter, the verifier’s width check,
+  and the ISA definition. The candidate adds four lines per file.
+- **Phase 3.** Ran line-limited `git blame`, path-limited file and
+  author histories, `git show` on the ISA and helper fixes, and `git
+  merge-base --is-ancestor` against release tags and `HEAD`. Checked
+  maintainer roles against `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then fetched the
+  full three-message thread with `b4 mbox`. Direct web fetches failed,
+  but the retrieved mbox supplied the submissions and test report.
+  Queried the stable archive by exact subject and broader terms. The
+  local `lib/test_bpf.c` and the candidate revision each contain eight
+  unconditional BSWAP test cases. [Local test cases](/home/sasha/linux-
+  cve/lib/test_bpf.c:8137)
+- **Phase 5.** Semcode was unavailable. Traced callers, error
+  propagation, interpreter handling, and sibling backend dispatch
+  directly in the local source.
+- **Phase 6.** Confirmed the exact kernel tag and Makefile version.
+  Tested the original diff, reduced-context application, and three-way
+  merging on temporary copies. Verified the merged files byte-for-byte
+  against the copies used to build. The refreshed patch passed `git
+  apply --check --whitespace=error`.
+- **Phase 7.** Checked the architecture Makefile, `MAINTAINERS`, and the
+  last 20 path-limited subsystem history entries.
+- **Phase 8.** Verified the syscall permission gates and JIT-required
+  error path. Enabled `BPF_JIT_ALWAYS_ON` in temporary configurations
+  derived from `econet_en751221_defconfig` and `loongson3_defconfig`.
+  Clang produced the patched big-endian MIPS32 and little-endian MIPS64
+  objects.
+- **Phase 9.** Applied the local stable rules to the verified load
+  failure, exact diff, and test evidence. The local checks cover
+  compilation. Runtime coverage comes from the author’s combined-series
+  QEMU tests.
 
 **YES**
 
- drivers/net/usb/aqc111.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ arch/mips/net/bpf_jit_comp32.c | 4 ++++
+ arch/mips/net/bpf_jit_comp64.c | 4 ++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/drivers/net/usb/aqc111.c b/drivers/net/usb/aqc111.c
-index dd53f413c38f6..12a99df77f0d3 100644
---- a/drivers/net/usb/aqc111.c
-+++ b/drivers/net/usb/aqc111.c
-@@ -471,8 +471,12 @@ static int aqc111_set_mac_addr(struct net_device *net, void *p)
- 		return ret;
- 
- 	/* Set the MAC address */
--	return aqc111_write_cmd(dev, AQ_ACCESS_MAC, SFR_NODE_ID, ETH_ALEN,
--				ETH_ALEN, net->dev_addr);
-+	ret = aqc111_write_cmd(dev, AQ_ACCESS_MAC, SFR_NODE_ID,
-+			       ETH_ALEN, ETH_ALEN, net->dev_addr);
-+	if (ret < 0)
-+		return ret;
-+
-+	return 0;
- }
- 
- static int aqc111_vlan_rx_kill_vid(struct net_device *net,
+diff --git a/arch/mips/net/bpf_jit_comp32.c b/arch/mips/net/bpf_jit_comp32.c
+index 15a2a153dc873..c181cdc83f8fe 100644
+--- a/arch/mips/net/bpf_jit_comp32.c
++++ b/arch/mips/net/bpf_jit_comp32.c
+@@ -1631,6 +1631,10 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
+ 	case BPF_ALU64 | BPF_MOD | BPF_X:
+ 		emit_divmod_r64(ctx, dst, src, BPF_OP(code));
+ 		break;
++	/* dst = bswap(dst) */
++	case BPF_ALU64 | BPF_END:
++		emit_bswap_r64(ctx, dst, imm);
++		break;
+ 	/* dst = htole(dst) */
+ 	/* dst = htobe(dst) */
+ 	case BPF_ALU | BPF_END | BPF_FROM_LE:
+diff --git a/arch/mips/net/bpf_jit_comp64.c b/arch/mips/net/bpf_jit_comp64.c
+index 6681ccac9dd9e..ce5f0a82288a2 100644
+--- a/arch/mips/net/bpf_jit_comp64.c
++++ b/arch/mips/net/bpf_jit_comp64.c
+@@ -800,6 +800,10 @@ int build_insn(const struct bpf_insn *insn, struct jit_context *ctx)
+ 	case BPF_ALU64 | BPF_MOD | BPF_X:
+ 		emit_alu_r64(ctx, dst, src, BPF_OP(code));
+ 		break;
++	/* dst = bswap(dst) */
++	case BPF_ALU64 | BPF_END:
++		emit_bswap_r64(ctx, dst, imm);
++		break;
+ 	/* dst = htole(dst) */
+ 	/* dst = htobe(dst) */
+ 	case BPF_ALU | BPF_END | BPF_FROM_LE:
 -- 
 2.53.0
 
