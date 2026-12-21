@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874675;
-	b=CWezFSCBruzDhFUtQkXcRelCqTbmINTILIX86jIwhS2TH64BSE0PuNlDx90dEpz7iGhm
-	 H+WAG5YSzxw2OhrYZ5J9qEQES5OkJhTdYPx5VYDaJD2oSsM7UA2HDAKF2+oSn1VCsXNfu
-	 OSXeuqLlmMf0jMoV86pjErb17iiM5DXmWV47jZr4YqM16bHn2SEeChNlVQqFkZ/yPPcA3
-	 t54v313MnBQOA//1s2hH3Qjl3ROsiONNebCGTthumzxLNmANCrL0BtHuIw93cjH1WJaUE
-	 SakUCIprLOIpwPj5K/vSgVury1MJOAyfEsba8D7TE/RRazDvwModxkzawUVbBmcDsIA==
+	t=1797874670;
+	b=ithKtCOfWO1B4NMqIjxblZM+uiFXkqF57w2t7udWcKDZ0kc8ir4FxBVDrx6MjjD3U9H6
+	 QYjA5TrRManSsPfge4swvBCRok1iFyZsaSTWhuctLnXpGSlvjW/JV9+KdWLf00RcPWpz5
+	 8ukoSYDLcbqrUZ/9d+Rtc5qb2Z+DIHMLU3NcQNnEUZrTivCgHVnvtZebFMArtDhqAR5z1
+	 2ik6v9T6zVS8AQ1gDr/fVv5mPSMOh8bU+rGQ5rRwoHWjaPbjuj7SJhoDkmrdOo/tOawqs
+	 VrhlWm4J49g596y0XNEqui+mUl4lXaR26t8/5h+dQWoUDhAU5fQa6drDUf0nlOvw1zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874670;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=e5liJaojXf01K+GFMdOu6WI8tmIWKsw4VKWWu9PAON8=;
-	b=DgEFs4ueaXRHeWDmM9bWjIeJZRwas96wOfy8I/xVLBIfe9vARqGBJyOq4cOZmVRDVSjb
-	 AiHUd/Rj3YKHUOnAupn+SFjEtDEMRTylaHqVFbMd5QJ6YLb/fzrwDYVcBiq6wo0WwEDp6
-	 gZAchDIldLAQovGUcDFvOXEJZlDF8zIoPg3SXoas6xavHFFirCbcv794tKHYSahLszhCq
-	 ZecLRm3J5GhhwacsWibMNAbUY0uxK6EmZSsPD2S+nJwQAAfNyj4zAXHuE4FAqD1/xrUDQ
-	 nt6nDhjHf+KYyC0A2kjkuln9n9yXBG8xXrLBwWJq7qZYrrN77h/U7Caj9ZhY9Oeojog==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=yG2wS+Sb7uzr7MQ6cAZKIX0hyTDYMj02ttS+GyB0As8=;
+	b=ytWGPUdhJdEyBh0etahql7uh/RFNsIzypWZyQ5/BGokyCF/aDPmm5XaXXaDm1odJNw1d
+	 gmDwNqWPTC2frFjaIerOV0yYRekGMntpBZtz1IrO+tKRE14V5cdK5wC9ntBf2Vd+y1LLl
+	 iUd3ZV/c2Gyiva8VW1fWMHuioMG3ohqcIVYd12BT0yY8ttFpqVhLBqxLgOR99NiYt5Pgd
+	 zBoyaPVClTkhACC/sI9Fot1LXDfC5ShwnQq9cjYlHPgcyuBhn35WrCqAeS5dilyCWhPUa
+	 mdD5a9CLCpptCwW07jzl9JJHrnr8zTYc+c+GOtWWvRcgVd0eIWnpX8WmPKF6fsurHgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tk970qYX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZ+gHrKD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37209606F671;
-	Mon, 21 Dec 2026 17:37:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7907260B467C;
+	Mon, 21 Dec 2026 17:37:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tk970qYX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29F9F1F000DB;
-	Mon, 21 Dec 2026 17:37:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZ+gHrKD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BC841F008B4;
+	Mon, 21 Dec 2026 17:37:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874675;
-	bh=e5liJaojXf01K+GFMdOu6WI8tmIWKsw4VKWWu9PAON8=;
+	s=k20260515; t=1797874670;
+	bh=yG2wS+Sb7uzr7MQ6cAZKIX0hyTDYMj02ttS+GyB0As8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tk970qYX3t+Hnhoa/opsrDibclDPNVjo5oMbKgchOpwxQKvZzPtvR7CTvcPdfqpCQ
-	 BefGsESF4taII/lrteGNsLAde+i72+UXldX5Se6DZT2FKWwqt5tDTmaONzPkFGIUjD
-	 SSTXTZffkTzwonBL5NWiffPoWk7J+SH8jRZEZIHJvo1qLUijVdqubtvtXmwP74TvsU
-	 cwAWD+6emGxgUtfPp8EKgepWuPUrn2Gk401e9aL8KXwGAdWj4c8MTDkVZ3rZB8hX+8
-	 ahuguoNNG/OwpujttAUxjXwZMLi6LFUw8P8e6rxOWUeIi8WXaSogBCfPTSG/N8HccA
-	 pemL86KbHjlPg==
+	b=CZ+gHrKDO/j6ErXtAcpYybB8vT2snbRuwtpEUG31ZR17TJPHVS04KVCEHcJz1Xn8e
+	 6SWPbXYl7y46jxw60gpiNfk2klJJ3EyGpLhuC5MdS8T5t4sOxaUioNuBHPOR9ff9QM
+	 6hWOOishDfSEN2rXpMZcIAdebsxVBLnPOv4jcb6NvAJ+1ojh5DSM5MsrBtHWdiiiEy
+	 /BjWeS2FjpNeriUDiFO6hZwa/EARvNaPaXlaLL4QdgTlJdALKFMV1MaU4/FB0Jp/Oa
+	 6q9BrP3K3U75U6fJ3jKcYPi/YIPKq3ulBewbzG1NplyBt4AvnP+1Xo6HP1Y6KH2dXM
+	 gPzJXUQfH4fIA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: ChenXiaoSong <chenxiaosong@kylinos.cn>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Cong Wang <cwang@multikernel.io>,
+	Kees Cook <kees@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sfrench@samba.org,
-	linux-cifs@vger.kernel.org,
+	keescook@chromium.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] smb/server: align partial normalized name responses to UTF-16
-Date: Mon, 21 Dec 2026 12:01:55 -0500
-Message-ID: <20261221171316.1184659-800-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] seccomp: allow addfd to transfer O_PATH descriptors
+Date: Mon, 21 Dec 2026 12:01:52 -0500
+Message-ID: <20261221171316.1184659-797-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,271 +66,322 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: ChenXiaoSong <chenxiaosong@kylinos.cn>
+From: Cong Wang <cwang@multikernel.io>
 
-[ Upstream commit dc0d85aa54175421581d5120c295aff1c92f6743 ]
+[ Upstream commit 54971c8061943d1cd10290ec754b3597452eb15a ]
 
-See MS-FSA 2.1.5.12.30.
+SECCOMP_IOCTL_NOTIF_ADDFD uses fget() to acquire the supervisor's
+source descriptor. fget() rejects FMODE_PATH files, so injecting an
+O_PATH descriptor fails with EBADF before the receiving task can
+install it.
 
-Set AvailableNameLength to
-BlockAlignTruncate((OutputBufferSize -
-                    FieldOffset(FILE_NAME_INFORMATION.FileName)), 2).
+Use fget_raw() to acquire the source file. This takes the same
+reference while allowing FMODE_PATH. The existing receive_fd() and
+receive_fd_replace() paths retain their security_file_receive()
+checks and preserve the file's O_PATH semantics.
 
-Link: https://lore.kernel.org/linux-cifs/ebb45fdd-76f0-4d92-9899-13ecdaea555c@chenxiaosong.com/
-Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Assisted-by: Codex:gpt-6
+Signed-off-by: Cong Wang <cwang@multikernel.io>
+Link: https://patch.msgid.link/20260924223018.564548-2-xiyou.wangcong@gmail.com
+Signed-off-by: Kees Cook <kees@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The commit only matters to clients that send an odd output-buffer length
-for FileNormalizedNameInformation. It is a five-line, zero-risk spec fix
-that completes a partial-response fix already in 7.3.y, and it applies
-cleanly.
+**Backport `54971c806194` to the checked-out Linux v7.3.6 tree.** Its
+seccomp notification ioctl rejects a valid `O_PATH` descriptor, which
+prevents the Sandlock supervisor from returning the descriptor an
+application requested. The one-line fix applies cleanly, compiles
+against the local configuration, and preserves the receiver’s security
+checks. The submission includes a regression test that distinguishes the
+broken behavior from the fixed behavior. [Local failing
+lookup](/home/sasha/linux-cve/kernel/seccomp.c:1738) · [Sandlock report
+and test results](https://lore.kernel.org/all/20260924223018.564548-1-
+xiyou.wangcong@gmail.com/)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Record: [smb/server (ksmbd)] [verb "align"] Round
-  partial FileNormalizedNameInformation responses down to a whole number
-  of UTF-16 code units.
-- **1.2 Tags.** Record: one `Link:` to the linux-cifs review of
-  f4fafaf02174c ("ksmbd: fix partial normalized name responses"), SoBs
-  from ChenXiaoSong (author) and Namjae Jeon (ksmbd maintainer). There
-  is no Reported-by, Tested-by or Reviewed-by tag, no Fixes and no Cc:
-  stable.
-- **1.3 Body.** Record: it cites MS-FSA 2.1.5.12.30, which says
-  AvailableNameLength = BlockAlignTruncate(OutputBufferSize -
-  FieldOffset(FileName), 2). It names no symptom and no reproducer. The
-  defect is a protocol violation: the server returns half a UTF-16
-  character.
-- **1.4 Hidden fix?** Record: yes, a small correctness fix. With an odd
-  client buffer length, ksmbd sends an odd-length truncated name.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `seccomp`. Action `allow`. The stated intent
+is to transfer `O_PATH` descriptors through the existing ADDFD ioctl. |
+| 1.2 Tags | The commit contains `Assisted-by: Codex:gpt-6`, `Signed-
+off-by: Cong Wang <cwang@multikernel.io>`, `Link: https://patch.msgid.li
+nk/20260924223018.564548-2-xiyou.wangcong@gmail.com`, and `Signed-off-
+by: Kees Cook <kees@kernel.org>`. The mailed patch additionally
+identifies `7cf97b125455` in a `Fixes:` trailer. The commit carries no
+reporter, tester, reviewer, acknowledgement, or stable trailer. |
+| 1.3 Body | The supervisor receives `EBADF` because `fget()` filters
+out `FMODE_PATH` before the descriptor reaches the receiving task. The
+author proposes changing the source lookup. The body gives no affected
+version or crash trace. |
+| 1.4 Hidden fix | The subject reads like an extension. The original
+ADDFD commit explicitly intended supervisors to emulate `open()` and
+install the resulting descriptor. The cover letter identifies a broker
+for which that operation fails. [Original submission](https://lore.kerne
+l.org/all/20200603011044.7972-4-sargun@sargun.me/) · [Cover letter](http
+s://lore.kernel.org/all/20260924223018.564548-1-
+xiyou.wangcong@gmail.com/) |
 
-## Phase 2: Diff
+### Phase 2 — Diff
 
-- **2.1 Inventory.** Record: one file, `fs/smb/server/smb2pdu.c`, +5/-4.
-  It changes `smb2_get_info_file()` and adds `#include <linux/math.h>`.
-  It is a single-function surgical change.
-- **2.2 Flow.** Record:
-  - Before: `buffer_check_err(le32_to_cpu(req->OutputBufferLength),
-    fixed_len, rsp)`. If the request is shorter than the full response,
-    it sets STATUS_BUFFER_OVERFLOW and OutputBufferLength = the raw
-    request length, which can be odd.
-  - After: for FILE_NORMALIZED_NAME_INFORMATION only, the request length
-    is rounded down to a multiple of 2 before that call.
-- **2.3 Mechanism.** Record: logic/protocol-conformance bug. Example:
-  the client asks for 9 bytes and the name is "a.txt". The full output
-  is 4 + 10 = 14 bytes, and the client gets 9 bytes: FileNameLength plus
-  2.5 UTF-16 units. After the fix it gets 8 bytes.
-- **2.4 Quality.** Record: obviously correct with no regression path.
-  - The full output is always 4 + 2n bytes, which is even. When the
-    request length is at least the full size, rounding down cannot drop
-    it below that size, so complete responses are unchanged.
-  - The fixed size (8) is even, so rounding cannot turn an accepted
-    length into STATUS_INFO_LENGTH_MISMATCH.
-  - Only odd partial lengths change.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `kernel/seccomp.c`, one addition and one
+deletion, one function, `seccomp_notify_addfd()`. |
+| 2.2 Before and after | The sole hunk replaces `fget(addfd.srcfd)` with
+`fget_raw(addfd.srcfd)` on the normal ioctl path. A valid `O_PATH`
+source can proceed to notification validation and installation. An
+invalid source still returns `EBADF`. |
+| 2.3 Mechanism | This is a descriptor-lookup logic error. Both helpers
+look up the supervisor’s descriptor and acquire a reference through the
+same implementation. `fget()` supplies the exclusion mask `FMODE_PATH`,
+while `fget_raw()` supplies zero. Opening with `O_PATH` sets
+`FMODE_PATH`. [Lookup helpers](/home/sasha/linux-cve/fs/file.c:1105) ·
+[`O_PATH` initialization](/home/sasha/linux-cve/fs/open.c:947) |
+| 2.4 Quality | The existing `fput()` balances the source reference.
+Both receiver helpers call `security_file_receive()` before installing
+the same file, so the transfer preserves its path-only mode. The diff
+changes no locking, notification state, flag validation, or UAPI layout.
+Regression risk is low. [Reference release](/home/sasha/linux-
+cve/kernel/seccomp.c:1822) · [Receive helpers](/home/sasha/linux-
+cve/fs/file.c:1385) |
 
-## Phase 3: Git history
+### Phase 3 — Git history
 
-- **3.1 Blame.** Record: the `fixed_len` switch came from 6b8b79226bc3e
-  ("ksmbd: fix partial file information responses", v7.3 merge window).
-  The normalized-name case came from f4fafaf02174c (v7.3-rc4).
-  - Before f4fafaf, a short buffer for this class got
-    STATUS_INFO_LENGTH_MISMATCH and no data, so the odd-truncation case
-    could not happen.
-  - The bug therefore exists only from v7.3 on, and v7.3.6 has it.
-- **3.2 Fixes tag.** Record: none. The commit's `Link:` points at the
-  review of f4fafaf, where ChenXiaoSong proposed exactly this hunk.
-  f4fafaf itself fixed a report from a Windows user (Mobin Aydinfar) and
-  is in this tree.
-- **3.3 File history.** Record: it is patch 2/3 of the series
-  "smb/server: fix some bugs in file name information handling".
-  - Patch 1/3 (e8486c5cfbdd0, trailing period in short names) is already
-    in 7.3.y as 243a1dbe3fffa.
-  - Patch 3/3 is a struct rename and is not needed.
-  - 7.3.y also carries the analogous stream-info alignment fix
-    ad21c227c49fd (upstream 206fc30f71b0).
-- **3.4 Author.** Record: ChenXiaoSong is a regular ksmbd and cifs
-  contributor. Namjae Jeon, the maintainer, applied the patch.
-- **3.5 Dependencies.** Record: none. `round_down` exists at
-  `include/linux/math.h:35`. The new local `req_output_len` does not
-  clash with the same-named local in `get_file_stream_info()`, because
-  that one is in a different function.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame` attributes the local `fget()` and `-EBADF`
+lines to `7cf97b125455`, “seccomp: Introduce addfd ioctl to seccomp user
+notifier.” Release ancestry places its first mainline release at v5.9.
+It is an ancestor of local HEAD. |
+| 3.2 Introducing commit | Although the candidate commit has no `Fixes:`
+trailer, the mailed patch names the same commit that blame identified.
+Its original diff introduced both the lookup and the early return.
+Subsequent changes split the receive helpers and added atomic add-and-
+send, while the local source lookup retained `fget()`. |
+| 3.3 Related history | Local commit `71a0eaa2ac84` fixes interrupted
+`SECCOMP_ADDFD_FLAG_SEND` state handling later in this function. The
+candidate was submitted as patch 1/2. Patch 2/2, `c96a4cb2c8ba`, adds
+the regression test. |
+| 3.4 Author | Path-limited history shows Cong Wang authored this
+change, its test, and a separate notification-restart change and test.
+Local `MAINTAINERS` identifies Kees Cook, the candidate’s committer, as
+seccomp maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:24684) |
+| 3.5 Prerequisites | The local tree supplies `fget_raw()`,
+`receive_fd()`, and `receive_fd_replace()`. The candidate applies and
+compiles independently of the restart changes, companion test, and later
+explanatory comment. |
 
-## Phase 4: Mailing list
+### Phase 4 — Mailing list
 
-- **4.1 Thread.** Record: b4 found the submission as
-  20260915064657.110687-3-chenxiaosong@chenxiaosong.com, v1 only,
-  applied unchanged.
-  - Namjae asked whether FILE_ALTERNATE_NAME_INFORMATION needs the same
-    alignment. ChenXiaoSong answered that MS-FSA 2.1.5.12.4 sets no
-    alignment requirement for it.
-  - Namjae applied all three patches to ksmbd-for-next. There was no
-    NAK.
-- **4.2 Reviewers.** Record: the ksmbd maintainer took part in the
-  thread and applied the patch.
-- **4.3 Bug report.** Record: none for this specific issue. It came out
-  of spec review during the review of f4fafaf.
-- **4.4 Series.** Record: covered in 3.3; this patch stands alone.
-- **4.5 Stable discussion.** Record: UNVERIFIED. The lei search on lore
-  timed out.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the exact patch ID. Its revision
+search found v1. The four-message thread contains the cover letter, two
+patches, and Kees Cook’s acceptance. It contains no objection, requested
+revision, or explicit stable nomination. [Patch](https://lore.kernel.org
+/all/20260924223018.564548-2-xiyou.wangcong@gmail.com/) · [Maintainer re
+ply](https://lore.kernel.org/all/179127542653.155111.1802753417132891175
+5.b4-ty@kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` listed Cong Wang, Kees Cook, Andy
+Lutomirski, Will Drewry, Christian Brauner, and `linux-
+kernel@vger.kernel.org`. Cook’s reply verifies maintainer acceptance.
+The recipient list alone establishes no individual review endorsement. |
+| 4.3 Bug report | The author identifies **Sandlock** as a seccomp open
+broker that needs to return genuine `O_PATH` descriptors for application
+compatibility. This establishes one affected project. The number of
+affected deployments is unverified. [Cover letter](https://lore.kernel.o
+rg/all/20260924223018.564548-1-xiyou.wangcong@gmail.com/) |
+| 4.4 Series and tests | The companion test reports failure with
+`fget()` and success with `fget_raw()`. It checks the received `O_PATH`
+flag, requested `FD_CLOEXEC`, and `EBADF` on `read()`. The author
+reports 112 functional tests and seven benchmark checks passed. These
+are upstream results. [Regression test](https://lore.kernel.org/all/2026
+0924223018.564548-3-xiyou.wangcong@gmail.com/) · [Test totals](https://l
+ore.kernel.org/all/20260924223018.564548-1-xiyou.wangcong@gmail.com/) |
+| 4.5 Stable discussion | Searches of the stable archive for the exact
+subject and for `addfd`, `O_PATH`, and `EBADF` returned no matches. I
+found no stable-specific technical objection or nomination in the
+material retrieved. |
 
-## Phase 5: Code semantics
+### Phase 5 — Code semantics
 
-- **5.1 Functions.** Record: `smb2_get_info_file()`.
-- **5.2 Callers.** Record: `smb2_query_info()` calls it for an SMB2
-  QUERY_INFO request of type FILE.
-- **5.3 Callees.** Record: `get_file_normalized_name_info()` (SMB 3.1.1
-  only) builds the full UTF-16 name; `buffer_check_err()` sets the
-  truncation length and status.
-- **5.4 Reachability.** Record: any authenticated SMB 3.1.1 client
-  controls OutputBufferLength.
-- **5.5 Similar patterns.** Record: only this class is aligned, by
-  design. The alternate-name class was deliberately left unaligned per
-  the thread.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `seccomp_notify_addfd()` is the only modified
+function. |
+| 5.2 Callers | Its direct caller is `seccomp_notify_ioctl()`, through
+the ADDFD command on a seccomp notification listener. Native and compat
+ioctl entries use that handler in process context.
+[Dispatch](/home/sasha/linux-cve/kernel/seccomp.c:1827) · [Listener
+operations](/home/sasha/linux-cve/kernel/seccomp.c:1885) |
+| 5.3 Callees | The function copies and validates the request, obtains
+the source file, checks the notification under `notify_lock`, queues the
+transfer, waits for completion, and drops its reference. The local
+failure occurs before the lock or queue. [Handler](/home/sasha/linux-
+cve/kernel/seccomp.c:1710) |
+| 5.4 Reachability | The supervisor issues the ioctl on its listener. In
+the notified task, `SECCOMP_RET_USER_NOTIF` leads to
+`seccomp_do_user_notification()`, which dispatches queued transfers to
+`seccomp_handle_addfd()`. That function selects `receive_fd()` or
+`receive_fd_replace()` according to `SETFD`. [Notification
+dispatch](/home/sasha/linux-cve/kernel/seccomp.c:1335) · [Queue
+processing](/home/sasha/linux-cve/kernel/seccomp.c:1217) ·
+[Receiver](/home/sasha/linux-cve/kernel/seccomp.c:1124) |
+| 5.5 Similar patterns | The local `SCM_RIGHTS` source-copy path and
+`dup()` already use `fget_raw()` to obtain a file for transfer or
+duplication. The affected line is the only `fget()` or `fget_raw()` call
+in local `kernel/seccomp.c`. [SCM source lookup](/home/sasha/linux-
+cve/net/core/scm.c:115) · [`dup()`](/home/sasha/linux-
+cve/fs/file.c:1481) |
 
-## Phase 6: Local tree (v7.3.6)
+### Phase 6 — Local applicability
 
-- **6.1 Buggy code present?** Record: yes,
-  `fs/smb/server/smb2pdu.c:7638-7656`.
-- **6.2 Backport difficulty.** Record: applies cleanly. `git apply
-  --check` passed with only a 312-line offset.
-- **6.3 Related fixes already here?** Record: none for this issue.
-  Sibling fixes 243a1dbe3fffa and ad21c227c49fd are present.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile agrees. The checked-out source still
+contains the original failing lookup at line 1738.
+[Makefile](/home/sasha/linux-cve/Makefile:2) · [Failing
+lookup](/home/sasha/linux-cve/kernel/seccomp.c:1738) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
+upstream diff with an eight-line offset and no edits. I applied the
+exact diff to a temporary copy of the local file and successfully
+compiled `seccomp.o` with the local v7.3.6 configuration. |
+| 6.3 Equivalent fixes | A path-limited local history search found no
+`O_PATH` fix in `kernel/seccomp.c`. The current function body
+independently confirms that a valid path-only source still reaches
+`-EBADF`. |
 
-## Phase 7: Subsystem
+### Phase 7 — Subsystem
 
-- **7.1** Record: ksmbd, the in-kernel SMB server. Criticality IMPORTANT
-  for users who run it.
-- **7.2** Record: very active. Dozens of ksmbd fixes have gone into
-  7.3.y since v7.3.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **CORE**, seccomp syscall filtering. This change is
+confined to its userspace-notification descriptor-transfer operation. |
+| 7.2 Activity | The last 20 local changes across seccomp
+implementation, headers, documentation, and tests include notification
+state fixes, syscall-entry work, and selftest fixes. Blame shows the
+particular lookup survived that activity from ADDFD’s introduction. |
 
-## Phase 8: Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Who is affected.** Record: ksmbd users with SMB 3.1.1 clients
-  querying FileNormalizedNameInformation.
-- **8.2 Trigger.** Record: a client sends an odd buffer length that is
-  too small for the full name. That is unusual; whether Windows clients
-  ever send one is UNVERIFIED.
-- **8.3 Severity.** Record: LOW. The client receives a malformed, spec-
-  violating partial name. There is no memory-safety issue: the pinned
-  length stays within the response, and compound responses are re-
-  aligned elsewhere.
-- **8.4 Risk/benefit.** Record: low benefit, near-zero risk. Behaviour
-  only changes for odd partial lengths.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Config- and workload-specific. The affected users are
+seccomp supervisors transferring `O_PATH` descriptors. The local build
+configuration enables `CONFIG_SECCOMP_FILTER`. |
+| 8.2 Trigger | A supervisor with a notification listener submits a
+valid `O_PATH` source to ADDFD. The rejection follows directly from the
+mode mask, independent of timing. Unprivileged use is reachable when
+filter setup is permitted with `no_new_privs`, as exercised by the
+upstream selftest. Deployment frequency is unverified. [Filter
+permission check](/home/sasha/linux-cve/kernel/seccomp.c:691) |
+| 8.3 Severity | **MEDIUM.** The ioctl fails outright and prevents
+faithful emulation of the requested open. Sandlock supplies a concrete
+compatibility impact. The verified failure is a userspace operation
+returning `EBADF`. |
+| 8.4 Trade-off | **High benefit for affected brokers, low regression
+risk.** The operation becomes usable for the reported workload. Ordinary
+source descriptors follow the same reference-taking path, invalid
+descriptors still fail, and both destination paths retain the security
+hook. |
 
-## Phase 9: Synthesis
+### Phase 9 — Synthesis
 
-**For:**
-- It fixes a protocol violation in behaviour that first appeared in this
-  release line (f4fafaf, v7.3-rc4).
-- It is the spec-mandated completion of f4fafaf, which was fixed for a
-  real Windows user and is in this tree.
-- 7.3.y already carries patch 1/3 of the same series and the analogous
-  stream-info alignment fix.
-- It is five lines, applies cleanly, and the maintainer applied it.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a named affected project, deterministic
+failure in this checkout, an upstream before-and-after regression test,
+a one-line fix, clean application, and a successful local object build.
+**Against:** the impact is limited to brokers using this descriptor
+class, and accepting it changes a longstanding observable error.
+**Unresolved:** deployment count and runtime results on a booted,
+patched v7.3.6 kernel. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** The code and
+upstream regression test agree. **2. Real user bug — PASS.** Sandlock
+reports the failed operation. **3. Important issue — PASS.** It prevents
+an existing ioctl from performing a documented broker operation, with
+medium functional severity. **4. Small and contained — PASS.** One line
+in one function. **5. No new feature or API — PASS.** It corrects source
+lookup for the existing descriptor-transfer interface. **6. Local
+applicability — PASS.** The exact patch applies and compiles. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) · [Local ADDFD documentation](/home/sasha/linux-
+cve/Documentation/userspace-api/seccomp_filter.rst:262) |
+| 9.3 Exceptions | No exception is needed. This qualifies as a user-
+visible correctness fix. |
+| 9.4 Decision basis | The verified broker failure and narrow, tested
+correction justify backporting the candidate to v7.3.6. |
 
-**Against:**
-- Low severity, with no user report for the odd-length case.
+### Verification
 
-**Unresolved:**
-- Whether any real client sends odd lengths.
-
-**Stable rules:**
-1. Obviously correct: PASS.
-2. Real bug: PASS, but minor (spec violation).
-3. Important: borderline, LOW severity.
-4. Small: PASS (+5/-4).
-5. No new feature: PASS.
-6. Applies to the local tree: PASS.
-
-**Exception category:** none.
-
-**Decision:** the low severity is the only real argument against it. It
-closes the last spec gap in the partial-response logic that 7.3
-introduced, and the patch cannot change any response a client currently
-receives correctly.
-
-## Verification
-
-- [Phase 1] Read the upstream commit dc0d85aa54175 (in origin/master,
-  v7.4 merge window): the only tags are Link: and two SoBs.
-- [Phase 2] Read the local `buffer_check_err()` (`smb2pdu.c:6583`) and
-  `get_file_normalized_name_info()` (`smb2pdu.c:7094`). The full output
-  is 4 + 2n bytes, and the fixed size is 8 (`smb2pdu.h:215`).
-- [Phase 3] git blame: the switch block comes from 6b8b79226bc3e and
-  f4fafaf02174c. Both are ancestors of v7.3; f4fafaf is v7.3-rc4. The
-  parent of 6b8b792 shows no partial response for this class.
-- [Phase 3] Patch 1/3 is in 7.3.y as 243a1dbe3fffa; the upstream
-  e8486c5cfbdd0 is not an ancestor of HEAD. No mainline commit
-  references dc0d85aa5417.
-- [Phase 4] `b4 dig -a` plus `b4 mbox` of the series and of the Link:
-  thread: v1 applied as-is, the alternate-name question was answered,
-  and Namjae applied the series. No NAK.
-- [Phase 4] UNVERIFIED: the lore/stable search via lei timed out.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeded
-  (offset 312). `round_down` is present in `include/linux/math.h`.
-- [Phase 8] Worked through the 9-byte example by hand against the local
-  code: before the fix the client gets 9 bytes (half a code unit); after
-  the fix it gets 8.
-- UNVERIFIED: real-world clients sending odd OutputBufferLength for this
-  class.
-- Not compiled. The change only uses an existing macro on unchanged
-  context.
+- **Phase 1.** Matched the subject in path-limited upstream history,
+  read `git show` for `54971c806194`, and compared the commit text with
+  the archived submission. This established the trailers and the mailed
+  `Fixes:` distinction.
+- **Phase 2.** Checked `git show --numstat --patch`, read the complete
+  local ioctl handler, and inspected `fs/open.c`, the common file
+  lookup, both receive helpers, and the LSM hook. These establish the
+  mode rejection, reference handling, security checks, and one-line
+  scope.
+- **Phase 3.** Blamed lines 1735–1741, inspected the introducing diff,
+  and checked ancestry against HEAD and release tags. The introduction
+  is absent from v5.8 and present in v5.9-rc1 and v5.9. Reviewed path-
+  limited file, function, and author history, the companion test, and
+  `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  all four saved messages and checked the related documentation
+  discussion. Direct web fetches failed, and direct archive queries
+  returned HTTP 403. The `b4` archive interface recovered the thread.
+  After initializing its search configuration, author/subject search
+  confirmed the series, and stable-list queries returned the archive’s
+  HTTP 404 no-match response. This establishes the search result only.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source reads to trace listener creation, ioctl dispatch,
+  target-side notification handling, both receiver branches, and the
+  analogous `SCM_RIGHTS` and `dup()` lookups.
+- **Phase 6.** Cross-checked the tag, HEAD, Makefile, and clean local
+  source. An initial combined blob lookup failed, then individual
+  lookups verified both candidate blob IDs. Dry-ran the candidate and
+  companion test separately. Built the patched x86-64 object in a
+  temporary directory and used `nm` to confirm its references to
+  `fget_raw`, `receive_fd`, and `receive_fd_replace`.
+- **Phase 7.** Checked the seccomp maintainer entry, Kconfig
+  dependencies, and the last 20 path-limited subsystem changes.
+- **Phase 8.** Compared the local permission and mode checks with the
+  Sandlock cover letter and the companion test assertions.
+  **Unverified:** affected deployment count and a runtime test on
+  patched v7.3.6. The local verification was an object build. Runtime
+  pass/fail results are attributed to the submitter.
+- **Phase 9.** Compared the verified impact and diff with the checked-
+  out stable rules and ADDFD documentation. The verdict rests on the
+  local failure, reported user impact, test evidence, and successful
+  applicability checks.
 
 **YES**
 
- fs/smb/server/smb2pdu.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ kernel/seccomp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 74fc9e610fe55..b0f996f630135 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -16,6 +16,7 @@
- #include <linux/mount.h>
- #include <linux/filelock.h>
- #include <linux/fileattr.h>
-+#include <linux/math.h>
- #include <linux/timekeeping.h>
- #include <linux/unaligned.h>
+diff --git a/kernel/seccomp.c b/kernel/seccomp.c
+index 94c7ba80a8f74..78f602b420db7 100644
+--- a/kernel/seccomp.c
++++ b/kernel/seccomp.c
+@@ -1735,7 +1735,7 @@ static long seccomp_notify_addfd(struct seccomp_filter *filter,
+ 	if (addfd.newfd && !(addfd.flags & SECCOMP_ADDFD_FLAG_SETFD))
+ 		return -EINVAL;
  
-@@ -7572,7 +7573,7 @@ static int smb2_get_info_file(struct ksmbd_work *work,
- 	struct ksmbd_file *fp;
- 	int fileinfoclass = 0;
- 	int rc = 0;
--	unsigned int fixed_len;
-+	unsigned int fixed_len, req_output_len;
- 	unsigned int id = KSMBD_NO_FID, pid = KSMBD_NO_FID;
- 
- 	if (test_share_config_flag(work->tcon->share_conf,
-@@ -7679,6 +7680,7 @@ static int smb2_get_info_file(struct ksmbd_work *work,
- 		rc = -EOPNOTSUPP;
- 	}
- 	if (!rc) {
-+		req_output_len = le32_to_cpu(req->OutputBufferLength);
- 		fixed_len = le32_to_cpu(rsp->OutputBufferLength);
- 		switch (fileinfoclass) {
- 		case FILE_ALL_INFORMATION:
-@@ -7689,14 +7691,13 @@ static int smb2_get_info_file(struct ksmbd_work *work,
- 			break;
- 		case FILE_NORMALIZED_NAME_INFORMATION:
- 			fixed_len = FILE_NORMALIZED_NAME_INFORMATION_SIZE;
-+			req_output_len = round_down(req_output_len, 2);
- 			break;
- 		case FILE_STREAM_INFORMATION:
- 			fixed_len = FILE_STREAM_INFORMATION_SIZE;
- 			break;
- 		}
--		rc = buffer_check_err(le32_to_cpu(req->OutputBufferLength),
--				      fixed_len,
--				      rsp);
-+		rc = buffer_check_err(req_output_len, fixed_len, rsp);
- 	}
- 	ksmbd_fd_put(work, fp);
+-	kaddfd.file = fget(addfd.srcfd);
++	kaddfd.file = fget_raw(addfd.srcfd);
+ 	if (!kaddfd.file)
+ 		return -EBADF;
  
 -- 
 2.53.0
