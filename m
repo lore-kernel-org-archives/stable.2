@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873845;
-	b=EwvWiYC/rYG8zVdZDnuuzLjoYlYlX0aXIUqGI6jJ3oxRfTmSw4p6GhnwIwbEgYrBElZc
-	 QZqJ5RB07d1oIEDHXO9Bl8hWmWs6SDaMNdGgfmupnRBk9UWBlKmhhuD3a/9N7WCNG25Ae
-	 X5LN/+mLcCCakyHAt8bFTu/qMDyP6p6606BQ6D9c61UqimWwZg9QftdGmOD05nnBjLR6L
-	 GYD1EDRDMDnuZH8vK2kI751qCJZZ+TZmby4G65vzmux4bO45O5LMRudDsZIZU+R3iB1rZ
-	 Z69ZvnV6WH0UVQnYrVyQfpOAwtOZYHuLWme9QHvYOITNocvQ9ysKTcdVA60EXi+SHJA==
+	t=1797873850;
+	b=R5Zx3IIQqL9TELjJXH1clyNZdaEOMQe27su6HETPS2lCdR7oMm2fQWsDnF4ZdUDGhTF5
+	 xm9FI/2rV01ATnOm9dq2LEOKbVhcGJ+IPiMusO69K9PCaF2Z6T5O3QFhhqYvEb1+xIcSA
+	 HA6FjZBYTxeHMs/MSGhAr+lS9EDHO+otTPN+UREA0+YRkqEhorEnO+uNBXM5xP81WlX/a
+	 oEDq0U6nwQeHDqv04QREnaa3KFUSh6C9GSNddtnuwSUFme1vdwozSO+20xhde21zHwxsw
+	 kYirKV7ZRFOnQukH8x2mpXaZy0agMwnJYXq0uf2BRiKpZ5NJpmioYhBiBkJfzjTeDWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873850;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/+Um7TuujB529AnkZwDZBB87c+vqxGZrl+Fa0LfligU=;
-	b=hxkt+HyABEaalhiM1hh/v2DSakwu0tiOjj0fAozhQZL9PTQBkNgH/hw4H6CMDjXz7UKi
-	 P9lO18C84xp7f1CR3eeWqC26Wete6AOTHC1WQN7kL/Rnj3Ot/uIwKuVTOGE9haYIt7+fI
-	 pirhFgQrd1aCyoj7Q3tsUy1RsX4Qtvqopq5fAXHx8RIFfJT9Mv3slz3DbxxQYngU9T9QM
-	 aTbbnjheEac7T7c9mdrs5HOrHeK4lZFLWRjA8BJLo4QUDNi0VyJPqddF/RrwNj8w7rkkD
-	 n7wCqd2Snvp3AXeHuHEiymDSB8NGXswQLlgxBC0u8aNPjywbC3WQITtdd6UsXPseCvw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=W5xFN+iL11cGacORWcjdQ21KQ54e5PKYy65c+H76h6I=;
+	b=1pZbcyDxT1rtPUYHM8KfqkKxkcYnNYGt7WDAG6mE+QF8pdn451TnFQG0LvIoNfzWEYuM
+	 AOdBW0ZSWAXMXONnBxNFlB0WchTaSJJ9YYlxfhT8eGp6cJ6BL9HEv+kr6rYOAVKLRIt0r
+	 19TP7rMd1qHLp3FRTIuJApJ5ldEOSD1oeKODy4F/ZgdqNdr2Vapdyr4iNFWGVuXOFMrpk
+	 jOdpN6BVtwJrpqtYK/zNdmz2bcjcQ6nrDRr4N1YxY8GF1gSFS/dLRDxCugbKmu8gJkpCa
+	 cWXFkDUuG/Tu4vkRFr8n3Uf51r4NFXli3phecUp35zauuOej75R7hAMVp5jeP/LVIcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYeaw4ws;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErLPRZeT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB6E60C0472;
-	Mon, 21 Dec 2026 17:24:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DC26085577;
+	Mon, 21 Dec 2026 17:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYeaw4ws
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1582C1F000E7;
-	Mon, 21 Dec 2026 17:24:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ErLPRZeT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FCA61F000DC;
+	Mon, 21 Dec 2026 17:24:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873845;
-	bh=/+Um7TuujB529AnkZwDZBB87c+vqxGZrl+Fa0LfligU=;
+	s=k20260515; t=1797873850;
+	bh=W5xFN+iL11cGacORWcjdQ21KQ54e5PKYy65c+H76h6I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TYeaw4wsaiEnQh9SlelQE132UwU9NBkAB9Z2/6Rg/DC3u6jG45fTixD7wZwwvtT3A
-	 KGov56mOn40oVs5JYlnT/4NCDEo/6tz7jnZ70Em7rpYUvMvIzi7HsOH0Dgt+MFwnhP
-	 yGUFvyJiRJpJLkIzmTLkVqsEV3i56NcOrr0+yuN9vllp4PSva3nb/Gy61VadfMArMg
-	 BUS/HmNKODOi444JCHQrXGyHsHdJmd+Z1PcESFellL6Ruw+YNmGAn1J6KEg4s5MrXM
-	 7te+CKG9t/TtJHJm1ktJpD0cKV0RVAR52p7Vc7wEW3PZJm6cyzM7zshc2ATA//0rYl
-	 WPf2iiebRd/FA==
+	b=ErLPRZeT49/9He6Yv71zfPCVb+5HYmLvjh0hKeJvw9aHREWJdl3ON82hI9pMaDklS
+	 +gZApyG8bxKWxnEJJm9YWrlDfQ363nd4yV0bzsK6kodKT6jjA2FRzLBBwMwBr7ZN13
+	 JYFNwrGEjO+a80lJTLUTAqXq0kIzhN+k9vfvnM87tJ0lcEk9kCYQPKql2GhNCn9P3A
+	 xh0RJ/MyGQPrvAZ/cyPWIDUkK7BNQFxOV0GtS8MqMeWSdzM4v+Y0o3EkAr6WTXQg+s
+	 kWBhs+ZMiA/1w0MsDZXtt+fThjKHoSEmH0+0QpIDC2Xj9QUZwxHNHPgh9iKIyTptYZ
+	 mPYHGPNN1C/aA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: =?UTF-8?q?Asbj=C3=B8rn=20Sloth=20T=C3=B8nnesen?= <ast@fiberby.net>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] wifi: mac80211: mesh: fix path table generation counters
-Date: Mon, 21 Dec 2026 11:54:29 -0500
-Message-ID: <20261221171316.1184659-354-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: ethtool: re-align module-fw-flash-status
+Date: Mon, 21 Dec 2026 11:54:32 -0500
+Message-ID: <20261221171316.1184659-357-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,410 +68,240 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Asbjørn Sloth Tønnesen <ast@fiberby.net>
 
-[ Upstream commit ede3a3e0dadbf20c85bba9dca168cbdea8d7e6e7 ]
+[ Upstream commit a9a98457342a8a353671bf09dee4bc226d84f209 ]
 
-The mesh and MPP path generation counters (for netlink)
-are updated wrongly and sometimes unlocked. Fix those
-issues.
+Correct the values for enum ethtool_module_fw_flash_status:
 
-Assisted-by: LLM
-Link: https://patch.msgid.link/20261005224950.373dd5c1e46a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+- ETHTOOL_MODULE_FW_FLASH_STATUS_STARTED is 1, not 0.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_IN_PROGRESS is 2, not 1.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_COMPLETED is 3, not 2.
+- ETHTOOL_MODULE_FW_FLASH_STATUS_ERROR is 4, not 3.
+
+Re-align the YNL spec by explicitly setting the first value to 1.
+
+CC: Andrew Lunn <andrew@lunn.ch>
+CC: Oleksij Rempel <o.rempel@pengutronix.de>
+Reviewed-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Asbjørn Sloth Tønnesen <ast@fiberby.net>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20260925213918.204767-7-ast@fiberby.net
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `ede3a3e0dadb` to the checked-out **v7.3.6** tree. Its mesh
-path dumps can give userspace the same generation number across a real
-deletion, so an incomplete dump can appear consistent. A failed deletion
-can also advance the generation and prompt an unnecessary retry. The
-patch applies cleanly. Six counter checks failed against the local code
-and passed with the patch.
+# Backport analysis: "netlink: specs: ethtool: re-align module-fw-flash-
+status" for 7.3.6
 
-## Phase 1 — Commit message
+My verdict for this tree (v7.3.6) is YES. The patch changes only the YNL
+spec file, so the kernel binary does not change at all. It fixes a bug I
+reproduced here: in-tree YNL tooling gives the wrong name for every
+module firmware flash status, and the Python tool fails on an actual
+error status. The patch adds one line and applies cleanly.
 
-| Step | Record: |
-|---|---|
-| 1.1 | **Subsystem** `wifi: mac80211: mesh`. **Action** `fix`. The
-stated intent is to correct the mesh and mesh proxy path generation
-counters exported through netlink. |
-| 1.2 | The complete trailers are `Assisted-by: LLM`, `Signed-off-by:
-Johannes Berg <johannes.berg@intel.com>`, and the [Link trailer to the
-original submission](https://patch.msgid.link/20261005224950.373dd5c1e46
-a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid). There are no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
-trailers. |
-| 1.3 | The author says the counters receive incorrect updates and some
-updates occur without locking. The message gives no affected version,
-reproducer, trace, or observed application failure. The specific user-
-visible consequence follows from the code and the documented netlink
-contract. |
-| 1.4 | This is an explicit bug fix. Moving the increments changes which
-operations userspace observes as table changes. |
+## Phase 1: Commit message
 
-## Phase 2 — Diff
+- **1.1 Subject.** Subsystem `netlink: specs: ethtool:`. The verb is
+  "re-align", which means a correction. Intent: make the spec's enum
+  values match the uapi header.
+- **1.2 Tags.** Reviewed-by from Jakub Kicinski (netdev maintainer) and
+  Hangbin Liu. Signed-off-by from the author (Asbjørn Sloth Tønnesen)
+  and Paolo Abeni (netdev maintainer, who applied it). Andrew Lunn and
+  Oleksij Rempel are on CC. There is a Link: to the v2 submission. There
+  is no Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Body.** The spec numbers `module-fw-flash-status` from 0
+  (started=0 … error=3). The uapi header numbers it from 1 (STARTED=1 …
+  ERROR=4). The patch sets `value: 1` on the first entry.
+- **1.4 Hidden fix?** No, it is an open correction. Anything that
+  decodes using the spec is off by one.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `net/mac80211/mesh_pathtbl.c`, with **12 insertions
-and 11 deletions** across four functions. |
-| 2.2 | **`mesh_path_add()`** previously incremented after unlocking,
-including when the hash lookup returned an existing path. It now
-increments under `walk_lock` only on insertion. **`mpp_path_add()`**
-previously incremented after any hash insertion attempt, including
-`-EEXIST` and other insertion errors. It now increments only on success,
-under the proxy table’s lock. **`__mesh_path_del()`** previously removed
-an entry without updating either generation. It now increments the
-generation of the table it removed the entry from. **`mesh_path_del()`**
-previously incremented the mesh generation even when `table_path_del()`
-returned `-ENXIO`. It now returns that result directly. Proxy entries
-flushed first are accounted for individually by the common deletion
-helper. |
-| 2.3 | There are two defects. First, the generation can change without
-a membership change or stay constant across one. Second, plain integer
-increments after unlocking allow concurrent writers to lose an
-increment. The deterministic accounting errors alone establish the bug.
-|
-| 2.4 | The new insertion conditions match the documented return values
-of both rhashtable helpers. All five callers of the common deletion
-helper hold the corresponding table’s `walk_lock`. The patch adds no
-lock acquisition or lock-order dependency. One limitation remains: the
-netlink reporting functions still read the counters under RCU without
-taking `walk_lock`. The verified improvement is correct, serialized
-writer accounting. [Insertion helper contracts](/home/sasha/linux-
-cve/include/linux/rhashtable.h:957) · [Deletion
-callers](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:854) ·
-[Reporting code](/home/sasha/linux-cve/net/mac80211/cfg.c:2991) |
+## Phase 2: Diff
 
-## Phase 3 — Git history
+- **2.1** One file, `Documentation/netlink/specs/ethtool.yaml`, +1/-0,
+  in the `module-fw-flash-status` definition.
+- **2.2** Before: the entries take implicit values 0..3. After: they are
+  1..4, the same as `include/uapi/linux/ethtool.h:1089-1092`.
+- **2.3** This is a logic/value fix (off by one). It falls in the
+  documentation exception: a machine-readable spec that was wrong.
+- **2.4** It is plainly correct when compared with the uapi enum. The
+  kernel binary does not change, so it has no runtime risk.
 
-| Step | Record: |
-|---|---|
-| 3.1 | The defects have distinct origins. `f5ea9120be2e5` introduced
-the mesh generation and incremented it on a failed deletion in
-**v2.6.32**. `a2db2ed3fb7d3` introduced the proxy counter with a post-
-unlock increment in **v3.19**. `2bdaf386f99c` moved the counters into
-per-interface state. `60854fd94573` put the duplicate mesh insertion and
-failed proxy insertion on paths that advance their counters, and routed
-expiry through the uncounted common deletion helper, in **v4.7**. These
-commits are ancestors of local `HEAD`. |
-| 3.2 | There is no `Fixes` trailer to follow. The provenance above
-comes from line blame, historical diffs, and release-tag ancestry
-checks. |
-| 3.3 | Recent local changes cover RCU list insertion (`b143cc08a3a3d`),
-expiry (`97d85f1e43648`), and mesh path quotas (`a5f35d4b112af`,
-`7325a44474f20`). The relevant RCU insertion change is present locally.
-The candidate was submitted as patch 7 of 10. |
-| 3.4 | `MAINTAINERS` lists author Johannes Berg as the mac80211
-maintainer. His local subsystem history includes the RCU mesh insertion
-change and other mac80211 fixes. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:15661) |
-| 3.5 | No missing prerequisite was found. The entire local file has the
-same Git blob ID as the candidate’s parent. No later change to this file
-appeared between the candidate and the inspected `origin/master`. |
+## Phase 3: Git history
 
-## Phase 4 — Mailing list and testing
+- **3.1** `git blame` shows the uapi enum (`STARTED = 1`) came from
+  46fb3ba95b93d1 (Danielle Ratson, v6.11 cycle). The spec entries came
+  from 0187e602c03c87 ("ynl: add missing pieces to ethtool spec…", v6.14
+  cycle), which left out `value: 1`. The mismatch has existed since
+  v6.14 and is present in this tree.
+- **3.2** No Fixes: tag. The bug was introduced by 0187e602c03c8, which
+  is in this tree.
+- **3.3** In mainline this is a9a98457342a8, patch 6 of a 9-patch v2
+  series (merge 62d7b9186cad0, "netlink: specs: enum alignment fixes").
+  Its siblings fix other enums in other specs, plus `c33-pse-ext-state`
+  in the same file. They are independent, and none is needed for this
+  patch.
+- **3.4** The author regularly contributes YNL/spec work. Netdev
+  maintainers reviewed and applied the patch.
+- **3.5** No dependencies.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the patch by patch ID. `b4 dig -a` found v1
-only. The retrieved thread contains the cover letter and ten patches,
-with no review reply, objection, or stable nomination for patch 7.
-[Original submission](https://patch.msgid.link/20261005224950.373dd5c1e4
-6a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid) |
-| 4.2 | `b4 dig -w` identified `linux-wireless@vger.kernel.org` and
-Johannes Berg’s submission and Intel addresses. The subsystem maintainer
-authored the patch. The thread provides no independent reviewer
-endorsement. |
-| 4.3 | The cover letter attributes the series to private Sashiko
-reports. The patch link leads to the submission. I found no public bug
-report giving an affected-user count, field severity, or reproducer.
-Separately, Syzbot CI records successful KASAN build, boot, and fuzz
-tests of the patched series with `CONFIG_MAC80211_MESH=y`. It does not
-identify a counter-specific test. [Cover letter](https://lore-
-kernel.gnuweeb.org/linux-
-wireless/20261005204950.2303430-12-johannes@sipsolutions.net/) · [CI res
-ults](https://ci.syzbot.org/series/5dd721f7-a757-4f1b-b23d-c244d79a4ec7)
-· [CI configuration](https://ci.syzbot.org/builds/d885a172-aeca-4183-
-8b0d-c5d7869905cb/config) |
-| 4.4 | Patch 2 of the series changed mesh list insertion to
-`hlist_add_head_rcu()`. The local tree contains that change as
-`b143cc08a3a3d`. Patch 7 can be taken independently here. |
-| 4.5 | A stable-archive mirror search for the subject from October 1
-through November 29, 2026 returned no results. A search for both counter
-names found older discussions about embedding the tables. I found no
-stable-specific technical objection or nomination for this fix. |
+## Phase 4: Mailing list
 
-## Phase 5 — Code semantics and reachability
+- **4.1** `b4 dig -a` found v1 as "[PATCH net-next 07/10]" (2026-09-11)
+  and v2 as "[PATCH net-next v2 6/9]" (2026-09-25, the version applied).
+  Jakub reviewed the whole series on v1 and his only request was to drop
+  the netkit patch. Hangbin Liu reviewed v2. No NAKs or concerns.
+- **4.2** The netdev maintainers and the relevant ethtool people were
+  included.
+- **4.3** No bug report. The author found the problem by auditing the
+  spec against uapi.
+- **4.4** The series patches are independent.
+- **4.5** There was no stable discussion. The series went to net-next,
+  not net, so the maintainers did not treat it as urgent.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The four modified functions are `mesh_path_add`, `mpp_path_add`,
-`__mesh_path_del`, and `mesh_path_del`. |
-| 5.2 | `mesh_path_add()` has five call sites in four functions:
-`ieee80211_add_mpath`, `hwmp_route_info_get` (twice),
-`hwmp_rann_frame_process`, and `mesh_nexthop_resolve`. `mpp_path_add()`
-is called by `ieee80211_rx_mesh_data`. `mesh_path_del()` is called by
-`ieee80211_del_mpath` and `ieee80211_build_hdr`. The five direct callers
-of `__mesh_path_del()` are `mesh_path_flush_by_nexthop`,
-`mpp_flush_by_proxy`, `table_flush_by_iface`, `table_path_del`, and
-`mesh_path_tbl_expire`. |
-| 5.3 | The add functions allocate a path, attempt hash insertion, and
-link a newly inserted entry into the list used for dumps. The common
-deletion helper unlinks from the list and hash, marks the path deleted,
-flushes the applicable fast-TX cache entry, and calls
-`mesh_path_free_rcu()`. These are the points where table membership
-actually changes. |
-| 5.4 | There are independent management and traffic paths.
-`NL80211_CMD_NEW_MPATH` reaches `ieee80211_add_mpath()` through
-cfg80211, while unicast mesh TX can reach the same writer through
-`mesh_nexthop_resolve()`. Mesh RX can learn proxy entries, and
-housekeeping expires entries from both tables. For observation,
-`GET_MPATH` and `GET_MPP` dumps look up entries by index and emit
-`pinfo->generation` as `NL80211_ATTR_GENERATION`. Removing an earlier
-entry between dump chunks can shift a later entry past the saved index.
-Without a generation change, userspace can miss that omission. [Indexed
-lookup](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:281) · [Dump
-and netlink encoding](/home/sasha/linux-cve/net/wireless/nl80211.c:9776)
-· [Userspace contract](/home/sasha/linux-
-cve/include/uapi/linux/nl80211.h:2043) |
-| 5.5 | A nearby example follows the same principle: cfg80211 BSS expiry
-holds `bss_lock` and advances `bss_generation` only when an entry was
-unlinked. [BSS expiry](/home/sasha/linux-cve/net/wireless/scan.c:470) |
+## Phase 5: Impact
 
-## Phase 6 — Local applicability
+- **5.1** No C functions change. The consumers are YNL's spec loader and
+  code generator.
+- **5.2 Kernel side.** `net/ethtool/module.c:513` sends the status with
+  `nla_put_u32(…, status)` using the uapi values 1..4. Only the
+  attribute IDs are in `ethtool_netlink_generated.h`; the enum values
+  are not. The kernel build does not use this enum from the spec.
+- **5.3 Python ynl.** `tools/net/ynl/pyynl/lib/ynl.py:918-926`,
+  `_get_enum_or_unknown()`, maps raw values through `entries_by_val`.
+  For a value it doesn't know, it raises `KeyError` unless `--process-
+  unknown` is given.
+- **5.4 C ynl.** `ynl_gen_c.py` `put_enum_to_str()` builds
+  `[entry.value] = "name"` from the spec. As a result,
+  `ethtool_module_fw_flash_status_str(COMPLETED=3)` returns "error", and
+  `ERROR=4` returns NULL.
+- **5.5 Reproduced here.** I loaded the 7.3.6 spec with `SpecFamily`. It
+  gives `{'started': 0, 'in-progress': 1, 'completed': 2, 'error': 3}`,
+  and kernel value 4 maps to None.
+  - Effect: `ynl --family ethtool` monitoring of a module firmware flash
+    shows a successful flash as "error".
+  - Without `--process-unknown`, a real error crashes the tool with
+    `KeyError`.
+- **5.6** The same kind of misalignment exists elsewhere (`c33-pse-ext-
+  state` and others in the series).
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-local file contains the post-unlock increments at lines 728 and 774, the
-unconditional deletion increment at line 953, and the common deletion
-helper with no generation update. [Local path-table
-code](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:687) |
-| 6.2 | **Clean apply.** The local file and upstream parent both resolve
-to blob `0485a979b3c223d8bb10a21dc3d84d7cacb05ec4`. `git apply --check
---verbose` succeeded. I compiled both versions of the translation unit
-with mesh enabled. |
-| 6.3 | The local file history and counter-write search show no
-equivalent repair. The checkout’s current `.config` disables mesh, so
-this configuration does not exercise the bug. The source tree supports
-mesh-enabled builds through `CONFIG_MAC80211_MESH`. [Build
-rule](/home/sasha/linux-cve/net/mac80211/Makefile:47) |
+## Phase 6: This tree
 
-## Phase 7 — Subsystem context
+- **6.1** v7.3.6. The spec has no `value:` on `started` (lines 41-58),
+  and the uapi header has `STARTED = 1`. The bug is present.
+- **6.2** `git apply --check` succeeds; the patch applies cleanly.
+- **6.3** The spec commits after v7.3 here are two devlink spec fixes,
+  one of them carrying Fixes:. That shows 7.3.y already takes spec-only
+  fixes. Nothing here already fixes this enum.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT.** The change affects the mac80211 802.11s path
-tables and their cfg80211 reporting callbacks. Its scope is interfaces
-operating as mesh points. |
-| 7.2 | The subsystem is actively maintained. The most recent 20 local
-`net/mac80211` commits include mesh expiry, insertion, traffic handling,
-and other wireless fixes. Blame establishes that the counter defects
-predate this recent work. |
+## Phase 7: Subsystem
 
-## Phase 8 — Impact and risk
+- **7.1** Networking/ethtool YNL spec and in-tree tooling. Peripheral:
+  it matters to YNL users who flash module firmware.
+- **7.2** The spec is actively maintained.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is administrators and management
-software querying path tables on mac80211 mesh interfaces in mesh-
-enabled kernels. |
-| 8.2 | A missing-destination delete or a duplicate mesh add can produce
-a false generation change without any timing dependency. Expiry and
-flushes can cause missed changes. The snapshot consequence arises when
-membership changes during an indexed dump. Direct path-management and
-query commands require `CAP_NET_ADMIN` in the relevant network
-namespace. Normal mesh traffic and housekeeping can change the tables
-independently of those commands. Field frequency is unknown. [nl80211
-operation flags](/home/sasha/linux-cve/net/wireless/nl80211.c:19942) ·
-[Capability enforcement](/home/sasha/linux-
-cve/net/netlink/genetlink.c:1182) |
-| 8.3 | **MEDIUM.** The verified failure is incorrect management data. A
-consumer can accept an incomplete snapshot or retry a valid one. I found
-no evidence of a crash, packet loss, privilege escalation, or
-forwarding-table corruption caused by these counters. |
-| 8.4 | **Moderate benefit for affected users, low backport risk.** The
-fix restores a documented consistency signal during ordinary mesh
-operations. The implementation adds an integer increment inside existing
-writer critical sections and preserves the operation return values. |
+## Phase 8: Risk and benefit
 
-## Phase 9 — Synthesis
+- **8.1 Who is affected.** Users of the in-tree YNL tools (Python CLI or
+  C library built from this tree) who watch ethtool module firmware
+  flash notifications.
+- **8.2 Trigger.** Every flash notification is decoded wrong. Flashing
+  needs CAP_NET_ADMIN.
+- **8.3 Severity.** Low to medium: a userspace tool shows the wrong
+  status, and an exception on the error status. No kernel crash or data
+  corruption.
+- **8.4 Benefit and risk.** The benefit is small but real: correct
+  status decoding. The risk is essentially none: one YAML line, no
+  kernel object changes, and the new values are the ones the kernel
+  actually sends.
 
-**9.1 Record:** The strongest evidence for backporting is the
-deterministic failure against the exact local source, the documented
-userspace consequence, and the clean application of a single-file fix.
-The limits are the mesh-specific scope, the lockless reader side, and
-the absence of a live local radio test or measured field incidence.
+## Phase 9: Synthesis
 
-**9.2 Record:**
+**For backporting:**
+- The bug is real and I reproduced it in this tree.
+- The fix is obviously correct when checked against the uapi header.
+- It is one line, applies cleanly, and does not change kernel runtime
+  behaviour.
+- The netdev maintainer reviewed it.
+- Spec-only fixes already go into 7.3.y.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Insertion return values and
-deletion lock coverage match the new accounting. All nine focused checks
-passed after the fix. The mesh-enabled translation unit compiled, and
-upstream series CI passed. |
-| Fixes a real user-visible bug | PASS | The local code miscounts failed
-operations and misses actual removals. nl80211 exports that counter to
-userspace. |
-| Important issue | PASS | An incomplete path-table dump can pass the
-documented consistency check. This is a medium-severity correctness
-issue under the local stable rules. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| Small and contained | PASS | One file, four functions, 12 additions
-and 11 deletions. The ordinary three-context-line Git diff is 76 lines
-including headers. |
-| No new feature or API | PASS | The patch corrects the value of an
-existing netlink attribute. |
-| Applies to the local tree | PASS | Exact input blob match, successful
-apply check, and successful mesh-enabled compilation. |
+**Against:**
+- It affects only userspace tooling, not the kernel.
+- It has no Fixes: tag and went through net-next, so the maintainers saw
+  it as low priority.
 
-**9.3 Record:** No exception category applies. This qualifies as a
-runtime correctness fix.
+**Stable rules checklist:**
+1. Correct: PASS (matches the uapi enum; reviewed by the maintainer).
+2. Real bug: PASS (wrong YNL decoding, reproduced).
+3. Important: borderline FAIL (wrong tool output and a Python exception,
+   not a kernel crash), but covered by the documentation/spec exception.
+4. Small: PASS (+1 line).
+5. No new features: PASS.
+6. Applies: PASS (clean).
 
-**9.4 Record:** Take the upstream change as written for v7.3.6. No
-prerequisite or backport adjustment is needed.
+**Exception category:** documentation fix (machine-readable spec) with
+no runtime risk.
+
+**Decision:** The importance is low, but the bug is real and present in
+this tree. The patch carries no risk to the kernel, and spec corrections
+are already accepted into 7.3.y. Benefit outweighs risk.
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
-HEAD`, and the Makefile version fields. Matched the supplied subject
-using a file-scoped upstream search and read the complete commit and
-trailers with `git show`. The initial sandbox launch failed because
-`/tmp` had exhausted its inodes. The checkout checks succeeded on retry.
-|
-| 2 | Inspected `git show --numstat`, the full diff, both hash insertion
-helper contracts, and the lock scope at every deletion call site.
-Confirmed the four functions and the before/after behavior recorded
-above. |
-| 3 | Ran line-range `git blame`, file-scoped history and counter
-searches, historical `git show`, release-boundary and local `git merge-
-base --is-ancestor` checks, and author-scoped subsystem history. Read
-the mac80211 `MAINTAINERS` entry and checked subsequent upstream file
-history. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the matched mail
-thread, cover letter, and archive search results. Direct lore web access
-failed, and one mirror query returned a bot challenge. The retrieved
-`b4` mailbox and alternate mirror queries supplied the thread and dated
-stable search. Read the Syzbot CI result and confirmed mesh was enabled
-in its patched configuration. |
-| 5 | With no semcode tool available, searched local definitions and
-callers and read the cfg80211 operations, traffic paths, housekeeping,
-all five deletion contexts, indexed dump loop, UAPI documentation, and
-BSS expiry comparison. |
-| 6 | Compared Git blob IDs, ran `git apply --check --verbose`, searched
-local file history for equivalent repairs, and compiled the base and
-patched translation units in temporary storage with mesh enabled. The
-target source file remained clean. |
-| 7 | Checked the mac80211 build rule, mesh callback registration,
-interface-type checks, maintainer entry, and latest 20 path-limited
-subsystem commits. |
-| 8 | Checked Generic Netlink permissions and ran a temporary userspace
-harness using the actual add and delete function bodies with mocked
-kernel helpers. The base passed **3/9**. It failed duplicate mesh add,
-duplicate proxy add, proxy insertion error, missing mesh delete,
-internal proxy delete, and internal mesh delete. The patched code passed
-**9/9**. This tested accounting branches; it did not exercise concurrent
-CPUs or live netlink traffic. |
-| 9 | Compared the implementation, scope, tests, and applicability with
-the local stable rules. Live mesh behavior, field incidence, and the
-frequency of concurrent lost increments remain unverified. The
-deterministic accounting failures and the documented dump contract
-support the decision independently. |
+- [Phase 1] Read a9a98457342a8 (found via `git log an/linus-next --grep
+  -- ethtool.yaml`). Tags are as listed above, with no Fixes:, Cc:
+  stable or Reported-by.
+- [Phase 2] `git show --stat`: 1 file, +1 line.
+- [Phase 3] `git blame` of uapi `ethtool.h:1089`: 46fb3ba95b93d1. `git
+  blame` of spec lines 44-49: 0187e602c03c87. `git describe --contains
+  0187e602c03c87`: acpi-6.14-rc1-2, so the 6.14 cycle.
+- [Phase 3] `git log 62d7b9186cad0^1..62d7b9186cad0^2`: 9 independent
+  series patches, none carrying Fixes:.
+- [Phase 4] `b4 dig -c a9a98457342a8 -a`: v1 (2026-09-11) and v2
+  (2026-09-25), v2 applied. Read the v1 cover letter and Jakub's reply:
+  Reviewed-by, no concerns, no stable mention.
+- [Phase 5] `net/ethtool/module.c:513/538-564`: the kernel sends uapi
+  values 1..4. `ethtool_netlink_generated.h` has only the attribute IDs,
+  not the enum values.
+- [Phase 5] Loaded the 7.3.6 spec with
+  `tools/net/ynl/pyynl/lib/nlspec.SpecFamily`: values 0..3, and 4 maps
+  to None. `ynl.py:918-926`: unknown values raise `KeyError` without
+  `process_unknown`.
+- [Phase 5] Read `ynl_gen_c.py:2031-2084`: the C strmap is indexed by
+  spec values, so the generated `_str()` helpers return wrong names or
+  NULL.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` on the
+  patch: clean. `git log v7.3..HEAD -- Documentation/netlink/specs/`:
+  two devlink spec fixes (496a3e469fe0f with Fixes:, d9a8d1dc40a65 as a
+  Stable-dep-of).
+- UNVERIFIED: how many distributions ship the YNL tools or specs built
+  from stable kernel sources.
 
 **YES**
 
- net/mac80211/mesh_pathtbl.c | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ Documentation/netlink/specs/ethtool.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/mac80211/mesh_pathtbl.c b/net/mac80211/mesh_pathtbl.c
-index 0485a979b3c22..dcb0a58e0fa9c 100644
---- a/net/mac80211/mesh_pathtbl.c
-+++ b/net/mac80211/mesh_pathtbl.c
-@@ -711,8 +711,10 @@ struct mesh_path *mesh_path_add(struct ieee80211_sub_if_data *sdata,
- 	mpath = rhashtable_lookup_get_insert_fast(&tbl->rhead,
- 						  &new_mpath->rhash,
- 						  mesh_rht_params);
--	if (!mpath)
-+	if (!mpath) {
- 		hlist_add_head_rcu(&new_mpath->walk_list, &tbl->walk_head);
-+		sdata->u.mesh.mesh_paths_generation++;
-+	}
- 	spin_unlock_bh(&tbl->walk_lock);
- 
- 	if (mpath) {
-@@ -725,7 +727,6 @@ struct mesh_path *mesh_path_add(struct ieee80211_sub_if_data *sdata,
- 		new_mpath = mpath;
- 	}
- 
--	sdata->u.mesh.mesh_paths_generation++;
- 	return new_mpath;
- }
- 
-@@ -760,8 +761,10 @@ int mpp_path_add(struct ieee80211_sub_if_data *sdata,
- 	ret = rhashtable_lookup_insert_fast(&tbl->rhead,
- 					    &new_mpath->rhash,
- 					    mesh_rht_params);
--	if (!ret)
-+	if (!ret) {
- 		hlist_add_head_rcu(&new_mpath->walk_list, &tbl->walk_head);
-+		sdata->u.mesh.mpp_paths_generation++;
-+	}
- 	spin_unlock_bh(&tbl->walk_lock);
- 
- 	if (ret) {
-@@ -771,7 +774,6 @@ int mpp_path_add(struct ieee80211_sub_if_data *sdata,
- 		mesh_fast_tx_flush_addr(sdata, dst);
- 	}
- 
--	sdata->u.mesh.mpp_paths_generation++;
- 	return ret;
- }
- 
-@@ -833,10 +835,13 @@ static void __mesh_path_del(struct mesh_table *tbl, struct mesh_path *mpath)
- 	spin_lock_bh(&mpath->state_lock);
- 	WRITE_ONCE(mpath->flags, mpath->flags | MESH_PATH_DELETED);
- 	spin_unlock_bh(&mpath->state_lock);
--	if (tbl == &mpath->sdata->u.mesh.mpp_paths)
-+	if (tbl == &mpath->sdata->u.mesh.mpp_paths) {
-+		mpath->sdata->u.mesh.mpp_paths_generation++;
- 		mesh_fast_tx_flush_addr(mpath->sdata, mpath->dst);
--	else
-+	} else {
-+		mpath->sdata->u.mesh.mesh_paths_generation++;
- 		mesh_fast_tx_flush_mpath(mpath);
-+	}
- 	mesh_path_free_rcu(tbl, mpath);
- }
- 
-@@ -944,14 +949,10 @@ static int table_path_del(struct mesh_table *tbl,
-  */
- int mesh_path_del(struct ieee80211_sub_if_data *sdata, const u8 *addr)
- {
--	int err;
--
- 	/* flush relevant mpp entries first */
- 	mpp_flush_by_proxy(sdata, addr);
- 
--	err = table_path_del(&sdata->u.mesh.mesh_paths, sdata, addr);
--	sdata->u.mesh.mesh_paths_generation++;
--	return err;
-+	return table_path_del(&sdata->u.mesh.mesh_paths, sdata, addr);
- }
- 
- /**
+diff --git a/Documentation/netlink/specs/ethtool.yaml b/Documentation/netlink/specs/ethtool.yaml
+index 5dd4d1b5d94bb..ba34d853a5f5c 100644
+--- a/Documentation/netlink/specs/ethtool.yaml
++++ b/Documentation/netlink/specs/ethtool.yaml
+@@ -47,6 +47,7 @@ definitions:
+       -
+         name: started
+         doc: The firmware flashing process has started.
++        value: 1
+       -
+         name: in-progress
+         doc: The firmware flashing process is in progress.
 -- 
 2.53.0
 
