@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873899;
-	b=QOyjdmTGCItuCQxamgYaAfxBcXhPlGOc4wyjxXzpEQ8uWpDPfIDn2cPQ4qo3Ya+Z9fa3
-	 Hy45IF3uo0mAqIpcCahgrN6Rk+zDldQi7ptzkTa804RMSlPOuZ4hrFk55syMSeVrYZqPT
-	 Vz/9L0hDulsuYdzwQoWDXnrViAS7brT+9GPJER4NhWwmHUSaB3ijCif4Ew5SxbSrkcahM
-	 tKJuebIy3wrbj//RB1vasSStanqcFwk+cASwOtcwgNlCgLqf60VtMvEKFzgit9uzAlYVj
-	 YH+agj5dqxi87ryP0v6RyVXn9r2xeh2f3eXmphEaH3E17TSNgeXfqF6AiRFHWlApDSg==
+	t=1797873895;
+	b=P1jUJBwj2JN/gkHv1paPOF47r2K2gzZKF0YESdJu0PJ0nAla0ryf4FEnupsP+y7vmlOU
+	 mUMdkB3B8N/jajlPD8AA5QvzYqs7JRtRcmU4c8lVeD6ad0pvAI3UO+tjNc51Hd6vQqDWn
+	 7xTlUgsHkd+pDRcrJfbcZlfCEVPz+fNEZLlZ0/Xzoq+ly4/pFk8MZ+CidkJCnpscrX5Ee
+	 Dm+ozedsVr6G05Srh4WoBsgltBNwCqjfIRL8s1icoTu7VsZp7j/L4R8TtXE/i2v2BV6We
+	 WyjCfJd7JD7XrIFXIFWKfR7xHFCiWZl+4PN65QBPrZ5qp7t/aY2C9kgAEBs72aJYX9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873895;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6ooW73HkM4mtokeGMaJANF5R8t7khHLXqZBsRHSQnZc=;
-	b=PLovCA1zMhsZ+jsL768mGRjEcaNJ3Kyx87yz+3wsjl4mWbZ2ZE1X0T7AemXqBhV/X6Rz
-	 hXUVnxatmUdatKUzKb8DDcr3fIsJDd7RzrnDyCGG7qdDEmquVOJolgeXTb85P9xZ6cPpg
-	 Mei5ATWNVMiXp5PVxF12MaWk3OAMZr2Hhgc4AOy1oGP4oGIe74ZtlWw3FDNbyTJxrb5Tx
-	 fRE3Hb55HEaIvfbG1GLAo4TbkNkw5tPPv5NdMWThWPUxu3+pcgVISJvX2dHZujMdp3gXu
-	 tGliGXGFRPtojF2Oq24E0ZmOx16AQ11Me/62MVU4HUa0/H8jt4I63XPxIMYiXMLpFIg==
+	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
+	b=jHrJkrNavh53SSpjm20h1D8ZX0exy6WZyCU6eoPpyzbha1FS1nTDgBevRbAn1Qbj8sK0
+	 mPUW6r54p7Pl/LyYto6NJkMwbIW/HYyxBv8dw4bFeH/FaRtkspOEieg4Od4ljhvkrJsEU
+	 k2j4FCpHNo6DtBDEXSj6hxPFHgub7zXOMU8okco82njTQIJYHGQ/idW11E09D4tT7+zI3
+	 O2al++wUQ95BpBB4JAq29VxeK4xlHFhJeAR1+eL9Cbt+dpa1OwsVyvHljFh1naNzhBwzQ
+	 uiaVRO188l9WD1/+E2C6RYOe5E8i1e0ZtcsSE55a/pDeTKU5un8Mp40prI3CSxA09aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RStAqoI7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBDA66073B56;
-	Mon, 21 Dec 2026 17:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B9D60C9817;
+	Mon, 21 Dec 2026 17:24:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RStAqoI7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07C1B1F008B3;
-	Mon, 21 Dec 2026 17:24:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B75+ZdD0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F611F000DA;
+	Mon, 21 Dec 2026 17:24:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873899;
-	bh=6ooW73HkM4mtokeGMaJANF5R8t7khHLXqZBsRHSQnZc=;
+	s=k20260515; t=1797873895;
+	bh=dzCpqcClL+1Id3de5oijkXxLd8L77uPDwlxt2Xj5W9Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RStAqoI7lyZqCOSD4wnj/hfb9Oqm0CumjLXEzVjhdpflEP6kPDVtUQAhLNF1riI1d
-	 uwAhW5u9GgLzz5xVQlz8+40QZFdfrAHDvlK7hueHPh66opcZd1AW7TSdVmZIHISQDT
-	 2UdqxHyr/Wu9G4Wjr0dBFXpbXQnBMyK1lwTA+Qb6xmOgjJuloiZtwJplSyPSucV0R7
-	 0wZMijHFt0PgZ13iIZLrb+uWtoXsirjQ/zoXJw4gdL94KT2CI81AXAJCAaZLWme6Jl
-	 L4djluu+NiyRgyEAb3IbyPe9MOLn754XIx73ZJsLJfwU//iCw6G6idGnxaDr+3YT1q
-	 BBk4khMZj3mFQ==
+	b=B75+ZdD0V5tfEeogoXiKTOTFMGpdWCY7tgmybusElsIUvKVaOhlHqvN+lBao/FWar
+	 JlImciOGom3Zo31EwP2qIkjnlyGny93ps5BY7w6FhrR4wNpMRuHdFafYIzwLeYTQdP
+	 ksqj77xopHrQ0VoyQ4RZjNN3LIoSvekZtPDjCUQhPd+cFGY1fPd3oZyLNrMNxpOAVD
+	 NazNWDh0ZQrUR0YHWZ5iMwW9Se6q9rJiKAZePMdcbXali5ukJa7fJZbj8ofXhp8ADU
+	 36sop5aTgoy39ze0jvQuEG7S6mb+78Yos1Oa16xn68WzkO1s/F+cFksy2xUvnuOg4c
+	 cBkn6guAT1MwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Waiman Long <longman@redhat.com>,
-	Guopeng Zhang <zhangguopeng@kylinos.cn>,
-	Tejun Heo <tj@kernel.org>,
+Cc: Xiang Mei <xmei5@asu.edu>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	Miklos Szeredi <mszeredi@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lizefan.x@bytedance.com,
-	hannes@cmpxchg.org,
-	shuah@kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	miklos@szeredi.hu,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/cgroup: Add tests for isolcpus housekeeping check
-Date: Mon, 21 Dec 2026 11:54:55 -0500
-Message-ID: <20261221171316.1184659-380-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] fuse: return -E2BIG for an oversized SETXATTR over io-uring
+Date: Mon, 21 Dec 2026 11:54:53 -0500
+Message-ID: <20261221171316.1184659-378-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,446 +71,293 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Waiman Long <longman@redhat.com>
+From: Xiang Mei <xmei5@asu.edu>
 
-[ Upstream commit 1f14d20bf330c8968f32b2d9eb1df90e47c33ca0 ]
+[ Upstream commit ab38882862f7ca0fec35b1c85a48fb51b0ae9c65 ]
 
-Whenever a partition is enabled or the cpumask of a valid partition
-changes, a housekeeping check will be performed to ensure that the
-change won't violate the imposed housekeeping constraints. One of the
-constraints is that a boot-time isolated CPU will not be used to form
-a non-isolated root partition. This requires the presence of boot-time
-isolated CPUs when a test is run.
+fuse_dev_do_read() returns -E2BIG when a SETXATTR does not fit the
+server's buffer, since the value may legitimately be that large.  The
+io-uring transport fails the copy with -EIO instead.  Map it so both
+transports agree.
 
-The test_cpuset_prs.sh test script is now updated to run a set a
-special housekeeping check tests that will only be run if a suitable
-boot-time isolated CPU is present. This will enable us to detect bugs
-or regressions in the housekeeping checking code though a "isolcpus="
-boot parameter with CPUs beyond CPU 8 must be present.
-
-This patch also includes a minor fix to the REMOTE_TEST_MATRIX to avoid
-test failure when the -v option is used.
-
-Reviewed-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
-Signed-off-by: Waiman Long <longman@redhat.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Assisted-by: Claude:claude-opus-4-8
+Reviewed-by: Joanne Koong <joannelkoong@gmail.com>
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: selftests/cgroup: Add tests for isolcpus housekeeping check
-(upstream 1f14d20bf330c)
+I recommend backporting `ab38882862f7` to the checked-out **Linux
+v7.3.6** tree. A caller setting an extended attribute can receive `EIO`
+solely because the FUSE io-uring payload buffer is too small. The
+conventional FUSE transport reports `E2BIG` for that condition. The
+patch corrects the caller-visible error, its prerequisite is present,
+and it applies without adjustment. The companion fix already handles the
+panic.
 
-**Tree:** v7.3.6 (`git describe HEAD`, Makefile 7.3.6).
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1 Subject.** Record: [selftests/cgroup] [add] adds tests for the
-  cpuset housekeeping check that applies when boot-time isolcpus are
-  present.
-- **1.2 Tags.** Record: Reviewed-by Guopeng Zhang; SoB Waiman Long
-  (cpuset maintainer) and Tejun Heo (cgroup maintainer). There is no
-  Fixes:, Reported-by:, Cc: stable or Link: tag.
-- **1.3 Body.** Record: the patch adds a test matrix
-  (`ISOLCPUS_TEST_MATRIX`) that runs only when a boot isolated CPU above
-  CPU 8 exists. It also carries a "minor fix to the REMOTE_TEST_MATRIX
-  to avoid test failure when the -v option is used". No kernel bug is
-  described.
-- **1.4 Hidden fix?** Record: only partly. The REMOTE_TEST_MATRIX change
-  fixes the test, not the kernel. Everything else is new test coverage.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `fuse`, action `return`. The stated intent is to
+return `-E2BIG` for an oversized SETXATTR sent over io-uring. |
+| 1.2 | `Assisted-by: Claude:claude-opus-4-8` · `Reviewed-by: Joanne
+Koong <joannelkoong@gmail.com>` · `Signed-off-by: Xiang Mei
+<xmei5@asu.edu>` · `Signed-off-by: Miklos Szeredi
+<mszeredi@redhat.com>`. These are all the candidate’s trailers. |
+| 1.3 | The body identifies two transports reporting different errors
+when the server buffer cannot hold a SETXATTR request. It gives no
+affected version, crash trace, or separate bug report. |
+| 1.4 | This is an explicit correctness fix. The error travels back to
+the application that called `setxattr()`. |
 
-### Phase 2: Diff
-- **2.1 Scope.** Record: one file,
-  `tools/testing/selftests/cgroup/test_cpuset_prs.sh`, +98/-22. The
-  changes are:
-  - the BOOT_ISOLCPUS detection
-  - a new `set_cpus()` helper
-  - `run_state_test()`
-  - the new matrix
-  - one REMOTE_TEST_MATRIX entry
-- **2.2 Flow.**
-  - BOOT_ISOLCPUS is now read from `/sys/devices/system/cpu/isolated`
-    instead of `cpuset.cpus.isolated`. The test is skipped if the
-    current isolated set does not match the boot set.
-  - The `I` placeholder in C/X/CX commands and in ECPUS is replaced with
-    the first boot isolated CPU.
-  - `run_state_test` returns early for the isolcpus matrix when no
-    suitable boot isolated CPU exists.
-  - REMOTE entry changes from `C1-4:P1 … p1:4` to `C1-5:P1 … p1:4-5`.
-- **2.3 Mechanism.** Record: test infrastructure plus a correction to
-  one test case. No kernel code changes.
-- **2.4 Quality.** Record: kernel runtime risk is zero. Without
-  `isolcpus=` above CPU 8, the new matrix is skipped. I applied the
-  patch to the local script and `bash -n` passed.
+### Phase 2 — Diff
 
-### Phase 3: Git history
-- **3.1 Blame/base.** Record: the BOOT_ISOLCPUS block it replaces comes
-  from earlier test commits that are in v7.3. The REMOTE entry it edits
-  came from 645c3b7ef1a7e (7.2), which is in this tree.
-- **3.2 Fixes:** Record: none on this patch. The series patches carry
-  `Fixes: 4a74e418881f`, `103b08709e8a` and `11e5f407b64a`. All three
-  are ancestors of HEAD.
-- **3.3 Series context.** Record: this is patch 7/9 of "cgroup/cpuset:
-  Fix various housekeeping check problems" (v4). Patches 1–6 are all
-  already in 7.3.6:
+| Step | Record: |
+|---|---|
+| 2.1 | One hunk in `fs/fuse/dev_uring.c`, inside
+`fuse_uring_args_to_ring()`. Six insertions, zero deletions. Four lines
+explain the change and two implement it. |
+| 2.2 | Previously the function returned the payload-copy error directly
+after `fuse_copy_finish()`. The patch translates `-EIO` to `-E2BIG` when
+the opcode is `FUSE_SETXATTR`. The check runs only after a payload-copy
+failure. |
+| 2.3 | The bug is incorrect error propagation. SETXATTR supplies the
+attribute name and value as ordinary input arguments. When they exhaust
+the destination iterator, `fuse_copy_fill()` receives zero bytes and
+returns `-EIO`. The ring uses an iterator here and does not configure
+pipe buffers. [SETXATTR arguments](/home/sasha/linux-
+cve/fs/fuse/xattr.c:28) · [Copy error](/home/sasha/linux-
+cve/fs/fuse/dev.c:1064) |
+| 2.4 | The opcode, error value, and location of the check bound the
+regression risk. Header-copy and setup errors return at their own sites.
+The change adds no allocation, locking, or buffer arithmetic. [Target
+function](/home/sasha/linux-cve/fs/fuse/dev_uring.c:847) |
 
-  | Upstream | Subject | 7.3.6 commit |
-  |---|---|---|
-  | 46b885416c272 | Fix a missing isolated_cpus update | 84b854a205091 |
-  | 53bbfb33b1f4f | Consolidate isolated_cpus_can_update() |
-  a9ae64cb5d285 |
-  | 9527ff78a413e | Consider all exclusive CPUs | 0272122140c2b |
-  | 2c0a5742fc459 | Housekeeping check before invalid→valid |
-  414e4015da187 |
-  | db27a748a399e | Properly disable partition on failure |
-  5ba729165a9ec |
-  | c0189e75d3b83 | No child root under isolated parent | 8c6412fecad0c
-  |
+### Phase 3 — Git history
 
-  Patches 8/9 (989ca25c10ca8) and 9/9 (4c665c94b86cb) are not in the
-  tree; both build on this patch.
-- **3.4 Author.** Record: Waiman Long is the cpuset maintainer.
-- **3.5 Dependencies.** Record: every kernel fix this matrix exercises
-  is in the tree. Several later upstream follow-ups are also already
-  here (0bce85ff→7e413e7d, 69a75e4f→220c4130, d3873b45→641635cb,
-  10a6f00d→5d1ae77c, a7d89d92→7784be97, ec0254b9→439b2fa8). Later
-  commits depend on this one: 8b89d073a6d99, a Fixes:-tagged
-  housekeeping fix that is not yet in 7.3.y, edits the ISOLCPUS block
-  added here (`-le 8` → `-le 9`). 989ca25c10ca8 extends the same
-  infrastructure.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame traces the ring’s direct `return err` to `c090c8abae4b`,
+present by v6.14-rc1. The **specific `-EIO` on exhaustion** came from
+`10a58bf0107a`, first present in this stable series at v7.3.2. The
+conventional transport’s `-E2BIG` handling traces to `1d3d752b471d` in
+2006. |
+| 3.2 | The candidate has no `Fixes:` trailer. Blame and the parent diff
+independently identify the relevant changes. |
+| 3.3 | The upstream parent, `c1338aae7b40`, changed the empty-iterator
+`BUG_ON` into a return of `-EIO`. Other file history includes copy
+cleanup, buffer pools, and zero-copy support. The candidate is patch 2
+of a two-patch series. |
+| 3.4 | Xiang Mei also authored the companion fix and `fd10f40af314`, a
+FUSE io-uring header-copy change. `MAINTAINERS` lists reviewer Joanne
+Koong and Bernd Schubert for FUSE io-uring, and Miklos Szeredi for FUSE
+core. [Maintainer entries](/home/sasha/linux-cve/MAINTAINERS:10758) |
+| 3.5 | The functional prerequisite is an exhaustion error that the
+candidate can translate. Local commit `10a58bf0107a` supplies it and is
+an ancestor of HEAD. This tree can take the candidate on its own. |
 
-### Phase 4: Mailing list
-- **4.1 Revisions.** Record: `b4 dig -a` found v1 (5 patches), v2 (6),
-  v3 (9) and v4 (9). The committed version is v4 7/9. The v4 cover
-  letter says it adds more test cases and addresses Sashiko and Guopeng
-  feedback.
-- **4.2 Reviewers.** Record: posted to cgroups@vger. Tejun replied
-  "Applied 1-9 to cgroup/for-7.4-fixes". There were no objections.
-- **4.3 Bug report.** Record: none for this patch.
-- **4.4 Series.** Record: as listed in 3.3. This is the test patch for
-  kernel patches 1–6.
-- **4.5 Stable discussion.** Record: the lore search found only the v3
-  and v4 cgroups postings. There was no stable-list discussion and no
-  NAK.
+### Phase 4 — Mailing-list evidence
 
-### Phase 5: Semantic analysis
-- **5.1–5.4** Record: shell functions only (`set_cpus`,
-  `set_ctrl_state`, `run_state_test`). Nothing is reachable from the
-  kernel.
-- **5.2 Kernel semantics the test relies on.** Record:
-  - In this tree, `/sys/devices/system/cpu/isolated` is `possible &
-    ~HK_TYPE_DOMAIN_BOOT` (drivers/base/cpu.c:293).
-  - `isolated_cpus` is seeded from HK_TYPE_DOMAIN_BOOT at init
-    (cpuset.c:4055).
-  - So the new "current == boot" check matches at the start of a clean
-    run.
-- **5.5 Similar patterns.** Record: existing uses of BOOT_ISOLCPUS
-  (lines 855 and 972) get the same value from the new source.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the upstream patch ID to v8 2/2. The separate
+errno patch first appeared in v7. Koong reviewed it and suggested
+explaining why `-EIO` identifies a short payload here. V8 added that
+comment and retained the same two executable lines. Mei reported testing
+v7. Miklos Szeredi confirmed application of the v8 series upstream. [V7
+review](https://lore.kernel.org/fuse-devel/CAJnrk1b=WoRPqKLEex-
+WuTVxjjw95Aj77Azwzv=BeR9VTu4PSA@mail.gmail.com/) · [Author’s test
+report](https://lore.kernel.org/fuse-devel/CAPpSM+TySLViMxRPcN2zjXhcdTou
+wuYYYiQzqqLQEC-W4YZnjw@mail.gmail.com/) · [V8
+thread](https://lore.kernel.org/fuse-
+devel/20260910235110.3922068-2-xmei5@asu.edu/T/) |
+| 4.2 | `b4 dig -w` confirmed that both FUSE io-uring maintainers, the
+FUSE core maintainer, `fuse-devel`, and the stable list received the
+submission. Koong supplied the recorded review. |
+| 4.3 | The candidate has no `Reported-by:` or `Link:` trailer. The
+companion patch credits Weiming Shi and records a crash on the earlier
+exhaustion path. That report establishes that the path was reached. I
+found no separate field report or affected-user count for the errno
+mismatch. [Companion submission](https://lore.kernel.org/fuse-
+devel/20260910235110.3922068-1-xmei5@asu.edu/) |
+| 4.4 | In v6 review, Koong identified a zero-copy read regression in
+the proposed bounds check and recommended separating the panic fix from
+the SETXATTR errno correction. The final series follows that advice. The
+candidate contains no bounds check on reads. [V6
+review](https://lore.kernel.org/fuse-devel/CAJnrk1aXL9QuW+USSbx2La9qgNYU
+8jybqqpoSSRo6wEAAZqxAw@mail.gmail.com/) |
+| 4.5 | The stable-archive subject search returned the v7 submission,
+Koong’s review, and v8. I found no explicit stable nomination or
+objection specific to patch 2 in those messages. The explicit stable
+trailer belongs to patch 1. |
 
-### Phase 6: Local tree
-- **6.1 Code presence.** Record: the test file and all the kernel
-  housekeeping-check code under test (`prstate_housekeeping_conflict()`,
-  PERR_HKEEPING paths) are present.
-- **6.2 Applicability.** Record: `git apply --check` succeeds, with
-  hunks 3–9 at a +28-line offset. The offset comes from extra test lines
-  added by the later fixes already backported.
-- **6.3 Already applied?** Record: no. The local script still has the
-  old `cpuset.cpus.isolated`-based BOOT_ISOLCPUS logic and no
-  `ISOLCPUS_TEST_MATRIX`.
+### Phase 5 — Code semantics
 
-### Phase 7: Subsystem
-- Record: kselftest for cgroup/cpuset. Kernel-side cpuset is core, but
-  this change is test-only. The subsystem is very active, with about 20
-  cpuset backports in 7.3.y.
+| Step | Record: |
+|---|---|
+| 5.1 | `fuse_uring_args_to_ring()` is the sole modified function. |
+| 5.2 | Its sole direct caller is `fuse_uring_copy_to_ring()`, called by
+`fuse_uring_prepare_send()`. Both ring task work and the next-request
+fetch path call `fuse_uring_prepare_send()`. [Send
+preparation](/home/sasha/linux-cve/fs/fuse/dev_uring.c:1051) |
+| 5.3 | The relevant callees are `setup_fuse_copy_state()`,
+`copy_header_to_ring()`, `fuse_copy_args()`, and `fuse_copy_finish()`.
+SETXATTR’s ordinary arguments take the `fuse_copy_one()` path. [Argument
+copy](/home/sasha/linux-cve/fs/fuse/dev.c:1348) |
+| 5.4 | `setxattr()` goes through the VFS xattr handler to
+`fuse_xattr_set()`, `fuse_setxattr()`, and `fuse_simple_request()`. On a
+ring-copy failure, `fuse_uring_req_end()` stores the error in
+`req->out.h.error`. The waiting `fuse_simple_request()` returns that
+field, and `fuse_setxattr()` propagates it. [Request
+completion](/home/sasha/linux-cve/fs/fuse/dev_uring.c:175) · [Return to
+caller](/home/sasha/linux-cve/fs/fuse/dev.c:848) |
+| 5.5 | `fuse_dev_do_read()` is the direct precedent. It completes an
+oversized SETXATTR request with `-E2BIG` and restarts the daemon read.
+The errno belongs to the filesystem operation. [Conventional
+transport](/home/sasha/linux-cve/fs/fuse/dev.c:1612) |
 
-### Phase 8: Impact and risk
-- **8.1 Affected.** Record: people running cgroup selftests on 7.3.y,
-  such as CI and distro QA.
-- **8.2 Trigger.** Record: the new matrix runs only with `isolcpus=`
-  above CPU 8. The REMOTE matrix change applies to every run.
-- **8.3 Severity.** Record: there is no kernel bug. The benefit is
-  regression coverage for six housekeeping fixes that 7.3.y already
-  carries. It also adds the base later backports need: 8b89d073a6d99
-  edits the ISOLCPUS block added here.
-- **8.4 Risk/benefit.** Record: kernel risk is zero. The only test-side
-  risk is the new skip when current and boot isolated CPUs differ, which
-  only happens if earlier runs left partitions behind. The benefit is
-  low to moderate. The ratio is favourable.
+### Phase 6 — Applicability to the checkout
 
-### Phase 9: Synthesis
-**For:**
-- Companion test (7/9) for a series whose six kernel patches are all in
-  7.3.6.
-- Includes a small fix to an existing test case.
-- Applies cleanly and the resulting script passes a syntax check.
-- Zero runtime risk.
-- Needed for clean backports of later selftest hunks (8b89d073a6d99,
-  989ca25c10ca8).
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. Both
+the exhausted-iterator `-EIO` and the unqualified ring error return are
+present. |
+| 6.2 | Clean apply. The local `dev_uring.c` blob is `c6dd420c4034a`,
+exactly the candidate’s preimage. `git apply --check --index` passed.
+The patched translation unit also compiled against this checkout’s
+headers with FUSE io-uring enabled for the object build. |
+| 6.3 | The local companion fix handles iterator exhaustion. Inspection
+of the ring path and a path-limited history search found no equivalent
+SETXATTR errno translation. |
 
-**Against:**
-- Does not fix a kernel bug.
-- Adds tests rather than fixing them.
+### Phase 7 — Subsystem context
 
-**Unresolved:** I did not run the new matrix on a 7.3.6 kernel booted
-with `isolcpus=`.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT**, with impact confined to the FUSE io-uring
+transport. `CONFIG_FUSE_IO_URING` depends on both `FUSE_FS` and
+`IO_URING`, and the connection negotiates use of the transport.
+[Kconfig](/home/sasha/linux-cve/fs/fuse/Kconfig:68) ·
+[Negotiation](/home/sasha/linux-cve/fs/fuse/inode.c:1408) |
+| 7.2 | The subsystem is active. The last 20 local `fs/fuse/` commits
+include November fixes for request handling, folio state, direct reads,
+and copy replies. |
 
-**Stable checklist:**
-1. Correct and reviewed: PASS (Reviewed-by, applied by the maintainer).
-2. Real bug: FAIL for the kernel. It is a test-coverage and test-fix
-   change.
-3. Important: FAIL as a kernel fix. It validates important fixes that
-   are already backported.
-4. Small and contained: PASS (one test script).
-5. No new feature or API: PASS (no kernel change).
-6. Applies: PASS.
+### Phase 8 — Impact and risk
 
-**Exception category:** the usual practice of taking selftest updates
-that go with backported fixes.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users are applications setting extended attributes on a
+FUSE filesystem using io-uring. |
+| 8.2 | The request must pass VFS size and permission checks, and its
+name plus value must exceed the ring payload capacity. A caller with
+ordinary write permission can reach this path for a `user.*` attribute.
+The condition depends on sizes, with no timing race. Field frequency is
+unverified. [Permission check](/home/sasha/linux-cve/fs/xattr.c:159) ·
+[VFS size check](/home/sasha/linux-cve/fs/xattr.c:642) |
+| 8.3 | **LOW severity on v7.3.6.** The operation fails in either case.
+The defect is that applications receive a generic I/O error for a size
+limitation. The verified local failure mode is an incorrect errno. |
+| 8.4 | **Modest benefit, very low risk.** Applications gain the same
+actionable size error under either transport. Two executable lines
+implement that correction on an existing failure path. An isolated test
+of the actual function passed eight cases before and after the change. |
 
-This is the test half of a fix series whose kernel half is already in
-this tree. Taking it keeps 7.3.y's `test_cpuset_prs.sh` in line with the
-backported cpuset housekeeping behaviour and gives the later
-Fixes:-tagged follow-ups the context they need. The risk is nil.
+### Phase 9 — Stable rules and decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** the wrong errno reaches userspace, the conventional
+transport establishes the intended behavior, the prerequisite is
+present, the exact hunk applies, and the code was reviewed and tested.
+**Against:** the affected configuration and failure condition are
+narrow, and the operation already fails safely. **Unresolved:** field
+frequency and an end-to-end run on a patched v7.3.6 mount. |
+| 9.2.1 — Correct and tested | **PASS.** The author reported testing v7.
+V8 has identical executable changes. The patched object compiled
+locally, and the isolated before-and-after test passed. |
+| 9.2.2 — Real user-visible bug | **PASS.** The request completion and
+syscall return paths preserve the incorrect `EIO`. |
+| 9.2.3 — Important issue | **FAIL** under the severe-impact criterion.
+The verified impact is an errno mismatch. The checked-out stable rules
+also admit concrete user-visible bugs below crash severity. [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.2.4 — Small and contained | **PASS.** Six added lines in one
+function, including the four-line comment. |
+| 9.2.5 — No new feature or API | **PASS.** The change restores
+established FUSE error behavior. |
+| 9.2.6 — Applies to this tree | **PASS.** Exact preimage, successful
+apply check, and prerequisite verified in HEAD. |
+| 9.3 | No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies. |
+| 9.4 | Backport to v7.3.6. The established error contract and the
+tightly bounded change justify taking this correction despite its low
+severity. |
 
 ### Verification
-- [Phase 1] Read the upstream message for 1f14d20bf330c (linux-
-  next/master). Tags are Reviewed-by Guopeng Zhang and SoBs from Waiman
-  Long and Tejun Heo. There is no Fixes: or Reported-by:.
-- [Phase 2] Compared the candidate with upstream. Both have 98+/22− and
-  include the "invalidated root partition" cases and the C1-5 REMOTE
-  change.
-- [Phase 3] `git log v7.3..HEAD` on the cpuset files: series patches 1–6
-  are present as 84b854a2, a9ae64cb, 0272122140c2b, 414e4015, 5ba72916
-  and 8c6412fe. 989ca25c10ca8, 4c665c94b86cb, 362212853cd09 and
-  8b89d073a6d99 are absent.
-- [Phase 3] `git merge-base --is-ancestor` shows 4a74e418881f,
-  103b08709e8a and 11e5f407b64a are all in HEAD.
-- [Phase 3] `git show 8b89d073a6d99` shows it edits the
-  BOOT_ISOLCPUS/ISOLCPUS block that this commit introduces.
-- [Phase 3] `git log v7.3..1f14d20bf330c` on cpuset.c: everything
-  housekeeping-related is in 7.3.6. Only cleanups are missing (5a711e2f,
-  85ad3963, 024e82e1, 7dba0775).
-- [Phase 4] `b4 dig -a` found v1 through v4. The applied version is v4
-  7/9.
-- [Phase 4] `b4 mbox` thread (13 messages): Tejun applied 1–9 to
-  cgroup/for-7.4-fixes. No objections and no mention of stable.
-- [Phase 4] `lei q` found only the v3 and v4 cgroups postings, nothing
-  on the stable list.
-- [Phase 5] drivers/base/cpu.c:293 uses HK_TYPE_DOMAIN_BOOT, and
-  cpuset.c:4055 seeds `isolated_cpus` from boot isolcpus. The new
-  boot/current comparison is consistent with this tree.
-- [Phase 6] `git apply --check` on the upstream patch succeeds with a
-  28-line offset. The patched copy of the script passes `bash -n`.
-- UNVERIFIED: I did not run `ISOLCPUS_TEST_MATRIX` or the changed REMOTE
-  entry on a running 7.3.6 kernel. The expected outcomes rest on the
-  matching kernel fixes being present.
+
+- **Phase 1.** Matched the subject in path-limited history and read the
+  full upstream commit with `git show`. Its message and trailers match
+  the supplied candidate.
+- **Phase 2.** Inspected the patch, numstat, surrounding function,
+  iterator handling, and conventional FUSE read path. Confirmed one
+  hunk, six insertions, and the two distinct errno paths.
+- **Phase 3.** Ran targeted blame, inspected the introducing and
+  companion commits, checked ancestry against HEAD and release tags, and
+  searched file and author history with path limits. Confirmed the ring
+  code’s origin, the local prerequisite, and the maintainer roles.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the v6, v7, and v8 mailboxes and compared the executable additions in
+  v7 and v8. Direct web archive views failed, but lore’s mailbox
+  endpoint returned the submissions, review, and stable-list search
+  results. The reporter search yielded no separate errno report.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and source
+  inspection to trace the VFS handler, request queue, both ring-send
+  contexts, copy helpers, completion, and return to the caller.
+- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
+  file blob identity, ancestry, related-fix history, and `git apply
+  --check --index`. Compiled the patched `dev_uring.o` in a temporary
+  directory with this checkout’s headers. The tracked FUSE sources were
+  clean afterward.
+- **Phase 7.** Read `MAINTAINERS`, Kconfig, the FUSE Makefile, transport
+  negotiation, and the latest 20 path-limited subsystem commits.
+- **Phase 8.** Checked VFS permissions, VFS size validation, ring
+  sizing, and error propagation. Compiled and ran the actual before-and-
+  after `fuse_uring_args_to_ring()` with mocked helpers. All eight cases
+  passed in each version, covering the intended translation, other
+  opcodes, other errors, success, and cleanup.
+- **Phase 9.** Compared the findings with the checked-out stable rules.
+  **Unverified:** a mounted-filesystem run on patched v7.3.6 and
+  production incidence. This environment has no `/dev/fuse`, and its
+  existing build configuration disables FUSE.
 
 **YES**
 
- .../selftests/cgroup/test_cpuset_prs.sh       | 120 ++++++++++++++----
- 1 file changed, 98 insertions(+), 22 deletions(-)
+ fs/fuse/dev_uring.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/tools/testing/selftests/cgroup/test_cpuset_prs.sh b/tools/testing/selftests/cgroup/test_cpuset_prs.sh
-index cd29cf740e408..b3522b81d195c 100755
---- a/tools/testing/selftests/cgroup/test_cpuset_prs.sh
-+++ b/tools/testing/selftests/cgroup/test_cpuset_prs.sh
-@@ -86,26 +86,37 @@ echo "" > test/cpuset.cpus
+diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
+index c6dd420c4034a..460776cd69cdc 100644
+--- a/fs/fuse/dev_uring.c
++++ b/fs/fuse/dev_uring.c
+@@ -893,6 +893,12 @@ static int fuse_uring_args_to_ring(struct fuse_req *req,
+ 	fuse_copy_finish(&cs);
+ 	if (err) {
+ 		pr_info_ratelimited("%s fuse_copy_args failed\n", __func__);
++		/*
++		 * fuse-uring does not use pipe buffers, so -EIO here can only
++		 * mean the in-args did not fit ent->payload
++		 */
++		if (err == -EIO && args->opcode == FUSE_SETXATTR)
++			err = -E2BIG;
+ 		return err;
+ 	}
  
- #
- # If isolated CPUs have been reserved at boot time (as shown in
--# cpuset.cpus.isolated), these isolated CPUs should be outside of CPUs 0-8
--# that will be used by this script for testing purpose. If not, some of
--# the tests may fail incorrectly. Wait a bit and retry again just in case
--# these isolated CPUs are leftover from previous run and have just been
--# cleaned up earlier in this script.
-+# /sys/devices/system/cpu/isolated), these isolated CPUs should be outside of
-+# CPUs 0-8 that will be used by this script for testing purpose. If not, some
-+# of the tests may fail incorrectly.
- #
--# These pre-isolated CPUs should stay in an isolated state throughout the
-+# The current set of isolated CPUs (as shown in cpuset.cpus.isolated) should
-+# be the same as the boot value. If not, wait a bit and retry again just in
-+# case these isolated CPUs are leftover from previous run and have just been
-+# cleaned up earlier in this script. If they still don't match, we report an
-+# warning and skip the test.
-+#
-+# These boot isolated CPUs should stay in an isolated state throughout the
- # testing process for now.
- #
--BOOT_ISOLCPUS=$(cat $CGROUP2/cpuset.cpus.isolated)
-+BOOT_ISOLCPUS=$(cat /sys/devices/system/cpu/isolated)
-+CURRENT_ISOLCPUS=$(cat $CGROUP2/cpuset.cpus.isolated)
-+FIRST_ISOLCPUS=
-+TEST_ISOLCPUS=
-+
- [[ -n "$BOOT_ISOLCPUS" ]] && {
-+	FIRST_ISOLCPUS=$(echo $BOOT_ISOLCPUS | sed -e "s/[,-].*//")
-+	echo "Boot isolated CPUs: $BOOT_ISOLCPUS"
-+	[[ $FIRST_ISOLCPUS -le 8 ]] &&
-+		skip_test "Boot isolated CPUs overlap CPUs to be tested"
-+}
-+
-+[[ "$BOOT_ISOLCPUS" != "$CURRENT_ISOLCPUS" ]] && {
- 	sleep 0.5
--	BOOT_ISOLCPUS=$(cat $CGROUP2/cpuset.cpus.isolated)
-+	CURRENT_ISOLCPUS=$(cat $CGROUP2/cpuset.cpus.isolated)
-+	[[ "$BOOT_ISOLCPUS" != "$CURRENT_ISOLCPUS" ]] &&
-+		skip_test "Current isolated CPUs ($CURRENT_ISOLCPUS) don't match boot isolated CPUs!"
- }
--if [[ -n "$BOOT_ISOLCPUS" ]]
--then
--	[[ $(echo $BOOT_ISOLCPUS | sed -e "s/[,-].*//") -le 8 ]] &&
--		skip_test "Pre-isolated CPUs ($BOOT_ISOLCPUS) overlap CPUs to be tested"
--	echo "Pre-isolated CPUs: $BOOT_ISOLCPUS"
--fi
- 
- cleanup()
- {
-@@ -202,7 +213,7 @@ test_add_proc()
- #
- # ECPUs    - effective CPUs of cpusets
- # Pstate   - partition root state
--# ISOLCPUS - isolated CPUs (<icpus>[,<icpus2>])
-+# ISOLCPUS - isolated CPUs (<icpus>[,<icpus2>] or .)
- #
- # Note that if there are 2 fields in ISOLCPUS, the first one is for
- # sched-debug matching which includes offline CPUs and single-CPU partitions
-@@ -490,6 +501,46 @@ TEST_MATRIX=(
- 	"   C0-3     .      .    C4-5   X3-5     .      .      .     1 A1:0-3|B1:4-5"
- )
- 
-+# Test matrix with boot time isolated CPUs present for housekeeping check testing
-+ISOLCPUS_TEST_MATRIX=(
-+	#  old-A1 old-A2 old-A3 old-B1 new-A1 new-A2 new-A3 new-B1 fail ECPUs Pstate ISOLCPUS
-+	#  ------ ------ ------ ------ ------ ------ ------ ------ ---- ----- ------ --------
-+	# A local isolated partition containing boot isolated CPU cannot be
-+	# switched to root partition.
-+	" C1-2,I:P2  .      .      .      P1     .      .      .     0 A1:1-2,I A1:P-1 ."
-+
-+	# A remote isolated partition containing boot isolated CPU cannot be
-+	# switched to root partition.
-+	" X1-2,I CX1-2,I:P2 .      .       .    P1      .      .     0 A2:1-2,I A2:P-1 ."
-+
-+	# A local isolated partition with a boot isolated CPU distributed to a
-+	# child isolated partition also cannot be switched to a root partition.
-+	" C1-3,I:P2 C1,I:P2 .      .      P1     .      .      .     0 A1:1-3,I|A2:1,I A1:P-1|A2:P-2 ."
-+
-+	# A remote isolated partition with a boot isolated CPU distributed to a
-+	# child isolated partition also cannot be switched to a root partition.
-+	" X1-3,I C1-3,I:P2 C1,I:P2 .       .    P1      .      .     0 A2:1-3,I|A3:1,I A2:P-1|A3:P-2 ."
-+
-+	# The cpumask of a local root partition cannot be changed to include a
-+	# boot isolated CPU.
-+	" C1-2:P1    .      .      .     C2,I    .      .      .     0 A1:2,I A1:P-1 ."
-+
-+	# The cpumask of a remote root partition cannot be changed to include a
-+	# boot isolated CPU.
-+	" CX1-2,I  CX1-2:P1 .      .       .   CX2,I    .      .     0 A1:1-2,I|A2:2,I A2:P-1 ."
-+
-+	# Passing an boot isolated CPU down to a child root partition will invalidate it
-+	" C2-3,I:X2-3 CX2-3,I .    .       .    P1      .      .     0 A1:I|A2:2-3 A2:P1 ."
-+	" C2-3,I:X2-3 CX2-3,I:P1 . .     X2-3,I  .      .      .     0 A1:2-3,I|A2:2-3,I A2:P-1 ."
-+
-+	# An invalidated root partition must stay invalid when cpus grows but
-+	# effective xcpus still contains a boot isolated CPU.
-+	" CX1,I:P1   .      .      .     C1,2,I  .      .      .     0 A1:1-2,I|XA1:1,I A1:P-1 ."
-+
-+	# Growing cpus.exclusive must not revive it either
-+	" CX1-2,I:X1,I:P1 . .      .     X1,2,I  .      .      .     0 A1:1-2,I|XA1:1-2,I A1:P-1 ."
-+)
-+
- #
- # Cpuset controller remote partition test matrix.
- #
-@@ -542,8 +593,8 @@ REMOTE_TEST_MATRIX=(
- 							 p1:P1|c11:P1|c12:P-1"
- 	# Narrowing cpuset.cpus to previously sibling-excluded CPUs should
- 	# not return CPUs that were never actually owned.
--	"  C1-4:P1   .   C1-2:P1  C1-3:P2  .       .  \
--	      .      .     .       C3      .       .     p1:4|c11:1-2|c12:3 \
-+	"  C1-5:P1   .   C1-2:P1  C1-3:P2  .       .  \
-+	      .      .     .       C3      .       .     p1:4-5|c11:1-2|c12:3 \
- 							 p1:P1|c11:P1|c12:P2 3"
- 	# Expanding cpuset.cpus to include a previously sibling-excluded CPU
- 	# after the sibling has become a member should correctly request it.
-@@ -592,6 +643,27 @@ write_cpu_online()
- 	pause 0.05
- }
- 
-+#
-+# Set the CPUS variable
-+#  $1 - the passed in cpu parameter
-+#
-+# The special "I" CPU if present is being replaced by the first boot CPU
-+# and assigned to the "CPUS" variable when the TEST_ISOLCPUS flag is set.
-+# If not, the program will exit with an error.
-+#
-+set_cpus()
-+{
-+	local cpus=$1
-+	if [[ $(expr "$cpus" : ".*I") -gt 0 ]]
-+	then
-+		[[ -z "$TEST_ISOLCPUS" ]] &&
-+			skip_test "Special 'I' CPU added to non-isolcpus testing matrix!"
-+		CPUS=$(echo $cpus | sed -e "s/I/$FIRST_ISOLCPUS/")
-+	else
-+		CPUS=$cpus
-+	fi
-+}
-+
- #
- # Set controller state
- #  $1 - cgroup directory
-@@ -626,16 +698,16 @@ set_ctrl_state()
- 		}
- 		case $CMD in
- 		    X*)
--			CPUS=${CMD#?}
-+			set_cpus ${CMD#?}
- 			COMM="echo $CPUS > $XFILE"
- 			eval $COMM $REDIRECT
- 			;;
- 		    CX*)
--			CPUS=${CMD#??}
-+			set_cpus ${CMD#??}
- 			COMM="echo $CPUS > $CFILE; echo $CPUS > $XFILE"
- 			eval $COMM $REDIRECT
- 			;;
--		    C*) CPUS=${CMD#?}
-+		    C*) set_cpus ${CMD#?}
- 			COMM="echo $CPUS > $CFILE"
- 			eval $COMM $REDIRECT
- 			;;
-@@ -1029,8 +1101,11 @@ run_state_test()
- 	I=0
- 	eval CNT="\${#$TEST[@]}"
- 
-+	# Skip isolcpus specific test matrix if FIRST_ISOLCPUS not defined
-+	[[ -n "$TEST_ISOLCPUS" && -z "$FIRST_ISOLCPUS" ]] && return
-+
- 	reset_cgroup_states
--	console_msg "Running state transition test ..."
-+	console_msg "Running state transition test for $TEST ..."
- 
- 	while [[ $I -lt $CNT ]]
- 	do
-@@ -1049,7 +1124,7 @@ run_state_test()
- 		NEW_A3=$7
- 		NEW_B1=$8
- 		RESULT=$9
--		ECPUS=${10}
-+		ECPUS=$(echo ${10} | sed -e "s/I/${FIRST_ISOLCPUS}/g")
- 		STATES=${11}
- 		ICPUS=${12}
- 
-@@ -1335,6 +1410,7 @@ test_inotify()
- trap cleanup 0 2 3 6
- run_state_test TEST_MATRIX
- run_remote_state_test REMOTE_TEST_MATRIX
-+TEST_ISOLCPUS=1 run_state_test ISOLCPUS_TEST_MATRIX
- test_isolated
- test_boot_isolated
- test_inotify
 -- 
 2.53.0
 
