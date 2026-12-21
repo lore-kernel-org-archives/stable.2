@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874595;
-	b=1YihLz2HoykNSN1G+BcuM/ZF8Ks2FjfvL83BxQveUMewElYzxLSe80HkU5ZEUGmprVfz
-	 ijPJY2OOlAQL+QtH8AYRYa3CvbdCjvFALnvyEPINGkxUfBbS262rungNij2Jiq8RNDd+8
-	 +5HBpe6O7Dzh7ZTmcFxoCTOhs5LObPVuA6wHJe/DoN83+BDkS+7AVCOiPmrgnEC2vaWvZ
-	 Jl3cy275i5f14UUdyI9+jL4awJa+sc7kU55D8XEDs4tnS5BByf5THcBfm8QsUz5xjJxxo
-	 NSE0sX+y9AA0gCxvxFCsMpIomEOzbyJuc07UEkECWxS6qSZgBz3IjiVivNbPgwiXyBQ==
+	t=1797874592;
+	b=tYEksW3mlqtmsu+2vbxr1kr+Bv/qiJL5Ygf91sezy7bIp4YLEe7K2p2eb+tJhb0S806t
+	 LXvLcAWe+FXV32wkEfyNz2wUigwCKJA+vnR3MwWljAEMXYADQDlrucCBbVC67VnL4duZB
+	 STr5mu+N9AhsvZ+O+NA+CAsl3Tz2sLfCMBKlarpuDxsUodu6K4jFH5+nHaBuvwidwXsC0
+	 RLTSEN3G2bQrxxIW+t63VOYGZJLVCz3Vve392iRnFafMkBY7QKf23CkH8x9kzt6w4cAGK
+	 XX0tvUbLRypKF6KWq1mnfHDgfiTPeYmi3OLOT5Winz4OgRUeL9qYiUuHvyCU9Kn4utw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874592;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ulBjJCFALRxQNbZNFoZUVJXzsMSZhwfn0ewp3sem8pk=;
-	b=3jeW1JIvdUkiFnwlTu4EKj4UfWXEWPhvUZ/q9gG9bUbHB4tG06lacUVr/osDJiaO53PV
-	 wk3IE7B8PIokH8Ms29GjbRyP/3y0A7QAYRdySQ0uC688V+xFuI9UUBaTQuNCA62exN8IH
-	 9tU9nnYsSBYiT4BCp6lBLhB2gCftK38ZDoDBHqJPBiPYiBCuPPOHfh8H4/lEJ8PgiSuLT
-	 YsMKoi0CtT2Lx7W5ag2GCwEItbDwapDK1DEGC5ZWrR/CEodIWAm9KuD3wAVoAeW80QMMm
-	 cWF/4dlUwoXJz/oWXJFNUj5NSX82x8FDTWSCNs4lM9JJ3OBzuTo8O3fDxZFmGFkmeug==
+	bh=V1/IlntviSGV7e439N8lnyU2EKbraWn8LAGV+Ab/kcA=;
+	b=L7BieDrtcdKqyYQ0qg677V4wfNccJp2AZu2wTrpd0MMqtIHnfRWFbVZPF/+DAl0sJ//P
+	 /pSXNNGw1cMrYBRty4dFWyY/KQxTDpxEKKzQpA4GZ+K2RZW2zIQ9dc7RMTq21Z0PbkzGT
+	 v15CnFKRLQmH9DuKrV9Y22lLyNKJJqQxbbitNF6GGJdcpYNlP1mNRXFTjyJTc+BmIIym3
+	 Qc4z6URFWjYYaDRgZrHkk+WScL3m+mUM5xVnQaj2kRNIq5lfHshFtmcjCNqChTr//YVtn
+	 umGk+mhkbkkjTRrjn52zEcWT9c0RElgo3rlieNwEB/JxpoVQ0yZJxVoSOpY59Jo5enw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ea/9vXKi";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSQpFlWZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5DC46080635;
-	Mon, 21 Dec 2026 17:36:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C1B608061F;
+	Mon, 21 Dec 2026 17:36:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ea/9vXKi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1B561F000D9;
-	Mon, 21 Dec 2026 17:36:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSQpFlWZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2673A1F000D9;
+	Mon, 21 Dec 2026 17:36:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874595;
-	bh=ulBjJCFALRxQNbZNFoZUVJXzsMSZhwfn0ewp3sem8pk=;
+	s=k20260515; t=1797874592;
+	bh=V1/IlntviSGV7e439N8lnyU2EKbraWn8LAGV+Ab/kcA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ea/9vXKi7q5sgDgGXlSva3jR9/YLRJnJuvdOi49c88zbbuW90Gyg8r62ifL4bkV9U
-	 4EFFs4aMyOYCjz2mIdz0gwGjPg9yw6EEckM9vQ6yKma4xOS9uJe9BIfuVvHS2s5fdr
-	 rjllVKFW7rRCcZAm3kzT+Xj2rDaj6h0cDO4qUL6Yc2ro1IsU5X1IHxKYMWhDY1icmn
-	 NAsy0WhgEhaWjAU6RSA78vx79RhCoeIKgd8Pmo2OH1zlewU6gV+CcQhCWfjHf/8nvw
-	 jbM1YBhZd0gY2QB5yC19eT6XLpPqEt5JcHKt9udHGAirNsrnTVzqMiyd3cnvf8fgLF
-	 0s8zmvV078gcQ==
+	b=nSQpFlWZrTFwv+s7ezfX7zRrf1COLHHlQTPify13rf7REeKgL68YVJwhTFRn/ejPg
+	 Z8wDwydIjlUu/ztxcNj/5Q1JV6byu9PYpHxcWyd8oMJLWaHV/Y0LteG3webeoDfb4I
+	 G0K8GJXQyFoSyyKlwdt8Uom70Jna0aknTbOH2ZNAqVg+cR2e/BDVKh2Wh5DvXby6++
+	 mlEbmeItjR2u2UjFN1VSnq0wXz6vxvpC4tDytS3ywYVw0Qg6BTp5vuE+584VXnFSI0
+	 duPAoR3/5/V5yvpsZ4FXTFmchH5XETNrozcfZHCFusVAiPEFToaKAUueRrGe87tC6N
+	 wS+eOFTqPKedw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tianyi Chen <hi@tychen.cc>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Mani Tofigh <mt4022@columbia.edu>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] memblock tests: use physical addresses for region removal
-Date: Mon, 21 Dec 2026 12:01:10 -0500
-Message-ID: <20261221171316.1184659-755-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] sched/wait: add WQ_FLAG_POLL_EXCLUSIVE for user space waiters
+Date: Mon, 21 Dec 2026 12:01:08 -0500
+Message-ID: <20261221171316.1184659-753-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,388 +74,371 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tianyi Chen <hi@tychen.cc>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit 9357596afac61154e7f54048c0add9f1293b9eba ]
+[ Upstream commit 0694c8f58a541d56e3c71a9cacd24155f9463702 ]
 
-With BUILD=32, phys_addr_t remains 64-bit while pointers are 32-bit.
-Casting the address near PHYS_ADDR_MAX to void * truncates it before
-memblock_free() converts it back with __pa(). The reserved region is
-therefore left unchanged and memblock_free_near_max_check() fails.
+An exclusive waiter whose wake function returns a positive return value
+to indicate that it has successfully been woken up stops the wakeup
+walk, on the understanding that it will handle the event.
 
-Use memblock_phys_free() for all synthetic physical ranges in the basic
-API tests. This also removes the integer-to-pointer cast warnings from
-the other removal checks. Retain the checks that freeing past
-PHYS_ADDR_MAX clips the removed region.
+However, user space consumers - like eventpoll or io_uring - want to be
+woken up, and want to avoid the thundering herd issue.  So they used an
+exclusive wait - but without any actual guarantee that they will then
+meaningfully handle the event.
 
-Assisted-by: LLM
-Signed-off-by: Tianyi Chen <hi@tychen.cc>
-Link: https://patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+So the wakeup could be lost, and real waiters would be left pending.
+
+Add a separate flag for these kind of "exclusive poll" cases, which is
+effectively what these user space waiters are.  Only the first such
+entry that accepts a wakeup is woken, as now, but they don't count
+against nr_exclusive and it doesn't stop the walk.
+
+Wake-all (nr_exclusive == 0, including POLLFREE) still calls every entry.
+
+Reported-by: Mani Tofigh <mt4022@columbia.edu>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `9357596afac6` to the checked-out v7.3.6 tree.** I
-reproduced the failure with `BUILD=32`. The original simulator aborted
-in `memblock_free_near_max_check()` at the region-size assertion. With
-this commit alone, the boundary check passed and the runner completed
-all 181 checks. The patch applies cleanly and changes only test code.
+This commit belongs in the 7.3.6 tree. It is the wakeup-walk half of a
+real lost-wakeup hang: an `EPOLLEXCLUSIVE` watcher consumes the only
+exclusive slot and leaves a later `eventfd`/`timerfd` reader asleep
+while the file is readable.
 
-### Phase 1. Commit message
+The checkout is Linux 7.3.6 (`Makefile` `VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`; `git describe` is `v7.3.6-9106-gd1461b6bd0c5b`). Upstream
+`0694c8f58a541d` is not an ancestor of `v7.3.6`. The same bug is in this
+tree.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `memblock tests`, action `use`. The patch
-passes synthetic physical addresses directly to the physical-address
-removal API. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Tianyi Chen
-<hi@tychen.cc>` · `Link:
-https://patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc` ·
-`Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>`. These are
-all the committed trailers. The posted patch also identified the
-introducing commit in a `Fixes:` trailer. [Original submission](https://
-patch.msgid.link/20260923023126.1910311-2-hi@tychen.cc) |
-| 1.3 Body | With `BUILD=32`, the simulator has 32-bit pointers and
-64-bit `phys_addr_t`. Casting the start of a range near `PHYS_ADDR_MAX`
-to `void *` loses its upper bits. The free then misses the reservation,
-leaving 2 MiB where the test expects 1 MiB. The message specifies the
-build configuration and gives no affected release. |
-| 1.4 Hidden fix | The neutral subject understates a reproducible
-assertion failure. The other seven call-site changes also remove
-compiler warnings. |
+## Phase 1: Commit message forensics
 
-### Phase 2. Diff analysis
+**Step 1.1.** Record: [sched/wait] [add] a `WQ_FLAG_POLL_EXCLUSIVE`
+class so userspace poll waiters can be wake-one without consuming a real
+exclusive wakeup.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `tools/testing/memblock/tests/basic_api.c`,
-with 10 insertions and 10 deletions. Eight test calls change. The
-remaining two edits rename the near-maximum test and update its caller.
-|
-| 2.2 Before and after | Each `memblock_free_*_check()` for `simple`,
-`absent`, `overlap_top`, `overlap_bottom`, `within`, `only_region`,
-`near_max`, and `overlap_two` passed its physical base through `void *`.
-Each now passes the same base and size to `memblock_phys_free()`. The
-`near_max` function becomes `memblock_phys_free_near_max_check()`, and
-`memblock_free_checks()` calls the new name. Every reservation and
-assertion is preserved. |
-| 2.3 Mechanism | This is address-width truncation in the test. The
-pointer wrapper uses `__pa(ptr)`, which the simulator defines as a cast
-to `unsigned long`. It cannot recover the discarded bits. Passing
-`phys_addr_t` directly lets `memblock_cap_size()` clip the request at
-`PHYS_ADDR_MAX` and remove the upper 1 MiB of the reservation. [Test
-case](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:2006) · [Pointer
-conversion](/home/sasha/linux-cve/tools/include/linux/mm.h:19) · [Size
-clipping](/home/sasha/linux-cve/mm/memblock.c:190) |
-| 2.4 Quality | The replacement matches the type of the test input and
-preserves the boundary assertions. Regression risk is low. One coverage
-trade-off is that these eight checks now exercise the physical API
-directly and bypass the pointer wrapper. |
+**Step 1.2.** Record: Reported-by: Mani Tofigh. Reviewed-by: Oleg
+Nesterov. Cc: Jens Axboe, Ingo Molnar, Peter Zijlstra, Juri Lelli,
+Vincent Guittot. Signed-off-by: Linus Torvalds. No `Fixes:` tag. The
+submission (not the committed text) is `[PATCH 2/7]` and was sent to
+`stable@vger.kernel.org`.
 
-### Phase 3. Git history
+**Step 1.3.** Record: An exclusive waiter that returns `>0` stops the
+walk, on the promise that it handles the event. `EPOLLEXCLUSIVE` and
+io_uring poll make that promise and then do not consume the event, so
+the wakeup is dropped and real waiters stay pending. Wake-all
+(`nr_exclusive == 0`, including `POLLFREE`) must still call every entry.
+Symptom: tasks left asleep with the event still pending.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `dd45dc071101` introduced the first five casts in v5.18.
-`21a233f68afe` introduced the other three, including the failing
-boundary check, in v6.1. Both commits are ancestors of local `HEAD`. |
-| 3.2 Introducing commit | The committed message has no `Fixes:`
-trailer. The mailed patch names `21a233f68afe`. Its diff confirms it
-added the near-maximum reservation, the pointer cast, and the size
-assertion together. |
-| 3.3 File history | Later changes added tests and changed empty-region
-accounting. The local file still matches the candidate’s parent byte for
-byte. This was patch 1 of 4. |
-| 3.4 Author | Tianyi Chen also authored the related dummy-memory
-conversion fix and low-address allocation tests in upstream history. The
-local `MAINTAINERS` entry names Mike Rapoport as memblock maintainer.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:17030) |
-| 3.5 Prerequisites | `memblock_phys_free(phys_addr_t, phys_addr_t)`
-exists in this checkout. The standalone build and run confirmed that
-none of the three sibling patches is required for this fix. [Local
-declaration](/home/sasha/linux-cve/include/linux/memblock.h:131) |
+**Step 1.4.** Record: This is a bug fix, not a disguised cleanup. The
+new flag is the mechanism that stops poll waiters from ending the walk.
 
-### Phase 4. Mailing-list evidence
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v2 by patch ID. The
-linked v1 changed only the boundary check. Rapoport asked about Clang
-without NUMA and requested cleanup of the GCC 32-bit warnings. Tianyi
-confirmed the Clang result and expanded v2 to all eight synthetic
-ranges. Rapoport acknowledged applying v2 to his upstream tree. The
-retrieved discussion contains no NAK or stable nomination. [v1 review](h
-ttps://lore.kernel.org/r/179007180279.508753.4595268983388589280.b4-
-review@b4) · [v2
-thread](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
-|
-| 4.2 Review participants | `b4 dig -w` identified Tianyi Chen, Mike
-Rapoport, `linux-mm@kvack.org`, and `linux-kernel@vger.kernel.org`.
-Rapoport participated directly in review. |
-| 4.3 Bug report and testing | The author described the failure in the
-submission. The v2 cover letter reports GCC 13.3 and Clang 18.1 testing
-with ASan, UBSan, and `-Werror` across seven configurations. Those
-results cover the **whole series**. The local results below isolate this
-commit. An independent reporter count is unverified. [Author’s test resu
-lts](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc) |
-| 4.4 Series | Patches 2–4 address sign extension in dummy-memory
-registration, conversion in `virt_to_phys()`, and a GCC warning about
-`end_rgn`. They address distinct issues. [Series cover
-letter](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
-|
-| 4.5 Stable discussion | I found no stable-specific discussion in the
-retrieved messages. Direct stable-archive queries returned errors, so a
-separate stable discussion remains unverified and carries no weight in
-the verdict. |
+**Step 2.1.** Record: `include/linux/wait.h` (+1), `kernel/sched/wait.c`
+(+13/−1). Functions: flag definition and `__wake_up_common()`. Single-
+file-pair surgical change.
 
-### Phase 5. Code semantics
+**Step 2.2.** Record:
+- New flag `WQ_FLAG_POLL_EXCLUSIVE` (`0x20`).
+- Before calling a waiter, skip further `WQ_FLAG_POLL_EXCLUSIVE` entries
+  after one has already accepted a non-wake-all wakeup.
+- A positive return from a poll-exclusive waiter sets `poll_woken` only
+  when `nr_exclusive > 0`. It does not decrement `nr_exclusive` and does
+  not `break`.
+- A positive return from a normal exclusive waiter still decrements
+  `nr_exclusive` and stops at zero.
+- `ret < 0` still breaks. `ret == 0` still continues. Wake-all never
+  sets `poll_woken`.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The eight leaf checks and `memblock_free_checks()` are
-the nine functions modified. |
-| 5.2 Callers | Each leaf has one caller, `memblock_free_checks()`. The
-runner reaches it through `main()` → `memblock_basic_checks()` →
-`memblock_free_checks()`. [Runner](/home/sasha/linux-
-cve/tools/testing/memblock/main.c:9) · [Dispatch](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:2105) |
-| 5.3 Callees | The tests reset the region tables, reserve synthetic
-ranges, free a range, and check the resulting entries. The relevant
-allocator path is `memblock_phys_free()` → `memblock_remove_range()` →
-`memblock_isolate_range()` → `memblock_cap_size()`. [Physical free
-implementation](/home/sasha/linux-cve/mm/memblock.c:988) |
-| 5.4 Reachability | Running the userspace simulator executes the
-boundary check during its normal basic API tests. The failure aborts
-that process before it can finish subsequent tests. |
-| 5.5 Similar patterns | The sibling `memblock_remove_*` tests already
-pass physical bases directly, including their own near-maximum test. The
-eight changed calls account for every `memblock_free((void *)...)` in
-`basic_api.c`. [Sibling boundary check](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:1602) |
+**Step 2.3.** Record: Logic/correctness fix in the core wakeup walk.
+Lost wakeups happen because a poll waiter is queued `WQ_FLAG_EXCLUSIVE`
+and its callback returns 1. The new flag keeps “wake only one poller”
+without treating that poller as the consumer of the event.
 
-### Phase 6. Local applicability
+**Step 2.4.** Record: The change is obviously equivalent for every
+waiter that does not set the new bit. `0x20` is free in 7.3.6. Oleg’s
+`wake_up_all()` objection was withdrawn; `nr_exclusive` is a signed
+`int`, and `0` (then negative) already means wake-all. Regression risk
+for current callers is low. The user-visible effect starts only when
+epoll or io_uring sets the flag.
 
-| Step | Record: |
-|---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile enables 64-bit physical addresses and adds
-`-m32` for `BUILD=32`. The defective call is present at line 2029.
-[Build flags](/home/sasha/linux-cve/tools/testing/memblock/Makefile:5) ·
-[Defective call](/home/sasha/linux-
-cve/tools/testing/memblock/tests/basic_api.c:2029) |
-| 6.2 Backport difficulty | Clean application. The local and upstream-
-parent file blobs are both `01e836fba4888`, and `git apply --check`
-succeeded. No adjustment is required. |
-| 6.3 Equivalent fix | The local code still performs the cast, and the
-unmodified v7.3.6 executable reproduced the exact assertion failure. |
+## Phase 3: Git history
 
-### Phase 7. Subsystem context
+**Step 3.1.** Record: `EPOLLEXCLUSIVE` has queued with
+`add_wait_queue_exclusive()` since `df0108c5da561` (2016-01-20), which
+is an ancestor of `v7.3.6`. In 7.3.6, `fs/eventpoll.c` still does that.
+`eventfd_read()` / `timerfd` sleep through
+`wait_event_interruptible_locked_irq()` → `do_wait_intr_irq()`, which
+queues at the tail with `__add_wait_queue_entry_tail()` and does not set
+`WQ_FLAG_EXCLUSIVE`. `eventfd_write()` wakes with
+`wake_up_locked_poll()` → `__wake_up_locked_key(..., nr_exclusive=1)`.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL for runtime impact.** The changed file
-belongs to the userspace test suite for the core early-boot allocator.
-The patch changes no production allocator code. [Simulator
-documentation](/home/sasha/linux-cve/tools/testing/memblock/README:7) |
-| 7.2 Activity | The last 20 local commits touching the simulator
-include build maintenance, new checks, and `9588076ae43d`, a fix for
-stale NUMA reservation tests. The affected casts survived those changes.
-|
+**Step 3.2.** Record: No `Fixes:` tag. The behavior is the original
+exclusive-poll contract, not a recent regression.
 
-### Phase 8. Impact and risk
+**Step 3.3.** Record: On the lore series this is patch 2/7. Patch 1
+(sctp) is a separate bug. Patches 3 and 4 switch epoll and io_uring onto
+the new flag. Patches 5–7 reorder the queue and delete helpers; they are
+not required for this walk change. Upstream bookmark cleanup
+`964d54793da7` (2026-11-26) is not in `v7.3.6` and is not a functional
+dependency: the 7.3.6 loop is the leftover bookmark iteration, and this
+diff still applies onto it.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Developers and CI jobs running the memblock simulator
-with 32-bit pointers and 64-bit physical addresses. |
-| 8.2 Trigger | An ordinary, unprivileged run of the `BUILD=32`
-executable reaches the failing check. It requires no special hardware,
-memory pressure, or timing window. |
-| 8.3 Severity | **MEDIUM for validation.** The original runner exited
-134 on `rgn->size == total_size`. With only the patch applied, check 37
-passed. The patched 32-bit and native runners each passed all 181 checks
-with both `-v` and `-m -v`. |
-| 8.4 Risk and benefit | The benefit is restoring a complete run in a
-supported test configuration and removing eight misleading cast
-warnings. The change has low regression risk because it preserves the
-test inputs and expected results and uses an existing API. |
+**Step 3.4.** Record: Author is Linus. Reviewer is Oleg Nesterov, the
+wait-queue maintainer. Related commits in the same series, authored the
+same minute.
 
-### Phase 9. Stable decision
+**Step 3.5.** Record: No missing prerequisite in 7.3.6. Applies
+standalone. It does not fix the hang until a caller sets the flag. In
+this tree the epoll caller is the separate commit `4de5e46088993`; the
+io_uring caller is not in this branch. `git log v7.3.6..HEAD -S
+WQ_FLAG_POLL_EXCLUSIVE` shows only those two commits.
 
-**9.1 Record:** The exact failure reproduces locally, the patch alone
-corrects it, all assertions remain intact, and the diff applies cleanly.
-The limiting factors are the test-only impact and reduced direct
-coverage of the pointer wrapper. Separate stable-list discussion and the
-number of affected users remain unverified.
+## Phase 4: Mailing list
 
-**9.2 Record:** Applying the requested criteria and the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10):
+**Step 4.1.** Record: https://patch.msgid.link/CAHk-
+=wjbK0xyhwvWP1uNiYR6i-X9MpCn8bnm_akxq0MsrYOL+w@mail.gmail.com — `[PATCH
+2/7]`. Mani’s report, which Linus answered by writing this series: a
+task blocked in `read()` on an eventfd or timerfd can sleep forever
+while the file is readable if an `epoll(EPOLLEXCLUSIVE)` watcher was
+added first. Linus ran the series on his own kernel. Oleg first thought
+`poll_woken = nr_exclusive > 0` broke `wake_up_all()`, then retracted
+that and gave `Reviewed-by:`. No NAK on the landed logic.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Preserves the physical address
-width. Verified by before-and-after execution. |
-| Fixes a real bug affecting users | PASS | The supported 32-bit
-simulator aborts on unmodified v7.3.6. |
-| Important issue | PASS | The false failure prevents the remainder of
-the validation suite from running. Its severity is confined to testing.
-|
-| Small and contained | PASS | One test file, +10/−10, 94 diff lines
-including headers and normal context. |
-| No new feature or API | PASS | Uses the existing
-`memblock_phys_free()` interface. |
-| Applies to this tree | PASS | Identical preimage, clean apply check,
-successful standalone build and execution. |
+**Step 4.2.** Record: To Oleg Nesterov. Cc: the reporter, Jens Axboe,
+Peter Zijlstra, Ingo Molnar, Christian Brauner, linux-fsdevel, linux-
+kernel, and `stable@vger.kernel.org`.
 
-**9.3 Record:** The compiler-warning aspect fits the build-fix
-exception. The reproduced assertion failure gives a separate reason to
-backport.
+**Step 4.3.** Record: One reporter, with a concrete hang
+(eventfd/timerfd readable, reader never woken). Linus treated epoll and
+io_uring as the same bug and said he would rather backport this series
+than add more wait-queue ordering complexity.
 
-**9.4 Record:** Include the commit in v7.3.6 on its own technical merit.
-It restores the boundary test and lets the rest of the suite run,
-without requiring the rest of the upstream series.
+**Step 4.4.** Record: 2/7 is the mechanism. 3/7 and 4/7 are the call
+sites. 5/7–7/7 are queue-order cleanups and are not needed for this
+patch to be correct. The committed diff matches the reviewed patch.
 
-### Verification
+**Step 4.5.** Record: The patch was mailed to `stable@vger.kernel.org`.
+No later objection on that list in the saved thread.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the commit object from `origin/master` and compared its
-subject, body, author, and trailers with the supplied message and the
-mailed patch. |
-| 2 | Compared the preimage and postimage blobs, inspected every changed
-line, and counted the diff. Confirmed eight API substitutions, a private
-function rename, and its caller update. |
-| 3 | Blamed all ten changed lines, inspected `21a233f68afe`, checked
-ancestry against release tags and `HEAD`, and read path-limited file and
-author histories. These establish the introduction releases, surviving
-calls, and related work. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then fetched v1 with
-`b4 mbox -c`. Read both cover letters, the reviewer exchange, the four
-patch descriptions, and the maintainer reply. Direct web and stable-
-scoped archive requests failed. The broader archive search returned the
-relevant LKML threads. |
-| 5 | Traced definitions and callers with source searches. Read the
-simulator types, `__pa()`, assertion macro, test dispatch, allocator
-clipping logic, and sibling removal checks. |
-| 6 | Checked `git describe HEAD`, Makefile version and compiler flags,
-file-blob identity, path-limited history, and `git apply --check`. All
-applicability checks succeeded. |
-| 7 | Read `MAINTAINERS`, the simulator README, and the last 20 local
-commits touching `tools/testing/memblock/`. |
-| 8 | Built isolated local copies with GCC 16.2 and the default
-ASan/UBSan flags. Initial builds encountered missing development files,
-resolved by extracting dependencies into the temporary workspace.
-Confirmed both `BUILD=32` binaries were i386 ELF executables. The
-baseline aborted at line 2032. The patched build removed all eight
-`basic_api.c` cast warnings and passed both runs, as did the patched
-native build. |
-| 9 | Checked the local stable rules and upstream ancestry. Removed the
-temporary review files and verified the reviewed checkout paths were
-clean. |
+## Phase 5: Code paths
+
+**Step 5.1.** Record: `__wake_up_common()`.
+
+**Step 5.2.** Record: Callers in this tree are `__wake_up_common_lock()`
+(normal `__wake_up`), `__wake_up_locked()`, `__wake_up_locked_key()`
+(`nr_exclusive=1`, used by `wake_up_locked_poll()`), and
+`__wake_up_locked_sync_key()` (`nr_exclusive=1`). That is every wait-
+queue wakeup. The new branch runs only for the new flag.
+
+**Step 5.3.** Record: The loop calls each entry’s `func` and, for
+ordinary exclusive waiters, stops after `nr_exclusive` successes.
+`__wake_up_pollfree()` passes `nr_exclusive=0`, so `POLLFREE` still
+invokes every entry.
+
+**Step 5.4.** Record: Reachable from unprivileged `read`/`write` on
+eventfd and timerfd, and from `epoll_wait` on any file those wait on.
+Not a theoretical path.
+
+**Step 5.5.** Record: `io_uring/poll.c` still uses
+`add_wait_queue_exclusive()` when `EPOLLEXCLUSIVE` is set, and
+`io_poll_wake()` returns 1. Same class of bug; the io_uring conversion
+is a different commit and is not in this branch.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: The buggy code is in `v7.3.6`.
+`ep_ptable_queue_proc()` uses `add_wait_queue_exclusive()` for
+`EPOLLEXCLUSIVE`. `ep_poll_callback()` returns 1 for a matched exclusive
+event. `do_wait_intr_irq()` queues the eventfd/timerfd reader at the
+tail. `WQ_FLAG_POLL_EXCLUSIVE` does not exist in `v7.3.6`. The bug dates
+from 2016 and is still present here.
+
+**Step 6.2.** Record: Clean apply. `git apply --check` of
+`367ca6b6606c5` onto the `v7.3.6` copies of `include/linux/wait.h` and
+`kernel/sched/wait.c` succeeded. The bookmark-style
+`list_for_each_entry_safe_from()` loop stays, and the new tests sit
+inside it. No bookmarks are inserted anymore; the leftover walk is just
+iteration.
+
+**Step 6.3.** Record: No earlier fix for this lost wakeup in `v7.3.6`.
+The epoll switch is a later candidate, not something already in the
+release.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `kernel/sched/wait.c` is core wait-queue code.
+Criticality: CORE. The hang shows up through eventfd, timerfd, epoll,
+and pipes/sockets that share a wait queue with an exclusive poller.
+
+**Step 7.2.** Record: Mature code. The exclusive-poll contract has been
+stable since 2016; recent commits on this branch are unrelated cleanups
+(bookmark leftover, `WF_SYNC` comments, hrtimer accessor).
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Anyone who combines `EPOLLEXCLUSIVE` with a
+blocking reader on the same wait queue. eventfd and timerfd are the
+reported cases. Common in networked servers. Not universal, but not an
+obscure driver.
+
+**Step 8.2.** Record: Trigger is deterministic ordering, not a rare
+race: exclusive poller queued ahead of the reader, then a wake-one
+(`nr_exclusive=1`). An unprivileged process can do it with eventfd and
+epoll.
+
+**Step 8.3.** Record: The reader sleeps forever while the counter or
+ticks are already non-zero. Failure mode: hung task / lost wakeup.
+Severity: HIGH.
+
+**Step 8.4.** Record: Benefit is high once epoll (and io_uring) use the
+flag: the reader is woken and only one poller is. Risk of this commit
+alone is very low: about 14 lines, no behavior change until the flag is
+set, and existing exclusive/`ret < 0` behavior is preserved. It is the
+piece those call-site fixes need.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: user-reported permanent sleep; mechanism checked in
+7.3.6 eventfd, timerfd, epoll, and `__wake_up_common`; small and
+reviewed by Oleg; Linus asked for stable; applies cleanly; `POLLFREE`
+stays wake-all; bit `0x20` is free. Against: by itself it does not wake
+anyone, because nothing in 7.3.6 sets the flag yet; the epoll and
+io_uring switches are separate commits, and the io_uring one is not on
+this branch; it was sent as 2/7 next to queue-order cleanups that should
+not be pulled in with it. Unresolved: none that change the verdict.
+Whether the io_uring patch is also selected is a separate decision.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Oleg reviewed the final logic;
+   Linus ran the series; the non-flag path matches the old walk.
+2. Fixes a real bug that affects users? PASS. It is the fix for the
+   reported hang. The call sites are separate commits and cannot work
+   without this flag.
+3. Important issue? PASS. Hung reader with the event already pending.
+   HIGH.
+4. Small and contained? PASS. Two files, +14/−1.
+5. No new features or APIs? PASS. Internal wait-queue flag, not a
+   userspace API.
+6. Can apply to this tree? PASS. Applied cleanly onto the `v7.3.6`
+   files.
+
+**Step 9.3.** Record: Not a device-id, quirk, devicetree, build, or
+documentation exception. It qualifies as a normal bugfix.
+
+**Step 9.4.** Backport it. The 7.3.6 wait queue still lets an
+`EPOLLEXCLUSIVE` entry return 1 and stop a wake-one walk, so an eventfd
+or timerfd reader queued behind it never runs. This patch teaches
+`__wake_up_common()` to wake only one such poller and keep walking. It
+is safe before the epoll and io_uring patches set the flag, and those
+patches are wrong without it. The later “always queue at the tail”
+cleanups are not required.
+
+Verification:
+- [Phase 1] Commit `367ca6b6606c5` / upstream `0694c8f58a541d`; tags
+  match the message above; submission subject is `[PATCH 2/7]` and the
+  mbox `Cc:` includes `stable@vger.kernel.org`.
+- [Phase 2] Diff is +1 flag in `include/linux/wait.h` and the
+  `poll_woken` walk in `__wake_up_common()`. `v7.3.6` flags stop at
+  `WQ_FLAG_PRIORITY 0x10`.
+- [Phase 3] `git merge-base --is-ancestor df0108c5da561 v7.3.6`
+  succeeded. `964d54793da7` (bookmark cleanup) is not an ancestor.
+  `v7.3.6` `ep_ptable_queue_proc()` calls `add_wait_queue_exclusive()`.
+- [Phase 3] `eventfd_read()` and `timerfd` use
+  `wait_event_interruptible_locked_irq()`; `do_wait_intr_irq()` uses
+  `__add_wait_queue_entry_tail()`. `eventfd_write()` uses
+  `wake_up_locked_poll()` → `__wake_up_locked_key()` with
+  `nr_exclusive=1`.
+- [Phase 4] `b4 dig -c 0694c8f58a541d56e3c71a9cacd24155f9463702` found
+  the thread; Oleg’s `wake_up_all` concern and later `Reviewed-by:` are
+  in `/tmp/poll-excl.mbox`. Linus quoted the eventfd/timerfd hang.
+- [Phase 5] `__wake_up_common()` callers are the four sites in
+  `kernel/sched/wait.c`. `__wake_up_pollfree()` passes `nr_exclusive=0`
+  in `v7.3.6` and in the current file. `io_uring/poll.c` still calls
+  `add_wait_queue_exclusive()` and `io_poll_wake()` returns 1.
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  Upstream and the local commit are not ancestors of `v7.3.6`. `git
+  apply --check` of this commit onto the `v7.3.6` wait files succeeded;
+  the resulting loop keeps `list_for_each_entry_safe_from()` and adds
+  `poll_woken`.
+- [Phase 6] `git log v7.3.6..HEAD -S WQ_FLAG_POLL_EXCLUSIVE` lists only
+  this commit and `4de5e46088993` (eventpoll).
+- [Phase 8] Failure mode verified from the 7.3.6 queue order and wake-
+  one path: exclusive poller first, reader at the tail, walk stops,
+  reader stays asleep. Severity HIGH.
+- UNVERIFIED: No later mainline follow-up that rewrites `poll_woken` was
+  searched outside this branch and the lore thread. The landed patch
+  matches the acked version.
 
 **YES**
 
- tools/testing/memblock/tests/basic_api.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ include/linux/wait.h |  1 +
+ kernel/sched/wait.c  | 14 +++++++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/memblock/tests/basic_api.c b/tools/testing/memblock/tests/basic_api.c
-index 01e836fba4888..47bcdcc115a50 100644
---- a/tools/testing/memblock/tests/basic_api.c
-+++ b/tools/testing/memblock/tests/basic_api.c
-@@ -1730,7 +1730,7 @@ static int memblock_free_simple_check(void)
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
- 	memblock_reserve(r2.base, r2.size);
--	memblock_free((void *)r1.base, r1.size);
-+	memblock_phys_free(r1.base, r1.size);
+diff --git a/include/linux/wait.h b/include/linux/wait.h
+index 7e215330199cf..b5920435f166a 100644
+--- a/include/linux/wait.h
++++ b/include/linux/wait.h
+@@ -21,6 +21,7 @@ int default_wake_function(struct wait_queue_entry *wq_entry, unsigned mode, int
+ #define WQ_FLAG_CUSTOM		0x04
+ #define WQ_FLAG_DONE		0x08
+ #define WQ_FLAG_PRIORITY	0x10
++#define WQ_FLAG_POLL_EXCLUSIVE	0x20
  
- 	ASSERT_EQ(rgn->base, r2.base);
- 	ASSERT_EQ(rgn->size, r2.size);
-@@ -1778,7 +1778,7 @@ static int memblock_free_absent_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
- 
- 	ASSERT_EQ(rgn->base, r1.base);
- 	ASSERT_EQ(rgn->size, r1.size);
-@@ -1832,7 +1832,7 @@ static int memblock_free_overlap_top_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
- 
- 	ASSERT_EQ(rgn->base, r2.base + r2.size);
- 	ASSERT_EQ(rgn->size, total_size);
-@@ -1881,7 +1881,7 @@ static int memblock_free_overlap_bottom_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
- 
- 	ASSERT_EQ(rgn->base, r1.base);
- 	ASSERT_EQ(rgn->size, total_size);
-@@ -1938,7 +1938,7 @@ static int memblock_free_within_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
- 
- 	ASSERT_EQ(rgn1->base, r1.base);
- 	ASSERT_EQ(rgn1->size, r1_size);
-@@ -1976,7 +1976,7 @@ static int memblock_free_only_region_check(void)
- 
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r1.base, r1.size);
-+	memblock_phys_free(r1.base, r1.size);
- 
- 	ASSERT_EQ(rgn->base, 0);
- 	ASSERT_EQ(rgn->size, 0);
-@@ -2003,7 +2003,7 @@ static int memblock_free_only_region_check(void)
-  * Expect the total size of reserved memory to be updated and the counter to
-  * not be updated.
-  */
--static int memblock_free_near_max_check(void)
-+static int memblock_phys_free_near_max_check(void)
+ /*
+  * A single wait-queue entry structure:
+diff --git a/kernel/sched/wait.c b/kernel/sched/wait.c
+index 477e4bf9c01e1..cb9de053fdb1b 100644
+--- a/kernel/sched/wait.c
++++ b/kernel/sched/wait.c
+@@ -86,6 +86,11 @@ EXPORT_SYMBOL(remove_wait_queue);
+  * may be at the head of the list, and can consume the event without any other
+  * tasks being woken if it's also an exclusive task.
+  *
++ * An exclusive waiter that returns >0 promises to handle the event. Pollers
++ * (EPOLLEXCLUSIVE) can't promise that, since userspace may never consume it.
++ * They use WQ_FLAG_POLL_EXCLUSIVE instead: only one of them is woken, but they
++ * never count against nr_exclusive or stop the walk.
++ *
+  * There are circumstances in which we can try to wake a task which has already
+  * started to run but is not in state TASK_RUNNING. try_to_wake_up() returns
+  * zero in this (rare) case, and we handle it by continuing to scan the queue.
+@@ -94,6 +99,7 @@ static int __wake_up_common(struct wait_queue_head *wq_head, unsigned int mode,
+ 			int nr_exclusive, int wake_flags, void *key)
  {
- 	struct memblock_region *rgn;
- 	phys_addr_t total_size;
-@@ -2026,7 +2026,7 @@ static int memblock_free_near_max_check(void)
+ 	wait_queue_entry_t *curr, *next;
++	bool poll_woken = false;
  
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
--	memblock_free((void *)r2.base, r2.size);
-+	memblock_phys_free(r2.base, r2.size);
+ 	lockdep_assert_held(&wq_head->lock);
  
- 	ASSERT_EQ(rgn->base, r1.base);
- 	ASSERT_EQ(rgn->size, total_size);
-@@ -2086,7 +2086,7 @@ static int memblock_free_overlap_two_check(void)
- 	reset_memblock_regions();
- 	memblock_reserve(r1.base, r1.size);
- 	memblock_reserve(r2.base, r2.size);
--	memblock_free((void *)r3.base, r3.size);
-+	memblock_phys_free(r3.base, r3.size);
+@@ -106,10 +112,16 @@ static int __wake_up_common(struct wait_queue_head *wq_head, unsigned int mode,
+ 		unsigned flags = curr->flags;
+ 		int ret;
  
- 	ASSERT_EQ(rgn1->base, r1.base);
- 	ASSERT_EQ(rgn1->size, new_r1_size);
-@@ -2114,7 +2114,7 @@ static int memblock_free_checks(void)
- 	memblock_free_overlap_bottom_check();
- 	memblock_free_within_check();
- 	memblock_free_only_region_check();
--	memblock_free_near_max_check();
-+	memblock_phys_free_near_max_check();
- 	memblock_free_overlap_two_check();
++		if ((flags & WQ_FLAG_POLL_EXCLUSIVE) && poll_woken)
++			continue;
+ 		ret = curr->func(curr, mode, wake_flags, key);
+ 		if (ret < 0)
+ 			break;
+-		if (ret && (flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive)
++		if (!ret)
++			continue;
++		if (flags & WQ_FLAG_POLL_EXCLUSIVE)
++			poll_woken = nr_exclusive > 0;
++		else if ((flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive)
+ 			break;
+ 	}
  
- 	prefix_pop();
 -- 
 2.53.0
 
