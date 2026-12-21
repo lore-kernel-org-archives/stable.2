@@ -1,61 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873931;
-	b=uHpTxoVmF/PHidqHCS0dsSJBJMiyZjFgV/SespxYjT/OKvQkeyHceiRSRGMgDMaG8e9N
-	 pQ7ewsxWWCKxIBu0KMG71JIqHm8VUA/4l7dH1ftPxWEk9n77Q0HXRXblD87N7fvxJj9kn
-	 GEAsyrUfPdSZHsiQUJaBCptEUddbiaBAgygG5YylScX1MYwAf3msDJO8rZ1dUfuB2qWjm
-	 Pp1ha3UdekeCF2NnlXBMtYW+62klxpcNVkRSD27LovHUF0eeccGWCdhiGOtpPpkUy7rjg
-	 27er1+5fFodTnC1M27aQUlYRw7TvkZX5DZmY761vd9CjYTL9LlZAa2nd8gxYRyFMRVA==
+	t=1797873935;
+	b=sFaLCN5mEOFoq8DzU7K/HupRtGkZD2G1BeWJ2GcTm8FU6/gdt+Q2CthdpilMk8vV4kJ0
+	 lhggr9IMYJvl2eaQVd9sxuZkZ73EGSVlcFlD4P9At+Ofo37yJhoTO6U0HW5dP+e7fVc66
+	 VwiPzFV0u8KdcjKUrLd4IGfhhX9VY3NKCtofTXARinwyMsYJ/Ctwgs80nV63YfBD3o3jo
+	 /xb+96rWA7LcX7CBdFg3lgSdzKmSHEYWHvA2Suxgbxcjhtq/IyFsN0LhCj3x043hdmiNi
+	 6DmS/rUY126GYmSXawH6AToSSngKl/6DLTKqtSOgVo8xRYj2k5rjP7siTbf2yLl8ytw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873935;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=fczHjONlKNsHczIB2PlKx33K1AOMWTRwdz44YS0abgU=;
-	b=iZT+G8/xsyPUjO/c+Pk3RA9aOWkFUDW6bDwLaRVvGIPR/Ipaq2yP3l70HIhCBXGmAtHC
-	 TOZU7rLnpL4WA/yl8tyKPDfk//sfAtvijGI9fUNWSjhmbZ1MtSqL7qMTViahffiZx1gAo
-	 LPPpFScI0gef1Zu6F5eqWUQm7LRQDQat+pHMQxhqsrntk/GFrt47FGeq8tl4kRybG2wqs
-	 6wkvufbpdO9pJjazG4gZDj8vxgnc73d7EE22SfrSU67PBJmI1/uWKYeQrCQqz5EXNwESf
-	 DJQ3JapDFHMpQ/dUB6kDT+oaOp9phY7yKZ2/3/oUBkuIsJCe+OXgoQQZ2pGXdB+n3HQ==
+	bh=Afg3XkCFo0pc32Wr846KxRyv5G23uKTN8HeqmHysyY4=;
+	b=NyAtilrdfukIRGXjkYsDlXC5zM0nxLf1BU4vqcUv82OSDVWWR48eNJBxxx10ZU36E+4U
+	 C289IuEIw0laN9FLGFIx25xa0B1qyoXUIzkybgvcJePjMd/fg7hURvAmPxT0XgtxjOZsO
+	 xUpWfBZKv/If0aumHvUPsq6KBoGkTzQLKIbNrd0PRMiRBOpq9YbTbe+NdelB0QEyjz0PL
+	 UioMO6y+e+JkHcsfxIaw/oyjdrgyJYmktJuMSCyZ++7OcNAorxMYmpx7Rzs2rOrr4Q24D
+	 LcZTGGKFmDPD6ecOlk2Rn5pFd4HlZR1sSq0dm0d2kz2iaoosu4/2aw+TqY566xotNkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0ZVB+ht;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3TtYnXx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F68606AB06;
-	Mon, 21 Dec 2026 17:25:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 335D6608A22A;
+	Mon, 21 Dec 2026 17:25:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E0ZVB+ht
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 788A41F000DB;
-	Mon, 21 Dec 2026 17:25:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T3TtYnXx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67FF11F000D9;
+	Mon, 21 Dec 2026 17:25:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873931;
-	bh=fczHjONlKNsHczIB2PlKx33K1AOMWTRwdz44YS0abgU=;
+	s=k20260515; t=1797873935;
+	bh=Afg3XkCFo0pc32Wr846KxRyv5G23uKTN8HeqmHysyY4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E0ZVB+htsyejryeBEgLi+L4oDneovk5T5vvNxUcD6kHlKPvmSUr/tPS0PTsEDzEiB
-	 pRlUlkde/LAQb6HLKcAbFrG2uwuiz6th0UE/IqnX+4OcdzVR1rRL9D8pWS4THThYVb
-	 Vl0kho0hK0h+CAWDxWBi4fkzWcBPSKmsTpbBs5Xdab+ivpBziOjdgygMsW6F4OwLd7
-	 cXCz0fES2AFKxcyBTIu0xXtsQuyoOtK2eeVFWU0wwug6Nxs4aWmJovsMrzXdSiuBBo
-	 AqLjqxYAxEsf9KT61TDIh5eoScfEYkDfjYh2gn4dleXWJkJ0/xALNqXrRY+b46kZWf
-	 G9yxe4BVQOGdg==
+	b=T3TtYnXxoiSSp1Jy2pgdqf4WZsC+LEAU+5xBI1NZ7QnIeA8B3W7aWB24/XBcjgZMp
+	 ZxKZ4DGVzGR9IGQuGzUgLhKU9uLX0TpwQMY3PTBdFq/baAV692En4pUUgVtluK+3FW
+	 nLrytz/7SvgBvlVBA3LD+0jNSyEKFr/1ONgsw4f716jjjFmkVZvxK0xKrTG0raA6oM
+	 nSl2IXmWHmlqc+lYa7JVzdV1RqoJAWuIL04X9FDwJur9pHkHoM/0+2uY0kIemA/YHt
+	 sX35MepCSK/XN+j1Gw6wjqRyzBcrwZkMpag9U8ih5QmPkuEjsqrIqUTwwZYawg0aYr
+	 yLtJNL6Pj/Myw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Martin George <martinus.gpy@gmail.com>,
-	Martin George <marting@netapp.com>,
-	Laurence Oberman <loberman@redhat.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	axboe@fb.com,
-	sagi@grimberg.me,
-	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] nvme-fabrics: bound keep_alive_tmo to avoid overflow
-Date: Mon, 21 Dec 2026 11:55:10 -0500
-Message-ID: <20261221171316.1184659-395-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] samples/fprobe: Use trace_printk() and trace_dump_stack()
+Date: Mon, 21 Dec 2026 11:55:12 -0500
+Message-ID: <20261221171316.1184659-397-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,291 +67,378 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Martin George <martinus.gpy@gmail.com>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-[ Upstream commit 95312acf502748e63623069380c39fe5f055d245 ]
+[ Upstream commit df87101f816083ad5da559f8be8eac1cee94e38f ]
 
-keep_alive_tmo (kato) is only checked for being negative, yet it is sent
-to the controller as "kato * 1000" ms and used as "kato * HZ" jiffies for
-the keep-alive timer; a large value overflows both.
+Fprobe entry and exit callbacks execute in atomic context with
+preemption disabled under ftrace recursion protection. Calling
+printk() directly inside handlers can lead to deadlocks if console
+or scheduler locks are already held by the probed or interrupted context.
 
-Reject values above INT_MAX / 1000 so the millisecond form "kato * 1000"
-stays within 32 bits. kato is unsigned, so the "kato * HZ" jiffies form
-cannot wrap even on architectures where HZ exceeds 1000 (e.g. alpha).
-This mirrors the target, which caps kato via NVMET_MAX_KATO.
+Drop the use_trace module parameter and always use trace_printk()
+for handler logging. In addition, replace stack_trace_print() (which
+uses printk()) with trace_dump_stack(0) to output backtraces safely
+to the ftrace buffer. Also update the module header comment to
+reference /sys/kernel/tracing/trace.
 
-Signed-off-by: Martin George <marting@netapp.com>
-Reviewed-by: Laurence Oberman <loberman@redhat.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Additionally, update CONFIG_SAMPLE_FPROBE in samples/Kconfig to
+depend on EVENT_TRACING so that the tracing subsystem is enabled
+when building the sample.
+
+Link: https://lore.kernel.org/all/179360347512.115681.7201999490892291449.stgit@devnote2/
+
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The keep-alive option overflow is present in this 7.3.6 tree and the
-one-line bound fixes it. A too-large `keep_alive_tmo` is multiplied in
-32-bit arithmetic, so the controller and the host timer can disagree and
-the NVMe-oF connection is dropped.
-
-## Phase 1: Commit message forensics
-
-**1.1 Subject.** Subsystem `nvme-fabrics`. Action: bound. Intent: reject
-`keep_alive_tmo` values that overflow when converted to milliseconds and
-jiffies.
-
-**1.2 Tags.**
-- Signed-off-by: Martin George `<marting@netapp.com>` (author)
-- Reviewed-by: Laurence Oberman `<loberman@redhat.com>`
-- Reviewed-by: Christoph Hellwig `<hch@lst.de>` (NVMe maintainer)
-- Signed-off-by: Keith Busch `<kbusch@kernel.org>` (applied the patch)
-- No `Fixes:`, no `Cc: stable`, no `Reported-by`, no syzbot. That
-  absence is expected for this review.
-- The `[ Upstream commit 95312acf5027... ]` marker and Sasha Levin's
-  sign-off are pipeline preparation and are ignored.
-
-**1.3 Body.** `keep_alive_tmo` (kato), in seconds, is only rejected when
-negative. It is then sent as `kato * 1000` milliseconds and used as
-`kato * HZ` jiffies. A large value wraps both. The patch rejects values
-above `INT_MAX / 1000`. It states that kato is unsigned, so `kato * HZ`
-still fits on architectures where `HZ` exceeds 1000 (alpha), and that
-this matches the target cap `NVMET_MAX_KATO`.
-
-**1.4 Hidden fix?** No disguise. The subject and body describe an
-integer overflow.
-
-## Phase 2: Diff analysis
-
-**2.1 Inventory.** One file, `drivers/nvme/host/fabrics.c`, in
-`nvmf_parse_options()`, `NVMF_OPT_KATO`. One condition changes. Scope:
-single-file surgical fix.
-
-**2.2 Behavior.** Before: `token < 0` returns `-EINVAL`; any other `int`
-from `match_int` is stored in `opts->kato`. After: `token > INT_MAX /
-1000` (2,147,483 seconds, about 24.8 days) also returns `-EINVAL`. The
-normal connect path and the zero-timeout debug warning are unchanged.
-
-**2.3 Mechanism.** Logic / integer-overflow validation.
-- `token` is an `int`. `match_int()` accepts only `[INT_MIN, INT_MAX]`.
-- `opts->kato` and `ctrl->kato` are `unsigned int`.
-- `cmd->connect.kato = cpu_to_le32(ctrl->kato * 1000)` is a 32-bit
-  unsigned multiply into a `__le32`. It wraps when `kato > UINT_MAX /
-  1000` (4,294,967). Example: `keep_alive_tmo=4294968` sends **704 ms**
-  instead of about 49.7 days.
-- `unsigned long delay = ctrl->kato * HZ / 2` and `rq->timeout =
-  ctrl->kato * HZ` also multiply in 32 bits before the result widens.
-  With the default `HZ` of 250, that wrap starts at `kato > 17,179,869`.
-- On that default, values from 4,294,968 through 17,179,869 wrap the
-  value sent to the controller and do not wrap the host timer. The
-  controller waits 704 ms (or another wrapped interval); the host waits
-  on the order of days. The controller then drops the connection.
-- `INT_MAX / 1000` is tighter than the unsigned overflow point. `2147483
-  * 1000 = 2,147,483,000`, which fits in a signed 32-bit and an unsigned
-  32-bit. `2147483 * 1200` (largest `HZ` in this tree, alpha) is
-  2,576,979,600, which still fits in `unsigned int`. The commit's
-  arithmetic claim holds on this tree.
-
-**2.4 Quality.** The change is obviously correct and limited to the
-parse of one option. Regression risk is limited to connect strings that
-already asked for a keep-alive longer than about 24.8 days; those values
-are either already wrapping or far outside normal use. Default kato
-remains `NVME_DEFAULT_KATO` (5). No API or structure change.
-
-## Phase 3: Git history
-
-**3.1 Origin.** The negative-only check is from `038bd4cb6766c` ("nvme:
-add keep-alive support", 2016-07-05). That commit is an ancestor of
-`v7.3.6`.
-
-**3.2 Fixes tag.** None. The introducing commit is the 2016 keep-alive
-support above.
-
-**3.3 Related history.** This is patch 2/3 of "bound reconnect_delay,
-kato and fast_io_fail_tmo". Each patch bounds a different option. This
-hunk's context is the existing `if (token < 0)` block, which `v7.3.6`
-still has, so it does not need the other two patches.
-
-**3.4 Author.** Martin George (NetApp). Reviewed by Christoph Hellwig
-and Laurence Oberman; applied by Keith Busch to `nvme-7.4` as
-`95312acf5027`.
-
-**3.5 Dependencies.** None for this hunk. `INT_MAX` is already visible
-in this file through `nvme.h` → `blk-mq.h` → `blkdev.h` (that header
-uses `INT_MAX`). The target cap `NVMET_MAX_KATO` is already in `v7.3.6`
-via `884b47ced96c0`, which was itself marked for stable. The related
-host fixes `4a5aeebf1a00` (admin/io timeout) and `f92fe8dea19c`
-(reconnect_delay sysfs) are not in `v7.3.6` and are not required here.
-
-## Phase 4: Mailing list
-
-**4.1 Thread.**
-https://patch.msgid.link/20261113165002.12536-3-marting@netapp.com —
-`[PATCH v2 2/3]`. v1's changelog claimed `1000 >= HZ`; Laurence Oberman
-flagged that, and v2 only reworded the message. The committed diff is
-v2. Christoph replied "Looks good" with `Reviewed-by`. No NAKs. Nobody
-added `Cc: stable` in review.
-
-**4.2 Recipients.** `linux-nvme@lists.infradead.org`, Christoph Hellwig,
-Keith Busch, Sagi Grimberg, Laurence Oberman.
-
-**4.3 Bug report.** No separate bug tracker or syzbot report. The
-failure mode is from code analysis, and the same class is already fixed
-on the target in this tree.
-
-**4.4 Series.** Patches 1/3 and 3/3 bound `reconnect_delay` and
-`fast_io_fail_tmo`. They are independent. Keith applied all three to
-`nvme-7.4`.
-
-**4.5 Stable list.** No stable-list discussion of this patch turned up.
-The target-side counterpart in this tree does carry `Cc:
-stable@vger.kernel.org`.
-
-## Phase 5: Call chain
-
-**5.1 Functions.** `nvmf_parse_options()` only.
-
-**5.2 Callers.** Static function, called only from `nvmf_create_ctrl()`,
-called only from `nvmf_dev_write()` (`/dev/nvme-fabrics` write). The
-stored value is copied into `ctrl->kato` by the tcp, rdma, and fc
-connect paths.
-
-**5.3 Callees.** `match_int()`; later `nvmf_connect_cmd_prep()` and
-`nvme_keep_alive_work()` / `nvme_keep_alive_work_period()`.
-
-**5.4 Reachability.** Root write of a connect string. `nvmf_misc` sets
-no mode, and devtmpfs creates the node `0600` root:root. Not reachable
-by an unprivileged user under the kernel default.
-
-**5.5 Similar patterns.** The target already rejects an overflowing KATO
-(`NVMET_MAX_KATO`). There is no kato sysfs store; `kato` is show-only. A
-later Set Features passthrough can still assign `ctrl->kato` in
-`nvme_update_keep_alive()` without this check. That is a separate entry
-point and does not block this fix.
-
-## Phase 6: This tree
-
-**6.1 Bug present.** `git describe HEAD` is
-`v7.3.6-9106-gd1461b6bd0c5b`; Makefile is 7.3.6. At tag `v7.3.6` the
-check is still only `if (token < 0)`, and both multiply sites exist
-(`fabrics.c` connect command, `core.c` keep-alive timer). Upstream
-`95312acf5027` is not an ancestor of `v7.3.6`.
-
-**6.2 Apply.** The `v7.3.6` context matches the patch. Clean apply, no
-rework.
-
-**6.3 Already fixed here?** Not in `v7.3.6`. No other host-side bound on
-this option.
-
-## Phase 7: Subsystem
-
-NVMe over Fabrics host, `drivers/nvme/host/`. Important for systems that
-use NVMe-oF for storage, not a universal core path. The fabrics parser
-has been in the tree since 2016 and is still actively fixed.
-
-## Phase 8: Impact and risk
-
-**Who.** Operators of NVMe-oF (tcp, rdma, fc) who pass `keep_alive_tmo`.
-Config is `CONFIG_NVME_FABRICS` and a fabrics transport.
-
-**Trigger.** A connect string with `keep_alive_tmo` above 2,147,483
-seconds. The kernel default when the option is omitted is 5 seconds.
-Only root can write the device node.
-
-**Failure.** Wrong keep-alive contract. On the common `HZ=250` build, a
-value such as 4,294,968 seconds programs the controller for a sub-second
-timeout while the host timer stays on a multi-day interval. The
-controller drops the host. In-flight I/O on that controller fails. This
-is not a memory-safety crash. Severity is high for that storage path,
-and the trigger is an extreme timeout.
-
-**Risk/benefit.** Benefit: stop a wrapped KATO from silently killing an
-NVMe-oF session, consistent with the target fix already in this tree.
-Risk: very low (one comparison; only timeouts past about 24.8 days start
-failing connect with `-EINVAL`).
-
-## Phase 9: Decision
-
-**For backporting.** Real 32-bit overflow of a connect option; host and
-controller timers diverge; NVMe-oF I/O dies; one-line check; maintainer
-reviewed; bug present since 2016 and still in 7.3.6; applies as-is; same
-class as the stable target fix already in this tree.
-
-**Against.** No crash or CVE; only root, and only a timeout of many
-days; no `Cc: stable` and no user report for this specific option. The
-bound also rejects some values (about 25 to 49 days) whose unsigned
-`kato * 1000` still fits in 32 bits. Those timeouts are not realistic
-keep-alives, and the product still fits in signed 32-bit as the
-changelog requires.
-
-**Stable checklist.**
-1. Obviously correct and tested? **PASS** — one comparison, reviewed by
-   Hellwig and Oberman, applied by Busch. v2 changed only the changelog.
-2. Fixes a real bug that affects users? **PASS** — wrapped KATO on the
-   connect command and a wrapped host timer.
-3. Important? **PASS** — wrong keep-alive causes the controller to drop
-   the NVMe-oF connection and fail I/O. Trigger is uncommon; outcome is
-   serious for storage.
-4. Small and contained? **PASS** — one condition in one function.
-5. No new features or APIs? **PASS** — rejects values the protocol and
-   the timer math cannot represent.
-6. Applies to this tree? **PASS** — `v7.3.6` has the old check and the
-   multiply sites; no prerequisite missing.
-
-Not a device-id, quirk, DT, build, or documentation exception. It
-qualifies as an overflow fix.
+**Backport `df87101f8160` to the local v7.3.6 tree.** Both fprobe sample
+callbacks can enter the synchronous legacy-console printk path while a
+probed or interrupted context holds a lock needed for printing. Even
+`use_trace=1` leaves that path reachable because the default stack dump
+calls `stack_trace_print()`. The fix redirects both messages and stacks
+to the trace buffer. It applies cleanly and passed a build and isolated
+callback test on v7.3.6.
 
 ## Verification
 
-- [Phase 1] Commit message of upstream `95312acf5027` and the prepared
-  commit match the overflow description; tags recorded; pipeline SOB and
-  upstream marker ignored.
-- [Phase 2] `v7.3.6` `fabrics.c` has `if (token < 0)` only; `token` is
-  `int`; `opts->kato` and `ctrl->kato` are `unsigned int`; `match_int()`
-  rejects values outside `int` via `simple_strtol`.
-- [Phase 2] Multiply sites on `v7.3.6`: `fabrics.c`
-  `cpu_to_le32(ctrl->kato * 1000)`; `core.c` `ctrl->kato * HZ / 2` and
-  `rq->timeout = ctrl->kato * HZ`.
-- [Phase 2] `4294968 * 1000` wraps to 704 in 32 bits; with `HZ=250` that
-  product does not wrap. `INT_MAX/1000 * 1200` still fits in `unsigned
-  int`.
-- [Phase 2] `kernel/Kconfig.hz` defaults to 250; alpha `HZ` goes up to
-  1200; generic max is 1000.
-- [Phase 3] `038bd4cb6766c` is an ancestor of `v7.3.6`. `884b47ced96c0`
-  (`NVMET_MAX_KATO`, `Cc: stable`) is an ancestor. `4a5aeebf1a00` and
-  `f92fe8dea19c` are not.
-- [Phase 4] `b4 dig -c 95312acf5027` found v2 2/3; `b4 dig -a` showed
-  v1→v2 changelog-only change; `b4 dig -w` listed the NVMe maintainers;
-  mbox shows Hellwig and Oberman `Reviewed-by` and Keith Busch applying
-  it. No NAK.
-- [Phase 4] Stable-list search did not find this patch. UNVERIFIED: no
-  distro udev rule was checked; the kernel node itself is created
-  `0600`.
-- [Phase 5] `nvmf_parse_options` has one caller, `nvmf_create_ctrl`,
-  reached from `nvmf_dev_write`. No kato sysfs store.
-- [Phase 6] `git describe` → `v7.3.6-9106-gd1461b6bd0c5b`; Makefile
-  `7.3.6`. Upstream commit is not an ancestor of `v7.3.6`. The pre-fix
-  check is in the tag.
-- [Phase 8] devtmpfs sets mode `0600` when `miscdevice.mode` is 0;
-  `nvmf_misc` does not set `mode`.
+### Phase 1 — Commit message
+
+- **1.1 Record:** The subsystem is `samples/fprobe`, the verb is “Use,”
+  and the stated intent is to make callback logging safe by using
+  `trace_printk()` and `trace_dump_stack()`.
+- **1.2 Record:** `git show` found exactly two trailers. `Signed-off-by`
+  is `Masami Hiramatsu (Google) <mhiramat@kernel.org>`. `Link` points to
+  the original submission. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. [Original sub
+  mission](https://lore.kernel.org/all/179360347512.115681.7201999490892
+  291449.stgit@devnote2/)
+- **1.3 Record:** The author describes a possible deadlock when a
+  callback invokes printk while a console or scheduler lock is already
+  held. The message supplies the mechanism and the proposed fix. It
+  gives no affected version, stack trace, or observed fprobe hang.
+- **1.4 Record:** The body identifies a locking bug behind the logging
+  change. Reading the old code confirmed a second route to printk
+  through stack dumping, independent of the message-output setting.
+
+### Phase 2 — Diff
+
+- **2.1 Record:** `git show --numstat` reported `samples/Kconfig`
+  **+1/−1** and `samples/fprobe/fprobe_example.c` **+10/−39**, totaling
+  **+11/−40**. The patch modifies `sample_entry_handler()` and
+  `sample_exit_handler()` and deletes `show_backtrace()`. Its scope is
+  one sample module and its build option.
+- **2.2 Record:** The Kconfig hunk adds `EVENT_TRACING` to
+  `SAMPLE_FPROBE`. The header comment corrects the documentation and
+  output location. The include hunk adds the tracing header and removes
+  the old stack-depth constant. The entry-handler hunk removes
+  `use_trace` and the stack helper, makes event logging unconditional
+  through `trace_printk()`, and calls `trace_dump_stack(0)` when
+  `stackdump` is set. The exit-handler hunk makes the corresponding
+  changes on return.
+- **2.3 Record:** This fixes a lock-context error on the normal probe-
+  hit path. The local `stack_trace_print()` calls `printk()` once per
+  saved frame. With synchronous legacy printing enabled,
+  `vprintk_emit()` can call `console_trylock_spinning()` and
+  `console_unlock()`. The replacement helpers record trace-buffer events
+  without making that console-flush call. [v7.3.6 printk implementation]
+  (https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree
+  /kernel/printk/printk.c?h=v7.3.6#n2463)
+- **2.4 Record:** The fix covers both callbacks and both kinds of
+  output. The compatibility cost is specific: users who read probe hits
+  from the kernel log must read tracefs, and scripts referring to the
+  removed `use_trace` parameter need adjustment. The diff preserves
+  `stackdump`, hit counting, and the entry handler’s return value.
+
+### Phase 3 — Git history
+
+- **3.1 Record:** `git blame`, the introducing diff, and tag ancestry
+  identify `6ee64cc3020b` as the origin of both callback `pr_info()`
+  calls and the printk-based stack dump. It first appeared in v5.18.
+  Commit `c88dbbcd88c2` later added `use_trace`, defaulting to false.
+  Both commits are ancestors of the local target.
+- **3.2 Record:** There is no `Fixes` target to follow. The introducing
+  commit was verified directly from blame and its diff.
+- **3.3 Record:** Path-limited history shows later callback-signature
+  updates, including `46bc08238856` and `762abbc0d09f`. The local
+  sample’s C file is byte-for-byte identical to the candidate’s parent
+  version. The candidate is patch 2 of a three-patch series.
+- **3.4 Record:** `MAINTAINERS` lists Hiramatsu as a tracing and ftrace
+  maintainer. Author-filtered history shows that he introduced the
+  sample, added `use_trace`, and contributed subsequent fprobe fixes.
+- **3.5 Record:** The preceding commit, `07038c33e791`, changes the
+  kprobe samples and their separate Kconfig entry. The following
+  documentation commit, `76a224e04a72`, supplies no code dependency. The
+  local headers, exported helpers, and standalone build confirm that
+  neither sibling is required.
+
+### Phase 4 — Mailing-list evidence
+
+- **4.1 Record:** `b4 dig -c df87101f8160` matched the patch by exact
+  patch ID. `-a` found one revision, v1. The saved 11-message thread
+  contains a substantive qualification: Steven Rostedt questioned
+  whether printk still posed this risk, and John Ogness confirmed that
+  it does when a legacy console is registered. Petr Mladek questioned
+  how broadly to recommend `trace_printk()` and said he would not block
+  the series. Rostedt described the ring buffer’s recursion protection.
+  The thread contains no formal NAK or stable nomination. [Ogness’s expl
+  anation](https://lore.kernel.org/all/871p9251ve.fsf@jogness.linutronix
+  .de/) · [Mladek’s
+  review](https://lore.kernel.org/all/aunBcxXXNhXDd-U5@pathway.suse.cz/)
+  · [Rostedt’s reply](https://lore.kernel.org/all/20261103090901.0b5957e
+  9@gandalf.local.home/)
+- **4.2 Record:** `b4 dig -w` confirmed that Rostedt and the `linux-
+  kernel`, `linux-trace-kernel`, and `linux-doc` lists received the
+  patch. The substantive review was on the cover-letter thread. No
+  independent test was reported there.
+- **4.3 Record:** `b4 mbox` recovered Tiezhu Yang’s 2023 report. One
+  reporter observed a hang in the **kprobe** sample. The cover letter
+  identifies it as related. It does not establish an observed failure in
+  the fprobe sample or an affected-user count for this tree. [Original
+  bug report](https://lore.kernel.org/all/d179086d-78d8-d0e3-e113-
+  9072cffa55f4@loongson.cn/)
+- **4.4 Record:** The cover letter and Git diffs agree on the series
+  order: kprobe sample fix, fprobe sample fix, then documentation. Each
+  addresses a separate deliverable. [Series cover letter](https://lore.k
+  ernel.org/all/179360345418.115681.193455787480210412.stgit@devnote2/)
+- **4.5 Record:** Separate stable-list discussion is **unverified**.
+  Direct archive requests returned HTTP 403, including a retry, and b4’s
+  stable-list searches returned HTTP 503. Web search found no
+  independent stable discussion. These results carry no weight in the
+  verdict.
+
+### Phase 5 — Code semantics
+
+- **5.1 Record:** Hunk inspection identified the two sample callbacks
+  and their shared stack helper. Semcode was unavailable, so I traced
+  the functions using targeted source searches.
+- **5.2 Record:** `fprobe_init()` installs both callbacks. For this
+  sample, function-graph dispatch calls `fprobe_fgraph_entry()`, which
+  invokes the registered entry handler through `__fprobe_handler()`.
+  `fprobe_return()` invokes the registered exit handler. Both graph
+  dispatch paths take the ftrace recursion guard, which disables
+  preemption. [v7.3.6 fprobe dispatch](https://git.kernel.org/pub/scm/li
+  nux/kernel/git/stable/linux.git/tree/kernel/trace/fprobe.c?h=v7.3.6#n5
+  59) · [Function-graph dispatch](https://git.kernel.org/pub/scm/linux/k
+  ernel/git/stable/linux.git/tree/kernel/trace/fgraph.c?h=v7.3.6#n659)
+- **5.3 Record:** Before the fix, either callback could reach printk
+  directly through `pr_info()` or indirectly through `show_backtrace()`.
+  After the fix, object disassembly shows both callbacks call
+  `__trace_bprintk` and conditionally call `trace_dump_stack`. The local
+  implementations record `TRACE_BPRINT` and stack events in the tracing
+  buffer.
+- **5.4 Record:** The default probed symbol is `kernel_clone`. The local
+  `fork`, `clone`, and `clone3` implementations call it, so ordinary
+  process creation can execute the callbacks after the module is loaded.
+  This establishes callback reachability. A deadlock additionally
+  requires a conflicting lock context.
+- **5.5 Record:** Targeted searches found the same callback-level
+  `pr_info()` pattern in the local kprobe and kretprobe samples. Patch 1
+  addresses those independently.
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** At the start of review, `git describe HEAD` returned
+  **v7.3.6**, SHA **`1a0388846138`**, and the Makefile independently
+  reported 7.3.6. The shared checkout moved during review, so I pinned
+  the decisive source, ancestry, application, and build checks to that
+  original commit. Its sample contains both vulnerable output paths.
+- **6.2 Record:** `git apply --check` and actual application of the
+  normal upstream diff succeeded on an isolated copy of the pinned
+  source. The patched C file’s blob matched upstream exactly. The
+  **20-line-context diff in the question** fails only because it
+  includes patch 1’s neighboring `SAMPLE_KPROBES` line. The upstream
+  commit applies without any code adjustment. Local Kconfig also shows
+  that fprobe’s function-tracing dependencies already bring in
+  `EVENT_TRACING`.
+- **6.3 Record:** Path-limited history found the older `use_trace`
+  change. Direct inspection confirmed it still leaves stack dumping on
+  printk. There is no equivalent complete fix in the pinned source.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **PERIPHERAL** for exposure. The modified runtime code
+  belongs to an optional tracing sample module. The lock it can
+  encounter belongs to kernel infrastructure.
+- **7.2 Record:** The last 20 path-limited fprobe changes show active
+  core maintenance, including registration, RCU, and function-graph
+  fixes. The sample’s own history shows its last C changes before this
+  candidate were callback-signature updates.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Exposure is configuration- and module-specific. The
+  sample must be built and loaded. The local module-loading path checks
+  `CAP_SYS_MODULE`.
+- **8.2 Record:** Once an administrator loads the sample, an
+  unprivileged process can hit the default probe through process
+  creation. The hazardous case requires synchronous legacy-console
+  printing and an overlapping lock dependency. The code and review
+  establish that possibility. Its frequency and an unprivileged trigger
+  for the deadlock itself are unverified.
+- **8.3 Record:** **CRITICAL when triggered**: a kernel deadlock can
+  hang the system. The local printk flushing logic and the printk review
+  support this assessment. No live fprobe deadlock was reproduced in
+  this investigation.
+- **8.4 Record:** The benefit is substantial for users of the affected
+  sample, with narrow overall exposure. Regression risk is low and
+  concentrated in the documented output destination and removed
+  parameter. Preventing a kernel hang outweighs that compatibility cost.
+
+### Phase 9 — Stable decision
+
+- **9.1 Record:** Evidence for backporting includes the reachable local
+  printk paths, the printk reviewer’s confirmation of the legacy-console
+  condition, clean application, and focused testing. The costs are the
+  changed output destination and removed parameter. The unverified items
+  are live-kernel behavior under lock contention, incident frequency,
+  and separate stable-list discussion.
+- **9.2 Record:** I checked the local stable rules and tested an x86-64
+  configuration with `CONFIG_FPROBE=y`, `CONFIG_EVENT_TRACING=y`, and
+  `CONFIG_SAMPLE_FPROBE=m`. After supplying the scheduler headers needed
+  by the isolated build, Kbuild compiled `fprobe_example.o`. A userspace
+  harness exercised the compiled callbacks with stand-ins for the trace
+  helpers. It verified entry and exit logging, two stack calls with
+  `stackdump` enabled, zero with it disabled, the hit count, and the
+  entry return value. The harness required kernel-compatible calling
+  conventions. Its result covers callback behavior only. [Local
+  release’s stable rules](https://git.kernel.org/pub/scm/linux/kernel/gi
+  t/stable/linux.git/tree/Documentation/process/stable-kernel-
+  rules.rst?h=v7.3.6)
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Source review, successful object
+build, disassembly, and isolated callback test |
+| Fixes a real user-affecting bug | PASS | Both local callbacks can
+enter synchronous legacy-console printing |
+| Important issue | PASS | Conflicting locks can hang the kernel |
+| Small and contained | PASS | +11/−40 across one sample and its Kconfig
+entry |
+| No new feature or API | PASS | Uses existing tracing helpers and
+removes one sample parameter |
+| Applies to the local tree | PASS | Normal upstream diff applied
+cleanly to the pinned v7.3.6 source |
+
+- **9.3 Record:** No exception category is needed. The Kconfig and
+  comment edits accompany the runtime deadlock fix.
+- **9.4 Record:** Backport the upstream commit unchanged to the reviewed
+  v7.3.6 tree.
 
 **YES**
 
- drivers/nvme/host/fabrics.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ samples/Kconfig                 |  2 +-
+ samples/fprobe/fprobe_example.c | 49 +++++++--------------------------
+ 2 files changed, 11 insertions(+), 40 deletions(-)
 
-diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
-index 9d611f922ecb0..c55a5933804b8 100644
---- a/drivers/nvme/host/fabrics.c
-+++ b/drivers/nvme/host/fabrics.c
-@@ -837,7 +837,7 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
- 				goto out;
- 			}
+diff --git a/samples/Kconfig b/samples/Kconfig
+index a75e8e78330da..347eaceb158e2 100644
+--- a/samples/Kconfig
++++ b/samples/Kconfig
+@@ -88,7 +88,7 @@ config SAMPLE_HW_BREAKPOINT
  
--			if (token < 0) {
-+			if (token < 0 || token > INT_MAX / 1000) {
- 				pr_err("Invalid keep_alive_tmo %d\n", token);
- 				ret = -EINVAL;
- 				goto out;
+ config SAMPLE_FPROBE
+ 	tristate "Build fprobe examples -- loadable modules only"
+-	depends on FPROBE && m
++	depends on FPROBE && EVENT_TRACING && m
+ 	help
+ 	  This builds a fprobe example module. This module has an option 'symbol'.
+ 	  You can specify a probed symbol or symbols separated with ','.
+diff --git a/samples/fprobe/fprobe_example.c b/samples/fprobe/fprobe_example.c
+index bfe98ce826f3a..3b94839b3199a 100644
+--- a/samples/fprobe/fprobe_example.c
++++ b/samples/fprobe/fprobe_example.c
+@@ -1,12 +1,12 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Here's a sample kernel module showing the use of fprobe to dump a
+- * stack trace and selected registers when kernel_clone() is called.
++ * stack trace and function entry/exit when kernel_clone() is called.
+  *
+- * For more information on theory of operation of kprobes, see
+- * Documentation/trace/kprobes.rst
++ * For more information on theory of operation of fprobe, see
++ * Documentation/trace/fprobe.rst
+  *
+- * You will see the trace data in /var/log/messages and on the console
++ * You will see the trace data in /sys/kernel/tracing/trace
+  * whenever kernel_clone() is invoked to create a new process.
+  */
+ 
+@@ -15,10 +15,9 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/fprobe.h>
+-#include <linux/sched/debug.h>
+ #include <linux/slab.h>
++#include <linux/trace_printk.h>
+ 
+-#define BACKTRACE_DEPTH 16
+ #define MAX_SYMBOL_LEN 4096
+ static struct fprobe sample_probe;
+ static unsigned long nhit;
+@@ -35,34 +34,14 @@ static bool stackdump = true;
+ module_param(stackdump, bool, 0644);
+ MODULE_PARM_DESC(stackdump, "Enable stackdump.");
+ 
+-static bool use_trace = false;
+-module_param(use_trace, bool, 0644);
+-MODULE_PARM_DESC(use_trace, "Use trace_printk instead of printk. This is only for debugging.");
+-
+-static void show_backtrace(void)
+-{
+-	unsigned long stacks[BACKTRACE_DEPTH];
+-	unsigned int len;
+-
+-	len = stack_trace_save(stacks, BACKTRACE_DEPTH, 2);
+-	stack_trace_print(stacks, len, 24);
+-}
+-
+ static int sample_entry_handler(struct fprobe *fp, unsigned long ip,
+ 				unsigned long ret_ip,
+ 				struct ftrace_regs *fregs, void *data)
+ {
+-	if (use_trace)
+-		/*
+-		 * This is just an example, no kernel code should call
+-		 * trace_printk() except when actively debugging.
+-		 */
+-		trace_printk("Enter <%pS> ip = 0x%p\n", (void *)ip, (void *)ip);
+-	else
+-		pr_info("Enter <%pS> ip = 0x%p\n", (void *)ip, (void *)ip);
++	trace_printk("Enter <%pS> ip = 0x%p\n", (void *)ip, (void *)ip);
+ 	nhit++;
+ 	if (stackdump)
+-		show_backtrace();
++		trace_dump_stack(0);
+ 	return 0;
+ }
+ 
+@@ -72,19 +51,11 @@ static void sample_exit_handler(struct fprobe *fp, unsigned long ip,
+ {
+ 	unsigned long rip = ret_ip;
+ 
+-	if (use_trace)
+-		/*
+-		 * This is just an example, no kernel code should call
+-		 * trace_printk() except when actively debugging.
+-		 */
+-		trace_printk("Return from <%pS> ip = 0x%p to rip = 0x%p (%pS)\n",
+-			(void *)ip, (void *)ip, (void *)rip, (void *)rip);
+-	else
+-		pr_info("Return from <%pS> ip = 0x%p to rip = 0x%p (%pS)\n",
+-			(void *)ip, (void *)ip, (void *)rip, (void *)rip);
++	trace_printk("Return from <%pS> ip = 0x%p to rip = 0x%p (%pS)\n",
++		     (void *)ip, (void *)ip, (void *)rip, (void *)rip);
+ 	nhit++;
+ 	if (stackdump)
+-		show_backtrace();
++		trace_dump_stack(0);
+ }
+ 
+ static int __init fprobe_init(void)
 -- 
 2.53.0
 
