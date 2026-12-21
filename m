@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874712;
-	b=Xxq+xdccsMHtvbnJbxkl9ZNC6Jg0+3pwtK4bvmtbgBa3qsARs7WyrGN+vCWpQ+sQqjy2
-	 feALtVGenuKWKebW2gyzTAeNdShs5F2//QoeJpgt5+tHCCIaLkDGbgQz4oT/5k4+GbW6P
-	 QCUdP1IQtdLSHkV+QE9b/oftpeFyildLTDnhnXHdLEoY2WMVtr08krzUbA6gCbAYYtRrT
-	 yrB1DPe5zzyU1wlzuGEN0aKWXGGvjObqvrpBwdCsYB5BEINSKXorwRcSgXzzowuvMlBTt
-	 QdcGRj7nHISny3rDIBceObSn/anj5+nDT9H0kK6uw1IBrVrCtKsgVY3mX40W+A9pbLA==
+	t=1797874718;
+	b=0I+igyPcL7PR9w8VvLkMdotmMaOUPZczfIsWtv68GXpSB7t2CQHxK8oSxHzEyU93xrOZ
+	 lJ/UQFpfemiV3OBHUdqG1TZhIBGPkR27VilwBRVxKU80EGP5Wb8GxsM6qi8bdT39yqhY6
+	 zz4MIg1BKeiBmNO/cKoXhZl2cGxzCOufepddaOlPJndmoFeY/Cc7cSoRPc2t+cKwUWfb3
+	 Q8p+rN7lk+GyASnhWvIvqdz8ziFZBcVNPpgyh6qSAsJhm+p/q7YgREShmi0lJvIOpnpZu
+	 lQbZlL7/gNipBzkHzTtpWFIabjjaHubpmSpyfe6709HQ8dZs4YB7o+ggdwL/2sX3h+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874718;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yY38O2Ay9oKA9swbjhFsQFopW0rI8nTy9a3KcfTV+lo=;
-	b=cKS7O0wh/+kS1yjKUzn/UE2qXOjHniluM64NP8K2zHDuvUSXdplNiOmeROVic96MceqF
-	 t8WmIycwXRfHRQ5fL/AK8pl5kYzVPUwZSGs9dRKpRJgANKjjxsX4tuXo/XB4w4Rseju82
-	 A5krCoWEmw6YSrivdrAbvkPj2D9C555LvPbaChC8jvKNeDCy393uSr3rsZm+RU8/iVhUa
-	 if/Fs5Ewb3kLkCpCaQ9Z8xsfPrAgE0KaT1cb5y4S7ekb2eR8/jVI0pC86MUFir5JIT5SH
-	 iCLJvTHXOhkqBgqW5XrMgT0mKvJVsJhOUl77hVUrGPGF+LEJTFvy4RfI1ZtgTNfZC7g==
+	bh=xJ4t+A6Mj52+nmSjKegCUIxjskZ7N9lz0xOmt4AR4jM=;
+	b=FtJy/isuVjnfaIHT1VOI6tSG3erwjfZRHsVRRaFt3oKTZWEW4HWvVC770oqAq/NOzMRl
+	 Y0U1OacbspRYvm4kQx39TFhptOyt63GF9t+bI5y4eUCCSWj7HLz8z4p5TzxOR07xqhuUj
+	 hTmBv1Am1tuuzlZEToBL8YCJLijxIJZ4n/ED2avCjoZGI5ekFbWT2usSsaNJPwdlLD4vD
+	 CEMAE19sb1p/xQTBDrymstvqAE8vV8G92ZJXwCuYHF/Ho4U5yXSFK1DfUVeHYY0+5AW2C
+	 +8OGuICiQEpb2R14xDEWx8s9rpqP7ad375W2N6AoTKbB7wWYoB56hYj34iu/5iW4V8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzQ3zV0c;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be13H8xT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF08613F71D;
-	Mon, 21 Dec 2026 17:38:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C8B6081BA1;
+	Mon, 21 Dec 2026 17:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzQ3zV0c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DD8D1F008B3;
-	Mon, 21 Dec 2026 17:38:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Be13H8xT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EFD81F000D9;
+	Mon, 21 Dec 2026 17:38:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874712;
-	bh=yY38O2Ay9oKA9swbjhFsQFopW0rI8nTy9a3KcfTV+lo=;
+	s=k20260515; t=1797874718;
+	bh=xJ4t+A6Mj52+nmSjKegCUIxjskZ7N9lz0xOmt4AR4jM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CzQ3zV0com7nCW1ESGhuvUf68r8/QgQ0dlsDk6WW72NH1O9PuAUAdU7OlcV6VG2ex
-	 hF5aMqP0cm63P2gCeAXxFHETsmRkI5HanLkAGBwuClCH5+/5ha+MA+BnwZErHZGK88
-	 TKNkpUiRC/1XMFehNwP/GuZPTnKu5gmaEHQPHsr1u6Ifoz7mAgdiuUGkPOtHe1Pts1
-	 ruEFyZz4UfJEzGBd0vEUczBncsPhzJ3PA1sPUnQSQo9B7mVFpijqgK6PGrRGJGzLwj
-	 ip4Tn0lFcY9J3LYEynbz5VhVRHa+QENr5+eBCXklz4jlC50RQcUx7+jUQNrT/NFQm+
-	 oL+FkypTO/v/w==
+	b=Be13H8xTBIIVRiXfP4QWSgCQXRBTLkLtBj0gQ/pR3LAL1Jq2wqG0nzFdheg9IywJL
+	 XZwaWmRhuU5j2kr/s3k+/T4lJDGILuhTxr4oIlk73pQk/DZ5nRucRTZEOp7Ckc7M23
+	 j6W95Q3rfGVrilIXmwaMFDabfk9mzwK1+S3jaou9vP4SzK1HTHJ5FmPsmDXwXuQkJN
+	 lza629UgGcXHuEF1ClzYbfaeeni6BJciIoYdQ/uKB4hlzQ15xZRAygvKi671YJoj0l
+	 n75cHMjzpvBl/Ac967Gqi0f/k/BZgYkbilYLDVG54DMFNtMGlkoW8S3jCnPU/gjWga
+	 U2wNBDXOZd66Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jk@codeconstruct.com.au,
-	matt@codeconstruct.com.au,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	corbet@lwn.net,
-	netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: mctp: Fix the struct mctp_sk_key name
-Date: Mon, 21 Dec 2026 12:02:14 -0500
-Message-ID: <20261221171316.1184659-819-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: qgroup: abort transaction on failure to add qgroup relation
+Date: Mon, 21 Dec 2026 12:02:17 -0500
+Message-ID: <20261221171316.1184659-822-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,276 +72,297 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 0b799884350f722208206bdecb3f405138e54d92 ]
+[ Upstream commit ba35b470084d97d729da87e6d2a1e55571a9aada ]
 
-struct sk_key does not exist; the type is struct mctp_sk_key.
+When adding a qgroup relation, if we fail to add the relation item from
+"dst" to "src", we attempt to delete the relation item from "src" to "dst"
+that we added just before, however we ignore the deletion result and if we
+failed to delete we leave an inconsistency in the quota root. So check the
+result of the deletion and if it fails, abort the transaction to avoid
+persisting an inconsistent state.
 
-Use it.
-
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-Link: https://patch.msgid.link/20260905095150.42180-1-kmehltretter@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0b799884350f` to the checked-out v7.3.6 tree under the
-documentation-fix exception.** Its MCTP guide tells readers that
-`reasm_head` belongs to `struct sk_key`. The local header declares it in
-`struct mctp_sk_key`, and the receive code uses that type. The one-line
-patch applies without adjustment. I rendered the guide before and after
-applying it and verified that the type name was the only change in the
-HTML body. [Guide](/home/sasha/linux-
-cve/Documentation/networking/mctp.rst:299) · [Type
-declaration](/home/sasha/linux-cve/include/net/mctp.h:141) · [Reassembly
-code](/home/sasha/linux-cve/net/mctp/route.c:385)
+# btrfs: qgroup: abort transaction on failure to add qgroup relation
+(upstream ba35b470084d9, in v7.4-rc1)
 
-### Phase 1 — Commit message
+**Local tree:** v7.3.6 (`git describe HEAD`; Makefile shows 7.3.6).
 
-- **1.1 Record:** The prefix is `docs: mctp:` and the verb is `Fix`. The
-  subject identifies the incorrect structure name in the MCTP
-  documentation.
-- **1.2 Record:** The committed trailers, in order, are `Signed-off-by:
-  Karl Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Randy Dunlap
-  <rdunlap@infradead.org>`, `Link:` to the original submission below,
-  and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit has
-  no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable
-  `Cc:` trailer. [Original submission](https://patch.msgid.link/20260905
-  095150.42180-1-kmehltretter@gmail.com)
-- **1.3 Record:** The author identifies the incorrect name and supplies
-  the actual type. The message describes no packet-processing failure,
-  reproducer, or affected version.
-- **1.4 Record:** This is an explicit documentation correction. The diff
-  contains no hidden executable change.
+**Short answer:** this should go into 7.3.y. It is a 5-line, reviewed
+change to a rarely reached error path. Without it, a half-written qgroup
+relation can be committed to disk, and after the next mount the quota
+numbers are silently wrong. It applies cleanly and has no prerequisites.
 
-### Phase 2 — Diff
+## Phase 1: Commit message
 
-- **2.1 Record:** `Documentation/networking/mctp.rst` is the only
-  changed file, with one insertion and one deletion in one hunk. No
-  functions change.
-- **2.2 Record:** In the diagram for a multi-packet message arriving at
-  a local endpoint, `struct sk_key->reasm_head` becomes `struct
-  mctp_sk_key->reasm_head`. The edit concerns the description of first-
-  fragment storage.
-- **2.3 Record:** The defect is an incorrect C type name in prose. The
-  local declaration contains `struct sk_buff *reasm_head`, and
-  `mctp_frag_queue()` takes a `struct mctp_sk_key *key` and assigns the
-  first fragment through `key->reasm_head`. [Member
-  declaration](/home/sasha/linux-cve/include/net/mctp.h:165) ·
-  [Assignment](/home/sasha/linux-cve/net/mctp/route.c:399)
-- **2.4 Record:** The replacement matches both declaration and use. It
-  changes no markup delimiters, kernel code, or public interface. The
-  rendered comparison confirmed the scope.
+**1.1 Subject.**
+- Record: [btrfs: qgroup] [abort] [stop an inconsistent quota tree from
+  being committed when the rollback inside `btrfs_add_qgroup_relation()`
+  fails]
 
-### Phase 3 — Git history
+**1.2 Tags.**
+- Record: Reviewed-by Qu Wenruo and Reviewed-by David Sterba (btrfs
+  maintainer). Signed-off-by Filipe Manana (author) and David Sterba.
+- Record: no Reported-by, Link, Fixes or Cc: stable tags.
 
-- **3.1 Record:** `git blame` attributes line 299 to Jeremy Kerr’s
-  `f4d41c59135d`, *doc/mctp: Add a little detail about kernel
-  internals*, dated September 29, 2021. Its diff introduced the
-  erroneous line. Ancestry checks and direct inspection place its first
-  mainline release cycle at v5.16, with the line present in v5.16-rc1.
-- **3.2 Record:** The committed message has no `Fixes:` trailer. The
-  original submission does name `f4d41c59135d`, and that commit is an
-  ancestor of local `HEAD`. Subsequent local document history covers
-  socket address types and tag-control ioctls. The typo survives at
-  `HEAD`.
-- **3.3 Record:** The adjacent upstream commit `a07a9480298f` corrects
-  `struct net_device` near line 22 of the same guide. It touches a
-  different paragraph and has a separate submission.
-- **3.4 Record:** Karl Mehltretter also authored that `net_device`
-  correction and a Phonet documentation correction, `413999d2e588`, on
-  September 5, 2026. The local MCTP maintainer entry names Jeremy Kerr
-  and Matt Johnston. [MCTP maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:15712)
-- **3.5 Record:** The candidate introduces no symbol or prerequisite.
-  The local document lacks the adjacent `net_device` correction, and the
-  candidate still passes the apply check on its own.
+**1.3 Body.**
+- Record: the function adds the relation item "src→dst", then "dst→src".
+  If the second insert fails it tries to delete the first one, but it
+  ignores what that delete returns. If the delete also fails, the quota
+  root is left with only one of the two relation items.
+- Record: the symptom is an inconsistent on-disk quota tree. No kernel
+  versions are mentioned.
 
-### Phase 4 — Mailing-list evidence
+**1.4 Hidden fix?**
+- Record: this is an outright fix for an error path that does not check
+  a return value.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
-  revision, an unnumbered `[PATCH net-next]` posted September 5. The
-  three-message thread contains the submission, Randy Dunlap’s review,
-  and a netdev patchwork notification. The posted patch also carries
-  `Fixes: f4d41c59135d` and `Assisted-by: LLM`. The thread contains no
-  requested changes, objection, or stable nomination. [Original thread](
-  https://lore.kernel.org/netdev/20260905095150.42180-1-
-  kmehltretter@gmail.com/T/)
-- **4.2 Record:** Both MCTP maintainers were direct recipients. The
-  author copied `netdev`, `linux-doc`, Jonathan Corbet, Shuah Khan, and
-  Randy Dunlap. Dunlap, listed locally as a documentation reviewer,
-  supplied the review. Kicinski, listed as a networking maintainer,
-  signed the commit. [Review reply](https://lore.kernel.org/netdev/0955b
-  c99-242c-4e6f-9791-3a8dd8c1eaa3@infradead.org/) · [Documentation
-  reviewers](/home/sasha/linux-cve/MAINTAINERS:7793) · [Networking
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014)
-- **4.3 Record:** The `Link:` resolves to the patch submission. The
-  thread and targeted archive search yielded no separate bug report,
-  crash report, or affected-user count.
-- **4.4 Record:** The author posted the `net_device` correction as a
-  separate, unnumbered patch with its own message ID. No companion patch
-  is needed here. [Related submission](https://lore.kernel.org/netdev/20
-  260905095116.42147-1-kmehltretter@gmail.com/)
-- **4.5 Record:** Targeted stable-list searches by subject terms and
-  commit ID found no nomination, objection, or technical reason to
-  exclude this correction through November 27, 2026.
+## Phase 2: Diff
 
-### Phase 5 — Code semantics
+**2.1 Inventory.**
+- Record: `fs/btrfs/qgroup.c`, +5/−1 lines, one function
+  (`btrfs_add_qgroup_relation`). Single-file, surgical.
 
-- **5.1 Record:** The candidate modifies no function.
-  `mctp_frag_queue()` verifies the meaning of the edited line.
-- **5.2 Record:** Local `mctp_dst_input()` calls `mctp_frag_queue()`
-  during receive-side reassembly. This also identifies a separate dated
-  label in the diagram, which calls the handler `mctp_route_input()`.
-  [Local input handler](/home/sasha/linux-cve/net/mctp/route.c:434) ·
-  [Diagram](/home/sasha/linux-cve/Documentation/networking/mctp.rst:297)
-- **5.3 Record:** On the first fragment, `mctp_frag_queue()` stores the
-  result of `skb_unshare()` in `key->reasm_head`. On successful
-  completion, the input handler passes that head to
-  `sock_queue_rcv_skb()`. [First fragment](/home/sasha/linux-
-  cve/net/mctp/route.c:393) · [Completed message](/home/sasha/linux-
-  cve/net/mctp/route.c:605)
-- **5.4 Record:** The documented path runs from `mctp_pkttype_receive()`
-  through destination lookup and the local input callback to fragment
-  queuing. The typo itself is encountered by reading the guide. It has
-  no syscall or packet trigger. [Receive dispatch](/home/sasha/linux-
-  cve/net/mctp/route.c:1388) · [Local callback
-  selection](/home/sasha/linux-cve/net/mctp/route.c:1232)
-- **5.5 Record:** The guide also uses bare `sk_key` as shorthand in
-  lookup and continuation steps. Line 299 is the sole explicit `struct
-  sk_key` occurrence in the searched MCTP guide, core, and header.
-  [Continuation diagram](/home/sasha/linux-
-  cve/Documentation/networking/mctp.rst:305)
+**2.2 Code flow.**
+- Record: before, the result of `del_qgroup_relation_item(trans, src,
+  dst)` was thrown away.
+- Record: after, if that delete returns < 0,
+  `btrfs_abort_transaction(trans, ret)` runs. Both before and after, the
+  function then returns the original error.
 
-### Phase 6 — Local applicability
+**2.3 Bug mechanism.**
+- Record: category (a)/(g), a missing check on an error path.
+- Record: the caller `btrfs_ioctl_qgroup_assign()`
+  (`fs/btrfs/ioctl.c:3706-3720`) always ends with
+  `btrfs_end_transaction()`, even when an error comes back. So the
+  leftover src→dst item gets committed.
+- Record: at the next mount, `btrfs_read_qgroup_config()`
+  (`qgroup.c:581-593`) builds relations only from items whose objectid
+  is lower than their offset. That is exactly the leftover member→parent
+  item, so it is loaded as a real relation.
+- Record: `quick_update_accounting()` never ran for that relation, and
+  nothing marks quotas inconsistent. The parent qgroup's usage and
+  limits are therefore silently wrong until a rescan.
 
-- **6.1 Record:** `HEAD` is `1a0388846138`, tagged exactly `v7.3.6`. The
-  incorrect line, correct type, and `reasm_head` member are all present
-  in this checkout.
-- **6.2 Record:** The only difference between the candidate’s parent
-  document and the local document is the separate `net_device` spelling
-  near line 22. `git apply --check` passed, and the unmodified candidate
-  applied successfully to an isolated copy of the `HEAD` document.
-- **6.3 Record:** Direct inspection and path-limited history confirm
-  that the local guide still needs the correction. No equivalent local
-  documentation fix was found.
+**2.4 Fix quality.**
+- Record: obviously correct, and it follows the usual btrfs rule of
+  aborting when a metadata update fails halfway.
+- Record: the only new behaviour is an abort (filesystem goes read-only)
+  in a path that requires two failures in a row. Regression risk is
+  essentially zero.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-- **7.1 Record:** **IMPORTANT** at the subsystem level. MCTP is a
-  maintained networking protocol with a socket interface. This patch’s
-  audience is narrower: readers of its kernel-internals guide. [MCTP
-  overview](/home/sasha/linux-cve/Documentation/networking/mctp.rst:7)
-- **7.2 Record:** The local `net/mctp/` history shows active
-  maintenance, including October 2026 reassembly work in
-  `dcc521f4255a3`. Blame shows the documentation error predates that
-  work by five years.
+**3.1 Blame.**
+- Record: the rollback call that ignores its result comes from
+  99d7f09ac01cbe (Lu Fengqi, 2018, about v4.19). The underlying
+  structure dates back to bed92eae26ccf2 (2012).
+- Record: the bug has been in every tree since then, including this one.
 
-### Phase 8 — Impact and risk
+**3.2 Fixes: tag.**
+- Record: none present, so there was nothing to follow.
 
-- **8.1 Record:** The affected population is developers and maintainers
-  using the guide to locate the structure that owns fragment reassembly
-  state.
-- **8.2 Record:** Any reader can encounter the error without privileges,
-  hardware, or a particular kernel configuration. Reader frequency and
-  the number affected are unverified.
-- **8.3 Record:** **LOW severity.** Following the explicit type name in
-  the guide leads to no matching declaration in the MCTP implementation.
-  The defect has no kernel runtime effect.
-- **8.4 Record:** The benefit is modest and concrete: the corrected
-  identifier leads directly to the owning structure. Regression risk is
-  negligible given the single literal-text change, clean application,
-  and verified rendering.
+**3.3 File history.**
+- Record: this is patch 2/6 of Filipe's v2 series "btrfs: some qgroup
+  fixes and cleanups". Of that series, only 1/6 (the swapped-blocks fix)
+  is in this tree, as fbf5826ca9ccd.
+- Record: 2/6 does not depend on any of the other patches.
 
-### Phase 9 — Stable decision
+**3.4 Author.**
+- Record: Filipe Manana is a long-time core btrfs developer. Several of
+  his qgroup fixes landed in the same window.
 
-- **9.1 Record:** Evidence for backporting is the demonstrated local
-  error, exact match to the implementation, independent review, clean
-  application, and successful render comparison. The limiting factor is
-  low severity. No user incident or impact count was verified, and
-  neither is assumed.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+**3.5 Dependencies.**
+- Record: none. `git apply --check` of the upstream patch succeeds on
+  v7.3.6 with only a −11 line offset.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Header and assignment confirm
-the name. Both document versions rendered successfully. |
-| Fixes a real error affecting users | PASS | The published guide
-directs its readers to an incorrect type. |
-| Fixes an important runtime issue | FAIL | The effect is limited to
-documentation accuracy. |
-| Small and contained | PASS | One line replaced in one RST file. |
-| No new features or APIs | PASS | Only the displayed type name changes.
-|
-| Applies to this checkout | PASS | Dry-run and isolated application
-both succeeded. |
+## Phase 4: Mailing list
 
-- **9.3 Record:** The requested **documentation-fix exception** applies.
-  The local stable rules exclude trivial edits without user benefit.
-  Here, correcting the identifier lets readers find the actual
-  declaration and its member. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The correction merits inclusion in v7.3.6 on
-  documentation accuracy grounds. It needs no prerequisite or backport
-  adjustment.
+**4.1 Original thread.**
+- Record: `b4 dig` found v1 (2026-10-02) and v2 (2026-10-03). v2 only
+  changed a comment in 1/6 and added review tags. The applied version is
+  v2.
+- Record: Qu Wenruo replied with a plain Reviewed-by and no concerns.
+  There were no NAKs.
 
-### Verification
+**4.2 Reviewers.**
+- Record: Qu Wenruo reviewed the patch, and David Sterba (maintainer)
+  reviewed and applied it.
 
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Read the Git commit object and matched its author, subject, body,
-and four trailers to the supplied candidate. |
-| 2 | Inspected the complete patch and `--numstat`, confirming one RST
-hunk and `+1/−1`. Checked the declaration and member in
-`include/net/mctp.h`. |
-| 3 | Ran line-range blame, inspected the introducing diff, checked
-release and `HEAD` ancestry, and read path-limited file and author
-histories. Inspected the sibling commit to establish its separate scope.
-|
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the headers and bodies
-of all three messages. Direct web opens were unavailable, but `b4`
-retrieved the thread and `lei` searched the original and stable
-archives. Targeted searches found no separate incident or stable-
-specific discussion. |
-| 5 | Semantic-index tools were unavailable. Used `git grep` and read
-the local receive dispatch, callback selection, fragment helper, and
-socket delivery. Checked explicit and shorthand uses of `sk_key` in the
-guide. |
-| 6 | Checked the exact Git tag, commit ID, Makefile version, working-
-file agreement with `HEAD`, candidate-parent difference, and local fix
-history. The dry-run and isolated application both passed. |
-| 7 | Read the MCTP, documentation, and networking entries in
-`MAINTAINERS`, the guide’s overview, and the latest 20 local commits
-under `net/mctp/`. |
-| 8 | Rendered the original and patched RST with Docutils and compared
-the HTML bodies. Only the intended identifier differed. The thread
-supplied no affected-reader count. |
-| 9 | Checked the local stable rules against the diff, source, review,
-and render results. Applied the requested documentation exception while
-recording the failed runtime-severity criterion. |
+**4.3 Bug report.**
+- Record: none. The bug was found by code inspection.
+
+**4.4 Series.**
+- Record: the other patches are independent fixes or cleanups. This one
+  stands alone.
+
+**4.5 Stable list.**
+- Record: the patch thread contains no stable nomination. A lore phrase
+  search returned only unrelated matches.
+- Record: there is precedent. A similar Filipe patch, "btrfs: abort
+  transaction on failure to update inode for hole punching and
+  reflinking", shipped in 7.2.8.
+
+## Phase 5: Code semantics
+
+**5.1 Functions modified.**
+- Record: `btrfs_add_qgroup_relation()`.
+
+**5.2 Callers.**
+- Record: its only caller is `btrfs_ioctl_qgroup_assign()`
+  (BTRFS_IOC_QGROUP_ASSIGN). That ioctl requires CAP_SYS_ADMIN.
+
+**5.3 Callees.**
+- Record: `add_qgroup_relation_item()` and `del_qgroup_relation_item()`.
+  Both can fail with -ENOMEM (path allocation) or with errors from
+  `btrfs_search_slot()`, `btrfs_insert_empty_item()` or
+  `btrfs_del_item()`, such as I/O errors.
+
+**5.4 Reachability.**
+- Record: path is ioctl → add relation → second insert fails → rollback
+  delete fails. A privileged user can reach it, but only under error
+  conditions.
+
+**5.5 Similar patterns.**
+- Record: `__del_qgroup_relation()` also returns early after a partial
+  deletion without aborting. This patch does not touch it.
+
+## Phase 6: Local tree
+
+**6.1 Is the bug here?**
+- Record: yes. The ignoring call is at `fs/btrfs/qgroup.c:1608`.
+
+**6.2 Backport difficulty.**
+- Record: clean apply.
+
+**6.3 Related fixes already here?**
+- Record: none.
+
+## Phase 7: Subsystem
+
+**7.1 Subsystem and criticality.**
+- Record: btrfs qgroups (fs/), IMPORTANT. Quotas are used by snapper-
+  style setups and container hosts.
+
+**7.2 Activity.**
+- Record: the subsystem is very active, with many qgroup fixes in
+  7.4-rc1. The specific bug is old.
+
+## Phase 8: Impact and risk
+
+**8.1 Who is affected.**
+- Record: btrfs users with quotas enabled.
+
+**8.2 Trigger.**
+- Record: a relation-insert failure followed by a failed rollback
+  delete, for example from ENOMEM or I/O errors. This is rare and needs
+  a privileged caller.
+
+**8.3 Failure mode.**
+- Record: an inconsistent quota tree is persisted, leaving a phantom
+  relation with wrong accounting and limits that the kernel does not
+  flag. Severity is MEDIUM: metadata inconsistency, but no data loss.
+
+**8.4 Risk and benefit.**
+- Record: benefit is low to medium. Risk is very low: five lines, active
+  only in a double-failure path.
+- Record: the ratio is favourable.
+
+## Phase 9: Synthesis
+
+**Evidence for:**
+- It prevents committing inconsistent filesystem metadata.
+- It is tiny, reviewed by Qu and by the maintainer, and applies cleanly.
+- The buggy code is in this tree.
+- Btrfs abort-on-failure fixes of the same kind have shipped in stable
+  before (7.2.8).
+
+**Evidence against:**
+- The trigger is rare and needs root.
+- The consequence is wrong quota accounting rather than a crash or data
+  loss.
+
+**Unresolved:**
+- Whether `btrfs check` reports the orphaned half-relation. I did not
+  test this.
+
+**Stable rules checklist:**
+1. Obviously correct and tested: PASS. It is trivially verifiable and
+   was reviewed by two btrfs developers.
+2. Fixes a real bug: PASS. The ignored rollback failure leaves a
+   committed half-relation.
+3. Important issue: PASS, at the margin. It is metadata inconsistency,
+   the class btrfs routinely backports aborts for.
+4. Small and contained: PASS. +5/−1 lines in one function.
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS. Clean apply.
+
+**Exception category:** none.
+
+**Decision:** the benefit is modest, but the risk is close to zero and
+it matches btrfs fixes that stable has taken before.
+
+## Verification
+- [Phase 1] Read the upstream commit ba35b470084d9 (`git show`). Its
+  tags are only Reviewed-by Qu Wenruo and David Sterba plus sign-offs.
+  `git describe --contains` places it in the 7.4-rc1 merge window.
+- [Phase 2] Read the diff and confirmed it only adds the return-value
+  check and the abort.
+- [Phase 2] Confirmed `btrfs_ioctl_qgroup_assign()` calls
+  `btrfs_end_transaction()` on error (`ioctl.c:3712-3723`).
+- [Phase 2] Confirmed `btrfs_read_qgroup_config()` loads objectid<offset
+  relation items as real relations (`qgroup.c:581-593`).
+- [Phase 3] `git blame` shows line 1608 comes from 99d7f09ac01cbe (2018)
+  and the surrounding code from bed92eae26ccf2 (2012).
+- [Phase 3] Checked the series siblings by subject. Only the swapped-
+  blocks fix is in HEAD (fbf5826ca9ccd).
+- [Phase 3] `git apply --check` succeeds with a −11 line offset.
+- [Phase 4] `b4 dig -a` showed v1 and v2. `b4 dig -m` saved the thread;
+  I read the cover letter, the v2 2/6 patch and Qu's Reviewed-by reply.
+  There were no objections and no stable nomination.
+- [Phase 4] The lei phrase search returned no relevant stable
+  discussion.
+- [Phase 4] Found the precedent `btrfs-abort-transaction-on-failure-to-
+  update-inode-f.patch` in `stable-queue/releases/7.2.8`.
+- [Phase 5] `git grep` shows `btrfs_add_qgroup_relation` has one caller,
+  which is gated by CAP_SYS_ADMIN.
+- [Phase 5] Read `add_qgroup_relation_item()` and
+  `del_qgroup_relation_item()` to establish their failure modes.
+- [Phase 6] Confirmed the buggy call is at `qgroup.c:1608` in v7.3.6.
+- UNVERIFIED: whether `btrfs check` flags the orphan half-relation, and
+  how often the double-failure happens in practice.
 
 **YES**
 
- Documentation/networking/mctp.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/btrfs/qgroup.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/networking/mctp.rst b/Documentation/networking/mctp.rst
-index 3bff00c11702e..1b4bffa1ed74d 100644
---- a/Documentation/networking/mctp.rst
-+++ b/Documentation/networking/mctp.rst
-@@ -296,7 +296,7 @@ There are a few possible packet flows in the MCTP stack:
- 	: route lookup
- 	-> rt->output() (== mctp_route_input)
- 	   : sk_key lookup
--	   : stores skb in struct sk_key->reasm_head
-+	   : stores skb in struct mctp_sk_key->reasm_head
+diff --git a/fs/btrfs/qgroup.c b/fs/btrfs/qgroup.c
+index 5fd0292765082..8fe2b2c93f7a4 100644
+--- a/fs/btrfs/qgroup.c
++++ b/fs/btrfs/qgroup.c
+@@ -1605,7 +1605,11 @@ int btrfs_add_qgroup_relation(struct btrfs_trans_handle *trans, u64 src, u64 dst
  
- 	mctp_pkttype_receive()
- 	: route lookup
+ 	ret = add_qgroup_relation_item(trans, dst, src);
+ 	if (ret) {
+-		del_qgroup_relation_item(trans, src, dst);
++		int ret2;
++
++		ret2 = del_qgroup_relation_item(trans, src, dst);
++		if (ret2 < 0)
++			btrfs_abort_transaction(trans, ret);
+ 		goto out;
+ 	}
+ 
 -- 
 2.53.0
 
