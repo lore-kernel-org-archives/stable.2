@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873213;
-	b=wjNV0ZVnT5Kgpx3LbRPgwLWSdLMH9fZ4QyabyD8qp7ll9QoObiGEFrjSDLSrgAGy+mki
-	 wKTTIgFmym9gjW1sEdq91sPZ+WPAK6OH0q8Jm0UFXT1UzzggT8Ou46MWdmGDZp8QO87qd
-	 70qI63y0u46haCc2uY0GcFgiJL9RmtGsbrN2FjzNgM1z588348QFWHEvbVymcrJyQh85m
-	 8GwlbLHKsZ86zudaKSBbBx3K2rhUoNX1dtmDpeLXsEXbNcdjMfKuYppjh6I3VzWiLKrL3
-	 ZyvdFOVkcsiX42hsUNG+C2WvRGI3bh59ZmPZr/7dVcflyiiI9/tIlgbza9EikrX99Cg==
+	t=1797873210;
+	b=gZeGKgcMbUR/yf5Nx3KWte5cSPOHdwfOC1TAWlJm95L9eXus0/kzg5sTEnXaWw4m/j3O
+	 plQ/3i3U6JeqLVcAk0xd+nFGmlJ8zztiDMIDUPSf4/zV7GAfccTR7ZPgM7YShHF1gW/Na
+	 n4869VDPsk/KrVhDiTYVwLUeWE7DDbIrenE/6LL13F6p99nfHaLozrKl3k/Af1SceIdsH
+	 Iqf6rpMA+qfBYKQJR7uVniKLAokwfEGe9vyT1cMhK4p//ms0j942X+rD2/pZWHhp2IPpi
+	 SWod4BJ//pMAT93b9u9ykfXkqhQgOaEJhgTXHgHpoglGnnPgf2i4/z77edcrM+64QwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873210;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zt8kIcyhHuKAq9rgrJ1qqc0mK+Gr1C+2EqQXyMb4pG0=;
-	b=A0hq6V+5lJkyX4PYzldUxiOZWpm2vmgrNHC4UhekYUSSzc3x9APwmLnpOmqnprzkSbfM
-	 KfjjVP4OvYTyfqYYKjd78Xovr4SRlu5z/XuAL3bAHHPnyyyco/d45b5JaCuyieEtOw1GR
-	 mM1iLki6wuoWJc7/xAZhIY8IPblE4AxzNbVmY2yNgdhN3wHXmUKJ+9YypPqsFVBglNHwb
-	 1C+TBg59iPcklZ3laLn8pqbKgQ5tWfXJll7N6g7gv7M26M9sszdfuLzzBrm8ZxfV8EfWu
-	 qcn0WOXUCF/BP5yiYIj7IbtpQvn2WVapFYp+olZLeUwXIi3rOWBTt6Tg1rJI6E8Hm4Q==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=ebOQuegyEGegWtf55n8UgDVLNogYp1m95O8BLSK9Q50=;
+	b=WGGauVU2Yl6a1kMD27Qjj/52l9st+tY15l1njxF6Hf46WYRJS2KOYNcVMDLFxJtCNZpe
+	 zO/qDfL9mp6ZezomS5oy24ADXC5/Q3I3Cr15Hj6EIsFMP/yzx/6ziLd652O2njDsCkjDb
+	 LuyTqNABMGrdrTLxBgn0H+CuYKUY1QuTY/d3iJNImMfnFs6ksFPD5Wc88wIo0pfJOXD4h
+	 QhvsYaZ3/lQoanv8qZy5Vkj79fogL3AUnAYYRtpI0CJDAX5drImQRfOHwIhI05jfUoVzR
+	 wOcaAabEHzm2qfuGhhTqWk5voD0g3YaRZAykn3a+eDgs2YqnWXW0XUOACxpbnwbdOoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+IR27Rp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPUU4yuD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1C1606A339;
-	Mon, 21 Dec 2026 17:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E1F606A6B5;
+	Mon, 21 Dec 2026 17:13:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+IR27Rp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AF361F00AE7;
-	Mon, 21 Dec 2026 17:13:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPUU4yuD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F34A11F000DA;
+	Mon, 21 Dec 2026 17:13:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873212;
-	bh=zt8kIcyhHuKAq9rgrJ1qqc0mK+Gr1C+2EqQXyMb4pG0=;
+	s=k20260515; t=1797873210;
+	bh=ebOQuegyEGegWtf55n8UgDVLNogYp1m95O8BLSK9Q50=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i+IR27RpWGfxiL/v15j9Nu2IBCeIqzXhGVIpNJdY3h4PjxIVFPq4rCHk4yskiIPoG
-	 nGlNG2sAN7Ueo4WxUp+vUsOpDLdNrmH8WzrsxVLOaR9eTPaf0k4z42uJrZUsXdbdI9
-	 VwDlngh/Yy/qZMXi2eYMI9ltmtdN1VVUwXVDy3uw65/VQQUbOJ4JrZOgLmgNxQr529
-	 HrYCl7dwmJpYmjMQEZSM8v5rrq3YCEIa7ICDCcBmvPiIMz9lREsLutA+YlacDKVMYW
-	 j+90qcLD3xfuuxXhVG51ePj5mwH08cw2C9JzqknIcwhh0LELDfDxwWJHDcUnOrJeGI
-	 DkbINLORpJhqg==
+	b=cPUU4yuDVjuByUdliE9gVDn5aCtjEQlj1wRNZ5f4yA49lwYFqXsnCimyxmovF211q
+	 DO5Qht/8HlAlqPNLoelgwWLvTqEX4w8nODFC1p7qfDN3rUTRy9XgrkPEp3CbtDGUpa
+	 lVSdAcZLVlqWFwLbaYo3KC4ZF8MVvKZnh0xAxaaYgMyKQNU2TFqYo2fx+LIrXhFtox
+	 IBZR8x+Pm8i0NefycIIZPFfs32bLemn6JTCJahXnDQ1DuAeE48oCykjKMUah7Y+TXn
+	 xD+uE9rsPQGefffp+uE+hiKnztAnE0tQEPKG8X9/wkkBfDzb9ZxeJsVix6RPvUiJgM
+	 sFgv4QBpQRwQw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Matt Atwood <matthew.s.atwood@intel.com>,
+	Violet Monti <violet.monti@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-doc@vger.kernel.org,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] docs: kernel-doc: inform that '@' applies to other fields
-Date: Mon, 21 Dec 2026 11:48:45 -0500
-Message-ID: <20261221171316.1184659-10-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/xe/ptl: Add a new PTL PCI ID
+Date: Mon, 21 Dec 2026 11:48:43 -0500
+Message-ID: <20261221171316.1184659-8-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,268 +69,181 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Matt Atwood <matthew.s.atwood@intel.com>
 
-[ Upstream commit 5fccf2b932d6bfbf5340d9087b533f6821d6d9bc ]
+[ Upstream commit aee2d33da882d2349ae1d69e4f81f0f341e2ded7 ]
 
-The '@' sign applies to struct members, union members, and enum
-values as well as function parameters. Document that.
+A new PCI ID for PTL.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260911184213.4143776-1-rdunlap@infradead.org>
+Bspec: 72574
+
+Signed-off-by: Matt Atwood <matthew.s.atwood@intel.com>
+Signed-off-by: Violet Monti <violet.monti@intel.com>
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Link: https://patch.msgid.link/20260922165607.129560-2-violet.monti@intel.com
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The documentation correction in `5fccf2b932d6` should be backported to
-the checked-out **Linux v7.3.6** tree. Its guide says `@name` denotes a
-function parameter. I ran this tree’s kernel-doc on four examples and
-verified that it also formats struct members, union members, and enum
-values exactly as the patch describes. The patch applies cleanly and
-changes one sentence.
+This should go into 7.3.y. It adds one device ID, 0xB0A1, to a Panther
+Lake (PTL) driver that is already fully supported in this tree. Without
+it, machines with that GPU variant have no xe graphics and no i915
+display on 7.3.y.
 
-### Phase 1 · Commit message
+## Phase 1: Commit message
+- **1.1** Subsystem `drm/xe/ptl`. Verb "Add". Claimed intent: add one
+  new PTL PCI ID.
+- **1.2** Tags:
+  - SoB: Matt Atwood, Violet Monti, Rodrigo Vivi.
+  - Reviewed-by: Rodrigo Vivi, who is the xe maintainer who merged it.
+  - Link:
+    patch.msgid.link/20260922165607.129560-2-violet.monti@intel.com
+  - Bspec: 72574
+  - There are no Reported-by, Fixes, or Cc: stable tags, and none were
+    expected.
+- **1.3** The body says only "A new PCI ID for PTL". Without the ID, a
+  PTL part with device 0xB0A1 does not bind to the driver.
+- **1.4** This is not a hidden bug fix. It falls under the device-ID
+  exception.
 
-- **1.1 Record:** Subsystem `docs: kernel-doc`. The action verb is
-  “inform.” The stated intent is to document the other meanings of `@`
-  in kernel-doc descriptive text.
-- **1.2 Record:** The complete trailer list is `Signed-off-by: Randy
-  Dunlap <rdunlap@infradead.org>`, `Signed-off-by: Jonathan Corbet
-  <corbet@lwn.net>`, and `Message-ID:
-  <20260911184213.4143776-1-rdunlap@infradead.org>`. There are no other
-  trailers.
-- **1.3 Record:** The author identifies an omission in the guide and
-  names the three missing cases. The message reports no crash, build
-  failure, affected release, or user incident.
-- **1.4 Record:** This is an explicit documentation correction. The diff
-  contains no hidden implementation fix.
+## Phase 2: Diff
+- **2.1** One file, `include/drm/intel/pciids.h`, +1/-0, inside the
+  `INTEL_PTL_IDS()` macro.
+- **2.2** Before the patch, 0xB0A1 is in no ID table. After it, the
+  macro expands 0xB0A1 into every table that uses `INTEL_PTL_IDS`:
+  - `xe_pci.c:533` (`ptl_desc`)
+  - `intel_display_device.c:1514` (i915/xe display, `ptl_desc`)
+  - `vfio/pci/xe/main.c:580`
+- **2.3** Category: hardware enablement (h), a device ID addition.
+- **2.4** The change is obviously correct and minimal. It can only
+  change behaviour on a system that has a 0x8086:0xB0A1 device.
 
-### Phase 2 · Diff
+## Phase 3: Git history
+- **3.1** Blame shows the PTL list came from 7e6c0cb33f7c2a (2024-10),
+  16016ade13f691 (2025-01) and 32620e176443bf (2025-09, the WCL split).
+  The list matches upstream exactly.
+- **3.2** There is no Fixes: tag, so there was nothing to follow.
+- **3.3** The patch is standalone and not part of a series. b4 shows
+  only one posting, Matt's v1 from 2026-09-18. Violet resent the same
+  patch on 2026-09-22 to re-run CI.
+- **3.4** Matt Atwood is a regular xe/PTL contributor and wrote the
+  earlier PTL ID table update, 16016ade13f69.
+- **3.5** There are no prerequisites. `ptl_desc` and all three tables
+  that use the macro already exist in this tree.
 
-- **2.1 Record:** One file, `Documentation/doc-guide/kernel-doc.rst`,
-  with two lines added and one removed. One prose hunk changes. No
-  function is modified.
-- **2.2 Record:** The `@parameter` entry formerly named only function
-  parameters. The replacement also names struct members, union members,
-  and enum values. It preserves the explanation that `@` provides
-  formatting without creating a cross-reference. [Local
-  guide](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:424)
-- **2.3 Record:** The defect is incomplete reference documentation. A
-  reader looking up inline markup receives an incomplete list of
-  supported uses.
-- **2.4 Record:** The change is minimal and matches the tested formatter
-  output. It edits no parser, build rule, API, or running-kernel path.
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` found a single revision. The applied version
+  (msgid ...-2-violet.monti) has the same diff as Matt's 2026-09-18
+  posting.
+  - Rodrigo first objected to the resend, not to the content. He then
+    gave his Reviewed-by and pushed it.
+  - He later fixed the authorship back to Matt and force-pushed.
+  - Nobody raised a technical concern, and there was no NAK.
+- **4.2** Rodrigo Vivi (xe maintainer) reviewed and merged it.
+- **4.3** There is no bug report. This is hardware enablement.
+- **4.4** The patch is standalone.
+- **4.5** The thread has no stable discussion.
+- CI notes: the "CI.FULL failure" on the resend was unrelated to the ID.
+  Violet said the earlier KUnit failure was also unrelated.
 
-### Phase 3 · Git history
+## Phase 5: Code semantics
+- **5.1** No functions change, only a macro list.
+- **5.2** The macro is used by the xe PCI driver probe table, the
+  display device-ID table and the xe-vfio-pci table.
+- **5.3/5.4** It is reached through PCI enumeration (`xe_pci_probe`) on
+  a system that has the device.
+- **5.5** Other single-ID additions in this header follow the same
+  pattern, for example ccfb15b8158c1 "drm/xe/bmg: Add one additional PCI
+  ID".
 
-- **3.1 Record:** Blame attributes the sentence to Jani Nikula’s
-  `17defc282fe6`, “Documentation: add meta-documentation for Sphinx and
-  kernel-doc.” Ancestry checks place it after v4.7 and in v4.8-rc1,
-  v4.8, and local `HEAD`. The wording dates to v4.8.
-- **3.2 Record:** There is no `Fixes:` target to follow. The origin
-  above was established independently through blame.
-- **3.3 Record:** File history includes `dd3e817e879c8`, which added
-  nearby `%CONST` examples, and `213a1765719d4`, which documented
-  `define` elsewhere in the guide. Neither is a prerequisite. The latter
-  accounts for the **only** file difference between local `HEAD` and the
-  candidate’s parent.
-- **3.4 Record:** Randy Dunlap is a listed documentation reviewer and
-  authored earlier guide corrections, including the `%CONST` examples.
-  Jonathan Corbet, who signed off and committed the change, is the
-  listed documentation maintainer. [MAINTAINERS](/home/sasha/linux-
-  cve/MAINTAINERS:7793)
-- **3.5 Record:** The commit cites no prerequisite. It uses existing
-  markup, and its diff applies independently to the local file.
+## Phase 6: The local tree
+- **6.1** The tree is v7.3.6.
+  - `ptl_desc` is at `drivers/gpu/drm/xe/xe_pci.c:439`. It has no
+    `.require_force_probe`, so PTL is officially supported here and
+    needs no `force_probe`.
+  - 0xB0A1 appears nowhere in the tree.
+- **6.2** `git apply --check` of aee2d33da882d against this tree applies
+  cleanly. The context lines are identical.
+- **6.3** No equivalent change is already present.
 
-### Phase 4 · Mailing lists
+## Phase 7: Subsystem
+- **7.1** DRM xe/i915 Intel GPU driver. Criticality is IMPORTANT: PTL is
+  a current mainstream laptop platform.
+- **7.2** The subsystem is very active, and the PTL ID table has changed
+  several times.
 
-- **4.1 Record:** `b4 dig` matched the submission by author and subject
-  after its patch-ID query returned a server error. `b4 dig -a` found
-  one revision, v1. The retrieved thread contains the patch and Corbet’s
-  reply, “Applied, thanks.” Neither message raises an objection,
-  requests changes, or nominates it for stable.
-  [Submission](https://lore.kernel.org/linux-
-  doc/20260911184213.4143776-1-rdunlap@infradead.org/) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  doc/87a4pi9w30.fsf@trenco.lwn.net/)
-- **4.2 Record:** `b4 dig -w` identified Randy Dunlap, Jonathan Corbet,
-  Shuah Khan, Mauro Carvalho Chehab, `linux-doc`, and `linux-kernel`.
-  Corbet’s reply confirms his involvement. The thread contains no
-  independent test report.
-- **4.3 Record:** There is no `Reported-by:` or bug-report link, and the
-  retrieved thread identifies no affected-user count.
-- **4.4 Record:** The submission was a single unnumbered `[PATCH]`. `b4`
-  found no companion patch or later revision.
-- **4.5 Record:** A web search restricted to the stable archive returned
-  no results. Direct archive queries were inaccessible, so separate
-  stable-list discussion remains **unverified** and carries no weight in
-  the decision.
+## Phase 8: Impact and risk
+- **8.1** Only systems with the 0xB0A1 PTL variant are affected.
+- **8.2** The effect shows at every boot on that hardware.
+- **8.3** Without the ID, xe does not bind, so there is no GPU
+  acceleration or display through xe. Severity is MEDIUM-HIGH: the
+  hardware is unusable.
+- **8.4** Benefit is high for owners of that hardware. Risk is close to
+  zero: one line in a match table for an already-supported platform.
 
-### Phase 5 · Code semantics
+## Phase 9: Synthesis
+- **For:**
+  - It is a pure device-ID addition to a driver and platform that are
+    already supported, not under `force_probe`.
+  - The maintainer reviewed it.
+  - It applies cleanly here.
+  - It is one line.
+- **Against:** none found.
+- **Stable rules:**
 
-- **5.1 Record:** No function changes. The relevant existing
-  implementation is `RestFormat`, whose `type_param_ref` rule converts
-  `@name` to reStructuredText strong emphasis. [Formatter
-  rule](/home/sasha/linux-cve/tools/lib/python/kdoc/kdoc_output.py:291)
-- **5.2 Record:** The kernel-doc command selects `RestFormat` for
-  reStructuredText output. The Sphinx `kernel-doc` directive also
-  invokes the documentation libraries to parse and render source
-  comments. [Command](/home/sasha/linux-cve/tools/docs/kernel-doc:325) ·
-  [Sphinx directive](/home/sasha/linux-
-  cve/Documentation/sphinx/kerneldoc.py:223)
-- **5.3 Record:** `output_highlight()` passes descriptive text to
-  `highlight_block()`, which applies the substitutions. The `@name` rule
-  emits `**name**` without a cross-reference target. [Highlighting
-  implementation](/home/sasha/linux-
-  cve/tools/lib/python/kdoc/kdoc_output.py:117)
-- **5.4 Record:** I exercised the userspace command on a function,
-  struct, union, and enum, each with an inline `@name` in its
-  description. All four produced the expected emphasis. The command
-  exited successfully with empty stderr.
-- **5.5 Record:** The same guide already documents `@member:`
-  declaration entries for structs, unions, and enums. It also shows
-  inline member references such as `@bar2` and `@foo.bar2`. The
-  correction makes the highlighting reference consistent with those
-  examples. [Declaration syntax](/home/sasha/linux-
-  cve/Documentation/doc-guide/kernel-doc.rst:178) · [Inline
-  examples](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:318)
-
-### Phase 6 · Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile independently reports `7.3.6`. The
-  incomplete sentence is present at line 425. [Local
-  passage](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:425)
-- **6.2 Record:** `git apply --check` passed on the exact commit diff.
-  No backport adjustment is needed.
-- **6.3 Record:** The local file still contains the original wording,
-  and the path-limited local history search found no equivalent subject.
-  The other examples in the guide leave this specific reference entry
-  incomplete.
-
-### Phase 7 · Subsystem
-
-- **7.1 Record:** **PERIPHERAL for runtime criticality.** The affected
-  file is the documentation authoring guide. Its audience is people
-  writing or reviewing kernel-doc comments.
-- **7.2 Record:** The latest 20 local commits under `Documentation/doc-
-  guide/` show ongoing maintenance, including updates to markup, tooling
-  locations, and build guidance. Blame establishes the age of this
-  particular sentence independently of that activity.
-
-### Phase 8 · Impact and risk
-
-- **8.1 Record:** The affected population is readers of the v7.3.6
-  kernel-doc guide, independent of hardware or kernel configuration.
-- **8.2 Record:** The issue arises when a reader consults the inline
-  highlighting entry for a member or enum value. The formatter test ran
-  as UID 1000. No timing, privilege, or kernel runtime condition is
-  involved. How frequently readers encounter the omission is unverified.
-- **8.3 Record:** **LOW severity.** The demonstrated failure is
-  inaccurate guidance. The existing formatter produces the correct
-  output in all four cases.
-- **8.4 Record:** The benefit is modest and concrete. Readers get an
-  accurate reference for the tool shipped with this tree. Regression
-  risk is very low because the tested change is confined to prose and
-  applies without modification.
-
-### Phase 9 · Stable decision
-
-- **9.1 Record:** Evidence for backporting includes the verified local
-  omission, four passing formatter examples, maintainer acceptance, and
-  a clean standalone patch. The limiting consideration is low severity.
-  Separate stable-list discussion and the number of affected readers
-  remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local stable rules exclude trivial edits without user benefit. This
-  correction supplies missing technical information. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | All four documented cases
-  produced the claimed markup locally. |
-  | Fixes a real user-facing bug | PASS | The local reference omits
-  three supported uses. |
-  | Important crash, security, corruption, or comparable issue | FAIL |
-  The impact is limited to documentation accuracy. |
-  | Small and contained | PASS | One guide, one hunk, +2/−1. |
-  | No new feature or API | PASS | The formatter already implements the
-  behavior. |
-  | Applies to this tree | PASS | The exact patch passed `git apply
-  --check`. |
-
-- **9.3 Record:** The **documentation-fix exception** specified in the
-  review criteria applies.
-- **9.4 Record:** The verified documentation benefit and very low
-  backport risk justify inclusion in v7.3.6.
-
-### Verification
-
-| Phase | Actions and results |
+| Rule | Result |
 |---|---|
-| 1 | `git rev-parse`, `git describe HEAD`, and the Makefile established
-the target. The matching project directory had no memory index. The
-local `master` predates submission, so a path-limited search through
-`v7.4-rc4` located the exact commit. `git show` verified its author,
-body, and trailers. Initial sandbox commands failed at startup because
-`/tmp` was full. The read-only checks succeeded outside it. |
-| 2 | `git show --numstat --patch` verified the sole file, +2/−1 count,
-and complete hunk. `rg` located the original wording in the checkout. |
-| 3 | `git blame -L 424,426`, `git show`, and `git merge-base --is-
-ancestor` established provenance and release boundaries. Path-limited
-file, author, and `@parameter` history searches checked related work.
-`MAINTAINERS` verified the reviewer and maintainer roles. |
-| 4 | `b4 dig -c`, `-a`, `-w`, and `-m` recovered the submission,
-revision, recipients, and two-message thread. Direct web retrieval
-failed, direct HTTP and Atom requests returned 403, and the stable-
-specific web search returned no results. `b4 --help` confirmed the mbox
-option after an unsupported configuration-display option failed. |
-| 5 | Inspected the local CLI, Sphinx directive, formatter, and guide
-examples. Ran `tools/docs/kernel-doc -rst` against four in-memory
-declarations and checked each descriptive output line. All assertions
-passed. |
-| 6 | Compared the relevant working files with `HEAD`, compared the
-guide with the candidate’s parent, searched local file history, and ran
-`git diff --check` and `git apply --check`. The sole parent-file
-divergence is unrelated, and the patch passed both checks. |
-| 7 | Read the `DOCUMENTATION` entry in `MAINTAINERS` and the latest 20
-path-limited `Documentation/doc-guide/` commits. |
-| 8 | Checked the test UID, actual output, and patch scope. These
-establish unprivileged tool use, correct existing rendering, and
-documentation-only impact. Reader frequency remains unverified. |
-| 9 | Compared the evidence with the checked-out stable rules and the
-requested documentation exception. The focused formatter test passed. A
-full Sphinx build was not run. |
+| 1. Obviously correct | PASS |
+| 2. Real user impact (hardware enablement) | PASS |
+| 3. Important (device-ID exception) | PASS |
+| 4. Small: 1 line | PASS |
+| 5. No new feature or API | PASS |
+| 6. Applies to this tree | PASS |
+
+- **Exception category:** device ID added to an existing driver.
+
+## Verification
+- [Phase 1] Read the tags in upstream commit aee2d33da882d (in
+  origin/master and linux-next): Reviewed-by and SoB from Rodrigo Vivi,
+  Link to the violet.monti msgid, no Reported-by.
+- [Phase 2] The diff is +1 line in `INTEL_PTL_IDS`. `grep INTEL_PTL_IDS`
+  found 3 users: xe_pci.c:533, intel_display_device.c:1514,
+  vfio/pci/xe/main.c:580.
+- [Phase 3] `git blame` on lines 880-883 shows the PTL list from
+  7e6c0cb33f7c2a, 16016ade13f691 and 32620e176443bf. `git describe
+  --contains` gives drm-next-2026-10-21.
+- [Phase 4] `b4 dig -a`: one revision, v1 from 2026-09-18. I fetched the
+  thread with lei (9 messages) and read every human reply: Rodrigo's
+  Reviewed-by, his push, and the authorship correction. There was no NAK
+  and no stable discussion.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `ptl_desc` has no
+  `require_force_probe`. `grep 0xB0A1` finds nothing in include/,
+  drivers/gpu or drivers/vfio. `git apply --check` succeeds.
+- UNVERIFIED: which SKU 0xB0A1 is and how many shipping systems use it.
+  Bspec 72574 is Intel-internal. This does not change the decision,
+  because device-ID additions qualify under the exception regardless.
 
 **YES**
 
- Documentation/doc-guide/kernel-doc.rst | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ include/drm/intel/pciids.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/doc-guide/kernel-doc.rst b/Documentation/doc-guide/kernel-doc.rst
-index 8f4042be23104..48f62e59c455f 100644
---- a/Documentation/doc-guide/kernel-doc.rst
-+++ b/Documentation/doc-guide/kernel-doc.rst
-@@ -422,7 +422,8 @@ Domain`_ references.
-   Function reference.
+diff --git a/include/drm/intel/pciids.h b/include/drm/intel/pciids.h
+index dff389b56eb3b..32c88a690ad82 100644
+--- a/include/drm/intel/pciids.h
++++ b/include/drm/intel/pciids.h
+@@ -880,6 +880,7 @@
+ 	MACRO__(0xB08F, ## __VA_ARGS__), \
+ 	MACRO__(0xB090, ## __VA_ARGS__), \
+ 	MACRO__(0xB0A0, ## __VA_ARGS__), \
++	MACRO__(0xB0A1, ## __VA_ARGS__), \
+ 	MACRO__(0xB0B0, ## __VA_ARGS__)
  
- ``@parameter``
--  Name of a function parameter. (No cross-referencing, just formatting.)
-+  Name of a function parameter, struct member, union member, or
-+  enum value. (No cross-referencing, just formatting.)
- 
- ``%CONST``
-   Name of a constant. (No cross-referencing, just formatting.)
+ /* WCL */
 -- 
 2.53.0
 
