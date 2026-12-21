@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874984;
-	b=0FHJcpphyF9VcB9WLhxue5NDuSuJ5gKwda+ZQbsuarc+dY1beygejBTgx2IRr6O05tpY
-	 WfXa9DzAndhuD1Me2ru8bUqsIG0DguYqUEt8LTfQOSxj5MeIfs/eysb1p2x65OiEwS6fn
-	 0U0HUe5O0K/zLPQtYe+MtYo4ecNU7kMOMQpFdMNlstwzlRgGliHXQLEVcJwVujyaHEePr
-	 7f6Df/110spb2ECvSpKhuasgUA2PGXvBhKyR+smY/YahVEAXu3SVhevZJZGlgcC3R4aM9
-	 7QYlwvKH0j4Q227Z5DROwF937BNXYXWfEZ+DbQSGDeHYjeCWEyI7QeKwCllIt3nxgYQ==
+	t=1797874987;
+	b=huj/k92HgTwB2fHzGK4FwPXR1srVq9UleWVGZIVdVGoKUaid1F+SBTN7VasFJpovlcwx
+	 O9FHn5Ramhwxtv4djJqs9zSqbx+yg60YhxZiedzmjtX17DL1HpAXF2OotdA2VvpQqrxWu
+	 BskkE8HfDTvWNETMpj7AEuVvIMkzMdYjqj2Z0rA5Bu7iNF6rAciFzjFJPAKlSj7d+aNxc
+	 tR7v6rHQm61PX669tSx0E2fNfDCBXCxIQfSXNpLT1TGTzCC0l9N5YBK/m9NYiIG60FLuh
+	 h5xmyaHAxkziliFcduah1JBO1+ZA0oeiJlCdtIjmr12eBH3h0paptRrvGWR63b6tnzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874987;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
 	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=CLvZoWONCR3cs3Lnp9k3eOUTCxV+0AUhZz6YPC5O4ig=;
-	b=Sd/H0ObgAIMl2yFXacOtEUBrol1qK1mqMLjFEg74f4wpTcETGyj6IEuRiFP7mvE6xMNU
-	 tke8h4ddySgN1TrUerfKKVK1lQbeAGYHPAiIW5G2mdKC7us+nYK82rksqlnCqtXHZjcEJ
-	 2dlEQohS8S6q51PmnWVjVFH9o8EJ9a3Uo4YyeVnUnusKMpshsq0uRSluqJ1dgKqbVIsPu
-	 TEZD4tu/IBtWVzg0QPgQbSK8U2lyrcLq/3AEsm+WTqn5jWcDfpbOVn83FAd9DC7asHp42
-	 KBcCt8yThFX73ur/cy4zRHMbqvMFqJosTz74gBWk0VS4BWObO9eAaERFq8m/dIU20GA==
+	bh=KEsUJ8DPbnpDBXAclrpgjz09ZDSLWrmXUVEQQ65HjIA=;
+	b=Zbo4MtAUfiGDGIVlo+17o1xr8TocWuLqE6Au1YAebIuxoFaeenaSHsNCfopLynp/uFyn
+	 mM1sx2kuf4e9+AcNM2M1FN5NmnKJY97LinHuwVqVqGCBFGQ2u2iod6Tt4iXSSgg3+WIba
+	 v+PbEQ7YvKEADFXFtICMa2Oh6Ngty0MGHkau02IpW+yRFgReW33QAuvD916ALbqCFc6pV
+	 HgGaskNMuOikeIQoF31a0rBkJqHA2uU/NPf+t0NBVrksD5kSxxPXRFvghje5HnaZguKoR
+	 5egUqIsq9lkUP6uacw2nO/fqNqDDPjbWinKiKxiVDQTzSJ2HOi/J08Z2s/+0P0+Hxrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsywC7m6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipy+hAP7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1B06085E0A;
-	Mon, 21 Dec 2026 17:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF3FC60C62B8;
+	Mon, 21 Dec 2026 17:43:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsywC7m6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75871F000DB;
-	Mon, 21 Dec 2026 17:43:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ipy+hAP7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08EDD1F000DA;
+	Mon, 21 Dec 2026 17:43:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874983;
-	bh=CLvZoWONCR3cs3Lnp9k3eOUTCxV+0AUhZz6YPC5O4ig=;
+	s=k20260515; t=1797874987;
+	bh=KEsUJ8DPbnpDBXAclrpgjz09ZDSLWrmXUVEQQ65HjIA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GsywC7m6oviyN8zXlHoiBiGfS0nRRXAQpNIezrxQDxfChDVGLV/1RfURQVtjgMg9k
-	 BkuD3vx3ZtS3pURWUmemj9OAn9oOhPtXntIs84yful4tBrLNqwpunWLg067BgSmNps
-	 g+dKg2wNnm3jUmEHD88BaFF2lszQPvKspqlwhnQH79gVVQx/QB4J4sZqDUQU8sM/p+
-	 +Fqb3F11c4SC1HBNC8sq+Gls4HHQMLf6RNSt0LRZrEEr5AkkYnQ6GgO//Q+TQw2QwG
-	 ZuCR/WDspLnVkSBHYwEayQXSLVVvX+4lRY+s7pGQbZHDSViCcuwkMV/lQQ3DYdwaaL
-	 4pei+++/kJ5ng==
+	b=ipy+hAP7C/igz6qTHqRulcGcAjKGGg+DbQC0F0ZPvS2jtDgPFIshna9OtMncynBGS
+	 CCIVzWxEbZf9aMetWvaL4IEwX4J6okMy/tMEeZITrA7XT4jS1T693rd2vsQHy1yB6+
+	 Hg0OQ1w55D/7Nkst1IIn9TaqX5FSzDZ5ZWBDF5hrnrMS3wh+MuVPfp99XagZmd5iPu
+	 YJEmuQFAlOB8XAzS/05yxEErKKfhOU6K8jFQfOgSMdRhWV0hisa/XxIonJ4EipX7SR
+	 /XIYE8NHTDaQpwRsKxXYs1watzMxuYIN0TL22Go24tOTOmGvpD0yH7BQKFQNItsTSa
+	 vqutF6BXBa/ig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Andy Shevchenko <andy@kernel.org>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] docs: iio: backend: use literal block for commands
-Date: Mon, 21 Dec 2026 12:04:50 -0500
-Message-ID: <20261221171316.1184659-975-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] sorttable: parse nm output correctly
+Date: Mon, 21 Dec 2026 12:04:53 -0500
+Message-ID: <20261221171316.1184659-978-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,297 +68,331 @@ X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 
-[ Upstream commit 39b53621ca8c5f2ad444000272554ad6f2e2e3b9 ]
+[ Upstream commit 4719513c0fa2a39a2410448120a83cb1a416b194 ]
 
-Use literal blocks for 'cat' and 'echo' commands to separate them from
-the surrounding text. Otherwise the lines run together, without any
-clear break before or after the commands.
+sorttable reads a list of functions from vmlinux, provided by the output of
+nm, with the -S flag specified providing function sizes.
 
-Use shell comment style to go along with the shell commands.
+It does so using fscanf(fp, "%16s %16s %c %*s\n", ...) reading address,
+size, type (a single character) and name.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Reviewed-by: Andy Shevchenko <andy@kernel.org>
-Reviewed-by: Nuno Sá <nuno.sa@analog.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+However, nm outputs no size for a symbol which has none, meaning that it
+misinterprets these entries - interpreting the type character as the size,
+and, if the name is a single character, ignores the newline and swallows
+the address of the next entry.
+
+Size-less single character names exist (e.g. the assemblers' loop counters
+left over as local absolute symbols):
+
+      0000000000000001 a i
+      000000000000000f a i
+      0000000000000050 a j
+      0000000000000052 a t
+      000000000000009f a i
+      0000000000000200 a i
+
+sorttable is looking for functions and these are not that, and with nm's
+output sorted, it just so happens to be that what's swallowed is never a
+function.
+
+However the next commit in this series stops sorting nm's output, so this
+bug can results in function names being lost.
+
+Fix the issue by using '%*[^\n]' in fscanf() rather than '%*s' such that
+the scan cannot move past the newline.
+
+Then, compare the address and size fields (which are always padded to the
+same width if output by nm) - if they differ, then this is a misread, so
+simply discard the entry.
+
+It's fine to discard these, as sorttable's raison d'être is to discover
+whether a call site is contained within a function and an empty function
+can't contain anything.
+
+Assisted-by: LLM
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Link: https://patch.msgid.link/20260923-build-speedup-v4-4-73128809a4a4@kernel.org
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `39b53621ca8c5` to the checked-out **v7.3.6** tree. I
-reproduced two user-visible problems in the IIO backend documentation.
-The generated HTML runs the commands together as prose, and a shell
-given the example tries to execute `Reading` as a command. The patch
-fixes both, applies cleanly, and changes one documentation file.
-[Affected ABI entry](/home/sasha/linux-
-cve/Documentation/ABI/testing/debugfs-iio-backend:11)
+**Backport `4719513c0fa2` to the checked-out v7.3.6 tree.** I reproduced
+a lost ftrace site using the tree’s normal, name-sorted GNU `nm -S`
+output. In an x86-64 build, the size-less symbol `j` immediately
+preceded `jbd2__journal_restart`. The original `sorttable` zeroed that
+function’s tracing entry. The patched tool preserved it. Disassembly
+confirmed that the address contains a call to `__fentry__`. The later
+`nm -p` optimization is unnecessary to trigger the bug. [Build
+comparison](/tmp/sorttable-review.NrrQUiBU/ftrace-comparison.txt) ·
+[Actual symbol rows](/tmp/sorttable-review.NrrQUiBU/out/.tmp_vmlinux.nm-
+sort:17818)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `docs: iio: backend`. Action verb `use`. The
-stated intent is to format the register-access commands as a literal
-block. |
-| 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
-`Reviewed-by: Andy Shevchenko <andy@kernel.org>` · `Reviewed-by: Nuno Sá
-<nuno.sa@analog.com>` · `Signed-off-by: Jonathan Cameron
-<jonathan.cameron@oss.qualcomm.com>`. These are all four commit
-trailers. |
-| 1.3 Body | Dunlap describes a rendering defect. The command lines run
-together because the example is ordinary paragraph text. He also changes
-its annotations to shell comments. The message gives no affected
-release, crash trace, or separate bug report. |
-| 1.4 Hidden fix | The rendering fix is explicit. The comment change has
-a second observable benefit. With `/bin/sh -e`, the old example stops at
-its first annotation, before reaching the first `echo`. |
+| 1.1 Subject | Subsystem `sorttable`. Action `parse`. The stated intent
+is to read symbol records correctly when `nm` omits the size. |
+| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Lorenzo Stoakes (ARM)
+<ljs@kernel.org>` · `Link: https://patch.msgid.link/20260923-build-
+speedup-v4-4-73128809a4a4@kernel.org` · `Signed-off-by: Nathan
+Chancellor <nathan@kernel.org>`. No other trailers appear. |
+| 1.3 Body | The author explains how a one-character name lets
+`fscanf()` consume the next row’s address. The message gives actual
+symbol examples and anticipates lost functions with unsorted input. It
+names no affected release and reports no crash. The local build
+establishes that sorted input can also lose a function. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/09/23/2508) |
+| 1.4 Hidden fix | The parser defect is explicit. The additional finding
+is its standalone effect on ftrace in this checkout. |
 
 ### Phase 2 — Diff and behavior
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One hunk in `Documentation/ABI/testing/debugfs-iio-
-backend`, with 8 insertions and 8 deletions. It changes only the
-`direct_reg_access` description. No functions are modified. |
-| 2.2 Before and after | The patch changes the introductory `:` to `::`,
-indents the example, and marks all three annotations with `#`. Both
-`echo` commands, both `cat` commands, their arguments, and their order
-are preserved. |
-| 2.3 Mechanism | The local Sphinx build emitted two HTML `<p>` elements
-containing the command sequences. With the patch it emitted one `<pre>`
-element that preserved each command line and the blank line between
-reading and writing. |
-| 2.4 Quality | Both versions built with warnings treated as errors.
-Only the patched output preserved the intended layout and passed the
-shell example check. The diff contains no driver, ABI implementation, or
-documentation-generator change. |
+| 2.1 Inventory | One hunk in `parse_symbols()` in
+`scripts/sorttable.c`, **14 insertions and one deletion**, including the
+explanatory comment. |
+| 2.2 Before and after | Previously, on `0000000000000050 a j`, the
+scanner assigned `a` to the size and `j` to the type. The whitespace
+before `%*s` let it consume the following function’s address. The new
+scanset stops at the newline, and the width check discards the misread
+row before type filtering. |
+| 2.3 Mechanism | Record-boundary and field-validation error on the
+normal build path. A missing function range can make `sort_mcount_loc()`
+zero a valid call site. |
+| 2.4 Quality | The change is confined to input parsing. On the affected
+image, the patched parser recovered every sized `t`, `T`, and `W` range
+in the input, with zero extra ranges. GNU and LLVM `nm` fixtures also
+exercised both 32-bit and 64-bit field widths. [Parser and type
+filter](/home/sasha/linux-cve/scripts/sorttable.c:312) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and introduction | `git blame` attributes the example to
-Nuno Sá’s `cdf01e0809a4c`, *iio: backend: add debugFs interface*. The
-entry says `KernelVersion: 6.11`, but the file is absent at `v6.11`. The
-introducing commit and file are present at `v6.12-rc1` and `v6.12`. The
-first final release containing this example was **v6.12**. |
-| 3.2 Fixes target | There is no `Fixes:` trailer. I checked the blame-
-identified commit directly. It added the ABI file and is an ancestor of
-local `HEAD`. |
-| 3.3 File history | The introducing commit is the only change to this
-file in the checkout’s history. The candidate’s file history contains
-the introduction followed by this correction. |
-| 3.4 Author context | `MAINTAINERS` lists Dunlap as a documentation
-reviewer. His path-limited history includes other ABI documentation
-corrections, including `a888754e51e91` and `72f4d6fca699a`. Nuno Sá, who
-reviewed this patch and wrote the original entry, is the listed IIO
-backend maintainer. [Backend maintainers](/home/sasha/linux-
-cve/MAINTAINERS:12645) |
-| 3.5 Prerequisites | The existing ABI entry is the only prerequisite.
-The patch introduces no symbol or directive, and the checkout’s existing
-renderer handles it. |
-
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | I found v1 and v2. Andy Shevchenko
-asked for shell comments during v1 review. Dunlap made that change in
-v2. Shevchenko and Sá then gave `Reviewed-by`, and Cameron acknowledged
-applying it upstream. The v2 patch ID matches the commit exactly. The
-seven retrieved messages contain no NAK, outstanding objection, or
-stable nomination. [v1 review
-exchange](https://lists.openwall.net/linux-kernel/2026/09/16/2453) · [v2
-thread identified by b4](https://lore.kernel.org/linux-
-iio/20260916180739.2296401-1-rdunlap@infradead.org/) |
-| 4.2 Recipients | `b4 dig -w` confirmed distribution to `linux-kernel`,
-`linux-iio`, and `linux-doc`, including Cameron, Sá, Shevchenko, Olivier
-Moysan, David Lechner, Jonathan Corbet, and Shuah Khan. The actual
-review replies came from Shevchenko and Sá. [Archived
-submission](https://lists.openwall.net/linux-kernel/2026/09/16/2648) |
-| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
-The author describes the defect in the submission. I reproduced it
-locally. The number of affected readers is unverified. |
-| 4.4 Series | Each revision was a single patch. `b4 mbox -c` recovered
-both revisions and their replies. A similarly titled TPMI submission was
-separate. No companion patch is needed. |
-| 4.5 Stable discussion | I found no stable-specific request or
-objection in the retrieved threads. Direct stable-archive searches
-returned access or search errors, so independent discussion elsewhere on
-that list remains unverified and carries no weight in the decision. |
-
-### Phase 5 — Semantic analysis
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff modifies no functions. |
-| 5.2 Callers | The relevant consumer is the admin guide’s `kernel-abi::
-testing` directive. There is no changed kernel caller. [Admin
-guide](/home/sasha/linux-cve/Documentation/admin-guide/abi-
-testing.rst:21) |
-| 5.3 Callees | The directive obtains the ABI parser, iterates its
-generated documentation, and passes the text to the reStructuredText
-parser. The focused HTML test exercised this path. [Sphinx
-directive](/home/sasha/linux-cve/Documentation/sphinx/kernel_abi.py:127)
+| 3.1 Blame | `ef378c3b8233`, “scripts/sorttable: Zero out weak
+functions in mcount_loc table,” introduced the scanner. It first
+appeared in the v6.15 release cycle and is an ancestor of local `HEAD`.
 |
-| 5.4 Reachability | A reader encounters the defect by viewing the
-rendered entry. The underlying debugfs read and write handlers are
-separate. The driver creates `direct_reg_access` with mode `0600` when
-the backend supports register access. [IIO backend
-implementation](/home/sasha/linux-cve/drivers/iio/industrialio-
-backend.c:231) |
-| 5.5 Similar patterns | Other IIO ABI entries already use `::` and
-indentation for examples. A scoped search found `//readback` only in the
-affected entry. [Sibling example](/home/sasha/linux-
-cve/Documentation/ABI/testing/sysfs-bus-iio-distance-srf08:15) |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. I inspected the
+blame-identified commit directly. It introduced the function-range
+lookup to remove tracing entries left behind by overridden weak
+functions. |
+| 3.3 File history | Subsequent changes covered pre-entry
+instrumentation, endianness, ELF parsing, and RISC-V. The original scan
+remained in place. The candidate was posted as patch 4 of 22. |
+| 3.4 Author | Lorenzo Stoakes had prior contributions to the local
+build scripts, including `59351365ac27` and `281b61d408d4` in
+`mksysmap`. The local Kbuild maintainer entry lists Nathan Chancellor
+and Nicolas Schier. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:14124) |
+| 3.5 Dependencies | The next commit, `c2970d8b52d1`, adds `-p` to this
+`nm` invocation. Its parent is the parser fix. The local build
+reproduced the defect with the original invocation and the fix applied
+alone. |
+
+### Phase 4 — Mailing-list research
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched v4 patch 04/22 by
+patch ID. `b4 dig -a` found series v1–v4. The v4 changelog identifies
+the parser fix as newly added after Sashiko questioned `sorttable`. The
+v5 and v6 cover letters list it as already upstream. I found no patch-
+specific objection or stable nomination in the retrieved v4 thread. [v4
+thread](https://lore.landau.one/lkml/20260923-build-
+speedup-v4-0-73128809a4a4%40kernel.org/T/) · [v5 cover
+letter](https://lists.openwall.net/linux-kernel/2026/11/04/2855) · [v6
+cover letter](https://lore-kernel.gnuweeb.org/rust-for-
+linux/20261124-build-speedup-v6-0-141a4f861c67%40kernel.org/) |
+| 4.2 Recipients | `b4 dig -w` confirmed Chancellor, Schier, `linux-
+kbuild`, `linux-kernel`, and the LLVM list were included. Chancellor
+signed off. The commit records no `Reviewed-by`, `Acked-by`, or `Tested-
+by` trailer. |
+| 4.3 Bug report | The `Link:` points to the submission. I found no
+separate affected-user report or affected-user count. The cover letter
+reports multi-architecture testing of the series. [Author’s test report]
+(https://lkml.indiana.edu/hypermail/linux/kernel/2609.2/21120.html) |
+| 4.4 Series | Patch 4 corrects parsing. Patch 5 changes symbol ordering
+for build speed. Only patch 4 was used in the successful comparison. |
+| 4.5 Stable discussion | Stable-archive searches for the exact subject
+and for `sorttable` with `swallows` returned no matches on the
+accessible mirror. Broader archive coverage remains unverified. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `parse_symbols()` is the sole modified function. |
+| 5.2 Caller | `main()` calls it for `sorttable -s`. The final kernel
+link invokes the host tool when `CONFIG_BUILDTIME_TABLE_SORT=y`.
+`CONFIG_BUILDTIME_MCOUNT_SORT` enables the real parser. [Link
+invocation](/home/sasha/linux-cve/scripts/link-vmlinux.sh:162) · [Build
+guard](/home/sasha/linux-cve/scripts/Makefile:52) |
+| 5.3 Callees | The parser reads the symbol file, filters `t`, `T`, and
+`W`, converts address and size with `strtoull()`, appends ranges with
+`add_field()`, then sorts them for lookup. |
+| 5.4 Reachability | `sort_mcount_loc()` uses `find_func()` and writes
+zero for an unmatched site. At boot, `ftrace_init()` passes this table
+to `ftrace_process_locs()`, which skips zero entries. The build
+therefore determines which sites ftrace can register. [Build-time
+filtering](/home/sasha/linux-cve/scripts/sorttable.c:523) · [Boot-time
+consumer](/home/sasha/linux-cve/kernel/trace/ftrace.c:7688) |
+| 5.5 Similar patterns | A search under `scripts/` found this scan
+format only in `sorttable.c`. The nearby `kallsyms` reader already takes
+one line at a time with `getline()`. [kallsyms
+reader](/home/sasha/linux-cve/scripts/kallsyms.c:116) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Target and defect | `git describe HEAD` returned `v7.3.6`, and the
-Makefile independently reports `7.3.6`. The checkout contains the
-original example verbatim. |
-| 6.2 Backport difficulty | The working file, the `HEAD` blob, and the
-candidate’s parent blob all hash to `01ab94469432c…`. `git apply --check
---verbose` succeeded. No adjustment is needed. |
-| 6.3 Equivalent fix | The file history contains only its introduction,
-and rendering local `HEAD` reproduced the defect. An equivalent
-correction is absent here. |
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The local scanner is the original one. The checkout’s
+existing `.config` disables the function tracer, so I used a separate
+tracing-enabled build configuration from the same source. [Test
+configuration](/tmp/sorttable-review.NrrQUiBU/out/.config:1986) |
+| 6.2 Backport difficulty | **Clean apply.** Local `scripts/sorttable.c`
+and the candidate’s parent have the identical Git blob `d7b50581c732`.
+`git apply --check` succeeded. |
+| 6.3 Equivalent fix | Local source inspection, path-limited history,
+and the baseline build confirm the defect persists. The local link
+script uses `${NM} -S`; neither the candidate nor the later `-p` commit
+is an ancestor of `HEAD`. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL for this change.** The affected
-material is a debugging example for Industrial I/O backend users. The
-backend framework has a designated maintainer, who reviewed the
-correction. |
-| 7.2 Activity | The latest 20 local `drivers/iio/` commits include DAC,
-ADC, accelerometer, and sensor fixes. The subsystem is active, while
-this particular ABI file has had no intervening edits. |
+| 7.1 Criticality | **IMPORTANT.** This is a Kbuild host tool that
+generates metadata consumed by dynamic ftrace. The demonstrated effect
+is on function-tracing coverage. |
+| 7.2 Activity | The last 20 commits under `scripts/` show ongoing
+Kbuild fixes. `sorttable.c` also received recent RISC-V and compiler-
+warning changes. Blame dates the affected scan itself to February 2025.
+|
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Readers of the IIO backend register-access
-instructions, particularly those copying the example. |
-| 8.2 Trigger | Rendering the current entry consistently produced the
-malformed layout in the focused test. Any reader can encounter it
-without device access. I tested the shell text against a temporary
-regular file, without accessing hardware. |
-| 8.3 Severity | **LOW.** The rendering obscures command boundaries. In
-the shell test, the current example exited with status `127` at
-`Reading`; the patched example ran all four commands and exited with
-status `0`. There is no kernel execution failure in the diff. |
-| 8.4 Trade-off | The benefit is narrow and demonstrated. Regression
-risk is very low because the edit is confined to one tested example and
-preserves every register command and operand. |
+| 8.1 Population | Users of kernels built with build-time mcount sorting
+and a symbol layout that loses an instrumented function. The reproduced
+configuration used x86-64, dynamic ftrace, built-in ext4/JBD2, and SHA-1
+assembly. |
+| 8.2 Trigger | During an ordinary link, GNU `nm -S` emitted `a j`
+immediately before `T jbd2__journal_restart`. The local SHA-1 assembly
+object itself contains the absolute symbol `j`. This is deterministic
+for the tested image and requires no runtime syscall or timing race. |
+| 8.3 Severity | **MEDIUM.** A legitimate function silently loses
+tracing coverage. Of 13,422 entries, the original tool produced 67 zeros
+and the patched tool produced 66. The sole restored value was
+`0xffffffff811bf930`, the verified `__fentry__` call in
+`jbd2__journal_restart`. [Measured table difference](/tmp/sorttable-
+review.NrrQUiBU/ftrace-comparison.txt) |
+| 8.4 Risk and benefit | **Low backport risk, concrete benefit.** One
+parser change restores an actual site. Two smaller test configurations
+had identical final tracing entries before and after the fix,
+demonstrating that the effect depends on which adjacent symbols are
+instrumented. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
 | Step | Record: |
 |---|---|
-| 9.1 Evidence | **For inclusion:** reproduced HTML and shell defects,
-verified correction, backend-maintainer review, exact preimage match,
-and clean application. **Against inclusion:** low severity and a limited
-audience. **Unresolved:** affected-reader count and independent stable-
-list discussion. Neither is needed to establish the defect. |
-| 9.2 Stable criteria | The six requested checks are recorded below. |
-| 9.3 Exception | **Documentation correction.** The local stable rules
-exclude trivial changes without user benefit. The rendering and shell
-tests demonstrate a concrete benefit here. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15) |
-| 9.4 Decision | Include the patch in this checkout under the
-documentation-fix exception. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | Focused Sphinx and shell
-tests verified both intended effects. |
-| 2. Fixes a real user-visible bug | PASS | The current HTML obscures
-command boundaries, and the copied annotations cause a shell error. |
-| 3. Fixes a serious runtime issue | FAIL | Severity is low. The
-demonstrated impact is confined to the instructions. |
-| 4. Small and contained | PASS | One documentation hunk, 8 additions
-and 8 deletions. |
-| 5. No new feature or API | PASS | Only the presentation and comments
-in an existing example change. |
-| 6. Applies to this tree | PASS | Identical preimage and successful
-`git apply --check`. |
+| 9.1 Evidence | **For:** a reproduced loss of tracing coverage, a clean
+standalone patch, and an exact before-and-after comparison. **Against:**
+the effect is configuration-dependent and limited to tracing.
+**Unresolved:** prevalence across production configurations and direct
+observation through tracefs on a booted test image. |
+| 9.2 Stable criteria | **1 PASS** — verified with parser fixtures and a
+real linked image. **2 PASS** — a valid tracing site was discarded. **3
+PASS** — silent loss of supported ftrace coverage is a demonstrated
+functional defect of medium severity. **4 PASS** — one function, +14/−1.
+**5 PASS** — no feature or API addition. **6 PASS** — identical parent
+file and clean application. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| 9.3 Exception | The build completed successfully with both tools. This
+qualifies on incorrect generated output under the ordinary bug-fix rule.
+|
+| 9.4 Decision | Backport the parser fix alone to v7.3.6. |
 
 ### Verification
 
-- **Phase 1.** Matched the exact subject in path-limited upstream
-  history and read the commit object, body, author, and four trailers.
-- **Phase 2.** Inspected the full patch and `--numstat`. Built the
-  original and patched entry with the checkout’s `kernel_abi` Sphinx
-  extension and inspected the resulting HTML elements and command text.
-  An initial isolated build omitted the file’s cross-reference target.
-  Including that target produced two warning-free builds with `sphinx-
-  build -W`.
-- **Phase 3.** Ran line-limited blame, inspected `cdf01e0809a4c`,
-  checked tag trees and ancestry, and reviewed path-limited file,
-  author, and related-change histories. Compared the results with
-  `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Its
-  exact-ID network query failed, but its author-and-subject fallback
-  found v2. `b4 mbox -c` recovered seven messages across v1 and v2.
-  Independent `git patch-id --stable` comparison matched only v2 to the
-  commit. Web archive searches corroborated the submission and v1
-  feedback. Direct stable-list searches were inconclusive.
-- **Phase 5.** Semcode was unavailable. Scoped source searches and
-  direct reads identified the documentation consumer, rendering path,
-  separate debugfs handlers, and neighboring literal-block examples.
-- **Phase 6.** Checked `git describe`, Makefile version fields, the
-  working-file and Git blob hashes, path-limited history, and `git apply
-  --check --verbose`. The target file remained unmodified.
-- **Phase 7.** Read the IIO backend and subsystem maintainer entries and
-  inspected the latest 20 local `drivers/iio/` commits.
-- **Phase 8.** Ran both extracted examples under `/bin/sh -e` with a
-  temporary file. After correcting a test assertion for the shell’s
-  exact error wording, the original returned `127` and the revision
-  returned `0`. This verifies shell behavior only.
-- **Phase 9.** Read the checkout’s stable rules, confirmed the candidate
-  is in upstream history, and ran `git diff --check` successfully. The
-  decision rests on the verified documentation defect, clean
-  application, and limited scope.
+- **Phase 1.** Read the full upstream commit and compared its subject,
+  body, and four trailers with the supplied candidate.
+- **Phase 2.** Inspected the hunk and `--numstat`. Compiled both parser
+  versions. On 32-bit and 64-bit GNU `nm` fixtures, only the patched
+  parser retained the function following a size-less `i`. LLVM `nm`
+  printed an explicit zero size in these fixtures, and both parsers
+  retained the function.
+- **Phase 3.** Ran line-limited blame, inspected `ef378c3b8233` and
+  `c2970d8b52d1`, checked release ancestry, and searched file- and
+  author-scoped history. These checks identified the introduction,
+  subsequent changes, and dependency direction.
+- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Direct lore
+  requests returned HTTP 403/503, including the mbox export. Two mirrors
+  supplied the 30-message v4 thread. I checked the original submission,
+  cover letters, replies, and stable-archive results. Some broader
+  searches timed out or encountered a bot challenge.
+- **Phase 5.** Semcode was unavailable. `git grep` and direct source
+  reads traced the command-line caller, Kconfig guards, range lookup,
+  table write, boot-time consumer, and sibling parser.
+- **Phase 6.** Checked the tree identity, Makefile version, source
+  cleanliness, blob identity, ancestry, and `git apply --check`. The
+  separate build reported kernel release `7.3.6`.
+- **Phase 7.** Read the local `MAINTAINERS` entry and the 20 most recent
+  path-scoped commits for both `scripts/` and `scripts/sorttable.c`.
+- **Phase 8.** Built three tracing-enabled configurations. For the
+  affected build, I captured the ELF immediately before sorting,
+  verified the saved symbol file against fresh `nm -S` output, and ran
+  both tools on identical copies. The baseline matched Kbuild’s output.
+  I compared every `__mcount_loc` value and disassembled the one
+  restored address. [Comparison results](/tmp/sorttable-
+  review.NrrQUiBU/ftrace-comparison.txt)
+- **Phase 9.** Checked the result against the local stable rules. The
+  verdict rests on the observed build artifact. Runtime tracefs output
+  and deployment frequency remain unverified.
 
 **YES**
 
- Documentation/ABI/testing/debugfs-iio-backend | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ scripts/sorttable.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/testing/debugfs-iio-backend b/Documentation/ABI/testing/debugfs-iio-backend
-index 01ab94469432c..2a2f2e5508c05 100644
---- a/Documentation/ABI/testing/debugfs-iio-backend
-+++ b/Documentation/ABI/testing/debugfs-iio-backend
-@@ -8,13 +8,13 @@ What:		/sys/kernel/debug/iio/iio:deviceX/backendY/direct_reg_access
- KernelVersion:	6.11
- Contact:	linux-iio@vger.kernel.org
- Description:
--		Directly access the registers of backend Y. Typical usage is:
-+		Directly access the registers of backend Y. Typical usage is::
+diff --git a/scripts/sorttable.c b/scripts/sorttable.c
+index d7b50581c7329..88e49a5c42512 100644
+--- a/scripts/sorttable.c
++++ b/scripts/sorttable.c
+@@ -322,10 +322,23 @@ static int parse_symbols(const char *fname)
+ 		return -1;
+ 	}
  
--		Reading address 0x50
--		echo 0x50 > direct_reg_access
--		cat direct_reg_access
-+		  # Reading address 0x50
-+		  echo 0x50 > direct_reg_access
-+		  cat direct_reg_access
+-	while (fscanf(fp, "%16s %16s %c %*s\n", addr_str, size_str, &type) == 3) {
++	while (fscanf(fp, "%16s %16s %c%*[^\n]", addr_str, size_str, &type) == 3) {
+ 		uint64_t addr;
+ 		uint64_t size;
  
--		Writing address 0x50
--		echo 0x50 0x3 > direct_reg_access
--		//readback address 0x50
--		cat direct_reg_access
-+		  # Writing address 0x50
-+		  echo 0x50 0x3 > direct_reg_access
-+		  # readback address 0x50
-+		  cat direct_reg_access
++		/*
++		 * nm outputs size-less entries with a missing 2nd value, which
++		 * means fscanf() just misread its fields.
++		 *
++		 * These don't matter as a call site cannot be in an empty
++		 * function, so just skip them.
++		 *
++		 * nm pads address and size to the same width, so if their
++		 * widths differ, this is a misread.
++		 */
++		if (strlen(size_str) != strlen(addr_str))
++			continue;
++
+ 		/* Only care about functions */
+ 		if (type != 't' && type != 'T' && type != 'W')
+ 			continue;
 -- 
 2.53.0
 
