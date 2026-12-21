@@ -1,108 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862403;
-	b=vHEMxpW4iuaG1R/glsKOCF+TtP07TE7jbfotQq5+fNoYmYDE7bFwQ4N9YyvFokkeF+bp
-	 ED7zUGCOx+01Bw61e4OxPzP7kibVMZhVMEKfL2dxoTkxgWax7taVynUNOsmU9C7PXFtPU
-	 IpIHBTEilWrDlORs1FAAMFGlM+yIIiVKCh7mY87Edh1Dsv09mDg8FnOKw+ltzhGGv87SQ
-	 O704FudkIEbAIj2cWp9JQUgoNJwnPlzi/1cIWfMKo2Dr5jbALOUMonV73ZaYZKg7wEoKR
-	 VR8a6tAj0zS24Yv7u4lm2oaRCxBCw+Leml5RQ5qJtJjhA0UGhqLA4fxXsGH/d8EVv8A==
+	t=1797862413;
+	b=anZM/78ZA6K5ZPPmjzDftL/kBr0prVAomQWb+Z5WeE+5C5o2sYR0iVwYOqrn8ML9+djk
+	 Q7F67fHGsu6iFT5+5QmgEfWeLOkf+d9+5Mwz1BUUIrLxzufDIn5hSufxpJtV5GZj54KiJ
+	 g2aluVHdp3OD0DCmQaJihCysb7MD30VTT6tzKjafwMLaPlBIE5T9ow7mz8ZBKk6NprJqD
+	 FJ+jLAJwTPcalnqSVHe6a+QZqEitMYJdOZYi/5EwAGtTnq16cSkGi821Rk4NdI0nLIzW+
+	 aNODP8Tk5kJQUn51Jx+2sBp9EKHu2yDx/9w7ChBCHlMgD3viJBRnjSoNquFlLGnupEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862403;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=9PfHzkpcAfY5zD+yn0VcbXARx1N+QByeV5dbZvq2vAA=;
-	b=0Tu9rZGrEVH2TcwZN20QmXne/RCdKCGlCcNhDm2NlXY0Cz4B9QbaN+LFyj6gAHdebps9
-	 XY4DSwU2vgzPctUM0VVzJZ4B/+gi5k+ILqo2smoj/JFtuZ1B9c+H1h/h3sBVdTkR0U5Cq
-	 HdsC3nGbGVhuIaZ4UbjIffZvz39UYVwV65x/WoD5LcHJD9sAPD8ufx+BCS2l2rS0Dm2th
-	 /Tbn9yyqTOFZbNj4v9G8+YhsaDAzufgZU6Y5QW5me9R16BtojIbK8rV7+QdgByWNOc8gb
-	 B6IEpwft/jBisDbH09YSM9FKDx3uluYMXSDThwj0kbbZE1VAFdRv4VfWBRv103IQFMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862413;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=C/3LdRmT1rZnBEV2PgrQJqgWn6eimP5ko6FdWJzNRlY=;
+	b=j6gQezIKZzPguGakW7yQUdGNugYK1+arVpFWpvHJ+z9qrmuiWQkYQJMLZ+CnmHbGXHyv
+	 wnVdqeVOZke3nqx3J8+ISn/gMUNl9Rj7AvUUMG/CjR5O4nFYEzCjGN8EKp/vkJ4ETWQqu
+	 jeJS2/1l3QDSJQo0YqAthiRtdjPxKS78A6n4g5dOfAQBv6zRwoDKQTZV8+TwLfqaseC8c
+	 rwWLgFwmgm20oxj5z04Jf8zftKQTdMrhDiyR2tt66UGRQnAcR9zXETU5uS8VuJSCchVJX
+	 HTOBJM2A2BNEbgFkRUo91qer8Grn3xddXncG6Nef8V9s9YauonAiABS3IvcipsYO43A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=BpCuOaT8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Bj1DhNxv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=To4PFIOZ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=J4ihR6ek;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A8Q7ohmF;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81319606A31A;
-	Mon, 21 Dec 2026 14:13:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81319606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F5F9606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 14:13:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F5F9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=BpCuOaT8;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Bj1DhNxv;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=To4PFIOZ;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=J4ihR6ek
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 292C8224D8;
-	Mon, 21 Dec 2026 14:13:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797862400; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9PfHzkpcAfY5zD+yn0VcbXARx1N+QByeV5dbZvq2vAA=;
-	b=BpCuOaT8w+xETZkFl+pW6znyRcM2iHD08ehSXurGVcyWigtCLapGpAf3BLscSqElYc3Duk
-	lCqSXoeGiifYFYdtDlIJVXHFrkE8SuaKb+A48Hu3J6RN5pw1EDmSDtLgdn22ykjBT7H8F6
-	alavCOtSpmO7OQOwRjmIOllzz0IOQkY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797862400;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9PfHzkpcAfY5zD+yn0VcbXARx1N+QByeV5dbZvq2vAA=;
-	b=Bj1DhNxv5lldi9uHYitEfyE4S2+sYEnpq+qSzG7DLwt+u/F/SheGuNgQtnliFQv01AmoBn
-	GjM/kJ9fAkcbPaCg==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797862399; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9PfHzkpcAfY5zD+yn0VcbXARx1N+QByeV5dbZvq2vAA=;
-	b=To4PFIOZnI81Tf9Gna5YQkLMjKB1a/Kvgzn10xtcje8qz9oVKajdmAgns49xkvKVZ9G2W3
-	DIeDd4ZfXiMZuS12/h6aFiF/IYoe7ri3CzWEc2HfIsiD4ieCheoWqelgogsmEhx+rLE6nB
-	grautzC49WclkyJ9bIlqFyBivkSx4hM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797862399;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9PfHzkpcAfY5zD+yn0VcbXARx1N+QByeV5dbZvq2vAA=;
-	b=J4ihR6ekUyPDF/gCPz/mEjTU868dJCyG7Irux0aCGDRRTXk/YjHzpOh5AF8RF5soFIdjpo
-	mLlv4F+tG1rPuoCw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B46161339F;
-	Mon, 21 Dec 2026 14:13:18 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id xfVuJ/4zKWtxBQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Mon, 21 Dec 2026 14:13:18 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 445F9192613; Mon, 21 Dec 2026 15:13:18 +0100 (CET)
-Date: Mon, 21 Dec 2026 15:13:18 +0100
-From: Jan Kara <jack@suse.cz>
-To: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Jan Kara <jack@suse.cz>, 
-	Andrew Morton <akpm@linux-foundation.org>, Heming Zhao <heming.zhao@suse.com>, 
-	Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>, linux-ext4@vger.kernel.org, 
-	ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org, Kun Hu <huk23@m.fudan.edu.cn>, 
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A8Q7ohmF
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so24530925e9.1
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 06:13:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797862412; x=1798467212; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=C/3LdRmT1rZnBEV2PgrQJqgWn6eimP5ko6FdWJzNRlY=;
+        b=A8Q7ohmFgd2QbhnQFdh3x3jknl30B7z/IOS7nH5ERtvu7sAKYSNndlGDAjYo506PYP
+         tMT2BPfo3r795W7YFv5rtKYtzX5ED47ynIbaKhjPJwT0AZsUi/v6HEBUG0S4HkVnBd4i
+         ZnlkSf8puSRvGDeR/EZiaaok0H3HAVe22I0cTChPSRDb/V7vjHh4ZKYi273TNh/ddth4
+         FocQOanjJh5GTJXt279MKrZUfPObht4RAh1O4LebeMoqKFxFDzimT2b4DC+20fJvMyGF
+         F7FF+l1hB1lRTVckIP+2fS9JoE5glNyg4MqVgpREDFMmI1g+Izl0RUjyh878CjjtETcb
+         8woQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797862412; x=1798467212;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=C/3LdRmT1rZnBEV2PgrQJqgWn6eimP5ko6FdWJzNRlY=;
+        b=A8VEBsGyziJpimgzESIt6H802Mvr9YYinJEgic4CouZ4sjRHZLBuLRJSxFMm4QDVaw
+         QMjYsZjujqPBeoQcBOd1rbuBQqORakhlQkGXmytgdXcIrsY2EPJUaPVd9XGNz18z6UCd
+         QdkriQPjEONxd06IIhYIJeOdq8pu9BoKVOu8kUtLLVsFd/P4aE2sH6dnrytjA8CNW8bC
+         CLiFGfOOtif5mMRt8Y1HnGndHm5hUFZyhNif0qHvnKp80knzk6gaPEaNTsLv+44s2eyk
+         hKLh+Ay+wjaQJm2hAPiNoINr43SwxLbQzVTAKiQ8NphmSknm7pc5w1RoxtTgMCIH+o5y
+         54tg==
+X-Forwarded-Encrypted: i=1; AL+hErEyWGBNBV8TG+W/9aDnZKlC/CQn70rcoq1NIXf4LKAvvRyjJ09P6ozPd8etfyP/A9VA2KwPgc4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpqP6C1JZKJYcfRWmI/N5/3g+vWEhgZYD8ZmSdblMyvA15WT2H
+	rbOWaFBmeoPAxgw1bRZwVXvegeknb04s9QtV1Io8RszSF1lzHVpdkYjT
+X-Gm-Gg: AZFdTZd+SYMr4ez8ALZFnCTW1FFJXe5PhfFopjooS88rIMPvKdhzxGc8a6J7yNOYjWg
+	W6TCj4ORPjD1Eu5/YCViH9H94ETTFxmHC/EsuFUB0F/0vmx5clOTZQnrgzQaOqclU6EMf3YJm+3
+	79RJr5G/1qZ1RGIMTrpBVxkbpQyHmY4iRMKoHWx2YmJ00SzylYY/JyMerGLrcadnkSKn6cSsJoA
+	xjtoQ7dYa+YasXoA0+0kP22/YoxVsE/c26hf1F+hBaMf6w5PEe9J8rPaw1iM2VB5Ef+kdpdfOD9
+	qFfJXPVPUlSgXVzSJyKLTuWOkUXSVfnIP18R0bsdYWQ9v/PRqveiuWd5LAXiXZ9KwY7bRczk5eV
+	RBrwxX06T6Fah1ns9bHyS+i4uRzMXr3AiFoRORyxHKCverqD+KI49xht9a2B6Ri0bOBOu2dxCwk
+	/R8MY7B7Q5Ea6lvP1f0WX3GwGrYkVsXgwOA4rE/hyehCDcNR+4ebA+gTFZr/pzGqL0pEiMdScqe
+	5/aN/+Ywsy4FBogPq3wYwygCYB8LfpPrgvlbSMPkbP7vSX9rI2p8mPavjwNakBkKXjXPpD1Efuq
+	EgiiJ1iTBzl02cvnjRPCAA/S4pCRgwSjPZ3EUopu1z3p5ew/iHFkqG/RKWncd5lqMZMfFclc0jC
+	yK/sU/Zg4K9pYw2ZGe5+M/ByPxay1ssmnhmGwIDA5nhWd0LDditW8oAYIezjGi78YDj6a8zO+Uk
+	phAneS6Q==
+X-Received: by 2002:a05:600c:83c8:b0:4bd:8bad:b53a with SMTP id 5b1f17b1804b1-4bdb2734044mr129956965e9.2.1797862411414;
+        Mon, 21 Dec 2026 06:13:31 -0800 (PST)
+Received: from fre3dom.speedport.ip (p200300e37f29b01865ced5aaf3d55b65.dip0.t-ipconnect.de. [2003:e3:7f29:b018:65ce:d5aa:f3d5:5b65])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eedde09ecdsm17444984f8f.4.2026.12.21.06.13.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 06:13:31 -0800 (PST)
+From: Javid Rzayev <javid.rzyv@gmail.com>
+To: karol.wachowski@linux.intel.com,
+	andrzej.kacprowski@linux.intel.com,
+	dawid.osuchowski@linux.intel.com
+Cc: ogabbay@kernel.org,
+	jacek.lawrynowicz@linux.intel.com,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Javid Rzayev <javid.rzyv@gmail.com>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] jbd2: guard j_sb_buffer in jbd2_journal_update_sb_errno()
-Message-ID: <a7iwna3c5e55ym45huocja3ppkirkxb7norybk2uhloak7mxyd@l3e4353savv5>
-References: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
+Subject: [PATCH v3] accel/ivpu: Add PCI shutdown callback
+Date: Mon, 21 Dec 2026 15:13:25 +0100
+Message-ID: <20261221141326.47255-1-javid.rzyv@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,100 +102,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
-X-Spam-Flag: NO
-X-Spam-Score: -12.80
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,fudan.edu.cn:email,imap1.dmz-prg2.suse.org:helo,alibaba.com:email,suse.cz:email]
-X-Spam-Level: 
+Content-Transfer-Encoding: 8bit
 
-On Sat 19-12-26 10:42:56, Joseph Qi wrote:
-> journal_fail_superblock() clears journal->j_sb_buffer when the journal
-> superblock cannot be validated or reset, so that jbd2_journal_destroy()
-> will not write back a bogus superblock.  jbd2_journal_destroy() guards
-> j_sb_buffer before writing the superblock, but it first calls
-> jbd2_journal_abort() when jbd2_check_fs_dev_write_error() reports a
-> writeback error, and jbd2_journal_abort() -> jbd2_journal_update_sb_errno()
-> dereferences j_sb_buffer unconditionally:
-> 
->   BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
->   Write of size 8 at addr 0000000000000000
->   jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
->   jbd2_journal_abort (fs/jbd2/journal.c:2628)
->   jbd2_journal_destroy (fs/jbd2/journal.c:2179)
->   ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
->   ocfs2_mount_volume (fs/ocfs2/super.c:1817)
-> 
-> This is reachable when mounting a corrupted ocfs2 image: ocfs2_journal_init()
-> marks the journal loaded, then jbd2_journal_load() -> journal_reset() fails
-> with "Journal too short" and NULLs j_sb_buffer; the mount error path destroys
-> the journal and, if a fs-dev writeback error is recorded, aborts it and
-> dereferences the NULL j_sb_buffer.
-> 
-> Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is NULL;
-> there is no superblock buffer to update in that case.  This also covers the
-> ext4 caller.
-> 
-> Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
-> Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
-> Fixes: f6f50e28f0cb ("jbd2: Fail to load a journal if it is too short")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+The driver has no shutdown callback so when system shuts down or reboots
+NPU stays running and PCI core even wakes it first. So when NPU attached
+in to VM, after virsh shutdown or a clean poweroff inside the VM, the
+host's FLR on the NPU freezes the whole host.
 
-This is OK as a quick fix for stable so feel free to add:
+Use the already existing ivpu_remove() as PCI shutdown callback, like
+habanalabs does. It is safer and already tested path.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+Fixes: 35b137630f08 ("accel/ivpu: Introduce a new DRM driver for Intel VPU")
+Cc: stable@vger.kernel.org
+Signed-off-by: Javid Rzayev <javid.rzyv@gmail.com>
+---
+Sorry for the noise with v1 and v2.
 
-Just as a suggestion, instead of setting j_sb_buffer to NULL, we could use
-BH_Verified bit to indicate whether the buffer is valid and if
-jbd2_write_superblock() would and jbd2_journal_destroy() would just avoid
-writing the sb if BH_Verified is not set. That would IMHO be overall
-cleaner and more robust approach.
+Changes in v3:
+- Now I use already existing ivpu_remove() as shutdown callback,
+  same like habanalabs does, also in my previous tests modprobe -r
+  before poweroff always kept host alive
+- In v2 reset_lock stayed held after shutdown and it can make
+  deadlock in device_shutdown(), Sashiko AI review found it
+- v2: https://lore.kernel.org/all/20261220162644.6857-1-javid.rzyv@gmail.com/
 
-								Honza
+Changes in v2:
+- I made own shutdown function in ivpu_pm.c after Sashiko AI review
+- v1: https://lore.kernel.org/all/20261219011055.6522-1-javid.rzyv@gmail.com/
 
-> ---
->  fs/jbd2/journal.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
-> index a1d87655dde4..9d4efa824793 100644
-> --- a/fs/jbd2/journal.c
-> +++ b/fs/jbd2/journal.c
-> @@ -2053,6 +2053,10 @@ void jbd2_journal_update_sb_errno(journal_t *journal)
->  	journal_superblock_t *sb = journal->j_superblock;
->  	int errcode;
->  
-> +	/* j_sb_buffer is NULL after journal_fail_superblock(); nothing to write */
-> +	if (!journal->j_sb_buffer)
-> +		return;
-> +
->  	lock_buffer(journal->j_sb_buffer);
->  	errcode = journal->j_errno;
->  	if (errcode == -ESHUTDOWN)
-> -- 
-> 2.39.3
-> 
+I tested on my Arrow Lake NPU 8086:ad1d, NPU passed to KVM guest.
+With the same guest kernel without this patch (base bc1673beace7)
+host hangs. With v3 host is alive 4 out of 4: on host 7.4-rc7 one
+poweroff and one virsh shutdown right after host boot, and on host
+6.12.122 also one poweroff and one virsh shutdown.
+
+How to reproduce: in the guest run npuload (a small program which
+opens /dev/accel/accel0 and creates buffers in a loop) and right
+after it poweroff.
+
+ drivers/accel/ivpu/ivpu_drv.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/accel/ivpu/ivpu_drv.c b/drivers/accel/ivpu/ivpu_drv.c
+index 2c761a6aa6ca..e52617ab3f62 100644
+--- a/drivers/accel/ivpu/ivpu_drv.c
++++ b/drivers/accel/ivpu/ivpu_drv.c
+@@ -959,6 +959,7 @@ static struct pci_driver ivpu_pci_driver = {
+ 	.id_table = ivpu_pci_ids,
+ 	.probe = ivpu_probe,
+ 	.remove = ivpu_remove,
++	.shutdown = ivpu_remove,
+ 	.driver = {
+ 		.pm = &ivpu_drv_pci_pm,
+ 	},
+
+base-commit: bc1673beace7c40712458c6811c2a44363e57333
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+2.47.3
+
