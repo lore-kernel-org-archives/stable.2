@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873417;
-	b=MRYfLIHCFfUV5Fu9Nl6+FtjU+YsZhxc3WIMLTaKDrO+2ZeWqASbQwwEEBKbt2JCIqadD
-	 ZjTkuIX1wz/zOmcXaSDOI+kVn9smF/DqiiIqahzTCM8pgq3WWTzdAgzuuFYQwaSEH27/j
-	 PnXueWI00OfocPDmkQCBQhiy/vuUQskf8NO62m4qWD2hjPSVn2Pdu06+jI7K6g/23JOTd
-	 /hr5/2jleyUcTt8fRKhn/CKRcwTxNB8IzcDuMa8y6jRWWGa65J11lGg4vX+qUqO/0n/Gt
-	 WpVC8Lx+tKs1lpLwqyQGFh6cGGHpBvAh26ys5oXEcsNMa46iCjFRiCOt36e/6m4eRpg==
+	t=1797873421;
+	b=H9tfUAy8vrHWULiEpU6vbtfS2Nmdofovu969I4kGrkDMmiPDjsiKIhMMYuUneixcLF86
+	 X15coDXPbNoZs549DOT1t+XkKVE7Ps3Qh69xu75M1WD9isC3nnUJKSGzAWe7L3j+OBjLH
+	 lItMR2D90l/XBBlOF/lUG2E+mmppQ3p6algpxQOXuM702a+1r9w8TSxOrr5bKDX5W2KKH
+	 VSIJz9oegt2UssDc1cybIuACINrGN9MjWBapKWrqwdCJPCF5yrxO9okEWKJbRXu6EPwI0
+	 f3h+0dZ1yV9hSowoQEf92mloD9OXeaJMUIedKJInoyJCA+98X1nsc1ylSmj4atBx31A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=8w8J7wzVvr7atqrCUnbBMUeIg0xfylQeVgBKMYvY/oE=;
-	b=24RCkmyicv4ViA0U1z1048rRCu+iYODwewW6M75aKv6SsTzGa3Atbam8ZEYoQ7fi8g7F
-	 5X7rv6wvJADwtUX7M27lBbg3PLAygZ8NbEh6eJrCpsT9B9nlEyIUClglMUxEmZCxDqizp
-	 GosuD8jx7LbjAZN00nt1XaFIm29TkUxo16VmeT3SJ7ie9uTCs3dwV4XIURpLrjV78m1ax
-	 QdtGAvg3A9d7VMoMjrUAzDV9aqx+b0/DHhNQs/vzVavolWcNHSvHXeSOnLI0OSynB3qLp
-	 Ua0Ujmf7xAZqZz1/q+fQCy0qVfQSMnaeI1tpWP2NCiNQLZS/5qVgvV680QDH0u+LXCQ==
+	bh=/BPMSg/UNSBPoP6+oYQlrC4UmQGaKI3u5/M9WylvCHw=;
+	b=JJEL7ilABAjlKkk8OhDoRx5guqONpU9u3hgjnZ/bAUblXy8SUDzhClBL/vTpERKXfA+8
+	 x41pEqT2qYL9gPnJL9V2Yf0W2v2CVR/TxsJud8T6C3ipmf2/PMqLV7zv3DUMG3BelEjx+
+	 O7/brAXIgd6F96/sL5/ABHbzRiIsFGMgX7GROlFw70zDIx7XiOMyyoG0gJDlR0VU9yw0G
+	 7+z0iWUvqyvCzogje/k/hPQDxVLcW1rtopJFAvTyPROIRCOgFP84S7JDtwfZXE45SYrAI
+	 amlSoWX9giMSM0k+YRDZwGcEpdXf/WJfm3z5OIZ+Z8POP5szn+jM72+81KW0Ho5NhYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZX+mWCb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RghR9cAN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C49607C8B5;
-	Mon, 21 Dec 2026 17:16:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D269606EB0A;
+	Mon, 21 Dec 2026 17:17:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RZX+mWCb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 138A01F000E7;
-	Mon, 21 Dec 2026 17:16:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RghR9cAN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F71B1F000D9;
+	Mon, 21 Dec 2026 17:17:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873417;
-	bh=8w8J7wzVvr7atqrCUnbBMUeIg0xfylQeVgBKMYvY/oE=;
+	s=k20260515; t=1797873421;
+	bh=/BPMSg/UNSBPoP6+oYQlrC4UmQGaKI3u5/M9WylvCHw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RZX+mWCbQU0fwqxRHfSDTdwcVmlDx2dEKamJZvukaBfZBe2BVuNNbu/eHBHGjMVPd
-	 2TryJAoGjdsMWbZC75Rvd1aTpd7yjVsK6VnrKTFNvgG4OcRUnJghnn3Zn7CL1l6k9i
-	 gf9+IkfAEvK/CG4z89hkI5biV4M4ltMd4D31h0O8QGtxn+dBy/7z1plVZya0NV4m79
-	 XUZZjQV/q3cqdSSbLbciq3NZBflwDLB3u1q9ogrP2imXmQOiMzWVllzwaAut7wJZjD
-	 Og1bjb93FaSsvkemY3x/e6e65g31J1xkvhqT0S1Pi9qUP2zbmlBesEokopm9hMdGjI
-	 ocTf89wRqavrA==
+	b=RghR9cANkcUl0pQjHh8vw5hjC/5uocUp+Do3JSfE/S9ibW2hxwhBcZlVi9y01ToQD
+	 ZeOzX+0SnqxqEjrdJ0zHWiMWeeFin2ZjxHrOWrXKX3tLFImLYunminK0te4xRQZHLx
+	 J2ss8AZRWvVgS3oKFTVOkStyqxeKcbBa/VUmIpiVVV/6WleZ0ar9aQMtS0Px3tjR+z
+	 JQDdlBS9OyWwNLFXSa7jBFSOc4Q4qFgn1OKeB9XiXTS02V7tghhHq3SZ5TdZhsAUUB
+	 IhwJhpJsah6a4WSbOZjacfPA5VK6gFavjj4oWRh8ZDzH2sN2OMnzRxQ+FlZq5cf02K
+	 fwqfIfH+PnLug==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zhang Heng <zhangheng@kylinos.cn>,
-	Harry Nixon <harryanixon@yahoo.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Serin Yeh <serin.yeh@intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: Fix speakers on ThinkBook Plus G3 IAP
-Date: Mon, 21 Dec 2026 11:50:32 -0500
-Message-ID: <20261221171316.1184659-117-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] media: ipu-bridge: Add support additional link frequency
+Date: Mon, 21 Dec 2026 11:50:34 -0500
+Message-ID: <20261221171316.1184659-119-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,379 +71,321 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhang Heng <zhangheng@kylinos.cn>
+From: Serin Yeh <serin.yeh@intel.com>
 
-[ Upstream commit 12455e2b8c3ae5ca368f368d8169ca37e9f718be ]
+[ Upstream commit f9536a8065d9eed0d9114878c56ffc4e5a18bdfc ]
 
-Lenovo ThinkBook Plus G3 IAP shares PCI SSID 17aa:3891 with Yoga Pro
-7 14AHP9, but has a different codec SSID (0x17aa3875). Use
-HDA_CODEC_QUIRK to select ALC287_FIXUP_CS35L41_I2C_2 and add ACPI
-_SUB values 17AA3845/17AA3846 to the CS35L41 property table, since
-the BIOS provides no _DSD.
+Support additional frequency 900 MHz for the OV05C10 sensor
 
-Reported-by: Harry Nixon <harryanixon@yahoo.com>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222053
-Tested-by: Harry Nixon <harryanixon@yahoo.com>
-Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
-Link: https://patch.msgid.link/20261001033920.111061-1-zhangheng@kylinos.cn
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Serin Yeh <serin.yeh@intel.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `12455e2b8c3a` to the locally checked-out **v7.3.6** tree. Its
-current driver selects the Yoga speaker fixup on the ThinkBook and lacks
-both amplifier property entries. The reporter confirmed audible playback
-after applying all five table entries. The commit applies to v7.3.6
-without code changes, and both patched source files compiled. [Hardware
-test report](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c12)
+The local tree is Linux 7.3.6. Upstream commit `f9536a8065d9` is not in
+this tree. It should be backported: OV05C10 modules that run at 900 MHz
+never bind, because the in-tree bridge advertises only 480 MHz.
 
-### Phase 1 — Commit message
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | **ALSA / HDA**, verb **Fix**. Restore the built-in
-speakers on the Lenovo ThinkBook Plus G3 IAP. |
-| 1.2 Tags | `Reported-by` and `Tested-by` both name Harry Nixon
-`<harryanixon@yahoo.com>`. `Signed-off-by` names Zhang Heng
-`<zhangheng@kylinos.cn>` and Takashi Iwai `<tiwai@suse.de>`. There are
-no `Fixes`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The
-remaining two trailers are [Closes — Bugzilla
-222053](https://bugzilla.kernel.org/show_bug.cgi?id=222053) and [Link —
-original submission](https://patch.msgid.link/20261001033920.111061-1-
-zhangheng@kylinos.cn). |
-| 1.3 Body | The ThinkBook and Yoga Pro 7 14AHP9 share PCI subsystem ID
-`17aa:3891`. The ThinkBook has codec subsystem ID `17aa:3875`, and its
-firmware omits the amplifier `_DSD` properties. The message gives no
-affected version or crash trace. The report identifies silent speakers
-and two failed amplifier probes on Ubuntu `7.0.0-34-generic`. [Original
-report](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c0) |
-| 1.4 Hidden fix | The subject states the bug directly. The reason both
-drivers need entries is independently demonstrated by the reporter’s
-partial-patch and complete-patch tests. [Partial
-test](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c7) · [Complete
-test](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c12) |
+**Step 1.1:** Record: [media: ipu-bridge] [Add support] [second CSI-2
+link frequency, 900 MHz, for the OV05C10 / ACPI HID OVTI05C1 sensor].
 
-### Phase 2 — Diff analysis
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Serin Yeh <serin.yeh@intel.com> (author)
+- Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+- Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com> (media
+  maintainer, committer)
+- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
+  Fixes/Cc stable is expected for this review and is not a negative
+  signal.
+- Upstream identity: `f9536a8065d9eed0d9114878c56ffc4e5a18bdfc`, author
+  date 2026-04-24, commit date 2026-09-03.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c` adds four lines.
-`sound/hda/codecs/side-codecs/cs35l41_hda_property.c` adds four. Total
-**+8/−0**, comprising five table entries and three comment lines. No
-function changes. |
-| 2.2 Hunk behavior | **Hunk 1** inserts codec `17aa:3875` before the
-shared Yoga PCI entry, selecting `ALC287_FIXUP_CS35L41_I2C_2` during
-codec probe. **Hunk 2** supplies two externally boosted amplifiers, left
-then right, with reset GPIO index 0 for `_SUB` values `17AA3845` and
-`17AA3846`. **Hunk 3** maps `CSC3551` with either `_SUB` to
-`generic_dsd_config`, making those settings reachable during amplifier
-probe. |
-| 2.3 Mechanism | Two hardware-description problems combine. The first
-matching PCI entry selects the Yoga fixup, and the amplifier driver
-falls back to firmware that lacks `cirrus,dev-index`. On the reported
-machine, fixing only the properties let both amplifiers probe, but the
-speakers remained silent while the Yoga fixup was active. [Probe
-results](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c7) ·
-[Diagnosis of the PCI
-match](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c11) |
-| 2.4 Quality and risk | The new codec entry uses a full device-ID mask.
-Other codec IDs skip that entry and can still match the existing Yoga
-PCI rule. Both ACPI IDs reuse an existing configuration also used by
-Lenovo `17AA3865` and `17AA3866`. The main validation limit is physical
-playback coverage for `17AA3845`. [Local match logic](/home/sasha/linux-
-cve/sound/hda/common/auto_parser.c:1023) · [Existing amplifier
-profiles](/home/sasha/linux-cve/sound/hda/codecs/side-
-codecs/cs35l41_hda_property.c:127) |
+**Step 1.3:** Record: The body only says the patch supports an
+additional 900 MHz frequency for OV05C10. It does not include a stack
+trace, a version range, or a root-cause writeup. The failure mode is
+documented outside the message: the sensor driver refuses to probe when
+900 MHz is missing from the bridge’s `link-frequencies` property (`no
+link frequency 900000000 supported`, probe returns `-EINVAL`).
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is a hardware-enablement fix written as “add
+support.” The table already lists OVTI05C1; the change completes the
+frequency set the sensor driver requires. Without 900 MHz the camera
+does not bind.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame through the Realtek driver split `aeeb85f26c3b`
-traces the shared PCI entry to `ad22051afdad9`, present in mainline
-**v6.10** and in this checkout. That dates the conflicting Yoga match.
-The first kernel on which this ThinkBook had silent speakers is
-unverified. The neighboring Lenovo amplifier fallback entries trace to
-`7a62ab9180196`. |
-| 3.2 Fixes target | No `Fixes` trailer to follow. I inspected
-`ad22051afdad9` directly. It added the `17aa:3891` bass-speaker quirk
-for the Yoga, which explains why replacing that entry outright would
-risk regressing the Yoga. |
-| 3.3 File history | Local history includes `6485da8579e2b`, a similar
-Lenovo Legion CS35L41 quirk. Recent Realtek changes concern other
-machines. The candidate is a standalone patch. |
-| 3.4 Author | Zhang Heng is a recurring HDA quirk contributor. The
-path-limited author history includes ThinkBook G8+ support
-(`4322ac247f4ce`) and a previous Lenovo quirk-order correction
-(`7e77c09e23dae`). Sound maintainer Takashi Iwai committed this patch.
-[Sound maintainers](/home/sasha/linux-cve/MAINTAINERS:25611) |
-| 3.5 Prerequisites | v7.3.6 contains `HDA_CODEC_QUIRK`, codec-aware
-first-match lookup, the two-amplifier I²C fixup, the property
-dispatcher, and `generic_dsd_config`. No prerequisite backport was
-identified. |
+## PHASE 2: DIFF ANALYSIS
 
-### Phase 4 — Mailing list and hardware report
+**Step 2.1:** Record: `drivers/media/pci/intel/ipu-bridge.c`, +1/−1. One
+entry in `ipu_supported_sensors[]`. Single-file, surgical.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
-revision, posted October 1, 2026. The thread contains the patch and
-Iwai’s acceptance reply. Neither message raises an objection, requests
-changes, or nominates the patch for stable. [Submission](https://lore.ke
-rnel.org/all/20261001033920.111061-1-zhangheng@kylinos.cn/) ·
-[Maintainer reply](https://lore.kernel.org/all/87cxtrxggx.wl-
-tiwai@suse.de/) |
-| 4.2 Recipients | `b4 dig -w` identified sound maintainers Takashi Iwai
-and Jaroslav Kysela, Cirrus maintainers David Rhodes and Richard
-Fitzgerald, the sound and kernel lists, the Cirrus patches list, and the
-reporter. The thread documents Iwai’s response. [Original submission](ht
-tps://lore.kernel.org/all/20261001033920.111061-1-zhangheng@kylinos.cn/)
-|
-| 4.3 Bug report | One identified user reported that the speaker sink
-showed active playback while both amp probes failed with `-EINVAL`.
-After restoring the missing codec hunk, the reporter heard the startup
-sound and music. The working `7.0.14` log shows codec match `17aa:3875`
-and separate left and right amplifier bindings for `17AA3846`.
-[Report](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c0) ·
-[Playback
-confirmation](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c12) ·
-[Working boot log](https://bugzilla.kernel.org/attachment.cgi?id=310975)
-|
-| 4.4 Series | `b4 dig -a` found a single v1 patch. All five functional
-entries in the Bugzilla test patch match the commit. The reporter’s ACPI
-dump independently confirms that the same `CSC3551` device can return
-**either** `_SUB` value and declares two I²C addresses, `0x40` and
-`0x41`. [Test
-patch](https://bugzilla.kernel.org/attachment.cgi?id=310941) · [ACPI
-dump](https://bugzilla.kernel.org/attachment.cgi?id=310937) |
-| 4.5 Stable discussion | Searches by subject and bug reference found no
-separate stable-list discussion. This is a search result only and
-carries no weight in the verdict. |
+```86:86:drivers/media/pci/intel/ipu-bridge.c
+        IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000),
+```
 
-### Phase 5 — Code semantics
+becomes `IPU_SENSOR_CONFIG("OVTI05C1", 2, 480000000, 900000000)`.
+`MAX_NUM_LINK_FREQS` is 3 (`include/media/ipu-bridge.h`), so two
+frequencies fit the existing array.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The affected objects are
-`alc269_fixup_tbl`, `cs35l41_config_table`, and
-`cs35l41_prop_model_table`. |
-| 5.2 Callers | `alc269_probe()` passes the codec table to
-`snd_hda_pick_fixup()`. On the amplifier side, `cs35l41_hda_read_acpi()`
-calls `cs35l41_add_dsd_properties()`, which walks the model table. Its
-selected callback, `generic_dsd_config()`, walks the configuration
-table. [Codec probe](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:9458) · [ACPI
-probe](/home/sasha/linux-cve/sound/hda/codecs/side-
-codecs/cs35l41_hda.c:1914) · [Property dispatcher](/home/sasha/linux-
-cve/sound/hda/codecs/side-codecs/cs35l41_hda_property.c:576) |
-| 5.3 Callees | The selected fixup invokes `cs35l41_fixup_i2c_two()`.
-During pre-probe, `comp_generic_fixup()` initializes component matching
-for two `CSC3551` I²C amplifiers and installs the PCM playback hook.
-`generic_dsd_config()` supplies GPIO mapping, channel position and boost
-configuration. [Component setup](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:3292) · [Two-amp
-fixup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:3407) ·
-[Property handling](/home/sasha/linux-cve/sound/hda/codecs/side-
-codecs/cs35l41_hda_property.c:243) |
-| 5.4 Reachability | These are normal codec and I²C driver probe paths.
-`cs35l41_hda_i2c_probe()` calls `cs35l41_hda_probe()`, which reads ACPI
-and propagates a property failure as a probe error. Users experience the
-result during ordinary playback. [I²C entry point](/home/sasha/linux-
-cve/sound/hda/codecs/side-codecs/cs35l41_hda_i2c.c:13) · [Probe error
-handling](/home/sasha/linux-cve/sound/hda/codecs/side-
-codecs/cs35l41_hda.c:1985) |
-| 5.5 Similar patterns | The same local codec table places specific
-Legion codec entries before a shared PCI entry. The Lenovo 13X entries
-demonstrate the corresponding two-amp property fallback. [Codec ordering
-precedent](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8375)
-· [Property precedent](/home/sasha/linux-cve/sound/hda/codecs/side-
-codecs/cs35l41_hda_property.c:127) |
+**Step 2.2:** Record: Before, the bridge publishes one link frequency
+(480 MHz) on the OVTI05C1 software-node endpoint. After, it publishes
+480 MHz and 900 MHz. `ipu_bridge_create_fwnode_properties()` copies
+`cfg->link_freqs` for `cfg->nr_link_freqs` entries into the `link-
+frequencies` property. Normal probe path for that HID only. The 480 MHz
+value stays.
 
-### Phase 6 — Local applicability
+**Step 2.3:** Record: [Hardware enablement / quirk-class table update].
+The bridge is the source of the firmware link-frequency list. The
+OV05C10 driver menu is `{900000000, 480000000}` and it rejects probe
+unless every menu entry is present in that list. A bridge that lists
+only 480 MHz fails the 900 MHz check.
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Yoga PCI entry is present. A search of `HEAD` found
-neither the ThinkBook codec entry nor either amplifier `_SUB` entry
-under `sound/hda`. [Local Yoga entry](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:8393) |
-| 6.2 Application | The commit’s standard Git diff passes `git apply
---check` against both the checkout and index. The supplied 20-line-
-context rendering fails on an unrelated `0x3856` context row absent
-locally. The ordinary commit diff needs **no adjustment**. I applied it
-to temporary copies of the v7.3.6 files and compiled both patched
-objects. |
-| 6.3 Equivalent fixes | Searches by model, IDs and bug reference found
-no equivalent local fix. The local automatic Cirrus companion detector
-handles `CSC3554`, `CSC3556`, and `CSC3557`. Its device table does not
-cover this machine’s `CSC3551`. [Companion detector](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:3313) |
+**Step 2.4:** Record: Obviously correct and minimal. Same shape as the
+OV08x40 entry already in this file (`3, 400000000, 749000000,
+800000000`). No API, locking, or allocation change. Extra firmware
+frequencies are ignored by `v4l2_link_freq_to_bitmap()` when at least
+one driver frequency matches, so a 480 MHz-only consumer still matches.
 
-### Phase 7 — Subsystem context
+## PHASE 3: GIT HISTORY
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in scope. The affected subsystem is
-ALSA HDA, specifically the Realtek ALC287 codec and Cirrus CS35L41 I²C
-speaker amplifiers on this laptop. |
-| 7.2 Activity | The most recent 20 local HDA commits include speaker,
-headset, LED and probe fixes. Recent changes to the two candidate files
-include comparable model-specific speaker quirks. |
+**Step 3.1:** Record: The OVTI05C1 line was introduced by
+`abe3f43438be8` (“media: ipu-bridge: Add OV05C10 to the list of
+supported sensors”, Hao Yao, committed 2025-11-13) as
+`IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000)`. That commit is in this
+tree. `git blame` attributes line 86 to that commit.
 
-### Phase 8 — Impact and risk
+**Step 3.2:** Record: No Fixes: tag. The incomplete table is the
+original OV05C10 addition, which is in this tree. Not applicable as a
+separate Fixes lookup.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Platform- and driver-specific. Affected users run the
-ThinkBook Plus G3 IAP with the ALC269-family codec driver and CS35L41
-I²C side-codec support. [Realtek Kconfig](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/Kconfig:45) · [Cirrus
-Kconfig](/home/sasha/linux-cve/sound/hda/codecs/side-codecs/Kconfig:43)
-|
-| 8.2 Trigger | Normal driver probe on the affected hardware. An
-ordinary playback attempt exposes the silence without requiring
-privileged user action or a timing race. [Observed
-behavior](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c0) |
-| 8.3 Severity | **HIGH for the affected device function.** Both built-
-in speakers are unusable even though the audio stack presents a running
-speaker sink. [Reporter’s
-diagnostics](https://bugzilla.kernel.org/show_bug.cgi?id=222053#c0) |
-| 8.4 Trade-off | **High benefit for affected owners, low regression
-risk.** Playback recovery is demonstrated. The change adds five exact
-table entries, reuses working driver paths, and preserves the existing
-Yoga PCI fallback. |
+**Step 3.3:** Record: Recent history of this file is a series of HID and
+frequency-table updates plus a few real bugfixes (IVSC use-after-free,
+DMI rotation). The closest precedent in-tree is `784e010ed1e1c` (“media:
+ipu-bridge: Add support for additional link frequencies”), which widened
+OV08x40 from one frequency to three. This patch is standalone, not
+“patch X/Y”.
 
-### Phase 9 — Synthesis
+**Step 3.4:** Record: Serin Yeh has no other commits under
+`drivers/media/pci/intel/` in this tree. Hans de Goede, who reviewed it,
+is the author of much of this table. Sakari Ailus committed it on the
+media tree.
 
-**9.1 Record:** Evidence for backporting includes the reproduced
-failure, the partial test showing why both drivers need the change, the
-working stereo binding log, the firmware evidence for both IDs, and a
-clean local application and object build. The remaining uncertainty is
-runtime coverage. The documented hardware test used `17AA3846` on
-`7.0.14`. Playback on `17AA3845` and a hardware boot of the patched
-v7.3.6 tree were not independently verified.
+**Step 3.5:** Record: No in-tree prerequisite. The macro,
+`nr_link_freqs`, and the OVTI05C1 row already exist. `git merge-base
+--is-ancestor f9536a8065d9 HEAD` is false; the parent `a15976e69b1c` is
+also not in HEAD, but the patched line matches this file exactly, so the
+patch does not depend on that parent’s other changes.
 
-**9.2 Record:**
+## PHASE 4: MAILING LIST AND EXTERNAL RESEARCH
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — match order verified in
-source, five functional rows matched to the hardware test patch,
-playback confirmed by the reporter. |
-| Fixes a real user-visible bug | **PASS** — both amp probes failed and
-the built-in speakers were silent. |
-| Important issue | **PASS** — complete loss of a hardware function. The
-local stable rules explicitly recognize hardware quirks. [Stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| Small and contained | **PASS** — eight additions across three existing
-tables in two HDA driver files. |
-| No new feature or API | **PASS** — the patch selects and parameterizes
-existing driver behavior. |
-| Applies to the local tree | **PASS** — standard diff applied to v7.3.6
-source copies and both patched objects compiled. |
+**Step 4.1:** Record: `b4 dig -c f9536a8065d9` found a single revision:
+[PATCH v1]
+https://patch.msgid.link/20260424021913.48020-1-serin.yeh@intel.com
+(2026-04-24). Hans de Goede replied on 2026-04-28: “Thanks, patch looks
+good to me” and gave Reviewed-by. No NAK, no requested changes, no Cc:
+stable in the thread. Applied version is v1.
 
-**9.3 Record:** The applicable exception is a hardware-specific audio
-quirk for existing drivers.
+**Step 4.2:** Record: Original recipients were linux-media, Sakari
+Ailus, Jimmy Su, and Sarang Sapre. The subsystem maintainer applied the
+patch.
 
-**9.4 Record:** The hardware test and the local probe paths support
-taking the complete commit for v7.3.6.
+**Step 4.3:** Record: User impact is outside the commit message and is
+verified:
+- Ubuntu kernel-team SRU (2026-04-23, bug 2147409) shows `ov05c10
+  i2c-OVTI05C1:00: no link frequency 900000000 supported` and `probe ...
+  failed with error -22`. After the bridge change the sensor binds.
+- intel/ipu6-drivers PR 427 (merged 2026-03-18) adds this frequency so
+  the 2888x1808@30 mode, which uses link-frequency index 0 (900 MHz),
+  can run. The driver still also has the 2800x1576 mode at 480 MHz.
+- intel/ipu7-drivers issue 71: on HP EliteBook X G2i the in-tree table
+  lists only 480 MHz and the module runs at 900 MHz, so no media graph
+  forms. Reporters identify upstream `f9536a8065d9` as the bridge fix,
+  landed in 7.4.
 
-### Verification
+**Step 4.4:** Record: The ipu6-drivers series also changes the out-of-
+tree `ov05c10.c` mode table and an INT3472 GPIO delay. Those are
+separate. This bridge hunk stands alone: the current out-of-tree driver
+already lists both frequencies and fails probe if either is absent.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the repository and detached `HEAD` with `git rev-
-parse`, `git describe HEAD`, and the Makefile version fields. The
-matching project directory had no memory index. A path-limited subject
-search on `origin/master` located `12455e2b8c3a`. `git show` verified
-the author, committer, body and trailers. |
-| 2 | Inspected `git show --numstat`, the full diff, quirk macros,
-configuration struct and neighboring rows. Confirmed three hunks, five
-functional entries, three comment lines and no removals. `git diff
---check` passed. |
-| 3 | Ran line-limited blame on both files. Following the Realtek split
-required correcting the historical pathname to
-`sound/hda/codecs/realtek.c`. Blame there and `git show ad22051afdad9`
-confirmed the Yoga entry’s origin. Ancestry checks placed it in v6.10
-and `HEAD`, outside v6.9. Path-limited file, function, subject and
-author histories established the neighboring fixes and contributor
-record. |
-| 4 | Ran `b4 dig` with the commit, `-a`, `-w`, and `-m`. Read both
-messages in the saved thread. Direct web fetches failed, but Bugzilla
-HTML, REST comments and attachments were retrieved separately. Compared
-the test patch’s five rows with the commit, inspected the working boot
-log, and disassembled the DSDT with `acpixtract` and `iasl`. Verified
-both `_SUB` returns, two I²C addresses and no `_DSD` in the speaker
-device. The archive subject search returned the two sound-list messages.
-Stable-specific searches returned no match. |
-| 5 | Semcode was unavailable. Source searches and direct reads traced
-the codec registry, match loop, pre-probe callback, playback hook, I²C
-entry point, ACPI fallback and property dispatcher. Inspected sibling
-codec and amplifier entries for precedent. |
-| 6 | Searched `HEAD` for the model and all relevant IDs, checked
-candidate ancestry, and inspected the automatic companion detector. Ran
-standard, cached and 20-line-context apply checks. Compared surrounding
-source to identify the wide-context mismatch. Built both patched sources
-as x86-64 relocatable objects against the checkout’s prepared v7.3.6
-headers. Verified both ACPI strings in the amplifier object. The tracked
-driver files remained clean. |
-| 7 | Read the `SOUND` and Cirrus `MAINTAINERS` entries and reviewed the
-last 20 path-limited HDA commits. |
-| 8 | Checked the driver Kconfig entries and compared the reporter’s
-initial failures, partial fix, successful playback and final left/right
-binding log. Physical coverage is documented for one machine using
-`17AA3846`. |
-| 9 | Checked the findings against the local stable rules. The local
-build covered the two changed objects. Full-kernel boot and second-
-variant playback remain unverified. |
+**Step 4.5:** Record: No stable-list discussion of `f9536a8065d9` was
+found. Ubuntu carried the same one-line change as a SAUCE backport
+before it was upstream.
 
-**YES**
+## PHASE 5: CODE SEMANTIC ANALYSIS
 
- sound/hda/codecs/realtek/alc269.c                   | 4 ++++
- sound/hda/codecs/side-codecs/cs35l41_hda_property.c | 4 ++++
- 2 files changed, 8 insertions(+)
+**Step 5.1:** Record: No function body changes. Data change in
+`ipu_supported_sensors[]`, read by `ipu_bridge_connect_sensors()`,
+`ipu_bridge_connect_sensor()`, `ipu_bridge_ivsc_is_ready()`, and
+`ipu_bridge_create_fwnode_properties()`.
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index a0e0405d713d3..2c03c9eeee4bb 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8461,6 +8461,10 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x17aa, 0x3870, "Lenovo Yoga 7 14ARB7", ALC287_FIXUP_YOGA7_14ARB7_I2C),
- 	SND_PCI_QUIRK(0x17aa, 0x3871, "Lenovo ThinkBook 16p Gen 3 ARH", ALC287_FIXUP_YOGA7_14ARB7_I2C),
- 	SND_PCI_QUIRK(0x17aa, 0x3874, "Legion 7i 16IAX7", ALC287_FIXUP_CS35L41_I2C_2),
-+	/* Lenovo ThinkBook Plus G3 IAP shares PCI SSID 17aa:3891 with Lenovo Yoga
-+	 * Pro 7 14AHP9; use codec SSID to distinguish them.
-+	 */
-+	HDA_CODEC_QUIRK(0x17aa, 0x3875, "ThinkBook Plus G3 IAP", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x17aa, 0x3877, "Lenovo Legion 7 Slim 16ARHA7", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x17aa, 0x3878, "Lenovo Legion 7 Slim 16ARHA7", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x17aa, 0x387d, "Yoga S780-16 pro Quad AAC", ALC287_FIXUP_TAS2781_I2C),
-diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-index c4f2bbed07480..272421d1bc8bf 100644
---- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-+++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
-@@ -126,6 +126,8 @@ static const struct cs35l41_config cs35l41_config_table[] = {
- 	{ "10433A60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
- 	{ "17AA3865", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
- 	{ "17AA3866", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
-+	{ "17AA3845", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
-+	{ "17AA3846", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
- 	{ "17AA386E", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 2, -1, 0, 0, 0 },
- 	{ "17AA386F", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
- 	{ "17AA3874", 2, EXTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, -1, -1, 0, 0, 0 },
-@@ -579,6 +581,8 @@ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
- 	{ "CSC3551", "10433A40", generic_dsd_config },
- 	{ "CSC3551", "10433A50", generic_dsd_config },
- 	{ "CSC3551", "10433A60", generic_dsd_config },
-+	{ "CSC3551", "17AA3845", generic_dsd_config },
-+	{ "CSC3551", "17AA3846", generic_dsd_config },
- 	{ "CSC3551", "17AA3865", generic_dsd_config },
- 	{ "CSC3551", "17AA3866", generic_dsd_config },
- 	{ "CSC3551", "17AA386E", generic_dsd_config },
+**Step 5.2:** Record: `ipu_bridge_init()` is called from
+`drivers/media/pci/intel/ipu6/ipu6.c`,
+`drivers/staging/media/ipu7/ipu7.c`,
+`drivers/media/pci/intel/ipu3/ipu3-cio2.c`,
+`drivers/media/pci/intel/ivsc/mei_csi.c`,
+`drivers/media/i2c/cvs/core.c`, and atomisp. It runs at device probe
+when the ACPI camera graph is missing. Only the OVTI05C1 iteration uses
+this row.
+
+**Step 5.3:** Record: The property writer stores a
+`PROPERTY_ENTRY_U64_ARRAY_LEN` of `cfg->link_freqs`. No allocation size
+depends on a hardcoded 1; the count is `nr_link_freqs`.
+
+**Step 5.4:** Record: Reachable on laptops whose ACPI HID is OVTI05C1
+and which use the IPU bridge. Not a syscall hot path. The out-of-tree
+`ov05c10` probe parses that endpoint and returns `-EINVAL` if 900 MHz is
+absent. There is no `drivers/media/i2c/ov05c10.c` in this tree; the in-
+tree half of the contract is the bridge table, which this tree already
+has.
+
+**Step 5.5:** Record: The same “every driver menu frequency must appear
+in firmware” loop exists in in-tree sensors (`ov13b10`, `ov08d10`,
+`ov5675`, and others) and in `drivers/media/i2c/ov05c10.c` from
+intel/ipu6-drivers. Multi-frequency `IPU_SENSOR_CONFIG` rows are already
+the pattern for OV08x40 and OV8856.
+
+## PHASE 6: THIS TREE
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy row is present at
+`drivers/media/pci/intel/ipu-bridge.c:86`. `git log -S 900000000 --
+drivers/media/pci/intel/ipu-bridge.c` is empty. The bug has been in-tree
+since the OV05C10 row landed in November 2025.
+
+**Step 6.2:** Record: Clean apply. The surrounding lines (`OVTI02E1`
+above, `OVTI08A1` below) match the submitted diff. No structural drift
+in this array slot.
+
+**Step 6.3:** Record: No other fix for the 900 MHz OVTI05C1 frequency is
+in this tree.
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1:** Record: [Intel IPU ACPI camera bridge,
+`drivers/media/pci/intel/`] [IMPORTANT for IPU laptops, peripheral for
+everyone else]. It is the in-tree piece that builds the camera firmware
+graph.
+
+**Step 7.2:** Record: The file is actively updated with sensor HIDs,
+link frequencies, and DMI quirks through 2025–2026. The OV05C10 row is
+part of that ongoing hardware-support list, not a new subsystem.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1:** Record: Platform-specific. Laptops with an OV05C10 (ACPI
+OVTI05C1) on Intel IPU6/IPU7, including HP EliteBook X G2i boards
+reported upstream. Other sensors are untouched.
+
+**Step 8.2:** Record: Trigger is probe of that sensor. It happens every
+boot on the affected machines. An unprivileged user does not need to do
+anything; the camera simply never appears. Confirmed by Ubuntu and the
+ipu7-drivers report.
+
+**Step 8.3:** Record: [Camera probe failure / no media graph, `-EINVAL`]
+[HIGH for those users]. Not a panic, data corruption, or privilege bug.
+The device does not work.
+
+**Step 8.4:** Record: Benefit is high for those laptops and zero
+elsewhere. Risk is very low: one constant in an existing slot, 480 MHz
+retained, array bound already allows two frequencies, reviewed by the
+ipu-bridge reviewer and applied by the media maintainer. A separate
+INT3472 power-on delay (`844982d3b993`, also reported as needed for a
+cold-boot first frame) is not required for this frequency check to be
+correct.
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1:** For: real probe failure on shipping hardware; one-line
+change; code and macro limits already in 7.3.6; same pattern as existing
+multi-frequency rows; maintainer review; user logs and a distribution
+backport. Against: worded as “add support”; the sensor driver itself is
+still out of tree, so the in-tree effect is the published property those
+drivers consume; no crash or CVE. Unresolved: no stable-list thread
+either nominating or rejecting it.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. One-line table update, reviewed
+   by Hans de Goede, same pattern already in this file. Ubuntu tested
+   streaming after the equivalent change.
+2. Fixes a real bug that affects users? PASS. OV05C10 probe fails when
+   900 MHz is omitted; reporters on 7.0/7.1/7.2-class kernels hit it.
+3. Important issue? PASS as hardware enablement (camera does not work).
+   It is not a crash, deadlock, or corruption bug.
+4. Small and contained? PASS. 1 line, 1 file.
+5. No new features or APIs? PASS. No new HID, ioctl, or driver. It fills
+   in a frequency on an existing sensor entry. That is the device-ID /
+   hardware-support exception, not a new feature.
+6. Applies to this tree? PASS. The OVTI05C1 row and `MAX_NUM_LINK_FREQS`
+   of 3 are present; the diff context matches.
+
+**Step 9.3:** Record: Hardware-support update to an existing driver
+table (additional link frequency for an already-listed sensor). Same
+class as device-ID and quirk additions that stable takes so specific
+hardware works.
+
+**Step 9.4:** Backport it to 7.3.6. The bridge already claims OV05C10
+support and then advertises a frequency list the sensor cannot probe
+with. The fix keeps 480 MHz, adds 900 MHz, and does not change any other
+sensor.
+
+Verification:
+- [Phase 1] `git show -s --format=fuller f9536a8065d9`: subject, body,
+  and sign-offs match the candidate. Author Serin Yeh, committer Sakari
+  Ailus, Reviewed-by Hans de Goede. No Fixes/Cc stable tags.
+- [Phase 2] Local `ipu-bridge.c:86` is `IPU_SENSOR_CONFIG("OVTI05C1", 1,
+  480000000)`. `MAX_NUM_LINK_FREQS` is 3. Property copy is
+  `PROPERTY_ENTRY_U64_ARRAY_LEN(..., cfg->nr_link_freqs)` in
+  `ipu_bridge_create_fwnode_properties()`.
+- [Phase 2] `v4l2_link_freq_to_bitmap()` enables every firmware
+  frequency that matches a driver frequency and fails only when the
+  bitmap stays empty.
+- [Phase 3] `git blame -L 80,90` and `git show abe3f43438be8`: OVTI05C1
+  added 2025-11-13 with only 480 MHz, and that commit is in HEAD. `git
+  log -S 900000000 -- drivers/media/pci/intel/ipu-bridge.c` is empty.
+  Precedent `784e010ed1e1c` widened OV08x40 the same way.
+- [Phase 3] `git merge-base --is-ancestor f9536a8065d9 HEAD` exit 1.
+  `git describe --contains f9536a8065d9` reports `next-20260904~81^2`,
+  not v7.3.6.
+- [Phase 4] `b4 dig -c f9536a8065d9` and the saved mbox: v1 only, lore
+  `20260424021913.48020-1-serin.yeh@intel.com`. Hans de Goede Reviewed-
+  by, no NAK. `b4 dig -w`: linux-media and Sakari Ailus were on the
+  patch.
+- [Phase 4] Ubuntu SRU 167328/167329: probe log `no link frequency
+  900000000 supported`, error `-22`, fixed by this one-line change.
+  ipu6-drivers `ov05c10.c` menu is 900 MHz then 480 MHz, and the parse
+  loop fails if either is missing. ipu7-drivers issue 71 reports the
+  same 480-only table on HP EliteBook X G2i.
+- [Phase 5] `ipu_bridge_init()` callers: ipu6, ipu7, ipu3-cio2, mei_csi,
+  cvs, atomisp. No in-tree `ov05c10.c`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`. The
+  patched line matches the submitted context, so the backport applies
+  cleanly.
+- [Phase 8] Failure mode verified from the driver check and the
+  Ubuntu/HP reports: sensor probe fails, camera does not appear.
+  Severity HIGH for those platforms, not a kernel oops.
+- UNVERIFIED: No stable@vger discussion of this SHA was found; that
+  search did not turn up a rejection either. The INT3472 delay commit
+  was not reviewed here and is not part of this verdict.
+
+ drivers/media/pci/intel/ipu-bridge.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
+index 4d292ee2be595..a88c05edbddcd 100644
+--- a/drivers/media/pci/intel/ipu-bridge.c
++++ b/drivers/media/pci/intel/ipu-bridge.c
+@@ -83,7 +83,7 @@ static const struct ipu_sensor_config ipu_supported_sensors[] = {
+ 	/* Omnivision OV02E10 */
+ 	IPU_SENSOR_CONFIG("OVTI02E1", 1, 360000000),
+ 	/* Omnivision ov05c10 */
+-	IPU_SENSOR_CONFIG("OVTI05C1", 1, 480000000),
++	IPU_SENSOR_CONFIG("OVTI05C1", 2, 480000000, 900000000),
+ 	/* Omnivision OV08A10 */
+ 	IPU_SENSOR_CONFIG("OVTI08A1", 1, 500000000),
+ 	/* Omnivision OV08x40 */
 -- 
 2.53.0
 
