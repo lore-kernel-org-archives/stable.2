@@ -1,95 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797832202;
-	b=BEDsjM6r+K5vzIKlYVHVIfK6J8tGnNp+9j9a2EXjfAVLGQt49kc5pFnUpcBVYsCRc4+4
-	 X5UE8Blq5b4ZPqGeBR2bJJ/GGXp1vWy4+wD2CPxgKHEHSkViTxGPgyxN5vSCBkHFzfm5t
-	 QMiJEcCxYG6JVfyM2pw4aVAWxfK+FU7YbvxvSLYh6uPj4oMYPpy95l0UHnzI5BUSPiu+S
-	 pXV2b3d0J1M4tewPhnc002sqZ8p+IBqO0/EUPmYerrumR/FIG5703kkjOJIOjIJT0am+N
-	 PRfmZwUuJa3l+lFnhAlDNPiFo7NL8TytzKJ5nhEONtodjVn1IILJ6Tw/jEK9XNIcj3w==
+	t=1797832281;
+	b=R1B2QdnmN+A+Xr4xogDb3SEiHyzos9ID1EBptgsH/Ll5I9kczlDrwWzAgR0QH0Dq3WoZ
+	 uxuIydSqIMU2NeMun3Cc+HInD4onbkaAS7NRFcWhhZUTwdmKt0lE35FTzl7DQdu8sbMcY
+	 4+U9MaHf7IcsoZOEL/MeHzbvdN51bbbdFFj6hMl9GpNoF86v7Xqlz5SYruNZvcDUefYvE
+	 AtA/+lQ4q+gqdoTNI9p1TzvOaNKv4Imz7WgT2EPBtnG3N9qJOD54Bt3u4KuxfwU4S7L5C
+	 h4ERDB8CwSldJQEFHaMAPu3NDM8hY0gNPCU6YMvCoDhDp7qp86P/OxA2/MFFfZPrzgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797832202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832281;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hjStRDQi1QwWM9dHQp7vJ47cxsniNTfuUWNzZCAK+BA=;
-	b=nKLW3Ep+OfDzKPyPEc+0u2I5+xEoLKIJ1lkqBS8E7hH3id2RE5b0JwBbo8kvUD0APU1c
-	 kxcsVoGizb1Woa2qDRFY+wD/5Uujkd2AQ1+Rwp5YRsDUjWY0ds5ryv3TTqrQl3DYx2qFQ
-	 6diQQyCK5mK4yZSXEkZOh/fK8uzuoTOFTOo4ApL2sck46RYdY2tZijk12jlItVnAKiHPw
-	 p8HIuI3wAh9VZwwNrzWdCxyJTdzxTzZEAEqR/jN/oz5DYdTI13+uOTl/5NX3Kw3ZLBkfx
-	 IU3dI3RQs10h7BthFpcg8tQOoJrnZa6WvXzV72rP/Md+7n2Cgf+q5k7X42sOKmRZGpQ==
+	bh=heQhgZZlZfkTpzSVyVdC8u4Y+uokqciYIQs8hpWtweU=;
+	b=bCQEhS5UG6dsoPvvDZjyS0/ZVnvnJPd/lFWGCAwY7XAftDhTU78J5tMjCf4nnN6UiQkG
+	 4N+vV4ATvDMs4BVQm0Q6ZTP450o2Ugc34zNbAXCmIOuRxhud6NB3ZjuC0evWe+Qd/gVex
+	 9QO9KMpX2o+qpZVNMq7lR6e/7NRAX27JVtX4OmFc6kBLfFJEwZ6ka8mFj4anC2L2QRDFa
+	 /1w+M0KM7vQF9+Asu9Xsi5tER4bbzIo7KzAPvPqBHfHVQhPSDNaeSVfiaawr0kExSLoO1
+	 2o34ZgTL+DUjHUvvz5SvHhA1mmDMHcdZIX00x88KpGMAJmBF/bzHCuno13qqRU5ETnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PawW0i7I;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bg0BRXYE;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A13606A333
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 05:50:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A13606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9419D606A333
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 05:51:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9419D606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PawW0i7I
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3624750c88.1
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 21:50:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bg0BRXYE
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so2445229a91.1
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 21:51:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797832201; x=1798437001; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797832280; x=1798437080; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hjStRDQi1QwWM9dHQp7vJ47cxsniNTfuUWNzZCAK+BA=;
-        b=PawW0i7INOGdlHjnGAy6qd8bvLi5obmOmQLOKoAkj30lhJUH1wDXmUzyg+ZfWOkwDA
-         b2jF08SKXwEVayucfYrkC4ZKU4KN32kAfG+jCq5wUH5BaMJ/LJ68UevRM0xDrML/CT46
-         RTq9YRUROyj7Vd3+irPgNYrgNzGO6as5PZY+iTkj4I/gmjy3I9Bftr004UHGItMRH+Cq
-         dk/pF8DpnO1+xubd0zqZufUIkVr4Y17S/ono0tUa8hnJuOx6MROAflWG+bKotqrxEXIh
-         XH/P/07xV/9xqDnxRg6+Q03qa/+pX5Ds9cmkH0SbDlZmC0fGzVdC42+b/xdNgVtwnq1C
-         DBeQ==
+        bh=heQhgZZlZfkTpzSVyVdC8u4Y+uokqciYIQs8hpWtweU=;
+        b=Bg0BRXYE34xzp1LMWyBhAG0U/GXIPFhxsUASpP7ia/+LNBNKAa25BJCRfXEX7DXwVx
+         I7/0nthjJ0CFVb67LlEWFIaZqt7K8UwgKUJNVtIqck3oE+tr0miKxv3b1nP5TAV4kxWJ
+         KVXUTSda0Pn8x2XUOQdjveSja02eIwMfgtplGQsnSPXuY7ihY3AXn7WgYYI9MSUVDDJE
+         DZg4q0s8xjg/GSpcCYqfVIT9Ejl5JKx1r3kchNnPgPZ2iVr+4z6IOTWaKG5Efp4R8ljD
+         +LSI/8vEHKTPdS2l4P+OTl6rV5AgqrA8g1nml6pkwbmiz51eSa90p/iJJ+VZ+ynTMByg
+         iW7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797832201; x=1798437001;
+        d=1e100.net; s=20260707; t=1797832280; x=1798437080;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hjStRDQi1QwWM9dHQp7vJ47cxsniNTfuUWNzZCAK+BA=;
-        b=W7hbdvaMoZiqoMWpmeib12xLv0/8IB72DIjpZRK6h7r5rVHM0xOiY5n2KSaphkPbx7
-         R7S8LiCZj2OQTdhp0d4uMbryXJ2ASEGmpvxPdT5lGqEzx04rAb/aJ9ALv5L9KeOWmYK7
-         YZD8axaTlpbDtI/BBke2+GCWiq8KuJ8jyGjkYhKV+FGVwy4ejTskEFiN4u4SqVXBj602
-         PGHKYazqy0MWJvHd6Qt2MDe6/5KXgUHebIu0JpvuEnKaJA+WsXiYpfW7ljdmFQ/0PkVW
-         3uBL2n2kZQoF/rFLzcXXEPm13uN8ZANrlbMB5XCtNXabu6WsHqPHW0sKHO3132MV2k5/
-         8c/A==
-X-Forwarded-Encrypted: i=1; AL+hErG/wnnNg5cmsmS5TzEKlVXC01ggpobJsWAoPAUjFPupi03XLwblFHk8btlayX080hGVbwreq3c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjVFwDE16/XtatePNXKWAL1alUMxI5llq4GUYOPuOwYnyrhNPK
-	0Q8u7E3rpJU++9HK1BKdqXMxwaj4xoRcGKMbwJ5P174ctUEJMnHxX4c/
-X-Gm-Gg: AZFdTZeA7+fbqg66U7xnlqtXdNuUl5EBXJ7HGTA/yiSYvTfcdH6ZaoEd3IjoocRCfoJ
-	nuz2qL6QM4vY/b+VbQZ/yw/LwuBKSz783GEh2S7IpyQxYXswp1Rf6KJoTrKspzjy5BVXYUTSKYv
-	qmKHSM6KaxJgCNlDwjM8iEMmiS5CFsiUYwLYIOEhD7MEsTBAjyOQ9DIofHls+VojrntYReOGmeT
-	1xt4RfNp2HazMfgqsulPwS7QnMKmxwxJrSMEpVi0Uma00j6+g53xyFn2jzfoyc8OwX1ULkLz1CY
-	twkExU366UOHkgQqw/93RcQNImvj9m69R8eWBLXvLdzDvdii51B8LPwixZfgSRsGgH8xccttGXm
-	6AAsr3h0IGA7jdOH4CK/przhdb4VOtolIU8av9HQmPce4zbtpztdrLz3ieC3P+MXnn4JFGeY6Lb
-	Md9to34xmOT5vmmR5hvIKm0w1oFrFdHj9fQJ6XD8JDWdTpSkGOd4/5RTsQkt61z7Rt8E1kSp7fv
-	k1nNVPUZzqTUZwHMDhwE54mCpN3wTyBh+pyXXa/WoZEPtdvpnzOhezSac1sIIDO1OmFLeeCc1nY
-	qtok+B5eVh5BsvrmDlAKNLjbvWcI9mVrjEqB4zbwmsFjD7DMxOLCIKFcXWpPSJC/oZn7bvoZzVP
-	sNe+4zdA52VaUF3VdtZo26bJpLg7NoTFFaXM=
-X-Received: by 2002:a05:701b:4192:10b0:1c4:b62b:d6c4 with SMTP id a92af1059eb24-1c4b64a7abfmr2694702c88.25.1797832200847;
-        Sun, 20 Dec 2026 21:50:00 -0800 (PST)
-Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([58.103.2.201])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm20471470c88.12.2026.12.20.21.49.58
+        bh=heQhgZZlZfkTpzSVyVdC8u4Y+uokqciYIQs8hpWtweU=;
+        b=2h2l4M/+AG1bCnrmICvk85jxIox0FK0LAnpc2k0c2lvP1nH7Zl4w6OGfSOZAJNtByY
+         eDL5DsFOnHnSZXCpt7N16KExMTgV/phkOjVL4n/LaxfdN6pml1kUPYE+JBFub7BGJMEA
+         kPM/udyZsNvH1H4XfLCDwBXeQrFLdmjgLm84yZbaF/uSPo41IDpk5vI/JFLiUuZg6clc
+         njEgBkZviDzvi4fin1sEz507SwnerIN8h3shR6HKWjf4TFC7Q3V2R2++bE2qdwD68qPD
+         Yeeqzr/v8wLXavttmoMmoaaW6MpbKc3BgpHrI+VhsU7z1N7yEZU2iNKv0f5xEOriTBXh
+         cbfg==
+X-Forwarded-Encrypted: i=1; AL+hErHD78seG+FuJHxK6tw2aJtVsTJZO7DO9mMuqnSqaKcECDWYGPq31iTU1wNlofLXzHPYwztqRBQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2eeEdYJ90g7qM+iKoRtbtjUVJTqXZl7tsCEHf4cZRtmrxHlbt
+	50Li1SJC5zGXmuxiTdaHxfewcgP+9NLY0E924lsgQ9YSmqvLcohvUmiI
+X-Gm-Gg: AZFdTZejwgeQfjNDoYDSLI+yaqG2SRLBIyXOZUtXvkenUXD4AUCoYP8RzBzvj3SBr3P
+	2N6BdJXNiShNyYm8Gz6IGZgJHFzLj630Xo87LxdM4cRA0csksdZWhEqwIk/l6QfaxCqCuZNdGKm
+	aos5WuouyWhvo4QBSutVxZPrgkSIuUyKx+3qaVhiid2jlGnY120KtYqwaaWNi/3hhDlCkr7mFqO
+	c7J+uILpEb6wQbSZKiCPojcDMg6dRsrRbENWfLZTpKMJH8Pcit06jXK0lWr9GeYFTkxMMlsdINl
+	E1cPDb3/ZCMQYMmUIIYXNMEQfIqMn/evSTKVW69wTC1ISb8/jSRyf4E7J1Fr82XFuFboRfpw3Ck
+	2BVTZwgRKxM3wQv1G7BHE0MVrDzj4MQAkDit0Yjvd+D/jJO8Ltk04knkvHj79jRfyq+mUpErqEh
+	DC1laDOI8nZSCTP307x0uMYQy9ye/mYh4+LFkEABLqCcAsc8A4dPKNa+2NpYZmpP7Jkfj9/TF+u
+	uqosPoX5MGd+CMktJ7aslkIm9A3LzbUbiOzk9qOW/Ajv/vQdWOfqfczIiSjEOiioqtyAz8IZlbW
+	1v/WWgUURrZtdeiu+xpG/xFnB3jQAhKRanwMGA1UG402Rm+Yr/QbVp8Msuo=
+X-Received: by 2002:a17:90a:d2c7:b0:3b9:497c:9dc7 with SMTP id 98e67ed59e1d1-3b9b5ef8c1cmr4046418a91.0.1797832279500;
+        Sun, 20 Dec 2026 21:51:19 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm3997877a91.1.2026.12.20.21.51.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:50:00 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
-	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+        Sun, 20 Dec 2026 21:51:19 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: David Heidelberg <david@ixit.cz>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Ilan Elias <ilane@ti.com>,
+	oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: s5p-jpeg: Do not read past the source buffer when parsing tables
-Date: Mon, 21 Dec 2026 14:49:45 +0900
-Message-Id: <20261221054945.67284-1-hyeonjunhong330@gmail.com>
+	Yangxi Xiang <xyangxi5@gmail.com>
+Subject: [PATCH net] nfc: nci: avoid flushing rx_wq under device_lock() in nci_dev_down()
+Date: Mon, 21 Dec 2026 13:51:09 +0800
+Message-Id: <20261221055109.1866352-1-xyangxi5@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -102,143 +106,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Exynos5433 the decoder reads the Huffman and quantisation tables and
-the SOF0 and SOS headers from the source buffer again in device_run(),
-at the positions that s5p_jpeg_parse_hdr() stored when the buffer was
-queued. Nothing limits these reads to the buffer:
+Commit 4527025d440c ("nfc: nci: fix circular locking dependency in
+nci_close_device") moved flush_workqueue(ndev->rx_wq) outside
+ndev->req_lock in nci_close_device(), but nfc_dev_down() ->
+nci_dev_down() still calls nci_close_device() while holding
+device_lock(&dev->dev). Meanwhile, nci_rx_work() processes notification
+frames via nci_ntf_packet() -> nfc_targets_found() / nfc_tm_activated(),
+which acquire device_lock(&dev->dev), deadlocking with
+flush_workqueue(ndev->rx_wq). Because device->mutex uses
+lockdep_set_novalidate_class(), lockdep does not report it and both
+tasks hang in state D:
 
-- s5p_jpeg_parse_hdr() stops as soon as it has seen the SOS marker. If
-  the marker is in the last two bytes of the buffer,
-  exynos4_jpeg_parse_decode_h_tbl() reads the SOS header length, and
-  then up to that many bytes, from behind the buffer.
-- The SOF0 length is stored without checking that the segment fits in
-  the buffer, and exynos4_jpeg_parse_decode_q_tbl() takes the number of
-  components from the buffer again. The buffer is shared with
-  userspace, so that number can differ from the one that was checked
-  in s5p_jpeg_parse_hdr().
+  sysrq: Show Blocked State
+  task:kworker/u8:3    state:D
+  Workqueue: nfc0_nci_rx_wq nci_rx_work [nci]
+   __mutex_lock+0x77b/0x1090
+   nfc_targets_found+0x4d/0xe0 [nfc]
+   nci_ntf_packet+0x763/0x11b0 [nci]
+   nci_rx_work+0xf1/0x140 [nci]
 
-Add a helper that sets up the reader for a part of the source buffer
-and limits it to the payload, and use it in the four functions.
+  task:repro           state:D
+   __flush_workqueue+0x167/0x4d0
+   nci_close_device+0x19e/0x210 [nci]
+   nfc_dev_down+0x57/0x90 [nfc]
+   nfc_genl_dev_down+0x2b/0x50 [nfc]
 
-Fixes: 6c96dbbc2aa9 ("[media] s5p-jpeg: add support for 5433")
+Move flush_workqueue(ndev->rx_wq) from nci_close_device() to
+nci_unregister_device() (outside device_lock() and before destroying
+cmd_wq). In nci_close_device(), purge ndev->rx_q after clearing NCI_INIT
+so frames received during the reset phase are dropped instead of being
+processed after nci_close_device() returns, and guard nfc_tm_activated()
+with dev->dev_up and dev->shutting_down so any already-dequeued
+notification completing after nfc_dev_down() releases device_lock() is
+ignored.
+
+Found by static analysis and reproduced on Linux 7.4-rc7 in QEMU with
+virtual_ncidev (not tested on physical NFC hardware).
+
+Fixes: 6a2968aaf50c ("NFC: basic NCI protocol implementation")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
 ---
-I do not have an Exynos5433 board, so this is not tested on a device.
+ net/nfc/core.c     | 5 +++++
+ net/nfc/nci/core.c | 7 ++++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-What I did check:
-- A userspace model built from the unchanged function bodies with ASan.
-  With the SOS marker in the last two bytes of a 4096 byte buffer, and
-  with an SOF0 segment at the end of the buffer whose component count
-  is changed after s5p_jpeg_parse_hdr(), it reports a read behind the
-  buffer before this patch and none with it. A well-formed header gives
-  the same register writes before and after.
-- Compile-tested on arm64 with COMPILE_TEST and W=1.
-
-Found and fixed with the help of an LLM (Claude) while reading how media
-drivers use the OUTPUT buffers they get from userspace. I went through
-the code and the results myself before sending.
-
- .../platform/samsung/s5p-jpeg/jpeg-core.c     | 52 +++++++++++--------
- 1 file changed, 29 insertions(+), 23 deletions(-)
-
-diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-index fdc9d7e0be66..12edd87ce457 100644
---- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-+++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
-@@ -762,6 +762,22 @@ static int get_byte(struct s5p_jpeg_buffer *buf);
- static int get_word_be(struct s5p_jpeg_buffer *buf, unsigned int *word);
- static void skip(struct s5p_jpeg_buffer *buf, long len);
+diff --git a/net/nfc/core.c b/net/nfc/core.c
+index f521669..cbc1b80 100644
+--- a/net/nfc/core.c
++++ b/net/nfc/core.c
+@@ -670,6 +670,11 @@ int nfc_tm_activated(struct nfc_dev *dev, u32 protocol, u8 comm_mode,
  
-+/*
-+ * Set up @buf to read @size bytes at @offset of the source buffer, without
-+ * going past its payload.
-+ */
-+static void exynos4_jpeg_buffer_init(struct s5p_jpeg_buffer *buf,
-+				     struct vb2_buffer *vb,
-+				     unsigned long offset, unsigned long size)
-+{
-+	unsigned long payload = vb2_get_plane_payload(vb, 0);
+ 	device_lock(&dev->dev);
+ 
++	if (!dev->dev_up || dev->shutting_down) {
++		rc = -ENODEV;
++		goto out;
++	}
 +
-+	offset = min(offset, payload);
-+	buf->size = min(size, payload - offset);
-+	buf->data = (unsigned long)vb2_plane_vaddr(vb, 0) + offset;
-+	buf->curr = 0;
-+}
-+
- static void exynos4_jpeg_parse_decode_h_tbl(struct s5p_jpeg_ctx *ctx)
- {
- 	struct s5p_jpeg *jpeg = ctx->jpeg;
-@@ -770,21 +786,15 @@ static void exynos4_jpeg_parse_decode_h_tbl(struct s5p_jpeg_ctx *ctx)
- 	unsigned int word;
- 	int c, x, components;
+ 	dev->polling = false;
  
--	jpeg_buffer.size = 2; /* Ls */
--	jpeg_buffer.data =
--		(unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) + ctx->out_q.sos + 2;
--	jpeg_buffer.curr = 0;
-+	/* Ls */
-+	exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
-+				 ctx->out_q.sos + 2, 2);
+ 	if (gb != NULL) {
+diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
+index 73e3a96..08eed90 100644
+--- a/net/nfc/nci/core.c
++++ b/net/nfc/nci/core.c
+@@ -596,6 +596,7 @@ static int nci_close_device(struct nci_dev *ndev)
+ 	ndev->ops->close(ndev);
  
- 	if (get_word_be(&jpeg_buffer, &word))
- 		return;
+ 	clear_bit(NCI_INIT, &ndev->flags);
++	skb_queue_purge(&ndev->rx_q);
  
--	if (word < 2)
--		jpeg_buffer.size = 0;
--	else
--		jpeg_buffer.size = (long)word - 2;
+ 	/* Flush cmd and tx wq */
+ 	flush_workqueue(ndev->cmd_wq);
+@@ -612,9 +613,6 @@ static int nci_close_device(struct nci_dev *ndev)
+ 
+ 	mutex_unlock(&ndev->req_lock);
+ 
+-	/* rx_work may take req_lock via nci_deactivate_target */
+-	flush_workqueue(ndev->rx_wq);
 -
--	jpeg_buffer.data += 2;
--	jpeg_buffer.curr = 0;
-+	exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
-+				 ctx->out_q.sos + 4, word < 2 ? 0 : word - 2);
+ 	return 0;
+ }
  
- 	components = get_byte(&jpeg_buffer);
- 	if (components == -1)
-@@ -811,10 +821,9 @@ static void exynos4_jpeg_parse_huff_tbl(struct s5p_jpeg_ctx *ctx)
- 	int c, i, n, j;
+@@ -1329,6 +1327,9 @@ void nci_unregister_device(struct nci_dev *ndev)
  
- 	for (j = 0; j < ctx->out_q.dht.n; ++j) {
--		jpeg_buffer.size = ctx->out_q.dht.len[j];
--		jpeg_buffer.data = (unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) +
--				   ctx->out_q.dht.marker[j];
--		jpeg_buffer.curr = 0;
-+		exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
-+					 ctx->out_q.dht.marker[j],
-+					 ctx->out_q.dht.len[j]);
+ 	nci_close_device(ndev);
  
- 		word = 0;
- 		while (jpeg_buffer.curr < jpeg_buffer.size) {
-@@ -868,10 +877,8 @@ static void exynos4_jpeg_parse_decode_q_tbl(struct s5p_jpeg_ctx *ctx)
- 	struct s5p_jpeg_buffer jpeg_buffer;
- 	int c, x, components;
- 
--	jpeg_buffer.size = ctx->out_q.sof_len;
--	jpeg_buffer.data =
--		(unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) + ctx->out_q.sof;
--	jpeg_buffer.curr = 0;
-+	exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf, ctx->out_q.sof,
-+				 ctx->out_q.sof_len);
- 
- 	skip(&jpeg_buffer, 5); /* P, Y, X */
- 	components = get_byte(&jpeg_buffer);
-@@ -901,10 +908,9 @@ static void exynos4_jpeg_parse_q_tbl(struct s5p_jpeg_ctx *ctx)
- 	int c, i, j;
- 
- 	for (j = 0; j < ctx->out_q.dqt.n; ++j) {
--		jpeg_buffer.size = ctx->out_q.dqt.len[j];
--		jpeg_buffer.data = (unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) +
--				   ctx->out_q.dqt.marker[j];
--		jpeg_buffer.curr = 0;
-+		exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
-+					 ctx->out_q.dqt.marker[j],
-+					 ctx->out_q.dqt.len[j]);
- 
- 		word = 0;
- 		while (jpeg_buffer.size - jpeg_buffer.curr >= 65) {
-
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
++	/* Flush rx_wq outside device_lock() and before destroying cmd_wq */
++	flush_workqueue(ndev->rx_wq);
++
+ 	destroy_workqueue(ndev->cmd_wq);
+ 	destroy_workqueue(ndev->rx_wq);
+ 	destroy_workqueue(ndev->tx_wq);
 -- 
 2.34.1
+
 
