@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874707;
-	b=xssmjjh7fD00y752z5cEuUZQ2EUp34jGc201HlGw5ckfKFVyub5jfa8JACMen7tnsklv
-	 pGQfgGm/RIM8J4uRGjYRMXM9CcRfUiNrkkak1aVygfhsspCaVegNyGWLna/hVIuUGSN1F
-	 0yfvKWV8JJcNecn6vslmLCypPUoOrzi8oysyIovRYrZKoeJMjJJUn9uS0rwKRAHDqMOqj
-	 N8IDOVp7x+WTl1/oqf4Kq8fpT6qSxs0MoPvYr4RyVXxYzLz5GhPYeZ1/1A2C7qLBtjBQ5
-	 cM6ssLLs8EE6qoq2tqjxhdSAEe0/3vJcUiJ3N7nUJluJsY7wDkykeGSJJO3UB7WaBwA==
+	t=1797874714;
+	b=s7ogX3s3hi5KJXBZsNxAqM2DzYw5fyHaB7LtDBhvxH4YjHNhRHd8ACEahRKy0zmMShbO
+	 CuRtWluWGvPVO736/RL3LgqtVscJVQp2W/aevwq9/GA9mSl27XK0Q13hV+yXp1/KmPLdw
+	 WQMrQZKwhWF4Cg3I/MUnGHT9+sSOhbct/eisdoCWbilVitw8XRhKXMccg/mo1/Hgq+zd7
+	 VyF2nnJxRnubCXyxDYQs3YuK3CgREb0dGWokwvSfkp3HYTqcaW5Jh9dNCvqQzZ+mZXlIs
+	 LLsQRB3ipt3ErC3LWxdteIyvKX3IoKtzdwZ3LLGqhX07ZaTLieck2iR7GZNXAErUCcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874714;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=PSOryp5N4rWMerP3nQm5tjWxdJHMPglVLMmuJD/e5aE=;
-	b=sLKPMsV438VB/QCOcjI6/Myu9s9wdIARlENUCWYNelGyTBcdjBA0jTd/FfUJvrlaXdup
-	 ZeW1inN+PVLI7DlQK1+aotDkhXxWHxHNywUSdyW0lMBd7YneKon1K+c4UTzIswWE8KTF7
-	 Mz9PMo+gd0s+u/lzGFePRMXIXBrp64nGgnOMeiIP26dwD02Ozrka79TTKUFkLrHqZMho+
-	 BulcFRKPClsI+JE0HnSZX/PSN7f4koC5qIt8Gn+kfgBK8K6u2iFebQBHEaSx0NKN0hApk
-	 /PHVSCmjSZNiEzNuD1THGqWTxcjV6HCwM7lhmTsfZA2V7ZO23SAmuUBJ4vqaSW9PD9g==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=GcNwAZz5MToEKrhJi3cHrc3SYLBWj4NBVm0Lbq8V1Sw=;
+	b=KghiHoV/E3kIrzGriCtvX/SLn2qJNQJqMUF2gVP+hFb4lzQrXRFewQyHxD+M3cP6/AH1
+	 ZzFbb5kz25US30C3x8gFBoHDDL4Y1QydP3MS+vNFhsgaAf+mY+3hI2u4iwAQnAQUxPgfT
+	 JJbT1oWI8ynsIQMmA4sGkisj005QFzZ5hVfK2ssvCPM/GkCeeKLQgVdpXz07T5yQqeb2U
+	 BiCbhuOIQPvVuF48F9Q7UZJwmVwdlvw+wWeCpSHVndUk6x6KRv9h45Ghwuv30qB65nPB1
+	 3JN0IIk9HlhLM7vJmcCehqNAZ7ZAkp02vq7ZtatvXrWNXyciQgM0CVSqWM5sjStPwjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EU95WbGE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vx8QSZwV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C43A6071CA3;
-	Mon, 21 Dec 2026 17:38:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82119606B9A4;
+	Mon, 21 Dec 2026 17:38:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EU95WbGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB991F000D9;
-	Mon, 21 Dec 2026 17:38:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vx8QSZwV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 881FC1F00AEC;
+	Mon, 21 Dec 2026 17:38:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874707;
-	bh=PSOryp5N4rWMerP3nQm5tjWxdJHMPglVLMmuJD/e5aE=;
+	s=k20260515; t=1797874714;
+	bh=GcNwAZz5MToEKrhJi3cHrc3SYLBWj4NBVm0Lbq8V1Sw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EU95WbGEzbb2Rwi1END7fqogMtpXAgzc14wx8rb5uLVrrI5YJE21vn8Xwbc/UkCNA
-	 ALzzI0gkW7rCoK/mX+lf/V3A0s76+gdJ16Qy/nS3bB/b5b7PouxwdltvQmfr5MyZno
-	 oaQ70BB5T6xAA4CuCgcbFgMYCKA112x6XF02IWj2MJONcuPGUQDHklQRyTJ67I1tty
-	 x1AxQLf8/NXCoztgswHyzeNb0ouUws/J56Mn4PpWyM+rKwleaDF8JnJ21FGSn/QgLo
-	 6OW5kSXj1M/9mlNmtrH4t3UTOpgnZlzrmTVZp8L7eEF9rB6dzekZrH5PVuJN6f/JEr
-	 xRLig7dKajPgw==
+	b=Vx8QSZwVq3m47BCmMK0y9kHdNbrH8HhUSQooBagh2UW4I8Fmgnwom4WbmqLUdUYWA
+	 4sRlC9n+cWRCXsNHqEsMmX+unKlwffNl5SV9q84purhctlPsJ/5bb256ERcESKCzP/
+	 VWSrUcSWAGayMd+0P0Pl1MauoQkIkGkzPFUT4zl4AZ9fX4aT2CwXW755185e8lU1By
+	 83lJgx4im5A5VM1PL++drUjgAvtPkk6Y3bCv01vfr8E1OpDQ38WJR3truYItMkUfh8
+	 dbzRUmZcxgKsbiuD8BnDeineYQpVra/1wO3sh6c4wfaglcLAUo34MqiVmmI6SQFoC9
+	 PcjM8og5o2eeA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tingmao Wang <m@maowtm.org>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	linux-security-module@vger.kernel.org,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] landlock: Add missing EINVAL case in the doc for landlock_add_rule
-Date: Mon, 21 Dec 2026 12:02:11 -0500
-Message-ID: <20261221171316.1184659-816-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] netlink: specs: devlink: add pad to the subsets carrying padded u64s
+Date: Mon, 21 Dec 2026 12:02:15 -0500
+Message-ID: <20261221171316.1184659-820-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,290 +63,365 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tingmao Wang <m@maowtm.org>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 4feb6879b9ab42cacb905f27a44160b7f1f49d85 ]
+[ Upstream commit 826e2a736e333cb5a13461fa5098d692e84ccea8 ]
 
-This is another way it can return EINVAL but is not documented.  Documenting
-it is useful to help rule out errors.
+We are missing the pad attribute in a number of subsets.
+Worse, dl-attr-stats which is a separate attr space doesn't
+define pad, but reuses the value from the root attr set
+(DEVLINK_ATTR_PAD). This would break parsing stats on
+an arch without CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS.
 
-Signed-off-by: Tingmao Wang <m@maowtm.org>
-Link: https://patch.msgid.link/20261116233139.206924-1-m@maowtm.org
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
+Link: https://patch.msgid.link/20260915161341.1053476-9-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4feb6879b9ab` to the checked-out `v7.3.6` tree.** Its
-`landlock_add_rule()` implementation returns `-EINVAL` for an invalid
-`rule_type`, its selftest explicitly expects that result, and its
-userspace API documentation omits it. The upstream patch applies
-cleanly. I verified that it adds exactly one line to the generated
-syscall reference. [Implementation](/home/sasha/linux-
-cve/security/landlock/syscalls.c:493) · [Selftest](/home/sasha/linux-
-cve/tools/testing/selftests/landlock/base_test.c:211) · [Userspace API
-reference](/home/sasha/linux-cve/Documentation/userspace-
-api/landlock.rst:627)
+**Backport `826e2a736e33` to the checked-out v7.3.6 tree.** Its strict
+Python YNL decoder rejects valid devlink replies containing padding
+attribute 61. I verified the failure in all six affected attribute sets.
+With only this patch applied to a temporary copy of the local
+specification, the same messages decoded correctly, unpadded messages
+still passed, and the generated kernel source and header were byte-for-
+byte identical.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `landlock`, action `Add`. The subject
-  identifies a missing `EINVAL` case in the `landlock_add_rule()`
-  documentation.
-- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
-  Tingmao Wang <m@maowtm.org>`, `Link:
-  https://patch.msgid.link/20261116233139.206924-1-m@maowtm.org`, and
-  `Signed-off-by: Mickaël Salaün <mic@digikod.net>`. There are no
-  reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
-  trailers. [Original submission](https://patch.msgid.link/2026111623313
-  9.206924-1-m@maowtm.org)
-- **1.3 Record:** The author says the omitted return condition makes
-  errors harder to diagnose. The message gives no affected version,
-  crash trace, or field report.
-- **1.4 Record:** This is an explicit documentation correction. The diff
-  contains no hidden runtime fix.
+- **1.1 Record:** The subsystem is `netlink: specs: devlink`. The action
+  is `add`. The stated intent is to describe padding already emitted
+  alongside 64-bit values.
+- **1.2 Record:** The complete trailers are `Link:
+  https://patch.msgid.link/20260915161341.1053476-9-kuba@kernel.org` and
+  `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The commit carries
+  no reporter, tester, reviewer, acknowledgment, `Fixes`, or stable
+  trailer. [Original submission](https://patch.msgid.link/20260915161341
+  .1053476-9-kuba@kernel.org)
+- **1.3 Record:** The author identifies missing padding declarations in
+  several subsets. The statistics nest has its own numbering but the
+  kernel emits the root `DEVLINK_ATTR_PAD` inside it. The stated symptom
+  is a statistics parsing failure on architectures without
+  `CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS`. The message gives no
+  affected release, user report, or crash trace.
+- **1.4 Record:** This is a functional fix despite the subject’s use of
+  “add.” The YAML controls attribute lookup in the in-tree decoder. The
+  missing entry causes an exception on a valid message. [Decoder
+  lookup](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1045)
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `security/landlock/syscalls.c` gains one line and
-  loses none. The edit is in the kernel-doc for `sys_landlock_add_rule`.
-  The hunk header names the preceding `add_rule_capability()` helper,
-  but no function body is edited.
-- **2.2 Record:** The sole hunk inserts the invalid-`rule_type` case
-  between the invalid-flags and inconsistent-access cases. That gives
-  callers another input to check when the syscall reports `EINVAL`.
-- **2.3 Record:** The defect is an incomplete errno list. The local
-  switch handles `LANDLOCK_RULE_PATH_BENEATH` and
-  `LANDLOCK_RULE_NET_PORT`, then returns `-EINVAL` in its `default` arm.
-  [Local switch](/home/sasha/linux-cve/security/landlock/syscalls.c:493)
-- **2.4 Record:** The wording matches the implementation. Kernel-doc
-  extracted the patched comment without warnings, and the before/after
-  output differed by exactly the intended bullet. Runtime regression
-  risk is negligible.
+- **2.1 Record:** One file changes,
+  `Documentation/netlink/specs/devlink.yaml`, with 14 insertions and
+  zero deletions across six upstream hunks. No function is modified.
+  [Local specification](/home/sasha/linux-
+  cve/Documentation/netlink/specs/devlink.yaml:991)
+- **2.2 Record:** Five subsets gain a reference to the root `pad`. They
+  are `dl-dpipe-table`, `dl-dpipe-entry`, `dl-resource`, `dl-region-
+  chunk`, and `dl-health-reporter`. The sixth hunk gives `dl-attr-stats`
+  its own `pad` entry with type `pad` and explicit value 61. All six
+  changes affect normal reply decoding.
+- **2.3 Record:** This is a protocol-description error. Subsets inherit
+  the numeric ID of a listed root attribute. The independent stats set
+  numbers its counters 0, 1, and 2, so an implicit next entry would get
+  3. The explicit 61 matches the kernel UAPI. YNL looks up the numeric
+  ID before it can recognize and skip padding. [Attribute
+  numbering](/home/sasha/linux-
+  cve/tools/net/ynl/pyynl/lib/nlspec.py:213) · [Kernel
+  UAPI](/home/sasha/linux-cve/include/uapi/linux/devlink.h:486)
+- **2.4 Record:** The fix is surgical. Both schema versions validated.
+  The patched decoder preserved the tested counter values, and
+  regenerating the kernel devlink source and header produced identical
+  files. Regression risk is very low.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `265885daf3e5` introduced both the invalid-type
-  rejection and the incomplete error list in the original Landlock
-  syscall implementation. Ancestry checks place its first release in
-  v5.13 and confirm it is in local `HEAD`. Blame traces the current
-  switch to `0e0fc7e8eb4a` and the current return line to the scoped-
-  cleanup change `16a6f4d3b558`.
-- **3.2 Record:** There is no `Fixes` target to follow. I inspected the
-  introducing commit identified by blame and verified the original check
-  and comment directly.
-- **3.3 Record:** Earlier changes clarified file-descriptor and access
-  errors (`a13e248ff90e`), revised the errno list (`f4b89d8ce5a8`), and
-  documented quiet flags (`29752205db5f`). The invalid-type entry is
-  still missing at `HEAD`.
-- **3.4 Record:** Tingmao Wang is a Landlock contributor who previously
-  changed this syscall’s quiet-flag handling and documentation. Mickaël
-  Salaün, the committer and final signatory, is the listed Landlock
-  maintainer. [Maintainers entry](/home/sasha/linux-
-  cve/MAINTAINERS:14704)
-- **3.5 Record:** The upstream context includes newer namespace and
-  capability rules. The added sentence depends only on the existing
-  default rejection. The clean application to the local two-type
-  implementation confirms those newer rules are unnecessary.
+- **3.1 Record:** Blame and the introducing diffs identify
+  `f2f9dd164db0` for the dpipe table, dpipe entry, and resource subsets,
+  first present in v6.7. Commit `68c84289bcc0` introduced the region
+  chunk, health reporter, and stats sets, first present in v6.8. Both
+  commits are ancestors of this checkout.
+- **3.2 Record:** There is no `Fixes:` target to follow. I checked the
+  introducing commits directly. The earlier partial devlink
+  specification, `74bf6477c18b`, contained none of these six sets.
+- **3.3 Record:** Recent local changes `496a3e469fe0` and `d9a8d1dc40a6`
+  describe nested devlink handles. Neither supplies the missing padding.
+  Upstream, the candidate was one member of a larger devlink
+  specification series.
+- **3.4 Record:** Jakub Kicinski is listed as a general networking
+  maintainer. His nearby commits cover devlink nested handles and region
+  attributes. Jiri Pirko is the listed devlink maintainer. [Networking
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:19014) · [Devlink
+  maintainer](/home/sasha/linux-cve/MAINTAINERS:7539)
+- **3.5 Record:** The patch references no prerequisite commit. The root
+  padding definition, all six sets, and YNL’s padding handling already
+  exist locally. Applying and testing this patch alone established that
+  no companion patch is required for this fix.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the submitted patch by patch ID. Its
-  revision search found only v1. The three-message thread contains the
-  submission, an automated review reporting no issues, and Salaün’s
-  acceptance. Neither reply requested changes, objected, or nominated it
-  for stable. [Submission](https://lore.kernel.org/linux-security-
-  module/20261116233139.206924-1-m@maowtm.org/) · [Maintainer
-  reply](https://lore.kernel.org/linux-security-
-  module/20261119.joongia4xahS@digikod.net/)
-- **4.2 Record:** `b4 dig -w` and the message headers confirm that Wang
-  sent the patch to Salaün and copied Günther Noack and `linux-security-
-  module@vger.kernel.org`. Noack is the listed reviewer. The thread
-  contains no review reply from him.
-- **4.3 Record:** The commit link resolves to the patch submission. The
-  thread and targeted archive search produced no separate user bug
-  report or affected-user count.
-- **4.4 Record:** This was a standalone kernel patch. Wang separately
-  submitted the corresponding `landlock_add_rule(2)` man-page
-  correction, and Alejandro Colomar confirmed applying it. That follow-
-  up explicitly cites the kernel change and adds no kernel prerequisite.
-  [Man-page submission](https://lore.kernel.org/all/20261119170554.22464
-  1-1-m@maowtm.org/) · [Reply](https://lore.kernel.org/all/av-FNlfcTNAu-
-  yf3@devuan/)
-- **4.5 Record:** Targeted stable-list searches found no discussion of
-  this correction or reason to exclude it. A control query returned the
-  `Linux 7.3.6` announcement from the same archive.
+- **4.1 Record:** `b4 dig` matched the upstream commit to v2 patch 8/9.
+  The first submission was patch 8/8. Both revisions have the same patch
+  ID, and the author marked v2 unchanged. Sashiko’s automated review
+  suggested a `Fixes:` trailer for backport tracking. I found no patch-
+  specific NAK or requested code change in the retrieved discussion. [V1
+  review](https://lists.openwall.net/netdev/2026/09/11/390) · [V2
+  submission](https://lists.openwall.net/netdev/2026/09/15/564) · [V2
+  review](https://lists.openwall.net/netdev/2026/09/16/517)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that the
+  patch went to David Miller and copied `netdev`, Jiri Pirko, and other
+  networking maintainers. The retrieved patch has no independent human
+  review or test trailer.
+- **4.3 Record:** The commit link leads to the patch submission. I found
+  no separate reporter, affected-user count, or hardware test report
+  there.
+- **4.4 Record:** The series also covered port-function policy, nested
+  handles, region multiplicity, and rate validation. The v2 cover letter
+  identifies changes to other patches. The local standalone test
+  establishes this patch’s independence. [Series cover
+  letter](https://lists.openwall.net/netdev/2026/09/15/548)
+- **4.5 Record:** The retrieved netdev discussion contains the automated
+  backport-tracking suggestion. Direct stable-list searches returned
+  HTTP 403, and indexed searches did not establish a separate stable
+  nomination or objection. Stable-list history is **unverified** and
+  carries no weight in the verdict.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The documented symbol is `sys_landlock_add_rule`,
-  implemented by `SYSCALL_DEFINE4(landlock_add_rule, ...)`. No function
-  is added or modified.
-- **5.2 Record:** The syscall is reachable directly from userspace. The
-  x86-64 table assigns it number 445. Both the sample sandboxer and the
-  selftest wrapper invoke it through `syscall()`. [Syscall
-  table](/home/sasha/linux-
-  cve/arch/x86/entry/syscalls/syscall_64.tbl:372) · [Sample
-  wrapper](/home/sasha/linux-cve/samples/landlock/sandboxer.c:41) ·
-  [Selftest wrapper](/home/sasha/linux-
-  cve/tools/testing/selftests/landlock/wrappers.h:26)
-- **5.3 Record:** The implementation checks initialization and flags,
-  then calls `get_ruleset_from_fd()` for a writable ruleset. Recognized
-  types dispatch to `add_rule_path_beneath()` or `add_rule_net_port()`.
-  An unknown type returns `-EINVAL` before either helper reads
-  `rule_attr`. [Syscall body](/home/sasha/linux-
-  cve/security/landlock/syscalls.c:476)
-- **5.4 Record:** `add_rule_checks_ordering` isolates the precise case.
-  A valid ruleset FD, type `0`, null attribute, and zero flags yield an
-  expected `EINVAL`. The preceding assertion expects `EBADF` when the FD
-  is invalid, confirming why the FD precondition matters. [Ordering
-  assertions](/home/sasha/linux-
-  cve/tools/testing/selftests/landlock/base_test.c:203)
-- **5.5 Record:** The neighboring create-ruleset and restrict-self
-  syscall comments already enumerate invalid inputs that produce
-  `EINVAL`. The added bullet follows that convention. [Create-ruleset
-  documentation](/home/sasha/linux-cve/security/landlock/syscalls.c:200)
-  · [Restrict-self documentation](/home/sasha/linux-
-  cve/security/landlock/syscalls.c:530)
+- **5.1 Record:** The patch changes six schema definitions. The relevant
+  existing functions are the devlink reply builders,
+  `devlink_nl_put_u64()`, the netlink alignment helpers, and
+  `YnlFamily._decode()`.
+- **5.2 Record:** The kernel emits the affected values while
+  constructing dpipe table and entry replies, resource descriptions,
+  region-read chunks, health-reporter replies, and trap, trap-group, or
+  policer statistics. YNL’s normal `do()` and `dump()` reply path calls
+  `_decode()` with the operation’s attribute set.
+  [Dpipe](/home/sasha/linux-cve/net/devlink/dpipe.c:156) ·
+  [Resources](/home/sasha/linux-cve/net/devlink/resource.c:174) ·
+  [Regions](/home/sasha/linux-cve/net/devlink/region.c:764) ·
+  [Health](/home/sasha/linux-cve/net/devlink/health.c:259) · [YNL reply
+  path](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1427)
+- **5.3 Record:** `devlink_nl_put_u64()` passes `DEVLINK_ATTR_PAD` to
+  `nla_put_u64_64bit()`. When alignment requires it, `nla_align_64bit()`
+  emits a zero-payload attribute before the u64. On receipt, strict YNL
+  raises on an unknown ID and skips an attribute whose declared type is
+  `pad`. [Devlink emitter](/home/sasha/linux-
+  cve/net/devlink/devl_internal.h:227) · [Alignment test and
+  emission](/home/sasha/linux-cve/include/net/netlink.h:2364) ·
+  [Decoder](/home/sasha/linux-cve/tools/net/ynl/pyynl/lib/ynl.py:1054)
+- **5.4 Record:** One verified path is `DEVLINK_CMD_TRAP_GET` →
+  `devlink_nl_trap_get_doit()` → `devlink_nl_trap_fill()` →
+  `devlink_trap_stats_put()` → `devlink_nl_put_u64()`. The handler
+  returns the message through `genlmsg_reply()`. This is reachable
+  through an ordinary userspace query against a device exposing the
+  trap. [Operation registration](/home/sasha/linux-
+  cve/net/devlink/netlink_gen.c:1191) · [Stats
+  serialization](/home/sasha/linux-cve/net/devlink/trap.c:209) · [Reply
+  handler](/home/sasha/linux-cve/net/devlink/trap.c:304)
+- **5.5 Record:** The devlink root already declares `pad`, and the
+  ethtool specification also uses typed padding. Upstream commit
+  `398f802dba01` applies the same subset-padding correction to DPLL.
+  [Devlink root padding](/home/sasha/linux-
+  cve/Documentation/netlink/specs/devlink.yaml:466) · [Ethtool
+  padding](/home/sasha/linux-
+  cve/Documentation/netlink/specs/ethtool.yaml:462)
 
 ### Phase 6 — Local applicability
 
 - **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`, consistent with the Makefile. Both the omission and
-  the corresponding error path exist in this checkout. [Local error
-  list](/home/sasha/linux-cve/security/landlock/syscalls.c:451)
-- **6.2 Record:** `git apply --check --verbose` succeeded on the
-  upstream commit diff at a line offset of −175. Applying it to a
-  temporary copy of the exact `HEAD` file also succeeded. No backport
-  adjustment is required.
-- **6.3 Record:** The current source, the generated reference before
-  patching, and the file history show no equivalent local correction.
+  `1a0388846138`. The Makefile confirms 7.3.6. All six incomplete
+  definitions are present in the checked-out file. [Kernel
+  version](/home/sasha/linux-cve/Makefile:2) · [Local stats
+  definition](/home/sasha/linux-
+  cve/Documentation/netlink/specs/devlink.yaml:1276)
+- **6.2 Record:** `git apply --check --verbose` accepted all six
+  upstream hunks with line offsets only. Applying the same diff to a
+  temporary copy succeeded without edits.
+- **6.3 Record:** The scoped file history and current schema showed no
+  equivalent local repair. The unpatched decoder failed on attribute 61
+  in every affected set.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT** — Landlock is a configurable security
-  module with an unprivileged userspace API. The affected artifact is
-  its syscall reference. [Kconfig](/home/sasha/linux-
-  cve/security/landlock/Kconfig:3) · [API guide](/home/sasha/linux-
-  cve/Documentation/userspace-api/landlock.rst:13)
-- **7.2 Record:** The last 20 local Landlock commits include ruleset
-  changes, tracepoints, and denial-reporting fixes. The subsystem is
-  active, while the documentation omission dates to the original
-  syscall.
+- **7.1 Record:** **IMPORTANT** — devlink is a networking device-
+  management interface. The affected users are those reading the
+  relevant device information through a consumer of this specification.
+  [Devlink operations](/home/sasha/linux-
+  cve/net/devlink/netlink_gen.c:1191)
+- **7.2 Record:** The subsystem is active. The recent path-limited
+  history includes resource-dump support, health-reporter configuration,
+  nested-handle descriptions, and region fixes. Blame dates these
+  particular schema omissions to 2023.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected readers are developers diagnosing
-  Landlock rule creation. The userspace guide imports this exact kernel-
-  doc block. [Guide inclusion](/home/sasha/linux-
-  cve/Documentation/userspace-api/landlock.rst:627)
-- **8.2 Record:** On an enabled Landlock system, an unprivileged caller
-  can reach this error with valid flags, a writable ruleset FD, and an
-  unrecognized type. The result is deterministic. Field frequency is
-  unverified.
-- **8.3 Record:** **LOW** severity. The syscall rejects the input
-  correctly. The user-facing failure is that its error reference leaves
-  out a possible diagnosis.
-- **8.4 Record:** The diagnostic benefit is modest and concrete. The
-  one-line documentation edit has negligible regression risk, giving it
-  a favorable risk-benefit balance.
+- **8.1 Record:** The verified impact is configuration- and client-
+  specific. It affects strict schema-driven clients reading padded
+  replies from a devlink device that exposes the requested information.
+- **8.2 Record:** The kernel emits the pad when
+  `CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS` is unset and the message
+  position requires alignment. This is deterministic for a given layout.
+  Trap GET and dump have no generic-netlink admin-permission flag, so an
+  unprivileged reader can encounter the issue on a visible device. Field
+  frequency is unverified. [Alignment condition](/home/sasha/linux-
+  cve/include/net/netlink.h:2364) · [Trap operation
+  flags](/home/sasha/linux-cve/net/devlink/netlink_gen.c:1191) ·
+  [Permission checks](/home/sasha/linux-
+  cve/net/netlink/genetlink.c:1182)
+- **8.3 Record:** **MEDIUM** — userspace loses the requested reply. In
+  the nested-stats test, the local decoder raised `Space 'dl-attr-stats'
+  has no attribute with value '61'`. With the patch, the same bytes
+  returned 12 packets and 345 bytes.
+- **8.4 Record:** The benefit is restoring affected device queries. The
+  risk is very low given the existing UAPI value, successful padded and
+  unpadded controls, and identical generated kernel code. The benefit
+  outweighs the risk.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the exact local
-  mismatch, the existing selftest assertion, maintainer acceptance,
-  clean application, and verified documentation output. The limiting
-  consideration is low severity. The number of affected users and
-  runtime execution of the selftest on this exact build remain
-  unverified.
-- **9.2 Record:** The six requested checks give the following results.
+- **9.1 Record:** Evidence for backporting is the reproduced parser
+  failure, verified kernel encoding, clean standalone application, and
+  successful regression controls. The limiting factors are the
+  architecture- and client-specific exposure. Live affected-hardware
+  behavior, deployment prevalence, and separate stable-list discussion
+  remain unverified.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
   [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The switch and selftest
-expectation agree. Before/after kernel-doc extraction tested the changed
-artifact. |
-| Fixes a real user-facing bug | PASS | The published syscall reference
-omits an implemented error condition. |
-| Fixes a serious runtime issue | FAIL | Severity is low and the defect
-is confined to documentation. |
-| Small and contained | PASS | One added comment line in one file. |
-| No new feature or API | PASS | The documented return value already
-exists. |
-| Applies to this checkout | PASS | The upstream hunk applies cleanly to
-`v7.3.6`. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | UAPI value checked at compile
+  time. Padded and unpadded decoder tests passed with the patch. |
+  | Fixes a real user-facing bug | PASS | The local strict decoder
+  rejected valid input in all six sets. |
+  | Important issue | PASS | A valid management query can lose its
+  entire reply. Severity is medium. |
+  | Small and contained | PASS | One YAML file, 14 additions, six hunks.
+  |
+  | No new feature or API | PASS | The patch describes an attribute the
+  kernel already emits. |
+  | Applies to this checkout | PASS | All upstream hunks applied without
+  adjustment. |
 
-- **9.3 Record:** The requested documentation-fix exception applies. The
-  local stable rules exclude trivial edits *without user benefit*. This
-  edit supplies a missing diagnostic condition.
-- **9.4 Record:** Backport the one-line documentation correction to the
-  checked-out tree.
+- **9.3 Record:** The applicable exception is a
+  documentation/specification correction. Its demonstrated effect on the
+  decoder also qualifies it as a functional fix.
+- **9.4 Record:** Recommend backporting the upstream change as written
+  to this checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject in path-limited history. `git show -s
---format=fuller` verified the author, committer, body, and all three
-trailers. |
-| 2 | `git show --numstat -p` verified the single insertion. Compared
-the text with the local switch and extracted kernel-doc before and after
-patching. |
-| 3 | Ran line-limited blame, inspected the original implementation and
-earlier documentation diffs, checked release and `HEAD` ancestry, and
-searched file and author history. `MAINTAINERS` verified the maintainer
-and reviewer roles. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and saved-thread
-modes. Read all three messages and the separate two-message man-pages
-thread. Direct web access failed and direct HTTP returned 403. Lore’s
-mailbox interface supplied the messages and supported the targeted
-stable searches. A broad historical keyword query was nonspecific and
-contributed no verdict evidence. |
-| 5 | With no semcode tools available, inspected the syscall tables,
-UAPI enum, wrappers, implementation, sibling comments, and selftest
-assertions. Confirmed the two local rule types, check ordering, and
-default return. |
-| 6 | Checked the tag, Makefile, local file history, and actual source.
-Ran `git apply --check`, applied to a temporary copy, and compared
-`scripts/kernel-doc` output. Both extractions completed without
-warnings. `git diff --exit-code HEAD` confirmed the reviewed source file
-was untouched. |
-| 7 | Read the Landlock Kconfig, Makefile selection, API guide, and last
-20 path-limited subsystem commits. |
-| 8 | Cross-checked the affected audience, trigger, and severity against
-the guide, implementation, and selftest. Runtime execution on this exact
-build and field prevalence were not verified or used to decide. |
-| 9 | Compared the verified change with the local stable rules and the
-requested documentation exception. The diagnostic benefit and clean
-applicability support the backport independently of any selection
-markers. |
+| 1 | Located the exact subject in path-limited upstream history. `git
+show` verified the author, message, two trailers, and supplied blob IDs.
+|
+| 2 | Compared both Git blobs, inspected every hunk, and ran `git diff
+--check`. Confirmed 14 additions, zero deletions, and a clean whitespace
+check. |
+| 3 | Ran line-limited blame, inspected both introducing diffs and the
+initial partial spec, and checked release and `HEAD` ancestry with `git
+merge-base --is-ancestor`. Read path-limited file and author histories
+and the relevant `MAINTAINERS` entries. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. The mbox helper
+encountered HTTP 503. Direct download of the compressed v2 thread
+succeeded and yielded 21 messages. Patchwork confirmed identical v1/v2
+patch IDs, and the thread verified recipients and feedback. Direct
+stable archive queries returned 403. |
+| 5 | Traced operation registration, reply builders, padding helpers,
+numeric lookup, and recursive userspace decoding in local source.
+Compiled assertions against the local UAPI confirming pad ID 61 and
+stats IDs 0, 1, and 2. Inspected the sibling DPLL diff. |
+| 6 | Checked the tag, Makefile, exact `HEAD`, current YAML, and scoped
+history. Dry-ran the patch, then applied it only to a temporary copy.
+Verified the reviewed checkout files still matched `HEAD`. |
+| 7 | Read the devlink maintainer entry, Kconfig/build wiring, and
+recent history under `net/devlink` and `Documentation/netlink/specs`. |
+| 8 | Validated both schemas and exercised the checkout’s actual Python
+decoder offline. All six padded fixtures failed before and passed after.
+All six unpadded controls passed both times. A nested stats reply
+preserved both counters. Read the generic-netlink permission checks and
+trap operation flags. The test host has efficient unaligned access, so
+live strict-alignment hardware was not exercised. |
+| 9 | Regenerated `netlink_gen.c` and `netlink_gen.h` from both
+specifications. Both outputs matched each other and the tracked files
+byte for byte. Compared the demonstrated functional impact and patch
+scope with the local stable rules. |
 
 **YES**
 
- security/landlock/syscalls.c | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/netlink/specs/devlink.yaml | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/security/landlock/syscalls.c b/security/landlock/syscalls.c
-index bc43bb64b4dd0..0b29d56ec8beb 100644
---- a/security/landlock/syscalls.c
-+++ b/security/landlock/syscalls.c
-@@ -454,6 +454,7 @@ static int add_rule_net_port(struct landlock_ruleset *ruleset,
-  * - %EAFNOSUPPORT: @rule_type is %LANDLOCK_RULE_NET_PORT but TCP/IP is not
-  *   supported by the running kernel;
-  * - %EINVAL: @flags is not valid;
-+ * - %EINVAL: @rule_type is not valid;
-  * - %EINVAL: The rule accesses are inconsistent (i.e.
-  *   &landlock_path_beneath_attr.allowed_access or
-  *   &landlock_net_port_attr.allowed_access is not a subset of the ruleset
+diff --git a/Documentation/netlink/specs/devlink.yaml b/Documentation/netlink/specs/devlink.yaml
+index d61b6bf14a9c5..85b6fb5a78afb 100644
+--- a/Documentation/netlink/specs/devlink.yaml
++++ b/Documentation/netlink/specs/devlink.yaml
+@@ -1030,6 +1030,8 @@ attribute-sets:
+         name: dpipe-table-resource-id
+       -
+         name: dpipe-table-resource-units
++      -
++        name: pad
+ 
+   -
+     name: dl-dpipe-table-matches
+@@ -1064,6 +1066,8 @@ attribute-sets:
+         name: dpipe-entry-action-values
+       -
+         name: dpipe-entry-counter
++      -
++        name: pad
+ 
+   -
+     name: dl-dpipe-entry-match-values
+@@ -1202,6 +1206,8 @@ attribute-sets:
+         name: resource-unit
+       -
+         name: resource-occ
++      -
++        name: pad
+ 
+   -
+     name: dl-resource-list
+@@ -1252,6 +1258,8 @@ attribute-sets:
+         name: region-chunk-data
+       -
+         name: region-chunk-addr
++      -
++        name: pad
+ 
+   -
+     name: dl-fmsg
+@@ -1292,6 +1300,8 @@ attribute-sets:
+         name: health-reporter-auto-dump
+       -
+         name: health-reporter-burst-period
++      -
++        name: pad
+ 
+   -
+     name: dl-attr-stats
+@@ -1306,6 +1316,10 @@ attribute-sets:
+       -
+         name: stats-rx-dropped
+         type: u64
++      -
++        name: pad
++        type: pad
++        value: 61
+ 
+   -
+     name: dl-trap-metadata
 -- 
 2.53.0
 
