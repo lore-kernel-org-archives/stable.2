@@ -1,78 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797849263;
-	b=MSKCLCq5zzUDgekIVCWhCodxK8x3RxGZscvi1odRfW9WoyPVYXWCROfDFNTPjHCkf95n
-	 3kjps9d27LM0DZgBFOrgmcEwur6jgWO8o6rKc9hdujxW1vgEx/p00HvJzPfklC0xmYjqu
-	 lLo4YPQEEjEEPFqV46Vi/BioHAEJQkYxE7CrevKbyRbY+A45Vt34dVoKOGue3or9bV4oE
-	 +R/ZsEWE+DPweX+PNQwU5Hw3yVwTRkl8ZXDbHAMmHqT/o8DqnK3xmhP7VcbHPaGDfjq1i
-	 OuCKKZ1TxnVwOFhnfSmOf2iKdMAx9JVXV4SelxPZJQCwDBvCsvp4Bd8z96AX7FsnXdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797849263;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uV3kxuoH4P5G8nEYohNqe6/6MVdWS7fsiyj2Qoh34SM=;
-	b=yEVyx1nRBvryz9WCc1AXMIV8+DwBJKQsjCSnHGKHSUdEa/qLHZcULkjX0Lm1JkjbXtxJ
-	 x7lQiPMtV9PZGUNJATgEckEHEol1t8OprTapXTDtQSgdLZYPb/2JVWt9SZeS6i0hCPkr1
-	 A9V+gQu6e2GXR89QjQjJebmSqU6GLR9RNhHV432NpYolGJgYPnEreVkZH1SPzLxR4gPFF
-	 QgB7Xv1hRfPtz4hI2dKqgnFGPaUVEJKelKkRhkYGyaH30rPtJC+PWaT+6zFUNgVTqYgHP
-	 Lqc82HmwQlxExpYGQzNqeysitjDK4w1MEyWeGR9tPEeviZnLk+O+GY04fVZW9Y2nOuQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVf40MAI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83CDC606A336
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:34:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVf40MAI
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797849263;
-	b=xOoaodq/IDxmWV3hgepEeSbh/cGzwjY4OztBfX7ftYddkAUj1bG49D/Y2cZVaWNlvpXe
-	 Ibvu3j9iA7ah6vrwXzPb5aS68AAQdkeW1zCu1dxdHTfbIQaw2qdwajF+Qyzr5D969qnA1
-	 F57sxYYphe1aF61wY1pXLayeQtJRUfAtz2BewPMMMc8V6cJNPyXHY6utSzBRvYvhjFUeR
-	 iZMJIo2iQgM+Vkqv+E2O14jTD/1/klmGW3GcyXUIdknLsDTdj94FfJ1UxQO8pmA+oDMHM
-	 Nn2R+r5SbxmNleK+Rk7A425fKCVb9puegYz4wJaZ/LycAErjjGNBTcG71lTvRrHQOow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797849263;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uV3kxuoH4P5G8nEYohNqe6/6MVdWS7fsiyj2Qoh34SM=;
-	b=AK6BDzd8e5OTlyDxLGWwmZ+RmA0yxbGkGrnAav0Fg3JU4vENEuoGKEBfXVWLb5THFtXS
-	 iUUyj4yN5d5E7f0zBGRqGcFgKD1MEA7/J/1Kf/UaPoeAd2G8v9Gf3NwA3ev6YrhCvX+F0
-	 q7LnyHeKLMKz8FnjgU2qVn3TPoAKrDUinic0XmxK2Lhdw1kmbIkRzp9/mYPwgbqioeAcd
-	 Vsms1yWbLkQmo70/EXd1a8sKkz5VHDqmyzdzaCckRfQEVUAKgcWihhimfNFzIENYvsn9x
-	 mGgnhFOCSB3opDyAeR8BhH6TngJzq9isEmob9h18i3eV4x9eu4SSCkWFPjnsLBIYTCw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797849553;
+	b=3MWGrrLfb+PHnqPOL/Ik1JcwS32ts+cxtsPTd+Xm/ruvEerAYN8jEoVR246rgfzEUhmS
+	 OX6Bw8V3OHThcvwgw3cYobz8sm51aVT+T1iXJIh5LqkvZWahDCOwSflWx6d0tSu1sg1h/
+	 ffxH8hyOkitcWe4gM5mrNB9Xndp9IqW+NbCPh+eLON/oGxUEiv/glAO9zjtJJNFUGHC7D
+	 PonN3wcaN/gVoG0U9FJCH5uxIs4wQceN/Kyy3IA/lPPvQLS+eeEqCUqjtc3Qq279e1Pzv
+	 p/JjzauPM8T6X7/Dxwuv5yHAhCDOQg7LM+2Rs7vH2VhinMz8P2/3SeqwmVCQ00OvSsw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797849553;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=oz/O2fnxz0zOUaTH6ck6cqwGBsgu1k61DNMxLeheFRQ=;
+	b=skBB4hYA2yOnVDW3RDrVhID9noqNQa2/v9FPDG5kU8z3e8kfZA8lnhRatMlIYv5LOSHc
+	 T7gVNyT+Ue+mLxiMadPofD1ZSu42WgrWy1eRJOZaRLG49bMQ/S3uAjl42p8vD5xxl9c0/
+	 +MLoPTRGtmivVL+PBPpgoWVw6x+z0zrf5zWqi2IrLfYg5V1ARQUWetfHtIlaDeLGl+6dH
+	 GudXo2v8cFDfbZ9Evk3eMxPOdBw/M6cjj6kKSDlwExI1ppX33Mvh6WkncognONu5xuEUq
+	 TxQAPZPmYTlW1HCLNODV9BGZGPHcqTQuuXbKLh3eGeMmnsG2VWAVaQ3RxuLEGN3tNBw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c3L6ou9Z;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lm89vS9b;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BC8881F000DA;
-	Mon, 21 Dec 2026 10:34:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797849263;
-	bh=uV3kxuoH4P5G8nEYohNqe6/6MVdWS7fsiyj2Qoh34SM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=mVf40MAIM5+knugO9R4/RxIyrMDGKWOrh3vYK2uXXmb2EElah3ZWe5sn/4zvfGI4n
-	 1ZReCk6cLGLNHJ2kJBhWQAy4yX9xrMzfF3Yp4giaTJofd3jYSMQSShasTzZSXPT2LV
-	 0GbqIIITWxS7V6faMNU4XhtMz5WF44DM/3TAxldQGXROmw5Dn4xpM+ZVCZAqUNCfzX
-	 MmkRDNvhRvaSXnjsl+InLF8MTHspyM/Zh/P5WEeZJQH90zx77B8blk5OP4uz/VeZLF
-	 s9ZiqqjreibUsIq/DebNw1pcsiT9zLUX/mN6iy3UpjxrkbZsyj9RcQLGrGksCrdgT3
-	 MauzpLGH2K0Ig==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4DEF15618A;
-	Mon, 21 Dec 2026 10:34:22 +0000 (UTC)
-From: Sihyeon Park via B4 Relay <devnull+me.7xz.dev@kernel.org>
-Date: Mon, 21 Dec 2026 19:34:21 +0900
-Subject: [PATCH] nvmet: check the TLS PSK identity against the Connect data
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C330B606A335
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:39:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C330B606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c3L6ou9Z;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lm89vS9b
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL9nfGU803936
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:39:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	oz/O2fnxz0zOUaTH6ck6cqwGBsgu1k61DNMxLeheFRQ=; b=c3L6ou9ZL/y4XCat
+	vd6Y4TVrzWy2R+o3QjQVKuLbNRMR/6sIHikukfrCpp9Y7zdPQ4lx6XN0+bAEmzcg
+	Y/V9uDBPG0kDqFfo9NNf54c1/z5gr/WPTqVF+Jvcgoje3nVndMKjpqMM9g/G3eFV
+	uehngO/fG9Pv9nafcQjQPTBbZb6Mhe4fNFRFYWZSndezzjsnqrfI2xUTJNVwnUIP
+	QPGvb5eIp+cgrzG8/sPaK5Dj4PF3PmioXprfvjn1UsLQOGqilqZqjdPIMnkPsUcU
+	5pHeGIggGYGbITUvn5bFOnvIMccdba2/j6EPzo9UbioWNRK2nLCB8WY6I+E6qR43
+	hW2LNA==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rgtm0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:39:11 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94e8dbc494bso122876385a.2
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:39:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797849551; x=1798454351; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oz/O2fnxz0zOUaTH6ck6cqwGBsgu1k61DNMxLeheFRQ=;
+        b=Lm89vS9bpY41UxCP0/r8R53eJP6XLhNsycY62rMRNbaJVkB9GUk0wjRH2GAz/hhgLO
+         LJu7h0fQ84lRaOKA+gEeUQCrdpLMQUSBRNA9wB0kCTBTbVu91Npa1DuHk9TnhmkpbsAO
+         2GVRAe//zPnPWMu3enajy84u/+bYucvdVJqf3pJaE/wkevH6dEe8bwXBKaMSJpg8VeVq
+         q1+buCBTu9OAaBalWNidSm9dwgnnOXdkVr2kdDzNXAjZJiZw/RoA87xkyuOB5HCL7j0C
+         M3aQweWzF2r+47+0xNbvf6KPwQh2jTkAVpQIF1Q8JoW7NmtRH/3z3Kus10LO74RnsysO
+         GnCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797849551; x=1798454351;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oz/O2fnxz0zOUaTH6ck6cqwGBsgu1k61DNMxLeheFRQ=;
+        b=Q6vPPyUndc9T6IFNhRnuZItITEw3Zp44WsEEIUbV8jM6KkezBKV9f6D6PuuB1fcbba
+         /sj13sU8D4cvSznY2+0RfZBEfzXv0eK3kbFeWTXvWQBcVJmzp7nGyU/PsvGKft5LtWIw
+         I/BUK60XdkEwkUWp0M6s3pUbZQG8sF3MYzHZCpD9nsqu+sDNP4gzuCIUzpCAt9A2DAgQ
+         GZgP7wrOpd4fmEvzxnnYF1HHqRZ92pRlkqF4SM+kzrYWJI0Ukyf3G2SLD/FhiEohVWOi
+         0xRHA+I611qDNMifw2EKl2phCAc8qUNhx4/WQaehRnNffGrbukqbLPo8Bp0f2VAVS+1R
+         kWBA==
+X-Forwarded-Encrypted: i=1; AL+hErGFobPFTXu+fr0T9ntUHjz6jJ2TOLiBqvTOUixK43YhB+Fq0sNh5avL75HIx1FfO83uAGUkJ00=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWLdwEhiVE8CTaqPqYaTV7tcg7nowCKZmQkH2pUMrGctpRzR/r
+	A9bsKs1WyvPwhaQxT6e/Ksu1xWtyOBPHxnPoMbhh7tKin/Xay6Fd9ekRmR90Yf0Bk6/NUsARBOY
+	UIHMbenG85A+Hc+kSC+3mvqOadfxVGHL/06hxVbF9g5VgMjW9nIeUmTNhkTE=
+X-Gm-Gg: AZFdTZf6uNZ7gEbwZFgnWmMIyNxQuL6d+jB/HkcSc8lYwU2L1EwBIXkD/U6qT+A9Tg8
+	OSCpM7aZFnns/5fTHe8Ajx2nfGLA8pQiYhcJ7oFn/gmy0n7vtK//B8OTTy5wWawWB+/hKxzfQv8
+	FRdIvNigTTr631nWDBe2zdnZnIjXw56cSWN2J5P1un3yl0ZWzLW7NW5NJGZI6VBr3KArFNN7xqF
+	OpPHfJrA4iJ4NxtMh0jjI6SvQ98gxnIcvOkcL7tth4WAXb3+Iuj36+GTbNVS2Od4j9LjYVsdgMk
+	ZM2nHQV76wxUk9Q9zC/q3BZtsoVwWL5GIPoqVgYe/AYQtRWutQF3QR3adYhPXDL7dwUy+pjniQe
+	pIB9GlL15IVnRfcIBfFn+IVkt6cL6KMys6gFd4nVi/O86d+sBy/p2zB3iHWliTL9lROirfQytUK
+	+ZuqbMdg==
+X-Received: by 2002:a05:622a:a911:b0:560:7b8d:15cb with SMTP id d75a77b69052e-5607b8d1892mr59737221cf.4.1797849550994;
+        Mon, 21 Dec 2026 02:39:10 -0800 (PST)
+X-Received: by 2002:a05:622a:a911:b0:560:7b8d:15cb with SMTP id d75a77b69052e-5607b8d1892mr59736951cf.4.1797849550545;
+        Mon, 21 Dec 2026 02:39:10 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f57c5sm160364266b.47.2026.12.21.02.39.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 02:39:09 -0800 (PST)
+Message-ID: <1290a179-75f2-4269-94d9-f27dc39ce0a3@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 11:39:06 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,195 +116,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-nvmet-psk-identity-fix-v1-1-917fc58ced1d@7xz.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2M0QqDMAxFf0XybKAJKnO/MnyQGmcYdtKWMpH++
- 4KP5x7uuSBJVEnwbC6IUjTpNxhQ24Df5vAW1MUY2PFAzISh7JLxSB8TErLmE1f94ej54bueaSU
- Hdj6i2HyHX1Otfz6dAspoAAAA
-X-Change-ID: 20261221-nvmet-psk-identity-fix-9c28c4521f10
-To: Hannes Reinecke <hare@suse.de>, Christoph Hellwig <hch@lst.de>, 
- Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, 
- Keith Busch <kbusch@kernel.org>
-Cc: Hannes Reinecke <hare@kernel.org>, linux-nvme@lists.infradead.org, 
- Mykola Marzhan <mykola@meshstor.io>, stable@vger.kernel.org, 
- Sihyeon Park <me@7xz.dev>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797849261; l=6193;
- i=me@7xz.dev; s=20261218; h=from:subject:message-id;
- bh=TksTDLAcr8SfC+fM4/A7b6FrV/DdzDINVDqyJjkdWO0=;
- b=WEgRPfUJOQUZIt0Heg8pFsoaDOmnH/4OpI7irpak7wlUo4Rkl3r/wSV/j8W5LWqsueAj4leDJ
- eQ/y0uA8l1eBtAwGcYTqFkba1iUZdDtyithpvWPOyYOX625ZJcpmEiw
-X-Developer-Key: i=me@7xz.dev; a=ed25519;
- pk=lYky2gsIcPW+uVpKPuhniUu5fxwShp/FaNs+A+fIzIQ=
-X-Endpoint-Received: by B4 Relay for me@7xz.dev/20261218 with auth_id=1924
-X-Original-From: Sihyeon Park <me@7xz.dev>
-Reply-To: me@7xz.dev
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/msm/a5xx: NULL hlsqregs after crashdumper free
+To: Ziheng Wei <zihengw03@163.com>, Rob Clark <robin.clark@oss.qualcomm.com>,
+        Sean Paul <sean@poorly.run>, Konrad Dybcio <konradybcio@kernel.org>,
+        Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, stable@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261220093427.183398-1-zihengw03@163.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261220093427.183398-1-zihengw03@163.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAyNyBTYWx0ZWRfXzjqV/Tqtw3+a
+ jV3I8x4QYNN3liSyr3QxoyjQzVwrEvuUFGrKh+EaEpzl0p5Kqi+mSojwcVXzdPtoYDuQmAQczar
+ 8AOeQnBIy8G8v3qcRyOh7ZqIqpqtzyqxzEe/CN9/+go22eNqs8oLMOppji6le30Ow0mFrvIQXpx
+ AoRhsH60mZrXDqVttNwGmXDrO2oIUqsSUTSTt2Kule1LAnp/stfcWSLbwmkc0W90Y7oBB6/JrIR
+ 8trfGm/lYm0EyHm3E1z+WjOTuvi9bFSQ7G4KwzNx18J3G6dHiuGHlpwp55sXMLGNlbHlfSuNQSd
+ 2GWizH1N2wq12pXLfpI2A3T5KCQmTwm6VrvuWtzwfC51b3JNUH+HXhcwqJ3ESs2cT0t8fY+IdRC
+ pCkhhYN+y7nDY0OHNc9MA9aA4SOOjdUVAVnGSd9Q5D6lynloE6jVS80y+AsWdLDQLzEfmnj4J+J
+ xLvNegWGhLgkYfa+sbw==
+X-Proofpoint-GUID: -nV7XvRMmhqLO-gz3XHhOPvhI0UsimQi
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAyNyBTYWx0ZWRfX9cP5eNk9pbML
+ JN6qQtiC4z0nxKsbzSH7bMuXME8/t1hmscdoda0P7B/xZdSw77k74BH8h0YC7owUqG72kiRYOjv
+ o/qrhHRJpng7mwGzPe9wvxFGG9n/eBE=
+X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b2901d0 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=Byx-y9mGAAAA:8 a=EUspDBNiAAAA:8 a=saiNxoTd3I62sVBXaX0A:9
+ a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-ORIG-GUID: -nV7XvRMmhqLO-gz3XHhOPvhI0UsimQi
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_03,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
+ malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210027
 
-From: Sihyeon Park <me@7xz.dev>
+On 12/20/26 10:34 AM, Ziheng Wei wrote:
+> a5xx_gpu_state_get_hlsq_regs() allocates a5xx_state->hlsqregs and, if
+> a5xx_crashdumper_run() fails, frees the buffer without clearing the
+> pointer. a5xx_show() then treats the dangling pointer as valid, and
+> a5xx_gpu_state_destroy() frees it again.
+> 
+> Set hlsqregs to NULL after the error-path kfree().
+> 
+> Fixes: 50f8d21863b9 ("drm/msm/adreno: Add a5xx specific registers for the GPU state")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> ---
 
-The identity of a TLS PSK names the host NQN and the subsystem NQN the
-PSK was configured or generated for. nvmet-tcp keeps the key that was
-used for the handshake, but nothing checks that it belongs to the host
-and the subsystem named in the Connect data. A host holding the PSK of
-one allowed host can therefore connect to a subsystem as another
-allowed host. Since commit fa2e0f8bbc68 ("nvmet-tcp: support secure
-channel concatenation") DH-HMAC-CHAP is skipped on TLS connections, so
-a DH-HMAC-CHAP key configured for that other host does not prevent it
-either.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Check the PSK identity when allocating a controller and on I/O queue
-Connect, and fail the Connect with Invalid Host when it does not name
-the host NQN and the subsystem NQN of the Connect data. For the
-discovery subsystem only the host NQN is checked, as a host may reach it
-with a PSK for another subsystem.
-
-Tested in QEMU on v7.4-rc7 with Linux hosts using configured PSKs on a
-port that requires TLS, and with a Linux host using secure channel
-concatenation: the hosts connect, do I/O and reach the discovery
-controller as before, and a Connect naming a host other than the one in
-the PSK identity is rejected, for an I/O subsystem and for discovery.
-
-This was found and fixed with AI assistance.
-
-Fixes: 675b453e0241 ("nvmet-tcp: enable TLS handshake upcall")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sihyeon Park <me@7xz.dev>
----
-This applies on top of "nvmet: tie I/O queues to the admin queue's
-authentication" v3:
-https://lore.kernel.org/linux-nvme/20261221-nvmet-io-connect-fix-v3-1-eab7be900f15@7xz.dev/
-Both change nvmet_execute_io_connect(). A version for mainline alone
-is ready if preferred.
----
- drivers/nvme/target/core.c        | 52 +++++++++++++++++++++++++++++++++++++++
- drivers/nvme/target/fabrics-cmd.c |  8 ++++++
- drivers/nvme/target/nvmet.h       |  9 +++++++
- 3 files changed, 69 insertions(+)
-
-diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-index 52f9048036..3e58181b19 100644
---- a/drivers/nvme/target/core.c
-+++ b/drivers/nvme/target/core.c
-@@ -1613,10 +1613,47 @@ static void nvmet_fatal_error_handler(struct work_struct *work)
- 	ctrl->ops->delete_ctrl(ctrl);
- }
- 
-+#ifdef CONFIG_NVME_TARGET_TCP_TLS
-+/*
-+ * The PSK identity of a TLS connection is the description of its key:
-+ * "NVMe<version><R|G><hash> <hostnqn> <subsysnqn>", optionally followed by
-+ * " <digest>". It names the host and the subsystem the PSK was configured
-+ * or generated for. Check that it names the host and the subsystem given in
-+ * the Connect data; a NULL subsysnqn only checks the host.
-+ */
-+bool nvmet_tls_identity_match(struct nvmet_sq *sq, const char *hostnqn,
-+			      const char *subsysnqn)
-+{
-+	const char *id;
-+	size_t len;
-+
-+	if (!sq || !sq->tls_key)
-+		return true;
-+
-+	id = sq->tls_key->description;
-+	if (!id || strncmp(id, "NVMe", 4) || strnlen(id, 9) < 9 || id[8] != ' ')
-+		return false;
-+	id += 9;
-+
-+	len = strlen(hostnqn);
-+	if (strncmp(id, hostnqn, len) || id[len] != ' ')
-+		return false;
-+	if (!subsysnqn)
-+		return true;
-+	id += len + 1;
-+
-+	len = strlen(subsysnqn);
-+	if (strncmp(id, subsysnqn, len))
-+		return false;
-+	return id[len] == '\0' || id[len] == ' ';
-+}
-+#endif
-+
- struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
- {
- 	struct nvmet_subsys *subsys;
- 	struct nvmet_ctrl *ctrl;
-+	const char *tls_subsysnqn;
- 	u32 kato = args->kato;
- 	u8 dhchap_status;
- 	int ret;
-@@ -1649,6 +1686,21 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
- 	}
- 	up_read(&nvmet_config_sem);
- 
-+	/*
-+	 * A TLS PSK only authenticates the host it was configured or generated
-+	 * for. The discovery subsystem may be reached with a PSK for another
-+	 * subsystem, so only the host is checked there.
-+	 */
-+	tls_subsysnqn = nvmet_is_disc_subsys(subsys) ? NULL : args->subsysnqn;
-+	if (!nvmet_tls_identity_match(args->sq, args->hostnqn, tls_subsysnqn)) {
-+		pr_warn("connect by host %s for subsystem %s: TLS PSK identity does not match\n",
-+			args->hostnqn, args->subsysnqn);
-+		args->result = IPO_IATTR_CONNECT_DATA(hostnqn);
-+		args->status = NVME_SC_CONNECT_INVALID_HOST | NVME_STATUS_DNR;
-+		args->error_loc = offsetof(struct nvme_common_command, dptr);
-+		goto out_put_subsystem;
-+	}
-+
- 	args->status = NVME_SC_INTERNAL;
- 	ctrl = kzalloc_obj(*ctrl);
- 	if (!ctrl)
-diff --git a/drivers/nvme/target/fabrics-cmd.c b/drivers/nvme/target/fabrics-cmd.c
-index 43c13b36bc..4661c7ffa5 100644
---- a/drivers/nvme/target/fabrics-cmd.c
-+++ b/drivers/nvme/target/fabrics-cmd.c
-@@ -372,6 +372,14 @@ static void nvmet_execute_io_connect(struct nvmet_req *req)
- 		goto out;
- 	}
- 
-+	if (!nvmet_tls_identity_match(req->sq, d->hostnqn, d->subsysnqn)) {
-+		pr_warn("ctrl %d qid %d: TLS PSK identity does not match\n",
-+			ctrl->cntlid, qid);
-+		req->cqe->result.u32 = IPO_IATTR_CONNECT_DATA(hostnqn);
-+		status = NVME_SC_CONNECT_INVALID_HOST | NVME_STATUS_DNR;
-+		goto out_ctrl_put;
-+	}
-+
- 	/*
- 	 * The Connect data only names the subsystem, the host NQN and the
- 	 * controller ID, none of which is secret. An I/O queue may only join
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index fd4f397c7a..c232ab8e85 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -990,9 +990,18 @@ static inline void nvmet_sq_put_tls_key(struct nvmet_sq *sq)
- 		sq->tls_key = NULL;
- 	}
- }
-+
-+bool nvmet_tls_identity_match(struct nvmet_sq *sq, const char *hostnqn,
-+			      const char *subsysnqn);
- #else
- static inline key_serial_t nvmet_queue_tls_keyid(struct nvmet_sq *sq) { return 0; }
- static inline void nvmet_sq_put_tls_key(struct nvmet_sq *sq) {}
-+static inline bool nvmet_tls_identity_match(struct nvmet_sq *sq,
-+					    const char *hostnqn,
-+					    const char *subsysnqn)
-+{
-+	return true;
-+}
- #endif
- #ifdef CONFIG_NVME_TARGET_AUTH
- u32 nvmet_auth_send_data_len(struct nvmet_req *req);
-
----
-base-commit: f5514ca8b7236bd7c2ad701205a4cadccfd085ec
-change-id: 20261221-nvmet-psk-identity-fix-9c28c4521f10
-
-Best regards,
--- 
-Sihyeon Park <me@7xz.dev>
-
-
+Konrad
