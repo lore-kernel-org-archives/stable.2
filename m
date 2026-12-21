@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873395;
-	b=cPfmxnmMHnkipiPjcbsX7sqaStqEdxzki8pU+Jiq7oPDsw2PWm/LUbf1/h1apJV21Fq9
-	 PlMPYJCuLLCbngzsseZ/H5DgVqsMYlwfQ4edbELikCNLmbGVoShzB3xHPqzAHd6nwFkKP
-	 09SnrzR36S40y0Pxs691a1BPZN7cP916M6knIxIuN8/lyh6FsSEqM1zj3sJrisqP6uwKP
-	 gsSlVtUVwgncbjSZGH606GWOvUyz36BrglhT3NjhgLJbtTkmCC7+YiLaNgzFBqRSovlVT
-	 RaYVcEUs2T3ngPVBJWB1wZtZR9gKZStWOtpb93pb9bVMtYyg2SQIiXjmlU1dCRnG/YQ==
+	t=1797873401;
+	b=LDBqPzrtAUitYIshRdYWUUeY2e6OL0HIGUfqiMoHYH/0x66NvXX47sbAog842HBmDNV8
+	 kck6PSuICvzYdjqtLGL7hH3TXn8g2o4PvB9+4WQH/L0q3qo8KN1kukxpXMMlG/u67Dno1
+	 s+lXr+cd4MVbY5lU8H1Mo5gfhUtGvRfSTlF8FD3fkKbUiV+HgfwvpAcpsOZNo47+DBjjZ
+	 8UuhLP+5rP3mwdJvZUCTOQKJ9uNA3feIDGxddFOlAyrTmjsnREn1lPiBqLaN63MH49ESD
+	 EiXAZ7sDHLMxaQwgG9bMG7HKRpP6cp8WmfmPpv5HB/8LyRnwYKZ7mRWKn9FJnabfmbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873401;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
-	b=NaoEZFg2hFHiOCsO6Lc16HQpdMW1vqBUs/n19DbnS79I9F0yogPnBW1mBAFMXLLvwWbu
-	 lhNNeSZCGv7WODUGvtoE62WxXTJnbrjZ3a1JsWvB929LEvH4TC3AwwB899uChixVjUFxo
-	 ZT568bBkQqvWAff8E8FE8ztCI8lkds/WibjFgVtvos3M+GZoUctrQjSvk/hcjkdA0CP5i
-	 ffaKOAtzwmOEpZWEqM+cZpp733D5uGIRltYcgCvlzCgfFKYDhXz0eBpTaqNOsmNwGiUCM
-	 xwj5dkqZXlCl1GNZ/v4pvYssplClS8BGXCpNRQZadtxqpeftQjJMaqtF6CW4BO73X0w==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=lIzskb97XTIM+RStIlA576CBX/RG1tUNbhgyqNvm8s8=;
+	b=oGo6zJf5nlxa7iLA0zPjdQK7lQcXrnIcIqbqRO8oSZWF7y9VJdmTLiqgBA4gIhGUwXHS
+	 pYVzAhhclw1ngeVU6yezp54K551dEP3BanV3taqKARuWxwAMDL4qXNPMCOE5gAAHDKMSi
+	 8dBrTD+i4P1T5HfFySimN7MSEqksG+FuKEjgwXO2Ld8WgDxZMLcjWSzWcla8kPon/T981
+	 2iPJQkZykaKXrsvpMBsajdHUtM/wybgur48+4xBuIEqA63hzXhLk22Z8t9Zp8ly7d/wXN
+	 3W3NX0wnbzfws5wTqKRDTQTxXW9mV+mAF7ieU6MIVtO4pfDpGkjM/HRebw5UNu7f0Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjo0ml9z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3FC606A64E;
-	Mon, 21 Dec 2026 17:16:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DD6606E11A;
+	Mon, 21 Dec 2026 17:16:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQ4LEFcn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85FF81F000D9;
-	Mon, 21 Dec 2026 17:16:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjo0ml9z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261A31F000E8;
+	Mon, 21 Dec 2026 17:16:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873394;
-	bh=2pq7QbF+q6pMr8SbofQsTzoX6PH4dM4D68hkbqO62cA=;
+	s=k20260515; t=1797873401;
+	bh=lIzskb97XTIM+RStIlA576CBX/RG1tUNbhgyqNvm8s8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZQ4LEFcnmufOn57fKUO0VD4R0fFyQQU2jkxWE4Yxqj7BOmtAxu3LlzDdo5OL36M83
-	 jWnlqX0JPzVi/Mjb3r/x3ClxzepMPfzSoQCve39xP5YvHapjTwobbUo1XlVeki4OWn
-	 1SkZQxMaUAeSOvRLOL9vNkYB2Z5BSBz/IJtUki4NJLMeDXYCBZEJSq/2biAVA3YbCR
-	 65ey45+lc6bJVeXaqMbJpCB2fmeMSEwTv3id3sFgAIRfioltbh3MUtekbZJo7B8HCe
-	 TmPl0Hi4MnVqq++HvQDObynNUTzIsx4Zh/spZzuLeIxTCt/wt532w4s4DuEtjOIMbn
-	 FA1Jg1OMM0HMA==
+	b=bjo0ml9zrCpZkkGAo+KgGgMIyiC/IEDlO2chgyasiCLSCfMTAp+Y14X25z8d4hmPg
+	 XMdZSx4RwWNLVNIwr3PLESFCb68kBj+ePK2Oc8riCrjRMZV+gE8AsEzigIBf/DJCc/
+	 PAvB/89MgfEBKA9Mk+DzkoOj6dp9uUJoHdX/oMH1FszkAcGGZlWDnwRx5klswmPMbK
+	 U3ESOcDxkR3udEbR66q7/yxVm4+DwRyYlwh+S0x+b0Y7YdmdvPqplmbWMpDSlcUxAZ
+	 XMrvIpr8INRjd2Z3XHpP3N+arNPj1md3Egwe+TjmKaHq0eEdjS77S40QErGFqxn0aI
+	 v/Rm1QRdU/JDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Daniel Borkmann <daniel@iogearbox.net>,
+Cc: Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	ast@kernel.org,
-	andrii@kernel.org,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests/bpf: Test non-sleepable kfunc context
-Date: Mon, 21 Dec 2026 11:50:22 -0500
-Message-ID: <20261221171316.1184659-107-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: mdio: realtek-rtl9300: suppress sysfs bind/unbind attributes
+Date: Mon, 21 Dec 2026 11:50:25 -0500
+Message-ID: <20261221171316.1184659-110-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,248 +71,391 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+From: Markus Stockhausen <markus.stockhausen@gmx.de>
 
-[ Upstream commit 8295510622f35cf5721d412ec7d3c223f929ebea ]
+[ Upstream commit fe7a07ff5194e3b0168ca65c5e0ebde689eb73a9 ]
 
-A sleepable kfunc call can be rejected because the program itself is
-not sleepable or because a sleepable program is inside an active
-critical section.
+The Realtek MDIO driver relies on devm managed resources for lifetime
+management and allocates its internal central controller structure
+otto_emdio_priv via devm_kzalloc(). This can lead to a use-after-free
+in the following sitauation:
 
-Exercise the two causes separately. Call a sleepable kfunc directly
-from a non-sleepable tracing program, then call it from a sleepable
-tracing program inside an RCU read-side critical section. Assert both
-the legacy verifier messages and the structured reasons.
+- If the driver is removed or unbound via sysfs the controller devm
+  cleanup is triggered immediately. A corrupt devicetree might produce
+  a load failure and a cleanup too.
+- However the MDIO buses are allocated with devm_mdiobus_alloc_size()
+  and are reference counted. So if a MAC driver still holds a reference
+  to a PHY device on the bus, the mii_bus will remain alive.
+- Any action that is run for the buses afterwards still relies on the
+  availability of the central priv structure. This will access already
+  freed memory.
 
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
-Link: https://lore.kernel.org/bpf/2e42a1a2bf45f4d2aba7495bdc9f147558055740e2f3c8b9dae255f6c57fc13c@mail.kernel.org/
-Link: https://lore.kernel.org/r/20260924170646.2366016-6-memxor@gmail.com
-Link: https://lore.kernel.org/bpf/20260926133048.2962553-2-memxor@gmail.com
+There are multiple mitigations to choose from
+
+- Clone all controller->priv data into the bus->priv structure.
+- disable sysfs bind/unbind attributes
+- Check for "bus->state != MDIOBUS_REGISTERED" in all callbacks
+
+This SoC-integrated MDIO controller cannot be physically hot-plugged
+and manual unbinding gives no benefit. The driver is usually
+integrated into the kernel and not loaded as a module. Avoid a
+complex driver rewrite (data duplication) for now and set
+suppress_bind_attrs to true to prevent unbinding via sysfs. This
+mitigates issues for the known use cases.
+
+Signed-off-by: Markus Stockhausen <markus.stockhausen@gmx.de>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/20260831143439.2404484-7-markus.stockhausen@gmx.de
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "selftests/bpf: Test non-sleepable kfunc context" (upstream
-8295510622f3) be backported to 7.3.y?
+The one-line `suppress_bind_attrs` change should be applied to this
+7.3.6 tree. It closes a real use-after-free on sysfs unbind of the
+RTL9300 MDIO driver, and the buggy lifetime pattern is already in this
+checkout.
 
-**Recommendation: yes.** This commit fixes no bug on its own; it is a
-test. But it is the test for a verifier change that 7.3.6 already
-carries, it applies cleanly, and it touches no kernel code. The only way
-it gets into 7.3.y is with an explicit pick. The 7.3 code it exercises
-matches mainline, so it should pass here too. I did not build or run the
-BPF selftests.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
-- **1.1 Subject:** `selftests/bpf:`, verb "Test". It adds verifier
-  failure tests for calling a sleepable kfunc where sleeping isn't
-  allowed.
-- **1.2 Tags:** author Kumar Kartikeya Dwivedi (memxor), committed by
-  Daniel Borkmann. Three `Link:` tags: a bpf-ci review mail, the v3 6/7
-  posting and the v4 1/3 posting. No Fixes:, Reported-by:, Tested-by: or
-  Cc: stable.
-- **1.3 Body:** a sleepable kfunc can be rejected for two reasons.
-  Either the program is not sleepable, or a sleepable program is inside
-  a critical section. The commit tests each reason on its own and checks
-  both the old verifier message and the new structured diagnostic text.
-- **1.4 Hidden fix?** No. It is purely a test.
+**Step 1.1**
+Record: [net: mdio: realtek-rtl9300] [suppress] [turn off sysfs
+bind/unbind for the Otto MDIO platform driver]. The verb is not "fix",
+but the body describes a use-after-free.
 
-## Phase 2: Diff
-- **2.1 Scope:** one file,
-  `tools/testing/selftests/bpf/progs/preempt_lock.c`, +26/-0. It adds
-  two `extern` kfunc declarations and two programs,
-  `non_sleepable_kfunc` and `sleepable_kfunc_in_rcu`.
-- **2.2 What changes:** both programs are expected to fail loading.
-  - `non_sleepable_kfunc` (plain fentry) must log "program must be
-    sleepable to call sleepable kfunc bpf_copy_from_user_str" and
-    "cannot be used in non-sleepable program".
-  - `sleepable_kfunc_in_rcu` (fentry.s) must log "is sleepable within
-    rcu_read_lock region" and "cannot be used in RCU read lock region".
-- **2.3 Category:** test coverage. No bug mechanism.
-- **2.4 Quality and risk:** both programs are marked "?" (not auto-
-  loaded). Nothing outside the selftest changes, so there is no kernel
-  runtime risk.
+**Step 1.2**
+Record: Tags in the applied commit: `Reviewed-by: Andrew Lunn
+<andrew@lunn.ch>`, `Link: https://patch.msgid.link/20260831143439.240448
+4-7-markus.stockhausen@gmx.de`, `Signed-off-by: Markus Stockhausen`,
+`Signed-off-by: Jakub Kicinski`. No `Reported-by`, no syzbot, no
+`Tested-by`, no `Cc: stable`. The original mailing-list copy of this
+same text also carries `Fixes: 24e31e4747698 ("net: mdio: Add RTL9300
+MDIO driver")`. That tag is absent from the candidate text presented
+here.
+
+**Step 1.3**
+Record: `otto_emdio_priv` is allocated with `devm_kzalloc()`. Sysfs
+unbind (and a failed probe) runs devm cleanup immediately. MDIO buses
+come from `devm_mdiobus_alloc_size()` and stay alive if a MAC still
+holds a PHY. Later bus operations dereference the freed controller
+private data. Symptom is a use-after-free, not a logged oops in the
+message. No affected-version range is stated. The author treats
+`suppress_bind_attrs` as a mitigation, and lists stronger alternatives
+(copy priv into each bus, or reject callbacks when `bus->state !=
+MDIOBUS_REGISTERED`).
+
+**Step 1.4**
+Record: This is a bug fix written as a mitigation. "suppress" plus the
+use-after-free description is the whole point of the change.
+
+## Phase 2: Diff analysis
+
+**Step 2.1**
+Record: One file, `drivers/net/mdio/mdio-realtek-rtl9300.c`, one line
+added in `otto_emdio_driver.driver`. Scope is a single-file surgical
+change.
+
+**Step 2.2**
+Record: Before, the platform driver exposes sysfs `bind` and `unbind`.
+After, `suppress_bind_attrs = true` skips those attributes
+(`drivers/base/bus.c` only calls `add_bind_files()` when the flag is
+clear). Normal probe, MDIO read/write, and module unload are unchanged.
+`really_probe()` also skips `CONFIG_DEBUG_TEST_DRIVER_REMOVE` when the
+flag is set.
+
+**Step 2.3**
+Record: [use-after-free / lifetime] [MDIO bus objects are refcounted and
+can outlive the devm-managed `otto_emdio_priv` they point at. The patch
+does not free that pointer safely. It removes the sysfs unbind trigger.]
+
+In this tree the lifetime bug is present:
+
+- `otto_emdio_probe()` allocates `priv` with `devm_kzalloc()` and has no
+  `remove` callback.
+- `otto_emdio_probe_one()` stores `chan->priv = priv` in memory owned by
+  the `mii_bus`.
+- `otto_emdio_read_c22()` / `write_c22()` / `read_c45()` / `write_c45()`
+  call `otto_emdio_bus_to_priv()` and take `priv->lock` with no
+  `bus->state` check.
+- `__mdiobus_read()` calls `bus->read` with no state check.
+- `mdiobus_free()` only `put_device()`s the bus. A PHY that is still
+  referenced keeps the bus, because `device_add()` holds the parent and
+  that reference is dropped only in device release.
+- `phy_attach_direct()` does `get_device()` on the PHY and sets
+  `dev->phydev`. `phy_remove()` cancels the state machine and does not
+  call `phy_detach()`, so the netdev keeps the PHY.
+- Devres runs in reverse order, so bus unregister/free happens before
+  `priv` is freed. A later `phy_mii_ioctl()` `SIOCGMIIREG` path calls
+  `mdiobus_read()` on that bus and touches freed memory.
+
+**Step 2.4**
+Record: The line is obviously correct and is the usual driver-core way
+to mark a non-removable SoC device. Regression risk is limited to losing
+manual bind/unbind. It does not fix module removal or a probe that fails
+after a bus has already been registered and an external PHY reference
+has been taken. The author says those are outside the known cases: the
+controller is not hot-pluggable, and the driver is usually built-in.
+`phy_attach_direct()` also `try_module_get()`s a different bus owner,
+which blocks `rmmod` while a PHY from another module is attached.
 
 ## Phase 3: Git history
-- **3.1 Blame:** the code being tested comes from upstream dac3b7a30d7e
-  "bpf: Report non-sleepable kfunc programs accurately". That is v3
-  patch 5/7 of the same series, and this test was 6/7.
-- **3.2 Fixes: tag:** none. The relevant link is the companion fix
-  dac3b7a30d7e, which is **already in this tree** as e86347ee1ec5a. It
-  came in as `Stable-dep-of: 9bdd5e7f5d83` ("bpf: Forbid sleeping in
-  hash map for_each callbacks").
-- **3.3 File history:** the test file in 7.3.6 already has the
-  neighbouring tests (`preempt_sleepable_kfunc`, faultable stack helper
-  contexts). The commit applies standalone.
-- **3.4 Author:** Kumar is the author of the verifier-diagnostics series
-  and a long-time BPF verifier contributor.
-- **3.5 Dependencies:** the only dependency is the companion fix, which
-  is present. `bpf_copy_from_user_str` (KF_SLEEPABLE | KF_PERFMON) and
-  `bpf_rcu_read_lock` both exist in `kernel/bpf/helpers.c`.
+
+**Step 3.1**
+Record: `priv = devm_kzalloc()` and the platform driver skeleton come
+from `24e31e4747698` ("net: mdio: Add RTL9300 MDIO driver", 2025-04-10,
+Chris Packham). That commit is an ancestor of HEAD. Later commits in
+this file refactor register access and add RTL931x; they do not add a
+remove path or `suppress_bind_attrs`.
+
+**Step 3.2**
+Record: The mailing-list patch has `Fixes: 24e31e4747698`. `git merge-
+base --is-ancestor 24e31e4747698 HEAD` succeeds. That commit introduced
+this driver and the devm lifetime pattern. No intermediate fix for
+unbind is in this file's history.
+
+**Step 3.3**
+Record: Recent history on this file is Markus Stockhausen's RTL9300/931x
+refactor (May–June 2026) plus `89a8a1eef2d44` (RTL931x C22 page
+selection). None of those commits is a prerequisite for this one line.
+The change is standalone, even though it was sent as part of a larger
+series.
+
+**Step 3.4**
+Record: Markus Stockhausen is the main recent author of this driver (15
+commits on `drivers/net/mdio/` in this tree). Andrew Lunn, the MDIO
+maintainer, reviewed the applied commit. Jakub Kicinski applied it.
+
+**Step 3.5**
+Record: No new helper or structure is required. `suppress_bind_attrs`
+exists in `include/linux/device/driver.h` in this tree. The patch can be
+applied on its own.
 
 ## Phase 4: Mailing list
-- **4.1 Revisions (`b4 dig -a`):** it started as v3 6/7 on 2026-09-24
-  and was respun as v4 1/3 on 2026-09-26. v4 is the version that was
-  applied.
-- **4.2 Thread:** five messages, including the v4 0/3 cover letter, 2/3
-  and 3/3 ("Correct Program Structure diagnostic context" plus its test,
-  not needed here) and the patchwork-bot "applied" reply.
-- **4.3 Bug report:** none, since this is a test.
-- **4.4 Series:** this test only depends on dac3b7a30d7e, which is
-  present.
-- **4.5 Stable discussion:** none in the thread. No objections or NAKs.
 
-## Phase 5: Code semantics
-- **5.1 Code exercised:** `check_kfunc_call()` (the sleepable check),
-  `non_sleepable_context_description()` and `bpf_diag_ctx_forbidden()`.
-- **5.2 Kfunc check:** the sleepable check block in `check_kfunc_call()`
-  is **byte-identical** between 7.3.6 and upstream 8295510622f3.
-- **5.3 Diagnostics:** `kernel/bpf/diagnostics.c` differs from upstream
-  only by an unrelated new `bpf_diag_arg_type_plain()` and a
-  `diag_record_mod()` condition. `bpf_diag_ctx_forbidden()`,
-  `diag_context_name()` and the line-wrapping code are the same. So the
-  structured text comes out the same as upstream, including "non-
-  sleepable program" and "RCU read lock region".
-- **5.4 Context description:** 7.3.6 has one extra fallback string,
-  "callback running under rcu_read_lock". Neither test reaches it: the
-  RCU test has `active_rcu_locks` set, and the non-sleepable test fails
-  `in_sleepable()`, which returns "non-sleepable prog".
-- **5.5 Runner:** `prog_tests/preempt_lock.c` runs everything in the
-  file through `RUN_TESTS(preempt_lock)`, so the new programs are picked
-  up automatically.
+`b4 dig` needs a commit that is in the local repository, and
+lore.kernel.org returned an Anubis challenge. The thread was read from
+MARC.
 
-## Phase 6: Local tree
-- **6.1 Tree:** v7.3.6. The upstream commit first appears in v7.4-rc1
-  and is not an ancestor of HEAD. The code under test (e86347ee1ec5a) is
-  present.
-- **6.2 Apply:** `git apply --check` of the upstream patch succeeds
-  cleanly.
-- **6.3 Already here?** No other test checks these strings. Neither new
-  test function exists in the tree yet.
+**Step 4.1**
+Record: Cover letter and patch are on linux-netdev. Cover:
+https://marc.info/?l=linux-netdev&m=178820553233342 (2026-08-31, `[PATCH
+net-next v15 00/13]`). This change is "net: mdio: realtek-rtl9300:
+suppress sysfs bind/unbind attributes" in that series. The series went
+through v1–v15 while adding RTL838x/RTL839x support. The unbind problem
+showed up in review: v8 tried to keep `priv` alive until the last bus
+was released; v11 dropped that as too complex and switched to
+`suppress_bind_attrs`; v13 reworded the text to say the mitigation is
+enough for now; v14 added the `Fixes:` tag. The submitted v15 diff
+matches the candidate. No NAK is visible in the cover-letter changelog.
+
+**Step 4.2**
+Record: The series was sent to netdev and reviewed by Andrew Lunn across
+revisions (his comments are in the cover-letter changelog). The applied
+commit carries his `Reviewed-by`. The individual v15 mail body retrieved
+from MARC does not yet contain that trailer; it was recorded on the
+applied commit. Jakub Kicinski's `Signed-off-by` is the maintainer
+apply.
+
+**Step 4.3**
+Record: There is no bugzilla, syzbot, or user crash report. The use-
+after-free was found during review of the net-next series (changelog
+credits Sashiko). Severity in the writeup is a use-after-free if the
+driver is unbound while a MAC still holds a PHY.
+
+**Step 4.4**
+Record: The other 12 patches add RTL83xx support, polling, page
+tracking, and PHY attach/detach hooks. They are feature work and are not
+needed for this line. This patch's `Fixes:` target is the original
+driver, which is already in 7.3.6.
+
+**Step 4.5**
+Record: No stable-list discussion was retrieved. Lore search was
+blocked. Nothing in the netdev cover letter says the patch should be
+kept out of stable.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1**
+Record: The only modified function-level object is the
+`otto_emdio_driver` initializer. No function body changes.
+
+**Step 5.2**
+Record: `module_platform_driver()` registers it. Unbind is reached from
+sysfs `unbind` (`drivers/base/bus.c`) and from
+`CONFIG_DEBUG_TEST_DRIVER_REMOVE` in `really_probe()`
+(`drivers/base/dd.c`). Callers of the vulnerable bus ops are phylib:
+`mdiobus_read()` / `mdiobus_c45_read()`, including `phy_read()` and
+`phy_mii_ioctl()`.
+
+**Step 5.3**
+Record: After the flag is set, driver core simply omits the bind/unbind
+sysfs files. No new callees.
+
+**Step 5.4**
+Record: Reachable from userspace. Root can write the platform device
+name to `/sys/bus/platform/drivers/mdio-rtl9300/unbind` while a switch
+port netdev still has `phydev` set. A later `SIOCGMIIREG` ioctl reads
+the bus. Unprivileged users cannot unbind the driver.
+
+**Step 5.5**
+Record: No other MDIO driver under `drivers/net/mdio/` sets
+`suppress_bind_attrs` in this tree. The same devm-priv-versus-
+refcounted-bus pattern is specific to this driver's `chan->priv`
+pointer.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL =
+3`, `SUBLEVEL = 6`, tagged 2026-11-23). `drivers/net/mdio/mdio-realtek-
+rtl9300.c` exists. `suppress_bind_attrs` is not set. The use-after-free
+pattern has been here since the driver was added in 2025, well before
+v7.3 (2026-10-18).
+
+**Step 6.2**
+Record: Clean apply with a line offset. The upstream hunk is around line
+827; this file has the same `otto_emdio_9310_info` / `otto_emdio_ids` /
+`otto_emdio_driver` block at lines 727–765. No conflicting local change.
+
+**Step 6.3**
+Record: `git log --grep='suppress_bind' -- drivers/net/mdio/
+drivers/net/phy/` found nothing. This bug is not already fixed here.
 
 ## Phase 7: Subsystem
-- **7.1** BPF selftests: only built and run by people who run BPF
-  selftests (peripheral).
-- **7.2** BPF is very active. 7.3.y has many recent verifier backports,
-  so regression coverage is useful.
+
+**Step 7.1**
+Record: [networking / MDIO, `drivers/net/mdio`] [PERIPHERAL].
+`MDIO_REALTEK_RTL9300` depends on `MACH_REALTEK_RTL || COMPILE_TEST`.
+Users are RTL9300/9310 switch SoCs.
+
+**Step 7.2**
+Record: The file is actively reworked (about 30 commits since the driver
+was added, mostly 2026). The lifetime bug is original, not an accident
+of last month's refactor.
 
 ## Phase 8: Impact and risk
-- **8.1 Who benefits:** stable testers and CI running BPF selftests.
-- **8.2 Trigger:** only by running the selftests.
-- **8.3 Failure modes:** no runtime effect on the kernel. The worst case
-  is a test failure, and that is unlikely since the exercised code
-  matches upstream.
-- **8.4 Risk vs benefit:**
 
-| | Level | Why |
-|---|---|---|
-| Benefit | low to medium | Regression coverage for a verifier change
-already shipped in 7.3.6, which the tree currently doesn't test. |
-| Risk | essentially zero | Selftest-only change. |
+**Step 8.1**
+Record: Driver-specific. Only systems that bind `realtek,rtl9301-mdio`
+or `realtek,rtl9311-mdio`.
+
+**Step 8.2**
+Record: Trigger is root unbinding `mdio-rtl9300` through sysfs while a
+MAC holds a PHY, or a debug kernel with
+`CONFIG_DEBUG_TEST_DRIVER_REMOVE`. Ordinary traffic does not hit it.
+Unprivileged users cannot trigger it.
+
+**Step 8.3**
+Record: [use-after-free in MDIO read/write, mutex and regmap on freed
+`otto_emdio_priv`] [HIGH]. That is an oops if the path is taken. It is
+not a default-boot crash.
+
+**Step 8.4**
+Record: Benefit is closing a real oops on a supported unbind interface
+for hardware that cannot be hot-unplugged. Risk is one boolean in the
+driver initializer. Benefit outweighs risk.
 
 ## Phase 9: Synthesis
-- **9.1 For:** the companion verifier change is already in 7.3.6, from
-  the same series. The test applies cleanly, touches no kernel code, and
-  the exercised verifier and diagnostics code matches upstream, so it
-  should pass.
-- **9.1 Against:** it fixes no bug, and the verifier change it covers is
-  about diagnostic accuracy rather than a crash or security issue.
-- **9.1 Not verified:** I did not build or run the BPF selftests (clang,
-  BTF and a booted 7.3.6 VM would be needed). Expected behaviour comes
-  from reading the code only.
-- **9.2 Stable rules checklist:**
-  1. Obviously correct: PASS (merged upstream; strings checked against
-     this tree).
-  2. Fixes a real bug: FAIL on its own. It is a test for a fix already
-     backported here.
-  3. Important issue: FAIL (test only).
-  4. Small and contained: PASS (+26 lines, one test file).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (clean).
-- **9.3 Exception category:** a selftest that goes with a fix already in
-  this tree, which stable usually accepts.
-- **9.4 Decision:** take it. It locks in behaviour that 7.3.y already
-  ships, at no runtime risk.
+
+**Step 9.1**
+For: use-after-free on a concrete sysfs operation; one line; `Fixes:`
+target is in this tree; context matches; MDIO maintainer reviewed it;
+netdev maintainer applied it; failure mode is an oops.
+
+Against: no user or syzbot report; the author calls it a mitigation and
+left probe-failure and a full lifetime rewrite unfixed; the patch rode
+along in a net-next feature series; only root can hit the path this
+change closes.
+
+Unresolved: lore itself could not be fetched (Anubis). Andrew Lunn's
+review mail was not retrieved separately; his `Reviewed-by` is taken
+from the applied commit message. No stable-list thread was found.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. One boolean, standard driver-core
+   flag, maintainer review. No runtime test report is in the message.
+2. Fixes a real bug that affects users? PASS. Sysfs unbind of a bound
+   MDIO controller frees `priv` while phylib can still call `bus->read`.
+3. Important issue? PASS. Use-after-free, severity high, root-triggered,
+   narrow hardware.
+4. Small and contained? PASS. One line, one driver.
+5. No new features or APIs? PASS. It removes a userspace unbind
+   interface that the driver cannot implement safely.
+6. Can apply to this tree? PASS. Same driver struct, bug present, no
+   missing dependency.
+
+**Step 9.3**
+Record: Not a device-ID, quirk-table, DT, build, or documentation
+exception. It qualifies as a normal bug fix.
+
+**Step 9.4**
+This tree still has the broken lifetime. The patch is the small,
+contained way to stop the unbind path that actually reaches it. The rest
+of the v15 series should not come with it.
 
 ## Verification
-- [Phase 1] Read the commit message and tags: author SoB, Daniel
-  Borkmann SoB, three Link: tags; no Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Diff: one selftest file, +26, two "?" failure programs, two
-  kfunc externs.
-- [Phase 3] `git log -- preempt_lock.c` on origin/master found upstream
-  8295510622f3. `merge-base --is-ancestor` shows it is in v7.4-rc1 and
-  not in HEAD; dac3b7a30d7e is in v7.4-rc1 and not in v7.3.
-- [Phase 3] `git show e86347ee1ec5a` confirms the backport of
-  dac3b7a30d7e is in 7.3.6, marked Stable-dep-of 9bdd5e7f5d83.
-- [Phase 4] `b4 dig -a` shows v3 6/7, then v4 1/3 (applied). `b4 dig -m`
-  gave a five-message thread with no stable mentions and no objections.
-- [Phase 5] grep of `verifier.c` found both legacy messages in this tree
-  (lines 14119 and 14123).
-- [Phase 5] `diag_context_name()` returns "RCU read lock region" and
-  "non-sleepable program".
-- [Phase 5] The `check_kfunc_call()` sleepable block is identical to
-  upstream. The diagnostics.c differences are unrelated.
-  `non_sleepable_context_description()` has one extra fallback that
-  these tests don't reach.
-- [Phase 5] `helpers.c` has `bpf_copy_from_user_str` with KF_SLEEPABLE |
-  KF_PERFMON, and `bpf_rcu_read_lock` is present.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` of the
-  upstream patch is clean.
-- NOT RUN: building and running `test_progs -t preempt_lock` on 7.3.6.
-  The expected pass is inferred from the code comparison only.
+
+- [Phase 1] Parsed the candidate subject and body. Tags present:
+  Reviewed-by Andrew Lunn, Link to `20260831143439.2404484-7`, SOB
+  Markus Stockhausen and Jakub Kicinski. No Reported-by, syzbot, Tested-
+  by, or Cc: stable.
+- [Phase 1] MARC copy of that patch (`m=178821427442201`) matches the
+  body and the one-line diff, and includes `Fixes: 24e31e4747698`.
+- [Phase 2] Local driver: `devm_kzalloc` of `priv` at line 667,
+  `chan->priv = priv` at line 547, bus ops at lines 381–428, no
+  `.remove`, no `suppress_bind_attrs`.
+- [Phase 2] `mdiobus_free()` is `put_device()` (`mdio_bus_provider.c`);
+  `devm_mdiobus_*` release order is unregister then free
+  (`mdio_devres.c`).
+- [Phase 2] `phy_remove()` does not call `phy_detach()`;
+  `phy_attach_direct()` does `get_device()` and sets `dev->phydev`.
+  `phy_mii_ioctl()` `SIOCGMIIREG` calls `mdiobus_read()` with no bus-
+  state check.
+- [Phase 2] `bus.c` skips bind/unbind files when `suppress_bind_attrs`
+  is set. `really_probe()` skips test-remove when the flag is set.
+- [Phase 3] `git blame` on the probe allocation and driver struct:
+  introduced by `24e31e4747698` (2025-04-10). `git merge-base --is-
+  ancestor 24e31e4747698 HEAD` is true.
+- [Phase 3] `git log --oneline -30 -- drivers/net/mdio/mdio-realtek-
+  rtl9300.c` shows no prior unbind fix. Author log shows Markus
+  Stockhausen as the recent driver author.
+- [Phase 4] MARC cover letter `m=178820553233342`: net-next v15 of 13,
+  changelog v8 lifetime fix, v11 switch to `suppress_bind_attrs`, v14
+  `Fixes:` tag. Lore and patchwork fetches returned 403 (Anubis). `b4
+  dig` was not usable: the commit is not in this repository.
+- [Phase 5] Call path checked in `mdio_bus.c`, `phy.c`, and
+  `include/linux/phy.h` (`phy_read` -> `mdiobus_read`).
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is 7.3.6. Driver
+  struct at lines 759–765 matches the hunk context. `git log
+  --grep=suppress_bind` on the MDIO/PHY directories is empty.
+- [Phase 7] `MDIO_REALTEK_RTL9300` is `tristate`, depends on
+  `MACH_REALTEK_RTL || COMPILE_TEST`.
+- [Phase 8] Failure mode is a use-after-free on root sysfs unbind, not a
+  default boot path.
+- UNVERIFIED: The separate mail where Andrew Lunn added `Reviewed-by`
+  was not fetched. No stable@vger archive hit was retrieved.
 
 **YES**
 
- .../selftests/bpf/progs/preempt_lock.c        | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ drivers/net/mdio/mdio-realtek-rtl9300.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/testing/selftests/bpf/progs/preempt_lock.c b/tools/testing/selftests/bpf/progs/preempt_lock.c
-index 81c459435680d..955391da326ab 100644
---- a/tools/testing/selftests/bpf/progs/preempt_lock.c
-+++ b/tools/testing/selftests/bpf/progs/preempt_lock.c
-@@ -6,6 +6,8 @@
- #include "bpf_experimental.h"
+diff --git a/drivers/net/mdio/mdio-realtek-rtl9300.c b/drivers/net/mdio/mdio-realtek-rtl9300.c
+index 9ce2b78075320..7ff82cfacfe09 100644
+--- a/drivers/net/mdio/mdio-realtek-rtl9300.c
++++ b/drivers/net/mdio/mdio-realtek-rtl9300.c
+@@ -761,6 +761,7 @@ static struct platform_driver otto_emdio_driver = {
+ 	.driver = {
+ 		.name = "mdio-rtl9300",
+ 		.of_match_table = otto_emdio_ids,
++		.suppress_bind_attrs = true,
+ 	},
+ };
  
- extern int bpf_copy_from_user_str(void *dst, u32 dst__sz, const void *unsafe_ptr__ign, u64 flags) __weak __ksym;
-+extern void bpf_rcu_read_lock(void) __ksym;
-+extern void bpf_rcu_read_unlock(void) __ksym;
- 
- SEC("?tc")
- __failure __msg("BPF_EXIT instruction in main prog cannot be used inside bpf_preempt_disable-ed region")
-@@ -179,6 +181,30 @@ int preempt_sleepable_kfunc(void *ctx)
- 	return 0;
- }
- 
-+SEC("?fentry/" SYS_PREFIX "sys_getpgid")
-+__failure __msg("program must be sleepable to call sleepable kfunc bpf_copy_from_user_str")
-+__msg("cannot be used in non-sleepable program")
-+int non_sleepable_kfunc(void *ctx)
-+{
-+	u32 data;
-+
-+	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
-+	return 0;
-+}
-+
-+SEC("?fentry.s/" SYS_PREFIX "sys_getpgid")
-+__failure __msg("kernel func bpf_copy_from_user_str is sleepable within rcu_read_lock region")
-+__msg("cannot be used in RCU read lock region")
-+int sleepable_kfunc_in_rcu(void *ctx)
-+{
-+	u32 data;
-+
-+	bpf_rcu_read_lock();
-+	bpf_copy_from_user_str(&data, sizeof(data), NULL, 0);
-+	bpf_rcu_read_unlock();
-+	return 0;
-+}
-+
- int __noinline preempt_global_subprog(void)
- {
- 	preempt_balance_subprog();
 -- 
 2.53.0
 
