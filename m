@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874923;
-	b=D/swzXTV5oV0kZqUcKWiVXq0LHbMFTwXWaizBQLzPWkJqZNihFL6mcjQYisX+zczNMsx
-	 gp33Yaody18q/mQYBUwrF1baBSMvRqsWR2H62Yew1JTnQ3wzJKrat6e9DVcUw18L+Qin9
-	 pmXLVr85uxTK6FaZPbYhrSJT+5Ovldqgnhn2lhuwcVGmgICT+XAzWNjnXCTP+zPbi603g
-	 58xtn2IAIpSfT/xBaINa+o29Edz3BJHZX4zoJ45ij0hnhqbXP0vbThrC52dX8PvGTB5LR
-	 0CcukOwxZASF0ZeAwppl3rqYRX/8mC7Dv6USrYCUgMPCH+YG50oOw0pXiWiLlsDXU/A==
+	t=1797874928;
+	b=ARiZLnS1eYGCY4t2HtwzYWUye3sBY+un//IYjzUkow7EiSnW/gROgL6WG/YtbVWrjEu3
+	 cLlfYofG/T3384SAq50Qxcu8W+8drpf16GxmQTrPUXyIBasJ0HofrkcI0a37+3T9cSsok
+	 iEiHLj8fesQhOLFTE5lpMfhLtZGdVBRPAVHF8gAO/rWFJeC+cwuvNSWKiuZNyjqrtUX2E
+	 jDJGLqEVCFNU+ZPdoOdhyF+/5pvwlEwXBptJVy3ATLClamonDXMRYn2AthyNH5HgXjuZU
+	 GRsktDdUq340vf0u2CXaL1utRxYNOn1lFuYLdnePASRPJwugD9WnrivwULWyQpQ1J6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874928;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NX6/3RTtF+3d8zXrE4ruyutUpnH1eBs+OgTcg737Lx0=;
-	b=RwKZc1nZzsLyY6p25zzQRk8ZwXBl6s3msk+M7z3JMRndjiI+3N97w11VDgHfcxeIc7WA
-	 UTs/kQX+3TfOWciOLN5efCSS+I+UpjE7S9dNJBEhbngERMv91A7TraNgxfk0fc3bFL07W
-	 wjhbOtPasj2bj0ScY1GqsctJ+ByKOHrGA73O1+WA4+QuXI1X3rV8h3Wc387wc9CRy2dFN
-	 3Gf3heG0FbvJSpvRqre00kuswLu+/Ny39mWxOW9JswpHDvUIkzVzjY2K/BZ0UV7F0Ds4O
-	 35lVneuy/dQSTtEyYQgNpsLCYCGPYnG07SfaTT5joCA9vt4q5v5qf2/x9k6LupRDZBw==
+	bh=zc1NdvY0OTZAxhTo6NQ1UV6UkaUu+iODkuyfI7vMLRg=;
+	b=RYUL2AivYUgtC/hqt8AroP5YGaw2zM2xq4kTKe1JEX63/KDk/VdeFVAKvtV9IkR/QoSd
+	 C6mY9T+w+NS+Pa+NhFdZVAJHyQsxbCtJCBAW3wWprybRN+fLqrEADyNi8Snlp/iOhAftM
+	 r2mdDReX2O71afqSo68SAezR8w5RyMzQSj0sfoq6qBRraBCQFKTJFHYLBoPGC8+zSsltg
+	 vNXEzowXm0eFPuSL96dNN3eIivQQIdh7eephhYvi0HxexTsY3WTYH/7Vf30/Q/ZNRDx0G
+	 xbAl47EMhVXzRj8lNFq88RrkdtPk7oypsLqu1r4vXWNlOfy0m+O9Sa58Kvhbge9bPbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWwEXzG5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcl81QNN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BE160C2182;
-	Mon, 21 Dec 2026 17:42:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1EB460C218C;
+	Mon, 21 Dec 2026 17:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWwEXzG5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 939A61F000DC;
-	Mon, 21 Dec 2026 17:42:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcl81QNN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57B371F000DA;
+	Mon, 21 Dec 2026 17:42:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874923;
-	bh=NX6/3RTtF+3d8zXrE4ruyutUpnH1eBs+OgTcg737Lx0=;
+	s=k20260515; t=1797874928;
+	bh=zc1NdvY0OTZAxhTo6NQ1UV6UkaUu+iODkuyfI7vMLRg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mWwEXzG5IycKtpGB04HVouk1mb6ks/BL2uD0xItX92HCJF9Loj9MQFPqyoi3VWENa
-	 caJmKOS3hiacQcB9gtfABltNqU/mvRQ+yMLgrOLnSo07uaqYkR6BjBkH58M2v5WDX9
-	 MblVmhPEchzVfw4wbQn+UrNyFiRlW+qvZ3mF1Om39Tik8mwfLXU+wU5X60hJKEqe2m
-	 wpgRAn3/7iRN10mucyWk6cYU+d1POdoDKFd1GK3MJ6xoYjtxdI7JkZRBnRcMqQNsvp
-	 leebWx1toVmc5Uz/l4Dlci3ARudl2uw6W7eiHI7hK2vFPp2ScatP7g7mRthIEU+uxM
-	 0jAbXF+nkikhw==
+	b=kcl81QNNYjWr/lr422OBarg+zF9gy8eR0IUylsiihbTJpydBl5ZvVevoxgRLY9V5N
+	 l0N0RPt8q1frhYG39juPV/tHg4WKfa9VFZuHTislCRwxhCkMfEXUh/udBdfVxQY97/
+	 62Oo0/VBhqdrqdPpUFOX8hYKfKfhhhn4c2rPEUpp7+rMWR+gKWCI3f0AaeEvXCQrB0
+	 a0dD3ME3klFMEsHIkeLD4sgXZGGRrrRMHUZzrFPTtaKFjyTK146hAM2hFR+ve3WFNX
+	 VZur+5C3WeR7BtIOYGeJMECNxECZPWM1WHwRULCoeT0UffNRHuFRz/evqgo7zIZf2B
+	 JWuuT6S5qUZ0g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Po-Hao Huang <phhuang@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Breno Leitao <leitao@debian.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	viro@zeniv.linux.org.uk,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: rtw89: mlo: update link id to FW upon connection
-Date: Mon, 21 Dec 2026 12:04:15 -0500
-Message-ID: <20261221171316.1184659-940-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] splice: pass a poll key when waking pipe readers and writers
+Date: Mon, 21 Dec 2026 12:04:18 -0500
+Message-ID: <20261221171316.1184659-943-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,312 +71,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Po-Hao Huang <phhuang@realtek.com>
+From: Breno Leitao <leitao@debian.org>
 
-[ Upstream commit 134e606449955f175de8209c6a2373be9e1fca6c ]
+[ Upstream commit 5045900e1bc444192835838a4d1522288a755818 ]
 
-Update link id to firmware so correct information can be referenced.
-This is required for the new power save firmware feature.
-Without this FW could try to maintain power state of a not existing
-link and leads to unexpected errors.
+wakeup_pipe_readers() and wakeup_pipe_writers() wake the pipe wait queues
+with a NULL key.  ep_poll_callback() and pollwake() only filter on the
+registered event mask when a key is supplied, so every epoll, poll() and
+select() waiter on the pipe is woken, whether or not it asked for the
+event that occurred.
 
-Signed-off-by: Po-Hao Huang <phhuang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260909070004.35353-3-pkshih@realtek.com
+anon_pipe_read() and anon_pipe_write() already pass EPOLLIN | EPOLLRDNORM
+and EPOLLOUT | EPOLLWRNORM when waking the same wait queues.  Do the same
+here.
+
+This is not visible in common pipe use: ordinary pipelines move data with
+read()/write(), which already passes the key.
+
+While here, both helpers open-code wq_has_sleeper(); use it instead.
+
+Signed-off-by: Breno Leitao <leitao@debian.org>
+Link: https://patch.msgid.link/20260916-b4-splice-poll-key-v2-1-da9ff83469c3@debian.org
+Acked-by: Oleg Nesterov <oleg@redhat.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `134e606449955` to the checked-out v7.3.6 tree.** On a multi-
-link Wi-Fi connection, this driver sends link ID zero in every JOIN
-command, even when mac80211 assigns a nonzero ID. A separate power-save
-command in this same tree can send the actual ID. The candidate makes
-the two commands agree. It applies cleanly, the patched `fw.o` compiles,
-and an encoding check passed for every link ID the local driver accepts.
-The firmware revision that first consumes the JOIN field and the exact
-user-visible symptom remain unverified.
+**Backport `5045900e1bc4` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** A splice wakeup can be consumed by an
+`EPOLLEXCLUSIVE` waiter that cannot use the event. The waiter that
+actually requested readiness can then time out while the pipe remains
+ready. I observed this for both readers and writers. The patch applies
+cleanly and supplies the event masks that let the kernel wake the
+interested waiter.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: rtw89: mlo`. Action `update`. Send the
-connection’s link ID to firmware when reporting a join. |
-| 1.2 Tags | `Signed-off-by: Po-Hao Huang <phhuang@realtek.com>` and
-`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The remaining
-trailer is the submission link. There are no reporter, tester, reviewer,
-acknowledgment, `Fixes`, or stable trailers. [Original submission](https
-://patch.msgid.link/20260909070004.35353-3-pkshih@realtek.com) |
-| 1.3 Body | The author says a new firmware power-save feature uses this
-information and can otherwise maintain power state for a nonexistent
-link. The message gives no firmware version, diagnostic, reproduction,
-or specific connectivity symptom. |
-| 1.4 Hidden fix | The neutral verb “update” covers a correctness fix.
-For a nonzero link ID, the current driver sends a value different from
-the one it holds for that connection. |
+- **1.1 Record:** Subsystem `splice`, action `pass`. The stated intent
+  is to identify read and write readiness when waking a pipe wait queue.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Breno Leitao
+  <leitao@debian.org>`, `Link:
+  https://patch.msgid.link/20260916-b4-splice-poll-
+  key-v2-1-da9ff83469c3@debian.org`, `Acked-by: Oleg Nesterov
+  <oleg@redhat.com>`, and `Signed-off-by: Christian Brauner (Amutable)
+  <brauner@kernel.org>`. There are no reporter, tester, `Fixes:`, or
+  stable trailers. [Original
+  submission](https://patch.msgid.link/20260916-b4-splice-poll-
+  key-v2-1-da9ff83469c3@debian.org)
+- **1.3 Record:** The author describes unnecessary wakeups. A `NULL` key
+  bypasses event-mask filtering in epoll, poll, and select. Ordinary
+  pipe reads and writes already supply the direction. The message gives
+  no affected release, reproducer, or measured impact.
+- **1.4 Record:** There is a correctness fix behind that description.
+  With exclusive epoll waiters, waking the wrong waiter can exhaust the
+  queue’s single wakeup before the matching waiter is visited. This
+  finding comes from the local code and the runtime test below. [Epoll
+  callback](/home/sasha/linux-cve/fs/eventpoll.c:1545) · [Wait-queue
+  stopping condition](/home/sasha/linux-cve/kernel/sched/wait.c:112)
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `fw.c` changes by +3/−3 in `rtw89_fw_h2c_join_info()`.
-`fw.h` adds five field masks. Total +8/−3 in one driver. |
-| 2.2 Before and after | The C hunk encodes `rtwvif_link->link_id` into
-word 1 bits 28–25. It also moves two zero-valued MAC-ID extension
-expressions to word 2, whose resulting value is still zero. The header
-hunk names five fields, of which the candidate writes only `LINK_ID`. |
-| 2.3 Mechanism | Firmware-command encoding error. Previously the word 1
-expression left bits 28–25 clear for every link. The driver uses this
-extended JOIN format for `RTW89_CHIP_BE`. [Local JOIN encoder](
-/home/sasha/linux-cve/drivers/net/wireless/realtek/rtw89/fw.c:5077) |
-| 2.4 Quality | The field fits the driver’s link-ID range. Packet
-length, allocation, locking, and error handling are unchanged. The
-compatibility uncertainty is how older firmware interprets a nonzero
-value in those four bits. |
+- **2.1 Record:** One file, `fs/splice.c`, with 6 insertions and 6
+  deletions across two static helpers.
+- **2.2 Record:** `wakeup_pipe_readers()` changes its `NULL` key to
+  `EPOLLIN | EPOLLRDNORM`. `wakeup_pipe_writers()` changes its key to
+  `EPOLLOUT | EPOLLWRNORM`. Both changes are on normal data-transfer
+  paths. [Reader helper](/home/sasha/linux-cve/fs/splice.c:178) ·
+  [Writer helper](/home/sasha/linux-cve/fs/splice.c:414)
+- **2.3 Record:** The bug is wakeup selection. With a `NULL` key and a
+  sleeping exclusive epoll instance, `ep_poll_callback()` can return `1`
+  even for a nonmatching registration. The wait-queue walker then stops.
+  With a directional key, the nonmatching exclusive callback returns
+  `0`, allowing the walk to reach the matching registration. [Mask
+  filter](/home/sasha/linux-cve/fs/eventpoll.c:1519) · [Zero-key
+  case](/home/sasha/linux-cve/fs/eventpoll.c:1556)
+- **2.4 Record:** Regression risk is low. Both wake macros request one
+  exclusive wakeup in `TASK_INTERRUPTIBLE`. The local `wq_has_sleeper()`
+  performs the same `smp_mb()` and `waitqueue_active()` check as the
+  open-coded sequence. The isolated helper test also verified the queue,
+  wake count, and `SIGIO` arguments in both directions. [Wait helpers
+  and macros](/home/sasha/linux-cve/include/linux/wait.h:151)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `3832a9c40b356` introduced the Wi-Fi 7 JOIN format in
-v6.9. `8bb7dfa6b5b93` populated its MLO fields in v6.16 and left the
-link ID zero. Both are ancestors of local `HEAD`. Those dates establish
-the encoder’s history. The first affected firmware release is unknown. |
-| 3.2 Introducing tag | The candidate has no `Fixes` target. Blame and
-the originating diffs independently establish why this checkout emits
-zero. |
-| 3.3 File history | Recent local changes touch scan offload,
-coexistence, and firmware parsing. The relevant neighboring fix is
-`c1eabaaa088dd`, which corrected the link ID in the **power-save**
-command. It left JOIN untouched. |
-| 3.4 Author | Po-Hao Huang also authored the original MLO JOIN-field
-change and other local MLO fixes. `MAINTAINERS` lists the second
-signatory, Ping-Ke Shih, as the rtw89 maintainer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:23044) |
-| 3.5 Dependencies | The link object, assigned ID, v1 command, and
-bitfield helper all exist locally. Patch 01/15 changes TX aggregation
-timing in `phy.c`. Patch 09/15 adds regulatory mode and BSS color to a
-different power-save command. Neither is needed to apply or compile this
-fix. |
+- **3.1 Record:** Blame attributes the current split-queue wake calls to
+  `0ddad21d3e99`, first present in v5.6. The unkeyed behavior goes back
+  to the original splice implementation, `5274f052e7b3`, in v2.6.17. The
+  exclusive-waiter consequence became possible with `df0108c5da56` in
+  v4.5. That release had both the unkeyed splice helpers and the
+  exclusive callback’s zero-key path.
+- **3.2 Record:** There is no `Fixes:` target. I checked the introducing
+  commits and release boundaries directly.
+- **3.3 Record:** Recent local changes to `fs/splice.c` include
+  `f84674a6ddb5` for a `tee()` retry and `9802608232a6` for file-
+  position handling. Neither changes these helpers. The candidate was
+  submitted as a single patch.
+- **3.4 Record:** Breno Leitao is a prior pipe contributor. Local
+  history includes `f7f4665dc520` on per-pipe page pools and
+  `212ed884a1ae` on `anon_pipe_write()`. Christian Brauner is a listed
+  VFS maintainer. [VFS maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:10061)
+- **3.5 Record:** No prerequisite was identified. Both target queues,
+  the keyed wake macro, the mask definitions, and `wq_has_sleeper()` are
+  available in this checkout. The patched translation unit compiled
+  against its headers.
 
-### Phase 4 — Mailing list and firmware evidence
+### Phase 4 — Mailing lists
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the exact patch ID to `[PATCH rtw-
-next 02/15]` on September 9, 2026. Its revision search found v1. The
-recovered thread contains the maintainer’s series-level reply and no
-patch-specific objection, test report, or stable nomination. [Patch and
-thread](https://lore-kernel.gnuweeb.org/linux-
-wireless/20260909070004.35353-3-pkshih%40realtek.com/) |
-| 4.2 Recipients | `b4 dig -w` listed Ping-Ke Shih, `linux-
-wireless@vger.kernel.org`, and the Realtek addresses `dian_syuan0116`,
-`echuang`, `phhuang`, and `kevin_yang`. The evidence establishes
-maintainer involvement. It gives no independent review or test
-endorsement. |
-| 4.3 Bug report | The `Link` points to the submission. A wireless-
-archive search for the described power-state error found the patch
-itself. Affected-user count and field severity are unknown. |
-| 4.4 Series | The cover letter groups patches 02–04 as MLO behavior
-corrections. The next two concern probe responses and active scanning.
-The firmware release notes checked also give no revision threshold for
-the JOIN field. [Series discussion](https://lore-
-kernel.gnuweeb.org/linux-
-wireless/20260909070004.35353-2-pkshih%40realtek.com/T/) · [RTL8922D
-firmware release](https://kernel.googlesource.com/pub/scm/linux/kernel/g
-it/firmware/linux-firmware/%2B/3dcdaa69640c20a0f37d436ada292bb644d063a5)
-|
-| 4.5 Stable discussion | Exact-subject and shorter subject searches
-returned no matches in the stable archive mirror. Broader searches did
-not identify a patch-specific nomination or objection. |
+- **4.1 Record:** `b4 dig` matched the commit to v2 by patch ID and
+  found v1 and v2. Oleg Nesterov acknowledged v1 and suggested
+  `wq_has_sleeper()`. Breno incorporated that suggestion in v2.
+  Christian Brauner recorded the upstream VFS application. Neither
+  retrieved thread contains an objection or stable nomination. [Oleg’s
+  review](https://lore.kernel.org/all/aqp2CcOnuVEeRV8L@redhat.com/) ·
+  [V2 thread](https://lore.kernel.org/all/20260916-b4-splice-poll-
+  key-v2-1-da9ff83469c3@debian.org/)
+- **4.2 Record:** `b4 dig -w` identified Alexander Viro, Christian
+  Brauner, Jan Kara, Mateusz Guzik’s `mjguzik@gmail.com` address, Oleg
+  Nesterov, `linux-fsdevel`, `linux-kernel`, and Meta’s kernel team
+  among the recipients. Oleg supplied the recorded acknowledgment.
+- **4.3 Record:** The `Link:` points to the patch. Neither revision
+  contains an independent user report or deployment count. The
+  exclusive-waiter result below is from this review.
+- **4.4 Record:** Breno separately submitted `b76721a82cbe`, which keys
+  the writer wakeup after `pipe_resize_ring()`. That change affects
+  `fs/pipe.c` and is independent of the splice helpers. [Resize
+  submission](https://patch.msgid.link/20260916-pipe-resize-poll-
+  key-v1-1-0f8f04f7dd5e@debian.org)
+- **4.5 Record:** The stable-list search found an unrelated cachefiles
+  patch using similar wording. I found no stable-specific discussion of
+  this splice change. Direct archive-page requests failed, so this is a
+  search result, not a claim of exhaustive coverage.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `rtw89_fw_h2c_join_info()` is the only modified
-function. |
-| 5.2 Callers | Six direct call sites cover station-link association and
-disconnect, AP start and stop, virtual-interface initialization, and
-firmware swapping for wake-on-WLAN. |
-| 5.3 Callees | The function allocates an H2C packet, obtains the
-station type, designated link and main MAC ID, fills the command, sets
-its header, and calls `rtw89_h2c_tx()`. The patch changes only the
-payload calculation. |
-| 5.4 Reachability | On ordinary station association, mac80211 reports
-`BSS_CHANGED_ASSOC`. `rtw89_ops_vif_cfg_changed()` calls
-`rtw89_station_mode_sta_assoc()`, then `__rtw89_ops_sta_assoc()`
-iterates the station links. Each reaches `rtw89_core_sta_link_assoc()`
-and JOIN. [Association callback](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/mac80211.c:699) · [JOIN call
-site](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:5921) |
-| 5.5 Similar pattern | The local v1 MLO power-save encoder explicitly
-writes `h2c->link_id[phy_idx] = link_id`. This establishes a concrete
-discrepancy between two commands the local driver can send for the same
-nonzero link. [Power-save encoder](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/fw.c:3528) |
+- **5.1 Record:** The modified functions are `wakeup_pipe_readers()` and
+  `wakeup_pipe_writers()`.
+- **5.2 Record:** The reader helper has four direct callers:
+  `splice_file_to_pipe()`, `vmsplice_to_pipe()`,
+  `splice_pipe_to_pipe()`, and `link_pipe()`. The writer helper also has
+  four: `splice_from_pipe_next()`, `splice_from_pipe_end()`,
+  `splice_to_socket()`, and `splice_pipe_to_pipe()`.
+  `splice_to_socket()` calls it at two sites. [Transfer
+  paths](/home/sasha/linux-cve/fs/splice.c:1280)
+- **5.3 Record:** The helpers check for sleepers, invoke the
+  interruptible wakeup, and call `kill_fasync()`. Ordinary blocking pipe
+  reads and writes use a default wake function that ignores the poll
+  key. Poll and epoll callbacks inspect it. [Default wake
+  function](/home/sasha/linux-cve/kernel/sched/core.c:7628) · [Poll
+  callback](/home/sasha/linux-cve/fs/select.c:208)
+- **5.4 Record:** The tested path is `splice()` → `__do_splice()` →
+  `do_splice()` → `splice_pipe_to_pipe()`. A successful transfer wakes
+  readers of the destination. Consuming a source buffer can also wake
+  writers of the source. `pipe_poll()` registers wait queues by file
+  access mode, so a hangup-only registration can be on the same queue as
+  a readiness registration. [Pipe-to-pipe wakeups](/home/sasha/linux-
+  cve/fs/splice.c:1839) · [Pipe poll registration](/home/sasha/linux-
+  cve/fs/pipe.c:734)
+- **5.5 Record:** `anon_pipe_read()` and `anon_pipe_write()` already use
+  the proposed masks. Last-endpoint close has a separate wake-all path
+  for hangup and error transitions. [Ordinary read](/home/sasha/linux-
+  cve/fs/pipe.c:475) · [Ordinary write](/home/sasha/linux-
+  cve/fs/pipe.c:670) · [Pipe release](/home/sasha/linux-
+  cve/fs/pipe.c:808)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138e`. The top-level Makefile agrees. `rtw89_vif_set_link()`
-stores the actual ID, and the checked-out JOIN encoder omits it. [Link
-assignment](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:6881) |
-| 6.2 Application | `git apply --check --verbose` accepted both hunks.
-The C hunk moved by 43 lines and needed no edits. A temporary copy of
-the patched local source compiled to `fw.o`. |
-| 6.3 Equivalent fixes | The local power-save fix `c1eabaaa088dd` is
-present. Source inspection and scoped history show that the JOIN field
-still needs this change. |
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`.
+  Both unkeyed calls are present in the checked-out source.
+- **6.2 Record:** `git apply --check --verbose` passed. The original
+  diff also applied without adjustment to a temporary copy of
+  `HEAD:fs/splice.c`. Both original and patched source compiled.
+- **6.3 Record:** Local file history and direct inspection found no
+  equivalent fix. The earlier splice wait rework, `472e5b056f00`,
+  addressed a different wait race. Both helpers still pass `NULL` at
+  this HEAD.
 
 ### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Important, driver-specific.** The affected code
-constructs firmware commands for Realtek Wi-Fi hardware. The local
-RTL8922A and RTL8922D chip definitions both select the BE generation and
-advertise two-link support. |
-| 7.2 Activity | The most recent 20 local rtw89 commits include November
-fixes for USB reception, wake-on-WLAN, firmware parsing, and
-coexistence. The driver is actively maintained. |
+- **7.1 Record:** **CORE** — VFS pipe and splice infrastructure. Splice
+  is built into the filesystem core. The exclusive epoll case requires
+  `CONFIG_EPOLL`, which is enabled in the local configuration.
+  [Filesystem build rules](/home/sasha/linux-cve/fs/Makefile:15) ·
+  [Epoll configuration](/home/sasha/linux-cve/init/Kconfig:1912)
+- **7.2 Record:** The last 20 local `fs/` commits show active
+  maintenance, including the `tee()` retry. Blame dates the affected
+  wake calls to 2019.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of MLO-capable rtw89 hardware with a nonzero
-connection link ID. The firmware-side consequence also depends on the
-firmware consuming the JOIN field. |
-| 8.2 Trigger | The encoding discrepancy occurs on every affected JOIN
-with a nonzero ID, without a race. Its frequency in deployed networks is
-unknown. Normal association reaches it. Direct nl80211 connect and
-associate requests require `CAP_NET_ADMIN` in the relevant namespace. |
-| 8.3 Severity | **Medium.** The driver sends incorrect connection
-metadata, and the vendor identifies wrong-link power management as the
-consequence. The evidence does not establish a disconnect, system hang,
-data loss, or security impact. |
-| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
-supplies correct per-link state on an existing association path. Only
-four payload bits can change, and link zero produces the same bytes.
-Compatibility across firmware revisions was not hardware-tested. |
+- **8.1 Record:** The affected population is applications that combine
+  splice-family pipe transfers with event waiters. The demonstrated loss
+  requires competing exclusive registrations.
+- **8.2 Record:** I ran the test as UID 1000 with no effective
+  capabilities on the running `7.3.4+deb14-amd64` host. Two epoll
+  instances watched the same pipe endpoint. The first requested hangup
+  and the second requested the relevant readiness event, both with
+  `EPOLLEXCLUSIVE`. Both threads were confirmed asleep in
+  `do_epoll_wait` before each transfer. Linux documents this flag
+  combination. [epoll_ctl(2)](https://man7.org/linux/man-
+  pages/man2/epoll_ctl.2.html)
+- **8.3 Record:** **HIGH for the affected application.** The matching
+  waiter can miss the only notification and remain asleep while it could
+  make progress. The observed failure was a 280 ms timeout. An
+  independent zero-timeout `poll()` confirmed readiness after every
+  splice trial.
+
+| Pipe transition | Splice trials delivering the matching event |
+Ordinary read/write controls delivering it |
+|---|---:|---:|
+| Empty pipe received one byte → readable | 0 of 3 | 3 of 3 |
+| Full pipe released one page → writable | 0 of 3 | 3 of 3 |
+
+- **8.4 Record:** Benefit is high for the affected waiters and
+  regression risk is low. The change fixes both demonstrated directions
+  with established masks. Deployment frequency is unknown.
 
 ### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For** — reproducible host-side encoding error, normal
-association reachability, an existing power-save command using the
-actual ID, the vendor’s explanation, clean application, and successful
-compilation. **Against** — firmware-dependent impact and limited runtime
-evidence. **Unresolved** — first affected firmware, exact user-visible
-symptom, and older-firmware behavior. |
-| 9.2 Stable rules | The six criteria are assessed below against the
-[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9). |
-| 9.3 Exception | No exception needed. This is a correction to an
-existing driver command. |
-| 9.4 Decision | Backport the candidate on its own. The verified reason
-is the wrong link identity on a reachable path in v7.3.6. |
+- **9.1 Record:** Evidence for backporting includes a reproducible
+  missed event, the exact stopping condition in the target kernel, a
+  clean application, and successful tests of both patched helpers. The
+  limiting evidence is that the end-to-end test ran on the host kernel.
+  The exact v7.3.6 source was compiled and tested in isolation with
+  wakeup and `SIGIO` test doubles. A full patched v7.3.6 boot remains
+  unverified.
+- **9.2 Record:** The six requested stable criteria are assessed below.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:5)
 
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | Patched object compiled. A
-source-derived encoding check covered IDs 0–14 and four patterns for
-surrounding fields. Hardware behavior remains unverified. |
-| 2. Real bug affecting users | PASS | An ordinary nonzero-link
-association sends the wrong ID to firmware. |
-| 3. Important issue | PASS | Targeting a nonexistent link for power
-management is a functional driver error of medium severity. |
-| 4. Small and contained | PASS | +8/−3, one encoder and its private
-header. |
-| 5. No new feature or API | PASS | Populates an existing command from
-existing connection state. |
-| 6. Applies to this checkout | PASS | Both hunks apply without
-adjustment and the patched source compiles. |
+| Obviously correct and tested | PASS | Established masks, local
+callback trace, compiled before/after helper tests, and runtime controls
+|
+| Fixes a real user-visible bug | PASS | The matching waiter timed out
+with independently confirmed readiness |
+| Important issue | PASS | A missed notification can stall an
+application waiting for pipe I/O |
+| Small and contained | PASS | Two static helpers in one file, +6/−6 |
+| No new feature or API | PASS | Uses the existing poll-key wakeup
+interface |
+| Applies to this tree | PASS | Original diff applied cleanly and
+patched source compiled |
+
+- **9.3 Record:** No exception category is needed. The change qualifies
+  as a functional bug fix.
+- **9.4 Record:** Backport the upstream diff unchanged to this checkout.
 
 ### Verification
 
-- **Phase 1** — Matched the supplied subject, body, author, and every
-  trailer against `git show 134e606449955`.
-- **Phase 2** — Checked the upstream diff and `--numstat`, local command
-  structure, bit masks, format gate, and complete encoder. The only
-  changed wire value is word 1 bits 28–25.
-- **Phase 3** — Used line-limited blame on both files, inspected the
-  originating diffs, and checked release boundaries and local ancestry
-  with `git merge-base --is-ancestor`. Path-limited file, author, and
-  subject histories plus `MAINTAINERS` established provenance and
-  related changes.
-- **Phase 4** — Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the recovered series and reply, searched the wireless and stable
-  archive mirrors, and checked firmware release notes. Direct lore
-  fetches returned HTTP 403 or fetch errors. The b4 thread and archive
-  mirror supplied the discussion.
-- **Phase 5** — Semcode was unavailable. Source searches identified the
-  six callers. Reading mac80211 callback dispatch, station association,
-  link assignment, JOIN transmission, and the sibling power-save encoder
-  verified the call chain and field mismatch.
-- **Phase 6** — Verified the checkout by tag, SHA, and Makefile. Dry-ran
-  the exact upstream diff, compiled the patched `fw.o`, and checked
-  working-tree status afterward. `/tmp` inode exhaustion blocked the
-  initial sandbox and scratch-file attempts. The successful build used a
-  temporary workspace directory and left the reviewed files unchanged.
-- **Phase 7** — Checked rtw89 Kconfig, both BE chip definitions, the
-  maintainer entry, and 20 path-limited driver commits.
-- **Phase 8** — Checked the link iteration bound, nl80211 permission
-  flags and capability enforcement, power-save feature dispatch,
-  firmware loading, and the old and new word expressions. The encoding
-  check passed all 60 combinations.
-- **Phase 9** — Compared those results with the checkout’s stable rules.
-  **Unverified:** no Realtek hardware run, firmware-version threshold,
-  independent field report, or specific user-visible failure was
-  established. The verdict rests on the verified local command error and
-  the vendor’s stated use of the field.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the subject in path-limited upstream history and read the
+full commit body and trailers with `git show`. |
+| 2 | Inspected both hunks, `--numstat`, the wait macros, the barrier
+implementation, and the exclusive wake-loop return condition. |
+| 3 | Ran line-limited blame, inspected introducing commits, checked
+release ancestry with `git merge-base --is-ancestor`, and searched file
+and author history with path limits. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both revision threads
+and searched for sibling patches and stable discussion. Direct web
+fetches and the initial `lei` query were inconclusive. The `b4`
+mailboxes supplied the review evidence. |
+| 5 | Traced callers, callees, syscall entry points, wait registration,
+readiness rechecks, and sibling wakeups in source. No semcode tool was
+available. |
+| 6 | Verified the exact tag, clean patch application, and absence of an
+equivalent target change. Compiled both forms of `fs/splice.c`. The
+isolated tests checked both queues, empty and active, including key,
+task mode, exclusive count, and `SIGIO`. Both forms passed their
+expected results and rejected the opposite key expectations. |
+| 7 | Checked `MAINTAINERS`, `fs/Makefile`, Kconfig, the local
+`.config`, and the last 20 local `fs/` commits. |
+| 8 | Ran 12 bounded trials, checked both threads’ wait channels before
+transfer, recorded the epoll results, and independently polled the pipe
+afterward. |
+| 9 | Compared those results with the checked-out stable rules.
+Production incidence and end-to-end behavior on a booted patched v7.3.6
+kernel remain unverified. |
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/fw.c | 6 +++---
- drivers/net/wireless/realtek/rtw89/fw.h | 5 +++++
- 2 files changed, 8 insertions(+), 3 deletions(-)
+ fs/splice.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
-index 7d134f4e7f980..2525ddba86af8 100644
---- a/drivers/net/wireless/realtek/rtw89/fw.c
-+++ b/drivers/net/wireless/realtek/rtw89/fw.c
-@@ -5150,10 +5150,10 @@ int rtw89_fw_h2c_join_info(struct rtw89_dev *rtwdev, struct rtw89_vif_link *rtwv
- 				      RTW89_H2C_JOININFO_W1_EMLSR_PADDING) |
- 		     le32_encode_bits(IEEE80211_EML_CAP_EMLSR_TRANSITION_DELAY_256US,
- 				      RTW89_H2C_JOININFO_W1_EMLSR_TRANS_DELAY) |
--		     le32_encode_bits(0, RTW89_H2C_JOININFO_W2_MACID_EXT) |
--		     le32_encode_bits(0, RTW89_H2C_JOININFO_W2_MAIN_MACID_EXT);
-+		     le32_encode_bits(rtwvif_link->link_id, RTW89_H2C_JOININFO_W1_LINK_ID);
+diff --git a/fs/splice.c b/fs/splice.c
+index facf72ca9c5eb..a4de1c28b5f77 100644
+--- a/fs/splice.c
++++ b/fs/splice.c
+@@ -177,9 +177,9 @@ static const struct pipe_buf_operations user_page_pipe_buf_ops = {
  
--	h2c_v1->w2 = 0;
-+	h2c_v1->w2 = le32_encode_bits(0, RTW89_H2C_JOININFO_W2_MACID_EXT) |
-+		     le32_encode_bits(0, RTW89_H2C_JOININFO_W2_MAIN_MACID_EXT);
+ static void wakeup_pipe_readers(struct pipe_inode_info *pipe)
+ {
+-	smp_mb();
+-	if (waitqueue_active(&pipe->rd_wait))
+-		wake_up_interruptible(&pipe->rd_wait);
++	if (wq_has_sleeper(&pipe->rd_wait))
++		wake_up_interruptible_poll(&pipe->rd_wait,
++					   EPOLLIN | EPOLLRDNORM);
+ 	kill_fasync(&pipe->fasync_readers, SIGIO, POLL_IN);
+ }
  
- done:
- 	rtw89_h2c_pkt_set_hdr(rtwdev, skb, FWCMD_TYPE_H2C,
-diff --git a/drivers/net/wireless/realtek/rtw89/fw.h b/drivers/net/wireless/realtek/rtw89/fw.h
-index 375ca0a243a65..4426716428762 100644
---- a/drivers/net/wireless/realtek/rtw89/fw.h
-+++ b/drivers/net/wireless/realtek/rtw89/fw.h
-@@ -1858,6 +1858,11 @@ struct rtw89_h2c_join_v1 {
- #define RTW89_H2C_JOININFO_W1_INIT_PWR_STATE BIT(15)
- #define RTW89_H2C_JOININFO_W1_EMLSR_PADDING GENMASK(18, 16)
- #define RTW89_H2C_JOININFO_W1_EMLSR_TRANS_DELAY GENMASK(21, 19)
-+#define RTW89_H2C_JOININFO_W1_IS_MLD_EXT BIT(22)
-+#define RTW89_H2C_JOININFO_W1_SUPPORT_3LINKS BIT(23)
-+#define RTW89_H2C_JOININFO_W1_IS_3RD_LINK BIT(24)
-+#define RTW89_H2C_JOININFO_W1_LINK_ID GENMASK(28, 25)
-+#define RTW89_H2C_JOININFO_W1_UPDATE_MODE GENMASK(31, 29)
- #define RTW89_H2C_JOININFO_W2_MACID_EXT GENMASK(7, 0)
- #define RTW89_H2C_JOININFO_W2_MAIN_MACID_EXT GENMASK(15, 8)
+@@ -413,9 +413,9 @@ EXPORT_SYMBOL(nosteal_pipe_buf_ops);
+ 
+ static void wakeup_pipe_writers(struct pipe_inode_info *pipe)
+ {
+-	smp_mb();
+-	if (waitqueue_active(&pipe->wr_wait))
+-		wake_up_interruptible(&pipe->wr_wait);
++	if (wq_has_sleeper(&pipe->wr_wait))
++		wake_up_interruptible_poll(&pipe->wr_wait,
++					   EPOLLOUT | EPOLLWRNORM);
+ 	kill_fasync(&pipe->fasync_writers, SIGIO, POLL_OUT);
+ }
  
 -- 
 2.53.0
