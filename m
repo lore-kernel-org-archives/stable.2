@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874157;
-	b=QEHePvo65eGUaphQbcAfYii2lRJC+nV0u11GFAVit0ZiiYm7/UxXUpV+E4332j1gtd+d
-	 YS7WMHPvUKdkewElQYfgeEN3x5Ze9MtGweMYCPwCK3oIpmrlrmfvWBqIC3CK3RrhAzEX/
-	 1T3Vi8cfVVm9+pcGpvbjI3qh0bIvPMbglrHz280Unuxkqfi+jI6rtgHUYP9L7TihQz09d
-	 xnTDxh6POpzQZ0DYuhAr39UAyjKXRixmyUGosN6x2tyw7QSyynucqti45g5su7EvN7kSe
-	 K9XuWJFxCPBT8Du8LPJmlpVrrLeRAD/7nhVZeLp+Q2uhUduAhfpfLtHl62PF5T6rjMw==
+	t=1797874160;
+	b=1H2Ps3qxb9o54tseEdZwDBHFM1InNYNIgrquzxz61L4Q3F7wThlWEoVisvVO3YBtVpms
+	 HfjNTULOknuB+E6WWSYeabdjX0VkE08z8aO1+OZSerbU13wH0ZRfJaa0caimDugKQhB6O
+	 cTuz6g1TIGjQcE8A1WhGlzDc6eOMyQ8dfl1uruLIZgZBdF2rkvM5TN1tpYqguGk6If2Mj
+	 vH6TscAhzExaN92235O0YU0ZpZSNwjLhJTezywx0/L3QnqUtzGeSSvRC2sZhsRxUX+6EJ
+	 4hiChzEPTu4+gOrkXpl1lQ8EQsYRLPjjKf27329wiU8F7Pg2Q8kOTKfoht/xd0IhPag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874160;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=3fZaD7noQMx+IY8pSOL4lINNQA4KDhAqfzUUbvfaAeA=;
-	b=o0ZbNyaqrlpmjVcbNQKWsbIUzuCRPlVjS7kF7ngqRzzNDERb2oR0tt/eeh+9i8ajPUPg
-	 ReJQPGAfUCrX6KQNWi16Alc32mMxEXGnT889CtXqluBv2plWaTmrp3A2za648gQ1L3d4a
-	 Sd4TgzmskP6LUMfcBu4asGBctbRJwr87Yc4ZO89yFgepsoI6kiqwLxIgNhKtOeTH5doyt
-	 8o6ELNPLTC7QXZDTuDKdA2QZOgVWa17RhVkhkVxDhhrX6Keo4ts7xUa7kfxKwY7NjhZQS
-	 x8HSf8QYJWsqzmM6gzruZ8QjU9PhuKtwn46p7wrWagFZnmwG/D0dN4tM3UakqQEaKAA==
+	bh=pRExD+nciriggoeCyuHL5RRymFB3X/YBq4PsVE0K3YY=;
+	b=lbN4POZ6MEtKD/DpQGCCvdci42PC9wsd04oGzq8YEiZXnTjvCRU2p7kd1urwlpDrkWxt
+	 lb/+5mMUEL691uvLgst93RuiP68v7u3Y2Sj1sFtg/gmjjYxhfLLuuA6EHTPTGglWObLVM
+	 ldqmbvYBfFXc8Zeu5Lylh0oTi8N4tGaFIssPBkm+FgAzFGwrpbxPsULdRFNvc34iDP+lA
+	 Ha1x4XxdfBaH0nz0RqnYitxDBydyBC42zpUFJkQqP/OXn0ENRDzUYEloRJr0qU2JS21PL
+	 eIxanLVFWp3hKKjCvtKkYXfbbJsAfuNI62zZgZP8AP3lUacMCcrIHuiI/PNpaUTS/3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEnK9Xqy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oximvS2x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651B860ED487;
-	Mon, 21 Dec 2026 17:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CF160EE545;
+	Mon, 21 Dec 2026 17:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eEnK9Xqy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 330181F008B4;
-	Mon, 21 Dec 2026 17:29:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oximvS2x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 077581F000E4;
+	Mon, 21 Dec 2026 17:29:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874157;
-	bh=3fZaD7noQMx+IY8pSOL4lINNQA4KDhAqfzUUbvfaAeA=;
+	s=k20260515; t=1797874160;
+	bh=pRExD+nciriggoeCyuHL5RRymFB3X/YBq4PsVE0K3YY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eEnK9XqyPjILknZIsnmxJOvTgGQ3b8wequqCSbyyMIR8HbY7yZQjRMlzPC0cq9Vsd
-	 YvtNVtJ5h5hr8odrDjt/MFz/GC4UEgY+Ddw8bEvQ8PvoOrgaOKh2kkKrPQTE4XMzaI
-	 ZBBcvSFxo517SsqsSyTtlsTXjlN+SUN4I8MAOjPc7E4m8AvWjNUptOlltdtrlvqv4z
-	 NJDauRjIKKkY+BgjwBHnidAiYJyNrYBVAw8sTeWjGDnb56swW1VzbAr3/qW572WYc3
-	 we587jXZ/bC/koV05zp87Yjps5d0neSIOWh1K46tb6VO3KLSkQ08ZJzh4MTcxEh1Wp
-	 EZBCiewI8NviQ==
+	b=oximvS2x3j/1DtQe7T0iGCuzQwph1BrxMq4N0Hya8rqsZ8+Qc1H2Ud0S29Poif/7v
+	 WHS2haH0JSKFeFpQ0h/RwURWtBD7+dsuN9rhcLJCYVoXXOQmp2RXzjSnSUsSijqvZp
+	 wkc9/a4yhYKV4gkv1xTz2jWFpFvUbvQ7KPNCxrz1Vc26JshWQsAY5J37VO8yjdAZBN
+	 KEU1BCfi8rL1SUqxzmt0bzTyP6kWb8krWlF1ICQ8jtOy8eOR3n8U5ZToCdtjpLtjdl
+	 CEIuRk+3lpRqJnjeZ/aZfgRFSXiRqfEtrXKGhMwyM/LmG+2FUmQsfdZYTKVfZavyJ3
+	 4VV0f45ZyvU/Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shengzhuo Wei <me@cherr.cc>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: ZhaoJinming <zhaojinming@uniontech.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	anton.ivanov@cambridgegreys.com,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: mconsole: Fix out-of-bounds read in mconsole_log()
-Date: Mon, 21 Dec 2026 11:57:04 -0500
-Message-ID: <20261221171316.1184659-509-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: virtio_bt: Fix use-after-free and memory leak in probe error paths
+Date: Mon, 21 Dec 2026 11:57:06 -0500
+Message-ID: <20261221171316.1184659-511-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,334 +72,264 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shengzhuo Wei <me@cherr.cc>
+From: ZhaoJinming <zhaojinming@uniontech.com>
 
-[ Upstream commit af20aad1ddcea3e74a1c779a84a57fc9e9cbdd08 ]
+[ Upstream commit 9fb154391dcf2ddc869273091cd13a52104a7855 ]
 
-mconsole_parse() matches the 3-byte prefix "log", but mconsole_log()
-skips strlen("log ") = 4 bytes, advancing ptr past the NUL terminator
-when a client sends "log" without a trailing space.
+When virtbt_open_vdev() fails in virtbt_probe(), hci_free_dev(hdev) is
+called without first calling hci_unregister_dev(hdev). Since
+hci_register_dev() already succeeded, the HCI device remains registered
+while its memory is freed, leading to a use-after-free when accessed
+via sysfs or HCI sockets.
 
-The length then comes from req->len, the raw recvfrom() count, instead
-of req->request.len, so printk() reads up to req->len - 4 bytes of
-stale data from a previous request left in the static mc_request
-buffer, leaking it to the kernel log.
+Additionally, the probe function leaks the virtio_bluetooth structure
+(vbt) in several error paths:
+  - When virtio_find_vqs() fails, vbt is not freed.
+  - When hci_alloc_dev() or hci_register_dev() fails, vbt is not freed.
+  - When virtbt_open_vdev() fails, vbt is not freed.
 
-Use req->cmd->command for the actual command length, add skip_spaces(),
-use req->request.len, and guard against non-positive length.
+Furthermore, when virtbt_open_vdev() fails after virtio_device_ready()
+has been called, the device is left live (DRIVER_OK set) while its
+virtqueues are torn down, and any scheduled work is not flushed,
+potentially allowing a use-after-free from device-initiated callbacks.
 
-Signed-off-by: Shengzhuo Wei <me@cherr.cc>
-Link: https://patch.msgid.link/20260425-mconsole-oob-read-leak-v1-1-7d46e5892c5c@cherr.cc
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Fix all of these by restructuring the error labels to properly unwind
+in reverse order of the allocation/registration sequence. The new
+labels err_del_vqs and err_free_vbt ensure that del_vqs and kfree(vbt)
+are called as appropriate for each failure point. For the
+virtbt_open_vdev() failure path, call virtio_reset_device() and
+virtbt_close_vdev() before unregistering the HCI device, matching the
+cleanup pattern in virtbt_remove().
+
+Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `af20aad1ddce` to the checked-out Linux v7.3.6 tree.** Its
-UML management console can write bytes from an earlier request into the
-guest kernel log. The upstream patch applies cleanly, the patched UML
-object compiles, and seven focused handler tests passed. The fix needs
-no prerequisite commit. [Local log handler](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_kern.c:115) · [Upstream commit](https://git
-.kernel.org/linus/af20aad1ddcea3e74a1c779a84a57fc9e9cbdd08)
+I recommend backporting this to 7.3.6 (YES). It fixes a use-after-free
+and several leaks in `virtbt_probe()` error paths. The fix is small,
+applies cleanly here, and only changes code that runs when probe fails.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
+- **1.1** Record: [Bluetooth: virtio_bt] [Fix] [use-after-free and
+  memory leak in the probe error paths]
+- **1.2** Record: tags are the author's SoB (ZhaoJinming, uniontech) and
+  the maintainer's SoB (Luiz Augusto von Dentz). There is no Fixes:,
+  Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc: stable.
+- **1.3** Record: the message describes three bugs:
+  1. When `virtbt_open_vdev()` fails, `hci_free_dev()` runs on an hdev
+     that is still registered, so later sysfs or HCI socket access hits
+     freed memory.
+  2. `vbt` leaks on every probe failure after its allocation.
+  3. When `virtbt_open_vdev()` fails, the device is left in DRIVER_OK
+     with its vqs deleted, and the rx work is never flushed.
+- **1.4** Record: this is an explicit fix, not a hidden one.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `um: mconsole`. Action `Fix`. The stated
-intent is to prevent an out-of-bounds read in `mconsole_log()`. |
-| 1.2 Tags | The committed message has three trailers, in order.
-`Signed-off-by: Shengzhuo Wei <me@cherr.cc>`, `Link:
-https://patch.msgid.link/20260425-mconsole-oob-read-
-leak-v1-1-7d46e5892c5c@cherr.cc`, and `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>`. The original email also carried a `Fixes:`
-trailer, examined in Phase 3. |
-| 1.3 Body | The parser accepts the three-character command `log`. The
-old handler assumes a fourth character and uses the entire datagram
-length to bound the print. On an argument-free request, it can start
-beyond the current command’s terminator and print stale bytes. The
-stated destination is the UML kernel log. The message gives no affected
-release, crash trace, or observed incident count. |
-| 1.4 Hidden fix | The subject explicitly identifies the memory-read
-error, and the body identifies the user-visible consequence. |
+## Phase 2: Diff analysis
+- **2.1** Record: one file, `drivers/bluetooth/virtio_bt.c`, +13/−8.
+  Only `virtbt_probe()` changes. Surgical, single function.
+- **2.2** Record, per hunk:
+  - `virtio_find_vqs` failure: was `return err` (leaks vbt), now `goto
+    err_free_vbt`.
+  - `hci_alloc_dev` failure: was `goto failed` (del_vqs only), now `goto
+    err_del_vqs`, which also frees vbt.
+  - `hci_register_dev` failure: was `hci_free_dev` + `goto failed`, now
+    `hci_free_dev` + `goto err_del_vqs`.
+  - `virtbt_open_vdev` failure: was `hci_free_dev` with no unregister.
+    Now it runs `hci_unregister_dev`, `virtio_reset_device`,
+    `virtbt_close_vdev`, `hci_free_dev`, then `goto err_del_vqs`.
+- **2.3** Record: two bug classes. The open-failure path is a missing-
+  unregister UAF. The rest are leaks on error paths.
+  `hci_register_dev()` adds hdev to `hci_dev_list` and sysfs and queues
+  `hdev->power_on` (`net/bluetooth/hci_core.c:2650`). Freeing it without
+  `hci_unregister_dev()` leaves a dangling list entry and a pending work
+  item.
+- **2.4** Record: the fix is obviously correct. The new open-failure
+  sequence matches `virtbt_remove()` line for line. The success path is
+  unchanged, so regression risk is very low. One nit: the message says
+  reset/close happen "before unregistering", but the code (correctly)
+  unregisters first, same as `virtbt_remove()`.
 
-### Phase 2 — Diff
+## Phase 3: Git history
+- **3.1** Record: blame shows the vbt leaks and the `hci_register_dev`
+  path come from afd2daa26c7a (driver added, v5.13). The `open_failed`
+  path, which skips unregister, comes from dc65b4b0f90a ("Bluetooth:
+  virtio_bt: fix device removal", merged for v6.2). Both are in this
+  tree.
+- **3.2** Record: no Fixes: tag. The effective origins are afd2daa26c7a
+  and dc65b4b0f90a, both present here.
+- **3.3** Record: recent file history in this tree has rx hardening
+  fixes (21bd244b6de5, daf23014e5d9, 502adc06ba76), already in 7.3.6.
+  Unrelated to probe. The fix is standalone (b4 shows v1, single patch).
+- **3.4** Record: the author is not the subsystem maintainer. The BT
+  maintainer applied it.
+- **3.5** Record: no dependencies. It uses only `virtio_reset_device()`
+  and `virtbt_close_vdev()`, which `virtbt_remove()` already uses in
+  this file.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `arch/um/drivers/mconsole_kern.c`. One hunk
-in `mconsole_log()`, with 5 insertions and 3 deletions. |
-| 2.2 Code flow | On the normal request path, the handler now advances
-by the registered command’s length, skips whitespace, and computes the
-remaining length from `req->request.len`. It calls `printk()` only for a
-positive remainder. Every request still receives the empty success
-reply. |
-| 2.3 Mechanism | This is a read beyond the **current payload**. The
-interrupt handler reuses a static request object. The receiver
-terminates the command at its declared length, but the old handler can
-step past that terminator. Its print precision then includes bytes
-counted by `recvfrom()` outside the command text. That suffices to
-explain disclosure of prior request data. |
-| 2.4 Quality and risk | The receiver already bounds the declared length
-and inserts the terminator before dispatch. `skip_spaces()` stops there,
-and the positive-length guard suppresses an empty log write. One
-observable formatting change is that multiple leading separators are
-stripped. The patch introduces no allocation, locking, or wire-format
-change. |
+## Phase 4: Mailing list
+- **4.1** Record: `b4 dig` found one revision, v1 (20260811-virtio-bt-
+  fix-probe-errors-v1-1-2f1acfde8336@uniontech.com). The applied version
+  is the only one. The thread has 3 messages: the patch, the bluez CI
+  bot (all checks PASS: checkpatch, builds, sparse, TestRunnerSetup),
+  and the patchwork "applied to bluetooth-next" notice (444612a87229).
+- **4.2** Record: sent to Marcel Holtmann and Luiz von Dentz, Cc linux-
+  bluetooth and LKML. No human review replies, no NAKs.
+- **4.3** Record: no bug report. Found by code inspection.
+- **4.4** Record: standalone single patch.
+- **4.5** Record: a `lei` search returned nothing usable, and my local
+  review notes have no record of this commit.
 
-[Request parser and terminator](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_user.c:81) · [Request
-structures](/home/sasha/linux-cve/arch/um/drivers/mconsole.h:20) ·
-[`skip_spaces()`](/home/sasha/linux-cve/lib/string_helpers.c:846)
+## Phase 5: Semantic analysis
+- **5.1** Record: only `virtbt_probe()` is modified.
+- **5.2** Record: `virtbt_probe()` is the `.probe` of `virtbt_driver`
+  (`module_virtio_driver`). It runs when a virtio-bt device binds in a
+  guest.
+- **5.3** Record: `virtbt_open_vdev()` fails only if
+  `alloc_skb(GFP_KERNEL)` or `virtqueue_add_inbuf()` fails.
+  `virtbt_close_vdev()` does `cancel_work_sync(&vbt->rx)` and drains
+  unused buffers. `hci_unregister_dev()` runs
+  `disable_work_sync(&hdev->power_on)`, plus the rx/cmd/tx work, and
+  removes hdev from `hci_dev_list`.
+- **5.4** Record: reached at device probe, which only fails under memory
+  pressure or with a broken or misbehaving virtio device. Once the open
+  path fails, the freed-but-registered hdev is reachable by userspace
+  through HCI sockets and sysfs, and by the queued `power_on` work.
+- **5.5** Record: no other instance; this is the only probe in this
+  driver.
 
-### Phase 3 — Git history
+## Phase 6: Local tree
+- **6.1** Record: the tree is v7.3.6. The buggy code is present exactly
+  as in the pre-fix upstream. The upstream commit (9fb154391dcf) is not
+  an ancestor of HEAD.
+- **6.2** Record: `git apply --check` of the upstream patch succeeds
+  cleanly.
+- **6.3** Record: no other fix for these paths is in this tree. Mainline
+  and linux-next have no follow-up that references 9fb154391dcf.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | Local blame places both faulty
-calculations at `1da177e4c3f4`, the Linux 2.6.12-rc2 Git import. The
-historical repository identifies the actual mainline introduction as
-`1cded5514cb5`. The handler is absent in v2.6.9-rc1 and present in
-v2.6.9-rc2. The first final release containing it was v2.6.9. |
-| 3.2 `Fixes:` target | The submitted email names `1da177e4c3f4
-("Linux-2.6.12-rc2")`. I confirmed it is an ancestor of local `HEAD` and
-contains the faulty handler and matching parser. Later commit
-`ae2587e41254` added `KERN_WARNING` to the print and retained both
-calculations. |
-| 3.3 File history | The preceding upstream change `5bde583d13ef` bounds
-version-string formatting in the adjacent `mconsole_version()`. Local
-history also includes `1a3a6a2a035b`, which fixes stop/go handling.
-Neither supplies a dependency for this patch. |
-| 3.4 Author | The path-limited author search through the candidate
-found this as Shengzhuo Wei’s only `arch/um` commit in that history.
-Local `MAINTAINERS` lists Johannes Berg, the committer and second
-signatory, as a UML maintainer. |
-| 3.5 Dependencies | The command descriptor, declared payload length,
-and whitespace helper all exist in v7.3.6. The clean application and
-object build verify that the patch stands alone. |
+## Phase 7: Subsystem
+- **7.1** Record: Bluetooth transport driver for virtio guests,
+  PERIPHERAL (VMs exposing virtio-bt).
+- **7.2** Record: the file gets occasional fixes, recently a hardening
+  series.
 
-[Historical introduction](https://git.kernel.org/pub/scm/linux/kernel/gi
-t/tglx/history.git/commit/?id=1cded5514cb55603df3e512ccf0ee1a998f6c8b1)
-· [Original submission](https://lore.kernel.org/all/20260425-mconsole-
-oob-read-leak-v1-1-7d46e5892c5c@cherr.cc/) · [UML
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28498)
+## Phase 8: Impact and risk
+- **8.1** Record: affects guests with `CONFIG_BT_VIRTIO` and a virtio-bt
+  device.
+- **8.2** Record: triggered by probe failures: allocation failure,
+  `find_vqs` failure, `hci_register_dev` failure, or `add_inbuf` failure
+  (a hostile or broken device in untrusted-host setups). Rare. Users
+  can't trigger the failure themselves, but once it happens they can
+  reach the freed hdev.
+- **8.3** Record: UAF of a registered hci_dev, which means a crash or
+  memory corruption: HIGH. The vbt leaks are LOW.
+- **8.4** Record: benefit is moderate (a real UAF on a rare path). Risk
+  is very low (13/8 lines, error paths only, copies the existing remove
+  sequence). The ratio favours backporting.
 
-### Phase 4 — Mailing lists
+## Phase 9: Synthesis
+- **9.1** For: a real UAF (registered hdev freed, `power_on` work still
+  queued) and real leaks; tiny; clean apply; same teardown as
+  `virtbt_remove()`; maintainer applied it; CI passed. Against: rare
+  trigger; no Tested-by or human review. Unresolved: the patched file
+  was not compiled locally.
+- **9.2**
+  1. Obviously correct and tested: PASS (matches the remove path;
+     upstream CI build passed).
+  2. Fixes a real bug: PASS (code-verified missing `hci_unregister_dev`
+     and missing `kfree(vbt)`).
+  3. Important issue: PASS (UAF), though only on rare paths.
+  4. Small and contained: PASS (+13/−8, one function).
+  5. No new features or APIs: PASS.
+  6. Applies to the local tree: PASS (clean).
+- **9.3** Record: no exception category; this is a normal bug fix.
+- **9.4** Decision: YES.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the April 25 submission
-by patch ID. `b4 dig -a` found v1. A separate archive search found a
-June 16 resend with the same patch ID. Each retrieved thread contained
-only its submission. Neither thread recorded an objection, requested
-change, independent test, or stable nomination. |
-| 4.2 Recipients | `b4 dig -w` and the email headers identify all three
-listed UML maintainers as recipients: Richard Weinberger, Anton Ivanov,
-and Johannes Berg. The author copied `linux-um` and `linux-kernel`. Berg
-signed the commit. No `Reviewed-by:` or `Tested-by:` trailer appears. |
-| 4.3 Bug report | The commit’s link leads to the author’s patch. I
-found no independent incident report, sanitizer report, or affected-user
-count. An older report with a similar subject concerned delayed log
-output due to newline handling. |
-| 4.4 Series | Both submissions contain one patch. The resend carries
-the same code as the committed version. |
-| 4.5 Stable discussion | Public-inbox searches of `stable` for
-`mconsole_log` and for `mconsole` with `stale data` returned no matches.
-I found no stable-specific objection or nomination in those searches. |
-
-[April submission](https://lore.kernel.org/all/20260425-mconsole-oob-
-read-leak-v1-1-7d46e5892c5c@cherr.cc/) · [June
-resend](https://lore.kernel.org/all/20260616-mconsole-oob-read-
-leak-v1-1-528d711f63fb@cherr.cc/) · [Earlier newline
-report](https://lore.kernel.org/all/401AC241.1080205@darkman.de/)
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | `mconsole_log()` is the only modified
-function. |
-| 5.2 Callers | The command table registers `log` as `MCONSOLE_INTR`.
-`mconsole_interrupt()` normally dispatches it directly. The command loop
-in `mconsole_stop()` can also dispatch it while UML is stopped. |
-| 5.3 Callees | The patched handler uses `strlen()`, `skip_spaces()`,
-conditional `printk()`, and `mconsole_reply()`. The kernel string
-formatter stops at NUL or at the supplied precision. |
-| 5.4 Reachability | `mconsole_init()` creates a host Unix-domain
-datagram socket and registers its read interrupt.
-`mconsole_get_request()` receives and parses the command, then dispatch
-reaches the log handler. This establishes reachability from a host-side
-management client with socket access. |
-| 5.5 Similar code | Nearby `mconsole_proc()`, `mconsole_config()`, and
-`mconsole_sysrq()` already skip the command name and then whitespace.
-The log handler was the occurrence using `req->len` for the print bound
-in this file. |
-
-[Command table](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_user.c:15) · [Interrupt
-dispatch](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:78) ·
-[Stopped-state dispatch](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_kern.c:225) · [Socket
-initialization](/home/sasha/linux-
-cve/arch/um/drivers/mconsole_kern.c:718) · [String
-formatter](/home/sasha/linux-cve/lib/vsprintf.c:641)
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile independently reports 7.3.6. The checked-
-out handler contains both the fixed four-byte skip and the raw receive-
-length calculation. |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
-upstream diff without adjustment. The patched local
-`arch/um/drivers/mconsole_kern.o` compiled with `ARCH=um` and
-`CONFIG_MCONSOLE=y`. |
-| 6.3 Equivalent local fix | The local handler and parser still
-implement the faulty path. Focused file-history and subject searches
-found no equivalent correction. The reviewed source files match `HEAD`.
-|
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** by the supplied classification. This
-is the architecture-specific UML management console. `CONFIG_MCONSOLE`
-depends on `PROC_FS` and defaults on when available. |
-| 7.2 Activity | The last 20 `arch/um` changes include scheduler-
-behavior, host-build, and driver fixes. The subsystem is maintained,
-while blame shows that these particular length calculations are
-longstanding. |
-
-[UML configuration](/home/sasha/linux-cve/arch/um/Kconfig:195) ·
-[Management-console documentation](/home/sasha/linux-
-cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:713)
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | UML instances with a working management console. The
-exposed destination is that instance’s kernel log. |
-| 8.2 Trigger and privilege | An argument-free log command reaches the
-faulty path. Disclosure depends on residual request bytes. There is no
-timing race. A non-root host user can operate UML and can reach this
-interface when socket permissions allow. Deployment permissions and
-trigger frequency are unverified. |
-| 8.3 Severity | **CRITICAL under the supplied information-disclosure
-rubric**, with exposure limited by management-socket access and
-visibility of the UML log. The verified consequence is disclosure of
-previous command data. The client receives an empty acknowledgment. |
-| 8.4 Trade-off | **High benefit for affected instances, low regression
-risk.** The patch removes a confidentiality failure with a single-
-handler change. The main compatibility consideration is whitespace
-handling, which the focused tests exercised. |
-
-[Host socket creation](/home/sasha/linux-cve/arch/um/os-
-Linux/file.c:542) · [Unix socket permission check](/home/sasha/linux-
-cve/net/unix/af_unix.c:1225)
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The case for backporting rests on a reachable disclosure
-in the local code, a self-contained upstream fix, clean application, a
-successful UML object build, and passing handler tests. The
-considerations against are limited to the scope of affected deployments
-and the change in leading-whitespace treatment. A full booted-UML test,
-production incidence, and independent third-party testing remain
-unverified.
-
-**9.2 Record:** I applied the six requested criteria against the
-checkout’s [stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8).
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Parser and handler bounds agree.
-The patched object built, and seven isolated handler tests passed. |
-| Fixes a real user-affecting bug | PASS | The reachable local handler
-can print data left by an earlier management request. |
-| Important issue | PASS | Prior command contents can enter the UML
-kernel log. |
-| Small and contained | PASS | One function, one file, +5/−3. |
-| No new feature or API | PASS | The existing command, request format,
-and reply format are retained. |
-| Applies to this tree | PASS | The exact upstream diff passed the
-applicability check and compiled against v7.3.6. |
-
-**9.3 Record:** No exception category is needed. The ordinary security-
-fix criterion applies.
-
-**9.4 Record:** Backport the upstream change as written to this
-checkout.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit with a path-limited subject search. `git show`
-verified its author, committer, message, and three trailers. |
-| 2 | Inspected the patch, `--numstat`, request structures, receive
-path, `skip_spaces()`, and formatter. These established the +5/−3 scope
-and the distinction between datagram length and payload length. |
-| 3 | Ran line-limited blame, inspected the import and later formatting
-change, and confirmed import ancestry. Compared historical tagged
-sources around v2.6.9 and inspected the introducing diff. Checked file
-history, author history, adjacent changes, and `MAINTAINERS`. An initial
-historical-log endpoint denied access, so I verified the introduction
-through kernel.org’s historical repository. |
-| 4 | Ran `b4 dig` in default, `-a`, and `-w` modes. Read both thread
-mailboxes and matched the resend’s patch ID to
-`369bd243d666682d280b37e2814b35125a2f8f7a`. Direct browser and archive
-GET searches failed. Public-inbox POST searches recovered both
-submissions and returned no stable-list matches. |
-| 5 | Semcode was unavailable. Scoped `git grep`, source reads, and the
-UML documentation verified the command table, both dispatch paths,
-socket registration, callees, and neighboring handlers. |
-| 6 | Verified checkout identity with Git and the Makefile. Initial
-sandbox startup failed because `/tmp` had exhausted its inodes. The
-checks succeeded on retry. `git apply --check` passed. Kbuild initially
-rejected the preconfigured source directory, then compiled the patched
-object from an isolated source layout. |
-| 7 | Inspected UML Kconfig, its driver Makefile, the maintainer entry,
-and the last 20 path-limited subsystem commits. |
-| 8 | Checked socket creation and write-permission enforcement. Seven
-tests of the patched handler covered empty, whitespace-only, ordinary,
-prefix-adjacent, and maximum-length inputs. They checked print
-precision, text, and acknowledgment using stand-ins for `printk()` and
-the reply function. |
-| 9 | Compared the findings with the local stable rules and confirmed
-the reviewed source files match `HEAD`. The recommendation relies on
-source inspection, the object build, and isolated tests. No booted-guest
-result or production incident count is claimed. |
+## Verification
+- [Phase 1] Read the upstream commit
+  9fb154391dcf2ddc869273091cd13a52104a7855 message: only SoBs, no other
+  tags.
+- [Phase 2] Read the local `virtbt_probe()`: confirmed `open_failed`
+  calls `hci_free_dev` without `hci_unregister_dev`, and `vbt` is never
+  freed on any error path.
+- [Phase 3] `git blame`: error paths come from afd2daa26c7a (v5.13) and
+  dc65b4b0f90a (merged for v6.2). Both are in v7.3.6.
+- [Phase 3] `git describe --contains 9fb154391dcf` gives next-20261015,
+  and `merge-base --is-ancestor` confirms it is NOT in HEAD.
+- [Phase 3] Mainline and linux-next show no commits referencing
+  9fb154391dcf (no follow-up fixes).
+- [Phase 4] `b4 dig -a`: single v1 revision. `b4 dig -m`: 3-message
+  thread (patch, CI all PASS, applied notice). No reviewer comments.
+- [Phase 5] `hci_unregister_dev` (hci_core.c:2666) disables `power_on`
+  and the other work items. `hci_register_dev` queues `power_on`
+  (hci_core.c:2650).
+- [Phase 5] `virtbt_open_vdev` fails only on `alloc_skb` or
+  `virtqueue_add_inbuf` failure (virtio_bt.c:30-64).
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
+  upstream patch: clean.
+- [Phase 4] `lei` lore search returned nothing usable; local review
+  notes have no record of this commit.
+- UNVERIFIED: no local compile of the patched file. It applies cleanly
+  and only uses identifiers already used in this file.
+- UNVERIFIED: no runtime reproduction of the UAF; the analysis rests on
+  reading the code.
 
 **YES**
 
- arch/um/drivers/mconsole_kern.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/bluetooth/virtio_bt.c | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/arch/um/drivers/mconsole_kern.c b/arch/um/drivers/mconsole_kern.c
-index 18d0ec15557c9..f01b7d8a07bca 100644
---- a/arch/um/drivers/mconsole_kern.c
-+++ b/arch/um/drivers/mconsole_kern.c
-@@ -117,10 +117,12 @@ void mconsole_log(struct mc_request *req)
- 	int len;
- 	char *ptr = req->request.data;
+diff --git a/drivers/bluetooth/virtio_bt.c b/drivers/bluetooth/virtio_bt.c
+index c67f329b67529..638140406b06e 100644
+--- a/drivers/bluetooth/virtio_bt.c
++++ b/drivers/bluetooth/virtio_bt.c
+@@ -315,12 +315,12 @@ static int virtbt_probe(struct virtio_device *vdev)
  
--	ptr += strlen("log ");
-+	ptr += strlen(req->cmd->command);
-+	ptr = skip_spaces(ptr);
+ 	err = virtio_find_vqs(vdev, VIRTBT_NUM_VQS, vbt->vqs, vqs_info, NULL);
+ 	if (err)
+-		return err;
++		goto err_free_vbt;
  
--	len = req->len - (ptr - req->request.data);
--	printk(KERN_WARNING "%.*s", len, ptr);
-+	len = req->request.len - (ptr - req->request.data);
-+	if (len > 0)
-+		printk(KERN_WARNING "%.*s", len, ptr);
- 	mconsole_reply(req, "", 0, 0);
+ 	hdev = hci_alloc_dev();
+ 	if (!hdev) {
+ 		err = -ENOMEM;
+-		goto failed;
++		goto err_del_vqs;
+ 	}
+ 
+ 	vbt->hdev = hdev;
+@@ -390,20 +390,25 @@ static int virtbt_probe(struct virtio_device *vdev)
+ 	if (hci_register_dev(hdev) < 0) {
+ 		hci_free_dev(hdev);
+ 		err = -EBUSY;
+-		goto failed;
++		goto err_del_vqs;
+ 	}
+ 
+ 	virtio_device_ready(vdev);
+ 	err = virtbt_open_vdev(vbt);
+-	if (err)
+-		goto open_failed;
++	if (err) {
++		hci_unregister_dev(hdev);
++		virtio_reset_device(vdev);
++		virtbt_close_vdev(vbt);
++		hci_free_dev(hdev);
++		goto err_del_vqs;
++	}
+ 
+ 	return 0;
+ 
+-open_failed:
+-	hci_free_dev(hdev);
+-failed:
++err_del_vqs:
+ 	vdev->config->del_vqs(vdev);
++err_free_vbt:
++	kfree(vbt);
+ 	return err;
  }
  
 -- 
