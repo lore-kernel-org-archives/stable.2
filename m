@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873590;
-	b=DV+1LizlXjhZ9+Oqr4t7cE11x6grOYwHynz9FOF3LgNUy08CshAQ6xGjxVycwqDm3SYp
-	 sIgaVAjhQrJGS/In9XaM+CsH7ORsBj/ysFmAosYg4y6u3D41I2L7ZmlSXOusAW0vVi/o3
-	 hDClh7sknpq94nWigqAIRNxgw1RGdT1FDTqzL/eEvvkJ0dJa1EUpGAL1eswe6FSsG7OSq
-	 fjAZo5JYGak3adPiZlVsXwQhIUPtPTQTtIyFyLlsJQLxw6sQgEYZKk0BFfWTpFu3H2sAu
-	 9M/YT1roIPSsLPnWAIOCCh63JqXQ327V3kx6aEj0pxbYZ4jf95xW1Xd76dR625yOvEw==
+	t=1797873586;
+	b=OiWvBzUCaoRZj8+MAugnWOupwtjKH0qWVdhQ6+FVbwv6/Z1RrvNBNSkuTlIDoWqjhpSa
+	 2vyEeTOn/M75lM3cRq09W03R456ods1EO4YgYOTm/DoVLwOOCzpu0fqGiggeVzw9I59X7
+	 mJQOZ0cX0x+JJLw+z8GrsdYwYFxPY2MO9sRNSr0OlnBKHlAlTPTZziSWx23hPzmGhthOl
+	 C0cjLJdKgWgERTgDO+MFKva3c2buD4LqFrT9C5PgBPgsQ7S0eS1v4s8hsV04C1iytcov6
+	 uXkiJCMwFbTZaa9hP4vmkPDLXRgGMbQqaHnDl/jbzvaOIu0ZwlfBkIWaKFSgfVEqvFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873586;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=jTly/ZgoM0EZ/Honjww7vhfH8B4n9Xr5XY6bUPbq3H8=;
-	b=bWfRWn3PWsxZFf0++VfK+xgASU5cFwY2pPuPcQB5TCPBmgYmoMzOr+TYU+SsnxhuMW6B
-	 Nx56n6fFIuW/7jg13m5eYc0mzu2z5i2+Pj3njbd/JOGqwMEVUUWDbouHx6WJM/Saqrbmc
-	 WQ0FRDHaIIdgwGlJGk8cubqG8IR3rVgH4cSZUIOE0LOp6gJ1hgEKvDVWQBLAQdVC7wngA
-	 QFcUa3T1W7vdv7nTdkCkSAj8HpWpbiWCxAVyjrWLFDZrsuXwKlDEkJEU2BKPIpp8fma18
-	 mO/5vFWLzoABE7iRz4MTmCmA1NZZLUnc2wtYWI+5xReZLzNRH5/fVMCT6M7iK3Zb6cg==
+	bh=dcR1qrhj1mDbO4ffvi0EHL2GaSZjkyZVReZZkSxHoFI=;
+	b=QfqqL2h1OIlWw9C1UfuBOsUKJfW6Tiyko3PaWr9uDj0ZxGvRafXbQRPXz08bWwsa9g5E
+	 m3htqdn6GGDWfviyhTRNhPvmZbOZ99QziavH3Lm4cVqESI+GgyPQVqYQT5PkXsCkZdwFr
+	 jqE+n9DoSAUAX8Uh7utuvtIJdaMDYYdXnWgHj7E+axutWx/0tVt8zg9upjhcRxKn7ntmP
+	 mQL3Un8JLGs+eY1ZYX3znlxRxzgm1UuN6hPkxFnjTqtDB2vIhuQYmhUnH/ceINtJjEwdx
+	 C14jy2p1C7WYHyFXVfU0x2ZeWTvRjf853aIO3gMBP/tK2xquZFylPQvMlmKeFEL6Oaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrQgAH7K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtjZ4VLX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88682606DA59;
-	Mon, 21 Dec 2026 17:19:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E566078432;
+	Mon, 21 Dec 2026 17:19:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WrQgAH7K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D211F000D9;
-	Mon, 21 Dec 2026 17:19:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtjZ4VLX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DCA31F000DC;
+	Mon, 21 Dec 2026 17:19:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873590;
-	bh=jTly/ZgoM0EZ/Honjww7vhfH8B4n9Xr5XY6bUPbq3H8=;
+	s=k20260515; t=1797873586;
+	bh=dcR1qrhj1mDbO4ffvi0EHL2GaSZjkyZVReZZkSxHoFI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WrQgAH7KJU7yKv0DWPfD/U6gGk+yKz1Pq/N8f0ddwZOysncXMprui3TmuDgh7lWgN
-	 E5YyjjlosT+3F70eKXCZwNdwptI9HI02/VeWb+LIAQshhFWRZwtBn7pfw7KBgF0N/7
-	 Vg7xtrC4YNGD43z8jh5jp5HxG0QJEXBKpiibOQFBtrfi86+XupIPGvLYDlbernu8uc
-	 OkUxdHxove7vOomvyxRDQAm5JU8USvT4fwWPs+lLis9B3Yhfy/mUsgtblhR0jzZsR+
-	 3yW/zsQAklLdkkDYCDfb/UO0xL8/HD1RThkIsKGF/pYjFRfjTtDi38XhTPFKeDsAFj
-	 i/vMrqg70ia/Q==
+	b=MtjZ4VLX1VNAF7PMbjelaSApXSeoJw9wguVJjvki0CpWJv6pfvIm0tIw0lAh+TZfA
+	 cQMAOmpPHB9JPIutFeeEXTEMzwNysbABqX8tvIVXx4uFpniab2DYmK4gE7cZw4fgtC
+	 egyLNunKjpDYqMgT3zo54MOdI2HyUZqiEhIoN6EDD7tBNXX+UC0jV8wpaWnFSKU2ge
+	 LI5YNEXFW4196oKvo5HOEIZYfv5Ms2L6u0S9Ss9o9HqLDbn6YyNtikZsqtd4sax28s
+	 zrJhqij1cKVEjzkRo2egmYS3/DNUUsohNYYpdITudBba0t/Gtb4YxUu+WbSQvFECi4
+	 W6zPnuQmJsQmg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peng Fan <peng.fan@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gregkh@linuxfoundation.org,
+	richard@nod.at,
+	anton.ivanov@cambridgegreys.com,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] regmap: fix potential double-free of map->reg_defaults on cache reinit
-Date: Mon, 21 Dec 2026 11:52:06 -0500
-Message-ID: <20261221171316.1184659-211-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] um: vector: reject too many interface arguments
+Date: Mon, 21 Dec 2026 11:52:04 -0500
+Message-ID: <20261221171316.1184659-209-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,325 +72,299 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Peng Fan <peng.fan@nxp.com>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit ca685a42b0fda83037a92e3fd58763aa033c124b ]
+[ Upstream commit 9756ecdbffe61797fe1c81bc62ca48eaa27d4055 ]
 
-regcache_exit() frees map->reg_defaults but does not NULL the pointer.
-If regmap_reinit_cache() is later called with a config that has neither
-reg_defaults nor num_reg_defaults_raw, regcache_init() skips both
-allocation branches and leaves the stale pointer in place.  Should
-cache_ops->init then fail, the err_free_reg_defaults error path calls
-kfree(map->reg_defaults) a second time.
+uml_parse_vector_ifspec() stores parsed key/value pairs in the fixed
+struct arglist token and value arrays, which are both sized to MAXVARGS.
+The parser increments numargs as it discovers pairs, but it never checks
+whether another slot is still available before writing into the arrays.
 
-NULL the pointer after freeing so the error-path kfree() is a harmless
-no-op.
+Reject interface specifications that exceed MAXVARGS instead of writing
+past the end of the fixed argument arrays.
 
-Assisted-by: LLM
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
-Link: https://patch.msgid.link/20261002-regmap-lock-2nd-v2-5-e172b0501c52@nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Link: https://patch.msgid.link/20260424070106.1-uml-vector-v2-pengpeng@iscas.ac.cn
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `ca685a42b0fda` to the checked-out **Linux v7.3.6** tree.
-`regcache_exit()` frees the defaults array while leaving its address in
-a map that `regmap_reinit_cache()` reuses. Local source confirms a
-second free can follow. Clearing the pointer fixes that ownership error
-with one assignment. A three-way merge produced the intended change, and
-the adapted `regcache.o` compiled against this checkout.
+**Backport `9756ecdbffe61` to the checked-out Linux `v7.3.6` tree.** Its
+UML vector interface parser can write beyond a heap-allocated argument
+list. The upstream patch applies cleanly, preserves all 20 valid
+argument slots, and rejects excess input through an error path both
+callers already handle. I verified those boundaries on the patched
+parser.
 
-### Phase 1 — Commit message
+### Phase 1 — Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `regmap`, action `fix`. The stated intent is
-to prevent a double-free of register defaults during cache
-reinitialization. |
-| 1.2 Trailers | `Assisted-by: LLM` · `Signed-off-by: Peng Fan
-<peng.fan@nxp.com>` · `Link:` to the v2 submission · `Signed-off-by:
-Mark Brown <broonie@kernel.org>`. The commit has no `Fixes`, `Reported-
-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable Cc trailer.
-[Submission linked by the
-commit](https://patch.msgid.link/20261002-regmap-
-lock-2nd-v2-5-e172b0501c52@nxp.com) |
-| 1.3 Body | The old cache owns a defaults array. After teardown, a new
-configuration with neither explicit nor raw defaults skips both
-assignments to `map->reg_defaults`. If backend initialization fails,
-error cleanup frees the old address again. The message gives no affected
-version, observed crash, stack trace, or reproducer. |
-| 1.4 Hidden fix | The subject and body explicitly identify a memory-
-lifetime bug. Its placement in a cleanup series understates the
-standalone value of this patch. |
+- **1.1 Record:** Subsystem `um: vector`. Action verb `reject`. The
+  intent is to reject interface specifications that exceed the parser’s
+  fixed capacity.
+- **1.2 Record:** The committed message has three trailers, in order:
+  `Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>`, `Link:` to the
+  v2 submission, and `Signed-off-by: Johannes Berg
+  <johannes.berg@intel.com>`. It has no `Fixes`, `Reported-by`, `Tested-
+  by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer. The posted
+  version does identify the introducing commit. [Linked v2
+  submission](https://patch.msgid.link/20260424070106.1-uml-
+  vector-v2-pengpeng@iscas.ac.cn)
+- **1.3 Record:** The author describes an unchecked count used to index
+  two fixed arrays. The stated failure is an out-of-bounds write. The
+  message gives no affected kernel version, observed crash, or sanitizer
+  trace.
+- **1.4 Record:** This is an explicit memory-safety fix. The subject
+  describes the input policy and the body explains the unsafe write it
+  prevents.
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff analysis
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/base/regmap/regcache.c`, **+1/−0**, one hunk
-in `regcache_exit()`. |
-| 2.2 Before and after | Previously, the last operation in cache
-teardown was `kfree(map->reg_defaults)`. The patch adds
-`map->reg_defaults = NULL` immediately afterward. It changes the state
-seen by the next initialization or teardown. |
-| 2.3 Mechanism | A double-free caused by stale ownership state. In
-v7.3.6 the defaults assignments are conditional, and a backend
-initialization error reaches an unconditional
-`kfree(map->reg_defaults)`. The allocator explicitly accepts `NULL`.
-[Defaults allocation](/home/sasha/linux-
-cve/drivers/base/regmap/regcache.c:192) · [Error
-cleanup](/home/sasha/linux-cve/drivers/base/regmap/regcache.c:262) ·
-[`kfree()` contract](/home/sasha/linux-cve/mm/slub.c:6775) |
-| 2.4 Quality | The assignment occurs after the backend exit callback
-and after the array’s lifetime ends. It preserves callback order,
-locking, return values, and allocation behavior. Its scope is the
-pointer to the **old** array released by `regcache_exit()`. |
+- **2.1 Record:** One file, `arch/um/drivers/vector_user.c`, changes by
+  **+3/−0**, including one blank line. The only modified function is
+  `uml_parse_vector_ifspec()`.
+- **2.2 Record:** Previously, the parser stored a token or value pointer
+  whenever a new field started. The single hunk checks `numargs >=
+  MAXVARGS` before either store. At capacity it enters `cleanup`, logs
+  the parse failure, frees the argument list, and returns `NULL`.
+  [Parser and existing cleanup]( /home/sasha/linux-
+  cve/arch/um/drivers/vector_user.c:81)
+- **2.3 Record:** This is a heap out-of-bounds write. `MAXVARGS` is 20,
+  both arrays have 20 elements, and `values` is the final member of
+  `struct arglist`. An excess value store therefore extends beyond the
+  allocated structure. [Array declarations]( /home/sasha/linux-
+  cve/arch/um/drivers/vector_user.h:52)
+- **2.4 Record:** The guard is correctly placed. The twentieth pair uses
+  index 19, and the count advances only after its value is stored. A
+  sanitizer-enabled test of the patched function verified all accepted
+  keys and values and confirmed cleanup on overflow. Regression risk is
+  very low.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Blame attributes the current placement of the
-free to `0cb7ae981894f`, which moved an existing free. The underlying
-interaction is older. Merge `8569d023a0db6` brought runtime
-reinitialization from `bf315173359b2` together with config-based
-defaults selection from `720e4616e8fd8` and backend-error cleanup from
-`bd061c78cabc2`. The merged source contains the complete failure path.
-Its first mainline release was **v3.3**, verified against the release
-tags. |
-| 3.2 `Fixes` target | No `Fixes` trailer to follow. The attribution
-above comes from blame, parent comparisons, and inspection of the merged
-source. |
-| 3.3 File history | `e7662bced2e98` moved hardware readback and changed
-the error label used by backend initialization. Local commit
-`abff0a48b110f` changed cache lifecycle locking. Both frees remain in
-v7.3.6. Upstream commit `81556a7aec225` introduced the helper visible in
-the candidate’s patch context. |
-| 3.4 Author | Peng Fan previously contributed regmap debugfs commit
-`74edd08a4fbf5` and authored the surrounding regcache cleanup series.
-`MAINTAINERS` identifies Mark Brown, the committer and final signatory,
-as the regmap maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:23072) |
-| 3.5 Dependencies | The assignment uses an existing field and requires
-no helper from the series. The local merge and build independently
-confirm it stands alone. |
+- **3.1 Record:** Blame attributes the parser, both unchecked stores,
+  and both array declarations to Anton Ivanov’s `49da7e64f33e8`, “High
+  Performance UML Vector Network Driver.” Release-tag ancestry
+  establishes **v4.17** as the first final release containing it. The
+  commit is an ancestor of local `HEAD`.
+- **3.2 Record:** The committed message has no `Fixes` trailer to
+  follow. Both mailing-list revisions name `49da7e64f33e` in a `Fixes`
+  trailer, independently matching blame. Inspection of that commit
+  confirmed the unchecked parser was present from the driver’s
+  introduction.
+- **3.3 Record:** Subsequent file history includes VDE support, string-
+  copy changes, and transport error handling. None corrected the
+  argument count. The candidate is a standalone patch.
+- **3.4 Record:** Pengpeng Hou also contributed UML fixes for bounded
+  mconsole version formatting (`5bde583d13efe`) and argument-separator
+  accounting (`2f897199494f8`). The UML maintainer list names Johannes
+  Berg, Richard Weinberger, and Anton Ivanov. Berg committed this patch.
+  [UML maintainer entry](/home/sasha/linux-cve/MAINTAINERS:28498)
+- **3.5 Record:** No prerequisite backport is needed. The constant,
+  count, and cleanup label all exist locally. The entire local target
+  file matches the upstream patch’s preimage byte for byte.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the committed patch by
-patch ID to **v2 5/7**. `b4 dig -a` found v1 and v2. A reply in the v2
-thread led to **v3**. Comparing the archived diffs showed the same fix
-in v1 7/7, v2 5/7, and v3 5/7. Brown retained v2 and requested an
-incremental change for a `goto` issue in another patch. I found no
-objection or stable nomination specific to this fix in those threads.
-[v2 discussion](https://lore.kernel.org/all/20261002-regmap-
-lock-2nd-v2-0-e172b0501c52@nxp.com/) · [Maintainer’s v3
-reply](https://lore.kernel.org/all/asZHudwIW5QkdhCg@sirena.co.uk/) |
-| 4.2 Recipients | `b4 dig -w` listed Peng Fan, Mark Brown, Greg Kroah-
-Hartman, Rafael J. Wysocki, Danilo Krummrich, LKML, and the driver-core
-list. Brown confirmed taking the series into his upstream tree. No
-individual formal review trailer was recorded. [Maintainer reply](https:
-//lore.kernel.org/all/179130291324.150114.9760230237322324458.b4-ty@b4/)
-|
-| 4.3 Bug report and testing | The commit link leads to the patch
-submission. The author reported running the regmap KUnit suite with
-lockdep enabled and a clean sparse build. I found no separate incident
-report, affected-user count, or test result specific to this double-
-free. [Author’s test
-report](https://lore.kernel.org/all/20261002-regmap-
-lock-2nd-v2-0-e172b0501c52@nxp.com/) |
-| 4.4 Series | The other v2 patches cover locking helpers, sync
-dispatch, control flow, array allocation, and debugfs. The v3 review
-concern concerned patch 7. The candidate’s one-line diff was identical
-across revisions. [v3 cover
-letter](https://lore.kernel.org/all/20261007-regmap-
-lock-2nd-v3-0-0e590c4125be@nxp.com/) |
-| 4.5 Stable discussion | Searches by subject and by the relevant
-function and field names returned no retrievable stable-list match. The
-stable archive returned HTTP 403/404 on the attempted queries. An
-independent stable nomination or objection remains unverified. |
+- **4.1 Record:** `b4 dig` matched v2 by patch ID. Its revision listing
+  displayed v2, and the retrieved three-message thread contained v1,
+  Berg’s reply, and v2. Berg requested removal of a blank line between
+  trailers. Both revisions have the same code diff. The thread contains
+  no technical objection, NAK, or stable nomination. [v1 and review
+  thread](https://lore.kernel.org/linux-
+  um/20260417073704.1817-1-pengpeng@iscas.ac.cn/) · [Berg’s reply](https
+  ://patch.msgid.link/453f5e190ee7bc03c5e9c6326982559e40bed0ab.camel@sip
+  solutions.net)
+- **4.2 Record:** `b4 dig -w` identified all three UML maintainers,
+  `linux-um`, and `linux-kernel` among the recipients. Berg replied and
+  signed off. Receipt alone provides no review or testing evidence from
+  the other recipients.
+- **4.3 Record:** The commit links to the patch submission. The thread
+  contains no separate incident report, crash trace, or count of
+  affected users. An archive search found no independent crash report
+  that I could verify.
+- **4.4 Record:** V1 and v2 are revisions of one patch. The thread
+  identifies no companion patch or dependency. [v2
+  submission](https://patch.msgid.link/20260424070106.1-uml-
+  vector-v2-pengpeng@iscas.ac.cn)
+- **4.5 Record:** The stable archive search surfaced an earlier
+  `vector_config()` memory-leak fix. I found no stable-specific
+  nomination, objection, or technical discussion about this bounds check
+  in the records retrieved.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | Only `regcache_exit()` changes. [Local
-function](/home/sasha/linux-cve/drivers/base/regmap/regcache.c:268) |
-| 5.2 Callers | It has three direct local call sites: `__regmap_init()`
-on device-attachment failure, `regmap_reinit_cache()` when replacing an
-existing cache, and `regmap_exit()` during final release. The latter two
-explain why a freed address can be encountered again. [Initialization
-unwind](/home/sasha/linux-cve/drivers/base/regmap/regmap.c:1167) ·
-[Reinitialization](/home/sasha/linux-
-cve/drivers/base/regmap/regmap.c:1426) · [Final
-release](/home/sasha/linux-cve/drivers/base/regmap/regmap.c:1467) |
-| 5.3 Callees | Local `regcache_exit()` invokes `regcache_hw_exit()`,
-the optional backend `exit`, and `kfree()`. The local flat, rbtree, and
-maple backend initializers all have allocation-failure returns.
-[Flat](/home/sasha/linux-cve/drivers/base/regmap/regcache-flat.c:30) ·
-[Rbtree](/home/sasha/linux-cve/drivers/base/regmap/regcache-
-rbtree.c:184) · [Maple](/home/sasha/linux-
-cve/drivers/base/regmap/regcache-maple.c:293) |
-| 5.4 Driver reachability | The SSM3515 amplifier gives a concrete local
-example of the same stale ownership. Its probe initializes and then
-reinitializes a managed map with explicit defaults. If copying the
-**replacement** defaults fails, `regcache_init()` returns before
-overwriting the old address. Managed release later calls
-`regmap_exit()`. Clearing the pointer protects that teardown too. For
-the commit’s exact defaults-to-no-defaults transition, I verified the
-core path but found no specific in-tree driver making that transition.
-OPT4001, for example, uses a defaults-free configuration both times.
-[SSM3515 probe](/home/sasha/linux-cve/sound/soc/codecs/ssm3515.c:401) ·
-[Copy and assignment](/home/sasha/linux-
-cve/drivers/base/regmap/regcache.c:192) · [Managed
-release](/home/sasha/linux-cve/drivers/base/regmap/regmap.c:1185) ·
-[OPT4001 probe](/home/sasha/linux-cve/drivers/iio/light/opt4001.c:359) |
-| 5.5 Sibling patterns | Flat, rbtree, and maple teardown already clear
-`map->cache` after releasing backend storage. The candidate applies that
-same ownership rule to the separate defaults array.
-[Flat](/home/sasha/linux-cve/drivers/base/regmap/regcache-flat.c:64) ·
-[Rbtree](/home/sasha/linux-cve/drivers/base/regmap/regcache-
-rbtree.c:223) · [Maple](/home/sasha/linux-
-cve/drivers/base/regmap/regcache-maple.c:332) |
+- **5.1 Record:** `uml_parse_vector_ifspec()` is the only changed
+  function.
+- **5.2 Record:** There are two direct callers. `vector_init()`
+  configures interfaces during late boot and skips an interface when
+  parsing returns `NULL`. `vector_config()` handles runtime
+  configuration, frees its copied input on parse failure, and returns
+  `-EINVAL`. [Boot caller](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1679) · [Runtime
+  caller](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:733)
+- **5.3 Record:** The parser uses `uml_kmalloc()` to allocate the fixed-
+  size object, `strlen()` to traverse the input, and `printk()` and
+  `kfree()` on failure. `uml_kmalloc()` delegates to `kmalloc()`.
+  [Allocator](/home/sasha/linux-cve/arch/um/kernel/mem.c:108)
+- **5.4 Record:** At boot, `vector_setup()` saves the interface
+  specification for `vector_init()`. At runtime, the UML management
+  console dispatches configuration to the registered `vector_config()`
+  callback. Both paths take operator-supplied configuration. Packet
+  reception is outside these call chains. [Boot and callback
+  registration](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1700) · [Console
+  dispatch](/home/sasha/linux-cve/arch/um/drivers/mconsole_kern.c:473)
+- **5.5 Record:** A scoped search found the parser is the only UML code
+  writing these arrays. `uml_vector_fetch_arg()` subsequently reads them
+  using `numargs` as its bound. Enforcing capacity at the writer also
+  protects that reader’s assumption. [Reader](/home/sasha/linux-
+  cve/arch/um/drivers/vector_user.c:69)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6** at
-`1a0388846138e`. The Makefile independently reports 7.3.6. The old array
-is freed at line 283 and the initialization error path frees the field
-at line 263. [Teardown](/home/sasha/linux-
-cve/drivers/base/regmap/regcache.c:283) · [Error
-path](/home/sasha/linux-cve/drivers/base/regmap/regcache.c:263) |
-| 6.2 Application | Plain `git apply --check` failed because this tree
-open-codes the backend exit where the upstream context says
-`regcache_locked_exit(map)`. With two lines of context the hunk applied
-at the correct free. A three-way file merge also succeeded and produced
-byte-identical source. The adapted object compiled against the local
-x86-64 configuration. |
-| 6.3 Equivalent fix | Scoped history, ancestry, and direct inspection
-found no equivalent pointer reset. The local changes to debugfs teardown
-and cache locking leave this ownership defect in place. |
+- **6.1 Record:** `HEAD` is `1a0388846138e`, tagged exactly `v7.3.6`.
+  The Makefile independently reports `7.3.6`. The unchecked stores are
+  present in this checkout. [Local parser](/home/sasha/linux-
+  cve/arch/um/drivers/vector_user.c:95)
+- **6.2 Record:** **Clean application.** `git apply --check --verbose`
+  succeeded on the upstream diff. Local `HEAD` and the upstream parent
+  both identify the target file as blob `2ea67e6fd067d`.
+- **6.3 Record:** No equivalent guard exists locally. The earlier fix
+  `8f88c73afe481` added `kfree(params)` to the runtime caller’s failure
+  path. It complements this change by releasing the caller’s allocation
+  when parsing fails. [Caller cleanup](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:754)
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Subsystem | **IMPORTANT** — regmap is shared driver
-infrastructure. Exposure depends on a driver using a cached regmap and
-reinitializing it. [Kconfig](/home/sasha/linux-
-cve/drivers/base/regmap/Kconfig:6) |
-| 7.2 Activity | The latest 20 local regmap history entries include
-cache lifecycle, locking, synchronization, defaults sorting, and IRQ
-fixes. The subsystem is active, while the ownership defect predates
-those changes. |
+- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. The affected code
+  belongs to the architecture-specific User-Mode Linux vector network
+  driver, built with `CONFIG_UML_NET_VECTOR`. [Driver
+  Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:127)
+- **7.2 Record:** The UML drivers directory remains active. Its recent
+  local history includes a vector receive-path use-after-free fix
+  (`af421e9aed392`) and other driver changes. Blame shows the argument
+  stores themselves date to the original implementation.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Driver- and configuration-specific. Local
-reinitialization callers include audio, IIO, MFD, and pinctrl drivers.
-Calling the API alone does not establish exposure. |
-| 8.2 Trigger | The old cache must have owned a defaults array, and the
-map must reach another cleanup before a replacement pointer is
-installed. The commit describes backend initialization failure. The
-SSM3515 path establishes a separate defaults-copy failure case. Neither
-requires concurrency. Frequency and direct unprivileged reachability are
-unverified. |
-| 8.3 Severity | **HIGH** — a second free of kernel heap storage.
-Allocator corruption or a kernel fault is a possible consequence. No
-observed crash, privilege escalation, or exploit is established by the
-reviewed evidence. [Allocator double-free check](/home/sasha/linux-
-cve/mm/slub.c:573) |
-| 8.4 Risk–benefit | The benefit is preventing an invalid kernel free on
-a verified ownership path. Regression risk is very low: one assignment
-after the last valid use, with no change to locking, backend operations,
-or interfaces. |
+- **8.1 Record:** The affected population is operators of UML instances
+  with vector networking enabled. The runtime management-console path
+  additionally requires `CONFIG_MCONSOLE`. [Build
+  rules](/home/sasha/linux-cve/arch/um/drivers/Makefile:30) · [Console
+  configuration](/home/sasha/linux-cve/arch/um/Kconfig:195)
+- **8.2 Record:** The trigger is an over-capacity interface
+  specification during configuration. It is deterministic and requires
+  no race. UML can run under an unprivileged host account, so an
+  operator can reach the boot path in their own instance. Reachability
+  from an ordinary guest account was not established. [UML execution
+  model](/home/sasha/linux-
+  cve/Documentation/virt/uml/user_mode_linux_howto_v2.rst:36)
+- **8.3 Record:** **CRITICAL for the affected UML instance under the
+  requested memory-corruption rubric.** The source establishes a write
+  outside a UML kernel heap object. A specific crash, privilege
+  escalation, or host impact remains unverified and carries no weight in
+  the verdict.
+- **8.4 Record:** **High benefit for affected users, very low regression
+  risk.** One comparison protects both writes. The maximum valid
+  configuration still parses correctly, and both callers already handle
+  rejection.
 
-### Phase 9 — Stable decision
+### Phase 9 — Final synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For inclusion:** both frees exist locally, a driver
-path benefits, the fix is one line, the author reported series testing,
-and the local backport merges and builds. **Limitations:** the ordinary
-patch context differs, no field incident was found, and exact runtime
-failure coverage is unverified. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** Ownership and
-`kfree(NULL)` semantics verified, author-reported KUnit and sparse
-testing, local object build. **2. Real bug — PASS.** The old pointer can
-reach a second free. **3. Important — PASS.** Kernel heap double-free,
-high severity. **4. Small and contained — PASS.** One line in one
-function. **5. No new feature or API — PASS.** Internal teardown state
-only. **6. Applies locally — PASS.** Verified three-way merge and build.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8) |
-| 9.3 Exception | No exception needed. This qualifies as a memory-safety
-fix. |
-| 9.4 Decision | Take the one-line pointer reset for v7.3.6. It requires
-no companion patch from the cleanup series. |
+- **9.1 Record:** Evidence for backporting is the verified out-of-bounds
+  write, two reachable configuration paths, exact preimage match, clean
+  application, and successful boundary test. The limiting factors are
+  the UML-specific scope and need for an over-capacity configuration.
+  Outstanding uncertainties are incident frequency and full-system
+  runtime testing.
+- **9.2 Record:** The requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:6)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | **PASS** | Guard precedes both
+  stores. The isolated patched-parser test passed under ASan and UBSan.
+  |
+  | Fixes a real user-affecting bug | **PASS** | Both configuration
+  callers reach the unchecked parser in this tree. |
+  | Fixes an important issue | **PASS** | Prevents a write outside an
+  allocated kernel object. |
+  | Small and contained | **PASS** | Three inserted lines, one function,
+  one file. |
+  | No new feature or API | **PASS** | Enforces the existing array
+  capacity through the existing error path. |
+  | Applies to the local tree | **PASS** | Identical preimage and
+  successful `git apply --check`. |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  direct memory-safety fix.
+- **9.4 Record:** Backport the upstream change as written to the
+  checked-out tree.
 
 ### Verification
 
-- **Phase 1.** Located the commit by path-limited subject search. `git
-  show` and Git’s trailer parser verified the author, committer,
-  message, and four trailers.
-- **Phase 2.** `git show --numstat -p`, the candidate parent, local
-  `regcache.c`, and the local `kfree()` implementation verified the
-  diff, both frees, conditional assignments, and NULL behavior.
-- **Phase 3.** Line-limited blame, path-limited logs, historical source,
-  merge-parent comparisons, and `git merge-base --is-ancestor`
-  distinguished the original interaction from later code movement.
-  Author-scoped history and `MAINTAINERS` verified contributor roles.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Some
-  individual lookups returned 503 and direct web views failed.
-  Downloaded and read the v1, v2, and v3 lore mailboxes, compared the
-  diffs, and checked cover letters and replies. Global archive searches
-  recovered the series. Stable-specific searches yielded no retrievable
-  discussion.
-- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and source
-  inspection identified all three direct teardown callers, driver
-  reinitialization sites, backend callbacks, and managed release.
-  Comparing driver configurations distinguished a verified local benefit
-  from the unverified exact driver transition.
-- **Phase 6.** Checked `HEAD`, version, file history, candidate
-  ancestry, and current source. Ran both patch-context checks, applied
-  the adjusted diff to a temporary copy, compared a three-way merge, and
-  compiled `regcache.o`. The tracked regcache source stayed clean.
-- **Phase 7.** Read regmap Kconfig, `MAINTAINERS`, and the latest 20
-  path-limited subsystem history entries.
-- **Phase 8.** Traced the SSM3515 configuration, probe, defaults-copy
-  failure, and release callback. Inspected the allocator’s double-free
-  check. Runtime incidence, an unprivileged trigger, and an actual crash
-  remain unverified.
-- **Phase 9.** Compared the evidence with the checkout’s stable rules
-  and confirmed mainline ancestry. Local verification was an object
-  build and source review. The KUnit and sparse results are the author’s
-  series-level report.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the upstream commit object and compared its subject, body,
+author, committer, and three trailers with the supplied candidate. The
+exact-subject lookup found `9756ecdbffe61` on `origin/master`. |
+| 2 | Inspected `git show --stat --patch`, the local parser, the
+structure definition, and the cleanup label. Confirmed one hunk, +3/−0,
+20 slots per array, and the guard before both writes. |
+| 3 | Ran line-range blame, inspected the introducing commit, checked
+ancestry against `HEAD` and release tags, and reviewed path-limited file
+and author histories. The introduction is absent from `v4.16` and
+present in `v4.17-rc1` and `v4.17`. Checked the UML entry in
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and retrieved both revision threads
+with `b4 mbox`. Compared diffs, trailers, recipients, and Berg’s reply.
+Direct web access failed, but `b4` retrieved the messages. Exact stable-
+subject and crash-report queries returned HTTP 404. A broader stable
+parser query succeeded and identified the distinct caller leak fix. |
+| 5 | Used `git grep` and source inspection to locate both callers, the
+array reader and writers, the allocator, boot registration, mconsole
+dispatch, and both callers’ failure handling. |
+| 6 | Checked the exact tag, Makefile version, file blobs, target-file
+diff, guard-related history, and ancestry. Ran `git apply --check
+--verbose` successfully. Inspected the separate caller cleanup with
+blame. |
+| 7 | Read UML Kconfig, Makefile, and the last 20 path-limited UML
+driver history entries to establish build scope and subsystem activity.
+|
+| 8 | Checked UML’s documented host privilege model. Compiled the exact
+fixed parser with the local header and host allocation/logging stubs
+under ASan and UBSan. Tests with 0, 1, 19, and 20 pairs verified every
+returned field. The 21-pair test verified `NULL` and exactly one cleanup
+free. No full UML boot or mconsole integration test was run. |
+| 9 | Compared the findings with the checkout’s stable rules and
+verified mainline ancestry. Initial sandbox startup failed because
+`/tmp` had exhausted its inodes. The repository checks and isolated test
+completed on retry. |
 
 **YES**
 
- drivers/base/regmap/regcache.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/um/drivers/vector_user.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/base/regmap/regcache.c b/drivers/base/regmap/regcache.c
-index b137ded7fdd44..9ff333940367e 100644
---- a/drivers/base/regmap/regcache.c
-+++ b/drivers/base/regmap/regcache.c
-@@ -281,6 +281,7 @@ void regcache_exit(struct regmap *map)
- 	}
- 
- 	kfree(map->reg_defaults);
-+	map->reg_defaults = NULL;
- }
- 
- /**
+diff --git a/arch/um/drivers/vector_user.c b/arch/um/drivers/vector_user.c
+index 2ea67e6fd067d..3bee634f21027 100644
+--- a/arch/um/drivers/vector_user.c
++++ b/arch/um/drivers/vector_user.c
+@@ -93,6 +93,9 @@ struct arglist *uml_parse_vector_ifspec(char *arg)
+ 	len = strlen(arg);
+ 	for (pos = 0; pos < len; pos++) {
+ 		if (next_starts) {
++			if (result->numargs >= MAXVARGS)
++				goto cleanup;
++
+ 			if (parsing_token) {
+ 				result->tokens[result->numargs] = arg + pos;
+ 			} else {
 -- 
 2.53.0
 
