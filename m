@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873904;
-	b=EZapqZt9cex60asxA85oZ0TjCKkE83YDimbs9khml+by4xHIlMvIfGXvzstX4qkvJYm5
-	 XnCGdSNDArFn5+UfmhoxNImErwbrsMKHwp01mxuyv4pJ5wncEi+kYCIjarALftFXChwWa
-	 2tboEOzugMXhqFAnW2WeYjnWE2oE+KjVdet6q+WElBa8lbfyCL741Hzb+CRZBg0ZoZ+GA
-	 Z0qJk6vMBsMWB2m9pRT2s2W1Wo9lkAUlEG/FfBfmA3ezdCUImfVyadXxjJt2wruSviuI3
-	 y7UNAAGPQa0heX3MJa73H7GB2ch1KUrzDFz7Dv/m9O4ricukBV9yP66kO0bj2RiMKRA==
+	t=1797873909;
+	b=XWw4Ty1/bg6gkEebVx6Twk7KkvE+PZzxe7iXyXAvB5y4VKP8NbUmfk3pw1ct01P1lCjr
+	 JZPhsoNGoYdCWwgEBgcNsTDpZtM/oEkRlNuZZNkOCs8HO0fc6wm9GaUwTKbo3mfhKmuZM
+	 f8zA8DoQ/8y1bUTkMpu07No1Uc1xroWWyXZdcADNxwTrDk9oBB7RyzsZFjVvLnRFO1i3V
+	 IaMJAfWTyKLbnyj/Cp46rgUGcPIrXi1NCuaOvLIlMs8BMw1G2nmeoPp9+m6adGgAqV5//
+	 278t0aDa1bqjGhYaK1FS//Q06OJJoKbZl75KEdd8ooRyIOoPyFdzjKEjiBKLRaVXF3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873909;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UXEl50+Uhk9/k0qDgg5L6ymJIG4n4srWgSzoXqt7q04=;
-	b=PIDZ7lJk6AAGY09hvh54RA/4IiCcy6n0X1kV029CTmJve9P/RV5e6MsbNk2n8UfYBlhG
-	 iAWukM8+K90pk2N77k7wsFVyKR0HbgrR+04xOqPHQN8ZZ1omWJPGjMBMM00tPyOkfKNK8
-	 tTT7mJkHj/7vPTwXok6GxEN9EO44OYK1Rwkw+CDD+gyLrlcBjEcUhwR3IxytGlBy+q5y2
-	 dBE7BSPvyzRpD7xCDqJDLIL4rAlzgIFtUyj2DnV9wd8BAQsbklTCdmrk52fbxa6t99ITk
-	 3xQqS/hHb/+bXeEJx7F59APMZ3JNHStcHx9GOuEaTm3NEy+deA76g/c0QoM/PjW3C5w==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=31AmJOLpY66BU2eVjKi6xosm9lHaUojOegx1vI4gc6g=;
+	b=z7w2HlVlTHCMlWqhRMLadHHpQhwlkmshuz9BTBgdS/O7NsxpC5r2flI/YGrPvAaWfyM1
+	 fvGP214J6wwoNlra88+j/pMa9gR5GO/+otWoZ5giP4Zo62nzyudd+OKn2Grv18fFjOKIo
+	 JQxieYqz50WATc3icz9uuAtKzofV9XxfvlkZNwcts5k74DG/Cej7cenu7ThQUcIqkdSAU
+	 7/X5AR7W+nSxoImYdsBfcuAzh1Mc0sgMjkJjTJgrmztNpzG/xetfRYrk9odI0kfRO0EoF
+	 a67CwqkbYI6YcFf4uy7IdbkW2Zq9uLoDdUd6XaFnHmlLNp+NlCq/cXMYfq0eDEVZSaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=be6KIJYG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MD//igBA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63476073526;
-	Mon, 21 Dec 2026 17:25:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5DA6073537;
+	Mon, 21 Dec 2026 17:25:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=be6KIJYG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A85B1F000DA;
-	Mon, 21 Dec 2026 17:25:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MD//igBA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE081F000D9;
+	Mon, 21 Dec 2026 17:25:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873903;
-	bh=UXEl50+Uhk9/k0qDgg5L6ymJIG4n4srWgSzoXqt7q04=;
+	s=k20260515; t=1797873908;
+	bh=31AmJOLpY66BU2eVjKi6xosm9lHaUojOegx1vI4gc6g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=be6KIJYG+zCgIEUpyII6OV/y8d7XrDYzE5Gw5i87YrqGspAKoEgOnY3J6czQAzN58
-	 m+Ubj82E3wcxWv5uZCALN3yKiHQJQ2JltJLC09fXjHDRau8jlLIFkA3sW+XXqE1PtC
-	 akX4A20KoLl30o0NS8VugO+mdhM3c6/GN8qqPGyS6LCdsL9gkN3YQaupYjvUEFCxwI
-	 zxFzFyyAu8YJjfP43WBWfgQw2Ve3cV1oWqRcXm2Vd/KQt3Qe9xiehNtBUmY7y6mGbz
-	 0YA24ySXmMcJyKpmj4ZiIvYI7Hw2jqw44p0bm0w4HJ8zbcrd8Id0aiSzd7PrXOb8p6
-	 RoaPoNt6YHyQA==
+	b=MD//igBAmIrzRd8Kw5A4NUYMvAD0KST3NosVrMW4jlPYqGX85+LojMuMKpXmzl2QX
+	 BEUGMfm3dJpDUiXhwCzpiLrAMbu6DN8V/Hdy/J8nvdyNzajKGSJNRo2Awz1ohkMDW2
+	 tGODsO55BVfVL6gGqmWJz0WMZJVAWlM2LLbQMi/B+Y4+hLg+4SAJVsCpeXMrvYJMiD
+	 0I0uDYo7xEvbgbiUVHlNHoWKf2q5EZ0PKGClxErO+2BUY2aveKWFWtxHMq5M5K+IyB
+	 c5HWJPcCcWH9lpoUN53TIlwdnqCkiYFc1N3ftllwiOUeingC89IYR8TCtopgq18TU+
+	 dC8finODvEUKw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xilin Wu <sophon@radxa.com>,
-	Daniele Briguglio <hello@superkali.me>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+Cc: Tinoy Thomas <yo@t69.dev>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	andrzej.hajda@intel.com,
-	neil.armstrong@linaro.org,
-	robert.foss@linaro.org,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	corentin.chary@gmail.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	acpi4asus-user@lists.sourceforge.net,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/bridge: simple: add Chrontel CH7218A
-Date: Mon, 21 Dec 2026 11:54:57 -0500
-Message-ID: <20261221171316.1184659-382-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: asus-wmi: add tablet-mode switch quirk for ASUS ProArt PX13
+Date: Mon, 21 Dec 2026 11:54:59 -0500
+Message-ID: <20261221171316.1184659-384-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,311 +67,329 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xilin Wu <sophon@radxa.com>
+From: Tinoy Thomas <yo@t69.dev>
 
-[ Upstream commit f146c6086b792cb2c6b3ce5106f0cce62e408df8 ]
+[ Upstream commit aa5e0d0fa3cce4e5e54e51b68676ce659a6fd156 ]
 
-The Chrontel CH7218A automatically boots its embedded firmware and
-operates without host-side configuration.
+The ProArt PX13 (HN7306WV) is a 360-degree convertible. It exposes no
+dedicated SW_TABLET_MODE input switch, but the firmware implements the
+ASUS WMI lid-flip query (DSTS dev_id 0x00060062): it returns 0x10000
+with the lid open and 0x10001 when the screen is folded back, and the
+0xfa (NOTIFY_LID_FLIP) WMI event fires on every fold/unfold transition.
 
-Add the CH7218A to the simple bridge driver and expose its output as an
-HDMI Type-A connector.
+Add a DMI quirk selecting the lid-flip dev-id so the driver registers
+SW_TABLET_MODE on the "Asus WMI hotkeys" input device and reports the
+hinge state, matching the existing UX360 behavior.
 
-Tested-by: Daniele Briguglio <hello@superkali.me>
-Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261009-q8b-dts-v2-2-eda11e5dea8b@radxa.com
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Signed-off-by: Tinoy Thomas <yo@t69.dev>
+Link: https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f146c6086b79` to the checked-out Linux v7.3.6 tree.** It
-adds the `chrontel,ch7218a` device-tree ID to an existing driver. The
-local driver is byte-for-byte identical to the candidate’s parent, and
-the patch passes `git apply --check`. The stable rules explicitly accept
-device-ID additions. The practical limit is that v7.3.6 does not ship
-the Radxa Dragon Q8B device tree, so this backport benefits systems that
-supply a matching device tree separately. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+Backport `aa5e0d0fa3cce` to the checked-out **Linux v7.3.6** tree
+(`1a0388846138e`). On the ASUS ProArt PX13 HN7306WV, the current driver
+maps a hinge transition to `KEY_PROG2` and exposes no tablet-mode switch
+under the default configuration. The patch selects an existing, tested
+path that reports the initial hinge position and subsequent transitions
+through `SW_TABLET_MODE`. It applies cleanly, and the patched driver
+object compiled against this checkout.
 
-### Phase 1 — Commit message
+The one concrete regression concern is the panel backlight. The new
+quirk also clears a flag set by the default quirk, which can suppress a
+firmware call at probe. The code change is verified. Its physical effect
+on the PX13 remains unverified.
 
-- **1.1 Record:** `drm/bridge: simple` is the subsystem, `add` is the
-  action, and the stated intent is to recognize the Chrontel CH7218A and
-  expose HDMI Type-A output.
-- **1.2 Record:** The complete trailers, in order, are `Tested-by:
-  Daniele Briguglio <hello@superkali.me>`, `Signed-off-by: Xilin Wu
-  <sophon@radxa.com>`, `Reviewed-by: Dmitry Baryshkov
-  <dmitry.baryshkov@oss.qualcomm.com>`, `Link: https://patch.msgid.link/
-  20261009-q8b-dts-v2-2-eda11e5dea8b@radxa.com`, and `Signed-off-by:
-  Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>`. There are no
-  other trailers.
-- **1.3 Record:** The author explains that the chip boots its embedded
-  firmware and requires no host-side configuration. That explains why
-  the existing simple bridge driver is suitable. The message gives no
-  crash, reproduction steps, regression, or affected kernel version.
-  [Original submission](https://lore.kernel.org/all/20261009-q8b-dts-v2-
-  2-eda11e5dea8b@radxa.com/)
-- **1.4 Record:** This is an explicit hardware-ID addition. Both the
-  subject and the implementation describe the same change.
+### Phase 1. Commit message
 
-### Phase 2 — Diff
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `platform/x86: asus-wmi`. Action `add`. The
+stated intent is to select the existing lid-flip switch for the PX13. |
+| 1.2 Tags | `Signed-off-by: Tinoy Thomas <yo@t69.dev>` · `Link:
+https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev` · `Reviewed-
+by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>` · `Signed-off-by:
+Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>`. These are the complete
+trailers. |
+| 1.3 Body | The author reports that WMI device `0x00060062` returns
+`0x10000` open and `0x10001` folded, and that event `0xfa` fires in both
+directions. With no dedicated switch, userspace lacks the hinge state.
+The message gives a model and observed readings, with no affected kernel
+release or crash report. |
+| 1.4 Hidden fix | This is a hardware reporting fix described as an
+addition. A momentary key event cannot tell an input consumer whether
+the machine is currently folded, particularly if it was already folded
+at probe. |
 
-- **2.1 Record:** `drivers/gpu/drm/bridge/simple-bridge.c` is the only
-  file changed, with five lines added and zero removed. The single hunk
-  modifies the `simple_bridge_match[]` data table. It changes no
-  function.
-- **2.2 Record:** Before the patch, a DT node specifying only
-  `chrontel,ch7218a` has no match in this table. Afterward, that string
-  selects a `simple_bridge_info` with `.connector_type =
-  DRM_MODE_CONNECTOR_HDMIA`. The affected path is normal device matching
-  and initialization. [Local match table](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:256)
-- **2.3 Record:** The mechanism is a missing OF device ID. The patch
-  supplies the mapping that lets the platform driver bind and register
-  the bridge.
-- **2.4 Record:** Regression risk is very low. The entry follows the
-  adjacent HDMI bridge entries, uses an existing connector type, and
-  changes no executable code, timing, resource handling, or existing
-  match data.
+### Phase 2. Diff and fix quality
 
-### Phase 3 — Git history
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/platform/x86/asus-nb-wmi.c`, **13 additions,
+0 deletions**, two data hunks. No function body changes. |
+| 2.2 Before and after | Hunk 1 adds `quirk_asus_proart_px13` with
+`.tablet_switch_mode = asus_wmi_lid_flip_devid`. Hunk 2 adds a DMI entry
+before the table terminator. Vendor must contain `ASUSTeK COMPUTER INC.`
+and product must contain `HN7306WV`. On a match, normal probe selects
+the new entry in place of `quirk_asus_unknown`. |
+| 2.3 Mechanism | The default mode is `asus_wmi_no_tablet_switch`.
+Selecting lid-flip mode enables the existing device query, initial
+switch report, and `0xfa` event handler. The handler consumes that event
+before the generic keymap reaches `KEY_PROG2`. |
+| 2.4 Quality and risk | The device ID, event, and switch polarity agree
+with the reported hardware readings. One other field matters:
+`quirk_asus_unknown` and the UX360 quirk set
+`wmi_backlight_set_devstate` to true. The new PX13 entry leaves it
+false. If ACPI selects a non-vendor backlight, probe therefore skips
+`asus_wmi_set_devstate(ASUS_WMI_DEVID_BACKLIGHT, 2, NULL)` on the
+matched machine. [Default quirk](/home/sasha/linux-
+cve/drivers/platform/x86/asus-nb-wmi.c:91) · [Backlight
+branch](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:5302) |
 
-- **3.1 Record:** Blame attributes the per-device connector data to
-  `272378ec0eb9`, “Add support for non-VGA bridges.” Ancestry checks
-  place that infrastructure in v5.7 and in local `HEAD`. The neighboring
-  ASL and MStar entries came from `d525f967e7a4` and `7dbca56a79fe`.
-  There is no identified bug-introducing release for an ID being added
-  for the first time.
-- **3.2 Record:** There is no `Fixes:` target to investigate.
-- **3.3 Record:** The driver’s recent history includes comparable
-  entries for Algoltek, ASL, MStar, Parade, Realtek, and Radxa bridges.
-  The candidate’s immediate parent, `377682cf9170`, adds the CH7218A
-  string to the DT binding schema. It changes one YAML line.
-- **3.4 Record:** The path-limited author search found no earlier
-  bridge-driver commit by Xilin Wu in local `HEAD`. Searching from the
-  candidate found this commit. `MAINTAINERS` lists other developers for
-  DRM bridge chips. [Bridge maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:8737)
-- **3.5 Record:** The driver entry has no missing code prerequisite. Its
-  structure, connector constant, match table, and consumer all exist
-  locally. The companion YAML change documents the ID for schema
-  validation. The board DTS supplies a runtime consumer.
+### Phase 3. Git history
 
-### Phase 4 — Mailing-list evidence
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `ea856ec266c1` introduced the UX360 lid-flip
+implementation in v5.11. `00aa846955fb` introduced the current enum
+representation in v6.1. Both are ancestors of local `HEAD`. These date
+the infrastructure. An omitted PX13 table entry has no identifiable
+introducing line or first affected release. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. The original UX360
+commit explains why an allowlist is necessary: the firmware device ID
+also appears on laptops without a convertible hinge. |
+| 3.3 Related history | `73fcbad69111` selected the same lid-flip path
+for the TP200s. The recent PX13 commit `6303451189a6` maps the separate
+ProArt button, event `0x8b`. It does not handle the hinge. |
+| 3.4 Author | Path-limited author history found this candidate on its
+upstream ancestry and no Tinoy Thomas commits under
+`drivers/platform/x86` at local `HEAD`. `MAINTAINERS` lists Ilpo
+Järvinen, the reviewer, as an x86 platform-driver maintainer. |
+| 3.5 Prerequisites | The DMI callback, enum, firmware ID, notification
+handler, and input switch all exist locally. The candidate introduces no
+helper or dependency on a companion patch. |
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. The driver
-  change was v1 patch 3/6 and v2 patch 2/4. Both revisions have the same
-  patch ID, `e56ea26f6f125bd77e547e932617046275f8a29c`. V2 was the
-  latest driver revision found. Dmitry Baryshkov and Neil Armstrong each
-  sent a `Reviewed-by`. The retrieved driver replies contained no NAK or
-  stable nomination. Krzysztof Kozlowski disputed a trailer on the
-  companion binding patch. [Driver review](https://lore.kernel.org/all/p
-  34hqt4x5pthm5ailvwvde4le3ubhcsxsiixi4y4f3mae2qehrr@54mthvv3carp/) ·
-  [Neil Armstrong’s review](https://lore.kernel.org/all/6b9cdfd7-9f01-
-  4ed9-a4d7-6b2949452b6c@linaro.org/) · [Binding objection](https://lore
-  .kernel.org/all/9a2f4dd8-c300-4ec7-b45c-a9f7df4d0bd3@kernel.org/)
-- **4.2 Record:** `b4 dig -w` identified all three listed bridge
-  maintainers among the recipients, Andrzej Hajda, Neil Armstrong, and
-  Robert Foss, along with `dri-devel`, `devicetree`, and `linux-arm-
-  msm`. Neil’s reply provides direct bridge-maintainer review.
-- **4.3 Record:** The commit links to the submission. Daniele Briguglio
-  supplied `Tested-by` in a reply to the v1 series cover letter. The
-  reply gives no HDMI test procedure or results for individual modes. No
-  separate bug report or affected-user count was identified. [Tester’s r
-  eply](https://lore.kernel.org/all/20260903110024.2385113-1-
-  hello@superkali.me/)
-- **4.4 Record:** The v2 board DTS connects the Qualcomm DP output to a
-  node whose sole compatible is `chrontel,ch7218a`, then connects that
-  node to an HDMI Type-A connector. The cover letter assigns the
-  separate PCI boot dependency to the board DTS and explicitly allows
-  the display patches to proceed independently. [Board DTS](https://lore
-  .kernel.org/all/20261009-q8b-dts-v2-4-eda11e5dea8b@radxa.com/) ·
-  [Series cover letter](https://lore.kernel.org/all/20261009-q8b-dts-v2-
-  0-eda11e5dea8b@radxa.com/)
-- **4.5 Record:** Stable-specific discussion remains **unverified**.
-  Direct stable-archive access returned HTTP 403, list-scoped b4 queries
-  returned server errors, and a web search returned no results. This did
-  not affect the recommendation.
+### Phase 4. Mailing list and hardware evidence
 
-### Phase 5 — Code semantics
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` found the August 5 submission by
+author and subject after its patch-ID query returned a server error.
+`-a` found v1 only. The retrieved thread contains the submission and
+Ilpo’s September 16 reply, with no objection, requested change, or
+stable nomination in either message. [Original
+submission](https://patch.msgid.link/20260805105618.30736-1-yo@t69.dev)
+· [Maintainer reply](https://lore.kernel.org/all/178951448930.41627.6418
+065202371869211.b4-ty@b4/) |
+| 4.2 Recipients and review | `b4 dig -w` and the original headers
+agree: the patch went to `platform-driver-x86@vger.kernel.org`, with the
+author on Cc. Ilpo replied and supplied the review recorded in Git.
+[Subsystem maintainers](/home/sasha/linux-cve/MAINTAINERS:29629) |
+| 4.3 Hardware report | The Linux submitter supplied the raw DSTS
+readings. Independently, an HN7306WV owner reported WMI event 250
+(`0xfa`) on transitions under Windows. Their attached scans show device
+`00060062` changing from `0` to `1`. This corroborates the firmware
+behavior. The number of affected Linux users and an independent on-
+device test of the patched kernel remain unknown. [Owner’s report and
+scans](https://github.com/seerge/g-helper/issues/4001) |
+| 4.4 Series | The maintainer’s reply identifies the patch as `[1/1]`.
+The diff and revision search agree that it stands alone. |
+| 4.5 Stable discussion | Direct stable-list searches returned HTTP 403.
+Searches through b4’s configured archive returned 404. No separate
+stable-list discussion could be verified. |
 
-- **5.1 Record:** The only modified symbol is `simple_bridge_match[]`.
-  No function was added or modified.
-- **5.2 Record:** `simple_bridge_driver.driver.of_match_table` points to
-  the table, and `MODULE_DEVICE_TABLE` exports it for module matching.
-  The platform bus checks OF matches and invokes `simple_bridge_probe()`
-  through the driver’s probe callback. [Driver
-  registration](/home/sasha/linux-cve/drivers/gpu/drm/bridge/simple-
-  bridge.c:318) · [Platform matching](/home/sasha/linux-
-  cve/drivers/base/platform.c:1436)
-- **5.3 Record:** Probe reads `of_device_get_match_data()`, resolves the
-  downstream bridge, obtains optional regulator and GPIO resources, and
-  calls `devm_drm_bridge_add()`. During attach, the driver passes the
-  selected type to `drm_connector_init_with_ddc()` when it is
-  responsible for creating the connector. [Probe](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:170) ·
-  [Attach](/home/sasha/linux-cve/drivers/gpu/drm/bridge/simple-
-  bridge.c:104)
-- **5.4 Record:** The user-visible consequence is traceable on the
-  submitted board topology. The Qualcomm DP probe looks up its
-  downstream bridge. With a described endpoint and no registered panel
-  or bridge, the lookup returns `-EPROBE_DEFER`, which the DP probe
-  propagates. Matching the CH7218A lets the simple driver register that
-  link once its own downstream bridge is ready. This is a device-probe
-  path. [Qualcomm DP probe](/home/sasha/linux-
-  cve/drivers/gpu/drm/msm/dp/dp_display.c:1069) · [DRM
-  lookup](/home/sasha/linux-cve/drivers/gpu/drm/drm_of.c:285)
-- **5.5 Record:** The neighboring `algoltek,ag6311`, `asl-tek,cs5263`,
-  and `mstar,tsumu88adt3-lf-1` entries use exactly the same HDMI-A
-  match-data pattern. [Sibling entries](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/simple-bridge.c:269)
+### Phase 5. Code semantics and reachability
 
-### Phase 6 — Local-tree applicability
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The two changed objects are the quirk
+definition and the `asus_quirks[]` table. |
+| 5.2 Callers | `asus_nb_wmi_init()` registers the driver.
+`asus_wmi_probe()` calls `asus_wmi_add()`, which invokes
+`asus_nb_wmi_quirks()` through `detect_quirks`, then calls
+`asus_wmi_input_init()`. The existing `tablet_mode_sw` override still
+takes precedence over the DMI selection. [Quirk
+selection](/home/sasha/linux-cve/drivers/platform/x86/asus-nb-wmi.c:568)
+|
+| 5.3 Callees | `asus_wmi_tablet_sw_init()` queries the device, checks
+the result, enables `EV_SW/SW_TABLET_MODE`, reports the initial state,
+and records the device and event IDs. The state helper checks presence
+and reads bit 0. A failed query does not register the switch. [State
+decoding](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:629) ·
+[Switch initialization](/home/sasha/linux-cve/drivers/platform/x86/asus-
+wmi.c:715) |
+| 5.4 Reachability | A physical fold invokes `asus_wmi_notify()` →
+`asus_wmi_handle_event_code()` → `asus_wmi_tablet_mode_get_state()` →
+`input_report_switch()` and `input_sync()`. Resume and hibernation
+restore also refresh the state. Userspace receives the switch through
+the existing `Asus WMI hotkeys` input device. [Event
+dispatch](/home/sasha/linux-cve/drivers/platform/x86/asus-wmi.c:4740) |
+| 5.5 Similar patterns | The local UX360 and E205SA entries select the
+same device ID and event. Keyboard-dock models use a separate, inverted
+path. The PX13 selects the non-inverted path, consistent with its folded
+reading of `1`. [Existing model entries](/home/sasha/linux-
+cve/drivers/platform/x86/asus-nb-wmi.c:473) |
 
-- **6.1 Record:** `HEAD` is exactly `v7.3.6`, commit `1a0388846138`. The
-  driver and the HDMI match infrastructure exist. Searches found no
-  CH7218A entry in the local driver, display binding, or in-tree board
-  device trees.
-- **6.2 Record:** **Clean apply.** Both `HEAD` and the candidate’s
-  parent resolve this driver file to blob
-  `3fba7002322e95262f6fd454abe13dafdcc78bbe`. The working copy matched
-  `HEAD`, and `git apply --check --verbose` accepted the upstream patch
-  without adjustments.
-- **6.3 Record:** The path-limited history and source search found no
-  equivalent local match or alternate fix. The companion binding commit
-  is also absent. Its absence affects schema recognition, while the
-  compiled driver uses the C table.
+### Phase 6. Local applicability
 
-### Phase 7 — Subsystem
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` and the Makefile identify
+**v7.3.6**. Its ASUS notebook DMI table has no HN7306WV entry. A source-
+based matching check selected the default quirk for a representative
+PX13 DMI string and the new quirk after the patch. |
+| 6.2 Backport difficulty | **Clean apply.** The local driver file and
+the candidate’s parent have the identical Git blob `aeb461b1644dd`. `git
+apply --check --verbose` passed. An isolated copy of the patched source
+compiled as an x86-64 driver object against the checkout’s prepared
+headers. |
+| 6.3 Equivalent fixes | Local source and path-limited history show the
+ProArt key mapping and the manual tablet-mode override. Neither provides
+automatic PX13 hinge detection. |
 
-- **7.1 Record:** **PERIPHERAL** for this change. It affects one chip
-  handled by the DRM display bridge driver. The Kconfig entry for
-  `CONFIG_DRM_SIMPLE_BRIDGE` depends on OF. [Kconfig](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/Kconfig:341)
-- **7.2 Record:** The bridge subsystem is active. The latest 20 local
-  commits under `drivers/gpu/drm/bridge/` include probe, resource-
-  lifetime, DT-property, and hardware-specific fixes. The exact target
-  file nevertheless matches the candidate’s parent.
+### Phase 7. Subsystem context
 
-### Phase 8 — Impact and risk
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL.** The change is in the ASUS x86
+notebook platform driver. Its DMI selection limits the behavior change
+to matching machines. |
+| 7.2 Activity | The latest 20 commits under `drivers/platform/x86`
+include fixes across several drivers. The ASUS notebook file’s own
+recent history includes model quirks and key mappings. The lid-flip
+implementation predates that recent activity. |
 
-- **8.1 Record:** The affected population is systems with a CH7218A, an
-  appropriate DT graph, and the simple bridge driver enabled. The
-  submitted Dragon Q8B description establishes a concrete consumer. The
-  checkout ships no such board DTS.
-- **8.2 Record:** The trigger is enumeration of that compatible during
-  device probe. It is deterministic for the described configuration. No
-  unprivileged userspace trigger was identified.
-- **8.3 Record:** **MEDIUM**, as a functional limitation. Without a
-  driver match, the described HDMI display chain cannot complete through
-  this bridge. The code supports that conclusion. There is no reported
-  system crash, data loss, or security impact attributable to the
-  missing ID.
-- **8.4 Record:** The benefit is substantial for a matching display path
-  and narrow across the overall stable population. The regression risk
-  is very low because the five-line entry selects existing behavior for
-  one newly recognized ID.
+### Phase 8. Impact and risk
 
-### Phase 9 — Decision
+| Step | Record: |
+|---|---|
+| 8.1 Population | HN7306WV systems using `CONFIG_ASUS_NB_WMI`, which
+depends on `CONFIG_ASUS_WMI`, under the default tablet-mode setting.
+[Driver configuration](/home/sasha/linux-
+cve/drivers/platform/x86/Kconfig:301) |
+| 8.2 Trigger | The omission is visible at input-device registration and
+on ordinary fold/unfold transitions. A person physically moving the
+hinge needs no kernel privilege. The traced trigger is a firmware
+notification. |
+| 8.3 Severity | **MEDIUM functional impact.** Input consumers lack a
+reliable current tablet/laptop state on this convertible. The evidence
+establishes an input-reporting failure, with no reported crash,
+corruption, or security impact. |
+| 8.4 Trade-off | **High benefit for affected machines, low overall
+regression risk.** The patch enables initial and ongoing state reporting
+with a narrow model match. The specific residual risk is the conditional
+panel-backlight call identified in step 2.4. |
 
-- **9.1 Record:** The evidence for backporting is the explicit device-ID
-  rule, a concrete board consumer, independent test and review trailers,
-  an established driver pattern, and an exact preimage match. The
-  principal limitation is the absence of a bundled board DTS. Deployment
-  count, individual HDMI test results, and stable-list history remain
-  unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+### Phase 9. Stable decision
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Identical sibling pattern,
-series-level `Tested-by`, and two driver reviews |
-| Fixes a real bug affecting existing support | FAIL as an ordinary bug
-fix | This introduces recognition of a device. The local rule expressly
-accepts a device ID as an independent ground for inclusion. |
-| Fixes a serious stability or security issue | FAIL | The demonstrated
-impact is loss of the affected display path. |
-| Small and contained | PASS | Five additions, one table, one file |
-| No new feature or API beyond the permitted ID | PASS | Uses the
-existing driver and HDMI-A connector type |
-| Applies to this checkout | PASS | Identical preimage and successful
-apply check |
-
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. An OF compatible is the identifier used by this
-  driver’s device-match table. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The device-ID exception applies directly to v7.3.6.
-  The driver change can be backported independently of the board series.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** observed firmware behavior, independently
+corroborated polarity and event, established local implementation,
+maintainer review, clean application, and passing build and focused
+checks. **Against:** the extra backlight flag change. **Unresolved:**
+its physical effect, end-to-end testing on a PX13 running patched
+v7.3.6, the first affected PX13 release, and separate stable-list
+discussion. |
+| 9.2 Rules | **1. Correct and tested — PASS** for the hinge mapping,
+with firmware evidence, compilation, DMI checks, and a host-side test of
+the driver helpers. **2. Real user-visible bug — PASS. 3. Important
+issue — PASS** as a hardware quirk correcting a missing input state.
+**4. Small and contained — PASS**, 13 added lines in one file. **5. No
+new API or feature infrastructure — PASS**, the switch and handler
+already exist. **6. Applies locally — PASS**, verified directly. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exception | **Hardware-specific quirk for an existing driver.**
+The local stable rules explicitly include hardware quirks. |
+| 9.4 Decision | Backport to the checked-out v7.3.6 tree. The verified
+hinge-reporting benefit outweighs the model-specific backlight
+uncertainty. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile, `HEAD`, and exact release
-tag. Located the candidate with a file-scoped history search and read
-its full Git message. Initial sandbox commands failed during temporary-
-mount setup and were rerun successfully. The matching project had no
-memory index. |
-| 2 | Used `git show --numstat` and inspected the full hunk and
-surrounding table. Confirmed `+5/-0` and a single new initializer. |
-| 3 | Ran line-limited blame, file and author histories, a symbol-scoped
-history search, commit inspection, and `merge-base --is-ancestor`
-checks. Verified driver provenance, comparable IDs, and the YAML-only
-companion change. |
-| 4 | Ran `b4 dig`, `b4 dig -a`, and `b4 dig -w`. Read both threads with
-`b4 mbox` after direct web access failed. Compared the mailed diffs with
-`git patch-id --stable`, read the review and testing replies, and
-inspected the board graph. Retried the stable-list query through b4
-after initializing its configuration. The stable-specific archive result
-remained unverified. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace platform matching, probe, bridge registration, connector
-creation, Qualcomm DP lookup, and the deferred-probe return. |
-| 6 | Compared Git blob IDs, checked the working copy against `HEAD`,
-dry-ran the patch, searched local DTS and binding files, and inspected
-path-limited history and ancestry. Confirmed a clean apply and no
-equivalent local ID. |
-| 7 | Read `MAINTAINERS`, Kconfig, the bridge Makefile, and the latest
-20 bridge-subsystem commits. Verified ownership, configuration scope,
-and activity. |
-| 8 | Cross-checked the submitted board wiring against the local probe
-paths. The checkout’s build configuration has `CONFIG_OF` disabled. No
-local build or hardware test was performed. |
-| 9 | Read the checked-out stable rules and applied their device-ID
-alternative to the verified diff and local preimage. |
+- **Phase 1** — Located the candidate by subject in path-limited
+  history. `git show -s --format=fuller` verified the author, committer,
+  body, dates, and four trailers.
+- **Phase 2** — `git show --numstat` and the diff verified both hunks
+  and the line count. Read the default, UX360, and candidate
+  initializers, the DMI matching implementation, the keymap, and the
+  backlight flag consumer.
+- **Phase 3** — Range-limited `git blame`, `git show`, path-limited file
+  and author logs, and `git merge-base --is-ancestor` verified the
+  historical commits, release boundaries, local prerequisites, and
+  upstream ancestry.
+- **Phase 4** — Ran `b4 dig -c`, `-a`, and `-w`. Retrieved and decoded
+  the two-message thread mbox when the web view failed. Checked the
+  independent owner report and downloaded both firmware scans directly.
+  Archive errors limited the broader stable-list search.
+- **Phase 5** — Semcode was unavailable. Traced registration, quirk
+  selection, input setup, notification, resume, and restore directly in
+  source. A host-side test compiled the checkout’s state-decoding and
+  switch helpers with stubbed WMI and input endpoints. It passed initial
+  open, folded, reopened, saved event `0xfa`, and missing-presence
+  cases.
+- **Phase 6** — Verified the release with Git and the Makefile, compared
+  the file blobs, ran the patch application check, and compiled the
+  patched object. DMI fixtures covered the target, a different product
+  suffix, a different vendor, and the existing UX360 case. The reviewed
+  source files matched `HEAD` afterward.
+- **Phase 7** — Read both relevant `MAINTAINERS` entries and the latest
+  20 path-limited subsystem and driver-file commits.
+- **Phase 8** — Checked Kconfig, the default module parameter, the
+  existing input ABI, the firmware constants, and event dispatch. The
+  host identifies as Lenovo, so neither physical hinge operation nor
+  panel-backlight behavior was tested locally on a PX13.
+- **Phase 9** — Checked the local `stable-kernel-rules.rst` against the
+  diff, hardware evidence, build, and test results. The initial sandbox
+  mount failed because `/tmp` had exhausted its inodes. The checkout
+  checks and isolated tests subsequently completed.
 
 **YES**
 
- drivers/gpu/drm/bridge/simple-bridge.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/platform/x86/asus-nb-wmi.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/gpu/drm/bridge/simple-bridge.c b/drivers/gpu/drm/bridge/simple-bridge.c
-index 3fba7002322e9..fab793fb12b5a 100644
---- a/drivers/gpu/drm/bridge/simple-bridge.c
-+++ b/drivers/gpu/drm/bridge/simple-bridge.c
-@@ -275,6 +275,11 @@ static const struct of_device_id simple_bridge_match[] = {
- 		.data = &(const struct simple_bridge_info) {
- 			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
+diff --git a/drivers/platform/x86/asus-nb-wmi.c b/drivers/platform/x86/asus-nb-wmi.c
+index aeb461b1644dd..5f8cdd92aa59d 100644
+--- a/drivers/platform/x86/asus-nb-wmi.c
++++ b/drivers/platform/x86/asus-nb-wmi.c
+@@ -137,6 +137,10 @@ static struct quirk_entry quirk_asus_use_lid_flip_devid = {
+ 	.tablet_switch_mode = asus_wmi_lid_flip_devid,
+ };
+ 
++static struct quirk_entry quirk_asus_proart_px13 = {
++	.tablet_switch_mode = asus_wmi_lid_flip_devid,
++};
++
+ static struct quirk_entry quirk_asus_tablet_mode = {
+ 	.wmi_backlight_set_devstate = true,
+ 	.tablet_switch_mode = asus_wmi_lid_flip_rog_devid,
+@@ -562,6 +566,15 @@ static const struct dmi_system_id asus_quirks[] = {
  		},
-+	}, {
-+		.compatible = "chrontel,ch7218a",
-+		.data = &(const struct simple_bridge_info) {
-+			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
+ 		.driver_data = &quirk_asus_z13,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "ASUS ProArt PX13",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "HN7306WV"),
 +		},
- 	}, {
- 		.compatible = "mstar,tsumu88adt3-lf-1",
- 		.data = &(const struct simple_bridge_info) {
++		.driver_data = &quirk_asus_proart_px13,
++	},
+ 	{},
+ };
+ 
 -- 
 2.53.0
 
