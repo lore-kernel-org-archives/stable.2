@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873546;
-	b=VoY966HPAxn/USjzi/39zB4UABVxmnOOf1yArv7GKpqPDpl7qYeqFp6okS1yHkCAxpTk
-	 +k7jzNM6l7GLC/kmdwQG2Yeut8Gyint1A9xLco0mlwaTTGoynytrWL6m5TyXAF5dzi+t2
-	 UU/7M2L9Pz4c0CbvNSp1u43hbGu0XoDMKL0jiWDXYlPA0h2Rp3d5L5n8wABFRXvkoXtQj
-	 +7Arqz5wryb1eBnaUDM/2Iu0vyQaf2OQZxAb0GGww55X7Wv9EWdSFGHciWtFqu2LK/nzX
-	 HydiWX5QMpJg9EEn5q+gN232oPkkMZDNk41CntDsRRAQswR4O/NZZMmlvUt4IBDsBHw==
+	t=1797873550;
+	b=qkDV9JztPOdGmWFy4BmoBBaK6eNQhdAhwl7UQWwbHko05xbUSvDwK6/qtlwWYnKBk02G
+	 qWSYl7XIviGMCwPV+Kb+NosqXeOojqjrfaHqcCIB3Z4SGbFZhBX36jTpZO48q6SK2ZMCq
+	 sjQScFyaFnKQEryzBThBc71UCujXJsMrYqltnHIOb6zOSJzb1+HlQKG4njptY27791wCu
+	 lMuHqq/5bNxpxMMKGrbx0lyGaWzmmI7EWPptxyCGFtktcq2RjPBZOBfb/BNJuHQVU5Nrz
+	 zFvqw+AxUz2QT7UnjJJjmdq31ZP64Nrzb6GfZHHuclAAKOl0621Dg5AAfshH7s1Q21A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873550;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=0y4iuJ/PIkzqzEZm6KJcRak0WZoCd422ydHwjJnqhwg=;
-	b=eJlj3ISSAZq+CbwTn4wo+1iLdH+wmM4fQegMO0Xd6Vo6ptHshw86BvsegbnXuLElMK6S
-	 9r8kfgKxaz3HuwUFOOyzanNOoYu8HIVPSAwfruKmtPJ0g8jALjr347zHAbcsO5de1ilfM
-	 6t7gHg38g4QBDKfdwnXkAun+M8bXrpQa6V3JeFxglsMwIiqULnp1wNLoG9L+UqUMMtsjV
-	 kiMd54i+1BANhu32zsVSZojd+0bU3tLsITqrxyhaqI/eieY1AbbO9PBoIfON1L7kYYiuT
-	 YiHdeBADuUo+ke10t6rFNXuXho7U0GUC6c8bgqORkswaeVYPXnJv2mDFMB4cgDjWOsA==
+	bh=sfWcubKR8P9uGdAuPn6q+uENThg9QMtu82ebOnzXkXA=;
+	b=PXsbZvMPp83j8MVgDhRLzfIeeeflpb73J0NAhq8kwFKfEypteRiIVMoJbJHEJCuoGkn1
+	 rFhC7nJ06ONCqfevtflrXAdsuYqucBMlkMThdPpcJvJh6dZ0+VPHk7UERAAW0UhJM/aRW
+	 vJnfyeSWfrlqQ3uq02krE+QWmmnZHVtL/1cvP4R0SDB2LWnuPNI0a/N/XpOS1U8ck7wph
+	 Uvpm6AMhAKybV7cXK35v3M269WfEOw+YaEIsHw0KW3dfYW6HvshnST+3Hi9IUtrIB75Qv
+	 bNEyXCGPmU61/LUn1wTawC+7dwm4TUzkSl0HRpgQFbrAK1ite+gJ8Q38Ayt/LgpAArg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fn/7TD1c";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7FiLqHZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7116606C898;
-	Mon, 21 Dec 2026 17:19:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544BC606C8A8;
+	Mon, 21 Dec 2026 17:19:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fn/7TD1c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38D91F000D9;
-	Mon, 21 Dec 2026 17:19:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7FiLqHZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD3DF1F000D9;
+	Mon, 21 Dec 2026 17:19:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873546;
-	bh=0y4iuJ/PIkzqzEZm6KJcRak0WZoCd422ydHwjJnqhwg=;
+	s=k20260515; t=1797873549;
+	bh=sfWcubKR8P9uGdAuPn6q+uENThg9QMtu82ebOnzXkXA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fn/7TD1cqT5Dguq7K1JyrThxdentj2fKtR+WdAh4yyAER3K4Cm0TKWVg+nDitufRQ
-	 TBENY9bzGF4YEltIw5Ft54Pvo+8r5TeTWBnkxaOecT0IjwJQOa5P3LMHEMpjTnIqwY
-	 KEAx4uXG5rkQBWu33fNE+McsRB8rPnlLB3aN4u/U8O2ohqCDImvFueQYhGJJzoQFgZ
-	 VJQixaj3wZAj9djUuOhADNDKro943pSsuN1f8SrG+ih4qXXMWMqYievKZ4DocCXBBU
-	 Cm6Qk8S3y650Ve7mZ460NvCr7lvwT0rcHeMA9eBH0uEV+2mhC7JkU/QVN9c4yevXPp
-	 eW3oWTbcQCbtg==
+	b=N7FiLqHZyb0DQvizB8ZapO6ULm6czwV3jNiQgXF+KCUdhUYVFUnuopL29mQ0uQovh
+	 XIDAbD7adTPPjupr1o337o911o/+Eud12R6eVywOGDyoyObn0Xym2v0TOM96RZg4tJ
+	 vgiPVdSJSjl/LEThWy/VWcWq5ZHWX6mdKGNKiml4iAnFjo3tgtvS2/bZaFJ5lheYS/
+	 eMBHFrBPs5nAiW9rLtaoB/7jAjUCzom8m5eccCAQ27vn759Z+rf7D0G6L9oygo9dRX
+	 9FZe9rkkh4t0aWn93QCUBvb/V2206+oacuSal6JLtzTMnVnh+Mml20UtSmxgiTjAR+
+	 cG5msKkNKXXJg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	tglx@linutronix.de,
+	mingo@redhat.com,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: mvm: validate BAID from FW
-Date: Mon, 21 Dec 2026 11:51:43 -0500
-Message-ID: <20261221171316.1184659-188-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] x86/mtrr: Fix kernel-doc notation of amd_set_mtrr()
+Date: Mon, 21 Dec 2026 11:51:45 -0500
+Message-ID: <20261221171316.1184659-190-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,218 +72,282 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shahar Tzarfati <shahar.tzarfati@intel.com>
+From: Manuel Ebner <manuelebnerli@mailbox.org>
 
-[ Upstream commit 5c0c0c189bc74c599cb6ed4a7ad8651c75994ecc ]
+[ Upstream commit c8beda268a6b21910d1325584ce1d45bce4f22f0 ]
 
-The BAID from the ADD_STA response is used to access mvm->baid_map[]
-without an upper bound check.
-Check and reject an invalid value.
+Add ':' to arguments in kernel-doc comment to fix:
 
-Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
-Link: https://patch.msgid.link/20260923160318.22624c6dfa10.I9a99a140ab72cb1790a03a130ae7c8aa93cfac01@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+  $ ./scripts/kernel-doc -none arch/x86/kernel/cpu/mtrr/amd.c
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'reg' not described in 'amd_set_mtrr'
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'base' not described in 'amd_set_mtrr'
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'size' not described in 'amd_set_mtrr'
+  Warning: arch/x86/kernel/cpu/mtrr/amd.c:63 function parameter 'type' not described in 'amd_set_mtrr'
+
+  [ bp: Massage commit message. ]
+
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Link: https://patch.msgid.link/20260915103136.171924-3-manuelebnerli@mailbox.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: wifi: iwlwifi: mvm: validate BAID from FW (upstream
-5c0c0c189bc74) for the v7.3.6 tree
+**Backport `c8beda268a6b` to the checked-out Linux v7.3.6 tree.** I
+reproduced the documentation defect on this checkout. With the original
+file, kernel-doc renders all four parameters as *undescribed* and exits
+with status 3 under `-Werror`. With the candidate’s file, it renders all
+four descriptions correctly and exits 0. The patch applies cleanly and
+changes one comment. [Local source](/home/sasha/linux-
+cve/arch/x86/kernel/cpu/mtrr/amd.c:52)
 
-**Phase 1: Commit message**
-- 1.1 Record: subsystem `wifi: iwlwifi: mvm`; verb "validate"; intent is
-  to bound-check the BAID that firmware returns in the ADD_STA response
-  before it is used to index `mvm->baid_map[]`.
-- 1.2 Record: tags are the author's SoB (Shahar Tzarfati, Intel), Link:
-  to the patch.msgid, and the SoB of iwlwifi maintainer Miri Korenblit.
-  There is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- 1.3 Record: the bug is that the BAID from the ADD_STA response indexes
-  `baid_map[]` without an upper bound check. No crash trace or version
-  information is given.
-- 1.4 Record: this is not hidden; it is plainly a bounds-check fix for
-  an out-of-bounds index.
+### Phase 1 — Commit message
 
-**Phase 2: Diff**
-- 2.1 Record: one file, `mvm/sta.c`, +6/-2 (two of those lines are the
-  copyright year). It touches only `iwl_mvm_fw_baid_op_sta()`. It is a
-  single-function surgical change.
-- 2.2 Record: before the patch, `return u32_get_bits(status,
-  IWL_ADD_STA_BAID_MASK)` could return 0..127. After it, the value is
-  stored in `ret`, and if `start && ret >= ARRAY_SIZE(mvm->baid_map)`
-  the function prints a rate-limited `IWL_FW_CHECK` error and returns
-  -EINVAL.
-- 2.3 Record: this is an out-of-bounds fix.
-  - `IWL_ADD_STA_BAID_MASK` is 0x7F00 (`fw/api/sta.h:199`), so values up
-    to 127 are possible.
-  - `baid_map` is `[IWL_MAX_BAID]`, which is 32 (`mvm.h:1225`,
-    `datapath.h:494`).
-  - In `iwl_mvm_sta_rx_agg()` an out-of-range BAID reaches
-    `baid_data->rcu_ptr = &mvm->baid_map[baid]`,
-    `WARN_ON(rcu_access_pointer(mvm->baid_map[baid]))` and
-    `rcu_assign_pointer(mvm->baid_map[baid], baid_data)`. That is an OOB
-    read plus an OOB pointer write into the fields of `struct iwl_mvm`
-    after the array: `drop_bcn_ap_mode`, then `cs_tx_unblock_dwork`, a
-    `delayed_work` that holds a function pointer and a timer.
-  - The stop path later reads and frees `baid_map[baid]` with the same
-    bad index.
-- 2.4 Record: the fix is obviously correct. It mirrors the identical
-  existing check in sibling `iwl_mvm_fw_baid_op_cmd()` (`baid >=
-  ARRAY_SIZE(mvm->baid_map)` at sta.c:2853). The -EINVAL return goes
-  through the existing `baid < 0` → `out_free` path, which frees the
-  preallocated `baid_data`, so nothing leaks.
-  - Small residual risk: the check also applies to old-RX-API devices on
-    start. If their firmware ever set BAID bits ≥ 32 on success, BA
-    sessions would now be refused. I could not verify this; mainline
-    carries the same risk.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `x86/mtrr`. Action `Fix`. The stated intent is
+to correct the kernel-doc notation for `amd_set_mtrr()`. |
+| 1.2 Tags | `Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>`
+and `Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>`. The sole
+`Link:` points to the [original submission](https://patch.msgid.link/202
+60915103136.171924-3-manuelebnerli@mailbox.org). No other trailers
+appear. |
+| 1.3 Body | The author gives the checker command and names the four
+parameters it flags at line 63: `reg`, `base`, `size`, and `type`. Their
+descriptions already exist, but each parameter name lacks the colon
+kernel-doc expects. The message identifies no affected release and
+reports no runtime failure. Petkov records an edit to the commit
+message. |
+| 1.4 Hidden fix | The subject accurately describes the fix. The
+additional verified consequence is that strict kernel-doc checking fails
+on this file. |
 
-**Phase 3: Git history**
-- 3.1 Record: blame points to 0f3a4e480c6ab5 ("iwlwifi: mvm: refactor
-  iwl_mvm_sta_rx_agg()", in v5.19 per `git describe --contains`). The
-  unchecked BAID use goes back to the original new-RX-API reorder code,
-  so it has been in this tree for many releases.
-- 3.2 Record: there is no Fixes: tag. The functional origin is
-  0f3a4e480c6ab5, which is present here.
-- 3.3 Record: the patch is 14/15 of an iwlwifi-next series, "updates -
-  2026-09-23". Sibling "validate from FW" hardening patches in that
-  series include `ce9a74d575297` (mpdu len) and `e8fa92f169ff5` (TAS).
-  None of them is a prerequisite; this patch is standalone.
-- 3.4 Record: the author is an Intel iwlwifi developer, and the patch
-  was applied by the iwlwifi maintainer.
-- 3.5 Record: the only dependency is `IWL_FW_CHECK` with format args
-  (568db7fd27fad), which is present in `fw/dbg.h:339`. `git apply
-  --check` on v7.3.6 reports APPLIES.
+### Phase 2 — Diff
 
-**Phase 4: Mailing list**
-- 4.1 Record: `b4 dig -a` finds only v1, [PATCH iwlwifi-next 14/15]. The
-  `lei` thread query returned only the series patches, with no review
-  replies, NAKs or stable discussion.
-- 4.2 Record: the patch went to linux-wireless via the iwlwifi
-  maintainer.
-- 4.3 Record: not applicable; there is no bug report.
-- 4.4 Record: other series members are features or independent hardening
-  patches, and none is needed.
-- 4.5 Record: no stable-specific discussion found.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One hunk in `arch/x86/kernel/cpu/mtrr/amd.c`,
+**+4/−5**. It edits the comment above `amd_set_mtrr()`. The
+`amd_get_mtrr()` name in the hunk header is preceding context. |
+| 2.2 Before and after | Before the edit, the generated parameter
+section shows four *undescribed* entries and puts the explanatory text
+in the general description. Adding the four colons and removing one
+blank comment line puts each explanation under its parameter. |
+| 2.3 Mechanism | This is a documentation parsing error. The proposed
+`@argument:` form matches the local [kernel-doc syntax
+guide](/home/sasha/linux-cve/Documentation/doc-guide/kernel-doc.rst:74).
+|
+| 2.4 Quality | The declaration, function body, and parameter
+descriptions are identical across the two blobs. The checker and
+rendered output both verify the correction. Runtime regression risk is
+negligible. |
 
-**Phase 5: Semantics**
-- 5.1 Record: `iwl_mvm_fw_baid_op_sta()` is modified.
-- 5.2 Record: the call chain is `iwl_mvm_fw_baid_op()` →
-  `iwl_mvm_sta_rx_agg()` → mac80211's AMPDU RX start. That runs every
-  time a peer starts an RX block-ack session, a routine part of
-  802.11n/ac/ax traffic. The STA path is taken when firmware lacks
-  `BAID_ML_SUPPORT`.
-- 5.3 Record: the callee is `iwl_mvm_send_cmd_pdu_status`, and the
-  response status comes from firmware.
-- 5.4 Record: the trigger is a firmware response (a bug or a compromised
-  device), not a direct userspace input.
-- 5.5 Record: the RX paths already bound-check BAID (`rxmq.c:655` has
-  `WARN_ONCE(baid >= IWL_MAX_BAID)`), as does the cmd path. The ADD_STA
-  path was the only unchecked consumer.
+### Phase 3 — Git history
 
-**Phase 6: Local tree**
-- 6.1 Record: the tree is v7.3.6. The buggy code is present, identical
-  to mainline's parent (sta.c:2795).
-- 6.2 Record: the patch applies cleanly.
-- 6.3 Record: there is no prior BAID fix in this tree (the BAID grep
-  over v7.2..HEAD came back empty).
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `42204455f160d` converted the old comment to kernel-doc
+and introduced all four malformed entries in 2009. Ancestry checks place
+it after v2.6.31 and by v2.6.32-rc1. The first final release containing
+it was v2.6.32. It is an ancestor of local `HEAD`. |
+| 3.2 Fixes tag | None to follow. The introducing diff independently
+confirms the origin established by blame. |
+| 3.3 File history | Later changes include MTRR operations
+initialization (`f8bd9f25c9815`), vendor selection (`0340906952097`),
+and MSR access (`a415e3520545e`). The malformed comment persists through
+all three. |
+| 3.4 Author | The path-limited x86 author search through the candidate
+returned this patch alone. `MAINTAINERS` identifies signatory Borislav
+Petkov as an x86 maintainer. It does not list Manuel Ebner in that
+entry. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:29553) |
+| 3.5 Prerequisites | The candidate introduces no symbol or dependency.
+Its parent’s `amd.c` blob exactly matches the local `HEAD` blob,
+`a73715d6f05c1`. |
 
-**Phase 7: Subsystem**
-- 7.1 Record: Intel WiFi driver; IMPORTANT tier, given widely deployed
-  laptop hardware.
-- 7.2 Record: actively developed, with an ongoing firmware-input
-  hardening effort.
+### Phase 4 — Mailing lists
 
-**Phase 8: Impact and risk**
-- 8.1 Record: affects users of iwlmvm devices (9000/22000-class hardware
-  and older firmware without `BAID_ML_SUPPORT`).
-- 8.2 Record: the trigger is firmware returning BAID ≥ 32. It is rare,
-  and an unprivileged user cannot cause it directly.
-- 8.3 Record: the failure is a kernel memory write past the array into a
-  `delayed_work`, i.e. memory corruption. Severity is HIGH when it
-  triggers.
-- 8.4 Record: benefit is medium (hardening against memory corruption).
-  Risk is very low (a 4-line check mirroring existing code). Precedent
-  supports it: the analogous iwlwifi firmware-input OOB fixes (SMEM lmac
-  parsing, and the mld "validate sta_mask before ffs()" fix that became
-  CVE-2026-64255) were treated as stable/CVE material.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched Ebner’s September 15,
+2026 submission by patch ID. The recovered thread contains the patch and
+the tip-bot reply. `b4 dig -a` reported the bot message twice as v1. The
+author search found no later Ebner revision. The thread contains no
+objection or stable nomination. [Submission](https://patch.msgid.link/20
+260915103136.171924-3-manuelebnerli@mailbox.org) · [Reply](https://patch
+.msgid.link/178953287008.1720534.10988452891957515375.tip-bot2@tip-bot2)
+|
+| 4.2 Recipients and review | `b4 dig -w` confirmed Thomas Gleixner,
+Ingo Molnar, Borislav Petkov, Dave Hansen, H. Peter Anvin,
+`x86@kernel.org`, and the Linux kernel mailing list were included.
+Petkov signed off. The commit has no `Reviewed-by` or `Tested-by`
+trailer. |
+| 4.3 Bug reports | Ebner supplied the four diagnostics. Independently,
+Kael D’Alcamo reported the same four AMD warnings from `make W=1` in
+October 2025. This establishes impact on people building the kernel with
+extra checks. The number of affected users is unknown. [Earlier report](
+https://lore.kernel.org/all/20251005204200.191346-1-dev@kael-k.io/) |
+| 4.4 Related series | D’Alcamo’s earlier series also addressed a
+Centaur warning. Petkov requested a combined patch and a commit message.
+Ebner’s later AMD-only patch is standalone, as confirmed by the local
+parser test. [Earlier
+v2](https://lore.kernel.org/all/20251026195511.79300-1-dev@kael-k.io/) |
+| 4.5 Stable discussion | Targeted stable-list searches by subject and
+by `amd_set_mtrr` plus `kernel-doc` found no matching discussion. The
+verdict uses the local test results and patch scope. |
 
-**Phase 9: Synthesis**
-- For backporting:
-  - It is a real OOB write path.
-  - It is tiny and mirrors the existing check in the sibling function.
-  - It applies cleanly.
-  - The buggy code has been here since v5.19.
-- Against backporting:
-  - The trigger needs firmware misbehaviour.
-  - Nobody has reported hitting it.
-- Unresolved: whether old firmware ever sets the high BAID bits (I
-  consider it unlikely).
-- Stable rules checklist:
-  1. Obviously correct: PASS.
-  2. Real bug: PASS, an unchecked index into a 32-entry array with a
-     7-bit value.
-  3. Important: PASS, memory corruption when triggered.
-  4. Small: PASS.
-  5. No new features: PASS.
-  6. Applies: PASS.
-- Exception category: none applies; it stands as a plain bug fix.
+### Phase 5 — Code semantics
 
-**Verification**
-- [Phase 1] Parsed tags from `git show 5c0c0c189bc74`. There is no
-  Reported-by, Fixes or stable tag.
-- [Phase 2] Confirmed the mask is 0x7F00 in `fw/api/sta.h:199`,
-  `baid_map[IWL_MAX_BAID]` at `mvm.h:1225`, and `IWL_MAX_BAID` = 32.
-  Read the OOB write sites in `iwl_mvm_sta_rx_agg()` and the fields
-  after `baid_map`.
-- [Phase 3] `git blame`: the line comes from 0f3a4e480c6ab5 (v5.19).
-  `IWL_FW_CHECK` exists in `fw/dbg.h`. `git apply --check` succeeds on
-  v7.3.6.
-- [Phase 4] `b4 dig -a`: single v1, patch 14/15. The `lei` thread query
-  found no replies or objections.
-- [Phase 5] Read `rxmq.c`: the RX paths already bound-check BAID, and
-  the cmd path does too (sta.c:2853).
-- [Phase 6] `git describe HEAD` = v7.3.6; no related BAID fix found in
-  v7.2..HEAD.
-- [Phase 8] Precedent comes from the memory index: the iwlwifi SMEM OOB
-  and mld sta_mask (CVE-2026-64255) records.
-- UNVERIFIED: whether pre-9000 firmware sets BAID bits ≥ 32 in
-  successful ADD_STA responses, which would be a regression trigger.
-  Mainline has the same exposure.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `amd_set_mtrr()` is the sole documented function
+affected. The patch changes no executable statement. |
+| 5.2 Callers | `amd_mtrr_ops.set` points to `amd_set_mtrr()`. The MTRR
+rendezvous handler and legacy resume handler call the `.set` operation.
+[Operations table](/home/sasha/linux-
+cve/arch/x86/kernel/cpu/mtrr/amd.c:121) ·
+[Rendezvous](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/mtrr.c:118)
+· [Resume](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/legacy.c:59) |
+| 5.3 Callees | The setter reads `MSR_K6_UWCCR` with `rdmsrq()`,
+executes `wbinvd()`, and writes the register with `wrmsrq()`. All three
+calls are outside the diff. |
+| 5.4 Reachability | On the applicable AMD K6 path, an MTRR range update
+can reach the setter through `set_mtrr()` and
+`stop_machine_cpuslocked()`. The documentation defect has a separate,
+directly tested trigger: running kernel-doc on the source file. It
+requires neither K6 hardware nor access to `/proc/mtrr`. |
+| 5.5 Sibling pattern | `generic_set_mtrr()` already documents the same
+four parameters using the proposed colon syntax. [Sibling
+setter](/home/sasha/linux-cve/arch/x86/kernel/cpu/mtrr/generic.c:984) |
 
-The fix is a 4-line bounds check that closes an out-of-bounds pointer
-write into `struct iwl_mvm`. It matches the checks already on the other
-BAID consumers and applies cleanly to this tree.
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe --exact-match HEAD` returned
+**v7.3.6**, at `1a0388846138`. Lines 55–58 contain the four malformed
+entries. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted the
+exact candidate diff. No adjustment is required. |
+| 6.3 Equivalent fixes | The local file still reproduces the defect. A
+related local commit, `4e15b91c5b791`, corrected documentation in
+`generic.c` only. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. The source
+implements the legacy 32-bit x86 AMD MTRR backend. The people directly
+affected by the defect are those checking or rendering its
+documentation. |
+| 7.2 Activity | The last 20 MTRR-directory commits show ongoing
+maintenance. The AMD file has eight entries in its local path history,
+with the latest changing MSR access. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Source-documentation readers and builders running
+extra checks on configurations that compile `amd.c`. Kbuild includes
+this backend under `CONFIG_MTRR` and `CONFIG_X86_32`. |
+| 8.2 Trigger | An ordinary user can run the checker directly. Kbuild
+also invokes kernel-doc for in-tree C compilation with extra warnings
+enabled and passes `KDOCFLAGS` to it. [Build rule](/home/sasha/linux-
+cve/scripts/Makefile.build:170) · [KDOCFLAGS
+documentation](/home/sasha/linux-
+cve/Documentation/kbuild/kbuild.rst:180) |
+| 8.3 Severity | **LOW.** On the local file, `-none` exits 0 and prints
+four distinct diagnostics, each twice. With `-Werror`, the checker exits
+3. The patched file produces no diagnostics and exits 0 in both modes. |
+| 8.4 Trade-off | The benefit is narrow and reproducible: readable
+parameter documentation and a passing strict check. One comment hunk
+delivers it with negligible regression risk. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** independently reported warnings,
+locally reproduced rendering and strict-check failures, verified
+corrected output, exact preimage, and clean application. **Against:**
+low severity and limited audience. A full kernel build and distribution-
+wide incidence are unverified. Neither is needed to establish the parser
+defect. |
+| 9.2 Stable criteria | **1. PASS** — verified with the local parser and
+renderer. **2. PASS** — two authors reported the warnings, and the
+generated parameter entries are defective. **3. FAIL** — low severity
+under the crash, security, corruption, or deadlock criterion. **4.
+PASS** — one comment, +4/−5. **5. PASS** — no feature or API change.
+**6. PASS** — exact patch applies to v7.3.6. |
+| 9.3 Exception | The requested **documentation-fix exception** applies.
+The local stable rules exclude trivial edits without user benefit. Here
+the corrected output and strict-check result demonstrate a concrete
+benefit. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 Decision | Backport the patch as written to this checkout. |
+
+### Verification
+
+- **Phase 1.** A path-limited subject search identified
+  `c8beda268a6b21910d1325584ce1d45bce4f22f0`. Its Git message confirmed
+  the subject, diagnostic text, editor’s note, and trailers.
+- **Phase 2.** `git show --numstat`, a preimage-to-postimage diff, and
+  numbered source inspection established the scope. Kernel-doc `-none`,
+  `-none -Werror`, and `-rst -function amd_set_mtrr` were run against
+  the checkout and candidate blob.
+- **Phase 3.** Line-limited blame, the introducing diff, tagged ancestry
+  checks, path-limited file and author histories, `MAINTAINERS`, and
+  blob IDs established origin, authorship context, and prerequisites.
+- **Phase 4.** Direct web retrieval failed. `b4 dig -c`, `-a`, `-w`, and
+  `-m` recovered the submission, revision information, recipients, and
+  thread. Public-inbox queries recovered the independent report and
+  earlier review. The stable subject query returned `404 No results
+  found`.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced the operations table, both indirect callers,
+  the setter’s hardware operations, and the sibling notation.
+- **Phase 6.** The Makefile version, exact tag, `HEAD` blob, path
+  history, parser reproduction, and `git apply --check` verified local
+  applicability. The checkout was left untouched.
+- **Phase 7.** The x86 and MTRR Makefiles, legacy backend selection,
+  maintainer entry, and last 20 subsystem commits established scope and
+  activity.
+- **Phase 8.** The Kbuild recipe, `KDOCFLAGS` documentation, checker
+  exit statuses, and rendered parameter sections established the trigger
+  and severity. No full kernel build was run.
+- **Phase 9.** The local stable rules and the requested documentation
+  exception were checked against the measured effect. Initial sandbox
+  commands failed because `/tmp` had exhausted its inodes. The
+  repository checks succeeded on retry, with the patched file tested in
+  memory.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/mvm/sta.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ arch/x86/kernel/cpu/mtrr/amd.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/sta.c b/drivers/net/wireless/intel/iwlwifi/mvm/sta.c
-index 2d0811be73462..a66128a62546b 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/sta.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/sta.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
- /*
-- * Copyright (C) 2012-2015, 2018-2025 Intel Corporation
-+ * Copyright (C) 2012-2015, 2018-2026 Intel Corporation
-  * Copyright (C) 2013-2015 Intel Mobile Communications GmbH
-  * Copyright (C) 2016-2017 Intel Deutschland GmbH
+diff --git a/arch/x86/kernel/cpu/mtrr/amd.c b/arch/x86/kernel/cpu/mtrr/amd.c
+index a73715d6f05c1..9e440e30c1796 100644
+--- a/arch/x86/kernel/cpu/mtrr/amd.c
++++ b/arch/x86/kernel/cpu/mtrr/amd.c
+@@ -51,11 +51,10 @@ amd_get_mtrr(unsigned int reg, unsigned long *base,
+ 
+ /**
+  * amd_set_mtrr - Set variable MTRR register on the local CPU.
+- *
+- * @reg The register to set.
+- * @base The base address of the region.
+- * @size The size of the region. If this is 0 the region is disabled.
+- * @type The type of the region.
++ * @reg: The register to set.
++ * @base: The base address of the region.
++ * @size: The size of the region. If this is 0 the region is disabled.
++ * @type: The type of the region.
+  *
+  * Returns nothing.
   */
-@@ -2792,7 +2792,11 @@ static int iwl_mvm_fw_baid_op_sta(struct iwl_mvm *mvm,
- 		if (WARN_ON(start && iwl_mvm_has_new_rx_api(mvm) &&
- 			    !(status & IWL_ADD_STA_BAID_VALID_MASK)))
- 			return -EINVAL;
--		return u32_get_bits(status, IWL_ADD_STA_BAID_MASK);
-+		ret = u32_get_bits(status, IWL_ADD_STA_BAID_MASK);
-+		if (IWL_FW_CHECK(mvm, start && ret >= ARRAY_SIZE(mvm->baid_map),
-+				 "invalid BAID %d from FW\n", ret))
-+			return -EINVAL;
-+		return ret;
- 	case ADD_STA_IMMEDIATE_BA_FAILURE:
- 		IWL_WARN(mvm, "RX BA Session refused by fw\n");
- 		return -ENOSPC;
 -- 
 2.53.0
 
