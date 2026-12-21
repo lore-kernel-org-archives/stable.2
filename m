@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875389;
-	b=I63Q9Nrfvxk4qlTxAnRs3OLdkMPMgsV4FY57dA29IehpRRkJg8LyQtS2t/sxVni0IjSO
-	 aoI36Ci1K9JVnngIy7B9BoEa8jROUbp+DlQaXerVKaY4TkCOOx+KJllq9i88VTwS+i95K
-	 32JB8RAwCQp3KREElnWdSzp1QzAXZHyJRTiEPbWH2SFcwOmTscjqYlnULZp7Ij/XGCrFz
-	 vdzN3Lsj68MO1GcTUb6cvF7lSXLALb3rWC/gsen8WiLXLCkMU234a06nCvSwTUVK5+pKs
-	 Ob7MsqImsMIBFO2Hi7jXALLdwmkjgUgMBIg12N0VwMCTMstLTv+SiJFyU/NSjOW9udg==
+	t=1797875394;
+	b=G9sdi7rzUkCAZgn8QGvrYPn9l0WriVit0iPONJoAxETblKn/BGWG0n6eZJbVu5HPli0+
+	 Ta/KUS3jBsUB9B88SS1lrm4uFBkScEIMyFlqJgqxWLeui0D8p+eTcQ0Q/ldO1z9Ch8iKu
+	 aqxfD3G3BaApZEcNzDqq5i6jjKvTdE3D0lU1jVtL37IbSCXELhdfaoNnz6AB43ZUBjzSp
+	 lcSAq/9m1juaLUMGsMsn9b5seeBt/9Lwaf52QbHEGxG5fb9+TGtSXaVAKugOfbFP0L4dN
+	 mnxBR/r0gR47OftEQHNeSG+tJriYEZ5LDSsuSuBSwaf4kFXaNU3tAu7F8/iFKNQF5Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875394;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=E01XJZG3uRf/ny8HIZNzCCMYd92dRXqg1Qz0rYhHqMs=;
-	b=2v5NIyUs34Edla216rfhBA15VCQm+hdHNk91sgRZFVkmYRVBRS8HHerYBM1qb1ugqIGp
-	 pzkWON0asIQVqk/aiD7aFkN27oM0GPh5uk1kWBotSg8F6VxWDmeCVPZoxtpVJurNVo0vL
-	 3EKHHRKlpXh/LJkS9mG8CJp7B8kK4sjZH0ufxYVyo9T1xGwa3ACoxjBNsE0PSR0Hc8eMH
-	 zH49U6DhdHsyLkGv4sQYKabEN8Ly4D8LSu/m0cl17cQLvYlnJODEz0MHIge9JQ+bDoPRj
-	 aybb1oN93V5ogmWQb370QI9kRx2G7Pa/0v3tW42Tn3NqqaOzIY90MFwkS0e06v6EbrQ==
+	bh=wD0FzggB0NcSGwBgn+yHzxTx5dJMwIlTMmWS6KjleLY=;
+	b=wkIXNuv7wW5yI6BeMP53yjjIA20JMTAahMkrkrDeE2oPTdvpPQQZl44RZMLCpgHUmOIY
+	 nxhA+9bsxBFCSnVrHkj4bDWB6JfZ7VEv8aXX17Or2oU9JuCEfRhOLPKWhlQLIdcZRM0pY
+	 dK/wPsT2sJfQ9fXJ45jWozxXShcE8T9dpYGQ5jvR70fS8spimcP4TVKKrgWt0WL8RvDNf
+	 k8DWxZ36b5bgcSGLbd9kapAZpqRVz0lsRHoTm64pSUlbctM3+qJCOt0uokP7PJmHwzttO
+	 zjpoD0/p0G+TXQ9qKx5eNjZ8q27fS8ab5tpv+WuLrbZmhQu1dHVoHqmjfejvoqzAZWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoosgQZ8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCIrooJI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9846261AA338;
-	Mon, 21 Dec 2026 17:49:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF092608EBC3;
+	Mon, 21 Dec 2026 17:49:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LoosgQZ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C12FB1F000D9;
-	Mon, 21 Dec 2026 17:49:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCIrooJI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3BF1F000D9;
+	Mon, 21 Dec 2026 17:49:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875389;
-	bh=E01XJZG3uRf/ny8HIZNzCCMYd92dRXqg1Qz0rYhHqMs=;
+	s=k20260515; t=1797875394;
+	bh=wD0FzggB0NcSGwBgn+yHzxTx5dJMwIlTMmWS6KjleLY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LoosgQZ8KuHdpjYkG5HBcdbkYALN2FPpDI690u1AGpROiaTXYAfXHMR0ksEEOJ0Zm
-	 ah8/QXmqwR+hJ6R/E3gGuySULVrZQQNDTFkJx21oacJf6hx7N+isC0a3GiwXRWGtfx
-	 uUgp7cB6ebWurDjnQh79nsZ/q/8zXpcnPF9GG2iFDqoCXDNelaIrvmgA9JbFPKIX1D
-	 HCaKD8zb8KiDPMh5tanW+HwpNLd+y0KmGFr1UFh5XN4XVxg++eahgemAwhDMlszI4y
-	 CcOJZtanKtLGi8DKm3EpAkCRTAkUiZrRAoaK1oJUI7Z2ox2DUCIuuT0sRvNg0lEMSD
-	 ztiw2o0favlFA==
+	b=lCIrooJIrl8lZPH0HDBv4TG2v7mDiH84uo9kVBKraPjQqBDUEoCXba47ASk7FwXwJ
+	 fN9JQtMxe1qU2XekS7ZbYIeQrgTUfMCKsHVYb03aPJopB0hJrYLIvgzMjM2R9XSS1p
+	 yH48WtDcwWPaaGKZTefMJjvZG67NgDkQUvaZ/XPpmz8myh8JmG0WCqjvWWGmMw8Ozy
+	 Kkzq7UrxqPoW8GhI6K7pCLkXA15bLUtsaTnB1TOfvjZ3qbld5oQhUoS07THm+/yrl3
+	 ri9epYSU0iw2V1Am7Mj4xSxjAA6400TL8mcZYJmsLAFP6VoHnaNPbNnHZC0N+4s9Kr
+	 gxpfofQcFwYtA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Adi Prasan <itsadi2409@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>,
 	Sasha Levin <sashal@kernel.org>,
+	alex.aring@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wpan@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ABI: sysfs-bus-usb: use literal block for console commands
-Date: Mon, 21 Dec 2026 12:08:28 -0500
-Message-ID: <20261221171316.1184659-1193-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net: mac802154: fix race between slave_close() and in-flight async tx
+Date: Mon, 21 Dec 2026 12:08:30 -0500
+Message-ID: <20261221171316.1184659-1195-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,266 +76,393 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Adi Prasan <itsadi2409@gmail.com>
 
-[ Upstream commit 7b3bac2d0e530255f57eefc939450e8919f61421 ]
+[ Upstream commit 8f382e9fe920d612e1159b8309d14be3a675bce7 ]
 
-Use a literal block for console I/O so that the lines aren't merged
-together in the produced output.
+netif_stop_queue() prevents new packets from being sent to the driver,
+but it does not wait for a transmission that is already in progress.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260923024946.842697-1-rdunlap@infradead.org>
+drv_xmit_async() can still be running on another CPU when
+mac802154_slave_close() calls drv_stop(). Stopping the queue only
+prevents new transmissions; it does not synchronize with an already
+running tx operation.
+
+This was checked against mac802154_hwsim as well. hwsim_hw_xmit() is
+synchronous, while hwsim_hw_stop() only sets a flag, so there is no
+pending work or locking in the driver that needs to be synchronized.
+
+The race is in the core between stopping the queue and an in-flight
+tx operation. The fix therefore belongs in the common mac802154 code,
+using the same handling already used by ieee802154_suspend(): hold and
+synchronize the queue around ieee802154_stop_device().
+
+Signed-off-by: Adi Prasan <itsadi2409@gmail.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://lore.kernel.org/20261002144827.3479-1-itsadi2409@gmail.com
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7b3bac2d0e53` to the **local v7.3.6 tree**. I reproduced a
-defect that matters to someone using the guide. The current HTML puts
-the `remove_id` command inside a prose paragraph and renders its shell
-quotes as `“046d c315”`. Copying those characters into a shell produces
-input that the USB attribute rejects. With the patch, the command
-renders on its own line with the correct ASCII quotes. The patch applies
-cleanly, and both versions passed a focused Sphinx build with warnings
-treated as errors.
+The 7.3.6 tree still closes a mac802154 interface without waiting for an
+in-flight transmit. This patch closes that race the same way suspend
+already does, and it belongs in this tree.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `ABI: sysfs-bus-usb`. Action `use`. The
-  stated intent is to preserve the console example as a distinct block
-  in the generated documentation.
-- **1.2 Record:** The complete commit trailers are `Signed-off-by: Randy
-  Dunlap <rdunlap@infradead.org>`, `Signed-off-by: Jonathan Corbet
-  <corbet@lwn.net>`, and `Message-ID:
-  <20260923024946.842697-1-rdunlap@infradead.org>`. There are no
-  reporter, tester, reviewer, acknowledgement, `Fixes`, `Link`, or
-  stable trailers.
-- **1.3 Record:** The author describes console lines merging into the
-  surrounding text during rendering. The message gives no affected
-  version, crash, or separate user report. [Original
-  submission](https://lore.kernel.org/linux-
-  doc/20260923024946.842697-1-rdunlap@infradead.org/)
-- **1.4 Record:** The formatting fix is explicit. The before-and-after
-  render also revealed a practical consequence absent from the message.
-  Literal markup preserves the shell’s quotation marks.
+**Step 1.1.** Record: [net: mac802154] [fix] [race between
+`slave_close()` and an in-flight asynchronous transmit].
 
-### Phase 2 — Diff analysis
+**Step 1.2.** Tags in the committed patch:
+- Reviewed-by: Miquel Raynal `<miquel.raynal@bootlin.com>` (mac802154
+  maintainer)
+- Link:
+  https://lore.kernel.org/20261002144827.3479-1-itsadi2409@gmail.com
+- Signed-off-by: Adi Prasan `<itsadi2409@gmail.com>`
+- Signed-off-by: Stefan Schmidt `<stefan@datenfreihafen.org>` (wpan
+  maintainer, applied it)
+- No Fixes: tag and no Cc: stable (expected for this review)
+- No Reported-by on the committed message
 
-- **2.1 Record:** One file, one hunk, two insertions and one deletion.
-  No function changes. [USB ABI entry](/home/sasha/linux-
-  cve/Documentation/ABI/testing/sysfs-bus-usb:76)
-- **2.2 Record:** The hunk changes `For example:` to `For example::` and
-  inserts a blank line. The command itself is identical. In the original
-  HTML it belongs to a `<p>` containing the preceding prose. In the
-  patched HTML it occupies its own `<pre>`. The paragraph following the
-  example renders separately in both builds.
-- **2.3 Record:** The defect is in reStructuredText markup. The leading
-  `#` is a valid quotation character for an unindented literal block,
-  which explains why the patch works with the existing indentation.
-  [Docutils specification](https://docutils.sourceforge.io/docs/ref/rst/
-  restructuredtext.html#quoted-literal-blocks)
-- **2.4 Record:** The rendered result verifies the fix directly. The
-  hunk changes only the example’s presentation and has no kernel
-  execution path.
+The v1 mail in the same thread did carry `Reported-by:
+syzbot+adb0bf16414b8bb2d799@syzkaller.appspotmail.com` and a Closes:
+link. v2 dropped those lines when the commit text was rewritten.
 
-### Phase 3 — Git history
+**Step 1.3.** Record: `netif_stop_queue()` only blocks new sends.
+`drv_xmit_async()` can still be running, or the async operation it
+started can still be in flight, when `mac802154_slave_close()` calls
+`drv_stop()` through `ieee802154_stop_device()`. Symptom described in
+v1, and reproduced by syzbot: `WARN_ON(current_phy->suspended)` in
+`hwsim_hw_xmit()` from `packet_sendmsg`. On real hardware the same
+window lets a transmit continue after `->stop()` has shut the
+transceiver down. The author places the fix in common mac802154 code,
+matching `ieee802154_suspend()`. hwsim itself needs no extra locking:
+`hwsim_hw_xmit()` completes before it returns, and `hwsim_hw_stop()`
+only sets a flag. No kernel version is named in the message.
 
-- **3.1 Record:** `git blame` traces the example to CHENG Renquan’s
-  `0c7a2b72746a`, present by v2.6.33-rc1. The rendering defect has a
-  distinct origin. At `50865d041eead`, present by v5.10-rc2, the ABI
-  guide enabled reStructuredText source parsing. Running the historical
-  generator on that commit and its parent showed the command changing
-  from a literal block to a paragraph.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Both commits
-  identified from source history are ancestors of local `HEAD`.
-- **3.3 Record:** `34433332841d` fixed the neighboring `new_id`
-  examples. The latest local change to this file, `62481c924443`,
-  corrected punctuation in a different entry. Neither changed the
-  `remove_id` example.
-- **3.4 Record:** `MAINTAINERS` lists Randy Dunlap as a general
-  documentation reviewer and Jonathan Corbet as documentation
-  maintainer. The general entry excludes `Documentation/ABI/`. Dunlap’s
-  path-limited history independently shows related ABI fixes for PCI,
-  Aspeed UART routing, and other interfaces. [Maintainer
-  entries](/home/sasha/linux-cve/MAINTAINERS:7793)
-- **3.5 Record:** The patch is standalone. The local file matches its
-  parent blob exactly, and the existing local renderer recognizes the
-  markup.
+**Step 1.4.** Record: This is an explicit race fix, not a cleanup
+disguised as one.
 
-### Phase 4 — Mailing list
+## Phase 2: Diff analysis
 
-- **4.1 Record:** `b4 dig` found one revision, v1. Its posted hunk
-  matches the commit. The retrieved thread contains the submission and
-  Corbet’s acceptance reply, with no objection, requested revision, or
-  stable nomination. [Submission](https://lore.kernel.org/linux-
-  doc/20260923024946.842697-1-rdunlap@infradead.org/) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  doc/87pky02exk.fsf@trenco.lwn.net/)
-- **4.2 Record:** The original mail went to `linux-kernel` and copied
-  Greg Kroah-Hartman, `linux-usb`, Jonathan Corbet, Shuah Khan, `linux-
-  doc`, and Dunlap. Corbet replied. The thread establishes receipt or
-  inclusion for the others, with no review endorsement from them
-  recorded.
-- **4.3 Record:** The submission links no bug report, and the retrieved
-  thread contains none. The number of users who encountered the problem
-  is unverified.
-- **4.4 Record:** The submission was a single `[PATCH]`. The archive
-  also returned Dunlap’s separate Aspeed UART formatting patch. The USB
-  change has no dependency on it.
-- **4.5 Record:** Stable archive searches for the exact subject and for
-  the `remove_id` literal-block issue both returned “No results found.”
+**Step 2.1.** Record: `net/mac802154/iface.c` only, +5/−1. Function:
+`mac802154_slave_close()`. Single-file surgical change.
 
-### Phase 5 — Code semantics
+**Step 2.2.** Record: Before, the last open interface did
+`ieee802154_stop_device(local)` immediately after `netif_stop_queue()`.
+After, that path does `ieee802154_sync_and_hold_queue()`,
+`synchronize_net()`, `ieee802154_stop_device()`, then
+`ieee802154_release_queue()`. This is the normal `ndo_stop` path, and
+only when `open_count` drops to zero (the only time the PHY is stopped).
 
-- **5.1 Record:** No functions were added or modified.
-- **5.2 Record:** There are no changed kernel callers. The consumer of
-  the edited text is the admin guide’s `kernel-abi:: testing` directive.
-  [Guide source](/home/sasha/linux-cve/Documentation/admin-guide/abi-
-  testing.rst:21)
-- **5.3 Record:** During a docs build, `KernelCmd.run()` obtains the ABI
-  parser’s generated text and passes it to Sphinx for nested parsing.
-  [Directive implementation](/home/sasha/linux-
-  cve/Documentation/sphinx/kernel_abi.py:99)
-- **5.4 Record:** A reader can encounter the defect simply by opening
-  the generated guide. A shell preserves the typographic quote bytes
-  when copying the original example. The existing `remove_id_store()`
-  requires two hexadecimal conversions and returns `-EINVAL` when fewer
-  succeed. I verified the shell bytes and the kernel parsing condition
-  without writing to a live device. [USB handler](/home/sasha/linux-
-  cve/drivers/usb/core/driver.c:160) · [Hexadecimal
-  conversion](/home/sasha/linux-cve/lib/vsprintf.c:3674)
-- **5.5 Record:** The three nearby `new_id` examples already use literal
-  blocks for shell commands or output. [Neighboring
-  examples](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-bus-
-  usb:46)
+**Step 2.3.** Record: Synchronization race.
+`ieee802154_sync_and_hold_queue()` holds the queue,
+`netif_tx_disable()`s every interface (that takes the TX lock, so an in-
+progress `ndo_start_xmit` finishes), and `wait_event()`s until
+`ongoing_txs` is zero. `synchronize_net()` then waits for RCU packet
+processing. `ieee802154_stop_device()` flushes the sync-TX workqueue,
+cancels the IFS timer, and calls `drv_stop()`. The final
+`ieee802154_release_queue()` drops the extra hold so the next open is
+not stuck with `hold_txs > 0`. Suspend already does the same
+hold/sync/stop sequence and releases the queue on resume.
 
-### Phase 6 — Local applicability
+**Step 2.4.** Record: The change is the existing suspend sequence plus
+the release that close needs because there is no resume. It does not
+change APIs or data structures. `ndo_stop` may sleep, and `wait_event` /
+`synchronize_net` match that. A driver that never completes a TX can now
+stall `ifdown` the same way suspend already can. `dev_deactivate_many()`
+has already swapped in `noop_qdisc` before `ndo_stop`, so the
+`netif_wake_queue()` inside `ieee802154_release_queue()` does not start
+a new transmit. These devices do not set `NETIF_F_LLTX`
+(`ieee802154_if_setup()` only sets `IFF_NOARP | IFF_BROADCAST`), so the
+TX lock really does cover `ndo_start_xmit`.
 
-- **6.1 Record:** `HEAD` is `1a0388846138`, tagged **v7.3.6**. The
-  Makefile agrees. The affected source is present at lines 86–87, and
-  the local build reproduced the defect. [Affected
-  lines](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-bus-
-  usb:86)
-- **6.2 Record:** `git apply --check --verbose` succeeded. The candidate
-  parent, local `HEAD`, and working file all have blob ID
-  `baf4bf6d32ee37fee8f0cb7522ae08fc27a47895`. No backport adjustment is
-  needed.
-- **6.3 Record:** The local file history contains the neighboring
-  `new_id` correction. Inspection and rendering confirm that this
-  `remove_id` defect persists.
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1.** Record: In v7.3.6, `mac802154_slave_close()`’s stop call
+comes from `c4227c8a6246b` (2015-06-24, “mac802154: util: add
+stop_device utility function”). The surrounding close path dates to
+`19ec690a431d8` (2014). The helpers come from `f0feb34904735` and
+`ddd9ee7cda122` (both 2022-06-10). All three are ancestors of v7.3.6.
 
-- **7.1 Record:** **PERIPHERAL** for this change. Its scope is one
-  example in the generated USB sysfs ABI reference.
-- **7.2 Record:** The last 20 commits under `Documentation/ABI/testing`
-  show ongoing activity across several subsystems. File-specific blame
-  shows that this particular example retained its original markup.
+**Step 3.2.** Record: No Fixes: tag. Not applicable. The missing
+synchronization has been in `slave_close()` since the stop-device helper
+was added.
 
-### Phase 8 — Impact and risk
+**Step 3.3.** Record: On this branch, after v7.3.6,
+`net/mac802154/iface.c` also has an ioctl-callback cleanup and a typo
+fix. Neither is a prerequisite. The upstream commit `8f382e9fe920` is in
+`origin/master` (Linux 7.4, 2026-12-20) and is not an ancestor of
+v7.3.6. Later mac802154 commits on `origin/master` (`b2c0ed45f1eab`,
+`f89a03c1e1db4`, and others) touch other bugs. None edits this close
+sequence or reverts it. The patch is standalone, not “patch X/Y”.
 
-- **8.1 Record:** The affected population is readers of the generated
-  USB ABI documentation, particularly administrators who copy the
-  example.
-- **8.2 Record:** Ordinary HTML rendering triggers the presentation
-  defect. Reading it requires no privilege or USB hardware. The
-  malformed-input consequence arises when someone uses the rendered
-  quotation marks in a shell.
-- **8.3 Record:** **LOW** severity. The example loses its visual
-  boundary, and copying it can produce a rejected sysfs write. The
-  evidence establishes no crash, corruption, or security impact.
-- **8.4 Record:** The benefit is modest and verified. Regression risk is
-  very low because a single documentation hunk fixes the command, and
-  the focused render confirms the following paragraph stays intact.
+**Step 3.4.** Record: Adi Prasan has this one mac802154 commit. Miquel
+Raynal reviewed it; Stefan Schmidt applied it to wpan.git.
 
-### Phase 9 — Stable rules and decision
+**Step 3.5.** Record: No prerequisite commit.
+`ieee802154_sync_and_hold_queue()`, `synchronize_net()`,
+`ieee802154_stop_device()`, and `ieee802154_release_queue()` are all in
+v7.3.6 and already used by `ieee802154_suspend()` /
+`ieee802154_resume()`. The upstream diff and the candidate diff are
+identical.
 
-- **9.1 Record:** Evidence for backporting includes a reproducible
-  reader-facing defect, corrected shell syntax, a matching local
-  preimage, a clean applicability check, and a successful rendering
-  test. The evidence against is limited impact and low severity. User
-  incidence is unknown.
+## Phase 4: Mailing list
 
-**9.2 Record:**
+**Step 4.1.** Record: `b4 dig` found the series.
+- v1 (2026-09-20): “mac802154: synchronize pending transmissions before
+  stopping the hardware” —
+  https://patch.msgid.link/20260920170655.608419-1-itsadi2409@gmail.com
+- v2 (2026-10-02), the applied patch:
+  https://patch.msgid.link/20261002144827.3479-1-itsadi2409@gmail.com
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Before-and-after Sphinx builds
-verified the HTML structure and exact quote characters. |
-| Fixes a real user-facing bug | PASS | The published example merges
-into prose and acquires invalid shell quotation marks. |
-| Fixes a serious failure | FAIL | The demonstrated consequence is a
-rejected example command. |
-| Small and contained | PASS | One documentation file, one hunk,
-`+2/−1`. |
-| No new features or APIs | PASS | Only reStructuredText markup changes.
-|
-| Applies to the local tree | PASS | Exact preimage match and successful
-`git apply --check`. |
+v1 cited syzbot `WARN_ON` at `mac802154_hwsim.c:266` from
+`packet_sendmsg` → `__netdev_start_xmit` → `ieee802154_subif_start_xmit`
+→ `drv_xmit_async`. Miquel Raynal asked for a real name, called the
+comment AI-generated and asked to drop it, and said hwsim is a test
+double so a hwsim-only fix might be enough. v2 dropped the comment,
+explained why the race is in the core, and kept the same five-line
+change. Miquel replied `Reviewed-by`. Stefan Schmidt applied it to
+wpan.git on 2026-11-26 (`8f382e9fe920`). No NAK on v2. Nobody added Cc:
+stable in the thread.
 
-- **9.3 Record:** The requested documentation-fix exception applies. The
-  local stable rules exclude trivial edits without user benefit.
-  Preserving a usable shell command supplies a concrete benefit here.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:11)
-- **9.4 Record:** For v7.3.6, the demonstrated correction and very low
-  regression risk justify the backport.
+**Step 4.2.** Record: Recipients were Miquel Raynal, Alexander Aring,
+Stefan Schmidt, `linux-wpan@vger.kernel.org`, and `linux-
+kernel@vger.kernel.org`.
 
-### Verification
+**Step 4.3.** Record: The bug report is the v1 syzbot mail. The live
+syzkaller page and lore web pages returned 403, so the report body is
+taken from the saved mbox, not from the website. One syzbot report, a
+WARN_ON, reached from `packet_sendmsg`. No separate user bugzilla report
+is in the thread.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the commit by subject in path-limited Git history. `git
-show` verified the author, committer, message, and complete trailers. |
-| 2 | Inspected the full patch, file inventory, and `--numstat`.
-Compared Sphinx doctrees and HTML before and after. Checked the quoted-
-literal-block rule against the Docutils specification. |
-| 3 | Ran line-range blame, path-limited file and author logs, targeted
-`git show`, and ancestry checks. Ran the historical ABI generator on
-both sides of `50865d041eead` and verified the resulting node types. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes. Its patch-ID
-search returned a server error, but author/subject lookup recovered the
-thread. Compared the mailed hunk with Git and read both messages. Direct
-web fetches failed, so I used the archive’s mbox search endpoint to
-verify the related submission and both stable-search results. |
-| 5 | Traced the guide directive, ABI parser, and Sphinx nested parse in
-source. Checked neighboring examples, shell output bytes,
-`remove_id_store()`, and the kernel hexadecimal scanner. |
-| 6 | Checked the exact tag, `HEAD`, Makefile, blob hashes, file status,
-recent path history, and patch applicability. The working file was
-clean. |
-| 7 | Read the documentation and USB maintainer entries and inspected
-the last 20 commits to the testing ABI directory. |
-| 8 | Built the affected guide with Sphinx 9.2.0 and Docutils 0.23. The
-initial isolated build lacked reference targets. After including the
-companion ABI file index and the tree’s quote setting, both `sphinx-
-build -W` runs exited successfully with zero warnings. Inspected the
-resulting paragraph, literal block, and following prose. |
-| 9 | Checked the local stable rules against the diff, applicability
-result, and rendering evidence. The test covered the relevant guide
-pages. A full manual build, live USB write, and field incidence were
-unverified and did not drive the decision. |
+**Step 4.4.** Record: Single patch, two revisions. v2 is what was
+applied. No companion patches are required.
+
+**Step 4.5.** Record: lore.kernel.org/stable returned 403. No stable
+discussion was retrieved. UNVERIFIED whether anyone already asked for
+this on stable.
+
+## Phase 5: Code paths
+
+**Step 5.1.** Record: `mac802154_slave_close()` is the only function the
+diff changes. It calls `ieee802154_sync_and_hold_queue()`,
+`synchronize_net()`, `ieee802154_stop_device()`,
+`ieee802154_release_queue()`.
+
+**Step 5.2.** Record: `mac802154_slave_close` is `ndo_stop` for both
+`mac802154_wpan_ops` and `mac802154_monitor_ops` (`iface.c`).
+`__dev_close_many()` clears `__LINK_STATE_START`, calls
+`dev_deactivate_many()` (waits until the qdisc is not running), then
+`ndo_stop`. Trigger is `ip link set down`, interface removal, and
+`ieee802154_unregister_hw()` → `ieee802154_remove_interfaces()`.
+
+**Step 5.3.** Record: `ieee802154_tx()` does `ieee802154_hold_queue()`,
+increments `ongoing_txs`, and for async drivers calls `drv_xmit_async()`
+and returns. Completion is `ieee802154_xmit_complete()` /
+`ieee802154_xmit_error()`, which release the queue and decrement
+`ongoing_txs`. `ieee802154_stop_device()` only flushes the sync
+workqueue and cancels the IFS timer; it does not wait for async TX. That
+is why suspend already calls `ieee802154_sync_and_hold_queue()` first,
+and close did not.
+
+Concrete drivers in this tree:
+- `at86rf230_xmit()` stores `tx_skb` and starts an SPI async state
+  machine, then returns 0. `at86rf230_stop()` forces
+  `STATE_FORCE_TRX_OFF`, disables the IRQ, and sleeps the chip, with no
+  wait for that chain.
+- `atusb_xmit()` submits a USB control URB and returns.
+- `ca8210_xmit_async()` sets `async_tx_pending` and returns.
+- `hwsim_hw_xmit()` warns if `suspended` is already set, then completes
+  synchronously. `hwsim_hw_stop()` sets the flag. v7.3.6 has that
+  `WARN_ON` at line 266.
+
+`at86rf230_remove()` calls `ieee802154_unregister_hw()` (which closes
+the netdev) and then `ieee802154_free_hw()`. A completion that runs
+after free uses the freed local/phy. Waiting for `ongoing_txs == 0`
+before `drv_stop()` returns makes that completion finish first.
+
+**Step 5.4.** Record: Reachable from userspace. `packet_sendmsg` is the
+syzbot path. `ifdown` / unregister is the close path. An unprivileged
+process cannot down the interface; this needs the usual netadmin
+capability. The race window is real: async xmit returns while the driver
+is still transmitting, and `dev_deactivate_many()` only waits for
+`ndo_start_xmit` to return, not for `ongoing_txs`.
+
+**Step 5.5.** Record: The same hole is what `ieee802154_suspend()`
+already closed. No sibling function in this tree still stops the device
+without that wait. `ieee802154_mlme_tx_locked()` already syncs the queue
+after an async MLME send.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: This checkout is 7.3.6. `Makefile` has `VERSION =
+7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6` is an ancestor of HEAD. v7.3.6’s
+`mac802154_slave_close()` still does the unsynchronized
+`ieee802154_stop_device()` call. v7.3.6’s suspend path already has the
+helper sequence. The bug has been in this tree since well before 7.3; it
+was not introduced after the branch point. Upstream `8f382e9fe920`
+(committed 2026-11-26, three days after 7.3.6 on 2026-11-23) is in
+`origin/master` and is not an ancestor of v7.3.6.
+
+**Step 6.2.** Record: Clean apply. The hunk context in v7.3.6 matches
+the patch, and the candidate diff is byte-identical to the upstream
+diff. No rework.
+
+**Step 6.3.** Record: `git log v7.3.6..HEAD -- net/mac802154/iface.c`
+shows no other fix for this race. Nothing in-tree already waits for
+async TX in `slave_close()`.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `net/mac802154`, IEEE 802.15.4 MAC. Criticality:
+IMPORTANT for 802.15.4 users (several in-tree radios share this core),
+not universal like TCP or the page allocator. Config-specific
+(`CONFIG_MAC802154` and a driver).
+
+**Step 7.2.** Record: The subsystem is mature. The close path is from
+2014/2015; queue flushing has existed since 2022. Recent history is
+small bugfixes, not a new subsystem.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver- and config-specific. Users of mac802154
+(at86rf230/231/233/212, atusb, ca8210, mrf24j40, mcr20a, hwsim, and
+others that use async xmit).
+
+**Step 8.2.** Record: Trigger is bringing the last interface down, or
+unregistering the PHY, while an async transmit is in flight. Common for
+`ip link set down` and module remove during traffic. Not an unprivileged
+trigger. Syzbot hit the hwsim WARN from `packet_sendmsg` racing with
+close.
+
+**Step 8.3.** Record: Failure mode is a kernel WARN on hwsim (syzbot)
+and, on async hardware, `->stop()` running while the driver’s TX is
+still using `tx_skb` and the bus. `at86rf230_remove()` then frees the
+hw. That is a use-after-free / hardware teardown race. Severity: HIGH.
+
+**Step 8.4.** Record: Benefit is high for that user population
+(crash/WARN and TX-after-stop on a normal admin path). Risk is low: five
+lines, same sequence suspend has used since 2022, maintainer reviewed,
+wpan maintainer applied, still present unchanged on Linux 7.4. Residual
+edge: if a driver arms the IFS timer (`ifs_handling == true`),
+`hrtimer_cancel()` inside `ieee802154_stop_device()` can skip the
+timer’s `ieee802154_release_queue()`. Suspend already has that behavior;
+most in-tree callers pass `ifs_handling = false` (`at86rf230`, hwsim,
+atusb).
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: real race; syzbot WARN; async drivers stop the radio
+and can free the hw while TX completion is still pending; fix matches
+the existing suspend path; tiny; helpers present in 7.3.6 since 2022;
+reviewed and applied by the subsystem maintainers; still upstream with
+no revert; clean context in this tree.
+
+Against: limited to 802.15.4; needs netadmin to trigger; v1 reviewer
+wondered if hwsim-only was enough (withdrawn by the v2 Reviewed-by);
+ifdown can wait if a driver never completes; IFS-timer hold leak is
+copied from suspend.
+
+Unresolved: stable-list discussion (lore 403) and the live syzkaller
+page (not fetched). Neither changes the code evidence.
+
+**Step 9.2.** Stable rules:
+1. Obviously correct and tested? PASS. Same sequence as suspend;
+   maintainer Reviewed-by; applied to wpan and present in Linux 7.4.
+   Syzbot reproduced the WARN that v1 targeted. No separate Tested-by on
+   v2.
+2. Fixes a real bug that affects users? PASS. Close/unregister vs in-
+   flight async TX, confirmed in v7.3.6 and in
+   at86rf230/atusb/ca8210/hwsim.
+3. Important? PASS. WARN plus TX-after-stop / completion-after-free on
+   interface teardown. HIGH, not a universal core crash.
+4. Small and contained? PASS. One function, +5/−1.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Context matches v7.3.6; required helpers
+   are already here.
+
+**Step 9.3.** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal bugfix.
+
+**Step 9.4.** Backport it to this 7.3.6 tree. The buggy close path is
+here, the helpers it uses have been here since 2022, and the patch is
+the suspend-path fix applied to the one caller that was missing it.
+
+Verification:
+- [Phase 1] Parsed the committed message: Reviewed-by Miquel Raynal,
+  Link to `20261002144827.3479-1`, SOB Adi Prasan and Stefan Schmidt. No
+  Fixes:, no Cc: stable, no Reported-by on the committed text.
+- [Phase 2] Diff is `net/mac802154/iface.c`, +5/−1 in
+  `mac802154_slave_close()`: hold queue, `synchronize_net()`,
+  `ieee802154_stop_device()`, `ieee802154_release_queue()`.
+- [Phase 2] Read `ieee802154_sync_and_hold_queue()`,
+  `ieee802154_sync_queue()`, `ieee802154_tx()`,
+  `ieee802154_stop_device()`, and `ieee802154_suspend()` in this tree.
+  Suspend already uses the same hold/`synchronize_net`/stop order.
+- [Phase 2] `ieee802154_if_setup()` sets `IFF_NOARP | IFF_BROADCAST` and
+  `tx_queue_len = 300`, not `NETIF_F_LLTX`.
+- [Phase 2] `__dev_close_many()` calls `dev_deactivate_many()` before
+  `ndo_stop`. `dev_deactivate_many()` installs `noop_qdisc` and waits
+  while `some_qdisc_is_busy()`.
+- [Phase 3] `git blame -L 298,325 v7.3.6 -- net/mac802154/iface.c`: stop
+  call is `c4227c8a6246b` (2015). Helpers `ddd9ee7cda122` and
+  `f0feb34904735` (2022) are ancestors of v7.3.6 (`merge-base --is-
+  ancestor` exit 0).
+- [Phase 3] Upstream `8f382e9fe920` is an ancestor of `origin/master`
+  and not of v7.3.6 or HEAD. `git diff` of the two patch bodies is
+  empty.
+- [Phase 3] `git log v7.3.6..HEAD -- net/mac802154/iface.c`: no other
+  fix of this race. `git log 8f382e9..origin/master -- net/mac802154`
+  shows later unrelated fixes, not a revert.
+- [Phase 4] `b4 dig -c e1bf584333af6` and `-a` / `-w`: v1 then v2; v2 is
+  the applied patch; recipients include Miquel Raynal, Alexander Aring,
+  Stefan Schmidt, linux-wpan. Mbox shows Miquel’s v1 comments and v2
+  Reviewed-by, and Stefan’s “Applied to wpan/wpan.git”.
+- [Phase 4] v1 mbox quotes the syzbot WARN at `hwsim_hw_xmit` from
+  `packet_sendmsg`.
+- [Phase 4] UNVERIFIED: lore and lore/stable HTTP returned 403, so the
+  website thread and any stable-list mail were not read. The mbox from
+  `b4 dig -m` was read instead.
+- [Phase 5] `ndo_stop` for wpan and monitor is `mac802154_slave_close`.
+  `at86rf230_xmit()` returns after `spi` async setup; `at86rf230_stop()`
+  forces TRX_OFF, `disable_irq`, and sleep. `at86rf230_remove()`
+  unregisters and frees the hw. v7.3.6 hwsim still has
+  `WARN_ON(current_phy->suspended)` at line 266.
+- [Phase 6] `Makefile` is 7.3.6. `git describe HEAD` is
+  `v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6:net/mac802154/iface.c` still
+  calls `ieee802154_stop_device()` with no queue sync. v7.3.6
+  `ieee802154_suspend()` already has the helper sequence.
+- [Phase 8] Failure mode is a WARN on hwsim and stop/free racing an
+  async TX completion on real radios. Severity HIGH. Trigger is
+  interface down or driver unregister during TX.
 
 **YES**
 
- Documentation/ABI/testing/sysfs-bus-usb | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/mac802154/iface.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-usb b/Documentation/ABI/testing/sysfs-bus-usb
-index baf4bf6d32ee3..5213117fd957e 100644
---- a/Documentation/ABI/testing/sysfs-bus-usb
-+++ b/Documentation/ABI/testing/sysfs-bus-usb
-@@ -83,7 +83,8 @@ Description:
- 		idVendor idProduct.	After successfully
- 		removing an ID, the driver will no longer support the
- 		device.  This is useful to ensure auto probing won't
--		match the driver to the device.  For example:
-+		match the driver to the device.  For example::
-+
- 		# echo "046d c315" > /sys/bus/usb/drivers/foo/remove_id
+diff --git a/net/mac802154/iface.c b/net/mac802154/iface.c
+index bdd0e8753b0ff..1db2308a37e4f 100644
+--- a/net/mac802154/iface.c
++++ b/net/mac802154/iface.c
+@@ -313,8 +313,12 @@ static int mac802154_slave_close(struct net_device *dev)
  
- 		Reading from this file will list the dynamically added
+ 	clear_bit(SDATA_STATE_RUNNING, &sdata->state);
+ 
+-	if (!local->open_count)
++	if (!local->open_count) {
++		ieee802154_sync_and_hold_queue(local);
++		synchronize_net();
+ 		ieee802154_stop_device(local);
++		ieee802154_release_queue(local);
++	}
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
