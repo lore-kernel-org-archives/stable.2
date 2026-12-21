@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874226;
-	b=mahfOqM3qxU6zppaArRiPaNvwF8t9gdl/p66qLn0RO2LWZyMH67uH8savO2PU0jmdXgj
-	 O0CoX32YEr3ikKOnCgQuuJ2ZsHyVv9sPRkNiNUyLttpGJ1LAtYEbNLlgNAirCPA6ZlPCk
-	 D1d9YJc9sjVl8FmoVUFqgULXplel+hSZDwFDjK9XfESgM8cwzhXsBHL5YxCQ39kIH555S
-	 Y3CEuNmHinvyIkvntBzu/kC/ICkopjGYncGuAlw9Mn3I1FBhO4UiT34JjkhcMx4YPqEh9
-	 n172RbNF3guFaZBW1iGMq5da6VrO9IegHWUFIVUDDrzoyNk6LQy72ssE2nKVvfXzekA==
+	t=1797874232;
+	b=vj2sKFP5CQYWtkIJ6vxUAqEpo2EsVdifLBrpaV4PfNtYRiDW8dyt7snmIJqpQB4a2iDB
+	 9TXtiibcxiK1E86DEjOzWZB6zZL7hovNx66E6ap7mx1jTe5yNkQydrQEb38KY5+JWVMot
+	 Es3rzZ0mEIlC8k8fsSq5/N2HT9IMFN28U4zNTFmUAf2MUQzoAnNcJllyThjKKAE0Q+PoJ
+	 4ShMfZ/MNwxM1Pqzi/wxwqV6aJ2cLYjHAs1HcaL4TQwv6cUsR31n7H83XP8clSweeeT06
+	 zkVZfu+vARX5xcMGV0GD6VXXIAzZXWUdQX+VIwdqiWhPMxeVEY3OS8A7UstqNNQ9peQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874232;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=JH+drcvJV+Glj26x+JUqXjfqBnLNtMNn1LZiOG4W4Ec=;
-	b=r+w2AuC1topRKgzWB51FzvEs/tj83VaRsY3wfD+62VamZ8J9n2N6BrEg31ptrpjvBDGd
-	 h6CmjmVH6n/h1kZMDH1p59Uy4sPL/Vemuqie6wAS7tOswyvM9sWwg/5zlm0WTeMAyTPVD
-	 qGOvoTSDEQncUxCkihHvmxEFbZEBaTlQP5Nei9UYVAJ1XS07SjwkngN2jW7aNL7muL8+y
-	 kdW+drkiRGQrITff14J3yi9ldhw9uZUXBozPISuh9alVoMVcxkS1q47/j3V+I8qm1K3+c
-	 TifjvRsbtoskodOu1Unzbn4u5Zi6Bf0oa60kPbFSIDtcOFC6H7tLIdtLzjtqkWOez3Q==
+	bh=Gm2iitmJzAs6tXRBdPLpqNEbRaVWcNhd9z8NSgoj2OA=;
+	b=mBbVU+1WK0ZkZXGKTwK4gBfB56XJ9YV6VJvTmekYE60iyP3xrDNSDkD9NiKgQvvk/W6r
+	 izXSwgPUqPkXN4z2FHEbZtEDv9Mjmplg9nIcqLpZEmJ8zHb5yliFLpCKT3FGPjwgqzWtf
+	 rgbdD0K6SO4GcDB+LN6c9xPZm1t83TEmEQ9E9/HocAF+KoabIY/OAhV0h9AAYI/1B2Brr
+	 nkRISgdsWz+2WmuEF8LB5xldWc8vx6C2iDS9QbZ1qq/merOFMwKPaSlv0iT8JLeXb7JHl
+	 AhqomZdMBem4Jr5DnO9hWkQUQHLVHD+Jt0pbjczD+kh+5Xy6EUl2XxRXhZxF8DTAuew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bl2e7HU5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ElTyKjw/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203656096F4E;
-	Mon, 21 Dec 2026 17:30:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 941636097B0A;
+	Mon, 21 Dec 2026 17:30:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bl2e7HU5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A931F000DD;
-	Mon, 21 Dec 2026 17:30:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElTyKjw/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAB801F000DA;
+	Mon, 21 Dec 2026 17:30:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874226;
-	bh=JH+drcvJV+Glj26x+JUqXjfqBnLNtMNn1LZiOG4W4Ec=;
+	s=k20260515; t=1797874232;
+	bh=Gm2iitmJzAs6tXRBdPLpqNEbRaVWcNhd9z8NSgoj2OA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bl2e7HU5iylWFZmKaDKfZpVBdBy+UOHhooIaOETTQ48e1QRWGiSO4Ereq31eh9mh3
-	 +W+K/g5Yatt9Q1gapd97TvrudwM38JMYuXaz27PRUgo9QikEglgi3+aDfFpJZGoV2m
-	 ToyzHorye/NnDiSjZfnAr1Eh4cw/0zjfDIll2S2Nyznx05FppteaGOHcS50IrMAFCt
-	 r63hhujXjusnt94cHSGiIaFil2S2S/F9hpcFOOmiIPe5Sm0rnwhj1fr5rm0RVFAPQd
-	 RpfUZ6+NN01iiTBOlFwB16YpYKbQj/9cAHuXxW7gGEIg+icqlouid2qFakvuigWT5n
-	 BkngpIlz90apg==
+	b=ElTyKjw/lFGBb3l4rJGQ0WBzEdTMfTvoWXIGQ64EfflfpXFfrTG0ZaB1kwGoPiVON
+	 43T9skMDk95T2IrAREKQ3ICKgzshDXFarPKSmoBzAzQ6xvXeYGhAklZfuo0KoMHu6y
+	 +z888XrTRJLPA0m9322eCIp7+2No1mzVuFK+tbvGqtDrHYyQgPGMIoNv8WfLXY2q9p
+	 oVzmT/Q6iWr0qb0sGBUY+72eNyF//CQTbT/bF1hwD+ZgUTx5saEvKNTQ7IjdXxmY52
+	 oAppIumRD6uucj0vi1r/Ey4oO5CiB4Z3pQAoLt7tQ22+hXWOvLOQrCMK3z09UDDBrd
+	 Ds0UeTW9qIV7g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: hanzhijian <hanzhijian1991@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hongxing.zhu@nxp.com,
-	l.stach@pengutronix.de,
-	lpieralisi@kernel.org,
-	bhelgaas@google.com,
-	shawnguo@kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] PCI: imx6: Fix pwrctrl device leak on PM runtime setup failure
-Date: Mon, 21 Dec 2026 11:57:44 -0500
-Message-ID: <20261221171316.1184659-549-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: fix out-of-bounds read of report gnt_val
+Date: Mon, 21 Dec 2026 11:57:47 -0500
+Message-ID: <20261221171316.1184659-552-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,332 +75,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: hanzhijian <hanzhijian1991@gmail.com>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 0031f76f73b86f711d0e4e95a967aea1821fb867 ]
+[ Upstream commit 0a53612e780cd4f8b2d5196805c50168629562a5 ]
 
-In imx_pcie_probe(), after pci_pwrctrl_create_devices() creates the
-pwrctrl devices, the error paths for imx_add_pcie_ep() and
-dw_pcie_host_init() both jump to err_pwrctrl_destroy to tear them down.
-However, the error path for devm_pm_runtime_set_active_enabled() returns
-directly, leaking the pwrctrl devices.
+The firmware report control structures store gnt_val as either
+struct rtw89_mac_ax_gnt or a u8[4] array, so each element is four
+bytes wide. The destination dm->gnt_val[] uses struct
+rtw89_btc_gnt_ctrl, which is eight bytes. Copying
+sizeof(dm->gnt_val[i]) therefore read four bytes past the end of
+every source element on each loop iteration, across all affected
+report versions.
 
-Jump to err_pwrctrl_destroy instead so the pwrctrl devices are cleaned
-up on this error path too.
+Bound the copy by the size of the source element instead, so the
+memcpy never reads beyond the report field.
 
-Signed-off-by: hanzhijian <hanzhijian1991@gmail.com>
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260822012205.2459806-1-hanzhijian1991@gmail.com
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260916072238.62574-3-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The i.MX6 PCIe probe path in this tree still leaks pwrctrl devices when
-runtime PM setup fails. The one-line cleanup belongs in v7.3.6.
+**Backport `0a53612e780c` to the checked-out v7.3.6 tree.** All six
+affected report handlers copy eight bytes from a four-byte firmware
+field. The upstream patch applies cleanly, the patched driver object
+builds, and a focused test passed for both PHYs in all six report
+formats. The verified consequence is incorrect data copied into driver
+state. A crash or information disclosure remains unverified.
 
-This tree is Linux 7.3.6 (`1a0388846138e`). Commit `0031f76f73b8` ("PCI:
-imx6: Fix pwrctrl device leak on PM runtime setup failure") is not an
-ancestor of HEAD. The buggy `return ret` is still in `imx_pcie_probe()`,
-and the patch applies cleanly here (one hunk, 33 lines of offset).
+### Phase 1 — Commit message
 
-## Phase 1: Commit message forensics
+- **1.1 Record:** The subsystem prefix is `wifi: rtw89: coex`. The
+  action is `fix`. The subject identifies an out-of-bounds read of the
+  firmware grant report.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
+  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and the `Link` to the original submission.
+  There are no reporter, tester, reviewer, acknowledgment, `Fixes`, or
+  stable trailers. [Original submission](https://patch.msgid.link/202609
+  16072238.62574-3-pkshih@realtek.com)
+- **1.3 Record:** The author identifies the root cause as using the
+  destination element’s size for `memcpy`. The message describes four
+  excess bytes per iteration. It gives no affected kernel release, crash
+  trace, sanitizer finding, or observed user symptom.
+- **1.4 Record:** This is an explicit memory-safety fix. The source and
+  destination declarations substantiate the claim. [Grant
+  types](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:1320>)
 
-**Step 1.1**
-Record: [PCI: imx6] [Fix] [pwrctrl devices leaked when PM runtime setup
-fails in probe]
+### Phase 2 — Diff and fix quality
 
-**Step 1.2**
-Record: Signed-off-by: hanzhijian \<hanzhijian1991@gmail.com\>; Signed-
-off-by: Manivannan Sadhasivam
-\<manivannan.sadhasivam@oss.qualcomm.com\>; Link: https://patch.msgid.li
-nk/20260822012205.2459806-1-hanzhijian1991@gmail.com. No Fixes:,
-Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc: stable tag.
-That absence is expected for a commit under manual review.
+- **2.1 Record:** The patch changes one function, `_chk_btc_report()`,
+  in `drivers/net/wireless/realtek/rtw89/coex.c`. The diff is six
+  insertions and six deletions.
+- **2.2 Record:** Each replacement changes the copy length from
+  `sizeof(dm->gnt_val[i])` to `sizeof(prpt->vN.gnt_val[i])` during
+  normal control-report processing. The six branches have two distinct
+  layouts. [Local copy sites](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:2045>) · [Report
+  layouts](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:2907>)
 
-**Step 1.3**
-Record: After `pci_pwrctrl_create_devices()` succeeds, failures from
-`imx_add_pcie_ep()` and `dw_pcie_host_init()` jump to
-`err_pwrctrl_destroy`. A failure from
-`devm_pm_runtime_set_active_enabled()` returns immediately, so those
-pwrctrl platform devices stay registered. No stack trace, reproducer, or
-version range is in the message. Root cause is a missed error-path jump.
+  | Report format | Source per PHY | Where the old copy gets its extra
+  four bytes |
+  |---|---|---|
+  | v4 | Packed four-byte `rtw89_mac_ax_gnt` | PHY 0 reads PHY 1’s
+  grant. PHY 1 reads past the end of the active v4 report, within the
+  larger report union. |
+  | v5, v105, v7, v8, v9 | `u8[4]` | PHY 0 reads PHY 1’s grant. PHY 1
+  reads the first four bytes of the following `bt_cnt` array. |
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a cleanup disguised as one.
+- **2.3 Record:** This is a source-field over-read. The driver first
+  validates the incoming report length and copies it into its report
+  union. The incorrect length is used in a subsequent copy *from that
+  union*. A correctly sized firmware report therefore reaches the
+  defect. [Length check and report copy](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:1995>)
+- **2.4 Record:** The source expression gives the correct width in every
+  changed branch. The corrected loops copy the four supplied bytes and
+  leave the upper four destination bytes untouched. I found no explicit
+  reader of `dm->gnt_val` in the driver. The distinct eight-byte v11
+  format retains its full-width copy. [v11 handler](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:2247>)
 
-## Phase 2: Diff analysis
+### Phase 3 — Git history
 
-**Step 2.1**
-Record: `drivers/pci/controller/dwc/pci-imx6.c`, +1/−1. Function:
-`imx_pcie_probe()`. Scope: single-file, one-line error-path fix.
+- **3.1 Record:** `git blame` attributes the first five current copy
+  sites to `b5bfb43844e1b` and the v9 site to `4bedf26e132c7`. The
+  mismatch began earlier in `a20edfbc15a50`, which switched the first
+  five copies from a four-byte grant destination to eight-byte `gnt_set`
+  entries. `b5bfb43844e1b` subsequently redirected them to the equally
+  wide `gnt_val`. All three commits entered mainline by v7.3-rc1 and are
+  ancestors of this checkout. The first affected release series was
+  v7.3.
+- **3.2 Record:** There is no `Fixes` trailer to follow. The introducing
+  diffs and ancestry checks above independently establish applicability.
+- **3.3 Record:** Recent `coex.c` history includes `ffb7d6a1c62fa` for
+  TDMA report parsing and `9c749a763bee0` for a GPIO check. Inspection
+  of the current file confirms that all six grant copies still use the
+  oversized length.
+- **3.4 Record:** Ching-Te Ku is a regular coexistence contributor and
+  authored the earlier grant-assignment change. Ping-Ke Shih, the second
+  signatory, is the listed rtw89 maintainer.
+  [MAINTAINERS](</home/sasha/linux-cve/MAINTAINERS:23044>)
+- **3.5 Record:** The preceding series patch, `a4eb406f1705b`, changes
+  `_send_fw_cmd()`. This candidate uses types and branches already
+  present locally and applies and compiles independently.
 
-**Step 2.2**
-Record: In the `IMX_PCIE_FLAG_PM_RUNTIME` block, `if (ret < 0) return
-ret;` becomes `goto err_pwrctrl_destroy`. That label destroys pwrctrl
-devices unless `ret == -EPROBE_DEFER`, then returns `ret`. Affected
-path: i.MX95 host probe, after pwrctrl devices have been created and
-runtime PM setup fails.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.3**
-Record: [Error-path resource leak] `pci_pwrctrl_create_devices()`
-registers platform devices via `of_platform_device_create()`. The early
-return skips `pci_pwrctrl_destroy_devices()`, so those devices and the
-`OF_POPULATED` flag remain. The same label is already used for the two
-neighboring failures.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to `[PATCH rtw-
+  next 02/15]` dated September 16, 2026. `b4 dig -a` found v1 only. The
+  retrieved 17-message thread contains a maintainer reply confirming
+  series application to `rtw-next`. It contains no patch-specific
+  objection, test report, or stable nomination. [Patch](https://patch.ms
+  gid.link/20260916072238.62574-3-pkshih@realtek.com) · [Maintainer
+  reply](https://lore.kernel.org/linux-wireless/4170fedf-
+  ee05-496e-8b9a-f67fb367d33e@RTKEXHMBS05.realtek.com.tw/)
+- **4.2 Record:** `b4 dig -w` and the saved message headers identify
+  Ping-Ke Shih as sender, `linux-wireless@vger.kernel.org` as recipient,
+  and `ku920601@realtek.com` on Cc. Maintainer sign-off is documented.
+  Independent review or hardware testing is unverified.
+- **4.3 Record:** The commit link leads to the patch submission. No
+  separate bug report, affected-user count, or reporter-described
+  severity was found in the retrieved thread.
+- **4.4 Record:** The series covers RTL8922DE coexistence work,
+  including host-to-firmware commands and additional report formats.
+  Patch 02 corrects existing report paths and was verified in isolation.
+  [Series cover letter](https://lore.kernel.org/linux-
+  wireless/20260916072238.62574-1-pkshih@realtek.com/)
+- **4.5 Record:** Broader stable-list discussion is **unverified**.
+  Direct archive queries returned HTTP 403, and alternate web searches
+  yielded no verifiable stable-list discussion.
 
-**Step 2.4**
-Record: Obviously correct and minimal. `devm` runtime-PM state is
-released by devres on any probe error, including this `goto`. For
-`-EPROBE_DEFER`, the label intentionally keeps the devices, which
-matches the other probe failures and matches
-`pci_pwrctrl_create_device()` being idempotent when the device already
-exists. No API or locking change.
+### Phase 5 — Call paths and related code
 
-## Phase 3: Git history
+- **5.1 Record:** `_chk_btc_report()` is the only changed function.
+- **5.2 Record:** Its sole direct caller is `_parse_btc_report()`, which
+  walks firmware reports. The receive path queues this coexistence event
+  for wiphy work. [Parser call](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:2679>) · [Work
+  dispatch](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:9154>)
+- **5.3 Record:** The relevant operations are report-type decoding,
+  expected-length validation, `memcpy` into the report union, the per-
+  PHY grant copy, and `_chk_btc_err()` accounting. The candidate changes
+  only the grant copy length.
+- **5.4 Record:** The verified path is device C2H receive →
+  `rtw89_fw_c2h_work()` → `rtw89_fw_c2h_cmd_handle()` →
+  `rtw89_btc_c2h_handle()` → `btc_fw_event()` → `_parse_btc_report()` →
+  `_chk_btc_report()`. The event is `BTF_EVNT_RPT`. I found no direct
+  unprivileged userspace entry point to submit this report. [Device
+  receive](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.c:4088>) · [Report
+  event](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:9798>)
+- **5.5 Record:** The sibling v11 handler copies eight bytes from an
+  eight-byte source. The v1 branch has no corresponding grant copy. The
+  six patched branches account for all undersized `gnt_val` sources
+  found in the driver.
 
-**Step 3.1**
-Record: The early `return ret` was added by `c2b9620359b759` ("PCI:
-imx6: Add runtime PM support for i.MX95", Richard Zhu, 2026-07-15).
-`pci_pwrctrl_create_devices()` and `err_pwrctrl_destroy` were added by
-`2c5768344f88b8` (Sherry Sun, 2026-07-13). Both commits are ancestors of
-HEAD. `git blame` still attributes lines 2009–2011 to `c2b9620359b759`.
+### Phase 6 — Local applicability
 
-**Step 3.2**
-Record: No Fixes: tag. The leak exists only once both of those commits
-are present, which they are in v7.3.6.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile agrees. All six buggy expressions are
+  present in this checkout. [Local Makefile](</home/sasha/linux-
+  cve/Makefile:2>)
+- **6.2 Record:** `git apply --check --verbose` accepted all six hunks
+  with a seven-line offset. No edit or prerequisite was needed. The
+  patched `coex.o` built against the local kernel headers in a temporary
+  directory.
+- **6.3 Record:** Path-limited history and inspection of the current
+  expressions found no equivalent local correction. The checked-out
+  driver matches `HEAD`.
 
-**Step 3.3**
-Record: `5e42da3737b9d` ("PCI: imx6: Fix resource leaks in probe error
-paths") is already in this tree. Its message names this exact early
-return, but its diff only adds `imx_pcie_detach_pd_action()` for power
-domains. Upstream `1e184f38851ff` has parent `0031f76f73b8` and already
-contains `goto err_pwrctrl_destroy`; that line was never part of
-`1e184f`'s own diff, so the 7.3 backport left `return ret` in place.
-Standalone one-line fix, not a multi-patch series.
+### Phase 7 — Subsystem context
 
-**Step 3.4**
-Record: hanzhijian also authored the power-domain leak fix above.
-Manivannan Sadhasivam, a PCI controller maintainer, committed
-`0031f76f73b8` on 2026-09-01.
+- **7.1 Record:** **Peripheral, hardware-specific.** The affected
+  subsystem is Realtek rtw89 Wi-Fi/Bluetooth coexistence. Its chip and
+  firmware table selects all six affected report formats. [Version
+  table](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:134>) · [Selection
+  logic](</home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:13320>)
+- **7.2 Record:** The last 20 path-limited commits show active driver
+  development, including report parsing, firmware compatibility, and
+  coexistence fixes.
 
-**Step 3.5**
-Record: No prerequisite commit is required. `git apply --check` of
-`0031f76f73b8` succeeds at line 2008 (offset 33). It does not depend on
-code that is missing here. The devm power-domain cleanup already in this
-tree runs on every failed probe return, so the `goto` does not
-reintroduce the domain leak the bot asked about.
+### Phase 8 — Impact and risk
 
-## Phase 4: Mailing list
+- **8.1 Record:** Exposure is limited to kernels running rtw89 with a
+  matching chip and firmware. Examples in the local table include
+  RTL8852C using v4 and RTL8852B using v5, v105, v8, or v9 depending on
+  firmware. The workspace `.config` disables `CONFIG_RTW89`, so the
+  build verification explicitly targeted the driver object.
+- **8.2 Record:** Every accepted control report in an affected format
+  takes the faulty copy path for both PHYs. It requires neither
+  malformed input nor a timing window. Field frequency and a direct
+  unprivileged trigger are unverified.
+- **8.3 Record:** **Medium severity on verified evidence.** The driver
+  repeatedly copies unrelated bytes into its grant snapshot. The
+  enclosing union bounds, lack of an identified reader, and absence of a
+  reported crash limit the demonstrated impact. No allocation-boundary
+  violation, disclosure, or hardware malfunction was established.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  removes a deterministic kernel over-read with six size-expression
+  changes. The focused test verified that each PHY receives its own four
+  bytes and that the destination tail is preserved.
 
-**Step 4.1**
-Record: `b4 dig -c 0031f76f73b8` found https://patch.msgid.link/20260822
-012205.2459806-1-hanzhijian1991@gmail.com (lore: https://lore.kernel.org
-/all/20260822012205.2459806-1-hanzhijian1991@gmail.com/). One revision
-only. Thread is the patch, a sashiko-bot reply, and "Applied, thanks!"
-from Manivannan Sadhasivam on 2026-09-01 (`0031f76f73b8`). No NAK. The
-bot did not object to the `goto`; it pointed at two pre-existing issues
-(power-domain leak, and `imx_add_pcie_ep()` ignoring
-`imx_pcie_host_init()`). The domain leak is what `1e184f38851ff` later
-fixed. No reviewer asked for Cc: stable.
+### Phase 9 — Synthesis
 
-**Step 4.2**
-Record: Original To/Cc included Richard Zhu, Lucas Stach, Lorenzo
-Pieralisi, Krzysztof Wilczyński, Manivannan Sadhasivam, Bjorn Helgaas,
-Frank Li, Rob Herring, linux-pci, linux-arm-kernel, and imx. The
-maintainer who applied it is the PCI DWC maintainer.
+- **9.1 Record:** The local defect, normal firmware trigger, clean
+  application, successful object build, and six-format test favor
+  backporting. The main limitation is the absence of a demonstrated
+  downstream user symptom. Hardware behavior and broader stable-list
+  discussion remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](</home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9>)
 
-**Step 4.3**
-Record: No user bug report and no syzbot report. The bot reply is a
-review of this patch, not an independent crash report. Severity is from
-code inspection: leaked pwrctrl platform devices on a failed probe.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Source widths verified by
+  compile-time assertions. Patched object built. All six corrected loops
+  passed a focused execution test. |
+  | Fixes a real bug affecting users | PASS | Matching hardware and
+  firmware select a parser that over-reads on valid reports. |
+  | Important issue | PASS | Repeatable kernel source-field over-read
+  and incorrect driver state. Demonstrated severity is medium. |
+  | Small and contained | PASS | Six replacements in one function. The
+  standard-context patch is 58 lines including diff headers. |
+  | No new feature or API | PASS | Only existing `memcpy` length
+  expressions change. |
+  | Applies to this tree | PASS | All six upstream hunks apply directly
+  to v7.3.6. |
 
-**Step 4.4**
-Record: Single patch. The later resource-leak commit is a separate
-follow-up whose upstream parent is this fix. This change does not need
-the follow-up in order to be correct.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver bug fix.
+- **9.4 Record:** Backport the single commit to this checkout. Its
+  benefit follows from the verified source-field violation and the
+  narrow, tested correction.
 
-**Step 4.5**
-Record: A lore stable search for this subject did not turn up a stable-
-list thread about the patch. No recorded reason to keep it out.
+### Verification
 
-## Phase 5: Code semantics
-
-**Step 5.1**
-Record: `imx_pcie_probe()` only.
-
-**Step 5.2**
-Record: Called as `.probe` of `imx_pcie_driver` (`imx6q-pcie`),
-registered from `device_initcall(imx_pcie_init)`. `suppress_bind_attrs =
-true`. Boot-time probe of `fsl,imx95-pcie`, not a syscall hot path.
-
-**Step 5.3**
-Record: On this path the function calls `pci_pwrctrl_create_devices()`,
-`pm_runtime_no_callbacks()`, `devm_pm_runtime_set_active_enabled()`,
-and, after the fix, `pci_pwrctrl_destroy_devices()` via
-`err_pwrctrl_destroy`. `devm_pm_runtime_set_active_enabled()` can fail
-from `__pm_runtime_set_status()` (`-EAGAIN` if runtime PM is already
-enabled, `-EBUSY` if the parent is not runtime-active, or a supplier
-`pm_runtime_get_sync()` error) and from `devm_add_action_or_reset()`
-(`-ENOMEM`). `devm_pm_runtime_enable()` also ends in
-`devm_add_action_or_reset()`.
-
-**Step 5.4**
-Record: Reachable on every i.MX95 root-complex probe.
-`IMX_PCIE_FLAG_PM_RUNTIME` is set only on `IMX95` host mode; the
-endpoint variants, including `IMX95_EP`, do not take this branch. An
-unprivileged user cannot trigger it.
-
-**Step 5.5**
-Record: The two other failures after `pci_pwrctrl_create_devices()`
-already use `err_pwrctrl_destroy`. This is the remaining direct return.
-
-## Phase 6: This tree
-
-**Step 6.1**
-Record: The bug is present at `drivers/pci/controller/dwc/pci-
-imx6.c:2009-2011`. It arrived with the July 2026 i.MX95 runtime-PM
-commit, which is in v7.3.6. `git describe HEAD` is `v7.3.6`.
-
-**Step 6.2**
-Record: Clean apply with a line offset. Context around
-`devm_pm_runtime_set_active_enabled()` matches. `git apply --check`
-reported "Hunk #1 succeeded at 2008 (offset 33 lines)."
-
-**Step 6.3**
-Record: No other commit in this tree changes that `return ret`.
-`0031f76f73b8` is not an ancestor of HEAD (`git merge-base --is-
-ancestor` failed). Upstream, `1e184f38851ff` already sits on top of this
-fix and still has the `goto`.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-Record: PCI DesignWare i.MX host driver (`CONFIG_PCI_IMX6_HOST`, built-
-in). Criticality: IMPORTANT for i.MX95 PCIe, platform-specific rather
-than core kernel.
-
-**Step 7.2**
-Record: Active through 2026 (runtime PM, pwrctrl move, probe-leak
-fixes). The buggy block is new in this series, and the fix missed v7.3
-while landing in the v7.4 PCI queue (`tags/pci-v7.4-changes`).
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-Record: Platform-specific. i.MX95 PCIe host with `CONFIG_PCI_IMX6_HOST`,
-and only when runtime PM setup fails after pwrctrl devices were created.
-
-**Step 8.2**
-Record: Trigger is probe failure of
-`devm_pm_runtime_set_active_enabled()`, not the normal success path.
-Deferred probe (`-EPROBE_DEFER`) keeps today's behavior because
-`err_pwrctrl_destroy` skips teardown for that code. Hard failures
-(`-EAGAIN`, `-EBUSY`, supplier resume errors, `-ENOMEM`) leak once per
-failed probe. Not triggerable by an unprivileged user.
-
-**Step 8.3**
-Record: Orphaned pwrctrl platform devices for the rest of the boot.
-`slot_pwrctrl_probe()` grabs regulators and an optional clock but does
-not enable them; `power_on` runs later, which this failure never
-reaches. Failure mode is a device leak, not a panic or stuck rails.
-Severity: MEDIUM.
-
-**Step 8.4**
-Record: Benefit is real for i.MX95 boards that fail this probe:
-registered children and `OF_POPULATED` are cleared, consistent with the
-other error paths. Risk is very low (one line, existing helper, devres
-still tears down runtime PM and power domains). Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1**
-For: real leak of devices created by `pci_pwrctrl_create_devices()`; the
-fix matches the two existing jumps to `err_pwrctrl_destroy`; one line;
-maintainer applied it; it is already the parent of the resource-leak
-commit that v7.3.6 backported without this line; `git apply --check`
-succeeds on this tree.
-Against: i.MX95 host only, error path only, no crash or data corruption,
-no user or syzbot report, no Tested-by.
-Unresolved: none that affect the verdict. No stable-list discussion was
-found.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. The change is the same cleanup
-   the function already uses; the PCI maintainer applied it. There is no
-   separate Tested-by.
-2. Fixes a real bug that affects users? PASS. Failed i.MX95 probe leaves
-   pwrctrl platform devices registered.
-3. Important issue? PASS as an "oh, that's not good" resource leak
-   (stable-kernel-rules). Severity is MEDIUM, not a crash.
-4. Small and contained? PASS. One line in one function.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. `git apply --check` succeeded.
-
-**Step 9.3**
-Record: Not a device-ID, quirk, DT, build, or documentation exception.
-It is a straight error-path leak fix.
-
-**Step 9.4**
-v7.3.6 contains the bug and the neighboring cleanup, and it already took
-the follow-up that was committed on top of this fix upstream. The
-missing line is the actual pwrctrl teardown. It should be backported.
-
-Verification:
-- [Phase 1] Parsed the commit message: leak of pwrctrl devices when
-  `devm_pm_runtime_set_active_enabled()` fails; tags are two Signed-off-
-  by lines and one Link.
-- [Phase 2] Diff is one line in `imx_pcie_probe()`: `return ret` to
-  `goto err_pwrctrl_destroy`.
-- [Phase 2] Read `err_pwrctrl_destroy`: destroys devices only when `ret
-  != -EPROBE_DEFER`.
-- [Phase 3] `git blame`: early return from `c2b9620359b759`;
-  create/destroy label from `2c5768344f88b8`. Both are ancestors of
-  HEAD.
-- [Phase 3] `git merge-base --is-ancestor 0031f76f73b8 HEAD` is false.
-  Parent of that commit is `v7.3-rc1`. `name-rev` places it in
-  `tags/pci-v7.4-changes`.
-- [Phase 3] `1e184f38851ff` parent is `0031f76f73b8`. That tree already
-  has the `goto`. Its 7.3 backport `5e42da3737b9d` does not change the
-  `return ret` line. Current file still has `return ret` at lines
-  2009–2011.
-- [Phase 4] `b4 dig -c 0031f76f73b8` matched the Aug 22 patch. Full mbox
-  has three messages; Manivannan Sadhasivam applied it on 2026-09-01.
-  Bot review did not reject the change.
-- [Phase 4] Stable lore search found no thread about this fix.
-- [Phase 5] `imx_pcie_probe` is the platform probe from
-  `device_initcall`. `IMX_PCIE_FLAG_PM_RUNTIME` is only on the IMX95
-  host entry. `devm_pm_runtime_set_active_enabled()` failure returns
-  come from `__pm_runtime_set_status()` and
-  `devm_add_action_or_reset()`.
-- [Phase 5] `pci_pwrctrl_create_device()` uses
-  `of_platform_device_create()`; destroy uses `of_device_unregister()`
-  and clears `OF_POPULATED`. Generic pwrctrl probe does not enable
-  regulators; `power_on` is a later callback.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. `git apply --check` of
-  `0031f76f73b8` succeeded at offset 33.
-- [Phase 8] Failure mode is a one-time device leak on i.MX95 host probe
-  failure, severity MEDIUM. Not reachable from an unprivileged syscall
-  (`suppress_bind_attrs` is set).
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `git describe HEAD`, Makefile, and
+project-memory location. The matching project had no memory directory. A
+path-limited subject search found the commit on `origin/master`. `git
+show` confirmed its message, author, and trailers. |
+| 2 | Compared the supplied before/after blobs and the upstream commit
+diff. `--numstat` gave `+6/−6`, and `git diff --check` passed. Inspected
+`core.h` for field ordering and the enclosing union. |
+| 3 | Ran line-limited blame on the six sites and grant declarations.
+Inspected the introducing diffs, tested release and `HEAD` ancestry with
+`git merge-base --is-ancestor`, and searched path-limited file, author,
+and function history. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved cover
+letter, patch, recipients, and maintainer reply. `b4` reported an HTTP
+503 on an auxiliary lookup but recovered the 17-message thread. Direct
+web and stable-archive checks did not establish broader discussion. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to trace callers, firmware-event dispatch, atomic-context
+selection, report validation, grant-field references, and sibling
+handlers. |
+| 6 | Ran `git apply --check --verbose` against the checkout, applied
+the exact diff to a temporary copy, built `coex.o`, and confirmed the
+tracked driver still matches `HEAD`. |
+| 7 | Checked `MAINTAINERS`, driver Kconfig and Makefile, the firmware-
+version selection table, and the last 20 driver commits. |
+| 8 | Compiled assertions for all six source widths, the destination
+width, v11, the PHY count, and v4 union bounds. Executed the exact six
+patched loops with distinct per-PHY data and sentinel destination tails.
+An initial harness build used a conflicting `noinline` spelling. After
+correction, every check passed. No hardware or full-kernel runtime test
+was performed. |
+| 9 | Compared the verified scope, behavior, application, and test
+results with the rules in the checked-out tree. The verdict does not
+rely on an inferred crash, disclosure, or stable nomination. |
 
 **YES**
 
- drivers/pci/controller/dwc/pci-imx6.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wireless/realtek/rtw89/coex.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-index 59b23eb8e9562..9c8f39420b362 100644
---- a/drivers/pci/controller/dwc/pci-imx6.c
-+++ b/drivers/pci/controller/dwc/pci-imx6.c
-@@ -2008,7 +2008,7 @@ static int imx_pcie_probe(struct platform_device *pdev)
- 			pm_runtime_no_callbacks(dev);
- 			ret = devm_pm_runtime_set_active_enabled(dev);
- 			if (ret < 0)
--				return ret;
-+				goto err_pwrctrl_destroy;
- 		}
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index e4abb61c0bacf..d17c10d759ec5 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -2050,7 +2050,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
  
- 		if (imx_check_flag(imx_pcie, IMX_PCIE_FLAG_SKIP_L23_READY))
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v4.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v4.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le32_to_cpu(prpt->v4.bt_cnt[BTC_BCNT_HI_TX]);
+@@ -2082,7 +2082,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v5.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v5.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v5.bt_cnt[BTC_BCNT_HI_TX]);
+@@ -2109,7 +2109,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v105.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v105.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v105.bt_cnt[BTC_BCNT_HI_TX_V105]);
+@@ -2135,7 +2135,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v7.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v7.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v7.bt_cnt[BTC_BCNT_HI_TX_V105]);
+@@ -2167,7 +2167,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v8.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v8.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v8.bt_cnt[BTC_BCNT_HI_TX_V105]);
+@@ -2212,7 +2212,7 @@ static u32 _chk_btc_report(struct rtw89_dev *rtwdev,
+ 
+ 			for (i = RTW89_PHY_0; i < RTW89_PHY_NUM; i++)
+ 				memcpy(&dm->gnt_val[i], &prpt->v9.gnt_val[i],
+-				       sizeof(dm->gnt_val[i]));
++				       sizeof(prpt->v9.gnt_val[i]));
+ 
+ 			bt->bcnt[BTC_BCNT_HIPRI_TX] =
+ 				le16_to_cpu(prpt->v9.bt_cnt[BTC_BCNT_HI_TX_V105]);
 -- 
 2.53.0
 
