@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873751;
-	b=NM4Jwc5Ymov6oBXYCve3VIdqE0U3cpSNahZis92sDBULDECdbPsZS7qeiO9+gXnPS8hp
-	 GrK4WU2V6x+oXgVBOC6nFan3zwweJjSOfUZKPzGE+2D0lfdphirye4NNbcyWhCp2B91hi
-	 oORh9MxEHoIxCFUHQKsXWSiAbyMK0P7i7ZRFZQtQiQBVxHjAj+H0ga5vPDqfoC901Ot62
-	 9goAy6O5nG5QPtugpBNzFMZJqU6JBOYXDy+GQlgk+vvjpoxNpKmJiaRRHOTiI07OYbO+J
-	 cVpAtt5f6wvkCNwdwaJ2FMTn7O/YLJViORoKPTvC/DLRXK0qloPOHavVYNCyRNWPOKQ==
+	t=1797873747;
+	b=rV0NlFG/HX7atK1FNQRBQ8k6StXn6WZUP4A/fZzXyU7CoHz9b7CXKDENFi/mUPyqe84Y
+	 1HLhdGDHN07PZApG9josy/J7ff9+lyiAWYqyzNbv9ZMxhSzVclM9u9NWFka61DXfDmRgg
+	 t3zol2Mg9FH+U5DAjp6AgiNCA/D/tlxib8F8e6xO5ah1MsjJHZ5EqJ0nMADKjHirpi5QK
+	 t0gv9xViktHEIrED7IDXzCsoak/l9JwGU30iLyh+znUVybB0PC9GGRyhzqMQQlOb22BQV
+	 vFcozrOfk4vJBKE2pF3yONkKy0a9WHhFUvDv4XdqgRT1ckzxScGms6bui4nI0GrDSzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873747;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KnEpW9gxCWwDkMdQMln59q/eX5SE07SECbUKvzLVBng=;
-	b=Hls40U1igb5BsVBRTplHVxPjVKlekRY91dEljQbnt/dZdMSkKf+nfS2uQlUS3kwfDjyg
-	 Ce4qbJDympvGf0M3jhCS1IpmjObQ5n3y/aZQri7wiEfn0zQ3DfUF7ctduoO6N+TBeRKuq
-	 RqQ8XdpdpMgVEPWksXOvrWbPuYwCZgMWl+uUdulvpA4zugWZTWrEeJmnkoYZbmcTjC2N4
-	 YfkL1D2X9gNDIV7oQNYn9F68Zlc+LTbsmGveOecwuI99/3umT1DL0LJC55M0IyevXcIOT
-	 6k+u8qYQKLHd6iv5SLEDPpc/4nje428mh/yoUNOVrzk9uXCnGR+jmoHdC7UfEzgC+VQ==
+	bh=skkHbTOX1HX9dtQSQdos3fdnI6dx7qBvFYmbaYEiC/0=;
+	b=1B50xCGMdfUnSHKTtjZiaEA/UbB6h3JCU88bYz/j35vVFQtULCjXMxFgwmcV2xMT1WSx
+	 cOvPtpqtz+wIDQ27JzVxuGotBL/FmMAp1jlsJbBHCZz8Fcs7PGnBpUoRbHcZmhbVo3Jl1
+	 GSDRskGNrQumYtzewvatQ2duq9o2wfFrTjyRS1osBRAlXcplRzzKD+sDm6pX+xNZze3gw
+	 xZ2MagbWKrQY2gZfesTlkQbb5Qzm69OY/3+ayiBIztUIc4qjYKa6DpYv1dmu1qG/Xsfyt
+	 GM5Ao10KlEEQbWv2bVJWkuiTtlALR/+d2iQT0OHYM9NOzf2DCv2JdXFGuxElzH5V/vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7q4oH73;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xrjshbc/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE05606B85D;
-	Mon, 21 Dec 2026 17:22:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B3E606B845;
+	Mon, 21 Dec 2026 17:22:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7q4oH73
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0966C1F000D9;
-	Mon, 21 Dec 2026 17:22:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xrjshbc/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53CCD1F000D9;
+	Mon, 21 Dec 2026 17:22:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873751;
-	bh=KnEpW9gxCWwDkMdQMln59q/eX5SE07SECbUKvzLVBng=;
+	s=k20260515; t=1797873747;
+	bh=skkHbTOX1HX9dtQSQdos3fdnI6dx7qBvFYmbaYEiC/0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R7q4oH73Mu5Csk8NyDvQX7bhvo1Nd+jLDUWwramWYPWPheA9fz4xkP+sQsZ+gdjkY
-	 31aMtsAdqMIbr3kko9aPuqaGbD+U9hZrMajauAHFgouwvZMeXxqWH6q5fllhsFb+zc
-	 HrKRXhScrCWGxjnqXzn11CWQ5wkde+IhvSlxHqLapFCDSlRnjTft0DeioOj4U9XEO3
-	 LuRm5RNxU9tOfs+zb/P/+6hwnQejDBVNKYFl9/IiC//uNwpJNVECMHb9LvBDtqRCHy
-	 0cdG4WLmBR5UNxJ/HuCeD0gSqtuU2EuFn3UmApznqAQGXffDuVXowsG36MQpwXInqY
-	 G0Xco8aoWZpaQ==
+	b=Xrjshbc/AwO88aWHgYvmGtk8lrDNbFTpD0mmZdCoPrABoft3yUg8sqRzoGDK8dZSd
+	 JGpLe7fRzt2L+1Vr36H4+7fSRPaLyY4N5i57vIKqE6+4IUKhfYtMLc1nUQC54Nhf/L
+	 /4tYVFWa7px9WH/PpKdIh67IcZOU+BdijiT5j1t2QI2rBD3m8e5iESs/HOEP9TtPXI
+	 FOXYK3IC45VLD7P4Kue8ijBLgo2bUaaaHSKxBpv6clsqbFI5d/o5iywC3SwuYa3EqQ
+	 POSh7988GYnEhXpPK3AcAUkipgEC98mUUCpGWyvdLBeeX4qeNdmNMAvIlqx8j0uCml
+	 W9MpI/liQepgw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vitaliy Sochnev <sochnev.v.74@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] net: airoha: grow the small RX rings
-Date: Mon, 21 Dec 2026 11:53:37 -0500
-Message-ID: <20261221171316.1184659-302-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: es8316: Move mclk acquisition to the i2c probe
+Date: Mon, 21 Dec 2026 11:53:35 -0500
+Message-ID: <20261221171316.1184659-300-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,470 +73,333 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vitaliy Sochnev <sochnev.v.74@gmail.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit e84b89f17a12a7cfc526eb1c18ac02e8777e18c9 ]
+[ Upstream commit d009170e12addcaba9fb42b6be000ed4b901144e ]
 
-Raise the RX_DSCP_NUM() fallback from 16 to 32, the vendor SDK default,
-and give ring 4 the 128 descriptors already used for rings 2/11/15.
+component->dev is the underlying i2c device whose devres is only
+released on physical device removal, not on ASoC card unbind. Getting
+the mclk with devm_clk_get_optional(component->dev, ...) in the
+component probe therefore leaks a clk reference on every card
+bind/unbind cycle.
 
-Ring 4 is the shared "force to CPU" ring that airoha_fe_vip_setup()
-routes BOOTP, PPPoE Discovery, PPP LCP/IPCP/CHAP/PAP/IPv6CP, ISAKMP,
-DHCPv6, SIP and LLDP onto, so it sees the same bursty non-hashed traffic
-as the rings already on 128 while sitting on the smallest allowance.
-Both CDMs forward to it: REG_CDM_FWD_CFG(1) and (2) each set
-CDM_VIP_QSEL_MASK to 4.
+Move the devm_clk_get_optional() to es8316_i2c_probe() so the clk
+reference is tied to the i2c device lifetime.
 
-The NO_CPU_DSCP fix does not cover this. With it in place, at 16
-descriptors the ring still dies during PPPoE negotiation on a Nokia
-XG-040G-MF: over 6455 devmem samples in 60 s, REG_RX_DMA_IDX advanced
-0x2c -> 0x52 while REG_RX_CPU_IDX stayed at 15, descriptor 15 had DONE
-set on a 60-byte frame, descriptors 0-14 were empty, and q->tail was 0.
-Hw had completed a descriptor the strictly sequential consumer in
-airoha_qdma_rx_process() cannot reach, and negotiation never completes.
-At 16 DHCP still works while PPPoE does not: a dial-up bursts Discovery,
-LCP, IPCP and CHAP where DHCP sends one packet every ~150 s. With this
-series, 508 forced reconnects over 20 h saw no recurrence.
-
-RX_DONE_INT_MASK covers all 32 rings on both QDMA instances, so this
-costs 544 more descriptors per instance, 1088 in total: 2.1 MiB of RX
-buffers at PAGE_SIZE/2 each, plus 34 KiB of coherent descriptor memory.
-
-Ring 4 and the VIP classification feeding it are shared driver-wide, with
-no DT or hardware property distinguishing one variant's ring 4 from
-another's, so this is not scoped to a particular SoC.
-
-Acked-by: Lorenzo Bianconi <lorenzo@kernel.org>
-Signed-off-by: Vitaliy Sochnev <sochnev.v.74@gmail.com>
-Link: https://patch.msgid.link/978fe95e4c5ddb05ceb7d8c4d00ea2d2203b79d0.1788286284.git.sochnev.v.74@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
+Link: https://patch.msgid.link/20260923061305.4041197-6-chancel.liu@oss.nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The 16-descriptor RX rings in this 7.3.6 airoha driver are the bug. QDMA
-writes past a 16-deep ring, PPPoE on the shared CPU ring never
-completes, and the same sizing change already used for the other burst
-rings fixes both.
+**Backport `d009170e12add` to the checked-out Linux v7.3.6 tree.** Each
+sound-card rebind can acquire another clock consumer while the ES8316
+I²C driver remains bound. The patch acquires the clock once in I²C probe
+and keeps clock enable and disable paired with card bind and unbind. It
+applies cleanly, builds, and passed focused callback tests. ES8316
+hardware testing remains unverified.
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [net: airoha] [grow] [raise the small QDMA RX rings to the
-vendor sizes: fallback 16→32, ring 4→128].
+| Step | Record: |
+|---|---|
+| 1.1 | **ASoC / codecs / es8316.** The verb is *Move*. The stated
+intent is to acquire the optional master clock at I²C probe. |
+| 1.2 | The four trailers are `Signed-off-by: Chancel Liu
+<chancel.liu@nxp.com>`, `Reviewed-by: Cezary Rojewski
+<cezary.rojewski@intel.com>`, `Signed-off-by: Mark Brown
+<broonie@kernel.org>`, and the [Link trailer](https://patch.msgid.link/2
+0260923061305.4041197-6-chancel.liu@oss.nxp.com). |
+| 1.3 | The author describes a clock reference retained across card
+unbind because `component->dev` is the I²C device. The message
+identifies the triggering lifecycle and gives no affected version, crash
+trace, or user report. |
+| 1.4 | The subject sounds like code movement, but the body explicitly
+identifies a repeatable resource leak. |
 
-**Step 1.2**
-Record: The applied message has Acked-by: Lorenzo Bianconi
-\<lorenzo@kernel.org\> (driver author), Signed-off-by: Vitaliy Sochnev,
-Link: msgid `978fe95e4c5ddb05ceb7d8c4d00ea2d2203b79d0.1788286284.git.soc
-hnev.v.74@gmail.com`, Signed-off-by: Jakub Kicinski. No Reported-by,
-Tested-by, Cc: stable, or Fixes: line in the stored commit. The v3 email
-did carry `Fixes: 23020f049327 ("net: airoha: Introduce ethernet support
-for EN7581 SoC")`. That tag was dropped before the object that is in
-this repo. Subject on the list was `[PATCH net v3 2/2]`.
+### Phase 2 — Diff
 
-**Step 1.3**
-Record: Ring 4 is the shared force-to-CPU ring. `airoha_fe_vip_setup()`
-steers PPPoE Discovery, LCP/IPCP/CHAP/PAP/IPv6CP, BOOTP, ISAKMP, DHCPv6
-and LLDP onto it, and both CDMs set `CDM_VIP_QSEL` to 4. At 16
-descriptors the sequential consumer in `airoha_qdma_rx_process()`
-stalls: on a Nokia XG-040G-MF, `REG_RX_DMA_IDX` moved `0x2c→0x52` while
-`REG_RX_CPU_IDX` stayed at 15, descriptor 15 was DONE on a 60-byte
-frame, descriptors 0–14 were empty, and `q->tail` was 0. PPPoE
-negotiation never finishes. DHCP still works because it is one packet
-about every 150 s. Author reports 508 forced reconnects over 20 h with
-no recurrence after the size change. Cost stated as 544 extra
-descriptors per QDMA, 1088 total, about 2.1 MiB of RX buffers plus 34
-KiB of descriptors. Not scoped to one SoC.
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `sound/soc/codecs/es8316.c`, with **6 insertions and 8
+deletions** across `es8316_probe()` and `es8316_i2c_probe()`. |
+| 2.2 | Hunk 1 removes the lookup, error check, and missing-clock
+warning from component probe. That probe still enables the clock before
+resetting the codec. Hunk 2 moves the lookup before regulator
+acquisition in I²C probe. A lookup error returns its original errno
+through `dev_err_probe()`. An absent optional clock still permits probe
+to continue. [Submitted diff](https://lkml.iu.edu/2609.2/19241.html) |
+| 2.3 | **Resource lifetime bug.** A successful managed lookup adds a
+devres entry. With a real clock, the common clock framework also
+allocates a consumer and takes a clock-core reference. Component removal
+calls `clk_disable_unprepare()`. The `clk_put()` that releases the
+consumer belongs to the I²C device’s devres cleanup. [Managed clock
+implementation](/home/sasha/linux-cve/drivers/clk/clk-devres.c:12) ·
+[Clock consumer allocation](/home/sasha/linux-
+cve/drivers/clk/clk.c:4261) · [Codec removal](/home/sasha/linux-
+cve/sound/soc/codecs/es8316.c:801) |
+| 2.4 | The fix aligns acquisition with its existing release owner. Its
+material behavior change is timing: the codec now requests a handle even
+before a card binds, and provider errors can defer or fail I²C probe
+earlier. The clock is still enabled only when the component probes. |
 
-**Step 1.4**
-Record: This is a bug fix worded as a size change. “Grow” is the fix for
-a ring the hardware overruns. The later list mail makes the failure mode
-memory corruption, not only a stalled dial-up.
+### Phase 3 — Git history
 
-## PHASE 2: DIFF ANALYSIS
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and the original diffs trace the lifetime mismatch to
+`6dd567dc9648`, which added `devm_clk_get()` in component probe.
+`0db0c62c88b8` converted it to `devm_clk_get_optional()` in the same
+location. The first change was absent from v5.3, both were present by
+v5.4-rc1, and both are ancestors of local `HEAD`. |
+| 3.2 | There is no `Fixes:` trailer. I inspected both introducing
+changes directly. |
+| 3.3 | Recent local changes include regulator support and
+`2b2c908ef687`, which propagates resume cache-sync errors. Neither
+changes clock acquisition. The candidate is part of a multi-codec
+series. |
+| 3.4 | Chancel Liu is a recurring ASoC contributor. Path-limited
+history shows prior card-lifecycle and MCLK work, including
+`de27e0cadcce` and `4c51a83a4fe8`, as well as the companion codec fixes.
+|
+| 3.5 | The candidate uses helpers and fields already present locally.
+The differences between local ES8316 and the candidate’s parent concern
+DAI format selection and resume handling. Neither is a prerequisite. |
 
-**Step 2.1**
-Record: One file, `drivers/net/ethernet/airoha/airoha_eth.h`.
-`RX_DSCP_NUM()` gains a ring-4 arm of 128 and the fallback changes from
-16 to 32. Net +2/−1. Single-macro surgical change. Only caller of the
-macro is `airoha_qdma_init_rx()`.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2**
-Record: Before, rings 2/11/15 have 128 descriptors, ring 0 has 1024, and
-every other ring including ring 4 has 16. After, ring 4 matches 2/11/15
-at 128, and the remaining rings have 32. The new depth is what
-`airoha_qdma_init_rx_queue()` programs into `REG_RX_RING_SIZE` and
-allocates. Normal RX init path, both QDMA instances, both SoCs.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the committed diff to **v2, patch 5 of 21**,
+dated September 23, 2026. It also found v1 dated September 21. Both
+ES8316 diffs have the same patch ID. The subject gained the `codecs:`
+prefix. Cezary Rojewski supplied a review tag. I found no
+ES8316-specific objection or later revision.
+[V1](https://lists.openwall.net/linux-kernel/2026/09/21/1348) ·
+[V2](https://lkml.iu.edu/2609.2/19241.html) · [Review
+reply](https://lkml.iu.edu/2609.2/19594.html) |
+| 4.2 | `b4 dig -w` confirmed recipients included Mark Brown, Liam
+Girdwood, Cezary Rojewski, `linux-sound`, and `linux-kernel`. Local
+`MAINTAINERS` lists Brown and Girdwood for ASoC and Rojewski for Intel
+ASoC. Rojewski reviewed this patch and Brown signed it. [ASoC
+maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) · [Intel ASoC
+maintainers](/home/sasha/linux-cve/MAINTAINERS:12988) |
+| 4.3 | The author explicitly said the individual fixes came from code
+inspection. Hardware testing established the broader card-rebind leak
+pattern on **WM8962**. I found no independent ES8316 incident, affected-
+user count, or hardware test. [Series cover
+letter](https://lore.kernel.org/linux-
+sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
+| 4.4 | The series includes analogous clock moves for ES8323, ES8311,
+and ES8328. Those patches touch separate drivers. ES8316 applies and
+compiles independently. |
+| 4.5 | The exact-subject stable-list search returned no match. A
+broader archive search found no candidate-specific nomination,
+objection, or reason to withhold it. |
 
-**Step 2.3**
-Record: [hardware overrun / logic correctness]. A 16-deep ring is below
-what this QDMA actually honors. Hardware completes descriptors the
-driver did not post, including past the end of the 16×32-byte descriptor
-block. The consumer walks `q->tail` and stops at the first descriptor
-without `QDMA_DESC_DONE_MASK`, so a hole leaves the ring dead. Raising
-the floor to 32 (vendor SDK default, which Lorenzo requested) and giving
-ring 4 the 128 already used for the other burst rings keeps DMA inside
-the allocation and gives the VIP ring the same depth as its siblings.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.4**
-Record: The change is obviously bounded. Sizes 32, 128 and 1024 are
-already programmed on other rings. `RX_RING_SIZE_MASK` is `GENMASK(15,
-0)`. The interrupt threshold `clamp(ndesc >> 3, 1, 32)` stays in range
-(4 for 32, 16 for 128). `page_pool` `pool_size` is 256, which covers
-128. Extra memory is real (~2.1 MiB) and can fail probe with `-ENOMEM`
-only if that allocation fails. Ring 0 already allocates 1024 buffers per
-instance, so this is incremental. No API, no locking, no new behavior
-beyond ring depth.
+| Step | Record: |
+|---|---|
+| 5.1 | The two modified functions are the codec’s I²C probe and ASoC
+component probe. The existing component remove callback supplies the
+other half of the clock-enable lifetime. |
+| 5.2 | The I²C core invokes `es8316_i2c_probe()` through
+`i2c_driver.probe`. On card bind, `snd_soc_bind_card()` reaches
+`soc_probe_link_components()`, `soc_probe_component()`, and
+`snd_soc_component_probe()`, which dispatches to `es8316_probe()`. These
+are driver and card lifecycle paths. [I²C dispatch](/home/sasha/linux-
+cve/drivers/i2c/i2c-core-base.c:593) · [ASoC card
+bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) · [Component
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
+| 5.3 | The codec registers the component with `&i2c_client->dev`, and
+ASoC stores that device in `component->dev`. Card cleanup invokes
+component removal and clears `component->card`, permitting another
+probe. The I²C core releases its devres group on probe failure or driver
+detach. Physical unplug is unnecessary. [Component
+allocation](/home/sasha/linux-cve/sound/soc/soc-component.c:32) · [Card
+removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [I²C
+cleanup](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:599) |
+| 5.4 | The Pinebook Pro provides a concrete configuration. Its
+separately registered `simple-audio-card` references the ES8316, and the
+codec’s I²C node names an actual `mclk` from the Rockchip clock
+controller. Administrative card-driver rebind can therefore revisit
+component probe while the codec remains bound. [Card
+link](/home/sasha/linux-
+cve/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts:161) · [Codec
+clock](/home/sasha/linux-
+cve/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts:654) · [Card
+registration](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732)
+|
+| 5.5 | Local ES8311 and ES8323 also acquire optional MCLK in component
+probe. Their companion commits `5cc3c8f7264e` and `be9bc47e2569`
+independently make the same correction. |
 
-## PHASE 3: GIT HISTORY
+### Phase 6 — Local applicability
 
-**Step 3.1**
-Record: `git blame` on the macro is `b38f4ff0ceacd` (Lorenzo Bianconi,
-2025-02-28), a move into the header. The 16-descriptor fallback was
-introduced with the driver in `23020f049327` (2024-07-14), then at
-`drivers/net/ethernet/mediatek/airoha_eth.c`. That commit is an ancestor
-of HEAD.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` reports **v7.3.6**, commit `1a0388846138`.
+The affected lookup is present at [es8316.c:765](/home/sasha/linux-
+cve/sound/soc/codecs/es8316.c:765). |
+| 6.2 | `git apply --check --verbose` accepted both hunks with line
+offsets only. I applied the unmodified diff to an isolated copy and
+built `sound/soc/codecs/es8316.o` with `CONFIG_SND_SOC_ES8316=m` and
+`CONFIG_COMMON_CLK=y`. |
+| 6.3 | The candidate is outside local `HEAD` ancestry. File history and
+the current probe/remove bodies show no alternative fix for this
+lifetime mismatch. |
 
-**Step 3.2**
-Record: The mailing-list Fixes target `23020f049327` is in this tree
-(`merge-base --is-ancestor` exit 0). Its `RX_DSCP_NUM()` is the same
-expression this tree still has. No intermediate commit changes those
-depths. `e84b89f17a12` (“grow the small RX rings”) is not an ancestor of
-HEAD.
+### Phase 7 — Subsystem context
 
-**Step 3.3**
-Record: Recent airoha history in this tree is unrelated QoS, MIB, NPU
-and DMA fixes. Nothing else resizes these rings. On the list this was v3
-2/2. v1 was four patches, v2 was three. v3 dropped the stall-recovery
-patch because Lorenzo asked for it to be dropped once a larger ring
-stopped the stall. The sibling interrupt patch was later withdrawn by
-the author (see Phase 4). This macro change stands alone.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL**, in the scope of this decision. The change
+affects the ES8316 I²C codec driver. |
+| 7.2 | The local ASoC codec subtree is active. Its latest 20 commits
+include power-management, clock, and audio-control fixes. Blame
+independently establishes that this particular acquisition pattern dates
+to 2019. |
 
-**Step 3.4**
-Record: Vitaliy Sochnev is an external reporter, not the maintainer.
-Lorenzo Bianconi wrote the driver and acked the v2 of this exact diff,
-including the 16→32 change he had requested. Jakub Kicinski applied it.
+### Phase 8 — Impact and risk
 
-**Step 3.5**
-Record: No new helper, type, or field. `RX_DSCP_NUM()` is consumed only
-as the `ndesc` argument of `airoha_qdma_init_rx_queue()`. The two RX-
-path commits the author later named as the tested base are already in
-this tree: `269389ba5398` (set `REG_RX_CPU_IDX` once in
-`airoha_qdma_fill_rx_queue()`) and `bbfb1983944f` (RX headroom). Both
-are ancestors of HEAD. Applies standalone.
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is driver- and configuration-specific. A board with a
+provider-backed MCLK retains a real clock consumer. With the managed
+clock implementation, even an absent optional clock leaves a devres
+entry per successful lookup. The `!CONFIG_HAVE_CLK` stub simply returns
+`NULL`. [Managed lookup](/home/sasha/linux-cve/drivers/clk/clk-
+devres.c:22) · [Clock stub](/home/sasha/linux-
+cve/include/linux/clk.h:1034) |
+| 8.2 | Accumulation requires repeated component probes during one
+codec-driver binding. The verified userspace route is administrative:
+the driver bind and unbind attributes are mode `0200`. I found no
+ordinary playback or unprivileged trigger. Field frequency is unknown.
+[Driver attributes](/home/sasha/linux-cve/drivers/base/bus.c:235) |
+| 8.3 | **MEDIUM severity.** Each additional successful rebind can
+retain another allocation and clock reference until I²C driver detach. I
+found no evidence of a crash, data loss, or audio outage from this
+ES8316 bug. |
+| 8.4 | **Moderate benefit, low regression risk.** The fix stops
+cumulative retention with a single-driver change. Earlier lookup is the
+principal risk. Focused tests covered present and absent clocks, a
+deferred provider, a hard lookup failure, and an enable failure. |
 
-## PHASE 4: MAILING LIST
+### Phase 9 — Synthesis and stable rules
 
-**Step 4.1**
-Record: Thread starts at https://lore.kernel.org/netdev/20260830095717.3
-7218-1-sochnev.v.74@gmail.com/ . v3 cover: https://lore.kernel.org/netde
-v/cover.1788286284.git.sochnev.v.74@gmail.com/ . This patch: https://lor
-e.kernel.org/netdev/978fe95e4c5ddb05ceb7d8c4d00ea2d2203b79d0.1788286284.
-git.sochnev.v.74@gmail.com/ .
+| Step | Record: |
+|---|---|
+| 9.1 | **For backporting:** verified lifetime mismatch, a concrete in-
+tree board, subsystem review, clean application, successful build, and
+focused tests. **Against:** the trigger requires a card lifecycle event,
+lookup moves earlier, and ES8316 hardware coverage is unverified. |
+| 9.2 | The six stable criteria are assessed below against the [local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9). |
+| 9.3 | No exception category is needed. This is an ordinary resource-
+leak fix. |
+| 9.4 | Include the commit in this tree. The verified accumulation and
+small, independently applicable correction outweigh the probe-order
+risk. |
 
-Revisions: v1 (30 Aug 2026, 4 patches, ring-4-only growth on net-next) →
-v2 (1 Sep, 3 patches, fallback raised to 32) → v3 (1 Sep, 2 patches,
-recovery removed). Applied version is v3 2/2, commit `e84b89f17a12` on
-net-next. Lorenzo’s v1 review asked whether 128 on ring 4 still
-reproduced the bug, and asked for the default to change from 16 to 32
-because that is the vendor SDK value. He acked v2 3/3. He asked to drop
-the recovery patch if the larger ring made the stall stop. Jakub
-questioned the companion interrupt patch, not this one.
+| Stable criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS.** Source inspection
+establishes ownership. The patched object built, and the patched
+callbacks passed a mocked lifecycle test. Hardware coverage remains
+open. |
+| 2. Fixes a real bug affecting users | **PASS.** A supported card
+configuration reaches a path that retains a consumer on each rebind. |
+| 3. Important issue | **PASS.** Repeatable kernel resource retention
+accumulates for the codec-driver binding’s lifetime. |
+| 4. Small and contained | **PASS.** One driver, two functions, +6/−8
+lines. |
+| 5. No new feature or API | **PASS.** The patch moves an existing clock
+request. |
+| 6. Applies to this tree | **PASS.** Both hunks applied without edits
+and the resulting object compiled. |
 
-**Step 4.2**
-Record: To: Lorenzo Bianconi, netdev. Cc: upstream@airoha.com, Andrew
-Lunn, David Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni, linux-
-mediatek, linux-arm-kernel, linux-kernel. The driver author reviewed and
-acked it.
+### Verification
 
-**Step 4.3**
-Record: No bugzilla or syzbot entry. The report is the author’s own
-hardware capture, then a follow-up on 6 Sep 2026, https://lore.kernel.or
-g/netdev/20260906063750.719445-1-sochnev.v.74@gmail.com/ , corrected in
-https://lore.kernel.org/netdev/20260906080249.944732-1-
-sochnev.v.74@gmail.com/ .
-
-That follow-up is the severity evidence. On a Nokia XG-040G-MF (AN7583,
-512 MiB), ring 4 at 16 descriptors, UDP to VIP source port 67: the
-descriptor block is 512 bytes and the rest of the coherent page filled
-with a 32-byte pattern (`sizeof(struct airoha_qdma_desc)` is 32: eight
-`__le32`s). `REG_RX_RING_SIZE(4)` read `0x00020010` (threshold 2, size
-16), so the driver programmed the size it intended and hardware still
-wrote past it. Descriptor 16, which does not exist, had `DONE|DROP`,
-`addr == 0`, and the same msg words as the last real descriptor. Three
-panics at size 16 with an out-of-tree LRO patch, and two more with LRO
-forced off so `buf_size` was `PAGE_SIZE/2` and scatter-gather matched
-mainline: `__queue_work` from cpufreq, `sched_balance_rq`, corrupted
-stack end in the scheduler, and `nf_conntrack_hash_check_insert`. One
-panic was ordinary DHCP after a network restart, with no synthetic load.
-At 32 and at 128 the bytes past the ring stayed zero across ~270k
-frames, and there was no panic. The shipped 128/32 configuration then
-completed 1623 PPPoE dial-ups. The author wrote that this “may be worth
-stable” and that 32 behaves as a hardware minimum.
-
-He also withdrew patch 1/2: instrumented runs saw zero `NO_CPU_DSCP`
-events, `q->queued` never hit zero, and images with and without that
-patch failed the same way. Patchwork shows 1/2 with no matching commit
-and 2/2 as `e84b89f17a12`.
-
-**Step 4.4**
-Record: The only patch from the series that landed is this one. The
-recovery patch was dropped at the maintainer’s request. The interrupt
-patch was withdrawn because it does not address the failure. No
-prerequisite commit has to be backported with this macro change.
-
-**Step 4.5**
-Record: The stable discussion is the author’s 6 Sep note on the same
-thread, asking that the DMA-past-the-ring behavior be treated as stable
-material. No stable-list rejection showed up in that thread.
-
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1**
-Record: No function body changes. The macro feeds
-`airoha_qdma_init_rx()` → `airoha_qdma_init_rx_queue()`. The stuck
-consumer is `airoha_qdma_rx_process()`, called from
-`airoha_qdma_rx_napi_poll()`.
-
-**Step 5.2**
-Record: `airoha_qdma_init_rx()` runs from `airoha_qdma_init()` during
-`airoha_hw_init()`, for every RX ring whose bit is set in
-`RX_DONE_INT_MASK`. That mask is both low and high done masks, so all 32
-rings are allocated. `airoha_hw_init()` is the probe path for
-`airoha,en7581-eth` and `airoha,an7583-eth`.
-`airoha_qdma_rx_napi_poll()` is NAPI, scheduled from
-`airoha_irq_handler()` on `RX_DONE`. Reachable for every packet on those
-rings, including VIP control traffic from the moment the port is up.
-
-**Step 5.3**
-Record: Init programs `REG_RX_RING_BASE`, `REG_RX_RING_SIZE` (`ndesc` in
-`GENMASK(15, 0)`), threshold, and `RX_DMA_IDX`, then fills the ring.
-Fill posts `ndesc - 1` buffers and writes `REG_RX_CPU_IDX` once. Process
-stops at the first descriptor without `QDMA_DESC_DONE_MASK`, advances
-`q->tail` modulo `ndesc`, and refills. The IRQ handler keeps only
-`RX_DONE_LOW_INT_MASK` / `RX_DONE_HIGH_INT_MASK` and schedules NAPI from
-those bits. `NO_CPU_DSCP` is enabled in `INT_RX1_MASK`/`INT_RX2_MASK`
-and then cleared in the status write without scheduling NAPI. The author
-later measured that this bit is not what kills the ring.
-
-**Step 5.4**
-Record: Call chain is probe → `airoha_hw_init` → `airoha_fe_init` (VIP
-patterns and `CDM_VIP_QSEL = 4` for CDM1 and CDM2) →
-`airoha_qdma_init_rx(RX_DSCP_NUM(i))`, then traffic → IRQ → NAPI →
-`airoha_qdma_rx_process`. Userspace does not call this directly.
-Bringing up the WAN and receiving PPPoE, DHCP, or any other VIP frame
-does. That is the normal path on these SoCs.
-
-**Step 5.5**
-Record: Rings 2, 11 and 15 are already 128. Ring 0 is already 1024. The
-bug is the rings left at 16, especially ring 4, which is where the VIP
-classifier concentrates the burst. `REG_RX_DSCP_NUM` in `airoha_npu.c`
-is an NPU WLAN register name, not this macro.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. `RX_DSCP_NUM()` at
-`drivers/net/ethernet/airoha/airoha_eth.h:42-46` is still the pre-patch
-expression: 128 for 2/11/15, 1024 for 0, 16 otherwise. Ring 4 is 16. VIP
-setup and both `CDM_VIP_QSEL` writes to 4 are in `airoha_fe_init()`. The
-bug has been in the driver since it was added in 2024, and this tree
-still has it.
-
-**Step 6.2**
-Record: The macro text matches the patch context line for line. Expected
-to apply cleanly. `buf_size` is `PAGE_SIZE / 2`, which is the buffer
-size the memory math and the LRO-off retest used.
-
-**Step 6.3**
-Record: `git log --grep` on this directory found no other “grow the
-small RX rings” commit, and no `NO_CPU_DSCP` handling in the `.c` files.
-Nothing in this tree already fixes the depth.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1**
-Record: [drivers/net/ethernet/airoha] [IMPORTANT]. It is the built-in
-Ethernet on EN7581 and AN7583, used as the WAN/LAN device on CPE such as
-the Nokia XG-040G-MF. Not core networking, and not a leaf staging
-driver.
-
-**Step 7.2**
-Record: The file is actively fixed (QoS, DMA, stats, NPU) through this
-tree. The ring-depth macro itself has not changed since the header move.
-The bad default is original driver behavior, not a recent regression.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1**
-Record: Driver-specific, both supported SoCs. `airoha_fe_init()` and
-`RX_DSCP_NUM()` are shared. There is no DT property that picks a
-different ring 4. Anyone using this driver for PPPoE or DHCP on the VIP
-ring is in the affected set. CONFIG is the airoha Ethernet driver.
-
-**Step 8.2**
-Record: The trigger is ordinary receive traffic on a ring whose
-programmed depth is 16. The author’s load was ~900 pps of VIP-classified
-UDP, and also a plain DHCP exchange after a network restart. PPPoE dial-
-up is enough to wedge ring 4 because several control protocols land on
-it in one burst. A local user is not required. The WAN peer, or the
-device’s own DHCP client, is enough. Timing matters only in the sense
-that a burst has to arrive. The DMA-past-end behavior was repeatable.
-
-**Step 8.3**
-Record: Two failures. The consumer stalls and PPPoE never completes, so
-the WAN stays down. Separately, hardware stores descriptor records past
-the 16-entry block. When those stores leave the coherent page they
-corrupt unrelated kernel memory. Observed panics were in the scheduler,
-cpufreq work, and conntrack, which fits a wild DMA write. Severity:
-CRITICAL. The panic runs were on 6.18.44 plus this driver’s RX path (the
-two commits named above are in 7.3.6), with LRO forced off so the ring
-programming matched mainline. They were not run on this exact 7.3.6
-checkout. The ring allocation and `REG_RX_RING_SIZE` programming those
-runs depended on are the code in this tree.
-
-**Step 8.4**
-Record: Benefit is high: it stops a hardware DMA overrun and a permanent
-loss of the protocols these gateways use for WAN. Risk is low: two
-lines, sizes the vendor SDK and the maintainer already use, no new API,
-memory cost is the 2.1 MiB the commit states and the arithmetic matches
-this tree (`27` rings × 16, plus ring 4’s extra 112, times 2 QDMAs).
-Ratio favors backporting.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1**
-
-For:
-- Real, reproduced failure on hardware this tree supports. PPPoE does
-  not complete. At depth 16 the same ring lets QDMA write past the
-  descriptor allocation, and that has panicked the kernel.
-- The 16-deep default was introduced with the driver and is still what
-  7.3.6 programs.
-- Lorenzo asked for 32, then acked the patch. Jakub applied it. The
-  author later asked that it be considered for stable because of the DMA
-  overrun.
-- The companion patches are not required. Recovery was dropped on
-  purpose. The interrupt patch was withdrawn after measurement showed it
-  was not the failure.
-- The diff matches this file and uses only depths and register fields
-  this driver already uses.
-
-Against:
-- About 2.1 MiB more RX buffer memory at probe, on boards that are often
-  512 MiB. That is the vendor configuration, and probe already allocates
-  the 1024-deep ring 0.
-- The panic log itself is from a 6.18.44 OpenWrt tree with this RX path
-  backported, not from a boot of 7.3.6. The programming it depends on is
-  present here.
-- The commit message still mentions the withdrawn NO_CPU_DSCP patch and
-  lists SIP, which `airoha_fe_vip_setup()` in this tree does not
-  install. The PPPoE, BOOTP/DHCP, ISAKMP, DHCPv6 and LLDP patterns it
-  does install are enough for the reported failure.
-
-Unresolved:
-- Airoha never answered, on this thread, whether 32 is a documented
-  hardware minimum. The before/after dumps are the evidence that 16
-  overruns and 32 does not.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Maintainer-requested constant
-   change, acked, and compared at 16 vs 32 vs 128 on the hardware.
-2. Fixes a real bug that affects users? PASS. WAN PPPoE stuck, and DMA
-   writes past the ring.
-3. Important issue? PASS. Kernel memory corruption and a dead control
-   ring. Severity CRITICAL.
-4. Small and contained? PASS. One macro, two lines.
-5. No new features or APIs? PASS. Existing rings, existing init path,
-   larger depths.
-6. Can apply to this tree? PASS. The macro in 7.3.6 is the pre-image of
-   the diff.
-
-**Step 9.3**
-Record: Not a device-ID, quirk-table, DT, build, or documentation
-exception. It qualifies as a normal bug fix: a too-small DMA ring that
-the hardware overruns.
-
-**Step 9.4**
-This tree still sizes most airoha RX rings, including the shared VIP
-ring, to 16 descriptors. That depth is what the QDMA walks past, which
-stalls PPPoE and can corrupt memory outside the ring. The fix is the
-vendor depth the maintainer asked for, it is already how the other burst
-rings are sized, and it does not depend on the patches that were
-dropped. It should be backported to 7.3.6.
-
-Verification:
-- [Phase 1] Parsed the stored commit `e84b89f17a12`: Acked-by Lorenzo
-  Bianconi, SOB Vitaliy Sochnev and Jakub Kicinski, Link msgid above. No
-  Fixes: line in the object. The v3 mbox does contain `Fixes:
-  23020f049327`.
-- [Phase 1] Commit body describes the ring-4 stall on Nokia XG-040G-MF
-  with `REG_RX_DMA_IDX` `0x2c→0x52`, `REG_RX_CPU_IDX` stuck at 15,
-  `q->tail` 0.
-- [Phase 2] Diff is `RX_DSCP_NUM()` only: add `(_n) == 4 ? 128` and
-  change the fallback from 16 to 32.
-- [Phase 2] `airoha_qdma_init_rx()` passes `RX_DSCP_NUM(i)` into
-  `airoha_qdma_init_rx_queue()`, which writes `REG_RX_RING_SIZE`.
-  `RX_RING_SIZE_MASK` is `GENMASK(15, 0)`. Threshold uses `clamp(ndesc
-  >> 3, 1, 32)`. `page_pool` `pool_size` is 256. `buf_size` is
-  `PAGE_SIZE / 2`.
-- [Phase 2] `struct airoha_qdma_desc` is eight `__le32` fields, 32
-  bytes. 16 descriptors are 512 bytes, matching the follow-up dump.
-- [Phase 3] `git blame -L 40,55
-  drivers/net/ethernet/airoha/airoha_eth.h`: macro last touched by
-  `b38f4ff0ceacd` when it was moved. Original definition in
-  `23020f049327` is the same 16-deep fallback.
-- [Phase 3] `git merge-base --is-ancestor 23020f0493270 HEAD` exit 0.
-  `git merge-base --is-ancestor e84b89f17a12 HEAD` exit 1.
-- [Phase 3] `269389ba5398` and `bbfb1983944f` are ancestors of HEAD.
-- [Phase 4] Fetched the v3 mbox and the v1 thread (`t.mbox.gz`, 23
-  messages). Lorenzo requested 16→32 and acked v2. v3 dropped recovery.
-  Patchwork applied only 2/2 as `e84b89f17a12`.
-- [Phase 4] Follow-up mails `20260906063750` and `20260906080249`: size
-  16 fills memory past the ring and panics; size 32 and 128 do not; LRO-
-  off retest still overruns; author withdrew 1/2 and pointed at this
-  commit for stable.
-- [Phase 5] `airoha_irq_handler()` schedules NAPI only from `RX_DONE_*`
-  masks. `airoha_fe_vip_setup()` programs PPP
-  discovery/LCP/IPCP/CHAP/PAP/IPv6CP, BOOTP, ISAKMP, DHCPv6, LLDP.
-  `airoha_fe_init()` sets `CDM_VIP_QSEL` to 4 on CDM1 and CDM2. Both
-  `en7581` and `an7583` use `airoha_hw_init()`.
-- [Phase 5] `RX_DSCP_NUM(` appears as a call only at `airoha_eth.c:908`.
-  The NPU `REG_RX_DSCP_NUM` is a different register macro.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `7.3.6`. Local
-  macro is still the 16-deep fallback. No prior fix in `git log --grep`
-  for this directory.
-- [Phase 8] Failure mode from the list: DMA past a 16-entry ring, plus a
-  wedged VIP ring so PPPoE never completes. Panic reproduction was on
-  6.18.44 with this RX path, not on a 7.3.6 boot.
-- UNVERIFIED: Airoha did not confirm on the thread that 32 is a
-  documented QDMA minimum. The 16-vs-32 memory dumps are the evidence
-  used here.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the local Makefile, `git describe HEAD`, the upstream
+commit object, and its complete trailers. A path-limited search found
+the candidate on `origin/master`. |
+| 2 | Inspected `git show --stat --patch`, `--numstat`, both local
+callback bodies, and `dev_err_probe()`. Confirmed two initialization
+hunks, the +6/−8 count, and propagation of the lookup errno. |
+| 3 | Blamed both probe regions, inspected `6dd567dc9648` and
+`0db0c62c88b8`, checked release and `HEAD` ancestry, and searched path-
+limited file, author, and clock history. Compared the candidate’s parent
+against the checkout. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Direct
+archive pages and some thread requests returned access or server errors.
+The downloadable v1/v2 mailboxes and mailing-list mirrors supplied the
+submissions, replies, and cover letters. Both posted diffs and the
+commit produced patch ID `f7c6152043105489e33a4d9a5413603b9fe23a86`.
+Archive searches found the submissions and review, with no independent
+ES8316 report or stable-specific discussion identified. |
+| 5 | Traced I²C dispatch, component registration, card bind/unbind,
+clock get/put, and devres release in source. Cross-checked the Pinebook
+Pro clock provider, the simple-card driver, Intel machine-driver
+registration, and the sibling codec diffs. |
+| 6 | Checked candidate ancestry, recent local file history, patch
+applicability, and an isolated x86-64 Kbuild. Object relocations placed
+`devm_clk_get_optional()` in I²C probe and the enable/disable operations
+in the component callbacks. |
+| 7 | Read codec Kconfig, the applicable `MAINTAINERS` entries, and the
+latest 20 local codec-subtree commits. |
+| 8 | Verified sysfs permissions, optional-clock and stub behavior,
+consumer allocation, and release. A userspace harness ran the three
+**patched callback bodies** with mocked kernel services. Two component
+cycles used one lookup and balanced their enables. Missing-clock,
+deferred-lookup, hard-error, and enable-error checks passed. |
+| 9 | Compared the findings with the local stable rules. **Unverified:**
+ES8316 hardware behavior after the patch, field incidence, and affected-
+user count. The verdict relies on the local ownership and call paths. |
 
 **YES**
 
- drivers/net/ethernet/airoha/airoha_eth.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/soc/codecs/es8316.c | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/ethernet/airoha/airoha_eth.h
-index 338fde03a149f..35f1ca66d2e4b 100644
---- a/drivers/net/ethernet/airoha/airoha_eth.h
-+++ b/drivers/net/ethernet/airoha/airoha_eth.h
-@@ -41,9 +41,10 @@
- #define TX_DSCP_NUM			1024
- #define RX_DSCP_NUM(_n)			\
- 	((_n) ==  2 ? 128 :		\
-+	 (_n) ==  4 ? 128 :		\
- 	 (_n) == 11 ? 128 :		\
- 	 (_n) == 15 ? 128 :		\
--	 (_n) ==  0 ? 1024 : 16)
-+	 (_n) ==  0 ? 1024 : 32)
+diff --git a/sound/soc/codecs/es8316.c b/sound/soc/codecs/es8316.c
+index 4c33a243c1e1c..ab8a90129e56a 100644
+--- a/sound/soc/codecs/es8316.c
++++ b/sound/soc/codecs/es8316.c
+@@ -762,14 +762,6 @@ static int es8316_probe(struct snd_soc_component *component)
  
- #define PSE_RSV_PAGES			128
- #define PSE_QUEUE_RSV_PAGES		64
+ 	es8316->component = component;
+ 
+-	es8316->mclk = devm_clk_get_optional(component->dev, "mclk");
+-	if (IS_ERR(es8316->mclk)) {
+-		dev_err(component->dev, "unable to get mclk\n");
+-		return PTR_ERR(es8316->mclk);
+-	}
+-	if (!es8316->mclk)
+-		dev_warn(component->dev, "assuming static mclk\n");
+-
+ 	ret = clk_prepare_enable(es8316->mclk);
+ 	if (ret) {
+ 		dev_err(component->dev, "unable to enable mclk\n");
+@@ -872,6 +864,12 @@ static int es8316_i2c_probe(struct i2c_client *i2c_client)
+ 
+ 	i2c_set_clientdata(i2c_client, es8316);
+ 
++	es8316->mclk = devm_clk_get_optional(dev, "mclk");
++	if (IS_ERR(es8316->mclk))
++		return dev_err_probe(dev, PTR_ERR(es8316->mclk), "unable to get mclk\n");
++	if (!es8316->mclk)
++		dev_warn(dev, "assuming static mclk\n");
++
+ 	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(es8316_supply_names),
+ 					     es8316_supply_names);
+ 	if (ret)
 -- 
 2.53.0
 
