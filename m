@@ -1,62 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873413;
-	b=HbFLO3V/5LIo+mpUrvwxwFGETT/q2sxTOoH005M2i6NXzAdrxNkCHndOYVKJlK804W4l
-	 L7RJk5G90hfZuLSBblMzjMDWNynWRofibYVeqW0+w5qldFjLqUFBjecfItjilVpSMfF+Z
-	 3CsOG+lJ5PoB8B07JSGmZToOwnX95CVP4ITgwlvfp+VJ/TwTPrlppnG+kvkw6VLHfz1Ik
-	 g+Eh+aSU2NalKofCR7/LtqmWCmuSslzh1yH1rsG66EloEbv6pSMGr741VZzcsk0WOnA6v
-	 L5Oz64ekkkTHhqqn/169javpAbxn9Eyo4wT3F25GWUzzknxjUt+3wM8I6Vru42aJdhg==
+	t=1797873409;
+	b=pRPFAX52CaquQovrA3IBuY6UgJ79VvZDtC+z3Lus5bXcX59x1KlimlAL9qbIaxL6tHST
+	 NB+fcTvm4xq3i4MLNmuqyItcP2D4cxWpZjqVMFoeH+vSnadb8qhca5Y7BNh7RhdN4JQok
+	 Pd+cfKpnQkLsKw2pfJ9fytnjMYP7rQiYYg7mLC3P4b68nQSpBcg409GEit0kxImoFXx4r
+	 TFk4+R6vRjV3iuz0W1F1CJ9b4P8ZEhrlntcvjkac0NRwZPKKaZROHHhRwpo7TFVe11gva
+	 GqC9wkiM7mpORvxYmRzoLnHNEsCZajMf7HgfKLxVSYuUqL6LTB6b2fOvbM9pKorz5Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873413;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=MEfduFthg6Cnq3tWIVeJAPj4kK5XJ0v6QB6GO0iLiCY=;
-	b=CdWSLb4lo1Ql1w64LOkF84JknX7EzNkJYtiYT3FvUFFRxOlFXakR53ZzAVNG8H/63S1G
-	 RW6ZhEsAm49183jguWkKTVX1MhuUg/TCAmHsXcidQaRdIvfv5CRiYEq15T9aNtjEU9Yel
-	 V2rhJ4szaYFd/H4qJemavUH6r6zPC6LTVdDO8Mm/tHP8HDiiVA19RxBKm+RFDDcDWDIok
-	 gxNuepFrB8H4hHZ6c1/YDCI7yCvKAk2f5HX8OsIgRJ1Y3qyvBam876WkuTsZN/Fx8KPIH
-	 ugcIZTBZ4oAk9HEd129nrX4gUF2x2ILyBOGjuJeKOWj9FRKkRlnmkva4YQcQPSaRWRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873409;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=o2CFIi1+6pWUnqcmYGeN+fq+FXLn88otafJPErX22FU=;
+	b=KAs/WVJz/9YUVdKTjOec/iF2a77u48wgaL1lQBfO6cidX8ADLBIbraMxFqZWHXJguDnQ
+	 yg3bWTUJMpKM3GC7+09139KRXaS8NJ+OW88/I0+8vQ6MWxERmnDoGRTRjW6peaBHgPEI1
+	 6Amr+39WVQ0fFxKEi/hO8virN3FfOA6GE6It3RrFzPyqc1VD2xrK0NmLyonFxM7a15gbm
+	 tL5X8Wri25rwKhKHY1KidlLX01/uabSAaNRqmnPrEk+bYPcEa06vP4vx5TsVsKIPG+tJX
+	 OAVCuJowJG563vbEtdOnhPv7yhPaHllX7UTYiF2SLwZQD80mGkviRLiw8Jy+GhNoi3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrZDVncs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lXtHswWi;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB0D607C89D;
-	Mon, 21 Dec 2026 17:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4554607B8EF;
+	Mon, 21 Dec 2026 17:16:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4554607B8EF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RrZDVncs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FAE71F008B4;
-	Mon, 21 Dec 2026 17:16:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873412;
-	bh=MEfduFthg6Cnq3tWIVeJAPj4kK5XJ0v6QB6GO0iLiCY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RrZDVncs2W2O92FsBmzltYUws45Z+OAoA+ftpA1rxeuOi6wNUyzqh1KpGMgxu1oF6
-	 5VgcCnDbKHYHAhjbWozkUdGBDkqJeC+FscUBD72nPuNavSexbEFif0m9hknMfb15TK
-	 PYi1sd/+0ZfoVAtODIYHUkYZnj2s74OXXiajdgr6Uvjc47Nzl0aXXBZD2WL/ZVZn2z
-	 AKSLIBXaksNiaxGD8EOs5aHduS28GBkgC0Q4u2hfZMaXW5D4Odq2kZ71YXZAHsvlzX
-	 xXQMrTxV+uhlS6/ddX+Qkegz4h/O+W5debDk0Dwrp7qlQek5LpLojhwps9tjOn52wQ
-	 36EDAoZtF7Wqw==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Baojun Xu <baojun.xu@ti.com>,
-	Mark Brown <broonie@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: amd: acp: Add support for more projects on ACP7.0
-Date: Mon, 21 Dec 2026 11:50:30 -0500
-Message-ID: <20261221171316.1184659-115-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=lXtHswWi
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFUKs21952753;
+	Mon, 21 Dec 2026 17:16:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=o2CFIi
+	1+6pWUnqcmYGeN+fq+FXLn88otafJPErX22FU=; b=lXtHswWihfxXr/y6ybzDtH
+	qgmnPa4tCcN+I2CpNq2mFGXiE8dkfkRSmtqJYSyNkVaMdhf948hz708SUyXvIpHf
+	rUqMPyKRwucFSgWU8ezHzymv/Im10ZMOa8OOfNilnyioPCk6avsi61v3Q34FTIFB
+	OjVY69kLNN6lTNGGB+H+aLu6RssX//xlD3pVCkcoTqex83+QQYoMEF/MxVrqgrI9
+	TLmmrhSj0NRiYC2etw34nP/LgCaH0wSInrtg8ZI2BR3VpJl3fsRguql4omLo9UL9
+	3Y3vPlzddTyCA5EI9rpDowJyML2u3zYOTPvIXEtJQz7m1Z2+MBhsRAEaLAsUsY6g
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkussvhg-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 17:16:47 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLFYK87912261;
+	Mon, 21 Dec 2026 17:16:46 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jp58jwqsk-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 17:16:46 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BLHGjs030016148
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 17:16:45 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 26BBC58059;
+	Mon, 21 Dec 2026 17:16:45 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 28FAC5805D;
+	Mon, 21 Dec 2026 17:16:44 +0000 (GMT)
+Received: from [9.61.7.166] (unknown [9.61.7.166])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 17:16:44 +0000 (GMT)
+Message-ID: <b720a558-222a-4b10-9c3e-697825f8a614@linux.ibm.com>
+Date: Mon, 21 Dec 2026 12:16:43 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,362 +85,232 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/7] s390/vfio-ap: bound the wait for queue reset
+ verification
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261221141358.48320-1-jjherne@linux.ibm.com>
+ <20261221141358.48320-4-jjherne@linux.ibm.com>
+Content-Language: en-US
+From: Anthony Krowiak <akrowiak@linux.ibm.com>
+In-Reply-To: <20261221141358.48320-4-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX1Gryw62dCcy3
+ rxZt0o2rHNr8eUPibRxFvAkuOODAcB74MqrpEEUxwsgQhy3cUamDo7tGrxaDELn9YEz8lT5UDa9
+ Bfy1CGzNTLRJiqUyKNWpOK+gWRaRQA+Jod/XuoZC0zVfGHSGRr3XCHxq+/ls7nbUslnIhyN/W1/
+ q10YeUavIT/PWGt22Vn89c0ImtjXw7dO7oMFr3NnVMaNwqj5s1LjrmmdxJkuJCDv6wTp4ToaN2Y
+ UESOdrDnjOBtIUfe1oeZCyEpE5rlvv8ogToMIkfZcxlX8nXtgjr+W7UyFmk/E3sQSAEzEsJ8JRF
+ tSd3J361qHz268Ude5YXr7nvCrOKiMNxzBLJHDfp0YfAyknPru16HBMHCEavgKFREGkerf0gt4B
+ qByXSv2j/zksKpl7VP4UKOMj9OWCDr+Dylil95F8dvpPxlHdecYftex/MER5/owEsV87ydoOJ+i
+ mrqpGabfVFFqxzohUeg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDA0MSBTYWx0ZWRfX8/4pXvsCL7di
+ +U4ZWva+UvE6+7B57VzGKEisvY5nw3LMMpSqMaNsiEJhWmcj/Ji8Yf43uvV9OEulKvrUG4+/g4g
+ gC2Dgw5abpNpG8rhEcG7/TXUH5EUN9E=
+X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b295eff cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=jvpX7fTEboATWXrxduAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: adaszEpzaA97JmkKzAJtx6SRs9lijqza
+X-Proofpoint-GUID: adaszEpzaA97JmkKzAJtx6SRs9lijqza
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
+ malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210041
 
-From: Baojun Xu <baojun.xu@ti.com>
 
-[ Upstream commit a08578200344eb4b700d273b3b316f44bb8fcde1 ]
 
-Add ACPI match table entries to support additional projects using the
-TAS2783 codec on the ACP7.0 platform.
+On 12/21/26 9:13 AM, Jason J. Herne wrote:
+> apq_reset_check() TAPQ polls the queue until reset/zeroize is confirmed.
+> Commit dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue
+> reset to complete") removed the time limit, because the architecture
+> defines no upper bound for a RAPQ/ZAPQ and giving up early and freeing the
+> AQIC resources could let a still-active queue write to a reused NIB page.
+> 
+> That left the loop with no exit if the reset never completes. This can
+> happen when TAPQ keeps returning a busy/reset-in-progress response, or
+> when the ZAPQ is repeatedly rejected with reset-in-progress or
+> state-change-in-progress (or the queue keeps reporting an asynchronous
+> association failure) and is reissued on every pass. The work item then
+> spins forever, and anything that flushes it, such as
+> vfio_ap_mdev_reset_queues() and vfio_ap_mdev_reset_qlist(), waits
+> forever with it.
+> 
+> Give up after 2 seconds. A timeout does not confirm the queue was
+> reset, so do not free the AQIC resources, which leaks the pinned NIB page
+> rather than risk a write to memory that has been reused.
+> Record the last TAPQ status in q->reset_status, substituting
+> AP_RESPONSE_BUSY if it was AP_RESPONSE_NORMAL, so the queue is not
+> considered passable and the reset callers report -EIO.
+> 
+> This keeps the original safety property (never free resources for a queue
+> whose reset is unconfirmed) while removing the hang.
+> 
+> Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+> Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
 
-Signed-off-by: Baojun Xu <baojun.xu@ti.com>
-Link: https://patch.msgid.link/20261103131755.1558-1-baojun.xu@ti.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
 
-LLM Generated explanations, may be completely bogus:
+I noted a very minor nit below, but you can keep this r-b.
 
-Backport `a08578200344` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138`). It adds five HP board IDs to an existing audio-driver
-quirk. The tree already has the SoundWire machine tables and TAS2783
-codec driver, the patch applies cleanly, and the patched source
-compiles. Before-and-after tests confirmed the intended driver-selection
-change for all five IDs. End-to-end playback on those five models
-remains unverified.
+> ---
+>   drivers/s390/crypto/vfio_ap_ops.c | 101 ++++++++++++++++++++----------
+>   1 file changed, 68 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
+> index dfb3928d4dc2..f4cd58be0368 100644
+> --- a/drivers/s390/crypto/vfio_ap_ops.c
+> +++ b/drivers/s390/crypto/vfio_ap_ops.c
+> @@ -31,6 +31,7 @@
+>   #define AP_QUEUE_IN_USE "in use"
+>   
+>   #define AP_RESET_INTERVAL		20	/* Reset sleep interval (20ms)		*/
+> +#define VFIOAP_RESET_TIMEOUT		2000	/* Max wait for reset to complete (2s)	*/
+>   
+>   static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev *matrix_mdev);
+>   static int vfio_ap_mdev_reset_qlist(struct list_head *qlist);
+> @@ -1971,6 +1972,38 @@ static int apq_status_check(int apqn, struct ap_queue_status *status)
+>   	}
+>   }
+>   
+> +/*
+> + * Record the status of a ZAPQ and act on it.
+> + *
+> + * Returns true if the ZAPQ was accepted (or is still pending) and the caller
+> + * must verify completion with TAPQ. Returns false if the outcome is final and
+> + * the AQIC resources have already been dealt with; q->reset_status holds the
+> + * ZAPQ status so the queue is not passable.
+> + */
+> +static bool vfio_ap_zapq_status_check(struct vfio_ap_queue *q,
+> +				      struct ap_queue_status status)
+> +{
+> +	memcpy(&q->reset_status, &status, sizeof(status));
+> +	switch (status.response_code) {
+> +	case AP_RESPONSE_NORMAL:
+> +	case AP_RESPONSE_RESET_IN_PROGRESS:
+> +	case AP_RESPONSE_BUSY:
+> +	case AP_RESPONSE_STATE_CHANGE_IN_PROGRESS:
+> +		return true;
+> +	case AP_RESPONSE_DECONFIGURED:
+> +	case AP_RESPONSE_CHECKSTOPPED:
+> +	case AP_RESPONSE_Q_NOT_AVAIL:
+> +		vfio_ap_free_aqic_resources(q);
+> +		return false;
+> +	default:
+> +		WARN(true,
+> +		     "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
+> +		     AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
+> +		     status.response_code);
+> +		return false;
+> +	}
+> +}
+> +
+>   #define WAIT_MSG "Waited %dms for reset of queue %02x.%04x (%u, %u, %u)"
+>   
+>   static void apq_reset_check(struct work_struct *reset_work)
+> @@ -2002,6 +2035,28 @@ static void apq_reset_check(struct work_struct *reset_work)
+>   			vfio_ap_free_aqic_resources(q);
+>   			return;
+>   		}
+> +		if (ret == 0 &&
+> +		    q->reset_status.response_code == AP_RESPONSE_NORMAL) {
+> +			/* Tapq rc is 0, and the last zapq was accepted. */
+> +			memcpy(&q->reset_status, &status, sizeof(status));
+> +			if (q->saved_isc != VFIO_AP_ISC_INVALID)
+> +				vfio_ap_free_aqic_resources(q);
+> +			return;
+> +		}
+> +		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
+> +			/*
+> +			 * Reset timed out. The queue could still be active so
+> +			 * leak AQIC resources rather than risk wild DMA write.
+> +			 */
+> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
+> +					    AP_QID_CARD(q->apqn),
+> +					    AP_QID_QUEUE(q->apqn));
+> +			memcpy(&q->reset_status, &status, sizeof(status));
+> +			if (!q->reset_status.response_code)
+> +				/* Record BUSY status so queue is not passable. */
+> +				q->reset_status.response_code = AP_RESPONSE_BUSY;
+> +			return;
+> +		}
+>   		if (ret == -EBUSY) {
+>   			pr_notice_ratelimited(WAIT_MSG, elapsed,
+>   					      AP_QID_CARD(q->apqn),
+> @@ -2009,19 +2064,18 @@ static void apq_reset_check(struct work_struct *reset_work)
+>   					      status.response_code,
+>   					      status.queue_empty,
+>   					      status.irq_enabled);
+> -		} else {
+> -			if (q->reset_status.response_code == AP_RESPONSE_RESET_IN_PROGRESS ||
+> -			    q->reset_status.response_code == AP_RESPONSE_BUSY ||
+> -			    q->reset_status.response_code == AP_RESPONSE_STATE_CHANGE_IN_PROGRESS ||
+> -			    ret == -EAGAIN) {
+> -				status = ap_zapq(q->apqn, 0);
+> -				memcpy(&q->reset_status, &status, sizeof(status));
+> -				continue;
+> -			}
+> -			if (q->saved_isc != VFIO_AP_ISC_INVALID)
+> -				vfio_ap_free_aqic_resources(q);
+> -			break;
+> +			continue;
+>   		}
+> +
+> +		/*
+> +		 * ret == -EAGAIN, or ret == 0 and our previous ZAPQ was rejected.
 
-### Phase 1 — Commit message
+Nit, but the period ('.') should be a comma.
 
-- **1.1 Record:** Subsystem `ASoC: amd: acp`. Action `Add`. The claimed
-  intent is to support additional ACP7.0 systems using TAS2783 speaker
-  amplifiers.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Baojun Xu
-  <baojun.xu@ti.com>`, `Link:
-  https://patch.msgid.link/20261103131755.1558-1-baojun.xu@ti.com`, and
-  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
-  reporter, tester, reviewer, fixes, or stable trailers. [Original submi
-  ssion](https://patch.msgid.link/20261103131755.1558-1-
-  baojun.xu@ti.com)
-- **1.3 Record:** The body identifies the codec and platform. It gives
-  no kernel version, board-specific BIOS flag, playback symptom,
-  reproduction procedure, or test result. Its description of “ACPI match
-  table entries” is imprecise. The diff adds DMI entries that override
-  an ACPI-derived decision.
-- **1.4 Record:** This is a hardware workaround under an enablement
-  subject. A matching board bypasses a firmware flag that can prevent
-  the SoundWire-capable PCI driver from probing.
-
-### Phase 2 — Diff
-
-- **2.1 Record:** One file, one hunk, **35 additions and zero
-  deletions**. Only `acp70_acpi_flag_override_table[]` changes. No
-  function body changes. [Local override table](/home/sasha/linux-
-  cve/sound/soc/amd/acp-config.c:26)
-- **2.2 Record:** On ACP revision `0x70` or later, the five boards
-  previously fell through to `snd_amd_acp_acpi_find_config()`. After the
-  patch, HP board vendor plus one of the following board names returns
-  configuration flag `0` before the ACPI lookup. This is a probe-time
-  decision. [Local selector](/home/sasha/linux-cve/sound/soc/amd/acp-
-  config.c:263)
-
-  | HP project | DMI board name |
-  |---|---|
-  | Cashmere-A | `8EF5` |
-  | Sundae | `8F6D` |
-  | SundaeWhip UMA | `8FA4` |
-  | SundaeWhip DSC | `8FA5` |
-  | Kata-A | `9056` |
-
-- **2.3 Record:** The mechanism is driver selection. The ACPI helper
-  reads `acp-audio-config-flag` and defaults to
-  `FLAG_AMD_LEGACY_ONLY_DMIC` when the property cannot be read.
-  `snd_acp63_probe()` returns `-ENODEV` for a nonzero flag. Returning
-  zero lets that driver proceed to its hardware checks and SoundWire
-  discovery. [ACPI lookup](/home/sasha/linux-cve/sound/soc/amd/acp-
-  config.c:263) · [PCI probe](/home/sasha/linux-
-  cve/sound/soc/amd/ps/pci-ps.c:574)
-- **2.4 Record:** The entries follow the adjacent HP quirks and
-  introduce no callback, allocation, locking, or API. Regression risk is
-  low. Both vendor and board name must match, but `DMI_MATCH` uses
-  substring comparison, so the strings do not guarantee exact model
-  identity. [DMI matcher](/home/sasha/linux-
-  cve/drivers/firmware/dmi_scan.c:847)
-
-### Phase 3 — Git history
-
-- **3.1 Record:** Blame attributes the ACPI flag path to `8527ecc6cf25`,
-  first released in v6.8, and the DMI override to `d0426510a9e1`, first
-  released in v7.0. Both are ancestors of local `HEAD`. The evidence
-  identifies when the mechanism appeared. It does not date the first
-  affected HP firmware.
-- **3.2 Record:** No `Fixes:` target exists to follow. The identifiable
-  omission in this checkout is the five board matches.
-- **3.3 Record:** The same table already covers HP boards `8EA1` and
-  `8EA2` through `8393e0bf593b` and `4d6642d64cd0`. The latter records a
-  controlled hardware comparison on `8EA2`: without the override there
-  was no internal speaker PCM, and with it the TAS2783 amplifiers
-  enumerated and the playback PCM appeared. This verifies the mechanism
-  on a related HP model. [HP hardware test](https://patch.msgid.link/202
-  60825224640.13662-1-hskmahde@gmail.com)
-- **3.4 Record:** Baojun Xu is a listed TI audio maintainer and authored
-  `dedf4ccbcbd2`, which added ACP7.x SoundWire machine data for TAS2783.
-  Vijendar Mukunda is the listed AMD ASoC maintainer. [TI
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:26997) · [AMD
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:1047)
-- **3.5 Record:** The override, Baojun’s machine data, and
-  `28114992dd2f`, which added another TAS2783 machine configuration and
-  codec selection, are all in local `HEAD`. The entire ACP70 SoundWire
-  machine-table file is byte-identical here and in the candidate’s
-  upstream parent. I found no missing kernel prerequisite for this
-  patch. [Local machine table](/home/sasha/linux-
-  cve/sound/soc/amd/acp/amd-acp70-acpi-match.c:795)
-
-### Phase 4 — Mailing-list and hardware evidence
-
-- **4.1 Record:** `b4 dig` matched v2 by patch ID and found two
-  revisions. V1 proposed 296 additions and one deletion across two
-  files. Automated review questioned link IDs, ASUS matching, and
-  machine-table ordering. Andy Shevchenko flagged a stray blank-line
-  removal. V2 dropped all topology edits and ASUS entries. Its automated
-  review flagged the inaccurate commit description. Mark Brown applied
-  v2 upstream. I found no v2 NAK or reviewer request for stable in the
-  retrieved thread. [V1 discussion](https://lore.kernel.org/all/20261103
-  034415.1495-1-baojun.xu@ti.com/T/) · [V2 discussion](https://lore.kern
-  el.org/all/20261103131755.1558-1-baojun.xu@ti.com/T/)
-- **4.2 Record:** `b4 dig -w` showed Mark Brown, Takashi Iwai, Andy
-  Shevchenko, AMD, HP and TI recipients, and the `linux-sound`, `alsa-
-  devel`, and `linux-kernel` lists. Brown’s reply confirms maintainer
-  acceptance. The retrieved thread contains no independent hardware-test
-  acknowledgment. [Maintainer reply](https://lore.kernel.org/all/1793727
-  13592.2270148.14622565162095930987.b4-ty@b4/)
-- **4.3 Record:** The commit link leads to the patch submission.
-  Searches found no independent failure report for these five boards.
-  The `linux-firmware` manifest does corroborate TAS2783 firmware under
-  four IDs, with link 0 and amplifier IDs `9`, `A`, `C`, and `D`
-  matching the local topology. I found no `9056` entry. The driver
-  constructs firmware names from the **PCI subsystem device ID**, so the
-  missing DMI-numbered filename alone does not establish a Kata-A
-  firmware failure. [Firmware manifest
-  examined](https://gitlab.com/kernel-firmware/linux-
-  firmware/-/blob/3c804b10fbda6f0f103cc9007cd7c6a6e5be4c0e/WHENCE) ·
-  [Firmware-name construction](/home/sasha/linux-
-  cve/sound/soc/codecs/tas2783-sdw.c:1190)
-- **4.4 Record:** The maintainer identified v2 as `[1/1]`. The revision
-  and author searches found no later submission or companion kernel
-  patch for these five entries. [V2 thread](https://lore.kernel.org/all/
-  20261103131755.1558-1-baojun.xu@ti.com/T/)
-- **4.5 Record:** Stable-list searches by exact subject and by board IDs
-  plus TAS2783/ACP7.0 returned no candidate-specific discussion. A
-  broader search found the related HP OmniBook quirk. I found no stated
-  stable objection.
-
-### Phase 5 — Code semantics and reachability
-
-- **5.1 Record:** No functions are added or modified.
-  `snd_amd_acp_find_config()` is the sole reader of the changed table.
-- **5.2 Record:** The selector has 12 direct callers, all PCI probe
-  functions. Six are in AMD’s ACP, ACP7x, PS, Renoir, Vangogh, and YC
-  drivers. Six are in the SOF drivers for ACP63, ACP70, ACP7x, Renoir,
-  Rembrandt, and Vangogh. For this case, the PS probe accepts zero, the
-  generic ACP probe requires a legacy flag, and the ACP70 SOF probe
-  requires a SOF flag. [PS probe](/home/sasha/linux-
-  cve/sound/soc/amd/ps/pci-ps.c:585) · [Generic ACP
-  probe](/home/sasha/linux-cve/sound/soc/amd/acp/acp-pci.c:113) · [ACP70
-  SOF probe](/home/sasha/linux-cve/sound/soc/sof/amd/pci-acp70.c:86)
-- **5.3 Record:** `dmi_check_system()` evaluates the table. On a miss,
-  `snd_amd_acp_acpi_find_config()` calls `acpi_dev_get_property()`.
-  After a successful probe, `acp63_sdw_machine_select()` checks
-  discovered peripherals against the existing machine descriptions.
-  [Machine selection](/home/sasha/linux-cve/sound/soc/amd/ps/pci-
-  ps.c:309)
-- **5.4 Record:** PCI probe → configuration check → SoundWire discovery
-  → machine selection and registration → ALSA card registration.
-  Hardware enumeration triggers the changed code. Users encounter the
-  result through the available audio devices. [Discovery and
-  registration](/home/sasha/linux-cve/sound/soc/amd/ps/pci-ps.c:647) ·
-  [ALSA card registration](/home/sasha/linux-cve/sound/soc/amd/acp/acp-
-  sdw-legacy-mach.c:573)
-- **5.5 Record:** The neighboring `8EA1` and `8EA2` entries use the same
-  HP vendor/board-name pairing and the same zero-return path. [Existing
-  HP entries](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:87)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  consistent with the Makefile. All five IDs are absent from the local
-  AMD ASoC code. The selector, SoundWire probe, machine table, and
-  TAS2783 driver are present.
-- **6.2 Record:** `git apply --check --verbose` accepted the upstream
-  diff without adjustment. I applied it to a temporary copy of the local
-  source and compiled `acp-config.o` successfully against the checkout’s
-  prepared x86-64 kernel headers.
-- **6.3 Record:** File history, board-name searches, and the before-
-  patch selector test found no equivalent override. The candidate itself
-  is not an ancestor of `HEAD`.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** in scope. The change affects AMD ASoC
-  platform-audio selection on matching machines. The local legacy
-  SoundWire machine configuration selects the TAS2783 driver when its
-  SDCA and EFI conditions are satisfied. [Machine
-  Kconfig](/home/sasha/linux-cve/sound/soc/amd/acp/Kconfig:168)
-- **7.2 Record:** The subsystem is active. The latest 20 local AMD ASoC
-  changes include SoundWire fixes, board quirks, and TAS2783 Kconfig
-  dependency corrections `68ad2892b7f0` and `febeaa22ec3d`.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is users of matching HP boards
-  with the relevant ACP and SoundWire audio configuration.
-- **8.2 Record:** The decision runs at PCI probe. A nonzero firmware
-  flag, or an unreadable property that defaults to the legacy DMIC-only
-  flag, makes the override consequential. A firmware flag already equal
-  to zero yields the same selection result. Ordinary playback does not
-  invoke the selector.
-- **8.3 Record:** **MEDIUM severity** for hardware functionality. The
-  verified failure mechanism can leave the internal speakers without a
-  playback PCM. The related `8EA2` hardware test demonstrated that
-  outcome. The exact pre-patch symptoms on the five candidate boards
-  remain unverified.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** Restoring eligibility for SoundWire probing can restore a
-  missing audio function. The main residual risks are an unintended DMI
-  substring match and a board whose actual firmware or topology differs
-  from the author’s description.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for inclusion is the narrow hardware quirk,
-  existing local dependencies, clean application, successful
-  compilation, before-and-after selector tests, and measured precedent
-  on related HP hardware. Evidence limiting confidence is the absence of
-  per-board BIOS readings and playback tests, especially for `9056`.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local rules explicitly admit hardware quirks and device ID additions.
-  [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Compiled the patched source
-  and tested the selector on all five IDs with simulated inputs.
-  Hardware playback coverage remains unverified. |
-  | Fixes a real user problem or adds a device ID | PASS | Adds five
-  named board IDs to an existing driver-selection workaround. |
-  | Important issue | PASS | A blocked SoundWire probe can remove
-  internal speaker playback. Hardware quirks expressly qualify. |
-  | Small and contained | PASS | One static table, 35 added lines, one
-  file. |
-  | No new feature or API | PASS | Reuses the existing driver, topology,
-  and override behavior. |
-  | Applies to this tree | PASS | Exact upstream diff passed the
-  applicability check and the patched file compiled. |
-
-- **9.3 Record:** The applicable exception is a **board-specific
-  hardware quirk in an existing driver**.
-- **9.4 Record:** The five entries are suitable for v7.3.6 as submitted.
-  The recommendation rests on the verified driver-selection change and
-  local hardware support. Successful playback on every listed board
-  remains an open hardware-validation question.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Resolved the subject on `origin/master`. `git show` confirmed SHA,
-author, committer, message, and all three trailers. |
-| 2 | Compared the supplied blob IDs and upstream diff. Both showed the
-same five entries and `+35/−0`. Read the local selector, DMI macros, and
-matcher to verify revision gating, substring semantics, and fallback
-behavior. |
-| 3 | Ran line-limited `git blame`, path-limited file and author
-histories, a selector-name history search, and `git merge-base --is-
-ancestor` checks. Read the original selector, override, TAS2783 support,
-and adjacent HP commits. Compared the machine-table blob IDs and checked
-maintainer roles. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read both revision
-mailboxes. Direct web access failed, and `b4` rejected combining `-w`
-with `-m`. Separate calls recovered the recipients and full thread.
-Repeated the archive searches through `lei` by subject, author, board
-ID, and codec. Checked the TI firmware submissions and the pinned
-firmware manifest. |
-| 5 | Semcode was unavailable. `git grep` identified the sole table
-reader and 12 probe callers. Read the relevant probe guards, SoundWire
-discovery, peripheral matching, platform-device registration, and ALSA
-card registration. |
-| 6 | Checked the version tag, Makefile, target ancestry, local board
-IDs, scoped history, and patch applicability. Built the patched
-translation unit in a temporary directory. The tracked target file
-remained unchanged. |
-| 7 | Read AMD and TI maintainer entries, AMD and codec
-Kconfig/Makefiles, and the latest 20 local AMD ASoC commits. |
-| 8 | Compiled and ran the local DMI matcher and ACP selector with
-simulated PCI, DMI, and ACPI inputs. **32 cases passed before and 32
-after**. They covered all five IDs, nonzero and zero flags, an absent
-property, mismatched vendors, an older revision, an existing quirk, and
-an unrelated HP board. Compared the result with the published `8EA2`
-hardware test. |
-| 9 | Read the checkout’s stable rules and confirmed upstream ancestry.
-**Unverified:** actual BIOS flag, installed firmware, runtime topology,
-playback result, and affected-user count for each of the five boards. |
-
-**YES**
-
- sound/soc/amd/acp-config.c | 35 +++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
-
-diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
-index f190d3cdc81e3..b89e3e6172f2c 100644
---- a/sound/soc/amd/acp-config.c
-+++ b/sound/soc/amd/acp-config.c
-@@ -98,6 +98,41 @@ static const struct dmi_system_id acp70_acpi_flag_override_table[] = {
- 			DMI_MATCH(DMI_BOARD_NAME, "8EA2"),
- 		},
- 	},
-+	{
-+		/* HP Cashmere-A */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8EF5"),
-+		},
-+	},
-+	{
-+		/* HP Sundae */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8F6D"),
-+		},
-+	},
-+	{
-+		/* HP SundaeWhip UMA */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8FA4"),
-+		},
-+	},
-+	{
-+		/* HP SundaeWhip DSC */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8FA5"),
-+		},
-+	},
-+	{
-+		/* HP Kata-A */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "9056"),
-+		},
-+	},
- 	{
- 		/* Dell 14S DS14265 */
- 		.matches = {
--- 
-2.53.0
+> +		 * because the queue was busy and is now available. That means
+> +		 * whatever condition was blocking our last zapq has cleared, and
+> +		 * we're free to try again.
+> +		 */
+> +		status = ap_zapq(q->apqn, 0);
+> +		if (!vfio_ap_zapq_status_check(q, status))
+> +			return;
+>   	}
+>   }
+>   
+> @@ -2032,28 +2086,9 @@ static void vfio_ap_mdev_reset_queue(struct vfio_ap_queue *q)
+>   	if (!q)
+>   		return;
+>   	status = ap_zapq(q->apqn, 0);
+> -	memcpy(&q->reset_status, &status, sizeof(status));
+> -	switch (status.response_code) {
+> -	case AP_RESPONSE_NORMAL:
+> -	case AP_RESPONSE_RESET_IN_PROGRESS:
+> -	case AP_RESPONSE_BUSY:
+> -	case AP_RESPONSE_STATE_CHANGE_IN_PROGRESS:
+> -		/*
+> -		 * Let's verify whether the ZAPQ completed successfully on a work queue.
+> -		 */
+> +	if (vfio_ap_zapq_status_check(q, status))
+> +		/* Verify whether the ZAPQ completed successfully on a work queue. */
+>   		queue_work(system_long_wq, &q->reset_work);
+> -		break;
+> -	case AP_RESPONSE_DECONFIGURED:
+> -	case AP_RESPONSE_CHECKSTOPPED:
+> -	case AP_RESPONSE_Q_NOT_AVAIL:
+> -		vfio_ap_free_aqic_resources(q);
+> -		break;
+> -	default:
+> -		WARN(true,
+> -		     "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
+> -		     AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
+> -		     status.response_code);
+> -	}
+>   }
+>   
+>   static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev *matrix_mdev)
 
