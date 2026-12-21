@@ -1,56 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869883;
-	b=kpGugtlFvRn9HX9wyoT3rTKMGkosiHSxzifbuFcOxl3IxipARZY8VWfmpPeNCayEpMVC
-	 PrWikLc0tgCdLkCnzOTfUb5/TUn/vRYsuHkmU/ASc7GOjrnvca5KDbjWd+PnvS3vTH1Hb
-	 stvfiH5xlV3Lqd/OgY9iKrUQzM3EQUhSgShZpgkm/J+QCQDZr8iK6tGXdNZWBPgESA0En
-	 nWd6VBAFCVIDgH7Bx3qSr9PoByvj5xq9LZROg+iTTjQQDFA8lkxYilJ7pDoG8RCNtSchA
-	 hwLDI/KliFFAA8wmEl0leycHBS0YUhSglou5pJPQjCTcyJRRgk/U5Fcon96txbilPyw==
+	t=1797869884;
+	b=ne/Qkq/zOJmgx10g46DE5mr+3PwvwSF2KLIckfPOJsdddgVP3X8fsOSyveQVRxQFEAZ5
+	 zrGHDQLu/AU9UDsc37o/xTJydIiNCfwLfxQXdP3gl4bu5Oef0JEn9SV0/gpoB/eqPQ21j
+	 qv3g/R7c5c5TIaFjwwyizAEOAZ5b+qsX7KKLsd5xIdci3+sFhbQ6kgLqoYsjqJRv6sUMj
+	 paWIuwRwulHOfFgzdLtA8ufmIovmJTwW84Osid761EIfEQbJBE1ArNzDiPcKB2HbjFpKi
+	 FLK9wZKeJSCw8JFFYqJPPAkBHESKYrV2RDnxePZWN7Tu5hDEUhZG44N8HJG6N+bi2uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869883;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
-	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=c3qmhECF9jRwmeQ1NJeeKIaKNaXwGPeiJHN9N6HkRA0=;
-	b=mL9Z3WhnIt1BR5x/m/6FwtkxDE+kX7iDSmyaeol1KfdgP4wAamrWlHKat61vey+YqQJN
-	 3LG8MdELGxxqN5sCFSw6K+Be4lhzGVYgi/w8FKKJL/Tm0gKrhdzpDiojfUstcUm/LB9Mc
-	 VCoXI9aWTZNe8a0umhsAnoJf6zXQZQFeLiEfxRxkDBrpAGKhkpSYn68NZ2PtXpJ9M5Te0
-	 zrYvByEGoxxzwgF8164RkFw/XHONLSbNKLzFP/L99EZ9MHa8uvVL3rfBJFFmfPIhYPlWB
-	 HIrStMcjkuSCtD41TU/Q+PhQWJaxV20BELkb3Y3GAXBL+ElYbWUnEjL+cr2jGzuAPqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869884;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GM5YK5vFRD7yhm/tdKZkcjM3dj6z30oYboBj5VmJMDs=;
+	b=HQ5JPJ/r1GPe262LollMdTW3uCyel4nsAENtlbW3x/12RmKuCvbFUkD0IWB1JJlrBk2t
+	 hyHYuAzE1N5sYPuxMyvylngJmYo9pvPdbr+y9jw3kf1f5FeOlgjp7dkxh0DChpiwmc2dJ
+	 PRwXLqFYfGO4vaJtko1v/Lbk7p3+1giO9EZa/oZ5U2MvtUgLllaHB/t2RB+9OiMwnHWxG
+	 mzcv8+2vD95ZlehiHK1hxSjneb14AWEEe5Lm/eluQl8VZ72lMnunU+A75VYAk1Kn+d5mQ
+	 5m6nALRvOdzwwg1cGcD/T4dwWCtiwR40V2OwRVxWqwF3l+XB5NqG4V7cWtyM4oW2n4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=semi.ac.cn;
-	spf=pass smtp.mailfrom=semi.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.37
-Received: from cstnet.cn (smtp37.cstnet.cn [159.226.251.37])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZTluUsip;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B14D606A336;
-	Mon, 21 Dec 2026 16:18:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B14D606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
-Received: from huanggaobin23$semi.ac.cn ( [159.226.228.94] ) by
- ajax-webmail-APP-12 (Coremail) ; Tue, 22 Dec 2026 00:17:48 +0800
- (GMT+08:00)
-Date: Tue, 22 Dec 2026 00:17:48 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?6buE6auY5b2s?= <huanggaobin23@semi.ac.cn>
-To: "Krishna Chaitanya Chundru" <krishna.chundru@oss.qualcomm.com>
-Cc: bhelgaas@google.com, linux-pci@vger.kernel.org, tj@kernel.org, 
-	lukas@wunner.de, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: Re: [PATCH] PCI/sysfs: Hold device reference across
- device_remove_file_self() in remove_store()
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2024.1-cmXT5 build
- 20240627(e6c6db66) Copyright (c) 2002-2026 www.mailtech.cn cnic.cn
-In-Reply-To: <cd8421df-39ec-4e53-8bd0-b71a60c415b0@oss.qualcomm.com>
-References: <20261221102306.85428-1-huanggaobin23@semi.ac.cn>
- <cd8421df-39ec-4e53-8bd0-b71a60c415b0@oss.qualcomm.com>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1B8606A69E;
+	Mon, 21 Dec 2026 16:18:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZTluUsip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BDF71F000DB;
+	Mon, 21 Dec 2026 16:18:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797869884;
+	bh=GM5YK5vFRD7yhm/tdKZkcjM3dj6z30oYboBj5VmJMDs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZTluUsipd5amBTVTSgiKQuWseT4NHgF5Mh5YBAVsWWmToLlJ+Xp8xoDhjZXIjO8al
+	 TN8u8/qiLk9RQzkshVeHGj++Fu5uy6+sCw08U30gasJkpGZ27FnSVIYenqSa5EyKK+
+	 rJ95fWTexaehxk55l0KQZ/T88PVFiHpAb+egijWY=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Dan Carpenter <dan@pereq.eu>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Marc Zyngier <maz@kernel.org>
+Subject: [PATCH 6.18 213/336] KVM: arm64: nv: Upgrade sub-page TTL hint to maximum size
+Date: Mon, 21 Dec 2026 16:52:34 +0100
+Message-ID: <20261221155108.327746023@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
+References: <20261221155103.306125005@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,49 +63,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <196d6f26.76ffc.1a29965148e.Coremail.huanggaobin23@semi.ac.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:tgCowABHymUsUSlr7pEBAA--.10750W
-X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiBgEIDGspK2INfAACs7
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Transfer-Encoding: 8bit
 
-SGkgS3Jpc2huYSwKCj4gU2luY2UgcGNpX3N0b3BfYW5kX3JlbW92ZV9idXNfZGV2aWNlX2xvY2tl
-ZCgpIGhhcyBtdWx0aXBsZSBjYWxsZXJzLCBoYXZlIHdlCj4gY2hlY2tlZCB3aGV0aGVyIHNpbWls
-YXIgcmFjZXMgYXJlIHBvc3NpYmxlIGluIG90aGVyIHBhdGhzPyBJcyB0aGUgcmVmZXJlbmNlCj4g
-aGFuZGxpbmcgcmVxdWlyZWQgc3BlY2lmaWNhbGx5IGluIHJlbW92ZV9zdG9yZSgpIGJlY2F1c2UK
-PiBkZXZpY2VfcmVtb3ZlX2ZpbGVfc2VsZigpIGRyb3BzIGtlcm5mcyBhY3RpdmUgcHJvdGVjdGlv
-bj8KClllcyAtLSB0aGUgcGNpX2Rldl9nZXQoKS9wY2lfZGV2X3B1dCgpIGhhcyB0byBiZSBpbiBy
-ZW1vdmVfc3RvcmUoKQpzcGVjaWZpY2FsbHkgYmVmb3JlIGRldmljZV9yZW1vdmVfZmlsZV9zZWxm
-KCkuICBPbmNlCmRldmljZV9yZW1vdmVfZmlsZV9zZWxmKCkgZHJvcHMgdGhlIGtlcm5mcyBhY3Rp
-dmUgcHJvdGVjdGlvbiBvbiB0aGUKcmVtb3ZlIGF0dHJpYnV0ZSwgYSBjb25jdXJyZW50IGFuY2Vz
-dG9yIHJlbW92YWwgY2FuIGNvbXBsZXRlCnBjaV9kZXN0cm95X2RldigpIC0+IHB1dF9kZXZpY2Uo
-KSBhbmQgZnJlZSBAcGRldiBiZWZvcmUKcGNpX3N0b3BfYW5kX3JlbW92ZV9idXNfZGV2aWNlX2xv
-Y2tlZCgpIGlzIGV2ZW4gZW50ZXJlZCwgc28gdGFraW5nIGEKcmVmZXJlbmNlIGluc2lkZSBwY2lf
-c3RvcF9hbmRfcmVtb3ZlX2J1c19kZXZpY2VfbG9ja2VkKCkgd291bGQgYWxyZWFkeQpiZSB0b28g
-bGF0ZS4gIHJlbW92ZV9zdG9yZSgpIGlzIGFsc28gdGhlIG9ubHkgY2FsbGVyIG9mCmRldmljZV9y
-ZW1vdmVfZmlsZV9zZWxmKCkgdW5kZXIgZHJpdmVycy9wY2kvLgoKSSBhdWRpdGVkIHRoZSBvdGhl
-ciBzaXggY2FsbGVycyBvZgpwY2lfc3RvcF9hbmRfcmVtb3ZlX2J1c19kZXZpY2VfbG9ja2VkKCkg
-aW4gdGhlIHRyZWU6CgotIENhbGxlcnMgdGhhdCBhbHJlYWR5IGhvbGQgYW4gZXhwbGljaXQgcGNp
-X2RldiByZWZlcmVuY2UgYWNyb3NzIHRoZQogIGNhbGwgKG1hdGNoaW5nIHRoZSBzYW1lIHBhdHRl
-cm4gYXMgdGhpcyBwYXRjaCk6CiAgKiBkcml2ZXJzL3BjaS9jb250cm9sbGVyL3BjaWUtaGlzaS1l
-cnJvci5jIChwY2lfZ2V0X2RvbWFpbl9idXNfYW5kX3Nsb3QoKQogICAgKyBwY2lfZGV2X3B1dCgp
-KQogICogYXJjaC9zMzkwL3BjaS9wY2lfYnVzLmMgKHBjaV9nZXRfc2xvdCgpICsgcGNpX2Rldl9w
-dXQoKSkKICAqIGFyY2gvdW0vZHJpdmVycy92aXJ0LXBjaS5jIChwY2lfZ2V0X3Nsb3QoKSwgdGhv
-dWdoIGl0IGFwcGVhcnMgdG8KICAgIG9taXQgdGhlIG1hdGNoaW5nIHBjaV9kZXZfcHV0KCkpCgog
-IE5vdGUgdGhhdCB0aGUgcGNpX2Rldl9pc19yZW1vdmVkKCkgZWFybHkgcmV0dXJuIGluCiAgcGNp
-X3N0b3BfYW5kX3JlbW92ZV9idXNfZGV2aWNlKCkgcHJvdGVjdHMgYWxsIG9mIHRoZXNlIGNhbGxl
-cnMgYXMgd2VsbAogIGlmIHRoZXkgcmFjZSB3aXRoIGFub3RoZXIgcmVtb3ZhbCB3aGlsZSB3YWl0
-aW5nIG9uCiAgcGNpX3Jlc2Nhbl9yZW1vdmVfbG9jay4KCi0gQ2FsbGVycyBwYXNzaW5nIGEgZHJp
-dmVyLWNhY2hlZCBwb2ludGVyIHdpdGhvdXQgdGFraW5nIGEgcmVmZXJlbmNlOgogICogZHJpdmVy
-cy9wY2kvaG90cGx1Zy9vY3RlcF9ocC5jIChocF9zbG90LT5ocF9wZGV2KQogICogZHJpdmVycy9z
-Y3NpL21wdDNzYXMvbXB0M3Nhc19iYXNlLmMgKGlvYy0+cGRldiBpbiBkZWFkLUlPQyBrdGhyZWFk
-KQogICogZHJpdmVycy9tZXNzYWdlL2Z1c2lvbi9tcHRiYXNlLmMgKGlvYy0+cGNpZGV2IGluIGRl
-YWQtSU9DIGt0aHJlYWQpCgogIE5vbmUgb2YgdGhlc2UgdXNlIGRldmljZV9yZW1vdmVfZmlsZV9z
-ZWxmKCkuICBJZiBhbnkgb2YgdGhlbSBjYW4gcmFjZQogIHdpdGggYW4gZXh0ZXJuYWwgcmVtb3Zh
-bCAoZS5nLiBzeXNmcyByZW1vdmUpIG9uIHRoZSBjYWNoZWQgcG9pbnRlciwKICB0aGF0IGlzIGEg
-c2VwYXJhdGUgcGVyLWRyaXZlciBvYmplY3QgbGlmZXRpbWUgaXNzdWUgdGhhdCBsaWtld2lzZQog
-IHdvdWxkIGhhdmUgdG8gYmUgZml4ZWQgaW4gdGhlIGNhbGxlciBiZWZvcmUgaW52b2tpbmcKICBw
-Y2lfc3RvcF9hbmRfcmVtb3ZlX2J1c19kZXZpY2VfbG9ja2VkKCkuCgpUaGFua3MsCkdhb2Jpbg==
+6.18-stable review patch.  If anyone has any objections, please let me know.
+
+------------------
+
+From: Marc Zyngier <maz@kernel.org>
+
+commit 8980b5ce58246e7663ac73f1ae73492da1b6d554 upstream.
+
+Should a guest be slightly foolish and submit a S2 TLBI with a TTL hint
+that describe a base granule size smaller than the host's page size,
+we take the resulting size at face value and feed it to the S2 unmapping
+code. Which legitimately screams about something not being page-aligned.
+
+The architecture allows us to drop the TLBI on the floor, as we don't
+support a S2 granule size smaller than the host's page size. But it turns
+out that doing so is proving pretty hard (we call compute_tlb_inval_range
+from a number of places, none of which is amenable to an early out).
+
+Instead, detect the annoying case, and pretend that we don't have a TTL
+hint at all, leaving the size upgrade mechanism to take place and use
+the largest possible size for the guest's S2 granule size.
+
+This will still allow nonsensical stuff to get through, such as a 4kB
+level 2 (aka 2MB) from a guest with a 64kB S2 base granule size running
+on a 16kB page size host, but that's not worse than doing nothing, and
+the host code won't get shouty.
+
+Reported-by: Dan Carpenter <dan@pereq.eu>
+Link: https://lore.kernel.org/r/20261123-inval_range-v1-1-815e15797089@pereq.eu
+Fixes: d1de1576dc21 ("KVM: arm64: nv: Handle FEAT_TTL hinted TLB operations")
+Cc: stable@vger.kernel.org
+Reviewed-by: Leonardo Bras <leo.bras@arm.com>
+Reviewed-by: Wei-Lin Chang <weilin.chang@arm.com>
+Tested-by: Dan Carpenter <dan@pereq.eu>
+Link: https://patch.msgid.link/20261123182312.4842-1-maz@kernel.org
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ arch/arm64/kvm/nested.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
+
+--- a/arch/arm64/kvm/nested.c
++++ b/arch/arm64/kvm/nested.c
+@@ -577,6 +577,13 @@ unsigned long compute_tlb_inval_range(st
+ 	 */
+ 	max_size = __ttl_to_size(ttl);
+ 
++	/*
++	 * IMPDEF behaviour: treat subpage TTL-annotated TLBI as the largest
++	 * possible invalidation. Don't try this at home, kids!
++	 */
++	if (max_size < PAGE_SIZE)
++		max_size = 0;
++
+ 	if (!max_size) {
+ 		/* Compute the maximum extent of the invalidation */
+ 		switch (mmu->tlb_vtcr & VTCR_EL2_TG0_MASK) {
+
 
