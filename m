@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811954;
-	b=d3QAiP3TPEuDSGznojYS7WwUih1ikRqbvBHLORnOIX0IUch2PdsqKnkmXsHbFV0Pv+/o
-	 sbwh2Tf5tS1gu+3ZWkULgWobiFPW3aqbyey5ZoVdKVjzp+hUP8YVy+qy/gWEMPIHQtxNE
-	 UW0Oldr1xeiOuM8up27z+SCd+2Ev2vAW4uQQKUNsR8lpkla8Uda8DJ0WMJPVjkGp0XSvv
-	 BCTm8r6PdK9Rrwnz9Mq3bbWt7dQcQu2EkMqd9hAz6d49M0w21upF9QFguN35mPWeZnBvA
-	 LJ88lOAole6hfOB5voQNLvQy+hTNbf02pHCMPN2AhOK0lOevF3kC4EzJmGWCpswBoWw==
+	t=1797812079;
+	b=Ka4ReL0o/O2JkwjPyFR8DbcZ+cBYkaAnf1ZuQ4/8pZDYtdx8p2ajHwbbwBON0cflVNO4
+	 CPm4pdjWSifWrybco2GFIHW9SJiFmPUNAZvrQr+sQwmIHl3BjiQbA5foEtLLcmnYLdQ+N
+	 trOd/ZjWD+4NsdgmeBMUmNOYL9OBx1N/Ht4c9ubLhrPVVRpG5UAybsuzG0RPnzf8fw80h
+	 77R3udZwev3d2Jru2CvzlVdpqaij+X/J55eOQSXSxeUarVPJ11WmLNLPfxU9mJ4pznXKJ
+	 pT4MTmc3zfv4sdGHGzgcACWE/cAAfvB4TNs7Pdmdo/kWC6yszoJSf2uhot9ww+CBsDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797812079;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WseTN/PansjtNRcatkMuNq6W9C5tbdhMBlZaE/Obp+g=;
-	b=buM9NTIPjspe0uWRTTFUXEFzMpqdg7WUa4CtcV6lHeyF6FAa9+EnjhAVDKVX5i309EIp
-	 1BeVOWWeIjrw9HpieVF0eKXe5iq/Npva8UX2a5q9BPP/IExXwYuHL2JG9QwpEWMXec0TZ
-	 YbPk2T0M++x98u13ZjAJWrs0Co43QdMe89eaZxlcEv+yClPuAhbq3wtW7YGWrjhwuroNG
-	 v7bnJNIxcYUCR4Bbwu8NS4lpi9OrOzyA+iSHb0A7NFOn+Muq3ra9p4zz9H6AuWmzz3cp5
-	 ydTBRCzUKeh10QZhPH0uQ2SVIqRWVu0hAUoFuO7qeAN/oBB8qRcYA1pfdtXV8dTH0Bw==
+	bh=3DT1x+33XUvgLtuwVuyV+fkL0AbuI8ZvU+k/54v9zAQ=;
+	b=vTK8LUisgsBiZpBZtBajdnPQTJogHcjxYwwnguw9YQjXt6ybZxgxGusepuA/yjw6MXmE
+	 hkhXRHG0soVbyLfYferYPQgf2X24atQdrJcvSw/S/7gQpmxI6eQ1tyNvMvZVru+ULWhTh
+	 Zu+ZLCwcWrfXkvhncGvSyH34JQaOwpcknybZOoUWmm132goidOkVFnkjSMyWzdAIgd0eG
+	 h3Jv/A3DcXkhGH5OMDnRvIuo9jdO36ABzA342sdOGo0q3hYijWJkweMJX3a87rTKqTVX/
+	 oboHJ4+BwzrVep7fxLLnrCwGm0RbLEmXSUhJwbU6bT0X4mIu3Ojj0N21YDZz1PpIZcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHBhTYjh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3BozPA0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6E0606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:12:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B2A5606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:14:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHBhTYjh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40A751F000DB;
-	Mon, 21 Dec 2026 00:12:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3BozPA0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 850D51F000D9;
+	Mon, 21 Dec 2026 00:14:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797811954;
-	bh=WseTN/PansjtNRcatkMuNq6W9C5tbdhMBlZaE/Obp+g=;
+	s=k20260515; t=1797812079;
+	bh=3DT1x+33XUvgLtuwVuyV+fkL0AbuI8ZvU+k/54v9zAQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fHBhTYjhcyGwnJwf3U40iD4dsl336WGbgAUChCS6ymIAdDgsTZ5tvWzQS1IIYP3zW
-	 KRXwZhwVFCDOnw6g0jLPxDZUYvL9FkIEC5dYQWLyhICI8LhqD7+enqkdgcMJbVLxyn
-	 uBdrnlV0TJR/4XUnhMADPO9jyTquh8nzjm8AhOShT4Py+d6cm84c9OutzwG3tGWS4+
-	 DlWE9Q+oqlai5ZusN0ha4gWR9ctOzJSo3mXBcviIJD57XH6u8CBtNVToeUdSbSNDCp
-	 nf3w0MbZi4DwXyteSli9vCwJDGo8LDvSY6Hz4t/lRpQfLzfDjrvtmfdA1gOtuf0iad
-	 0hDGL8pNJoSmg==
+	b=m3BozPA0IzFxoUnPI6iqYSKryXYN5h1aFFfkM0heypfHih9zjjfS8Rmjjw8mK73hy
+	 FgkyHMQXzweMSD+Z7dvbhbPRWBiVYWENDinV4wcHKPa9wQqv6wnAHJJ+MfPli9XQ1d
+	 k6wAmEh0w4qF2HqXv23NjvME37vlFdtWGiuEnb925pVtI0Afx8KW69/cZs90878O21
+	 rj3uXRcnjNtX0/dBVY+qwr7NBxDO0v1JLDv1W1rWObMqLBvVr+4ZNuBCIWsV/mgi4V
+	 M23D7wo4QSBf/mK4+w+ouJD8Ja/jed4GRYDnwDlDgXkayOMHJM4zpt4mjM6hqUNBIC
+	 Yt7FuSa5cS4hA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Tian Xuechen <202300460064@mail.sdu.edu.cn>,
 	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] pmdomain: ti: Unregister TI SCI power domains on removal
-Date: Sun, 20 Dec 2026 19:12:32 -0500
-Message-ID: <20261221001204.87636-2-sashal@kernel.org>
+Subject: [PATCH 6.1.y] pmdomain: actions: Fix potential stale domains on probe failure
+Date: Sun, 20 Dec 2026 19:14:37 -0500
+Message-ID: <20261221001431.193749-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221001204.87636-1-sashal@kernel.org>
-References: <2026122003-attach-scrubbed-dae2@gregkh>
- <20261221001204.87636-1-sashal@kernel.org>
+In-Reply-To: <2026122020-tactical-deem-37ed@gregkh>
+References: <2026122020-tactical-deem-37ed@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,77 +63,71 @@ Content-Transfer-Encoding: 8bit
 
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-[ Upstream commit c98b3663acd34ecda3c1e983932b43750d129be5 ]
+[ Upstream commit 321505360ca3e7628b7489b678a885e85bfa6282 ]
 
-The TI SCI OF provider and power domains outlive their managed storage
-on removal. Remove the provider first and pair each successful domain
-initialization with a cleanup action that also runs on probe failure.
+If initializing a later domain or registering the provider fails, probe
+cleanup frees domains already linked into the generic power-domain list.
+A later domain-list traversal can then access freed memory.
 
-This issue was found by our static analysis tool under development.
+Check domain initialization errors and remove successfully initialized
+domains before returning a probe error.
 
-Fixes: efa5c01cd7ee ("soc: ti: ti_sci_pm_domains: switch to use multiple genpds instead of one")
+Fixes: aa9f800ded78 ("soc: actions: Add Owl SPS")
 Cc: stable@vger.kernel.org
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Replaced automatic device-node cleanup with explicit of_node_put(np) calls on both new error paths. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/soc/ti/ti_sci_pm_domains.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ drivers/soc/actions/owl-sps.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/soc/ti/ti_sci_pm_domains.c b/drivers/soc/ti/ti_sci_pm_domains.c
-index 313c642be0f1e..8e052f1e9395f 100644
---- a/drivers/soc/ti/ti_sci_pm_domains.c
-+++ b/drivers/soc/ti/ti_sci_pm_domains.c
-@@ -143,6 +143,16 @@ static bool ti_sci_pm_pd_is_on(struct ti_sci_genpd_provider *pd_provider,
- 	return is_on;
- }
- 
-+static void ti_sci_pm_remove_domain(void *data)
-+{
-+	pm_genpd_remove(data);
-+}
-+
-+static void ti_sci_pm_domain_remove(struct platform_device *pdev)
-+{
-+	of_genpd_del_provider(pdev->dev.of_node);
-+}
-+
- static int ti_sci_pm_domain_probe(struct platform_device *pdev)
+diff --git a/drivers/soc/actions/owl-sps.c b/drivers/soc/actions/owl-sps.c
+index 3a586d1f32567..4c39ef9eac889 100644
+--- a/drivers/soc/actions/owl-sps.c
++++ b/drivers/soc/actions/owl-sps.c
+@@ -77,6 +77,7 @@ static int owl_sps_power_off(struct generic_pm_domain *domain)
+ static int owl_sps_init_domain(struct owl_sps *sps, int index)
  {
- 	struct device *dev = &pdev->dev;
-@@ -212,7 +222,14 @@ static int ti_sci_pm_domain_probe(struct platform_device *pdev)
- 				is_on = ti_sci_pm_pd_is_on(pd_provider,
- 							   pd->idx);
+ 	struct owl_sps_domain *pd;
++	int ret;
  
--				pm_genpd_init(&pd->pd, NULL, !is_on);
-+				ret = pm_genpd_init(&pd->pd, NULL, !is_on);
-+				if (ret)
-+					goto err_put_node;
+ 	pd = devm_kzalloc(sps->dev, sizeof(*pd), GFP_KERNEL);
+ 	if (!pd)
+@@ -89,7 +90,9 @@ static int owl_sps_init_domain(struct owl_sps *sps, int index)
+ 	pd->genpd.power_on = owl_sps_power_on;
+ 	pd->genpd.power_off = owl_sps_power_off;
+ 	pd->genpd.flags = pd->info->genpd_flags;
+-	pm_genpd_init(&pd->genpd, NULL, false);
++	ret = pm_genpd_init(&pd->genpd, NULL, false);
++	if (ret)
++		return ret;
+ 
+ 	sps->genpd_data.domains[index] = &pd->genpd;
+ 
+@@ -128,16 +131,21 @@ static int owl_sps_probe(struct platform_device *pdev)
+ 	for (i = 0; i < sps_info->num_domains; i++) {
+ 		ret = owl_sps_init_domain(sps, i);
+ 		if (ret)
+-			return ret;
++			goto remove_domains;
+ 	}
+ 
+ 	ret = of_genpd_add_provider_onecell(pdev->dev.of_node, &sps->genpd_data);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "failed to add provider (%d)", ret);
+-		return ret;
++		goto remove_domains;
+ 	}
+ 
+ 	return 0;
 +
-+				ret = devm_add_action_or_reset(dev, ti_sci_pm_remove_domain,
-+							       &pd->pd);
-+				if (ret)
-+					goto err_put_node;
- 
- 				list_add(&pd->node, &pd_provider->pd_list);
- 			} else {
-@@ -237,10 +254,15 @@ static int ti_sci_pm_domain_probe(struct platform_device *pdev)
- 		pd_provider->data.domains[pd->idx] = &pd->pd;
- 
- 	return of_genpd_add_provider_onecell(dev->of_node, &pd_provider->data);
-+
-+err_put_node:
-+	of_node_put(np);
++remove_domains:
++	while (i--)
++		pm_genpd_remove(sps->genpd_data.domains[i]);
 +	return ret;
  }
  
- static struct platform_driver ti_sci_pm_domains_driver = {
- 	.probe = ti_sci_pm_domain_probe,
-+	.remove_new = ti_sci_pm_domain_remove,
- 	.driver = {
- 		.name = "ti_sci_pm_domains",
- 		.of_match_table = ti_sci_pm_domain_matches,
+ static const struct owl_sps_domain_info s500_sps_domains[] = {
 -- 
 2.53.0
 
