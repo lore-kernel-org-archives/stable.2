@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875367;
-	b=bpP4+6Y5J+UtOg0XkBRRaqq3i7Lf60febnE4yT5cI3ZO6Gr9sI2naOnTP7HiQgJDAg6+
-	 09KNz/2YIhPzQFrFsMLpXJ7kyshb1LIx2LC000EMhEkARdCnV534DRSoeA7hc3cDUJOiL
-	 YFVxAb+upSgeUUN/MFQnzH6JPPqmgglK7jNet+EqK0hsQZ0BI6sjPik7EzTVqgAxvg8G8
-	 H2mAI9TXUgladHTbRH0o/45Md6b+CZc/x0WnjzVDSvDO1MwSrJg4YvrylTIFptWjvgH0T
-	 LGRrx72ofAI3SPZan3IbjyBGL3OxVghpuYZmKv/HBmzfjJEGx3rdXCPguIsmDKQbR8g==
+	t=1797875368;
+	b=gkjByWJaEQQDoEDTPRZD/7qERl4+GL0aTpFTnE0IpmnGwRRWTCIWkYFRIpf63W5Pwb4V
+	 SdHYXeluly2qu9sY/gfpE5wxRBQx95uko1OiR5nrKA0XeqCPWsW/Orf8fc/zevY3H9k5b
+	 k1HFC7XKjajQl/oFgKgCZmLTTG/E1VYV9A5iwsKDI9EsS1ab9he4nyyNKcfyDJaWmmi6V
+	 ninzmLvg5rREUuJZULBH5gD7lBxgQ27Dcvg15scADYGQXOyUpo7vja0DF6SWeghNLFGIt
+	 kMnZEYM9cy/dGkmdcpOG3t0Q7V64TnNXq3q0+1FSsqrYgqewGZH/lvAwrw0rpcVt3Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875368;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Y5jchqIzW7ezoF5YlLcgU9qelKUDUfngeMt6sdAY0sM=;
-	b=QJ0NF8DTOS0GQk6ALNCn15caCzDCtIzMN6Cat5R6L7NRi1ZzqIEx8etVPbwx3li6UyOq
-	 +xaKNMv4PTq3HTQ29VO8sfSb8dWRzVWIEte31JDTxmNxSTWqUigrXgIdDSlZzSfmtm6Nk
-	 5Y7On80MQOoen6q0+crvPQ06IndnWnXzMICyTsFvPoL7Y4J8VF2dnQg9mILyJ/ap4QgkH
-	 jZAwxa8z7Qz6B6+gfnMbj9oOeDCqRV2IeunuBfamBdY6tarDmrowJ7EkkKYu79a2WQt1d
-	 lW+66iPk0zHg/iJWCButfanl4RQt8dr+RMAXRpVKYz1wBOnC9FYVNekJLp6MtusmxoQ==
+	bh=TQ2x3rphMEDnQ374zNyfWQ1ogc/ZLHlz86llo0/p/gs=;
+	b=IoAOhARl/F8CJr0HP+93iOg67hRt0mQHwnMJNWmvcb5eDZJrlmbWeQoHOLqVQ6h8yDla
+	 IVqLfxE/JM1WUTZyAeL2EWmUajLgmyjp9Nc+S4xln0WTrPAm8MWIgaNc5n/CRdQOrmT1a
+	 OSuIv0b7/D5FMhxYFuL7onxN87AUJ9UtTKyhw3Jaa3Tl2Tgnobjb0xLlINUi21H6kixTu
+	 WuAugfrHY1aZAVbIPnBEvfLOSMv9rMWVoy9vHd4+Ofb6JIZIWxxOKn2NtSI9SldIuukkz
+	 NNB6CGnZzG+H5IY1wLgqgCxepScR/X0zFtHGGp58pWPfpWILbz1ZXpzN6ww0G+Z/EhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpHAyLNe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaUaQo0D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196D96075423;
-	Mon, 21 Dec 2026 17:49:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D076B6075AF8;
+	Mon, 21 Dec 2026 17:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpHAyLNe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1F41F000DC;
-	Mon, 21 Dec 2026 17:49:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WaUaQo0D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A2FC1F000DD;
+	Mon, 21 Dec 2026 17:49:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875367;
-	bh=Y5jchqIzW7ezoF5YlLcgU9qelKUDUfngeMt6sdAY0sM=;
+	s=k20260515; t=1797875368;
+	bh=TQ2x3rphMEDnQ374zNyfWQ1ogc/ZLHlz86llo0/p/gs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NpHAyLNeRuCdiKb8sVvXDrWWy/YkuzJF0PYp9vedsOpndjTT9XjR8rSEu3l4Rv5sq
-	 SMgRcV4odbDaQMj0twyTwIr5BG1+7kMNtppTW5wy2hj5UKUnXCbXuxfTrk/rVLT4mQ
-	 4GsMn7hgk9xUbp+9MZ5zWjpZ9u920Yz4prayJJyEexmWZ4Ep5mF591YeArqrwubjk1
-	 y12sulv4K8f84BhYouMDBRt1PFxaBVQGQoho5sklt4hJzuzBoAQaczfdWTX1gmdcvb
-	 CWnk/BLDrPbgjNlCu0vooLoba3kWp3NcLGyGxJOGjmofyXcEFl9mCMmt87LvJt7WP7
-	 LVh1coXE3/BEQ==
+	b=WaUaQo0D46tnCNSYBTtfun0BzhRkMZlVNT4j9o/U76RuDWZrQTnKJaUSgyMonF6+g
+	 E7ssNJXHf6lpkp6cDCbi8exLcF1g7lKTTA1t9YDkDFFlSI8HR6d6+4khbP4rXpj9UA
+	 caP3Zq8DDQtDayUmnSli+H9ss8RaVUvM0OklA9BrP+dzdMf8Mr5LYvy4lxrb8TkhGm
+	 Sahlhxch0VhZouXOQ3AX5soqmOolSkDct6+PSSQi7JnW5QJE6Fke+ATcQ+WSlCQJSN
+	 6exSycwL46/I5zmscbGn/mNjtER/JlTtjZObbvvhI8gPST4HzDpszTACDmEhYOZ2EW
+	 pgKgGV1AgVFRA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nicolai Buchwitz <nb@tipi-net.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux@armlinux.org.uk,
-	jirislaby@kernel.org,
-	linux-serial@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] serial: amba-pl011: drive the bus during break in RS485 mode
-Date: Mon, 21 Dec 2026 12:08:17 -0500
-Message-ID: <20261221171316.1184659-1182-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: amd: acp: Add Lenovo Legion 5 15AGP11 to ACP70 override table
+Date: Mon, 21 Dec 2026 12:08:18 -0500
+Message-ID: <20261221171316.1184659-1183-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,397 +72,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nicolai Buchwitz <nb@tipi-net.de>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit 1b6d660e038b6ba0db07e0f3413c1857073adbba ]
+[ Upstream commit 8f356232d0d563b82f201d75167a84f6c75a4554 ]
 
-In RS485 mode the transceiver is enabled only while data is sent. A
-break set with TIOCSBRK therefore never reaches the bus, and protocols
-that start each frame with a break, like DMX512, do not work.
+The internal DMIC on this ACP 7.0 laptop ("83Q6") captures a constant
+minimum sample value with no signal. Add the DMI entry so the ACP70
+ACPI flag override is applied.
 
-Handle an active break like a transmission. Enable the transceiver
-before setting the break, after delay_rts_before_send if one is
-configured. When the break ends, stop transmitting unless the TX path
-is still sending data.
-
-Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
-Link: https://patch.msgid.link/20261013-devel-pl011-rs485-break-v2-1-31c9f80d3e3d@tipi-net.de
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222230
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261109022621.56376-1-zhangheng@kylinos.cn
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "serial: amba-pl011: drive the bus during break in RS485 mode"
-(mainline 1b6d660e038b6) go to 7.3.y?
+**Backport `8f356232d0d5` to the checked-out Linux v7.3.6 tree.** The
+Lenovo Legion 5 15AGP11 exposes an ACP microphone that records a
+constant minimum value. The owner tested the proposed `83Q6` entry and
+confirmed that the unusable capture device disappeared and the internal
+microphone recorded normally through the Realtek ALC257 codec. The exact
+upstream patch applies cleanly to v7.3.6, and the patched source
+compiles. [Hardware
+test](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
 
-Yes. The tree is v7.3.6 and the patch fixes a real, long-standing bug:
-on a PL011 in RS485 mode, a break requested with TIOCSBRK never reaches
-the bus, so break-led protocols like DMX512 don't work. The commit
-applies cleanly, the two RS485 fixes it sits on are already in this
-tree, and the same bug in max310x was already fixed in this tree.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+- **1.1 — Record:** Subsystem `ASoC: amd: acp:`. Action `Add`. The
+  intent is to select the existing ACP70 configuration override for the
+  Lenovo Legion 5 15AGP11.
+- **1.2 — Record:** The complete trailers are `Closes:
+  https://bugzilla.kernel.org/show_bug.cgi?id=222230`, `Signed-off-by:
+  Zhang Heng <zhangheng@kylinos.cn>`, `Link:
+  https://patch.msgid.link/20261109022621.56376-1-zhangheng@kylinos.cn`,
+  and `Signed-off-by: Mark Brown <broonie@kernel.org>`. There is no
+  formal `Tested-by` trailer. The reporter documented the test in
+  Bugzilla. [Original submission](https://patch.msgid.link/2026110902262
+  1.56376-1-zhangheng@kylinos.cn) · [Test
+  result](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
+- **1.3 — Record:** The message identifies ACP revision 7.0, product
+  `83Q6`, and signal-free capture. It attributes the failure to missing
+  model coverage in the override table. It gives no kernel release,
+  stack trace, or exact firmware property value.
+- **1.4 — Record:** This is an explicit functional fix despite the verb
+  “Add.” The new entry corrects the driver choice for hardware with a
+  demonstrated recording failure.
 
-- **1.1 Subject.** Record: `serial: amba-pl011`, verb "drive". Intent:
-  make the transceiver drive the bus while a break is active in RS485
-  mode. Not worded as a fix, but it describes broken behaviour.
-- **1.2 Tags.** Record: author Nicolai Buchwitz, SoB Greg Kroah-Hartman,
-  Link to the v2 posting. There is no Fixes:, Reported-by:, Tested-by:,
-  Reviewed-by:, Acked-by: or Cc: stable.
-- **1.3 Body.** Record: in RS485 mode the transceiver is enabled only
-  while data is sent, so TIOCSBRK never reaches the bus and "protocols
-  that start each frame with a break, like DMX512, do not work". The
-  symptom is a silent functional failure: the break is set in the
-  register but nothing appears on the wire. The fix treats the break as
-  a transmission:
-  - enable the transceiver first, waiting out `delay_rts_before_send`;
-  - when the break ends, stop transmitting unless the TX path is still
-    busy.
-  - The posting notes say it was found and tested on a CM5 driving a
-    DMX512 fixture.
-- **1.4 Hidden fix?** Record: yes. A break that never reaches the wire
-  is broken TIOCSBRK behaviour, not a new feature. The max310x commit
-  for the same problem was titled "fix breaks not reaching the wire in
-  RS485 mode" and carried a Fixes: tag.
+### Phase 2 — Diff
 
-## Phase 2: Diff
+- **2.1 — Record:** One hunk adds seven lines and removes none in
+  `sound/soc/amd/acp-config.c`. It adds one initializer to
+  `acp70_acpi_flag_override_table`. No function changes.
+- **2.2 — Record:** Before the patch, `83Q6` falls through to
+  `snd_amd_acp_acpi_find_config()`, which reads `acp-audio-config-flag`
+  and defaults to `FLAG_AMD_LEGACY_ONLY_DMIC`. With the entry,
+  `snd_amd_acp_find_config()` returns `0` before that lookup. This
+  decision happens during PCI probe. [Local configuration
+  logic](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:263)
+- **2.3 — Record:** The bug is a missing hardware quirk. The legacy ACP
+  probe accepts either of two nonzero legacy flags. Returning `0` makes
+  it exit with `-ENODEV` before it can register the unusable capture
+  device. [Legacy probe](/home/sasha/linux-cve/sound/soc/amd/acp/acp-
+  pci.c:106)
+- **2.4 — Record:** The entry follows the adjacent Lenovo entries and
+  uses both board vendor `LENOVO` and product name `83Q6`. Both fields
+  match the reporter’s firmware data. The residual matching risk is
+  narrow: `DMI_MATCH` uses substrings, so another product would also
+  match if both strings occurred in its corresponding fields. [Reported
+  DMI
+  data](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2170513) ·
+  [Local DMI matcher](/home/sasha/linux-
+  cve/drivers/firmware/dmi_scan.c:847)
 
-- **2.1 Inventory.** Record: one file, +64/−1. Changes:
-  - a new `rs485_break` field;
-  - a `pl011_dma_tx_queued()` helper (DMA and non-DMA versions);
-  - early return in `pl011_rs485_tx_stop()`;
-  - a `uart_tx_stopped()` check in `pl011_trigger_start_tx()`;
-  - RS485 handling in `pl011_break_ctl()`;
-  - resetting the flag in `pl011_shutdown()` and `pl011_rs485_config()`.
+### Phase 3 — Git history
 
-  It is a single-driver surgical change.
-- **2.2 Flow.** Record:
-  - **Before:** `break_ctl` only toggled LCRH.BRK. With RS485 idle, TXE
-    and RTS/DE stay deasserted, so the break goes nowhere.
-  - **After, break on:** if the state is not already SEND or
-    WAIT_AFTER_RTS, call `pl011_rs485_tx_start()`. If that leaves the
-    state at WAIT_AFTER_RTS, drop the lock,
-    `msleep(delay_rts_before_send)`, re-lock, and move to SEND if the
-    timer hasn't already. Then set BRK.
-  - **During the break:** `rs485_tx_stop()` is a no-op, so an empty TX
-    path cannot drop the transceiver mid-break.
-  - **Break off:** clear the flag. If TX is stopped, or there is no
-    queued DMA and the xmit FIFO is empty, run the normal
-    `rs485_tx_stop()` sequence (drain plus `delay_rts_after_send`).
-  - The `trigger_start_tx` timer no longer restarts TX while the tty is
-    stopped.
-- **2.3 Category.** Record: logic/correctness bug in the RS485 TX state
-  machine. Break is not treated as transmit activity, so the transceiver
-  is never enabled for it.
-- **2.4 Quality.** Record: the code is careful. Every exit path clears
-  the flag (break end, shutdown, rs485_config). `msleep` is legal
-  because `uart_break_ctl()` runs under `guard(mutex)(&port->mutex)`
-  (checked in `serial_core.c`). Non-RS485 ports see no change:
-  `rs485_break` is only set when `SER_RS485_ENABLED`. The only change
-  outside break handling is the `uart_tx_stopped()` check in
-  `trigger_start_tx`. In normal operation `stop_tx` already moves the
-  state out of WAIT_AFTER_RTS when TX stops, so that check rarely fires.
-  Regression risk is low to medium and confined to RS485 plus break.
+- **3.1 — Record:** Blame traces the ACP70 ACPI selection and legacy-
+  DMIC default to `8527ecc6cf254`, first released in v6.8.
+  `d0426510a9e1` introduced the override table in v7.0. Both are
+  ancestors of local `HEAD`. These dates establish the history of the
+  mechanism. The first kernel on which this particular laptop failed is
+  unknown.
+- **3.2 — Record:** There is no `Fixes:` trailer to follow. The report
+  establishes a model-specific omission without identifying a regression
+  commit.
+- **3.3 — Record:** Local file history includes the same override for
+  Lenovo Legion 7 `83V9` (`9ad4c2331d23`) and Yoga Pro 7 `83HN`
+  (`5d35f9be9b54`). The new entry is independent of their behavior.
+- **3.4 — Record:** Zhang Heng is a repeat AMD audio contributor. Local
+  history includes the `83HN` fix and ASUS ACP70 quirk `de0be324fcb9`.
+  `MAINTAINERS` lists Vijendar Mukunda for AMD ASoC and Mark Brown for
+  the broader ASoC layer. [AMD ASoC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:1047) · [ASoC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 — Record:** The required table, DMI macros, and zero-flag
+  handling all exist in v7.3.6. No prerequisite commit or companion
+  patch is needed.
 
-## Phase 3: Git history
+### Phase 4 — Mailing list and hardware report
 
-- **3.1 Blame.** Record: `pl011_break_ctl()` dates back to 2005, with
-  2014/2015/2023 edits. The RS485 state machine came from 8d479237727c
-  ("add RS485 support", v5.15 merge window). The bug has existed since
-  RS485 support was added.
-- **3.2 Fixes: tag.** Record: none. The effective origin is
-  8d479237727c, which is in this tree.
-- **3.3 File history.** Record: upstream order is 8a9750209596b (honour
-  `delay_rts_before_send` for every write), then 97f85204275ae (keep
-  transmitter enabled when disabling RS485), then this commit. v2 was
-  explicitly "rebased onto tty-testing, which has the RS485 TXE and
-  delay_rts_before_send fixes". Both are in 7.3.6 as 86e5bd2e911ad and
-  7a74f375e55db. No later fix for this commit exists in origin/master
-  (v7.4-rc5).
-- **3.4 Author.** Record: Nicolai Buchwitz wrote the two sibling RS485
-  fixes (both tagged Fixes/Cc: stable and both already in 7.3.6). The
-  author is not the maintainer. Greg applied all three.
-- **3.5 Dependencies.** Record: the code depends on the WAIT_AFTER_RTS
-  handling from 8a9750209596b and the `rs485_config` disable path from
-  97f85204275ae; both are present. `uart_tx_stopped`, `kfifo_is_empty`,
-  `msleep` (via `linux/delay.h`) and `dmatx.queued` all exist here. It
-  works standalone in this tree.
+- **4.1 — Record:** `b4 dig` found an exact patch-ID match. Its revision
+  search found one standalone v1, submitted November 9, 2026. The two-
+  message thread contains the submission and Mark Brown’s acceptance. It
+  contains no objection, requested change, or stable nomination. [Submis
+  sion](https://patch.msgid.link/20261109022621.56376-1-
+  zhangheng@kylinos.cn) · [Maintainer
+  reply](https://lore.kernel.org/linux-
+  sound/179427225317.3711751.17308143655014772269.b4-ty@b4/)
+- **4.2 — Record:** `b4 dig -w` and the message headers identify Mark
+  Brown as the direct recipient, with `linux-sound`, `linux-kernel`, and
+  Zhang Heng copied. Brown’s reply confirms maintainer acceptance.
+- **4.3 — Record:** One hardware owner, Jake Worden, documented the
+  failure on two Ubuntu kernel builds. Direct ALSA capture with PipeWire
+  stopped produced `-32768` in every 16-bit sample. After applying the
+  same entry, `arecord` captured real audio through the ALC257 and the
+  `acp-pdm-mach` card disappeared. The test used an Ubuntu kernel based
+  on 7.0.14 and retained the reporter’s HDA options. The Bugzilla patch
+  attachment has the same patch ID as the candidate. [Original
+  report](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0) ·
+  [Before-and-after
+  result](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
+- **4.4 — Record:** The submission and maintainer reply identify a
+  single patch, `[1/1]`. Archive searches for the author, model, and bug
+  number found the same thread.
+- **4.5 — Record:** The archive searches returned no stable-list
+  discussion for `83Q6` or `15AGP11`. Some direct archive requests
+  failed, so this establishes only what the searches found. The decision
+  rests on the hardware test and local code.
 
-## Phase 4: Mailing list
+### Phase 5 — Code semantics
 
-- **4.1 Submission.** Record: `b4 dig -a` found v1 (2026-10-11) and v2
-  (2026-10-13); v2 is what was applied. The v1→v2 change was a rebase
-  only.
-- **4.2 Reviewers.** Record: sent to Russell King, Greg KH and Jiri
-  Slaby, Cc Lino Sanfilippo (the RS485 author), linux-serial and LKML.
-  The only replies were Sashiko ("no issues") on both versions and
-  Greg's "Does not apply to the tty-testing branch" on v1. There was no
-  human code review and no NAK.
-- **4.3 Bug report.** Record: none external; the author found it on
-  hardware (CM5 DMX master). They also note the 8250 em485 code probably
-  has the same issue.
-- **4.4 Series.** Record: single patch. The related RS485 fixes are
-  separate patches already in the tree.
-- **4.5 Stable discussion.** Record: none found. Related precedent:
-  max310x commit 4efacb600bf98 (same bug class) is in 7.3.y as
-  8b8ef09b1340a.
+- **5.1 — Record:** The only changed symbol is the table. Its direct
+  consumer is `snd_amd_acp_find_config()`.
+- **5.2 — Record:** A source search found 12 direct callers, all PCI
+  probes. Six are in AMD ASoC drivers for generic ACP, ACP7x, PS,
+  Renoir, Vangogh, and YC. Six are in AMD SOF drivers for ACP63, ACP70,
+  ACP7x, Rembrandt, Renoir, and Vangogh. The reporter identified the
+  generic legacy `snd_acp_pci` driver on this machine.
+- **5.3 — Record:** For revision `0x70`, the selector calls
+  `dmi_check_system()`. A match returns `0`; a miss invokes the ACPI
+  helper. Downstream, `acp_machine_select()` can register `acp-pdm-mach`
+  when the legacy-DMIC flag and PDM-device condition are set.
+  [Selector](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:275) ·
+  [Machine registration](/home/sasha/linux-cve/sound/soc/amd/acp/acp-
+  legacy-common.c:467)
+- **5.4 — Record:** PCI probe selects the configuration before creating
+  the ACP platform and machine devices. Users encounter the resulting
+  fault by recording from the exposed ALSA PCM device. The reporter
+  demonstrated that path with direct hardware capture. [Probe and device
+  creation](/home/sasha/linux-cve/sound/soc/amd/acp/acp-pci.c:180) ·
+  [Hardware
+  report](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0)
+- **5.5 — Record:** Local entries for `83W5`, `83V9`, and `83HN` use the
+  same `LENOVO` board-vendor and product-name pattern. [Neighboring
+  entries](/home/sasha/linux-cve/sound/soc/amd/acp-config.c:48)
 
-## Phase 5: Code semantics
+### Phase 6 — Local applicability
 
-- **5.1 Functions.** Record: `pl011_break_ctl`, `pl011_rs485_tx_stop`,
-  `pl011_trigger_start_tx`, `pl011_shutdown`, `pl011_rs485_config`, and
-  the new `pl011_dma_tx_queued`.
-- **5.2 Callers.** Record: `break_ctl` is reached from the
-  TIOCSBRK/TIOCCBRK/TCSBRK ioctls (`tcsendbreak`) through
-  `uart_break_ctl()` under the port mutex. `rs485_tx_stop` is reached
-  from `pl011_stop_tx()` (TX IRQ, DMA completion, flow control) and the
-  stop hrtimer.
-- **5.3 Callees.** Record: `pl011_rs485_tx_start` (TXE/RTS plus the
-  start hrtimer), `pl011_start_tx`, `hrtimer_try_to_cancel`, `msleep`.
-- **5.4 Reachability.** Record: any user with the tty open can call
-  `tcsendbreak()`; the fix only matters when RS485 is enabled via DT or
-  TIOCSRS485.
-- **5.5 Similar code.** Record: max310x had the same bug and was fixed
-  in 7.3.y; 8250 em485 likely has it too (author's claim, not checked).
+- **6.1 — Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The local tree contains the affected probe and
+  override table, and the table lacks `83Q6`. The workspace `.config`
+  disables `CONFIG_SND_SOC`, so that particular build configuration does
+  not exercise the driver.
+- **6.2 — Record:** `git apply --check --verbose` accepted the exact
+  upstream diff against the checkout. I also applied it to an isolated
+  copy of the local source and compiled `acp-config.o` with the
+  checkout’s v7.3.6 Kbuild headers. The resulting x86-64 object contains
+  `83Q6`. No adjustment was needed.
+- **6.3 — Record:** Searches for `83Q6` and `15AGP11` in local sound
+  code and the target file’s history found no equivalent ACP fix. The
+  existing sibling entries do not match the reported product name.
 
-## Phase 6: This tree
+### Phase 7 — Subsystem
 
-- **6.1 Code present?** Record: yes. The RS485 state machine and
-  `break_ctl` are in 7.3.6, and the bug is present.
-- **6.2 Backport difficulty.** Record: `git apply --check` succeeds. The
-  file differs from the upstream parent only in unrelated DMA API
-  conversions (`dmaengine_get_dma_device` and similar), none in the
-  patched hunks.
-- **6.3 Related fixes already here?** Record: none for pl011 break; the
-  two prerequisite RS485 fixes are present.
+- **7.1 — Record:** **PERIPHERAL** under the requested scale. The change
+  concerns AMD ASoC driver selection for a specific laptop model. [AMD
+  ASoC ownership](/home/sasha/linux-cve/MAINTAINERS:1047)
+- **7.2 — Record:** The last 20 local changes under `sound/soc/amd/`
+  include hardware quirks, DMA cleanup fixes, and probe/remove fixes.
+  The subsystem and its quirk tables are actively maintained.
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-- **7.1** Record: TTY serial, PL011 driver. Peripheral, but PL011 is a
-  very common ARM UART (Raspberry Pi, many SoCs), and RS485 is used in
-  industrial and lighting setups.
-- **7.2** Record: active; several pl011 RS485 fixes landed in 7.3 and
-  7.4.
+- **8.1 — Record:** The affected population is users of matching Lenovo
+  hardware running the ACP audio drivers. The reported device is PCI
+  `1022:15e2`, revision `0x70`. [Hardware
+  inventory](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0)
+- **8.2 — Record:** Probe establishes the bad device selection.
+  Recording exposes it under ordinary use, both after cold boot and
+  after resume on the reported machine. A user with access to the
+  capture device can observe it through ALSA. No timing race is
+  involved.
+  [Reproduction](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c0)
+- **8.3 — Record:** **MEDIUM severity.** The advertised microphone input
+  delivers no usable audio. The owner confirmed restoration of normal
+  recording. [Test
+  result](https://bugzilla.kernel.org/show_bug.cgi?id=222230#c4)
+- **8.4 — Record:** **High benefit for affected users, low regression
+  risk.** The change removes a demonstrated recording failure through an
+  existing, hardware-tested override. The main residual risk is the two-
+  field substring match described in step 2.4.
 
-## Phase 8: Impact and risk
+### Phase 9 — Synthesis
 
-- **8.1 Who is affected.** Record: PL011 ports in RS485 mode that use
-  breaks (DMX512, LIN-style framing).
-- **8.2 Trigger.** Record: every break sent in RS485 mode. It fails
-  deterministically, not as a race.
-- **8.3 Severity.** Record: total functional failure of break-led
-  protocols (no data corruption or crash). MEDIUM-HIGH for affected
-  users.
-- **8.4 Risk vs benefit.** Record: benefit is that a broken ioctl works
-  on the wire; risk is low to medium (65 lines, tested on hardware,
-  confined to RS485 plus break). The ratio is favourable.
+- **9.1 — Record:** Evidence for backporting includes direct hardware
+  reproduction, a successful same-entry retest, verified DMI values, an
+  existing local implementation, a clean apply, and a successful object
+  build. The limitations are the substring match and the absence of a
+  hardware run using this exact v7.3.6 build. The precise BIOS property
+  value and total affected population remain unverified.
+- **9.2 — Record:** The six requested criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10)
 
-## Phase 9: Synthesis
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Reported DMI fields match, the
+owner verified recording, and the patched local object compiles. |
+| Fixes a real user bug | PASS | Direct hardware capture returned one
+constant value before the change. |
+| Important issue | PASS | A hardware quirk restores usable internal
+microphone capture. |
+| Small and contained | PASS | Seven additions in one table, with zero
+deletions. |
+| No new feature or API | PASS | Uses the existing override and driver-
+selection interface. |
+| Applies to this tree | PASS | The upstream diff passes `git apply
+--check` on v7.3.6. |
 
-- **For:**
-  - It is a real, deterministic bug since v5.15: TIOCSBRK does nothing
-    on the bus in RS485 mode.
-  - It was tested on real hardware.
-  - It is a single file, contained to the RS485 break path, and applies
-    cleanly.
-  - Its prerequisites are already in 7.3.6.
-  - The same fix for max310x is already in 7.3.y, which keeps behaviour
-    consistent across drivers.
-- **Against:**
-  - The author tagged the sibling fixes for stable but not this one; the
-    branch name is `devel-`.
-  - No human Reviewed-by.
-  - It adds an `msleep` and lock drop to `break_ctl`, a moderately
-    subtle state-machine interaction.
-- **Unresolved:** exact PL011 BRK behaviour on the pin while TXE is
-  clear (not checked against the TRM).
-- **Stable rules checklist:**
-  1. Correct and tested: PASS. Tested on hardware; my logic audit found
-     no issues.
-  2. Fixes a real bug: PASS.
-  3. Important: PASS, borderline. It is total failure of a feature for
-     RS485 users.
-  4. Small: PASS (+64/−1, one file).
-  5. No new API: PASS. Existing ioctl semantics, no new uAPI.
-  6. Applies: PASS.
-- **9.3 Exception category:** none.
-- **9.4 Decision:** YES. A user-visible bug with deterministic failure,
-  low risk outside RS485 plus break, and a matching max310x fix already
-  in this tree.
+- **9.3 — Record:** The applicable stable exception is a hardware-
+  specific quirk in an existing driver.
+- **9.4 — Record:** The hardware evidence and local applicability
+  support taking the commit unchanged.
 
-## Verification
+### Verification
 
-- [Phase 1] Read the upstream message of 1b6d660e038b6: no
-  Fixes/Cc/Reported tags; DMX512 symptom described.
-- [Phase 2] Read the diff hunks and the in-tree `pl011_rs485_tx_start`,
-  `pl011_rs485_tx_stop`, `pl011_stop_tx`, `pl011_start_tx` and
-  `pl011_trigger_start_tx`. Walked the state transitions for break
-  on/off, stopped tty, and `rs485_config` disabling RS485 mid-break.
-- [Phase 2] Read `uart_break_ctl()` in `serial_core.c`: it holds
-  `guard(mutex)(&port->mutex)`, so `msleep` is legal.
-- [Phase 3] `git blame` on `pl011_break_ctl`: lines from 2005–2023. `git
-  describe --contains 8d479237727c` gives the v5.15 merge window.
-- [Phase 3] `git merge-base --is-ancestor`: 86e5bd2e911ad, 7a74f375e55db
-  and 8b8ef09b1340a are all in HEAD.
-- [Phase 3] `git log origin/master -- amba-pl011.c`: no follow-up fix
-  after 1b6d660e038b6 up to v7.4-rc5.
-- [Phase 4] `b4 dig -a`: v1 (2026-10-11) and v2 (2026-10-13); v2
-  applied.
-- [Phase 4] `lei q` on both message-ids: only Sashiko "no issues"
-  replies and Greg's "does not apply" on v1; no NAK or human review.
-- [Phase 5] `git log --grep` found max310x 4efacb600bf98 (same bug
-  class, Fixes: tag), present here as 8b8ef09b1340a.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- [Phase 6] `git apply --check` of the format-patch succeeds.
-- [Phase 6] Diff of the file from the upstream parent to HEAD: only DMA
-  API hunks, none overlapping the patch.
-- UNVERIFIED: whether 8250 em485 has the same bug (author's claim).
-- UNVERIFIED: PL011 pin behaviour with BRK set and TXE clear.
-- UNVERIFIED: the hardware test; I relied on the author's statement.
-- NOT RUN: a compile test. The touched code and every symbol it uses are
-  identical to the upstream parent.
+| Phase | Verification actions and results |
+|---|---|
+| 1 | Identified the checkout with `git describe`, `git rev-parse`, and
+the Makefile. A path-limited subject search located the commit on
+`origin/master`; `git show` verified its body and trailers. The project-
+specific memory directory had no `memory/` index. |
+| 2 | `git show --numstat` and the diff confirmed `+7/−0`. Read the
+local selector, ACPI helper, flag constants, `DMI_MATCH` definition, and
+DMI matcher to verify the before-and-after behavior. |
+| 3 | Ran line-limited `git blame`, inspected the origin and sibling
+commits, and used `git merge-base --is-ancestor` against `HEAD` and
+release tags. Path-limited file, function, and author histories
+established the prerequisites and contributor record. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read the
+saved thread. Read Bugzilla, its comments and patch attachment, and the
+linked Launchpad DMI inventory. Compared attachment and commit with `git
+patch-id --stable`; both produced `316a51cb103c`. Direct web requests
+encountered access errors, and an initial archive API query failed to
+initialize. The saved thread, direct Bugzilla requests, and subsequent
+archive searches supplied the evidence. Stable-specific model searches
+returned 404 or no hits; a control query returned stable-list mail. |
+| 5 | Semcode was unavailable. Used `git grep`, Kconfig, and source
+inspection to enumerate the 12 probe callers, trace legacy machine
+registration and ALSA capture, and compare neighboring entries. |
+| 6 | Verified the target file matched `HEAD`, checked recent history
+and model-name searches, ran the clean-apply check, and compiled the
+patched translation unit in isolation. Two archive build-error hits
+referred to a different CI merge, `d986a3c94d54`; the local patched
+object compiled successfully. |
+| 7 | Read the relevant `MAINTAINERS` entries and the last 20 path-
+limited AMD ASoC commits. |
+| 8 | Cross-checked the reporter’s PCI revision, DMI fields, capture
+samples, and post-patch device selection against the local probe
+conditions. The hardware retest was on the reporter’s Ubuntu build.
+Runtime behavior on a physical 83Q6 running this exact checkout remains
+unverified. |
+| 9 | Compared the evidence with the checkout’s stable rules.
+`checkpatch.pl` reported zero errors and zero warnings. |
 
 **YES**
 
- drivers/tty/serial/amba-pl011.c | 65 ++++++++++++++++++++++++++++++++-
- 1 file changed, 64 insertions(+), 1 deletion(-)
+ sound/soc/amd/acp-config.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
-index c5e3b120060f9..5e1a6122cd177 100644
---- a/drivers/tty/serial/amba-pl011.c
-+++ b/drivers/tty/serial/amba-pl011.c
-@@ -327,6 +327,7 @@ struct uart_amba_port {
- 	char			type[12];
- 	ktime_t			rs485_tx_drain_interval; /* nano */
- 	enum pl011_rs485_tx_state	rs485_tx_state;
-+	bool			rs485_break;
- 	struct hrtimer		trigger_start_tx;
- 	struct hrtimer		trigger_stop_tx;
- 	bool			console_line_ended;
-@@ -1280,6 +1281,11 @@ static inline bool pl011_dma_rx_running(struct uart_amba_port *uap)
- 	return uap->using_rx_dma && uap->dmarx.running;
- }
- 
-+static inline bool pl011_dma_tx_queued(struct uart_amba_port *uap)
-+{
-+	return uap->dmatx.queued;
-+}
-+
- #else
- /* Blank functions if the DMA engine is not available */
- static inline void pl011_dma_remove(struct uart_amba_port *uap)
-@@ -1331,6 +1337,11 @@ static inline bool pl011_dma_rx_running(struct uart_amba_port *uap)
- 	return false;
- }
- 
-+static inline bool pl011_dma_tx_queued(struct uart_amba_port *uap)
-+{
-+	return false;
-+}
-+
- #define pl011_dma_flush_buffer	NULL
- #endif
- 
-@@ -1358,6 +1369,10 @@ static void pl011_rs485_tx_stop(struct uart_amba_port *uap)
- {
- 	struct uart_port *port = &uap->port;
- 
-+	/* pl011_break_ctl() stops the transmission when the break ends */
-+	if (uap->rs485_break)
-+		return;
-+
- 	if (uap->rs485_tx_state == SEND)
- 		uap->rs485_tx_state = WAIT_AFTER_SEND;
- 
-@@ -1480,7 +1495,9 @@ static enum hrtimer_restart pl011_trigger_start_tx(struct hrtimer *t)
- 	uart_port_lock_irqsave(&uap->port, &flags);
- 	if (uap->rs485_tx_state == WAIT_AFTER_RTS) {
- 		uap->rs485_tx_state = SEND;
--		pl011_start_tx(&uap->port);
-+		/* A break can arm the timer while TX is stopped */
-+		if (!uart_tx_stopped(&uap->port))
-+			pl011_start_tx(&uap->port);
- 	}
- 	uart_port_unlock_irqrestore(&uap->port, flags);
- 
-@@ -1773,16 +1790,60 @@ static void pl011_break_ctl(struct uart_port *port, int break_state)
- {
- 	struct uart_amba_port *uap =
- 	    container_of(port, struct uart_amba_port, port);
-+	struct tty_port *tport = &port->state->port;
-+	bool rs485 = port->rs485.flags & SER_RS485_ENABLED;
- 	unsigned long flags;
- 	unsigned int lcr_h;
- 
- 	uart_port_lock_irqsave(&uap->port, &flags);
-+
-+	/*
-+	 * In RS485 mode the transceiver only drives the bus while
-+	 * transmitting. Treat a break as a transmission.
-+	 */
-+	if (rs485 && break_state == -1 && !uap->rs485_break) {
-+		uap->rs485_break = true;
-+
-+		/* Pending data already enabled the transceiver */
-+		if (uap->rs485_tx_state != SEND &&
-+		    uap->rs485_tx_state != WAIT_AFTER_RTS)
-+			pl011_rs485_tx_start(uap);
-+
-+		/*
-+		 * Wait out delay_rts_before_send before starting the break.
-+		 * The state stays WAIT_AFTER_RTS, so the TX path behaves as
-+		 * without a break. Start it here if trigger_start_tx is late.
-+		 */
-+		if (uap->rs485_tx_state == WAIT_AFTER_RTS) {
-+			uart_port_unlock_irqrestore(&uap->port, flags);
-+			msleep(port->rs485.delay_rts_before_send);
-+			uart_port_lock_irqsave(&uap->port, &flags);
-+
-+			if (uap->rs485_tx_state == WAIT_AFTER_RTS) {
-+				hrtimer_try_to_cancel(&uap->trigger_start_tx);
-+				uap->rs485_tx_state = SEND;
-+				if (!uart_tx_stopped(port))
-+					pl011_start_tx(port);
-+			}
-+		}
-+	}
-+
- 	lcr_h = pl011_read(uap, REG_LCRH_TX);
- 	if (break_state == -1)
- 		lcr_h |= UART01x_LCRH_BRK;
- 	else
- 		lcr_h &= ~UART01x_LCRH_BRK;
- 	pl011_write(lcr_h, uap, REG_LCRH_TX);
-+
-+	if (break_state == 0 && uap->rs485_break) {
-+		uap->rs485_break = false;
-+		/* An active TX path stops the transmission when it is done */
-+		if (rs485 && (uart_tx_stopped(port) ||
-+			      (!pl011_dma_tx_queued(uap) &&
-+			       kfifo_is_empty(&tport->xmit_fifo))))
-+			pl011_rs485_tx_stop(uap);
-+	}
-+
- 	uart_port_unlock_irqrestore(&uap->port, flags);
- }
- 
-@@ -2103,6 +2164,7 @@ static void pl011_shutdown(struct uart_port *port)
- 	hrtimer_cancel(&uap->trigger_stop_tx);
- 
- 	uart_port_lock_irq(port);
-+	uap->rs485_break = false;
- 	if (uap->rs485_tx_state != OFF)
- 		pl011_rs485_tx_stop_now(uap);
- 	uart_port_unlock_irq(port);
-@@ -2399,6 +2461,7 @@ static int pl011_rs485_config(struct uart_port *port, struct ktermios *termios,
- 	struct uart_amba_port *uap =
- 		container_of(port, struct uart_amba_port, port);
- 
-+	uap->rs485_break = false;
- 	if ((port->rs485.flags & SER_RS485_ENABLED) &&
- 	    !(rs485->flags & SER_RS485_ENABLED)) {
- 		bool tx_pending = uap->rs485_tx_state == WAIT_AFTER_RTS;
+diff --git a/sound/soc/amd/acp-config.c b/sound/soc/amd/acp-config.c
+index 22ab20802f995..841c94824efdf 100644
+--- a/sound/soc/amd/acp-config.c
++++ b/sound/soc/amd/acp-config.c
+@@ -65,6 +65,13 @@ static const struct dmi_system_id acp70_acpi_flag_override_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "83HN"),
+ 		},
+ 	},
++	{
++		/* Lenovo Legion 5 15AGP11 (ACP 7.0) */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "83Q6"),
++		},
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "ASUSTeK COMPUTER INC"),
 -- 
 2.53.0
 
