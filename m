@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874125;
-	b=L1UcXkNT3ezPYb+K/njQNDBXbq4k7CqGDt+W8aAsnkuFvSqve0LvK6AOqISoT3paug6M
-	 4TW+SUVet+nmoC51L8H0WF7N6qZZixcVdhA57EUEshlzhKKn3aymxD3FqKmBY7GYrUEAG
-	 pVVeFoakQWGcfFgN2otQXyZ9R2XzKlCXmrbmuTfNtO6ZJJ+3g5GOR7VbYiFQTIz9EcNRT
-	 njnIkFaI8Z/9z+ImWpU/o1xPfboeNNmZ76QLAuP6NZOYVcn3FtIkteo/zrFfPF7Hj3uzW
-	 4l35Ozseo22ANa86C5MxHN81POVmOazPrgp6zC8ogBCC+um7yc9ukvgWg43Uo+IcDFA==
+	t=1797874133;
+	b=bdSOCndkDlOaAgChOz6VUay0P6u7BMTxTjX2IhsQkQCqmaWhbXytLy+3zk0aueAIJFHw
+	 hbVRPOm/V8GchWxlMYIZwpiIwGDenQ3/akp7HfLFKnKh4ZqfR2vpNITztPLvrRUH7oZZ+
+	 vBiGyOyEy27h1muY4prHsTDLL4//SmiDkiqadKVlTSkL7HMoAQvHIUhBZZSnyXMthCPdG
+	 wu6CFK07i4EYmWtvTbm0+NXazgfyGINN2wPdhPt0IX6PSLsRi8B2UGo50aAC9iis0sMLT
+	 4EWuJQ4QXaRChsjBkalA2fPf0kp1Bb6HPs9BxIe0rd9UoC6WaIVV9ZD50DIHTvTJSBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874133;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KifoKo9unq7BT0NBVYXoRmpc9epSzzrPD6cMF6LDvhg=;
-	b=AySM3y79ktD7omcxhSQuf1xLDisbTAUZQfNnpGrdoBsCfD58bm9OdltdnOzQ7Qa3oWvv
-	 MlvWSIkiK23ucngoSeVVIIT8YB/DOFUelOYADTYLVkbT9tiljYTKRZiEdcUdhoDtkpQ0C
-	 Kb1BJQIMP0oIz5e1TcP7eVEJ66zOUKWvCNaU//5lUVSmMuP6qyz/9g7SN3nu7iYXTQErM
-	 ZfQRtIqmpi5UAZswd9Wy4lCnQjRPbgFbU5A7Z645JN2dtP0PdzyCVdyYQZ1CRCT1D3H9O
-	 9JbfvCVVmY/EQY7dz7MnJk2K79E6pE15NwD3BZJRYWsGmeFpFIR2d/wyGerkUzaKKaA==
+	bh=yxHgoCDHruIDnMArrfdrG0pAguDzdQPgsPzX+BduopU=;
+	b=BcP7h3TZdZjQX6Z5dsTFNjslZM0ddfon9var7e6pkClxnzxT0p3m33GzBjSdyp3dWfqA
+	 gDCz6/Z+N7g6JlP7LDNQmhrteMAZRrE9yRfc3J/3n2bG3H42jD5jer0pWEOY6trVUvj4s
+	 cxddbkoNz6rSMnk/2/R5POQ4jcUBzlwg1GYfQ3kC1Ebgp2sntHtK07Fi/yGAboG7NLgeG
+	 /Tvzz7v9p5W4iPrPhzPcvU4r1Vuok0sHxjTo04J5Z+9gDuB1yD/HM6VWF9Ek2yswOFLe+
+	 dBJt1rYQEuVrYuSTmuoPbrdUcm9D2BZkbrIpUiAJyLw1lvhwhohZVV4F7tiY0wAD1pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByHI6T3h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7tzZ82r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDBD60E8D2B;
-	Mon, 21 Dec 2026 17:28:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A0A606CBA6;
+	Mon, 21 Dec 2026 17:28:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ByHI6T3h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B1B1F000E8;
-	Mon, 21 Dec 2026 17:28:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7tzZ82r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9891F000DB;
+	Mon, 21 Dec 2026 17:28:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874124;
-	bh=KifoKo9unq7BT0NBVYXoRmpc9epSzzrPD6cMF6LDvhg=;
+	s=k20260515; t=1797874133;
+	bh=yxHgoCDHruIDnMArrfdrG0pAguDzdQPgsPzX+BduopU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ByHI6T3hy3MgDSx57w+FjXl3naJXXsWd8bM9IJWob0N59VfK+uu8LI1p20wbmdsfP
-	 G+MwDbh9TstmstdSINxpA49OqBASYq/lkac+i5oAZg85PNsMxs55ous/4eFN5HECbv
-	 IsZr6INC5eYDAT9ie3I3IbRhzYIKnzcsXHauT2Vvh/yXMhsnm+0Q29O0J9iO6ZmLH6
-	 YIMB8S45p+Bcw2zPJ6xJaIPt2YLXontBVw5Aj5yZRMwVq6kMTGp52dkFNEyvkbZioS
-	 tG0MRaQYfg6hLMNpQ39gxnPZdWPUgzhvbp3qcz/xMuQnbLigekSdmdaB12I8wx3yJO
-	 393qxdJWE+OLQ==
+	b=I7tzZ82rLBnPuSVRGI7VDek4hCzUSqF/1FdppBf3vzAYADwpbv3VHf9qcrX4HmPqS
+	 QIhcDUHsLruiecTkOWXYz5AqnxcTZbC/Pu3HNKRJ5adcRlLEMh5xSn5brsCdFc3B1i
+	 7gl0LFZoRLdX8qL4TkkdzbENCkxoZV9mNTh2WzLiIFgksqQ0ssYUfqgfM6bF2vR9IQ
+	 VwSz3w8Ggg8yWrJyiCRfZz/dTq5arVrGAy6sC0Dnr2u4feYZVNlM26DTLAk6CDvjby
+	 iGeJITBzjqs5kzoLEuhNA0O8y6LCCZlzpqZfdkwbNtr2vaQ05t3PC7RARzqC58DiC2
+	 Y+2kxUzGhDuXQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Dmitry Antipov <dmantipov@yandex.ru>,
+	Benjamin Tissoires <bentiss@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	erazor_de@users.sourceforge.net,
+	jikos@kernel.org,
+	benjamin.tissoires@redhat.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] drm/amdkfd: Don't use DEVICE_COHERENT on GFX12.1
-Date: Mon, 21 Dec 2026 11:56:48 -0500
-Message-ID: <20261221171316.1184659-493-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] HID: roccat: use atomic_t for device status flag
+Date: Mon, 21 Dec 2026 11:56:51 -0500
+Message-ID: <20261221171316.1184659-496-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,339 +72,391 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+From: Dmitry Antipov <dmantipov@yandex.ru>
 
-[ Upstream commit da352ff193187e6e09a9bd98b61307486fc20a88 ]
+[ Upstream commit 6569d814fa49384e3e0f4f41947ecfabf2eb93c8 ]
 
-NICs attached to remote GPUs are unable to access VRAM coherently.
-Hence, use DEVICE_PRIVATE for GFX12.1
+In roccat_disconnect(), per-device 'exist' status flag is cleared
+with 'devices_lock' locked but both roccat_read() and roccat_poll()
+checks this flag unlocked. To avoid data races, convert the flag
+to atomic_t and introduce the convenient roccat_device_available()
+wrapper.
 
-v2: Squash in Fix migrate_vma DEVICE_COHERENT setting
-
-Signed-off-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
-Reviewed-by: Felix Kuehling <Felix.Kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+Link: https://patch.msgid.link/20261022054454.238343-2-dmantipov@yandex.ru
+Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is v7.3.6, and this GFX12.1 change is a small hardware
-workaround that belongs in it. VRAM on that GPU is registered as
-coherent memory even though NICs on remote GPUs cannot access it
-coherently, so those transfers see the wrong data.
+I recommend backporting `6569d814fa49` to the checked-out **Linux
+v7.3.6** tree. Device removal writes `exist` under `devices_lock`, while
+`read()` and `poll()` consult it without that lock. The flag determines
+whether an empty blocking read returns `-EIO` and whether poll reports a
+hangup. The patch fixes that concrete data race, applies without edits,
+and builds against this checkout. I verified the poll return values in
+an isolated test. A hardware disconnect under concurrent I/O remains
+untested.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [drm/amdkfd] [Don't use] [DEVICE_COHERENT on
-GFX12.1]. The subject is a hardware restriction, not a feature.
+- **1.1 Record:** Subsystem `HID: roccat`. The verb is *use*. The stated
+  intent is to make concurrent accesses to the device-availability flag
+  atomic.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Dmitry
+  Antipov <dmantipov@yandex.ru>`, `Link:
+  https://patch.msgid.link/20261022054454.238343-2-dmantipov@yandex.ru`,
+  and `Signed-off-by: Benjamin Tissoires <bentiss@kernel.org>`. There
+  are no reporter, tester, reviewer, acknowledgment, `Fixes:`, or stable
+  trailers. [Original submission](https://patch.msgid.link/2026102205445
+  4.238343-2-dmantipov@yandex.ru)
+- **1.3 Record:** The author identifies the conflicting writer and both
+  readers. The message gives no affected version, observed hang, crash
+  trace, reproducer, or sanitizer report.
+- **1.4 Record:** The subject describes a type change, but the body
+  explicitly identifies a synchronization bug. The diff confirms it
+  changes how every access to the shared flag is performed.
 
-**Step 1.2.** Tags present:
-- Signed-off-by: Harish Kasiviswanathan (author)
-- Reviewed-by: Felix Kuehling (amdkfd maintainer)
-- Signed-off-by: Alex Deucher (amdgpu maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That
-  absence is expected for this review.
-- Changelog line: `v2: Squash in Fix migrate_vma DEVICE_COHERENT
-  setting`. The migration-flag change was found necessary and folded
-  into the same commit.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: On GFX12.1, NICs attached to remote GPUs cannot
-access VRAM coherently. The driver still classifies that VRAM as
-`MEMORY_DEVICE_COHERENT` whenever `xgmi.connected_to_cpu` is set, so
-those NIC accesses are wrong. The fix registers GFX12.1 VRAM as
-`MEMORY_DEVICE_PRIVATE` and makes VRAM-to-RAM migration select pages by
-the type that was actually registered. No kernel version, stack trace,
-or reproducer is in the message.
+- **2.1 Record:** One file, `drivers/hid/hid-roccat.c`, with **11
+  insertions and 6 deletions**. The patch changes one private field and
+  five existing functions, and adds one static helper.
+- **2.2 Record:** The seven standard-context hunks have the following
+  effects.
 
-**Step 1.4.** Record: This is a bug fix stated as a restriction. The v2
-line is the matching migration-flag fix; without it, migration would
-look for coherent pages after the zone was registered as private.
+  | Location | Before → after |
+  |---|---|
+  | `struct roccat_device` | `int exist` → `atomic_t exist` |
+  | `roccat_device_available()` | New helper reads the flag with
+  `atomic_read()` |
+  | `roccat_read()` | The empty-buffer wait loop uses the helper for its
+  `-EIO` decision. The earlier nonblocking and signal checks keep their
+  precedence. |
+  | `roccat_poll()` | After registering the wait and checking buffered
+  data, the helper supplies the `EPOLLERR \| EPOLLHUP` decision. |
+  | `roccat_release()` | The last-close branch reads through the helper
+  while holding `devices_lock`. |
+  | `roccat_connect()` | Initializes availability with `atomic_set(...,
+  1)`. |
+  | `roccat_disconnect()` | Clears availability with `atomic_set(...,
+  0)` before the existing wakeup. |
 
-## Phase 2: Diff analysis
+- **2.3 Record:** This is a read/write data race. `roccat_read()` holds
+  `cbuf_lock` at the flag test, but disconnect does not take that mutex.
+  `roccat_poll()` also tests the flag without `devices_lock`. The
+  writer’s mutex alone cannot serialize either pair of accesses. [Read
+  path](/home/sasha/linux-cve/drivers/hid/hid-roccat.c:91) · [Poll
+  path](/home/sasha/linux-cve/drivers/hid/hid-roccat.c:146) ·
+  [Disconnect path](/home/sasha/linux-cve/drivers/hid/hid-roccat.c:365)
+- **2.4 Record:** The change is sufficient for this single 0/1 value. It
+  adds no lock acquisition, changes no return mask, and leaves wait
+  registration and wakeup in place. The kernel documents `READ_ONCE()`
+  and `WRITE_ONCE()` as sufficient for load/store-only uses of this
+  kind. The chosen atomics give the flag marked accesses without
+  promising ordering for other fields. [Atomic API
+  documentation](/home/sasha/linux-cve/Documentation/atomic_t.txt:80)
 
-**Step 2.1.** Record: One file,
-`drivers/gpu/drm/amd/amdkfd/kfd_migrate.c`. The posted diff is 3
-insertions and 2 deletions. Functions: `svm_migrate_vma_to_ram` and
-`kgd2kfd_init_zone_device`. Scope: single-file, surgical.
+### Phase 3 — Git history
 
-**Step 2.2.**
-- `kgd2kfd_init_zone_device`: before, any `connected_to_cpu` GPU maps
-  the real HBM aperture and sets `pgmap->type = MEMORY_DEVICE_COHERENT`.
-  After, that path is taken only when the GC IP is not `IP_VERSION(12,
-  1, 0)`. GFX12.1 falls through to `devm_request_free_mem_region()` and
-  `MEMORY_DEVICE_PRIVATE`, which is the existing discrete-GPU path. This
-  runs at device init.
-- `svm_migrate_vma_to_ram`: before, `MIGRATE_VMA_SELECT_DEVICE_COHERENT`
-  vs `MIGRATE_VMA_SELECT_DEVICE_PRIVATE` follows `connected_to_cpu`.
-  After, it follows `adev->kfd.pgmap.type == MEMORY_DEVICE_COHERENT`.
-  This is the runtime migration path.
+- **3.1 Record:** Blame attributes the field, both racing tests, and the
+  disconnect store to `206f5f2fcb5f`, which introduced the Roccat event
+  device. The file was absent in v2.6.34, and the introducing commit was
+  present by v2.6.35-rc1. The first final release was **v2.6.35**.
+- **3.2 Record:** There is no `Fixes:` target. I inspected the
+  introducing commit identified by blame and verified it is an ancestor
+  of local `HEAD`.
+- **3.3 Record:** Local history includes `d76994443eed`, which extended
+  `devices_lock` in connect and disconnect, and `bbff0ccbff36`, which
+  freed buffered reports on destruction. Both plain reader accesses
+  survive. Upstream also changed the device lookup in `roccat_release()`
+  in `b0a42af46363`.
+- **3.4 Record:** Dmitry Antipov authored both the earlier
+  connect/disconnect locking fix and the upstream release fix.
+  `MAINTAINERS` lists Stefan Achatz for Roccat and Jiri Kosina and
+  Benjamin Tissoires for HID core. Tissoires committed this patch.
+  [Roccat maintainership](/home/sasha/linux-cve/MAINTAINERS:23665) ·
+  [HID maintainership](/home/sasha/linux-cve/MAINTAINERS:11598)
+- **3.5 Record:** `b0a42af46363` is absent locally. It changes how
+  release obtains `device`, but the flag test it reaches is the same.
+  Applying and compiling the candidate independently verified that the
+  release fix is **not a prerequisite**. The later `kref` patch uses the
+  helper introduced here.
 
-**Step 2.3.** Record: Hardware workaround plus a logic fix.
-`mm/migrate_device.c` skips a zone-device page unless the migrate flag
-matches its pgmap type (`MIGRATE_VMA_SELECT_DEVICE_PRIVATE` around the
-private-page check, `MIGRATE_VMA_SELECT_DEVICE_COHERENT` around the
-coherent-page check). Registering GFX12.1 as private while still
-selecting coherent pages would collect nothing. For every other ASIC,
-`pgmap.type` is still set from `connected_to_cpu`, so the flag change
-does not change their behavior.
+### Phase 4 — Mailing lists
 
-**Step 2.4.** Record: The fix is small and matches the types it
-registers. `adev->kfd.pgmap` is `struct dev_pagemap` (`struct
-amdgpu_kfd_dev` in `amdgpu_amdkfd.h`), and `type` is `enum memory_type`.
-Regression surface is GFX12.1 with `connected_to_cpu` set: CPU access to
-that VRAM goes through HMM migration instead of a coherent mapping of
-the HBM aperture. That is the intended workaround. If
-`devm_request_free_mem_region()` fails, zone init returns an error and
-SVM stays off (`pgmap.type` remains 0). The caller in `amdgpu_device.c`
-already ignores that return.
+- **4.1 Record:** `b4 dig` matched the patch ID to **v8 1/3**, the
+  latest matching revision found. The author’s changelog starts this
+  patch at v3, records `READ_ONCE()`/`WRITE_ONCE()` in v4, and describes
+  adjustments in v5 and v6. Review of v6 questioned the lifetime of the
+  device pointer used by `device_is_registered()`. V7 returned to an
+  explicit atomic flag; v8 kept that patch unchanged. Tissoires endorsed
+  v8. The retrieved v8 discussion contains no NAK or reviewer request
+  for stable. [v6 discussion](https://lore.kernel.org/linux-
+  input/20261016113321.892452-3-dmantipov@yandex.ru/T/) · [v8
+  discussion](https://lore-kernel.gnuweeb.org/linux-
+  input/179318447271.1921288.13099676877524488401.b4-ty%40b4/T/)
+- **4.2 Record:** `b4 dig -w` identified Tissoires, Kosina, `linux-
+  input`, `lvc-project`, and Antipov. Tissoires’s endorsement is visible
+  in the thread. Recipient status alone establishes no review by the
+  others. [Maintainer reply](https://lore-kernel.gnuweeb.org/linux-
+  input/179318447271.1921288.13099676877524488401.b4-ty%40b4/T/)
+- **4.3 Record:** The candidate’s `Link:` leads to the patch submission.
+  I found no independent failure report or affected-user count for the
+  flag race. The two syzbot reports in the series belong to the device-
+  lifetime fix in patch 2. [Series and reports](https://lore-
+  kernel.gnuweeb.org/linux-
+  input/179318447271.1921288.13099676877524488401.b4-ty%40b4/T/)
+- **4.4 Record:** Patch 2, `be90794d15c6`, manages device lifetime with
+  `kref`. Patch 3, `8343dd786b47`, protects report-buffer access in
+  poll. The lost-wakeup objection during v7 review concerned patch 3’s
+  placement of `poll_wait()`. This candidate preserves its placement.
+  [v7 discussion](https://lore.kernel.org/linux-
+  input/20261019165251.280027-2-dmantipov@yandex.ru/T/)
+- **4.5 Record:** The stable archive contains a November 24 submission
+  from Antipov grouping this change with related fixes. That posting
+  supplies series context. The recommendation here rests on the v7.3.6
+  source and independent applicability check. [Stable-list thread](https
+  ://lore.kernel.org/stable/20261124132434.134814-2-
+  dmantipov@yandex.ru/)
 
-## Phase 3: Git history
+### Phase 5 — Code semantics and reachability
 
-**Step 3.1.** Record: `git blame` attributes both sites to
-`c83dee9b639469` ("drm/amdkfd: add SPM support for SVM", Alex Sierra,
-2022-07-17). That commit registers xGMI-to-CPU VRAM as
-`MEMORY_DEVICE_COHERENT` and selects the coherent migrate flag. It is an
-ancestor of HEAD. GFX12.1 support arrived later, in `ad5f1ee0a9b03`
-("drm/amdgpu: Add initial support for gfx v12_1", 2025-12-08), also an
-ancestor. GFX12.1 inherited the 2022 heuristic.
+- **5.1 Record:** The affected functions are `roccat_read`,
+  `roccat_poll`, `roccat_release`, `roccat_connect`,
+  `roccat_disconnect`, and the new `roccat_device_available`.
+- **5.2 Record:** `roccat_ops` registers read, poll, and release as
+  character-device callbacks. All three call the new helper. Nine Roccat
+  model drivers call the shared connect/disconnect functions, including
+  Savu, Kone, and Isku. [File operations](/home/sasha/linux-
+  cve/drivers/hid/hid-roccat.c:417) · [Savu removal](/home/sasha/linux-
+  cve/drivers/hid/hid-roccat-savu.c:148)
+- **5.3 Record:** Read uses a wait queue, `schedule()`, and `cbuf_lock`.
+  Poll calls `poll_wait()`. Connect initializes the device and wait
+  queue. Disconnect clears availability and wakes waiters when the
+  device is open. Release can close the HID hardware or free the device.
+  The new helper only reads the flag. [Driver
+  implementation](/home/sasha/linux-cve/drivers/hid/hid-roccat.c:82)
+- **5.4 Record:** `read()` reaches the callback through `ksys_read()`
+  and `vfs_read()`. Poll reaches it through `do_pollfd()` and
+  `vfs_poll()`. On the removal side, HID core dispatches the driver’s
+  `.remove` callback; for Savu, that reaches `savu_remove_specials()`
+  and `roccat_disconnect()`. These are independent paths while a
+  descriptor is open. [VFS read](/home/sasha/linux-
+  cve/fs/read_write.c:705) · [VFS poll](/home/sasha/linux-
+  cve/fs/select.c:860) · [HID removal](/home/sasha/linux-
+  cve/drivers/hid/hid-core.c:2886)
+- **5.5 Record:** `hidraw` has analogous availability checks in read and
+  poll and a clear in `drop_ref()`. Within Roccat, poll’s separate
+  buffer-index accesses are the subject of patch 3. [HID raw
+  polling](/home/sasha/linux-cve/drivers/hid/hidraw.c:266)
 
-**Step 3.2.** Record: No Fixes: tag. The introducing commit is
-`c83dee9b639469`, and it is in this tree. The bug becomes reachable once
-GFX12.1 sets `connected_to_cpu`, which `gmc_v12_0_early_init` does via
-`smuio.funcs->is_host_gpu_xgmi_supported`. SMUIO 15.0.8, used with this
-generation, implements that callback.
+### Phase 6 — Local applicability
 
-**Step 3.3.** Record: Recent `kfd_migrate.c` history is unrelated SVM,
-GART, and TTM work. Nothing in this tree already special-cases GFX12.1
-in these two functions. The only `MEMORY_DEVICE_COHERENT` /
-`MIGRATE_VMA_SELECT_DEVICE_COHERENT` sites under amdgpu/amdkfd are these
-two.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. The racing accesses are the reads
+  at lines 108 and 152 and the store at line 372.
+  [Read](/home/sasha/linux-cve/drivers/hid/hid-roccat.c:108) ·
+  [Poll](/home/sasha/linux-cve/drivers/hid/hid-roccat.c:152) ·
+  [Store](/home/sasha/linux-cve/drivers/hid/hid-roccat.c:372)
+- **6.2 Record:** `git apply --check --verbose` passed. Three hunks
+  moved by five lines because of the release-function difference.
+  Applying to a temporary copy succeeded with zero fuzz and no edits.
+  The patched driver object compiled against the checkout’s configured
+  x86-64 headers with `W=1`.
+- **6.3 Record:** The local file history and inspection of every `exist`
+  access confirm there is no equivalent flag fix in this tree.
 
-**Step 3.4.** Record: Harish Kasiviswanathan has a run of GFX12.1 fixes
-already in this tree (MTYPE, XNACK limits, DMA mask, SDMA debugfs).
-Felix Kuehling reviewed the patch. Alex Deucher sent it.
+### Phase 7 — Subsystem
 
-**Step 3.5.** Record: No prerequisite commit. `amdgpu_ip_version()`,
-`IP_VERSION(12, 1, 0)`, `adev->kfd.pgmap.type`, and both memory-type
-enums already exist here. The patch stands alone.
+- **7.1 Record:** **PERIPHERAL** — the shared special-event character
+  device for supported Roccat USB HID hardware. `CONFIG_HID_ROCCAT`
+  depends on `USB_HID`. [Kconfig](/home/sasha/linux-
+  cve/drivers/hid/Kconfig:1101) · [Driver selection](/home/sasha/linux-
+  cve/drivers/hid/Makefile:126)
+- **7.2 Record:** The latest 20 local HID commits include fixes across
+  multiple devices, including Roccat Savu and Ryos. The common Roccat
+  file has also received recent locking and cleanup fixes. Blame
+  establishes that this particular race predates that activity.
 
-## Phase 4: Mailing list
+### Phase 8 — Impact and risk
 
-**Step 4.1.** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` had no hash to resolve. Lore search found the submission:
-https://lore.kernel.org/amd-
-gfx/20260821160541.752029-3-alexander.deucher@amd.com/ (21 Aug 2026),
-subject `[PATCH 3/7] drm/amdkfd: Don't use DEVICE_COHERENT on GFX12.1`.
-The mailed diff is the v2 text, including both hunks. The thread
-contains the seven patches and no review replies, NAKs, or stable
-nomination. It was pulled for 7.4 in https://lore.kernel.org/amd-
-gfx/20260910213040.826425-1-alexander.deucher@amd.com/ (10 Sep 2026),
-listed under Harish Kasiviswanathan.
+- **8.1 Record:** Affected users are applications consuming the Roccat
+  special-event device on a kernel built with its driver. The checkout’s
+  saved `.config` disables Roccat. The source is present and the
+  targeted build explicitly compiled it.
+- **8.2 Record:** The relevant overlap is device removal while a process
+  reads or polls an open descriptor. An empty blocking read checks
+  availability after the nonblocking and signal checks. Poll checks
+  availability after checking for pending reports. A process with
+  descriptor access needs no additional capability for either callback.
+  Deployment-specific permissions and incident frequency are unverified.
+- **8.3 Record:** **MEDIUM** — the race affects the decision to continue
+  waiting or report disconnection. The intended results are verifiable
+  from the code. I found no evidence that this flag race alone caused an
+  indefinite hang, crash, corruption, or security compromise.
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  corrects concurrent access to a user-visible status decision during
+  ordinary device removal. Its scope is one private field, all access
+  sites are accounted for, and buffered data retains precedence over
+  hangup. Four isolated poll-state checks confirmed that behavior.
 
-**Step 4.2.** Record: To: amd-gfx. Cc: Harish Kasiviswanathan, Felix
-Kuehling, Alex Deucher. Felix's Reviewed-by is on the patch.
+### Phase 9 — Synthesis
 
-**Step 4.3.** Record: No Reported-by, bugzilla, or syzbot link. The
-failure mode is the author's hardware statement, corroborated by the
-code path below. No separate user report was found.
+- **9.1 Record:** Evidence for backporting includes the conflicting
+  accesses in this checkout, reachable read/poll and removal paths,
+  maintainer endorsement, clean application, successful compilation, and
+  passing poll-state checks. Evidence limiting the benefit is the
+  hardware-specific scope and lack of an independently reported symptom.
+  Hardware hot-unplug behavior, incident frequency, and KCSAN results
+  remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
-**Step 4.4.** Record: Numbered 3/7, but the siblings are independent
-GFX12.1 partition / XCC / XGMI fixes (`GFX_IMU_PARTITION_SWITCH`,
-compute-partition validation, shadow register, skip xgmi ops,
-`master_xcc_ids[]`). They do not touch `kfd_migrate.c` and are not
-required for this diff.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Every flag access is
+  converted. The driver compiled and four poll-state checks passed. Test
+  coverage excludes concurrent hardware removal. |
+  | Fixes a real bug affecting users | PASS | Device removal and user
+  I/O access the same status field without common synchronization. |
+  | Important issue | PASS | The field controls blocking-read
+  termination and poll hangup reporting. Assessed severity is medium. |
+  | Small and contained | PASS | One driver file, +11/−6, with 70 lines
+  in the standard-context diff. |
+  | No new feature or API | PASS | Private field and static helper;
+  existing file operations and return values are preserved. |
+  | Applies to this tree | PASS | Unmodified upstream diff applied with
+  zero fuzz and compiled on v7.3.6. |
 
-**Step 4.5.** Record: No stable-list discussion found. Lore's stable
-archive query returned 404.
+- **9.3 Record:** No device-ID, quirk, device-tree, build, or
+  documentation exception applies. This qualifies as a driver
+  concurrency fix.
+- **9.4 Record:** Backport the candidate on its own technical merit. The
+  local release-function difference requires no adjustment, and the
+  candidate has standalone value for the read and poll paths.
 
-## Phase 5: Code semantic analysis
+### Verification
 
-**Step 5.1.** Record: `kgd2kfd_init_zone_device`,
-`svm_migrate_vma_to_ram`.
-
-**Step 5.2.** Record:
-- `kgd2kfd_init_zone_device` is called from `amdgpu_device_init`
-  (`amdgpu_device.c`) during probe, and from `amdgpu_reset.c` after
-  reset. Then `kfd_update_svm_support_properties` publishes
-  `HSA_CAP_SVMAPI_SUPPORTED` only if `kfd.pgmap.type != 0`.
-- `svm_migrate_vma_to_ram` is called only from
-  `svm_migrate_vram_to_ram`. Callers of that are the CPU-fault callback
-  `svm_migrate_to_ram` (`svm_migrate_pgmap_ops.migrate_to_ram`), GPU-
-  fault handling in `kfd_svm.c`, and `svm_migrate_vram_to_vram`.
-
-**Step 5.3.** Record: Init calls `devm_memremap_pages` on either the
-real aperture (coherent) or a `DEVICE_PRIVATE` hole. Migration calls
-`migrate_vma_setup`, which filters by the select flag, then
-`svm_migrate_copy_to_ram`.
-
-**Step 5.4.** Record: Reachable from KFD SVM users (ROCm page faults,
-prefetch, GPU-to-GPU migration) and from CPU faults on those VMAs.
-`MEMORY_DEVICE_COHERENT` pages sit at the real HBM physical addresses
-(`aper_base`/`aper_size`, which `gmc_v12_0_mc_init` sets from the
-framebuffer offset when `connected_to_cpu` is set). A remote NIC that
-DMAs to that aperture does not get coherent data on GFX12.1.
-`MEMORY_DEVICE_PRIVATE` pages are not CPU-addressable; access migrates
-them to system RAM first. GUP already refuses to long-term pin coherent
-device folios and migrates them (`mm/gup.c`,
-`migrate_device_coherent_folio`).
-
-**Step 5.5.** Record: No second copy of this check in the AMD driver.
-`include/linux/memremap.h` documents `MEMORY_DEVICE_COHERENT` as cache-
-coherent from both CPU and device. Using it on hardware that is not
-coherent for remote NICs is the bug.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`; `make
-kernelversion` is `7.3.6`. Both buggy sites are present and match the
-pre-patch code (`kfd_migrate.c` lines 732–735 and 1066–1069). GFX12.1
-support is in this tree. The fix itself is not (`git log --grep` on this
-file finds only the 2022 introduction).
-
-**Step 6.2.** Record: Clean apply. The surrounding lines,
-`adev->kfd.pgmap`, `amdgpu_ip_version()`, and `IP_VERSION(12, 1, 0)` all
-match what the patch edits. No backport edit is required.
-
-**Step 6.3.** Record: No other fix for this condition is in the file.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: `drivers/gpu/drm/amd/amdkfd`, AMD KFD SVM/HMM
-migration. Criticality: IMPORTANT for users of that GPU and ROCm SVM,
-peripheral for everyone else.
-
-**Step 7.2.** Record: The file and the GFX12.1 driver are actively
-changing in this tree. The bad heuristic is old (2022); the hardware it
-mis-handles has been supported here since December 2025.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific and config-specific. Affected
-machines are GFX12.1 GPUs with host xGMI (`connected_to_cpu`) using KFD
-SVM, particularly when a NIC on a remote GPU DMAs to that VRAM. Other
-GPUs keep the previous type and migrate flag.
-
-**Step 8.2.** Record: Trigger is using VRAM that was registered
-coherent, then accessing it from a NIC on a remote GPU. KFD device
-access is required. It is not a timing race.
-
-**Step 8.3.** Record: Incoherent NIC reads/writes of VRAM: wrong data on
-the wire. Severity HIGH (data corruption on that path). Leaving the
-migrate flag tied to `connected_to_cpu` after the type change would also
-make VRAM-to-RAM migration collect zero pages, so CPU faults and SVM
-migration would not move the data.
-
-**Step 8.4.** Record: Benefit is high for GFX12.1 xGMI systems this tree
-already drives. Risk is low: five lines, one file, IP-gated, reviewed by
-the KFD maintainer. The behavior change on that ASIC (migration instead
-of a coherent HBM mapping) is the workaround.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: real coherence bug on hardware this tree supports;
-data corruption for remote-NIC access; migration flag kept consistent
-with the registered type; tiny diff; clean apply; maintainer review; no
-dependency on the rest of the 7-patch posting. Against: no public bug
-report beyond the commit text; the population is one ASIC with xGMI-to-
-CPU; GFX12.1 SVM init can fail the private-memory reservation the same
-way discrete GPUs already can, which disables SVM rather than crashing.
-Unresolved: no stable-list thread, and no separate test report beyond
-Felix's Reviewed-by.
-
-**Step 9.2.**
-1. Obviously correct and tested? PASS. The type check and the migrate
-   flag describe the same condition; Felix Kuehling reviewed it; it
-   shipped toward 7.4.
-2. Fixes a real bug that affects users? PASS. GFX12.1 with
-   `connected_to_cpu` is mis-labeled coherent, and this tree exposes
-   that path.
-3. Important? PASS. Incoherent NIC access to VRAM is data corruption,
-   and the flag mismatch would break migration.
-4. Small and contained? PASS. One file, about five lines, two functions.
-5. No new features or APIs? PASS. It selects an existing zone-device
-   type.
-6. Applies to this tree? PASS. Pre-image matches v7.3.6.
-
-**Step 9.3.** Record: Hardware workaround for GFX12.1. It also corrects
-the migrate-flag logic so it follows the type that was registered.
-
-**Step 9.4.** Backport it. v7.3.6 has the GFX12.1 driver and the wrong
-`connected_to_cpu` → `DEVICE_COHERENT` path. The patch stops advertising
-coherent VRAM on hardware whose remote NICs cannot use it that way, and
-it keeps page migration selecting the type that was actually registered.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the supplied message: Harish
-  author, Felix Reviewed-by, Alex Deucher SOB, v2 squash note; no
-  Fixes/Reported-by/Cc stable.
-- [Phase 2] Diff is two hunks in `kfd_migrate.c`: IP check in
-  `kgd2kfd_init_zone_device`, `pgmap.type` check in
-  `svm_migrate_vma_to_ram`.
-- [Phase 2] `mm/migrate_device.c` skips private pages unless
-  `MIGRATE_VMA_SELECT_DEVICE_PRIVATE`, and coherent pages unless
-  `MIGRATE_VMA_SELECT_DEVICE_COHERENT`.
-- [Phase 2] `struct amdgpu_kfd_dev` contains `struct dev_pagemap pgmap`;
-  `MEMORY_DEVICE_COHERENT` is in `include/linux/memremap.h`.
-- [Phase 3] `git blame`: both sites from `c83dee9b639469` (2022-07-17).
-  `git merge-base --is-ancestor` of that commit and of `ad5f1ee0a9b03`
-  against HEAD both succeeded.
-- [Phase 3] `git log --oneline -30 --
-  drivers/gpu/drm/amd/amdkfd/kfd_migrate.c`: this subject is not
-  present. `git log --grep=DEVICE_COHERENT --` that file shows only the
-  2022 commit.
-- [Phase 3] `git log --author=Harish` shows prior GFX12.1 fixes in this
-  tree.
-- [Phase 4] Lore: patch 3/7 at https://lore.kernel.org/amd-
-  gfx/20260821160541.752029-3-alexander.deucher@amd.com/ ; thread is
-  seven independent patches, no replies. Listed in the 7.4 pull
-  https://lore.kernel.org/amd-
-  gfx/20260910213040.826425-1-alexander.deucher@amd.com/.
-- [Phase 4] `b4 dig -c` not run against this commit: it is not in the
-  checkout and no SHA was available. Stable-list query returned 404.
-- [Phase 5] Callers: `amdgpu_device.c:4178`, `amdgpu_reset.c`,
-  `svm_migrate_vram_to_ram`, `kfd_svm.c` GPU-fault path,
-  `svm_migrate_to_ram`.
-- [Phase 5] `gmc_v12_0_early_init` sets `connected_to_cpu` from
-  `is_host_gpu_xgmi_supported`; `smuio_v15_0_8` provides that and is
-  selected for SMUIO 15.0.8.
-- [Phase 6] `git describe HEAD` = v7.3.6; `make kernelversion` = 7.3.6.
-  Current lines 732–735 and 1066–1069 match the pre-patch text.
-- [Phase 8] Failure mode taken from the commit text plus the coherent-
-  vs-private pgmap placement in `kgd2kfd_init_zone_device` and the GUP
-  coherent-folio migration in `mm/gup.c`. No separate user report was
-  found.
-- UNVERIFIED: No independent test log or bugzilla beyond the maintainer
-  Reviewed-by.
+| Phase | Actions and results |
+|---|---|
+| 1 | Confirmed the repository root, `HEAD`, and Makefile version. The
+matching project-memory directory had no memory index. The local
+`master` subject search returned no match; the path-limited
+`origin/master` search located `6569d814fa49`. `git show` confirmed the
+subject, body, authorship, and three trailers. |
+| 2 | Compared the supplied preimage and postimage blobs, inspected the
+seven hunks, counted the changes, and read the surrounding functions.
+`git show --check` and `checkpatch.pl` found no whitespace or style
+issue. Read the local atomic documentation and x86 accessors to check
+the ordering claim. |
+| 3 | Ran targeted blame, inspected the introducing commit and release
+tags, and checked ancestry. Reviewed the last 20 file commits, author-
+filtered HID history, function-name history, the candidate’s parent, and
+neighboring commits. Compared the parent blob with local `HEAD` to
+isolate the release-function difference. |
+| 4 | Ran `b4 dig` in match, revisions, recipients, and mbox modes. Some
+direct archive requests returned HTTP 403/503. The saved v8 mbox, v6/v7
+thread downloads, archive mirror, and stable Atom search supplied the
+discussion and stable posting. Read the individual messages to
+distinguish review of the flag, lifetime, and buffer changes. |
+| 5 | Semcode was unavailable. Used source searches and direct
+inspection of the driver, nine model-driver call sites, HID removal
+dispatch, VFS callbacks, wait registration, and the analogous `hidraw`
+paths. |
+| 6 | Checked the exact local flag accesses, path-limited history, `git
+apply --check`, zero-fuzz application to a temporary copy, and the `W=1`
+object build. The output was an x86-64 relocatable object. A final
+source diff confirmed the checkout’s driver file was unchanged. |
+| 7 | Checked `MAINTAINERS`, Kconfig, the HID Makefile, saved
+configuration, and the most recent 20 commits under `drivers/hid/`. |
+| 8 | Ran the compiled patched poll logic in an isolated host fixture.
+Empty/connected returned zero; buffered/connected and
+buffered/disconnected returned readable; empty/disconnected returned
+error plus hangup. The initial host link pulled in unrelated kernel
+symbols; isolating the test sections resolved it. No Roccat device node
+or matching HID vendor was present for a hardware test. |
+| 9 | Compared the verified results with the checkout’s stable rules.
+The verdict does not rely on a presumed crash, a sibling patch’s syzbot
+reports, or selection history. |
 
 **YES**
 
- drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/hid/hid-roccat.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-index 44c5ab87bc243..090ca315fd137 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-@@ -749,7 +749,7 @@ svm_migrate_vma_to_ram(struct kfd_node *node, struct svm_range *prange,
- 	migrate.start = start;
- 	migrate.end = end;
- 	migrate.pgmap_owner = SVM_ADEV_PGMAP_OWNER(adev);
--	if (adev->gmc.xgmi.connected_to_cpu)
-+	if (adev->kfd.pgmap.type == MEMORY_DEVICE_COHERENT)
- 		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_COHERENT;
- 	else
- 		migrate.flags = MIGRATE_VMA_SELECT_DEVICE_PRIVATE;
-@@ -1084,7 +1084,8 @@ int kgd2kfd_init_zone_device(struct amdgpu_device *adev)
- 	 * should remove reserved size
- 	 */
- 	size = ALIGN(adev->gmc.real_vram_size, 2ULL << 20);
--	if (adev->gmc.xgmi.connected_to_cpu) {
-+	if (adev->gmc.xgmi.connected_to_cpu &&
-+	    amdgpu_ip_version(adev, GC_HWIP, 0) != IP_VERSION(12, 1, 0)) {
- 		pgmap->range.start = adev->gmc.aper_base;
- 		pgmap->range.end = adev->gmc.aper_base + adev->gmc.aper_size - 1;
- 		pgmap->type = MEMORY_DEVICE_COHERENT;
+diff --git a/drivers/hid/hid-roccat.c b/drivers/hid/hid-roccat.c
+index b3e69c79c4b43..c76929c0456e9 100644
+--- a/drivers/hid/hid-roccat.c
++++ b/drivers/hid/hid-roccat.c
+@@ -40,7 +40,7 @@ struct roccat_device {
+ 	unsigned int minor;
+ 	int report_size;
+ 	int open;
+-	int exist;
++	atomic_t exist;
+ 	wait_queue_head_t wait;
+ 	struct device *dev;
+ 	struct hid_device *hid;
+@@ -70,6 +70,11 @@ static struct roccat_device *devices[ROCCAT_MAX_DEVICES];
+ /* protects modifications of devices array */
+ static DEFINE_MUTEX(devices_lock);
+ 
++static bool roccat_device_available(struct roccat_device *device)
++{
++	return atomic_read(&device->exist);
++}
++
+ static void roccat_free_device(struct roccat_device *device)
+ {
+ 	int i;
+@@ -105,7 +110,7 @@ static ssize_t roccat_read(struct file *file, char __user *buffer,
+ 				retval = -ERESTARTSYS;
+ 				break;
+ 			}
+-			if (!device->exist) {
++			if (!roccat_device_available(device)) {
+ 				retval = -EIO;
+ 				break;
+ 			}
+@@ -149,7 +154,7 @@ static __poll_t roccat_poll(struct file *file, poll_table *wait)
+ 	poll_wait(file, &reader->device->wait, wait);
+ 	if (reader->cbuf_start != reader->device->cbuf_end)
+ 		return EPOLLIN | EPOLLRDNORM;
+-	if (!reader->device->exist)
++	if (!roccat_device_available(reader->device))
+ 		return EPOLLERR | EPOLLHUP;
+ 	return 0;
+ }
+@@ -226,7 +231,7 @@ static int roccat_release(struct inode *inode, struct file *file)
+ 
+ 	if (!--device->open) {
+ 		/* removing last reader */
+-		if (device->exist) {
++		if (roccat_device_available(device)) {
+ 			hid_hw_power(device->hid, PM_HINT_NORMAL);
+ 			hid_hw_close(device->hid);
+ 		} else {
+@@ -345,7 +350,7 @@ int roccat_connect(const struct class *klass, struct hid_device *hid, int report
+ 	mutex_init(&device->cbuf_lock);
+ 	device->minor = minor;
+ 	device->hid = hid;
+-	device->exist = 1;
++	atomic_set(&device->exist, 1);
+ 	device->cbuf_end = 0;
+ 	device->report_size = report_size;
+ 
+@@ -364,7 +369,7 @@ void roccat_disconnect(int minor)
+ 	mutex_lock(&devices_lock);
+ 	device = devices[minor];
+ 
+-	device->exist = 0; /* TODO exist maybe not needed */
++	atomic_set(&device->exist, 0);
+ 
+ 	device_destroy(device->dev->class, MKDEV(roccat_major, minor));
+ 
 -- 
 2.53.0
 
