@@ -1,90 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840508;
-	b=0tdgFTzqrucotQELAo6czIWIkLObhdrHWOlD8v6AXhU+4dCO0MXeme4wmkx2tjgTk+8h
-	 ZHn4iLT/zdNsCFQ2g8uu2pKIJydbI+z+FQDCEmknsD6uPpdLMYiRAvf4SJgx3niAOI9Jt
-	 PFqVVtphqR1eysOSG4mZQjFcc0sjEAfaXgDy9BlN06oe3Y16i00dkkLG7RCcCiMzV2ceN
-	 EkjGwAXg8RRALqPBhOfVn5MebsCMBM57w67qug7MvGdlLOuNG1CehLgogxrytoKkX6bHc
-	 D/8e6pfN9gounewg/sSYx/wvTaDEJmspVOQfmBLK24czSPf3S3a8OpiV6jvZj5f+F/w==
+	t=1797840563;
+	b=ZvOhAsHdCKKBctY+BYcs2ee0DNOxE7PlqgFE4cmJBDHjFBi9bW+F2dME7TDD1SqBwdcE
+	 5GCdu/wohSPuUkF+D58f7+xQKVqGMYCJcmbD/o10IRd8taxbX+sjdASuoAxU+E+YLhf1p
+	 ebT9pLkk+srvy+cRfcX5DhHVLRtJsbIP90O9vVHWnv2Q8zYDcugcw0NoG+dZh1io4MMnA
+	 B8cD1o41A30axS9o8KfIcpxFbUrHc+FQA4NOHntwSGJ7xBY2+N1hCb8wgqxOu+JoPUYt3
+	 1YbaoC8L4GpIW9ttdULKdRdP16eYfcq3eApN5JIGH/ygYHKjWpjY/Gb8qHonNuXhn3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797840563;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ymJF43kUdV6rBF1gnN6/ftY36CTzTGO+7M6rSO9Sp0w=;
-	b=zUDf2OSm9Fm5s3Cnud+EaMgEk0kBAVH1fyMuSNMoqxlIlRDaxV7BHvwk28DSc0Y9/cyY
-	 iD3gY/GaP1ng1KY8AkC4WJxt31TM3+TuGwcBcSOboSfrNBbBlCkCSgxXz0MG+BaJO3Qpb
-	 R4mE4E0RpwBlmSjM3IV8Tl0IvtSjSCsxFiX+2V5ypFl6jcKhY7kIys5pMLpd/zLIR34vr
-	 Dijm4YW+BXVL5a7VMZdChsViuEvzBkIUqh1nz9Lm8AFgacLenG0BxTQTHWf8RVn01fRRU
-	 sR3989q+OiO9NoPhDbAgxtECsirSgMJr/8yBbnneAgwrLVknylpQu9g3tIrm5NqaFzg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=T2Y4lB7ZMtp/zZwC76QpjGl35VsDppwMZRbl0ocnjVA=;
+	b=JqzLSjKXiul7gAma9TZCmk4+tYv57vUXxX4pzaomyy7vbKHEqr87II8htFbjEpggwhtT
+	 jK/a8XnfYdvSOHgOJJmydA49KT7VBfzGue0kC8cfbOq0QP8PrvdIE5jqKkqgW1Tu7bBpX
+	 yZfILvToPTKk73LBPe/Q1walefN4XOO/jQ11h4KboFthdY/VX8cE/yerSCTQNpLU37shy
+	 xCU5w+w1DY2zR+tpok8FpjfTeBGMgV2+sdhWvH4N0BoqT9aGlaZmpQFY8ajob5tje+Zc+
+	 BMuseY4bwQGifBeTcTeD7zp2KmsUffl6SDtU4tdqf0VNpfKPXCWF3DCr9PA2Cd4WJcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MBxJ0rra;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DYKXGEtX;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A59F606A334
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 08:08:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A59F606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A892606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 08:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A892606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MBxJ0rra
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5235be7be9so554391066b.2
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:08:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DYKXGEtX
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so39941295e9.3
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:09:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797840502; x=1798445302; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ymJF43kUdV6rBF1gnN6/ftY36CTzTGO+7M6rSO9Sp0w=;
-        b=MBxJ0rrag3nPJF3FNJ1AVICdAc40aBidBPCPiTYCjW9RfNUU1bWV+VlB10+VxZnxLF
-         bIjD7FvWZiwrPiFYlp+wvJ9OIc7qdJp/YAXhId5zjbclPVFa6HS7k+RRcRxOGDQKew/l
-         A8rLGEheaFZzsVsphd4mpTc5jq29kTZESOPZH+Ckhh564+/H0MmJuypBg9f1nr2rqLWT
-         f8rEIiMPA6xFfm+e4f3i0ZBz1x6oHZLDHbr7DVaAjd2RTHTWyScI6rzpJirgolQkFALg
-         E6RVU4lmY6HwfRLis1hjRyL/jDYVg9rTIbPtfjrm/u//Y6DWdfekZ9H3NNPWrrb7mOS3
-         +LPg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797840502; x=1798445302;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797840562; x=1798445362; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ymJF43kUdV6rBF1gnN6/ftY36CTzTGO+7M6rSO9Sp0w=;
-        b=ryNrXqNWfwHwg2rq8/KvqcY/LFpGC5SosMmAloGW9lNDGaUY+O0JxkoBhoHiYD50Q0
-         KYyrc6fcF/dHxFLnwWXJND8xjFs/w/RqfNWp6LDHXDYaz5YuSFbTf0E3Qv1yhaKE75Vo
-         BoTHVvNCVoYtyGTBCyqnXWqVoEqnBTRi+Bkn2QzYuGHTRCdVfPF9PJ1U5wHBJo3D6tEC
-         KwPQocoIjBsDpFcdP5SHvNIora3MYtviZuUU+Hw05khpnZxIr1IhNK109TVt7llRjfMw
-         q7HsxcquQdifY/n/kS1PDRtbAZrsPPj7BJyKccC53rSs8XdTYirpORjQRVdHMXf+A/zY
-         duSA==
-X-Forwarded-Encrypted: i=1; AL+hErE8VrJYLSIseQM5+h4Banp/0LbFY9bUZWCMwRiXg9O7jlVZdEOtXAwpl4jr6zgLZRX2F3q+n0g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHv9Z7f+YYkhRWNr7WZqKozCAVzdLaFwxR0LU8a3H+Zei7uHtxf
-	E9OluE6p2HaIaqw3RxhheaRteyDhzPSgNaWe4EBV4RRUqcR0vj4VjYSdAM15JyzHy2o=
-X-Gm-Gg: AZFdTZfCGhJQULkcYi0yVJ1SKmUayAv17EfUH4glEj8ROmMkkomU4Qivj3tZelZHipo
-	Qp4uieHXgwvb3siFc0RDFroRdTc337UUs+k4n0V4GUAfZYjfvBCPIkyxdjXOuj7GkQl8xZ2aP/5
-	bMu5s2SZywNaP1r3xbBTTsQAHV8lf9kCmcZ3kLbDyFlCjMZXtTNMVyKy1VxJx3Wva0OewAqApeT
-	z6od0YUOTmjgRyShtSLYw/uxE/ed3rwXSuu4JYV3aEnJ8LzAhT+oQ1RmQDYVaS5Hzhd3a/GXKTW
-	OqkXzdGZo9bxxwBJp5zFUSOzr7SkImKfvbRr4CB6tUc60tRSpyLNsec09UiiBtGcMjjTswusUbn
-	spidVPde4wxXXej8yPJtjcwlU9UnCVtsqi1tMIQAr8InEKkZH15BJzrlZFFt4dIP/u2KBPb79O2
-	XNNuIfYYQC2zdyJE/3rsBu2VIFtNTdJdkso6ZhqBPGTn8mnLYWf22LDNn055j1BVAC15YS0JAbS
-	e1pR2SxJyvabM0OqAtLMtU6UYlju3A6+Zr0/uFMITGelnRWsuhoUcv1xZHp7jM77nVnkatLQmsk
-	9DRzVdQr3XasnrStQCJaT1Le36DzhsFb+kUMDw9vj1asMi70CyksaFL8aH97Jt33X5HOjnoJuDV
-	o7pLFclYu/NuQL3XiK2yto5ocqAWqWZVkJLe8BV2JB9ihmd0rNRu7hpainlTw9xPrN1jgO+1aWy
-	oO99M9pMz8
-X-Received: by 2002:a17:907:72c7:b0:c52:5165:9f15 with SMTP id a640c23a62f3a-c599c71f82dmr334263366b.33.1797840501664;
-        Mon, 21 Dec 2026 00:08:21 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9893b2baasm9300467a91.1.2026.12.21.00.08.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 00:08:20 -0800 (PST)
-Message-ID: <ec05d994-83d7-4cd2-8d9f-16d1aef76882@clyso.com>
-Date: Mon, 21 Dec 2026 09:08:16 +0100
+        bh=T2Y4lB7ZMtp/zZwC76QpjGl35VsDppwMZRbl0ocnjVA=;
+        b=DYKXGEtXQrmuiu83o9gmspvvS40VPLL9yuvbwUDqSNyfzx+ttGfci93Hu5Jfz0Sg2x
+         qVdoNYKb0nyi2wnTAg+esrO6f2FM66FZ/HH0kejNW625LTNpZq4BAQ8p0M9RFv7fbkuO
+         j8tLsjLjJ3nCLdKidLAVLUBvtrr/TdYCEoLVPGaAyszhyUP0oQWBCP573rlkg/gLj9dQ
+         LLhrCRmXPJJicgr26Fs8enBkrxIVruISnEmIpAO0o+yBC2JYuK5uidHjTQyF98Dh8IWI
+         O7j7wnjr2ErySF6q9JP3KFQESsxQtjR9VHbi8z4S0k+4Fb2suBm3pLPEWIiybKLgBVLX
+         59Iw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797840562; x=1798445362;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T2Y4lB7ZMtp/zZwC76QpjGl35VsDppwMZRbl0ocnjVA=;
+        b=1aU7lot6hzZWpxgT9d86HslG0yH6qZxJb5WTI8OPiOMEc9EDmc+8XGHdhr7g4fPZi3
+         r1iw+wPIu+1KXuPEs5h+9Qxx+BMdI9afOCTHuld8U/PBCFa/nYDoHVQTzNK/mr6InVAJ
+         eq2frGGWkghrQIdKGFNrcMO3T3haWdv6eVzbMVa/etjwey/sra+0KvRtW1nDfkkUUfo3
+         WOGYe5PNhIT7jOEfevk0NooQh/toes64j5USbbjc28pwo9jqVOyzCZfOpz4vN7Sf7P5Q
+         VzsRdBX6HgAlGD5RdpRIoeJKx+ZUDZ8Ee17j/LAVwe/EcvgDxbtmLjRUjl7GMUPuPslh
+         +BuQ==
+X-Forwarded-Encrypted: i=1; AL+hErEo3eclwnTi3uSAf/O4IoSJ1DDcTOM0rCCv+HRoXnsCleANhIZFYAaFjOj711w+C06TYlaWXVg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4tR2AGDP+gScicaAjQ3AxyOZ8kIvUPznWAClCc1pwB+SgQYmP
+	ahKs8YgYNpwi2jBcTv6u5M3NnL6QpQNHTImi1Ot4xdKr0+jX230zgZy9
+X-Gm-Gg: AZFdTZcdQQUhR258VEwnUpSv9W/JWUpMSfkvJ4J7mNr6Mz9Y93eQk263FzXTraZk3o+
+	0dRQ5jgNI9OCYHRDpsmEsKE2+9qypMeOXZzNEokmZQF7mosG3sttgQ0p2TxA7PNPD1iBpYaYnhg
+	9IlKHnnKwfVH+2WAyHcMVCv43YixcdMIyDygEgiFWbrhm2h2WCCNMpkDpm+4JgIKtxCfxSO2fbD
+	R0TPl9SvxGfH6WroPzuCg6o5DeQilRNbUl7AdQ0OTsUkXWob8S0/zldVD3a5uq7ZPQBaXqNgBP1
+	+FJEx+rOQCtnWQvDwTaXBKiovZEZYBoN1pXkPbgcyB/0NPRgk36x2P7+cJ4HNHuhXLRRooL/3c5
+	NidwaqtkSQKRZm2SP+0/o1Ff1VsOgR6Xfo2bBIhjIGDfSyh9vWTmEH26HQdK/1MONdk5ioeakxb
+	u4BJ0HKSl8wfTDuLgqTi/gnhoYL4CwCd1v8QpCmKa+OBQZDgwCNKp5urNbVXRIUOyXvV9NPtgZV
+	i0DEw/fXPo3ucVzllLCiNtqkNyKU3/m/pCZVhJnipyceDPGOKgFmthv8GcgP4rZRbO/OX5GfnHX
+	d6K9RzwxoIAw3NNDwKBEyl2TDsL54lPrxgRLN5SKfCpc8CpFZCqgabRZmgQHqE2Xt5DfAReq
+X-Received: by 2002:a05:600c:4e54:b0:4bd:972f:d351 with SMTP id 5b1f17b1804b1-4bdb28a93dfmr96703795e9.7.1797840561666;
+        Mon, 21 Dec 2026 00:09:21 -0800 (PST)
+Received: from zzz-VirtualBox.. ([94.243.13.32])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm169693285e9.3.2026.12.21.00.09.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 00:09:21 -0800 (PST)
+From: zzz4android@gmail.com
+To: Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: Dmitry Baryshkov <lumag@kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Sean Paul <sean@poorly.run>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Joonhoe Kim <26rote@gmail.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Teguh Sobirin <teguh@sobir.in>,
+	Abhinav Kumar <quic_abhinavk@quicinc.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	=?UTF-8?q?C=C3=A9dric=20Bellegarde?= <cedric.bellegarde@adishatz.org>,
+	Rajesh Yadav <ryadav@codeaurora.org>,
+	Sean Paul <seanpaul@chromium.org>,
+	Jeykumar Sankaran <jsanka@codeaurora.org>,
+	Chandan Uddaraju <chandanu@codeaurora.org>,
+	Sravanthi Kollukuduru <skolluku@codeaurora.org>,
+	Jordan Crouse <jordan@cosmicpenguin.net>,
+	Archit Taneja <architt@codeaurora.org>,
+	Jani Nikula <jani.nikula@intel.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	Peter Zmanovsky <zzz4android@gmail.com>,
+	stable@vger.kernel.org,
+	lvc-project@linuxtesting.org
+Subject: [PATCH 1/2] drm/msm/dpu: avoid division by zero for a zero-vrefresh mode
+Date: Mon, 21 Dec 2026 13:09:13 +0500
+Message-ID: <20261221080914.4731-2-zzz4android@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221080914.4731-1-zzz4android@gmail.com>
+References: <20261221080914.4731-1-zzz4android@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,111 +122,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/4] ceph: don't block the monitor dispatch on s_mutex
- in check_new_map()
-To: Alex Markuze <amarkuze@redhat.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko
- <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261216-ceph-mdsmap-dispatch-stall-v3-0-d0769f2d0cb1@clyso.com>
- <20261218194641.4056932-1-amarkuze@redhat.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261218194641.4056932-1-amarkuze@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 07:46:41PM +0000, Alex Markuze wrote:
- > The -ENOSPC change also disables the next map-driven retry.
- > send_mds_reconnect() clears NEED_RECONNECT before encoding, and
- > fail_restore sets was_needed to false on -ENOSPC. That leaves the
- > session in RESTARTING, but check_new_map() now tests NEED_RECONNECT
- > instead. If the rank goes active at the same address, we won't retry
- > even if the payload now fits. Requests can stay on s_waiting.
- >
- > Please keep NEED_RECONNECT set after that failure and suppress the
- > periodic retry separately, so a rank state change can still trigger
- > the reconnect.
+From: Peter Zmanovsky <zzz4android@gmail.com>
 
-Hi Alex,
+dpu_encoder_start_frame_done_timer() derives the frame-done timeout from
+drm_mode_vrefresh(). That function returns 0 not only for a mode with a
+zero htotal or vtotal, but also when the calculation overflows and when
+the result rounds down to zero, i.e. when the pixel clock is too low for
+the given totals.
 
-You are right, thanks.  I reproduced it on a vstart cluster (one
-active MDS, two standbys, mds_reconnect_timeout 20) with a test-only
-hook that fails the reconnect build once with -ENOSPC after a failover
-of rank 0.  With v3 the client did not retry on the up:rejoin map; it
-only came back because the MDS evicted it and the reset of the
-connection reconnected (denied).  The tree before the series retries
-on that map.
+The frame-done timer is only a watchdog, so fall back to 60 Hz instead of
+dividing by zero.
 
-v4 keeps NEED_RECONNECT set after a failed build and suppresses the
-same-state retries with a separate bit, as you suggest.  With the same
-hook it retries on the up:rejoin map, like the tree before the series.
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
 
-Testing that turned up more, which v4 also changes:
+Fixes: 6117f8620272 ("drm/msm: Use drm_mode_vrefresh instead of mode->vrefresh")
+Signed-off-by: Peter Zmanovsky <zzz4android@gmail.com>
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-- The periodic retry from delayed_work() wasn't limited to -ENOMEM.
-   Every attempt resends the unsafe requests and cap flushes before it
-   fails, and the MDS extends up:reconnect while it hears from a client
-   (Server::reconnect_tick()).  With an unacked cap flush and a build
-   that always fails with -EIO, v3 retried every 5 s (17 attempts in
-   75 s) and the MDS stayed in up:reconnect until the hook was turned
-   off.  In v4 only -ENOMEM is retried in the same state, and in
-   up:reconnect at most three times; any other failure waits for the
-   rank to move on, as before.  With -ENOMEM on every build v4 makes 3
-   attempts in up:reconnect and the MDS leaves it after 27 s; once the
-   rank is past it, the attempts go on until the build works.
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+index 0a6be69a3e83..49850f8d1bb9 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+@@ -2133,10 +2133,24 @@ void dpu_encoder_start_frame_done_timer(struct drm_encoder *drm_enc)
+ {
+ 	struct dpu_encoder_virt *dpu_enc;
+ 	unsigned long timeout_ms;
++	unsigned int vrefresh;
+ 
+ 	dpu_enc = to_dpu_encoder_virt(drm_enc);
+-	timeout_ms = DPU_ENCODER_FRAME_DONE_TIMEOUT_FRAMES * 1000 /
+-			drm_mode_vrefresh(&drm_enc->crtc->state->adjusted_mode);
++	/*
++	 * The mode is not required to be one of the modes advertised by the
++	 * connector, and drm_mode_vrefresh() returns 0 for a degenerate mode
++	 * (e.g. a clock too low for the given totals). The timeout is only a
++	 * watchdog, so fall back to a sane value instead of dividing by zero.
++	 */
++	vrefresh = drm_mode_vrefresh(&drm_enc->crtc->state->adjusted_mode);
++	if (!vrefresh) {
++		DPU_ERROR("enc%d invalid vrefresh for mode %s\n",
++			  drm_enc->base.id,
++			  drm_enc->crtc->state->adjusted_mode.name);
++		vrefresh = 60;
++	}
++
++	timeout_ms = DPU_ENCODER_FRAME_DONE_TIMEOUT_FRAMES * 1000 / vrefresh;
+ 
+ 	atomic_set(&dpu_enc->frame_done_timeout_ms, timeout_ms);
+ 	mod_timer(&dpu_enc->frame_done_timer,
+-- 
+2.43.0
 
-- A build that fails the same way again once the rank is past
-   up:reconnect (-EIO, -ENOSPC on every build) left the session
-   RESTARTING for good, before the series as well: nothing goes out,
-   so the CLOSE that ends a denied reconnect never comes, and requests
-   for the rank and a umount wait until the rank restarts.  A new patch
-   closes the session there, as that CLOSE would.  The -EIO run now
-   makes 2 attempts (the tree before the series made 4), the MDS leaves
-   up:reconnect after 23.5 s (27 s before the series), and a mkdir after
-   it opens a new session and returns at once, where it hung before.
-   (It returns ESTALE when the creates just before the failover were
-   still unsafe: no reconnect replays them, and the new daemon hands
-   their inode numbers out again.  A reconnect the MDS denies does the
-   same, also before the series.)
-
-- A reconnect that fails once the rank is already past up:reconnect
-   (the client learned of the restart late) was never retried, before
-   the series as well.  I made the client drop the mdsmaps until the new
-   daemon was up:active and failed that reconnect once with -ENOMEM: the
-   session stayed RESTARTING and a mkdir hung.  A new patch lets
-   delayed_work() retry it there; the MDS then answers with a CLOSE and
-   the mkdir completes.
-
-- A REQUEST_OPEN that can't be built (-ENOMEM) left the session in
-   OPENING with nothing on its way, and every later request for the
-   rank waited on it (also before the series).  A new patch builds the
-   message before it changes the state.
-
-- Two more ways a session waited for good, before the series as well.
-   A forced close (recover_session=clean) while a reconnect was owed and
-   the new daemon still in up:replay left the session CLOSING, then
-   OPENING, on the connection the move had closed; a new patch drops the
-   session there.  A reconnect after a peer reset that couldn't be built
-   was never retried; a new patch handles it like one after a move.  In
-   both a mkdir hung before and returns now.
-
-- Patch 3 of v3 sent a kicked async create again on a new session once
-   its session was closed.  The MDS purges and then frees the inode
-   numbers a closed session was delegated; when another client got that
-   number meanwhile, a tentacle MDS asserted in
-   InoTable::project_alloc_id(), and so did the daemon that took over
-   the rank; main since df466e8568d creates the inode under another
-   number.  v4 fails such a create with -EIO.
-
-A single -ENOMEM in up:reconnect is still retried before the timeout
-(the client reconnects; before the series it was evicted), and after
-the -ENOSPC a second failover during up:reconnect reconnects to the
-new daemon.  All runs are on a KASAN + lockdep kernel, with no KASAN
-or lockdep reports.
-
-I will send v4 with these changes.
-
-Thanks,
-Xiubo
