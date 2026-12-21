@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874945;
-	b=Z4/ZI3IsqPiUUCWP24bbMjrmUJcelNrk9KfoKv+RnhMRibryhtveWVkwfDFaDkrbY/9T
-	 e5tniF/xHvd2btBcL1LEkhlk4GjjJEzdpnofhoZPzG0aVwEbn/mbwPdaFZV0hFNFU6lNW
-	 zdWOov4Kjg2jYxQtpiyh8bwUXVxJiiAb7Gk65fvg0fpbrQTHmvx5xFNgOpO/jmLDT8G3b
-	 TW+05KmNS2A2uE4ngNUJtIvyNUFAOIDZn+TTggSawlKxVws0fJty0qfq7SD2eQ7SiDGFd
-	 xmKA/8uLE9shnHqLK66trfAN2fbXgeCkBYInvSsHHTfMo7ewnqW6Mu8cLDXpzty2/jg==
+	t=1797874951;
+	b=b73PkhqXSn+oby8hG87IJVEGhNeS5GFiIS6qW1zHjDxkxsjjRngfXj53G2cJysrjXvt3
+	 xfMZGS2sZ+5rN5gOvTCzQsukw9VRovY+cbMOH+PMheJfmLA+nyOFSdYAxJneY9vSwgASF
+	 xEjh8S81XgaMB6R6K/7p2ilZPThtzVhkEmkQG8rwohd/TjB4Z4Pv5MwQFesweyuAk68A2
+	 /GH9dPwUpCvSGP8p/foUMFH1+/lP2LfZfUFbMsnfNGLofHJAMNmyBY1/HMSdqnon2eCMq
+	 PKFTPkb/PIz/OyaA0DKGVAAW9S8J8D+QbogZ7I720rgnRsDD1s0wkX00xNYsW2ciO7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=C9dzy3r9N6h0kn6SGf8hwY5kwnjk0G4pBDTTRMl+EI4=;
-	b=VFh5iu/KouseDG7Cq0AUZxdV3XC7cPiNmwHOu6n9FU4CYNHLTUvfH09ewHGhJ/iKOemx
-	 kSOXDSLW4I/E6HPQSWwE1D2bfIedAKravQht5T0w1dWR9voHObcYGJ+VJfjpKKNMGjLVK
-	 1oPVGGVLZft9aMKJ9woGarnY8YFtRz4JVeP4xZU8HB9Q8GiwPiNu/xDG22HnxUS+M9tWL
-	 BbQYJ6T1JHqPKSDPkDGrl1/GMTXYnog3ZNcFikA89VU+vPdRmRy/kjSUv2fX6+ERP+qB6
-	 VjSsnCBrSo9NPP9z78Z82K4pCHaV6XosprZQpWL3uCdtehpAs1R1ZJyK3E7rfIZBs6Q==
+	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
+	b=mN/3DC06sgALdWYADfE4U6u3Piq8w1BJtLQZiFzSyb6bDAbE8VUdd1QuGHyf/6TMqkMv
+	 8hgY6AXYlMF230sRBoNAhanbToZhBJwlDrdvcivNx5rWjXzbVHt+9chxAqWRLcqeJQzJ5
+	 jbRRvRLYNoI7xvY8Z0QOSlTD4RNlHtbek9d0nioHMs8SL02u16SaDFA7RlB1reHOVTDkR
+	 mSsebDInpWwLcX+QXXvF8ZjUdj3//rYDuL53HoPuvQAj/0CwgucJ6RwMxUnypaL3un1Yh
+	 6pMIWL3/8q3pJ8odDDQhxNIGGHsLG+AFvzZhdbiAtSgo6cdw2FnzcsVp9CMB9ROQHhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY1IOavQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 052ED60C3717;
-	Mon, 21 Dec 2026 17:42:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1818F6166491;
+	Mon, 21 Dec 2026 17:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY1IOavQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8301F000D9;
-	Mon, 21 Dec 2026 17:42:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C286F1F000DE;
+	Mon, 21 Dec 2026 17:42:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874944;
-	bh=C9dzy3r9N6h0kn6SGf8hwY5kwnjk0G4pBDTTRMl+EI4=;
+	s=k20260515; t=1797874950;
+	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OY1IOavQ7paMcLMJI/+J7lQStiq9Hx29RnnnVUWX9BWOtnxQZ1ZEmT886sd39vFTH
-	 0NLSIdlMmGYfFrOaKzW3Ujv3SDlT8DT41y/qpIE08ABFFYtGBanwWo0OGs1c0Olw9T
-	 GZVDvLodrK7s7zRwHgGLo/93Sp1dOugdUO68cz9aBzPXmIUgQNrAlZHNEK3XZBdzjn
-	 vj0fNBV8f16yQUfqRVh575Hvu1+1toXkbmylCRnTlNPQM/mCmZTzajz8ClHZSRo1iE
-	 x3BVrPXE9f9TUzCWcwwi1Lev9Oo75BATFRbPTWIOiTYRIZKO8OawJkzs5xu28spRmg
-	 uJwBykJQVkm5w==
+	b=dVqhtYWYazIcayemS4Z2kLyY65AGLXVWSYOXt8zsux/q1M1x9Eo62BkWpTYjg2PGw
+	 OWEow1GUJsQ5XI0fegRQI42iaxsAVko/gPbC9E6W+OzrGtipo3XfFmTNM+AeY1K/60
+	 iMwb1ukzsIWYCe04NyvbKUFqxUyycJfBhFTqxOV34+9i1nHV5+XdsxEJ+TUp/fdF6g
+	 alRD4zlTfE8DjuYofapaCGY4jk8U1XseaZpoVzH5KpFTZrfOUuUD2fXgRB/Bj7hNW2
+	 BJwnlbbOki1G3JSK+rLCCI0/tBs9mhP5DYQsGMjPqZcLfztgZfFzP4GyKG95swSQzl
+	 NJ2WzTY9+Cj+Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Konstantin Nazarov <qwertyuiopyyy@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btusb: add ASUS 0b05:1825 to QCA Rome quirks
-Date: Mon, 21 Dec 2026 12:04:27 -0500
-Message-ID: <20261221171316.1184659-952-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] selftests/bpf: Don't cast a pointer to .bss in arena_htab_asm
+Date: Mon, 21 Dec 2026 12:04:31 -0500
+Message-ID: <20261221171316.1184659-956-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,241 +72,306 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Konstantin Nazarov <qwertyuiopyyy@gmail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit cfa67a1dbfd9425044f6eef037a114b2d108f436 ]
+[ Upstream commit fcda8096dc5d9cabe86a5bab7fa514d01b5011a7 ]
 
-The Bluetooth controller with USB ID 0b05:1825 found on ASUS
-systems uses a Qualcomm QCA Rome chipset, but is currently matched
-only by the generic Bluetooth USB entry.
+arena_htab_asm is arena_htab.c with BPF_ARENA_FORCE_ASM. In this variant
+__arena has no address space, so arr1 is in .bss, and cast_kern() is a real
+insn. cast_kern(arr) turns the pointer to .bss into an offset in the arena.
+Each of the 100000 stores to arr[i] faults, and the fault handler of the
+arena skips it.
 
-Without BTUSB_QCA_ROME, the driver does not load the QCA rampatch and
-NVM firmware. BLE scanning also repeatedly reports:
+Remove the cast. In the other variant it is a nop. The prog takes 67 ms in
+place of 950 ms on a kernel with lockdep.
 
-    Bluetooth: hci0: unexpected event for opcode 0x2005
+With one time slice for all may_goto of a prog, may_goto stops the loops of
+the old prog after 250 ms. The test does not see that, because it looks at
+the first keys only.
 
-Mark the device as BTUSB_QCA_ROME with wideband speech support, in
-line with the other QCA Rome USB IDs.
-
-Similar issue but with different device id. After patching bluetooth is
-working fine, no unexpected events in log.
-
-Link: https://lore.kernel.org/linux-bluetooth/20260928143655.22223-1-qstrydom0@gmail.com
-
-Tested-on: Qualcomm Atheros QCA6174 SoC integrated in motherboard
-ASUS Z170I PRO GAMING, USB device id: 0b05:1825
-
-Signed-off-by: Konstantin Nazarov <qwertyuiopyyy@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261031215543.682284-3-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I've finished checking, and the scratch files are cleaned up. Here is
-the analysis.
+**Backport `fcda8096dc5d9` to the checked-out v7.3.6 tree.** Its
+assembly-mode BPF selftest casts the address of a 100,000-byte `.bss`
+array into an arena offset. The test can pass while its array writes go
+to the wrong address because the harness checks only four hash keys. I
+compiled both variants before and after the patch. The fixed assembly
+variant writes directly to `arr1[i]`, and the native LLVM variant has
+identical instructions and relocations. The fix has value independently
+of the later `may_goto` timing change. [Local test
+program](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/progs/arena_htab.c:37) · [Harness
+assertions](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:16)
 
-# Backport analysis: `Bluetooth: btusb: add ASUS 0b05:1825 to QCA Rome
-quirks` (upstream cfa67a1dbfd94) for 7.3.6
+### Phase 1 · Commit message
 
-## Phase 1: Commit message forensics
-- **1.1 Subject.** `Bluetooth: btusb:`, verb "add". It adds a USB ID to
-  the QCA Rome quirk table. Record: this is a device ID / quirk
-  addition.
-- **1.2 Tags.**
-  - Link: the 0b05:1868 sibling patch on lore.
-  - "Tested-on: QCA6174 on ASUS Z170I PRO GAMING, 0b05:1825". This is
-    the author's own hardware test.
-  - SoB from the author and from Luiz Augusto von Dentz, the Bluetooth
-    maintainer.
-  - No Reported-by, Fixes:, Cc: stable or Reviewed-by.
+| Record: | Finding |
+|---|---|
+| 1.1 Subject | Subsystem `selftests/bpf`. Action “Don't cast.” The
+intent is to preserve the `.bss` pointer in `arena_htab_asm`. |
+| 1.2 Tags | The complete trailers are `Signed-off-by: Alexei
+Starovoitov <ast@kernel.org>` and `Link: https://patch.msgid.link/202610
+31215543.682284-3-alexei.starovoitov@gmail.com`. There are no reporter,
+tester, reviewer, acknowledgement, `Fixes`, or stable Cc trailers. |
+| 1.3 Body | The author reports that the arena fault handler skipped the
+misdirected stores and that removing the cast reduced runtime from 950
+ms to 67 ms with lockdep. The reported 250 ms early exit concerns the
+series’ shared time slice. The message names no affected release.
+[Original submission](https://lore.kernel.org/bpf/20261031215543.682284-
+3-alexei.starovoitov@gmail.com/) |
+| 1.4 Hidden fix | The speedup has a correctness explanation. The
+compiled assembly-mode program uses an arena address for a store whose
+destination is a `.bss` symbol. |
 
-  Record: maintainer-applied, tested on real hardware by the submitter.
-- **1.3 Body.** The QCA6174 (Rome) controller at 0b05:1825 binds only
-  through the generic `USB_DEVICE_INFO(0xe0, 0x01, 0x01)` entry. Without
-  the quirk, btusb never loads the rampatch or NVM firmware, and BLE
-  scanning keeps logging `unexpected event for opcode 0x2005`. With the
-  patch applied, the author says Bluetooth works. Record: the user-
-  visible symptom is a controller running without its firmware, with
-  broken BLE scanning.
-- **1.4 Hidden fix?** It is not hidden. This is an ordinary device ID
-  quirk that makes existing hardware work.
+### Phase 2 · Diff
 
-## Phase 2: Diff analysis
-- **2.1 Scope.** One file, +2 lines. The only change is one new entry in
-  the `quirks_table[]` array.
-- **2.2 Effect.** `USB_DEVICE(0x0b05, 0x1825)` is added with
-  `BTUSB_QCA_ROME | BTUSB_WIDEBAND_SPEECH`, the same flags as every
-  other entry in that block.
-- **2.3 Category.** (h) Hardware workaround / device ID. At
-  `btusb_main.c:4417`, `BTUSB_QCA_ROME` sets:
-  - `setup_on_usb = btusb_setup_qca`
-  - `shutdown = btusb_shutdown_qca`
-  - `set_bdaddr`
-  - `reset = btusb_qca_reset`
-  - `HCI_QUIRK_SIMULTANEOUS_DISCOVERY`
-  - `btusb_check_needs_reset_resume()`
-- **2.4 Quality.** The fix is obviously correct, because it is identical
-  in form to the neighbouring entries. The only risk is to the device
-  with this exact VID:PID.
+| Record: | Finding |
+|---|---|
+| 2.1 Inventory | One hunk in
+`tools/testing/selftests/bpf/progs/arena_htab.c`, inside
+`arena_htab_llvm()`. Zero insertions and two deletions, comprising
+`cast_kern(arr);` and a blank line. |
+| 2.2 Control flow | Before the first insertion loop, the assembly
+variant converts `arr` to an arena pointer. After the patch, the store
+uses the `.bss` base plus `i`. The cast of the separately allocated
+`htab` remains in place. |
+| 2.3 Mechanism | Address-space error. In forced-assembly mode,
+`__arena` supplies a BTF type tag and `cast_kern()` emits an
+instruction. In native LLVM mode, `__arena` selects address space 1 and
+the explicit macro expands to nothing. [Macro
+definitions](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h:35)
+|
+| 2.4 Quality | The deletion matches the storage class in both builds.
+Disassembly confirms the intended assembly store and byte-identical
+native `syscall` code. Regression risk is very low and confined to the
+selftest. |
 
-## Phase 3: Git history
-- **3.1 Blame.** QCA Rome support dates from 3267c884cefa8 (2015, "Add
-  support for QCA ROME chipset family"), so the infrastructure has been
-  in place for a long time. The local tree has the btusb split
-  (backported as 10ed5a995f9f8), so `btusb_main.c` exists here.
-- **3.2 Fixes: tag.** There is none to follow.
-- **3.3 Related commits.** Upstream, d54601f21faf1 "add ASUS 0b05:1868
-  to QCA Rome quirks" (2026-09-28) comes immediately before this commit
-  in the same table block. That sibling is **not** in 7.3.6, and it is
-  not in queue-7.3 or staging-7.3.
-- **3.4 Author.** Konstantin Nazarov; this is their only upstream
-  commit. Luiz von Dentz (maintainer) applied it.
-- **3.5 Dependencies.** There is no functional dependency. The
-  dependency is textual: this patch's trailing context is the 0b05:1868
-  entry.
+### Phase 3 · Git history
 
-## Phase 4: Mailing list
-- **4.1** `b4 dig -a` shows three revisions:
-  - v1 (2026-09-30): the author withdrew it as "based on the wrong
-    tree".
-  - v2: the same change, on the right tree.
-  - v3 (2026-10-01): style fixes only.
+| Record: | Finding |
+|---|---|
+| 3.1 Blame | `dedf56d775c0b` introduced `arr1`, `cast_kern(arr)`, and
+the indexed store together. It first appeared in the v6.11 release cycle
+and is an ancestor of this checkout. |
+| 3.2 Introducing commit | There is no `Fixes:` target. Inspecting the
+blamed commit directly shows that it extended the existing arena hash-
+table test for verifier `add_const` coverage. |
+| 3.3 File history | The local file has four commits. `8df839ae23b8c`
+created the test, `10ebe835c937a` adjusted LLVM support, `6a8260147745f`
+changed kfunc prototype handling, and `dedf56d775c0b` added the affected
+loop. The candidate was submitted as patch 2 of 9. |
+| 3.4 Author | Alexei Starovoitov is listed as a BPF maintainer,
+authored the original test and the change introducing the cast, and
+authored the related `may_goto` work. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:4950) |
+| 3.5 Dependencies | The deletion needs no other series patch. The
+shared-budget commit `ec274bb4665c2` is outside `HEAD`. Local code still
+keeps the timed-loop count and timestamp in each subprogram’s stack
+frame. [Local loop implementation](/home/sasha/linux-
+cve/kernel/bpf/fixups.c:1879) |
 
-  The committed version is v3, the latest. There were no NAKs and no
-review objections.
-- **4.2** It went to Marcel Holtmann and Luiz von Dentz plus linux-
-  bluetooth, and Luiz applied it. The BlueZ CI on v3 passed every check,
-  including CheckPatch, BuildKernel, BuildKernel32, CheckSparse,
-  CheckKernelLLVM and IncrementalBuild.
-- **4.3** There is no separate bug report; the author is the user who
-  hit the problem. The linked 0b05:1868 thread describes the same
-  symptom on another ASUS ID, and Luiz applied that one the same day.
-- **4.4** This is a standalone patch, not part of a series. The 1868
-  patch is an independent sibling.
-- **4.5** `lei` found nothing about 0b05:1825 on the stable list.
+### Phase 4 · Mailing list
 
-## Phase 5: Semantic analysis
-- **5.1** No functions are modified; only table data changes.
-- **5.2–5.4** `quirks_table` is matched in `btusb_probe()` on USB
-  enumeration. That path runs whenever the device is present: at every
-  boot and on every hotplug.
-- **5.5** The same pattern appears for 0b05:1868 and for the other
-  `0cf3:*`/`0489:*` Rome IDs. A grep confirms nothing in
-  `drivers/bluetooth/` matches 0x1825 yet.
+| Record: | Finding |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+v2, patch 2/9. The cover letter says patches 1–6 were added in v2, and
+the subject search found only this revision of the candidate. The
+retrieved 18-message thread had zero direct replies to patch 2. No
+objection or stable nomination for this hunk appeared in the thread. [Pa
+tch](https://lore.kernel.org/bpf/20261031215543.682284-3-
+alexei.starovoitov@gmail.com/) · [Cover letter](https://lore.kernel.org/
+bpf/20261031215543.682284-1-alexei.starovoitov@gmail.com/) |
+| 4.2 Recipients | The patch went to `bpf@vger.kernel.org`, with Daniel
+Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya Dwivedi
+copied. Andrii and Eduard are listed as BPF selftest maintainers. The
+recipient list establishes delivery. Independent review of this hunk is
+unverified. [Selftest maintainers](/home/sasha/linux-
+cve/MAINTAINERS:5085) |
+| 4.3 Bug report | The commit link leads to the author’s submission and
+measurements. I found no separate user or fuzzer report. The number of
+affected users is unknown. |
+| 4.4 Series | The cover letter groups patches 2–4 as selftest changes
+and identifies patch 7 as the shared-budget implementation. It reports
+x86-64 selftest runs with no new failures, including a KASAN run. The
+wrong `.bss` cast is independently visible in v7.3.6. [Series testing
+and revision history](https://lore.kernel.org/bpf/20261031215543.682284-
+1-alexei.starovoitov@gmail.com/) |
+| 4.5 Stable archive | Two targeted lore searches returned “No results
+found” for the candidate subject and the combination `arena_htab_asm` /
+`cast_kern`. No stable-specific rationale surfaced in those searches. |
 
-## Phase 6: Local tree (v7.3.6)
-- **6.1** The QCA Rome quirk path and the table exist here, and the
-  0x1825 entry is missing, so the bug exists in this tree.
-- **6.2 Applying the patch.**
-  - `git apply --check` and `patch --dry-run` (fuzz 2) both **fail** on
-    7.3.6, because the trailing context line `{ USB_DEVICE(0x0b05,
-    0x1868), ...` is not present here.
-  - On a scratch copy of the 7.3.6 file, applying d54601f21faf1 first
-    and then this patch: both apply cleanly in sequence.
+### Phase 5 · Code semantics
 
-  Record: take d54601f21faf1 as a prerequisite (itself a 2-line device
-ID addition with the same symptom), or adjust context.
-- **6.3** No other fix for this ID is present.
+| Record: | Finding |
+|---|---|
+| 5.1 Functions | The only edited definition is `arena_htab_llvm()`. The
+assembly wrapper defines `BPF_ARENA_FORCE_ASM`, renames that function
+`arena_htab_asm()`, and includes the same C file. [Assembly
+wrapper](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/progs/arena_htab_asm.c:3) |
+| 5.2 Callers | `serial_test_arena_htab()` dispatches the two subtests.
+Each opens and loads its skeleton and invokes the corresponding BPF
+program through `bpf_prog_test_run_opts()`. [Test
+harness](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:33) |
+| 5.3 Callees | The program allocates and initializes the hash table,
+calls `htab_update_elem()` in both loops, and publishes the table
+pointer for userspace. The faulty byte store follows the first loop’s
+hash update. The verifier recognizes the cast result as `PTR_TO_ARENA`,
+and the x86 BPF exception handler advances past a faulting access.
+[Verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:16231) · [x86
+exception handler](/home/sasha/linux-
+cve/arch/x86/net/bpf_jit_comp.c:1513) |
+| 5.4 Reachability | The userspace runner issues `BPF_PROG_TEST_RUN`,
+which dispatches to `bpf_prog_test_run_syscall()` for this program type.
+The harness checks keys **0, 4, 8, and 12**. It never reads `arr1` or
+checks the final iteration. [Kernel test runner](/home/sasha/linux-
+cve/net/bpf/test_run.c:1683) · [Key checks](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:22) |
+| 5.5 Similar patterns | A selftest-tree search found only this
+`cast_kern(arr)`. Nearby casts operate on arena allocations or arena
+bucket pointers. Their operands have a different origin. [Arena
+allocator](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/bpf_arena_alloc.h:29) · [Bucket
+selection](/home/sasha/linux-
+cve/tools/testing/selftests/bpf/bpf_arena_htab.h:19) |
 
-## Phase 7: Subsystem
-- **7.1** Bluetooth USB driver. Its importance is in hardware support:
-  QCA6174 is a common combo chip on desktop boards.
-- **7.2** btusb is actively developed, with ID and quirk additions
-  arriving routinely.
+### Phase 6 · Local applicability
 
-## Phase 8: Impact and risk
-- **8.1** Affected users: owners of ASUS boards with a 0b05:1825
-  QCA6174.
-- **8.2** The problem triggers at every boot on that hardware.
-- **8.3** Failure mode: no firmware is loaded and BLE scanning is
-  broken, with repeated error messages. Severity is MEDIUM to HIGH for
-  those users, since Bluetooth does not work properly.
-- **8.4** Benefit is high for affected users. Risk is minimal: 2 lines
-  of table data that only affect this VID:PID.
+| Record: | Finding |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138e`. The affected cast is present at line 37. |
+| 6.2 Application | The local file and the candidate’s parent have the
+identical Git blob `81eaa94afeb01`. Both the worktree and index dry-run
+application checks passed. No adjustment is needed. |
+| 6.3 Equivalent fixes | The path history and current source show the
+original cast. The locally compiled assembly object still emits it
+immediately after loading the `arr1` address. |
 
-## Phase 9: Synthesis
-**For:**
-- Classic device ID / quirk addition to an existing driver.
-- Real-hardware test by the submitter.
-- Applied by the maintainer; CI clean.
-- Same pattern as the sibling ID.
-- Practically zero regression risk.
+### Phase 7 · Subsystem
 
-**Against:**
-- It does not apply cleanly to 7.3.6 without the 0b05:1868 sibling
-  d54601f21faf1, which is a trivial context dependency.
+| Record: | Finding |
+|---|---|
+| 7.1 Criticality | **IMPORTANT for BPF validation.** The affected file
+is a selftest program. The patch changes no installed kernel execution
+path or public interface. |
+| 7.2 Activity | The latest 20 local BPF selftest commits include arena
+instruction tests, assertion corrections, and test-runner fixes. This
+particular source file’s most recent local change is the 2024 commit
+that introduced the cast. |
 
-**Unresolved:** none that affect the decision.
+### Phase 8 · Impact and risk
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (Tested-on real hardware, CI
-   PASS).
-2. Fixes a real bug: PASS (the controller is unusable without firmware).
-3. Important: PASS under the device-ID/quirk exception.
-4. Small: PASS (+2 lines).
-5. No new features or APIs: PASS (only a new ID for an existing driver
-   path).
-6. Applies to the local tree: PASS with prerequisite d54601f21faf1. It
-   FAILS standalone.
+| Record: | Finding |
+|---|---|
+| 8.1 Population | Developers, CI systems, and stable-tree testers
+running the assembly arena hash-table subtest on an arena-capable
+kernel. |
+| 8.2 Trigger | Running that subtest reaches the affected store during
+its normal insertion loop. Loading this program and creating its arena
+require BPF-capable credentials or delegated authority. The trigger
+requires no race. [Program-load check](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:2983) · [Arena-map check](/home/sasha/linux-
+cve/kernel/bpf/syscall.c:1523) |
+| 8.3 Severity | **MEDIUM for test correctness.** The test can report
+success despite skipped stores. The author observed substantial fault-
+handling overhead. A production crash, data loss, or security impact
+from this candidate was not demonstrated. |
+| 8.4 Trade-off | The benefit is restoring the intended memory operation
+in a test shipped with this tree. The cost is one executable-line
+deletion, with no native LLVM instruction change. That favors
+backporting even without assuming a particular runtime or fault count. |
 
-**Exception category:** device ID addition / hardware quirk.
+### Phase 9 · Synthesis
 
-**Decision:** YES. Backport d54601f21faf1 along with it (before it) so
-the patch applies without hand edits. The 1868 patch is itself a valid
-backport candidate for the same reason.
+| Record: | Finding |
+|---|---|
+| 9.1 Evidence | **For:** confirmed local address-space error,
+incomplete assertions, author-tested correction, clean application, and
+direct bytecode confirmation. **Against:** impact is confined to test
+runs, and the series’ shared 250 ms deadline is absent here.
+**Unresolved:** exact fault count and timing on a running v7.3.6 kernel.
+|
+| 9.2 Stable rules | **1 PASS** — correctness follows from the compiled
+code, with upstream runtime testing reported. **2 PASS** — a shipped
+test performs the wrong store. **3 PASS** — silent loss of intended test
+coverage is a concrete correctness issue, medium severity. **4 PASS** —
+one file, two deleted lines. **5 PASS** — no feature or API addition.
+**6 PASS** — clean application to the exact local source. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exceptions | No device ID, hardware quirk, DT, build, or
+documentation exception applies. The technical basis is the existing
+selftest bug. |
+| 9.4 Decision | Backport the candidate as a standalone change to
+v7.3.6. |
 
-## Verification
-- [Phase 1] `git show cfa67a1dbfd94`: confirmed the message, tags and
-  2-line diffstat. Upstream is in next-20261015 and origin/master.
-- [Phase 2] Diff: one `quirks_table[]` entry with `BTUSB_QCA_ROME |
-  BTUSB_WIDEBAND_SPEECH`. Read `btusb_main.c:4417-4424` in 7.3.6 to
-  confirm what that flag enables.
-- [Phase 3] `git log -S BTUSB_QCA_ROME v7.3 --
-  drivers/bluetooth/btusb.c`: earliest hit is 3267c884cefa8 (2015).
-- [Phase 3] `git log origin/master -- drivers/bluetooth/btusb_main.c`:
-  d54601f21faf1 (0b05:1868) comes just before cfa67a1dbfd94.
-- [Phase 3] `merge-base --is-ancestor`: neither d54601f21faf1 nor
-  cfa67a1dbfd94 is in HEAD. The split is present locally as
-  10ed5a995f9f8.
-- [Phase 3] Author query: this is Konstantin Nazarov's only upstream
-  commit.
-- [Phase 4] `b4 dig -a`: v1/v2/v3 found, v3 applied. The v1 withdrawal
-  was "wrong tree". v3 changelog: "Fixed code styling issues".
-- [Phase 4] `lei` on the v3 thread: BlueZ CI all PASS, no reviewer
-  objections.
-- [Phase 4] 1868 thread: patchwork-bot shows Luiz applied it to
-  bluetooth-next.
-- [Phase 4] `lei` search of the stable list for "0b05:1825": no hits.
-- [Phase 5] grep: no existing 0x1825 entry in `drivers/bluetooth/`. The
-  generic `USB_DEVICE_INFO(0xe0,0x01,0x01)` is at line 83.
-- [Phase 6] `git describe`: v7.3.6.
-- [Phase 6] `git apply --check` and `patch --dry-run` on 7.3.6: hunk
-  FAILED. Applying d54601f21faf1 and then this patch on a scratch copy
-  of the 7.3.6 file: both clean.
-- [Phase 6] grep of `~/stable-queue` queue-7.3/staging-7.3/releases:
-  neither sibling is queued or released.
-- UNVERIFIED: the runtime behaviour on the 0b05:1825 hardware. I relied
-  on the author's Tested-on statement.
+### Verification
+
+- **Phase 1.** Located the candidate through path-limited history and
+  read its full Git message and trailers. The timings and fault count
+  above are attributed to the author.
+- **Phase 2.** Checked `git show --numstat` and the full hunk. Compiled
+  both variants before and after with Clang 22 using checkout headers
+  and host BTF. `llvm-objdump` showed `arr1` in `.bss` for forced
+  assembly and `.addr_space.1` for native LLVM. Compared native
+  `syscall` section bytes, disassembly, and relocations. They matched.
+- **Phase 3.** Ran targeted blame, inspected the introducing diff,
+  searched file and author history, and checked ancestry.
+  `dedf56d775c0b` is outside v6.10, present by v6.11-rc1, and in `HEAD`.
+  `ec274bb4665c2` is outside `HEAD`. Read the local timer implementation
+  and maintainer entries.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the saved thread, cover letter, recipients, and replies. Direct web
+  fetches failed, and one revision lookup returned HTTP 503. Lore’s
+  mailbox search succeeded for the candidate and returned explicit no-
+  result responses for both stable queries.
+- **Phase 5.** Semcode was unavailable. Searched the checkout for both
+  function names, the cast, and sibling uses. Traced the harness, libbpf
+  syscall wrapper, kernel dispatch, allocation helpers, verifier, and
+  x86 exception handling.
+- **Phase 6.** Verified the version with `git describe HEAD` and the
+  Makefile. Compared the local and parent blob IDs, searched for
+  equivalent fixes, and ran `git apply --check` and `git apply --check
+  --index`. Both passed.
+- **Phase 7.** Read the local BPF maintainer entries and inspected the
+  last 20 path-limited selftest commits.
+- **Phase 8.** Checked the map and program capability gates, the loop
+  bounds, and the exact userspace assertions. **Unverified locally:**
+  runtime fault count, elapsed time, and loop completion on v7.3.6. The
+  running host was `7.3.4+deb14-amd64` and the session had no effective
+  capabilities.
+- **Phase 9.** Compared the verified scope, mainline ancestry, upstream
+  testing, and local applicability with the checkout’s stable rules. The
+  decision rests on the incorrect store and the compiled correction.
 
 **YES**
 
- drivers/bluetooth/btusb_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+ tools/testing/selftests/bpf/progs/arena_htab.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 7c0362246c46d..67c0c4a971ff7 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -269,6 +269,8 @@ static const struct usb_device_id quirks_table[] = {
- 	{ USB_DEVICE(0x0489, 0xe03c), .driver_info = BTUSB_ATH3012 },
+diff --git a/tools/testing/selftests/bpf/progs/arena_htab.c b/tools/testing/selftests/bpf/progs/arena_htab.c
+index 81eaa94afeb01..80cc14bb1c0f9 100644
+--- a/tools/testing/selftests/bpf/progs/arena_htab.c
++++ b/tools/testing/selftests/bpf/progs/arena_htab.c
+@@ -34,8 +34,6 @@ int arena_htab_llvm(void *ctx)
+ 	cast_kern(htab);
+ 	htab_init(htab);
  
- 	/* QCA ROME chipset */
-+	{ USB_DEVICE(0x0b05, 0x1825), .driver_info = BTUSB_QCA_ROME |
-+						     BTUSB_WIDEBAND_SPEECH },
- 	{ USB_DEVICE(0x0b05, 0x1868), .driver_info = BTUSB_QCA_ROME |
- 						     BTUSB_WIDEBAND_SPEECH },
- 	{ USB_DEVICE(0x0cf3, 0x535b), .driver_info = BTUSB_QCA_ROME |
+-	cast_kern(arr);
+-
+ 	/* first run. No old elems in the table */
+ 	for (i = zero; i < 100000 && can_loop; i++) {
+ 		htab_update_elem(htab, i, i);
 -- 
 2.53.0
 
