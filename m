@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873299;
-	b=FauOY1sov81nhNHVB8kW5ViwX9tFGdzFlFVRoxlQmCpPo2/29cRrHqZaUdhaf/L5WQkQ
-	 defGrpaZonQ5usvIwSmth9BR2OkadXLVpxCDU5eH2oFWtvHCuSnVyX0ZLPMzDYAt7NRGR
-	 FC868sT+LlP5I0GdafZ9Jo0EuYBNERPtzsHhE/pnolovmwoq36UgnSDuiy1t8pMLm7xM+
-	 XPnYbFYQJWu5CnA1gAi5/kNDidK+rJoDabWGWVM6NutS3ShUDiLRCKR77G372BsUK3hkY
-	 QMqEPstIY0VY3IQpXzsxCXEQIzjzljR9wsU0HCinkFm4pmATFlWKc5PWqOH1OoheRfg==
+	t=1797873294;
+	b=Y4lw3SMPxluInMJyJMjO4+/miSqfPcPyYuhM1LK+rMoDUj5gBZFfMXt2EBHRYcBx/l1I
+	 0116nZcPvVT/bsxHJ6kks0PZKXirxW6x1NBvmo9NFgf0bzxElaljCL8mEtebgmXX6V09u
+	 3Xur6MLCF2Di5Qz5XV3Zw+CcXwZB7jGUdMb6FByFBC+3ZCB/IUiTu1yPnaJPD4GJiyt0v
+	 +rm5hGIdaTrcRr4N9IGQxFUO5eXUSJ/fob0THnsAac92N+fdRgMgrQvfA27+BlImLzror
+	 p9YXtTmcwmbMfVIF9M03v7xrk7cwx/YZt0dn4eGg94OHdknxWP1f01oCUmOXNQwhOIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873294;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
-	b=Zuh8aTmzTfp8YBEFWzsM5d2BoSkfv7YJmQckiGw30e25LpL60/OqRjPNl5NO0zLPTIt3
-	 4ixm8urAKQ2HkKI/AyVAJCLg8FKfMcSB2PDJJ+AXEaejoxt5Cv5yAXhquowu8CJq9m/kG
-	 5ERaHRttMwjLyhw82uDs+ElshalMOTETH+DjBmOwAWmPIJBEehz458/kfSy61tfRu4/Qg
-	 wGaoM0VZ/fFh9GZeRrAZo1/3E7p/PAAISm+/4R99YBRcoAg9tc7tBltR29Cf4gTmeiWmG
-	 kq1g03ONemyMKptVhxMe9SsyYAXQl8VQ+mECgnhNW3lA97NN2zpgWBpniCaIexYxGlQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=gi4qzn0EbQCjz+uCD8v093AGB5o2DmLa6UTFH3Q0UKw=;
+	b=2ORs0NK7YeM19RtRPzLKj3VP8pWSstYCmLQ9iMgXRVx2mvYo3X1KOvwwO0gnFtjdio/X
+	 5angAR86VxJRtfsy6RM4zBTYeRXOpLiHUUtP3aHEmjARyS9UrUmyfKEVz8laIovkQAVWE
+	 3pp3BqDyn5CKneXQGvrRx7eotZXy5P8zV/yj0puSJMFSd1kC3D4fpAZiFGtVsh8NiYtdv
+	 YgH3CgXp1K7BkXYl0NTXLNIEE8aDLOHAiORlobNo6U+91oxQhmg5qWjcluHTQLD2JF2ry
+	 8aQWStDumcq8XL/yT2m2xyEc5isPCe4fwQ9lgmIz/8wCwvILwvaiwDL553nxzmnvIAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyvLSIDz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C52A60A3807;
-	Mon, 21 Dec 2026 17:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35BD5606BA43;
+	Mon, 21 Dec 2026 17:14:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXh0vA1V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA48C1F000D9;
-	Mon, 21 Dec 2026 17:14:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyvLSIDz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA961F000DB;
+	Mon, 21 Dec 2026 17:14:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873298;
-	bh=J+rvpLhpKYuMQydSKk9RD9xdfleOTY+olUIuDQHqt6U=;
+	s=k20260515; t=1797873294;
+	bh=gi4qzn0EbQCjz+uCD8v093AGB5o2DmLa6UTFH3Q0UKw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cXh0vA1V+J9fqFB6ePLUbU+ahNbeLRcNR1D13GPfKkFy7ya5EVkns3N4HE3lwypC+
-	 RVeMrwC/zHkhmmw37sgLl3IMsZsMm1buA5T7YBw6zo/TnpURnI2CLc39yD0NZjP1UX
-	 HfKuKXc1fgtm8WzNtUy+4de0nhjjgE/NXu/pZ1rMQAhVD0edgae9abwSvBl6/EfjLt
-	 bYrtO1JFxjgshzUlaDq48LmGwU2OcwBZqNdDFY8x3VvJyww2aq8teaAH+FUi9KmvvS
-	 1Jn2y/+fDiBKlJjpCaF45a5TywE1MM/QtIYLcViPtcN090UU/6l/9rWNa1k2+iIBn+
-	 rgRZcglDQpKug==
+	b=kyvLSIDzf7GhaWeJevaunJbgXjmgmKz3w2ftmnH5OuHJML42TOPH5KYJm4bgbi7hu
+	 uhkAcQ+BG0FGXzmZCnSRUNcP0NUtTkvOP4265LI78iLJ3Kbr032MoufPI5HZvY+gNM
+	 3dRT8l+zS3Tt+2Ebseh3ZgdC0mZphXFXz01ETffGo++vSLsT2AypVfPtMLyvwu3gjZ
+	 Qf2i/bvs6aWr7ALDYhwzV6fCtrArNroJCzhktcQvVFzN5NyPsdsiuOt2InXNMC2w2Z
+	 CkLywY/PvzO+ET/vSISuR5i1CvxE6USxK39Xs5gRUXpo619PMUFGygM7DXzDAoohgn
+	 1KbVsJPEc7y9A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+Cc: Sergey Gordeychik <scadastrangelove@gmail.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	arve@android.com,
+	tkjos@android.com,
+	maco@android.com,
+	joel@joelfernandes.org,
+	cmllamas@google.com,
+	surenb@google.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: x86-android-tablets: Use acpi_bus_get_primary_device()
-Date: Mon, 21 Dec 2026 11:49:30 -0500
-Message-ID: <20261221171316.1184659-55-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] rust_binder: use KVVec for files_to_translate
+Date: Mon, 21 Dec 2026 11:49:27 -0500
+Message-ID: <20261221171316.1184659-52-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,344 +69,378 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+From: Sergey Gordeychik <scadastrangelove@gmail.com>
 
-[ Upstream commit 2058cd0f59caf475c8efad843b900a3119eb3a5c ]
+[ Upstream commit cad5591bc098ab367682e483ea7b34166cefdf12 ]
 
-Replace acpi_get_first_physical_node() that is slated for removal
-with acpi_bus_get_primary_device() that takes a reference to the
-device it is about to return.
+The num_fds value in a binder_fd_array_object is bounded by the
+transaction buffer. However, its in-kernel metadata is larger than the
+u32 array on the wire.
 
-This addresses a potential use-after-free that may occur if the
-device returned by acpi_get_first_physical_node() is removed right
-after dropping its ACPI companion's physical_node_lock in that
-function.
+On 64-bit systems, FileEntry occupies 24 bytes. About 900,000 entries
+therefore make files_to_translate request roughly 20.6 MiB of
+physically contiguous memory, triggering a warning in
+__alloc_frozen_pages_noprof.
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Link: https://patch.msgid.link/3912360.MHq7AAxBmi@rafael.j.wysocki
+translate_fds() later allocates Reservation entries from the same
+count. At 16 bytes per entry, this requires another 13.7 MiB contiguous
+allocation.
+
+Neither vector requires physical contiguity. Use KVVec for both so
+large allocations can fall back to vmalloc.
+
+Tested under QEMU/KVM. The 900,000-entry reproducer no longer triggers
+a page allocator warning, and a 300,000-entry transaction that repeats
+one valid fd reaches translate_fds() without WARN or BUG.
+
+Found with the rust-in-peace agentic pipeline
+(https://github.com/scadastrangelove/rust-in-peace).
+
+Reviewed-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Sergey Gordeychik <scadastrangelove@gmail.com>
+Link: https://patch.msgid.link/20260828090757.96282-1-scadastrangelove@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `2058cd0f59ca` to the checked-out **Linux
-v7.3.6** tree. The tablet probe dereferences a physical device before it
-owns a reference to it. The patch acquires that reference under the same
-mutex that protects device removal. It applies unchanged, and the
-patched driver object builds with `CONFIG_X86_ANDROID_TABLETS=m`. I
-verified the lifetime error in source. A crash on affected hardware
-remains unverified.
+Backport `cad5591bc098a` to the checked-out **Linux v7.3.6** tree. A
+Binder file-descriptor array can fit within the transaction buffer while
+its kernel bookkeeping exceeds the size the page allocator can supply
+contiguously. The resulting warning was reproduced. The patch changes
+four lines, the local file exactly matches the upstream preimage, and
+`git apply --check` passes. [Local allocation code](/home/sasha/linux-
+cve/drivers/android/binder/allocation.rs:169) · [Author’s test
+report](https://lists.openwall.net/linux-kernel/2026/08/28/727)
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record: |
+- **1.1 Record:** The subsystem is `rust_binder`. The verb is “use.” The
+  subject names `files_to_translate`, and the body explains why the
+  receive-side reservations vector needs the same allocator.
+- **1.2 Record:** The complete trailers are `Reviewed-by: Alice Ryhl
+  <aliceryhl@google.com>`, `Signed-off-by: Sergey Gordeychik
+  <scadastrangelove@gmail.com>`, `Link: https://patch.msgid.link/2026082
+  8090757.96282-1-scadastrangelove@gmail.com`, and `Signed-off-by: Greg
+  Kroah-Hartman <gregkh@linuxfoundation.org>`. Testing is documented in
+  the body. There is no separate `Tested-by`, `Reported-by`, `Fixes`,
+  `Acked-by`, or stable `Cc` trailer.
+- **1.3 Record:** Each on-wire descriptor occupies four bytes. The
+  author reports 24 bytes per `FileEntry` and 16 per `Reservation` on
+  the tested 64-bit system. At 900,000 entries those vectors require
+  about 20.6 MiB and 13.7 MiB respectively. The reported symptom was a
+  warning in `__alloc_frozen_pages_noprof`. The message names no
+  affected kernel release. [Original submission](https://lore.kernel.org
+  /r/20260825161712.41471-1-scadastrangelove@gmail.com)
+- **1.4 Record:** The allocator substitution fixes a reproducible error
+  on the transaction path. The author reports that the larger test
+  stopped warning under QEMU/KVM and a separate 300,000-entry test
+  reached `translate_fds()` without a warning or BUG. That second result
+  establishes how far the transaction progressed. Successful end-to-end
+  delivery was not reported. [Test
+  report](https://lists.openwall.net/linux-kernel/2026/08/28/727)
+
+## Phase 2 — Diff analysis
+
+- **2.1 Record:** One file, `drivers/android/binder/allocation.rs`,
+  changes by **+4/−4**. The affected functions are
+  `Allocation::translate_fds()` and `TranslatedFds::new()`. Two struct
+  fields also change. [Allocation source](/home/sasha/linux-
+  cve/drivers/android/binder/allocation.rs:200)
+- **2.2 Record:** The four edits switch the reservation allocation in
+  `translate_fds()` to `KVVec::with_capacity`, the
+  `FileList.files_to_translate` field to `KVVec<FileEntry>`, the
+  `TranslatedFds.reservations` field to `KVVec<Reservation>`, and the
+  empty reservation constructor to `KVVec::new()`. The first field
+  controls sender-side vector growth. The reservation edits cover
+  recipient-side translation, including its empty-result path.
+- **2.3 Record:** This is an allocation failure caused by requiring
+  physical contiguity for ordinary vector storage. Both vectors are
+  accessed through Rust collection operations. The local `KVmalloc`
+  implementation permits a virtually contiguous fallback when the
+  physical allocation fails. [Rust allocator](/home/sasha/linux-
+  cve/rust/kernel/alloc/allocator.rs:53) · [Kernel
+  fallback](/home/sasha/linux-cve/mm/slub.c:7102)
+- **2.4 Record:** Regression risk is low. The patch preserves
+  `GFP_KERNEL`, descriptor reservation and installation order, and error
+  propagation. It introduces no lock or UAPI change. The review concern
+  about the separate `close_on_free` vector is addressed in Phase 4.
+  [Translation and installation](/home/sasha/linux-
+  cve/drivers/android/binder/allocation.rs:200)
+
+## Phase 3 — Git history
+
+- **3.1 Record:** Blame attributes all four original lines to
+  `eafedbc7c050c`, “rust_binder: add Rust Binder driver.” Ancestry
+  checks place that change after v6.17 and in v6.18-rc1, making v6.18
+  its first final release. It is an ancestor of this checkout.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspecting the
+  introducing commit and blaming the exact lines independently
+  established the origin.
+- **3.3 Record:** Local file history includes `25917c05ab477`, which
+  added FD translation tracepoints, and `fc74559e2dd44`, which changed
+  FD closing. Neither replaced the affected allocations. The candidate
+  is a standalone patch.
+- **3.4 Record:** Sergey Gordeychik is the author. The path-limited
+  author search found this candidate in mainline and no earlier commit
+  by him under `drivers/android` in local `HEAD`. Alice Ryhl, who
+  introduced the driver and reviewed this change, is listed as an
+  Android driver maintainer. [Maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:1989)
+- **3.5 Record:** No prerequisite backport is needed. The existing
+  `kernel::prelude::*` import supplies `KVVec`, and this tree already
+  implements its construction, reservation, and iteration operations.
+  [Rust prelude](/home/sasha/linux-cve/rust/kernel/prelude.rs:82) ·
+  [Vector implementation](/home/sasha/linux-
+  cve/rust/kernel/alloc/kvec.rs:181)
+
+## Phase 4 — Mailing-list review
+
+- **4.1 Record:** `b4 dig` found the August 25 submission. Its `-a`
+  output listed only v1, but the commit link and archived mail establish
+  an August 28 v2. Both revisions have the same code patch ID as the
+  commit. V2 corrected the subject prefix and moved the discovery-tool
+  credit into the body. The retrieved discussion contained no NAK or
+  stable nomination. [V1 discussion](https://lore.kernel.org/r/202608251
+  61712.41471-1-scadastrangelove@gmail.com) · [V2
+  submission](https://lists.openwall.net/linux-kernel/2026/08/28/727)
+- **4.2 Record:** `b4 dig -w` identified LKML and all six locally listed
+  Android maintainers as recipients: Greg Kroah-Hartman, Arve Hjønnevåg,
+  Todd Kjos, Christian Brauner, Carlos Llamas, and Alice Ryhl. Ryhl
+  supplied the `Reviewed-by`.
+  [Review](https://lore.kernel.org/r/ao_iJG-f8707OjL9@google.com)
+- **4.3 Record:** The linked submission contains the author’s test
+  results and credits the `rust-in-peace` pipeline. I found no
+  independent reporter or affected-user count. [V2
+  report](https://lists.openwall.net/linux-kernel/2026/08/28/727)
+- **4.4 Record:** The substantive review question concerned
+  `close_on_free`, which still uses `KVec<u32>`. The author explained
+  that each entry matches the four-byte wire size. Ryhl observed that
+  relying on the relationship between the Binder buffer cap and the
+  platform’s kmalloc limit is fragile. This leaves a separate allocation
+  concern. The two larger metadata vectors independently justify the
+  submitted fix. [Maintainer follow-up](https://lkml.rescloud.iu.edu/hyp
+  ermail/linux/kernel/2608.3/11065.html)
+- **4.5 Record:** Stable-list searches by subject and allocator-warning
+  terms returned no matches. The direct archive page denied access, so
+  this is a search result rather than proof that no discussion exists.
+  It carries no weight in the verdict.
+
+## Phase 5 — Code semantics
+
+- **5.1 Record:** The modified functions are
+  `Allocation::translate_fds()` and `TranslatedFds::new()`.
+  `Allocation::info_add_fd_reserve()` and `info_add_fd()` also acquire
+  the new allocator through the `files_to_translate` field.
+- **5.2 Record:** `Transaction::prepare_file_list()` calls
+  `translate_fds()` during recipient read work. `translate_fds()` calls
+  `TranslatedFds::new()` when the allocation has no metadata. On the
+  sending side, `Thread::translate_object()` invokes the reserve and
+  append paths while copying transaction data. [Recipient
+  path](/home/sasha/linux-cve/drivers/android/binder/transaction.rs:443)
+  · [Sender path](/home/sasha/linux-
+  cve/drivers/android/binder/thread.rs:846)
+- **5.3 Record:** `translate_fds()` takes the queued files, allocates
+  reservations, reserves recipient descriptors, and writes their numbers
+  into the transaction buffer. `TranslatedFds::commit()` subsequently
+  installs the files. Dropping an uncommitted
+  `FileDescriptorReservation` releases the reserved descriptor. [Commit
+  path](/home/sasha/linux-cve/drivers/android/binder/allocation.rs:603)
+  · [Reservation cleanup](/home/sasha/linux-
+  cve/rust/kernel/fs/file.rs:446)
+- **5.4 Record:** The path is reachable from userspace through
+  `BINDER_WRITE_READ`. A Binder thread processes writes on submission
+  and dispatches transaction work on read. FD acceptance and Binder
+  security checks constrain access. Both affected allocations run in
+  task context. [Ioctl dispatch](/home/sasha/linux-
+  cve/drivers/android/binder/process.rs:1688) · [Read/write
+  dispatch](/home/sasha/linux-cve/drivers/android/binder/thread.rs:1635)
+- **5.5 Record:** The driver already uses `KVVec` for size-dependent
+  storage, including its page metadata. The nearby `close_on_free`
+  allocation is the smaller-vector case identified in review. [Page
+  metadata](/home/sasha/linux-
+  cve/drivers/android/binder/page_range.rs:311) · [Close-on-free
+  allocation](/home/sasha/linux-
+  cve/drivers/android/binder/allocation.rs:208)
+
+## Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile reports `7.3.6`. Both affected vectors
+  use `KVec` here. [Kernel version](/home/sasha/linux-cve/Makefile:2) ·
+  [Vector fields](/home/sasha/linux-
+  cve/drivers/android/binder/allocation.rs:569)
+- **6.2 Record:** Local `HEAD` and the candidate’s parent contain the
+  identical `allocation.rs` blob,
+  `165cb797eb1e9da016593912db31062a839e5352`. `git apply --check
+  --verbose` passed against the working tree. No backport adjustment is
+  needed.
+- **6.3 Record:** The local source retains both contiguous allocations.
+  Path-limited history searches found no equivalent fix, and the
+  introducing commit is present.
+
+## Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT.** Binder provides Android interprocess
+  communication. This change is confined to the Rust implementation,
+  selected by `CONFIG_ANDROID_BINDER_IPC_RUST`. [Driver
+  configuration](/home/sasha/linux-cve/drivers/android/Kconfig:17)
+- **7.2 Record:** The latest 20 local `drivers/android` commits show
+  active maintenance, including Rust Binder poll wakeups, thread-exit
+  work, and transaction handling. Blame shows the allocator choice
+  predates those changes.
+
+## Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is systems using Rust Binder
+  and workloads transferring file descriptors. The reproduced sizes are
+  for 64-bit systems. [Driver configuration](/home/sasha/linux-
+  cve/drivers/android/Kconfig:17) · [Test
+  report](https://lists.openwall.net/linux-kernel/2026/08/28/727)
+- **8.2 Record:** The trigger is a sufficiently large FD transfer.
+  Binder checks the array’s byte length against its parent buffer, but
+  that bound accounts for four bytes per descriptor. An ordinary process
+  with the necessary Binder access can reach the transaction path.
+  Production frequency is unknown. [Bounds check](/home/sasha/linux-
+  cve/drivers/android/binder/thread.rs:145) · [FD-array
+  handling](/home/sasha/linux-cve/drivers/android/binder/thread.rs:846)
+- **8.3 Record:** **MEDIUM** for the demonstrated failure: a page
+  allocator warning and an allocation error that can prevent transaction
+  delivery. The allocator rejects an unsupported order, and Binder
+  handles translation failure by abandoning delivery. The report
+  establishes neither data corruption nor an observed crash. [Page
+  allocator](/home/sasha/linux-cve/mm/page_alloc.c:5383) · [Delivery
+  error handling](/home/sasha/linux-
+  cve/drivers/android/binder/transaction.rs:474)
+- **8.4 Record:** **Meaningful benefit, low regression risk.** The patch
+  removes two demonstrated or code-confirmed obstacles to large
+  transfers. Small allocations retain the kmalloc path, and the driver
+  already uses the fallback allocator elsewhere. The separate four-byte
+  vector limits the scope of the improvement. [Allocator
+  implementation](/home/sasha/linux-cve/mm/slub.c:7000)
+
+## Phase 9 — Synthesis
+
+- **9.1 Record:** The evidence for backporting is the reproduced
+  warning, the matching local code, the author’s post-fix tests,
+  maintainer review, and a clean apply. The limits are the separate
+  `close_on_free` allocation, unknown production incidence, and lack of
+  an independent local runtime test.
+- **9.2 Record:** Applying the six requested criteria gives the
+  following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The vectors require only
+  virtual contiguity. The author exercised both affected stages under
+  QEMU/KVM. |
+  | Fixes a real user-affecting bug | PASS | Userspace Binder traffic
+  reproduced the allocator warning. |
+  | Important issue | PASS | An avoidable allocation failure can prevent
+  IPC delivery. Demonstrated severity is medium. |
+  | Small and contained | PASS | Four substitutions in one driver file.
+  |
+  | No new feature or API | PASS | Only private vector allocator choices
+  change. |
+  | Applies to this tree | PASS | Identical preimage and successful `git
+  apply --check`. |
+
+- **9.3 Record:** No exception category is needed. The patch qualifies
+  as a runtime correctness fix.
+- **9.4 Record:** Backport the upstream change as written to this
+  checkout. The remaining review concern does not diminish the benefit
+  of correcting the two larger allocations.
+
+## Verification
+
+| Phase | Actions and results |
 |---|---|
-| 1.1 Subject | `platform/x86: x86-android-tablets`. The verb is “Use.”
-The stated intent is to switch the tablet GPIO lookup to
-`acpi_bus_get_primary_device()`. |
-| 1.2 Tags | `Signed-off-by: Rafael J. Wysocki
-<rafael.j.wysocki@intel.com>`. `Reviewed-by: Ilpo Järvinen
-<ilpo.jarvinen@linux.intel.com>`. `Reviewed-by: Hans de Goede
-<johannes.goede@oss.qualcomm.com>`. The fourth and final trailer is the
-[Link to the submission](https://patch.msgid.link/3912360.MHq7AAxBmi@raf
-ael.j.wysocki). |
-| 1.3 Body | The author identifies a potential use-after-free if the
-physical device is removed after the old helper drops
-`physical_node_lock`. The message gives no affected version, crash
-trace, reproducer, or observed user symptom. |
-| 1.4 Hidden fix | The subject reads like an API migration. The body and
-diff establish an independent bug fix: the caller needs a live physical
-device between lookup and first use. |
-
-### Phase 2 — Diff and ownership
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/platform/x86/x86-android-
-tablets/core.c`, with two insertions and two deletions. Only
-`gpio_secondary_fwnode_init()` changes. |
-| 2.2 Before and after | The first edit removes the function-scope
-`phys_dev` declaration. The second makes `phys_dev` local to each loop
-iteration, initializes it with the reference-taking helper, and attaches
-`__free(put_device)`. This is the normal GPIO setup path. A missing
-physical device still returns `-ENODEV`. |
-| 2.3 Mechanism | Both helpers select the same first entry under
-`physical_node_lock`. The old helper returns its pointer without a
-reference. The caller then runs `set_secondary_fwnode()`, which
-dereferences `dev`, **before** its existing `get_device()` for teardown.
-The new helper takes a reference while it still holds the mutex. |
-| 2.4 Quality | The two references have distinct owners. The lookup
-reference lasts through the iteration, including early return. The
-existing reference passed to devres lasts until `gpio_secondary_unset()`
-clears the fwnode and calls `put_device()`. If action registration
-fails, `devm_add_action_or_reset()` invokes that cleanup immediately.
-Both paths balance. |
-
-### Phase 3 — Git history and prerequisites
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` identifies `dd519eb8f66e` as introducing the
-borrowed physical-device lookup. It corrected an earlier bug where the
-driver set the fwnode on the ACPI companion. Ancestry checks place it
-after `v7.3-rc2`, in `v7.3-rc3`, and in local `HEAD`. |
-| 3.2 `Fixes` target | The candidate has no `Fixes:` trailer. I
-inspected the introducing commit from blame and checked its path history
-through `HEAD`. There were no subsequent commits to this file in that
-range. |
-| 3.3 Related changes | `144113b0a70f` added the reference held for
-teardown. `aab060ec969c` parameterized the node group, and
-`7872c625cd83` added Crystal Cove support. The teardown reference is
-acquired too late to protect the initial dereference introduced by
-`dd519eb8f66e`. |
-| 3.4 Author | `MAINTAINERS` lists Rafael J. Wysocki as ACPI maintainer.
-His nearby platform/x86 commits include conversions of the Yoga Book
-driver (`574799253d15`) and serdev helpers (`790b502a4b01`). Both
-reviewers are listed x86 platform maintainers. |
-| 3.5 Dependencies | `72530e1f72b0`, which introduced and exported
-`acpi_bus_get_primary_device()`, is an ancestor of `HEAD`. The tablet
-driver also already uses `__free(put_device)`. No prerequisite backport
-is needed. |
-
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-**v1 08/17**, submitted September 21, 2026. Its revision search returned
-only v1. The two direct review replies endorsed the patch. Neither
-requested changes, raised an objection, or nominated it for stable.
-[Original thread](https://lore.kernel.org/all/3912360.MHq7AAxBmi@rafael.
-j.wysocki/) |
-| 4.2 Reviewers | `b4 dig -w` confirmed that both platform maintainers,
-`platform-driver-x86`, `linux-acpi`, and LKML were included. Ilpo
-Järvinen and Hans de Goede each sent a `Reviewed-by`. [Ilpo’s review](ht
-tps://lore.kernel.org/all/b5e7637d-e189-6ac7-6e47-
-9f4a21aab2ca@linux.intel.com/) · [Hans’s review](https://lore.kernel.org
-/all/e6d30881-c590-43db-8912-dbf03c459032@kernel.org/) |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-retrieved correspondence provided no separate tablet crash report,
-sanitizer finding, reproducer, or affected-user count. |
-| 4.4 Series context | Patch 01/17 makes the ACPI bus header available
-with `CONFIG_ACPI` disabled. That commit is absent locally, but this
-driver explicitly depends on `ACPI`, and the local ACPI-enabled header
-already exposes the helper. The isolated build confirmed that 08/17
-works alone. The sibling conversions and final removal of the old API
-are unnecessary for this backport. [Series cover letter](https://lore.ke
-rnel.org/all/7995179.EvYhyI6sBW@rafael.j.wysocki/) |
-| 4.5 Stable discussion | I found no stable-specific discussion in the
-retrieved thread or indexed search results. Direct stable-archive
-searches returned HTTP 403/404, so the existence of a separate stable
-discussion remains unverified and carries no weight in the verdict. |
-
-### Phase 5 — Code paths
-
-| Step | Record: |
-|---|---|
-| 5.1 Changed function | `gpio_secondary_fwnode_init()` is the sole
-modified function. |
-| 5.2 Callers | `x86_android_tablet_probe()` has both call sites. One
-handles the selected SoC GPIO group. The other handles Crystal Cove when
-the board data requests it. |
-| 5.3 Callees | `acpi_bus_find_device_by_name()` references the **ACPI
-companion**. The subsequent physical lookup returns a distinct `struct
-device`. `set_secondary_fwnode()` accesses that physical device, and
-`gpio_secondary_unset()` later clears its secondary node and releases
-the devres-held reference. |
-| 5.4 Reachability | Module initialization creates the platform bundle
-and invokes the probe. A DMI match and a configured GPIO group lead to
-the lookup. On the removal side, ACPI platform removal can unregister
-the physical device. `device_del()` reaches
-`acpi_device_notify_remove()` and `acpi_unbind_one()`, which unlinks the
-physical node under the same mutex and drops its binding reference.
-Device unregistration can then release the object when its last
-reference is dropped. I verified both paths in source. A direct
-unprivileged trigger was not established. |
-| 5.5 Similar patterns | Local `drivers/acpi/scan.c` already pairs
-`acpi_bus_get_primary_device()` with `__free(put_device)`. The local
-serdev helper has a separate borrowed lookup addressed by another series
-patch. Object inspection confirmed that the changed GPIO function itself
-calls the new helper. |
-
-### Phase 6 — Local-tree applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The borrowed lookup is at line 421, the fwnode
-dereference at line 427, and the later teardown reference at line 429.
-[Local probe code](/home/sasha/linux-
-cve/drivers/platform/x86/x86-android-tablets/core.c:421) |
-| 6.2 Backport difficulty | **Clean apply.** The local `core.c` blob
-matches the candidate’s parent exactly. `git apply --check --index`
-passed. In a temporary source tree, I applied the patch, verified that
-the resulting file matched the upstream postimage, and built the
-composite `x86-android-tablets.o` with the driver enabled as a module. |
-| 6.3 Alternative fix | File history, the current code, and a focused
-history search found the earlier teardown-reference fix. The local code
-still lacks a reference across lookup and first use. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** by affected population. The changed
-code belongs to the DMI-matched x86 Android tablet platform driver. The
-patch changes one consumer of the ACPI API. |
-| 7.2 Activity | The latest 20 commits under `x86-android-tablets`
-include recent GPIO fwnode matching, Crystal Cove support, teardown
-ownership, and the physical-device correction. This particular lookup
-dates to the v7.3 release cycle. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using `CONFIG_X86_ANDROID_TABLETS` with a
-matching board and a Bay Trail, Cherryview, or optional Crystal Cove
-GPIO node group. The local DMI and board tables identify Lenovo Yoga
-Tablet 2 models as concrete examples. |
-| 8.2 Trigger | Physical-device removal must overlap the brief interval
-during tablet probe before the caller has a physical-device reference.
-The code establishes the interval and removal path. Its frequency on
-deployed tablets and unprivileged reachability are unverified. |
-| 8.3 Severity | **HIGH, conditional on removal dropping the last
-reference.** The probe can then access freed kernel memory while
-assigning the secondary fwnode. No observed panic, exploitation, or data
-loss was verified. |
-| 8.4 Trade-off | The benefit is preventing that use-after-free on
-affected systems. Regression risk is low: the patch selects the same
-device, preserves the missing-device error, and balances the additional
-reference without extending the mutex across fwnode setup. |
-
-### Phase 9 — Synthesis and stable rules
-
-**9.1 Record:** The evidence for backporting is the local lifetime
-error, a removal path that can release the object, a two-line
-replacement, an available helper, two maintainer reviews, and a
-successful apply and build. The limiting evidence is the narrow probe-
-time overlap and the absence of verified hardware incidence or runtime
-testing. The source-level ownership error is sufficient to recommend the
-fix.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Lock and reference ownership
-verified on success and failure, two maintainer reviews, patched driver
-compiled and linked into its composite object. Testing here was build-
-only. |
-| Fixes a real bug affecting users | **PASS** | A DMI-reachable probe
-uses a physical-device pointer after lookup protection ends and before
-taking a reference. |
-| Important issue | **PASS** | Potential kernel use-after-free with a
-concrete removal path. |
-| Small and contained | **PASS** | Two insertions and two deletions in
-one function. |
-| No new feature or API | **PASS** | Uses a helper already exported by
-v7.3.6. |
-| Applies to the local tree | **PASS** | Exact preimage, clean apply,
-and successful x86-64 driver-object build. |
-
-**9.3 Record:** No exception category is needed. This is a device-
-lifetime fix.
-
-**9.4 Record:** Backport `2058cd0f59ca` unchanged to this checkout.
-
-### Verification
-
-- **Phase 1.** A file-limited subject search located the upstream
-  commit. `git show` verified its author, subject, complete body, and
-  four trailers.
-- **Phase 2.** `git show --numstat`, the full diff, and `git diff
-  --check` verified the scope. I read both lookup implementations,
-  `get_device()`, `put_device()`, the scoped cleanup definition, the
-  fwnode setter, and the devres failure path. [ACPI lookup
-  implementations](/home/sasha/linux-cve/drivers/acpi/bus.c:778) ·
-  [Fwnode setter](/home/sasha/linux-cve/drivers/base/core.c:5273) ·
-  [Devres failure handling](/home/sasha/linux-
-  cve/include/linux/device/devres.h:169)
-- **Phase 3.** Line-limited blame, `git show`, path-limited file and
-  author histories, and `git merge-base --is-ancestor` established the
-  introducing commit, release-candidate boundary, helper prerequisite,
-  and related changes. I checked the author and reviewer roles against
-  the local maintainer entries. [ACPI maintainership](/home/sasha/linux-
-  cve/MAINTAINERS:278) · [x86 platform
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:29629)
-- **Phase 4.** I ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes,
-  downloaded the 38-message lore mbox, and read the cover letter,
-  submission, and direct replies. Some individual lookups returned 503,
-  but the target messages were recovered. Broader stable-list searches
-  remained inconclusive. [Archived series](https://lore.kernel.org/all/7
-  995179.EvYhyI6sBW@rafael.j.wysocki/)
-- **Phase 5.** Semcode was unavailable. `git grep`, `rg`, and source
-  inspection established the callers, initialization path, device-
-  removal path, and sibling uses. [Probe and both call
-  sites](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
-  tablets/core.c:470) · [ACPI platform removal](/home/sasha/linux-
-  cve/drivers/acpi/acpi_platform.c:46) · [ACPI unlink and reference
-  drop](/home/sasha/linux-cve/drivers/acpi/glue.c:324)
-- **Phase 6.** `git describe`, the Makefile version, blob comparison,
-  ancestry checks, and the indexed apply check verified the target. An
-  isolated Kbuild run produced both `core.o` and `x86-android-
-  tablets.o`. `objdump -dr` confirmed the new call inside
-  `gpio_secondary_fwnode_init()`.
-- **Phase 7.** I checked the driver Kconfig and Makefile, the DMI and
-  board tables, and the latest 20 directory commits. [Driver
-  dependencies](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
-  tablets/Kconfig:6) · [Example DMI entries](/home/sasha/linux-
-  cve/drivers/platform/x86/x86-android-tablets/dmi.c:118) · [Board GPIO
-  selection](/home/sasha/linux-cve/drivers/platform/x86/x86-android-
-  tablets/lenovo.c:447)
-- **Phase 8.** I checked lookup, unlink, unregister, final release, and
-  the first dereference against the local source. These support the
-  conditional severity. Hardware incidence, trigger frequency, an
-  unprivileged trigger, and a runtime result remain **unverified**.
-  [Platform-device release](/home/sasha/linux-
-  cve/drivers/base/platform.c:597) · [Device
-  unregistration](/home/sasha/linux-cve/drivers/base/core.c:4005)
-- **Phase 9.** I read the local stable rules and checked the candidate’s
-  mainline ancestry, size, ownership semantics, build result, and
-  applicability against them. [Local stable-kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7)
+| 1 | Located `cad5591bc098a` with a path-limited subject search on
+`origin/master`. Read the author, complete body, trailers, and test
+claims from the Git object. |
+| 2 | Compared the supplied blob IDs and inspected the commit diff and
+numstat. Confirmed four substitutions in one file. Read both allocator
+implementations and the vector operations used by Binder. |
+| 3 | Blamed both changed regions, inspected `eafedbc7c050c`, and ran
+release and `HEAD` ancestry checks. Examined path-limited file, author,
+and function history, the Rust prelude, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Its
+patch-ID lookup returned a server error, and `-a` missed v2. Retrieved
+both submissions by message ID, read the four-message v1 thread, and
+confirmed that normalized v1, v2, and committed diffs share patch ID
+`b056093b75787634468bca5f8dc913825607c7ee`. Direct lore HTTP requests
+returned 403. The successful archive subject search found five LKML
+messages, and stable-specific queries found no matches. |
+| 5 | Semcode was unavailable. Used scoped source searches and function
+reads to trace the ioctl, sender-side reserve, recipient read work,
+reservation cleanup, and installation. Checked sibling `KVVec` uses. |
+| 6 | Verified `git describe HEAD`, the Makefile version, both preimage
+blob IDs, the working file against `HEAD`, and the dry-run apply.
+Searched local file history for equivalent fixes. |
+| 7 | Checked Android Kconfig, the driver Makefiles, `MAINTAINERS`, and
+the latest 20 path-limited subsystem commits. |
+| 8 | Checked the transaction-buffer cap, parent bounds, FD acceptance,
+security checks, allocator order rejection, and Binder delivery error
+handling. Recalculated the reported allocation sizes from the author’s
+entry sizes. |
+| 9 | Compared the evidence with the local stable rules and verified
+upstream ancestry. **Unverified:** local build and QEMU results, full
+delivery of the author’s larger transactions, and production incidence.
+The verdict relies on the documented tests and verified local code. |
 
 **YES**
 
- drivers/platform/x86/x86-android-tablets/core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/android/binder/allocation.rs | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
-index cfff7f5eac5d7..2c262f117235b 100644
---- a/drivers/platform/x86/x86-android-tablets/core.c
-+++ b/drivers/platform/x86/x86-android-tablets/core.c
-@@ -390,7 +390,6 @@ static int gpio_secondary_fwnode_init(struct device *parent,
- {
- 	const struct software_node *const *swnode;
- 	struct fwnode_handle *fwnode;
--	struct device *phys_dev;
- 	int ret;
+diff --git a/drivers/android/binder/allocation.rs b/drivers/android/binder/allocation.rs
+index 165cb797eb1e9..ea9e8da810ade 100644
+--- a/drivers/android/binder/allocation.rs
++++ b/drivers/android/binder/allocation.rs
+@@ -208,7 +208,7 @@ impl Allocation {
+         let num_close_on_free = files.iter().filter(|entry| entry.close_on_free).count();
+         let mut close_on_free = KVec::with_capacity(num_close_on_free, GFP_KERNEL)?;
  
- 	if (!node_group)
-@@ -418,7 +417,8 @@ static int gpio_secondary_fwnode_init(struct device *parent,
- 		if (WARN_ON(!fwnode))
- 			return -ENOENT;
+-        let mut reservations = KVec::with_capacity(files.len(), GFP_KERNEL)?;
++        let mut reservations = KVVec::with_capacity(files.len(), GFP_KERNEL)?;
+         for file_info in files {
+             let res = FileDescriptorReservation::get_unused_fd_flags(bindings::O_CLOEXEC)?;
+             let fd = res.reserved_fd();
+@@ -567,7 +567,7 @@ impl BinderObject {
  
--		phys_dev = acpi_get_first_physical_node(to_acpi_device(dev));
-+		struct device *phys_dev __free(put_device) =
-+				acpi_bus_get_primary_device(to_acpi_device(dev));
- 		if (!phys_dev)
- 			return dev_err_probe(parent, -ENODEV,
- 					     "No physical device for ACPI GPIO dev: %pfwP\n",
+ #[derive(Default)]
+ struct FileList {
+-    files_to_translate: KVec<FileEntry>,
++    files_to_translate: KVVec<FileEntry>,
+     close_on_free: KVec<u32>,
+ }
+ 
+@@ -581,7 +581,7 @@ struct FileEntry {
+ }
+ 
+ pub(crate) struct TranslatedFds {
+-    reservations: KVec<Reservation>,
++    reservations: KVVec<Reservation>,
+     /// If commit is called, then these fds should be closed. (If commit is not called, then they
+     /// shouldn't be closed.)
+     close_on_free: FdsCloseOnFree,
+@@ -595,7 +595,7 @@ struct Reservation {
+ impl TranslatedFds {
+     pub(crate) fn new() -> Self {
+         Self {
+-            reservations: KVec::new(),
++            reservations: KVVec::new(),
+             close_on_free: FdsCloseOnFree(KVec::new()),
+         }
+     }
 -- 
 2.53.0
 
