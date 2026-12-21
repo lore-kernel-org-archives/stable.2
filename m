@@ -1,65 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875292;
-	b=KzlsdHpTYJk5MEjtBkZuD2Gv1UybYRciCvh1bgLWEDFOEnMm7i6I5dQ887hsJRRsCgTU
-	 qxpLyqM21qceEUikTQhmKeIGHl7yQYQooBAz/GaOjbq1138gnHa2Wtq3b5GS1eZuG/zjd
-	 CDUAf1Rp7kWNx92VVXMkk+4Z8117XoqK1fPMaayUsrl8KJNdEbt8q/D3OvkceQr0unbly
-	 N2InCCEQMrhR+Gzxw9kFsq6UXATwxXmTTImKnAWV7lLsIrqIb+8mQW96k7g5zDrLut56C
-	 QAz8jciLpfPww0g7lY2ULTPbdBmIX8Y5jwUtHNu1aYxNcco9+P6OMXey6wDTf493eag==
+	t=1797875300;
+	b=pEnivQ0RkqMK9UQcsfUv6qiTra/Whklo5sXI+ma5i+hEJSK/ZCJ37laf6X3S/iOp5iOZ
+	 TGtvg+CPiVIL29OHqekGGO0KHJ/M+X+ikxTdsC6qIbddn2TXrgYq8Auu6guTdtOxCQib8
+	 Z+xG+1qWQZGmyjyLZHYVMvr6EgtoYAHIsduWwmAp1eq3zCf+t1F/N0sBADULeLe7fq7n8
+	 c10L082nyDpPkgvSSSd4GqG2DK80npgRxd3mofxpilELl5Pw0b0lqF0AiK351flfpCVvE
+	 vlNME3Pv9Ds0Z5vp5iwgVn09Y2vseYA7aqQnv6a6YWt7nShWbJY10B/A2evIuHGfgug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875300;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=cRbK79lSDrFnyMCjX6ljL4vXBGv4C8P/Zi4HT88fcIg=;
-	b=l+VIC4xFu+Meb3wSZeNxHUhatyrEwfoD/e5Wbl8Yh3aJUoVWlGedQxuAoU3jMvp0Xtyq
-	 icqCSqqT5i+y47noldpkjsmWxg3F+VSn3jSZZa5qO1L0bNOiRYWPVwwcBuQxAYO4+Vy+8
-	 SttRrc/bRjIb64tPlazZ0ae8xXj7x3kmJHbJJxBUbqHGONcTYm3sisN0r8UvzAHX/ApQu
-	 ++YyuhT89cUKSJRHT2M0CWvZ4Sm6NbwnXygknlZjYEHivf4KRoqelIjAdFJmhqkZEs13P
-	 Wbnxw/Z2tYo7nWpG7Mt3RGWlC+X0M4wPy0+v9YIto7EPYyG8Mz2bLlb4lh+Y6ZCMilw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=/YARme18+I09QXnvl/cPWbW8IAATaruKnYf47fDKUp8=;
+	b=z5w9U1z5I+IoF/ogK58g/N7PiWJXUl7J2gSA62aNhdU9DBjSZQxIZS1p2jvWAZl8Adsq
+	 yCpNSi3c8UQHPM6OVnMEjihMBMhm+AK4tqMjfQ+1WpPpbGj+bCws7druBmkjiaCWIlx/G
+	 SL/eEpkS35OKRxUOKzfvTL+V3u5V9roYO2oBcJlaV6mDycfIhpLB+amEYE9QQEyZ7gXw6
+	 8vXYckPLqai8LMqBpCYqCGaxi9S8pr7xvwG44u+R0qNN3d7l1tmHEp1kcfXNF444Cfq4z
+	 sW07j5mUJ5GlXuKfoHCG4WY7qROr8jStdUMr6ZvRpynw1fi4fVXYK7mvcokiQqHFUrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lQ/HT+vq";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOSFErAn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C70196074F9E;
-	Mon, 21 Dec 2026 17:48:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C976074FA8;
+	Mon, 21 Dec 2026 17:48:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lQ/HT+vq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFC6B1F000D9;
-	Mon, 21 Dec 2026 17:48:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOSFErAn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31A411F000D9;
+	Mon, 21 Dec 2026 17:48:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875292;
-	bh=cRbK79lSDrFnyMCjX6ljL4vXBGv4C8P/Zi4HT88fcIg=;
+	s=k20260515; t=1797875299;
+	bh=/YARme18+I09QXnvl/cPWbW8IAATaruKnYf47fDKUp8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lQ/HT+vqXq1tJ5GapgkpZQpR1qc5DplSEEIG7Y7GxboCOOhgfgnZ1T87WSIuwDK0n
-	 xo5jwQLgBEZsES3uFxUkJVwVIzCygWkRY5OE06NU9HxZIL/7FfhPN4Qnmlark/x9SZ
-	 K418pLugyTTH89nc4pPu3i7Jo3SBTJTh+6OLuKiIl0zGvJkuaaPx6+bWab8sEGmpnx
-	 tABuacn8hAoR2RmBCfqlZ/jBMe033GZIwKaW39FJe4QRlReSsxzFmdRMF/zr+LPNYT
-	 zXdJgBlBlquU8FF3g5aYA1lzk4xGJKFXcGzCulxCgoiJHotNcOaKurJTdxtLDPuXSR
-	 gmih2oTo/E61w==
+	b=VOSFErAnFz6hPLWmTEVBb59O17LsKEySUOQSazU3lo4X1aEYiOH4NBFloVnO7uChc
+	 MvtPvRR0f92NXiG5mT6BRmSxTmeqJTg8DEKjJt+r1bR3sQ79hKyr7kbsn+HUzQMMjP
+	 FE0WQvcF39rHkfpO9AOuav8SafNvDFqM+lhZ1Yp6lO3j/oGqRHhtQl2vG9+r9FP8IT
+	 Z+iJVlXD6rnjzrlSJjMoISI0XH14w2LTUNVfGbLNtIJh3FFnWS3XyUBTUvuk8qAh55
+	 VakGt/h28sH73xHugVDixxgtjSDlJQgP+SnlAAeV6qEQU/akBAfc3ndApUE94ZIAlf
+	 mQh+SdNfA5HWQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hannes Laimer <h.laimer@proxmox.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Petr Machata <petrm@nvidia.com>,
-	Gabriel Goller <g.goller@proxmox.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Fang Xieyan <fangxy@xiaopeng.com>,
+	Weibin Liu <liuwb@xiaopeng.com>,
+	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
 	Sasha Levin <sashal@kernel.org>,
+	jhs@mojatatu.com,
+	xiyou.wangcong@gmail.com,
+	jiri@resnulli.us,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
-	shuah@kernel.org,
+	pabeni@redhat.com,
 	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] selftests: forwarding: vxlan_reserved: add gbp changelink test
-Date: Mon, 21 Dec 2026 12:07:34 -0500
-Message-ID: <20261221171316.1184659-1139-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: sched: em_ipt: validate hook value from netlink
+Date: Mon, 21 Dec 2026 12:07:38 -0500
+Message-ID: <20261221171316.1184659-1143-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,179 +74,213 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hannes Laimer <h.laimer@proxmox.com>
+From: Fang Xieyan <fangxy@xiaopeng.com>
 
-[ Upstream commit e7cb2f638f7e4f5f95ca7956566de70e5e915ba3 ]
+[ Upstream commit 94cea342e8915812b45f93c56e134041c7fdb4d7 ]
 
-On a device created with gbp, run the reserved bit probes before and
-after an unrelated changelink. Check that what the device accepts has
-not changed.
+em_ipt_change() accepts the user-provided TCA_EM_IPT_HOOK value
+without validating its range.
 
-Signed-off-by: Hannes Laimer <h.laimer@proxmox.com>
-Reviewed-by: Nikolay Aleksandrov <razor@blackwall.org>
-Reviewed-by: Petr Machata <petrm@nvidia.com>
-Link: https://patch.msgid.link/20261023-b4-vxlan-changelink-gbp-v1-2-f0d13951c09b@proxmox.com
-Tested-by: Gabriel Goller <g.goller@proxmox.com>
-Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+The value is later used in check_match() as "1 << im->hook".  A hook
+value of 32 or greater causes undefined behavior and may undermine the
+xt match hook-mask validation.  The value is also passed to
+nf_hook_state_init() as a hook index.
+
+Reject hook values outside the supported IPv4/IPv6 Netfilter hook
+range after checking the required attributes, before loading the xt
+match or allocating the match state.
+
+Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Applying the analysis checklist to this tree:
+## Analysis: net: sched: em_ipt: validate hook value from netlink
+(upstream 94cea342e8915)
 
-**Phase 1: Commit message**
-- Subject: `selftests: forwarding: vxlan_reserved:`, verb "add". It adds
-  a regression test for a GBP changelink case.
-- Tags: three Reviewed-by on the original posting (Nikolay Aleksandrov,
-  Petr Machata, who wrote `vxlan_reserved.sh`), and Gabriel Goller and
-  Hangbin Liu added Tested-by/Reviewed-by later. Signed off by Paolo
-  Abeni (net maintainer). Link: is patch 2/2 of series `b4-vxlan-
-  changelink-gbp-v1`. No Fixes:, Reported-by or Cc: stable, which is
-  expected for a test.
-- Body: the test creates a vxlan device with `gbp` and runs the
-  reserved-bit probes before and after an unrelated `ip link set ...
-  ageing 300`. It checks that the set of accepted bits does not change.
-- Hidden bug fix? No. This is test-only. The bug fix is patch 1/2.
+**Tree:** v7.3.6 (`git describe HEAD`, Makefile 7.3.6)
 
-**Phase 2: Diff**
-- One file, +15/-0: one new entry in `ALL_TESTS`, plus new
-  `gbp_changelink_test_do()` and `gbp_changelink_test()`.
-- No kernel code changes, so runtime risk is zero. It reuses the
-  existing helpers `vxlan_device_add`, `__default_test_do` and
-  `in_defer_scope`.
-- The test expects 25 unreserved bits for GBP. That matches this tree's
-  `VXLAN_GBP_USED_BITS = VXLAN_HF_GBP | 0xFFFFFF` (1 + 24 bits) in
-  `include/net/vxlan.h:114`.
+### Phase 1: Commit message forensics
+- **1.1** Record: subsystem `net: sched: em_ipt`; verb "validate", which
+  means adding a missing input check. The commit rejects out-of-range
+  `TCA_EM_IPT_HOOK` values from netlink.
+- **1.2** Record: Reviewed-by Weibin Liu (same company as the author);
+  Signed-off-by Fang Xieyan (author) and Dave Miller (applier). There is
+  no Fixes:, Reported-by:, Link: or Cc: stable tag.
+- **1.3** Record: The bug is a user-controlled u32 used as `1 <<
+  im->hook` in `check_match()`. A value of 32 or more is undefined
+  behaviour and can defeat the xt hook-mask validation. The value is
+  also passed to `nf_hook_state_init()`.
+- **1.4** Record: This is an explicit input-validation fix, not a hidden
+  one.
 
-**Phase 3: Git history**
-- Companion fix: e3a629477d52a, "vxlan: keep reserved_bits across
-  changelink". It has `Fixes: e4f8647767cf ("vxlan: Track reserved bits
-  explicitly as part of the configuration")`, and e4f8647767cf is in
+### Phase 2: Diff analysis
+- **2.1** Record: one file, `net/sched/em_ipt.c`, +3/-0, in
+  `em_ipt_change()`. Single-file surgical change.
+- **2.2** Record: Before, any u32 hook was accepted, stored in
+  `im->hook` and shifted in `check_match()`. After, hook ≥
+  `NF_INET_NUMHOOKS` (5) returns -EINVAL before the match is loaded or
+  anything is allocated, so the error path leaks nothing.
+- **2.3** Record: Category is a missing bounds check / UBSAN shift-out-
+  of-bounds.
+  - Hooks 32 and up cause UB in `1 << im->hook`.
+  - Hooks 5..31 give a hook_mask with no bits in 0..4. That skips
+    `addrtype_mt_check_hooks()` (verified at
+    `net/netfilter/xt_addrtype.c:156-178`), which only tests bits for
+    PRE_ROUTING, LOCAL_IN, POST_ROUTING and LOCAL_OUT.
+  - `nf_hook_state.hook` is u8 (`include/linux/netfilter.h:79`), so the
+    value is also truncated there.
+- **2.4** Record: Obviously correct. Valid IPv4/IPv6 hooks are 0..4.
+  `NF_INET_INGRESS` == `NF_INET_NUMHOOKS` == 5, and xt matches never use
+  it. The `policy` match already insists on PRE_ROUTING (0). Regression
+  risk is negligible: only nonsensical hook values are rejected.
+
+### Phase 3: Git history
+- **3.1** Record: The unvalidated hook comes from ccc007e4a746b (em_ipt
+  introduction, v4.17 cycle). The addrtype path that reaches the shift
+  with an arbitrary hook comes from 0c4231c784b4a (v5.3). Both are in
   this tree.
-- That fix is **already in v7.3.6** as 4ce635a28e1ea (`[ Upstream commit
-  e3a629477d52a ]`). The `} else if (!changelink) {` change is present
-  at `drivers/net/vxlan/vxlan_core.c:4361`.
-- The local `vxlan_reserved.sh` history goes back to d84b5dccf3ebd,
-  which added the reserved_bits selftest, and includes the later adf_*
-  renames. Comparing this file between HEAD and mainline, the only
-  difference is this 15-line commit.
-- The author (Proxmox) is not the subsystem maintainer. The test was
-  reviewed by the original test author (Petr Machata).
+- **3.2** Record: no Fixes: tag. Functionally the bug dates from
+  ccc007e4a746b and 0c4231c784b4a.
+- **3.3** Record: em_ipt.c is quiet. The last local change is
+  d7bf2ebebc2bd. There are no other mainline changes to
+  `em_ipt.c`/`ematch.c` after 94cea342e8915, and no follow-up fixes.
+  This is a standalone single patch.
+- **3.4** Record: the author also has d6ec384c87cc8 (act_ife metadata
+  length validation), a similar netlink-validation fix. The author is
+  not the maintainer.
+- **3.5** Record: no dependencies. `git diff v7.3.6 94cea342e8915~1 --
+  net/sched/em_ipt.c` is empty, so the file is identical and the patch
+  applies cleanly.
 
-**Phase 4: Mailing list**
-- `b4 dig` found `[PATCH net 2/2]` in the thread "[PATCH net 0/2] vxlan:
-  keep reserved_bits on changelink" (10 messages). It was sent to the
-  `net` fixes tree, not net-next, as a regression test for the fix. The
-  thread has review tags and no objections. Nobody in it nominated it
-  for stable.
+### Phase 4: Mailing list
+- **4.1** Record: `b4 dig` found v1 only at
+  https://patch.msgid.link/20261026090717.41597-1-fangxy@xiaopeng.com,
+  with no later revisions. The netdev bot asked how the bug was found.
+  The author replied that it came from automated scanning plus manual
+  review, and that it **was reproduced**: with CONFIG_UBSAN_TRAP and
+  UBSAN_SHIFT, a `basic` filter with an em_ipt addrtype rev 1 match and
+  hook=42 gives an `Oops: invalid opcode` at `check_match.cold`. There
+  were no NAKs or objections.
+- **4.2** Record: Jamal, Jiri, Eric, Jakub, Paolo, Simon and Eyal Birger
+  (the em_ipt author) were on Cc. Patchwork-bot shows it was applied to
+  **netdev/net.git** (the fixes tree, not net-next).
+- **4.3** Record: no external bug report beyond the author's reproducer.
+- **4.4** Record: not part of a series.
+- **4.5** Record: no stable-list discussion found; I did not run a
+  separate stable lore search.
 
-**Phase 5: Code semantics**
-- Not applicable beyond the helper check: no kernel functions are
-  touched. Everything the test calls exists locally: `in_defer_scope`
-  (`net/lib/sh/defer.sh:119`), `adf_ip_link_add` (`net/lib.sh:582`),
-  `tc_rule_stats_get` (`net/lib.sh:309`) and `link_stats_get`
-  (`forwarding/lib.sh:947`). The `lib.sh` differences from mainline
-  (`log_test_expected` and others) are not used by this test.
+### Phase 5: Semantic analysis
+- **5.1** Record: `em_ipt_change()`, which feeds `check_match()` and
+  `em_ipt_match()`.
+- **5.2–5.4** Record: The path is RTM_NEWTFILTER → `tc_new_tfilter` →
+  classifier ematch tree → `tcf_em_validate` → `em_ipt_change`.
+  `rtnetlink_rcv_msg` checks `netlink_ns_capable(..., CAP_NET_ADMIN)`
+  (`net/core/rtnetlink.c:4041`), so root in an unprivileged user
+  namespace can reach it.
+- **5.5** Record: The `policy` match path already validates the hook
+  (`policy_validate_match_data`). Only addrtype was open. In em_ipt the
+  `in`/`out` devs are always set, so the bypassed addrtype interface
+  check does not lead to a NULL dereference. The real impact is the UB /
+  UBSAN trap.
 
-**Phase 6: Local tree**
-- This tree is v7.3.6. Both the buggy code and its fix are present.
-- `git apply --check` passes, so the patch applies cleanly.
+### Phase 6: Local tree
+- **6.1** Record: the buggy code is present unchanged in 7.3.6.
+- **6.2** Record: clean apply (identical file).
+- **6.3** Record: no earlier or alternative fix present.
 
-**Phase 7: Subsystem**
-- kselftest for net/forwarding (vxlan). It has no runtime effect on
-  users. It matters to CI and to anyone validating stable kernels.
+### Phase 7: Subsystem
+- **7.1** Record: net/sched ematch, peripheral to important. Needs
+  CONFIG_NET_EMATCH_IPT, which distros typically build as a module.
+- **7.2** Record: low activity; mature code.
 
-**Phase 8: Impact and risk**
-- Benefit: this tree already carries the vxlan fix, and nothing here
-  tests it. Without this test, a later stable change could bring the
-  regression back unnoticed: GBP packets silently dropped after any
-  changelink. This was a real user-hit bug (ifupdown2).
-- Risk: none for the kernel. The only possible downside is a test
-  failure, and the bit count matches this tree's code.
+### Phase 8: Impact and risk
+- **8.1** Record: config-specific (em_ipt module), reachable from userns
+  root.
+- **8.2** Record: triggered by a crafted netlink message; deterministic,
+  not a race.
+- **8.3** Record: UB in the kernel. With UBSAN_TRAP it is an oops
+  (reproduced). With UBSAN shift reporting plus panic_on_warn it is a
+  panic. Otherwise an xtables hook-validation check is silently
+  bypassed. Severity is MEDIUM: userspace-triggerable UB that fuzzers
+  routinely hit.
+- **8.4** Record: benefit is moderate, risk is very low (3-line early-
+  return input check), so the ratio is favourable.
 
-**Phase 9: Synthesis**
-- For: it is the selftest half of a 2-patch `net` fix series whose fix
-  is already in this tree; it applies cleanly; it changes only test
-  code; it was reviewed by the test's author.
-- Against: it does not fix a kernel bug by itself.
-- Stable rules: (1) correct and tested: PASS (Tested-by, multiple
-  reviews). (2) Real bug: PASS indirectly, since it covers a real user-
-  hit bug whose fix is in this tree. (3) Important: PASS for the bug it
-  covers (silent packet drops). The test itself is not a fix. (4) Small:
-  PASS (+15 lines). (5) No new features or APIs: PASS. (6) Applies:
-  PASS.
-- Exception category: none formally. Stable trees routinely take a
-  selftest that goes with a backported fix.
+### Phase 9: Synthesis
+**For:** userspace-reachable (userns) UB with a reproduced UBSAN oops;
+validation-only change; applied through the net fixes tree; applies
+cleanly; the bug has existed since v5.3.
+**Against:** no real-world report; without UBSAN, practical impact is
+limited to bypassing a check that has no harmful consequence in em_ipt.
+**Unresolved:** I did not check iproute2 to confirm it never sends a
+hook ≥ 5. The only valid xt hooks are 0..4, so this is low concern.
 
-**Verification**
-- [Phase 1] Read the commit tags and body for e7cb2f638f7e4 on
-  origin/master (v7.4-rc5).
-- [Phase 2] Diff is +15 in one shell script. Confirmed
-  `VXLAN_GBP_USED_BITS` in `include/net/vxlan.h:114` gives 25 bits,
-  matching the test's expected count.
-- [Phase 3] `git merge-base --is-ancestor e4f8647767cf HEAD` succeeded,
-  so the Fixes target is in the tree. 4ce635a28e1ea is the 7.3.y
-  backport of e3a629477d52a, and the `else if (!changelink)` change is
-  at `vxlan_core.c:4361`.
-- [Phase 3] Comparing `vxlan_reserved.sh` between HEAD and origin/master
-  shows only this commit's +15 lines.
-- [Phase 4] `b4 dig -c e7cb2f638f7e4` found the series `[PATCH net 0/2]
-  vxlan: keep reserved_bits on changelink`. The saved mbox has 10
-  messages and none mention stable.
-- [Phase 5] Grepped for each helper the test calls; all exist in the
-  local `lib.sh`, `forwarding/lib.sh` and `lib/sh/defer.sh`.
-- [Phase 6] `git describe HEAD` returns v7.3.6. `git format-patch | git
-  apply --check` succeeds.
-- UNVERIFIED: I did not run the selftest on a 7.3.6 kernel.
+Stable rules:
+1. Obviously correct: PASS.
+2. Real bug: PASS (reproduced UBSAN trap).
+3. Important: PASS at moderate severity (oops under UBSAN_TRAP,
+   triggerable from userns).
+4. Small: PASS (+3 lines).
+5. No new feature: PASS.
+6. Applies: PASS (identical file).
 
-This test-only commit is the regression test for a vxlan fix that is
-already in this 7.3.6 tree. It applies cleanly, uses only helpers that
-exist here, its expected bit count matches this tree's code, and it
-cannot affect the running kernel.
+No exception category applies.
+
+### Verification
+- [Phase 1] `git show 94cea342e8915`: confirmed the tags listed above.
+  No Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Read `em_ipt.c` in the tree: `check_match()` uses `1 <<
+  im->hook`, `em_ipt_match()` calls `nf_hook_state_init(im->hook)`.
+  `nf_hook_state.hook` is u8. `NF_INET_NUMHOOKS` = 5 =
+  `NF_INET_INGRESS`.
+- [Phase 2] Read `xt_addrtype.c`: `addrtype_mt_check_hooks` tests only
+  hook bits 0, 1, 3 and 4; rev 1 uses `.check_hooks`; addrtype has no
+  `.hooks` restriction.
+- [Phase 3] `git blame` / `describe --contains`: ccc007e4a746b (v4.17
+  cycle) and 0c4231c784b4a (v5.3).
+- [Phase 3] `git merge-base --is-ancestor 94cea342e8915 v7.4-rc5`: it is
+  in mainline 7.4-rc. No follow-up commits to em_ipt or ematch after it.
+- [Phase 4] `b4 dig -a`: single v1. Thread mbox read: author reports a
+  reproduced UBSAN_TRAP oops with hook=42; applied to netdev/net.git; no
+  objections.
+- [Phase 5] `net/core/rtnetlink.c:4041`:
+  `netlink_ns_capable(CAP_NET_ADMIN)`, so userns-reachable.
+- [Phase 6] `git diff v7.3.6 94cea342e8915~1 -- net/sched/em_ipt.c`:
+  empty, so a clean apply.
+- UNVERIFIED: iproute2's handling of the hook attribute, and any stable-
+  list discussion.
+
+This is a tiny, obviously correct check on netlink input. It removes
+undefined behaviour that a user namespace can trigger, and the author
+reproduced it as an oops under UBSAN_TRAP. It came in through the net
+fixes tree and applies cleanly to 7.3.6.
 
 **YES**
 
- .../selftests/net/forwarding/vxlan_reserved.sh    | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ net/sched/em_ipt.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/tools/testing/selftests/net/forwarding/vxlan_reserved.sh b/tools/testing/selftests/net/forwarding/vxlan_reserved.sh
-index 7098451237271..0ce264cc57f82 100755
---- a/tools/testing/selftests/net/forwarding/vxlan_reserved.sh
-+++ b/tools/testing/selftests/net/forwarding/vxlan_reserved.sh
-@@ -40,6 +40,7 @@
- 	reserved_31_test
- 	reserved_56_test
- 	reserved_63_test
-+	gbp_changelink_test
-     "}
+diff --git a/net/sched/em_ipt.c b/net/sched/em_ipt.c
+index 3650117da47f1..26f1c4269a487 100644
+--- a/net/sched/em_ipt.c
++++ b/net/sched/em_ipt.c
+@@ -141,6 +141,9 @@ static int em_ipt_change(struct net *net, void *data, int data_len,
+ 	    !tb[TCA_EM_IPT_MATCH_DATA] || !tb[TCA_EM_IPT_NFPROTO])
+ 		return -EINVAL;
  
- NUM_NETIFS=4
-@@ -338,6 +339,20 @@ reserved_63_test()
- 	    reserved_test 63
- }
- 
-+gbp_changelink_test_do()
-+{
-+	vxlan_device_add gbp
-+	__default_test_do 25 "gbp"
-+	ip link set dev vx1 type vxlan ageing 300
-+	__default_test_do 25 "gbp after changelink"
-+}
++	if (nla_get_u32(tb[TCA_EM_IPT_HOOK]) >= NF_INET_NUMHOOKS)
++		return -EINVAL;
 +
-+gbp_changelink_test()
-+{
-+	in_defer_scope \
-+	    gbp_changelink_test_do
-+}
-+
- trap cleanup EXIT
- 
- setup_prepare
+ 	nfproto = nla_get_u8(tb[TCA_EM_IPT_NFPROTO]);
+ 	switch (nfproto) {
+ 	case NFPROTO_IPV4:
 -- 
 2.53.0
 
