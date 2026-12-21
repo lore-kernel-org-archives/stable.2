@@ -1,80 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797892897;
-	b=DghpT3MsLzdQY2LZEaY0E/5m8IzeH8bF3g6ZOdZF2DajMl2hl2hTyjUqMpfmDCjtGg7R
-	 Xr9ROdRV/Nt/4cJr8UoTtm7SdG1lTcQZkMUbr3JzAj16O65BrrILTu9TQpmWJ1uEsI10N
-	 hgMvE/yJYQM08Bkz2VjL8idMWAaj0JZ8fe95Rzj3LvZrr6P33NsHvlYKXvqXt+BRJC/8x
-	 avN81ncWEbsd/BhCt5l2KYLyhlLCoo9KJ4yB2rypZL0Eg214S1DPsJsxQ5M2KwxAp+Yag
-	 RqHoLByPORGyXk7Q5CuYF1aC6Qe+raMOx8zQH1lB3rLdYUy4D+wb8KX99SdtYqYXPlw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797892897;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=0u/vInDYOavidCUWU587gnE+kLgiSM9N3kqPxUCOoAA=;
-	b=vPGPLTfl8kPM50ulOEL9oBpGkZsJpLGdiaIxiK5da6B4/rIEa/baVVY9ft2JopvucQnZ
-	 mijbQGdXQaaocrn/vC08BrCu6sz70qrCwWKSumVABgjjUgr7gVRqHKhGhpimL1diNUuDP
-	 gC+sQLiYlT+/nQSPdOboOBrLiC17JwQKRsgoQC7Ons1F+Ut2nDH9WMJO2/k3TxE1lYiEi
-	 njT63opQy7fJkD6pn0pd8nIgzb9tMiYaSkRwGUyOq1pr22kBK8+OYk2exrBziVKbM9QAu
-	 BAwcw25iumoFZfBJjKOGOBWu2PvWYZnvKfWpz/L9ykAU4xXNtvZlb1BkdDbsu3f+G3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFbJpyv0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797893282;
+	b=iOJhC+X5tdU7xa9NowH0+shV+g4S2M6SKrWsufFQeAtxMxmOCRffPinWxIx7bu3f5Ngf
+	 yAFATk6DK7mnEhuwagKFgtorlq/a2rPs2w6ZbN/79M5FKNHQupiPpZuwoZvAaAhPhzs1Z
+	 zLlYvhOpOTqmjChAWmCi67SsK/vOYLLJcQT+uGr72PceCqwaoHZnGz9dAdgQDPWFJfo2J
+	 X7951KWxWS0ZxvRd7ZUAn2jrz2ZSlowGSkm1kd6JW40A7UX/DGi/1LPCxc/D4kq7ToeWM
+	 6LvjwO8+hSHmLT9fwuBWM6c9Yhdhw/jyooeuCYCdHeG7Fb4rkbCSGLgLwGhDFczt28g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797893282;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=Z0lyaTOvtYs0xdtyDs1qR9fI6Aa1YnqB87Z/2Swn7hY=;
+	b=Kzz12wEHAg/K37zz58MxHZhegFoLdIoDAMk4qsB3vPtbDpsK3mvjFDnjsLzNG5xRvIsr
+	 3vfEJ5Ohp/AsAwCcg7hP5V95DLhELRgDlp9dv9MV2qca7CmUJMw+YnODtCOTrfEkD29qX
+	 A8ZAr34xOY/Xaw9dp8ZNJB3XTe0vkI+KTiwwOUGpt0WlTN3vy8COk7GKVd+4xAsmvOdgN
+	 P6+ZL6pOfZPg81ysojhSrUkRQYLXXmDImhVVYi75YwGCW55Vq5uDlPZY20evM3R7dyZI1
+	 J1CrD+kV+7eF5dy12bSTmv95BwORg8ZZjQ47j4QBQjVnUzrq28iy8noLaS6ZT41nEHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m3bPMKxj;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AD1606A31A;
-	Mon, 21 Dec 2026 22:41:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8043B606A31A;
+	Mon, 21 Dec 2026 22:48:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8043B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFbJpyv0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797892897;
-	b=Z4J4funRd5q6zRITOcuf+8iV0QwPXJOglBiEhNj7L77YcDFvoRQq1LeL9M5spn1DVwEb
-	 +YZ9tSmoCvgOvURsN4RzdJ8k4AqQ2ZJdx15tROTQo6C33b7Sn1seBL3xInrqMdFyxYkPS
-	 pbRzfo/WHgEMMlNt4OxIJQYX3JslIsVAUfbYH+Ug7uBlxObGrBcrqsdP9rvW88QPOGyS8
-	 YxPNyFnfZrYlL+90pNP0hxe++pvLspgI5RARlYWH3osPlAIVCq2P/yaCikwgj+pwYnpcT
-	 yEs9t5pL6593dehqsJK0zqly9XgNBz0rXgl67gvzBJ0IJFJePdSY0ESERpliSnCJ2yQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797892897;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=0u/vInDYOavidCUWU587gnE+kLgiSM9N3kqPxUCOoAA=;
-	b=K/iZCkwTjIqtwUbMnqcs1QPsDU4OJUj+6e7oS9jFa+9wzacoLdMyY4Bg/1GvF3cIgUG+
-	 2pKMp/81zJv7tfPP8CA44O/TRvOfzm/55Dlj6opfezJQ+6cH53n0BSHGlELebN9W/+Vu/
-	 7RPQxfkRfRc4mdD8zORE4MP8nlpj3G6rgFk0lSvL17x+l854ctouYStMfwwnh7+jrSS7w
-	 iqT/8p9cdPKpK27TcmWbrWDVqJJtPedpcjyj9jIxmPcEbA6VsbiAz4TKBDBFfRq2++Jt0
-	 xb57CpL5MZyC7kq5tMdXZUkCS/rx5GZy04o4fDNOZs11Mio3d1YB6pgy1PH70t/6RdA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 996EB1F000D9;
-	Mon, 21 Dec 2026 22:41:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797892897;
-	bh=0u/vInDYOavidCUWU587gnE+kLgiSM9N3kqPxUCOoAA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=AFbJpyv0+hare+JRaKHc7RTj9PoFNgGhBjIgKSQ1ZpR90pg+JI9S/1dzOrWAA1VZ2
-	 02WEivSFyv9698SFQr7pF3ECgUzQgtR/xudLjFIqMFOIj2rB6LnJxoIYyArOdb/cN4
-	 ge/NVbE1Fwq0YnGwokpziMN6GOJSeQfjjCEFzF+Ka2x8baMXjFg8p/qm3wDbk3ZnRq
-	 SSq8xbBLTGEKi3KU4gDXQazj8mHBXi/ezoAgGCWWkmzKkUC4d7RghzegTGRworT4X8
-	 3SP98I1BPtWg+ymKSSDW9xxjPXXsUBvah+e1DDPQlMaptuQgEPhQoG2K3dqrMwt8C0
-	 pN8Hb53fc/MkA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2A7A2564B7;
-	Mon, 21 Dec 2026 22:41:36 +0000 (UTC)
-From: Andrey Vyetchnost via B4 Relay <devnull+andrey.vyetchnost.gmail.com@kernel.org>
-Subject: [PATCH 0/2] ARM: dts: ti: omap: overo: WiFi nReset polarity and
- CPU supply
-Date: Mon, 21 Dec 2026 15:41:32 -0700
-Message-Id: <20261221-overo-fixes-v1-0-7de627965441@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=m3bPMKxj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797893281; x=1829429281;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=Z0lyaTOvtYs0xdtyDs1qR9fI6Aa1YnqB87Z/2Swn7hY=;
+  b=m3bPMKxjcJM/wjcxW44GbZhEC/W6eNfOWnyoZP7zx3hhzcbEQX7p2vBG
+   tVfJVTPH8WnEAJO/iEDfuL28Y0cvcFtiBCYOvZusldr7ShhXZ9VozNXL6
+   g58owyLy2bB8YLVIsK/mDxPtvPa0a/nKKdt9y1TjDgbv+yaIwmsV83UOf
+   tHq/kqg9ZTcWfy1KQqN+lv089+LtZi8HH+Fn8LzqfF/LIHMV6CazrOSvH
+   L6T3mWJrFTnDWUVYMiku3gesMrdgyyL+1tKDeBVT37LitDxZ80Rxaom8L
+   PxxY+M6lFV9K0Om3WW0+7N68POlEZ5ZFlSkCAY8/ypfTj7EZbig/2XF00
+   Q==;
+X-CSE-ConnectionGUID: ItoaLCvPQhiqfwsjIAoSQw==
+X-CSE-MsgGUID: 9+PaWqneQRWtGmkSoxsJTw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="7058659"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="7058659"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 14:48:00 -0800
+X-CSE-ConnectionGUID: MkNFvQ/LSD+zwJuruykC4g==
+X-CSE-MsgGUID: KMbC/HzOTGWgzPzAp2S7Vw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18589149"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.217])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 14:47:58 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Tue, 22 Dec 2026 00:47:51 +0200 (EET)
+To: Yifan Feng <evanfengff@gmail.com>
+cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+    LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH] PCI: Keep the size found in a bridge memory window as
+ optional size
+In-Reply-To: <20261221221534.54405-1-evanfengff@gmail.com>
+Message-ID: <fda03a07-762a-aa5d-b9cb-de84eb9f67bc@linux.intel.com>
+References: <20261221221534.54405-1-evanfengff@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,62 +79,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMyw5AQAyF4VeRrk2idUl4FbFwKWphZMpEIt7dY
- Pnl5D8XKDthhSq6wLEXFbsGYBxBP7frxEaGYKCECiRCYz07a0Y5WU2KQ5ZjkY6EJYRic/wNIai
- b33p0C/f7ewH3/QDobxTVbwAAAA==
-X-Change-ID: 20261221-overo-fixes-31d45163f219
-To: Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-omap@vger.kernel.org, devicetree@vger.kernel.org, 
- stable@vger.kernel.org, Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797892895; l=1256;
- i=andrey.vyetchnost@gmail.com; s=20261221; h=from:subject:message-id;
- bh=ww/wBABD2uQ05t54ozaj/Lgwseio/6pq2ePh2sPvV2Y=;
- b=rTLFpp0qlTKk/mMLBE/BJIEkwNZDEehMMSNViEOQ3Q9m3fR1emfxjqRZT69uYINGTiuNQyTQ1
- EESKVxb8vzQDuuS8PBjD1X3epyufwcmY00U6gREoUFAtULCK5Uo5Gxt
-X-Developer-Key: i=andrey.vyetchnost@gmail.com; a=ed25519;
- pk=BY/vTaNMJOYvKhLwato2Ci6YRKgX5gQp+diwUL2/zlM=
-X-Endpoint-Received: by B4 Relay for andrey.vyetchnost@gmail.com/20261221
- with auth_id=1954
-X-Original-From: Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
-Reply-To: andrey.vyetchnost@gmail.com
+Content-Type: text/plain; charset=US-ASCII
 
-Two device tree fixes for the Gumstix Overo, found while bringing up an
-Overo FE (OMAP3530 ES3.1) on a Tobi with Linux 6.18.
+On Mon, 21 Dec 2026, Yifan Feng wrote:
 
-Patch 1 makes the on-board W3CBW003C WiFi work: its nReset regulator
-lacks enable-active-high, so enabling it as the vqmmc-supply of mmc2
-holds the module in reset and the card never initialises. A 2015 patch
-read the same regulator the other way round and changed the GPIO flag
-to active low [1]; that was not merged, and it would keep "enabled"
-meaning "held in reset".
+> Until commit f909e3ee3ed1 ("PCI: Remove old_size limit from bridge window
+> sizing"), pbus_size_mem() did not size an unassigned bridge window
+> smaller than the size its resource had. Now a bridge with nothing behind
+> it loses its memory windows when they are sized again, for example after
+> the bridge was removed and rescanned: they are disabled as unused.
 
-Patch 2 adds cpu0-supply, so cpufreq raises VDD1 for 550 and 600 MHz
-instead of running them at the 1.2 V the TWL4030 starts with.
+So you basically told the kernel to remove it along with the 
+information that came from FW (including its window size), and then expect 
+kernel to keep that information (for the removed device).
 
-Both were tested on Linux 6.18.67; they apply unchanged to mainline.
+Kernel saw very much correctly that the window is unused. For future 
+hoptplug reserve, we've hpmemsize parameter. If that parameter doesn't 
+work in your case, then it should be fixed.
 
-[1] https://lists.infradead.org/pipermail/linux-arm-kernel/2015-October/376698.html
+This proposed change means a window can never shrink, doesn't it? Which in 
+turn means some other cases will break.
 
----
-Andrey Vyetchnost (2):
-      ARM: dts: ti: omap: overo: fix polarity of the WiFi nReset regulator
-      ARM: dts: ti: omap: overo: add the CPU supply for voltage scaling
+> Such a bridge can have hotplug slots. For a conventional PCI bridge that
+> was found at boot or by a rescan and whose slots are handled by acpiphp,
+> is_hotplug_bridge is not set and no reserve is added, so the windows that
+> firmware had set up were the only room for a card added later. That card
+> now gets no memory:
+> 
+>   pci 0000:04:01.0: BAR 0 [mem size 0x00020000]: can't assign; no space
+>   pci 0000:04:01.0: BAR 0 [mem size 0x00020000]: failed to assign
+>   e1000 0000:04:01.0: probe with driver e1000 failed with error -5
 
- arch/arm/boot/dts/ti/omap/omap3-overo-base.dtsi | 6 ++++++
- 1 file changed, 6 insertions(+)
----
-base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261221-overo-fixes-31d45163f219
+Too little information to actually see the root cause. This is just 
+secondary effects and the root cause occurs earlier.
 
-Best regards,
---  
-Andrey Vyetchnost <andrey.vyetchnost@gmail.com>
+> Request the size found in the window as its optional size, which is
+> given up when it does not fit. Do this only for a window that still holds
+> the range read from the bridge. A window that was released, as in the BAR
+> resize that the commit fixed, or that could not be claimed or assigned
+> starts at 0 or has IORESOURCE_UNSET, and a window that was sized as
+> unused before has IORESOURCE_DISABLED. A bridge that gets a hotplug
+> reserve asks for that reserve only, as before.
+> 
+> Fixes: f909e3ee3ed1 ("PCI: Remove old_size limit from bridge window sizing")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> ---
+> Tested in QEMU (x86-64, i440fx and q35, SeaBIOS) on pci/next: eight
+> topologies, six "pci=" settings, 22 steps each (rescan, remove and
+> rescan of devices and of bridges, SR-IOV, hot-add through acpiphp and
+> pciehp, resource_alignment); every device, resource and driver
+> compared with the unpatched kernel after each step. Without the patch
+> the card added below the rescanned bridge fails as above; with it the
+> card works, as on 6.1 and on the parent of f909e3ee3ed1. With
+> pci=hpmemsize=0,hpiosize=0 the unpatched kernel fails the same way for
 
+Don't you specifically ask for this problem to happen with hpmemsize=0 
+param (that no reserve is left by the kernel)? It's not entirely clear if 
+this is (shooting one's own foot) is actually a requirement to trigger 
+this problem or if it happen also without it because your report is a 
+messy summary.
+
+In addition, I actually would want to do realloc=off such that nothing is 
+released or downsized, it would just keeps the sizes as they are (but the 
+code isn't there yet for all cases unfortunately). And I'm not sure though 
+how big regression that would cause especially for hotplug cases that do 
+not really abide realloc=off currently (but I already have a change to 
+that effect among my pending changes along with other realloc 
+improvements).
+
+> PCIe root ports whose slots acpiphp handles (QEMU q35), and the patch
+> fixes that too.
+> 
+> One step is worse with the patch: a 512 MiB BAR found by a later
+> rescan below that bridge is not assigned, because the kept window is
+> not sized again. The parent of f909e3ee3ed1 and 6.1 do the same, and
+> so does the unpatched kernel when the bridge was never removed.
+> 
+> The old size is part of the window's one optional request: when it
+> does not fit, the optional sizes of the devices below (ROM, VF BARs)
+> are not added either, as with a hotplug reserve. Before the commit the
+> old size was required.
+> 
+> Not changed: a bridge with a hotplug reserve gets only that reserve
+> after a rescan, also where firmware had given it more (QEMU
+> pcie-root-port pref64-reserve=).
+> 
+> Not tested: a BAR resize (no such device in QEMU 7.2) and other
+> architectures. By reading: where pci_read_bridge_bases() is not called
+> (arm64, riscv), the window resource starts at 0 and the patch does
+> nothing.
+> 
+> Found with the help of an AI coding assistant.
+> 
+>  drivers/pci/setup-bus.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+> index e9b6fe8ee52d..9ce277dc8ab7 100644
+> --- a/drivers/pci/setup-bus.c
+> +++ b/drivers/pci/setup-bus.c
+> @@ -1304,6 +1304,10 @@ static void pbus_size_mem(struct pci_bus *bus, struct resource *b_res,
+>  	if (resource_assigned(b_res))
+>  		return;
+>  
+> +	if (realloc_head && !add_size && b_res->start &&
+> +	    !(b_res->flags & (IORESOURCE_UNSET | IORESOURCE_DISABLED)))
+> +		add_size = resource_size(b_res);
+> +
+>  	max_order = 0;
+>  	size = 0;
+>  
+> 
+> base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
+> 
+
+-- 
+ i.
 
