@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797842826;
-	b=I5DV5E/Oi+yxHVabJpYg8TmVtZkFfSTIU4jqzbaqMxFJhWKg6LuWgxsGWDcGCHS6IUjp
-	 uFv8fChwcT4rjJNDgBaDcFRLuZtFO+1AOA1MxCdpJ29Hu+gNEPXHR5b9nL9GKmbkUmi3Z
-	 TYIcPZEiE8vOOmPpY3+p5az7SooQefsMpE+VnSYckZQwoJI7Zj0btbfle2PMvgwUR1J77
-	 V+HPrXkBRFvV+rgsb/ZqtJV1ti7Ad161RE3472gLglX39NnAYB1G7RRxIg1M2zqZ5q2KR
-	 m9OmwyeExmQIbqe3j5/K1cOa5PYJOhow6esWQtdBLjY8xhcQmtINHmbs/FTLmW7AImw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842826;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hCLeImxEqH0qV0VmEy4Ri9a7SsN5kPE3mQqQgVE8Bbw=;
-	b=LVjDNz1WtNc0aEcMPAxyxHP6AkpsXX+laE9o8KAErvm2+kHhuqRJjSjTpdiVPDvcpaFs
-	 UkUFx6k38cjzB6+E9QD3XWJLTRZW5GtkSO4KCBQlSTAibggNI/+D44dkw8E4TiHoi9wDg
-	 m1rM/MsvB+nZ0TezBNHPGTR7PlQrNwooNlWf+8YrgrXZJ6hIAgiyuyaRlekFsB7X0ITcT
-	 kMtadc0GAtq24w4mt7Xs72dBCa0XBLWOwk2bFQMi2hS8YrdU2EjBYuf0oM6UdjJZe/Ac7
-	 pX4M9ieH8WE3ieaVQTw49EVyfYOkKE8/g3UnzQAYbSSmr6tg63pNkWz8MneNARVyiOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4616tPM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797842899;
+	b=AyNjKMmNVHecfIhZNjlEAWRTpryi8U5r/bSqeS3rJ1V4SF2tEbpopnYsP8JBFDayUiWg
+	 2AsO0aHxY6pSPlCbXW4wkHS5bnJCWuQSwBYUukM+tVo3qSYadoGuv6uz5g4DzniJWcV+b
+	 sgGCKnXcfefyqhH47vxQELdklSTT5hzICrEX0v/gjK+BXHlJd6ZqUQG9um6ZONH2VW4op
+	 kJwfam/Gp42E/z/fD2yDVLTugVsEj78m2PG7Q8yKuR0G1mplCHPBPGJAPC2ORTM49NT+P
+	 WSJxfHVexhwG+EK2nbksk1XtJHZFLya4kUKRNzkWR2CfbW/9PZp3BZlpLeXiKSYPI/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842899;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vxc3FeVi3kvNpxqMPU0J3jB8PtUm1pjWc8ggPbKsRLk=;
+	b=MS7ioTsrxyKhs7hIivGKrnqD80PtzG7ZwoaD9xwqz8rfnyJ6Wy4Hw8KAzyaUhwcQKA3p
+	 VzA1VYyvtiUljiM1M9CzZ949xlt89ZSD1UycQgoWQMMTaTk6Q2DY3FbzNNoUytalroZb9
+	 jksio1Znanb3m1LnXw3CSrK9gEHcg49JKzjlTIrgxn6DlCks5/7aW1XCxeSKy9/ikctjx
+	 pYhEM8xfeFANlUtDl2ML93O6zBssDd3VGzDfZbQuIGyp78NsI8CRgtQH+YMa64HwALGP6
+	 IqdYaqbhBFWg36z0LQXu8qP4Em0j99+Q2I4pbrVFgPLn1npA/AunaOZlxtmdVZZMTjQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/sZ010R";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96A2606A68E;
-	Mon, 21 Dec 2026 08:47:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05EFF606A31A;
+	Mon, 21 Dec 2026 08:48:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4616tPM
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797842825;
-	b=FTbvlEVHCVsCTAu1+B0iJ2pPo7WqfE6vg5VluZesorn5E8AgnasAVqTaYCAqsqHckO6D
-	 pq8irDIXuEckYF05urG57ern4hJg8IW6JfeBXuk3GnBi/08qwiZWaOhVBTBOUdJzMi+am
-	 GiDBjDxCONDkFrZeIFp+z043Rscl9B+dWL+SFS31MipuGph7VL1kBONdNkWgyOkA8kI92
-	 T8OYaVcGm02Yw8HtSW0iXewLCc1t07U67YTgeD9pPDxZX3z38hII9MD5dFjtfSaRj3CfC
-	 dSmrlS45GkshsvhzmvTZIPJ+6xHGELZ30JZ95zbUMl4nKFecl331nSLBq4H6ow5iB2w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797842825;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hCLeImxEqH0qV0VmEy4Ri9a7SsN5kPE3mQqQgVE8Bbw=;
-	b=u8oLQ4SSMehsIFQoV10zzG1Ds7moaQUPztjRUOwBQEc6dw41ICZaw1q1C2aIyf4ccKb3
-	 kg9rq7qd4I0ZdKt9TRKsSnmv58RNQejVFpAiIBjjEiPp6T2RZ+DfQWFjXDKXwUxJupYtP
-	 JqRuXyT61rwzVa2HkXs4Gdsf6wpLhNPtYRqq6xAQKK+mxrmcEwbEImP7R+AQaxoeBT4Ba
-	 VX7ICW41i6/nSeQXTkyyHSjoK5Dex/afrWRtlJRr1fkRKqpWAGzWxtUF+pxj6rnumB+Wk
-	 0B3QlqRPXps6Tr6HWTkC6Sw2q0niZ2WCPeCaqBTn9Hd9D13YvBJef7NoFb4Z6I/8xYQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2CEE71F000E4;
-	Mon, 21 Dec 2026 08:47:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/sZ010R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518ED1F000D9;
+	Mon, 21 Dec 2026 08:48:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797842825;
-	bh=hCLeImxEqH0qV0VmEy4Ri9a7SsN5kPE3mQqQgVE8Bbw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=K4616tPMZCfRwyFbQzdLuQcBr038nO30R16dqNvRDliFA8ttYAiW9vR4u1Z+TWsNb
-	 QygqyImHj82c2XN7RAtkljleR3hMcP5XTAKXROX7lA4KDt6P0DLmLSBEpvz/P4fWY1
-	 JoROOBkwi3gTwgoJRgvuiswHN8No5FkXKMApTJmadQVd3kDhw6wXOCKDm9rfefFALi
-	 GpuBeltOwpFWciV00hwnNH405VwQqB+4KjpayGHebtAUgfooiUFHFV55ZrO2NJ2Htb
-	 fNel69UnhSHNR6KgQTFjVBtwZ/0SACAgRUOn78NNzwki0L8omPpybL89xReZcX3lD8
-	 VkGyRnqyWnLNg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AEAC456115;
-	Mon, 21 Dec 2026 08:47:04 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 09:47:05 +0100
-Subject: [PATCH v7 3/4] btrfs: do not enforce qgroup limits on truncate
- transactions
+	s=k20260515; t=1797842898;
+	bh=vxc3FeVi3kvNpxqMPU0J3jB8PtUm1pjWc8ggPbKsRLk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=X/sZ010REWiSEcFnhXoThp+SkQCrkEeWul0lqufaFaA9oDmP0K3V26YszRggWNY+J
+	 TFhssDuquPhxLQ6N+c3GUDwp3d/FT5k4Qc/Sz+/LM0NiwDp+gx4QgDeSUt0EsUCo86
+	 cxnUeFvGOrLh1u9SX6DEf3VOBHF/eJmruD9a4kX8LrgBkrEiom3NFPlSxfK8rg8i+r
+	 aqdjPAPSGxtWie0GD8nSLkLVB2YRyTojywECOHjTHrt0p/oLDIHwyrBHNJur4ufz1K
+	 yZqhtzRxEVp9CiM5OC4zVOpc8JP0dCzTh9scVA//mEgtk0qntlDrB5LV2R5gmPSrtM
+	 nr0NjMSGNDdmg==
+Subject: Re: [PATCH net] net: xgene-v2: drop RX descriptors whose length
+ exceeds the buffer
+From: netdev-bot+sashiko@kernel.org
+To: guozh23@xiaopeng.com
+Cc: iyappan@os.amperecomputing.com, keyur@os.amperecomputing.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 21 Dec 2026 08:48:17 +0000
+Message-ID: <179784289786.3147.15369690611018711624@kernel.org>
+In-Reply-To: <20261217072121.2322695-1-guozh23@xiaopeng.com>
+References: <20261217072121.2322695-1-guozh23@xiaopeng.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,103 +64,168 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-btrfs-truncate-qgroup-v7-3-5e1459bbf026@proton.me>
-References: <20261221-btrfs-truncate-qgroup-v7-0-5e1459bbf026@proton.me>
-In-Reply-To: <20261221-btrfs-truncate-qgroup-v7-0-5e1459bbf026@proton.me>
-To: linux-btrfs@vger.kernel.org
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
- Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3147;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=/8PoPmE7IWWa34M2+3eURhs4Y5Ehy11nuzTzgSa75s0=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN5+1T3OZalRrNtgppvBPft/jnM+WXt16GbNlz4uiJT
- yybyqVfdJSyMIhxMciKKbJ0/L8R4hPy7dOyOK0+mDmsTCBDGLg4BWAiy1QZGWZPkRZ+75y92Wze
- E6HMH03LJQNa2/j+BRnGlAdKpa56fInhv7fAwlzPnc2/ZLctP84xxf1Z9FeXmVMjFTnYdNev0wi
- vYgEA
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-btrfs_setsize() calls truncate_setsize() before btrfs_truncate().
-btrfs_truncate() then writes back and waits for the ordered extents at
-and past the new EOF, whose completion calls
-btrfs_inode_safe_disk_i_size_write(inode, 0) and lowers disk_i_size to
-the new i_size. If btrfs_start_transaction() then fails with -EDQUOT
-near a qgroup limit, no extent items are dropped, yet btrfs_setsize()
-resets i_size to the lowered disk_i_size. The inode is left with extent
-items past EOF and no BTRFS_INODE_PREALLOC flag.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-btrfs_set_extent_delalloc() and btrfs_dirty_folio() assume such an
-inode has no extents past EOF and mark writes past EOF with
-EXTENT_DELALLOC_NEW without searching the tree. Since commit
-2766ff61762c ("btrfs: update the number of bytes used by an inode
-atomically"), buffered COW completion adds EXTENT_DELALLOC_NEW bytes to
-nbytes without subtracting the extents it drops, so "btrfs check"
-reports "nbytes wrong" (seen in 11 of 360 btrfs/232 runs).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Like unlink, truncate frees space and should not fail on qgroup limits.
-Start the truncate transactions with
-btrfs_start_transaction_fallback_global_rsv(), which skips qgroup
-enforcement and falls back to the global reserve. Rarer failures (an
-ordered extent I/O error or an exhausted global reserve) can still
-leave extent items past EOF.
+- [Medium] The new check in xge_rx_poll() runs only after the device has
+  finished DMA into the buffer, and the driver never tells the hardware…
+- [Low] The commit message gets the failure mode wrong.
 
-Fixes: 2766ff61762c ("btrfs: update the number of bytes used by an inode atomically")
-Cc: stable@vger.kernel.org # 5.11+
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/btrfs/inode.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it is on the
+  same `out:` path the new drop branch uses.
 
-diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
-index b42d86f20f2..799b8fe876e 100644
---- a/fs/btrfs/inode.c
-+++ b/fs/btrfs/inode.c
-@@ -7971,8 +7971,14 @@ static int btrfs_truncate(struct btrfs_inode *inode, u64 old_size)
- 	/*
- 	 * 1 for the truncate slack space
- 	 * 1 for updating the inode.
-+	 *
-+	 * Like unlink, a truncate frees space, so do not enforce qgroup limits
-+	 * and use the global reserve if needed. Failing here would leave the
-+	 * file extent items past the new size in place, while btrfs_setsize()
-+	 * resets i_size to a disk_i_size that the ordered extents we waited
-+	 * for may have lowered to the new size.
- 	 */
--	trans = btrfs_start_transaction(root, 2);
-+	trans = btrfs_start_transaction_fallback_global_rsv(root, 2);
- 	if (IS_ERR(trans)) {
- 		ret = PTR_ERR(trans);
- 		goto out;
-@@ -8029,7 +8035,7 @@ static int btrfs_truncate(struct btrfs_inode *inode, u64 old_size)
- 		btrfs_end_transaction(trans);
- 		btrfs_btree_balance_dirty(fs_info);
- 
--		trans = btrfs_start_transaction(root, 2);
-+		trans = btrfs_start_transaction_fallback_global_rsv(root, 2);
- 		if (IS_ERR(trans)) {
- 			ret = PTR_ERR(trans);
- 			trans = NULL;
-@@ -8064,7 +8070,7 @@ static int btrfs_truncate(struct btrfs_inode *inode, u64 old_size)
- 					   inode->vfs_inode.i_size, (u64)-1);
- 		if (ret)
- 			goto out;
--		trans = btrfs_start_transaction(root, 1);
-+		trans = btrfs_start_transaction_fallback_global_rsv(root, 1);
- 		if (IS_ERR(trans)) {
- 			ret = PTR_ERR(trans);
- 			goto out;
+--
+
+net: xgene-v2: drop RX descriptors whose length exceeds the buffer
+
+This patch adds a check in xge_rx_poll(). Any RX descriptor whose PKT_SIZE
+is larger than XGENE_ENET_STD_MTU is now dropped before skb_put() is
+called. The frame is counted in rx_errors and the slot is refilled through
+the existing out: path.
+
+> (1536) bytes and the DMA mapping is set up for the same length. A frame
+> longer than that makes skb_put() extend the skb past the end of its
+> linear data and corrupt neighbouring heap objects -- and it is already
+> beyond the buffer the device was told it may write into.
+
+[Severity: Low]
+Is this description of the failure mode accurate? skb_put() moves
+skb->tail forward and checks it against skb->end before anything is
+written:
+
+net/core/skbuff.c:skb_put() {
+    ...
+	if (unlikely(skb->tail > skb->end))
+		skb_over_panic(skb, len, __builtin_return_address(0));
+    ...
+}
+
+So an oversized len ends in skb_over_panic() -> BUG() in NAPI softirq
+context, not in silent heap corruption. The reproducer output in the
+commit message shows the same thing:
+
+>   skb_over_panic: skb_put len:2000 tail:2000 end:1728
+
+The end:1728 value also comes from a userspace model. On ARCH_XGENE
+(arm64, NET_SKB_PAD = 64), __netdev_alloc_skb(ndev, 1536) leaves exactly
+1536 bytes of tailroom after skb_reserve(NET_SKB_PAD). Before this patch,
+any len above 1536 therefore hit skb_over_panic().
+
+This patch is tagged for stable. Could the message describe the impact as
+a BUG() in xge_rx_poll(), not as heap corruption caused by skb_put()?
+
+> diff --git a/drivers/net/ethernet/apm/xgene-v2/main.c b/drivers/net/ethernet/apm/xgene-v2/main.c
+> index b51f320149e57..491b928e1457b 100644
+> --- a/drivers/net/ethernet/apm/xgene-v2/main.c
+> +++ b/drivers/net/ethernet/apm/xgene-v2/main.c
+> @@ -323,6 +323,12 @@ static int xge_rx_poll(struct net_device *ndev, unsigned int budget)
+>  			goto out;
+>  		}
+>  
+> +		if (unlikely(len > XGENE_ENET_STD_MTU)) {
+> +			pdata->stats.rx_errors++;
+> +			dev_kfree_skb_any(skb);
+> +			goto out;
+> +		}
+
+[Severity: Medium]
+This check runs only after the device has finished DMA into the buffer.
+Is the hardware ever told how big the RX buffer is?
+
+xge_refill_buffers() maps 1536 bytes, but the descriptor only gets the
+buffer address and the E bit:
+
+drivers/net/ethernet/apm/xgene-v2/main.c:xge_refill_buffers() {
+    ...
+	dma_addr = dma_map_single(dev, skb->data, len, DMA_FROM_DEVICE);
+    ...
+	raw_desc->m0 = cpu_to_le64(SET_BITS(PKT_ADDRL, dma_addr) |
+				   SET_BITS(E, 1));
+    ...
+}
+
+PKT_SIZE in m0 is only an output field. xge_mac_init() never programs a
+maximum frame length either. It only calls xge_mac_reset(),
+xge_mac_set_speed() and xge_mac_set_station_addr().
+
+The v1 driver uses the same MAC register layout. It writes
+MAX_FRAME_LEN_ADDR (+0x10) in xgene_enet_set_frame_size(), but
+xgene-v2/mac.h has no such register.
+
+Suppose the MAC accepts a frame with PKT_SIZE above 1536 and DMAs all of
+it. By the time xge_rx_poll() reads PKT_SIZE, the device has already
+written past the mapping. On coherent X-Gene without an IOMMU or swiotlb,
+would that write land in this skb's own skb_shared_info at data + 1536?
+
+The new branch then calls dev_kfree_skb_any() on that skb. Freeing it
+reads nr_frags, frag_list and destructor_arg from a shinfo that may have
+been overwritten. Wouldn't the heap corruption described in the commit
+message then still be reachable, through device DMA instead of skb_put()?
+
+Would the device-side fix be to program the MAC max frame length register
+(0xa010) to at most XGENE_ENET_STD_MTU? A descriptor buffer size would
+also work, if the DMA engine supports one. If the reset default of that
+register is already 1536 or less, the new check is only defensive. Nothing
+in the driver shows which case applies.
+
+Also, the DMA engine may split a long frame across several 1536-byte
+descriptors. In that case, would dropping only the first descriptor pass
+the continuation descriptors up the stack as bogus frames?
+
+> +
+>  		skb_put(skb, len);
+>  		skb->protocol = eth_type_trans(skb, ndev);
+>  
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. I'm
+raising it here because the new branch uses the same out: path.
+
+xge_rx_poll() releases the slot before any of the checks run:
+
+	skb = rx_ring->pkt_info[head].skb;
+	rx_ring->pkt_info[head].skb = NULL;
+	dma_addr = rx_ring->pkt_info[head].dma_addr;
+	...
+	dma_unmap_single(dev, dma_addr, XGENE_ENET_STD_MTU,
+			 DMA_FROM_DEVICE);
+
+At out:, xge_refill_buffers(ndev, 1) can fail in two ways. It returns
+-ENOMEM if netdev_alloc_skb() fails in softirq context, and -EINVAL on
+dma_mapping_error(). In both cases it neither re-arms the descriptor nor
+advances ring->tail. The loop then does:
+
+		if (ret)
+			break;
+
+		head = (head + 1) & (XGENE_ENET_NUM_DESC - 1);
+
+So head is not advanced, and rx_ring->head = head stores the slot that
+was just consumed. That descriptor still has E=0 from the hardware
+completion.
+
+xge_napi() then sees processed < budget, calls napi_complete_done() and
+re-enables interrupts. On the next poll with RXPKTCOUNT != 0, can
+xge_rx_poll() treat the stale slot as a newly completed frame?
+
+If so, it would read skb = NULL and the old dma_addr. It would then call
+dma_unmap_single() a second time on an address that is no longer mapped.
+The old descriptor has D=0 and a valid PKT_SIZE, so it would then reach:
+
+		skb_put(skb, len);
+
+with a NULL skb in softirq context. The new oversize branch only escapes
+this because dev_kfree_skb_any(NULL) does nothing.
 
 -- 
-2.56.1
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217072121.2322695-1-guozh23%40xiaopeng.com
