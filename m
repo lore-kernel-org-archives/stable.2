@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811401;
-	b=ryLjyAPIRdeAGJPXRCu19Oha+7Kz+kGcDw8sMRKlfTUbnyDSYDo4u11Js4oJZ8X+ipNt
-	 xB/3sqZlHRnv2rYQdIkjXjpiVOFzcJN//TtBoMXhGwKqAsJWWR7Na8a3BWLxGNzuEIQap
-	 EH4w0iVA6YTcLS+f0eykmeUD72oNDYyBu8I7O1hTqtH4IPzA3kMPc5slu4jQ1Ay0A7nL6
-	 B3ThFvEGhB/dJp9r0cXqkdFnftbKOvjeBAYQT73QpeCWjzG3yzK8zW5W+zWKly5yjoH42
-	 eKlOOcnJ8YSANyXUFhfVajzLd3vXq14qUH7/+JEtJCN77HfTaLF5T9OUlpxECOB00TQ==
+	t=1797811813;
+	b=U0yRi1+gJ5CeiXfSwrxD1jgpuAHvJ4VO6IKe4yQB5RLPstu2lmBEGgvo2is00vVLLLfe
+	 Db1MbEwb9Jp+gtZoo4F/xqAsMJ+VRHQJZ2Jtm0EYFLZrR4ZGVyroRJo0/o/Qvi3O0c3P6
+	 Z2ka/1NE9H76ymPDN51eGYLlGBn3VJrXy8VWEsHrGjxGYbGb1Jf3zTlVveNXCzC3WU1xg
+	 Z6W9Y0Cj+fyKNM0V3OMuM6TWi2AuE3UsWzE31WtKO8grNsQVSMQmIBbo11BBBQ/Xiboe4
+	 YLy7MDCB+9st+Ewqo91mEPWebObWT2uG++TIEW4DtzU4iWymZRmPVCYtEKGSdHlwRcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811401;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KllxzCLbGAfVJ+4FbD7FqZ0inyXzcpsiL946YTnOZAQ=;
-	b=yTOrhiHdOjvTWF4oWYiFsdt+hUylEKTx/1/EBKQVPl8R6xiHmygztAT/OMSYLm2uvyq3
-	 vyN9KkySmZD+MIvcgQKp6JkXG8FQs8FCgh+YLZ60+UHyY4zdje5eddXbTv3OhM/CzDMSg
-	 zRY9328pRJYgxWBlAQCa1yoYi603YwKDeIVlGgP5e7p9OQpe7NfJmV43yjbhmi5R3Ek4d
-	 sGdWRauQdZueIOn12FTyhtLfaw8i7BH0zMJKRWYDdaz4QKZ9/ORrs3F86C8ZFB4AFfTbE
-	 0xZ48L4e/MkxOZN1U8lqPdopXtT7hIBA4+Biw20XvzcAHb64tnjmr6zBBzc75aQL5iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811813;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PHr/1hFOSz0RBtE22adcSAfebXdLZYZBiiR4eGd1hDs=;
+	b=OCE8wABuHSNsYAbzay84If7JwBMDQop+AC1nx01JhE/hzi9G44FBSG71Y94wDnZe/8iP
+	 y1NM6tJ0So7WokA8EDyKP00ABJ0P0rblPKTnIQCKebX2kbbBJk40cIjstKLh/B+hDYBIU
+	 RRACcCxez9Lr7VzYA6mWZSbvoTJlVTmCYOBvgxGu6XQQRQNzrFeuyh+BGHOm+Txz1l7Wg
+	 Q3H2MC2dwiKArzPBmixfsgD55U1K5b5g+peHLhBj5g+ExTXQI6OER98ZA1znuPb+ByZmL
+	 jG0QIEhl9NFFUPr/tB5+mBqQ0Y+YGQ69HdNEEyqTq1d4jo1Gk/NUfehFahFS9iOhvig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DdkqC/jd";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=jWJXJ4xf;
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F226606A333
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:03:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0749606A32F
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:10:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0749606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdkqC/jd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACB0F1F000DB;
-	Mon, 21 Dec 2026 00:03:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797811401;
-	bh=KllxzCLbGAfVJ+4FbD7FqZ0inyXzcpsiL946YTnOZAQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DdkqC/jdVfyHtBc0rvAq8uZhPHMWI1nYBMvNOYXFqIHU65Oq0O8vYJQ9e6kfjUUtm
-	 8lvIg9plGOUkZjzNgbWYgaE68w4z04AiXCmH3DuIAFJomgulD4BTEeR5ZIzollwfc/
-	 mJVGXHg8omyvGWnSMhQJumKSUc8B4kQRTkrK8gshOT7Kq8UL81as9Zt8BW9UfJHKtU
-	 E+JgppHLSK43qq6hLQhQ937ujrygH8noEp+bnUrS8cxCirBB5ApFtWsEAzOOi7xV2+
-	 zbgqoEm0p02DIZiy8oYKvjLsA4iZPCv29fboLTyEtQrwjYYwmQfJoFd6PEb2nqTLbz
-	 xdiNA4XGGrnHQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Tian Xuechen <202300460064@mail.sdu.edu.cn>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 2/2] pmdomain: ti: Unregister TI SCI power domains on removal
-Date: Sun, 20 Dec 2026 19:03:18 -0500
-Message-ID: <20261221000245.4125922-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221000245.4125922-1-sashal@kernel.org>
-References: <2026122003-stinging-radiation-1bed@gregkh>
- <20261221000245.4125922-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=jWJXJ4xf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797811808; x=1798071008;
+	bh=PHr/1hFOSz0RBtE22adcSAfebXdLZYZBiiR4eGd1hDs=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=jWJXJ4xf7wvngwrNktp6X2UdkVZTG6Hk9gWDqw3M+b191NB1BvVVRLc2MCRmiGynQ
+	 e4dTRatTkMc3siyXMZuZJxp4QLJ1s4q3fmsgr4tMZJxBIvjsjCTMuIpasPRg3n1FKB
+	 lno9XkmJnvWgLPmpCzdPnq0HtlB6CSdmwVBNP7ObQPBZxR6/KMMypVNV13gw2U2jRO
+	 QjV2gxLuFqcNgOxZAHRM1LNG9bM40OcO0cxHwILjT4ttji3lsZuheuiK0E5e/4ZrU0
+	 EZXzjstFM1qJcjl7HCqc6iGA+xk9J99ebBWb7Sz4RfshDoSlPfZNB0wAu6tXNf1MBC
+	 RcRTqz7W2Kj0w==
+Date: Mon, 21 Dec 2026 00:10:05 +0000
+To: liubaolin <liubaolin12138@163.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev, stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH] ntfs: zero the clusters fallocate() adds before the runlist shows them
+Message-ID: <179781179813.3380454.6471133251084987057.b4-reply@b4>
+In-Reply-To: <51f19aa9-bd06-43fa-85c7-4c7a66471f00@163.com>
+References: <20261215-ntfs-fallocate-zero-v1-1-6f331bc982b8@proton.me> <51f19aa9-bd06-43fa-85c7-4c7a66471f00@163.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: de0d81c95962aa416142798c60f562cf39bdd52e
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,80 +64,18 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Hi Baolin,
 
-[ Upstream commit c98b3663acd34ecda3c1e983932b43750d129be5 ]
+Thanks for checking. Yes, it needs patch 13 of the delalloc series,
+as the notes under the --- line say, so it cannot go in first.
 
-The TI SCI OF provider and power domains outlive their managed storage
-on removal. Remove the provider first and pair each successful domain
-initialization with a cleanup action that also runs on probe failure.
+I will fold it into the next revision of that series as its last patch,
+so the two cannot be applied out of order. Until then please treat this
+one as part of the series.
 
-This issue was found by our static analysis tool under development.
-
-Fixes: efa5c01cd7ee ("soc: ti: ti_sci_pm_domains: switch to use multiple genpds instead of one")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Used .remove_new for the void callback because .remove expects an int return value. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/pmdomain/ti/ti_sci_pm_domains.c | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/pmdomain/ti/ti_sci_pm_domains.c b/drivers/pmdomain/ti/ti_sci_pm_domains.c
-index 32593e78d54b6..539883e3de45a 100644
---- a/drivers/pmdomain/ti/ti_sci_pm_domains.c
-+++ b/drivers/pmdomain/ti/ti_sci_pm_domains.c
-@@ -143,12 +143,22 @@ static bool ti_sci_pm_pd_is_on(struct ti_sci_genpd_provider *pd_provider,
- 	return is_on;
- }
- 
-+static void ti_sci_pm_remove_domain(void *data)
-+{
-+	pm_genpd_remove(data);
-+}
-+
-+static void ti_sci_pm_domain_remove(struct platform_device *pdev)
-+{
-+	of_genpd_del_provider(pdev->dev.of_node);
-+}
-+
- static int ti_sci_pm_domain_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
- 	struct ti_sci_genpd_provider *pd_provider;
- 	struct ti_sci_pm_domain *pd;
--	struct device_node *np;
-+	struct device_node *np __free(device_node) = NULL;
- 	struct of_phandle_args args;
- 	int ret;
- 	u32 max_id = 0;
-@@ -208,7 +218,14 @@ static int ti_sci_pm_domain_probe(struct platform_device *pdev)
- 				is_on = ti_sci_pm_pd_is_on(pd_provider,
- 							   pd->idx);
- 
--				pm_genpd_init(&pd->pd, NULL, !is_on);
-+				ret = pm_genpd_init(&pd->pd, NULL, !is_on);
-+				if (ret)
-+					return ret;
-+
-+				ret = devm_add_action_or_reset(dev, ti_sci_pm_remove_domain,
-+							       &pd->pd);
-+				if (ret)
-+					return ret;
- 
- 				list_add(&pd->node, &pd_provider->pd_list);
- 			} else {
-@@ -237,6 +254,7 @@ static int ti_sci_pm_domain_probe(struct platform_device *pdev)
- 
- static struct platform_driver ti_sci_pm_domains_driver = {
- 	.probe = ti_sci_pm_domain_probe,
-+	.remove_new = ti_sci_pm_domain_remove,
- 	.driver = {
- 		.name = "ti_sci_pm_domains",
- 		.of_match_table = ti_sci_pm_domain_matches,
--- 
-2.53.0
+Thanks,
+Ernest
 
