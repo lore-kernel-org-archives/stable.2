@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797835894;
-	b=P1tehOjLfrLFQVhNC3FzxAgibQtlHTiaWTk5/Rg2elLFMAYLUy/WAEmXZg2XcGBzxhOm
-	 R7GLHnQC30cE8cFjX3xjiYwPs5HGN7IuyEY5Y15zSv3ryM0/k2MIdIEYmtzY7vL7T1H4W
-	 gPFAd/hgBBL1DSJ4cfr2ApY1IaQFhkDb6HbDHtmyyKy3D9/wlDhAG0C1Jb7rTqxs3J2NW
-	 LRz7PrHdffMkfbBji/nKaKH5pC7YzMKdISE+JZm7KHGGZ28C3694HsGMmsfLkx4umqPy2
-	 sGNF4qXP9PRgKMj/jXLJV4mfg19RycyM8irXUWxH+tN6nPeoaRp1rLtOAPkDY0bqcOQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835894;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+O49cJ1mltt0IgLqv3BhjAOy27RVab86Bba8aCd2yJA=;
-	b=1MiCEgcF2VSh84i9r8Mhb7LXVtJzu/ttWNWzNwc5+xCH4Ew2fjUpA4gRwL79mB8wdVyg
-	 zUdjv18y8LvxVRUfJ/N0XRggnxZQGxv6GK8XwaCkgUqajDcX9LzZ/f6/hVYKda6x8JkLy
-	 LTEdx1L6D4MnInfJVk/ke4vtt76n7X8Q09gP1s4dl9YhszcVKYxFIfvpBa8ZH9OVCYTbI
-	 ISuI8igQnGABnZf58A17DY6OpurNmBiSmHSRppljdnWjSzEbZN/pEd7gOjIPXM0xJqsU5
-	 sqnzj3WaXBDJL1P/xZLwZ6RQgWRSEjUR4V4cfQ9O0pw8di1MyNiaW7w/dN1c63QGqNw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvEOjXAM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322E7606A337;
-	Mon, 21 Dec 2026 06:51:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvEOjXAM
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797835893;
-	b=RdZQycEvDPb+GblrRUWCUwLygB7/7rI0BLDJgGobLiEnH9IMhWRKVdQb3EMlXLU+HKld
-	 lw4c4LqudjnRQf9IdyAc4HLD1QYRQDsqjp3ezsY2CRsHN0Srgrn9idmIusB2A0WMAP57T
-	 pXXouALufST+VV3GANHfsRt9cKvfF5A/4mvrC7JR+v2UPHTHxv1UA6IcKJx9Gnye2Po6D
-	 PdcLKhRqKgYyl/snW71R9ys9CJG2mwt4LYivSapMOkIC44nqwHOPKrjOremKGWsSpeONO
-	 u2xKpBlWziXrIkWOphaPKYUxaitBdydaB6MAEqzJ+n5Oz9rPqqNYTyiVLXCsGEXjfog==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797835893;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+O49cJ1mltt0IgLqv3BhjAOy27RVab86Bba8aCd2yJA=;
-	b=KuYzyucZ1XTBSorJ4UOmkKwPERcVaDngFwx+IiC4h5gqGLGojf8WKaQVkjpaYIPthvKc
-	 cGSPOj7EFZXp2mJIBvr9lXF6PmWVTArL+yj0HaYECby3pNwWkbTiZ/aOEULDkc7kLh5+o
-	 H7nH8I4p/WLXOyzGjl/1mRRSIwiy6VKXfDbWmpjy+wZDEku+GDsIiMvi57GRJC+1Hh747
-	 lMWFXEFFoLTW8PjfrD88MwX9cy25JArS9dTalXQEa+++HrBxrz+OpP2ORqEZ7BNIepOzF
-	 fHFSuzaenWOoZLc/yFuD7iz5NTXb7y5Dpy/d4EJFBqjGpH4EiC+g68j1k3OH4TmMBJg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797836347;
+	b=LPXZ4Tb9SLeGpSaYXTrkYDBVEgTIcNaetipcYXPfpKtOmBLp9z/4hNZdfi5gUVfgw7pb
+	 0UA34/S2O6ZtLZ2Uyf436jLDn/MfXmyhqaiV9jl3+leN/6x+BCdAjM4jJ+xv9+nlHfPl8
+	 UN7Hg30hb/hPN4hhwzoctOOax741okmQPXHU5E53ykkK2oJLCIXf0PsDhuawR2f+RSNgt
+	 oh7ji65x5btDOX3Kk6RzNRGHAeaDQ2ZVJDx/eLud1QeUFGTTU3B9q79UY33o2I+WLmOlS
+	 hxvWjLtsY0sn8+jJ6rdFdKF3qVPqFeAbhposCTeVjsI+lU57Kp08d+Yhef7Ur81KjrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797836347;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pchnqvey3Icf485eDIkveWfQKljqC8+Q/FAjYVEB/Ng=;
+	b=VieLQw3CsGLHr0CFbUj9CESx3CmXUhflsnTJN/APbmkOsz5ZpF1UqriPAIjN6aJfJuH1
+	 Bdj1iq9WGGj412BTMPjq2ePOcSTzx7LJDCqehwy/EYP0sTUZZFnzoPwwiCXoDozKTOOLW
+	 jz3xKZRUuNhALjd6CALgJQH5IZOPoC+e+Nz92NgatUpWw+BT/KyM9PZSKC3ubMHzKU/B7
+	 qC66w4L9O0J7Y44UtCN5iLMmNHgdbCP06Jiku0g1QqEDBPOGFGbXZyj0uQHCn7NL6bfXQ
+	 QBQljA2womlEEmByw2Qv8Ap4rN4a/7dIwkW+913Rlq9Ywk5J86+0cSGc+ge+rbwiYjw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EqfHvda+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VXzyiBHn;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3C94E1F000DA;
-	Mon, 21 Dec 2026 06:51:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797835893;
-	bh=+O49cJ1mltt0IgLqv3BhjAOy27RVab86Bba8aCd2yJA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BvEOjXAMuMSaeFps3QA8crM3Blm4+3tVVlgPRuLcwY+QcvQVgE/Mo4pu9tWsHo8rz
-	 t+SEuPHbHS/tJ0yBiA6II6xcAhsPsgxpZZ20QusyH1OfOdzTQ52aHiJKcTKWWxRiF+
-	 46d7xiRQXK68rX77jeMlQHj9KjHAMlqgWlMZa3jXmr4T1vd1kviaoLgPXK/Pvv5I7z
-	 gZAOxvyqYWerGinVnZ6O2PIVarjEOCL9Jtx7CeJ1gypsSuBs4vQ6fTAscJ48ad9XAj
-	 Dlg57+zsAlhzw+a8H6FAo4sMHIJ+c5CO8/aYirdx/RcO42a2v3fW+YpEs0iMXTdLDr
-	 UB0mgKwOuLP3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C24E955F57;
-	Mon, 21 Dec 2026 06:51:32 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Mon, 21 Dec 2026 15:51:32 +0900
-Subject: [PATCH v4 1/2] xfs: don't requeue inodegc work that is about to
- run
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69098606A336
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 06:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69098606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EqfHvda+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VXzyiBHn
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL62SCR3319541
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 06:59:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	pchnqvey3Icf485eDIkveWfQKljqC8+Q/FAjYVEB/Ng=; b=EqfHvda+QPuPWc6V
+	ntVwJCxdsyouY2nnXjLol1y7A+SDOhEEKAlTMrZmTal2uhoimwvJya/5IWXTNtRk
+	5yfq0ABq3ew8AkUJTJzFlrK60hu7oNTAaRE43dCgE2jhhp19Q+VTrEL9sXImxUj/
+	Bx8j2yTiCa7UvI6+TEfbHaMX6eD8A/td3Dlha6aPDea8WlrYcMHsSVEVtKSlenUr
+	9Uybe+QpauT/Frm59dbGlTQvhCOyRuj/EWr0W3pe+tkPXqm0l/4s/lBXKrDQz/gA
+	AIywRMEd1xeoF31EQu6Bt54aS0nJh9OGjke+1/IDZRvTaLGfwjPRmfPNqXiR4nOX
+	GdzkIQ==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpxg6r5nq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 06:59:06 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b960b7c547so4021300a91.0
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 22:59:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797836345; x=1798441145; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pchnqvey3Icf485eDIkveWfQKljqC8+Q/FAjYVEB/Ng=;
+        b=VXzyiBHnmbwp3PjaEh52q2wd6TRi7b3oHeCAYKqjUhJFkUX2m/XH9DZuCUYj/9VFz0
+         9Ccumx2ixp4AH42kN+ZU4QGvxpPAFpueNMQ8TTqFuayV1l7PoFENtkL7dyxaoz9UlPKs
+         7lG08wnChRRcdBD50095kQiKlQX5YmpMG6yZLU37FhUpgkS3ukQaBsdvCZMs/4yxp7Np
+         k2Clc3pFqgGfyuhZdAPF8mC+svbQtrf1gpkxBXHZ4sb5lBqEbFwwl2jGrPu4lM5duPuv
+         tFJE839i4N6G/ltS4dyKNJLYjM7azwdQWIm+8dTVcJc4PPK1bKdHNS3TtZOLy/cV1Otd
+         D37A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797836345; x=1798441145;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pchnqvey3Icf485eDIkveWfQKljqC8+Q/FAjYVEB/Ng=;
+        b=bicYs32FKmDpwMmN4hrE+1KKt6n8sBdPkIeMrfg7f+nWXoSKJQadbGDQVYiSWRnsWO
+         9Ba4ibo3whhUKiFW3InPNM3v0W3aCEfFZXR/4FwOep40j8A/lNEcszbnCigNpeRrOnN3
+         vMoaMUMD2u7bBAGdzuMsSKuyyCdAjkVasqvUj9Vu5IFzAB39sjF8jdQ/6KxYCtbJYvKO
+         hfiJEIRaSDCuG7bN5RuLg8dwbBUdbITZu1SU7qdjDEax0g5n90SsD+OC7DnvuxLBMlQu
+         H/dJxmEllK4zGJu9tA5WzGtnLoGiO7VMgx9fiKKWGnGyPqnU/Ghv8KBnhLj8VIqwCJvW
+         3QGA==
+X-Forwarded-Encrypted: i=1; AL+hErEaVm9U/D0jtbgYdtB7HR5teJqC/ERjCo31EtZPum/htb1ScpdUMJljcf4vlcrS1lVgc0WJXak=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXW7yWFYF1/MbLPBfWy3c74tdFymok9VHPoDDZE1g+3GZh92gq
+	NO+MUYwhFoWH3PndwyyhWjWTpnuLcrU2bU6H/+GBtqtxMxM5cFib9BiKFdATJ2W8HFYrYywJJ/m
+	EXecIfDDvsP1OPW3sj8+OPIfCYZCN0+DTyoNbt26A9cw63dNopdFkaSGzCvc=
+X-Gm-Gg: AZFdTZfOLexHS8ol2aejUq14l8+xyYGQKyYafETaywlXVKRuvdxwfToGUHVH5X1MAKu
+	xW/Wy/s2cXH89WLVC3ocN/MfqQV3pLppEmvgwQf4zJ366CvYMgot2ka0PUs/xZ4osYEWuD18MlY
+	ytF2VhK0Fm0DXyw+pF2KIIZr2WakZrn80JVVRKMmUj1IPyOdAFLi7nUj05FqzK+LdFeGScOsGtQ
+	PdCoLLIvBkuKCi0VNTMgyNmSAEET+klfE1+iji2fDU1LD49hdhX5QdC7KJ5ZW/ibvUgF6qyyqUU
+	S9mNfUlVf/Se0qao7tBEwrjZaduLTeScxRfiv+jydVpHK/CeKpJcNEPqsZbur6AP8Dc55x4h+r1
+	H24qPLiMIrR2Di2TZWW0bbEocZEqU3gVqxODyvj/dVOjnSD67/3j86gkWxEqSOlAnJbBKGk07fz
+	IVYEvL7Im5EPON1w==
+X-Received: by 2002:a17:90b:5288:b0:3bb:9176:cfbd with SMTP id 98e67ed59e1d1-3bb9176d1fcmr998130a91.30.1797836345253;
+        Sun, 20 Dec 2026 22:59:05 -0800 (PST)
+X-Received: by 2002:a17:90b:5288:b0:3bb:9176:cfbd with SMTP id 98e67ed59e1d1-3bb9176d1fcmr998113a91.30.1797836344826;
+        Sun, 20 Dec 2026 22:59:04 -0800 (PST)
+Received: from [10.218.42.123] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm5346185a91.13.2026.12.20.22.59.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 22:59:04 -0800 (PST)
+Message-ID: <e1ec4507-2520-4865-9d47-c018c3879b0b@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 12:28:58 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,153 +116,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-xfs-fsync-flush-seq-v4-1-15a31f3d54ba@samsung.com>
-References: <20261221-xfs-fsync-flush-seq-v4-0-15a31f3d54ba@samsung.com>
-In-Reply-To: <20261221-xfs-fsync-flush-seq-v4-0-15a31f3d54ba@samsung.com>
-To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
-Cc: Christoph Hellwig <hch@lst.de>, Dave Chinner <dgc@kernel.org>, 
- "Darrick J. Wong" <djwong@kernel.org>, Brian Foster <bfoster@redhat.com>, 
- Amir Goldstein <amir73il@gmail.com>, 
- Pankaj Raghav <pankaj.raghav@linux.dev>, linux-kernel@vger.kernel.org, 
- pdaejun@gmail.com, stable@vger.kernel.org, 
- Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797835891; l=3920;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=hMyPdrYHw3Ml9gSScMlH69+qHCEB750GzjsTQzPymhY=;
- b=4xLE0+O3GLtax6QHtopAtPw+VlUuqR/u1Y9yiI6mvxSiKdHMSHNbO2hB17R116JrKyZK2vHRR
- LY9LELJHoikA82Fc3iQkB2XX5xBSROn1+IC7YS7TPcxrYpI0T/ojVtp
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] mmc: sdhci-msm: Enable ICE before enabling crypto
+ support
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+        "Martin K. Petersen" <mkp@kernel.org>,
+        Eric Biggers <ebiggers@google.com>
+Cc: linux-mmc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-scsi@vger.kernel.org,
+        stable@vger.kernel.org
+References: <20261112-qcom_ice_pm_enable-v2-0-177e454d6f22@oss.qualcomm.com>
+ <20261112-qcom_ice_pm_enable-v2-1-177e454d6f22@oss.qualcomm.com>
+ <6f4ca9a0-28d2-480d-bfd7-715db553496c@oss.qualcomm.com>
+Content-Language: en-US
+From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+In-Reply-To: <6f4ca9a0-28d2-480d-bfd7-715db553496c@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfXxAnB7UMRoWeF
+ SMEnLr2i/g5htb4yOsdGL2f7nleZ4/Zhw9nI4CP4e6iylyMdmVNRpynndc1DVoVMLXH1VdlVQ68
+ igiO6d6lFejYLq4FU6SdbmbBl81xijc=
+X-Authority-Analysis: v=2.4 cv=Ev5HPicA c=1 sm=1 tr=0 ts=6b28ce3a cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=c1d53tB02GU5F9NG7IIA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-ORIG-GUID: XwoVRx61jgTdUsWYUI1moi9f5FujhIDJ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfX62Ypp+DNc5MX
+ StpR+2ZG4hcWAMurmMLBqwo2CDSQin8Cfo8xyc8BlPPy6EwIewfa+lFvdDPzKVCNADCeLfk8bXS
+ oWY//uQrVqz7LAaHqLMRQ2kZoPpfi8jNUb0ywRke12DBO3fopllX9TUY6ul/S6oOYk4x/8nbjzP
+ sjtCrGfrtCJgrHtk09Anvmx7iNcdopQVUsUZ7DW9LsNQPjuHwfazB4uk9pjFft9McymxCSFz9Iq
+ bvmM5uD6JmbXp4JlponpNhxsmqFfHsxILTRfZdmx9E2AUYkviVjrXrZW72T5EY9RA4GsfQSh11s
+ 59dxFSNR4SBhGPcYF9UZ+cAW6ga3DlPDMaiCmYbLBXHGtMfgPNC5q1pJCqnTgf1xZqvz98hR2MZ
+ 4ZBXoGyp6gyvfxc4Yvrpo3nNwePJehkNp9kXL8zC34OjOBKc/mEq+ngdCrWFA9WCd1cUxBeHYg/
+ ALhKEYF9iFLRams8I9g==
+X-Proofpoint-GUID: XwoVRx61jgTdUsWYUI1moi9f5FujhIDJ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 clxscore=1015
+ adultscore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210019
 
-From: Daejun Park <daejun7.park@samsung.com>
+>>  static void sdhci_msm_cqe_enable(struct mmc_host *mmc)
+>>  {
+>> -	struct sdhci_host *host = mmc_priv(mmc);
+>> -	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+>> -	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
+>> -
+>>  	sdhci_cqe_enable(mmc);
+>> -	sdhci_msm_ice_enable(msm_host);
+>>  }
+> 
+> We can now just set .enable = sdhci_cqe_enable
+There's v4 sent for this series[1].
+Kindly ignore this one.
 
-A task that finds more than 256 inodes queued for inactivation on its
-CPU flushes the inodegc work. The next task that queues an inode there
-requeues that work with mod_delayed_work_on(), and the flush completes
-before the worker has run. The queue grows without a limit, and unlink()
-can sleep for more than ten seconds. xfs_inodegc_flush() can also return
-early when another task queues an inode.
-
-Leave the work alone when it is already queued to run now.
-
-The worst case for this is a small log: dbench -t 30 on an 80 GiB file
-system with a 64 MiB log and 8 vCPUs. Mean throughput and median max
-latency of 6 boots, without and with this patch:
-
-  clients  MB/s          max latency
-      512  4208 -> 4414   0.33 s -> 0.42 s
-     1024  4300 -> 4284  13.68 s -> 0.38 s
-
-Fixes: 7cf2b0f9611b ("xfs: bound maximum wait time for inodegc work")
-Cc: <stable@vger.kernel.org> # v5.19
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
----
- fs/xfs/xfs_icache.c | 45 +++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 37 insertions(+), 8 deletions(-)
-
-diff --git a/fs/xfs/xfs_icache.c b/fs/xfs/xfs_icache.c
-index de8be344e98..f99c00b6400 100644
---- a/fs/xfs/xfs_icache.c
-+++ b/fs/xfs/xfs_icache.c
-@@ -447,7 +447,29 @@ xfs_iget_check_free_state(
- 	return 0;
- }
- 
--/* Make all pending inactivation work start immediately. */
-+/*
-+ * Schedule the inactivation worker of @gc on @cpu after @delay jiffies. Leave
-+ * work alone that is pending without a timer, because requeueing it completes
-+ * the flushes that wait for it before the worker has run. Its pending state is
-+ * cleared before the worker takes the list, so the worker sees all inodes that
-+ * were added before this call.
-+ */
-+static void
-+xfs_inodegc_schedule(
-+	struct xfs_inodegc	*gc,
-+	int			cpu,
-+	unsigned long		delay)
-+{
-+	if (delayed_work_pending(&gc->work) && !timer_pending(&gc->work.timer))
-+		return;
-+	mod_delayed_work_on(cpu, gc->mp->m_inodegc_wq, &gc->work, delay);
-+}
-+
-+/*
-+ * Make all pending inactivation work start immediately. This also requeues work
-+ * that xfs_inodegc_schedule() leaves alone. That work may not be on the
-+ * workqueue yet, and flush_workqueue() would miss it.
-+ */
- static bool
- xfs_inodegc_queue_all(
- 	struct xfs_mount	*mp)
-@@ -611,8 +633,7 @@ xfs_iget_cache_hit(
- 	 * Do not wait for the workers, because the caller could hold an AGI
- 	 * buffer lock.  We're just going to sleep in a loop anyway.
- 	 */
--	if (xfs_is_inodegc_enabled(mp))
--		xfs_inodegc_queue_all(mp);
-+	xfs_inodegc_push(mp);
- 	return -EAGAIN;
- }
- 
-@@ -2004,10 +2025,18 @@ void
- xfs_inodegc_push(
- 	struct xfs_mount	*mp)
- {
-+	struct xfs_inodegc	*gc;
-+	int			cpu;
-+
- 	if (!xfs_is_inodegc_enabled(mp))
- 		return;
- 	trace_xfs_inodegc_push(mp, __return_address);
--	xfs_inodegc_queue_all(mp);
-+
-+	for_each_cpu(cpu, &mp->m_inodegc_cpumask) {
-+		gc = per_cpu_ptr(mp->m_inodegc, cpu);
-+		if (!llist_empty(&gc->list))
-+			xfs_inodegc_schedule(gc, cpu, 0);
-+	}
- }
- 
- /*
-@@ -2018,7 +2047,8 @@ int
- xfs_inodegc_flush(
- 	struct xfs_mount	*mp)
- {
--	xfs_inodegc_push(mp);
-+	if (xfs_is_inodegc_enabled(mp))
-+		xfs_inodegc_queue_all(mp);
- 	trace_xfs_inodegc_flush(mp, __return_address);
- 	return xfs_inodegc_wait_all(mp);
- }
-@@ -2215,8 +2245,7 @@ xfs_inodegc_queue(
- 		queue_delay = 0;
- 
- 	trace_xfs_inodegc_queue(mp, __return_address);
--	mod_delayed_work_on(current_cpu(), mp->m_inodegc_wq, &gc->work,
--			queue_delay);
-+	xfs_inodegc_schedule(gc, cpu_nr, queue_delay);
- 	put_cpu();
- 
- 	if (xfs_inodegc_want_flush_work(ip, items, shrinker_hits)) {
-@@ -2315,7 +2344,7 @@ xfs_inodegc_shrinker_scan(
- 			unsigned int	h = READ_ONCE(gc->shrinker_hits);
- 
- 			WRITE_ONCE(gc->shrinker_hits, h + 1);
--			mod_delayed_work_on(cpu, mp->m_inodegc_wq, &gc->work, 0);
-+			xfs_inodegc_schedule(gc, cpu, 0);
- 			no_items = false;
- 		}
- 	}
+[1]
+https://lore.kernel.org/all/20261216-qcom_ice_pm_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com/
 
 -- 
-2.43.0
-
+Regards
+Kuldeep
 
