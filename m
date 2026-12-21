@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874640;
-	b=k9FVoHrpx0KEkgoTLQpCn9cJpyRtaKCW2xziVJVwqC+INIwx77Spa+Q0YLR3dFURwoqp
-	 eF/ghEcX6JTGb5J3qd7/O4Q/kpXhlu2ZDHsZ0i+GgQwM7h2sVEprhvOyMxr4areE+lBT6
-	 +1WRQ/uNy8bfLyRz7u9kAUq58LHElBJUYPAAzCgH6VdQSGC7RB5JhMjpp69jXrRRpj+Y5
-	 PjdiNFmweWKWBUEeCBhVxyuJlZgNrDrsBVpFKkhyVC/DCQr3vVSn8V4rUGLoByAKleO9g
-	 ftlNTesivhic3jSouZTITp4+KbEoQhpji8DDz99zpsYcW8aDBwb4e8L/dfL0zGyGIyw==
+	t=1797874645;
+	b=Vi2DouuVL6U6y/5DYo8QFqw0kKjGaa0Tk3DXHWZjdmDG+I37lhz9XtA1hZzYpcWpGJSl
+	 HTgRgcBKBWvkp1pX6W0kYI8WhQ3Aaewx0QfnGSD8O4fy3ehL6/HvuNybSwRNFHZJ2KbBZ
+	 ILoqgjqRlmONcFCYqMMIv8CW2HZlE9hqBqqT41d0XXIj7SiwHFLya5NioLwj6USSuMUi9
+	 WYdYjrdh7ZfZULVMIBdzuVThLj9beURMzjCUmrnCwwgaTMOjrRVieCL+YV+ExZs0kxWrU
+	 CT/GLwXhHRywRUiG/lLZUHy3fbHJCGdv0gDEjyx/hJg44bL+qMyWliQ3t3gzW9sokNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874645;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=5NWZspkxCFGTWjhjkSoXxufTVQyOG77PNNlW5r0OxnU=;
-	b=eyOMGnKxdMgxBM3DCpk0P0924HH90GC1dlgDyasNZvLNLTS6qxmDI0fxvuPzZi0vRJWK
-	 eiU09iKiR1Giwp3v/a7kJpNuWLKioCyV9XnYVC6Mdn/TBM5XMtV72Be+OnURaj/3QgN8D
-	 Vq2C9riRhzqWJCL/DaVJCii2nyBF5dxskeUoYg6YjAk1pNFlV6KRFhl4/XI3/1TCRIo8d
-	 KhgV1E8vQxpf+fBtuqz5xPa/LuMD66rEZf9lOrJ5dHCvxvJ+bQoSF5dR2hUsdR0gPGxTf
-	 YcHP3JvXMP+rQD45fF9VngnbDLzcSp+JGAzo3yehGAUlv7x1nbAVzvGQuYdZ0C82jSA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=ybzeEfBJ9Yj8dgRobShjSJem/E0Rlpgf+c2zXUiailc=;
+	b=PUcT3ZAdVBthkVcBow2wDQltwQvrkjw/2uw9hKDp6JW/rF49Jns/C6Lbx8XbhUT/1lfZ
+	 oK9QhDdo41uatTFRh7ZVCMXRDovSs5uDSc/ImgUNACL5HIgOjyyLI1TykQWdVmS1iRqyg
+	 0XoZi8KnpKUb9gF2BN8FUhrJGXOYwbsB1JRiWJEz8WsGYe4t9dbjeENU3PQ+UCzO6xbZN
+	 4QgPDdHirkg/g9OBpWSPlpWr7isaMqMxxJyDOEw9NwFFw29xvHhv5qIqMmjR2cRnRYxJ4
+	 bUVXCmoLy0l0dXZhO6H5eMJIY/Dz8nsLkP7ChGiw7NDu9nb/bhwj/12QzSOEttEJ3Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMNnAixT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRAp2Xtq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219376135D26;
-	Mon, 21 Dec 2026 17:37:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F80960B2E8D;
+	Mon, 21 Dec 2026 17:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMNnAixT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FD71F000DB;
-	Mon, 21 Dec 2026 17:37:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRAp2Xtq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237131F000DC;
+	Mon, 21 Dec 2026 17:37:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874639;
-	bh=5NWZspkxCFGTWjhjkSoXxufTVQyOG77PNNlW5r0OxnU=;
+	s=k20260515; t=1797874645;
+	bh=ybzeEfBJ9Yj8dgRobShjSJem/E0Rlpgf+c2zXUiailc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IMNnAixTQaf/Vu+FcM+bAT+1NDt12sLDL4XCQdvy/zSaSG6Qj/JIfkkyjMrkCZhm7
-	 zlY4Zl+98AxDEqJrGdcvmLan5BrfLD8qOOdhBeCjzrdXsjm+9Tb7StJRS7uWUH+0j3
-	 N+aM9/ePK5SLPd3gITLRuODN439pKfOgOWE0iZ3U8Dr9FDPaJ2ziLcyyde3BnFDZ7f
-	 PMPfQIU5qsHgq+Nt6JmoH1843TBuRFI6a5ncNIdzWIo0DVTIvLraSq9kmhUuWIW9Pa
-	 dZKs/2c5Qfmc/TWupzN0koCWJsTulKMOSR6MV7zWmzZZc915eWGEZ03TqvRKXniyNh
-	 xqmTLLtDNn3bQ==
+	b=QRAp2XtqfNYy75UfDDvqb8CS2E9fnowRqf1FGqnl2MoehSUKjdD9HnRDa1ZcvGDco
+	 e+1IvRCVn1myJJvE9yn9PyWIKEcxjo+LpGHUv6NgoHUHH884x3RF5rS0hd1eMpG6ot
+	 3IhK7G9Ut84Lr7a1v9OA+zbC+MZ4dcd9KruoUosBu3jUICc8gbk7dnWnBLyt6dffRc
+	 5LRBMc3l3lTCQi84mIxsV8x6UPzuxbIWoK7yq/RzACQMdWLrRie5ZaccD8P/cEel9P
+	 pMpbC7t76HsWEgDpMAngFOtZWCZNZgRqWtVtvtKAFAtkKQPQNqrDBP51bQOmhmUrrI
+	 dorPCii41T+IA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michael Margolin <mrgolin@amazon.com>,
-	Firas Jahjah <firasj@amazon.com>,
-	Yonatan Nachum <ynachum@amazon.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
+Cc: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	galpress@amazon.com,
-	linux-rdma@vger.kernel.org,
+	bbrezillon@kernel.org,
+	arno@natisbad.org,
+	schalla@marvell.com,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] RDMA/efa: Use __GFP_RETRY_MAYFAIL for ring allocations
-Date: Mon, 21 Dec 2026 12:01:34 -0500
-Message-ID: <20261221171316.1184659-779-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] crypto: octeontx2 - use crypto_memneq() to check HMAC for cipher_null authenc
+Date: Mon, 21 Dec 2026 12:01:37 -0500
+Message-ID: <20261221171316.1184659-782-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,265 +70,388 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michael Margolin <mrgolin@amazon.com>
+From: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>
 
-[ Upstream commit 7e4d9504904f6e1ab9ea5bc2dfd1366c08483162 ]
+[ Upstream commit aaab22844300556823474f57aa7622e87606afb0 ]
 
-RQ and CQ ring buffers require physically contiguous memory. On
-systems under memory pressure, high-order allocations can fail
-even when sufficient free memory exists because the allocator
-gives up after a single reclaim and compaction attempt for
-costly-order requests that lack __GFP_RETRY_MAYFAIL.
+validate_hmac_cipher_null() compares the computed and received HMAC
+with memcmp(), which short-circuits on the first differing byte and
+leaks tag-match length via timing. Use crypto_memneq() instead.
 
-Add __GFP_RETRY_MAYFAIL to the GFP flags in efa_zalloc_mapped()
-to allow retries with escalating compaction priority and release
-of highatomic reserves before giving up.
+Because for cipher_null the validated payload is un-encrypted, this
+valid prefix leak allows for authenticated message forgery.
 
-Link: https://patch.msgid.link/r/20260917105101.9365-1-mrgolin@amazon.com
-Reviewed-by: Firas Jahjah <firasj@amazon.com>
-Reviewed-by: Yonatan Nachum <ynachum@amazon.com>
-Signed-off-by: Michael Margolin <mrgolin@amazon.com>
-Signed-off-by: Jason Gunthorpe <jgg@nvidia.com>
+Assisted-by: gregkh_clanker_t1000
+Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# RDMA/efa: Use __GFP_RETRY_MAYFAIL for ring allocations: backport
-review for v7.3.6
+The OcteonTX2 cipher-null HMAC check in this tree still uses `memcmp()`.
+That leaks how much of the tag matched and, because the payload is not
+encrypted, lets an attacker forge an authenticated message. The
+replacement is a four-line switch to `crypto_memneq()` and applies
+cleanly here.
 
-The tree is v7.3.6. The patch is upstream as 7e4d9504904f6, first in
-next-20261009, and applies cleanly here. It is a one-line change to the
-GFP flags in a function unchanged since 2019. Amazon customers hit the
-failure it addresses in production. My recommendation is a weak YES.
-This is the most borderline type of candidate: a failed allocation
-returns -ENOMEM and nothing crashes, and Jason Gunthorpe doubted the
-flag would help much before he applied it.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
+**Step 1.1:** Record: [crypto: octeontx2] [use] [constant-time HMAC
+compare in `validate_hmac_cipher_null()` for
+`authenc(hmac(sha*),ecb(cipher_null))`]. The verb is “use”, but the body
+is a security fix.
 
-- **1.1 Subject:** `RDMA/efa:` uses the verb "use". It makes ring-buffer
-  allocations retry harder instead of failing early under memory
-  fragmentation.
-- **1.2 Tags:**
-  - Link: patch.msgid.link/r/20260917105101.9365-1-mrgolin@amazon.com
-  - Reviewed-by: Firas Jahjah and Yonatan Nachum, both at Amazon
-  - Signed-off-by: Michael Margolin, the author and the EFA maintainer
-    per MAINTAINERS
-  - Signed-off-by: Jason Gunthorpe, RDMA maintainer
-  - There is no Fixes:, Reported-by:, Tested-by: or Cc: stable.
-- **1.3 Body:** RQ and CQ rings must be physically contiguous. Costly-
-  order requests without `__GFP_RETRY_MAYFAIL` get one
-  reclaim/compaction pass. Under fragmentation they can therefore fail
-  while plenty of memory is free. Adding the flag lets the allocator
-  escalate compaction priority and release highatomic reserves before
-  failing. No kernel versions are named.
-- **1.4 Hidden fix?** Yes, partly. It is worded as a tuning change, but
-  it addresses a user-visible failure: QP/CQ creation returns -ENOMEM.
+**Step 1.2:** Tags present:
+- `Assisted-by: gregkh_clanker_t1000` (same tag is on this author’s
+  other AEAD `crypto_memneq` commits already in this tree)
+- `Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>`
+- `Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>` (crypto
+  maintainer)
 
-## Phase 2: Diff
+No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
+`Link:`, or `Cc: stable@`. That absence is expected for this review and
+is not a reason to reject the patch.
 
-- **2.1 Inventory:** one file, +1/-1. Only `efa_zalloc_mapped()` in
-  `drivers/infiniband/hw/efa/efa_verbs.c` changes. It is a surgical,
-  single-file change.
-- **2.2 Flow:** before, `alloc_pages_exact(size,
-  GFP_KERNEL|__GFP_ZERO)`. After, the same call with
-  `__GFP_RETRY_MAYFAIL` added. The success and error paths are otherwise
-  identical, and callers already handle NULL with -ENOMEM.
-- **2.3 Category:** an allocation-reliability fix for spurious high-
-  order allocation failures. There is no memory-safety, locking or
-  refcount aspect.
-- **2.4 Quality:** obviously correct. Per
-  `include/linux/gfp_types.h:218` the flag never invokes the OOM killer
-  and may still fail, and both callers already handle failure. The only
-  behaviour change is extra reclaim/compaction latency inside
-  create_qp/create_cq under memory pressure, which is better than
-  failing.
+**Step 1.3:** Record: `validate_hmac_cipher_null()` compares the
+computed and received HMAC with `memcmp()`, which returns on the first
+differing byte and leaks the matching-prefix length through timing. With
+`ecb(cipher_null)` the payload is plaintext, so that leak is an oracle
+for forging a valid authentication tag. Symptom: authenticated-message
+forgery. No kernel version range is named. Root cause, as stated by the
+author: short-circuiting tag compare on the null-cipher path.
+
+**Step 1.4:** Record: This is not a disguised cleanup. The message
+states the bug, the leak, and the forgery consequence directly.
+
+## Phase 2: Diff analysis
+
+**Step 2.1:** Record: One file,
+`drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c` (+4/−3). Adds
+`#include <crypto/utils.h>` and changes the compare in
+`validate_hmac_cipher_null()`. Single-file surgical fix.
+
+**Step 2.2:** Record: Before, a successful null-cipher decrypt compared
+`hmac_calc` and `hmac_recv` with `memcmp()` over
+`crypto_aead_authsize()` and returned `-EBADMSG` on mismatch. After, the
+same compare uses `crypto_memneq()`, which returns 1 on mismatch and 0
+on match, so the `-EBADMSG` / success result is unchanged. Affected
+path: AEAD decrypt completion when `req_type ==
+OTX2_CPT_AEAD_ENC_DEC_NULL_REQ` and `is_enc` is false. Encrypt and non-
+null ciphers do not call this function.
+
+**Step 2.3:** Record: [memory-safety / cryptographic side channel].
+`memcmp()` stops at the first mismatch. `crypto_memneq()`
+(`lib/crypto/memneq.c`) XORs the whole tag and uses `OPTIMIZER_HIDE_VAR`
+so the compiler cannot restore an early exit. Tag length is public
+(`authsize`); only the tag bytes are secret. Buffers are `u8
+hmac_calc[64]` and `u8 hmac_recv[64]`. The AEAD core rejects `authsize >
+maxauthsize`, and these algorithms’ max is at most `SHA512_DIGEST_SIZE`
+(64), so the length is in range for both the old and new compare.
+
+**Step 2.4:** Record: Obviously correct and semantics-preserving. No new
+API, no lock, no change to the error code. Extra work is a full scan of
+at most 64 bytes. Regression risk is negligible. `__crypto_memneq` is
+`EXPORT_SYMBOL`, and the driver is `tristate`, so a modular build can
+call it.
 
 ## Phase 3: Git history
 
-- **3.1 Blame:** the whole function, including line 193, comes from
-  40909f664d2797 (Gal Pressman, 2019-05, the original EFA verbs code,
-  v5.2). The code has been in every tree since.
-- **3.2 Fixes: tag:** none, so there was nothing to follow.
-- **3.3 File history:** neighbouring upstream EFA commits (admin-queue
-  rework, completion counters, relaxed ordering, the admin timeout race
-  fix) do not touch this function. The patch was posted as a standalone
-  `[PATCH for-next]`, not part of a series.
-- **3.4 Author:** Michael Margolin is the listed maintainer (`M:`) of
-  the AMAZON RDMA EFA DRIVER.
-- **3.5 Dependencies:** none. `git apply --check` against v7.3.6
-  succeeds.
+**Step 3.1:** Record: `git blame` shows the `memcmp` lines come from
+`6f03f0e8b6c8` (Srujana Challa, 2021-01-22), “crypto: octeontx2 -
+register with linux crypto framework”. `aead_request_ctx_dma()` on the
+line above is from `d887dec105cd` (Herbert Xu, 2022-12-09). Both commits
+are ancestors of `HEAD`. The compare itself has not changed since the
+driver registered these algorithms.
+
+**Step 3.2:** No `Fixes:` tag. The introducing commit is the one in step
+3.1, and it is in this tree.
+
+**Step 3.3:** Record: Recent history of this file is unrelated (engine-
+group lookup, authenc setkey, DMA alignment, `request_complete`
+helpers). Nothing in that history replaces this compare. Standalone
+patch, not “patch X/Y”.
+
+**Step 3.4:** Record: David C.C.M. Gall is not the OcteonTX2 maintainer.
+Three earlier commits by the same author are already in this tree, all
+committed 2026-08-15 and signed off by Herbert Xu:
+- `7064af16d2b41` crypto: sa2ul - use `crypto_memneq()` to compare AEAD
+  tag
+- `353b3a85136f2` crypto: keembay - use `crypto_memneq()` to compare GCM
+  AEAD tags
+- `ff2ac77a034e0` crypto: keembay - use `crypto_memneq()` to compare CCM
+  AEAD tags
+
+This OcteonTX2 change is the same fix pattern. It is not in this tree:
+`git log --grep=crypto_memneq -- drivers/crypto/marvell/octeontx2/` is
+empty, and the file still calls `memcmp()`.
+
+**Step 3.5:** Record: No prerequisite series. `crypto_memneq()` has been
+in `lib/crypto/memneq.c` since `6bf37e5aa90f` and is what
+`crypto/authenc.c` already uses for the generic decrypt check
+(`crypto_memneq(ihash, ahreq->result, authsize)`). The patch applies to
+the blob that is checked out:
+`HEAD:drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c` is
+`8d9f394d6b50e…`, the same index as the diff.
+
+The older `drivers/crypto/marvell/octeontx/otx_cptvf_algs.c` still has
+the same `memcmp` in its own `validate_hmac_cipher_null()`. This commit
+does not touch that driver. That leftover is not a dependency and does
+not make this fix incorrect.
 
 ## Phase 4: Mailing list
 
-- **4.1 Discussion:** `b4 dig` found a single revision (v1, 2026-09-17)
-  with six messages in the thread:
-  - The sashiko bot reported no issues.
-  - Leon Romanovsky asked: "What sizes did you see fail, and in which
-    flow?"
-  - Jason Gunthorpe added: "many other drivers has spent alot of effort
-    not having high order allocations like this because they just don't
-    work."
-  - Margolin answered that "in customer/production environment" they had
-    seen order-7 (512KB) allocations fail for 32K-entry RQs. He said
-    non-contiguous queues cannot be supported on some devices, and that
-    support will be added where possible.
-  - Jason applied it to for-next on 2026-09-28.
-- **4.2 Recipients:** jgg, leon and linux-rdma were all on the posting,
-  so both RDMA maintainers saw it.
-- **4.3 Bug report:** no public report. The real-world evidence is the
-  author's statement about production failures.
-- **4.4 Series:** standalone.
-- **4.5 Stable list:** my `lei` searches of lore for the subject
-  returned nothing. That check is unverified.
-- No NAKs. Nobody nominated it for stable, and it went in through for-
-  next rather than -rc.
+**Step 4.1:** Record: Submitted Sat, 15 Aug 2026, Message-ID `<aoCdBZ-
+kLQ0rciFi@david.gall>`, archived at https://lists.openwall.net/linux-
+kernel/2026/08/15/570 and https://patchew.org/linux/aoCdBZ-
+kLQ0rciFi@david.gall/. Herbert Xu replied Fri, 4 Sep 2026: “Patch
+applied. Thanks.” (https://lists.openwall.net/linux-
+kernel/2026/09/04/1024). One revision only. No NAK, no requested
+changes, no `Cc: stable` line in the body. `lore.kernel.org` returned
+403, so the lore URL itself was not fetched; the openwall copy is the
+full thread.
 
-## Phase 5: Code semantics
+`b4 dig -c` was not run: this commit is not in the local repository, so
+there is no hash to pass. The openwall thread is the original
+submission.
 
-- **5.1 Functions changed:** only `efa_zalloc_mapped()`.
-- **5.2 Callers:**
-  - `efa_create_qp()` at line 769 allocates the RQ ring. It is wired as
-    `.create_qp` in `efa_main.c:380`.
-  - `efa_create_user_cq()` at line 1210 allocates the CQ ring when no
-    user umem is supplied. It is wired as `.create_user_cq` in
-    `efa_main.c:378`.
-- **5.3 Callees:** the page allocator and `dma_map_single`.
-- **5.4 Reachability:** userspace reaches both through uverbs, for
-  example ibv_create_qp/ibv_create_cq via libfabric/NCCL/MPI. The ring
-  size comes from the user command (`cmd.rq_ring_size`), so an order-7
-  request is normal for deep queues.
-- **5.5 Similar patterns:** there are no other `RETRY_MAYFAIL` users
-  under `drivers/infiniband/` in this tree.
+**Step 4.2:** Record: To: Srujana Challa, Bharat Bhushan (Marvell),
+Herbert Xu, David S. Miller, `linux-crypto`, `linux-kernel`. Cc:
+`gregkh@linuxfoundation.org`. The crypto maintainer applied it. No other
+review mail is in the thread.
 
-## Phase 6: This tree (v7.3.6)
+**Step 4.3:** No `Reported-by:` and no bug-tracker link. The report is
+the patch itself (code inspection), consistent with the author’s other
+tag-compare fixes.
 
-- **6.1 Code present?** Yes, the code is identical to the pre-image at
-  line 193.
-- **6.2 Backport difficulty:** applies cleanly. The only EFA change
-  since v7.3 is de7e6e39e305c (the admin race fix), which is unrelated.
-- **6.3 Related fixes already here?** None.
+**Step 4.4:** Record: Not a multi-patch series. The Aug 2026
+keembay/sa2ul commits are the same class of fix and are already in 7.3;
+this one was applied on 4 Sep 2026, after that batch, and missed v7.3
+(tagged 2026-10-18).
+
+**Step 4.5:** Record: No stable-list discussion found. A lore stable
+search returned 403. Nothing in the openwall thread says the patch was
+rejected for stable.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: `validate_hmac_cipher_null()` only. The include is
+file-scope.
+
+**Step 5.2:** Record: Sole caller is `otx2_cpt_aead_callback()`, and
+only when the CPT completion status is 0, `req_type ==
+OTX2_CPT_AEAD_ENC_DEC_NULL_REQ`, and the request is a decrypt. That
+callback is installed by `cpt_aead_enc_dec()`. Null decrypt entry points
+are `otx2_cpt_aead_null_decrypt()`, wired as `.decrypt` for:
+- `authenc(hmac(sha1),ecb(cipher_null))` (`cpt_hmac_sha1_ecb_null`)
+- `authenc(hmac(sha256),ecb(cipher_null))`
+- `authenc(hmac(sha384),ecb(cipher_null))`
+- `authenc(hmac(sha512),ecb(cipher_null))`
+
+Priority is 4001, so once the CPT VF probes and `cpt_register_algs()`
+runs, these names prefer this driver over generic `authenc`. Call
+context is the async completion path, then `crypto_request_complete()`.
+
+**Step 5.3:** Record: The function reads the request transform and DMA
+request context and compares the two HMAC buffers. On decrypt,
+`create_aead_null_output_list()` copies the received tag from the source
+scatterlist into `hmac_recv` and points the CPT output at `hmac_calc`.
+The hardware produces the tag; software decides accept or `-EBADMSG`.
+Non-null AEAD leaves that check to the hardware and does not use this
+function.
+
+**Step 5.4:** Record: Reachable from any crypto-API user of those four
+names after the OcteonTX2 CPT VF has registered them
+(`otx2_cpt_crypto_init()` from the VF probe). That includes in-kernel
+IPsec (ESP-NULL + HMAC) and `AF_ALG`. An unprivileged local `AF_ALG`
+user picks the key, so forging against that key is meaningless. The
+security-relevant oracle is verification under a key the attacker does
+not know, typically ESP-NULL on this offload. A remote sender can submit
+packets; whether the few-nanosecond `memcmp` gap is visible through CPT
+plus interrupt jitter is not demonstrated in the thread. The leak is
+still the one the generic stack already closed: `crypto/authenc.c` uses
+`crypto_memneq` for the same check, and this driver replaces that
+implementation at priority 4001.
+
+**Step 5.5:** Record: The same `memcmp` remains in
+`drivers/crypto/marvell/octeontx/otx_cptvf_algs.c` (OcteonTX v1,
+introduced by `10b4f09491bf` in 2020). No other `memcmp` of these HMAC
+fields exists in the OcteonTX2 driver.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: Local tree is v7.3.6 (`git describe HEAD`,
+`Makefile` `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`, tag date of
+v7.3 is 2026-10-18). The buggy `memcmp` is present at
+`otx2_cptvf_algs.c:93`. The bug has been in the driver since it gained
+these algorithms in 2021.
+
+**Step 6.2:** Record: Clean apply. The checked-out blob hash matches the
+patch index `8d9f394d6b50e`, and the surrounding lines match the hunk.
+`include/crypto/utils.h` provides `crypto_memneq()`.
+
+**Step 6.3:** Record: No earlier fix for this compare in this file. The
+generic `authenc` path is already constant-time; this hardware path is
+not.
 
 ## Phase 7: Subsystem
 
-- **7.1 Subsystem:** an RDMA hardware driver, criticality
-  PERIPHERAL/IMPORTANT. EFA is the standard fabric for AWS HPC and ML
-  instances, so its user base is large.
-- **7.2 Activity:** the subsystem is actively developed. This function
-  itself has been untouched since 2019.
+**Step 7.1:** Record: [drivers/crypto, Marvell OcteonTX2 CPT]
+[PERIPHERAL hardware, IMPORTANT for machines that offload IPsec to it].
+`CRYPTO_DEV_OCTEONTX2_CPT` depends on `ARCH_THUNDER2 || COMPILE_TEST`,
+`PCI_MSI`, `64BIT`, and `NET_VENDOR_MARVELL`. `COMPILE_TEST` only builds
+it; the algorithms register when a CPT device probes.
+
+**Step 7.2:** Record: The file is still actively maintained (engine-
+group rework and an authenc setkey fix are among the last 20 commits),
+but this compare has been stable since 2021.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected:** EFA users, meaning AWS instances running EFA
-  workloads.
-- **8.2 Trigger:** creating a deep RQ/CQ while memory is fragmented. Any
-  user with access to the RDMA device can trigger it, and it is reported
-  to happen in customer environments.
-- **8.3 Severity:** MEDIUM. QP/CQ creation fails with -ENOMEM even
-  though plenty of memory is free, which typically aborts the HPC/ML job
-  at startup. There is no crash, corruption or security impact.
-- **8.4 Benefit vs. risk:** the benefit is moderate (fewer spurious job
-  failures in production). The risk is very low: one flag, no OOM-killer
-  interaction, failure handling unchanged, and the worst case is extra
-  latency in a slow path.
+**Step 8.1:** Record: Driver-specific and config-specific. Users of
+OcteonTX2 CPT who decrypt with `authenc(hmac(sha*),ecb(cipher_null))`.
+That is the standard ESP-NULL integrity suite, and the driver registers
+it on purpose. Everyone else is unaffected.
+
+**Step 8.2:** Record: Trigger is a null-cipher AEAD decrypt whose CPT
+completion status is success. Common on hosts that use this offload for
+ESP-NULL; absent otherwise. A remote packet sender can hit the IPsec
+path. A local user can hit `AF_ALG` only with a key they chose. The
+timing window is real in the CPU compare, and small next to hardware
+completion latency. No public reproducer is attached to the patch.
+
+**Step 8.3:** Record: [authenticated-message forgery via a tag-prefix
+timing oracle] [HIGH]. Not a crash or a memory-corruption bug. If the
+oracle is usable, tag recovery is linear in the tag length (256 tries
+per byte) instead of exponential, and the recovered tag authenticates
+attacker-chosen plaintext. Failure result stays `-EBADMSG`.
+
+**Step 8.4:** Record: Benefit is high for those platforms because
+loading this driver currently replaces a constant-time generic verify
+with a short-circuit one. Risk is very low: same result, at most 64
+extra bytes of compare, no API or locking change. Benefit outweighs
+risk.
 
 ## Phase 9: Synthesis
 
-**Evidence for:**
-- Production failures reported by the driver maintainer.
-- A one-line change with no realistic regression path.
-- The code has been in every tree since v5.2.
-- It applies cleanly to this tree.
-- It is reachable from userspace on a widely deployed cloud driver.
+**Step 9.1:** For: real MAC-verify side channel; forgery is explained
+and is specific to unencrypted cipher-null; generic `authenc` already
+uses `crypto_memneq`; crypto maintainer applied the patch; same
+author/maintainer pattern is already in 7.3 for other drivers; bug
+present since 2021; patch matches this blob exactly; no functional
+behavior change.
 
-**Evidence against:**
-- The failure is graceful (-ENOMEM), not a crash or corruption.
-- Jason doubted that high-order allocations "just work" even with the
-  flag, so the improvement may be partial.
-- It was merged through for-next with no stable nomination.
+Against: no `Reported-by`, no measured exploit, and CPT completion
+jitter may hide a remote timing signal; only four algorithms on one
+vendor’s CPT; the v1 OcteonTX driver keeps the same bug. None of that
+makes this patch unsafe or unnecessary.
 
-**Unresolved:**
-- How much the flag actually lowers the failure rate. No numbers were
-  posted.
-- Whether anyone discussed it on the stable list (the lore search
-  returned nothing).
+Unresolved: lore.kernel.org fetches returned 403, so the lore copy of
+the thread was not read (openwall has the same messages). No proof the
+timing delta is observable over CPT latency. Upstream commit hash was
+not in this repository, so `b4 dig -c` was not run.
 
-**Stable rules checklist:**
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Boolean result matches `memcmp()
+   != 0`. Maintainer applied it. No separate `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Null-cipher decrypt on
+   this offload accepts or rejects the tag with a leaking compare. Users
+   of that offload lose the guarantee generic `authenc` already
+   provides.
+3. Important issue? PASS. Security: tag forgery on unencrypted
+   authenticated data. Severity HIGH, not a panic.
+4. Small and contained? PASS. One function, +4/−3, well under 100 lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Blob `8d9f394d6b50e` is the file in
+   v7.3.6, and `crypto_memneq()` is already exported.
 
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS: trivially correct, two Amazon
-reviewers, about two months in mainline/next |
-| 2 | Fixes a real bug | PASS: production QP-creation failures reported
-in the review thread |
-| 3 | Important issue | Borderline PASS: workload-breaking allocation
-failure, not a crash |
-| 4 | Small and contained | PASS: 1 line, 1 function |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS: clean apply on v7.3.6 |
+**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal security bugfix.
 
-**Exception category:** none strictly, though it behaves like a
-reliability quirk.
-
-**Decision:** a one-line, essentially risk-free change that cuts down
-real production QP/CQ creation failures in a widely used driver. The bug
-is present in this tree. The benefit is modest but real and the
-regression risk is close to zero, so it is a reasonable stable
-candidate.
+**Step 9.4:** Backport it to this 7.3.6 tree. The null-cipher HMAC check
+is the software substitute for what generic `authenc` does with
+`crypto_memneq`, it has been wrong since the driver was added, and the
+fix does not change success or failure results.
 
 ## Verification
 
-- [Phase 1] Read the upstream commit 7e4d9504904f6 in origin/master;
-  tags as listed above. No Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Diff: a single GFP flag added in `efa_zalloc_mapped()`. Read
-  the `__GFP_RETRY_MAYFAIL` documentation at
-  `include/linux/gfp_types.h:218`: no OOM killer, may still fail.
-- [Phase 3] `git blame -L 188,206`: all lines from 40909f664d2797
-  (2019-05). `git describe --contains 7e4d9504904f6` gives
-  next-20261009~114^2~15.
-- [Phase 3] `git log origin/master -- drivers/infiniband/hw/efa/`: no
-  prerequisite touches this function. MAINTAINERS lists Margolin as `M:`
-  for EFA.
-- [Phase 4] `b4 dig -a`: one revision only (v1 2026-09-17). `b4 dig -m`:
-  read all six messages, with Leon's question, Jason's skepticism,
-  Margolin's order-7 production report and Jason's "Applied to for-
-  next".
-- [Phase 4] The `lei q` searches of lore/all for the subject returned no
-  results, so stable-list discussion is UNVERIFIED.
-- [Phase 5] Callers: `efa_create_qp()` (line 769) and
-  `efa_create_user_cq()` (line 1210), wired as `.create_qp` and
-  `.create_user_cq` in `efa_main.c`. The RQ size comes from the user
-  command.
-- [Phase 6] `git describe HEAD` = v7.3.6. Line 193 matches the pre-
-  image, and `git apply --check` of the upstream patch succeeds.
-- [Phase 6] `git log v7.3..HEAD -- drivers/infiniband/hw/efa/`: only
-  de7e6e39e305c, unrelated.
-- UNVERIFIED: the actual improvement in allocation success rate; no data
-  was posted.
-- UNVERIFIED: no compile test was run. A clean apply plus an existing
-  GFP flag makes a build issue very unlikely.
+- [Phase 1] Parsed subject and body: timing leak in
+  `validate_hmac_cipher_null()`, forgery because cipher-null leaves the
+  payload unencrypted. Tags: two Sign-offs plus `Assisted-by:
+  gregkh_clanker_t1000`. No `Fixes:`, `Reported-by:`, `Cc: stable`, or
+  `Link:`.
+- [Phase 2] Diff matches the tree: `memcmp` at `otx2_cptvf_algs.c:93-95`
+  becomes `crypto_memneq`; include `crypto/utils.h`. `crypto_memneq()`
+  returns 1 if unequal (`include/crypto/utils.h`). `__crypto_memneq()`
+  does not early-exit (`lib/crypto/memneq.c`). HMAC buffers are 64 bytes
+  (`otx2_cptvf_algs.h:110-111`). `crypto_aead_setauthsize()` rejects
+  `authsize > maxauthsize` (`crypto/aead.c:69-70`).
+- [Phase 3] `git blame -L 84,99`: `memcmp` from `6f03f0e8b6c8`
+  (2021-01-22). `git merge-base --is-ancestor` confirms that commit and
+  `d887dec105cd` are in `HEAD`. `git log --grep=crypto_memneq --
+  drivers/crypto/marvell/octeontx2/` is empty. Same author’s
+  sa2ul/keembay commits `7064af16d2b41`, `353b3a85136f2`,
+  `ff2ac77a034e0` are in this tree. Identical `memcmp` still in
+  `drivers/crypto/marvell/octeontx/otx_cptvf_algs.c:108`.
+- [Phase 3] Generic compare already constant-time:
+  `crypto/authenc.c:246`.
+- [Phase 4] Openwall: patch `<aoCdBZ-kLQ0rciFi@david.gall>` (15 Aug
+  2026); Herbert Xu “Patch applied” (4 Sep 2026). Single version, no
+  NAK. Recipients include Marvell authors, Herbert Xu, David Miller,
+  linux-crypto; Cc gregkh. lore.kernel.org fetch: 403. No stable-list
+  thread found.
+- [Phase 5] Call chain from the file: `otx2_cpt_aead_null_decrypt` →
+  `cpt_aead_enc_dec(NULL_REQ, decrypt)` → callback →
+  `validate_hmac_cipher_null`. Algorithms registered in
+  `cpt_register_algs()` at priority 4001, from VF probe via
+  `otx2_cpt_crypto_init()`. Received tag copied in
+  `create_aead_null_output_list()`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`; v7.3
+  tagged 2026-10-18. File blob
+  `8d9f394d6b50ea0680653ff44423adb249672625` matches the patch index.
+  Kconfig: `CRYPTO_DEV_OCTEONTX2_CPT`.
+- [Phase 8] Failure mode is tag forgery on plaintext, not an oops.
+  Timing exploitability across CPT latency is UNVERIFIED (no reproducer
+  in the thread). That uncertainty does not change the result: the fix
+  is the same primitive the generic path already requires, and it cannot
+  change accept/reject behavior.
+- UNVERIFIED: upstream git SHA (commit is not in this clone).
+  UNVERIFIED: a measured end-to-end timing exploit. UNVERIFIED:
+  lore.kernel.org HTML (403); openwall was used instead.
 
 **YES**
 
- drivers/infiniband/hw/efa/efa_verbs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/infiniband/hw/efa/efa_verbs.c b/drivers/infiniband/hw/efa/efa_verbs.c
-index 2d28d68efe776..0b0396e190f22 100644
---- a/drivers/infiniband/hw/efa/efa_verbs.c
-+++ b/drivers/infiniband/hw/efa/efa_verbs.c
-@@ -190,7 +190,7 @@ static void *efa_zalloc_mapped(struct efa_dev *dev, dma_addr_t *dma_addr,
- {
- 	void *addr;
+diff --git a/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c b/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
+index 8d9f394d6b50e..3ccf17d031c68 100644
+--- a/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
++++ b/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
+@@ -11,6 +11,7 @@
+ #include <crypto/xts.h>
+ #include <crypto/gcm.h>
+ #include <crypto/scatterwalk.h>
++#include <crypto/utils.h>
+ #include <linux/sort.h>
+ #include <linux/module.h>
+ #include "otx2_cptvf.h"
+@@ -90,9 +91,9 @@ static inline int validate_hmac_cipher_null(struct otx2_cpt_req_info *cpt_req)
+ 	req = container_of(cpt_req->areq, struct aead_request, base);
+ 	tfm = crypto_aead_reqtfm(req);
+ 	rctx = aead_request_ctx_dma(req);
+-	if (memcmp(rctx->fctx.hmac.s.hmac_calc,
+-		   rctx->fctx.hmac.s.hmac_recv,
+-		   crypto_aead_authsize(tfm)) != 0)
++	if (crypto_memneq(rctx->fctx.hmac.s.hmac_calc,
++			  rctx->fctx.hmac.s.hmac_recv,
++			  crypto_aead_authsize(tfm)))
+ 		return -EBADMSG;
  
--	addr = alloc_pages_exact(size, GFP_KERNEL | __GFP_ZERO);
-+	addr = alloc_pages_exact(size, GFP_KERNEL | __GFP_ZERO | __GFP_RETRY_MAYFAIL);
- 	if (!addr)
- 		return NULL;
- 
+ 	return 0;
 -- 
 2.53.0
 
