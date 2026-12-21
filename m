@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874537;
-	b=Aqf5REf9gKWbw7X+K1LGUxRMiaPm/9k5thmep2HzjeMemoDZrKIi0i5MAGLFdFo7rvgN
-	 /FD/DnfyYYC1svx0aoMD0P+E+CKSCUJVaO/pr+HDxX29U/IDOc6xkCMM55PHdOFhwT7af
-	 ODPbdXbttHULEuv8ojcR8vJUnId0YeCA2b5l3zLDMtJzhd5uQcFmf8YMlTBgH00/kTyNr
-	 Z3I0IivM1YhDcEkzWLkRGm/LeNx6xT3MHNt51OE34cjcmdmcEdakWUelj2rzHLbl5ukHt
-	 Ul96IU6aY9ctp8tnCbCF+GNyRSRyj22w9uWI17lZDAqUephm+57TIxR4idunW+7a+XA==
+	t=1797874544;
+	b=Ypzi4OUdnQfWgvIuih0vEIZKPBTx/uEVx7NvDQq3Btr5PjkQZeEXd0Es7FDtL2SlAcQN
+	 BM84h0iyc4lqOM4l2YhW4+16zTvcCkLgBXyegQpd63MxDE3sRyxjEJmg+zrwULu4Q08BC
+	 KuDz3qRsuuK3tHLFSB3RsC5zyKPBqhLk6Yv6IILm9kK89zeE8P/dDHwzCSn4IIyDTYl9M
+	 YML/M3FZ3PPmglJsz1I42NQSOitASoNcLijhSyFqSXbFQQJucXixVTa5hy5hkNYiAXLGZ
+	 tS6XCa2HVuGPGJ3yRabqtIeJKQ203FlLVEbth6Wx5lpPFdzN1V65t36feqdS8AQ6yFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874544;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=m29i8KYvE19KuOQzNtalgEwW8F7YpcW2aOot0Xy1oiY=;
-	b=w0igtYqlrEaq9fvtw466ivF5NcvYoKq3vC8kpUYHONxWYn6IO1F+2AyybQ1o1Z1W5zZU
-	 HA1Qyadrrij8S2bymNjRVo6LjUUkMrM0sX+6gLOhDvAzX1n42juMfhKHGBG6OmKakKgD9
-	 A4ecp69eMh2Nxa7DdAcHS/RfrQB1jlaTYeF3zOaQdaOMHZYdetPkQ2CsOSu56kknfBODH
-	 L+SvJIHJ+PMkI1ssGi8X3gAdHPFG5bduF8yUf5ccl1rzPySchGV9rDOnLtGeSAuJslqfU
-	 brzEqcsj4Jk0PnV8WvBJADMX7FyxWKapIb3ea45p2DjaYxLvgGGQMCcfao1rLE0vL2w==
+	bh=DBhwGg2L2LWbFAvgQMIF6phce3iJVk9DZ3PhYoYDAqQ=;
+	b=bsK++WKChKPJlF0FEReC3gLC+8CpbZzAWHwhpGryCAurlToQIi20ZLz7WGz4aOhdkMm1
+	 J/1dYE+MPK+r1gY/DmLmMe0pDpTQGS9HTZon/gHmY2kCzxBQjKygTJxDIlDngnOj7vZlN
+	 LTZnVi/v0zhtD2q8jR09zVjz2yFffMGO5aP1KXBDSuKZe6VYZEbaBUmTHK8hXWYZWsvt7
+	 enBetYbBfP3qC2A16iVi7UGpRCCG/wnzQnT0jVUuO60WDHRWD0v4qFqjjEjjOB4UKxRYt
+	 pSKo3CERD2cw06VgKIHaECSRYfciFDglU5CS29JtvuuV7lScptFw+bA3RWqahFLRAYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFkz0uF3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8R8hvD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4EE61273C2;
-	Mon, 21 Dec 2026 17:35:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A88F61273EB;
+	Mon, 21 Dec 2026 17:35:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFkz0uF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C5C1F000E8;
-	Mon, 21 Dec 2026 17:35:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz8R8hvD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0759F1F000D9;
+	Mon, 21 Dec 2026 17:35:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874537;
-	bh=m29i8KYvE19KuOQzNtalgEwW8F7YpcW2aOot0Xy1oiY=;
+	s=k20260515; t=1797874544;
+	bh=DBhwGg2L2LWbFAvgQMIF6phce3iJVk9DZ3PhYoYDAqQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lFkz0uF3u80g74rylf7vuaUId2C+4SM1mIGJFeOXzU8YdAhzzYzpKjwoGF2ZhFJdp
-	 0M9xkEiw1Qfi5dctCBTrGUAl+CmoKxyYtfVZwm83VhUVgk6oukAmeXpgR3pxjD0mzc
-	 N5HQcHf6Pi8ilWzd1aiTqRG7n2a4Hjvd9aSoLIH/iOyQwtfV7ALfNm2mVq/17n7JbR
-	 uV7qNeB3U5MjXAi/SUgdoQmNQj2LufQivWb3aipTyjP8EAO675+KgtaygAn+55NK+I
-	 JNBE9jGXQbYZdLsL5UUMyH6J6TDjtM9YyLAzuQpBsx4jmaudlcTppf+jwRsP1uHSb7
-	 FXp5VujCCGuXw==
+	b=Bz8R8hvDIEyw/wJtn5bMwa4EnpKnPxgI/GnvyNrzwSzOmEQw/lVctbNrtgNl4QTVy
+	 IYTnSWFw9YiL9Tn/gST9CUbQzRwAY5fpninru/ry31J/Rm9VHH0tj4cwZIWAKp3gBO
+	 CGXCZs2q3pd8ruRFKFpFLcdn45MEMhxZs2Wvjqrp19ymHAmvZuh7r8kjVs6yPUtsxk
+	 9HvFfYAGY38e8nKx1eKYO/OwwX/MxjI2oIJiLegY2L/zdmwZERfyblsVD7ZDkIThd1
+	 qxLU7a2Hq/RT6+CnUDYQrpf9OorWZEkO0n0GAbBo19ZI1pEjelMIHGjKvIc4XQ/3tL
+	 M6GncZIt64LDA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ziyang Huang <hzyitc@outlook.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: zhang jiao <zhangjiao2@cmss.chinamobile.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-spi@vger.kernel.org,
+	jasowang@redhat.com,
+	virtualization@lists.linux-foundation.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] spi: spi-qpic-snand: reject when no enough OOB space
-Date: Mon, 21 Dec 2026 12:00:39 -0500
-Message-ID: <20261221171316.1184659-724-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] virtio_ring: Initialize id field in packed indirect descriptors
+Date: Mon, 21 Dec 2026 12:00:42 -0500
+Message-ID: <20261221171316.1184659-727-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,342 +70,327 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ziyang Huang <hzyitc@outlook.com>
+From: zhang jiao <zhangjiao2@cmss.chinamobile.com>
 
-[ Upstream commit 2a252105e03411e9a5fed78ad4a99e3b6dc98afd ]
+[ Upstream commit 92368f4fb8ff40b87faa4acf1775720ffaf5749d ]
 
-Print a clear error when the flash doesn't have enough space, instand of
-return -EBADMSG silently in read or write functions.
+The virtqueue_add_indirect_packed() function fills an indirect
+descriptor table with addr, len, and flags for each entry, but does
+not initialize the id field of struct vring_packed_desc. The table is
+allocated via kmalloc() (not kzalloc) and then DMA-mapped with
+DMA_TO_DEVICE, making the uninitialized 2-byte id field of each
+descriptor readable by the device.
 
-ECC4 requires 64B OOB space.
-ECC8 requires 80B OOB space.
+This leaks kernel heap memory to the device for every packed indirect
+descriptor entry. A malicious or compromised device could extract heap
+contents by reading the id fields from the DMA-mapped indirect
+descriptor tables. This affects all virtio devices that use packed
+virtqueues with indirect descriptors, which is the common configuration
+for modern virtio devices.
 
-Signed-off-by: Ziyang Huang <hzyitc@outlook.com>
-Link: https://patch.msgid.link/SEYPR01MB5882463D860A9670617D5834C9A72@SEYPR01MB5882.apcprd01.prod.exchangelabs.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Fix this by explicitly initializing desc[i].id to zero in the
+descriptor filling loop. The id field is unused in indirect descriptor
+table entries per the virtio specification (only the head descriptor in
+the main ring uses id for buffer identification), so setting it to zero
+is semantically correct.
+
+This matches the split ring path where all four fields of struct
+vring_desc (addr, len, flags, next) are explicitly written in
+virtqueue_add_desc_split().
+
+Signed-off-by: zhang jiao <zhangjiao2@cmss.chinamobile.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261029072511.851-1-zhangjiao2@cmss.chinamobile.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2a252105e034` to the checked-out Linux v7.3.6 tree.** The
-QPIC SPI-NAND driver accepts ECC layouts that exceed the flash page’s
-physical capacity. The local chip table contains a concrete example: the
-Macronix MX35LF2GE4AD has 2,048 data bytes and 64 out-of-band (OOB)
-bytes, but its 8-bit ECC requirement produces a QPIC layout needing 80
-OOB bytes. The patch rejects that configuration before MTD registration.
-It applies cleanly, compiles, and passed twelve host-side geometry
-tests. [Chip definition](/home/sasha/linux-
-cve/drivers/mtd/nand/spi/macronix.c:204) · [Local ECC
-initializer](/home/sasha/linux-cve/drivers/spi/spi-qpic-snand.c:256)
+**Backport `92368f4fb8ff` to the checked-out v7.3.6 tree.** The local
+driver can expose two bytes of kernel heap data per packed indirect
+descriptor. The patch initializes those bytes before the device can read
+the table. It applies cleanly, the patched driver object builds, and a
+focused test passed for every entry in a mixed input/output table.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `spi: spi-qpic-snand`. Action verb `reject`. The
-intent is to diagnose insufficient OOB space during ECC initialization.
-|
-| 1.2 | The complete trailers are `Signed-off-by: Ziyang Huang
-<hzyitc@outlook.com>`, the `Link:` to the v2 submission, and `Signed-
-off-by: Mark Brown <broonie@kernel.org>`. There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
-[Original Link trailer](https://patch.msgid.link/SEYPR01MB5882463D860A96
-70617D5834C9A72@SEYPR01MB5882.apcprd01.prod.exchangelabs.com) |
-| 1.3 | The author reports late `-EBADMSG` failures on reads or writes.
-The body gives 64-byte and 80-byte OOB requirements, without naming a
-page size, affected release, device, or reproducer. The code confirms
-those figures for 2 KiB pages and confirms the error on ECC reads. The
-write-side errno remains unverified. |
-| 1.4 | The subject describes a correctness fix. The diagnostic is only
-part of it: the new branch stops the driver from publishing an
-impossible layout. |
+| 1.1 Subject | `virtio_ring` is the subsystem. The action is
+*Initialize*. The commit initializes the ID field in each packed
+indirect descriptor. |
+| 1.2 Tags | `Signed-off-by: zhang jiao
+<zhangjiao2@cmss.chinamobile.com>`, `Signed-off-by: Michael S. Tsirkin
+<mst@redhat.com>`, and `Message-ID:
+<20261029072511.851-1-zhangjiao2@cmss.chinamobile.com>`. There are no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
+or stable `Cc` trailers. |
+| 1.3 Body | The author describes an information disclosure. The driver
+allocates an indirect table with `kmalloc()`, writes three of the four
+descriptor fields, and makes the full table readable by the device. The
+message gives no affected release, observed incident, or sanitizer
+trace. Its claim about how common this configuration is remains
+unverified. |
+| 1.4 Hidden fix | The subject sounds like routine initialization, but
+the omitted field crosses the kernel-to-device boundary. That makes this
+a confidentiality fix. |
 
 ### Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `drivers/spi/spi-qpic-snand.c`, one hunk, **9
-additions and 0 deletions**. Only `qcom_spi_ecc_init_ctx_pipelined()`
-changes. |
-| 2.2 | Previously, initialization calculated the codeword size and
-immediately installed the OOB layout. The new branch compares `cw_size *
-cwperpage` with `writesize + oobsize`. If the required size is larger,
-it logs both sizes and returns `-EINVAL` through `err_free_ecc_cfg`,
-before installing the layout or replacing the BAM transaction. Equality
-passes. |
-| 2.3 | This fixes missing geometry validation. Each 512-byte data step
-occupies `516 + 7 + 4 + 1 = 528` bytes with ECC4, or `516 + 13 + 2 + 1 =
-532` with ECC8. The OOB cost is therefore **16 or 20 bytes per step**.
-On a 2 KiB/64-byte chip with ECC8, the existing layout callback also
-calculates an ECC region starting at offset 65 and subtracts that offset
-from 64 into an unsigned length. The layout is demonstrably invalid
-before considering any hardware error. [ECC geometry](/home/sasha/linux-
-cve/drivers/spi/spi-qpic-snand.c:306) · [OOB region
-calculation](/home/sasha/linux-cve/drivers/spi/spi-qpic-snand.c:211) |
-| 2.4 | The comparison uses the driver’s existing codeword calculation
-and scales with page size. The local error label frees the OOB buffer
-and ECC allocation. Although `nand->ecc.ctx.priv` was assigned earlier,
-the SPI-NAND failure path skips the ECC cleanup callback, so it does not
-free that allocation twice. [Driver unwind](/home/sasha/linux-
-cve/drivers/spi/spi-qpic-snand.c:419) · [Probe
-unwind](/home/sasha/linux-cve/drivers/mtd/nand/spi/core.c:1970) |
+| 2.1 Inventory | One file, `drivers/virtio/virtio_ring.c`. One hunk in
+`virtqueue_add_indirect_packed()`, with five additions and zero
+deletions. Four lines are a comment. |
+| 2.2 Before and after | On the normal submission path, the loop wrote
+`flags`, `addr`, and `len` for each scatterlist entry. The patch adds
+`desc[i].id = 0` in that same loop, before `vring_map_single()` exposes
+the table. This covers both device-readable and device-writable payload
+entries because the descriptor table itself is device-readable in both
+cases. |
+| 2.3 Mechanism | `id` is `__le16`. The driver publishes `total_sg *
+sizeof(struct vring_packed_desc)` bytes, which includes every ID.
+Without guaranteed allocation zeroing, those two bytes per entry can
+retain prior heap contents. |
+| 2.4 Quality | Zero is valid on either endianness. The Virtio
+specification reserves Buffer ID inside the indirect table and directs
+the device to ignore it. The driver separately writes the meaningful ID
+into the main-ring descriptor. The fix adds one store per entry and
+changes no layout, locking, error handling, or completion logic. [Virtio
+1.3, §2.8.7](https://docs.oasis-
+open.org/virtio/virtio/v1.3/virtio-v1.3.html) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame and the introducing diff trace the unchecked calculation
-and layout installation to `7304d1909080`, which added the driver.
-Ancestry checks place it in v6.15-rc1 and v6.15, after v6.14, and
-confirm it is an ancestor of local `HEAD`. `913bf8d50cbd` subsequently
-added ECC8. |
-| 3.2 | There is no `Fixes:` target to follow. The introducing commit
-was identified independently by blame and inspection. |
-| 3.3 | Relevant local changes include `65cb56d49f6e` for ECC property
-validation, `5504e50ffbcf` for OOB buffer cleanup, and `ed4b52b24c55`
-for automatic strength upgrades. None checks whether the final codewords
-fit the page. |
-| 3.4 | The path-limited author search found this candidate in Ziyang
-Huang’s SPI history through the candidate commit and no earlier SPI
-commit by that author in local `HEAD`. `MAINTAINERS` lists Mark Brown as
-SPI maintainer. [SPI maintainership](/home/sasha/linux-
-cve/MAINTAINERS:25838) |
-| 3.5 | The calculation, fields, and cleanup label used by the hunk all
-exist locally. The neighboring upstream read-helper refactor is outside
-the changed function. No prerequisite backport was identified. |
+| 3.1 Origin | Blame and the original diff identify `1ce9e6055fa0`,
+“virtio_ring: introduce packed ring support.” Its original allocator
+used `kmalloc_array()` and its fill loop already omitted `id`. Ancestry
+checks place the introduction in v5.0-rc1, after v4.20, and confirm it
+is an ancestor of local `HEAD`. |
+| 3.2 `Fixes` target | No `Fixes` trailer to follow. The introducing
+commit was independently verified from its code. |
+| 3.3 File history | `aaa789843a93` added private metadata for indirect
+buffers. `f6a15d854986` added in-order support. `75d276e5bb68` fixed
+stale flags after a failed packed add. The local successful indirect
+path still omits the ID. |
+| 3.4 Author | The path-limited history also shows zhang jiao’s
+`302b49daf0c7` in `virtio_balloon`. The author is a prior contributor.
+Michael S. Tsirkin, the committer and second signatory, is listed as a
+Virtio core maintainer. |
+| 3.5 Dependencies | The patch uses an existing field in an existing
+loop. Function-name history also found an earlier allocation cleanup,
+`df0bfe7501e9`, which fixes an error-path leak. The candidate applies
+and compiles independently. |
 
 ### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched v2 by patch ID. `b4 dig -a` found v1 on August
-16 and v2 on August 17, 2026. V2 dropped an unrelated end-of-file blank-
-line deletion. The guard itself was identical. Mark Brown’s reply
-records upstream application. Neither retrieved thread contains a NAK,
-technical objection, or stable nomination. [v1
-submission](https://lists.openwall.net/linux-kernel/2026/08/16/354) ·
-[v2 discussion](https://lore-kernel.gnuweeb.org/linux-spi/SEYPR01MB58824
-63D860A9670617D5834C9A72%40SEYPR01MB5882.apcprd01.prod.exchangelabs.com/
-T/) |
-| 4.2 | `b4 dig -w` listed the author, driver author
-`quic_mdalam@quicinc.com`, contributor `j4g8y7@gmail.com`, Mark Brown,
-`linux-spi`, and `linux-kernel`. Brown’s reply confirms maintainer
-involvement. The thread contains no independent test report. |
-| 4.3 | The `Link:` leads to the patch submission. I found the author’s
-I/O failure description, but no separate device report, hardware test
-log, or affected-user count. |
-| 4.4 | Brown identifies this as a one-patch submission. Huang
-separately proposed changing the **default ECC selection**. That
-proposal edits how strength is chosen. The candidate validates the
-strength already chosen and works independently. [Separate default-
-selection proposal](https://lists.openwall.net/linux-
-kernel/2026/08/16/360) |
-| 4.5 | Direct lore search requests returned HTTP 403. The stable
-archive mirror returned no exact-subject match. A broader driver-and-
-errno search returned release and review summaries. I found no stable-
-specific technical objection or nomination for this guard. [Stable
-archive subject search](https://lore-
-kernel.gnuweeb.org/stable/?q=s%3A%22reject+when+no+enough+OOB+space%22)
-|
+| 4.1 Submission | `b4 dig` matched the patch ID. Its revision search
+found one unnumbered v1. The thread contains the submission and one
+reply from Tsirkin, who asked the author to use the proper list in
+future. His reply raised no technical objection and made no testing
+claim or stable nomination. [Submission](https://lore.kernel.org/all/202
+61029072511.851-1-zhangjiao2@cmss.chinamobile.com/) · [Maintainer
+reply](https://lore.kernel.org/all/20261102124927-mutt-send-email-
+mst@kernel.org/) |
+| 4.2 Recipients | The original recipients included Virtio maintainers
+Eugenio Pérez, Michael S. Tsirkin, and Jason Wang, plus listed reviewer
+Xuan Zhuo, Alexander Graf, `linux-kernel`, and `trivial`. The listed
+Virtio mailing list, `virtualization@lists.linux.dev`, was absent.
+Receipt does not establish review. |
+| 4.3 Bug report | There is no linked or tagged external report. A lore
+search for the function and “uninitialized” returned the submission and
+reply. The number of users who experienced a disclosure is unknown. |
+| 4.4 Series | The matching submission is a single patch. `b4` found no
+companion patch or later revision. |
+| 4.5 Stable discussion | Date-bounded searches by subject and bug
+description found no stable-specific discussion. The direct stable
+archive returned HTTP 403. The equivalent stable-filtered `b4` searches
+returned no matches, while their unfiltered controls found the original
+thread. This establishes only what those searches found. |
 
 ### Phase 5 — Call paths and reachability
 
 | Step | Record: |
 |---|---|
-| 5.1 | The sole modified function is
-`qcom_spi_ecc_init_ctx_pipelined()`. It is registered as the QPIC on-
-host ECC engine’s `.init_ctx` callback. [Callback
-table](/home/sasha/linux-cve/drivers/spi/spi-qpic-snand.c:490) |
-| 5.2 | The caller chain is `spinand_probe()` → `spinand_init()` →
-`nanddev_ecc_engine_init()` → `nanddev_find_ecc_configuration()` →
-`nand_ecc_init_ctx()` → QPIC `.init_ctx`. It runs during flash probe.
-[SPI-NAND probe](/home/sasha/linux-cve/drivers/mtd/nand/spi/core.c:2071)
-· [NAND configuration](/home/sasha/linux-
-cve/drivers/mtd/nand/core.c:406) · [Callback
-dispatch](/home/sasha/linux-cve/drivers/mtd/nand/ecc.c:112) |
-| 5.3 | The initializer allocates the ECC context and OOB buffer. A
-fitting geometry proceeds to `mtd_set_ooblayout()` and BAM transaction
-setup. Rejection invokes `dev_err()` and the existing allocation
-cleanup. |
-| 5.4 | An initialization error propagates out of `spinand_probe()`
-before `mtd_device_register()`. On the old I/O path, regular MTD reads
-reach `spinand_read_page()`, and QPIC read completion returns `-EBADMSG`
-for a recorded uncorrectable ECC failure. The same completion function
-immediately returns zero for writes and raw requests. [MTD
-registration](/home/sasha/linux-cve/drivers/mtd/nand/spi/core.c:2075) ·
-[QPIC completion](/home/sasha/linux-cve/drivers/spi/spi-qpic-
-snand.c:470) |
-| 5.5 | The sibling Qualcomm raw-NAND driver already gives
-`nand_ecc_choose_conf()` an explicit per-page OOB budget and rejects an
-invalid selection. [Raw-NAND attach](/home/sasha/linux-
-cve/drivers/mtd/nand/raw/qcom_nandc.c:1390) |
+| 5.1 Modified function | `virtqueue_add_indirect_packed()` is the sole
+modified function. |
+| 5.2 Callers | Both `virtqueue_add_packed()` and
+`virtqueue_add_packed_in_order()` call it during buffer submission. Both
+use `virtqueue_use_indirect()` to select the path. |
+| 5.3 Callees | `alloc_indirect_packed()` allocates the table.
+`vring_map_one_sg()` handles each payload segment. `vring_map_single()`
+exposes the descriptor table using a DMA mapping or the physical-address
+path. The driver then writes its address and length into the ring and
+publishes the head flags after `virtio_wmb()`. |
+| 5.4 Reachability | A concrete path is virtio-blk request dispatch →
+`virtio_queue_rq()` → `virtblk_add_req()` → `virtqueue_add_sgs()` →
+packed `.add` → the affected helper. `virtblk_add_req()` supplies both a
+request header and a status entry. Ordinary permitted guest I/O can
+therefore cause a qualifying submission. The device is the recipient of
+the exposed bytes. [virtio-blk submission](/home/sasha/linux-
+cve/drivers/block/virtio_blk.c:139) |
+| 5.5 Siblings | Both direct packed submission paths explicitly write
+their IDs. The split helper explicitly writes its fourth field, `next`.
+The omission is specific to the packed indirect builder among those
+paths. |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-Makefile agrees. The unchecked transition from geometry calculation to
-layout installation is present. [Local source](/home/sasha/linux-
-cve/drivers/spi/spi-qpic-snand.c:343) |
-| 6.2 | `git apply --check --verbose` succeeded with a one-line offset.
-An independent application to a temporary copy succeeded with zero fuzz.
-The patched driver compiled to an object containing both the callback
-and the new diagnostic. No backport edits were needed. |
-| 6.3 | Source inspection and path-limited history found no equivalent
-guard. In particular, the local rule that upgrades ECC to 8 bits when
-OOB is at least 128 bytes does not account for page size. A 4 KiB page
-needs **160** OOB bytes at ECC8. [Local strength
-selection](/home/sasha/linux-cve/drivers/spi/spi-qpic-snand.c:285) |
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138`. The Makefile agrees. The local allocation, missing field
+write, and full-table mapping are present. [Allocator and fill
+loop](/home/sasha/linux-cve/drivers/virtio/virtio_ring.c:1501) |
+| 6.2 Application | `git apply --check --verbose` succeeded with a four-
+line offset. The full-context hunk also passed. The patch applied to a
+temporary copy of the local source without editing the hunk, and the
+patched `virtio_ring.o` built. |
+| 6.3 Equivalent fixes | Direct inspection rules out an equivalent local
+fix. The allocator does not request zeroing itself, and the loop still
+publishes the table without writing `id`. Related unmap and stale-flag
+fixes address different defects. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** in deployment scope. This is the Qualcomm QPIC
-SPI-NAND controller’s pipelined ECC path, gated by
-`CONFIG_SPI_QPIC_SNAND`. The IPQ9574 reference-board firmware explicitly
-selects this engine. [Kconfig](/home/sasha/linux-
-cve/drivers/spi/Kconfig:991) · [Board configuration](/home/sasha/linux-
-cve/arch/arm64/boot/dts/qcom/ipq9574-rdp-common.dtsi:249) |
-| 7.2 | The subsystem and driver are active. The last twenty local SPI
-commits include QPIC fixes for bad-block-marker handling, read-location
-registers, and the controller version flag. |
+| 7.1 Criticality | **IMPORTANT.** This is shared Virtio queue code. Its
+impact spans drivers using the affected queue configuration, including
+virtio-blk. [Virtio core maintainers and scope](/home/sasha/linux-
+cve/MAINTAINERS:28889) |
+| 7.2 Activity | The latest 20 local `drivers/virtio/` commits include
+fixes to reset, callback synchronization, interrupt handling, and
+packed-ring submission. The subsystem is active. The introducing diff
+independently establishes the age of this defect. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected users are those whose SPI-NAND flash uses QPIC host ECC
-with an oversized selected layout. In addition to the 2 KiB Macronix
-example, the local MX35LF4GE4AD entry specifies a 4 KiB page, 128 OOB
-bytes, and ECC8 per 512 bytes. Both are concrete chip geometries.
-Deployment of either on a particular QPIC board remains unverified.
-[Macronix entries](/home/sasha/linux-
-cve/drivers/mtd/nand/spi/macronix.c:204) |
-| 8.2 | The check is deterministic on each affected probe. Its inputs
-come from detected flash geometry, chip ECC requirements, firmware
-settings, and the driver’s strength-selection rule. Ordinary
-unprivileged MTD I/O does not select these probe-time inputs. Fleet
-prevalence is unknown. |
-| 8.3 | **HIGH for the affected flash device.** The old driver can
-publish an invalid OOB layout and report uncorrectable ECC on reads. I
-found no evidence establishing a kernel crash, persistent data
-corruption, or security impact from this issue. |
-| 8.4 | **High benefit for affected devices, low backport risk.** Exact-
-fit and larger layouts pass. The operational trade-off is that a
-rejected flash device is unavailable through MTD, including for raw
-access. A 4 KiB/128-byte device also fails if the existing driver
-upgrades a requested ECC4 configuration to ECC8. One pre-existing
-teardown concern applies to rejected probes: on-host lookup takes a
-device reference, while the generic put checks `ctx.conf.engine_type`,
-which QPIC does not set. The driver does free both of its own
-allocations. [Engine reference acquisition](/home/sasha/linux-
-cve/drivers/mtd/nand/ecc.c:696) · [Generic release
-condition](/home/sasha/linux-cve/drivers/mtd/nand/core.c:386) |
+| 8.1 Population | Systems using packed virtqueues with indirect
+descriptors enabled for that queue. The local code also requires queue
+creation without a per-buffer context. |
+| 8.2 Trigger | The local predicate requires more than one scatterlist
+entry and a free ring slot. Successful table allocation and mapping then
+reach publication. No race or error path is required. An unprivileged
+guest process with ordinary I/O access can cause submission; direct
+disclosure to that process was not established. [Selection
+predicate](/home/sasha/linux-cve/drivers/virtio/virtio_ring.c:346) |
+| 8.3 Severity | **CRITICAL under the requested information-disclosure
+rubric.** A device can receive two stale kernel heap bytes per entry
+when the allocation contains prior data. The code establishes the
+exposure. The sensitivity of any particular bytes and any observed
+exploitation remain unverified. |
+| 8.4 Trade-off | **High benefit, very low regression risk.** The store
+closes a repeatable disclosure at the point the driver constructs the
+table. It writes a protocol-reserved field and preserves the main-ring
+ID used for completion. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The affirmative evidence is the invalid layout
-demonstrated from local code and chip definitions, the verified ECC
-read-error path, and a nine-line guard that applies and builds cleanly.
-The costs are loss of raw access on rejected devices and use of the
-existing probe unwind. Physical QPIC behavior, write-side `-EBADMSG`,
-and deployment frequency remain unverified. The decision rests on the
-demonstrated geometry error.
+**9.1 Record:** The evidence for backporting is the locally present
+disclosure, a normal I/O path, a specification-compatible fix, clean
+application, and successful focused testing. The limits are the absence
+of a live-device test, an independent incident report, and deployment
+counts. The technical decision does not depend on those counts or on an
+assumption that every allocation contains sensitive data.
 
-**9.2 Record:** The six requested stable criteria give the following
-results. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8)
+**9.2 Record:** The six checks against the [local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) are:
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Exact size comparison,
-successful object build, and twelve host-side tests of the patched
-initialization logic. Hardware testing remains unverified. |
-| Fixes a real bug affecting users | PASS | Real chip definitions select
-layouts larger than the available page. The old code can advertise an
-invalid ECC region. |
-| Important issue | PASS | ECC reliability and availability of the
-affected storage device. |
-| Small and contained | PASS | Nine added lines in one driver
-initialization function. |
-| No new feature or API | PASS | Validates an existing configuration
-using an existing error path. |
-| Applies to the local tree | PASS | Clean application to v7.3.6 with no
-prerequisite or adjustment. |
+| Obviously correct and tested | **PASS** | The specification reserves
+the field. The patched object built, and four synthetic cases exercised
+the actual patched fill loop. |
+| Fixes a real bug | **PASS** | The local driver includes the unwritten
+IDs in the published table length. |
+| Important issue | **PASS** | Kernel heap contents can cross a device
+trust boundary. |
+| Small and contained | **PASS** | One executable line and four comment
+lines in one function. |
+| No new feature or API | **PASS** | The patch initializes an existing
+field without changing its layout or interface. |
+| Applies to the local tree | **PASS** | Both applicability checks and
+application to a copy of v7.3.6 succeeded. |
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-driver correctness fix.
+**9.3 Record:** No exception category is needed. The patch qualifies as
+a security bug fix.
 
-**9.4 Record:** Backport the candidate unchanged to v7.3.6.
+**9.4 Record:** Backport the upstream hunk to this checkout as written.
 
 ### Verification
 
-| Phase | Verification action and result |
-|---|---|
-| 1 | Matched the supplied subject and blob IDs to upstream
-`2a252105e03411e9a5fed78ad4a99e3b6dc98afd`. Read the full message and
-trailers with `git show`. |
-| 2 | Inspected the hunk, numstat, ECC constants, region types,
-initializer, and error label. Derived the per-step footprint and checked
-the unsigned region calculation. |
-| 3 | Ran line-limited blame, path-limited file, symbol, and author
-histories, and inspected the original driver and related changes. Used
-`git merge-base --is-ancestor` to verify introduction and local
-ancestry. Checked `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the v1 and v2 thread
-mailboxes, compared their diffs, and checked the separate ECC-selection
-proposal. Recovered the blocked lore search through the archive mirror.
-|
-| 5 | Semcode was unavailable. Used source searches and direct reads to
-trace callback registration, probe, error unwind, MTD reads, completion,
-and the sibling raw-NAND implementation. |
-| 6 | Verified the tag, Makefile, driver blob, clean applicability,
-zero-fuzz application, and object build. Checked the compiled callback
-symbol and diagnostic. The initial sandbox and temporary patch run
-encountered exhausted `/tmp` inodes. Both checks were retried
-successfully. The checked-out driver was untouched. |
-| 7 | Read the driver’s Kconfig entry, compatible match and board
-firmware, and the twenty most recent path-limited subsystem commits. |
-| 8 | Ran twelve host-side cases against the extracted patched
-initialization logic with kernel services stubbed. Cases covered one
-byte below, exactly at, and one byte above the 2 KiB ECC4/ECC8 and 4 KiB
-ECC8 thresholds, both Macronix geometries, and the local automatic
-strength upgrade. All passed. Rejections logged once and freed both
-allocations. Separately traced the generic engine-reference handling in
-source. |
-| 9 | Compared the results with the checked-out stable rules. The build
-was an x86-64 object compile; the runtime tests exercised geometry and
-cleanup on the host. No physical flash I/O or write-side errno was
-verified. |
+- **Phase 1.** Located the upstream object by exact subject and file
+  path. `git show` verified the author, committer, complete message,
+  trailers, and diff. An ancestry check confirmed the object is in the
+  local `origin/master` history.
+- **Phase 2.** Compared the supplied preimage and postimage blobs. Read
+  the local allocator, descriptor definition, submission loop, mapping
+  length, and main-ring publication. Checked the reserved-ID rule
+  against the [OASIS specification](https://docs.oasis-
+  open.org/virtio/virtio/v1.3/virtio-v1.3.html). [Local descriptor
+  definition](/home/sasha/linux-
+  cve/include/uapi/linux/virtio_ring.h:236)
+- **Phase 3.** Used line-limited blame, inspected the introducing diff,
+  and checked ancestry against v4.20, v5.0-rc1, v5.0, and `HEAD`.
+  Searched file, function, and author history with path limits. Compared
+  the signatories with `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` with the default, `-a`, `-w`, and `-m`
+  modes. Read both messages from the matched mailbox. Direct web reads
+  were unavailable, so the review findings come from the mailbox.
+  Stable-list and unfiltered searches covered October 1 through November
+  30, 2026.
+- **Phase 5.** Semcode was unavailable. Source searches traced both
+  packed callers, queue-layout dispatch, the indirect-selection
+  predicate, virtio-blk submission, and block-layer dispatch. Inspected
+  direct packed and split descriptor writers.
+- **Phase 6.** Checked the release, relevant tracked files, local
+  function, candidate-parent differences, and related fixes. Ran
+  applicability checks with ordinary and expanded context. Built the
+  patched source as an x86-64 kernel object in a temporary directory.
+  The tracked driver source was clean afterward.
+- **Phase 7.** Read the `VIRTIO CORE` maintainer entry and the latest 20
+  path-limited subsystem commits.
+- **Phase 8.** Checked queue creation, feature gates, free-slot and
+  scatterlist conditions, allocation flags, and allocator zeroing
+  policy. The local configuration enables virtio-blk and does not
+  default to allocation zeroing. Actual boot settings and deployment
+  prevalence are unverified.
+- **Phase 9.** Checked the local stable rules. A focused test compiled
+  the patched fill loop verbatim and exercised three synthetic entries
+  with mixed directions across four mapping-mode combinations. Every ID
+  became zero, and address, length, flags, and input-length accounting
+  matched expectations. Mapping was mocked; live-device behavior was not
+  tested.
 
 **YES**
 
- drivers/spi/spi-qpic-snand.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/virtio/virtio_ring.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/spi/spi-qpic-snand.c b/drivers/spi/spi-qpic-snand.c
-index efea3657a6d70..a02fcc3299a87 100644
---- a/drivers/spi/spi-qpic-snand.c
-+++ b/drivers/spi/spi-qpic-snand.c
-@@ -344,6 +344,15 @@ static int qcom_spi_ecc_init_ctx_pipelined(struct nand_device *nand)
- 	ecc_cfg->cw_size = ecc_cfg->cw_data + ecc_cfg->bytes;
- 	bad_block_byte = mtd->writesize - ecc_cfg->cw_size * (cwperpage - 1) + 1;
+diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
+index 122babb5b9868..f855b8d41575d 100644
+--- a/drivers/virtio/virtio_ring.c
++++ b/drivers/virtio/virtio_ring.c
+@@ -1575,6 +1575,11 @@ static int virtqueue_add_indirect_packed(struct vring_virtqueue *vq,
+ 						0 : VRING_DESC_F_WRITE);
+ 			desc[i].addr = cpu_to_le64(addr);
+ 			desc[i].len = cpu_to_le32(len);
++			/* The id field is unused in indirect descriptors but
++			 * must be initialized to prevent leaking kernel heap
++			 * memory to the device through the DMA-mapped table.
++			 */
++			desc[i].id = 0;
  
-+	if ((ecc_cfg->cw_size * cwperpage) > (mtd->writesize + mtd->oobsize)) {
-+		dev_err(snandc->dev,
-+			"Current ECC settings require %d bytes, but the flash only has %d+%d bytes.\n",
-+			(ecc_cfg->cw_size * cwperpage), mtd->writesize,
-+			mtd->oobsize);
-+		ret = -EINVAL;
-+		goto err_free_ecc_cfg;
-+	}
-+
- 	mtd_set_ooblayout(mtd, &qcom_spi_ooblayout);
- 
- 	/*
+ 			if (unlikely(vq->use_map_api)) {
+ 				extra[i].addr = premapped ? DMA_MAPPING_ERROR : addr;
 -- 
 2.53.0
 
