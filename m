@@ -1,48 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858531;
-	b=qYArVOwutVINlhwgLUmtNXI0UKrikNL27uZSUOuSwDM5Vaz5+XeJELvCsPqVOgHGrvZp
-	 WAxzAiO/fk/v8mFaKSuDmQ4kpOzMDB8qAflVWSLvWJHsqo/j1G7ie8lSyQQAFkBXSUOv4
-	 JXybAPYdlGtnbRRswp1QShFCkfWSSfPKeYfGKzlsDS5m9m1GwGcTpsQ4/DpokrmLhGzfV
-	 zafeY8+NLRhfW1sAyUYi4RZpf8TDGH7FdS1QSGpVggnxYnvBtBsE/hoxQ8CUMGiy+MqSP
-	 /EhjNGyDD2kQWB0tZGpL4ef62oAD1fXfVQBX4Z2wuPd7YyKxevOu7NoDnA4K54ai5Jg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858531;
-	h=DMARC-Filter:DKIM-Signature:Mime-Version:X-Mailer:References:From:
-	 Date:In-Reply-To:Subject:Content-Transfer-Encoding:Message-Id:
-	 X-Lms-Return-Path:To:Cc:X-Original-From:Content-Type;
-	bh=HGSXv7odIHCB+voQ8gfT4uTUZhId9zDUtedc9F/4k6s=;
-	b=0BO7GgoPZQIRkm5ZM6ZWbH2Sa0MlKcKdu8xcSwsTUa/vaZgpJ1kzFA/o392aR7f9b4DZ
-	 UG7m+SEKw7yHJAkkX+RjUm9Z8y6F4RVa0gPlaI/K0agJuRVVxzumdjYvSuXgBlCiFy9JS
-	 XgN7HoImQSfuBna3NOznz/Trgd6I0p3xCN4fwKNpioEEjymx4sWQFv6ek/dLDgKrhMj3I
-	 LUxzYjts3+kCfko5+kAAHIz+Sdb4tmNC1vf5z9KjDPFas7jtG5uFdHTIsolOCMAOcbMSQ
-	 Gpnlcb5NmkHuZy8VD5wKOANgx/wRi2IAy84SS/BIsaR1M+l0NM87lmsYfJqrWhcwRXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=K0NimxfH;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797858559;
+	b=e01Pb4D7jxCNThFpbOFLhmTIdfDLe1hqrhs/g9JTWSvWUgoWxFro8RZinglNCrXTBLVL
+	 hS8nQ5eHNwdD33paqbmZPmHCtSOOyM6Wbc6hj/1I3pa0Bf6mwsSv9r6Mcl2T4WNe1btrr
+	 bv0cCSRDdpzJpoyv4U+IMEStqPI6vecfdIOOfLkSjQP8F9vWpXFwssECefQUudYS8rUXT
+	 fIjYWbuDTCB1WG9lqc8p8uuGC5f8r1rLe8IEp7RGltwc8CO0HZ3phTxHTlUNsNmij3rp0
+	 rWwXA+mM1hpKpnDm5hjViFUiEqifLld+lrPNf244chmCtHPHnVUlO0IIqTc94QeijwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858559;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 CC:X-Mailer:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Cmi3u2fruxG+4TWTxcTSuk167TSW7sVW7dDKl1aYGCA=;
+	b=rFnoq+Gc9t/C4OmkpDK0z8vo39uPwubIsGNzm3v11FBWCLORbw2VO2Scx/1R+BORqgs4
+	 AU4iRcOczoNGudtB+7YxrSyThEFylGkPxYVUPWYG5UsQrH8+PFe9pkIQSnUOGCbhgDltY
+	 N3DeBMzHSrvdyvqIdJrAPNaG+6jbw/fvdDItjFMYfVi9+sgOYxcb5oIy+Y1fiS416Gje+
+	 adpEXM8MTBZY3DNWKM0/lt3LSm2bTADp39AYFpzU27PqLNi3SuxXSeLu5hLs4c9+Pp4b8
+	 hUg/9IF6lrwszDPQHvNbqEuKhkV6r9Nr5/Il5gZzUXiY33LggbFgvMhOke+0PoZ8IoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bjGGLwFH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.46
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011046.outbound.protection.outlook.com [52.101.57.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05135606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 13:08:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05135606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1218E606A31A;
+	Mon, 21 Dec 2026 13:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1218E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=K0NimxfH
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797858526; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=HGSXv7odIHCB+voQ8gfT4uTUZhId9zDUtedc9F/4k6s=;
- b=K0NimxfHtsM96z+MRHQB1lkev6sWR3C5oBjuvg2b7e1wb7w/7pG1YQvqHHZ6kYQ5sYHTZ8
- eW4qkB1OWTCthvf6JwvT2MhwMWfK2eDv561r/dLN+V5T0PTAql61wtn4A9qC8jwbZdw0xG
- LPLtq5usMqe8xAJsEGsSiv9WdZpfLzC5m0avDjHGNUOWZmAYju3XzaRyf9aBMztP52ztz+
- eo9pBgvNmMbXOVIQKsGXfJFw49e83yOqSX09wNmckLbE4AZo3hnYIeBpqpBNB5SyCz5ABv
- jZZJaxgNqpBTbULP6FkXcwrZxHSWD+Gp8KDpK02qyyzKKssQY4Q2esKjk7jaIg==
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bjGGLwFH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ABKUOZztXrUhHw+9x8UIMKlKnPoyOhkfPGh8urqIkZ7J9ucx2ZLTN3N+XDY/C9GaixT7K76p+B/qRiWhXqVBa28eElm4Y0eL/Drxi1CukxuxT3qnhirpa7ztNPAc7ix3IQiTwqTIL8mipBwTrYh8MG1PmfgNhhM9F3LaBk49VyAElyXba+6qaAaxmKB4YhVAWLm2bUf3b8JFmezES5akRsYxu2cy1mwBCpzD4WUWeYsmJH4bivQItYxD6rCzmpmWDO039hvaNNtNRz0ZklqddslwfWHlh4sBLfp1RSxpR00hGJ7EYXra4ogpZonBjHgcpwzonfuTV+XZo/nTlvco9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Cmi3u2fruxG+4TWTxcTSuk167TSW7sVW7dDKl1aYGCA=;
+ b=y+Kyk+OU/XryzS5RghfxTcmQbzubZiE0+3pLFqvqme9Z5TBcCCLrnsXuCOaIofg2VCX7xP71nd9cVG2CEUQIkl1Qgj91rh2u78jYxwr/9vVo6L0trjtpFKIQLYWbh29Mc7UlfJGbRgD7j5UzKQCE/WjVyjdaxMYaKMcr4589AtkyDLjrNim/OVBEZtVfyw0v5zxSV8JeNSBJEC8dBRYVpjaAPJ119SZJMuoMp88Amrj/+W5RZ3xq0/tLVYzEvV3HQ8UQk8zYg5CgMAqVRz9QSoUUUyG48FzOxgFoBl6k/CVtUHwx2JV7fx9Ws1E+1E8+FgEhf1Z4AuyAqg+nmiW+jA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=nxp.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Cmi3u2fruxG+4TWTxcTSuk167TSW7sVW7dDKl1aYGCA=;
+ b=bjGGLwFHrxHcvT53v7PQEsjejJvLETNtdrADWP/bCcxtzOSsQRDIdUtf8isxKKLl+JkSkO2WVAdhXS14i6rDQH8mcGh6XwY/h4oocMf5fUQKQX0KvTEb5pPV2A2L1HcHxVIG3P1h9koIp0u2xYukE9Q3n32kTDHXLbZ2CYAsvf0=
+Received: from CH5PR02CA0022.namprd02.prod.outlook.com (2603:10b6:610:1ed::8)
+ by CY8PR12MB8411.namprd12.prod.outlook.com (2603:10b6:930:6e::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Mon, 21 Dec
+ 2026 13:09:15 +0000
+Received: from CH2PEPF000166C9.namprd04.prod.outlook.com
+ (2603:10b6:610:1ed:cafe::39) by CH5PR02CA0022.outlook.office365.com
+ (2603:10b6:610:1ed::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
+ 21 Dec 2026 13:09:15 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
+Received: from satlexmb10.amd.com (165.204.84.17) by
+ CH2PEPF000166C9.mail.protection.outlook.com (10.167.244.232) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 13:09:15 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
+ 2026 07:09:11 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Mon, 21 Dec
+ 2026 05:09:09 -0800
+Received: from xhdshubhraj40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Mon, 21 Dec 2026 07:09:06 -0600
+From: Shubham Patil <shubhamsanjay.patil@amd.com>
+Subject: [PATCH 0/2] i3c: dw: handle responses that do not belong to the
+ current transfer
+Date: Mon, 21 Dec 2026 18:39:02 +0530
+Message-ID: <20261221-msft_tid_crash-v1-0-a1a62a0a3c2d@amd.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,180 +107,97 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.20.1
-References: <20261221062230.3151139-1-nzzhao.sigma@gmail.com>
-From: "Jiahao Luo" <luojiahao.fs@bytedance.com>
-Date: Mon, 21 Dec 2026 21:08:27 +0800
-In-Reply-To: <20261221062230.3151139-1-nzzhao.sigma@gmail.com>
-Subject: [PATCH v2] f2fs: compress: fix FI_COMPRESS_RELEASED checks
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221130827.1005815-1-luojiahao.fs@bytedance.com>
-X-Lms-Return-Path: <lba+26b2924dc+9b143f+vger.kernel.org+luojiahao.fs@bytedance.com>
-To: <jaegeuk@kernel.org>, <chao@kernel.org>, 
-	<linux-f2fs-devel@lists.sourceforge.net>, <nzzhao.sigma@gmail.com>
-Cc: <linux-kernel@vger.kernel.org>, <zhaonanzhe@xiaomi.com>, 
-	"Jiahao Luo" <luojiahao.fs@bytedance.com>, <stable@vger.kernel.org>
-X-Original-From: Jiahao Luo <luojiahao.fs@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
+X-B4-Tracking: v=1; b=H4sIAO4kKWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Mz3dzitJL4ksyU+OSixOIMXVMzixSLVJOkZINkMyWgpoKi1LTMCrC
+ B0bG1tQCmGyJWYAAAAA==
+X-Change-ID: 20261216-msft_tid_crash-568d8e4bc0c6
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
+	<Frank.Li@nxp.com>
+CC: <linux-i3c@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>, Maoyi Xie <maoyixie.tju@gmail.com>, Vitor Soares
+	<vitor.soares@synopsys.com>, <meaganlloyd@linux.microsoft.com>,
+	<git@amd.com>, Shubham Patil <shubhamsanjay.patil@amd.com>
+X-Mailer: b4 0.14.2
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH2PEPF000166C9:EE_|CY8PR12MB8411:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9dfea565-ae74-4b6a-a866-08df5f639d31
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|56012099006|11063799006|18002099003|261102123227099003|261026121527099003|261028144727099003|261021123027099003|261009221727099003|261009223027099003|261022105027099003|261021121427099003|261009220027099003|261009221227099003|261009223327099003|10067099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	rCXFQ30XnjAmhGOpD1gEEkVuVSNZe9wMDMT1wi8wc8UvV5MISmIbthWXVZSqPV+8XMoDJQ8Z3o0JEieIROz69dXdsw42158kdxBiQJrO0hCCr1Oz46g7C/rOQVaetM/aMGNINEmwDETa3FMKvbvbM9TOIEtuZk5yDzX5ugmgixnxONa8jv5SmTGfBEnOrUsg0bXf+m3GsbjYUa8A7y7BOF5oy5gvyhks2gtDMLo9rByBi0Z9aFXtdy84o4MX0uI1iRJtEkzt1uqxLYpdWQP+dxJ1UKbXch3QtIQs4BfSWaqlpuP2LP4y41IY0h5VRVMRTHCETp9rjLJcfvU19dtUMhnbqf5Pc9vhCUGQ43Lohf7gfi+DmJQR7Oa+WLL5tjOwNmkOJ3qvLwUIGXBtZRTURMP4YTTWMljtD7gTqTN+DW0nFb6YgHlk1xykn1lT5hRwivs6yjKh2P5ixOLkajbd7cefMItIXV9GPGtCxtMH6i9HzcH+bhGxB6u48fsecERiFMc9GAbIPnMr8WAxgYbXVfH26ZXxy5tCM+nVeR82LBH9CpqpReImhtMVv6/wUmImM2L7bdG//qp+M3Qd9S3/qMJ53H5jvpgis6XE+H2s8M1YrpU2RT5Muv+qBcpNQjgnLWICIxb+6BT0mvK0JTg+pg==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(18002099003)(261102123227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261009221727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261009220027099003)(261009221227099003)(261009223327099003)(10067099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	vNeotA+aJSsXAQ6+XtskOMvJz9Ce0fWrZSaFUZNE4wV1Kl5Ku5FeVAp/HXFNeerY7EbNVOPGbttIFpL14jgIoWdqw/T5FDQjiJmH3XmNe8/8+zS+Ys/nLbd8gm2vpVogH7Q5chXa5LQL/tWrR2G8t8xTwkq5VPEFYhlTyVD7NNP2qGe3GnbDm4XSMj1R/vQlWTB+PkSzbt0+fI/t2d3ga5bxxUtnlkhHH9kJdYqGcd0upfoKB7CcupnUY+P6xhF0A6vTloNux6V2oxbbkwpuJG10M8YTHf8CUjAXoOJY8Y42y7nKyMru8fh2Tn82NlmKz7pGgD0wvfFsPw1F/Eb4a6lIXEtOQ63Gc+/Bn8xIDplTLY5IxoEkLDwa5XasbTjpfw0ahnBvgK7z9yI/nlBQlQEmL2mAeztvPovW6mtzTq78+2xwKFu8sR+G1OtIJlml
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 13:09:15.3263
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9dfea565-ae74-4b6a-a866-08df5f639d31
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CH2PEPF000166C9.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8411
 
-FI_COMPRESS_RELEASED is only meaningful for compressed files, but
-several checks test the flag alone.  f2fs_disable_compressed_file()
-clears FI_COMPRESSED_FILE without clearing FI_COMPRESS_RELEASED, so an
-inode whose compression was disabled can keep the flag and be treated
-as a released compressed file: writes fail with -EPERM in
-f2fs_write_checks(), mmap writes fail with -EIO in
-f2fs_vm_page_mkwrite(), defragmentation fails with -EINVAL, and
-f2fs_setattr() rejects non-cluster-aligned truncation.
+The DesignWare I3C master driver uses the TID of each response to find
+the command it belongs to. A transfer abandoned by the timeout path can
+leave a response behind, and the driver then handles that response as
+part of a later transfer. On an affected system this caused an
+out-of-bounds access in the interrupt handler.
 
-Add f2fs_is_compress_released() to check f2fs_compressed_file()
-together with FI_COMPRESS_RELEASED, and use it in the write, mmap,
-truncation, defragmentation and fallocate paths.
+Maoyi Xie's recent fixes reject responses with an out-of-range TID or
+length. This series builds on commit c117307d6000 ("i3c: dw: check the
+response TID against the command count") [1] and commit 054cf01295ea
+("i3c: dw: check the response data length against the receive buffer") [2].
 
-This also makes fallocate() reject a released compressed file.  Its
-preallocation path reserves every NULL_ADDR block in range, including
-those inside the released clusters, without the accounting that the
-release and reserve ioctls maintain.  After
+Patch 1 discards the RX FIFO data of a rejected out-of-range response,
+so the next response in the same batch does not read it as its own.
 
-    fd = open(file, O_RDWR);
-    ioctl(fd, F2FS_IOC_RELEASE_COMPRESS_BLOCKS, &count);
-    fallocate(fd, 0, 0, size);
-    ioctl(fd, F2FS_IOC_RESERVE_COMPRESS_BLOCKS, &count);
+Patch 2 handles responses left by an abandoned transfer. It discards
+responses already queued when a transfer starts, and responses that
+arrive while no transfer is running. Without the second part, the
+response-ready interrupt stays asserted and the handler runs in a loop.
+It also resumes the controller after the queue reset on the timeout
+path, as the interrupt error path already does.
 
-a file of four clusters that saved 12 blocks is left with
-i_compr_blocks = 0, the reserve ioctl reports 0 reserved blocks, and a
-second release fails with -EPERM, although the clusters are still
-compressed.  The counts only recover once every cluster has been
-rewritten.
+[1]
+https://lore.kernel.org/all/20261124081839.3890375-1-maoyixie.tju@gmail.com/
 
-Fixes: c61404153eb6 ("f2fs: introduce FI_COMPRESS_RELEASED instead of using IMMUTABLE bit")
+[2]
+https://lore.kernel.org/all/20261124081839.3890375-2-maoyixie.tju@gmail.com/
+
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Frank Li <Frank.Li@nxp.com>
+Cc: linux-i3c@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Suggested-by: Nanzhe Zhao <zhaonanzhe@xiaomi.com>
-Signed-off-by: Jiahao Luo <luojiahao.fs@bytedance.com>
----
-v2:
-- Check f2fs_compressed_file() along with FI_COMPRESS_RELEASED via a
-  f2fs_is_compress_released() helper and use it in the affected paths
-  (suggested by Nanzhe Zhao).
----
- fs/f2fs/compress.c |  2 +-
- fs/f2fs/f2fs.h     |  6 ++++++
- fs/f2fs/file.c     | 31 ++++++++++++++++++++-----------
- 3 files changed, 27 insertions(+), 12 deletions(-)
+Cc: Maoyi Xie <maoyixie.tju@gmail.com>
+Cc: Vitor Soares <vitor.soares@synopsys.com>
+Cc: meaganlloyd@linux.microsoft.com
+Cc: git@amd.com
 
-diff --git a/fs/f2fs/compress.c b/fs/f2fs/compress.c
-index 84cd5c686d5c..ed7e14de6c9d 100644
---- a/fs/f2fs/compress.c
-+++ b/fs/f2fs/compress.c
-@@ -1019,7 +1019,7 @@ bool f2fs_sanity_check_cluster(struct dnode_of_data *dn)
- 	}
- 
- 	f2fs_bug_on(F2FS_I_SB(dn->inode), count != cluster_size &&
--		!is_inode_flag_set(dn->inode, FI_COMPRESS_RELEASED));
-+		!f2fs_is_compress_released(dn->inode));
- 
- 	return false;
- out:
-diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
-index d3a800280c57..d549f335ec10 100644
---- a/fs/f2fs/f2fs.h
-+++ b/fs/f2fs/f2fs.h
-@@ -3826,6 +3826,12 @@ static inline int f2fs_compressed_file(struct inode *inode)
- 		is_inode_flag_set(inode, FI_COMPRESSED_FILE);
- }
- 
-+static inline bool f2fs_is_compress_released(struct inode *inode)
-+{
-+	return f2fs_compressed_file(inode) &&
-+		is_inode_flag_set(inode, FI_COMPRESS_RELEASED);
-+}
-+
- static inline bool f2fs_need_compress_data(struct inode *inode)
- {
- 	int compress_mode = F2FS_OPTION(F2FS_I_SB(inode)).compress_mode;
-diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-index 6993c3016235..c15fd93273f7 100644
---- a/fs/f2fs/file.c
-+++ b/fs/f2fs/file.c
-@@ -163,7 +163,7 @@ static vm_fault_t f2fs_vm_page_mkwrite(struct vm_fault *vmf)
- 	if (unlikely(IS_IMMUTABLE(inode)))
- 		return VM_FAULT_SIGBUS;
- 
--	if (is_inode_flag_set(inode, FI_COMPRESS_RELEASED)) {
-+	if (f2fs_is_compress_released(inode)) {
- 		err = -EIO;
- 		goto out;
- 	}
-@@ -1063,8 +1063,7 @@ int f2fs_truncate_blocks(struct inode *inode, u64 from, bool lock)
- 	 * For compressed file, after release compress blocks, don't allow write
- 	 * direct, but we should allow write direct after truncate to zero.
- 	 */
--	if (f2fs_compressed_file(inode) && !free_from
--			&& is_inode_flag_set(inode, FI_COMPRESS_RELEASED))
-+	if (!free_from && f2fs_is_compress_released(inode))
- 		clear_inode_flag(inode, FI_COMPRESS_RELEASED);
- 
- 	if (from != free_from) {
-@@ -1266,9 +1265,9 @@ int f2fs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 			return -EPERM;
- 		if (!f2fs_is_compress_backend_ready(inode))
- 			return -EOPNOTSUPP;
--		if (is_inode_flag_set(inode, FI_COMPRESS_RELEASED) &&
--			!IS_ALIGNED(attr->ia_size,
--			F2FS_BLK_TO_BYTES(sbi, fi->i_cluster_size)))
-+		if (f2fs_is_compress_released(inode) &&
-+		    !IS_ALIGNED(attr->ia_size,
-+				F2FS_BLK_TO_BYTES(sbi, fi->i_cluster_size)))
- 			return -EINVAL;
- 
- 		if (f2fs_is_pinned_file(inode)) {
-@@ -2368,6 +2367,17 @@ static long f2fs_fallocate(struct file *file, int mode,
- 		goto out;
- 	}
- 
-+	/*
-+	 * A released compressed file has given up the blocks reserved for its
-+	 * clusters.  Preallocating into it reserves blocks in those clusters
-+	 * without the accounting F2FS_IOC_RESERVE_COMPRESS_BLOCKS maintains,
-+	 * leaving i_compr_blocks stale, so refuse it like a write.
-+	 */
-+	if (f2fs_is_compress_released(inode)) {
-+		ret = -EOPNOTSUPP;
-+		goto out;
-+	}
-+
- 	ret = file_modified(file);
- 	if (ret)
- 		goto out;
-@@ -3334,8 +3344,8 @@ static int f2fs_defragment_range(struct f2fs_sb_info *sbi,
- 				F2FS_BYTES_TO_BLK(sbi, range->start + range->len),
- 				F2FS_BLK_ALIGN(sbi, i_size_read(inode)));
- 
--	if (is_inode_flag_set(inode, FI_COMPRESS_RELEASED) ||
--		f2fs_is_atomic_file(inode)) {
-+	if (f2fs_is_compress_released(inode) ||
-+	    f2fs_is_atomic_file(inode)) {
- 		err = -EINVAL;
- 		goto unlock_out;
- 	}
-@@ -4817,8 +4827,7 @@ static int f2fs_reserve_compress_blocks(struct file *filp, unsigned long arg)
- 
- 	inode_lock(inode);
- 
--	if (!f2fs_compressed_file(inode) ||
--		!is_inode_flag_set(inode, FI_COMPRESS_RELEASED)) {
-+	if (!f2fs_is_compress_released(inode)) {
- 		ret = -EINVAL;
- 		goto unlock_inode;
- 	}
-@@ -5779,7 +5788,7 @@ static ssize_t f2fs_write_checks(struct kiocb *iocb, struct iov_iter *from)
- 	if (IS_IMMUTABLE(inode))
- 		return -EPERM;
- 
--	if (is_inode_flag_set(inode, FI_COMPRESS_RELEASED))
-+	if (f2fs_is_compress_released(inode))
- 		return -EPERM;
- 
- 	count = generic_write_checks(iocb, from);
+Signed-off-by: Shubham Patil <shubhamsanjay.patil@amd.com>
+---
+Shubham Patil (2):
+      i3c: dw: drain RX FIFO data for out-of-range response TIDs
+      i3c: dw: discard stale responses left by an abandoned transfer
+
+ drivers/i3c/master/dw-i3c-master.c | 64 ++++++++++++++++++++++++++++++++------
+ 1 file changed, 54 insertions(+), 10 deletions(-)
+---
+base-commit: 4fdd9e7d00509d3916f005f1d465763627a60ec2
+change-id: 20261216-msft_tid_crash-568d8e4bc0c6
+
+Best regards,
 -- 
-2.20.1
+Shubham Patil <shubhamsanjay.patil@amd.com>
+
