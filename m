@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839589;
-	b=JIb54r8+BlZqsDwOTzNxAya3ZE0dVw1mhhaaEbt+8wFC4WkkREhU4tIgpQFJTVNPTDcM
-	 1A9pehzQ1vDnB1Y3p5clfsq7km5iGR800bA9GlzdDpvzKExdu7OQ/nqyNZTMgzdrWyNis
-	 pKR4IRdoPZuYcyIAv8ZkDXFIz4GL0KQSg/7QLob8IY6aHjbrYcQIND0BNJd6qNWRZ3pko
-	 /DB9P9+4OQZO5yZ+WeFPab61YaemxUR5nAs0Zn5Uv4KspOdkYEcH3P5sc4fTIxJFo1U61
-	 6n7TXjTifOjtTn6lUHme+Rw3HllSFQCDw/sxV6gsd17W3vfsZNCEYIjP4g+7AZtDxgA==
+	t=1797839590;
+	b=f++p2DwFakpcAe2L6G6WqWKp1CWMuK2L3yBPHRBVW00h6ImaQiSEEJZJ260V7KqMJOaR
+	 TN92DZ1Omdw3aDY/NXqmsgr/codRxOvBz5YuQVepNaKLTD2QOloQejocnyNeeYQcQpbTJ
+	 sYrAPgunnDp2IXU/xH5ihXueSRGKamfxVt2ntxXXes2/JPY1iJg6v9hKALtsCVonu76Os
+	 t5Ov30EsDBemSSaL1qjhdltWAHG3a4QjzIAt2OAsIOsbK65SYJuBLk1AHxo1u5+ChOGrt
+	 aG3hQBRwm0t6zGLhndZ7IhSF9gFXgwh2C6H8qWueOA5LdK/lJfTX9+zyl4dprUp5kkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839590;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lEdrEUkyCPfXV65XceOn8F6vX4MirdvhKIBMaTjEDsc=;
-	b=d1g4hMkReBg8Lh1q30mNi34q7QPRy3lrUNTCSVargj+yJTaGEEDdE/S7EBLTnoYz7YZG
-	 asKz6AlnxC0cPSaUQbR5hFuIaZSBFFw06wOoDqZiUPPuTtjOkJT+AYwg6+61AvaIQxCjQ
-	 O/IiuE0JSuxeKC4Wcy4VZj+7W7X4t97+VBvGSilokZviJXf2XIwCLG6T1iizYO9hj6hOP
-	 LYIxX4P/BnM++RSc7doOC1Znkd2Fc9chwg+VUdFzw9NCI2MiXsnBGJRzZf1JSNceaYbnK
-	 4U3qUFjMd9i5FU14g+mocapq5zJvxw1GPqd33bS3KtDs8BooCBJd/6veWgWd9sa15qw==
+	bh=xZBu+CibgJwxZmoOJmirqJkwB1MZXsTH+vtwtH12tkA=;
+	b=2zRk5NKkRYUYgAdnts9ePpBXmZGmkaB8WFXhgoQGokku4q3blKIup7aRryM5O2BawLaC
+	 /L0NhXB6HC5dcBX0kmfVsUgOs+hKFPMWMgWtYgtJbvBZuUODZCTFIW/wa254onDG+uhQd
+	 ML54qKr7HWhi8lMZURGTcEbVKcJ3SK4b56gU1Uj85o4TthvlpAdS0hMZnxX6Uz0mj/G4M
+	 znSJIS1kAIQd0wDgnAkGMQHVVVY2aDgCpvvOjO9mg3upQzO0pTzkzc67vVXXD+rDwZFOb
+	 wiRx1148tkhb3J42Px8nU4LDp8v2NQ7+hkM6GLA6hTKtvAhBxwEfvp6aUoaXeOKQsbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=HVRHx6Eb;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=DBH+r8ov;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ACCA6075F19
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:53:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ACCA6075F19
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E6C6075F2E
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:53:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E6C6075F2E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=HVRHx6Eb
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so25182035e9.1
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:53:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=DBH+r8ov
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4ec2f1f8ebcso2293149f8f.1
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:53:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797839587; x=1798444387; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797839588; x=1798444388; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lEdrEUkyCPfXV65XceOn8F6vX4MirdvhKIBMaTjEDsc=;
-        b=HVRHx6Eb/kfHLbvrNeyunHMVsp/up+YlHYtvSt3xI1XOacYPfExvat28KUSUb5IUHW
-         OCN5TOinl1JO0TPiiLV2Pq0W9dm2bKCRlrF9XzmFoDUDvRnfjW5QE1m1H2NqzCJQI7c5
-         9rknac/W7JwARNGf7WadO+WD6E7jdTPWM18Gal2cKmJNoIGbRHlowuYCQ5sNfK6Dpfr3
-         VGJifPXkM/OMFjUQLc+eW1aqxSHL/1aSVSJ3yMeSlOUfSyELsngnnDtc0TPbyq710l7s
-         VRlu09o6FQDd5jHAz/8iZnS2/ZsXNBrQWYNFB/Rc7w4KXybfSt8tkSJCwfxegeqzjObT
-         03Hg==
+        bh=xZBu+CibgJwxZmoOJmirqJkwB1MZXsTH+vtwtH12tkA=;
+        b=DBH+r8ov5uC/upYEaciLRyATMKGaET3Ap+o9chX9velty9iQ6OYNGN/1MUfFibvqwC
+         LjZ1h0h03nGPkbtzHDYTUNqtW1b+IA5auO6BwNUvm8X554kBI9YZPsHhox/fr1+863MI
+         hPILNjdhdPPyBE5L4FEuv9ITvJgfwOPlMhxif5O0A/HTculKKbRviiBUe3Ip8epLi7Vy
+         dtQbApqt2Oq+3pOtlug69XsXxq65BIEehoFo8Mqo5Irl1pAY+uIfJMeq+nFHEgv/y2Lw
+         cV3oHOoSkJu0fJcckK9Mf5/7PsXFsAj/sJmj6H1bZ7h2hL0ywPN4idkgd/zIaIEuxXjn
+         tp0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839587; x=1798444387;
+        d=1e100.net; s=20260707; t=1797839588; x=1798444388;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lEdrEUkyCPfXV65XceOn8F6vX4MirdvhKIBMaTjEDsc=;
-        b=MJve/mwfzkQEuqVF6/UaQpNrOZbHKYUiQGm+Id2XabUJ24iOo/RXtIV8HV4nWfEaL/
-         yHDFTE/qcL4YyK0HDLOUinAjpbXsGweUFh4g+ob7CphJj4KtRJHG2/n1Z5pOUNvgjOy9
-         rOXzpIdQ6zzcJvJpFNSPcPDSWT0JutIGngm79v8P3IYov/aIVsCjrE9bQKZnV7DEb6SA
-         QkyiFiCqw9lX/D5mb12sbESDLcBGKm6DZT7psoQXiHNCiiMt5nqA6x4QqvhAN+QoEJFW
-         t8e96hXvz1gS0TXSQIQvzsa/vJXikqU3LACwxis0+OEuMNej/l4MSkntUGUSmwDKoWGW
-         VVeQ==
-X-Forwarded-Encrypted: i=1; AL+hErHW+RqYE+S4L6SnUPwjTHm7tDxCAMfCEGldDMxdk0ez+2Hnz0D7Svpcf/Y04nkSuTJKaH+Du4s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvV3DJ23DtReHcPiGRpx8cSUOYt+BpsqdTHj4l6RH/jMlclZiS
-	AXgiokjKr/x84P4xHCeFgBQJGjKwWiMmymK1FuL/TLUoNLGr8TEZhsfaHRueexHKCT0=
-X-Gm-Gg: AZFdTZc/t1xdHZDhpuQjNCn2IjCDtrcnIEIXjTkvu9eYAW1p+r91DW61KBHrRaCIDq4
-	9o6Nh/fyWYL3LjS8xHvyIWqr7Hz/OzXcbFsP8mmbobKGzW/BBzeatVfthuVNT1Jnms3UwFzNWnu
-	GUlppwf6KtYEvgCH7aWBi4notX2fnDIzm5SC40mrqMgJ3V5zHrGHJCHtGu0AYGSReYo4Td+RZEA
-	BLKPb6f6/BiQuC4jHiCUyUWtjYc9lHFNGumrqQxLiloWVnFStqudj9j0wKKweODz3SPqmgpzMMC
-	lj8I0FRyUYamv2humglt8k+h7LrmYNM5TFuSduU9c0GLZTmSwcSzEvCAcGKl0hWHxlkcTqy11k0
-	17KanEIbV1xK2Pq1pgBl89s04Qsvcc3YOsaiDmMqEbfH6Gi3jkhcVBGEmKYT3TD3nc64ZRSFRir
-	5t9DH7+8axWqCNQBenjy4hLThkQEuPLqDIwVUAXgOSh/4wUS11KGJIn/3RWPm3cse4CoxQtj7Zd
-	a4v5lUTn9mlzdsJuGHq5forpTUT59VHbXOBAjh9MPAFsQ9XgZHjkFPYM4RzNYEal0VwLwIR5Ea1
-	W3IBYoODSPPVaVxiEYXBcFtOQlUM8Jl6D2WnMPtOBToh+2DLefdAPSms5PfRz9pZBTN9JgHjo0C
-	Dri0KMy+S6lS9yHkOV907kwb36dsCkynKH+/xrU3ggHeJeIfK3w==
-X-Received: by 2002:a05:600c:6dd6:b0:4bd:99c8:ffbe with SMTP id 5b1f17b1804b1-4bdade4813dmr114106655e9.7.1797839587559;
-        Sun, 20 Dec 2026 23:53:07 -0800 (PST)
+        bh=xZBu+CibgJwxZmoOJmirqJkwB1MZXsTH+vtwtH12tkA=;
+        b=Uu/znPAXdxjQqyEdvKv8N773JEjuJTH1eW0hPiYBMcsyaEvP1o1SCdK+rd6oqdzyWr
+         mvnOmgRtTlb2PIyHMI8hbT3aDgjzNUELzEeKdIijQU/cK6VKEZzM5niTb4oPTrcq23If
+         SNTri3fTNqbvaSFzDI918QdxyYslN/nzSDFpOCuzCZ6mN/bgMf6xRe3EmdA/QjBuLVQn
+         AaGIzZL654wL81AptsxUm9TCeu7lCikONuxWqCmk4w9wHZGB1ewvVB2khY40Z1rvXEYi
+         bhsmYuIUcXP3ddiBRDF0+6artRoTdiFvbNR8FUwcEo3UcRHHyhdWlEwTKo6CjeBhKT4o
+         6fKA==
+X-Forwarded-Encrypted: i=1; AL+hErHv3E5JSwtbGNJWAFI7lqELEabYHSkgoiUM2XYh3AR62QxKAz4w/ssNRcUEoUy/kS0dCTcVlJo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3WWua+ihLhgFLOLNtxA7s2uxPmN4WuI/79JPt92Jfy6lt0foI
+	cJ2y7I6mRRQwlaHvgW7QI9Rzm7Jov4y1nVz1KPPzWH/8wIA3KkLsPBL+bKTmrx4QgnU=
+X-Gm-Gg: AZFdTZcTRMCqeic1loha0ETsxMwpGBSSOU1antzIa+YcJjdm6et+eZ5Z5xDB+QFU2sa
+	LJq2QL9J1LISa6uR0AasltXRVW+UiBzOij24SYVnw0qJcgNLlqi2nmtn5HTvkw2tln8USbF0zU5
+	kngZ9VfIU6xhjUBfumTGs671aeRzXTcO51QTN0kOrAY5NvjQtTdRk+whYasZpx2jVqDfpxO/FPn
+	6gAIesc/eqEpz82+2BclhjPylr+qHUNce804rvmR9HFHcfDWmx7QJmyEMOOHybdF8uM5mKgJWeB
+	rBeBcrBOuthuRFCECXW1S6MienNqVXJMXVjgPY5P533H9mVG5O7gvAFoUnI3LIxv8nc0soF6/xt
+	RHH8Im8K9Xd88jvOKJkgjgNEMPbDi/MktJR60M4HT3VYUmwMNr98sAJdIFszdoSCENHQnqDuht+
+	3t24oS+V9+c9rB35FxjPpUZ/cURTzGguojWUvmvBKvbyMkXkVXfNe+uEr5y1s4x90OZwvfE0dAE
+	PTSPZBeMBBCViSAKTNCY93ZK/THVVK0m7rmHf0LjTjsV5ruFFoRcq1uWQqdt34KqGeiNFkxphcR
+	2hiLcm+leb+4sfE9NLLCzZnTjNK42zYV23igYdYCQpqGnofVoot0T+6dgg29p9SuIaE42EZ50At
+	XXUtT6+fk95mshWPkTF7aWwdCSZvbFa/Xu9U9umjLDueIsrOauWI=
+X-Received: by 2002:adf:e746:0:b0:4ef:88e1:cebd with SMTP id ffacd0b85a97d-4ef88e1d15cmr5470622f8f.19.1797839588245;
+        Sun, 20 Dec 2026 23:53:08 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.53.06
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.53.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:53:07 -0800 (PST)
+        Sun, 20 Dec 2026 23:53:08 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
 To: idryomov@gmail.com,
 	amarkuze@redhat.com,
@@ -87,9 +87,9 @@ To: idryomov@gmail.com,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 59/64] ceph: fence the client if a SPLIT has bad split lists
-Date: Mon, 21 Dec 2026 08:52:04 +0100
-Message-ID: <20261221075220.308494-60-max.kellermann@ionos.com>
+Subject: [PATCH v6 60/64] ceph: fence the client if a snap message is cut short
+Date: Mon, 21 Dec 2026 08:52:05 +0100
+Message-ID: <20261221075220.308494-61-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221075220.308494-1-max.kellermann@ionos.com>
 References: <20261221075220.308494-1-max.kellermann@ionos.com>
@@ -104,128 +104,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit d43fcb0d6bac ("ceph: bound the split lists in a snap message
-before skipping them") makes ceph_handle_snap() check the split lists
-against the message.  If they don't fit into a non-split message,
-ceph_update_snap_trace() fails and the client is fenced, but a SPLIT
-is dropped without fencing.  The dropped SPLIT leaves the inodes in the
-old realm, and writes after the snapshot end up in the snapshot.
+ceph_handle_snap() drops a message that is too short for its header,
+or a SPLIT that is too short for the realm record after the split
+lists, without fencing the client.  A dropped SPLIT leaves the inodes
+in the old realm, so data written after the snapshot shows up in it.
 
-Skip both lists for every op before taking snap_rwsem, and fence the
-client and close the sessions if they don't fit.
+Fence the client in both cases, like for bad split lists.
 
 Fixes: 963b61eb041e ("ceph: snapshot management")
-Cc: stable@vger.kernel.org # d43fcb0d6bac: ceph: bound the split lists in a snap message before skipping them
+Cc: stable@vger.kernel.org
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
-v2:
-- fence the client and close the sessions on a bad count, like on a
-  corrupt snap trace (new preparatory patch adds fence_client())
-v3:
-- rebased onto d43fcb0d6bac, which fixes the reads outside the message
-  with bounds checks; this patch now only replaces those by skipping
-  the lists up front and fences the client for a SPLIT, too
-v6:
-- keep the type of i, drop the initializers of the list pointers, and
-  name the label after what it does
----
- fs/ceph/snap.c | 52 +++++++++++++++++---------------------------------
- 1 file changed, 17 insertions(+), 35 deletions(-)
+ fs/ceph/snap.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index cfe501010ebf..be4bbde3239a 100644
+index be4bbde3239a..9287759b5c75 100644
 --- a/fs/ceph/snap.c
 +++ b/fs/ceph/snap.c
-@@ -1052,8 +1052,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	void *e = p + msg->front.iov_len;
- 	struct ceph_mds_snap_head *h;
- 	u32 num_split_inos, num_split_realms;
--	size_t split_len;
--	__le64 *split_inos = NULL, *split_realms = NULL;
-+	__le64 *split_inos, *split_realms;
- 	int i;
- 	int locked_rwsem = 0;
- 	bool close_sessions = false;
-@@ -1073,17 +1072,22 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	trace_len = le32_to_cpu(h->trace_len);
- 	p += sizeof(*h);
+@@ -1062,7 +1062,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
  
--	/*
--	 * Both paths below step over the two lists. size_add() and
--	 * array_size() saturate, so bogus counts fail the room checks
--	 * instead of wrapping.
--	 */
--	split_len = size_add(array_size(num_split_inos, sizeof(u64)),
--			     array_size(num_split_realms, sizeof(u64)));
--
- 	doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
- 	      ceph_snap_op_name(op), split, trace_len);
- 
-+	/*
-+	 * Skip both lists even for non-split messages: the MDS can include
-+	 * split_realms in an UPDATE.
-+	 */
-+	split_inos = p;
-+	ceph_decode_skip_n(&p, e,
-+			   array_size(num_split_inos, sizeof(*split_inos)),
-+			   fence);
-+	split_realms = p;
-+	ceph_decode_skip_n(&p, e,
-+			   array_size(num_split_realms, sizeof(*split_realms)),
-+			   fence);
-+
- 	down_write(&mdsc->snap_rwsem);
- 	locked_rwsem = 1;
- 
-@@ -1096,11 +1100,6 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	/* decode */
+ 	if (msg->front.iov_len < sizeof(*h))
+-		goto bad;
++		goto fence;
+ 	h = p;
+ 	op = le32_to_cpu(h->op);
+ 	split = le64_to_cpu(h->split);   /* non-zero if we are splitting an
+@@ -1100,7 +1100,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
  		 * (with caps) and child realms that belong to the new
  		 * child.
  		 */
--		ceph_decode_need(&p, e, split_len, bad);
--		split_inos = p;
--		p += sizeof(u64) * num_split_inos;
--		split_realms = p;
--		p += sizeof(u64) * num_split_realms;
- 		ceph_decode_need(&p, e, sizeof(*ri), bad);
+-		ceph_decode_need(&p, e, sizeof(*ri), bad);
++		ceph_decode_need(&p, e, sizeof(*ri), fence);
  		/* we will peek at realm info here, but will _not_
  		 * advance p, as the realm update will occur below in
-@@ -1167,26 +1166,6 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 				continue;
- 			adjust_snap_realm_parent(mdsc, child, realm->ino);
- 		}
--	} else {
--		/*
--		 * In the non-split case both 'num_split_inos' and
--		 * 'num_split_realms' should be 0, making this a no-op.
--		 * However the MDS happens to populate 'split_realms' list
--		 * in one of the UPDATE op cases by mistake.
--		 *
--		 * Skip both lists just in case to ensure that 'p' is
--		 * positioned at the start of realm info, as expected by
--		 * ceph_update_snap_trace().
--		 *
--		 * If the lists do not fit, leave p at the end of the
--		 * message: ceph_update_snap_trace() then rejects the trace
--		 * as corrupt and fences I/O, and the MDS sessions are
--		 * closed below, as for any other corrupt trace.
--		 */
--		if (ceph_has_room(&p, e, split_len))
--			p += split_len;
--		else
--			p = e;
- 	}
- 
- 	/*
-@@ -1212,6 +1191,9 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	ceph_dec_mds_stopping_blocker(mdsc);
- 	return;
- 
-+fence:
-+	fence_client(mdsc, -EIO);
-+	close_sessions = true;
- bad:
- 	pr_err_client(cl, "corrupt snap message from mds%d\n", mds);
- 	ceph_msg_dump(msg);
+ 		 * ceph_update_snap_trace. */
 -- 
 2.53.0
 
