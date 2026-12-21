@@ -1,72 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797883753;
-	b=Td9j64lsWXlRnUpda5R8ZyyWNGp5vnpkVzNvDp1XF4muJ48ZthGrRM/xcoPaPNVmOLP/
-	 mX8HdI+cpdLPe+bm9aJx3YSijh/lM/A6omFjmfuKKEyEiqaWczLq0eiyi0Vx7lX3OlM20
-	 J+MfKmbdm6Oe2QvRtKG9UKMZHRHo64B1Tu27ULitKCydtDViKiKiqNUatYHgPp1TpS1F5
-	 58rgJVdd0JUmmc7euS1tIz/hsnf+1Kpnj+4lXoEO5nYaGJWlf2YWvqAqc0tURYfQkwJJ5
-	 CKGXDpfqKpt4VJk5i2bujEYVeATwoGm0c82xCLC13tMc8l84TyOvJSpDualKFAjkKpw==
+	t=1797884158;
+	b=m7yWk753hC5K0CPH4fqE1WweVNTegjv+N3/qj2o9X1cmni/Trf7P3+Z7AC2PtOVZBskU
+	 HVNRiBruKKgCNsNK1RC5iKf3D4HLaJOExtqaQ7mJw5/WtkjM3P4mMDvrauQJBJ+xHHP5L
+	 sL1LJqF/hbCYj0ErfgvNco48IImF3c/rQeLGfSDMuCHJx4F8/zK7oXqpQqLDmEw08pClQ
+	 fXLIePzoNC0wh4rmBfLYjFVpVFn7zt//UT8ZWgNgIl2WHtLIpEPessluQNl69OwJbfZa2
+	 +d/a7sEGpHN0/S6hr/lIRzAuUpDmv2Mji3CabMk1a5fPWTnlKXaPlYdHfkNpj+pme9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883753;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Transfer-Encoding;
-	bh=fruK/wqopYGX1pkSeHVsQ6ypVo7SA2ytaw4ufPUbL+E=;
-	b=xBO55iz8q3JMLkjDqvWT6rW//XhjxGzaqp2QSLprGQOAMncsoZ5ACohahozCF3jzBl98
-	 SMmgb2Jw55JQWHVuSZ2rVXqqT/mAvtZr52LsyDqtaSnfvFjq+OVVNUvPSe5zVCSjOl3Jn
-	 0UFHaxSlrhr6fFgYEje9cdpLpZroem0hb0+q1Q/Zwj7MXqMPY4zWNbOxqKVSZaGekOPCN
-	 XQ2AAJlPIHNipb6ps3faaBzuvM1V+u5XNo1foBSd9JoxKkH6rz1cjvRa7E/OALOx6/MIu
-	 DbWzdcO705+8LUVHBvvcfVtGp5WFObvRGw2nJSNPMgctAqKfQSYW263oDuHgj7AgfEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797884158;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=eoFsNg1Js7gOg/TpwoIVmjWKZI6zlV7T5uuqfyCw5xI=;
+	b=QVeT1M9HGn3DLiAxw860SJC185cOdGulw05BB3vyteINBMx4n1/BX50GP6etHawHiexD
+	 LLPYYEuZuf/OLuOd0K1cTma5lg+ItVPrYZfO+jGQwJZNlOaMiCF/L9/Clwk1I6t3IpuIF
+	 CqfuS83mY3sxI9jasBuM/VJbiWboomjlZPqbsFiOnfu7JG88y1XNbG6WxTXKqvjBjvPRs
+	 1j2rooyEKthDhQiPBmdKNo5PgwspuueXTrgMbuM+KqGFfq5Vczb8V1qRakVSJiW4u4g6H
+	 X4OieTYnawrVFjdPKh3MPFJ/RgPdEtGpOjKqlOLygYLgnqmzJ5dfs3nU1rb5uHGqvdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=o5+oNAv8;
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AYzWA93B;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21395606A330;
-	Mon, 21 Dec 2026 20:09:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21395606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF24C606A337;
+	Mon, 21 Dec 2026 20:15:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF24C606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=o5+oNAv8
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id C2D33FCD84;
-	Mon, 21 Dec 2026 20:09:04 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XuEVh8RWQ9hT; Mon, 21 Dec 2026 20:09:02 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net B8622FCD83
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1797883742;
-	bh=fruK/wqopYGX1pkSeHVsQ6ypVo7SA2ytaw4ufPUbL+E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=o5+oNAv89h6PsxvgPb6CcfrS0Qdb9j1Qq6VwU5e0eCyLZzVDJSpwVbOks+sVCJkjk
-	 +ltlJjs2sYPObFE9SJY4+cPVBR6ur147eRpOSb9b3Iwqbhu/9PCIPEs0qtUOeyTtxH
-	 QyjH2ahQP+PFZgPEOmVIrXAAfqRfOgOtkmkOmO+SvfcE6jZa4b3hMhGNSO89bM9G/T
-	 7tzXEMps4Ig+hllYFoWV2Vm6MB0EIB3MPQIV6jtOC0NX0yGHDs8Cdy2F0OBVht3Jj3
-	 aWW/KKXFtkgfs68Ir9A5KxhTDscWGtDdfwx9bBi3SkpUZ5AwIE3xmm0POBY4GwZVgr
-	 xgK2lfUycf02A==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Denis Yakovlev <mfthesun@vivaldi.net>,
-	patches@lists.linux.dev,
-	stable@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Enable bass speakers on HONOR MagicBook Pro 16 2024
-Date: Mon, 21 Dec 2026 23:08:57 +0300
-Message-ID: <20261221200857.70700-1-mfthesun@vivaldi.net>
-In-Reply-To: <20261221171316.1184659-701-sashal@kernel.org>
-References: <20261221171316.1184659-701-sashal@kernel.org>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AYzWA93B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797884158; x=1829420158;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=eoFsNg1Js7gOg/TpwoIVmjWKZI6zlV7T5uuqfyCw5xI=;
+  b=AYzWA93BvBNLfz53l3dndE128+OUka0i3q0fAQOc7bSO94qmEZljPUOy
+   5eWb8DYwQF/CxbGJS6o132fKrhS91R59ifv+SoL6GTiVBeuO+FsAjf8bm
+   omjhxXUrfUtgSKerw4gE02zdjdCR+ept/fqUBSPBMVDjBDeo72ZGNmJ9A
+   qsDRv7wRWHIPDqOPjglZIFFod0bk7hlRBAaLteArzvccgMFGqq/9y1St+
+   VHkMlM+l1lIWlNQOvE9UfBq814Qj0C3ZzzsE1/e3Vw9GkvC+08VYmxsDF
+   q/+jOZ4oV9rgukzHZnfqJKkHOVbZSI9uGjiZ7s0gZ5gQEnxzzqDcnAweh
+   w==;
+X-CSE-ConnectionGUID: QOXyF78oSxaYtG0kKvPrtw==
+X-CSE-MsgGUID: wHpyTvQvR2KQI/CPhc7Z8A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6986163"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6986163"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 12:15:57 -0800
+X-CSE-ConnectionGUID: slP353tBTaGxFCizZRtZnQ==
+X-CSE-MsgGUID: iXpN9TPyTYq4NbnMTAcMCg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18758855"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 12:15:55 -0800
+Date: Mon, 21 Dec 2026 22:15:52 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: Paul Cercueil <paul@crapouillou.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-mips@vger.kernel.org,
+	linux-iio@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: ingenic: request IRQ with IRQF_NO_AUTOEN after
+ setup
+Message-ID: <aymI-KSc8jv_gKx5@ashevche-desk.local>
+References: <20261221161034.557248-1-0xbeac@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,12 +82,49 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221161034.557248-1-0xbeac@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Sasha,
+On Tue, Dec 22, 2026 at 12:10:34AM +0800, Yuansheng Yang wrote:
+> ingenic_adc_probe() calls devm_request_irq() before mapping MMIO
+> registers, putting the hardware in a passive state, or enabling the
+> IIO buffer. If an interrupt arrives during probe before
+> devm_platform_ioremap_resource(), ingenic_adc_irq() accesses an
+> unmapped adc->base; if it fires before buffer enable, it dereferences
+> a NULL iio_dev->active_scan_mask:
+> 
+>   KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+>   ingenic_adc_irq
+>   __handle_irq_event_percpu
+> 
+> Save the IRQ number in struct ingenic_adc, request it with
+> IRQF_NO_AUTOEN after hardware initialization and IIO device setup, and
+> enable/disable it in ingenic_adc_buffer_enable() and
+> ingenic_adc_buffer_disable().
 
-Please take 5cc1749b5f154 ("ALSA: hda/realtek: Drop unneeded DAC override for HONOR MagicBook Pro 16 2024") together with this backport. It drops the unneeded DAC override and corrects the speaker descriptions in the original commit.
+...
 
-af53cdc10cdea is optional and only needed for headset microphone support.
+> +	ret = devm_request_irq(dev, adc->irq, ingenic_adc_irq, IRQF_NO_AUTOEN,
+> +			       dev_name(dev), iio_dev);
+> +	if (ret < 0) {
 
-Thanks,
-Denis
+> +		dev_err(dev, "Failed to request irq: %d\n", ret);
+> +		return ret;
+> +	}
+
+We don't need the dup message. Also the ' < 0' part is redundant.
+
+	ret = devm_request_irq(dev, adc->irq, ingenic_adc_irq, IRQF_NO_AUTOEN,
+			       dev_name(dev), iio_dev);
+	if (ret)
+		return ret;
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
