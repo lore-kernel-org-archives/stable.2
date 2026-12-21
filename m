@@ -1,58 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797863958;
-	b=jD50yWcEMPT8mX4skTQqoPeeBLSfe/ePP/WYW6h/8tyhsR7qSPsY4vME0bhdjEfgX2SZ
-	 pHEZyftFxT2CUcgjjv7fBRbrOyzW7MSo6bvxFmXj2rrB8TqSg7OsLfAG0/yxgBnCIV4sR
-	 M6uIJjW0grNs0zsTtEZTP5LlhBGv4Pv1b1RkVPaO6RyTgRuLOTmqZn4493FR1UYcUkKjk
-	 /m+XWtMQN4DBZLjixmTM52Cem5J6D42MV5XJbTzTG8+KF9pGiOZXFSkEQK7P0FysmRWHv
-	 zZisePYOAJ8aCI0kjvLQhTwOzPzpMHbhuNCjIOSeWWAMXBJyYEkyoY6uqFIqGK4kipw==
+	t=1797864343;
+	b=PXogducdxOgLrBj+eTsAfWK8CnfPaJ454VCde6SRrg/R4Ulufhgso3S9qJxwSOsgLVpX
+	 dY9M7v4/puYrPMCoJ56l8mksZhwoJfeqRomWkCgALsVzRiqbJ38d9wI4OrDezmiJyxIW3
+	 U0QmmUqZF5mFWTIWcKUY7IQrv5PWVK6w8g7DQ1/+nTZRGuAMd2UaFlhFOQalkCUCZUxVE
+	 qKMhBOdTUiQ5KkV8/MgSVhiha8Hab6+1wymiYeaFz+iZNSZJgtD5izStYIQCYODbxP3G2
+	 VJaiKBnjK3squJ8cT+I8d73vPjZ1G81bERNko4MMUqILK1vs/rkV6lsuVU6cQfrCqZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797863958;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XsOL1fieH142Lyp+rRqxE/1jULFKQHvZ4cKLN/M9uR8=;
-	b=h0Mo7vFL/RFWZeHhaXxRhiFuy8VpfVlzhAXxCtj11r2PvgXeb+uCCYpCp3VrFM9exm3B
-	 ERWSYvmv/rUfrBqXFIvPKqoyR3taxvM6v3tAyZMHOik0NFU1t3q2jhF5PFy9Bmk+sMGWQ
-	 +LSi7OycJuOEDFxf+MPdS8T7PM7ZOBC0gbs1hfRE5OSLZyfk8VTf9G5sKb3fOs9BvRmnp
-	 4t7W0AtspNy73B667etW7Vu0mWfN61nH9H/pBAy/Xic+yy4mY7L5ADFxN6/hejrFDl5bn
-	 UfFgQo9bJ3d6dQIr5Ahbhr/CXSUKabgShyZ9xHVYgWGTJUc7GEW59E/e64rptqj6KKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864343;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=llKc7tXrBCGaatmdQYKpM8bXUnqGcrjIB6eZXdtAM5U=;
+	b=DXLo/TT4SC1vZEIVtvjVBlU/f5bOKV/jy2jAz+M61wUl8E+5R1eIFOFXiKpSs/bOryBu
+	 CUffRLRNk9YGviYFlPLs/Zvok0f/cZ12acfshSHr3Bh+ZXPyjvE39LEcnQ1IjtsPhE6JM
+	 AfUkjx97IAbzMCNgpjlqmX19TDplAANihf8hwplIv+CkVnPVKFipi+NcWC3oF0NwnhRH5
+	 5AISb4G/gNBvPHEuljGV3p3CWUY6ATz+tILwP7p9u7tQegeXQDvHFHXgwSpJsHic6EMqv
+	 3UFIkLuGIR80gPdA6wWMMcwC32UJMonAiN4vm/6eA522QgaHlNH7kHQw42o0esfjw7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jBT5hgzd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=qEofMPhN;
+	arc=none smtp.remote-ip=43.163.128.52
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E400606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 14:39:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F82606A31A;
+	Mon, 21 Dec 2026 14:45:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7F82606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jBT5hgzd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968B21F000D9;
-	Mon, 21 Dec 2026 14:39:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797863958;
-	bh=XsOL1fieH142Lyp+rRqxE/1jULFKQHvZ4cKLN/M9uR8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jBT5hgzd/DWRUSd8EDpztfdhc22ZCU91/5e0pcL/8ajg3LEDXfdwO+ZPJUo81xrvj
-	 SNkMQ7kfLu3SpOyM9mYf8M4O2XBPbwIdRs9F9KlAtp5JWjEjAo6lrHBuU9hGoRgf52
-	 zf8UXQEK2LAlJfvC0+Eqw/FezZFnTq73IOCeLmXyA8dojqfFaJI1SHiiUq8szcm8LB
-	 Qk1yjJKj4Bn7Ky7/KUpPI/dBKTTGTskR4u6IwUe93ZNQfuSZ1XEY1/SyDoQStZ5gkx
-	 1KvK9U2LWR9K5wHpXIg89fuL3hNALr40ICatl3gLEezOHQnUnkehEYrg97E3wD3fZJ
-	 4AFWS7ONR6sQg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	Stefan Teodorescu <fane@google.com>,
-	Kyeongmin Kim <hareh4ru@gmail.com>,
-	Chris Mason <mason@kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] KVM: x86/mmu: Allocate shadow paging metadata under slots_lock, not slots_arch_lock
-Date: Mon, 21 Dec 2026 09:39:16 -0500
-Message-ID: <20261221143823.2506039-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122022-saturate-lustrous-d91a@gregkh>
-References: <2026122022-saturate-lustrous-d91a@gregkh>
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=qEofMPhN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797864338;
+	bh=llKc7tXrBCGaatmdQYKpM8bXUnqGcrjIB6eZXdtAM5U=;
+	h=From:To:Cc:Subject:Date;
+	b=qEofMPhNPnNbeH8bWwXxpzxitV9jRU8qb/8d/VpR1o/xUficGOexlZYxDqGchJggr
+	 aCbr30OOfqLe98bJeG6m7aV+7OLy3Cn/Www0NXMmTFSD0H6ttf++r6tMSyqEI2g7Kx
+	 JEbpc8P/8UO+4902ewgX19xsqn2lNa3eFqA62K+s=
+Received: from localhost.localdomain ([240e:3bb:302a:80a1:1c72:9185:ece:73bb])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id B642C84C; Mon, 21 Dec 2026 22:45:36 +0800
+X-QQ-mid: xmsmtpt1797864336tf5vc2m67
+Message-ID: <tencent_210C2814C2409CD3CC4A40EB515BE8CBAF08@qq.com>
+X-QQ-XMAILINFO: MCbI8wyd6mEfj1ftCmioFpywScSwiL+JCd4eHy3Ing9uikiKkHXqB0RY1hyQYS
+	 4HNSPmYHgeqm3avH/fFZdD7SgY+cJeMrATbPPNv6XV09u3GtIDeBINJtzbUmphF6a9TSrJzSZyMo
+	 sz40tpk9GgTK270UAf6iJV4Fd+51iTzPggmHJtxJOiinpzyV/+hoxLH3aRS5S8W91P2AdXJg7fLw
+	 R/G+Jf16We7K1kkAoEs5/m4D7X7VRBvDq+8A5st4c1s27fK2od6+4HD7u8svQ14t04Ex96nvUUdG
+	 H+eiaRJiI0ZELnPSv+KfTtoY0au4KjLkEsh9HuY8/hUIBH5I/YHZ93FWz0kB/Y3YdvyTlCqQet53
+	 oJRa/2pypGiijy9eNiUB14fudY6I/ZW1c3UHqWUkaNAPmZUvNwYsGmkr7D3kZT1fiFVe3OGLfPk4
+	 Lt2t/mCpzIGoFltscNiy5d1FvgbHfvi3NepwLRAKn15PpFDkPcXO5qZQmnyyFmtP9OFZDZqsqJTT
+	 /vrdgpXLr5gWveamlIK/K32s9mHcmNNM2ELWMyxqvW0jofW5FC9MYJQW1ZxwYi6BTqWVKqmZIvrZ
+	 Z6uydR7ATiOvAokuqEAmYANgqPPtuXBZgN233elVnQ4xGf7WP140dD3c4Sk51iLDUcF7Bo/Ss+mK
+	 XqlVHUTTlqsGm7pPKV0h2JqcbkX2eLw7Zg5twH9JoqQDL8a+Epby8luxiD5XoZuevcQHlmjDGvkU
+	 PIa9A8E52qAGvY1scC2k4M/XmOelvTebhDWsKuCV3P/hUBeVQFDXYXAMbFBI5voQ1TfNMwCpKaP/
+	 wHi4YU2nBAjPWWEJeMIuUpSoBnifZAQnD6ef7UAX29/5h7hPr3FrE6MY+V0EGCrAIz4+Vwoy7b6M
+	 Qun5F/tXpqoK0W/MNYCkC3P549r5pBgDOTzqT2qDFtogq+Hn8mbqmcgLKf8sYdZSyk/weaYpneKI
+	 Qz5O6+P3NOTgDQIUViEEbwjARhu6yAMfcC/8wYBow+QSsStlgMGgItFnTUcP+c+v3YKgNzt9ctF0
+	 C7m1fd8tj8V7eXTcjE9YX9skxMr+7S6qxHo/TKZti/F130Pqb4OBOCZl90jpAw82RXsfPgsGE2LF
+	 v3eibvhCVc7PwMv7J0iUEId+NkUICZCFucDqqSxosLPt7amrX5gWoQ1z+J81cDepj7cOKMfHo2td
+	 GSfmLgD3+D9XD36A==
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+From: Zhang Hewei <memoriaru@foxmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-usb@vger.kernel.org,
+	badhri@google.com,
+	gregkh@linuxfoundation.org,
+	stable@vger.kernel.org
+Subject: [PATCH usb v6 0/2] usb: typec: tcpm: fix Soft Reset handling on SOP'
+Date: Mon, 21 Dec 2026 22:45:35 +0800
+X-OQ-MSGID: <20261221144535.73533-1-memoriaru@foxmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,159 +81,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
 
-From: Sean Christopherson <seanjc@google.com>
+Hi Heikki,
 
-[ Upstream commit b8d5fa9aed0d2d1f497331b827e0ce9f33436401 ]
+This is v6 of the series. It addresses the findings reported by
+sashiko-bot on the v5 resend. v5 is at
+https://patchwork.kernel.org/project/linux-usb/list/?series=1245642
 
-Protect on-demand shadow paging metadata allocations, e.g. for rmaps and
-write tracking, with slots_lock, not slots_arch_lock.  Guarding the overall
-slots and individual slot metadata with separate locks is fundamentally
-flawed, as it allows for a race where KVM can allocate metadata for the
-inactive slots.  KVM has papered over that flaw since the very beginning
-(of support for on-demand metadata allocation), by copying the metadata
-from the inactive slot to the new, active slot.
+tcpm answers a Soft Reset received on SOP' the way it answers one
+received on SOP: it enters SOFT_RESET, which resets the SOP MessageID
+counters, sends Accept on SOP and tears down the contract with the
+port partner. The cable plug that asked for the reset gets no Accept,
+and the port partner loses its contract over a reset that did not
+target it.
 
-However, eventual consistency doesn't suffice, as readers can see and use
-the active slots in the window between setting shadow_root_allocated (or
-external_write_tracking_enabled) and copying the metadata to the active
-slot.  If that happens, KVM will hit a NULL pointer dereference due to the
-metadata being invalid.  E.g. if the race is hit by a page fault handler:
+Patch 1/2 adds the MessageID duplicate check exemption for Soft Reset
+to the SOP' path, where it was missing, and limits it on both paths to
+Control Messages.
 
-  BUG: unable to handle page fault for address: 0000000000007000
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  PGD 11ecfe067 P4D 12118c067 PUD 12118d067 PMD 0
-  Oops: Oops: 0000 [#1] SMP
-  CPU: 2 UID: 1000 PID: 1069 Comm: null_rmap Not tainted 7.3.0-rc7-5a9bd5177c75d-x86_pre_alloc_meta-lock #5 PREEMPTLAZY
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
-  RIP: 0010:kvm_gfn_is_write_tracked+0x37/0x230 [kvm]
-  Call Trace:
-   <TASK>
-   mmu_try_to_unsync_pages+0x2b/0x3f0 [kvm]
-   make_spte+0x377/0x570 [kvm]
-   kvm_tdp_mmu_map+0x65a/0xa60 [kvm]
-   kvm_tdp_page_fault+0x12f/0x170 [kvm]
-   kvm_mmu_do_page_fault+0x102/0x200 [kvm]
-   kvm_mmu_page_fault+0x84/0x910 [kvm]
-   vt_handle_exit+0x1e/0x50 [kvm_intel]
-   kvm_arch_vcpu_ioctl_run+0x1891/0x23a0 [kvm]
-   kvm_vcpu_ioctl+0x2d4/0xa30 [kvm]
-   __x64_sys_ioctl+0x90/0xd0
-   do_syscall_64+0xc8/0x600
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   </TASK>
+Patch 2/2 answers a Soft Reset on SOP' directly in
+tcpm_pd_ctrl_request(): the plug's counters are reset and the Accept
+is sent on SOP'. The port stays in its state, so an SOP transition in
+progress is no longer aborted, and the contract with the port partner
+is left alone. A VDM that was in flight is stopped, as for any other
+interrupting Message. The port then either continues with
+Source_Capabilities (in SRC_VDM_IDENTITY_REQUEST) or repeats the
+interrupted discovery step (in a ready state), so that the discovery
+is not left unfinished. The step is repeated at most once until the
+plug sends a Data Message.
 
-Or in the case of external write tracking, as spelled out by Chris:
+The repeat goes through tcpm_vdm_discovery_work(). Its two Discover
+Modes steps mix up the SVID list and the index on mainline. That bug is
+separate from this series and fixed by a patch sent separately:
+https://patchwork.kernel.org/project/linux-usb/patch/tencent_758FD31C4A57EBA75B14CB050CA514794008@qq.com/
 
-        KVMGT                   memslot update        vCPU
-        =====                   ==============        ====
-        srcu_read_lock()
-        old = gfn_to_memslot()
-                                activate new
-                                drop slots_arch_lock
-                                synchronize_srcu()
-                                                      take slots_arch_lock
-                                                      allocate new's rmaps
-                                                      set the flag
-        write_lock(&kvm->mmu_lock)
-        kvm_mmu_slot_gfn_write_protect(old)
-          the flag is set
-          rmap_write_protect(&old->arch.rmap[0][idx])
+Changes since v5, addressing the sashiko-bot findings on the resend:
 
-Simply ignoring the missing pointers is not an option, as that would lead
-to all manner of impossible-to-predict behavior.
+2/2 (was 1/2)
+- Does not go through SOFT_RESET and the main state machine anymore.
+  v5 stored the receive channel in a single port field and entered
+  SOFT_RESET whatever state the port was in. That aborted an SOP
+  transition in progress and, when SRC_READY was entered again,
+  reported a pending swap as successful. The channel is now taken from
+  the received Message, and the port state is not touched.
+- Does not set the port state after the Accept on SOP' anymore. In v5
+  the SOFT_RESET state finished with tcpm_ams_finish() and
+  tcpm_set_state(port, ready_state(port), 0) after
+  tcpm_pd_send_control() had dropped port->lock, so a PORT_RESET set
+  in that window was overwritten.
+- Leaves an AMS in progress on SOP alone, and keeps the Accept on SOP'
+  from marking it as started.
+- Takes care of a VDM in flight instead of relying on re-entering the
+  ready state for that.
+- Names the right function in the commit message.
 
-Forcing page faults to retry, e.g. by bumping the MMU invalidation sequence
-counter, would address the most obvious problem, but wouldn't be a complete
-fix as there multiple paths that query write-tracking without any guards
-beyond holding kvm->srcu (because that is supposed to be _the_ guard).
+1/2 (was 2/2)
+- The exemption is limited to Control Messages on both paths. The
+  Message Type value of PD_CTRL_SOFT_RESET is also used by the
+  Extended Message Country_Info and by a reserved Data Message type.
 
-The only remotely viable alternatively would be copy metadata from the
-inactive slot to the active slot, but that would pile on more complexity
-and hacks, and would require bleeding information across the core memslot
-routines and x86 shadow paging logic.
+Testing: build-tested with CONFIG_TYPEC_TCPM=y on top of v7.4-rc7.
+1/2 also applies to and builds on 6.12.122 as is. 2/2 only applies
+to v7.3 and later; on 6.12.122 I have build-tested a variant in
+which two hunks are applied by hand and
+mod_vdm_discovery_delayed_work() is replaced with
+mod_send_discover_delayed_work(). Not tested on hardware.
 
-Lastly, using slots_lock will allow KVM to drops slots_arch_lock entirely.
+Not addressed here: tcpm_pd_send_control() builds the header of SOP'
+control messages with port->negotiated_rev, while tcpm_pd_transmit()
+passes port->negotiated_rev_prime to the TCPC for SOP'. That predates
+this series.
 
-Fixes: d501f747ef5c ("KVM: x86/mmu: Lazily allocate memslot rmaps")
-Fixes: deae4a10f166 ("KVM: x86: only allocate gfn_track when necessary")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Reported-by: Kyeongmin Kim <hareh4ru@gmail.com>
-Reported-by: Chris Mason <mason@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261208000541.76134-3-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-[ sashal: Skipped external write-tracking changes because metadata is already allocated during memory slot creation. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- arch/x86/kvm/mmu/mmu.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 5a012d758c1e1..52b9cad58cd95 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -3739,8 +3739,9 @@ static int mmu_alloc_direct_roots(struct kvm_vcpu *vcpu)
- 	return r;
- }
- 
--static int mmu_first_shadow_root_alloc(struct kvm *kvm)
-+static int mmu_first_shadow_root_alloc(struct kvm_vcpu *vcpu)
- {
-+	struct kvm *kvm = vcpu->kvm;
- 	struct kvm_memslots *slots;
- 	struct kvm_memory_slot *slot;
- 	int r = 0, i, bkt;
-@@ -3752,7 +3753,12 @@ static int mmu_first_shadow_root_alloc(struct kvm *kvm)
- 	if (kvm_shadow_root_allocated(kvm))
- 		return 0;
- 
--	mutex_lock(&kvm->slots_arch_lock);
-+	kvm_vcpu_srcu_read_unlock(vcpu);
-+
-+	lockdep_assert_once(!debug_lockdep_rcu_enabled() ||
-+			    !srcu_read_lock_held(&kvm->srcu));
-+
-+	mutex_lock(&kvm->slots_lock);
- 
- 	/* Recheck, under the lock, whether this is the first shadow root. */
- 	if (kvm_shadow_root_allocated(kvm))
-@@ -3796,7 +3802,8 @@ static int mmu_first_shadow_root_alloc(struct kvm *kvm)
- 	smp_store_release(&kvm->arch.shadow_root_allocated, true);
- 
- out_unlock:
--	mutex_unlock(&kvm->slots_arch_lock);
-+	mutex_unlock(&kvm->slots_lock);
-+	kvm_vcpu_srcu_read_lock(vcpu);
- 	return r;
- }
- 
-@@ -3808,6 +3815,11 @@ static int mmu_alloc_shadow_roots(struct kvm_vcpu *vcpu)
- 	int quadrant, i, r;
- 	hpa_t root;
- 
-+	/* Memslots can change while mmu_first_shadow_root_alloc() drops SRCU. */
-+	r = mmu_first_shadow_root_alloc(vcpu);
-+	if (r)
-+		return r;
-+
- 	root_pgd = kvm_mmu_get_guest_pgd(vcpu, mmu);
- 	root_gfn = root_pgd >> PAGE_SHIFT;
- 
-@@ -3831,10 +3843,6 @@ static int mmu_alloc_shadow_roots(struct kvm_vcpu *vcpu)
- 		}
- 	}
- 
--	r = mmu_first_shadow_root_alloc(vcpu->kvm);
--	if (r)
--		return r;
--
- 	write_lock(&vcpu->kvm->mmu_lock);
- 	r = make_mmu_pages_available(vcpu);
- 	if (r < 0)
--- 
-2.53.0
+Best regards,
+Zhang Hewei
 
