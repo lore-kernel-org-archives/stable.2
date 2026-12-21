@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875019;
-	b=Pr2jnjRBvygKncafn0j2vP2Xz6DvPC/BBba09H4ppQXZ80vul7BD+q/OvK23joI9Jfd0
-	 uLdf3xuTIKiB4nwSAmmm3m+yIPZE08mF2Z9NO/KSVF9F6jFnZwFCBeqBewSmW79bhe6BS
-	 ELYj5r75Si820TsRMIkH8OrwVvJSi+vssRVLbgtDi17FvrpBRnkXHf1MZ+f2H4plmLnKl
-	 YiRlHn/cfDlj9Vf83Kpb2Y2aNslye7INRoTdqPruPHZaix6U2+640K0NxiXYVkAxU7sgW
-	 4fJjpuo7gPtv1mTptCm5fxVV8MB/1010JKvGJ3t+SvuIluzLYEUsY8UZeZfC2ZN1r1Q==
+	t=1797875015;
+	b=gY2ifVIr800hhk9btEK6uWpbcWFWlYUlW4bqY7ilpDHqpSxuJB15qPPeI7JAMbDU9O4s
+	 aB8r4x3EtT8nxpqkuSmKl+Zn9ltHJfau/dkgD5w47lJdCpj81Esc4JLN8XmklMRH16FQG
+	 wNhPYZsPfJqF5o3VfiudCpzp2I1tENSkggJeIvoHhNsgWru8GNYDj8GGzD4N9Qu/Bqt4/
+	 k+ATlE8WyGGdZ6Kz5kGJYQVO8zKuj4q3psLf7OFINNfl5pQCIdNlEyBomGCiHvZ1+vgv1
+	 VlUOZqCqcb5v3CbqRk+IuxfdSG+Y0IXNI80AGjNVShhkwECmAnY9CcocuZhb72BsiWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875015;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=eJ1Y2byClWdTe3eX+3DxVv2ujLmpYPoLc9Og0hmigzI=;
-	b=PC0pklx9exJXTXJTFyl+YUhGLklR8GS30FUpcVpYlTDsNNg6F+KPDThKF1GHmjBfcK8/
-	 FfTi02ZgoA4GFok6VPhRvnOj4GPn6XlPYajHm+dEAxOSkidSeAcBJ+HpVBLcX2O3QmgNC
-	 BQxdkg7w3Y5re1KhkxlTJiENTUyDKqFKhwSkAsZUsfAUqmmU3mLfIy8Fs+C7Hl0xQEJhA
-	 6pcW8S7cUDX1SKp5xkJiPLXsdiBgfSsORiWzKTO23MkaUm1j7BZDCKcRnEDyMBHqpEoU7
-	 R91mfzRyA0yhv21ELc5AR7T86r2+EHZ722j1Yq/iD3mB4W5UcgE6HHU6jJ/2gfWsxoA==
+	bh=InKAvGNnASAsPGTmW17j1wBSnPalPiRQB87fEoaBPZM=;
+	b=VGwKz8oY0oQDej+u9h91JRIz+2tdp6mNfb47Ma5vJ+LAml75uKCS4xB5aJuKIHs4H1DC
+	 GaelHmW0iHzIE3NkcoBmyupDObazxQOGuPpSOfDUbUd3imrRG5yKmG4Zt8RJAuYYq3+n3
+	 lMMbbY3d6rFtB6ioxiMPBoG1Fr1OeJbCWOzYcwjgFgQ/eJnuBWknTp1PSYLkp85C5Z1ws
+	 ErRA8D7IoGfC/oR5tzJpARjyMP7NMHpG2ckyeXvUAHFqLTHR8h/zh67rm1z4DcXh1XWYI
+	 AC5XKrnwxGGLroKTk4tXW9GmYfn6y5bq3jXRuvTbwq5EZb3kmfossSmc/6uisbsRrjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVA+wY+G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaE4hjx2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF5C060C7BAC;
-	Mon, 21 Dec 2026 17:43:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0F460C7B9C;
+	Mon, 21 Dec 2026 17:43:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVA+wY+G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD37E1F000DC;
-	Mon, 21 Dec 2026 17:43:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaE4hjx2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D20C1F000D9;
+	Mon, 21 Dec 2026 17:43:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875018;
-	bh=eJ1Y2byClWdTe3eX+3DxVv2ujLmpYPoLc9Og0hmigzI=;
+	s=k20260515; t=1797875014;
+	bh=InKAvGNnASAsPGTmW17j1wBSnPalPiRQB87fEoaBPZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gVA+wY+GPTBOBDZnH3YZDOGRsfip3JQO1muNl0XszAz5Se+gXpBk+xzEMQ71IZ5Sv
-	 G+b4N/0obzKe49NUEHvubTvqZV1kg4k55hf17khskC8es6ONqH6FcXR2GHgvj9W8Jk
-	 9FrGOtLXlbj/iAsfOzeuTtJQIdRGEXjzXskNzcJxCNQSlwJvFZmtS+EdugvoVMBfF7
-	 8RVt+Sy6qq0SfdmAazD6UYNFCZm8ieqvXizEQLxOTYpT3D6iudYo6BX4hNmTot3qCI
-	 yjpOESQfsSynJ6K9VPZzI+udi5N2Z8ZTTuUTVWS7mOqsk2VigTUcjohkEvfjBTt/x/
-	 GtEsAz0ncNkYw==
+	b=LaE4hjx2kINIdr7EbG1a2c7fAH9mwmyjDmm5Vn60oUo24FzbnnzhQ8asT3B66ma2z
+	 3ONFYsevGpIWkGjO2ItfzIqIQpVP0GIYEMGsIACFEgWOwKCeBsF+iE49zH0lQRCcdP
+	 PJ4/7UA8i5gN29wupR68aLcde4cBfvynfaQFm0NrxEV0X6T9m5rnf8k6C0r3FivfKU
+	 2gFBGA0nlqr2zwLtPWira7QQYyzjQIoo7cQcybrXPl7Qw38+UrbCZhLQN6u5hExw+5
+	 +EXUzNrqnwV8N6yIlrGi7HnXEbEdf4dOTj25O5iad+0D7WKnazehM3zrfFMQWgyA5M
+	 gXGAT2mXNiMrA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Wake Liu <wakel@google.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+Cc: Zhang Heng <zhangheng@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	a.zummo@towertech.it,
-	shuah@kernel.org,
-	linux-rtc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] selftests: rtc: fix flaky date_read_loop test
-Date: Mon, 21 Dec 2026 12:05:10 -0500
-Message-ID: <20261221171316.1184659-995-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] ALSA: hda: cs35l41: Add support for HP OmniBook 7 Laptop 16-ay0xxx
+Date: Mon, 21 Dec 2026 12:05:08 -0500
+Message-ID: <20261221171316.1184659-993-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,279 +71,333 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Wake Liu <wakel@google.com>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-[ Upstream commit 82e7babfb39fc5a4f58f2fe725876363810f35bb ]
+[ Upstream commit fd86c06ad6147c07fe6dff2d548a70bc9dce5c91 ]
 
-The test case rtc.date_read_loop in rtctest.c fails intermittently because
-it checks that the RTC time does not advance by more than 1 second per loop
-iteration. However, the loop sleeps for 11ms via nanosleep(), and if the
-test thread is descheduled by the OS scheduler (e.g., under heavy system
-load in a VM), more than 1 second can elapse between consecutive RTC reads.
-This causes the next RTC time read to be 2 or more seconds ahead of the
-previous read, triggering a test assertion failure.
+Add a configuration entry for the HP OmniBook 7 Laptop 16-ay0xxx,
+which uses the HDA subsystem ID 103C8E13.
 
-To make the test more resilient against OS scheduling delays, measure the
-real elapsed time between iterations using a monotonic clock
-(clock_gettime(CLOCK_MONOTONIC)), and compute the actual number of seconds
-elapsed (delta_s) between consecutive RTC reads. Then dynamically adjust
-the assertion to:
-ASSERT_GE(prev_rtc_read + delta_s + 1, rtc_read);
+The laptop has a malformed _DSD which causes the cirrus,dev-index
+property to fail to parse, so it needs to be supported using the
+configuration table.
 
-Signed-off-by: Wake Liu <wakel@google.com>
-Link: https://patch.msgid.link/20260929152212.2092062-1-wakel@google.com
-Signed-off-by: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222202
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261105014535.47907-1-zhangheng@kylinos.cn
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should this be backported to 7.3.y? `selftests: rtc: fix flaky
-date_read_loop test` (upstream 82e7babfb39fc)
+**Backport the HP OmniBook 7 16-ay0xxx quirk to the checked-out Linux
+v7.3.6 tree, using the corrected upstream peak boost current of 4,000
+mA.** Two owners reported that both speaker amplifiers failed to probe.
+One verified that the quirk restored stereo playback through suspend and
+resume. The submitted commit uses 4,500 mA, which Cirrus subsequently
+changed for this exact board. I verified that the corrected two-line
+backport applies and compiles on v7.3.6 without any prerequisite commit.
+[Verified two-line
+backport](/tmp/cs35l41-review.23E8fuOC/corrected.patch) · [Hardware
+test](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c5) · [Cirrus c
+orrection](https://patch.msgid.link/20261105170341.219204-1-
+sbinding@opensource.cirrus.com)
 
-**Recommendation: yes.** The patch only changes a selftest, so it can't
-cause a kernel regression. It stops false failures that Android VTS sees
-in up to 15–18% of runs, the RTC maintainer acked it, and it applies
-cleanly to this tree.
+### Phase 1 — Commit message
 
-The local tree is **v7.3.6**. Upstream commit 82e7babfb39fc is in
-`origin/master` and next-20261020 but not in this tree.
+- **1.1 Record:** Subsystem `ALSA: hda: cs35l41`, action `Add`. Commit
+  `fd86c06ad614` adds a board configuration for the HP OmniBook 7 Laptop
+  16-ay0xxx, subsystem ID `103C8E13`. [Upstream commit](https://linux.go
+  oglesource.com/linux/kernel/git/torvalds/linux/+/fd86c06ad6147c07fe6df
+  f2d548a70bc9dce5c91)
+- **1.2 Record:** The complete trailers are `Closes:
+  https://bugzilla.kernel.org/show_bug.cgi?id=222202`, `Signed-off-by:
+  Zhang Heng <zhangheng@kylinos.cn>`, `Link:
+  https://patch.msgid.link/20261105014535.47907-1-zhangheng@kylinos.cn`,
+  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  `Cc` trailers. The hardware test is recorded in Bugzilla.
+- **1.3 Record:** The author identifies a malformed ACPI `_DSD` that
+  prevents parsing `cirrus,dev-index`. The proposed remedy is to supply
+  the amplifier configuration from the driver table. The commit body
+  gives no kernel version, trace, or listening-test result.
+- **1.4 Record:** “Add support” describes a hardware bug fix. The
+  existing driver already recognizes the amplifiers, but the board
+  firmware prevents their initialization.
 
-## Phase 1: Commit message
+### Phase 2 — Diff
 
-- **1.1 Subject.** Subsystem `selftests: rtc:`, verb "fix". It fixes a
-  test that fails intermittently on a false 1-second bound.
-- **1.2 Tags.**
-  - Author SoB: Wake Liu (Google).
-  - Maintainer SoB: Alexandre Belloni (RTC maintainer), with `Link:` to
-    `20260929152212.2092062-1-wakel@google.com`.
-  - There are no Fixes:, Reported-by: or Cc: stable tags.
-  - The posted RESEND carried `Acked-by: Alexandre Belloni`. The applied
-    commit doesn't show it, because Alexandre applied it himself and
-    only his SoB was added.
-- **1.3 Body.** `date_read_loop` asserts that the RTC moves forward by
-  at most 1 s per iteration. If the thread is descheduled for more than
-  1 s (for example a loaded VM), the RTC legitimately moves 2 s or more
-  and the assertion fails. The fix measures the real elapsed time with
-  CLOCK_MONOTONIC and allows `delta_s + 1`.
-  - Record: the symptom is a spurious kselftest failure. No kernel bug
-    is involved.
-- **1.4 Hidden fix?** No. It is an explicit test-correctness fix.
+- **2.1 Record:** One file, `sound/hda/codecs/side-
+  codecs/cs35l41_hda_property.c`, **+2/−0**. Both hunks add static table
+  entries. No function changes.
+- **2.2 Record:** The first hunk supplies a two-amplifier, left/right,
+  internal-boost configuration for `103C8E13`. The second maps `CSC3551`
+  plus that subsystem ID to `generic_dsd_config()`. On successful
+  lookup, probe bypasses the malformed firmware properties. Both rows
+  are needed.
+- **2.3 Record:** This is a board-specific firmware workaround. The
+  reporter’s decoded ACPI shows two GPIO name/value pairs packed into
+  one four-element property. The local ACPI validator requires two
+  elements per property and skips the malformed property set. That
+  explains why even `cirrus,dev-index` becomes unavailable. [Decoded
+  firmware
+  report](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c2) ·
+  [Local ACPI validator](/home/sasha/linux-
+  cve/drivers/acpi/property.c:322)
+- **2.4 Record:** The exact device match and reuse of an existing helper
+  keep the change narrow. The material concern is the `4500` value. The
+  local driver writes it to the amplifier’s peak-current register, and
+  upstream commit `e0f6c0c60adc` changed this board to `4000`. [Register
+  programming](/home/sasha/linux-
+  cve/sound/soc/codecs/cs35l41-lib.c:1060) · [Upstream correction](https
+  ://patch.msgid.link/20261105170341.219204-1-
+  sbinding@opensource.cirrus.com)
 
-## Phase 2: Diff
+### Phase 3 — Git history
 
-- **2.1 Inventory.** One file, `tools/testing/selftests/rtc/rtctest.c`,
-  +9/−2, all inside `TEST_F_TIMEOUT(rtc, date_read_loop, …)`. Surgical.
-- **2.2 Flow change.** A monotonic timestamp is taken after each
-  `RTC_RD_TIME`. `delta_s` is the difference in whole seconds between
-  consecutive timestamps. The upper-bound assertion goes from `prev + 1`
-  to `prev + delta_s + 1`.
-- **2.3 Bug class.** A logic error in the test: the assertion assumes
-  the loop never stalls for more than 1 s.
-- **2.4 Fix quality.**
-  - CLOCK_MONOTONIC never goes backwards, so `delta_s >= 0`. The new
-    bound is therefore always at least as loose as the old one. It
-    cannot create a failure the old test didn't have.
-  - Sashiko raised two points during review:
-    - **Suspend:** CLOCK_MONOTONIC does not count time spent suspended.
-    - **Preemption window:** the thread can be preempted between the
-      ioctl and `clock_gettime`.
-  - Neither makes things worse than before. A suspend or preemption that
-    leaves a more-than-1 s gap failed the old test too. These cases are
-    only partly fixed.
-  - Record: obviously correct and only loosens the check. No kernel-side
-    risk.
+- **3.1 Record:** Blame traces the generic configuration table and
+  lookup to `8c4c216db8fb`, first present in v6.7. The neighboring HP
+  entries came from `33e5e648e631`. The Realtek-side entry for this
+  exact board came from `29951021367f`, first present in v6.15 and an
+  ancestor of this checkout. Blame cannot date the firmware defect
+  itself.
+- **3.2 Record:** No `Fixes` trailer identifies a kernel regression. The
+  documented defect is in the board firmware.
+- **3.3 Record:** Local file history includes other model quirks and a
+  board-specific boost correction. The upstream neighboring entries came
+  from `e72cc359a603` and `85ef6509bfc1` for different OmniBooks. Their
+  absence here affects patch context only.
+- **3.4 Record:** Zhang Heng is a recurring HDA quirk contributor. The
+  path-limited author history includes the related OmniBook 7 14-hg0xxx
+  change, `85ef6509bfc1`. `MAINTAINERS` lists Takashi Iwai under SOUND
+  and David Rhodes and Richard Fitzgerald under Cirrus codec drivers.
+- **3.5 Record:** The table types, lookup helper, I²C driver, and
+  matching Realtek fixup are present. The later Cirrus correction
+  changes one field for this board and can be folded into the new row.
+  The subsequent boost patch `2aa774d278af` changes four *other* IDs and
+  leaves `103C8E13` at 4,000 mA.
 
-## Phase 3: Git history
+### Phase 4 — Mailing list and bug report
 
-- **3.1 Blame.** Every line in the loop comes from 2aaa36e95ea58
-  ("selftests/rtc: continuously read RTC in a loop for 30s"). That
-  commit landed in the 2022-05 kselftest pull (v5.19 cycle) and is in
-  this tree.
-- **3.2 Fixes: target.** There is no Fixes: tag. The buggy assertion
-  comes from 2aaa36e95ea58, which is present here.
-- **3.3 File history.** The later local changes (0cd73ab4df45e,
-  2a027d6bb6600, 1ad999870a86d, e6fbd1759c9ec) don't touch this test.
-  Upstream after this commit there are three rtctest changes
-  (ec55c6e9c5cfb, 7980352c78f5a, bd55831c0bfc0), all about skip
-  handling. They aren't follow-ups to this fix, and it doesn't need
-  them. Standalone.
-- **3.4 Author.** Wake Liu is a regular kselftest contributor (futex
-  harness migration, timers, mm and net selftest fixes), apparently
-  doing Android VTS hygiene.
-- **3.5 Dependencies.** None. `<time.h>` is already included, and
-  `clock_gettime` is in libc.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. It found
+  one revision, v1. Takashi Iwai replied that he had applied it. The
+  retrieved thread contained no objection, requested revision, or stable
+  nomination. [Original submission](https://lore.kernel.org/all/20261105
+  014535.47907-1-zhangheng@kylinos.cn/) · [Maintainer
+  reply](https://lore.kernel.org/all/871p8zu37u.wl-tiwai@suse.de/)
+- **4.2 Record:** The submission went to Iwai, with `linux-sound`, the
+  Cirrus patches list, `linux-kernel`, and `robin.traftec@gmail.com`
+  copied. Iwai’s reply establishes maintainer acceptance. There was no
+  formal reviewer trailer.
+- **4.3 Record:** Two owners reported both amplifier instances failing
+  with `-EINVAL`. One described quiet, distorted speakers and errors on
+  every boot. The other reported a silent right speaker, then tested the
+  exact two added lines on Fedora kernel `7.2.15-200.fc44.x86_64`. Both
+  channels worked in `speaker-test`, audio survived suspend/resume, and
+  both amplifiers loaded speaker-protection firmware and applied
+  calibration. The tested attachment’s patch ID matches the candidate.
+  [Original
+  report](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c0) ·
+  [Second report](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c2)
+  · [Test result](https://bugzilla.kernel.org/show_bug.cgi?id=222202#c5)
+- **4.4 Record:** The candidate was a standalone submission. The
+  separate Cirrus posting explicitly includes `103C8E13` and changes its
+  peak current from 4,500 to 4,000 mA. The later four-model correction
+  preserves that value. [Cirrus board settings](https://patch.msgid.link
+  /20261105170341.219204-1-sbinding@opensource.cirrus.com) · [Later
+  four-model correction](https://patch.msgid.link/20261118120932.61495-
+  1-sbinding@opensource.cirrus.com)
+- **4.5 Record:** A stable-list search for `103C8E13` or `16-ay0xxx`
+  returned no matches. I found no stable-specific objection or
+  nomination in the retrieved discussions.
 
-## Phase 4: Mailing list
+### Phase 5 — Code semantics
 
-- **4.1 Thread.** `b4 dig` found v1 on 2026-04-30
-  (`20260430120313.4078185-1-wakel@google.com`). It was pinged on 06-15,
-  08-13 and 08-28, and resent on 09-29. The code never changed between
-  postings.
-  - Alexandre Belloni acked it on 2026-06-15 and applied it on
-    2026-10-19 (`b4-ty`).
-  - There were no NAKs. The only critique was Sashiko's two "Medium"
-    notes. Nobody acted on them, and as shown in 2.4 they aren't
-    regressions.
-- **4.2 Reviewers.** The RTC maintainer (Alexandre) and the kselftest
-  maintainer (Shuah) were addressed. The maintainer acked and applied
-  it.
-- **4.3 Bug report.** The RESEND cover note says: "We are still seeing
-  this test fail intermittently in Android VTS (about 15-18% of runs on
-  some devices)."
-- **4.4 Series.** Single patch.
-- **4.5 Stable list.** A lei search of lore/stable for `date_read_loop`
-  returned 0 matches. No prior stable discussion.
+- **5.1 Record:** The changed objects are `cs35l41_config_table[]` and
+  `cs35l41_prop_model_table[]`. The consumers are `generic_dsd_config()`
+  and `cs35l41_add_dsd_properties()`. [Configuration
+  lookup](/home/sasha/linux-cve/sound/hda/codecs/side-
+  codecs/cs35l41_hda_property.c:243) · [Model
+  dispatch](/home/sasha/linux-cve/sound/hda/codecs/side-
+  codecs/cs35l41_hda_property.c:576)
+- **5.2 Record:** On this board, `cs35l41_hda_i2c_probe()` calls
+  `cs35l41_hda_probe()`, which calls `cs35l41_hda_read_acpi()`. That
+  function tries the model table before calling the firmware parser. The
+  common probe also has an SPI caller, but the local Realtek quirk
+  explicitly selects two I²C components for this board. [I²C
+  probe](/home/sasha/linux-cve/sound/hda/codecs/side-
+  codecs/cs35l41_hda_i2c.c:14) · [Realtek board
+  entry](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7884)
+- **5.3 Record:** `generic_dsd_config()` derives the amplifier index
+  from the I²C address, handles GPIO and speaker-ID lookup, assigns the
+  channel and boost settings, and marks the configuration valid. Later,
+  `cs35l41_hda_apply_properties()` calls `cs35l41_init_boost()`, which
+  programs the peak current. [Property application](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:1698)
+- **5.4 Record:** The failure occurs during device probe. Without the
+  quirk, the reported `cirrus,dev-index` error propagates back through
+  probe before `component_add()`. Ordinary playback exposes the
+  resulting speaker problem. No userspace race or special privilege is
+  required. [Probe error path](/home/sasha/linux-
+  cve/sound/hda/codecs/side-codecs/cs35l41_hda.c:1985)
+- **5.5 Record:** Existing entries such as `10431433` use the same two-
+  table pattern. The differing boost currents across HP models explain
+  why copying a neighboring board’s current is insufficient evidence for
+  this board.
 
-## Phase 5: Code semantics
+### Phase 6 — Checked-out tree
 
-- **5.1 Functions changed.** Only the `date_read_loop` test body.
-- **5.2 Callers.** Only the kselftest harness runs it. No kernel code is
-  involved.
-- **5.3 Callees.** `ioctl(RTC_RD_TIME)`, `clock_gettime`,
-  `nanosleep_with_retries`.
-- **5.4 Reachability.** It runs whenever someone runs `rtctest`: CI,
-  Android VTS, LKFT and KernelCI-style kselftest runs against stable
-  kernels.
-- **5.5 Similar patterns.** There is no other CLOCK_MONOTONIC or
-  `clock_gettime` use in `selftests/rtc`. No sibling instances.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The amplifier tables lack `103C8E13`. The separate
+  Realtek table already matches `103c:8e13` to
+  `ALC287_FIXUP_CS35L41_I2C_2`. The local tree therefore has both the
+  affected path and the codec-side prerequisite.
+- **6.2 Record:** The unchanged upstream diff fails `git apply --check`
+  because `103C8E60` and `103C8F07` are absent from the surrounding
+  context. I placed the two rows after `103C8CDE` in each table. Both
+  the original-value and corrected-value variants passed `git apply
+  --check` and compiled as x86-64 `cs35l41_hda_property.o` against this
+  checkout. The tracked source was unchanged. [Corrected
+  backport](/tmp/cs35l41-review.23E8fuOC/corrected.patch)
+- **6.3 Record:** A search of the local sound tree found this ID only in
+  the Realtek quirk. That entry arranges the two codec components but
+  does not supply the amplifier properties. I found no equivalent local
+  fix.
 
-## Phase 6: This tree
+### Phase 7 — Subsystem context
 
-- **6.1 Code present?** Yes. Lines 114–153 of `rtctest.c` match the
-  patch's pre-image exactly.
-- **6.2 Apply.** `git apply --check` of the upstream patch succeeds
-  cleanly.
-- **6.3 Related fixes.** None present.
+- **7.1 Record:** **PERIPHERAL**, ALSA HDA Cirrus CS35L41 side codec.
+  The change affects a specific laptop board’s built-in audio.
+- **7.2 Record:** The side-codec directory is actively maintained. Its
+  local history includes an October CS35L41 ACPI probe-error fix and
+  November side-codec fixes. Changes to this particular property table
+  are comparatively infrequent and include targeted model additions and
+  corrections.
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-- **7.1** kselftest for RTC. Peripheral, and test-only.
-- **7.2** Low churn. The file is mature.
+- **8.1 Record:** The affected population is users of `CSC3551`
+  amplifiers on board `103C8E13` with the CS35L41 HDA I²C driver
+  enabled. The board match limits the behavior change.
+- **8.2 Record:** Normal device enumeration is sufficient. The original
+  reporter saw the failure on every boot, and a second owner confirmed
+  it on another unit. The first reported Ubuntu kernels
+  `6.11.0-29-generic` and `7.0.0-38-generic`, and the second reported
+  Fedora `7.2.12-200.fc44.x86_64`. These are observations from the
+  reports. The backport decision is for v7.3.6 only.
+- **8.3 Record:** **MEDIUM severity.** Both amplifier probes fail and
+  built-in speaker output is materially impaired. The reports establish
+  an audio failure without a kernel crash or data loss.
+- **8.4 Record:** **High benefit for affected owners, low regression
+  risk for the corrected backport.** The hardware test establishes the
+  benefit of the quirk. The exact-ID match bounds its reach. The 500 mA
+  discrepancy matters because it reaches a hardware register, so the
+  recommended backport uses the later Cirrus value.
 
-## Phase 8: Impact and risk
+### Phase 9 — Synthesis
 
-- **8.1 Who is affected.** Anyone running rtc kselftests on 7.3.y,
-  including Android VTS and LKFT-type CI.
-- **8.2 Trigger.** A scheduling stall of more than 1 s during a 30 s
-  loop. That is common on loaded VMs and devices (15–18% of runs on some
-  devices).
-- **8.3 Severity.** Low for the kernel itself, since no runtime
-  behaviour changes. Medium for testing, because false failures hide
-  real regressions and waste triage time.
-- **8.4 Risk/benefit.** Kernel risk is zero (userspace test only). Test
-  risk is negligible: the bound only loosens, by at most `delta_s`. The
-  benefit is real CI noise reduction.
+- **9.1 Record:** Evidence for backporting includes two independent
+  reports, matching probe logs, a successful hardware test, existing
+  local driver support, and a two-line implementation. Evidence against
+  taking the submitted diff unchanged is the superseded boost value and
+  the failed context check. The remaining uncertainty is on-device
+  validation of the corrected 4,000 mA row on v7.3.6.
+- **9.2 Record:** Stable criteria for this candidate and its local
+  backport are assessed below.
 
-## Phase 9: Synthesis
-
-**For:**
-- Fixes a false failure that is documented and widespread.
-- Acked and applied by the maintainer.
-- 11 lines, applies cleanly, and the code exists here unchanged since
-  2022.
-- No kernel risk.
-- Stable trees routinely take selftest fixes like this, since kselftests
-  are run against stable.
-
-**Against:**
-- It doesn't fix a kernel bug.
-- It only partly fixes the flakiness (the suspend and preemption-window
-  cases remain), but it is never worse than the current code.
-
-**Stable rules:**
-
-| # | Criterion | Result |
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1 | Obviously correct and tested | PASS: the assertion can only
-loosen; it runs in Android VTS |
-| 2 | Fixes a real bug | PASS: a real test bug causing false failures |
-| 3 | Important issue | FAIL in the strict sense (no crash or
-corruption); test-infrastructure category |
-| 4 | Small and contained | PASS: +9/−2 in one test function |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to this tree | PASS: clean apply verified |
+| Obviously correct and tested | **FAIL for the unchanged candidate** |
+The exact patch passed a hardware test, but Cirrus superseded its
+current setting. The corrected row matches upstream and compiled
+locally. Its on-device test remains unverified. |
+| Fixes a real user-visible bug | **PASS** | Two owners reported probe
+failures and impaired speakers. One confirmed recovery. |
+| Important issue | **PASS** | Persistent loss or distortion of built-in
+speaker output qualifies as a hardware quirk under the local stable
+rules. |
+| Small and contained | **PASS** | Two added rows in one driver file. |
+| No new feature or API | **PASS** | Uses the existing board-match,
+configuration, and probe paths. |
+| Applies to this tree | **PASS with the supplied backport** | The
+corrected two-line diff passed `git apply --check` and object
+compilation. |
 
-**Exception category:** effectively a test fix, comparable to a build or
-doc fix, with zero runtime risk.
+- **9.3 Record:** The applicable exception is a hardware-specific
+  firmware workaround in an existing driver. The local stable rules
+  explicitly include hardware quirks. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9)
+- **9.4 Record:** Select the board quirk for v7.3.6 with
+  `boost_peak_milliamp = 4000` folded into the configuration row. The
+  two-line backport is self-contained.
 
-## Verification
+### Verification
 
-- [Phase 1] Read the commit message and tags. Found the author SoB, the
-  maintainer SoB and `Link:`. No Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Diff: +9/−2 in one test function. I checked that `delta_s >=
-  0` makes the new assertion no stricter than the old one.
-- [Phase 3] `git blame`: the loop lines come from 2aaa36e95ea58. `git
-  describe --contains` places it in the 2022-05 kselftest pull, and it
-  is in this tree.
-- [Phase 3] `git log 82e7babfb39fc..origin/master --
-  tools/testing/selftests/rtc/`: three later skip-handling commits, none
-  of them a follow-up.
-- [Phase 3] `git merge-base --is-ancestor 82e7babfb39fc HEAD`: not in
-  the tree. It is in `origin/master` (next-20261020).
-- [Phase 4] `b4 dig -c 82e7babfb39fc` and a lei fetch of all 8 thread
-  messages: v1 on 04-30, pings, the Alexandre ack on 06-15, the RESEND
-  on 09-29, Sashiko's two notes, and "Applied" on 10-19. The Android VTS
-  failure rate (15–18%) comes from the author's RESEND note.
-- [Phase 4] lei search of lore/stable for `date_read_loop`: 0 matches.
-- [Phase 5] `git grep` for `clock_gettime`/`CLOCK_MONOTONIC` in
-  `selftests/rtc`: none in this tree.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The local code matches the
-  pre-image, `git apply --check` succeeds, and `<time.h>` is already
-  included.
-- UNVERIFIED: I did not build or run the modified test on this tree.
+| Phase | Verification actions and results |
+|---|---|
+| 1 | Located the candidate by path-limited subject search on
+`origin/master`. `git show` confirmed the subject, author, body, and
+four trailers. |
+| 2 | `git show --numstat --patch` confirmed both hunks and +2/−0. Read
+the configuration structure, ACPI validator, and register-write path to
+verify field meanings and effects. |
+| 3 | Ran line-limited `git blame`, path-limited file and author logs,
+targeted `git show`, and `git merge-base --is-ancestor` checks against
+`HEAD` and release tags. Inspected both later boost commits to identify
+which one changed this ID. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read the saved thread.
+Direct web-tool retrieval failed, but `curl` retrieved the Bugzilla
+page, comments, and tested attachment. `git patch-id --stable` matched
+the attachment and commit at `411717bc09d53ca9939ba56dc8da8de5c139c3ad`.
+`lei` retrieved the follow-up discussions and searched the stable
+archive. |
+| 5 | Semcode was unavailable. `git grep` and direct source reads traced
+the I²C and SPI callers, board-specific Realtek dispatch, property
+parser, configuration helper, component registration, and boost register
+write. |
+| 6 | Checked `git describe HEAD`, the Makefile version, local ID
+matches, and file history. Dry-ran the original and adapted patches.
+Built both adapted objects and verified that the corrected object
+contains `103C8E13`. `git diff HEAD` showed no change to the tracked
+driver file. |
+| 7 | Read the SOUND and Cirrus `MAINTAINERS` entries, the side-codec
+Kconfig, and the last 20 path-limited subsystem commits. |
+| 8 | Cross-checked the two owners’ symptoms and test results against
+local probe behavior. Verified that `boost_peak_milliamp` feeds
+`CS35L41_BSTCVRT_PEAK_CUR`. |
+| 9 | Compared the corrected rows with `e0f6c0c60adc` and the upstream
+tree, rechecked the final diff’s +2/−0 count and applicability, and read
+the checked-out stable rules. **Unverified:** a physical v7.3.6 test at
+4,000 mA. The recorded listening and suspend/resume test used 4,500 mA.
+|
 
 **YES**
 
- tools/testing/selftests/rtc/rtctest.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ sound/hda/codecs/side-codecs/cs35l41_hda_property.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/testing/selftests/rtc/rtctest.c b/tools/testing/selftests/rtc/rtctest.c
-index edc97bbd6a1a7..3588dacf41ffd 100644
---- a/tools/testing/selftests/rtc/rtctest.c
-+++ b/tools/testing/selftests/rtc/rtctest.c
-@@ -116,6 +116,7 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
- 	long iter_count = 0;
- 	struct rtc_time rtc_tm;
- 	time_t start_rtc_read, prev_rtc_read;
-+	struct timespec prev_mono, cur_mono;
- 
- 	if (self->fd == -1 && errno == ENOENT)
- 		SKIP(return, "Skipping test since %s does not exist", rtc_file);
-@@ -126,25 +127,31 @@ TEST_F_TIMEOUT(rtc, date_read_loop, READ_LOOP_DURATION_SEC + 2) {
- 
- 	rc = ioctl(self->fd, RTC_RD_TIME, &rtc_tm);
- 	ASSERT_NE(-1, rc);
-+	clock_gettime(CLOCK_MONOTONIC, &prev_mono);
- 	start_rtc_read = rtc_time_to_timestamp(&rtc_tm);
- 	prev_rtc_read = start_rtc_read;
- 
- 	do  {
- 		time_t rtc_read;
-+		time_t delta_s = 0;
- 
- 		rc = ioctl(self->fd, RTC_RD_TIME, &rtc_tm);
- 		ASSERT_NE(-1, rc);
-+		clock_gettime(CLOCK_MONOTONIC, &cur_mono);
- 
- 		rtc_read = rtc_time_to_timestamp(&rtc_tm);
-+		delta_s = cur_mono.tv_sec - prev_mono.tv_sec;
-+
- 		/* Time should not go backwards */
- 		ASSERT_LE(prev_rtc_read, rtc_read);
--		/* Time should not increase more then 1s at a time */
--		ASSERT_GE(prev_rtc_read + 1, rtc_read);
-+		/* Time should not increase more then elapsed time + 1s */
-+		ASSERT_GE(prev_rtc_read + delta_s + 1, rtc_read);
- 
- 		/* Sleep 11ms to avoid killing / overheating the RTC */
- 		nanosleep_with_retries(READ_LOOP_SLEEP_MS * 1000000);
- 
- 		prev_rtc_read = rtc_read;
-+		prev_mono = cur_mono;
- 		iter_count++;
- 	} while (prev_rtc_read <= start_rtc_read + READ_LOOP_DURATION_SEC);
- 
+diff --git a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+index c50c7e6895336..9584320582854 100644
+--- a/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
++++ b/sound/hda/codecs/side-codecs/cs35l41_hda_property.c
+@@ -85,6 +85,7 @@ static const struct cs35l41_config cs35l41_config_table[] = {
+ 	{ "103C8C51", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+ 	{ "103C8CDD", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4100, 24 },
+ 	{ "103C8CDE", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
++	{ "103C8E13", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+ 	{ "103C8E60", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 4500, 24 },
+ 	{ "103C8F07", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 0, 1, -1, 1000, 3900, 24 },
+ 	{ "104312AF", 2, INTERNAL, { CS35L41_LEFT, CS35L41_RIGHT, 0, 0 }, 1, 2, 0, 1000, 4500, 24 },
+@@ -543,6 +544,7 @@ static const struct cs35l41_prop_model cs35l41_prop_model_table[] = {
+ 	{ "CSC3551", "103C8C6A", hp_i2c_int_2amp_dual_spkid },
+ 	{ "CSC3551", "103C8CDD", generic_dsd_config },
+ 	{ "CSC3551", "103C8CDE", generic_dsd_config },
++	{ "CSC3551", "103C8E13", generic_dsd_config },
+ 	{ "CSC3551", "103C8E60", generic_dsd_config },
+ 	{ "CSC3551", "103C8F07", generic_dsd_config },
+ 	{ "CSC3551", "104312AF", generic_dsd_config },
 -- 
 2.53.0
 
