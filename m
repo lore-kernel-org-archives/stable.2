@@ -1,66 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874395;
-	b=He6iycj6gjVh3WlOFXzXmu3Dvo330YwzrlAmy+VcBRL4a3O9ugtHhb/gcbuAOe2YtMyH
-	 uXzKg8JfhpScafMJklzAj48ovUH6IDJeXRAVAtG/ejw3syrit7thSV/EsLM8H38y5Bxvo
-	 FrYLP9+zIJ5FPptIlnO8mt+rtWDTUWxwqQJgHBSirOp1ti4ORli6QUQIY4aGpd+WYfaAU
-	 HfrwovYhNbee1PIarjzAkVW336q46irkHnppfgAFxTK/CKlNgCGg4+xSGdh8XfY5BVcPn
-	 I4IqF2TmCa+PcmqkCLWLM3HDr9xfShE6Sfu0EQUaXAf4PY3Qyf56kITim8Zljlbdutg==
+	t=1797874391;
+	b=M9u3a4ihZ95El6Tfx9Y+6nyHux2dQ4fuG2mHYsdoNqxrG/2l+vjf1ucyNmV+uKQ/uEhu
+	 z6dHUlQh7jH6uMHIp7esJyMb0RUrCECeYLk6IchE2wK/EWn03tZ6TrLs7aIgS9u7XNPdf
+	 BtmYMoPS+dM3yKfaU3kmcnSlL1BopUUXuz3QCgUtEiC3/qwuw84gzSk5PEsE8aX9Jxmu/
+	 lwEpipp9jda1nhYuRHqiRwueIu8IjNhV33ltwtr4/ddsvd9F5eh2hOkrX46nsw4Y2Tx+4
+	 LBV2WEuseDFwhESFtrLYswr25f35q7r16IeWrJtbmK01CLjXBlEJxNmDe+OUHNyKzwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874391;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=TAqsxxkHmvyu05AG5wjCgeskgDrTpxw+cpSWzPDRoEo=;
-	b=K6AZAhM+4IsK79I+z68T3f/41+Ng9ViqLWIhGHWYVES5qTUqOKvhGLZd7H71njTR+o79
-	 j4ED5fdubfw0gXENsDuq3lz3wiuM9mm3MPvrSjDlH2t9oPts2anBMt6UzFQh1Kx3EYcEv
-	 /cDSvxlWeIBb7mcjLzssX76WnAW+PvGoRUpojxjl8+g24whoNn+1usyAeMKlsydKVnzYl
-	 lWbWocPdC20aGyiwDTSNadAFlzGKAXxGHZQA+GOrzYulrVHXcfzo6ag18LdFGUR/yfGrN
-	 j4VEqtZGlypeJ0TNWIUNKslepwjBkEGs8TxwRfSuniv+xQxKTZItVZFbVs0sRlSGSfg==
+	bh=/QM9CgWZ4+mdDPdaZU3vL5KZiHd/E2ejK1xDrFGgk30=;
+	b=BUGlTH80CKLi0YyWBxQ19Z693TIKkEAraK7rHUoxgjXAGIHmJDexAAImEbx5nEOXS116
+	 zi+dougF8cHV2X3XQvILAnCTuUo6SMv4Vs8mCFLQHnKQh/9OaGc6Sarq2kClZVTpNjxmp
+	 DqtLXZzEslCdY9zuAA5C20vjhFMW/Twz7tii4D7+jdwVVCgLVJ/4dBlMK01zrVE/WDJVO
+	 pcVL7b9yX2sxnzW7Y74u0slXmw91e8PeS0NoZcYtv2g3Y3OZnROaHthgNmVwpQcf/RQhK
+	 0EQPAOI71YL9CZZMF0Bz13jsRv+q4l0wCtLF7R7Mbu6BNLShiTjf5VL1J2BqqyehBsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdh4Dwxs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsvtdZ+U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38479611217A;
-	Mon, 21 Dec 2026 17:33:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A0A609DFB2;
+	Mon, 21 Dec 2026 17:33:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kdh4Dwxs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559021F008B4;
-	Mon, 21 Dec 2026 17:33:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PsvtdZ+U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 734A31F000DA;
+	Mon, 21 Dec 2026 17:33:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874395;
-	bh=TAqsxxkHmvyu05AG5wjCgeskgDrTpxw+cpSWzPDRoEo=;
+	s=k20260515; t=1797874390;
+	bh=/QM9CgWZ4+mdDPdaZU3vL5KZiHd/E2ejK1xDrFGgk30=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kdh4Dwxs1nqy4TiT26VKXhGU8o8Fg6Vwtu6+F8NBvWrr/jR7InIvP0IeP2gyIVrJR
-	 MgHKtKdAvSXNDxZmsomk0CxUfE1L8r3FW5B3beogzvFDHj8oSJf7u7VlCmQ823KJri
-	 4QdifinyEP/f/7ja9BSuo1H/Fandwf19+ei0nStCFgEEw9N/LsccAYu7djPAkERu+x
-	 Y+vLj+RSXbf7164IE3ji3mJzYYnFMm9TtXzCIJ9DMcmakLVNEU791IFTggOp0z4vah
-	 QRrZ1R3Re5y27bjBpocvZnx8CQgr3pXShqBwpIa9RsEsYdn90G5+RionWJBgTpN+EI
-	 FtIlxHj70s+Dw==
+	b=PsvtdZ+UwS7raaeZ3aaX8P1KnCwKmvgbOH+2PejV71GDsNeJbZWs2C2ZoLIGMRaxv
+	 vrR9HBgnvXilXKZDafsia+2dgMznR9day1csAKTJZ8utClpV/xPDbBX6h84iliZX9r
+	 h/IuvHsW7i0DDIsKzZ9i3dAu9am12lF2ZCsQiaZhrC6mQqCDa5M87yYBf+MEXst/Ss
+	 PKIMqGPtl9sFoxFKQXs1roC6p6gZ/yyCSfTa1TMhRHkPr2fjON+NEGyuMvMtx68vTe
+	 3L+IOFsVQfse3g3CSKMf2+cs62oCyJFMnazKfMi8R1xRvI7AbliaqmwnVWtTi1Ajv8
+	 JZcD6LN2TUzEw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Shaoyun Liu <shaoyun.liu@amd.com>,
+	Hawking Zhang <Hawking.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	vyasevich@gmail.com,
-	nhorman@tuxdriver.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	linux-sctp@vger.kernel.org,
-	netdev@vger.kernel.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] sctp: don't let a blocked reader take write-space wakeups
-Date: Mon, 21 Dec 2026 11:59:13 -0500
-Message-ID: <20261221171316.1184659-638-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: move tlb invalidation to mes sched pipe
+Date: Mon, 21 Dec 2026 11:59:11 -0500
+Message-ID: <20261221171316.1184659-636-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -79,419 +75,302 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Shaoyun Liu <shaoyun.liu@amd.com>
 
-[ Upstream commit de59f08259545ba089fe7d33ac95f6b4b479abe0 ]
+[ Upstream commit 485a873e7a971b516c78fcdea17a6b0990fdcd7e ]
 
-sctp_wait_for_packet() waits exclusively on sk_sleep() with the default
-autoremove wake function, so it accepts any wakeup and consumes it.
+The heavy weight shootdown need special handling in MES sched pipe
 
-Then __sctp_write_space() sends EPOLLOUT with a wake-one wakeup:
-sctp_wait_for_packet() wakes up, finds no data, goes back to sleep, and
-the walk stops.
-
-End result: anybody else queued behind it that was waiting for EPOLLOUT
-will never see it.
-
-Filter on EPOLLIN | EPOLLERR like receiver_wake_function() in
-net/core/datagram.c.  State changes (using sock_def_wakeup()) use an
-unkeyed wake-all and still get through and will ignore the exclusive
-nature of sctp_wait_for_packet().
-
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
-Cc: Xin Long <lucien.xin@gmail.com>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Acked-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Shaoyun Liu <shaoyun.liu@amd.com>
+Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out tree is 7.3.6 (`v7.3.6-9106-gd1461b6bd0c5b`, Makefile
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`). A blocked SCTP reader sleeps
-as an exclusive waiter on the socket wait queue and accepts every
-wakeup, so it consumes the single `EPOLLOUT` wake from
-`__sctp_write_space()` and the walk stops. Waiters queued behind it
-never observe that the send buffer has space again. The patch stops that
-reader from taking write-space wakeups, using the same filter UDP has
-used since 2009.
+The buggy pipe selection is still in this 7.3.6 tree, and the change is
+a small routing fix for GFX 12.1 TLB shootdown. It should be backported
+here.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1:** Record: [sctp] [don't let] a blocked reader take write-
-space wakeups. The verb is a prohibition of the current behavior: a
-receiver must not consume an unrelated wakeup.
+**Step 1.1.** Record: [drm/amdgpu] [move] TLB invalidation from the MES
+KIQ pipe to the MES scheduler pipe on GFX 12.1.
 
-**Step 1.2:** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
-by:` in the commit text. `Cc:` Oleg Nesterov, Marcelo Ricardo Leitner,
-Xin Long, Eric Dumazet, Jakub Kicinski. `Acked-by: Paolo Abeni`. Author
-`Signed-off-by: Linus Torvalds`. The Sasha Levin sign-off and the `[
-Upstream commit de59f08259545ba089fe7d33ac95f6b4b479abe0 ]` marker are
-pipeline annotations and are ignored for the verdict. The original
-submission also Cc'd `stable@vger.kernel.org` (see Phase 4).
+**Step 1.2.** Tags present:
+- Signed-off-by: Shaoyun Liu (author)
+- Reviewed-by: Hawking Zhang
+- Signed-off-by: Alex Deucher (amdgpu maintainer)
 
-**Step 1.3:** Record: `sctp_wait_for_packet()` sleeps exclusively on
-`sk_sleep()` with `autoremove_wake_function`, so any wakeup is accepted
-and consumed. `__sctp_write_space()` then does a wake-one `EPOLLOUT`.
-The reader wakes, finds no data, sleeps again, and the walk stops.
-Anyone queued behind that reader who was waiting for `EPOLLOUT` never
-runs. Symptom: a missed write-space wakeup, so the waiter stays asleep
-after send buffer space has been freed. Root cause, as stated by the
-author: the reader does not filter the wake key. State changes go
-through `sock_def_wakeup()`, an unkeyed wake-all, and still reach the
-reader.
+No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. That absence
+is expected for this review and is not a negative signal. Sasha Levin’s
+sign-off is ignored.
 
-**Step 1.4:** Record: This is an explicit lost-wakeup fix, not a cleanup
-disguised as a fix.
+**Step 1.3.** Record: Heavyweight GPU TLB shootdown on GFX 12.1 must be
+handled by the MES scheduler pipe. The message does not include a stack
+trace, oops, or version range. The inline comment says
+`MES_MISC_OP_WRM_REG_WR_WAIT` is the TLB-invalidation op and must use
+the scheduler pipe on gfx_12_1.
+
+**Step 1.4.** Record: This is a hidden correctness fix. “Need special
+handling” means the current pipe is the wrong firmware queue for that
+operation.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1:** Record: `net/sctp/socket.c`, +10/−1. New static
-`sctp_receiver_wake_function()`. `sctp_wait_for_packet()` switches from
-`DEFINE_WAIT(wait)` to `DEFINE_WAIT_FUNC(wait,
-sctp_receiver_wake_function)`. Single-file, surgical.
+**Step 2.1.** Record: `drivers/gpu/drm/amd/amdgpu/mes_v12_1.c` only.
+About +3/−2. Functions: `mes_v12_1_misc_op`, `mes_v12_1_inv_tlbs_pasid`.
+Single-file surgical change.
 
-**Step 2.2:** Record: Before, the exclusive waiter uses
-`autoremove_wake_function`, which wakes the task for every key and
-returns success. After, the waiter returns 0 when `key` is non-NULL and
-`key_to_poll(key)` has neither `EPOLLIN` nor `EPOLLERR`, and otherwise
-calls `autoremove_wake_function`. The affected path is the blocking
-receive sleep in `sctp_wait_for_packet()`, reached from
-`sctp_skb_recv_datagram()`.
+**Step 2.2.**
+- `mes_v12_1_misc_op`: with unified MES, every misc op was sent to
+  `AMDGPU_MES_KIQ_PIPE`. After the change, `MES_MISC_OP_WRM_REG_WR_WAIT`
+  stays on `AMDGPU_MES_SCHED_PIPE`. Other ops still use KIQ.
+  `MES_MISC_OP_SET_SHADER_DEBUGGER` already forces the scheduler pipe
+  later in the switch.
+- `mes_v12_1_inv_tlbs_pasid`: the `MES_SCH_API_INV_TLBS` packet was
+  submitted on `AMDGPU_MES_KIQ_PIPE`. It is now submitted on
+  `AMDGPU_MES_SCHED_PIPE`. The coop-mode master-XCC lookup already
+  indexed `MES_PIPE_INST(xcc_id, AMDGPU_MES_SCHED_PIPE)`, so the submit
+  pipe now matches that index.
 
-**Step 2.3:** Record: Lost wakeup / synchronization. In this tree
-`__wake_up_common()` does `if (!ret) continue;` before the exclusive
-accounting. A 0 return neither wakes the reader nor decrements
-`nr_exclusive`, so the walk continues. `wake_up_interruptible_poll(...,
-EPOLLOUT | EPOLLWRNORM | EPOLLWRBAND)` passes `nr_exclusive == 1`. A
-successful exclusive wake (`autoremove_wake_function()` →
-`default_wake_function()` → `try_to_wake_up()`, which returns true) hits
-`else if ((flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive) break;` and
-stops the walk. `prepare_to_wait_exclusive()` sets `WQ_FLAG_EXCLUSIVE`
-and queues at the tail.
+**Step 2.3.** Record: Logic/hardware-routing fix. GFX 12.1 TLB
+invalidation (register write-wait shootdown and the PASID `INV_TLBS`
+API) was queued to the KIQ pipe. Firmware requires the scheduler pipe
+for heavyweight shootdown (`flush_type` 2 in `struct INV_TLBS`).
 
-**Step 2.4:** Record: The predicate is the same one
-`receiver_wake_function()` in `net/core/datagram.c` has used since
-`bf368e4e70cd4` (2009), including the `key_to_poll()` form from
-`a9a08845e9acbd`. It adds no lock and no allocation. Read wakeups from
-`sctp_data_ready()` carry `EPOLLIN`. `sock_def_error_report()` carries
-`EPOLLERR`. `sock_def_wakeup()` is `wake_up_interruptible_all()` with a
-NULL key, which this filter accepts, and SCTP calls
-`sk->sk_state_change()` on association state changes
-(`net/sctp/sm_sideeffect.c`). SCTP does not replace `sk_state_change`.
-Regression risk is low.
+**Step 2.4.** Record: The change is minimal and matches an existing
+exception in the same function. It does not change the packet contents,
+only the destination ring. Regression risk is low: the scheduler pipe
+already executes these ops when unified MES is off, and this file is
+only installed for GC 12.1.0. Side effect: `amdgpu_mes_hdp_flush()` also
+uses `WRM_REG_WR_WAIT`, so HDP flush moves to the scheduler pipe as
+well. That matches the readiness check in `amdgpu_kiq_hdp_flush()`,
+which already tests `mes.ring[0]` (scheduler pipe).
 
 ## Phase 3: Git history
 
-**Step 3.1:** Record: `DEFINE_WAIT(wait)` in this function goes back to
-`1da177e4c3f41` (v2.6.12-rc2). The keyed wake-one that makes the filter
-effective was introduced in this tree by `af295892a7abbf` (`sctp: Do not
-wake readers in __sctp_write_space()`, 2025-05-20), which replaced
-`wake_up_interruptible(&wq->wait)` with `wake_up_interruptible_poll(...,
-EPOLLOUT | EPOLLWRNORM | EPOLLWRBAND)`. That commit is an ancestor of
-HEAD. It stopped epoll from treating a write-space wake as “any event”,
-and it left the in-kernel exclusive reader accepting every key.
+**Step 3.1.** Record: `git blame` shows the misc-op KIQ choice comes
+from `e220edf2d6fd6d` (“drm/amdgpu/mes_v12_1: initial support”,
+committed 2025-12-08). The `INV_TLBS` KIQ submit comes from
+`d0c989a0aad3f` (“Use the MES INV_TLBS API for tlb invalidation on
+gfx12_1”, committed 2026-01-05). Both are ancestors of HEAD.
 
-**Step 3.2:** Record: No `Fixes:` tag. The upstream hash
-`de59f08259545ba089fe7d33ac95f6b4b479abe0` is not an ancestor of HEAD.
-The behavior being fixed is the pre-change `sctp_wait_for_packet()` in
-the parent of `b74f7e83d7bc4`, which is in this tree.
+**Step 3.2.** No Fixes: tag. The introducing commits are in this tree
+(`git merge-base --is-ancestor` succeeded for both).
 
-**Step 3.3:** Record: Recent SCTP socket history is unrelated
-association/migration and getsockopt fixes. This change is the latest
-commit touching `net/sctp/socket.c`. No follow-up to this function. On
-the list it was sent as `[PATCH 1/7]` in Linus’s wait-queue series.
-Patches 2 and 3 are in this tree (`367ca6b6606c5`, `4de5e46088993`). The
-io_uring exclusivity patch and the “always queue at the tail” / helper-
-removal patches are not: `io_uring/poll.c` still calls
-`add_wait_queue_exclusive()`, and `__add_wait_queue_entry_tail()` is
-still present. This patch does not call any of that new infrastructure.
+**Step 3.3.** Recent history on this file includes `6a42895ac1b71`,
+which intentionally used KIQ (pipe 1) to distribute invalidations across
+XCCs. This commit moves the heavyweight path back to the scheduler pipe.
+It does not depend on that distribution change; it only replaces the
+pipe argument. Standalone, not “patch X/Y” in the subject. A same-day
+mail batch also contained an unrelated writeback-slot fix and a KFD
+teardown fix; neither is a prerequisite.
 
-**Step 3.4:** Record: Author is Linus Torvalds. The same series also
-changes `kernel/sched/wait.c` and `fs/eventpoll.c`. Oleg Nesterov
-reviewed the wait-queue patches in the thread. Paolo Abeni, a networking
-maintainer, is recorded as `Acked-by` on the committed patch.
+**Step 3.4.** Shaoyun Liu wrote the GFX 12.1 `INV_TLBS` support and the
+XCC distribution change. Hawking Zhang reviewed the original MES 12.1
+bring-up and this patch. Alex Deucher committed it.
 
-**Step 3.5:** Record: No prerequisite commit. `DEFINE_WAIT_FUNC`,
-`key_to_poll`, `autoremove_wake_function`, `EPOLLIN`, and `EPOLLERR` are
-all in this tree (`include/linux/wait.h`, and the datagram copy). The
-patch applies on its own. Blocking `sendmsg` waits on `asoc->wait` via
-`sctp_wait_for_sndbuf()`, which `__sctp_write_space()` wakes separately
-with `wake_up_interruptible(&asoc->wait)` before the socket poll wakeup.
+**Step 3.5.** No referenced prerequisite. `MES_MISC_OP_WRM_REG_WR_WAIT`,
+`AMDGPU_MES_SCHED_PIPE`, and
+`mes_v12_1_submit_pkt_and_poll_completion()` all exist here. The patch
+is standalone.
 
 ## Phase 4: Mailing list
 
-**Step 4.1:** Record: `b4 dig -c b74f7e83d7bc4` matched https://patch.ms
-gid.link/CAHk-=wiBBNtcLyu2fq47oXi-
-v2hX02m2=xFiG7tNa_hssaMNTw@mail.gmail.com and saved the thread to an
-mbox. Subject on the list: `[PATCH 1/7] sctp: don't let a blocked reader
-take write-space wakeups`. Linus sent it on 24 Nov 2026 as part of seven
-patches, Cc `stable@vger.kernel.org`, and wrote that he was running a
-kernel with the series applied and that it built cleanly with
-`allmodconfig` and his local config. `b4 dig -a` also associated the
-message with an unrelated Mani Tofigh `sched/wait` v1/v2 thread because
-this series was posted as a reply there. No newer revision of the SCTP
-patch itself. No NAK and no review comment aimed at patch 1/7.
+**Step 4.1.** `b4 dig` against the related in-tree commit failed (lore
+returned an error). Lore search via fetch returned 403. A web mirror of
+the 2026-08-21 submission by Alex Deucher shows the same diff, the same
+Reviewed-by, and no replies, NAKs, or later revisions. The committed
+text is the submitted text.
 
-**Step 4.2:** Record: To: Oleg Nesterov. Cc includes Mani Tofigh
-(reporter of the surrounding lost-wakeup issue), Jens Axboe, Peter
-Zijlstra, Ingo Molnar, Christian Brauner, `linux-fsdevel`, `linux-
-kernel`, and `stable@vger.kernel.org`. The patch body also Cc’s Marcelo
-Ricardo Leitner, Xin Long, Eric Dumazet, Jakub Kicinski, and Paolo
-Abeni. Oleg’s replies in the mbox review patches 2, 3, and 5 (`Reviewed-
-by: Oleg Nesterov` on the wait-queue changes). The separate Acked-by
-email from Paolo is not in the saved mbox; the ack is in the committed
-message.
+**Step 4.2.** Recipients could not be retrieved (`b4 dig -w` needs the
+commit object; this commit is not in the tree). The sign-off chain is
+author, Hawking Zhang, Alex Deucher.
 
-**Step 4.3:** Record: No syzbot or bugzilla link on this patch. The
-surrounding report is Mani Tofigh’s lost-wakeup report, cited on patches
-2 and 3 (`Reported-by: Mani Tofigh <mt4022@columbia.edu>`). The failure
-mode Linus describes for SCTP is the same class: a waiter that returns
-success stops a wake-one walk, and a later waiter never runs.
+**Step 4.3.** No bug-report Link or Reported-by. No syzbot report.
 
-**Step 4.4:** Record: Series shortlog from Linus’s cover note: (1) this
-SCTP fix, (2) `WQ_FLAG_POLL_EXCLUSIVE`, (3) eventpoll, (4)
-io_uring/poll, (5) always queue new waiters at the tail, (6) remove
-`__add_wait_queue_entry_tail()`, (7) remove exclusive add helpers. Patch
-1 only changes SCTP’s wake callback. It is the fix for this protocol;
-the later patches change core wait-queue policy and are not required for
-the filter to work.
+**Step 4.4.** The mirror grouped this with two unrelated patches sent
+the same day. This change does not depend on them.
 
-**Step 4.5:** Record: The submission was posted on
-`stable@vger.kernel.org` with `Cc: stable@vger.kernel.org`. No objection
-to backporting it appears in the saved thread.
+**Step 4.5.** No stable-list discussion found. Lore stable search was
+not possible (lore fetch failed).
 
-## Phase 5: Code semantic analysis
+## Phase 5: Call paths
 
-**Step 5.1:** Record: `sctp_receiver_wake_function()` added.
-`sctp_wait_for_packet()` modified.
+**Step 5.1.** Functions changed: `mes_v12_1_misc_op`,
+`mes_v12_1_inv_tlbs_pasid`.
 
-**Step 5.2:** Record: `sctp_wait_for_packet()` has one caller,
-`sctp_skb_recv_datagram()` (`net/sctp/socket.c`). That is called from
-`sctp_recvmsg()`, which is `.recvmsg` for both SCTP proto ops (IPv4 and
-IPv6), so a blocking `recvmsg()` reaches it.
-`sctp_ulpevent_read_nxtinfo()` calls `sctp_skb_recv_datagram()` with
-`MSG_PEEK | MSG_DONTWAIT`, which does not sleep. The waker is
-`__sctp_write_space()`, called from `sctp_wake_up_waiters()` /
-`sctp_write_space()`, and `sctp_wfree()` calls `sctp_wake_up_waiters()`
-from the transmit-buffer destructor.
+**Step 5.2.** `misc_op` is `mes_v12_1_funcs.misc_op`.
+`MES_MISC_OP_WRM_REG_WR_WAIT` is issued by
+`amdgpu_mes_reg_write_reg_wait()`, used by:
+- `amdgpu_gmc_fw_reg_write_reg_wait()` → `gmc_v12_1_flush_gpu_tlb()`
+  (VMID TLB flush, invalidate engine 17)
+- `amdgpu_mes_hdp_flush()` → `amdgpu_kiq_hdp_flush()`
 
-**Step 5.3:** Record: The new function calls `key_to_poll()` and
-`autoremove_wake_function()`. `sctp_wait_for_packet()` uses
-`prepare_to_wait_exclusive()`, `sock_error()`, the receive queue,
-`schedule_timeout()`, and `finish_wait()`.
+`invalidate_tlbs_pasid` is called from `gmc_v12_1_flush_gpu_tlb_pasid()`
+when unified MES is on, `mes.ring[0]` is ready, and scheduler firmware
+is at least 0x6f. That GMC hook is `amdgpu_gmc_flush_gpu_tlb_pasid()`,
+used by `amdgpu_vm_flush_compute_tlb()` and `amdgpu_tlb_fence_work()`.
 
-**Step 5.4:** Record: Userspace `recvmsg()` → `sctp_recvmsg()` →
-`sctp_skb_recv_datagram()` → `sctp_wait_for_packet()`. The stolen event
-is produced when transmitted data is freed and `__sctp_write_space()`
-finds the socket writable. Both sides are ordinary SCTP socket use. In
-this tree, non-exclusive poll/epoll entries are inserted at the head and
-exclusive sleepers at the tail, so a normal poll/epoll entry is visited
-before the reader. An `io_uring` `EPOLLEXCLUSIVE` waiter still uses
-`add_wait_queue_exclusive()` and sits at the tail; if the reader is
-already queued, that waiter is behind the consumer of the single
-exclusive slot.
+**Step 5.3.** Both paths end in
+`mes_v12_1_submit_pkt_and_poll_completion()`, which waits up to 2100 ms
+and logs `MES(%d, %d) failed to respond` on timeout.
+`gmc_v12_1_flush_gpu_tlb_pasid()` ignores the return value.
 
-**Step 5.5:** Record: `net/core/datagram.c` `receiver_wake_function()`
-is the same filter. `sctp_wait_for_accept()` is still
-`prepare_to_wait_exclusive(sk_sleep(sk))` with the default wake
-function. It waits for an association on a listening socket, which is
-not the write-space path this patch describes. `sctp_wait_for_sndbuf()`
-waits on `asoc->wait`, a different queue.
+**Step 5.4.** Reachable from GPU VM use. `amdgpu_tlb_fence_work()`
+passes `flush_type` 2. `struct INV_TLBS` documents that as heavyweight.
+`amdgpu_uni_mes` defaults to 1, and GC 12.1.0 sets `enable_uni_mes` from
+that, so the KIQ route is the default. Any process that can submit GPU
+work can hit a TLB flush. Not an unprivileged host-kernel privilege
+escalation; it is the normal GPU map/unmap path.
+
+**Step 5.5.** `mes_v12_0_inv_tlbs_pasid()` still submits to KIQ. The
+comment limits the requirement to gfx_12_1, and this file is only bound
+for `IP_VERSION(12, 1, 0)`. No sibling change is required for this tree.
 
 ## Phase 6: This tree
 
-**Step 6.1:** Record: The buggy code is in this tree. The parent of
-`b74f7e83d7bc4` has `DEFINE_WAIT(wait)` plus
-`prepare_to_wait_exclusive(sk_sleep(sk), ...)`. `__sctp_write_space()`
-already uses the keyed wake-one from `af295892a7abbf`, which is an
-ancestor of HEAD. The socket code has been here since v2.6.12-rc2; the
-keyed form has been here since May 2025, which is inside the history of
-7.3.6.
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (Makefile 7.3.6,
+tagged 2026-11-23). `mes_v12_1.c` is present. Lines 577–580 still send
+every unified-MES misc op to KIQ. Line 969 still submits `INV_TLBS` to
+KIQ. The bug is in this tree. It arrived with MES 12.1 (December 2025)
+and the `INV_TLBS` API (January 2026), both before 7.3.
 
-**Step 6.2:** Record: The patch is 11 lines against symbols and control
-flow that match this file (`key_to_poll`, `DEFINE_WAIT_FUNC`,
-`autoremove_wake_function`, `sctp_wait_for_packet`). Expected apply:
-clean.
+**Step 6.2.** The pre-change lines match the patch. Expected to apply
+cleanly, possibly with a small line-number offset. No conflicting local
+edit.
 
-**Step 6.3:** Record: No other commit on `net/sctp/socket.c` adds
-`sctp_receiver_wake_function`. `af295892a7abbf` is the related earlier
-change; it keys the wakeup and does not filter the in-kernel reader.
-`git log --grep` of this subject finds only `b74f7e83d7bc4`.
+**Step 6.3.** `git log --grep` on this file found no earlier “move tlb
+invalidation to mes sched pipe”. The bug is still unfixed here.
 
 ## Phase 7: Subsystem
 
-**Step 7.1:** Record: Networking, SCTP (`net/sctp/socket.c`).
-Criticality: IMPORTANT. SCTP is not on every machine; it is the
-transport for the applications that use it (telecom signaling, WebRTC
-data channels, and similar), and a stuck writer is a functional failure
-for those sockets.
+**Step 7.1.** Record: DRM amdgpu, GFX 12.1 MES / GPU VM. Important for
+users of that GPU, peripheral relative to the whole kernel.
 
-**Step 7.2:** Record: The file is actively fixed (association migration,
-connect races, getsockopt bounds, this wakeup bug). The sleep/wake
-pattern itself is old.
+**Step 7.2.** The file is actively changing (MES 12.1 is new and still
+being corrected). The bug is in code that already shipped in 7.3, not in
+a subsystem this tree lacks.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1:** Record: SCTP socket users who block in `recvmsg()` while
-the association is also sending. Config-specific (`CONFIG_IP_SCTP` / the
-SCTP module) and protocol-specific.
+**Step 8.1.** Record: Driver-specific. GC 12.1.0 with unified MES, which
+is the default (`amdgpu_uni_mes = 1`).
 
-**Step 8.2:** Record: Trigger is a blocked reader on `sk_sleep()`
-together with `__sctp_write_space()` after send buffer space is freed
-(`sctp_wfree()` on transmit completion). That is a normal full-duplex
-SCTP association, not an error path. An unprivileged process that can
-use an SCTP socket can block in `recvmsg()` and also wait for
-writability. With this tree’s queue order, a non-exclusive poll/epoll
-entry is in front of the reader and is still visited. A real exclusive
-waiter queued later is not. `io_uring` `EPOLLEXCLUSIVE` is that later
-waiter here, because patch 4 of the series is not in this tree.
+**Step 8.2.** Trigger: GPU VM TLB flush, including heavyweight
+`flush_type` 2 from the TLB fence worker, and the register shootdown in
+`gmc_v12_1_flush_gpu_tlb()`. Common for GFX 12.1 clients. A local user
+with access to the render node can hit it.
 
-**Step 8.3:** Record: The reader returns success from
-`autoremove_wake_function()`, `__wake_up_common()` stops the wake-one
-walk, and a later `EPOLLOUT` waiter stays asleep even though
-`sctp_writeable()` is true. That is a lost wakeup and can hang the
-waiter until some other event (data, error, or an unkeyed state change)
-happens. Severity: HIGH. The same path also schedules the blocked reader
-on every write-space wake, which is the extra wakeup `bf368e4e70cd4`
-removed for UDP.
+**Step 8.3.** Record: If the KIQ pipe does not complete the shootdown,
+the submit helper times out after 2.1 s and the PASID caller drops the
+error, so the flush does not happen. A skipped heavyweight TLB
+invalidation leaves stale GPU translations (GPU faults or wrong GPU
+memory access). The commit text does not include a captured oops; the
+severity follows from the path, not from a filed crash. Severity: HIGH.
 
-**Step 8.4:** Record: Benefit is high for any SCTP user whose exclusive
-write waiter sits behind a blocked reader, and the reader no longer
-wakes on unrelated write-space events. Risk is low: one predicate,
-copied from datagram receive, no API or lock change. Benefit outweighs
-risk.
+**Step 8.4.** Benefit is high for GFX 12.1 users on this tree: default
+configuration, VM flush path, wrong firmware queue. Risk is low: two
+call sites, no new API, no lock or data-structure change, scheduler pipe
+already implements these packets. Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1:** For: lost wake-one is a hang; the mechanism matches
-`__wake_up_common()` in this tree; the waker is the existing keyed
-`EPOLLOUT` path from `af295892a7abbf`; the fix is the datagram receiver
-filter; Linus wrote it, ran it, and Cc’d stable; Paolo Abeni is Acked-
-by; Oleg Nesterov was the direct recipient and reviewed the rest of the
-wakeup series; 11 lines, one file; symbols it uses exist here; read,
-error, and unkeyed state-change wakes still match the filter.
+For backporting: the wrong pipe is on the default GFX 12.1 TLB flush
+path; heavyweight flush type 2 is a real caller; failure is a timed-out
+or skipped shootdown; the fix is three lines, maintainer-reviewed, and
+matches code already in 7.3.6.
 
-Against: it was mailed as 1/7, and patches 4–7 are not in this tree.
-Those later patches change wait-queue ordering and io_uring exclusivity;
-this patch does not depend on them. Ordinary non-exclusive poll is
-queued at the head in this tree, so it is visited before the reader. The
-hang is for exclusive waiters behind the reader, which still includes
-`io_uring` `EPOLLEXCLUSIVE`.
+Against: no public crash report; the exact firmware failure string is
+not in the message; HDP flush moves with the same opcode; scheduler-pipe
+latency can increase versus the old KIQ shortcut. None of that makes the
+current routing correct.
 
-Unresolved: the Acked-by email from Paolo was not in the saved mbox (the
-tag is on the committed patch). No separate user report naming only this
-SCTP function was found; the user-visible class is the lost wakeup Linus
-describes.
+Stable checklist:
+1. Obviously correct and tested: PASS. Pipe-only change, reviewed by
+   Hawking Zhang, applied by Alex Deucher. The firmware constraint
+   itself is the vendor statement, not something re-derived here.
+2. Fixes a real bug that affects users: PASS. Default unified MES on GC
+   12.1.0 queues heavyweight shootdown to KIQ.
+3. Important: PASS. Failed TLB invalidation on a GPU VM path (HIGH).
+4. Small and contained: PASS. One file, two sites.
+5. No new features or APIs: PASS.
+6. Applies to this tree: PASS. Pre-image matches.
 
-**Step 9.2:**
-1. Obviously correct and tested? PASS. Same filter as
-   `receiver_wake_function()`; Linus ran the series and built
-   `allmodconfig`.
-2. Fixes a real bug that affects users? PASS. Exclusive `recvmsg()`
-   consumes the write-space wake-one.
-3. Important issue? PASS. Missed `EPOLLOUT` leaves the later waiter
-   asleep (hang).
-4. Small and contained? PASS. +10/−1, one function, one file.
-5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. Buggy `sctp_wait_for_packet()` and
-   keyed `__sctp_write_space()` are both in this 7.3.6 tree.
+Exception category: hardware/firmware routing workaround in an existing
+driver, not a new device ID or DT change. It still qualifies as a bugfix
+under the normal rules.
 
-**Step 9.3:** Record: No device-ID, quirk, devicetree, build, or
-documentation exception. It qualifies as a normal bugfix.
+## Verification
 
-**Step 9.4:** Backport it to this tree. The reader filter is self-
-contained, the bug it closes is present, and a consumed wake-one is a
-stuck waiter.
+- [Phase 1] Subject and body parsed from the candidate. Tags: Liu,
+  Hawking Zhang, Alex Deucher. No Fixes, Reported-by, or stable Cc.
+- [Phase 2] Diff is the `enable_uni_mes` condition in
+  `mes_v12_1_misc_op` plus `AMDGPU_MES_KIQ_PIPE` →
+  `AMDGPU_MES_SCHED_PIPE` in `mes_v12_1_inv_tlbs_pasid`. Current file
+  still has the old lines at 577–580 and 969.
+- [Phase 2] `MES_MISC_OP_SET_SHADER_DEBUGGER` already overrides `pipe`
+  to the scheduler pipe at line 631.
+- [Phase 3] Blame: misc-op pipe from `e220edf2d6fd6d`; `INV_TLBS` KIQ
+  submit from `d0c989a0aad3f`. Both are ancestors of HEAD.
+- [Phase 3] `git log --oneline` on `mes_v12_1.c` shows no prior copy of
+  this fix. `6a42895ac1b71` is the earlier “use KIQ to distribute
+  inv_tlbs” change and is already in the tree.
+- [Phase 4] `b4 dig -c d0c989a0aad3f` failed: lore server error. Lore
+  URL fetch returned 403. Web mirror of the 2026-08-21 posting shows
+  this diff, Reviewed-by Hawking Zhang, and no discussion. UNVERIFIED:
+  full lore recipient list and any stable-list thread.
+- [Phase 5] `amdgpu_uni_mes` defaults to 1 (`amdgpu_drv.c`). GC 12.1.0
+  sets `enable_uni_mes` in `amdgpu_discovery_set_mes_ip_blocks()`.
+- [Phase 5] `amdgpu_tlb_fence_work()` calls
+  `amdgpu_gmc_flush_gpu_tlb_pasid(..., flush_type=2, ...)`.
+  `mes_v12_api_def.h` defines flush type 2 as heavyweight.
+- [Phase 5] `gmc_v12_1_flush_gpu_tlb_pasid()` calls
+  `invalidate_tlbs_pasid` only when unified MES is on and `mes.ring[0]`
+  is ready, but the implementation submits to KIQ (`AMDGPU_MES_PIPE_1`).
+  `AMDGPU_MES_SCHED_PIPE` is pipe 0.
+- [Phase 5] Timeout path in `mes_v12_1_submit_pkt_and_poll_completion()`
+  is 2100 ms, then `-ETIMEDOUT`. The PASID caller ignores the return.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Blob of `mes_v12_1.c` is
+  `f1098118d5c05d…`, not the patch’s pre-image, but the changed
+  statements match. Bug present; fix absent.
+- [Phase 8] Affected population is GC 12.1.0 with unified MES. Exact
+  oops text from a user report: UNVERIFIED. That did not decide the
+  verdict; the mis-routed heavyweight shootdown on the default path did.
 
-Verification:
-- [Phase 1] `git show -s --format=fuller b74f7e83d7bc4`: author Linus
-  Torvalds, Acked-by Paolo Abeni, Cc list as above; no Fixes/Reported-
-  by. Upstream marker and Sasha Levin sign-off ignored.
-- [Phase 2] Diff is +10/−1 in `net/sctp/socket.c`: new
-  `sctp_receiver_wake_function()`, `DEFINE_WAIT` → `DEFINE_WAIT_FUNC`.
-- [Phase 2] `kernel/sched/wait.c` `__wake_up_common()`: `if (!ret)
-  continue;`; exclusive success decrements `nr_exclusive` and breaks.
-  `default_wake_function()` returns `try_to_wake_up()`.
-- [Phase 2] `include/linux/wait.h`: `wake_up_interruptible_poll()` is
-  `__wake_up(..., 1, poll_to_key(m))`. `DEFINE_WAIT` uses
-  `autoremove_wake_function`.
-- [Phase 2] `sctp_data_ready()` wakes with `EPOLLIN | EPOLLRDNORM |
-  EPOLLRDBAND`. `sock_def_wakeup()` is `wake_up_interruptible_all()`.
-  `sock_def_error_report()` uses `EPOLLERR`. No `sk_state_change`
-  assignment under `net/sctp`.
-- [Phase 3] `git log -S 'DEFINE_WAIT(wait)' -- net/sctp/socket.c`:
-  removed by this commit, introduced in `1da177e4c3f41`.
-- [Phase 3] `git show af295892a7abbf`: switched `__sctp_write_space()`
-  to keyed `EPOLLOUT` wake-one. `git merge-base --is-ancestor
-  af295892a7abbf HEAD` exit 0. Upstream `de59f0825954` ancestor check
-  exit 1.
-- [Phase 3] `git merge-base --is-ancestor` of the wait-queue commits:
-  `367ca6b6606c5` and `4de5e46088993` are in the log. `io_uring/poll.c`
-  still has `add_wait_queue_exclusive()`.
-  `__add_wait_queue_entry_tail()` still exists.
-- [Phase 4] `b4 dig -c b74f7e83d7bc4` → patch.msgid.link
-  `CAHk-=wiBBNtcLyu2fq47oXi-v2hX02m2=xFiG7tNa_hssaMNTw@mail.gmail.com`.
-  Mbox shows `[PATCH 1/7]`, Cc `stable@vger.kernel.org`, Linus’s
-  “running a kernel with these” note. No NAK on patch 1. `b4 dig -a`
-  lists it inside that 7-patch series.
-- [Phase 4] WebFetch of patch.msgid.link returned 403; the mbox from `b4
-  dig -m` was used instead.
-- [Phase 5] `sctp_recvmsg()` calls `sctp_skb_recv_datagram()`; proto ops
-  `.recvmsg = sctp_recvmsg` at both SCTP ops tables. `sctp_wfree()`
-  calls `sctp_wake_up_waiters()`.
-- [Phase 5] `sctp_wait_for_sndbuf()` and `sctp_wait_for_connect()` wait
-  on `asoc->wait`. `sctp_wait_for_accept()` is a separate exclusive
-  waiter on `sk_sleep()`.
-- [Phase 6] `git describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
-  `7.3.6`. Parent of the patch still has `DEFINE_WAIT` +
-  `prepare_to_wait_exclusive`.
-- [Phase 6] `net/core/datagram.c` `receiver_wake_function()` matches the
-  new predicate. Blame: filter body from `bf368e4e70cd4`,
-  `key_to_poll()` from `a9a08845e9acbd`.
-- [Phase 8] Failure mode verified from `__wake_up_common()` plus
-  exclusive `prepare_to_wait_exclusive()`: a positive wake return stops
-  a wake-one walk. Severity HIGH (stuck `EPOLLOUT` waiter).
-- UNVERIFIED: Paolo Abeni’s ack mail was not in the saved mbox. No count
-  of affected production users beyond the mechanism and Linus’s stable
-  Cc.
+The patch corrects GFX 12.1 TLB shootdown routing on the default
+unified-MES path, is limited to code this tree already has, and is small
+enough to take.
 
 **YES**
 
- net/sctp/socket.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-index 519063833aac8..e97eb78e202f0 100644
---- a/net/sctp/socket.c
-+++ b/net/sctp/socket.c
-@@ -9073,6 +9073,15 @@ static int sctp_msghdr_parse(const struct msghdr *msg, struct sctp_cmsgs *cmsgs)
- 	return 0;
- }
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+index 6e8a1c8587921..86faa64a7c6a1 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -566,7 +566,8 @@ static int mes_v12_1_misc_op(struct amdgpu_mes *mes,
+ 	union MESAPI__MISC misc_pkt;
+ 	int pipe;
  
-+/* Don't take wakeups for other events, e.g. EPOLLOUT from write space. */
-+static int sctp_receiver_wake_function(wait_queue_entry_t *wait,
-+				       unsigned int mode, int sync, void *key)
-+{
-+	if (key && !(key_to_poll(key) & (EPOLLIN | EPOLLERR)))
-+		return 0;
-+	return autoremove_wake_function(wait, mode, sync, key);
-+}
-+
- /*
-  * Wait for a packet..
-  * Note: This function is the same function as in core/datagram.c
-@@ -9081,7 +9090,7 @@ static int sctp_msghdr_parse(const struct msghdr *msg, struct sctp_cmsgs *cmsgs)
- static int sctp_wait_for_packet(struct sock *sk, int *err, long *timeo_p)
- {
- 	int error;
--	DEFINE_WAIT(wait);
-+	DEFINE_WAIT_FUNC(wait, sctp_receiver_wake_function);
- 
- 	prepare_to_wait_exclusive(sk_sleep(sk), &wait, TASK_INTERRUPTIBLE);
+-	if (mes->adev->enable_uni_mes)
++	/*OP_WRM_REG_WR_WAIT is used to do tlb invalidation which need to be handled in sched pipe for gfx_12_1.*/
++	if (mes->adev->enable_uni_mes && input->op != MES_MISC_OP_WRM_REG_WR_WAIT)
+ 		pipe = AMDGPU_MES_KIQ_PIPE;
+ 	else
+ 		pipe = AMDGPU_MES_SCHED_PIPE;
+@@ -960,7 +961,7 @@ static int mes_v12_1_inv_tlbs_pasid(struct amdgpu_mes *mes,
+ 	if (ret < 0)
+ 		return -EINVAL;
+ 	mes_inv_tlbs.invalidate_tlbs.hub_id = ret;
+-	return mes_v12_1_submit_pkt_and_poll_completion(mes, xcc_id, AMDGPU_MES_KIQ_PIPE,
++	return mes_v12_1_submit_pkt_and_poll_completion(mes, xcc_id, AMDGPU_MES_SCHED_PIPE,
+ 			&mes_inv_tlbs, sizeof(mes_inv_tlbs),
+ 			offsetof(union MESAPI__INV_TLBS, api_status));
  
 -- 
 2.53.0
