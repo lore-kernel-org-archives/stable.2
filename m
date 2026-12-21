@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874864;
-	b=CZsaY05v/ctLWZbFOCeFwdegNoD6lt5jotzQpvSNyN3SHy/wNNP95z8pJ7Ii9Hxni/+/
-	 Fd4zkcnyTB9BC9KttCGb7BDv+fsMabaVYmuYNPKHVZOfRl/Qc2hb7CIf3KiiAc9JKBMDF
-	 CKlr9bd34lCVrBpN4jDt9oZlTboQM8cNFNa4FbTxgGS+EYL04w0QVY0pOCR043pbOpx3X
-	 iYWafmtaA/Q9rcxgoqzsvjIoWcsk66pO0xO59AJqDaVc2BG4Cu4ydVAIbzRnmpY1j//xg
-	 5i3v7pX7VWDJKDzUD9UElF8sDqP4ot3aAgMe5GzY5T0uCtYUpveJoVh0/iABAjYa8sQ==
+	t=1797874859;
+	b=5O1OaYPyoGhxCy07f+vePH2VZauPHFXMWwqR2wT9udNSg6XqVkjy6gExL81pkzoR34u7
+	 fVkS9C4OuC2xYBtkwHoENyekAXbI/BqfoBg7Uf80QltqdmKQ/3p4ut/XHIctVYHGxIsws
+	 xgIO2+AGNRbvVQULfr36MTpT33WIL0umf78rSJbxcGzWovHUdUTV3qDHeVEp8kmRV+QNk
+	 o6zNKJ9J/mzMjlWHpYqtst91hqit6o5LuM3Jb7sMHn64au/yED2wFdzbaFTf1QmQsqpRL
+	 ztPaaYH+EEGbVdknbU4778QU6ZjlTPdT4JqnGuL8MM6JYfD18rSfvks7+SCltg8D0/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874859;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PR8VZzLhmdJKypRqAdbr9ieizeSU5t3i24bW7WIZUiM=;
-	b=16+9boaciA2uRWv33WK2GLSh2AmQMvtsSci3oF6m2ubBxTV9kQ6d3Z6zCfQW9s1lIrrh
-	 xySuOj7GYr5EYzpoYmKpo5cUaQFRRJ/3LSFhFd3Wt3U3aPlnkOpf2H2yLJRV7k8GSOqdh
-	 RXqonQkotwVnPKUyLyC/WINFtsPQNXwn7rjN90GH7hoqKuIWoElqKJIzAf7wRWS1JtiNN
-	 3Sw6smTgr/v4YEDEPuJCPX8L+vPYcLNyttm0a3H0PEfnBwRHzXefyogSRr+G76DW2aHvh
-	 qNsUVZnFAu7h0iUC4bmu3DbVMoyESueYQNV6Fplny44XeH50cWg23JSN++2+p/NQ7JA==
+	bh=2hgM7xZ6klXlr53CBBExwWBs1hYPJVEdzgSAg95fio4=;
+	b=JUeaiR18OFDZuHyxop6GLeEeAfi9ecRoivHID76CgzgMAspog1o+xUWjK2eQyrMGvCmk
+	 K0KUymNwmVacKlAwHxm3AYY2Qgk750J0D7qnAikiwoJ7xjq/XKIDrJLWoNd92AB0+U9AC
+	 DM04rC5QWiNTVzkEH7i2RCturbzM+HzvhjTkOnOfp0Z4rL290XfPxvhjJj/0se/Nqmfg3
+	 MgI9haMbJqnWLRFB4DKypBckWSUY3gqagLmibNtkCtvlwgOdf5r+0EQZ8G57IRMqyuLTo
+	 T5eVJhHHt8eCx26GSqx3lWKwAlMaF/psqSCfo0HjoXQWafUQcs18ZOzqYp7rdgHemhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+P20dV1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4uqN60S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729876157C25;
-	Mon, 21 Dec 2026 17:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FC960BE4E0;
+	Mon, 21 Dec 2026 17:40:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+P20dV1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427151F000D9;
-	Mon, 21 Dec 2026 17:41:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4uqN60S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830371F008B4;
+	Mon, 21 Dec 2026 17:40:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874864;
-	bh=PR8VZzLhmdJKypRqAdbr9ieizeSU5t3i24bW7WIZUiM=;
+	s=k20260515; t=1797874859;
+	bh=2hgM7xZ6klXlr53CBBExwWBs1hYPJVEdzgSAg95fio4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D+P20dV173HTuFGM+Vn1V4OCPXAxVcfRkjeOI94QxEbaAL1CV5PO7fGhbENvIRaUj
-	 cTw1xJoDmjq5Cb+6jqo/+THgrX4Q1NCegXYZuC0LhvB1wW0r1op0YmqLOkjy4u+j4e
-	 dCLTpamq4EUOy+RHAkzjYNMntfteHZzLjs0BxUZE5NtCynLuCKolhzvt3/11ykiXrx
-	 6Ve6U9DH+VMwfK7B+Hv786lM3cErfrE/j15Y344fS9EUThntHtuaCpHzJUbkRiBYpR
-	 n6gjReac0HwBUAPUQEIw7DfqI72BwpJj78dFGCRaVG9pRy4241jknncBLhxniqO+Tc
-	 GUygaDQFVF4xw==
+	b=l4uqN60SV+J0NL97Up7L5aP7re38qH4JuSXmkXKyvDAOsXi5THCkb5ivKI0FlJVtH
+	 ovFaOpIf8tzt7lF4mtEixm0Oa6EytwBp5hkN7t9i0j/q+eK3Sg+LJ1Vf+GktUOffFy
+	 r02xhCKOfhdHru5VeyNqE7qIORbIGjW0/SWVKAhzvJb61xJvz7UYTTn1CN8HJvemzh
+	 30cQMyl4DdozqbYVC1nOt1iZjcT23ZhSoPWkOLhYiHglBgbmKVY1zlw+HXkCZPOn8p
+	 FPTeMgWnQA7CgO+2+MoVchUgAibN2l+3gmIFxSTdtZCbXvzTB8aSfu/yY9JV0Pc+u7
+	 yoA+HWVSLci0w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: David Cemin <dcemin@nvidia.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	linux-block@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/acpi: add runtime PM suspend/resume to the ACPI controller
-Date: Mon, 21 Dec 2026 12:03:40 -0500
-Message-ID: <20261221171316.1184659-905-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] null_blk: reset cache state before device setup
+Date: Mon, 21 Dec 2026 12:03:37 -0500
+Message-ID: <20261221171316.1184659-902-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,383 +70,307 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: David Cemin <dcemin@nvidia.com>
+From: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
 
-[ Upstream commit a41da0bb086e7c170755c4d2bbb0520e82a2a738 ]
+[ Upstream commit 5a4236bf22622c291a96c139bfe54117f4cf1af6 ]
 
-The hda-acpi platform driver never enables runtime PM, so
-pm_runtime_force_suspend() in hda_acpi_suspend() skips the runtime
-callbacks. On resume the controller is therefore never re-initialised:
-azx_init_chip() is called only at probe time, so after S3 the codec
-verbs time out and audio is dead until the driver is rebound.
+The CACHE flag belongs to nullb_device, which outlives each powered-on
+nullb instance. Power-off discards the runtime cache but leaves the flag
+set. If cache_size changes from 1 to 0 before the next power-on, the
+queue advertises write-through while new page writes still go into the
+cache tree. A completed write can then disappear at the next power-off.
 
-Add explicit runtime_suspend/runtime_resume callbacks and invoke them
-from the system-sleep paths, mirroring the pattern used by snd-hda-intel.
-Tested on an arm64 platform with the NVDA2014 controller: resume latency
-drops from 81.5 s to 3.6 s and audio is live immediately after wake.
+Clear CACHE before creating the new instance. The existing cache_size
+setup sets it again when the new instance needs a cache.
 
-Signed-off-by: David Cemin <dcemin@nvidia.com>
-Link: https://patch.msgid.link/20260912182120.1156356-1-dcemin@nvidia.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Link: https://patch.msgid.link/20261025161133.59344-1-pocj8ur4in@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `a41da0bb086e` to the checked-out **Linux v7.3.6** tree
-(`1a0388846138e`). Its ACPI HDA driver can mark the sound card awake
-without restarting the controller that carries codec commands. The
-author tested the fix on arm64 `NVDA2014` hardware and reported working
-audio immediately after S3, with resume time falling from **81.5 seconds
-to 3.6 seconds**. The patch applies cleanly to this checkout. [Local
-resume path](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:282) ·
-[Hardware test report](https://lore.kernel.org/linux-
-sound/20260912182120.1156356-1-dcemin@nvidia.com/)
+**Backport `5a4236bf2262` to the checked-out v7.3.6 tree.** A memory-
+backed `null_blk` device can acknowledge a write while advertising
+write-through, then lose that write at its next configfs power-off. The
+author demonstrated the loss before the fix and verified that all 4 KiB
+survived afterward. The local driver matches the upstream preimage byte
+for byte. The one-line patch applies cleanly and the patched source
+compiles against this checkout. [Original submission and test results](h
+ttps://lore.kernel.org/all/20261025161133.59344-1-pocj8ur4in@gmail.com/)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `ALSA: hda/acpi`; the verb is `add`.
-  The stated intent is to stop the controller on system suspend and
-  reinitialize it on resume.
-- **1.2 Record:** The complete trailers, in order, are `Signed-off-by:
-  David Cemin <dcemin@nvidia.com>`, `Link:
-  https://patch.msgid.link/20260912182120.1156356-1-dcemin@nvidia.com`,
-  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. The hardware test
-  is in the body. There is no separate reporter, tester, reviewer,
-  acknowledgment, `Fixes:`, or stable trailer.
-- **1.3 Record:** The author reports codec-command timeouts after S3 and
-  loss of audio until driver rebind. The diagnosis is that the system-
-  sleep path relies on runtime-PM callbacks while the driver never
-  enables runtime PM. The message identifies the tested controller and
-  architecture, gives before-and-after measurements, and specifies no
-  affected kernel version.
-- **1.4 Record:** Despite the verb `add`, this repairs an existing
-  operation. The driver already implements system suspend and resume,
-  and the author demonstrated a failure of that operation on supported
-  hardware. [Original submission](https://lore.kernel.org/linux-
-  sound/20260912182120.1156356-1-dcemin@nvidia.com/)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `null_blk`. Action `reset`. Reinitialize the
+cache-active flag before setting up each powered-on device instance. |
+| 1.2 Tags | `Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>` ·
+`Reviewed-by: Christoph Hellwig <hch@lst.de>` · `Link:
+https://patch.msgid.link/20261025161133.59344-1-pocj8ur4in@gmail.com` ·
+`Signed-off-by: Jens Axboe <axboe@kernel.dk>`. These are all the
+trailers. The author’s test results appear below the separator in the
+submission. |
+| 1.3 Body | The configfs device retains its flags across power cycles.
+After `cache_size` changes from 1 to 0, queue setup advertises write-
+through, but the stale flag still directs new page writes into volatile
+cache storage. Power-off discards those pages. The body names no
+affected release. |
+| 1.4 Hidden fix | The subject describes initialization, but the body
+explicitly identifies the user-visible failure: loss of a completed
+write. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file changes, `sound/hda/controllers/acpi.c`, with
-  **41 additions and zero deletions**. The patch adds
-  `hda_acpi_runtime_suspend()` and `hda_acpi_runtime_resume()`, modifies
-  `hda_acpi_suspend()` and `hda_acpi_resume()`, and registers the
-  callbacks in `hda_acpi_pm`.
-- **2.2 Record:** The first hunk adds two helpers guarded by `chip &&
-  chip->running`. Suspend sets the codec wake bits in `WAKEEN`, stops
-  the chip, and enters link reset. Resume requests full chip
-  initialization and clears those wake bits. The second and third hunks
-  call the respective helper after the existing force-PM call succeeds
-  and before publishing ALSA state D3hot or D0. The fourth hunk installs
-  the runtime callbacks. The existing force-PM error returns still take
-  effect.
-- **2.3 Record:** This is a hardware-state restoration bug. The PM core
-  initializes runtime status to `RPM_SUSPENDED`, and force-suspend
-  checks that **status** to decide whether it can skip the callback. The
-  driver never marks the controller runtime-active. Stopping the chip
-  also clears `bus->chip_init`, which matters because the shared init
-  routine otherwise returns early. On wake, full initialization resets
-  the link, restores codec command and response I/O, and enables
-  interrupts. [PM core](/home/sasha/linux-
-  cve/drivers/base/power/runtime.c:2014) · [HDA chip initialization and
-  stop](/home/sasha/linux-cve/sound/hda/core/controller.c:615)
-- **2.4 Record:** The fix is contained and the ordering is correct for
-  this driver. The explicit calls deliver both hardware transitions even
-  when the PM core skips dispatch. The main regression consideration is
-  that the same system-sleep callbacks also serve hibernation. The
-  reported hardware test covers S3. [PM callback
-  mappings](/home/sasha/linux-cve/include/linux/pm.h:314)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/block/null_blk/main.c`, **+1/−0**.
+One hunk in `null_add_dev()`. |
+| 2.2 Before and after | Previously, successful configuration validation
+led straight to runtime allocation, preserving any old CACHE bit. The
+added `clear_bit()` resets it before allocation. Existing setup sets it
+again when the validated `cache_size` is positive. |
+| 2.3 Mechanism | This is a device-lifetime logic bug. Queue limits are
+constructed afresh at power-on, while `null_cache_active()` reads a flag
+on the longer-lived `nullb_device`. The fix makes both decisions reflect
+the current configuration. |
+| 2.4 Quality | The change runs during setup, before disk registration.
+Both callers hold the configuration mutex. It changes one bit, adds no
+lock or allocation, and leaves the positive-cache-size setup intact.
+Regression risk is very low. [Local setup code](/home/sasha/linux-
+cve/drivers/block/null_blk/main.c:1964) |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces both force-PM calls and the probe-time
-  `azx_init_chip()` to `4b214c9bbe26b`, Daniel Dadap’s original ACPI HDA
-  driver. Ancestry checks place it in v6.16-rc1 and v6.16, outside
-  v6.15, and in the checked-out HEAD. Its first mainline release was
-  v6.16.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of the blame-
-  identified introduction independently confirmed the original sleep
-  handlers and probe-only initialization.
-- **3.3 Record:** The intervening file history changes the sleep-PM
-  macro (`ebaa3bf415e7f`), makes match data static and const
-  (`aca89f1be6bd3`), and moves the driver (`2d9223d2d64cb`). None
-  supplies controller restoration on resume. The candidate is
-  standalone.
-- **3.4 Record:** The bounded HDA author history identified this patch
-  as David Cemin’s contribution in the searched range. `MAINTAINERS`
-  lists Jaroslav Kysela and Takashi Iwai for sound. Iwai signed off and
-  committed the change. [Sound maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25610)
-- **3.5 Record:** No prerequisite surfaced. The register mask, register-
-  access macros, and stop, reset, and init helpers all exist locally.
-  The subsequent upstream change to this file through the inspected
-  `origin/master` only converts allocations in probe.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `deb78b419dfda` introduced cache
+emulation in v4.14, including the persistent bit. At that point, the
+configured flag still blocked changes to `cache_size` after first power-
+on. `00a8cdb84fcb6`, first present in the v4.19 development cycle,
+cleared that flag at power-off and made the reported reconfiguration
+possible. Both commits are ancestors of local `HEAD`. |
+| 3.2 Fixes tag | No `Fixes:` trailer to follow. Inspection of both
+historical implementations independently established when the reported
+path became reachable. |
+| 3.3 File history | `1122c0c1cc71f` moved queue cache capabilities into
+queue limits. More recent `4e1f23f9c33c1` serialized configfs updates
+with setup. Serialization still allows the offline configuration change.
+The cache reset is standalone. |
+| 3.4 Author | The path-limited author search found this candidate as
+Baek Kyu, Kim’s only `drivers/block/` commit through the candidate
+revision. `MAINTAINERS` lists signatory Jens Axboe as the block-layer
+maintainer. |
+| 3.5 Prerequisites | The patch references no prerequisite. The local
+tree already has the flag, bit operations, validation, and conditional
+setup it uses. The identical preimage and clean application confirm that
+no preparatory change is needed. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search returned a single standalone v1. The retrieved two-message
-  thread contains the submission and Iwai’s reply accepting it for his
-  `for-next` branch. The reply raises no objection, requests no
-  revision, and makes no stable nomination. [Maintainer
-  reply](https://lore.kernel.org/linux-sound/87jyopwrsw.wl-
-  tiwai@suse.de/)
-- **4.2 Record:** The submission went to Iwai, with Kysela, `linux-
-  sound`, and `linux-tegra` copied. Iwai’s reply establishes maintainer
-  involvement. Recipient status alone supplies no independent testing
-  evidence. [Submission and recipients](https://lore.kernel.org/linux-
-  sound/20260912182120.1156356-1-dcemin@nvidia.com/)
-- **4.3 Record:** The linked submission is the firsthand bug report and
-  test result. It documents one `NVDA2014` platform. The thread provides
-  no affected-user count or independent hardware reproduction.
-- **4.4 Record:** The revision and author/subject searches found the
-  patch and its reply. There is no numbered series or companion patch
-  identified by either source.
-- **4.5 Record:** Stable-list-filtered searches found no matching
-  discussion by exact subject or by `NVDA2014` plus `resume`. Some
-  direct archive requests failed, so archive-wide absence is unverified.
-  The verdict does not depend on nomination history.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID and
+found one revision, v1. The three-message thread contains the
+submission, Hellwig’s review, and Axboe’s upstream application reply. It
+contains no requested change, objection, or stable nomination. [Patch th
+read](https://lore.kernel.org/all/20261025161133.59344-1-
+pocj8ur4in@gmail.com/T/) |
+| 4.2 Review | `b4 dig -w` identified Jens Axboe, `linux-block`, and
+`linux-kernel` among the original recipients. Christoph Hellwig supplied
+the review in a reply.
+[Review](https://lore.kernel.org/all/aumyOhGLn5uosCbL@infradead.org/) |
+| 4.3 Report and test | The author tested a 4 KiB direct write to a new
+page on ARM64 QEMU/KVM. Immediate readback succeeded on both kernels,
+and both queues advertised write-through. After a simulated power cycle,
+the baseline lost the pattern and the patched kernel retained all 4 KiB.
+This verifies one tester’s observation. Wider incidence is unknown.
+[Author’s test report](https://lore.kernel.org/all/20261025161133.59344-
+1-pocj8ur4in@gmail.com/) |
+| 4.4 Related work | The cache patch was submitted individually. A later
+patch for `NULLB_DEV_FL_THROTTLED` cites the cache reset as its
+precedent and changes a different bit. It is not a prerequisite.
+[Throttling patch](https://lore.kernel.org/all/20261105014245.436826-1-
+mc@raidlab.org/) |
+| 4.5 Stable discussion | The stable archive returned no exact-subject
+match. A broader search found a release diff. Neither search surfaced a
+nomination, objection, or technical reason to withhold this fix. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The four affected functions are the two existing
-  system-sleep handlers and the two new runtime handlers listed in 2.1.
-- **5.2 Record:** The platform driver exposes the system handlers
-  through `hda_acpi_pm`. Each system handler directly calls its
-  corresponding new helper. `RUNTIME_PM_OPS` also exposes the helpers to
-  runtime-PM dispatch. Probe work sets `chip->running` after successful
-  card registration. [Driver registration and PM
-  table](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:295) ·
-  [Probe work](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:151)
-- **5.3 Record:** The relevant callees are `azx_stop_chip()`,
-  `azx_enter_link_reset()`, and `azx_init_chip(chip, 1)`. These reach
-  shared HDA controller operations. By comparison,
-  `snd_power_change_state()` updates the ALSA software state and wakes
-  waiters. Calling it alone cannot restore codec I/O. [HDA controller
-  wrappers](/home/sasha/linux-cve/sound/hda/common/controller.c:1020) ·
-  [ALSA power-state helper](/home/sasha/linux-
-  cve/include/sound/core.h:184)
-- **5.4 Record:** A system suspend request reaches `pm_suspend()`,
-  `suspend_devices_and_enter()`, and device-PM dispatch. The ACPI PM
-  domain can forward suspend and resume through the generic driver
-  callbacks. This places the failure on an ordinary system-sleep path.
-  The direct `/sys/power/state` interface has mode `0644`, with root
-  ownership by default. [Suspend entry](/home/sasha/linux-
-  cve/kernel/power/main.c:799) · [Device suspend and
-  resume](/home/sasha/linux-cve/kernel/power/suspend.c:508) · [ACPI
-  forwarding](/home/sasha/linux-cve/drivers/acpi/device_pm.c:1192)
-- **5.5 Record:** The local Tegra HDA driver uses the same wake-bit,
-  stop, link-reset, and reinit sequence. Intel HDA also explicitly shuts
-  down and restores the controller across system sleep. Tegra enables
-  runtime PM in its probe path, a relevant difference when comparing its
-  system-sleep wrappers. [Tegra callbacks](/home/sasha/linux-
-  cve/sound/hda/controllers/tegra.c:157) · [Intel
-  callbacks](/home/sasha/linux-cve/sound/hda/controllers/intel.c:1056)
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `null_add_dev()` is the only function changed.
+|
+| 5.2 Callers | `nullb_device_power_store()` calls it during configfs
+power-on. `null_create_dev()` calls it when `null_init()` creates
+default devices. The configfs caller reuses the device object across
+power cycles. |
+| 5.3 Callees | `null_add_dev()` validates the configuration, allocates
+the runtime instance, sets up queues and tags, passes the resulting
+limits to `blk_mq_alloc_disk()`, and registers the disk with
+`add_disk()`. The fix precedes all allocation and registration. |
+| 5.4 Reachability | An ordinary non-zoned write reaches
+`null_queue_rq()` → `null_handle_cmd()` → `null_process_cmd()` →
+`null_handle_memory_backed()` → `null_handle_data_transfer()` →
+`null_transfer()` → `copy_to_nullb()`. For a new page without FUA, the
+stale bit makes `null_insert_page()` insert into `dev->cache`. The copy
+can return `BLK_STS_OK`. At power-off, `null_del_dev()` frees the cache
+tree, while the backing-data tree survives until device release. [Write
+path](/home/sasha/linux-cve/drivers/block/null_blk/main.c:1150) ·
+[Power-off teardown](/home/sasha/linux-
+cve/drivers/block/null_blk/main.c:1766) |
+| 5.5 Similar patterns | Local setup also conditionally sets THROTTLED
+from `mbps`. The separate follow-up confirms the analogous lifetime
+issue. Its failure mode is independent of the cache data loss assessed
+here. |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** The bug is present in v7.3.6. Its driver calls
-  `azx_init_chip()` during probe work. Its resume handler calls
-  `pm_runtime_force_resume()` and then announces D0, with no controller-
-  init call and no driver runtime-resume callback. [Local
-  driver](/home/sasha/linux-cve/sound/hda/controllers/acpi.c:282)
-- **6.2 Record:** The local file and the candidate’s parent have the
-  identical Git blob `505cc97e0ee9a7dbf0452488dae3ceed2d5443d5`. `git
-  apply --check --index` succeeded. The patched driver object also
-  compiled against this checkout’s configured x86-64 headers. No
-  backport adaptation is needed.
-- **6.3 Record:** Inspection of the actual PM table and both sleep
-  handlers, together with history searches across the current and
-  previous filenames, found no equivalent local fix.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` reports **v7.3.6** at
+`1a0388846138`. The local driver sets CACHE for positive `cache_size`,
+reads it on writes and teardown, and never clears it at setup or power-
+off. |
+| 6.2 Backport difficulty | **Clean apply.** Local `HEAD`, the working
+file, and the candidate’s parent all have driver blob `6beb1f5b71acc`.
+Both working-tree and index `git apply --check` passed. A patched
+temporary copy matched upstream blob `ec0d7ba4d9387` and compiled to an
+x86-64 object using this checkout’s prepared Kbuild configuration. |
+| 6.3 Equivalent fix | File history and inspection of the flag accesses
+found no equivalent correction. The existing mutex prevents concurrent
+reconfiguration but cannot correct a stale bit across two successive,
+serialized power cycles. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** by affected scope. This is the ALSA HDA
-  ACPI platform-controller driver. The patch changes neither shared HDA
-  core code nor generic PM code.
-- **7.2 Record:** The 20-entry controller-directory history shows active
-  Intel, Tegra, and other controller work. The ACPI driver’s own history
-  is sparse, and its original sleep behavior survived the directory
-  move.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this assessment.
+`CONFIG_BLK_DEV_NULL_BLK` enables a test block driver and selects
+configfs. The affected storage is the emulated device’s memory backing.
+[Driver Kconfig](/home/sasha/linux-cve/drivers/block/null_blk/Kconfig:6)
+|
+| 7.2 Activity | The latest 20 driver commits in this checkout include
+work on configfs serialization, device power-off, queue setup, and
+zoned-device handling. The driver has recent maintenance activity. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is hardware- and configuration-specific. The
-  driver requires ACPI and `CONFIG_SND_HDA_ACPI`; its match table
-  contains `NVDA2014` and `NVDA2015`. Hardware confirmation is for
-  `NVDA2014`. The workspace’s x86-64 `.config` leaves this driver
-  disabled, so the local build check explicitly compiled its object.
-  [Kconfig](/home/sasha/linux-cve/sound/hda/controllers/Kconfig:48) ·
-  [ACPI match table](/home/sasha/linux-
-  cve/sound/hda/controllers/acpi.c:305)
-- **8.2 Record:** The demonstrated trigger is S3 followed by wake with
-  the controller running. It needs no reported race or exceptional error
-  condition. Ordinary audio clients experience the outcome after the
-  system wakes. The default sysfs permissions restrict who can directly
-  request system sleep.
-- **8.3 Record:** **HIGH functional severity on the tested platform.**
-  Wake took 81.5 seconds and audio remained unusable until rebind. The
-  author measured 3.6 seconds and immediate audio after the fix.
-  [Hardware results](https://lore.kernel.org/linux-
-  sound/20260912182120.1156356-1-dcemin@nvidia.com/)
-- **8.4 Record:** **High benefit for affected users, low backport
-  risk.** The fix restores a lost device function using existing HDA
-  operations, and the local source is an exact match. The limits of the
-  hardware evidence are `NVDA2015` and hibernation.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of memory-backed configfs `null_blk` devices
+who disable a previously enabled cache. The driver documents zero as the
+default cache size. [Driver documentation](/home/sasha/linux-
+cve/Documentation/block/null_blk.rst:75) |
+| 8.2 Trigger | The same configured device must be powered down,
+switched from a positive cache size to zero, and powered up again. A new
+non-FUA page write can then be lost at a subsequent power-off. This
+requires no timing race. The power and cache-size attributes are owner-
+writable and root-owned by default, so ordinary block-device write
+access alone cannot initiate the configuration sequence. |
+| 8.3 Severity | **CRITICAL for data integrity on the affected emulated
+device.** A successful write and immediate readback can both conceal the
+loss until the next power cycle. The author observed this directly. |
+| 8.4 Balance | **High benefit for affected users, very low regression
+risk.** One setup-time bit reset restores the advertised write-through
+behavior and preserves the existing cache-enabled path. The trigger
+limits exposure, while the consequence justifies the backport. |
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the measured device failure
-  and recovery, the missing local resume operation, the matching HDA
-  helper semantics, maintainer acceptance, clean application, and
-  successful object build. Evidence tempering confidence is the single
-  tested hardware ID and sleep mode. I did not independently run a
-  hardware suspend cycle.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+**9.1 Record:** The evidence for backporting is the observed loss of
+acknowledged data, the matching local code path, successful before-and-
+after testing, independent review, and an exact one-line backport. The
+limiting factor is the narrow population using this test-driver
+configuration. I compiled the patched source locally. The runtime result
+is the author’s, and the number of affected users is unverified.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Stop clears `chip_init`,
-  resume restores command I/O, and the author verified the result on
-  hardware. |
-  | Fixes a real user-visible bug | PASS | Audio remained dead after
-  wake until driver rebind. |
-  | Important issue | PASS | Loss of the sound device’s function and a
-  measured 81.5-second resume. |
-  | Small and contained | PASS | 41 additions in one driver, 73 lines
-  for the standard diff including headers and context. |
-  | No new feature or public API | PASS | Restores the existing system-
-  sleep behavior using internal callbacks. |
-  | Applies to this tree | PASS | Identical preimage, successful indexed
-  apply check, successful object compilation. |
+**9.2 Record:** The six requested stable criteria all pass. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
-- **9.3 Record:** No exception is needed. This is an ordinary
-  correctness fix for an existing driver.
-- **9.4 Record:** The demonstrated recovery of audio after S3 justifies
-  backporting the commit as written to v7.3.6.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The bit is initialized before
+use and set again when needed. The author’s power-cycle test
+distinguished baseline from fixed behavior. |
+| Real user-visible bug | PASS | A direct write succeeded and its
+contents subsequently disappeared. |
+| Important failure | PASS | Silent loss of acknowledged data under an
+advertised write-through policy. |
+| Small and contained | PASS | One insertion in one driver setup
+function. |
+| No new feature or API | PASS | Uses an existing internal flag and
+changes no interface. |
+| Applies to this tree | PASS | Identical preimage, successful dry runs,
+matching postimage, and successful object compilation. |
+
+**9.3 Record:** No exception is needed. The patch qualifies under the
+ordinary data-integrity criterion.
+
+**9.4 Record:** Backport the upstream change as written to v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked `git describe HEAD`, the Makefile version, and the HEAD
-SHA. Located the candidate by path-scoped subject search and read its
-full message, authorship, and trailers. |
-| 2 | Read the patch, `--numstat`, both sleep handlers, PM force-helper
-predicates, and HDA stop/init implementations. Confirmed four hunks, 41
-insertions, the `chip_init` guard, and restoration of command I/O and
-interrupts. |
-| 3 | Ran line-range blame, followed the rename, read the introducing
-commit, and used `merge-base --is-ancestor` for the release boundary and
-local HEAD. Checked path-limited file, function, and author history,
-maintainer entries, and the later upstream file diff. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both messages from the
-retrieved mbox. Direct web fetches were inaccessible, direct archive
-GETs returned HTTP 403, and some broader queries returned 503. List-
-filtered `liblore` searches returned no match; the exact-subject search
-returned the submission and reply. |
-| 5 | Used source searches and function-body inspection for driver
-callers, PM registration and dispatch, ACPI forwarding, `WAKEEN`,
-`chip->running`, ALSA state updates, sysfs permissions, and sibling HDA
-drivers. Initial controller-header and PM-source path guesses missed;
-the definitions were located in `sound/hda/common/` and
-`drivers/base/power/common.c`. |
-| 6 | Compared both blob IDs, inspected the local driver, searched both
-filenames for related fixes, ran `git apply --check --index` and `git
-diff --check`, and compiled the patched source as a temporary Kbuild
-object. `file` confirmed x86-64, and `nm` confirmed all four PM
-functions. The tracked driver remained clean. |
-| 7 | Read the `SOUND` maintainer entry, controller Kconfig and
-Makefile, and the last 20 path-limited controller commits. |
-| 8 | Cross-checked the supported IDs, configuration, system-sleep entry
-and permissions against the author’s test report. **Unverified:**
-independent hardware reproduction, `NVDA2015` behavior, hibernation
-behavior, and total affected users. |
-| 9 | Read the checkout’s stable rules, verified the candidate is in the
-inspected upstream history, measured the standard diff, and checked each
-criterion against the findings above. |
+| 1 | Located the commit by exact subject on `origin/master` after local
+`master` returned no match. `git show` confirmed its identity, full
+body, authorship, and four trailers. |
+| 2 | Compared the supplied blob IDs and inspected the commit diff,
+numstat, and whitespace check. Confirmed one added `clear_bit()` and no
+other edits. |
+| 3 | Ran line-limited blame on cache setup, cache lookup, teardown, and
+power-off. Inspected the historical source and the `00a8cdb84fcb6` diff.
+`merge-base --is-ancestor` checks bounded both introductions by release
+and confirmed both ancestors of `HEAD`. Path-limited file, author, and
+function-history searches established the surrounding changes. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all three messages.
+Direct browser opens failed, and one raw `linux-block` URL returned 403.
+The `b4` mbox and the working lore `/all/` raw endpoint supplied the
+original test and review. Searched the general and stable archives and
+inspected the related throttling patch and broader search hits. |
+| 5 | Semcode was unavailable. Used `git grep` and source reads to trace
+both setup callers, ordinary write completion, page insertion, power-off
+teardown, and final device release. Checked `queue_wc_show()` and
+`blk_queue_write_cache()` to verify the write-through advertisement. |
+| 6 | Checked the Git tag, `HEAD`, Makefile version, file hashes, flag
+references, clean application to worktree and index, and the patched
+temporary object build. **Unverified locally:** runtime power-cycle
+behavior on a booted v7.3.6 kernel. |
+| 7 | Read `MAINTAINERS`, the driver Kconfig and documentation, and the
+most recent 20 driver-directory commits. An initial documentation-path
+lookup missed; the relevant documentation is
+`Documentation/block/null_blk.rst`. |
+| 8 | Checked configfs attribute permissions and default ownership,
+cache-size validation, the new-page write path, and the separate
+teardown of cache and backing data. Cross-checked the failure against
+the author’s test. Deployment frequency remains unknown. |
+| 9 | Compared the verified behavior, diff scope, test evidence, and
+local application results against `Documentation/process/stable-kernel-
+rules.rst`. |
 
 **YES**
 
- sound/hda/controllers/acpi.c | 41 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+ drivers/block/null_blk/main.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/sound/hda/controllers/acpi.c b/sound/hda/controllers/acpi.c
-index 505cc97e0ee9a..04b261dde22ea 100644
---- a/sound/hda/controllers/acpi.c
-+++ b/sound/hda/controllers/acpi.c
-@@ -266,6 +266,38 @@ static void hda_acpi_shutdown(struct platform_device *pdev)
- 		azx_stop_chip(chip);
- }
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index 6beb1f5b71acc..ec0d7ba4d9387 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -1976,6 +1976,7 @@ static int null_add_dev(struct nullb_device *dev)
+ 	rv = null_validate_conf(dev);
+ 	if (rv)
+ 		return rv;
++	clear_bit(NULLB_DEV_FL_CACHE, &dev->flags);
  
-+static int hda_acpi_runtime_suspend(struct device *dev)
-+{
-+	struct snd_card *card = dev_get_drvdata(dev);
-+	struct azx *chip = card->private_data;
-+
-+	if (chip && chip->running) {
-+		/* enable controller wake up event */
-+		azx_writew(chip, WAKEEN, azx_readw(chip, WAKEEN) |
-+			   STATESTS_INT_MASK);
-+
-+		azx_stop_chip(chip);
-+		azx_enter_link_reset(chip);
-+	}
-+
-+	return 0;
-+}
-+
-+static int hda_acpi_runtime_resume(struct device *dev)
-+{
-+	struct snd_card *card = dev_get_drvdata(dev);
-+	struct azx *chip = card->private_data;
-+
-+	if (chip && chip->running) {
-+		azx_init_chip(chip, 1);
-+		/* disable controller wake up event */
-+		azx_writew(chip, WAKEEN, azx_readw(chip, WAKEEN) &
-+			   ~STATESTS_INT_MASK);
-+	}
-+
-+	return 0;
-+}
-+
- static int hda_acpi_suspend(struct device *dev)
- {
- 	struct snd_card *card = dev_get_drvdata(dev);
-@@ -274,6 +306,12 @@ static int hda_acpi_suspend(struct device *dev)
- 	rc = pm_runtime_force_suspend(dev);
- 	if (rc < 0)
- 		return rc;
-+	/*
-+	 * Runtime PM is never enabled for this device, so the force_suspend
-+	 * above does not reach the runtime callback; stop the controller
-+	 * explicitly.
-+	 */
-+	hda_acpi_runtime_suspend(dev);
- 	snd_power_change_state(card, SNDRV_CTL_POWER_D3hot);
- 
- 	return 0;
-@@ -287,6 +325,8 @@ static int hda_acpi_resume(struct device *dev)
- 	rc = pm_runtime_force_resume(dev);
- 	if (rc < 0)
- 		return rc;
-+	/* See hda_acpi_suspend(): re-init the controller explicitly. */
-+	hda_acpi_runtime_resume(dev);
- 	snd_power_change_state(card, SNDRV_CTL_POWER_D0);
- 
- 	return 0;
-@@ -294,6 +334,7 @@ static int hda_acpi_resume(struct device *dev)
- 
- static const struct dev_pm_ops hda_acpi_pm = {
- 	SYSTEM_SLEEP_PM_OPS(hda_acpi_suspend, hda_acpi_resume)
-+	RUNTIME_PM_OPS(hda_acpi_runtime_suspend, hda_acpi_runtime_resume, NULL)
- };
- 
- static const struct hda_data nvidia_hda_data = {
+ 	nullb = kzalloc_node(sizeof(*nullb), GFP_KERNEL, dev->home_node);
+ 	if (!nullb) {
 -- 
 2.53.0
 
