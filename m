@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869465;
-	b=xjEXN8qK7RK0/OtdnAax1JSIVoQGhwiqW5uV8De9fuqeH/5DgMygFSRefZPbhPXCnu/q
-	 FkyqCCVRyeymhwY20s6fqJtoXW1Fd8dADwRMI7mxbWs15V0s6zJJyLwy1t1n4SbNZmbbB
-	 XFjdBYuy0MN4zvSt5Tsy5pzo0n3a9WqB0kBIxSlmhdUub/JrL3kr21l252qkRUj+kEtrF
-	 BtAecjD08nBN/Rm0lfvw5VNaPEvNl5fMJkbAsZGR+Nw2bEkzv+VdNwbDSzikRxnLgP4ri
-	 dsE+gIzcpryZTh0YZVQaqK7xiR1JZyyRySAXg3fHzO9pKpJoSM8p15lKRxRqHGg46bw==
+	t=1797869466;
+	b=NXjY3CfnIGlJreh/2KmY8qdaVRxf30pqwovnRa+wJnBbm7jL8tqaq+vSn48GoB0Z/9FK
+	 /PMkQsYeL0eIJal9AgkFE1TsPHKkHbytkHnbBPmzrNugWof2Lr+uh3BBrtXK5NZjFpSTa
+	 slaxdlMpPgObONB6cqrb5714WOLgYZMNcoflbkFysCR59t/w1o16wLrar7/ioQn9bUb8C
+	 zuo+1mPu1ONr95ejabMlspvzP0bfxfzf6jVhm6E6Uwywiu4wicAFFN+oyIoq4u5tdteI2
+	 JJQHfP2bB6vkA54mmyobuAUGSlcAffUi1Q89UfwQQQX3mVz4lx0iE5Oh7nmaJaUsG6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869466;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=e2IqvmR2jMd7g3/FYYVFFqemIMxPUYJ4IgD8m5lBUKc=;
-	b=G9RdfSm8NgICxiOOjxLaIs4grGkq/kXSB0KxKg6vOovJDWvU9iBBifj7p0GN8lxJThYD
-	 vQye1HEDINwkGipQCvMXXbBeZnsr2xMuVrHSMS1rrDZCvri45+tXK2bP8YQYP3bVetGiq
-	 1KoQ//f41j0Xn3dXRNJT6AoXyxv6u9qLIJwtkEoxpgQ7k8wEoSBcCZCjD4h9UMgJeRAuO
-	 de9Q9RyCS+W2tGsorrMzGIRDmTDSrB0nPSAlYphbYCBmlTSJhmg1/JOtCAtSGTHaSpRxk
-	 /8ZIppNeCAGSeWIq9CAA/QexBrL4U0LpFuUFjjfWX9PsQuoAMhi+K0uw9h+trW29XqQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=BtITARIaFiiAki2VnrTiDVruJgq9sc5ud/cYxT/HWW0=;
+	b=HJMUid23oSiKoB0fLfDc/5V5FfAgMj4782KUkZQaqo7Yfwq+hWU3IYJy9XgrIWrLVQL8
+	 R0wJeCHGtHvyEI2q/ATync7Cd1NaOaVz+VPs/wR543ctAE4ZKfN9f/5vvqLaATm69RN69
+	 QOzkwK9ItNlmkmQ8uYfh4AUNuIWYNVAQul7VFFYdiFe6juf0TdVFxiOvF+wTzhqEWGgMH
+	 k/2sWMucgAqOah1kCogipku/WBPst5xsnpctGuL6wYJ4xJPw/+RE+4cJjBOvGUhQBeZLM
+	 8fdzBaB/Zf3teVzvSu84bNiDZDN4i4KQeMkFf3j6ckZAP3pRwktW9HZoEJGQjnk9Usw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FphhinrL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beF+cjvO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA1F4606A336;
-	Mon, 21 Dec 2026 16:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3435B606A333
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FphhinrL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 228931F000DB;
-	Mon, 21 Dec 2026 16:11:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797869465;
-	bh=e2IqvmR2jMd7g3/FYYVFFqemIMxPUYJ4IgD8m5lBUKc=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beF+cjvO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762801F000DC;
+	Mon, 21 Dec 2026 16:11:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797869466;
+	bh=BtITARIaFiiAki2VnrTiDVruJgq9sc5ud/cYxT/HWW0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FphhinrL3u+TggNskUHoArG8OtcAQe0dTO1ab7NT6e3X4W8Bg3Nxf5N0uOlITLdU9
-	 0IyRyGtncZNkO9Q2fDx7WMz7BG3ikIL1/3whSeH+9BYM8AOHvD0ao/68Ab/N+sWbDx
-	 /R7ZvKdrjZOZifGFzViOAbe5OF03aU2sq/MOj+tQ=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=beF+cjvOkyg5fzgOuuFWePjP0/t9zMFwRdyFS7hCTo6F82QCZAaK3uT8D0e5N8po2
+	 1QYt5jEPdRsZcf3uGHTOUbzgWorSX3/1NilpXtTB5FwoPL6zGi4dR0R4qQf+p/3GUA
+	 owbqlFmYAbJGxwjIrzONrfr0/RZFEYfavwuwnWy6fV2V/A5ChN4SvU9XCPKgiSgX/A
+	 qJFxnuNjmaB2s7jPFOyyAw5/Q3uTrv7RDa/pEyBo8h0Cqbr94e8t1H9hhV17DKU4bE
+	 ymaQpwpy86tIZqY5cJT/5PnygIs0hpvPfRHBUUz0K1IQgT6yt3W4/Cs38sW6kd0htv
+	 ydCegrsT8aeGw==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 047/336] tcp_metrics: use SipHash to fix remote infoleak of client addresses
-Date: Mon, 21 Dec 2026 16:49:48 +0100
-Message-ID: <20261221155104.421806876@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
-References: <20261221155103.306125005@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: Dan Carpenter <dan@pereq.eu>,
+	Marc Zyngier <maz@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] KVM: arm64: nv: Update the shadow MMU's VMID for AT emulation
+Date: Mon, 21 Dec 2026 11:11:03 -0500
+Message-ID: <20261221161006.4175086-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122026-surface-diaphragm-1db2@gregkh>
+References: <2026122026-surface-diaphragm-1db2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,240 +61,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+From: Dan Carpenter <dan@pereq.eu>
 
-------------------
+[ Upstream commit 838cc55b3c647bec9f604ab72e770d44db26bf18 ]
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+There is a missing kvm_arm_vmid_update() before the __load_stage2()
+in __kvm_at_s1e01_fast().  The bug affects nested virtualization on
+arm64.
 
-commit 49e60a8b61018f6882b6f81935f57f1495a8c613 upstream.
+In KVM a "stage 2" refers to the VM's page table mappings. The
+__kvm_at_s1e01_fast() function emulates the AT instruction, which
+translates a virtual address the way the MMU would and returns the
+result.
 
-The tcp_metrics bucket is derived from a fold of the peer address.
-For IPv4 the fold is ipv4_addr_hash(), which returns the address
-unchanged. For IPv6 it is ipv6_addr_hash(), which XORs the four
-32-bit words of the address. net_hash_mix() is only XORed in after
-that fold, so two addresses of either family with the same fold share
-a bucket in every netns.
+Each stage 2 has a VMID, which the hardware uses to tag TLB and
+walk-cache entries, so that one VM never uses another's entries.  There
+are only 2^8 or 2^16 VMIDs, which is quite limited, so vmid.c hands
+them out by generation.  When they run out, a rollover starts a new
+generation and flushes the TLBs: the VMIDs active on a CPU at that
+moment are kept, and every other VMID can be given to another VM.
 
-A remote attacker with an IPv6 /64 can thus compute, without knowing
-net_hash_mix(), addresses that collide with a chosen IPv4 or IPv6 address:
+The kvm_arm_vmid_update() function checks the VMID's generation, takes
+a new VMID if it is from an old generation, and marks it as active on
+this CPU.  Without this, the shadow MMU's VMID could be an old one that
+now belongs to another VM, or a rollover on another CPU could hand it
+to another VM while we are using it.  Either way the AT fills TLB entries
+tagged with another VM's VMID.
 
-  w3 = w2 ^ p0 ^ p1 ^ target    /* p0, p1: prefix, w2: free */
+To fix this, call kvm_arm_vmid_update() to update the VMID before loading
+the shadow stage 2.  That marks it as active on the CPU.  Then at the end
+of the function, undo that.  Restore the original VMID as active while
+checking for and handling rollover.
 
-A bucket holds six entries and the seventh insert replaces the oldest.
-tcp_init_metrics() seeds the initial RTO from the cached RTT, so the
-attacker can tell whether an entry it planted was evicted.
-
-This primitive can observe whether two folds share a bucket. Each answer
-rules out values of net_hash_mix(), the only unknown, and since XOR and
-multiply is not a PRF a few hundred answers recover it. The attacker can
-then fill every bucket and observe evictions, each leaking 14 bits of
-the client's address. Intersecting multiple observations from 3-5 hosts
-recovers the full addresses.
-
-Remote net_hash_mix() recovery followed by remote bucket eviction
-observation was tested under different levels of legitimate traffic and
-with the attacker machine and victim server being in different
-continents:
-
- legit      attacker    evictions         false or
- conn/s     conn/s      detected          misclassified
- -----      ------      ---------         -------------
- 1          944         214 / 214         0
- 10         927         2146 / 2165       0
- 100        864         22356 / 23576     0
- 999        1239        167213 / 286754   0
- 2974       1412        118665 / 809618   0
-
-Note that while the attacker must send about 10 times as many
-connections to capture all evictions, these cause negligible load on the
-victim server. Observing connections made by a specific address does not
-need net_hash_mix() recovery and costs about 1 conn/s.
-
-Fix this by hashing the address with SipHash and a random key, as commit
-2ee66e948717 ("inetpeer: randomize RB-tree node comparison using SipHash")
-did for inet_peer. net_hash_mix() is fed into the SipHash input, as
-inet_ehashfn() feeds it into its seed, so each netns gets its own bucket
-map. hash_32() is kept to reduce the result to the table size.
-
-Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
+Fixes: 477e89cabb14 ("KVM: arm64: nv: Add basic emulation of AT S1E{0,1}{R,W}")
 Cc: stable@vger.kernel.org
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261210075201.78370-1-juanagusnicco@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+Link: https://patch.msgid.link/20261202-nv-tcr2-v4_send-v4-3-6baf9cfdae8e@pereq.eu
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+[ sashal: Adjusted context to preserve the two-argument __load_stage2() call and existing E2H/TGE restore condition. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_metrics.c |   49 ++++++++++++++++++++++++++++++-------------------
- 1 file changed, 30 insertions(+), 19 deletions(-)
+ arch/arm64/kvm/at.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/net/ipv4/tcp_metrics.c
-+++ b/net/ipv4/tcp_metrics.c
-@@ -8,6 +8,7 @@
- #include <linux/init.h>
- #include <linux/tcp.h>
- #include <linux/hash.h>
-+#include <linux/siphash.h>
- #include <linux/tcp_metrics.h>
- #include <linux/vmalloc.h>
+diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
+index 8192bc0bbc87b..6b55f7185abf1 100644
+--- a/arch/arm64/kvm/at.c
++++ b/arch/arm64/kvm/at.c
+@@ -915,6 +915,7 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
+ 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR_EL1),	SYS_TCR);
+ 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, MAIR_EL1),	SYS_MAIR);
+ 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, SCTLR_EL1),	SYS_SCTLR);
++	kvm_arm_vmid_update(&mmu->vmid);
+ 	__load_stage2(mmu, mmu->arch);
  
-@@ -95,6 +96,25 @@ static unsigned int		tcp_metrics_hash_lo
- static DEFINE_SPINLOCK(tcp_metrics_lock);
- static DEFINE_SEQLOCK(fastopen_seqlock);
+ skip_mmu_switch:
+@@ -951,8 +952,11 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
+ 	if (!fail)
+ 		par = read_sysreg_par();
  
-+static siphash_aligned_key_t tcpm_hash_key __read_mostly;
-+
-+static u32 tcpm_addr_hash(const struct inetpeer_addr *a, const struct net *net)
-+{
-+	u32 mix = net_hash_mix(net);
-+
-+	net_get_random_once(&tcpm_hash_key, sizeof(tcpm_hash_key));
-+
-+	if (a->family == AF_INET)
-+		return siphash_2u32((__force u32)a->a4.addr, mix,
-+				    &tcpm_hash_key);
-+
-+	return siphash_3u64(((u64)(__force u32)a->a6.s6_addr32[1] << 32) |
-+			    (__force u32)a->a6.s6_addr32[0],
-+			    ((u64)(__force u32)a->a6.s6_addr32[3] << 32) |
-+			    (__force u32)a->a6.s6_addr32[2],
-+			    mix, &tcpm_hash_key);
-+}
-+
- static void tcpm_suck_dst(struct tcp_metrics_block *tm,
- 			  const struct dst_entry *dst,
- 			  bool fastopen_clear)
-@@ -270,13 +290,11 @@ static struct tcp_metrics_block *__tcp_g
- 	case AF_INET:
- 		inetpeer_set_addr_v4(&saddr, inet_rsk(req)->ir_loc_addr);
- 		inetpeer_set_addr_v4(&daddr, inet_rsk(req)->ir_rmt_addr);
--		hash = ipv4_addr_hash(inet_rsk(req)->ir_rmt_addr);
- 		break;
- #if IS_ENABLED(CONFIG_IPV6)
- 	case AF_INET6:
- 		inetpeer_set_addr_v6(&saddr, &inet_rsk(req)->ir_v6_loc_addr);
- 		inetpeer_set_addr_v6(&daddr, &inet_rsk(req)->ir_v6_rmt_addr);
--		hash = ipv6_addr_hash(&inet_rsk(req)->ir_v6_rmt_addr);
- 		break;
- #endif
- 	default:
-@@ -284,7 +302,7 @@ static struct tcp_metrics_block *__tcp_g
- 	}
+-	if (!(vcpu_el2_e2h_is_set(vcpu) && vcpu_el2_tge_is_set(vcpu)))
++	if (!(vcpu_el2_e2h_is_set(vcpu) && vcpu_el2_tge_is_set(vcpu))) {
++		kvm_arm_vmid_update(&vcpu->arch.hw_mmu->vmid);
++		config.vttbr = kvm_get_vttbr(vcpu->arch.hw_mmu);
+ 		__mmu_config_restore(&config);
++	}
  
- 	net = sock_net(req_to_sk(req));
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 
- 	for (tm = rcu_dereference(tcp_metrics_hash[hash].chain); tm;
-@@ -310,18 +328,15 @@ static struct tcp_metrics_block *tcp_get
- 	if (sk->sk_family == AF_INET) {
- 		inetpeer_set_addr_v4(&saddr, inet_sk(sk)->inet_saddr);
- 		inetpeer_set_addr_v4(&daddr, inet_sk(sk)->inet_daddr);
--		hash = ipv4_addr_hash(inet_sk(sk)->inet_daddr);
- 	}
- #if IS_ENABLED(CONFIG_IPV6)
- 	else if (sk->sk_family == AF_INET6) {
- 		if (ipv6_addr_v4mapped(&sk->sk_v6_daddr)) {
- 			inetpeer_set_addr_v4(&saddr, inet_sk(sk)->inet_saddr);
- 			inetpeer_set_addr_v4(&daddr, inet_sk(sk)->inet_daddr);
--			hash = ipv4_addr_hash(inet_sk(sk)->inet_daddr);
- 		} else {
- 			inetpeer_set_addr_v6(&saddr, &sk->sk_v6_rcv_saddr);
- 			inetpeer_set_addr_v6(&daddr, &sk->sk_v6_daddr);
--			hash = ipv6_addr_hash(&sk->sk_v6_daddr);
- 		}
- 	}
- #endif
-@@ -329,7 +344,7 @@ static struct tcp_metrics_block *tcp_get
- 		return NULL;
- 
- 	net = sock_net(sk);
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 
- 	tm = __tcp_get_metrics(&saddr, &daddr, net, hash);
-@@ -813,15 +828,13 @@ done:
+ 	return par;
  }
- 
- static int __parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
--			   unsigned int *hash, int optional, int v4, int v6)
-+			   int optional, int v4, int v6)
- {
- 	struct nlattr *a;
- 
- 	a = info->attrs[v4];
- 	if (a) {
- 		inetpeer_set_addr_v4(addr, nla_get_in_addr(a));
--		if (hash)
--			*hash = ipv4_addr_hash(inetpeer_get_addr_v4(addr));
- 		return 0;
- 	}
- 	a = info->attrs[v6];
-@@ -830,24 +843,22 @@ static int __parse_nl_addr(struct genl_i
- 
- 		in6 = nla_get_in6_addr(a);
- 		inetpeer_set_addr_v6(addr, &in6);
--		if (hash)
--			*hash = ipv6_addr_hash(inetpeer_get_addr_v6(addr));
- 		return 0;
- 	}
- 	return optional ? 1 : -EAFNOSUPPORT;
- }
- 
- static int parse_nl_addr(struct genl_info *info, struct inetpeer_addr *addr,
--			 unsigned int *hash, int optional)
-+			 int optional)
- {
--	return __parse_nl_addr(info, addr, hash, optional,
-+	return __parse_nl_addr(info, addr, optional,
- 			       TCP_METRICS_ATTR_ADDR_IPV4,
- 			       TCP_METRICS_ATTR_ADDR_IPV6);
- }
- 
- static int parse_nl_saddr(struct genl_info *info, struct inetpeer_addr *addr)
- {
--	return __parse_nl_addr(info, addr, NULL, 0,
-+	return __parse_nl_addr(info, addr, 0,
- 			       TCP_METRICS_ATTR_SADDR_IPV4,
- 			       TCP_METRICS_ATTR_SADDR_IPV6);
- }
-@@ -863,7 +874,7 @@ static int tcp_metrics_nl_cmd_get(struct
- 	int ret;
- 	bool src = true;
- 
--	ret = parse_nl_addr(info, &daddr, &hash, 0);
-+	ret = parse_nl_addr(info, &daddr, 0);
- 	if (ret < 0)
- 		return ret;
- 
-@@ -880,7 +891,7 @@ static int tcp_metrics_nl_cmd_get(struct
- 	if (!reply)
- 		goto nla_put_failure;
- 
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 	ret = -ESRCH;
- 	rcu_read_lock();
-@@ -949,7 +960,7 @@ static int tcp_metrics_nl_cmd_del(struct
- 	int ret;
- 	bool src = true, found = false;
- 
--	ret = parse_nl_addr(info, &daddr, &hash, 1);
-+	ret = parse_nl_addr(info, &daddr, 1);
- 	if (ret < 0)
- 		return ret;
- 	if (ret > 0) {
-@@ -960,7 +971,7 @@ static int tcp_metrics_nl_cmd_del(struct
- 	if (ret < 0)
- 		src = false;
- 
--	hash ^= net_hash_mix(net);
-+	hash = tcpm_addr_hash(&daddr, net);
- 	hash = hash_32(hash, tcp_metrics_hash_log);
- 	hb = tcp_metrics_hash + hash;
- 	pp = &hb->chain;
-
+-- 
+2.53.0
 
