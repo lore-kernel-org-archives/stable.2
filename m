@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797837792;
-	b=ajoU06mDhpLJ2HJ3/uLoJZQutQHBIQ/xU2NXLrLukUzDkj5KNQz9bhqGhpqRfdQ9hjuT
-	 OK942i10hfFppVouk/v0z5alpHNkZ07dEmAeN6wwVKzBQk9vrQM+XzQrDGUYqN1+bx50p
-	 1y2vuk3dIMSaTarJ2ExJ+rkdkFEUQaIGeh9uFDzoMyhgNcXn+JxsBvdsUZHAq4BnS/wtg
-	 rmCrSGtW1TE6lkOkjqkM/fcAHyr86qQ+POY4sqHizQ6ek0sAgMvAkIhd8XTqKsV+nxtbS
-	 iAWhn1mNHCygvKhf4omOoHTRRKGvjzJ62fn3vJiZVyQjxjzRhUUNi2kZ4XBVzhHyosA==
+	t=1797838048;
+	b=IC0wVxdp2IwiLohjhYlMkylP6quvUEYme/0YBdUgL2re+kZEGwqM/UEe6OV2GSriITI9
+	 tq0BRZnei1ql5kbFUG5ehAUttO3zFZAcS8UwyGNA8bJKm+MOodIfMpe/iAzHPHfU/bjsM
+	 zY+25pFActyIf4LFxesMpHGhPVODdpb5kn4UINRn4qeiFulwPA0inBcl8f9H1nL8zbV8C
+	 MPAVvu13+Fz/vpkcxmnFmaXbv5FHBG7ZE5HunvYdxGrSAzHhdkP/r9mj54aSI2WX4jk9p
+	 Mrzy+8mxL0mIlhj0upAtJ4jNX6kMzY1LPe32H5gqLkelhVocCl+hqvbuTH4blUKW9mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797837792;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kA5nj00cCHyuzjsGw1dspOHYG9P01FKHTfgKmZ/AjLI=;
-	b=HP93RzcmXp+81EcfjcScmSt5Hi83tBjRx7lSPUj5/7GRQZsa9aQfVtGeJUxMIqL7Duhd
-	 hq3Sq4jmO/Pl9Er0wQK1lMd2Nj3zjSPgEW6XDBn2aOAjr1DyZ4Z4u+7bHpkRb5knv2bBm
-	 oahRivkaVPa1KJqaJT0QLl5K+FwOlR7b1lNml5TgPhEFnaT9xgqau2pg5sOpLn+2Xj35V
-	 dvF3Ahe5QE1bICvBMhJ5LODG6eAaj7U2S6U9FVkzf/eUo2RZC9Jqt6CNGry7iajSRa6Vp
-	 IQzk1fVGGMOk/7yso8Ozbjx9UnGL2WBFTqS3o9atzu7bTJFeAUu0t6jAd7jiG7boOdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838048;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Y1ab/Y4ZCk3zVAuUCQRDEZ3Wk3rdccnnjVdIEXc2r4g=;
+	b=ttt+8psZmLP6Sh5A7iJ//of90k+vHin9ZmofcEzZybPCTPcGuMpsTrNoUBynyx9rzYnH
+	 tVLM1cp6rb93Y0xwpXRoTadHYeHQ1gK1HgomzTPXLpWSRarOz9wYg0qeWBbCu8W7mbQ3n
+	 860X32uDKzEBJ/dKeSNVImrkQbvTz3/idhBSVXo+KnIMuRSpfjLkDqnoDbLWnSnQQgQZO
+	 +YBluYud6xjCsg4+HyBdgF3ZdfbZA1TiUZnOwd/cug+1Wa3QNh1a2lmwI4Fe8mUxhiFC1
+	 zzwRzZBeVX27wRlZCIVT/t2ugvpAlnu0VnySB5HcPynjJlcD7MD9Qp4+bIvfy3mJzqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bsrLRa6J;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SWOJU5gG;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5BF606A333
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:23:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A5BF606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26A0606A31A;
+	Mon, 21 Dec 2026 07:27:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F26A0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bsrLRa6J
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f5a104417eso7602905ad.0
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:23:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797837791; x=1798442591; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kA5nj00cCHyuzjsGw1dspOHYG9P01FKHTfgKmZ/AjLI=;
-        b=bsrLRa6JleCtjmWIcDRnxV6qEw0CwgkZCicQlxjdXCxo3Z+V3JixjdlobTOU0/YB3h
-         7hb9VHB7gr/voNNH61rH203plm/MGgfQ3ebuTR3ufwoQD6tBL+xXF5xzjCx1d0AtcdvD
-         SY+vtYDhdHMFfGhSko5MZRZ/qW70sy5ZG1riieBgcP7qE2jeG2POT2SaTFzlC/ESKmyI
-         057e6bIqtn8W2XW3yfpwokw1twz8fi4XIpZR9/dalNUUM2ByVS+LZOYetDJH/ozw0wKR
-         f1aNke6eXVov4f3X1oTwIJhwo5on+mPld3ZlcClFo+qP0PH1zeuQqRy0xS/xo9Zo6Zia
-         cOJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797837791; x=1798442591;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kA5nj00cCHyuzjsGw1dspOHYG9P01FKHTfgKmZ/AjLI=;
-        b=V7Mf7gJVCf7GCe/BAyR7zgc9aFlQHCYUnbltvyVH1Yrbho/hDRG/RB9VAgUpFp4gOV
-         Je4QIy4tQTNOcz7Nj8LAgPCaW9oClVvFevILrvO7g3Eio7zxdCYAMktw2e4XJGZaxAdp
-         oCg/s/lR/eVadgAoNZybc9Ys9W2sV1d3z46HQJi8D3c+i7lPeA4RqD51Y4Ap+DM6pxyx
-         bcFLLwGDfAxmDslUI/UlW/qjYIiKtF7DdrRTenvn6rS81qo2kWSGtijS0s+m8pJBlp2A
-         cCrDkBE/VYQPJsP7Un0wjTlee0yv8FGK140oAEmVmKnGicWK6tKbyKfQIYZQntqeWK3I
-         tRtA==
-X-Forwarded-Encrypted: i=1; AL+hErHz6FIaxCC5f5fbMVRzDgfj16b0052bJsNGaycVTRMuPsPyQxmotL7bzDlKASHd+DhyWMYTldo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLnS1DJzvN1wyWuqOu7DxnmxvNwHrw9t8EIg9z1w+FW22Qwotk
-	TnK4UEuFZ2QLBnGwVBT+7qeBA6ER0+8T+vVWN3iuY6f8PntXmV9vGJHM
-X-Gm-Gg: AZFdTZeyNlG5jF2z6hvzGGKx9kwNNDKx02Q6mwL6KC5/brvhqj/IEHVRBRWlxKtTslP
-	i5sZNmyLPgyxBLCimecaChzb6j2dV4Psmj3fQEZPBzPaml/Ieee809BoK5LyyhoFy1hkiekrCsk
-	xdkhPEFfYlRAT8ZYfdGoi+XHBvvoJw1op+crGkmB7vIRxpAq1NUhy4SmkcxOqc4HKyRTcROkMaw
-	B0H2o8ZJa99HecD4lMu/g5v8mNnHwK+lAvVJq6WfdWFQ1qnBACSSfOLJkMGpurr9rBvHmEZujwG
-	HNq6xO2V+ievwwZ7zgO5xFXGiOn/RU4nb7GgHWUa+LdKX+eyFGAyNFckzyeB99bZA4+jze+CfDs
-	zhbv+/Nn9Kz8WfDRjgV54ttjA0dBmWW+PqIqPF+DvM93yE1duCDAY7GdBNVmo6m+XWiNiPjOfav
-	U44nIQTX2tTbTznOOiLLiudQSAMnaV8dQuK+G9Yf3nJzOAdEJN8J9dyK4JfDzHom1oVWKd7vZVl
-	yV4BUdnXI8FWr+fFAQlNfnsEsQ9T2ktdVTdoQXqzg5AgH4AGBfjIQeRN33Yh9ccEAKfD5eMfAiu
-	bk4KyuQQ7b3Bo3ZFGaglJtIR8SeVbgOrTWZ+VZSvSt/Cwu1uXvSJUmcjykvZaYt1JodQ4eY=
-X-Received: by 2002:a17:902:c947:b0:2f6:8b60:aef with SMTP id d9443c01a7336-2f68b600d76mr30470755ad.8.1797837791270;
-        Sun, 20 Dec 2026 23:23:11 -0800 (PST)
-Received: from zzz-VirtualBox.. ([94.243.13.32])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f741f30a02sm9301655ad.63.2026.12.20.23.23.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:23:10 -0800 (PST)
-From: zzz4android@gmail.com
-To: "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jacob Pan <jacob.jun.pan@linux.intel.com>,
-	Boon Leong Ong <boon.leong.ong@intel.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	linux-pm@vger.kernel.org,
-	Peter Zmanovsky <zzz4android@gmail.com>,
-	stable@vger.kernel.org,
-	lvc-project@linuxtesting.org
-Subject: [PATCH] thermal: intel: intel_soc_dts_iosf: Fix uninitialized use on MBI failure
-Date: Mon, 21 Dec 2026 12:23:00 +0500
-Message-ID: <20261221072300.4000-1-zzz4android@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=SWOJU5gG
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797838044; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Y1ab/Y4ZCk3zVAuUCQRDEZ3Wk3rdccnnjVdIEXc2r4g=;
+	b=SWOJU5gG2ANn6OAtkkMmu4f+uHQOUtoD9Vpkjbvk9ZQlTnTwIEimFpjlmm9mz6RX0JkkpuTyo8Xl7dVigcBTFCrt/rQt+w+7HSypE6X4KWO6hQTqzcdVfsI8Pc4RkvzkwX/c4K3m4tAGK3EKtwL/OBZTDkeMnTr2hkrqBZoUXK0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R241e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHnFmCF_1797838042;
+Received: from 30.221.146.12(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XHnFmCF_1797838042 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 21 Dec 2026 15:27:23 +0800
+Message-ID: <b84e244d-b4d2-4241-8d01-19b61bf0408a@linux.alibaba.com>
+Date: Mon, 21 Dec 2026 15:27:22 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,73 +53,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ocfs2: reserve extend credits in
+ ocfs2_add_refcount_flag()
+To: Heming Zhao <heming.zhao@suse.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Yifan Deng <cucdylandeng@gmail.com>, stable@vger.kernel.org
+References: <20261219133950.2368714-1-joseph.qi@linux.alibaba.com>
+ <d1a2cc6e-be32-4181-86de-7eec1e199526@suse.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <d1a2cc6e-be32-4181-86de-7eec1e199526@suse.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Peter Zmanovsky <zzz4android@gmail.com>
+Hi Andrew,
 
-The interrupt handler ignores the return value of iosf_mbi_read().
-On failure iosf_mbi_read() does not touch its output parameter, so ptmc_out
-and sticky_out are left uninitialized.
+Could you please pick this fix?
+Now it already has Heming's Reviewed-by.
 
-Check the result of every MBI access in the handler and bail out on
-failure, so that a register is never programmed with a value that was
-not successfully read.
+Thanks,
+Joseph
 
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
+On 12/21/26 9:13 AM, Heming Zhao wrote:
+> On 12/19/26 21:39, Joseph Qi wrote:
+>> ocfs2_add_refcount_flag() reserves metadata blocks for a data extent tree
+>> split via ocfs2_extend_meta_needed(data_et->et_root_el), but starts the
+>> transaction with only credits = 1 plus the refcount-tree credits from
+>> ocfs2_calc_refcount_meta_credits().  It never adds
+>> ocfs2_calc_extend_credits() for data_et itself.
+>>
+>> ocfs2_mark_extent_refcounted() can split data_et and grow the tree
+>> (ocfs2_grow_tree() -> ocfs2_shift_tree_depth() / ocfs2_add_branch()).
+>> When the extent list is full, dirtying the root, the edge blocks, the new
+>> extent block and the suballocator bitmap consumes more credits than were
+>> reserved, so jbd2_journal_dirty_metadata() hits
+>> WARN_ON_ONCE(jbd2_handle_buffer_credits(handle) <= 0), returns -ENOSPC and
+>> aborts the journal, forcing the filesystem read-only:
+>>
+>>    WARNING: fs/jbd2/transaction.c:1598 at jbd2_journal_dirty_metadata
+>>    ocfs2_journal_dirty (fs/ocfs2/journal.c:846)
+>>    ocfs2_grow_tree (fs/ocfs2/alloc.c:1476)
+>>    ocfs2_split_and_insert (fs/ocfs2/alloc.c:4990)
+>>    ocfs2_split_extent (fs/ocfs2/alloc.c:5172)
+>>    ocfs2_change_extent_flag (fs/ocfs2/alloc.c:5269)
+>>    ocfs2_add_refcount_flag (fs/ocfs2/refcounttree.c:3753)
+>>    ocfs2_reflink_remap_extent (fs/ocfs2/refcounttree.c:4613)
+>>    ocfs2_remap_file_range (fs/ocfs2/file.c:2788)
+>>    vfs_copy_file_range (fs/read_write.c:1581)
+>>
+>> This is reachable on a clean refcount-enabled volume with no fault
+>> injection: a file whose inode extent list is full, reflinked in a way
+>> that splits an extent.
+>>
+>> Initialize credits with ocfs2_calc_extend_credits(sb, data_et->et_root_el)
+>> instead of 1.  That already accounts for the root_el / dinode update plus
+>> the suballocator and extent-block updates, matching what
+>> ocfs2_lock_refcount_allocators() does for ocfs2_add_refcounted_extent().
+>>
+>> Reported-by: Yifan Deng <cucdylandeng@gmail.com>
+>> Closes: https://lore.kernel.org/ocfs2-devel/20261219061426.3847801-1-cucdylandeng@gmail.com/
+>> Fixes: 110a045aca62 ("ocfs2: Add normal functions for reflink a normal file's extents.")
+>> Cc: <stable@vger.kernel.org>
+>> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+> 
+> Looks good to me
+> Reviewed-by: Heming Zhao <heming.zhao@suse.com>
+>> ---
+>>   fs/ocfs2/refcounttree.c | 3 ++-
+>>   1 file changed, 2 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+>> index 44a191f7e352..9aab4de178b3 100644
+>> --- a/fs/ocfs2/refcounttree.c
+>> +++ b/fs/ocfs2/refcounttree.c
+>> @@ -3768,12 +3768,13 @@ int ocfs2_add_refcount_flag(struct inode *inode,
+>>   {
+>>       int ret;
+>>       handle_t *handle;
+>> -    int credits = 1, ref_blocks = 0;
+>> +    int credits = 0, ref_blocks = 0;
+>>       struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+>>       struct ocfs2_alloc_context *meta_ac = NULL;
+>>         /* We need to be able to handle at least an extent tree split. */
+>>       ref_blocks = ocfs2_extend_meta_needed(data_et->et_root_el);
+>> +    credits = ocfs2_calc_extend_credits(inode->i_sb, data_et->et_root_el);
+>>         ret = ocfs2_calc_refcount_meta_credits(inode->i_sb,
+>>                              ref_ci, ref_root_bh,
 
-Fixes: bc40b5e320df ("thermal: Intel SoC DTS thermal")
-Signed-off-by: Peter Zmanovsky <zzz4android@gmail.com>
----
- drivers/thermal/intel/intel_soc_dts_iosf.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/thermal/intel/intel_soc_dts_iosf.c b/drivers/thermal/intel/intel_soc_dts_iosf.c
-index 93773878398e..c79950ec6753 100644
---- a/drivers/thermal/intel/intel_soc_dts_iosf.c
-+++ b/drivers/thermal/intel/intel_soc_dts_iosf.c
-@@ -264,18 +264,28 @@ void intel_soc_dts_iosf_interrupt_handler(struct intel_soc_dts_sensors *sensors)
- 
- 	status = iosf_mbi_read(BT_MBI_UNIT_PMC, MBI_REG_READ,
- 			       SOC_DTS_OFFSET_PTMC, &ptmc_out);
-+	if (status)
-+		goto err_unlock;
-+
- 	ptmc_out |= SOC_DTS_PTMC_APIC_DEASSERT_BIT;
- 	status = iosf_mbi_write(BT_MBI_UNIT_PMC, MBI_REG_WRITE,
- 				SOC_DTS_OFFSET_PTMC, ptmc_out);
-+	if (status)
-+		goto err_unlock;
- 
- 	status = iosf_mbi_read(BT_MBI_UNIT_PMC, MBI_REG_READ,
- 			       SOC_DTS_OFFSET_PTTSS, &sticky_out);
--	pr_debug("status %d PTTSS %x\n", status, sticky_out);
-+	if (status)
-+		goto err_unlock;
-+
-+	pr_debug("PTTSS %x\n", sticky_out);
- 	if (sticky_out & SOC_DTS_TRIP_MASK) {
- 		int i;
- 		/* reset sticky bit */
- 		status = iosf_mbi_write(BT_MBI_UNIT_PMC, MBI_REG_WRITE,
- 					SOC_DTS_OFFSET_PTTSS, sticky_out);
-+		if (status)
-+			goto err_unlock;
- 		spin_unlock_irqrestore(&sensors->intr_notify_lock, flags);
- 
- 		for (i = 0; i < SOC_MAX_DTS_SENSORS; ++i) {
-@@ -285,6 +295,12 @@ void intel_soc_dts_iosf_interrupt_handler(struct intel_soc_dts_sensors *sensors)
- 		}
- 	} else
- 		spin_unlock_irqrestore(&sensors->intr_notify_lock, flags);
-+
-+	return;
-+
-+err_unlock:
-+	pr_debug("PTMC/PTTSS access failed: %d\n", status);
-+	spin_unlock_irqrestore(&sensors->intr_notify_lock, flags);
- }
- EXPORT_SYMBOL_GPL(intel_soc_dts_iosf_interrupt_handler);
- 
-
--- 
-2.43.0
