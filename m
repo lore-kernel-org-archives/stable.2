@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874949;
-	b=VgrHyQWGfRREjSLobWG1d+TUagA3hpogqbuCdMeyHkWLDdURhFQO/Y4snDO/bjFZ8Ai5
-	 WYkLgsqoV7j9AHhiPgkQ1cnH+TUq9Fb//jyAXHulWKNx6UvqMWl2rnGW3j31hL3ck5rad
-	 TvDJwA5vplpQtJ06KCKjnadUVJMNmKwXwYNWeqdMaN8o6+kJJMEAhkDiJW7JuIu7Rxd0T
-	 jjBFrmxpaulgGFNuKCagMH0/j8b4jF9jPhZUPaleeFdFup6IFgh8D/sqKVprzCS+Fh8Bl
-	 Omr98t1Jsgil7Sn4PNEfxvHiF9rIEzaVfUrD3sjBeYMGOMUwH50Remc4mrm6TfSDgtw==
+	t=1797874945;
+	b=Z4/ZI3IsqPiUUCWP24bbMjrmUJcelNrk9KfoKv+RnhMRibryhtveWVkwfDFaDkrbY/9T
+	 e5tniF/xHvd2btBcL1LEkhlk4GjjJEzdpnofhoZPzG0aVwEbn/mbwPdaFZV0hFNFU6lNW
+	 zdWOov4Kjg2jYxQtpiyh8bwUXVxJiiAb7Gk65fvg0fpbrQTHmvx5xFNgOpO/jmLDT8G3b
+	 TW+05KmNS2A2uE4ngNUJtIvyNUFAOIDZn+TTggSawlKxVws0fJty0qfq7SD2eQ7SiDGFd
+	 xmKA/8uLE9shnHqLK66trfAN2fbXgeCkBYInvSsHHTfMo7ewnqW6Mu8cLDXpzty2/jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874945;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=bGtnkSBwSs9G3aNfyP8PQ4yHVHCndNx5mFPI+Pvz84o=;
-	b=bJJWWWDpi85T7+kqUE2PcMRFgOHVCqrUlYe92AgZqhUGntjNuA6o+kL/MHpugZkT78fD
-	 k0SXzLWkDp9mJF15hnIFkGuK3xx1K5A4eCk1KuQ+c2KDh6OUn+ESpcn3ngzrtHCqLTBXt
-	 bHqt5YnWIYOmC3OjCPh0t8WNcjRttVVw3btO9fFg1sH9SeeoNLRRrvy5uTCe6+SwNLKAk
-	 9fxfO7VtwqqnKMQtAE3evjwhaaCVge/LSv2UwnliNbX4Co3pUGbSILlu7JCrJYsmBHtrr
-	 SVsTfSqdZpMaybsDnwTjyI6orKMvU7tFBaqyZWRpoyc8w0brR1lL8tkiSOlh+n8tXgA==
+	bh=C9dzy3r9N6h0kn6SGf8hwY5kwnjk0G4pBDTTRMl+EI4=;
+	b=VFh5iu/KouseDG7Cq0AUZxdV3XC7cPiNmwHOu6n9FU4CYNHLTUvfH09ewHGhJ/iKOemx
+	 kSOXDSLW4I/E6HPQSWwE1D2bfIedAKravQht5T0w1dWR9voHObcYGJ+VJfjpKKNMGjLVK
+	 1oPVGGVLZft9aMKJ9woGarnY8YFtRz4JVeP4xZU8HB9Q8GiwPiNu/xDG22HnxUS+M9tWL
+	 BbQYJ6T1JHqPKSDPkDGrl1/GMTXYnog3ZNcFikA89VU+vPdRmRy/kjSUv2fX6+ERP+qB6
+	 VjSsnCBrSo9NPP9z78Z82K4pCHaV6XosprZQpWL3uCdtehpAs1R1ZJyK3E7rfIZBs6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SRURZbe/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY1IOavQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E666166480;
-	Mon, 21 Dec 2026 17:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 052ED60C3717;
+	Mon, 21 Dec 2026 17:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRURZbe/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B32F1F000DE;
-	Mon, 21 Dec 2026 17:42:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY1IOavQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8301F000D9;
+	Mon, 21 Dec 2026 17:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874949;
-	bh=bGtnkSBwSs9G3aNfyP8PQ4yHVHCndNx5mFPI+Pvz84o=;
+	s=k20260515; t=1797874944;
+	bh=C9dzy3r9N6h0kn6SGf8hwY5kwnjk0G4pBDTTRMl+EI4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SRURZbe/LwvycB0Gj3tdBofm1nOpfEDIm8/7xZM6ErMrQpT9CNkCi9Xs01spbPn1w
-	 uEqE/Te+ni05Pcdt31dt+RtpwWYR1EXhS7M78vgtVKMPSAfcI5aYAVB9GpeFuTg5rW
-	 v5OfuWjJuh8cXns85E2+ybBLyvbm1uTG2mDnlguVag0JjG1p82Y9chGK7BEQwdLd2k
-	 5TcBaU6d7ykENToEo4oc7IaRMbE7pS05C+yspXKxMyJs4AqUi3gaYXV6rNkgOHLD6g
-	 6nqUs+9cL4uKBofNfkWrNC7rEX7Gd6zazxXpNK+Tob9iumazS4ax18WNVT0ss+8vAL
-	 28VaLMG21SIzw==
+	b=OY1IOavQ7paMcLMJI/+J7lQStiq9Hx29RnnnVUWX9BWOtnxQZ1ZEmT886sd39vFTH
+	 0NLSIdlMmGYfFrOaKzW3Ujv3SDlT8DT41y/qpIE08ABFFYtGBanwWo0OGs1c0Olw9T
+	 GZVDvLodrK7s7zRwHgGLo/93Sp1dOugdUO68cz9aBzPXmIUgQNrAlZHNEK3XZBdzjn
+	 vj0fNBV8f16yQUfqRVh575Hvu1+1toXkbmylCRnTlNPQM/mCmZTzajz8ClHZSRo1iE
+	 x3BVrPXE9f9TUzCWcwwi1Lev9Oo75BATFRbPTWIOiTYRIZKO8OawJkzs5xu28spRmg
+	 uJwBykJQVkm5w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chi Zhiling <chizhiling@kylinos.cn>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+Cc: Konstantin Nazarov <qwertyuiopyyy@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sj1557.seo@samsung.com,
-	linux-fsdevel@vger.kernel.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] exfat: clear the volume dirty flag only when remounting read-only
-Date: Mon, 21 Dec 2026 12:04:30 -0500
-Message-ID: <20261221171316.1184659-955-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btusb: add ASUS 0b05:1825 to QCA Rome quirks
+Date: Mon, 21 Dec 2026 12:04:27 -0500
+Message-ID: <20261221171316.1184659-952-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,263 +72,241 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chi Zhiling <chizhiling@kylinos.cn>
+From: Konstantin Nazarov <qwertyuiopyyy@gmail.com>
 
-[ Upstream commit 7d390ca06fe71b6959c8c983a9e43230220029e4 ]
+[ Upstream commit cfa67a1dbfd9425044f6eef037a114b2d108f436 ]
 
-exfat_reconfigure() does not hold s_lock while calling
-sync_filesystem(). Therefore, the filesystem can become dirty again
-between the sync and clearing the volume dirty flag, leaving a dirty
-filesystem with a clean volume flag.
+The Bluetooth controller with USB ID 0b05:1825 found on ASUS
+systems uses a Qualcomm QCA Rome chipset, but is currently matched
+only by the generic Bluetooth USB entry.
 
-Holding s_lock across sync_filesystem() is not an option because it can
-lead to a deadlock: writeback takes s_lock in exfat_write_inode().
-Instead, clear the volume dirty flag only when remounting the filesystem
-read-only, where no writer can modify the filesystem after the sync.
+Without BTUSB_QCA_ROME, the driver does not load the QCA rampatch and
+NVM firmware. BLE scanning also repeatedly reports:
 
-For a normal read-only remount, reconfigure_super() calls
-sb_prepare_remount_readonly() before ->reconfigure(), which returns
--EBUSY if any writer is still active. Afterwards
-sb_start_ro_state_change() sets sb->s_readonly_remount, so
-mnt_get_write_access() fails with -EROFS and no new writer can start
-until the reconfiguration finishes. Therefore no writer can race with
-the sync and the clearing.
+    Bluetooth: hci0: unexpected event for opcode 0x2005
 
-Forced remounts are different: with SB_FORCE, reconfigure_super() skips
-sb_prepare_remount_readonly(), so the writers active at that moment are
-not blocked and can still dirty the filesystem after the sync. Do not
-clear the volume dirty flag in this case.
+Mark the device as BTUSB_QCA_ROME with wideband speech support, in
+line with the other QCA Rome USB IDs.
 
-Signed-off-by: Chi Zhiling <chizhiling@kylinos.cn>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Similar issue but with different device id. After patching bluetooth is
+working fine, no unexpected events in log.
+
+Link: https://lore.kernel.org/linux-bluetooth/20260928143655.22223-1-qstrydom0@gmail.com
+
+Tested-on: Qualcomm Atheros QCA6174 SoC integrated in motherboard
+ASUS Z170I PRO GAMING, USB device id: 0b05:1825
+
+Signed-off-by: Konstantin Nazarov <qwertyuiopyyy@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6. The patch applies cleanly, needs
-nothing else, and fixes a real (if narrow) race that can leave an exFAT
-volume inconsistent on disk while its dirty flag says it is clean.
+I've finished checking, and the scratch files are cleaned up. Here is
+the analysis.
 
-## Phase 1: Commit message
+# Backport analysis: `Bluetooth: btusb: add ASUS 0b05:1825 to QCA Rome
+quirks` (upstream cfa67a1dbfd94) for 7.3.6
 
-- **Step 1.1, subject.** Record: `exfat:` subsystem, verb "clear … only
-  when", meaning a narrowing condition. The intent is to stop clearing
-  the on-disk VolumeDirty flag in cases where writers can still change
-  the filesystem.
-- **Step 1.2, tags.** Record: Signed-off-by Chi Zhiling (author) and
-  Namjae Jeon (exfat maintainer, who applied it). There are no Fixes:,
-  Reported-by:, Tested-by: or Link: tags.
-- **Step 1.3, body.** Record: `exfat_reconfigure()` calls
-  `sync_filesystem()` without holding `s_lock` and then clears the
-  volume dirty flag. A writer running concurrently can dirty the
-  filesystem between the sync and the clear, so a dirty filesystem ends
-  up with a clean flag. Holding `s_lock` across the sync would deadlock,
-  because `exfat_write_inode()` takes `s_lock`. The fix clears the flag
-  only on a non-forced RW→RO remount, which is the one case where the
-  VFS guarantees no writers.
-- **Step 1.4, hidden fix?** Record: not hidden. It openly fixes a race
-  that defeats crash-consistency detection.
+## Phase 1: Commit message forensics
+- **1.1 Subject.** `Bluetooth: btusb:`, verb "add". It adds a USB ID to
+  the QCA Rome quirk table. Record: this is a device ID / quirk
+  addition.
+- **1.2 Tags.**
+  - Link: the 0b05:1868 sibling patch on lore.
+  - "Tested-on: QCA6174 on ASUS Z170I PRO GAMING, 0b05:1825". This is
+    the author's own hardware test.
+  - SoB from the author and from Luiz Augusto von Dentz, the Bluetooth
+    maintainer.
+  - No Reported-by, Fixes:, Cc: stable or Reviewed-by.
 
-## Phase 2: Diff
+  Record: maintainer-applied, tested on real hardware by the submitter.
+- **1.3 Body.** The QCA6174 (Rome) controller at 0b05:1825 binds only
+  through the generic `USB_DEVICE_INFO(0xe0, 0x01, 0x01)` entry. Without
+  the quirk, btusb never loads the rampatch or NVM firmware, and BLE
+  scanning keeps logging `unexpected event for opcode 0x2005`. With the
+  patch applied, the author says Bluetooth works. Record: the user-
+  visible symptom is a controller running without its firmware, with
+  broken BLE scanning.
+- **1.4 Hidden fix?** It is not hidden. This is an ordinary device ID
+  quirk that makes existing hardware work.
 
-- **Step 2.1, inventory.** Record: one file (`fs/exfat/super.c`), one
-  function (`exfat_reconfigure()`), +7/−3 lines.
-- **Step 2.2, flow.** Record:
-  - Before: every remount cleared the flag (RW→RW, RO→RO, RO→RW, forced
-    RO).
-  - After: only a remount where `(sb_flags & (SB_FORCE|SB_RDONLY)) ==
-    SB_RDONLY && !sb_rdonly(sb)` clears it, i.e. a normal RW→RO
-    transition.
-- **Step 2.3, bug category.** Record: a race condition and logic error
-  around the on-disk VolumeDirty flag. After a crash, the inconsistency
-  is not detected, so neither fsck.exfat nor Windows chkdsk gets
-  triggered.
-- **Step 2.4, quality.** Record: obviously correct. It only removes a
-  clear in unsafe cases, so the flag stays set longer, which is the
-  conservative direction. It adds no locking and no new paths. One edge
-  case: if the RO remount later fails with `-EINVAL`, the flag has
-  already been cleared. The old code had the same behaviour, and since
-  writers are blocked during this window, the next write re-sets the
-  flag.
+## Phase 2: Diff analysis
+- **2.1 Scope.** One file, +2 lines. The only change is one new entry in
+  the `quirks_table[]` array.
+- **2.2 Effect.** `USB_DEVICE(0x0b05, 0x1825)` is added with
+  `BTUSB_QCA_ROME | BTUSB_WIDEBAND_SPEECH`, the same flags as every
+  other entry in that block.
+- **2.3 Category.** (h) Hardware workaround / device ID. At
+  `btusb_main.c:4417`, `BTUSB_QCA_ROME` sets:
+  - `setup_on_usb = btusb_setup_qca`
+  - `shutdown = btusb_shutdown_qca`
+  - `set_bdaddr`
+  - `reset = btusb_qca_reset`
+  - `HCI_QUIRK_SIMULTANEOUS_DISCOVERY`
+  - `btusb_check_needs_reset_resume()`
+- **2.4 Quality.** The fix is obviously correct, because it is identical
+  in form to the neighbouring entries. The only risk is to the device
+  with this exact VID:PID.
 
 ## Phase 3: Git history
-
-- **Step 3.1, blame.** Record: the clear-in-reconfigure came from
-  46a557694b464, "exfat: do not clear volume dirty flag during sync"
-  (v6.16-rc1). That commit moved the clear from `->sync_fs` to
-  `put_super` and reconfigure so the flag would only be cleared when no
-  writer could race. The reconfigure placement left this race behind.
-  `s_lock` wrapping was added by e6fd5d3a43170 (v6.18). Both are in
-  7.3.6.
-- **Step 3.2, Fixes: tag.** Record: none. The effective origin is
-  46a557694b464, which is present here, and its backport (c53dc6f8e6ae8)
-  exists on an older stable branch.
-- **Step 3.3, related commits.** Record: the upstream commit is
-  7d390ca06fe71 (merged for v7.4). The later commit d090f9f99a737
-  (percent_in_use) is a separate feature and not required. This is a
-  standalone single patch with no follow-up fixes referencing it.
-- **Step 3.4, author.** Record: Chi Zhiling is a regular contributor.
-  The patch went in via maintainer Namjae Jeon.
-- **Step 3.5, dependencies.** Record: none. All the symbols it uses
-  (`SB_FORCE`, `sb_rdonly`, `sbi->s_lock`) exist in this tree.
+- **3.1 Blame.** QCA Rome support dates from 3267c884cefa8 (2015, "Add
+  support for QCA ROME chipset family"), so the infrastructure has been
+  in place for a long time. The local tree has the btusb split
+  (backported as 10ed5a995f9f8), so `btusb_main.c` exists here.
+- **3.2 Fixes: tag.** There is none to follow.
+- **3.3 Related commits.** Upstream, d54601f21faf1 "add ASUS 0b05:1868
+  to QCA Rome quirks" (2026-09-28) comes immediately before this commit
+  in the same table block. That sibling is **not** in 7.3.6, and it is
+  not in queue-7.3 or staging-7.3.
+- **3.4 Author.** Konstantin Nazarov; this is their only upstream
+  commit. Luiz von Dentz (maintainer) applied it.
+- **3.5 Dependencies.** There is no functional dependency. The
+  dependency is textual: this patch's trailing context is the 0b05:1868
+  entry.
 
 ## Phase 4: Mailing list
+- **4.1** `b4 dig -a` shows three revisions:
+  - v1 (2026-09-30): the author withdrew it as "based on the wrong
+    tree".
+  - v2: the same change, on the right tree.
+  - v3 (2026-10-01): style fixes only.
 
-- **Step 4.1, discussion.** Record: `b4 dig -a` found two versions. In
-  v1 (2026-09-03) the maintainer asked for an added `!sb_rdonly(sb)`
-  check to skip RO→RO. v2 (2026-09-04) added it, and the maintainer
-  replied "Applied it to #dev." There were no NAKs and no stable
-  nomination.
-- **Step 4.2, reviewers.** Record: the exfat maintainers (Namjae Jeon,
-  Sungjong Seo) and Yuezhang Mo (author of the predecessor) were all on
-  Cc.
-- **Steps 4.3–4.5.** Record: there is no bug report (the race was found
-  by code analysis), the patch is single, not part of a series, and I
-  found no stable-specific discussion.
+  The committed version is v3, the latest. There were no NAKs and no
+review objections.
+- **4.2** It went to Marcel Holtmann and Luiz von Dentz plus linux-
+  bluetooth, and Luiz applied it. The BlueZ CI on v3 passed every check,
+  including CheckPatch, BuildKernel, BuildKernel32, CheckSparse,
+  CheckKernelLLVM and IncrementalBuild.
+- **4.3** There is no separate bug report; the author is the user who
+  hit the problem. The linked 0b05:1868 thread describes the same
+  symptom on another ASUS ID, and Luiz applied that one the same day.
+- **4.4** This is a standalone patch, not part of a series. The 1868
+  patch is an independent sibling.
+- **4.5** `lei` found nothing about 0b05:1825 on the stable list.
 
-## Phase 5: Code semantics
+## Phase 5: Semantic analysis
+- **5.1** No functions are modified; only table data changes.
+- **5.2–5.4** `quirks_table` is matched in `btusb_probe()` on USB
+  enumeration. That path runs whenever the device is present: at every
+  boot and on every hotplug.
+- **5.5** The same pattern appears for 0b05:1868 and for the other
+  `0cf3:*`/`0489:*` Rome IDs. A grep confirms nothing in
+  `drivers/bluetooth/` matches 0x1825 yet.
 
-- **Step 5.1, functions modified.** Record: `exfat_reconfigure()` only.
-- **Step 5.2, callers.** Record: `exfat_reconfigure()` is
-  `->reconfigure`, called from `reconfigure_super()` on `mount -o
-  remount`, fsconfig reconfigure, and emergency remount (sysrq-u,
-  `SB_RDONLY|SB_FORCE`).
-- **Step 5.3, callees.** Record: `sync_filesystem()` and
-  `exfat_clear_volume_dirty()`, which calls `exfat_set_vol_flags()` and
-  does a FUA write of the boot sector.
-- **Step 5.4, reachability.** Record: I checked the claims in the commit
-  message against `fs/super.c:1080-1094` in this tree. A non-forced
-  remount_ro calls `sb_prepare_remount_readonly()`. A forced one only
-  calls `sb_start_ro_state_change()`, so writers already in progress
-  keep running. `exfat_write_inode()` takes `s_lock` (inode.c:120),
-  which confirms the deadlock argument.
-- **Step 5.5, similar patterns.** Record: before the fix, both RW→RW
-  remounts racing with writes and emergency remounts could produce
-  "dirty FS, clean flag". The emergency case is exactly the sysrq-u-
-  then-reboot scenario where the flag matters most.
+## Phase 6: Local tree (v7.3.6)
+- **6.1** The QCA Rome quirk path and the table exist here, and the
+  0x1825 entry is missing, so the bug exists in this tree.
+- **6.2 Applying the patch.**
+  - `git apply --check` and `patch --dry-run` (fuzz 2) both **fail** on
+    7.3.6, because the trailing context line `{ USB_DEVICE(0x0b05,
+    0x1868), ...` is not present here.
+  - On a scratch copy of the 7.3.6 file, applying d54601f21faf1 first
+    and then this patch: both apply cleanly in sequence.
 
-## Phase 6: This tree
-
-- **Step 6.1, code present?** Record: the tree is v7.3.6, and the buggy
-  code is at `fs/exfat/super.c:777-780`. It has been there since v6.16.
-- **Step 6.2, apply.** Record: the file's blob in HEAD is
-  `a9ea36ba26938`, identical to the patch's pre-image index. `git apply
-  --check` passes cleanly.
-- **Step 6.3, existing fixes.** Record: no other fix for this race is in
-  the tree.
+  Record: take d54601f21faf1 as a prerequisite (itself a 2-line device
+ID addition with the same symptom), or adjust context.
+- **6.3** No other fix for this ID is present.
 
 ## Phase 7: Subsystem
-
-- **Step 7.1, criticality.** Record: `fs/exfat` is IMPORTANT. It is the
-  default filesystem on SDXC cards and USB sticks, and is shared with
-  Windows and macOS.
-- **Step 7.2, activity.** Record: active development, with a steady flow
-  of exfat fixes in v7.4.
+- **7.1** Bluetooth USB driver. Its importance is in hardware support:
+  QCA6174 is a common combo chip on desktop boards.
+- **7.2** btusb is actively developed, with ID and quirk additions
+  arriving routinely.
 
 ## Phase 8: Impact and risk
-
-- **Step 8.1, affected users.** Record: exfat users who remount, either
-  RW→RW option changes or emergency remount.
-- **Step 8.2, trigger.** Record: a remount concurrent with metadata
-  writes, followed by power loss or crash before the flag is set again.
-  Emergency remount followed by reboot hits it more directly. The
-  trigger is timing-dependent and needs root for the remount.
-- **Step 8.3, severity.** Record: MEDIUM. Nothing crashes, but an
-  inconsistent volume (for example a FAT chain that doesn't match the
-  file size, the case 46a557694b464 describes) is marked clean. Repair
-  is then skipped, and continued use can turn it into real data
-  corruption.
-- **Step 8.4, risk-benefit.** Record: very low risk. Seven lines, and
-  the only change is that the dirty flag stays set in more cases;
-  regular RW→RO remount and unmount still clear it. The benefit is
-  moderate: it restores the crash-consistency guarantee the earlier,
-  already-backported fix was meant to provide.
+- **8.1** Affected users: owners of ASUS boards with a 0b05:1825
+  QCA6174.
+- **8.2** The problem triggers at every boot on that hardware.
+- **8.3** Failure mode: no firmware is loaded and BLE scanning is
+  broken, with repeated error messages. Severity is MEDIUM to HIGH for
+  those users, since Bluetooth does not work properly.
+- **8.4** Benefit is high for affected users. Risk is minimal: 2 lines
+  of table data that only affect this VID:PID.
 
 ## Phase 9: Synthesis
+**For:**
+- Classic device ID / quirk addition to an existing driver.
+- Real-hardware test by the submitter.
+- Applied by the maintainer; CI clean.
+- Same pattern as the sibling ID.
+- Practically zero regression risk.
 
-- **Step 9.1, evidence.**
-  - For: a real race confirmed against VFS code in this tree; the patch
-    completes the logic of 46a557694b464, which is in this tree and was
-    backported to an older stable branch; it is tiny, maintainer-
-    applied, and reviewed over two versions; it applies cleanly with no
-    dependencies.
-  - Against: there is no user report, the impact is integrity-detection
-    rather than a direct crash, and the trigger needs a remount at the
-    wrong moment.
-  - Unresolved: no runtime testing evidence was posted.
-- **Step 9.2, stable rules.**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (race verified in code).
-  3. Important: PASS, marginally (it hides on-disk inconsistency after a
-     crash).
-  4. Small: PASS (+7/−3).
-  5. No new features or APIs: PASS.
-  6. Applies here: PASS (clean).
-- **Step 9.3, exceptions.** Record: none apply.
-- **Step 9.4, decision.** YES. It is a low-risk, correct-by-construction
-  fix to filesystem integrity signalling in a commonly used removable-
-  media filesystem.
+**Against:**
+- It does not apply cleanly to 7.3.6 without the 0b05:1868 sibling
+  d54601f21faf1, which is a trivial context dependency.
+
+**Unresolved:** none that affect the decision.
+
+**Stable rules:**
+1. Obviously correct and tested: PASS (Tested-on real hardware, CI
+   PASS).
+2. Fixes a real bug: PASS (the controller is unusable without firmware).
+3. Important: PASS under the device-ID/quirk exception.
+4. Small: PASS (+2 lines).
+5. No new features or APIs: PASS (only a new ID for an existing driver
+   path).
+6. Applies to the local tree: PASS with prerequisite d54601f21faf1. It
+   FAILS standalone.
+
+**Exception category:** device ID addition / hardware quirk.
+
+**Decision:** YES. Backport d54601f21faf1 along with it (before it) so
+the patch applies without hand edits. The 1868 patch is itself a valid
+backport candidate for the same reason.
 
 ## Verification
-
-- [Phase 1] Read the full upstream commit 7d390ca06fe71 on
-  origin/master; the tags are only two SoBs.
-- [Phase 2] Read the diff: one hunk in `exfat_reconfigure()`, +7/−3.
-- [Phase 3] `git blame`: lines 777-780 come from 46a557694b464 (in
-  v6.16-rc1 per `git describe --contains`) and e6fd5d3a43170 (lock
-  wrapping).
-- [Phase 3] `git show 46a557694b464`: confirmed it introduced the clear
-  in reconfigure and the clear in `put_super`.
-- [Phase 3] `git log HEAD..origin/master -- fs/exfat/`: no follow-up fix
-  references 7d390ca06fe71.
-- [Phase 3] Found c53dc6f8e6ae8 ("exfat: do not clear volume dirty flag
-  during sync") on an older stable branch, so the predecessor was
-  backported.
-- [Phase 4] `b4 dig -a`: v1 20260903092623.301981-1 and v2
-  20260904032641.435958-1. Fetched both threads with `lei q`: the
-  maintainer asked for the `!sb_rdonly` check, v2 added it, and the
-  maintainer applied v2. No NAKs.
-- [Phase 5] `fs/super.c:1036-1140` (this tree): SB_FORCE skips
-  `sb_prepare_remount_readonly()`; emergency remount passes
-  `SB_RDONLY|SB_FORCE`.
-- [Phase 5] `fs/exfat/inode.c:113-125`: `exfat_write_inode()` takes
-  `s_lock`, confirming the deadlock argument.
-- [Phase 5] `exfat_set_vol_flags()` (super.c:72-100): writes the boot
-  sector with FUA unless the sb is read-only, and subsequent writes call
-  `exfat_set_volume_dirty()` again.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The HEAD blob is
-  a9ea36ba26938, matching the patch's pre-image, and `git apply --check`
-  succeeds.
-- UNVERIFIED: no runtime reproduction of the race was found or
-  performed.
+- [Phase 1] `git show cfa67a1dbfd94`: confirmed the message, tags and
+  2-line diffstat. Upstream is in next-20261015 and origin/master.
+- [Phase 2] Diff: one `quirks_table[]` entry with `BTUSB_QCA_ROME |
+  BTUSB_WIDEBAND_SPEECH`. Read `btusb_main.c:4417-4424` in 7.3.6 to
+  confirm what that flag enables.
+- [Phase 3] `git log -S BTUSB_QCA_ROME v7.3 --
+  drivers/bluetooth/btusb.c`: earliest hit is 3267c884cefa8 (2015).
+- [Phase 3] `git log origin/master -- drivers/bluetooth/btusb_main.c`:
+  d54601f21faf1 (0b05:1868) comes just before cfa67a1dbfd94.
+- [Phase 3] `merge-base --is-ancestor`: neither d54601f21faf1 nor
+  cfa67a1dbfd94 is in HEAD. The split is present locally as
+  10ed5a995f9f8.
+- [Phase 3] Author query: this is Konstantin Nazarov's only upstream
+  commit.
+- [Phase 4] `b4 dig -a`: v1/v2/v3 found, v3 applied. The v1 withdrawal
+  was "wrong tree". v3 changelog: "Fixed code styling issues".
+- [Phase 4] `lei` on the v3 thread: BlueZ CI all PASS, no reviewer
+  objections.
+- [Phase 4] 1868 thread: patchwork-bot shows Luiz applied it to
+  bluetooth-next.
+- [Phase 4] `lei` search of the stable list for "0b05:1825": no hits.
+- [Phase 5] grep: no existing 0x1825 entry in `drivers/bluetooth/`. The
+  generic `USB_DEVICE_INFO(0xe0,0x01,0x01)` is at line 83.
+- [Phase 6] `git describe`: v7.3.6.
+- [Phase 6] `git apply --check` and `patch --dry-run` on 7.3.6: hunk
+  FAILED. Applying d54601f21faf1 and then this patch on a scratch copy
+  of the 7.3.6 file: both clean.
+- [Phase 6] grep of `~/stable-queue` queue-7.3/staging-7.3/releases:
+  neither sibling is queued or released.
+- UNVERIFIED: the runtime behaviour on the 0b05:1825 hardware. I relied
+  on the author's Tested-on statement.
 
 **YES**
 
- fs/exfat/super.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/bluetooth/btusb_main.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/exfat/super.c b/fs/exfat/super.c
-index a9ea36ba26938..84f599b37a45f 100644
---- a/fs/exfat/super.c
-+++ b/fs/exfat/super.c
-@@ -775,9 +775,13 @@ static int exfat_reconfigure(struct fs_context *fc)
- 	fc->sb_flags |= SB_NODIRATIME;
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 7c0362246c46d..67c0c4a971ff7 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -269,6 +269,8 @@ static const struct usb_device_id quirks_table[] = {
+ 	{ USB_DEVICE(0x0489, 0xe03c), .driver_info = BTUSB_ATH3012 },
  
- 	sync_filesystem(sb);
--	mutex_lock(&sbi->s_lock);
--	exfat_clear_volume_dirty(sb);
--	mutex_unlock(&sbi->s_lock);
-+
-+	if ((fc->sb_flags & (SB_FORCE | SB_RDONLY)) == SB_RDONLY &&
-+	    !sb_rdonly(sb)) {
-+		mutex_lock(&sbi->s_lock);
-+		exfat_clear_volume_dirty(sb);
-+		mutex_unlock(&sbi->s_lock);
-+	}
- 
- 	if (new_opts->allow_utime == (unsigned short)-1)
- 		new_opts->allow_utime = ~new_opts->fs_dmask & 0022;
+ 	/* QCA ROME chipset */
++	{ USB_DEVICE(0x0b05, 0x1825), .driver_info = BTUSB_QCA_ROME |
++						     BTUSB_WIDEBAND_SPEECH },
+ 	{ USB_DEVICE(0x0b05, 0x1868), .driver_info = BTUSB_QCA_ROME |
+ 						     BTUSB_WIDEBAND_SPEECH },
+ 	{ USB_DEVICE(0x0cf3, 0x535b), .driver_info = BTUSB_QCA_ROME |
 -- 
 2.53.0
 
