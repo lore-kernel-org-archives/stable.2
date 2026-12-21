@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873472;
-	b=Rzqv9Vw+kqkiKWMHckgEqzPJvXB6znEDGozbnOv6J0vwIesPJ3oV3JzVdQmuyXTQio5i
-	 r550t87qb1+rdZ+DkN9wOiITcfycgdpC0mRisZNNLWivdxWFEXNCnocOldTIe+v+S9T1w
-	 LZ/G07Xo+kiyRNwbz0tsmBJ9tPSzFxY/ssk3z23M1R7dfKU+9Q85xTJ0n8pdN+ZQXuDQ1
-	 85QBqoQP60RtVOI/9CHkff+kg75NmgLCczMeaDF8W5Z3ghDlBiuWyz8PqAa/3d24XE3Zd
-	 5g6kfV6O3k3vCBShAD/u9l+Eid+YFE71VdgvaMR2CCcBMU9GFj/KBf0MCyqcj+ZEaaw==
+	t=1797873478;
+	b=WKOFpDvMG2f44XfSrdoexD8B0qrfhUfrbKnuCAX6FaOZdFEZ500T/xVAt1ljLvj1BeeA
+	 dOLOAPldj6Qe2clc6sYHHMXOPzIdq2gx1u/pkogFjWgww7h/sFYDIuMGbwaCbRUYtaFgA
+	 /uCfTJP8Cz/uWwM6/G7dBIiwJY7TtnWow8+252Z+dRX/HBh3seiDVagDlpQlPwSzQYIH+
+	 fhdvlQxj+nZnGlSn0FoSnBoUVPnxkMyf0Z4ItFOhZfpFU8mn6nUQ0FQSxDwarz6xO+pGw
+	 kVUv+HN7p0mKYeo9o1d4q/wBLOp518p7C+o4QRYNC1AdoJtS53VWtjDIQNVl1/YWqbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873478;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=taPJmgSxQzQ8vYj1YErdRiWAiaILx1m6sTsa7vWXk9E=;
-	b=2bpQjIMzSX3y4M/g2QDqyJKyhfEbHIduJ2c0R0OZX9LmEInkRS9e+iUrHP1FFT3uBklG
-	 NiDvtdRHx4QRm5UTcV19dQ4eM2oZLdIaepFryNtm3h6b7f6Kp3Yf6W2j0SS5eO16VEDFB
-	 7t+Z8L8FxKL2ZkPRegODMsbRU8ARfe5k4tpR5DvWmpD+fS0cxcrPMBYc+h2sB1Y4hstvS
-	 TFoEiNfrR4cVNqgaVqkQcaufWTc9lZVp2xYQai2GtUfkfxs31XiEmTMUp6PGsxj3mJ/H2
-	 HOJyrFPoegwoGSHlxRR1Vktk8EhjoTjy+b2v6LGgGHHbRoVm4F8P7CSwbNkS5UmLNeg==
+	bh=ZyexUiyOuTafZdMX6stJMl6kjRTfDtTv0NDgq9U0rpw=;
+	b=2fjMud3YU/N8iT+M80CLaSF4N9FuA5/Wtz37+oI1ykDUjyL3G0h+4tIm1FxJ+Vmqbosn
+	 eBTe2fcQ9NHB+h+vEXDo5ucYvn8lwGDyq5got3Me8dPV7eyvHZwuitR4/ijkkSnDHfxYb
+	 lfE4Hyap3weCy7dz9IPgB841e4UPsx08f8eRi5F00jHaQMPcQGyvNLy25WhD5quxaIBnI
+	 qptyM2lO94wl81UgnT08+gQ4FBzbgEgCLqKdbs6BMbTWjPIYFAXpvQS3pGG1e5NbEktGU
+	 Jmjesp+PB1/HfUvQMS6PACaS3nmbKnGCwDecifuQHxnslAGyMFLcRcWy+yWk0vyiwiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBmaObEg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XX5Po+V6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1596072072;
-	Mon, 21 Dec 2026 17:17:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B2CE6072A12;
+	Mon, 21 Dec 2026 17:17:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBmaObEg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2A8D1F000DB;
-	Mon, 21 Dec 2026 17:17:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XX5Po+V6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28A01F000E8;
+	Mon, 21 Dec 2026 17:17:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873472;
-	bh=taPJmgSxQzQ8vYj1YErdRiWAiaILx1m6sTsa7vWXk9E=;
+	s=k20260515; t=1797873477;
+	bh=ZyexUiyOuTafZdMX6stJMl6kjRTfDtTv0NDgq9U0rpw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DBmaObEgowq5ibipRTFCxmB32cQ2sGonTsRUpd4yzVDzr6VweVU8GVBr5o22hrqF9
-	 5DkHVaqQEyV5MACGb3r8GOUhhUySub6oqAXZzIyL27TWrg9SNtOfEVN7nYu30fH5UK
-	 6Z9+/IaBkx11inPcIx08VrzklIBEfqitA6pbGZUXjFeOHLwb3vFiyFMT/zTu6GES1x
-	 lRC2BRYlQgicg4ihsROFVSahKiMpZ7fVftIs7Stt0Gl9NEQrO22QAoTTBRWs6rSLz0
-	 5K0RqvyztpMYKhTnm26MWTjuIBObKYse87Ae2CihZlIw58dlzenRkxDhiesCOngz0t
-	 pPum2xpr0ZVNw==
+	b=XX5Po+V6Gmbiyd7xfZZAk3GGHQ1b2gPveNtBl07rhJ8aB/wyMPcCH32DVxkcfxSJj
+	 VUmRgWjNrLlpnx0vQnS9kdfQM7aM8e6tnf5Pg0WR6ruHvm/wI803Oe7tYzWeKrbk24
+	 m8bpwccAG/uiQnqbdg8Wv3VeVgq9dOlTM2oqIlrSiJrqX+9LIFcEEtG/6vxy8IzS1I
+	 E3sN12X9VFC8yeV/B2VS8vt/bT5SdYvrlAwEPH+41cOq5+vBds4Kk+NbrsybEYCW4G
+	 8plxwkc0tCLHZUEsUA0lRtK7t/VNjUQbX1Ga29x66+CaCz7PCGhqESowByuvfbsNk1
+	 kWifStVgMMgFw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Steve Grubb <sgrubb@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: pcie: fix TSO page leak in iwl_pcie_prep_tso()
-Date: Mon, 21 Dec 2026 11:51:02 -0500
-Message-ID: <20261221171316.1184659-147-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: preserve socketpair output on setup failure
+Date: Mon, 21 Dec 2026 11:51:05 -0500
+Message-ID: <20261221171316.1184659-150-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,243 +72,368 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Steve Grubb <sgrubb@redhat.com>
 
-[ Upstream commit e9531438f55097aa9f5f37e495b799803afe71b1 ]
+[ Upstream commit 65734bbe4a9fb78fca55b27c969656bfad1c7dc3 ]
 
-iwl_pcie_prep_tso() obtains a TSO header page via
-iwl_pcie_get_page_hdr(), which stores the page in skb->cb
-and increments its internal reference count.
-If skb_to_sgvec() or dma_map_sgtable() then fails, the
-function returns NULL without calling iwl_pcie_free_tso_pages()
-or otherwise dropping the page reference and/or DMA mapping.
+socketpair() writes the reserved descriptor numbers to userspace before
+creating the sockets and their file objects. A later failure therefore
+leaves a modified caller's array despite returning an error, contrary to
+POSIX. For example, socketpair(AF_UNIX, SOCK_STREAM, -1, fd) returns
+EPROTONOSUPPORT but replaces the array's sentinel values with unused fd
+numbers.
 
-Fix this page leak.
+Defer the output stores until both file objects have been created, before
+installing either descriptor. If a store faults, drop both file references
+before releasing the reserved descriptor slots. Keep the early descriptor
+reservation and the existing setup-failure cleanup paths.
 
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260922144819.9f5a0b76e75e.Ic7d2303cb85a6de5158a713f57d4366c7b0d93b0@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+In practice, I doubt anyone notices. But this aligns with the expected
+behavior
+
+Signed-off-by: Steve Grubb <sgrubb@redhat.com>
+Link: https://patch.msgid.link/JyK226D0S5CWGUpAC4MO4A@redhat.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Analysis of e9531438f5509 ("wifi: iwlwifi: pcie: fix TSO page leak in
-iwl_pcie_prep_tso()") for the local v7.3.6 tree**
+**Backport `65734bbe4a9f` to the checked-out v7.3.6 tree.** On this
+tree, `socketpair()` can return `EPROTONOSUPPORT` after overwriting both
+entries of a valid output array with descriptor numbers it never
+installs. That violates a documented guarantee applications can rely on
+during error handling. The patch fixes the ordering in one function and
+applies cleanly. Its benefit is syscall correctness. The evidence
+establishes neither a crash nor a security issue. [Local socketpair
+implementation](/home/sasha/linux-cve/net/socket.c:1839) · [POSIX
+return-value specification](https://man7.org/linux/man-
+pages/man3/socketpair.3p.html) · [Linux
+socketpair(2)](https://man7.org/linux/man-pages/man2/socketpair.2.html)
 
-## Phase 1: Commit message forensics
-- **1.1 Subject:** subsystem `wifi: iwlwifi: pcie`; verb "fix"; it fixes
-  a leaked TSO header page reference when `iwl_pcie_prep_tso()` fails.
-- **1.2 Tags:** the author's SoB (Emmanuel Grumbach, a long-time iwlwifi
-  developer); the iwlwifi maintainer's SoB (Miri Korenblit); a `Link:`
-  to patch.msgid.link. There is no Reported-by, Tested-by, Reviewed-by,
-  Fixes: or Cc: stable.
-- **1.3 Body:** `iwl_pcie_get_page_hdr()` stores the TSO page in
-  `skb->cb` and takes an internal reference. If `skb_to_sgvec()` or
-  `dma_map_sgtable()` then fails, the function returns NULL and the
-  reference is never dropped. The result is a page leak, plus the page's
-  DMA mapping, which is only removed when the refcount reaches zero.
-- **1.4 Hidden fix?** No, this is an explicit resource-leak fix.
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1 Scope:** one file, gen1_2/tx.c, +11/−2, in `iwl_pcie_prep_tso()`
-  only. It is a single-function surgical fix.
-- **2.2 Change:** the two `return NULL` statements after the page is
-  obtained become `goto err_cleanup`. That label calls
-  `iwl_pcie_free_tso_pages(trans, skb, cmd_meta)` and returns NULL.
-- **2.3 Mechanism:** a refcount/resource leak on an error path.
-- **2.4 Quality:**
-  - `iwl_pcie_free_tso_pages()` (tx.c:227) sets the `skb->cb` page
-    pointer to NULL first, then drops the page references.
-  - `cmd_meta->sg_offset` is still 0 at this point, because every caller
-    zeroes `out_meta` (tx.c:2200, tx-gen2.c:772). So no attempt is made
-    to unmap an sg table that was never mapped.
-  - The per-CPU `p->page` still holds its own base reference, so the
-    page is not freed under the allocator's feet.
-  - Gen2's caller already calls `iwl_pcie_free_tso_pages()` in its own
-    `out_err` (tx-gen2.c:349-350). Since the first call NULLs the
-    pointer, the second call becomes a no-op rather than a double free.
-  - Regression risk is very low.
+| Step | Record |
+|---|---|
+| 1.1 | Record: The subsystem is `net`, the verb is *preserve*, and the
+intent is to leave the caller’s output intact when socketpair setup
+fails. |
+| 1.2 | Record: The complete trailers are `Signed-off-by: Steve Grubb
+<sgrubb@redhat.com>`, `Link:
+https://patch.msgid.link/JyK226D0S5CWGUpAC4MO4A@redhat.com`, and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There are no
+reporter, tester, reviewer, acknowledgement, `Fixes`, or stable
+trailers. |
+| 1.3 | Record: The author gives a concrete example. With a writable
+array containing sentinels, `socketpair(AF_UNIX, SOCK_STREAM, -1, fd)`
+returns an unsupported-protocol error after replacing both sentinels.
+The cause is the two stores before socket creation. The message names no
+affected release and expresses doubt that applications commonly notice.
+[Original submission](https://lists.openwall.net/netdev/2026/09/10/523)
+|
+| 1.4 | Record: This is an explicit correctness fix. The observable
+defect is the change to caller-owned memory on an error return. |
 
-## Phase 3: Git history
-- **3.1 Blame:** `iwl_pcie_prep_tso()` and its skb->cb page refcounting
-  came from 7f5e3038f0290 ("map entire SKB when sending AMSDUs", the
-  v6.11 merge window). It was adjusted later by 38c8d02501c09
-  (v6.11-rc4), 3640dbc1f75ce and bbb18f7e23a3f (v6.14-rc7). The gen1
-  `out_err` path (tx.c:2310-2313) only calls `iwl_txq_gen1_tfd_unmap()`,
-  never `iwl_pcie_free_tso_pages()`.
-- **3.2 Fixes: tag:** none. Effectively the bug dates from 7f5e3038f0290
-  (v6.11), which is in this tree.
-- **3.3 Related:** recent neighbours in mainline are 90f99edd71697 and
-  a552da3e4fd01 (not in this tree) and 0ba1b366185b7 (in this tree).
-  None of them is a prerequisite. Upstream later reverted the gen1_2
-  folder move (fb15d5e114151), but that does not matter here because
-  this tree uses the gen1_2 path.
-- **3.4 Author:** Emmanuel Grumbach is a long-standing iwlwifi
-  developer. The patch went in through the iwlwifi maintainer, Miri
-  Korenblit.
-- **3.5 Dependencies:** none. `iwl_pcie_free_tso_pages()` already exists
-  in this tree with the same semantics.
+### Phase 2 — Diff and ownership
 
-## Phase 4: Mailing list
-- **4.1:** `b4 dig` places it as patch 07/15 of "[PATCH iwlwifi-next
-  00/15] wifi: iwlwifi: updates - 2026-09-22". The thread has 16
-  messages: the cover letter plus 15 patches, with no replies, NAKs or
-  objections. Only one revision exists.
-- **4.2:** it was posted by the iwlwifi maintainer to linux-wireless.
-- **4.3 Bug report:** there is no report for the leak itself. However, a
-  lore search found "kernel 6.13.3 WARNING: iwlwifi/pcie/tx.c:1889
-  iwl_pcie_prep_tso" from 2025-02-18, on a Wireless-AC 9560 with iwlmvm,
-  which is a gen1 device. That warning is the `WARN_ON_ONCE(orig_nents
-  <= 0)` branch, which is one of the two leaking paths. So that error
-  path has been reached on real hardware. Its root cause was fixed by
-  bbb18f7e23a3f, but it shows the path is not merely theoretical.
-- **4.4:** the patch is standalone; the other patches in the series are
-  unrelated.
-- **4.5:** no stable discussion found.
+| Step | Record |
+|---|---|
+| 2.1 | Record: Only `net/socket.c` changes, with 11 insertions and 12
+deletions in `__sys_socketpair()`. |
+| 2.2 | Record: The first edit updates the reservation comment. The
+second removes both output stores immediately after descriptor
+reservation. The third puts them after both `sock_alloc_file()` calls
+and before auditing or installing either descriptor. A store error now
+drops both file references and takes the existing descriptor-release
+exit. |
+| 2.3 | Record: The bug is premature publication. The old setup-error
+paths correctly release the reserved slots, but that cleanup cannot undo
+the earlier writes to userspace. Deferring the stores covers socket
+creation, security-hook rejection, protocol pairing, and file allocation
+failures. |
+| 2.4 | Record: At the new store site, the function owns two files and
+two reserved slots. On error, two `fput()` calls drop the file
+references and two `put_unused_fd()` calls release the slots. Two
+limitations matter. If only the second store faults, the first entry can
+still change, as it could before. If the buffer is invalid and setup
+also fails, the setup error can now take precedence over `EFAULT`.
+[Socket file allocation](/home/sasha/linux-cve/net/socket.c:550) ·
+[Descriptor installation and ownership](/home/sasha/linux-
+cve/fs/file.c:679) |
 
-## Phase 5: Semantics
-- **5.1 Function modified:** `iwl_pcie_prep_tso()`.
-- **5.2 Callers:**
-  - gen1 `iwl_fill_data_tbs_amsdu()` → `iwl_trans_pcie_tx()`. This is
-    the per-packet TX hot path for A-MSDU TSO on 7000/8000/9000-series
-    cards.
-  - gen2 `iwl_txq_gen2_build_amsdu()`.
-- **5.3 Callee:** `iwl_pcie_free_tso_pages()` walks the page chain,
-  unmaps the sgt only when `sg_offset != 0`, and drops the page
-  references.
-- **5.4 Reachability:**
-  - On gen1, `iwl_trans_pcie_tx()` `out_err` does not free the TSO
-    pages. The skb then goes back to the op_mode and is freed, so the
-    page reference is lost for good.
-  - Any TCP traffic over A-MSDU can reach this path when the DMA mapping
-    fails, for example under IOMMU or swiotlb exhaustion.
-  - On gen2 the caller already cleaned up, so the leak there was only
-    latent.
-- **5.5 Similar patterns:** the gen2 `build_tx_amsdu` already has the
-  equivalent cleanup.
+### Phase 3 — Git history
 
-## Phase 6: Local tree
-- **6.1:** the buggy code is present at
-  drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:1869-1909 and has
-  been since v6.11.
-- **6.2:** `git apply --check` succeeds; hunk 1 applies at offset −8.
-- **6.3:** no equivalent fix is already in this tree.
+| Step | Record |
+|---|---|
+| 3.1 | Record: Blame assigns both early stores to Al Viro’s
+`016a266bdfeda`, *socketpair(): allocate descriptors first*. Its diff
+shows that the stores previously followed file creation. The introducing
+commit is absent from v4.14, present in v4.15, and an ancestor of this
+checkout. |
+| 3.2 | Record: There is no `Fixes` trailer to follow. I inspected the
+blame-identified commit directly. Its stated purpose was to simplify
+failure exits. |
+| 3.3 | Record: Intervening changes include `6debc8d834ebc`, which
+introduced the syscall helper, and `d47cd9450d3b1`, which added the
+socketpair security hook. Both early stores survived those changes. The
+submission is a standalone `1/1` patch. |
+| 3.4 | Record: The path-limited author history shows earlier networking
+contributions by Steve Grubb, including `d6fe3945b42d0` and
+`5bdb98868062c`. The general networking maintainer list names Jakub
+Kicinski, the committer. It does not list Grubb as a general networking
+maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:19014) |
+| 3.5 | Record: No prerequisite is needed. Every helper the patch uses
+exists locally, and the entire local file matches the candidate’s parent
+blob. |
 
-## Phase 7: Subsystem
-- **7.1:** iwlwifi is IMPORTANT: Intel Wi-Fi is extremely common in
-  laptops, and gen1 includes the 8265, 9260 and 9560.
-- **7.2:** the driver is actively developed.
+### Phase 4 — Mailing list and external evidence
 
-## Phase 8: Impact and risk
-- **8.1 Who is affected:** users of gen1 iwlwifi PCIe devices
-  (7000/8000/9000 series with iwlmvm) sending TSO traffic.
-- **8.2 Trigger:** a DMA mapping failure or an `skb_to_sgvec` failure
-  during A-MSDU TX. Each one is rare, but they happen under IOMMU or
-  swiotlb pressure, and the WARN path has been seen in the wild. An
-  unprivileged user cannot directly cause the mapping failure.
-- **8.3 Failure mode:** each failure leaks a 4K page plus a live DMA
-  mapping. These accumulate under repeated failures, and repeated
-  failures are most likely exactly when mapping resources are already
-  scarce. Severity MEDIUM.
-- **8.4 Benefit vs risk:** moderate benefit for very low risk (11 lines,
-  error path only, idempotent cleanup that is already used by gen2).
+| Step | Record |
+|---|---|
+| 4.1 | Record: `b4 dig` matched the submission by patch ID. `-a` found
+one revision, v1, dated September 10, 2026. The automated review
+identified the two-store partial-write case and asked that the earlier
+ordering change be documented. The retrieved thread contains no human
+NAK, request for a stable backport, or later revision. [Original
+thread](https://patch.msgid.link/JyK226D0S5CWGUpAC4MO4A@redhat.com) ·
+[Review reply](https://lists.openwall.net/netdev/2026/09/11/364) |
+| 4.2 | Record: `b4 dig -w` showed netdev and networking maintainers
+David Miller, Eric Dumazet, Jakub Kicinski, and Paolo Abeni among the
+recipients, along with Kuniyuki Iwashima, Willem de Bruijn, Simon
+Horman, and Shuah Khan. Kicinski signed off. The thread supplies no
+independent human review or test attestation. [Submission and
+recipients](https://lists.openwall.net/netdev/2026/09/10/523) |
+| 4.3 | Record: The linked submission contains the author’s example. The
+archive search found no independent incident report for it. The POSIX
+specification and Linux manual both document preservation of the output
+array on failure. The number of affected applications is unknown. [POSIX
+socketpair()](https://man7.org/linux/man-pages/man3/socketpair.3p.html)
+· [Linux socketpair(2)](https://man7.org/linux/man-
+pages/man2/socketpair.2.html) |
+| 4.4 | Record: The author and subject search returned the submission,
+automated review, and application notification. No companion patch or
+test dependency surfaced. |
+| 4.5 | Record: Stable-list queries for the subject and the underlying
+sentinel behavior returned no matching discussion. I found no technical
+objection specific to this stable tree. |
 
-## Phase 9: Synthesis
-- **For:**
-  - It is a real leak of a page plus its DMA mapping on gen1 devices.
-  - The fix is small, surgical and obviously correct, and it comes from
-    the maintainer team.
-  - It applies cleanly and has no dependencies.
-  - The bug exists in this tree (since v6.11), and the error path has
-    been hit on real hardware.
-- **Against:**
-  - The trigger is rare, there is no direct report of the leak, and it
-    is not a crash.
-  - The fix is partial: other failures in gen1
-    `iwl_fill_data_tbs_amsdu()` after prep_tso succeeds still go to an
-    `out_err` that does not free the TSO pages. That does not make this
-    fix wrong.
-- **Stable rules:**
-  1. Correct: PASS, verified by reading the code; it is in
-     mainline/next.
-  2. Real bug: PASS.
-  3. Important: PASS, borderline. It is a hot-path resource leak, rarely
-     triggered.
-  4. Small: PASS (+11/−2).
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** none applies.
+### Phase 5 — Code semantics and reachability
 
-## Verification
-- [Phase 1] Read the commit via `git show e9531438f5509`: tags are as
-  listed above, no Fixes:/Reported-by.
-- [Phase 2] Read `iwl_pcie_get_page_hdr()`, `iwl_pcie_free_tso_pages()`
-  and `iwl_pcie_prep_tso()` in the local tree. Confirmed that the
-  internal reference is taken, the error returns skip it, and the
-  cleanup NULLs `skb->cb` first.
-- [Phase 2] grep for memset of `out_meta`: zeroed at tx.c:2200 and tx-
-  gen2.c:772, so `sg_offset == 0` on the error path.
-- [Phase 3] `git blame` plus `git describe --contains`: 7f5e3038f0290 is
-  from the v6.11 merge window, bbb18f7e23a3f from v6.14-rc7, and the
-  gen1 `out_err` dates back to 2012/2020 commits.
-- [Phase 3] `git merge-base --is-ancestor`: 0ba1b366185b7 is in the
-  tree; 90f99edd71697 and a552da3e4fd01 are not, and neither is needed.
-- [Phase 4] `b4 dig -a` and `-m`: patch 07/15 of the iwlwifi-next
-  2026-09-22 series, single revision, no replies.
-- [Phase 4] `lei q` for "iwl_pcie_prep_tso": found the original posting
-  and the 2025 Fedora 6.13.3 WARN report on a 9560 (gen1).
-- [Phase 5] Read tx-gen2.c: `out_err` at 349-350 already frees the TSO
-  pages, so the new call is an idempotent no-op there. The gen1
-  `out_err` at tx.c:2310-2313 does not free them.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` on the format-
-  patch: clean, offset −8.
-- UNVERIFIED: how often `dma_map_sgtable` actually fails in the field; I
-  found no report of the leak itself.
+| Step | Record |
+|---|---|
+| 5.1 | Record: `__sys_socketpair()` is the sole modified function. |
+| 5.2 | Record: There are three direct call sites in the searched kernel
+sources. The native `socketpair` syscall calls the helper directly. The
+native and compat `socketcall` dispatchers also call it for
+`SYS_SOCKETPAIR`. All three run on behalf of a userspace caller. [Native
+syscall](/home/sasha/linux-cve/net/socket.c:1931) · [Native
+dispatcher](/home/sasha/linux-cve/net/socket.c:3255) · [Compat
+dispatcher](/home/sasha/linux-cve/net/compat.c:467) |
+| 5.3 | Record: The helper reserves slots, creates two sockets, runs the
+security hook and protocol pairing operation, allocates two files,
+audits the pair, and installs the files. `sock_alloc_file()` releases
+its socket on allocation failure. Once it succeeds, the socket is
+associated with the file, which explains the use of `fput()` on the new
+exit. [Socket file allocation](/home/sasha/linux-cve/net/socket.c:550) ·
+[Socket file release](/home/sasha/linux-cve/net/socket.c:1524) |
+| 5.4 | Record: For the reported example, `sock_create()` calls
+`__sock_create()`, which dispatches to the family’s `create` operation.
+AF_UNIX registers `unix_create()`. It rejects protocol `-1` with
+`-EPROTONOSUPPORT`. On local HEAD, both output stores have already run
+at that point. [Family dispatch](/home/sasha/linux-
+cve/net/socket.c:1676) · [AF_UNIX protocol check](/home/sasha/linux-
+cve/net/unix/af_unix.c:1149) |
+| 5.5 | Record: `do_pipe2()` provides a local comparison. It prepares
+both files before copying the descriptor numbers, drops both references
+and reservations on a copy fault, and installs the files after
+successful output. [Pipe implementation](/home/sasha/linux-
+cve/fs/pipe.c:1115) |
 
-The fix closes a real page-plus-DMA-mapping leak on the gen1 TX error
-path. It is small, self-contained, obviously correct and applies cleanly
-to this tree.
+### Phase 6 — Applicability to the checkout
+
+| Step | Record |
+|---|---|
+| 6.1 | Record: `git describe HEAD` gives `v7.3.6`, at `1a0388846138e`.
+The two premature stores are at lines 1868 and 1872, before the first
+`sock_create()` at line 1881. [Local code](/home/sasha/linux-
+cve/net/socket.c:1868) |
+| 6.2 | Record: **Clean apply.** Both `HEAD:net/socket.c` and the
+candidate’s parent resolve to blob
+`c05d86e63abf7d2205ffa983322e9261e5c1884a`. `git apply --check
+--verbose` succeeded without modifying the checkout. |
+| 6.3 | Record: The local code still exhibits the defect. The path-
+limited history search found no equivalent correction, and the candidate
+itself is not an ancestor of HEAD. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record |
+|---|---|
+| 7.1 | Record: **CORE** networking syscall code. The helper is shared
+across socket families and syscall entry points. The checkout’s
+configuration enables both `CONFIG_NET` and `CONFIG_UNIX`. |
+| 7.2 | Record: Networking is actively maintained. The latest 20 local
+`net/` commits include fixes in Bluetooth, netlink, TCP, IPv6, and other
+networking code. Blame independently establishes that this particular
+ordering dates to 2017. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record |
+|---|---|
+| 8.1 | Record: Affected callers are applications using `socketpair()`
+that encounter a setup failure after both slots have been reserved. An
+application with a valid output array can observe the bug directly. |
+| 8.2 | Record: The unsupported-protocol case is deterministic and needs
+no race. I ran the author’s example as UID 1000 with zero effective
+capabilities on the separate running host. It returned `-1` with
+`EPROTONOSUPPORT` and changed `[-71, -72]` to `[4, 5]`. The frequency in
+production is unverified. |
+| 8.3 | Record: **MEDIUM** for syscall correctness. The caller loses
+both prior values and receives numbers for descriptors the failed call
+never installed. The verified consequence ends there. |
+| 8.4 | Record: **Moderate benefit, low regression risk.** The patch
+restores a documented guarantee across several real setup-error paths.
+The concrete trade-off is that a bad output pointer can be detected
+later, after setup work, and a competing setup error can determine the
+returned errno. The second-store fault limitation predates the patch. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for backporting is a reproducible
+userspace-visible regression, an exact match to the local source,
+balanced cleanup, and a clean application. The considerations against
+are limited evidence of production impact, later detection of an invalid
+output pointer, and the remaining partial-write case. Independent
+production impact and an end-to-end run of a patched v7.3.6 kernel
+remain unverified.
+
+**9.2 Record:** I applied the checklist against the checked-out rules.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Assessment |
+|---|---|
+| Obviously correct and tested | **PASS.** An isolated harness compiled
+the exact old and new function bodies. Eleven cases per version verified
+output values, return codes, simulated resource ownership, and
+installation behavior. Kernel helpers were stubbed. |
+| Fixes a real user-visible bug | **PASS.** The local source trace, host
+observation, and before-and-after harness agree. |
+| Fixes an important issue | **PASS.** A failed public syscall
+overwrites a valid output buffer contrary to its documented contract.
+That is a concrete stable-user benefit at medium severity. |
+| Small and contained | **PASS.** One function, one file, 11 insertions
+and 12 deletions. |
+| No new feature or API | **PASS.** The existing syscall signature and
+successful output are preserved. |
+| Applies to this tree | **PASS.** Identical preimage and successful
+`git apply --check`. |
+
+**9.3 Record:** No exception category is needed. This qualifies as an
+ordinary syscall correctness fix.
+
+**9.4 Record:** Backport the commit as written to v7.3.6. It corrects
+the documented setup-failure behavior without a prerequisite or local
+adjustment.
+
+### Verification
+
+- **Phase 1.** Compared the supplied message, all trailers, author, and
+  committer with `git show -s --format=fuller 65734bbe4a9f`. The
+  original submission corroborated the example and the author’s
+  assessment of its practical impact.
+- **Phase 2.** Compared the preimage and postimage blobs, checked
+  `--numstat` and `diff-tree`, and read the full function and file-
+  release helpers. These establish the edit counts, store order, cleanup
+  ownership, partial-write limitation, and error precedence.
+- **Phase 3.** Ran line-limited `git blame`, inspected `git show
+  016a266bdfeda`, and tested ancestry against v4.14, v4.15, and HEAD.
+  Path-limited file, function, and author histories identified the
+  intervening changes. Checked `MAINTAINERS` for the networking roles.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read all three
+  thread messages and the full automated review. Queried the archive for
+  related submissions, the example, and stable-list discussion. Direct
+  archive web fetches failed, so I used b4 and the public netdev mirror.
+  The Open Group site returned HTTP 403, so I verified the requirement
+  in the reproduced POSIX specification and the Linux manual.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, syscall tables,
+  and direct source reads to locate the three callers, trace AF_UNIX
+  dispatch, check file ownership, and compare `do_pipe2()`.
+- **Phase 6.** Checked the Makefile version, `git describe HEAD`, both
+  file blob IDs, ancestry, local history, and `git apply --check`. The
+  reviewed file had no working-tree changes. Initial sandbox launches
+  failed because `/tmp` had exhausted its inodes; the subsequent checks
+  completed.
+- **Phase 7.** Read the networking Makefiles, Kconfig, local `.config`,
+  and latest 20 path-limited `net/` commits. These establish that the
+  reported AF_UNIX path is configured and that the subsystem is active.
+- **Phase 8.** Checked host release, UID, and effective capabilities
+  before interpreting the live observation. The host was
+  `7.3.4+deb14-amd64`. Separately, the exact-function harness exercised
+  success, each descriptor reservation, each socket creation, the
+  security hook, protocol pairing, each file allocation, and each
+  userspace store. All 22 before-and-after expectations passed,
+  including the partial first-entry update on a second-store fault.
+- **Phase 9.** Read the local stable rules and confirmed upstream
+  ancestry on `origin/master`. The verdict relies on the verified
+  syscall contract, local control flow, and clean applicability.
+  Production incidence and full-kernel runtime testing of the patched
+  checkout remain **unverified**.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ net/socket.c | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-index ac6c82ba6f78b..21e1b41135dd2 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-@@ -1894,18 +1894,27 @@ struct sg_table *iwl_pcie_prep_tso(struct iwl_trans *trans, struct sk_buff *skb,
- 	/* Only map the data, not the header (it is copied to the TSO page) */
- 	orig_nents = skb_to_sgvec(skb, sgt->sgl, offset, skb->len - offset);
- 	if (WARN_ON_ONCE(orig_nents <= 0))
--		return NULL;
-+		goto err_cleanup;
+diff --git a/net/socket.c b/net/socket.c
+index 13b4755d65517..ed89e3b130afd 100644
+--- a/net/socket.c
++++ b/net/socket.c
+@@ -1851,10 +1851,7 @@ int __sys_socketpair(int family, int type, int protocol, int __user *usockvec)
+ 	if (SOCK_NONBLOCK != O_NONBLOCK && (flags & SOCK_NONBLOCK))
+ 		flags = (flags & ~SOCK_NONBLOCK) | O_NONBLOCK;
  
- 	sgt->orig_nents = orig_nents;
+-	/*
+-	 * reserve descriptors and make sure we won't fail
+-	 * to return them to userland.
+-	 */
++	/* Reserve both descriptors before creating the sockets. */
+ 	fd1 = get_unused_fd_flags(flags);
+ 	if (unlikely(fd1 < 0))
+ 		return fd1;
+@@ -1865,14 +1862,6 @@ int __sys_socketpair(int family, int type, int protocol, int __user *usockvec)
+ 		return fd2;
+ 	}
  
- 	/* And map the entire SKB */
- 	if (dma_map_sgtable(trans->dev, sgt, DMA_TO_DEVICE, 0) < 0)
--		return NULL;
-+		goto err_cleanup;
+-	err = put_user(fd1, &usockvec[0]);
+-	if (err)
+-		goto out;
+-
+-	err = put_user(fd2, &usockvec[1]);
+-	if (err)
+-		goto out;
+-
+ 	/*
+ 	 * Obtain the first socket and check if the underlying protocol
+ 	 * supports the socketpair call.
+@@ -1916,6 +1905,16 @@ int __sys_socketpair(int family, int type, int protocol, int __user *usockvec)
+ 		goto out;
+ 	}
  
- 	/* Store non-zero (i.e. valid) offset for unmapping */
- 	cmd_meta->sg_offset = (unsigned long) sgt & ~PAGE_MASK;
- 
- 	return sgt;
++	/* Publish the descriptors now that it shouldn't fail. */
++	err = put_user(fd1, &usockvec[0]);
++	if (!err)
++		err = put_user(fd2, &usockvec[1]);
++	if (err) {
++		fput(newfile2);
++		fput(newfile1);
++		goto out;
++	}
 +
-+err_cleanup:
-+	/*
-+	 * Since cmd_meta->sg_offset is not set yet, iwl_pcie_free_tso_pages
-+	 * will only free the page without unmapping the SG table (which hasn't
-+	 * been successfully mapped yet anyway).
-+	 */
-+	iwl_pcie_free_tso_pages(trans, skb, cmd_meta);
-+	return NULL;
- }
+ 	audit_fd_pair(fd1, fd2);
  
- static int iwl_fill_data_tbs_amsdu(struct iwl_trans *trans, struct sk_buff *skb,
+ 	fd_install(fd1, newfile1);
 -- 
 2.53.0
 
