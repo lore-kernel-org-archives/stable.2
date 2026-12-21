@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873852;
-	b=0+4tjtoZg/BQ0KmzodHC0+VvpC4PDvVl3tBkCg9tsjQzH7yroPwhYvdEBd2Q0uEcQVJ/
-	 tUPfT8GxIQdW9P1JT4isST5iwTwwGr1KRWDDbz1SESu8G+KBCH+1VdcrY6dlUpjwe0lre
-	 dIIHalqWL386aib+VXr0rr2MVVQwxZktfpNht1gjZvfWM8lunqnYg1Uhk/QEN17XsmiXa
-	 ai0bdBsdepKTYskTX/eTc3bR/bx9qszcrlMNEgyab+kaHjSNz6KOrMpb+WmR5tj1sh0/J
-	 yPZh2jbJd4/lb+BqSLEQIzD9dLt8OTq72bugYWsVXu2TlIqtG9+BT4Y+ESSFQpoGRYw==
+	t=1797873849;
+	b=oU2y5cK8W6X94sLWXasKETXdw3XmCqnOdHtzKqbr55RCugZ8aOMK1i5BWus2ihhZoiay
+	 9PjnzT/U22DUJaDHp8aW9SZbuzRMoLHP0R4V8sTG4NYrEtYJJc/8/hnBj/21ZFw7KoNr+
+	 W7z3Xuomz748Q2WcCBTldglRKq+FcI6C7P9qWpXMbna9ejCqd28Dej4eH+ZFKAjDFNJ35
+	 s4o5Td2biTgQmCzZ4reK53jR1UO5E7x/KH45Pe8XHbayzh6mrTQu9kk7QbtWuqSr4P/xv
+	 FOWBjyDfbtAeRQGCejG0Aixcwcg6iBrKSBC5mMRkHlyMOoJB5TZg5R0i1jUBZDyJKxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873849;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=5PqmRz4jfoj1riH3tInsnK3b5gmJmmUi/n+2zWc2Sis=;
-	b=Z5A22KPAS0igIZ4t7T0IQ5pIiOWSh1qzI92FX33s7dCa6Jr5kNXKCB8Iz3tMsxf4Q7Zz
-	 2ruWgIR+lTOBwBTxYCRPaxq21IVIPppnZZ5Rycqt3EgqQLQgrdYYSrVkND5zcABQbthUF
-	 WIqJ7OjCp5L6e2Ebtsqpn10yIGO4AAKfLP/o7yUgEboNbXL5lbCAmBt6OVU9IRPm6/sKp
-	 2b0D7yXDvXuA67sH2IV6Y00n4Y46wsnUCpqZb59EPe0oeDPtJgL5kyV414pdxdTCXXRjZ
-	 2bIWi+SBSLvuMRcC+BnVzQF5HekfJte4B2TSf/uq2broOLWeebevPOF0jzeTZOxXg2Q==
+	bh=vfQPUrCxutlpgASxoAyK2c7mjP1db4ncWcBxNfPG7FE=;
+	b=I1/+qM+DG0Cb3n0fSdoMZ+q4LpEWt8yhrW74CCN3BM9R/sRoyJXTxNhiP39tT+Z/2Ban
+	 QMJUoQZp/9j8G2MR/UO1Mduqqg8MkEhRbIR4/vqufPFpOH6lXKtmYT5AUJJvPfuP7Ge9q
+	 1ZwwP8iZqo2m32WMFVGAysDiQwaVYnnflOKysgZH7IGbiIamdj1RueEH3inymP8o6DCVP
+	 vRIlzlDyXrZXUBNjyNjHxvFYhvpTpwrHXSkChghv7d2/uEPK/T1/XNo2u0HRjBDpOkX6R
+	 O5cbPjphPO02j7MeXDOn1Mv6KfZRiWvl+Juxj6a3mMuizCEqcFJZMR5jGYdOrVhjByw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V0/Lhvkh";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPDhIqFd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A0060C2184;
-	Mon, 21 Dec 2026 17:24:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6F66085561;
+	Mon, 21 Dec 2026 17:24:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0/Lhvkh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4568D1F000DA;
-	Mon, 21 Dec 2026 17:24:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPDhIqFd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8902E1F000DB;
+	Mon, 21 Dec 2026 17:24:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873852;
-	bh=5PqmRz4jfoj1riH3tInsnK3b5gmJmmUi/n+2zWc2Sis=;
+	s=k20260515; t=1797873848;
+	bh=vfQPUrCxutlpgASxoAyK2c7mjP1db4ncWcBxNfPG7FE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V0/LhvkhP/9uenp9jyoAYExYd9dNNEK8K2dCoP6wOei4FlV//jlB0vB82QVPSWLcn
-	 CMX98e9LWcXTIRyadcJP3pt5tbk+0xIUwkbjBJZapCMqH5CT9gHV0V+psx8e3GPb1R
-	 lZUv7/458sPekvQXPbSjevqVA4drPYXWY4tl1wTS3M4hdKuEksEJ4lA4/PDD9TV/QM
-	 MNSMNyw0gNyhNYlbmjIBUwJKW0yH5kuml1zFCXk7AejjXHo2zrx2cKmY274tV+aZI2
-	 jHshafrJhkp37FxaRxiZH8HD6juM/7+uTgzjx27Qm0Vnn3tsSCWrnz16zpFQV37t8h
-	 8PybWeKAYmFXA==
+	b=LPDhIqFdZm6J90iTi9kwovG3tgJJ4+9J450L+NFTYtT1Sp0YqWrPjTIfeIjVvgyJP
+	 thuDNHW5v2u3YA+0VO4vfSmMg1JEkSnmbtdadQ57QmeGxLTTB3aORFFkhKd071s8b3
+	 pANuh11rzdc+h+EnLcD7oMiakybKkCPaFydqtZZ5C0UCEjteEoQQ6NQhOMRYCnye4l
+	 0pkFCmlpaMzolIW1FqKSWMalM+RG3ON8yQSyxZcFLHA2Q+9LmqbCFEyeDjm8yRGqxx
+	 Tk9pMo+rjH+biTwfHtWsHxwdcgzLbctqUaLLF2fHGaWdYi3yCqBEg823FmBXxnBIdp
+	 hcKW5qMHoPSOA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nikolai Burov <nikolai.burov@jolla.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	chunfeng.yun@mediatek.com,
-	kishon@kernel.org,
-	matthias.bgg@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-phy@lists.infradead.org,
+	tglx@linutronix.de,
+	mingo@redhat.com,
+	bp@alien8.de,
+	x86@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] phy: mediatek: xsphy: clear U2 DTM0 force bits during init
-Date: Mon, 21 Dec 2026 11:54:33 -0500
-Message-ID: <20261221171316.1184659-358-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] x86/mm: Fix void/int conditional in pgd_clear()
+Date: Mon, 21 Dec 2026 11:54:31 -0500
+Message-ID: <20261221171316.1184659-356-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,318 +72,300 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nikolai Burov <nikolai.burov@jolla.com>
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
 
-[ Upstream commit 02df7fe1297d35d33c9841f345f61bf10f969300 ]
+[ Upstream commit 4f8c177caac8ecdedeb95caa673214fc3f6a75cb ]
 
-On mobile SoCs, the USB PHY is completely powered off during bootup.
-As a result, various bits in the DTM0 register are set that prevent
-the USB 2.0 PHY from functioning. Clear them as part of the
-initialization sequence.
+sparse building mm/ reports an error for every pgd_clear() caller:
 
-Signed-off-by: Nikolai Burov <nikolai.burov@jolla.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260711-mt6858-xsphy-poweron-v1-1-dee2fb71c7d5@jolla.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+  mm/pgtable-generic.c:30:9: error: incompatible types in conditional expression (different base types):
+  mm/pgtable-generic.c:30:9:    void
+  mm/pgtable-generic.c:30:9:    int
+
+pgtable_l5_enabled() ? native_pgd_clear(pgd) : 0 mixes a void function
+call with an int constant. C11 6.5.15 requires the second and third
+operands of a conditional expression to both have arithmetic type, both
+have the same structure or union type, both have void type, or to be
+compatible pointer types. void and int are none of those, so this is a
+type error, not just a style issue. GCC accepts it as an extension, and
+the result type is void, so there is no runtime effect today.
+
+The macro only exists when the p4d level is not folded, that is, when
+CONFIG_PGTABLE_LEVELS > 4; with a folded p4d, asm-generic/pgtable-nop4d.h
+defines pgd_clear() as a no-op.
+
+All callers use pgd_clear() as a statement (mm/memory.c and friends), so
+use the do { } while (0) form, matching the paravirt definition in
+asm/paravirt.h.
+
+Found by running sparse 0.6.5-rc1 over mm/. No functional change.
+
+Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
+Link: https://patch.msgid.link/20260923212731.19599-1-azpijr@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `02df7fe1297d` unchanged to the checked-out Linux v7.3.6
-tree.** On affected mobile SoCs, a fully powered-off PHY can start with
-six USB 2.0 controls forced, leaving the port unusable. The local driver
-never clears those controls. The patch adds one masked register write to
-USB 2.0 initialization. It applies cleanly, compiles for arm64, and
-passed a register-level test. Recovery on physical hardware remains
-unverified. [Original patch
-submission](https://lists.openwall.net/linux-kernel/2026/07/11/414)
+**Backport `4f8c177caac8e` to the checked-out Linux 7.3.6 tree.** I
+reproduced a build failure on the actual `mm/pgtable-generic.o` target
+when sparse errors are fatal. The patch fixes that failure, applies
+cleanly, and produces a byte-identical GCC object.
+
+| Local test on Linux 7.3.6 | Before patch | After patch |
+|---|---|---|
+| GCC build of `mm/pgtable-generic.o` | Passed | Passed, identical
+object |
+| `make C=2 mm/pgtable-generic.o` | Printed the `void`/`int` error,
+exited 0 | Clean, exited 0 |
+| `make C=2 CF=-Wsparse-error mm/pgtable-generic.o` | Failed, `make`
+exited 2 | Passed, exited 0 |
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `phy: mediatek: xsphy`. Action verb `clear`.
-  The stated intent is to release USB 2.0 DTM0 overrides during
-  initialization.
-- **1.2 Record:** The four trailers are `Signed-off-by: Nikolai Burov
-  <nikolai.burov@jolla.com>`, `Reviewed-by: Manivannan Sadhasivam
-  <manivannan.sadhasivam@oss.qualcomm.com>`, the `Link` below, and
-  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailers.
-  [Commit Link trailer](https://patch.msgid.link/20260711-mt6858-xsphy-
-  poweron-v1-1-dee2fb71c7d5@jolla.com)
-- **1.3 Record:** Burov reports that complete PHY power-off during boot
-  leaves DTM0 bits set and prevents USB 2.0 operation. The message
-  identifies that starting condition and symptom. It gives no kernel
-  version, named board, stack trace, or test result. [Author’s
-  report](https://lists.openwall.net/linux-kernel/2026/07/11/414)
-- **1.4 Record:** The functional fix is explicit. Clearing the overrides
-  addresses a reported loss of USB service on hardware the driver
-  already supports.
+- **1.1 Record:** Subsystem `x86/mm`, action **Fix**. The patch corrects
+  the operand types in the native `pgd_clear()` macro.
+- **1.2 Record:** `Signed-off-by: Jose A. Perez de Azpillaga
+  <azpijr@gmail.com>`, `Signed-off-by: Dave Hansen
+  <dave.hansen@linux.intel.com>`, and `Link:` to the [original submissio
+  n](https://patch.msgid.link/20260923212731.19599-1-azpijr@gmail.com).
+  These are the complete trailers.
+- **1.3 Record:** The author reported sparse 0.6.5-rc1 diagnosing
+  `mm/pgtable-generic.c:30:9`. One arm of `?:` calls a function
+  returning `void`; the other is the integer `0`. The message identifies
+  the unfolded-P4D configuration and gives no affected release number or
+  runtime failure.
+- **1.4 Record:** This is an explicit type-correctness fix. The reported
+  symptom and the locally reproduced symptom match.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/phy/mediatek/phy-mtk-xsphy.c`, with
-  13 additions and zero deletions. Two hunks affect register definitions
-  and one existing function, `u2_phy_instance_init()`.
-- **2.2 Record:** The first hunk defines DTM0 at offset `0x068` in the
-  USB 2.0 common bank and names six force bits. The second clears those
-  bits before the existing BC1.1 and `INTR_EN` writes. Previously,
-  initialization went straight to those two writes. [Local
-  initialization function](/home/sasha/linux-
-  cve/drivers/phy/mediatek/phy-mtk-xsphy.c:179)
-- **2.3 Record:** This is a hardware initialization bug. The mask covers
-  data input, D− pulldown, D+ pulldown, transceiver selection, suspend,
-  and termination selection. The helper reads DTM0, clears mask
-  `0x00be0000`, and writes the result back. [Register
-  helper](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-io.h:14)
-- **2.4 Record:** The change is contained and uses an existing helper.
-  The main regression consideration is that every XS-PHY USB 2.0
-  instance executes the write, including boards where firmware already
-  cleared the overrides. The mask preserves every other bit in the value
-  written.
+- **2.1 Record:** One file, one hunk, five lines added and one removed.
+  The only changed definition is `pgd_clear()` in [the x86 page-table
+  header](/home/sasha/linux-cve/arch/x86/include/asm/pgtable.h:69).
+- **2.2 Record:** Previously the conditional called `native_pgd_clear()`
+  when five-level paging was active and evaluated `0` otherwise. The
+  replacement uses `do { if (...) native_pgd_clear(pgdp); } while (0)`.
+  Both forms evaluate the pointer argument only on the active branch.
+- **2.3 Record:** This is a C conditional-expression type error. A
+  statement-form `if` expresses the operation without combining
+  incompatible operands.
+- **2.4 Record:** Regression risk is very low. The predicate and clear
+  operation are preserved, every relevant caller uses statement syntax,
+  and GCC generated identical objects for the tested caller.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame and the original source trace the omission to
-  `c1eb8f83845b6` (`phy: mediatek: add XS-PHY driver`). The
-  initialization function shipped in v4.18. This dates the code
-  omission; the first hardware or release on which someone observed the
-  symptom is unknown.
-- **3.2 Record:** No `Fixes` target was supplied. I inspected the
-  driver-introduction commit directly and verified it is an ancestor of
-  local `HEAD`.
-- **3.3 Record:** `9520bbf3cb2c1` converted the existing register
-  accesses to helpers. Later local changes included pericfg type
-  switching and an allocation change. None added the DTM0 clear.
-  Upstream’s optional USB 2.0 repeater support came **after** this fix.
-- **3.4 Record:** The author-filtered history of `drivers/phy/mediatek/`
-  returned this patch upstream and no earlier matching commit in local
-  `HEAD`. `MAINTAINERS` lists Chunfeng Yun for the MediaTek PHY driver,
-  Vinod Koul as generic PHY maintainer, and Manivannan Sadhasivam as a
-  generic PHY reviewer. [MediaTek entry](/home/sasha/linux-
-  cve/MAINTAINERS:3175) · [Generic PHY entry](/home/sasha/linux-
-  cve/MAINTAINERS:10996)
-- **3.5 Record:** No missing prerequisite. The target already has the
-  register helper, port mapping, type dispatch, and initializer. The
-  candidate defines every new register constant it uses.
+- **3.1 Record:** Blame attributes the current line to `ed7588d5dc6f5`,
+  which changed the spelling of `pgtable_l5_enabled()`. Following blame
+  through its parent found the actual introduction in `98219dda2ab56`,
+  *x86/mm: Fold p4d page table layer at runtime*. Its diff first adds `:
+  0`. Release ancestry places it after v4.16 and in v4.17-rc1. It is an
+  ancestor of local `HEAD`.
+- **3.2 Record:** The candidate has no `Fixes:` trailer to follow. The
+  introducing commit was independently verified from the diff and
+  ancestry.
+- **3.3 Record:** The last 20 local header changes include THP, PTE-
+  accessor, and `ptdesc` work. The only difference between the candidate
+  parent’s header and the local header is in `pmd_modify()`, outside the
+  candidate hunk.
+- **3.4 Record:** The bounded x86 author-history search found this
+  candidate as Jose A. Perez de Azpillaga’s only matching change since
+  January 2025 through the upstream reference searched. Dave Hansen
+  committed it and is listed as an x86 and x86 MM maintainer.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:29613)
+- **3.5 Record:** The patch is standalone. Both the predicate and native
+  helper exist locally, and the change introduces no dependency.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  `-a` found one revision, v1. The retrieved thread contains the patch,
-  Sadhasivam’s review, and Koul’s upstream application notice. It
-  contains no objection, requested revision, hardware test result, or
-  reviewer nomination for stable. [Original
-  thread](https://lore.kernel.org/all/20260711-mt6858-xsphy-
-  poweron-v1-1-dee2fb71c7d5@jolla.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that Chunfeng Yun, Vinod Koul,
-  Neil Armstrong, and the Linux PHY, MediaTek, ARM, and kernel lists
-  were included. Sadhasivam supplied the explicit review. [Submission
-  headers](https://lists.openwall.net/linux-kernel/2026/07/11/414) ·
-  [Review reply](https://lists.openwall.net/linux-kernel/2026/09/26/758)
-- **4.3 Record:** The `Link` resolves to the patch submission. The
-  author describes complete loss of USB 2.0 operation. I found no
-  separate earlier report in the targeted archive search. The affected-
-  user count is unknown.
-- **4.4 Record:** The application reply identifies the patch as `1/1`,
-  consistent with the single revision and the standalone diff.
-  [Maintainer reply](https://lists.openwall.net/linux-
-  kernel/2026/10/03/484)
-- **4.5 Record:** The stable archive returned “No results found” for
-  `xsphy AND DTM0`. No stable-specific technical objection or nomination
-  surfaced in the searches performed.
+- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. `b4
+  dig -a` printed a duplicate v1 result. Reading the thread and
+  searching the subject resolved that duplication to one `[PATCH]`
+  submission and one tip-bot application notice. I found no later
+  revision, objection, or reviewer nomination in that record. [Original
+  thread](https://lore.kernel.org/all/20260923212731.19599-1-
+  azpijr@gmail.com/)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included Dave Hansen,
+  Thomas Gleixner, Ingo Molnar, Borislav Petkov, `x86@kernel.org`,
+  Andrew Morton, and LKML. Hansen’s sign-off and committer identity are
+  verified. The thread contains no separate `Reviewed-by` or `Tested-by`
+  reply. [Application notice](https://lore.kernel.org/all/179027786597.2
+  819794.11702575723414712469.tip-bot2@tip-bot2/)
+- **4.3 Record:** The submission is the author’s first-hand sparse
+  report. Searching the diagnostic found the submission and bot notice.
+  The number of other affected users is unverified.
+- **4.4 Record:** The original was a single, unnumbered patch. The
+  author and subject searches found no companion patch needed for the
+  fix.
+- **4.5 Record:** Stable-list searches for the subject and diagnostic
+  found no matching discussion. The verdict rests on the local build
+  results.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `u2_phy_instance_init()` is the only function
-  modified.
-- **5.2 Record:** Its sole caller in XS-PHY is `mtk_phy_init()`, through
-  the `PHY_TYPE_USB2` case after `clk_prepare_enable()` succeeds. The
-  generic PHY core invokes the driver's `.init` callback with the PHY
-  mutex held when `init_count` is zero. [Driver
-  dispatch](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
-  xsphy.c:380) · [PHY core](/home/sasha/linux-cve/drivers/phy/phy-
-  core.c:225)
-- **5.3 Record:** The changed function calls `mtk_phy_clear_bits()` for
-  DTM0 and ACR6, then `mtk_phy_set_bits()` for ACR0. Both helpers use
-  `readl()` and `writel()`. The new operation needs no allocation,
-  delay, or additional lock. [I/O helpers](/home/sasha/linux-
-  cve/drivers/phy/mediatek/phy-mtk-io.h:14)
-- **5.4 Record:** A concrete local path is `xhci_mtk_probe()` →
-  `usb_add_hcd()` → `usb_phy_roothub_init()` → `phy_init()` →
-  `mtk_phy_init()` → `u2_phy_instance_init()`. The Banana Pi BPI-R4 Pro
-  device tree enables the controller and assigns its rear USB port this
-  USB 2.0 XS-PHY. That verifies reachability. A cold-boot failure on
-  that board was not established. [Board wiring](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi:498)
-  · [Host controller](/home/sasha/linux-cve/drivers/usb/host/xhci-
-  mtk.c:639) · [USB core](/home/sasha/linux-
-  cve/drivers/usb/core/hcd.c:2815) · [Root-hub PHY
-  initialization](/home/sasha/linux-cve/drivers/usb/core/phy.c:150)
-- **5.5 Record:** The sibling MediaTek T-PHY driver defines the same six
-  bit positions at common-bank offset `0x068` and clears them during USB
-  2.0 initialization. Its initialization sequence also handles other
-  T-PHY-specific fields. [Bit definitions](/home/sasha/linux-
-  cve/drivers/phy/mediatek/phy-mtk-tphy.c:92) · [T-PHY
-  initialization](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
-  tphy.c:821)
+- **5.1 Record:** `pgd_clear()` is the only modified macro. No function
+  body changes.
+- **5.2 Record:** The x86 and generic MM sources contain statement uses
+  in `pgd_clear_bad()`, `free_p4d_range()`, `pgd_clear_tests()`,
+  `pgd_populate_tests()`, `destroy_args()`, `kasan_free_p4d()`,
+  `kasan_remove_zero_shadow()`, `clear_pgds()`, and `mop_up_one_pmd()`.
+  The last is used by preallocated-PMD cleanup, whose loop counts are
+  zero on the affected non-PAE configuration. [Reported
+  caller](/home/sasha/linux-cve/mm/pgtable-generic.c:30) · [Teardown
+  caller](/home/sasha/linux-cve/mm/memory.c:282)
+- **5.3 Record:** `native_pgd_clear()` returns `void` and calls
+  `native_set_pgd(pgd, native_make_pgd(0))`. The setter performs the
+  page-table write. [Native implementation](/home/sasha/linux-
+  cve/arch/x86/include/asm/pgtable_64.h:158)
+- **5.4 Record:** Ordinary process exit can reach the macro. On the last
+  `mm` reference, `mmput()` leads through `__mmput()`, `exit_mmap()`,
+  `free_pgtables()`, `free_pgd_range()`, and `free_p4d_range()`. The
+  verified failure occurs during source checking, before any process
+  executes that path. [Last-reference handling](/home/sasha/linux-
+  cve/kernel/fork.c:1212) · [Page-table teardown](/home/sasha/linux-
+  cve/mm/mmap.c:1327)
+- **5.5 Record:** The paravirtual `pgd_clear()` already uses a guarded
+  `do/while` statement. The compile-time folded implementation is an
+  empty `void` function. Nearby native `p4d_clear()`, `pud_clear()`, and
+  `pmd_clear()` definitions directly invoke their helpers. [Paravirtual
+  definition](/home/sasha/linux-cve/arch/x86/include/asm/paravirt.h:447)
+  · [Folded definition](/home/sasha/linux-cve/include/asm-
+  generic/pgtable-nop4d.h:24)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** Local `HEAD` is `1a0388846138e`, tagged exactly
-  `v7.3.6`. The driver still contains the initializer that omits DTM0.
-  The candidate is not an ancestor of `HEAD`.
-- **6.2 Record:** Clean apply. The target file and upstream parent have
-  the identical blob `cc1d66954212a`. `git apply --check` succeeded.
-  Applying the diff to a temporary copy produced the exact upstream
-  result, `b29220bc55928`.
-- **6.3 Record:** The local file history and register-access search
-  found no equivalent DTM0 reset in XS-PHY. The nearby DTM1 accesses
-  control different fields. [Local register definitions and
-  initialization](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
-  xsphy.c:65)
+- **6.1 Record:** `HEAD` is exactly `v7.3.6`, commit `1a0388846138e`.
+  The offending expression is present at line 69. The tested x86-64
+  configuration has `CONFIG_PGTABLE_LEVELS=5` with `CONFIG_PARAVIRT_XXL`
+  disabled.
+- **6.2 Record:** `git apply --check` passed. The original patch also
+  applied to an isolated copy of the local header and passed the
+  targeted build without adjustment.
+- **6.3 Record:** The local header retains the original expression, the
+  path-limited history search found no equivalent fix, and the unpatched
+  target reproduced the diagnostic.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** by scope. This is the MediaTek XS-PHY
-  driver. Its Kconfig entry explicitly supports USB 2.0 ports and
-  selects the generic PHY framework. [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/phy/mediatek/Kconfig:52)
-- **7.2 Record:** The latest 20 local MediaTek PHY history entries show
-  active development, including HDMI PHY fixes. The XS-PHY file itself
-  has eight local history entries extending back to its introduction.
+- **7.1 Record:** **CORE**, within x86 memory management. The macro
+  participates in address-space teardown. The diagnostic affects builds
+  selecting the native, unfolded definition.
+- **7.2 Record:** The latest 20 local `arch/x86/mm` commits show active
+  maintenance, including ASID allocation, page attributes, and page-
+  table freeing. Blame dates this particular expression to 2018.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems using
-  `CONFIG_PHY_MTK_XSPHY` with a USB 2.0 port whose force bits are set at
-  initialization.
-- **8.2 Record:** The reported trigger is PHY initialization after full
-  power-off during boot. The traced path runs at controller probe. How
-  commonly firmware leaves the bits set is unknown. No unprivileged
-  trigger was established.
-- **8.3 Record:** **HIGH for the affected port.** The reported
-  consequence is loss of USB 2.0 functionality. The report provides no
-  evidence of a kernel crash, corruption, or security impact. [Author’s
-  report](https://lists.openwall.net/linux-kernel/2026/07/11/414)
-- **8.4 Record:** **High benefit on affected hardware, low regression
-  risk.** Restoring a nonfunctional port warrants one masked write in
-  its initialization path. The main uncertainty is physical behavior
-  across XS-PHY variants, since the write applies to every USB 2.0
-  instance.
+- **8.1 Record:** The affected population is developers and build
+  systems checking the relevant x86 configuration with sparse.
+- **8.2 Record:** Checking a translation unit containing the expanded
+  macro triggers the diagnostic regardless of the build host’s runtime
+  paging mode. With `CF=-Wsparse-error`, that diagnostic stops the
+  tested Kbuild target. An unprivileged process can reach ordinary page-
+  table teardown, but the build diagnostic has no userspace runtime
+  trigger.
+- **8.3 Record:** **MEDIUM for strict sparse builds.** The target fails
+  deterministically. Default sparse checking reports the error and exits
+  successfully. No kernel crash, corruption, or security impact was
+  established.
+- **8.4 Record:** The benefit is narrow and demonstrated. The change
+  restores the strict checker build at very low regression risk. The
+  full 11,416-byte GCC object for `mm/pgtable-generic.c` matched before
+  and after.
 
 ### Phase 9 — Stable decision
 
-- **9.1 Record:** Evidence for backporting includes a reported hardware
-  failure, the exact pre-fix source in v7.3.6, matching register
-  definitions in a sibling driver, PHY review, a clean apply, and
-  successful software tests. The outstanding evidence gap is physical
-  cold-boot validation and its coverage across boards.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7).
+- **9.1 Record:** Evidence for backporting is the reproduced strict-
+  build failure, clean application, independent before-and-after test,
+  statement-only callers, and identical generated object. The limiting
+  factor is that ordinary GCC compilation already succeeds. Broader
+  deployment impact is unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. The
+  local rules explicitly include build errors. [Stable kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:10)
 
-| Criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS** for the register operation.
-Reviewed, arm64 compile-tested, and exercised against simulated
-registers. Physical recovery remains unverified. |
-| 2. Fixes a real user-visible bug | **PASS**. The author reports that
-USB 2.0 fails following the specified power-off condition. |
-| 3. Important issue | **PASS**. Complete loss of port functionality is
-significant for affected users. |
-| 4. Small and contained | **PASS**. One driver, 13 added lines, one new
-register operation. |
-| 5. No new feature or API | **PASS**. The change corrects
-initialization of an existing USB 2.0 PHY. |
-| 6. Applies to this tree | **PASS**. Exact preimage, clean application,
-matching postimage, successful arm64 object build. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Before-and-after Kbuild and
+sparse tests |
+| Fixes a real bug affecting users | PASS | Reproduced error in a
+documented kernel checking workflow |
+| Important issue | PASS | Strict sparse checking stops the build target
+|
+| Small and contained | PASS | One macro, +5/−1 |
+| No new feature or API | PASS | Existing statement callers and clear
+semantics preserved |
+| Applies to the local tree | PASS | Dry-run, actual application, and
+targeted build succeeded |
 
-- **9.3 Record:** The applicable category is a hardware initialization
-  workaround for an existing driver.
-- **9.4 Record:** Apply the upstream commit verbatim to this checkout.
-  There is no prerequisite or adaptation to carry with it.
+- **9.3 Record:** The **build-fix exception** applies. Kbuild documents
+  both `C=2` and `CF` for running and configuring sparse. [Kernel sparse
+  documentation](/home/sasha/linux-cve/Documentation/dev-
+  tools/sparse.rst:74)
+- **9.4 Record:** The demonstrated build benefit and low regression risk
+  justify backporting this commit to Linux 7.3.6.
 
 ### Verification
 
-| Phase | Actions performed and results |
+| Phase | Verification performed and result |
 |---|---|
-| 1 | Checked the Makefile and exact `HEAD` tag. Located the candidate
-with a path-limited subject search on `origin/master` and read its
-complete Git message and trailers. The local `master` lookup returned no
-match. |
-| 2 | Inspected both diff hunks, `--numstat`, the register-bank layout,
-and both I/O helpers. `git show --check` passed. |
-| 3 | Blamed the definition and initializer ranges, read the original
-initializer, and checked ancestry against v4.17, v4.18-rc1, v4.18, and
-`HEAD`. Ran path-limited file, function-name, and author histories.
-Inspected the later repeater commit and both maintainer entries. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read the three-
-message mbox. Direct web access to lore failed, so I cross-checked
-archived copies and queried the public-inbox mail endpoint. The author
-search returned the thread. The earlier-report and stable searches
-returned explicit empty results. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace the callback, reference clock, root-hub and MTU3
-consumers, board wiring, and sibling T-PHY masks. Verified the BPI-R4
-Pro device-tree include through its `4e` and `8x` variants. |
-| 6 | Compared Git blobs, checked ancestry, ran `git apply --check`, and
-hashed the patched temporary copy. Cross-compiled `phy-mtk-xsphy.o` with
-`CONFIG_PHY_MTK_XSPHY=y`. Two preliminary builds of the temporary source
-subset lacked kernel build inputs. After restoring those inputs from
-`HEAD`, the build succeeded and produced an AArch64 object containing
-`mtk_phy_init`. |
-| 7 | Read Kconfig, the driver Makefile, `MAINTAINERS`, the last 20
-MediaTek PHY history entries, and the complete eight-entry local XS-PHY
-file history. |
-| 8 | Ran the original and patched initializers with their actual bit
-helpers against simulated MMIO. Each passed 256 cases covering all 64
-combinations of the six force bits against four background patterns.
-Compared the full simulated register bank. The baseline retained the
-overrides, and the patched initializer cleared exactly the six targeted
-bits while preserving the existing ACR operations. |
-| 9 | Read the checkout’s stable rules and verified upstream ancestry.
-**Unverified:** physical cold-boot recovery, the exact affected board
-population, and failure frequency. The recommendation relies on the
-author’s documented failure, local applicability, and verified scope of
-the fix. |
+| 1 | Located the non-merge commit by path and subject. `git show`
+confirmed the message, authorship, diagnostic, and complete trailers. |
+| 2 | Inspected `git show --numstat --patch`, the macro guards, and the
+native helper. Confirmed one hunk and the same conditional clear
+operation. |
+| 3 | Used line-limited blame, parent diffs, path-limited history and
+author searches, release-boundary ancestry checks, and `MAINTAINERS`.
+Distinguished the introducing commit from the later spelling change. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Direct browser fetches failed, so
+I retrieved the lore thread mbox and archive search responses directly.
+The stable subject search returned “No results found.” |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and function-body
+inspection verified the callers, callees, folded alternatives, and last-
+reference teardown chain. |
+| 6 | Checked the exact Git tag, Makefile version, configuration, local
+source, candidate-parent diff, and clean application. The reviewed files
+matched `HEAD` after testing. |
+| 7 | Read the local x86 maintainer entries and the last 20 path-limited
+`arch/x86/mm` commits. |
+| 8 | Ran GCC, default sparse, and strict sparse directly and through
+the actual Kbuild target. Used Debian’s checksum-verified `0.6.5~rc1-2`
+sparse package. A separate minimal GCC/Clang test also diagnosed the
+mixed operands under `-Wpedantic -Werror`. |
+| 9 | Checked the results against the local stable rules. Testing
+covered the affected translation unit. A full kernel build, boot test,
+and distribution adoption of strict sparse checking were unverified. |
+
+The sandbox and the first scratch patch attempt encountered exhausted
+`/tmp` inodes. The comparison was rerun successfully using workspace
+temporary storage. All commands finished and the temporary build
+directories were removed.
 
 **YES**
 
- drivers/phy/mediatek/phy-mtk-xsphy.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ arch/x86/include/asm/pgtable.h | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/phy/mediatek/phy-mtk-xsphy.c b/drivers/phy/mediatek/phy-mtk-xsphy.c
-index cc1d66954212a..b29220bc55928 100644
---- a/drivers/phy/mediatek/phy-mtk-xsphy.c
-+++ b/drivers/phy/mediatek/phy-mtk-xsphy.c
-@@ -62,6 +62,14 @@
- #define P2A6_RG_BC11_SW_EN	BIT(23)
- #define P2A6_RG_OTG_VBUSCMP_EN	BIT(20)
+diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
+index d551120a7c889..c79554dac5f75 100644
+--- a/arch/x86/include/asm/pgtable.h
++++ b/arch/x86/include/asm/pgtable.h
+@@ -66,7 +66,11 @@ extern pmdval_t early_pmd_flags;
  
-+#define XSP_U2PHYDTM0		((SSUSB_SIFSLV_U2PHY_COM) + 0x068)
-+#define P2D_FORCE_DATAIN	BIT(23)
-+#define P2D_FORCE_DM_PULLDOWN	BIT(21)
-+#define P2D_FORCE_DP_PULLDOWN	BIT(20)
-+#define P2D_FORCE_XCVRSEL	BIT(19)
-+#define P2D_FORCE_SUSPENDM	BIT(18)
-+#define P2D_FORCE_TERMSEL	BIT(17)
-+
- #define XSP_U2PHYDTM1		((SSUSB_SIFSLV_U2PHY_COM) + 0x06C)
- #define P2D_FORCE_IDDIG		BIT(9)
- #define P2D_RG_VBUSVALID	BIT(5)
-@@ -181,6 +189,11 @@ static void u2_phy_instance_init(struct mtk_xsphy *xsphy,
- {
- 	void __iomem *pbase = inst->port_base;
+ #ifndef __PAGETABLE_P4D_FOLDED
+ #define set_pgd(pgdp, pgd)		native_set_pgd(pgdp, pgd)
+-#define pgd_clear(pgd)			(pgtable_l5_enabled() ? native_pgd_clear(pgd) : 0)
++#define pgd_clear(pgdp)			\
++do {					\
++	if (pgtable_l5_enabled())	\
++		native_pgd_clear(pgdp);	\
++} while (0)
+ #endif
  
-+	mtk_phy_clear_bits(pbase + XSP_U2PHYDTM0,
-+			   P2D_FORCE_DATAIN | P2D_FORCE_DM_PULLDOWN |
-+			   P2D_FORCE_DP_PULLDOWN | P2D_FORCE_XCVRSEL |
-+			   P2D_FORCE_SUSPENDM | P2D_FORCE_TERMSEL);
-+
- 	/* DP/DM BC1.1 path Disable */
- 	mtk_phy_clear_bits(pbase + XSP_USBPHYACR6, P2A6_RG_BC11_SW_EN);
- 
+ #ifndef set_p4d
 -- 
 2.53.0
 
