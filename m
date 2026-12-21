@@ -1,70 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841975;
-	b=KQbJXaidYk08MxVn+lMJ6gDPQoBDCsEnGGMmiDkfRk1+46zdLXYtvx2f5xZbegdJCn67
-	 4Q5mBmlVLMHEHNXwmMnMjO7MRNhrjflZ36OoSB+tFzRPRQWNe4reMqhJxo6bqkPo03r1N
-	 0X1OFkn2u8CtEYi37Q6LRnSrVlyDMJtSWE72oVYO5S68lwtk8u19xvwG5E9g745M6Ev/n
-	 wCe1Dm4RboqMwYJh1GDx04Gf4HyDf8boSySKQKYQE9PF7acHtgr06CZTixiaYK8pEzp2v
-	 qQ3QEt6+b3dgtcMofkek72ECuEGWX8r8fGSJgnXL5VOobt2z86J1gvD37ymbJBrScxw==
+	t=1797842158;
+	b=NSOizo1MfLveQ1ZgreRTEGKuzO8YUIM28iET+vp5Cep5tCn+OSHGcbNd5mr3CY0myzUi
+	 485/olUE3YqKsyoTADkxAsWC84w4GeHa56qVcCQoauCqgtViMWXQgaKVK4A+zIohBUcXK
+	 KU8CLvTUVypdbZ/3YKgi0xBwLv07X3LqyML+r2oHMH9ted9Ikpr3IAgoywhzZav0//js0
+	 yNTXzGfXc5rkAehTpqr4uIQa5Ak3wJn9qggXq5pXxlEENaiq6VncBbwoDKfQYewWnb/5k
+	 VCmWnaI7Emyro0+6C1i9KdKcDypK280qhKIyEO0EfakUXTOJ4eII/SdsAIed+3zO/hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841975;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zmyhs6vX8DynjL/61nwugo/888PF2vDFNlUmmB3nWkA=;
-	b=VAmfjqSJgcCOvURmWg0jALiW6Cys3pSfhazuIXO3BByZx58Elq46Pt2LuG6yjNvvu3NI
-	 gFyRAXmU6p/2O7V96b3oXHCWg5+ad6JCCZoCKM0XbziDvnb9kxk2OMl4hhfpZhEEUNFLs
-	 IB2/5UNAGa82wmltSjPWiVPKuLZliB6xqQEldwi2KWzCxRXYIoruFNQdmw4gZsX3jspEx
-	 vI5ALLoI6pjmTd4BsiiOdZHQ9wRtPfhhA/MqpX9Azg/8ZYX/zXudyTZTcGS2Dqt8ETpFU
-	 hVcNwhWv0pdHe/yCz3l+SluYjFrvv+vmKsBak5PEYJJIUkN23lCXkk3Wbv9N7GToiGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842158;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=veOr8eSS2GHraQp+8UV1uTT0auIu6x9lrnYOJnoSkhg=;
+	b=H5qp4qPFdnm2EAv9+8T/xqAH1jjUs5SFojuMteXGeqMQpnLHCPfsABlIvANNYMxp2Gk3
+	 xS7xdWNi0Y0PG3dw6rHiu0Yr4NZO5+olE8ycereubJcYqO5ykIrBmVTJsLmTi0oi6UiZu
+	 +vbrm4iBxi0LRAC8QbtG8cXxKRFiKXi+Dn1kcN3ESeyqGdjMzD/k7oAi5UwU3LQg+sbLV
+	 M2kR/GftPAeg9NAeIRbkLbvKm9V8PWGisbW0D/W5+eqhZ1er3QQAREQwXPNpzwrLc9gK7
+	 mhfphKnmcX44SM6pXmG+QqpT9yK/LYYyMXAtU4G8ikqJLI8NIE1V4kQJGJ3cCV2If6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTKxOkHg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F7A3606A31A;
-	Mon, 21 Dec 2026 08:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F7A3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 1af6e89cfd1911f19a56ed5b684f684d-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:5935f563-0a5a-4a42-805f-267e4da1bbc5,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:076f230aa05da0647f0e9ab02fa77646,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 1af6e89cfd1911f19a56ed5b684f684d-20261221
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 2009589886; Mon, 21 Dec 2026 16:32:49 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v12 4/6] ntfs: serialize the mmap write fault initialized size update
-Date: Mon, 21 Dec 2026 16:32:41 +0800
-Message-Id: <20261221083243.603671-5-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261221083243.603671-1-zenghongling@kylinos.cn>
-References: <20261221083243.603671-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FCD9606A33E;
+	Mon, 21 Dec 2026 08:35:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTKxOkHg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A6251F000DA;
+	Mon, 21 Dec 2026 08:35:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797842158;
+	bh=veOr8eSS2GHraQp+8UV1uTT0auIu6x9lrnYOJnoSkhg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JTKxOkHg5JWIwelEoBVn4dd+ankZL/F/zDCxK2j09JVZ+Cv7PguEad0YNqZOyS+kL
+	 U+/PphVCha6WJV/j9Jy2vLb3ZWzykEGznnKPfhjj3/HAYh5jFw2GJWdPvlMH18aSgm
+	 wZsbpeDMHsPn/ckTRRVBCo1+dMp/vYj7CEAO5FKjwuFN94OX5//VMuZU7G69kkRuNy
+	 9/LnpxqNYASj81yn/HvOl2aXj+yqIAM/RVZAaoldtLvJKUbhsTVSqLc7PsnWr0VrxP
+	 UrgaUnn2HcJnjXrJgms9PcWNyrWvd7MGl5X6gzUUDWIIp8i9pC/yLNqhesrgc/m/St
+	 y/n/8723g21IQ==
+Subject: Re: [PATCH net 1/2] net: dsa: let a longer ageing time take effect
+From: netdev-bot+sashiko@kernel.org
+To: ms@dev.tdt.de
+Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, jiri@resnulli.us, f.fainelli@gmail.com, linusw@kernel.org,
+ vivien.didelot@gmail.com, john@phrozen.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Mon, 21 Dec 2026 08:35:56 +0000
+Message-ID: <179784215684.3147.13958373515770006068@kernel.org>
+In-Reply-To: <20261217-dsa-ageing-v1-1-d6f460b1b42f@dev.tdt.de>
+References: <20261217-dsa-ageing-v1-1-d6f460b1b42f@dev.tdt.de>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,88 +64,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The mmap write fault path checks whether the faulting range extends
-past ni->initialized_size with an unlocked read and then calls
-ntfs_attr_set_initialized_size(), which rewrites the field and the
-MFT record with its argument unconditionally. The call is made
-without the MFT record lock that every other caller of the function
-holds, and a buffered write or a second fault extending the
-initialized size between the read and the rewrite can make the
-rewrite shrink the field again, which exposes initialized data as
-uninitialized.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Take the snapshot under size_lock, and hold the MFT record lock across
-the check and the update, so the decision is made on the value that is
-current for the record and the field can no longer regress through the
-fault path.  A fault holds the mapping invalidate lock shared, which
-shrinking takes exclusively, so the field can only move forward here: a
-snapshot that already covers the fault can skip the record lock, which is
-the steady state once ntfs_file_mmap_prepare() has extended the
-initialized size.  Skipping is the only use of that outer snapshot, since
-the update itself is decided again under the record lock.
+Low priority / nit picks for your consideration:
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
----
- fs/ntfs/attrib.c |  1 +
- fs/ntfs/iomap.c  | 27 +++++++++++++++++++++++----
- 2 files changed, 24 insertions(+), 4 deletions(-)
+- [Low] The driver-impact paragraph of the commit message is incomplete.
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index d0318d67b2a0..b5a0f4114ab7 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -2431,6 +2431,7 @@ int ntfs_attr_set(struct ntfs_inode *ni, s64 ofs, s64 cnt, const u8 val)
- 	return ret;
- }
- 
-+/* The caller must hold the base inode's mft record lock. */
- int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
- {
- 	struct ntfs_attr_search_ctx *ctx;
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 3b89f0ba87f9..0afebcb2c54a 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -694,10 +694,29 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 			return err;
- 	}
- 
--	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
--	    iomap->offset + iomap->length > ni->initialized_size) {
--		err = ntfs_attr_set_initialized_size(ni,
--				iomap->offset + iomap->length);
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
-+		loff_t end = iomap->offset + iomap->length;
-+		loff_t initialized_size;
-+
-+		/*
-+		 * A fault holds the invalidate lock shared, which shrinking
-+		 * takes exclusively, so the field can only move forward: a
-+		 * snapshot covering the fault needs no update.  Decide under
-+		 * mrec_lock, as the store is unconditional.
-+		 */
-+		read_lock_irqsave(&ni->size_lock, irqflags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, irqflags);
-+
-+		if (end > initialized_size) {
-+			mutex_lock(&mrec_ni->mrec_lock);
-+			read_lock_irqsave(&ni->size_lock, irqflags);
-+			initialized_size = ni->initialized_size;
-+			read_unlock_irqrestore(&ni->size_lock, irqflags);
-+			if (end > initialized_size)
-+				err = ntfs_attr_set_initialized_size(ni, end);
-+			mutex_unlock(&mrec_ni->mrec_lock);
-+		}
- 	}
- 
- 	return err;
+--
+
+net: dsa: let a longer ageing time take effect
+
+This patch makes dsa_port_ageing_time() store the new ageing time in
+dp->ageing_time before it sends DSA_NOTIFIER_AGEING_TIME, and restores the
+old value if the notifier fails. dsa_switch_fastest_ageing_time() then sees
+the new value of the port being changed, so a raised ageing time takes
+effect right away.
+
+> Drivers get raised ageing times right away again. sja1105 reloads its
+> static config on every change of the ageing time, so it reloads again
+> when a topology change ends. ksz9477 refuses ageing times above 1785 s,
+> so a raise beyond that is now logged as an error, where the shorter time
+> used to stay in place silently.
+
+[Severity: Low]
+Is this list of driver effects complete?
+
+Several drivers leave ds->ageing_time_max unset. For them, the core range
+check in dsa_switch_ageing_time() is skipped:
+
+net/dsa/switch.c:dsa_switch_ageing_time() {
+    ...
+	if (ds->ageing_time_max && ageing_time > ds->ageing_time_max)
+		return -ERANGE;
+    ...
+}
+
+With this patch, the port's old value no longer masks a raised value. The
+raised value now goes straight to each driver's own handling.
+
+For sja1105, sja1105_set_ageing_time() has no range check before it writes
+the value into the 15-bit MAXAGE field:
+
+drivers/net/dsa/sja1105/sja1105_main.c:sja1105_set_ageing_time() {
+    ...
+	maxage = SJA1105_AGEING_TIME_MS(ageing_time);
+    ...
+}
+
+SJA1105_AGEING_TIME_MS() divides by 10, so the field holds at most
+327.67 s. Take a raise above that, for example to 600 s. Before this patch,
+the old value of the port clamped it. Now it reaches the driver directly.
+
+Wouldn't __pack() then trigger its "Cannot store 0x%llx inside bits
+%zu-%zu - will truncate" WARN and program a truncated MAXAGE?
+
+The root cause predates this patch: a first bridge join with a large
+ageing time can already hit it. But this patch makes an ordinary raise
+trigger it too.
+
+Two more drivers have their own -EINVAL limits and now see raised values:
+
+  lan937x_set_ageing_time() rejects secs > 7 * MAX_TIMER_VAL. For values
+  that are not whole seconds, secs is in ms, so the limit is about 7340 s.
+
+  a5psw_set_ageing_time() rejects msecs > max, where max comes from the
+  clock rate and is days at typical rates.
+
+These limits are high, but a raise past them would now also be logged as
+an error.
+
+Since this is a stable-tagged fix that lists its driver impact, could the
+paragraph also cover these cases, in particular sja1105?
+
 -- 
-2.25.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-dsa-ageing-v1-0-d6f460b1b42f%40dev.tdt.de
