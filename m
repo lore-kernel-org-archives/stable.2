@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874821;
-	b=qpuNfJwC6lfitJsTq+XZU1ljMMpxHTQHH9CgeF+bpfuj4JCSDvqurG2S4Ycyw8hrGKQs
-	 0LCzktyByJcib34/GMV4qi+G34AP7xwauuZxSJGkVv862MQFS5pjZhbTd+WGTcXxsNMp5
-	 jciOOxqGHVL4wBTANAMj2OBx4/I5pgrZq3qaaAJZtSmqoZ/3nd1vAvty2dJFMKAraNV2j
-	 Q4a9JS2WytbXNSg8/g8x8DtvUpHfuQSwMOuNPk1bCKE+Z2JvhwB6BI86Am4TZlnIxPXa2
-	 1Sp4pp0b0t80HpcZ1u33JbPA4A6pK8eOfOAuXbe45IsJ3oJu7Uc6Ug/lvxXqwRUumig==
+	t=1797874817;
+	b=kIUBA2BJLhbnp7RnweDurVoN8AsDllt3iQc/I8BnHgu0ASgXxEmvTI4ET0dS3Rf7EzOh
+	 Msy2D197fTjTxIbzEw+RBWZV61NoYdSKmw7TMgRrNukF2e+TBVtwQoz7XEvjp8gua39Bb
+	 DUrni0RPx49qsuhJ3vX6La//r91UMj1f5LF3mNOyyrN0PwKRFgIsAMNAmVyvSfZqmPknj
+	 ZyPHvOxgQTh5Y13yX6TwioUWDw97A/sVVnPolVkMXa1NaBnZ8LbS1WYqWU9DXi+RKyzj0
+	 kPVl+1rSLnkAyr1eEw4VsTONaIIWNB3BXtwKMIcTOLV1WUgD+zyi9ENsAAmMt/cgfbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874817;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=rpM+8cbj8gCPoTKWzW/RyGi0tDRgP+1xa8gsYRHlSxE=;
-	b=l8JUMWviVZ31Y3oLhzHhMAdVr+8YnnCX+UT0+N6KhGsmKnlqFk4smGql87Uyp0I3xkzx
-	 tmkcVp0SOWO3fxVX4ysWLUKnYaX/kshRVhCHp03jORpCiFweonIfuZuj53UzzCFwJ2j1A
-	 fmwmSj/ZgB26KRrzpQxzaR0RE0ZEjZdqlAmBExH5h7jw/8HvSo14dXlpEIEjw4vTwXoFR
-	 W5hqi9CIlydPHbHSD9zZGlT7WMI4Qzg8SKNUPQIg2cp9knQmLDfzctC4zp/EUYQunGmro
-	 YBJ9lcTB8lPm2xqRtNFFZl3MfQMBCwumG5oMKKwj0jxG7bmAFLPgLyKGv7HAVGnInQA==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=gvwwt2yAnnqBhzpTsoEG74D8a24Qlnbso/foCq6MG0Q=;
+	b=UZGZ71U+jGRNyj7vRlPecfQDYZq2T6KdeLXanLbS9kFRNlZQoT0Gn+6iQp262IY2EgkI
+	 K8GxrWKY0iYTVfUFd71escuDg5r7PYQ6LmgnKm5c2vnot0ZdR+ZdB5dCtciALzWv/H2A5
+	 Z9k9Noho4RMuEqb6Yl6Pw3hIG1tW3pvtIf8rJ1bXkFQMug7wjJ+gGSpynh3bqvnk69FE5
+	 2jEfWZNnD1kYZAHM3UZorQi31Oz7hFTvuZE/IrkLSWms14Hy8RhCKAxsDOEUsBlquJQka
+	 vFDvn2Nt0wV2XjowISorrhJeGzuG1URqCN/6aU75y59jCzJsrXY2FZe4w5oMMnnxFHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gn3i2veH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWBk8aYV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C18614E72C;
-	Mon, 21 Dec 2026 17:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95086614E70B;
+	Mon, 21 Dec 2026 17:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gn3i2veH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17BFD1F000D9;
-	Mon, 21 Dec 2026 17:40:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWBk8aYV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 922041F000DA;
+	Mon, 21 Dec 2026 17:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874821;
-	bh=rpM+8cbj8gCPoTKWzW/RyGi0tDRgP+1xa8gsYRHlSxE=;
+	s=k20260515; t=1797874817;
+	bh=gvwwt2yAnnqBhzpTsoEG74D8a24Qlnbso/foCq6MG0Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gn3i2veHSdXBcaz6ID1exz9V8XNmpcDPT5OlaYQ7ez5Jbs2AboxzLxrr8gjO4D4pg
-	 iu2niTSirN/pWVU7F+bkPIp7h1C8KBeB6V7XtfR6MWLO25M0ScfbQ1jf8TWp77CvWm
-	 PD8oz7R5QxTSlV193rYrWIxbN6GP2dE1aDFn4qcwzZtY8duvbMog/9W8tBSNFSKgtv
-	 VQa94QbTJhQsU69R0eILV7bCUTwFp9ry4VYB/vPy7TPGK6bWlXVf7t1RmnDytGgYOm
-	 UuDqDFfMdzlml0FvpLqTAoPu7sTPjX6H2LOPrkk49gmClKABMneki67+wMGAEc7ZPX
-	 FlSlSCuXSqtIg==
+	b=dWBk8aYVeggPkGuU0urdeCC5AS+g6rDGGjI1LGW0kHLOal+wH6EiOtvP2H2Qq0GFW
+	 GIoIair6sRnK6xy9eO0Al1Bqqth481Sxc97xjJ/Ebbe5sM3MSvLZSWNPOhMrwwlI9z
+	 9Gdz0hmkHSxMM9Pu5I5i8zGT+AaOw91+nWfsPixpc1WbSf5kzmKkhWSWmi4zvboY5y
+	 MhBzBoZXr8YPosBMg/uyDhYbjxi5jX/xnTIq5C2KxMislY7vly6auDAtRr/z0+sz1r
+	 dhCgecYhKY+miR0CnUXaSVJqav363U97hbJFVFqYQC4uIrJf4DVTM3mVJ7UoLglwIh
+	 bkild2yxhgTwQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+Cc: Vladimir Murzin <vladimir.murzin@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Marc Zyngier <maz@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	richard@nod.at,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	tglx@linutronix.de,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] um: fix futex implementation
-Date: Mon, 21 Dec 2026 12:03:14 -0500
-Message-ID: <20261221171316.1184659-879-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] irqchip/gic-v3: Ensure change to DS is visible
+Date: Mon, 21 Dec 2026 12:03:12 -0500
+Message-ID: <20261221171316.1184659-877-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,521 +67,231 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Vladimir Murzin <vladimir.murzin@arm.com>
 
-[ Upstream commit 4099191a6724e1c7a2e3ea0c9e9718b1c7face4e ]
+[ Upstream commit 254772534e40060abe5321093400947e03b13d54 ]
 
-The futex operations are both now wrong, neither have proper
-atomic semantics, which are needed for SMP. Even if we don't
-have SMP across threads of a process yet, multiple processes
-can use futexes to synchronize.
+Sashiko reported missing GIC synchronization when the
+FLAGS_WORKAROUND_INSECURE path modifies DS. Specifically, an immediate
+read of the DS state after the write might not observe the effect of
+that write, which can lead to misreporting the DS state.
 
-Also remove the documentation that's duplicated (and wrong,
-as this implementation never returns -EAGAIN).
+Updates to the DS bit are tracked by RWP, so poll it after the write
+before proceeding to read back the DS state.
 
-Acked-By: Anton Ivanov <anton.ivanov@cambridgegreys.com>
-Link: https://patch.msgid.link/20260723113137.9f16fc4d0c83.I76c3b1c4de6591fa277db8da39e5a24a62361694@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Reviewed-by: Marc Zyngier <maz@kernel.org>
+Link: https://patch.msgid.link/20260930161123.46368-1-vladimir.murzin@arm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport the atomicity fix to the checked-out v7.3.6 tree
-(`1a0388846138e`).** Its UML implementation can lose an update to a
-shared futex word or tell the futex core that a failed compare-and-
-exchange succeeded. Both results matter to guest applications. I
-verified a smaller equivalent backport that preserves the existing
-symbol exports and 32-bit mapping cleanup, applies cleanly, and builds
-for both i386 and x86-64 UML SMP.
+## Analysis of "irqchip/gic-v3: Ensure change to DS is visible" for the
+local tree (v7.3.6)
 
-### Phase 1 — Commit message
+### Phase 1: Commit message forensics
+- **1.1** Subsystem `irqchip/gic-v3`. The verb is "Ensure", a word that
+  usually marks a fix. The commit adds a missing write-completion (RWP)
+  poll after setting GICD_CTLR.DS. Record: [irqchip/gic-v3] [ensure]
+  [wait for RWP before reading back DS]
+- **1.2** Tags: SoB Vladimir Murzin (Arm); SoB Thomas Gleixner (tip
+  maintainer); Reviewed-by Marc Zyngier (GICv3 maintainer); Link to
+  patch.msgid.link/20260930161123.46368-1-vladimir.murzin@arm.com. There
+  is no Reported-by tag, but the body credits "Sashiko", the AI review
+  bot. No Fixes:, Tested-by or Cc: stable.
+- **1.3** The bug: in the FLAGS_WORKAROUND_INSECURE path, the code
+  writes DS=1 to GICD_CTLR and reads it straight back. The write may not
+  have taken effect yet, so the read can report DS=0 and the kernel
+  misreports the DS state. DS updates are tracked by GICD_CTLR.RWP. No
+  stack trace, no versions named.
+- **1.4** This is a real fix, a missing hardware synchronisation. It was
+  found by code review, not by a user hitting it.
 
-- **1.1 Record:** `um` is User-Mode Linux. The action is `fix`. Commit
-  `4099191a6724e` restores atomic semantics to two existing futex
-  helpers.
-- **1.2 Record:** The complete trailers are `Acked-By: Anton Ivanov
-  <anton.ivanov@cambridgegreys.com>`, `Signed-off-by: Johannes Berg
-  <johannes.berg@intel.com>`, and the `Link` to the [July 23 submission]
-  (https://patch.msgid.link/20260723113137.9f16fc4d0c83.I76c3b1c4de6591f
-  a277db8da39e5a24a62361694@changeid).
-- **1.3 Record:** Berg identifies concurrent access by separate UML
-  processes as the reason atomicity matters even though userspace
-  threads of one process have limited SMP support. He also notes that
-  the helpers’ comments incorrectly advertise `-EAGAIN`. The message
-  gives no affected version, crash trace, reproducer, or observed
-  application failure.
-- **1.4 Record:** This is an explicit synchronization fix. Removing the
-  duplicated comments is secondary.
+### Phase 2: Diff analysis
+- **2.1** One file, +2/-0: a forward declaration of
+  `gic_dist_wait_for_rwp()` and a single call in `gic_prio_init()`
+  (`__init`). Surgical.
+- **2.2** Before: `writel_relaxed(DS)`, then an immediate
+  `readl_relaxed(GICD_CTLR) & DS`. After: write, poll RWP until clear
+  (bounded to 1 s), then read.
+- **2.3** Category: synchronisation / hardware ordering. If the readback
+  is stale:
+  - `cpus_have_security_disabled = false`.
+  - Because `cpus_have_group0` is true on this path, `dist_prio_irq` is
+    set to `__gicv3_prio_to_ns(0xc0)` = 0xe0 (lines 224-226), even
+    though the distributor now runs with DS=1 and uses priorities
+    unshifted.
+  - With pseudo-NMI enabled, the unmasked PMR is `GICV3_PRIO_UNMASKED` =
+    0xe0. Interrupts at priority 0xe0 are then never below the PMR, so
+    all normal IRQs stay masked.
+  - That is exactly the "dead machine" that 773c05f417fa1 was written to
+    prevent.
+  - Secondary CPUs would also trip `WARN_ON(gic_dist_security_disabled()
+    != cpus_have_security_disabled)` at line 1174.
+- **2.4** Obviously correct. It matches the existing pattern in
+  `gic_dist_init()` (GICD_CTLR write followed by
+  `gic_dist_wait_for_rwp()`, lines 928-929 and 966-967). It runs once at
+  boot, only on rk3399 with DS=0 and Group0 available. Worst case is a 1
+  s poll timeout with a ratelimited error. Regression risk is
+  essentially nil.
 
-### Phase 2 — Diff
+### Phase 3: Git history
+- **3.1** Blame on lines 175-189: 4cb77793842a ("Fix rk3399 workaround
+  when secure interrupts are enabled", Feb 2025, Cc: stable). That
+  commit restructured code from 773c05f417fa1 ("Work around insecure GIC
+  integrations", v6.13-rc3, also stable-tagged).
+- **3.2** No Fixes: tag. The logical origin is 773c05f417fa1, and
+  `merge-base --is-ancestor` confirms it is in this tree.
+- **3.3** Recent file history (UBSAN shift fix, redistributor and
+  partition-node fixes) does not touch `gic_prio_init`. The patch is
+  standalone.
+- **3.4** The author (Arm) has no other commits to irq-gic-v3.c in
+  v7.3..origin/master. The reviewer is the GIC maintainer.
+- **3.5** No dependencies. `gic_dist_wait_for_rwp()` exists here (line
+  356). The patch applies cleanly (`git apply --check` passed on
+  v7.3.6).
 
-- **2.1 Record:** One file changes, `arch/um/kernel/skas/uaccess.c`,
-  with 51 insertions and 83 deletions. The two affected functions are
-  `arch_futex_atomic_op_inuser()` and `futex_atomic_cmpxchg_inatomic()`.
-  [Local implementation](/home/sasha/linux-
-  cve/arch/um/kernel/skas/uaccess.c:251)
-- **2.2 Record:** The first helper previously read the old value
-  separately, then used ordinary C stores or read-modify-write
-  operations for SET, ADD, OR, ANDN, and XOR. The candidate validates
-  the opcode before mapping, computes the new value, and retries
-  `try_cmpxchg()` until it succeeds. It returns the old value from the
-  successful attempt. Both helpers still return `-EFAULT` on a failed
-  mapping and restore preemption. In the second helper, the candidate
-  replaces the preliminary load and discarded exchange result with
-  `*uval = cmpxchg(...)`. It also removes both comments and both
-  `EXPORT_SYMBOL` declarations.
-- **2.3 Record:** The first defect breaks the atomic relationship
-  between the update and the value used for the wake comparison. The
-  second defect is subtler. The existing exchange instruction is atomic,
-  but the value reported to its caller comes from an earlier load. The
-  caller can therefore make the wrong success or retry decision. [Wake
-  comparison](/home/sasha/linux-cve/kernel/futex/waitwake.c:251) · [PI
-  retry decision](/home/sasha/linux-cve/kernel/futex/pi.c:549)
-- **2.4 Record:** The two atomic changes are sound. The upstream diff
-  also introduces a 32-bit cleanup mismatch. It stores the mapped
-  address in `p`, then passes the original user address `addr` to
-  `kunmap_atomic()`. In this tree, UML has neither `HIGHMEM` nor an
-  architecture unmap-flush hook, so its compiled unmap path ignores that
-  argument. The verified smaller form retains the mapped address for
-  cleanup, preserves both exports, and retains the existing error
-  ordering for invalid opcodes. [Unmap
-  implementation](/home/sasha/linux-cve/include/linux/highmem-
-  internal.h:238) · [Mapping contract](/home/sasha/linux-
-  cve/include/linux/highmem.h:165)
+### Phase 4: Mailing list
+- **4.1** `b4 dig -a` finds a single v1 (2026-09-30) and the tip-bot2
+  irq/drivers notice (2026-10-15). It landed upstream as 254772534e400,
+  in v7.4-rc1.
+- **4.2** Recipients were linux-arm-kernel, LKML, tglx and Radu Rendec.
+  Marc Zyngier replied "Ah, well spotted" and gave his Reviewed-by.
+- **4.3** No bug report. The source is the Sashiko review bot.
+- **4.4** Standalone patch, not part of a series.
+- **4.5** The thread has no stable nomination and no objections. A `lei`
+  subject search returned only unrelated hits, so I could not check the
+  stable list properly (marked unverified).
 
-### Phase 3 — Git history
+### Phase 5: Code semantics
+- **5.1** Modified function: `gic_prio_init()`.
+- **5.2** Its only caller is `gic_init_bases()` at line 2048, once at
+  boot, before `gic_dist_init()`. That ordering means no RWP wait
+  happens between the DS write and the readback.
+- **5.3** Callees: `gic_dist_security_disabled()` (GICD_CTLR read) and
+  `gic_do_wait_for_rwp()` (`readl_relaxed_poll_timeout_atomic`).
+- **5.4** Reachability: boot only, with
+  `of_machine_is_compatible("rockchip,rk3399")` (line 1867), firmware
+  leaving DS=0, and Group0 accessible. The fatal outcome additionally
+  needs pseudo-NMI (`irqchip.gicv3_pseudo_nmi=1`). No userspace trigger.
+- **5.5** Every other GICD_CTLR write in the driver is already followed
+  by an RWP wait. This one was the outlier.
 
-- **3.1 Record:** Blame attributes both faulty sequences to
-  `dd3035a21ba7c`, “um: add a UML specific futex implementation,” first
-  released in v5.14. The distinction that matters here is when cross-
-  process SMP became possible. `1e4ee5135d814` added UML SMP
-  infrastructure and `aa3e6faf620b1` enabled it on x86, first released
-  in v6.19. The implementation and the SMP enablement are both ancestors
-  of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
-  the introducing commit confirms that it replaced separate user
-  mappings with one mapping. The ordinary updates and the separate pre-
-  exchange load were already in that implementation.
-- **3.3 Record:** The target file’s subsequent history includes
-  `3297481d688a5` removing runtime cmpxchg detection, `a8e75902f4d7d`
-  editing futex documentation, and `8aae2da6104ab` changing string-copy
-  code. The faulty operations remain intact.
-- **3.4 Record:** Johannes Berg and Anton Ivanov are both listed UML
-  maintainers. Ivanov authored the original implementation and
-  acknowledged this fix. Berg’s UML history also includes
-  `68025adfc13e6`, which fixed `_nofault` accesses. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:28498)
-- **3.5 Record:** No prerequisite is missing. The local file is byte-
-  for-byte the upstream preimage, and both target builds resolved the
-  required atomic primitives. The separate NOMMU futex change
-  `282d0be41047f` concerns a different implementation.
+### Phase 6: Local tree
+- **6.1** The tree is v7.3.6 (`git describe`, Makefile 7.3.6). The buggy
+  code is present at lines 175-189 and has been since v6.13/v6.14.
+- **6.2** Clean apply verified.
+- **6.3** No equivalent fix is present (`git log v7.3..origin/master`
+  shows the fix only upstream).
 
-### Phase 4 — Mailing lists
+### Phase 7: Subsystem
+- **7.1** The arm64 GICv3 interrupt controller is an important driver.
+  The affected path is platform-specific (RK3399).
+- **7.2** Actively maintained; this function was touched for stable-
+  tagged rk3399 fixes in 2024-25.
 
-- **4.1 Record:** `b4 dig` matched the July 23 submission by patch ID.
-  Its revision search found RFC v1 and RFC v2 on July 21. V1 read
-  `oldval` through the user pointer. V2 corrected the read to use the
-  mapped pointer `p`. The RFC v2, final submission, and committed
-  histogram diff have the same patch ID. Ivanov acknowledged v2. I found
-  no NAK, later technical revision, or stable nomination in the
-  retrieved threads. [RFC v1](https://lore.kernel.org/linux-um/202607211
-  03647.6389fa1c77b9.I0fd77a631c19219f79fd88788fa334437becafe9@changeid/
-  ) · [RFC v2](https://lore.kernel.org/linux-
-  um/20260721084356.290579-2-johannes@sipsolutions.net/) · [Maintainer
-  reply](https://lore.kernel.org/linux-um/abb41c3f-1fb7-45dd-
-  bd54-bbd340e45885@cambridgegreys.com/)
-- **4.2 Record:** `b4 dig -w` and the saved message headers identify
-  `linux-um@lists.infradead.org`, Ivanov, and Berg. The acknowledgement
-  contains no test report.
-- **4.3 Record:** The commit link leads to the patch submission. Neither
-  it nor the recovered RFC threads contains a separate user report,
-  sanitizer finding, or affected-user count.
-- **4.4 Record:** The final submission is a standalone `[PATCH]`. The
-  contemporary NOMMU series had its own SMP futex patch for
-  configurations where this MMU implementation is not built. [UML list
-  archive](https://lore-kernel.gnuweeb.org/linux-um/?t=20260818040059)
-- **4.5 Record:** Direct lore stable searches returned HTTP 403. The
-  stable list’s Mail Archive mirror returned zero matches for both the
-  exact subject and `"UML" "futex implementation"`. No stable-specific
-  objection or request was verified.
+### Phase 8: Impact and risk
+- **8.1** Affects RK3399 boards (the 773c commit calls the SoC
+  "relatively popular").
+- **8.2** Trigger: every boot on affected RK3399 firmware, but it only
+  fails if the GIC-500 has not finished the DS write when the readback
+  happens. That timing is hardware-dependent and I could not verify it.
+  773c05f417fa1 was tested by Chen-Yu Tsai and worked, which suggests
+  the stale read is not common in practice.
+- **8.3** If it hits: with pseudo-NMI, priorities are mis-programmed and
+  IRQs stay masked, so the machine hangs (critical). Without pNMI, DS is
+  silently misreported and IRQ priority becomes 0xe0, still below the
+  default PMR of 0xf0, so the effect is low.
+- **8.4** Small benefit (makes a stable-tagged hardware workaround
+  robust); risk close to zero (2 lines, `__init`, platform-gated). The
+  trade favours backporting.
 
-### Phase 5 — Code semantics
+### Phase 9: Synthesis
+- **For:** obviously correct per the GICv3 architecture (RWP tracks DS
+  writes) and the driver's own pattern; reviewed by the GIC maintainer;
+  2 lines; applies cleanly; protects a workaround that itself went to
+  stable and whose failure mode is a dead machine; no dependencies.
+- **Against:** no user report (an AI review finding); the failure
+  depends on hardware timing; it only matters on RK3399 and is fatal
+  only with pseudo-NMI.
+- **Unresolved:** whether real RK3399 GIC-500 silicon ever returns a
+  stale DS on immediate readback.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS (missing architecturally required sync).
+  3. Important: PASS, conditionally (hang with pNMI on RK3399).
+  4. Small: PASS (+2).
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** none, though it is effectively a hardening of
+  a hardware workaround.
 
-- **5.1 Record:** The two functions identified in Phase 2 are the only
-  modified functions. UML declares both in its architecture futex
-  header. [UML declarations](/home/sasha/linux-
-  cve/arch/um/include/asm/futex.h:10)
-- **5.2 Record:** `futex_atomic_op_inuser()` calls the arithmetic
-  helper. `futex_cmpxchg_value_locked()` calls the exchange helper on
-  behalf of PI lock acquisition, handoff, owner fixup, unlock, and
-  robust owner-death cleanup. The identified generic callers are built
-  into the futex core. [Exchange wrapper](/home/sasha/linux-
-  cve/kernel/futex/futex.h:290) · [Futex build rules](/home/sasha/linux-
-  cve/kernel/futex/Makefile)
-- **5.3 Record:** Both helpers check access, request a writable mapping
-  through `maybe_map()`, and operate on the mapped page. The candidate
-  uses `try_cmpxchg()` for arithmetic and `cmpxchg()` for conditional
-  exchange. Disassembly of both SMP builds confirmed a locked `cmpxchg`
-  instruction in each helper.
-- **5.4 Record:** The wake path is `futex()` → `do_futex()` →
-  `futex_wake_op()` → `futex_atomic_op_inuser()` → UML. The second wake
-  depends on the returned old value. The hash-bucket locks serialize
-  participating kernel operations, but a guest process updating its
-  shared word in userspace does not take those locks. On the PI path,
-  `lock_pi_update_atomic()` compares the reported value with the
-  expected value to decide whether to retry. Robust exit cleanup makes
-  the same comparison before proceeding past the owner-death update.
-  [Syscall dispatch](/home/sasha/linux-cve/kernel/futex/syscalls.c:143)
-  · [Conditional wake](/home/sasha/linux-
-  cve/kernel/futex/waitwake.c:340) · [Robust cleanup](/home/sasha/linux-
-  cve/kernel/futex/core.c:1095)
-- **5.5 Record:** Native x86 futex operations likewise obtain the old
-  value from the atomic operation, including a cmpxchg retry loop for
-  bitwise updates. UML’s nearby `do_op_one_page()` also demonstrates the
-  intended 32-bit cleanup by unmapping the mapped address. [Native x86
-  futexes](/home/sasha/linux-cve/arch/x86/include/asm/futex.h) · [UML
-  page operation](/home/sasha/linux-
-  cve/arch/um/kernel/skas/uaccess.c:66)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`. The local file
-  contains the ordinary arithmetic update at lines 276–294 and the
-  separate load and discarded exchange result at lines 353–355. UML SMP
-  is configurable here and explicitly supports concurrent execution
-  across processes. [Arithmetic helper](/home/sasha/linux-
-  cve/arch/um/kernel/skas/uaccess.c:276) · [Exchange
-  helper](/home/sasha/linux-cve/arch/um/kernel/skas/uaccess.c:353) ·
-  [UML SMP configuration](/home/sasha/linux-cve/arch/um/Kconfig:92)
-- **6.2 Record:** The upstream patch passed `git apply --check`. The
-  smaller equivalent also passed. It changes 29 lines in each direction
-  and occupies 94 lines including unified-diff headers and context. Both
-  forms compiled as i386 and x86-64 UML SMP objects.
-- **6.3 Record:** The local file blob is `caef1deef795c`, identical to
-  the candidate’s parent. The source and path-limited history establish
-  that no equivalent atomic repair is present in this checkout.
-
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **PERIPHERAL by platform reach.** This is
-  architecture-specific UML code. Within an affected UML guest, it
-  implements a userspace synchronization primitive used by the generic
-  futex core.
-- **7.2 Record:** The 20 most recent `arch/um` history entries show
-  active maintenance, including scheduling, timing, and driver fixes.
-  Blame shows that the two futex sequences themselves persisted from
-  their introduction.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is UML guests using futexes
-  with concurrent execution on multiple virtual CPUs. PI operations
-  additionally depend on `CONFIG_FUTEX_PI`. UML SMP defaults off in this
-  checkout. [UML configuration](/home/sasha/linux-
-  cve/arch/um/Kconfig:92) · [Futex configuration](/home/sasha/linux-
-  cve/init/Kconfig:1881)
-- **8.2 Record:** The trigger is contention on a shared futex word while
-  another guest process can update it. Ordinary guest processes can use
-  the traced futex operations on their own shared writable memory. The
-  timing window is established by the code. Its production frequency is
-  unknown.
-- **8.3 Record:** **HIGH for application synchronization.** A lost
-  update or stale old value can select the wrong wake action. A stale
-  exchange result can make PI code accept an ownership update that did
-  not happen, or make robust cleanup skip a required retry. These
-  consequences follow from the callers. No guest-wide crash, security
-  compromise, or production hang was verified.
-- **8.4 Record:** **High benefit for affected workloads, low risk for
-  the smaller backport.** It restores the old-value contract in two
-  helpers while preserving the mapping lifetime, existing exports, and
-  syscall interface. The upstream diff’s additional cleanup provides no
-  synchronization benefit.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** The local SMP capability, faulty source, callers’
-  dependence on the returned value, maintainer acknowledgement, clean
-  application, successful object builds, and functional checks support
-  backporting. The upstream diff’s size, export removals, and 32-bit
-  unmap argument favor the smaller equivalent. Field incidence and end-
-  to-end guest behavior under contention remain unverified.
-- **9.2 Record:** The six stable criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | **PASS** for the smaller form | Both
-  word sizes compiled with SMP. Isolated helper tests passed. Testing
-  did not include a booted guest. |
-  | Fixes a real user-facing bug | **PASS** | The wake and PI callers
-  act on an old value that the local implementation can report
-  incorrectly. |
-  | Important issue | **PASS** | Incorrect wake and lock-ownership
-  decisions break application synchronization. |
-  | Small and contained | **FAIL** for the submitted diff; **PASS** for
-  the smaller equivalent | Upstream changes 134 lines before context.
-  The verified equivalent fits the documented 100-line limit in one
-  file. |
-  | No new features or APIs | **PASS** | The smaller form retains the
-  existing operations, signatures, and exported symbols. |
-  | Applies to this tree | **PASS** | Both forms passed the apply check
-  and compiled against v7.3.6. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  synchronization correctness fix.
-- **9.4 Record:** Backport both atomic corrections together in the
-  verified smaller form.
+**Conclusion:** This is a minimal, maintainer-reviewed hardware-
+synchronisation fix to a stable-tagged RK3399 workaround. Without it,
+the workaround can misdetect DS and hang the machine with pseudo-NMI.
+Regression risk is negligible.
 
 ### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified `HEAD` with `git describe`, `git rev-parse`, and the
-Makefile version. Located the candidate by a file-limited subject search
-and checked its full message and trailers. The normal sandbox initially
-failed because `/tmp` had exhausted its inodes. The repository checks
-then completed outside that sandbox. |
-| 2 | Compared the preimage and postimage, read both complete helper
-bodies, and checked `--numstat` and `--check`. Inspected UML Kconfig,
-the highmem implementation, and the architecture flush-hook definitions
-to determine the actual effect of the 32-bit pointer mismatch. |
-| 3 | Ran line-limited blame, `git show`, release-tag ancestry checks,
-and file- and author-limited history. These established the v5.14
-implementation, v6.19 x86 UML SMP enablement, subsequent file changes,
-and maintainer roles. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`, then read the three archived
-submission threads with `b4 mbox`. The first patch-ID algorithm
-encountered a server error, and this b4 version required separate `-a`
-and `-w` calls. The histogram patch ID matched. Compared the RFC bodies,
-checked Ivanov’s reply, and searched the stable archive mirror after
-direct archive requests failed. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
-inspection to trace syscall dispatch, wake decisions, PI callers, and
-exit/exec cleanup. Compared native x86 atomics, UML page handling, and
-generic futex build rules. |
-| 6 | Matched the local and upstream-parent blob IDs and dry-applied
-both diffs. Built both forms as SMP `uaccess.o` objects for i386 and
-x86-64 and disassembled all four objects. The first scratch archive
-attempt included a nonexistent optional filename. The first i386 compile
-lacked a host libc header. Correcting the file list and supplying
-checksum-verified headers in temporary storage resolved both. The
-checkout’s source file remained unchanged. |
-| 7 | Checked `MAINTAINERS`, the latest 20 path-limited UML history
-entries, and the target file’s history and blame. |
-| 8 | Checked UML SMP configuration and startup, shared-key handling,
-bucket locking, old-value comparisons, and robust-futex documentation.
-Ran both forms through the same isolated functional tests using a mock
-page mapping and compiler atomics. All five operations, unsigned
-wraparound, exchange match/mismatch, invalid opcode, access failure, and
-mapping failure passed. |
-| 9 | Compared the actual upstream diff and the 94-line equivalent with
-the local stable rules. **Unverified:** production incidence, out-of-
-tree consumers of the upstream-removed exports, and runtime contention
-in a booted UML guest. The recommendation rests on the checked-out code
-and verified caller contracts. |
+- [Phase 1] `git show 254772534e400`: tags match the candidate (Murzin,
+  tglx, Marc Zyngier R-b, Link); no Reported-by, no Fixes.
+- [Phase 2] Read `drivers/irqchip/irq-gic-v3.c:160-231`: `ds` feeds
+  `cpus_have_security_disabled`, which selects the
+  `__gicv3_prio_to_ns()` remap; `GICV3_PRIO_IRQ`=0xc0 and
+  `GICV3_PRIO_UNMASKED`=0xe0 (arm-gic-v3-prio.h:28-29).
+- [Phase 2] Line 1174 WARN_ON compares DS against
+  `cpus_have_security_disabled` when NMI is supported.
+- [Phase 2] `gic_dist_init` lines 928-929 and 966-967 already pair
+  GICD_CTLR writes with `gic_dist_wait_for_rwp()`.
+- [Phase 3] `git blame -L 168,195`: code from 4cb77793842a (Cc: stable,
+  Fixes 773c05f417fa1) and 773c05f417fa1.
+- [Phase 3] `git merge-base --is-ancestor 773c05f417fa1 HEAD`: in tree.
+  `git describe --contains`: 773c is v6.13-rc3-era, 4cb7 is irq-
+  urgent-2025-02-22.
+- [Phase 3] `git log v7.3..origin/master -- irq-gic-v3.c`: the fix is
+  upstream as 254772534e400, an ancestor of v7.4-rc1.
+- [Phase 3] `git apply --check` of the upstream diff on v7.3.6: applies
+  cleanly.
+- [Phase 4] `b4 dig -a`: a single v1 plus the tip-bot2 notice. `b4 dig
+  -m`: Marc Zyngier "Ah, well spotted", R-b; no NAKs, no stable
+  discussion.
+- [Phase 5] `gic_prio_init()` is called once from `gic_init_bases()`
+  (line 2048), before `gic_dist_init()`. The flag is set only by
+  `gic_enable_quirk_rk3399()` (lines 1863-1868).
+- [Phase 6] `git describe HEAD` is v7.3.6 and the Makefile says 7.3.6.
+- UNVERIFIED: whether RK3399 GIC-500 hardware actually returns a stale
+  DS on immediate readback.
+- UNVERIFIED: whether there was any stable-list discussion (the lei
+  query returned unrelated results).
 
 **YES**
 
- arch/um/kernel/skas/uaccess.c | 134 +++++++++++++---------------------
- 1 file changed, 51 insertions(+), 83 deletions(-)
+ drivers/irqchip/irq-gic-v3.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/um/kernel/skas/uaccess.c b/arch/um/kernel/skas/uaccess.c
-index caef1deef795c..f48f0e7c2497c 100644
---- a/arch/um/kernel/skas/uaccess.c
-+++ b/arch/um/kernel/skas/uaccess.c
-@@ -231,116 +231,90 @@ long strnlen_user(const char __user *str, long len)
- }
- EXPORT_SYMBOL(strnlen_user);
+diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
+index 187bd149f68c0..08fdff928ec3c 100644
+--- a/drivers/irqchip/irq-gic-v3.c
++++ b/drivers/irqchip/irq-gic-v3.c
+@@ -164,6 +164,7 @@ static inline bool gic_dist_security_disabled(void)
  
--/**
-- * arch_futex_atomic_op_inuser() - Atomic arithmetic operation with constant
-- *			  argument and comparison of the previous
-- *			  futex value with another constant.
-- *
-- * @op:		operation to execute
-- * @oparg:	argument to operation
-- * @oval:	old value at uaddr
-- * @uaddr:	pointer to user space address
-- *
-- * Return:
-- * 0 - On success
-- * -EFAULT - User access resulted in a page fault
-- * -EAGAIN - Atomic operation was unable to complete due to contention
-- * -ENOSYS - Operation not supported
-- */
--
- int arch_futex_atomic_op_inuser(int op, u32 oparg, int *oval, u32 __user *uaddr)
+ static bool cpus_have_security_disabled __ro_after_init;
+ static bool cpus_have_group0 __ro_after_init;
++static void gic_dist_wait_for_rwp(void);
+ 
+ static void __init gic_prio_init(void)
  {
--	int oldval, ret;
--	struct page *page;
- 	unsigned long addr = (unsigned long) uaddr;
-+	u32 *p, oldval, newval;
-+	struct page *page;
- 	pte_t *pte;
+@@ -179,6 +180,7 @@ static void __init gic_prio_init(void)
+ 			val = readl_relaxed(gic_data.dist_base + GICD_CTLR);
+ 			val |= GICD_CTLR_DS;
+ 			writel_relaxed(val, gic_data.dist_base + GICD_CTLR);
++			gic_dist_wait_for_rwp();
  
--	ret = -EFAULT;
- 	if (!access_ok(uaddr, sizeof(*uaddr)))
- 		return -EFAULT;
--	preempt_disable();
--	pte = maybe_map(addr, 1);
--	if (pte == NULL)
--		goto out_inuser;
--
--	page = pte_page(*pte);
--#ifdef CONFIG_64BIT
--	pagefault_disable();
--	addr = (unsigned long) page_address(page) +
--			(((unsigned long) addr) & ~PAGE_MASK);
--#else
--	addr = (unsigned long) kmap_atomic(page) +
--		((unsigned long) addr & ~PAGE_MASK);
--#endif
--	uaddr = (u32 *) addr;
--	oldval = *uaddr;
--
--	ret = 0;
- 
- 	switch (op) {
- 	case FUTEX_OP_SET:
--		*uaddr = oparg;
--		break;
- 	case FUTEX_OP_ADD:
--		*uaddr += oparg;
--		break;
- 	case FUTEX_OP_OR:
--		*uaddr |= oparg;
--		break;
- 	case FUTEX_OP_ANDN:
--		*uaddr &= ~oparg;
--		break;
- 	case FUTEX_OP_XOR:
--		*uaddr ^= oparg;
- 		break;
- 	default:
--		ret = -ENOSYS;
-+		return -ENOSYS;
-+	}
-+
-+	preempt_disable();
-+	pte = maybe_map(addr, 1);
-+	if (pte == NULL) {
-+		preempt_enable();
-+		return -EFAULT;
- 	}
-+
-+	page = pte_page(*pte);
- #ifdef CONFIG_64BIT
--	pagefault_enable();
-+	pagefault_disable();
-+	p = page_address(page) + (addr & ~PAGE_MASK);
- #else
--	kunmap_atomic((void *)addr);
-+	p = kmap_atomic(page) + (addr & ~PAGE_MASK);
- #endif
- 
--out_inuser:
--	preempt_enable();
-+	do {
-+		oldval = READ_ONCE(*p);
-+
-+		switch (op) {
-+		case FUTEX_OP_SET:
-+			newval = oparg;
-+			break;
-+		case FUTEX_OP_ADD:
-+			newval = oldval + oparg;
-+			break;
-+		case FUTEX_OP_OR:
-+			newval = oldval | oparg;
-+			break;
-+		case FUTEX_OP_ANDN:
-+			newval = oldval & ~oparg;
-+			break;
-+		case FUTEX_OP_XOR:
-+			newval = oldval ^ oparg;
-+			break;
-+		}
-+	} while (!try_cmpxchg(p, &oldval, newval));
- 
--	if (ret == 0)
--		*oval = oldval;
-+	*oval = oldval;
- 
--	return ret;
-+#ifdef CONFIG_64BIT
-+	pagefault_enable();
-+#else
-+	kunmap_atomic((void *)addr);
-+#endif
-+	preempt_enable();
-+	return 0;
- }
--EXPORT_SYMBOL(arch_futex_atomic_op_inuser);
--
--/**
-- * futex_atomic_cmpxchg_inatomic() - Compare and exchange the content of the
-- *				uaddr with newval if the current value is
-- *				oldval.
-- * @uval:	pointer to store content of @uaddr
-- * @uaddr:	pointer to user space address
-- * @oldval:	old value
-- * @newval:	new value to store to @uaddr
-- *
-- * Return:
-- * 0 - On success
-- * -EFAULT - User access resulted in a page fault
-- * -EAGAIN - Atomic operation was unable to complete due to contention
-- */
- 
- int futex_atomic_cmpxchg_inatomic(u32 *uval, u32 __user *uaddr,
--			      u32 oldval, u32 newval)
-+				  u32 oldval, u32 newval)
- {
- 	struct page *page;
- 	pte_t *pte;
--	int ret = -EFAULT;
- 
- 	if (!access_ok(uaddr, sizeof(*uaddr)))
- 		return -EFAULT;
- 
- 	preempt_disable();
- 	pte = maybe_map((unsigned long) uaddr, 1);
--	if (pte == NULL)
--		goto out_inatomic;
-+	if (pte == NULL) {
-+		preempt_enable();
-+		return -EFAULT;
-+	}
- 
- 	page = pte_page(*pte);
- #ifdef CONFIG_64BIT
-@@ -350,19 +324,13 @@ int futex_atomic_cmpxchg_inatomic(u32 *uval, u32 __user *uaddr,
- 	uaddr = kmap_atomic(page) + ((unsigned long) uaddr & ~PAGE_MASK);
- #endif
- 
--	*uval = *uaddr;
--
--	ret = cmpxchg(uaddr, oldval, newval);
-+	*uval = cmpxchg(uaddr, oldval, newval);
- 
- #ifdef CONFIG_64BIT
- 	pagefault_enable();
- #else
- 	kunmap_atomic(uaddr);
- #endif
--	ret = 0;
--
--out_inatomic:
- 	preempt_enable();
--	return ret;
-+	return 0;
- }
--EXPORT_SYMBOL(futex_atomic_cmpxchg_inatomic);
+ 			ds = gic_dist_security_disabled();
+ 			if (ds)
 -- 
 2.53.0
 
