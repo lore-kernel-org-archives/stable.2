@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874965;
-	b=bLZsYzskWS4nMjGermfkjHvK45uBFrZWfjUeBngZncUKqq0RtB+GBD82ZPyG3ivVMET3
-	 0rfTAQfqVy+KexpP6rRA4ANhZal8PscBfm73eSogMMYz4pi5GbVY6fzsD33+vN3uxC2nG
-	 nOk+fjhx6kqkk7xvNRjHe35mNi+52YL1JmT/Y53rOPpvEGbI2Wi2U6BexssNdxIs+SO1g
-	 TMeWFrH/Tn6MMKtLoDy5F9mcrG7xZFcvtZIVL2Do88q63q+nsoheLAvF1HbkDOcPNPIbf
-	 VCqUwBngL083kAQrz0uS6huuQA7mmJjdzjaoiS+5mN8nepqSjMZhHcJxfQyZzDm1GHw==
+	t=1797874969;
+	b=F1KS5OYf75/5kkQknCmuVZm58KH6tVCXLbTNNzhmRTNKDWrBxDUfV6tC1Ns/jOiXsA0r
+	 dQGhDEZNc73JQR94WRS1RyI7YK+/m1jQCQf84O0GGjJDN4vSvIPR2L/Hc1otjDTrO587W
+	 80Trk2hy8C9J7ItpazK9Kkdvg4Aom6UFSfxhHoQWB3VzkaXK+ylvKNXAWLZGBWmFccJIR
+	 7CXOMjZ33emAnJ9x2/mXjYmnTmbWsfWSlAT6FR0ATfNdIfvA+g5q2IO5LJg3UFf7r4vHa
+	 sZUAKb6n6pNREjn4WPt45vmlkiOhZLoZmto/XTWJZpWlDGiDP4oEb/UzJ2+K2U/5qxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874969;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1ER2divek8n83e6H+RHq+MuWdgh2KDo8RXmZ6p7iuVI=;
-	b=tHBaQYcuavLLLtv8Ddc5MQWOUR2LSK2WPiz0+9fkqo4FaWr9tZTilMlPr2y77qYJOSAc
-	 PwYy1IyuOFsOkzFQdEEA9sMSrPSGpNAYylsL7Q1YAsDJxK5ZREVCS2glVSuwlTzP5PwJj
-	 l2vsx6C1ktOBupHTbCDyQJbR3eO7YxkwkOgYJOzOYQJCQcCj4pLQsajVhxiuJsOYr1HCE
-	 uIf80uzX14WeIVsmsERP9bRFv9yq4/iSff3Gf9rghQMfenVAC5iehGugvRKoX/RkNN3Hp
-	 aIUT2yIcAVoGSKBeNeJMBufELVH/yDGsu4eliKmrVxINSui8MC2F+G8fXFLjG6CCSQQ==
+	bh=Vf21fYVCYA1CzfK2VOZQ2GTc3ihgscYMAwKtxRX88qY=;
+	b=WhBd8lr6bthFnNUbOktXiQzV7bsPI4XmjJ1wE+JPJCe1y9NaYJP9Ew1Yec92NA1wed7Z
+	 46i/YxfQpqZHOsRnxjPR59dP82F9QEfCBXTTBMDDcYkmoUQ+F549u5/T5uHt3OjaZ3ApE
+	 TbwGFuuW4t6qirZsTPUxQaX1eVLSYirUveAUp8b1ZROci6Jf6TcTpLZGwdHukozofKC3p
+	 T3/zx/IxG50UPj6weRdTlh5Gtfq4ttb45xZ0WyXeWP20Hr1D+DhzSE+I0oQbWRs/bHhKd
+	 sZF9fT+3mMzvDcHbvqn+7OyFj99MEW+oaTiodVQeIrm5pgcLjhahuBQu+kbrMzTmV9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsI4F6kZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8HPD9yw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80268616910A;
-	Mon, 21 Dec 2026 17:42:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B2E60726FC;
+	Mon, 21 Dec 2026 17:42:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsI4F6kZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65BDA1F000DD;
-	Mon, 21 Dec 2026 17:42:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8HPD9yw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D04C41F00AE8;
+	Mon, 21 Dec 2026 17:42:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874965;
-	bh=1ER2divek8n83e6H+RHq+MuWdgh2KDo8RXmZ6p7iuVI=;
+	s=k20260515; t=1797874969;
+	bh=Vf21fYVCYA1CzfK2VOZQ2GTc3ihgscYMAwKtxRX88qY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hsI4F6kZmeqJi392RmNWPfF90ah7+0Pr3PzfDLWzDKUoZa9WG+dBBDoujIB5hyEfj
-	 mTwXv3wEbzeco0nzB0CBLxl0sIVdw9/DIzWSoYFYkfWmfV9DYOX+ympr25IJj3YncK
-	 X5pMsVlAC77aehRBUPJYRrJz/jVjWle7uPV5jhvJp72SZS4D4c1Fa0fdMLDErwvbx6
-	 4hXzPcBiYdWrybO2y1uAu15t9HBefFpyxThUXhuvY0LRo1AUYrxrPOSYnHHVC8N72t
-	 q1BZUAkK5skDbipYOZ6Er1Ix2CRROeQZAVuYLguOvjFbFdu2UB5ACYd77TKMJoaCDs
-	 jfWy0l5N+MmWg==
+	b=Y8HPD9ywZMo4jBnwAAp1mNzob4WvDHiF1eNrFwb2GQuDQCbWTOL+TP6AmTuB/UEVJ
+	 X6gnbw8tBm2yyLR3YKZpUOwmtV75WE5JmBkFEqtfDlBk8ra8hx+2Yzy8uUCc2pcvK4
+	 ot89Cabr8cHou63HOpmcNVL6ASJeWrBDjNXgELFOMT8BDr7GVyodD4EFPwiWejKgG8
+	 8aYzwFLHFTh8dxJxxZyjq4XBhV6+KnbQhWavWIMGaGq9g158iboFdvmp+JPbtZPgVg
+	 GgdHT07yUDA4V6Uq4XaiCzuHy8/gztiBz2etvHTZQB1fEb4f3i2MtPZtdwjy4wevkp
+	 2wMWocjUmL3Xg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Benjamin Marzinski <bmarzins@redhat.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	agk@redhat.com,
-	snitzer@kernel.org,
-	dm-devel@redhat.com,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dm-mpath: check values in hst_status while holding spinlock
-Date: Mon, 21 Dec 2026 12:04:39 -0500
-Message-ID: <20261221171316.1184659-964-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: fix multi-link UHR association
+Date: Mon, 21 Dec 2026 12:04:41 -0500
+Message-ID: <20261221171316.1184659-966-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,305 +74,291 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Benjamin Marzinski <bmarzins@redhat.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 17383c7b81b9fa0736bae1db21fed200eff3c6e3 ]
+[ Upstream commit 0bfef14586c1d2fa4aff5a4e75a669e0f2bccfcb ]
 
-To keep the values of pi->historical_service_time,
-pi->outstanding, and pi->stale_after consistent, get them while
-holding a spin_lock in hst_status(), like all other accesses do.
+The maximum connection mode is still set to EHT, and in
+particular in multi-link this matters, the second link
+and further links are otherwise limited to EHT. Fix that.
 
-Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+Link: https://patch.msgid.link/20260916120708.8ddea0cea883.I72e7fc58d65aca620a05a07b759755e5896f068f@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `17383c7b81b9` to the checked-out **v7.3.6** tree. An
-administrator querying a busy multipath device can receive a service-
-time estimate, outstanding I/O count, and staleness deadline from
-different moments. The fix takes the same per-path lock that protects
-the writers. I verified that a three-way merge brings across exactly
-three lines and that the resulting selector compiles. Neither earlier
-patch in the series is required.
+**Backport `0bfef14586c1` to the checked-out Linux v7.3.6 tree.** This
+tree supports UHR, but mac80211 initializes secondary links with EHT as
+their maximum mode. Even when a station supports UHR, the association
+code takes the lower of those two values and omits UHR from the
+secondary link’s association profile. The one-line fix applies cleanly,
+compiles, and preserves the calculated mode and bandwidth limits for
+less-capable stations. [Local initializer](/home/sasha/linux-
+cve/net/mac80211/util.c:49) · [Mode calculation](/home/sasha/linux-
+cve/net/mac80211/mlme.c:6752) · [Association profile](/home/sasha/linux-
+cve/net/mac80211/mlme.c:2340)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `dm-mpath` and the verb is “check.”
-  The stated intent is to read three related path statistics while
-  holding their spinlock.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Benjamin
-  Marzinski <bmarzins@redhat.com>` and `Signed-off-by: Mikulas Patocka
-  <mpatocka@redhat.com>`. There are no other trailers.
-- **1.3 Record:** The author identifies inconsistent status values and
-  attributes them to an unlocked read. The message gives no affected
-  version, user report, reproducer, sanitizer finding, or crash trace.
-- **1.4 Record:** The cover letter calls the series minor cleanups. This
-  patch fixes a data race: I/O completion updates all three fields
-  inside one critical section, while the existing status reader can
-  observe that update partway through. [Original
-  submission](https://lore.kernel.org/dm-
-  devel/20261008202809.1976567-4-bmarzins@redhat.com/) · [Local
-  completion handler](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
-  service-time.c:492)
+- **1.1 Record:** Subsystem `wifi: mac80211`, action `fix`. The stated
+  intent is to allow UHR on the second and subsequent links of a multi-
+  link association.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Johannes
+  Berg <johannes.berg@intel.com>` and `Link:` to the [original submissio
+  n](https://patch.msgid.link/20260916120708.8ddea0cea883.I72e7fc58d65ac
+  a620a05a07b759755e5896f068f@changeid).
+- **1.3 Record:** The author identifies a stale EHT maximum and
+  describes a link-mode downgrade. The message gives no affected
+  release, crash trace, or separate user report. [Upstream commit](https
+  ://kernel.googlesource.com/pub/scm/linux/kernel/git/iwlwifi/iwlwifi-
+  next/%2B/0bfef14586c1d2fa4aff5a4e75a669e0f2bccfcb)
+- **1.4 Record:** This is an explicit functional fix. The local
+  association code confirms the symptom described in the message.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/md/dm-ps-historical-service-
-  time.c`, gains three lines and loses none. Both hunks are in
-  `hst_status()`.
-- **2.2 Record:** The first hunk declares `unsigned long flags`. The
-  second wraps the existing per-path `STATUSTYPE_INFO` formatting call
-  in `spin_lock_irqsave()` and `spin_unlock_irqrestore()`. The format
-  string and field order stay identical.
-- **2.3 Record:** `hst_start_io()` increments `outstanding` under
-  `pi->lock`. `hst_end_io()` holds that lock while decrementing
-  `outstanding`, updating `historical_service_time`, and deriving
-  `stale_after` from the new estimate. Acquiring `pi->lock` makes the
-  three values a coherent snapshot for that path. [Status
-  reader](/home/sasha/linux-cve/drivers/md/dm-ps-historical-service-
-  time.c:237) · [I/O writers](/home/sasha/linux-cve/drivers/md/dm-ps-
-  historical-service-time.c:461)
-- **2.4 Record:** `multipath_status()` already holds `m->lock` with IRQs
-  disabled. The new inner lock saves and restores that state. Its body
-  performs bounded integer formatting into a kernel buffer. I found no
-  reverse acquisition of `m->lock` under `pi->lock` in the inspected
-  paths. The regression risk is brief contention with I/O accounting on
-  the queried path. [Outer lock](/home/sasha/linux-cve/drivers/md/dm-
-  mpath.c:1802) · [Formatting macro](/home/sasha/linux-
-  cve/include/linux/device-mapper.h:673)
+- **2.1 Record:** One file, `net/mac80211/util.c`, with one insertion
+  and one deletion. The sole hunk changes the file-scope constant
+  `ieee80211_conn_settings_unlimited`. No function body changes.
+- **2.2 Record:** The `.mode` initializer changes from
+  `IEEE80211_CONN_MODE_EHT` to `IEEE80211_CONN_MODE_HIGHEST`, which
+  resolves to `IEEE80211_CONN_MODE_UHR` in v7.3.6. The bandwidth ceiling
+  stays at 320 MHz. [Local mode definitions](/home/sasha/linux-
+  cve/net/mac80211/ieee80211_i.h:393)
+- **2.3 Record:** This is a logic error in normal association. Only the
+  association link can reuse matching authentication settings. Other
+  requested links start from the shared initializer. Taking the minimum
+  of EHT and UHR therefore caps those links at EHT. [Link
+  initialization](/home/sasha/linux-cve/net/mac80211/mlme.c:10469) ·
+  [Minimum calculation](/home/sasha/linux-cve/net/mac80211/mlme.c:6752)
+- **2.4 Record:** The fix corrects the starting ceiling. The station-
+  capability check, explicit UHR-disable flag, AP checks, and regulatory
+  downgrade still govern the result. The association-frame builder
+  already budgets space for the UHR capability element per link. These
+  checks support a low regression-risk assessment. [Station
+  checks](/home/sasha/linux-cve/net/mac80211/mlme.c:6705) · [AP
+  checks](/home/sasha/linux-cve/net/mac80211/mlme.c:404) · [Regulatory
+  check](/home/sasha/linux-cve/net/mac80211/mlme.c:1367) · [Frame
+  sizing](/home/sasha/linux-cve/net/mac80211/mlme.c:2574)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` attributes the unlocked reads to
-  `2613eab11996`, which introduced the Historical Service Time selector.
-  Ancestry checks place it in v5.8-rc1 and v5.8, outside v5.7, and in
-  the local `HEAD`.
+- **3.1 Record:** Blame attributes the EHT initializer to `310c8387c638`
+  (“wifi: mac80211: clean up connection process”), first present in
+  v6.9. It became incorrect in v7.0, when `a1085114715e` (“wifi:
+  mac80211: add initial UHR support”) introduced UHR station connections
+  and defined `HIGHEST` as UHR. Both commits are ancestors of local
+  `HEAD`.
 - **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
-  the blamed introduction independently confirmed that the original
-  status reader lacked the lock.
-- **3.3 Record:** Upstream, `fe9d8c26ab25` simplified weight setup and
-  `eba776a4d9e4` changed repeat-count handling immediately before this
-  fix. The second commit changed an adjacent line in the table-status
-  branch, which explains the patch-context mismatch.
-- **3.4 Record:** Both Marzinski and Patocka are listed device-mapper
-  maintainers. The file-limited author history confirms Marzinski wrote
-  the other two patches and has contributed other DM locking fixes.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:7506)
-- **3.5 Record:** The fix has no functional prerequisite. The local tree
-  already has `pi->lock`, its initialization, and both protected
-  writers. Applying the locking change alone preserved the local repeat-
-  count behavior.
+  the introducing commits independently established when the stale
+  ceiling became observable.
+- **3.3 Record:** Recent `util.c` history includes UHR capability-field
+  ordering and channel-handling changes. The local initializer still
+  contains the original EHT value. The candidate has standalone value.
+- **3.4 Record:** Johannes Berg is the listed mac80211 maintainer. His
+  nearby changes include `8f076d9407f3`, concerning 20 MHz-only station
+  advertising, and `c5c853aa6dcb`, concerning an HT/HE mismatch.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15661)
+- **3.5 Record:** The candidate uses only the existing mode definition
+  and initializer. The UHR implementation is present locally, and the
+  patched translation unit builds without either neighboring change as
+  an additional prerequisite.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing lists and testing
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. It was
-  v1, patch 3/3, posted October 8, 2026. The only reply in the recovered
-  thread was Patocka accepting all three patches. It contained no
-  objection, revision request, test result, or stable nomination.
-  [Series thread](https://lore.kernel.org/dm-
-  devel/20261008202809.1976567-1-bmarzins@redhat.com/T/) · [Maintainer
-  reply](https://lore.kernel.org/dm-
-  devel/9ade9725-7a00-3702-6e3e-4afebef9f836@redhat.com/)
-- **4.2 Record:** `b4 dig -w` identified Marzinski, Patocka, Mike
-  Snitzer, Alasdair Kergon, and `dm-devel@lists.linux.dev`. Patocka’s
-  reply establishes his acceptance. The recipient list alone establishes
-  no individual review by the others.
-- **4.3 Record:** Neither the commit nor the recovered thread links a
-  bug report. The number of affected users is unverified.
-- **4.4 Record:** The cover letter and both sibling patches confirm that
-  weight calculation and table repeat-count reporting are separate
-  changes. Neither supplies synchronization used by patch 3.
-- **4.5 Record:** The stable archive mirror returned no matches for the
-  subject phrase or for the combination of `historical_service_time` and
-  `stale_after`. I found no stable-specific nomination or objection in
-  those searches.
+- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. Its
+  revision search found one v1 dated September 16, 2026. The retrieved
+  thread contained one message, with no reviewer objection, requested
+  change, or stable nomination. [Original
+  thread](https://lore.kernel.org/linux-wireless/20260916120708.8ddea0ce
+  a883.I72e7fc58d65aca620a05a07b759755e5896f068f@changeid/)
+- **4.2 Record:** `b4 dig -w` and the message headers identify Johannes
+  Berg as sender, `linux-wireless@vger.kernel.org` as recipient, and
+  Berg’s Intel address on Cc. The thread records no independent
+  reviewer. [Archived message](https://lore-kernel.gnuweeb.org/linux-wir
+  eless/20260916120708.8ddea0cea883.I72e7fc58d65aca620a05a07b759755e5896
+  f068f@changeid/)
+- **4.3 Record:** The commit link leads to the patch. An archive search
+  for the reported symptom returned only that submission. The separate
+  syzbot CI record shows passing patched KASAN build, boot, and fuzz
+  jobs. It supplies no UHR association result or affected-user count.
+  [CI results](https://ci.syzbot.org/series/188fad7d-6a91-4950-aa49-
+  5eb0c0fd2c5e)
+- **4.4 Record:** The archive and CI both identify a one-patch
+  submission. No companion patch was identified.
+- **4.5 Record:** Stable-archive mirror searches for the subject and for
+  the EHT-limit symptom returned no matches. No stable-specific
+  rationale was found or used in the decision.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `hst_status()` is the sole modified function. It is
-  registered as `hst_ps.status`. [Callback
-  registration](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
-  service-time.c:523)
-- **5.2 Record:** `multipath_status()` calls the selector for the
-  priority group and for each path. The changed branch runs for a non-
-  null path in INFO mode. The competing writers run through both
-  request-based and bio-based multipath mapping and completion.
-  Successful completion can reach the writer without acquiring the
-  status reader’s `m->lock`. [Per-path status call](/home/sasha/linux-
-  cve/drivers/md/dm-mpath.c:1884) · [Request and bio
-  completion](/home/sasha/linux-cve/drivers/md/dm-mpath.c:1646)
-- **5.3 Record:** Inside the new critical section, `DMEMIT` calls
-  `scnprintf()` if buffer space remains. The status ioctl copies the
-  result to userspace later. [Formatting](/home/sasha/linux-
-  cve/include/linux/device-mapper.h:673) · [Userspace
-  copy](/home/sasha/linux-cve/drivers/md/dm-ioctl.c:2233)
-- **5.4 Record:** `DM_TABLE_STATUS` reaches `table_status()` →
-  `retrieve_status()` → `multipath_status()` → `hst_status()`.
-  `DM_DEV_WAIT` can also return target status after an event. The
-  control ioctl requires `CAP_SYS_ADMIN`. [Status
-  dispatch](/home/sasha/linux-cve/drivers/md/dm-ioctl.c:1392) ·
-  [Capability check](/home/sasha/linux-cve/drivers/md/dm-ioctl.c:2179)
-- **5.5 Record:** The closest comparison is in the same driver.
-  `hst_fill_compare()` already takes `pi->lock` to read these exact
-  three fields for path selection. The sibling queue-length and service-
-  time selectors use atomic reads for their live counters. [HST
-  comparison reader](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
-  service-time.c:345)
+- **5.1 Record:** The modified symbol is a constant. The decisive
+  consumers are `ieee80211_mgd_assoc()` and
+  `ieee80211_determine_our_sta_mode_assoc()`.
+- **5.2 Record:** Direct references occur in managed association, multi-
+  link reconfiguration, mesh channel switching, and the HE/EHT
+  capability writers. Managed association also uses the default on its
+  single-link path when there are no matching authentication settings.
+  [Managed association](/home/sasha/linux-cve/net/mac80211/mlme.c:10521)
+  · [Reconfiguration](/home/sasha/linux-cve/net/mac80211/mlme.c:11454) ·
+  [Mesh](/home/sasha/linux-cve/net/mac80211/mesh.c:1287)
+- **5.3 Record:** The initializer has no callees. Its association
+  consumer calculates the local station mode and clamps it. Later,
+  `ieee80211_assoc_add_ml_elem()` builds each secondary link’s profile
+  through `ieee80211_add_link_elems()`, which calls
+  `ieee80211_put_uhr_cap()` only for a link whose mode reaches UHR. This
+  is the concrete effect on the outgoing request. [Profile
+  construction](/home/sasha/linux-cve/net/mac80211/mlme.c:2505) · [UHR
+  emission](/home/sasha/linux-cve/net/mac80211/mlme.c:2340)
+- **5.4 Record:** The userspace path is `NL80211_CMD_ASSOCIATE` →
+  `nl80211_associate()` → `cfg80211_mlme_assoc()` → `rdev_assoc()` →
+  `ieee80211_assoc()` → `ieee80211_mgd_assoc()`. Direct use requires
+  `CAP_NET_ADMIN` in the user namespace owning the network namespace.
+  [Command registration](/home/sasha/linux-
+  cve/net/wireless/nl80211.c:20069) · [Driver
+  callback](/home/sasha/linux-cve/net/mac80211/cfg.c:3614) · [Permission
+  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
+- **5.5 Record:** The unrestricted element parser already uses
+  `IEEE80211_CONN_MODE_HIGHEST`. The HE/EHT writers use the default for
+  bandwidth adjustment, and the mesh channel-switch parser’s mode
+  thresholds top out at EHT. Multi-link reconfiguration recalculates its
+  station mode directly. [Parser default](/home/sasha/linux-
+  cve/net/mac80211/ieee80211_i.h:2542) · [Bandwidth
+  adjustment](/home/sasha/linux-cve/net/mac80211/util.c:2601) · [Mesh
+  channel validation](/home/sasha/linux-
+  cve/net/mac80211/spectmgmt.c:206)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The unlocked status read is present at lines 252–253.
-  The local build configuration disables `CONFIG_DM_MULTIPATH`, so the
-  defect applies to kernels built from this tree with the HST selector
-  enabled. [Local read](/home/sasha/linux-cve/drivers/md/dm-ps-
-  historical-service-time.c:252) · [HST
-  configuration](/home/sasha/linux-cve/drivers/md/Kconfig:496)
-- **6.2 Record:** Default `git apply --check` rejected the second hunk
-  because the local table branch emits `"0 "` where the upstream context
-  prints `pi->repeat_count`. A two-line-context diff passed. A three-way
-  file merge independently produced exactly the intended three
-  additions, and the merged x86-64 selector object compiled against this
-  checkout.
-- **6.3 Record:** The direct source inspection and file-limited history
-  found no equivalent local fix. The status read still lacks the
-  writers’ lock.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. The Makefile confirms 7.3.6. Both the stale EHT
+  initializer and the UHR-capable association path exist in this
+  checkout. [Makefile](/home/sasha/linux-cve/Makefile:2) ·
+  [Initializer](/home/sasha/linux-cve/net/mac80211/util.c:49)
+- **6.2 Record:** The exact upstream diff passed `git apply --check
+  --index`. Kbuild compiled a patched copy of local `util.c` against the
+  checkout’s configured headers. No backport adjustment was required.
+- **6.3 Record:** The local file history and current source show no
+  equivalent correction. The EHT ceiling remains effective at `HEAD`.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT.** This is device-mapper multipath,
-  specifically the optional Historical Service Time path selector. The
-  affected interface reports block-path statistics.
-  [Kconfig](/home/sasha/linux-cve/drivers/md/Kconfig:496)
-- **7.2 Record:** The local DM history includes recent locking, crash,
-  and I/O fixes. The HST file’s most recent local changes were
-  allocation conversions. Blame shows the affected read dates to the
-  selector’s introduction.
+- **7.1 Record:** **IMPORTANT.** mac80211 is the shared, hardware-
+  independent wireless stack. This defect affects its managed-station
+  association path on UHR-capable links. [Kconfig](/home/sasha/linux-
+  cve/net/mac80211/Kconfig:2)
+- **7.2 Record:** The last 20 local mac80211 commits show active
+  maintenance, including multi-link addressing, beacon handling, and
+  transmit fixes.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is administrators and
-  monitoring software reading status for a multipath device configured
-  with `historical-service-time`.
-- **8.2 Record:** A status query must overlap I/O accounting on the same
-  path. This is reachable during normal operation with active I/O. The
-  query requires `CAP_SYS_ADMIN`. No field evidence establishes how
-  often an inconsistent result is observed.
-- **8.3 Record:** **MEDIUM for status correctness.** A query can combine
-  a new outstanding count with an older service-time estimate or
-  deadline. The fields are also `u64`, for which the kernel documents a
-  tearing hazard on 32-bit architectures. I did not observe a torn read.
-  The demonstrated consequence is inaccurate telemetry. Path selection
-  already uses its own locked snapshot. [Field
-  declarations](/home/sasha/linux-cve/drivers/md/dm-ps-historical-
-  service-time.c:54) · [Kernel note on tearing](/home/sasha/linux-
-  cve/include/linux/u64_stats_sync.h:6)
-- **8.4 Record:** **Modest benefit, low regression risk.** The patch
-  fixes the existing status interface during ordinary I/O. Its cost is
-  holding one existing per-path lock while formatting three numbers
-  during a query. That trade-off favors backporting.
+- **8.1 Record:** The affected population is stations using mac80211
+  with UHR-capable hardware and a compatible AP. The checkout contains
+  UHR capability support in both iwlwifi and mac80211_hwsim.
+  [iwlwifi](/home/sasha/linux-
+  cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:709) ·
+  [mac80211_hwsim](/home/sasha/linux-
+  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:4631)
+- **8.2 Record:** The trigger is an otherwise UHR-capable association
+  link initialized from the shared default, as occurs for secondary
+  links. The clamp is deterministic. Field frequency is unverified.
+- **8.3 Record:** **MEDIUM.** The secondary link loses a supported
+  operating mode and its UHR capability advertisement. The evidence
+  establishes a protocol functionality loss. It does not establish a
+  crash, data loss, or failure of the entire association.
+- **8.4 Record:** The benefit is restoring UHR negotiation for every
+  affected secondary link. Risk is low given the one-line change,
+  retained capability checks, clean build, and focused mode test. The
+  benefit outweighs the risk for v7.3.6.
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** The evidence for inclusion is the verified
-  reader/writer race, the userspace-visible result, and a three-line fix
-  that merges and compiles independently. The limiting factors are
-  diagnostic-only impact and the extra lock hold during formatting.
-  Production incidence, live-kernel stress behavior, and contention cost
-  remain unmeasured.
-- **9.2 Record:**
+- **9.1 Record:** Evidence for backporting includes a deterministic
+  user-visible defect, both prerequisites in local history, a
+  maintainer-authored standalone correction, passing CI, and a clean
+  local build. The limits are the narrow affected population and lack of
+  a verified over-the-air result or field report.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
-  | Stable criterion | Result | Evidence |
+  | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Matches the writers’ locking.
-  The object compiled, and a focused callback test passed with
-  instrumented locking. |
-  | Fixes a real user-visible bug | PASS | The status ioctl exposes
-  three values that can be sampled across one completion update. |
-  | Fixes an important issue | PASS | The existing interface can give a
-  misleading account of an active storage path. Severity is limited to
-  reporting correctness. |
-  | Small and contained | PASS | Three additions in one function. |
-  | No new feature or API | PASS | The existing status fields, order,
-  and format are preserved. |
-  | Applies to this checkout | PASS | Verified three-way merge and
-  object build. The default textual diff has one context mismatch. |
+  | Obviously correct and tested | PASS | The initializer now matches
+  the local maximum. A focused test covered all 35 mode/bandwidth
+  combinations. Patched build, boot, and fuzz CI passed. |
+  | Fixes a real user-affecting bug | PASS | The old clamp suppresses
+  UHR in secondary-link association profiles. |
+  | Fixes an important issue | PASS | Deterministic loss of a supported
+  wireless operating mode, with medium severity. |
+  | Small and contained | PASS | One initializer line in one file. |
+  | No new feature or API | PASS | UHR negotiation and its capability
+  checks already exist in this checkout. |
+  | Applies to the local tree | PASS | Exact diff passed the apply check
+  and the patched translation unit compiled. |
 
-- **9.3 Record:** No exception category applies. The ordinary bug-fix
-  criterion covers the change. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
-- **9.4 Record:** Backport the locking commit on its own to v7.3.6.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  functional bug fix.
+- **9.4 Record:** The evidence supports backporting the upstream change
+  as written to v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Identified the checkout using `git describe HEAD`, `git rev-parse
-HEAD`, and the Makefile. Located the candidate with a file-limited
-upstream search after local `master` returned no match. `git show`
-verified the message and trailers. Initial sandbox starts failed because
-`/tmp` had exhausted its inodes. The checkout checks succeeded on retry.
-|
-| 2 | Compared the candidate blobs and inspected the commit diff,
-`DMEMIT`, numeric `scnprintf()` path, and lock scopes. Confirmed three
-additions and one affected status branch. |
-| 3 | Ran line-limited blame, inspected the introducing commit and both
-series predecessors, checked release and `HEAD` ancestry, searched file
-and author histories, and consulted `MAINTAINERS`. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m` and read all five
-recovered messages. Direct lore web fetches failed. The archive mirror
-independently found the dm-devel submission and returned no stable
-matches for the two searches. |
+| 1 | Located the exact subject in path-limited `origin/master` history.
+Compared the commit message and trailers with the submission. |
+| 2 | `git show --numstat` and the full hunk confirmed `+1/−1`. Read the
+local enum, initializer, station/AP/regulatory checks, and per-link
+frame-size calculation. |
+| 3 | Blamed the initializer, mode definition, and secondary-link
+assignment. Read `310c8387c638` and `a1085114715e`. Release-tag ancestry
+checks placed the initializer in v6.9 and the UHR mismatch in v7.0. Both
+introducing commits passed `git merge-base --is-ancestor` against
+`HEAD`. Inspected path-limited file and author histories and
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the retrieved thread
+and CI results. Direct lore web requests returned HTTP 403, and a broad
+author/date query timed out. The archive mirror and narrower subject,
+author, and symptom queries supplied the results reported above. |
 | 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
-verified callback registration, ioctl dispatch and privilege, both I/O
-modes, formatter behavior, and sibling selectors. |
-| 6 | Ran default and reduced-context apply checks, merged the three
-file versions in a temporary directory, compared the result with `HEAD`,
-and built the merged selector object with Kbuild. The tracked file
-remained untouched. |
-| 7 | Checked HST’s Kconfig and Makefile entries, the local `.config`,
-and the 20 most recent path-limited DM changes. |
-| 8 | Ran the merged `hst_status()` in a userspace harness with an
-instrumented mutex standing in for the spinlock. A reader overlapping a
-held writer lock returned the complete updated tuple. Bounded INFO
-output, TABLE, IMA, no-path output, and lock-state restoration checks
-passed. Live kernel, lockdep, and 32-bit runtime behavior remain
-unverified. |
-| 9 | Checked the six requested criteria against the local stable rules
-and the evidence above. The decision relies on the verified status race
-and tested backport, without assuming a crash, data loss, or security
-impact. |
+identified the constant’s consumers, traced the netlink callback and
+permission check, and verified the per-link UHR emission condition. |
+| 6 | Checked `HEAD`, the Makefile, recent file history, and the exact
+diff against the index. Built the patched `util.o` in a temporary
+directory. The reviewed source files matched `HEAD` afterward. |
+| 7 | Read mac80211 Kconfig and the last 20 local subsystem commits. |
+| 8 | Read the iwlwifi and hwsim UHR capability tables. Compiled and ran
+an isolated check using the local enums, both initializers, and the
+actual two `min_t` expressions. All seven station modes × five bandwidth
+limits passed. Only a calculated UHR mode changed result, from EHT to
+UHR. The initial harness compile used the host’s default C dialect;
+rerunning with the kernel’s GNU11 dialect passed. |
+| 9 | Compared the verified defect, scope, tests, and apply result
+against the checkout’s stable rules. Over-the-air behavior, deployment
+frequency, and affected-user count remain unverified. |
 
 **YES**
 
- drivers/md/dm-ps-historical-service-time.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/mac80211/util.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/md/dm-ps-historical-service-time.c b/drivers/md/dm-ps-historical-service-time.c
-index c4755112287a7..8dc832cef8da9 100644
---- a/drivers/md/dm-ps-historical-service-time.c
-+++ b/drivers/md/dm-ps-historical-service-time.c
-@@ -239,6 +239,7 @@ static int hst_status(struct path_selector *ps, struct dm_path *path,
- {
- 	unsigned int sz = 0;
- 	struct path_info *pi;
-+	unsigned long flags;
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index 671e2715f710b..6b9349a4ec6d6 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -47,7 +47,7 @@ struct ieee80211_hw *wiphy_to_ieee80211_hw(struct wiphy *wiphy)
+ EXPORT_SYMBOL(wiphy_to_ieee80211_hw);
  
- 	if (!path) {
- 		struct selector *s = ps->context;
-@@ -249,8 +250,10 @@ static int hst_status(struct path_selector *ps, struct dm_path *path,
+ const struct ieee80211_conn_settings ieee80211_conn_settings_unlimited = {
+-	.mode = IEEE80211_CONN_MODE_EHT,
++	.mode = IEEE80211_CONN_MODE_HIGHEST,
+ 	.bw_limit = IEEE80211_CONN_BW_LIMIT_320,
+ };
  
- 		switch (type) {
- 		case STATUSTYPE_INFO:
-+			spin_lock_irqsave(&pi->lock, flags);
- 			DMEMIT("%llu %llu %llu ", pi->historical_service_time,
- 			       pi->outstanding, pi->stale_after);
-+			spin_unlock_irqrestore(&pi->lock, flags);
- 			break;
- 		case STATUSTYPE_TABLE:
- 			DMEMIT("0 ");
 -- 
 2.53.0
 
