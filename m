@@ -1,103 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.58
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797842824;
-	b=SdSKZB9ex9KVI7qp2PfefuwopkWw26/KNKjI+n8eX7jgPk1HrdmN3cT1EnjA4VfxrHSs
-	 Wq2g7RpJg4U8Tnex1mM0k4+/X6/0NBLxFJhmK+zYVgWFQ64kMs1Gjn54rxuO+UVi5mzfx
-	 3aIrfVbHXSoZ/4Ou+/12DCMKkT9sdCkk+9I4Rrqb89wFredckUUZAFkooxrnHxImc0i1I
-	 /khRlWZPq+TMXRskuMp06wb9D8TtGU3ZkcqQ0ZvGXnrJs1WjIefE8wij86D70XKjK/mxd
-	 7cTODF7OZeqXzTpkkPAXfncSXk7PI/JmRFe1KevK7nVvA/KvSXmZBjJ2QiS/4nGlQbw==
+	t=1797842825;
+	b=G+SnrzTptYwaw5m/apfUdCeU1svlNXLO1JiLhx8g8fhaKIGfPzGi1ayuSs2qqyBdbq/N
+	 MB0xsqBnAA31Y3dQgGFARkz39LOkPJmtdg7D3X8CQhDqhLZ2WcwmN/ALPnY44ujMOcDFO
+	 eraQUO+HCjvPqDg/zfrWVJ1DDO0b9JpUPgBlfLii8zra/tlnNzhrggcPNLPKXZ5oeVYs2
+	 SL79e4WYI+m0+NSCmkUrpAvldmmvD17ox2S4yxwrUtYJ5pPDfphpAdmVXgsOm4WzY4Cbu
+	 n4IhNZIK75vyVhvDP33Yro2ftxeYzDrxBtTcGlI6CLlBvyu+78OzoS9HXnoqjiUPSGg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797842824;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Ku43egoyx+EC1DIqorGMo9ZUe9PPmAEZH3LLNLXwmW8=;
-	b=S7bjuMhIR60c+yUXVfLM7aL5mkYk1ETqQaehCkQr8uJUJbHUKJyymzB+Uwk2eMBULUDa
-	 NB0xDaFOHPB1M0eIfIskns7uKRdeK8TA4hokSBc9yX5bDVVC4wEMvhHKbYkjrQix9hBal
-	 VAD/dp1ikuAFmb3YhhsAEU7eQObFKMpUj+r2knE6cIzUFj7hacg+fXLH1WOiRbFTcdmuP
-	 3SYoWgQk07h94MlrPGZ7KoNMAtese0zdpztGnSyV9DOuA8EQFe5Kz37+q6droBYskgUDK
-	 0yiT8JtTpTmCPVjg1OfyC9Amia9JqUrJVoguS9xUdz03FgkuMMEevz9T+hWddKARjNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842825;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ewtxVslAWVWsBSb1/HwStBwFDwyGZzsdjBSe0ccOHL8=;
+	b=xKAsUnxltW8wPkcznRpTLYe7hiv9Bh+Bg8wjgXpPXgpNUwZI6CMqt6NQ/JqR+rO1V7g6
+	 A2nxIM9uPV0tb9k2MZntBNnJMmeEormEKhGx7qBHCrg/2cTNaBhYJqCPHZcVKikDO848l
+	 CTwjjr3e6RdB9tb83Hac8GXZPfqMu9/2ebMIT+RfNfFmjJ5eUYd11Hq14ecvWhAAIEnMh
+	 AsM33RiUeSN3jYSHUDZGRJesvUzYwzpqGLhBc4cdcHmJyKRUYO7QVuNDgHxNsqUhvc530
+	 E40SngHe7BjD5Usvu7eet/jcVYCyIjbQzHXq/dTlM1pO5P0z25JKUzph26acDU/rmkg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="yVe2/jkK";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.58
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012058.outbound.protection.outlook.com [52.101.53.58])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/J/oWSt";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31734606A683;
-	Mon, 21 Dec 2026 08:47:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31734606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D993606A686;
+	Mon, 21 Dec 2026 08:47:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yVe2/jkK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qsNdR3tnHLOR0g0RN0BLRKF3hloLH/OsKlI69QcTdoaBCnFkog93aCLqU2IHuBqNsHXrjnbsO0igNzAgMxPwKXU1Z7IorauwqlDydcK5Ne1MS6NAtZggXXdwI/k73LITuTn5L1slXGAynNO0WnFbqN2Vz3ayEoe/GWUbQOBg8yZg4RQxK9OXSznKysOkVie+apBB6T8G48z8iG6eARX1YJe3cmq8bJ3uSHLCOxmQNnO69DnIqdkaGLzcP7d+PWZZ7Ykgo7BJZs+H4S9IwKxGzTQ48l/+KYd/rMtvUNB+7/78RskJunH/jC4WjkHQB5D0k8vCQrPwiQa1OKAXbh4rYQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ku43egoyx+EC1DIqorGMo9ZUe9PPmAEZH3LLNLXwmW8=;
- b=a1ibrAx1CKRt+hU+9o9OehxaD+/IcZzRRksWSrrKHyWRCqelFjqya9+VSWZ4NTo0rwKJexDF4Rbq74Z1vH2Ns0nKhUD7nCaKHHjttJ+2UIQwz7dL+gCnQLkrtRhUgyqZ6lpKdu1CzfGOrI2F/7sIfrlqVJwX8quiW2U6AuU1MqkK0Oc/ROlxT6+As6jGSR8O0gge3gwBs24MK4Uvp76Nh9PSCnXz/xkWxuNjOZg1KpJJIvMFID7PCB0LhYbpyKVvkdvMnImnywqlZkPfrZtVk5xG2LqCB8AYeVnoIH/tcr7tdjNwmXn8LWKMi1Fu66BXdSuGfWt8wuMWyD8njCnwLg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ku43egoyx+EC1DIqorGMo9ZUe9PPmAEZH3LLNLXwmW8=;
- b=yVe2/jkKvUTLHZT3hyiRKvr+YdP3tV2y68i3+FySO/g50Upm9uJmvenCCi66oSDJKEcUVnJsNxEycGcMmpPIAZPAhnlcGgexG722G4xjgUXYOED96t/xCqUlm1nNrDpwd00c1CuxG49ykcZK87syjoCmgGTJwiXZVBsMjoRAEKI=
-Received: from DS7PR03CA0085.namprd03.prod.outlook.com (2603:10b6:5:3bb::30)
- by SA1PR12MB8947.namprd12.prod.outlook.com (2603:10b6:806:386::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 08:46:56 +0000
-Received: from CY6PEPF00000047.namprd03.prod.outlook.com
- (2603:10b6:5:3bb:cafe::3b) by DS7PR03CA0085.outlook.office365.com
- (2603:10b6:5:3bb::30) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 21 Dec 2026 08:46:56 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- CY6PEPF00000047.mail.protection.outlook.com (10.167.247.132) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 08:46:56 +0000
-Received: from airavat.amd.com (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
- 2026 02:46:53 -0600
-From: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
-To: <andreas.noever@gmail.com>, <westeri@kernel.org>, <YehezkelShB@gmail.com>
-CC: <Sanath.S@amd.com>, <mario.limonciello@amd.com>,
-	<linux-usb@vger.kernel.org>, Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	<stable@vger.kernel.org>
-Subject: [PATCH v4 4/6] thunderbolt: Defer DP tunnel creation while DPRX is pending
-Date: Mon, 21 Dec 2026 14:16:27 +0530
-Message-ID: <20261221084645.3177287-4-Basavaraj.Natikar@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261221-tb-dp-pcie-v4-0-Basavaraj.Natikar@amd.com>
-References: <20261221-tb-dp-pcie-v4-0-Basavaraj.Natikar@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/J/oWSt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797842825;
+	b=c8zXkT3YvaXZubMPeq+s7FSba+0UljS7pOHUim/hU8G2DiJiLIhOWb77sAVbGFi6ughb
+	 TwtRSiRuVvCEGqzIyYCZxJmJQ/GLxDK+rSoo2BQwih0v4wmSloVW6np+irY2a+M6XtAnk
+	 Ol3Ew6W9hlqJCSjLsYo3xVtiFNqLzPSIa0k1IsboFmXPaVQeU5u7udGLG2Lmp9Mxfy58i
+	 7/XZdqH9QX+uMYXIS/VII0eqxMaI8Cw4n1vZcDPGYtCeJPhZSX7M25Fxa35Rve12/Mp1o
+	 Bn6rmMJh2F8XRFg+5zmg/unZWcN92TjB4mCxbdJrbm+vesC4RQh+pUr/AyRNO8giEeQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797842825;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ewtxVslAWVWsBSb1/HwStBwFDwyGZzsdjBSe0ccOHL8=;
+	b=F+w9B4E2/rexWcwzsEOEW2IZbOCzAB2CJLTURzL1RbJADyIwMhzESLmAKyiGhM1xpJ8q
+	 FXaYMDo7MJV1E82kctZZ8rrY3Pz4lSmZptHsVNougFfxFkBpJF/7/bJlHon/MI45no6Cn
+	 BFtZsRNgJtBLmwRxaqAMl8u60oXQotZjf7rKFG1aighDsFE7OFJX0TYk13NEgmtQh1NpA
+	 jPo3oXssH9l4+m1Qs5RLIBp9nbwIz8EV/UpoZvkeRlQCw6sa3pyTuKseCUVElHO5IFUa9
+	 JFtWPYyhHHehJrDC0doVWsxyiiM4xgWFzENMmw0EbVMNXF70Wts1LGT8Pr2j+Cbg/Lw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 97F701F000DA;
+	Mon, 21 Dec 2026 08:47:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797842825;
+	bh=ewtxVslAWVWsBSb1/HwStBwFDwyGZzsdjBSe0ccOHL8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Z/J/oWStGoPhd1KEpfnJsUqq1qt6ZviUKmYYfUtEhwbQ7faIfBTkBb0+YVVY532th
+	 Sc2sgjxWdY894lL4QnWcBMGPqixEt3aZqGAjKz3No7ijdhgJRh84oELbfb/Dh4vnSc
+	 NIYn/RMttYTiQ62wT2D9yWevQU2ld+TxQDe9Skfn2Aum4mPzpZBartJoK77/a3C3OJ
+	 9PI9QheT58kyVPMbu0JzPaACZSO3A6w3uzShAyXdiJC2eG/X1LCuEm5DmNYMkhR8AX
+	 i3kjzJuJOtX1Gk2KwkNWJfbIbPTMnapw2+UB757zmNDxIf+pPTyEWuNtUEeC1hArxi
+	 qErhxi393mRrQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EF1D35610D;
+	Mon, 21 Dec 2026 08:47:03 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Subject: [PATCH v7 0/4] btrfs: fix truncates that fail at the qgroup limit
+Date: Mon, 21 Dec 2026 09:47:02 +0100
+Message-Id: <20261221-btrfs-truncate-qgroup-v7-0-5e1459bbf026@proton.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,193 +83,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY6PEPF00000047:EE_|SA1PR12MB8947:EE_
-X-MS-Office365-Filtering-Correlation-Id: b00043bb-4db3-4312-ce74-08df5f3ef83a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|82310400026|23010399003|1800799024|376014|56012099006|11063799006|6133799003|22082099003|18002099003|261028144727099003|261026121527099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261009223327099003|261009221727099003|261009220027099003|261009223027099003|261009221227099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	wgd9q7J3fS4yc6uc07/90+tvEMWAKGIzr7CJtlJUHJkRAC3UkEINnA3x9TuvfH0x1Xr9jCz1qV53raoSWxLfkeODySXmJuLib4lUPLm6tgjxVF0T9/HIN4+MPjhecJbmLrkqyhKh0ax0EyKX5QtUfppdkfvdI8ppBTypsnPm8tsleea6N2KTCDh9D2uQHG7TWCggM7OnNhsbQoqmfsceCKNTXx8ILmMQUrOPxgtSaCdsDhqG6PbcInsxN02nh8dQnwWV6cdB96H8Zbldcu49cNDu10ylaNbd1wa9v+agjmvPNpYi3uO/LHh78K7bIc6pzmj0BQWbykYVumg91l/F+DWV8Edy5eF/B8EcaZ1BtOsroiR3KraW0kkLfYkcmCwLMRQlka0fdYKIb1xGUbjE8URLIF34t1ZsI1YO0ZV/e+cY8aSU7DmslHscC9acGKHczYLnDm0irYM4ZB2PW3vROnG7QYblKp7Xg/i73PEhEHV9yxa2ZRKylmCFNjgKnBDSCLFKxOQWK8uNvkD3YOasDY2RtBE63slFc9DiLPDX02ENu59HZbwa9I0GXJLF+pNNkrn+NbAYG3yxlobSf7h3PAspgDT3Vh0EDwlc+INkYjqlMnxiA/XaXjbSH7XKTQN65dcmckAVzzCdPzf5h6nT/jZPIe1ZD1YNzF4YACw8TFC2bbKzrrR9He9WXE5VjEVH537U3isrMdTQ0jHupcNO6Q==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(6133799003)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223327099003)(261009221727099003)(261009220027099003)(261009223027099003)(261009221227099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Z40cLy4/jrUgdaMxCxuXgkFhcy8aqfHydtSxsSzn/1JsBu0bzB8UUdfC7+i6HrW+L0kWtzUD6cOZ8dSDDPNziMSJJ9YMRcp0+FzbMs9LD3C25DdxwL1IdmTa1CPHBoxH7wx4bbYHEia6yAxLQNZP1g1WfqcCSQSmrSM1Rah2Vy/ntAPejeGiV1SDu6tpYAYxJAp6ZCoySIbyk0l/wGgmBpF8lL4TV/O5fKyH2qdHPcPWEM+kjwuMvFYG9Cain9xMD6W52cqJs348abRDmsk7J+QzCjsDQjQe6yw+kW7yLf6vsv8jh2QETTzYpQxQ3TxPbFjzrOuVLzi6wtVXZjmWRYr+HIboa+yJADgIbPR3yHi7KeKqL19GaaIfZRyvEP6EgSV7MulIq3nDCDnJ9i0hlMAam8EwKj3+VYVC9dzYNTyZFWgq5t/xp8NnfG9S91GV
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 08:46:56.6224
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b00043bb-4db3-4312-ce74-08df5f3ef83a
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY6PEPF00000047.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8947
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XOTWrDMBAF4KsEraNgKfKPuuo9ShYaeRyrEMkdy
+ SYl+O6VEgKm4M3AG2Y+3oNFJIeRfRwejHBx0QWfQ3s8MDsaf0Xu+pyZrGQjZNVySDREnmj21iT
+ kP1cK88S7sxCYh+qVZfl3Ihzc/el+XV45zvCNNhWsXICJyIGMt2NZvdghEPd4T+VgdDEF+n02W
+ 1SB3iW6nRKL4hVH3WthAFsJ3edEIQV/uiErJZZ6o4h6T6mzoitpsJZgjZb/lWajSLGnNFlRoHu
+ lpBAD4FZZ1/UPb101WHkBAAA=
+X-Change-ID: 20261207-btrfs-truncate-qgroup-8311e8314d4c
+To: linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, 
+ Qu Wenruo <wqu@suse.com>, Filipe Manana <fdmanana@suse.com>, 
+ stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1954;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=o/1KrbuXd0exj6ACEnggL2CmEhtsotNoQm/FYFnjZng=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyN523NmdOOZNz6vj/gzH7F9YJTNzzYw3Cn+PXXKqfJ2
+ xgXfp+u0VHKwiDGxSArpsjS8f9GiE/It0/L4rT6YOawMoEMYeDiFICJaK9jZPj8Tmv6eWHX2o7P
+ 8xN6nhufnL297jW7dU/fXmv+k60LeXwYGdb9qp/Mvne2pU70wyUiPwXjLwdczhA3tW71O8p9Ij7
+ iHiMA
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
 
-Since commit d6d458d42e1e ("thunderbolt: Handle DisplayPort tunnel
-activation asynchronously") we do not wait for the DPRX capabilities
-read to complete anymore before the next DisplayPort tunnel is created.
-However, until the read completes the tunnel consumes as much as it
-reserved initially, see tb_dp_consumed_bandwidth(), so a tunnel created
-in the meantime may fail or end up with a reduced rate even though
-there would be enough bandwidth once the first one has settled.
+A shrinking truncate that fails with -EDQUOT can leave file extent items
+past the new size. A later write past EOF then over-counts nbytes, and
+"btrfs check" reports "nbytes wrong". btrfs/232 failed 11 of 360 runs
+because of it.
 
-For example Apple Pro Display XDR has two DP OUT adapters. On a 36000
-Mb/s link the first tunnel reserves 25920 Mb/s (HBR3 x4) and consumes
-17280 Mb/s (HBR2 x4) after the DPRX capabilities read. The second tunnel
-is created while the first one still waits so there is only 10080 Mb/s
-available and it is reduced to HBR x4. If the monitor ends up using
-that tunnel it cannot be driven in its native 6016x3384 resolution.
-Once the read has completed there is 18720 Mb/s available and the second
-tunnel gets HBR2 x4.
+Patch 3 lets the truncate transactions use the global reserve, as unlink
+does. Patches 1 and 2 fix two other steps that can still fail,
+the truncate of a compressed inline extent and the inode update
+in btrfs_setattr(). Patch 4 drops the extents that a failed truncate
+left past EOF when the file grows again.
 
-Fix this by deferring DisplayPort tunnel creation as long as the
-activation of a DisplayPort tunnel in the domain is in progress, that
-is it waits for DPRX. Once it completes tb_dp_tunnel_active() queues
-tunnel_dp_work to pair the remaining adapters. If the DPRX negotiation
-fails or something is unplugged the remaining adapters are paired
-already.
+In the fstests series, btrfs/368 tests patch 3 and btrfs/369 tests
+patch 1. The other reproducers are in linux-ntfs [1],
+tests/btrfs_truncate.sh.
 
-This applies to tunnels using bandwidth allocation mode too because the
-graphics driver enables it only after it has read the DPRX
-capabilities.
+[1] https://github.com/xerrni/linux-ntfs
 
-As a side effect a tunnel waiting for DPRX now delays the following
-DisplayPort tunnels of the domain. In our testing this was between 80
-ms and 3 seconds depending on whether the graphics driver was already
-running. If the read never completes the delay is dprx_timeout (12
-seconds by default, no limit if set to -1).
-
-Fixes: d6d458d42e1e ("thunderbolt: Handle DisplayPort tunnel activation asynchronously")
-Cc: stable@vger.kernel.org
-Suggested-by: Mario Limonciello <mario.limonciello@amd.com>
-Co-developed-by: Sanath S <Sanath.S@amd.com>
-Signed-off-by: Sanath S <Sanath.S@amd.com>
-Signed-off-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
 ---
- drivers/thunderbolt/tb.c     | 25 +++++++++++++++++++++++++
- drivers/thunderbolt/tb.h     |  2 +-
- drivers/thunderbolt/tunnel.c |  2 +-
- drivers/thunderbolt/tunnel.h | 15 +++++++++++++++
- 4 files changed, 42 insertions(+), 2 deletions(-)
+Changes in v7:
+- New patch 4, for a bug that is older than this series.
+- Patch 1: when the truncate fails, drop the page cache to the end
+  of the file, not only the folio at the new size.
+- Patch 1: set the new disk_i_size only after the last transaction has
+  started.
+- Patches 2 and 3: no changes, apart from the context in patch 3.
+- Link to v6: https://patch.msgid.link/20261221-btrfs-truncate-qgroup-v6-0-4b9d44211fbe@proton.me
 
-diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
-index 9377f04e6efa9..8c949a12dd876 100644
---- a/drivers/thunderbolt/tb.c
-+++ b/drivers/thunderbolt/tb.c
-@@ -1929,6 +1929,7 @@ static void tb_dp_tunnel_active(struct tb_tunnel *tunnel)
- 	struct tb_port *in = tunnel->src_port;
- 	struct tb_port *out = tunnel->dst_port;
- 	struct tb *tb = tunnel->tb;
-+	struct tb_cm *tcm = tb_priv(tb);
- 
- 	/*
- 	 * If the DPRX read was canceled the tunnel is already being torn
-@@ -1971,6 +1972,8 @@ static void tb_dp_tunnel_active(struct tb_tunnel *tunnel)
- 			 * CL0s to work.
- 			 */
- 			tb_increase_tmu_accuracy(tunnel);
-+			/* Pair the DP INs that were deferred */
-+			queue_delayed_work(tb->wq, &tcm->tunnel_dp_work, 0);
- 		}
- 	} else {
- 		struct tb_port *in = tunnel->src_port;
-@@ -2085,6 +2088,23 @@ static void tb_tunnel_one_dp(struct tb *tb, struct tb_port *in,
- 	pm_runtime_put_autosuspend(&in->sw->dev);
- }
- 
-+/*
-+ * A DP tunnel keeps its initial bandwidth reservation until DPRX completes,
-+ * so the next DP IN has to wait for it.
-+ */
-+static bool tb_dp_activation_in_progress(const struct tb *tb)
-+{
-+	const struct tb_cm *tcm = tb_priv(tb);
-+	struct tb_tunnel *tunnel;
-+
-+	list_for_each_entry(tunnel, &tcm->tunnel_list, list) {
-+		if (tb_tunnel_is_dp(tunnel) && tb_tunnel_is_activating(tunnel))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static void tb_tunnel_dp(struct tb *tb)
- {
- 	struct tb_cm *tcm = tb_priv(tb);
-@@ -2112,6 +2132,11 @@ static void tb_tunnel_dp(struct tb *tb)
- 			continue;
- 		}
- 
-+		if (tb_dp_activation_in_progress(tb)) {
-+			tb_port_dbg(port, "DP tunnel activation in progress, deferring\n");
-+			return;
-+		}
-+
- 		in = port;
- 		tb_port_dbg(in, "DP IN available\n");
- 
-diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
-index 7af19291f107d..3f230f3a71c2a 100644
---- a/drivers/thunderbolt/tb.h
-+++ b/drivers/thunderbolt/tb.h
-@@ -654,7 +654,7 @@ struct tb_cm_ops {
- 						   u32 *status);
- };
- 
--static inline void *tb_priv(struct tb *tb)
-+static inline void *tb_priv(const struct tb *tb)
- {
- 	return (void *)tb->privdata;
- }
-diff --git a/drivers/thunderbolt/tunnel.c b/drivers/thunderbolt/tunnel.c
-index b76683ff32d1e..fbd4b0c347e55 100644
---- a/drivers/thunderbolt/tunnel.c
-+++ b/drivers/thunderbolt/tunnel.c
-@@ -2381,7 +2381,7 @@ bool tb_tunnel_port_on_path(const struct tb_tunnel *tunnel,
- // Is tb_tunnel_activate() called for the tunnel
- static bool tb_tunnel_is_activated(const struct tb_tunnel *tunnel)
- {
--	return tunnel->state == TB_TUNNEL_ACTIVATING || tb_tunnel_is_active(tunnel);
-+	return tb_tunnel_is_activating(tunnel) || tb_tunnel_is_active(tunnel);
- }
- 
- /**
-diff --git a/drivers/thunderbolt/tunnel.h b/drivers/thunderbolt/tunnel.h
-index 5dedf742b14d8..0c483f2ce9d1b 100644
---- a/drivers/thunderbolt/tunnel.h
-+++ b/drivers/thunderbolt/tunnel.h
-@@ -151,6 +151,21 @@ static inline bool tb_tunnel_is_active(const struct tb_tunnel *tunnel)
- 	return tunnel->state == TB_TUNNEL_ACTIVE;
- }
- 
-+/**
-+ * tb_tunnel_is_activating() - Is tunnel activation in progress
-+ * @tunnel: Tunnel to check
-+ *
-+ * Return: %true if tb_tunnel_activate() has been called for @tunnel but
-+ * it is not fully activated yet.
-+ *
-+ * For DP tunnels this is the case until the DPRX capabilities read has
-+ * completed.
-+ */
-+static inline bool tb_tunnel_is_activating(const struct tb_tunnel *tunnel)
-+{
-+	return tunnel->state == TB_TUNNEL_ACTIVATING;
-+}
-+
- bool tb_tunnel_is_invalid(struct tb_tunnel *tunnel);
- bool tb_tunnel_port_on_path(const struct tb_tunnel *tunnel,
- 			    const struct tb_port *port);
--- 
-2.34.1
+---
+Ernest Borowski (4):
+      btrfs: keep the size when truncating a compressed inline extent fails
+      btrfs: do not fail setattr at the qgroup limit after a size change
+      btrfs: do not enforce qgroup limits on truncate transactions
+      btrfs: drop extents left past EOF when a NO_HOLES file grows
+
+ fs/btrfs/free-space-cache.c |   2 +-
+ fs/btrfs/inode-item.c       |   2 +-
+ fs/btrfs/inode-item.h       |   5 ++-
+ fs/btrfs/inode.c            | 107 +++++++++++++++++++++++++++++++++++---------
+ 4 files changed, 93 insertions(+), 23 deletions(-)
+---
+base-commit: fbedd949320b4a18845522c7d594abe4f3c7e80f
+change-id: 20261207-btrfs-truncate-qgroup-8311e8314d4c
+
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
+
 
