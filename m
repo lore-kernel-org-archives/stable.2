@@ -1,59 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873434;
-	b=WzmF9jzQDFVmDHIuxxBFO3DEanOmNT+1NAk68QQiQPVCV5sJzMf/GcEO/XxXnefXNTgl
-	 lWyg8qukpurewC9bPYb3xmqlvVF6eQVjRdKMB2ggbzuKDF32urvjP7sOl2/GvMMgDHPyP
-	 5/B+Abt3T3XaKiv7i6Sne4V+soGViXgKiQfQxhx+ZR1pLjCpnFn9RyttbgMsGSyIPgjsD
-	 66Q0eZQqpX6SkmcSzIDKkseMRZYKF6XpVqUyCG/vRKsuqAIqfXLOcvsQ7kh/NCeDYdm+m
-	 wTG+4LNfQ0VNtuvULXd3VvowPhQG7ZuKZNtI9IoA+kJmtsNhyRI+1IRgnxjZH4zHx3Q==
+	t=1797873440;
+	b=K/ms3LDljPfjLIFLUdfYHSo7TLJV8gIUxwKvBNqSAa8ydXvQRHTkvfSyNRmQKr2W5ofY
+	 NuC6ryKgecYGmPCUMJqN8kmJlBvHn1/0AIDmp4DY6qiezap5iNOgGexKiOMmPJughHSrV
+	 H9RKCHR6MzV6R2gU45y/jCN6hcZi/JebKFw5JDMeniUjJhTQKgxnrJS42Y1JFi3zyLo9P
+	 gwd6bFl00Lu9Herw4M4DyiW5hrZFp80ygd6JQHY52xQzq4QfjB0LL5FdVNlc1IrAjDJi5
+	 gj/Q/cWRN4UU8RrwJ3/DaXIsbSFl2HGd3WQLxqoar468Y52nVyElQ6BU/knCJmDXXaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873440;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DLl3Zwct7DGG2+0T9Of8h149j7ow/pmbo1EQGcp8wLA=;
-	b=M+2g/oLoi9gZZ7PzyFWpyigQ0FbJwmBBDq1PyygO/aqUJ04YSNF01ZhVDAruYrYJ5n2B
-	 KGPXhvEWTI7oU2erMbiNsegffj4nmPs9q7rs7aracrgAQsmu4e+4nLsfPBLWL6PIFdLr0
-	 qmK1BFksM5NqN7TQqSWyiI+An0SNzpAUcPHuKQrTM+Omy6uOFw9bGq0ARV4DqhbeuuDDw
-	 X5J2AQf0x5oCTI1lBmOUTXI3SjsRS3qTR01Paalx9lwXEPlJkNxMhTNv/PMPmcHScvShI
-	 r2I604mzHePavmfWNQMU4qPX4M02qS9X/ynCQUOwnH5jDzYqm76FstVYSQAEtMtcQrQ==
+	bh=mERD1mbyFw2Ahm4oGAsIID0O00oYCUFI6BjeHVSl7vs=;
+	b=e3s5UD8+EIhjbtvmlbICCq/jbrj8IRHQZxSikUgvCeOCW6xhMemJ3je+2pHWoC14CQJl
+	 FLwrCZH4QeGvbp+oD8zG3+A4nEkRj5Ov8Wp3PqWZwZu/htOqUIrNQUzHfQYhUjHdLJLPK
+	 AYpylqup3QGdrXf2OaVqwWjUa8z4hllMmlLo5Z3b1Y4HRymJTYx3c7tnHAi4PvOJWPkJP
+	 dXNYORbfgoU6n2qMfNt/YXPnYHWSN6hnvt1iO7zcX0QhVsk10bq6TYwMejd7EvLTlTQ2U
+	 mwuVGFgn9zwlYHMNlAIScNBNmIstXrv7E8OohHga4dnF9SUodAnVzJP5yOeECNd5g1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Pe8rsV/r";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PT8xCDXD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D48C8607EB2B;
-	Mon, 21 Dec 2026 17:17:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8FE606F9CB;
+	Mon, 21 Dec 2026 17:17:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pe8rsV/r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2DB21F000DE;
-	Mon, 21 Dec 2026 17:17:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PT8xCDXD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8071F008B3;
+	Mon, 21 Dec 2026 17:17:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873434;
-	bh=DLl3Zwct7DGG2+0T9Of8h149j7ow/pmbo1EQGcp8wLA=;
+	s=k20260515; t=1797873439;
+	bh=mERD1mbyFw2Ahm4oGAsIID0O00oYCUFI6BjeHVSl7vs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pe8rsV/r1yBfcpQFRR7MtX2LaO5+XhuPIaWqosZV8zIUxqHlnNYtfiA7q0YLP7PCi
-	 AXudzjzjvtgSRgBLPNNGXXaoKTvaIkC/oq+pXbauZwhBbWJH1sSAx0yg9YznE/VMap
-	 TtxUnD1aVXzr7Uij2w128cwA9HcM19rdhMOqtGQvcEjsNbC0YzBUJZ9FO827tc46YU
-	 RUgwmBXT4z1JtuxREu/1WAYmZMTNk53xYG56IIbRifopG5hN8MauiBLZ8vldMUZn3R
-	 u4mbytK+qeNJZog8bPbcnyR7URRx+Pn8vBAqbuiwr+pRcUxdE6o7HeHBrnIu7yBjky
-	 n0utcg7GDVBbQ==
+	b=PT8xCDXDWlKB5st2NCaX8wrXyezZYe2XmRUdqJKaMCYktj+TXL2OmUPTrYcB7OGN1
+	 T0VgW7u82g4xaQIJdVXmdsBysjCu+Nzv4K8ha3FoS7HTfE/eanzDvTbFfS2v3icsAE
+	 OsPoaZqEKcC3AOE04At++tV1p9LbypZsulpuqGB1pAvQmcswDPEtqNJjVtMlV990EV
+	 a/67lRNSz+L9PCPn+3OVbUBdgvEGdIB4LEct5iNYGdEVsI7fP6zZf2cdMxDXSiVHR1
+	 Om3G9gF2YWFLTARWB/mFj62rJPTO7+ttdd4bx2YWn8ieXj+yxMyW1ODy9XFcLp0o8M
+	 VBhN/1qKWv8og==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Qu Wenruo <wqu@suse.com>,
-	Boris Burkov <boris@bur.io>,
-	David Sterba <dsterba@suse.com>,
+Cc: Manikanta Maddireddy <mmaddireddy@nvidia.com>,
+	Thierry Reding <treding@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
-	clm@fb.com,
-	josef@toxicpanda.com,
-	linux-btrfs@vger.kernel.org,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: prevent use-after-free in btrfs_transaction::switch_commits
-Date: Mon, 21 Dec 2026 11:50:41 -0500
-Message-ID: <20261221171316.1184659-126-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] arm64: tegra: Use iommus for PCIe endpoint controllers
+Date: Mon, 21 Dec 2026 11:50:44 -0500
+Message-ID: <20261221171316.1184659-129-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,246 +74,285 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Qu Wenruo <wqu@suse.com>
+From: Manikanta Maddireddy <mmaddireddy@nvidia.com>
 
-[ Upstream commit 940983a3000361ddff834a1c55bdb0e9e47ed88b ]
+[ Upstream commit ee0dab4e823de3df0b7c3e1d2d5d7742fa376244 ]
 
-If a transaction is aborted during committing,
-btrfs_transaction::switch_commits can be non-empty, but the
-btrfs_transaction structure can be freed at the last
-btrfs_put_transaction() inside cleanup_transaction().
+Tegra PCIe endpoint controllers are platform devices and issue DMA as SoC
+masters. Attach them directly to the SMMU with an iommus property so the
+platform device gets an IOMMU fwspec and domain during probe.
 
-The btrfs_root::dirty_list entry still linked into switch_commits will
-point to already released memory, causing use-after-free.
+The endpoint controllers supported by the Tegra194/234 PCIe driver expose a
+single endpoint function. They do not need iommu-map or iommu-map-mask
+properties because there is no endpoint function/device ID mapping to
+express. Those properties also do not attach the endpoint controller
+platform device itself to the SMMU.
 
-Address this problem by manually deleting all entries inside
-btrfs_transaction::switch_commits.
+Use direct iommus properties for the Tegra194 and Tegra234 PCIe endpoint
+nodes and remove the unnecessary iommu-map properties from those nodes.
 
-And since we're here, also release the dirty_log_pages and qgroup
-swapped blocks for that root, which are only released during a
-successful switch_commit_roots() call.
-
-Reviewed-by: Boris Burkov <boris@bur.io>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Manikanta Maddireddy <mmaddireddy@nvidia.com>
+Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport **940983a300036** ("btrfs: prevent use-after-free in
-btrfs_transaction::switch_commits") to 7.3.y. It isn't a strong fix by
-itself on 7.3.6, so the main reason is that the next patch in the same
-series needs it. That patch, 58e844c3ba387, fixes a use-after-free
-reported by syzbot and isn't in 7.3.6 yet. It should go in together with
-this one.
+# Backport review: arm64: tegra: Use iommus for PCIe endpoint
+controllers (ee0dab4e823de)
+
+**Recommendation: YES.** On v7.3.6, a Tegra194 or Tegra234 PCIe
+controller run in endpoint mode is never attached to the SMMU. Its DMA
+has no stream mapping, and the default SMMU setting aborts such traffic.
+This seven-line DT change restores the attachment, and it only touches
+nodes that are disabled by default.
 
 ## Phase 1: Commit message
+- **1.1 Record:** Subsystem `arm64: tegra:` (DT). The verb is "Use"; the
+  stated intent is to attach the PCIe endpoint controller platform
+  devices to the SMMU with `iommus`.
+- **1.2 Record:** The only tags are the author's SoB (Manikanta
+  Maddireddy, NVIDIA PCIe developer) and Thierry Reding's SoB (Tegra
+  maintainer). There is no Fixes:, Reported-by:, Reviewed-by:, Tested-
+  by: or Link:.
+- **1.3 Record:** The endpoint controllers are platform devices that
+  issue DMA as SoC masters. `iommu-map`/`iommu-map-mask` "do not attach
+  the endpoint controller platform device itself to the SMMU", so the
+  device never gets an IOMMU fwspec or domain. The message names no
+  symptom.
+- **1.4 Record:** This is a hidden bug fix. The DT has described these
+  devices wrongly since v5.17 (T194) and since the Tegra234 PCIe nodes
+  were added in ec142c44b0261 (T234), as Phase 3 shows.
 
-- **1.1 Subject.** Record: [btrfs] [prevent] [stop roots staying linked
-  into `cur_trans->switch_commits` after an aborted commit frees the
-  transaction]
-- **1.2 Tags.** Record: Reviewed-by Boris Burkov; Signed-off-by Qu
-  Wenruo (author, a regular btrfs developer) and David Sterba (btrfs
-  maintainer). There is no Fixes:, Reported-by:, Link: or Cc: stable.
-- **1.3 Body.** Record: [When a transaction aborts partway through a
-  commit, the roots already moved to `switch_commits` stay linked to
-  that list] [The last `btrfs_put_transaction()` in
-  `cleanup_transaction()` then frees the list head, so the end entries'
-  `prev`/`next` point at freed memory] [No versions named] [The patch
-  also releases `dirty_log_pages` and qgroup swapped blocks for those
-  roots, which are otherwise only released by a successful
-  `switch_commit_roots()`]
-- **1.4 Hidden fix?** Record: [It is an explicit fix for a dangling
-  pointer, plus a small leak fix on the abort path]
-
-## Phase 2: Diff analysis
-
-- **2.1 Scope.** Record: [`fs/btrfs/disk-io.c`, +10/-0, only
-  `btrfs_cleanup_one_transaction()`] [Single-file, surgical]
-- **2.2 Flow.** Record: [Before: the abort cleanup leaves
-  `switch_commits` populated and the transaction struct is then kfree'd]
-  [After: each root is removed with `list_del_init()`, and its
-  `dirty_log_pages` and swapped blocks are released, the same per-root
-  work `switch_commit_roots()` does except for swapping the commit root]
-- **2.3 Mechanism.** Record: [Use-after-free / dangling list pointer,
-  plus a memory leak on the abort path] [Fixed by explicit unlinking
-  during transaction cleanup]
-- **2.4 Quality.** Record: [Obviously correct; it mirrors
-  `transaction.c:198-204`] [All three callers (`cleanup_transaction`,
-  `btrfs_cleanup_transaction` at disk-io.c:5029,
-  `warn_about_uncommitted_trans`) call it without holding a spinlock, so
-  the `cond_resched_lock` inside `btrfs_extent_io_tree_release` is safe]
-  [Only runs on error or abort cleanup; very low regression risk]
+## Phase 2: Diff
+- **2.1 Record:** Two files: `tegra194.dtsi` (+3/−6) and `tegra234.dtsi`
+  (+4/−8). It changes 7 `pcie-ep@*` nodes, 3 on T194 and 4 on T234. Each
+  node drops 2 lines and gains 1.
+- **2.2 Record:** Before: `iommu-map = <0x0 &smmu SID 0x1000>; iommu-
+  map-mask = <0x0>;`. After: `iommus = <&smmu SID>;` with the same SID
+  and SMMU instance.
+- **2.3 Record:** Hardware-description fix, a missing IOMMU binding for
+  a DMA master. In `drivers/iommu/of_iommu.c:136`, `iommu-map` is only
+  consulted for `dev_is_pci()` devices. Platform devices go through
+  `of_iommu_configure_device()`, which reads `iommus`. So the EP
+  platform device gets no fwspec.
+  - Without a fwspec, `tegra_dev_iommu_get_stream_id()` returns false.
+    `tegra186_mc_probe_device()` then never programs the MC stream-ID
+    override for the PCIEx clients, and the SMMU has no stream-match
+    entry for them.
+  - `ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT` defaults to y, so that DMA is
+    aborted ("Blocked unknown Stream ID"). This covers host writes into
+    EPF BAR buffers and the EP's eDMA.
+- **2.4 Record:** The fix is obviously correct: same SIDs, same SMMU
+  instances, and the same pattern every other Tegra platform device
+  uses. It is minimal. The risk is confined to EP mode, which is off by
+  default.
 
 ## Phase 3: Git history
-
-- **3.1 Blame.** Record: [The `switch_commits` mechanism is old:
-  `commit_cowonly_roots` lines date from 2014-2015 (Josef Bacik), and
-  `btrfs_cleanup_one_transaction` from 2012 onward] [The dangling-
-  pointer issue is long-standing and present in 7.3.6]
-- **3.2 Fixes: tag.** Record: [None; not applicable]
-- **3.3 Related commits.** Record: [Patch 2/3 of the v4 series "btrfs:
-  fix a UAF where btrfs_root::dirty_list is freed but still referred"]
-  [Patch 1/3 (locking consistency) was dropped after Boris's review]
-  [Patch 3/3 = 58e844c3ba387 "btrfs: fix use-after-free on quota enable
-  allocation failure" (syzbot), whose original message says it relies on
-  this patch] [Later hardening 27f3c7c53e6d8 and 6ad5b356020db is
-  optional, not a prerequisite]
-- **3.4 Author.** Record: [Qu Wenruo is a core btrfs developer; applied
-  by the maintainer]
-- **3.5 Dependencies.** Record: [Uses only
-  `btrfs_extent_io_tree_release()` and
-  `btrfs_qgroup_clean_swapped_blocks()`, both present in 7.3.6
-  (`qgroup.h` is already included)] [Standalone]
+- **3.1 Record:** On T194, ba02920c51deb (v5.14, which carried a
+  `Fixes:` tag) added `iommus` plus `iommu-map` to all PCIe nodes,
+  endpoint nodes included. Its message said that without them "by
+  default the ARM SMMU will fault". 1ff75059077c0 (v5.17) then removed
+  `iommus` from all 9 nodes, reasoning that "the iommus property is not
+  needed since we use iommu-map". That holds for the root-port nodes but
+  not for the endpoint nodes, so EP has been broken since v5.17. On
+  T234, the endpoint nodes never had `iommus` (ec142c44b0261 introduced
+  the `iommu-map` form).
+- **3.2 Record:** There is no Fixes: tag. The effective regressing
+  commit, 1ff75059077c0, is in this tree.
+- **3.3 Record:** It is a standalone single patch. There have been no
+  follow-ups or reverts in mainline up to v7.4-rc4+ (origin/master).
+- **3.4 Record:** The author is NVIDIA's active Tegra PCIe developer,
+  with many tegra194 EP and DWC commits in 7.1–7.3 (BAR rework, PERST#
+  handling and others), so EP mode is in active use.
+- **3.5 Record:** No prerequisites. The SID macros and SMMU labels all
+  exist in v7.3.6.
 
 ## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig` finds v1 only, at https://patch.msgid.link/20
+  260923071320.1131096-1-mmaddireddy@nvidia.com. The thread mbox has no
+  replies (no NAKs, no stable discussion), and the applied version
+  matches v1.
+- **4.2 Record:** It went to the DT binding maintainers (Rob, Krzysztof,
+  Conor), Thierry and Jon Hunter, and the devicetree and linux-tegra
+  lists. Thierry applied it.
+- **4.3–4.5 Record:** There is no bug report link. I did not search
+  lore/stable further. The commit is in v7.4-rc1.
 
-- **4.1 Discussion.** Record: [b4 dig: v4 2/3 at
-  `39a88e84c0b5...@suse.com`, with revisions v2, v3, v4 and a resend as
-  v5 1/2] [The applied text matches v4/v5] [v4 changelog: "Also cleanup
-  qgroup swapped blocks and dirty_log_pages"]
-- **4.2 Reviewers.** Record: [Boris Burkov gave Reviewed-by ("Fixes look
-  good overall")] [Filipe Manana's v5 comment was about leaks still left
-  in `dirty_cowonly_roots`. Qu called that an existing problem, handled
-  by the separate follow-up series; nobody objected to this patch]
-- **4.3 Bug report.** Record: [The syzbot report (extid
-  947286c775f432b073a8) belongs to patch 3: KASAN slab-use-after-free in
-  `add_root_to_dirty_list()` after a failed `btrfs_quota_enable()`,
-  reached from the quota ioctl and mount/remount]
-- **4.4 Series.** Record: [The cover letter calls this patch "an
-  existing bug exposed by Sashiko, which also affects the last UAF fix"]
-  [Without it, patch 3's `list_del_init(&quota_root->dirty_list)` after
-  a failed commit would write into the freed `switch_commits` head]
-- **4.5 Stable.** Record: [Not mentioned on the stable list; not in
-  `stable-queue/queue-7.3`]
+## Phase 5: Code semantics
+- **5.1–5.4 Record:** The affected path is `of_dma_configure` →
+  `of_iommu_configure` → arm-smmu-nvidia `probe_finalize` →
+  `tegra_mc_probe_device`, run at platform-device probe. EPF drivers
+  allocate their BAR backing with `dma_alloc_coherent(epc->dev.parent)`,
+  which is this platform device, and program the inbound ATU with the
+  returned address. With an IOMMU domain, that address is an IOVA the
+  SMMU translates. Without one, the transactions are blocked.
+- **5.5 Record:** I found no code in v7.3.6 `drivers/pci/endpoint/` or
+  the DWC/Tegra EP drivers that uses `iommu-map`, so removing it loses
+  nothing.
 
-## Phase 5: Semantic analysis
-
-- **5.1 Function.** Record: [`btrfs_cleanup_one_transaction()`]
-- **5.2 Callers.** Record: [`cleanup_transaction()` (any failed commit),
-  `btrfs_cleanup_transaction()` (unmount after an error),
-  `warn_about_uncommitted_trans()` (end of `close_ctree`)]
-- **5.3 Callees.** Record: [List manipulation, an extent_io_tree
-  release, a qgroup rbtree release]
-- **5.4 Reachability.** Record: [Roots enter `switch_commits` in
-  `commit_fs_roots`, `commit_cowonly_roots` and
-  `btrfs_commit_transaction` (transaction.c:1408, 1551, 2536-2542)] [Any
-  commit failure between those points and `switch_commit_roots()` leaves
-  dangling links] [In 7.3.6 alone, I found nothing that touches those
-  `dirty_list` links after the abort, because new transactions are
-  refused (EROFS). So the dereference becomes real once patch 3 adds its
-  `list_del_init`] [The swapped-blocks leak on abort is real but small]
-- **5.5 Similar patterns.** Record: [The same per-root cleanup already
-  exists in `switch_commit_roots()`]
-
-## Phase 6: Local tree (v7.3.6)
-
-- **6.1 Code present?** Record: [Yes, identical code at disk-io.c:4969]
-- **6.2 Apply.** Record: [`git apply --check`: clean, hunk offset 14
-  lines]
-- **6.3 Already fixed?** Record: [No; neither 940983a300036 nor
-  58e844c3ba387 is in v7.3.6]
+## Phase 6: This tree
+- **6.1 Record:** The tree is v7.3.6. All 7 endpoint nodes carry the
+  exact `iommu-map` lines being replaced. Board files (p2972, p3509,
+  p3737, p3768) fully describe the endpoint nodes with `status =
+  "disabled"`; users enable them with an overlay.
+- **6.2 Record:** `git apply --check` applies cleanly (T194 hunks at
+  offset −4).
+- **6.3 Record:** No other fix for this is present.
 
 ## Phase 7: Subsystem
-
-- **7.1 Subsystem.** Record: [fs/btrfs; IMPORTANT, a widely used
-  filesystem]
-- **7.2 Activity.** Record: [Very active; many btrfs abort-path fixes in
-  7.4]
+- **7.1 Record:** arm64 DT, NVIDIA Tegra194/234 (Jetson AGX Xavier, Orin
+  and IGX). PERIPHERAL, platform-specific.
+- **7.2 Record:** Active; the PCIe EP code changed a lot in 7.1–7.3.
 
 ## Phase 8: Impact and risk
-
-- **8.1 Affected users.** Record: [btrfs users whose transaction commit
-  aborts; the quota-enable path in particular]
-- **8.2 Trigger.** Record: [A transaction abort during commit (I/O
-  error, ENOMEM, corruption)] [syzbot reaches the related path through
-  the quota ioctl, which needs CAP_SYS_ADMIN]
-- **8.3 Severity.** Record: [On its own: latent dangling pointers plus a
-  small leak, MEDIUM] [Together with patch 3: prevents a KASAN UAF
-  write, HIGH]
-- **8.4 Risk/benefit.** Record: [Benefit: medium alone, high as the
-  companion of the syzbot fix] [Risk: very low; 10 lines on the abort
-  cleanup path only]
+- **8.1 Record:** Affects only Tegra194/234 users who run a controller
+  in PCIe endpoint mode.
+- **8.2 Record:** It triggers on any DMA through the EP controller (BAR
+  accesses into EPF buffers, eDMA), with the SMMU enabled as it is by
+  default. That is deterministic, not a race.
+- **8.3 Record:** EP data transfer fails with SMMU aborts and faults.
+  The feature does not work: MEDIUM-HIGH.
+- **8.4 Record:** The benefit is a working EP mode on supported
+  hardware. The risk is very low: 7 lines of DT in disabled-by-default
+  nodes, and root-port mode is untouched.
 
 ## Phase 9: Synthesis
-
-**For backporting:**
-- The patch removes real dangling pointers into a freed transaction and
-  fixes a small leak on abort.
-- It is tiny, obviously correct and reviewed.
-- It applies cleanly to 7.3.6.
-- 58e844c3ba387, a syzbot UAF fix that applies to 7.3.6, depends on it.
-
-**Against:**
-- On 7.3.6 alone I found no code that reads the dangling links after an
-  abort, so the UAF it names is mostly latent here.
-
-**Unresolved:**
-- I did not build or run anything.
-- I did not look for exotic post-abort paths beyond the grep of every
-  `dirty_list` user.
-
-**Stable rules (9.2):**
-1. Obviously correct and tested: **PASS**
-2. Fixes a real bug: **PASS** (leak; dangling pointers that patch 3
-   would dereference)
-3. Important issue: **PASS**, as part of the UAF fix pair
-4. Small and contained: **PASS** (+10 lines)
-5. No new features or APIs: **PASS**
-6. Applies to the local tree: **PASS**
-
-**Exception category (9.3):** none applies.
+- **9.1 For:** It corrects a wrong hardware description with a concrete
+  fault mechanism, verified in the code (of_iommu, tegra186 MC, arm-smmu
+  bypass default). The defect dates to v5.17 and has been present ever
+  since, including in this tree. The patch is tiny, applies cleanly and
+  needs nothing else. Precedent: ba02920c51deb fixed the same SMMU-fault
+  class for these nodes with a `Fixes:` tag.
+- **9.1 Against:** No user report, no symptom in the message, no review
+  tags, and endpoint nodes are disabled by default.
+- **9.1 Unresolved:** I have no runtime confirmation of the SMMU fault
+  on v7.3.6. The mechanism is derived from reading the code.
+- **9.2 Stable rules:**
+  1. Correct: PASS
+  2. Real bug: PASS (EP DMA blocked)
+  3. Important: PASS (a hardware feature is non-functional)
+  4. Small: PASS (7 insertions, 14 deletions)
+  5. No new feature: PASS
+  6. Applies: PASS
+- **9.3 Exception category:** DT fix for an incorrect hardware
+  description of existing hardware.
+- **9.4 Decision:** YES.
 
 ## Verification
-- [Phase 1] Tags: Reviewed-by Boris Burkov; no Reported-by:, Fixes: or
-  Cc: stable.
-- [Phase 2] Read the diff and `switch_commit_roots()`
-  (transaction.c:185-221); the added loop matches its per-root cleanup.
-- [Phase 3] Upstream commit 940983a300036, first in v7.4-rc1. Series
-  partner 58e844c3ba387 is upstream, not in v7.3.6, and carries no
-  Fixes: or stable tag.
-- [Phase 3] `git log 940983a300036..origin/master --grep=940983a30003`:
-  no follow-up fixes.
-- [Phase 4] b4 dig `-a` and `-m`: v2→v4 history, Boris's review, Qu
-  dropping patch 1/3, and the cover letter's dependency statement.
-- [Phase 4] lei: the v5 thread has Filipe's comment, which Qu answered
-  with the separate cleanup series (27f3c7c53e6d8, 6ad5b356020db).
-- [Phase 5] Grepped every `dirty_list` user in fs/btrfs; checked the
-  locking context of all three callers.
-- [Phase 6] `git describe` = v7.3.6; `git apply --check` is clean; both
-  helpers are declared in headers that disk-io.c includes.
-- [Phase 6] Not in `~/stable-queue` queue-7.3.
-- UNVERIFIED: no runtime test, and no confirmation that the syzbot
-  reproducer triggers on 7.3.6. Its code path in `btrfs_quota_enable()`
-  matches the pre-fix code by inspection.
+- [Phase 1] `git show ee0dab4e823de`: only two SoBs; in v7.4-rc1 (`git
+  describe --contains`: v7.4-rc1~162^2^2~4).
+- [Phase 2] `drivers/iommu/of_iommu.c:92-96,136`: `iommu-map` is used
+  only for PCI devices; platform devices use `iommus`.
+- [Phase 2] `include/linux/iommu.h:1622` and
+  `drivers/memory/tegra/tegra186.c:126`: the MC SID override needs a
+  fwspec.
+- [Phase 2] `drivers/iommu/arm/Kconfig:30`:
+  `ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT` defaults to y; `arm-smmu.c`
+  blocks unknown stream IDs.
+- [Phase 3] `git log -S`: ba02920c51deb added `iommus` to the T194 EP
+  nodes; 1ff75059077c0 (v5.17) removed `iommus` from all 9 T194 PCIe
+  nodes; T234's `iommu-map` came in with ec142c44b0261.
+- [Phase 3] No follow-ups or reverts to these files or bindings in
+  `ee0dab4e823de..origin/master`.
+- [Phase 4] `b4 dig -a` found a single v1. The `-m` mbox holds 1 message
+  and no replies.
+- [Phase 5] `grep` of `drivers/pci/endpoint`, `pcie-designware-ep.c` and
+  `pcie-tegra194.c`: none of them use `iommu-map` or `of_map_id`.
+- [Phase 6] `git describe HEAD` = v7.3.6. All 7 target nodes are
+  present. `git apply --check` is clean (offset −4 on T194).
+- [Phase 6] Board files keep the endpoint nodes `status = "disabled"`.
+  The SMMU nodes (`smmu`, `smmu_niso0`, `smmu_niso1`) have no `status`
+  line, so they are enabled.
+- UNVERIFIED: there is no runtime reproduction of the SMMU fault in EP
+  mode on v7.3.6, and I did not check whether dtbs_check accepts
+  `iommus` under the EP binding (the binding is unchanged upstream as
+  well).
 
 **YES**
 
- fs/btrfs/disk-io.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ arch/arm64/boot/dts/nvidia/tegra194.dtsi |  9 +++------
+ arch/arm64/boot/dts/nvidia/tegra234.dtsi | 12 ++++--------
+ 2 files changed, 7 insertions(+), 14 deletions(-)
 
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index bbea7253fa2b0..951b07cb7d047 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -4989,6 +4989,16 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans)
- 		list_del_init(&dev->post_commit_list);
- 	}
+diff --git a/arch/arm64/boot/dts/nvidia/tegra194.dtsi b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
+index d713d67f2611e..179865b4a03e1 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra194.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
+@@ -2603,8 +2603,7 @@ pcie-ep@14160000 {
+ 			interconnects = <&mc TEGRA194_MEMORY_CLIENT_PCIE4R &emc>,
+ 					<&mc TEGRA194_MEMORY_CLIENT_PCIE4W &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu TEGRA194_SID_PCIE4 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu TEGRA194_SID_PCIE4>;
+ 			dma-coherent;
+ 		};
  
-+	while (!list_empty(&cur_trans->switch_commits)) {
-+		struct btrfs_root *root;
-+
-+		root = list_first_entry(&cur_trans->switch_commits,
-+					struct btrfs_root, dirty_list);
-+		list_del_init(&root->dirty_list);
-+		btrfs_extent_io_tree_release(&root->dirty_log_pages);
-+		btrfs_qgroup_clean_swapped_blocks(root);
-+	}
-+
- 	btrfs_destroy_delayed_refs(cur_trans);
+@@ -2696,8 +2695,7 @@ pcie-ep@14180000 {
+ 			interconnects = <&mc TEGRA194_MEMORY_CLIENT_PCIE0R &emc>,
+ 					<&mc TEGRA194_MEMORY_CLIENT_PCIE0W &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu TEGRA194_SID_PCIE0 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu TEGRA194_SID_PCIE0>;
+ 			dma-coherent;
+ 		};
  
- 	cur_trans->state = TRANS_STATE_COMMIT_START;
+@@ -2795,8 +2793,7 @@ pcie-ep@141a0000 {
+ 			interconnects = <&mc TEGRA194_MEMORY_CLIENT_PCIE5R &emc>,
+ 					<&mc TEGRA194_MEMORY_CLIENT_PCIE5W &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu TEGRA194_SID_PCIE5 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu TEGRA194_SID_PCIE5>;
+ 			dma-coherent;
+ 		};
+ 
+diff --git a/arch/arm64/boot/dts/nvidia/tegra234.dtsi b/arch/arm64/boot/dts/nvidia/tegra234.dtsi
+index 5e29316a4d759..6fb2ff1253c41 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra234.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra234.dtsi
+@@ -4694,8 +4694,7 @@ pcie-ep@140e0000 {
+ 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE10AR &emc>,
+ 					<&mc TEGRA234_MEMORY_CLIENT_PCIE10AW &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu_niso1 TEGRA234_SID_PCIE10 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu_niso1 TEGRA234_SID_PCIE10>;
+ 			dma-coherent;
+ 
+ 			status = "disabled";
+@@ -5099,8 +5098,7 @@ pcie-ep@141a0000 {
+ 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE5R &emc>,
+ 					<&mc TEGRA234_MEMORY_CLIENT_PCIE5W &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu_niso0 TEGRA234_SID_PCIE5 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu_niso0 TEGRA234_SID_PCIE5>;
+ 			dma-coherent;
+ 
+ 			status = "disabled";
+@@ -5195,8 +5193,7 @@ pcie-ep@141c0000 {
+ 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE6AR &emc>,
+ 					<&mc TEGRA234_MEMORY_CLIENT_PCIE6AW &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu_niso0 TEGRA234_SID_PCIE6 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu_niso0 TEGRA234_SID_PCIE6>;
+ 			dma-coherent;
+ 
+ 			status = "disabled";
+@@ -5291,8 +5288,7 @@ pcie-ep@141e0000 {
+ 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE7AR &emc>,
+ 					<&mc TEGRA234_MEMORY_CLIENT_PCIE7AW &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu_niso1 TEGRA234_SID_PCIE7 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu_niso1 TEGRA234_SID_PCIE7>;
+ 			dma-coherent;
+ 
+ 			status = "disabled";
 -- 
 2.53.0
 
