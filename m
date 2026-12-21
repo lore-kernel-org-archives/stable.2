@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875328;
-	b=4BesqIIukkvdmx26j6q93cez0FleOtn+CmRV6V4Gtmyfz5W5fzsLFnEev75DFD/4PNhs
-	 s6sffkckMnYQsdfvf5Ws71jHAhVvNYyPO0te8ce+DSb7/EKzJI8MsQZy2gSN/Rf8lD45w
-	 4uE2O9Q7+aXBsrxIxXvOmk/lpozZ+PLNmXaZVxry4n9r/ROeFKNKECoNIag33AdCA2Hqw
-	 gDti68mh2c29IX7RBrnUBJtgQgGsvpTocuHixJDL9Ppfkkoc9YImocIR5p9TePRUVepOA
-	 Ytq9DHzNz9U+hy558MW2x8Lyf332t0cSasWNtckwmdFG9ADbQpPXuHNf7anygPWMh7Q==
+	t=1797875332;
+	b=Q/wMc5ONaOTzqkapZaCB+i7/HTIhNj0AjfGUX0Nfwaaom631wqkwdrD8lfE6mcNWh42d
+	 mvBNEFdO4RykVENS101XFdWKwAztffoWNkAYoPmaf8zJzMc2djTdC06rPa3GJrM516EHP
+	 Fup6fgZnXdMzVANJJ1h3P7byTmIvJEPJ6O3+jLkT6hQRNTaXCyQFDsPFSveHii/1hEmXj
+	 QG7s/L7+6642jHYn5teyEqCVo4chD96mSnc5HPL7lXvvKiY5a3+ckZk4Baaf+PWGgccPQ
+	 X8uSzSxSwcemfGk8yWsPOuiRYWw5AcIEejQSR6EJeN9eBLt8izIlmsI2CVzA+os5gkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875332;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=lsH/FZZrKj6yP3k9yQlYMTl8Fs+iHbvlbEL2w1WbdHU=;
-	b=ctVEf+1HlshjzVA4TxWSDdJk8lC3xQ0LBIkINu8/hURckjZG74O21NBWNfbWC5CtcNGX
-	 n6xXmHHmsTVROmvtlGo9r7fQUpry9k68f4EHqLPlvcgZ6vPE4tDKMEQbh/3CiurfhyrBR
-	 v5f/bkz2/fsHbjOJHeFfwORRjT1g9HPt7tmoKOoZxx/NTLUcvqC3TcCQrmSriaFFC7buI
-	 52EzTT5m2ChbvwlwsuaKLxZ5rnjaVXorTt9yjvZKTboSsGjuP6LoP4ttxYsaFABlOrMSd
-	 ip401uRAajpZ/8nO5NTP3JFDPQhKltagzg4Lstvg1Z9WNT/CWtEF6bYkhsfBkIWh8FA==
+	bh=dVZSFI+wrOlDEEZTIU1EZZZgrwREN+GyOm46/5zWQTw=;
+	b=JJBLjBISXzL534R/TRvs/eZFdlo6f3ExYMtBucR9KDRk/rEgj92i7vnoaYK1KfF75CS2
+	 aQvAJPEMcYB+gEYAWzUbVWUzyvTxVTJYCJL6BE1JcWQ5cZQymnUu01gdpofcv/tEY0PML
+	 rsFXli/HGAkirpgTubKYsU8RUeRfNpZdshBXBqhqtrHsvYCszcTMHOdu8divp1Td+HqoK
+	 DOpiUeZAn0uhf4Uwx7c7bP8ljFYeQYO5+wJ/YPCZdywZK8yedR0dJ7/JsRSKBmNr+cM5n
+	 M1ig8ZRvGy9agBrnAGHDZFlETUo3CPZw9EDjHsT6cKXgo9Sfkx+/+qDSUvXIAe0+Blg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGKHdXKV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dU7IOX26;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5472460D6C4E;
-	Mon, 21 Dec 2026 17:48:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677126074FA3;
+	Mon, 21 Dec 2026 17:48:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGKHdXKV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8F31F000D9;
-	Mon, 21 Dec 2026 17:48:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dU7IOX26
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4091F000DB;
+	Mon, 21 Dec 2026 17:48:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875328;
-	bh=lsH/FZZrKj6yP3k9yQlYMTl8Fs+iHbvlbEL2w1WbdHU=;
+	s=k20260515; t=1797875331;
+	bh=dVZSFI+wrOlDEEZTIU1EZZZgrwREN+GyOm46/5zWQTw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SGKHdXKVhhGBLnOFQCFzA/abx9OwRQ1KYhGU1nNvzgbQMwTNTqL5hGsmm78+1K7/t
-	 i+NXbQr3mco4gAZHxArvMEPAPttMo5glVJxIO+/XX0wijEOifypGgXEbZDzo2IBOxc
-	 +KRI1rNhAUOlXyIh+ByCEtqZ+u03CK3HUcCGnFDGd7phgBaTtH8bCISEOaN+RV9PzK
-	 FRpyq18NQRkm4CefybhJ3o+n7G2lVh/J8Y9jiHob/oLMWJoySpL5d2fbOZNsyLHmVP
-	 3twUrxbqPEweM99Veg96me/cEeij5YY8JzFQPx4FFKQ5F9zrfztcSSGVFDgHGkXIrn
-	 r1Re2P2IG2/mg==
+	b=dU7IOX26FIZtzq9eYckBmr3Q0B16e+KnTvluKN9wAkxiJnOYLSRRQMafnFEC7f8vp
+	 ZZs+lDqUmDEtaXKAUJgzQ93D9CpGn2t23DdmKGLhSn34INnQXQgEhh2tuptDCYu1Ny
+	 +x5TTRinfxkRIFH/vhLMHlMMFguvkCoYT4AiErzDhm23T55l0R8A9xBfNnON5icMFv
+	 4Yj/vAKiXJfClMcgPFSIvli7BTHdBXzqfyTnDn6wYYthITLLQV9aECmBzaxI/DK0vn
+	 4vpaM3ZWECGCyLto3an+mAA8lxkFgsKeMqRz/h/tY6eccDpWQ3PLi4pNXBN2wAJlMA
+	 sYObyzpNQUiGQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bui Viet Dung <dungvn2345@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Sagi Maimon <maimon.sagi@gmail.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
+	radhey.shyam.pandey@xilinx.com,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
+	michal.simek@xilinx.com,
 	netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: Pin module for hwflags debugfs file operations
-Date: Mon, 21 Dec 2026 12:07:54 -0500
-Message-ID: <20261221171316.1184659-1159-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: axienet: do not report TX completions as NAPI work
+Date: Mon, 21 Dec 2026 12:07:56 -0500
+Message-ID: <20261221171316.1184659-1161-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,348 +76,373 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bui Viet Dung <dungvn2345@gmail.com>
+From: Sagi Maimon <maimon.sagi@gmail.com>
 
-[ Upstream commit 507b014f7f744b2a1317e87babe7c20b7d950f72 ]
+[ Upstream commit f9d58127380a5370b207279a215ff1d8ce37a018 ]
 
-An open debugfs file retains its file_operations pointer in the
-debugfs proxy state. However, hwflags_ops in net/mac80211/debugfs.c
-has no .owner set to THIS_MODULE.
+axienet_tx_poll() reclaims every completed TX descriptor in one pass:
+it passes lp->tx_bd_num to axienet_free_tx_chain() as the descriptor
+limit, and @budget is only used as the napi_consume_skb() bulk-free
+hint.  It then returns the number of packets reclaimed, which is bounded
+by the ring size rather than by the budget, so the poll can report more
+work than it was given.  This was seen after TX completion interrupts
+had not been taken for a while and a full ring was reclaimed at once:
 
-As a result, full_proxy_open_regular() calls fops_get() which succeeds
-without taking a reference to the mac80211 module. When CONFIG_MAC80211=m
-and wireless debugfs is enabled, a userspace process can open the
-hwflags debugfs file and keep the file descriptor open while the module
-is unloaded (rmmod mac80211).
+  eth0: NAPI poll function axienet_tx_poll+0x0/0x180 [xilinx_emac]
+        returned 96, exceeding its budget of 64.
 
-When the userspace process subsequently closes the descriptor,
-full_proxy_release() accesses the already unmapped file_operations
-structure, triggering a kernel oops in full_proxy_release():
+netpoll is affected as well.  poll_one_napi() polls with a budget of 0
+to reclaim the TX path only, and warns once if any work is reported.
 
-  BUG: unable to handle page fault for address: fffffbfff8056f03
-  #PF: supervisor read access in kernel mode
-  Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:full_proxy_release+0x8e/0x140
-  Call Trace:
-   <TASK>
-   __fput+0x39f/0xa60
-   fput_close_sync+0xff/0x200
-   __x64_sys_close+0x8c/0xf0
-   do_syscall_64+0x115/0x6a0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+TX completions are not budgeted work: Documentation/networking/napi.rst
+lets a poll process any number of them.  Do as bcmgenet does since
+commit a58cdf56b6eb ("net: bcmgenet: complete Tx NAPI after one reclaim
+pass"): reclaim the ring, complete NAPI with no work done, re-enable the
+TX completion interrupt and return 0.  Re-enabling the interrupt raises
+it straight away if more completions are already pending, so none is
+left behind.  This also drops the extra poll that used to follow a full
+budget's worth of completions, which only found an empty ring.
 
-The issue was discovered via manual code audit of
-net/mac80211/debugfs.c.
+netpoll polls with a budget of 0 and must not complete NAPI, so skip
+the completion then; napi_complete_done() refuses it in that case
+anyway.
 
-Set .owner = THIS_MODULE on hwflags_ops so that debugfs pins the
-module until all open file descriptors have been closed.
-
-Signed-off-by: Bui Viet Dung <dungvn2345@gmail.com>
-Link: https://patch.msgid.link/20261008052412.541780-1-dungvn2345@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Sagi Maimon <maimon.sagi@gmail.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261004065930.1004953-1-maimon.sagi@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `507b014f7f744` to the checked-out **Linux v7.3.6** tree. Its
-`hwflags_ops` table has the missing owner, and its debugfs release path
-dereferences that table on final close. The patch applies cleanly. A
-before-and-after modular build confirmed that the single added line
-gives the table a reference to `__this_module`.
+**Backport `f9d58127380a` to the checked-out Linux v7.3.6 tree.** Its
+AXI Ethernet driver can reclaim 96 transmitted packets and report all 96
+against a NAPI budget of 64. A user observed that exact error on
+hardware. The same callback can also trigger netpoll’s warning by
+reporting positive work against a zero budget. The patch applies
+cleanly, preserves TX packet and byte accounting, and corrects both
+return paths. The final revision was build-tested and passed isolated
+control-flow tests here. Hardware validation of that revision remains
+open.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `wifi: mac80211`. Action verb `Pin`. The
-  intent is to keep mac80211 loaded for the lifetime of an open
-  `hwflags` file.
-- **1.2 Record:** The Git commit has three trailers: `Signed-off-by: Bui
-  Viet Dung <dungvn2345@gmail.com>`, `Link: https://patch.msgid.link/202
-  61008052412.541780-1-dungvn2345@gmail.com`, and `Signed-off-by:
-  Johannes Berg <johannes.berg@intel.com>`. It has no `Fixes`, `Cc`,
-  `Reported-by`, `Tested-by`, `Reviewed-by`, or `Acked-by` trailer. The
-  original email has two additional trailers, verified in Phase 4.
-- **1.3 Record:** The author reports a kernel-mode page fault in
-  `full_proxy_release()` during final close. The stated cause is that
-  debugfs retains a pointer into mac80211 while the ownerless table
-  allows module removal. The report includes a call trace from `close()`
-  through `__fput()` and identifies a KASAN-enabled kernel. It gives no
-  kernel release or affected-user count. [Original
-  report](https://lists.openwall.net/linux-kernel/2026/10/08/346)
-- **1.4 Record:** This is an explicit lifetime fix. The subject names
-  the missing protection, and the body identifies the dereference that
-  can fault.
-
-## Phase 2 — Diff
-
-- **2.1 Record:** One file, `net/mac80211/debugfs.c`, **+1/−0**. The
-  sole edit is to the static `hwflags_ops` initializer.
-  `hwflags_write()` appears in the hunk header because it precedes the
-  table. No function body changes. [Local operations
-  table](/home/sasha/linux-cve/net/mac80211/debugfs.c:531)
-- **2.2 Record:** Before the patch, `fops_get()` passes a null owner to
-  `try_module_get()`, which succeeds without incrementing a module
-  reference. With `.owner = THIS_MODULE`, a successful modular open
-  takes the reference. The existing `fops_put()` drops it after the
-  release callback check. This affects the normal open and final-release
-  paths. [Reference helpers](/home/sasha/linux-
-  cve/include/linux/fs.h:2353) · [Debugfs proxy](/home/sasha/linux-
-  cve/fs/debugfs/file.c:415)
-- **2.3 Record:** The bug is a missing module reference leading to use
-  after unload. Even though `hwflags_ops` defines no `.release`
-  callback, evaluating `real_fops->release` reads the table itself. That
-  read requires the module’s storage to remain valid.
-- **2.4 Record:** The fix puts ownership on the object that debugfs
-  already knows how to pin. The open-error path already balances an
-  acquired reference. The intended operational effect is that ordinary
-  unload reports the module in use while the file holds it. Regression
-  risk is very low. [Open handling](/home/sasha/linux-
-  cve/fs/debugfs/file.c:434) · [Unload reference
-  check](/home/sasha/linux-cve/kernel/module/main.c:772)
-
-## Phase 3 — Git history
-
-- **3.1 Record:** Blame attributes the ownerless table and its `0600`
-  registration to `3ad4fce66e4f`, “wifi: mac80211: add strict mode
-  disabling workarounds”. That commit replaced the short read-only
-  operations with a full read/write table. Release-tag ancestry places
-  this form of the bug in **v6.15**, beginning with `v6.15-rc1`. The
-  introducing commit is an ancestor of local `HEAD`.
-- **3.2 Record:** The Git message has no `Fixes` trailer. The original
-  submission names `3ad4fce66e4f`, which agrees with blame and the
-  introducing diff. The intervening local file history contains no
-  repair to the owner field. [Submitted
-  patch](https://lists.openwall.net/linux-kernel/2026/10/08/346)
-- **3.3 Record:** Recent changes to this file include `c6ffb9514f516`
-  for AQM statistics and `bf29d085e0eba` for debugfs reset handling.
-  Neither changes `hwflags_ops`. The candidate is a standalone edit.
-- **3.4 Record:** A path-limited author search found this candidate in
-  Bui Viet Dung’s history through the upstream commit and no earlier
-  match under `net/mac80211/` in local `HEAD`. The author also submitted
-  the separate cfg80211 sibling fix `ad0726b61b85b`. `MAINTAINERS` lists
-  Johannes Berg, the second signatory, as mac80211 maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15662)
-- **3.5 Record:** No prerequisite was identified. The local tree
-  provides `THIS_MODULE`, the full debugfs proxy, and its paired
-  reference operations. The related history hit `67510d7e2e5f5` concerns
-  `debugfs_create_file_unsafe()`; `hwflags` uses
-  `debugfs_create_file()`.
-
-## Phase 4 — Mailing list and testing
-
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. `b4 dig
-  -a` found v1 only. The retrieved thread contained one message, the
-  October 8 submission. It contained no reviewer objection, requested
-  revision, or independent test reply. [Original thread](https://patch.m
-  sgid.link/20261008052412.541780-1-dungvn2345@gmail.com)
-- **4.2 Record:** `b4 dig -w` and the archived headers identify Johannes
-  Berg and Miri Korenblit as direct recipients. Ilan Peer, linux-
-  wireless, linux-kernel, stable, and the author were copied. Berg’s
-  maintainer sign-off is present in Git. [Message
-  headers](https://lists.openwall.net/linux-kernel/2026/10/08/346)
-- **4.3 Record:** The linked submission is the author’s manual-audit
-  report and includes the oops. I found no separate reporter or
-  affected-user count. Public CI passed its base and patched KASAN
-  builds and boot tests and skipped fuzzing. Both CI configurations used
-  `CONFIG_MAC80211=y`, so the boot results do not establish a modular
-  unload test. [Patch CI results](https://ci.syzbot.org/series/5a3fb380-
-  45a8-4f70-bdc2-00ae7a0d83eb)
-- **4.4 Record:** The submission is a single `[PATCH]`. The same-day
-  cfg80211 patch changes tables in `net/wireless/debugfs.c`. The
-  mac80211 change compiles independently. [Sibling
-  submission](https://lists.openwall.net/linux-kernel/2026/10/08/349)
-- **4.5 Record:** The original email contains `Fixes: 3ad4fce66e4f` and
-  `Cc: stable@vger.kernel.org`. The stable-list mirror’s exact-subject
-  search returned the author’s submission. I found no separate reviewer
-  nomination or stable-specific technical objection. [Stable-list
-  message](https://lore-kernel.gnuweeb.org/stable/20261008052412.541780-
-  1-dungvn2345@gmail.com/)
-
-## Phase 5 — Code semantics
-
-- **5.1 Record:** The only modified symbol is `hwflags_ops`. Its
-  callbacks are `simple_open`, `hwflags_read`, and `hwflags_write`.
-- **5.2 Record:** `ieee80211_register_hw()` calls `debugfs_hw_add()`
-  after successful wiphy registration. That function registers `hwflags`
-  under the radio’s debugfs directory. The type of `hwflags_ops` selects
-  `debugfs_create_file_full()`, which installs
-  `debugfs_full_proxy_file_operations`. [Hardware
-  registration](/home/sasha/linux-cve/net/mac80211/main.c:1630) · [File
-  registration](/home/sasha/linux-cve/net/mac80211/debugfs.c:645) ·
-  [Proxy selection](/home/sasha/linux-cve/fs/debugfs/inode.c:458)
-- **5.3 Record:** The open proxy obtains `fsd->real_fops`, calls
-  `fops_get()`, then calls `simple_open()`. `simple_open()` copies
-  private data and returns success. The release proxy retrieves
-  `fsd->real_fops`, checks `.release`, and calls `fops_put()`. The
-  table’s lifetime must cover that entire interval. [Simple
-  open](/home/sasha/linux-cve/fs/libfs.c:745) · [Proxy open and
-  release](/home/sasha/linux-cve/fs/debugfs/file.c:415)
-- **5.4 Record:** This is reachable through ordinary VFS file
-  operations. On final close, `fput_close_sync()` calls `__fput()`,
-  which invokes the proxy’s `.release`. Radio unregistration removes the
-  debugfs directory, but an outstanding file still receives its final
-  release. [Close syscall](/home/sasha/linux-cve/fs/open.c:1546) ·
-  [Final file release](/home/sasha/linux-cve/fs/file_table.c:486) ·
-  [Radio teardown](/home/sasha/linux-cve/net/wireless/core.c:1375)
-- **5.5 Record:** `hwflags_ops` is the only full `struct
-  file_operations` table in this source file. Its neighbors use
-  `debugfs_short_fops`, whose proxy has no release callback. The ath9k
-  debugfs code provides an existing wireless example of a full table
-  with `simple_open` and `.owner = THIS_MODULE`. [Short
-  proxy](/home/sasha/linux-cve/fs/debugfs/file.c:493) · [ath9k
-  example](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/debug.c:114)
-
-## Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138e`. The top-level Makefile agrees. The local
-  `hwflags_ops` initializer lacks `.owner`. The checkout’s current
-  `.config` builds mac80211 in and disables cfg80211 debugfs. The
-  affected modular configuration is supported by this same tree. [Local
-  table](/home/sasha/linux-cve/net/mac80211/debugfs.c:531) ·
-  [Kconfig](/home/sasha/linux-cve/net/mac80211/Kconfig:88)
-- **6.2 Record:** **Clean apply.** Local `HEAD` and the candidate’s
-  parent have the identical `debugfs.c` blob, `1f914b48e3bbe`. `git
-  apply --check --verbose` succeeded on the upstream diff. No backport
-  adjustment is needed.
-- **6.3 Record:** The live source and local history show no equivalent
-  fix. The older `4633dfc32c001` “Fix hwflags debugfs file format”
-  restored newline delimiters in the output and has no bearing on module
-  lifetime.
-
-## Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT** — mac80211 wireless networking. The
-  change is confined to a per-radio debugfs file.
-- **7.2 Record:** The last 20 local `net/mac80211/` history entries show
-  active maintenance, including beacon handling, encryption tailroom,
-  mesh, and debugfs fixes. Blame shows that the affected initializer
-  itself dates to the strict-mode change.
-
-## Phase 8 — Impact and risk
-
-- **8.1 Record:** Exposure is configuration-specific: modular mac80211,
-  module unloading enabled, and mac80211 debugfs enabled for a
-  registered radio. `MAC80211_DEBUGFS` depends on `CFG80211_DEBUGFS`,
-  which depends on `DEBUG_FS`. [mac80211 Kconfig](/home/sasha/linux-
-  cve/net/mac80211/Kconfig:88) · [cfg80211 Kconfig](/home/sasha/linux-
-  cve/net/wireless/Kconfig:169)
-- **8.2 Record:** The relevant condition is an open file description
-  that outlives the module. The file is created with mode `0600`, and
-  module removal requires `CAP_SYS_MODULE`. An ordinary unprivileged
-  process cannot independently perform the unload. The frequency of this
-  overlap in deployments is unverified. [File mode](/home/sasha/linux-
-  cve/net/mac80211/debugfs.c:663) · [Capability
-  check](/home/sasha/linux-cve/kernel/module/main.c:812)
-- **8.3 Record:** **CRITICAL under the requested oops criterion.** The
-  author reports a kernel-mode page fault on final close, and the local
-  code confirms the stale-table read. A system-wide panic or privilege
-  escalation was not established. [Crash
-  report](https://lists.openwall.net/linux-kernel/2026/10/08/346)
-- **8.4 Record:** **High benefit for the affected configuration, very
-  low regression risk.** The fix prevents a kernel oops with one
-  initializer. In a modular build, ordinary unload is refused while the
-  reference is held. In a built-in build, `THIS_MODULE` evaluates to
-  null. [Module definition](/home/sasha/linux-
-  cve/include/linux/init.h:172)
-
-## Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes the exact vulnerable
-  table in `v7.3.6`, a reported oops consistent with the local release
-  code, a balanced reference fix, a clean apply, and a verified change
-  in the compiled modular object. The limiting factors are restricted
-  exposure and the absence of a verified post-fix runtime unload test.
-  No dependency or conflicting local change was found.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The local modular object test
-verified the owner pointer, source inspection verified the get/put
-pairing, and upstream CI passed build and boot. Runtime unload coverage
-is unverified. |
-| Fixes a real user-visible bug | PASS | The reported final-close oops
-matches the local dereference. |
-| Important issue | PASS | Kernel-mode page fault accessing unloaded
-module storage. |
-| Small and contained | PASS | One initializer line in one private
-table. |
-| No new feature or API | PASS | Uses the existing
-`file_operations.owner` contract. |
-| Applies to this tree | PASS | Identical pre-patch blob, successful
-apply check, and successful patched object build. |
-
-- **9.3 Record:** No exception category is needed. The patch qualifies
-  as a kernel oops fix.
-- **9.4 Record:** The one-line upstream change is appropriate for the
-  checked-out `v7.3.6` tree.
-
-## Verification
-
-| Phase | Actions and results |
+| Step | Record: |
 |---|---|
-| 1 | Identified `HEAD` and read the Makefile. Located the candidate
-with a path-limited subject search and read its complete Git message.
-The initial sandbox setup failed with `ENOSPC`; the repository checks
-succeeded on retry. The matching project directory had no memory index.
+| 1.1 Subject | Subsystem `net: axienet`. Action `do not report`. The
+change stops the TX-only callback from charging reclaimed packets
+against the NAPI work budget. |
+| 1.2 Tags | The committed message contains `Signed-off-by: Sagi Maimon
+<maimon.sagi@gmail.com>`, `Reviewed-by: Daniel Machon
+<daniel.machon@microchip.com>`, the submission `Link`, and `Signed-off-
+by: Jakub Kicinski <kuba@kernel.org>`. It has no `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` trailer. The mailed v5
+separately identifies the introducing commit. [Original submission](http
+s://patch.msgid.link/20261004065930.1004953-1-maimon.sagi@gmail.com) |
+| 1.3 Body | The author reports 96 completions against a budget of 64
+after TX interrupts went unserviced for a while. The reclaim limit is
+the ring size, while the callback returns the number of completed
+packets. The body also identifies the zero-budget netpoll warning and
+cites the bcmgenet precedent. It specifies no affected release. |
+| 1.4 Hidden fix | This is an explicit correctness fix. The networking
+core checks the returned value and uses it in scheduling decisions. |
+
+### Phase 2 — Diff
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/net/ethernet/xilinx/xilinx_axienet_main.c`, with 9 insertions
+and 4 deletions. Only `axienet_tx_poll()` and its kernel-doc change.
+[Local callback](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1035>) |
+| 2.2 Hunk behavior | The first hunk corrects the budget and return
+documentation. The second changes the completion condition from `packets
+< budget` to a nonzero budget and passes zero work to
+`napi_complete_done()`. A successful completion rearms TX interrupts
+through the existing locked register write. The third hunk returns zero
+on every path. |
+| 2.3 Mechanism | This is a work-accounting bug. The helper walks
+completed descriptors up to `lp->tx_bd_num`, stopping at the first
+incomplete descriptor. It counts completed SKBs and passes `budget` to
+`napi_consume_skb()`. The resulting packet count is valid for queue and
+interface statistics. Returning it as NAPI work is what causes the
+error. [Reclaim loop](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:832>) |
+| 2.4 Quality | The fix is surgical. Descriptor reclamation, queue
+wakeup, statistics, and locking retain their existing behavior. The
+material timing change is that a large reclaim can rearm interrupts on
+the first pass. AMD documents latched, write-one-to-clear interrupt
+status and the corresponding enable and coalescing conditions, which
+supports the driver’s rearm logic. [AMD AXI DMA status
+register](https://docs.amd.com/r/en-US/pg021_axi_dma/MM2S_DMASR-
+MM2S-DMA-Status-Register-Offset-04h) |
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `9e2bc267e780` introduced TX NAPI in v5.19. At that point
+the helper was limited to `budget`. `5a6caa2cfabb` changed the limit to
+the ring size and counted actual packets, creating the over-budget
+return. It first appears in mainline v6.12. Both commits are ancestors
+of local `HEAD`. |
+| 3.2 Introducing commit | The committed candidate has no `Fixes`
+trailer to follow. Mailed v5 names `5a6caa2cfabb` (“net: xilinx:
+axienet: Fix packet counting”). Its diff independently confirms the
+change that introduced this defect. Subsequent BQL and teardown fixes
+leave the poll return intact. |
+| 3.3 File history | Recent local changes include `d1978d03e8678` for
+multi-descriptor BQL accounting and `c0266be66c208` for outstanding TX
+buffers at teardown. Neither corrects the NAPI return. The candidate is
+a standalone patch. |
+| 3.4 Author | Sagi Maimon also authored the local AXI Ethernet TX and
+RX teardown fixes `c0266be66c208` and `ea3570709ff0f`. The driver
+maintainer listed in this checkout is Radhey Shyam Pandey.
+[MAINTAINERS](</home/sasha/linux-cve/MAINTAINERS:29879>) |
+| 3.5 Prerequisites | The cited bcmgenet commit `a58cdf56b6eb`
+demonstrates the same completion pattern in another driver. AXI Ethernet
+uses no symbol or code from it. All interfaces required by the candidate
+exist locally. |
+
+### Phase 4 — Mailing-list investigation
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched v5 by patch ID. Its
+revision search listed v5, and the links in that submission led to all
+four earlier threads. V1 limited reclaim, v2 restored zero-budget
+reclaim, v3 corrected the zero-budget return, and v4 capped the return
+while draining the ring. Paolo Abeni supported full reclaim. Jakub
+Kicinski then requested completing with zero work, which v5 implements.
+I found no later revision or outstanding objection in the retrieved
+threads. [V3 discussion](https://lore.kernel.org/netdev/a3275288-1eae-
+463e-ba9f-dbb2d715d1b4@redhat.com/) · [Jakub’s v4 review](https://lore.k
+ernel.org/netdev/20261001183814.4e9e88e6@kernel.org/) |
+| 4.2 Review | Original recipients included the driver maintainer,
+networking maintainers, Robert Hancock, Sean Anderson, `netdev`, `linux-
+arm-kernel`, and LKML. Daniel Machon reviewed v5. Suraj Gupta’s review
+applied to v4 and was dropped when the implementation changed. [V5 revie
+w](https://lore.kernel.org/netdev/20261007190120.ne5xjp5rhvsbezjv@DEN-
+DL-M70577/) |
+| 4.3 Report and testing | The author identified the ADVA TimeCard X2
+with built-in AXI DMA as the device that produced the 96/64 error.
+Earlier code passed traffic on hardware, but that test did not exercise
+the over-budget or netpoll cases. The author explicitly confirmed v5 was
+build-tested only. One hardware report was identifiable. [Author’s
+testing clarification](https://lore.kernel.org/netdev/CAMuE1bFcB73iDAogQ
+QKrSmj9vUvfcV9x-HahvQDXiMxq_d_4rw@mail.gmail.com/) |
+| 4.4 Series | V1–v5 are revisions of one patch. No companion patch is
+required. |
+| 4.5 Stable discussion | Searches by subject, warning text, and stable-
+list recipient found no separate nomination, objection, or reason to
+withhold the change. Direct archive pages were inaccessible through the
+web fetcher. The review evidence above comes from the retrieved mailing-
+list messages. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Function | `axienet_tx_poll()` is the sole modified function. |
+| 5.2 Callers | Probe registers it as `napi_tx` on the direct AXI DMA
+path. The TX IRQ handler masks completion interrupts and schedules this
+NAPI instance. The normal NAPI core invokes its poll callback, and
+netpoll can invoke it separately with zero budget. The DMAengine
+transmit path uses `axienet_dma_tx_cb()`. [IRQ
+handler](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1397>) · [NAPI
+registration](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3077>) |
+| 5.3 Callees | `axienet_free_tx_chain()` unmaps completed descriptors
+and consumes SKBs. `netdev_completed_queue()` and the TX statistics
+receive the actual packet and byte counts. `napi_complete_done()`
+controls permission to rearm interrupts. Under netpoll, the core sets
+`NAPI_STATE_NPSVC`, which makes completion refuse ownership release. The
+explicit budget guard also follows the documented zero-budget rule.
+[NAPI completion](</home/sasha/linux-cve/net/core/dev.c:6896>) · [NAPI
+contract](</home/sasha/linux-cve/Documentation/networking/napi.rst:67>)
 |
-| 2 | Compared the candidate blobs, inspected `git show --stat` and the
-full hunk, then read `fops_get`, `try_module_get`,
-`full_proxy_open_regular`, `full_proxy_release`, and `fops_put`.
-Together they establish the one-line scope and balanced ownership
-change. |
-| 3 | Ran focused blame, path-limited file and author logs, and `git
-show` on `3ad4fce66e4f`. Ancestry checks placed the introduction after
-`v6.14` and in `v6.15-rc1` and local `HEAD`. Checked `MAINTAINERS`, the
-related unsafe-proxy commit, and the candidate’s ancestry in mainline. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and retrieved the mbox. Verified one
-matching v1 message, its headers, and the original trailers. Direct lore
-web access failed, including an HTTP 403 on the thread download. `b4`,
-the archived original email, and the stable-list mirror supplied the
-records. Read the patch-specific CI result and both CI configurations. |
-| 5 | Semcode was unavailable. Used targeted `git grep`, `rg`, and
-source reads to trace registration, proxy selection, open, final close,
-and radio teardown. Compared the neighboring short operations and the
-ath9k owner initializer. |
-| 6 | Compared both Git blob IDs, ran `git apply --check --verbose`,
-examined the last ten file changes, and inspected the historical
-formatting fix. Built the original and patched `debugfs.o` with the
-checkout’s prepared 7.3.6 headers and isolated modular/debugfs settings.
-`objdump` showed the patched table gained a relocation to
-`__this_module` at offset zero; its three callback relocations matched
-the original. The tracked source was clean afterward. |
-| 7 | Read the mac80211 maintainer entry and the last 20 path-limited
-subsystem commits to establish scope and activity. |
-| 8 | Checked the working `.config`, Kconfig dependencies, Kbuild object
-selection, file mode, unload capability check, module reference
-handling, and built-in expansion of `THIS_MODULE`. |
-| 9 | Compared the findings with the local stable rules. **Unverified:**
-a post-fix runtime unload test on this checkout, deployment frequency,
-and the number of affected users. The decision rests on the local
-lifetime defect and the verified correction. |
+| 5.4 Reachability | Ordinary socket traffic routed through this
+interface reaches the driver’s transmit operation. DMA completion
+schedules TX NAPI. Separately, `netpoll_poll_dev()` → `poll_napi()` →
+`poll_one_napi()` invokes the callback with zero and executes
+`WARN_ONCE` on any positive return. [Driver
+transmit](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1098>) ·
+[Netpoll](</home/sasha/linux-cve/net/core/netpoll.c:136>) |
+| 5.5 Similar code | The sibling `axienet_rx_poll()` bounds its receive
+loop by `budget` and legitimately reports received packets. The separate
+bcmgenet TX fix uses the candidate’s zero-work completion pattern. [AXI
+Ethernet RX poll](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1268>) |
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The local callback passes the ring size to reclaim,
+completes only when `packets < budget`, and returns `packets`. The
+defect is present. |
+| 6.2 Application | `git apply --check --verbose` accepted all three
+hunks with a 49-line offset. No edits were needed. I also applied the
+patch to a temporary copy of the tracked driver and compiled the changed
+object. |
+| 6.3 Equivalent fix | The local source and path-limited history confirm
+that no equivalent fix supersedes the candidate. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by affected population. The change is
+confined to one hardware driver’s direct-DMA TX path. |
+| 7.2 Activity | The last 20 commits under
+`drivers/net/ethernet/xilinx/` show active maintenance, including
+descriptor accounting, DMA shutdown, and buffer release. The incorrect
+return survives those changes. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_XILINX_AXI_EMAC` with direct
+AXI DMA are affected. The zero-budget warning additionally requires
+netpoll to service that interface. |
+| 8.2 Trigger | The local default ring has 128 descriptors and the
+registered NAPI weight is 64. More than 64 completed packets can
+therefore produce the reported error. Exactly 64 can request an
+unnecessary repoll. Under netpoll, a single reclaimed packet suffices
+for the warning. Unprivileged traffic can exercise the normal transmit
+path. The frequency of the required completion backlog is unmeasured. |
+| 8.3 Severity | **MEDIUM.** The normal path emits a one-time error,
+deducts the inflated count from the shared softirq budget, and
+ordinarily repolls after a full-budget return. Netpoll has a separate
+`WARN_ONCE`. The hardware report establishes the accounting failure. It
+records no crash, hang, or data loss. [Core poll
+check](</home/sasha/linux-cve/net/core/dev.c:7857>) · [Softirq budget
+deduction](</home/sasha/linux-cve/net/core/dev.c:8091>) |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
+corrects a field-observed failure and the netpoll warning with two
+executable-line replacements. The remaining uncertainty is interrupt
+timing on hardware with the final revision. |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For backporting:** field report, both core checks
+present locally, verified introducing commit, maintainer guidance,
+independent review, clean application, object compilation, and passing
+control-flow tests. **Against:** limited hardware population and no
+final-revision board test. **Unresolved:** field frequency and on-device
+interrupt timing after rearm. |
+| 9.2 Stable rules | **1. PASS** — the NAPI contract, code inspection,
+build, and isolated tests support correctness. **2. PASS** — a user
+observed the precise error. **3. PASS** — incorrect shared-budget
+accounting and a reachable kernel warning are meaningful stability
+issues of medium severity. **4. PASS** — one function, +9/−4 including
+comments. **5. PASS** — no feature or API addition. **6. PASS** — the
+exact patch applies and the changed object compiles against v7.3.6.
+[Local stable rules](</home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6>) |
+| 9.3 Exceptions | None needed. This qualifies as a driver correctness
+fix. |
+| 9.4 Decision | The observed failure, local applicability, and narrow
+change justify the backport despite the hardware-testing gap. |
+
+### Verification
+
+- **Phase 1.** Checked the repository root, `git describe HEAD`, `HEAD`
+  SHA, and Makefile version. Located the candidate by path-limited
+  subject search and read its full Git message. The matching project
+  directory had no memory index.
+- **Phase 2.** Compared `git show --numstat`, normal-context and zero-
+  context diffs, and the before/after callback. Confirmed the single
+  file, +9/−4 count, and two executable replacements.
+- **Phase 3.** Blamed the poll and reclaim functions, read both
+  introducing diffs, checked release boundaries and local ancestry with
+  `git merge-base --is-ancestor`, and inspected path-limited file,
+  author, and related-fix history. Read the bcmgenet diff and local
+  maintainer entries.
+- **Phase 4.** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately
+  after the installed version rejected combined modes. Read the five
+  revision threads and searched the archive for the warning and stable
+  discussion. Direct web requests failed, including HTTP 403 responses.
+  The b4 archive search retrieved the review threads and returned no
+  stable-list matches.
+- **Phase 5.** Used source searches and function bodies because semcode
+  was unavailable. Traced socket transmit, IRQ scheduling, ordinary and
+  threaded NAPI dispatch, netpoll dispatch, SKB consumption, queue
+  accounting, and interrupt rearm. Compared the RX and DMAengine paths.
+- **Phase 6.** Ran the clean-apply check, applied the exact diff to a
+  temporary copy, and compiled `xilinx_axienet_main.o`. The first x86
+  build optimized away the callback. Rebuilding with static functions
+  retained and checking with `nm` verified that the object included both
+  `axienet_tx_poll` and `axienet_free_tx_chain`. The tracked driver
+  stayed unchanged.
+- **Phase 7.** Checked the driver Kconfig, Makefile, `MAINTAINERS`, and
+  the last 20 path-limited subsystem commits.
+- **Phase 8.** Verified the default ring size, NAPI weight, core error
+  and repoll branches, shared-budget deduction, netpoll warning, and DMA
+  interrupt register semantics. An isolated C harness ran the actual
+  reclaim and poll function bodies with mocked kernel and hardware
+  operations. All **28 cases per version** matched their expected
+  behavior across budgets 0 and 64, seven completion counts including 64
+  and 96, and both completion-permission outcomes. The patched callback
+  returned zero throughout, retained packet and byte accounting, and
+  rearmed only when permitted.
+- **Phase 9.** Compared the findings with the checkout’s stable rules.
+  **Unverified:** runtime behavior of v5 on an AXI Ethernet board,
+  including physical interrupt reassertion, and the frequency of the
+  failure in deployed systems.
 
 **YES**
 
- net/mac80211/debugfs.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/net/mac80211/debugfs.c b/net/mac80211/debugfs.c
-index 1f914b48e3bbe..a8f677cfc77e0 100644
---- a/net/mac80211/debugfs.c
-+++ b/net/mac80211/debugfs.c
-@@ -529,6 +529,7 @@ static ssize_t hwflags_write(struct file *file, const char __user *user_buf,
+diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+index 612d34350f442..0d290fcbe0f43 100644
+--- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
++++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+@@ -1035,9 +1035,9 @@ axienet_start_xmit_dmaengine(struct sk_buff *skb, struct net_device *ndev)
+  * axienet_tx_poll - Invoked once a transmit is completed by the
+  * Axi DMA Tx channel.
+  * @napi:	Pointer to NAPI structure.
+- * @budget:	Max number of TX packets to process.
++ * @budget:	NAPI budget, or 0 when polled by netpoll.
+  *
+- * Return: Number of TX packets processed.
++ * Return: Always 0.  TX completions are not counted against the budget.
+  *
+  * This function is invoked from the NAPI processing to notify the completion
+  * of transmit operation. It clears fields in the corresponding Tx BDs and
+@@ -1069,7 +1069,12 @@ static int axienet_tx_poll(struct napi_struct *napi, int budget)
+ 			netif_wake_queue(ndev);
+ 	}
+ 
+-	if (packets < budget && napi_complete_done(napi, packets)) {
++	/* The whole ring was reclaimed above, so there is nothing left to
++	 * poll for: complete with no work done, as TX completions do not
++	 * count against the budget.  netpoll polls with a budget of 0 and
++	 * must not complete NAPI.
++	 */
++	if (budget && napi_complete_done(napi, 0)) {
+ 		/* Re-enable TX completion interrupts. This should
+ 		 * cause an immediate interrupt if any TX packets are
+ 		 * already pending.
+@@ -1078,7 +1083,7 @@ static int axienet_tx_poll(struct napi_struct *napi, int budget)
+ 		axienet_dma_out32(lp, XAXIDMA_TX_CR_OFFSET, lp->tx_dma_cr);
+ 		spin_unlock_irq(&lp->tx_cr_lock);
+ 	}
+-	return packets;
++	return 0;
  }
  
- static const struct file_operations hwflags_ops = {
-+	.owner = THIS_MODULE,
- 	.open = simple_open,
- 	.read = hwflags_read,
- 	.write = hwflags_write,
+ /**
 -- 
 2.53.0
 
