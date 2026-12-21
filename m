@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874091;
-	b=i7VtFEC8xADfVGZnLlDk1yJQxf7TufNEAP5RhhcQ55js0+nP6r/kd3Hyxto8MOJ9q69s
-	 ngaSqpq9jcBr2RmbjmHyhul3D3pfT4S/kfMxq4llr0EmiARi6pjy+/nrm2jbyOHfMYWVN
-	 cR54efOStwgSIuDP/oxmsHxg5sKF6h7ilI1U8EHCE3X/2xYyOMeFfsz0PwjAcSDg9lUNm
-	 uSPd+8ACV668G1c2Hp6Jhz4E56ZJabCGtOoik6Dnn/Y4V5UDAvF9YVSiLW7WxGsqPvJSJ
-	 exAeZ+rDU2yg8tXTRwuHY9F55l6Y9gAf8AmtkXvzgixAFMLG1+35TPkLf62FcE6cUiQ==
+	t=1797874097;
+	b=jTWSqN3xJ67zICnj8jQUsLy8iIet2DL7/vReBc3QlylOLfg2qbix5zWux3TF6iHRTATh
+	 orUjNccpdcQx1QKb+uAtIAUF/Va+veayYdO7w/DlbwrUyIXlalbVdajT2KWgxKQWMWOCA
+	 iFMdFZCCFRNnIqpdNKuUua31IpYSVmbSXuCrxewT+FwIX6jfeWoehHze/OiazF3o2oB0A
+	 aPVsB6HEe7oTcmx0AQ9l2iuaQrY/vzATjQnUnlvKKu0hEfRQLqfOVy4Zu0aX2ZXpw0xL2
+	 HsCFVh5ZqVz70ZPD+pxJlJhgkxREpP95zLQZ5oXaGwlTPXY7vJPGGmCKWw0nc9yFUXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874097;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=j2+IWJvwMTBibr6yostd8HOawhL5s2q75koPu+L/uQ8=;
-	b=pbusDo0PK0A3+xtedXP4S9R5b/vZKcKmJ7FHtPS431DUJWMOy+01vSFIbbytiNX4YVlU
-	 LN/vsQlu+BmExJMzgOAZ+CaS+oAW2tjC6qvqYfc+7mvJEiwCkvkqJw1n7kIN8IXJsgkcw
-	 aKeJWXsz1SkeHQqZx7992AhakXFCdaWLkCBg4S7G26Y1kbFLWuzpqFeOSSbGx9udNRb2t
-	 LR/bz1P1m+WR3nkuclP8VKyqXrm61W3Gx2jo9FFAGkNndM0DReqa5CkUSKf29mONscZxg
-	 OPcu5VtQT8/CggYA+weHoQv+/jCr7dzYem3RfKRnFgeLDhRqgR1Z+ndsoM3b8YQO+vg==
+	bh=XNm7yoIbz8WEfce/B+ap744iw3qxaYUDRbqFzB7rsdg=;
+	b=MpfFBAOWbjGGUzkoVqFWZtJo/iR1zNpd+OsFgJPdA86o0H5WAEvT6FSQGytC+YTwG02z
+	 yUa0D7wFZ2EYyVqX6BA/qAssCEn04BU0a2tM5d2AvGq/oRdfOdMc/rrjClFtPCSrQFcPD
+	 RdixEcaIjeJRxaSQH3LRS70h5kSMyWyL1tmNtg3yCeWRDdXMQKgyWCYne0sUUMu5jyuGF
+	 q/0pJUgSp5oNS7ZoC4pa10MnrLf2SS70XMW822A068oWyqm6Lg9V5X5lj/iTObb6tMsgu
+	 MRZpryWSCmAjHB4zKIAPnyqD7rjxwAwD1cFR53tkD+U3tEVtLbzMWskNi/q/1d4o7Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIr2iONr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2F26iyG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E971606C89E;
-	Mon, 21 Dec 2026 17:28:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01744606C89E;
+	Mon, 21 Dec 2026 17:28:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oIr2iONr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2ABF1F000DD;
-	Mon, 21 Dec 2026 17:28:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2F26iyG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E89E1F000DD;
+	Mon, 21 Dec 2026 17:28:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874091;
-	bh=j2+IWJvwMTBibr6yostd8HOawhL5s2q75koPu+L/uQ8=;
+	s=k20260515; t=1797874096;
+	bh=XNm7yoIbz8WEfce/B+ap744iw3qxaYUDRbqFzB7rsdg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oIr2iONrup0JKrCsVx7nVL2xmm0b0ve7vAXf80pzzDplu7OVqrfJFC8ZBGmG9QxnL
-	 8NOvNl6ODVuEKQoDx5C2v1ZmyNtdN3zNZ057FJ0IcD01MMh1s/GcsH/vEx3+7UaRaU
-	 G2kNmRLFGY0MgISJu35ySmtQ02t8e8736kJ1wnqEWNGap6Cf5zxHj92bmAvou+fAnc
-	 r2vGP5onwrmA35AM8ZeRzHL9l7N/dsdXCpjAsp9ZRvfGGEXgW5KeNo7MJuBPzqKoBe
-	 mGA49fPzWSn6GjnNyF5FOAvx8Z4oUzchppu0vmsgl96SG7ZnH7k4+lL+1quEE5PmJV
-	 KadIeizRGm6gg==
+	b=a2F26iyGYnWU+aARU6+y98NFtHgvhVUdLC5y4tHRlrLQ/Gi5xMTQWGKSog1lwEunC
+	 J3feez2Lk/rssAQasZMZqhR6bxHDgnD9PsHQEjXcOeFuweEeE4PaIRDH1XYKF3DOcV
+	 VSNQrmBRqXTKLHvZqOu1wPljBOKeja+ElM8HRMax5No/N+Ih6KMDxGbUBiLV3lqMKZ
+	 /xrWBQCZTNFFfxhCw3x7jSl/L5jCc5Df4Ocdg/0hJsVIAdcjSYdnhggFonPri/evXl
+	 8+JGFYn3cLNqamoFH+jgufq6chxYCbhh1LHMYtaF6rSVZVuSOp+1vsGY7yCvSMMvrD
+	 Dwv01Sp3g32dQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hangbin Liu <liuhangbin@kylinos.cn>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: sandrees2007-ctrl <sandrees2007@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests: fib_tests: use per-test return value in subtests
-Date: Mon, 21 Dec 2026 11:56:30 -0500
-Message-ID: <20261221171316.1184659-475-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/realtek: Add quirk for Infinix BL51A7H
+Date: Mon, 21 Dec 2026 11:56:33 -0500
+Message-ID: <20261221171316.1184659-478-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,378 +71,264 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+From: sandrees2007-ctrl <sandrees2007@gmail.com>
 
-[ Upstream commit 4841fb8f557d090b37900f9179d3ff668f678b16 ]
+[ Upstream commit 4e3cca6e4c445a4a3fac73100386754a58e67543 ]
 
-fib_tests mixes use of $ret for both per-test return value and global exit
-code. If an earlier subtest fails and a later function sets ret=0, the
-script will exit with status 0 even though [FAIL] lines were printed.
+The Infinix BL51A7H (Realtek ALC233, SSID 2782:a24a) has its internal
+speakers wired to pin 0x1b, but the BIOS pin configuration reports the
+speaker on 0x14 and leaves 0x1b disabled.  As a result the analog
+output is silent.
 
-Use RET as the per-test return value, as already defined in lib.sh. The
-exit code ret will only be set in log_test().
+Apply the existing ALC233_FIXUP_MEDION_MTL_SPK quirk, which maps pin
+0x1b as an internal speaker.  The same quirk is already used for the
+related Colorful L1 Plus (2782:a248) and Medion E15443 (2782:4900).
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260930-self_fib_tests-v2-1-3053e649d341@kylinos.cn
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Tested on the Infinix BL51A7H: the internal speakers work after the
+quirk.
+
+Signed-off-by: sandrees2007-ctrl <sandrees2007@gmail.com>
+Link: https://patch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# fib_tests return-value fix (mainline 4841fb8f557d) for v7.3.6:
-backport analysis
+Backport `4e3cca6e4c44` to the checked-out **Linux v7.3.6** tree. The
+author verified that the quirk restores the Infinix BL51A7H’s internal
+speakers. This tree already has the required pin fixup. The only
+backport adjustment is to insert the upstream line after the Lunnen
+Ground 14 entry, because the neighboring Colorful entry is absent. I
+verified that the adjusted patch applies cleanly. [Patch for
+v7.3.6](/tmp/infinix-bl51a7h.l2MMKe1C/infinix-bl51a7h-v7.3.6.patch)
 
-**Recommendation: backport, but it's borderline.** The change only
-touches a selftest script, so it carries no risk to the kernel itself,
-and it applies cleanly to v7.3.6. It fixes a real false-pass:
-`fib_tests.sh` can exit 0 even after printing `[FAIL]`. That matters for
-stable CI, which reads that exit code. Two points weigh against it. The
-reviewer, Ido Schimmel, moved it from net to net-next and had the Fixes:
-tag dropped. And it leaves one masking case in place.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-
-- **1.1 Record:** prefix `selftests: fib_tests:`, verb "use". The commit
-  stops the script's global exit code from being cleared by later
-  subtests.
-- **1.2 Record:** tags are SoB Hangbin Liu, Reviewed-by Ido Schimmel
-  (NVIDIA, author of much of this test), Link to the v2 msgid, and SoB
-  Jakub Kicinski. There is no Fixes:, Reported-by: or Cc: stable in the
-  applied version. v1 had `Fixes: 607bd2e502f5`, `Reported-by: Sashiko`
-  and a `Closes:`; all three were dropped at Ido's request.
-- **1.3 Record:** the script uses `$ret` both as the per-test value and
-  as the global exit code. If an early subtest fails and a later
-  function sets `ret=0`, the script exits 0 after printing `[FAIL]`
-  lines.
-- **1.4 Record:** this is a real fix to how the test reports results. It
-  is not a kernel bug fix.
-
-## Phase 2: Diff
-
-- **2.1 Record:** one file, `tools/testing/selftests/net/fib_tests.sh`,
-  +19/−21. Functions touched: `fib_carrier_unicast_test`,
-  `fib6_notify_test`, `fib_notify_test`, `check_rt_num`, `fib6_gc_test`
-  (5 `log_test` calls), `fib6_ra_to_static` (2 `log_test` calls) and
-  `fib6_temp_addr_renewal`. It is a surgical, test-only change.
-- **2.2 Record:**
-  - `fib_carrier_unicast_test`: the unconditional `ret=0` is removed. It
-    used to wipe out any failure from earlier subtests.
-  - The other helpers now set `RET` instead of `ret` and pass `"$RET"`
-    to `log_test`.
-  - Only `log_test()` writes `ret`, by setting it to 1 on failure.
-- **2.3 Record:** this is a logic fix, a variable-scoping mix-up that
-  hides failures in the exit status.
-- **2.4 Record:** the change is obviously correct. I applied it to a
-  copy of the v7.3.6 file and `bash -n` passed. Afterwards only `ret=0`
-  (line 7) and `ret=1` (inside `log_test`) remain, and every `log_test
-  "$RET"` comes after an assignment to `RET`.
-  - **It does not fix everything.** Sashiko found that `check_rt_num`
-    still resets `RET=0` when a check passes, so within one subtest a
-    later passing check can hide an earlier failed one. Ido called that
-    a separate, older issue and asked for a follow-up. There is none in
-    mainline yet.
-
-## Phase 3: Git history
-
-- **3.1 Record:** the `ret` resets come from 82e45b6fd292 (Ido, 2018),
-  44bd0394fe10 (2023), 3407df8dc2de (2024) and 2b9cceb061d6 (2026). All
-  of them are in v7.3.6.
-- **3.2 Record:** no Fixes: tag in the applied version. v1 named
-  607bd2e502f5, the original fib_tests commit.
-- **3.3 Record:** mainline order is ffa16b43078a ("move log_test to lib
-  file") → **4841fb8f557d** → d1b6b27005b4 ("Add carrier gateway test",
-  a new test that isn't needed). ffa16b43078a is **not** in this tree.
-  It only swaps the body of `log_test()` for a call into lib.sh and
-  doesn't touch any line this candidate changes.
-- **3.4 Record:** Hangbin Liu has written many net selftest patches,
-  including the prerequisite cleanup.
-- **3.5 Record:** no functional dependency. The candidate uses `RET`,
-  which v7.3.6's `lib.sh:29` already defines (`RET=0`), and v7.3.6's
-  local `log_test` already sets `ret=1` on failure. It applies on its
-  own, with a 24-line offset.
-
-## Phase 4: Mailing list
-
-- **4.1 Record:** b4 dig found v1 `[PATCH net]` (2026-09-29) and v2
-  `[PATCH net-next v2]` (2026-09-30). v2 is what was applied. On v1, Ido
-  wrote: *"Please target the patch at net-next and drop the Fixes tag.
-  The patch doesn't fix a regression, nothing is failing (or passing
-  when it shouldn't) because of it and it cannot be backported cleanly
-  to old kernels anyway."*
-- **4.2 Record:** recipients were Ido, David Ahern, the netdev
-  maintainers, Shuah Khan, netdev and linux-kselftest. Ido reviewed both
-  versions.
-- **4.3 Record:** the bug was reported by Sashiko, an AI review bot;
-  v1's Closes: link pointed at its report.
-- **4.4 Record:** a single patch, not part of a series. The follow-up
-  for `check_rt_num` was requested but hasn't appeared.
-- **4.5 Record:** no stable discussion. A comparable fix, 1c7e736601bf
-  ("selftests: netfilter: fix return value in zone subtest", where
-  kselftest reported success despite a FAIL), is already in 7.3.y.
-
-## Phase 5: Semantics
-
-- **5.1–5.4 Record:** the script runs the default `TESTS` order in this
-  tree: unregister, down, carrier, …, ipv6_notify, ipv4_notify, …,
-  fib6_gc_test, …. Two concrete masking paths:
-  - Any failure in "unregister" or "down" is wiped out by
-    `fib_carrier_unicast_test`'s `ret=0`.
-  - Any failure before `fib6_gc_test` is wiped out by the first passing
-    `check_rt_num`.
-
-  CI systems that run the kselftest net target read the exit code.
-- **5.5 Record:** the same intra-subtest pattern is still in
-  `check_rt_num`, as noted in 2.4.
-
-## Phase 6: This tree (v7.3.6)
-
-- **6.1 Record:** all the code being changed is present.
-- **6.2 Record:** applies cleanly; `git apply --check` succeeds on all
-  13 hunks.
-- **6.3 Record:** no earlier fix for this in the tree.
-
-## Phase 7: Subsystem
-
-- **7.1 Record:** net selftests (IPv4/IPv6 FIB). This is not kernel
-  code.
-- **7.2 Record:** actively developed; 12+ recent commits.
-
-## Phase 8: Impact and risk
-
-- **8.1 Record:** affects anyone running net selftests against 7.3.y,
-  which mainly means stable CI.
-- **8.2 Record:** triggers whenever a subtest fails before a later
-  subtest passes.
-- **8.3 Record:** a real failure gets reported as overall success.
-  Severity is MEDIUM for test infrastructure; there is no runtime impact
-  on the kernel.
-- **8.4 Record:** low-to-medium benefit (stable regressions in FIB can't
-  hide behind a 0 exit) against essentially zero risk (a shell script,
-  19/21 lines, clean apply).
-
-## Phase 9: Synthesis
-
-**For:**
-- A real false-pass in the kselftest exit status, which stable
-  validation relies on.
-- Zero runtime risk, clean apply, self-consistent on v7.3.6.
-- The same kind of fix is already in 7.3.y (1c7e736601bf).
-
-**Against:**
-- The reviewer had the Fixes: tag dropped and routed it to net-next as
-  "not a regression".
-- No kernel bug is fixed.
-- One masking case remains (`check_rt_num` within a single subtest).
-
-Ido's "cannot be backported cleanly" concern was about older kernels; it
-doesn't apply to 7.3.
-
-**Stable rules:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | PASS (reviewed; syntax-checked on
-the v7.3.6 file) |
-| 2. Fixes a real bug | PASS (exit status is wrong; test-only) |
-| 3. Important issue | FAIL in the strict sense, since it isn't a crash
-or corruption. Selftest reporting fixes are routinely accepted. |
-| 4. Small and contained | PASS (+19/−21, one script) |
-| 5. No new features | PASS |
-| 6. Applies to this tree | PASS |
+| 1.1 Subject | Subsystem `ALSA: hda/realtek`. Action `Add`. Select an
+existing speaker-pin quirk for the Infinix BL51A7H. |
+| 1.2 Tags | `Signed-off-by: sandrees2007-ctrl <sandrees2007@gmail.com>`
+· `Link:
+https://patch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com`
+· `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are all the
+trailers. The hardware test is recorded in the body. |
+| 1.3 Failure | The author reports that the BIOS identifies `0x14` as
+the speaker and disables `0x1b`, where the speakers are wired. The
+speakers were silent before the change and worked afterward. The report
+gives no affected kernel version or crash trace. |
+| 1.4 Fix behind the wording | “Add quirk” fixes a demonstrated loss of
+playback on hardware the driver already recognizes. |
 
-**Exception category:** none formally. It falls under the usual practice
-of taking selftest correctness fixes.
+### Phase 2 — Diff
 
-## Verification
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c`, **+1/−0**. One
+initializer in `alc269_fixup_tbl[]`. No function changes. |
+| 2.2 Before and after | During normal codec probe, the table previously
+had no entry for `2782:a24a`. The new entry selects
+`ALC233_FIXUP_MEDION_MTL_SPK` for that subsystem ID. |
+| 2.3 Mechanism | Hardware workaround. The existing `HDA_FIXUP_PINS`
+entry supplies exactly one override, `{ 0x1b, 0x90170110 }`, identifying
+a fixed internal speaker. It makes no change to `0x14`. |
+| 2.4 Quality | The override agrees with the reported wiring and
+hardware test. The match checks the vendor and all 16 subsystem-device
+bits. The one-line change introduces no new control flow. |
 
-- [Phase 1] Read the full commit message of 4841fb8f557d from
-  `origin/master`. No Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] `git format-patch -1 4841fb8f557d` applied to a copy of the
-  HEAD file: 13/13 hunks, offset 24, `bash -n` OK. The remaining `ret=`
-  lines are only line 7 and inside `log_test`; there are 11 `"$RET"`
-  uses.
-- [Phase 3] `git merge-base --is-ancestor ffa16b43078a HEAD` says
-  absent. Its fib_tests.sh diff only replaces the `log_test()` body, so
-  there's no overlap. `git blame` dates the reset lines to 2018–2026,
-  all in this tree.
-- [Phase 3] `grep RET lib.sh` shows `RET=0` at lib.sh:29, and this
-  tree's fib_tests.sh sources lib.sh at line 6.
-- [Phase 4] `b4 dig -c 4841fb8f557d -a` shows v1 for net and v2 for net-
-  next. I fetched both threads with `lei`: Ido's "target net-next, drop
-  Fixes" request, Sashiko's `check_rt_num` finding, and Ido's "pre-
-  existing, separate patch" reply.
-- [Phase 4] `git log 4841fb8f557d..origin/master` on fib_tests.sh and
-  lib.sh shows only d1b6b27005b4 (new test). No `check_rt_num` follow-up
-  yet.
-- [Phase 5] Read the `TESTS=` order and `fib_carrier_test()`, which
-  calls `fib_carrier_unicast_test` third, confirming the masking paths.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git log v7.3..HEAD --
-  tools/testing/selftests/net/` shows 1c7e736601bf, the similar
-  netfilter fix.
-- UNVERIFIED: whether any 7.3.y CI run actually hit a masked failure.
-- Not cleaned up: `/tmp/fibtests-chk` holds a patched copy of
-  `fib_tests.sh` I made for the syntax check. A safety check blocked
-  removing it because it's the current working directory, so you'll need
-  to delete it yourself. The other scratch files are removed.
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | Blame leads through the Realtek driver split
+`aeeb85f26c3b`. The original Medion fixup was introduced by
+`31917b7bd892`, first present in mainline v6.13. That dates the reusable
+fixup. The evidence does not establish a kernel commit or release that
+introduced the Infinix firmware mismatch. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer. The relevant history check
+was whether the existing fixup reached this tree. `31917b7bd892` is an
+ancestor of local `HEAD`. |
+| 3.3 Related changes | Upstream `ecefaa2dc097` reused the same fixup
+for the Colorful L1 Plus. Local history also contains `4d7046b68b9c`, a
+separate Acer speaker quirk. Neither supplies code needed by the Infinix
+entry. |
+| 3.4 Author | The scoped Realtek author search found this submission
+only. The SOUND maintainers listed in this checkout are Jaroslav Kysela
+and Takashi Iwai. Iwai signed and committed the change. |
+| 3.5 Prerequisites | The fixup enum, implementation, lookup table, and
+probe path all exist locally. The Colorful entry is adjacent upstream
+diff context only. |
+
+### Phase 4 — Mailing list
+
+| Step | Record: |
+|---|---|
+| 4.1 Original discussion | `b4 dig` matched the patch by patch ID and
+found one revision, v1, submitted November 24, 2026. Iwai replied the
+next day confirming application. The two-message thread contains no
+objection, change request, or stable nomination. [Submission](https://pa
+tch.msgid.link/20261124132641.79890-1-sandrees2007@gmail.com) ·
+[Maintainer reply](https://lore.kernel.org/linux-sound/87wlq16n6i.wl-
+tiwai@suse.de/) |
+| 4.2 Recipients | The author sent the patch to Iwai and copied Kysela
+and `linux-sound@vger.kernel.org`. Iwai replied. There is no independent
+`Reviewed-by` or `Tested-by` trailer. |
+| 4.3 Bug report | The submission itself documents the before-and-after
+test on the named laptop. The model search found no separate user
+report. One hardware test is documented. |
+| 4.4 Series | A standalone, unnumbered patch. The revision search and
+author/subject archive search found no companion patch. |
+| 4.5 Stable discussion | A stable-archive search for `BL51A7H` or
+`2782:a24a` returned zero messages. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The changed object is the static
+`alc269_fixup_tbl[]` array. |
+| 5.2 Caller | `hda_codec_driver_probe()` invokes the registered codec
+probe. This driver registers `alc269_probe()`, covers ALC233, and passes
+the table to `snd_hda_pick_fixup()`. [HDA binding](/home/sasha/linux-
+cve/sound/hda/common/bind.c:124) · [Realtek probe](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9458) |
+| 5.3 Callees | `snd_hda_apply_fixup()` processes `HDA_FIXUP_PINS` at
+`HDA_FIXUP_ACT_PRE_PROBE`. `snd_hda_apply_pincfgs()` calls
+`snd_hda_codec_set_pincfg()` to store the driver override. [Fixup
+dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:797) ·
+[Pin override](/home/sasha/linux-cve/sound/hda/common/codec.c:516) |
+| 5.4 Reachability | Probe applies the override before
+`alc269_parse_auto_config()`. The pin parser reads the effective
+configuration, skips disconnected pins, and records speaker pins. Users
+experience the result during ordinary playback. [Probe
+ordering](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9481)
+· [Pin parser](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:207)
+|
+| 5.5 Similar cases | Local Medion E15443 `2782:4900` and Medion NM14LNL
+`1e39:ca14` select this exact fixup. The Colorful `2782:a248` example is
+verified in upstream history. [Local quirk table](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:8536) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The ALC233 driver and pin override are present. A search
+of `sound/` found no BL51A7H or matching subsystem-ID entry. [Existing
+fixup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:7099) |
+| 6.2 Application | `git apply --check` rejected the original hunk. I
+retained its added line byte-for-byte and placed it after `2782:a212`,
+before `7017:2014`. The resulting patch passed `git apply --check
+--whitespace=error` and `checkpatch.pl`. [Local insertion
+point](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8563) |
+| 6.3 Equivalent fix | The local table, sound-tree ID search, and path-
+limited model-history search found no equivalent Infinix fix. The
+existing Medion entry matches a different subsystem device. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It concerns a board-
+specific mapping in the ALSA Realtek HDA codec driver. |
+| 7.2 Activity | The last 20 local Realtek commits include recent
+speaker, microphone, and LED fixes. Examples include the ASUS ExpertBook
+speaker fix `99ccb7bc18e8` and Acer Aspire speaker fix `4d7046b68b9c`. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Users of the matching BL51A7H audio hardware with
+the ALC269-family driver enabled through `CONFIG_SND_HDA_CODEC_ALC269`.
+|
+| 8.2 Trigger | Normal codec probe on the affected firmware establishes
+the routing. An unprivileged user with PCM playback access can encounter
+the silence during ordinary use. The quirk lookup runs at probe time. |
+| 8.3 Severity | **MEDIUM** overall. The documented failure is complete
+loss of built-in speaker playback on the affected laptop. |
+| 8.4 Trade-off | **High benefit on the affected hardware, very low
+regression risk.** The author observed restored sound, the subsystem
+match is exact, and the selected fixup changes one pin. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | Hardware test, maintainer acceptance, exact ID
+match, existing implementation, and verified local application favor
+inclusion. The only integration issue was the missing context line. The
+first affected kernel, wider user count, and an independent v7.3.6
+hardware retest remain unverified. |
+| 9.2 Stable criteria | **1 PASS** — code matches the wiring correction
+and the author tested the hardware. **2 PASS** — silent speakers are a
+demonstrated user-visible bug. **3 PASS** — loss of a hardware function
+qualifies under the explicit hardware-quirk rule. **4 PASS** — one line
+in one table. **5 PASS** — no feature or API addition. **6 PASS** — the
+context-adjusted patch applies to this checkout. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 Exception | Hardware-specific quirk in an existing driver,
+implemented by adding one subsystem ID. |
+| 9.4 Decision basis | Restoring a tested hardware function justifies
+the narrow change. The local backport needs only the Infinix entry. |
+
+### Verification
+
+- **Phase 1.** Located the exact subject on `origin/master`. `git show
+  -s --format=fuller` verified the commit, author, committer, message,
+  test statement, and trailers.
+- **Phase 2.** `git show --numstat --patch` confirmed one insertion and
+  identified the table. Read the full local fixup, the quirk macro, the
+  ID matcher, and the HDA pin definitions to verify the pin value and
+  match scope.
+- **Phase 3.** Blamed the local fixup and both versions of the insertion
+  area. Inspected the Medion, driver-split, and Colorful commits. Used
+  `git merge-base --is-ancestor` for local membership and release
+  boundaries. Reviewed path-limited file, author, and related-subject
+  histories and the SOUND entry in `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants.
+  Read both messages from the retrieved mbox. Direct web retrieval
+  failed, but `b4` recovered the discussion and live `lei q --no-save`
+  queries verified the model, author, and stable-list search results.
+- **Phase 5.** Semcode was unavailable. Source searches and reads
+  verified codec registration, the probe callback, SSID selection, fixup
+  dispatch, pin-cache precedence, parser behavior, and sibling quirk
+  entries.
+- **Phase 6.** Checked the Makefile version, `git describe HEAD`,
+  relevant source against `HEAD`, sound-tree identifiers, and file
+  history. Dry-ran both patch forms and compared their added lines. The
+  raw diff alone drew a missing-description warning from
+  `checkpatch.pl`; the complete adjusted patch passed.
+- **Phase 7.** Read the driver Kconfig and Makefile and the latest 20
+  local commits under `sound/hda/codecs/realtek/` to verify
+  configuration, subsystem scope, and activity.
+- **Phase 8.** Checked ALSA PCM playback registration and the codec
+  probe path. The severity and risk ratings are judgments based on those
+  paths, the exact-match macro, and the author’s hardware result.
+- **Phase 9.** Checked the decision against the local stable rules.
+  Local verification covered source semantics and patch application. I
+  did not build the kernel or rerun the hardware test.
 
 **YES**
 
- tools/testing/selftests/net/fib_tests.sh | 40 +++++++++++-------------
- 1 file changed, 19 insertions(+), 21 deletions(-)
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/testing/selftests/net/fib_tests.sh b/tools/testing/selftests/net/fib_tests.sh
-index b338bfb196a27..47184d201d330 100755
---- a/tools/testing/selftests/net/fib_tests.sh
-+++ b/tools/testing/selftests/net/fib_tests.sh
-@@ -369,8 +369,6 @@ fib_carrier_local_test()
- 
- fib_carrier_unicast_test()
- {
--	ret=0
--
- 	echo
- 	echo "Single path route carrier test"
- 
-@@ -685,12 +683,12 @@ fib6_notify_test()
- 
- 	err=`cat errors.txt |grep "Message too long"`
- 	if [ -z "$err" ];then
--		ret=0
-+		RET=0
- 	else
--		ret=1
-+		RET=1
- 	fi
- 
--	log_test $ret 0 "ipv6 route add notify"
-+	log_test "$RET" 0 "ipv6 route add notify"
- 
- 	kill_process %%
- 
-@@ -732,12 +730,12 @@ fib_notify_test()
- 
- 	err=`cat errors.txt |grep "Message too long"`
- 	if [ -z "$err" ];then
--		ret=0
-+		RET=0
- 	else
--		ret=1
-+		RET=1
- 	fi
- 
--	log_test $ret 0 "ipv4 route add notify"
-+	log_test "$RET" 0 "ipv4 route add notify"
- 
- 	kill_process %%
- 
-@@ -763,9 +761,9 @@ check_rt_num()
- 
-     if [ $num -ne $expected ]; then
- 	echo "FAIL: Expected $expected routes, got $num"
--	ret=1
-+	RET=1
-     else
--	ret=0
-+	RET=0
-     fi
- }
- 
-@@ -812,7 +810,7 @@ fib6_gc_test()
- 	sleep $GC_WAIT_TIME
- 	$NS_EXEC sysctl -wq net.ipv6.route.flush=1
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
--	log_test $ret 0 "ipv6 route garbage collection"
-+	log_test "$RET" 0 "ipv6 route garbage collection"
- 
- 	reset_dummy_10
- 
-@@ -830,7 +828,7 @@ fib6_gc_test()
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
--	log_test $ret 0 "ipv6 route garbage collection (with permanent routes)"
-+	log_test "$RET" 0 "ipv6 route garbage collection (with permanent routes)"
- 
- 	reset_dummy_10
- 
-@@ -848,7 +846,7 @@ fib6_gc_test()
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
--	log_test $ret 0 "ipv6 route garbage collection (replace with expires)"
-+	log_test "$RET" 0 "ipv6 route garbage collection (replace with expires)"
- 
- 	reset_dummy_10
- 
-@@ -868,7 +866,7 @@ fib6_gc_test()
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
- 	check_rt_num 5 $($IP -6 route list |grep -v expires|grep 2001:20::|wc -l)
--	log_test $ret 0 "ipv6 route garbage collection (replace with permanent)"
-+	log_test "$RET" 0 "ipv6 route garbage collection (replace with permanent)"
- 
- 	# Delete dummy_10 and remove all routes
- 	$IP link del dev dummy_10
-@@ -923,7 +921,7 @@ fib6_gc_test()
- 	# rt6_nh_dump_exceptions() just skips expired exceptions.
- 	$NS_EXEC sysctl -wq net.ipv6.route.flush=1
- 	check_rt_num 0 $($IP -6 route list cache | grep 2001:10:: | wc -l)
--	log_test $ret 0 "ipv6 route garbage collection (promote to permanent routes)"
-+	log_test "$RET" 0 "ipv6 route garbage collection (promote to permanent routes)"
- 
- 	$IP neigh del fe80:dead::3 lladdr 00:11:22:33:44:55 dev veth1 router
- 	$IP link del veth1
-@@ -960,7 +958,7 @@ fib6_gc_test()
- 	# Wait for GC
- 	sleep $GC_WAIT_TIME
- 	check_rt_num 0 $($IP -6 route list |grep expires|wc -l)
--	log_test $ret 0 "ipv6 route garbage collection (RA message)"
-+	log_test "$RET" 0 "ipv6 route garbage collection (RA message)"
- 
- 	set +e
- 
-@@ -1589,7 +1587,7 @@ fib6_ra_to_static()
- 	# Expire is back, on-link route is now owned by RA again
- 	check_rt_num 2 $($IP -6 route list |grep expires|wc -l)
- 
--	log_test $ret 0 "ipv6 promote RA route to static"
-+	log_test "$RET" 0 "ipv6 promote RA route to static"
- 
- 	# Prepare for RA route with gateway
- 	$NS_EXEC sysctl -wq net.ipv6.conf.veth1.accept_ra_rt_info_max_plen=64
-@@ -1606,7 +1604,7 @@ fib6_ra_to_static()
- 
- 	check_rt_num 2 "$($IP -6 route list | grep -c "nexthop via")"
- 
--	log_test "$ret" 0 "ipv6 RA route with nexthop do not merge into ECMP with static"
-+	log_test "$RET" 0 "ipv6 RA route with nexthop do not merge into ECMP with static"
- 
- 	set +e
- 
-@@ -1651,18 +1649,18 @@ fib6_temp_addr_renewal() {
- 	# Restore it
- 	$NS_EXEC ra6 -i veth2 -s fe80::1 -d ff02::1 -P 2001:12::/64\#LA\#3600\#3600 -e
- 
--	ret=1
-+	RET=1
- 	for i in $(seq 1 25); do
- 		sleep 1
- 		num_dep="$($IP -6 addr | grep -c "temporary deprecated" || true)"
- 		num_tot="$($IP -6 addr | grep -c "temporary" || true)"
- 
- 		if [ "$num_dep" -eq 1 ] && [ "$num_tot" -ge 2 ]; then
--			ret=0
-+			RET=0
- 			break
- 		fi
- 	done
--	log_test "$ret" 0 "IPv6 temporary address cleanly deprecated and regenerated"
-+	log_test "$RET" 0 "IPv6 temporary address cleanly deprecated and regenerated"
- 
- 	set +e
- 
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 1765e05ad5a77..fd728ff58075d 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8808,6 +8808,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x2782, 0xa128, "Positivo N15RPE-S", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
+ 	SND_PCI_QUIRK(0x2782, 0xa212, "Lunnen Ground 14", ALC269VC_FIXUP_LUNNEN_GROUND_14),
+ 	SND_PCI_QUIRK(0x2782, 0xa248, "COLORFUL L1 Plus", ALC233_FIXUP_MEDION_MTL_SPK),
++	SND_PCI_QUIRK(0x2782, 0xa24a, "Infinix BL51A7H", ALC233_FIXUP_MEDION_MTL_SPK),
+ 	SND_PCI_QUIRK(0x7017, 0x2014, "Star Labs StarFighter", ALC233_FIXUP_STARLABS_STARFIGHTER),
+ 	SND_PCI_QUIRK(0x8086, 0x2073, "Intel NUC 8 Hades Canyon",
+ 		      ALC700_FIXUP_INTEL_HADES_CANYON),
 -- 
 2.53.0
 
