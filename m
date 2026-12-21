@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873253;
-	b=rGTsHUc1g4NxfYZHh00f3+Q/m0LWGYRErpZ0sLmD7deE4DmAQfK+maguRTA+10/GeU9A
-	 7+oUfA01gZwME4Kd8wgMYrFuIEtpFXHUZX5VNx/9J6CRyVpaLaYLOp+TatmDJwnld3aTY
-	 MyvtCrgUJXcYG48KWuixs8LzmHgwBbZSeyn6ww/kQ4swOrbyX4TVsivPbZePqd8dBbqIn
-	 lX1AJCboWpHzjbi2Wp4r/m8/TSAY1WhrrIrPKzpGfkQEi6jWo8uCs1mP4rBlZkoUHF4dH
-	 ZQXybH88N5Cvr/W211oJwGN7UDZhzTr0s3ArfwNAFmnCPWzKOe25Cz3M/3U9FcKTTiA==
+	t=1797873259;
+	b=yrvBnh5krDqtZR7l1KB17Zz0htLVtwjw/qc0E0q7EmYgJF4C0S7vFDyl5amKzthZ/4VN
+	 DEXqUPbcKL8zYlAafLiqa5G4x9Gqu1ZUksLy+vFmOjHvYxvwH2swFspyFxPTuGhqOqmiY
+	 kF0M9HQhVneL40CUwMSDVX0/4PToyMGzOWKY/9Tb1qzNAkGat82TtSPFuBn+hA8UXwq3X
+	 5tvxmrJ6ACQZJRwAAIwC0y2ySgrqmUIURGAblcgRFGHJQ7L0Jmj9Muskr8SCq7XiknPvw
+	 XKR1bPfWWH0Eydb3cX0+jdXWkb14Zfq5fGe2WNceytZEWikAl0Rg8X6YfyEYhP402JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873259;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=wRQYWxcLEqlWkAYVYLRWoLhUSrOUYZsx/nNBXQqpLOg=;
-	b=5Lnljtfp2VcuXvv9dgrKnox1H3QzssJSXOT2OCLxNJl3ksVOpR/xsGouinUhxYRLunjy
-	 +oS57S9Rab8fnXBt2P037cBHXLpby0602wfl+2pmcSbgObdblXUWPWJYNL07hYNrmSZDL
-	 7BgZsknNilUSYSlN0gBrRUmrE87YN0ZNp7OZ8HCUHFrmlv+sWENEZZWQbfeL8V+mBgLAY
-	 O2+/k5yJQhwhLC/OOS4gSYBQL7bBOVHYpSlDxUbF4UWlu2xZ3o3Htt+M/LxeSsVIeaOkB
-	 9Ab0F23OwwZ6pLgUwCRzjQol6kY50lsVqsg6M8+uP1FgS1prFrDLmiDAnqqW+lNMHiw==
+	bh=zeIKjSBNEgpgrvowwDC2tS9Sde0Am7GKM0WXLlRqF54=;
+	b=WE7CHqE1KeyGDY09jv9wUa5U8Vrj1zWS1u5hqsxDbCZHqccGpg4gDpe8oj7WcIt7nmXI
+	 CtnzScBmUZJFStdxLhMHQp91RyHxJoItMX1eqIZZ0v4BtQ1NFOyc1YOPpnAx4iV3xMFUZ
+	 srMO7gSpqpvysbWSZNc6YIOJam3WHVxEhDc4nZQC28nMLgrFznJqvweN+FxGjN+RjuooF
+	 NysGJ5patqtUPnN7zfIoTlU2a69VONHs2H7oGQjeGrn6/D2/mE8BwbZ9wrlPPKkiqXeMq
+	 RYPxsiFRqT+1Uv/12SZ+VtiEkMxlOo0ISEdn9p8/2oCUDZgN15sJjOqwAm+l8uwtv+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNMJ2nH7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwkJouE9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0BD160A381C;
-	Mon, 21 Dec 2026 17:14:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DB0860A261A;
+	Mon, 21 Dec 2026 17:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNMJ2nH7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50B4C1F000DB;
-	Mon, 21 Dec 2026 17:14:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwkJouE9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 162B71F000D9;
+	Mon, 21 Dec 2026 17:14:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873253;
-	bh=wRQYWxcLEqlWkAYVYLRWoLhUSrOUYZsx/nNBXQqpLOg=;
+	s=k20260515; t=1797873259;
+	bh=zeIKjSBNEgpgrvowwDC2tS9Sde0Am7GKM0WXLlRqF54=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NNMJ2nH7FT5+lHV5FZnLGJlwtyHvaiJJM85Ketu2HrMakG6GYB8q1tsQ/LV+ZLCn6
-	 Z09UQnUrShzJwdr72leki81nH//1pTWP1g3g8tU0HFE9HZ2YtW59LfC5MzkBr2JuYY
-	 +9s0bJneg9+UMss8n7ei6V495meozNq4pevhtgUfgFjhGB0JpiT5Z3xH6Jh813xuox
-	 Qn4yte1+tkusqEwqJflLrJaFrTAf8FSjuKtasEwv2V01OjThsdBhCIhsjRJno3I1Ur
-	 ysVmUPpi6iQq3sutx/7/zj9ogGeEgf4uI308XLFgiZ9hjyZwiagALD+oOhO4BBqKqJ
-	 m1f5ajuNqyUOg==
+	b=dwkJouE9GZG0nKaiSTD0C4+AyLKqWn3eAybc0ibE88PrrrqVED8IOFiz0QU4tpJ0a
+	 6vUW0xLznZVewRjL+t9W/vFB5guz7nD8bQNjefEtz36CTXAFksFBBYkZXlyAvfI41V
+	 +FXBWl66rxqoyOIA6zy5DSdcXVFjRgIzcwfxsVxQxQbXWqrwllvWZddN0bXYyru4nA
+	 3b4qtiycg00y4t1ydaTLcjd/JtfVV51J8VXl4W3/Q6EwKIfwbR50TSFymIt0ihcksB
+	 qxvrlAD4I2K4TTmY2B06pIeOMKjaGCrobC0ZveImUtMX9A4RDwJ8cVVtQ71G1GSvxe
+	 Jp7iiZrJmcWWw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Jakub Kicinski <kuba@kernel.org>,
+	Daniel Zahka <daniel.zahka@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: wsa885x: Reset registers on teardown for B2B playback
-Date: Mon, 21 Dec 2026 11:49:06 -0500
-Message-ID: <20261221171316.1184659-31-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] psp: notify about a disassociation once it has happened
+Date: Mon, 21 Dec 2026 11:49:08 -0500
+Message-ID: <20261221171316.1184659-33-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,338 +72,451 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit a17b02fa1d670d68952d3ffc1e82a6a4c73ac57f ]
+[ Upstream commit fb3ddbe2b5774f97a428bfb26711d68b966fcd0a ]
 
-During back-to-back speaker playback the PA sometimes fails to enable
-because a few I2S/TDM and clock source registers retain their previous
-state and are not reprogrammed on the next stream.
+The dev-change-ntf generated by dev-disassoc was built before the
+association was unlinked, so the assoc-list it carried still contained
+the device which was going away, and nothing corrected it afterwards.
+We don't really expect associations to change during a lifetime of
+a netns but this is still wrong. Netlink listeners need to be able
+to tell the current "state of the world" based on notifications.
 
-Reset the relevant I2S/TDM, clock source and bandgap override registers
-in hw_free() so the codec is torn down cleanly and the speaker amplifier
-comes up reliably on back-to-back use cases. Move the bandgap override
-reset out of set_sysclk() into the teardown path where it belongs.
+The notification had to be sent early because psp_nl_multicast_per_ns()
+derives the set of namespaces to notify from the association list, so
+a namespace losing its last associated device becomes unreachable once
+the entry is gone. In that case - get the netns from the netdev itself,
+and send that namespace a dev-del-ntf. If the netns had multiple
+associated netdevs and only one disassoc'd we'll still send a change
+notification, just with a correct list.
 
-Signed-off-by: Prasad Kumpatla <prasad.kumpatla@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261006053717.3455143-2-prasad.kumpatla@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Reviewed-by: Daniel Zahka <daniel.zahka@gmail.com>
+Link: https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: ASoC: codecs: wsa885x: Reset registers on teardown
-for B2B playback
+**Backport `fb3ddbe2b577` to the checked-out Linux v7.3.6 tree.** Both
+disassociation paths in this tree tell Netlink listeners that a removed
+device is still associated. A listener that receives the event cannot
+reconstruct the new state from it. The patch corrects both paths,
+applies without source changes, and passed a focused before-and-after
+test. The impact is confined to PSP management notifications.
 
-**Tree:** v7.3.6 (`git describe HEAD`; Makefile has 7.3.6). **Upstream
-commit:** a17b02fa1d670, first in v7.4-rc1.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message forensics
+| Step | Record: |
+|---|---|
+| 1.1 | `psp` is the subsystem and `notify` is the action. The stated
+intent is to publish the result of disassociation after it happens. |
+| 1.2 | The complete trailers are `Reviewed-by: Daniel Zahka
+<daniel.zahka@gmail.com>`, `Link:
+https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org`, and
+`Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. There is no reporter,
+tester, acknowledgement, `Fixes`, or stable trailer. [Original submissio
+n](https://patch.msgid.link/20260912200426.121025-5-kuba@kernel.org) |
+| 1.3 | The author explains that the association list serves two
+purposes. It determines the notification payload and which namespaces
+receive it. Sending before removal preserves the recipient but describes
+the old state. Simply moving the send later would omit the namespace
+losing its last association. The message names no affected version or
+crash. |
+| 1.4 | This is an explicit correctness fix despite the neutral subject.
+The observable defect is a successfully delivered management event
+containing the wrong association list. |
 
-**Step 1.1 (subject)**
-- Subsystem is `ASoC: codecs: wsa885x`. The verb is "Reset", plus "for
-  B2B playback".
-- Record: the claimed intent is to restore codec registers on teardown
-  so back-to-back playback works.
+### Phase 2 — Diff
 
-**Step 1.2 (tags)**
-- Signed-off-by: Prasad Kumpatla (the author, who also wrote the
-  driver).
-- Signed-off-by: Mark Brown (ASoC maintainer).
-- Link: patch.msgid.link/20261006053717.3455143-2-…
-- There is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- Record: one author SoB and the maintainer's SoB. No syzbot report and
-  no reporter.
+| Step | Record: |
+|---|---|
+| 2.1 | `net/psp/psp.h` changes by +1/−0, `psp_main.c` by +11/−5, and
+`psp_nl.c` by +37/−7. Total **+49/−12**, within one subsystem. The
+header declares one private helper. |
+| 2.2 | `psp_dev_disassoc_one()` now returns whether it removed an
+entry. `psp_netdev_event()` removes the entry first and reports a change
+only after a real removal from a registered PSP device. The new
+`psp_nl_notify_disassoc()` sends updated change events to namespaces
+retaining visibility and a delete event to a live namespace losing
+visibility. `psp_nl_dev_disassoc_doit()` keeps its namespace reference
+through removal and notification, then releases it before replying. |
+| 2.3 | The defect is notification ordering and recipient selection on
+normal control paths. The kernel removes the association correctly. The
+old event misrepresents that change to userspace. |
+| 2.4 | Both callers hold `psd->lock`. The helper uses the existing
+visibility check, so removing the last associated netdevice **in the
+main namespace** still produces a change there. The extra delete goes
+only to a namespace that lost visibility and for which `maybe_get_net()`
+succeeds. Its reference is balanced even if message construction fails.
+|
 
-**Step 1.3 (body)**
-- During back-to-back speaker playback, "the PA sometimes fails to
-  enable" because the I2S/TDM and clock-source registers keep their old
-  state and are not reprogrammed.
-- The fix resets them in `hw_free()` and moves the bandgap override
-  clear from `set_sysclk()` into teardown.
-- Record: the symptom is intermittent loss of speaker output on the
-  second and later streams. The root cause is stale register state plus
-  a wrong ordering of the bandgap override clear.
+### Phase 3 — Git history
 
-**Step 1.4 (hidden fix?)**
-- Record: this is not hidden. It is an explicit functional fix for a
-  hardware sequencing bug.
+| Step | Record: |
+|---|---|
+| 3.1 | Line blame identifies two introductions by Wei Wang.
+`06c2dce2d0f69` added notify-before-unlink to the explicit command.
+`0ddb69e2406eb` added it to unregister. Both first appear in the v7.2
+release cycle and are ancestors of local `HEAD`. |
+| 3.2 | There is no `Fixes` target to follow. Inspection of the two
+blame-identified commits independently confirms the origins of both
+paths. |
+| 3.3 | Local history includes `fc9c7ca5fcbf7`, which protects
+notification handling during namespace teardown, and `97a1e65df7eef`,
+which changes the pointer handling in association setup. Both early
+sends remain in v7.3.6. The candidate was posted as patch 4 of 6. |
+| 3.4 | `MAINTAINERS` lists both author Jakub Kicinski and reviewer
+Daniel Zahka as PSP maintainers. Kicinski’s local PSP history includes
+device-unregister checks, receive-header validation, and notification
+work. [PSP maintainer entry](/home/sasha/linux-cve/MAINTAINERS:21932) |
+| 3.5 | The production fix stands alone. Earlier series commit
+`cf3302111b1a5` changes which namespaces receive the main device’s
+`ifindex`. It matters to one companion-test assertion, but neither event
+ordering nor the visibility decision depends on it. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing list and testing
 
-**Step 2.1 (scope)**
-- Record: one file (`sound/soc/codecs/wsa885x.c`), +10/−1, in
-  `wsa885x_codec_set_sysclk()` and `wsa885x_codec_hw_free()`. It is a
-  single-file surgical change.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID. It found one revision, v1.
+Zahka reviewed patch 4. An automated reviewer asked about sending an add
+event on first association and suggested origin tags. Kicinski explained
+the existing Netlink convention for new/change events. I found no NAK or
+explicit stable nomination in the thread. [Review](https://lore.kernel.o
+rg/netdev/DLF1QA7MC6T9.3ETM9IGKE51JA@gmail.com/) · [Author’s reply](http
+s://lore.kernel.org/netdev/20260915091811.4a0a15a6@kernel.org/) |
+| 4.2 | The original recipients included PSP maintainers Zahka and
+Willem de Bruijn, networking maintainers, `netdev`, and `linux-
+kselftest`. Zahka supplied the recorded review. [Submission](https://pat
+ch.msgid.link/20260912200426.121025-5-kuba@kernel.org) |
+| 4.3 | The cover letter attributes discovery to a review of the YAML
+specification and calls the issues minor. The linked discussion and
+targeted archive search yielded no independent field report or affected-
+user count. [Cover letter](https://lore.kernel.org/netdev/20260912200426
+.121025-1-kuba@kernel.org/) |
+| 4.4 | Patches 1 and 5 are test maintenance. Patches 2 and 3 address
+`ifindex`. Patch 6, `4d3c1d963c6fd`, checks explicit disassociation,
+automatic removal, and removal of one of two associations. Its guest-
+delete assertion also expects patch 2’s `ifindex` behavior. The
+available upstream TAP logs passed 28 PSP cases but did not list the new
+cross-namespace cases. [Companion selftest](https://patch.msgid.link/202
+60912200426.121025-7-kuba@kernel.org) · [CI test output](https://netdev-
+ctrl.bots.linux.dev/logs/vmksft/net-drv/results/820782/8-psp-py/stdout)
+|
+| 4.5 | Targeted stable-list searches for the subject and for `dev-
+disassoc` with `dev-del-ntf` returned no matches. I found no stable-
+specific objection. |
 
-**Step 2.2 (hunks)**
-- `set_sysclk`: the `BG_TVP_OVRD_CTL = 0x00` write after PLL lock is
-  removed. The PLL-lock-failure cleanup path still clears it.
-- `hw_free` (playback only, under `state_lock`): before this change it
-  only cleared `PA_FSM_CTL`. After it, it also writes 10 registers back
-  to reset values (I2S reset/CFG/TDM/CH_RX/CH_TX/CTL0,
-  CLK_SOURCE_ENABLE, BG_TVP_OVRD_CTL).
-- Record: only the normal teardown path and the sysclk setup path
-  change.
+### Phase 5 — Code semantics and reachability
 
-**Step 2.3 (mechanism)**
-- The regmap uses `REGCACHE_MAPLE` (line 1142). There is no runtime PM
-  and no `regcache_sync`.
-- `hw_params()` and `set_tdm_slot()` program the enable bits with
-  `regmap_update_bits()`: I2S_CTL0 ENABLE, TDM_CTL0 TDM_EN, CH_TX bits,
-  and the I2S_RESET pulse. On a cached map, `regmap_update_bits()` skips
-  the bus write when the value is unchanged.
-- So on a second stream those registers are not rewritten, which matches
-  "retain their previous state and are not reprogrammed".
-- The author's reply on the list adds that `BG_TVP_OVRD_CTL` must be
-  cleared only after the PLL is off and the device is in PS3. Clearing
-  it in `set_sysclk()` breaks that sequence and causes the failure.
-- Record: a logic/hardware-sequencing bug. The PA fails to start on
-  back-to-back streams.
+| Step | Record: |
+|---|---|
+| 5.1 | Four functions carry the change: `psp_dev_disassoc_one()`,
+`psp_netdev_event()`, `psp_nl_notify_disassoc()`, and
+`psp_nl_dev_disassoc_doit()`. |
+| 5.2 | The Generic Netlink operations table calls
+`psp_nl_dev_disassoc_doit()`. The registered netdevice notifier calls
+`psp_netdev_event()`, which calls `psp_dev_disassoc_one()`. The two
+removal paths are the new helper’s callers. [Netlink
+dispatch](/home/sasha/linux-cve/net/psp/psp-nl-gen.c:146) · [Notifier
+registration](/home/sasha/linux-cve/net/psp/psp_main.c:450) |
+| 5.3 | `psp_nl_multicast_per_ns()` enumerates the main and associated
+namespaces. `psp_nl_dev_fill()` serializes the association list for each
+recipient. `psp_dev_check_access(psd, net, false)` tests whether the
+recipient is the main namespace or still has an association. This is why
+the post-removal list gives the correct payload and identifies when a
+separate delete is needed. [Multicast](/home/sasha/linux-
+cve/net/psp/psp_nl.c:54) · [Payload](/home/sasha/linux-
+cve/net/psp/psp_nl.c:285) · [Visibility](/home/sasha/linux-
+cve/net/psp/psp_main.c:38) |
+| 5.4 | Userspace can reach the defect through `PSP_CMD_DEV_DISASSOC`.
+Its `GENL_ADMIN_PERM` flag requires `CAP_NET_ADMIN` in the initial user
+namespace. Netdevice removal independently reaches it through
+`NETDEV_UNREGISTER`. A subscriber observes the result through the PSP
+`mgmt` group. [Capability check](/home/sasha/linux-
+cve/net/netlink/genetlink.c:1182) · [Unregister
+dispatch](/home/sasha/linux-cve/net/core/dev.c:12605) |
+| 5.5 | The sibling association path already inserts the entry before
+sending its change event. Whole-PSP-device unregister sends a delete
+while its recipients are still enumerable. The candidate corrects the
+distinct case where one association disappears. |
 
-**Step 2.4 (quality)**
-- Every value written in `hw_free` equals the driver's own
-  `reg_defaults` entry: I2S_CTL0 0x06, TDM_CTL1 0x05, TDM_CH_RX 0x08
-  (CH3_EN), the others 0.
-- The one risk is that clearing CLK_SOURCE_ENABLE and the TDM config
-  would break the next stream unless they are reprogrammed. I checked:
-  in v7.3 the Hawi/Maili card (`hawi_priv_data`, `codec_sysclk_set =
-  true`) calls the codec's `set_sysclk` and `set_tdm_slot` from per-
-  stream `hw_params` (sc8280xp.c:162/291 and common.c:154). `set_sysclk`
-  always writes CLK_SOURCE_ENABLE=0x02.
-- Record: obviously correct relative to the driver's defaults and per-
-  stream programming. Regression risk is confined to this driver.
+### Phase 6 — Applicability to this checkout
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
+old sends are present immediately before removal. [Explicit
+command](/home/sasha/linux-cve/net/psp/psp_nl.c:625) · [Unregister
+path](/home/sasha/linux-cve/net/psp/psp_main.c:439) |
+| 6.2 | `git apply --check --verbose` passed for all three files using
+the supplied 20-line context. The C hunks had only three-line offsets.
+Both patched C files compiled to objects against the checkout’s
+generated headers with PSP and its required options enabled for the
+isolated compile. |
+| 6.3 | The local source and path-limited history show no equivalent
+fix. Local `psp_nl_dev_fill()` still emits the main `ifindex` to guests.
+Consequently, the full upstream selftest’s `ifindex` assertion would
+require the separate patch even though the notification fix itself
+applies cleanly. |
 
-**Step 3.1 (blame)**
-- Record: all touched code comes from 1d0368c9873cd ("ASoC: codecs: add
-  Qualcomm WSA885X codec driver"). That commit is in v7.3 and not in
-  v7.2.
+### Phase 7 — Subsystem
 
-**Step 3.2 (Fixes:)**
-- Record: there is no Fixes: tag. The implicit target is 1d0368c9873cd,
-  which is present in this tree.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT**, scoped to the PSP networking control plane. The
+affected interface is the Generic Netlink management group for
+`CONFIG_INET_PSP`. [Kconfig](/home/sasha/linux-cve/net/psp/Kconfig:5) ·
+[Notification specification](/home/sasha/linux-
+cve/Documentation/netlink/specs/psp.yaml:220) |
+| 7.2 | The latest 20 local `net/psp` history entries show active
+maintenance, including namespace lifetime, device association, and
+socket handling. The two faulty call sites remain traceable to the
+original association support. |
 
-**Step 3.3 (file history)**
-- Record: v7.3..origin/master touches this file only with this commit
-  and a treewide devm_kmalloc_obj conversion. Nothing else is needed;
-  this is standalone.
+### Phase 8 — Impact and risk
 
-**Step 3.4 (author)**
-- Record: Prasad Kumpatla wrote the driver itself and many Qualcomm ASoC
-  sc8280xp/common patches.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users are PSP management listeners tracking devices
+with associated netdevices. A listener in the main namespace can retain
+a stale list entry. A guest losing its last association can retain a PSP
+device that is no longer visible to a fresh query. |
+| 8.2 | The trigger is successful explicit disassociation or unregister
+of an associated netdevice. The wrong payload follows from execution
+order and requires no timing race. The explicit request is privileged.
+Deployment frequency is unverified. |
+| 8.3 | **MEDIUM.** The event stream gives userspace incorrect device
+state, and neither removal path sends a subsequent correction for that
+operation. The evidence establishes a management-interface defect. It
+provides no basis for claiming a crash, security failure, or packet
+corruption. |
+| 8.4 | **Moderate benefit, low regression risk.** An event-driven
+listener can now discard exactly the association or device it lost. The
+implementation uses existing commands, the existing visibility rule, and
+the existing mutex. The principal compatibility consideration is that
+the last guest removal now delivers the documented delete event. |
 
-**Step 3.5 (dependencies)**
-- Record: none. Every register macro is already defined in v7.3, and
-  `git apply --check` on v7.3.6 succeeds cleanly.
+### Phase 9 — Synthesis and stable rules
 
-## Phase 4: Mailing list
+**9.1 Record:** The evidence for backporting is the deterministic
+failure in both local paths, the documented delete semantics, maintainer
+review, clean application, successful object builds, and focused
+behavioral checks. The limiting factors are the narrow user population,
+unknown field frequency, and lack of an end-to-end run of the patched
+v7.3.6 kernel. The separate `ifindex` issue affects how the upstream
+test can be reused here.
 
-**Step 4.1 (`b4 dig -a`)**
-- v1 1/8 (2026-09-23) was part of a Hawi/Maili audio enablement series.
-  Mark Brown dropped the series because its dependencies were not
-  merged.
-- It was reposted as 1/3 (2026-10-06) in a "self-contained" split
-  series. That version was applied.
-- Reviewer Ajay Kumar Nandam asked whether leaving BG_TVP_OVRD at 0x03
-  during the active stream was intentional. The author said yes, and
-  that the early clear "violates that sequence and causes the back-to-
-  back playback issue".
-- There were no NAKs and no stable nomination.
-- Record: the applied version is the latest. The review concern was
-  answered by the author.
+**9.2 Record:**
 
-**Step 4.2 (`b4 dig -w`)**
-- Record: Srinivas Kandagatla, Liam Girdwood, Mark Brown, Jaroslav
-  Kysela, Takashi Iwai, linux-sound and linux-arm-msm were on Cc. Mark
-  applied it.
+| Stable criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS.** Source tracing and five
+before-and-after cases verified the changed decisions. The local
+behavioral test used simulated Netlink transport and kernel primitives.
+|
+| Fixes a real user-visible bug | **PASS.** The delivered list includes
+an association that the successful operation removes. |
+| Important issue | **PASS.** A consumer relying on management
+notifications cannot determine that the association or its last visible
+PSP device disappeared. Severity is medium. |
+| Small and contained | **PASS** on technical scope. There are 61
+added/deleted lines in three PSP-private files. The local rules specify
+100 lines with context. The standard three-line-context rendering has
+105 hunk lines. The identical change with two lines of context has 91
+and also applies cleanly. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9) |
+| No new feature or public API | **PASS.** Both notification commands
+and the multicast group already exist in this checkout. |
+| Applies to the local tree | **PASS.** Clean dry run and successful
+isolated compilation of both changed translation units. |
 
-**Step 4.3 (bug report)**
-- Record: there is no external report. The bug was found by the vendor
-  on MTP reference boards.
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies.
 
-**Step 4.4 (series)**
-- Record: patches 2/3 (Maili card config) and 3/3 (defconfig) are
-  independent. 1/3 stands alone.
+**9.4 Record:** The ordinary bug-fix criteria support backporting this
+commit on its own. The deciding fact is that even a listener receiving
+every event gets the wrong answer after a successful removal.
 
-**Step 4.5 (stable list)**
-- Record: a lei search for wsa885x on stable@ found 0 matches.
+### Verification
 
-## Phase 5: Semantic analysis
-
-**Step 5.1**
-- Record: `wsa885x_codec_set_sysclk()` and `wsa885x_codec_hw_free()`,
-  both DAI ops.
-
-**Step 5.2 (callers)**
-- `set_sysclk` is called from `sc8280xp_tdm_hw_params` /
-  `sc8280xp_snd_hw_params` on every stream.
-- `hw_free` is called by the ASoC core on every stream close/stop.
-- Record: both run on every playback stream for this codec.
-
-**Step 5.3 (callees)**
-- Record: `regmap_multi_reg_write` / `regmap_write` only.
-
-**Step 5.4 (reachability)**
-- Record: an ordinary userspace audio open → play → close → play
-  sequence reaches this.
-
-**Step 5.5 (similar patterns)**
-- Record: not applicable. This is device-specific register sequencing.
-
-## Phase 6: Local tree
-
-**Step 6.1**
-- Record: the driver and the exact buggy code are present in v7.3.6
-  (`git diff v7.3 HEAD` on the file is empty). The bug dates from v7.3,
-  when the driver was introduced.
-
-**Step 6.2**
-- Record: it applies cleanly.
-
-**Step 6.3**
-- Record: no alternative fix is present.
-
-## Phase 7: Subsystem
-
-**Step 7.1**
-- Record: ASoC codec driver, peripheral criticality. It only affects
-  Qualcomm Hawi/Maili platforms with WSA8855 amplifiers.
-- In v7.3 the Hawi/Maili sound-card compatibles and clock drivers exist,
-  but no in-tree DTS instantiates `qcom,wsa8855`.
-- hawi.dtsi only arrives in 7.4, and its audio nodes are not upstream
-  even in 7.4-rc5. Users therefore need vendor DTs.
-
-**Step 7.2**
-- Record: a very active area, with lots of new Qualcomm audio
-  enablement.
-
-## Phase 8: Impact and risk
-
-**Step 8.1**
-- Record: driver-specific, Hawi/Maili WSA8855 users.
-
-**Step 8.2**
-- Record: triggered by any back-to-back speaker playback, which is a
-  common use pattern on affected devices. It is intermittent.
-
-**Step 8.3**
-- Record: the speaker PA fails to enable, so there is no audio output.
-  That is a functional failure, MEDIUM severity. It is not a crash or
-  corruption.
-
-**Step 8.4**
-- Record: benefit is moderate for affected hardware users (speakers
-  working reliably). Risk is very low: 11 lines, no new API, the values
-  written are the driver's own defaults, and per-stream reprogramming is
-  verified.
-
-## Phase 9: Synthesis
-
-**For:**
-- A real, user-visible hardware failure (no speaker output) in a driver
-  that exists in this tree since v7.3.
-- A tiny, self-contained fix by the driver's author with hardware
-  knowledge, applied by the ASoC maintainer.
-- It applies cleanly, has no dependencies and no follow-up fixes
-  upstream, and the code analysis supports the mechanism.
-
-**Against:**
-- No Tested-by or Reviewed-by on the final patch.
-- A small user base: no in-tree DT uses the codec in v7.3.
-- It changes active-stream bandgap override behavior, which the author
-  confirmed is intentional per the hardware sequence.
-
-**Unresolved:**
-- The hardware sequencing requirement (BG_TVP_OVRD clear only after PS3)
-  can't be checked without the datasheet. I am taking the vendor
-  author's word for it.
-
-**Stable rules checklist:**
-1. Obviously correct: PASS (defaults match, per-stream reprogramming
-   verified).
-2. Real bug: PASS (PA fails to enable on back-to-back playback).
-3. Important: PASS, moderate severity (audio output loss on affected
-   hardware).
-4. Small: PASS (+10/−1, one file).
-5. No new features: PASS.
-6. Applies: PASS (clean).
-
-**Exception category:** effectively a hardware workaround/sequencing fix
-for an existing driver.
-
-**Decision:** a small, low-risk fix for a functional failure in a driver
-present in v7.3, with no dependencies. The benefit for affected users
-outweighs the minimal risk.
-
-## Verification
-- [Phase 1] Read the upstream commit a17b02fa1d670 message: it has only
-  the author SoB, the maintainer SoB and a Link: tag.
-- [Phase 2] Read the diff and the current v7.3.6 code: `hw_free`
-  previously reset only `PA_FSM_CTL`, and `set_sysclk` cleared
-  `BG_TVP_OVRD_CTL` after PLL lock.
-- [Phase 2] Grepped register uses: the `hw_free` values match the
-  `wsa885x_codec_reg_defaults` entries at lines 349, 380 and 391-398.
-  `hw_params` and `set_tdm_slot` use `regmap_update_bits`. The cache is
-  `REGCACHE_MAPLE` and there is no regcache_sync or runtime PM.
-- [Phase 3] `git log v7.3..origin/master -- wsa885x.c`: only this commit
-  and a treewide conversion. The driver commit 1d0368c9873cd is an
-  ancestor of v7.3 and not of v7.2.
-- [Phase 3] `git describe --contains`: the fix is first in v7.4-rc1.
-- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeded.
-- [Phase 4] `b4 dig -a`: v1 1/8 (09-23, the series Mark dropped) and v1
-  1/3 (10-06, applied).
-- [Phase 4] Read the thread mbox: one reviewer question on BG_TVP_OVRD
-  and the author's answer that it is intentional and is the cause of the
-  bug. No NAKs. Krzysztof objected only to the defconfig patch 3/3.
-- [Phase 4] `b4 dig -w`: the ASoC maintainers and lists were on Cc.
-- [Phase 4] Stable-list lei search for wsa885x: 0 hits. No commit
-  referencing a17b02fa1d67 exists upstream.
-- [Phase 5] In v7.3 sc8280xp.c, `hawi_priv_data` has `codec_sysclk_set =
-  true`, and codec `set_sysclk` is called from per-stream `hw_params`
-  (lines 162 and 291). common.c:154 calls codec `set_tdm_slot`.
-- [Phase 6] `git ls-tree` for v7.3 dts/qcom: no hawi or maili DTS. `git
-  grep qcom,wsa8855` in origin/master `arch/`: none, only the binding.
-- UNVERIFIED: the hardware requirement that BG_TVP_OVRD is cleared only
-  after PLL-off/PS3. This rests on the author's statement because the
-  datasheet is not available.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject in path-limited upstream history,
+read the commit body and all trailers, and confirmed `fb3ddbe2b577` is
+an ancestor of `origin/master`. |
+| 2 | Used `git show --numstat` and the full diff. Read both local
+removal paths, the message builder, namespace selection, access checks,
+and reference handling. |
+| 3 | Blamed all three changed regions, inspected the introducing
+commits, checked ancestry against release tags and `HEAD`, and searched
+file, author, and function history. Both introductions are absent from
+v7.1 and present in v7.2-rc1 and `HEAD`. Checked author and reviewer
+roles in `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+the cover, review, author responses, and companion test. Direct web
+requests failed and one `lei` search timed out. The public-inbox mbox
+endpoint subsequently returned the original discussion and explicit “No
+results found” responses for both stable queries. Checked Patchwork
+build results and upstream TAP output. One listed CI log returned HTTP
+404. [Patchwork
+checks](https://patchwork.kernel.org/api/1.2/patches/14810854/checks/) |
+| 5 | Used `git grep`, `rg`, and source reads for callers, callees,
+Generic Netlink and rtnetlink privileges, notifier dispatch, namespace
+references, and sibling operations. No semcode tool was available. |
+| 6 | Verified the tree by tag, SHA, and Makefile. Compared `HEAD` with
+the candidate parent, checked the `ifindex` and teardown commits, dry-
+ran the patch, and compiled temporary patched copies of `psp_main.c` and
+`psp_nl.c`. The initial sandbox and temporary-file attempts hit an
+exhausted `/tmp` inode pool. Retrying with project-local temporary space
+succeeded. |
+| 7 | Read PSP Kconfig, the Netlink YAML specification, the maintainer
+entry, and 20 path-limited subsystem history entries. |
+| 8 | Ran five cases against the original and patched function bodies:
+last guest association, one of two guest associations, unregister of the
+last guest device, an association in the main namespace, and unregister
+with no matching list entry. All five reproduced the expected baseline
+behavior and all five passed the patched expectations. Netlink
+transport, locking, and references were simulated. **Unverified:** end-
+to-end execution on patched v7.3.6 and production incidence. The running
+host kernel has PSP disabled. |
+| 9 | Checked the local stable rules, counted the patch with two and
+three context lines, and verified both renderings apply. The tests used
+temporary copies. The checkout’s PSP source files remained unchanged. |
 
 **YES**
 
- sound/soc/codecs/wsa885x.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ net/psp/psp.h      |  1 +
+ net/psp/psp_main.c | 16 +++++++++++-----
+ net/psp/psp_nl.c   | 44 +++++++++++++++++++++++++++++++++++++-------
+ 3 files changed, 49 insertions(+), 12 deletions(-)
 
-diff --git a/sound/soc/codecs/wsa885x.c b/sound/soc/codecs/wsa885x.c
-index 1faa8541a872e..5ffbf9e89fd93 100644
---- a/sound/soc/codecs/wsa885x.c
-+++ b/sound/soc/codecs/wsa885x.c
-@@ -896,7 +896,6 @@ static int wsa885x_codec_set_sysclk(struct snd_soc_dai *dai, int clk_id,
+diff --git a/net/psp/psp.h b/net/psp/psp.h
+index 86eeba823ced1..bc98da6504f8d 100644
+--- a/net/psp/psp.h
++++ b/net/psp/psp.h
+@@ -19,6 +19,7 @@ bool psp_has_assoc_dev_in_ns(struct psp_dev *psd, struct net *net);
+ int psp_attach_netdev_notifier(void);
  
- 	regmap_write(wsa885x->regmap, WSA885X_DIG_CTRL0_SYS_CLK_SEL, 0x00);
- 	regmap_write(wsa885x->regmap, WSA885X_DIG_CTRL0_POWER_FSM_CTL1, 0x01);
--	regmap_write(wsa885x->regmap, WSA885X_ANA_TOP_BG_TVP_OVRD_CTL, 0x00);
+ void psp_nl_notify_dev(struct psp_dev *psd, u32 cmd);
++void psp_nl_notify_disassoc(struct psp_dev *psd, struct net *net);
  
- 	return 0;
+ struct psp_assoc *psp_assoc_create(struct psp_dev *psd);
+ struct psp_dev *psp_dev_get_for_sock(struct sock *sk);
+diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
+index 419ad20c2c00b..3b425452ab296 100644
+--- a/net/psp/psp_main.c
++++ b/net/psp/psp_main.c
+@@ -422,7 +422,7 @@ int psp_dev_rcv(struct sk_buff *skb, u16 dev_id, u8 generation, bool strip_icv)
  }
-@@ -1006,6 +1005,16 @@ static int wsa885x_codec_hw_free(struct snd_pcm_substream *substream,
- 				 struct snd_soc_dai *dai)
+ EXPORT_SYMBOL(psp_dev_rcv);
+ 
+-static void psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
++static bool psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
  {
- 	static const struct reg_sequence regs[] = {
-+		{ WSA885X_DIG_CTRL1_I2S_RESET_CTL, 0x00 },
-+		{ WSA885X_DIG_CTRL1_I2S_CFG0_TDM_TX, 0x00 },
-+		{ WSA885X_DIG_CTRL1_I2S_CFG1_TDM_TX, 0x00 },
-+		{ WSA885X_DIG_CTRL1_I2S_TDM_CTL1, 0x05 },
-+		{ WSA885X_DIG_CTRL1_I2S_TDM_CTL0, 0x00 },
-+		{ WSA885X_DIG_CTRL1_I2S_TDM_CH_TX, 0x00 },
-+		{ WSA885X_DIG_CTRL1_I2S_CTL0, 0x06 },
-+		{ WSA885X_DIG_CTRL1_I2S_TDM_CH_RX, 0x08 },
-+		{ WSA885X_DIG_CTRL0_CLK_SOURCE_ENABLE, 0x00 },
-+		{ WSA885X_ANA_TOP_BG_TVP_OVRD_CTL, 0x00 },
- 		{ WSA885X_DIG_CTRL0_PA_FSM_CTL, 0x00 },
- 	};
- 	struct wsa885x_priv *wsa885x;
+ 	struct psp_assoc_dev *entry;
+ 
+@@ -433,9 +433,11 @@ static void psp_dev_disassoc_one(struct psp_dev *psd, struct net_device *dev)
+ 			rcu_assign_pointer(entry->assoc_dev->psp_dev, NULL);
+ 			netdev_put(entry->assoc_dev, &entry->dev_tracker);
+ 			kfree(entry);
+-			return;
++			return true;
+ 		}
+ 	}
++
++	return false;
+ }
+ 
+ static int psp_netdev_event(struct notifier_block *nb, unsigned long event,
+@@ -452,9 +454,13 @@ static int psp_netdev_event(struct notifier_block *nb, unsigned long event,
+ 	if (psd && psp_dev_tryget(psd)) {
+ 		rcu_read_unlock();
+ 		mutex_lock(&psd->lock);
+-		if (psp_dev_is_registered(psd))
+-			psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
+-		psp_dev_disassoc_one(psd, dev);
++		/* Nothing to report if the device was never on the list,
++		 * dev-assoc may have failed after publishing dev->psp_dev,
++		 * and this is also the main netdevice's path.
++		 */
++		if (psp_dev_disassoc_one(psd, dev) &&
++		    psp_dev_is_registered(psd))
++			psp_nl_notify_disassoc(psd, dev_net(dev));
+ 		mutex_unlock(&psd->lock);
+ 		psp_dev_put(psd);
+ 	} else {
+diff --git a/net/psp/psp_nl.c b/net/psp/psp_nl.c
+index f91665748dde0..98a8981365eda 100644
+--- a/net/psp/psp_nl.c
++++ b/net/psp/psp_nl.c
+@@ -353,6 +353,40 @@ void psp_nl_notify_dev(struct psp_dev *psd, u32 cmd)
+ 				psp_nl_build_dev_ntf, &cmd);
+ }
+ 
++/**
++ * psp_nl_notify_disassoc() - notify about a device losing an association
++ * @psd: PSP device (must be locked)
++ * @net: netns of the netdevice which got disassociated
++ *
++ * Must be called once @psd no longer has the association, so that the
++ * notifications carry the state after the change.
++ */
++void psp_nl_notify_disassoc(struct psp_dev *psd, struct net *net)
++{
++	struct sk_buff *ntf;
++	bool still_visible;
++	u32 cmd;
++
++	lockdep_assert_held(&psd->lock);
++
++	psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
++
++	/* psp_nl_notify_dev() reaches the main netdevice's netns and every
++	 * netns which still has an associated device. If @net is neither,
++	 * the device is gone from @net and we should send a delete ntf.
++	 */
++	still_visible = !psp_dev_check_access(psd, net, false);
++	if (still_visible || !maybe_get_net(net))
++		return;
++
++	cmd = PSP_CMD_DEV_DEL_NTF;
++	ntf = psp_nl_build_dev_ntf(psd, net, &cmd);
++	if (ntf)
++		genlmsg_multicast_netns(&psp_nl_family, net, ntf, 0,
++					PSP_NLGRP_MGMT, GFP_KERNEL);
++	put_net(net);
++}
++
+ int psp_nl_dev_get_doit(struct sk_buff *req, struct genl_info *info)
+ {
+ 	struct psp_dev *psd = info->user_ptr[0];
+@@ -617,13 +651,6 @@ int psp_nl_dev_disassoc_doit(struct sk_buff *skb, struct genl_info *info)
+ 		return -ENOMEM;
+ 	}
+ 
+-	put_net(net);
+-
+-	/* Notify before removal so listeners in the disassociated namespace
+-	 * still receive the notification.
+-	 */
+-	psp_nl_notify_dev(psd, PSP_CMD_DEV_CHANGE_NTF);
+-
+ 	/* Remove from the association list */
+ 	list_del(&found->dev_list);
+ 	psd->assoc_dev_cnt--;
+@@ -631,6 +658,9 @@ int psp_nl_dev_disassoc_doit(struct sk_buff *skb, struct genl_info *info)
+ 	netdev_put(found->assoc_dev, &found->dev_tracker);
+ 	kfree(found);
+ 
++	psp_nl_notify_disassoc(psd, net);
++	put_net(net);
++
+ 	return psp_nl_reply_send(rsp, info);
+ }
+ 
 -- 
 2.53.0
 
