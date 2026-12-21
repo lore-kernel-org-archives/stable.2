@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873419;
-	b=BkQGbv1C73S1dws2ZCThuX2fFd9qKA14PTevZobqwaOtKcWrtomDmpM6yMylaIS1WvdG
-	 5gJSsJ9cM8tgUwkC+XQn98WtlMH1gGVHbO5t9QtP+pdp0EeF75mwxjoAW5u9VlOzigqeF
-	 UV3pTHVBZzKDhMlRo47OnlX10/Wkxv6UieXYiQcEp5Hz6ojqkgvAE82CXUfSdLM+0HLdE
-	 0kIAcqwW9bwCvNw4BwmuI7K2qBaGePX7oJcBk/AFYrk6LkhovvL3OY+wUkJKBZ2YaJfzW
-	 ObBS/HglGJbWSq+ogamBW6Ehaz6cWSdlJcStv7ZAxLlV3ZG7ijK/UlXROEiv00enAHA==
+	t=1797873431;
+	b=ldBphsG/XN/Vdosys04s9JCMhHf2aplhlsdvMSpnQNJ//DKDjIkvD0HrcmWTgKjTtFqC
+	 LLPG+buAwq6+f3VeOg7vpqFbsQlhX37mOaRV2WhWh89pRUKvcK8xWZhVVEdJKLq+XkyWg
+	 hGvX6dLe3O0pWs7V9ODiIsjiQN5k1dwQS8H5t3iQAVc/HRgowTd9f4IP9seFJGMkGLMZ4
+	 FdT0+2MCG3vYFk5iQ0LIhiiHaOszczziSSfrFhg3eKvNLAtMdCfTadcOHBB6OZ9IQeUGp
+	 qU/wLtTPxP5EeB5z6PAf6TlvJA/sEQFa738RPI+EtRcO2ngURI4pqNt7KkyhWo1XdwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=K9zaZyLEK5VdDIpKH/iEQ3sAw3dDECVfjAFCmY584Bc=;
-	b=l2hvCpUZiIzMa4XxsQPxOFhj26axMCzRIh7+wHjli3oC6h4difxYK770u4XCSomeTy7B
-	 dN/ikCRYQMLjSMcnbEV2qaDmRpnnJ9y/xpelrHRCS/MbMRHq71l3xnYz7DEi1oVTN0GB/
-	 aMdbVjRMJJYvC7aCPRiHq41NaH9U/mmzBSneXNVPKXefk7Y11HtfKh8YKOq6D0Zv+4zXq
-	 9W/jgZHH4npRGrOYKq5/lUR/OGcDf1/XnyEv1qmr3X/moMpIsS8rDkzw/UNRSsBGS4bwX
-	 /qa79tEz1G3mQEX5lLLU+ju53EBtaoTjK3X9g4Pzf5BGcR48Ks190Sj1midDn3SZM8A==
+	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
+	b=iKDjjYVuytjbIqZ+QGymkJaKZVDTwPKcSfe1DQPx20MyqfTfqSduyXRq2zzvoP8ImH/k
+	 fFyZObO3rYrjxh/PolD7r63Y9uk1MuEl8B5TKSk4okX7GZSW/yqQlIw5NPdjniky1RIb8
+	 dWEWtf5D5CHv6dUG7MSHEXnuRXwg5Ih6n7m7JYIVmQYx61q7j5Rz+zKNdo/T/ey6hvGL+
+	 s0E3MBCKJnKzK1bmb1LOlOs6MXIAGdPz1wJHOegAQUjTKlZjptaKUe+3JAAAY1pI7YP9V
+	 u6Rlo3Nn/6ZMkv14dVpLhUPC5QeRo89gbWo7+iPj+MIpsaEP/NfCr8xLw10lz4Ud3fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rf7IEhDB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68ACA60A6F4F;
-	Mon, 21 Dec 2026 17:16:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15462606F3AB;
+	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rf7IEhDB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484B91F000D9;
-	Mon, 21 Dec 2026 17:16:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fgQZzvLA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002531F000DD;
+	Mon, 21 Dec 2026 17:17:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873419;
-	bh=K9zaZyLEK5VdDIpKH/iEQ3sAw3dDECVfjAFCmY584Bc=;
+	s=k20260515; t=1797873430;
+	bh=KeoOs5EDg1MvzAUNfJiXp3MNJIwIgj441ShPoMpgEjs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rf7IEhDBWnymDQ9Zw6K4yZNlYHGi4BNLpbWXmQ1+Gn3mgSs1t9VSiTpOO1Avfdagl
-	 PLK8RzPO5759RUURZ/DQ53PYI2OUxiX4agQVGGqkczVHzfLWN/UROGkENPkDmOkJvW
-	 uo18/44P/2rzi496DFtl2MiMNdiJ9u9hH6iNiFuYNjIM+EUWcdsbpbSxKPpsQW4V1B
-	 NtcV87ZKyiDnPQAkrJ2s4wiCSIvK/dviIKnAzAqzsoX5cDOI/7lzBXfgcwmLz0vHLj
-	 UWVqOph5rZ7J+wwx3tVlXNSAuuC6f7bKq0uIEzDVAlmOIZ32CMcpQGCQWsU8IBhyCd
-	 5aEUnW0wSqi7w==
+	b=fgQZzvLAYQESAJZ3Ws5/OK2WEGPV0E8YHCfFWXv6LU4eOCO1//qqP1PWCks+cSanj
+	 1o8nQUdNvfpIjPj97N4zW1657YxUZOM07zW4WhI+w4LzfjQj0echdPKJouox++zEfG
+	 XOIU2z6stI+k+t5rbEj+Za4fMfZF5KO4SCr6vtQ0jGTOKS1PdxlCM6gV+FB4n8EYo5
+	 ahOd3EuluVbeKs1akcsQqQ/1P38QRLLVUTwESO+bPo0TeFx+psKsqDh/tbsJvJyJM4
+	 4i33xV2BoRrMpV/6WUW8z6A/6Al1R82mZWBdw8haoKDX7fbRr/h7sFTLe2Al6HTY0d
+	 XYZOQCW3DPyBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Lukasz Leczkowski <lukileczo@gmail.com>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: Sean Young <sean@mess.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] HID: quirks: add ALWAYS_POLL for ASUS ProArt MD301 mouse
-Date: Mon, 21 Dec 2026 11:50:33 -0500
-Message-ID: <20261221171316.1184659-118-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] media: rc: Validate carrier range in LIRC_SET_REC_CARRIER ioctl
+Date: Mon, 21 Dec 2026 11:50:39 -0500
+Message-ID: <20261221171316.1184659-124-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,325 +70,338 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Lukasz Leczkowski <lukileczo@gmail.com>
+From: Sean Young <sean@mess.org>
 
-[ Upstream commit 21eeb98663bd36ace9c646771484be3f049c9f02 ]
+[ Upstream commit e252955466d7605921c7c99f97e5b4d234938a11 ]
 
-In mouse firmware version 0.00.31 and receiver 0.00.20, the receiver
-of the ASUS ProArt MD301 mouse (0b05:1cd3) delays button events
-by up to ~500 ms.
+Ensure that the low value of the carrier range is smaller than the
+high value. This fixes an underflow in ite_set_rx_carrier_range().
 
-The receiver exposes five HID interfaces. Besides the keyboard and mouse
-interfaces, interface 4 (vendor usage page 0xffc1) carries a copy of
-every button and wheel event as a 64-byte vendor report. As this
-interface has no input handlers, usbhid does not poll its interrupt-IN
-endpoint unless userspace opens the hidraw node. The firmware appears to
-hold back the mouse report on interface 1 until the vendor report has
-been read or some timeout expires.
-
-Add HID_QUIRK_ALWAYS_POLL for the receiver so that all of its endpoints
-are polled continuously.
-
-The issue was analysed with the help of Claude Code (Claude Opus 5.5),
-which captured the raw HID reports, identified the unpolled vendor
-interface and drafted this patch.
-
-Tested on 7.3.0 with this patch applied;
-clicks are delivered immediately and double-clicks work again.
-
-Signed-off-by: Lukasz Leczkowski <lukileczo@gmail.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Signed-off-by: Sean Young <sean@mess.org>
+Acked-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `21eeb98663bd` to the checked-out v7.3.6 tree.** The author
-measured button delays of up to roughly 500 ms and confirmed that the
-patch restored immediate clicks and working double-clicks on the
-affected receiver. The two-line change enables polling support already
-present in v7.3.6. I verified that the upstream commit applies cleanly
-and that the patched HID quirks table compiles with the intended USB ID
-and flag. [Original hardware
-report](https://lore.kernel.org/all/20261113-hid-
-next-v1-1-864859cc8fb4@gmail.com/)
+**Backport `e252955466d7` to the checked-out v7.3.6 tree.** Its LIRC
+ioctl accepts a reversed receive-carrier range, and the ITE driver
+returns success after using that range in an unsigned subtraction. The
+patch rejects the request before it changes receiver state. Both hunks
+apply cleanly, both patched files compile, and focused tests passed. The
+verified impact is incorrect receiver configuration. [Local ioctl
+handler](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490) · [ITE
+calculation](/home/sasha/linux-cve/drivers/media/rc/ite-cir.c:197)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `HID: quirks:` is the subsystem prefix. The verb is
-`add`. The intent is to enable `HID_QUIRK_ALWAYS_POLL` for the ASUS
-ProArt MD301 receiver. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Lukasz
-Leczkowski <lukileczo@gmail.com>` and `Signed-off-by: Jiri Kosina
-<jkosina@suse.com>`. The hardware test appears in the body. There are no
-other trailers. |
-| 1.3 Bug and evidence | With mouse firmware `0.00.31` and receiver
-firmware `0.00.20`, the author reports five HID interfaces. Interface 4
-carries a 64-byte vendor copy of button and wheel events on usage page
-`0xffc1`. It has no input handler. The author observed delayed button
-events and inferred that the receiver holds the interface 1 mouse report
-until the vendor report is read or a timeout expires. The author credits
-Claude Code with capture analysis and drafting, and reports successful
-hardware testing on patched 7.3.0. |
-| 1.4 Hidden fix | The word `add` describes the table edit. The commit
-explicitly documents the functional defect and the before-and-after
-result for mouse clicks. |
+- **1.1 Record:** Subsystem `media: rc`. Action verb `Validate`. The
+  patch checks the ordering of the receive-carrier bounds in
+  `LIRC_SET_REC_CARRIER`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Sean Young
+  <sean@mess.org>` and `Acked-by: Hans Verkuil
+  <hverkuil+cisco@kernel.org>`. The commit carries no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Link`, or stable `Cc`
+  trailer.
+- **1.3 Record:** The author identifies an underflow on the
+  `ite_set_rx_carrier_range()` path. The subtraction itself is in its
+  callee, `ite_set_carrier_params()`. The message gives no affected
+  version, crash trace, or field report. Its wording says the low value
+  must be smaller, but the actual patch allows equal bounds.
+- **1.4 Record:** This is an explicit arithmetic correctness fix. The
+  loopback hunk also changes one observable case involving an unset
+  lower bound. [Submitted
+  patch]​(https://lkml.iu.edu/hypermail/linux/kernel/2609.1/18243.html)
 
 ### Phase 2 — Diff analysis
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 2.1 Inventory | `drivers/hid/hid-ids.h` gains one line.
-`drivers/hid/hid-quirks.c` gains one line. Total **+2/−0**, with no
-function changes. |
-| 2.2 Hunk behavior | The header names product `0x1cd3`. The table adds
-an exact USB match for ASUS `0x0b05` and that product. On the normal
-device-start path, each matching HID interface can now start its
-interrupt-IN transfer before an input or hidraw client opens it. |
-| 2.3 Mechanism | This is a firmware workaround. Polling drains the
-vendor report even when nobody consumes it in userspace. The existing
-completion handler resubmits the transfer after a successful read even
-on an unopened interface. |
-| 2.4 Quality and risk | The ID matches the tested receiver, and the
-existing flag implements the required behavior. The match covers every
-firmware revision sharing that USB ID. The concrete trade-off is
-continued interrupt-IN polling on the receiver’s active interfaces. Its
-power cost was not measured. |
+| 2.1 | **Record:** `drivers/media/rc/lirc_dev.c` adds two lines in
+`lirc_ioctl()`. `drivers/media/rc/rc-loopback.c` removes five in
+`loop_set_rx_carrier_range()`. Two hunks, both within RC. |
+| 2.2 | **Record:** The ioctl previously forwarded any positive upper
+bound to the callback. It now returns `-EINVAL` when the saved lower
+bound exceeds it. Loopback previously rejected both reversed ranges and
+a zero minimum. With the patch, the core rejects reversed ranges, while
+loopback accepts an unset minimum and stores zero. |
+| 2.3 | **Record:** The ITE callback stores both bounds and calls
+`ite_set_carrier_params()`. In receive mode with a nonzero lower bound,
+that helper computes `high_freq - low_freq` using unsigned operands.
+Reversed bounds wrap before the allowance is calculated and clamped. The
+driver then passes that allowance to its hardware programming callback
+and returns success. |
+| 2.4 | **Record:** The ordering check is correctly placed before the
+driver call. Equal positive bounds still work. An omitted lower bound
+still reaches ITE’s explicit zero-minimum branch, which disables
+demodulation. The loopback zero-minimum change is the concrete
+compatibility consideration. |
+
+The relevant local implementations are the [LIRC range
+cases](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:490), [loopback
+setter and filter](/home/sasha/linux-cve/drivers/media/rc/rc-
+loopback.c:73), [ITE setter](/home/sasha/linux-cve/drivers/media/rc/ite-
+cir.c:285), and [ITE register writer](/home/sasha/linux-
+cve/drivers/media/rc/ite-cir.c:517).
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame and origin | Blame traces the polling path to
-`0b750b3baa2d`, first released in v3.18. The neighboring Apple quirk and
-ASUS header definitions belong to other products. No kernel commit
-introducing the MD301 firmware behavior, or first affected kernel
-release, was established. The author tested the issue on 7.3.0. |
-| 3.2 Fixes target | No `Fixes:` trailer supplies an introducing commit
-to follow. |
-| 3.3 File history | Local history includes comparable additions for the
-Anne Pro 2 (`eea6b9207e9a`) and ADATA XPG wireless mouse and receiver
-(`fa9fdeea1b7d`). The candidate is self-contained. |
-| 3.4 Author | Author-filtered HID history found this patch at the
-candidate revision and no earlier HID commit by Lukasz Leczkowski in the
-histories checked. Local `MAINTAINERS` lists signatory Jiri Kosina as a
-HID maintainer. |
-| 3.5 Prerequisites | The USB match macro, ASUS vendor ID, static quirk
-lookup, polling flag, and USB transport implementation are present
-locally. The one new product constant is defined in the patch itself. |
+- **3.1 Record:** Blame traces the ITE subtraction to `620a32bba4a2`,
+  the original driver, first released in v2.6.39. That release’s LIRC
+  handler already forwarded the bounds without comparing them. In v4.16,
+  `42e0442f8a23` moved the handler and `4957133fe32f` reworked its
+  locking. The loopback rejection traces to `801c73c04ad5`, first
+  released in v2.6.38.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
+  the original driver, historical ioctl, and release ancestry
+  independently establishes when the faulty path existed.
+- **3.3 Record:** Recent local changes to the touched files include
+  `b0ce89f6f6ed` for a LIRC-disabled build failure and `dccc0c3ddf8f`
+  for unregister synchronization. Neither supplies a carrier-order
+  check. The candidate was submitted in a series, but its two hunks
+  stand alone.
+- **3.4 Record:** Sean Young is the listed RC-CORE / LIRC maintainer.
+  His local subsystem history includes a related input-validation fix,
+  `926abc5ff330`, for the `ir_toy` transmit carrier. Hans Verkuil is
+  listed as a media subsystem maintainer. [RC
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:22836) · [Media
+  maintainer roles](/home/sasha/linux-cve/Documentation/driver-
+  api/media/maintainer-entry-profile.rst:384)
+- **3.5 Record:** The candidate uses an existing per-open field,
+  callback, and error code. Comparison with its upstream parent found
+  differences in LIRC unregister and ITE probe, outside the changed
+  path. Applying and compiling the candidate alone confirmed that it
+  needs no companion patch here.
 
-### Phase 4 — Mailing list and report
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched the commit by patch ID.
-It found one revision, v1, submitted November 13. The recovered thread
-contains the patch and Kosina’s November 19 acceptance. Neither message
-raises an objection, requests a revision, or nominates it for stable.
-[Submission](https://lore.kernel.org/all/20261113-hid-
-next-v1-1-864859cc8fb4@gmail.com/) · [Maintainer reply](https://lore.ker
-nel.org/all/000rp3s0-5s4r-84o1-918s-6r4rns491q2p@xreary.bet/) |
-| 4.2 Recipients | `b4 dig -w` identified both HID maintainers, Jiri
-Kosina and Benjamin Tissoires, plus `linux-input` and `linux-kernel`.
-Kosina replied. The thread contains no independent `Reviewed-by` or
-`Tested-by`. |
-| 4.3 Bug report | The submission itself contains the hardware report
-and test. I found one first-hand account. The number of other affected
-users is unknown. |
-| 4.4 Series | `b4 dig -a`, the saved thread, and the author/subject
-search identify one standalone patch. No companion change surfaced. |
-| 4.5 Stable discussion | Searches for the product name and ID found no
-stable-specific discussion. The direct archive page was inaccessible, so
-this finding is limited to the searchable archive results and recovered
-thread. |
+- **4.1 Record:** `b4 dig`, `-a`, and `-w` returned archive errors. The
+  archive mirror yielded three submissions of this patch, v3 17/17, v4
+  17/19, and v5 18/20. All three have the same Git patch ID as the
+  commit. The v5 patch had zero direct replies. On September 22, Hans
+  Verkuil explicitly acknowledged the series. [v3
+  submission](https://lists.openwall.net/linux-kernel/2026/09/04/1685) ·
+  [v4 submission](https://lkml.iu.edu/hypermail/linux/kernel/2609.1/0174
+  4.html) · [v5 submission](https://lkml.iu.edu/hypermail/linux/kernel/2
+  609.1/18243.html) · [Hans’s acknowledgement](https://lore-
+  kernel.gnuweeb.org/linux-
+  media/1885a637-54c9-4478-8ff1-6d01caaf603a@kernel.org/)
+- **4.2 Record:** The v5 message was addressed to `linux-media`, Sean
+  Young, and Mauro Carvalho Chehab, with Rik van Riel and `linux-kernel`
+  copied. The headers establish receipt, and Hans’s separate reply
+  establishes his acknowledgement. [Original v5 message](https://lore-
+  kernel.gnuweeb.org/linux-media/fbda0dc5a43e7430bdf5e7c1ce8648902876f97
+  6.1789460680.git.sean@mess.org/)
+- **4.3 Record:** There was no linked bug report. Searching the media
+  archive for the underflow and the ITE callback returned the three
+  patch revisions. No independent incident, affected-user count, or
+  hardware test was verified.
+- **4.4 Record:** The cover letter says patches 7–17 were new in v3,
+  which accounts for this patch first appearing as 17/17. It became
+  18/20 in v5 with the same diff. The other patches covered locking,
+  teardown, and separate driver fixes. [Series discussion](https://lore-
+  kernel.gnuweeb.org/linux-media/cover.1789460680.git.sean@mess.org/T/)
+- **4.5 Record:** The stable archive mirror returned no subject match.
+  Searching for the ITE callback returned older, unrelated timeout
+  discussions. I found no patch-specific stable nomination, objection,
+  or reason to exclude it in the records examined.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The behavioral change comes from the new
-`hid_quirks[]` entry. |
-| 5.2 Callers | `hid_gets_squirk()` matches the static table through
-`hid_match_id()`. `hid_lookup_quirk()` uses that result in the absence
-of a dynamic override. HID device registration, HID driver probe, and
-USB HID descriptor parsing call the lookup. |
-| 5.3 Callees | `usbhid_start()` sets `HID_IN_POLLING` and calls
-`hid_start_in()`, which submits the input URB. On successful completion,
-`hid_irq_in()` skips report delivery for an unopened interface and still
-resubmits the URB. `usbhid_close()` preserves polling for a quirked
-interface, and `usbhid_stop()` tears it down. |
-| 5.4 Reachability | `usbhid_probe()` creates a HID device per bound USB
-interface using the receiver’s vendor and product IDs. HID probe reaches
-`hid_hw_start()` and the USB transport’s `usbhid_start()`. Separately,
-the first `hidraw_open()` reaches `hid_hw_open()` and `usbhid_open()`,
-explaining why opening the vendor node affected the original symptom.
-Ordinary physical mouse use reaches the affected behavior without a
-privileged operation. |
-| 5.5 Similar patterns | The local table uses this flag for both the
-ADATA XPG wireless mouse and its receiver. Its introducing commit also
-documents incorrect input-event delivery. [Local quirk
-table](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:31) |
+- **5.1 Record:** The only modified functions are `lirc_ioctl()` and
+  `loop_set_rx_carrier_range()`.
+- **5.2 Record:** LIRC registers `lirc_ioctl()` as `.unlocked_ioctl`,
+  and its compat handler forwards to the same operation. The only
+  invocation of `s_rx_carrier_range` found in the local tree is in this
+  ioctl. ITE installs its implementation during probe, and loopback
+  installs its implementation during initialization. [LIRC file
+  operations](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:700) ·
+  [ITE registration](/home/sasha/linux-cve/drivers/media/rc/ite-
+  cir.c:1383) · [Loopback registration](/home/sasha/linux-
+  cve/drivers/media/rc/rc-loopback.c:236)
+- **5.3 Record:** `lirc_ioctl()` reads a `u32` from userspace, takes the
+  device mutex, checks registration, and dispatches. The ITE callback
+  takes its existing spinlock and calls the carrier-programming helper.
+  The loopback callback logs and stores the bounds used by
+  `loop_tx_ir()` to filter carriers. [Ioctl entry](/home/sasha/linux-
+  cve/drivers/media/rc/lirc_dev.c:362) · [Loopback
+  filter](/home/sasha/linux-cve/drivers/media/rc/rc-loopback.c:95)
+- **5.4 Record:** A process with access to the registered `/dev/lircN`
+  node can reach this path through `ioctl()` in process context. The
+  handle starts zero-initialized. The documented range operation saves
+  the lower bound on that handle and uses the carrier ioctl for the
+  upper bound. These cases contain no capability check. [VFS
+  dispatch](/home/sasha/linux-cve/fs/ioctl.c:583) · [LIRC
+  open](/home/sasha/linux-cve/drivers/media/rc/lirc_dev.c:127) · [Range
+  API](/home/sasha/linux-cve/Documentation/userspace-api/media/rc/lirc-
+  set-rec-carrier-range.rst:40)
+- **5.5 Record:** ITE and loopback are the two local implementations of
+  the receive-range callback. Loopback already detected reversed bounds.
+  A nearby precedent for checking a hardware parameter in the core is
+  the send-duty-cycle ioctl. [Duty-cycle validation](/home/sasha/linux-
+  cve/drivers/media/rc/lirc_dev.c:480)
 
 ### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile agrees. The default polling path is
-present, and searches of HID, USB core, and mouse drivers found no MD301
-name or product ID. [Local polling path](/home/sasha/linux-
-cve/drivers/hid/usbhid/hid-core.c:1194) |
-| 6.2 Application | The upstream commit’s normal diff passed `git apply
---check --index` on both files. The supplied 20-line-context rendering
-fails a strict check because unrelated T302CHI and ATK definitions are
-absent from the header. The same rendering passes with `-C3`. **No code
-adjustment or prerequisite backport is needed.** I also compiled the
-patched `hid-quirks.o` against the configured v7.3.6 tree. |
-| 6.3 Related fixes | Local commit `5226d19421d2` changes open-time
-behavior for interfaces with an empty input-report list. It leaves the
-start-time quirk path intact and does not address the reported vendor
-interface, which carries input reports. The local source and path-
-limited history searches found no equivalent MD301 fix. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile independently reports 7.3.6. Both the
+  unchecked dispatch and the original ITE subtraction are present.
+  [Kernel version](/home/sasha/linux-cve/Makefile:2)
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks. I
+  then applied the exact diff to temporary copies of the files from
+  `HEAD` and compiled both patched translation units against the
+  checkout. No adjustment was needed.
+- **6.3 Record:** Local path-limited history and direct source
+  inspection found no equivalent common check. Loopback’s existing
+  driver-specific rejection leaves ITE exposed to the arithmetic error.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. The table lives in
-HID core, but the new entry selects one USB vendor/product pair. |
-| 7.2 Activity | The latest 20 local `drivers/hid/` commits include
-November driver fixes, teardown changes, and device additions. The
-polling mechanism itself dates to 2014. |
+- **7.1 Record:** **PERIPHERAL** for the verified hardware impact. The
+  shared code is the media remote-control subsystem’s LIRC interface.
+  ITE consumer infrared receivers are the affected hardware, and `rc-
+  loopback` is the software implementation affected by the second hunk.
+  [RC configuration](/home/sasha/linux-cve/drivers/media/rc/Kconfig:252)
+- **7.2 Record:** RC is active in this checkout. The latest 20 path-
+  limited commits include November fixes for carrier validation,
+  locking, teardown, and error handling. Blame nevertheless dates this
+  particular subtraction to the original ITE driver.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of receiver `0b05:1cd3` with the USB HID
-transport. The hardware evidence covers the firmware pair in the
-submission. |
-| 8.2 Trigger | An ordinary button press while the vendor interface is
-unopened. The author observed delays up to about half a second. The
-proportion of clicks affected was not reported. |
-| 8.3 Severity | **MEDIUM.** Button latency interferes with an ordinary
-input operation and breaks double-clicking. The author verified recovery
-of both behaviors. |
-| 8.4 Risk versus benefit | **High benefit for affected users, low
-regression risk.** The patch restores a basic mouse function through an
-exact device match and an established polling path. Remaining
-uncertainty concerns power consumption and untested firmware sharing the
-ID. |
+- **8.1 Record:** The hardware impact concerns kernels built with RC
+  core, LIRC, and `CONFIG_IR_ITE_CIR`, on a system with the
+  corresponding receiver. `CONFIG_RC_LOOPBACK` exposes the software-
+  driver behavior. The checkout’s existing `.config` disables RC core,
+  so I enabled the relevant definitions for the isolated object builds.
+  [RC build wiring](/home/sasha/linux-cve/drivers/media/rc/Makefile:6)
+- **8.2 Record:** The trigger is a reversed range on the same open
+  handle. It is deterministic and requires device access. An
+  unprivileged process can reach the handler if local permissions allow
+  that access. Deployment permissions and trigger frequency are
+  unverified.
+- **8.3 Record:** **MEDIUM severity.** The ioctl reports success for an
+  impossible interval, and the ITE receive path calculates a hardware
+  tolerance from a wrapped difference. The subsequent clamp limits the
+  programmed allowance. I found no evidence establishing a panic, memory
+  corruption, or privilege escalation.
+- **8.4 Record:** **Moderate benefit, low risk.** The guard prevents
+  incorrect receiver programming before any state change. The main
+  compatibility cost is specific and tested: setting only an upper bound
+  on a fresh loopback handle now succeeds and stores a zero minimum,
+  where it previously returned `-EINVAL`.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The case for backporting rests on the hardware test, the
-matching local driver behavior, the exact device match, the clean
-application, and the successful object build. The cost is extra polling
-for the matching receiver. Firmware internals, power use, other firmware
-revisions, and runtime behavior on this exact checkout were not
-independently verified.
+- **9.1 Record:** The evidence for backporting is the verified ioctl-to-
+  hardware path, the age of the bug, clean applicability, successful
+  compilation and boundary tests, and the maintainer acknowledgement.
+  The counterweights are the limited hardware population and the change
+  to loopback’s fresh-handle behavior. Physical receiver behavior and
+  field incidence remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Exact ID and flag verified in
-the compiled table. The author tested the affected hardware. |
-| Fixes a real user-visible bug | PASS | Delayed clicks and broken
-double-clicks, with recovery reported after patching. |
-| Important issue | PASS | Ordinary mouse input is impaired. The local
-stable rules explicitly recognize hardware quirks. |
-| Small and contained | PASS | Two insertions across a private ID header
-and one table. |
-| No new feature or API | PASS | Reuses an existing USB HID quirk. |
-| Applies to the local tree | PASS | Upstream diff passed the index
-check, and the patched object compiled. |
+| Obviously correct and tested | PASS | Both patched objects compiled.
+Tests of the extracted patched branches and loopback setter passed,
+including rejection without changing stored bounds. |
+| Fixes a real user-facing bug | PASS | The local ioctl accepts reversed
+bounds and the ITE callback returns success after consuming them. |
+| Important issue | PASS | Silently programming receiver tolerance from
+wrapped arithmetic is a concrete device malfunction of moderate
+severity. |
+| Small and contained | PASS | Two inserted lines and five deleted lines
+across two RC files. |
+| No new feature or API | PASS | The patch validates existing ioctls and
+uses their existing error convention. |
+| Applies to the local tree | PASS | Both hunks applied verbatim to
+v7.3.6. |
 
-**9.3 Record:** This qualifies as a device-specific hardware workaround
-in an existing driver. [Local stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
-
-**9.4 Record:** The hardware test establishes the user benefit, and the
-local code and build checks establish that v7.3.6 can take the fix as
-written.
+- **9.3 Record:** No exception category is needed. This is a direct
+  correctness fix.
+- **9.4 Record:** Take the upstream patch as written for this checkout.
+  The verified receiver-programming error justifies the small, tested
+  change.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject in path-limited Git history. Read the
-commit object, author, committer, full message, and parsed trailers.
-Confirmed the two sign-offs, firmware versions, symptom, and author-
-reported test. |
-| 2 | Inspected `git show --numstat --patch`, both hunks, the USB ID
-macro, and the flag definition. Confirmed +1/+1 across the two files.
-`git diff --check` passed. |
-| 3 | Blamed the header, quirk table, and transport code. A pattern-
-based blame missed the line and was repeated successfully with numeric
-ranges. Inspected `0b750b3baa2d` and verified its ancestry against
-v3.17, v3.18, and `HEAD`. Checked path-limited file, subject, and author
-histories and the local HID maintainer entry. |
-| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Read
-both archived messages. Direct web access failed, but `b4` recovered the
-full original thread. After initializing the `b4` search configuration,
-product and author searches succeeded. Stable-specific archive queries
-returned no matches through the available index. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace ID matching, probe, startup, open, completion, close, and stop.
-Checked the sibling mouse entry and its commit message. [HID
-lookup](/home/sasha/linux-cve/drivers/hid/hid-quirks.c:1349) · [USB
-completion handler](/home/sasha/linux-cve/drivers/hid/usbhid/hid-
-core.c:274) |
-| 6 | Verified `HEAD`, version, relevant file status, and local history.
-Compared the transport code with the author’s test baseline. Checked
-normal and extended-context diffs. Applied the patch to temporary copies
-of the exact `HEAD` files and built the object. `readelf` and a direct
-table decode confirmed one matching entry with bus `0x3`, vendor
-`0x0b05`, product `0x1cd3`, and quirk `0x400`. The direct decode
-succeeded after the optional Python ELF library proved unavailable. |
-| 7 | Read the HID `MAINTAINERS` entry, USB HID Kconfig and Makefile,
-and the latest 20 local HID commits. Confirmed the subsystem ownership,
-configuration, and recent activity. |
-| 8 | Cross-checked the reported trigger and outcome against the local
-open and polling paths. No matching receiver appeared in the available
-USB inventory, so I could not repeat the hardware test on v7.3.6. Power
-draw and the firmware’s internal timeout remain unverified. |
-| 9 | Read the checkout’s stable rules and confirmed the candidate is an
-ancestor of `origin/master`. Applied the six criteria to the checked-out
-v7.3.6 tree. |
+| 1 | Checked the repository root, `HEAD`, Makefile, and exact-subject
+path-limited history. Located `e252955466d7` on `origin/master` and read
+its full message and trailers. The project-specific memory directory had
+no memory index. |
+| 2 | Compared the supplied blob IDs, `git show --stat --patch`, and
+both local functions. Read the signedness, subtraction, clamp, hardware
+register write, loopback filter, and zero-minimum ITE branch. |
+| 3 | Ran line-limited blame on all three relevant files, inspected the
+introducing commits and historical sources, and checked adjacent release
+tags with `git merge-base --is-ancestor`. Examined recent file history,
+author history, function-name history, maintainer entries, and the diff
+against the upstream parent. |
+| 4 | Ran `b4 dig -c`, retried the lookup, and ran `-a` and `-w`. Direct
+lore access returned archive errors, including HTTP 403. Retrieved the
+original mail from a mirror, read the v5 thread and acknowledgement, and
+computed patch ID `182de87de6f90df1948d3f6a9abf7a66e59caa09` for each of
+v3, v4, and v5. Searched the media and stable archives by subject and
+callback. |
+| 5 | Semcode was unavailable. Used source searches to trace native and
+compat dispatch, file-handle initialization, device registration, both
+callback assignments, callback invocation, and the two consumers.
+Checked the UAPI documentation and nearby validation. |
+| 6 | Confirmed the relevant working files matched `HEAD`, ran the
+clean-apply check, and applied the patch to temporary copies. Built
+`lirc_dev.o` and `rc-loopback.o` and verified that the objects contain
+the affected function symbols. |
+| 7 | Read RC Kconfig, Makefile, maintainer records, and the 20 most
+recent local RC commits to establish scope and activity. |
+| 8 | Compiled and ran isolated assertions against the patched ioctl
+cases and actual loopback setter. Ordered, equal, reversed, unset-
+minimum, zero-bound, and missing-callback cases all passed. Checked
+stored state after rejection. No live ITE receiver or end-to-end
+hardware test was verified. |
+| 9 | Checked mainline ancestry, the local stable rules, diff size, API
+scope, build results, and behavioral results against all six criteria.
+The decision relies on the verified configuration error and fix. |
 
 **YES**
 
- drivers/hid/hid-ids.h    | 1 +
- drivers/hid/hid-quirks.c | 1 +
- 2 files changed, 2 insertions(+)
+ drivers/media/rc/lirc_dev.c    | 2 ++
+ drivers/media/rc/rc-loopback.c | 5 -----
+ 2 files changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/hid/hid-ids.h b/drivers/hid/hid-ids.h
-index 988a0e8e5dcad..97b972accac18 100644
---- a/drivers/hid/hid-ids.h
-+++ b/drivers/hid/hid-ids.h
-@@ -236,6 +236,7 @@
- #define USB_DEVICE_ID_ASUSTEK_FX503VD_KEYBOARD	0x1869
- #define USB_DEVICE_ID_ASUSTEK_XGM_2022	0x1970
- #define USB_DEVICE_ID_ASUSTEK_XGM_2023	0x1a9a
-+#define USB_DEVICE_ID_ASUSTEK_MD301_DONGLE	0x1cd3
+diff --git a/drivers/media/rc/lirc_dev.c b/drivers/media/rc/lirc_dev.c
+index 9a97383dd9b57..f7b8f1f66d9bc 100644
+--- a/drivers/media/rc/lirc_dev.c
++++ b/drivers/media/rc/lirc_dev.c
+@@ -492,6 +492,8 @@ static long lirc_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+ 			ret = -ENOTTY;
+ 		else if (val <= 0)
+ 			ret = -EINVAL;
++		else if (fh->carrier_low && fh->carrier_low > val)
++			ret = -EINVAL;
+ 		else
+ 			ret = dev->s_rx_carrier_range(dev, fh->carrier_low,
+ 						      val);
+diff --git a/drivers/media/rc/rc-loopback.c b/drivers/media/rc/rc-loopback.c
+index 53d0540717b36..9d56e77c9351f 100644
+--- a/drivers/media/rc/rc-loopback.c
++++ b/drivers/media/rc/rc-loopback.c
+@@ -74,11 +74,6 @@ static int loop_set_rx_carrier_range(struct rc_dev *dev, u32 min, u32 max)
+ {
+ 	struct loopback_dev *lodev = dev->priv;
  
- #define USB_VENDOR_ID_ATEN		0x0557
- #define USB_DEVICE_ID_ATEN_UC100KM	0x2004
-diff --git a/drivers/hid/hid-quirks.c b/drivers/hid/hid-quirks.c
-index 793db001a62b7..952e1aec1ab69 100644
---- a/drivers/hid/hid-quirks.c
-+++ b/drivers/hid/hid-quirks.c
-@@ -37,6 +37,7 @@ static const struct hid_device_id hid_quirks[] = {
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ALPS, USB_DEVICE_ID_IBM_GAMEPAD), HID_QUIRK_BADPAD },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_AMI, USB_DEVICE_ID_AMI_VIRT_KEYBOARD_AND_MOUSE), HID_QUIRK_ALWAYS_POLL },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_APPLE, USB_DEVICE_ID_APPLE_ALU_REVB_ANSI), HID_QUIRK_ALWAYS_POLL },
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_ASUSTEK, USB_DEVICE_ID_ASUSTEK_MD301_DONGLE), HID_QUIRK_ALWAYS_POLL },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_2PORTKVM), HID_QUIRK_NOGET },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_4PORTKVMC), HID_QUIRK_NOGET },
- 	{ HID_USB_DEVICE(USB_VENDOR_ID_ATEN, USB_DEVICE_ID_ATEN_4PORTKVM), HID_QUIRK_NOGET },
+-	if (min < 1 || min > max) {
+-		dev_dbg(&dev->dev, "invalid rx carrier range %u to %u\n", min, max);
+-		return -EINVAL;
+-	}
+-
+ 	dev_dbg(&dev->dev, "setting rx carrier range %u to %u\n", min, max);
+ 	lodev->rxcarriermin = min;
+ 	lodev->rxcarriermax = max;
 -- 
 2.53.0
 
