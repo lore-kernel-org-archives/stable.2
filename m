@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874915;
-	b=KkOjtE0t/2I6VJsIuK/Lcaso9EpJn2ncUz5ZX0c4DiCnRkXv2/BvGmbTYYbdHLtj9juE
-	 W1poKgHMVh63gGbBH1G9CQ95GnOJyI4GG5Xk3ujVWWmq2qVVhwxWJACZNROS0ahOEpz+7
-	 8gsQWvWUHOmTGhFlu+ixGTzruB8zLer3gh4KiWB7jgjR4xEttT1ACHbo4nh9VwCPVYGlA
-	 R+pe+Rs1dcqbSxEIbckaCoxQZ2lWd9rmtS00soHbcYRvwLfg2XYljL2r3uWTW7EXMJhvj
-	 fWSnZroaU8/BNnx0WwItECVGLx4oFPLg/OEOw14VcOL5s4FwbjjJK5e6hxr/Bn/6V9g==
+	t=1797874921;
+	b=VQ/pB30W2V7LksLZ7rN5RkeDYCLBxMczMK6QB5Wh1t2jEwWxYpsZj2KZ9lp60EmY1waj
+	 XJcmlgIKhe+c8FJzbaPYuxsVTsFwsVmGfmjfc7DS6E42b/5E3AC3dWyZlpJJqXNcSDQod
+	 rA2W+gYgK4fo9SQ8YcP4E87GOsiyRHhoFQ132Hs5+sc8WTWRgMiobePSWQFPbXBWwLa4r
+	 5tl7NpXc6TFzAK/me3PRA5zwtDYfmXTwU9+UFwM9hADkLx4xn66xoCtdyVdh7BS4iT2Jl
+	 9Q30Mmw6nJYycalfyxegn/G46miiuOhrpFpokvERZao9jrGv7b9x47komYuYGyarffQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874921;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=y88YEXZyaQMHwlja2zJuJWraq+dymKJFMoXtnRo9L8k=;
-	b=biclHmKMZm+JN4Fw0DxQTtfMq6DhVHYQKvbMXjxe6VcVqJKDyPMNh2EV/T8aJe+BjCff
-	 4bq9QxafYlB2GOYtxrUXAs6E5HIBmOrJLzlgPUAusfS3CXo4k8MwAxIFFma3TnPyqOPHR
-	 MfMCn05aPRgB+PMKPsBTziYFdY9EIOEonJuD8uvyKt564r4yQFNh9mrUqmyeJ0gb9nNg+
-	 6/O7A7DeqQSpNXdfZWnSFSF+MRNf7/HVd00QHMuTSBzWUhO1BBAvR5wMhAc9dhKe7K/QK
-	 NmyoZxx0MQkL41JSa3gdLEUVcqWAGdfU5zW93EgoWDbNCcwI/3wKOv35kMAlW/SYjTQ==
+	bh=AabJ1Sl5vagCZvXTe2tlTKv2OURxJM4ZAE52vi6aeqM=;
+	b=diITUFFs6Xvb9tQd2javNWEpYwFD4x+/Np9KgscgHIpGN1lCz5Sxjdc8xoLkr8CFxk2I
+	 CzowA4bfUwomO9yZa5eTyClzkGywZn/xTBsFIHz34Z+B7+oJmQ23omXQ/eRrQM9KQagUx
+	 5u710Le3+4J+dN2k1HgGyfg++Rg02t1PEifB+yGSSYTaw5BEUv7SUpGgY2dj0Vq1v26xQ
+	 9S45DiWepUqFREjCCxjox4zUVrdhTUNvZtu8xbdhJNRL5CzkO2ervB67EBkZdBMLiQr0c
+	 en3jCZZBYr3OXZUAm0P+JkYYuzHI8GloXU/YTPmDxDMN9rO8Cjxsqi7AZLDbTdUTkug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOj4pW89;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gyxB/xLr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F320608557D;
-	Mon, 21 Dec 2026 17:41:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D006161BAC;
+	Mon, 21 Dec 2026 17:42:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOj4pW89
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1C351F000E7;
-	Mon, 21 Dec 2026 17:41:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyxB/xLr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1798B1F000D9;
+	Mon, 21 Dec 2026 17:42:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874915;
-	bh=y88YEXZyaQMHwlja2zJuJWraq+dymKJFMoXtnRo9L8k=;
+	s=k20260515; t=1797874921;
+	bh=AabJ1Sl5vagCZvXTe2tlTKv2OURxJM4ZAE52vi6aeqM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BOj4pW89+h6CcvZv6tmn6lYdslgnoXjQJqzRfDKLPFg/TFLdOZx8xCYsnMh8a2aTI
-	 oxA2ct1cdii0nYH3ywfSCOB1AmTVt9ZT9nyHGO39vx1lpb9fvDEDQ5L5gf6eovCHhJ
-	 TZCMHR4zl+WZacFtg+LOQuibJH0mBuK5Xg45MxKu0DJVCcnGfO81u/tVRGm+JLSIUc
-	 Ky5AwdkqGY9UDL3PS0nvo8Iu5d/YlaPHGrB2ekgM8CZPm0ns3Wq1eFCWTUlDhRES2o
-	 6HUtB2xrgYQP7GRonJE4ACx95cJjAEnERhAV+KAUnfCTkQoxgQoIrNIBpBSllefIiW
-	 DFep8UKGcdCxg==
+	b=gyxB/xLrQQ1Un3AF/Fug/z+ZRapQgq6KpGUyvspb4xeMhZRwYf0trgeNbgP4sIrlY
+	 hxfg4eGrYMJrMsvPU36dkCbX21stHEea3ryLF79tJ9s6VoWHJvq5U59kVPEsTf90TE
+	 qJPo3J8owxp1SmTQGGxxJFgSsJjLt0yLHpOj+VDkGUSJ+j02POH4U+BA3vFFiiEZEN
+	 VgOI4bcPStaXqHqX4YsedWLT2IDGvEj2uWr5BroglawuNxuAHlZ9+I1wL91Kx7tJ+k
+	 Fp4hbW0PrtmglIycIjqxf5a2XSRRPqdYBRChXS2KF2YqR5Y+dWUQRKtffdsPuSzxkE
+	 mlhXwn2bNkfmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Sophiel Zhou <sophiel@zzy040330.moe>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: fix off-by-one in H2C macro buffer full check
-Date: Mon, 21 Dec 2026 12:04:10 -0500
-Message-ID: <20261221171316.1184659-935-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: Enable native DSD for iBasso Macaron
+Date: Mon, 21 Dec 2026 12:04:14 -0500
+Message-ID: <20261221171316.1184659-939-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,343 +71,292 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Sophiel Zhou <sophiel@zzy040330.moe>
 
-[ Upstream commit c43d4f8796dc073a6980a1640168d22950c740f7 ]
+[ Upstream commit 326e2cc4a65886d22f9de49a8e484db3d5cf1d29 ]
 
-The buffer full check used >=, which rejects a command that would
-exactly fill the buffer even though it still fits. Change to > so a
-command is only rejected when it would actually overflow hbuf.
+The iBasso Macaron (USB ID 262a:1a0b) exposes a UAC2 RAW_DATA
+playback altsetting (altset 4, bmFormats 0x80000000, 32-bit
+subslot), but ALSA reports it as SPECIAL without the DSD_RAW
+quirk, preventing native DSD playback.
 
-Also drop the duplicate BTC_H2C_MAXLENC definition in core.h and keep
-BTC_H2C_MAXLEN from coex.h as the single source of truth for the H2C
-macro buffer size.
+Add the device to the quirk flags table with QUIRK_FLAG_DSD_RAW.
+This makes the altsetting available as DSD_U32_BE.
 
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20261005053855.17740-1-pkshih@realtek.com
+Tested with quirk_flags=262a:1a0b:dsd_raw and with the quirk
+enabled through the device table entry. DSD256 playback works.
+
+Signed-off-by: Sophiel Zhou <sophiel@zzy040330.moe>
+Link: https://patch.msgid.link/20261124090051.37375-1-sophiel@zzy040330.moe
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `c43d4f8796dc` to the checked-out **Linux
-v7.3.6** tree. On RTL8922D, a valid coexistence command that would fill
-byte 2020 is dropped while `_send_fw_cmd()` returns success. I
-reproduced a consequence with the local report-control code and a mocked
-firmware transport. The driver recorded a new report setting even though
-it had never sent that setting. With the patch, the driver sent the
-command and its recorded setting matched the transmission.
+**Backport `326e2cc4a658` to the checked-out Linux `v7.3.6` tree.** Its
+USB-audio driver reports the iBasso Macaron’s raw playback setting as
+`SPECIAL`, so applications cannot select native DSD. The patch enables
+an existing format quirk for exactly `262a:1a0b`. The author verified
+DSD256 playback on the device, and the backported source compiled
+locally.
 
-## Phase 1 — Commit message
+There is one application detail. The committed diff fails a plain `git
+apply --check` because a neighboring Fosi Audio entry is absent from
+`v7.3.6`. A three-way application succeeds cleanly and produces a byte-
+for-byte match with the author’s original submission, which applies
+directly. The Fosi patch is unnecessary.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: rtw89: coex`. Action `fix`. The stated
-intent is to allow a host-to-firmware command that exactly fills the
-macro buffer. |
-| 1.2 Tags | `Signed-off-by: Ching-Te Ku <ku920601@realtek.com>` and
-`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The sole `Link:`
-points to the original submission. There are no `Fixes`, `Reported-by`,
-`Tested-by`, `Reviewed-by`, `Acked-by`, or stable Cc trailers. [Original
-submission](https://patch.msgid.link/20261005053855.17740-1-
-pkshih@realtek.com) |
-| 1.3 Body | The author identifies the incorrect `>=` comparison and two
-independent definitions of the 2020-byte limit. The body gives no
-affected release, field symptom, crash trace, or reproducer. |
-| 1.4 Hidden fix | The functional fix is explicit. Consolidating the
-constants also ties the capacity check to the array declaration. Both
-old constants already equal 2020. |
-
-## Phase 2 — Diff
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `coex.c` +1/−1, `coex.h` +0/−1, `core.h` +2/−2. Total
-**+3/−4** within one driver. `_send_fw_cmd()` is the only function
-changed. |
-| 2.2 Hunks | In `coex.c`, `>=` becomes `>` on the normal command-
-buffering path. `coex.h` drops its definition. In `core.h`, one hunk
-renames `BTC_H2C_MAXLENC` to `BTC_H2C_MAXLEN`, and the next uses that
-name for `hbuf[]`. The diff places the surviving definition in
-**`core.h`**. |
-| 2.3 Mechanism | Each entry occupies one byte for type, two for length,
-and `len` for payload. At a resulting length of 2020, the final write is
-at zero-based index 2019. The old guard increments `cnt_h2c_fail` and
-returns zero before either appending or sending the command. [Local
-guard and write]( /home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:1085) |
-| 2.4 Quality | Only equality changes behavior. The array size and entry
-format stay the same. In the boundary test, both versions accepted 2019
-and rejected 2021. The patched version also accepted 2020, wrote the
-expected payload, and preserved the guard bytes after the array. |
+| 1.1 Subject | Subsystem `ALSA: usb-audio`. Action `Enable`. The intent
+is to expose native DSD playback on the iBasso Macaron. |
+| 1.2 Tags | `Signed-off-by: Sophiel Zhou <sophiel@zzy040330.moe>`, the
+`Link:` to the original patch, and `Signed-off-by: Takashi Iwai
+<tiwai@suse.de>` are the complete trailers. The hardware test is
+described in the body. [Original patch](https://patch.msgid.link/2026112
+4090051.37375-1-sophiel@zzy040330.moe) |
+| 1.3 Body | The author reports that playback alternate setting 4
+advertises UAC2 `bmFormats=0x80000000` with a 32-bit subslot. ALSA
+exposes it as `SPECIAL` by default. The author verified DSD256 playback
+both with `quirk_flags=262a:1a0b:dsd_raw` and with the table entry. The
+message gives no affected kernel version. [Upstream commit](https://linu
+x.googlesource.com/linux/kernel/git/tiwai/sound/%2B/326e2cc4a65886d22f9d
+e49a8e484db3d5cf1d29) |
+| 1.4 Hidden fix | “Enable” describes a hardware compatibility fix. The
+DAC already accepts the stream, and the driver already supports the
+format. The missing device match prevents applications from selecting
+it. |
 
-## Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `a67bb858ba4d` introduced the `>=` check, the macro
-buffer, and its second size constant. It first reached mainline in the
-v7.3 cycle and is an ancestor of this checkout. The older `coex.h`
-constant traces to `eae888cfb734`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer. I inspected the
-blame-identified commit, “wifi: rtw89: coex: Refine send firmware
-command function.” It introduced buffering for coexistence commands. |
-| 3.3 Related history | `4406b550ae2d` later corrected a redundant send
-on the direct-send path. It left the buffering comparison intact. The
-candidate was submitted as a standalone patch. |
-| 3.4 Author | Ching-Te Ku wrote the introducing change and multiple
-subsequent coexistence fixes, including `4406b550ae2d`. Ping-Ke Shih,
-the second signatory, is the listed rtw89 maintainer. [MAINTAINERS
-entry](/home/sasha/linux-cve/MAINTAINERS:23044) |
-| 3.5 Prerequisites | The buffer, feature gate, send helper, and
-relevant hardware support are present locally. The patch uses existing
-types and functions and needs no companion change. |
-
-## Phase 4 — Mailing list
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 4.1 Discussion | `b4 dig` matched the patch by patch ID and found one
-revision, v1. The thread contains the submission and Ping-Ke Shih’s
-upstream application notice. Neither message raises an objection,
-requests a revision, reports a hardware test, or nominates the fix for
-stable. [Original thread](https://lore.kernel.org/linux-
-wireless/20261005053855.17740-1-pkshih@realtek.com/) |
-| 4.2 Recipients | Ping-Ke Shih sent the patch to `linux-
-wireless@vger.kernel.org` and copied `ku920601@realtek.com`. The
-maintainer handled the patch. The thread contains no independent review
-or test endorsement. |
-| 4.3 Bug report | The commit link leads to the patch. The archive
-search found the fix and the earlier RTL8922D development series. I
-found no field report establishing symptoms, frequency, or affected-user
-count. |
-| 4.4 Series | The October fix is standalone. The July series introduced
-RTL8922D coexistence support and contains the blame-identified change.
-[Introducing patch](https://lore.kernel.org/linux-
-wireless/20260712030506.43438-7-pkshih@realtek.com/) |
-| 4.5 Stable discussion | The cross-list exact-subject search returned
-two `linux-wireless` messages. Direct stable-archive queries returned
-HTTP 403/404, so a separate stable discussion remains unverified. |
+| 2.1 Inventory | One hunk in `sound/usb/quirks.c`, **2 insertions, 0
+deletions**. It adds one initializer to `quirk_flags_table[]`. No
+function changes. |
+| 2.2 Before and after | During normal probe, the table lookup
+previously found no Macaron entry. With the new entry, it sets
+`QUIRK_FLAG_DSD_RAW`. When the parser examines the raw alternate
+setting, it exposes `DSD_U32_BE` in place of `SPECIAL`. |
+| 2.3 Mechanism | The driver requires both the device quirk and the
+alternate setting’s `fp->dsd_raw` marker. The Macaron’s descriptor
+supplies the latter. The patch supplies the former. [UAC2
+parser](/home/sasha/linux-cve/sound/usb/format.c:60) · [DSD format
+selection](/home/sasha/linux-cve/sound/usb/quirks.c:2113) |
+| 2.4 Quality | The entry matches one vendor/product pair. The raw-
+setting check limits its effect within that device. The patch changes no
+transfer code, locking, allocation, or public interface. |
 
-## Phase 5 — Code semantics and reachability
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function | `_send_fw_cmd()` selects direct firmware
-transmission or macro buffering. The changed guard is in the buffering
-branch. |
-| 5.2 Callers | The ten direct callers are `rtw89_btc_fw_set_slots`,
-`rtw89_btc_fw_en_rpt`, `btc_fw_set_monreg`, `_fw_set_policy`,
-`_fw_set_gpio`, `_set_bt_ignore_wlan_act`, `_set_bt_tx_power`,
-`_set_bt_rx_gain`, `_set_bt_afh_info`, and `_sned_h2c_w2bscbd`. Command
-type and driver state determine which reach the guard. |
-| 5.3 Callees and consequences | The buffering path can reset `hbuf`,
-writes the entry with `memcpy`, updates length and count, and then calls
-`rtw89_fw_h2c_raw_with_hdr()`. Early success matters because
-`rtw89_btc_fw_en_rpt()` updates its cached report map on a zero return.
-`_fw_set_policy()` likewise updates its cached TDMA and slot settings on
-success. [Report-map caller](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:3086) · [Policy
-caller](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:3244) |
-| 5.4 Reachability | Opening the first mac80211 interface reaches
-`drv_start()` → `rtw89_ops_start()` → `rtw89_core_start()` →
-`rtw89_btc_ntfy_init()` → `rtw89_btc_fw_set_slots()` → `_send_fw_cmd()`.
-Initialization selects macro offload when the chip advertises
-`BTC_FEAT_H2C_MACRO`. This establishes a normal device path to the
-check. The exact occupancy at any particular interface start is
-unverified. [Driver startup](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:6695) · [Feature
-gate](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:8756) |
-| 5.5 Similar code | The adjacent policy-buffer builder
-`_append_slot_v7()` also checks whether the resulting length is
-**greater than** its capacity before writing. [Policy-buffer
-checks](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/coex.c:2799) |
+| 3.1 Blame | `3a572d94bcff` introduced the raw-capable alternate-
+setting marker in the v4.18 development cycle. `68e851ee4cfd` moved
+generic raw DSD detection into quirk flags in the v5.15 cycle. Both are
+ancestors of local HEAD. Blame identifies the mechanism’s history. It
+cannot date when the missing Macaron entry first affected a user. |
+| 3.2 Fixes target | No `Fixes:` trailer identifies a regression-
+introducing commit. |
+| 3.3 Related changes | Local history includes equivalent DSD quirks for
+the ddHiFi TC44C (`c84bd6c810d1`), Cambridge Audio streamers
+(`4e1462e7cd6a`), and HiBy FC4 (`d24b03248ac6`). The upstream Fosi
+change (`e3abb0377619`) adds a separate product ID. |
+| 3.4 Author | The author-filtered `sound/usb/` history through the
+candidate returned only this commit for Sophiel Zhou. `MAINTAINERS`
+lists signatory Takashi Iwai as a sound maintainer. [SOUND
+maintainers](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | The table macro, flag, UAC2 parser, and
+`DSD_U32_BE` format all exist locally. The Fosi entry affects patch
+context only. The isolated application and compilation confirmed the
+Macaron change stands alone. |
 
-## Phase 6 — Applicability to this checkout
+### Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The Makefile agrees. The checkout has the faulty
-comparison at `coex.c:1085` and a 2020-byte array at `core.h:4413`.
-[Local array declaration](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.h:4413) |
-| 6.2 Backport difficulty | `git apply --check --index --verbose`
-accepted all four hunks with line offsets only. I applied the patch to a
-temporary copy and compiled the patched `coex.o` against this checkout’s
-configured kernel headers. |
-| 6.3 Equivalent fixes | The local source still rejects equality. Path-
-limited history identified the related direct-send fix, but no local
-change correcting this guard. |
+| 4.1 Discussion and revisions | `b4 dig` found one standalone v1 dated
+November 24, 2026. The retrieved thread contains the submission and
+Iwai’s acceptance. It contains no objection, revision request, or stable
+nomination. [Submission](https://patch.msgid.link/20261124090051.37375-
+1-sophiel@zzy040330.moe) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87zeuy9z40.wl-tiwai@suse.de/)
+|
+| 4.2 Recipients | Zhou sent the patch to `linux-sound@vger.kernel.org`
+and copied Jaroslav Kysela, Takashi Iwai, and herself. Both listed sound
+maintainers received it. Iwai replied and signed the commit. |
+| 4.3 Bug report | The submission itself documents the failure and the
+two successful hardware tests. The search found no separate reporter.
+The number of affected users is unknown. |
+| 4.4 Series | The original mail and `b4 dig -a` show a single patch.
+Its two added lines match the committed change. |
+| 4.5 Stable discussion | Stable-archive searches by device name and USB
+ID returned no matches. A control query against the same archive
+returned the `Linux 7.3.6` thread. The verdict rests on the code and
+hardware evidence. |
 
-## Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Scope | **PERIPHERAL** under the requested classification. This is
-Realtek Wi-Fi/Bluetooth coexistence logic. The local chip definitions
-enable the macro feature on RTL8922D, used by the RTL8922DE and
-RTL8922DE-VS PCI entries. [Chip feature mask](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775) · [PCI driver
-entries](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922de.c:94) |
-| 7.2 Activity | The latest 20 local rtw89 history entries include
-coexistence updates, firmware fixes, and `86c3125c75d7`, which enabled
-RTL8922DE in Kconfig and the Makefile. |
-
-## Phase 8 — Impact and risk
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of the affected RTL8922D-based PCI adapters
-with `CONFIG_RTW89_8922DE` enabled and coexistence macro offload active.
-[Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/Kconfig:175) |
-| 8.2 Trigger | A bufferable command reaches `used + 3 + payload ==
-2020`. The result is deterministic. I exercised it from an empty buffer
-using the driver’s report-control helper. Field frequency and an
-unprivileged trigger remain unverified. |
-| 8.3 Severity | **MEDIUM.** The driver silently loses a valid firmware
-command and can record it as successful. In a test of 202 alternating
-report-map updates, the original code made 201 transport calls, cached
-map `0`, and last transmitted map `1`. The patched code made 202 calls
-and last transmitted map `0`. The transport was mocked. No hardware
-outage, crash, or security impact was established. |
-| 8.4 Trade-off | **Targeted benefit, very low regression risk.** The
-patch corrects a demonstrated command/state mismatch on a supported
-device path. Its behavioral scope is one valid boundary value, and the
-oversized case still takes the failure path. |
+| 5.1 Changed functions | None. The relevant consumers are
+`snd_usb_init_quirk_flags_table()` and
+`snd_usb_interface_dsd_format_quirks()`. |
+| 5.2 Callers | `usb_audio_probe()` creates the card through
+`snd_usb_audio_create()`, which calls `snd_usb_init_quirk_flags()` to
+load the table. During stream enumeration, `parse_audio_format_i_type()`
+calls the DSD helper. [Probe and initialization](/home/sasha/linux-
+cve/sound/usb/card.c:792) · [Format parser](/home/sasha/linux-
+cve/sound/usb/format.c:158) |
+| 5.3 Callees and effects | The lookup ORs the matched flags into
+`chip->quirk_flags`. For this device, the DSD helper returns
+`SNDRV_PCM_FMTBIT_DSD_U32_BE` when `fp->dsd_raw` is set. The parser uses
+that result as the alternate setting’s format mask. [Table
+lookup](/home/sasha/linux-cve/sound/usb/quirks.c:2739) |
+| 5.4 Userspace reachability | The UAC2 stream parser reads `bmFormats`
+and registers the resulting stream format. On PCM open,
+`setup_hw_info()` exposes the substream’s format mask. A playback
+application with PCM-device access can then request the format through
+`SNDRV_PCM_IOCTL_HW_PARAMS`. [Descriptor parsing](/home/sasha/linux-
+cve/sound/usb/stream.c:782) · [PCM format exposure](/home/sasha/linux-
+cve/sound/usb/pcm.c:1119) · [PCM ioctl](/home/sasha/linux-
+cve/sound/core/pcm_native.c:3444) |
+| 5.5 Similar patterns | The adjacent ddHiFi TC44C uses the same flag
+under the same vendor ID, `262a`, with a different product ID, `9302`.
+[Local table](/home/sasha/linux-cve/sound/usb/quirks.c:2530) |
 
-## Phase 9 — Synthesis
+### Phase 6 — Local applicability
 
-**9.1 Record:** The local defect, supported hardware path, incorrect
-success return, reproduced state mismatch, clean application, and
-successful object build favor backporting. The limits are the narrow
-trigger, unknown field frequency, and lack of a physical-device test.
-
-**9.2 Record:** I applied the six requested criteria against the
-checkout’s stable rules. [Local stable-kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | PASS | The last legal index is 2019.
-The patched object builds, and the before/after tests exercise equality
-and both neighboring lengths. |
-| 2. Fixes a real bug | PASS | The local driver drops a valid command
-and updates its report-map cache as though transmission succeeded. |
-| 3. Important issue | PASS | Silent loss of device-control state is a
-functional correctness issue of medium severity under the local rules. |
-| 4. Small and contained | PASS | Three insertions and four deletions in
-one driver, with one executable comparison changed. |
-| 5. No new feature or API | PASS | The existing command format,
-capacity, and interfaces are preserved. |
-| 6. Applies to the local tree | PASS | All hunks passed the indexed
-applicability check, and the patched translation unit compiled. |
-
-**9.3 Record:** No exception category is needed. This is an ordinary
-driver correctness fix.
-
-**9.4 Record:** Backport the commit as written to v7.3.6.
-
-## Verification
-
-| Phase | Actions and results |
+| Step | Record: |
 |---|---|
-| 1 | Located the commit by exact subject on `origin/master` using the
-affected file path. Read the full commit message, author, committer, and
-trailers. |
-| 2 | Inspected `git show --numstat`, all four diff hunks, the local
-array and length types, the early return, and the append and send
-operations. Confirmed +3/−4 and the last legal index. |
-| 3 | Ran line-limited `git blame` in all three files, inspected
-`a67bb858ba4d` and `4406b550ae2d`, checked ancestry against release tags
-and `HEAD`, and searched path-limited local and upstream file and author
-histories. Checked the rtw89 `MAINTAINERS` entry. |
-| 4 | Ran `b4 dig -c c43d4f8796dc` and its `-a`, `-w`, and `-m` modes.
-Read both saved messages. Direct web fetches failed, and an initial b4
-library query lacked configuration. Retried through liblore and verified
-the subject and related-series results. Stable-specific searches
-remained inconclusive. |
-| 5 | Used `git grep` and source inspection to enumerate direct callers,
-follow the mac80211 start callback through driver initialization,
-inspect the firmware transport and success-dependent cache updates, and
-compare nearby capacity checks. |
-| 6 | Checked the repository root, `HEAD`, `git describe`, Makefile
-version, and tracked-worktree status. Ran the indexed patch check,
-applied the diff in a temporary directory, and built `coex.o`. |
-| 7 | Read the latest 20 path-limited subsystem commits, the chip
-feature masks, PCI entries, Kconfig, and Makefile. Verified RTL8922D
-advertises bit 5 and initialization uses that bit to enable the affected
-path. |
-| 8 | Compiled and ran the original and patched function bodies with a
-mocked transport and bounds instrumentation. At totals **2019 / 2020 /
-2021**, transport-call counts were **1 / 0 / 0** before and **1 / 1 /
-0** after. Checked counters, bytes, length, and guard bytes. Separately
-ran the report-map caller from an empty buffer and verified the cached
-and last-transmitted maps. |
-| 9 | Read the local stable rules and checked the six criteria against
-the results above. Physical-device behavior, field frequency, and an
-unprivileged exact-fit trigger remain unverified. |
+| 6.1 Affected code | HEAD is exactly `v7.3.6`, commit `1a0388846138e`.
+The stock driver contains the `SPECIAL` fallback and the DSD quirk path.
+A search of `sound/usb/` found neither a Macaron match nor a vendor-wide
+`262a` match. |
+| 6.2 Backport difficulty | Context-only difference. Plain application
+of the committed hunk fails. `git apply --cached --3way` against the
+exact HEAD file succeeds, as does direct application of the mailed v1.
+Both produce identical source with exactly two added lines. The
+resulting `quirks.o` compiled against the local kernel headers. |
+| 6.3 Equivalent fixes | The local device table, DSD helper, and path-
+limited history search found no equivalent Macaron fix. A user can set
+the existing module parameter manually, as the author did in the first
+test. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL for this change.** The affected code is
+in ALSA’s USB-audio driver, and the new match is specific to one DAC. |
+| 7.2 Activity | The latest 20 local `sound/usb/` commits show active
+maintenance, including changes to stream quirks, mixer parsing, and
+device controls. The file history includes comparable native-DSD
+entries. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Macaron users on kernels built with
+`CONFIG_SND_USB_AUDIO=y` or `m`. The workspace’s current `.config`
+disables this driver. The source-tree decision covers builds that enable
+it. [Driver configuration](/home/sasha/linux-cve/sound/usb/Kconfig:13) |
+| 8.2 Trigger | Connect the DAC with the default quirks and attempt
+native DSD playback. The wrong format follows from descriptor parsing at
+probe and is visible to a playback user with ordinary PCM-device access.
+No race or fault injection is involved. |
+| 8.3 Severity | **MEDIUM**, a functional loss for this device. The user
+cannot select its native DSD playback format. The reported successful
+DSD256 test demonstrates the practical impact of correcting it. |
+| 8.4 Trade-off | **High benefit for affected users, very low regression
+risk.** The entry removes the need for a manual override. Exact device
+matching and the per-setting raw-data check constrain the behavior
+change. |
+
+### Phase 9 — Decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | The local failure path, author’s hardware tests,
+maintainer acceptance, equivalent device entries, and compiled backport
+support inclusion. The only application issue is neighboring context,
+resolved and verified. Independent playback on local hardware and the
+first affected release remain unverified. |
+| 9.2 Stable rules | **1. Correct and tested — PASS**: code trace,
+author’s two hardware tests, local object build. **2. Real user bug —
+PASS**: native DSD is unavailable by default. **3. Important issue —
+PASS**: loss of a working hardware mode fits the explicit hardware-quirk
+criterion. **4. Small and contained — PASS**: two added lines in one
+table. **5. No new feature or API — PASS**: reuses an existing flag and
+PCM format. **6. Applies locally — PASS**: verified three-way
+application and directly applicable mailed patch. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exception | Exact device-ID addition enabling an existing hardware
+quirk. |
+| 9.4 Decision | Include the two-line Macaron entry in this tree. |
+
+### Verification
+
+- **Phase 1.** Used path-limited subject history to locate the commit,
+  read its full message and trailers with `git show`, and confirmed its
+  ancestry in `origin/master`. The local `Makefile` and exact release
+  tag independently identify the target as `v7.3.6`.
+- **Phase 2.** Checked the patch, `--stat`, and `--numstat`. Read the
+  UAC2 raw-data definition, format parser, DSD helper, device-match
+  macro, and table lookup to verify the before-and-after behavior.
+- **Phase 3.** Ran bounded `git blame` on the parser, DSD gate, and
+  surrounding table entries. Checked release ancestry with `git merge-
+  base --is-ancestor`. Inspected the file history, author history, Fosi
+  diff, comparable quirks, and `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig` and its `-a`, `-w`, and `-m` modes. The
+  initial patch-ID lookup returned a server error. Author/subject
+  matching recovered the thread, and I read both messages. Direct
+  archive web requests failed, including an HTTP 403 on the stable
+  search. Searches through `liblore` recovered the sound-list results
+  and returned no device-specific stable match. The stable control query
+  succeeded.
+- **Phase 5.** Traced local definitions and call sites from USB probe
+  through UAC2 parsing, stream registration, PCM open, and hardware-
+  parameter selection. Confirmed the existing `DSD_U32_BE` userspace
+  format definition and sibling device entries.
+- **Phase 6.** Searched local code and history by product name and ID.
+  Tested the committed diff with ordinary and extended context, tested
+  three-way application in an isolated index, and applied the mailed
+  patch to a temporary copy. Compared the results byte-for-byte. Built
+  the patched `quirks.o` and verified its symbols. The inspected
+  checkout files had no diff against HEAD.
+- **Phases 7–8.** Inspected the latest 20 subsystem commits, Kconfig,
+  the driver Makefile, `.config`, PCM format checks, and attached USB
+  IDs. No Macaron was attached. Playback verification comes from the
+  author’s report.
+- **Phase 9.** Compared the verified scope, test evidence, user impact,
+  and application results with the checked-out stable rules. Neither the
+  unknown first affected release nor the unknown user count is needed to
+  establish applicability to `v7.3.6`.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 2 +-
- drivers/net/wireless/realtek/rtw89/coex.h | 1 -
- drivers/net/wireless/realtek/rtw89/core.h | 4 ++--
- 3 files changed, 3 insertions(+), 4 deletions(-)
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index dea43769e0e44..771432b923342 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -1083,7 +1083,7 @@ static int _send_fw_cmd(struct rtw89_dev *rtwdev, u8 h2c_class, u8 h2c_func,
- 			_reset_h2c_macro(btc);
- 
- 		/* Type:1 byte, Length:2 Bytes, Data:len bytes */
--		if (btc->hbuf_len + len + 3 >= BTC_H2C_MAXLEN) {
-+		if (btc->hbuf_len + len + 3 > BTC_H2C_MAXLEN) {
- 			rtw89_debug(rtwdev, RTW89_DBG_BTC,
- 				    "[BTC], %s():return by MACRO buf full(%d)\n",
- 				    __func__, btc->hbuf_len + len + 3);
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.h b/drivers/net/wireless/realtek/rtw89/coex.h
-index 3e9e1510c44f2..38ffd0eff2c37 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.h
-+++ b/drivers/net/wireless/realtek/rtw89/coex.h
-@@ -7,7 +7,6 @@
- 
- #include "core.h"
- 
--#define BTC_H2C_MAXLEN 2020
- #define BTC_TLV_SLOT_ID_LEN_V7 1
- #define BTC_SLOT_REQ_TH 2
- 
-diff --git a/drivers/net/wireless/realtek/rtw89/core.h b/drivers/net/wireless/realtek/rtw89/core.h
-index b6e699f735eb5..c2ee073ea30a2 100644
---- a/drivers/net/wireless/realtek/rtw89/core.h
-+++ b/drivers/net/wireless/realtek/rtw89/core.h
-@@ -4390,7 +4390,7 @@ struct rtw89_btc_btf_fwinfo {
- };
- 
- #define RTW89_BTC_POLICY_MAXLEN 512
--#define BTC_H2C_MAXLENC 2020
-+#define BTC_H2C_MAXLEN 2020
- 
- struct rtw89_btc {
- 	const struct rtw89_btc_ver *ver;
-@@ -4411,7 +4411,7 @@ struct rtw89_btc {
- 	u32 bt_req_len[RTW89_PHY_NUM];
- 
- 	u8 policy[RTW89_BTC_POLICY_MAXLEN];
--	u8 hbuf[BTC_H2C_MAXLENC]; /* H2C Macro buffer */
-+	u8 hbuf[BTC_H2C_MAXLEN]; /* H2C Macro buffer */
- 	u8 hbuf_cnt; /* H2C cmd count in buffer */
- 	u8 ant_type;
- 	u8 btg_pos;
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 55842484c706e..735e114962676 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2722,6 +2722,8 @@ static const struct usb_audio_quirk_flags_table quirk_flags_table[] = {
+ 		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x262a, 0x9302, /* ddHiFi TC44C */
+ 		   QUIRK_FLAG_DSD_RAW),
++	DEVICE_FLG(0x262a, 0x1a0b, /* iBasso Macaron */
++		   QUIRK_FLAG_DSD_RAW),
+ 	DEVICE_FLG(0x2772, 0x0502, /* Musical Fidelity M6s DAC */
+ 		   0), /* for avoiding QUIRK_FLAG_DSD_RAW with vendor match */
+ 	DEVICE_FLG(0x2912, 0x30c8, /* Audioengine D1 */
 -- 
 2.53.0
 
