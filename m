@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874716;
-	b=oFCxe8dRBargciqHWmb1fDnVlwNN9WMjF9qcJ29ra1yIKTm0y547G439ULY8u7FExscH
-	 JdsCG1/PnRrA72E4L3ylft5Wjz63IvpT/MVOuI6BsfDADF3tdKCnhPKk0P1QfJzbEWpsv
-	 wmuzLKxQqquym4maX5SxlK8k1F1qTCSeoWduHT6J1YwAluJ/sVEfeZkq0Cfn7dSG9jbY4
-	 HKXR9NEQZ5uioYXgNJuMsrrvf7DlKz5rt7h0v9ciKvjKCd3NljdX+9ELv2KnVu62hmbRr
-	 7Pxp5R9qN9fhO5T5osdYSUIhtvgjhD3zcm2ENGXrHXhiOupKYGgwJw78Yc+vr3cYsFw==
+	t=1797874724;
+	b=WRphzX68aOLe0IHRMZ+j5cGpXB8+t2+U8XjQHngXiXEvlvPwU+PrllPfCPMjSfh9kHlS
+	 Lnfmyi7Dazma5NlrnbLe02lg4Gr0uvmYUGeigfWCD5yiCjIV/qM/T8eWdawG0uUAqbdRe
+	 yfQadX7gRkiDP0xIEfJM0I/YdR948fluFbtT2smk/mTnCgKGjNxE5MYyRNZvrPpKIUIY6
+	 wZqbuzYgTaHQYojLnY6as5zHa1Y4iK6i0dDpdGbTj9tMeU7uksxyrB6ilm8QX3Fft0VI5
+	 YUwtO0Fe9LAzPZg7JRd1/ZkRaJ+GErH8JHeAyyW7128gYt1v1nxybuNxM2vEbpKqpNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874724;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=4M062C4BpuzC6CgyKt4XyBRRmjYsVNWvdHengN+kIa0=;
-	b=EJHFeFH/imgpNzHA+EIrUhU2EnjRtyD9JVR8rDeR7xqXlcAH9HSWbMuq+9hABqoVDP0D
-	 YRspHLMmjQ9EpNEjNNWAxJ5EIRb8KgkrdlydggS18nYG6AjgDs9PpPx+7Ogj2NXHdrirV
-	 DvpZv4ux0a5b79S+byGHLtOhELhiwmDnCPORJdw58sOBm3uh14rNMYx2wkSnomw5zUZPQ
-	 ljmb2vHblOKEzc/h/HNFoE7wlhk/fZDWZDAF1KA1G3dmKoURzQPOe//6CYMThUHn7zKye
-	 tRmcoZbAqY59b7hUWFRhr6ZYj5urYjJVQ94WEraOGRNeEu0bsN12NLinGm4y/N/8GMQ==
+	bh=lUGX+00yyoz89kJzuf83GDiu0r5qWb6D62y9W5vEyQE=;
+	b=trhKMuYoO7mZ4Jez6p68HcJ4iBjxnDBUadfoyzRbqqFOw0zRfNf6GzwTTeuM+fGoqbkh
+	 y3bX2ixKAvCrWNS0uBu7JAqcHDqmdSisWlR2TXB95EzldcpfkoYAEAtu1N0Ye9KLCrehD
+	 8OcaV2RIEhSTZzR+hDoCC3r6xTWmbyydQiWgLLAizzB5gvshrqTjFwyW2gXR/kgaqjrep
+	 MOWEyG7g5oyrK/E735wi/BDKL2jK8/spEMyUrgPHInjggzNBV/gwh1sUz55BKw7CI5ZMk
+	 aFgbZ9ssZjcGB6CD5NWdIsIZSKok6g5t7H9hw311iShKgFhrOpn2mTue/6c+wWLyHVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jdfjz6/8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/rYdZS+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538FC6081BA2;
-	Mon, 21 Dec 2026 17:38:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5407A60B703C;
+	Mon, 21 Dec 2026 17:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jdfjz6/8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5FB1F000D9;
-	Mon, 21 Dec 2026 17:38:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/rYdZS+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1BAA1F000DD;
+	Mon, 21 Dec 2026 17:38:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874716;
-	bh=4M062C4BpuzC6CgyKt4XyBRRmjYsVNWvdHengN+kIa0=;
+	s=k20260515; t=1797874724;
+	bh=lUGX+00yyoz89kJzuf83GDiu0r5qWb6D62y9W5vEyQE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jdfjz6/8qESHFdkvRUVPzi1wKZjWl1dyk0Z9DpdMHUyOkCpXfetZYehrGeLIV7Jg3
-	 yQ0q5euJNDSRZgH8lLDTBXWo7JBa2VNQEP6stB9gCwCLGZ798hFS5R+QyLDuW6CmwL
-	 7OhNE0sWAoeVxKixkhrvQe1khVC5WR084XW2qkykxuSq074r69GtwHVKZDienxknNw
-	 /emsBRUScLuy8yvGaa/dICX8CFh7UHEo3wTaai+FXXuuNdrVq1WpHNEIsOoHxHQ3cG
-	 038qMOr7YldlgjjYO8OSCUQXFE5yHhS/5CxnCUg9wExxhF59vVKQ1zGP8ordBBdb9b
-	 LDqjm8mHOqvEQ==
+	b=c/rYdZS+R5PonwyJAhQ3T54+aJ6tAcsXpG8Ap4jNzZH8Ic/l7jgTqKs0mydn9QG38
+	 6z889Y7VMnLKZRkivHZXIfaSvEvop7ea5yDYSsjXsWWxNj1sIsyjOXrH0iltsLXBbQ
+	 EnnSK9C9FQoToY0aIsLb/PZcFAzHqYDlsWvFBmoae5ICfD002SI4z/H/GxthB37tTL
+	 vLgZEEoKhM1p2Uc1zj06npTNTl32rZc0Ejevzied8fMMcFy8jatLFZXZX9kEOhODGx
+	 ii8cgoX7XilciQS39eXf1/gIxcMC8s2wO9lGtKHxWEDWQBCtNuRXsZad/H70oYRgNI
+	 sjji2jLRBt7Sw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Steve Meek <stevemeek82@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mhi@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] bus: mhi: host: pci_generic: Add Quectel RM500Q-AE support
-Date: Mon, 21 Dec 2026 12:02:16 -0500
-Message-ID: <20261221171316.1184659-821-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: iwlwifi: pcie: order RX reads after the write pointer
+Date: Mon, 21 Dec 2026 12:02:20 -0500
+Message-ID: <20261221171316.1184659-825-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,237 +76,252 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Steve Meek <stevemeek82@gmail.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit f6985f512f82757f4aad13bad87039c9190b1466 ]
+[ Upstream commit cc014b0cb9b65e0dff8febee69265d4273b1f5b7 ]
 
-The Quectel RM500Q-AE (SDX55) enumerates with the Qualcomm SDX55 ID
-17cb:0306 and subsystem ID 17cb:5002, so it binds to the generic
-qcom-sdx55m entry. That configuration expects QMI on channels 14/15,
-which this module's firmware does not answer: the modem probes, but
-every QMI request over the control channel times out and no data
-session can be set up. Users of this module have had to fall back to
-Quectel's out-of-tree driver.
+iwl_pcie_rx_handle() reads the last closed RB index from rb_stts and
+then reads the completion descriptor and the RB contents that this
+index makes visible. Nothing orders those two reads: there is no
+barrier, the descriptor address derives from rxq->read rather than
+from the index just read, so there is no address dependency, and the
+"while (i != r)" test is only a control dependency, which does not
+order loads on arm64.
 
-Like the other Quectel modules, the RM500Q-AE provides MBIM control on
-channels 12/13 and data on IP_HW0_MBIM. Add an entry for its subsystem
-ID, which no other entry in the table uses, that reuses the Quectel
-em1xx channel configuration. The EDL image name is the one the generic
-SDX55 entry already uses.
+The CPU can therefore speculate past the loop test, perform the
+completion descriptor load early and sample the value from before
+the device's DMA, then resolve the rb_stts load to the value from
+after it. On arm64 (Jetson AGX Orin) this showed up as recurring
+"Invalid rxb from HW <vid>" naming an in-range rbid the driver still
+owned, and "frame on invalid queue" for an RB tagged with the queue
+that used it before the wrap. Both force an NMI and a firmware
+restart. x86 never shows it because loads are not reordered with
+loads there.
 
-Tested on a Xunison Exigo D50 5G (IPQ5018) with modem firmware
-RM500QAEAAR13A03M4G: the modem probes as quectel-rm500q and exposes
-wwan0mbim0, wwan0at0 and an MBIM network device. A data session set up
-with mbimcli and with OpenWrt's umbim reached 160-180 Mbps, the
-limit of the cell.
+Add a dma_rmb() after reading the write pointer, as other NIC drivers
+do when consuming a DMA descriptor ring. It is a no-op on x86 and a
+dmb on arm64. Verified to stop the warnings on Orin.
 
-Assisted-by: LLM
-Signed-off-by: Steve Meek <stevemeek82@gmail.com>
-Link: https://patch.msgid.link/20261011-mhi-next-v1-1-13a738637ff0@gmail.com
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Assisted-by: GitHub-Copilot:claude-opus-5
+Link: https://patch.msgid.link/20260926201527.1bff8cebef69.I24dec81516e37a33674e87ed3359c41e59d12e5e@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Quectel RM500Q-AE MHI entry (f6985f512f82) for 7.3.6: backport
-
-This is a device-ID entry for an existing driver. It makes an MBIM modem
-work that today probes but can't open a data session. It applies cleanly
-to this tree and doesn't depend on anything missing from it.
+This should go to 7.3.y. The patch adds a single `dma_rmb()` to
+iwlwifi's main RX path. On arm64 that stops the CPU from reading an RX
+descriptor before it has read the write pointer that makes the
+descriptor valid, which causes repeated warnings and firmware restarts
+on Jetson Orin. On x86 it compiles to nothing.
 
 ## Phase 1: Commit message
-- **1.1 Record:** subsystem `bus: mhi: host: pci_generic`, verb "Add".
-  It adds a PCI subsystem-ID match so an existing modem gets its correct
-  channel configuration.
-- **1.2 Record:**
-  - Tags: author SoB (Steve Meek), maintainer SoB (Manivannan
-    Sadhasivam), `Link:` to the v1 posting, `Assisted-by: LLM`.
-  - No Reported-by, Tested-by or Reviewed-by. Testing is described in
-    the body.
-  - No Fixes: or Cc: stable, which is expected for this pipeline.
-- **1.3 Record:**
-  - The RM500Q-AE enumerates as 17cb:0306 with subsystem 17cb:5002, so
-    it falls through to the generic `qcom-sdx55m` entry.
-  - That entry expects QMI on channels 14/15. The module's firmware
-    doesn't answer there, so every QMI request times out and no data
-    session can be set up.
-  - Users have had to fall back to Quectel's out-of-tree driver.
-  - Tested on real hardware (IPQ5018 board, firmware
-    RM500QAEAAR13A03M4G): MBIM control works and the data path ran at
-    160-180 Mbps.
-- **1.4 Record:** it isn't a hidden fix in the usual sense. It belongs
-  to the device-ID/quirk exception class: the hardware is effectively
-  unusable on the mainline driver without it.
 
-## Phase 2: Diff analysis
-- **2.1 Record:** one file, +13/-0.
-  - A new `mhi_quectel_rm500q_info` struct.
-  - A new `PCI_DEVICE_SUB(QCOM, 0x0306, QCOM, 0x5002)` entry in
-    `mhi_pci_id_table`, placed before the catch-all `PCI_DEVICE(QCOM,
-    0x0306)`.
-- **2.2 Record:**
-  - Before: this subsystem ID matched the generic sdx55 entry
-    (`modem_qcom_v1_mhiv_config`, QMI/IPCR channels).
-  - After: it matches the new entry, which reuses the existing
-    `modem_quectel_em1xx_config` (MBIM on 12/13, IP_HW0_MBIM on
-    100/101). The other fields are the same as the existing Quectel
-    entries, and the EDL image name comes from the generic sdx55 entry.
-- **2.3 Record:** category (h), hardware ID / device-specific
-  configuration entry.
-- **2.4 Record:** the change is trivially correct. Only devices with
-  this exact subsystem ID are affected, and the reused config already
-  serves several Quectel and Netprisma modules. Two side effects for
-  this device:
-  - It loses `.fw = sbl1.mbn`. That is irrelevant for a module that
-    boots from flash.
-  - It loses `edl_trigger`. That is a minor loss of a sysfs convenience.
+- **1.1** Subsystem `wifi: iwlwifi: pcie:`. The verb is "order", which
+  is a memory-ordering fix. Claimed intent: make the reads of RX
+  descriptors and buffer contents happen after the read of the device's
+  write pointer.
+- **1.2** Tags:
+  - Author SoB: Emmanuel Grumbach, a long-time iwlwifi developer.
+  - Committer SoB: Miri Korenblit, the iwlwifi maintainer.
+  - `Assisted-by: GitHub-Copilot:claude-opus-5`.
+  - Link to the msgid on patch.msgid.link.
+  - No Fixes:, Reported-by:, Tested-by: or Reviewed-by:.
+  - Record: no notable tag pattern; the author tested it on Orin himself
+    ("Verified to stop the warnings").
+- **1.3** The `rb_stts` load (`r`) and the load of the completion
+  descriptor `used_bd[i]` (with `i = rxq->read`) are ordered by nothing:
+  - no barrier;
+  - no address dependency;
+  - only a control dependency, which arm64 does not honour for load-to-
+    load ordering.
+
+  Symptom on Jetson AGX Orin: repeated `"Invalid rxb from HW <vid>"` and
+`"frame on invalid queue"` warnings. Both force an NMI and a firmware
+restart. x86 is not affected.
+- **1.4** Not a hidden fix: it says plainly what it fixes.
+
+## Phase 2: Diff
+
+- **2.1** One file, 5 lines added (3 of them comment), in
+  `iwl_pcie_rx_handle()` only. A surgical fix.
+- **2.2** Before: read `r` from `rb_stts`, then read `used_bd[i]` and
+  the RB page, with no ordering between them. After: a `dma_rmb()`
+  between the `rb_stts` read and every later descriptor or buffer read.
+- **2.3** Category: memory ordering, a race between device DMA and the
+  CPU. In the local tree:
+  - `iwl_pcie_get_rxb()` indexes `cd[i]` with `i` from `rxq->read`, not
+    from `r`, so the commit's "no address dependency" claim holds.
+  - `iwl_get_closed_rb_stts()` is a plain `READ_ONCE`, not an acquire.
+  - Both `rb_stts` and `used_bd` come from `dma_alloc_coherent`.
+
+  A stale descriptor read gives either an rbid the driver still owns
+(`rxb->invalid` → WARN plus `iwl_force_nmi()`) or a stale RB from before
+the ring wrapped.
+- **2.4** Obviously correct: this is the standard consume-a-DMA-ring
+  pattern. `dma_rmb()` is `dmb(oshld)` on arm64
+  (`arch/arm64/include/asm/barrier.h:68`) and a compiler barrier on x86.
+  It sits once per poll, outside the per-packet loop. Regression risk is
+  close to zero.
 
 ## Phase 3: Git history
-- **3.1 Record:** the generic sdx55 catch-all and the
-  `modem_quectel_em1xx_config` reused here are both in this tree. I
-  didn't blame individual lines, since this is a pure addition.
-- **3.2 Record:** there is no Fixes: tag. Not applicable.
-- **3.3 Record:** in mainline, the commit just before this one in the
-  file is 710bf7329abf ("Add DUN channel configuration"), which is
-  absent from 7.3.y. It only touches `modem_qcom_v1_mhi_channels`, not
-  the Quectel config, so it isn't a prerequisite. 83c29a55b89e (Sierra
-  IP_CTRL) is also absent and unrelated. The patch is standalone, a
-  single v1 with no series.
-- **3.4 Record:** the author is a first-time contributor. The patch was
-  applied by the MHI maintainer (Manivannan).
-- **3.5 Record:** no dependencies. `git apply --check` on v7.3.6
-  succeeds, with only line offsets (-2 and -4).
+
+- **3.1** Blame: the `rb_stts`/`used_bd` read logic comes from
+  `ab697a9f1e73` (pre-v4) and `5eae443eb5e2b` (v4.6, 2016). The bug is
+  present in every multi-queue (mq-RX) iwlwifi kernel.
+- **3.2** No Fixes: tag. The ordering gap is as old as the mq-RX
+  descriptor path.
+- **3.3** Mainline history of `pcie/rx.c`: the commit lands right after
+  `fb15d5e114151` (the revert that moved `gen1_2/` back to `pcie/`).
+  Later commits (`a1cbc81c1278d`, `b4f714ea8feba`, …) are refactors that
+  don't touch these lines. There are no follow-ups or Fixes: referencing
+  `cc014b0cb9b65`. It is standalone, not a series dependency.
+- **3.4** The author has a run of recent pcie fixes (TSO page leak,
+  ctxt-info UAF, txq_id validation). He is a core iwlwifi developer.
+- **3.5** No prerequisites. `dma_rmb()` and every touched symbol exist
+  in 7.3.6.
 
 ## Phase 4: Mailing list
-- **4.1 Record:** `b4 dig` found a single revision, v1 at 20261011-mhi-
-  next-v1-1-13a738637ff0@gmail.com. The only reply is the maintainer's
-  "Applied, thanks!" on the same day. No NAKs or concerns.
-- **4.2 Record:** sent to Manivannan, Cc mhi@lists.linux.dev and linux-
-  arm-msm.
-- **4.3 Record:** there is no external bug report. The problem described
-  is the author's own hardware.
-- **4.4 Record:** no related series.
-- **4.5 Record:** a lore search on "RM500Q" turned up no stable
-  discussion of this MHI entry. The earlier USB-side RM500Q IDs (option,
-  qmi_wwan) were routinely taken into the 4.14 through 6.1 stable trees.
+
+- **4.1** `b4 dig` matched the wrong patch: it keys on the Change-Id,
+  which this patch shares with 01/15. A `lei` search found:
+  - v1 08/15, 2026-09-24:
+    `<20260924133942.bb2e30eca4c0.I24dec…@changeid>`
+  - v2 08/15, 2026-09-26:
+    `<20260926201527.1bff8cebef69.I24dec…@changeid>`
+
+  The v1 and v2 bodies and diffs are identical. The only replies in the
+v2 thread are about 06/15 (UEFI TLV); 08/15 got no review comments,
+objections or NAKs in either thread.
+- **4.2** The series went through the iwlwifi maintainer's pull-request
+  process (iwlwifi-next).
+- **4.3** No external bug report. The report is the author's own Orin
+  observation.
+- **4.4** The rest of the 15-patch series is unrelated (SAR, UEFI, BAID,
+  refactors).
+- **4.5** No stable-list discussion found.
 
 ## Phase 5: Code semantics
-- **5.1 Record:** no functions are modified. The change is data only (an
-  ID table and an info struct).
-- **5.2–5.4 Record:** the table is consumed by the `mhi_pci_driver`
-  probe via PCI ID matching. The path is reached only when this exact
-  device is present.
-- **5.5 Record:** this follows the same pattern as the existing EM919x,
-  FN980 v1 and Foxconn subsystem-ID overrides placed ahead of the 0x0306
-  catch-all. `git grep 0x5002` finds no other use in `drivers/bus/mhi`
-  or `drivers/net/wwan`.
+
+- **5.1** Changed function: `iwl_pcie_rx_handle()`.
+- **5.2** Its only callers are `iwl_pcie_napi_poll()` and
+  `iwl_pcie_napi_poll_msix()` (`gen1_2/rx.c:1015`, `:1042`). This is the
+  hot RX path for every frame and every firmware notification.
+- **5.3** It calls `iwl_pcie_get_rxb()`, which reads `used_bd[i]` and
+  does the `global_table` lookup, and `iwl_pcie_rx_handle_rb()`, which
+  holds the `"frame on invalid queue"` WARN at `gen1_2/rx.c:1337`.
+- **5.4** Any arm64 system with an mq-RX Intel WiFi card hits this path
+  on normal traffic, with no special privileges needed.
+- **5.5** Not checked for the same bug elsewhere; the commit fixes the
+  one consumer.
 
 ## Phase 6: Local tree
-- **6.1 Record:** the tree is v7.3.6. The ID table, the catch-all and
-  `modem_quectel_em1xx_config` all exist here, so the device misbinds in
-  this tree today.
-- **6.2 Record:** it applies cleanly.
-- **6.3 Record:** no other fix for this device is present.
+
+- **6.1** The local tree is v7.3.6. The code is identical, but the file
+  lives at `drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c`,
+  because the folder move in `c8a00a6e89ffe` is in 7.3 and its mainline
+  revert is not.
+- **6.2** With only the path rewritten, `git apply --check` passes
+  cleanly. A cherry-pick with rename detection should also handle it.
+- **6.3** No equivalent fix is present.
 
 ## Phase 7: Subsystem
-- **7.1 Record:** MHI PCI modem driver. Peripheral: it matters to users
-  of 5G M.2 modems on routers and laptops.
-- **7.2 Record:** the subsystem is active, with ID additions landing
-  regularly.
+
+- **7.1** iwlwifi is IMPORTANT: one of the most common WiFi drivers.
+  This specific bug only affects arm64 and other weakly ordered
+  architectures.
+- **7.2** The subsystem is very active, but these lines have been
+  unchanged for years.
 
 ## Phase 8: Impact and risk
-- **8.1 Record:** affects only users of this module.
-- **8.2 Record:** triggered every time the device probes.
-- **8.3 Record:** the modem is non-functional for data on the in-tree
-  driver. That is a hardware-enablement problem, not a crash.
-- **8.4 Record:** high benefit for affected users at very low risk. The
-  change is 13 lines of data and only matches one subsystem ID.
+
+- **8.1** Affected: arm64 (and other weakly ordered) hosts with mq-RX
+  Intel WiFi (9000-series and later, AX210, BZ). Jetson Orin is a
+  confirmed case.
+- **8.2** Triggered by ordinary RX traffic, timing-dependent, and
+  recurring according to the author.
+- **8.3** Each hit gives a WARN, a forced NMI and a firmware restart,
+  which drops the connection. A stale RB could also be processed.
+  Severity: HIGH.
+- **8.4** Benefit is high for arm64 users. Risk is very low: one barrier
+  per poll, and no code change at all on x86.
 
 ## Phase 9: Synthesis
-- **9.1 Evidence:**
-  - For: device-ID/config exception class, tested on real hardware,
-    applied by the maintainer, clean apply, no dependencies.
-  - Against: no external reporter, and the device loses the EDL sysfs
-    trigger.
-  - Unresolved: whether other RM500Q variants (such as -GL) share
-    subsystem 17cb:5002. If they do, they would get the same MBIM
-    config, which is likely also correct for them.
-- **9.2 Stable rules checklist:**
-  1. Obviously correct and tested: PASS (data-only entry, tested on
-     hardware).
-  2. Fixes a real bug: PASS (the modem is unusable for data today).
-  3. Important issue: PASS under the device-ID/quirk exception, not a
-     crash.
-  4. Small and contained: PASS (+13 lines).
-  5. No new features or APIs: PASS (an ID entry for an existing driver).
-  6. Applies to the local tree: PASS.
-- **9.3 Record:** exception category: new device ID / device-specific
-  config for an existing driver.
+
+**For backporting:**
+- It fixes a real ordering bug that causes firmware restarts, observed
+  on real hardware.
+- It is a 2-line fix, obviously correct, and the standard pattern.
+- It was verified on Orin by the author.
+- It has no dependencies and applies cleanly once the path is changed.
+
+**Against:**
+- Only weakly ordered architectures are affected.
+- There was no formal review reply on the list.
+
+**Rules checklist:**
+
+| Rule | Result |
+|---|---|
+| Obviously correct and tested | PASS |
+| Fixes a real bug | PASS |
+| Important issue (firmware restart, possible stale-RB processing) |
+PASS |
+| Small and contained | PASS |
+| No new feature or API | PASS |
+| Applies to this tree (path change only) | PASS |
+
+No exception category applies. It is a plain bug fix.
 
 ## Verification
-- [Phase 1] Read the upstream commit f6985f512f82 (`git show`): tags and
-  body are as listed above.
-- [Phase 2] Read the local `pci_generic.c`:
-  - The generic `mhi_qcom_sdx55_info` has `.fw`, `.edl` and
-    `edl_trigger` and uses `modem_qcom_v1_mhiv_config`.
-  - `modem_quectel_em1xx_config` has MBIM 12/13 and IP_HW0_MBIM 100/101.
-  - The catch-all `PCI_DEVICE(QCOM, 0x0306)` follows the subsystem-
-    specific entries.
-- [Phase 3] The `git log` of the file found the nearby commits.
-  presence.sh shows 710bf7329abf and 83c29a55b89e absent from 7.3, while
-  95601e9948b4, 5fe63c1bba57 and 0936a8780ec2 are present.
-- [Phase 3] `git show 710bf7329abf`: it only adds DUN to
-  `modem_qcom_v1_mhi_channels`, so it isn't a prerequisite.
-- [Phase 3] `git apply --check` on v7.3.6: both hunks succeed with
-  offsets.
-- [Phase 4] `b4 dig -a`: single v1. `b4 dig -m`: the thread is the patch
-  plus the maintainer's "Applied" reply, with no review comments.
-- [Phase 4] `lei` search on "RM500Q": only the older USB option/qmi_wwan
-  stable backports, no stable thread for this MHI entry.
-- [Phase 5] `git grep 0x5002` in `drivers/bus/mhi` and
-  `drivers/net/wwan`: no other matches.
-- [Phase 6] `git describe HEAD` gives v7.3.6.
-- UNVERIFIED: whether non-AE RM500Q variants or other vendors use
-  subsystem 17cb:5002.
-- UNVERIFIED: real-world reports beyond the author's.
+
+- [Phase 1] `git show cc014b0cb9b65`: message and tags as above;
+  committed 2026-10-14, first in `next-20261014`.
+- [Phase 2] Read `iwl_pcie_get_rxb()` and `iwl_get_closed_rb_stts()`
+  (`gen1_2/internal.h:195`): `cd[i]` is indexed by `rxq->read`, and the
+  `rb_stts` read is a plain `READ_ONCE`. Confirmed the "Invalid rxb"
+  WARN plus `iwl_force_nmi()` and the "frame on invalid queue" WARN at
+  `gen1_2/rx.c:1337`.
+- [Phase 2] `dma_rmb()` is `dmb(oshld)` on arm64 (`barrier.h:68`); the
+  generic version is `rmb()`.
+- [Phase 3] `git blame`: the logic comes from `ab697a9f1e73` and
+  `5eae443eb5e2b` (v4.6).
+- [Phase 3] `git log cc014b0cb9b65..origin/master` on `rx.c`: later
+  commits are refactors only, and nothing references this sha.
+- [Phase 4] `b4 dig -a` returned a series match on 01/15 (same Change-
+  Id). A `lei` search found v1 (09-24) and v2 (09-26) of 08/15 with
+  identical diffs, and no replies to 08/15 in either thread.
+- [Phase 5] `git grep`: the only callers are the two NAPI poll
+  functions.
+- [Phase 6] `git describe`: v7.3.6. The file is at `pcie/gen1_2/rx.c`,
+  with the same hunk context as upstream. `git apply --check` with the
+  path rewritten passed.
+- UNVERIFIED: whether the reordering also happens on other arm64 SoCs;
+  the only evidence is the commit's Orin report.
 
 **YES**
 
- drivers/bus/mhi/host/pci_generic.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-index eda00a2e242c4..2a0816dd85009 100644
---- a/drivers/bus/mhi/host/pci_generic.c
-+++ b/drivers/bus/mhi/host/pci_generic.c
-@@ -488,6 +488,16 @@ static const struct mhi_pci_dev_info mhi_quectel_rm5xx_info = {
- 	.sideband_wake = true,
- };
+diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c
+index 4631e11f2a964..e1f7c58251527 100644
+--- a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c
++++ b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/rx.c
+@@ -1519,6 +1519,11 @@ static int iwl_pcie_rx_handle(struct iwl_trans *trans, int queue, int budget)
+ 	r = iwl_get_closed_rb_stts(trans, rxq);
+ 	i = rxq->read;
  
-+static const struct mhi_pci_dev_info mhi_quectel_rm500q_info = {
-+	.name = "quectel-rm500q",
-+	.edl = "qcom/sdx55m/edl.mbn",
-+	.config = &modem_quectel_em1xx_config,
-+	.bar_num = MHI_PCI_DEFAULT_BAR_NUM,
-+	.dma_data_width = 32,
-+	.mru_default = 32768,
-+	.sideband_wake = true,
-+};
++	/* Order the read of the write pointer before any read of the
++	 * completion descriptors and of the RB contents it makes visible.
++	 */
++	dma_rmb();
 +
- static const struct mhi_channel_config mhi_foxconn_sdx55_channels[] = {
- 	MHI_CHANNEL_CONFIG_UL(0, "LOOPBACK", 32, 0),
- 	MHI_CHANNEL_CONFIG_DL(1, "LOOPBACK", 32, 0),
-@@ -976,6 +986,9 @@ static const struct pci_device_id mhi_pci_id_table[] = {
- 	/* Telit FN980 hardware revision v1 */
- 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0306, 0x1C5D, 0x2000),
- 		.driver_data = (kernel_ulong_t) &mhi_telit_fn980_hw_v1_info },
-+	/* Quectel RM500Q-AE (sdx55), uses the same vid:pid as qcom-sdx55m */
-+	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x0306, PCI_VENDOR_ID_QCOM, 0x5002),
-+		.driver_data = (kernel_ulong_t) &mhi_quectel_rm500q_info },
- 	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x0306),
- 		.driver_data = (kernel_ulong_t) &mhi_qcom_sdx55_info },
- 	/* Telit FN990 */
+ 	/* W/A 9000 device step A0 wrap-around bug */
+ 	r &= (rxq->queue_size - 1);
+ 
 -- 
 2.53.0
 
