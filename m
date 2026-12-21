@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874491;
-	b=1ORFcrDeMg2KCwuyj139eNJOKJc+y8w3+2sgahn++RtDp7tlFg73P40hqZwHRltGFVR1
-	 uTHZH1ntZoEc7eD6lpMok9v0jGcURTUN4ksA1+FSsAfIe2K+jpE3i5pIghDrw9AwJfwU6
-	 nsA60c3BwBT5WhH6ejeRRh941HD5EimJl2IIpJku5PqLSt029p7x9TaZAxCZHk56TsO17
-	 mo8cvJiyHgFnyWhk8bUcte+edE/4EFq1Ngcpeoosiv5vLNcdxTnNOdlyqhAq3wnKUekyE
-	 zIZW3DJm4xxDNXhilEzU+Jy0mUTfRHmZxkvVMO8ayvuydvVA/Y2HRUer0fVClWXsTqg==
+	t=1797874487;
+	b=YSsH17GQ9YB/ayz21bgM1YfqD4eUHEmwUDdihOwYJy2DnSpvUxVh5eYTq8/zEm6u3SsZ
+	 AtxK8bRojJ5Mixgckyx7lPKjO2XYNkNs25ei7UfzMj9zpPZbZViE8pre7sR9hu1cBmhyO
+	 XKyuP2Chf3tuQ7OKmGh1XFZOt8DS5xcsJgu3OdXZj5VWhdek0u1jbzsauXLPzm4nbyzlT
+	 Z+F+gGGaSBupCkfFOxnUloBu09s1ucgiMn4dotRblYQf1nGxKH81IGSJYTUMIpEsVu+h1
+	 vdjDpzgO6WBX8CRMg24be4NK+reGojYX1rUV+GWbw2Ow0Q8ScY5x/jMMUCfQTd1xbcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874487;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=8zCwGlPMiAaTXUCwtt5DUDDFepFKmcXeT6CoqTN+uTU=;
-	b=4cdcFJbw6Pg4cVVc9tvB59aPpVRpzHfoU5c6hYzhJgWlQ1HE3rjGgSbhrRlaz5f3efcu
-	 d1B3gTpG/tBvAWZEKuou2MG8cw2LmC9k9J0FdhBpoLTenOcXajO+uRabuoA/nqpKmkz7W
-	 qTnC2Ux122nBdPI4z1N7MPgAPUJYYHQXXSnU0kNNpuepQly1gx0BrxChIfuZOXvFj0opz
-	 Zw1o2alwofOFSnwW8bnms5huo5wfAFGTG7BoTj1MlrycM0K6EfE6BSPA52TAcdcCuW2wm
-	 7+iSee+IGaz0GM/eAseeS75cN3O8QoW2B9ddt7myjsmFV/wa3uNCbfZQkI48jRA30Cg==
+	bh=kg/q0ebwENGT8Q5mHeZoHt+wMP6cGW1pPx321ZOWXjU=;
+	b=Zq4QcqNB1hYHVVmqw4sbpiz5P2IeeukmxccWXhsdcmUxTnh+1ry3U3xhHqQ/vI40T9Gu
+	 TvY6zuESg02OSTa49uWJrRfRU6zcxm1Qhse2T1P2/cISpiFJ6jICPGEZeRVntL+FfizVg
+	 nXbg1/xpkjsrEjeZP/LtyFa1uPGNMlA44mtjsTctDenZl9N97lmS4Ib5N9xgtJXAjPJz+
+	 ACt8/JX7k3cCN7fQxrFKLqkjQwDtuDzv38vIbtordvL9F9yMKRslpSosh1nN01aCBzkL1
+	 Uc0gK4R97fvTVDrnhBD+Mk9XNgK1/0U59Br8rHKtFOgnf3dyn2C9K/gI/iBXGyfOFcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6LfUWai;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIwnJAV2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E923606F643;
-	Mon, 21 Dec 2026 17:34:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1344D606F3B4;
+	Mon, 21 Dec 2026 17:34:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6LfUWai
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 249CB1F000DE;
-	Mon, 21 Dec 2026 17:34:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIwnJAV2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9A21F000DA;
+	Mon, 21 Dec 2026 17:34:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874490;
-	bh=8zCwGlPMiAaTXUCwtt5DUDDFepFKmcXeT6CoqTN+uTU=;
+	s=k20260515; t=1797874486;
+	bh=kg/q0ebwENGT8Q5mHeZoHt+wMP6cGW1pPx321ZOWXjU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I6LfUWaiC5CZbgw/ZKg5jpfejoz7u/Sw/VX0cDVYoRfvEZeAymwnYH9pvvskmse1l
-	 c8FtPAaDC5pUmiHlwIODqzusJWDU6QixyD+ET9cS6t392ieDwa2TMWdjuHIH4xlV8w
-	 VE/t+RmpnRFgCC3o36VfB1DFFAFeX7IW0UudDRMsV+Lsj6vRTW3pQ+4nnxLKsk/305
-	 7Lq46ebiWhQwbd/HibjEiwJgCo/ykYf02ygFP7hBDfDbHqoNPz15psToCHHDDWN+ve
-	 Lh2ojVI3uZ4z8gdfptN0hVweWZGVFRp5RfUFpTHzTYtfJKQT647X3bX/HYJNAIsX+w
-	 Ki00rwyosGSaQ==
+	b=eIwnJAV2gLRq4mdZYg+OPTW6/xNHY6erQaLA6QA8ZHp2G2N91M7RNji78Cu/kPEEa
+	 OIWikshu1l/vVnKmL/N6ab+d0VQI9RT1ZLZvm1uq+HUP+KoZvndY0vRwCU+3j3soR8
+	 xqMrFOAmNRpAXze7P5s4Mr9hVeU2db87yV9uS3x563culu0pXCbTdIvpGMw6vLHtZY
+	 VCZ/5NiC6PrutYvPbW++kKDtd2TizMFVllQHj3iP6d3L2Jp9dpzy2RWR5p46cYBDUs
+	 vJge+IZAsK8FmLI/ft2//ImrxdwjyJmVBeASXZJUgS8j7k8zhdXdhxoO9P0D/cb5k5
+	 KojaXjku8cbRw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ben Horgan <ben.horgan@arm.com>,
-	Gavin Shan <gshan@redhat.com>,
-	James Morse <james.morse@arm.com>,
+Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] arm_mpam: Move MPAMF_ECR write helpers to allow reuse
-Date: Mon, 21 Dec 2026 12:00:12 -0500
-Message-ID: <20261221171316.1184659-697-sashal@kernel.org>
+	corbet@lwn.net,
+	viro@zeniv.linux.org.uk,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] fs: Remove references to mark_buffer_dirty_inode()
+Date: Mon, 21 Dec 2026 12:00:09 -0500
+Message-ID: <20261221171316.1184659-694-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,220 +73,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ben Horgan <ben.horgan@arm.com>
+From: "Matthew Wilcox (Oracle)" <willy@infradead.org>
 
-[ Upstream commit 63b3495c3d663eab2316e926583e2248679801b1 ]
+[ Upstream commit 3732e5a9875f04aba06fd735eb5dcffea4de7947 ]
 
-In preparation for calling mpam_enable_msc_ecr() from the CPU hotplug
-handlers move it higher in the file. Move mpam_disable_msc_ecr() too to
-keep them together.
+Complete the removal of mark_buffer_dirty_inode() by changing all
+references to it in the documentation to refer to mmb_mark_buffer_dirty()
+instead.
 
-Signed-off-by: Ben Horgan <ben.horgan@arm.com>
-Tested-by: Gavin Shan <gshan@redhat.com>
-Reviewed-by: Gavin Shan <gshan@redhat.com>
-Reviewed-by: James Morse <james.morse@arm.com>
-Signed-off-by: James Morse <james.morse@arm.com>
+Signed-off-by: Matthew Wilcox (Oracle) <willy@infradead.org>
+Link: https://patch.msgid.link/20260828205429.3678204-3-willy@infradead.org
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: arm_mpam: Move MPAMF_ECR write helpers to allow reuse
-(upstream 63b3495c3d663)
+Backport `3732e5a9875f` to the checked-out **Linux v7.3.6** tree under
+the documentation-fix exception. The porting guide and three comments
+still direct readers to a removed helper. Its replacement exists in this
+tree and performs the operation the comments describe. The upstream
+commit applies with standard Git context, and the patched `fs/buffer.c`
+produces byte-identical comment-stripped preprocessor output.
 
-**Tree:** `git describe HEAD` = v7.3.6.
+## Phase 1 — Commit message
 
-**Verdict: YES**, but only as a build prerequisite for the next patch in
-the series, 9ced048825c79 ("arm_mpam: Restore the error interrupt enable
-from mpam_cpu_online()"). The two must be queued together. On its own
-this commit is pure code motion with nothing to fix.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `fs` is the subsystem. The verb is **Remove**. The
+intent is to replace references to `mark_buffer_dirty_inode()` with
+`mmb_mark_buffer_dirty()`. |
+| 1.2 Tags | `Signed-off-by: Matthew Wilcox (Oracle)
+<willy@infradead.org>` · `Reviewed-by: Jan Kara <jack@suse.cz>` ·
+`Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`. The
+`Link:` points to the [original submission](https://patch.msgid.link/202
+60828205429.3678204-3-willy@infradead.org). There are no other trailers.
+|
+| 1.3 Body | The author identifies obsolete documentation left behind
+after the helper’s removal. The symptom is a reader finding a function
+name that the kernel no longer provides. The message gives no affected
+version, runtime failure, or reproducer. |
+| 1.4 Hidden fix | The stated purpose accounts for every edit. The two
+comments that mention a race already accompany memory barriers. The
+patch corrects the name in those comments. |
 
-### Phase 1: Commit message
-- **1.1 Subject:** `arm_mpam:`, verb "Move", relocates the ECR helpers
-  "to allow reuse".
-- **1.2 Tags:** Author Ben Horgan (Arm). Tested-by and Reviewed-by Gavin
-  Shan (Red Hat). Reviewed-by and SoB James Morse, the MPAM maintainer.
-  No Fixes:, Reported-by or Cc: stable.
-- **1.3 Body:** "In preparation for calling mpam_enable_msc_ecr() from
-  the CPU hotplug handlers." It states openly that it is a preparation
-  commit.
-- **1.4 Hidden fix?** No. It is pure code motion, and the bug fix is in
-  the follow-up patch.
+## Phase 2 — Diff analysis
 
-### Phase 2: Diff
-- **2.1** One file, `drivers/resctrl/mpam_devices.c`, +19/−19. The
-  helpers `mpam_enable_msc_ecr()` and `mpam_disable_msc_ecr()` move from
-  after `mpam_errcode_names[]` to just after `mpam_reprogram_msc()`,
-  ahead of `mpam_cpu_online()`.
-- **2.2/2.3** The function bodies are byte-identical, so runtime
-  behaviour does not change. Bug category: none in this commit.
-- **2.4** Obviously correct, with zero runtime risk.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `Documentation/filesystems/porting.rst` changes +1/−1.
+`fs/buffer.c` changes +4/−4. All five replacement lines are prose.
+`mmb_sync()` is the only function whose documentation or body comments
+are edited. |
+| 2.2 Hunks | The porting guide names the current dirtying helper. The
+`mmb_sync()` kernel-doc names the same helper and changes “not NULL” to
+“set.” The two loop comments, one in each stage of `mmb_sync()`, name
+the helper whose lockless check explains the adjacent `smp_mb()`. |
+| 2.3 Mechanism | The defect is an obsolete API reference. The current
+helper calls `mark_buffer_dirty(bh)` and enters its list-update block
+under `if (!bh->b_mmb)`, which supports the revised wording. [Helper
+implementation](/home/sasha/linux-cve/fs/buffer.c:621) |
+| 2.4 Quality | The edit is narrow and mechanically verifiable. In a
+patched copy, `kernel-doc -Werror` rendered the corrected `mmb_sync()`
+description, and the comment-stripped C output matched the original byte
+for byte. |
 
-### Phase 3: Git history
-- **3.1/3.2** The helpers came from 49aa621c4dca ("arm_mpam: Register
-  and enable IRQs"), which is in this tree.
-- **3.3** This is patch 01/12 of "[PATCH v2 00/12] arm_mpam: minor fixes
-  at v7.2". The cover letter says it is "still relevant at v7.3". Most
-  of the series is already in 7.3.6: patches 03, 04, 05, 06, 07, 10 and
-  11 (as 72b31a86cc71b, 2675fc0513ddf, 9b2c71d3e52a2, 57eade54bd7c3,
-  c0102add30d41, 00b076a8835c8, 2016ab829baac). Patches 01 and 02 are
-  missing.
-- **3.5** The follow-up 9ced048825c79 (patch 02) carries `Fixes:
-  49aa621c4dca` and is in this tree's range, but it is absent here. It
-  adds a call to `mpam_enable_msc_ecr()` inside `mpam_cpu_online()` at
-  line 1867. In this tree the helper is defined later, at line 2486,
-  with no forward declaration (checked with git grep). The follow-up
-  therefore applies textually on its own (`git apply --check` succeeds)
-  but would not compile. This commit is exactly what makes it compile.
+## Phase 3 — Git history
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found the submission at
-  https://patch.msgid.link/20260917145617.2202986-2-ben.horgan@arm.com
-  (v2). The applied version is the latest.
-- **4.2** Gavin Shan and James Morse gave R-b on 01 and 02. Shaopeng Tan
-  (Fujitsu) gave R-b and Tested-by on the whole series, run on NVIDIA
-  Grace.
-- **4.3–4.5** The thread has no NAKs and no stable discussion. Neither
-  commit is in `~/stable-queue` queue-7.3 or queue-7.4.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | Blame traces the guide line to the ReST
+conversion `25b532cec59e` and the three old helper mentions in
+`fs/buffer.c` to `8fed8176312b`. The references became obsolete when
+`cb6d109b9ccc` removed the compatibility wrapper. That removal first
+appears in the v7.1 release cycle and is an ancestor of local `HEAD`. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer is present. Inspection of
+the removal commit independently established when the text became stale.
+|
+| 3.3 Related history | `a8c8122a3dac` introduced the new helper and
+kept the old name as a wrapper. `cb6d109b9ccc` subsequently deleted that
+wrapper. The candidate follows `c7ea7fb6095b`, a separate comment edit
+about `unmap_buffer()`. |
+| 3.4 Author | Matthew Wilcox is a listed page-cache maintainer and a
+regular contributor to `fs/buffer.c`. Jan Kara, who reviewed this patch,
+authored both the replacement-helper and wrapper-removal commits. |
+| 3.5 Prerequisites | Both API commits are ancestors of local `HEAD`.
+The candidate applies independently of the other patches in its
+submission. |
 
-### Phase 5: Code semantics
-- **5.1–5.3** The helpers write MPAMF_ECR (INTEN or 0), either via
-  `mpam_touch_msc()` or directly from `mpam_disable()` and the IRQ path.
-- **5.4** The follow-up's bug: when every CPU attached to an MSC goes
-  offline (CPU hotplug or PSCI_CPU_OFF), the MSC can lose power and
-  MPAMF_ECR.INTEN comes back UNKNOWN. When a CPU comes back online,
-  `mpam_cpu_online()` reprograms the configuration but does not restore
-  INTEN. MPAM error interrupts can then stay silently disabled, so the
-  driver never detects hardware errors or tears itself down. Platforms
-  that power down MSCs are affected, which includes Grace-class arm64
-  servers.
-- **5.5** Not applicable.
+## Phase 4 — Mailing-list research
 
-### Phase 6: This tree
-- **6.1** The code being moved exists here (lines 2486/2496).
-- **6.2** The patch applies cleanly at offset +40.
-- **6.3** Neither 63b3495c3d663 nor 9ced048825c79 is present.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
+patch **2/6**. Its revision search returned v1. Jan Kara confirmed that
+he had missed the references and supplied his review. The retrieved
+discussion contains no objection or stable nomination for this patch.
+[Review reply](https://lore.kernel.org/linux-fsdevel/t3egtfesi7rqgdpzbd5
+kgxqoyigf7fied7hwa2nkysuqcso35r@s6bqasavpnrg/) |
+| 4.2 Recipients | `b4 dig -w` identified Wilcox, Kara, Christian
+Brauner, and `linux-fsdevel`. The local `MAINTAINERS` lists Brauner as a
+VFS maintainer and Kara as a VFS reviewer. |
+| 4.3 Bug report | The commit link leads to the patch submission.
+Neither the submission nor its review identifies a separate bug report
+or an affected-user count. |
+| 4.4 Series | The cover letter describes buffer-head documentation
+updates. Patch 1 removes an `unmap_buffer()` reference, and patch 4 adds
+kernel-doc for `mmb_mark_buffer_dirty()` itself. Neither is needed for
+patch 2. [Series cover letter](https://lore.kernel.org/linux-
+fsdevel/20260828205429.3678204-1-willy@infradead.org/) |
+| 4.5 Stable discussion | Stable-archive searches for the exact subject
+and for both helper names in the review period returned no matches. A
+control query for the local release returned messages from the same
+archive. |
 
-### Phase 7: Subsystem
-- **7.1** arm64 MPAM resctrl driver: peripheral, platform-specific.
-- **7.2** Very active; much of the same series already reached 7.3.y.
+## Phase 5 — Code semantics
 
-### Phase 8: Impact and risk
-- **8.1** Affects arm64 systems with MPAM.
-- **8.2** Triggered by CPU hotplug or suspend that powers down an MSC.
-- **8.3** For the follow-up's bug: error interrupts are lost and
-  hardware errors go undetected. Severity is MEDIUM.
-- **8.4** This commit adds essentially no risk because it is code motion
-  only. Its benefit is that the Fixes:-tagged follow-up can be
-  backported at all.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `mmb_sync()` contains the edited comments.
+`mmb_mark_buffer_dirty()` is the helper they describe. No function
+definition or executable statement changes. |
+| 5.2 Callers | BFS, ext2, ext4, FAT, Minix, and UDF call `mmb_sync()`
+from inode metadata sync and eviction paths. FAT also calls it from
+`fat_file_fsync()` and `fat_cont_expand()`. |
+| 5.3 Callees | `mmb_sync()` manipulates the metadata-buffer list under
+`mmb->lock`, issues writes with `write_dirty_buffer()`, and waits with
+`wait_on_buffer()`. The corrected comments identify the dirtying helper
+that checks `bh->b_mmb`. [Sync implementation](/home/sasha/linux-
+cve/fs/buffer.c:528) |
+| 5.4 Reachability | A verified path is `fsync()` → `do_fsync()` →
+`vfs_fsync()` → `vfs_fsync_range()` → FAT’s `fat_file_fsync()` →
+`mmb_sync()`. The documentation defect has no runtime trigger on this
+path. [VFS dispatch](/home/sasha/linux-cve/fs/sync.c:178) · [FAT
+callback](/home/sasha/linux-cve/fs/fat/file.c:187) |
+| 5.5 Similar references | The overview in `fs/buffer.c` already uses
+the current name. `fs/affs/Changes` mentions the old name in a
+historical entry. One separate defect remains in the porting paragraph:
+it also names the removed `invalidate_inode_buffers()` wrapper. The
+local ext2 eviction path uses `mmb_invalidate()`. [Porting
+paragraph](/home/sasha/linux-
+cve/Documentation/filesystems/porting.rst:351) · [ext2
+eviction](/home/sasha/linux-cve/fs/ext2/inode.c:97) |
 
-### Phase 9: Synthesis
-- **For:**
-  - It is a required build prerequisite of 9ced048825c79, a
-    Fixes:-tagged fix whose target is in this tree.
-  - Zero runtime change.
-  - Applies cleanly.
-  - Reviewed by the maintainer.
-  - The rest of the series is already in 7.3.6.
-- **Against:** It has no value alone.
-- **Stable rules:**
+## Phase 6 — Local applicability
 
-  | Rule | Result |
-  |---|---|
-  | 1. Correct | PASS |
-  | 2. Fixes a real bug | PASS, via the dependent fix |
-  | 3. Important issue | PASS, medium severity, via the dependent fix |
-  | 4. Small | PASS |
-  | 5. No new features | PASS |
-  | 6. Applies | PASS |
+| Step | Record: |
+|---|---|
+| 6.1 Local defect | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. All four targeted references are present. The local
+header declares `mmb_mark_buffer_dirty()`, and the compatibility wrapper
+has been removed. [Local declaration](/home/sasha/linux-
+cve/include/linux/buffer_head.h:212) |
+| 6.2 Application | The upstream commit’s standard diff passes `git
+apply --check` with a two-line offset in `fs/buffer.c`. The **20-line-
+context diff in the question** fails verbatim because it includes an
+unrelated I/O-error check that differs locally. Applying the standard
+diff to copies of the two `HEAD` files succeeded without rework. |
+| 6.3 Equivalent fix | A path-limited subject search found no equivalent
+correction in local history. Direct inspection confirms that each of the
+four old references still needs the edit. |
 
-- **Exception category:** none; this is a prerequisite (Stable-dep-of)
-  for 9ced048825c79.
+## Phase 7 — Subsystem
 
-### Verification
-- [Phase 1] Tags read from `git show 63b3495c3d663`.
-- [Phase 2] Diff checked: helper bodies are identical, only their
-  position changes.
-- [Phase 3] `git merge-base --is-ancestor`: 49aa621c4dca is in the tree;
-  63b3495c3d663 and 9ced048825c79 are absent.
-- [Phase 3] `git log origin/master -- drivers/resctrl/mpam_devices.c`
-  shows the candidate immediately followed by 9ced048825c79. Both are in
-  v7.4-rc1.
-- [Phase 3] `git grep` found no forward declaration of the helpers.
-- [Phase 3] `git apply --check` on the follow-up alone succeeds; the
-  definition order in the source shows it would fail to compile without
-  this commit.
-- [Phase 4] `b4 dig -c` / `-m`: read the v2 thread (cover letter plus
-  replies to 01 and 02). R-b from Gavin Shan and James Morse; Tested-by
-  from Shaopeng Tan on NVIDIA Grace; no NAKs.
-- [Phase 4] grep of `~/stable-queue` queue-7.3/queue-7.4 for both SHAs:
-  not queued.
-- [Phase 6] `git apply --check` of the candidate on v7.3.6: clean,
-  offset 40.
-- [Phase 8] Failure scenario taken from 9ced048825c79's commit message
-  and James Morse's review. Not reproduced on hardware (UNVERIFIED).
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **CORE** filesystem infrastructure. The edited
+material serves filesystem developers reading porting guidance or
+maintaining buffer-head synchronization. |
+| 7.2 Activity | The most recent 20 `fs/` commits show active work.
+File-specific history includes buffer I/O and sync changes, which
+explains why broad surrounding context can differ even though the edited
+lines match. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Filesystem developers and maintainers using the guide
+or comments to locate the metadata-buffer helper. |
+| 8.2 Trigger | A reader follows the obsolete name. No privilege, timing
+condition, or filesystem operation is required to encounter the
+documentation error. Its frequency is unverified. |
+| 8.3 Severity | **LOW.** The documented identifier is wrong. The diff
+and thread establish no crash, corruption, deadlock, or other
+operational failure. |
+| 8.4 Trade-off | The benefit is modest and concrete: readers can find
+the implementation, including the check described beside both memory
+barriers. Runtime regression risk is negligible given the identical
+comment-stripped C output. |
+
+## Phase 9 — Synthesis
+
+**9.1 Record:** The local mismatch, the reviewer’s confirmation, the
+clean standard-context application, and the focused documentation test
+support backporting. The limiting factors are low severity and the
+separately obsolete invalidation reference in the same paragraph. The
+number of readers affected is unknown.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The local declaration and
+implementation match the new text. A patched copy passed kernel-doc
+extraction and source comparison. |
+| Fixes a real defect affecting users | PASS | The developer-facing
+porting guide names a removed API. |
+| Fixes an important operational issue | FAIL | The verified impact is
+documentation accuracy, with low severity. |
+| Small and contained | PASS | Five lines replaced across two files,
+entirely in prose. |
+| No new feature or API | PASS | The replacement helper already exists
+in v7.3.6. |
+| Applies to the local tree | PASS | The upstream commit applies with
+standard context. |
+
+**9.3 Record:** This qualifies under the documentation-and-comment
+correction exception specified for this review. The local stable rules
+exclude trivial edits without user benefit. Correcting the identifier in
+mandatory porting guidance gives readers a concrete benefit. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
+
+**9.4 Record:** Backport the upstream commit to v7.3.6. Its
+documentation benefit is verified, and it requires no accompanying code
+change.
+
+## Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `git describe HEAD`, Makefile version
+fields, and commit metadata. A path-limited search on `origin/master`
+found `3732e5a9875f`; the older local `master` search returned no match.
+The matching project directory had no memory index. |
+| 2 | Inspected `git show --numstat` and every diff hunk. Counted one
+guide reference and three C-comment references. |
+| 3 | Ran line-limited blame, file- and author-limited logs, helper-name
+history searches, `git show` on the API changes, and ancestry checks.
+The wrapper removal is absent from v7.0, present at v7.1-rc1, and
+present at local `HEAD`. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes and
+read the retrieved thread. Direct web retrieval failed, and an initial
+archive-client configuration lookup failed. Subsequent archive POST
+queries returned no stable matches and passed positive controls for both
+the release and the original submission. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct
+inspection of the helper bodies, filesystem callers, VFS dispatch, and
+FAT operation table. Also checked the AFFS history entry and the
+adjacent invalidation guidance. |
+| 6 | Checked touched-file history, local symbols, standard and
+extended-context application, and actual application to temporary
+copies. All four targeted old names disappeared from the copies. The two
+repository files remained clean. |
+| 7 | Read the VFS and page-cache `MAINTAINERS` entries and the latest
+path-limited `fs/` and touched-file histories. |
+| 8 | Compared preprocessor output before and after application. All
+47,764 bytes matched. `scripts/kernel-doc -Werror` emitted the corrected
+helper name. A full kernel build and runtime test were not run. |
+| 9 | Compared the verified results with the checkout’s stable rules and
+the requested documentation exception. Reader frequency and affected-
+user counts were excluded from the decision. |
 
 **YES**
 
- drivers/resctrl/mpam_devices.c | 38 +++++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 19 deletions(-)
+ Documentation/filesystems/porting.rst | 2 +-
+ fs/buffer.c                           | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index aabbe2ad8f1af..31b97de0ebf21 100644
---- a/drivers/resctrl/mpam_devices.c
-+++ b/drivers/resctrl/mpam_devices.c
-@@ -1857,6 +1857,25 @@ static void mpam_reprogram_msc(struct mpam_msc *msc)
- 	mutex_unlock(&msc->cfg_lock);
- }
+diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
+index 60880eb0c49d1..de96b6745600b 100644
+--- a/Documentation/filesystems/porting.rst
++++ b/Documentation/filesystems/porting.rst
+@@ -348,7 +348,7 @@ simply of return 1.  Note that all actual eviction work is done by caller after
+ As before, clear_inode() must be called exactly once on each call of
+ ->evict_inode() (as it used to be for each call of ->delete_inode()).  Unlike
+ before, if you are using inode-associated metadata buffers (i.e.
+-mark_buffer_dirty_inode()), it's your responsibility to call
++mmb_mark_buffer_dirty()), it's your responsibility to call
+ invalidate_inode_buffers() before clear_inode().
  
-+static int mpam_enable_msc_ecr(void *_msc)
-+{
-+	struct mpam_msc *msc = _msc;
-+
-+	__mpam_write_reg(msc, MPAMF_ECR, MPAMF_ECR_INTEN);
-+
-+	return 0;
-+}
-+
-+/* This can run in mpam_disable(), and the interrupt handler on the same CPU */
-+static int mpam_disable_msc_ecr(void *_msc)
-+{
-+	struct mpam_msc *msc = _msc;
-+
-+	__mpam_write_reg(msc, MPAMF_ECR, 0);
-+
-+	return 0;
-+}
-+
- static void _enable_percpu_irq(void *_irq)
- {
- 	int *irq = _irq;
-@@ -2483,25 +2502,6 @@ static char *mpam_errcode_names[16] = {
- 	[12 ... 15] = "Reserved"
- };
- 
--static int mpam_enable_msc_ecr(void *_msc)
--{
--	struct mpam_msc *msc = _msc;
--
--	__mpam_write_reg(msc, MPAMF_ECR, MPAMF_ECR_INTEN);
--
--	return 0;
--}
--
--/* This can run in mpam_disable(), and the interrupt handler on the same CPU */
--static int mpam_disable_msc_ecr(void *_msc)
--{
--	struct mpam_msc *msc = _msc;
--
--	__mpam_write_reg(msc, MPAMF_ECR, 0);
--
--	return 0;
--}
--
- static irqreturn_t __mpam_irq_handler(int irq, struct mpam_msc *msc)
- {
- 	u64 reg;
+ NOTE: checking i_nlink in the beginning of ->write_inode() and bailing out
+diff --git a/fs/buffer.c b/fs/buffer.c
+index 3f430fb824500..71ef203efc92e 100644
+--- a/fs/buffer.c
++++ b/fs/buffer.c
+@@ -520,8 +520,8 @@ EXPORT_SYMBOL_GPL(mmb_has_buffers);
+  *
+  * Do this in two main stages: first we copy dirty buffers to a
+  * temporary inode list, queueing the writes as we go. Then we clean
+- * up, waiting for those writes to complete. mark_buffer_dirty_inode()
+- * doesn't touch b_assoc_buffers list if b_mmb is not NULL so we are sure the
++ * up, waiting for those writes to complete. mmb_mark_buffer_dirty()
++ * doesn't touch b_assoc_buffers list if b_mmb is set so we are sure the
+  * buffer stays on our list until IO completes (at which point it can be
+  * reaped).
+  */
+@@ -542,7 +542,7 @@ int mmb_sync(struct mapping_metadata_bhs *mmb)
+ 		bh = BH_ENTRY(mmb->list.next);
+ 		WARN_ON_ONCE(bh->b_mmb != mmb);
+ 		__remove_assoc_queue(mmb, bh);
+-		/* Avoid race with mark_buffer_dirty_inode() which does
++		/* Avoid race with mmb_mark_buffer_dirty() which does
+ 		 * a lockless check and we rely on seeing the dirty bit */
+ 		smp_mb();
+ 		if (buffer_dirty(bh) || buffer_locked(bh)) {
+@@ -580,7 +580,7 @@ int mmb_sync(struct mapping_metadata_bhs *mmb)
+ 		bh = BH_ENTRY(tmp.prev);
+ 		get_bh(bh);
+ 		__remove_assoc_queue(mmb, bh);
+-		/* Avoid race with mark_buffer_dirty_inode() which does
++		/* Avoid race with mmb_mark_buffer_dirty() which does
+ 		 * a lockless check and we rely on seeing the dirty bit */
+ 		smp_mb();
+ 		if (buffer_dirty(bh)) {
 -- 
 2.53.0
 
