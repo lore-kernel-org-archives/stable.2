@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873286;
-	b=upfGYjeeyuiV5MRt/vfSCRI1OnXc2922eFV82TSVZYfFyjqfZ89E/fg/mCZS9yBWZdZI
-	 sDn5aTsqToIPjjq5J9UhucovfYsAbdLROiawLfFl3SxT2UHX+HdF85yfkiFuS/1D7iLTP
-	 F9+kQ4WFOVLBGERaBDP+p6QPI37UdSqmF3lr0RN7eB+/04wyK4rtXgvXE4Ra0m+B6Va/J
-	 8do3EZSaVXlJ6pueX2rih7mHKfk8MNmcMjurf2LVEiE63KithpcHupXhpP2BXNvJTdUKr
-	 3jFtru/NHyusxMJLWtnPqs9KJKLVegNPAhZySFXFlCPTXGSMOPy35Q5uqaNLLMr9GzQ==
+	t=1797873290;
+	b=aqpMOrDJeqK3SvBVAq255fAvzX/4W0g+M4bk8g8VrvxXp8xIroi4iGBS6yrDAWLxq7iL
+	 xebgbzveCCuV5JZZwTR9vGg3ZZFl9bcdm9dmkd9UaQjLrB1RcRLMr7CV8ejzZXfVEs5tb
+	 PWTX2Z8UrtxLHaJzi7e+ONn5WOtqHNaJWB7Pjy5hv10TeHBjN65zdiWCZuV6gaaajWt9m
+	 yzIotErh614vTVMy6uZvDKy2cRwRZSI3ZTtbmJRaTKe2qq3jBKiSP+dr7jU8CtE92Bs5e
+	 xfhLyPZ2JOAI9/vOCRqL45DrlBYJ71uKEKsQtZeZYFsMKOwcN9SiuStCC9gxxkIkH0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873290;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
-	b=FPN1klLndcsT9I16YX41BZ5NHrLWpCeoLTEEQmuCI4+ApkLzeWEodU5NnAwEYgDV/Rem
-	 x1bC+aI+9MgTkm6Eq5i108lRAc5LQPnHllVeTzL1/HBT1myXzQ0/Uyt+Y24JFWbTERFRn
-	 YufcI2EqZZ/Lx89NoYbhXjEWIjjG0g69X483m28SJy+bOI0hFsi5WGkCc5IyUWKMr+1kE
-	 nfFeSivbCIMcCgaNRcVKa7KJqapMUazFjVz3wU8YU0CrwPdAAh+BXxAAKSa1b8fXCAZKZ
-	 UHtA3+agC479v2jsQqy0HEtXgay+U3IeUOzgq5iz+PPVNlyq6rhX3U5GiQ0LhM15YzQ==
+	bh=qP15DTsqZDWdh7ciMjXuWoD7eSfZSejT9Tu4IuEMBWQ=;
+	b=d9ZHobSPBaLcSSgWxyVeRZ8vMbLfBSb4OOnSWZ9jxNmFAR2VSP237Og6BdKhk62gUt3m
+	 j1k/LIcpppIMzAqt/wu1pmxaiEKQxT2AZJYxbxsm3RXMTqWYd13wu9T/c6SgC4ztBi3H4
+	 PmE978Ge/pS0w5qt2iVKCh/GkKRz1BTO89s5WIHq2BNzIOMpi/LgRztSsfDZ0G0ZHK+eq
+	 JMnAfPDEBuEfqAmSaT08bR7quoiN+kgAsurORo7BGQisJCDNBxFAg32t7xJ1tRbtrKIvW
+	 kDIB0UHg9wYWdpp8/afd/xG5FKyc4t3aLgrGRzAhAvNm+KL5LchrTSSThorEo4DMtQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKmnu0Gf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983B8606F65F;
-	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7660460A2628;
+	Mon, 21 Dec 2026 17:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E921F000E7;
-	Mon, 21 Dec 2026 17:14:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKmnu0Gf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34BFD1F000DA;
+	Mon, 21 Dec 2026 17:14:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873286;
-	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
+	s=k20260515; t=1797873290;
+	bh=qP15DTsqZDWdh7ciMjXuWoD7eSfZSejT9Tu4IuEMBWQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T2wB3sAzFWbTYCh/dsOeZaxBETBxXjTN9uXAad/8NgM04nb70OeOh/z+ofARgIim0
-	 UwL6G0ZctrTMMlw2iYN5a7vRYWavizlpGkBL0lwmjLEpXH/zhBVKp2vSH9GkQa7v2U
-	 nJfLVZd25m0o1gTlnQf1j5D6zdPG2al0YA8PUyWjyt7GA4tyrmg+3RILqvkXamf0sr
-	 qTr6AkfDHJmRqDOFeTkAyV7tkI2jJ0S0jwMcQDZRQoTZxd44virAuln6uc0/+snREB
-	 S2Sa7LWVN7kTjkSTSNjHnsxBelPKI1gVTSnyaakB1D34rWea5VQtf9oBYbK45yW/0D
-	 RIXCiDIarLUyw==
+	b=WKmnu0GfnokHsQmKoYQsNIM84PfBdd9kKZFpPAw8jbdH+0ouFYMMjDB6BibnIBQJa
+	 2QL/hgpAd8DDyQQhgD9VktN62zFYbsMeDY4Dmhd/Hw+MFZUGIY8gNuXsSbPw1w59PW
+	 SvETSl2k/VVHac1uxPeNe5m6XmG9ZaoOrsKxyk79Q/ZSA1kIV8KYJIIqviPJd0/n92
+	 O3PhrzzadzYRMIUqGq4JcBsDnGYBsMFiNn6GBiEf3yO2DDxUToBOsyVINcX0JYp6mL
+	 JcG/Ud/3VapXtJ65neMWQDIZIXICQiHioSJNDtIGAN5nL+DQkVmF8jo9oBnpAkpzqe
+	 V4SWnr/YPj0XQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Thierry Reding <treding@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
-	Xiubo.Lee@gmail.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	shawnguo@kernel.org,
-	alsa-devel@alsa-project.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
+	devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: imx-pcm-rpmsg: Flush pending work in hw_free
-Date: Mon, 21 Dec 2026 11:49:23 -0500
-Message-ID: <20261221171316.1184659-48-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] arm64: tegra: Fix up cooling map names on Tegra186
+Date: Mon, 21 Dec 2026 11:49:25 -0500
+Message-ID: <20261221171316.1184659-50-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,353 +73,314 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Thierry Reding <treding@nvidia.com>
 
-[ Upstream commit bbe41586cdfa9aeb95d24b5682ce3a0f528e9648 ]
+[ Upstream commit f8f8ded3b8dc1328c41cca139fe8d0ddf965178d ]
 
-imx_rpmsg_terminate_all() queues the TERMINATE message to the workqueue
-and returns, while the DAI hw_free() synchronously gates the audio
-clock. The two can then run concurrently, and this concurrent access to
-the shared audio clock path can cause a stop failure or even hang the
-system.
+Cooling map nodes should be prefixed with map-, so make the necessary
+adjustments on Tegra186.
 
-Flush the workqueue in a new component hw_free(), which runs before the
-DAI hw_free(), so TERMINATE is fully handled before the clock is gated.
-CLOSE stays the last message.
-
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-concurrent-v1-1-c1fb8c33f4db@nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bbe41586cdfa` to the checked-out Linux v7.3.6 tree with one
-adjustment: add the component `.hw_free` flush and retain the existing
-flush in `.close`.** The first flush orders an already-queued TERMINATE
-before the DAI releases the audio master clock. The second covers work
-queued between hardware free and close. Both the upstream patch and this
-11-line adjustment compiled for arm64. Hardware behavior was not tested.
+I recommend backporting `f8f8ded3b8dc` to the checked-out **v7.3.6**
+tree. I compiled the Jetson TX2 NX board DTB before and after the
+change. The local thermal schema reported all four original cooling-map
+names in one diagnostic. The patched DTB passed the same check.
+Comparing the decompiled DTBs showed exactly four node renames, with
+identical trip phandles and fan states. The stable benefit is a
+verifiable device-tree correction. I found no evidence of a fan-control
+failure.
 
-## Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 | **ASoC, imx-pcm-rpmsg.** The verb is “Flush.” The intent is to
-finish pending RPMsg stop work before releasing the stream’s clock. |
-| 1.2 | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Reviewed-
-by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Shengjiu Wang
-<shengjiu.wang@gmail.com>` · `Signed-off-by: Mark Brown
-<broonie@kernel.org>` · `Link:` [original
-submission](https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-
-concurrent-v1-1-c1fb8c33f4db@nxp.com). These are all five trailers.
-There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
-Cc. |
-| 1.3 | The author describes an asynchronous TERMINATE overlapping
-synchronous clock gating. The reported possible symptoms are a failed
-stream stop and a system hang. The message gives no affected version,
-board, trace, reproduction, or failure frequency. |
-| 1.4 | This is an explicit synchronization fix. “Flush” changes which
-operation must finish before another can start. |
-
-## Phase 2 — Diff analysis
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `sound/soc/fsl/imx-pcm-rpmsg.c`, **+11/−3**. The patch
-adds `imx_rpmsg_pcm_hw_free()`, changes `imx_rpmsg_pcm_close()`, and
-updates the `imx_rpmsg_soc_component` callback table. |
-| 2.2 | Hunk 1 adds a hardware-free callback that retrieves
-`rpmsg_info`, flushes `rpmsg_wq`, and returns zero. Hunk 2 removes the
-flush immediately before TX_CLOSE or RX_CLOSE. Hunk 3 registers the new
-callback. The affected path is PCM teardown. |
-| 2.3 | **Ordering race.** STOP queues TX_TERMINATE or RX_TERMINATE and
-returns. The worker sends the command and waits for a reply or an error.
-In the local tree, the DAI can call `clk_disable_unprepare()` before
-that worker finishes. ASoC invokes component hardware free before DAI
-hardware free, so the new flush closes this window for queued TERMINATE
-work. [Driver stop path](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:421) · [ASoC callback order](/home/sasha/linux-
-cve/sound/soc/soc-pcm.c:1153) · [DAI clock release](/home/sasha/linux-
-cve/sound/soc/fsl/fsl_rpmsg.c:86) |
-| 2.4 | The new callback is small and uses a sleepable teardown path.
-Removing the close-time flush weakens a separate ordering guarantee. A
-flush covers work queued by the time it starts. The low-power audio
-timer can enqueue a notification later. Retaining the close flush
-preserves the existing wait for work already queued when close begins.
-[Workqueue semantics](/home/sasha/linux-cve/kernel/workqueue.c:4135) ·
-[Timer callback](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:200) · [Existing close path](/home/sasha/linux-
-cve/sound/soc/fsl/imx-pcm-rpmsg.c:275) |
+| 1.1 Subject | `arm64: tegra:` · “Fix up” · Correct the names of
+Tegra186 cooling-map nodes. |
+| 1.2 Tags | The sole trailer is `Signed-off-by: Thierry Reding
+<treding@nvidia.com>`. There are no reporter, tester, reviewer,
+acknowledgment, `Fixes`, `Link`, or stable trailers. |
+| 1.3 Body | The author says cooling-map nodes should use the `map-`
+prefix. The message gives no kernel version, runtime symptom, error log,
+or user report. |
+| 1.4 Hidden fix | The message understates one concrete effect. The
+local binding rejects the old names, and the validator reproduces the
+problem on the compiled board DTB. |
 
-## Phase 3 — Git history
+### Phase 2 — Diff analysis
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame attributes both the queued TERMINATE and the close-time
-flush to `3c00eceb2a539`, which introduced the PCM driver.
-`b73d9e6225e86` introduced the DAI clock release. Both first appear in
-the **v5.13** release cycle and are ancestors of local `HEAD`. |
-| 3.2 | There is no `Fixes:` target to follow. Blame and release-tag
-ancestry independently establish the origin of both sides of the race. |
-| 3.3 | The recent local change `c14f7aa4b467a` fixes `.close` being
-skipped during open rollback. It leaves TERMINATE ordering untouched.
-Compared with the candidate’s parent, the local driver differs only by
-six lines of explanatory comment in `.open`. |
-| 3.4 | Chancel Liu is a recurring contributor to this subsystem. Local
-history includes i.MX RPMsg card changes `af0d8aa7fcd5c` and
-`68bb9a7f535f7`. Reviewer Shengjiu Wang is a listed Freescale SoC sound
-maintainer and authored both original driver commits. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:10605) |
-| 3.5 | The callback slot, ordered workqueue, flush API, and required
-ASoC callback ordering all exist locally. No prerequisite change was
-identified. |
+| 2.1 Inventory | One file, `tegra186-p3509-0000+p3636-0001.dts`, with 4
+additions and 4 deletions in one hunk. No function changes. |
+| 2.2 Before and after | Under `cpu-thermal/cooling-maps`, `cpu-
+critical` becomes `map-critical` with fan state `3..3`, `cpu-hot`
+becomes `map-hot` with `2..2`, `cpu-active` becomes `map-active` with
+`1..1`, and `cpu-passive` becomes `map-passive` with `0..0`. Each
+retains its original trip reference. |
+| 2.3 Mechanism | DT binding violation. The `cooling-maps` schema
+defines the child-name pattern `^map[-a-zA-Z0-9]*$` and sets
+`additionalProperties: false`. All four replacements match. |
+| 2.4 Quality and risk | The compiled comparison confirms that the edit
+is confined to those four names. An external overlay using an old
+absolute node path would need the new path. I found no such reference in
+the searched kernel sources and did not verify downstream overlays. |
 
-## Phase 4 — Mailing-list evidence
+[Board cooling maps](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts:1178)
+· [Thermal binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/thermal/thermal-zones.yaml:187) ·
+[Overlay path lookup](/home/sasha/linux-
+cve/Documentation/devicetree/overlay-notes.rst:87)
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the commit by patch ID. It found one revision,
-**v1**, submitted October 19, 2026. The five-message thread contains two
-human reviews, an automated review, and Mark Brown’s application notice.
-The automated review raised the timer issue and a separate concern about
-stop transitions that bypass `.hw_free`. No human NAK or stable
-nomination appeared in the thread. [Submission and
-thread](https://lore.kernel.org/linux-sound/20261019-b4-imx-pcm-rpmsg-
-concurrent-v1-1-c1fb8c33f4db@nxp.com/) · [Automated
-review](https://lore.kernel.org/linux-sound/sashiko-
-outbox-176736@kernel.org/) |
-| 4.2 | `b4 dig -w` confirmed that Shengjiu Wang, Xiubo Li, Frank Li,
-Liam Girdwood, and Mark Brown received the patch, along with the sound,
-PowerPC, i.MX, ARM, and kernel mailing lists. Frank Li and Shengjiu Wang
-each supplied a `Reviewed-by` reply. |
-| 4.3 | The `Link:` leads to the patch submission. The thread and
-archive searches yielded no separate incident report, hardware test
-result, or affected-user count. |
-| 4.4 | The submission is a standalone **1/1** patch. The nearby
-rollback fix is separate. No companion patch was identified in the
-series or the author search. |
-| 4.5 | The stable archive returned “No results found” for both the
-patch subject and the TERMINATE/clock query. This establishes the result
-of those searches only. |
-
-## Phase 5 — Code semantics
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 | The affected functions are the new `imx_rpmsg_pcm_hw_free()` and
-the existing `imx_rpmsg_pcm_close()`. The third hunk changes their
-component registration. |
-| 5.2 | `snd_soc_pcm_component_hw_free()` dispatches the new callback
-during hardware cleanup, including eligible rollback paths.
-`snd_soc_component_close()` dispatches the close callback. Both are
-reached through ASoC’s PCM operations. [Hardware-free
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:1155) · [Close
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:291) |
-| 5.3 | The new callback drains the device’s ordered queue, which serves
-playback and capture. The worker calls `imx_rpmsg_pcm_send_message()`.
-Command sends wait for a response with a timeout. The flush therefore
-guarantees completion of the host worker, including its error path. A
-timeout leaves successful remote termination unconfirmed.
-[Worker](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:628) ·
-[Send and reply handling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:53) |
-| 5.4 | An ordinary PCM release can reach the race.
-`snd_pcm_release_substream()` drops the stream, runs hardware free for a
-configured stream, then calls close. A running stream’s STOP reaches
-`imx_rpmsg_terminate_all()`. A prepared stream can also enter hardware
-free without receiving STOP. Low-power playback can arm its timer while
-prepared, so a later timer enqueue is a concrete reason to preserve the
-close barrier. [PCM release](/home/sasha/linux-
-cve/sound/core/pcm_native.c:2776) · [STOP condition](/home/sasha/linux-
-cve/sound/core/pcm_native.c:1568) · [Prepared-state hardware
-free](/home/sasha/linux-cve/sound/core/pcm_native.c:967) · [Driver timer
-scheduling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:552) |
-| 5.5 | The generic DMAengine PCM code provides a comparable
-`.sync_stop` mechanism for asynchronous termination. The i.MX RPMsg
-component has no such callback. Reconfiguration can invoke
-`snd_pcm_sync_stop()` without intervening `.hw_free`, which confirms the
-scope of the second review concern. That path is separate from the DAI
-hardware-free race under decision. [PCM
-reconfiguration](/home/sasha/linux-cve/sound/core/pcm_native.c:810) ·
-[DMAengine synchronization](/home/sasha/linux-
-cve/sound/core/pcm_dmaengine.c:333) |
+| 3.1 Blame and origin | Blame points to `79ed18d9ece47`, which sorted
+the file in 2022. Reading the original board-support commit,
+`8a9dee7e7beb5`, shows all four `cpu-*` names already present. Ancestry
+checks place their first released appearance in **v5.15**. The binding
+already had the `^map` pattern then. `e62fc1821363` subsequently added
+the explicit rejection of unmatched properties. |
+| 3.2 `Fixes` target | No `Fixes` trailer to follow. The board
+introduction and binding history independently establish the origin.
+Both commits are ancestors of local `HEAD`. |
+| 3.3 Related history | `fe57ff5365c9a` renamed the enclosing thermal
+zones. `79ed18d9ece47` moved the declarations. Neither corrected the map
+names. The neighboring upstream commit `7a58d9c9d7c15` changes separate
+Tegra194 files. |
+| 3.4 Author | The local `MAINTAINERS` file lists Thierry Reding and
+Jonathan Hunter for Tegra architecture support. The author-filtered
+history also shows Reding contributing NVIDIA board DTS changes,
+including the companion Tegra194 rename. |
+| 3.5 Prerequisites | None identified. The local board file is byte-for-
+byte identical to the candidate’s parent blob, `d9aafe0531121`, and `git
+apply --check` succeeds. |
 
-## Phase 6 — Local applicability
+[Tegra maintainers](/home/sasha/linux-cve/MAINTAINERS:26866)
+
+### Phase 4 — Mailing-list investigation
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
-This checkout has the queued TERMINATE, the close-only flush, and the
-DAI MCLK release. |
-| 6.2 | `git apply --check --verbose` accepted the exact upstream diff.
-Two hunks needed six-line offsets due to the comment difference. The
-exact patch and the version retaining the close flush both compiled for
-arm64 with the RPMsg audio drivers enabled. |
-| 6.3 | Local source and path-limited history show no equivalent
-ordering fix. The rollback correction in this tree does not drain the
-queue before clock release. |
+| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
+It was submitted on September 2, 2026 as patch 2/3. The revision search
+found v1 only. The four-message thread contains the three submissions
+and Reding’s acknowledgment that he applied the series. It contains no
+objection, requested change, or stable nomination. |
+| 4.2 Recipients and review | The original recipients were Thierry
+Reding, Jon Hunter, and `linux-tegra@vger.kernel.org`. Both listed
+maintainers were included. The thread records no independent review or
+test from Hunter. |
+| 4.3 Bug report | There is no linked bug report or reporter trailer.
+The retrieved thread gives no affected-user count or hardware failure
+report. |
+| 4.4 Series context | Patch 1 changes Tegra194, patch 2 this Tegra186
+board, and patch 3 Tegra210. Their file sets are separate. Patch 2
+passed the local application and validation checks on its own. |
+| 4.5 Stable discussion | Exact-subject searches of the stable archive
+found no match. A broader search by board and node name recovered the
+earlier node-sorting patch. I found no stable-specific objection or
+nomination concerning these four renames. |
 
-## Phase 7 — Subsystem context
+[Original submission and thread](https://lore.kernel.org/linux-
+tegra/20260902144240.766879-2-thierry.reding@kernel.org/) · [Maintainer
+reply](https://lore.kernel.org/linux-
+tegra/178904710146.3571688.13279984161484177172.b4-ty@b4/)
+
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL**, by the requested classification. This is the
-NXP/Freescale i.MX RPMsg audio driver. Its failure can affect the whole
-machine despite the driver-specific exposure. |
-| 7.2 | The subsystem is actively maintained. The latest 20 local
-`sound/soc/fsl` commits include RPMsg rollback, DMA, runtime-PM, and
-clock fixes. The specific teardown ordering dates to the original
-drivers. |
+| 5.1 Functions | The diff changes DT data only. The relevant runtime
+consumers are `thermal_of_should_bind()`, `thermal_of_cm_lookup()`, and
+`thermal_of_get_cooling_spec()`. |
+| 5.2 Callers | Thermal-zone registration installs
+`thermal_of_should_bind` as the `should_bind` callback. The core calls
+it from `__thermal_zone_cdev_bind()` when matching a zone and cooling
+device during registration. |
+| 5.3 Callees | `thermal_of_should_bind()` looks up the parent named
+`cooling-maps`. `thermal_of_cm_lookup()` iterates its children and
+matches the `trip` phandle. `thermal_of_get_cooling_spec()` reads the
+`cooling-device` phandle and state cells. None of those decisions
+examines the child node’s name. |
+| 5.4 Reachability | The board’s CPU zone references the BPMP thermal
+sensor. `tegra_bpmp_thermal_probe()` registers the zone, and the PWM fan
+driver registers the cooling device. This traces the runtime consumer to
+device registration. The reproduced naming diagnostic is triggered by
+running DT validation from userspace. |
+| 5.5 Similar patterns | Source searches found the same old names in
+Tegra194 and Tegra210 board descriptions, consistent with the other two
+series patches. |
 
-## Phase 8 — Impact and risk
+[OF map lookup](/home/sasha/linux-cve/drivers/thermal/thermal_of.c:295)
+· [Thermal core callback](/home/sasha/linux-
+cve/drivers/thermal/thermal_core.c:906) · [BPMP zone
+registration](/home/sasha/linux-cve/drivers/thermal/tegra/tegra-bpmp-
+thermal.c:274) · [Fan registration](/home/sasha/linux-
+cve/drivers/hwmon/pwm-fan.c:693)
+
+### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 8.1 | Exposure is platform- and configuration-specific. It concerns
-playback or capture using the i.MX RPMsg PCM component and an MCLK
-managed by the FSL RPMsg DAI. [Driver configuration](/home/sasha/linux-
-cve/sound/soc/fsl/Kconfig:355) · [Per-stream clock
-handling](/home/sasha/linux-cve/sound/soc/fsl/fsl_rpmsg.c:73) |
-| 8.2 | The trigger is normal stream teardown while TERMINATE remains
-outstanding. A process with permission to use the PCM device can reach
-it through ordinary audio operations. Failure depends on timing. Its
-frequency is unknown. |
-| 8.3 | **CRITICAL potential severity.** The author reports that the
-overlap can hang the system or cause stop failure. The host-side
-ordering defect is verified in source. No board-level hang was
-independently verified. |
-| 8.4 | **High benefit on affected hardware, low implementation risk
-with the close flush retained.** Hardware free can now wait for work
-from either stream, including a command timeout. The adjustment
-preserves the old close barrier at a cost of 11 added lines and no
-deletions. It does not establish that the timer itself is quiescent. |
+| 6.1 Affected checkout | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The local board file contains all four original names,
+and its compiled DTB produces the diagnostic. |
+| 6.2 Backport difficulty | Clean application. The preimage matches
+exactly, and the patched board compiled against this checkout’s
+includes. No adaptation is needed. |
+| 6.3 Equivalent fix | The current source, path-limited history, and
+before-patch validation agree that the naming defect remains in this
+tree. |
 
-## Phase 9 — Stable decision
+### Phase 7 — Subsystem context
 
-**9.1 Record:** The strongest evidence for backporting is the verified
-ordering defect on ordinary stream teardown, the author’s stated hang
-consequence, two human reviews, clean application, and successful arm64
-compilation. The strongest evidence against a verbatim pick is the
-removal of a close-time wait that still has a reachable producer of new
-work. Hardware failure frequency, firmware behavior on timeout, and
-hardware validation remain unresolved.
+| Step | Record: |
+|---|---|
+| 7.1 Subsystem | ARM64 NVIDIA Tegra board device trees. **PERIPHERAL**
+scope for this change: one Jetson TX2 NX Developer Kit DTB. |
+| 7.2 Activity | The latest 20 local NVIDIA DTS history entries include
+board additions, interrupt corrections, and controller changes. The
+affected board file’s history separately traces these four names back to
+its introduction. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Developers and integrators validating the
+Jetson TX2 NX Developer Kit DTB. The board build entry is selected by
+`CONFIG_ARCH_TEGRA_186_SOC`. |
+| 8.2 Trigger | Checking that DTB against the local thermal-zone schema
+reproduces the diagnostic without hardware or elevated privileges.
+Ordinary DT compilation succeeded for both versions. |
+| 8.3 Severity | **LOW.** One reproducible schema diagnostic identifies
+four invalid names. The runtime lookup uses the preserved phandles and
+state cells. No crash, loss of cooling, or other runtime failure was
+established. |
+| 8.4 Risk and benefit | The benefit is narrow and directly tested.
+Regression risk is low. The concrete compatibility consideration is an
+external consumer that identifies a renamed node by its full path. |
+
+[Board build selection](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/Makefile:28)
+
+### Phase 9 — Synthesis and stable rules
+
+**9.1 Record:** The case for backporting is the reproduced defect in
+this checkout, the clean validation result after the edit, and the exact
+preimage match. The limiting factors are low severity and the change to
+four DT paths. Hardware operation and downstream overlay use were
+unverified and did not drive the decision.
 
 **9.2 Record:**
 
 | Stable criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | **FAIL for the full upstream claim**
-| The TERMINATE ordering is verified and both forms compile. A timer can
-enqueue after the early flush, so the claim that CLOSE always stays last
-is too strong. No runtime test was documented or performed here. |
-| 2. Fixes a real user-facing bug | **PASS** | Ordinary teardown allows
-the host to release MCLK while the stop worker is outstanding. |
-| 3. Important issue | **PASS** | Failed audio stop and a possible
-system hang are the stated consequences of that ordering. |
-| 4. Small and contained | **PASS** | One driver file, +11/−3 upstream
-or +11/−0 with the existing close flush retained. |
-| 5. No new feature or API | **PASS** | Uses an existing component
-callback and workqueue API. |
-| 6. Applies to this tree | **PASS** | Dry application and arm64 object
-builds succeeded. |
+| Obviously correct and tested | PASS | Both DTBs compiled. Targeted
+validation reported the original names and produced no diagnostic after
+the rename. |
+| Fixes a real bug affecting users | PASS | Integrators checking this
+board encounter a reproducible violation of the tree’s own binding. |
+| Important runtime issue | FAIL | Severity is low. The evidence
+establishes a validation defect. |
+| Small and contained | PASS | Four substitutions in one board file. |
+| No new feature or API | PASS | The compiled DTB comparison showed only
+the four node-name changes. |
+| Applies to the local tree | PASS | Identical preimage and successful
+`git apply --check`. |
 
-**9.3 Record:** No exception category applies. This qualifies on the
-technical merit of a runtime synchronization fix.
+**9.3 Record:** The applicable exception is a **device-tree correction
+for existing hardware**. Ordinary DT compilation already succeeds, so a
+compilation failure is not part of the justification. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8)
 
-**9.4 Record:** Take the callback addition and its registration. Keep
-the three lines in `.close` that the upstream diff deletes. This fixes
-the verified TERMINATE/MCLK race while preserving the protection v7.3.6
-already gives work queued before close.
+**9.4 Record:** The existing-hardware DT exception supports taking this
+independently applicable and directly tested correction in v7.3.6.
 
-## Verification
+### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the supplied subject and blob IDs to
-`bbe41586cdfa9aeb95d24b5682ce3a0f528e9648`. Read its full message and
-trailers with `git log` and `git show`. |
-| 2 | Inspected all three hunks and `--numstat`. Read the local queue
-producer, sender, worker, timer, close handler, ASoC cleanup order, DAI
-clock operations, and `__flush_workqueue()` semantics. |
-| 3 | Ran targeted blame on both driver files. Inspected both
-originating commits and checked ancestry against the release boundary
-and `HEAD`. Reviewed path-limited driver history, author history,
-function-name searches, and the diff against the candidate parent. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read all five
-messages. Initial direct web requests failed, and some uncached `b4`
-requests returned HTTP 503. Successful cached-thread retries recovered
-the revisions and recipients. Public-inbox mailbox searches verified the
-broader subject, related-patch, and stable-list results. |
-| 5 | Semcode was unavailable. Used source searches and direct reads to
-trace PCM release, STOP, hardware free, close, `.ack`, prepared-state
-writes, timer enqueue, worker execution, and RPMsg reply completion.
-Checked `timer_delete()` semantics and the generic DMAengine comparison.
-|
-| 6 | Checked `git describe HEAD`, the Makefile version, ancestry, local
-history, and clean patch application. Built the exact candidate’s PCM
-and DAI objects for arm64, then rebuilt the PCM object with the close
-flush retained. Disassembly confirmed the expected flush calls in each
-version. The tracked driver file was unchanged. |
-| 7 | Checked `MAINTAINERS`, FSL Kconfig and Makefile entries, and the
-latest 20 path-limited subsystem commits. |
-| 8 | Checked PCM device entry points, stream states, MCLK ownership,
-shared queue use, and response timeout handling. **Unverified:**
-hardware reproduction, frequency, affected-user count, and runtime
-behavior of either build. No sound or RPMsg device was exposed in this
-environment. |
-| 9 | Compared the findings with the checkout’s [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9). Independently counted both diff variants and confirmed
-that retaining the close flush changes the backport to +11/−0. |
+| 1 | Matched the supplied subject and diff to `f8f8ded3b8dc` in path-
+limited upstream history. `git show -s --format=fuller` verified the
+author, body, and sole trailer. |
+| 2 | Inspected the full hunk, `--numstat`, and the local schema.
+Preprocessed both board sources against local includes and compiled them
+with the tree’s `dtc` and the board’s `-@` flag. Both compiled without
+diagnostics. Decompiled both DTBs and diffed them. Only the four node
+names differed. |
+| 3 | Ran line-limited blame, inspected the introductory, sorting, zone-
+renaming, and schema commits, checked release ancestry, and searched
+board- and author-scoped history. Compared the candidate-parent and
+local board blob IDs. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes and
+read all four messages. Direct web access to lore failed, with HTTP 403
+from `curl`. The `b4` and `liblore` archive queries recovered the thread
+and allowed the stable-list searches. |
+| 5 | Semcode was unavailable. Used source searches and function bodies
+to trace BPMP and fan registration through the thermal core to phandle
+matching. Searched NVIDIA DTS files and thermal code for sibling names,
+and `arch`, `drivers`, and `Documentation` for old literal map paths. |
+| 6 | Verified the tag, Makefile version, `HEAD`, board contents, clean
+patch application, and path-limited history. Ran `dt-validate` against
+the checkout’s `thermal-zones.yaml` on each compiled DTB. The original
+produced one diagnostic naming all four children. The patched DTB
+produced none. |
+| 7 | Read the board model, its Makefile entry, the Tegra maintainer
+entry, and the most recent 20 commits under
+`arch/arm64/boot/dts/nvidia`. |
+| 8 | Compared validator output, ordinary compiler output, decompiled
+properties, and the runtime consumer. Checked the overlay documentation
+for explicit target-path support. No hardware test or downstream overlay
+audit was performed. |
+| 9 | Compared the observed results with the checked-out stable rules
+and the requested existing-hardware DT exception. Validation was scoped
+to the thermal-zone binding. |
 
 **YES**
 
- sound/soc/fsl/imx-pcm-rpmsg.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ .../boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts    | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
-index 30e75fee51757..54bc9e29fd88e 100644
---- a/sound/soc/fsl/imx-pcm-rpmsg.c
-+++ b/sound/soc/fsl/imx-pcm-rpmsg.c
-@@ -178,6 +178,16 @@ static int imx_rpmsg_pcm_hw_params(struct snd_soc_component *component,
- 	return 0;
- }
+diff --git a/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts b/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
+index d9aafe0531121..4b2fa1a49f051 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
++++ b/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts
+@@ -1176,22 +1176,22 @@ cpu_trip_passive: passive {
+ 			};
  
-+static int imx_rpmsg_pcm_hw_free(struct snd_soc_component *component,
-+				 struct snd_pcm_substream *substream)
-+{
-+	struct rpmsg_info *info = dev_get_drvdata(component->dev);
-+
-+	flush_workqueue(info->rpmsg_wq);
-+
-+	return 0;
-+}
-+
- static snd_pcm_uframes_t imx_rpmsg_pcm_pointer(struct snd_soc_component *component,
- 					       struct snd_pcm_substream *substream)
- {
-@@ -279,9 +289,6 @@ static int imx_rpmsg_pcm_close(struct snd_soc_component *component,
- 	struct rpmsg_info *info = dev_get_drvdata(component->dev);
- 	struct rpmsg_msg *msg;
+ 			cooling-maps {
+-				cpu-critical {
++				map-critical {
+ 					cooling-device = <&fan 3 3>;
+ 					trip = <&cpu_trip_critical>;
+ 				};
  
--	/* Flush work in workqueue to make TX_CLOSE is the last message */
--	flush_workqueue(info->rpmsg_wq);
--
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
- 		msg = &info->msg[TX_CLOSE];
- 		msg->s_msg.header.cmd = TX_CLOSE;
-@@ -618,6 +625,7 @@ static const struct snd_soc_component_driver imx_rpmsg_soc_component = {
- 	.open		= imx_rpmsg_pcm_open,
- 	.close		= imx_rpmsg_pcm_close,
- 	.hw_params	= imx_rpmsg_pcm_hw_params,
-+	.hw_free	= imx_rpmsg_pcm_hw_free,
- 	.trigger	= imx_rpmsg_pcm_trigger,
- 	.pointer	= imx_rpmsg_pcm_pointer,
- 	.ack		= imx_rpmsg_pcm_ack,
+-				cpu-hot {
++				map-hot {
+ 					cooling-device = <&fan 2 2>;
+ 					trip = <&cpu_trip_hot>;
+ 				};
+ 
+-				cpu-active {
++				map-active {
+ 					cooling-device = <&fan 1 1>;
+ 					trip = <&cpu_trip_active>;
+ 				};
+ 
+-				cpu-passive {
++				map-passive {
+ 					cooling-device = <&fan 0 0>;
+ 					trip = <&cpu_trip_passive>;
+ 				};
 -- 
 2.53.0
 
