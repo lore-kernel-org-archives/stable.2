@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873892;
-	b=iD/0dT0YY3XcFmlrglSuwmc8oKlhuA6WdGvKMY5aMtp20VYC5FAUyU7YaH1EU9h16BFF
-	 XIpfTf320wWXMvKRokIrDiBPJQs7+fVJxZfpcvlOod5nOhp/25a8+zJ+BgrPmLbQDwCza
-	 ZCHJxEIzZPBAoCLG1TRRQgKJEzN/KPIJz6aPgjv4RHXq/OHfbVV+fL773aPHf8wP5Kbp2
-	 Y8+Wyc2PROh0ZWEvjuJPjeAgg/b9Aa9Q2jIPxWyk4Eb9kT3k6sVjwRY+DmMVsge4gefCp
-	 awCu05S8YxfI947648kNmP1BACERefGyCnUa97qQt3pqYcP1zizVMnCQQQTriZwfgBQ==
+	t=1797873897;
+	b=QNLgd3C6GLKbfGlhRiEzFJm5RAmTLpIhd0Nim9HxyufWmgnjdll5vtR242CkjKM3YSgy
+	 Ja7s4WDBflyJgdhZokLsTTSl06IThxxO+0/fO3wkZHLofm0BrYIuolIrVSaWcYaZ6iwwP
+	 vb4AjuMSdUJK6awTjgvalrYPtclkBsKi76S4u6QdjAOg3DzjUdYPcLqhTY46lx4dpQu/p
+	 D8ziaW3HHdXOm6RYVQGK4drgDodhk04NXXaXcGCRQZZP4Sg9vb1anDH5b3NqfO8FOCbuB
+	 sFFoHzMBXn/Jmg6ci66Q3mI80f6xreH5Odmeu6FnLRcnTWk9SKA9ACl1+E929kBLWeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873897;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=EGPIzIUk0ihSflvd3MgGJ+asChC+z9P3VEDbkorerqw=;
-	b=V0ocyTwEoYoQSYROsil+wl1SYa6njZb6wnw9w2LAdXE+NKL3cBsmQFsIzrmjJagTfpK5
-	 Iuq66eq+FmrMq02yQv3DeljUzTWUxwa/bfyX6gVIMYa8kl2WuEYAszpOXhSsxmO4YWkit
-	 6l5cmmtwdphW3CalYo3EyIRY1ZOA8lDDVZ+emVGrVUvQS+T84af84HeX+U8Eexwgeq9DO
-	 nq/HcdxCXABuiXgJi2akoq+YLmMJPEzZGUw+bn2x59kepU10SqLrZM25vipTYsP1NoYRa
-	 8JhIVn8qlgBNX154Kc0UIibX9eiTUtuimY237PzFoS9jAXfIvCuoK2d5GzPNoka9LtA==
+	bh=pbNJlYLp+CWGRZMEtHtKODUN2K1dWyVIyavZ58v4aZA=;
+	b=Lh9x5VQaMtJ13EKuu5N6DNcouUNWNSdSa8/bz4BJ0F1NqdoF6HDTmsorxl4rrn+Ur2MA
+	 KotKH85yqD46j8KIYsjHxHFx4gylr+kScjQ2iCflp2X2j1h3ulsxFe4rJd5uvUSPjvOPA
+	 2NQIwH/qH/KrMrOyPE0JLaRA/PXf868cZw1LTQYnh+QzljGkKUNBKGaiK5CHs9H2JYFtC
+	 VTWD8sSzmlu4SZIDdwLLZDfzm8dvU4eTny/BPz9Pg32N61a7qVBUwJgo1+tIvcmpZe1ra
+	 4N0y46yF/b8+2LdO+4f+Q/hXFHTv814YKftr9JvpSSWUga4jx46dMRxTxdhSf8AuCzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB0Oib1j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djCy93gO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5597B60C8560;
-	Mon, 21 Dec 2026 17:24:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889DD6073516;
+	Mon, 21 Dec 2026 17:24:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KB0Oib1j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1263E1F000DB;
-	Mon, 21 Dec 2026 17:24:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=djCy93gO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AAC71F000DB;
+	Mon, 21 Dec 2026 17:24:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873891;
-	bh=EGPIzIUk0ihSflvd3MgGJ+asChC+z9P3VEDbkorerqw=;
+	s=k20260515; t=1797873897;
+	bh=pbNJlYLp+CWGRZMEtHtKODUN2K1dWyVIyavZ58v4aZA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KB0Oib1jbzrKUi9L3DC0cNVe5yTcPA8fXtX/9sUHXSI+5fhYl/jT8ODKxpwdxec7g
-	 DDkrU4L9+5J7xqvzoX7KcOEeU7n9rOUszvDcpkpMLv4x1ZhMf2O3BDvw8x0AWaUWKw
-	 ly7f5C4yHITcSz76glvUAbA8TjYy9m60GuUSWfRAbRIxjXPvjoXxc02gOE4BeVYZEL
-	 B3QnRZldKlcnl/1HgKJYT8SF6eyfbkGprCqmtT+VION2ShoU4vbHJoWbRtatdm9WmM
-	 gHCCMY0Q2YiPVKiPhojfLUBvMvauzdcuI945MMuqlG8U+5dLbEqfyI501V71W1K2nj
-	 D42bhTS22fp+g==
+	b=djCy93gOnVxXciP/bqXlSG5GPJlv2inwsa/pbkX3qmZa+fXt7cx4HX/rs93U8OfXO
+	 cxLtMY7GASfUZneQk9OwQIH1d+2kx2gwA8AFFPK05Xz3BPbnhR0yFZINhg1+uGt+r5
+	 f6ZOo63eJ9w/ovGD/y5MsI4z53FlZ35htwFEpZnTew/oAhqnEuYi+3HfwSsCKOEMMF
+	 N286eyoKwyDssNcF+exagfDKnTv1dxohIarSHBgtW2FASDj5YaQwOk4D7xoUU/b49u
+	 lbmAJqXXAyGfNhOR28VBTKfLO5UFZYCAZGDr61NkOmaIltk9IroIu+4QMc7CO8Aq38
+	 KUBIeYwcNOFig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+Cc: Niklas Cassel <cassel@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	stefanr@s5r6.in-berlin.de,
-	linux1394-devel@lists.sourceforge.net,
+	damien.lemoal@opensource.wdc.com,
+	linux-ide@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] firewire: core: consolidate lock scopes for event waiting in dequeue function
-Date: Mon, 21 Dec 2026 11:54:51 -0500
-Message-ID: <20261221171316.1184659-376-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ata: libata-core: Fix the ata_host_register() kdoc
+Date: Mon, 21 Dec 2026 11:54:54 -0500
+Message-ID: <20261221171316.1184659-379-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,339 +70,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit e64f2d4de1f344b84c0fa0bebf3102a8fac48b33 ]
+[ Upstream commit 52d19459ca79fef362126e472b9e9a3bfc5020b8 ]
 
-Current implementation uses the spinlock in the card structure to
-serialize accesses to the event list. The dequeue_event() function yields
-the CPU while waiting for the condition to become true, but checks the
-list without acquiring the spinlock. It acquires the spinlock when
-operating the list, however it assumes that the list has at least one
-entry.
+ata_host_register() does not start the ports of the host, it requires
+them to have been started already:
 
-This can cause problems when multiple threads execute read(2) system calls
-concurrently, since the list can become empty after rescheduling but before
-the list operation, depending on the scheduling order of the two threads.
+	/* host must have been started */
+	if (!(host->flags & ATA_HOST_STARTED)) {
+		dev_err(host->dev, "BUG: trying to register unstarted host\n");
+		WARN_ON(1);
+		return -EINVAL;
+	}
 
-Use a wait_event variant that reacquires the lock after being
-rescheduled, before checking the condition.
+Fix the kdoc accordingly, and fix the grammar of the last sentence while
+at it.
 
-Link: https://lore.kernel.org/r/20260920104745.212753-1-o-takashi@sakamocchi.jp
-Signed-off-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Link: https://lore.kernel.org/r/20260915084127.692494-14-cassel@kernel.org
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e64f2d4de1f34` to the checked-out v7.3.6 tree with one
-adjustment.** Take `client->lock` across the wait-condition check and
-event removal. After the wait succeeds, use `if
-(list_empty(&client->event_list))` for the `-ENODEV` branch. At that
-point the lock is held, so an empty queue means shutdown satisfied the
-wait. This closes the concurrent-read race and lets applications drain
-events queued before device removal.
+**Backport `52d19459ca79f` to the checked-out `v7.3.6` tree.** Its
+published libata documentation tells driver authors that
+`ata_host_register()` starts the ports. The implementation requires the
+caller to start them first and returns `-EINVAL` if that prerequisite is
+missing. The candidate corrects three comment lines, applies cleanly,
+and passes a before-and-after kernel-doc rendering check. It qualifies
+under the requested documentation-fix exception. [Local kernel-
+doc](/home/sasha/linux-cve/drivers/ata/libata-core.c:6255) ·
+[Registration guard](/home/sasha/linux-cve/drivers/ata/libata-
+core.c:6278)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | **`firewire: core` · `consolidate`.** The stated intent is to
-check event availability and remove the event under the same lock. |
-| 1.2 | The complete trailers are `Signed-off-by: Takashi Sakamoto
-<o-takashi@sakamocchi.jp>` and the [submission link](https://lore.kernel
-.org/r/20260920104745.212753-1-o-takashi@sakamocchi.jp). There is no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-stable `Cc` trailer. |
-| 1.3 | The author describes concurrent reads observing an available
-event before either reader has secured it. The message gives no affected
-version, observed crash, or stack trace. It calls the lock a card lock.
-The code identifies it precisely as `client->lock`, which protects the
-per-open event queue. |
-| 1.4 | This is a synchronization fix behind a refactoring-style
-subject. The old critical section protects removal but leaves a gap
-between determining that an event exists and taking it. |
+| 1.1 Subject | Subsystem `ata: libata-core`. Action `Fix`. The stated
+intent is to correct the kernel-doc for `ata_host_register()`. |
+| 1.2 Tags | `Reviewed-by: Damien Le Moal <dlemoal@kernel.org>` ·
+`Signed-off-by: Niklas Cassel <cassel@kernel.org>` · `Link:` [original s
+ubmission](https://lore.kernel.org/r/20260915084127.692494-14-
+cassel@kernel.org). These are the complete trailers. |
+| 1.3 Body | The author quotes the existing `ATA_HOST_STARTED` check. An
+unstarted host produces a diagnostic, invokes `WARN_ON(1)`, and returns
+`-EINVAL`. The message identifies the misleading comment and a
+grammatical error. It gives no affected version, incident report, or
+stack trace. |
+| 1.4 Hidden fix | The defect is an explicit error in the documented
+calling convention. The diff contains no executable change. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `drivers/firewire/core-cdev.c`, with **17 additions
-and 9 deletions**. Only `dequeue_event()` changes. |
-| 2.2 | The single hunk replaces the unlocked wait with
-`wait_event_interruptible_lock_irq()`. A reader holds the client lock
-while checking the condition, releases it to sleep, reacquires it on
-waking, and retains it through removal. Signal and shutdown exits
-unlock. The event copy and free occur after unlocking. |
-| 2.3 | The old code allows another reader to consume the last event
-before removal. `list_first_entry()` requires a nonempty list. Violating
-that precondition causes the dequeue path to treat the queue head as
-part of an event and operate on it. That is a concrete kernel-memory
-correctness bug. |
-| 2.4 | The locking change is correct. The submitted hunk also gives
-shutdown unconditional priority over queued events. On v7.3.6, those
-events remain readable, and `poll()` can report both readable and hung
-up. The one-line adjustment preserves that behavior. [Local dequeue
-implementation](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:352)
-· [Local poll implementation](/home/sasha/linux-
-cve/drivers/firewire/core-cdev.c:1966) |
+| 2.1 Inventory | One hunk in `drivers/ata/libata-core.c`, **+3/−3**,
+entirely within the comment for `ata_host_register()`.
+`async_port_probe()` appears in the hunk header only as surrounding
+context. |
+| 2.2 Before and after | The old text assigns port startup to
+registration. The replacement gives the sequence: allocate the host,
+initialize it in the low-level driver, start it with `ata_host_start()`,
+then register it. It also corrects “probe” to “probes.” |
+| 2.3 Mechanism | `ata_host_start()` invokes each available `port_start`
+callback and sets `ATA_HOST_STARTED` on success. `ata_host_register()`
+checks that flag before adding transport or SCSI hosts.
+[Startup](/home/sasha/linux-cve/drivers/ata/libata-core.c:6113) ·
+[Registration](/home/sasha/linux-cve/drivers/ata/libata-core.c:6278) |
+| 2.4 Quality | The new wording agrees with both functions. The hunk
+changes no declaration, statement, or error path. A rendering comparison
+showed only the intended paragraph changed. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | `2603bf219e9be` introduced the race by replacing a counting
-semaphore with the unlocked queue predicate. It also introduced the rule
-allowing queued events to drain on shutdown. It is absent from v2.6.21,
-present by v2.6.22-rc1, and an ancestor of this checkout. The first
-final release containing it was **v2.6.22**. |
-| 3.2 | There is no `Fixes` trailer to follow. Inspection of the
-introducing diff established the origin independently. Later blame
-entries `2dbd7d7e2327b` and `4f1f91aeca50c` renamed a variable and
-converted the removal lock to a scoped guard, respectively. Both
-retained the race. |
-| 3.3 | The preceding upstream change, `ab2a823af3d4b`, tests the layout
-of the bus-reset event structure. It is independent of dequeue locking.
-The later client-mutex conversion, `930960ee371ed`, builds on the
-candidate and is unnecessary for this backport. |
-| 3.4 | Takashi Sakamoto is the listed FireWire subsystem maintainer.
-His nearby commits cover FireWire cdev locking, `GET_INFO`, and event-
-layout tests. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:10174) |
-| 3.5 | The candidate references no prerequisite commit. The client
-spinlock, wait queue, and lock-aware wait helper all exist locally. The
-fix can stand alone. |
+| 3.1 Blame | `f31871951b38d` introduced both the incorrect wording and
+the already-started guard. Its original diff shows them together.
+Ancestry checks put it after `v2.6.21`, in `v2.6.22-rc1`, and in local
+`HEAD`. |
+| 3.2 Fixes target | No `Fixes:` trailer. The introduction was
+independently identified by blame and confirmed from the introducing
+diff. |
+| 3.3 File history | Local commit `1a27d5b8124ad` added the adjacent
+paragraph about cleanup after registration failure. Its diff retains the
+incorrect startup claim immediately above. |
+| 3.4 Author | `MAINTAINERS` lists both Niklas Cassel and reviewer
+Damien Le Moal as libata maintainers. Cassel’s local subsystem history
+includes the related host-activation cleanup and multi-IRQ fixes.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:14902) |
+| 3.5 Prerequisites | The cleanup commit explains the surrounding hunk
+context. That context exists locally, and the documentation patch
+applies on its own. |
 
 ### Phase 4 — Mailing list
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. It found one
-revision, **v1**, dated September 20, 2026. The archived thread contains
-the submission and the maintainer’s reply recording application to `for-
-next`. Neither message contains an objection, independent test result,
-or stable nomination. [Original submission](https://lore.kernel.org/r/20
-260920104745.212753-1-o-takashi@sakamocchi.jp) · [Maintainer’s
-reply](https://lists.openwall.net/linux-kernel/2026/09/21/160) |
-| 4.2 | `b4 dig -w` identified Sakamoto,
-`linux1394-devel@lists.sourceforge.net`, and `linux-
-kernel@vger.kernel.org`. The maintainer authored the patch. The thread
-contains no independent review. |
-| 4.3 | The `Link` leads to the patch submission. I found no separate
-incident report in the thread. The number of affected users and any
-crash observed in the field are unverified. |
-| 4.4 | `b4 dig -a` identified a standalone `[PATCH]`. The adjacent
-event-layout KUnit change came from a different submission. |
-| 4.5 | The stable archive returned “No results found” for the subject
-phrase. Broader archive queries encountered HTTP 403 or 503, so prior
-stable discussion under another subject remains unverified. |
+| 4.1 Submission and revisions | `b4 dig` identified v5 6/6. The
+archived v3 3/3, v4 5/5, and v5 6/6 messages all produce the same patch
+ID, `9aaedfe2d1f5`. V5 was the latest match found. Damien Le Moal
+supplied his review on v4, and v5 carries it. His reply requested no
+changes. [Reviewer’s reply](https://lore-kernel.gnuweeb.org/linux-
+ide/1897c1cc-7732-4aca-910a-b5bea41272e3@kernel.org/raw) |
+| 4.2 Recipients | `b4 dig -w` and the archived headers identify Niklas
+Cassel, Damien Le Moal, Brian Norris, and `linux-ide@vger.kernel.org`.
+The review is attributable to Le Moal. |
+| 4.3 Bug report | The `Link:` leads to the patch submission. Neither
+the message nor the patch-specific review cites a user incident. The
+number of affected users is unverified. |
+| 4.4 Series | The v5 cover letter explicitly identifies patch 6 as an
+independent documentation correction noticed while documenting the other
+changes. The series’ resource-release failures belong to separate
+patches. [Author’s cover letter and thread](https://kernelthread.org/t/2
+0260915084127.692494-8-cassel%40kernel.org) |
+| 4.5 Stable discussion | I found no patch-specific stable nomination,
+objection, or exclusion rationale in the retrieved discussion. The
+stable archive mirror’s function-name search returned 121 entries with
+no `kdoc` match in the result listing. Direct and narrower searches
+encountered HTTP errors, so this finding is limited to the material
+retrieved. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 | `dequeue_event()` is the only modified function. |
-| 5.2 | Its sole direct caller is `fw_device_op_read()`, the registered
-FireWire character-device `.read` operation. `open()` creates one client
-per open file description and stores it in `file->private_data`.
-Concurrent readers sharing that file reach the same queue. |
-| 5.3 | `queue_event()` appends under `client->lock` and wakes the wait
-queue. The new wait helper reacquires that same lock before rechecking.
-`fw_device_is_shutdown()` reads the atomic device state. The dequeue
-path removes an event under the lock, then calls `copy_to_user()` and
-`kfree()` outside it. [Queue producer](/home/sasha/linux-
-cve/drivers/firewire/core-cdev.c:334) · [Wait helper](/home/sasha/linux-
-cve/include/linux/wait.h:1098) |
-| 5.4 | The verified path is `read(2)` → `ksys_read()` → `vfs_read()` →
-`fw_device_op_read()` → `dequeue_event()`. The VFS file-position lock
-does not serialize reads on this character device. [VFS read
-dispatch](/home/sasha/linux-cve/fs/read_write.c:572) · [File-position
-locking](/home/sasha/linux-cve/fs/file.c:1227) |
-| 5.5 | `fw_device_op_poll()` also checks queue availability, but only
-to report readiness. Device removal wakes readers without draining their
-queues. Together these paths establish why queued events can coexist
-with shutdown and remain visible to `poll()`. [Removal
-wakeup](/home/sasha/linux-cve/drivers/firewire/core-cdev.c:460) ·
-[Device shutdown](/home/sasha/linux-cve/drivers/firewire/core-
-device.c:939) |
+| 5.1 Functions | `ata_host_register()` is the sole documented function
+affected. No function body changes. |
+| 5.2 Callers | A search of tracked C sources and headers found five
+calls in four functions: `ata_host_activate()` has two paths, and
+`ahci_host_activate_multi_irqs()`, `ata_pci_sff_activate_host()`, and
+`cs5520_init_one()` each have one. All four functions call
+`ata_host_start()` first. |
+| 5.3 Callees | Registration calls `ata_tport_add()` and
+`ata_scsi_add_hosts()`, then schedules `async_port_probe()` per port.
+The callback calls `ata_port_probe()`, waits for error handling, and
+calls `ata_scsi_scan_host()`. [Probe callback](/home/sasha/linux-
+cve/drivers/ata/libata-core.c:6227) · [Probe
+scheduling](/home/sasha/linux-cve/drivers/ata/libata-core.c:6325) |
+| 5.4 Reachability | The CS5520 PCI `.probe` callback provides a
+concrete path: `cs5520_init_one()` starts the host, checks success,
+requests IRQs, then registers it. No unprivileged trigger for an
+ordering violation was established. [Driver probe](/home/sasha/linux-
+cve/drivers/ata/pata_cs5520.c:193) |
+| 5.5 Similar patterns | The neighboring kernel-doc for
+`ata_host_start()` assigns port startup to that helper. The
+`ata_host_activate()` documentation also puts startup before IRQ setup
+and registration. [Startup documentation](/home/sasha/linux-
+cve/drivers/ata/libata-core.c:6066) · [Activation
+documentation](/home/sasha/linux-cve/drivers/ata/libata-core.c:6343) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
-This checkout has the unlocked availability check and separately locked
-removal. [Affected lines](/home/sasha/linux-cve/drivers/firewire/core-
-cdev.c:359) |
-| 6.2 | `git apply --check --verbose` passed. I compiled both the
-submitted hunk and the adjusted backport as x86-64 `core-cdev.o` objects
-against the checkout’s prepared headers. The adjustment addresses
-behavior, with no textual conflict to resolve. |
-| 6.3 | Path-limited history and direct inspection found no equivalent
-dequeue fix in `HEAD`. The local config has FireWire disabled, but the
-affected code is present and selectable for builds of this tree. |
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The top-level Makefile agrees. Both the erroneous
+sentence and the guard are present. |
+| 6.2 Application | `git apply --check --verbose` succeeded at line 6253
+with a 16-line offset. Applying the same diff to a temporary copy of the
+local file also succeeded. No manual adjustment is needed. |
+| 6.3 Equivalent fix | Local history contains the adjacent cleanup
+documentation. Inspection of `HEAD` and rendering its kernel-doc both
+confirm that the startup sentence still needs correction. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL.** This is the FireWire character-device interface
-used by IEEE 1394 userspace drivers. [Stable ABI
-documentation](/home/sasha/linux-cve/Documentation/ABI/stable/firewire-
-cdev:6) |
-| 7.2 | The subsystem is actively maintained. Recent local history
-includes fixes for split-transaction locking, isochronous resource
-management, and big-endian source bus ID handling. The dequeue bug
-itself dates to the original release of this ABI. |
+| 7.1 Criticality | **IMPORTANT** — libata is the shared Serial and
+Parallel ATA driver subsystem. Its driver guide includes exported
+kernel-doc from this file, so the error reaches the published API
+reference. [libata driver guide source](/home/sasha/linux-
+cve/Documentation/driver-api/libata.rst:587) |
+| 7.2 Activity | The latest 20 local `drivers/ata/` commits include
+host-activation, IRQ handling, device-quirk, SCSI translation, and
+documentation changes. The subsystem is active. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | Affected users are applications with a readable FireWire device
-file on kernels built with `CONFIG_FIREWIRE`. Independently opened files
-have separate client queues. |
-| 8.2 | The race requires overlapping reads on the same open file
-description while the available queue can be exhausted. The read handler
-has no capability check, so a caller with device-file access can reach
-it without an additional privilege. Its frequency in deployed systems is
-unverified. |
-| 8.3 | **CRITICAL potential severity.** An empty-list dequeue can
-corrupt kernel list state and pass an invalid event pointer into
-subsequent processing. The code establishes the invalid operation. An
-actual panic or security exploit was not verified. |
-| 8.4 | **High benefit for affected users, low backport risk with the
-adjustment.** The fix prevents invalid queue operations in a userspace-
-reachable path. The remaining critical section ends before the userspace
-copy. The submitted hunk’s main regression risk is concrete: it makes
-queued events unreadable at shutdown. |
+| 8.1 Population | The direct beneficiaries are developers writing or
+maintaining libata drivers against this stable tree. The executable
+registration path is part of `CONFIG_ATA`. [Build
+configuration](/home/sasha/linux-cve/drivers/ata/Makefile:5) |
+| 8.2 Trigger | A driver would have to call registration without a
+successfully started host to hit the quoted guard. All inspected in-tree
+callers perform startup first. There is no verified occurrence rate or
+user report attributable to the wording. |
+| 8.3 Severity | **LOW** for the documentation defect. Violating the
+prerequisite would cause a warning and failed registration. This commit
+corrects the guidance and leaves that guard intact. |
+| 8.4 Risk and benefit | The benefit is a correct calling convention in
+the stable driver guide. Runtime regression risk is negligible because
+the diff changes only a comment. The targeted render also verifies the
+documentation output. |
 
 ### Phase 9 — Synthesis
 
-**9.1 · Record:** The evidence for backporting is a long-standing
-reachable race, a violated list precondition, an existing lock designed
-to protect this queue, and a small change that applies and compiles
-locally. The evidence against a verbatim cherry-pick is the verified
-shutdown behavior change. Independent runtime testing on FireWire
-hardware, field incidence, and broader stable-list discussion remain
-unverified.
+**9.1 Record:** The local guide gives an instruction contradicted by the
+implementation and every direct caller. A libata maintainer reviewed the
+correction, the exact patch applies, and the rendered result was tested.
+The limiting factor is its narrow impact: no runtime incident was
+verified. Complete stable-list discussion history remains unverified and
+does not drive the decision.
 
-**9.2 · Record:** The stable criteria apply as follows. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8)
+**9.2 Record:**
 
-| Criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **FAIL as submitted.** The shutdown
-regression is observable in a focused test. The adjusted form compiled
-and matched v7.3.6 in all four modeled queue/shutdown states. Hardware
-concurrency testing remains unverified. |
-| 2. Fixes a real user-affecting bug | **PASS.** Concurrent reads share
-the queue and can invalidate the old availability check. |
-| 3. Important issue | **PASS.** Removing from an empty queue can
-corrupt kernel memory. |
-| 4. Small and contained | **PASS.** One function, 17 additions, 9
-deletions. |
-| 5. No new feature or API | **PASS.** The adjusted backport uses the
-existing wait API and preserves the local read behavior. |
-| 6. Applies to this tree | **PASS.** Clean application and successful
-object builds against v7.3.6. |
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The implementation and callers
+establish the ordering. Kernel-doc rendered the patched entry with
+`-Werror`. |
+| Fixes a real bug affecting users | PASS | Readers of the generated
+libata API reference receive an incorrect startup contract today. |
+| Fixes an important runtime issue | FAIL | Severity is low. No crash,
+corruption, deadlock, or security fix is attributable to this hunk. |
+| Small and contained | PASS | Three comment lines replaced in one file.
+|
+| No new feature or API | PASS | The function signature and executable
+code are unchanged. |
+| Applies to the local tree | PASS | Both the applicability check and
+temporary application succeeded. |
 
-**9.3 · Record:** No exception category applies. This qualifies as a
-driver synchronization and memory-correctness fix.
+**9.3 Record:** The requested **documentation-fix exception** applies.
+The local stable rules exclude trivial edits without user benefit.
+Correcting which function the driver must call before registration
+provides a concrete benefit beyond the accompanying grammar correction.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:15)
 
-**9.4 · Record:** Backport the locking change to v7.3.6 with the locked
-`list_empty()` test. That gives stable users both guarantees: each
-dequeued event belongs to one reader, and queued events remain readable
-after shutdown.
+**9.4 Record:** Backport the standalone documentation correction to
+`v7.3.6` as written.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact subject on `origin/master` and inspected the
-full commit message, author, and trailers. Checked its lock description
-against `struct client` and `queue_event()`. |
-| 2 | Read the complete diff, `--numstat`, wait macros, list helpers,
-and poll implementation. Verified the lock boundaries, empty-list
-precondition, and change in shutdown priority. |
-| 3 | Ran line-limited blame, inspected the introducing and intervening
-commits, and checked ancestry against v2.6.21, v2.6.22-rc1, v2.6.22, and
-`HEAD`. Read the v2.6.22 implementation directly. Checked path-limited
-file and author history, the neighboring KUnit change, the later mutex
-conversion, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both messages in
-the saved thread. Direct web access to lore failed, but the maintainer
-reply was also available through an archive mirror. The exact stable-
-subject query returned no results. Broader searches were inconclusive. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace character-device registration, open, VFS dispatch, read, queue
-insertion, device shutdown, wakeup, poll, and release. Checked VFS file-
-position locking and searched neighboring FireWire list operations. |
-| 6 | Verified the tag, commit, Makefile version, local source, config,
-and path history. Ran the clean-apply check. Built both patch variants
-in temporary directories and verified both ELF objects. The checkout’s
-reviewed source files had no diff afterward. |
-| 7 | Read FireWire Kconfig, Kbuild, the stable ABI documentation, and
-the latest 20 local subsystem commits to verify build scope, userspace
-exposure, and maintenance activity. |
-| 8 | Compared the extracted dequeue function from v7.3.6, the submitted
-patch, and the adjusted patch in a userspace harness with stubbed kernel
-primitives. Tested empty and queued states with the device live and shut
-down, modeling interruption for the empty/live wait. Only the submitted
-form refused the queued shutdown event. The harness did not exercise
-scheduler concurrency. No FireWire device was available for a hardware
-test. |
-| 9 | Compared the code, application check, object builds, and
-behavioral test results with the local stable rules. The recommendation
-relies on the verified race and shutdown behavior. |
+| 1 | Identified the candidate by path-limited subject search and read
+its commit object. The subject, body, author, and three trailers match
+the supplied candidate. |
+| 2 | Inspected `git show --numstat --patch` and both local function
+bodies. Confirmed one comment hunk, +3/−3, and the flag setter and
+guard. |
+| 3 | Ran line-limited blame, inspected the introducing diff, and tested
+ancestry against the release tags and `HEAD`. Checked file history,
+author history, function-name history, the adjacent cleanup diff, and
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig` in match, revision, recipient, and mbox modes. Direct
+lore requests returned HTTP 403/503 and the b4 mbox export failed.
+Retrieved the three revision threads from the lore mirror, compared
+their patch IDs, read the review reply and cover letter, and searched
+the stable archive. An exhaustive stable-list result remains unverified.
+|
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to enumerate direct callers, trace the PCI probe and async scan, and
+compare sibling documentation. Two sandbox reads initially failed at
+launch and succeeded on retry. |
+| 6 | Checked `git describe`, `HEAD`, the Makefile, and the target file
+against `HEAD`. Ran `git apply --check`, applied the patch to a
+temporary copy, and compared kernel-doc output before and after with
+warnings treated as errors. The rendered diff contains only the three-
+line correction. |
+| 7 | Read the libata maintainer entry, driver-guide inclusion
+directive, and 20 path-limited subsystem history entries. |
+| 8 | Checked the `CONFIG_ATA` build mapping, all direct registration
+call sites, and the failure return. These support the low-severity
+assessment. No hardware or runtime test was run. |
+| 9 | Compared those results with the local stable rules and the
+requested documentation exception. The positive decision rests on
+verified documentation accuracy and clean applicability. |
 
 **YES**
 
- drivers/firewire/core-cdev.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ drivers/ata/libata-core.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/firewire/core-cdev.c b/drivers/firewire/core-cdev.c
-index 664952a67a11a..d00bb11706249 100644
---- a/drivers/firewire/core-cdev.c
-+++ b/drivers/firewire/core-cdev.c
-@@ -356,19 +356,27 @@ static int dequeue_event(struct client *client,
- 	size_t size, total;
- 	int i, ret;
- 
--	ret = wait_event_interruptible(client->wait,
--			!list_empty(&client->event_list) ||
--			fw_device_is_shutdown(client->device));
--	if (ret < 0)
--		return ret;
-+	// After the following block, the event pointer above is guaranteed to have a correct value.
-+	{
-+		spin_lock_irq(&client->lock);
- 
--	if (list_empty(&client->event_list) &&
--		       fw_device_is_shutdown(client->device))
--		return -ENODEV;
-+		int ret = wait_event_interruptible_lock_irq(client->wait,
-+			!list_empty(&client->event_list) || fw_device_is_shutdown(client->device),
-+			client->lock);
-+		if (ret < 0) {
-+			spin_unlock_irq(&client->lock);
-+			return ret;
-+		}
-+
-+		if (fw_device_is_shutdown(client->device)) {
-+			spin_unlock_irq(&client->lock);
-+			return -ENODEV;
-+		}
- 
--	scoped_guard(spinlock_irq, &client->lock) {
- 		event = list_first_entry(&client->event_list, struct event, link);
- 		list_del(&event->link);
-+
-+		spin_unlock_irq(&client->lock);
- 	}
- 
- 	total = 0;
+diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+index 8ad22ec2c4419..cf574da88c7dc 100644
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -6257,9 +6257,9 @@ static void async_port_probe(void *data, async_cookie_t cookie)
+  *	@sht: template for SCSI host
+  *
+  *	Register initialized ATA host.  @host is allocated using
+- *	ata_host_alloc() and fully initialized by LLD.  This function
+- *	starts ports, registers @host with ATA and SCSI layers and
+- *	probe registered devices.
++ *	ata_host_alloc(), fully initialized by the LLD and started using
++ *	ata_host_start().  This function registers @host with the ATA and
++ *	SCSI layers and probes the registered devices.
+  *
+  *	On failure, the host remains started, i.e. the devres action
+  *	registered by ata_host_start() is kept, so ->host_stop() is called by
 -- 
 2.53.0
 
