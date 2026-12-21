@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873644;
-	b=GJOGuUkk3Gh2WDw6kipjXSjFa127eNQJETc8S0cN4bmBjczqsbrdeqCgNEttu1VWXlly
-	 luM8lmp0Z4daWu06icOWtJ+2iCuGC5MmkDcNeDbIrq73EuMVTdlgAOpSer+tA3enfkNl3
-	 3Kjc+XZ8dXaUewzokJf0unF7/Xmj8G4c9Uo5dl2uts7tYcL22d0M8HJ81Wny/akZKouzu
-	 GfqsEwdcw83oCJvqDF12h75lt/ifzTwHOxKaJ9UYjs8gCNEt54SwZzkBv9jFZ6TFM6mX2
-	 2EwJtZcMslms25sTY9YfreP/a+2TaqEaDr42SF5lZzVXIfJRacg+Xz22WBVBdA+DAEQ==
+	t=1797873640;
+	b=Df+T7fH6ajP6kdA+oMEw+dG9TSxKTNSwBO+5QDkjpz/lHFQKUIHoR3qrBD76ZgvVzWpu
+	 7kpq1mcDlOznH9huO5UHupB+RtOVbnyQqsVo9jwyVjpEVti8LKdtyxSxXbzXZPkXcxWRL
+	 RnsMj6NYvhgd4w4Dk6L6oocd6vo1B+kXvfnG2GBW3sw90E/kMMnw70D5Jf8Lwg1D4Hh4k
+	 NieTg+fIm7p0+A0miPDE2QbcgFIcdPYL7yKYMMXRETQ5fSEIMai1BzvFGDCahvQAjDgCI
+	 sgJUypJT+6fwWhlSUixtYdoWQAXURlMOItT0o02qa3zuysrycNiiT/bCeZVG5TFTYIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873640;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pXleMslUq0Y5V87Bg+FTWQGy9kbIKlpyDLhSn/xQv3o=;
-	b=IAtbfYWTrlmzB8HWgnS7N50Co7HrBHUhPkDCG414P2bPj1+63UrvbICifnf3FHy5EG/p
-	 Wy7rk1flaVvNXjowdjdnuczGtCg+DfFFjCeTUTzI26BaTtp10BhmEm5nmPJ7QVkvKl+rA
-	 PKSBcCPqdNSHdSIOCEP6dP7NSxbKfW+IKpuKxLLS7xfint5H200ggL7hSe9dyx3IKMgut
-	 6ETwUxLoSHROSFDXdb4i5gz8OyE58tIQnvrintTI8lc8tZZ7luGUqJy9O/JPiYQTonDAC
-	 FnCGXd317KctiPUd0v4ilAbGBPc5/flK6EWUyFI8OfFMemhvIfRlJdmAiB+4yIYM3jw==
+	bh=L77loDlRFGVgSNjARhZ7kMnzYPnAJdtsq7KOVSnHFec=;
+	b=geG+LsqRmod9QkWKN/HnHytlojPa4+dCKXM+xT9vIPIm5w85iV7AXcot3rpbU0h0Yy8K
+	 BTLqOVGgv39YX8nQN6ZsTPP9Jd23idqIVcCof/yuuJUxMvqZTR4uV4tT7/ahe1rmax2No
+	 V2uKD7BhTXW0z/MQWVamK358nyWy/k1HFDuKoHZrMXYMuSIf1SAji9fhsLV8g7YdE98AY
+	 /LnH159sG6dybrF8PW5E+wPDoGrDIRKJbQTtnj3SaafXbEKh0QY2n3lB4AsSHNnG7H/K9
+	 Tl2GTuZEyedGuK/XxAuc886eosw8b06p+3eVK8rDYLhH56lDkToa+qJzsg4mK0O0W6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krDSvZgo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="atQ/LVPd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 570B9606E13C;
-	Mon, 21 Dec 2026 17:20:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADBD609BFF2;
+	Mon, 21 Dec 2026 17:20:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krDSvZgo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427D81F00AE8;
-	Mon, 21 Dec 2026 17:20:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atQ/LVPd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B121F00AEC;
+	Mon, 21 Dec 2026 17:20:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873644;
-	bh=pXleMslUq0Y5V87Bg+FTWQGy9kbIKlpyDLhSn/xQv3o=;
+	s=k20260515; t=1797873640;
+	bh=L77loDlRFGVgSNjARhZ7kMnzYPnAJdtsq7KOVSnHFec=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=krDSvZgoT+wUjUuqXhFC7Z5mNPV+lxunyErFv1NwMbUkdXfhAEndQ7U2D1YUrl9hq
-	 sxnOC7RrSZKoGZVrKB1MN0ziTFQKLIIdUg7C1daGXqTrFB5fNng78Vi6frfRgvv5Zn
-	 ihCUgIkwrBtCjz8fL6PVf6utz32I+Vn4+czfdyQ+E/UkP8/uOewuG3ziE5lx/eIuqF
-	 3GadRmdKYmhV/P/4ZHeSzRV3vEK/Tep/yAN3V/xdLDo6gl2qzg4ap8RUn74s/89Uge
-	 xF2aCLWszPGGIhw6bnEOBMa+EXcmRosPVOroqiB4L12gvdAJY/xQgx0OlakTCMG4el
-	 7bF0n5tf7+AsA==
+	b=atQ/LVPdodQJKIFyxxNRDVHvbyzl/Ji7g758Pdw2f98gtmr9k5N0JCVke0hLzyjg7
+	 ovQMLaoWX+V/LGr6NNN5hTWrOLAKDkIiYBH5OGr2Tn1tD7HymHY2fOMsXdoUFUkSAu
+	 ukGbeweyYpfM/Mw1hy7slNc6z8YYc6nNUfv5dXKVYh9yBLhTD/YGrrnICmVBoWZd6M
+	 C3oB6+sig6OwlFUz/Um6eW56Ml35yZYX2GAHarSQEEkuYWuPf+QpRcBNXeCht4oGlg
+	 F4q/5zRplLbvo0Ujo2p6+awW8ssVa23O23tjFx+0dtMUYLG4AnWXrgJuvMrCQDPMPB
+	 krhyA3Mfrr5XA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heiko Carstens <hca@linux.ibm.com>,
+Cc: Andrew Gaylard <ag@ffroot.co.za>,
+	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	gor@linux.ibm.com,
-	agordeev@linux.ibm.com,
-	linux-s390@vger.kernel.org,
+	ulf.hansson@linaro.org,
+	linux-mmc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] s390/probes: Add missing fixup for bctgr and bic
-Date: Mon, 21 Dec 2026 11:52:38 -0500
-Message-ID: <20261221171316.1184659-243-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] mmc: sunplus: initialise rd_crc_dly=1 for DDR modes
+Date: Mon, 21 Dec 2026 11:52:36 -0500
+Message-ID: <20261221171316.1184659-241-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,253 +70,275 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heiko Carstens <hca@linux.ibm.com>
+From: Andrew Gaylard <ag@ffroot.co.za>
 
-[ Upstream commit ebac476520afb06028c5e539f47badb2415cd85f ]
+[ Upstream commit e16268a118e75cde4eda6bc5a95d8e959aec582c ]
 
-For the bctgr and bic instructions the probes fixup is missing.
-For both instructions the instruction address must only be fixed up
-if the branch is not taken. If the branch is taken the instruction
-address is already correct.
+After spmmc_controller_init() resets the controller, all timing
+fields are zero.  The hs_en path initialises the write timing
+delays (wr_cmd_dly, wr_dat_dly) but leaves the read side at zero.
 
-Return FIXUP_BRANCH_NOT_TAKEN instead of the default FIXUP_PSW_NORMAL
-to reflect that.
+In DDR52 mode, rd_crc_dly=0 causes the first write to fail with
+CRC_TOKEN_CHECK_ERROR, triggering the auto-tuning retry loop and
+causing a multi-second delay on the first cold-boot write.
 
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Set rd_crc_dly=1 when enabling DDR mode to avoid this.
+
+Tested on a LTPP3G2, booting via eMMC in DDR52 mode,
+on linux-next-20260915.
+
+Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-My recommendation for 7.3.6 is **YES**. The fix is 12 lines, applies
-cleanly, and stops a wild jump (a kernel crash for kprobes, a broken
-process for uprobes) when a probe sits on one of these two branch
-instructions and the branch is taken.
+Recommendation: backport to 7.3.y (YES). It's a small, low-risk hardware
+timing fix for one SoC. The bug costs a multi-second stall on the first
+eMMC write after a cold boot in DDR52 mode, but the auto-tuning retry
+recovers and no data is lost.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject.** Subsystem `s390/probes`. Verb "add missing fixup". It
-  claims that `probe_get_fixup_type()` gives the wrong answer for
-  `bctgr` and `bic`.
-- **1.2 Tags.** Only `Signed-off-by: Heiko Carstens` (an S390
-  ARCHITECTURE maintainer per MAINTAINERS). There are no Fixes:,
-  Reported-by:, Tested-by:, Link: or Cc: stable tags. Its sibling, patch
-  1/3 (cgrb opcode fix), was sent with `Fixes: 6b169ac9b434` and `Cc:
-  stable`; this one was not.
-- **1.3 Body.** Both instructions branch to an absolute address. If the
-  branch is taken, the PSW address after single-stepping is already
-  correct. Only the not-taken case needs relocating. The code fell
-  through to the default `FIXUP_PSW_NORMAL`, which relocates in both
-  cases.
-- **1.4 Hidden fix?** It's an explicit bug fix with no symptom
-  described. The symptom is a wrong PSW after the probe, so execution
-  continues at the wrong address.
+- **1.1 Subject.** Subsystem `mmc: sunplus:`. The verb is "initialise",
+  which is a hidden-fix verb. The stated intent is to program the read
+  CRC delay to 1 when DDR mode is enabled.
+- **1.2 Tags.**
+  - Author SoB: Andrew Gaylard. Committer SoB: Ulf Hansson, the MMC
+    maintainer.
+  - There are no Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link:
+    or Cc: stable tags.
+  - The body has an in-text "Tested on a LTPP3G2, booting via eMMC in
+    DDR52 mode".
+- **1.3 Body.**
+  - After the controller reset every timing field is zero. The `hs_en`
+    path sets the write delays but not the read delays.
+  - In DDR52, `rd_crc_dly=0` makes the first write fail with
+    CRC_TOKEN_CHECK_ERROR. That enters the auto-tuning retry loop and
+    stalls the first cold-boot write for several seconds.
+  - The author tested on real hardware (a Tibbo LTPP3G2 board, which
+    uses the SP7021).
+- **1.4 Hidden fix?** Yes. The patch sets a hardware timing register
+  that was left at a value that does not work for DDR52 on the tested
+  board.
 
-## Phase 2: The diff
+Record: hardware timing fix for DDR modes; the symptom is CRC errors
+plus a multi-second I/O stall on cold boot.
 
-- **2.1 Scope.** One file, `arch/s390/lib/probes.c`: +12/-4, all in
-  `probe_get_fixup_type()`. Surgical.
-- **2.2 Before → after.**
-  - A new `case 0xb9` with sub-opcode `0x46` (`bctgr`, RRE `b946`)
-    returns `FIXUP_BRANCH_NOT_TAKEN`.
-  - The old `case 0xe3` (bctg only) becomes a nested switch on `insn[2]
-    & 0xff`: `0x46` bctg (unchanged) and `0x47` bic (new). The case
-    moves above `0xeb`, which changes nothing.
-- **2.3 Mechanism (logic bug).** `resume_execution()` in kprobes.c and
-  `arch_uprobe_post_xol()` in uprobes.c handle `FIXUP_PSW_NORMAL` by
-  adding `(original addr - out-of-line copy addr)` to the PSW. For a
-  taken `bctgr` (target in R2) or `bic` (target loaded from memory), the
-  PSW already holds the real target. Adding the delta sends execution to
-  `target + delta`. `FIXUP_BRANCH_NOT_TAKEN` only relocates when `psw -
-  copy == ilen`, which is the not-taken case. That is how `bcr`, `bctr`,
-  `bct`, `bctg`, `bxhg` and the rest are already handled.
-- **2.4 Quality.** Obviously correct. Both opcodes match
-  `arch/s390/tools/opcodes.txt` (`b946 bctgr RRE_RR`, `e347 bic
-  RXY_URRD`, next to `e346 bctg`). Regression risk is close to zero:
-  only probes on these two instructions change, and they are broken
-  today.
+## Phase 2: Diff
+
+- **2.1 Inventory.** One file, `drivers/mmc/host/sunplus-mmc.c`, +5/-0,
+  in `spmmc_set_bus_timing()` inside the `if (ddr_enabled)` branch. It
+  is a surgical, single-function change.
+- **2.2 Before and after.** Before, DDR mode set only
+  `SPMMC_SD_DDR_MODE` and `SPMMC_SD_READ_CRC_DELAY` (bits 22:20 of
+  TIMING_CONFIG0) stayed at its reset value of 0. After, the patch does
+  a read-modify-write that sets that field to 1. Non-DDR paths are
+  unchanged.
+- **2.3 Mechanism.** Hardware timing workaround (category h). I verified
+  the auto-tuning path in `spmmc_check_error()` (lines 516-602 here):
+  - A CRC_TOKEN_CHECK_ERROR whose token is not 0x5 does `rd_crc_dly++`.
+  - On the first error, if tuning is enabled, it sets `cmd->retries =
+    SPMMC_MAX_RETRIES` (64).
+  - It soft-resets the controller and writes the incremented delays
+    back.
+  - So 0 turns into 1 only after a failed transfer and a retry. That is
+    the stall the commit describes.
+- **2.4 Quality.** The change uses the same read-modify-write pattern as
+  the neighbouring `hs_en` hunk and `spmmc_execute_tuning()`, and
+  `SPMMC_SD_READ_CRC_DELAY` already exists (line 137).
+  - Side effect: `set_ios` in DDR mode now resets `rd_crc_dly` to 1 and
+    drops any value tuning had learned. The `hs_en` path already does
+    the same to the write delays, and the auto-tuning still adjusts
+    afterwards.
+  - Worst case for a board that really needs 0: `rd_crc_dly` is a 3-bit
+    bitfield (line 152), so it wraps 7→0, and tuning reaches 0 within
+    the 64 retries. That gives that board the same kind of recoverable
+    delay this board has today, not a hard failure.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** The `case 0xe3` block comes from 975fab17399a2
-  ("s390/uprobes: common library for kprobes and uprobes", 2014, v3.18).
-  The missing cases have been missing since then.
-- **3.2 Fixes: target.** None tagged. The omission dates to the 2014
-  code, which is in this tree.
-- **3.3 Series.** This is patch 2/3 of "s390/probes: Various fixes". 1/3
-  (d7ccab11a1347, cgrb) is already in this tree as e3d89fe356174. 3/3
-  (450c172f0e59c) only fixes a comment. This patch stands alone.
-- **3.4 Author.** Heiko Carstens, s390 maintainer, who also wrote the
-  related kprobes/uprobes fixes in this cycle (2ba01cf7b2598,
-  fc9bb0ecd310b, both already backported here).
-- **3.5 Prerequisites.** None. The blob of `probes.c` in HEAD
-  (049300b68ddd7) is exactly the upstream parent's blob.
+- **3.1 Blame.** All 50 lines of `spmmc_set_bus_timing()` come from
+  4e268fed8b186 ("mmc: Add mmc driver for Sunplus SP7021"), which
+  entered in the v6.2 merge window. The bug has existed since the driver
+  was added.
+- **3.2 Fixes: tag.** None to follow. The implicit origin is
+  4e268fed8b186, which is in this tree.
+- **3.3 File history.** The only later changes are cleanups and probe
+  fixes (117d73b184416, cf3f15b8c6601, dce6d8f985fa1, renames). No
+  earlier fix touched these timing fields. The patch is standalone.
+- **3.4 Author.** No other commits by Andrew Gaylard under drivers/mmc.
+  He is a board user, not the driver maintainer. Ulf Hansson applied the
+  patch.
+- **3.5 Dependencies.** None. It uses only existing macros and the
+  existing register.
 
 ## Phase 4: Mailing list
 
-- **4.1 Thread.** `b4 dig` finds
-  `20261012083629.2109206-3-hca@linux.ibm.com` (v1, the only revision).
-  The cover letter lists the change as "Handling for bctgr and bic
-  instructions is missing" under "Fix various bugs in uprobes/kprobes
-  instruction fixup handling".
-- **4.2 Review.** The only reply is from sashiko-bot: "found no issues".
-  There was no human review in the thread, and the author committed it
-  himself.
-- **4.3 Bug report.** None; it was found by code inspection.
-- **4.4 Merge.** It went into mainline through the `s390-7.4-1` merge
-  (375d5d57545f5).
-- **4.5 Stable discussion.** A lei search of lore turned up nothing
-  stable-related, and no NAKs.
+- **4.1** `b4 dig` found a single v1 at
+  https://patch.msgid.link/20260917104959.662433-1-ag@ffroot.co.za. The
+  thread has two messages: the patch, and Ulf's reply on 2026-09-29,
+  "Applied for next, thanks!". There were no review comments, NAKs or
+  stable nomination. He applied it to the next branch, not the fixes
+  branch.
+- **4.2** Recipients were linux-mmc, Ulf, and the original SP7021 driver
+  authors (tonyhuang.sunplus, lhjeff911). Neither driver author replied.
+- **4.3** No separate bug report. The author is the reporter.
+- **4.4** It is a standalone single patch, not part of a series.
+- **4.5** A `lei` search of 2026 postings that touch the file found only
+  this thread. I found no stable discussion.
 
 ## Phase 5: Code semantics
 
-- **5.1 Function.** `probe_get_fixup_type()`.
-- **5.2 Callers.** `resume_execution()` (kprobes.c:352, the kprobe post-
-  single-step path) and `arch_uprobe_post_xol()` (uprobes.c:78).
-- **5.3 Callees.** None; it's a pure opcode decoder.
-- **5.4 Reachability.**
-  - **kprobes:** a kprobe on a `bctgr`/`bic` in kernel text, where the
-    branch is taken, jumps to a bad kernel address and crashes.
-  - **uprobes:** a uprobe on such an instruction in a user binary leaves
-    the task at a bad address, so it gets SIGSEGV or runs the wrong
-    code.
-  - Placing either kind of probe needs privilege.
-    `probe_is_prohibited_opcode()` does not reject either instruction,
-    so probes on them are accepted.
-- **5.5 Similar patterns.** The rest of the branch family is already
-  handled the same way. This closes the remaining gaps.
+- **5.1** The changed function is `spmmc_set_bus_timing()`.
+- **5.2** Its only caller is `spmmc_set_ios()` (line 777). The MMC core
+  calls that on card init, timing switches (`mmc_select_hs_ddr`), power
+  cycles and resume.
+- **5.3** It only does register reads and writes. There are no locks or
+  allocations.
+- **5.4** The path is reached on every boot of an SP7021 board with eMMC
+  in DDR52 (or SD in UHS DDR50). The first write after init triggers the
+  error and retry. It needs no userspace action, so it hits every such
+  boot.
+- **5.5** The `hs_en` branch already initialises the write delays the
+  same way. The new code is the missing read-side counterpart.
 
 ## Phase 6: This tree
 
-- **6.1** The tree is v7.3.6. The buggy code is present (lines 96–99
-  still have only the bctg case).
-- **6.2** `git apply --check` succeeds and the blob is identical, so it
-  applies cleanly.
-- **6.3** No other fix for these instructions is here. The sibling cgrb
-  fix already is.
+- **6.1** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is
+  identical to the pre-patch upstream code, and the driver has been here
+  since v6.2.
+- **6.2** `git apply --check` of the upstream patch applies cleanly.
+- **6.3** No related fix is present. The commit is in v7.4-rc1, and I
+  found no upstream follow-ups or reverts (checked origin/master and
+  linux-next).
 
 ## Phase 7: Subsystem
 
-- **7.1** arch/s390 probe infrastructure (kprobes/uprobes). Platform-
-  specific (PERIPHERAL), but it is the tracing core on s390.
-- **7.2** The area is active: several probes correctness fixes landed in
-  7.4-rc1, and the others are already backported.
+- **7.1** MMC host driver for a single ARM SoC (Sunplus SP7021). This is
+  peripheral.
+  - The in-tree `sunplus-sp7021.dtsi` has eMMC pinmux but no MMC
+    controller node, so users rely on vendor or out-of-tree DTs such as
+    the LTPP3G2's.
+- **7.2** The driver gets low, maintenance-only activity.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** s390 users of kprobes, uprobes, perf probe or
-  bpftrace.
-- **8.2 Trigger.** A privileged user probes a `bctgr` or `bic` and the
-  branch is taken. That is rare but deterministic.
-  - **Unverified:** how often compilers emit `bctgr` or `bic` in kernel
-    or user code.
-- **8.3 Severity.** Kernel oops or panic from a wild branch (kprobes),
-  or a corrupted user task (uprobes): HIGH when hit.
-- **8.4 Benefit vs. risk.** Moderate benefit, very low risk. Favorable.
+- **8.1 Who is affected.** SP7021 users running eMMC in DDR52 (or SD in
+  DDR50).
+- **8.2 Trigger.** Every cold boot, on the first write. It needs no
+  privileges.
+- **8.3 Severity.** MEDIUM. Each cold boot logs CRC errors and stalls
+  I/O for several seconds. Per the author, the tuning loop then
+  recovers, so the write does complete. There is no crash and no
+  corruption.
+- **8.4 Benefit and risk.** The benefit is moderate for the affected
+  boards. The risk is very low: 5 lines, confined to the DDR branch of
+  one driver for one SoC, and the worst case is recoverable by the
+  existing tuning.
 
 ## Phase 9: Synthesis
 
-**For backporting:**
-- It's a real correctness bug that crashes on a taken branch.
-- The fix is 12 lines, written by the maintainer, and matches existing
-  handling for the rest of the branch family.
-- It applies cleanly with no dependencies.
-- The sibling fixes from the same series are already in this tree.
+**For:**
+- Real, hardware-tested fix for a problem users see on every cold boot.
+- The bug dates back to driver introduction (v6.2), so it is present
+  here.
+- Tiny and self-contained, with no dependencies, and it applies cleanly.
+- Accepted by the MMC maintainer and in mainline since v7.4-rc1 with no
+  follow-ups.
 
 **Against:**
-- The maintainer put Cc: stable on 1/3 but not on this patch.
-- The trigger is rare and needs privilege.
-- There was no human review on the list.
+- Not crash, corruption or security class; it is latency plus logged
+  errors.
+- The maintainer routed it via next rather than fixes.
+- Niche hardware.
+- Tested on one board only.
 
-**Stable rules checklist:**
+**Unresolved:**
+- Whether `rd_crc_dly=1` suits every SP7021 board and eMMC combination.
+  Tuning makes a mismatch recoverable.
+- The exact block-layer recovery path behind the "multi-second" stall.
 
-| # | Rule | Result |
-|---|------|--------|
-| 1 | Obviously correct | PASS (opcodes checked against opcodes.txt) |
-| 2 | Real bug | PASS |
-| 3 | Important | PASS (crash when hit) |
-| 4 | Small | PASS (+12/-4) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies | PASS (clean) |
+**Stable rules:**
 
-**Exception category:** none applies.
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Correct and tested | PASS (tested on LTPP3G2, obvious read-modify-
+write) |
+| 2 | Real bug | PASS (CRC error on every cold boot in DDR52) |
+| 3 | Important | PASS, weak: hardware timing workaround for a user-
+visible boot stall, not a crash |
+| 4 | Small | PASS (+5 lines) |
+| 5 | No new features | PASS |
+| 6 | Applies to this tree | PASS (clean apply on v7.3.6) |
+
+**Exception category:** hardware timing workaround for existing
+hardware.
+
+**Decision:** the fix misconfigures nothing new, cannot fail worse than
+the current behaviour on any board, and removes a stall plus CRC errors
+on every cold boot for DDR52 eMMC users. On this tree the tiny, well-
+contained risk outweighs the modest severity, so it should be
+backported.
 
 ## Verification
-
-- [Phase 1] `git show ebac476520afb`: only the author's SoB; committed
-  by Heiko Carstens on 2026-10-14.
-- [Phase 2] Compared the diff with `arch/s390/lib/probes.c` in HEAD;
-  opcodes confirmed in `arch/s390/tools/opcodes.txt` (lines 536, 783,
-  784).
-- [Phase 2] Read the consumers: `resume_execution()` (kprobes.c:349-370)
-  and `arch_uprobe_post_xol()` (uprobes.c:76-107), including how they
-  apply `FIXUP_PSW_NORMAL` and `FIXUP_BRANCH_NOT_TAKEN`.
-- [Phase 3] `git blame`: the `case 0xe3` block comes from 975fab17399a2
-  (2014).
-- [Phase 3] Upstream `git log v7.3..origin/master` on the probes files:
-  siblings d7ccab11a1347 (already here as e3d89fe356174), 450c172f0e59c
-  (comment only), 2ba01cf7b2598 and fc9bb0ecd310b (both backported
-  here).
-- [Phase 3] `git rev-parse`: the HEAD blob equals the upstream parent
-  blob (049300b68ddd7).
-- [Phase 4] `b4 dig -c`, `-a` and `-m`: v1 3-patch series, cover letter
-  read, only sashiko-bot replied ("no issues"). Cc: stable appears only
-  on 1/3.
-- [Phase 4] lei lore search: only the s390 7.4 pull request and pr-
-  tracker hits; no stable discussion.
-- [Phase 5] `grep`: two callers of `probe_get_fixup_type()`;
-  `probe_is_prohibited_opcode()` does not reject `b946`/`e347`.
-- [Phase 6] `git describe`: v7.3.6; `git apply --check`: clean.
-- UNVERIFIED: how often GCC or clang emit `bctgr`/`bic` in s390 kernel
-  text or common userspace binaries. This affects how often the bug is
-  hit, not whether the fix is correct.
+- [Phase 1] `git show e16268a118e75`: author Andrew Gaylard, committer
+  Ulf Hansson, no Fixes/Reported-by/Cc stable tags, tested on LTPP3G2 in
+  DDR52.
+- [Phase 2] Read `spmmc_set_bus_timing()` (lines 251-298): DDR branch
+  sets only `SPMMC_SD_DDR_MODE`; DDR timings keep `hs_en=1` from the
+  initializer, so write delays are set and read delays are not.
+- [Phase 2] Read `spmmc_check_error()`: CRC_TOKEN_CHECK_ERROR (token not
+  0x5) does `rd_crc_dly++`, sets `cmd->retries=64`, soft-resets and
+  writes the delays back.
+- [Phase 2] `rd_crc_dly` is `u32 :3` (line 152), so increments wrap 7→0.
+- [Phase 3] `git blame -L 251,300`: all 50 lines from 4e268fed8b186;
+  `git describe --contains` gives `block-6.2-2022-12-19~24^2~29` (v6.2
+  merge window).
+- [Phase 3] `git log -- drivers/mmc/host/sunplus-mmc.c`: no prior change
+  to these timing fields.
+- [Phase 4] `b4 dig -c`, `-a` and `-w`: single v1, recipients linux-mmc,
+  Ulf and the two driver authors. Thread mbox has 2 messages; Ulf
+  replied "Applied for next, thanks!" with no review comments.
+- [Phase 4] `lei q` on the file for 2026: only this thread, no stable
+  discussion.
+- [Phase 5] Only caller is `spmmc_set_ios()` (line 777);
+  `spmmc_controller_init()` runs from probe (line 923) and resets the
+  controller.
+- [Phase 6] Makefile shows 7.3.6 / `git describe` gives v7.3.6; `git
+  apply --check` succeeds; the commit is in v7.4-rc1 and rc2; no later
+  commits to the file in origin/master or linux-next.
+- [Phase 7] `git grep` of arch/arm/boot/dts/sunplus: eMMC pinmux only,
+  no in-tree `sp7021-mmc` node.
+- UNVERIFIED: the exact source of the multi-second delay (block-layer
+  recovery versus retries), and whether the writes always complete in
+  the end. This relies on the author's description.
+- UNVERIFIED: whether `rd_crc_dly=1` is a controller-wide DDR
+  requirement (for example, set in the vendor BSP) or specific to this
+  board.
 
 **YES**
 
- arch/s390/lib/probes.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ drivers/mmc/host/sunplus-mmc.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/arch/s390/lib/probes.c b/arch/s390/lib/probes.c
-index 049300b68ddd7..3e7654223b05a 100644
---- a/arch/s390/lib/probes.c
-+++ b/arch/s390/lib/probes.c
-@@ -77,6 +77,10 @@ int probe_get_fixup_type(u16 *insn)
- 		if ((insn[0] & 0xff) == 0xb2)
- 			fixup = FIXUP_NOT_REQUIRED;
- 		break;
-+	case 0xb9:	/* bctgr */
-+		if ((insn[0] & 0xff) == 0x46)
-+			fixup = FIXUP_BRANCH_NOT_TAKEN;
-+		break;
- 	case 0xa7:	/* bras	*/
- 		if ((insn[0] & 0x0f) == 0x05)
- 			fixup |= FIXUP_RETURN_REGISTER;
-@@ -85,6 +89,14 @@ int probe_get_fixup_type(u16 *insn)
- 		if ((insn[0] & 0x0f) == 0x05)	/* brasl */
- 			fixup |= FIXUP_RETURN_REGISTER;
- 		break;
-+	case 0xe3:
-+		switch (insn[2] & 0xff) {
-+		case 0x46: /* bctg */
-+		case 0x47: /* bic  */
-+			fixup = FIXUP_BRANCH_NOT_TAKEN;
-+			break;
-+		}
-+		break;
- 	case 0xeb:
- 		switch (insn[2] & 0xff) {
- 		case 0x44: /* bxhg  */
-@@ -93,10 +105,6 @@ int probe_get_fixup_type(u16 *insn)
- 			break;
- 		}
- 		break;
--	case 0xe3:	/* bctg	*/
--		if ((insn[2] & 0xff) == 0x46)
--			fixup = FIXUP_BRANCH_NOT_TAKEN;
--		break;
- 	case 0xec:
- 		switch (insn[2] & 0xff) {
- 		case 0xe4: /* cgrb  */
+diff --git a/drivers/mmc/host/sunplus-mmc.c b/drivers/mmc/host/sunplus-mmc.c
+index 63279760239cd..e947c84eef943 100644
+--- a/drivers/mmc/host/sunplus-mmc.c
++++ b/drivers/mmc/host/sunplus-mmc.c
+@@ -294,6 +294,11 @@ static void spmmc_set_bus_timing(struct spmmc_host *host, unsigned int timing)
+ 		value = readl(host->base + SPMMC_SD_CONFIG0_REG);
+ 		value |= SPMMC_SD_DDR_MODE;
+ 		writel(value, host->base + SPMMC_SD_CONFIG0_REG);
++		/* DDR mode needs rd_crc_dly=1 */
++		value = readl(host->base + SPMMC_SD_TIMING_CONFIG0_REG);
++		value &= ~SPMMC_SD_READ_CRC_DELAY;
++		value |= FIELD_PREP(SPMMC_SD_READ_CRC_DELAY, 1);
++		writel(value, host->base + SPMMC_SD_TIMING_CONFIG0_REG);
+ 	} else {
+ 		value = readl(host->base + SPMMC_SD_CONFIG0_REG);
+ 		value &= ~SPMMC_SD_DDR_MODE;
 -- 
 2.53.0
 
