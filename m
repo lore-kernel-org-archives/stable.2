@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797812584;
-	b=ikH41yoIgrcyyWu4An5FZQ6s22uJHrP0jxNKBMTMasU/Ub08xfy2+cL7FntV8FdLOicR
-	 eaS48FA+3KEKmxd4TNjskaW/a/oXNXds64IiqfC0LhTImWeoguIaeBnuyQS2SeSk+mG+l
-	 0d2Ri2u6bkHKu3917hMZCpOPjnUJbYCWL0y9phf92FJhOL/3HKj4cKczC74L3ofAZjq7n
-	 v6L4Y7GBgdNsKYo8bKT3o9+C6wFJdHlpSMx3WwQUPuoDf21RdNBBw0Ag7TAcVSU0xgVP6
-	 Ygdl0Syvry5oEUBjuZs94OaoPmAkGwwJEUu54UBnjjspFE6UldryF866VSxAWmeuBlg==
+	t=1797812712;
+	b=K7JL5CgWJ4P+jN4ngwsiWTthyAZ9fTj0OhntujNnDDY+T1vtUw1gw+zv0bzmd+uJ4fXu
+	 qL+yoaumroB6UnM7cB/X7rVLHx6ND5FV4HCOEKnX1+VOGJbhoBU1udpfV5iVEAHHqCRmh
+	 e0ApmTnShx8rVWD75ki7EBy87b/ZhJEyoMCkRNlI4PM7lJKbGaPT9GqbrvA0p+mUmK7Xm
+	 bvvqFMgXTia5ihYFH8IMcHcFBa5RUMXesNV1XDgfZShXuDrrXfhjdKgctJ5qpZjLLu1cg
+	 Fgj/t+B7qUwcLax9JOxVsnfZ/OVilaPYTmGrtv6wAVllGymhAwBj5GhYvqJlSjc5ZgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797812584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797812712;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9wFqENH17gz4PyjF1pSc2k/31w1VdkWFlk4UcRW2ZJ0=;
-	b=H5Job1fJDwSZAaLpc3Y1xKZPJOmSwOu00L65ooeVyXKl/A2MqL99av5m1VLMmk0oRJck
-	 g3Vkno0NdRVtc+RU02qLsqBBaLw1CoHKhPo1XdXt84gYahHmsDOdHBQ2k4UE8OaDLkrXx
-	 1a4rjv8aoAwNj2a5QSGLygT71n7T/u6CNQX5C1ORc16cx6cNXJ+DxxNcSc868dwAj1sXz
-	 4jWAyHaprFw6tkLruwbJRyADkWe7rzqD3K3ufTsiUhQRdzfK0kEKIVEn6zsF4HHI4V+dV
-	 n9v7jY2MvIIT9a6JhuKf8yYdWjsLRx/q0WrM7pD1SjSW27Nl4hSSHGjyUW86DZTw4LA==
+	bh=GFN6atq7SJ+yG69rC4kmaglGYnHh9MLXiIqScFHgD6A=;
+	b=RgwAoDN0jJU1pkbm1DSatyAgFtXY5aa1BsUeqWnxpuxWR9aoq+xPe7Jel0Dpd9lKqW/x
+	 8Rr2ssetELgcizk3O/EOtZhmedpqEwcy9sYMd+Jzmc/aMDVJy5eHt43ZOy522D6+E9VMb
+	 aOv0J964R3saRuTy8eXAxucjI3SU8pHO6L6QahcMaBXJJSwl1jKC4U9t6l5XzEGGmi68I
+	 +/6jyGu9Ri18+HnDnMAx0ckbiHkqvI4+oI1RkC+hclHE67j+Ce60ZT2XNsAPOHLseiBXa
+	 2iy4w7Z5qkifhdLmbF8Y6bsYO8cAtiMHj4zsAG6iy2Q8xqImZobzbgbtYL6RUU8E13A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKV3aH3z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rc2Df8oZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0A6606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:23:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56BF0606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:25:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKV3aH3z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 543A51F000DA;
-	Mon, 21 Dec 2026 00:23:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rc2Df8oZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18F961F000D9;
+	Mon, 21 Dec 2026 00:25:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797812583;
-	bh=9wFqENH17gz4PyjF1pSc2k/31w1VdkWFlk4UcRW2ZJ0=;
+	s=k20260515; t=1797812711;
+	bh=GFN6atq7SJ+yG69rC4kmaglGYnHh9MLXiIqScFHgD6A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CKV3aH3z2PQ1scBGSjPJTp5t6hElbG3k0uwL0ILs6t1gRn1sv2IrOI3P1oi51ku8X
-	 oUmhhyzrFf9+L/wiY8n8BkmUdBdcNjL0FuOi6oHLPLs3saUc/YbLypW/fGQ8xZ7aGw
-	 DpsJYL4czn59tqULczt7O8HFZQkeBgC/nA49G4Hijfbdp/ftMZw+OQ+63neHG1dPXN
-	 3Jfbdt06MhFrwndm1K4v4MxKbRzg8bZTqsiP53QtmlrhZes/CnApQ6+ompDFoffh0E
-	 i8WNcASq26862JoV3wJk7E2kRjgAfZTNRT6ItbnFdkyTEkr6wCaMAPld6+g3JDJXld
-	 /7SwVnU0EGg9w==
+	b=Rc2Df8oZUdADCL8nXMEjSbPZy00ixDFVcEkImjf1UDuNA84V8svZ4oOvrkQqVXQpq
+	 qncJ0yWrMw2jguLu6N8G9C1ojUeGZNy1tR+hTYFf2TG6lYjJTaVS1q3aGW3Pxxe8c5
+	 IzIN/tV7RmbVg1sKJc3jKO5nmhcX1Dvxcn0USg3h1H5/Rps+YMmBi0r2epvGm/BMPr
+	 tJRMM0+oY7i2oea1V67uiaOMdXT1cXFXiZXS1q3MIV2bJajErTFI/WMzXXCrGU1+le
+	 /3JuZvFZEmZWBCa8erbYEhOuvgiKtLoq4jSdwFg20JBKr0M/+GPZU65bOIt1dfdTwK
+	 VeO1dJ91quI7w==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Tian Xuechen <202300460064@mail.sdu.edu.cn>,
+Cc: Vitor Soares <vitor.soares@toradex.com>,
+	Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Advait Dhamorikar <advaitd@mechasystems.com>,
 	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] pmdomain: arm: Unregister SCPI domains on removal
-Date: Sun, 20 Dec 2026 19:23:02 -0500
-Message-ID: <20261221002239.218303-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] pmdomain: imx8mp-blk-ctrl: fix suspend/resume order
+Date: Sun, 20 Dec 2026 19:25:10 -0500
+Message-ID: <20261221002503.242622-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122033-polymer-smooth-d225@gregkh>
-References: <2026122033-polymer-smooth-d225@gregkh>
+In-Reply-To: <2026122050-crept-gizmo-499e@gregkh>
+References: <2026122050-crept-gizmo-499e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,112 +64,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+From: Vitor Soares <vitor.soares@toradex.com>
 
-[ Upstream commit c352eff001cd970ba4e2510c52f16d7d94d849ab ]
+[ Upstream commit f7185c1b07dc2441d2d8a659f224e27edca04d0d ]
 
-The SCPI driver releases its domain storage on removal without
-unregistering the provider or domains. Remove the provider before
-freeing its domains and unwind previously initialized domains if probe
-fails.
+As in imx8m-blk-ctrl, the GPC domains behind the HSIO and HDMI blk-ctrl
+are driven through the virtual devices from
+dev_pm_domain_attach_by_name(), which have no parent and no device link
+to the blk-ctrl or its consumers, so nothing orders them in dpm_list.
 
-This issue was found by our static analysis tool under development.
+On Verdin iMX8MP, with the phy-fsl-imx8m-pcie module loaded after the
+HSIO blk-ctrl has probed, the virtual devices are suspended before the
+PCIe PHY, and the CPU hangs in genpd_suspend_noirq() of
+32f00000.pcie-phy with the HSIO bus domain already off. The system
+never completes suspend to mem.
 
-Fixes: 8bec4337ad40 ("firmware: scpi: add device power domain support using genpd")
+Add a stateless device link from the blk-ctrl to each virtual device,
+bus domain included, so they are suspended after and resumed before the
+blk-ctrl and its consumers.
+
+Fixes: 556f5cf9568a ("soc: imx: add i.MX8MP HSIO blk-ctrl")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Co-developed-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Used .remove_new instead of .remove for the void-returning SCPI removal callback. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/firmware/scpi_pm_domain.c | 41 +++++++++++++++++++++++++------
- 1 file changed, 33 insertions(+), 8 deletions(-)
+ drivers/soc/imx/imx8mp-blk-ctrl.c | 29 +++++++++++++++++++++++++++--
+ 1 file changed, 27 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/firmware/scpi_pm_domain.c b/drivers/firmware/scpi_pm_domain.c
-index 800673910b511..66ddcafda9ac8 100644
---- a/drivers/firmware/scpi_pm_domain.c
-+++ b/drivers/firmware/scpi_pm_domain.c
-@@ -61,6 +61,21 @@ static int scpi_pd_power_off(struct generic_pm_domain *domain)
- 	return scpi_pd_power(pd, false);
- }
+diff --git a/drivers/soc/imx/imx8mp-blk-ctrl.c b/drivers/soc/imx/imx8mp-blk-ctrl.c
+index 5357711b2584c..bac93db9271e7 100644
+--- a/drivers/soc/imx/imx8mp-blk-ctrl.c
++++ b/drivers/soc/imx/imx8mp-blk-ctrl.c
+@@ -557,6 +557,17 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(bc->bus_power_dev),
+ 				     "failed to attach bus power domain\n");
  
-+static void scpi_pm_remove_domains(struct genpd_onecell_data *data)
-+{
-+	int i;
++	/*
++	 * Make the genpd virtual devices suppliers of the blk-ctrl so that
++	 * they are suspended after and resumed before the blk-ctrl and all
++	 * its consumers.
++	 */
++	if (!device_link_add(dev, bc->bus_power_dev, DL_FLAG_STATELESS)) {
++		ret = dev_err_probe(dev, -EINVAL, "failed to link to bus\n");
++		dev_pm_domain_detach(bc->bus_power_dev, true);
++		return ret;
++	}
 +
-+	for (i = data->num_domains - 1; i >= 0; i--)
-+		if (data->domains[i])
-+			pm_genpd_remove(data->domains[i]);
-+}
-+
-+static void scpi_pm_domain_remove(struct platform_device *pdev)
-+{
-+	of_genpd_del_provider(pdev->dev.of_node);
-+	scpi_pm_remove_domains(platform_get_drvdata(pdev));
-+}
-+
- static int scpi_pm_domain_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -104,9 +119,10 @@ static int scpi_pm_domain_probe(struct platform_device *pdev)
- 	if (!domains)
- 		return -ENOMEM;
+ 	bc->power_off = bc_data->power_off;
+ 	bc->power_on = bc_data->power_on;
  
--	for (i = 0; i < num_domains; i++, scpi_pd++) {
--		domains[i] = &scpi_pd->genpd;
-+	scpi_pd_data->domains = domains;
-+	scpi_pd_data->num_domains = num_domains;
- 
-+	for (i = 0; i < num_domains; i++, scpi_pd++) {
- 		scpi_pd->domain = i;
- 		scpi_pd->ops = scpi_ops;
- 		scpi_pd->genpd.name = devm_kasprintf(dev, GFP_KERNEL,
-@@ -114,7 +130,8 @@ static int scpi_pm_domain_probe(struct platform_device *pdev)
- 		if (!scpi_pd->genpd.name) {
- 			dev_err(dev, "Failed to allocate genpd name:%pOFn.%d\n",
- 				np, i);
--			continue;
-+			ret = -ENOMEM;
-+			goto err_remove_domains;
+@@ -613,6 +624,15 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 			goto cleanup_pds;
  		}
- 		scpi_pd->genpd.power_off = scpi_pd_power_off;
- 		scpi_pd->genpd.power_on = scpi_pd_power_on;
-@@ -125,15 +142,22 @@ static int scpi_pm_domain_probe(struct platform_device *pdev)
- 		 * The SCP firmware itself may have switched on some domains,
- 		 * but for reference counting purpose, keep it this way.
- 		 */
--		pm_genpd_init(&scpi_pd->genpd, NULL, true);
-+		ret = pm_genpd_init(&scpi_pd->genpd, NULL, true);
-+		if (ret)
-+			goto err_remove_domains;
-+		domains[i] = &scpi_pd->genpd;
+ 
++		if (!device_link_add(dev, domain->power_dev, DL_FLAG_STATELESS)) {
++			ret = -EINVAL;
++			dev_err_probe(dev, ret, "failed to link to %s\n",
++				      data->gpc_name);
++			dev_pm_genpd_remove_notifier(domain->power_dev);
++			dev_pm_domain_detach(domain->power_dev, true);
++			goto cleanup_pds;
++		}
++
+ 		domain->genpd.name = data->name;
+ 		domain->genpd.power_on = imx8mp_blk_ctrl_power_on;
+ 		domain->genpd.power_off = imx8mp_blk_ctrl_power_off;
+@@ -623,6 +643,7 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 		ret = pm_genpd_init(&domain->genpd, NULL, true);
+ 		if (ret) {
+ 			dev_err_probe(dev, ret, "failed to init power domain\n");
++			device_link_remove(dev, domain->power_dev);
+ 			dev_pm_genpd_remove_notifier(domain->power_dev);
+ 			dev_pm_domain_detach(domain->power_dev, true);
+ 			goto cleanup_pds;
+@@ -666,10 +687,12 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ cleanup_pds:
+ 	for (i--; i >= 0; i--) {
+ 		pm_genpd_remove(&bc->domains[i].genpd);
++		device_link_remove(dev, bc->domains[i].power_dev);
+ 		dev_pm_genpd_remove_notifier(bc->domains[i].power_dev);
+ 		dev_pm_domain_detach(bc->domains[i].power_dev, true);
  	}
  
--	scpi_pd_data->domains = domains;
--	scpi_pd_data->num_domains = num_domains;
--
--	of_genpd_add_provider_onecell(np, scpi_pd_data);
-+	ret = of_genpd_add_provider_onecell(np, scpi_pd_data);
-+	if (ret)
-+		goto err_remove_domains;
++	device_link_remove(dev, bc->bus_power_dev);
+ 	dev_pm_domain_detach(bc->bus_power_dev, true);
  
-+	platform_set_drvdata(pdev, scpi_pd_data);
+ 	return ret;
+@@ -686,12 +709,14 @@ static int imx8mp_blk_ctrl_remove(struct platform_device *pdev)
+ 		struct imx8mp_blk_ctrl_domain *domain = &bc->domains[i];
+ 
+ 		pm_genpd_remove(&domain->genpd);
++		device_link_remove(&pdev->dev, domain->power_dev);
+ 		dev_pm_genpd_remove_notifier(domain->power_dev);
+ 		dev_pm_domain_detach(domain->power_dev, true);
+ 	}
+ 
+ 	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
+ 
++	device_link_remove(&pdev->dev, bc->bus_power_dev);
+ 	dev_pm_domain_detach(bc->bus_power_dev, true);
+ 
  	return 0;
-+
-+err_remove_domains:
-+	scpi_pm_remove_domains(scpi_pd_data);
-+	return ret;
- }
- 
- static const struct of_device_id scpi_power_domain_ids[] = {
-@@ -148,6 +172,7 @@ static struct platform_driver scpi_power_domain_driver = {
- 		.of_match_table = scpi_power_domain_ids,
- 	},
- 	.probe = scpi_pm_domain_probe,
-+	.remove_new = scpi_pm_domain_remove,
- };
- module_platform_driver(scpi_power_domain_driver);
- 
+@@ -708,8 +733,8 @@ static int imx8mp_blk_ctrl_suspend(struct device *dev)
+ 	 * can power down our domains and more importantly power them up again
+ 	 * after resume, without tripping over our usage of runtime PM to
+ 	 * control the upstream GPC domains. Things happen in the right order
+-	 * in the system suspend/resume paths due to the device parent/child
+-	 * hierarchy.
++	 * in the system suspend/resume paths due to the device links to the
++	 * genpd virtual devices added in probe.
+ 	 */
+ 	ret = pm_runtime_get_sync(bc->bus_power_dev);
+ 	if (ret < 0) {
 -- 
 2.53.0
 
