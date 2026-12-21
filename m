@@ -1,96 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853833;
-	b=wlFqgsCyH7OxaFCND/npWlMtqQ91ZU4i9iFxYEwVN0o7vZYX7P61XVAoSy55DlrhSSIA
-	 sXKUH76eFwjE03ZNQVyrj7AwIXqYcX75pj98EidiUT7pa0unYlkhsqIYjyPPyhUG8iY5N
-	 YxujZSr0LVpGE5CdswRDkjQfSoylKEuZulx75n1+2pNVxYv8XavUIBQklq6QFosSX9WQh
-	 Px1rk3jvGEXUlhqWlAQB3CxPV++WgNmnRka8pTNOjzCVOxF6srTpHOf0DDSMZVI7DfqgO
-	 RNSqpbsjilrIdhoUyu9LvB2prfG8CqHOjy6PZkR89fltO6jFtZKKyxI05hmaiZ2nvMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853833;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797854033;
+	b=rIXI9uiZIGoHGoKqjLciLye57m+E4Ph2S49xQ5Xdvk/oz6FyWoHIvC9PKUznTSheZKL4
+	 KAQ6ivrmXlRbtNtJoh9yyYxKsn5sSYiN+38Wt7w0VTM5HMS/QvUiUvkOFr6rdzNykXEOe
+	 /AVXrb66E4IqTvb+ivl0Y0AAfycYAnY8mikSDvIXCOQN1xziDiyGVo/y/WpxJhnDGLc7Z
+	 gRSIN6E7oQwDFH4DAGMosKP6oh+nLRcR2yP1VpOKVmbhxJEfzE9feKkcGLfcic444UiVF
+	 qxgjwFJ4eGWoAicpV8Dr65og5JxIe9s5q23MMV86+HYPdHgXbTC5+72iNMJ9H5o78iA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854033;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NdxVMcv/OJSMjJ4z1TSSZjQBjLWEHDnuRHgbMwbHD98=;
-	b=YcspB9D+GGcO0l0Pnhn6TodWX85qsZct9bsNF4OVN2t903nAiw1x1NP6KzEQjO8t6Plu
-	 6AwZZX2jiIeMbiMgBkVjlNzH3mdT92Lh78DCKSKwAqOmpG621DAvA6e8Jbez0UZ4dc8dk
-	 2KUws6n/GB+/lAz4DJNdsONlFSbNqiWOucc92G8plWJgg97yRMirBHiLpXBRwE4fuOUs9
-	 LKL8Dn++HxcQyUCzrfC1d2WvyHciE8DHaTZn3cXNsDIxt7e/MEM1wqT9Lg0MazwhZRsc3
-	 L9LNNMGxm0nJtseS0jTYRRP/dEOcZBzJGpnlUA5Okw/nV55K/PYlaP3jdcdxAu6zbnQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ionos.com;
-	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b="EkSz8/fv";
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
+	b=v6ADIYb7hah9y2fv6ZAifBiMOztUpgB2tZFcNEKjNdOsgiiV5/ddBYK5Mzd0PN9Xd50N
+	 FfSHMTtwjI7tM1R4k9BXI8870l2yko9+uKjbvP8u3qFP+/bqJr31TmkSc02Opkr5ZEaRT
+	 LJMSTmfDanpTMcgtCkFdAUYqg7txn9Z5bKZ7UUV3hJt8OrvOjHCc2vAkG4r05+Lsf04fA
+	 xfes7aEk2LTdv6n9ll30mF3T6Mje+jYbiKhjYAKl86Pp2O2IRvDFK5qFLqcN166+wXH0v
+	 SAgy2tcnGdrTOxQYT5DBIc/EgVmRvw6tqTpfO7C6XEGiO0iKPMzcx3mvh8AEvfLNTjA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vMjvIJfd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.181
+Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com [209.85.221.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C83D606A6A1
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 11:50:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C83D606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC4A606A332
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 11:53:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FC4A606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=EkSz8/fv
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ee4098b973so1405664f8f.2
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 03:50:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vMjvIJfd
+Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5f19b8bba8fso24607e0c.1
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 03:53:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797854032; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HbLLjsrDXK9txWr4rNZmcGvhR/D9e8K+rKmvxjk7u28cMJ93wTrACgLMrbse4ERBCL
+         ymNe29uaD7TbO7qmJ/+auF9FtUJTlU8vWnxMsFI9YoxzB/SAHZ0TR3/QSpIR4Mjl//fg
+         cnrTq88YYcoZ2yWOn0vLpgFfsBrn2e3MZw1Kf4ZRXqxU/4RtJPkIcIvyVVem6TJXGABH
+         iL1j4VUnK9rwLzfexpiWlNGMKFK66Ct6rNJbimLs7vDICMRhq1xijqs4PGRAupOYZSjg
+         1YlJaPxgVFbHSKbSo35WBLSQkdNzq7HO0yOJwUK/ocCytymTCLmPuZ4JguoM+eIOXvBc
+         dAuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
+        fh=SIAl3HWWFSEsUizXvXwzGlH5hOwsEqHIGhv2GfOb7ZQ=;
+        b=e5LQQek38g/9SqoREJEXnNBFnEXbOngiBCssOJWePH7mqnHh3zkPnBMu/PBw3eaOAh
+         OCaaVstOx0ktXXZzSNUJSk/NqXo003tHnUQzf/qEpr9TJaJ4fuksTtiurMNH06s+VWXi
+         UJNUbkUU7iiEhaR4bBafhJQ01L/xgEJ/DWXohPJ6roW2tU7u5TlC7ktiytYOc3PRD0d8
+         D4CZIngyZ3U9DqEsAuXikIpZasGfFcc0Y1uvDLVxnaOcccf3Uj57TbZzIwxKNw9kLMy2
+         NTf+YzvhHeH89VYlwsmaOAqmkKRljm7JfFflJWkH5CFYsm3H3pI1jrv4TjY4GOFuznip
+         Nylw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797853830; x=1798458630; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NdxVMcv/OJSMjJ4z1TSSZjQBjLWEHDnuRHgbMwbHD98=;
-        b=EkSz8/fvcFCJrN/7ywuElpxxNqSbRU/t4SC9KW537VJlljCVWvKWptF7pyHugP59Wc
-         KnfSAn8ohytNIJYXyzL11ukJTy4YYg9f0P42qZEBu0a8294FK42suPXsRY2ttUD3uBHJ
-         R94VdvhlTn6D4QyZpekDv/hqlOf/+NiFHFtSDMuLt+82MyPD3H/O0hIfKRIey71iHeVH
-         VmbyASPZf1I7r/zTwSz19ohvP43VjUYuJifcsmKJGFQGjrsgHPyLi3yGZDW1w5aTZwsO
-         0WqBCX08YOeAX21U3QrNK4zT8obrW23mBGh+EW6vUur3jzaT5exGAnRz+Mw6hO8Pmxtr
-         9tTQ==
+        d=gmail.com; s=20260707; t=1797854032; x=1798458832; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
+        b=vMjvIJfdEEXXv/QYFEjDHYMlGbNyov1fm6jknjEnln5ZMc7yotrI4ei28rBGh3uUzj
+         n8Xm+pBQRU9Hc/UmTzPsocxEUKW47X3tIrkF3Pm8FqweLdyNy8yVRm15XuResWOUurGH
+         TWjDBBLrhTMj8AvfVgGBdMA8yrnkrpXpJiiu1Nw/cvc+RL7KxA9GKAojuw4MsdatQ3+k
+         GW+37f43TxQaSPK9PB9/4abPaBXyYsvN4spxapVWWi7nQyiTkMlLVQLuqs1FZ9ZCB5VR
+         y4y1J0T+Y3L+JcI3ayWoK79x8s2tTnU+bCjYjP/QCj3kWxUKP96+I9ZeVFA5RnPSZrHE
+         rOxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797853830; x=1798458630;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NdxVMcv/OJSMjJ4z1TSSZjQBjLWEHDnuRHgbMwbHD98=;
-        b=CgkryltHbf+TiCWMgKNebgoGgmFpCuCfIeM6flw8UGUXUyA0GUmg9SQ+GiqMYW4SY4
-         6+q5O4ar8kJBuiwZ2Lp6yL6ZHw7KtvUJnKQNJ+ZXRNc3BgJwovMdWbuw0hZZn+LLCKnP
-         2du/oIbQFbRzi/vx6QuNoVMv7NKnvnnp541Zy09cMGE7ZeRqaSVHPJJ8G3CEmCfKmB+j
-         ogGpOxDJSRVWC5IW9XJcgYm24RFEqvjsu1v4XukW7vGtWZQCNW+VTLMyFzS303IwldTQ
-         xOwvJgVy3ES0zBxzoNkaE3Mnlxp/7ak9qe7ozF1O7SWBWwQEFH5EjGV3UNRlxMF1xAOO
-         rU7g==
-X-Forwarded-Encrypted: i=1; AL+hErFAJcqxKA9KV7A0P3ZhXoERCplo7/oF2flVyn1QZP87GsfMgwr8yNCRBv/5ZL0K+8zmooKqnys=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGtMH5vVghKFpTKmI0+wkSAn/c+bH2Mr6kTUSiasuwmqUtaK2V
-	Npnbr2VWj8N92Gz79OaqJRq94SFMht29xaUlzGvklsSKtSwRyAlkn9TvrRgt4sJ/WSA=
-X-Gm-Gg: AZFdTZfu0yZrMwTE4AT9gkMUcmgaTF3QgPANs7GsDRhU8BoDAWJ4HOUA7ah99FxP67A
-	x7V6s+bo1YtgYoTj/leD3qGzJsdx73AOPTrk1mFbxGBpiDScw4YwY2nnzHoiOpQc7it+gNccMH0
-	ieMXvjFqzawtvT/tQBiy87WOcbKR0t/MtNQyKf0wJf7HXJQApu0Nu33PHRt+q0GttgrFZO/4T/G
-	qkT4QkFBy53tARL77PY263pAus83CFlOl4/Ov4/RIQaIXlpgJh/sJAjkSoUlhdH91o95n43Lixt
-	wFgn8cBNDT/+afhWbJDvFHUYsx6+3/0EfiOnNPTCdzLRnHSKy2TM9azh3PXewYfOWPjg8HuhGRd
-	eJTjKDnq5Ifdxo2u1Wst1bzeRhCi8B98U0zdkL4/enpg/a9cu89futMwBcTNwd5vhYkA/UpN20I
-	RXNQMexQ/L3T2NASxVpoWNAR1uYNVb3c/LvmR8NMG302YwBBw7E4wonGRV9xfRuL7Oj7EMcb9VY
-	Aukb8h/iiD9s2/y/7SVzoZXBkc0BLmTQrSII0KAOJqURgGJRVFBZ0R7zA8HYuoV42Oa0Yfp+gve
-	1klvS8duVm1vqRX9SQkPK+3YYo1ArvryWtIZIC85VW30yeKGRycLkBEEWVYFkOkHVXOc3BpO8J0
-	upW2IIR0nMm0Duy4fna23X/Dlqmr7q3i4ggSCLvJ7/uxBS6g7jeQ=
-X-Received: by 2002:a5d:6f13:0:b0:4e8:9fe2:c825 with SMTP id ffacd0b85a97d-4eef630b743mr10868424f8f.37.1797853830400;
-        Mon, 21 Dec 2026 03:50:30 -0800 (PST)
-Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f460e1sm16683163f8f.16.2026.12.21.03.50.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 03:50:30 -0800 (PST)
-From: Max Kellermann <max.kellermann@ionos.com>
-To: idryomov@gmail.com,
-	amarkuze@redhat.com,
-	xiubo.li@clyso.com,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Max Kellermann <max.kellermann@ionos.com>,
-	Mateusz Guzik <mjguzik@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] ceph: fix deadlock bugs by making iput() calls asynchronous
-Date: Mon, 21 Dec 2026 12:50:27 +0100
-Message-ID: <20261221115027.700069-1-max.kellermann@ionos.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1797854032; x=1798458832;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jl6ZmpGvgN29aqBLu9yoMCqEqTB+VpkDttU1EuE0W5s=;
+        b=Nrp5dZO9vkJuVqEoQtQTtOg8emGOdEc3xSsKBs+wW9jm+qdDyUKwr33YFO6bLJtYzm
+         AjS8oredQ3NPg+XA778l1s+wXtx71Gz8RXvCQlKfh5IvIcqJNVoftiPsHczgqTO7+Z/D
+         TDjwEqlbqDiv0Nzn0UfCFxxCOM4chtYDERM+dpWdjd9tZGHIRWu1A6Eu++s/J1beXrBP
+         M95mjOH7n9lEs99y6z0QrwGZ9OJ82ufOn3MLnhwkP8anHpjOlbM3QIGPrNbK827ZlRsw
+         LTZ2tt4tqlWbnV52OOkf/oGftdn95w1mfTt74PhjUgTMkVoRQh0i2T5Hkj1wodA57WrC
+         cw7w==
+X-Forwarded-Encrypted: i=1; AL+hErFuw7o1kpaiylS4Iz07vgSZk+m9A1inRdUFIbPwTTscxvQLzYhZK+19oaa0jwChoBO0F2ZKioo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAjmi4Oq5IQpa+LaRRR+t3474y6hUM4zVTFQus4LPiz0/uo5jF
+	mGr+7LMFGiBqEN5QFOKIWzxg3DvqG+5tO3TRcWsDnYGVJWmOXNkf4E/eO/n4bZPYkEav2Ooe/Yo
+	RpdwndbVzzz5VsdnoSQXVZGTypCGSoGA=
+X-Gm-Gg: AZFdTZcEbcwifUPYE69a7C+gQSm+k6tAqEyx5j8ExmLRGRpg0m+xE1DKFJTW5NetMGG
+	MqLw7Gw56SsbCVH70FgSQUGRCTEFHjckQO53p/IDlj8plJGeSULywKQqTz1/E8GZ1nsjSlfxspW
+	dfW4baN5pUduWTRtVwVgUzX2utuuD6WiUjUV1SkPMWV0HrKXxzPmBJECLOsw8GzCyLpxF8S17Xz
+	kyLnW75gmwRzKjkudFkcemwuWwcE8v79ri2GTgh5Hft1gj47ZW+f38dGY3bpvYQ1C9K6DpJpyQ/
+	VrV+xYF+X+04VrW+SnYMpzWmeZnFtXGSBlMOx4XKHUwqki0bfjFDI20jGCBj4pOE6BcBPSbsK8I
+	lAfHohTb45azMQO2PL9k+/sJYT3IAXFfPdAT2AjXoq2MaToQuAsvXoic83cFEQs/p6Sx8npD379
+	IW9gGPQ5jp2gdn2Nw9hCeUcz62kmVM90g5UtU8
+X-Received: by 2002:ac5:c778:0:b0:5f0:355a:37c4 with SMTP id
+ 71dfb90a1353d-5f1d4ba7abcmr1312063e0c.14.1797854032400; Mon, 21 Dec 2026
+ 03:53:52 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,694 +105,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261220142710.2727-1-lianux.mm@gmail.com>
+In-Reply-To: <20261220142710.2727-1-lianux.mm@gmail.com>
+From: Kairui Song <ryncsn@gmail.com>
+Date: Mon, 21 Dec 2026 19:53:15 +0800
+X-Gm-Features: Aa3M54oB67h_iIbhgHBReRwSkGcOMkHvn0lbRqE1jidfAr3P7PPUIsJbGztBihc
+Message-ID: <CAMgjq7DZdCEMfGNiAoKC2LYku2CgB1fp-gVvqZfYW5kAV10=hw@mail.gmail.com>
+Subject: Re: [PATCH] mm/swap: mask the off-list bit when checking whether swap
+ is full
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
+	Chris Li <chrisl@kernel.org>, Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, 
+	Kunwu Chan <kunwu.chan@linux.dev>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The iput() function is a dangerous one - if the reference counter goes
-to zero, the function may block for a long time due to:
+On Sun, Dec 20, 2026 at 10:27=E2=80=AFPM Lian Wang <lianux.mm@gmail.com> wr=
+ote:
+>
+> If try_to_unuse() fails before freeing any slots on a full swap
+> device, swapoff calls reinsert_swap_info() while the device is
+> still full.
+>
+> add_to_avail_list() clears SWAP_USAGE_OFFLIST_BIT with
+> atomic_long_fetch_and_relaxed(), which returns the old value with
+> the bit still set. Comparing that value directly with si->pages
+> puts the full device back on the available list, so subsequent
+> allocations can keep trying a device with no free slots.
+>
+> Mask the state bit when comparing the page count. Keep the existing
+> cmpxchg so that a concurrent free can still make the device available.
+>
+> Fixes: b228386cf237 ("mm, swap: clean up plist removal and adding")
+> Link: https://lore.kernel.org/all/f53b388e1bcf6840457fe5041e989a3c0d0cc4d=
+f@linux.dev/
+> Cc: stable@vger.kernel.org
+> Acked-by: Chris Li <chrisl@kernel.org>
+> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
+> ---
+> This was patch 10/19 in the v5 swap queue series [1]. I'm sending it
+> separately because it also fixes the current plist allocator. The
+> one-line change is the same. The commit message now describes the
+> swapoff error path.
+>
+> The xswap v8 series also includes this fix [2].
+>
+> [1] https://lore.kernel.org/all/0d61898075921b05c626accfa34a60e16472b556.=
+1795439990.git.lianux.mm@gmail.com/
+> [2] https://lore.kernel.org/all/20261203164336.864691-3-baoquan.he@linux.=
+dev/
+>
+>  mm/swapfile.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/mm/swapfile.c b/mm/swapfile.c
+> index 29a53951b628..3c79ff7f53ff 100644
+> --- a/mm/swapfile.c
+> +++ b/mm/swapfile.c
+> @@ -1326,7 +1326,7 @@ static void add_to_avail_list(struct swap_info_stru=
+ct *si, bool swapon)
+>          * that updater happen to be here, just skip adding.
+>          */
+>         pages =3D si->pages;
+> -       if (val =3D=3D pages) {
+> +       if ((val & SWAP_USAGE_COUNTER_MASK) =3D=3D pages) {
+>                 /* Just like the cmpxchg in del_from_avail_list */
+>                 if (atomic_long_try_cmpxchg(&si->inuse_pages, &pages,
+>                                             pages | SWAP_USAGE_OFFLIST_BI=
+T))
 
-- inode_wait_for_writeback() waits until writeback on this inode
-  completes
+Nice Catch!
 
-- the filesystem-specific "evict_inode" callback can do similar
-  things; e.g. all netfs-based filesystems will call
-  netfs_wait_for_outstanding_io() which is similar to
-  inode_wait_for_writeback()
-
-Therefore, callers must carefully evaluate the context they're in and
-check whether invoking iput() is a good idea at all.
-
-Most of the time, this is not a problem because the dcache holds
-references to all inodes, and the dcache is usually the one to release
-the last reference.  But this assumption is fragile.  For example,
-under (memcg) memory pressure, the dcache shrinker is more likely to
-release inode references, moving the inode eviction to contexts where
-that was extremely unlikely to occur.
-
-Our production servers "found" at least two deadlock bugs in the Ceph
-filesystem that were caused by this iput() behavior:
-
-1. Writeback may lead to iput() calls in Ceph (e.g. from
-   ceph_put_wrbuffer_cap_refs()) which deadlocks in
-   inode_wait_for_writeback().  Waiting for writeback completion from
-   within writeback will obviously never be able to make any progress.
-   This leads to blocked kworkers like this:
-
-    INFO: task kworker/u777:6:1270802 blocked for more than 122 seconds.
-          Not tainted 6.16.7-i1-es #773
-    task:kworker/u777:6  state:D stack:0 pid:1270802 tgid:1270802 ppid:2
-          task_flags:0x4208060 flags:0x00004000
-    Workqueue: writeback wb_workfn (flush-ceph-3)
-    Call Trace:
-     <TASK>
-     __schedule+0x4ea/0x17d0
-     schedule+0x1c/0xc0
-     inode_wait_for_writeback+0x71/0xb0
-     evict+0xcf/0x200
-     ceph_put_wrbuffer_cap_refs+0xdd/0x220
-     ceph_invalidate_folio+0x97/0xc0
-     ceph_writepages_start+0x127b/0x14d0
-     do_writepages+0xba/0x150
-     __writeback_single_inode+0x34/0x290
-     writeback_sb_inodes+0x203/0x470
-     __writeback_inodes_wb+0x4c/0xe0
-     wb_writeback+0x189/0x2b0
-     wb_workfn+0x30b/0x3d0
-     process_one_work+0x143/0x2b0
-     worker_thread+0x30a/0x450
-
-2. In the Ceph messenger thread (net/ceph/messenger*.c), any iput()
-   call may invoke ceph_evict_inode() which will deadlock in
-   netfs_wait_for_outstanding_io(); since this blocks the messenger
-   thread, completions from the Ceph servers will not ever be received
-   and handled.
-
-It looks like these deadlock bugs have been in the Ceph filesystem
-code since forever (therefore no "Fixes" tag in this patch).  There
-may be various ways to solve this:
-
-- make iput() asynchronous and defer the actual eviction like fput()
-  (may add overhead)
-
-- make iput() only asynchronous if I_SYNC is set (doesn't solve random
-  things happening inside the "evict_inode" callback)
-
-- add iput_deferred() to make this asynchronous behavior/overhead
-  optional and explicit
-
-- refactor Ceph to avoid iput() calls from within writeback and
-  messenger (if that is even possible)
-
-- add a Ceph-specific workaround
-
-After advice from Mateusz Guzik, I decided to do the latter.
-ceph_iput_async() drops a reference that is not the last one right
-away.  The last one is donated to a per-filesystem lockless list,
-which a work item hands over to the existing per-inode work_struct of
-ceph_queue_inode_work(): ceph_inode_work() calls iput() at the end,
-and slow evictions still run in parallel.  If that work is already
-queued, it holds its own reference, so ours is put again
-asynchronously.  The unmount and reconnect paths flush the list before
-waiting for the inode work.
-
-This patch adds ceph_iput_async() and converts lots of iput() calls to
-it - at least those that may come through writeback and the messenger,
-and those under snap_rwsem or the MDS client mutexes.
-
-Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
-Cc: Mateusz Guzik <mjguzik@gmail.com>
-Cc: stable@vger.kernel.org
----
-Link to v1: https://lore.kernel.org/ceph-devel/20250917124404.2207918-1-max.kellermann@ionos.com/
-Link to v2: https://lore.kernel.org/ceph-devel/20250917135907.2218073-1-max.kellermann@ionos.com/
-
-v3:
-- donate the last reference to a per-filesystem lockless list, from
-  which a work item hands it to the inode work; queueing the inode
-  work directly failed if ceph_queue_inode_work() had queued it
-  already, which leaked the reference
-- flush that list before the inode workqueue, until both are empty,
-  and drain them before kill_anon_super() and in ceph_mdsc_stop()
-- also defer the iput() calls in the quota checks, in
-  ceph_fill_trace(), the readdir prepopulation, ceph_fname_to_usr()
-  and create_request_message(), which run under snap_rwsem or MDS
-  client locks
-
-v2:
-- use atomic_add_unless() instead of atomic_dec_and_test() to avoid
-  letting i_count drop to zero, which may cause races (thanks Mateusz
-  Guzik)
----
- fs/ceph/addr.c       |  2 +-
- fs/ceph/caps.c       | 16 ++++-----
- fs/ceph/crypto.c     |  2 +-
- fs/ceph/dir.c        |  2 +-
- fs/ceph/inode.c      | 77 +++++++++++++++++++++++++++++++++++++++++---
- fs/ceph/mds_client.c | 39 +++++++++++++---------
- fs/ceph/quota.c      |  8 ++---
- fs/ceph/snap.c       | 10 +++---
- fs/ceph/super.c      | 10 ++++--
- fs/ceph/super.h      | 15 +++++++++
- 10 files changed, 138 insertions(+), 43 deletions(-)
-
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 66aeb41d0a73..4a19fb74a6c0 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -521,7 +521,7 @@ static void finish_netfs_read(struct ceph_osd_request *req)
- 	subreq->error = err;
- 	trace_netfs_sreq(subreq, netfs_sreq_trace_io_progress);
- 	netfs_read_subreq_terminated(subreq);
--	iput(req->r_inode);
-+	ceph_iput_async(req->r_inode);
- 	ceph_dec_osd_stopping_blocker(fsc->mdsc);
- }
- 
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 83d98c6d27d5..7e6e8d7a64df 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -1951,7 +1951,7 @@ void ceph_flush_snaps(struct ceph_inode_info *ci,
- 	spin_unlock(&mdsc->snap_flush_lock);
- 
- 	if (need_put)
--		iput(inode);
-+		ceph_iput_async(inode);
- }
- 
- /*
-@@ -3605,7 +3605,7 @@ static void __ceph_put_cap_refs(struct ceph_inode_info *ci, int had,
- 	if (wake)
- 		wake_up_all(&ci->i_cap_wq);
- 	while (put-- > 0)
--		iput(inode);
-+		ceph_iput_async(inode);
- }
- 
- void ceph_put_cap_refs(struct ceph_inode_info *ci, int had)
-@@ -3706,7 +3706,7 @@ void ceph_put_wrbuffer_cap_refs(struct ceph_inode_info *ci, int nr,
- 	if (complete_capsnap)
- 		wake_up_all(&ci->i_cap_wq);
- 	while (put-- > 0) {
--		iput(inode);
-+		ceph_iput_async(inode);
- 	}
- }
- 
-@@ -4340,7 +4340,7 @@ static void handle_cap_flush_ack(struct inode *inode, u64 flush_tid,
- 	if (wake_mdsc)
- 		wake_up_all(&mdsc->cap_flushing_wq);
- 	if (drop)
--		iput(inode);
-+		ceph_iput_async(inode);
- }
- 
- void __ceph_remove_capsnap(struct inode *inode, struct ceph_cap_snap *capsnap,
-@@ -4431,7 +4431,7 @@ static void handle_cap_flushsnap_ack(struct inode *inode, u64 flush_tid,
- 			wake_up_all(&ci->i_cap_wq);
- 		if (wake_mdsc)
- 			wake_up_all(&mdsc->cap_flushing_wq);
--		iput(inode);
-+		ceph_iput_async(inode);
- 	}
- }
- 
-@@ -5011,7 +5011,7 @@ void ceph_handle_caps(struct ceph_mds_session *session,
- done:
- 	mutex_unlock(&session->s_mutex);
- done_unlocked:
--	iput(inode);
-+	ceph_iput_async(inode);
- out:
- 	ceph_dec_mds_stopping_blocker(mdsc);
- 
-@@ -5099,7 +5099,7 @@ static unsigned long check_delayed_caps_list(struct ceph_mds_client *mdsc,
- 			doutc(cl, "on %p %llx.%llx\n", inode,
- 			      ceph_vinop(inode));
- 			ceph_check_caps(ci, flags);
--			iput(inode);
-+			ceph_iput_async(inode);
- 			spin_lock(&mdsc->cap_delay_lock);
- 		}
- 
-@@ -5163,7 +5163,7 @@ static void flush_dirty_session_caps(struct ceph_mds_session *s)
- 		spin_unlock(&mdsc->cap_dirty_lock);
- 		ceph_wait_on_async_create(inode);
- 		ceph_check_caps(ci, CHECK_CAPS_FLUSH);
--		iput(inode);
-+		ceph_iput_async(inode);
- 		spin_lock(&mdsc->cap_dirty_lock);
- 	}
- 	spin_unlock(&mdsc->cap_dirty_lock);
-diff --git a/fs/ceph/crypto.c b/fs/ceph/crypto.c
-index 2ee893e1d508..429b6e5a50a5 100644
---- a/fs/ceph/crypto.c
-+++ b/fs/ceph/crypto.c
-@@ -452,7 +452,7 @@ int ceph_fname_to_usr(const struct ceph_fname *fname, unsigned char *tname,
- 		if ((inode_state_read_once(dir) & I_NEW))
- 			discard_new_inode(dir);
- 		else
--			iput(dir);
-+			ceph_iput_async(dir);
- 	}
- 	return ret;
- }
-diff --git a/fs/ceph/dir.c b/fs/ceph/dir.c
-index 232e9089543a..6cb73109b9c1 100644
---- a/fs/ceph/dir.c
-+++ b/fs/ceph/dir.c
-@@ -1310,7 +1310,7 @@ static void ceph_async_unlink_cb(struct ceph_mds_client *mdsc,
- 		ceph_mdsc_free_path_info(&path_info);
- 	}
- out:
--	iput(req->r_old_inode);
-+	ceph_iput_async(req->r_old_inode);
- 	ceph_mdsc_release_dir_caps(req);
- }
- 
-diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-index ab5d556dc3f8..8123c1d74ef0 100644
---- a/fs/ceph/inode.c
-+++ b/fs/ceph/inode.c
-@@ -1834,7 +1834,7 @@ int ceph_fill_trace(struct super_block *sb, struct ceph_mds_request *req)
- 			if (inode_state_read_once(in) & I_NEW)
- 				discard_new_inode(in);
- 			else
--				iput(in);
-+				ceph_iput_async(in);
- 			goto done;
- 		}
- 		if (inode_state_read_once(in) & I_NEW)
-@@ -2014,7 +2014,7 @@ int ceph_fill_trace(struct super_block *sb, struct ceph_mds_request *req)
- 		if (inode_state_read_once(parent_dir) & I_NEW)
- 			iget_failed(parent_dir);
- 		else
--			iput(parent_dir);
-+			ceph_iput_async(parent_dir);
- 	}
- 	doutc(cl, "done err=%d\n", err);
- 	return err;
-@@ -2059,7 +2059,7 @@ static int readdir_prepopulate_inodes_only(struct ceph_mds_request *req,
- 			unlock_new_inode(in);
- 		}
- 
--		iput(in);
-+		ceph_iput_async(in);
- 	}
- 
- 	return err;
-@@ -2267,7 +2267,7 @@ int ceph_readdir_prepopulate(struct ceph_mds_request *req,
- 					ihold(in);
- 					discard_new_inode(in);
- 				}
--				iput(in);
-+				ceph_iput_async(in);
- 			}
- 			d_drop(dn);
- 			err = ret;
-@@ -2280,7 +2280,7 @@ int ceph_readdir_prepopulate(struct ceph_mds_request *req,
- 			if (ceph_security_xattr_deadlock(in)) {
- 				doutc(cl, " skip splicing dn %p to inode %p"
- 				      " (security xattr deadlock)\n", dn, in);
--				iput(in);
-+				ceph_iput_async(in);
- 				skipped++;
- 				goto next_item;
- 			}
-@@ -2353,6 +2353,73 @@ void ceph_queue_inode_work(struct inode *inode, int work_bit)
- 	}
- }
- 
-+void ceph_iput_work(struct work_struct *work)
-+{
-+	struct ceph_fs_client *fsc = container_of(work, struct ceph_fs_client,
-+					       iput_work);
-+	struct llist_node *head;
-+
-+	while ((head = llist_del_all(&fsc->iput_list))) {
-+		struct ceph_inode_info *ci, *next;
-+
-+		llist_for_each_entry_safe(ci, next, head, i_iput_node) {
-+			/* hand off the reference so slow evictions can run in parallel */
-+			if (!queue_work(fsc->inode_wq, &ci->i_work)) {
-+				/*
-+				 * Pending work may finish before we put our reference.
-+				 * Defer again if ours has become the last one.
-+				 */
-+				ceph_iput_async(&ci->netfs.inode);
-+			}
-+
-+			cond_resched();
-+		}
-+	}
-+}
-+
-+void ceph_flush_inode_workqueue(struct ceph_fs_client *fsc)
-+{
-+	/* the inode work may defer more puts */
-+	do {
-+		/* submit pending iput() calls */
-+		flush_work(&fsc->iput_work);
-+
-+		/* ... and the inode work they have queued */
-+		flush_workqueue(fsc->inode_wq);
-+	} while (!llist_empty(&fsc->iput_list));
-+}
-+
-+/*
-+ * Queue an asynchronous iput() call in a worker thread.  Use this
-+ * instead of iput() in contexts where evicting the inode is unsafe.
-+ * For example, inode eviction may cause deadlocks in
-+ * inode_wait_for_writeback() (when called from within writeback) or
-+ * in netfs_wait_for_outstanding_io() (when called from within the
-+ * Ceph messenger).
-+ */
-+void ceph_iput_async(struct inode *inode)
-+{
-+	struct ceph_fs_client *fsc;
-+	struct ceph_inode_info *ci;
-+
-+	if (unlikely(!inode))
-+		return;
-+
-+	if (likely(atomic_add_unless(&inode->i_count, -1, 1)))
-+		/* somebody else is holding another reference -
-+		 * nothing left to do for us
-+		 */
-+		return;
-+
-+	fsc = ceph_inode_to_fs_client(inode);
-+	ci = ceph_inode(inode);
-+	doutc(fsc->client, "%p %llx.%llx\n", inode, ceph_vinop(inode));
-+
-+	/* donate our reference to the iput_list */
-+	if (llist_add(&ci->i_iput_node, &fsc->iput_list))
-+		queue_work(fsc->inode_wq, &fsc->iput_work);
-+}
-+
- static void ceph_do_invalidate_pages(struct inode *inode)
- {
- 	struct ceph_client *cl = ceph_inode_to_client(inode);
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 3a208accd422..cede91d6291a 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -1240,14 +1240,14 @@ void ceph_mdsc_release_request(struct kref *kref)
- 		ceph_msg_put(req->r_reply);
- 	if (req->r_inode) {
- 		ceph_put_cap_refs(ceph_inode(req->r_inode), CEPH_CAP_PIN);
--		iput(req->r_inode);
-+		ceph_iput_async(req->r_inode);
- 	}
- 	if (req->r_parent) {
- 		ceph_put_cap_refs(ceph_inode(req->r_parent), CEPH_CAP_PIN);
--		iput(req->r_parent);
-+		ceph_iput_async(req->r_parent);
- 	}
--	iput(req->r_target_inode);
--	iput(req->r_new_inode);
-+	ceph_iput_async(req->r_target_inode);
-+	ceph_iput_async(req->r_new_inode);
- 	if (req->r_dentry)
- 		dput(req->r_dentry);
- 	if (req->r_old_dentry)
-@@ -1261,7 +1261,7 @@ void ceph_mdsc_release_request(struct kref *kref)
- 		 */
- 		ceph_put_cap_refs(ceph_inode(req->r_old_dentry_dir),
- 				  CEPH_CAP_PIN);
--		iput(req->r_old_dentry_dir);
-+		ceph_iput_async(req->r_old_dentry_dir);
- 	}
- 	kfree(req->r_path1);
- 	kfree(req->r_path2);
-@@ -1383,7 +1383,7 @@ static void __unregister_request(struct ceph_mds_client *mdsc,
- 	}
- 
- 	if (req->r_unsafe_dir) {
--		iput(req->r_unsafe_dir);
-+		ceph_iput_async(req->r_unsafe_dir);
- 		req->r_unsafe_dir = NULL;
- 	}
- 
-@@ -1556,7 +1556,7 @@ static int __choose_mds(struct ceph_mds_client *mdsc,
- 		cap = rb_entry(rb_first(&ci->i_caps), struct ceph_cap, ci_node);
- 	if (!cap) {
- 		spin_unlock(&ci->i_ceph_lock);
--		iput(inode);
-+		ceph_iput_async(inode);
- 		goto random;
- 	}
- 	mds = cap->session->s_mds;
-@@ -1565,7 +1565,7 @@ static int __choose_mds(struct ceph_mds_client *mdsc,
- 	      cap == ci->i_auth_cap ? "auth " : "", cap);
- 	spin_unlock(&ci->i_ceph_lock);
- out:
--	iput(inode);
-+	ceph_iput_async(inode);
- 	return mds;
- 
- random:
-@@ -1989,7 +1989,7 @@ int ceph_iterate_session_caps(struct ceph_mds_session *session,
- 		spin_unlock(&session->s_cap_lock);
- 
- 		if (last_inode) {
--			iput(last_inode);
-+			ceph_iput_async(last_inode);
- 			last_inode = NULL;
- 		}
- 		if (old_cap) {
-@@ -2022,7 +2022,7 @@ int ceph_iterate_session_caps(struct ceph_mds_session *session,
- 	session->s_cap_iterator = NULL;
- 	spin_unlock(&session->s_cap_lock);
- 
--	iput(last_inode);
-+	ceph_iput_async(last_inode);
- 	if (old_cap)
- 		ceph_put_cap(session->s_mdsc, old_cap);
- 
-@@ -2052,7 +2052,7 @@ static int remove_session_caps_cb(struct inode *inode, int mds, void *arg)
- 	if (invalidate)
- 		ceph_queue_invalidate(inode);
- 	while (iputs--)
--		iput(inode);
-+		ceph_iput_async(inode);
- 	return 0;
- }
- 
-@@ -2092,7 +2092,7 @@ static void remove_session_caps(struct ceph_mds_session *session)
- 			spin_unlock(&session->s_cap_lock);
- 
- 			inode = ceph_find_inode(sb, vino);
--			iput(inode);
-+			ceph_iput_async(inode);
- 
- 			spin_lock(&session->s_cap_lock);
- 		}
-@@ -2786,7 +2786,7 @@ static void ceph_cap_unlink_work(struct work_struct *work)
- 			doutc(cl, "on %p %llx.%llx\n", inode,
- 			      ceph_vinop(inode));
- 			ceph_check_caps(ci, CHECK_CAPS_FLUSH);
--			iput(inode);
-+			ceph_iput_async(inode);
- 			spin_lock(&mdsc->cap_delay_lock);
- 		}
- 	}
-@@ -3313,7 +3313,7 @@ static struct ceph_msg *create_request_message(struct ceph_mds_session *session,
- 			 * The pin was taken earlier in ceph_mdsc_submit_request().
- 			 */
- 			ceph_put_cap_refs(ceph_inode(old_parent), CEPH_CAP_PIN);
--			iput(old_parent);
-+			ceph_iput_async(old_parent);
- 			req->r_parent = correct_dir;
- 			ceph_get_cap_refs(ceph_inode(req->r_parent), CEPH_CAP_PIN);
- 		}
-@@ -4287,7 +4287,7 @@ static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
- 		    !req->r_reply_info.has_create_ino) {
- 			/* This should never happen on an async create */
- 			WARN_ON_ONCE(req->r_deleg_ino);
--			iput(in);
-+			ceph_iput_async(in);
- 			in = NULL;
- 		}
- 
-@@ -6262,7 +6262,7 @@ static void handle_lease(struct ceph_mds_client *mdsc,
- 
- out:
- 	mutex_unlock(&session->s_mutex);
--	iput(inode);
-+	ceph_iput_async(inode);
- 
- 	ceph_dec_mds_stopping_blocker(mdsc);
- 	return;
-@@ -7033,6 +7033,13 @@ static void ceph_mdsc_stop(struct ceph_mds_client *mdsc)
- 	 */
- 	flush_delayed_work(&mdsc->delayed_work);
- 
-+	/*
-+	 * normally idle after a clean unmount, but just in case,
-+	 * finish any late inode puts while their MDS dependencies are
-+	 * still alive
-+	 */
-+	ceph_flush_inode_workqueue(mdsc->fsc);
-+
- 	if (mdsc->mdsmap)
- 		ceph_mdsmap_destroy(mdsc->mdsmap);
- 	kfree(mdsc->sessions);
-diff --git a/fs/ceph/quota.c b/fs/ceph/quota.c
-index 02d7a3062f2d..5ae8d4028390 100644
---- a/fs/ceph/quota.c
-+++ b/fs/ceph/quota.c
-@@ -76,7 +76,7 @@ void ceph_handle_quota(struct ceph_mds_client *mdsc,
- 		            le64_to_cpu(h->max_files));
- 	spin_unlock(&ci->i_ceph_lock);
- 
--	iput(inode);
-+	ceph_iput_async(inode);
- out:
- 	ceph_dec_mds_stopping_blocker(mdsc);
- }
-@@ -190,7 +190,7 @@ void ceph_cleanup_quotarealms_inodes(struct ceph_mds_client *mdsc)
- 		node = rb_first(&mdsc->quotarealms_inodes);
- 		qri = rb_entry(node, struct ceph_quotarealm_inode, node);
- 		rb_erase(node, &mdsc->quotarealms_inodes);
--		iput(qri->inode);
-+		ceph_iput_async(qri->inode);
- 		kfree(qri);
- 	}
- 	mutex_unlock(&mdsc->quotarealms_inodes_mutex);
-@@ -264,7 +264,7 @@ static int get_quota_realm(struct ceph_mds_client *mdsc, struct inode *inode,
- 
- 		ci = ceph_inode(in);
- 		has_quota = __ceph_has_quota(ci, which_quota);
--		iput(in);
-+		ceph_iput_async(in);
- 
- 		next = realm->parent;
- 		if (has_quota || !next) {
-@@ -412,7 +412,7 @@ static bool check_quota_exceeded(struct inode *inode, enum quota_check_op op,
- 			pr_warn_client(cl, "Invalid quota check op (%d)\n", op);
- 			exceeded = true; /* Just break the loop */
- 		}
--		iput(in);
-+		ceph_iput_async(in);
- 
- 		next = realm->parent;
- 		if (exceeded || !next)
-diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index e42ae922f4c2..4e3855d2fc42 100644
---- a/fs/ceph/snap.c
-+++ b/fs/ceph/snap.c
-@@ -744,7 +744,7 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
- 		if (!inode)
- 			continue;
- 		spin_unlock(&realm->inodes_with_caps_lock);
--		iput(lastinode);
-+		ceph_iput_async(lastinode);
- 		lastinode = inode;
- 
- 		/*
-@@ -771,7 +771,7 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
- 		spin_lock(&realm->inodes_with_caps_lock);
- 	}
- 	spin_unlock(&realm->inodes_with_caps_lock);
--	iput(lastinode);
-+	ceph_iput_async(lastinode);
- 
- 	if (capsnap)
- 		kmem_cache_free(ceph_cap_snap_cachep, capsnap);
-@@ -967,7 +967,7 @@ static void flush_snaps(struct ceph_mds_client *mdsc)
- 		ihold(inode);
- 		spin_unlock(&mdsc->snap_flush_lock);
- 		ceph_flush_snaps(ci, &session);
--		iput(inode);
-+		ceph_iput_async(inode);
- 		spin_lock(&mdsc->snap_flush_lock);
- 	}
- 	spin_unlock(&mdsc->snap_flush_lock);
-@@ -1138,12 +1138,12 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 			ceph_get_snap_realm(mdsc, realm);
- 			ceph_change_snap_realm(inode, realm);
- 			spin_unlock(&ci->i_ceph_lock);
--			iput(inode);
-+			ceph_iput_async(inode);
- 			continue;
- 
- skip_inode:
- 			spin_unlock(&ci->i_ceph_lock);
--			iput(inode);
-+			ceph_iput_async(inode);
- 		}
- 
- 		/* we may have taken some of the old realm's children. */
-diff --git a/fs/ceph/super.c b/fs/ceph/super.c
-index 1d6400b5fb30..595e7643f930 100644
---- a/fs/ceph/super.c
-+++ b/fs/ceph/super.c
-@@ -918,6 +918,8 @@ static struct ceph_fs_client *create_fs_client(struct ceph_mount_options *fsopt,
- 
- 	atomic_long_set(&fsc->writeback_count, 0);
- 	fsc->write_congested = false;
-+	init_llist_head(&fsc->iput_list);
-+	INIT_WORK(&fsc->iput_work, ceph_iput_work);
- 
- 	err = -ENOMEM;
- 	/*
-@@ -954,8 +956,10 @@ static struct ceph_fs_client *create_fs_client(struct ceph_mount_options *fsopt,
- 
- static void flush_fs_workqueues(struct ceph_fs_client *fsc)
- {
--	flush_workqueue(fsc->inode_wq);
-+	ceph_flush_inode_workqueue(fsc);
- 	flush_workqueue(fsc->cap_wq);
-+	/* cap unlink work can add more inodes to iput_list */
-+	ceph_flush_inode_workqueue(fsc);
- }
- 
- static void destroy_fs_client(struct ceph_fs_client *fsc)
-@@ -1693,6 +1697,8 @@ static void ceph_kill_sb(struct super_block *s)
- 	}
- 
- 	mdsc->stopping = CEPH_MDSC_STOPPING_FLUSHED;
-+	/* drain inode references from last message/IO handlers */
-+	flush_fs_workqueues(fsc);
- 	kill_anon_super(s);
- 
- 	fsc->client->extra_mon_dispatch = NULL;
-@@ -1722,7 +1728,7 @@ int ceph_force_reconnect(struct super_block *sb)
- 
- 	/* Make sure all page caches get invalidated.
- 	 * see remove_session_caps_cb() */
--	flush_workqueue(fsc->inode_wq);
-+	ceph_flush_inode_workqueue(fsc);
- 
- 	/* In case that we were blocklisted. This also reset
- 	 * all mon/osd connections */
-diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index ea6f0af6c86b..773a17438cc2 100644
---- a/fs/ceph/super.h
-+++ b/fs/ceph/super.h
-@@ -21,6 +21,7 @@
- #include <linux/netfs.h>
- #include <linux/fscache.h>
- #include <linux/hashtable.h>
-+#include <linux/llist.h>
- 
- #include <linux/ceph/libceph.h>
- #include "crypto.h"
-@@ -172,6 +173,13 @@ struct ceph_fs_client {
- 	struct workqueue_struct *inode_wq;
- 	struct workqueue_struct *cap_wq;
- 
-+	/*
-+	 * points to ceph_inode_info.i_iput_node; each pending inode
-+	 * put owns one inode reference
-+	 */
-+	struct llist_head iput_list;
-+	struct work_struct iput_work;
-+
- 	DECLARE_HASHTABLE(async_unlink_conflict, CEPH_ASYNC_CREATE_CONFLICT_BITS);
- 	spinlock_t async_unlink_conflict_lock;
- 
-@@ -543,6 +551,9 @@ struct ceph_inode_info {
- 	struct work_struct i_work;
- 	unsigned long  i_work_mask;
- 
-+	/* hook for ceph_fs_client.iput_list */
-+	struct llist_node i_iput_node;
-+
- #ifdef CONFIG_FS_ENCRYPTION
- 	struct fscrypt_inode_info *i_crypt_info;
- 	u32 fscrypt_auth_len;
-@@ -1250,6 +1261,10 @@ static inline void ceph_queue_flush_snaps(struct inode *inode)
- 	ceph_queue_inode_work(inode, CEPH_I_WORK_FLUSH_SNAPS);
- }
- 
-+void ceph_iput_async(struct inode *inode);
-+void ceph_iput_work(struct work_struct *work);
-+void ceph_flush_inode_workqueue(struct ceph_fs_client *fsc);
-+
- extern int ceph_try_to_choose_auth_mds(struct inode *inode, int mask);
- int __ceph_do_getattr(struct inode *inode, struct folio *locked_folio,
- 		      int mask, bool force);
--- 
-2.53.0
-
+Acked-by: Kairui Song <kasong@tencent.com>
