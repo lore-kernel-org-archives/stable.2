@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875405;
-	b=4anyLKT4FkW5RK639TeiYBhMm8HsPTKawAPxucLucUz3BL/QdLu5syPzeHXjHMQlqHqQ
-	 ZGVh9messdd4Dw7es+MxkBQQ/r3HzPuD5QXg7dlax5dpLDkho3VXr7uwWIKDMryHnPvYv
-	 qyfbyA56/p/e54L6ePLl7t0Ju5J2hixb093xxrUzaadoSvLqgNCvKl02XqJ47V5I2TD2m
-	 i6vo50ROFeq96J7dxU2IKOeL+1EdwzI4d7O+FD7pBqHSXU4oQ07bzSvg8AdQwA0UZZZAD
-	 yfvkSUinqDk5GW0u27Swg11VUXt6WDa51BHtAf64Sea0/ZbCc95cfk5H0ELH3GRZTQw==
+	t=1797875413;
+	b=kngwqX78pWNiDu2G4Z5134Z9udUfxtiGNgcujWRLVL7psir7aoBiGYtosWaBfY3UEJQ7
+	 MztyhSpCd/nibDMGGJ8fq12syyu8Cm/E92Zs3ocg5+IPkdXE6eTzJN5K4rCsQhbkn9Ei2
+	 wRYUm+Z8zusV1qvDw0hB077JoH6iPow3sObHwe/o/JhB2mrFmepGi9aK6N0UrgfPBx3xy
+	 y2U80GbcwSTYs9bPuedRpZC9CKXDAe1F1cqzzR2TBRxRiWwuIDxdHLYvngl4nCmE+SxFW
+	 z8s0nNv1fOes7rzd0a3dF6jrL//g2tmtjXzW3tomHYH4AiSnowueKI8krMoMzwWHk0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NEjtNPbmgLv/kBXuwqd3sCFG5qae18PcaP8tIUMwyWw=;
-	b=xQP8qispb9t5/taD5syg3SjXoEXx3rrTx98ArM4fo30AefoVBqZITPoeDeZgpJTZOaaY
-	 sEdbO/LJ9KkT5rIOnAMG49TRWwO9vB0IrtIvBwq1koGQZosTYYiC5JodZY9tGXtTKHliL
-	 RQWvFVx9Yt1Tbzoefne6NQi/aXf33rr3b62WR4Mdc/IRL/xXmdsYVCcttWdGGc/e+h8wp
-	 wKbcaW6yDCmu5+IRTkNVVB1WrAsaLVAu335lBqp4yl5SkBZ2dD5ZkEsxPzPiqwNSzsnSQ
-	 wW8vWZT2Nw8p3oHDdWP8PSN+NMWwObIPRaCSGq244GFDZAomJuJX+mOIpBKGgRVPk4g==
+	bh=tnzHKC/l7JxDjThmXKG3LOR5DuiWU6vHDj9d6JHhWy8=;
+	b=wGEWzBwymInNCRDnZORc00MRoM/mL2XN8bXe1o/O0AHL8pdDbtOTUADZVJl7nDivxd45
+	 lbyk4xAKtMo4if1ACO2U/IN/NQgLpd9mKZ4DfFo1Yd9egjATiXzsPFD5twewehrdAxrpH
+	 WZYKb7BUXY4snddfgI4qV2swYBT0S56TdaFLFR/2uYuRe61D/b08+ugErewFTClwwFpQe
+	 RoPhlPENQaO1Y9JwBvKn9u4RzHrqDEPR1Fd0U0BR1gkIJjRgAcVz7XpDgxH5aRARC73yg
+	 iukkeDddHmoKPbIjljN/ul4ZRZaQIiGK3QSo8neUgPz3CC0T1X/BtrEH9bQYmdxWM3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inOLk45n;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXD5MLMX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A48A608EA8B;
-	Mon, 21 Dec 2026 17:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A0D608EA96;
+	Mon, 21 Dec 2026 17:50:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inOLk45n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C2371F000DA;
-	Mon, 21 Dec 2026 17:50:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hXD5MLMX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B3D41F000D9;
+	Mon, 21 Dec 2026 17:50:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875405;
-	bh=NEjtNPbmgLv/kBXuwqd3sCFG5qae18PcaP8tIUMwyWw=;
+	s=k20260515; t=1797875412;
+	bh=tnzHKC/l7JxDjThmXKG3LOR5DuiWU6vHDj9d6JHhWy8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=inOLk45nSsiQu7FTbQida6q/mGo7+ldStYJ4etrQg1GCIVaKs426QMEpaGY0/HmVX
-	 a4Ihf9JObhY7jhh8+4Nkd1YJOzeUqSiuSLcyemNU9g7K+3KaDOX8AmjVxRCPNQXql9
-	 o0Roiavp3Wmr0MXIpfEkNY0Akl8DDGkdtBRiEp1+iPuiO4C7nXPpO2ozBoGUwnDJey
-	 sqN2L1ubzB3n6U8aBWs14jtFVK8BKDRewxwalyqayPhwdstfG07vFzDBjrgmPVxgvk
-	 RNO0wB24UobbnrgdYCiJi455gbRJGjVnpw2DfrU+YI8GhhlB7FoEv1X9uuA1G4/3Xv
-	 v2KHYb1KF6p1w==
+	b=hXD5MLMXoZiynWXObvBj/SA2zFrg0gZeCQpNud7r2aAwpfsauF36kA4x27Ps2a5RI
+	 xfnCDAKvEFDg14nWWRIx+S1sAIcTv69Z26tMj7dDX9uiFnYB0qwv5xbG0EN41DeCqL
+	 t3BoDmoy6yj4Azzk3+RrXOzwPLwVLahMrQQAVPldFdxVEqFW/BOua6amGUiqY0LjiD
+	 3YvzxLD4EvNaor616Kq+Xd1aZFZaWt3E5z1fJt0o2ixqTOzAfzllQRZfo6TtztmxHf
+	 +R62E/yasRK+lK2XiMY3wmHvJzUt7o92GNaDDDgnige+OBeazW1hcaY/r5RWEln89y
+	 hyT6TMw+eR8YQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Peijie Shao <shaopeijie@gmail.com>,
-	Brian Masney <bmasney@redhat.com>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Dave Jiang <dave.jiang@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
-	michal.simek@xilinx.com,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	alison.schofield@intel.com,
+	vishal.l.verma@intel.com,
+	ira.weiny@intel.com,
+	bwidawsk@kernel.org,
+	dan.j.williams@intel.com,
+	linux-cxl@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] clk: clocking-wizard: Fix overflow in clockout0 divisor calculation
-Date: Mon, 21 Dec 2026 12:08:37 -0500
-Message-ID: <20261221171316.1184659-1202-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] cxl/region: Fix the return value in devm_cxl_add_region() kernel-doc
+Date: Mon, 21 Dec 2026 12:08:41 -0500
+Message-ID: <20261221171316.1184659-1206-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,312 +75,283 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Peijie Shao <shaopeijie@gmail.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit a1d0465f027d341c6855324a5c63e54780ce20f3 ]
+[ Upstream commit 2dfb4796d19b06c47f12dc358023bc00d30e500f ]
 
-On 32-bit platforms (e.g., Zynq 7000 series), parent_rate * 1000
-may overflow, leading to incorrect divisor calculation.
+devm_cxl_add_region() returns the new struct cxl_region, or an ERR_PTR()
+on failure, but its kernel-doc says "0 if the region was added to the
+@cxlrd, else returns negative error code", which was never true.
+Describe the pointer.
 
-The issue was first found on Zynq7020 with "parent_rate=1GHz"
-and "xlnx,nr-outputs=2".
+[ dj: Dropped Fixes tag as it's a comment fix and not code fix. ]
 
-Cast parent_rate to u64 and use the ULL version of DIV_ROUND*
-instead.
-
-Signed-off-by: Peijie Shao <shaopeijie@gmail.com>
-Signed-off-by: Brian Masney <bmasney@redhat.com>
+Assisted-by: LLM
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260911221748.7212-1-kmehltretter@gmail.com
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a1d0465f027d` to the checked-out `v7.3.6` tree
-(`1a0388846138`).** The local driver still calculates the wrong output-0
-divisor on 32-bit systems. With the reported 1 GHz parent and an
-illustrative 100 MHz request, an ARM32 test produced register value
-`0x2400`. The patched calculation produced `0x000a`, the required
-divide-by-10 setting. The exact upstream patch applies cleanly. [Local
-divider calculation](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-
-clock-wizard.c:884) · [Original hardware report](https://lore.kernel.org
-/r/20260909131412.3051635-1-shaopeijie@gmail.com)
+**Backport `2dfb4796d19b` to the checked-out Linux v7.3.6 tree.** Its
+kernel-doc tells readers that `devm_cxl_add_region()` returns zero on
+success. The helper actually returns the new `struct cxl_region *` on
+success and an error pointer on failure. The exact patch applies
+cleanly, and I verified that it corrects the generated documentation. It
+qualifies under the requested documentation-fix exception. [Local
+comment and implementation](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:2743)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `clk: clocking-wizard`. Action `Fix`. The
-  stated intent is to prevent overflow while calculating the output-0
-  divisor.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Peijie Shao
-  <shaopeijie@gmail.com>` and `Signed-off-by: Brian Masney
-  <bmasney@redhat.com>`. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers.
-- **1.3 Record:** The author reports finding an incorrect divisor on a
-  Zynq7020 with a 1 GHz parent and `xlnx,nr-outputs=2`. The stated cause
-  is overflow in `parent_rate * 1000` on 32-bit platforms. The report
-  gives no kernel version, requested output frequency, measured output,
-  or crash trace. [Original
-  submission](https://lists.openwall.net/linux-kernel/2026/09/09/1572)
-- **1.4 Record:** This is an explicit hardware-programming bug fix. The
-  subject, report, and changed expressions identify the same defect.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `cxl/region`. Action `Fix`. The subject identifies the
+return-value description in `devm_cxl_add_region()` kernel-doc. |
+| 1.2 | The committed trailers are `Assisted-by: LLM`, `Signed-off-by:
+Karl Mehltretter <kmehltretter@gmail.com>`, `Reviewed-by: Jonathan
+Cameron <jonathan.cameron@oss.qualcomm.com>`, `Link:` to the original
+submission, and `Signed-off-by: Dave Jiang <dave.jiang@intel.com>`.
+There is no committed `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`,
+or stable `Cc` trailer. [Original submission](https://patch.msgid.link/2
+0260911221748.7212-1-kmehltretter@gmail.com) |
+| 1.3 | The author describes an integer return convention mistakenly
+documented for a pointer-returning helper. The symptom is visible in the
+generated **Return** section. The message gives no affected version or
+runtime incident. |
+| 1.4 | The fix is explicit. The maintainer identified it as a comment
+correction, and the diff confirms that scope. [Maintainer reply](https:/
+/lore.kernel.org/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/clk/xilinx/clk-xlnx-clock-
-  wizard.c`, with two lines added and two removed. One hunk changes one
-  function, `clk_wzrd_dynamic_reconfig_f()`.
-- **2.2 Record:** The first replacement widens `parent_rate` before
-  multiplication for the floor division that supplies the integer field.
-  The second widens it before multiplication for the nearest division
-  that supplies the fractional field, and switches to
-  `DIV_ROUND_CLOSEST_ULL`. This is the normal `.set_rate` path.
-  [Driver](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-clock-
-  wizard.c:875)
-- **2.3 Record:** The bug is unsigned arithmetic overflow. At 1 GHz, the
-  scaled numerator should be `1,000,000,000,000`, but the 32-bit product
-  is `3,567,587,328`. The existing floor helper assigns the expression
-  to a 64-bit temporary **after** the multiplication. The old nearest
-  helper also adds half the denominator at native width, creating
-  another opportunity to wrap. [Floor and nearest
-  helpers](/home/sasha/linux-cve/include/linux/math.h:51) · [Native-
-  width rounding](/home/sasha/linux-cve/include/uapi/linux/const.h:59)
-- **2.4 Record:** Both casts occur before the operation that loses
-  information. The existing register layout, MMIO sequence, and lock
-  polling are preserved. The ULL helper requires a 32-bit divisor, which
-  covers `unsigned long rate` on the affected platform. The existing
-  floor calculation already uses that divisor convention. [Helper
-  contract](/home/sasha/linux-cve/include/linux/math.h:93)
+| Step | Record: |
+|---|---|
+| 2.1 | `drivers/cxl/core/region.c`, **+1/−1**, one hunk. The edited
+line belongs to the kernel-doc for `devm_cxl_add_region()`.
+`kill_regions()` appears only as the preceding function in the hunk
+header. |
+| 2.2 | Before the edit, readers are told to expect zero or a negative
+integer. Afterward, they are told to expect the new region or
+`ERR_PTR()` carrying the error. The edit covers the descriptions of both
+success and failure. |
+| 2.3 | Documentation correctness. The success path returns `cxlr`. An
+allocation error propagates as an error pointer. Naming, device
+registration, and XArray insertion failures return `ERR_PTR(rc)`.
+[Helper and return paths](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:2756) |
+| 2.4 | The wording matches every return path. The patch edits one
+comment line, and the kernel-doc output comparison shows exactly one
+changed line. Runtime regression risk is negligible. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` and `git show` trace both narrow products
-  to `91d695d71841`, which added fractional output support. It is absent
-  from `v5.12`, present in `v5.13`, and an ancestor of local `HEAD`.
-  Blame attributes today’s floor-division line to `dd5e7431ac54`, which
-  changed the division helper while retaining the narrow product.
-- **3.2 Record:** There is no `Fixes` target to follow. The introducing
-  diff and ancestry checks independently establish the origin.
-- **3.3 Record:** The closest related local fix is `4adf593c6fc5`, which
-  corrected overflow in `clk_wzrd_determine_rate_all()`. It did not
-  change the fractional output-0 setter. Recent clock-search and PLL
-  changes also leave both expressions in local `HEAD`.
-- **3.4 Record:** A path-limited author search through the candidate
-  returned only this commit by Peijie Shao under `drivers/clk`. Brian
-  Masney, the other signer, is a listed Common Clock Framework
-  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:6498)
-- **3.5 Record:** No prerequisite was identified. The local tree already
-  has the callback, `u64`, and both ULL helpers. Comparing the local
-  driver with the candidate’s parent showed differences in clock-
-  registration initialization and power-management declarations, outside
-  the changed function.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes both the incorrect comment and the pointer-
+returning declaration to `779dd20cfb56` (*cxl/region: Add region
+creation support*). Its original implementation already returned a
+region or an error pointer. Ancestry checks place its first mainline
+release at **v6.0**, present by v6.0-rc1. |
+| 3.2 | The committed message has no `Fixes` target. The original
+submission named `779dd20cfb56`, and Dave Jiang explained why he removed
+the tag. That commit is an ancestor of local `HEAD`. An intervening fix,
+`49ba7b515c4c`, addressed a memregion leak and left this documentation
+error in place. [Submission](https://patch.msgid.link/20260911221748.721
+2-1-kmehltretter@gmail.com) · [Maintainer reply](https://lore.kernel.org
+/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
+| 3.3 | The recent file history includes region-deletion synchronization
+(`4dd86ca99fff`, abbreviated in Git as `4dd86ca99ffcc`) and error-
+pointer logging (`4ee75140669c`). The documentation patch is standalone.
+|
+| 3.4 | Karl Mehltretter is the patch author. The path-limited author
+search found this candidate alone through the upstream commit and no
+authored CXL commits on local `HEAD`. Jonathan Cameron and Dave Jiang
+are listed CXL maintainers. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:6563) |
+| 3.5 | No prerequisite is needed. The local tree already has the
+documented signature and return behavior, and the upstream hunk applies
+directly. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. It
-  found one revision, v1. The three-message thread contains the
-  submission, an automated review, and Brian Masney’s upstream
-  application reply. The automated review raised pre-existing questions
-  about rate validation, an ignored `min_t()` result, and other
-  multiplications. The thread contains no NAK, change request for these
-  two lines, or stable nomination. [Patch thread](https://lore.kernel.or
-  g/r/20260909131412.3051635-1-shaopeijie@gmail.com) · [Automated review
-  ](https://lore.kernel.org/r/20260909133058.68F7F1F00A3D@smtp.kernel.or
-  g) · [Maintainer reply](https://lore.kernel.org/r/179028254070.218801.
-  10108489974991747895.b4-ty@b4)
-- **4.2 Record:** `b4 dig -w` identified clock maintainers Stephen Boyd,
-  Brian Masney, and Jerome Brunet, Zynq maintainer Michal Simek, the
-  author, and the `linux-clk`, `linux-arm-kernel`, and `linux-kernel`
-  lists. Masney replied. The archive supplies no independent hardware-
-  test endorsement. [Posting headers](https://lists.openwall.net/linux-
-  kernel/2026/09/09/1572)
-- **4.3 Record:** The submission itself is the hardware report. Searches
-  by board and output-count terms returned the same thread. One affected
-  configuration is documented. The number of affected users is unknown.
-- **4.4 Record:** The revision search found a standalone patch, and the
-  maintainer identified it as `1/1`. No companion patch was identified.
-- **4.5 Record:** No stable-specific discussion surfaced in the searches
-  that returned results. Direct stable-archive queries returned HTTP 403
-  or 404, so the wider stable-list history is **unverified** and carries
-  no weight in the verdict.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the original submission by patch ID. It found
+one revision, v1, with two replies. Cameron supplied his review. Jiang
+explained the trailer change. Neither reply raised a technical objection
+or requested a stable backport. [Submission](https://patch.msgid.link/20
+260911221748.7212-1-kmehltretter@gmail.com) · [Review](https://lore.kern
+el.org/r/20260912000612.04db0b2a@jic23-hlaptop) · [Maintainer reply](htt
+ps://lore.kernel.org/r/2a3e8c7c-4430-42fa-9489-1ced969324e6@intel.com) |
+| 4.2 | `b4 dig -w` confirmed that all six listed CXL maintainers were
+included, along with `linux-cxl` and `linux-kernel`. Cameron was the
+reviewer of record. |
+| 4.3 | The `Link` points to the patch submission. The thread contains
+no separate incident report, crash trace, or affected-user count. |
+| 4.4 | The archive search and `b4 dig -a` identified a single
+`[PATCH]`. There are no companion patches in the matched series. |
+| 4.5 | Stable-archive searches for the helper plus `kernel-doc`, and
+for the helper plus the patch-body wording, returned no matches. No
+stable-specific discussion was found in those searches. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `clk_wzrd_dynamic_reconfig_f()` is the only modified
-  function.
-- **5.2 Record:** Its sole driver reference is `.set_rate` in
-  `clk_wzrd_clk_divider_ops_f`. Probe registers that table through
-  `clk_wzrd_register_divf()` for output 0 on dynamically configured,
-  multi-output, non-Versal devices. Single-output and Versal devices
-  select other callbacks. [Ops table](/home/sasha/linux-
-  cve/drivers/clk/xilinx/clk-xlnx-clock-wizard.c:923) · [Output
-  selection](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-clock-
-  wizard.c:1245) · [Probe gate](/home/sasha/linux-
-  cve/drivers/clk/xilinx/clk-xlnx-clock-wizard.c:1321)
-- **5.3 Record:** The callback packs the integer and fractional fields,
-  writes the divisor with `writel()`, clears the phase offset, polls the
-  lock bit, initiates reconfiguration, and polls again. The wrong
-  arithmetic therefore reaches the hardware register. [Register write
-  and reconfiguration](/home/sasha/linux-cve/drivers/clk/xilinx/clk-
-  xlnx-clock-wizard.c:892)
-- **5.4 Record:** A verified route is a nonzero device-tree assigned
-  rate → `__set_clk_rates()` → `clk_set_rate()` →
-  `clk_core_set_rate_nolock()` → `clk_change_rate()` → the provider’s
-  `.set_rate`. An ordinary kernel clock consumer can use the same API.
-  Direct unprivileged userspace reachability was not established.
-  [Assigned-rate handling](/home/sasha/linux-cve/drivers/clk/clk-
-  conf.c:147) · [Clock-core dispatch](/home/sasha/linux-
-  cve/drivers/clk/clk.c:2507)
-- **5.5 Record:** The corresponding output-0 readback uses
-  `mult_frac()`. The separate all-divider rate calculation also uses
-  `mult_frac()` after `4adf593c6fc5`. Neither corrects what this setter
-  writes. [Readback](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-
-  clock-wizard.c:872) · [All-divider calculation](/home/sasha/linux-
-  cve/drivers/clk/xilinx/clk-xlnx-clock-wizard.c:802)
+| Step | Record: |
+|---|---|
+| 5.1 | `devm_cxl_add_region()` is the sole documented function
+affected. No function body is edited. |
+| 5.2 | Its sole direct caller, `__create_region()`, forwards the
+pointer. Its two callers, `create_region_store()` and
+`construct_region()`, both test `IS_ERR(cxlr)`. [Direct
+caller](/home/sasha/linux-cve/drivers/cxl/core/region.c:2829) · [Sysfs
+caller](/home/sasha/linux-cve/drivers/cxl/core/region.c:2847) ·
+[Construction caller](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:3779) |
+| 5.3 | The helper calls `cxl_region_alloc()`, `dev_set_name()`,
+`device_add()`, and `xa_insert()`. Its cleanup paths call `put_device()`
+or `unregister_region()`. Each failure returns an encoded error pointer.
+[Implementation](/home/sasha/linux-cve/drivers/cxl/core/region.c:2746) |
+| 5.4 | RAM and persistent-memory region creation reach the helper
+through sysfs. Endpoint probe also reaches it through
+`discover_region()`, `cxl_add_to_region()`, and `construct_region()`.
+Both paths use the actual pointer contract. [Sysfs
+attributes](/home/sasha/linux-cve/drivers/cxl/core/region.c:2854) ·
+[Endpoint discovery](/home/sasha/linux-cve/drivers/cxl/port.c:155) |
+| 5.5 | The nearby allocator returns `ERR_PTR(-ENOMEM)` on allocation
+failure, consistent with the corrected text. A search of `drivers/cxl`
+found the erroneous phrase only in this comment.
+[Allocator](/home/sasha/linux-cve/drivers/cxl/core/region.c:2596) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
-  the Makefile. Both buggy expressions are present at local lines 884
-  and 887. Their history extends back to `v5.13`. [Local
-  source](/home/sasha/linux-cve/drivers/clk/xilinx/clk-xlnx-clock-
-  wizard.c:884)
-- **6.2 Record:** The exact upstream diff passed `git apply --check
-  --verbose` against this checkout. No backport adjustment is needed.
-- **6.3 Record:** The file history and current function show no
-  equivalent local fix. The similarly titled overflow fix changes a
-  different callback.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
+incorrect comment is present at line 2743, directly above the pointer-
+returning declaration. [Local source](/home/sasha/linux-
+cve/drivers/cxl/core/region.c:2743) |
+| 6.2 | `git apply --check --verbose` accepted the exact upstream patch
+with a 12-line offset. Applying it to a temporary copy also succeeded.
+No backport adjustment is required. |
+| 6.3 | The local history search for changes to this return sentence
+found only its introduction. Generating kernel-doc from the checkout
+reproduced the incorrect wording. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** in the requested classification. This
-  is the Xilinx Clocking Wizard provider under `drivers/clk/xilinx`. The
-  Kconfig option is `CONFIG_COMMON_CLK_XLNX_CLKWZRD`, with `OF` and
-  `HAS_IOMEM` dependencies. [Kconfig](/home/sasha/linux-
-  cve/drivers/clk/xilinx/Kconfig:20)
-- **7.2 Record:** The last 20 path-limited subsystem commits show active
-  maintenance, including 2026 work on PLL programming, divisor search,
-  and arithmetic correctness.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT**, specific to CXL region management.
+`CONFIG_CXL_REGION` controls compilation of `region.o`. The
+documentation audience is developers and maintainers working with this
+helper. [Kconfig](/home/sasha/linux-cve/drivers/cxl/Kconfig:197) ·
+[Build rule](/home/sasha/linux-cve/drivers/cxl/core/Makefile:18) |
+| 7.2 | The subsystem is actively maintained. The latest 20 local
+`drivers/cxl` commits include region, port, PCI, and core changes. The
+line-level history independently establishes the age of this particular
+error. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of 32-bit,
-  dynamically reconfigurable, multi-output, non-Versal Clocking Wizard
-  instances that change output 0’s rate. The reported two-output
-  Zynq7020 fits that path.
-- **8.2 Record:** The multiplication wraps for parent rates above
-  `4,294,967 Hz` on ARM32. The failure is deterministic for a given rate
-  pair. The output must take the rate-change path. The report does not
-  establish how frequently deployed systems request such changes.
-- **8.3 Record:** **MEDIUM severity.** The verified failure is incorrect
-  hardware clock programming. For a 1 GHz parent, the arithmetic test
-  produced the following register words. The requested output rates are
-  test inputs I chose. The author reported only the parent rate and
-  output count.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is readers of the CXL helper
+documentation. The inspected callers already handle error pointers
+correctly. |
+| 8.2 | Reading the source or generating the helper’s kernel-doc exposes
+the error. No hardware, timing condition, or privileged operation is
+required to observe it. There is no runtime failure to trigger through
+sysfs. |
+| 8.3 | **LOW severity.** The documentation gives the wrong success
+value and error representation. The commit and review thread identify no
+operational failure. |
+| 8.4 | **Modest benefit, negligible runtime risk.** Stable-tree readers
+get an accurate contract for both success and failure. The one-line
+correction applies cleanly and produces the intended output. |
 
-  | Output request | Old ARM32 | Patched ARM32 | Required divisor |
-  |---|---:|---:|---:|
-  | 100 MHz | `0x2400` | `0x000a` | 10 |
-  | 160 MHz | `0x1600` | `0xfa06` | 6.250 |
+### Phase 9 — Stable decision
 
-- **8.4 Record:** **High benefit for affected devices, low regression
-  risk.** The change corrects both integer and fractional examples. All
-  eight patched ARM32 cases matched an independent arithmetic reference.
-  The old and new native 64-bit results agreed on the same eight cases.
-  Physical output-frequency measurement remains unverified.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** Evidence for backporting includes the board report,
-  confirmed local reachability, reproduced incorrect register values,
-  corrected ARM32 results, and clean applicability. The limits are
-  narrow hardware scope and the absence of an independent on-board
-  retest. The wider stable-list history and downstream effects of a
-  wrong clock remain unverified.
-- **9.2 Record:** The requested criteria, assessed against the
-  checkout’s [stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8), are:
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Widening precedes
-  multiplication. ARM32 and 64-bit arithmetic tests passed. |
-  | Fixes a real user-affecting bug | PASS | Zynq7020 hardware report
-  and reproduced incorrect divisor fields. |
-  | Important issue | PASS | An affected clock provider programs the
-  wrong divisor during a normal rate change. |
-  | Small and contained | PASS | Two expressions in one driver callback.
-  |
-  | No new features or APIs | PASS | Uses existing math helpers and the
-  existing clock interface. |
-  | Applies to the local tree | PASS | Exact patch passed `git apply
-  --check`. |
-
-- **9.3 Record:** No exception is needed. This qualifies as a functional
-  driver fix.
-- **9.4 Record:** The demonstrated correction to hardware programming
-  justifies the two-line backport to the checked-out tree.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a reproducible error in local documentation, verified
+return paths, maintainer review, a clean apply, and a tested
+documentation change. **Against:** low severity and no demonstrated
+runtime incident. **Unresolved:** the number of readers affected is
+unknown and carries no weight in the decision. |
+| 9.2 | **1. Correct and tested — PASS.** Checked every return and
+generated kernel-doc before and after. **2. Real bug — PASS.** The local
+documentation gives readers a demonstrably false contract. **3.
+Important operational issue — FAIL.** Severity is low. **4. Small and
+contained — PASS.** One comment line. **5. No new feature or API —
+PASS.** The declaration and implementation are identical. **6. Applies
+locally — PASS.** The exact hunk applied cleanly. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 9.3 | **Documentation-fix exception.** The correction changes the
+technical meaning of the return contract, which gives it a concrete
+benefit beyond editorial cleanup. |
+| 9.4 | The documentation exception, verified local mismatch, and clean
+rendering support backporting the commit to **v7.3.6**. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the working directory, Git root, `HEAD`, Makefile, and
-`git describe`. Located the exact subject with driver-scoped history and
-read the full commit and trailers. The matching project-memory directory
-had no `memory/` subdirectory. Initial sandbox reads failed because
-`/tmp` had exhausted its inodes. The checkout checks succeeded on retry.
-|
-| 2 | Inspected `git show --numstat --patch`, the complete local
-callback, the register masks, the rounding macros, and `do_div()`.
-Confirmed the expression widths, field packing, and two-line scope. |
-| 3 | Ran line-limited blame, inspected `91d695d71841`, `dd5e7431ac54`,
-and `4adf593c6fc5`, and checked ancestry against release tags and
-`HEAD`. Read file- and author-scoped history, searched for the callback,
-and compared the candidate’s parent with the local driver. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all three
-archived messages. Queried the aggregate archive by subject, author, and
-board. Checked recipients against `MAINTAINERS`. The direct web viewer
-and stable-scoped archive queries failed; `b4` recovered the original
-thread. Separate stable-list discussion remains unverified. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace registration, provider dispatch, device-tree assigned
-rates, MMIO operations, and sibling calculations. |
-| 6 | Checked the driver against `HEAD`, searched its local history for
-related fixes, and dry-ran the exact candidate patch. The tracked driver
-matched `HEAD` and the patch applied cleanly in the dry run. |
-| 7 | Inspected Xilinx clock Kconfig, Makefile, device-tree binding,
-maintainer entries, and the last 20 subsystem commits. |
-| 8 | Compiled the old and patched arithmetic from the Git objects with
-the checkout’s rounding definitions. Ran eight rate pairs under ARM32
-QEMU and natively on x86-64, and checked the encoded fields against an
-independent reference. An initial test-wrapper assembly error was
-corrected before the successful runs. Testing covered arithmetic only.
-No full kernel boot or physical board retest was performed. |
-| 9 | Read the local stable rules, checked upstream ancestry, applied
-all six requested criteria, and removed the temporary test and mailbox
-files. |
+- **Phase 1.** Located the candidate by exact subject in path-limited
+  history. `git show` confirmed upstream SHA `2dfb4796d19b`, the body,
+  author, and all trailers.
+- **Phase 2.** `git show --numstat -p` confirmed one replacement in one
+  file. Read the local allocator, success return, and all failure exits.
+  `git show --check` reported no whitespace issue.
+- **Phase 3.** Ran line-limited `git blame`, inspected `779dd20cfb56`,
+  and checked ancestry against v5.19, v6.0-rc1, v6.0, and local `HEAD`.
+  Reviewed path-limited file, helper, and author histories, the
+  intervening leak fix, and the CXL maintainer entry.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
+  read all three messages from the retrieved thread. Direct web opens
+  failed and the Atom searches returned HTTP 403. Lore’s mbox search
+  endpoint worked, finding the CXL submission and returning explicit no-
+  match responses for the stable queries.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source inspection to trace both caller paths, the helper’s
+  callees, and sibling error-pointer handling. Checked the sysfs ABI and
+  endpoint discovery source.
+- **Phase 6.** Checked the Git description, Makefile version, local file
+  status, and history of the return sentence. Ran the applicability
+  check against the checkout, applied the patch to a temporary copy, and
+  rendered both versions with `scripts/kernel-doc`. Both runs exited
+  successfully without diagnostics. Their output differed only in the
+  corrected return line.
+- **Phase 7.** Checked `MAINTAINERS`, CXL Kconfig and Makefile entries,
+  and the latest 20 path-limited subsystem commits.
+- **Phase 8.** Compared observed documentation output with the actual
+  caller behavior and the three-message review thread. No runtime or
+  hardware test was performed. The verified effect is the change in
+  documentation.
+- **Phase 9.** Read the checkout’s stable rules, verified mainline
+  ancestry, and applied the requested documentation exception separately
+  from the operational-severity criterion.
 
 **YES**
 
- drivers/clk/xilinx/clk-xlnx-clock-wizard.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/cxl/core/region.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/clk/xilinx/clk-xlnx-clock-wizard.c b/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
-index edf8c0eaca27c..5abbc6b83b728 100644
---- a/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
-+++ b/drivers/clk/xilinx/clk-xlnx-clock-wizard.c
-@@ -881,10 +881,10 @@ static int clk_wzrd_dynamic_reconfig_f(struct clk_hw *hw, unsigned long rate,
- 	struct clk_wzrd_divider *divider = to_clk_wzrd_divider(hw);
- 	void __iomem *div_addr = divider->base + divider->offset;
- 
--	rate_div = DIV_ROUND_DOWN_ULL(parent_rate * 1000, rate);
-+	rate_div = DIV_ROUND_DOWN_ULL((u64)parent_rate * 1000, rate);
- 	clockout0_div = rate_div / 1000;
- 
--	pre = DIV_ROUND_CLOSEST((parent_rate * 1000), rate);
-+	pre = DIV_ROUND_CLOSEST_ULL((u64)parent_rate * 1000, rate);
- 	f = (u32)(pre - (clockout0_div * 1000));
- 	f = f & WZRD_CLKOUT_FRAC_MASK;
- 	f = f << WZRD_CLKOUT_DIVIDE_WIDTH;
+diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+index 66d240c4265d3..468cfe707ced3 100644
+--- a/drivers/cxl/core/region.c
++++ b/drivers/cxl/core/region.c
+@@ -2745,7 +2745,7 @@ void kill_regions(struct cxl_root_decoder *cxlrd)
+  * This is the second step of region initialization. Regions exist within an
+  * address space which is mapped by a @cxlrd.
+  *
+- * Return: 0 if the region was added to the @cxlrd, else returns negative error
++ * Return: the new region if it was added to the @cxlrd, else an ERR_PTR() with the error
+  * code. The region will be named "regionZ" where Z is the unique region number.
+  */
+ static struct cxl_region *devm_cxl_add_region(struct cxl_root_decoder *cxlrd,
 -- 
 2.53.0
 
