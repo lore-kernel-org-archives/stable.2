@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797818955;
-	b=2Z7kFFmjLN2vlrmXEdHXz416YYuZgGPk6Xqua1N/DBcANp2SDiJfFNH09ObigZufrnml
-	 qf8xfgDm1nv3l0cCfUVIti3fpZnHZ6B/1ppP7X+BqKDV9I6nGt4DVbddL+ardY+v+zTuJ
-	 +BcaAKB6TmLxwpDdjH6+JKi4bSuyu8iGWA2NvfUn71d4PO1ID509LsZsjRsPMk3fdYI6Z
-	 U6Z27E/+JgScOcQqZa/krCZ7TQ9GCu4EQZ5aMRJru39b246qM9ZECRo6MASt5djfhaUDu
-	 OCLYNTYUrChHvLkU3Ybe0eY4zhNmAeq9tcg9Bybx7neC+2KK41sSd89JlcbcVxynoCQ==
+	t=1797819199;
+	b=dRze28Ij2m7JygJlplppj+sCgSZa4INbqg7epRNCwKNy+jurRd1KR4BT1QcZW+SvW2dO
+	 wq2rxkdEKoF5gnQkVoxY6zg5rMLEzX0JdsJAkXZ0I/zbUa6v+n5zl7WWJDPOOdVBFNKLL
+	 98ib7fZatHEXy3jSeP+W+2Y1MZYssrc5di3LU1X65CXlWJbgFqu7yNoCl4Et7r8IuEme6
+	 Uo7Dn3XW5dfgL1NleHpUVhBW+ddXCBDWq9oz626HR7XUPN7VPvwdZA1tjfeqngRhKcxuy
+	 Yv0tRNvcnk/bNVtnyy5QQpHWSy8qf5jIjzAhgGYuqvTd+AiYWj0ZnJmlHtXJ4/qZfMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797818955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797819199;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ajpOKeXbl/Xp9Sk+X6ze2Bf+d+3MtOduuK8SyaWjYhE=;
-	b=O3R84lclR5lk3Gf3ldndv5XYJlJqC5H+x5GcYfTEsUXq4mHZmxQ3iKySSc/3p5mRa1/P
-	 ASdzEseYD7vAkSAGdQaO2h7IdNG5qswQoZ9ZIgFXrQ80bLn+C3dWd8n079OLBmoWzZRmh
-	 fOKhWV3jncJgSi/DaSvzaEbkggQUw8FL88Y7pOfH6p2eMAXNvuRdc3fxlA7xm/95QFPUT
-	 tLJw8ckslngU0UGyUtxgcIiD1LFPc7L5IghkWK+3bVkEYXjchTgcv5Pl6g2BIoBfcJH0Q
-	 KH5VqDRBj+eggPRHRtTJo43iPhplu6FTLMS8jO1H6VLi1VhYjne3kxNvBDqkTPAlgEA==
+	bh=KqjzxZaNTeirJh/og5HA5MQAwJQM6X3tLs1ZUV9la/w=;
+	b=eY3TzI0AOHIzw6ra0Rtsn32dOKwqJqBzghNfiv1p3Jk2ToInTZjH54HV7TN/dnZuO7nN
+	 1x1GlWqs7tlrl+GGJw3jtIMyy9mAAH1gtW6cebon+A6QzgqonDwaROyACN8XMnQVuOXjL
+	 bBH0Mm1CJbkAUYQ3vhxcAH2S5G+78zUUjwudd53tPXh7ybGdlWac2/R3HsYXv+PnAG2lz
+	 0CpF5OKtcUWIG8OSGj+7yZzVL10vLkisAB1bjZmcKwyxnkjwfBY8TWeKER5jXwClcqkqL
+	 5udzpRUsHWAv58HmSAE3iJCMwI3i7CP3+Dgv3FOum+lCiT2qdknOq+L1G5m/ccJcHXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DXmJ1mjq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIYhxLYF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B39606A336
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:09:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB530606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:13:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DXmJ1mjq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C958E1F008B3;
-	Mon, 21 Dec 2026 02:09:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIYhxLYF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA53E1F000D9;
+	Mon, 21 Dec 2026 02:13:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797818955;
-	bh=ajpOKeXbl/Xp9Sk+X6ze2Bf+d+3MtOduuK8SyaWjYhE=;
+	s=k20260515; t=1797819199;
+	bh=KqjzxZaNTeirJh/og5HA5MQAwJQM6X3tLs1ZUV9la/w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DXmJ1mjqmrt+RPciSytuWk7KwiYVkzMPF3i3YpR/t9PRJvgPZyTHULjonE37+Vomk
-	 RcfZ6LSWnkVFwJN+ND4wFjRvc4TQTOMRL0oEGE/+mELBL4zqW/nDKCLjYYUqKjwmvw
-	 Xb0dhCMGNVk+Pp8xjFXYEzoqfMGda05rA58pbWt+v+44Mz661JoBlE6toPAiUiFSvl
-	 oD+pOsbqrY1iL3hkc9iMMTD0JloYN2+2P8MWDGZ0325nn9tZAvGRGg8CNb7Bx7OY4C
-	 9Sw0KwytqMO7YntJ9C6Q2o/+lLboWybDSe6+ESUan1Uq6mfm4+fiIs5TFExd++PLad
-	 B5byfZLnYDhHQ==
+	b=aIYhxLYF/lAs7RLxoZx7iHKk9ydshYHUwaSDoqGMj+sUnV8DTOOg1M3NnxXSZXdej
+	 svV8DbKgldxF0qWdMgQH38130FCx5RV8x9gSqh8e/IjNvdFTqVxdDFgwPKCNV6OaKb
+	 gf2APoQZW0aCChGJXZpzw9JqDg1qMAg3oxWoOWFv3UYzTDS8yAXsl+hfjJNO8j14yb
+	 kwHchMBZtRVf8Qmw2zeF8plZ9mgSwZHFR9hCcXAmq8haOaHgnfBbHuGt6JvikJMcGp
+	 vVxaIAi8CNmmZyNOJ20URoc5RbI6rAAyHs5ZXRfHMrR7qkpwywejkb01R1IxAeMk80
+	 O6283HWxf/tiQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>,
-	Dave Airlie <airlied@redhat.com>,
+Cc: Asad Kamal <asad.kamal@amd.com>,
+	Lijo Lazar <lijo.lazar@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] drm/nouveau/bar: order BAR2 WC writes before the GSP-RM flush read
-Date: Sun, 20 Dec 2026 21:09:13 -0500
-Message-ID: <20261221020845.1020664-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] drm/amd/pm: fix hwmon power1_input above 2147 W
+Date: Sun, 20 Dec 2026 21:13:17 -0500
+Message-ID: <20261221021256.1130926-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122005-shortwave-corner-dbbf@gregkh>
-References: <2026122005-shortwave-corner-dbbf@gregkh>
+In-Reply-To: <2026122007-headset-upchuck-c78d@gregkh>
+References: <2026122007-headset-upchuck-c78d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,47 +62,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+From: Asad Kamal <asad.kamal@amd.com>
 
-[ Upstream commit 41f000256e9545e9a06aa412cc62e796953ce694 ]
+[ Upstream commit 8960ebedbee908a08dc1bf4484447423bc96e745 ]
 
-With BAR2 mapped write-combining, both BAR2 data writes and the
-bar->flushBAR2 read in r535_bar_flush() target WC memory. Callers such
-as nv50_instobj_release() only issue wmb() before nvkm_bar_flush(),
-which orders stores against stores and does not prevent the WC flush
-read from issuing ahead of prior WC writes.
+hwmon power1_input and power1_average return microwatts through an int,
+so values above 2147.48 W look like errors. Return the status separately
+and pass the value back through a u32.
 
-Issue mb() before the flush read in r535_bar_flush() so prior BAR2
-writes drain before the read is issued.
-
-Fixes: 4ffab70118f8 ("drm/nouveau/bar: take the GSP-RM flush pointer from the BAR2 io_mapping")
+Fixes: a5600853167a ("drm/amd/pm: fix error flow in sensor fetching")
+Signed-off-by: Asad Kamal <asad.kamal@amd.com>
+Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 29d00aa47c46771fdbc2f4b970ea3eda830ef625)
 Cc: stable@vger.kernel.org
-Signed-off-by: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
-Fixes: 5bf0257136a2 ("drm/nouveau/mmu/r535: initial support")
-Link: https://lore.kernel.org/r/20261215193227.60877-4-mohamedahmedegypt2001@gmail.com
-Reviewed-by: Dave Airlie <airlied@redhat.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
-[ sashal: Adjusted context for the older BAR implementation, which lacks the upstream resume check. ]
+[ sashal: Retained power_2_mwatt() to convert sensor readings that aren't already in milliwatts. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/nouveau/nvkm/subdev/bar/r535.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c | 31 ++++++++++++++++++------------
+ 1 file changed, 19 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/bar/r535.c b/drivers/gpu/drm/nouveau/nvkm/subdev/bar/r535.c
-index 3a30bea30e366..fe7145da558c8 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/bar/r535.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/bar/r535.c
-@@ -35,6 +35,10 @@
- static void
- r535_bar_flush(struct nvkm_bar *bar)
- {
-+	/* Ensure prior WC BAR2 writes leave the CPU write-combining buffers
-+	 * before the WC flush read is issued. wmb() only orders stores.
-+	 */
-+	mb();
- 	ioread32_native(bar->flushBAR2);
+diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
+index 6cdb8dda97e0f..e03f721487fdb 100644
+--- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
++++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
+@@ -3259,44 +3259,51 @@ static ssize_t amdgpu_hwmon_show_vddnb_label(struct device *dev,
  }
  
+ static int amdgpu_hwmon_get_power(struct device *dev,
+-				  enum amd_pp_sensors sensor)
++				  enum amd_pp_sensors sensor, u32 *val)
+ {
+ 	struct amdgpu_device *adev = dev_get_drvdata(dev);
+ 	u32 query = 0;
+ 	int r;
+ 
++	if (!val)
++		return -EINVAL;
++
+ 	r = amdgpu_pm_get_sensor_generic(adev, sensor, (void *)&query);
+ 	if (r)
+ 		return r;
+ 
+ 	/* convert to microwatts */
+-	return power_2_mwatt(query) * 1000;
++	*val = power_2_mwatt(query) * 1000;
++
++	return 0;
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_avg(struct device *dev,
+ 					   struct device_attribute *attr,
+ 					   char *buf)
+ {
+-	ssize_t val;
++	u32 val;
++	int r;
+ 
+-	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER);
+-	if (val < 0)
+-		return val;
++	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_AVG_POWER, &val);
++	if (r)
++		return r;
+ 
+-	return sysfs_emit(buf, "%zd\n", val);
++	return sysfs_emit(buf, "%u\n", val);
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_input(struct device *dev,
+ 					     struct device_attribute *attr,
+ 					     char *buf)
+ {
+-	ssize_t val;
++	u32 val;
++	int r;
+ 
+-	val = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER);
+-	if (val < 0)
+-		return val;
++	r = amdgpu_hwmon_get_power(dev, AMDGPU_PP_SENSOR_GPU_INPUT_POWER, &val);
++	if (r)
++		return r;
+ 
+-	return sysfs_emit(buf, "%zd\n", val);
++	return sysfs_emit(buf, "%u\n", val);
+ }
+ 
+ static ssize_t amdgpu_hwmon_show_power_cap_generic(struct device *dev,
 -- 
 2.53.0
 
