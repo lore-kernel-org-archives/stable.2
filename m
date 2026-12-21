@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874546;
-	b=WK+mKBDcCaxPF82nW7yyRHi3hf8QCr0KnnLtuAqIWzlnIci5AsRjJK1dqUKScyY42Xqe
-	 SzgmN1D3SJBmphZA5wr4Ne3QrEONlID6cjJFIVPEpknbUlcwqY8BxLvKZK+/I57LsRkMz
-	 VVkR8lQ0mQ72xYIzCYkA8JTPPdxU1HxpV+uzskKDnVxgzli9dunuZ4OO+z96mGK0J31W9
-	 N78Q4RblYDI6ovzR5mNdNoIRUwIY7zEAzryAF3CqCpCNeHX7vr0vtNex+k/E9xjWqm4bz
-	 s/FMZWmdI3B5MKRakrKwY7NcTLuyyuIisPBP/Q+m0WuvZd1H87+2XM74xb53UAlGiPA==
+	t=1797874542;
+	b=e6jKXzIjpizBDTp7WAVTBGqPWNHQdodMO6E85DTovvrtqgZqel//Ww4sI6q/uiAfYYuu
+	 niC6nIh+4s/CIScVtbRLzHcr3HJMmOR5Lq1xVehyAFcLeRLioRNy8jfiWAEI8Q/4SWMHj
+	 +ikcpxmqwBm21hNFoHGwbFdRNY8hcSpYRI0/JL1UJ4LpPEY47DmoUCaqagoTSmeVFbcHG
+	 pxvE2lH7XgHQL0UhJfgoj6kO8/wrJ9YX9DD3NPRRyiz9eW2PbFUk3iEvMIQjQwOuR/90e
+	 TUR1/1L4cBmVvQqKlPCb1xkMzDunu996UkRJJaNLaS15uhZSu8dwnfYAq31gEO4Zyrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874542;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=M3xiAFco69qQyUPg1Ozrpu72L14X4/VSVpY5LISzYWY=;
-	b=ffILyi2L8eYHVKtDWrvNwLFLHTNtqEsgHNRnbOnk6H3WRhSL992iLXvIf89qNQgSwcbC
-	 DcR25eLRd7nrnDpvHQ/vbIsocXxJHGgBQcWOnYB6nCZ3fpMNzIKcKBtWJW7y49VjTdfUv
-	 fGWVR2KyypWqibZ1b6yAceONdXidm9Mr08N20pvAlbPKs4DjYUAyDvIy32sXM9aUZvuDZ
-	 wECRd6XwXtyttR3060Dt03gSXImq6YiezB4jq52PDlG8F2UVyssBne5pAOoDllU/D4rDU
-	 ANdG3ha2ZI+meU/enL5isJp8FKHX6Svn2yZqeF6c5lHFtUzHLSKCnlRNZN9YZkg/9OQ==
+	bh=YwHuvyOPvaBTvQ4epLYdctyU2cnGgrw5WU3gmsf9km0=;
+	b=tR36FtOve78SJSZbs10LZh4c7ySeQyYenAOP8RFFEQvwhQivWCXdwbieojj6UUQClqmk
+	 TON1Sh7C6B2HsJIQ3n31D6KKliMtszrILG3H7+vUL6mY55uAJl+nCVtAM51YRpeBstd9h
+	 W2wYf8eUAPwQ2mfUBlJqQPpuCwKz30ROpo2x899SOX4/mnBRKBJ3wZtfht2wA/QfHZ9EJ
+	 g/1bH95oxOEeKiZz55RXTpSiUZthlN5XrGDhzxdp5/a92idNUuhxX6Ms7q9nFD5H9Lx4d
+	 igTidCSCVR0kTO7xu6+onKYjZCk7II7+kArEVay51ktr6xq9t/PX/KTCw5lS/mRYV/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUaulLYk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmg4RRk6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A1560AD6C3;
-	Mon, 21 Dec 2026 17:35:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E53A60AC56B;
+	Mon, 21 Dec 2026 17:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RUaulLYk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A3B1F000E8;
-	Mon, 21 Dec 2026 17:35:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmg4RRk6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C33221F000D9;
+	Mon, 21 Dec 2026 17:35:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874546;
-	bh=M3xiAFco69qQyUPg1Ozrpu72L14X4/VSVpY5LISzYWY=;
+	s=k20260515; t=1797874542;
+	bh=YwHuvyOPvaBTvQ4epLYdctyU2cnGgrw5WU3gmsf9km0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RUaulLYkrfx2+sO5f4Y5lC3MDk1Y4RtFMILYnr+2gjMsnR0ca5a2+Vt/ufU0I3/ZF
-	 TEA7Rejt7detHzUvabYeiNCXq5MzbajfX4G9YTyTMVsVvE1YuLPBBy/PCpN2taaj4q
-	 zGSSngZ/uOdtjLAoItd/30+aRuOPumaEnbAkrDxv+C7vS+rimyLnjgpF4eR37GhGhZ
-	 YXEzrGkxoAXEcQg3i9YMiLACIAAlpULTtml974AHvNHB84ZnonChPYcFGl7BJxm3QQ
-	 V0CEDHBIeP8StREzO/GmIzh/Z4y7ZwVAm23m0VkcwHZGsqpndkcuyqIrAmvKtvTrwq
-	 YfpAvKqKkgLnQ==
+	b=dmg4RRk6xRiBhsYjp9ibDXDpvPf8kz8a/yGkxv9OJVZWfXqRqxBhAcodTLc8NI+vY
+	 zp3M+EfKH6tyCIsBOG2AEDd++RG0SqhOucEp8wat10qaw7FEEz8cCTUWFpPKkpOH1O
+	 w7mBdB2ykXoYGjAm07gGVFXx/TPLPfbocO5/8QnQpvFRww1vdzF9dnbZ7uKwlX0s7t
+	 Lg8dDlgzT7M3vW2WpYIR2Y7rIGhrM8h98aoIkip3U4PztMK06WjkUkMc6EkEYFY4c7
+	 5VOeK4u0cBCBl+BUcw3jb7zLdJzcZhRS0cCitdfLPv5+Hy24qYBcb7oFtEPV9K2j6p
+	 IOadPdcdAPhcA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zong-Zhe Yang <kevin_yang@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Qu Wenruo <wqu@suse.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: fix ctrl_sco_cck for Wi-Fi 7
-Date: Mon, 21 Dec 2026 12:00:43 -0500
-Message-ID: <20261221171316.1184659-728-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] btrfs: props: validate property values loaded from disk
+Date: Mon, 21 Dec 2026 12:00:41 -0500
+Message-ID: <20261221171316.1184659-726-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,325 +73,364 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zong-Zhe Yang <kevin_yang@realtek.com>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 6c6130c4d53f260c7ccf324eb5c90454c319d5a3 ]
+[ Upstream commit 9616d86bedb5b74c862e0956ee4941abc278c30c ]
 
-Wi-Fi 7 chips have function to control SCO (Symbol Carrier Offset) for
-CCK. The corresponding valid primary channels are from 1 to 14, i.e.
-array index is from 0 to 13. So, fix the condition.
+Sashiko reported an out-of-bounds read during prop_compression_apply().
+It only checks the length for "no" and "none", but not for "lzo", "zlib"
+and "zstd". A crafted or corrupted image with a short value such as "lz"
+makes strncmp() read past the end of the buffer.
 
-Resolve INTEGER_OVERFLOW (Overflowed array index read) reported by
-Coverity.
+Normally a prop is validated before applying, but that only applies to
+set and inherit paths, not the loading-from-disk path.
 
-Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260909070004.35353-6-pkshih@realtek.com
+Hardening the behavior by calling handler->validate() for non-empty values
+before applying them, the same as the set and inherit paths do. Invalid
+values are skipped with a warning.
+
+This may cause a behavior change: validate also rejects compression on
+inodes that cannot be compressed (NODATACOW or NODATASUM). Such an inode
+with an existing compression xattr, e.g. one set before "chattr +C" on
+an empty file, used to get BTRFS_INODE_COMPRESS applied on load. Now the
+property is skipped with a warning.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-c5d0a07b-d18d-495f-96b7-9dadef420b95
+Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6c6130c4d53f` to the checked-out Linux v7.3.6 tree.** Both
-affected drivers silently skip two PHY register writes on channel 14,
-which the local driver lists as a valid 2.4 GHz channel. The same guard
-admits channel zero, which would index past both threshold tables. The
-patch applies cleanly, and both corrected helpers passed an exhaustive
-test of their 8-bit inputs. The channel-14 defect justifies the backport
-independently of whether channel zero can reach the hardware path.
+The out-of-bounds read is present in this 7.3.6 tree, and the fix is a
+small, maintainer-acked validation of on-disk property values before
+they are applied. It should be backported here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `wifi: rtw89`. Action `fix`. The stated intent is to
-correct the primary-channel range used for Wi-Fi 7 CCK symbol carrier
-offset programming. |
-| 1.2 | The complete trailers are `Signed-off-by: Zong-Zhe Yang
-<kevin_yang@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-<pkshih@realtek.com>`, and `Link:
-https://patch.msgid.link/20260909070004.35353-6-pkshih@realtek.com`.
-Coverity is credited in the body. There are no `Fixes`, `Reported-by`,
-`Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. |
-| 1.3 | The author identifies valid channels 1–14, valid indices 0–13,
-and Coverity’s “Overflowed array index read” finding. The message gives
-no affected release, crash trace, reproduction procedure, or observed
-radio symptom. |
-| 1.4 | This is an explicit bounds fix. Reading the caller reveals an
-additional consequence worth weighing for stable: the old rejection of
-channel 14 silently skips its calibration writes. |
+**Step 1.1**
+Record: [btrfs] [validate] [property values loaded from disk must be
+checked before `prop_compression_apply()`]
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: Reported-by: Sashiko <sashiko-bot@kernel.org>. Link:
+https://sashiko.dev/#/bug/linux-c5d0a07b-d18d-495f-96b7-9dadef420b95.
+Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>. Signed-
+off-by: Qu Wenruo <wqu@suse.com>, David Sterba <dsterba@suse.com>. No
+Fixes: tag and no Cc: stable (expected for this review). Upstream object
+`9616d86bedb5b74c862e0956ee4941abc278c30c` has the same body and was
+committed by David Sterba.
 
-| Step | Record: |
-|---|---|
-| 2.1 | `rtw8922a.c` and `rtw8922d.c` each have one insertion and one
-deletion. Only `rtw8922a_ctrl_sco_cck()` and `rtw8922d_ctrl_sco_cck()`
-change. |
-| 2.2 | Both hunks change the same normal channel-setup path.
-Previously, 14 returned `-EINVAL` before either write, while zero passed
-the guard. The new condition accepts exactly 1–14. Channel 14 now uses
-entry 13 of each table, and zero returns before either lookup. |
-| 2.3 | This fixes an off-by-one upper bound and a missing lower bound.
-With zero input, `primary_ch - 1` evaluates to `-1`, which converts to
-255 when assigned to `u8 ch_element`. Each table has 14 entries. The
-invalid operation is a **read** from each table. |
-| 2.4 | Regression risk is low. Only inputs 0 and 14 change behavior. I
-compiled the corrected helper bodies with their actual tables and a
-recording substitute for PHY writes. All 256 inputs per helper produced
-the expected return value, write count, and threshold values. |
+**Step 1.3**
+Record: A short compression property such as `"lz"` is passed to
+`strncmp()` for `"lzo"` (3), `"zlib"` (4), and `"zstd"` (4). The on-disk
+value is not NUL-terminated and is only `data_len` bytes long, so those
+comparisons read past the buffer. Set and inherit already call
+`handler->validate()`; the load-from-disk path does not. Invalid values
+are skipped with a warning. The author also records a behavior change:
+`validate()` rejects compression on `NODATACOW` / `NODATASUM` inodes, so
+an existing compression xattr on such an inode is no longer applied at
+load.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: This is an explicit memory-safety fix, not a cleanup disguised
+as one. The `NODATACOW` note is a documented side effect of reusing the
+existing validator.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the RTL8922A guard and index to `f59cb1a03098`
-(“add set_channel BB part”), first present in v6.9. The RTL8922D
-equivalent came from `521f3a653dbe` (“add set channel of BB part”),
-first present in v7.1. Both introducing commits are ancestors of the
-local `HEAD`. |
-| 3.2 | There is no `Fixes` trailer to follow. The line blame and
-release-tag ancestry checks establish provenance directly. |
-| 3.3 | Recent local changes include `b9f582e939f6` for the RTL8922D 2.4
-GHz TX time limit and `89833570775a` for scan calibration. Both old
-guards remain intact. The candidate was submitted in a series and
-applies independently. |
-| 3.4 | Zong-Zhe Yang is a recurring rtw89 contributor. File-limited
-history includes TX-shape work in `ed74acea8320` and RTL8922D
-configuration in `756abe2ebe3e`. The local `MAINTAINERS` entry names co-
-signer Ping-Ke Shih as rtw89 maintainer. |
-| 3.5 | No prerequisite was identified. Both functions, tables, and
-write helpers already exist. The candidate changes only the comparisons,
-and its unmodified diff passes `git apply --check`. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list evidence
+**Step 2.1**
+Record: `fs/btrfs/props.c` only. The submitted patch is +15 lines in
+`inode_prop_iterator()`. Scope: single-function, single-file.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. Its revision search
-returned v1, posted September 9, 2026, as patch 05/15. The recovered
-thread contains the maintainer’s series-application reply. I found no
-patch-specific objection, requested revision, testing claim, or stable
-nomination in that thread. [Original
-submission](https://lore.kernel.org/linux-
-wireless/20260909070004.35353-6-pkshih@realtek.com/) |
-| 4.2 | `b4 dig -w` identified Ping-Ke Shih, `linux-
-wireless@vger.kernel.org`, and Realtek recipients `dian_syuan0116`,
-`echuang`, `phhuang`, and `kevin_yang` at `realtek.com`. The maintainer
-signed off. No independent reviewer or tester is identified. |
-| 4.3 | The linked message reports Coverity’s static-analysis finding.
-The archive search returned the submission series. A separate user
-report, affected-user count, or hardware failure was unverified. |
-| 4.4 | The cover letter groups patches 05–08 as Coverity fixes. Patch
-06, `cfa33d16a418`, handles a related index calculation in RTL8852A, a
-different file. It is independent of these two Wi-Fi 7 guards. [Series
-cover letter](https://lore.kernel.org/linux-
-wireless/20260909070004.35353-1-pkshih@realtek.com/) |
-| 4.5 | Stable-list searches for `ctrl_sco_cck` and the rtw89 overflow
-wording returned no matching discussion. A control search on the same
-archive found the v7.3.6 release messages. |
+**Step 2.2**
+Record: Before, `inode_prop_iterator()` always calls `handler->apply()`.
+After, a non-empty value is passed through `handler->validate()` first;
+a non-zero result logs `invalid prop ...` and returns without applying
+or setting `BTRFS_INODE_HAS_PROPS`. `len == 0` still goes straight to
+`apply()`, which resets compression to defaults. This is the inode-load
+path (`btrfs_load_inode_props()` → `iterate_object_props()`).
 
-### Phase 5 — Code semantics and reachability
+**Step 2.3**
+Record: Memory safety / bounds. `iterate_object_props()` allocates
+`value_buf` with `kmalloc(data_len)` and copies exactly `data_len`
+bytes. In v7.3.6, `prop_compression_apply()` length-checks only `"no"`
+and `"none"`, then does `strncmp(value, "lzo", 3)`, `strncmp(value,
+"zlib", 4)`, and `strncmp(value, "zstd", 4)`. A 1–3 byte value reads 1–3
+bytes past the allocation. `prop_compression_validate()` rejects that
+value: `btrfs_compress_is_valid_type()` skips `strncmp` when `len <
+comp_len`, and the `"no"` / `"none"` checks require an exact length.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The only modified functions are the two chip-specific
-`ctrl_sco_cck()` helpers. [RTL8922A](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:1149) ·
-[RTL8922D](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:1278) |
-| 5.2 | Each helper has one direct caller, its chip’s
-`set_channel_bb()`. Both callers check for the 2.4 GHz band, pass
-`chan->primary_channel`, and ignore the return value. Thus channel setup
-continues after the old guard rejects 14. [RTL8922A
-caller](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:2179) · [RTL8922D
-caller](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:2502) |
-| 5.3 | Each helper calls `rtw89_phy_write32_idx()` twice, once with the
-Barker threshold and once with the CCK threshold. That function selects
-the PHY register address and performs a masked write. [PHY write
-helper](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/phy.c:2111) |
-| 5.4 | mac80211 channel configuration or channel-context assignment
-reaches `rtw89_set_channel()`, then the chip’s `set_channel()`,
-`set_channel_bb()`, and the affected helper. The driver takes the
-primary channel from `channel->hw_value`. Its 2.4 GHz table explicitly
-contains 2484 MHz with hardware value 14 and contains no zero entry.
-This establishes the channel-14 path where that channel is permitted.
-Userspace reachability of zero remains unverified. [Channel
-table](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:40) · [Channel
-conversion](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:402) · [Chip
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:568) |
-| 5.5 | RTL8851B and RTL8852B also derive a table index from `primary_ch
-- 1`. RTL8852A has a bandwidth-dependent calculation addressed by series
-patch 06. These comparisons establish a shared programming pattern.
-Their reachability and backport merits are outside this verdict. |
+**Step 2.4**
+Record: The change matches the set and inherit paths. The only handler
+in `prop_handlers[]` at v7.3.6 is compression, and its `.validate` is
+`prop_compression_validate` (non-NULL). Regression surface is the
+documented `NODATACOW` / `NODATASUM` case. Johannes Thumshirn reviewed
+that side effect as correct. No API or locking change.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. Both
-target files match `HEAD` and contain `if (primary_ch >= 14)`. [RTL8922A
-guard](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922a.c:1155) · [RTL8922D
-guard](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:1284) |
-| 6.2 | The exact upstream diff passes `git apply --check --verbose` for
-both files. Git located the RTL8922D hunk 39 lines earlier. No edit or
-prerequisite patch is needed. |
-| 6.3 | The local file history search found no equivalent correction.
-Direct inspection confirms both faulty comparisons are still in use. |
+**Step 3.1**
+Record: At v7.3.6, the unchecked `strncmp` lines are from
+`3dcf96c7b9fe80` (Anand Jain, 2019-03-01). The `"no"` / `"none"` length
+checks are from `5548c8c6f55bf0` (David Sterba, 2021-06-14). Both
+commits are ancestors of v7.3.6. The exact-sized `value_buf` allocation
+is in v7.3.6.
 
-### Phase 7 — Subsystem context
+**Step 3.2**
+Record: No Fixes: tag. The upstream fix `9616d86bedb5` is not an
+ancestor of v7.3.6 (`git merge-base --is-ancestor` exit 1). The bug-
+introducing commits are in this tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL.** The change is confined to Realtek RTL8922A/D
-wireless baseband programming. The local Kconfig selects these
-implementations for RTL8922AE, RTL8922AU, and RTL8922DE adapters.
-[Driver configuration](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/Kconfig:149) |
-| 7.2 | The subsystem is active. Its latest 20 local commits include USB
-RX aggregation, scan-offload fixes, firmware validation, and RTL8922DE
-enablement. Line blame shows the affected guards date to the original
-baseband implementations. |
+**Step 3.3**
+Record: Between v7.3.6 and this change, `fs/btrfs/props.c` also has
+`a0fac8a8efcae` (`btrfs: remove fs_info argument from
+btrfs_block_rsv_add()`). That hunk is only the `btrfs_block_rsv_add()`
+call in `btrfs_inode_inherit_props()`. It does not overlap
+`inode_prop_iterator()`. Standalone fix.
 
-### Phase 8 — Impact and risk
+**Step 3.4**
+Record: Qu Wenruo is a long-time btrfs developer. David Sterba (btrfs
+maintainer) committed the upstream patch. Other recent props.c work from
+Qu in this history is unrelated (`btrfs: make module init/exit match
+their sequence`).
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is users of the two chip families with
-2.4 GHz enabled. The demonstrated programming error concerns operation
-on channel 14. |
-| 8.2 | Every call to either old helper with channel 14 skips both
-writes. There is no timing requirement. Use of channel 14 in the field
-was not quantified. The explicit nl80211 channel-setting operation
-requires administrative permission in the relevant namespace. No
-unprivileged trigger for zero was verified. |
-| 8.3 | **MEDIUM** for the demonstrated failure: the driver omits both
-channel-specific thresholds. The out-of-bounds read is also established
-at the helper boundary if zero arrives. A field connectivity failure,
-kernel crash, disclosure, or privilege escalation was not established. |
-| 8.4 | **Targeted benefit, low regression risk.** The patch restores
-the intended programming for a listed channel and enforces the bounds of
-both tables. The exhaustive test found that the other 254 input values
-retain their previous acceptance or rejection behavior. |
+**Step 3.5**
+Record: `handler->validate`, `prop_compression_validate()`, and
+`btrfs_compress_is_valid_type()` already exist at v7.3.6. The patch
+context matches v7.3.6's `inode_prop_iterator()` exactly. No
+prerequisite commit.
 
-### Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-**9.1 Record:** The evidence for backporting is the reachable channel-14
-programming error, the invalid zero index, the exact fit to both local
-helpers, and 512 passing helper-level cases. The limiting evidence is
-the narrow hardware and channel scope, the absence of a hardware test or
-field report, and the unverified runtime origin of zero. The decision
-rests on the verified channel-14 defect.
+**Step 4.1**
+Record: `b4 dig` found a single revision: https://patch.msgid.link/27eb7
+29ab79e98927812e0e1df9e699716df6036.1794522787.git.wqu@suse.com
+(2026-11-13, Qu Wenruo). Johannes Thumshirn replied on 2026-11-17 that
+skipping compression on inodes that cannot be compressed “is the correct
+thing to do either way” and added Reviewed-by. No NAK, no v2.
 
-**9.2 Record:**
+**Step 4.2**
+Record: Sent to linux-btrfs@vger.kernel.org, Cc Sashiko. Reviewed by
+Johannes Thumshirn; committed by David Sterba.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The accepted interval maps
-exactly to indices 0–13. Both compiled helpers passed all 256 inputs
-with recorded PHY writes. |
-| Fixes a real bug affecting users | PASS | Both local drivers skip
-required threshold programming for a listed operating channel. |
-| Important issue | PASS | Silent hardware misprogramming is a concrete
-driver correctness issue. The fix also removes a conditional out-of-
-bounds read. |
-| Small and contained | PASS | Two one-line replacements in one driver
-family, +2/−2 total. |
-| No new feature or API | PASS | Only the bounds of an existing table
-lookup change. |
-| Applies to this tree | PASS | Both upstream hunks pass the local apply
-check. |
+**Step 4.3**
+Record: The Sashiko URL is a client-rendered page; the fetch returned
+the project description, not the bug body. The report content used here
+is the one quoted by the author and present on lore. Trigger described
+there: short on-disk value `"lz"` during `prop_compression_apply()`.
 
-**9.3 Record:** No exception is needed. This is an ordinary driver
-correctness fix.
+**Step 4.4**
+Record: One-patch series. The load-path check is self-contained.
 
-**9.4 Record:** The verified benefit on v7.3.6 outweighs the regression
-risk.
+**Step 4.5**
+Record: A lore stable search for this subject returned only routine
+stable-release mail, not a discussion of this patch. Linux 7.3.6 was
+announced on 2026-11-23, after the 2026-11-13 submission and 2026-11-17
+review, which is consistent with the fix missing that tag.
 
-### Verification
+## Phase 5: Code paths
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile, `git describe HEAD`, and
-exact candidate subject on named refs. Read the full commit object with
-`git show`. The matching project directory had no memory index. Initial
-sandbox startup failed because `/tmp` had exhausted its inodes. The
-checkout checks succeeded on retry. |
-| 2 | Compared `git show --numstat` and both full hunks against the
-submitted diff. Verified the table lengths, types, subtraction, return
-paths, and writes directly. |
-| 3 | Ran line-limited `git blame` on both files, inspected the
-introducing commits, and used `git merge-base --is-ancestor` against the
-preceding release, first release candidate, final release, and local
-`HEAD`. Checked path-limited file, author, and function history and the
-rtw89 `MAINTAINERS` entry. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read the
-recovered series and reply. Direct web and HTTPS archive fetches failed.
-The b4/liblore archive path recovered the messages and completed the
-subject, report, and stable-list searches after an initial client-
-configuration error. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-reads to trace mac80211 callbacks, channel construction, chip dispatch,
-both direct callers, the PHY write helper, and sibling implementations.
-|
-| 6 | Checked both worktree files against `HEAD`, inspected their recent
-history, searched for equivalent fixes, and ran `git apply --check
---verbose`. Both hunks applied without modifying the checkout. |
-| 7 | Read the chip-selection Kconfig entries, 2.4 GHz band
-registration, maintainer entry, and the 20 most recent rtw89 commits on
-the checked-out history. |
-| 8 | Inspected the nl80211 permission flag. Compiled the exact
-corrected functions and tables after confirming they matched the local
-bodies plus the proposed guard edits. Tested return codes, write counts,
-and threshold values for all 512 chip/input combinations. Physical radio
-behavior, field incidence, and a userspace path supplying zero remain
-unverified. |
-| 9 | Compared the findings with the checkout’s stable rules. Testing
-covered the corrected helpers with simulated register writes. No full-
-kernel build or physical-device test was performed. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
+**Step 5.1**
+Record: Modified function: `inode_prop_iterator()`. Callees relied on:
+`prop_compression_validate()`, `btrfs_compress_is_valid_type()`,
+`prop_compression_apply()`.
+
+**Step 5.2**
+Record: `btrfs_load_inode_props()` has one caller,
+`btrfs_read_locked_inode()` in `fs/btrfs/inode.c`, when the inode item
+is followed by an xattr. That runs on ordinary inode instantiation
+(lookup, open, stat) for any inode that has xattrs.
+
+**Step 5.3**
+Record: `validate()` checks `btrfs_inode_can_compress()` and the value
+length, then `apply()` updates inode compression flags. The value buffer
+is not NUL-terminated.
+
+**Step 5.4**
+Record: Reachable from userspace by mounting a filesystem whose
+compression xattr is short and then accessing the inode.
+`btrfs_xattr_handler_set_prop()` calls `btrfs_validate_prop()` before
+`btrfs_set_prop()`, so a normal `setxattr` of `"lz"` is rejected. The
+bad value comes from disk corruption or a crafted image.
+
+**Step 5.5**
+Record: Set (`btrfs_set_prop()`) and inherit
+(`btrfs_inode_inherit_props()`) already validate before apply. The load
+iterator was the remaining path. `"no"` and `"none"` were already
+length-checked inside `apply()`; the algorithm names were not.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: This checkout is 7.3.6 (`Makefile` `VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`; `git describe` base tag `v7.3.6`). v7.3.6's
+`inode_prop_iterator()` calls `apply()` with no preceding `validate()`.
+The short-value `strncmp` and the exact-sized `value_buf` are both
+present. Upstream fix `9616d86bedb5` is not in v7.3.6.
+
+**Step 6.2**
+Record: Clean apply. v7.3.6's iterator matches the patch context.
+`a0fac8a8efcae` does not touch this function.
+
+**Step 6.3**
+Record: No other fix for this load-path overread is in v7.3.6. `git log
+v7.3.6..bb5412cb9f669 -- fs/btrfs/props.c` shows only the unrelated
+`btrfs_block_rsv_add()` signature change and this patch.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: btrfs, filesystem. Criticality: IMPORTANT (widely used
+filesystem; inode load is a common path).
+
+**Step 7.2**
+Record: props.c has a long history (property support from 2014,
+compression-value parsing since 2019). The missing length check has been
+in this tree's history since those commits.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Users of btrfs who mount a corrupted or crafted filesystem and
+access an inode whose compression property is shorter than the algorithm
+name.
+
+**Step 8.2**
+Record: Trigger is a compression xattr of length 1, 2, or 3 (anything
+shorter than `"zstd"` / `"zlib"`, or shorter than `"lzo"`). Not a normal
+`setxattr`. It runs on every load of that inode. An unprivileged user
+reaches it if they can mount such an image.
+
+**Step 8.3**
+Record: Out-of-bounds read of 1–3 bytes. With KASAN this is a slab-out-
+of-bounds report. Those bytes are leftover object contents; a match
+makes `apply()` treat the property as lzo, zlib, or zstd and can set the
+compression type and the filesystem incompat bit from bytes that are not
+part of the xattr. Severity: HIGH.
+
+**Step 8.4**
+Record: Benefit is high for a memory-safety bug on inode load. Risk is
+low: 15 lines, existing validator, one handler. The `NODATACOW` /
+`NODATASUM` change only drops an in-memory compression flag that
+`btrfs_inode_can_compress()` already refuses to honor
+(`inode_need_compress()` returns 0). The reviewer explicitly accepted
+that. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: real overread of a non-terminated, exact-sized disk buffer; common
+inode-read path; fix is the same check the set and inherit paths already
+use; 15 lines; maintainer commit and reviewer endorsement of the only
+behavior change; buggy code is in v7.3.6 and the upstream fix is not.
+Against: trigger is a corrupt or crafted image, not a normal syscall;
+overread is a few bytes; inodes that cannot be compressed stop receiving
+`BTRFS_INODE_COMPRESS` from a leftover compression xattr.
+Unresolved: the Sashiko page did not render the original report body.
+The lore mail already contains the bug description used above.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Same validator as the other
+   paths; length checks are in `btrfs_compress_is_valid_type()` and the
+   `"no"` / `"none"` comparisons; reviewed and merged upstream.
+2. Fixes a real bug that affects users? PASS. Short on-disk compression
+   values overread on inode load.
+3. Important? PASS. Out-of-bounds read that can also mis-classify the
+   compression type. Severity HIGH.
+4. Small and contained? PASS. +15 lines, one function, one file.
+5. No new features or APIs? PASS. It refuses values the set path already
+   refuses.
+6. Applies to this tree? PASS. v7.3.6 context matches; dependencies are
+   already present.
+
+**Step 9.3**
+Record: No device-ID, quirk, devicetree, build, or documentation
+exception. It qualifies as a normal bugfix.
+
+**Step 9.4**
+This 7.3.6 tree still loads compression properties from disk without the
+length check that set and inherit already perform. The repair is the
+existing validator, it applies as written, and the only behavior change
+was reviewed as the right outcome.
+
+Verification:
+- [Phase 1] Parsed the supplied message and `git log -1` of upstream
+  `9616d86bedb5`: Reported-by Sashiko, Link, Reviewed-by Johannes
+  Thumshirn, SOB Qu Wenruo and David Sterba. No Fixes: tag.
+- [Phase 2] Diff is +15 lines in `inode_prop_iterator()` calling
+  `handler->validate()` before `apply()` when `len > 0`.
+- [Phase 2] v7.3.6 `iterate_object_props()` uses `kmalloc(data_len)` and
+  `read_extent_buffer(..., data_len)`; name buffer is the one that gets
+  a trailing NUL.
+- [Phase 2] v7.3.6 `prop_compression_apply()` length-checks `"no"` /
+  `"none"` only, then `strncmp` of 3 or 4 bytes for lzo/zlib/zstd.
+- [Phase 2] v7.3.6 `btrfs_compress_is_valid_type()` continues when `len
+  < comp_len` before `strncmp`.
+- [Phase 2] v7.3.6 `prop_handlers[]` has one entry, `.validate =
+  prop_compression_validate`.
+- [Phase 3] `git merge-base --is-ancestor 3dcf96c7b9fe80 v7.3.6` and
+  `5548c8c6f55bf0 v7.3.6` both exit 0. Upstream `9616d86bedb5` vs v7.3.6
+  exits 1.
+- [Phase 3] `git blame -L 314,355 v7.3.6 -- fs/btrfs/props.c` assigns
+  the unchecked `strncmp` to `3dcf96c7b9fe80` (2019-03-01).
+- [Phase 3] `a0fac8a8efcae` changes only `btrfs_block_rsv_add()` in
+  `btrfs_inode_inherit_props()` (`@@ -440`).
+- [Phase 4] `b4 dig -c 9616d86bedb5` and `-a`: single v1 at the msgid
+  above. `b4 dig -m` review: Johannes Thumshirn, “correct thing to do
+  either way”, Reviewed-by.
+- [Phase 4] `b4 dig -w`: To linux-btrfs, Cc Sashiko.
+- [Phase 4] WebFetch of the Sashiko URL returned the site description;
+  bug-body details are UNVERIFIED beyond the lore text.
+- [Phase 4] lore stable search did not show a dedicated thread for this
+  patch.
+- [Phase 5] `btrfs_load_inode_props()` caller is
+  `btrfs_read_locked_inode()` (`fs/btrfs/inode.c` around the xattr
+  slot). `btrfs_xattr_handler_set_prop()` calls `btrfs_validate_prop()`
+  before `btrfs_set_prop()`.
+- [Phase 5] `inode_need_compress()` returns 0 when
+  `btrfs_inode_can_compress()` is false (`NODATACOW`, `NODATASUM`, or
+  data-reloc root).
+- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
+  Makefile is 7.3.6. v7.3.6 `inode_prop_iterator()` matches the pre-
+  patch code.
+- [Phase 8] Failure mode is a 1–3 byte read past a `kmalloc(data_len)`
+  buffer on inode load. Severity HIGH.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/rtw8922a.c | 2 +-
- drivers/net/wireless/realtek/rtw89/rtw8922d.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ fs/btrfs/props.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922a.c b/drivers/net/wireless/realtek/rtw89/rtw8922a.c
-index 2d225e009b280..6402bd4f06aae 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8922a.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8922a.c
-@@ -1152,7 +1152,7 @@ static int rtw8922a_ctrl_sco_cck(struct rtw89_dev *rtwdev,
- {
- 	u8 ch_element;
+diff --git a/fs/btrfs/props.c b/fs/btrfs/props.c
+index bb77d46376d4b..5f706fe73127f 100644
+--- a/fs/btrfs/props.c
++++ b/fs/btrfs/props.c
+@@ -273,6 +273,21 @@ static void inode_prop_iterator(void *ctx,
+ 	struct btrfs_root *root = BTRFS_I(inode)->root;
+ 	int ret;
  
--	if (primary_ch >= 14)
-+	if (primary_ch > 14 || unlikely(primary_ch == 0))
- 		return -EINVAL;
- 
- 	ch_element = primary_ch - 1;
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922d.c b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-index 5480e342e8acc..3df323c6ba68b 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-@@ -1281,7 +1281,7 @@ static int rtw8922d_ctrl_sco_cck(struct rtw89_dev *rtwdev,
- {
- 	u8 ch_element;
- 
--	if (primary_ch >= 14)
-+	if (primary_ch > 14 || unlikely(primary_ch == 0))
- 		return -EINVAL;
- 
- 	ch_element = primary_ch - 1;
++	/*
++	 * The value comes from disk and is not trustworthy, nor NUL terminated.
++	 * An empty value is valid and just resets the property to defaults.
++	 */
++	if (len > 0) {
++		ret = handler->validate(BTRFS_I(inode), value, len);
++		if (unlikely(ret)) {
++			btrfs_warn(root->fs_info,
++				   "invalid prop %s for ino %llu (root %llu): %d",
++				   handler->xattr_name, btrfs_ino(BTRFS_I(inode)),
++				   btrfs_root_id(root), ret);
++			return;
++		}
++	}
++
+ 	ret = handler->apply(BTRFS_I(inode), value, len);
+ 	if (unlikely(ret))
+ 		btrfs_warn(root->fs_info,
 -- 
 2.53.0
 
