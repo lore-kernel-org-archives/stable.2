@@ -1,58 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873281;
-	b=tIPpSnH4FktK13+c1SIeo7L2fvQC8QmtftHpAKSC6LpiMZRzhyx5Ba/Dr9SMtbHEEhXF
-	 itDkhufCZuze4kjPewImOmHdNfD8FR0Vq0lI+b2B/YQK42rnDKtCHmB39+irB3fLUHM6S
-	 x4En2IBIREd1McAO/IlprzD38UuIjZEI7Kpkdoq/9gvtGMGyD6pWmrMlYWqh0a4AzpR2W
-	 YfRqatI3M3XuecYIAdaCojnniPAS8AmWEOocMJSKD/yg1zI0XZJFTDbLgLXwNXKAOqaPp
-	 Vb/4sY2G1xSjm4sTDsQ8vTY5kswMbDD8h0xKpugKA6oiufA4uFmVvw2FHa1KGKr9wyQ==
+	t=1797873286;
+	b=upfGYjeeyuiV5MRt/vfSCRI1OnXc2922eFV82TSVZYfFyjqfZ89E/fg/mCZS9yBWZdZI
+	 sDn5aTsqToIPjjq5J9UhucovfYsAbdLROiawLfFl3SxT2UHX+HdF85yfkiFuS/1D7iLTP
+	 F9+kQ4WFOVLBGERaBDP+p6QPI37UdSqmF3lr0RN7eB+/04wyK4rtXgvXE4Ra0m+B6Va/J
+	 8do3EZSaVXlJ6pueX2rih7mHKfk8MNmcMjurf2LVEiE63KithpcHupXhpP2BXNvJTdUKr
+	 3jFtru/NHyusxMJLWtnPqs9KJKLVegNPAhZySFXFlCPTXGSMOPy35Q5uqaNLLMr9GzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873286;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
-	b=RmFkIMK9LOZME8H8EDnhJYzZRC14oWJgZVs90e0LRTj/XTxSin5S9o8KUi1IjCuO9QG+
-	 X8X2+/IJC8Znr8h5incd5DKLL1G2bl9Jsmd0c2EJZVH91ypiUoKRqgkbVHJKclzDCtsJ4
-	 4X3ObT8a/NQ2mcQJv9h/VaklX0e2jmdxcG592d8VeXMjJhHVa/hQgdYAX7qivqiVeBkfx
-	 Pcg/zSsUBgZ7ye+UBYUOTKFkh9C4OqnOHeWI4CmB0EIriOLGPWdvTAxVvbGafyptnWYNc
-	 AgLgvksuxP1Hv3QNvicKGC3UMZLEnEqG9sKs102/U2SgN++smZdP3WmBYChd0vPDuEw==
+	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
+	b=FPN1klLndcsT9I16YX41BZ5NHrLWpCeoLTEEQmuCI4+ApkLzeWEodU5NnAwEYgDV/Rem
+	 x1bC+aI+9MgTkm6Eq5i108lRAc5LQPnHllVeTzL1/HBT1myXzQ0/Uyt+Y24JFWbTERFRn
+	 YufcI2EqZZ/Lx89NoYbhXjEWIjjG0g69X483m28SJy+bOI0hFsi5WGkCc5IyUWKMr+1kE
+	 nfFeSivbCIMcCgaNRcVKa7KJqapMUazFjVz3wU8YU0CrwPdAAh+BXxAAKSa1b8fXCAZKZ
+	 UHtA3+agC479v2jsQqy0HEtXgay+U3IeUOzgq5iz+PPVNlyq6rhX3U5GiQ0LhM15YzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 911BB60A261C;
-	Mon, 21 Dec 2026 17:14:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 983B8606F65F;
+	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m6w8ac1G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8501F008B3;
-	Mon, 21 Dec 2026 17:14:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E921F000E7;
+	Mon, 21 Dec 2026 17:14:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873281;
-	bh=ljzCWLl2aqufVpT0KgfdOgvsXf1vDFbDx5m0HJ2BCWU=;
+	s=k20260515; t=1797873286;
+	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m6w8ac1GXBgSr5O7dvxtOt+4QkCMWGN36Kw/XgbjAUfZSTdjb3FlizEreX0iQ1aut
-	 CL7hY9YS88eTcKwZuzkN5mlzEi/XjvDotgtSRvzEu6jy2NiszeY/IKEZKzb2qjBQ6K
-	 Mrm6/toK8l6NtNtF2bUfot6K9NNhTcEpSw24AT4OqcpAYgc/SUM51qFIMjL7AB0Bci
-	 ALGEzTYT4zjckFPeRYDpp+FW4sGg7YQmILN7PUJGA9X4oagPiMmh1NcOrUkREK+/9W
-	 y7BwBChyYap9NDwfL6OnUou8hcod1e+Lj6hFff+FlXzLtUzP4KHk2IpMZiRs0T16tE
-	 kWu83v5R05Vzg==
+	b=T2wB3sAzFWbTYCh/dsOeZaxBETBxXjTN9uXAad/8NgM04nb70OeOh/z+ofARgIim0
+	 UwL6G0ZctrTMMlw2iYN5a7vRYWavizlpGkBL0lwmjLEpXH/zhBVKp2vSH9GkQa7v2U
+	 nJfLVZd25m0o1gTlnQf1j5D6zdPG2al0YA8PUyWjyt7GA4tyrmg+3RILqvkXamf0sr
+	 qTr6AkfDHJmRqDOFeTkAyV7tkI2jJ0S0jwMcQDZRQoTZxd44virAuln6uc0/+snREB
+	 S2Sa7LWVN7kTjkSTSNjHnsxBelPKI1gVTSnyaakB1D34rWea5VQtf9oBYbK45yW/0D
+	 RIXCiDIarLUyw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Kaixuan Li <kaixuanli0131@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Ts'o <tytso@mit.edu>,
+Cc: Chancel Liu <chancel.liu@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Shengjiu Wang <shengjiu.wang@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	adilger.kernel@dilger.ca,
-	linux-ext4@vger.kernel.org,
+	Xiubo.Lee@gmail.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	shawnguo@kernel.org,
+	alsa-devel@alsa-project.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ext4: stop verify_reserved_gdb() one entry short of the block
-Date: Mon, 21 Dec 2026 11:49:20 -0500
-Message-ID: <20261221171316.1184659-45-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: imx-pcm-rpmsg: Flush pending work in hw_free
+Date: Mon, 21 Dec 2026 11:49:23 -0500
+Message-ID: <20261221171316.1184659-48-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,317 +78,353 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Kaixuan Li <kaixuanli0131@gmail.com>
+From: Chancel Liu <chancel.liu@nxp.com>
 
-[ Upstream commit eb63eca72747d85cc0ac3e7d8044bba77080a3f1 ]
+[ Upstream commit bbe41586cdfa9aeb95d24b5682ce3a0f528e9648 ]
 
-verify_reserved_gdb() walks the backup group list, reading one __le32 from
-the reserved GDT block per iteration, and bounds the walk after the read:
+imx_rpmsg_terminate_all() queues the TERMINATE message to the workqueue
+and returns, while the DAI hw_free() synchronously gates the audio
+clock. The two can then run concurrently, and this concurrent access to
+the shared audio clock path can cause a stop failure or even hang the
+system.
 
-	if (le32_to_cpu(*p++) !=
-	    grp * EXT4_BLOCKS_PER_GROUP(sb) + blk){
-		...
-		return -EINVAL;
-	}
-	if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
-		return -EFBIG;
+Flush the workqueue in a new component hw_free(), which runs before the
+DAI hw_free(), so TERMINATE is fully handled before the clock is gated.
+CLOSE stays the last message.
 
-The block holds exactly EXT4_ADDR_PER_BLOCK(sb) entries, so when gdbackups
-reaches that value the test is false, the loop runs once more, and *p++
-reads one entry past the block before -EFBIG is returned. The same value is
-also the largest gdbackups the function can return, and
-reserve_backup_gdb() then uses it as an index into a block of exactly that
-many entries:
-
-	data = (__le32 *)primary[i]->b_data;
-	data[gdbackups] = cpu_to_le32(blk + primary[i]->b_blocknr);
-
-which writes one entry past. Comparing with >= stops the walk before the
-read and caps the return value one lower, which closes both.
-
-The walk enumerates the groups ext4_list_backups() produces -- the powers
-of 3, 5 and 7 below the group being added -- so EXT4_ADDR_PER_BLOCK of
-them, 256 at a 1K block size and 1024 at 4K, cannot occur within a 32-bit
-group number. The entry the old bound went on to read was therefore never a
-real backup.
-
-Signed-off-by: Kaixuan Li <kaixuanli0131@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260919113940.1823559-1-kaixuanli0131@gmail.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
+Link: https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-concurrent-v1-1-c1fb8c33f4db@nxp.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `eb63eca72747` to the checked-out **Linux v7.3.6** tree. The
-original submission reports a KASAN-detected out-of-bounds write during
-an ext4 resize that returned success. The patch rejected that resize
-with `-EFBIG`, also prevented a separately observed out-of-bounds read,
-and passed an ordinary resize control. The three relevant functions in
-this checkout are byte-identical to the versions in the author’s tested
-kernel. The one-line fix applies cleanly and compiles locally. [Original
-submission and test results](https://patch.msgid.link/20260919113940.182
-3559-1-kaixuanli0131@gmail.com)
+**Backport `bbe41586cdfa` to the checked-out Linux v7.3.6 tree with one
+adjustment: add the component `.hw_free` flush and retain the existing
+flush in `.close`.** The first flush orders an already-queued TERMINATE
+before the DAI releases the audio master clock. The second covers work
+queued between hardware free and close. Both the upstream patch and this
+11-line adjustment compiled for arm64. Hardware behavior was not tested.
+
+## Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 | **ASoC, imx-pcm-rpmsg.** The verb is “Flush.” The intent is to
+finish pending RPMsg stop work before releasing the stream’s clock. |
+| 1.2 | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Reviewed-
+by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Shengjiu Wang
+<shengjiu.wang@gmail.com>` · `Signed-off-by: Mark Brown
+<broonie@kernel.org>` · `Link:` [original
+submission](https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-
+concurrent-v1-1-c1fb8c33f4db@nxp.com). These are all five trailers.
+There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
+Cc. |
+| 1.3 | The author describes an asynchronous TERMINATE overlapping
+synchronous clock gating. The reported possible symptoms are a failed
+stream stop and a system hang. The message gives no affected version,
+board, trace, reproduction, or failure frequency. |
+| 1.4 | This is an explicit synchronization fix. “Flush” changes which
+operation must finish before another can start. |
+
+## Phase 2 — Diff analysis
+
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `sound/soc/fsl/imx-pcm-rpmsg.c`, **+11/−3**. The patch
+adds `imx_rpmsg_pcm_hw_free()`, changes `imx_rpmsg_pcm_close()`, and
+updates the `imx_rpmsg_soc_component` callback table. |
+| 2.2 | Hunk 1 adds a hardware-free callback that retrieves
+`rpmsg_info`, flushes `rpmsg_wq`, and returns zero. Hunk 2 removes the
+flush immediately before TX_CLOSE or RX_CLOSE. Hunk 3 registers the new
+callback. The affected path is PCM teardown. |
+| 2.3 | **Ordering race.** STOP queues TX_TERMINATE or RX_TERMINATE and
+returns. The worker sends the command and waits for a reply or an error.
+In the local tree, the DAI can call `clk_disable_unprepare()` before
+that worker finishes. ASoC invokes component hardware free before DAI
+hardware free, so the new flush closes this window for queued TERMINATE
+work. [Driver stop path](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
+rpmsg.c:421) · [ASoC callback order](/home/sasha/linux-
+cve/sound/soc/soc-pcm.c:1153) · [DAI clock release](/home/sasha/linux-
+cve/sound/soc/fsl/fsl_rpmsg.c:86) |
+| 2.4 | The new callback is small and uses a sleepable teardown path.
+Removing the close-time flush weakens a separate ordering guarantee. A
+flush covers work queued by the time it starts. The low-power audio
+timer can enqueue a notification later. Retaining the close flush
+preserves the existing wait for work already queued when close begins.
+[Workqueue semantics](/home/sasha/linux-cve/kernel/workqueue.c:4135) ·
+[Timer callback](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
+rpmsg.c:200) · [Existing close path](/home/sasha/linux-
+cve/sound/soc/fsl/imx-pcm-rpmsg.c:275) |
+
+## Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes both the queued TERMINATE and the close-time
+flush to `3c00eceb2a539`, which introduced the PCM driver.
+`b73d9e6225e86` introduced the DAI clock release. Both first appear in
+the **v5.13** release cycle and are ancestors of local `HEAD`. |
+| 3.2 | There is no `Fixes:` target to follow. Blame and release-tag
+ancestry independently establish the origin of both sides of the race. |
+| 3.3 | The recent local change `c14f7aa4b467a` fixes `.close` being
+skipped during open rollback. It leaves TERMINATE ordering untouched.
+Compared with the candidate’s parent, the local driver differs only by
+six lines of explanatory comment in `.open`. |
+| 3.4 | Chancel Liu is a recurring contributor to this subsystem. Local
+history includes i.MX RPMsg card changes `af0d8aa7fcd5c` and
+`68bb9a7f535f7`. Reviewer Shengjiu Wang is a listed Freescale SoC sound
+maintainer and authored both original driver commits. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:10605) |
+| 3.5 | The callback slot, ordered workqueue, flush API, and required
+ASoC callback ordering all exist locally. No prerequisite change was
+identified. |
+
+## Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the commit by patch ID. It found one revision,
+**v1**, submitted October 19, 2026. The five-message thread contains two
+human reviews, an automated review, and Mark Brown’s application notice.
+The automated review raised the timer issue and a separate concern about
+stop transitions that bypass `.hw_free`. No human NAK or stable
+nomination appeared in the thread. [Submission and
+thread](https://lore.kernel.org/linux-sound/20261019-b4-imx-pcm-rpmsg-
+concurrent-v1-1-c1fb8c33f4db@nxp.com/) · [Automated
+review](https://lore.kernel.org/linux-sound/sashiko-
+outbox-176736@kernel.org/) |
+| 4.2 | `b4 dig -w` confirmed that Shengjiu Wang, Xiubo Li, Frank Li,
+Liam Girdwood, and Mark Brown received the patch, along with the sound,
+PowerPC, i.MX, ARM, and kernel mailing lists. Frank Li and Shengjiu Wang
+each supplied a `Reviewed-by` reply. |
+| 4.3 | The `Link:` leads to the patch submission. The thread and
+archive searches yielded no separate incident report, hardware test
+result, or affected-user count. |
+| 4.4 | The submission is a standalone **1/1** patch. The nearby
+rollback fix is separate. No companion patch was identified in the
+series or the author search. |
+| 4.5 | The stable archive returned “No results found” for both the
+patch subject and the TERMINATE/clock query. This establishes the result
+of those searches only. |
+
+## Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | The affected functions are the new `imx_rpmsg_pcm_hw_free()` and
+the existing `imx_rpmsg_pcm_close()`. The third hunk changes their
+component registration. |
+| 5.2 | `snd_soc_pcm_component_hw_free()` dispatches the new callback
+during hardware cleanup, including eligible rollback paths.
+`snd_soc_component_close()` dispatches the close callback. Both are
+reached through ASoC’s PCM operations. [Hardware-free
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:1155) · [Close
+dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:291) |
+| 5.3 | The new callback drains the device’s ordered queue, which serves
+playback and capture. The worker calls `imx_rpmsg_pcm_send_message()`.
+Command sends wait for a response with a timeout. The flush therefore
+guarantees completion of the host worker, including its error path. A
+timeout leaves successful remote termination unconfirmed.
+[Worker](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:628) ·
+[Send and reply handling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
+rpmsg.c:53) |
+| 5.4 | An ordinary PCM release can reach the race.
+`snd_pcm_release_substream()` drops the stream, runs hardware free for a
+configured stream, then calls close. A running stream’s STOP reaches
+`imx_rpmsg_terminate_all()`. A prepared stream can also enter hardware
+free without receiving STOP. Low-power playback can arm its timer while
+prepared, so a later timer enqueue is a concrete reason to preserve the
+close barrier. [PCM release](/home/sasha/linux-
+cve/sound/core/pcm_native.c:2776) · [STOP condition](/home/sasha/linux-
+cve/sound/core/pcm_native.c:1568) · [Prepared-state hardware
+free](/home/sasha/linux-cve/sound/core/pcm_native.c:967) · [Driver timer
+scheduling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:552) |
+| 5.5 | The generic DMAengine PCM code provides a comparable
+`.sync_stop` mechanism for asynchronous termination. The i.MX RPMsg
+component has no such callback. Reconfiguration can invoke
+`snd_pcm_sync_stop()` without intervening `.hw_free`, which confirms the
+scope of the second review concern. That path is separate from the DAI
+hardware-free race under decision. [PCM
+reconfiguration](/home/sasha/linux-cve/sound/core/pcm_native.c:810) ·
+[DMAengine synchronization](/home/sasha/linux-
+cve/sound/core/pcm_dmaengine.c:333) |
+
+## Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
+This checkout has the queued TERMINATE, the close-only flush, and the
+DAI MCLK release. |
+| 6.2 | `git apply --check --verbose` accepted the exact upstream diff.
+Two hunks needed six-line offsets due to the comment difference. The
+exact patch and the version retaining the close flush both compiled for
+arm64 with the RPMsg audio drivers enabled. |
+| 6.3 | Local source and path-limited history show no equivalent
+ordering fix. The rollback correction in this tree does not drain the
+queue before clock release. |
+
+## Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL**, by the requested classification. This is the
+NXP/Freescale i.MX RPMsg audio driver. Its failure can affect the whole
+machine despite the driver-specific exposure. |
+| 7.2 | The subsystem is actively maintained. The latest 20 local
+`sound/soc/fsl` commits include RPMsg rollback, DMA, runtime-PM, and
+clock fixes. The specific teardown ordering dates to the original
+drivers. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Exposure is platform- and configuration-specific. It concerns
+playback or capture using the i.MX RPMsg PCM component and an MCLK
+managed by the FSL RPMsg DAI. [Driver configuration](/home/sasha/linux-
+cve/sound/soc/fsl/Kconfig:355) · [Per-stream clock
+handling](/home/sasha/linux-cve/sound/soc/fsl/fsl_rpmsg.c:73) |
+| 8.2 | The trigger is normal stream teardown while TERMINATE remains
+outstanding. A process with permission to use the PCM device can reach
+it through ordinary audio operations. Failure depends on timing. Its
+frequency is unknown. |
+| 8.3 | **CRITICAL potential severity.** The author reports that the
+overlap can hang the system or cause stop failure. The host-side
+ordering defect is verified in source. No board-level hang was
+independently verified. |
+| 8.4 | **High benefit on affected hardware, low implementation risk
+with the close flush retained.** Hardware free can now wait for work
+from either stream, including a command timeout. The adjustment
+preserves the old close barrier at a cost of 11 added lines and no
+deletions. It does not establish that the timer itself is quiescent. |
+
+## Phase 9 — Stable decision
+
+**9.1 Record:** The strongest evidence for backporting is the verified
+ordering defect on ordinary stream teardown, the author’s stated hang
+consequence, two human reviews, clean application, and successful arm64
+compilation. The strongest evidence against a verbatim pick is the
+removal of a close-time wait that still has a reachable producer of new
+work. Hardware failure frequency, firmware behavior on timeout, and
+hardware validation remain unresolved.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| 1. Obviously correct and tested | **FAIL for the full upstream claim**
+| The TERMINATE ordering is verified and both forms compile. A timer can
+enqueue after the early flush, so the claim that CLOSE always stays last
+is too strong. No runtime test was documented or performed here. |
+| 2. Fixes a real user-facing bug | **PASS** | Ordinary teardown allows
+the host to release MCLK while the stop worker is outstanding. |
+| 3. Important issue | **PASS** | Failed audio stop and a possible
+system hang are the stated consequences of that ordering. |
+| 4. Small and contained | **PASS** | One driver file, +11/−3 upstream
+or +11/−0 with the existing close flush retained. |
+| 5. No new feature or API | **PASS** | Uses an existing component
+callback and workqueue API. |
+| 6. Applies to this tree | **PASS** | Dry application and arm64 object
+builds succeeded. |
+
+**9.3 Record:** No exception category applies. This qualifies on the
+technical merit of a runtime synchronization fix.
+
+**9.4 Record:** Take the callback addition and its registration. Keep
+the three lines in `.close` that the upstream diff deletes. This fixes
+the verified TERMINATE/MCLK race while preserving the protection v7.3.6
+already gives work queued before close.
 
 ## Verification
 
-### Phase 1 — Commit message forensics
-
-- **1.1 Record:** `git show` identified the subsystem as `ext4`, the
-  action as *stop*, and the intent as keeping reserved group descriptor
-  table (GDT) verification within one block.
-- **1.2 Record:** The complete commit trailers, in order, are `Signed-
-  off-by: Kaixuan Li <kaixuanli0131@gmail.com>`, `Reviewed-by: Jan Kara
-  <jack@suse.cz>`, `Link: https://patch.msgid.link/20260919113940.182355
-  9-1-kaixuanli0131@gmail.com`, and `Signed-off-by: Theodore Ts'o
-  <tytso@mit.edu>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailers. The author’s test results appear
-  in the submission below the commit-message separator. [Upstream commit
-  ](https://linux.googlesource.com/linux/kernel/git/torvalds/linux/+/eb6
-  3eca72747d85cc0ac3e7d8044bba77080a3f1)
-- **1.3 Record:** The body describes two consequences of accepting a
-  full block. The verifier can read one more entry, and its caller can
-  use the full count as an array index. The body gives no affected
-  release or crash trace. Its powers-of-3/5/7 argument covers the sparse
-  layout. The local iterator also has a branch that returns every
-  consecutive group. [Backup-group iterator](/home/sasha/linux-
-  cve/fs/ext4/resize.c:732)
-- **1.4 Record:** This is an explicit memory-safety fix. The commit
-  identifies both the invalid read and the subsequent use of the count
-  for a write.
-
-### Phase 2 — Diff analysis
-
-- **2.1 Record:** `git show --numstat --patch` found one hunk, one
-  insertion, and one deletion, all in `verify_reserved_gdb()` in
-  `fs/ext4/resize.c`. The only edit is `>` to `>=`. [Local
-  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
-- **2.2 Record:** Let `N` be `EXT4_ADDR_PER_BLOCK(sb)`, the block size
-  divided by four. After validating entry `N - 1`, the old code
-  increments the count to `N` and continues. If iteration ends there, it
-  returns `N`. If another group follows, it first reads entry `N`. The
-  patch returns `-EFBIG` immediately after validating entry `N - 1`.
-  Every successful return is therefore a valid append index. [Capacity
-  definition](/home/sasha/linux-cve/fs/ext4/ext4.h:343) · [Verification
-  loop](/home/sasha/linux-cve/fs/ext4/resize.c:788)
-- **2.3 Record:** `reserve_backup_gdb()` propagates a negative result
-  before requesting journal write access. On success, it writes one
-  `__le32` at `data[gdbackups]`. That connects the old equality case
-  directly to a four-byte write past the block. [Error
-  handling](/home/sasha/linux-cve/fs/ext4/resize.c:1066) · [Append
-  operation](/home/sasha/linux-cve/fs/ext4/resize.c:1094)
-- **2.4 Record:** The fix is surgical and introduces no API, allocation,
-  locking, or disk-format change. Its behavioral cost is precise. Both
-  callers now reject a completely full list, including `add_new_gdb()`,
-  which uses the count for accounting. The author’s ordinary resize
-  control succeeded with the same resulting size before and after the
-  change. [Second caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) ·
-  [Test results](https://patch.msgid.link/20260919113940.1823559-1-
-  kaixuanli0131@gmail.com)
-
-### Phase 3 — Git history
-
-- **3.1 Record:** Range-limited `git blame` attributed the current
-  comparison to `617ba13b31fb`, the 2006 ext4 symbol rename. Inspecting
-  `ac27a0ec112a`, the initial ext3-to-ext4 copy, found both the same `>`
-  comparison and the indexed write. `fs/ext4` is absent from `v2.6.18`,
-  and both lines are present in `v2.6.19`. The initial ext4 commit is an
-  ancestor of local `HEAD`.
-- **3.2 Record:** No `Fixes` trailer was present to follow. The blame
-  and historical file checks independently established the origin in
-  ext4.
-- **3.3 Record:** The path-limited file history identified
-  `c72df9f928efd`, which passed the group limit into the verifier, and
-  `b1489186cc839`, which rejects online resize with `sparse_super2`.
-  Both changes are reflected in the local source. Neither corrects the
-  full-block comparison. The candidate is a standalone patch.
-- **3.4 Record:** Author-filtered `fs/ext4` history identified another
-  resize-related contribution by Kaixuan Li, `46b2ccfab37b4`, concerning
-  the `GROUP_ADD` userspace structure. `MAINTAINERS` lists Theodore Ts’o
-  as ext4 maintainer and Jan Kara as an ext4 reviewer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:9852)
-- **3.5 Record:** Comparing the candidate’s parent with local `HEAD`
-  found differences elsewhere in `resize.c`. Hashing the complete bodies
-  of `ext4_list_backups()`, `verify_reserved_gdb()`, and
-  `reserve_backup_gdb()` found all three identical across local `HEAD`,
-  the candidate’s parent, and the author’s tested `v7.2.4` source. No
-  prerequisite is needed.
-
-### Phase 4 — Mailing list and external evidence
-
-- **4.1 Record:** `b4 dig -c eb63eca72747` recovered the original thread
-  by author and subject after its patch-ID lookup returned a server
-  error. `b4 dig -a` found one revision, v1. Applying the posted and
-  committed patches separately to copies of the local file produced
-  byte-identical results. Jan Kara gave his review on October 21. The
-  five-message thread contained no NAK, requested code change, or
-  explicit stable nomination. [Original
-  thread](https://lore.kernel.org/linux-
-  ext4/20260919113940.1823559-1-kaixuanli0131@gmail.com/T/) · [Jan
-  Kara’s review](https://lore.kernel.org/linux-
-  ext4/mlx7il3nok35qeppdkafrqgztvazj3fc44xrp2umziye5ox24m@xwg43blfi3jn/)
-- **4.2 Record:** `b4 dig -w` and the original mail headers confirmed
-  that Theodore Ts’o and Andreas Dilger were addressed. Jan Kara, Baokun
-  Li, Ojaswin Mujoo, Ritesh Harjani, Zhang Yi, `linux-ext4`, and `linux-
-  kernel` were copied.
-- **4.3 Record:** Reading the mbox from `b4 dig -m` verified the
-  author’s stock-versus-patched results. The stock kernel reported a
-  KASAN fault on the write while returning resize success. A separate
-  test reported a KASAN fault on the read. The patched kernel returned
-  `-EFBIG` in both cases, and the ordinary control resize succeeded. The
-  report came from the author. Separately, Syzbot CI recorded successful
-  patched build, boot, and fuzz checks. The number of affected
-  production users is unknown. [Author’s
-  report](https://lists.openwall.net/linux-ext4/2026/09/19/1) · [CI resu
-  lts](https://ci.syzbot.org/series/043bbdcc-18aa-452f-a389-
-  f14aa2d58ca5)
-- **4.4 Record:** The submission and maintainer reply identify a single
-  patch. The November follow-up was a reminder referring to the existing
-  reviewed change. No companion patch was requested. [Author follow-
-  up](https://lists.openwall.net/linux-kernel/2026/11/16/917)
-- **4.5 Record:** Direct stable-archive requests returned HTTP 403,
-  including on retry. The archive mirror returned “No results found” for
-  the subject and for the verifier name over the submission-to-review
-  period. A control search on the mirror found the five ext4 messages.
-  No separate stable discussion was verified.
-
-### Phase 5 — Code semantics and reachability
-
-- **5.1 Record:** The diff modifies only `verify_reserved_gdb()`.
-  Semcode was unavailable, so I used scoped `git grep` and read the
-  function bodies.
-- **5.2 Record:** The helper has two direct callers. `add_new_gdb()`
-  verifies a reserved block before consuming it as a descriptor block.
-  `reserve_backup_gdb()` verifies reserved blocks before appending
-  backup addresses. Both run during online group addition. [Descriptor-
-  block caller](/home/sasha/linux-cve/fs/ext4/resize.c:843) · [Append
-  caller](/home/sasha/linux-cve/fs/ext4/resize.c:1066)
-- **5.3 Record:** The verifier calls `ext4_list_backups()`, reads and
-  endian-converts each stored address, and calls `ext4_warning()` on
-  mismatch. Its error results distinguish an address mismatch
-  (`-EINVAL`) from exhausting capacity (`-EFBIG`). [Verifier
-  body](/home/sasha/linux-cve/fs/ext4/resize.c:776)
-- **5.4 Record:** Tracing the resize and group-add ioctls showed that
-  both routes reach `ext4_flex_group_add()` and `ext4_add_new_descs()`,
-  which selects the appropriate caller. Both ioctl routes require a
-  writable mount and pass through `ext4_resize_begin()`, which enforces
-  `CAP_SYS_RESOURCE`. This is a privileged userspace operation. [Ioctl
-  entry](/home/sasha/linux-cve/fs/ext4/ioctl.c:1736) · [Capability
-  check](/home/sasha/linux-cve/fs/ext4/resize.c:46) · [Caller
-  selection](/home/sasha/linux-cve/fs/ext4/resize.c:1252)
-- **5.5 Record:** A scoped search found one `data[gdbackups]` append in
-  `resize.c`. The nearby double-indirect pointer walk already wraps on
-  `++data >= end`. That check bounds a different pointer and does not
-  protect the append. [Adjacent boundary check](/home/sasha/linux-
-  cve/fs/ext4/resize.c:1072)
-
-### Phase 6 — Applicability to the local tree
-
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
-  `1a0388846138`. The Makefile independently identifies version 7.3.6.
-  The checked-out source contains both the old comparison and the
-  append. [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Local
-  comparison](/home/sasha/linux-cve/fs/ext4/resize.c:799)
-- **6.2 Record:** `git apply --check --verbose` succeeded with a one-
-  line offset and no edits required. I also applied the actual diff to a
-  temporary copy of the local file and compiled it with this checkout’s
-  Kbuild configuration. It produced an x86-64 `resize.o`. I did not boot
-  or runtime-test the patched v7.3.6 kernel.
-- **6.3 Record:** Scoped history searches and source inspection found no
-  equivalent fix. The related `b55c3cd102a6` check rejects reserved GDT
-  blocks when the resize-inode feature is missing. It does not bound the
-  count returned by the verifier. [Existing guard](/home/sasha/linux-
-  cve/fs/ext4/resize.c:54)
-
-### Phase 7 — Subsystem and maintainer context
-
-- **7.1 Record:** **IMPORTANT, filesystem-specific.** The affected code
-  is ext4 online resize. The ext4 Makefile includes `resize.o`, and the
-  local configuration enables `CONFIG_EXT4_FS=y`. [Build
-  definition](/home/sasha/linux-cve/fs/ext4/Makefile:6)
-- **7.2 Record:** The last 20 local `fs/ext4` commits show active
-  maintenance, including bounds, locking, and mount fixes. The narrower
-  `resize.c` history and blame establish that this particular comparison
-  dates to ext4’s introduction.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Exposure is limited to privileged online growth of an
-  ext4 filesystem using reserved GDT blocks. The author demonstrated the
-  fault with a specially prepared non-sparse layout. The `mke2fs` source
-  rejects enabling the resize inode without sparse superblocks, which
-  explains why an ordinary newly formatted filesystem is unlikely to
-  encounter it. [Formatter check](https://github.com/tytso/e2fsprogs/blo
-  b/master/misc/mke2fs.c#L2775-L2781)
-- **8.2 Record:** The trigger is a full backup-address list during
-  growth. The local non-sparse iterator enumerates consecutive groups,
-  so the commit body’s sparse-layout argument cannot establish
-  unreachability. The author observed the fault through privileged
-  resize. No timing race is required. [Iterator](/home/sasha/linux-
-  cve/fs/ext4/resize.c:750) · [Author’s
-  report](https://lists.openwall.net/linux-ext4/2026/09/19/1)
-- **8.3 Record:** **High severity.** The evidence establishes an invalid
-  kernel-memory read and write. The write case matters particularly
-  because the operation reported success. Production data loss and
-  privilege escalation are unverified and do not factor into the
-  recommendation.
-- **8.4 Record:** The benefit is preventing demonstrated kernel-memory
-  corruption in a narrow administrative path. Regression risk is low.
-  The change affects the full-block boundary, both callers already
-  propagate the error, and the ordinary resize control passed.
-
-### Phase 9 — Stable rules and decision
-
-- **9.1 Record:** Evidence for backporting includes the author’s KASAN
-  results, identical relevant code in this checkout, subsystem review,
-  clean application, and successful local compilation. The limiting
-  factors are the unusual filesystem layout and the lack of a local
-  runtime test. Production incidence remains unknown.
-- **9.2 Record:** Applying the requested criteria against the [local
-  stable-kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6):
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The bound preserves a valid
-  append index. The author tested both failures and a successful
-  control. |
-  | Fixes a real bug affecting users | PASS | A privileged userspace
-  resize completed after an invalid kernel write. |
-  | Fixes an important issue | PASS | KASAN independently identified the
-  read and write cases in the author’s tests. |
-  | Small and contained | PASS | One comparison in one private helper,
-  `+1/-1`. |
-  | No new feature or API | PASS | The existing error return handles the
-  full-block case. |
-  | Applies to this tree | PASS | Clean dry run and successful build of
-  the patched local translation unit. |
-
-- **9.3 Record:** No exception category is needed. The patch qualifies
-  as a tested memory-safety correction.
-- **9.4 Record:** The demonstrated write past the block, including a
-  successful return to userspace, warrants the one-line correction in
-  v7.3.6.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the supplied subject and blob IDs to
+`bbe41586cdfa9aeb95d24b5682ce3a0f528e9648`. Read its full message and
+trailers with `git log` and `git show`. |
+| 2 | Inspected all three hunks and `--numstat`. Read the local queue
+producer, sender, worker, timer, close handler, ASoC cleanup order, DAI
+clock operations, and `__flush_workqueue()` semantics. |
+| 3 | Ran targeted blame on both driver files. Inspected both
+originating commits and checked ancestry against the release boundary
+and `HEAD`. Reviewed path-limited driver history, author history,
+function-name searches, and the diff against the candidate parent. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read all five
+messages. Initial direct web requests failed, and some uncached `b4`
+requests returned HTTP 503. Successful cached-thread retries recovered
+the revisions and recipients. Public-inbox mailbox searches verified the
+broader subject, related-patch, and stable-list results. |
+| 5 | Semcode was unavailable. Used source searches and direct reads to
+trace PCM release, STOP, hardware free, close, `.ack`, prepared-state
+writes, timer enqueue, worker execution, and RPMsg reply completion.
+Checked `timer_delete()` semantics and the generic DMAengine comparison.
+|
+| 6 | Checked `git describe HEAD`, the Makefile version, ancestry, local
+history, and clean patch application. Built the exact candidate’s PCM
+and DAI objects for arm64, then rebuilt the PCM object with the close
+flush retained. Disassembly confirmed the expected flush calls in each
+version. The tracked driver file was unchanged. |
+| 7 | Checked `MAINTAINERS`, FSL Kconfig and Makefile entries, and the
+latest 20 path-limited subsystem commits. |
+| 8 | Checked PCM device entry points, stream states, MCLK ownership,
+shared queue use, and response timeout handling. **Unverified:**
+hardware reproduction, frequency, affected-user count, and runtime
+behavior of either build. No sound or RPMsg device was exposed in this
+environment. |
+| 9 | Compared the findings with the checkout’s [stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9). Independently counted both diff variants and confirmed
+that retaining the close flush changes the backport to +11/−0. |
 
 **YES**
 
- fs/ext4/resize.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/soc/fsl/imx-pcm-rpmsg.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
-index 2c5b851c552a6..229623eb6092a 100644
---- a/fs/ext4/resize.c
-+++ b/fs/ext4/resize.c
-@@ -796,7 +796,7 @@ static int verify_reserved_gdb(struct super_block *sb,
- 				     blk);
- 			return -EINVAL;
- 		}
--		if (++gdbackups > EXT4_ADDR_PER_BLOCK(sb))
-+		if (++gdbackups >= EXT4_ADDR_PER_BLOCK(sb))
- 			return -EFBIG;
- 	}
+diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
+index 30e75fee51757..54bc9e29fd88e 100644
+--- a/sound/soc/fsl/imx-pcm-rpmsg.c
++++ b/sound/soc/fsl/imx-pcm-rpmsg.c
+@@ -178,6 +178,16 @@ static int imx_rpmsg_pcm_hw_params(struct snd_soc_component *component,
+ 	return 0;
+ }
  
++static int imx_rpmsg_pcm_hw_free(struct snd_soc_component *component,
++				 struct snd_pcm_substream *substream)
++{
++	struct rpmsg_info *info = dev_get_drvdata(component->dev);
++
++	flush_workqueue(info->rpmsg_wq);
++
++	return 0;
++}
++
+ static snd_pcm_uframes_t imx_rpmsg_pcm_pointer(struct snd_soc_component *component,
+ 					       struct snd_pcm_substream *substream)
+ {
+@@ -279,9 +289,6 @@ static int imx_rpmsg_pcm_close(struct snd_soc_component *component,
+ 	struct rpmsg_info *info = dev_get_drvdata(component->dev);
+ 	struct rpmsg_msg *msg;
+ 
+-	/* Flush work in workqueue to make TX_CLOSE is the last message */
+-	flush_workqueue(info->rpmsg_wq);
+-
+ 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
+ 		msg = &info->msg[TX_CLOSE];
+ 		msg->s_msg.header.cmd = TX_CLOSE;
+@@ -618,6 +625,7 @@ static const struct snd_soc_component_driver imx_rpmsg_soc_component = {
+ 	.open		= imx_rpmsg_pcm_open,
+ 	.close		= imx_rpmsg_pcm_close,
+ 	.hw_params	= imx_rpmsg_pcm_hw_params,
++	.hw_free	= imx_rpmsg_pcm_hw_free,
+ 	.trigger	= imx_rpmsg_pcm_trigger,
+ 	.pointer	= imx_rpmsg_pcm_pointer,
+ 	.ack		= imx_rpmsg_pcm_ack,
 -- 
 2.53.0
 
