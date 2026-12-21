@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797864422;
-	b=JEIVhJSnLrCjA32Bfu+O2NhtkR0j7NfQxiDVGZm26ao2Cs9a3jZyNcJq05OkoxdUWuHT
-	 KciIvWQ434SAybUIrqN6ejEKjnPaGItt1n1Y//7ETj498HeQ4rrZXJ3Bhrcgslzr9kqh1
-	 fCaVX89JtovO0ae8FiD3wfZPLsJflzs0pCWdCgkPPaojp69IPKN9NDYC6b9H6bJ9y6FVi
-	 9570d+yPLf93tHQyE6cjAhyNBwB068UF/UVoT8g959fMlkYMzCFxlwVtHM0mRoPBH2hlZ
-	 p4Vo3sg0cN9JYc3g0+G/swcBvyddyQkNK1c23P5kdLaytC3P9R9eJtaMlijzKO6h/Qw==
+	t=1797864519;
+	b=PADbwaRGeCTyYj9UbUoFRQDqbfxAFQYWfkJCKURsNbLGGfmWa8SWBWmys7KCCnfz098z
+	 N8aYCa6YybvcUsjmWL5Umy8CbdNVk0Xun5IGzVV7YRN7Lz8oEZfYRsElQ0P60W3FOEx31
+	 3SOF4C0ez4MTTvish33P0M+77wZ4GleU8Jc/Ix7rDC/8PMD8IYMwSo3UV+Il8aZIjWh3+
+	 zOBL83Li3W6K1xWpayIovmjASgcjEpG96zDS4Hox8gKc1/ewz4kUD6r8YAuvjep09gXck
+	 q/4S7WzAm6gUhZDdCvmpMXCHLRAaalzMgfA1F/FCogLXjmABYEz3MqLW8kjFKOpbOYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797864422;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XouL7M2XgICDFUGWGE5WiBPprJ6l6OjhK8Z4SAgDPG8=;
-	b=FtNqBTrhoUDciySTzKRyAeqCrWMJbYfEMAEK3zfP2fwKbnhlCl6JVov0WVk+2NlD0OTP
-	 pVosq5R7pQH3+zaV82qCyVomygx3b8tSmoszzjzJkRYJteDyvnevQ9f9LGMl2/OgNaE2J
-	 YI5yIWAkT5pQKXdjEkUdDasF3FPxnIcGD+8H+h5bvpWUgclxMtPc1bNBc1fDvpt49ROvP
-	 lasmwfi/RwIPy0+w7Qp8uz8/HKtq1uwpgaxRh6/kp+GZTRz7pWfETbOIF4N07lqontj30
-	 itomCgHxq7tX43CQyVSu3+riuwcpGfjzKYnpMlOTJZUJDuxm0c4R7SlAIFC9PcOWxhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797864519;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=81q9qfY0u2frDicwDGqpN2iUeXlgqre1A2uCZUHTsEI=;
+	b=gANOw8uKpeuwQR5BqfJ0ijTophqAjTV2Xj8YisbcIZWDtefdJxY4IX1dcu3mhtG6ATNm
+	 sQo7U1K2kLWb/PI9HtXTgtMR5GU+38/bFdsYN8d37AqCyc458ZM0EzvqI4QWnEi396QfB
+	 ljaiis3Jr3XQV6xYkXmrm7+SkwE+fmaRVgxKHY/96SC1Frw+onDKvUqf3VFG60HxllHfr
+	 aUkEg77Ngmj1tvaIG2PUiSr9VjOZTlA6lD4OUEnpV3TDdwXuM0nDbhfk925DdpSAQE6HD
+	 dp8saBdwRigRMZ78L2LefzmWe3xQ7n3dhh1z8tudsxYzUmDuerKzOVItWwHnd9Hv07g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=OKdRXarh;
-	arc=none smtp.remote-ip=43.163.128.50
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.50])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCYyjjVl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D571606A333;
-	Mon, 21 Dec 2026 14:47:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D571606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58CD6606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 14:48:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=OKdRXarh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797864414;
-	bh=XouL7M2XgICDFUGWGE5WiBPprJ6l6OjhK8Z4SAgDPG8=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCYyjjVl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7345E1F000D9;
+	Mon, 21 Dec 2026 14:48:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797864519;
+	bh=81q9qfY0u2frDicwDGqpN2iUeXlgqre1A2uCZUHTsEI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OKdRXarht46vZEbwiV1Xg+yv5tXqpSV4JyWqBB/IZeRWuQgRPoIr5leZyJzBUGjQ8
-	 XLNbPY3YHCKyMYG5d+8I+zdLH4a88T5aqT2Zhem88fb8N5HDxLPGL3YrU30+kURHna
-	 S/UQRZlVyJN4QyD3/8ME6WuAjernMP4+mMvv6b3U=
-Received: from localhost.localdomain ([240e:3bb:302a:80a1:1c72:9185:ece:73bb])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id BB21DAC6; Mon, 21 Dec 2026 22:46:50 +0800
-X-QQ-mid: xmsmtpt1797864412tr6robem6
-Message-ID: <tencent_C40B20D26911A5A375BD2D9E650A064E0A07@qq.com>
-X-QQ-XMAILINFO: MJf32pulH481paTj7FqSn/rmBlLZyVOk3PSDy/jzZwb47EmwiL5vh3P3jKlgNa
-	 YN1x6TJn9B4WwjfPZ3vfR9VKXNkxh9W4K0V1jc03KQ/76pQYGBXbLpKHgSVD256lNqareT9aNkZC
-	 mogs+Z6EHhiRcymTlw9J4CGpfMJgKmEXJh4q+dReQcVktXARblr9wxrWG+VcSydewGQLfN43rE1t
-	 0FShYJv+0eMZj2lOEdCoJrt2N22SPgnUhe7TSsta05C2IUOHov8V3N77ec9DLkCMhsfbBN1zx+5N
-	 tP3cB2UFXCnZZux/OX48W/BDbHfbdqC8HC+jwLXfLV42ng7T4zSsELK1+2RD030KSd6oA0eNRmhK
-	 pM2YMogMvoCeVGApXe/+/xv1ydO4xmq0TirqeyR1RI0IVYHWz/9VBV+S9ZegMeXzSaNvTzXzjn5x
-	 hPYvS2eMmHKBXFMkNFQnmlukIxlye6nBVrxGb6xqN1viQGljgQ3xTo9IB5vk+9hFBX3QTfbfVDU/
-	 LF+gEcty0HNWFOMO6A44KSK6qKo4jSFHx9H7nBm2ARqNzldI4dgdNjt1oz/ag9gM/idjCMcO5VFM
-	 leRXnmpTQIBM0ZLTeGP+rQ/DCjWm79Hoxri8GG6j6PoEydx4L2f1bcmO1PH18LD5paVq98ze5bh4
-	 EnHGvOJezGvWmwTVgxYfOKpgQBGNSfYiiwrhUL5tW1wXdxRGn51bNsidMz7yFLRHZI79qTNruh3Y
-	 qw58u3gkh0wPRZ8hf/4DSkw4aayuX05ne5MIOd1SpS7URQazhU9Bbl1rN+hjkAfk57UGedfJeOo/
-	 VJQVH0zzy49KErbuend2iwW3VC9wO5nr/HFpv9jgArtHPsx7qLZ1e3JiymY/hioLwI6fb30xsUO+
-	 3baqApP3U9zP9AUTWxs/Mq0R3Fmu19SE+TNQuZMJYf1iwomKz9OuwulPgKpkO7C2jtDK6nTNet74
-	 Fl7tOig6Tccx3pDpz6ISnvxkHeMZYgrdKfT3C7Mi/YTsNeDPcrJzAtrKzUFTwQLf31rQd/i4jd4I
-	 UE/bw18CDJCzxjEGIQhiBOukH6hqum/9DbpOAIoR08Qpe7FocIX62fDw+Oy09B5LErQMJIuvy851
-	 EJVulK
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-From: Zhang Hewei <memoriaru@foxmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: linux-usb@vger.kernel.org,
-	badhri@google.com,
-	gregkh@linuxfoundation.org,
-	stable@vger.kernel.org
-Subject: [PATCH usb v6 2/2] usb: typec: tcpm: fix SOP' Soft Reset response
-Date: Mon, 21 Dec 2026 22:46:49 +0800
-X-OQ-MSGID: <20261221144649.73724-2-memoriaru@foxmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <tencent_210C2814C2409CD3CC4A40EB515BE8CBAF08@qq.com>
-References: <tencent_210C2814C2409CD3CC4A40EB515BE8CBAF08@qq.com>
+	b=NCYyjjVlWEhnL1LfoXvZaaDxQiUrbC9MrA2Cm+mK8WjKfSmEPFH+EZDNP2NmM1Js5
+	 /zSc6SN9VuTSwMJDFfe1XsyBJXweArJiK01wbwNSFNnEI9NFfZeNSgnG1TCAOexffF
+	 LwOhzLIe9Rh0rKwttpyZK71pVpl6jbgHDJUIFYtyEv1oW16yrvG/xexhYmNVQgAccI
+	 ENm51fLKVrBaEgz96oDRAxiNpNA67Avo/UbpRjgXJZ/Yl03mkzDRPudXhbJk6rJklF
+	 ERCXvnLQmQFc3RYjYSFIKslb9BEiGHXu4PBK0VVCFsMpAnr21h32ibyCMaigRSW8U7
+	 9/L8y7cIMNp8A==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] KVM: x86: Compute the LVTT mask on-demand
+Date: Mon, 21 Dec 2026 09:48:37 -0500
+Message-ID: <20261221144756.2755129-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122007-spool-sandbar-76e9@gregkh>
+References: <2026122007-spool-sandbar-76e9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,156 +61,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Power Delivery 3.0 Section 6.3.13 targets a Soft Reset at a specific
-entity depending on the type of SOP* packet used: it resets the
-MessageID counters of that entity only and has to be answered on the
-same channel.
+From: Sean Christopherson <seanjc@google.com>
 
-tcpm_pd_ctrl_request() handles PD_CTRL_SOFT_RESET the same way for
-both receive channels: it sets port->ams to SOFT_RESET_AMS and enters
-SOFT_RESET, a state which resets the SOP counters (message_id and
-rx_msgid), sends Accept on SOP and tears down the explicit contract
-with the port partner. None of that targets the cable plug. A Soft
-Reset received on SOP' is thus answered on SOP, the counters kept for
-SOP' (message_id_prime and rx_msgid_prime) stay out of sync with the
-plug, and the SOP power contract is torn down although the reset did
-not target it. tcpm_can_communicate_sop_prime() does not depend on
-port->state, so this also hits a port in the middle of an SOP
-transition, which the reset then aborts.
+[ Upstream commit 534811e91ece8f5a7b75d59e9a48a96426c45b6a ]
 
-A Soft Reset received on SOP' needs nothing from the SOP state
-machine, so answer it directly in tcpm_pd_ctrl_request(): reset the
-plug's MessageID counters and send Accept on SOP', as the SOP' branch
-of SOFT_RESET_SEND does on the initiator side. The port stays in its
-state and a non-VDM AMS in progress on SOP is left as it is. Only keep
-the Accept on SOP' from setting port->in_ams for an AMS which has not
-sent its first Message yet; tcpm_pd_transmit() sets it after any
-successful transmission while port->ams is set.
+Compute the mask of legal bits for the LVTT (APIC Timer) on-demand instead
+of generating and caching the mask in response to guest CPUID changes.  If
+userspace sets CPUID multiple times, first with TSC_DEADLINE enabled and
+then without CPUID.0x1 at all, then KVM will incorrectly leave bit 18 set
+in the LVTT mask.
 
-A VDM AMS in progress is stopped at the top of the function when any
-other Message arrives, so the interrupted VDM exchange no longer
-completes. In SRC_VDM_IDENTITY_REQUEST the VDM is therefore marked as
-failed, which makes the VDM state machine continue with
-Source_Capabilities as it does when sending Discover Identity on SOP'
-fails. Without that the port would stay in that state, which has no
-timeout of its own. In a ready state the discovery work is queued to
-repeat the interrupted step instead, so that the discovery is not left
-unfinished. That is done at most once until the plug sends a Data
-Message: a plug which answers the repeated VDM with another Soft Reset
-without having sent anything else in between is not retried further.
-The GoodCRC for the Messages tcpm sends on SOP' does not count, as it
-may be reported to tcpm as a received Message. The VDM discovery work
-only exists since v7.3; older kernels have to use the send_discover
-work instead.
+Note!  Dropping bit 18 when TSC_DEADLINE isn't supported is subtly required
+for architectural correctness on both Intel and AMD, as the timer mode is
+controlled *only* by bit 17 when TSC_DEADLINE isn't supported.  Per the SDM:
 
-Fixes: 6bd181ba60e1 ("usb: typec: tcpm: add control message support to sop'")
-Cc: stable@vger.kernel.org # needs adjustments for <= v7.2
-Signed-off-by: Zhang Hewei <memoriaru@foxmail.com>
+  If CPUID.01H:ECX.TSC_DEADLINE[24] = 0, the mode is determined by bit 17
+  of the register.
+
+and the APM:
+
+  The timer can operate in two modes, periodic and one-shot, under the
+  control of bit 17 (Timer Mode) in APIC Timer Local Vector Table Register.
+
+Fixes: a3e06bbe8445 ("KVM: emulate lapic tsc deadline timer for guest")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261216154456.93771-3-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[ sashal: Replaced guest_cpu_cap_has() with guest_cpuid_has() for the TSC deadline timer check. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/typec/tcpm/tcpm.c | 57 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 56 insertions(+), 1 deletion(-)
+ arch/x86/kvm/cpuid.c |  8 +-------
+ arch/x86/kvm/lapic.c | 10 ++++++++--
+ arch/x86/kvm/lapic.h |  1 -
+ 3 files changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-index 51034a1..930c584 100644
---- a/drivers/usb/typec/tcpm/tcpm.c
-+++ b/drivers/usb/typec/tcpm/tcpm.c
-@@ -702,6 +702,12 @@ struct tcpm_port {
- 	 */
- 	unsigned int message_id_prime;
- 	unsigned int rx_msgid_prime;
-+	/*
-+	 * The VDM stopped by a Soft Reset from the cable plug was
-+	 * repeated already. Cleared again when the plug sends a
-+	 * Data Message.
-+	 */
-+	bool vdm_soft_reset_retried;
+diff --git a/arch/x86/kvm/cpuid.c b/arch/x86/kvm/cpuid.c
+index db508118891d0..802bdf339944a 100644
+--- a/arch/x86/kvm/cpuid.c
++++ b/arch/x86/kvm/cpuid.c
+@@ -347,14 +347,8 @@ static void kvm_vcpu_after_set_cpuid(struct kvm_vcpu *vcpu)
+ 	struct kvm_cpuid_entry2 *best;
  
- 	/* Timer deadline values configured at runtime */
- 	struct pd_timings timings;
-@@ -3770,12 +3776,13 @@ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
- 	enum pd_ctrl_msg_type type = pd_header_type_le(msg->header);
- 	enum tcpm_state next_state;
- 	unsigned int rev = pd_header_rev_le(msg->header);
-+	bool vdm_ams = tcpm_vdm_ams(port);
+ 	best = kvm_find_cpuid_entry(vcpu, 1);
+-	if (best && apic) {
+-		if (cpuid_entry_has(best, X86_FEATURE_TSC_DEADLINE_TIMER))
+-			apic->lapic_timer.timer_mode_mask = 3 << 17;
+-		else
+-			apic->lapic_timer.timer_mode_mask = 1 << 17;
+-
++	if (best && apic)
+ 		kvm_apic_set_version(vcpu);
+-	}
  
- 	/*
- 	 * Stop VDM state machine if interrupted by other Messages while NOT_SUPP is allowed in
- 	 * VDM AMS if waiting for VDM responses and will be handled later.
- 	 */
--	if (tcpm_vdm_ams(port) && type != PD_CTRL_NOT_SUPP && type != PD_CTRL_GOOD_CRC) {
-+	if (vdm_ams && type != PD_CTRL_NOT_SUPP && type != PD_CTRL_GOOD_CRC) {
- 		port->vdm_state = VDM_STATE_ERR_BUSY;
- 		tcpm_ams_finish(port);
- 		mod_vdm_delayed_work(port, 0);
-@@ -3995,6 +4002,46 @@ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
- 		}
- 		break;
- 	case PD_CTRL_SOFT_RESET:
-+		/*
-+		 * A Soft Reset on SOP' targets the cable plug only (Power
-+		 * Delivery 3.0 Section 6.3.13): reset the plug's MessageID
-+		 * counters and answer on SOP' without entering SOFT_RESET,
-+		 * which acts on the SOP counters, the contract with the port
-+		 * partner and the state the port is in.
-+		 */
-+		if (rx_sop_type == TCPC_TX_SOP_PRIME) {
-+			bool in_ams = port->in_ams;
+ 	vcpu->arch.guest_supported_xcr0 =
+ 		cpuid_get_supported_xcr0(vcpu->arch.cpuid_entries, vcpu->arch.cpuid_nent);
+diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
+index 6cc375dbe76f0..24bc8cee52bde 100644
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -456,6 +456,12 @@ void kvm_apic_after_set_mcg_cap(struct kvm_vcpu *vcpu)
+ 	kvm_apic_set_version(vcpu);
+ }
+ 
++static __always_inline unsigned int kvm_apic_get_lvtt_mode_mask(struct kvm_lapic *apic)
++{
++	return BIT(17) |
++	       (guest_cpuid_has(apic->vcpu, X86_FEATURE_TSC_DEADLINE_TIMER) ? BIT(18) : 0);
++}
 +
-+			port->message_id_prime = 0;
-+			port->rx_msgid_prime = -1;
-+			tcpm_pd_send_control(port, PD_CTRL_ACCEPT,
-+					     TCPC_TX_SOP_PRIME);
-+			/* The Accept on SOP' does not start an AMS on SOP. */
-+			if (!in_ams)
-+				port->in_ams = false;
-+			/*
-+			 * The VDM exchange in flight has been stopped
-+			 * above and will not complete. In
-+			 * SRC_VDM_IDENTITY_REQUEST fail the VDM, so that
-+			 * the VDM state machine continues with
-+			 * Source_Capabilities. In a ready state repeat
-+			 * the interrupted step, but at most once until
-+			 * the plug sends a Data Message. The port may
-+			 * have been reset while port->lock was dropped
-+			 * in tcpm_pd_transmit() above.
-+			 */
-+			if (vdm_ams && port->attached) {
-+				if (port->state == SRC_VDM_IDENTITY_REQUEST) {
-+					port->vdm_state = VDM_STATE_ERR_SEND;
-+				} else if (!port->vdm_soft_reset_retried &&
-+					   (port->state == SRC_READY ||
-+					    port->state == SNK_READY)) {
-+					port->vdm_soft_reset_retried = true;
-+					mod_vdm_discovery_delayed_work(port, 0);
-+				}
-+			}
-+			break;
-+		}
- 		port->ams = SOFT_RESET_AMS;
- 		tcpm_set_state(port, SOFT_RESET, 0);
+ static const unsigned int apic_lvt_mask[KVM_APIC_MAX_NR_LVT_ENTRIES] = {
+ 	[LVT_TIMER] = LVT_MASK,      /* timer mode mask added at runtime */
+ 	[LVT_THERMAL_MONITOR] = LVT_MASK | APIC_MODE_MASK,
+@@ -1634,7 +1640,7 @@ static void kvm_lapic_reset_timer(struct kvm_lapic *apic, bool is_full_reload)
+ static void apic_update_lvtt(struct kvm_lapic *apic)
+ {
+ 	u32 timer_mode = kvm_lapic_get_reg(apic, APIC_LVTT) &
+-			apic->lapic_timer.timer_mode_mask;
++			 kvm_apic_get_lvtt_mode_mask(apic);
+ 
+ 	switch (timer_mode) {
+ 	case APIC_LVT_TIMER_ONESHOT:
+@@ -2302,7 +2308,7 @@ static int kvm_lapic_reg_write(struct kvm_lapic *apic, u32 reg, u32 val)
+ 	case APIC_LVTT:
+ 		if (!kvm_apic_sw_enabled(apic))
+ 			val |= APIC_LVT_MASKED;
+-		val &= (apic_lvt_mask[0] | apic->lapic_timer.timer_mode_mask);
++		val &= (apic_lvt_mask[LVT_TIMER] | kvm_apic_get_lvtt_mode_mask(apic));
+ 		kvm_lapic_set_reg(apic, APIC_LVTT, val);
+ 		apic_update_lvtt(apic);
  		break;
-@@ -4220,6 +4267,13 @@ static void tcpm_pd_rx_handler(struct kthread_work *work)
- 			if (msgid == port->rx_msgid_prime && !soft_reset)
- 				goto done;
- 			port->rx_msgid_prime = msgid;
-+			/*
-+			 * A Data Message means the plug is communicating
-+			 * again; the GoodCRC for a Message tcpm has sent
-+			 * does not.
-+			 */
-+			if (cnt)
-+				port->vdm_soft_reset_retried = false;
- 			break;
- 		case TCPC_TX_SOP:
- 		default:
-@@ -5181,6 +5235,7 @@ static void tcpm_reset_port(struct tcpm_port *port)
- 	port->in_ams = false;
- 	port->ams = NONE_AMS;
- 	port->vdm_sm_running = false;
-+	port->vdm_soft_reset_retried = false;
- 	tcpm_update_vdm_discovery_state(port, VDM_DISCOVERY_UNKNOWN);
- 	mod_vdm_discovery_cancel_delayed_work(port);
- 	tcpm_unregister_altmodes(port);
+diff --git a/arch/x86/kvm/lapic.h b/arch/x86/kvm/lapic.h
+index e5d2dc58fcf85..74beda0c8b4dc 100644
+--- a/arch/x86/kvm/lapic.h
++++ b/arch/x86/kvm/lapic.h
+@@ -48,7 +48,6 @@ struct kvm_timer {
+ 	s64 period; 				/* unit: ns */
+ 	ktime_t target_expiration;
+ 	u32 timer_mode;
+-	u32 timer_mode_mask;
+ 	u64 tscdeadline;
+ 	u64 expired_tscdeadline;
+ 	u32 timer_advance_ns;
 -- 
-2.39.5 (Apple Git-154)
+2.53.0
 
