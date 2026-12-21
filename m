@@ -1,59 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797868934;
-	b=1OMi3FoVLR9Z4VtH1j+n2JhPtVDwf2wo8qnf6MnzCCseU4E1bl8srZH9MP+NHER7TCoN
-	 AJo2fIckffB247UtR2YFrKp7uAQ30GxjrU2qgwCwy2NOzgYtSxf7VXUpM0xKZ93NONlRd
-	 yYt7USY5hQDqEFbBTK1b1lBtxdpvjugirIkmx81SPHmdrRw/6dFF0hGNFOrO4u3H+nyUR
-	 Ye+MQTsln0YXtJsVPxTQ6F3hO7MqL2lmQWL3ao8dvOnpnzsG25Bt/MOYlICuYVEv0ghjh
-	 6cClgREcy0q3kGmdWSRXYfJDQ1hBTzmZ5X3FYAVZwyRe6u/NR9mosfz28sxfvumXRXg==
+	b=BsyenKDDEMXvSWsCPzZJAmQ4V9JNCokCbGq86oZjmCKYNZ+SvDdkBHV0/QMStIzWexr+
+	 X/QQbyb772Vgs7iDi9UWrkXBpPJNskGakl0RHb980v0J412tbuYhHyS0M614B/XOR9yHf
+	 lzJjZESF4ejmN5Uamu5Z4hiDWgqqVN3EN5lBFOregNrr+GdxmhZLtpmeOzTAWlkTu64zp
+	 J8gF3pi5Za9xJD02JW8Ioxs8MXXMMeae4swGSUDHterWlB1Qu6bAnWA0erlVRx0y+8auy
+	 EZS0E+AUkR49dCIxhVx1hdZht7+276AC1z548UocG4BxqmHQZxk2HkKPG79eEQddJrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797868934;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4RK1WO2ch+q8AsWUBWPJJelkU0qEr84pqqMm9mCvS9s=;
-	b=zOWIg8B+LK/PGVVqa0D/UXb+45jdN9Vc7LzGdnjfp4fhHPmQpNDQSwZORL5KJTIRHwvo
-	 z9bPkAfVunXmw+/K1mgiqnQz9qgBvoQ+UwsIKT65dfCUP0YuCNRz6H5bPd1Ug5OHiPdPh
-	 oYFNKMfFPadLRGDgwo7Bjs/Vxx7wQmnqA3YCH8Gd7PkqaXcKEfSAprfMNEkXvU4KTyBY9
-	 3L7Ec1PA8SN5AVADD4mL7uIel6+svi/827lyUr4IqYxPFQLspf+ItXLEQHYE6UzcNAqCS
-	 F1aRtnqb141PeN3klpuwdEevivgPsgwpVEwQpvcNIf9z+O0XY664nxoOnlzEudkRRLA==
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=fjffA+2OB7Fm105h1R4UbjlyMVDeXLGWAKw8pp2CDz4=;
+	b=RoD/sjbxf+eIydSvHqArFKfl49R+woai1zsZ8tiA1i9GOtPAL8ePnVckrrqzYHeU80/n
+	 WJy3ChQkzBXxsmoe4t3eGt7sIRwkrZbbapF6Yw+CGz5VI9h1laOXXx4u2Ba4lji1VsoXh
+	 wxJKkzR2WkFcCuF1aKy2TAM/bB4byWPclv+xu9BhNFLrytEMbgz9YqyUKVP8GfsWm487d
+	 OZt8c4xhKZei011NT6oVBXKN/EcJAFuPKEEq9m7ZR34OrmkljV+eCIMUfkPfZFkSqAfL6
+	 5RRfVsSFLvmOk9PjbBPTeHGcuVet5cEnmoMYhfL1uULo2TukgMdFC3S6RBa9fjReieA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=weKXHpMH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=iHLIGgIL;
+	arc=none smtp.remote-ip=52.26.1.71
+Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAE6606A33D;
-	Mon, 21 Dec 2026 16:02:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E79B606A337
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:02:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E79B606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=weKXHpMH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 453F41F000DD;
-	Mon, 21 Dec 2026 16:02:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868933;
-	bh=4RK1WO2ch+q8AsWUBWPJJelkU0qEr84pqqMm9mCvS9s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=weKXHpMHiXqJ/s/WTPymXvObi+pYu3PuBTdr/d/cH8raXXmp51wwY4pm+L4jjsXff
-	 Y+vAQuw0NuUiU3AtCjxgfjLygWddD2duRRKtMnyFh1O3RIjdmGR6m1bGQKQXza3NCN
-	 l7HUpPUn39X/PAnp2E3B3WZDMfo0UN+t4YHj+k4M=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Sashiko-bot <sashiko-bot@kernel.org>,
-	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
-	Kent Russell <kent.russell@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 195/359] drm/amdkfd: avoid NULL kfd_process_device in kfd_profiler_pmc
-Date: Mon, 21 Dec 2026 16:51:35 +0100
-Message-ID: <20261221155110.601941796@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
-References: <20261221155105.993400613@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=iHLIGgIL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797868934; x=1829404934;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=fjffA+2OB7Fm105h1R4UbjlyMVDeXLGWAKw8pp2CDz4=;
+  b=iHLIGgIL5IkEh3+nWwWaICjSQRBJBg4AKkvODKAE/4T8TvoSstcdx85/
+   BwGq1VShx+JC0nSambXAw8Ogq/6375eNPYU1RcwfptQLqN/Ck1TfL2HoU
+   656clKTAy7VrMItm7F6akzq3RjEnFA4lRVjOwYZOKCU83K7s/z9ZMkK17
+   K2ESgX8FnAZqZY3eLzDxHpjvojKwVbency1zoozbFKM7CbXbtSlAXBAH+
+   o/y0w7Ywb3ca+6a3560PWGahmfTWGHrZ8K0+kx7tlTTL49wq9fDpYGn3J
+   3eiL4gJQQrWrFZogjMnYwzhnL4ynK1fTMF8SnXVpEtFIujRINzX0HEQ1D
+   w==;
+X-CSE-ConnectionGUID: E6+FPgktSuS3JtEacebAXg==
+X-CSE-MsgGUID: wwzgLrHLSXKAz2kASwgGUg==
+X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
+   d="scan'208";a="37663939"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 16:02:13 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:5586]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.33.65:2525] with esmtp (Farcaster)
+ id 8e9bbd4a-90e9-420e-82eb-051c28ff96f0; Mon, 21 Dec 2026 16:02:13 +0000 (UTC)
+X-Farcaster-Flow-ID: 8e9bbd4a-90e9-420e-82eb-051c28ff96f0
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 16:02:13 +0000
+Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 21 Dec 2026 16:02:12 +0000
+From: Mark Bundschuh <mkbund@amazon.com>
+To: <stable@vger.kernel.org>
+CC: Diego Oliva <diego@bynar.io>, David Howells <dhowells@redhat.com>, "Paulo
+ Alcantara" <pc@manguebit.org>, Mark Bundschuh <mkbund@amazon.com>
+Subject: [PATCH 6.1.y 2/3] smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()
+Date: Mon, 21 Dec 2026 16:02:07 +0000
+Message-ID: <20261221160045.412190-3-mkbund@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261221160045.412190-1-mkbund@amazon.com>
+References: <20261221160045.412190-1-mkbund@amazon.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,46 +85,100 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+From: Diego Oliva <diego@bynar.io>
 
-------------------
+[ Upstream commit 5be5bdda5863eacc964b609ba927764f253431b3 ]
 
-From: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
+The SMB1 synchronous read helper CIFSSMBRead() validates the server's
+DataLength against CIFSMaxBufSize and the caller's count, but never
+validates DataOffset. The copy source is formed as
 
-commit 502c6cf900368d7bc394fc35706d4857c159d482 upstream.
+	&pSMBr->hdr.Protocol + le16_to_cpu(pSMBr->DataOffset)
 
-All other callers of kfd_process_device_data_by_id deal with
-a possible NULL return value except kfd_profiler_pmc.
+and memcpy()'d for DataLength bytes with no check that the
+[DataOffset, DataOffset + DataLength) range lies within the response
+actually received from the server.
 
-Check it after the mutex unlock and return -EINVAL as others
-place do.
+A malicious or compromised SMB1 server can return a response carrying
+an in-range DataLength and a large DataOffset, driving the source
+pointer past the end of the response buffer. The memcpy() then copies
+adjacent kernel heap into the caller's read buffer (information
+disclosure), or reads unmapped memory and oopses (denial of service).
+SMB1 is not negotiated by default; reaching this code requires an
+explicit vers=1.0 mount.
 
-Reported-by: Sashiko-bot <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261029152000.22001-1-pierre-eric.pelloux-prayer@amd.com?part=4
-Signed-off-by: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
-Reviewed-by: Kent Russell <kent.russell@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit edebe6570cbe9270d948d25a23f89356b2634ef4)
-Cc: stable@vger.kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Both DataOffset and the received response length recorded in
+rsp_iov.iov_len are relative to the start of the SMB header, so reject
+the response unless DataOffset + DataLength fits within that length,
+using overflow-safe arithmetic, before forming the source pointer.
+The response length has been validated by the previous patch, so the
+DataOffset and DataLength fields can be read safely here.
+
+While here, make data_length unsigned. It holds a length derived from
+unsigned on-the-wire fields and is only ever compared against unsigned
+quantities; print it with %u accordingly, and add __func__ to the
+cifs_dbg() calls in this function.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org # 6.19.x
+Assisted-by: Bynario AI
+Signed-off-by: Diego Oliva <diego@bynar.io>
+Reviewed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ - f80ac7eda1cf ("cifs: Add a tracepoint to log EIO errors") is not
+    backported because it converts -EIO returns to smb_EIO*() calls in
+    27 files, so checks it would convert return plain -EIO.
+  - 83bfbd0bb902 ("cifs: Remove the RFC1002 header from smb_hdr") is not
+    backported because it reworks SMB1 framing in 19 files, so the
+    DataOffset bounds account for the 4-byte length in rsp_iov. ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/smb/client/cifssmb.c | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-@@ -3471,8 +3471,10 @@ static inline int kfd_profiler_pmc(struc
- 	/* Enable/disable perfcount if requested */
- 	mutex_lock(&p->mutex);
- 	pdd = kfd_process_device_data_by_id(p, args->gpu_id);
--	dqm = pdd->dev->dqm;
- 	mutex_unlock(&p->mutex);
-+	if (!pdd)
-+		return -EINVAL;
-+	dqm = pdd->dev->dqm;
- 
- 	dqm->ops.set_perfcount(dqm, args->perfcount_enable);
- 	return status;
-
+diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
+index 7e9923760c50..ac89cb2b6f59 100644
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -1449,7 +1449,8 @@ CIFSSMBRead(const unsigned int xid, struct cifs_io_parms *io_parms,
+ 		rc = -EIO;
+ 		*nbytes = 0;
+ 	} else {
+-		int data_length = le16_to_cpu(pSMBr->DataLengthHigh);
++		unsigned int data_length = le16_to_cpu(pSMBr->DataLengthHigh);
++		__u16 data_offset = le16_to_cpu(pSMBr->DataOffset);
+ 		data_length = data_length << 16;
+ 		data_length += le16_to_cpu(pSMBr->DataLength);
+ 		*nbytes = data_length;
+@@ -1457,13 +1458,20 @@ CIFSSMBRead(const unsigned int xid, struct cifs_io_parms *io_parms,
+ 		/*check that DataLength would not go beyond end of SMB */
+ 		if ((data_length > CIFSMaxBufSize)
+ 				|| (data_length > count)) {
+-			cifs_dbg(FYI, "bad length %d for count %d\n",
+-				 data_length, count);
++			cifs_dbg(FYI, "%s: bad length %u for count %u\n",
++				 __func__, data_length, count);
++			rc = -EIO;
++			*nbytes = 0;
++		} else if (data_offset < sizeof(*pSMBr) - 4 ||
++			   (size_t)data_offset + 4 + data_length > rsp_iov.iov_len) {
++			/* check that the data lies within the received response */
++			/* (DataOffset is relative to Protocol, past the 4-byte length) */
++			cifs_dbg(FYI, "%s: bad data offset %u length %u for response of %zu\n",
++				 __func__, data_offset, data_length, rsp_iov.iov_len);
+ 			rc = -EIO;
+ 			*nbytes = 0;
+ 		} else {
+-			pReadData = (char *) (&pSMBr->hdr.Protocol) +
+-					le16_to_cpu(pSMBr->DataOffset);
++			pReadData = (char *) (&pSMBr->hdr.Protocol) + data_offset;
+ /*			if (rc = copy_to_user(buf, pReadData, data_length)) {
+ 				cifs_dbg(VFS, "Faulting on read rc = %d\n",rc);
+ 				rc = -EFAULT;
+-- 
+2.39.5
 
