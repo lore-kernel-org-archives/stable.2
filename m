@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880577;
-	b=Zk967P7C2zgP0AdM8aY7QGpghe2drx2/Td2zJVvc0K90Q2jrXq6Pi3SzZUvVNye67bkR
-	 KMr1PvwqhamBFWeg18kpK3ChiCPwGlJ50aPoHdYehmzH7zyQ2nixmQQjEyUjvQ2Sw+KyI
-	 DLwSd4cJyK4CrfHaqpChNXQaH8j0qiNgQGr4Es92dEEFX2rU30erAyj2ZIyMojt/uVZ44
-	 cWxmwZkvHwS6lQL/nSsPHiVO37lblwOg/cn+y8zYhPEERegsMI+IwvViuFGS8FMkq+041
-	 cL9MBPkLQYE2B+AVNfdU6fK2LcqvoG6P55tkKOMLq81NCKLmQlMPhsBFmHtPZ2vvnMQ==
+	t=1797880591;
+	b=yB45r9ridMt0syyvC0Jb6NoKyTk8c7FKlAekHb6BtK/YGnh0E2E4E7cS86GINTNMMuTp
+	 XVoHPi7X92x0psYQxJIPMrOTnWBYeoe/NhUVQoinjpqj4yU15lKiM1aBB+dhqMI1cqIBb
+	 mJ1bRLBDrFej/RQx0MxXMZMq89jN6XNnZ4lFvZk+rKcJ0ltaJcL0UlaayWgjCchcnIE5g
+	 Nlb4+s+Sz0rGXigwplfA7/V63g5sp+HfK8/SLcUJvJ9lN8FcRpf8ITX3YkjXHJmSQVxj2
+	 AZSoD6q0lRK9i88wM66iCU+YQsTjGHYdSObQtx2WzOA3i7ohs1Jph5vs6VMB89oMdqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880577;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=P1lWU3NCJ509HFfUC4OByqdjXqP693JwENvHUGUthd4=;
-	b=fuOjsk+smIsgLdlDktu/R9lCSuI43l8m5LyjWBQpDzGPRXf7lJ9QFa+ovdn6dHgpnqtT
-	 GmlJcH+Ov1xmxQOxDV9tBIRIdnvp4Tna0iXaVoSOcMp3KPh5u9sL4B1Pzof+q7l90n5bW
-	 VRiHk/m+R+7tM4WqmWNji/sF6fHLbVOYOJ5/i9j9hOdkcvvEGNirSbpV1kpJk/7hBRPkN
-	 2xqdo7jOV6ClkspgMx+LncUEq7CGCp6cKtvNmsEkl819a6AIGRE/DgsTMHWky4vpDdFiB
-	 nmwP5I2bgDl2Z/pJ1Ppa5uCd4Jxs5pCs/db0ClikTnIkR8rMjEiuzj4exfsKLGlW/hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797880591;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=U/cggyZxbvpWpiNQutpnCX7/jpeVGKoVy9Mp3XH8PVc=;
+	b=Yji4O7GHO4eY0TRxofd1dwZiQoyjG/zD6Ko+grgejCbXBYf93uV1oBFunaTe+6sl47pp
+	 cq71z/02jKOp5p5xP2rWYijRnhBAgchC8RqhGIa21XP+DmltgUW8LGHjYqTPC1Z8ByUuS
+	 06waWwdXPKQ0TlcvdHUptY4A/BmqhCBi5c03v2Qq7WPmV329GGPS1bA6lAGA7jKOWRjdH
+	 aHnpznVdOVEDMjSwspe0iy+9gfVTU0nHS8IHYwVOXSjqHKWL9tunKBveC9LijJNDCWvhH
+	 YlOPD0vLKC9UuZPIKJ3B9RKLKjFj1qqC7sdIVqvQPUJGQWucsFbbmqfzV1dphcpYIIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5aKc1qq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=saCL2Pzj;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA732606A628;
-	Mon, 21 Dec 2026 19:16:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCA3606A628
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 19:16:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BCA3606A628
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5aKc1qq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D27171F000DA;
-	Mon, 21 Dec 2026 19:16:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797880577;
-	bh=P1lWU3NCJ509HFfUC4OByqdjXqP693JwENvHUGUthd4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L5aKc1qqy1fDdPYyvSQ4W2ej2o0nzwzJecf9hA0BxQe0zrs6p4LmeqdrqwxFzPAzi
-	 24l9pm+qnPUI56oNfCzpgjmauJGilvoiwZ44+ToS7hasRmqX6DIY8dCSdsJgu1enCf
-	 YP+Z+gvoQZdZqTIgVTR6VY7MHgJXNPEznwYj0+4hsMvyVKCxRIMe/D4ImPOdWorY7f
-	 XEbmTqwAzuQnvecghW0g7cwlx+ztDZjbXeO9LYNj24TLY53gHorcVaoCU8tMHSh9yQ
-	 F8U8rDP/w1YRCFXXjxShi/tKhDvGECWqObxZ/6HkPBkw3N+t9SN4fYd9NEz6kfPh8U
-	 7NIiafuBa33Tw==
-Subject: Re: [PATCH net] can: mcba_usb: stop the RX URBs when probe fails
-From: netdev-bot+sashiko@kernel.org
-To: liuc63@xiaopeng.com
-Cc: mkl@pengutronix.de, mailhol@kernel.org, linqj@xiaopeng.com,
- yashi@spacecubics.com, remigiusz.kollataj@mobica.com,
- linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Mon, 21 Dec 2026 19:16:16 +0000
-Message-ID: <179788057636.3130.14097109340254378458@kernel.org>
-In-Reply-To: <20261220060847.1690659-1-liuc63@xiaopeng.com>
-References: <20261220060847.1690659-1-liuc63@xiaopeng.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=saCL2Pzj
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id BC3503F91F
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 19:16:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1797880588;
+	bh=U/cggyZxbvpWpiNQutpnCX7/jpeVGKoVy9Mp3XH8PVc=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type;
+	b=saCL2PzjNJOV00VayXwMcArRVfoDCHmd/Af3TaSQJPv6Kow/Jb7OSFE+jBORjikwX
+	 Mg/PDf8vaU8sosKHPq2Jf5UeqfpBfNnwud1dQ28j3FA3awExrOwU/a+9A0f+rMfHVK
+	 5IbiZTjAkMMAXUSgn2VfEP02EoQrca8V4zMu2LCKSVSUjE3YzFSXzDDee1AV8jKJxS
+	 rMxJwmLfnDbhG6l2T/lkrXN3ucE8GPq18mMnSMgcN3mvDdlLYYYfyxLAZA4jG4H9gl
+	 p8Ywr7YeKDtT9IDj259DXQmlGbJHR9cqujsJheSDWtF/P/i9IhFZPZ3KVFYjRwDiN4
+	 193ybnOgAXXLARxCCGIiLK2LYQn6131wBDiJf0u1zK6nIZ9AdLDcBvcaEQQAMYot1C
+	 /2WMOEiZHhttwlsX90YaNfLdtLq7VV5strrCZ4sqivxtcwpYYqITAnFIVU6mS/ywGW
+	 pbMG9kdp0YvOSmObp5aMuHKze1AJIaiGfF4YILKxwWerv0MfsEoS44qvMQsUQvLAG9
+	 ar4cQ4op4CosJsQqR/NW/0sKBXLOxQ54B6QoaWHODZnfRLwUqLl+/yaOG1Wilys8dq
+	 Wacl6YRLGkG/42XI26Ek+kkfzFUn3aDbxz9C3Exhy+/QjJb3P2jPQeX2G96QTeoFvW
+	 0x8qhkezO2QnHJDm/t2+yGFo=
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4dddb4066baso353576f8f.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 11:16:28 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797880588; x=1798485388;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U/cggyZxbvpWpiNQutpnCX7/jpeVGKoVy9Mp3XH8PVc=;
+        b=P4/uVwhyuaSrW0F0TznDVbJNQnNhwylwM1K9yX+z3DnvB/1iD9AZ6nWPIkLEis1BSG
+         YKhnnz3lPXejjzuBld2w6I2ZD+RcFjGq1vNdKNysBUahN1NqvLfhPD9fDSOPrVzNBOtl
+         58zIfVyw3GTLk4AsezU6U4/u7kYpMx/YK340ck0OaLI3dEYoPk6067w8T5QJeRTUCFjw
+         POlMcActUDGjiVQP15sTGVWlyoENDM5IqBvLFlVEU5/V8bfkykK3/vZdUfMsHzapO8cR
+         4w+p5RpziZzNefew04jPCN3nHrC6u4asYwDwJwtguYJMDVs3awwbQ/Mt0tjuk6Ym6Z/A
+         Nrqg==
+X-Forwarded-Encrypted: i=1; AL+hErH300t71HO6QlTweoz83cazhhGWjIYKqNLKXlaMjL8zT7tvC59gBajdeHZnsmhooWhxeFQyxk8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFsWVJgD8hrVQL7Ymst0RJ/7EsuRFcFsGsUUH1lgZF+Wh4UwRl
+	fBkEkvguX1ecFA7h+5g9KUk+D3dxytLEhFIzMoxA0b2jSLiEpw85QbPplgrjNTYlELXv5lKPS4H
+	yXGG1NVj5g5h9Vjk3RwsE8jnxolWAHyyCRyWXe+scI1DcLkZC3/pEV3cRciG76qRQhBdyKOkFNQ
+	==
+X-Gm-Gg: AZFdTZeY4f1yP+1l6mD0glnFsALWwhfvMOD+ygEWaKdiJTo9bUs0gqqrE87CahrquiZ
+	6LGCDzYxKfyzcE2KFwor6zkhtVVY0buslTfofvgmyxUyb+voimEiZbXnzSExlCkseWpmH2A+7s+
+	gCZ/AZzEmuC7HobG3Nuvhxur/ByK9Eqqs1Xbw7M7oHaTkq7SVO9yc4IwMv2JdG1HSTknG+E4JQl
+	OJWNyRR1VAp3duaKODtxnhp76SjwRY2Oa8BkdutPBZS28YsCTBQl0tqW+TwVAsne9E62o96ZH+i
+	zb0biFv02C0YZ6gqHm0hZrGGAcjOjOESXXt9znwVSWUZH52y9XpU89orJPy5FD4FU2RBVV9rrli
+	/gxFkK3e89Z3saT8fLd/YOp8spTn/FeSfg6b4OeH155mZl2L01FsFxu5TVlkTP0m6GFrVTxRIQk
+	BqP++t3/CiRCz81E0+tz+R+tmSjDk2wU9l+pz0MRZjSCXqGijglfLJybRl65ilS6t0S8LyZxtup
+	V2tudCtKHaX
+X-Received: by 2002:a05:6000:2f83:b0:4ef:ecf4:f6d4 with SMTP id ffacd0b85a97d-4eff799714dmr2013224f8f.7.1797880588118;
+        Mon, 21 Dec 2026 11:16:28 -0800 (PST)
+X-Received: by 2002:a05:6000:2f83:b0:4ef:ecf4:f6d4 with SMTP id ffacd0b85a97d-4eff799714dmr2013183f8f.7.1797880587589;
+        Mon, 21 Dec 2026 11:16:27 -0800 (PST)
+Received: from ?IPV6:2a02:908:1242:30e0:994b:2b8b:ccb5:21e6? ([2a02:908:1242:30e0:994b:2b8b:ccb5:21e6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm8366932f8f.6.2026.12.21.11.16.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 11:16:27 -0800 (PST)
+Message-ID: <14d4ca04-3ecc-41f9-bbf3-93a6331f343f@canonical.com>
+Date: Mon, 21 Dec 2026 20:16:25 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,165 +104,267 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] LoongArch: Set NX compat flag in PE/COFF
+ efi header
+To: Sasha Levin <sashal@kernel.org>
+Cc: Huacai Chen <chenhuacai@loongson.cn>, chenhuacai@kernel.org,
+ loongarch@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, patches@lists.linux.dev,
+ Ard Biesheuvel <ardb@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
+ <20261221171316.1184659-77-sashal@kernel.org>
+Content-Language: en-US
+From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+In-Reply-To: <20261221171316.1184659-77-sashal@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 12/21/26 17:49, Sasha Levin wrote:
+> From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+> 
+> [ Upstream commit 21e3af1bc639c4bd2376d155def53fe0e9ea1264 ]
+> 
+> The flag IMAGE_DLLCHARACTERISTICS_NX_COMPAT informs the firmware that
+> the EFI stub binary does not rely on pages that are both executable and
+> writable.
+> 
+> As the Linux kernel neither has RWX sections nor needs RWX pages for
+> relocation we should set the flag.
+> 
+> Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+> Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
+Hello Sasha,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+While the Linux as EFI binary conforms to NX compatible there are two 
+places in the 7.4 kernel that do not conform to the NX compatibility:
 
-- [High] The new mcba_urb_unlink() call on the probe error path in
-  mcba_usb_probe() (drivers/net/can/usb/mcba_usb.c:887) can free the RX…
-- [Low] The commit message understates what the change fixes.
+* zboot alloc_preferred_address()
+* efi_relocate_kernel() in drivers/firmware/efi/libstub/loongarch-stub.c
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  copies the pattern and its commit message cites it as the reference:…
+Both move the kernel to EFI_LOADER_DATA which with an enforcing firmware 
+will not be executable. This needs to be fixed, probably by calling the 
+EFI memory attribute protocol via efi_remap_image().
 
---
+Until then we should not backport this patch.
 
-can: mcba_usb: stop the RX URBs when probe fails
+Best regards
 
-This commit adds a call to mcba_urb_unlink() on the
-cleanup_unregister_candev error path of mcba_usb_probe(). The goal is to
-kill the URBs submitted by a partially successful mcba_usb_start() before
-the net device is freed. It copies the teardown order already used in
-mcba_usb_disconnect().
+Heinrich
 
-> mcba_usb_start() submits the RX URBs and reports failure when it could not
-> set up all of them, or nothing at all.  The error path in
-> mcba_usb_probe() then unregisters and frees the net device without
-> killing the URBs that were already submitted, so their completion handler
-> can still run with a pointer to the private area of the freed device.
+> ---
+> 
+> LLM Generated explanations, may be completely bogus:
+> 
+> I recommend **YES** for 7.3.6. It's a one-line PE/COFF header change
+> that applies cleanly and matches the same change already taken into
+> stable for arm64, RISC-V and zboot. The main caveat: no user has
+> reported a failure on LoongArch.
+> 
+> ## Phase 1: Commit message
+> 
+> - **1.1 Subject:** `LoongArch:` with the verb "Set". It sets the NX-
+>    compatible flag in the EFI PE/COFF header.
+> - **1.2 Tags:** only two Signed-off-by lines (Heinrich Schuchardt of
+>    Canonical, the author, and Huacai Chen, the LoongArch maintainer).
+>    There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or
+>    Cc: stable.
+> - **1.3 Body:** `IMAGE_DLLCHARACTERISTICS_NX_COMPAT` tells the firmware
+>    or loader that the image never needs memory that is both writable and
+>    executable. The kernel has no RWX sections and needs no RWX pages to
+>    relocate, so the flag should be set. No crash or reproducer is
+>    described. The practical effect comes from the identical RISC-V commit
+>    by the same author (d41373a4b9109): "The flag is used by some distro
+>    versions of GRUB to decide if the EFI binary may be executed."
+> - **1.4 Hidden bug fix?** Partly. Leaving the flag at 0 under-declares
+>    the image, so loaders or firmware that require NX compatibility (for
+>    example under Secure Boot policies) can refuse to load it or relax
+>    protections. Upstream treated the same omission as a stable-worthy bug
+>    on RISC-V (Fixes: + Cc: stable) and on arm64 (Cc: stable).
+> 
+> ## Phase 2: Diff
+> 
+> - **2.1** One file, `arch/loongarch/kernel/efi-header.S`: one line
+>    added, one removed. It changes data in the header macro only; no code.
+> - **2.2** Before, the DllCharacteristics field was `0`. After, it is
+>    `IMAGE_DLLCHARACTERISTICS_NX_COMPAT` (0x0100). Nothing changes in the
+>    kernel at run time; only how the firmware or loader treats the image.
+> - **2.3** Category: firmware compatibility metadata, like a quirk. The
+>    real question is whether the claim it makes is true. I checked:
+>    - The PE `.text` section, from `.Lefi_header_end` to `__inittext_end`,
+>      is marked CODE|READ|EXECUTE. It holds head, text and init/exit text.
+>    - The PE `.data` section, from `__initdata_begin` to `_end`, is marked
+>      DATA|READ|WRITE.
+>    - The stub is built with `--prefix-alloc-sections=.init`. Its globals
+>      land in `INIT_DATA_SECTION`/`.init.bss`, which sit in the RW region,
+>      and `.got` is also in the RW region.
+>    - So no section is RWX.
+> - **2.4** The change is trivially correct as written. The only possible
+>    regression is firmware changing its policy because the flag is set;
+>    Phase 8 covers that.
+> 
+> ## Phase 3: Git history
+> 
+> - **3.1 Blame:** the `.short 0` line comes from ead384d956345
+>    ("efi/loongarch: Add efistub booting support", 2022, the v6.1 cycle).
+>    It has never been changed since.
+> - **3.2 Fixes:** there is no Fixes: tag. The logical origin is
+>    ead384d956345, which is in this tree.
+> - **3.3 File history:** 7b2afeafaf9c2, 46550e2b878d6 (which renamed the
+>    macro to `IMAGE_DLLCHARACTERISTICS_NX_COMPAT`, v6.16 cycle),
+>    414cefc798a30 and ead384d956345. The renamed macro exists in this tree
+>    (`include/linux/pe.h:150`). The patch is standalone; it is not part of
+>    a series.
+> - **3.4 Author:** Heinrich made the RISC-V equivalent and many other
+>    RISC-V/EFI commits. The maintainer, Huacai Chen, applied this one.
+> - **3.5 Dependencies:** none beyond the macro, which is present.
+> 
+> ## Phase 4: Mailing list
+> 
+> - **4.1** `b4 dig` found a single version: "[PATCH 1/1] loongarch: efi:
+>    Set NX compat flag in PE/COFF header", 2026-09-20,
+>    <20260920091237.136637-1-heinrich.schuchardt@canonical.com>. The
+>    thread is two messages. The only reply is Huacai's "Applied, thanks."
+>    There were no objections and no stable discussion.
+> - **4.2** Huacai's reply was Cc'd to WANG Xuerui, Arnd Bergmann, Jiaxun
+>    Yang, Ard Biesheuvel, loongarch@lists.linux.dev and LKML, so the EFI
+>    maintainer (Ard) saw it.
+> - **4.3** No bug report is linked.
+> - **4.4** Siblings on other architectures, all upstream:
+>    - x86: 24b72bb12e84c (2022)
+>    - zboot: c7d9e628b8ff4, "Cc: stable # v6.2+"
+>    - arm64: 3c66bb1918c26, Cc: stable
+>    - riscv: d41373a4b9109, Cc: stable + Fixes:, acked by Ard
+> - **4.5** A `lei` search for NX_COMPAT + LoongArch found no stable
+>    discussion.
+> 
+> ## Phase 5: Code semantics
+> 
+> - **5.1–5.3** The changed field is read by UEFI firmware and PE loaders
+>    (GRUB, shim) when they load `vmlinux.efi`. The LoongArch stub then
+>    copies the kernel into an `EFI_LOADER_DATA` allocation
+>    (`efi_relocate_kernel`) and jumps to it after ExitBootServices
+>    (`efi_boot_kernel`).
+> - **5.4** Both LoongArch defconfigs set `CONFIG_EFI_ZBOOT=y`, so the
+>    default image is `vmlinuz.efi`. The zboot header
+>    (`drivers/firmware/efi/libstub/zboot-header.S:66`) already sets
+>    NX_COMPAT, and zboot reaches the same `efi_stub_common` →
+>    `handle_kernel_image` → relocate-and-jump path. That path has been
+>    booting with the flag declared since 2023. This patch only affects
+>    users who boot the uncompressed `vmlinux.efi` (EFI_ZBOOT=n).
+> - **5.5** Every other EFI-stub architecture in this tree already sets
+>    the flag: arm64, riscv, x86 and zboot. LoongArch was the only one
+>    missing it.
+> 
+> ## Phase 6: This tree
+> 
+> - **6.1** The tree is v7.3.6. The buggy line exists here, unchanged
+>    since v6.1.
+> - **6.2** The file blob here (6df56241cb95a) is identical to the
+>    upstream parent's blob, and `git apply --check` passes. It applies
+>    cleanly.
+> - **6.3** No other fix for this is present.
+> 
+> ## Phase 7: Subsystem
+> 
+> - **7.1** This is LoongArch EFI boot, which is architecture-specific:
+>    important for LoongArch users, peripheral overall.
+> - **7.2** The file rarely changes (five commits since 2022).
+> 
+> ## Phase 8: Impact and risk
+> 
+> - **8.1 Who is affected:** LoongArch systems that boot `vmlinux.efi`
+>    through UEFI.
+> - **8.2 Trigger:** a loader or firmware policy that requires or honours
+>    NX_COMPAT. Without the flag, the image can be refused or loaded with
+>    weaker protections. I did not verify which LoongArch distro GRUB or
+>    shim builds enforce this.
+> - **8.3 Severity:** if a loader refuses the image, the kernel does not
+>    boot (high, but only under that policy). Otherwise the effect is
+>    reduced hardening (low/medium).
+> - **8.4 Benefit vs risk:** the benefit is moderate (bootability and
+>    consistency with every other architecture). The risk is very low: a
+>    one-line metadata change whose claim holds for the section layout, and
+>    whose boot path is already exercised by zboot images that set the
+>    flag.
+> 
+> ## Phase 9: Synthesis
+> 
+> **For backporting:**
+> - It's one line, applies cleanly and has no dependencies.
+> - The same change was taken as a stable fix on arm64, RISC-V (with
+>    Fixes:) and zboot.
+> - The section layout shows no RWX.
+> - The default zboot images have run the same stub path with the flag
+>    declared for years.
+> 
+> **Against backporting:**
+> - No reported failure.
+> - No stable tag from the maintainer.
+> - It only affects non-zboot images.
+> 
+> **Stable rules checklist:**
+> 
+> | # | Criterion | Result |
+> |---|---|---|
+> | 1 | Obviously correct | PASS (section flags checked) |
+> | 2 | Fixes a real problem | PASS, weak (wrong capability declaration;
+> enforcement by specific loaders not verified) |
+> | 3 | Important | PASS, borderline (bootability under NX-enforcing
+> loaders) |
+> | 4 | Small | PASS (1 line) |
+> | 5 | No new features | PASS (header metadata; the same class as the
+> stable-tagged siblings) |
+> | 6 | Applies | PASS |
+> 
+> **Exception category:** firmware compatibility workaround, similar to a
+> quirk.
+> 
+> ## Verification
+> 
+> - [Phase 1] Read the upstream commit 21e3af1bc639c (`git describe
+>    --contains`: v7.4-rc1); its only tags are two SoBs.
+> - [Phase 2] `efi-header.S:70-96`: `.text` is CODE|READ|EXECUTE and
+>    `.data` is DATA|READ|WRITE. `vmlinux.lds.S:44-112` puts
+>    `.init.data`/`.init.bss`/`.got` after `__initdata_begin`. Stub section
+>    prefixing is at `drivers/firmware/efi/libstub/Makefile:154`.
+> - [Phase 3] `git blame -L54`: the line comes from ead384d956345 (v6.1
+>    cycle). The macro is at `include/linux/pe.h:150`.
+> - [Phase 3] `git show` of 3c66bb1918c26 (arm64), c7d9e628b8ff4 (zboot)
+>    and d41373a4b9109 (riscv): all carry Cc: stable. 24b72bb12e84c (x86)
+>    is in this tree.
+> - [Phase 4] `b4 dig -a`: v1 only. The mbox has two messages; the only
+>    reply is Huacai's "Applied, thanks."
+> - [Phase 4] `lei` search: no stable-list discussion found.
+> - [Phase 5] `loongarch-stub.c:39-123` and `loongarch.c:60-104`:
+>    relocation into `EFI_LOADER_DATA`, then a jump after ExitBootServices.
+> - [Phase 5] `zboot-header.S:66` sets NX_COMPAT;
+>    `loongson32/64_defconfig` have `CONFIG_EFI_ZBOOT=y`.
+> - [Phase 6] `git describe`: v7.3.6. The file blob matches the upstream
+>    parent exactly; `git apply --check` passes.
+> - UNVERIFIED: which LoongArch GRUB/shim/firmware builds actually refuse
+>    images without NX_COMPAT. I also don't know whether LoongArch UEFI
+>    firmware enforces NX on `EFI_LOADER_DATA` depending on this flag; that
+>    risk is the same one the zboot path already carries.
+> 
+> **YES**
+> 
+>   arch/loongarch/kernel/efi-header.S | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/arch/loongarch/kernel/efi-header.S b/arch/loongarch/kernel/efi-header.S
+> index 6df56241cb95a..c041dad5bbb6c 100644
+> --- a/arch/loongarch/kernel/efi-header.S
+> +++ b/arch/loongarch/kernel/efi-header.S
+> @@ -51,7 +51,7 @@
+>   	.long	.Lefi_header_end - _head		/* SizeOfHeaders */
+>   	.long	0					/* CheckSum */
+>   	.short	IMAGE_SUBSYSTEM_EFI_APPLICATION		/* Subsystem */
+> -	.short	0					/* DllCharacteristics */
+> +	.short	IMAGE_DLLCHARACTERISTICS_NX_COMPAT	/* DllCharacteristics */
+>   	.quad	0					/* SizeOfStackReserve */
+>   	.quad	0					/* SizeOfStackCommit */
+>   	.quad	0					/* SizeOfHeapReserve */
 
-[Severity: Low]
-
-This isn't a bug, but the commit message leaves out part of what the change
-fixes. On the partial setup path, mcba_usb_start() also submits TX URBs
-before it returns err:
-
-drivers/net/can/usb/mcba_usb.c:mcba_usb_start() {
-    ...
-	mcba_usb_xmit_read_fw_ver(priv, MCBA_VER_REQ_USB);
-	mcba_usb_xmit_read_fw_ver(priv, MCBA_VER_REQ_CAN);
-
-	return err;
-}
-
-These TX URBs are anchored on priv->tx_submitted, with
-&priv->tx_context[i] as their context. Their completion handler,
-mcba_usb_write_bulk_callback(), dereferences ctx->priv->netdev. Before this
-patch they could also complete on freed memory.
-
-The RX coherent buffers in priv->rxbuf[] were also leaked on this error
-path before the patch.
-
-The added mcba_urb_unlink() handles both cases, but the subject and body
-mention neither. Could the message also cover the TX URBs and the rxbuf[]
-leak, to help stable backporters?
-
-> diff --git a/drivers/net/can/usb/mcba_usb.c b/drivers/net/can/usb/mcba_usb.c
-> index 04170326dc7e1..0171f7dee8fbb 100644
-> --- a/drivers/net/can/usb/mcba_usb.c
-> +++ b/drivers/net/can/usb/mcba_usb.c
-> @@ -884,6 +884,7 @@ static int mcba_usb_probe(struct usb_interface *intf,
->  
->  cleanup_unregister_candev:
->  	unregister_candev(priv->netdev);
-> +	mcba_urb_unlink(priv);
-
-[Severity: High]
-
-Can this free the RX coherent buffers twice if the interface is already up
-when mcba_usb_start() fails?
-
-register_candev() makes the netdev visible before mcba_usb_start() runs,
-and probe does not hold RTNL across mcba_usb_start(). Userspace
-(iproute2, systemd-networkd and so on) can bring can0 up in that window.
-mcba_usb_open() only calls open_candev() and netif_start_queue().
-
-Suppose mcba_usb_start() submits at least one RX URB and then fails on a
-later iteration. That can be a GFP_KERNEL allocation failure, or
-usb_submit_urb() returning -ENODEV on unplug. The error path then runs:
-
-mcba_usb_probe()
-  unregister_candev()
-    unregister_netdev()
-      netif_close_many()
-        mcba_usb_close()       /* ndo_stop, interface is up */
-          mcba_urb_unlink()    /* frees priv->rxbuf[k] */
-  mcba_urb_unlink()            /* frees priv->rxbuf[k] again */
-
-mcba_urb_unlink() does not clear the pointers after freeing them:
-
-	for (i = 0; i < MCBA_MAX_RX_URBS; ++i)
-		usb_free_coherent(priv->udev, MCBA_USB_RX_BUFF_SIZE,
-				  priv->rxbuf[i], priv->rxbuf_dma[i]);
-
-usb_free_coherent() and hcd_buffer_free() only skip NULL addresses. The
-second call therefore passes the same stale rxbuf[k]/rxbuf_dma[k] to
-dma_pool_free(), gen_pool_free() or kfree() again.
-
-With dma_pool_free(), the block ends up pointing to itself on the pool's
-free list. Later usb_alloc_coherent() calls on that HCD can then return
-the same block more than once.
-
-Before this patch, mcba_usb_close() freed the buffers once when the
-interface was up. Only the interface-down case left live URBs.
-
-Would setting priv->rxbuf[i] to NULL after usb_free_coherent() in
-mcba_urb_unlink() avoid this? It would also cover the disconnect and close
-paths described below.
-
-[Severity: High]
-
-This is a pre-existing issue and was not introduced by this patch. The
-commit message names mcba_usb_disconnect() as the model for this change,
-and that function has the same problem:
-
-drivers/net/can/usb/mcba_usb.c:mcba_usb_disconnect() {
-    ...
-	unregister_candev(priv->netdev);
-	mcba_urb_unlink(priv);
-	free_candev(priv->netdev);
-}
-
-If the adapter is unplugged while the interface is up, unregister_candev()
-runs mcba_usb_close()->mcba_urb_unlink(). The explicit mcba_urb_unlink()
-call then frees the same priv->rxbuf[] pointers a second time.
-
-mcba_usb_start() allocates the RX buffers only once, at probe time. They
-are freed on every close, and mcba_usb_open() never reallocates them or
-resubmits the RX URBs:
-
-static int mcba_usb_open(struct net_device *netdev)
-{
-    ...
-	err = open_candev(netdev);
-	if (err)
-		return err;
-
-	priv->can_speed_check = true;
-	priv->can.state = CAN_STATE_ERROR_ACTIVE;
-
-	netif_start_queue(netdev);
-
-	return 0;
-}
-
-That means "ip link set can0 down; ip link set can0 up; ip link set can0
-down" also calls mcba_urb_unlink() twice on the same stale pointers.
-
-RX also stays dead after the first close, because the URBs are never
-resubmitted.
-
-Clearing priv->rxbuf[i] after usb_free_coherent() would make all of these
-paths safe, including the new probe error path.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220060847.1690659-1-liuc63%40xiaopeng.com
