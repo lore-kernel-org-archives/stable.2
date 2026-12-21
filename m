@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873849;
-	b=oU2y5cK8W6X94sLWXasKETXdw3XmCqnOdHtzKqbr55RCugZ8aOMK1i5BWus2ihhZoiay
-	 9PjnzT/U22DUJaDHp8aW9SZbuzRMoLHP0R4V8sTG4NYrEtYJJc/8/hnBj/21ZFw7KoNr+
-	 W7z3Xuomz748Q2WcCBTldglRKq+FcI6C7P9qWpXMbna9ejCqd28Dej4eH+ZFKAjDFNJ35
-	 s4o5Td2biTgQmCzZ4reK53jR1UO5E7x/KH45Pe8XHbayzh6mrTQu9kk7QbtWuqSr4P/xv
-	 FOWBjyDfbtAeRQGCejG0Aixcwcg6iBrKSBC5mMRkHlyMOoJB5TZg5R0i1jUBZDyJKxA==
+	t=1797873861;
+	b=q1mWq/j4k+yJhmBdTzEjuMo2495a+UQ5r7LYIWBclUc+VEbr4PN2teC9F/cDBIWsFI9P
+	 Ytmln8RyygoDenjbMxmwelspQQhh1XL/P9zrEkrE1Llg2ebKiTNeCz4FZ4DS9vLZ96cZe
+	 mwbOd7js4zBfzLUbRvCwV9zKFacgHWoYbVzlBo8+gr/6sITufTXC0HASQ8MxWbgHFH1RA
+	 GTLPNJvDQJ99IGcejBB0rAHCzCEEsJIZvSU4nust/diLQOSVbmQUw1gDcX13Td5r55bkX
+	 vhaNo5skhYzVD9tJxdJEYIRpSDy20863EoCRFUX5Mvwe0OGVu0TNRg9LKR2SKukxz5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873861;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=vfQPUrCxutlpgASxoAyK2c7mjP1db4ncWcBxNfPG7FE=;
-	b=I1/+qM+DG0Cb3n0fSdoMZ+q4LpEWt8yhrW74CCN3BM9R/sRoyJXTxNhiP39tT+Z/2Ban
-	 QMJUoQZp/9j8G2MR/UO1Mduqqg8MkEhRbIR4/vqufPFpOH6lXKtmYT5AUJJvPfuP7Ge9q
-	 1ZwwP8iZqo2m32WMFVGAysDiQwaVYnnflOKysgZH7IGbiIamdj1RueEH3inymP8o6DCVP
-	 vRIlzlDyXrZXUBNjyNjHxvFYhvpTpwrHXSkChghv7d2/uEPK/T1/XNo2u0HRjBDpOkX6R
-	 O5cbPjphPO02j7MeXDOn1Mv6KfZRiWvl+Juxj6a3mMuizCEqcFJZMR5jGYdOrVhjByw==
+	bh=v7zj/jQCs0iPoixFY7YCq+gcTR4bGPeQJeby0t9QQF4=;
+	b=p1cmaOHKm+3UF3GbRpwJ9J5pX4k2L14stXPvtduUoqnA3BasdPBkJLwlakVLZJs72DfQ
+	 peluVvhzQeZqVBxFDQV7LcZMtm4JlOUmYI+L2K+8mX6aHqFv0HOX4ukmSVun3kAaEPNTr
+	 2GzSAAxUIHd0+Uzd8e5cJMfOjmrmmwvWRqvlXoSIXOTkRd1muN6b2tkuXCbagGGB82Tgg
+	 JY3nMHvYdfmKuZWGXi1ULQDWsQe8W4LdmGUo4tF9T8tBGnpj9fGcFWXvamgImqh9D9MS1
+	 BsIeJC0lSp/5mAutY6l4EPhHW/4z4S9HCM9eEaw0l2xTrI1LHdwVuoNwqywhTBJ97jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPDhIqFd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF0TRaV3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6F66085561;
-	Mon, 21 Dec 2026 17:24:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAB460730DE;
+	Mon, 21 Dec 2026 17:24:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LPDhIqFd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8902E1F000DB;
-	Mon, 21 Dec 2026 17:24:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF0TRaV3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08BA21F000DD;
+	Mon, 21 Dec 2026 17:24:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873848;
-	bh=vfQPUrCxutlpgASxoAyK2c7mjP1db4ncWcBxNfPG7FE=;
+	s=k20260515; t=1797873861;
+	bh=v7zj/jQCs0iPoixFY7YCq+gcTR4bGPeQJeby0t9QQF4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LPDhIqFdZm6J90iTi9kwovG3tgJJ4+9J450L+NFTYtT1Sp0YqWrPjTIfeIjVvgyJP
-	 thuDNHW5v2u3YA+0VO4vfSmMg1JEkSnmbtdadQ57QmeGxLTTB3aORFFkhKd071s8b3
-	 pANuh11rzdc+h+EnLcD7oMiakybKkCPaFydqtZZ5C0UCEjteEoQQ6NQhOMRYCnye4l
-	 0pkFCmlpaMzolIW1FqKSWMalM+RG3ON8yQSyxZcFLHA2Q+9LmqbCFEyeDjm8yRGqxx
-	 Tk9pMo+rjH+biTwfHtWsHxwdcgzLbctqUaLLF2fHGaWdYi3yCqBEg823FmBXxnBIdp
-	 hcKW5qMHoPSOA==
+	b=oF0TRaV3K3bI3lAtSqK9R+YnzxglSco7rAMDYE6Yi8a0EfooxXhCcPktRNZGCWT+R
+	 DhosUQFRziGs93nHMlrObrblBBdHaWTqn8eSb8OajCuYgpqMffOMEEjd8dPaS0s7bd
+	 Yqpcg/opey+v9AIJdHviC32jaqVzNEYDIRPHhKUWq+aavQr3BrSegkSZTopej18X4R
+	 gs0W9MwWV8/AtGmkJ5PRgQtN6OFqmhKnpsqaHf14/9fYCeO4CnRXvxQERVLqfY0ptQ
+	 Zs9UXlq5biwd2q9WHWXt9nLefR3bSFXPwsxJq41x6b8ZQ9P/IPiTZlFunGLIjIFhId
+	 /qELFUiPZJ4bA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	mingo@redhat.com,
-	bp@alien8.de,
-	x86@kernel.org,
+	kishon@kernel.org,
+	heiko@sntech.de,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] x86/mm: Fix void/int conditional in pgd_clear()
-Date: Mon, 21 Dec 2026 11:54:31 -0500
-Message-ID: <20261221171316.1184659-356-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] phy: rockchip: usbdp: Re-init the PHY on orientation change
+Date: Mon, 21 Dec 2026 11:54:37 -0500
+Message-ID: <20261221171316.1184659-362-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,300 +75,306 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-[ Upstream commit 4f8c177caac8ecdedeb95caa673214fc3f6a75cb ]
+[ Upstream commit 4d8349799c4be92750c0d73c9dfac09003233146 ]
 
-sparse building mm/ reports an error for every pgd_clear() caller:
+Changing the cable orientation reconfigures the lane muxing, which
+requires re-initializing the PHY. Without this DP functionality
+breaks, if the cable is re-plugged with swapped orientation.
 
-  mm/pgtable-generic.c:30:9: error: incompatible types in conditional expression (different base types):
-  mm/pgtable-generic.c:30:9:    void
-  mm/pgtable-generic.c:30:9:    int
-
-pgtable_l5_enabled() ? native_pgd_clear(pgd) : 0 mixes a void function
-call with an int constant. C11 6.5.15 requires the second and third
-operands of a conditional expression to both have arithmetic type, both
-have the same structure or union type, both have void type, or to be
-compatible pointer types. void and int are none of those, so this is a
-type error, not just a style issue. GCC accepts it as an extension, and
-the result type is void, so there is no runtime effect today.
-
-The macro only exists when the p4d level is not folded, that is, when
-CONFIG_PGTABLE_LEVELS > 4; with a folded p4d, asm-generic/pgtable-nop4d.h
-defines pgd_clear() as a no-op.
-
-All callers use pgd_clear() as a statement (mm/memory.c and friends), so
-use the do { } while (0) form, matching the paravirt definition in
-asm/paravirt.h.
-
-Found by running sparse 0.6.5-rc1 over mm/. No functional change.
-
-Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Signed-off-by: Dave Hansen <dave.hansen@linux.intel.com>
-Link: https://patch.msgid.link/20260923212731.19599-1-azpijr@gmail.com
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5 Plus
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-part2-v15-3-8d507cb1174f@collabora.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `4f8c177caac8e` to the checked-out Linux 7.3.6 tree.** I
-reproduced a build failure on the actual `mm/pgtable-generic.o` target
-when sparse errors are fatal. The patch fixes that failure, applies
-cleanly, and produces a byte-identical GCC object.
+**Backport `4d8349799c4b` to the checked-out v7.3.6 tree.** When a USB-C
+cable is reinserted flipped, this driver can select a different pair of
+DisplayPort lanes while leaving the PHY programmed for the old pair. The
+patch makes the next PHY power-on program the new mapping. It applies
+cleanly, and the patched driver cross-compiles for ARM64.
 
-| Local test on Linux 7.3.6 | Before patch | After patch |
-|---|---|---|
-| GCC build of `mm/pgtable-generic.o` | Passed | Passed, identical
-object |
-| `make C=2 mm/pgtable-generic.o` | Printed the `void`/`int` error,
-exited 0 | Clean, exited 0 |
-| `make C=2 CF=-Wsparse-error mm/pgtable-generic.o` | Failed, `make`
-exited 2 | Passed, exited 0 |
+## Verification
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-- **1.1 Record:** Subsystem `x86/mm`, action **Fix**. The patch corrects
-  the operand types in the native `pgd_clear()` macro.
-- **1.2 Record:** `Signed-off-by: Jose A. Perez de Azpillaga
-  <azpijr@gmail.com>`, `Signed-off-by: Dave Hansen
-  <dave.hansen@linux.intel.com>`, and `Link:` to the [original submissio
-  n](https://patch.msgid.link/20260923212731.19599-1-azpijr@gmail.com).
-  These are the complete trailers.
-- **1.3 Record:** The author reported sparse 0.6.5-rc1 diagnosing
-  `mm/pgtable-generic.c:30:9`. One arm of `?:` calls a function
-  returning `void`; the other is the integer `0`. The message identifies
-  the unfolded-P4D configuration and gives no affected release number or
-  runtime failure.
-- **1.4 Record:** This is an explicit type-correctness fix. The reported
-  symptom and the locally reproduced symptom match.
-
-### Phase 2 — Diff
-
-- **2.1 Record:** One file, one hunk, five lines added and one removed.
-  The only changed definition is `pgd_clear()` in [the x86 page-table
-  header](/home/sasha/linux-cve/arch/x86/include/asm/pgtable.h:69).
-- **2.2 Record:** Previously the conditional called `native_pgd_clear()`
-  when five-level paging was active and evaluated `0` otherwise. The
-  replacement uses `do { if (...) native_pgd_clear(pgdp); } while (0)`.
-  Both forms evaluate the pointer argument only on the active branch.
-- **2.3 Record:** This is a C conditional-expression type error. A
-  statement-form `if` expresses the operation without combining
-  incompatible operands.
-- **2.4 Record:** Regression risk is very low. The predicate and clear
-  operation are preserved, every relevant caller uses statement syntax,
-  and GCC generated identical objects for the tested caller.
-
-### Phase 3 — Git history
-
-- **3.1 Record:** Blame attributes the current line to `ed7588d5dc6f5`,
-  which changed the spelling of `pgtable_l5_enabled()`. Following blame
-  through its parent found the actual introduction in `98219dda2ab56`,
-  *x86/mm: Fold p4d page table layer at runtime*. Its diff first adds `:
-  0`. Release ancestry places it after v4.16 and in v4.17-rc1. It is an
-  ancestor of local `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes:` trailer to follow. The
-  introducing commit was independently verified from the diff and
-  ancestry.
-- **3.3 Record:** The last 20 local header changes include THP, PTE-
-  accessor, and `ptdesc` work. The only difference between the candidate
-  parent’s header and the local header is in `pmd_modify()`, outside the
-  candidate hunk.
-- **3.4 Record:** The bounded x86 author-history search found this
-  candidate as Jose A. Perez de Azpillaga’s only matching change since
-  January 2025 through the upstream reference searched. Dave Hansen
-  committed it and is listed as an x86 and x86 MM maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:29613)
-- **3.5 Record:** The patch is standalone. Both the predicate and native
-  helper exist locally, and the change introduces no dependency.
-
-### Phase 4 — Mailing list
-
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. `b4
-  dig -a` printed a duplicate v1 result. Reading the thread and
-  searching the subject resolved that duplication to one `[PATCH]`
-  submission and one tip-bot application notice. I found no later
-  revision, objection, or reviewer nomination in that record. [Original
-  thread](https://lore.kernel.org/all/20260923212731.19599-1-
-  azpijr@gmail.com/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included Dave Hansen,
-  Thomas Gleixner, Ingo Molnar, Borislav Petkov, `x86@kernel.org`,
-  Andrew Morton, and LKML. Hansen’s sign-off and committer identity are
-  verified. The thread contains no separate `Reviewed-by` or `Tested-by`
-  reply. [Application notice](https://lore.kernel.org/all/179027786597.2
-  819794.11702575723414712469.tip-bot2@tip-bot2/)
-- **4.3 Record:** The submission is the author’s first-hand sparse
-  report. Searching the diagnostic found the submission and bot notice.
-  The number of other affected users is unverified.
-- **4.4 Record:** The original was a single, unnumbered patch. The
-  author and subject searches found no companion patch needed for the
-  fix.
-- **4.5 Record:** Stable-list searches for the subject and diagnostic
-  found no matching discussion. The verdict rests on the local build
-  results.
-
-### Phase 5 — Code semantics
-
-- **5.1 Record:** `pgd_clear()` is the only modified macro. No function
-  body changes.
-- **5.2 Record:** The x86 and generic MM sources contain statement uses
-  in `pgd_clear_bad()`, `free_p4d_range()`, `pgd_clear_tests()`,
-  `pgd_populate_tests()`, `destroy_args()`, `kasan_free_p4d()`,
-  `kasan_remove_zero_shadow()`, `clear_pgds()`, and `mop_up_one_pmd()`.
-  The last is used by preallocated-PMD cleanup, whose loop counts are
-  zero on the affected non-PAE configuration. [Reported
-  caller](/home/sasha/linux-cve/mm/pgtable-generic.c:30) · [Teardown
-  caller](/home/sasha/linux-cve/mm/memory.c:282)
-- **5.3 Record:** `native_pgd_clear()` returns `void` and calls
-  `native_set_pgd(pgd, native_make_pgd(0))`. The setter performs the
-  page-table write. [Native implementation](/home/sasha/linux-
-  cve/arch/x86/include/asm/pgtable_64.h:158)
-- **5.4 Record:** Ordinary process exit can reach the macro. On the last
-  `mm` reference, `mmput()` leads through `__mmput()`, `exit_mmap()`,
-  `free_pgtables()`, `free_pgd_range()`, and `free_p4d_range()`. The
-  verified failure occurs during source checking, before any process
-  executes that path. [Last-reference handling](/home/sasha/linux-
-  cve/kernel/fork.c:1212) · [Page-table teardown](/home/sasha/linux-
-  cve/mm/mmap.c:1327)
-- **5.5 Record:** The paravirtual `pgd_clear()` already uses a guarded
-  `do/while` statement. The compile-time folded implementation is an
-  empty `void` function. Nearby native `p4d_clear()`, `pud_clear()`, and
-  `pmd_clear()` definitions directly invoke their helpers. [Paravirtual
-  definition](/home/sasha/linux-cve/arch/x86/include/asm/paravirt.h:447)
-  · [Folded definition](/home/sasha/linux-cve/include/asm-
-  generic/pgtable-nop4d.h:24)
-
-### Phase 6 — Local applicability
-
-- **6.1 Record:** `HEAD` is exactly `v7.3.6`, commit `1a0388846138e`.
-  The offending expression is present at line 69. The tested x86-64
-  configuration has `CONFIG_PGTABLE_LEVELS=5` with `CONFIG_PARAVIRT_XXL`
-  disabled.
-- **6.2 Record:** `git apply --check` passed. The original patch also
-  applied to an isolated copy of the local header and passed the
-  targeted build without adjustment.
-- **6.3 Record:** The local header retains the original expression, the
-  path-limited history search found no equivalent fix, and the unpatched
-  target reproduced the diagnostic.
-
-### Phase 7 — Subsystem
-
-- **7.1 Record:** **CORE**, within x86 memory management. The macro
-  participates in address-space teardown. The diagnostic affects builds
-  selecting the native, unfolded definition.
-- **7.2 Record:** The latest 20 local `arch/x86/mm` commits show active
-  maintenance, including ASID allocation, page attributes, and page-
-  table freeing. Blame dates this particular expression to 2018.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is developers and build
-  systems checking the relevant x86 configuration with sparse.
-- **8.2 Record:** Checking a translation unit containing the expanded
-  macro triggers the diagnostic regardless of the build host’s runtime
-  paging mode. With `CF=-Wsparse-error`, that diagnostic stops the
-  tested Kbuild target. An unprivileged process can reach ordinary page-
-  table teardown, but the build diagnostic has no userspace runtime
-  trigger.
-- **8.3 Record:** **MEDIUM for strict sparse builds.** The target fails
-  deterministically. Default sparse checking reports the error and exits
-  successfully. No kernel crash, corruption, or security impact was
-  established.
-- **8.4 Record:** The benefit is narrow and demonstrated. The change
-  restores the strict checker build at very low regression risk. The
-  full 11,416-byte GCC object for `mm/pgtable-generic.c` matched before
-  and after.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for backporting is the reproduced strict-
-  build failure, clean application, independent before-and-after test,
-  statement-only callers, and identical generated object. The limiting
-  factor is that ordinary GCC compilation already succeeds. Broader
-  deployment impact is unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local rules explicitly include build errors. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Before-and-after Kbuild and
-sparse tests |
-| Fixes a real bug affecting users | PASS | Reproduced error in a
-documented kernel checking workflow |
-| Important issue | PASS | Strict sparse checking stops the build target
-|
-| Small and contained | PASS | One macro, +5/−1 |
-| No new feature or API | PASS | Existing statement callers and clear
-semantics preserved |
-| Applies to the local tree | PASS | Dry-run, actual application, and
-targeted build succeeded |
-
-- **9.3 Record:** The **build-fix exception** applies. Kbuild documents
-  both `C=2` and `CF` for running and configuring sparse. [Kernel sparse
-  documentation](/home/sasha/linux-cve/Documentation/dev-
-  tools/sparse.rst:74)
-- **9.4 Record:** The demonstrated build benefit and low regression risk
-  justify backporting this commit to Linux 7.3.6.
-
-### Verification
-
-| Phase | Verification performed and result |
+| Step | Record: |
 |---|---|
-| 1 | Located the non-merge commit by path and subject. `git show`
-confirmed the message, authorship, diagnostic, and complete trailers. |
-| 2 | Inspected `git show --numstat --patch`, the macro guards, and the
-native helper. Confirmed one hunk and the same conditional clear
-operation. |
-| 3 | Used line-limited blame, parent diffs, path-limited history and
-author searches, release-boundary ancestry checks, and `MAINTAINERS`.
-Distinguished the introducing commit from the later spelling change. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Direct browser fetches failed, so
-I retrieved the lore thread mbox and archive search responses directly.
-The stable subject search returned “No results found.” |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and function-body
-inspection verified the callers, callees, folded alternatives, and last-
-reference teardown chain. |
-| 6 | Checked the exact Git tag, Makefile version, configuration, local
-source, candidate-parent diff, and clean application. The reviewed files
-matched `HEAD` after testing. |
-| 7 | Read the local x86 maintainer entries and the last 20 path-limited
-`arch/x86/mm` commits. |
-| 8 | Ran GCC, default sparse, and strict sparse directly and through
-the actual Kbuild target. Used Debian’s checksum-verified `0.6.5~rc1-2`
-sparse package. A separate minimal GCC/Clang test also diagnosed the
-mixed operands under `-Wpedantic -Werror`. |
-| 9 | Checked the results against the local stable rules. Testing
-covered the affected translation unit. A full kernel build, boot test,
-and distribution adoption of strict sparse checking were unverified. |
+| 1.1 | `git show` confirmed the subsystem is `phy: rockchip: usbdp` and
+the action is “Re-init.” The stated intent is to restore DisplayPort
+after an orientation change. |
+| 1.2 | The complete trailers are `Tested-by: Igor Paunovic
+<royalnet026@gmail.com> # Orange Pi 5 Plus`, `Signed-off-by: Sebastian
+Reichel <sebastian.reichel@collabora.com>`, `Reviewed-by: Manivannan
+Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>`, the `Link` below,
+and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`,
+`Reported-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link
+trailer](https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-
+part2-v15-3-8d507cb1174f@collabora.com) |
+| 1.3 | The author identifies a physical trigger and an observable
+failure. Replugging the cable in the opposite orientation changes the
+lane mux and DisplayPort stops working. The message gives no affected
+version, error message, or crash trace. |
+| 1.4 | The fix is explicit despite the series’ “cleanup” title. The
+author describes loss of an existing display function. |
 
-The sandbox and the first scratch patch attempt encountered exhausted
-`/tmp` inodes. The comparison was rerun successfully using workspace
-temporary storage. All commands finished and the temporary build
-directories were removed.
+### Phase 2 · Diff and behavior
+
+| Step | Record: |
+|---|---|
+| 2.1 | `git show --numstat --patch` found five insertions and one
+deletion in `drivers/phy/rockchip/phy-rockchip-usbdp.c`. Both hunks
+modify `rk_udphy_orien_sw_set()`. |
+| 2.2 | The first hunk derives `flipped` from the incoming orientation.
+The second compares it with the saved `udphy->flip` while holding the
+existing mutex, sets `phy_needs_reinit` on a difference, then saves the
+orientation and updates the mapping. Detach exits before the comparison,
+preserving the last attached orientation for the next plug. |
+| 2.3 | This is a hardware-state tracking bug. In the local two-lane
+DP+USB mapping, normal orientation assigns DP to lanes 2–3 and reverse
+assigns it to lanes 0–1. Both use `UDPHY_MODE_DP_USB`, so
+`rk_udphy_mode_set()` can return early. If USB keeps the shared PHY
+active, DP power-on can then skip the initialization that writes the
+physical lane mux. [Mapping and mode check](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:587) · [Hardware mux
+write](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:794) |
+| 2.4 | The comparison covers both flip directions. Repeated
+notifications for the same orientation preserve any pending reinit
+request. The patch adds no lock, register sequence, or API. Its material
+risk is that a genuine flip now exercises the existing reset path on a
+shared USB/DP PHY. |
+
+### Phase 3 · Git history and prerequisites
+
+| Step | Record: |
+|---|---|
+| 3.1 | `git blame` and inspection of the original driver traced the
+omission to `2f70bbddeb457`. Its callback saved the orientation and
+changed the mapping without requesting reinit. Ancestry checks place the
+driver in v6.10-rc1 and v6.10, after v6.9. Blame attributes today’s
+assignment spelling to `0c5375b06060f`, whose diff only simplifies a
+boolean expression. |
+| 3.2 | There is no `Fixes` target to follow. I verified the original
+driver commit is an ancestor of local `HEAD` and inspected the
+intervening mode-change fixes directly. |
+| 3.3 | The path-limited file history shows `2e8aa152b3c04` added the
+mode-change helper, `043648faf553a` renamed its flag to
+`phy_needs_reinit`, and `93a4209b472a3` guarded USB3 during reinit. All
+three are ancestors of local `HEAD`. The candidate was patch 03/11 in
+its submission. |
+| 3.4 | The author-filtered Rockchip PHY history shows Sebastian Reichel
+authored the original driver commit and recent fixes to its mode
+handling, locking, and USB3 sequencing. `MAINTAINERS` lists Vinod Koul
+as generic PHY maintainer and Manivannan Sadhasivam as a PHY reviewer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:10996) |
+| 3.5 | The immediate source prerequisite is the flag rename from patch
+02/11. It exists locally. Upstream also has a clock optimization,
+`31fadcc97c033`, absent here. Inspection shows that local
+`rk_udphy_setup()` still calls the required `rk_udphy_init()`. The
+candidate can use that path independently. |
+
+### Phase 4 · Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched patch ID
+`4f721e51f1f4d57284354cc0b99b6a092b4603da`. Its default, `-a`, and `-w`
+searches timed out while expanding 539 messages. I recovered the
+original lore mbox and checked the revisions directly. The v4 cover
+introduces this fix, v4 through v15 have the same patch ID, and v15 is
+the latest matching submission I found. The v15 patch reply gives
+Manivannan’s review without an objection or stable nomination. [v4
+cover](https://lore.kernel.org/all/20260428-rockchip-usbdp-
+cleanup-v4-0-7775671ece22@collabora.com/) · [v15 review](https://lore.ke
+rnel.org/all/5rmluc5rcni32h2f4yv63xvcfnavzfckibj3vls2spt5nnxynh@3bjtgsqh
+vm4j/) |
+| 4.2 | The original mail headers include Vinod Koul, PHY reviewers Neil
+Armstrong and Manivannan Sadhasivam, Rockchip maintainer Heiko Stuebner,
+and the PHY, ARM, Rockchip, and kernel lists. The commit and reply
+identify Manivannan as the reviewer of this patch. [Original
+submission](https://lore.kernel.org/all/20260915-rockchip-usbdp-cleanup-
+part2-v15-3-8d507cb1174f@collabora.com/) |
+| 4.3 | Igor Paunovic reported that the display returned after a
+physical hot-unplug/replug on an Orange Pi 5 Plus. He tested the full
+series with a local DT enabling DP Alt Mode. His report does not specify
+whether he reversed the cable. I found one named hardware tester and no
+independent affected-user count. [Hardware test report](https://lore.ker
+nel.org/all/20260815121608.64818-1-royalnet026@gmail.com/) |
+| 4.4 | The v15 cover says the full series addresses several distinct
+hotplug problems and flags a PHY-startup concern for the broader series.
+Earlier automated review also questioned USB-only connections that never
+request PHY power-on again. That limitation matters here: setting the
+flag defers the hardware operation. The local DP display path does
+request power-on. Local DP configuration also holds the mutex raised in
+the earlier review. [Series
+cover](https://lore.kernel.org/all/20260915-rockchip-usbdp-cleanup-
+part2-v15-0-8d507cb1174f@collabora.com/) · [Earlier review](https://lore
+.kernel.org/all/20260814035752.9B9F91F000E9@smtp.kernel.org/) |
+| 4.5 | Direct web and raw-message requests initially failed. The lore
+thread mbox and archive search endpoint succeeded. Stable-list searches
+for the exact subject, the swapped-orientation symptom, and `usbdp` plus
+`orientation` returned no matches. A control search found the related
+xHCI fix. I found no stable-specific technical objection. |
+
+### Phase 5 · Call paths
+
+| Step | Record: |
+|---|---|
+| 5.1 | Semcode was unavailable. Diff headers and scoped source searches
+identified one modified function, `rk_udphy_orien_sw_set()`. |
+| 5.2 | `rk_udphy_probe()` registers that callback when firmware
+supplies `orientation-switch`. The Type-C core invokes it through
+`typec_switch_set()` and the registered switch’s `set` method. The
+traced TCPM attach path runs in state-machine worker context. [Driver
+registration](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:1450) · [Switch dispatch](/home/sasha/linux-
+cve/drivers/usb/typec/mux.c:215) |
+| 5.3 | The callback uses the driver mutex, SBU GPIOs, the default-
+mapping helper, and the USB BVALID helper. The deferred operation runs
+in `rk_udphy_power_on()`. On an active PHY with the flag set, the local
+code disables the USB3 port, disables and sets up the PHY, and clears
+the flag after successful setup. [Local power-on
+sequence](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:962) |
+| 5.4 | TCPM attach derives orientation from CC polarity, then calls
+`tcpm_set_roles()` → `tcpm_mux_set()` → `typec_set_orientation()` →
+switch callback. On the display side, `dw_dp_link_enable()` calls
+`phy_power_on()`, which dispatches to `rk_udphy_dp_phy_power_on()` on
+the first power reference. The local Indiedroid Nova DT enables DP0, DP
+Alt Mode, and the orientation switch on its PHY. [TCPM role
+handling](/home/sasha/linux-cve/drivers/usb/typec/tcpm/tcpm.c:1315) ·
+[DP link enable](/home/sasha/linux-
+cve/drivers/gpu/drm/bridge/synopsys/dw-dp.c:1629) · [Board PHY
+wiring](/home/sasha/linux-
+cve/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts:1043) |
+| 5.5 | Searching the Rockchip PHY drivers for the flag found the
+existing analogous case: `rk_udphy_mode_set()` requests reinit when the
+mode changes. No other writer in local `HEAD` covers an orientation-only
+change. |
+
+### Phase 6 · Local applicability and testing
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6** at `1a0388846138`; the
+Makefile confirms 7.3.6. The reviewed driver matches `HEAD` and still
+assigns `udphy->flip` directly. [Local callback](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:630) |
+| 6.2 | `git apply --check --verbose --whitespace=error` passed. Both
+hunks applied with a 12-line offset and required no edits. I applied the
+patch to a temporary export of this `HEAD` and cross-compiled the driver
+with ARM64 `defconfig` and `CONFIG_PHY_ROCKCHIP_USBDP=m`. Two initial
+build attempts exposed omitted build-support files in the temporary
+export. After adding those files from the same `HEAD`, the build
+produced an AArch64 object containing `rk_udphy_orien_sw_set`. |
+| 6.3 | Path-limited history and inspection of every flag writer found
+no equivalent fix. I also exercised the actual before-and-after
+callback, mapping, mode-setting, and power-on functions with hardware
+operations stubbed. Starting with USB active, the original code called
+setup **zero times** for either flip direction. The patched code called
+setup **once** for each flip direction and **zero times** for same-
+orientation replugs. Assertions also confirmed that detach and duplicate
+notifications preserve a pending request. |
+
+### Phase 7 · Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** by the requested classification. This is the
+Rockchip USB3/DisplayPort combo PHY driver. Its local match table covers
+RK3576 and RK3588. The orientation-switch property narrows the affected
+configurations further. [Device matches](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:1570) |
+| 7.2 | The last 20 path-limited Rockchip PHY commits show active
+maintenance, including USBDP reset error handling, DP configuration
+locking, and USB3 reinit protection. The orientation omission predates
+that recent work. |
+
+### Phase 8 · Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users have a supported Rockchip combo PHY carrying
+DisplayPort over a reversible USB-C port. Kconfig requires Rockchip, OF,
+and Type-C support. [Driver configuration](/home/sasha/linux-
+cve/drivers/phy/rockchip/Kconfig:135) |
+| 8.2 | A person with physical access can trigger the reported failure
+through an ordinary reversed replug. The exposed case is an orientation
+change while the shared PHY remains active and the logical mode stays
+the same. A fully powered-down PHY already runs setup. The standard
+orientation sysfs attribute is read-only. No direct unprivileged
+software trigger was verified. [Type-C orientation
+attribute](/home/sasha/linux-cve/drivers/usb/typec/class.c:2094) |
+| 8.3 | **HIGH functional impact for affected users.** They lose the
+DisplayPort output after a normal cable operation. The evidence
+establishes display failure. It supplies no crash, corruption, or
+security impact for this candidate. |
+| 8.4 | **High benefit on affected ports, low regression risk.** The
+patch restores the hardware update through a tested driver path and adds
+no reset on a same-orientation notification. A flip can interrupt the
+shared PHY during reinit. The local xHCI protection is already in that
+sequence. |
+
+### Phase 9 · Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a concrete display failure, a locally verified missed
+setup call, both flip directions corrected, existing prerequisites,
+subsystem review, board testing, clean application, and a successful
+ARM64 object build. **Against:** reinit touches shared USB/DP hardware,
+and the published board test used the wider series. **Unverified:** an
+isolated physical reversed-replug test on patched v7.3.6, USB-only
+recovery, and the number of affected installations. |
+| 9.2 | Compared with the local stable rules, the six requested checks
+are **(1) PASS** for correctness and testing, with the hardware-test
+scope above; **(2) PASS** for a real user-visible bug; **(3) PASS** for
+loss of display functionality; **(4) PASS** for a single function at
++5/−1; **(5) PASS** for preserving existing features and APIs; **(6)
+PASS** for clean local application and compilation. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 | No exception is needed. This corrects lane programming for
+hardware the driver already supports. |
+| 9.4 | The decisive local result is that an orientation-only change now
+causes exactly one setup on the next DP power-on. The existing mode-
+change check misses that case in v7.3.6. |
 
 **YES**
 
- arch/x86/include/asm/pgtable.h | 6 +++++-
+ drivers/phy/rockchip/phy-rockchip-usbdp.c | 6 +++++-
  1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/include/asm/pgtable.h b/arch/x86/include/asm/pgtable.h
-index d551120a7c889..c79554dac5f75 100644
---- a/arch/x86/include/asm/pgtable.h
-+++ b/arch/x86/include/asm/pgtable.h
-@@ -66,7 +66,11 @@ extern pmdval_t early_pmd_flags;
+diff --git a/drivers/phy/rockchip/phy-rockchip-usbdp.c b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+index c6fc578f13ff0..69e434e32a9eb 100644
+--- a/drivers/phy/rockchip/phy-rockchip-usbdp.c
++++ b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+@@ -631,6 +631,7 @@ static int rk_udphy_orien_sw_set(struct typec_switch_dev *sw,
+ 				 enum typec_orientation orien)
+ {
+ 	struct rk_udphy *udphy = typec_switch_get_drvdata(sw);
++	bool flipped = orien == TYPEC_ORIENTATION_REVERSE;
  
- #ifndef __PAGETABLE_P4D_FOLDED
- #define set_pgd(pgdp, pgd)		native_set_pgd(pgdp, pgd)
--#define pgd_clear(pgd)			(pgtable_l5_enabled() ? native_pgd_clear(pgd) : 0)
-+#define pgd_clear(pgdp)			\
-+do {					\
-+	if (pgtable_l5_enabled())	\
-+		native_pgd_clear(pgdp);	\
-+} while (0)
- #endif
+ 	mutex_lock(&udphy->mutex);
  
- #ifndef set_p4d
+@@ -642,7 +643,10 @@ static int rk_udphy_orien_sw_set(struct typec_switch_dev *sw,
+ 		goto unlock_ret;
+ 	}
+ 
+-	udphy->flip = orien == TYPEC_ORIENTATION_REVERSE;
++	if (udphy->flip != flipped)
++		udphy->phy_needs_reinit = true;
++
++	udphy->flip = flipped;
+ 	rk_udphy_set_typec_default_mapping(udphy);
+ 	rk_udphy_usb_bvalid_enable(udphy, true);
+ 
 -- 
 2.53.0
 
