@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797848667;
-	b=JlYNXoIhDbPesSc5U0v0G4CFbqhgco2fBVed5b7fcqNffitGhLKu+1/6S+Nn6Z8XPSTj
-	 YepTM+o/DQRwludAXbgbrL8BT0ovFuSn9OtqQNqQvW5/9oC7k2KCy8IU9TVkz3PTDJ0rY
-	 7btQSU0/3whNONaTTlA8kgZsxJZgdzShE+YYGd9pw9xwjVzmj8axs6EISQTOZTC8FIgrJ
-	 Kc1BYtgRitbpIdNtB2uGlDnDAq+qj7QUh3cq0vAk3ULU4K+rzXM1aZxFaC4R2ewR+472G
-	 /EuXL43lTkGhyx/8XrjjLUNtbiiiqW2O5hZd3G0IG1VefQeB84EGkb0+Fo5o3L7dWUA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848667;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=28V57HuXJoUnzA3ftvJZBHjWHk8/F2rCGXPgT+68AjU=;
-	b=g0qEaz5Hc3Dm7nBDv2DsUz1ZQfq5TljoenVEPMwRkKftfjovY7PL8OlRrR2skLNWyDtZ
-	 ZGrlb9C+oeKl4QRIQj2zI/WQv0SSZFhYhveP+XU91W293X6IzU1LQuXJfPo1HCG8KIN9u
-	 FnWoiwwoLIlWv16kI6m5w2zfT96B5135PkIXfki2t/josKdkRv/AHdFk1gfPvzCMxls3y
-	 c5kzc9ZVoGn+WhzL3remIONEyqWdq1caHzVUmz17faTPvkBmDEyvWfY/ew8pghXIsqJrN
-	 GWBjnChTI+586BOIbgHRCnqfls6f4PgXoUK70WUr/qlbQuYMiZpoxfWQzoHF7mRiGww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=semi.ac.cn;
-	spf=pass smtp.mailfrom=semi.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.21
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797848770;
+	b=uRIlOH0BnxZIPTFGo7zSPQpl//CzQ81QrhijiZprtfExOQAkYZC84LrVfmSPOgjnl0jW
+	 szCiy0I+3593eEQVhPDuRCEfuOqgeDZOemqeWJFFU3yuEIamB83jZ5PknGZZx4tLW8ZgO
+	 sO7tMVfqcSnnXidxyIdl4E5pHj+rECkseRQ1pawR3wxeet78QOZ9X8mKOt3x/YD9fRJ/Y
+	 6F9CagkJ6tpUYkIrCPyY8k1g5ldqNQm2+VnuHBS2HSNvRrHAsO09CSvTLfUE17PTkC3od
+	 kSdFv5ErddMsUoJjdC5RiwOgryFRyjOAvemh98XlaIHEHd/L9vkdaSrzd551uLTXw4g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848770;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=P9E7URYR/XBlywOIW3EolyYS/Nb2ckMa7fgL/9JNI30=;
+	b=4WveYV7NsubrmuKcXMrB2Qgs9g75eC+tR8CC09JhnuyBWqK6xyxYeTbwvSC/PwAd3C0/
+	 rrjLgKk/R8wfll1eMZ5RNcW7HnzZ+aAXA8pqTN8SkvSoJ+4gzhjoF/FeTEalInieR4pj2
+	 VrZS3S/V9FB6t24bjZ5VKy5YkMFnoTy2BEHHjrSAPUxECqGtg3HooXCg95VLA0YGabgn4
+	 SaeDAw15IYhherF3wRz54oHilHyeJcyIRs04RJAZNVlZMRiXmijRkGxxEy0XOuTRF2NQI
+	 SpfhhC2HeNcR1+kFOi8Exqr7HOVY3DEpHquWPP68G1ya0I395niz4tsXa1qwb2GqrIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bT/Ry0dV";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 757B2606A31A;
-	Mon, 21 Dec 2026 10:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 757B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
-Received: from localhost.localdomain (unknown [159.226.228.94])
-	by APP-01 (Coremail) with SMTP id qwCowABHDe1I_ihrgZB9AA--.53770S2;
-	Mon, 21 Dec 2026 18:24:14 +0800 (CST)
-From: Gaobin Huang <huanggaobin23@semi.ac.cn>
-To: linux-cxl@vger.kernel.org
-Cc: djbw@kernel.org,
-	dave@stgolabs.net,
-	jic23@kernel.org,
-	dave.jiang@intel.com,
-	alison.schofield@intel.com,
-	vishal@kernel.org,
-	iweiny@kernel.org,
-	ming.li@zohomail.com,
-	icheng@nvidia.com,
-	benjamin.cheatham@amd.com,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] cxl/pci: Prevent re-arming sanitize poll_dwork during teardown
-Date: Mon, 21 Dec 2026 18:24:05 +0800
-Message-Id: <20261221102405.89867-1-huanggaobin23@semi.ac.cn>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA2A5606A334
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:26:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA2A5606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bT/Ry0dV
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ef905a6745so779387f8f.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:26:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797848768; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nvCeJAPdnRD237avFluKBnl0L+ricf9c8GGtPoWd793Ev+TyMHqVObP8LCIkrNJNza
+         Y1ARVGpzDPNKU2zxXfmJILVqCFY0IWxFWiLIx7fiBexnGSxBX3iSsubSB84mvP2AkQwx
+         ITuTKA9S/D+mOXsGRsfydOqz3OQOqL533rJrMx3TQACKHcG52kzGujqzVNg/xwEiNJ4R
+         BSnKHdRI5iiYmaK1Sw29Yznk1oeIUg5Q2MZhH8L5uWn937qXjNtGv9y0w1OP+sC7xdTM
+         lv20/M3PHRPYEiq7SNqzXO+XHxht3W7hLAWkFz094U3OG1fx2+nf11+0GfASSWawSneu
+         QbPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=P9E7URYR/XBlywOIW3EolyYS/Nb2ckMa7fgL/9JNI30=;
+        fh=1bXdd/JUygfne9OuV+66SkbfXjNWCwDlHff5ntiq9sg=;
+        b=Gu21x8E2+zbgn7lj8QGCgAg+o5Aglr18Wc8fnUJDoxYSxs69RNn3WN3m1j6dRHeyMG
+         bQseyR45xe9YSWKfeZT/akvaUldJDOZDNu+tZBbitjdLUPsMv/qh1ESsxJIJbuMeZJdV
+         /XhS5Xs2KvSILaX+eO1l6VasTa9a8U5p5bW06BufWFniHAtICh92cBol2ojFGmgIlcAx
+         eaGeeLTIPoTdRRMUOE8W+k8NJ6fzshtfibQFF/cOntWZUU//ZS45xqoAra8AiRnNw1zI
+         cao1wK/yD5OU5+SquGEgmrqsyGRMA/JkABo/qpSqy9IkLAeUwbWto468JZqsJNY+Xp3h
+         lcNg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797848768; x=1798453568; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=P9E7URYR/XBlywOIW3EolyYS/Nb2ckMa7fgL/9JNI30=;
+        b=bT/Ry0dVnaKdS3CyQEdVts7Gov0R97REOyVh6u8qeodCCU7a8I7LWRzlJBH6VzMArd
+         Wu0Hf1R6XNFoIe2UQJOwa2taha+AE9TU7qyv5jxtTnvxq6K8Oao2ibPcIeUErABCnuI+
+         U/Mg33F7up6FG0QZifz2L6L56dlR5xBr+Sb4PwSEgnf9WVR7Yr7r5s8yhCpDOESPkqEG
+         +iS8DW/tWIVlXERu2C6erY4hNCwgr38shL3/T91Od7yW3Dxf51Pt4mwjqdVKfG07dXdV
+         ly16o3OKcEIvvp9aIJ8x8KDtE4P57aO/muxoq2dKcMdx8LCM67qo745maaDe5RKXMWYv
+         EGRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797848768; x=1798453568;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P9E7URYR/XBlywOIW3EolyYS/Nb2ckMa7fgL/9JNI30=;
+        b=wncbcFIijG2bMjQBaGyjrUIdQ7hT20QFUo7VrNH+qFY4NP8+B3Uj2b8iqoMN38J+uj
+         4ocL70ZnEPv3wo3QntJz9anp+u74TLlurgfY5d71tGBsn1ZyzMQBfm9MJzZ0E9wyJ8tl
+         D1qmW8446kFojOlRgWRmE1cmr62EtjxyPuWE6QXn95/YcIEP9tvah/TGesNnzArN7sou
+         GitknibXOLO4RpEohRvX83pF3nj+2M1/vHaapkV5M3CvHyP/eEnV5I/VSTIzPuKSBgpR
+         Pos6z9uIggjmrL3A2QimKdyVXRsyAexz3ieJ9b4jochBhhopG4rjOhthCJNPwqkzgKJM
+         Ka6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHk8IwoEbVUDeEo1m7ds3lvuZWMH7Y9mkqLWhnXQvT7GhvHFiLPQhS96dqRS9Wmip7ItQTUeOc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGE4SBRSs35vzqFI0AEtfbcWH8AEEPWPvU6dm6snZ2iOOnUVRhU
+	4EWhNmZFFKryFfyrVFDYw6wSKFCk4HvUUBdX3W85O9ukZV6NTQx57dJ6PaOebRuWnmBcAC7F2og
+	hUhNl7Wkl2eLCyofedZ6+bsyV8C4hHv9sUOelZHc=
+X-Gm-Gg: AZFdTZeBbF7twVHCKqc74xft/VwxuxsJ1aAs/Bm2ukHGhzJUHnfkMXxlIPt0D9phQrh
+	anaxiHlTuC5YqyXK0GwxSpOXLsjIjX/2iUXTOTYz0Exw8YfePBMH8ywh3wfeiT1ABiccXFb61KI
+	nx/xP8rzn182s65UTv+EzAW4pQ1T54R1KFdOCdHM9Rm7ldLCWySXxCKosUzWH+7ICBQBFnq4rzh
+	Qu4qLGcoqbNEKXGKBwhp3OEdVW0yWHEGzEA2gJQ0wUpLBT8JGMCjGVq4I5lKUB7dt4BGXkMozyk
+	vlPY3nAvFxjqnk4dGUTvKWTFmQQ/b4fk1FdqxuW/+KUX+8JdMhnhTiysH1w58dA+3gq3w/M5w43
+	xpaL8xRc0gG5uvo/H2yi+NXYasUdaFXlBcZ3mk7dq1xoD5DTIVEZKnIAJ4pIzfaTz9Vlhr6huF2
+	ugDNg1IZRvr6R5OPX4LPcOQ1tQIVQMOHmFcvHCSr8uy+BiuUMQxCxbJwwOhPTCF7dTMhC0Y8CcZ
+	e7wUjHPHD63Az4s49yIPl5dFZ4yawBQpCTq
+X-Received: by 2002:a05:6000:2285:b0:4ef:da21:c0fe with SMTP id
+ ffacd0b85a97d-4efda21ca4emr3271963f8f.13.1797848767709; Mon, 21 Dec 2026
+ 02:26:07 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,164 +106,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qwCowABHDe1I_ihrgZB9AA--.53770S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxKFWrXryUWr4rJw45WFWxJFb_yoW7ZF1rpF
-	WfuFWagr47JF9Fqr1jvFyxuF95Gas5Wayqyw1kX3W8Cw4kCr1UKry8Ga4rCFyagrWUGF1I
-	y3W8Zr909r1UJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
-	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15Mc
-	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
-	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r4DMx
-	AIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
-	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwI
-	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWx
-	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
-	C2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5VKuUUUUUU==
-X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiBwoIDGso9RUbTAAAs9
+References: <20261220064108.9457-1-wujianyue000@gmail.com>
+In-Reply-To: <20261220064108.9457-1-wujianyue000@gmail.com>
+From: Nhat Pham <nphamcs@gmail.com>
+Date: Mon, 21 Dec 2026 17:25:56 +0700
+X-Gm-Features: Aa3M54rTTUpQRDZC--ftzz_YbWsqWsRAxqcFve-FwwcSSp9PlChnPv-3SniuwC4
+Message-ID: <CAKEwX=PH5zL_xVdgUtBZx2N2bbNCvtMv+yhxy9xvtEm-4f9RVQ@mail.gmail.com>
+Subject: Re: [PATCH] mm/swap: skip swap areas without a block device for hibernation
+To: Jianyue Wu <wujianyue000@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Youngjun Park <youngjun.park@lge.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Pavel Machek <pavel@kernel.org>, linux-mm@kvack.org, linux-pm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Commit 5f2da1971446 ("cxl/pci: Fix sanitize notifier setup") moved
-cancel_delayed_work_sync(&mds->security.poll_dwork) into
-sanitize_teardown_notifier(), which is registered via
-devm_cxl_sanitize_setup_notifier() after devm_cxl_add_classdev() in
-cxl_pci_probe() (and after devm_cxl_add_memdev() in cxl_test).
+On Sun, Dec 20, 2026 at 1:41=E2=80=AFPM Jianyue Wu <wujianyue000@gmail.com>=
+ wrote:
+>
+> Attempting to hibernate a system with an active swapfile on a network
+> filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
+> dereference.
+>
+> Network-backed swapfiles have no underlying block device, so
+> claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
+> __find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
+> SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
+> kernel, automatic hibernation crashes in find_first_swap() and
+> SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
+> the NFS swapfile precedes a valid block swap device:
+>
+>   BUG: kernel NULL pointer dereference, address: 0000000000000034
+>   RIP: 0010:find_first_swap+0x64/0x80
+>
+>   BUG: kernel NULL pointer dereference, address: 0000000000000034
+>   RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
+>
+> Skip active swap areas with sis->bdev =3D=3D NULL in both lookup helpers.
+> Regular swapfiles on block-backed filesystems remain eligible because
+> their sis->bdev is non-NULL.
+>
+> Verified with an in-kernel loopback NFSv4 swapfile:
+> - NFS swapfile only: automatic test_resume returns -ENODEV without oops.
+> - NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
+>   /dev/vda, and automatic test_resume skips the NFS swapfile and complete=
+s
+>   snapshot write and restore on /dev/vda.
+>
+> Fixes: 21bd900572f3 ("mm: split swap_type_of")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
 
-Because devres actions run in LIFO order on driver unbind or PCI removal,
-sanitize_teardown_notifier() clears mds->security.sanitize_node and
-cancels poll_dwork *before* cxl_memdev_unregister() removes the
-security/sanitize sysfs attribute:
-
-  CPU0 (cxl_pci unbind)           CPU1 (security/sanitize write)
-  ---------------------           ------------------------------
-  sanitize_teardown_notifier()
-    mutex_lock(&cxl_mbox->mbox_mutex)
-    mds->security.sanitize_node = NULL
-    mutex_unlock(&cxl_mbox->mbox_mutex)
-    cancel_delayed_work_sync(&poll_dwork)
-                                  security_sanitize_store()
-                                    cxl_mem_sanitize()
-                                      __cxl_pci_mbox_send_cmd()
-                                        [mbox_mutex held]
-                                        schedule_delayed_work(&poll_dwork)
-  cxl_memdev_unregister()
-  devres frees mds and unmaps MMIO
-  ... 1*HZ later ...
-  __run_timers() -> delayed_work_timer_fn() -> cxl_mbox_sanitize_work()
-  *** KASAN slab-use-after-free + unmapped MMIO page fault Oops ***
-
-While cxl_pci_mbox_irq() already checks mds->security.sanitize_node under
-mbox_mutex before queueing poll_dwork, __cxl_pci_mbox_send_cmd() (and
-mock_sanitize() in cxl_test) does not, allowing a concurrent sanitize
-command to re-arm poll_dwork after teardown has already cancelled it, or
-before devm_cxl_sanitize_setup_notifier() completes during probe.
-
-Fix this by:
-
-- Rejecting CXL_MBOX_OP_SANITIZE with -ENXIO in __cxl_pci_mbox_send_cmd()
-  (under mbox_mutex, before ringing the doorbell) and in cxl_test's
-  mock_sanitize() when mds->security.sanitize_node is NULL.
-- Guarding poll_dwork self-rearming in cxl_mbox_sanitize_work() on
-  mds->security.sanitize_node.
-- Publishing mds->security.sanitize_node under mbox_mutex in
-  devm_cxl_sanitize_setup_notifier(), matching
-  sanitize_teardown_notifier().
-
-Fixes: 5f2da1971446 ("cxl/pci: Fix sanitize notifier setup")
-Cc: stable@vger.kernel.org
-Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
----
-Tooling note:
-Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
-assistant helped draft the initial analysis, patch, and changelog;
-I reviewed all code changes and verified the fix under KASAN+LOCKDEP
-in KVM.
-
- drivers/cxl/core/memdev.c    | 11 ++++++++---
- drivers/cxl/pci.c            |  6 +++++-
- tools/testing/cxl/test/mem.c |  9 ++++++---
- 3 files changed, 19 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/cxl/core/memdev.c b/drivers/cxl/core/memdev.c
-index 2b103ef..3a0d096 100644
---- a/drivers/cxl/core/memdev.c
-+++ b/drivers/cxl/core/memdev.c
-@@ -1316,7 +1316,8 @@ int devm_cxl_sanitize_setup_notifier(struct device *host,
- {
- 	struct cxl_dev_state *cxlds = cxlmd->cxlds;
- 	struct cxl_memdev_state *mds = to_cxl_memdev_state(cxlds);
--	struct kernfs_node *sec;
-+	struct cxl_mailbox *cxl_mbox = &cxlds->cxl_mbox;
-+	struct kernfs_node *sec, *state;
- 
- 	if (!test_bit(CXL_SEC_ENABLED_SANITIZE, mds->security.enabled_cmds))
- 		return 0;
-@@ -1328,11 +1329,15 @@ int devm_cxl_sanitize_setup_notifier(struct device *host,
- 	sec = sysfs_get_dirent(cxlmd->dev.kobj.sd, "security");
- 	if (!sec)
- 		return -ENOENT;
--	mds->security.sanitize_node = sysfs_get_dirent(sec, "state");
-+	state = sysfs_get_dirent(sec, "state");
- 	sysfs_put(sec);
--	if (!mds->security.sanitize_node)
-+	if (!state)
- 		return -ENOENT;
- 
-+	mutex_lock(&cxl_mbox->mbox_mutex);
-+	mds->security.sanitize_node = state;
-+	mutex_unlock(&cxl_mbox->mbox_mutex);
-+
- 	return devm_add_action_or_reset(host, sanitize_teardown_notifier, mds);
- }
- EXPORT_SYMBOL_NS_GPL(devm_cxl_sanitize_setup_notifier, "CXL");
-diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
-index f974bd6..a37ed34 100644
---- a/drivers/cxl/pci.c
-+++ b/drivers/cxl/pci.c
-@@ -165,7 +165,7 @@ static void cxl_mbox_sanitize_work(struct work_struct *work)
- 		mds->security.sanitize_active = false;
- 
- 		dev_dbg(cxlds->dev, "Sanitization operation ended\n");
--	} else {
-+	} else if (mds->security.sanitize_node) {
- 		int timeout = mds->security.poll_tmo_secs + 10;
- 
- 		mds->security.poll_tmo_secs = min(15 * 60, timeout);
-@@ -246,6 +246,10 @@ static int __cxl_pci_mbox_send_cmd(struct cxl_mailbox *cxl_mbox,
- 			return -EBUSY;
- 	}
- 
-+	if (mbox_cmd->opcode == CXL_MBOX_OP_SANITIZE &&
-+	    !mds->security.sanitize_node)
-+		return -ENXIO;
-+
- 	cmd_reg = FIELD_PREP(CXLDEV_MBOX_CMD_COMMAND_OPCODE_MASK,
- 			     mbox_cmd->opcode);
- 	if (mbox_cmd->size_in) {
-diff --git a/tools/testing/cxl/test/mem.c b/tools/testing/cxl/test/mem.c
-index c740372..829f31d 100644
---- a/tools/testing/cxl/test/mem.c
-+++ b/tools/testing/cxl/test/mem.c
-@@ -700,12 +700,15 @@ static int mock_sanitize(struct cxl_mockmem_data *mdata,
- 	}
- 
- 	mutex_lock(&cxl_mbox->mbox_mutex);
--	if (schedule_delayed_work(&mds->security.poll_dwork,
--				  msecs_to_jiffies(mdata->sanitize_timeout))) {
-+	if (!mds->security.sanitize_node) {
-+		rc = -ENXIO;
-+	} else if (schedule_delayed_work(&mds->security.poll_dwork,
-+					 msecs_to_jiffies(mdata->sanitize_timeout))) {
- 		mds->security.sanitize_active = true;
- 		dev_dbg(mds->cxlds.dev, "sanitize issued\n");
--	} else
-+	} else {
- 		rc = -EBUSY;
-+	}
- 	mutex_unlock(&cxl_mbox->mbox_mutex);
- 
- 	return rc;
-
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
