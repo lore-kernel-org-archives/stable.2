@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875143;
-	b=xPxtE80LDggevgoF+X/MszRcq4ldrA0fa20Nxo87uMlqyCI+S422+FhRpm4NUO7RDy3S
-	 pUwPvjH8aFG6yoe7V7+dHFGRDwDyL5CvhQ5bd65Up1YnnyvhqtCM1W4ynhAZsoTDTsrzA
-	 oo5fFLCl5g5T3jQi4NWUgF40uvWq9Sd4ey9Y38/L4OV+B4+jPIi7OYwLNzXpvxzD9gQza
-	 FHE7FoRP7kmv+sP1XkYSGMp54O1I8jwobZ3HLMvFaNzQzX9c4IJrvWeem+PVA4mTplyBr
-	 R4zR1Tk/iYJvKSnACgwJLalaKA0R+rcSGT64DInTYeRUUmhlYAMZd9gJ6OxVj+trCKA==
+	t=1797875149;
+	b=UD33llErL2CN+B4FzdkDL9qJZ4ocaoaSb3EYvLUzMeXzrNHP63uFt3DifvXcNRoDVsKN
+	 kLIwUc4I7Vwnr6musOwGqkkkLgMbnl2tubQ/pNECbJzyDUk1SLDxYArVtJ+tkI1zYTD3V
+	 LsvbKRyasWdDJObOVb8KDCMvomIcg9A70AH0ODhfQ28EaCR2QS7hePArnGNJGfQm7telc
+	 hpZfZsJM4FKaypgnqLrzJqdE0hB80scPkOHJ3oACYSP7/wLm+vLGh22N9JVTIzNa/vZSq
+	 LjjNjQO33EdiSug6HblPfvWR1rGFck5qIrVm6j5b9gQR3gG3iS+hUp+FiCLwg020umA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875149;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=zznYzddD03STWJm0x/4P3TU0DUggr0Q1Y3z35wWInSM=;
-	b=Zfzr0dBqYEpML09qfvioyuZ3DCU+DFQH5y05kVayZ+mKHKe4JHirCl10xr1GcpfxwjpG
-	 13uzRWMhyX8EUAFqo9JUOES2SJkl7TzEU1V5nAErmg2LsL3HOoh0hSaR+Hh5r4JTnaJ0R
-	 l9ZZkrXgqIwVAVuJ3KEib1P3RW4pRDh1SlQ8/DMOpF5fonjrdbwKXQpLwgCJyD4K4DKHL
-	 EvBlaMAy4hMozTnVL4fTs9NNbi2vLvV7KpoW0tHxSyhB84otEMno+siFXTj9PTHlCqEQZ
-	 K210lGkD3ir4XkX/Gga3KkIlogbHjy4ObzHuyrpPF447pxdMLl5+tJv5f387vSKsnlA==
+	bh=SgnjYnlXalaN/Odt3OtfsL6cIA7rH4UVNg8KvFGwx3s=;
+	b=aXeFIpIwdcOTcTumf/sFDhvzcbV/kun/qix6u4INor4mAIjTaIoff4Qu9+YLPG1uuEXT
+	 kpCJueNu+wXcqZSbuS7hmLYOQ5uzUT7wLIxIqNuT70868l8tB3/DV/HXQJbKLFdi3XJTp
+	 jNp8coPjH7GahnyvGlbjLZS5Bl+t+nx2kr5GAVGSaNyBgc3YcdyFqfPZBDvqsIApGojkI
+	 QpjOdC/MHcg2gD0ozuIZSu+zG9v1AXd6OQOrR9IYZEayxV0Km54Cnf9DvMNaJwX5yRVEL
+	 QV3Z1xp2tRkfx1kcoLfrbkKfOxbyG69wMemcCGOKToQDG63k4S8W5AgQn9XRrRzYYaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaCyQDn6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRL9CAEy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1ABA608A206;
-	Mon, 21 Dec 2026 17:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E545C608A217;
+	Mon, 21 Dec 2026 17:45:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaCyQDn6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EB1E1F000DA;
-	Mon, 21 Dec 2026 17:45:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRL9CAEy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2E81F000DA;
+	Mon, 21 Dec 2026 17:45:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875142;
-	bh=zznYzddD03STWJm0x/4P3TU0DUggr0Q1Y3z35wWInSM=;
+	s=k20260515; t=1797875148;
+	bh=SgnjYnlXalaN/Odt3OtfsL6cIA7rH4UVNg8KvFGwx3s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZaCyQDn6LX4KliPm99+bwnXHP6FLx81DBhbl/dpcnk3liKb4ibjwsq1xhyvV9SuTh
-	 9k5UUAz2q9mk5uPMzMC7GPQfBI4s2m9DW1uldps8+frVse3dHgR2UBsW4snqMD0ev4
-	 kb2aq3byLvDD12D2Uhpn9V3LarkzFn/wykL7EBrPDc8WTWcyPSo1nOyNUdznVnhjHG
-	 giZOscVBAo0u2w74Xosg77GjCpxe6TTkrqP237S9+nbX187CNs3MHIFOLsuKIKU5PW
-	 AMAcJT/I08Di7esoafK9NkIBJUbELgcStOgW8u87QO6NKovUJrg7Fs+WdDhAp1iT/N
-	 v4mLDLmWiedzA==
+	b=kRL9CAEybc/tDkjOkljh8GqCHpUtCoi8lTHixw5EmeohoIktgAij3+xHcAnHNudBW
+	 vC9FMrUoE8DJ5Z4vF/zSDfTlut21chvZOPlzxX5NYv92GS0QIFH0j+T16fcd3OSmrc
+	 YWdfm/O68O5bsP3ffJkSN1qJvfPV5h7kEBcnewYlWSqxuy7ZxKgjWpdjuKonZ9skJH
+	 JdUJnySFSUdx/c9SD28kZ5gLZwCunzvnlpqprYD0BlUZl7fvKBWs9HBAXriHe0ONPe
+	 1NGIPI+Q5P1Wd9fgnZN8bGmuR1ReRQchovpZwe7zA/lxaC7HK8G3YJL/K2qxgpos15
+	 E6XRJQUVNT4Jg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chunfa Zhang <zcf1810@163.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Li RongQing <lirongqing@baidu.com>,
+	Joerg Roedel <joerg.roedel@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-spi@vger.kernel.org,
+	joro@8bytes.org,
+	will@kernel.org,
+	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] spi: fix zero-length scatterlist entries for vmalloc buffers
-Date: Mon, 21 Dec 2026 12:06:20 -0500
-Message-ID: <20261221171316.1184659-1065-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] iommu/amd: Fix leak of data->entry in irq_remapping_alloc() error path
+Date: Mon, 21 Dec 2026 12:06:23 -0500
+Message-ID: <20261221171316.1184659-1068-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,345 +71,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chunfa Zhang <zcf1810@163.com>
+From: Li RongQing <lirongqing@baidu.com>
 
-[ Upstream commit daa9bdb942a6d90f6560f94f4a4804c66430b1dc ]
+[ Upstream commit 108657f24706d2209c5ecc5bae933fab3975481e ]
 
-spi_map_buf_attrs() sizes the sg table with
+In irq_remapping_alloc() each per-IRQ iteration allocates two objects:
+the amd_ir_data (chip_data) and its data->entry (union irte / struct
+irte_ga). The out_free_data error path only freed chip_data via
+kfree(irq_data->chip_data), leaking data->entry for every already
+initialized IRQ.
 
-	DIV_ROUND_UP(len + offset_in_page(buf), desc_len)
+Free data->entry alongside data on the error path.
 
-but fills the entries with
-
-	min(desc_len, min(len, PAGE_SIZE - offset_in_page(buf)))
-
-Those two expressions only agree when a page boundary coincides with a
-chunk boundary.  On 64K pages with a controller whose max_seg_size is
-smaller than PAGE_SIZE, a buffer that is not page aligned produces a
-table that is one or more entries too large, and the trailing entries are
-filled with length 0.
-
-dma_map_sgtable() maps every entry up to sgt->orig_nents, so such an
-entry reaches dma_direct_map_sg() -> dma_direct_map_page(size = 0).
-dma_capable() computes end = addr + size - 1, i.e. addr - 1 for a zero
-sized mapping, which is false for any buffer above the device DMA mask,
-and swiotlb_map() then calls swiotlb_tbl_map_single(size = 0) ->
-swiotlb_do_find_slots(), where
-
-	BUG_ON(!nslots);
-
-fires because nr_slots(0) is 0.  On 4K pages desc_len always equals
-PAGE_SIZE and the page boundary absorbs the offset, which is why this has
-only been observed after switching to 64K pages.
-
-Fix the entry count to match the way the loop consumes the buffer.
-
-Signed-off-by: Chunfa Zhang <zcf1810@163.com>
-Link: https://patch.msgid.link/179334613930.227576.16591083055909656623@163.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
+Signed-off-by: Joerg Roedel <joerg.roedel@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `daa9bdb942a6` to the checked-out `v7.3.6` tree.** Its SPI
-mapper contains the faulty scatterlist count, and the patch applies
-without modification. The change prevents a reported kernel `BUG()` by
-making the allocation agree with the loop that fills it. The corrected
-count passed independent arithmetic tests. Hardware validation of the
-fix remains unverified.
+**Backport `108657f24706d` to the checked-out v7.3.6 tree.** If a multi-
+vector PCI MSI allocation fails after the AMD IOMMU driver has
+initialized one or more vectors, v7.3.6 leaks one heap allocation per
+completed vector. The patch restores the same freeing order the driver
+already uses on normal teardown. It applies cleanly, and the patched
+cleanup loop passed 64 mock cases. [Local allocation and error
+path](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3862) · [Normal
+teardown](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3914)
 
-## Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `spi` is the subsystem and `fix` is the action. The
-stated intent is to eliminate zero-length scatterlist entries when
-mapping vmalloc buffers. |
-| 1.2 Tags | `Signed-off-by: Chunfa Zhang <zcf1810@163.com>` and
-`Signed-off-by: Mark Brown <broonie@kernel.org>`. The `Link` trailer
-points to the [v2 submission](https://patch.msgid.link/179334613930.2275
-76.16591083055909656623@163.com). These are the complete trailers. |
-| 1.3 Body | The author describes a crash observed after switching to 64
-KiB pages. The allocator counts the initial page offset as transfer
-data, while the fill loop consumes only actual bytes and restarts
-segmentation at each page boundary. An overcount can therefore send a
-zero-length entry to DMA mapping. The body identifies the SWIOTLB
-assertion but gives no kernel release or stack trace. |
-| 1.4 Hidden fix | This is an explicit correctness fix. Its scope also
-includes the `CONFIG_HIGHMEM` kmap case because that case shares the
-vmalloc counting branch. |
-
-## Phase 2 — Diff and correctness
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One hunk in `drivers/spi/spi.c`, 18 insertions and 2
-deletions, all in `spi_map_buf_attrs()`. |
-| 2.2 Before and after | The old code rounds up `(len + offset) /
-desc_len` once. The replacement counts the bytes in the first page, the
-chunks needed for each subsequent full page, and the chunks in the final
-partial page. This models the existing fill loop, which stops at either
-the segment limit or the page boundary. [Local count and fill
-loop](/home/sasha/linux-cve/drivers/spi/spi.c:1342) |
-| 2.3 Mechanism | This is a scatterlist sizing error on the normal DMA
-preparation path. An overcount can leave entries after all bytes have
-been consumed. Independent arithmetic tests also found undercounts when
-the segment size does not divide the page size. In that case the local
-loop can exhaust its entry count with bytes left over. |
-| 2.4 Quality | The fix changes only the count for page-backed buffers.
-The revised calculation matched the fill loop in 113,712 exhaustive
-reduced-page cases, 384 comparisons using 4 KiB and 64 KiB pages, and
-30,000 compiled C comparisons. The C checks included zero lengths and
-used the count and fill expressions extracted from the candidate. |
+| 1.1 Subject | `iommu/amd` · `Fix` · release `data->entry` when
+`irq_remapping_alloc()` unwinds a partial allocation. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Li RongQing
+<lirongqing@baidu.com>` and `Signed-off-by: Joerg Roedel
+<joerg.roedel@amd.com>`. |
+| 1.3 Body | The author identifies two allocations per vector and only
+one free during unwind. The stated symptom is leaked kernel memory. The
+message gives no affected version, field report, stack trace, or test
+result. |
+| 1.4 Hidden fix | The subject and body explicitly identify the
+ownership bug. |
 
-## Phase 3 — Git history
+### Phase 2 — Diff and ownership
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and introduction | `65598c13fd66` introduced the offset
-formula in v4.3, when `desc_len` equalled `PAGE_SIZE`. `df88e91bbfd1`
-first allowed a smaller device segment size in v4.6 while retaining that
-formula. `ce99319a182f` supplied the present page-aware fill calculation
-in v4.17. All three are ancestors of local `HEAD`. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. Blame, the
-historical diffs, and release-tag ancestry establish the sequence above
-independently. |
-| 3.3 Related history | Recent local changes address partial-map
-rollback, DMA-device bookkeeping, and KUnit coverage. They leave the
-count intact. The candidate was submitted as a standalone patch. |
-| 3.4 Author | A path-limited author search found this candidate as
-Chunfa Zhang’s only `drivers/spi/` commit in the inspected
-`origin/master` history. Mark Brown is the listed SPI maintainer and
-signed the commit. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:25838) |
-| 3.5 Prerequisites | The patch uses existing local variables and
-arithmetic helpers. The complete local `spi_map_buf_attrs()` body
-matches the candidate’s parent. No prerequisite backport was identified.
-|
+| 2.1 Inventory | One file, `drivers/iommu/amd/iommu.c`, one hunk in
+`irq_remapping_alloc()`, five lines added and two removed. |
+| 2.2 Before and after | The old loop frees only `irq_data->chip_data`.
+The patch checks that `irq_data` and `chip_data` exist, retrieves the
+wrapper, frees `data->entry`, then frees the wrapper. |
+| 2.3 Mechanism | `data->entry` is separately allocated for both
+supported entry formats. `free_irte()` clears the hardware-table slot
+and flushes the change. It does not release the heap object. [Entry
+allocations](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3870) ·
+[Table-slot release](/home/sasha/linux-
+cve/drivers/iommu/amd/iommu.c:3550) |
+| 2.4 Correctness | The loop starts at `i - 1`, so it visits only
+completed iterations. If the current entry allocation fails, the
+existing branch has already freed its wrapper. The patch therefore
+releases each completed pair once, in the order used by
+`irq_remapping_free()`. [Failure branch and unwind](/home/sasha/linux-
+cve/drivers/iommu/amd/iommu.c:3879) |
 
-## Phase 4 — Mailing-list evidence
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 4.1 Revisions and review | `b4 dig` matched v2 by patch ID. It found
-v1 on October 21 and v2 on October 30, 2026. The additional v1 posting
-was a sign-off spelling resend. Brown objected to v1 returning success
-for a wholly zero-length transfer because callers and KUnit rely on an
-error. V2 dropped that early return. It was the latest revision found.
-[Maintainer review](https://lore.kernel.org/r/179304133837.199157.673055
-0891265304113.b4-review@b4) · [v2 submission](https://patch.msgid.link/1
-79334613930.227576.16591083055909656623@163.com) |
-| 4.2 Recipients | `b4 dig -w` identified Chunfa Zhang, Mark Brown,
-`linux-spi@vger.kernel.org`, and `linux-kernel@vger.kernel.org`. Brown
-reviewed v1 and acknowledged applying v2 to his SPI tree. [Maintainer re
-ply](https://lore.kernel.org/r/179357789840.1716893.13299052372879866631
-.b4-ty@b4) |
-| 4.3 Bug report and testing | The v2 submission says a reporter hit the
-`BUG()` on an arm64 board running 6.1.158 with 64 KiB pages. The author
-reported 20,000 randomized comparisons against the fill loop and
-explicitly said the fix had not been boot-tested on hardware. The number
-of affected systems is unknown. [Author’s test notes](https://patch.msgi
-d.link/179334613930.227576.16591083055909656623@163.com) |
-| 4.4 Series | The maintainer identified the patch as `[1/1]`. The
-review change concerned zero-length error handling. The sizing change
-carried forward from v1. |
-| 4.5 Stable discussion | Searches of the stable archive by exact
-subject and by `spi_map_buf_attrs` plus `nslots` returned no matches.
-Neither retrieved review thread contained a stable nomination or an
-objection to backporting. |
+| 3.1 Origin | Blame dates the wrapper-only cleanup to `7c71d306c97b`.
+The **leak** began with `77bdab46f04f`, “iommu/amd: Add support for
+multiple IRTE formats.” Its diff introduced the separate allocation and
+added the matching free only to normal teardown. Ancestry checks place
+its first mainline release at v4.9 and confirm it is in this checkout. |
+| 3.2 Fixes tag | There is no `Fixes:` trailer to follow. The origin
+above was verified independently from blame and the introducing diff. |
+| 3.3 Related history | The last 20 local file changes include
+`3ba149029a43`, concerning IRQ-domain selection, and `80a4e3ad8dab`,
+concerning interrupt-handler checks. Neither supplies part of this
+cleanup. The original submission was a single patch. |
+| 3.4 Author | Li RongQing previously contributed `843e14998966` and
+`1e0c8d6b6952` to this driver. The local maintainer entry lists Joerg
+Roedel as AMD IOMMU maintainer. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:1182) |
+| 3.5 Prerequisites | The function-name history found `9873ae6e944d`, an
+IOMMU lookup change. The candidate needs only the local `data` variable,
+its existing `entry` field, and `kfree()`. The exact patch passes the
+local application check. |
 
-## Phase 5 — Call paths and impact surface
+### Phase 4 — Mailing-list research
 
 | Step | Record: |
 |---|---|
-| 5.1 Function | `spi_map_buf_attrs()` is the sole modified function. |
-| 5.2 Callers | `__spi_map_msg()` calls it for TX and RX buffers on
-transfers accepted by the controller’s `can_dma()` callback. The other
-direct caller is `spi_map_buf()`, used by the SPI-memory DMA helper.
-[Message mapping](/home/sasha/linux-cve/drivers/spi/spi.c:1449) · [SPI-
-memory mapping](/home/sasha/linux-cve/drivers/spi/spi-mem.c:39) |
-| 5.3 Callees | The mapper allocates the table with `sg_alloc_table()`,
-resolves each page with `vmalloc_to_page()` or `kmap_to_page()`, fills
-entries with `sg_set_page()`, and calls `dma_map_sgtable()`. The DMA
-layer passes `sgt->orig_nents` to the backend. [SPI
-mapper](/home/sasha/linux-cve/drivers/spi/spi.c:1352) · [DMA
-mapping](/home/sasha/linux-cve/kernel/dma/mapping.c:331) |
-| 5.4 Reachability | The synchronous transfer path and SPI worker both
-reach the message pump, which invokes `spi_map_msg()`. Userspace
-`spidev` operations can reach the pump, but `spidev` allocates its
-transfer buffers with `kmalloc()`. That trace establishes ordinary SPI
-I/O reachability only. An unprivileged trigger for the affected buffer
-branch was not verified. [Message pump](/home/sasha/linux-
-cve/drivers/spi/spi.c:1990) · [spidev buffers](/home/sasha/linux-
-cve/drivers/spi/spidev.c:589) |
-| 5.5 Similar patterns | A search under `drivers/spi/` found the faulty
-offset-plus-length expression only in this mapper. TX, RX, and the SPI-
-memory wrapper share the correction. |
+| 4.1 Submission | `b4 dig` matched the exact patch ID. It found one
+revision, posted September 22, 2026. Roedel replied “Applied, thanks.”
+The two-message thread contains no objection, requested revision, test
+report, or stable nomination. [Original patch](https://lore.kernel.org/r
+/20260922090035.1724-1-lirongqing@baidu.com/) · [Maintainer
+reply](https://lore.kernel.org/r/arURoy4S2KIfvEhg@8bytes.org/) |
+| 4.2 Recipients | `b4 dig -w` listed Li RongQing, Joerg Roedel, Suravee
+Suthikulpanit, Vasant Hegde, Will Deacon, Robin Murphy,
+`iommu@lists.linux.dev`, and `linux-kernel@vger.kernel.org`. Roedel’s
+reply establishes maintainer acceptance. |
+| 4.3 Bug report | The commit and submission contain no `Reported-by:`
+or bug-report link. Field incidence and affected-user count are
+unverified. |
+| 4.4 Series | `b4 dig -a` returned only the standalone v1. No companion
+patch was identified. |
+| 4.5 Stable discussion | The stable inbox returned no results for the
+allocator name and `leak` in the subject. A broader query failed, so the
+search establishes no further stable-specific discussion. [Stable inbox
+query](https://lore.kernel.org/stable/?q=s%3Airq_remapping_alloc+AND+s%3
+Aleak&x=A) |
 
-## Phase 6 — Local applicability
+### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The old count and page-limited fill loop are both
-present. [Local source](/home/sasha/linux-cve/drivers/spi/spi.c:1344) |
-| 6.2 Apply check | `git apply --check --index --verbose` succeeded. The
-sole hunk matched with a nine-line offset and required no edits. |
-| 6.3 Other fixes | Local history includes fixes for element size,
-integer types, and zero-length dummy transfers. None corrects this
-count. Comparing the function with the candidate parent also ruled out
-an equivalent local fix. |
+| 5.1 Modified function | `irq_remapping_alloc()` is the only modified
+function. |
+| 5.2 Callers | `amd_ir_domain_ops.alloc` points to it. AMD
+initialization registers those operations when interrupt remapping is
+enabled. The IRQ-domain core invokes the callback through
+`domain->ops->alloc`. [AMD domain registration](/home/sasha/linux-
+cve/drivers/iommu/amd/iommu.c:4216) · [IRQ-domain
+dispatch](/home/sasha/linux-cve/kernel/irq/irqdomain.c:1619) |
+| 5.3 Callees | The allocator reserves parent IRQs and table slots,
+allocates the two per-vector objects, and prepares the entry. On
+failure, `irq_domain_free_irqs_common()` resets the IRQ data and frees
+parent IRQs. That reset clears `chip_data`, so it cannot recover the
+lost entry. [Common teardown](/home/sasha/linux-
+cve/kernel/irq/irqdomain.c:1570) · [IRQ-data reset](/home/sasha/linux-
+cve/kernel/irq/irqdomain.c:1312) |
+| 5.4 Reachability | A PCI driver can request multiple MSI vectors
+through `pci_alloc_irq_vectors_affinity()`. The MSI core passes
+`desc->nvec_used` into IRQ-domain allocation and forwards the count to
+the AMD parent, which advertises multi-vector PCI MSI support. This
+verifies device-setup reachability. Direct unprivileged reachability is
+unverified. [PCI entry point](/home/sasha/linux-
+cve/drivers/pci/msi/api.c:252) · [Vector-count
+handoff](/home/sasha/linux-cve/kernel/irq/msi.c:1336) · [Parent
+allocation](/home/sasha/linux-cve/kernel/irq/msi.c:713) · [AMD domain
+flags](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:4208) |
+| 5.5 Similar pattern | The sibling `irq_remapping_free()` checks both
+pointers and explicitly frees the entry before its wrapper. It provides
+a direct ownership reference for the fix. [Normal
+teardown](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3914) |
 
-## Phase 7 — Subsystem context
+### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**. This is shared SPI core code used by
-DMA-capable controllers. Exposure depends on the transfer buffer and DMA
-device. |
-| 7.2 Activity | The latest 20 local `drivers/spi/` commits include DMA
-setup and mapping-error fixes in OMAP and Meson drivers. The core file
-also has recent DMA error-handling work. |
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile agrees. The checked-out unwind still
+contains only `kfree(irq_data->chip_data)`.
+[Makefile](/home/sasha/linux-cve/Makefile:2) · [Local
+unwind](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3893) |
+| 6.2 Application | `git apply --check --verbose` accepted the exact
+upstream diff at line 3893, with a 32-line offset. No backport edits are
+required. |
+| 6.3 Equivalent fix | Inspection of the allocator, `free_irte()`, and
+common IRQ teardown confirms the entry has no later free on this path.
+The scoped local history search found no equivalent repair. |
 
-## Phase 8 — Impact and risk
+### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Exposed systems use SPI DMA with a vmalloc or
-qualifying highmem kmap buffer and a device segment limit smaller than
-the page. The workspace’s current `.config` disables SPI. That
-configuration cannot exercise the path, but the checked-out tree
-supports affected configurations. |
-| 8.2 Conditions | The mismatch depends on the page offset, length, and
-segment limit. It is deterministic. The 64 KiB observation is credible,
-but page size alone does not determine exposure. The local DMA helper
-accepts a device-specific segment limit and defaults to 64 KiB.
-Frequency and unprivileged reachability remain unverified. [DMA segment
-limit](/home/sasha/linux-cve/include/linux/dma-mapping.h:667) |
-| 8.3 Severity | **CRITICAL when the assertion fires.** The local
-direct-mapping backend passes each entry’s length to
-`dma_direct_map_phys()`. If an empty entry takes the bounce path and the
-resulting allocation size is zero, this tree reaches `BUG_ON(!nslots)`
-in `swiotlb_search_pool_area()`. These are the local function names
-corresponding to the reporter’s stack description. [Direct DMA
-mapping](/home/sasha/linux-cve/kernel/dma/direct.c:608) · [SWIOTLB
-sizing](/home/sasha/linux-cve/kernel/dma/swiotlb.c:1586) ·
-[Assertion](/home/sasha/linux-cve/kernel/dma/swiotlb.c:1174) |
-| 8.4 Trade-off | **High benefit for exposed systems, low regression
-risk.** The change prevents malformed DMA tables and a reported crash.
-Its scope is one calculation, its arithmetic was independently checked,
-and v2 addresses the maintainer’s error-handling concern. The main
-residual uncertainty is hardware validation. |
+| 7.1 Criticality | **IMPORTANT.** AMD-Vi interrupt remapping is a
+platform-specific part of PCI interrupt setup. Its scope is narrower
+than the generic IRQ core. |
+| 7.2 Activity | The latest 20 local `drivers/iommu/amd/` commits
+include interrupt handling, ACPI parsing, and device-table fixes. Blame
+and the introducing diff independently establish the age of this
+particular bug. |
 
-## Phase 9 — Synthesis
+### Phase 8 — Impact and risk
 
-**9.1 Record:** The case for backporting rests on the reported hardware
-failure, the matching local defect and assertion, the tested correction,
-maintainer review, and a clean apply. The limits are the configuration-
-specific exposure, unknown incidence, and lack of a verified post-fix
-hardware run.
+| Step | Record: |
+|---|---|
+| 8.1 Population | x86-64 systems using the AMD IOMMU driver with
+`CONFIG_IRQ_REMAP` and AMD interrupt remapping active. [AMD
+Kconfig](/home/sasha/linux-cve/drivers/iommu/amd/Kconfig:3) · [IRQ
+remapping Kconfig](/home/sasha/linux-cve/drivers/iommu/Kconfig:201) ·
+[Runtime gate](/home/sasha/linux-cve/drivers/iommu/amd/init.c:2012) |
+| 8.2 Trigger | At least one iteration must succeed before a later
+iteration fails its IRQ-configuration check or either allocation. The
+local guard accepts `nr_irqs > 1` only for `X86_IRQ_ALLOC_TYPE_PCI_MSI`.
+A single-vector failure therefore leaks zero earlier entries. Production
+frequency is unverified. [Request guard](/home/sasha/linux-
+cve/drivers/iommu/amd/iommu.c:3803) · [Loop failure
+branches](/home/sasha/linux-cve/drivers/iommu/amd/iommu.c:3862) |
+| 8.3 Severity | **LOW per failed request.** The loss is one small
+kernel allocation per completed vector and accumulates across qualifying
+failures. There is no verified crash, system OOM, corruption, or
+security impact. |
+| 8.4 Trade-off | **Modest benefit, very low regression risk.** The
+patch eliminates definite resource loss on partial failure. Its only new
+free matches the allocation and the established teardown order. |
 
-**9.2 Record:** The candidate meets the requested stable criteria.
-[Local stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10)
+### Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for backporting is the demonstrated leak in
+the target, verified device-setup path, matching normal teardown, clean
+application, and passing cleanup-loop test. The limits are its narrow
+trigger, small loss per vector, and lack of hardware or field
+measurements.
+
+**9.2 Record:** The six criteria evaluate as follows. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The count models the existing
-loop page by page. Both the author’s tests and independent comparisons
-passed. |
-| Fixes a real user-affecting bug | PASS | Reported arm64 board failure
-and independently verified local counting error. |
-| Important issue | PASS | A malformed DMA entry can reach a kernel
-`BUG()`. |
-| Small and contained | PASS | One function, one hunk, 18 additions and
-2 deletions. |
-| No new feature or API | PASS | Internal arithmetic change. |
-| Applies to the local tree | PASS | Index-aware dry run succeeded
-without adjustment. |
+| Obviously correct and tested | PASS | Ownership matches normal
+teardown. The exact patched loop passed 64 mock cases covering zero
+through seven completed vectors and the null guards. |
+| Real bug affecting users | PASS | Failed multi-vector device setup
+loses allocated kernel memory in this tree. |
+| Important enough for stable | PASS | Repeated partial failures
+accumulate unrecoverable kernel allocations. The verified impact is
+resource loss. |
+| Small and contained | PASS | One error-path hunk, +5/−2, in one
+function. |
+| No new feature or API | PASS | The diff changes only cleanup of
+existing driver-private allocations. |
+| Applies to this tree | PASS | The unmodified upstream diff passes `git
+apply --check` on v7.3.6. |
 
-**9.3 Record:** No exception category is needed. This qualifies as a
-runtime crash fix.
+**9.3 Record:** No exception category is needed. This qualifies as an
+ordinary resource-leak fix.
 
-**9.4 Record:** Backport the reviewed v2 commit unchanged to `v7.3.6`.
+**9.4 Record:** The local ownership bug and low-risk correction justify
+backporting to v7.3.6.
 
-## Verification
+### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, `HEAD`, Makefile version, and `git
-describe`. Scoped subject searches located the upstream object on
-`origin/master`. Read its full message and trailers. |
-| 2 | Read the patch, `--numstat`, and the local fill loop. Compared old
-and revised counts against loop consumption. All 113,712 reduced-page
-cases and 384 page-size checks passed for the revision. Compiled the
-extracted C expressions with undefined-behavior instrumentation and
-passed 30,000 further comparisons across 4, 16, and 64 KiB pages. |
-| 3 | Ran bounded line blame, inspected the introducing and intermediate
-diffs, checked ancestry against release tags and `HEAD`, and searched
-file and author history. Verified the count’s origin, the introduction
-of sub-page segment limits, the later fill-loop fix, and the SPI
-maintainer entry. |
-| 4 | Ran `b4 dig` in patch-ID, revision, recipient, and mbox modes.
-Read both review threads and the v1 resend. Direct web fetches failed,
-and one `lei` query timed out. `b4` and its archive client recovered the
-messages. Two scoped stable-archive searches returned the archive’s no-
-match response. |
-| 5 | With semcode unavailable, searched the source for direct callers,
-wrapper callers, sibling expressions, and `spidev` buffer allocation.
-Read the SPI pump, scatterlist allocator, DMA dispatch, direct mapper,
-and SWIOTLB allocation path. |
-| 6 | Compared the full local mapper with the candidate parent, searched
-local history for equivalent fixes, and ran the index-aware apply check.
-The function bodies matched, the patch applied, and the tracked worktree
-had no changes. |
-| 7 | Read `MAINTAINERS` and the latest 20 path-limited subsystem
-commits to verify ownership and activity. |
-| 8 | Checked `.config`, DMA segment defaults, bounce-buffer size and
-alignment handling, and the zero-slot assertion. **Unverified:** post-
-fix hardware behavior, incidence, and an unprivileged trigger. Kernel
-KUnit tests were inspected but not run. |
-| 9 | Compared the verified results with the checked-out stable rules.
-The technical decision requires neither a stable nomination nor an
-assumption about deployment prevalence. |
+- **Phase 1:** Matched the supplied subject, body, and trailers against
+  `git show` for `108657f24706d`. Confirmed the commit is an ancestor of
+  the Torvalds `origin/master` ref.
+- **Phase 2:** Inspected the upstream patch and numstat, then read the
+  local allocation loop, error exits, table-slot release, and normal
+  destructor. This established the allocation count, ownership, free
+  order, and scope.
+- **Phase 3:** Ran line-limited `git blame`, inspected the introducing
+  diff, and checked ancestry against v4.8, v4.9-rc1, v4.9, and local
+  `HEAD`. Ran path-limited file, function-name, and author history
+  searches and checked `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read both
+  archived messages. Direct web fetches failed, but b4 recovered the
+  thread. An initial b4 library search failed to initialize and was
+  retried. The direct stable-inbox subject query succeeded with zero
+  matches. A broader stable query returned HTTP 404.
+- **Phase 5:** Semcode was unavailable. Source searches and function-
+  body inspection traced PCI MSI setup, vector-count propagation, IRQ-
+  domain dispatch, AMD registration, and IRQ-data reset. Compared the
+  adjacent AMD teardown.
+- **Phase 6:** Checked the repository root, `HEAD`, release tag,
+  Makefile, local file status, scoped history, and verbose patch dry
+  run. Initial sandbox launches failed because `/tmp` had exhausted its
+  inodes. The checkout checks succeeded on retry. The reviewed driver
+  file had no local diff.
+- **Phase 7:** Read the AMD IOMMU maintainer entry and the latest 20
+  path-limited subsystem commits.
+- **Phase 8:** Checked both Kconfig definitions, the runtime
+  registration guard, the multi-vector type restriction, both IRTE
+  formats, and each loop failure branch. Production frequency,
+  unprivileged triggering, and downstream failures remain unverified.
+- **Phase 9:** Read the checkout’s stable rules. Confirmed the local
+  preimage of the cleanup loop matched upstream, then compiled and
+  exercised the exact replacement loop with mock IRQ records and tracked
+  frees. All 64 cases passed. This was an isolated cleanup test. A full
+  kernel build and hardware fault-injection test were not performed.
 
 **YES**
 
- drivers/spi/spi.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ drivers/iommu/amd/iommu.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
-index 17bf07182358f..bd4d7cdd0634b 100644
---- a/drivers/spi/spi.c
-+++ b/drivers/spi/spi.c
-@@ -1340,8 +1340,24 @@ static int spi_map_buf_attrs(struct spi_controller *ctlr, struct device *dev,
- 	int i, ret;
- 
- 	if (vmalloced_buf || kmap_buf) {
--		desc_len = min_t(unsigned long, max_seg_size, PAGE_SIZE);
--		sgs = DIV_ROUND_UP(len + offset_in_page(buf), desc_len);
-+		size_t off = offset_in_page(buf);
-+		size_t first = min_t(size_t, len, PAGE_SIZE - off);
-+		size_t rest;
-+
-+		desc_len = min_t(size_t, max_seg_size, PAGE_SIZE);
-+		/*
-+		 * The buffer is first split at page boundaries, then every
-+		 * piece is split into desc_len chunks.  Sizing the table with
-+		 * DIV_ROUND_UP(len + off, desc_len) does not model that and
-+		 * leaves zero-length entries whenever a page boundary does
-+		 * not coincide with a chunk boundary (which trips
-+		 * BUG_ON(!nslots) in swiotlb on 64K pages).
-+		 */
-+		sgs = DIV_ROUND_UP(first, desc_len);
-+		rest = len - first;
-+		sgs += (rest / PAGE_SIZE) * DIV_ROUND_UP(PAGE_SIZE, desc_len);
-+		if (rest % PAGE_SIZE)
-+			sgs += DIV_ROUND_UP(rest % PAGE_SIZE, desc_len);
- 	} else if (virt_addr_valid(buf)) {
- 		desc_len = min_t(size_t, max_seg_size, ctlr->max_dma_len);
- 		sgs = DIV_ROUND_UP(len, desc_len);
+diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+index b19496f8c1b0f..e0fe635bf7c3b 100644
+--- a/drivers/iommu/amd/iommu.c
++++ b/drivers/iommu/amd/iommu.c
+@@ -3893,8 +3893,11 @@ static int irq_remapping_alloc(struct irq_domain *domain, unsigned int virq,
+ out_free_data:
+ 	for (i--; i >= 0; i--) {
+ 		irq_data = irq_domain_get_irq_data(domain, virq + i);
+-		if (irq_data)
+-			kfree(irq_data->chip_data);
++		if (irq_data && irq_data->chip_data) {
++			data = irq_data->chip_data;
++			kfree(data->entry);
++			kfree(data);
++		}
+ 	}
+ 	for (i = 0; i < nr_irqs; i++)
+ 		free_irte(iommu, devid, index + i);
 -- 
 2.53.0
 
