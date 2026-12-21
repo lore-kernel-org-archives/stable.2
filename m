@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873456;
-	b=z5R0YBqv5X2MybGX1pwHon+DYVMuydZ+J4bD31Fd2mOsY88z/116/jG6cFlt81s8MY9/
-	 XMNbkOezsKLk9wmOmAT6FBYc8vGLt2uQXLYMDWLSB+KH6Wrjxb5Y44BGJOaMqPsyXck05
-	 LsrMKNpVAuibWXjzcuJWMzt7cQ/LWcnDDEHl/CKOkOYj5W917+D5RJoW0veC0+VA6jZ8d
-	 5JqeID7e2d3BNZNVQhaxoCD8/PUez6GZXL5exvpyIPDUhxseNsXYkZuP3DWoI+6w3j0og
-	 eJJZQ5xk/6mronIMlTKwAmfHXLJOjd+uMvL/XZ3zmiNESylWtlcs2lB2N2B4Ri99JGw==
+	t=1797873463;
+	b=AtHdBd9jCRCqC5lEuCO/YyjkXMb3yI5hSoBzrRqSzX/5GTz3Na7XzRUuUb5Qfnr+Rgxy
+	 Kr+44dQ7kxqcbLLB/S+FNImm3exNAlhtJPXl6axqnc99/W6TROGHfBUzdAupPnmwzSSxP
+	 CzA0q/uaOGo+M8hucExM4EOC/xpZFpOOCyLiH49xAWtL2ntCWY3e/WCnMJDOewYdCxQiD
+	 r2NdS9+aBQ5NQ24RTfc8vq4EPwvGB56r+g+J2t5gnTGhTDhkz6KeDyGHUMahnwCtYNR3K
+	 y286b3TMsLNfZ8tq1P4VjjaT1N2Js81Pk2XVG1a+/+KTsUcagsXpODDm0q7zrThZt3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873463;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Sp3Z0uNIsUvLfQso8hrc6hYiHIagS3d/cOB1u1AZLJg=;
-	b=eEOba+iXM/Hqt0qNo5NZ3BiC98GZ+GCfUudvsDQT0DKyNLpZzYJ3q5IKIlzMFJpo/+6o
-	 s7BE+aLw6LpeFeloD5nX7nWpwnR77hoLPm6grMsg6p9W7u/OcF6CKL8/Upb8NJZAUk/E9
-	 BbXHy7DrlEtZUTosFpZpq6RIC/JVqbAGk4K7JYhED2JDYQMYNleiR15SbW9lpPNkJyoSd
-	 ylg3ZQKdqhxxfI0y9DDGqs0tQ/jax1tin6nRi/EjFSK/Zy8dG/Icw5+7SX7zTVjdJg0oU
-	 Ko5I6ryCxEVcTaI7qmPpSwCd+wIUG4GNa17RPqwWy/fqNjv9Axk9iliL36+aVYO2R6A==
+	bh=O4D8c1gc0TxmWenBWwn7+uVf1r02acv3iSz9GEUtopA=;
+	b=B0jLtpbLvbzENGHnfPxL07exawGQ6r5L6YWeLKxPVjuHL7i6XO38apMa34J+lWe8Uq6/
+	 db3KOS3NSgsk8buDtyguMQCOsPhNKqrqWvOBNlMc1JQnKCnlbfr2JTwvqjc+iqv5ysc6p
+	 CWXoVFCuZXMK3vm6FqvfMq0DGUkAOLpRR9E8nCf4ugK1fYYVKkKf7S8eTWVFFUm3IoUM3
+	 De2rgOOgpKTzo05HukhtHw7Gi5zAAAu5ew2zEPIJE4ZlLyfdQQxcU582EqFZ4B50YnR4c
+	 PXZNSkbK/VlBjao+locq51ygC/BHtSmPqIMSZdM5vhnBpMSxl2eWzRG+XprfLbiX/Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahybCVPW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPYAFNv2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1391A606F9EF;
-	Mon, 21 Dec 2026 17:17:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0886606F9EF;
+	Mon, 21 Dec 2026 17:17:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahybCVPW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6EE1F00AC4;
-	Mon, 21 Dec 2026 17:17:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPYAFNv2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF8D1F000DE;
+	Mon, 21 Dec 2026 17:17:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873455;
-	bh=Sp3Z0uNIsUvLfQso8hrc6hYiHIagS3d/cOB1u1AZLJg=;
+	s=k20260515; t=1797873462;
+	bh=O4D8c1gc0TxmWenBWwn7+uVf1r02acv3iSz9GEUtopA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ahybCVPWwzHqITnFIVAE/lHds5ZaPEFDpNp805YPeSR3kxhBYXVYm6+GHynr1OElQ
-	 U7Hofwkw48xlfqhj0xkyf6OiJbVUBPIub0fUF27BWamSP21Grp6kbyQYzJucYgi3fo
-	 dSCJIcXynuJyvlYfAPFGCm21rBpYnPna/WENgG8QBFTVEq3GyZ3UD+CrgG3B7jNQ0m
-	 1esXk0PYXF3jRxJGjHcYRKqRr6GDTGg+/l/cH6mOugQ+r8MUllNNCzW2WBLBw1mj+4
-	 t0zeoEMUSTOPuAA4UZrfxgxU19hYbuLlbrL2RyxlTMOByle5+cQE1n6LNazc7ZNw8D
-	 uWVnRdQPv0utA==
+	b=MPYAFNv27PSB2sy7lOOBtmZxRaRrguTdoSD/GmmPubK/MAviVkEFldtTKNr1/L/dG
+	 kULjogp3GPqUPIXCrwY4r8rZLaX86S6y3nuHG7/ZY6nQhnN2Hv3olDoRysqcKw05km
+	 OJtsIpc7EQZ26yJxk26zhIA+ksCqzDEq07Kv/VbZsVmoGVlddPxYOTGVkJPZtWRWYZ
+	 FMKJs++I4X9P0GDlR5acCxVjwe4E1Q/4ZvHK2vc8NafaibWTo7/r6o7vPtVoeb/OD9
+	 dZ2aeFNnMs7Wcty99nFBdO7uaFbIEujotaAv9YfNXdC+iiqMzyb3aHakr6MmMcvQkS
+	 u//Aijlf0uBWQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michael Ellerman <mpe@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
+Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	paul.walmsley@sifive.com,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	linux-riscv@lists.infradead.org,
+	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] riscv: defconfig: Disable COMPAT_BRK
-Date: Mon, 21 Dec 2026 11:50:53 -0500
-Message-ID: <20261221171316.1184659-138-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] PCI: Add ACS quirk for Pericom PI7C9X2G304 switches [12d8:b304]
+Date: Mon, 21 Dec 2026 11:50:57 -0500
+Message-ID: <20261221171316.1184659-142-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,340 +71,301 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michael Ellerman <mpe@kernel.org>
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-[ Upstream commit 0d0c6a49d80669176f721403916df0b1e32afeef ]
+[ Upstream commit 7bff67d3d686be285b31b8b3d2b3739a5d4402b4 ]
 
-COMPAT_BRK defaults to y, which disables brk (heap) randomisation by
-default (ie. randomize_va_space=1 by default) for compatibility with
-"ancient" binaries, in particular libc5 based binaries.
+According to the existing quirk the Pericom E5 errata for ACS P2P applies
+to PI7C9X2G404, PI7C9X2G304 and PI7C9X2G303 models.
 
-libc5 predates RISC-V, so there can't be any libc5 binaries for RISC-V.
+The Arduino Ventuno Q board has a PI7C9X2G304 switch (verified from chip
+markings) with a product-id of 0xb304. Add 12d8:b304 to the existing list
+of quirks for this erratum.
 
-COMPAT_BRK was introduced in 2008, commit 32a932332c8b
-("brk randomization: introduce CONFIG_COMPAT_BRK"). But even then the
-only non-libc5 binaries mentioned as being broken were ~5 year old
-versions of emacs (see commit c1d171a00294 ("x86: randomize brk")).
-
-Distro kernels for riscv64 also disable it, including Debian, Fedora,
-openSUSE and Ubuntu. So even if there were riscv binaries out there
-that rely on it, no mainstream distro would support them.
-
-Most other architectures already disable COMPAT_BRK in their primary
-defconfigs, including arm64, x86_64, powerpc, s390, loongarch and
-sparc64, as do the riscv nommu defconfigs. It is also disabled in
-kernel/configs/hardening.config.
-
-So disable COMPAT_BRK in the riscv defconfig so that brk is randomised
-by default, matching distro and other arch configs.
-
-Signed-off-by: Michael Ellerman <mpe@kernel.org>
-Link: https://patch.msgid.link/20261029-compat-brk-v1-1-5b2cf86eb453@kernel.org
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
+Link: https://patch.msgid.link/20260820082041.13470-1-johannes.goede@oss.qualcomm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0d0c6a49d806` to the checked-out Linux v7.3.6 tree.** Its
-RISC-V defconfig builds a kernel that skips independent `brk` heap
-randomization during ordinary ELF execution. The patch corrects that
-default with one line. I generated the local RV64 and RV32
-configurations before and after applying it. In both, `COMPAT_BRK` was
-the only symbol that changed. An existing RV64 `.config` with
-`COMPAT_BRK=y` retained that choice under `olddefconfig`.
+**Backport `7bff67d3d686` to the checked-out v7.3.6 tree.** This tree
+already has the workaround for Pericom erratum E5, but its PCI fixup
+table misses `12d8:b304`. Arduino identifies the switch on the Ventuno Q
+as a PI7C9X2G304EV, and the chip manufacturer lists `12d8:b304` as its
+default PCI ID. The four-line patch applies cleanly. I compiled the
+patched PCI object and verified that both the enable and resume entries
+point to the existing workaround. [Local quirk table](/home/sasha/linux-
+cve/drivers/pci/quirks.c:6301) · [Arduino board diagram](https://docs.ar
+duino.cc/static/f1df6fa7ce6f84bf6db015137f9597e2/ABX00181-block-
+diagram.pdf) · [Diodes datasheet,
+§6.1.4](https://www.diodes.com/datasheet/download/PI7C9X2G304EV.pdf)
+
+## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `riscv: defconfig`. Action `Disable`. The
-  stated intent is to enable heap randomization by default on RISC-V.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Michael
-  Ellerman <mpe@kernel.org>`, `Link:
-  https://patch.msgid.link/20261029-compat-
-  brk-v1-1-5b2cf86eb453@kernel.org`, and `Signed-off-by: Paul Walmsley
-  <pjw@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Original
-  submission](https://patch.msgid.link/20261029-compat-
-  brk-v1-1-5b2cf86eb453@kernel.org)
-- **1.3 Record:** The author identifies an inherited compatibility
-  setting intended for old binaries that expect the heap immediately
-  after the executable’s data. The observable symptom is a boot default
-  of `randomize_va_space=1`, which skips the additional heap
-  randomization provided by level `2`. The message cites the 2008 origin
-  and historical Emacs behavior. It gives no affected stable release,
-  RISC-V crash, or incident report.
-- **1.4 Record:** The security purpose is explicit. The RISC-V
-  maintainer subsequently described the compatibility setting as
-  inappropriate for this architecture’s defconfig. [Maintainer’s pull
-  request](https://lore-kernel.gnuweeb.org/linux-
-  riscv/1a74c335-ead7-bf62-b35b-d2afd06599ca@kernel.org/)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | A path-limited history search located the upstream
+commit. `git show` confirmed the subsystem is PCI, the action is “Add,”
+and the requested change extends the ACS quirk to one switch ID. |
+| 1.2 Tags | `Signed-off-by` Hans de Goede
+`<johannes.goede@oss.qualcomm.com>` and Bjorn Helgaas
+`<bhelgaas@google.com>`. `Reviewed-by` Loic Poulain
+`<loic.poulain@oss.qualcomm.com>` and Manivannan Sadhasivam
+`<mani@kernel.org>`. One `Link` points to the August submission. The
+commit has no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
+`Cc` trailer. [Commit’s Link trailer](https://patch.msgid.link/202608200
+82041.13470-1-johannes.goede@oss.qualcomm.com) |
+| 1.3 Body | Hans identified the Ventuno Q switch from its chip markings
+and reported device ID `0xb304`. The body identifies the missing match
+and names the applicable erratum. It gives no affected kernel version,
+crash trace, or board-specific I/O failure. |
+| 1.4 Hidden fix | The subject describes an addition, but the functional
+defect is a missed hardware match. The local E5 comment explicitly names
+the PI7C9X2G304. [E5 description](/home/sasha/linux-
+cve/drivers/pci/quirks.c:6260) |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `arch/riscv/configs/defconfig` is the only file
-  changed, with **1 insertion and 0 deletions**. No function is
-  modified. [Local defconfig at the insertion point](/home/sasha/linux-
-  cve/arch/riscv/configs/defconfig:54)
-- **2.2 Record:** Before the patch, omitting the symbol accepts
-  Kconfig’s `default y`. The new line, `# CONFIG_COMPAT_BRK is not set`,
-  explicitly selects `n`. That changes the compiled initial value of
-  `randomize_va_space` from `1` to `2`. [Kconfig
-  definition](/home/sasha/linux-cve/mm/Kconfig:342) · [Sysctl
-  initializer](/home/sasha/linux-cve/mm/memory.c:121)
-- **2.3 Record:** This is a security configuration defect. With process
-  randomization enabled, the ELF loader applies the independent heap
-  offset only when the sampled sysctl value exceeds `1`. Level `1` still
-  provides other address randomization. [ELF loader](/home/sasha/linux-
-  cve/fs/binfmt_elf.c:1332) · [Sysctl semantics](/home/sasha/linux-
-  cve/Documentation/admin-guide/sysctl/kernel.rst:1208)
-- **2.4 Record:** The edit is minimal, but the compatibility choice has
-  a second effect. Disabling the option also allows the loader to move
-  the heap of a static PIE without an interpreter to `ELF_ET_DYN_BASE`,
-  and `brk(2)` then uses `start_brk` as its lower bound. Lowering the
-  sysctl alone would therefore only partially reproduce the old
-  behavior. An explicit `CONFIG_COMPAT_BRK=y` build retains it. [Static
-  PIE handling](/home/sasha/linux-cve/fs/binfmt_elf.c:1314) · [`brk(2)`
-  lower bound](/home/sasha/linux-cve/mm/mmap.c:132)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --numstat --patch` found one hunk in
+`drivers/pci/quirks.c`, four insertions and zero deletions. It adds two
+file-scope registrations. No function body changes. |
+| 2.2 Before and after | Previously, neither the enable nor the resume
+table matched `12d8:b304` for this callback. The hunk registers
+`pci_fixup_pericom_acs_store_forward()` for both passes, following the
+adjacent `0x2304` and `0xb404` entries. |
+| 2.3 Mechanism | In cut-through mode, with ACS P2P Request Redirect
+enabled and upstream/downstream bandwidth imbalanced, E5 can leave
+packets queued instead of delivering them upstream. The existing
+callback selects store-and-forward mode through the switch’s upstream
+port. [Original quirk submission](https://lore.kernel.org/linux-
+pci/20210910025823.196508-1-nathan@nathanrossi.com/) |
+| 2.4 Quality | The match specifies both vendor and device. The callback
+checks for a downstream port, ACS capability, enabled Request Redirect,
+and an upstream bridge. It reads register `0x74` and sets bit 0 only if
+clear, preserving the other bits. This bounds the behavioral change to
+the intended hardware and configuration. [Callback](/home/sasha/linux-
+cve/drivers/pci/quirks.c:6270) |
 
-### Phase 3 — History
+### Phase 3 — Git history
 
-- **3.1 Record:** The missing override has no line to blame. `git blame`
-  attributes its neighboring lines to unrelated commits `ba6cfef057e1`
-  and `82b461680651`. `32a932332c8b` introduced the generic default in
-  v2.6.25. The RISC-V defconfig dates to `fbe934d69eb7` in v4.15. The
-  architecture selected the generic top-down layout that supplies its
-  current heap randomizer in `54c95a11cc1b`, first present in v5.4. This
-  distinguishes the age of the config omission from the age of the
-  applicable mechanism.
-- **3.2 Record:** There is no `Fixes` target. I checked both historical
-  references in the body. `32a932332c8b` deliberately preserved old
-  binary compatibility. `c1d171a00294` documents the old Emacs
-  assumption on x86. Both are ancestors of local `HEAD`.
-- **3.3 Record:** Recent file history includes GPIO enablement
-  (`020e209272be`), UltraRISC enablement (`3fb29495b486`), and config
-  reordering (`125c62df09a3`). None supplies a prerequisite. The
-  submission was a standalone patch.
-- **3.4 Record:** The author-filtered `arch/riscv` history returned this
-  change at the candidate revision and no earlier matching commit at
-  local `HEAD`. Local `MAINTAINERS` lists Ellerman as a PowerPC reviewer
-  and Walmsley as a RISC-V maintainer. [PowerPC
-  entry](/home/sasha/linux-cve/MAINTAINERS:15018) · [RISC-V
-  entry](/home/sasha/linux-cve/MAINTAINERS:23495)
-- **3.5 Record:** The Kconfig symbol, sysctl, ELF handling, and RISC-V
-  randomization support are present locally. The candidate parent and
-  local `HEAD` have the identical defconfig blob, `04ae305d5511`. No
-  prerequisite or backport adjustment is needed.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame -L 6259,6320` traced the callback, E5
+description, and original three IDs to `acd61ffb2f167`. Ancestry checks
+place it outside v5.15 and inside v5.16-rc1 and local `HEAD`. The
+original table covered `0x2304` and omitted `0xb304`. This dates the
+coverage gap, not the hardware defect. |
+| 3.2 Introducing commit | There is no `Fixes` target. I inspected
+`acd61ffb2f167` directly. It records poor downstream performance and
+dropped device-generated data or interrupts, and carries Alex
+Williamson’s `Tested-by` for the original workaround. |
+| 3.3 Related history | The file history and blame identify
+`5907a90551e9f` for `0xb404` and `062fb7f816439` for `0x2608`. Both are
+ancestors of local `HEAD` and use the same paired registrations. The
+`0xb404` commit also records a network card failing under load. |
+| 3.4 Author | A path-limited author search found earlier PCI work by
+Hans, including the RocketRAID DMA-alias quirk `1903be8222b7c`. The
+upstream PCI author search covering June through October found only this
+candidate. `MAINTAINERS` identifies its committer, Bjorn Helgaas, as PCI
+maintainer. [PCI maintainership](/home/sasha/linux-
+cve/MAINTAINERS:21116) |
+| 3.5 Prerequisites | The callback, vendor constant, and both
+registration macros exist locally. The commit references no prerequisite
+patch. The local compile and object inspection in Phase 6 verify that it
+stands alone. |
 
-### Phase 4 — Mailing list and external evidence
+### Phase 4 — Mailing lists and hardware evidence
 
-- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
-  revision search found only v1, posted October 29. The two-message
-  thread contains Walmsley’s November 4 acceptance for mainline. It
-  contains no objection, requested revision, or stable nomination.
-  [Submission](https://patch.msgid.link/20261029-compat-
-  brk-v1-1-5b2cf86eb453@kernel.org) · [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/11/04/1009)
-- **4.2 Record:** `b4 dig -w` identified Paul Walmsley, Palmer Dabbelt,
-  Albert Ou, Alexandre Ghiti, `linux-riscv`, and `linux-kernel` among
-  the recipients. Walmsley replied. Receipt alone establishes no review
-  by the others. [Thread](https://lists.openwall.net/linux-
-  kernel/2026/11/04/1009)
-- **4.3 Record:** The `Link` points to the patch. The thread and
-  targeted archive search yielded no separate RISC-V bug report,
-  reproducer, or affected-user count. Distribution evidence supports the
-  compatibility argument: Fedora and openSUSE’s RISC-V configs
-  explicitly disable the option, as does Ubuntu’s packaged RISC-V
-  `.config`. Debian’s common config disables it and its RISC-V fragment
-  has no override. [Fedora config](https://src.fedoraproject.org/rpms/ke
-  rnel/raw/rawhide/f/kernel-riscv64-fedora.config) · [openSUSE
-  config](https://raw.githubusercontent.com/openSUSE/kernel-
-  source/master/config/riscv64/default) · [Ubuntu package
-  inspected](https://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux-
-  riscv/linux-headers-7.3.0-11-generic_7.3.0-11.12.1_riscv64.deb) ·
-  [Debian common config](https://salsa.debian.org/kernel-
-  team/linux/-/raw/debian/latest/debian/config/config) · [Debian RISC-V
-  fragment](https://salsa.debian.org/kernel-
-  team/linux/-/raw/debian/latest/debian/config/riscv64/config)
-- **4.4 Record:** The mbox contains one patch and one reply. The later
-  maintainer pull request identifies the defconfig correction
-  independently and reports RISC-V defconfig build sizes for the
-  combined changes. [Pull request](https://lore-
-  kernel.gnuweeb.org/linux-
-  riscv/1a74c335-ead7-bf62-b35b-d2afd06599ca@kernel.org/)
-- **4.5 Record:** Stable-list searches for the subject and for RISC-V
-  heap randomisation returned no matches. This finding is limited to
-  those queries.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig -c` found the August 20
+submission. `b4 dig -a` found the June 18 original. I retrieved both
+threads and compared their `git patch-id --stable` results with the
+commit. All three matched `8a34a7ea5284`. Hans called August a resend.
+The threads contain no NAK, requested code change, or reviewer stable
+nomination. [June original](https://lore.kernel.org/linux-
+pci/20260618193030.69528-1-johannes.goede@oss.qualcomm.com/) · [August
+resend](https://lore.kernel.org/linux-
+pci/20260820082041.13470-1-johannes.goede@oss.qualcomm.com/) |
+| 4.2 Review | `b4 dig -w` and the message headers confirmed that Bjorn,
+Loic, Manivannan, and `linux-pci` received the patch. Loic checked the
+schematics and documentation. Manivannan also reviewed it. Bjorn
+acknowledged applying it upstream. [Loic’s hardware
+confirmation](https://lore.kernel.org/linux-
+pci/CAFEp6-2va6uTntquAaWjzVEeedAEbL0Dz43o5e-p526ZBU1sGQ@mail.gmail.com/)
+|
+| 4.3 Bug evidence | The Ventuno Q archive search returned the two
+submission threads, with no separate board failure report. Historical
+Bugzilla 177471 concerns `0x2404`. On that hardware, Alex observed NIC
+timeouts and delayed DHCP before the workaround, then normal operation
+on both ports afterward. The original author explicitly identified the
+304 as covered by the erratum but unvalidated in that test. The number
+of affected Ventuno Q users is unknown. [Bugzilla
+record](https://bugzilla.kernel.org/rest/bug/177471) · [Hardware test
+report](https://lore.kernel.org/linux-
+pci/20210909115618.53a4da68.alex.williamson@redhat.com/) |
+| 4.4 Series | Both submissions were standalone patches. The August
+resend carried forward the two reviews. Arduino’s block diagram
+identifies U34 as the PI7C9X2G304EV, and the Diodes datasheet
+independently confirms its PCI ID. [Board diagram](https://docs.arduino.
+cc/static/f1df6fa7ce6f84bf6db015137f9597e2/ABX00181-block-diagram.pdf) ·
+[Chip
+datasheet](https://www.diodes.com/datasheet/download/PI7C9X2G304EV.pdf)
+|
+| 4.5 Stable discussion | An exact `lei` stable-list subject search for
+`PI7C9X2G304` or `b304` returned no matches. A broader Pericom search
+found sibling-ID patches. I found no candidate-specific stable objection
+or nomination. |
 
-### Phase 5 — Code semantics
+Direct web requests to lore and Bugzilla hit access controls, and some
+`b4` requests returned HTTP 503. `b4` mbox retrieval, `lei`, and
+Bugzilla’s REST endpoint supplied the records above. The web fetcher
+also exceeded its size limit on the full Arduino schematic. I verified
+the part number against Arduino’s block diagram.
 
-- **5.1 Record:** No function is added or edited. The relevant consumers
-  are `load_elf_binary()` and the `brk` syscall implementation.
-- **5.2 Record:** `execve()` and `execveat()` enter
-  `do_execveat_common()`. The path continues through `bprm_execve()`,
-  `exec_binprm()`, and `search_binary_handler()` to the ELF handler’s
-  `load_binary` callback. This is normal process execution. [Exec
-  dispatch](/home/sasha/linux-cve/fs/exec.c:1763) · [ELF
-  callback](/home/sasha/linux-cve/fs/binfmt_elf.c:98)
-- **5.3 Record:** `load_elf_binary()` samples `randomize_va_space`,
-  checks the process personality, and calls `arch_randomize_brk()` when
-  the randomization conditions hold. The RISC-V MMU configuration
-  selects the generic implementation, which calls `randomize_page()`.
-  [Loader policy](/home/sasha/linux-cve/fs/binfmt_elf.c:1020) · [RISC-V
-  selection](/home/sasha/linux-cve/arch/riscv/Kconfig:86) · [Heap
-  randomizer](/home/sasha/linux-cve/mm/util.c:390)
-- **5.4 Record:** An unprivileged user reaches this path by executing an
-  ordinary ELF program. The decision is made at exec time. An
-  administrator can already enable independent heap randomization on the
-  existing kernel by setting `kernel.randomize_va_space=2`. [ELF heap
-  setup](/home/sasha/linux-cve/fs/binfmt_elf.c:1330) · [Sysctl
-  registration](/home/sasha/linux-cve/mm/memory.c:128)
-- **5.5 Record:** I verified the explicit `n` setting in the local
-  arm64, x86-64, PowerPC, s390, LoongArch, and SPARC64 configs named by
-  the author, all three RISC-V NOMMU configs, and the generic hardening
-  fragment. The MMU-enabled RISC-V configs are the relevant runtime
-  comparison. [Hardening fragment](/home/sasha/linux-
-  cve/kernel/configs/hardening.config:103)
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The only callback referenced by the diff is
+`pci_fixup_pericom_acs_store_forward()`. The change adds two ways for
+the PCI dispatcher to select it. |
+| 5.2 Callers | On enable, `do_pci_enable_device()` invokes the enable
+fixup pass. On resume, `pci_pm_default_resume()` and
+`pci_legacy_resume()` invoke the resume pass. `pci_fixup_device()`
+selects the table, and `pci_do_fixups()` checks vendor and device before
+calling the hook. [Enable](/home/sasha/linux-cve/drivers/pci/pci.c:2059)
+· [Default resume](/home/sasha/linux-cve/drivers/pci/pci-driver.c:606) ·
+[Legacy resume](/home/sasha/linux-cve/drivers/pci/pci-driver.c:724) ·
+[Dispatcher](/home/sasha/linux-cve/drivers/pci/quirks.c:159) |
+| 5.3 Callees | The helper uses `pci_pcie_type()`,
+`pci_read_config_word()`, `pci_upstream_bridge()`, `pci_info()`, and
+`pci_write_config_word()`. Its sole hardware write selects the
+forwarding mode. [Helper body](/home/sasha/linux-
+cve/drivers/pci/quirks.c:6270) |
+| 5.4 Reachability | The normal probe path runs from
+`pcie_portdrv_probe()` through `pcie_port_device_register()`,
+`pci_enable_device()`, and `pci_enable_device_flags()` to the enable
+fixup. System and runtime resume also reach the dispatcher. The explicit
+sysfs enable path requires `CAP_SYS_ADMIN` and an unbound device. [Port
+probe](/home/sasha/linux-cve/drivers/pci/pcie/portdrv.c:685) · [Enable
+path](/home/sasha/linux-cve/drivers/pci/pci.c:2118) · [Sysfs permission
+check](/home/sasha/linux-cve/drivers/pci/pci-sysfs.c:322) |
+| 5.5 Similar patterns | The local table registers enable and resume for
+`0x2404`, `0x2304`, `0x2303`, `0xb404`, and `0x2608`. Every pair uses
+this same callback. [Sibling registrations](/home/sasha/linux-
+cve/drivers/pci/quirks.c:6301) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile independently identifies 7.3.6. Both
-  freshly generated local RISC-V configs had `CONFIG_COMPAT_BRK=y`
-  before the patch. [Version](/home/sasha/linux-cve/Makefile:2)
-- **6.2 Record:** `git apply --check --verbose` passed against the
-  checkout. I then applied the patch to an isolated copy of the local
-  sources and regenerated both configs. `scripts/diffconfig` reported
-  exactly `COMPAT_BRK y -> n` for each. The RV32 target inherits the
-  edited defconfig. [RV32 build rule](/home/sasha/linux-
-  cve/arch/riscv/Makefile:195)
-- **6.3 Record:** Path-limited history searches found no equivalent
-  override. The generated pre-patch configs independently establish that
-  the weaker default remains effective in this tree.
+| Step | Record: |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned **v7.3.6** at
+`1a0388846138`. The Makefile and generated kernel release agreed.
+Searching local PCI code and `pci_ids.h` confirmed the Pericom vendor ID
+is `0x12d8` and found no `0xb304` match. |
+| 6.2 Apply and build | `git apply --check --index --verbose` succeeded
+at a 47-line offset with no conflict. I applied the exact diff to a
+temporary copy of the `HEAD` file and compiled `quirks.o` against the
+checkout’s x86-64 configuration with `CONFIG_PCI_QUIRKS=y`. `objdump`
+found one `12d8:b304` entry in each fixup section. Both relocations
+resolved to the callback address reported by `nm`. A temporary `/tmp`
+space failure cleared on retry. The final source diff against `HEAD` was
+empty. |
+| 6.3 Equivalent fix | The path-limited Pericom history search found the
+original quirk and the two sibling-ID extensions. Inspection of the
+actual dispatch table confirmed that none covers `0xb304`. No backport
+adjustment is needed. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** by the requested scope classification.
-  The edit is architecture-specific, although its effect reaches
-  ordinary ELF processes on kernels built from that configuration.
-- **7.2 Record:** The last 20 local `arch/riscv` changes show active
-  maintenance across BPF, device trees, KVM, MM, and architecture fixes.
-  The history in phase 3 establishes that this particular config default
-  is longstanding.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, hardware-specific.** PCI core
+dispatches the quirk, but the new entry selects one vendor/device pair.
+`drivers/pci/Makefile` builds `quirks.o` under `CONFIG_PCI_QUIRKS`,
+which defaults on. [Kconfig](/home/sasha/linux-
+cve/drivers/pci/Kconfig:62) · [Makefile](/home/sasha/linux-
+cve/drivers/pci/Makefile:22) |
+| 7.2 Activity | The latest 20 local `drivers/pci/` commits include
+power-control, endpoint, sysfs, and quirk fixes. The file history shows
+recent fixes elsewhere in `quirks.c`, while blame dates this callback
+body to the original implementation. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The beneficiaries are users of MMU-enabled RISC-V
-  kernels freshly configured from the affected defconfig or its RV32
-  derivative. Regenerating an existing RV64 configuration with
-  `olddefconfig` preserved its explicit `y`.
-- **8.2 Record:** The trigger is an ordinary ELF exec with address
-  randomization permitted and the boot default in effect. It requires
-  neither elevated privilege nor unusual timing. A sysctl override or
-  the `ADDR_NO_RANDOMIZE` personality can change the outcome.
-- **8.3 Record:** **MEDIUM severity** for a verified gap in exploit
-  mitigation. The local loader skips the independent heap offset on each
-  qualifying exec at level `1`. The evidence does not establish a
-  particular exploited vulnerability, crash, or data loss.
-- **8.4 Record:** **Meaningful benefit and low regression risk.** The
-  patch enables an existing protection for fresh default builds. The
-  specific compatibility risk is software that assumes the old heap
-  layout. Distribution configurations provide evidence that the stronger
-  setting is usable on RISC-V. The source checks and `olddefconfig` test
-  establish how to retain the old behavior where required.
-
-### Phase 9 — Synthesis
-
-- **9.1 Record:** In favor are the demonstrated missing mitigation, the
-  maintainer’s identification of the default as erroneous, existing
-  RISC-V distribution practice, and a clean one-symbol change. Weighing
-  against it are the observable layout change and the narrower benefit
-  for systems that already set level `2` or carry their own config.
-  Compatibility with every private RISC-V binary and the number of
-  exposed deployments remain unverified.
-- **9.2 Record:** Assessment against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9):
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Both local config-generation
-  tests produced exactly the intended change. Runtime behavior was
-  traced in source. |
-  | Real issue affecting users | PASS | The stock defconfig selects a
-  level that skips independent heap randomization on normal exec. |
-  | Important issue | PASS | The omission weakens an existing userspace
-  security mitigation across qualifying processes. |
-  | Small and contained | PASS | One line in one architecture defconfig.
-  |
-  | No new feature or API | PASS | The loader mechanism, Kconfig option,
-  and sysctl already exist locally. |
-  | Applies to this tree | PASS | Identical preimage, clean apply check,
-  and successful configuration generation. |
-
-- **9.3 Record:** No device-ID, quirk, device-tree, build-failure, or
-  documentation exception applies. The justification is the security
-  configuration defect itself.
-- **9.4 Record:** The verified loss of independent heap randomization in
-  fresh default builds outweighs the limited compatibility risk on this
-  tree.
-
-### Verification
-
-| Phase | Actions and results |
+| Step | Record: |
 |---|---|
-| 1 | Located the upstream object with a path-limited subject search.
-Read its full message and trailers with `git show`. Both matched the
-supplied candidate. |
-| 2 | Checked the numstat and full hunk. Read `mm/Kconfig`,
-`mm/memory.c`, `fs/binfmt_elf.c`, `mm/mmap.c`, and the sysctl
-documentation to verify both the advertised default and the additional
-compatibility effects. |
-| 3 | Blamed the insertion neighbors and Kconfig definition. Inspected
-the original defconfig, both cited 2008 commits, and the RISC-V top-
-down-layout commit. Used release ancestry checks, file history, symbol-
-history searches, author-filtered logs, and `MAINTAINERS` to establish
-provenance and prerequisites. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both mbox messages and
-the maintainer pull request. Direct lore HTML requests failed, but
-lore’s mbox interface returned the thread and completed the targeted
-searches. Checked distribution sources and extracted Ubuntu’s packaged
-`.config` after direct source lookups were inconclusive. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace exec dispatch, the ELF callback, randomization helpers, `brk(2)`,
-and sibling config settings. |
-| 6 | Compared `git describe`, Makefile version, ancestry, and defconfig
-blob IDs. Ran `git apply --check`, isolated before-and-after config
-builds, `scripts/diffconfig`, and an RV64 `olddefconfig` test. An
-initial time-limited RV32 run expired. Both RV32 builds completed on
-retry. The checkout’s defconfig remained unchanged. |
-| 7 | Inspected the local RISC-V maintainer entry and the last 20 path-
-limited subsystem commits. |
-| 8 | Cross-checked the generated MMU and ELF settings with the loader’s
-sysctl and personality gates, the `brk` lower bound, distribution
-settings, and the saved-config result. |
-| 9 | Read the checked-out stable rules and applied them to those
-results. **Unverified:** I did not boot a patched RISC-V kernel, measure
-runtime heap placement, establish a specific security incident, or test
-private legacy binaries. The decision rests on the config tests and the
-local code paths. |
+| 8.1 Population | Systems with a `12d8:b304` switch and PCI quirks
+enabled can benefit. The Ventuno Q is a verified example. The match does
+not extend to unrelated PCI IDs. |
+| 8.2 Trigger | E5 requires cut-through forwarding, enabled ACS P2P
+Request Redirect, and a bandwidth imbalance. The quirk runs at enable or
+resume so it can select the safe mode before affected traffic flows.
+Trigger frequency on the Ventuno Q and direct unprivileged control of
+the failure are unverified. |
+| 8.3 Severity | **HIGH for affected device I/O.** The original quirk
+records lost data or interrupts and severe slowdown. The historical NIC
+test demonstrates a user-visible timeout and recovery. A Ventuno Q
+crash, storage corruption, or security exploit is unverified and carries
+no weight in this verdict. |
+| 8.4 Trade-off | **High benefit on affected hardware, low regression
+risk.** The change addresses a documented packet-delivery failure using
+a tested callback. The remaining uncertainty is runtime behavior on this
+exact ID. Exact-ID matching, independent chip identification, and
+verification of both compiled registrations limit the backport risk. |
+
+### Phase 9 — Stable-rule decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** documented E5 coverage, independently
+verified hardware identity, a demonstrated workaround on sibling
+hardware, two reviews, clean application, and verified compiled entries.
+**Against:** no published before-and-after test on `12d8:b304` was
+found. Board-specific incidence remains unknown. |
+| 9.2 Stable rules | **1. Correct and tested — PASS.** The device ID and
+compiled registrations were verified, and the existing workaround has a
+published hardware test. **2. Real bug — PASS.** Local dispatch misses
+an affected model. **3. Important issue — PASS.** Failed packet delivery
+can disrupt downstream I/O. **4. Small and contained — PASS.** Four
+added lines in one file. **5. No new feature or API — PASS.** Two
+registrations reuse an existing callback. **6. Applies locally — PASS.**
+Clean apply and successful targeted build. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exception | Qualifies as both a device-ID addition and a hardware-
+erratum workaround under the local stable rules. |
+| 9.4 Decision | Backport the upstream commit as written to v7.3.6. |
 
 **YES**
 
- arch/riscv/configs/defconfig | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/pci/quirks.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
-index 04ae305d5511b..933cbf2735eca 100644
---- a/arch/riscv/configs/defconfig
-+++ b/arch/riscv/configs/defconfig
-@@ -52,6 +52,7 @@ CONFIG_JUMP_LABEL=y
- CONFIG_MODULES=y
- CONFIG_MODULE_UNLOAD=y
- CONFIG_BLK_DEV_THROTTLING=y
-+# CONFIG_COMPAT_BRK is not set
- CONFIG_SPARSEMEM_MANUAL=y
- CONFIG_NET=y
- CONFIG_PACKET=y
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 96552a5c9d7bb..3affed5caa370 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -6311,6 +6311,10 @@ DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_PERICOM, 0x2303,
+ 			 pci_fixup_pericom_acs_store_forward);
+ DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_PERICOM, 0x2303,
+ 			 pci_fixup_pericom_acs_store_forward);
++DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_PERICOM, 0xb304,
++			 pci_fixup_pericom_acs_store_forward);
++DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_PERICOM, 0xb304,
++			 pci_fixup_pericom_acs_store_forward);
+ DECLARE_PCI_FIXUP_ENABLE(PCI_VENDOR_ID_PERICOM, 0xb404,
+ 			 pci_fixup_pericom_acs_store_forward);
+ DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_PERICOM, 0xb404,
 -- 
 2.53.0
 
