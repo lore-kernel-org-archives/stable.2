@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877025;
-	b=5BUjnmvFOKzCD3eZn/pr13kW9d4NnUgMcn8/E2uNhKmhO6JPEV/crydDLxpV2r8WSZC6
-	 h0o/mHL9MUfPsuYIOgJd1MWOfK6dw4Vur7thetFk6HquqU+2uvfR7Wc6GhHGuSCgMVnN8
-	 cQk5/hnHCQFsqNs24DOAmb4mg9fRUpxrmfzRfgSZFEm8DTubSxtbBuzm003eYJYwXgL0i
-	 2XMALxybmo9qcXBcKZwR/21nEyBI2CHCxBFQ/gwtN+ggvmY1BjqMZdE6h4Or27eI7uGbl
-	 R7lRAYoS78IoeHhjmh8UJdSb5tXrxKnCB/tGN8bckcPznvuhEvbXSgtifGDCGO+OtEw==
+	t=1797877102;
+	b=apLk00NWcrqvxIhW9wTJ/w/x47mqAfzA5LEqRwJS/O0jfNIDomtyRiYSCzdtrn+iFGgf
+	 r7V0rixTedxK5B+4GLd/EnJLTzw+DXhcxE+lqDoHIeiWQlTRG79kmG49ViywZYsn4C7SA
+	 BhBrHbPn9cJHWAhFFwmMUJh/ZIiHQPdpYaKUios9RaLiEvCAtNKTdKWZLMZMm4Oan1t0/
+	 sousniVmezUYnCbp6ut7U/WfiUkeQzcIJXd0BHCk1cxkkHJke4zCm9U21U+24UgnTTgVi
+	 xPUaoP4c26157rc3fsJTPdnaXb9SSFct0VlsRw6y2kCmpoEUa5ZGlJ5bvuxzLb1Y9QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877102;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2hSz4zXPgrb3+uYRb91Zg9RJgU0kpBc28eMuHaPSVtk=;
-	b=zdKu1aMFO+QM7Ep/Nvto5vZ4eduie+L/8Eu5+cipBvOqWotvZiZyPT9dOSfVwe5jVryf
-	 wmYqKVIzgk+bPTrh3b1JcGTGq2QGZSCMjNzYG+FEFxQrZmZ/wDHYeZH3Tpgle7ut6O8zU
-	 gu7pyjAsacdaRjBGGtUtzuf2pXMmsZ8csMY9ivufkPhuB3LmAe+Yg+DiDuWqR8jx0hg1n
-	 YCAAllx20iPgVlYDBTvGsxVYJx6wvoG/iYkX8D1Z46a/cSfm0Ly4i+LcuPfljXc1IQChY
-	 EB7nF+T+DNLc1BqCa8Vi0+rqRBcPHFAGJpI+/V3uBNr/Oggilo1IM1tyt0a5mO5GOSg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=sut8fxs2dhXYQ0BhQtu1URtOHnNarlhs5lxx1cYVFbc=;
+	b=zJHV+F8jtDwjpplx1HAghIrxU3AVR+RBFMPfC5leyXTIefUFRr4+R4jh7no+h9Du1tJb
+	 6fjprnVX/TN7hnuEzMd22EiqmS0W8chZaiXP/+ck0rWjQ0B+yD3Cd12pAvSkfxHGFJTc1
+	 pC5gMXFnkY4x3voP2MgfKJ6+u8lITeRwD4kkeZ8b5pa+/p3ELj1goDSrV9JXjnkdS+/ic
+	 YCp7dj14vmqX6f0ZALwcTFqm3LWBBgzDyuval+Aa2OtdRGQb/6gCK7H5VeYCsotPSllnr
+	 xn0Lv7Tyy97JAL47VcJ2ENyAQ9DmxCESTfTxW8AB9hKbfs/apK84ZUH17SUnOM3KiDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ex/Kiigc";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zEwqkm7a;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A0B4606EB2C
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 18:17:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A0B4606EB2C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCEC606EB31
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 18:18:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDCEC606EB31
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ex/Kiigc
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so504695e9.3
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:17:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zEwqkm7a
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1a3c08d6928so6522036c88.0
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:18:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797877023; x=1798481823; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2hSz4zXPgrb3+uYRb91Zg9RJgU0kpBc28eMuHaPSVtk=;
-        b=Ex/KiigcrluR1CAbO0xhHnPMmQQAnsDB54ReUu83KJVBQT+K1HzF89fH4QZYVANPpo
-         ORGKWsY5/l77qqyO9Z5nh014pPoCM8K4zdjwJLeVgk5IjuF8b4SQ7YbqxjSSFL9gTgdX
-         ZC5gBKvoqWNOTPjpTFi6BAjPkcf5BGcuIYF+c1WPS63rHorro8ZqpHU8jMkHVEhJPpLB
-         99hv8C7hqR/89wznSJIoCBHBp4COyS773Oj9zG9DVWD8ZaiaKXOPfbfAOho03qg8qXI5
-         5fcPdBR7HAa40fzcsWUOFgOw7FHLWFxa3pM7kyIT3g07VNcYgID7JlowgjM5WLRluoSh
-         F8Wg==
+        d=gmail.com; s=20260707; t=1797877101; x=1798481901; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sut8fxs2dhXYQ0BhQtu1URtOHnNarlhs5lxx1cYVFbc=;
+        b=zEwqkm7aGvAt9cWDn4li7ayo+iWayrkwn9nPWDXlIKRByuSQd18c1kqGBlQ2gfzEwu
+         5McxttT89c+K3U9MTLrlc4rnpNwHNEETlsJmh2+vtxSOGoEfan+WdA03ArPgarKyyFoQ
+         Joct3Zab9a4xe4S3Zg4NQv0cbHYNEkBb2e6T3d/LmfXAat7ulTwNgC7k0FBCVhQYrc4Q
+         gMyAH1j2s0jYc2rTUXuxNH49q54gcRhb2ocVfWVFPOAJ9Qrz8Dvgv5yhr68HBQ7UJrKT
+         vVfAdOq/kqjF8rXG7TqRnw3FYLRPvHNE2B6JY/GiGXcdFeIqDbC6izGv+z4FPWL/bwp9
+         0Spg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797877023; x=1798481823;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2hSz4zXPgrb3+uYRb91Zg9RJgU0kpBc28eMuHaPSVtk=;
-        b=HRULRcT5e6gq7VSSQaJaT/5H/QFtBGz04Rw8fV8rk7gWlna2kf1VDn6NKGJkDiRNy3
-         WGXZUqluW/2hXom7OLGe6Jix0m0xui1d8xfFagTm0C7zhNhLeAm0azvXWs4SxTj3TahZ
-         5WqAVqic3Pn5cOaksEVlbak0zlXEbF90vp75dANvvTcKBsqBrZupnOfNERyq6GiMkzaA
-         eAiwubcHRBHngzwHr388sYV2O7/vNMOaLGqW6quMdL10rNrCdbYror1XCVNB8rh9hCcW
-         Ek8Ull2B2bjvETmkeYeAtFDZMawFPs9LBXLaoTUL6BsgEjCYFcXDp9wg/nCMj/zncZCk
-         FnWA==
-X-Forwarded-Encrypted: i=1; AL+hErF7u/aVcbEf3iPsbs+w2dFRw7S+fwkWgtNZDABFIAsNh6K1/I9JlgRKvRiouEtiXNN1I85ELpg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2NRZZ5jyzsdIMS4qfYd5k7nl9FIgDSilbb/yuvvupLCE5kbsR
-	iQnYyML8L2LiH5vYzmVBur4p9Wd5KVmkORQYMdA/7yXm6Lf9Lv3LkZfC
-X-Gm-Gg: AZFdTZdBVP6f05GbXSNxNZ0w8vKUshpqkbNuk+7vGLZ9TGM6Sd+mXdguMwuUnk89gGF
-	hSp9rBk4PzjdVBMz4U3SF7ywsbwPPRy/n0w2vKXkbt4MzbRUqT8FmecAelTbBthrB67DwMCzvyt
-	vW+ISdXHrx1xjOOoMXd07CHPwfa2JmCB85ttzo4yL4J6W0OPNfqyXQRuuX+z7MnjOa8JNxO/Pc9
-	6DZdvlQO0d3P2IAAUubo0RgYSd+89C5YL2SK5J3gdw471u1QxeLWkgEVNd/koVFES+pceDF6qlw
-	nqfWAGiJB8gH/JCxTpjtBqja5sUeTeH75uiZDeWG+tim+1g7conxCSMiaTROmUJsOCtiPY36bXo
-	/7dqztHrwTAI56wT5CQ1Bx1AQ9EaY7caTmwTpz3P9CcvLUJ/m7+Rm9bWPdNHS/edSbDLQzVLu8h
-	lz6IiAspZftgXa8PVSvbAvNfF441nDTvNW7Q0xF/xmoacDrodv7OaXRnuPLBeWDs61ddWbluYpS
-	w/dYBdpAxnqEe9KGGRK52vys4KJ4pi4cVsWgxf8Vdad+mQnpFGlumYxZUANBNKBr1O3exsM9G7r
-	uU4IKQ93hJY6DjPfZNR+xfH8a1ggPEUCYOjaTH3pseQxRYYG/aI4o5El2rqyOpiBIS01kGyD8pR
-	6Qm/SfsPpFaWOMMvlFi3zmQDu0Lr8P6uLVFhhRU6kBXWIS/zyqrq80Taus/CuoWdft0AP/rzU3+
-	lP54nDBlummGQe16/71kKqb8wW0FqcVcfF0Y5GcTA38dygfaS7o++aQgsH5M8H23LwjsNvvuQme
-	A==
-X-Received: by 2002:a05:600c:83c8:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bdb28a92d4mr136806955e9.11.1797877022636;
-        Mon, 21 Dec 2026 10:17:02 -0800 (PST)
-Received: from wael-Vivobook-ASUSLaptop-M1502IA-M1502IA.. ([2c0f:f3a0:124:8b99:8be:3e39:3fff:83d2])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm221762075e9.5.2026.12.21.10.17.01
+        d=1e100.net; s=20260707; t=1797877101; x=1798481901;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sut8fxs2dhXYQ0BhQtu1URtOHnNarlhs5lxx1cYVFbc=;
+        b=hP7yuXClQ3xSfs48TurLU1UhbwbhzfhqDJU/+ROQN2kQMRRWGIpT/xrWEc8K1lHQi7
+         OjofH4logeTd59lGfN0gLWHp7PBhoyb76becztF+9FpPf6oWJXwKPYayVWJF5YGU+fqd
+         BHrYbiAm9SC0GiBPCqORXzeCZs8hoa8wKKvBpQCeo6ejmMIJcH7Dyxp8Zu3q1e6aYcXq
+         bRktO/9GWZEakCaWsTrt0HCA0Vitpn51j+R5S99NYTZT+ozBdTx+/ZdCKl+fmIt7vtIJ
+         0V+LKrbCsPfi1HsAbeTOn7sRRJ0XK6QQ6odF1wgeJmEYTj1nGGflCau1pduU+qb3VTup
+         j0bA==
+X-Forwarded-Encrypted: i=1; AL+hErFPA201oyrS3JD5N2m/zD1ONiUqOAToiH/F5zk8NgeVSuqWGHac0ca7YN7jiVYOAMEsZhmE1iM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGW5MXBEu9L+wAVYYXm5fHtyMFxjY79PpnECg/hiR0NbFJHpwy3
+	tG30/tyzng8lRCC3wzp9nADjuOVg3Gz7ZR9fvt1DeKUOT/gCfT1rmUsQ
+X-Gm-Gg: AZFdTZdr6D6u8pmwFWe5tsfXi+0ojAENZiENHoBrNzHhsnNHFKAtlJTlJQGIgeriZ6k
+	YCSJ8TIOaODf4ekwEyPWaYmsS3SNBS3DjTXx/1sHHMZmTIaop8kahAUv3gpoVBIlKU2D+Q3kp9n
+	47fmtMND71aSMPKp3+TqTIAmhPN75nACmbGf0Caw4AOjcfAMB6OJua4w/YMddZDihc62D4YDg/K
+	S0UknibnSzZQ3/Peovej9KbvA7vzDD7H2z2jwT2QJl8EwDFL5lM+pmtdbIzJQ00uHMTif8XDY7X
+	Oh5FIscP57fH6jCDdXpr1qPIyCTud1Ck7FMQSfOgzRgsq++g4Z1nyGkq5UQJyoliPb7gBHTTkjt
+	WzaQhvnLL3nwbQ9qjgx4lRBIJXR1WByBDCFkbV/fOgwAiqMXPgIBh328zF7gbLPj7R59ZBuO0so
+	pX7/+0//vMOZJ8qr9/sNbNhQac7NQIvdTR/3w6az6naVSPyQpt4IE5Yq2RAPFJGzAqMNsGqgqyW
+	zYC5JKSXuwtXEvARecx+XWq5w/3VSduTmxkKNOJUc7z3kf7k7T1eLUk4Cqbb4dTFdvjC9uuIJwa
+	q4vyO5zbEzN+PMeUNGPmnL2aIiHMxS4jvje0GBEG1f/bOsqSLwc+Z91y0CobrtbygdBGRa33SMM
+	Ak6sltR16L6eytQEp
+X-Received: by 2002:a05:7022:e886:b0:1bb:1c51:64d9 with SMTP id a92af1059eb24-1c1506b6a39mr9523529c88.20.1797877100838;
+        Mon, 21 Dec 2026 10:18:20 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:2160:8954:6bc2:ce8c])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm25273426c88.12.2026.12.21.10.18.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:17:02 -0800 (PST)
-From: Wael Hechmi <waelhechmi100@gmail.com>
-To: parthiban.veerasooran@microchip.com,
-	christian.gromm@microchip.com
-Cc: linux-kernel@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	Wael Hechmi <waelhechmi100@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] most: configfs: reject link names that do not fit in mdev_link->name
-Date: Mon, 21 Dec 2026 19:16:53 +0100
-Message-Id: <20261221181653.12103-1-waelhechmi100@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        Mon, 21 Dec 2026 10:18:20 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:18:17 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: patches@lists.linux.dev, stable@vger.kernel.org, 
+	Manuel Ebner <manuelebnerli@mailbox.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Jonathan Corbet <corbet@lwn.net>, usbb2k-api-dev@nongnu.org, linux-input@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH AUTOSEL 7.3-6.1] Input: yealink.rst: Fix wording,
+ quotation and typo
+Message-ID: <aylspqP1QxkJMR3d@google.com>
+References: <20261221171316.1184659-1-sashal@kernel.org>
+ <20261221171316.1184659-359-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,98 +101,37 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221171316.1184659-359-sashal@kernel.org>
 
-most_common_make_item() and most_snd_grp_make_item() copy the configfs
-item name into the fixed 80-byte mdev_link->name buffer with strcpy().
-The name comes straight from mkdir(2) and may be up to NAME_MAX (255)
-characters long, and its length is never checked. Any name of 80
-characters or more therefore overflows the buffer and corrupts the
-following fields of struct mdev_link (device, channel, comp, ...).
+On Mon, Dec 21, 2026 at 11:54:34AM -0500, Sasha Levin wrote:
+> From: Manuel Ebner <manuelebnerli@mailbox.org>
+> 
+> [ Upstream commit e0e7f6cc8d81ef39293fbe0d19141680ec414599 ]
+> 
+> Improve readability.
+> 
+> Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
+> Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
+> Tested-by: Randy Dunlap <rdunlap@infradead.org>
+> Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+> Message-ID: <20260908115551.1345764-2-manuelebnerli@mailbox.org>
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+> 
+> LLM Generated explanations, may be completely bogus:
+> 
+> I recommend backporting `e0e7f6cc8d81` to the checked-out **Linux
+> v7.3.6** tree.
 
-With CONFIG_FORTIFY_SOURCE=y the overflow is caught at runtime and the
-mkdir() call ends in a kernel BUG:
+Yes, that will undoubtedly be the most important stable fix ever.
 
-  # mkdir /sys/kernel/config/most_cdev/$(printf 'c%.0s' $(seq 80))
-  strcpy: detected buffer overflow: 81 byte write of buffer size 80
-  kernel BUG at lib/string_helpers.c:1044!
-  Oops: invalid opcode: 0000 [#1]
-  Call Trace:
-   __fortify_panic+0xd/0xf
-   most_common_make_item+0xe1/0xfc
-   configfs_mkdir+0x126/0x264
-   vfs_mkdir+0x73/0xb3
-   filename_mkdirat+0x76/0xb2
-   __x64_sys_mkdir+0x26/0x36
-   do_syscall_64+0x6d/0x1ab
+Sasha, you may pull whatever you want into stable trees you run, but can
+I be please left out and not CC-ed on this crap? It is not good for my
+blood pressure.
 
-Reject names that do not fit with -ENAMETOOLONG before allocating
-anything, and use strscpy() for the copy so the destination stays
-bounded.
+Thanks.
 
-The other strcpy() calls in this file copy either short string literals
-or input that has already been validated against a fixed list of
-values, so they are left unchanged.
-
-This bug was found and the fix was written with the help of an AI
-coding assistant (Claude, by Anthropic), while reviewing the remaining
-strcpy() users listed in KSPP issue #88. The assistant reproduced the
-overflow under QEMU on x86_64 with a minimal kernel
-(CONFIG_MOST_CDEV=y, CONFIG_FORTIFY_SOURCE=y) before and after the
-change. I reviewed the change and re-ran the same reproducer myself:
-without the patch, mkdir with an 80-character name triggers the BUG
-above; with it, mkdir fails cleanly with -ENAMETOOLONG and shorter
-names still work. The most_snd_grp_make_item() path is only
-compile-tested.
-
-Fixes: 2bfde348879a ("staging: most: add new file configfs.c")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wael Hechmi <waelhechmi100@gmail.com>
----
- drivers/most/configfs.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/most/configfs.c b/drivers/most/configfs.c
-index 8f5158d95..45012f285 100644
---- a/drivers/most/configfs.c
-+++ b/drivers/most/configfs.c
-@@ -426,6 +426,9 @@ static struct config_item *most_common_make_item(struct config_group *group,
- 	struct mdev_link *mdev_link;
- 	struct most_common *mc = to_most_common(group->cg_subsys);
- 
-+	if (strlen(name) >= MAX_STRING_SIZE)
-+		return ERR_PTR(-ENAMETOOLONG);
-+
- 	mdev_link = kzalloc_obj(*mdev_link);
- 	if (!mdev_link)
- 		return ERR_PTR(-ENOMEM);
-@@ -443,7 +446,7 @@ static struct config_item *most_common_make_item(struct config_group *group,
- 		strcpy(mdev_link->comp, "net");
- 	else if (!strcmp(group->cg_item.ci_namebuf, "most_video"))
- 		strcpy(mdev_link->comp, "video");
--	strcpy(mdev_link->name, name);
-+	strscpy(mdev_link->name, name);
- 	return &mdev_link->item;
- }
- 
-@@ -526,13 +529,16 @@ static struct config_item *most_snd_grp_make_item(struct config_group *group,
- {
- 	struct mdev_link *mdev_link;
- 
-+	if (strlen(name) >= MAX_STRING_SIZE)
-+		return ERR_PTR(-ENAMETOOLONG);
-+
- 	mdev_link = kzalloc_obj(*mdev_link);
- 	if (!mdev_link)
- 		return ERR_PTR(-ENOMEM);
- 
- 	config_item_init_type_name(&mdev_link->item, name, &mdev_link_type);
- 	mdev_link->create_link = false;
--	strcpy(mdev_link->name, name);
-+	strscpy(mdev_link->name, name);
- 	strcpy(mdev_link->comp, "sound");
- 	return &mdev_link->item;
- }
 -- 
-2.34.1
-
+Dmitry
