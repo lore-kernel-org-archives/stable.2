@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874772;
-	b=PR8KE67kkEHrrbSU+LEu0Ih9Q+yAy/W1So8KIun3dZs1/klvTBf0Hq4wRwHBDBPPloXM
-	 jK8zDZ5Xw/duYrgQ8CucYy+4aqqwuqxwisL7yMCWDhb4DReJhw/oitHUyb8t2nEjOmVR0
-	 P9s42F77p2LtbCvH1n0vS1FXh4ME62iEQX5JfrKmsWLQla2zHgmx4JDYE4tDRmoLXGWKg
-	 0dkZTVnEKnXc/hl8MqlPQ9kndUZ9GEhh9PnrQXfIbyY52twbpfnQhwfOhj5mMw6UpQ1UM
-	 YTOd07fHnaYMeTd57Lu/Nywv6yW994bVIWq+1BPjnFtqc3K0lVzxlgvEHJIbJcGqV9g==
+	t=1797874769;
+	b=rQZtPdN7O57/xB4C4IW8Srxq7as4VZ2C1u35OaXaBQzeJovJvObcbfAEGJT6f5mc2tZd
+	 wrB5Tli2Ejgv5xxp26v4a9fz+O3zKXa+fIy/x5KgfRczp07JU81JgdpPRnTF1v2J67w1M
+	 JzXZOZaq/QhZ/GyEI4X12mK5fKA9Ir5bms1rQoYrERbxFAynSTbgiwrso5ZZvmbjGrp2j
+	 caHkbKCHwHN0Kzwc1qK3O/aH8O2dl8q4HoZA9PsmSSTdV/WxvskfM6FhL/mYjKxpzVipM
+	 RJtPgLi3ss3vGnSQW3BFiTdsPuGt7HVHIaoorYFR3qYOD6kZTfc+Ru/XmWV7Ntjd8NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874769;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ylUpQh7REZmwznqZbjuUhQWtJFL06ddL7Mlz4ftX4vY=;
-	b=iJEMbsIqZjTHZTPQUcMeo37O34VAsxR6RfX73LKCzJLYLBL6bktYulo1xnh44yUfdAud
-	 zYndpM1bPBSXIKZhIcNftiCDZ3+QSPgWtl+hUGOG1M+VSGkHtahavqeK4LNycuesGHm7b
-	 GCq7iE7dAIIqEBJm3GOwau3PGpT7u8hsUMF/cvRd69fwBnoL7TYoAHA0jsVRHd3tPXRB7
-	 raGQscZS9MdtfMXs53trhLwRDsrgSo6Bp2y5HNRGm57Z3JXGfaTqir0x1nTzD6iP2dHpP
-	 nZR5XiQD0zQncwsFXJrS6QGrGb5jOOQ39HVcQApEEaK2qjSyVm5Ek+Du4Jp4JnyTKHA==
+	bh=piil6UyLLqMWOruphW6YhjVGsg/cP4ieG23d6BiscG4=;
+	b=tIfyT1NbQZx4VXDzbtqCa233GybHD5BFp0YXRwgMmYu7XfW9h8qUeoKAPV7FkYljIKP3
+	 HEeXnyTohMfExlpQ7p6vdEwsZfrL++sv6DWgRuQo+n7/jTk+Sp5YkjFnAiptO2xG0Hghj
+	 X394slic0ZzvtuHq+6mesMJqbwCVoFkNhgwAZFvUfoi6rEej85YaDlcdB3xsBk1wZOw58
+	 UzyNMWGrNU117TIrj59vpgeCVCg51FPnv/tLpzS7mXfI+80OlSUFmxwJ2qLFemV23eWrl
+	 FnmjmK/fTNE7RGDvCl6ULHIp0p7b1kTQpV51pPhTtZeavURIyuS+AVmsWbeEo8WcxXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhnknNAv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDZXhoF5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D240606F9EF;
-	Mon, 21 Dec 2026 17:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6E1606B9BF;
+	Mon, 21 Dec 2026 17:39:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhnknNAv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DE591F000DD;
-	Mon, 21 Dec 2026 17:39:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDZXhoF5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD31F1F000E4;
+	Mon, 21 Dec 2026 17:39:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874772;
-	bh=ylUpQh7REZmwznqZbjuUhQWtJFL06ddL7Mlz4ftX4vY=;
+	s=k20260515; t=1797874769;
+	bh=piil6UyLLqMWOruphW6YhjVGsg/cP4ieG23d6BiscG4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BhnknNAvROVOBXtRtWOyneXJMBi8msqVscXXm+hpmrc3ddH1CGk3c8R7nkp4Bv3m9
-	 MnJOMlSHdMC6H0y28eAtuEj1qU0QUfm3NKpErLWZ7bJYQSGjozgz8O5nB550DEwe9q
-	 t8jE94rLKNZ4smxUfBJbr+N95LMTnhR9ooOzl2brAGLC2MKRCb1AtgHxKLOFHzxqRW
-	 Zs2MIsPB3rOVqB+m6dlW8drtper1Gr7GYT0LbX90rHl/EJYcz0NEiZueKD6PTtnHDV
-	 o08uhxere5HhBOXcq6rS4HDtFUsOrHP5h4S4zUKfP9FzeZYpSSaOPf/cGntE3RcunY
-	 lN+9jTsJCgOAw==
+	b=iDZXhoF5TB3fMkNqFJW5RfMs3l8oP2NhH8i+83VYFF6q97ihmt09FeTK1tyknv4Kb
+	 jtb7ewRUmfvAMM0rIO28V+d+vM3fruThgWlNLY5jPeTRl8Wfs39+1RKnvWHmeeWABg
+	 aHni2pRPqjzHuvb/XAnjJuDr7VqBI19PSb64jeHVK25HwElDW/YrsQsdtgdQxVb0nw
+	 P7tJ+mJfFa5VfUCoYJHk6k32gRNBomeCwps+NkmesZm6OSLdKse14tv9nvtnM/Sj+f
+	 1qB8yc6WfJl0Wsn+mgXuc68yqSRJXXnJrv28RNNHa4FctWwVYZGZe6PwLT6EQX99e3
+	 maD4XzPD6ecsA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Justin Chen <justin.chen@broadcom.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: phy: avoid double-free after LED trigger registration failure
-Date: Mon, 21 Dec 2026 12:02:48 -0500
-Message-ID: <20261221171316.1184659-853-sashal@kernel.org>
+	justinpopo6@gmail.com,
+	alcooperx@gmail.com,
+	kishon@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-phy@lists.infradead.org
+Subject: [PATCH AUTOSEL 7.3-6.6] phy: broadcom: brcm-usb: unwind late probe failures
+Date: Mon, 21 Dec 2026 12:02:46 -0500
+Message-ID: <20261221171316.1184659-851-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,340 +74,392 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
 
-[ Upstream commit f7f619ecda5761bd48578764ef5ff9e8fd97b916 ]
+[ Upstream commit 21cddea2dd1f1b32f0800c119d98375533ca17e4 ]
 
-phy_led_triggers_register() frees phy_led_triggers when a speed trigger
-registration fails, but leaves the pointer set to the freed allocation
-before clearing phy_num_led_triggers.
+brcm_usb_phy_probe() registers a PM notifier and may create a sysfs group
+before registering the OF PHY provider. If provider registration fails,
+probe returns the error with those resources still active.
 
-phy_probe() ignores the registration error. If a later probe step fails,
-its error path calls phy_led_triggers_unregister(); normal teardown during
-an unbind or MDIO bus removal calls the same helper from phy_remove().
-In either case, the trigger count is zero, so the per-trigger unregister
-loop is skipped, but the dangling pointer is still freed unconditionally.
+Track which optional resources were installed and remove them on the late
+provider-registration failure path. Use the same state in remove() so
+cleanup matches probe progress.
 
-Clear the pointer when partial registration cleanup frees the array, and
-make phy_led_triggers_unregister() free the array only when its pointer is
-non-NULL.
-
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Link: https://patch.msgid.link/20260823035600.188864-7-xuanqiang.luo@linux.dev
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Justin Chen <justin.chen@broadcom.com>
+Link: https://patch.msgid.link/20260615070123.51155-1-pengpeng@iscas.ac.cn
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The double-free and the follow-on NULL dereference are both present in
-this 7.3.6 tree, and the patch fixes them in place. It should be
-backported.
+**Backport `21cddea2dd1f1` to the checked-out Linux v7.3.6 tree.** If OF
+PHY provider registration fails, the driver core frees the Broadcom
+driver’s private data while its embedded PM notifier can still be
+registered. A later system sleep notification can therefore access freed
+memory. The patch closes that lifetime gap, applies to the exact local
+source, and compiled for ARM64. [Local driver](/home/sasha/linux-
+cve/drivers/phy/broadcom/phy-brcm-usb.c:547) · [Driver-core failure
+path](/home/sasha/linux-cve/drivers/base/dd.c:707)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1:** [net: phy] [avoid] a double-free after a speed LED trigger
-fails to register.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `phy: broadcom: brcm-usb`. The verb is
+**unwind**. The stated intent is to release resources acquired before a
+late probe failure. |
+| 1.2 Tags | `Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>` ·
+`Reviewed-by: Manivannan Sadhasivam
+<manivannan.sadhasivam@oss.qualcomm.com>` · `Reviewed-by: Justin Chen
+<justin.chen@broadcom.com>` · `Signed-off-by: Vinod Koul
+<vkoul@kernel.org>`. The only other trailer is the `Link:` to the
+[original submission](https://patch.msgid.link/20260615070123.51155-1-
+pengpeng@iscas.ac.cn). |
+| 1.3 Body | The author identifies two resources that outlive failed
+probe: the PM notifier and any successfully created sysfs group. The
+message gives the failing operation and its ordering. It contains no
+crash trace, affected-version claim, reproducer, or field report. |
+| 1.4 Hidden fix | The missing cleanup is explicit. The more serious
+consequence, a dangling notifier in a global callback chain, follows
+from the local code. |
 
-**Step 1.2:** Tags in the submitted patch (the prepared commit text
-dropped `Fixes:`):
-- `Fixes: b7f0ee992adf ("net: phy: leds: fix memory leak")`
-- `Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>`
-- `Signed-off-by: Jakub Kicinski <kuba@kernel.org>` (maintainer apply)
-- `Link: https://patch.msgid.link/20260823035600.188864-7-
-  xuanqiang.luo@linux.dev`
-- Subject on the list: `[PATCH net v5 6/6]`
-- No `Reported-by:`, `Tested-by:`, `Cc: stable`, or `Reviewed-by:` on
-  this patch. Andrew Lunn and Maxime Chevallier reviewed other patches
-  in the same series.
+### Phase 2 — Diff analysis
 
-**Step 1.3:** `phy_led_triggers_register()` `kfree()`s the speed-trigger
-array on a partial failure and then clears `phy_num_led_triggers`, but
-leaves `phy->phy_led_triggers` pointing at the freed block.
-`phy_probe()` ignores that error. A later probe failure and normal
-unbind both call `phy_led_triggers_unregister()`, which skips the per-
-trigger loop because the count is 0 and then `kfree()`s the dangling
-pointer. Failure mode is a double-free. No version range is stated. Root
-cause is the missing NULL store after the error-path free, introduced
-when the memory-leak fix switched these allocations from `devm_*` to
-plain `kzalloc`/`kfree`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/phy/broadcom/phy-brcm-usb.c`, with
+**25 insertions and 4 deletions**. It changes the private
+`brcm_usb_phy_data` structure, `brcm_usb_phy_probe()`, and
+`brcm_usb_phy_remove()`. |
+| 2.2 Before and after | **Private state:** two flags start false
+because probe uses `devm_kzalloc()`. **Notifier registration:** probe
+now checks the result, warns on error, and records success. **Sysfs
+creation:** probe records success and retains the existing warning on
+error. **Provider registration:** success returns zero. Failure removes
+the recorded sysfs group, unregisters the recorded notifier, and returns
+the original provider error. **Normal removal:** the same flags govern
+both releases. |
+| 2.3 Mechanism | This fixes an error-path resource leak with a use-
+after-free consequence. The notifier is embedded in the managed
+allocation. The sysfs handlers separately fetch and dereference driver
+data, which the core clears after releasing managed resources. [PM
+callback](/home/sasha/linux-cve/drivers/phy/broadcom/phy-brcm-usb.c:81)
+· [Sysfs handler](/home/sasha/linux-cve/drivers/phy/broadcom/phy-brcm-
+usb.c:226) · [Core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+|
+| 2.4 Quality | The cleanup runs while private state is still valid and
+releases the two resources in reverse acquisition order. With
+`CONFIG_PM_SLEEP` disabled, both notifier helpers are matching no-ops.
+The change adds no lock, public interface, or hardware-programming
+operation. [PM helper definitions](/home/sasha/linux-
+cve/include/linux/suspend.h:489) |
 
-**Step 1.4:** This is an explicit bug fix, not a cleanup disguised as
-one.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `415060b21f318` introduced sysfs creation before provider
+registration. It first appears in the v4.15 release cycle.
+`42fed57046fc7` introduced the PM notifier and its remove-only
+unregister. It first appears in v5.17-rc4. Both commits are ancestors of
+local `HEAD`. |
+| 3.2 Fixes trailer | There is no `Fixes:` trailer. Blame and the
+introducing diffs independently identify both origins. |
+| 3.3 File history | `d9e100829fca6` added sysfs removal on normal
+driver removal. Its diff leaves the provider-error return untouched.
+More recent changes include the platform remove-callback conversion,
+BCM74110 support, and module-alias removal. The candidate is standalone.
+|
+| 3.4 Author | Pengpeng Hou is a PHY contributor. Author-filtered
+upstream history also shows Samsung and StarFive PHY error-handling
+fixes. The local maintainer entry names Justin Chen and Al Cooper for
+this driver. [Driver maintainers](/home/sasha/linux-
+cve/MAINTAINERS:5419) |
+| 3.5 Prerequisites | The candidate uses registration and removal APIs
+already present in the checkout. The local file matches the candidate’s
+parent blob exactly. No prerequisite cherry-pick or adaptation is
+required. |
 
-**Step 2.1:** `drivers/net/phy/phy_led_triggers.c` only. About +7/−4.
-Functions: `phy_led_triggers_register()`,
-`phy_led_triggers_unregister()`. Single-file surgical fix.
+### Phase 4 — Mailing-list research
 
-**Step 2.2:**
-- Error path `out_unreg`: after `kfree(phy->phy_led_triggers)`, the
-  pointer is now set to NULL before `phy_num_led_triggers` is cleared.
-- `phy_led_triggers_unregister()`: the unregister loop and `kfree()` run
-  only when `phy->phy_led_triggers` is non-NULL. The success path is
-  unchanged: a live array is still walked and freed, then the pointer is
-  cleared. The link trigger is still guarded by its own NULL check.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the patch ID. Its
+revision search found one v1 submission. Justin Chen and Manivannan
+Sadhasivam reviewed it, and Vinod Koul acknowledged applying it
+upstream. The five-message thread contains no NAK or stable nomination.
+An automated review raised two **pre-existing** issues: the shared sysfs
+attribute array and clock handling on earlier initialization errors.
+[Original patch](https://lists.openwall.net/linux-kernel/2026/06/15/451)
+· [Reviewer reply](https://lists.openwall.net/linux-
+kernel/2026/09/08/748) · [Maintainer
+reply](https://lists.openwall.net/linux-kernel/2026/09/13/425) |
+| 4.2 Recipients | `b4 dig -w` identified both Broadcom driver
+maintainers, the Broadcom review list, Vinod Koul, Neil Armstrong,
+`linux-phy`, `linux-kernel`, and the author. Justin Chen is a listed
+driver maintainer. Manivannan Sadhasivam is a listed generic PHY
+reviewer. [PHY maintainers](/home/sasha/linux-cve/MAINTAINERS:10996) |
+| 4.3 Bug report | The linked message is the patch submission. The
+retrieved thread contains no separate reporter, sanitizer result,
+hardware test, or count of affected users. |
+| 4.4 Series | The maintainer identified the submission as 1/1. Hou
+posted a similar fix for a TI PHY the same day in a separate submission
+touching a different driver. [TI
+submission](https://lists.openwall.net/linux-kernel/2026/06/15/456) |
+| 4.5 Stable discussion | I found no independent stable-specific
+discussion in the indexed results. Direct stable-archive queries
+returned HTTP 403, including on retry, so the wider archive history is
+**unverified**. |
 
-**Step 2.3:** Double-free, plus a NULL dereference that the same guard
-closes.
+### Phase 5 — Code semantics
 
-Verified in this tree:
-- `out_unreg` frees the array and does not clear the pointer
-  (`drivers/net/phy/phy_led_triggers.c`).
-- `phy_probe()` ignores the return value and, on any later error, calls
-  `phy_led_triggers_unregister()`. `phy_remove()` always does the same
-  for non-SFP PHYs.
-- `phy_led_triggers_unregister()` does not clear `phy_num_led_triggers`.
-  After a successful unregister the count stays at N and the pointer is
-  NULL.
-- The next `phy_probe()` that fails before `phy_led_triggers_register()`
-  takes the same `out` path. The loop then evaluates
-  `&phy->phy_led_triggers[0]` with a NULL base. `trigger` is the first
-  member of `struct phy_led_trigger`, so `led_trigger_unregister()`
-  immediately touches `trig->next_trig` and oopses.
-- `led_trigger_register()` itself fails only with `-EEXIST`, so the
-  double-free needs a duplicate trigger name. The NULL deref does not:
-  any successful bind, unbind, and failed rebind is enough. `phy_device`
-  is allocated once with `kzalloc_obj()` and is not reallocated across
-  `phy_remove()`.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The two modified functions are `brcm_usb_phy_probe()`
+and `brcm_usb_phy_remove()`. The existing `brcm_pm_notifier()` and sysfs
+handlers establish the lifetime requirements. |
+| 5.2 Callers | The platform driver installs the two functions as
+`.probe` and `.remove`. `platform_probe()` invokes the former during
+binding. `platform_remove()` invokes the latter during removal. A driver
+probe error branches past `device_remove()` in `really_probe()`.
+[Platform callbacks](/home/sasha/linux-cve/drivers/base/platform.c:1481)
+· [Probe error handling](/home/sasha/linux-cve/drivers/base/dd.c:764) |
+| 5.3 Callees | `__devm_of_phy_provider_register()` can return `-ENOMEM`
+from its devres allocation or the underlying provider allocation.
+`register_pm_notifier()` links the embedded block into the blocking PM
+chain. `unregister_pm_notifier()` removes it. `sysfs_remove_group()`
+removes entries described by the attribute group. [PHY
+provider](/home/sasha/linux-cve/drivers/phy/phy-core.c:1223) · [PM
+chain](/home/sasha/linux-cve/kernel/power/main.c:156) · [Sysfs
+removal](/home/sasha/linux-cve/fs/sysfs/group.c:310) |
+| 5.4 Reachability | Failed binding reaches `device_unbind_cleanup()`,
+which releases devres and clears driver data. A subsequent system sleep
+transition traverses the PM chain. Separately, a surviving mode
+attribute exposes a userspace read callback that expects valid driver
+data. These paths establish the consequences by code inspection.
+[Suspend notification](/home/sasha/linux-cve/kernel/power/suspend.c:376)
+· [Attribute callback](/home/sasha/linux-cve/drivers/phy/broadcom/phy-
+brcm-usb.c:226) |
+| 5.5 Similar patterns | A scoped search found this PM-notifier/sysfs
+registration pair only in this driver under `drivers/phy/broadcom/`. The
+relevant historical parallel is the same driver’s normal-unbind fix,
+`d9e100829fca6`. |
 
-**Step 2.4:** Obviously correct. NULL after `kfree` makes a later
-`kfree` a no-op; the pointer check also skips the stale-count loop. No
-API or locking change. Regression risk is low: the normal
-register/unregister path still frees a non-NULL array.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. The checked-out probe returns
+`PTR_ERR_OR_ZERO(phy_provider)` directly. Both explicit releases are in
+`.remove()`. [Local probe return and removal](/home/sasha/linux-
+cve/drivers/phy/broadcom/phy-brcm-usb.c:583) |
+| 6.2 Backport difficulty | **Clean apply.** The local preimage is
+`59d756a10d6cb`. `git apply --check` passed, and applying the diff to a
+temporary copy produced the exact candidate postimage `e606db489698a`.
+The patched driver object compiled with ARM64 defconfig and the Broadcom
+USB PHY enabled. |
+| 6.3 Equivalent fix | The normal-unbind sysfs fix is present. File
+history, the current probe body, and the exact preimage confirm that the
+late-error cleanup is still missing. |
 
-**Step 3.1:** The dangling `kfree` in unregister comes from
-`b7f0ee992adf6` (2025-04-22, “net: phy: leds: fix memory leak”), which
-replaced `devm_kzalloc`/`devm_kfree` with `kzalloc`/`kfree` and added an
-unconditional `kfree(phy->phy_led_triggers)` without clearing the count.
-Clearing `phy_num_led_triggers` on registration failure is from
-`8a87fca8dd587` (v4.10 era). Both are ancestors of HEAD. The file blob
-in this tree is `4eb7716bb9d6c`, the same index as the patch, so the bug
-is the code the patch was written against.
+### Phase 7 — Subsystem context
 
-**Step 3.2:** `Fixes: b7f0ee992adf6` is in this tree. That commit is
-what made the second free a real double-free and what left a NULL array
-with a stale count. No later commit in
-`drivers/net/phy/phy_led_triggers.c` addresses it. `git log
---grep='avoid double-free' -- drivers/net/phy/` is empty.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL, platform-specific.** This is the
+Broadcom STB USB PHY driver. Its Kconfig entry identifies it as required
+by the corresponding XHCI, EHCI, and OHCI drivers. [Driver
+Kconfig](/home/sasha/linux-cve/drivers/phy/broadcom/Kconfig:94) |
+| 7.2 Activity | The generic PHY subsystem and Broadcom directory both
+have recent changes in local history. The last local change to this
+particular source file was the August 2025 module-alias removal. The
+faulty ordering predates it. |
 
-**Step 3.3:** Recent history of the file is allocation-API conversion
-(`kmalloc_obj` / `kzalloc_objs`) plus `b7f0ee992adf6`. This patch is 6/6
-of “net: phy: fix cleanup after probe failure”. The other five patches
-change `phy_probe()` cleanup order. This one only touches
-`phy_led_triggers.c` and does not depend on them. The NULL deref they
-describe at the call site is already fixed inside
-`phy_led_triggers_unregister()` by this patch alone.
+### Phase 8 — Impact and risk
 
-**Step 3.4:** Xuanqiang Luo already has phylib fixes in this tree
-(`dp83640`). Not the PHY maintainer. Jakub Kicinski applied the series.
+| Step | Record: |
+|---|---|
+| 8.1 Affected users | Systems binding a matching device-tree node with
+`CONFIG_PHY_BRCM_USB` enabled. The notifier consequence requires
+`CONFIG_PM_SLEEP`. The sysfs consequence requires successful creation of
+actual attributes. [Device match table](/home/sasha/linux-
+cve/drivers/phy/broadcom/phy-brcm-usb.c:337) |
+| 8.2 Trigger | Provider registration must fail late in probe.
+Allocation failure is a verified path. Its field frequency and an
+unprivileged way to induce it are unverified. Once the stale sysfs state
+exists, `dr_mode` has ordinary read permissions. |
+| 8.3 Severity | **HIGH.** A PM chain entry can refer to freed kernel
+memory. A surviving sysfs handler can dereference cleared driver data.
+Either can cause a kernel fault. I found no report of an observed crash
+in the reviewed thread. |
+| 8.4 Trade-off | **High benefit on the affected failure path, low
+regression risk.** The patch closes a concrete lifetime gap without
+changing PHY operation on successful registration. One limit matters:
+sysfs removal walks the current shared attribute array. If another
+instance has shortened that array since creation, `dual_select` can
+still be missed. That pre-existing limitation does not impair the
+notifier fix. [Driver’s shared array update](/home/sasha/linux-
+cve/drivers/phy/broadcom/phy-brcm-usb.c:559) · [Sysfs removal
+loop](/home/sasha/linux-cve/fs/sysfs/group.c:20) |
 
-**Step 3.5:** No prerequisite. The functions, the `out_unreg` label, and
-`phy->phy_led_triggers` all exist here. Standalone.
+### Phase 9 — Synthesis
 
-## Phase 4: Mailing list
+**9.1 Record:** The case for backporting rests on the verified provider
+failure, the driver core’s release of notifier storage, the exact source
+match, review by a driver maintainer, and successful build and cleanup
+checks. The limitations are the narrow trigger, the shared-array issue,
+and the absence of a hardware runtime result. Field incidence and wider
+stable-list discussion remain unverified.
 
-**Step 4.1:** Lore thread: https://lore.kernel.org/netdev/20260823035600
-.188864-1-xuanqiang.luo@linux.dev/ (v5, 23 Aug 2026). Patch 6/6 is https
-://lore.kernel.org/netdev/20260823035600.188864-7-
-xuanqiang.luo@linux.dev/. The applied diff matches v5; no newer
-revision. Paolo Abeni (27 Aug) asked for a PHY-maintainer ack because
-the sashiko bot had flagged pre-existing issues as borderline for this
-series. The series was still applied.
+**9.2 Record:** I applied the six requested criteria against the [local
+stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:6).
 
-**Step 4.2:** To/Cc included Andrew Lunn, Heiner Kallweit, Russell King,
-Maxime Chevallier, and the netdev maintainers. Andrew acked patches 3
-and 4. Maxime reviewed patches 1 and 2 after the apply. This patch has
-no separate `Reviewed-by`.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Ownership and release order
+follow from the code. The patched ARM64 object built. All eight
+combinations of notifier, sysfs, and provider success or failure passed
+a mocked test of the patched cleanup blocks. |
+| Fixes a real bug | **PASS** | The local error path releases private
+storage while the PM chain can retain its address. |
+| Important issue | **PASS** | Kernel use-after-free and stale sysfs
+access have potential crash impact. |
+| Small and contained | **PASS** | One driver file, 25 insertions, 4
+deletions. The standard Git diff is 68 lines including headers and
+context. |
+| No new feature or API | **PASS** | The additions are private
+bookkeeping, a diagnostic, and teardown calls. |
+| Applies to this tree | **PASS** | Clean application, exact postimage,
+successful target-object build. |
 
-**Step 4.3:** No external bug tracker or syzbot report. The mechanism is
-fully visible in the current callers.
+**9.3 Record:** No device-ID, quirk, DT, build, or documentation
+exception is needed. This qualifies as a driver lifetime fix.
 
-**Step 4.4:** Cover letter lists patch 6 as its own item: “prevents a
-double-free after partial LED trigger registration.” The other patches
-are separate probe-unwind fixes.
+**9.4 Record:** The verified use-after-free path and low-risk, directly
+applicable fix justify backporting to this checkout.
 
-**Step 4.5:** No stable-list discussion found. pwbot recorded the series
-landing in `netdev/net-next`, not `net`:
-https://git.kernel.org/netdev/net-next/c/f7f619ecda57 (31 Aug 2026).
-That is why 7.3.6 does not have it. It is not a reason to reject the
-patch on technical merit; the rest of the series is larger than this
-fix.
+### Verification
 
-Sashiko’s specific notes returned 403, so their contents are unverified.
-Paolo described them as pre-existing issues, and the maintainer applied
-the patch anyway.
-
-## Phase 5: Code semantics
-
-**Step 5.1:** `phy_led_triggers_register`,
-`phy_led_triggers_unregister`.
-
-**Step 5.2:** Only callers are in `phy_probe()` and `phy_remove()`
-(`drivers/net/phy/phy_device.c`). Both are driver-core bind/unbind, not
-interrupt context. `phy_probe()` calls unregister from the shared `out`
-label on every error after the driver probe starts. `phy_remove()` calls
-it on every non-SFP unbind.
-
-**Step 5.3:** Register calls `phy_supported_speeds()`,
-`phy_led_trigger_register()` → `led_trigger_register()`, and `kfree`.
-Unregister calls `phy_led_trigger_unregister()` →
-`led_trigger_unregister()` and `kfree`.
-
-**Step 5.4:** Reachable from PHY driver bind and unbind. Userspace can
-trigger that through sysfs driver bind (privileged). With
-`CONFIG_LED_TRIGGER_PHY`, a successful probe of a PHY that has at least
-one speed sets `phy_num_led_triggers > 0`. Unbind frees the array and
-leaves the count. A later probe that fails before registration (driver
-`probe` error, ability read, port setup, allocation failure)
-dereferences NULL. The double-free is the narrower path:
-`led_trigger_register()` returns `-EEXIST`, probe ignores it, and the
-next unregister frees the pointer again.
-
-**Step 5.5:** The link trigger is already handled correctly:
-`led_link_trigger` is set to NULL after free, and unregister checks it.
-The speed-trigger array is the one that was missed.
-`phy_led_trigger_change_speed()` can still observe a stale
-`last_triggered` after unregister; this patch does not touch that, and
-that leftover is not part of this decision.
-
-## Phase 6: This tree
-
-**Step 6.1:** HEAD is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL = 3`,
-`SUBLEVEL = 6`). The buggy `out_unreg` and unconditional `kfree` are in
-`drivers/net/phy/phy_led_triggers.c`. The introducing commit
-`b7f0ee992adf6` is an ancestor. The fix is not in the tree.
-
-**Step 6.2:** Clean apply. The preimage blob is
-`4eb7716bb9d6c020e396dd091f5cac33c9bda521`, identical to the patch
-index.
-
-**Step 6.3:** No other fix for this double-free or for the stale count
-in unregister.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** `drivers/net/phy/` — phylib, shared by Ethernet drivers.
-Important, not core-mm. Gated by `CONFIG_LED_TRIGGER_PHY` (depends on
-`LEDS_TRIGGERS`, not selected by in-tree defconfigs).
-
-**Step 7.2:** The file is old (trigger support from 2016) with
-occasional fixes. Active enough that the 2025 leak fix is what created
-this bug.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Config-specific. Every non-SFP PHY when
-`CONFIG_LED_TRIGGER_PHY=y`. That option is how routers and boards drive
-link/speed LEDs; the leak fixed by `b7f0ee992adf6` was found on a router
-restart test.
-
-**Step 8.2:** NULL deref: successful probe, unbind, then a probe that
-fails before trigger registration. Double-free: speed-trigger
-`led_trigger_register()` fails (`-EEXIST` only) and a later probe error
-or `phy_remove()` runs. Not an unprivileged syscall bug. The NULL deref
-is deterministic once that rebind fails.
-
-**Step 8.3:** NULL dereference in `led_trigger_unregister()` is an oops.
-Double-free is slab corruption. Severity high on those paths.
-
-**Step 8.4:** Benefit is a real oops/double-free in phylib teardown.
-Risk is a 7-line pointer clear in one file, success path unchanged.
-Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**For:** Real double-free and a reachable NULL deref after ordinary
-unbind; introducing commit is in this tree; fix is tiny, local, and
-applies with no dependency on the other five patches; netdev maintainer
-applied it.
-
-**Against:** Optional config; double-free needs a trigger-name
-collision; NULL deref needs a failed rebind rather than every boot; no
-`Tested-by` on this patch; the series went to net-next rather than net;
-sashiko comments were not readable.
-
-**Stable rules:**
-1. Obviously correct and tested? **PASS** — the pointer invariant is
-   locally checkable; applied by the net maintainer. No separate
-   `Tested-by`.
-2. Fixes a real bug that affects users? **PASS** — confirmed in
-   `phy_probe` / `phy_remove` / `phy_led_triggers_unregister`.
-3. Important issue? **PASS** — oops and double-free.
-4. Small and contained? **PASS** — one file, +7/−4.
-5. No new features or APIs? **PASS**.
-6. Applies to this tree? **PASS** — identical blob, bug present, fix
-   absent.
-
-**Exception category:** none. It qualifies as a normal memory-safety
-fix.
-
-Verification:
-- [Phase 1] Parsed the lore copy of v5 6/6: `Fixes: b7f0ee992adf`, no
-  `Reported-by` / `Cc: stable` / `Reviewed-by` on this patch.
-- [Phase 2] Read `phy_led_triggers_register()` /
-  `phy_led_triggers_unregister()` and `phy_probe()` / `phy_remove()`:
-  error path `kfree`s without clearing the pointer; unregister `kfree`s
-  unconditionally and does not clear `phy_num_led_triggers`.
-- [Phase 2] Read `led_trigger_register()`: only failure is `-EEXIST`.
-  Read `led_trigger_unregister()`: dereferences `trig->next_trig` with
-  no NULL check.
-- [Phase 2] `phy_device_create()` uses `kzalloc_obj()`; `phy_remove()`
-  does not free or reallocate `phy_device` and does not clear the
-  trigger count.
-- [Phase 3] `git blame` and `git show b7f0ee992adf6`: unconditional
-  `kfree` added there. `git merge-base --is-ancestor` confirms
-  `b7f0ee992adf6` and `8a87fca8dd587` are in HEAD. `git log
-  --grep='avoid double-free' -- drivers/net/phy/` found nothing.
-- [Phase 3] `git rev-parse HEAD:drivers/net/phy/phy_led_triggers.c` =
-  `4eb7716bb9d6c020e396dd091f5cac33c9bda521`, matching the patch.
-- [Phase 4] Fetched the v5 cover letter and patch 6 raw mail. Series
-  applied to net-next as `f7f619ecda57`. Paolo asked for a PHY ack;
-  sashiko page returned 403.
-- [Phase 5] `git grep` callers: only `phy_device.c` probe and remove.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Buggy code present, fix
-  absent, clean apply.
-- [Phase 8] Failure mode: NULL deref on failed rebind, double-free if
-  speed-trigger registration hits `-EEXIST`.
-- UNVERIFIED: sashiko bot comments (HTTP 403). Not used for the verdict.
+- **Phase 1.** Read the supplied message and `git show -s
+  --format=fuller 21cddea2dd1f1`. Subject, body, author, reviewers,
+  link, and sign-offs matched.
+- **Phase 2.** Compared both Git blobs, inspected every changed block,
+  and ran `git diff --numstat` and `git diff --check`. Confirmed one
+  file, `+25/−4`, and a clean whitespace check.
+- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
+  diffs, and checked release boundaries and local ancestry with `git
+  merge-base --is-ancestor`. Path-limited file, author, and subject
+  histories confirmed the origins, related changes, and contributor
+  context.
+- **Phase 4.** Ran `b4 dig` in match, revision, recipient, and mbox
+  modes. Read all five messages. Independently computed the same stable
+  patch ID, `d08594b5e7c4`, from the email and Git diff. The maintainer
+  reply’s commit `402266bacb702` has the same preimage and postimage.
+  Mailing-list mirrors corroborated the submission and review. Direct
+  archive searches returned 403.
+- **Phase 5.** Semcode was unavailable. Used scoped `git grep` and
+  source inspection to trace the platform callbacks, provider
+  allocations, failed-probe cleanup, devres release, PM chain, and sysfs
+  dispatch. Checked sibling drivers for the same registration pattern.
+- **Phase 6.** Verified the version using `git describe HEAD` and the
+  Makefile. Checked local file identity, clean patch application, and
+  the resulting blob hash. Cross-compiled the patched source in a
+  temporary build with `CONFIG_PHY_BRCM_USB`, `CONFIG_OF`, and
+  `CONFIG_PM_SLEEP` enabled. The first build hit a temporary space
+  error. The retry completed, and object inspection confirmed AArch64
+  code referencing the real notifier, sysfs, and provider APIs.
+- **Phase 7.** Read the driver and framework entries in `MAINTAINERS`,
+  the driver Kconfig and match table, and the latest 20 path-limited
+  commits for both `drivers/phy/` and `drivers/phy/broadcom/`.
+- **Phase 8.** Checked notifier behavior with and without PM sleep,
+  sysfs permissions, driver-data clearing, and the shared-array removal
+  loop. A host test using the patched registration and cleanup blocks
+  with mocked APIs verified the returned provider error, release order,
+  and exactly-once cleanup across eight cases. Hardware behavior and
+  field incidence remain unverified.
+- **Phase 9.** Compared the findings with the checkout’s stable rules.
+  The decision rests on local code, applicability, and bounded test
+  results.
 
 **YES**
 
- drivers/net/phy/phy_led_triggers.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ drivers/phy/broadcom/phy-brcm-usb.c | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/phy/phy_led_triggers.c b/drivers/net/phy/phy_led_triggers.c
-index 4eb7716bb9d6c..ff6e518395be0 100644
---- a/drivers/net/phy/phy_led_triggers.c
-+++ b/drivers/net/phy/phy_led_triggers.c
-@@ -126,6 +126,7 @@ int phy_led_triggers_register(struct phy_device *phy)
- 	while (i--)
- 		phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
- 	kfree(phy->phy_led_triggers);
-+	phy->phy_led_triggers = NULL;
- out_unreg_link:
- 	phy_led_trigger_unregister(phy->led_link_trigger);
- out_free_link:
-@@ -141,10 +142,12 @@ void phy_led_triggers_unregister(struct phy_device *phy)
+diff --git a/drivers/phy/broadcom/phy-brcm-usb.c b/drivers/phy/broadcom/phy-brcm-usb.c
+index 59d756a10d6cb..e606db489698a 100644
+--- a/drivers/phy/broadcom/phy-brcm-usb.c
++++ b/drivers/phy/broadcom/phy-brcm-usb.c
+@@ -71,6 +71,8 @@ struct brcm_usb_phy_data {
+ 	int			wake_irq;
+ 	struct brcm_usb_phy	phys[BRCM_USB_PHY_ID_MAX];
+ 	struct notifier_block	pm_notifier;
++	bool			pm_notifier_registered;
++	bool			sysfs_group_created;
+ 	bool			pm_active;
+ };
+ 
+@@ -545,7 +547,11 @@ static int brcm_usb_phy_probe(struct platform_device *pdev)
+ 		return err;
+ 
+ 	priv->pm_notifier.notifier_call = brcm_pm_notifier;
+-	register_pm_notifier(&priv->pm_notifier);
++	err = register_pm_notifier(&priv->pm_notifier);
++	if (err)
++		dev_warn(dev, "Error registering PM notifier\n");
++	else
++		priv->pm_notifier_registered = true;
+ 
+ 	mutex_init(&priv->mutex);
+ 
+@@ -561,6 +567,8 @@ static int brcm_usb_phy_probe(struct platform_device *pdev)
+ 	err = sysfs_create_group(&dev->kobj, &brcm_usb_phy_group);
+ 	if (err)
+ 		dev_warn(dev, "Error creating sysfs attributes\n");
++	else
++		priv->sysfs_group_created = true;
+ 
+ 	/* Get piarbctl syscon if it exists */
+ 	rmap = syscon_regmap_lookup_by_phandle(dev->of_node,
+@@ -581,16 +589,29 @@ static int brcm_usb_phy_probe(struct platform_device *pdev)
+ 	clk_disable_unprepare(priv->usb_30_clk);
+ 
+ 	phy_provider = devm_of_phy_provider_register(dev, brcm_usb_phy_xlate);
++	err = PTR_ERR_OR_ZERO(phy_provider);
++	if (err)
++		goto err_remove_debug;
++
++	return 0;
++
++err_remove_debug:
++	if (priv->sysfs_group_created)
++		sysfs_remove_group(&dev->kobj, &brcm_usb_phy_group);
++	if (priv->pm_notifier_registered)
++		unregister_pm_notifier(&priv->pm_notifier);
+ 
+-	return PTR_ERR_OR_ZERO(phy_provider);
++	return err;
+ }
+ 
+ static void brcm_usb_phy_remove(struct platform_device *pdev)
  {
- 	int i;
+ 	struct brcm_usb_phy_data *priv = dev_get_drvdata(&pdev->dev);
  
--	for (i = 0; i < phy->phy_num_led_triggers; i++)
--		phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
--	kfree(phy->phy_led_triggers);
--	phy->phy_led_triggers = NULL;
-+	if (phy->phy_led_triggers) {
-+		for (i = 0; i < phy->phy_num_led_triggers; i++)
-+			phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
-+		kfree(phy->phy_led_triggers);
-+		phy->phy_led_triggers = NULL;
-+	}
+-	sysfs_remove_group(&pdev->dev.kobj, &brcm_usb_phy_group);
+-	unregister_pm_notifier(&priv->pm_notifier);
++	if (priv->sysfs_group_created)
++		sysfs_remove_group(&pdev->dev.kobj, &brcm_usb_phy_group);
++	if (priv->pm_notifier_registered)
++		unregister_pm_notifier(&priv->pm_notifier);
+ }
  
- 	if (phy->led_link_trigger) {
- 		phy_led_trigger_unregister(phy->led_link_trigger);
+ #ifdef CONFIG_PM_SLEEP
 -- 
 2.53.0
 
