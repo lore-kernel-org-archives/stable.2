@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875283;
-	b=0sNBNlcmHXGIasvX9Eze23NK+C6OicAR+phCUUZT/mPcncaDxiiLN3HU3dzBygGtoL5Q
-	 WQiFeR/a0alo7c2VhhxM4mMQ0+Zng+QapnNsEdvrMqb8YUkAtNYKXSn7k5NweXBFe86OA
-	 DZBDuYz3L9JJlbKdRlgRDho/OgEVo0NWFuC7lz6NLpCOY4z1HtVI8sCksrqFIhA7Fah0w
-	 A7QOuo9yrwexUoYkdopDwq8tG+rsps5kuBE9Hq5bK8FOJgKTtVeVjM/CehI+ReImIYC22
-	 usnyJjpP30Tb7afR9VXAAKDi4b0Dbw5RfumqNAbkjViV7m9QIiOUTymuZOCxyQfxlfg==
+	t=1797875278;
+	b=yVsmuscyOizhM0YGOivfELs+bnZlTgfljk/fgLGa1A01DRKfaQMiWHGOAXK2bXChGp8W
+	 EKVXPWNMSsQ5FFFVRerGyaw2R+26BvvkKMP5gyLdILFofCwXzKpu4x/+o5ZcWr81QdQXf
+	 ihn4FQam0SKnkRlPwepGelHlY36gYLXu1UR23R3sKv2GD/UagiL9JI2U743PAMZz8Ho0e
+	 Kk/Xc2m+R2OvsStdAQz4M9RsehxZAre+78q9K4CrsTV2Ensr2cY8xSWFUwbEQWyyf/bYw
+	 1QOHY+PwlI39gqm1eVGEZmUJIdnMWvxy8D+lpZdIxZpFGoQfgpIq5Ui4Qxu2wsp7DRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875278;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=RfctOxao90nu/tWuvog51JyjcbHh2LnhY/MxLQ3YVfE=;
-	b=wPhW5xdE+TwPfr+uBYQTP2VQEcp2wfeOF2Ioxs7lLFikPklbUA+HfvUeDSpGw1Pf2C9B
-	 GTJkXSIFKe9WsxRtbPYjj3UcHUIJ9DpJfaQMS7gI7l3YR64qv9gc/u77tc7bvBH6THEuN
-	 oOgG/71p5LW2tRDa2xs9mgieyaTYa+aPcTyePElEJ8Y3LHtoTVZ64w7KbDLvYfjNX+f4W
-	 cfJiwikYFBhgx9CjPkSEzBjPtxo2vTuWXEQVy+QmNir7oT9cB3O25OZ8Zt+XssTgeOxAa
-	 jEw6ZEIxstPhYlfpqBXMsUBQJodd4KI8UbK/anjaon8NOekakG51VjJBytKF0twZ5eg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=DKCu+1ivpFcnwPF30CDOIHYpz+XzKQKsV8cS8fjIwbM=;
+	b=pDxPreN5qcPtSTfYxCcQdhhkeHgy3KQvPh3z7GNjc/jDaK79hLBvYWQB6RMfHRjeqFkU
+	 mRiqkSRqMRNHCoFDjZTA0lriZrWuozXaZbp4A5YC38g5O3C3QRZDiKvb7WmXv5o6eZvls
+	 0DyIZgMcg7PXkcgzn3hPU+Zdky1TfqWX/wpAkpskBoC6G6n1Gp20+wDOBWg4NPsaq/cOh
+	 H7fuQOMVAlLb+a0E6mevhD2SDdGbsdY5JTaexRM85XFOZGAcIjrykHKhCU0b+5zdSVfTs
+	 BhBY2/0BnuLPQvfxNChdobcf8Z3qYXfzEg1i/ugA8UYspRnKfJDX8Q14+3B7vasUGSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i035GeCY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SwOdwcYz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F5C60D467F;
-	Mon, 21 Dec 2026 17:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA1A60D464E;
+	Mon, 21 Dec 2026 17:47:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i035GeCY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB6251F000E8;
-	Mon, 21 Dec 2026 17:48:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SwOdwcYz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3471F008B5;
+	Mon, 21 Dec 2026 17:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875283;
-	bh=RfctOxao90nu/tWuvog51JyjcbHh2LnhY/MxLQ3YVfE=;
+	s=k20260515; t=1797875278;
+	bh=DKCu+1ivpFcnwPF30CDOIHYpz+XzKQKsV8cS8fjIwbM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i035GeCYAl41jNhyo1dyyI1hUA9GEIRNQpmegFHKvTDP3yZqVfJogbnm8idK1eJbK
-	 Bld403EJDubd6/iTqi6jL8NI9xz6/DRjFOx6CZR+GXxGIEkW7Xnb/78FRglhW50cNY
-	 dn7QbqvUSqG9DNpiCWAPtFOmpPSFhDCPapMATeYHjO4xYyOjMkVVj0o0LXOhSMY2BK
-	 GrVlcU+5wYUsehVJVktSFSDJ/Jeh0MKO6wZbp/rhiqETb9CHdCbgKsxNmfEhHkibk3
-	 nS4y55+dgSedWEHDebDUnz+pMuugvB4apkNDWcn8Ze0QWfQGZ0f0PqEqt38WpilQH7
-	 SIeOA6hCRwo4A==
+	b=SwOdwcYzk34R08Lb0hu3dCJEB/8onoOIxWKusuAZXjuh4s5gZal0k2p/gN2r2xgfO
+	 I4ZelnZ9Ya9aUGZxB/9UZ3WNDxiHlJHyB3RJpVTRBkbDCCGryzdPDNb74rk5Bc66zn
+	 drJEV5X5FFlax8dYW2qOC5wqrbbRgCCy+EMy1ncuMdd/Edb3FDZmTubjhlGy+OwjW2
+	 FI89ZE2feOS8Z0e/vQdtMVvA4N58HS73hdBEk06oTd4jiyBOoWkMOted6yLt/MQbg2
+	 kDmkxO0OCJdNRSWU6VG/hiWi0PhtHolzEfDkQWObR3nsVtv6hhPTQohastQmXwjy8O
+	 xtr6mrdmI92Zw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Martin George <marting@netapp.com>,
+	Laurence Oberman <loberman@redhat.com>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	orsonzhai@gmail.com,
-	zhang.lyra@gmail.com,
-	alsa-devel@alsa-project.org,
+	james.smart@broadcom.com,
+	axboe@fb.com,
+	sagi@grimberg.me,
+	linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: sprd: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 12:07:30 -0500
-Message-ID: <20261221171316.1184659-1135-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] nvme-fc: fix reference leak in nvme_fc_nvme_discovery_store()
+Date: Mon, 21 Dec 2026 12:07:28 -0500
+Message-ID: <20261221171316.1184659-1133-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,318 +67,307 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Martin George <marting@netapp.com>
 
-[ Upstream commit e88fd9fe81d729992e270c055bf108a48ec52dea ]
+[ Upstream commit a563f13a54efb5662627743ef56b3d5f87ef6045 ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup — the driver has no remove function. Also drop the
-now-unused local variable np.
+nvme_fc_nvme_discovery_store() takes an lport and rport reference before
+checking whether the rport is already queued on the local discovery
+list. On the retry path (goto restart), rports that were queued in an
+earlier pass are skipped by the list_empty() check, but the references
+taken for them in the current pass are never dropped, leaking one lport
+and one rport reference per retry.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-13-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Check list_empty() first and only take references for rports that are
+actually added to the local discovery list.
+
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Signed-off-by: Martin George <marting@netapp.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e88fd9fe81d7` to the checked-out Linux v7.3.6 tree.** A
-successful Spreadtrum audio probe creates a reserved-memory assignment
-that survives driver unbind. The same assignment leaks if audio
-component registration fails later in probe. With a coherent DMA pool,
-the stale assignment can make the next probe warn because the pool is
-still attached. The patch applies cleanly, and v7.3.6 already provides
-the managed helper it needs.
+**Backport `a563f13a54efb` to the checked-out v7.3.6 tree.** On a
+discovery retry, the local code takes a second pair of references for
+each remote port it revisits, but its cleanup loop releases only one
+pair per queued port. The extra references can keep both port objects
+allocated after teardown. The patch applies cleanly, the patched driver
+object builds, and six isolated tests of the patched function passed.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** `ASoC: sprd` is the subsystem prefix. The verb is
-  “Use.” The stated intent is to release the audio platform device’s
-  reserved-memory assignment on removal.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-  <liviu.dudau@arm.com>`, `Link: https://patch.msgid.link/20260902194712
-  .2003414-13-mukesh.ojha@oss.qualcomm.com`, and `Signed-off-by: Mark
-  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. The scope of Dudau’s
-  public review is qualified in phase 4.
-- **1.3 Record:** The author identifies an unmatched initialization call
-  and the absence of a remove callback. The message gives no affected
-  version, user report, crash trace, or reproduction procedure.
-  [Original submission](https://patch.msgid.link/20260902194712.2003414-
-  13-mukesh.ojha@oss.qualcomm.com)
-- **1.4 Record:** The API-conversion subject understates the change. The
-  body explicitly identifies a cleanup bug, and the local code confirms
-  that a successful assignment allocates persistent bookkeeping.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `nvme-fc`, action `fix`. The stated intent is
+to repair reference accounting in `nvme_fc_nvme_discovery_store()`. |
+| 1.2 Tags | `Reviewed-by: Laurence Oberman <loberman@redhat.com>` ·
+`Signed-off-by: Martin George <marting@netapp.com>` · `Signed-off-by:
+Keith Busch <kbusch@kernel.org>`. These are the complete trailers. |
+| 1.3 Body | The author identifies the retry, the two unmatched
+references, and the late list-membership check. The message gives no
+affected version, field report, crash trace, or test result. |
+| 1.4 Hidden fix | The subject explicitly identifies a reference leak.
+The diff confirms it. |
 
-## Phase 2 — Diff
+### Phase 2 — Diff and reference accounting
 
-- **2.1 Record:** One hunk changes `sprd_soc_platform_probe()` in
-  `sound/soc/sprd/sprd-pcm-dma.c`, with **1 insertion and 2 deletions**.
-- **2.2 Record:** The old probe passes `pdev->dev.of_node` and index `0`
-  to `of_reserved_mem_device_init_by_idx()`. The new probe calls
-  `devm_of_reserved_mem_device_init()`, which uses the same node and
-  index and registers a release callback on success. The local `np`
-  becomes unnecessary. Both versions warn on initialization failure,
-  continue to component registration, and return its result. [Local
-  probe](/home/sasha/linux-cve/sound/soc/sprd/sprd-pcm-dma.c:460) ·
-  [Managed helper](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:804)
-- **2.3 Record:** This is a resource-lifetime bug. Successful assignment
-  allocates an `rmem_assigned_device` and puts it on a global list.
-  Release removes the device’s entries, calls each provider’s release
-  operation when present, and frees the records. The established leak is
-  the assignment record and attached provider state.
-  [Assignment](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:704) ·
-  [Release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:778)
-- **2.4 Record:** Cleanup order is correct. The probe registers the
-  audio component after the memory assignment, and devres runs callbacks
-  in reverse order. The component therefore unregisters before the pool
-  detaches. The helper adds one small allocation that can fail with
-  `-ENOMEM`, in which case the driver takes its existing warning-and-
-  continue path. [Component registration](/home/sasha/linux-
-  cve/sound/soc/soc-devres.c:29) · [Devres release
-  order](/home/sasha/linux-cve/drivers/base/devres.c:540)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/nvme/host/fc.c`, **4 insertions and
+3 deletions**, all in one function. |
+| 2.2 Hunks | The first hunk skips an already-queued remote port before
+either `get`. The second makes insertion unconditional after both gets
+succeed. A failed remote-port get still drops the local-port reference
+before retrying. |
+| 2.3 Mechanism | An entry queued on the first pass owns one local-port
+reference and one remote-port reference. Before the fix, revisiting it
+acquired both again without adding a second entry. The drain therefore
+had no entry against which to release the extra pair. The leak is **one
+pair per already-queued remote port revisited**, so a single retry can
+leak several pairs. |
+| 2.4 Quality | The existing `nvme_fc_lock` protects both the membership
+test and insertion. Remote-port removal from the endpoint list also
+takes that lock before freeing the object, so examining `disc_list`
+during the locked walk is safe. The fix preserves event delivery, retry
+handling, and lock ordering. |
 
-## Phase 3 — Git history
+The acquisition and release sites can be read together in the [local
+discovery handler](/home/sasha/linux-cve/drivers/nvme/host/fc.c:3768).
+The corresponding release callbacks show which resources the leaked
+references retain. [Remote-port release](/home/sasha/linux-
+cve/drivers/nvme/host/fc.c:513) · [Local-port
+release](/home/sasha/linux-cve/drivers/nvme/host/fc.c:240)
 
-- **3.1 Record:** Blame identifies Baolin Wang’s `1587a061ef56` (“ASoC:
-  sprd: Add reserved DMA memory support”) as the introduction of the
-  unmatched call. Ancestry checks place it after v5.1 and in v5.2-rc1,
-  v5.2, and local `HEAD`. Its first mainline release was **v5.2**.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
-  blame-identified commit directly. It added the assignment to provide a
-  shared pool for audio DMA buffers. The subsequent local file history
-  contains no matching release.
-- **3.3 Record:** The relevant intervening changes include
-  `ba447289fd06`, which converted PCM buffer allocation, and
-  `595201d39108`, which removed redundant error messages. Neither
-  releases the OF assignment. The candidate was submitted in a series
-  but is independently applicable.
-- **3.4 Record:** Mukesh Ojha authored parallel conversions in MediaTek
-  and SOF audio drivers and signed off on the OF helper. The local ASoC
-  maintainer entry names Liam Girdwood and Mark Brown. Brown signed off
-  on this commit. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **3.5 Record:** The prerequisite is `b71ace1a003e` (“of: reserved_mem:
-  Introduce devres-managed initialization function”). It is an ancestor
-  of local `HEAD`. The tree contains the declaration, GPL export, and
-  configuration-disabled stub. No other series patch is required.
+### Phase 3 — Git history
 
-## Phase 4 — Mailing lists
+| Step | Record: |
+|---|---|
+| 3.1 Blame | James Smart’s `97faec531460c` introduced the gets, late
+membership check, retry, and drain together in 2018. Ancestry checks
+place its first release in **v4.20**, and confirm it is an ancestor of
+local `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer. Inspecting the
+commit identified by blame independently confirmed that it added the
+`nvme_discovery` sysfs attribute to replay discovery events that
+userspace may have missed. |
+| 3.3 File history | Recent changes include `62b70e6c87121` for
+controller removal and `56e6279266f69` for fabrics-option cleanup.
+Neither changes this handler. |
+| 3.4 Author | Martin George is a recurring NVMe contributor. Local
+history includes his earlier FC fix `614fc1c0d9804`. Keith Busch, the
+committer, is a listed NVMe host maintainer. |
+| 3.5 Prerequisites | The list node, lock, reference helpers, retry, and
+drain all exist locally. The patch introduces no helper or prerequisite
+commit. |
 
-- **4.1 Record:** `b4 dig` matched the upstream patch by patch ID. It
-  found v1 as patch 42/42 and v2 as patch 12/12. Mark Brown’s v1
-  feedback concerned splitting the broad conversion series and landing
-  the helper first. V2 was rebased. Brown’s v2 reply identifies the
-  exact Spreadtrum commit. I found no later revision or Spreadtrum-
-  specific objection in the retrieved discussion. [V1
-  patch](https://marc.info/?l=openbmc&m=178329450504389&w=2) · [V1 feedb
-  ack](https://lore.kernel.org/all/ceeca378-3c76-4b2c-81b4-
-  0ff1bb1e99be@sirena.org.uk/) · [V2 cover
-  letter](https://lists.openwall.net/linux-kernel/2026/09/02/2774)
-- **4.2 Record:** `b4 dig -w` confirmed that both ASoC maintainers,
-  Spreadtrum binding maintainers Orson Zhai, Baolin Wang and Chunyan
-  Zhang, and `linux-sound` were included. **Dudau’s archived review
-  explicitly names HDLCD, Komeda and Mali-DP.** I found no separate
-  Spreadtrum review from him and give that trailer no driver-specific
-  weight. [Dudau’s
-  reply](https://lore.kernel.org/all/akzliqtjZVwNw594@e142607/) ·
-  [Spreadtrum binding maintainers](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/sound/sprd,pcm-platform.yaml:9)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  thread and targeted archive searches supplied no affected-user count,
-  hardware test, or independent bug report.
-- **4.4 Record:** The other eleven v2 patches change other audio
-  drivers. Review comments on two sibling patches concerned an error
-  message and subject wording. Neither requires a change to the
-  Spreadtrum patch. [Series and file
-  inventory](https://lists.openwall.net/linux-kernel/2026/09/02/2774)
-- **4.5 Record:** Stable-list searches returned no matching discussion
-  of this conversion or the underlying cleanup bug. Direct archive
-  access was intermittent, so this establishes only what the searches
-  found.
+### Phase 4 — Mailing-list evidence
 
-## Phase 5 — Code semantics and reachability
+| Step | Record: |
+|---|---|
+| 4.1 Original review | `b4 dig` matched the exact patch ID. The October
+23, 2026 thread contains the submission, Laurence Oberman’s positive
+review, and Keith Busch’s upstream acceptance. The three messages
+contain no objection, requested change, test report, or stable
+nomination. [Original thread](https://lore.kernel.org/linux-
+nvme/20261023140057.6045-1-marting@netapp.com/T/) |
+| 4.2 Recipients | The submission went to `linux-nvme`, with Christoph
+Hellwig, Keith Busch, and Sagi Grimberg copied. All three are listed
+NVMe maintainers. Oberman supplied the review. [Review
+reply](https://lore.kernel.org/linux-
+nvme/cc8cee8648fd4a1614b71a49606c9520f87ae1e4.camel@redhat.com/) |
+| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
+The thread supplies no separate incident report or affected-user count.
+|
+| 4.4 Series | `b4 dig -a` identified one standalone v1. An independent
+archive subject search returned the submission and its two replies. No
+companion patch or later revision surfaced. |
+| 4.5 Stable discussion | Stable-archive searches for the function name
+in subjects and bodies returned zero matches. This finding is limited to
+those searches and carries no weight in the technical verdict. |
 
-- **5.1 Record:** `sprd_soc_platform_probe()` is the only modified
-  function. The patch adds no function.
-- **5.2 Record:** The sole driver reference installs it as
-  `sprd_pcm_driver.probe`. The platform bus invokes it for a matching
-  device. Its execution context is driver binding, outside the PCM
-  playback and interrupt paths. [Driver registration](/home/sasha/linux-
-  cve/sound/soc/sprd/sprd-pcm-dma.c:476) · [Platform
-  probe](/home/sasha/linux-cve/drivers/base/platform.c:1481)
-- **5.3 Record:** The probe calls reserved-memory initialization,
-  conditionally warns, then calls `devm_snd_soc_register_component()`.
-  That last call can fail after the memory assignment succeeds. The
-  driver core reaches `device_unbind_cleanup()` on both probe failure
-  and detach, and that function runs devres. [Probe
-  failure](/home/sasha/linux-cve/drivers/base/dd.c:764) ·
-  [Detach](/home/sasha/linux-cve/drivers/base/dd.c:1357) · [Common
-  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-- **5.4 Record:** Userspace can request detach through the owner-write-
-  only sysfs `unbind` attribute. Its handler calls
-  `device_driver_detach()`. The platform remove wrapper invokes a driver
-  callback only if one exists, and this driver supplies none. No
-  ordinary PCM operation or unprivileged trigger was established. [Sysfs
-  handler and mode](/home/sasha/linux-cve/drivers/base/bus.c:235) ·
-  [Platform remove](/home/sasha/linux-cve/drivers/base/platform.c:1519)
-- **5.5 Record:** Spreadtrum has no second cleanup site. A local sibling
-  driver, MediaTek MT8183, explicitly registers
-  `of_reserved_mem_device_release()` as a devres action after successful
-  initialization. [MT8183 implementation](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8183/mt8183-afe-pcm.c:798)
+### Phase 5 — Code semantics and reachability
 
-## Phase 6 — Local applicability
+| Step | Record: |
+|---|---|
+| 5.1 Function | The only changed function is
+`nvme_fc_nvme_discovery_store()`. |
+| 5.2 Caller | Its sole callback registration is the `nvme_discovery`
+device attribute. The FC class exposes the attribute on
+`fc_udev_device`. |
+| 5.3 Callees | Both port-get helpers use `kref_get_unless_zero()`. The
+drain removes each entry, calls `nvme_fc_signal_discovery_scan()`, then
+puts both ports. The signal helper emits a change event for a discovery-
+role remote port. |
+| 5.4 Reachability | A userspace sysfs write reaches
+`kernfs_fop_write_iter()` → `sysfs_kf_write()` → `dev_attr_store()` →
+the FC store callback. The attribute is root-owned and mode `0200` by
+default. This is an administrative rediscovery operation. |
+| 5.5 Similar patterns | A search of `drivers/nvme/host` found the
+`disc_list` initialization, release-time assertion, and this
+enqueue/drain loop. It found no sibling enqueue path requiring the same
+edit. |
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The unmatched call is present at [sprd-pcm-
-  dma.c:465](/home/sasha/linux-cve/sound/soc/sprd/sprd-pcm-dma.c:465).
-- **6.2 Record:** `git apply --check` succeeded. The local driver file
-  is byte-identical to the candidate’s parent blob. Applying the patch
-  to an isolated copy produced the exact upstream result blob,
-  `2d5ffbe17e814`. The patched driver and OF implementation both
-  compiled for arm64 with `CONFIG_ARCH_SPRD=y`, `CONFIG_SND_SOC_SPRD=m`,
-  and `CONFIG_OF_RESERVED_MEM=y`.
-- **6.3 Record:** The local probe, driver callbacks, platform DMA
-  cleanup, and path-limited history show no equivalent repair. The
-  earlier managed PCM-buffer conversion handles a different allocation.
+[Attribute declaration](/home/sasha/linux-
+cve/drivers/nvme/host/fc.c:3828) · [Sysfs write
+dispatch](/home/sasha/linux-cve/fs/sysfs/file.c:136) · [Device attribute
+dispatch](/home/sasha/linux-cve/drivers/base/core.c:2501)
 
-## Phase 7 — Subsystem
+### Phase 6 — Local applicability
 
-- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
-  changed code belongs to the Spreadtrum ASoC PCM DMA platform driver.
-  Its Kconfig option is `CONFIG_SND_SOC_SPRD`.
-  [Kconfig](/home/sasha/linux-cve/sound/soc/sprd/Kconfig:4)
-- **7.2 Record:** The driver directory receives periodic maintenance.
-  Its local history includes 2026 fixes for compressed-buffer sizing and
-  probe diagnostics. Blame still attributes this assignment to its
-  original 2019 commit.
+| Step | Record: |
+|---|---|
+| 6.1 Target | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138`. The Makefile agrees. The checked-out handler still takes
+both references before the membership check. |
+| 6.2 Application | `git apply --check --index --verbose` passed.
+Comparing the candidate’s parent with local `HEAD` found just one
+difference elsewhere in `fc.c`, in `nvme_fc_reconnect_or_delete()`. A
+scratch copy accepted the patch with zero fuzz. |
+| 6.3 Equivalent fix | The local function body, blame, and path-limited
+history confirm that the reference imbalance remains. The candidate
+itself is not an ancestor of `HEAD`. |
 
-## Phase 8 — Impact and risk
+### Phase 7 — Subsystem
 
-- **8.1 Record:** The affected population is systems using this driver
-  that successfully attach a reserved-memory region. I found no
-  `sprd,pcm-platform` node in the in-tree board DTS/DTSI files. The
-  binding example omits `memory-region`, so it cannot establish which
-  shipping boards exercise this path. [Binding
-  example](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/sound/sprd,pcm-platform.yaml:41)
-- **8.2 Record:** The trigger is successful assignment followed by
-  unbind or later probe failure. It requires no race. A missing region
-  takes the warning path before an assignment record is created.
-- **8.3 Record:** **MEDIUM severity.** The old code leaves kernel
-  bookkeeping and provider state attached. With a coherent pool, rebind
-  of the same device can get `-EBUSY` because `dev->dma_mem` is still
-  set, producing the driver’s warning. With a CMA pool, another
-  successful initialization can add another record. A crash, loss of
-  audio, or exhaustion of the entire reserved region was not verified.
-  [Coherent-pool busy check](/home/sasha/linux-
-  cve/kernel/dma/coherent.c:87) · [Coherent-pool
-  release](/home/sasha/linux-cve/kernel/dma/coherent.c:358) · [CMA
-  callbacks](/home/sasha/linux-cve/kernel/dma/contiguous.c:493)
-- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
-  restores the resource lifetime on two concrete paths. It changes one
-  call in probe, preserves the region selection and warning policy, and
-  has the prerequisite already available locally.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** for hosts using NVMe over Fibre
+Channel. `CONFIG_NVME_FC` selects this transport. The workspace’s
+current `.config` disables it, but the affected source is present and
+buildable in this tree. |
+| 7.2 Activity | The 20 most recent local NVMe host commits include
+multiple November 2026 fixes. Blame nevertheless traces this particular
+loop back to its original 2018 implementation. |
 
-## Phase 9 — Synthesis
+### Phase 8 — Impact and risk
 
-- **9.1 Record:** The evidence for backporting is the unmatched
-  allocation, the provider-specific rebind consequence, correct teardown
-  order, clean application, and successful targeted tests. The
-  limitations are narrow hardware exposure, one additional devres
-  allocation, and lack of a hardware runtime result. The deployed-board
-  population remains unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:10)
+| Step | Record: |
+|---|---|
+| 8.1 Population | Hosts using the NVMe/FC transport with registered
+ports and an administrative discovery scan. |
+| 8.2 Trigger | A scan queues at least one remote port, a later remote-
+port get fails, and the retry revisits the queued entry. The release
+path explains how a port can still be listed while its reference count
+has reached zero. Ordinary unprivileged users lack write access under
+the default permissions. Field frequency is unverified. |
+| 8.3 Severity | **MEDIUM** for this administrative path. Extra
+references prevent final release of port allocations and associated IDs.
+The retry limit bounds retries within a write but does not recover
+leaked references. No crash, corruption, or field outage was
+established. |
+| 8.4 Trade-off | The benefit is correct teardown on an affected host.
+Regression risk is **low** because the change restores one reference
+pair per queued entry under the existing lock. The clean build and
+focused tests support that assessment. |
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Verified callback order, arm64
-  compilation, and six mocked probe/teardown cases. |
-  | Fixes a real bug | PASS | A successful assignment creates a list
-  entry that the old teardown leaves behind. |
-  | Important issue | PASS | Persistent resource leak and a concrete
-  coherent-pool reassignment failure. |
-  | Small and contained | PASS | One function, one insertion, two
-  deletions. |
-  | No new feature or API | PASS | The driver adopts an existing
-  exported helper. |
-  | Applies to this tree | PASS | Exact preimage match, clean apply
-  check, and successful compilation. |
+### Phase 9 — Stable decision
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver resource-leak fix.
-- **9.4 Record:** Backport the commit unchanged to the checked-out tree.
+**9.1 Record:** The evidence for inclusion is the demonstrable ownership
+imbalance in v7.3.6, a standalone correction, upstream review, clean
+application, successful compilation, and focused tests. The limiting
+factors are the administrative trigger, unknown field frequency, and
+absence of a hardware runtime test.
 
-## Verification
+**9.2 Record:**
 
-- **Phase 1:** Located the upstream object on `origin/master`, confirmed
-  ancestry there, and compared its subject, body, and trailers with the
-  supplied candidate.
-- **Phase 2:** Inspected `git show --numstat --patch`, both OF
-  initialization APIs, the assignment list, the release routine, the
-  ASoC devres wrapper, and reverse-order callback execution.
-- **Phase 3:** Ran bounded blame, inspected `1587a061ef56` and
-  `b71ace1a003e`, checked ancestry with `git merge-base --is-ancestor`,
-  and reviewed file-, directory-, and author-limited history.
-- **Phase 4:** Ran `b4 dig` in match, revision, recipient, and mbox
-  modes. The initial lookup returned HTTP 503. A retry found the patch.
-  I read the 16-message v2 thread and relevant v1 replies. Direct web
-  requests also encountered access errors. Mailing-list mirrors and
-  `lei` searches supplied the additional results reported above.
-- **Phase 5:** Semcode was unavailable. Source searches and direct reads
-  traced the platform callback, sysfs detach, probe-failure cleanup,
-  devres release, provider callbacks, and MT8183 comparison.
-- **Phase 6:** Checked the release tag and Makefile version, compared
-  Git blobs, ran `git apply --check`, cross-compiled both objects, and
-  used `nm` to confirm that the driver references the symbol defined by
-  the OF object.
-- **Phase 7:** Checked the driver Kconfig, Makefile, maintainer entry,
-  binding, and last 20 directory commits.
-- **Phase 8:** Checked the coherent and CMA provider implementations,
-  sysfs permissions, and board DTS/DTSI files. A host harness using the
-  patched probe and actual managed-wrapper bodies passed normal
-  teardown, rebind, component-registration failure, absent region, and
-  both devres-allocation failure cases. The harness mocked the providers
-  and devres machinery.
-- **Phase 9:** Compared those results with the local stable rules.
-  **Unverified:** execution on Spreadtrum hardware, field incidence, and
-  any separate driver-specific test or review by Dudau. The decision
-  rests on the local code and verified backport behavior.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | One successful reference
+pair per new list entry. Six isolated cases passed against the patched
+function, and the patched driver object compiled. |
+| Fixes a real user-affecting bug | **PASS** | An accessible sysfs
+operation can leave port references outstanding after the scan and
+prevent final cleanup. |
+| Important issue | **PASS** | Persistent resource retention across port
+teardown is a substantive driver defect. |
+| Small and contained | **PASS** | Seven changed lines in one function.
+|
+| No new feature or API | **PASS** | The existing attribute,
+permissions, event interface, and function signature are preserved. |
+| Applies to the local tree | **PASS** | The unmodified patch passed the
+index check and applied with zero fuzz. |
+
+**9.3 Record:** No exception category is needed. This qualifies as a
+reference-leak fix.
+
+**9.4 Record:** The narrow fix and verified cleanup benefit justify
+inclusion in v7.3.6. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate by exact subject on `origin/master`. Read
+its full message, author, committer, and trailers with `git show`. |
+| 2 | Checked the diff, blob statistics, full local function, list
+implementation, and both port-release callbacks. Confirmed `+4/−3`, the
+locking scope, and one put pair per drained entry. |
+| 3 | Ran line-range blame, inspected `97faec531460c`, and checked
+ancestry against v4.19, v4.20-rc1, v4.20, and `HEAD`. Reviewed path-
+limited file, function-name, and author history and the relevant
+`MAINTAINERS` entries. |
+| 4 | Ran `b4 dig` with the base, `-a`, `-w`, and `-m` forms. Direct web
+and compound archive queries encountered access errors, including HTTP
+403/503. The saved `b4` thread, direct lore mbox, and `lei` recovered
+the discussion. Simpler `lei` queries succeeded for revision and stable-
+list checks. |
+| 5 | Semcode was unavailable. Used Git/source searches to trace the
+attribute registration, write dispatch, default ownership, kref helpers,
+discovery event, and every host-side use of `disc_list`. |
+| 6 | Checked the tag, Makefile, `HEAD`, source against the index,
+candidate ancestry, parent-to-local file differences, scoped history,
+and clean application. Confirmed the checkout’s `fc.c` remained
+unchanged. |
+| 7 | Read the transport Kconfig, Makefile, `.config`, maintainer
+entries, and the latest 20 local NVMe host commits. |
+| 8 | Compared unregister and release with the scan’s retry and drain.
+**Unverified:** production incidence, affected-user count, and hardware
+runtime behavior. |
+| 9 | Built the patched `fc.o` with local Kbuild and verified the
+callback symbol with `nm`. Compiled and ran the patched function with
+mocked reference, lock, and event helpers. Empty scan, ordinary scan,
+unavailable local port, successful retry, retry exhaustion, and already-
+queued port all passed. `checkpatch.pl` reported no style problems. |
 
 **YES**
 
- sound/soc/sprd/sprd-pcm-dma.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/nvme/host/fc.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/sprd/sprd-pcm-dma.c b/sound/soc/sprd/sprd-pcm-dma.c
-index f509a4601de25..2d5ffbe17e814 100644
---- a/sound/soc/sprd/sprd-pcm-dma.c
-+++ b/sound/soc/sprd/sprd-pcm-dma.c
-@@ -459,10 +459,9 @@ static const struct snd_soc_component_driver sprd_soc_component = {
+diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
+index ba188e52b5e71..26b9f59c3a549 100644
+--- a/drivers/nvme/host/fc.c
++++ b/drivers/nvme/host/fc.c
+@@ -3782,6 +3782,9 @@ static ssize_t nvme_fc_nvme_discovery_store(struct device *dev,
+ restart:
+ 	list_for_each_entry(lport, &nvme_fc_lport_list, port_list) {
+ 		list_for_each_entry(rport, &lport->endp_list, endp_list) {
++			/* skip rports already queued for discovery */
++			if (!list_empty(&rport->disc_list))
++				continue;
+ 			if (!nvme_fc_lport_get(lport))
+ 				continue;
+ 			if (!nvme_fc_rport_get(rport)) {
+@@ -3803,9 +3806,7 @@ static ssize_t nvme_fc_nvme_discovery_store(struct device *dev,
+ 				       "failures\n");
+ 				goto process_local_list;
+ 			}
+-			if (list_empty(&rport->disc_list))
+-				list_add_tail(&rport->disc_list,
+-					      &local_disc_list);
++			list_add_tail(&rport->disc_list, &local_disc_list);
+ 		}
+ 	}
  
- static int sprd_soc_platform_probe(struct platform_device *pdev)
- {
--	struct device_node *np = pdev->dev.of_node;
- 	int ret;
- 
--	ret = of_reserved_mem_device_init_by_idx(&pdev->dev, np, 0);
-+	ret = devm_of_reserved_mem_device_init(&pdev->dev);
- 	if (ret)
- 		dev_warn(&pdev->dev,
- 			 "no reserved DMA memory for audio platform device\n");
 -- 
 2.53.0
 
