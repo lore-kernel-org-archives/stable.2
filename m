@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874450;
-	b=3p8amtASWlpsP+Qx8E5Zdy0l0Uammvriohc6yuSWgzMi+qphBKSzEDeUU9gOA5XllXFM
-	 pKyRSSzeKWLnB+iV0OI7NFC2z3bafajqos7O7lEZeyq2xbXZU0K/ySCJ+t39EfB6bkD/1
-	 62GlcB668uso7aLiDG9LttvwwqNj+BbB9mM3Pc++P+eOLn2HsM306wCG3GB0Uwa/3CDti
-	 MiP6ltkO11A0MKGdl61roUS+AyYnswfxcg28ue9AKvaVCBJz8unMBgzH+Vkw8g0iiLzyY
-	 djDXuFSXfW3tIczfCqnCC6w3cBNQRMrGgpTNA081F8Mheg7duEHW62fUiG//MTnE6Wg==
+	t=1797874456;
+	b=DDZJqU2qcXzPYZirlmSe1j3+MnGCKDx1qcblIP/dSAUU1NVzUoDJ6MgXNPftuVJsTWly
+	 QrLIgj0+LqMWoldJ5PJB4cl/ldSfp9cbUPW/aSC8qXIDgKzIBxHRMB2y2laJVDg3QPIQa
+	 R4+jU/cXm7FirlIxHQougPA0Fur76hAqMPhVWxmFEhe8k5CjnDBS+IM9Izns/DK5Ah7Ci
+	 IeHSZ1wl3CqjpjnaxdEFHvpsKATvhEYcXQ9mV0VUmSZACmiYtmyYA4Ox7CTVp88igRNBy
+	 MJrTF62+qQPe2TyVMCH6pmX2BgCTA+07Uti7V2qB/WvCMEQV/JuLnmptiFQbMdE7H8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874456;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=WNcnm3H0AJmj3dfpvd35tgUQiMNeBdCpOSBTErEYaS8=;
-	b=bgeSIrH30UqQVb+6WpqBpK0r7HgMfYqxkOyDkqCFdDHeG901/JK1Xx1OyxVJUU/3gc4b
-	 hTVLAD4SMtDrUu41jet/1Mx+5w4doeUdGYwpDla8sDYXym6qoaz53WRYYvjZl2Nf8E5j/
-	 zAiKIpY/JBMosMGZgb0wnqT3pSp/oCZ45iqxv5b3xd1i6hmuBh9475bMd9LGGPLDdvF2O
-	 GafYbBGeDMbzlt1mpAuXowY8KfvQmRzL7fMjpGUlao8fQx/iMpe32/gSvzL+6P3USZsM7
-	 mwWVT2PaVEYnKCC+adh0HLzEn30zE/D4/Av+ibrIulvxH2p0C7raMzyNjuwYFt0o+yQ==
+	bh=XC9+EvUh0ybaskZQa8OMb3sfwYQwEDJ/Xs2bkMOck9I=;
+	b=wgLScZGoS0P0ouZTs4idYPYt98+1+x2PA5Yn90B/0NY84KOkvGQNCs5PPEqMbjMBqbb0
+	 MZywTE62XM49pvx/luYRw8RWxc+8Gjj2pga3G3zgshLF6w94p42PCjCFi666WWCoHbpBp
+	 wTc98ol3vPGwUwl2olNhQ0BDVe1l6P+XbBzLxe2nJR71u0AW2HlyucjYX6WainJqWWnc5
+	 Ejlo/FHnglpgCyGa9UGA/IZqpzRYZvgDmrw48FQ/Ja7QBbxIzWI5r2PfdLGEbhnSgjGlo
+	 A+XfwN5mii68caZmcdBH6IJXX6wc59RpYkoxhpYNAlc1usQZ+YzWdYNAsf+YglvuHXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OV3DhYU4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndXE55Vm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99482606F16C;
-	Mon, 21 Dec 2026 17:34:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C610606F16C;
+	Mon, 21 Dec 2026 17:34:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OV3DhYU4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 080591F000DD;
-	Mon, 21 Dec 2026 17:34:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndXE55Vm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9271F008B5;
+	Mon, 21 Dec 2026 17:34:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874450;
-	bh=WNcnm3H0AJmj3dfpvd35tgUQiMNeBdCpOSBTErEYaS8=;
+	s=k20260515; t=1797874456;
+	bh=XC9+EvUh0ybaskZQa8OMb3sfwYQwEDJ/Xs2bkMOck9I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OV3DhYU4LnBCX/X6taOuPSp0AVdteRlhzQZ8UbJrS8EykHgsLFBKRNKcP09rPjlde
-	 pl+deytDhJEonLWTHaSSZ51dP4EQlZzC13UdsAWaQqmeyGZ+GOLGgU4ogQ2AXgaDyK
-	 LLAkxUQH4z2xQpQW1u3ZW1LNpMH/sZlQ3Krb7RQYQzOIm0nHtN4HM/DFAGCLFuCPg3
-	 qpEZIw4CeYlkkib3o/HW4aKOqOLXmulT31H/oX3igxGOze5JwYoGqfHCG+gIKharSd
-	 icFOz/7oC1ZnAxt+eP2tTvM2XCqW0YoIFVPBEompWhtmAJqeCqpd3RTj9Xpad2iMVw
-	 mGYwn+HWSnYiw==
+	b=ndXE55VmePdAeH4zhQ4CY8A9/7yX6C3GfJZz3x0B+aEPrAvb1ndqbO0W6o8SfLE9e
+	 PB+5fYvwBEYIM+702eN0Ct4ImWvYkGQ6luSGrPxXkAhk2kM8ws3u1T2hwxRbKJ8sEi
+	 hIfawPsNCwHZQIQ0oMV3HT2MxB92NIXSKumlaVUA3OSXfBInZzPB03mBZkj4ZmWA1c
+	 VcJ71Z9KbTkvkyzRIxuZ6fFXw2L6qYP2tJX5sgzScqXLxC2Y/tqzt5ahJ7C2XWM9K1
+	 BsoNhXYncnD/IwepbSfmBGDMEJ8/cmIrvUbSBDznnZtL6bkKlP0rHmA3+f0sPaeddI
+	 bimjW6sO2GAgw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Hawking Zhang <Hawking.Zhang@amd.com>,
-	Mukul Joshi <mukul.joshi@amd.com>,
-	Horatio Zhang <hongkun.zhang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Fan Ye <fy15309206903@gmail.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	andreas.noever@gmail.com,
+	michael.jamet@intel.com,
+	YehezkelShB@gmail.com,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: Enable translate further for gc v12_1 v3
-Date: Mon, 21 Dec 2026 11:59:45 -0500
-Message-ID: <20261221171316.1184659-670-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] thunderbolt: Stop waiting on a path pending bit that never clears
+Date: Mon, 21 Dec 2026 11:59:49 -0500
+Message-ID: <20261221171316.1184659-674-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,469 +72,486 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Hawking Zhang <Hawking.Zhang@amd.com>
+From: Fan Ye <fy15309206903@gmail.com>
 
-[ Upstream commit e37e02f74b46fa8f382ea6b4f8212724500d762e ]
+[ Upstream commit ae35035da9dace0557ae61f4d4b8e7b720735954 ]
 
-Enable translate further for gc v12_1 to resolve
-the tlb reach issue
+__tb_path_deactivate_hop() waits up to 500 ms for a hop's pending bit to
+read back clear. On an ASMedia ASM4242 host router the host interface
+adapter latches it once enough frames have gone through the DMA ring and
+never clears it again: the teardown finds it already set, seconds after
+the last frame and with the path still up. USB4 v2 table 8-23 has the
+field read only and zero unless packets belonging to the path are waiting
+to be dequeued, so the wait is right and this adapter is not.
 
-v2: ensure PTE.P is set to 1 for leaf PTE
+Make the wait a per-adapter length and quirk those routers to zero, which
+leaves the loop reading the bit exactly once. A hop that does drain still
+says so on that read, and one that does not answers -ETIMEDOUT without
+burning the timeout: bringing the interface down takes 6 ms where it took
+506.
 
-v3: Do not clear the P bit when it has been set
-on a PDB0 entry by the common VM update code
-
-Signed-off-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>
-Reviewed-by: Horatio Zhang <hongkun.zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Assisted-by: Claude:claude-opus-5
+Signed-off-by: Fan Ye <fy15309206903@gmail.com>
+Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6, and GC 12.1 still programs a 57-bit,
-5-level GPU VM without translate-further. This commit turns that mode on
-and keeps the PDE P bit the common VM code already sets, which is the
-configuration this driver was written for.
+The ASM4242 pending-bit stall is still present in this 7.3.6 tree, and
+the patch is a small hardware quirk that removes a wait which cannot
+succeed on that adapter.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Record: [drm/amdgpu] [Enable] [turn on translate-further
-for GC 12.1 to fix a TLB reach failure]. The subject verb is “Enable”;
-the body states the purpose is to resolve a TLB reach issue. “v3” is a
-patch revision, not “patch 3/N”.
+**Step 1.1.** Subsystem `thunderbolt`, action "stop waiting". Intent: do
+not poll a hop Pending Packets bit that an ASMedia ASM4242 host
+interface adapter never clears.
 
-**Step 1.2.** Record:
-- No Fixes: tag (expected for this review)
-- No Reported-by:, Tested-by:, Link:, or Cc: stable
-- Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>
-- Reviewed-by: Horatio Zhang <hongkun.zhang@amd.com>
-- Signed-off-by: Hawking Zhang <Hawking.Zhang@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer)
-- No Sasha Levin tag on the commit itself
+**Step 1.2.** Tags present:
+- `Assisted-by: Claude:claude-opus-5`
+- `Signed-off-by: Fan Ye <fy15309206903@gmail.com>`
+- `Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>`
+  (Thunderbolt maintainer)
 
-**Step 1.3.** Record: GC 12.1’s TLB cannot cover the VM the driver
-builds. v2 keeps PTE.P set on leaf PTEs (`AMDGPU_PTE_IS_PTE`). v3 stops
-clearing the P bit on a PDB0 entry after the common VM update path has
-set it. No stack trace, version range, or external bug URL. The failure
-mode named by the author is a TLB reach failure, which on this hardware
-shows up as GPU page-table walks and VM faults once the walker depth and
-PDE flags disagree.
+No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Cc: stable`,
+or `Link:` on the committed message. That absence is expected for this
+review. The maintainer sign-off is the notable tag.
 
-**Step 1.4.** Record: This is a hardware-programming bug fix written as
-an enablement. The hub code already branches on
-`adev->gmc.translate_further` for L2 bank and fragment size; the flag is
-never set for GC 12.1, so that branch is dead and the TLB stays in the
-small-fragment configuration.
+**Step 1.3.** `__tb_path_deactivate_hop()` waits up to 500 ms for
+`hop.pending` to read back clear. On ASM4242 the host interface adapter
+latches that bit after enough DMA frames and never clears it, even
+seconds after the last frame and while the path is still up. USB4 v2
+table 8-23 defines the field as read-only and zero unless packets for
+that path are waiting to be dequeued, so the wait is correct for
+compliant adapters and wrong for this one. The fix makes the wait per
+adapter and sets it to 0 on these routers, so the loop reads the bit
+once. A hop that has drained is reported on that read; one that has not
+returns `-ETIMEDOUT` without the 500 ms. Measured result: bringing the
+interface down takes 6 ms instead of 506 ms.
+
+**Step 1.4.** This is an explicit bug fix, not a cleanup. It is also a
+hardware quirk for a non-compliant host router.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: Four files, about +16/−9 in the submitted patch.
-- `gfxhub_v12_1.c`: `gfxhub_v12_1_xcc_setup_vmid_config()`
-- `gmc_v12_0.c`: `gmc_v12_0_early_init()`, `gmc_v12_0_sw_init()`
-- `gmc_v12_1.c`: `gmc_v12_1_get_vm_pde()`
-- `mmhub_v4_2_0.c`: `mmhub_v4_2_0_mid_setup_vmid_config()`
+**Step 2.1.** Four files, about +26/−1:
+- `drivers/thunderbolt/path.c` — one line in
+  `__tb_path_deactivate_hop()`
+- `drivers/thunderbolt/quirks.c` — `quirk_stuck_pending()` and one table
+  entry
+- `drivers/thunderbolt/switch.c` — `TB_PORT_PENDING_TIMEOUT` (500) and
+  the port initializer
+- `drivers/thunderbolt/tb.h` — `struct tb_port.pp_timeout_msec`
 
-Scope: single-subsystem, GC 12.1 VM init. Not a refactor.
+Scope: single-subsystem, surgical.
 
-**Step 2.2.** Record:
-- GFXHUB and MMHUB VMID setup: if `translate_further` is set, program
-  `PAGE_TABLE_DEPTH` as `num_level - 1` and leave block size alone;
-  otherwise keep today’s `block_size - 9` and the full depth. Non-TF
-  ASICs keep the old register values.
-- `gmc_v12_0_sw_init()` for `IP_VERSION(12, 1, 0)`: set
-  `adev->gmc.translate_further` when `num_level > 1`, and set
-  `init_pte_flags = AMDGPU_PTE_IS_PTE` there. The same flag assignment
-  is removed from `early_init`.
-- `gmc_v12_1_get_vm_pde()`: delete the PDB0 path that clears
-  `AMDGPU_PDE_PTE_GFX12`. PDB1 still gets block-fragment size 0x9 when
-  the P bit is not already set.
+**Step 2.2.**
+- `path.c`: the drain deadline changes from a hard-coded 500 ms to
+  `port->pp_timeout_msec`. The do-while still reads at least once.
+  Timeout 0 means one read, then `-ETIMEDOUT` if `pending` is set.
+  `usleep_range(10, 20)` is microseconds, so the extra sleep is not
+  another 500 ms wait.
+- `switch.c`: every port starts at 500 ms, including the early return
+  for the control adapter, which is set first.
+- `quirks.c`: for router config vendor `0x174c` device `0x2428`, NHI
+  ports (`tb_port_is_nhi()`) get timeout 0.
+- `tb.h`: documents that 0 means a single read. The field is internal to
+  the Thunderbolt driver.
 
-**Step 2.3.** Record: Logic and hardware-configuration fix. GC 12.1 asks
-for a 57-bit VM (`amdgpu_vm_adjust_size(..., 9, 4, 57)`, comment
-“5-level page support”) but never sets translate-further. With the flag
-clear, L2 uses `BANK_SELECT` 9 and big-K fragment 6. With the flag set,
-the same function already programs bank 12 and fragment 9. Walker depth,
-block size, L2 fragment, and the PDE P bit have to match. v3 is required
-so a PDB0 entry that the common updater marked as a PTE stays a PTE. On
-GFX12, bit 63 is `AMDGPU_PDE_PTE_GFX12` / `AMDGPU_PTE_IS_PTE`. Older GMC
-versions clear that bit on PDB0 under translate-further; this patch
-deliberately does not.
+**Step 2.3.** Hardware quirk plus a logic change. The hop is still
+disabled before the wait. Flow-control clearing still happens only when
+`pending` reads clear. On ASM4242 the stuck bit still yields
+`-ETIMEDOUT`; the driver just stops blocking for a clear that will not
+come. Every other adapter keeps 500 ms.
 
-`GCVM_CONTEXT1_CNTL.PAGE_TABLE_DEPTH` on GC 12.1 is a 3-bit field (`mask
-0xE`), so a depth of 4 fits. The walk is not truncated today. The defect
-is TLB reach and PDE-bit agreement, not an overflow of the depth
-register. `num_level > 1` also avoids decrementing a 0- or 1-level VM.
-
-**Step 2.4.** Record: The final v3 diff is small and matches
-`gfxhub_v1_0_setup_vmid_config()`, which has used this depth/block-size
-split for years. Regression risk is limited to GC 12.1 VMs: other IPs
-leave `translate_further` false and take the unchanged else branch. The
-risky part is the GFX12-specific choice to keep the P bit; that is
-exactly what v3 changed after v2, and it matches
-`amdgpu_vm_pte_update_flags()` / `amdgpu_vm_pt_clear()`, which set
-`AMDGPU_PDE_PTE_FLAG()` before calling `get_vm_pde()`.
+**Step 2.4.** Obviously equivalent for non-matching hardware: the
+constant 500 moves into a field initialized to 500. On ASM4242, author
+measurements (below) show that once the bit is set it does not clear in
+30 s or across module reload, and when a hop will drain it is already
+clear on the first read. Outcome of success versus timeout does not
+change; only the failure latency does. No new API, no lock, no change to
+the hop programming sequence. Regression risk is low and confined to
+that router’s host interface adapter.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: The unfixed lines are in this tree.
-- `block_size -= 9` in `gfxhub_v12_1.c` comes from `e87bfaf55e7311`
-  (Hawking Zhang, 2025-02-24), the original GFXHUB 12.1 bring-up.
-- The PDB0 P-bit clear comes from `5056b75fedc01d` (Hawking Zhang,
-  2025-02-24), “Add gmc v12_1 gmc callbacks”.
-- `init_pte_flags = AMDGPU_PTE_IS_PTE` comes from `db29ddf6505f3e`
-  (Mukul Joshi, 2025-04-24), “Add per-ASIC PTE init flag”, which is the
-  v2 requirement and is already in 7.3.6.
-- The 57-bit / 5-level VM comes from `6f744d7976e491` (Philip Yang,
-  2025-04-25), “Enable 5-level page table for GFX 12.1.0”. That commit
-  does not set `translate_further`.
+**Step 3.1.** `git blame` of `drivers/thunderbolt/path.c` line 401: the
+500 ms wait comes from `4944269305df09` (`thunderbolt: Properly disable
+path`, 2019-04-18), which is an ancestor of `HEAD`. The pending check
+itself is from `44242d6c9703` (2018). This tree still has the hard-coded
+timeout. `pp_timeout_msec` and `quirk_stuck_pending` are absent.
 
-**Step 3.2.** Record: No Fixes: tag. The gap is the 5-level VM
-enablement without the matching TLB mode. That commit is an ancestor of
-HEAD.
+**Step 3.2.** No `Fixes:` tag. The behavior being corrected is the 2019
+drain wait, which is in this tree.
 
-**Step 3.3.** Record: Recent history on these files is GC 12.1 VM flush,
-TLB invalidation, and DMA-mask work. Nothing in this tree sets
-`translate_further` for v12. The same pattern already exists for older
-GC: `d728eda3c59da` (“Enable translate further for GC v9.4.3”, “To
-extend UTCL2 reach”). This change is standalone relative to the code in
-7.3.6.
+**Step 3.3.** Related commits already in this tree:
+- `68bf02b6b4ad3` (`net: thunderbolt: Tear down DMA paths before
+  stopping the rings`, 2026-08-06). Stops the rings only after path
+  teardown. On ASM4242, stopping the rings first left in-flight frames
+  with nowhere to drain, the pending bit never cleared, and repeated
+  teardowns could take down the XDomain control channel until a power
+  cycle. That ordering bug is already fixed here.
+- `7e49bb89df860` and `1881f2efbf7f7` are also present. The author’s
+  test base included all three and still saw the latch.
+- `395e9f2967a7a` (Anker Prime TB5 CLx quirk, 2026-09-28) is in
+  `quirks.c` and is not in the patch context.
 
-**Step 3.4.** Record: Hawking Zhang wrote the GC 12.1 GMC and GFXHUB
-code this patch corrects. Mukul Joshi, who reviewed it, wrote the GFX12
-PTE-init and translate-further no-retry flag work (`37a0bad677a76`).
-Alex Deucher applied it.
+This commit is standalone. It does not depend on the companion series
+patch that propagated teardown errors; `tb_path_deactivate()` is still
+`void` here, and the committed diff does not touch that.
 
-**Step 3.5.** Record: The patch uses `translate_further`, `num_level`,
-`init_pte_flags`, `AMDGPU_PTE_IS_PTE`, and `AMDGPU_PDE_PTE_GFX12`, all
-present here. It does not depend on later upstream cleanups (dropping
-`BUG_ON` in PDE checks, `mmhub.inst_mask`, or global MMHUB register
-accessors). Those only change hunk context. `init_pte_flags` is read
-from SVM unmap and VM updates after init, not between `early_init` and
-this `sw_init` assignment, so moving it is safe.
-`gmc_v12_0_early_init()` already sets `noretry_flags` to
-`AMDGPU_VM_NORETRY_FLAGS_TF`, which the VM code uses for both TF and
-non-TF invalid PTEs.
+**Step 3.4.** Mika Westerberg is the Thunderbolt maintainer and signed
+off. Fan Ye is the author. A maintainer reply on the earlier draft
+pointed at `68bf02b6b4ad3` as a possible existing fix; the landed quirk
+was signed off two days later, after the author had already measured
+with that commit applied.
+
+**Step 3.5.** Symbols the diff uses all exist here: `tb_port_is_nhi()`,
+`tb_switch_for_each_port()`, `tb_init_port()`, `tb_check_quirks()`,
+`TB_TYPE_NHI`. Ports are allocated with `kzalloc_objs()`.
+`tb_switch_add()` calls `tb_init_port()` and then `tb_check_quirks()`,
+so the default 500 ms is installed before the quirk overrides NHI ports.
+No missing prerequisite.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: The commit is not in this checkout, so `b4 dig -c
-<sha>` cannot be used. Lore search found the submission as `[PATCH
-13/13]` from Alex Deucher, 2026-08-21, containing Hawking Zhang’s v3
-text and the same diff. It was merged via the amd-drm-next-7.4 pull
-(2026-09-10). No NAK and no stable nomination showed up on that message.
-v1 and v2 were not found as separate public posts; the changelog is the
-only record of those revisions.
+**Step 4.1.** `b4 dig` was not usable: the commit is not in this
+checkout. Lore search returned HTTP 403; OpenWall returned 504. The
+thread was recovered from the lkml archive and a mirror.
 
-**Step 4.2.** Record: Reviewed-by Mukul Joshi and Horatio Zhang are in
-the message. Alex Deucher sent and signed off. No extra public reviewer
-thread was retrieved.
+Message `<20260809-b4-tb-teardown-v1-0-c88bbfe5c127@gmail.com>` (9 Aug
+2026) was a two-patch series. Patch 2/2 was a different implementation:
+a `no_drain_status` flag that, after one timeout on any NHI, skipped the
+wait and returned success. The author called that patch the one they
+were least sure of, and wrote that they could not show skipping the wait
+is safe. Controllers sometimes stop answering config space (`-110`, cold
+boot to recover); that happened on unmodified kernels at the same rate
+and did not fall inside the link-cycle runs.
 
-**Step 4.3.** Record: No bugzilla, syzbot, or user report is linked. The
-only problem statement is the author’s “tlb reach issue”.
+The committed patch is not that draft. It is a vendor quirk, still
+returns `-ETIMEDOUT` when the bit is set, and does not disable the wait
+for any other adapter that happens to time out once. Commit date 12 Aug
+2026, maintainer `Signed-off-by`. No NAK of the landed form was found.
+No later revert showed up in the current mainline copies of `quirks.c` /
+`switch.c` / `tb.h`.
 
-**Step 4.4.** Record: It was mailed as 13/13. The cover letter was not
-retrieved. The diff does not call into anything those other patches add.
-A later patch, “keep the address of cleared PDEs with translate further”
-(Bob Zhou, 2026-11-26), fixes GMC9 cleared-PDE addresses
-(`gmc_v9_0_get_vm_pde()` setting bit 12). It is not a follow-up to this
-GC 12.1 change, and Christian König reviewed that other patch. It does
-not have to land with this one.
+Measured on two ASM4242 hosts, `hw_vendor_id 0x174c`, `hw_device_id
+0x2428`, NVM `200011.250708`, on a base that already contained
+`68bf02b6b4ad`:
+- Ring 128: 100 frames, 0/5 teardown failures; 120 frames, 5/5. Ring
+  256: 240 frames 0/5, 260 frames 5/5. The bit read before the disable
+  write matched the outcome.
+- Bit still set after 30 s (237528 reads), after 60 s idle, and across
+  module reload. The lane-adapter hop of the same tunnel drained on the
+  first read (~125 µs).
+- 200 up/down cycles: 213 and 206 timeouts without the change. Traffic
+  still ran at full rate, so the stuck bit is not a queue of real
+  packets.
+- Wall clock dropped by about 110 s over those 200 cycles, matching a
+  500 ms timeout per cycle. The committed message’s 506 ms to 6 ms is
+  the same measurement on one interface down.
 
-**Step 4.5.** Record: No stable-list discussion of this commit was
-found.
+**Step 4.2.** Recipients were Andreas Noever, Mika Westerberg, Yehezkel
+Bernat, `linux-usb`, `linux-kernel`. Mika replied.
 
-## Phase 5: Code paths
+**Step 4.3.** No separate bugzilla or syzbot report. The report is the
+author’s two-host measurement, with device IDs that match the quirk
+entry.
 
-**Step 5.1.** Record: `gfxhub_v12_1_xcc_setup_vmid_config`,
-`mmhub_v4_2_0_mid_setup_vmid_config`, `gmc_v12_0_early_init`,
-`gmc_v12_0_sw_init`, `gmc_v12_1_get_vm_pde`.
+**Step 4.4.** The original 1/2 ("report DMA path teardown failures") is
+not in this commit and is not required for it. Netdev patches 1 and 2
+from that investigation (`2f1463554d056`, `3c8b26ebf525b`) are already
+in this tree. The author said 3 and 4 wanted them only so that a warning
+splat would not drown the test runs, not for correctness of the timeout
+change.
 
-**Step 5.2.** Record:
-- GFXHUB setup is called from GFXHUB 12.1 GART enable, which
-  `gmc_v12_0_set_gfxhub_funcs()` selects only for `IP_VERSION(12, 1,
-  0)`.
-- MMHUB setup is called from `mmhub_v4_2_0_mid_gart_enable()`. The new
-  `if` preserves old depth and block size when `translate_further` is
-  false, so other MMHUB 4.2 users do not change.
-- `gmc_v12_1_get_vm_pde` is the `gmc_v12_1` callback, installed only for
-  GC 12.1. Callers are `amdgpu_gmc_get_pde_for_bo()` (parent PDEs),
-  `amdgpu_vm_pt_clear()`, and `amdgpu_vm_pte_update_flags()` (mappings
-  above the leaf).
+**Step 4.5.** No stable-list discussion was retrieved (lore stable
+search was not available). Not used as a negative signal.
 
-**Step 5.3.** Record: The hub functions program `GCVM_CONTEXT1_CNTL` /
-`MMVM_CONTEXT1_CNTL` (depth, block size, fault defaults). `get_vm_pde`
-adjusts the PDE address and flags. L2 fragment selection in
-`gfxhub_v12_1` and `mmhub_v4_2_0` already switches on the same flag and
-starts taking the large-fragment path once it is set.
+## Phase 5: Call chain
 
-**Step 5.4.** Record: Reachable from every GC 12.1 device init and from
-every GPU VM map, unmap, and page-directory update, including KFD/SVM.
-An unprivileged process with access to the DRM node can exercise the
-page-table path. This is not a host syscall crash; it is the GPU’s
-translation of that process’s VM.
+**Step 5.1.** Functions touched: `__tb_path_deactivate_hop()`,
+`tb_init_port()`, `quirk_stuck_pending()`, `tb_check_quirks()` table.
 
-**Step 5.5.** Record: The depth/block-size split is the same one in
-`gfxhub_v1_0_setup_vmid_config()`. `gmc_v9_0_sw_init()` sets
-`translate_further = num_level > 1` for several GC 9 IPs, including the
-9.4.3 UTCL2-reach fix. GC 12.0 in this tree stays on a 48-bit, 4-level
-VM and does not set the flag. Only the 57-bit GC 12.1 case is missing
-it. `gmc_v12_0_get_vm_pde()` still has the old PDB0 clear, and this
-patch does not change that function; GC 12.0 never sets the flag, so
-that path stays dead.
+**Step 5.2.** `__tb_path_deactivate_hop()` callers in this tree:
+- `tb_path_deactivate_hop()` → `tb_switch_reset_host()` (lane, USB3, DP,
+  and PCIe adapters only; not NHI)
+- `__tb_path_deactivate_hops()` → `tb_path_deactivate()` and the
+  activation error path
+- `tb_path_activate()`, which ignores the return value and only waits if
+  the hop is still enabled
+
+`tb_path_deactivate()` is reached from `tb_tunnel_deactivate()` /
+`tb_deactivate_and_free_tunnel()`, used for DMA, USB3, DP, and PCIe
+tunnels, including resume-from-hibernate teardown (`tb.c` around the
+discovered-tunnel walk).
+
+DMA TX paths use the NHI as `hops[0].in_port` (`tb_tunnel_match_dma()`).
+That is the hop this quirk changes. Thunderbolt-net reaches it via
+`tbnet_tear_down()` → `tb_xdomain_disable_paths()` →
+`tb_disconnect_xdomain_paths()`, which holds `tb->lock` across the
+deactivate.
+
+**Step 5.3.** The function reads and writes hop config space
+(`tb_port_read` / `tb_port_write`) and sleeps. It does not take its own
+lock.
+
+**Step 5.4.** Reachable from userspace by taking a Thunderbolt
+networking interface down (`CAP_NET_ADMIN`), and from unplug, suspend,
+and hibernate restore when a DMA tunnel is torn down. Ordinary dock
+tunnels (PCIe, USB3, DP) do not ingress on the NHI, so they keep the 500
+ms wait and are unaffected by the quirk.
+
+**Step 5.5.** The same 500 ms pattern exists in `tunnel.c`, `nhi.c`, and
+`stream.c`. Those are different waits. This patch only changes hop drain
+in `path.c`. The lane adapter on the same router was measured to drain
+on the first read, which is why the quirk is limited to NHI ports.
 
 ## Phase 6: This tree
 
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
-`PATCHLEVEL=3`, `SUBLEVEL=6`). The buggy code is present: unconditional
-`block_size -= 9`, no `translate_further` assignment in the GC 12.1
-`sw_init` case, and the PDB0 P-bit clear in `gmc_v12_1_get_vm_pde()`.
-The 57-bit VM has been in the tree since the 2025 5-level enablement.
+**Step 6.1.** `git describe HEAD` is `v7.3.6` (`VERSION 7`, `PATCHLEVEL
+3`, `SUBLEVEL 6`). The buggy code is here: `path.c` line 401 is
+`ktime_add_ms(ktime_get(), 500)`. `struct tb_port` ends with `redrive`,
+the exact insertion point. ASMedia routers are already supported
+(`nvm.c` vendor `0x174c`). The bug has been in-tree since 2019; the
+ASM4242 latch shows up as soon as that router is used with the current
+driver.
 
-**Step 6.2.** Record: Backport needs minor context edits, not new
-helpers. Upstream `gmc_v12_1_get_vm_pde()` replaced `BUG_ON` with a
-`pte_addr_mask` check (“Drop BUG_ON in PDE address verification”,
-2026-08-25, not in this tree). Upstream MMHUB/GMC context uses
-`for_each_inst(adev->mmhub.inst_mask)` and `RREG32_MMHUB_OFFSET`; this
-tree still uses `hweight32(adev->aid_mask)` and `RREG32_SOC15_OFFSET`.
-The PDB0 deletion and the GFXHUB depth change match local lines. The
-`sw_init` and MMHUB hunks need the same logic applied onto the local
-accessors.
+**Step 6.2.** `path.c`, `switch.c`, and `tb.h` match the patch context.
+`quirks.c` does not: this tree has the Anker Prime TB5 entry
+(`395e9f2967a7a`) between the Barlow Ridge bandwidth quirk and the
+runtime-PM quirk, so that hunk will not apply cleanly. The change itself
+is adding a function and one table row at the end of `tb_quirks[]`.
+Backport difficulty: trivial context fix in `quirks.c` only.
 
-**Step 6.3.** Record: No other fix for this TLB configuration is in the
-tree. `init_pte_flags` is already set, which is why v2 is a move rather
-than a new flag.
+**Step 6.3.** Nothing in this tree sets a per-port drain timeout or
+matches `0x174c:0x2428`. `68bf02b6b4ad3` fixes a different, necessary
+ordering bug and is already present. The author’s runs with that commit
+still hit a full timeout on every later teardown. No equivalent fix is
+here.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: DRM amdgpu GMC / VM hub. Criticality IMPORTANT:
-every client of this GPU, not the whole kernel.
+**Step 7.1.** Thunderbolt / USB4 connection manager. Important, not
+core: it affects hosts with that controller, and this particular failure
+only the host-interface hop of DMA tunnels (Thunderbolt networking and
+similar host-to-host DMA).
 
-**Step 7.2.** Record: GC 12.1 GMC is actively changing (TLB flush, fault
-handling, MTYPE). The missing flag is an omission next to the 5-level VM
-support, not a bug in brand-new code that this tree does not have.
+**Step 7.2.** Actively maintained. Recent history on these files
+includes quirks, path-activation fixes, and the August 2026 teardown
+reorder. The quirk table is the established place for this class of
+workaround.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Driver-specific. GC 12.1 only. GC 12.0 and every
-other ASIC keep `translate_further` false.
+**Step 8.1.** Driver-specific and device-specific. ASM4242 host routers
+(`config.vendor_id 0x174c`, `config.device_id 0x2428`) during DMA path
+teardown. Other routers keep today’s behavior.
 
-**Step 8.2.** Record: Every GC 12.1 boot programs the VMID walk with the
-short TLB fragment. Any mapping in a multi-level VM (the default 57-bit
-setup) hits `get_vm_pde()`. A process that can submit GPU work can
-trigger it. It is not a one-time init leak.
+**Step 8.2.** After on the order of 100–260 frames (threshold moves with
+ring size), every subsequent teardown of an enabled NHI hop waits the
+full 500 ms. That includes `ip link set down` and any tunnel deactivate
+that holds `tb->lock` (`tb_disconnect_xdomain_paths()`). Not an
+unprivileged security bug. Trigger is normal use of Thunderbolt
+networking on this controller, not a rare race.
 
-**Step 8.3.** Record: Failure mode is a misprogrammed GPU page walker
-and an undersized UTCL2 reach on the 57-bit VM the driver already
-enables. The author describes that as the TLB reach issue. Once
-translate-further is on, clearing PDE.P on PDB0 makes those entries not
-leaf PTEs and the walk faults. Severity HIGH for users of this GPU. It
-is not a host oops, and no public crash report was found.
+**Step 8.3.** Failure mode is a 500 ms stall and a `hop deactivation
+failed` warning. The hop enable bit is already cleared; callers of
+`tb_path_deactivate()` ignore `-ETIMEDOUT` and still mark the path
+inactive. `tb_xdomain_disable_paths()` still returns 0. Severity is
+medium: it bothers users and blocks the domain lock for half a second,
+and it is not an oops, hang, or corruption. The power-cycle failure mode
+described in `68bf02b6b4ad3` is the ordering bug, already fixed in this
+tree.
 
-**Step 8.4.** Record: Benefit is high for GC 12.1: the VM mode and the
-TLB mode finally match, using code paths already compiled in. Risk is
-low for every other GPU and low-to-medium for GC 12.1, because walker
-depth and PDE flags change together and the v3 P-bit behavior differs
-from Vega. The patch is the version that contains that correction. Net
-benefit is in favor of taking it.
+**Step 8.4.** Benefit: removes a wait that this adapter will not
+complete, on every later teardown, under the connection-manager mutex.
+About 500 ms per interface down, confirmed on two hosts. Risk: very low
+for every other controller. On ASM4242 the success/failure result of the
+poll stays the same, because a hop that drains is already clear on the
+first read and a latched bit does not clear inside the old window. The
+landed quirk does not have the v1 draft’s failure mode of permanently
+disabling the wait on a healthy adapter after one spurious timeout.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: real TLB configuration bug on hardware this tree
-supports; 57-bit VM already enabled here; L2 fragment, walker depth, and
-PDE P bit must agree; v3 stops a PDB0 P-bit clear that would invalidate
-entries the common VM code marks as PTEs; same pattern as long-standing
-GFXHUB translate-further; about 25 lines; no new userspace API; reviewed
-by the people who own this VM code; prerequisites are in 7.3.6.
+**For.** Real, measured hardware bug on a supported USB4 host
+controller. Hardware quirks are explicitly in
+`Documentation/process/stable-kernel-rules.rst` ("a hardware quirk") and
+in the stable exception list. Fix is ~26 lines, keeps 500 ms for
+everyone else, maintainer-signed, and the code it changes is in this
+tree. The earlier teardown-order fix is present and is not sufficient.
 
-Against: no public oops or syzbot report; the commit message is short;
-the patch does not apply with `git am` without context edits; it was
-mailed as 13/13 and the cover letter was not retrieved; enabling
-translate-further changes GPU translation behavior, so a wrong P-bit
-choice would fault the GPU.
+**Against.** It does not stop the `-ETIMEDOUT` warning; it only stops
+paying 500 ms for it. Impact is Thunderbolt networking / DMA on one
+router, not dock tunnels. `quirks.c` needs a trivial context adjustment
+because of the Anker quirk. The author’s safety caveat applied to the
+broader dynamic-flag draft, not to this vendor-specific form, but it is
+still the same wait being shortened.
 
-Unresolved: full v1/v2 mail text and the 13-patch cover letter. Neither
-is required to see that the v3 diff stands on symbols this tree already
-has.
+**Unresolved.** Full lore thread HTML was not fetched (403/504). Follow-
+up discussion between Mika’s "try the reorder commit" reply and the 12
+Aug sign-off was not read in full. No evidence of a revert was found in
+current mainline copies of these files.
 
-**Step 9.2.**
-1. Obviously correct and tested? PASS. v3 matches the in-tree VM updater
-   and the existing L2 branch; two AMD reviewers and the maintainer
-   signed it. Testing is the v2/v3 iteration, not a separate Tested-by.
-2. Fixes a real bug that affects users? PASS. GC 12.1 in this tree
-   builds a 5-level VM and leaves the TLB in the non-TF programming.
-3. Important? PASS. HIGH: GPU VM walks and TLB reach on that ASIC,
-   including invalid PDB0 PTEs if the P bit is cleared under translate-
-   further. Not a host panic.
-4. Small and contained? PASS. Four files, about +16/−9, one IP.
-5. No new features or APIs? PASS. Turns on an internal flag the hub code
-   already implements.
-6. Applies to this tree? PASS with a small backport. The logic fits; two
-   hunks need context adjustment because later upstream cleanups are not
-   in 7.3.6. No missing prerequisite commit.
+**Stable checklist.**
+1. Obviously correct and tested: PASS. Non-quirked path is the same 500
+   ms. Author measured 506 ms to 6 ms and the 200-cycle runs; maintainer
+   signed off the quirk form.
+2. Fixes a real bug that affects users: PASS. Every DMA teardown on this
+   host router stalls half a second for a bit that does not clear.
+3. Important issue: PASS as a hardware quirk. Not a crash or corruption.
+   The stall holds `tb->lock`.
+4. Small and contained: PASS. About 26 lines, four files, one subsystem.
+5. No new features or APIs: PASS. Internal field, no userspace change.
+6. Applies to this tree: PASS with a trivial `quirks.c` context fix.
+   `path.c`, `switch.c`, and `tb.h` match.
 
-**Step 9.3.** Record: Not a device ID, quirk table, DT, build, or docs
-exception. It is a hardware-configuration bug fix for an existing
-driver.
+**Exception category.** Hardware quirk for a non-compliant device, in
+the existing Thunderbolt quirk table.
 
-**Step 9.4.** Backport it to 7.3.6. GC 12.1 support and the 57-bit VM
-are already in this tree, and the TLB side of that support was never
-switched on. The v3 P-bit change is what makes that mode valid on GFX12.
+This should be backported to 7.3.6. The controller latches a status bit
+the driver is required to poll, the poll cannot succeed, and the
+workaround does not change drain behavior for any other adapter.
 
 Verification:
-- [Phase 1] Commit body records the TLB reach issue, v2 leaf PTE.P, and
-  v3 “do not clear the P bit” on PDB0. Tags are two Reviewed-by lines
-  and author/maintainer Signed-off-by. No Fixes, Reported-by, Link, or
-  Cc: stable.
-- [Phase 2] Diff sets `translate_further` only for GC 12.1 when
-  `num_level > 1`, moves `init_pte_flags = AMDGPU_PTE_IS_PTE`, reduces
-  walker depth only in that mode, and deletes the PDB0
-  `AMDGPU_PDE_PTE_GFX12` clear.
-- [Phase 2] `GCVM_CONTEXT1_CNTL__PAGE_TABLE_DEPTH_MASK` in
-  `gc_12_1_0_sh_mask.h` is `0xE` (3 bits). MMHUB 4.2 uses the same mask.
-  Depth 4 fits; this is not a field truncation.
-- [Phase 2] `gfxhub_v12_1` and `mmhub_v4_2_0` already select L2 bank 12
-  / fragment 9 when `translate_further` is set, and bank 9 / fragment 6
-  otherwise. The flag is never assigned in v12 `sw_init` today.
-- [Phase 3] `git blame` puts the unfixed hub and PDE lines on
-  `e87bfaf55e7311` and `5056b75fedc01d` (2025-02-24). 5-level VM is
-  `6f744d7976e491`. `init_pte_flags` is `db29ddf6505f3e`. All are in
-  HEAD.
-- [Phase 3] `d728eda3c59da` is the same class of fix for GC 9.4.3 (“To
-  extend UTCL2 reach”) and is in this tree. `37a0bad677a76` documents
-  that invalid PTE flags must change when translate-further is on.
-- [Phase 4] Lore search found `[PATCH 13/13]` (Alex Deucher, 2026-08-21)
-  with the same body and diff, later listed in the 2026-09-10 drm-
-  next-7.4 pull. No review NAK in that hit.
-- [Phase 4] The 2026-11-26 “keep the address of cleared PDEs” patch
-  cites `37a0bad677a7` and GMC9 bit 12. It is not a dependency of this
-  commit.
-- [Phase 4] UNVERIFIED: `b4 dig` was not run because the commit is not
-  in this tree and no SHA was available. The 13-patch cover letter and
-  v1/v2 mails were not retrieved.
-- [Phase 5] `gmc_v12_1_get_vm_pde` is reached from
-  `amdgpu_gmc_get_pde_for_bo`, `amdgpu_vm_pt_clear`, and
-  `amdgpu_vm_pte_update_flags`. Those set `AMDGPU_PDE_PTE_FLAG()` for
-  non-leaf levels before `get_vm_pde()`. GFX12’s flag is bit 63.
-- [Phase 5] `init_pte_flags` is consumed at runtime in
-  `svm_range_unmap_from_gpu()` and VM PTE updates, after `sw_init`.
-  `gart_init` writes `AMDGPU_PTE_IS_PTE` directly.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Local `gfxhub_v12_1.c:419`
-  is still `block_size -= 9`. Local `gmc_v12_0.c` GC 12.1 `sw_init` does
-  not set `translate_further`. Local `gmc_v12_1_get_vm_pde()` still
-  clears the PDB0 P bit and still uses `BUG_ON` rather than
-  `pte_addr_mask`.
-- [Phase 6] Local MMHUB still uses `RREG32_SOC15_OFFSET` and
-  `adev->vm_manager.block_size - 9`. Local vmhub mask setup uses
-  `hweight32(adev->aid_mask)`, not `mmhub.inst_mask`. Those are context
-  conflicts, not missing symbols.
-- [Phase 8] Affected population is GC 12.1 only. `translate_further`
-  stays false for every other `gmc_v12_0_sw_init` case, so the new else
-  branches are behavior-preserving.
+- [Phase 1] Parsed the committed message: no `Fixes:`/`Reported-
+  by:`/`Cc: stable`; maintainer SOB Mika Westerberg; symptom is a 500 ms
+  teardown wait on ASM4242, 506 ms down to 6 ms
+- [Phase 2] Diff is +26/−1 across `path.c`, `quirks.c`, `switch.c`,
+  `tb.h`; timeout becomes `port->pp_timeout_msec`, default 500, quirk
+  sets NHI to 0 for `0x174c:0x2428`
+- [Phase 2] Confirmed the do-while reads once when the deadline is
+  already expired; `usleep_range(10, 20)` is microseconds
+- [Phase 3] `git blame` path.c:401 → `4944269305df09` (2019), ancestor
+  of HEAD; `pp_timeout_msec` absent
+- [Phase 3] `68bf02b6b4ad3`, `7e49bb89df860`, `1881f2efbf7f7` are
+  ancestors of HEAD; Anker quirk `395e9f2967a7a` is in `quirks.c` and
+  breaks patch context
+- [Phase 3] `tb_switch_add()` calls `tb_init_port()` then
+  `tb_check_quirks()`; ports come from `kzalloc_objs()`
+- [Phase 4] Archive of `<20260809-b4-tb-
+  teardown-v1-2-c88bbfe5c127@gmail.com>`: v1 was a dynamic flag; Mika
+  asked the author to try `68bf02b6b4ad3`; author’s base already
+  included it and still timed out; landed commit is the vendor quirk
+  dated 12 Aug 2026
+- [Phase 4] Author measurements: device `0x174c:0x2428`, bit stuck for
+  30 s and across reload, ring-size threshold, 213/206 timeouts over 200
+  cycles
+- [Phase 4] UNVERIFIED: full post-reply lore thread (WebFetch 403/504).
+  No revert found in current mainline `quirks.c` text
+- [Phase 5] Callers: `tbnet_tear_down` → `tb_xdomain_disable_paths` →
+  `tb_disconnect_xdomain_paths` (holds `tb->lock`) →
+  `tb_tunnel_deactivate` → `__tb_path_deactivate_hop`; NHI is the TX
+  path ingress (`tunnel.c`)
+- [Phase 5] `tb_switch_reset_host()` does not walk NHI ports
+- [Phase 6] `git describe HEAD` = `v7.3.6`; hard-coded 500 ms still at
+  `path.c:401`; `struct tb_port` ends at `redrive`
+- [Phase 8] Failure mode is a 500 ms stall plus the existing warning,
+  not an oops; ordering-induced controller death is the already-merged
+  `68bf02b6b4ad3` fix
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c |  5 ++++-
- drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c    |  3 ++-
- drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c    |  4 ----
- drivers/gpu/drm/amd/amdgpu/mmhub_v4_2_0.c | 13 ++++++++++---
- 4 files changed, 16 insertions(+), 9 deletions(-)
+ drivers/thunderbolt/path.c   |  2 +-
+ drivers/thunderbolt/quirks.c | 18 ++++++++++++++++++
+ drivers/thunderbolt/switch.c |  4 ++++
+ drivers/thunderbolt/tb.h     |  3 +++
+ 4 files changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c
-index 4c2fd1e6616e4..acb1daf922457 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfxhub_v12_1.c
-@@ -416,7 +416,10 @@ static void gfxhub_v12_1_xcc_setup_vmid_config(struct amdgpu_device *adev,
+diff --git a/drivers/thunderbolt/path.c b/drivers/thunderbolt/path.c
+index b2c322e76b8ad..05249eed3f644 100644
+--- a/drivers/thunderbolt/path.c
++++ b/drivers/thunderbolt/path.c
+@@ -398,7 +398,7 @@ static int __tb_path_deactivate_hop(struct tb_port *port, int hop_index,
+ 		return ret;
  
- 	num_level = adev->vm_manager.num_level;
- 	block_size = adev->vm_manager.block_size;
--	block_size -= 9;
-+	if (adev->gmc.translate_further)
-+		num_level -= 1;
-+	else
-+		block_size -= 9;
- 
- 	for_each_inst(j, xcc_mask) {
- 		hub = &adev->vmhub[AMDGPU_GFXHUB(j)];
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
-index 1be0b9b4c6f2c..0c6aee2cd5bb8 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_0.c
-@@ -645,7 +645,6 @@ static int gmc_v12_0_early_init(struct amdgpu_ip_block *ip_block)
- 	case IP_VERSION(12, 1, 0):
- 		gmc_v12_1_set_gmc_funcs(adev);
- 		gmc_v12_1_set_irq_funcs(adev);
--		adev->gmc.init_pte_flags = AMDGPU_PTE_IS_PTE;
- 		break;
- 	default:
- 		gmc_v12_0_set_gmc_funcs(adev);
-@@ -855,6 +854,8 @@ static int gmc_v12_0_sw_init(struct amdgpu_ip_block *ip_block)
- 		amdgpu_vm_adjust_size(adev, 128 * 1024 * 1024, 9, 4, 57);
- 		pte_addr_mask = 0x000FFFFFFFFFF000ULL; /* 52 bit PA */
- 		dma_addr_bits = 52;
-+		adev->gmc.translate_further = adev->vm_manager.num_level > 1;
-+		adev->gmc.init_pte_flags = AMDGPU_PTE_IS_PTE;
- 		break;
- 	default:
- 		dev_warn(adev->dev, "Unrecognized GC IP version: 0x%08x\n",
-diff --git a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-index 4ce6a3b80aec6..efa3e17141930 100644
---- a/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gmc_v12_1.c
-@@ -591,10 +591,6 @@ static void gmc_v12_1_get_vm_pde(struct amdgpu_device *adev, int level,
- 		/* Set the block fragment size */
- 		if (!(*flags & AMDGPU_PDE_PTE_GFX12))
- 			*flags |= AMDGPU_PDE_BFS_GFX12(0x9);
--
--	} else if (level == AMDGPU_VM_PDB0) {
--		if (*flags & AMDGPU_PDE_PTE_GFX12)
--			*flags &= ~AMDGPU_PDE_PTE_GFX12;
- 	}
+ 	/* Wait until it is drained */
+-	timeout = ktime_add_ms(ktime_get(), 500);
++	timeout = ktime_add_ms(ktime_get(), port->pp_timeout_msec);
+ 	do {
+ 		ret = tb_port_read(port, &hop, TB_CFG_HOPS, 2 * hop_index, 2);
+ 		if (ret)
+diff --git a/drivers/thunderbolt/quirks.c b/drivers/thunderbolt/quirks.c
+index 96b7fe0386e38..2722918e0e095 100644
+--- a/drivers/thunderbolt/quirks.c
++++ b/drivers/thunderbolt/quirks.c
+@@ -52,6 +52,19 @@ static void quirk_block_rpm_in_redrive(struct tb_switch *sw)
+ 	tb_sw_dbg(sw, "preventing runtime PM in DP redrive mode\n");
  }
  
-diff --git a/drivers/gpu/drm/amd/amdgpu/mmhub_v4_2_0.c b/drivers/gpu/drm/amd/amdgpu/mmhub_v4_2_0.c
-index cb9d78a316d97..b61a078ca6550 100644
---- a/drivers/gpu/drm/amd/amdgpu/mmhub_v4_2_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/mmhub_v4_2_0.c
-@@ -483,9 +483,17 @@ static void mmhub_v4_2_0_mid_setup_vmid_config(struct amdgpu_device *adev,
- 					       uint32_t inst_mask)
- {
- 	struct amdgpu_vmhub *hub;
-+	u32 num_level, block_size;
- 	uint32_t tmp;
- 	int i, j;
- 
-+	num_level = adev->vm_manager.num_level;
-+	block_size = adev->vm_manager.block_size;
-+	if (adev->gmc.translate_further)
-+		num_level -= 1;
-+	else
-+		block_size -= 9;
++static void quirk_stuck_pending(struct tb_switch *sw)
++{
++	struct tb_port *port;
 +
- 	for_each_inst(j, inst_mask) {
- 		hub = &adev->vmhub[AMDGPU_MMHUB0(j)];
- 		for (i = 0; i <= 14; i++) {
-@@ -494,7 +502,7 @@ static void mmhub_v4_2_0_mid_setup_vmid_config(struct amdgpu_device *adev,
- 						  i * hub->ctx_distance);
- 			tmp = REG_SET_FIELD(tmp, MMVM_CONTEXT1_CNTL, ENABLE_CONTEXT, 1);
- 			tmp = REG_SET_FIELD(tmp, MMVM_CONTEXT1_CNTL, PAGE_TABLE_DEPTH,
--					    adev->vm_manager.num_level);
-+					    num_level);
- 			tmp = REG_SET_FIELD(tmp, MMVM_CONTEXT1_CNTL,
- 					    RANGE_PROTECTION_FAULT_ENABLE_DEFAULT, 1);
- 			tmp = REG_SET_FIELD(tmp, MMVM_CONTEXT1_CNTL,
-@@ -511,8 +519,7 @@ static void mmhub_v4_2_0_mid_setup_vmid_config(struct amdgpu_device *adev,
- 			tmp = REG_SET_FIELD(tmp, MMVM_CONTEXT1_CNTL,
- 					    EXECUTE_PROTECTION_FAULT_ENABLE_DEFAULT, 1);
- 			tmp = REG_SET_FIELD(tmp, MMVM_CONTEXT1_CNTL,
--					    PAGE_TABLE_BLOCK_SIZE,
--					    adev->vm_manager.block_size - 9);
-+					    PAGE_TABLE_BLOCK_SIZE, block_size);
- 			/* Send no-retry XNACK on fault to suppress VM fault storm. */
- 			tmp = REG_SET_FIELD(tmp, MMVM_CONTEXT1_CNTL,
- 					    RETRY_PERMISSION_OR_INVALID_PAGE_FAULT,
++	tb_switch_for_each_port(sw, port) {
++		if (!tb_port_is_nhi(port))
++			continue;
++
++		port->pp_timeout_msec = 0;
++		tb_port_dbg(port, "pending bit does not clear, reading it once\n");
++	}
++}
++
+ struct tb_quirk {
+ 	u16 hw_vendor_id;
+ 	u16 hw_device_id;
+@@ -117,6 +130,11 @@ static const struct tb_quirk tb_quirks[] = {
+ 	{ 0x0438, 0x0209, 0x0000, 0x0000, quirk_clx_disable },
+ 	{ 0x0438, 0x020a, 0x0000, 0x0000, quirk_clx_disable },
+ 	{ 0x0438, 0x020b, 0x0000, 0x0000, quirk_clx_disable },
++	/*
++	 * ASMedia ASM4242 never clears the Pending Packets bit of its host
++	 * interface adapter.
++	 */
++	{ 0x174c, 0x2428, 0x0000, 0x0000, quirk_stuck_pending },
+ };
+ 
+ /**
+diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
+index cf571a7c98d09..d22d8db8f8906 100644
+--- a/drivers/thunderbolt/switch.c
++++ b/drivers/thunderbolt/switch.c
+@@ -19,6 +19,9 @@
+ 
+ #include "tb.h"
+ 
++/* How long a hop is given to drain when a path is deactivated */
++#define TB_PORT_PENDING_TIMEOUT		500 /* ms */
++
+ /* Switch NVM support */
+ 
+ struct nvm_auth_status {
+@@ -712,6 +715,7 @@ static int tb_init_port(struct tb_port *port)
+ 	int cap;
+ 
+ 	INIT_LIST_HEAD(&port->list);
++	port->pp_timeout_msec = TB_PORT_PENDING_TIMEOUT;
+ 
+ 	/* Control adapter does not have configuration space */
+ 	if (!port->port)
+diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
+index 5b3bf280bbf79..da8ee1abf68a0 100644
+--- a/drivers/thunderbolt/tb.h
++++ b/drivers/thunderbolt/tb.h
+@@ -273,6 +273,8 @@ struct tb_bandwidth_group {
+  * @max_bw: Maximum possible bandwidth through this adapter if set to
+  *	    non-zero.
+  * @redrive: For DP IN, if true the adapter is in redrive mode.
++ * @pp_timeout_msec: How long a hop of this adapter is given to drain when a
++ *		     path is deactivated. %0 means a single read.
+  *
+  * In USB4 terminology this structure represents an adapter (protocol or
+  * lane adapter).
+@@ -302,6 +304,7 @@ struct tb_port {
+ 	struct list_head group_list;
+ 	unsigned int max_bw;
+ 	bool redrive;
++	unsigned int pp_timeout_msec;
+ };
+ 
+ /**
 -- 
 2.53.0
 
