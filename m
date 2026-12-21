@@ -1,55 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874655;
-	b=wbtXq5W4LHW0PPm9tbDHLRsbRWXTZ3lGM8X5XICb/CQq33Nza86mQHKK6nWGkAHYDg4c
-	 Mt5pqJLJmjYF9/LNyRcXZNAW+NqBnJlile8DobTI3wOVd7dR/HJLbI2LSjb/1FH9uTIgp
-	 HeexpXZyA4xkpafjfE7BLh1g/uPZXd8zX0mat0Sm+Lt0F9Fg/Zl+fXxT4sPMq08wVRHdA
-	 YejPGmBGgc+YCMDAKgmQVwBNNCwBBH5czQvyp8oucah4pqRo0T+fcYLzgjO1zYx5EQGPp
-	 VGMke+dw+b78ENxLpnk+1UV1o5XRwPvWUexvLUoLO4EUnaABAml3xojP9DDNyo1Tkpw==
+	t=1797874650;
+	b=Vkt7Uo27zX4zqyEh7Mo5438b/d/PTZpg3FgWfGot20MQ7lS7Qqfbu3xhTtUaDXhFDGNh
+	 zYr2F4WgfF0aKKUlgoghTZ42NJCc/0nH2CvEKSvLGKmfWF3XW75gZkQYovH56vIVX1NRX
+	 yptqmsaMVoW4LuW8c5IEWAT9xW63DKWdg4UyQ4mJGy4Sw3AgXMpkcuNa4LuC9+YUC2N7F
+	 nbqkmaSm8lUVwdumDd01h2ePofZeLsSqzV0ndttGIRNPEYrBJFJP7aTbtuC1ik8xprMWS
+	 DazNzw3qexXnYxpn0sX8/+B8U4T16nrlf4dkjqJGsPBiuBMHoCqa92eHmXou986UOig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874650;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=5J4/NG0/b4Pva2Z9/Gk2UTwJRGSPFIxRRC4M/wpal+w=;
-	b=cg9luRIDUScxurIue2Ca6y117Y/xwzDYJOZyHuji/7B2GQ10Xk6E67gYQxuKchI6igID
-	 QNKnJUfevCrVeSdYNOSYBIvD1BbCAGuWt1tJEygIiw8B8pmCv1c6g/hpsYc6XAQ+WTrTz
-	 SWc6AHRCwLIXZy7IHDmZV112mqhk89MTldU8Amph+gO+AqMmaYsJf0kI6G383ETULx7tA
-	 XHj9L8lw1MlB7w4o4K7kcnH5hYp6l2iXMUeXC6g4ZsjUl9O9kLt8IuKDKpKTP4e6maaw6
-	 QpNw3F5DTsbF/pMkLn5tsPuJLPT3MFeKA82O5SRjgCNCW8THxRpusf4e4rnGvgDBstA==
+	bh=HpYRCpmdPt9Y3X13+5WowJRrCjaJjHQ4KxzL6/O4nPI=;
+	b=obunWs0NeG2fyl/3ZT1y4aD4qc++AdV3e1NkUAdHczvIit7bHTlxclkQxshSMX2+8SVP
+	 ZrK71AleFbb328hBJxSW8tmYH+zdcXGg2FP0kiwBP26rcKqAwXEvLM6GLiHqgrd8DA0nb
+	 cC8Ysbo/F1t1qMzyqR9nn4Yx4u4rkNl6dv3IXnV1IOe5yVaJzg8dsAiztXh0wdFY86mKv
+	 /Dk0rM7pOks3yQ85HlwDCBP0Qm8VXUdz0Nxibg/bz44nAzi0M79uU7tUtiF5ft9l7xEiP
+	 /+JGRcebV0ZrKnyXOEWxU+lZrmXsWlKROr6FVx4gmFRkQrCeSHbhFnmvA2R8lRbe7Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lwkq5uIk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezHj4FF0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE0E16081442;
-	Mon, 21 Dec 2026 17:37:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8EAA6137BAC;
+	Mon, 21 Dec 2026 17:37:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lwkq5uIk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DF6E1F000DB;
-	Mon, 21 Dec 2026 17:37:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezHj4FF0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 529021F000D9;
+	Mon, 21 Dec 2026 17:37:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874655;
-	bh=5J4/NG0/b4Pva2Z9/Gk2UTwJRGSPFIxRRC4M/wpal+w=;
+	s=k20260515; t=1797874650;
+	bh=HpYRCpmdPt9Y3X13+5WowJRrCjaJjHQ4KxzL6/O4nPI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lwkq5uIkME5cS3tOUOWPiQwLBBkrrgKqXI4Io46VbKFmp3Dc3YTj5vDJEg8QYFDcF
-	 yCNVCC7rP6dME14DUmzM26nKE5m5wV/QIRHNx0eTLVQTCOSe7QsKEkwl/ED99t4dC0
-	 2Lg+A06gPWxUVs8nDUzRb0cUpbCLLrDemIe4NdYhhCtrfRt5QhQs/XXguQ6qj6VJTI
-	 sEKFZupp1bZS2ec5XKR4cRKURX8QyN/HEUxkK/10OT2Bmmv9fCJ3ysMIA7oLk1r2GZ
-	 7a0f6ANtZa8dEeCJ8fR/pYSJbnfhO8xOQK0dEWjWcgcDRAqI/uwNprsAWXyLkmny0l
-	 lsoIuYFjY4axA==
+	b=ezHj4FF0US3Wu9yweJmHIPIozxRl57IJ6sbMQI2BsYaEyf0O7JLPkVj3x4zO+/T3o
+	 nlWs79ga/XWzUdLD0jkNwIi4aBDq1PNwOUMK65+EZy5Kj9ULiVgFHU3+V5ip2Yxz5u
+	 O7EHhjzZjBhcCX4jOKKASc3ch6sPyQvkoEj+8DrFvb/c+ZexxDLBueVPWPaHSdNpJu
+	 lhlprBF83O/ZyBh3LbExLiU+2RjBiX3AHUTsHMs0yvwk4vyN+y0NabJ8I5+bHUwcDg
+	 cAfPm4wJpwk2/GmS7K7P1ix4cJz1q+ngObvE/jHYjaGz13nT4P113/kzQBIS8ujcS7
+	 o0D4F1CwGZaRQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	ntfs3@lists.linux.dev,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] fs/ntfs3: fix stale attr_b in attr_allocate_frame()
-Date: Mon, 21 Dec 2026 12:01:43 -0500
-Message-ID: <20261221171316.1184659-788-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: mld: don't use bss_conf in NAN
+Date: Mon, 21 Dec 2026 12:01:40 -0500
+Message-ID: <20261221171316.1184659-785-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,414 +76,209 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 
-[ Upstream commit ea25564bf05743da4f1e56ffe3e99aa8b4fa4d25 ]
+[ Upstream commit c4286559de5af81ada13d948e3cdc567f764b255 ]
 
-ni_insert_nonresident() can create an attribute list and move the base
-$DATA attribute to another MFT record, which invalidates attr_b and
-mi_b. attr_allocate_frame() kept using the stale pointers afterwards
-to update valid_size, writing into a record that no longer holds the
-attribute. The same situation is already handled in
-attr_data_get_block_locked(), which re-reads the base attribute after
-the layout changes.
+When we receive the TLC notif, we try to fetch the band from the vif
+link. However, in NAN we don't have the bss_conf (link_conf[0] is
+technically pointing to vif::bss_conf, but it doesn't point to a
+channel).
 
-Look up attr_b again after the insertion, and read valid_size from the
-attribute before the layout can change.
+For now we don't have a way to fetch the channel used by this TLC
+instance (a NAN station can have multiple), but in the future we will
+have a TLC object in the driver and then we will have a phy id in it.
 
-While here, flatten the 'if (attr)' block in attr_allocate_frame() by
-returning early to ins_ext, and simplify an empty-bodied if in
-attr_data_get_block_locked().
+For now, just take either the minimum between both lmacs or the only
+existing one.
 
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Link: https://patch.msgid.link/20260921233730.18fefde9f26d.I8bc0c16de230f3bd45b80101db0936f1e4aea516@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend YES: backport upstream ea25564bf0574 to this tree (v7.3.6).
-It fixes a stale-pointer write that corrupts an MFT record in this tree.
-The backport of a1972501ffb15, which came in with 7.3.6, turned that
-write from harmless into a real one. The patch applies cleanly and the
-patched file builds without warnings.
+## Analysis: wifi: iwlwifi: mld: don't use bss_conf in NAN (upstream
+c4286559de5af)
 
-## Phase 1: Commit message
+### Phase 1: Commit message
+- **1.1** Subsystem is `wifi: iwlwifi: mld`. The verb is "don't use",
+  which is an avoid-pattern. The stated intent is to stop deriving the
+  band from `bss_conf` for NAN stations in the TLC notification path.
+- **1.2** Tags: Reviewed-by Johannes Berg (wireless maintainer), a Link
+  to patch.msgid, and SoB from Miri Korenblit (iwlwifi maintainer, also
+  the author). There is no Reported-by, Fixes, Cc: stable or Tested-by.
+- **1.3** When a TLC notification arrives, the driver reads the band
+  from the vif link. A NAN vif has no usable `bss_conf`: `link_conf[0]`
+  points at `vif->bss_conf`, but that has no channel. The fix takes the
+  minimum over both LMACs, or uses the only LMAC.
+- **1.4** This is a hidden bug fix. The old path always hits a `WARN_ON`
+  for NAN data stations (shown in Phase 2).
 
-- **Step 1.1 Record:** Subsystem `fs/ntfs3`; verb "fix". It stops
-  `attr_allocate_frame()` from writing through a stale `attr_b`/`mi_b`
-  after `ni_insert_nonresident()` changes the MFT record layout.
-- **Step 1.2 Record:** The only tag is the author's Signed-off-by:
-  Konstantin Komarov, the ntfs3 maintainer. There is no Fixes:,
-  Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc: stable.
-- **Step 1.3 Record:**
-  - **Bug:** `ni_insert_nonresident()` can create an attribute list and
-    move the base $DATA attribute. The function then updates
-    `valid_size` through the old pointers, "writing into a record that
-    no longer holds the attribute".
-  - **Symptom:** a write to the wrong place in an MFT record buffer,
-    which is then marked dirty and written to disk.
-  - **Fix:** read `valid_size` early, and look up `attr_b`/`mi_b` again
-    after the insert.
-  - **Extras:** it also flattens the `if (attr)` block and simplifies an
-    empty-bodied `if`.
-- **Step 1.4 Record:** This is an explicit memory-safety fix, not a
-  hidden one. The extra changes are cosmetic.
+### Phase 2: Diff
+- **2.1** One file, `mld/tlc.c`, +7/−2 lines, in
+  `iwl_mld_get_amsdu_size_of_tid()`. It is a surgical single-file
+  change.
+- **2.2** Before: any station with `valid_links <= 1` takes the "one
+  link" branch and reads `vif->link_conf[link_id]->chanreq.oper.chan`.
+  After: `NL80211_IFTYPE_NAN_DATA` vifs skip that branch. They fall
+  through to the CDB branch (minimum of the 5G and 2.4G LMAC TXF sizes)
+  or, without CDB, to the single-LMAC branch.
+- **2.3** Category: logic error that triggers a `WARN_ON` plus a
+  possibly wrong FIFO limit.
+  - NAN data peers are non-MLD, so `valid_links` is 0 and the single-
+    link branch is taken.
+  - `link_conf[0]` is `&vif->bss_conf`, which is non-NULL.
+  - mac80211 never sets `bss_conf.chanreq` for NAN_DATA. NAN channels
+    live in `nan_channel->chanreq` in `net/mac80211/nan.c`, and `chan.c`
+    treats NAN_DATA as an invalid case for link channel use.
+  - Result: `WARN_ON(!link->chanreq.oper.chan)` fires on every A-MSDU
+    TLC notification for a NAN data peer. The band then defaults to 2
+    GHz, which picks the 2.4G LMAC FIFO size even if the NAN data link
+    runs on 5 GHz.
+- **2.4** The fix is obviously correct. Taking the minimum across LMACs
+  is the conservative choice and already exists in the driver for MLO.
+  It is gated on the vif type, so non-NAN paths are unchanged.
+  Regression risk is very low.
 
-## Phase 2: Diff analysis
+### Phase 3: Git history
+- **3.1** The blamed lines come from d1e879ec600f9 (the original iwlmld
+  driver). The bug became reachable with bc2f28ead224b "add TLC support
+  for NAN stations". That commit is in v7.2 and v7.3 but not v7.1.
+  NAN_DATA itself was added in 0e8ec738a71ee.
+- **3.2** There is no Fixes: tag. The effective trigger is the NAN-
+  station TLC support, which is present in this tree.
+- **3.3** Patch 03/15 of the same pull (0a0e3d4923e03 "config TLC only
+  after attaching station to a link") is not in this tree. This fix does
+  not depend on it: `git apply --check` succeeds on v7.3.6.
+- **3.4** The author is the iwlwifi maintainer.
+- **3.5** No prerequisites. `NL80211_IFTYPE_NAN_DATA` and
+  `IWL_UCODE_TLV_CAPA_CDB_SUPPORT` both exist here.
 
-- **Step 2.1 Record:** One file, `fs/ntfs3/attrib.c`, +57/−52. It
-  touches `attr_data_get_block_locked()` (cosmetic only) and
-  `attr_allocate_frame()`. Most of the line count is a re-indent from
-  flattening the block.
-- **Step 2.2 Record:**
-  1. In `attr_data_get_block_locked()`, `if (x) {} else {*len = 0;}`
-     becomes `if (!x) *len = 0;`, and `&ni->file.run_da` becomes the
-     existing local `run_da`. Behaviour is the same.
-  2. `valid_size` is now read from `attr_b` at function entry, while
-     `attr_b` is still valid. Nothing between entry and `out:` changes
-     `valid_size`.
-  3. The `if (attr) {...}` body moves to top level behind `if (!attr)
-     goto ins_ext;`. The logic is identical; `alloc` and `evcn` become
-     function-scope variables.
-  4. After `ni_insert_nonresident()` succeeds, `attr_b`/`mi_b` are
-     looked up again. If the lookup fails, it returns `-EINVAL` and
-     skips the `valid_size` write.
-- **Step 2.3 Record:** Stale pointer (a use-after-move into a live
-  buffer), which writes into the wrong field of an MFT record. I
-  confirmed both ways the layout changes by reading the code:
-  - **No attribute list yet:** `mi_insert_attr()` refuses a second
-    unnamed $DATA in the same record (`!diff && !is_attr_indexed`
-    returns NULL). The insert then goes through `ni_ins_attr_ext()`,
-    which calls `ni_create_attr_list()`. That function moves the
-    trailing attributes out of the base record and inserts ATTR_LIST
-    (type 0x20) near the start, shifting everything after it.
-  - **Attribute list already exists:** `ni_ins_new_attr()` calls
-    `al_add_le()`. That calls `attr_set_size_ex(ATTR_LIST)`, and
-    `attr_set_size_res()` then memmoves the rest of the base record
-    forward by the growth. If $DATA lives in the base record, it moves,
-    typically by `le_size(0)` = 0x20 bytes.
-  - **Consequence:** the old `attr_b + 0x38` (`valid_size`) then lands
-    on a different field of the moved attribute. I worked this out from
-    the code and did not reproduce it.
-- **Step 2.4 Record:** The fix is correct and uses the same re-lookup
-  pattern the file already uses after `ni_create_attr_list()`. It
-  carries low risk. If `ni_insert_nonresident()` itself fails, `attr_b`
-  can still be stale, but that is a remaining gap, not a regression.
+### Phase 4: Mailing list
+- **4.1** `b4 dig` found it as `[PATCH iwlwifi-next 05/15]` in the
+  "iwlwifi updates - 2026-09-21" pull. It is v1 only, and the thread has
+  16 messages: cover letter plus 15 patches, with no replies, objections
+  or NAKs.
+- **4.2** Reviewed by Johannes Berg.
+- **4.3** No external bug report. The defect is evident from the code.
+- **4.4** The rest of the series is unrelated (fw TLV validation,
+  debugfs, DMI match, and so on), so this patch stands alone.
+- **4.5** A lore search for stable discussion found nothing relevant.
+  The search was noisy, so this is partly unverified.
 
-## Phase 3: Git history
+### Phase 5: Semantics
+- `iwl_mld_get_amsdu_size_of_tid()` has one caller,
+  `iwl_mld_handle_tlc_notif()`. It runs for each enabled TID whenever
+  firmware sets `IWL_TLC_NOTIF_FLAG_AMSDU`.
+- NAN data peers get TLC configured through `iwl_mld_config_tlc_nan()`,
+  which passes `max_amsdu_len`. So once a NAN data link carries traffic,
+  firmware A-MSDU notifications for those peers are expected.
+- Reachability: firmware with NAN capability, NAN support advertised by
+  `iwl_mld_nan_supported()`, and userspace setting up a NAN data
+  interface.
 
-- **Step 3.1 Record:** `git blame` shows the
-  `ins_ext`/`ni_insert_nonresident` block and the `out:` `valid_size`
-  write come from be71b5cba2e6 ("fs/ntfs3: Add attrib operations",
-  v5.15), with small changes in aaab47f204aa (v6.8). Both are in this
-  tree.
-- **Step 3.2 Record:** There is no Fixes: tag. The related a1972501ffb15
-  ("fix valid_size not being updated in attr_allocate_frame()") is in
-  this tree as a31891fb27859, first released in v7.3.6. Before it, the
-  `out:` path wrote back the value it had just read from the same stale
-  address, so nothing changed in memory. Since it, `new_valid` is really
-  written to that stale address. In 7.3.6 this stale-pointer bug is
-  therefore an active corruption.
-- **Step 3.3 Record:** Recent file history includes c16a49677579c
-  (backport of ec67e8d61eb40), ea6e4b5031cfd, a31891fb27859 and
-  be310476e8868. Nothing that the fix depends on is missing.
-- **Step 3.4 Record:** The author is the ntfs3 maintainer. This is patch
-  11/11 of the "Bugfix and refactoring" series.
-- **Step 3.5 Record:** It only uses existing helpers, including
-  `ni_find_attr()` with a NULL `le`, which is supported and used
-  elsewhere. `git apply --check` on v7.3.6 succeeds with only line
-  offsets. It stands alone.
+### Phase 6: Local tree (v7.3.6)
+- The buggy code is present unchanged, and `iwl_mld_hw_set_nan()`
+  advertises `NAN_DATA` when firmware supports it.
+- The patch applies cleanly.
+- No other fix for this is in the tree.
 
-## Phase 4: Mailing list
+### Phase 7: Subsystem
+iwlwifi mld is an IMPORTANT, widely used Intel Wi-Fi driver. The NAN
+part is a newer, actively developed feature area.
 
-- **Step 4.1 Record:** `b4 dig` finds `[PATCH 11/11]` of the series
-  `<20261009171704.11379-1-almaz.alexandrovich@paragon-software.com>`
-  (2026-10-09). The cover letter says: "The main fix is 11:
-  attr_allocate_frame() kept using a stale attr_b after
-  ni_insert_nonresident() moved the base attribute". The saved thread
-  holds 12 messages: the cover letter and 11 patches, with no replies,
-  NAKs or later versions.
-- **Step 4.2 Record:** The series was posted on the ntfs3 list by the
-  maintainer.
-- **Step 4.3 Record:** No bug report is linked.
-- **Step 4.4 Record:** The other patches in the series touch other
-  functions and this patch does not depend on them, since it applies
-  cleanly.
-- **Step 4.5 Record:** A lei search turned up no stable discussion. The
-  only hit was the 7.3.6 announcement diff, which is unrelated.
+### Phase 8: Impact and risk
+- **Who:** iwlmld users with NAN-capable firmware who use NAN data
+  paths.
+- **Trigger:** every A-MSDU rate-scale update for a NAN data peer. The
+  `WARN_ON` repeats, and with `panic_on_warn` it crashes the system. It
+  can also apply the wrong LMAC TXF limit.
+- **Severity:** MEDIUM. Repeated WARN splats, plus a possibly oversized
+  A-MSDU limit on 5 GHz (that effect is unverified).
+- **Risk:** very low. Seven lines, limited to the NAN_DATA vif type,
+  conservative fallback.
 
-## Phase 5: Semantic analysis
-
-- **Step 5.1 Record:** The functions changed are `attr_allocate_frame()`
-  (functional fix) and `attr_data_get_block_locked()` (cosmetic only).
-- **Step 5.2 Record:** `attr_allocate_frame()` has one caller,
-  `ni_write_frame()` (frecord.c:2643). `ni_write_frame()` is called from
-  `file.c:1081` and `file.c:1166`, on the write path for compressed
-  files.
-- **Step 5.3 Record:** The important callees are
-  `ni_insert_nonresident()` → `ni_insert_attr()`, then either
-  `ni_ins_attr_ext()` → `ni_create_attr_list()`, or `ni_ins_new_attr()`
-  → `al_add_le()` → `attr_set_size_res()` (memmove).
-- **Step 5.4 Record:** The chain is user `write()` to an LZNT-compressed
-  file → `ni_write_frame()` → `attr_allocate_frame()`. When the frame's
-  runs no longer fit in the current segment, the code reaches `ins_ext`.
-  That happens with fragmented compressed files.
-- **Step 5.5 Record:** After its own `ni_insert_nonresident()` call,
-  `attr_data_get_block_locked()` does not use `attr_b`, so it does not
-  have the same bug.
-
-## Phase 6: This tree (v7.3.6)
-
-- **Step 6.1 Record:** The buggy code is present, identical to the
-  patch's pre-image, and includes the a1972501 change that makes the
-  write real.
-- **Step 6.2 Record:** The patch applies cleanly (offset −10). I applied
-  it in a scratch worktree on nvme and built `fs/ntfs3/attrib.o` with
-  `W=1`, x86_64 defconfig plus `NTFS3_FS` and `NTFS3_LZX_XPRESS`. It
-  built with no warnings, and I removed the worktree afterwards.
-- **Step 6.3 Record:** No other fix for this is in the tree. No later
-  upstream fix to ea25564bf0574 exists in `origin/master`.
-
-## Phase 7: Subsystem
-
-- **Step 7.1 Record:** `fs/ntfs3`, IMPORTANT tier: the filesystem is
-  widely used for NTFS media.
-- **Step 7.2 Record:** Very active, with many fixes in 7.4.
-
-## Phase 8: Impact and risk
-
-- **Step 8.1 Record:** Affects ntfs3 users writing to compressed files.
-- **Step 8.2 Record:** Triggered by a write that grows a compressed
-  frame when the run list needs a new $DATA segment. Any user with write
-  access to such a file can trigger it.
-- **Step 8.3 Record:** The failure is an 8-byte write at the wrong
-  offset in an MFT record, which is then marked dirty, so the on-disk
-  metadata is corrupted. Severity: HIGH to CRITICAL.
-- **Step 8.4 Record:** High benefit, especially since this tree now
-  carries a1972501. Low risk: one function, existing re-lookup pattern,
-  and a mechanical re-indent.
-
-## Phase 9: Synthesis
-
-- **Step 9.1 Record:**
-  - **For:** real stale-pointer write that corrupts filesystem metadata;
-    made live in 7.3.6 by the a1972501 backport; maintainer calls it
-    "the main fix"; applies cleanly and builds.
-  - **Against:** the cosmetic extras inflate the diff; there is no
-    report or reproducer.
-  - **Open:** the exact field corrupted depends on layout, and I have
-    not reproduced it at runtime.
-- **Step 9.2 Record:** Stable rules checklist:
+### Phase 9: Synthesis
+- **For:**
+  - It fixes a guaranteed `WARN_ON` in a feature that ships in this
+    tree.
+  - It is tiny and self-contained.
+  - It comes from the maintainer and was reviewed by Johannes Berg.
+  - It applies cleanly.
+  - It has no effect on non-NAN users.
+- **Against:**
+  - NAN data is a niche, new feature, and it is firmware-gated.
+  - There is no user report.
+  - The failure is a WARN rather than a hard crash.
+- **Stable rules:**
   1. Correct: PASS.
-  2. Real bug: PASS.
-  3. Important (metadata corruption): PASS.
-  4. Small (one function, mostly re-indent): PASS.
+  2. Real bug: PASS (verified that the WARN path is hit).
+  3. Importance: PASS, borderline (WARN_ON trigger / wrong FIFO limit).
+  4. Small: PASS.
   5. No new feature: PASS.
-  6. Applies here: PASS.
-- **Step 9.3 Record:** No exception category applies (not an ID, quirk,
-  DT, build or doc change).
-- **Step 9.4 Record:** YES.
+  6. Applies: PASS.
+- No exception category applies.
 
-## Verification
+On balance this is a low-risk fix for a WARN_ON that will reliably fire
+in code shipped in this tree, so it is worth taking.
 
-- [Phase 1] Read the full upstream message of ea25564bf0574 (in
-  v7.4-rc1); its only tag is the author's SoB.
-- [Phase 2] Read the diff hunk by hunk; the
-  `attr_data_get_block_locked()` hunk changes no behaviour.
-- [Phase 2] Read `ni_insert_attr()`, `ni_ins_attr_ext()`,
-  `ni_create_attr_list()`, `mi_insert_attr()`, `al_add_le()` and
-  `attr_set_size_res()`; each path moves or shifts the base record's
-  contents.
-- [Phase 3] `git blame`: the code comes from be71b5cba2e6 (v5.15) and
-  aaab47f204aa (v6.8).
-- [Phase 3] a31891fb27859 (backport of a1972501ffb15) is in HEAD, first
-  released in v7.3.6; it changed the write from the old value to
-  `new_valid`.
-- [Phase 3] `git log ea25564bf0574..origin/master -- fs/ntfs3/` shows no
-  later fix to this commit.
-- [Phase 4] `b4 dig -a` and `-m`: series 11/11, single version, no
-  replies; the cover letter calls it the main fix.
-- [Phase 4] lei lore search: no stable-list discussion.
-- [Phase 5] `grep`: the only caller is `ni_write_frame()`, reached from
-  the compressed-write paths in `file.c`.
-- [Phase 6] `git describe` gives v7.3.6; `git apply --check` succeeds;
-  the targeted `W=1` build of `attrib.o` was clean.
-- UNVERIFIED: a runtime reproduction, and exactly which field gets
-  overwritten in every layout. The 0x20-byte shift onto `evcn` comes
-  from reading the code only.
+### Verification
+- [Phase 1] Parsed tags: Reviewed-by Johannes Berg, Link, maintainer
+  SoB. No Reported-by or Fixes.
+- [Phase 2] Read `iwl_mld_get_amsdu_size_of_tid()` and
+  `iwl_mld_handle_tlc_notif()` in the local tree. The only caller loops
+  over TIDs on the AMSDU flag.
+- [Phase 2] `net/mac80211/nan.c` never touches `bss_conf`/`link_conf`.
+  NAN channels use `nan_channel->chanreq`, and `chan.c` lists NAN_DATA
+  under `WARN_ON` cases for link channel handling. So
+  `bss_conf.chanreq.oper.chan` is NULL for NAN_DATA.
+- [Phase 2] `iwl_mld_get_lmac_id()` without CDB returns
+  `IWL_LMAC_24G_INDEX`, so the non-CDB result is the same as before,
+  minus the WARN.
+- [Phase 3] `git blame`: the lines come from d1e879ec600f9.
+  bc2f28ead224b (NAN TLC) is in v7.2 and v7.3 but not v7.1.
+- [Phase 3] 0a0e3d4923e03 is not in HEAD and is not needed. `git apply
+  --check` of c4286559de5af succeeds on v7.3.6.
+- [Phase 4] `b4 dig`: patch 05/15 of the iwlwifi-next 2026-09-21 series,
+  v1 only. The saved thread has 16 messages and no replies.
+- [Phase 5] `iwl_mld_config_tlc_nan()` sets up TLC for NAN_DATA peers.
+  NAN_DATA is advertised in `mac80211.c` via `iwl_mld_hw_set_nan()`
+  behind `iwl_mld_nan_supported()`.
+- [Phase 6] `git describe HEAD` = v7.3.6. The code is present and
+  identical to the patch context.
+- UNVERIFIED: whether a wrong-LMAC A-MSDU limit causes a real TX failure
+  on 5 GHz NAN links; how widely NAN-capable firmware is deployed;
+  whether any stable-list discussion exists (lore search was
+  inconclusive).
 
 **YES**
 
- fs/ntfs3/attrib.c | 109 ++++++++++++++++++++++++----------------------
- 1 file changed, 57 insertions(+), 52 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mld/tlc.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
-index c87b2ea605496..73ccb4816e691 100644
---- a/fs/ntfs3/attrib.c
-+++ b/fs/ntfs3/attrib.c
-@@ -1010,11 +1010,8 @@ int attr_data_get_block_locked(struct ntfs_inode *ni, CLST vcn, CLST clen,
- 	int step;
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/tlc.c b/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
+index b6c2fa3664cbc..1f5994f8be262 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
+@@ -824,8 +824,13 @@ iwl_mld_get_amsdu_size_of_tid(struct iwl_mld *mld,
  
- again:
--	if (run_lookup_entry_da(run, da ? &ni->file.run_da : NULL, vcn, lcn,
--				len)) {
--	} else {
-+	if (!run_lookup_entry_da(run, da ? run_da : NULL, vcn, lcn, len))
- 		*len = 0;
--	}
+ 	txf = iwl_mld_mac80211_ac_to_fw_tx_fifo(ac);
  
- 	if (*len) {
- 		if (*lcn != SPARSE_LCN || !new)
-@@ -1804,7 +1801,7 @@ int attr_allocate_frame(struct ntfs_inode *ni, CLST frame, size_t compr_size,
- 	struct ATTR_LIST_ENTRY *le, *le_b;
- 	struct mft_inode *mi, *mi_b;
- 	CLST svcn, evcn1, next_svcn, len;
--	CLST vcn, end, clst_data;
-+	CLST vcn, end, clst_data, alloc, evcn;
- 	u64 total_size, valid_size, data_size;
- 
- 	le_b = NULL;
-@@ -1822,6 +1819,7 @@ int attr_allocate_frame(struct ntfs_inode *ni, CLST frame, size_t compr_size,
- 	svcn = le64_to_cpu(attr_b->nres.svcn);
- 	evcn1 = le64_to_cpu(attr_b->nres.evcn) + 1;
- 	data_size = le64_to_cpu(attr_b->nres.data_size);
-+	valid_size = le64_to_cpu(attr_b->nres.valid_size);
- 
- 	if (svcn <= vcn && vcn < evcn1) {
- 		attr = attr_b;
-@@ -1941,63 +1939,63 @@ int attr_allocate_frame(struct ntfs_inode *ni, CLST frame, size_t compr_size,
- 	attr = ni_find_attr(ni, attr, &le, ATTR_DATA, ni->file.ads.name,
- 			    ni->file.ads.len, &svcn, &mi);
- 
--	if (attr) {
--		CLST alloc = bytes_to_cluster(
--			sbi, le64_to_cpu(attr_b->nres.alloc_size));
--		CLST evcn = le64_to_cpu(attr->nres.evcn);
--
--		if (end < next_svcn)
--			end = next_svcn;
--		while (end > evcn) {
--			/* Remove segment [svcn : evcn). */
--			mi_remove_attr(NULL, mi, attr);
--
--			if (!al_remove_le(ni, le)) {
--				err = -EINVAL;
--				goto out;
--			}
-+	if (!attr)
-+		goto ins_ext;
- 
--			if (evcn + 1 >= alloc) {
--				/* Last attribute segment. */
--				evcn1 = evcn + 1;
--				goto ins_ext;
--			}
-+	alloc = bytes_to_cluster(sbi, le64_to_cpu(attr_b->nres.alloc_size));
-+	evcn = le64_to_cpu(attr->nres.evcn);
- 
--			if (ni_load_mi(ni, le, &mi)) {
--				attr = NULL;
--				goto out;
--			}
-+	if (end < next_svcn)
-+		end = next_svcn;
-+	while (end > evcn) {
-+		/* Remove segment [svcn : evcn). */
-+		mi_remove_attr(NULL, mi, attr);
- 
--			attr = mi_find_attr(ni, mi, NULL, ATTR_DATA,
--					    ni->file.ads.name, ni->file.ads.len,
--					    &le->id);
--			if (!attr) {
--				err = -EINVAL;
--				goto out;
--			}
--			svcn = le64_to_cpu(attr->nres.svcn);
--			evcn = le64_to_cpu(attr->nres.evcn);
-+		if (!al_remove_le(ni, le)) {
-+			err = -EINVAL;
-+			goto out;
- 		}
- 
--		if (end < svcn)
--			end = svcn;
-+		if (evcn + 1 >= alloc) {
-+			/* Last attribute segment. */
-+			evcn1 = evcn + 1;
-+			goto ins_ext;
-+		}
- 
--		err = attr_load_runs(attr, ni, run, &end);
--		if (err)
-+		if (ni_load_mi(ni, le, &mi)) {
-+			attr = NULL;
- 			goto out;
-+		}
- 
--		evcn1 = evcn + 1;
--		attr->nres.svcn = cpu_to_le64(next_svcn);
--		err = mi_pack_runs(mi, attr, run, evcn1 - next_svcn);
--		if (err)
-+		attr = mi_find_attr(ni, mi, NULL, ATTR_DATA, ni->file.ads.name,
-+				    ni->file.ads.len, &le->id);
-+		if (!attr) {
-+			err = -EINVAL;
- 			goto out;
-+		}
-+		svcn = le64_to_cpu(attr->nres.svcn);
-+		evcn = le64_to_cpu(attr->nres.evcn);
-+	}
- 
--		le->vcn = cpu_to_le64(next_svcn);
--		ni->attr_list.dirty = true;
--		mi->dirty = true;
-+	if (end < svcn)
-+		end = svcn;
-+
-+	err = attr_load_runs(attr, ni, run, &end);
-+	if (err)
-+		goto out;
-+
-+	evcn1 = evcn + 1;
-+	attr->nres.svcn = cpu_to_le64(next_svcn);
-+	err = mi_pack_runs(mi, attr, run, evcn1 - next_svcn);
-+	if (err)
-+		goto out;
-+
-+	le->vcn = cpu_to_le64(next_svcn);
-+	ni->attr_list.dirty = true;
-+	mi->dirty = true;
-+
-+	next_svcn = le64_to_cpu(attr->nres.evcn) + 1;
- 
--		next_svcn = le64_to_cpu(attr->nres.evcn) + 1;
--	}
- ins_ext:
- 	if (evcn1 > next_svcn) {
- 		err = ni_insert_nonresident(ni, ATTR_DATA, ni->file.ads.name,
-@@ -2006,6 +2004,14 @@ int attr_allocate_frame(struct ntfs_inode *ni, CLST frame, size_t compr_size,
- 					    &attr, &mi, NULL);
- 		if (err)
- 			goto out;
-+		/* Layout of records is changed. */
-+		attr_b = ni_find_attr(ni, NULL, NULL, ATTR_DATA,
-+				      ni->file.ads.name, ni->file.ads.len, NULL,
-+				      &mi_b);
-+		if (!attr_b) {
-+			err = -EINVAL;
-+			goto out;
-+		}
- 	}
- ok:
- 	run_truncate_around(run, vcn);
-@@ -2014,7 +2020,6 @@ int attr_allocate_frame(struct ntfs_inode *ni, CLST frame, size_t compr_size,
- 		if (new_valid > data_size)
- 			new_valid = data_size;
- 
--		valid_size = le64_to_cpu(attr_b->nres.valid_size);
- 		if (new_valid != valid_size) {
- 			attr_b->nres.valid_size = cpu_to_le64(new_valid);
- 			mi_b->dirty = true;
+-	/* Only one link: take the lmac according to the band */
+-	if (hweight16(sta->valid_links) <= 1) {
++	/*
++	 * Only one link: take the lmac according to the band
++	 * In NAN, we don't have a link_conf.
++	 * TODO: once we have a TLC object, we can know better the band.
++	 */
++	if (hweight16(sta->valid_links) <= 1 &&
++	    vif->type != NL80211_IFTYPE_NAN_DATA) {
+ 		enum nl80211_band band;
+ 		struct ieee80211_bss_conf *link =
+ 			wiphy_dereference(mld->wiphy,
 -- 
 2.53.0
 
