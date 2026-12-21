@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875068;
-	b=1W/GYy5+Zlhu/VJ/0rbg/mFVaXj+3o1Du+QC6XW7O6wWMyYOLUjZ7phz+ygm3Us1c8Iq
-	 z+vrL/eAKno/1MOYyYMy0rHoDBZ3rnUvdLq4mpVVVIpZ8vU2JdE+nDCUaO+CNUeHZvlUe
-	 DM6cqEqnF/c36ZmvS7qmH26C7nvUmLYt6G7tna0A1uf/FO5OZLHVHnIEbmMf0u6V8X2+c
-	 VpFTKIgzjye8olco2b79jujhWal5Q12zaQbYiewcm0i5f4UXy7BG5FBrc3NoxfpKjiyAO
-	 0PkQb5zRYvpQy2XQil4BcSb4o45rZf07Qr/Gh1KotcEIlXkHVtK2yMAvCmWSSC/dgKg==
+	t=1797875065;
+	b=qy6nL0ZWTCoJML9a59eHtNOO2LPXSw0AtVetkPJ9nJdaeaol+S7C98ATRUFZLrN4PPVt
+	 vtdBW560WCtFFRVcHgxB/oMv3Q4swQKuCQJ98LwVZtMCUmsQtlwJg3fNSEkdIs1e+muZ0
+	 U8/OkG2k5yg2xJIagJUzEMDmzTFg2lf1Vb4qJg+iL02L/JjJCMJvrLKHUKbKcaEv8AvBJ
+	 bfVYOhHshPeEVy3sBu5+/DmCFMckRPVt8OYGQtO6LFsFuQThsRzz54Es/KaFGYLkqtSTu
+	 W+nRvHi7JdiN7taiTvAmj70bobfhQyZe7nKOxtjKRz15Po0lKvvHfjMzFe9hrr9ve2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875065;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=VQ7oWFPGltBrjbWZ+a0zasnrNB53dyeYejr/wYDxH/o=;
-	b=EO1V44dg0XWiuJFm/HOlNqZBY6wO6GlS6LrjA+31S+s5EU/RL2DnPgOQI8qcxRERgrwv
-	 m5zh5ktpudfGnBYKi7FjqB3n51mkfT/9ZnUZI8EhqQpzBE2xDWjKqlvpx4Lx5QnBNbqDY
-	 7RqbTGQEpYbiMUH6+MlioImVLays0/GkcTt/3DfeV1Iv95B8MsjDdEKH5suu/bsFSpOe2
-	 TpUJut+wSlvtnKkEx6hQmY+7i+tCBSN12hQA3GrKzk/4/8GlTfhx+YuAtwKF9KgIihmSj
-	 wdWhZQ8EgEDSDEHNxMLy99Yz0zkf217tMNlybFY6Jdk8uR7F/sNo/HcAfD3UHGT0Ixw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=AHK+Dtl7f41euqtcwMWbmLb/VSWrQFN8w8vL6BlmK0c=;
+	b=xOZqDqXZrF7CIDz28+RwAx/3Xw714XvwTENV/yE/drTT2Z/N/gPrOCtJwatu0RtOUwCE
+	 h1fDmP0jHqMeOjk9oU1fsYLY+8iZg3TvAJ6+4u/pW6zTXgs/pRoFMAywz+BLS6pcKHBcB
+	 1OJXMU8BirZCTpXpld1L5WqkyDatqdJD3YhMLSSa2PqhIQxpQ4cNKecV5aZRuqFR0m5Iq
+	 E/YF3oHNHyUDOeZkp4kktf5LQjE0YDr5C+H1qje1qEPTPANbt8JSDciKLF1jcgQ6eQ7u9
+	 Q4ZMUhK54kJaASNPvdgVZNA1rJb+jLqUGfAZ/wx1Rrw0R5AUiKUL5MthIRQJZ7YD9zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLak8b9Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qgq6EFQ+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4106088A0D;
-	Mon, 21 Dec 2026 17:44:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 854AD60887FA;
+	Mon, 21 Dec 2026 17:44:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLak8b9Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A897C1F000DA;
-	Mon, 21 Dec 2026 17:44:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qgq6EFQ+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECBD11F000DA;
+	Mon, 21 Dec 2026 17:44:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875068;
-	bh=VQ7oWFPGltBrjbWZ+a0zasnrNB53dyeYejr/wYDxH/o=;
+	s=k20260515; t=1797875065;
+	bh=AHK+Dtl7f41euqtcwMWbmLb/VSWrQFN8w8vL6BlmK0c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mLak8b9YRWeEmN4i620+dMPTDuTdTlep5hnNYSOAwPESUpJVvsDqIw2OulbOxNuMI
-	 W3DSb9bX/Zs1rw1G0aGXoIsrw30r8aU5t3oJfWnD7DdV3c6D6dMxhjcjq5LOxTD+l1
-	 kZXTiYHw522yzprsckkUHgPJ4aDZkFdKjIi8lGhZY64TgX5syxyNKU3gbcLgRq993H
-	 E8xgZZkMXO/xq2UIK3pTLGNmutiTOEvrUrnHzFVhyOdDDW1Siim1FXHQzbAy/AH3PS
-	 NnSgH3jBT4QxBT33wqgGhtTd/m8W+0M6qsQx3m0flq6Ct/GHFqsYg6fVKr/9h4ZYJm
-	 33NSni+iZcZTA==
+	b=Qgq6EFQ+W98XVSxaT4XIDYl0wu5HBSmeTCswAJRimAXhJmnt0C07KmKk7fxgWoEXj
+	 tLURGjBw5hzZsaMAAtNywvp6C9AFKDJiGxaXy9ETNvvpFmtkXU4LL3YRBXowfX7w9c
+	 rGVSJ5Tju4TAm1S6nFBflXU/lzlUpj4Qi9RmnvXoR9Bu30wm1eZpREqCN35tU85yIk
+	 woU9IR6lpEFHpcGFvURHh1MhZHNOnMryUWU16IxxNbTtO0HJxWiaNYfJpqIcDMl/KM
+	 XHRQyiN4Kgcs8zqlSxIZfNm4bnWU9P/LHPm6CgJD6kfChk7iWlx89q8yopBMKmOTIG
+	 tbdUe3Rs0LXFg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: DemonPlayer <a18165943161@gmail.com>,
-	Jiri Kosina <jkosina@suse.com>,
+Cc: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jikos@kernel.org,
-	benjamin.tissoires@redhat.com,
-	linux-input@vger.kernel.org,
+	tony0620emma@gmail.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] HID: apple: Add GANSS GS3104T PRO to the non-Apple keyboard list
-Date: Mon, 21 Dec 2026 12:05:38 -0500
-Message-ID: <20261221171316.1184659-1023-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw88: use firmware MAC address as fallback
+Date: Mon, 21 Dec 2026 12:05:36 -0500
+Message-ID: <20261221171316.1184659-1021-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,227 +73,410 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: DemonPlayer <a18165943161@gmail.com>
+From: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
 
-[ Upstream commit 0eda44edbc17d4f821690d1dc7765f14a28e4550 ]
+[ Upstream commit 0fe85a5f9ef3e07a1c656890e7033efe98daffa0 ]
 
-The GANSS GS3104T PRO is a tri-mode mechanical keyboard that reports
-Apple's vendor and product IDs (05ac:024f) over USB, over its 2.4 GHz
-receiver and over Bluetooth, so that macOS recognises it without a
-vendor driver.  hid->name is built from the product string only and it
-differs per connection mode:
+Some devices provide the Wi-Fi MAC address through firmware instead of
+storing a valid address in the Wi-Fi chip efuse.
 
-  USB:        "HFD GS3104T PRO"   (iManufacturer is "HFD")
-  2.4 GHz:    "GS3104T-PRO 2.4G"  (no iManufacturer)
-  Bluetooth:  "GS3104T PRO"
+This is the case on the Xiaomi Mi Box 4, which uses an Amlogic S905L
+SoC and an RTL8723DS Wi-Fi chip. The Wi-Fi MAC address is stored in the
+S905L efuse rather than the RTL8723DS efuse and is provided to the
+device through firmware.
 
-All three descriptors carry the Apple Fn key usage (Usage Page 0xFF00,
-Usage 0x03), so hid-apple claims the device in every mode and applies
-the Apple function key layout: with the default fnmode=3,
-hidinput_apple_event() resolves real_fnmode to 1 (fkeyslast), so the
-F-row sends the media keys and Fn has to be held down to get F1-F12.
-That is not the behaviour the keyboard has on other operating systems.
+Try to read the MAC address from firmware before falling back to a
+randomly generated address.
 
-hid-apple already keeps a list of such keyboards and switches them to
-the fnmode=2 (fkeysfirst) behaviour, but the match is a case-sensitive
-strncmp() prefix test against hid->name and none of the three names
-matches an existing entry: the "GANSS" one misses because the brand does
-not appear in any of the descriptors, and "hfd.cn" does not match
-either.  The non-Apple handling is thus never enabled and users have to
-pass hid_apple.fnmode=2 on the kernel command line to get the expected
-default.
-
-Add all three names to non_apple_keyboards[].
-
-Signed-off-by: DemonPlayer <a18165943161@gmail.com>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
+Signed-off-by: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260902031408.4155609-1-raspberrykan@stu.hqu.edu.cn
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This adds a hardware quirk-table entry to a driver that is already in
-this tree, and it applies cleanly to v7.3.6. Earlier additions to the
-same list were taken into 6.12.y and 6.18.y, so it should be backported.
+This commit should be backported to the checked-out tree, Linux 7.3.6.
+It is a small hardware workaround so rtw88 uses the platform-supplied
+MAC when the chip eFuse address is invalid, instead of inventing a new
+random address on every probe.
 
-## Phase 1: Commit message
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-- **1.1 Subject.** Record: subsystem `HID: apple`; verb "Add"; it puts
-  the GANSS GS3104T PRO on the non-Apple keyboard list so the F-row
-  works as F1-F12 by default.
-- **1.2 Tags.** Record: only two Signed-off-by lines (the author,
-  DemonPlayer, and the HID maintainer Jiri Kosina). There is no Fixes:,
-  Reported-by:, Tested-by:, Reviewed-by: or Link:.
-- **1.3 Body.** Record: the keyboard reports Apple's vendor and product
-  IDs (05ac:024f) over USB, its 2.4 GHz receiver and Bluetooth. All
-  three HID descriptors carry the Apple Fn usage, so hid-apple claims
-  it. With the default `fnmode=3`, `real_fnmode` resolves to 1, so the
-  F-row sends media keys and F1-F12 need Fn held down. None of the three
-  device names matches an existing list entry by case-sensitive prefix.
-  Today users work around it with `hid_apple.fnmode=2` on the kernel
-  command line.
-- **1.4 Hidden fix?** Record: yes. Functionally this is a hardware quirk
-  that corrects wrong default key behaviour on a device the driver
-  already claims.
+**Step 1.1**
+Record: [wifi: rtw88] [use] [firmware MAC address as fallback when the
+chip eFuse MAC is invalid]. The verb is not “fix”, but the body
+describes incorrect handling of boards whose MAC does not live in the
+Wi-Fi eFuse.
 
-## Phase 2: Diff
+**Step 1.2**
+Record:
+- Signed-off-by: YuChia-Kan <raspberrykan@stu.hqu.edu.cn> (author)
+- Acked-by: Ping-Ke Shih <pkshih@realtek.com> (rtw88 maintainer)
+- Link: https://patch.msgid.link/20260902031408.4155609-1-
+  raspberrykan@stu.hqu.edu.cn
+- Signed-off-by: Ping-Ke Shih <pkshih@realtek.com> (committer)
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Cc: stable tag.
+  Absence of Fixes: and Cc: stable is expected for this review and is
+  not a negative signal.
+- Upstream commit in this repository’s history (not an ancestor of
+  HEAD): `0fe85a5f9ef3e` (“wifi: rtw88: use firmware MAC address as
+  fallback”), committed 2026-09-08, present in v7.4-rc4.
 
-- **2.1 Inventory.** Record: one file, three lines added to
-  `non_apple_keyboards[]` in `drivers/hid/hid-apple.c`. No function
-  changes. It is a data-table change only.
-- **2.2 Flow.** Record: before, `apple_is_non_apple_keyboard()` returns
-  false for this device. After, it returns true,
-  `apple_input_configured()` sets `APPLE_IS_NON_APPLE`, and
-  `hidinput_apple_event()` picks `real_fnmode = 2` instead of 1.
-- **2.3 Category.** Record: (h) hardware workaround, a quirk-table
-  entry.
-- **2.4 Quality.** Record: obviously correct. All three strings are
-  specific model names, so an Apple keyboard name would not prefix-match
-  them. The only effect is the default fnmode on this one device; the
-  user's `fnmode` parameter still overrides it. Regression risk is
-  essentially zero.
+**Step 1.3**
+Record: On the Xiaomi Mi Box 4 (Amlogic S905L + RTL8723DS), the Wi-Fi
+MAC is stored in the SoC eFuse and handed to the SDIO device by platform
+firmware. The RTL8723DS eFuse has no valid address. Today
+`rtw_chip_efuse_info_setup()` treats that as fatal to the address and
+calls `eth_random_addr()`, so the permanent MAC changes every probe.
+Symptom: the interface comes up with a locally administered random MAC
+instead of the factory address. No crash, oops, or version range is
+stated. Root cause, as the author later clarified on the list: the
+driver never consults the address the platform firmware already attached
+to the device.
 
-## Phase 3: Git history
+**Step 1.4**
+Record: This is a real bug fix worded as a fallback improvement. Devices
+that already have a valid eFuse MAC are unchanged. Devices with an
+invalid eFuse MAC and a firmware-provided address stop losing that
+address.
 
-- **3.1 Blame.** Record: the list and the strncmp prefix match have
-  existed for several releases. The tail entries came from
-  `7c698de0dc5da` (EPOMAKER TH87) and `d1637ff7848a7` (Endorfy Thock,
-  merged for 7.3).
-- **3.2 Fixes: tag.** Record: none, so there is nothing to follow.
-- **3.3 File history.** Record: the file has had a steady run of similar
-  "add X to non-apple list" commits. This one is standalone, not part of
-  a series.
-- **3.4 Author.** Record: a one-off contributor. Jiri Kosina, the HID
-  maintainer, applied it.
-- **3.5 Dependencies.** Record: none. The array context matches this
-  tree line for line.
+## PHASE 2: DIFF ANALYSIS
 
-## Phase 4: Mailing list
+**Step 2.1**
+Record: One file, `drivers/net/wireless/realtek/rtw88/main.c`, +5/−2.
+Function modified: `rtw_chip_efuse_info_setup()`. Single-file surgical
+change.
 
-- **4.1 Original submission.** Record: `b4 dig -a` finds a single v1,
-  `20261003161508.22671-1-a18165943161@gmail.com`, dated 2026-10-04. The
-  applied version is that v1.
-- **4.2 Reviewers.** Record: Jiri Kosina replied "Applied to
-  hid.git#for-7.3/upstream-fixes". He put it in the current-cycle fixes
-  branch, not the next-release feature branch, so he treated it as a
-  fix.
-- **4.3 Bug report.** Record: there is no separate report. The details
-  in the commit message (per-mode names, the descriptor usage, the
-  fnmode behaviour) come from the author's own hardware.
-- **4.4 Series.** Record: standalone patch.
-- **4.5 Stable history.** Record: no stable-specific discussion found.
-  Precedent: the EPOMAKER TH87, SONiX KN85 and SONiX AK870 PRO entries
-  were all backported to stable-push/linux-6.12.y, and TH87 and KN85
-  also to 6.18.y.
+**Step 2.2**
+Record: Before, an invalid `efuse->addr` was always replaced with
+`eth_random_addr()` and a warning. After, the same invalid address is
+passed to `device_get_mac_address(rtwdev->dev, efuse->addr)`. That
+helper returns 0 and stores the address when firmware node or nvmem
+supplies a valid MAC, and a negative errno otherwise. A non-zero return
+still randomizes and warns. This runs on the existing probe-time eFuse
+setup path, only when the eFuse MAC is already invalid.
 
-## Phase 5: Code semantics
+**Step 2.3**
+Record: Hardware workaround / logic fix. `device_get_mac_address()` in
+this tree returns 0 only after `is_valid_ether_addr()` succeeds
+(`fwnode_get_mac_addr()` and `nvmem_get_mac_address()` both reject
+invalid addresses). A NULL firmware node makes
+`fwnode_property_read_int_array()` return `-EINVAL`, so devices with no
+firmware MAC still fall through to random. The helper is declared in
+`include/linux/etherdevice.h`, which this file already uses via
+`mac80211.h` → `ieee80211.h` (`eth_random_addr`, `is_valid_ether_addr`).
 
-- **5.1 Functions.** Record: no function is modified. Only the table
-  that `apple_is_non_apple_keyboard()` reads changes.
-- **5.2 Callers.** Record: `apple_input_configured()` calls it once per
-  input when the device is configured (line 775).
-- **5.3 Callees.** Record: `strncmp()` over the table.
-- **5.4 Reachability.** Record: triggered by plugging in or pairing the
-  keyboard. Every key press then goes through `hidinput_apple_event()`,
-  where the flag decides the fnmode.
-- **5.5 Similar patterns.** Record: 16 entries of the same kind already
-  exist.
+**Step 2.4**
+Record: The change is obviously correct and minimal. Regression risk is
+low. Cards with a valid eFuse MAC never enter the branch. Cards with an
+invalid eFuse MAC and no firmware/nvmem address keep today’s random MAC.
+The only behavior change is: invalid eFuse plus a valid `mac-address` /
+`local-mac-address` / `address` property or `mac-address` nvmem cell on
+that device now uses that address. `rtwdev->dev` for SDIO is
+`&sdio_func->dev`, so the lookup is on the Wi-Fi function, not a parent
+Ethernet node. If nvmem returns `-EPROBE_DEFER`, the driver still
+randomizes and continues, which matches current behavior rather than
+making probe fail.
 
-## Phase 6: Local tree
+## PHASE 3: GIT HISTORY
 
-- **6.1 Buggy code present?** Record: yes. `git describe` gives v7.3.6,
-  and the list at `drivers/hid/hid-apple.c:359-376` has no GS3104T
-  entry. `git merge-base --is-ancestor` confirms the upstream commit
-  `0eda44edbc17d` (found in linux-next) is not in this tree.
-- **6.2 Backport difficulty.** Record: `git apply --check` of the
-  upstream patch succeeds, so it is a clean apply.
-- **6.3 Related fixes.** Record: none. `git grep GS3104T` under
-  drivers/hid finds nothing.
+**Step 3.1**
+Record: The random-MAC block was introduced by `0a999d82b782b` (“wifi:
+rtw88: Use random MAC when efuse MAC invalid”, Chris Morgan, committed
+2023-12-12). `git blame` attributes lines 2062–2065 of `main.c` to that
+commit. It is an ancestor of HEAD. That commit exists because an
+all-`0xff` eFuse MAC (`ff:ff:ff:ff:ff:ff` is not a valid unicast
+address) made NetworkManager fail to connect on an rtw8821cs board.
+Randomization fixed association and left the stable factory address
+unused when firmware has one.
 
-## Phase 7: Subsystem
+**Step 3.2**
+Record: No Fixes: tag. The behavior this patch corrects is the fallback
+added by `0a999d82b782b`, which is in this tree. Not applicable beyond
+that.
 
-- **7.1 Criticality.** Record: HID / hid-apple, a peripheral driver. It
-  affects owners of this keyboard.
-- **7.2 Activity.** Record: actively maintained, with frequent device-
-  list additions.
+**Step 3.3**
+Record: Recent `main.c` history in this tree is unrelated (beacon
+alignment, DTIM, macid, TX reports, AP/adhoc). `rtw8703b.c` already has
+its own `try_mac_from_devicetree()` using `of_get_mac_address()`, called
+from `rtw8703b_read_efuse()` before the common random fallback. That
+path is unchanged: if 8703b already stored a valid DT MAC,
+`is_valid_ether_addr()` skips the new call. Standalone commit, not part
+of a numbered series.
 
-## Phase 8: Impact and risk
+**Step 3.4**
+Record: Author YuChia-Kan has no other rtw88 commits in this repository.
+Ping-Ke Shih, the rtw88 maintainer, acked the patch and committed it.
+His other `main.c` commits are ordinary driver maintenance.
 
-- **8.1 Who is affected.** Record: owners of the GANSS GS3104T PRO in
-  any of its three connection modes.
-- **8.2 Trigger.** Record: every boot or connect, deterministically. No
-  special conditions are needed.
-- **8.3 Severity.** Record: wrong default key mapping, with F1-F12
-  unusable without Fn. This is a functional hardware usability problem,
-  MEDIUM. It is not a crash.
-- **8.4 Risk/benefit.** Record: real benefit for this hardware's users,
-  near-zero risk from three static strings. The ratio is clearly
-  favourable.
+**Step 3.5**
+Record: No prerequisite commit. `device_get_mac_address()` and the
+random-MAC fallback both exist here. The patch applies on its own. `git
+merge-base --is-ancestor 0fe85a5f9ef3e HEAD` is false. The same commit
+is an ancestor of `v7.4-rc4`. The only later `main.c` change on that
+line is `0bc4a591d152e` (“move the bmc high queue decision to tx.c”),
+which does not touch this fallback.
 
-## Phase 9: Synthesis
+## PHASE 4: MAILING LIST
 
-- **9.1 Evidence.**
-  - **For:** it is a hardware quirk-table entry, an explicit stable
-    exception, for a driver already in this tree. It applies cleanly.
-    The maintainer queued it as a current-cycle fix, and identical list
-    additions went to 6.12.y and 6.18.y.
-  - **Against:** the severity is a usability issue rather than a crash,
-    and a kernel-parameter workaround exists.
-  - **Unresolved:** there is no independent Tested-by.
-- **9.2 Stable rules checklist.**
-  1. Obviously correct: PASS.
-  2. Real bug affecting users: PASS (wrong F-key behaviour on real
-     hardware).
-  3. Important issue: PASS under the hardware-quirk exception.
-  4. Small: PASS (+3 lines).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (clean).
-- **9.3 Exception category.** Record: hardware quirk / workaround (a
-  device-match table entry).
-- **9.4 Decision.** Backport.
+**Step 4.1**
+Record: `b4 dig` cannot be used: `0fe85a5f9ef3e` is not in HEAD, and `b4
+dig` takes a local commit-ish. The thread was retrieved with `b4 mbox`
+for `20260902031408.4155609-1-raspberrykan@stu.hqu.edu.cn` (8 messages).
+Revisions: v1 (2026-09-01) used an undeclared `mac_ret` and did not name
+the board. Ping-Ke Shih rejected that and asked for the board and chip.
+v2 (2026-09-02) dropped `mac_ret` and is the code that was committed. v3
+only added the Mi Box 4 / S905L / RTL8723DS paragraph. Applied version
+is v3. No NAK of v3. No reviewer asked for Cc: stable. The author said
+an earlier form was tested on a Mi Box 4 tree, and that v2 was compile-
+checked after the `mac_ret` bug. v2 and v3 have the same diff.
+
+**Step 4.2**
+Record: Recipients were linux-wireless and Ping-Ke Shih. He is the
+subsystem maintainer; he acked v3 and applied it to rtw-next as
+`e1c844ef72c0`, which later landed in mainline as `0fe85a5f9ef3e`.
+
+**Step 4.3**
+Record: No separate bugzilla or syzbot report. The report is the
+author’s: Xiaomi Mi Box 4, RTL8723DS, MAC in the S905L eFuse, delivered
+by platform firmware. Severity is wrong permanent MAC on every boot, not
+a crash. User count beyond that board was not stated.
+
+**Step 4.4**
+Record: Single patch, not a multi-patch series. v1’s compile bug was
+fixed before it was applied. No follow-up fix is in v7.4-rc4.
+
+**Step 4.5**
+Record: A web search of stable-list archives did not find this commit or
+a reason it was rejected. No stable nomination appears in the wireless
+thread. That search is not an exhaustive archive scan.
+
+## PHASE 5: CODE SEMANTIC ANALYSIS
+
+**Step 5.1**
+Record: Modified function: `rtw_chip_efuse_info_setup()`. No new
+function.
+
+**Step 5.2**
+Record: Only caller is `rtw_chip_info_setup()` in the same file. That is
+called from probe:
+- `rtw_sdio_probe()` in `sdio.c` (RTL8723DS)
+- `rtw_usb` probe in `usb.c`
+- PCI probe in `pci.c`
+
+Process context is driver probe, not interrupt context.
+`SET_IEEE80211_PERM_ADDR(hw, rtwdev->efuse.addr)` later publishes this
+address to mac80211.
+
+**Step 5.3**
+Record: The new callee is `device_get_mac_address()` →
+`fwnode_get_mac_address()` then `nvmem_get_mac_address()`. On failure
+the existing callees `eth_random_addr()` and `dev_warn()` still run.
+RTL8723D/8723DS copies the eFuse MAC in `rtw8723xs_efuse_parsing()` via
+`rtw8723x_read_efuse()` before this fallback.
+
+**Step 5.4**
+Record: Reachable on every rtw88 PCI/USB/SDIO probe. Userspace sees the
+result as the interface permanent MAC after `ieee80211_register_hw()`.
+The new call runs only when the eFuse address fails
+`is_valid_ether_addr()` (all-zero, multicast, or `ff:ff:ff:ff:ff:ff`).
+
+**Step 5.5**
+Record: `rtw8703b.c` already does the DT half of this for one chip with
+`of_get_mac_address()`. No second copy of the random fallback exists in
+`main.c`.
+
+## PHASE 6: THIS TREE
+
+**Step 6.1**
+Record: HEAD is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL =
+6`, 2026-11-23). The pre-fix code is at `main.c:2062-2065`.
+`drivers/net/wireless/realtek/rtw88/rtw8723ds.c` is present. The bug has
+been in-tree since the 2023 random-MAC fallback, which v7.3 inherited.
+v7.3-rc1 is 2026-08-30, before this patch was written; v7.3 (2026-10-18)
+and v7.3.6 do not contain `0fe85a5f9ef3e`. v7.4-rc4 does.
+
+**Step 6.2**
+Record: Clean apply. The blob of `main.c` at HEAD is
+`cd9254370fcc72c9f7bcca3361a848e22c1f733c`, the same blob the patch was
+written against (`index cd9254370fcc`). The hunk line (`@@ -2043`)
+matches this file. No rework needed.
+
+**Step 6.3**
+Record: `git log --grep` on the rtw88 path found no other “firmware MAC”
+fix. The 8703b DT read is a chip-specific subset, not a replacement for
+this common-path fix. RTL8723DS does not call
+`try_mac_from_devicetree()`.
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1**
+Record: Wi-Fi driver, `drivers/net/wireless/realtek/rtw88/`.
+Criticality: IMPORTANT for users of these Realtek chips, peripheral
+relative to the whole kernel. RTL8723DS is a supported SDIO chip in this
+tree.
+
+**Step 7.2**
+Record: Actively maintained. The last 20 `main.c` commits are ongoing
+driver fixes, and Ping-Ke Shih is still committing to the driver.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1**
+Record: Driver-specific. Every rtw88 device with an invalid eFuse MAC is
+affected; devices whose platform firmware or nvmem supplies a MAC are
+the ones whose behavior changes. Named case: Xiaomi Mi Box 4 /
+RTL8723DS. Other boards with a blank Realtek eFuse and a `local-mac-
+address` on the Wi-Fi node get the same fix. Valid-eFuse cards are
+unaffected.
+
+**Step 8.2**
+Record: Trigger is device probe, every boot, when the eFuse MAC is
+invalid. Not timing-dependent. An unprivileged user cannot trigger it;
+it happens before the interface is registered. For the Mi Box 4 it
+happens on every boot.
+
+**Step 8.3**
+Record: Failure mode is a wrong, unstable permanent MAC
+(`eth_random_addr()` sets a new locally administered address every
+probe). That breaks DHCP reservations, MAC filtering, and any setup
+bound to the factory address. It is not an oops, deadlock, or memory-
+safety bug. Severity: MEDIUM as a hardware-identity bug, which this
+tree’s stable rules list as a hardware quirk.
+
+**Step 8.4**
+Record: Benefit is high for the affected boards and zero for everyone
+else. Risk is very low: five lines, existing helper, failure path
+unchanged, maintainer-acked, already in v7.4 with no fixup. Benefit
+outweighs risk.
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1**
+
+For:
+- Real boards lose the factory MAC and get a new random one every probe.
+- Stable rules in this tree explicitly accept hardware quirks.
+- Fix is 5 lines, correct against the `int` return of
+  `device_get_mac_address()`, and limited to the already-invalid eFuse
+  path.
+- rtw88 maintainer acked and applied it; v1’s compile break was fixed
+  before commit.
+- RTL8723DS, the fallback, and `device_get_mac_address()` all exist in
+  7.3.6. The patch matches this file’s blob exactly.
+- In mainline since v7.4-rc, with no follow-up fix to the fallback.
+
+Against:
+- Not a crash, hang, corruption, or security bug. Association already
+  works because of the 2023 random-MAC fallback.
+- No Cc: stable and no separate bug tracker. That is not grounds for
+  rejection by itself.
+- If the MAC lives only in nvmem and the cell is not ready,
+  `-EPROBE_DEFER` is swallowed and a random MAC is kept. Same outcome as
+  7.3.6 today. The Mi Box 4 path is a firmware-node property, which does
+  not defer.
+
+Unresolved: No stable-list discussion was found. The author’s hardware
+test was of the pre-v2 logic on a personal tree; v2/v3 are that logic
+with the undeclared variable removed, and they confirmed it compiles.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Return-value polarity matches
+   this tree; maintainer acked; author tested the equivalent logic on
+   the Mi Box 4 and compile-checked the committed form.
+2. Fixes a real bug that affects users? PASS. Factory MAC from platform
+   firmware is discarded.
+3. Important issue? PASS as a hardware quirk (stable-kernel-rules.rst
+   lists hardware quirks with oops and data corruption). Not a crash.
+4. Small and contained? PASS. +5/−2, one function.
+5. No new features or APIs? PASS. Uses the existing
+   `device_get_mac_address()` helper. No sysfs, module parameter, or
+   userspace API.
+6. Applies to this tree? PASS. Same `main.c` blob as the upstream patch
+   base; prerequisite code is in v7.3.6.
+
+**Step 9.3**
+Record: Hardware quirk / workaround for boards whose Wi-Fi MAC is
+provided by platform firmware rather than the chip eFuse. Not a new
+device ID, DT blob, build fix, or documentation change.
+
+**Step 9.4**
+Linux 7.3.6 has the bug, the chip driver, and the helper. The upstream
+fix is already in v7.4 and drops in cleanly. It restores the stable
+factory MAC on probe and leaves every other rtw88 device on its current
+path.
 
 ## Verification
 
-- [Phase 1] Read the full upstream message via `git show 0eda44edbc17d`.
-  The only tags are SoBs from the author and Jiri Kosina.
-- [Phase 2] Read `hidinput_apple_event()` and `apple_input_configured()`
-  in this tree. Confirmed that the `APPLE_IS_NON_APPLE` flag leads to
-  `real_fnmode = 2` when `fnmode == 3`.
-- [Phase 3] `git log -- drivers/hid/hid-apple.c` shows a steady series
-  of earlier non-Apple list additions, including `7c698de0dc5da` and
-  `d1637ff7848a7`.
-- [Phase 4] `b4 dig -a` found a single v1 at
-  `20261003161508.22671-1-a18165943161@gmail.com`. The saved thread
-  shows Jiri Kosina applying it to `for-7.3/upstream-fixes`.
-- [Phase 4] Stable precedent: TH87 and KN85 are in stable-
-  push/linux-6.12.y and 6.18.y, and AK870 PRO is in 6.12.y.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `merge-base --is-ancestor`
-  gives NOT_IN_TREE. `git apply --check` succeeds. `git grep GS3104T`
-  returns nothing.
-- UNVERIFIED: the descriptor details and per-mode names come from the
-  commit message. I have no independent test on the hardware.
+- [Phase 1] Parsed the provided message and `git show -s --format=fuller
+  0fe85a5f9ef3e`. Tags match. No Fixes:, Reported-by:, or Cc: stable.
+- [Phase 2] Diff is `rtw_chip_efuse_info_setup()` only.
+  `device_get_mac_address()` at `net/ethernet/eth.c:611` returns 0 on
+  success and errno on failure. Both fwnode and nvmem paths require
+  `is_valid_ether_addr()`. NULL fwnode returns `-EINVAL` from
+  `fwnode_property_read_int_array()`.
+- [Phase 2] Include chain: `main.h` includes `net/mac80211.h`, which
+  includes `linux/ieee80211.h`, which includes `linux/etherdevice.h`.
+- [Phase 3] `git blame -L 2055,2066
+  drivers/net/wireless/realtek/rtw88/main.c`: random fallback is
+  `0a999d82b782b` (2023-12-12). `git merge-base --is-ancestor
+  0a999d82b782b HEAD` succeeded.
+- [Phase 3] `git log --oneline -20 --
+  drivers/net/wireless/realtek/rtw88/main.c`: no related MAC follow-ups
+  in this tree. 8703b DT fallback is in `rtw8703b_read_efuse()`, added
+  with `61a486bcd782`.
+- [Phase 3] `git merge-base --is-ancestor 0fe85a5f9ef3e HEAD` failed.
+  `git merge-base --is-ancestor 0fe85a5f9ef3e v7.4-rc4` succeeded.
+  Follow-up on `main.c` after that commit is only `0bc4a591d152e`,
+  unrelated.
+- [Phase 4] `b4 mbox` saved 8 messages. v1 had undeclared `mac_ret`.
+  Maintainer asked for board/chip. v2 fixed the compile error. v3 added
+  the hardware paragraph. Acked-by and “applied to rtw-next” from Ping-
+  Ke Shih. No stable nomination and no NAK of v3.
+- [Phase 4] Web search for a stable-list thread on this subject did not
+  find one. UNVERIFIED as a complete absence.
+- [Phase 5] Callers: `rtw_chip_info_setup()` from `sdio.c:1381`,
+  `usb.c:1372`, `pci.c:1850`. Permanent address assigned at
+  `main.c:2313`. 8723DS MAC copy is `rtw8723xs_efuse_parsing()` in
+  `rtw8723x.c`.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is `VERSION=7
+  PATCHLEVEL=3 SUBLEVEL=6`. HEAD `main.c` blob is `cd9254370fcc72c9…`,
+  identical to the patch index. `rtw8723ds.c` exists. Grep of this tree
+  still shows `efuse MAC invalid, using random`.
+- [Phase 6] v7.3 tagged 2026-10-18; v7.3-rc1 tagged 2026-08-30; v7.4-rc4
+  contains the fix at `main.c:2063`.
+- [Phase 8] Failure mode verified from code: invalid eFuse address
+  becomes `eth_random_addr()` output and is published as the permanent
+  MAC. Not a NULL dereference or leak.
 
 **YES**
 
- drivers/hid/hid-apple.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/wireless/realtek/rtw88/main.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/hid/hid-apple.c b/drivers/hid/hid-apple.c
-index f6134c5820ffd..75092eea4fd0d 100644
---- a/drivers/hid/hid-apple.c
-+++ b/drivers/hid/hid-apple.c
-@@ -373,6 +373,9 @@ static const struct apple_non_apple_keyboard non_apple_keyboards[] = {
- 	{ "2.4G Wireless Receiver" },	/* EPOMAKER TH87 dongle */
- 	{ "Thock TKL Wireless" },	/* ENDORFY THOCK TKL BT mode */
- 	{ "USB Dongle" },		/* ENDORFY THOCK TKL dongle */
-+	{ "HFD GS3104T PRO" },		/* GANSS GS3104T PRO USB mode */
-+	{ "GS3104T-PRO 2.4G" },		/* GANSS GS3104T PRO 2.4G dongle */
-+	{ "GS3104T PRO" },		/* GANSS GS3104T PRO Bluetooth */
- };
+diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
+index cd9254370fcc7..0f23498b5c96e 100644
+--- a/drivers/net/wireless/realtek/rtw88/main.c
++++ b/drivers/net/wireless/realtek/rtw88/main.c
+@@ -2060,8 +2060,11 @@ static int rtw_chip_efuse_info_setup(struct rtw_dev *rtwdev)
+ 	efuse->ext_lna_5g = efuse->lna_type_5g & BIT(3) ? 1 : 0;
  
- static bool apple_is_non_apple_keyboard(struct hid_device *hdev)
+ 	if (!is_valid_ether_addr(efuse->addr)) {
+-		eth_random_addr(efuse->addr);
+-		dev_warn(rtwdev->dev, "efuse MAC invalid, using random\n");
++		if (device_get_mac_address(rtwdev->dev, efuse->addr)) {
++			eth_random_addr(efuse->addr);
++			dev_warn(rtwdev->dev,
++				 "failed to get valid MAC address, using random\n");
++		}
+ 	}
+ 
+ out_disable:
 -- 
 2.53.0
 
