@@ -1,95 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869859;
-	b=Gq6BAkurDFCBP9++s7Vh8Xys637k7uOBxHmKfzQQCSgjcPhjaa2uST3tMmQS0wkKdKOt
-	 nlmwAuxNsYjHIeKFuD/NS+0UJZfzCqoxRul6mp59swLr/aZ5bM1N8krAR0JPloHyF93km
-	 GcNYfsEfid1TT0UncFxpPwfIAEaYgxaWDFwJLSmpDM6ux3wRzwym5WQkZHHmF8BLDSGvT
-	 m8TcdDTdktzBeh7CZlEFzI8f23RPZtVte0tVec0/CbW3SAhZ+UeKeXCRD5qWTTgdqSAZH
-	 wJDOxhnJqN/jFygoMmyNJU9Lv0NHhsoc//6GoWripIa5zr5AGiLPgTsuwC3L6rDchdA==
+	t=1797869860;
+	b=20z/pf3D2AQNhGukvQ2YHMVATInl/BwqKu39nmcueFfRPLwaf0oTDmgmf0aTvk4w82FN
+	 y1gGZmAMMZG9MeSM5nSD6A6A6KdpRr2vQmwNjIPDwaI5YXajAGBlhBzU1RQXRsZB0O8AR
+	 P1weyzapriBHS4Y8AoxDWoLJz0i8oU3f1sHco9Pr29i5lx+bsZl27pkWMc88QuJIK4n2Y
+	 /t4/wcRKSBmr+WYXlvvHZD1Fa/WUT0ZWL8E7NVwPo1hU2W514CgwLJQgnKTE3N//CdDZt
+	 Z+vijpT0GwEOi4qOrsdEN06s6vaXUX4iU3/Bk7yW5lZ2hUJpIFhL+EhJ4zSBrssRJcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869859;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869860;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lil2aWrqNdmyuLNynvCzgkPjhioUstUYKKjSYRH13l8=;
-	b=QSJUBpuZ6MkHcojsyzJdmo/nHOYBfqjlOHMX5FSt1vgIHyD+bHkvxxolbyfM+z5mjIML
-	 VTmUse1/FaJHDsrMxxV13gefkibNjblUgHYCczFhsekKBNAH/YqXvyqq5KUuXfHW6gA44
-	 xxXr4N7ND0+kjWdeIdyhHTqOUE4QPR5VLyrzoRjZVcEnZcrbQgRwnTbLW8VCxAP9jlhfJ
-	 usLAD/JimGWAs9ajCBeHm98XOw3zV4jtAPNvEmwj6L4Vi9e98xYcg5K9roktkPa7psPkN
-	 KMptIXXtXDikuCla8ubfC8aBxKsGKZwICziqEuXrU/ejRwsIFyUy2aswHwblbaL/fWg==
+	bh=/3Gk67M146ioGyzzM72+yZzF6Sn5AKojmy5HtMoPQ4A=;
+	b=30QtID+MIBhsT7WST/1ouqPmWscHlJNvfT79T4tMTJ6Jz0WV18QHC4ihpYzniTfmOYAm
+	 VXD/Q0ns0S4yfb5ICm+H/Sidg12Rn2fpHcfytr4zKQ4fGPbA84f7m3R/1dRlXqllJx4ww
+	 SBJ8uq2MdiJq44S02d0xZkzIUzU9OICVNIjRcCMDz6W9tKZAtvXGI/mWS+/+mkvGEJV4m
+	 5TajMfuD1ozFybK1t1flRMSeKBKXGf9hQPoj+09Dr3LZd+DE5kb8Iwr5SossYa9YJ9YVR
+	 NdIMDPqgZxWiOBlnBLq5GkVa96No/LmvqyCyBwqiZA9C8IwIqOYIbPOUaSHE5nuMIfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=optictheory.com;
-	spf=pass smtp.mailfrom=optictheory.com;
-	dkim=pass header.d=optictheory.com header.i=@optictheory.com header.a=rsa-sha256 header.s=google header.b=a08qtLMu;
-	arc=none smtp.remote-ip=209.85.160.177
-Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c0FdJ8lU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91688606A33B
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:17:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91688606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=optictheory.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=optictheory.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B23C606A338;
+	Mon, 21 Dec 2026 16:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=optictheory.com header.i=@optictheory.com header.a=rsa-sha256 header.s=google header.b=a08qtLMu
-Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55f5dd35dd8so43307781cf.2
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 08:17:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=optictheory.com; s=google; t=1797869858; x=1798474658; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lil2aWrqNdmyuLNynvCzgkPjhioUstUYKKjSYRH13l8=;
-        b=a08qtLMuikFGQC87BKBPFMUW7qC6SXsyIdh2VVzP+8xkbXS44r4OhAdzO+o6VYVHFs
-         MAIcNPXfrFBZUZkpKqw1Fz49a3Q0zZcFaQMxKTSz5X3pBz/V/5k6uVgSCcA671Pf64g2
-         u/AbKWLc76T6MqMsFV0Ts6j/RbUVCVem8Bw7QU7tIRoU/Jxm9xBtT1Nb0lbnuB0tX/9d
-         7tuOEb+uLvsR5IRVm0srDTe/Y91wOOEzj/Cc4EuwZnHrSoeGxuT74gz0f0ZG5AgZ930r
-         OLe3aLEf2ChK2jPW3E/DJY94toJCPoHT/fsDhdfrDYMWQ2perc9bYn7uZs2kzFz2ITzw
-         OPxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869858; x=1798474658;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lil2aWrqNdmyuLNynvCzgkPjhioUstUYKKjSYRH13l8=;
-        b=f0tmRtbqgRKyBQTYs/Xs3qi8ZLj4Bl+qhA3mvfJjHhDcxJ/09jAVkpeHmfMOD/Av7k
-         eq0sG2OUqQCm75qUZ4ZyWGqqp5y3In3OBq63TqEFNUJcPv1tO7Azxco+BTBM7F1k6wak
-         2DDtFq0jOADZtd7LyPB4iI8RbeUlqj/kOE1ILWn5dvVCb1IdixTvulDTUc+rWNlJHO7H
-         hTxLZg59TSVJMOU0AdZ32S6DR13UEstsV3G5c/Y06nAqora10M/ohVbWsIXjHC1fGvhH
-         +KS7ccnan8fUrVti6hXrdxb80iuenrI0XwdPCQp31KxmzDv42EPm/6Trih4CsXpOp1Qh
-         CIrQ==
-X-Forwarded-Encrypted: i=1; AL+hErEOxwTZN9KoEtB7isH2US78cpgKJ/9KyZ5GH1sT9qhR75wDXTcN3B8HH+yLh70mIs7F+kMGJJM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrj4JZWgvGq4W3z0Jmag05ztA1MS/epxT+PxrNJ8CRiUHuHqz7
-	TQeEUHYFdiscxeHnqFwETpGIthj9PeAaWzy7VuVUWJlvGflm/vd1UH1YMBnKBwG1TQ==
-X-Gm-Gg: AZFdTZebvJprQBP9Aqd06L4/wpJObhC8jUOzBfpH7b02Wn/rGm4D7rCtWsLIr2xb9lV
-	e882GV678dRsTm2558aiC9rtSe9UADwZ9Q/+q+Uib/e0VpWF+LO2TnaiyNW6Oau5vXFVzyKPKCP
-	Ko7RlcU3MnUi2CJiXozgpl0oddu90eGvbbOozEHBXdMW3vQxa50d888HzgZ3G7hqGcLc+4+8TN5
-	bl85mC8Y+2RiEbBdiDKTAQDNfamThPYDbGaUlx2Q094zJ/ys2JTxW/O5Oz3dVcLom9ZBJxOt195
-	HWts60lgEYMGq+UwEsHU3QtSVQVt8OlaqHYVYLuSteH05TKtTAFsLsSDUL4sWb8tj0f4Ei6GhaZ
-	V2soOSIsiEx73nncszV+AdFvWRKWjDK3KICF9ptb49dBu2L4bFDfJxtno2rzZ1xyQOAwl5DpBlm
-	vR96s14ftUkZ8DSIfA9Vpyqlz6TBC3pEkaxu4oYvBDBUDctryofzABThMcarjPMlX3eHLgMIVrF
-	fsuRgvmsXkTeHVVH4HTtc/62BY/ePme5sPEcykU/AwIqfyBVcTqC430avtYd7VqEhkZDZ62gu3A
-	XR/af/oC3+iIFL/PihX/Og+t1leUxm38RTzEt1+hj5q01+oT3/ziHP/akCvgLVKHB7cFfOjdRLK
-	yznzl/FcfXYP/QPDtonrM/QrpzYS56G9JqDxr4+4Umd9IXw==
-X-Received: by 2002:a05:620a:198a:b0:954:cf2e:d001 with SMTP id af79cd13be357-954cf2ed20cmr404349885a.65.1797869858281;
-        Mon, 21 Dec 2026 08:17:38 -0800 (PST)
-Received: from localhost.localdomain ([2600:4041:5e4e:5600:30a1:49f1:d05b:711])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d568sm587684685a.23.2026.12.21.08.17.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 08:17:37 -0800 (PST)
-From: John Beeler <cybom@optictheory.com>
-To: toke@toke.dk
-Cc: linux-wireless@vger.kernel.org,
-	John Beeler <cybom@optictheory.com>,
-	stable@vger.kernel.org
-Subject: [PATCH ath-current 2/2] wifi: ath9k_htc: reset with the driver's own caldata on start
-Date: Mon, 21 Dec 2026 11:17:17 -0500
-Message-ID: <20261221161717.86975-3-cybom@optictheory.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261221161717.86975-1-cybom@optictheory.com>
-References: <20261221161717.86975-1-cybom@optictheory.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c0FdJ8lU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F35B1F000DB;
+	Mon, 21 Dec 2026 16:17:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797869859;
+	bh=/3Gk67M146ioGyzzM72+yZzF6Sn5AKojmy5HtMoPQ4A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=c0FdJ8lUNzHycsrVrAWgCmCFFas0Uzi9sAE1zTI0oaXzRJeuvueoUSjsXuSqt7Ty/
+	 eT6xZA7ySy2tuz53wx+va+eBatlnpNhLC8VdQDG/ob70F/GJiQXLmFXe1kIUhvKekc
+	 26l1bwfCjNG45wuqpi8TjdDXhT8LzZ+M60336iy4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Sashiko Bot <sashiko-bot@kernel.org>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Subject: [PATCH 6.18 204/336] KVM: x86: Preserve expired_tscdeadline if the vCPU has a queued timer IRQ
+Date: Mon, 21 Dec 2026 16:52:25 +0100
+Message-ID: <20261221155108.113516502@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
+References: <20261221155103.306125005@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,37 +64,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath9k_htc_start() passes ah->caldata to ath9k_hw_reset(). That is whatever
-the previous reset left there: NULL after an off-channel (fast channel
-change) reset, or before any channel was ever set. ath9k_hw_reset() then
-initialises and starts the calibrations with nowhere to store their
-results. In AP mode, ath9k_htc_bss_info_changed() arms the ANI work to
-run them 100 ms after beaconing is enabled; without the previous patch,
-the first calibration to complete then oopses on the NULL.
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-ath9k_htc_reset() already passes &priv->caldata for the same call. Do the
-same on start, so calibrations never run against a stale pointer.
+------------------
 
-Fixes: 20bd2a0952d0 ("ath9k_hw: clean up per-channel calibration data")
+From: Sean Christopherson <seanjc@google.com>
+
+commit 1bc9e7a264017c2ee24513581afa69cdeabeb717 upstream.
+
+Don't zero expired_tscdeadline in the common API to reset the APIC timer if
+the timer itself was NOT pending.  If the timer wasn't pending, then either
+there is no IRQ in-flight and expired_tscdeadline is already zero, or there
+is a timer IRQ in the PIR, IRR, or ISR that hasn't been delivered to the
+guest, and so KVM needs to preserve expired_tscdeadline to avoid delivering
+a timer IRQ before its correct deadline.
+
+Alternatively, KVM could scrape the PIR, IRR, *and* ISR to check if an IRQ
+is in-flight, but incorrectly leaving expired_tscdeadline is relatively
+benign, *and* only has any impact whatsoever if there ultimately is an IRQ
+in-flight to trigger __kvm_wait_lapic_expire().  If expired_tscdeadline
+is incorrectly left set *and* there is a colliding non-timer IRQ, KVM will
+busy wait (bounded by the host-controlled timer_advance_ns) and perturb the
+advancement tuning, but otherwise keeping expired_tscdeadline is benign.
+On the other hand, incorrectly clearing can result in KVM violating
+architectural guarantees.
+
+Fixes: c876175f4bb8 ("KVM: x86: Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC")
+Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: John Beeler <cybom@optictheory.com>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261216154456.93771-7-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/ath/ath9k/htc_drv_main.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/x86/kvm/lapic.c |   32 +++++++++++++++++++++++---------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath9k/htc_drv_main.c b/drivers/net/wireless/ath/ath9k/htc_drv_main.c
-index 6578114a4..b81bfc213 100644
---- a/drivers/net/wireless/ath/ath9k/htc_drv_main.c
-+++ b/drivers/net/wireless/ath/ath9k/htc_drv_main.c
-@@ -929,7 +929,7 @@ static int ath9k_htc_start(struct ieee80211_hw *hw)
- 	/* setup initial channel */
- 	init_channel = ath9k_cmn_get_channel(hw, ah, &hw->conf.chandef);
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -1905,7 +1905,7 @@ static void limit_periodic_timer_frequen
  
--	ret = ath9k_hw_reset(ah, init_channel, ah->caldata, false);
-+	ret = ath9k_hw_reset(ah, init_channel, &priv->caldata, false);
- 	if (ret) {
- 		ath_err(common,
- 			"Unable to reset hardware; reset status %d (freq %u MHz)\n",
--- 
-2.54.0 (Apple Git-157)
+ static void cancel_hv_timer(struct kvm_lapic *apic);
+ 
+-static void cancel_apic_timer(struct kvm_lapic *apic)
++static bool cancel_apic_timer(struct kvm_lapic *apic)
+ {
+ 	/*
+ 	 * Cancel the hypervisor timer *before* canceling the hrimter, as KVM
+@@ -1918,23 +1918,37 @@ static void cancel_apic_timer(struct kvm
+ 		cancel_hv_timer(apic);
+ 	preempt_enable();
+ 	hrtimer_cancel(&apic->lapic_timer.timer);
++
++	if (!atomic_read(&apic->lapic_timer.pending))
++		return false;
++
+ 	atomic_set(&apic->lapic_timer.pending, 0);
++	return true;
+ }
+ 
+-static void __kvm_lapic_reset_timer(struct kvm_lapic *apic)
++static void __kvm_lapic_reset_timer(struct kvm_lapic *apic, bool is_full_reload)
+ {
+ 	struct kvm_timer *ktimer = &apic->lapic_timer;
+ 
+-	cancel_apic_timer(apic);
++	/*
++	 * Preserve expired_tscdeadline if the timer itself was NOT pending and
++	 * KVM isn't reloading all APIC state.  If a pending timer IRQ has been
++	 * moved from the timer to the PIR, IRR, or ISR, but hasn't been fully
++	 * delivered to the guest, then the expiration time is still needed by
++	 * kvm_wait_lapic_expire().  If the timer itself was pending, then that
++	 * pending IRQ has been canceled (and apic_timer_fn() already clobbered
++	 * expired_tscdeadline if there was an in-flight timer IRQ elsewhere).
++	 */
++	if (cancel_apic_timer(apic) || is_full_reload)
++		ktimer->expired_tscdeadline = 0;
+ 
+ 	ktimer->period = 0;
+ 	ktimer->target_expiration = 0;
+-	ktimer->expired_tscdeadline = 0;
+ }
+ 
+-static void kvm_lapic_reset_timer(struct kvm_lapic *apic)
++static void kvm_lapic_reset_timer(struct kvm_lapic *apic, bool is_full_reload)
+ {
+-	__kvm_lapic_reset_timer(apic);
++	__kvm_lapic_reset_timer(apic, is_full_reload);
+ 	apic->lapic_timer.tscdeadline = 0;
+ }
+ 
+@@ -1963,7 +1977,7 @@ static void apic_update_lvtt(struct kvm_
+ 	if (apic->lapic_timer.timer_mode != timer_mode) {
+ 		if (apic_lvtt_tscdeadline(apic) != (timer_mode ==
+ 				APIC_LVT_TIMER_TSCDEADLINE)) {
+-			kvm_lapic_reset_timer(apic);
++			kvm_lapic_reset_timer(apic, false);
+ 			kvm_lapic_set_reg(apic, APIC_TMICT, 0);
+ 		}
+ 		apic->lapic_timer.timer_mode = timer_mode;
+@@ -3045,7 +3059,7 @@ void kvm_lapic_reset(struct kvm_vcpu *vc
+ 	if (!apic)
+ 		return;
+ 
+-	kvm_lapic_reset_timer(apic);
++	kvm_lapic_reset_timer(apic, true);
+ 
+ 	/* The xAPIC ID is set at RESET even if the APIC was already enabled. */
+ 	if (!init_event)
+@@ -3387,7 +3401,7 @@ int kvm_apic_set_state(struct kvm_vcpu *
+ 		return r;
+ 	}
+ 
+-	__kvm_lapic_reset_timer(apic);
++	__kvm_lapic_reset_timer(apic, true);
+ 
+ 	memcpy(vcpu->arch.apic->regs, s->regs, sizeof(*s));
+ 
+
 
