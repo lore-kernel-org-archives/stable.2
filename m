@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874816;
-	b=Gein9ftXfqBaMPIj0Ax5zPsBer5HxX/jmbc611I5shFv6akRPFJbXgxHtPeN5UnPlo63
-	 1ze+3ab0rrMt0ht/c6pqf2QUvGnAI+Qh4VGrkPAVXJgRSTG1kjqw+eNciwTU9SUlzXLQq
-	 0b4ZYPq25egzUk8p12OnNgFi8+KWSycwqGWQJTcxv0FqiY62f6Dg4OjvrlJeCLC7DduUp
-	 CUJEWawiNU10GqSkxfDSSQb9wTsrsJfUW++L1MONvt8tCJiBViBWwVDH5B7V8MGSGxXco
-	 YfdMQrjCEWuN/5twp1ZJSr1t0SXE+8fZmm763Wx1YQ2PdSlO324UJ25IjcdtYzPUW9w==
+	t=1797874819;
+	b=s/q3hLLqyYh+qCiPA4eefLy7iZ8v2ksouhudTt9jQ7X7paBK4/Ey49KSLrBOnjFs64hL
+	 S6HG/eqhAjXZfEprq09CoCV2aCzZob7+66Q1VuCNvI+bsa84WkdVAnZGOi9/MiRq3RbFw
+	 8+bR9nYlNdc5cPriZSyT3Bz4qHaP87JJsWhBy+4d+EQyUYE+Zb7nhEHnpwmk+AhjrnZq8
+	 ZprAyKnFzZtt9RpeSB3zFeiPkUBs4er63X2JXgFHIwdF3Wmb1oSlOTW6/4E8Fhrr4N6nK
+	 XDcfK2JogWgARaM9gEguDner9+IvBcWXKKTl1Bxio99XMFKWtE3rFZXgZYhHKUOKhMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874819;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sSEG8g6zOdCUqdm8IvNEiEq8vL9FNkouYO/PojVlvnE=;
-	b=ZduY2PeQx+m8mPsewfSJ4rl7hTw7ox01A0R4qZSZYIVPQ0PSMHsASOMXMzyPZzimtbPE
-	 4W49gIO80Ok2L3dvmvAkCbvvDn1sLx8DrE0tN6yqs36aZ3+YzC4TXyr4Euwa0+N0kCRLI
-	 30o6cqqrqyzHWeP3PaZbh0N6xEFXz54bEQT8Z5jZkd4vQmU2uS2vvrooDiUl6QtQi8sa5
-	 uqPX3E+ycg5kRqyToMKx8Bq2Be0ArJjbyjreKuiFPhiPqCBou4E+UXszFpCnNdsi88CBB
-	 9fAImrajKLfj23oYwudt8s2JrGGLRi1o0tdUS3RJDvKysR8NzBk6BpbCiPRy3uVp9Xw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=a2G0jieIz28VubjQYRQS7tnbAy7OZReQUhKyuaZQZZs=;
+	b=zYQFTEHCAQPMGwFUEGxRBUFJjRInCN1GywuyUbuLaRJYgnRyoi1PYWKGO/QiJwhNrkDh
+	 LPkqR+cSM2qVqUtlbBqKO5rchbMjLsGnoQD//tZiOqmFstU6Gmjk2a7l5qzkTFCbas70S
+	 l5taVUOQjDM91E6YTI4+PZ1yU0/udOwH+T9LfXoQBVqN4vdzMfXkcYy18KwTN5u9BdnhE
+	 ZmOsgADPug1JZls6VFUfgSCmYY6s8ltMuo6tYvdMg1YQFSaX+OSTsOotKdE3QHxOg8hAX
+	 snW7d2lBybJUzjgL+WOTqTchxvnIC1UvuvlWcSUw6i95H3QTGi88+06EG3x38y8Nzdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSRnkfPf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5nOUVIe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CFE66084248;
-	Mon, 21 Dec 2026 17:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72918614E710;
+	Mon, 21 Dec 2026 17:40:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MSRnkfPf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161CD1F000DA;
-	Mon, 21 Dec 2026 17:40:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5nOUVIe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA8E41F000D9;
+	Mon, 21 Dec 2026 17:40:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874816;
-	bh=sSEG8g6zOdCUqdm8IvNEiEq8vL9FNkouYO/PojVlvnE=;
+	s=k20260515; t=1797874819;
+	bh=a2G0jieIz28VubjQYRQS7tnbAy7OZReQUhKyuaZQZZs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MSRnkfPfnEZooQv/yCVOFpktlu3JKqX1/uTOii/Bdd1D6q0V7AQTIWvpN59YzFm6d
-	 Uo3ZO8g0W32zYTZRIFao16+TtGZerlDG+uk+4gTDnArR9qSUWpu9uzk+T6jUI8adSZ
-	 aYYEomdP01DSmwyHycdWVxvwdURqm3Jj8lnDpl9fc3P7PDqvaphHAxjDiazHUryPWz
-	 PowlQYlxbj+ElZCzJzJx7d5HKM3d0k9i136scMkVv3v9jc6C1x1eilwz+CJBvTqZcg
-	 C2R/mYgyhGQoh+Zf8sKgQ2r/5wcYcupvg37Q/DgdQ4TDp9QgIZBxLHUFr8r0sWBBsv
-	 QqISpWt/yqP9w==
+	b=R5nOUVIeQvBa8qgL5Yy05jU1ucuJObQZyMIC0RHmIqTzjxj8oc03ckHj6aNZm/JkW
+	 1V2BOp+pgz4aQPjELZGqEfWXoMhdCiMroyhk3GJwmgeqXKpJP7JJmmArsP13zWgbKQ
+	 AQWweCEi9Scy7WojfUJuAeCf3pOynidqzZ5uPihWE9qU21RVaq3woQXEvOwnTf/+R4
+	 jEHmumsDL0MRG+yIjRb+LFYYqeGUKR62K/tC2RXJrYctQQBCXYR+o5IFH58bXcq8L/
+	 nq9CxnQ3Udzw8F8wwxYCfod1vKWgwPt/IBuLQpW52Mqoa4afM453Is9fRu0RGH65bu
+	 Pjqmgepv2OKxw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: =?UTF-8?q?Timur=20Krist=C3=B3f?= <timur.kristof@gmail.com>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: es8328: Move clk acquisition to the bus probe
-Date: Mon, 21 Dec 2026 12:03:11 -0500
-Message-ID: <20261221171316.1184659-876-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] drm/amdgpu/ih6.1: Use IH_SW_RING_SIZE for soft IH ring instead of PAGE_SIZE
+Date: Mon, 21 Dec 2026 12:03:13 -0500
+Message-ID: <20261221171316.1184659-878-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,336 +69,356 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Timur Kristóf <timur.kristof@gmail.com>
 
-[ Upstream commit 10a45015665e8cb4f865106015246d472d7d7a3d ]
+[ Upstream commit 35976da2ab7b3f9cd71c06b34e8c52c1d9a7568f ]
 
-component->dev is the underlying i2c/spi device whose devres is only
-released on physical device removal, not on ASoC card unbind. Getting
-the codec clock with devm_clk_get(component->dev, ...) in the component
-probe therefore leaks a clk reference on every card bind/unbind cycle.
+When there are a lot of retry faults happening, the soft IH ring
+can fill up really quickly and possibly overflow. PAGE_SIZE was
+too small, use IH_SW_RING_SIZE to match what other GPU generations
+are doing.
 
-Move the devm_clk_get() to es8328_probe() (the shared i2c/spi bus level
-probe) so the clk reference is tied to the physical device lifetime.
-
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-9-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Timur Kristóf <timur.kristof@gmail.com>
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `10a45015665e` to the checked-out v7.3.6 tree.** Each
-successful ES8328 card rebind acquires another clock consumer reference
-on the codec’s bus device. Card removal disables the clock, but the
-references and their managed-resource records accumulate until the bus
-driver detaches. The patch fixes that mismatch by acquiring the clock
-once per bus probe. It applies without edits, builds for both I²C and
-SPI, and passed an isolated callback test. ES8328 hardware testing
-remains unverified.
+The IH 6.1 soft ring in this 7.3.6 tree is still allocated at
+`PAGE_SIZE`. That is the same undersize that already hangs other AMD
+GPUs when retry faults pile up, and this change only brings IH 6.1 in
+line with the 16KB ring those generations already use.
 
-### Phase 1 · Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `ASoC: codecs: es8328`. Action `Move`. The
-  stated intent is to acquire the codec clock in the shared bus probe.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
-  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
-  .4041197-9-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
-  <broonie@kernel.org>`. The commit carries no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailer.
-  [Original submission](https://patch.msgid.link/20260923061305.4041197-
-  9-chancel.liu@oss.nxp.com)
-- **1.3 Record:** The author identifies a resource lifetime mismatch.
-  The component probe runs again when the card rebinds, while
-  `component->dev` continues to own resources from the previous bind.
-  The message describes accumulating references and gives no crash,
-  affected version, or user incident.
-- **1.4 Record:** The neutral verb “Move” understates the change. Moving
-  this particular call changes how often a reference is acquired and
-  fixes a recurring leak.
+**Step 1.1:** Record: [drm/amdgpu/ih6.1] [Use] [size the software
+interrupt ring with `IH_SW_RING_SIZE` instead of `PAGE_SIZE`]. The verb
+is not "fix", but the body describes an overflow.
 
-### Phase 2 · Diff analysis
+**Step 1.2:** Record: tags present are `Signed-off-by: Timur Kristóf
+<timur.kristof@gmail.com>`, `Reviewed-by: Tvrtko Ursulin
+<tvrtko.ursulin@igalia.com>`, `Reviewed-by: Christian König
+<christian.koenig@amd.com>`, `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. No `Fixes:`, no `Reported-by:`, no `Cc:
+stable`, no `Link:`. Absence of those tags is expected for this review.
+Christian König is the amdgpu maintainer; Alex Deucher applied the
+patch.
 
-- **2.1 Record:** One file, `sound/soc/codecs/es8328.c`, with 5
-  insertions and 8 deletions across `es8328_component_probe()` and
-  `es8328_probe()`.
-- **2.2 Record:** The first hunk removes the clock lookup from component
-  probe. That callback still enables the regulators, prepares and
-  enables the saved clock, and disables the regulators if clock enable
-  fails. The second hunk acquires the clock in bus probe before
-  regulator acquisition and component registration. A lookup failure now
-  returns the clock provider’s error from bus probe.
-- **2.3 Record:** This is a clock-reference and devres leak.
-  `devm_clk_get()` allocates a managed record whose release callback
-  calls `clk_put()`. `es8328_remove()` calls `clk_disable_unprepare()`,
-  which performs no put. On the next bind, the driver overwrites
-  `es8328->clk` while the previous record remains on the bus device.
-  [ES8328 probe and remove](/home/sasha/linux-
-  cve/sound/soc/codecs/es8328.c:811) · [Managed clock acquisition and
-  release](/home/sasha/linux-cve/drivers/clk/clk-devres.c:12)
-- **2.4 Record:** The fix is surgical. It uses the same device and
-  unnamed clock. The material behavior change is earlier detection of a
-  missing or deferred clock provider. The binding requires `clocks`, and
-  `dev_err_probe()` preserves the provider’s errno, including
-  `-EPROBE_DEFER`. [ES8328 binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/sound/everest,es8328.yaml:57) ·
-  [Probe error handling](/home/sasha/linux-cve/drivers/base/core.c:5151)
+**Step 1.3:** Record: Under a burst of retry faults the software IH ring
+fills and can overflow because `PAGE_SIZE` is too small. The stated
+remedy is to use the same `IH_SW_RING_SIZE` as every other GPU
+generation. No stack trace, no version range, no reproducer steps in the
+message itself.
 
-### Phase 3 · Git history
+**Step 1.4:** Record: This is a real bug fix written as a size
+correction. The failure mode (dropped retry faults, GPU stuck) is
+already documented in this tree by an earlier commit for the other IH
+blocks.
 
-- **3.1 Record:** Blame identifies `da4ce5607149` as introducing the
-  current `component->dev` spelling in v4.17. The underlying acquisition
-  pattern dates to the original driver, `567e4f98922c`, first present in
-  v3.18. Its codec probe used `devm_clk_get(codec->dev, NULL)`, and
-  remove only disabled the clock. Both commits are ancestors of local
-  `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of the
-  original driver and its component conversion established the origin
-  independently.
-- **3.3 Record:** Recent local changes include resume error unwinding
-  (`8232e6079ae6`) and DAPM routing (`5f988d622318`). The upstream file
-  also gained DAI format declarations in `1427806905e4`. Those seven
-  added lines explain the application offset and are independent of
-  clock ownership.
-- **3.4 Record:** Chancel Liu is a recurring ASoC contributor. Local
-  history includes `fsl-asoc-card` component setup and clock-management
-  work. Mark Brown, the committer and second signatory, is a listed ASoC
-  maintainer. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 Record:** No prerequisite was identified. The shared bus probe,
-  private clock field, managed clock API, and probe-error helper all
-  exist locally. The isolated build used the ES8328 patch alone.
+## Phase 2: Diff analysis
 
-### Phase 4 · Mailing-list evidence
+**Step 2.1:** Record: `drivers/gpu/drm/amd/amdgpu/ih_v6_1.c`, one line
+replaced inside `ih_v6_1_sw_init`. Scope is a single-file, one-constant
+change.
 
-- **4.1 Record:** `b4 dig` matched the commit to v2 patch 08/21. It
-  found v1 on September 21 and v2 on September 23, 2026. The ES8328
-  diffs have identical patch IDs. The cover letter credits review
-  feedback for the subject-prefix change. The retrieved discussion
-  contained no ES8328-specific objection, NAK, or stable nomination. [v1
-  patch](https://patch.msgid.link/20260921104640.1941554-9-
-  chancel.liu@oss.nxp.com) · [v2 patch](https://patch.msgid.link/2026092
-  3061305.4041197-9-chancel.liu@oss.nxp.com)
-- **4.2 Record:** `b4 dig -w` confirmed that both listed ASoC
-  maintainers, Mark Brown and Liam Girdwood, received the patch, along
-  with `linux-sound` and `linux-kernel`. Brown signed the commit. The
-  retrieved v2 thread contained reviews of sibling patches, with no
-  individual ES8328 review reply.
-- **4.3 Record:** The author explicitly says the ES8328 finding came
-  from code analysis. Repeated card binding had demonstrated the broader
-  lifetime problem on WM8962. No ES8328 hardware result, reporter count,
-  or field failure was verified. [Series cover letter](https://patch.msg
-  id.link/20260923061305.4041197-1-chancel.liu@oss.nxp.com) · [Earlier
-  WM8962 report](https://patch.msgid.link/20260913101531.2787654-1-
-  chancel.liu@oss.nxp.com)
-- **4.4 Record:** The 21-patch series fixes resource ownership in
-  several codecs. ES8328 uses its existing shared probe and consumes no
-  code from a sibling patch. [Series cover letter](https://patch.msgid.l
-  ink/20260923061305.4041197-1-chancel.liu@oss.nxp.com)
-- **4.5 Record:** No stable-specific technical discussion was verified.
-  Exact archive queries returned errors. A broader stable-list query
-  returned 996 messages, with no matching ES8328 clock or rebind
-  subject. Archive coverage is incomplete, so this carries no weight in
-  the verdict.
+**Step 2.2:** Record: Before, software init allocates
+`adev->irq.ih_soft` with `PAGE_SIZE` and `use_bus_addr = true`. After,
+it allocates that ring with `IH_SW_RING_SIZE`. Hardware rings (`ih` at
+256KB, `ih1` at `IH_RING_SIZE` on dGPUs) are unchanged. This runs at
+driver init, not on an error path.
 
-### Phase 5 · Code semantics
+**Step 2.3:** Record: Ring-capacity bug. `IH_SW_RING_SIZE` is `(16 *
+1024)` in `amdgpu_ih.h`, commented as enough for 512 CAM entries. Retry
+faults are delegated with `num_dw = 8` (32 bytes) from
+`amdgpu_gmc_handle_retry_fault()`. On a 4KB-page build that is 128
+entries versus 512. `amdgpu_ih_ring_write()` refuses to publish the new
+write pointer when the ring is full, so the interrupt vector is dropped.
+IH 6.1 never sets `retry_cam_enabled`, so that drop is also silent: the
+overflow `dev_warn_once` only runs when the CAM flag is set.
 
-- **5.1 Record:** The two modified functions are
-  `es8328_component_probe()` and `es8328_probe()`. The corresponding
-  teardown callback is `es8328_remove()`.
-- **5.2 Record:** `es8328_i2c_probe()` and `es8328_spi_probe()` both
-  pass their physical device to `es8328_probe()`. ASoC stores that
-  device in `component->dev`. Separately, card bind reaches
-  `soc_probe_link_components()`, `soc_probe_component()`, and
-  `snd_soc_component_probe()`, which invokes the codec callback. [I²C
-  entry](/home/sasha/linux-cve/sound/soc/codecs/es8328-i2c.c:32) · [SPI
-  entry](/home/sasha/linux-cve/sound/soc/codecs/es8328-spi.c:22) ·
-  [Component device assignment](/home/sasha/linux-cve/sound/soc/soc-
-  component.c:32)
-- **5.3 Record:** Under the common clock framework, a successful lookup
-  creates a consumer and takes a clock-core reference. Bus-driver
-  cleanup releases managed resources in reverse order. Acquiring the
-  clock before registering the component therefore keeps the handle
-  valid through component teardown. [Clock consumer
-  creation](/home/sasha/linux-cve/drivers/clk/clk.c:4261) · [Managed
-  component registration](/home/sasha/linux-cve/sound/soc/soc-
-  devres.c:29) · [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540)
-- **5.4 Record:** The i.MX ES8328 machine driver registers the sound
-  card on its platform device. Unregistering that card reaches
-  `snd_soc_unbind_card()`, component removal, and `es8328_remove()`. The
-  separate I²C codec can remain bound throughout. The Novena device tree
-  describes this exact card/codec arrangement. [Machine
-  driver](/home/sasha/linux-cve/sound/soc/fsl/imx-es8328.c:221) · [Card
-  unbind](/home/sasha/linux-cve/sound/soc/soc-core.c:1995) · [Novena
-  sound card](/home/sasha/linux-
-  cve/arch/arm/boot/dts/nxp/imx/imx6q-novena.dts:190)
-- **5.5 Record:** The local ES8311, ES8316, and ES8323 drivers also
-  acquire managed clocks from `component->dev`. Their separate series
-  entries corroborate the pattern. None is an ES8328 dependency.
+**Step 2.4:** Record: Obviously correct and minimal. It calls the same
+`amdgpu_ih_ring_init()` with a larger power-of-two size that
+`amdgpu_ih_ring_init()` already accepts. Extra cost is about 12KB of
+coherent DMA per GPU on 4KB pages. On a 64KB-page build `PAGE_SIZE` is
+larger than 16KB, so the ring would shrink to the size every other
+generation already uses. That is the size the driver comment and the
+earlier GFX 9.4.3 overflow fix treat as sufficient.
 
-### Phase 6 · Local-tree applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The checked-out file matches the `HEAD` blob and
-  contains the offending lookup at line 826. [Local
-  lookup](/home/sasha/linux-cve/sound/soc/codecs/es8328.c:826)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
-  a seven-line offset. A separate application to a temporary copy also
-  succeeded with fuzz disabled. No backport adjustment is needed.
-- **6.3 Record:** File history and the current probe/remove bodies show
-  no equivalent fix. The local remove path balances clock enablement,
-  while bus devres still owns every lookup.
+**Step 3.1:** Record: `git blame` attributes the `PAGE_SIZE` allocation
+to `0ba96fd3c017f8` (`drm/amdgpu: add ih 6.1 support`, Ben Li, committed
+2023-08-07). That commit is an ancestor of this tree. The line is still
+`PAGE_SIZE` at `ih_v6_1.c:586`.
 
-### Phase 7 · Subsystem context
+**Step 3.2:** Record: No `Fixes:` tag. The missed update is visible from
+neighboring history: `bf80d34b6c58ad` (Philip Yang, 2023-07-12,
+"drm/amdgpu: Increase soft IH ring size") changed `ih_v6_0`, Navi10,
+Vega10, and Vega20 off `PAGE_SIZE` because a 128-entry ring "may
+overflow and drop retry faults, causes HW stucks". `bcfb9cee61207b` then
+raised `IH_SW_RING_SIZE` to 16KB after GFX 9.4.3 dGPUs logged `IH soft
+ring buffer overflow` and applications timed out at 8KB. Both commits
+are ancestors of HEAD. IH 6.1 was added a month after the first increase
+and kept the old `PAGE_SIZE`.
 
-- **7.1 Record:** **PERIPHERAL** under the requested classification.
-  This is a hardware-specific ASoC codec driver. I²C and SPI front ends
-  share the affected implementation. [Codec
-  configuration](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1297)
-- **7.2 Record:** The codec subsystem is active. Its 20 most recent
-  local commits include runtime-PM unbind, clock-gating, and power-down
-  fixes. ES8328-specific blame establishes that this particular defect
-  is longstanding.
+**Step 3.3:** Record: Recent `ih_v6_1.c` history is IP-block plumbing
+and a minor-version fix (`29b5def20a2cc`). Nothing else resizes
+`ih_soft`. The change is standalone, not "patch X/Y" in the committed
+subject. On the mailing list it was 04/11 of a retry-fault series; the
+diff itself does not depend on the other patches.
 
-### Phase 8 · Impact and risk
+**Step 3.4:** Record: Timur Kristóf has many amdgpu commits in this tree
+(mostly GFX6/7 and SDMA). Christian König reviewed this one; Alex
+Deucher applied it. Philip Yang, who wrote the original ring-size fix,
+was on the series Cc list.
 
-- **8.1 Record:** Exposure is driver- and configuration-specific. It
-  includes ES8328 and devices matched by the same driver, including the
-  I²C ES8388 ID, on systems using real clock acquisition. The checkout’s
-  current `.config` disables `SND_SOC`. The tree supports affected
-  builds, and the isolated build enabled both bus drivers and
-  `COMMON_CLK`.
-- **8.2 Record:** Accumulation requires repeated card binds while the
-  codec bus driver stays attached. Ordinary PCM playback does not
-  traverse the component probe. The verified userspace route is
-  administrative driver rebinding through owner-writable `0200` sysfs
-  attributes. No ordinary unprivileged trigger or field frequency was
-  verified. [Driver bind and unbind attributes](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **8.3 Record:** **MEDIUM** severity. Each successful acquisition
-  retains a clock consumer and a devres record. Rebinds grow the
-  retained state until bus-driver teardown. No ES8328 crash, OOM, data
-  loss, or security consequence was verified.
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  eliminates recurring allocations on a supported lifecycle path. The
-  main risk is the earlier clock dependency at probe. The clock is
-  already mandatory, its error is propagated, and its enable/disable
-  sequencing is preserved.
+**Step 3.5:** Record: `IH_SW_RING_SIZE`, `amdgpu_ih_ring_init()`, and
+`adev->irq.ih_soft` all exist here. No prerequisite commit is required
+for this one-liner to build or to take effect. A sibling patch in the
+same series ("Don't perturb HW registers when accessing soft IH ring")
+stops `ih_v6_1_set_rptr()` from writing MMIO for the software ring. That
+is a separate bug. `ih_v6_1_sw_init()` does not set `use_doorbell` on
+`ih_soft`, and `ih_soft.ih_regs` is never filled in, so
+`ih_v6_1_set_rptr()` currently takes the register path with a zero
+offset. Software rptr/wptr accounting in `amdgpu_ih_process()` still
+advances without that patch, which is why the ring can fill and overflow
+today. The size change does not need that patch.
 
-### Phase 9 · Stable-rule assessment
+## Phase 4: Mailing list
 
-- **9.1 Record:** Evidence for backporting includes a verified local
-  leak, a concrete machine-driver path, clean application, successful
-  builds, and callback-level testing. The limitations are the narrower
-  trigger, earlier provider lookup, and lack of ES8328 hardware
-  validation. Field frequency and independent stable-list discussion
-  remain unverified.
-- **9.2 Record:**
+**Step 4.1:** Record: The commit is not in this checkout, so `b4 dig -c
+<sha>` had no hash to match. Lore search found the submission. Latest
+revision is v4, patch 04/11: https://lore.kernel.org/all/20260828114113.
+13523-5-timur.kristof@gmail.com/ . Cover letter: https://lore.kernel.org
+/all/20260828114113.13523-1-timur.kristof@gmail.com/ ("Improve retry
+fault handling (v4)", 2026-08-28). The committed text and diff match
+that v4 patch. v3 was https://lore.kernel.org/all/20260701161721.85681-
+6-timur.kristof@gmail.com/ . v2 reordered the series to put bug fixes
+first; this patch stayed a one-line size change. No NAK.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Ownership matches the bus
-  lifetime. The patched objects compiled, and the isolated callback test
-  passed. |
-  | Fixes a real bug | PASS | Repeated card binding acquires references
-  that card unbind leaves on the bus device. |
-  | Important issue | PASS | A repeatable, cumulative kernel-resource
-  leak on supported hardware, assessed as medium severity. |
-  | Small and contained | PASS | One file, two functions, +5/−8 lines. |
-  | No new feature or API | PASS | Uses existing driver fields and
-  existing clock and driver-core APIs. |
-  | Applies to this tree | PASS | Both hunks apply without edits and
-  both bus variants compile. |
+**Step 4.2:** Record: Cover letter To/Cc includes Alexander Deucher,
+Christian König, Felix Kuehling, Philip Yang, Mukul Joshi, Mario
+Limonciello, and amd-gfx. Christian König replied `Reviewed-by` on the
+v3 patch: https://lore.kernel.org/all/afb46518-8c45-4fab-8d54-
+d578d5b9ee29@amd.com/ . Tvrtko Ursulin's Reviewed-by was already on the
+patch. The drm 7.4-rc1 pull (2026-10-22) is after this tree's 7.3.6 tag,
+which is why the fix is not here yet.
 
-- **9.3 Record:** No exception is needed. This qualifies as a resource-
-  leak fix under the ordinary stable rules. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
-- **9.4 Record:** The verified leak and low-risk standalone fix justify
-  backporting to v7.3.6.
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The failure
+mode is the one Philip Yang already reported for the same ring: dropped
+retry faults leave the GPU stuck, and an undersized ring produced `IH
+soft ring buffer overflow` plus application timeouts. The cover letter
+says the series lets Navi 3 and 4 survive most page faults without a
+hang or a GPU reset when `amdgpu.noretry=0`.
 
-### Verification
+**Step 4.4:** Record: The series also enables the retry CAM and fixes
+fault handling on other blocks. This patch does not enable that hardware
+and does not change the delegate path. Those other patches are not
+required for the larger ring to be used. Current code already delegates
+retry faults from the primary IH ring to `ih_soft`.
 
-- **Phase 1.** Checked the repository root, version tag, Makefile
-  version, and `HEAD`. Located the exact commit by a path-limited
-  subject search and read its full message and trailers.
-- **Phase 2.** Inspected `git show --numstat`, both diff hunks, the
-  surrounding clock and regulator paths, the DT binding, and
-  `dev_err_probe()`. `git diff --check` passed.
-- **Phase 3.** Ran line-limited blame, inspected the original driver and
-  component conversion, and checked ancestry at the adjacent release
-  tags and local `HEAD`. Reviewed path-limited file, subsystem, author,
-  and function history and the ASoC maintainer entry.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Compared v1/v2 patch
-  IDs, read the 28-message v2 mailbox, cover letter, and earlier report,
-  and searched the stable archive. Direct web access and several exact
-  archive queries failed. `b4` recovered the original submissions and
-  review thread. An initial standalone `b4` library query needed
-  configuration initialization and succeeded on retry.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body inspection to trace both bus callers, card registration
-  and teardown, callback dispatch, managed clock allocation and release,
-  and sibling codec patterns.
-- **Phase 6.** Compared the local file hash with `HEAD`, reviewed recent
-  file history, and ran the clean-application checks. The checkout’s
-  codec source remained unchanged.
-- **Phase 7.** Read codec Kconfig, Makefile entries, device match
-  tables, and the 20 most recent path-limited codec commits.
-- **Phase 8.** Checked the Novena board description, machine driver,
-  sysfs permissions, clock consumer allocation, and bus cleanup. Built
-  patched `es8328.o`, `es8328-i2c.o`, and `es8328-spi.o` against v7.3.6
-  with both bus variants and the common clock framework enabled.
-- **Phase 9.** Ran the actual patched probe/remove callback bodies with
-  mocked kernel services. Three card cycles made zero additional clock
-  lookups and balanced clock and regulator enables. The test also passed
-  deferred clock lookup, clock-enable failure, and regulator-enable
-  failure cases. This was an isolated test. ES8328 hardware behavior,
-  affected-user count, and field failure severity beyond the verified
-  leak remain unverified.
+**Step 4.5:** Record: A lore stable query for this subject returned HTTP
+404, so no stable-list discussion was retrieved. Nobody in the v3/v4
+thread added `Cc: stable`. That is not a reason to reject it.
+
+## Phase 5: Code paths
+
+**Step 5.1:** Record: Only `ih_v6_1_sw_init()` is modified.
+
+**Step 5.2:** Record: `ih_v6_1_sw_init` is the IH 6.1 IP block's
+software init (`ih_v6_1_ip_funcs.sw_init`).
+`amdgpu_discovery_set_ih_ip_blocks()` attaches `ih_v6_1_ip_block` for
+OSSSYS `6.1.0`, `6.1.1`, and `6.4.0`. The soft ring is consumed by
+`amdgpu_irq_delegate()` → `amdgpu_ih_ring_write()`, then
+`amdgpu_irq_handle_ih_soft()` → `amdgpu_ih_process()`.
+
+**Step 5.3:** Record: The changed call is `amdgpu_ih_ring_init()`, which
+`dma_alloc_coherent()`s `ring_size + 8` when `use_bus_addr` is true and
+rounds the size up to a power of two. 16KB is already a power of two.
+
+**Step 5.4:** Record: Reachable from GPU page faults, not from a generic
+syscall. `gmc_v11_0_process_interrupt()` (GC 11.x, which is what pairs
+with this era of IH) calls `amdgpu_gmc_handle_retry_fault()`. If the
+fault is a retry fault and it arrived on the primary IH ring, the
+handler delegates 8 dwords to `ih_soft` and returns. IH 6.1 APUs do not
+allocate `ih1`, so faults stay on the primary ring and take that path.
+dGPUs redirect client `0xa` to ring 1, so their VM faults are less
+dependent on the soft ring. `amdgpu.noretry` defaults to disabled retry
+for GC `>= 10.1.0` (`amdgpu_gmc_noretry_set()`). The overflow path is
+the supported `amdgpu.noretry=0` configuration, which turns on
+`RETRY_PERMISSION_OR_INVALID_PAGE_FAULT`.
+
+**Step 5.5:** Record: `ih_v6_0`, Navi10, Vega10, Vega20, SI, CIK,
+Iceland, Tonga, and CZ already pass `IH_SW_RING_SIZE`. IH 7.0 still uses
+`PAGE_SIZE` unless the OSS version is 7.1.0; that is a different file
+and a different patch in the same series.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. The buggy call is present at
+`drivers/gpu/drm/amd/amdgpu/ih_v6_1.c:586`. It has been there since IH
+6.1 support in 2023. The fix is not in this tree (`git log --grep` on
+that file is empty; the source still says `PAGE_SIZE`).
+
+**Step 6.2:** Record: Clean apply. The surrounding function matches the
+committed hunk: `ih1` init, `ih_v6_1_init_register_offset()`, then the
+`ih_soft` allocation. `IH_SW_RING_SIZE` is already defined.
+
+**Step 6.3:** Record: No other fix for the IH 6.1 soft-ring size is in
+this tree. The equivalent fix for the other IH versions is already
+present.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: DRM amdgpu interrupt handler. Criticality is
+IMPORTANT: it affects every GPU that probes OSSSYS 6.1.0, 6.1.1, or
+6.4.0, not the whole kernel.
+
+**Step 7.2:** Record: The file is actively maintained (IP-block rework
+through 2024–2025, a minor-version fix on top). The bug is an omission
+from 2023, not a regression introduced after 7.3 branched.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific, and only those OSS versions.
+Within that, the soft ring is the retry-fault backlog, which matters
+when `amdgpu.noretry=0`.
+
+**Step 8.2:** Record: Trigger is a burst of retry faults, which the
+author describes as filling the ring quickly. That is a realistic
+compute/SVM workload once retry is enabled, not a boot-time path. An
+unprivileged process with GPU access can generate the faults, but only
+after an administrator has enabled retry. Default desktop graphics on
+these ASICs keeps retry off.
+
+**Step 8.3:** Record: Dropped retry-fault vectors. The in-tree
+description of the same bug is that the fault is never recovered and the
+hardware sticks; the follow-up report was application timeouts plus the
+overflow warning. Severity is HIGH for that configuration (GPU hang /
+reset), not a host oops.
+
+**Step 8.4:** Record: Benefit is high for anyone who enables retry on
+these GPUs, and zero behavior change otherwise aside from a slightly
+larger allocation. Risk is very low: one constant, same helper, same
+size already shipped for every older IH block in this tree. The 64KB-
+page shrink is the only behavior change that is not strictly "bigger
+buffer", and it lands on the size the rest of the driver already treats
+as the correct one.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: the ring really is 128 entries on 4KB pages; overflow
+drops fault interrupts and the same bug already hangs GPUs; the fix
+matches code that has been in this tree since 2023; one line; maintainer
+reviewed; applies cleanly; the buggy code is in 7.3.6. Against: retry is
+off by default on GC 10.1 and newer, so typical desktops never enter the
+path; the patch shipped inside a larger retry-fault series; on 64KB
+pages the ring gets smaller; there is no syzbot report and no `Cc:
+stable`. Unresolved: the stable-list search URL 404'd, and this checkout
+has no commit object to run `b4 dig` against. Neither gap changes the
+code-level conclusion.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Same constant and same helper as
+   the other IH versions; reviewed by Christian König and applied by
+   Alex Deucher. The mechanism was already confirmed on other ASICs in
+   this tree.
+2. Fixes a real bug that affects users? PASS. IH 6.1 still allocates the
+   soft ring at `PAGE_SIZE`, so retry-fault storms drop vectors.
+3. Important issue? PASS. Dropped retry faults leave the GPU stuck. Not
+   a default-config crash, but a hang in a documented module-parameter
+   mode.
+4. Small and contained? PASS. One line, one function, one file.
+5. No new features or APIs? PASS. Allocation size only.
+6. Can apply to this tree? PASS. The line and its context are present;
+   `IH_SW_RING_SIZE` already exists.
+
+**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as an ordinary bug fix.
+
+**Step 9.4:** Backport it to this 7.3.6 tree. The software ring on IH
+6.1 was left at the size that the rest of amdgpu already abandoned
+because it drops retry faults and sticks the GPU. The correction is the
+existing 16KB constant, it does not depend on the rest of the 7.4
+series, and it applies as written.
+
+Verification:
+- [Phase 1] Parsed subject and body from the review request. Tags: two
+  Reviewed-by (Ursulin, König) and SOB from Kristóf and Deucher. No
+  Fixes, Reported-by, Cc stable, or Link.
+- [Phase 2] Diff is one line in `ih_v6_1_sw_init`: `PAGE_SIZE` →
+  `IH_SW_RING_SIZE`.
+- [Phase 2] `amdgpu_ih.h:31` defines `IH_SW_RING_SIZE` as `(16 * 1024)`
+  "enough for 512 CAM entries".
+- [Phase 2] `amdgpu_gmc.c:559` and `:579` delegate with `num_dw = 8` (32
+  bytes). 4096/32 = 128 entries; 16384/32 = 512.
+- [Phase 2] `amdgpu_ih_ring_write()` (`amdgpu_ih.c:162-169`) does not
+  commit `wptr` on a full ring, and warns only if `retry_cam_enabled`.
+- [Phase 2] `retry_cam_enabled = true` appears only in `vega20_ih.c` and
+  `ih_v7_0.c`, not in `ih_v6_1.c`.
+- [Phase 3] `git blame` line 586: `0ba96fd3c017f8` Ben Li, 2023-08-07.
+  `git merge-base --is-ancestor` of that commit, `bf80d34b6c58ad`, and
+  `bcfb9cee61207b` against HEAD all succeeded.
+- [Phase 3] `git show bf80d34b6c58ad`: PAGE_SIZE "can store 128 entries,
+  which may overflow and drop retry faults, causes HW stucks".
+  `bcfb9cee61207b`: 8KB still overflowed on GFX 9.4.3; 16KB stopped it.
+- [Phase 3] `git log --oneline --grep='IH_SW_RING_SIZE for soft' --
+  ih_v6_1.c` returned nothing. Source line 586 is still `PAGE_SIZE`.
+- [Phase 4] Lore v4 patch `20260828114113.13523-5` matches the committed
+  message and diff. Cover `20260828114113.13523-1` lists it as patch 4
+  of 11. Christian König Reviewed-by at
+  `afb46518-8c45-4fab-8d54-d578d5b9ee29`.
+- [Phase 4] Companion patch `20260828114113.13523-4` adds `ih_soft`
+  early-outs in `ih_v6_1_get_wptr` and `ih_v6_1_set_rptr`. Not required
+  by this size change.
+- [Phase 4] Stable lore query returned HTTP 404. UNVERIFIED: no stable-
+  list thread was read.
+- [Phase 5] Discovery (`amdgpu_discovery.c:2519-2522`) selects
+  `ih_v6_1_ip_block` for OSSSYS 6.1.0, 6.1.1, and 6.4.0.
+  `gmc_v11_0.c:116-118` calls the retry handler. `ih_v6_1.c:573` skips
+  `ih1` on APUs.
+- [Phase 5] `amdgpu_gmc_noretry_set()` defaults noretry on for `gc_ver
+  >= IP_VERSION(10, 1, 0)`. `gfxhub_v11_5_0.c` programs
+  `RETRY_PERMISSION_OR_INVALID_PAGE_FAULT` from `!adev->gmc.noretry`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. Hunk
+  context matches `ih_v6_1_sw_init` at lines 573–586.
+- [Phase 8] Failure mode taken from `bf80d34b6c58ad` and
+  `bcfb9cee61207b` in this tree, plus the overflow drop in
+  `amdgpu_ih_ring_write()`. No new user report was found for IH 6.1
+  specifically.
+- UNVERIFIED: `b4 dig` was not run because this commit object is not in
+  the checkout. Lore search was used instead.
+- UNVERIFIED: exact product names for OSSSYS 6.1.0/6.1.1/6.4.0 are not
+  stated in the driver. The IP-version match above is what the code
+  uses.
 
 **YES**
 
- sound/soc/codecs/es8328.c | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/ih_v6_1.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/es8328.c b/sound/soc/codecs/es8328.c
-index aaa6646ad4c5e..e4d073ccb98e4 100644
---- a/sound/soc/codecs/es8328.c
-+++ b/sound/soc/codecs/es8328.c
-@@ -822,14 +822,6 @@ static int es8328_component_probe(struct snd_soc_component *component)
- 		return ret;
- 	}
+diff --git a/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c b/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
+index 9dbc201314108..f6fdb3a950e09 100644
+--- a/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/ih_v6_1.c
+@@ -590,7 +590,7 @@ static int ih_v6_1_sw_init(struct amdgpu_ip_block *ip_block)
+ 	/* initialize ih control register offset */
+ 	ih_v6_1_init_register_offset(adev);
  
--	/* Setup clocks */
--	es8328->clk = devm_clk_get(component->dev, NULL);
--	if (IS_ERR(es8328->clk)) {
--		dev_err(component->dev, "codec clock missing or invalid\n");
--		ret = PTR_ERR(es8328->clk);
--		goto clk_fail;
--	}
--
- 	ret = clk_prepare_enable(es8328->clk);
- 	if (ret) {
- 		dev_err(component->dev, "unable to prepare codec clk\n");
-@@ -899,6 +891,11 @@ int es8328_probe(struct device *dev, struct regmap *regmap)
- 
- 	es8328->regmap = regmap;
- 
-+	es8328->clk = devm_clk_get(dev, NULL);
-+	if (IS_ERR(es8328->clk))
-+		return dev_err_probe(dev, PTR_ERR(es8328->clk),
-+				     "codec clock missing or invalid\n");
-+
- 	for (i = 0; i < ARRAY_SIZE(es8328->supplies); i++)
- 		es8328->supplies[i].supply = supply_names[i];
+-	r = amdgpu_ih_ring_init(adev, &adev->irq.ih_soft, PAGE_SIZE, true);
++	r = amdgpu_ih_ring_init(adev, &adev->irq.ih_soft, IH_SW_RING_SIZE, true);
+ 	if (r)
+ 		return r;
  
 -- 
 2.53.0
