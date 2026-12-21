@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860127;
-	b=ruZCNGoVuqCaB/GkcVKU3CZp274nBnBWAqW4D8iYfoc4Yb80z9gOoD0iiJIsgpmiJeuV
-	 5yp8+pdhR8QceebFZAJwA+XLUmgBr//jXDMgPXwXH8mZnRgOR2qZ6mLkq83us9184cYbk
-	 zJ5g5NTbg+yMcP54OQso2xYimsyUE2wEuRqWRqcjIccV4hIZvxHfDyoJU3AJc/pos2hDg
-	 0zFaSWMiW+uBi6SZUKvbolqsAxYLC4e9Lgm4PfY8ZSROlgblmOitowDkbtLoaVzkFBn42
-	 V8+kSh8AYL1uvrzWEr7hgjk+REHiaXJJAgXC4qjEcxDPL6Ry6mTX6wlFydximvcbrYA==
+	t=1797860725;
+	b=fX2MiPuXlimBgDIbL5timKAL9YGMqTEeAyMhSJHYNbRqWlfgTxApt9i9bDJ/Yhsu5j40
+	 jJqyXTXaBRvcEf0gmYrsPi71tubSDyOo4Z924BksxmGNu+ZunUt3TNiLCwFm05DXcP6bw
+	 fKyoi5SNfSBTZnwEJ6tk2iE9fq0m0hMoU6q2Ec0rjQjruUdwK92Jvg2+w3M3+zak8S40O
+	 uYXRBidm7O/FzcGARtOtch/mksuCG359+L8iE0EbZ3TRb3HPQU3meWekMfGcLUkVlMLjF
+	 Y/R1vsXEd4qXN5lCUfrHuzLm2PxfriAxo5vhV9Qx23moZBFQ0CPfXmVytQhj1wZ0B7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860725;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CUPrrpcSWtcpGbnIrFmD52exCumBtMnk1EibVYAF64c=;
-	b=W2Kgl+37lW8L6WO9PKMZFGg8e9zzZKtDrKO2G+5fpau84tpB/QvMzPY6Hw/KzKO0t6kh
-	 NzydjlWN1T+UPfGE1+ILaFI3C5okEeazpqiS3tGlOCTEqx7P0hinwgW6+QoDGNjcTTkQW
-	 M8oAwPlCSemDWjLBNZXW/Q2/r6YRnpjsGsek349RER5JRfEBtw/JMFBIjrNf8hWey8Trn
-	 V8ZAEmfxwJDFhU3i1sTwkOUsX7y+oWGo5rN+9TUHf+jna68ppkSoLWqn2jXKjEfAX+aOG
-	 gcZwsWOnqgxlY5chc76uP1KTc9IreqZMWSvfvDhX9VVL1pxbVxGuF9biFRZMK3bp/Hw==
+	bh=DJeKHh6qzrblulweSECYMqPRbTwIzrgOtidsiFAM8k0=;
+	b=Nl9+61IfwQfttOEcIZi53Vcezptez/b3CWQ+wE1zgwTuRJ4w0EVJQIVINBJSVbd0xstg
+	 3m5dMHZjp/A+eQpkyLkl9CKdlyz/SxHTOnyx8g3cPxFT77UlBJSVEovGf/lE1Gg6evO2u
+	 8NK1wV1+xoXX923htD/fTOPsqXMEvwqQ9b1wSIXkcnKT6j2kH+5wFBtmr4WrUx5dQ6+Ps
+	 9FlnuIieffrUG3UFOgxv8hFHxJO2Zob+WwweLj1aupQfnwehbxUdKzO2IeHfPXdlVDoHv
+	 T62lTqFtK6K7HhjM+wUEQkTbdOFNthtw94iaVvEXJl2MnEG6/lq6egUZ+SUrQTxrT0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lotYFMIf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rq2So1oa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A50606A689
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 13:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F5E5606A684
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 13:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lotYFMIf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 125CE1F000DA;
-	Mon, 21 Dec 2026 13:35:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rq2So1oa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CF1A1F008B3;
+	Mon, 21 Dec 2026 13:45:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797860127;
-	bh=CUPrrpcSWtcpGbnIrFmD52exCumBtMnk1EibVYAF64c=;
+	s=k20260515; t=1797860724;
+	bh=DJeKHh6qzrblulweSECYMqPRbTwIzrgOtidsiFAM8k0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lotYFMIfs5dMBoTSYscY1gHEib4HhX/zLN12Yklk2DqXlAdd5gtUfOxP59Cahea8n
-	 dMdiXqvk+QsGl5hjvVoA3RU9n2kTjByrMICkhn9tllGOfFLq9mCKQ1h1+AYnQUvXu5
-	 QPB4xe/z1qkRCPeT6+/oM6RL3sqSreGHefLM3Ky9M6LcGO3MxqkfGVD16Q3kIH/pzJ
-	 mG5ibb8hyQp6z6/bveyIADviMlH4MHZaAwGomLAtBec+WJ4xqktRuE1Nlh6TYN7xOc
-	 +f3mI0tfUHNY0+DKBVOR9ugsPYGAZb4++6YgkAoTgnlRxvXT5+1h/Z8nB14cT2fcRh
-	 s3QKhI51MOQng==
+	b=Rq2So1oaXOA0MKJpIqpYqlgCHWUaVUE5Ea8N9PRGaas9IgH1/FjYa7IrKVlkXuW2l
+	 sQv0jI7OlXFw7fs3GIVwcV3fUQ8Xz/Pgh14jp4ZELuAr07QOFuAvyZXOr2FGs6HkZe
+	 F5XyPSJqJT6PR1aQqNCX6j8sfJPu8uPxHTQB8qnRefCIqHqGY/Ib9PGv6/Xiu6Wfbl
+	 69qpRy9uFEQHoPm1QKZI7k8vJbMhUj1zhJccB06w2xpGbrKz8c9fcXqG+GzwMuGAp6
+	 mHiR/qhRJkrNgHZT1Z7ykE540a63YraeIDxRQCIyzuqeXYcfBideCX39pSgx7fAMKA
+	 yEAGr5cTeOC/g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Timo Keller <tkeller@linux.ibm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
+Cc: Sean Christopherson <seanjc@google.com>,
+	Stefan Teodorescu <fane@google.com>,
+	Kyeongmin Kim <hareh4ru@gmail.com>,
+	Chris Mason <mason@kernel.org>,
+	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 2/2] s390/uvdevice: Fix UVIO_SUPP_UDEV_INFO definition
-Date: Mon, 21 Dec 2026 08:35:24 -0500
-Message-ID: <20261221133506.1989145-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y] KVM: x86/mmu: Allocate shadow paging metadata under slots_lock, not slots_arch_lock
+Date: Mon, 21 Dec 2026 08:45:23 -0500
+Message-ID: <20261221134345.1984848-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221133506.1989145-1-sashal@kernel.org>
-References: <2026122048-eldest-upswing-e9e3@gregkh>
- <20261221133506.1989145-1-sashal@kernel.org>
+In-Reply-To: <2026122019-chant-vascular-ab33@gregkh>
+References: <2026122019-chant-vascular-ab33@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,40 +64,189 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Timo Keller <tkeller@linux.ibm.com>
+From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit f4688a0803ff99d90b1e391bc9678fcc2fa5aa26 ]
+[ Upstream commit b8d5fa9aed0d2d1f497331b827e0ce9f33436401 ]
 
-UVIO_SUPP_UDEV_INFO refers to UVIO_IOCTL_UDEV_INFO_NR, which does not
-exist. The enum value is named UVIO_IOCTL_UVDEV_INFO_NR. The macro is
-not used in the kernel, so the typo went unnoticed, but any userspace
-using it fails to compile.
+Protect on-demand shadow paging metadata allocations, e.g. for rmaps and
+write tracking, with slots_lock, not slots_arch_lock.  Guarding the overall
+slots and individual slot metadata with separate locks is fundamentally
+flawed, as it allows for a race where KVM can allocate metadata for the
+inactive slots.  KVM has papered over that flaw since the very beginning
+(of support for on-demand metadata allocation), by copying the metadata
+from the inactive slot to the new, active slot.
 
-Use the correct enum value.
+However, eventual consistency doesn't suffice, as readers can see and use
+the active slots in the window between setting shadow_root_allocated (or
+external_write_tracking_enabled) and copying the metadata to the active
+slot.  If that happens, KVM will hit a NULL pointer dereference due to the
+metadata being invalid.  E.g. if the race is hit by a page fault handler:
 
-Fixes: ea9d97163523 ("s390/uvdevice: Add info IOCTL")
-Cc: stable@vger.kernel.org # 6.5+
-Signed-off-by: Timo Keller <tkeller@linux.ibm.com>
-Reviewed-by: Steffen Eiden <seiden@linux.ibm.com>
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+  BUG: unable to handle page fault for address: 0000000000007000
+  #PF: supervisor read access in kernel mode
+  #PF: error_code(0x0000) - not-present page
+  PGD 11ecfe067 P4D 12118c067 PUD 12118d067 PMD 0
+  Oops: Oops: 0000 [#1] SMP
+  CPU: 2 UID: 1000 PID: 1069 Comm: null_rmap Not tainted 7.3.0-rc7-5a9bd5177c75d-x86_pre_alloc_meta-lock #5 PREEMPTLAZY
+  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
+  RIP: 0010:kvm_gfn_is_write_tracked+0x37/0x230 [kvm]
+  Call Trace:
+   <TASK>
+   mmu_try_to_unsync_pages+0x2b/0x3f0 [kvm]
+   make_spte+0x377/0x570 [kvm]
+   kvm_tdp_mmu_map+0x65a/0xa60 [kvm]
+   kvm_tdp_page_fault+0x12f/0x170 [kvm]
+   kvm_mmu_do_page_fault+0x102/0x200 [kvm]
+   kvm_mmu_page_fault+0x84/0x910 [kvm]
+   vt_handle_exit+0x1e/0x50 [kvm_intel]
+   kvm_arch_vcpu_ioctl_run+0x1891/0x23a0 [kvm]
+   kvm_vcpu_ioctl+0x2d4/0xa30 [kvm]
+   __x64_sys_ioctl+0x90/0xd0
+   do_syscall_64+0xc8/0x600
+   entry_SYSCALL_64_after_hwframe+0x4b/0x53
+   </TASK>
+
+Or in the case of external write tracking, as spelled out by Chris:
+
+        KVMGT                   memslot update        vCPU
+        =====                   ==============        ====
+        srcu_read_lock()
+        old = gfn_to_memslot()
+                                activate new
+                                drop slots_arch_lock
+                                synchronize_srcu()
+                                                      take slots_arch_lock
+                                                      allocate new's rmaps
+                                                      set the flag
+        write_lock(&kvm->mmu_lock)
+        kvm_mmu_slot_gfn_write_protect(old)
+          the flag is set
+          rmap_write_protect(&old->arch.rmap[0][idx])
+
+Simply ignoring the missing pointers is not an option, as that would lead
+to all manner of impossible-to-predict behavior.
+
+Forcing page faults to retry, e.g. by bumping the MMU invalidation sequence
+counter, would address the most obvious problem, but wouldn't be a complete
+fix as there multiple paths that query write-tracking without any guards
+beyond holding kvm->srcu (because that is supposed to be _the_ guard).
+
+The only remotely viable alternatively would be copy metadata from the
+inactive slot to the active slot, but that would pile on more complexity
+and hacks, and would require bleeding information across the core memslot
+routines and x86 shadow paging logic.
+
+Lastly, using slots_lock will allow KVM to drops slots_arch_lock entirely.
+
+Fixes: d501f747ef5c ("KVM: x86/mmu: Lazily allocate memslot rmaps")
+Fixes: deae4a10f166 ("KVM: x86: only allocate gfn_track when necessary")
+Reported-by: Stefan Teodorescu <fane@google.com>
+Reported-by: Kyeongmin Kim <hareh4ru@gmail.com>
+Reported-by: Chris Mason <mason@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261208000541.76134-3-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[ sashal: Moved the direct allocation call before visibility checks in mmu_alloc_shadow_roots() because __kvm_mmu_prepare_shadow_root() is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/include/uapi/asm/uvdevice.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/x86/kvm/mmu/mmu.c        | 24 ++++++++++++++++--------
+ arch/x86/kvm/mmu/page_track.c |  4 ++--
+ 2 files changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/arch/s390/include/uapi/asm/uvdevice.h b/arch/s390/include/uapi/asm/uvdevice.h
-index 2f05768f76cc4..c1c22316b061b 100644
---- a/arch/s390/include/uapi/asm/uvdevice.h
-+++ b/arch/s390/include/uapi/asm/uvdevice.h
-@@ -93,7 +93,7 @@ enum UVIO_IOCTL_NR {
- #define UVIO_IOCTL_LOCK_SECRETS		UVIO_IOCTL(UVIO_IOCTL_LOCK_SECRETS_NR)
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index fb06a8da79025..1053a464b081a 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -2411,7 +2411,7 @@ static struct kvm_mmu_page *__kvm_mmu_get_shadow_page(struct kvm *kvm,
+ 	/*
+ 	 * No need for memory barriers, unlike in kvm_get_mmu_page_hash(), as
+ 	 * mmu_page_hash must be set prior to creating the first shadow root,
+-	 * i.e. reaching this point is fully serialized by slots_arch_lock.
++	 * i.e. reaching this point is fully serialized by slots_lock.
+ 	 */
+ 	BUG_ON(!kvm->arch.mmu_page_hash);
+ 	sp_list = &kvm->arch.mmu_page_hash[kvm_page_table_hashfn(gfn)];
+@@ -4030,8 +4030,9 @@ static int kvm_mmu_alloc_page_hash(struct kvm *kvm)
+ 	return 0;
+ }
  
- #define UVIO_SUPP_CALL(nr)		(1ULL << (nr))
--#define UVIO_SUPP_UDEV_INFO		UVIO_SUPP_CALL(UVIO_IOCTL_UDEV_INFO_NR)
-+#define UVIO_SUPP_UDEV_INFO		UVIO_SUPP_CALL(UVIO_IOCTL_UVDEV_INFO_NR)
- #define UVIO_SUPP_ATT			UVIO_SUPP_CALL(UVIO_IOCTL_ATT_NR)
- #define UVIO_SUPP_ADD_SECRET		UVIO_SUPP_CALL(UVIO_IOCTL_ADD_SECRET_NR)
- #define UVIO_SUPP_LIST_SECRETS		UVIO_SUPP_CALL(UVIO_IOCTL_LIST_SECRETS_NR)
+-static int mmu_first_shadow_root_alloc(struct kvm *kvm)
++static int mmu_first_shadow_root_alloc(struct kvm_vcpu *vcpu)
+ {
++	struct kvm *kvm = vcpu->kvm;
+ 	struct kvm_memslots *slots;
+ 	struct kvm_memory_slot *slot;
+ 	int r = 0, i, bkt;
+@@ -4043,7 +4044,12 @@ static int mmu_first_shadow_root_alloc(struct kvm *kvm)
+ 	if (kvm_shadow_root_allocated(kvm))
+ 		return 0;
+ 
+-	mutex_lock(&kvm->slots_arch_lock);
++	kvm_vcpu_srcu_read_unlock(vcpu);
++
++	lockdep_assert_once(!debug_lockdep_rcu_enabled() ||
++			    !srcu_read_lock_held(&kvm->srcu));
++
++	mutex_lock(&kvm->slots_lock);
+ 
+ 	/* Recheck, under the lock, whether this is the first shadow root. */
+ 	if (kvm_shadow_root_allocated(kvm))
+@@ -4091,7 +4097,8 @@ static int mmu_first_shadow_root_alloc(struct kvm *kvm)
+ 	smp_store_release(&kvm->arch.shadow_root_allocated, true);
+ 
+ out_unlock:
+-	mutex_unlock(&kvm->slots_arch_lock);
++	mutex_unlock(&kvm->slots_lock);
++	kvm_vcpu_srcu_read_lock(vcpu);
+ 	return r;
+ }
+ 
+@@ -4103,6 +4110,11 @@ static int mmu_alloc_shadow_roots(struct kvm_vcpu *vcpu)
+ 	int quadrant, i, r;
+ 	hpa_t root;
+ 
++	/* First-time allocation drops SRCU, so do it before checking GFNs. */
++	r = mmu_first_shadow_root_alloc(vcpu);
++	if (r)
++		return r;
++
+ 	root_pgd = kvm_mmu_get_guest_pgd(vcpu, mmu);
+ 	root_gfn = (root_pgd & __PT_BASE_ADDR_MASK) >> PAGE_SHIFT;
+ 
+@@ -4126,10 +4138,6 @@ static int mmu_alloc_shadow_roots(struct kvm_vcpu *vcpu)
+ 		}
+ 	}
+ 
+-	r = mmu_first_shadow_root_alloc(vcpu->kvm);
+-	if (r)
+-		return r;
+-
+ 	write_lock(&vcpu->kvm->mmu_lock);
+ 	r = make_mmu_pages_available(vcpu);
+ 	if (r < 0)
+diff --git a/arch/x86/kvm/mmu/page_track.c b/arch/x86/kvm/mmu/page_track.c
+index 7e8195a311bb0..6ece6ecbbca09 100644
+--- a/arch/x86/kvm/mmu/page_track.c
++++ b/arch/x86/kvm/mmu/page_track.c
+@@ -195,7 +195,7 @@ static int kvm_enable_external_write_tracking(struct kvm *kvm)
+ 	if (kvm->arch.vm_type == KVM_X86_TDX_VM)
+ 		return -EOPNOTSUPP;
+ 
+-	mutex_lock(&kvm->slots_arch_lock);
++	mutex_lock(&kvm->slots_lock);
+ 
+ 	/*
+ 	 * Check for *any* write tracking user (not just external users) under
+@@ -229,7 +229,7 @@ static int kvm_enable_external_write_tracking(struct kvm *kvm)
+ 	 */
+ 	smp_store_release(&kvm->arch.external_write_tracking_enabled, true);
+ out_unlock:
+-	mutex_unlock(&kvm->slots_arch_lock);
++	mutex_unlock(&kvm->slots_lock);
+ 	return r;
+ }
+ 
 -- 
 2.53.0
 
