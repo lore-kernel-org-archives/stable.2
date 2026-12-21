@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869466;
-	b=NXjY3CfnIGlJreh/2KmY8qdaVRxf30pqwovnRa+wJnBbm7jL8tqaq+vSn48GoB0Z/9FK
-	 /PMkQsYeL0eIJal9AgkFE1TsPHKkHbytkHnbBPmzrNugWof2Lr+uh3BBrtXK5NZjFpSTa
-	 slaxdlMpPgObONB6cqrb5714WOLgYZMNcoflbkFysCR59t/w1o16wLrar7/ioQn9bUb8C
-	 zuo+1mPu1ONr95ejabMlspvzP0bfxfzf6jVhm6E6Uwywiu4wicAFFN+oyIoq4u5tdteI2
-	 JJQHfP2bB6vkA54mmyobuAUGSlcAffUi1Q89UfwQQQX3mVz4lx0iE5Oh7nmaJaUsG6g==
+	t=1797869468;
+	b=SRmXy6/1SOJ8qw40yn04i5PIErv8X47uXCG0YkF6D6Bl68wy9rXaBRUMdVwP3ccDloUi
+	 KSmrANbF1wHkxmp0x3dc3nd3BIWqxXIHMmjpmZhqvjyHjDMFsYwuxh8kqn3/K4q5JoEZ3
+	 zDX+eSP1vBrIP8GcuPkxTu1ZvZj6q/1OUcQXs6WwMm/knDVUtG92jhO6mTQlA/6QRZDGh
+	 XUSkLp0sWoIn4EwjPfhXrMaA39IroqzV+NdGriRSHsG3CdHSfz8VitKrhSZ41LXEscTq+
+	 8TfHkyzXW9Gvm0/xHy04qzwZGg3qmiVqe9Z5qVcmIMKR0dHrjHPiuSkvuABPCmhHjyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869468;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BtITARIaFiiAki2VnrTiDVruJgq9sc5ud/cYxT/HWW0=;
-	b=HJMUid23oSiKoB0fLfDc/5V5FfAgMj4782KUkZQaqo7Yfwq+hWU3IYJy9XgrIWrLVQL8
-	 R0wJeCHGtHvyEI2q/ATync7Cd1NaOaVz+VPs/wR543ctAE4ZKfN9f/5vvqLaATm69RN69
-	 QOzkwK9ItNlmkmQ8uYfh4AUNuIWYNVAQul7VFFYdiFe6juf0TdVFxiOvF+wTzhqEWGgMH
-	 k/2sWMucgAqOah1kCogipku/WBPst5xsnpctGuL6wYJ4xJPw/+RE+4cJjBOvGUhQBeZLM
-	 8fdzBaB/Zf3teVzvSu84bNiDZDN4i4KQeMkFf3j6ckZAP3pRwktW9HZoEJGQjnk9Usw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CaNgEc0TYRHjxeCFt9zrW3THvBN5JsUBnfD0k4iuQNc=;
+	b=DqyGHbEh7ycf/u3wYP8qk6Zs/0uVLNYoVwGs4RnFOqQz+qeAt9mGCT+VZKgVOzWJf8DA
+	 nDUjFhcRN2zkJoH7zcQSGcyrxJpcbWV55zsgD+k9b0rDr/sQSlaZwPUrTCe2WaIed2+Yh
+	 S3L1GQP2jzFsKWiJ3NCXqzCR6eVrFq6rNS7VXqJ6umLNf5o3+gEUvvGyRR+2yNFPxEIKu
+	 cZZ2mHflqttzZBnOFsv0KKz4kR61gAHgR8j2myvFlXyNhFR9HZktKTtTQ6kiefz/UETsn
+	 BzLZBDuQPTN0791ZHoJjvZ1Twbw2OOMMKkuqpTRtX7iD9aSD+60A1TvdoPnYk95vSFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beF+cjvO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QGchtP3D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3435B606A333
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43BCD606A31A;
+	Mon, 21 Dec 2026 16:11:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=beF+cjvO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762801F000DC;
-	Mon, 21 Dec 2026 16:11:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797869466;
-	bh=BtITARIaFiiAki2VnrTiDVruJgq9sc5ud/cYxT/HWW0=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QGchtP3D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A50ED1F000D9;
+	Mon, 21 Dec 2026 16:11:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797869468;
+	bh=CaNgEc0TYRHjxeCFt9zrW3THvBN5JsUBnfD0k4iuQNc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=beF+cjvOkyg5fzgOuuFWePjP0/t9zMFwRdyFS7hCTo6F82QCZAaK3uT8D0e5N8po2
-	 1QYt5jEPdRsZcf3uGHTOUbzgWorSX3/1NilpXtTB5FwoPL6zGi4dR0R4qQf+p/3GUA
-	 owbqlFmYAbJGxwjIrzONrfr0/RZFEYfavwuwnWy6fV2V/A5ChN4SvU9XCPKgiSgX/A
-	 qJFxnuNjmaB2s7jPFOyyAw5/Q3uTrv7RDa/pEyBo8h0Cqbr94e8t1H9hhV17DKU4bE
-	 ymaQpwpy86tIZqY5cJT/5PnygIs0hpvPfRHBUUz0K1IQgT6yt3W4/Cs38sW6kd0htv
-	 ydCegrsT8aeGw==
-From: Sasha Levin <sashal@kernel.org>
+	b=QGchtP3DmmzaZXFUBH55Rb/yY28+BVR8llyG2nGoMBqbbJ57BLz5poES0RXLBQl7f
+	 fqWKyXg9WNPIIL4/iWU1RmY5jPCJcA4PA1oM4QlrRaXPRYL5ZML0OZoK1dKmKNP70f
+	 ylNBd3anZUMAr9E+TWPcgvUNoBs9tjyv9h+ANE50=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Dan Carpenter <dan@pereq.eu>,
-	Marc Zyngier <maz@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] KVM: arm64: nv: Update the shadow MMU's VMID for AT emulation
-Date: Mon, 21 Dec 2026 11:11:03 -0500
-Message-ID: <20261221161006.4175086-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122026-surface-diaphragm-1db2@gregkh>
-References: <2026122026-surface-diaphragm-1db2@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.18 048/336] macsec: drop the conntrack entry of delivered clones to fix a double free
+Date: Mon, 21 Dec 2026 16:49:49 +0100
+Message-ID: <20261221155104.443695571@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221155103.306125005@linuxfoundation.org>
+References: <20261221155103.306125005@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,74 +63,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dan Carpenter <dan@pereq.eu>
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 838cc55b3c647bec9f604ab72e770d44db26bf18 ]
+------------------
 
-There is a missing kvm_arm_vmid_update() before the __load_stage2()
-in __kvm_at_s1e01_fast().  The bug affects nested virtualization on
-arm64.
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-In KVM a "stage 2" refers to the VM's page table mappings. The
-__kvm_at_s1e01_fast() function emulates the AT instruction, which
-translates a virtual address the way the MMU would and returns the
-result.
+commit 81da8512a8c6206fcf4b7e19a1ed22c38b0c25c6 upstream.
 
-Each stage 2 has a VMID, which the hardware uses to tag TLB and
-walk-cache entries, so that one VM never uses another's entries.  There
-are only 2^8 or 2^16 VMIDs, which is quite limited, so vmid.c hands
-them out by generation.  When they run out, a rollover starts a new
-generation and flushes the TLBs: the VMIDs active on a CPU at that
-moment are kept, and every other VMID can be given to another VM.
+When validation is not strict, macsec delivers a clone of a frame that
+has no SecTAG, or a SecTAG with an unknown SCI, to each macsec device on
+the lower device, while the original goes on up the lower device. With
+offload, multicast frames are cloned to the macsec device the same way.
+The clone keeps the original's conntrack entry. That entry is still
+unconfirmed if tc act_ct attached it at the lower device's ingress, or
+if the lower device is a bridge and conntrack ran on the bridge for a
+frame to the host. netfilter treats an unconfirmed entry as owned by a
+single skb: nf_ct_ext_add() moves its extension area with krealloc()
+without any locking. When RPS processes the clone on another CPU, the
+original and the clone can do this at the same time, and the old area
+is freed twice:
 
-The kvm_arm_vmid_update() function checks the VMID's generation, takes
-a new VMID if it is from an old generation, and marks it as active on
-this CPU.  Without this, the shadow MMU's VMID could be an old one that
-now belongs to another VM, or a rollover on another CPU could hand it
-to another VM while we are using it.  Either way the AT fills TLB entries
-tagged with another VM's VMID.
+  BUG: KASAN: double-free in krealloc_node_align_noprof+0x1c6/0x340
+  Free of addr ff11000010e24e00 by task macsec_untagged/218
 
-To fix this, call kvm_arm_vmid_update() to update the VMID before loading
-the shadow stage 2.  That marks it as active on the CPU.  Then at the end
-of the function, undo that.  Restore the original VMID as active while
-checking for and handling rollover.
+An unprivileged user can trigger this from a user and network
+namespace, with a macsec device set to "validate disabled": RPS can be
+enabled there for new devices through net.core.rps_default_mask, and an
+nftables "ct expectation" adds an extension on both paths.
 
-Fixes: 477e89cabb14 ("KVM: arm64: nv: Add basic emulation of AT S1E{0,1}{R,W}")
+Fix this by dropping the conntrack entry of each clone.
+
+Fixes: c09440f7dcb3 ("macsec: introduce IEEE 802.1AE driver")
+Fixes: f428011b90ec ("net: macsec: support multicast/broadcast when offloading")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
-Link: https://patch.msgid.link/20261202-nv-tcr2-v4_send-v4-3-6baf9cfdae8e@pereq.eu
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-[ sashal: Adjusted context to preserve the two-argument __load_stage2() call and existing E2H/TGE restore condition. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Link: https://patch.msgid.link/20261204152345.9806-3-juanagusnicco@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/kvm/at.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/net/macsec.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-index 8192bc0bbc87b..6b55f7185abf1 100644
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -915,6 +915,7 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, TCR_EL1),	SYS_TCR);
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, MAIR_EL1),	SYS_MAIR);
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, SCTLR_EL1),	SYS_SCTLR);
-+	kvm_arm_vmid_update(&mmu->vmid);
- 	__load_stage2(mmu, mmu->arch);
+--- a/drivers/net/macsec.c
++++ b/drivers/net/macsec.c
+@@ -1085,6 +1085,7 @@ static enum rx_handler_result handle_not
+ 				if (!nskb)
+ 					break;
  
- skip_mmu_switch:
-@@ -951,8 +952,11 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 	if (!fail)
- 		par = read_sysreg_par();
++				nf_reset_ct(nskb);
+ 				nskb->dev = ndev;
+ 				eth_skb_pkt_type(nskb, ndev);
  
--	if (!(vcpu_el2_e2h_is_set(vcpu) && vcpu_el2_tge_is_set(vcpu)))
-+	if (!(vcpu_el2_e2h_is_set(vcpu) && vcpu_el2_tge_is_set(vcpu))) {
-+		kvm_arm_vmid_update(&vcpu->arch.hw_mmu->vmid);
-+		config.vttbr = kvm_get_vttbr(vcpu->arch.hw_mmu);
- 		__mmu_config_restore(&config);
-+	}
+@@ -1116,6 +1117,7 @@ static enum rx_handler_result handle_not
+ 		if (!nskb)
+ 			break;
  
- 	return par;
- }
--- 
-2.53.0
++		nf_reset_ct(nskb);
+ 		nskb->dev = ndev;
+ 
+ 		if (__netif_rx(nskb) == NET_RX_SUCCESS) {
+@@ -1359,6 +1361,7 @@ nosci:
+ 		if (!nskb)
+ 			break;
+ 
++		nf_reset_ct(nskb);
+ 		macsec_reset_skb(nskb, macsec->secy.netdev);
+ 
+ 		ret = __netif_rx(nskb);
+
 
