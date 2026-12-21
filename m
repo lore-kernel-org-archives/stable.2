@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873746;
-	b=Nt3SJjbE5t3CShS3mqAPCDfygg/mXHTAMOLW9y/S+Ue3R0CEKoPVo3p79gEyzZT7UmkD
-	 ZSGDSVa5UewmrumiTisb+C1E1XjaHMNsg5vpsn1MnFZlkrMyM19dH2BFM3Rho0f/I+y17
-	 N/VeAFzur952hBkcJ0zug+ux9xNg/7egtxRzs0iRUnW0/r+UMAP4xLC2pQsu1Zv/qdNiG
-	 NqqwlhktfHsKdSJnBtdwPIWO40smCx+w7FSBoiZQ35QYw3kK32FdWev102Zgr6f21eAMb
-	 /I8A5cDQKmhaPgAEet8oHriwn3u2bPTcEUJ4tBecZM4vDCsG8oNXF65dfYRL6FMx+bQ==
+	t=1797873751;
+	b=NM4Jwc5Ymov6oBXYCve3VIdqE0U3cpSNahZis92sDBULDECdbPsZS7qeiO9+gXnPS8hp
+	 GrK4WU2V6x+oXgVBOC6nFan3zwweJjSOfUZKPzGE+2D0lfdphirye4NNbcyWhCp2B91hi
+	 oORh9MxEHoIxCFUHQKsXWSiAbyMK0P7i7ZRFZQtQiQBVxHjAj+H0ga5vPDqfoC901Ot62
+	 9goAy6O5nG5QPtugpBNzFMZJqU6JBOYXDy+GQlgk+vvjpoxNpKmJiaRRHOTiI07OYbO+J
+	 cVpAtt5f6wvkCNwdwaJ2FMTn7O/YLJViORoKPTvC/DLRXK0qloPOHavVYNCyRNWPOKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873751;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GF/CtQ2gi8EZF/VNZtQbwae4tq4dk8Le9Awhjn0bKHk=;
-	b=jFxTPk2mVRfJObN1COkwgc5Zjf4DZV4j8phlBrC/5YrJQGXfi6giBonFUOKGJ2oKVbp1
-	 rHzcv2uVxU0ZrZHQ5JVst4r2y0UpTOVRg6s+jERcJOqGiiBe64gfMvDKfeCE/zJKumcVi
-	 P/pFhmrPfM2XIzbNbVSiPFOurFmEDnBFpWFDpF6zTJYG/q2dw88Cw7ATM3ToqIGAURXRb
-	 51sgzp/uOXaSDeTgCT7Wc50hH9U+y6oU3g+bcUIXwg3FEKPJoYHI4Krf9WlR3WiW4fmCl
-	 bw7n3uQXk4NyfJ7suHyYCcIE5g+fbcbbMbUaeI3CfGZ+NvFrWjdnWHJRDjtVPwTt9nw==
+	bh=KnEpW9gxCWwDkMdQMln59q/eX5SE07SECbUKvzLVBng=;
+	b=Hls40U1igb5BsVBRTplHVxPjVKlekRY91dEljQbnt/dZdMSkKf+nfS2uQlUS3kwfDjyg
+	 Ce4qbJDympvGf0M3jhCS1IpmjObQ5n3y/aZQri7wiEfn0zQ3DfUF7ctduoO6N+TBeRKuq
+	 RqQ8XdpdpMgVEPWksXOvrWbPuYwCZgMWl+uUdulvpA4zugWZTWrEeJmnkoYZbmcTjC2N4
+	 YfkL1D2X9gNDIV7oQNYn9F68Zlc+LTbsmGveOecwuI99/3umT1DL0LJC55M0IyevXcIOT
+	 6k+u8qYQKLHd6iv5SLEDPpc/4nje428mh/yoUNOVrzk9uXCnGR+jmoHdC7UfEzgC+VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MA8Sbzss;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7q4oH73;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36CB860A2609;
-	Mon, 21 Dec 2026 17:22:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE05606B85D;
+	Mon, 21 Dec 2026 17:22:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MA8Sbzss
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4691E1F000DD;
-	Mon, 21 Dec 2026 17:22:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7q4oH73
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0966C1F000D9;
+	Mon, 21 Dec 2026 17:22:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873745;
-	bh=GF/CtQ2gi8EZF/VNZtQbwae4tq4dk8Le9Awhjn0bKHk=;
+	s=k20260515; t=1797873751;
+	bh=KnEpW9gxCWwDkMdQMln59q/eX5SE07SECbUKvzLVBng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MA8SbzsssmN8OmqfVJ0ugmUbDweawYfZcpQFIAU0lzajZ08h3PH2hJM0UOp3B/ErK
-	 Dhi2DRT7e1Xn+tv4frceIa2KgjNiM7BILBamtbiIw+kiWrlRCgj7ABtti5dYKHmwN6
-	 3Y8PeC1VcCUVfLbwaOk5QVxfdwja0aY0bD6pGxdPHwL+Vw49IKJgFzujyZPEMHelCU
-	 tXC4+Pf+3XLw/uV6u5CNsMhm/jPDY3k906HZpkc2OlQxFA2Var0JEv5Eyn2/sXAypx
-	 UaIAaB7DV4cr3LqZq8X9JlJzcYtGHdNF9zBZqldIp4RtWfLwS5fdItA806yTeKx8jc
-	 wCin3cPtK3Lig==
+	b=R7q4oH73Mu5Csk8NyDvQX7bhvo1Nd+jLDUWwramWYPWPheA9fz4xkP+sQsZ+gdjkY
+	 31aMtsAdqMIbr3kko9aPuqaGbD+U9hZrMajauAHFgouwvZMeXxqWH6q5fllhsFb+zc
+	 HrKRXhScrCWGxjnqXzn11CWQ5wkde+IhvSlxHqLapFCDSlRnjTft0DeioOj4U9XEO3
+	 LuRm5RNxU9tOfs+zb/P/+6hwnQejDBVNKYFl9/IiC//uNwpJNVECMHb9LvBDtqRCHy
+	 0cdG4WLmBR5UNxJ/HuCeD0gSqtuU2EuFn3UmApznqAQGXffDuVXowsG36MQpwXInqY
+	 G0Xco8aoWZpaQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Zong-Zhe Yang <kevin_yang@realtek.com>,
-	Aiden Calloway <securelevelone@gmail.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Vitaliy Sochnev <sochnev.v.74@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
-	kuba@kernel.org,
 	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: use one single BA CAM entry per MLD instead of per link
-Date: Mon, 21 Dec 2026 11:53:34 -0500
-Message-ID: <20261221171316.1184659-299-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] net: airoha: grow the small RX rings
+Date: Mon, 21 Dec 2026 11:53:37 -0500
+Message-ID: <20261221171316.1184659-302-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,680 +73,470 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zong-Zhe Yang <kevin_yang@realtek.com>
+From: Vitaliy Sochnev <sochnev.v.74@gmail.com>
 
-[ Upstream commit 3b68565ba7674be06a21a7384d5f00e1174712fc ]
+[ Upstream commit e84b89f17a12a7cfc526eb1c18ac02e8777e18c9 ]
 
-Previously each link took one BA CAM entry, and then when a MLD (MLSR)
-switches the target link, the relation between old link and old BA CAM
-entry got missing and could not correctly release the old BA CAM entry.
-Besides, it would cause list_del corruption problems once BA CAM entry
-replacing process was activated after all BA CAM entries were leaked.
+Raise the RX_DSCP_NUM() fallback from 16 to 32, the vendor SDK default,
+and give ring 4 the 128 descriptors already used for rings 2/11/15.
 
-Since HW supports to use single BA CAM entry per MLD, no need to maintain
-multiple BA CAM entries across different links. So, set MLD_EN bit when a
-MLD acquire a BA CAM entry and tweak the flow correspondingly.
+Ring 4 is the shared "force to CPU" ring that airoha_fe_vip_setup()
+routes BOOTP, PPPoE Discovery, PPP LCP/IPCP/CHAP/PAP/IPv6CP, ISAKMP,
+DHCPv6, SIP and LLDP onto, so it sees the same bursty non-hashed traffic
+as the rings already on 128 while sitting on the smallest allowance.
+Both CDMs forward to it: REG_CDM_FWD_CFG(1) and (2) each set
+CDM_VIP_QSEL_MASK to 4.
 
-Reported-by: Aiden Calloway <securelevelone@gmail.com>
-Closes: https://lore.kernel.org/linux-wireless/CAH-fA9oS2N-D05BSd0DDp_hGtBEH==cLuxr1XCUiL_UC3CN+bg@mail.gmail.com/
-Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260916073831.65809-1-pkshih@realtek.com
+The NO_CPU_DSCP fix does not cover this. With it in place, at 16
+descriptors the ring still dies during PPPoE negotiation on a Nokia
+XG-040G-MF: over 6455 devmem samples in 60 s, REG_RX_DMA_IDX advanced
+0x2c -> 0x52 while REG_RX_CPU_IDX stayed at 15, descriptor 15 had DONE
+set on a 60-byte frame, descriptors 0-14 were empty, and q->tail was 0.
+Hw had completed a descriptor the strictly sequential consumer in
+airoha_qdma_rx_process() cannot reach, and negotiation never completes.
+At 16 DHCP still works while PPPoE does not: a dial-up bursts Discovery,
+LCP, IPCP and CHAP where DHCP sends one packet every ~150 s. With this
+series, 508 forced reconnects over 20 h saw no recurrence.
+
+RX_DONE_INT_MASK covers all 32 rings on both QDMA instances, so this
+costs 544 more descriptors per instance, 1088 in total: 2.1 MiB of RX
+buffers at PAGE_SIZE/2 each, plus 34 KiB of coherent descriptor memory.
+
+Ring 4 and the VIP classification feeding it are shared driver-wide, with
+no DT or hardware property distinguishing one variant's ring 4 from
+another's, so this is not scoped to a particular SoC.
+
+Acked-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Signed-off-by: Vitaliy Sochnev <sochnev.v.74@gmail.com>
+Link: https://patch.msgid.link/978fe95e4c5ddb05ceb7d8c4d00ea2d2203b79d0.1788286284.git.sochnev.v.74@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3b68565ba767` to the checked-out Linux v7.3.6 tree
-(`1a0388846138`), with the G7-only changes omitted.** This tree can lose
-track of a receive Block Ack entry when a multi-link station switches
-links. The reporter’s crash log shows a kernel `BUG` in the same
-allocation path that v7.3.6 uses on the RTL8922AE. Realtek independently
-reproduced the failure. I verified that the adapted patch applies,
-compiled the affected code, and tested allocation and release across a
-simulated link switch. [Crash report and maintainer
-replies](https://lore-kernel.gnuweeb.org/linux-
-wireless/6b2ba863e0ec4251bcf6216f289e8bcf%40realtek.com/T/) · [Adapted
-patch](/tmp/rtw89-review.ogRAmEDP/local.patch)
+The 16-descriptor RX rings in this 7.3.6 airoha driver are the bug. QDMA
+writes past a 16-deep ring, PPPoE on the shared CPU ring never
+completes, and the same sizing change already used for the other burst
+rings fixes both.
 
-### Phase 1 — Commit message
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-- **1.1 Record:** Subsystem `wifi: rtw89`. Action `use`. The driver
-  should allocate one static Block Ack CAM entry per station **and
-  traffic identifier (TID)** across its links. A station can still own
-  entries for several TIDs.
-- **1.2 Record:** The complete trailers are `Reported-by: Aiden Calloway
-  <securelevelone@gmail.com>`, `Closes:` the linked crash report,
-  `Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>`, `Signed-off-
-  by: Ping-Ke Shih <pkshih@realtek.com>`, and `Link:` the patch
-  submission. There is one named reporter. The commit carries no
-  `Fixes`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc`
-  trailer. [Closes](https://lore.kernel.org/linux-wireless/CAH-
-  fA9oS2N-D05BSd0DDp_hGtBEH==cLuxr1XCUiL_UC3CN+bg@mail.gmail.com/) · [Li
-  nk](https://patch.msgid.link/20260916073831.65809-1-
-  pkshih@realtek.com)
-- **1.3 Record:** The author describes an MLSR link switch that leaves a
-  hardware entry allocated after the driver loses its link-local
-  ownership record. When the static table fills, replacement can
-  encounter a corrupted list. The commit body specifies neither a kernel
-  version nor a crash trace. The linked report supplies both.
-- **1.4 Record:** The subject reads like resource consolidation, but the
-  body identifies two concrete failures: leaked static entries and
-  `list_del` corruption.
+**Step 1.1**
+Record: [net: airoha] [grow] [raise the small QDMA RX rings to the
+vendor sizes: fallback 16→32, ring 4→128].
 
-### Phase 2 — Diff
+**Step 1.2**
+Record: The applied message has Acked-by: Lorenzo Bianconi
+\<lorenzo@kernel.org\> (driver author), Signed-off-by: Vitaliy Sochnev,
+Link: msgid `978fe95e4c5ddb05ceb7d8c4d00ea2d2203b79d0.1788286284.git.soc
+hnev.v.74@gmail.com`, Signed-off-by: Jakub Kicinski. No Reported-by,
+Tested-by, Cc: stable, or Fixes: line in the stored commit. The v3 email
+did carry `Fixes: 23020f049327 ("net: airoha: Introduce ethernet support
+for EN7581 SoC")`. That tag was dropped before the object that is in
+this repo. Subject on the list was `[PATCH net v3 2/2]`.
 
-| Step | Record |
-|---|---|
-| 2.1 | Seven files in `rtw89`, **+64/−56** upstream. `core.c` +4/−5,
-`core.h` +5/−6, `debug.c` +4/−3, `fw.c` +43/−18, `fw.h` +4/−22,
-`mac80211.c` +2/−0, `ser.c` +2/−2. All changes concern BA CAM ownership,
-programming, inspection, or reset. |
-| 2.2 | `core.c` moves allocation and release to the station list and
-removes list initialization from link creation. `core.h` moves the list
-member and updates helper and chip-operation signatures. `mac80211.c`
-initializes the list at station creation. `fw.h` replaces the per-link
-loop with one chip call. `fw.c` takes addressing information from the
-designated link and sets `MLD_EN` in V1 and G7 commands for an MLD.
-`debug.c` prints entries once per station. `ser.c` resets the station
-list during recovery. |
-| 2.3 | This is a resource-lifetime bug. Release searches the current
-owner’s list by TID and clears the allocation bit only on a match. A
-link can disappear and its list head can be reinitialized while the
-global bitmap still marks the entry occupied. Giving the list the
-station’s lifetime preserves the lookup across a switch. [Local
-allocation and release](/home/sasha/linux-
-cve/drivers/net/wireless/realtek/rtw89/core.c:5601) |
-| 2.4 | The software change matches mac80211’s station-and-TID receive-
-session state. It preserves the allocator’s locking and replacement
-policy. The principal regression surface is firmware programming: the
-handlers now dereference the designated link and issue one command.
-Successful station setup installs that link. Firmware behavior and
-failed-link-transition cases were not hardware-tested here. |
+**Step 1.3**
+Record: Ring 4 is the shared force-to-CPU ring. `airoha_fe_vip_setup()`
+steers PPPoE Discovery, LCP/IPCP/CHAP/PAP/IPv6CP, BOOTP, ISAKMP, DHCPv6
+and LLDP onto it, and both CDMs set `CDM_VIP_QSEL` to 4. At 16
+descriptors the sequential consumer in `airoha_qdma_rx_process()`
+stalls: on a Nokia XG-040G-MF, `REG_RX_DMA_IDX` moved `0x2c→0x52` while
+`REG_RX_CPU_IDX` stayed at 15, descriptor 15 was DONE on a 60-byte
+frame, descriptors 0–14 were empty, and `q->tail` was 0. PPPoE
+negotiation never finishes. DHCP still works because it is one packet
+about every 150 s. Author reports 508 forced reconnects over 20 h with
+no recurrence after the size change. Cost stated as 544 extra
+descriptors per QDMA, 1088 total, about 2.1 MiB of RX buffers plus 34
+KiB of descriptors. Not scoped to one SoC.
 
-### Phase 3 — Git history
+**Step 1.4**
+Record: This is a bug fix worded as a size change. “Grow” is the fix for
+a ring the hardware overruns. The later list mail makes the failure mode
+memory corruption, not only a stalled dial-up.
 
-- **3.1 Record:** Blame identifies `08aa80777be9` as the global
-  bitmap/list replacement implementation. `9ee282193440` renamed the
-  station object to a link object, and `aad0394e7a02` introduced
-  iteration over active links. The latter two first appear in the v6.13
-  development cycle. The practical MLSR trigger came later:
-  `e264a4d1c75f` added switch decisions and `52d2f6857c33` enabled MLO
-  advertisement. Both entered the v6.16 development cycle and are
-  ancestors of this checkout. This dates the mechanism; the reporter did
-  not bisect the first failing kernel.
-- **3.2 Record:** There is no `Fixes` target. I checked the commits
-  identified by blame and the MLO enablement history directly.
-- **3.3 Record:** Recent local history includes scan, coexistence, and
-  firmware-parsing changes. The older `08aa80777be9` allocation fix
-  predates the link-lifetime mismatch. The candidate was submitted as
-  one patch.
-- **3.4 Record:** Zong-Zhe Yang is a recurring rtw89 contributor who
-  authored the link architecture change and other MLO fixes. Local
-  `MAINTAINERS` lists Ping-Ke Shih, the second signatory and patch
-  sender, as the rtw89 maintainer. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:23044)
-- **3.5 Record:** The local tree contains the designated-link helper,
-  station-link operations, and V1 `MLD_EN` field. It lacks
-  `31f222ebee23`, which introduced the G7 command for RTL8922D. G7 is
-  unnecessary for the reported RTL8922AE path, which uses V1. Omitting
-  the absent handler and prototype leaves a self-contained backport for
-  the local interfaces.
+## PHASE 2: DIFF ANALYSIS
 
-### Phase 4 — Mailing lists and bug report
+**Step 2.1**
+Record: One file, `drivers/net/ethernet/airoha/airoha_eth.h`.
+`RX_DSCP_NUM()` gains a ring-4 arm of 128 and the fallback changes from
+16 to 32. Net +2/−1. Single-macro surgical change. Only caller of the
+macro is `airoha_qdma_init_rx()`.
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID.
-  `-a` found only v1. The submission thread contains the patch and Ping-
-  Ke Shih’s rtw-next application notice. Neither message contains an
-  objection, revision request, or stable nomination. [Patch
-  thread](https://lore.kernel.org/linux-
-  wireless/20260916073831.65809-1-pkshih@realtek.com/)
-- **4.2 Record:** `b4 dig -w` identified Ping-Ke Shih, linux-wireless,
-  Zong-Zhe Yang, and the reporter. Maintainer involvement is verified.
-  There is no independent review or test trailer.
-- **4.3 Record:** One Fedora user reported loss of connectivity and a
-  reboot that hung until hard shutdown on RTL8922AE. The wireless-list
-  report names `7.1.6-201.fc44.x86_64`. Its attachment records a list
-  consistency failure, a `BUG` in `lib/list_debug.c`, and an oops in the
-  BA allocation call chain. Ping-Ke Shih confirmed Realtek reproduced it
-  and identified a non-MLO connection as a workaround. That confirms
-  reproduction of the **bug**. Neither thread documents a hardware
-  retest of the final patch. [Reporter and maintainer
-  exchange](https://lore-kernel.gnuweeb.org/linux-
-  wireless/6b2ba863e0ec4251bcf6216f289e8bcf%40realtek.com/T/) · [Red Hat
-  Bugzilla 2497973](https://bugzilla.redhat.com/show_bug.cgi?id=2497973)
-- **4.4 Record:** The patch is standalone. The diagnostic patch attached
-  to the bug thread was for collecting logs. The maintainer withdrew
-  that request after reproducing the problem.
-- **4.5 Record:** Archive-wide subject searches returned the two
-  wireless patch messages and three wireless bug-thread messages. Direct
-  stable-archive queries returned HTTP 403/404, so a separate stable
-  discussion remains unverified.
+**Step 2.2**
+Record: Before, rings 2/11/15 have 128 descriptors, ring 0 has 1024, and
+every other ring including ring 4 has 16. After, ring 4 matches 2/11/15
+at 128, and the remaining rings have 32. The new depth is what
+`airoha_qdma_init_rx_queue()` programs into `REG_RX_RING_SIZE` and
+allocates. Normal RX init path, both QDMA instances, both SoCs.
 
-### Phase 5 — Code semantics
+**Step 2.3**
+Record: [hardware overrun / logic correctness]. A 16-deep ring is below
+what this QDMA actually honors. Hardware completes descriptors the
+driver did not post, including past the end of the 16×32-byte descriptor
+block. The consumer walks `q->tail` and stops at the first descriptor
+without `QDMA_DESC_DONE_MASK`, so a hole leaves the ring dead. Raising
+the floor to 32 (vendor SDK default, which Lorenzo requested) and giving
+ring 4 the 128 already used for the other burst rings keeps DMA inside
+the allocation and gives the VIP ring the same depth as its siblings.
 
-- **5.1 Record:** Modified functions are
-  `rtw89_core_acquire_sta_ba_entry`, `rtw89_core_release_sta_ba_entry`,
-  `rtw89_core_sta_link_add`, `__rtw89_ops_sta_add`,
-  `rtw89_chip_h2c_ba_cam`, `rtw89_fw_h2c_ba_cam` and its `_v1` and `_g7`
-  variants, `rtw89_dump_ba_cam`, `rtw89_sta_link_ids_get`,
-  `rtw89_sta_ids_get_iter`, and `ser_sta_deinit_cam_iter`. Only `_g7` is
-  absent locally.
-- **5.2 Record:** `rtw89_ops_ampdu_action` calls the chip wrapper on RX
-  aggregation start and stop. Local chip tables select the legacy or V1
-  firmware handler, which calls the allocation or release helper.
-  Station-state and link-change callbacks handle initialization. The
-  debugfs station iterator reads the list, and recovery reaches the
-  reset iterator through `ser_deinit_cam`. [RX
-  callbacks](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/mac80211.c:1062)
-- **5.3 Record:** Allocation reserves a bitmap slot or replaces an
-  eligible entry. Release finds the TID, unlinks its entry, and clears
-  the bit. The firmware handler uses the returned index to construct and
-  transmit the hardware command. Both resource helpers assert the wiphy
-  lock.
-- **5.4 Record:** The reporter’s stack traces an ordinary received ADDBA
-  request through mac80211 RX-session setup, `drv_ampdu_action`, the
-  rtw89 callback, the V1 firmware handler, and the allocator. It ran in
-  `cfg80211_wiphy_work`. The local link-switch path calls
-  `ieee80211_set_active_links`, which invokes the station-link change
-  callback. Ordinary wireless use reaches this code. A direct
-  unprivileged trigger was not established. [mac80211 RX
-  setup](/home/sasha/linux-cve/net/mac80211/agg-rx.c:472) · [Driver link
-  switch](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:7212)
-- **5.5 Record:** Nearby per-TID aggregation state and RX statistics
-  already belong to `rtw89_sta`. A driver-wide search found one BA CAM
-  ownership list. The adapted source consistently uses that station list
-  in allocation, release, debugfs, and recovery.
+**Step 2.4**
+Record: The change is obviously bounded. Sizes 32, 128 and 1024 are
+already programmed on other rings. `RX_RING_SIZE_MASK` is `GENMASK(15,
+0)`. The interrupt threshold `clamp(ndesc >> 3, 1, 32)` stays in range
+(4 for 32, 16 for 128). `page_pool` `pool_size` is 256, which covers
+128. Extra memory is real (~2.1 MiB) and can fail probe with `-ENOMEM`
+only if that allocation fails. Ring 0 already allocates 1024 buffers per
+instance, so this is incremental. No API, no locking, no new behavior
+beyond ring depth.
 
-### Phase 6 — Local applicability
+## PHASE 3: GIT HISTORY
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, confirmed by
-  the Makefile. This checkout still attaches entries to
-  `rtwsta_link->ba_cam_list`, reinitializes that list on link addition,
-  and iterates current links when stopping a session. [Per-link
-  initialization](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:5747) · [Per-link
-  dispatch](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.h:5790)
-- **6.2 Record:** The upstream diff fails `git apply --check` in `fw.c`
-  and `fw.h` at the G7 implementation and prototype. Removing only that
-  variant’s changes produced a **+50/−50** adaptation that passed the
-  apply check. In an isolated copy of `HEAD`, all five changed C files
-  and the RTL8852A, RTL8922A, and RTL8922D chip objects compiled,
-  including the changed debugfs code. [Verified
-  adaptation](/tmp/rtw89-review.ogRAmEDP/local.patch)
-- **6.3 Record:** Path-limited history and inspection of the live
-  allocation, teardown, and replacement paths found no equivalent local
-  fix. The local RTL8922D table also selects V1, whereas upstream
-  `31f222ebee23` changes that chip to G7. RTL8922D firmware
-  compatibility remains a distinct hardware uncertainty.
+**Step 3.1**
+Record: `git blame` on the macro is `b38f4ff0ceacd` (Lorenzo Bianconi,
+2025-02-28), a move into the header. The 16-descriptor fallback was
+introduced with the driver in `23020f049327` (2024-07-14), then at
+`drivers/net/ethernet/mediatek/airoha_eth.c`. That commit is an ancestor
+of HEAD.
 
-### Phase 7 — Subsystem
+**Step 3.2**
+Record: The mailing-list Fixes target `23020f049327` is in this tree
+(`merge-base --is-ancestor` exit 0). Its `RX_DSCP_NUM()` is the same
+expression this tree still has. No intermediate commit changes those
+depths. `e84b89f17a12` (“grow the small RX rings”) is not an ancestor of
+HEAD.
 
-- **7.1 Record:** **IMPORTANT, driver-specific.** This is the Realtek
-  rtw89 wireless driver. The demonstrated failure affects an RTL8922AE
-  system and can impair the whole machine.
-- **7.2 Record:** The latest 20 driver commits show active maintenance
-  across firmware handling, coexistence, USB, scanning, and chip
-  support. The relevant allocation and MLO history is identifiable
-  independently of that churn.
+**Step 3.3**
+Record: Recent airoha history in this tree is unrelated QoS, MIB, NPU
+and DMA fixes. Nothing else resizes these rings. On the list this was v3
+2/2. v1 was four patches, v2 was three. v3 dropped the stall-recovery
+patch because Lorenzo asked for it to be dropped once a larger ring
+stopped the stall. The sibling interrupt patch was later withdrawn by
+the author (see Phase 4). This macro change stands alone.
 
-### Phase 8 — Impact and risk
+**Step 3.4**
+Record: Vitaliy Sochnev is an external reporter, not the maintainer.
+Lorenzo Bianconi wrote the driver and acked the v2 of this exact diff,
+including the 16→32 change he had requested. Jakub Kicinski applied it.
 
-- **8.1 Record:** The affected population is rtw89 users with MLO-
-  capable hardware and firmware on a multi-link connection. RTL8922AE is
-  directly confirmed.
-- **8.2 Record:** The failure requires BA ownership to outlive a link
-  change and stale entries to reach the replacement path. The reporter
-  encountered it during routine Wi-Fi use, within minutes to roughly 40
-  minutes on that system. A population-wide failure rate is unknown.
-- **8.3 Record:** **CRITICAL on the reported system.** The attached log
-  verifies a kernel `BUG` and oops. The user observed loss of networking
-  and a hung reboot. There is no evidence here of privilege escalation
-  or persistent data corruption.
-- **8.4 Record:** **High benefit, moderate regression risk.** The fix
-  prevents a reproduced crash and corrects a demonstrable ownership
-  error. The residual risk lies in changing firmware-command dispatch
-  across chip families. The build and software tests cover command
-  construction and bookkeeping; physical firmware execution remains
-  unverified.
+**Step 3.5**
+Record: No new helper, type, or field. `RX_DSCP_NUM()` is consumed only
+as the `ndesc` argument of `airoha_qdma_init_rx_queue()`. The two RX-
+path commits the author later named as the tested base are already in
+this tree: `269389ba5398` (set `REG_RX_CPU_IDX` once in
+`airoha_qdma_fill_rx_queue()`) and `bbfb1983944f` (RX headroom). Both
+are ancestors of HEAD. Applies standalone.
 
-### Phase 9 — Synthesis
+## PHASE 4: MAILING LIST
 
-- **9.1 Record:** Evidence for backporting includes the crash stack,
-  independent maintainer reproduction, the exact faulty path in v7.3.6,
-  and successful tests of the adaptation. Evidence weighing against it
-  includes patch size, the G7 divergence, and the absence of a
-  documented post-fix hardware run. The RTL8922AE rationale stands on
-  its own.
-- **9.2 Record:** The six requested criteria yield the following
-  results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 4.1**
+Record: Thread starts at https://lore.kernel.org/netdev/20260830095717.3
+7218-1-sochnev.v.74@gmail.com/ . v3 cover: https://lore.kernel.org/netde
+v/cover.1788286284.git.sochnev.v.74@gmail.com/ . This patch: https://lor
+e.kernel.org/netdev/978fe95e4c5ddb05ceb7d8c4d00ea2d2203b79d0.1788286284.
+git.sochnev.v.74@gmail.com/ .
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Station ownership matches the RX
-BA lifetime. A focused software test verified that release after a
-designated-link change uses the original CAM index. |
-| Fixes a real user bug | PASS | Reporter’s crash log and Realtek’s
-independent reproduction. |
-| Important issue | PASS | Kernel `BUG`, connectivity loss, and hung
-reboot. |
-| Small and contained | FAIL | Contained within one driver, but both the
-upstream and adapted diffs exceed the documented 100-line limit **with
-context**. |
-| No new feature or userspace API | PASS | Corrects management of
-existing RX aggregation sessions using an existing firmware field. |
-| Can apply to this tree | PASS | The G7-adjusted diff applies and the
-affected code compiles against v7.3.6. |
+Revisions: v1 (30 Aug 2026, 4 patches, ring-4-only growth on net-next) →
+v2 (1 Sep, 3 patches, fallback raised to 32) → v3 (1 Sep, 2 patches,
+recovery removed). Applied version is v3 2/2, commit `e84b89f17a12` on
+net-next. Lorenzo’s v1 review asked whether 128 on ring 4 still
+reproduced the bug, and asked for the default to change from 16 to 32
+because that is the vendor SDK value. He acked v2 3/3. He asked to drop
+the recovery patch if the larger ring made the stall stop. Jakub
+questioned the companion interrupt patch, not this one.
 
-- **9.3 Record:** No device-ID, hardware-quirk, DT, build, or
-  documentation exception applies. This is a runtime crash fix.
-- **9.4 Record:** The observed failure and verified local ownership
-  defect outweigh the size concern. The applicable backport is the
-  adaptation for v7.3.6’s existing firmware handlers.
+**Step 4.2**
+Record: To: Lorenzo Bianconi, netdev. Cc: upstream@airoha.com, Andrew
+Lunn, David Miller, Eric Dumazet, Jakub Kicinski, Paolo Abeni, linux-
+mediatek, linux-arm-kernel, linux-kernel. The driver author reviewed and
+acked it.
 
-### Verification
+**Step 4.3**
+Record: No bugzilla or syzbot entry. The report is the author’s own
+hardware capture, then a follow-up on 6 Sep 2026, https://lore.kernel.or
+g/netdev/20260906063750.719445-1-sochnev.v.74@gmail.com/ , corrected in
+https://lore.kernel.org/netdev/20260906080249.944732-1-
+sochnev.v.74@gmail.com/ .
 
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Located the upstream object with a path-limited subject search.
-`git show` verified the author, subject, body, and complete trailers. |
-| 2 | Read the full diff and checked `--numstat`, whitespace, list
-operations, firmware fields, callback signatures, initialization,
-debugfs, and recovery. |
-| 3 | Blamed relevant lines in all seven files. Read the allocation,
-MLO, link-switch, and G7 commits. Used `git merge-base --is-ancestor` to
-check their release boundaries and local presence. Checked recent file
-history, author history, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig` in exact-match, revision, recipient, and mbox modes.
-Read the submission, maintainer reply, three-message bug thread,
-attached crash log, and Bugzilla comments. Direct web retrieval failed
-for some URLs; b4 and the Bugzilla REST endpoint supplied the records.
-The direct stable-list search remains inconclusive. |
-| 5 | Semcode was unavailable. Searched driver and mac80211 sources for
-callers, callees, chip-operation assignments, lock assertions,
-station/link lifetimes, and sibling state. Matched the source call chain
-to the crash attachment. |
-| 6 | Confirmed the tag, Makefile version, and absence of driver
-worktree changes. Checked the original and adapted diffs separately.
-Built eight objects and verified the debugfs iterator was present in
-`debug.o`. |
-| 7 | Checked the rtw89 maintainer entry, chip tables, MLO capability
-gates, and 20 most recent subsystem commits. |
-| 8 | Ran the adapted allocator, release helper, chip wrapper, and V1
-encoder in a userspace harness with mocked firmware transport. It
-checked MLD and single-link operation, one command per operation, the
-`MLD_EN` bit, same-index release after a designated-link change, full-
-table replacement, and bitmap cleanup. The final harness passed with
-`-Werror` and again with AddressSanitizer and UBSan. An initial harness
-build needed the tools atomic header. [Test
-source](/tmp/rtw89-review.ogRAmEDP/v1_test.c) |
-| 9 | Compared the evidence with the local stable rules and counted diff
-lines with context. **Unverified:** physical post-fix behavior, RTL8922D
-firmware acceptance, exact first failing kernel by bisection, and any
-independent stable-list discussion. |
+That follow-up is the severity evidence. On a Nokia XG-040G-MF (AN7583,
+512 MiB), ring 4 at 16 descriptors, UDP to VIP source port 67: the
+descriptor block is 512 bytes and the rest of the coherent page filled
+with a 32-byte pattern (`sizeof(struct airoha_qdma_desc)` is 32: eight
+`__le32`s). `REG_RX_RING_SIZE(4)` read `0x00020010` (threshold 2, size
+16), so the driver programmed the size it intended and hardware still
+wrote past it. Descriptor 16, which does not exist, had `DONE|DROP`,
+`addr == 0`, and the same msg words as the last real descriptor. Three
+panics at size 16 with an out-of-tree LRO patch, and two more with LRO
+forced off so `buf_size` was `PAGE_SIZE/2` and scatter-gather matched
+mainline: `__queue_work` from cpufreq, `sched_balance_rq`, corrupted
+stack end in the scheduler, and `nf_conntrack_hash_check_insert`. One
+panic was ordinary DHCP after a network restart, with no synthetic load.
+At 32 and at 128 the bytes past the ring stayed zero across ~270k
+frames, and there was no panic. The shipped 128/32 configuration then
+completed 1623 PPPoE dial-ups. The author wrote that this “may be worth
+stable” and that 32 behaves as a hardware minimum.
+
+He also withdrew patch 1/2: instrumented runs saw zero `NO_CPU_DSCP`
+events, `q->queued` never hit zero, and images with and without that
+patch failed the same way. Patchwork shows 1/2 with no matching commit
+and 2/2 as `e84b89f17a12`.
+
+**Step 4.4**
+Record: The only patch from the series that landed is this one. The
+recovery patch was dropped at the maintainer’s request. The interrupt
+patch was withdrawn because it does not address the failure. No
+prerequisite commit has to be backported with this macro change.
+
+**Step 4.5**
+Record: The stable discussion is the author’s 6 Sep note on the same
+thread, asking that the DMA-past-the-ring behavior be treated as stable
+material. No stable-list rejection showed up in that thread.
+
+## PHASE 5: CODE SEMANTIC ANALYSIS
+
+**Step 5.1**
+Record: No function body changes. The macro feeds
+`airoha_qdma_init_rx()` → `airoha_qdma_init_rx_queue()`. The stuck
+consumer is `airoha_qdma_rx_process()`, called from
+`airoha_qdma_rx_napi_poll()`.
+
+**Step 5.2**
+Record: `airoha_qdma_init_rx()` runs from `airoha_qdma_init()` during
+`airoha_hw_init()`, for every RX ring whose bit is set in
+`RX_DONE_INT_MASK`. That mask is both low and high done masks, so all 32
+rings are allocated. `airoha_hw_init()` is the probe path for
+`airoha,en7581-eth` and `airoha,an7583-eth`.
+`airoha_qdma_rx_napi_poll()` is NAPI, scheduled from
+`airoha_irq_handler()` on `RX_DONE`. Reachable for every packet on those
+rings, including VIP control traffic from the moment the port is up.
+
+**Step 5.3**
+Record: Init programs `REG_RX_RING_BASE`, `REG_RX_RING_SIZE` (`ndesc` in
+`GENMASK(15, 0)`), threshold, and `RX_DMA_IDX`, then fills the ring.
+Fill posts `ndesc - 1` buffers and writes `REG_RX_CPU_IDX` once. Process
+stops at the first descriptor without `QDMA_DESC_DONE_MASK`, advances
+`q->tail` modulo `ndesc`, and refills. The IRQ handler keeps only
+`RX_DONE_LOW_INT_MASK` / `RX_DONE_HIGH_INT_MASK` and schedules NAPI from
+those bits. `NO_CPU_DSCP` is enabled in `INT_RX1_MASK`/`INT_RX2_MASK`
+and then cleared in the status write without scheduling NAPI. The author
+later measured that this bit is not what kills the ring.
+
+**Step 5.4**
+Record: Call chain is probe → `airoha_hw_init` → `airoha_fe_init` (VIP
+patterns and `CDM_VIP_QSEL = 4` for CDM1 and CDM2) →
+`airoha_qdma_init_rx(RX_DSCP_NUM(i))`, then traffic → IRQ → NAPI →
+`airoha_qdma_rx_process`. Userspace does not call this directly.
+Bringing up the WAN and receiving PPPoE, DHCP, or any other VIP frame
+does. That is the normal path on these SoCs.
+
+**Step 5.5**
+Record: Rings 2, 11 and 15 are already 128. Ring 0 is already 1024. The
+bug is the rings left at 16, especially ring 4, which is where the VIP
+classifier concentrates the burst. `REG_RX_DSCP_NUM` in `airoha_npu.c`
+is an NPU WLAN register name, not this macro.
+
+## PHASE 6: THIS TREE
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6`. Makefile is `VERSION = 7`,
+`PATCHLEVEL = 3`, `SUBLEVEL = 6`. `RX_DSCP_NUM()` at
+`drivers/net/ethernet/airoha/airoha_eth.h:42-46` is still the pre-patch
+expression: 128 for 2/11/15, 1024 for 0, 16 otherwise. Ring 4 is 16. VIP
+setup and both `CDM_VIP_QSEL` writes to 4 are in `airoha_fe_init()`. The
+bug has been in the driver since it was added in 2024, and this tree
+still has it.
+
+**Step 6.2**
+Record: The macro text matches the patch context line for line. Expected
+to apply cleanly. `buf_size` is `PAGE_SIZE / 2`, which is the buffer
+size the memory math and the LRO-off retest used.
+
+**Step 6.3**
+Record: `git log --grep` on this directory found no other “grow the
+small RX rings” commit, and no `NO_CPU_DSCP` handling in the `.c` files.
+Nothing in this tree already fixes the depth.
+
+## PHASE 7: SUBSYSTEM
+
+**Step 7.1**
+Record: [drivers/net/ethernet/airoha] [IMPORTANT]. It is the built-in
+Ethernet on EN7581 and AN7583, used as the WAN/LAN device on CPE such as
+the Nokia XG-040G-MF. Not core networking, and not a leaf staging
+driver.
+
+**Step 7.2**
+Record: The file is actively fixed (QoS, DMA, stats, NPU) through this
+tree. The ring-depth macro itself has not changed since the header move.
+The bad default is original driver behavior, not a recent regression.
+
+## PHASE 8: IMPACT AND RISK
+
+**Step 8.1**
+Record: Driver-specific, both supported SoCs. `airoha_fe_init()` and
+`RX_DSCP_NUM()` are shared. There is no DT property that picks a
+different ring 4. Anyone using this driver for PPPoE or DHCP on the VIP
+ring is in the affected set. CONFIG is the airoha Ethernet driver.
+
+**Step 8.2**
+Record: The trigger is ordinary receive traffic on a ring whose
+programmed depth is 16. The author’s load was ~900 pps of VIP-classified
+UDP, and also a plain DHCP exchange after a network restart. PPPoE dial-
+up is enough to wedge ring 4 because several control protocols land on
+it in one burst. A local user is not required. The WAN peer, or the
+device’s own DHCP client, is enough. Timing matters only in the sense
+that a burst has to arrive. The DMA-past-end behavior was repeatable.
+
+**Step 8.3**
+Record: Two failures. The consumer stalls and PPPoE never completes, so
+the WAN stays down. Separately, hardware stores descriptor records past
+the 16-entry block. When those stores leave the coherent page they
+corrupt unrelated kernel memory. Observed panics were in the scheduler,
+cpufreq work, and conntrack, which fits a wild DMA write. Severity:
+CRITICAL. The panic runs were on 6.18.44 plus this driver’s RX path (the
+two commits named above are in 7.3.6), with LRO forced off so the ring
+programming matched mainline. They were not run on this exact 7.3.6
+checkout. The ring allocation and `REG_RX_RING_SIZE` programming those
+runs depended on are the code in this tree.
+
+**Step 8.4**
+Record: Benefit is high: it stops a hardware DMA overrun and a permanent
+loss of the protocols these gateways use for WAN. Risk is low: two
+lines, sizes the vendor SDK and the maintainer already use, no new API,
+memory cost is the 2.1 MiB the commit states and the arithmetic matches
+this tree (`27` rings × 16, plus ring 4’s extra 112, times 2 QDMAs).
+Ratio favors backporting.
+
+## PHASE 9: SYNTHESIS
+
+**Step 9.1**
+
+For:
+- Real, reproduced failure on hardware this tree supports. PPPoE does
+  not complete. At depth 16 the same ring lets QDMA write past the
+  descriptor allocation, and that has panicked the kernel.
+- The 16-deep default was introduced with the driver and is still what
+  7.3.6 programs.
+- Lorenzo asked for 32, then acked the patch. Jakub applied it. The
+  author later asked that it be considered for stable because of the DMA
+  overrun.
+- The companion patches are not required. Recovery was dropped on
+  purpose. The interrupt patch was withdrawn after measurement showed it
+  was not the failure.
+- The diff matches this file and uses only depths and register fields
+  this driver already uses.
+
+Against:
+- About 2.1 MiB more RX buffer memory at probe, on boards that are often
+  512 MiB. That is the vendor configuration, and probe already allocates
+  the 1024-deep ring 0.
+- The panic log itself is from a 6.18.44 OpenWrt tree with this RX path
+  backported, not from a boot of 7.3.6. The programming it depends on is
+  present here.
+- The commit message still mentions the withdrawn NO_CPU_DSCP patch and
+  lists SIP, which `airoha_fe_vip_setup()` in this tree does not
+  install. The PPPoE, BOOTP/DHCP, ISAKMP, DHCPv6 and LLDP patterns it
+  does install are enough for the reported failure.
+
+Unresolved:
+- Airoha never answered, on this thread, whether 32 is a documented
+  hardware minimum. The before/after dumps are the evidence that 16
+  overruns and 32 does not.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Maintainer-requested constant
+   change, acked, and compared at 16 vs 32 vs 128 on the hardware.
+2. Fixes a real bug that affects users? PASS. WAN PPPoE stuck, and DMA
+   writes past the ring.
+3. Important issue? PASS. Kernel memory corruption and a dead control
+   ring. Severity CRITICAL.
+4. Small and contained? PASS. One macro, two lines.
+5. No new features or APIs? PASS. Existing rings, existing init path,
+   larger depths.
+6. Can apply to this tree? PASS. The macro in 7.3.6 is the pre-image of
+   the diff.
+
+**Step 9.3**
+Record: Not a device-ID, quirk-table, DT, build, or documentation
+exception. It qualifies as a normal bug fix: a too-small DMA ring that
+the hardware overruns.
+
+**Step 9.4**
+This tree still sizes most airoha RX rings, including the shared VIP
+ring, to 16 descriptors. That depth is what the QDMA walks past, which
+stalls PPPoE and can corrupt memory outside the ring. The fix is the
+vendor depth the maintainer asked for, it is already how the other burst
+rings are sized, and it does not depend on the patches that were
+dropped. It should be backported to 7.3.6.
+
+Verification:
+- [Phase 1] Parsed the stored commit `e84b89f17a12`: Acked-by Lorenzo
+  Bianconi, SOB Vitaliy Sochnev and Jakub Kicinski, Link msgid above. No
+  Fixes: line in the object. The v3 mbox does contain `Fixes:
+  23020f049327`.
+- [Phase 1] Commit body describes the ring-4 stall on Nokia XG-040G-MF
+  with `REG_RX_DMA_IDX` `0x2c→0x52`, `REG_RX_CPU_IDX` stuck at 15,
+  `q->tail` 0.
+- [Phase 2] Diff is `RX_DSCP_NUM()` only: add `(_n) == 4 ? 128` and
+  change the fallback from 16 to 32.
+- [Phase 2] `airoha_qdma_init_rx()` passes `RX_DSCP_NUM(i)` into
+  `airoha_qdma_init_rx_queue()`, which writes `REG_RX_RING_SIZE`.
+  `RX_RING_SIZE_MASK` is `GENMASK(15, 0)`. Threshold uses `clamp(ndesc
+  >> 3, 1, 32)`. `page_pool` `pool_size` is 256. `buf_size` is
+  `PAGE_SIZE / 2`.
+- [Phase 2] `struct airoha_qdma_desc` is eight `__le32` fields, 32
+  bytes. 16 descriptors are 512 bytes, matching the follow-up dump.
+- [Phase 3] `git blame -L 40,55
+  drivers/net/ethernet/airoha/airoha_eth.h`: macro last touched by
+  `b38f4ff0ceacd` when it was moved. Original definition in
+  `23020f049327` is the same 16-deep fallback.
+- [Phase 3] `git merge-base --is-ancestor 23020f0493270 HEAD` exit 0.
+  `git merge-base --is-ancestor e84b89f17a12 HEAD` exit 1.
+- [Phase 3] `269389ba5398` and `bbfb1983944f` are ancestors of HEAD.
+- [Phase 4] Fetched the v3 mbox and the v1 thread (`t.mbox.gz`, 23
+  messages). Lorenzo requested 16→32 and acked v2. v3 dropped recovery.
+  Patchwork applied only 2/2 as `e84b89f17a12`.
+- [Phase 4] Follow-up mails `20260906063750` and `20260906080249`: size
+  16 fills memory past the ring and panics; size 32 and 128 do not; LRO-
+  off retest still overruns; author withdrew 1/2 and pointed at this
+  commit for stable.
+- [Phase 5] `airoha_irq_handler()` schedules NAPI only from `RX_DONE_*`
+  masks. `airoha_fe_vip_setup()` programs PPP
+  discovery/LCP/IPCP/CHAP/PAP/IPv6CP, BOOTP, ISAKMP, DHCPv6, LLDP.
+  `airoha_fe_init()` sets `CDM_VIP_QSEL` to 4 on CDM1 and CDM2. Both
+  `en7581` and `an7583` use `airoha_hw_init()`.
+- [Phase 5] `RX_DSCP_NUM(` appears as a call only at `airoha_eth.c:908`.
+  The NPU `REG_RX_DSCP_NUM` is a different register macro.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `7.3.6`. Local
+  macro is still the 16-deep fallback. No prior fix in `git log --grep`
+  for this directory.
+- [Phase 8] Failure mode from the list: DMA past a 16-entry ring, plus a
+  wedged VIP ring so PPPoE never completes. Panic reproduction was on
+  6.18.44 with this RX path, not on a 7.3.6 boot.
+- UNVERIFIED: Airoha did not confirm on the thread that 32 is a
+  documented QDMA minimum. The 16-vs-32 memory dumps are the evidence
+  used here.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/core.c     |  9 ++-
- drivers/net/wireless/realtek/rtw89/core.h     | 11 ++--
- drivers/net/wireless/realtek/rtw89/debug.c    |  7 ++-
- drivers/net/wireless/realtek/rtw89/fw.c       | 61 +++++++++++++------
- drivers/net/wireless/realtek/rtw89/fw.h       | 26 ++------
- drivers/net/wireless/realtek/rtw89/mac80211.c |  2 +
- drivers/net/wireless/realtek/rtw89/ser.c      |  4 +-
- 7 files changed, 64 insertions(+), 56 deletions(-)
+ drivers/net/ethernet/airoha/airoha_eth.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/core.c b/drivers/net/wireless/realtek/rtw89/core.c
-index 4ec628920228a..235a5a95afb4e 100644
---- a/drivers/net/wireless/realtek/rtw89/core.c
-+++ b/drivers/net/wireless/realtek/rtw89/core.c
-@@ -5587,7 +5587,7 @@ void rtw89_core_release_all_bits_map(unsigned long *addr, unsigned int nbits)
- }
+diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/ethernet/airoha/airoha_eth.h
+index 338fde03a149f..35f1ca66d2e4b 100644
+--- a/drivers/net/ethernet/airoha/airoha_eth.h
++++ b/drivers/net/ethernet/airoha/airoha_eth.h
+@@ -41,9 +41,10 @@
+ #define TX_DSCP_NUM			1024
+ #define RX_DSCP_NUM(_n)			\
+ 	((_n) ==  2 ? 128 :		\
++	 (_n) ==  4 ? 128 :		\
+ 	 (_n) == 11 ? 128 :		\
+ 	 (_n) == 15 ? 128 :		\
+-	 (_n) ==  0 ? 1024 : 16)
++	 (_n) ==  0 ? 1024 : 32)
  
- int rtw89_core_acquire_sta_ba_entry(struct rtw89_dev *rtwdev,
--				    struct rtw89_sta_link *rtwsta_link, u8 tid,
-+				    struct rtw89_sta *rtwsta, u8 tid,
- 				    u8 *cam_idx)
- {
- 	const struct rtw89_chip_info *chip = rtwdev->chip;
-@@ -5625,7 +5625,7 @@ int rtw89_core_acquire_sta_ba_entry(struct rtw89_dev *rtwdev,
- 	}
- 
- 	entry->tid = tid;
--	list_add_tail(&entry->list, &rtwsta_link->ba_cam_list);
-+	list_add_tail(&entry->list, &rtwsta->ba_cam_list);
- 
- 	*cam_idx = idx;
- 
-@@ -5633,7 +5633,7 @@ int rtw89_core_acquire_sta_ba_entry(struct rtw89_dev *rtwdev,
- }
- 
- int rtw89_core_release_sta_ba_entry(struct rtw89_dev *rtwdev,
--				    struct rtw89_sta_link *rtwsta_link, u8 tid,
-+				    struct rtw89_sta *rtwsta, u8 tid,
- 				    u8 *cam_idx)
- {
- 	struct rtw89_cam_info *cam_info = &rtwdev->cam_info;
-@@ -5642,7 +5642,7 @@ int rtw89_core_release_sta_ba_entry(struct rtw89_dev *rtwdev,
- 
- 	lockdep_assert_wiphy(rtwdev->hw->wiphy);
- 
--	list_for_each_entry_safe(entry, tmp, &rtwsta_link->ba_cam_list, list) {
-+	list_for_each_entry_safe(entry, tmp, &rtwsta->ba_cam_list, list) {
- 		if (entry->tid != tid)
- 			continue;
- 
-@@ -5732,7 +5732,6 @@ int rtw89_core_sta_link_add(struct rtw89_dev *rtwdev,
- 	int ret;
- 
- 	rtwsta_link->prev_rssi = 0;
--	INIT_LIST_HEAD(&rtwsta_link->ba_cam_list);
- 	ewma_rssi_init(&rtwsta_link->avg_rssi);
- 	ewma_snr_init(&rtwsta_link->avg_snr);
- 	ewma_evm_init(&rtwsta_link->evm_1ss);
-diff --git a/drivers/net/wireless/realtek/rtw89/core.h b/drivers/net/wireless/realtek/rtw89/core.h
-index 0670639caaa24..b6e699f735eb5 100644
---- a/drivers/net/wireless/realtek/rtw89/core.h
-+++ b/drivers/net/wireless/realtek/rtw89/core.h
-@@ -4635,7 +4635,6 @@ struct rtw89_sta_link {
- 	__le32 htc_template;
- 	struct rtw89_addr_cam_entry addr_cam; /* AP mode or TDLS peer only */
- 	struct rtw89_bssid_cam_entry bssid_cam; /* TDLS peer only */
--	struct list_head ba_cam_list;
- 
- 	bool use_cfg_mask;
- 	struct cfg80211_bitrate_mask mask;
-@@ -4986,9 +4985,7 @@ struct rtw89_chip_ops {
- 				    struct rtw89_sta_link *rtwsta_link);
- 	int (*h2c_update_beacon)(struct rtw89_dev *rtwdev,
- 				 struct rtw89_vif_link *rtwvif_link);
--	int (*h2c_ba_cam)(struct rtw89_dev *rtwdev,
--			  struct rtw89_vif_link *rtwvif_link,
--			  struct rtw89_sta_link *rtwsta_link,
-+	int (*h2c_ba_cam)(struct rtw89_dev *rtwdev, struct rtw89_sta *rtwsta,
- 			  bool valid, struct ieee80211_ampdu_params *params);
- 	int (*h2c_wow_cam_update)(struct rtw89_dev *rtwdev,
- 				  struct rtw89_wow_cam_info *cam_info);
-@@ -7772,6 +7769,8 @@ struct rtw89_sta {
- 	struct rtw89_tid_stats tid_rx_stats[IEEE80211_NUM_TIDS];
- 	DECLARE_BITMAP(ampdu_map, IEEE80211_NUM_TIDS);
- 
-+	struct list_head ba_cam_list;
-+
- 	DECLARE_BITMAP(pairwise_sec_cam_map, RTW89_MAX_SEC_CAM_NUM);
- 
- 	struct list_head dlink_pool;
-@@ -9333,10 +9332,10 @@ u8 rtw89_core_acquire_bit_map(unsigned long *addr, unsigned long size);
- void rtw89_core_release_bit_map(unsigned long *addr, u8 bit);
- void rtw89_core_release_all_bits_map(unsigned long *addr, unsigned int nbits);
- int rtw89_core_acquire_sta_ba_entry(struct rtw89_dev *rtwdev,
--				    struct rtw89_sta_link *rtwsta_link, u8 tid,
-+				    struct rtw89_sta *rtwsta, u8 tid,
- 				    u8 *cam_idx);
- int rtw89_core_release_sta_ba_entry(struct rtw89_dev *rtwdev,
--				    struct rtw89_sta_link *rtwsta_link, u8 tid,
-+				    struct rtw89_sta *rtwsta, u8 tid,
- 				    u8 *cam_idx);
- void rtw89_core_free_sta_pending_ba(struct rtw89_dev *rtwdev,
- 				    struct ieee80211_sta *sta);
-diff --git a/drivers/net/wireless/realtek/rtw89/debug.c b/drivers/net/wireless/realtek/rtw89/debug.c
-index 7e640c7166e4d..82c226b133a30 100644
---- a/drivers/net/wireless/realtek/rtw89/debug.c
-+++ b/drivers/net/wireless/realtek/rtw89/debug.c
-@@ -4642,13 +4642,13 @@ void rtw89_vif_ids_get_iter(void *data, u8 *mac, struct ieee80211_vif *vif)
- 
- static int rtw89_dump_ba_cam(struct rtw89_dev *rtwdev,
- 			     char *buf, size_t bufsz,
--			     struct rtw89_sta_link *rtwsta_link)
-+			     struct rtw89_sta *rtwsta)
- {
- 	struct rtw89_ba_cam_entry *entry;
- 	char *p = buf, *end = buf + bufsz;
- 	bool first = true;
- 
--	list_for_each_entry(entry, &rtwsta_link->ba_cam_list, list) {
-+	list_for_each_entry(entry, &rtwsta->ba_cam_list, list) {
- 		if (first) {
- 			p += scnprintf(p, end - p, "\tba_cam ");
- 			first = false;
-@@ -4683,7 +4683,6 @@ static int rtw89_sta_link_ids_get(struct rtw89_dev *rtwdev,
- 	p += scnprintf(p, end - p, "\tlink_id=%u%s\n", rtwsta_link->link_id,
- 		       designated ? " (*)" : "");
- 	p += rtw89_dump_addr_cam(rtwdev, p, end - p, &rtwsta_link->addr_cam);
--	p += rtw89_dump_ba_cam(rtwdev, p, end - p, rtwsta_link);
- 
- 	return p - buf;
- }
-@@ -4705,6 +4704,8 @@ static void rtw89_sta_ids_get_iter(void *data, struct ieee80211_sta *sta)
- 
- 	p += scnprintf(p, end - p, "STA %pM %s\n", sta->addr,
- 		       sta->tdls ? "(TDLS)" : "");
-+	p += rtw89_dump_ba_cam(rtwdev, p, end - p, rtwsta);
-+
- 	rtw89_sta_for_each_link(rtwsta, rtwsta_link, link_id)
- 		p += rtw89_sta_link_ids_get(rtwdev, p, end - p, rtwsta_link,
- 					    rtwsta_link == designated_link);
-diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
-index 2a312bd35ffcb..41d43746c61d5 100644
---- a/drivers/net/wireless/realtek/rtw89/fw.c
-+++ b/drivers/net/wireless/realtek/rtw89/fw.c
-@@ -2603,23 +2603,28 @@ int rtw89_fw_h2c_default_dmac_tbl_v3(struct rtw89_dev *rtwdev,
- }
- EXPORT_SYMBOL(rtw89_fw_h2c_default_dmac_tbl_v3);
- 
--int rtw89_fw_h2c_ba_cam(struct rtw89_dev *rtwdev,
--			struct rtw89_vif_link *rtwvif_link,
--			struct rtw89_sta_link *rtwsta_link,
-+int rtw89_fw_h2c_ba_cam(struct rtw89_dev *rtwdev, struct rtw89_sta *rtwsta,
- 			bool valid, struct ieee80211_ampdu_params *params)
- {
- 	const struct rtw89_chip_info *chip = rtwdev->chip;
-+	struct rtw89_vif_link *rtwvif_link;
-+	struct rtw89_sta_link *rtwsta_link;
- 	struct rtw89_h2c_ba_cam *h2c;
--	u8 macid = rtwsta_link->mac_id;
- 	u32 len = sizeof(*h2c);
- 	struct sk_buff *skb;
- 	u8 entry_idx;
-+	u8 macid;
- 	int ret;
- 
-+	rtwsta_link = rtw89_get_designated_link(rtwsta);
-+	rtwvif_link = rtwsta_link->rtwvif_link;
-+
-+	macid = rtwsta_link->mac_id;
-+
- 	ret = valid ?
--	      rtw89_core_acquire_sta_ba_entry(rtwdev, rtwsta_link, params->tid,
-+	      rtw89_core_acquire_sta_ba_entry(rtwdev, rtwsta, params->tid,
- 					      &entry_idx) :
--	      rtw89_core_release_sta_ba_entry(rtwdev, rtwsta_link, params->tid,
-+	      rtw89_core_release_sta_ba_entry(rtwdev, rtwsta, params->tid,
- 					      &entry_idx);
- 	if (ret) {
- 		/* it still works even if we don't have static BA CAM, because
-@@ -2738,24 +2743,33 @@ void rtw89_fw_h2c_init_dynamic_ba_cam_v0_ext(struct rtw89_dev *rtwdev)
- 	}
- }
- 
--int rtw89_fw_h2c_ba_cam_v1(struct rtw89_dev *rtwdev,
--			   struct rtw89_vif_link *rtwvif_link,
--			   struct rtw89_sta_link *rtwsta_link,
-+int rtw89_fw_h2c_ba_cam_v1(struct rtw89_dev *rtwdev, struct rtw89_sta *rtwsta,
- 			   bool valid, struct ieee80211_ampdu_params *params)
- {
- 	const struct rtw89_chip_info *chip = rtwdev->chip;
-+	struct rtw89_vif_link *rtwvif_link;
-+	struct rtw89_sta_link *rtwsta_link;
- 	struct rtw89_h2c_ba_cam_v1 *h2c;
--	u8 macid = rtwsta_link->mac_id;
-+	struct ieee80211_vif *vif;
- 	u32 len = sizeof(*h2c);
- 	struct sk_buff *skb;
- 	u8 entry_idx;
- 	u8 bmap_size;
-+	bool is_mld;
-+	u8 macid;
- 	int ret;
- 
-+	rtwsta_link = rtw89_get_designated_link(rtwsta);
-+	rtwvif_link = rtwsta_link->rtwvif_link;
-+	vif = rtwvif_link_to_vif(rtwvif_link);
-+
-+	macid = rtwsta_link->mac_id;
-+	is_mld = ieee80211_vif_is_mld(vif);
-+
- 	ret = valid ?
--	      rtw89_core_acquire_sta_ba_entry(rtwdev, rtwsta_link, params->tid,
-+	      rtw89_core_acquire_sta_ba_entry(rtwdev, rtwsta, params->tid,
- 					      &entry_idx) :
--	      rtw89_core_release_sta_ba_entry(rtwdev, rtwsta_link, params->tid,
-+	      rtw89_core_release_sta_ba_entry(rtwdev, rtwsta, params->tid,
- 					      &entry_idx);
- 	if (ret) {
- 		/* it still works even if we don't have static BA CAM, because
-@@ -2794,6 +2808,7 @@ int rtw89_fw_h2c_ba_cam_v1(struct rtw89_dev *rtwdev,
- 	entry_idx += chip->bacam_dynamic_num; /* std entry right after dynamic ones */
- 	h2c->w1 = le32_encode_bits(entry_idx, RTW89_H2C_BA_CAM_V1_W1_ENTRY_IDX_MASK) |
- 		  le32_encode_bits(1, RTW89_H2C_BA_CAM_V1_W1_STD_ENTRY_EN) |
-+		  le32_encode_bits(is_mld, RTW89_H2C_BA_CAM_V1_W1_MLD_EN) |
- 		  le32_encode_bits(!!rtwvif_link->mac_idx,
- 				   RTW89_H2C_BA_CAM_V1_W1_BAND_SEL);
- 
-@@ -2817,24 +2832,33 @@ int rtw89_fw_h2c_ba_cam_v1(struct rtw89_dev *rtwdev,
- }
- EXPORT_SYMBOL(rtw89_fw_h2c_ba_cam_v1);
- 
--int rtw89_fw_h2c_ba_cam_g7(struct rtw89_dev *rtwdev,
--			   struct rtw89_vif_link *rtwvif_link,
--			   struct rtw89_sta_link *rtwsta_link,
-+int rtw89_fw_h2c_ba_cam_g7(struct rtw89_dev *rtwdev, struct rtw89_sta *rtwsta,
- 			   bool valid, struct ieee80211_ampdu_params *params)
- {
- 	const struct rtw89_chip_info *chip = rtwdev->chip;
-+	struct rtw89_vif_link *rtwvif_link;
-+	struct rtw89_sta_link *rtwsta_link;
- 	struct rtw89_h2c_ba_cam_g7 *h2c;
--	u16 macid = rtwsta_link->mac_id;
-+	struct ieee80211_vif *vif;
- 	u32 len = sizeof(*h2c);
- 	struct sk_buff *skb;
- 	u8 entry_idx;
- 	u8 bmap_size;
-+	bool is_mld;
-+	u16 macid;
- 	int ret;
- 
-+	rtwsta_link = rtw89_get_designated_link(rtwsta);
-+	rtwvif_link = rtwsta_link->rtwvif_link;
-+	vif = rtwvif_link_to_vif(rtwvif_link);
-+
-+	macid = rtwsta_link->mac_id;
-+	is_mld = ieee80211_vif_is_mld(vif);
-+
- 	ret = valid ?
--	      rtw89_core_acquire_sta_ba_entry(rtwdev, rtwsta_link, params->tid,
-+	      rtw89_core_acquire_sta_ba_entry(rtwdev, rtwsta, params->tid,
- 					      &entry_idx) :
--	      rtw89_core_release_sta_ba_entry(rtwdev, rtwsta_link, params->tid,
-+	      rtw89_core_release_sta_ba_entry(rtwdev, rtwsta, params->tid,
- 					      &entry_idx);
- 	if (ret) {
- 		/*
-@@ -2868,6 +2892,7 @@ int rtw89_fw_h2c_ba_cam_g7(struct rtw89_dev *rtwdev,
- 		  le32_encode_bits(1, RTW89_H2C_BA_CAM_G7_W0_INIT_REQ) |
- 		  le32_encode_bits(params->tid, RTW89_H2C_BA_CAM_G7_W0_TID_MASK) |
- 		  le32_encode_bits(1, RTW89_H2C_BA_CAM_G7_W0_STD_ENTRY_EN) |
-+		  le32_encode_bits(is_mld, RTW89_H2C_BA_CAM_G7_W0_MLD_EN) |
- 		  le32_encode_bits(!!rtwvif_link->mac_idx,
- 				   RTW89_H2C_BA_CAM_G7_W0_BAND_SEL) |
- 		  le32_encode_bits(bmap_size, RTW89_H2C_BA_CAM_G7_W0_BMAP_SIZE_MASK) |
-diff --git a/drivers/net/wireless/realtek/rtw89/fw.h b/drivers/net/wireless/realtek/rtw89/fw.h
-index db201b4273e63..d99cd5563b6f5 100644
---- a/drivers/net/wireless/realtek/rtw89/fw.h
-+++ b/drivers/net/wireless/realtek/rtw89/fw.h
-@@ -5566,17 +5566,11 @@ void rtw89_fw_release_general_pkt_list_vif(struct rtw89_dev *rtwdev,
- 					   struct rtw89_vif_link *rtwvif_link,
- 					   bool notify_fw);
- void rtw89_fw_release_general_pkt_list(struct rtw89_dev *rtwdev, bool notify_fw);
--int rtw89_fw_h2c_ba_cam(struct rtw89_dev *rtwdev,
--			struct rtw89_vif_link *rtwvif_link,
--			struct rtw89_sta_link *rtwsta_link,
-+int rtw89_fw_h2c_ba_cam(struct rtw89_dev *rtwdev, struct rtw89_sta *rtwsta,
- 			bool valid, struct ieee80211_ampdu_params *params);
--int rtw89_fw_h2c_ba_cam_v1(struct rtw89_dev *rtwdev,
--			   struct rtw89_vif_link *rtwvif_link,
--			   struct rtw89_sta_link *rtwsta_link,
-+int rtw89_fw_h2c_ba_cam_v1(struct rtw89_dev *rtwdev, struct rtw89_sta *rtwsta,
- 			   bool valid, struct ieee80211_ampdu_params *params);
--int rtw89_fw_h2c_ba_cam_g7(struct rtw89_dev *rtwdev,
--			   struct rtw89_vif_link *rtwvif_link,
--			   struct rtw89_sta_link *rtwsta_link,
-+int rtw89_fw_h2c_ba_cam_g7(struct rtw89_dev *rtwdev, struct rtw89_sta *rtwsta,
- 			   bool valid, struct ieee80211_ampdu_params *params);
- void rtw89_fw_h2c_init_dynamic_ba_cam_v0_ext(struct rtw89_dev *rtwdev);
- int rtw89_fw_h2c_init_ba_cam_users(struct rtw89_dev *rtwdev, u8 users,
-@@ -5817,20 +5811,8 @@ int rtw89_chip_h2c_ba_cam(struct rtw89_dev *rtwdev, struct rtw89_sta *rtwsta,
- 			  bool valid, struct ieee80211_ampdu_params *params)
- {
- 	const struct rtw89_chip_info *chip = rtwdev->chip;
--	struct rtw89_vif_link *rtwvif_link;
--	struct rtw89_sta_link *rtwsta_link;
--	unsigned int link_id;
--	int ret;
--
--	rtw89_sta_for_each_link(rtwsta, rtwsta_link, link_id) {
--		rtwvif_link = rtwsta_link->rtwvif_link;
--		ret = chip->ops->h2c_ba_cam(rtwdev, rtwvif_link, rtwsta_link,
--					    valid, params);
--		if (ret)
--			return ret;
--	}
- 
--	return 0;
-+	return chip->ops->h2c_ba_cam(rtwdev, rtwsta, valid, params);
- }
- 
- static inline
-diff --git a/drivers/net/wireless/realtek/rtw89/mac80211.c b/drivers/net/wireless/realtek/rtw89/mac80211.c
-index c1be69a3c1926..3b68e1c547d6e 100644
---- a/drivers/net/wireless/realtek/rtw89/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw89/mac80211.c
-@@ -519,6 +519,8 @@ static int __rtw89_ops_sta_add(struct rtw89_dev *rtwdev,
- 	INIT_LIST_HEAD(&rtwsta->dlink_pool);
- 
- 	skb_queue_head_init(&rtwsta->roc_queue);
-+
-+	INIT_LIST_HEAD(&rtwsta->ba_cam_list);
- 	bitmap_zero(rtwsta->pairwise_sec_cam_map, RTW89_MAX_SEC_CAM_NUM);
- 
- 	rtwsta_link = rtw89_sta_set_link(rtwsta, sta->deflink.link_id);
-diff --git a/drivers/net/wireless/realtek/rtw89/ser.c b/drivers/net/wireless/realtek/rtw89/ser.c
-index a507ce1fcd630..701440bd7be1f 100644
---- a/drivers/net/wireless/realtek/rtw89/ser.c
-+++ b/drivers/net/wireless/realtek/rtw89/ser.c
-@@ -327,6 +327,8 @@ static void ser_sta_deinit_cam_iter(void *data, struct ieee80211_sta *sta)
- 	if (rtwvif != target_rtwvif)
- 		return;
- 
-+	INIT_LIST_HEAD(&rtwsta->ba_cam_list);
-+
- 	rtw89_sta_for_each_link(rtwsta, rtwsta_link, link_id) {
- 		rtwvif_link = rtwsta_link->rtwvif_link;
- 
-@@ -334,8 +336,6 @@ static void ser_sta_deinit_cam_iter(void *data, struct ieee80211_sta *sta)
- 			rtw89_cam_deinit_addr_cam(rtwdev, &rtwsta_link->addr_cam);
- 		if (sta->tdls)
- 			rtw89_cam_deinit_bssid_cam(rtwdev, &rtwsta_link->bssid_cam);
--
--		INIT_LIST_HEAD(&rtwsta_link->ba_cam_list);
- 	}
- }
- 
+ #define PSE_RSV_PAGES			128
+ #define PSE_QUEUE_RSV_PAGES		64
 -- 
 2.53.0
 
