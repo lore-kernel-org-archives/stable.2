@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873373;
-	b=sJui7dUJ3XmKKRLUVeUJW3KY6yHFrAiK+YDaXyeHPJL84WbNNaLbTPS+/JTjvzfgN5ix
-	 34yZABKDkc/5Kr1FR9vdWREmIZZ/E0/5fx+5k+SHW8+q8skh6q5h/0xfX5Y+Bqj6u3dLG
-	 ixDnRuheis5cl34IyjQPslIBBYwl2h5GuQCI/OCDnmbVcsKfZ9VA3Jd7WlwH7LlikybVv
-	 3SRZ7Twf3nidvdRc0V6DCjajs3XB9FGDDMyumWe//Orj0qKQqPU3TtFvUauNP2mJLYrD3
-	 yBeaDVomu7YQcvCmuxFQdK9ylxCobQn/+fzk/iFC3CVyILZtt/1JSfSIcgwaZw6jr+g==
+	t=1797873379;
+	b=t0Dc/LwBkUiFC6Ic+CGpKmCGSI7Z3CffgiPFzzCfq4BQjxHImJGNRq0+WEO5x7OJCdrZ
+	 3TJYI5BM+m2FUsAmY310e+WzOXCbTan61wmWFLlZLpBjw6XRpLQS70RiKtYm3+miAQOsW
+	 z9ctkHrepmjTUlBRgRn+pBUHJXciwYY9bKZqmULS7DHF48698KM/K++hi6UhoqjVIkV7j
+	 onuT/fivs5aDbs4AyleSWMic7Oc3MRAp6+ckby90U8Qghq4xlTHTUis3qtafCa0B7RMD4
+	 o9r3YbkSfLU6H0aeMUWAnl+qJu9fVJzg9pnnIaTE7y13CNlDq0FQZ2Q7ztlwqXtJq9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873379;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
-	b=tGXehRCE0Q7L6W5XksaHqqEcSyELHZx5iMAvGDK6/N7oVupWXNPYlZTRNdMJHdqQRAgI
-	 uSebbGYzN+XkAGLnTlEimUBQSDGqB4GuQfu8owXTWGAg+em3jzJb8MBmG/L122Toj5Dgj
-	 rmvYStaSCmXaeepiETwP/+Fmj0NWsqB2rumISHD1wUWBJBwtEA9HFXj1ZAZsy+/TvHPWy
-	 ODwVAPUgcGwamAwrVNu92z5VakoQ8EffhXDeDf88Lo8BWn6Bg3IqY6YcAUnQBcBvCXv4Q
-	 tAhxjH5mTNkhZjwUv8EdPPh+rJ8tzVlaBSPBur/gDV9fitqmVwoItPQ67XZN2MKvVSg==
+	bh=SyN2kRUQvY1BxRJCvhzX+D8AOV80vf+dbc+7OMtDWLc=;
+	b=Ikm7wXp5CLiXCZ90+ohPgUp0dl3a0czI1H6UaX69LaO3wa+VsEMy/qAcWm3YXXW9zwJ2
+	 g7ALXzxf309cf0Cd9m55PkONOBNEHqPukUy/C9zJpmt17lI05Lhggei+kh9gWJ49HcjIl
+	 ACqpous6neo5NbNmt0MuhN0ZWDB31sp6K+6LZ+WPTU28PzvoOwA/ADriBLlUtqYUEO+7k
+	 osrgMP0PSCbkKONUaxoxw6oypyvpwiOx6hplbGP/eTho9OUEXV+UqW8EVKVkNpnsTxCc4
+	 dv0lvYOqwe9HFnRu152t13U5sXHt4Z3zKyd2yDpH7dgJycN8X7PwQUVJIzcBdbd3JGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDt6lle8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297C1606CB91;
-	Mon, 21 Dec 2026 17:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2955260777A5;
+	Mon, 21 Dec 2026 17:16:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06611F000D9;
-	Mon, 21 Dec 2026 17:16:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDt6lle8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0D2E1F000E4;
+	Mon, 21 Dec 2026 17:16:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873372;
-	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
+	s=k20260515; t=1797873378;
+	bh=SyN2kRUQvY1BxRJCvhzX+D8AOV80vf+dbc+7OMtDWLc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZD1ybroaCXIwMhGXjLZr+PI5Q1yuofSTyfTtxo1F6HkGzTKatar0u/h32/VYt3kS6
-	 dnvF7lRZuCmgmSpVwf1jXEBT8KhXvwLXnxaqNnSaMtmUd7ETMOU6+ar0tfM02rlpGE
-	 EisQy76gMkJWIz/Av2dmHeVgnHHZ7WjT3F2z4ffVeg+r/SYsDc+tLFrhpNxzKAcG5f
-	 8U9/JT1MWQq3wvwXCz6S79dwuX0ix3dZpnwMQdMOuVbxPqIJl5dVuqiTMa3hBvyhAm
-	 ZtLpNT1+YyhLooIzzPqi8gzQHMn0Moi6Pu0IYzdqvxZs9alK3GbgJA2v/RDZ3n6gGy
-	 zE4UVDUVDIcsQ==
+	b=ZDt6lle8toPqu3yT8sVJBdz3PES7a5TyEdJYixbciCd4XnhhEsGR4bRa3253FZ5sZ
+	 HLn7d8Sc1vNyqErdjsYodDciZXp4lc7iPd+WmpEOCxwfI77184RRbOp4IcBEPd2xlf
+	 RtzaNFU113K9F2/ORfrpeFx5oLQSi8qdV1bpr6CdKFYsuP5V6hFhJu+Oj3LE2p4gpd
+	 uGRzN8v0oIJ/T0kHm2kBpRtZFkjrOQ559h2u9hEZFBhIb6np5tw2iJcZ76L4NOO5Jh
+	 wszcdSfuPAeuazpg78W4EIN0Zx+cf+oYKsgiT/cwWsj9uY0xQ0OwpK1XtsdggTidM/
+	 N5Ecx1CTT754Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Logan Gunthorpe <logang@deltatee.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	dmaengine@vger.kernel.org,
+	vkoul@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] dmaengine: switchtec-dma: fix use-after-free of swdma_dev in remove()
-Date: Mon, 21 Dec 2026 11:50:11 -0500
-Message-ID: <20261221171316.1184659-96-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: compress: Set the draining state before the drain trigger
+Date: Mon, 21 Dec 2026 11:50:14 -0500
+Message-ID: <20261221171316.1184659-99-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,304 +72,384 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Logan Gunthorpe <logang@deltatee.com>
+From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
 
-[ Upstream commit 9f744689c49defa61238836829202d1473da2ea5 ]
+[ Upstream commit 84aede82dd4e628d863d5eb597f3b164f1c1f2d9 ]
 
-dma_async_device_unregister() can drop the last reference on dma_dev
-and free swdma_dev synchronously via switchtec_dma_release(), but
-switchtec_dma_remove() then uses swdma_dev->bar for iounmap().
+The state of the stream is set to SNDRV_PCM_STATE_DRAINING only after the
+drain trigger has been sent to the driver.
 
-Cache bar in a local variable before the unregister call.
+Drivers can not block in the trigger callback and the drain is completed
+asynchronously: snd_compr_drain_notify() can be called either from the
+trigger callback itself or from a different context as soon as the
+trigger returns. If that happens before the core updates the state then
+the notification is lost: the state is overwritten with DRAINING right
+after it and the wait for the drain to complete will not be woken up.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Logan Gunthorpe <logang@deltatee.com>
-Link: https://patch.msgid.link/20260902062153.31048-8-logang@deltatee.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Set the state before the trigger is issued and restore it if the trigger
+fails. The partial_drain flag is cleared on the error path as well as it
+would otherwise be left set for the next drain.
+
+Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Link: https://patch.msgid.link/20261007084955.1256-5-peter.ujfalusi@linux.intel.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9f744689c49de` to the checked-out Linux v7.3.6 tree.** When
-unregister drops the last DMA-device reference, the release callback
-frees `swdma_dev` before `switchtec_dma_remove()` reads its BAR pointer.
-Saving that pointer while the object is still alive fixes the invalid
-read and preserves the PCI cleanup order. The patch applies cleanly, the
-patched driver object builds, and a focused callback test passed. [Local
-removal path](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1368) ·
-[Local release callback](/home/sasha/linux-
-cve/drivers/dma/switchtec_dma.c:1228)
+Backport `84aede82dd4e` to the checked-out **Linux v7.3.6** tree. A
+driver can complete a drain before the ALSA core starts waiting. The
+core then overwrites the completed state with `DRAINING`, leaving the
+application waiting for a notification the driver already delivered. I
+verified an asynchronous completion path in this tree, applied the patch
+to a temporary copy, compiled the patched source, and tested both drain
+operations. [Local wait helper](/home/sasha/linux-
+cve/sound/core/compress_offload.c:931) · [Completion
+callback](/home/sasha/linux-cve/include/sound/compress_driver.h:241)
 
-### Phase 1 · Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `dmaengine: switchtec-dma`. Action `fix`.
-  The stated intent is to prevent a use-after-free during PCI driver
-  removal.
-- **1.2 Record:** The complete trailers, in order, are `Reported-by:
-  Sashiko <sashiko-bot@kernel.org>`, the report `Link`, `Reviewed-by:
-  Frank Li <Frank.Li@nxp.com>`, `Signed-off-by: Logan Gunthorpe
-  <logang@deltatee.com>`, the submission `Link`, and `Signed-off-by:
-  Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailer. [Report link](https://lore.kernel.
-  org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org) ·
-  [Submission link](https://patch.msgid.link/20260902062153.31048-8-
-  logang@deltatee.com)
-- **1.3 Record:** The message identifies both the last-reference release
-  and the subsequent read of `swdma_dev->bar` for `iounmap()`. It gives
-  no affected version, crash trace, or observed user symptom.
-- **1.4 Record:** The fix is explicit. Its significance is that
-  evaluating the argument to `iounmap()` already reads freed memory,
-  even if the old pointer value happens to survive.
+- **1.1 Record:** Subsystem `ALSA: compress`, action `Set`. The stated
+  intent is to enter `DRAINING` before asking the driver to drain.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Peter
+  Ujfalusi <peter.ujfalusi@linux.intel.com>`, `Link: https://patch.msgid
+  .link/20261007084955.1256-5-peter.ujfalusi@linux.intel.com`, and
+  `Signed-off-by: Mark Brown <broonie@kernel.org>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  `Cc` trailers. [Original submission](https://patch.msgid.link/20261007
+  084955.1256-5-peter.ujfalusi@linux.intel.com)
+- **1.3 Record:** The author describes two failures. Early completion
+  can leave a drain ioctl blocked. A rejected partial drain can leave
+  `partial_drain` set for the next operation. The message gives the
+  ordering that causes the hang, with no affected-version claim, crash
+  trace, or field report.
+- **1.4 Record:** The fix is explicit. Although the subject uses “Set,”
+  the body identifies the lost completion and the missing error
+  rollback.
 
-### Phase 2 · Diff
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, `drivers/dma/switchtec_dma.c`, two
-  insertions and one deletion. Both hunks modify
-  `switchtec_dma_remove()`.
-- **2.2 Record:** The first hunk saves `swdma_dev->bar` at function
-  entry. The second passes that saved value to `iounmap()` after
-  unregister. Both affect normal removal of a bound device.
-- **2.3 Record:** This is an object-lifetime bug. The DMA device is
-  embedded in `swdma_dev`. Its release callback frees that allocation.
-  The BAR mapping was obtained separately with `ioremap()`, and the
-  release callback does not unmap it. [Object layout](/home/sasha/linux-
-  cve/drivers/dma/switchtec_dma.c:173) · [Release and mapping
-  setup](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1228)
-- **2.4 Record:** The driver assigns the BAR field once. Capturing it
-  earlier preserves the mapping address and leaves channel shutdown, IRQ
-  cleanup, unmapping, region release, and PCI disable in their original
-  order. Regression risk is very low.
+- **2.1 Record:** One file, `sound/core/compress_offload.c`, changes by
+  **+23/−1** across five ordinary diff hunks. The three affected
+  functions are `snd_compress_wait_for_drain()`, `snd_compr_drain()`,
+  and `snd_compr_partial_drain()`.
+- **2.2 Record:** Hunk 1 removes the state write from the wait helper
+  and documents the caller’s responsibility. Hunks 2–3 save the prior
+  state in the full-drain handler, set `DRAINING` before the trigger,
+  and restore the saved state on error. Hunks 4–5 do the same for
+  partial drain and clear `partial_drain` on error. A rejected partial
+  drain preserves `next_track`, so it can be retried. [Full
+  drain](/home/sasha/linux-cve/sound/core/compress_offload.c:966) ·
+  [Partial drain](/home/sasha/linux-
+  cve/sound/core/compress_offload.c:1018)
+- **2.3 Record:** This is a completion-ordering bug. The notifier sets
+  `SETUP` for full drain or `RUNNING` for partial drain, then wakes the
+  queue. The old code can overwrite either result. The patched code
+  preserves it, so the wait predicate succeeds even if the wake happened
+  before the caller reached the wait. A stale `partial_drain` flag would
+  also make a later full-drain notification choose `RUNNING`.
+  [Notifier](/home/sasha/linux-cve/include/sound/compress_driver.h:241)
+  · [Wait predicate](/home/sasha/linux-
+  cve/sound/core/compress_offload.c:952)
+- **2.4 Record:** Regression risk is low. The driver sees the intended
+  in-progress state earlier. Both error paths restore the saved state,
+  and the patch adds no lock, allocation, interface, or change to the
+  wait predicate.
 
-### Phase 3 · Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` attributes both the unregister-then-read
-  sequence and `kfree(swdma_dev)` to Kelvin Cao’s `d9587042b50f6`, which
-  introduced the driver skeleton. Ancestry checks place it after v7.0
-  and in v7.1-rc1. **v7.1 was the first release with the bug.**
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  `d9587042b50f6` independently confirmed that it installed the release
-  callback and introduced the faulty ordering. That commit is an
-  ancestor of local `HEAD`.
-- **3.3 Record:** Local file history includes fixes for descriptor
-  double-free, channel-resource leakage, and registration-failure
-  cleanup (`8cba9a0fb1627`, `40c59812a3193`, `01b4ef445a756`). The
-  removal callback still reads the field after unregister.
-- **3.4 Record:** Logan Gunthorpe is a listed Switchtec DMA maintainer
-  alongside Kelvin Cao. His path-limited history includes the related
-  Switchtec fixes and DMA work on PLX and IOAT. [Switchtec
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:26432)
-- **3.5 Record:** The patch is independently applicable. For example,
-  the local `switchtec_dma_chans_release()` still returns `int`, while
-  an earlier series patch makes it `void`. The candidate does not use
-  that return value, and it applies and compiles without that change.
+- **3.1 Record:** Blame attributes the helper’s late state write to
+  `917f4b5cba78`. That version initially waited on a separate completion
+  flag. **`f44f2a5417b2` introduced the specific lost-completion hang**
+  by making both notification and waiting depend on `runtime->state`.
+  Both commits first appeared in v3.13. The separate stale-flag issue
+  dates to `f79a732a8325`, first present in v5.8. All three are
+  ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target. I inspected the
+  originating diffs and checked release-tag ancestry directly.
+- **3.3 Record:** Recent changes in the local file address task restart,
+  metadata, gapless buffer geometry, and failed parameter setup. The
+  three upstream commits immediately preceding the candidate address
+  module lifetime, open-file registration, and disconnect handling.
+  Their diffs do not supply any part of the drain fix.
+- **3.4 Record:** Peter Ujfalusi is a listed Intel ASoC and SOF
+  maintainer and a recurring contributor to the local compressed-audio
+  core. His local commits include `eadf0118ab29` on gapless buffer
+  geometry and `612109762a80` on failed parameter setup. Vinod Koul is
+  the listed compressed-audio maintainer. [Compressed
+  audio](/home/sasha/linux-cve/MAINTAINERS:25631) · [Intel
+  ASoC](/home/sasha/linux-cve/MAINTAINERS:12988) ·
+  [SOF](/home/sasha/linux-cve/MAINTAINERS:25691)
+- **3.5 Record:** The fix stands alone. Local handlers, state type,
+  flags, notifier, and wait queue provide everything it uses. Applying
+  and compiling patch 04 by itself confirmed that conclusion.
 
-### Phase 4 · Mailing-list evidence
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the patch ID to **v6 07/10**. The
-  archived submissions show this particular fix first appeared in v2.
-  Its three changed lines are identical in v2 through v6. Frank Li
-  reviewed v3. The v6 cover letter identifies two *other* patches
-  dropped after review. I found no objection to caching the BAR or later
-  revision of this fix. [Frank Li’s
-  review](https://lore.kernel.org/dmaengine/amfMSVyuqhV4KKgv@lizhi-
-  Precision-Tower-5810/) · [v6 cover letter](https://lore.kernel.org/dma
-  engine/20260902062153.31048-1-logang@deltatee.com/)
-- **4.2 Record:** `b4 dig -w` confirmed the recipients included Vinod
-  Koul, Frank Li, Kelvin Cao, and the DMAengine, PCI, and Linux kernel
-  lists. Local `MAINTAINERS` identifies Koul as the DMAengine maintainer
-  and Li as a reviewer. [DMAengine maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:7700)
-- **4.3 Record:** The original July 17 message was a Sashiko automated
-  code review. It rated the pre-existing teardown issue **High** and
-  identified the synchronous free and subsequent BAR access. It supplied
-  no sanitizer trace or hardware failure report. The affected-user count
-  is unknown. [Original report](https://lore.kernel.org/dmaengine/202607
-  17223431.625EE1F000E9@smtp.kernel.org)
-- **4.4 Record:** The ten-patch v6 series also addressed descriptor
-  handling, registration failures, and other drivers. The v6 reply to
-  this patch raised separate pre-existing concerns. None of the reviewed
-  messages identified a prerequisite for the BAR fix. [Series and review
-  discussion](https://lore-kernel.gnuweeb.org/linux-
-  pci/20260902062833.A931C1F000E9%40smtp.kernel.org/T/)
-- **4.5 Record:** Searching the stable archive for `swdma_dev` found no
-  candidate-specific technical objection or reviewer nomination in the
-  returned material.
+- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v5
+  04/28**. It found series revisions v1 through v5. This individual fix
+  was new in v5. During v4 review, Mark Brown identified the interval in
+  which the DSP could finish first. Ujfalusi agreed and proposed saving
+  and restoring the state on trigger failure. Brown subsequently
+  acknowledged applying the v5 series upstream. The retrieved v5 thread
+  contains no objection or stable nomination for patch 04. [Brown’s
+  review](https://lore.kernel.org/r/asTBaMNMC2UlWaKC@sirena.co.uk) ·
+  [Ujfalusi’s reply](https://lore.kernel.org/r/9724b0b1-80dc-4e73-a02c-
+  363354de0035@linux.intel.com) · [Maintainer response](https://lore.ker
+  nel.org/r/179137184235.2423942.7003058373537926327.b4-ty@b4)
+- **4.2 Record:** `b4 dig -w` confirmed recipients included Vinod Koul,
+  Jaroslav Kysela, Takashi Iwai, Liam Girdwood, Mark Brown, and `linux-
+  sound`. Brown’s review comment is directly documented. The recipient
+  list alone establishes no review endorsement from the others.
+- **4.3 Record:** The `Link` points to the patch. The evidence for
+  discovery is Brown’s review. I found no separate user or sanitizer
+  report and could not establish an affected-user count.
+- **4.4 Record:** The larger series adds SOF IPC4 compressed audio. Its
+  cover letter reports Arrow Lake IPC4 playback testing with MP3, AAC,
+  and Vorbis, plus NXP IPC3 testing with no drain coverage. The cover
+  letter does not claim that hardware testing exercised early
+  completion. Patch 04 independently fixes the existing core. [Series
+  cover letter](https://lore.kernel.org/r/20261007084955.1256-1-
+  peter.ujfalusi@linux.intel.com)
+- **4.5 Record:** The local stable-mail search returned no matching
+  discussion. Remote stable archive queries encountered HTTP errors or
+  timed out. A separate stable nomination or objection remains
+  **unverified** and carries no weight in the decision.
 
-### Phase 5 · Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `switchtec_dma_remove()` is the only modified
-  function.
-- **5.2 Record:** It is the `.remove` callback of
-  `switchtec_dma_pci_driver`. The PCI core invokes it through
-  `pci_device_remove()` during detach. [Driver
-  registration](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1457)
-  · [PCI callback dispatch](/home/sasha/linux-cve/drivers/pci/pci-
-  driver.c:521)
-- **5.3 Record:** `dma_async_device_unregister()` calls
-  `dma_device_put()`. Its `kref_put()` calls `dma_device_release()`
-  synchronously when the count reaches zero. The core then invokes
-  `switchtec_dma_release()`, which frees `swdma_dev`. The next driver
-  statement reads the freed object. This sequence requires no competing
-  thread. [DMA unregister](/home/sasha/linux-
-  cve/drivers/dma/dmaengine.c:1320) · [DMA release and
-  put](/home/sasha/linux-cve/drivers/dma/dmaengine.c:425) · [Last-
-  reference callback](/home/sasha/linux-cve/include/linux/kref.h:62)
-- **5.4 Record:** Both PCI device removal and administrative driver
-  unbind reach the callback. The sysfs `unbind` attribute is root-owned
-  and mode `0200` by default. I verified no ordinary unprivileged
-  trigger. [PCI device stop](/home/sasha/linux-
-  cve/drivers/pci/remove.c:20) · [Driver unbind](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** The other `iounmap(swdma_dev->bar)` in this driver is
-  in creation-error cleanup and precedes `kfree(swdma_dev)`. The
-  neighboring PLX DMA removal path uses only `pdev` after DMA
-  unregister. [Switchtec error cleanup](/home/sasha/linux-
-  cve/drivers/dma/switchtec_dma.c:1326) · [PLX
-  teardown](/home/sasha/linux-cve/drivers/dma/plx_dma.c:609)
+- **5.1 Record:** The two drain handlers and their shared wait helper
+  are the complete set of changed functions.
+- **5.2 Record:** `snd_compr_ioctl()` calls each handler from its
+  corresponding ioctl case while holding `stream->device->lock`. Both
+  handlers call the wait helper after a successful trigger. The compat
+  ioctl forwards to the same dispatcher. [Ioctl
+  dispatch](/home/sasha/linux-cve/sound/core/compress_offload.c:1397) ·
+  [File operations](/home/sasha/linux-
+  cve/sound/core/compress_offload.c:1408)
+- **5.3 Record:** The handlers call `stream->ops->trigger()`. The helper
+  drops the device mutex and waits interruptibly for `state !=
+  DRAINING`. The notifier changes that state and wakes the queue without
+  acquiring the device mutex. The wait checks its condition before
+  sleeping. [Wait helper](/home/sasha/linux-
+  cve/sound/core/compress_offload.c:943) · [Wait
+  implementation](/home/sasha/linux-cve/include/linux/wait.h:501)
+- **5.4 Record:** Intel SST provides a concrete local path. Its
+  compressed trigger submits a DSP drain request without waiting for
+  completion. The threaded IRQ path processes the firmware’s drain
+  message and invokes the registered callback, which reaches
+  `snd_compr_drain_notify()`. That path can run before the ioctl thread
+  executes its next state write. This establishes reachability
+  independently of the new SOF driver. [SST trigger](/home/sasha/linux-
+  cve/sound/soc/intel/atom/sst-mfld-platform-compress.c:184) · [Drain
+  request](/home/sasha/linux-
+  cve/sound/soc/intel/atom/sst/sst_stream.c:409) · [Firmware
+  notification](/home/sasha/linux-
+  cve/sound/soc/intel/atom/sst/sst_ipc.c:281)
+- **5.5 Record:** Qualcomm Q6ASM and Q6APM also notify from end-of-
+  stream event handlers. The core STOP path supplies a related state-
+  handling precedent: it clears `partial_drain` before notifying.
+  [Q6ASM](/home/sasha/linux-cve/sound/soc/qcom/qdsp6/q6asm-dai.c:542) ·
+  [Q6APM](/home/sasha/linux-cve/sound/soc/qcom/qdsp6/q6apm-dai.c:169) ·
+  [Core STOP](/home/sasha/linux-cve/sound/core/compress_offload.c:879)
 
-### Phase 6 · Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  commit `1a0388846138e`. The Makefile independently reports 7.3.6. The
-  faulty read is present at line 1383. [Local source](/home/sasha/linux-
-  cve/drivers/dma/switchtec_dma.c:1381)
-- **6.2 Record:** `git apply --check --verbose` accepted both upstream
-  hunks at a 12-line offset. I applied the patch without edits to a
-  temporary copy of the file from `HEAD` and compiled `switchtec_dma.o`
-  against the checkout’s prepared x86-64 build. The checkout’s `.config`
-  has this optional driver disabled, so I built the object explicitly.
-- **6.3 Record:** File history and the current removal body show no
-  equivalent fix. The related channel-cleanup changes still leave the
-  BAR load after the potentially final put.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. Local lines 982 and 1043 issue the triggers before
+  line 943 assigns `DRAINING`. The reviewed source and notifier match
+  `HEAD`. [Late assignment](/home/sasha/linux-
+  cve/sound/core/compress_offload.c:943)
+- **6.2 Record:** `git apply --check --verbose` accepted all five hunks
+  with an eight-line offset and no conflicts. I applied the unmodified
+  patch to a temporary copy of the local source and compiled
+  `compress_offload.o` against the checkout’s configured kernel headers.
+- **6.3 Record:** Local history contains partial-drain completion-state
+  and pause-during-drain fixes. Inspection of their changes and the
+  current source confirms that the late write and missing partial-error
+  cleanup both persist.
 
-### Phase 7 · Subsystem context
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** under the requested classification.
-  This is the driver for DMA functions on supported Switchtec PCIe
-  switches. The patch changes no generic DMAengine code. [Driver
-  Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:590)
-- **7.2 Record:** The local `drivers/dma/` history shows active
-  maintenance. Its latest 20 entries include teardown, validation, and
-  error-handling fixes. The Switchtec-specific history independently
-  dates this bug to driver introduction.
+- **7.1 Record:** **IMPORTANT** — ALSA compressed-audio core. The
+  affected population is users of compressed-offload devices.
+  `CONFIG_SND_COMPRESS_OFFLOAD` controls the object build. [Core
+  Makefile](/home/sasha/linux-cve/sound/core/Makefile:57)
+- **7.2 Record:** The local `sound/core/` history is active, including
+  November fixes to compressed audio, PCM, and device lifetime. Blame
+  independently establishes the age of this particular bug.
 
-### Phase 8 · Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems with
-  `CONFIG_SWITCHTEC_DMA` built in or loaded and a matching PCI function
-  bound to the driver.
-- **8.2 Record:** The trigger is device teardown when unregister drops
-  the last reference. An idle bound device can meet that condition.
-  Registration initializes the reference count to one, and this driver
-  sets `DMA_PRIVATE`, so registration skips automatic public-channel
-  references. Frequency in deployed systems is unknown. [DMA
-  registration](/home/sasha/linux-cve/drivers/dma/dmaengine.c:1245)
-- **8.3 Record:** **HIGH** severity. The verified failure is a kernel
-  heap use-after-free while obtaining the address to unmap. A particular
-  crash, incorrect unmap, or security outcome was not established.
-- **8.4 Record:** **High benefit for affected systems, very low
-  regression risk.** The patch removes a reachable invalid read with one
-  local pointer and preserves teardown order. A test of the patched
-  callback confirmed that `iounmap()` received the original address both
-  when mock unregister retained the BAR field and when it cleared it.
+- **8.1 Record:** Applications using a driver that supports compressed
+  drain are affected. Partial drain additionally requires playback and a
+  previously signalled next track. [Partial-drain
+  checks](/home/sasha/linux-cve/sound/core/compress_offload.c:1034)
+- **8.2 Record:** The trigger is completion before the old helper writes
+  `DRAINING`. It is timing-dependent on the verified SST path. An
+  application with access to the device can issue the ioctl without a
+  capability check in the drain path. Field frequency is unknown.
+- **8.3 Record:** **HIGH** for the affected application. Its drain can
+  wait indefinitely after the device has finished. The wait is
+  interruptible, and a successful STOP can release it. The demonstrated
+  impact is a stalled audio operation. [Interruptible
+  wait](/home/sasha/linux-cve/sound/core/compress_offload.c:952) · [STOP
+  recovery](/home/sasha/linux-cve/sound/core/compress_offload.c:879)
+- **8.4 Record:** **High benefit for affected users, low backport
+  risk.** The change preserves completed drains and corrects error
+  recovery. Its scope is three internal functions, and both success and
+  rollback paths passed focused tests.
 
-### Phase 9 · Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the verified last-
-  reference path, the bug’s presence in v7.3.6, subsystem review, clean
-  application, successful compilation, and passing callback test. The
-  scope of impact is limited to matching hardware during teardown.
-  Physical-device behavior and field incidence remain unverified.
-- **9.2 Record:** Applying the requested criteria to this checkout
-  yields the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+- **9.1 Record:** Evidence for backporting includes the local driver
+  completion path, the user-visible hang, independent identification
+  during review, clean application, successful compilation, and passing
+  state-transition tests. The residual risk is the earlier state
+  becoming visible to driver callbacks. Hardware timing on this
+  checkout, field incidence, and separate stable-list discussion remain
+  unverified.
+- **9.2 Record:** The six requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The BAR is captured while its
-owner is live. The object build and both mock callback cases passed.
-Hardware teardown was not tested. |
-| Fixes a real bug | PASS | The local final-reference callback frees the
-object before its field is read. |
-| Important issue | PASS | Reachable kernel heap use-after-free during
-device removal. |
-| Small and contained | PASS | Two insertions, one deletion, one
-function. |
-| No new feature or API | PASS | Adds one local variable. |
-| Applies to this tree | PASS | Both upstream hunks applied without
-edits and the patched object compiled. |
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | The wait observes early
+  completion. Mock-driver tests covered immediate completion, deferred
+  completion, and trigger rejection for both handlers. |
+  | Fixes a real user-visible bug | PASS | The local firmware callback
+  can finish while the ioctl thread still has a pending write of
+  `DRAINING`. |
+  | Important issue | PASS | A completed audio operation can leave its
+  caller blocked indefinitely. |
+  | Small and contained | PASS | One file, +23/−1, five hunks. |
+  | No new feature or API | PASS | The diff changes internal state
+  ordering and error rollback. |
+  | Applies to this tree | PASS | All hunks applied as supplied, and the
+  patched translation unit compiled. |
 
-- **9.3 Record:** No exception category is needed. This is a driver
-  memory-safety fix.
-- **9.4 Record:** Backport the upstream change as written to this tree.
+- **9.3 Record:** No exception category is needed. This qualifies as an
+  ordinary user-visible hang fix.
+- **9.4 Record:** Backport the individual commit to v7.3.6 as written.
+  It needs no companion patch or local adjustment.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification actions and results |
 |---|---|
-| 1 | Read the full commit with `git show -s`. Verified subject, body,
-author, and all trailers against the supplied candidate. |
-| 2 | Checked `git show --numstat`, both diff hunks, the embedded DMA
-device, BAR assignment, release callback, and unmap sites. Confirmed the
-sole behavioral change is when the address is read. |
-| 3 | Used line-limited `git blame`, inspected `d9587042b50f6`, checked
-ancestry against release tags and `HEAD`, and read file- and author-
-limited history. The older local `master` search returned no match. The
-path-limited `origin/master` history identified the upstream commit. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. The first lookup printed the
-matching URL before timeout. The `-a` attempts timed out, and direct
-archive pages returned access or fetch errors. `-w` completed. Recovered
-the v6 thread as an mbox and used archive queries to verify the original
-report, individual v2–v6 diffs, Frank Li’s review, and the stable-list
-search. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace PCI detach, DMA reference handling, synchronous release, and
-both drivers’ teardown paths. Checked default sysfs ownership and
-permissions. |
-| 6 | Checked the exact release tag, Makefile, local file history, and
-current source. Ran the apply check, applied the candidate to a
-temporary copy of `HEAD`, and built an x86-64 ELF driver object.
-Verified the tracked driver file remained identical to `HEAD`. |
-| 7 | Read both relevant `MAINTAINERS` entries, driver Kconfig and
-Makefile selection, PCI registration, and the latest 20 path-limited DMA
-subsystem commits. |
-| 8 | Checked initial reference ownership and `DMA_PRIVATE` handling.
-Ran the extracted patched callback against two mock unregister
-behaviors. Both assertions on BAR identity and cleanup order passed. |
-| 9 | Compared the verified findings with the checked-out stable rules.
-**Unverified:** physical-device teardown, field failure rate, and any
-observed crash or exploit. The decision rests on the local lifetime
-violation. |
+| 1 | Checked the repository root, Makefile version, and `git describe
+HEAD`. A bounded subject search on local `master` found no match. The
+same path-limited search on `origin/master` located `84aede82dd4e`. Read
+its full message and trailers. |
+| 2 | Compared `git show` and `--numstat` with the supplied diff. Read
+the local handlers, notifier, and wait predicate. Confirmed the five
+hunks, +23/−1 scope, completion states, and error behavior. |
+| 3 | Ran line-range blame, inspected the historical diffs, and used
+`merge-base --is-ancestor` against `HEAD` and adjacent release tags.
+Checked bounded file, function, and author histories, the three
+preceding upstream diffs, and `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Matched patch ID
+`4e6cf2af0590`, read the 30-message v5 mailbox and both v4 review
+replies. Direct web fetches and some archive lookups failed. Retried
+through `b4` and `lei` after correcting local invocation errors. The
+patch discussion was recovered. A comprehensive stable-list result was
+unavailable. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace native and compat dispatch, ASoC trigger forwarding, SST request
+and IRQ completion, Qualcomm notifications, and STOP recovery. |
+| 6 | Confirmed the affected sources match `HEAD`. Checked recent file
+history and drain-related changes. Ran the clean-apply check, applied
+the patch in a temporary directory, built the x86-64 object, and
+verified it contained the wait helper and ioctl handler. |
+| 7 | Checked the Kconfig and Makefile entries, subsystem ownership, and
+the latest 20 `sound/core/` commits. |
+| 8 | Inspected device access, partial-drain gates, wait interruption,
+and STOP. Tested the patched functions and real notifier with a mock
+driver and wait primitive. Immediate and deferred completion, both error
+rollbacks, and full drain after rejected partial drain passed. An
+initial test-source extraction failed before compilation and was
+corrected. There was no local `/dev/snd` for a hardware test. |
+| 9 | Checked the local stable rules and candidate ancestry in mainline.
+Weighed the verified local failure and test results independently of
+stable-selection metadata. |
 
 **YES**
 
- drivers/dma/switchtec_dma.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/core/compress_offload.c | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
-index fecbc6cee7c49..f037a4f59670e 100644
---- a/drivers/dma/switchtec_dma.c
-+++ b/drivers/dma/switchtec_dma.c
-@@ -1370,6 +1370,7 @@ static int switchtec_dma_probe(struct pci_dev *pdev,
- static void switchtec_dma_remove(struct pci_dev *pdev)
+diff --git a/sound/core/compress_offload.c b/sound/core/compress_offload.c
+index 54f143f9496ea..b35cdb1ca90c3 100644
+--- a/sound/core/compress_offload.c
++++ b/sound/core/compress_offload.c
+@@ -947,8 +947,10 @@ static int snd_compress_wait_for_drain(struct snd_compr_stream *stream)
+ 	 * It is expected that driver will notify the drain completion and then
+ 	 * stream will be moved to SETUP state, even if draining resulted in an
+ 	 * error. We can trigger next track after this.
++	 *
++	 * The state has been set to SNDRV_PCM_STATE_DRAINING by the caller,
++	 * before the drain trigger was issued.
+ 	 */
+-	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
+ 	mutex_unlock(&stream->device->lock);
+ 
+ 	/* we wait for drain to complete here, drain can return when
+@@ -973,6 +975,7 @@ static int snd_compress_wait_for_drain(struct snd_compr_stream *stream)
+ 
+ static int snd_compr_drain(struct snd_compr_stream *stream)
  {
- 	struct switchtec_dma_dev *swdma_dev = pci_get_drvdata(pdev);
-+	void __iomem *bar = swdma_dev->bar;
++	snd_pcm_state_t state;
+ 	int retval;
  
- 	switchtec_dma_chans_release(pdev, swdma_dev);
+ 	switch (stream->runtime->state) {
+@@ -987,9 +990,20 @@ static int snd_compr_drain(struct snd_compr_stream *stream)
+ 		break;
+ 	}
  
-@@ -1382,7 +1383,7 @@ static void switchtec_dma_remove(struct pci_dev *pdev)
++	/*
++	 * The state must be set to draining before the trigger is issued as the
++	 * drain can be completed by the driver either from the trigger callback
++	 * itself or from a different context as soon as the trigger is called.
++	 * A snd_compr_drain_notify() arriving before the state is updated would
++	 * be lost and the wait for the drain to finish would never be woken up.
++	 */
++	state = stream->runtime->state;
++	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
++
+ 	retval = stream->ops->trigger(stream, SND_COMPR_TRIGGER_DRAIN);
+ 	if (retval) {
+ 		pr_debug("SND_COMPR_TRIGGER_DRAIN failed %d\n", retval);
++		stream->runtime->state = state;
+ 		wake_up(&stream->runtime->sleep);
+ 		return retval;
+ 	}
+@@ -1025,6 +1039,7 @@ static int snd_compr_next_track(struct snd_compr_stream *stream)
  
- 	dma_async_device_unregister(&swdma_dev->dma_dev);
+ static int snd_compr_partial_drain(struct snd_compr_stream *stream)
+ {
++	snd_pcm_state_t state;
+ 	int retval;
  
--	iounmap(swdma_dev->bar);
-+	iounmap(bar);
- 	pci_release_mem_regions(pdev);
- 	pci_disable_device(pdev);
- }
+ 	switch (stream->runtime->state) {
+@@ -1048,9 +1063,16 @@ static int snd_compr_partial_drain(struct snd_compr_stream *stream)
+ 		return -EPERM;
+ 
+ 	stream->partial_drain = true;
++
++	/* See the comment in snd_compr_drain() on the state handling */
++	state = stream->runtime->state;
++	stream->runtime->state = SNDRV_PCM_STATE_DRAINING;
++
+ 	retval = stream->ops->trigger(stream, SND_COMPR_TRIGGER_PARTIAL_DRAIN);
+ 	if (retval) {
+ 		pr_debug("Partial drain returned failure\n");
++		stream->partial_drain = false;
++		stream->runtime->state = state;
+ 		wake_up(&stream->runtime->sleep);
+ 		return retval;
+ 	}
 -- 
 2.53.0
 
