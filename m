@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839588;
-	b=uN7s5F27Z7B00os1YN1I+E8UqZ3VEJiaIc5Mi99DrT/I5VFbxii4HOusDatYYKkjjJJJ
-	 Qr1l64V2pZcr7NRxeJMWrQLPYMgu1SEwsP9xtvSGZ1qMZCti9gHJhv5k/g+pUoOzK3atY
-	 QvMD0AVu8A9dl67EEKtY/MuMsGv5PYklVmY56lMofwxEW75/VkUympEKmWieWC98eIfsa
-	 wbo31zcKqQD0RxsEXYGkupSyEaehqMXTZnjgzrjxhMRryecSu4V3NIt8134R+BSJSTBgR
-	 8cQRUv6vCuuiWI5SM4B2ckOgemNG/4ElHEHrzGSKC8GqTIbUGMw+mDeWz+OlZQ7l84g==
+	t=1797839589;
+	b=pGuBGxQTKjGuxhX2yvoOneHR0Dr5D1u0x0RQEs9gnmcn2+BVjD60nmvRTDKWBP6BG5BQ
+	 eiPpnKxDOlyG55K951eGVI74wIN+Tl1ih2FIOwy3XaL3FQ/AVP+7ovaCrXW55QGl/6vDn
+	 tPzo+3e4agkad/QHqZMuHFnZEXYcEIiZcyMfUVMD7oNKk+cYvXcU4P8SOUQntwezhfi1q
+	 jfR7uY4B3XLMlNDOiQImoyKL9b48acLS26miSqfKpTjHwjra+CMzf1ro7OTvTKkCGiGj1
+	 aPUbMTdtzWYvYltawL3TFyYV2OwCNrmsq4w8ELcrD/thGxaZjEpEY1fDM8XdCQImOAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839589;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OXEZQZ7E/KJ825eeXJZhLSd6ivKXo7Uzrw5cEaepLJM=;
-	b=1zbOihgRCeCChE44mXuv8iX1W0Oq9o2QoV97WLryRmkvoaDJFiJHoaaHq8s1dgJJ4NMg
-	 uEtj3UdR3htJjHwycZ3xnsL7aVIFXT8HtHQnndA1yg3Nk+6eDSFpMtpw28Dgmapfkjg7+
-	 ohZmB4lzmZdK2KenL5av0XIXlvRMAJoGjMmHgNM3UKXvJaEYQE8HygCudPZiJCfgIjhZT
-	 zPUMNVQV+OLdogMvocBEwYg+2r4iu5QAcp8gscaTk6hPJEw9O7kas9MNxwr2WiSvw1nFv
-	 0Aw9jx6gFPLXpyA4H5KreAjdzV1jmMrGLz+vqWtMofuaCa6zN3H2uefm522YhG3yuBA==
+	bh=G6c9P5XqBi4m6P2eifCAcPvMgWhc7JUxaPIe+vBx3gM=;
+	b=4daKFNOWLP3Rc2cvbeg7ljYq1mUg0yQiTO9ougURape+ZL/+6QDuyHAUmEDTg7R1A1y1
+	 X6RIA1vrF+Fklg+BOHYPUQcY9OcLApZLN9VBggh2pZfOIoeRXXbEUTM2ES8Tb53a+uJVd
+	 OvuWsS4667VdcCqHAPulXanIliutEosyPjuawT+/rFBB+hurY+Nj2zlSXGlOGORz+UEWe
+	 gpI2G6NRpEsw49NpVsc6BZa+5qfwKtlY79o6SBodgcSmZvvwVBmUqViYEdf6XGUgCtN3w
+	 iM+anZHN+CD0oS8PRCVauhZZAXB0dxxU1QXKbGBe0XQ1lYck5dcqIriOA+FkPXFcynQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=c1VAk0zh;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=TyVzHiUl;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F1260752E5
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:53:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0F1260752E5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC8C60752FD
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:53:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AC8C60752FD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=c1VAk0zh
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso7000155e9.1
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:53:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=TyVzHiUl
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efb90d8790so458404f8f.0
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:53:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797839586; x=1798444386; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797839587; x=1798444387; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OXEZQZ7E/KJ825eeXJZhLSd6ivKXo7Uzrw5cEaepLJM=;
-        b=c1VAk0zh0LaGNDZSq2TBB5xHfRv58AdgccJUXzeQnYGVPeDrnGM0TaUUOAyCPrxKLa
-         zU6/3bshFa3mQELYYMh9osehEvRo669UhhtrEduJQs7A3NmcCGg7FmotSOY1RpE0ODzS
-         43YBluNCC0Ozdnx7O2lZmHqFaum1yvtUz/BGT3uwsjtE+CSzCHnD0duEu+hNZXghAbED
-         bXGakWcGq3cRlNODiVhjktqdd3raQjAJGRJYDz4sZUK7HoZtxK1Gu1/550R3WnGexT0b
-         WhRoTrWl2j2kQXFlcoTZkdfEIzZ4O1IulwuXRtfcsz2Pm4Lb3yRDwgmoSRB7GOKxcbZE
-         Y8OQ==
+        bh=G6c9P5XqBi4m6P2eifCAcPvMgWhc7JUxaPIe+vBx3gM=;
+        b=TyVzHiUl//T3BjE72sWh/bkb8HoVpwU1M6ItJjnCKZp+sSNowzzvM1WxJ4PwDEGgA+
+         kn53TucDPNxJdF2mlBQOsB6lpxGJZs6+2VuAx3j9IwVUR9scfr3/s1TwNnArk9okRjNn
+         XKPV6dF6R+Qqf0xLwEE1ocBIQ8ETOxaxapH9HAUQYYm7DwvMlmkn0F0upd47F78QieCH
+         /QYxQrOSxg/YEcfxPFs6AvkAD8gBkAmW9md4WT6z0Pir85SgUooyivqE1c2D08YGQyg1
+         PcZShUl0P+tlXm1+y1p5w7b4V2XJHFICv2w29Rg/BkfS2km47nKCDL1sjDTPqdeU3kdD
+         hNbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839586; x=1798444386;
+        d=1e100.net; s=20260707; t=1797839587; x=1798444387;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OXEZQZ7E/KJ825eeXJZhLSd6ivKXo7Uzrw5cEaepLJM=;
-        b=Vz0TSD1ZgPd8Hp4VwXlu5XJ61jZYgICxHyWS979K76sHnYQuXVu6obZaA6sS09xITB
-         HIZequesHwHnKxO44IjGWuye7qZz0G+o3VlPczRqbUvremzAvac5BubNM2z/5btBN6Oe
-         R1R4CzSabAFsTcJGQ2gICzrEVD05WgZIXbX1zNfwEJQUX28Mn9piBeaxqDcQ29LksjPa
-         c9OdXXmUubwm9iui/HEjf2Rl4sC96vM2jxid8qI+S1B832b0WJsDRfaFtYc0VBuSxWsW
-         JDfJfqGB2au3DAL0LqAftBd3sdza6tkWXl27nh3+isYFYOnK5+FxJshTb3XkwtmY8FGp
-         1yZg==
-X-Forwarded-Encrypted: i=1; AL+hErE3Us1v3x6qIC5DuzVrDlgYQahXI1lIdGLiSgy+fSlGQOlN69Ggq27RaNTQJOdsMjYIcYAsn8o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuN8HjPpRM2DPbYQYYQt5JZApIN6u/XYuguKYZIyffmaNcoZAT
-	tnOqfu+kLoDlkhnfV5wAM/xBClbb/XJ6c3AxVVMr2q15xfL4wpuyd7gHC/HC1UNYHR4=
-X-Gm-Gg: AZFdTZfDgB2Mw4a+upNIlKI/GXXJ1ZtkoWxd5TJQZhFfwtxSJjy0ZW4N/MO4zAJvNqF
-	0iD7BScMYbW13hD5Unr6i3io9UUZW3rTLhGwj6ijDeOPRrT7eC/lEBPWEu+c9sYNwlhQlVkjiqD
-	EFYSQ4kKjVzANOBwjT/whiVTyZznumyiKNlAbS4gXm6FXdZSIjPFL2G6UsUsLQCvaGZyuRAYMvF
-	Tzgm9SRLTrBtJplery0AdT/Lg4Ic91hw1UIg53Wh5s4Jdu7HvcSFy87FcZbQCI51kHx8lC6x8qL
-	xjIJu2NdSmec7xO2hPPfj5d9WGx3+RJDXtOPv5smYXE5y1mthfTmloQ4wZs62VHWuHu88vFRD9e
-	hGRZH2UfmOfjEkISHHXY34Jn5ycksseCPqLH4U/slPdbrfJcRjmA7pftKIRJas+WzYKtTIB47u4
-	IVXAd4hEjicLQDUf27AdUdoaozZLbmv6kEQx414L32FGPslwfcdUa/K2JuAFT70Tuca4IJnpwBv
-	zhTqT5bn4gbV1TdQNezBLLkxsyVEE9nN32ePok0QvxNE5hK58lylNPOS7168jTrMwRxULf4tZ4A
-	QnKR9eyVoS4WCVjHrC661baCy55/M2tNShlBRIEbc+zcBUrULPyXe8lCwQL6KYyTRikAbDQK4Be
-	IK/s8rDvombgPcci4XEiE+KsiLm/V/NU/Xuzb2/vKyF/DnneKag==
-X-Received: by 2002:a05:600c:c16a:b0:4bd:b6f7:7adb with SMTP id 5b1f17b1804b1-4bdb6f77d0bmr77908365e9.26.1797839586114;
+        bh=G6c9P5XqBi4m6P2eifCAcPvMgWhc7JUxaPIe+vBx3gM=;
+        b=yWpMU6TsGrHOy2Jm2th/kPnxdCvqbUYYhlon2qjVrSWSOTW0mRvNtzQaFJILjWFYLQ
+         tYl4vvWG2gZCrKX4mCzXP+1ynpt8mFlkisMgTO87go6GJDkugj9NCUNOKj1WdcnXYyQc
+         WBNMHn8QJevWnXZJgZJ4e2O6Ks5KWBL7fBq4yMx4F9OQIA9cGjlTd0PVFq33K4N/pjKI
+         3jHmpSwVG9P48MqbA+Uz/joFV0A1ZGZZZN333WqhM9GQ1goFFwfKeDDx8Od1e6hGlSse
+         cZZ/J6XHP1X0d1UZ9oKyZcwECakWI1rUtIB3Ek5aHdVw9R+Dkk7tO2ccakdQx8Afzl54
+         MTRA==
+X-Forwarded-Encrypted: i=1; AL+hErF3c43dFRQDSupJNQTUhSCP+0pW/48fXV6txb4F9vAYikOJcZ0/0IbQZTBTB4+5nG47rh4QBjE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmnvHKAPfY9Ugxix1XyVVJd8JMdnn/yVgFnS7AfM39GOxEG99v
+	YWd4e0LmxkwiBxqwYv6WuoImmg9k2lvsZPOleaBRjTjCqQ72B7x/C/y+z/qixuDpZg0=
+X-Gm-Gg: AZFdTZfI9vm7maq3ESPjZ8Z7k8QYKGhJP6OyrdcQ8RXqoNlD2yICcsE4K8mQVZC2B6v
+	/YO6IywVI3TUhFEqQiOKoI5p2o63Kt7sACDRF0OmDJhWsGgBdVMu9ZGMUcz3BGfaVX3TYqPVS45
+	9wfXZMKdE4TRDwaqzCrhP7e7g7wQYSNklOQHK+bXnwy1MV3iy3aoYHK5EdLzJoL0lJYjgmf84WE
+	UiViLmBkSkJM4B+YAAS1NJzm9ZhpLvIUwH26QGfya1H/tpv7NZ9ZOmgnmODFMkkYrnRakCYmZRi
+	CL0+CeFYvrB39QPrir8pmySr8ykwSpf7In5TMRoL5Kj0US7aOMWj0zxezH6HSD+kKRFM8tW2+WM
+	4sLDgguLN6vwqTwsGcbCatvUfpc2r+H0W1pUkdS9c2dFWujm5cszZa+TL4lNtEDHFEU1EKEtGnm
+	BRqEjx9EAaW9FFHP9R+3SkkxCL2QBZn54xmpkpesfedwd8PXJ2aztfvYUd/vxIiLq1R16n0ujXZ
+	PaEzKCJVhrCaHEVUuIT1yrBLrZXuZkzfpDpCF7HM8C82jyEkPDD9P1f68fwn6L8TQjWZOppyPzs
+	Wl4kkEMDBI1ZdSHJ/AxMnGwNaID5mKjZLMratcYic/aZQDQn7obV3Y5erm7VbMc4ISkm8mT3ClV
+	ONUagBir2Tr43MJyFwZr1A8iWlaT40F88rNh77jaFfEh16M3mHg==
+X-Received: by 2002:a5d:6a49:0:b0:4eb:4466:be3f with SMTP id ffacd0b85a97d-4eee294eea5mr7571019f8f.48.1797839586795;
         Sun, 20 Dec 2026 23:53:06 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.53.05
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.53.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 23:53:05 -0800 (PST)
+        Sun, 20 Dec 2026 23:53:06 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
 To: idryomov@gmail.com,
 	amarkuze@redhat.com,
@@ -87,9 +87,9 @@ To: idryomov@gmail.com,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 57/64] ceph: don't free snapid maps that are still in use
-Date: Mon, 21 Dec 2026 08:52:02 +0100
-Message-ID: <20261221075220.308494-58-max.kellermann@ionos.com>
+Subject: [PATCH v6 58/64] ceph: move the snap client fencing into a helper
+Date: Mon, 21 Dec 2026 08:52:03 +0100
+Message-ID: <20261221075220.308494-59-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221075220.308494-1-max.kellermann@ionos.com>
 References: <20261221075220.308494-1-max.kellermann@ionos.com>
@@ -104,73 +104,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit a68e564adcaa ("ceph: blocklist the kclient when receiving
-corrupted snap trace"), a corrupt snap trace makes the client call
-ceph_mdsc_close_sessions() while it is still mounted.  That calls
-ceph_cleanup_snapid_map(), which frees every snapid map, including the
-ones that inodes of snapshots still point to.  Evicting such an inode
-later puts the freed map:
+ceph_handle_snap() needs to fence the client on corrupt split lists
+the same way ceph_update_snap_trace() does on a corrupt snap trace.
+Move the code into fence_client().  No functional change, except for
+the function name in the warning.
 
- WARNING: fs/ceph/snap.c:... at ceph_cleanup_snapid_map+0x40e/0x660 [ceph]
- ceph: [...]: snapid map 2 -> 40 still in use
- BUG: KASAN: slab-use-after-free in atomic_dec_and_lock+0x1b/0xa0
-  ceph_put_snapid_map+0x36/0x2d0 [ceph]
-  ceph_evict_inode+0x59c/0x9a0 [ceph]
-
-Remove all maps from the tree, but free only those whose reference
-count has reached zero.  Leave referenced maps and their anonymous
-bdev IDs to the final ceph_put_snapid_map(), which already frees a map
-that is no longer in the tree, and now releases its bdev ID, too.
-
-Fixes: a68e564adcaa ("ceph: blocklist the kclient when receiving corrupted snap trace")
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- fs/ceph/snap.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ fs/ceph/snap.c | 56 +++++++++++++++++++++++++++-----------------------
+ 1 file changed, 30 insertions(+), 26 deletions(-)
 
 diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index 36dd47ab6feb..138455a5e7be 100644
+index 138455a5e7be..cfe501010ebf 100644
 --- a/fs/ceph/snap.c
 +++ b/fs/ceph/snap.c
-@@ -1316,6 +1316,7 @@ void ceph_put_snapid_map(struct ceph_mds_client* mdsc,
- 			/* already cleaned up by
- 			 * ceph_cleanup_snapid_map() */
- 			spin_unlock(&mdsc->snapid_map_lock);
-+			free_anon_bdev(sm->dev);
- 			kfree(sm);
- 		}
- 	}
-@@ -1353,7 +1354,6 @@ void ceph_trim_snapid_map(struct ceph_mds_client *mdsc)
- 
- void ceph_cleanup_snapid_map(struct ceph_mds_client *mdsc)
- {
--	struct ceph_client *cl = mdsc->fsc->client;
- 	struct ceph_snapid_map *sm;
- 	struct rb_node *p;
- 	LIST_HEAD(to_free);
-@@ -1363,7 +1363,9 @@ void ceph_cleanup_snapid_map(struct ceph_mds_client *mdsc)
- 		sm = rb_entry(p, struct ceph_snapid_map, node);
- 		rb_erase(p, &mdsc->snapid_map_tree);
- 		RB_CLEAR_NODE(p);
--		list_move(&sm->lru, &to_free);
-+		/* the last ceph_put_snapid_map() frees it */
-+		if (!atomic_read(&sm->ref))
-+			list_move(&sm->lru, &to_free);
- 	}
- 	spin_unlock(&mdsc->snapid_map_lock);
- 
-@@ -1371,10 +1373,6 @@ void ceph_cleanup_snapid_map(struct ceph_mds_client *mdsc)
- 		sm = list_first_entry(&to_free, struct ceph_snapid_map, lru);
- 		list_del(&sm->lru);
- 		free_anon_bdev(sm->dev);
--		if (WARN_ON_ONCE(atomic_read(&sm->ref))) {
--			pr_err_client(cl, "snapid map %llx -> %x still in use\n",
--				      sm->snap, sm->dev);
--		}
- 		kfree(sm);
- 	}
+@@ -784,6 +784,35 @@ static void queue_realm_cap_snaps(struct ceph_mds_client *mdsc,
+ 	doutc(cl, "%p %llx done\n", realm, realm->ino);
  }
+ 
++/*
++ * When receiving a corrupted snap trace we don't know what
++ * exactly has happened in MDS side. And we shouldn't continue
++ * writing to OSD, which may corrupt the snapshot contents.
++ *
++ * Just try to blocklist this kclient and then this kclient
++ * must be remounted to continue after the corrupted metadata
++ * fixed in the MDS side.
++ */
++static void fence_client(struct ceph_mds_client *mdsc, int err)
++{
++	struct ceph_client *client = mdsc->fsc->client;
++	int ret;
++
++	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
++	/* see done_closing_sessions() */
++	wake_up_all(&mdsc->session_close_wq);
++	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
++	if (ret)
++		pr_err_client(client, "failed to blocklist %s: %d\n",
++			      ceph_pr_addr(&client->msgr.inst.addr), ret);
++
++	pr_warn_ratelimited_client(client, "%s %s%sdo remount to continue%s",
++				   __func__,
++				   ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
++				   ret ? "" : " was blocklisted, ",
++				   err == -EIO ? " after corrupted snaptrace is fixed" : "");
++}
++
+ /*
+  * Parse and apply a snapblob "snap trace" from the MDS.  This specifies
+  * the snap realm parameters from a given realm and all of its ancestors,
+@@ -802,11 +831,9 @@ int ceph_update_snap_trace(struct ceph_mds_client *mdsc,
+ 	struct ceph_snap_realm *realm;
+ 	struct ceph_snap_realm *first_realm = NULL;
+ 	struct ceph_snap_realm *realm_to_rebuild = NULL;
+-	struct ceph_client *client = mdsc->fsc->client;
+ 	size_t snaps_len;
+ 	int rebuild_snapcs;
+ 	int err = -ENOMEM;
+-	int ret;
+ 	LIST_HEAD(dirty_realms);
+ 
+ 	lockdep_assert_held_write(&mdsc->snap_rwsem);
+@@ -925,30 +952,7 @@ int ceph_update_snap_trace(struct ceph_mds_client *mdsc,
+ 	if (first_realm)
+ 		ceph_put_snap_realm(mdsc, first_realm);
+ 	pr_err_client(cl, "error %d\n", err);
+-
+-	/*
+-	 * When receiving a corrupted snap trace we don't know what
+-	 * exactly has happened in MDS side. And we shouldn't continue
+-	 * writing to OSD, which may corrupt the snapshot contents.
+-	 *
+-	 * Just try to blocklist this kclient and then this kclient
+-	 * must be remounted to continue after the corrupted metadata
+-	 * fixed in the MDS side.
+-	 */
+-	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
+-	/* see done_closing_sessions() */
+-	wake_up_all(&mdsc->session_close_wq);
+-	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
+-	if (ret)
+-		pr_err_client(cl, "failed to blocklist %s: %d\n",
+-			      ceph_pr_addr(&client->msgr.inst.addr), ret);
+-
+-	pr_warn_ratelimited_client(cl, "%s %s%sdo remount to continue%s",
+-			    __func__,
+-			    ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
+-			    ret ? "" : " was blocklisted, ",
+-			    err == -EIO ? " after corrupted snaptrace is fixed" : "");
+-
++	fence_client(mdsc, err);
+ 	return err;
+ }
+ 
 -- 
 2.53.0
 
