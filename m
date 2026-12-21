@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874990;
-	b=PghwAv9AIOvrWSy1oxrv41fV2vx9K8aEn3Ke0MC+PWfP82qMHL1GiuUdOQA+uo0Z4ONQ
-	 dJU2QPBR9+09yw/GdCR7OZnEdxT3KvYuRvsRAlIut4XudjZclEKoA3VbvcKgU4v5EwptC
-	 AI/kOWCxWIX+0l/ZjSnoXHrxzoMPM4f/Qo1gl8v0ky3uHI5q3fxcFBKMNBotmrt1Ve4mY
-	 dLrC3flIYx3gqQNkvHUcoJLElNnrbky0g3knkkkXdRKQqCSTfgma1W/JVZAjj6lDUJqQy
-	 za1IDwKKEfNWRRxKfVD74HEfoynlPLSAYnX491nMz/b7ldRISFqge2X+OUx8TaOWi3Q==
+	t=1797874985;
+	b=PIjiesd7FtD/Hell1+Fq4z/Ji+d6CldOqdGJWtce2PNzYlNA95RQU5DlrFf7mDBxQH5p
+	 6pSfZ3QaBh0ds6uomoF/otMfl4AUoM1Yhoryad4rHYN9ZGkFywzQQAdWUscNCJxfzhAXM
+	 UQWyB2Of28patwosUDKtD66ucdI35cQkjocxwB1Is3DTN3lI0tRHAaliXzuLwl/tQVg1j
+	 qlXD+K/Yh8JjQaPtTJWw7TGX+/u7/TK55EiG/I4D6c61Vl5mY1XEZEAJ/Gqw4vRP5IZJE
+	 B5KAvUb5n14hjUV85n7VuQ5smqKvuDUhHcJYBnfKgOA3WGwQZJGuTwgSlzIn8RRbKuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874985;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
-	b=sVX1emCMcuznqJs73BzhpHzwXdT7ZRTtM+pggKY6bY1jRw2oP0RceJH2KA0rp/Ujyzst
-	 SK8LD6m3Tk6hmPZUA9WfMIkWpPHQ6AT9YZhV4y/yMX9VkzUuQlCmU0oq5NIi5+IV4j/A+
-	 VnpQt9j+pgyfBrEMpRNjOvGsu2C9bkHl46XtYN1XXLissqf3kwqEzeKc3gW/4o2BN/cyo
-	 qnv4Wpqdds+J5OarMNJZ4Nj6/PHvd+HIhMViZSDcgRy3TWPBNDWkwlx91qLMxDG5EYn2C
-	 Wqg7uzFi9oKMpREP60Rcpp4ql5fNMFTunqGwNEi7BoBzrhYKSS+LrcxL3MuBYuei0gQ==
+	bh=9QGYaIiZZY5IvzkQE9QL4Co6Lqman6zk8wJeITFDsPw=;
+	b=Pknw7017/yZ4bjiEMLtYYVRdRFXkq7c9TFvchu33rSyEeKDSj1+FzzXS+SxYHscIK1kF
+	 3k4RVNeZgq1Prk6dNmBFqtw5o5e39l6E2/OXgBAcZZskGbu7esg7w1PuBmPbK0+r6UcZO
+	 MZ3eVwvwuFryzjrC6fUi6obltulMS1s8YhAyJqy4Se8Piemf9Vw/bQ+Mi/E38kNU43mD1
+	 mV3dUQ25Duyzmca++qIHU8OxLt7AJISQm+9o4Z4Tqu1zudVjw532RYvantya/64o98Juu
+	 B8khffphZKOwSAbWcIcmltze8uAhcvhKDpIeIMV8x8TnqIqsrG8QMTKMLhT6VbAYE6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBxQKj1i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAAD860C654F;
-	Mon, 21 Dec 2026 17:43:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD6A60C6299;
+	Mon, 21 Dec 2026 17:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXgbiP2i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D0641F000E7;
-	Mon, 21 Dec 2026 17:43:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JBxQKj1i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 219D81F000D9;
+	Mon, 21 Dec 2026 17:43:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874989;
-	bh=pcu/72E3T+Y5pSg1wXjMtlCZ0a3pu5ibaxpoIK77voI=;
+	s=k20260515; t=1797874984;
+	bh=9QGYaIiZZY5IvzkQE9QL4Co6Lqman6zk8wJeITFDsPw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RXgbiP2iDqsGyjYH8ZrNtitKDShPBHeaY7n/bedKW7EIJQAwGpsZUIIZvsmIhnZOw
-	 55Il2P83YkmgCPMyMRUzDgneBHS2cWDqUQQUZR0NCFVXt1SGmx28e7o1Fd3ZwXuyiu
-	 RPPM4ppVk/1gt2roxjxV0+zD26mQapuk/r3/NDoxXVEiIPNtLHeS0+CJIfP7+UuQOD
-	 4cKXg6roiDhvt5cr4retd3hvVFupv0Tz4o9bpIbOxDFVl5cC4vWrFBaoWFtKvCZr8+
-	 70EJntCTL+Upn+WI0TdkPl2NmW7cug6Z/FJTiZ0JSKA1dFaspf1vxdeJw1jJMXSBkL
-	 XSQx0kxmFrIBA==
+	b=JBxQKj1il/a28KmTEBTWOJ16gRVbTZWXg9K+5330bg1orBO6rlnnJTh7O6U2bHiW+
+	 3gL4mW3r4jGF7zYMg2y6tw5uy15qqVMuaCzzmqbSNDDhXu61/lZK66OGlUwwA9qZac
+	 GT++MMPp7MDUghor63WXH6bhvqow8fqtyHXHqXygo7ZRfqsz3SWTyS//c9jXN6938q
+	 o1EpYX9p0Q1SMMnYJhzMCTC2Fjcd046zWhRHgOua4gxXxcS8ONPvXzgwCFd1ldoAnU
+	 /XqoATdEQ6xeHU3/Hos/dvxgiiQcqBg1mxs6cNLNW+WfMKRZy4DzZCeSfS2w4oCrQt
+	 BP22sjCxzvKSg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ido Schimmel <idosch@nvidia.com>,
-	Nikolay Aleksandrov <nikolay@nvidia.com>,
-	Gabriel Goller <g.goller@proxmox.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Finley Xiao <finley.xiao@rock-chips.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	shuah@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] selftests: forwarding: bridge_mdb_max: Add a test for rejected MDB entries
-Date: Mon, 21 Dec 2026 12:04:54 -0500
-Message-ID: <20261221171316.1184659-979-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] mailbox: arm_mhuv3: Keep the combined IRQ enabled during system suspend
+Date: Mon, 21 Dec 2026 12:04:51 -0500
+Message-ID: <20261221171316.1184659-976-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,486 +69,269 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ido Schimmel <idosch@nvidia.com>
+From: Finley Xiao <finley.xiao@rock-chips.com>
 
-[ Upstream commit 335ae22c2e9db0514fd27615b9bf0c9e2a8302cf ]
+[ Upstream commit 65dacbb315a2a842a21979b5c3f27eccd72b215a ]
 
-Add a test that checks that MDB entries that are rejected because the
-port reached its maximum number of MDB entries (mcast_max_groups) do not
-count towards the maximum number of MDB entries in the bridge
-(mcast_hash_max).
+When MHUv3 is used as the SCMI mailbox transport (arm,scmi-mailbox),
+SCMI clock and power-domain operations still need to work in the noirq
+phase of system suspend: genpd may power off a device's parent domain
+from genpd_suspend_noirq(), which issues scmi_clock_config_set() /
+scmi_power_state_set() and waits for the firmware reply via the mailbox
+RX IRQ.
 
-The test lowers mcast_hash_max so that only three more entries can be
-added. It then configures the port's maximum so that new (*, G) entries
-are rejected and tries to add four of them. Next, it raises the maximum
-by one so that a new (*, G) entry is accepted, but its (S, G) entry is
-rejected, and tries this with four groups. Finally, it checks that
-multicast snooping was not disabled because the bridge ran out of MDB
-entries.
+However, dpm_suspend_noirq() calls suspend_device_irqs() before running
+the suspend_noirq callbacks, so the combined interrupts are already
+masked at that point and the SCMI transfer times out while waiting for
+the reply.
 
-Like the other tests, the test is run for entries added both by the
-control path (IGMP / MLD reports) and by the configuration path
-(RTM_NEWMDB), and for both the port and port-VLAN maximums.
+Both the PBX and MBX combined interrupts are requested as threaded
+IRQs with only IRQF_ONESHOT. The MBX combined IRQ must stay enabled so
+that firmware replies are delivered, and the PBX combined IRQ, used
+for txdone by IRQ when not in polling mode, needs the same treatment.
 
-Without "bridge: mcast: Delete empty MDB entry when port group creation
-fails", the new tests fail (other tests omitted):
+IRQ threads are not frozen during system suspend, so with
+IRQF_NO_SUSPEND the threaded combined-IRQ handlers still run in the
+noirq phase.
 
- # ./bridge_mdb_max.sh
- INFO: 802.1d tests
- TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- INFO: 802.1q tests
- TEST: cfg4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl4: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: cfg6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl6: port maxgroups: rejected entries do not exhaust MDB     [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- INFO: 802.1q mcast_vlan_snooping 1 tests
- TEST: cfg4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl4: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: cfg6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
- TEST: ctl6: port_vlan maxgroups: rejected entries do not exhaust MDB   [FAIL]
-         Multicast snooping disabled by rejected MDB entries
+Add IRQF_NO_SUSPEND to the MHUv3 combined IRQ registrations so that
+SCMI remains functional throughout the suspend/resume cycle. Note that
+this only keeps the IRQs functional during the suspend/resume cycle and
+does not make the mailbox a wakeup source.
 
-Acked-by: Nikolay Aleksandrov <nikolay@nvidia.com>
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
-Tested-by: Gabriel Goller <g.goller@proxmox.com>
-Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
-Link: https://patch.msgid.link/20261016101407.2030133-3-idosch@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Finley Xiao <finley.xiao@rock-chips.com>
+Reviewed-by: Sudeep Holla <sudeep.holla@kernel.org>
+Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: selftests: forwarding: bridge_mdb_max: Add a test for
-rejected MDB entries (upstream 335ae22c2e9db)
+I recommend **YES** for this tree (v7.3.6). The patch only adds a flag
+to two IRQ requests, it applies cleanly, and the MHUv3 maintainer
+reviewed it.
 
-The local tree is **v7.3.6**. I recommend backporting. This test is
-patch 2/2 of a net series. Patch 1/2 is the kernel fix, and it is
-already in this tree as 3842c22aaf34d. The test applies cleanly, changes
-no kernel code, and gives 7.3.y a regression check for that fix.
+## Phase 1: Commit message
 
-### Phase 1: Commit message
-- **1.1 Subject:** `selftests: forwarding: bridge_mdb_max:`, verb "Add",
-  adds a regression test for rejected MDB entries.
-- **1.2 Tags:**
-  - Acked-by: Nikolay Aleksandrov (bridge maintainer).
-  - Tested-by and Reviewed-by: Gabriel Goller (Proxmox).
-  - Link: 20261016101407.2030133-3-idosch@nvidia.com.
-  - SoB: Ido Schimmel (author) and Jakub Kicinski (net maintainer).
-  - No Fixes:, Reported-by: or Cc: stable tags.
-- **1.3 Body:** The test checks that entries rejected because of the
-  port's `mcast_max_groups` limit don't count towards `mcast_hash_max`.
-  It lowers `hash_max` to leave three free slots, then pushes rejected
-  (*,G) and (S,G) entries. Last, it checks that snooping is still
-  enabled. The commit shows all 12 variants failing without "bridge:
-  mcast: Delete empty MDB entry when port group creation fails".
-- **1.4 Hidden fix?** No. This is test-only, and it pairs with a real
-  kernel fix.
+- **1.1 Subject.** Subsystem is `mailbox: arm_mhuv3`. The verb is "Keep
+  … enabled", which describes a fix. Record: [mailbox/arm_mhuv3] [keep]
+  [combined IRQs stay live through system suspend so SCMI replies arrive
+  in the noirq phase].
+- **1.2 Tags.** Author Signed-off-by Finley Xiao (Rock-chips). Reviewed-
+  by Sudeep Holla, who is the MHUv3 maintainer (checked in MAINTAINERS).
+  Signed-off-by Jassi Brar, the mailbox maintainer. There are no Fixes:,
+  Reported-by:, Tested-by: or Link: tags. Record: maintainer review,
+  nothing else notable.
+- **1.3 Body.** With MHUv3 as the SCMI mailbox transport,
+  `genpd_suspend_noirq()` can power off a parent domain. That issues
+  SCMI clock or power-state commands and waits for the reply on the
+  mailbox RX IRQ. By then `dpm_suspend_noirq()` has already run
+  `suspend_device_irqs()`, so the IRQ is masked and the SCMI transfer
+  times out. Record: the symptom is SCMI timeouts during suspend, which
+  leave the clock or power-domain operation undone. No versions are
+  named.
+- **1.4 Hidden fix?** It is not hidden. The message plainly describes a
+  functional failure.
 
-### Phase 2: Diff
-- **2.1 Scope:** One file, `bridge_mdb_max.sh`, +138/-0.
-  - Three new helpers: `bridge_mcast_snooping_get`,
-    `bridge_mcast_hash_max_get`, `bridge_mdb_entries_count`.
-  - One new test, `test_maxgroups_hash_max`, with 12 wrappers covering
-    8021d, 8021q and 8021qvs × cfg4/ctl4/cfg6/ctl6.
-  - Wired into the existing `test_*_maxgroups_*` suites. `ALL_TESTS` is
-    unchanged.
-- **2.2 Flow:** Only adds a test. At the end it restores state: `mdb
-  flush`, re-enable snooping, restore `hash_max`, maxgroups back to 0.
-- **2.3 Category:** Not a kernel bug fix. It is a regression test for an
-  MDB-exhaustion bug. Without the fix, a host behind a port that hit its
-  limit can disable snooping on the whole bridge.
-- **2.4 Quality/risk:** Shell only. It cannot affect any running kernel.
+## Phase 2: Diff
 
-### Phase 3: Git history
-- **3.1 Blame:** The file comes from 3446dcd7df05e ("Add a new
-  selftest"). The latest local change is a8470953b4caf. The kernel bug
-  comes from b57e8d870d522, first in the v6.3 cycle, so it is present
-  here.
-- **3.2 Fixes target:** None on the test itself. The companion fix
-  carries `Fixes: b57e8d870d52`, which is in this tree.
-- **3.3 Related commits:** The companion fix is upstream 1d0590f96fa41,
-  which is the direct parent of the test (`next-20261021~174^2~12^2~1`).
-  In 7.3.y it is 3842c22aaf34d, and `git merge-base --is-ancestor`
-  confirms it is in HEAD.
-- **3.4 Author:** Ido Schimmel wrote the original `bridge_mdb_max` test
-  and the fix.
-- **3.5 Dependencies:**
-  - The `{cfg,ctl}{4,6}_entries_add` helpers already take `n` and `grp`
-    arguments (file lines 186-312).
-  - `bridge mdb flush` is already used in the file (lines 1293, 1313,
-    1335).
-  - It applies standalone.
-
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds one revision only (v1). The series is
-  "[PATCH net 0/2] bridge: mcast: Fix MDB exhaustion by rejected
-  entries". The 5-message thread has the cover letter, both patches,
-  Gabriel Goller's Tested-by/Reviewed-by and the patchwork-bot "applied"
-  notice. There are no objections and no explicit stable discussion.
-- **4.2** Bridge maintainer Nikolay acked it, and the net maintainer
-  applied it.
-- **4.3** The fix's report is from Yunlong Ma (in 3842c22aaf34d's
-  Closes:). The test has no report of its own.
-- **4.4** It is a 2-patch series, and patch 1 is already in 7.3.y.
-- **4.5** I found no stable-specific discussion in the thread. I did not
-  do a separate lore/stable search.
-
-### Phase 5: Code semantics
-- **5.1-5.4** The test drives the paths the fix changed:
-  - The ctl tests send IGMP/MLD reports, which go through
-    `__br_multicast_add_group()` and then
-    `br_multicast_new_port_group()` failure followed by
-    `br_multicast_del_group()`.
-  - The cfg tests use RTM_NEWMDB, which goes through
-    `br_mdb_add_group()` and `br_mdb_add_group_src_fwd()`. All of these
-    are present in this tree with the fix.
-- **5.5** It follows the same pattern as the existing
-  `test_maxgroups_too_many_entries` tests.
-
-### Phase 6: Local tree
-- **6.1** Both the test file and the fixed kernel code exist here.
-- **6.2** `git diff 335ae22c2e9db~1 HEAD -- bridge_mdb_max.sh` is empty,
-  so the local file matches upstream's pre-image byte for byte. `git
-  apply --check` passes.
-- **6.3** The companion fix is present. The test itself is not.
-
-### Phase 7: Subsystem
-- Selftests for net/bridge multicast snooping. The bridge is in the
-  IMPORTANT tier, and its tests are regularly maintained.
-- 7.3.y already carries selftest backports, for example d9af0b56bb2d3,
-  1c7e736601bf7 and 781f1375270ef.
-
-### Phase 8: Impact and risk
-- **8.1** It affects only people who run kselftests: CI, distros and the
-  stable testing farms.
-- **8.2–8.3** No runtime trigger or failure mode, because no kernel code
+- **2.1** One file, +4/−2. The functions changed are `mhuv3_setup_pbx()`
+  and `mhuv3_setup_mbx()`. It is a surgical change.
+- **2.2** Both `devm_request_threaded_irq()` calls change from
+  `IRQF_ONESHOT` to `IRQF_ONESHOT | IRQF_NO_SUSPEND`. Nothing else
   changes.
-- **8.4**
-  - **Benefit:** a regression check in 7.3.y for a snooping bypass that
-    a host behind a limited port can trigger.
-  - **Risk:** essentially zero. The worst case is a test failure in
-    environments with an old iproute2, and the script already gates on
-    that (line 1423).
+- **2.3** Category: a suspend/resume IRQ-handling fix, the same pattern
+  as other mailbox drivers (see 5.5).
+- **2.4** It is obviously correct.
+  - The IRQ lines are not shared, so the shared-action NO_SUSPEND
+    consistency check in `kernel/irq/pm.c` is not involved.
+  - `__setup_irq` only rejects NO_SUSPEND combined with COND_SUSPEND
+    (`kernel/irq/manage.c:2164`), which this patch does not do.
+  - The driver has no PM ops, so the hardware is never quiesced by the
+    driver and handlers running in noirq are safe.
+  - The flag does not make the IRQ a wakeup source.
+  - Record: very low regression risk.
 
-### Phase 9: Synthesis
-- **For:**
-  - It pairs with a fix already in this tree.
-  - Same author and series.
-  - Acked and tested.
-  - Applies cleanly.
-  - Zero runtime risk.
-  - It checks a security-relevant fix (snooping can be disabled from a
-    port that hit its limit).
-- **Against:** It is not itself a bug fix.
-- **Unresolved:** I did not run the test in a VM.
+## Phase 3: Git history
+
+- **3.1** Both lines come from `ca1a8680b134b` ("mailbox: arm_mhuv3: Add
+  driver"), merged for v6.10. Record: the bug has existed since the
+  driver was added.
+- **3.2** No Fixes: tag. In effect it fixes `ca1a8680b134b`, which is in
+  this tree.
+- **3.3** Local history of the file has only four commits: the driver
+  add, a no_free_ptr change, a typo fix and a dev_err cleanup. Upstream,
+  v7.3..origin/master has this commit (`65dacbb315a2a`) and the later
+  treewide devm_kmalloc_obj conversion, which does not touch these
+  lines. Record: standalone single patch (the RFC "1/1").
+- **3.4** The author is a Rockchip SoC contributor (pmdomain, nvmem,
+  DTS). The reviewer is the MHUv3 maintainer.
+- **3.5** No dependencies. `git apply --check` against v7.3.6 returns
+  rc=0.
+
+## Phase 4: Mailing list
+
+- **4.1** `b4 dig -a` finds one revision only: `[RFC PATCH v1 1/1]`,
+  2026-09-30, <20260930033657.312266-2-finley.xiao@rock-chips.com>. The
+  final commit message adds the "not a wakeup source" sentence, which
+  came out of review.
+- **4.2** Recipients were Sudeep Holla, Cristian Marussi, Jassi Brar,
+  linux-arm-kernel and LKML.
+- **4.3** Sudeep asked whether only functional IRQs (not wakeup) were
+  needed, Finley confirmed, and Sudeep gave Reviewed-by and asked Jassi
+  to take it "for next cycle". There were no NAKs and nobody mentioned
+  stable.
+- **4.4** No series.
+- **4.5** I did not search the stable list.
+
+## Phase 5: Code semantics
+
+- **5.1** Changed functions: `mhuv3_setup_pbx()` and
+  `mhuv3_setup_mbx()`. Both are probe-time IRQ registration called from
+  `mhuv3_irqs_init()`.
+- **5.2 / 5.4** Path to the bug: system suspend → `dpm_suspend_noirq()`
+  → `suspend_device_irqs()` (`drivers/base/power/main.c:1667`) →
+  `dpm_noirq_suspend_devices()` → `genpd_suspend_noirq()` →
+  `genpd_finish_suspend()` → `genpd_sync_power_off()`
+  (`drivers/pmdomain/core.c:1571`) → the SCMI power-domain/clock op →
+  the mailbox transport waits for the reply IRQ.
+  - The SCMI mailbox transport has no atomic or sync-on-return mode,
+    only `.max_rx_timeout_ms = 30` plus `poll_done`, so normal transfers
+    wait on the completion IRQ.
+  - Any user who suspends the system triggers this on a platform that
+    routes SCMI power domains or clocks through MHUv3.
+- **5.3** The threaded handlers do MMIO and call the mailbox RX/TX-done
+  callbacks.
+- **5.5** Other mailbox drivers already use `IRQF_NO_SUSPEND` for the
+  same reason: bcm2835, qcom-cpucp, cix, imx, sprd, tegra-hsp and qcom-
+  ipcc. Precedent:
+  - `dc09f007caed3` ("mailbox: bcm2835: Fix timeout during suspend
+    mode") and `bfa0e78da8ef5` ("mailbox: qcom-cpucp: Mark the irq with
+    IRQF_NO_SUSPEND flag") are both in linux-6.18.y and linux-7.0.y.
+  - `80784b4279702` (cix, v7.1-rc2) is not in 7.0.y.
+
+## Phase 6: This tree
+
+- **6.1** v7.3.6 has the driver and both unpatched `IRQF_ONESHOT`
+  requests (lines 981–983 and 1018–1019).
+- **6.2** It applies cleanly (rc=0).
+- **6.3** No related fix is present.
+
+## Phase 7: Subsystem
+
+- **7.1** `drivers/mailbox` is PERIPHERAL: Arm platforms using MHUv3 as
+  the SCMI transport. In-tree DT user: `arch/arm64/boot/dts/arm/zena-
+  css.dtsi`, where SCMI uses `mbox_db_tx`/`mbox_db_rx` and the reply
+  comes in on the MBX combined IRQ. The Rockchip platform that triggered
+  this is not in-tree.
+- **7.2** The driver gets few changes.
+
+## Phase 8: Impact and risk
+
+- **8.1** Affected: MHUv3 + SCMI platforms only.
+- **8.2** Trigger: every system suspend where SCMI clock or power-domain
+  traffic happens in the noirq phase. It is deterministic, not a race.
+- **8.3** Failure mode: SCMI timeouts during suspend, so domains or
+  clocks are not turned off, or suspend fails or gets stuck in a bad
+  state. Severity MEDIUM-HIGH: broken suspend/resume on affected
+  platforms.
+- **8.4** Benefit is moderate for a specific group of users. Risk is
+  very low (two flag additions, the driver has no PM ops, the same
+  pattern is already in stable for sibling drivers).
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- It fixes a real, deterministic suspend failure.
+- It is a two-flag change.
+- The MHUv3 maintainer reviewed it.
+- Identical NO_SUSPEND fixes for sibling mailbox drivers are already in
+  stable.
+- The driver has been in this tree since v6.10.
+- It applies cleanly.
+
+**Against:**
+- No in-tree DT shows the exact genpd-over-SCMI noirq case. Zena CSS
+  uses SCMI only for DVFS.
+- No Reported-by or Tested-by tag.
+- The maintainer said "next cycle", which reads as not urgent, not as a
+  rejection.
 
 **Stable rules checklist:**
+1. Obviously correct: PASS.
+2. Real bug: PASS (the mechanism checks out in this tree's PM core and
+   genpd code).
+3. Important: PASS (suspend/resume is broken).
+4. Small: PASS (+4/−2).
+5. No new features: PASS (not a wakeup source, no API change).
+6. Applies: PASS.
 
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS (Tested-by, acked) |
-| 2 | Fixes a real bug | PASS, indirectly: it tests the real bug fixed
-by 3842c22aaf34d |
-| 3 | Important issue | PASS for the companion fix (bridge-wide snooping
-disable) |
-| 4 | Small and contained | PASS (+138, test-only) |
-| 5 | No new features or APIs | PASS |
-| 6 | Applies to the local tree | PASS (`apply --check` clean) |
+**Exception category:** it is effectively a hardware/platform suspend
+workaround, the same kind as the sibling mailbox NO_SUSPEND fixes.
 
-- **9.3 Exception category:** A selftest that accompanies a fix
-  backported to the same tree. Stable routinely takes these.
-- **9.4 Decision:** YES.
+## Verification
 
-### Verification
-- [Phase 1] Parsed the tags as listed. There is no Fixes: or Reported-
-  by: on the test.
-- [Phase 2] Diff: one file, +138/-0, three helpers, one test function
-  and 12 wrappers wired into the existing suites.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor 3842c22aaf34d HEAD` reports it
-  is in the tree. Its message names upstream 1d0590f96fa41 and `Fixes:
-  b57e8d870d52`.
-- [Phase 3] `git describe --contains`: 1d0590f96fa41 is the parent of
-  335ae22c2e9db, both in next-20261021, so they are one series.
-- [Phase 3] `git show 3842c22aaf34d`: it adds `br_multicast_del_group()`
-  and calls it on failure in `br_mdb_add_group()`,
-  `br_mdb_add_group_src_fwd()` and `__br_multicast_add_group()`.
-- [Phase 3/6] `git log -- bridge_mdb_max.sh` locally: the latest change
-  is a8470953b4caf.
-- [Phase 3/6] `git diff 335ae22c2e9db~1 HEAD` on that file is empty, so
-  the local copy is identical to the upstream pre-image.
-- [Phase 6] `git apply --check` on the format-patch of 335ae22c2e9db
-  succeeds.
-- [Phase 3.5] grep: the helpers accept `n` and `grp`. `bridge mdb flush`
-  is already used. The iproute2 `mcast_max_groups` gate is at line 1423.
-- [Phase 4] `b4 dig -a`: single v1 revision, 2-patch net series.
-- [Phase 4] `b4 dig -m`: 5 messages with Nikolay's Ack, Goller's
-  Tested/Reviewed and the patchwork-bot applied notice. No NAKs and no
-  stable discussion.
-- [Phase 7] `git log v7.3..HEAD -- tools/testing/selftests/net/` shows 6
-  commits, so selftest backports already happen in 7.3.y.
-- UNVERIFIED: I did not run the test in this tree.
+- [Phase 1] Read the upstream commit `65dacbb315a2a`: tags are author
+  SoB, Sudeep Holla Reviewed-by, Jassi Brar SoB. No
+  Fixes/Reported/Tested/Link.
+- [Phase 2] Diff: +4/−2, only adds `IRQF_NO_SUSPEND` to two
+  `devm_request_threaded_irq()` calls.
+- [Phase 2] `kernel/irq/manage.c:2164` rejects only
+  NO_SUSPEND+COND_SUSPEND. `grep` found no PM ops in `arm_mhuv3.c`.
+- [Phase 3] `git log` on the file shows the driver came from
+  `ca1a8680b134b`, `git describe --contains` puts it in the 6.10 merge
+  window. Upstream v7.3..origin/master has only `65dacbb315a2a` and the
+  later treewide conversion.
+- [Phase 3] `git describe --contains 65dacbb315a2a` → next-20261021, so
+  it is in mainline for v7.4.
+- [Phase 4] `b4 dig -a`: one RFC v1 1/1. `b4 dig -m`: read Sudeep's
+  review and Finley's reply. No NAK, no stable mention.
+- [Phase 5] `drivers/base/power/main.c:1667` calls
+  `suspend_device_irqs()` before `dpm_noirq_suspend_devices()`.
+  `drivers/pmdomain/core.c` shows `genpd_suspend_noirq` →
+  `genpd_finish_suspend` → `genpd_sync_power_off`.
+- [Phase 5] The SCMI mailbox transport has `max_rx_timeout_ms = 30` and
+  no atomic mode, so it is IRQ-completion based.
+- [Phase 5] Sibling fixes `dc09f007caed3` and `bfa0e78da8ef5` are in
+  stable-push/linux-6.18.y and linux-7.0.y.
+- [Phase 6] `git describe HEAD` = v7.3.6. Unpatched lines are present.
+  `git apply --check` rc=0.
+- [Phase 7] MAINTAINERS: MHUv3 maintainers are Sudeep Holla and Cristian
+  Marussi. zena-css.dtsi wires SCMI through MHUv3.
+- UNVERIFIED: whether any in-tree platform hits SCMI clock/genpd traffic
+  in noirq over MHUv3. The reporting Rockchip platform is out of tree,
+  and Zena uses SCMI DVFS only.
+- UNVERIFIED: I did not search the stable list for this patch.
 
 **YES**
 
- .../net/forwarding/bridge_mdb_max.sh          | 138 ++++++++++++++++++
- 1 file changed, 138 insertions(+)
+ drivers/mailbox/arm_mhuv3.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
-index 625162fd7e8b4..4ebffe4588a20 100755
---- a/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
-+++ b/tools/testing/selftests/net/forwarding/bridge_mdb_max.sh
-@@ -399,6 +399,24 @@ bridge_port_vlan_maxgroups_set()
- 	bridge vlan set $locus mcast_max_groups $max
- }
+diff --git a/drivers/mailbox/arm_mhuv3.c b/drivers/mailbox/arm_mhuv3.c
+index 6569c3dda3775..b9addd9e2c41f 100644
+--- a/drivers/mailbox/arm_mhuv3.c
++++ b/drivers/mailbox/arm_mhuv3.c
+@@ -980,7 +980,8 @@ static int mhuv3_setup_pbx(struct mhuv3 *mhu)
  
-+bridge_mcast_snooping_get()
-+{
-+	ip -j -d link show dev br0 |
-+	    jq '.[].linkinfo.info_data.mcast_snooping'
-+}
-+
-+bridge_mcast_hash_max_get()
-+{
-+	ip -j -d link show dev br0 |
-+	    jq '.[].linkinfo.info_data.mcast_hash_max'
-+}
-+
-+bridge_mdb_entries_count()
-+{
-+	bridge -j mdb show dev br0 |
-+	    jq '[.[].mdb[] | [.grp, .src, .vid]] | unique | length'
-+}
-+
- test_ngroups_reporting()
- {
- 	local CFG=$1; shift
-@@ -938,6 +956,114 @@ test_8021qvs_maxgroups_too_many_entries_ctl6()
- 	test_maxgroups_too_many_entries ctl6 port_vlan "dev $swp1 vid 10"
- }
+ 		ret = devm_request_threaded_irq(dev, mhu->cmb_irq, NULL,
+ 						mhuv3_pbx_comb_interrupt,
+-						IRQF_ONESHOT, "mhuv3-pbx", mhu);
++						IRQF_ONESHOT | IRQF_NO_SUSPEND,
++						"mhuv3-pbx", mhu);
+ 		if (ret)
+ 			return ret;
  
-+test_maxgroups_hash_max()
-+{
-+	local CFG=$1; shift
-+	local context=$1; shift
-+	local locus=$1; shift
-+
-+	local hash_max n i
-+
-+	RET=0
-+
-+	hash_max=$(bridge_mcast_hash_max_get)
-+
-+	# Make sure the port has entries, so that max == n is not 0 (no limit).
-+	${CFG}_entries_add "$locus" temp 2 120
-+	check_err $? "$locus: Couldn't add MDB entries"
-+	n=$(bridge_${context}_ngroups_get "$locus")
-+
-+	# Leave room for three more MDB entries.
-+	ip link set dev br0 type bridge \
-+		mcast_hash_max $(($(bridge_mdb_entries_count) + 3))
-+	check_err $? "Couldn't set mcast_hash_max"
-+
-+	# Port at its maximum: (*, G) entries are rejected.
-+	bridge_${context}_maxgroups_set "$locus" "$n"
-+	check_err $? "$locus: Couldn't set maximum"
-+	for i in $(seq 121 124); do
-+		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
-+	done
-+
-+	# One more slot: (*, G) is accepted, (S, G) is rejected.
-+	bridge_${context}_maxgroups_set "$locus" $((n + 1))
-+	check_err $? "$locus: Couldn't set maximum"
-+	for i in $(seq 125 128); do
-+		${CFG}_entries_add "$locus" temp 2 "$i" &> /dev/null
-+	done
-+
-+	[[ $(bridge_mcast_snooping_get) == 1 ]]
-+	check_err $? "Multicast snooping disabled by rejected MDB entries"
-+
-+	bridge mdb flush dev br0
-+	ip link set dev br0 type bridge mcast_snooping 1
-+	ip link set dev br0 type bridge mcast_hash_max "$hash_max"
-+	bridge_${context}_maxgroups_set "$locus" 0
-+	check_err $? "$locus: Couldn't set maximum to 0"
-+
-+	log_test "$CFG: $context maxgroups: rejected entries do not exhaust MDB"
-+}
-+
-+test_8021d_maxgroups_hash_max_cfg4()
-+{
-+	test_maxgroups_hash_max cfg4 port "dev $swp1"
-+}
-+
-+test_8021d_maxgroups_hash_max_ctl4()
-+{
-+	test_maxgroups_hash_max ctl4 port "dev $swp1"
-+}
-+
-+test_8021d_maxgroups_hash_max_cfg6()
-+{
-+	test_maxgroups_hash_max cfg6 port "dev $swp1"
-+}
-+
-+test_8021d_maxgroups_hash_max_ctl6()
-+{
-+	test_maxgroups_hash_max ctl6 port "dev $swp1"
-+}
-+
-+test_8021q_maxgroups_hash_max_cfg4()
-+{
-+	test_maxgroups_hash_max cfg4 port "dev $swp1 vid 10"
-+}
-+
-+test_8021q_maxgroups_hash_max_ctl4()
-+{
-+	test_maxgroups_hash_max ctl4 port "dev $swp1 vid 10"
-+}
-+
-+test_8021q_maxgroups_hash_max_cfg6()
-+{
-+	test_maxgroups_hash_max cfg6 port "dev $swp1 vid 10"
-+}
-+
-+test_8021q_maxgroups_hash_max_ctl6()
-+{
-+	test_maxgroups_hash_max ctl6 port "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_cfg4()
-+{
-+	test_maxgroups_hash_max cfg4 port_vlan "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_ctl4()
-+{
-+	test_maxgroups_hash_max ctl4 port_vlan "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_cfg6()
-+{
-+	test_maxgroups_hash_max cfg6 port_vlan "dev $swp1 vid 10"
-+}
-+
-+test_8021qvs_maxgroups_hash_max_ctl6()
-+{
-+	test_maxgroups_hash_max ctl6 port_vlan "dev $swp1 vid 10"
-+}
-+
- test_maxgroups_too_many_cross_vlan()
- {
- 	local CFG=$1; shift
-@@ -1177,6 +1303,7 @@ test_8021d_maxgroups_cfg4()
- 	test_8021d_maxgroups_zero_cfg4
- 	test_8021d_maxgroups_too_low_cfg4
- 	test_8021d_maxgroups_too_many_entries_cfg4
-+	test_8021d_maxgroups_hash_max_cfg4
- }
+@@ -1016,7 +1017,8 @@ static int mhuv3_setup_mbx(struct mhuv3 *mhu)
+ 				     "MBX combined IRQ is missing !\n");
  
- test_8021d_maxgroups_ctl4()
-@@ -1184,6 +1311,7 @@ test_8021d_maxgroups_ctl4()
- 	test_8021d_maxgroups_zero_ctl4
- 	test_8021d_maxgroups_too_low_ctl4
- 	test_8021d_maxgroups_too_many_entries_ctl4
-+	test_8021d_maxgroups_hash_max_ctl4
- }
- 
- test_8021d_maxgroups_cfg6()
-@@ -1191,6 +1319,7 @@ test_8021d_maxgroups_cfg6()
- 	test_8021d_maxgroups_zero_cfg6
- 	test_8021d_maxgroups_too_low_cfg6
- 	test_8021d_maxgroups_too_many_entries_cfg6
-+	test_8021d_maxgroups_hash_max_cfg6
- }
- 
- test_8021d_maxgroups_ctl6()
-@@ -1198,6 +1327,7 @@ test_8021d_maxgroups_ctl6()
- 	test_8021d_maxgroups_zero_ctl6
- 	test_8021d_maxgroups_too_low_ctl6
- 	test_8021d_maxgroups_too_many_entries_ctl6
-+	test_8021d_maxgroups_hash_max_ctl6
- }
- 
- test_8021q_maxgroups_cfg4()
-@@ -1205,6 +1335,7 @@ test_8021q_maxgroups_cfg4()
- 	test_8021q_maxgroups_zero_cfg4
- 	test_8021q_maxgroups_too_low_cfg4
- 	test_8021q_maxgroups_too_many_entries_cfg4
-+	test_8021q_maxgroups_hash_max_cfg4
- }
- 
- test_8021q_maxgroups_ctl4()
-@@ -1212,6 +1343,7 @@ test_8021q_maxgroups_ctl4()
- 	test_8021q_maxgroups_zero_ctl4
- 	test_8021q_maxgroups_too_low_ctl4
- 	test_8021q_maxgroups_too_many_entries_ctl4
-+	test_8021q_maxgroups_hash_max_ctl4
- }
- 
- test_8021q_maxgroups_cfg6()
-@@ -1219,6 +1351,7 @@ test_8021q_maxgroups_cfg6()
- 	test_8021q_maxgroups_zero_cfg6
- 	test_8021q_maxgroups_too_low_cfg6
- 	test_8021q_maxgroups_too_many_entries_cfg6
-+	test_8021q_maxgroups_hash_max_cfg6
- }
- 
- test_8021q_maxgroups_ctl6()
-@@ -1226,6 +1359,7 @@ test_8021q_maxgroups_ctl6()
- 	test_8021q_maxgroups_zero_ctl6
- 	test_8021q_maxgroups_too_low_ctl6
- 	test_8021q_maxgroups_too_many_entries_ctl6
-+	test_8021q_maxgroups_hash_max_ctl6
- }
- 
- test_8021qvs_maxgroups_cfg4()
-@@ -1234,6 +1368,7 @@ test_8021qvs_maxgroups_cfg4()
- 	test_8021qvs_maxgroups_zero_cross_vlan_cfg4
- 	test_8021qvs_maxgroups_too_low_cfg4
- 	test_8021qvs_maxgroups_too_many_entries_cfg4
-+	test_8021qvs_maxgroups_hash_max_cfg4
- 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg4
- }
- 
-@@ -1243,6 +1378,7 @@ test_8021qvs_maxgroups_ctl4()
- 	test_8021qvs_maxgroups_zero_cross_vlan_ctl4
- 	test_8021qvs_maxgroups_too_low_ctl4
- 	test_8021qvs_maxgroups_too_many_entries_ctl4
-+	test_8021qvs_maxgroups_hash_max_ctl4
- 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl4
- }
- 
-@@ -1252,6 +1388,7 @@ test_8021qvs_maxgroups_cfg6()
- 	test_8021qvs_maxgroups_zero_cross_vlan_cfg6
- 	test_8021qvs_maxgroups_too_low_cfg6
- 	test_8021qvs_maxgroups_too_many_entries_cfg6
-+	test_8021qvs_maxgroups_hash_max_cfg6
- 	test_8021qvs_maxgroups_too_many_cross_vlan_cfg6
- }
- 
-@@ -1261,6 +1398,7 @@ test_8021qvs_maxgroups_ctl6()
- 	test_8021qvs_maxgroups_zero_cross_vlan_ctl6
- 	test_8021qvs_maxgroups_too_low_ctl6
- 	test_8021qvs_maxgroups_too_many_entries_ctl6
-+	test_8021qvs_maxgroups_hash_max_ctl6
- 	test_8021qvs_maxgroups_too_many_cross_vlan_ctl6
- }
- 
+ 	ret = devm_request_threaded_irq(dev, mhu->cmb_irq, NULL,
+-					mhuv3_mbx_comb_interrupt, IRQF_ONESHOT,
++					mhuv3_mbx_comb_interrupt,
++					IRQF_ONESHOT | IRQF_NO_SUSPEND,
+ 					"mhuv3-mbx", mhu);
+ 	if (ret)
+ 		return ret;
 -- 
 2.53.0
 
