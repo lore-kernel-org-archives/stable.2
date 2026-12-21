@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873592;
-	b=g6k0vhOBHxlYAVIEMAyVtTQiSzBL8DM45LO7Oi4lmfTnrRgw/hLdruGosSU0b2q06T2s
-	 vTIFJ3YKzh+fZ36ro4/NEK0NgCPLEOGqeM/69vZXMAN6IHPA+K4xilPi5Uvc1YsihHCrz
-	 plcVJOvhio54xvYvBL7rqDIdiZr+o4WaTTsdmz32LTp86dT/2M0inAQv+oJSpDsE/CVG3
-	 d6THphAgdSu//GxkcBsqDN+aiTNsWX3bHVdwETc2ccPQMG3Pwg84tDm5jKCAvEBtcrIo+
-	 WCwKY1pgc9IjIGp6VRA9tD3vMy+bI/nMFkSkLb26QHSqNviABEclocTsEYUo0ni+Fhw==
+	t=1797873608;
+	b=c7p4MJhW1gBxmOqFMD2ZH001u+YT7UMtQi0vaENXD0id+TU7IM5O2c5bQCCaqITBgr1E
+	 XStEzOQqVTjGibBblLNN7irQP+X4gn4hd4hnP8EnxxVhIokzo3dMsLBWv76Y8CtUVVSXt
+	 5CWBcYQlIDNEkedZsBE1CtS8YGPE/6biCmmbekJpzJy/AeqkzveZaMMfbXoNarE2jWW51
+	 97IFXv2Pszw3AmK4Iv08K8iRSTl5Qjs3rVWRXHpKptmF9QySQaPIJRQuKq22w/H6ieIIE
+	 tcP3DrJ3+Cs6v9n0Ujf1yrYSjIVHimHk6vAhcm7an8DuX+tTPCQTpRC4YDn99a77Rrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873608;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=yRTUCyUDen8dk8WYu71XR3vmIBeEl66yjjIRIdGFy4Y=;
-	b=ivM1L4g91D7K9TpkYbLYfxceHFvlTQrYLGkUHM2DBmgp6k64ZPPyYmZD2HIKhwMeC8aH
-	 o4a9VZc3G/vMFv+cQjO3SaVMaqRoG2q8t+npGpaxJbFazViQq6VxvFII9ONFAq6eoZk7m
-	 k2D3wSjwlJ6c4qxKvcWYjQuEAQvrihtF/ujj+Z03AIByG0RlLoy4YxCWTly2OOTLOWeyY
-	 UInigqc7Agw7mCNgBfnkVy/zreA81jk3GgfldhEZydVjZWw86gXc3upeCOXmpNCVpMhM7
-	 Y2G0RIcUShnAa1ebloFoSGoOJgi2kfIqkk2V4G3jbm9bEhKgyzWwD5TlyXo1aLEbAUg==
+	bh=81f1AJ9UM+gS7KTTLxCJoP92SaVBbJJgVpqJ6I284V8=;
+	b=hYIDLbRFfwiWj6undh+8ESbdN9nCCAI97OxYHKW2GuVF2AN/ODhItOVTuFe/OG7aeLC+
+	 XScELlVNae9x75pU131gkMsi24NVmct9bFBz8ptOkROYH7vFI6+JQtEtD92u5LfE/oVvH
+	 rGpQwZisvL07i4lg/ZmplmaMe1CQu36Bh9rFFaGva1m+R9viv9W9smLZVRYyHPmCrFze3
+	 sILqK2fPibbGdArKjFoFGC26ggH4mKhF7gzvqb0hJr1uHiFDMYSYizBxO6HEZbWjkI9MZ
+	 f7H27SfOA5SK4iyvdiB4pDRKayKCUFWKDBMrSLNZbEKXXqMzp2xfYNb/TmkSir82f9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+ICSJ3l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5N1ur5D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A225606DA66;
-	Mon, 21 Dec 2026 17:19:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6136097328;
+	Mon, 21 Dec 2026 17:20:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T+ICSJ3l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA8351F000D9;
-	Mon, 21 Dec 2026 17:19:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5N1ur5D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEDF51F000DD;
+	Mon, 21 Dec 2026 17:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873591;
-	bh=yRTUCyUDen8dk8WYu71XR3vmIBeEl66yjjIRIdGFy4Y=;
+	s=k20260515; t=1797873607;
+	bh=81f1AJ9UM+gS7KTTLxCJoP92SaVBbJJgVpqJ6I284V8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T+ICSJ3lEXL4l/fOtn9uKD3ayu5H6N34NJmsUccnvVTDu2V8c31BcVcyi4bO8zplb
-	 rJrmfnQanPJ/ZXChkmMG5YDVJU1Chg11pHAdxk0DFLP1tS/FsjP2XoLoNmgmqvSLAL
-	 1Ga+p9d5E35aF+03YjZC3FGdXszjIFtuwwSpMsrIxrtKish/Lp1L1DIRvHhCQalfG7
-	 kx5koBUeB/V4FKMKhpouk1ceHEO+ihmcZjkVhkCX7kShX9cxPG750GnUlu/ha4DXCd
-	 G6kfzqKDuRSyg3/yg2VIK0eMGOe3fpaPGnORUgauINzVpRk7H+7n1OXLVEGebA0WUi
-	 JYwtzdT6veXag==
+	b=j5N1ur5DGhLxBAOuSveR7ZwI/BmSXGCuZc4SUsZpv/7HMWk/mxJoM0WOSEi2FsdF0
+	 JtcnRBeGfvly3SW/77ppOYdXf8ImkqcZU3/7QB1xUTs6LMr/3gJv6EaChIxlrgNQY2
+	 6zBPvPCqj5s0KRSPqYLD69szMJ1wvoEH0VFWxcxvthIvzVUICIfTTl9wATZdjJpBpE
+	 4PkKOWLBuH1j8uBkHPSjzWF4LtUHySt2EpBKYXAimsxmtSDDvGKMMaKDfYISUt5l+K
+	 u3qtLDbbPJVQYwwtIhRd9TydnUTrsUGxkyMS5+HKY/kyNBxfVUhMWQTqAFPQ5/TTQg
+	 jCm6YSrS2d02A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Alex Williamson <alex@shazbot.org>,
-	Sasha Levin <sashal@kernel.org>,
-	linux-pci@vger.kernel.org,
+Cc: Sasha Levin <sashal@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] PCI: Add device-specific reset for Qualcomm SDX62/SDX65 modems
-Date: Mon, 21 Dec 2026 11:52:07 -0500
-Message-ID: <20261221171316.1184659-212-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests: probe for sanitizer support in fchmodat2 and openat2
+Date: Mon, 21 Dec 2026 11:52:17 -0500
+Message-ID: <20261221171316.1184659-222-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,409 +69,360 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>
+[ Upstream commit e00d0eb8e3e7cb0ce97f40225a3642d3f8118d02 ]
 
-[ Upstream commit 39e0f013dbe2a3267fda037cd84f8ae344282803 ]
+The fchmodat2 and openat2 tests are always built with -fsanitize=address
+and -fsanitize=undefined. Toolchains without the sanitizer runtimes,
+such as clang without the compiler-rt package, cannot link them and the
+tests fail to build:
 
-Qualcomm SDX62/SDX65 5G modems (17cb:0308) lack working reset methods for
-VFIO passthrough scenarios. These devices have no FLR capability, advertise
-NoSoftRst+ (blocking PM reset), and have broken bus reset.
+  ld: cannot find /usr/lib/llvm-21/lib/clang/21/lib/x86_64-unknown-linux-gnu/libclang_rt.asan_static.a: No such file or directory
 
-Standard reset methods were already disabled for these devices by commit
-6a4f64c3a3ad ("PCI: Avoid SBR for Qualcomm WCN6855/WCN7850 WiFi,
-SDX62/SDX65 modems") because they were not working (quirk_no_bus_reset).
+The same happens with USERLDFLAGS=-static, which AddressSanitizer does
+not support. KernelCI's clang builds fail this way on every
+architecture.
 
-VFIO attempts to reset devices on every reassignment. Without a proper
-reset capability, these devices never successfully initialize even on first
-VM assignment.
+Link an empty program with the sanitizer flags first, and only add them
+when that works. With the runtimes available the tests are built as
+before.
 
-Add a device-specific reset method using BAR-space hardware reset registers
-that exist in these devices.
-
-SDX62/SDX65 modem devices use MHI SoC reset via BAR0 (sequence from MHI
-driver: mhi_soc_reset(), mhi_pci_reset_prepare()):
-
-  - Write reset request to offset 0xb0
-  - Wait 2 seconds for reset completion
-
-These are true hardware reset mechanisms (not power management or firmware
-error recovery), providing proper device reset for VFIO scenarios, allowing
-to enforce isolation between successive passthrough users.
-
-Testing shows stable operation over 109 VM crash/reset cycles. Device-
-specific reset is position #1 in the reset hierarchy, so these Qualcomm
-devices will use hardware reset as their primary reset method.
-
-Signed-off-by: Jose Ignacio Tornos Martinez <jtornosm@redhat.com>
-Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
-Acked-by: Alex Williamson <alex@shazbot.org>
-Link: https://patch.msgid.link/20261005105436.83962-2-jtornosm@redhat.com
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261103142756.132111-1-sashal@kernel.org
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `39e0f013dbe2` to the checked-out **v7.3.6** tree. This tree
-disables the broken secondary bus reset for Qualcomm `17cb:0308` and has
-no device-specific replacement. The author reports that the modem fails
-to initialize even on first VM assignment and that the hardware reset
-worked across **109 VM crash/reset cycles**. Both patch hunks apply
-without edits, and I compiled the patched PCI quirks object against this
-checkout. [Modem patch and test report](https://lore.kernel.org/all/2026
-1005105436.83962-2-jtornosm@redhat.com/)
+Backport `e00d0eb8e3e7` to the checked-out **v7.3.6** tree. I reproduced
+both reported build failures. With either static GCC linking or Clang
+missing its sanitizer runtimes, the original Makefiles produced **zero
+of five** selftest binaries. The patch produced **all five** in both
+configurations. Ordinary GCC and Clang builds retained both sanitizers.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `PCI`, action `Add`. The claimed intent is
-  to restore working reset for SDX62/SDX65 modems used with VFIO
-  passthrough.
-- **1.2 Record:** `Signed-off-by: Jose Ignacio Tornos Martinez
-  <jtornosm@redhat.com>`, `Signed-off-by: Bjorn Helgaas
-  <bhelgaas@google.com>`, `Reviewed-by: Manivannan Sadhasivam
-  <mani@kernel.org>`, `Acked-by: Alex Williamson <alex@shazbot.org>`,
-  and the `Link` below. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, or stable `Cc` trailers. The test result appears in the body.
-  [Commit’s Link trailer](https://patch.msgid.link/20261005105436.83962-
-  2-jtornosm@redhat.com)
-- **1.3 Record:** The author identifies three hardware constraints. The
-  modem lacks PCIe Function Level Reset (FLR), advertises `NoSoftRst+`,
-  and fails secondary bus reset (SBR). The reported symptom is failed
-  **guest modem initialization**. The message names the earlier SBR
-  quirk, gives no first affected kernel version, and reports no host
-  crash or stack trace.
-- **1.4 Record:** Despite the verb “Add,” this fixes an observed failure
-  on supported hardware. The host gains a way to reset the modem without
-  a bound MHI driver. [Author’s explanation of the first-assignment fail
-  ure](https://lore.kernel.org/all/20260917065918.13357-1-
-  jtornosm@redhat.com/)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `selftests`, verb `probe`. The patch checks
+whether the toolchain can link with sanitizers before enabling them for
+`fchmodat2` and `openat2`. |
+| 1.2 Tags | `Signed-off-by: Sasha Levin <sashal@kernel.org>` · `Link:`
+[original submission](https://patch.msgid.link/20261103142756.132111-1-
+sashal@kernel.org) · `Signed-off-by: Christian Brauner (Amutable)
+<brauner@kernel.org>`. These are the complete trailers. |
+| 1.3 Body | The author reports a missing Clang ASan archive and a
+second failure with `USERLDFLAGS=-static`. The symptom is a link error
+while building the tests. The message identifies Clang 21 and reports
+failures across KernelCI architectures. It gives no affected kernel-
+version range. [Commit](https://linux.googlesource.com/linux/kernel/git/
+torvalds/linux.git/+/e00d0eb8e3e7cb0ce97f40225a3642d3f8118d02) |
+| 1.4 Hidden fix | The build failure is explicit. The subject describes
+the remedy, and the body supplies the linker diagnostic. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `drivers/pci/quirks.c` is the sole file, with **40
-  insertions and zero deletions**. The first hunk adds two constants and
-  `reset_qualcomm_modem()`. The second adds one reset-table entry.
-  `reset_hinic_vf_dev()` appears only as surrounding context.
-- **2.2 Record:** In the first hunk, a capability probe returns success
-  without touching the modem. An actual reset requires D0, saves
-  `PCI_COMMAND`, enables memory decoding, and maps BAR0. Mapping failure
-  restores the command word and returns `-ENODEV`. Success writes bit 0
-  at offset `0xb0`, reads the register to flush the posted write, waits
-  two seconds, unmaps BAR0, and restores the command word. The second
-  hunk routes only `17cb:0308` to this callback.
-- **2.3 Record:** This is a hardware reset quirk. It makes the modem’s
-  existing MHI SoC reset available through the PCI reset framework. The
-  local MHI code corroborates the register, bit, readback, and delay.
-  [MHI register definitions](/home/sasha/linux-
-  cve/drivers/bus/mhi/host/internal.h:15) · [MHI reset
-  implementation](/home/sasha/linux-cve/drivers/bus/mhi/host/main.c:171)
-  · [MHI reset preparation](/home/sasha/linux-
-  cve/drivers/bus/mhi/host/pci_generic.c:1518)
-- **2.4 Record:** The change is contained and balances the mapping and
-  command-register changes. Its main limitation is that the readback
-  flushes the write and the delay allows completion, but the callback
-  does not independently verify completion. An actual reset adds a two-
-  second wait for the matching device.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | Two Makefiles, one hunk each, each **+13/−5**. Total
+**+26/−10**. No C functions change. [fchmodat2
+Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/fchmodat2/Makefile:3) · [openat2
+Makefile](/home/sasha/linux-
+cve/tools/testing/selftests/filesystems/openat2/Makefile:3) |
+| 2.2 Before and after | Both hunks remove the unconditional sanitizer
+flags and include `lib.mk` before probing, so the probe sees the
+selected `CC` and `USERLDFLAGS`. `fchmodat2` retains its one program.
+`openat2` retains its four programs and its `helpers.h` dependency. |
+| 2.3 Mechanism | During Makefile evaluation, the compiler links a
+trivial `main` with ASan, UBSan and, on the non-LLVM path, `-static-
+libasan`. A successful link enables the flag set. A failed link leaves
+it out. The probe does not execute the resulting program. |
+| 2.4 Quality and risk | The probe tests the operation that failed,
+including the link step. I verified two limits on `fchmodat2`. First,
+the new flag order overrides an explicit `USERCFLAGS=-fno-sanitize=all`
+on a capable GCC build. Second, putting Clang’s runtime-directory
+override solely in `CPPFLAGS` makes the probe miss it and the real link
+still fail. The first is a behavior change. The second is a
+configuration the patch leaves unfixed. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the local `0x0308` SBR prohibition to
-  `6a4f64c3a3ad`, first present in v7.2-rc1. That commit documented an
-  existing hardware failure. The modem’s MHI ID goes back to
-  `49d38ebb6faa`, first present in v5.13-rc1. Neither date establishes
-  the first failed VFIO assignment. [Local SBR quirk](/home/sasha/linux-
-  cve/drivers/pci/quirks.c:3820)
-- **3.2 Record:** There is no `Fixes` target. I followed the body’s
-  reference instead. `6a4f64c3a3ad` is an ancestor of local `HEAD`; its
-  entire modem change was to disable SBR. The intervening local file
-  history contains no replacement modem reset.
-- **3.3 Record:** The companion commit `2973773a8c01` adds a separate
-  WLAN reset and has the modem commit as its parent. Recent local quirks
-  changes concern other devices, including an NVMe MMIO fix. The modem
-  patch stands alone.
-- **3.4 Record:** Jose Ignacio Tornos Martinez also authored the
-  Qualcomm SBR quirk and the MediaTek MT7925 FLR quirk. Local
-  `MAINTAINERS` identifies Bjorn Helgaas as PCI maintainer, Manivannan
-  Sadhasivam as MHI maintainer, and Alex Williamson as VFIO maintainer.
-  [PCI](/home/sasha/linux-cve/MAINTAINERS:21116) ·
-  [MHI](/home/sasha/linux-cve/MAINTAINERS:17644) ·
-  [VFIO](/home/sasha/linux-cve/MAINTAINERS:28654)
-- **3.5 Record:** The reset table, callback signature, IOMMU
-  prepare/done wrapper, and MMIO helpers exist locally. The candidate
-  calls no MHI driver symbol and needs neither the WLAN patch nor the
-  general D3cold infrastructure proposed in earlier revisions. [Local
-  reset dispatcher](/home/sasha/linux-cve/drivers/pci/quirks.c:4286)
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `openat2` required both sanitizers from its
+introduction in `b28a10aedcd4d`, first released in v5.6. `fchmodat2` did
+so from `4859c257d2959`, first released in v6.6. Both commits are
+ancestors of local `HEAD`. Blame identifies later edits to the current
+lines, but the original Makefiles establish when the requirement began.
+|
+| 3.2 Fixes target | There is no `Fixes:` trailer. The two introducing
+commits were verified directly. |
+| 3.3 Related changes | `c652df8a4a9d7` added static libasan linkage.
+`ed3994ac847e0` and `442b15a2d7a3f` later made `-static-libasan`
+conditional for Clang compatibility. Both Makefiles continued to require
+ASan and UBSan. The subsequent `openat2` directory move and
+`O_EMPTYPATH` addition are present locally. |
+| 3.4 Author | Sasha Levin also authored the nearby `mount_setattr`
+build fix `8fa19db00bf36` and `statmount` format fix `de48f2a93e4f2`.
+`MAINTAINERS` lists Shuah Khan for kselftest and Christian Brauner as a
+VFS maintainer. |
+| 3.5 Dependencies | The patch needs only the compiler selection, user
+flags, and link rules already in local `lib.mk`. Neither neighboring fix
+is required. The build succeeded with this patch alone. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched v15 patch 1/2 by patch ID. `b4 dig
-  -a` found v5–v9, v11–v13, and v15. Direct archive research located the
-  earlier proposals, v10, and v14. V14 split modem and WLAN support. V15
-  clarified the earlier SBR quirk and isolation rationale. The v14 and
-  v15 modem diffs have identical patch IDs. V15 was the latest revision
-  found. No final NAK appeared in the reviewed thread. [V14 cover](https
-  ://lore.kernel.org/all/20260917071651.14174-1-jtornosm@redhat.com/) ·
-  [V15 cover](https://lore.kernel.org/all/20261005105436.83962-1-
-  jtornosm@redhat.com/)
-- **4.2 Record:** `b4 dig -w` confirmed the PCI, MHI, and VFIO
-  maintainers were included, alongside the PCI, MHI, wireless, ath11k,
-  ath12k, and kernel lists. Williamson acknowledged the patch and
-  distinguished the demonstrated repeatability from the hardware
-  assurance needed for isolation. An automated reviewer questioned
-  whether restoring `PCI_COMMAND` could enable decoding with cleared
-  BARs. The author explained that this internal reset preserves PCI
-  configuration, and the MHI maintainer confirmed that the PCIe link
-  remains available during SoC reset. [VFIO review](https://lore.kernel.
-  org/all/20261002170949.59c3d47a@shazbot.org/) · [Author’s BAR response
-  ](https://lore.kernel.org/all/20261005120059.111630-1-
-  jtornosm@redhat.com/) · [MHI maintainer’s explanation](https://lore.ke
-  rnel.org/all/d35ftvppjovbyb3va5ok3yy2l5ng2jliqidqa4szp7hrgalrf4@rbhj2e
-  hrff3l/)
-- **4.3 Record:** The linked submission and earlier author reply
-  document the first-assignment failure. The author reports 109
-  successful cycles with the fix. I found no independent reporter,
-  affected-user count, or separate modem-specific test log. [Failure rep
-  ort](https://lore.kernel.org/all/20260917065918.13357-1-
-  jtornosm@redhat.com/) · [Test report](https://lore.kernel.org/all/2026
-  1005105436.83962-2-jtornosm@redhat.com/)
-- **4.4 Record:** Patch 2/2 covers WLAN IDs `17cb:1103` and `17cb:1107`
-  with a different register sequence. It supplies no prerequisite for
-  the modem. [Companion patch](https://lore.kernel.org/all/2026100510543
-  6.83962-3-jtornosm@redhat.com/)
-- **4.5 Record:** The stable archive returned discussion of the earlier
-  SBR quirk. Searches for the modem-reset subject and for `17cb:0308`
-  with VFIO found no separate stable nomination or objection for this
-  candidate. [Earlier SBR quirk on the stable list](https://lore.kernel.
-  org/stable/20260930152438.805769021@linuxfoundation.org/)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
+found one revision, v1, submitted November 3, 2026. The thread contains
+the submission and Brauner’s November 5 reply accepting it into
+`vfs.fixes`. It contains no objection, requested revision, or stable
+nomination. [Submission](https://patch.msgid.link/20261103142756.132111-
+1-sashal@kernel.org) · [Maintainer
+reply](https://lore.kernel.org/all/20261105-erlauben-zureden-
+fanartikel-4e2f6df8cb89@brauner/) |
+| 4.2 Recipients | Shuah Khan, Christian Brauner, Aleksa Sarai, John
+Hubbard, Nathan Chancellor, and the kselftest, fsdevel, LLVM, and kernel
+lists were included. Brauner replied. The commit carries no formal
+`Reviewed-by:` or `Tested-by:` trailer. [Original
+recipients](https://lists.openwall.net/linux-kernel/2026/11/03/2517) |
+| 4.3 Report and testing | The submission records x86-64 testing with
+GCC 16 and Clang 21, including successful fallback builds and matching
+test results. The archive search found the patch thread. Independent
+KernelCI job logs, the architecture count, and the number of affected
+users remain unverified. [Author’s test report](https://www.mail-
+archive.com/linux-kselftest%40vger.kernel.org/msg31423.html) |
+| 4.4 Series | Standalone patch. `b4 dig -a` found a single patch, and
+Brauner identified it as `[1/1]`. |
+| 4.5 Stable discussion | The stable archive returned “No results found”
+for both the exact subject and a query combining `fchmodat2`, `openat2`,
+and `compiler-rt`. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Build-path analysis
 
-- **5.1 Record:** `reset_qualcomm_modem()` is the only new function. The
-  other change registers it in `pci_dev_reset_methods[]`.
-- **5.2 Record:** During enumeration, `pci_init_reset_methods()` probes
-  the available methods. `device_specific` is first in the default
-  order. Actual function resets use `__pci_reset_function_locked()`,
-  which asserts the device lock and permits sleeping.
-  `pci_dev_specific_reset()` matches the vendor/device pair, then its
-  wrapper invokes the callback. [Reset ordering and
-  execution](/home/sasha/linux-cve/drivers/pci/pci.c:5190) ·
-  [Enumeration](/home/sasha/linux-cve/drivers/pci/probe.c:2684)
-- **5.3 Record:** The callback uses PCI config reads/writes,
-  `pci_iomap()`, `iowrite32()`, `ioread32()`, `msleep()`, and
-  `pci_iounmap()`. Only the actual reset performs MMIO or sleeps. The
-  existing PCI wrapper handles IOMMU preparation and completion.
-- **5.4 Record:** VFIO device open reaches `vfio_pci_core_enable()` and
-  `pci_try_reset_function()`. An unsupported reset leaves `reset_works`
-  false and open can continue, explaining why guest initialization is
-  the relevant symptom. `VFIO_DEVICE_RESET` checks `reset_works`; close
-  also attempts function reset when supported and locking succeeds. PCI
-  sysfs `reset` is another caller. [VFIO open](/home/sasha/linux-
-  cve/drivers/vfio/pci/vfio_pci_core.c:598) · [VFIO reset
-  ioctl](/home/sasha/linux-cve/drivers/vfio/pci/vfio_pci_core.c:1301) ·
-  [VFIO close](/home/sasha/linux-
-  cve/drivers/vfio/pci/vfio_pci_core.c:778) · [PCI
-  sysfs](/home/sasha/linux-cve/drivers/pci/pci-sysfs.c:1556)
-- **5.5 Record:** The native MHI reset is the closest analogue. The NVMe
-  quirk also temporarily enables memory decoding, and the HiNIC quirk
-  maps BAR0. One consequence outside VFIO is visible in the call chain:
-  with the native MHI driver bound, a PCI reset that invokes its
-  `reset_prepare` callback can run the MHI reset and delay there, then
-  again in the new quirk. That is additional reset latency on this
-  device. [PCI reset preparation](/home/sasha/linux-
-  cve/drivers/pci/pci.c:5134) · [MHI callback
-  registration](/home/sasha/linux-
-  cve/drivers/bus/mhi/host/pci_generic.c:1623)
+| Step | Record: |
+|---|---|
+| 5.1 Modified functions | None. The affected entry points are the two
+suite Makefiles. |
+| 5.2 Callers | The selftests Makefile lists both suites in `TARGETS`.
+Its `all` recipe invokes each suite’s Makefile. Direct per-suite builds
+use the same rules. [Target list](/home/sasha/linux-
+cve/tools/testing/selftests/Makefile:34) · [Recursive
+build](/home/sasha/linux-cve/tools/testing/selftests/Makefile:227) |
+| 5.3 Callees | `lib.mk` selects GCC or Clang, incorporates `USERCFLAGS`
+and `USERLDFLAGS`, and invokes `$(LINK.c)` for generated C programs.
+[Compiler selection](/home/sasha/linux-
+cve/tools/testing/selftests/lib.mk:3) · [Flags and link
+recipe](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:205) |
+| 5.4 Reachability | A user building either suite reaches the affected
+link step. I reproduced it as UID 1000. The failure occurs before any
+selftest syscall runs. |
+| 5.5 Siblings | A selftest Makefile search found the unconditional
+ASan/UBSan pair in these two suites. BPF gates ASan on `ASAN`, and
+nolibc probes a UBSan trap-mode compiler option. |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
-  `1a0388846138`. The Makefile agrees. This checkout contains the modem
-  ID and SBR prohibition, and its device-specific reset table has no
-  Qualcomm modem entry. Its PCI code rejects FLR without the capability
-  and rejects PM reset when `PCI_PM_CTRL_NO_SOFT_RESET` is set. [Local
-  reset table](/home/sasha/linux-cve/drivers/pci/quirks.c:4268) · [FLR
-  check](/home/sasha/linux-cve/drivers/pci/pci.c:4484) · [PM
-  check](/home/sasha/linux-cve/drivers/pci/pci.c:4569)
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks with
-  a 35-line offset and no edits. I applied the diff to a temporary copy
-  of the exact `HEAD` file and compiled it against the checkout’s
-  configured x86-64 headers. `nm` confirmed `reset_qualcomm_modem` in
-  the object.
-- **6.3 Record:** The local table, matching-ID search, and path-limited
-  history show no equivalent PCI reset. The native MHI helper requires
-  an MHI controller and does not register a PCI reset method for VFIO.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Both local Makefiles contain the unconditional sanitizer
+flags. Both failures reproduced here. |
+| 6.2 Backport difficulty | **Clean apply.** The local Makefile blobs
+exactly match the candidate’s parent in both paths. `git apply --check
+--verbose` succeeded. No path or context adjustment is needed. |
+| 6.3 Equivalent fix | The local file histories and current recipes show
+the earlier Clang flag fix but no equivalent link probe. The pre-patch
+build results confirm the bug persists. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT** for affected users. The code lives in
-  PCI core quirks, but the callback matches one vendor/device pair.
-  `CONFIG_PCI_QUIRKS` builds it and defaults on. [PCI
-  Kconfig](/home/sasha/linux-cve/drivers/pci/Kconfig:62) · [PCI
-  Makefile](/home/sasha/linux-cve/drivers/pci/Makefile:22)
-- **7.2 Record:** PCI is actively maintained. The latest 20 local PCI
-  commits include controller, endpoint, sysfs, power-control, and
-  device-quirk fixes. The device-specific dispatch table itself dates to
-  2009.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for kernel runtime impact. The
+changed files build userspace filesystem selftests. Their availability
+matters to people and CI systems validating the kernel. |
+| 7.2 Activity | The latest 20 local selftest changes show active
+maintenance across multiple suites. The narrower histories show four
+commits touching the `fchmodat2` Makefile and three touching the current
+`openat2` Makefile path. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The demonstrated impact is on VFIO passthrough users
-  of SDX62/SDX65 modems with ID `17cb:0308`. Other callers of PCI
-  function reset on that same ID also gain the method.
-- **8.2 Record:** First assignment is sufficient in the author’s tests.
-  A VM crash and a timing race are unnecessary. An unprivileged process
-  can reach the VFIO path when granted access to the relevant group or
-  device. [VFIO access model](/home/sasha/linux-
-  cve/Documentation/driver-api/vfio.rst:159)
-- **8.3 Record:** **HIGH** for affected users: the guest cannot
-  initialize its assigned modem. A working host-initiated reset also
-  matters for reuse between guests. Cross-guest disclosure, host
-  corruption, and host panic were not demonstrated and do not drive the
-  verdict.
-- **8.4 Record:** **High benefit, low regression risk.** The fix
-  restores an otherwise unusable passthrough configuration with a
-  narrowly matched, hardware-tested sequence. The concrete costs are
-  reset latency and reliance on a fixed delay. The 109-cycle report
-  supports repeatability; it does not independently establish complete
-  erasure of device state.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Toolchain-specific. Affected users build either suite
+with unavailable sanitizer runtimes or an incompatible static-link
+configuration. |
+| 8.2 Trigger | An ordinary unprivileged build suffices. Both
+configurations failed on every attempted pre-patch binary in the local
+x86-64 check. |
+| 8.3 Severity | **MEDIUM.** The failure prevents five validation
+programs from building. Its demonstrated impact is lost test coverage. |
+| 8.4 Risk versus benefit | **High benefit for affected builders, low
+overall backport risk.** Both suites become buildable, and default
+sanitizer-capable builds retain instrumentation. The explicit opt-out
+regression is the principal downside. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Decision
 
-- **9.1 Record:** Evidence for backporting includes the first-assignment
-  failure, the local reset gap, the matching native MHI sequence, the
-  hardware test report, maintainer review, clean application, and
-  successful object compilation. The main reservations are the fixed
-  delay and possible duplicate reset with native MHI bound. Independent
-  hardware testing, affected-user count, and complete isolation remain
-  unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local rules explicitly recognize hardware quirks. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
+**9.1 Record:** The strongest evidence for backporting is the local
+before-and-after result across five binaries, the exact preimage match,
+and the preservation of instrumentation on ordinary builds. The evidence
+against is the changed precedence of `USERCFLAGS` and the incomplete
+probe for configurations that supply link-relevant options through
+`CPPFLAGS`. The decision does not depend on the unverified breadth of
+the KernelCI failures.
+
+**9.2 Record:** The local stable rules explicitly include build errors.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Matches the existing MHI
-sequence. Author reports 109 cycles. Patched object compiles locally. |
-| Fixes a real user-visible bug | PASS | The modem fails to initialize
-on first VM assignment. |
-| Important issue | PASS | Complete loss of modem functionality in the
-affected passthrough configuration. |
-| Small and contained | PASS | One file, 40 added lines, one device ID.
-Standard diff is 58 lines including headers and context. |
-| No new feature or API | PASS | Supplies a hardware quirk through the
-existing PCI reset interface. |
-| Applies to this tree | PASS | Both hunks apply without edits to
-v7.3.6. |
+| 1. Correct and tested for the reported failures | PASS | Both failures
+reproduced and cleared locally. Both sanitizer-capable controls retained
+instrumentation. The flag-handling limits are recorded in 2.4. |
+| 2. Fixes a real user-facing bug | PASS | Both suites failed to link
+with the original Makefiles. |
+| 3. Important issue | PASS | Reproducible build failure eliminates five
+selftest binaries. Build errors qualify under the local rules. |
+| 4. Small and contained | PASS | Two Makefiles, +26/−10, 68 diff lines
+including context and headers. |
+| 5. No new feature or API | PASS | Only build-time selection of
+existing compiler flags changes. |
+| 6. Applies to this tree | PASS | Exact preimages, successful apply
+check, successful local builds. |
 
-- **9.3 Record:** The applicable exception is a **device-specific
-  hardware workaround**.
-- **9.4 Record:** The demonstrated functional failure and tested,
-  standalone fix justify backporting to this checkout.
+**9.3 Record:** Build-fix exception.
+
+**9.4 Record:** The reproducible recovery of both suites justifies the
+backport to v7.3.6. The observed flag-precedence issue narrows the claim
+that every previously working configuration behaves identically.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Used `git describe HEAD`, `git rev-parse`, and the Makefile to
-establish the target. Located the non-merge candidate by exact subject
-and file path, then checked its body, author, and every trailer against
-the supplied message. |
-| 2 | Inspected the full patch, zero-context hunks, and `--numstat`.
-Verified both error exits, register restoration, MMIO sequence, table
-match, and line count. |
-| 3 | Blamed the SBR entry and reset table. Traced the MHI ID through
-its table reorder and file move to its original addition. Used `git
-show`, release-tag ancestry tests, path-limited file and author
-histories, and the WLAN commit’s parent to verify provenance and
-dependencies. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. The web fetcher could not
-open the thread and HTML archive searches returned HTTP 403. Direct lore
-mboxes and public-inbox searches succeeded. `b4 -m` matched v14; direct
-comparison confirmed v14 and v15 share patch ID `645719810def`. Read the
-author, reviewer, and maintainer replies. Exact stable-list searches
-returned no match; the broader search found the SBR quirk. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace enumeration, VFIO open/ioctl/close, sysfs reset, PCI
-dispatch, the native MHI callbacks, and analogous quirks. |
-| 6 | Checked local file history, candidate ancestry, the unmodified
-target file, both apply-check offsets, and compilation of the temporary
-patched source. Verified the callback symbol with `nm` and confirmed the
-checkout’s `quirks.c` still matches `HEAD`. |
-| 7 | Checked `MAINTAINERS`, PCI Kconfig and Makefile, reset-table
-blame, and the latest 20 path-limited PCI commits. |
-| 8 | Checked the VFIO permission documentation and actual reset/error
-paths against the author’s hardware report. The local host exposed no
-matching modem, and the local build configuration has VFIO disabled.
-Runtime behavior and isolation were therefore not independently tested
-here. |
-| 9 | Read the checkout’s stable rules, counted the diff with context,
-and verified the candidate is in mainline history. The recommendation
-rests on the functional failure and local applicability. |
+- **Phase 1.** Located the upstream commit with a path-limited subject
+  search and read its complete message and trailers with `git show`.
+- **Phase 2.** Inspected both hunks, `--numstat`, the common link
+  recipe, and the 68-line diff. Built `fchmodat2` before and after with
+  an explicit sanitizer opt-out and with a runtime-directory override in
+  `CPPFLAGS`. The verbose commands and binary symbols confirmed both
+  limitations.
+- **Phase 3.** Used line-limited blame, path-limited logs including the
+  former `openat2` path, original Makefile contents, author history, and
+  `MAINTAINERS`. `git merge-base --is-ancestor` against adjacent release
+  tags and `HEAD` confirmed both introduction versions and local
+  ancestry.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, and read both
+  messages in the resulting thread. Direct browser and generic HTTP
+  archive requests failed. The b4 archive interface retrieved the
+  discussion and returned explicit no-match responses for both stable
+  queries.
+- **Phase 5.** Traced the top-level kselftest target, suite recursion,
+  compiler selection, user flags, and final link command directly in the
+  Makefiles. Searched sibling Makefiles for sanitizer flags.
+- **Phase 6.** Checked `HEAD`, the version Makefile, preimage blob IDs,
+  candidate ancestry, and clean patch application. Used temporary
+  patched Makefiles with the checkout’s real sources and `lib.mk`. A
+  final targeted `git diff` confirmed the reviewed files stayed
+  unmodified.
+- **Phase 7.** Read the most recent 20 selftest changes and the
+  histories of both affected Makefiles.
+- **Phase 8.** Built as UID 1000 on x86-64 using GCC 16.2 and Clang
+  21.1.8. `nm` checked ASan and UBSan symbols in each binary. `file`
+  confirmed all five GCC static outputs were statically linked.
+
+  | Local configuration | Original v7.3.6 | With patch |
+  |---|---:|---:|
+  | GCC, normal | 5/5 with ASan and UBSan | 5/5 with ASan and UBSan |
+  | Clang, normal | 5/5 with ASan and UBSan | 5/5 with ASan and UBSan |
+  | GCC, `USERLDFLAGS=-static` | 0/5, incompatible ASan flag | 5/5
+  static, without sanitizers |
+  | Clang, resource directory containing headers but no runtimes | 0/5,
+  missing ASan archives | 5/5 without sanitizers |
+
+- **Phase 9.** Compared the measured results and diff against the
+  checked-out stable rules. Local verification covered building and
+  linking. Runtime equivalence comes from the author’s test report.
+  Independent cross-architecture KernelCI results remain unverified.
 
 **YES**
 
- drivers/pci/quirks.c | 40 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+ tools/testing/selftests/fchmodat2/Makefile     | 18 +++++++++++++-----
+ .../selftests/filesystems/openat2/Makefile     | 18 +++++++++++++-----
+ 2 files changed, 26 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 3affed5caa370..740ae8f6ca3bb 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -4265,6 +4265,45 @@ static int reset_hinic_vf_dev(struct pci_dev *pdev, bool probe)
- 	return 0;
- }
+diff --git a/tools/testing/selftests/fchmodat2/Makefile b/tools/testing/selftests/fchmodat2/Makefile
+index 4373cea79b794..21f6b0b0cdc8f 100644
+--- a/tools/testing/selftests/fchmodat2/Makefile
++++ b/tools/testing/selftests/fchmodat2/Makefile
+@@ -1,15 +1,23 @@
+ # SPDX-License-Identifier: GPL-2.0-or-later
  
-+#define MHI_SOC_RESET_REQ_OFFSET		0xb0
-+#define MHI_SOC_RESET_REQ			BIT(0)
+-CFLAGS += -Wall -O2 -g -fsanitize=address -fsanitize=undefined $(KHDR_INCLUDES)
++CFLAGS += -Wall -O2 -g $(KHDR_INCLUDES)
 +
-+/*
-+ * Qualcomm modem device-specific reset using MHI SoC reset via BAR0
-+ * register.
-+ */
-+static int reset_qualcomm_modem(struct pci_dev *pdev, bool probe)
-+{
-+	void __iomem *bar;
-+	u16 cmd;
++TEST_GEN_PROGS := fchmodat2_test
 +
-+	if (probe)
-+		return 0;
-+
-+	if (pdev->current_state != PCI_D0)
-+		return -EINVAL;
-+
-+	pci_read_config_word(pdev, PCI_COMMAND, &cmd);
-+	pci_write_config_word(pdev, PCI_COMMAND, cmd | PCI_COMMAND_MEMORY);
-+
-+	bar = pci_iomap(pdev, 0, 0);
-+	if (!bar) {
-+		pci_write_config_word(pdev, PCI_COMMAND, cmd);
-+		return -ENODEV;
-+	}
-+
-+	iowrite32(MHI_SOC_RESET_REQ, bar + MHI_SOC_RESET_REQ_OFFSET);
-+	ioread32(bar + MHI_SOC_RESET_REQ_OFFSET);
-+
-+	/* Be sure device reset has been executed */
-+	msleep(2000);
-+
-+	pci_iounmap(pdev, bar);
-+	pci_write_config_word(pdev, PCI_COMMAND, cmd);
-+
-+	return 0;
-+}
-+
- static const struct pci_dev_reset_methods pci_dev_reset_methods[] = {
- 	{ PCI_VENDOR_ID_INTEL, PCI_DEVICE_ID_INTEL_82599_SFP_VF,
- 		 reset_intel_82599_sfp_virtfn },
-@@ -4280,6 +4319,7 @@ static const struct pci_dev_reset_methods pci_dev_reset_methods[] = {
- 		reset_chelsio_generic_dev },
- 	{ PCI_VENDOR_ID_HUAWEI, PCI_DEVICE_ID_HINIC_VF,
- 		reset_hinic_vf_dev },
-+	{ PCI_VENDOR_ID_QCOM, 0x0308, reset_qualcomm_modem }, /* SDX62/SDX65 modems */
- 	{ 0 }
- };
++include ../lib.mk
  
+ # gcc requires -static-libasan in order to ensure that Address Sanitizer's
+ # library is the first one loaded. However, clang already statically links the
+ # Address Sanitizer if -fsanitize is specified. Therefore, simply omit
+ # -static-libasan for clang builds.
++SANITIZER_CFLAGS := -fsanitize=address -fsanitize=undefined
+ ifeq ($(LLVM),)
+-    CFLAGS += -static-libasan
++    SANITIZER_CFLAGS += -static-libasan
+ endif
+ 
+-TEST_GEN_PROGS := fchmodat2_test
+-
+-include ../lib.mk
++# Build without the sanitizers when the toolchain cannot link them.
++ifeq ($(shell echo 'int main(void) { return 0; }' | $(CC) $(CFLAGS) \
++	$(SANITIZER_CFLAGS) $(LDFLAGS) -x c - -o /dev/null >/dev/null 2>&1 && \
++	echo y),y)
++CFLAGS += $(SANITIZER_CFLAGS)
++endif
+diff --git a/tools/testing/selftests/filesystems/openat2/Makefile b/tools/testing/selftests/filesystems/openat2/Makefile
+index d848aac96bded..2f712dfcbf75c 100644
+--- a/tools/testing/selftests/filesystems/openat2/Makefile
++++ b/tools/testing/selftests/filesystems/openat2/Makefile
+@@ -1,17 +1,25 @@
+ # SPDX-License-Identifier: GPL-2.0-or-later
+ 
+ CFLAGS += $(KHDR_INCLUDES)
+-CFLAGS += -Wall -O2 -g -fsanitize=address -fsanitize=undefined $(TOOLS_INCLUDES)
++CFLAGS += -Wall -O2 -g $(TOOLS_INCLUDES)
+ TEST_GEN_PROGS := openat2_test resolve_test rename_attack_test emptypath_test
+ 
++LOCAL_HDRS += helpers.h
++
++include ../../lib.mk
++
+ # gcc requires -static-libasan in order to ensure that Address Sanitizer's
+ # library is the first one loaded. However, clang already statically links the
+ # Address Sanitizer if -fsanitize is specified. Therefore, simply omit
+ # -static-libasan for clang builds.
++SANITIZER_CFLAGS := -fsanitize=address -fsanitize=undefined
+ ifeq ($(LLVM),)
+-    CFLAGS += -static-libasan
++    SANITIZER_CFLAGS += -static-libasan
+ endif
+ 
+-LOCAL_HDRS += helpers.h
+-
+-include ../../lib.mk
++# Build without the sanitizers when the toolchain cannot link them.
++ifeq ($(shell echo 'int main(void) { return 0; }' | $(CC) $(CFLAGS) \
++	$(SANITIZER_CFLAGS) $(LDFLAGS) -x c - -o /dev/null >/dev/null 2>&1 && \
++	echo y),y)
++CFLAGS += $(SANITIZER_CFLAGS)
++endif
 -- 
 2.53.0
 
