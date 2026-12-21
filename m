@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874845;
-	b=r5odcwxjbE79vJRCWOXclWBrWMG3OlH3uvZguNZgKrVSb4Wm45zz3KW2xQeirjpkrTz+
-	 NBXH1Z8D/OJjPARvGD5q4UsaLVrCmMyPcnAssIijRWG9mEbt8S9gSFxqAHVtDEisMlUM2
-	 xFGKZQyHOIJWMtv2Rj8WqvAzkmqjPM9Qu9ryDuPU5mD91QJiOCziSs0YQGp/BOuT7ivGL
-	 Al2tLWu/j1P9UtismKf4WZ+7bCPFUWROP/7w7uLPGWXnH80V90YZd65gzmXY2o3zUYnPx
-	 0ukmdAycw9OBia6gDwvXQ4NLx3KjqHjCfzv5wVjH/2LOIB36UnI50tTb7WhYiKwdVFQ==
+	t=1797874841;
+	b=nzA+LILb+Vs7AmUBTqheVx/I07ycug+7Og//4UG32cTSAAyl7hdMrve1P7+HUBTAgPzV
+	 VJC53ZUnsBvXN6o2BUrch1ODRv+z+rQ2WS13vtpvhBehKmGLePpao6cdK+BAZd5ShfB8F
+	 dYDnJ73tC1sDK6OMqnpNrT72YwAWy+Fh2RoE1jcodoBoC4HFzV9TZDj0bDqhaXqA2TdqC
+	 dJ4GF85ZnkYH3XgbaO3f7Xr7jxp+hSvk4OuQS8Zjb8+DBX037bQuKM1I578fGP8STE6hr
+	 sr/HiIOX3mdmPFjDtwx/z0apTWqE3dNZpgPonWmpo+xT2Jz7vMR66h8JR5hfxHaZW3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874841;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=XBnr0cA85j2t97ZvXi7ErxZ1etlRyOdPF+wuk6+u6EA=;
-	b=Ha2L0lckPAJ0/UZQJeaYPYcp4Ugn+9ZDEfZNAvYxmEQ2o+WFoKqQ+fQ9lXN3T0hNv7RJ
-	 5GepjXPtjvKI6HQCVvT55u1voh8VNcoDyK6c35Xt5YbQZf226mZnuOvL+pkerKG9pGJvS
-	 ts7dUYsJ0rmvo2vzyzBJnCbLyn8IseUL8crH8Yb8ymfrFifJytO4vpWFa/gp1S7I8+/jn
-	 WBnp1Mau/r+mM01XDgFzQLt6BwA+94rkCAYliD3qGDhPUmb7XlSzJetqYDbxAGazUlFnh
-	 YLeO1zV33MUgcrC+ul9HEc1Eh8bhBfy1ObESDT7dy4ytydxRyO1sSJF5AjqSTFWIMOQ==
+	bh=DZENVvLkyxlBYk8axRL06wKmdaEDTZKN+Iawg6mUD+8=;
+	b=uixYiLWgCdnpEj0XLGqATD+js5Equ3AJxNTm4qiHehLv24Yg6W7vg2hNDdP6Vlit58ST
+	 sRmKD4A9/FoKPs+LQ5qQBN5/QY/phOvG8ILxwI7xelqJFcO7OkTrCMurFpP24eXekGq6j
+	 orXujsH7cRlsh6E6Yx1E0Mo7jlP+8VPOz3mn6DRTvLxWHfxGjj6UGvv1tn7X7y8N0hxrB
+	 /kK5jXohw/HJCLE0mTbAFPTYeueI7NbUPCdMlNcuxN0w+urYBgcPXSXtEAmfWlkrQyrXP
+	 DvcdhlBPECuCjzPUBc3rbAW1JNU0SeXiy/w7TNNmA/lmafjeKFb+bNIgIRv23t22XHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs+KJCnm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbPmR5Z9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B666154650;
-	Mon, 21 Dec 2026 17:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C1A615311D;
+	Mon, 21 Dec 2026 17:40:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs+KJCnm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566F71F000D9;
-	Mon, 21 Dec 2026 17:40:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbPmR5Z9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B89E1F000E7;
+	Mon, 21 Dec 2026 17:40:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874844;
-	bh=XBnr0cA85j2t97ZvXi7ErxZ1etlRyOdPF+wuk6+u6EA=;
+	s=k20260515; t=1797874841;
+	bh=DZENVvLkyxlBYk8axRL06wKmdaEDTZKN+Iawg6mUD+8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fs+KJCnmrf9hYRZ09yTAY3iYm7NbGB+vQoupjnz8s+8K4RHBxmRR8EmFjPf9TZZc8
-	 BAt7kNiZ3AJYQcmlcX1VCRhJhye2+88nExeVkdeqHVmkGiGcu/O0prw7JBNwlGob3H
-	 I9/tnCT8ZSEhAUmw7lqLzPYvNMsnKbisEh5vwBFKeW+ZFD8CJ6yQPFs1W1EGWxV+I2
-	 Z0iVmUBivv84HNEHI0qcBPP/X6JHHXcdF34wAvH2m+2T9wAg8yGGvvYl8sWIpvRICJ
-	 MgKayC78FvNN0E82ut2liqv6CXBeAw2aNrFRQ4xfltqSpZCCQEGA/gb6u9ZVjCJwFT
-	 avEsxgxchyJZg==
+	b=kbPmR5Z913AykbUQGPGxcT2Sz9FGwWfZ+rkiFI2IeSTTsuq/4Af1UB1eSlBeaR0Jd
+	 pPtH6UqEziow9+dxaLePlTNFFrfZgl6c9OqqBZOmRVRXgWN/mo7wPeyFRHHL9GCFAE
+	 auW09jr7WWFsclh8/QHiKNqRpPR1+H8vUCiYVIchNGMPmfRFejyQF7PhTz3E7jSH90
+	 JHGhfhgZ6m0gPkpkGrvjsAYPcXvNuTPIVnfdSvzuDUUmtSdODT2vO5I6tT5W+1OJDE
+	 P5I8ToaLkDlA8gJHUg5R78yZwqjih+pj/00m58IoFWiQulegjzi0vf9Atyr/2N701d
+	 gimydN6OG2UqQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Igor Paunovic <royalnet026@gmail.com>,
+Cc: Nitin Rawat <nitin.rawat@oss.qualcomm.com>,
 	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kishon@kernel.org,
-	heiko@sntech.de,
-	linux-phy@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
+	agross@kernel.org,
+	andersson@kernel.org,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] phy: rockchip: usbdp: Keep clocks running on PHY re-init
-Date: Mon, 21 Dec 2026 12:03:28 -0500
-Message-ID: <20261221171316.1184659-893-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] scsi: ufs: ufs-qcom: Enable only lane clocks in lane clock APIs
+Date: Mon, 21 Dec 2026 12:03:26 -0500
+Message-ID: <20261221171316.1184659-891-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,355 +75,411 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
+From: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
 
-[ Upstream commit 31fadcc97c033daa0b663dbd6e6acdf3121f1975 ]
+[ Upstream commit f07317a8d57f382ec505597816271dd72ffa20c7 ]
 
-When a mode change is required rk_udphy_power_on() disables
-the clocks and then calls rk_udphy_setup(), which then enables
-all the clocks again before continuing with rk_udphy_init().
+ufs_qcom_enable_lane_clks() and ufs_qcom_disable_lane_clks() currently
+use clk_bulk_prepare_enable()/clk_bulk_disable_unprepare() on the entire
+host->clks array obtained from devm_clk_bulk_get_all(). This array
+contains all device clocks, not just lane symbol clocks.
 
-Considering that rk_udphy_init() does assert the reset lines,
-re-enabling the clocks is just delaying things. Avoid it by
-directly calling rk_udphy_init().
+Since the UFS core framework already manages the non-lane clocks via the
+setup_clocks callback, the bulk enable/disable in the lane clock APIs
+resulted in duplicate reference count increments on those shared
+clocks. The extra enable counts were never balanced by a corresponding
+disable from the framework's clock gating path, preventing the clock
+reference counts from reaching zero and ultimately blocking CXO shutdown
+during low-power states.
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5 Plus
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Fix this by restricting the lane clock APIs to only prepare/enable and
+disable/unprepare the three lane symbol clocks (tx_lane0_sync_clk,
+rx_lane0_sync_clk, rx_lane1_sync_clk), leaving the handling of all other
+clocks to the UFS core framework. The lane clocks are now acquired
+individually via devm_clk_get() instead of being looked up in the bulk
+clock array.
+
+Signed-off-by: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
 Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-v15-7-80e2c11d1ce8@collabora.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Link: https://patch.msgid.link/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `31fadcc97c033` to the checked-out v7.3.6 tree.** The
-deciding issue is clock reference accounting after a failed PHY re-
-initialization. This tree preserves the active USB user across a mode
-change, but its failure path releases that user’s clocks. A retry or the
-final USB shutdown then releases them again. I reproduced both sequences
-with the local driver functions and a simulated initialization failure.
-The candidate eliminated the unmatched release in both cases. [Local re-
-initialization path](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-rockchip-usbdp.c:979) · [Local clock cleanup](/home/sasha/linux-
-cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:852)
+**Backport `f07317a8d57f` to the checked-out v7.3.6 tree.** On this
+tree, resuming from an off link can enable the same clocks twice through
+the Qualcomm driver. Its Boolean flag records only one enable, so a
+later disable can leave a reference outstanding even after the UFS core
+releases its own. The author reports that this prevents CXO shutdown.
+The patch applies cleanly, the patched driver builds for ARM64, and a
+focused test reproduced the reference imbalance before the fix and
+verified the corrected behavior. [Qualcomm clock
+helpers](/home/sasha/linux-cve/drivers/ufs/host/ufs-qcom.c:345) · [UFS
+resume path](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:10514) ·
+[Original submission](https://lore.kernel.org/linux-
+scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `phy: rockchip: usbdp`. Action `Keep`. The
-  author intends to keep the combo PHY clocks running while re-
-  initializing an active PHY.
-- **1.2 Record:** The complete trailers are below. The commit carries no
-  `Fixes`, `Reported-by`, `Acked-by`, or stable `Cc` trailer. [Original
-  submission](https://lore.kernel.org/r/20260915-rockchip-usbdp-
-  cleanup-v15-7-80e2c11d1ce8@collabora.com)
+- **1.1 Record:** Subsystem `scsi: ufs: ufs-qcom`. Action verb `Enable`.
+  The stated intent is to restrict the Qualcomm lane-clock helpers to
+  lane symbol clocks.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Nitin Rawat
+  <nitin.rawat@oss.qualcomm.com>`, `Reviewed-by: Manivannan Sadhasivam
+  <manivannan.sadhasivam@oss.qualcomm.com>`, `Link: https://patch.msgid.
+  link/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com`, and
+  `Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`. There
+  is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. [Upstream
+  commit](https://git.kernel.org/mkp/scsi/c/f07317a8d57f)
+- **1.3 Record:** The author reports that extra enable references on
+  shared clocks block CXO shutdown during low-power states. The message
+  gives the mechanism and symptom, with no affected release, board,
+  power measurement, crash trace, or reproduction procedure.
+  [Submission](https://lore.kernel.org/linux-
+  scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
+- **1.4 Record:** Despite the subject’s use of “Enable,” this is a clock
+  reference-counting fix. The diff also restores the missing guard
+  against repeated enables.
 
-  | Trailer | Value |
-  |---|---|
-  | Reviewed-by | Neil Armstrong `<neil.armstrong@linaro.org>` |
-  | Tested-by | Igor Paunovic `<royalnet026@gmail.com>` — Orange Pi 5
-  Plus |
-  | Signed-off-by | Sebastian Reichel
-  `<sebastian.reichel@collabora.com>` |
-  | Reviewed-by | Manivannan Sadhasivam
-  `<manivannan.sadhasivam@oss.qualcomm.com>` |
-  | Link | [20260915-rockchip-usbdp-cleanup-v15-7-
-  80e2c11d1ce8@collabora.com](https://patch.msgid.link/20260915-
-  rockchip-usbdp-cleanup-v15-7-80e2c11d1ce8@collabora.com) |
-  | Signed-off-by | Vinod Koul `<vkoul@kernel.org>` |
+### Phase 2 — Diff analysis
 
-- **1.3 Record:** The final message describes an unnecessary clock
-  restart and the delay it adds. `rk_udphy_init()` already asserts the
-  reset lines. The message gives no latency measurement, affected
-  release, crash trace, or failure report.
-- **1.4 Record:** There is a separate correctness benefit in this
-  checkout. Calling `rk_udphy_init()` directly preserves the clock
-  enable held for the original PHY user if initialization fails. An
-  earlier review of the companion USB-status patch independently
-  identified the double-disable path. [Companion patch
-  review](https://lore.kernel.org/linux-
-  phy/20260714194910.13B941F000E9@smtp.kernel.org/)
-
-### Phase 2 — Diff and behavior
-
-- **2.1 Record:** One file, `drivers/phy/rockchip/phy-rockchip-usbdp.c`,
-  one hunk in `rk_udphy_power_on()`, one insertion and two deletions.
-- **2.2 Record:** Previously, active-mode re-init called
-  `rk_udphy_disable()`, which dropped the clocks and asserted reset,
-  then `rk_udphy_setup()`, which enabled the clocks and called
-  `rk_udphy_init()`. On initialization failure, setup dropped the clocks
-  again, undoing its own enable. The candidate calls init directly. Init
-  still asserts reset, waits 10–11 ms, programs the hardware, and
-  reasserts reset on error. Cold power-on still uses setup.
-  [Initialization](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-  rockchip-usbdp.c:758) · [Setup and disable](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:842)
-- **2.3 Record:** The bug category is an unbalanced clock disable on
-  error recovery. With USB active, a failed DP re-init leaves `status`
-  recording USB and `phy_needs_reinit` set. On v7.3.6 the driver has
-  already dropped its clock enable at that point. Retrying DP executes
-  another disable. Shutting down the last USB user instead also executes
-  another disable. The candidate keeps one enable for that outstanding
-  user. [Power-on and power-off](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:962)
-- **2.4 Record:** The change is surgical. It acquires no extra clock
-  reference on retry and preserves the existing error return. The
-  material behavior change is that clocks stay enabled after failed re-
-  init while the previous user remains recorded. The candidate does not
-  restore PHY operation after a failed reset or PLL lock.
+- **2.1 Record:** `drivers/ufs/host/ufs-qcom.c` changes by **+39/−8**
+  and `drivers/ufs/host/ufs-qcom.h` by **+3/−2**. The scope is three
+  static functions and one private host structure.
+- **2.2 Record:** `ufs_qcom_init_lane_clks()` switches from bulk
+  acquisition to named lookups for TX0 and RX0, plus RX1 when
+  `lanes_per_direction > 1`. Lookup errors propagate through
+  `dev_err_probe()`. `ufs_qcom_enable_lane_clks()` now returns
+  immediately when already enabled, enables those clocks in order, and
+  unwinds earlier successes on failure. `ufs_qcom_disable_lane_clks()`
+  releases them in reverse order. The header replaces the bulk array and
+  count with three clock pointers. [Candidate
+  diff](https://git.kernel.org/mkp/scsi/c/f07317a8d57f)
+- **2.3 Record:** The local UFS core tracks its own enable for each
+  clock in `clk_list_head`. The Qualcomm bulk helper independently
+  increments those same clocks, including non-lane clocks. Two
+  successful Qualcomm enables followed by one Qualcomm disable leave an
+  extra reference. The common clock framework skips hardware disable
+  while the count remains positive. [Core clock
+  management](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:9853) ·
+  [Clock reference counting](/home/sasha/linux-
+  cve/drivers/clk/clk.c:1251)
+- **2.4 Record:** The unwind matches each successful enable. Single-lane
+  and ACPI paths can leave clock pointers `NULL`, which the clock APIs
+  accept. The main compatibility risk is stricter lookup during probe.
+  All 25 Qualcomm ARM64 UFS controller nodes examined in this checkout
+  had the names required for their lane count. [Clock
+  API](/home/sasha/linux-cve/include/linux/clk.h:1188) · [Single-lane
+  example](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/sm6115.dtsi:1206)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes both the disable/setup pair and the
-  reset at init entry to `2f70bbddeb457`, the original driver, first
-  present in v6.10-rc1. The specific imbalance is newer. Local commit
-  `f687c230cdbbb` removed the active-status clear. It is in v7.3.6, and
-  the preceding v7.3.5 source still cleared status.
-- **3.2 Record:** The final commit has no `Fixes` target. I followed
-  blame and inspected `f687c230cdbbb` directly. Its reason for
-  preserving status was valid: USB can still require the PHY after DP
-  powers off.
-- **3.3 Record:** Local `12a7edf062840` keeps re-init pending after
-  failure. `f687c230cdbbb` preserves the USB user. `93a4209b472a3`
-  protects xHCI during a PHY reset. These changes explain the local
-  retry behavior and the surrounding diff conflict.
-- **3.4 Record:** Sebastian Reichel authored the original driver commit
-  and the ten most recent author-filtered Rockchip PHY changes returned
-  by the local history search, including the USB-status and xHCI fixes.
-  The PHY maintainer listed in this tree is Vinod Koul. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:10996)
-- **3.5 Record:** The candidate was patch 7 of a series. Its functional
-  edit uses a helper already present in v7.3.6. No additional commit is
-  needed to make that edit work here.
+- **3.1 Record:** Blame attributes bulk acquisition, both bulk
+  operations, and the private bulk fields to `9caef8568831`, “Use
+  clk_bulk APIs for managing lane clocks.” Its diff also removed the
+  already-enabled guard. It first appeared in the v6.8 development cycle
+  and is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. I inspected
+  `9caef8568831` directly. Its stated purpose was to simplify handling
+  and rely on firmware to describe the clocks.
+- **3.3 Record:** `c1553fc105df` subsequently added lane-clock handling
+  during Hibern8 gating. The more recent local `7e7bd62d6dc7` changes
+  the Milos suspend policy. Both leave the bulk operations in place.
+- **3.4 Record:** Nitin Rawat is a recurring Qualcomm UFS contributor.
+  His related changes include `5127be409c6c` on UFS power-down and
+  `720fa0cb59e4` on `ufs_qcom_setup_clocks()`. Reviewer Manivannan
+  Sadhasivam is the listed Qualcomm UFS maintainer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:28105)
+- **3.5 Record:** The patch uses existing clock APIs, the existing lane
+  count, and the existing enable flag. I found no prerequisite commit.
+  The clean application and ARM64 object build independently confirm
+  source compatibility.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list review
 
-- **4.1 Record:** The archive shows this patch in v2 through v15. V15 is
-  the latest matching submission I found. V2 described shortening
-  exposure to an xHCI SError during reset. The final submission
-  describes the redundant clock cycle. Neil Armstrong reviewed v4, and
-  Manivannan Sadhasivam reviewed v15. An automated v13 review raised a
-  possible clock leak on the premise that the branch cleared `status`. I
-  checked that premise against v7.3.6: the branch preserves `status`. I
-  found no NAK or stable nomination in the final patch thread. [V2
-  explanation](https://lkml.iu.edu/2602.1/07125.html) · [V13
-  concern](https://lore.kernel.org/linux-
-  phy/20260714194735.E50AE1F00ACF@smtp.kernel.org/) · [V15
-  review](https://lists.openwall.net/linux-kernel/2026/09/26/184)
-- **4.2 Record:** The original recipients included Koul, Armstrong,
-  Sadhasivam, Heiko Stuebner, Frank Wang, and the PHY and Rockchip
-  lists. `MAINTAINERS` lists both named reviewers for the generic PHY
-  framework. [Original message](https://lists.openwall.net/linux-
-  kernel/2026/09/15/1903) · [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:10996)
-- **4.3 Record:** The final `Link` points to the submission. The author
-  separately reported real LCPLL timeouts after repeated cable replugs,
-  including failed initialization retries. That establishes that PHY
-  initialization can fail on hardware. The clock-accounting warning
-  itself was identified in review and reproduced here with simulated
-  failure. I found no hardware report establishing how many users
-  experienced it. [Hardware
-  report](https://lore.kernel.org/r/20260626-rockchip-usbdp-
-  cleanup-v8-0-47f682987895@collabora.com) · [Clock-accounting
-  review](https://lore.kernel.org/linux-
-  phy/20260709191920.B57BB1F00A3A@smtp.kernel.org/)
-- **4.4 Record:** V15 was patch 7 of 16 in part one of a larger
-  overhaul. The cover letter describes several distinct hotplug
-  problems. The local tree already has the separate xHCI workaround that
-  switches the PIPE clock source to UTMI before reset. The clock-
-  accounting benefit stands independently. [Series
-  cover](https://lore.kernel.org/r/20260915-rockchip-usbdp-
-  cleanup-v15-0-80e2c11d1ce8@collabora.com) · [xHCI
-  workaround](https://lore.kernel.org/r/20260915-rockchip-usbdp-cleanup-
-  part2-v15-9-8d507cb1174f@collabora.com)
-- **4.5 Record:** An exact-subject search of the stable archive returned
-  no results. A separate search found the v7.3 posting explaining the
-  xHCI workaround. I found no stable-specific technical objection to
-  this candidate. [Related stable discussion](https://lore.kernel.org/st
-  able/20261118150331.741405193@linuxfoundation.org/)
+- **4.1 Record:** `b4 dig` found V1 dated July 13, 2026 and V2 dated
+  September 9, 2026. Konrad Dybcio asked for direct clock acquisition
+  and raised the downstream disable order. Rawat responded that the
+  controller was suspended and adopted direct lookup in V2. V2 was the
+  latest revision found, and its normalized patch ID matches the commit.
+  [V1 discussion](https://lore.kernel.org/linux-
+  scsi/20260713173434.883386-1-nitin.rawat@oss.qualcomm.com/) · [V2
+  discussion](https://lore.kernel.org/linux-
+  scsi/20260909053944.2827968-1-nitin.rawat@oss.qualcomm.com/)
+- **4.2 Record:** Original recipients included Sadhasivam, Dybcio, James
+  Bottomley, Martin Petersen, `linux-scsi`, `linux-arm-msm`, and LKML.
+  Sadhasivam gave `Reviewed-by` and suggested a future cleanup to
+  balance the callers directly. He accepted the guard in this fix.
+  [Maintainer review](https://lore.kernel.org/linux-
+  scsi/ogl5cq5updw4u3iy4tpnijozpengmkvskfuozxvfamgehtoobi@yb4a65wbuvbw/)
+- **4.3 Record:** The `Link:` leads to the patch and review. The author
+  describes the CXO symptom there. I found no independent hardware
+  report, measurement, or affected-user count in either thread.
+- **4.4 Record:** The maintainer’s application notice identifies V2 as
+  **1/1**. The two submissions were revisions of one standalone patch.
+  [Application notice](https://lore.kernel.org/linux-
+  scsi/178952247944.2757716.10567000988538089004.b4-ty@b4/)
+- **4.5 Record:** Neither recovered thread contains a stable nomination
+  or NAK. Separate stable-archive searches returned HTTP 403, so
+  discussion elsewhere on that list remains unverified.
 
-### Phase 5 — Call paths
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** `rk_udphy_power_on()` is the only modified function.
-- **5.2 Record:** Its two local callers are `rk_udphy_dp_phy_power_on()`
-  and `rk_udphy_usb3_phy_init()`. Both hold `udphy->mutex`. They are
-  registered as the DP `.power_on` and USB3 `.init` PHY operations. [DP
-  caller](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
-  usbdp.c:1014) · [USB caller and ops](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:1246)
-- **5.3 Record:** The relevant callees control the USB3 port, the bulk
-  clocks, reset lines, register programming, and PLL status checks. A
-  failed USB-mode LCPLL poll returns an error that propagates through
-  init and setup. [PLL check](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:713)
-- **5.4 Record:** A Type-C mode change sets `phy_needs_reinit`. DWC3 can
-  already hold the USB PHY when the DP bridge requests `phy_power_on()`
-  during detection or display enable. The RK3588 device tree connects
-  those consumers to the same combo PHY. Physical hotplug and display
-  operations establish reachability. A direct unprivileged software-only
-  trigger was not verified. [Mode setter](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:587) · [DP
-  detection](/home/sasha/linux-cve/drivers/gpu/drm/bridge/synopsys/dw-
-  dp.c:1714) · [DWC3 initialization](/home/sasha/linux-
-  cve/drivers/usb/dwc3/core.c:843)
-- **5.5 Record:** Within this driver, cold setup takes one bulk enable
-  and undoes it on failure. Normal last-user power-off releases one
-  enable. The active re-init branch is the sole path combining a
-  disable/setup cycle with a previously recorded user. [Driver clock
-  handling](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
-  usbdp.c:842)
+- **5.1 Record:** The modified functions are
+  `ufs_qcom_init_lane_clks()`, `ufs_qcom_enable_lane_clks()`, and
+  `ufs_qcom_disable_lane_clks()`.
+- **5.2 Record:** `ufs_qcom_init()` calls the lookup helper. HCE enable
+  notification, resume, and clock setup call the enable helper. Suspend,
+  clock setup, and driver exit call the disable helper. These are the
+  normal Qualcomm variant’s registered callbacks. [Variant
+  operations](/home/sasha/linux-cve/drivers/ufs/host/ufs-qcom.c:2919)
+- **5.3 Record:** The relevant callees change from bulk
+  get/enable/disable to `devm_clk_get()`, `clk_prepare_enable()`, and
+  `clk_disable_unprepare()`. The core still manages its own clock list.
+  The SM8150 device tree gives a concrete example where `ref_clk` maps
+  to `RPMH_CXO_CLK` alongside the lane clocks. [SM8150
+  controller](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/sm8150.dtsi:2072)
+- **5.4 Record:** On link-off resume, `__ufshcd_wl_resume()` first
+  invokes the Qualcomm resume callback, which enables lane clocks. It
+  then calls `ufshcd_reset_and_restore()`. Host restoration reaches
+  `ufshcd_hba_enable()`, whose pre-change notification enables lane
+  clocks again. Separately, ordinary SCSI I/O completion can release the
+  last request and queue the idle-gating worker. These are reachable PM
+  and storage paths. [Resume](/home/sasha/linux-
+  cve/drivers/ufs/core/ufshcd.c:10514) · [Host
+  restoration](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:8245) ·
+  [Idle gating](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:2107)
+- **5.5 Record:** The nearby Rockchip UFS driver also acquires clocks in
+  bulk, using `devm_clk_bulk_get_all_enabled()`. The search found no
+  second Qualcomm-style lane helper in the host drivers examined.
+  [Rockchip usage](/home/sasha/linux-cve/drivers/ufs/host/ufs-
+  rockchip.c:182)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Applicability to the checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The exact two calls to replace are present at lines
-  983–984. [Local hunk](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-  rockchip-usbdp.c:983)
-- **6.2 Record:** Default `git apply --check` failed on surrounding
-  context. `git apply --check -C1` succeeded. Applying it to an isolated
-  copy confirmed that only the intended two calls change. The local port
-  disable, 10 µs delay, conditional port re-enable, and
-  `phy_needs_reinit` handling are preserved.
-- **6.3 Record:** The status, retry, and xHCI fixes are present. None
-  balances the outstanding clock enable after a failed active re-init.
-  The local failure-path test confirmed the remaining imbalance.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The local file contains all three bulk operations and
+  lacks the enable guard. [Local driver](/home/sasha/linux-
+  cve/drivers/ufs/host/ufs-qcom.c:345)
+- **6.2 Record:** The upstream diff passed `git apply --check --index`
+  against both files. I applied it to an isolated copy of the local
+  source and cross-compiled `ufs-qcom.o` with ARM64 defconfig and
+  `CONFIG_SCSI_UFS_QCOM=m`. No backport edits were needed.
+- **6.3 Record:** Path-limited history and direct source inspection
+  found no equivalent fix in this checkout. The Hibern8 change adds
+  another caller while retaining the faulty helper.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, a platform-specific USB3/DisplayPort
-  PHY driver. Its match table covers RK3576 and RK3588.
-  `CONFIG_PHY_ROCKCHIP_USBDP` depends on Rockchip, OF, and Type-C
-  support. [Match table](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-  rockchip-usbdp.c:1570) · [Kconfig](/home/sasha/linux-
-  cve/drivers/phy/rockchip/Kconfig:135)
-- **7.2 Record:** The subsystem is active. The 20-entry Rockchip PHY
-  history includes changes to this driver’s status tracking, mode
-  changes, reset error handling, and high-speed-only behavior.
+- **7.1 Record:** **IMPORTANT** — Qualcomm UFS host-controller power
+  management. The affected code is hardware-specific and participates in
+  storage-controller initialization, suspend, resume, and idle gating.
+  [Driver configuration](/home/sasha/linux-
+  cve/drivers/ufs/host/Kconfig:57)
+- **7.2 Record:** The local UFS subsystem is active. Its latest 20 path-
+  limited commits include clock-scaling, Hibern8, error-handling, and
+  Qualcomm suspend fixes. Blame dates this particular defect to the
+  earlier bulk-clock conversion.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of this driver on
-  boards that reconfigure an active combo PHY. On RK3588, the combo
-  driver’s clock list includes the USB2 PHY’s 480 MHz output. The USB2
-  PHY also takes an enable on that clock when powering its own port.
-  [Clock wiring](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi:3402) · [USB2 clock
-  consumer](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
-  inno-usb2.c:600)
-- **8.2 Record:** The trigger requires an active user, a mode change, an
-  initialization failure, and then a retry or last-user shutdown. It is
-  an error-path sequence with no timing race required. Its frequency on
-  v7.3.6 hardware is unknown.
-- **8.3 Record:** **MEDIUM** for an unmatched disable on a clock whose
-  count is already zero, where the clock framework warns. **HIGH
-  potential impact** if the extra release consumes the last reference
-  held by another active user. In the shared-clock test, the local code
-  reduced that user’s remaining count from one to zero. The candidate
-  preserved it. On the RK3588 USB2 clock, the provider’s unprepare
-  callback switches off the output. Physical device disruption was not
-  measured. [Clock count checks](/home/sasha/linux-
-  cve/drivers/clk/clk.c:1117) · [Clock output
-  control](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-inno-
-  usb2.c:356)
-- **8.4 Record:** **Meaningful benefit, low backport risk.** The patch
-  restores balanced clock ownership on two verified recovery paths. The
-  local edit is small, preserves the xHCI workaround, and has an
-  upstream board test. Residual uncertainty concerns hardware behavior
-  following initialization failure.
+- **8.1 Record:** The affected population is Qualcomm UFS systems using
+  the driver-managed clock path. ACPI skips lane lookup. The firmware-
+  managed SA8255P variant has separate init, HCE, and PM callbacks.
+  [Firmware-managed operations](/home/sasha/linux-
+  cve/drivers/ufs/host/ufs-qcom.c:2948)
+- **8.2 Record:** A link-off resume provides a concrete repeated-enable
+  sequence. Normal I/O and platform PM reach clock gating without a
+  special userspace interface. An unprivileged process’s ability to
+  force a particular platform power state, and the frequency of the
+  failure in deployments, remain unverified.
+- **8.3 Record:** **MEDIUM** — a retained clock reference can defeat
+  low-power operation. The reference imbalance is verified in code and
+  in the focused test. CXO shutdown failure is author-reported. The
+  available evidence gives no measured power delta.
+- **8.4 Record:** **Meaningful benefit, low regression risk.** The fix
+  removes a reproducible accounting error in a normal PM path. The
+  principal risk is probe failure with firmware missing a newly
+  mandatory clock name. The in-tree device descriptions, maintainer
+  review, successful build, and error-path tests support backporting.
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes the local status-
-  preservation change, two reproduced unmatched-release paths, a shared
-  clock consumer, independent review identifying the issue, and the
-  Orange Pi 5 Plus test. The counterarguments are the error-path trigger
-  and the change to how long clocks remain enabled after failure. The
-  field incidence, physical effect, and latency savings are unverified.
-- **9.2 Record:** Assessment against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8):
+- **9.1 Record:** Evidence for backporting includes the locally
+  reachable imbalance, successful before/after test, matching device-
+  tree names, maintainer review, clean application, and ARM64 build. The
+  remaining uncertainties are hardware power measurements, deployed
+  firmware outside the checkout, and separate stable-list discussion.
+- **9.2 Record:** The six requested checks give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | One existing enable belongs to
-  the active user. Focused tests confirmed the balance, and the commit
-  carries a board test. |
-  | Fixes a real bug affecting users | PASS | The local driver releases
-  an enable it no longer owns during ordinary recovery from failed re-
-  init. |
-  | Important issue | PASS | An extra release can consume another active
-  consumer’s clock reference. |
-  | Small and contained | PASS | One function, one insertion, two
-  deletions. |
-  | No new feature or API | PASS | Uses the existing internal init
-  helper. |
-  | Can apply to this tree | PASS | Verified with a context adjustment
-  and inspected the resulting local diff. |
+  | Obviously correct and tested | PASS | Reference accounting and
+  unwind verified with the actual helper bodies and mocked clocks. ARM64
+  object built. |
+  | Fixes a real user-affecting bug | PASS | Reachable duplicate enable,
+  retained reference, and author-reported CXO shutdown failure. |
+  | Important issue | PASS | A normal PM transition can leave hardware
+  clocked during low-power operation. |
+  | Small and contained | PASS | +42/−10 across one driver and its
+  private header. |
+  | No new features or APIs | PASS | Existing clock APIs and existing
+  driver entry points. |
+  | Applies to this tree | PASS | Exact patch applied and compiled on
+  v7.3.6. |
 
-- **9.3 Record:** No exception is needed. This qualifies as a resource-
-  accounting fix.
-- **9.4 Record:** Backport the two-call replacement while retaining
-  v7.3.6’s surrounding port-switch sequence.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver bug fix.
+- **9.4 Record:** Backport the upstream commit as written to this
+  checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked `HEAD` and the Makefile. A path-limited subject search
-found the upstream object via `v7.4-rc4` after the local `master` search
-returned no match. `git show` confirmed the message and trailers. |
-| 2 | Inspected the candidate diff, both blob IDs, `--numstat`, and the
-parent and local helper bodies. Confirmed one hunk, the reset sequence,
-and the difference in error cleanup. |
-| 3 | Ran narrow blame on both call sites and the init reset. Inspected
-the introduction and companion diffs, path-limited file and author logs,
-and ancestry against release tags and `HEAD`. Confirmed the original
-sequence and the v7.3.6 status change separately. |
-| 4 | `b4 dig` matched the patch ID. The plain, `-a`, and `-w` lookups
-reached their time limits while expanding 488 messages. Direct web
-requests also encountered access errors. `b4 mbox` retrieved the
-34-message v15 thread, and targeted lore searches and raw messages
-supplied the revisions, recipients, reviews, hardware report, and
-stable-list results. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-established both callers, PHY-core dispatch, DWC3 and DP consumer paths,
-Type-C mode updates, device-tree wiring, and clock-helper usage. |
-| 6 | Checked the exact diff with default and reduced context, then
-inspected the applied result in an isolated copy. The repository driver
-stayed unmodified. |
-| 7 | Read Kconfig, the OF match table, `MAINTAINERS`, and the most
-recent 20 commits scoped to `drivers/phy/rockchip`. |
-| 8 | Compiled and ran the local and adapted driver control functions
-with simulated init and clock operations. Successful re-init and failed
-cold setup balanced in both. Failed active re-init followed by shutdown
-or retry produced one unmatched bulk disable each on `HEAD` and zero
-with the candidate. A separate shared-consumer test ended at zero
-references on `HEAD` and one with the candidate. Checked the real clock
-framework and RK3588 provider for the consequences of a last release. |
-| 9 | Checked the local stable rules against the diff, tests, and
-review. No local kernel build or physical-board failure test was
-performed. The verdict relies on the verified accounting defect. |
+| 1 | Read the commit object and trailers. Confirmed the subject,
+author, reviewer, sign-offs, link, and reported symptom. |
+| 2 | Inspected every diff hunk and `git show --numstat`. Checked NULL-
+clock behavior, reference counting, rollback order, lane-count parsing,
+bindings, and 25 local DT controller definitions. All five single-lane
+and 20 dual-lane definitions examined contained the required names. |
+| 3 | Ran line-limited blame on both files, inspected the introducing
+commit, and used ancestry checks against `HEAD` and release tags. It is
+absent from v6.7 and present in v6.8-rc1. Path-limited file, author, and
+function history identified the related changes above. |
+| 4 | Ran `b4 dig` with the default, `-a`, `-w`, and `-m` modes. Its
+remote patch-ID search errored, but author/subject lookup recovered the
+thread. Read both revision mboxes and independently matched V2’s
+normalized patch ID, `3a560368f8dc`. Direct web viewing failed. Separate
+stable-list queries returned 403. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace the variant callbacks, link-off resume, HCE re-enable,
+I/O completion, idle worker, core clock loop, and sibling bulk-clock
+usage. |
+| 6 | Verified the tag, Makefile version, local source, ancestry, clean
+patch application, and successful AArch64 object build. The two reviewed
+files in the working tree remained unchanged. |
+| 7 | Read Kconfig, `MAINTAINERS`, and the latest 20 local UFS commits.
+Confirmed driver scope, reviewer role, and subsystem activity. |
+| 8 | Ran the original and patched helper bodies against counted mock
+clocks. The original retained one non-lane reference after two enables
+and the corresponding lane and core releases. The patch passed single-
+lane, dual-lane, ACPI, repeated-call, lookup-error, enable-error,
+unwind, and retry cases. Physical CXO behavior was not independently
+measured. |
+| 9 | Compared the verified results with the checkout’s stable rules.
+The decision rests on the local defect, reachable call sequence, and
+tested correction. |
 
 **YES**
 
- drivers/phy/rockchip/phy-rockchip-usbdp.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/ufs/host/ufs-qcom.c | 47 ++++++++++++++++++++++++++++++-------
+ drivers/ufs/host/ufs-qcom.h |  5 ++--
+ 2 files changed, 42 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/phy/rockchip/phy-rockchip-usbdp.c b/drivers/phy/rockchip/phy-rockchip-usbdp.c
-index 1d6ea291dbfed..c6fc578f13ff0 100644
---- a/drivers/phy/rockchip/phy-rockchip-usbdp.c
-+++ b/drivers/phy/rockchip/phy-rockchip-usbdp.c
-@@ -980,8 +980,7 @@ static int rk_udphy_power_on(struct rk_udphy *udphy, u8 mode)
- 		rk_udphy_u3_port_disable(udphy, true);
- 		udelay(10);
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index e013d96213c49..4d7e651bc749e 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -347,7 +347,9 @@ static void ufs_qcom_disable_lane_clks(struct ufs_qcom_host *host)
+ 	if (!host->is_lane_clks_enabled)
+ 		return;
  
--		rk_udphy_disable(udphy);
--		ret = rk_udphy_setup(udphy);
-+		ret = rk_udphy_init(udphy);
- 		if (ret)
- 			return ret;
+-	clk_bulk_disable_unprepare(host->num_clks, host->clks);
++	clk_disable_unprepare(host->rx_lane1_sync_clk);
++	clk_disable_unprepare(host->rx_lane0_sync_clk);
++	clk_disable_unprepare(host->tx_lane0_sync_clk);
  
+ 	host->is_lane_clks_enabled = false;
+ }
+@@ -356,28 +358,57 @@ static int ufs_qcom_enable_lane_clks(struct ufs_qcom_host *host)
+ {
+ 	int err;
+ 
+-	err = clk_bulk_prepare_enable(host->num_clks, host->clks);
++	if (host->is_lane_clks_enabled)
++		return 0;
++
++	err = clk_prepare_enable(host->tx_lane0_sync_clk);
+ 	if (err)
+-		return err;
++		goto out;
++
++	err = clk_prepare_enable(host->rx_lane0_sync_clk);
++	if (err)
++		goto out_disable_tx_lane0;
++
++	err = clk_prepare_enable(host->rx_lane1_sync_clk);
++	if (err)
++		goto out_disable_rx_lane0;
+ 
+ 	host->is_lane_clks_enabled = true;
+ 
+ 	return 0;
++
++out_disable_rx_lane0:
++	clk_disable_unprepare(host->rx_lane0_sync_clk);
++out_disable_tx_lane0:
++	clk_disable_unprepare(host->tx_lane0_sync_clk);
++out:
++	return err;
+ }
+ 
+ static int ufs_qcom_init_lane_clks(struct ufs_qcom_host *host)
+ {
+-	int err;
+ 	struct device *dev = host->hba->dev;
+ 
+ 	if (has_acpi_companion(dev))
+ 		return 0;
+ 
+-	err = devm_clk_bulk_get_all(dev, &host->clks);
+-	if (err <= 0)
+-		return err;
++	host->tx_lane0_sync_clk = devm_clk_get(dev, "tx_lane0_sync_clk");
++	if (IS_ERR(host->tx_lane0_sync_clk))
++		return dev_err_probe(dev, PTR_ERR(host->tx_lane0_sync_clk),
++				     "failed to get tx_lane0_sync_clk\n");
++
++	host->rx_lane0_sync_clk = devm_clk_get(dev, "rx_lane0_sync_clk");
++	if (IS_ERR(host->rx_lane0_sync_clk))
++		return dev_err_probe(dev, PTR_ERR(host->rx_lane0_sync_clk),
++				     "failed to get rx_lane0_sync_clk\n");
+ 
+-	host->num_clks = err;
++	/* In case of single lane per direction, don't read lane1 clocks */
++	if (host->hba->lanes_per_direction > 1) {
++		host->rx_lane1_sync_clk = devm_clk_get(dev, "rx_lane1_sync_clk");
++		if (IS_ERR(host->rx_lane1_sync_clk))
++			return dev_err_probe(dev, PTR_ERR(host->rx_lane1_sync_clk),
++					     "failed to get rx_lane1_sync_clk\n");
++	}
+ 
+ 	return 0;
+ }
+diff --git a/drivers/ufs/host/ufs-qcom.h b/drivers/ufs/host/ufs-qcom.h
+index 1a20e007a546e..d2647695abe3a 100644
+--- a/drivers/ufs/host/ufs-qcom.h
++++ b/drivers/ufs/host/ufs-qcom.h
+@@ -331,8 +331,9 @@ struct ufs_qcom_host {
+ 	struct phy *generic_phy;
+ 	struct ufs_hba *hba;
+ 	struct ufs_pa_layer_attr dev_req_params;
+-	struct clk_bulk_data *clks;
+-	u32 num_clks;
++	struct clk *tx_lane0_sync_clk;
++	struct clk *rx_lane0_sync_clk;
++	struct clk *rx_lane1_sync_clk;
+ 	bool is_lane_clks_enabled;
+ 
+ 	struct icc_path *icc_ddr;
 -- 
 2.53.0
 
