@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874446;
-	b=vhqDPRPIpRdL8CfI5SQ07Me9yCC6ZsKYGu1Hx5fIiOAHj9q0bKiDE3H1Wtp2iJL4cmKQ
-	 8SPaZt9PJmz84ALwC8zhO0BdPWZ6PZDGvngwah2WwRznGNuENlypW2kvc6cHpVeGufjBo
-	 702eLZYff3t7iLj1gijWnNThoS0p2oCxNCQyEnDtemZvx2xRDyAB6mIQRHO5zwC7LPvVO
-	 q73DP5gI6MACY10XuIDD3IdvZeelZCzN+ydUJB1Vdkl++kwJAO3ZE5avffMaBG+ersItk
-	 ymuFopAdS3GTv4oGcyWfeHM3I2c9tmJZ5p7dWHuL6GEnxPEH0BL4c5P2i5fy3h7xzHw==
+	t=1797874442;
+	b=CNtodepJ/jVPIBj8VH4v6gUm0Xo3ksFXca4A6UK7aWwRhnTAh8MqTjiNfJb2/fVgx8r+
+	 53AcpxH4+sv/v+lzAlEWB/SpC7uLXJnC1Z4GRyPXAIrga/rgAWlFuofXllCGYjVgB6Jux
+	 vyB4SkfpqIKbhQuyivSflkwF+PKH2HNNLDBEvKzlF2sTiyLeD5XKYydo6YQvkk4W21JYG
+	 1AkHvZTu7VU3CNpyYkOo3T4vhw7XLGYVpNo1mdn/bqW3R1Zw0zssY3bfc5BCtr9OAObpA
+	 /Xg9JFhA0KxflRh7e3+V/53P3cgoAmu9twJfkdOUc7DacPwHvCS6nDwDjZTie28s09A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874442;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gnDC04vDNG+APJVbXib1vVQFfLbZGw+NTmskrlA4e50=;
-	b=rVYwpvYztN+VPjoqt1vKoI0lyWmqPVC1+DxEvIkHVfrcpWwd2On+WFurfi6jyqD0epIb
-	 WfE9YHc3dDABtq02NbYv5XauYqh3G3qL/NBN4+2mFGND+2cAtWg13EBIalvevXTiOUa9G
-	 azJnjllECAdcxNWZPKPEhOnlkJCjXOX2dcqdMr/moKTThq7Asykue/mzrPjXHWw27g8lW
-	 yghRJrPAiClQBPfb433RiLeXRGJwiappFi8CxKT7IidYt8gFK5xiDg/x6Y6JZzrbp3pr+
-	 UJE07JcVx1r3okhjmYD/BRqJhFTjTMkkAag+c/ke43RZZRXRPgClZP0Jd58HcaJl/ow==
+	bh=GE7IsfIi1VrQqjtI++MBwpISK0/UlzqNGji5OdzmbN8=;
+	b=idbuID4fzg0TLSt+IPkvjiljO1/RcQK8oE5UbdNXjGHcJ36+ExLDqz8ARROAKRVmfiFk
+	 b9PSz7ahaMn+jWBT8jh8fs3EnvDlUdZcfTaCu83rOvT4q9Hh0GPTnd2zYML0ai50vK1WX
+	 tUTEmInnmKDBAK/FA6sk39ZDMLj1so8nZkeTiq1kxz9Rox9xOKFbWse7/zX8OTqDa8o77
+	 m7WVj9zTeVsYfA5qSJ2w+hHQt9RsKhN44tVsGljyuOnU9aFo+DxBKHZ/5C5ctzmZjw+GA
+	 Ob4BYjDyHW+QqmF5oATZjRTSGdA0NSfDrb6tGRL54cUQwVVCPLIdFE057P82w03wX8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaAvyMa6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ef0nuHPh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FB56118497;
-	Mon, 21 Dec 2026 17:34:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EF160A59A2;
+	Mon, 21 Dec 2026 17:34:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LaAvyMa6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85791F000DB;
-	Mon, 21 Dec 2026 17:34:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ef0nuHPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607B61F000DB;
+	Mon, 21 Dec 2026 17:34:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874446;
-	bh=gnDC04vDNG+APJVbXib1vVQFfLbZGw+NTmskrlA4e50=;
+	s=k20260515; t=1797874442;
+	bh=GE7IsfIi1VrQqjtI++MBwpISK0/UlzqNGji5OdzmbN8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LaAvyMa60sfnmq7Zq1TOZfGq52NhX0cQGprSQhFrgQBS1PrCy13k7sAOgc+ThHGvX
-	 XsyjrQQd6qNtesls8flEazIkzmKZNMvshKTDfXDfpPRaGtfdXdP1ppy4f21rYmP4pZ
-	 BwKgN4njm1bl8swXBfAcLVXADfgiUrc998mhIPfokuE+ID0dNfNtRIOjH6YFZ0Ub5G
-	 5MmbkK7NznTNGH/O8E4lTAVAmzJ8WB0kcuHrjHFprGdCRzC3B8ei3HN3G/zcGOX64d
-	 Kbc70KErkdTkRWXFnHpCumSWWzKP3VAXXQrjvB/NDzbfTfgHYbehDNpb+/i6Y3dfTX
-	 rQpsKgQreHyOA==
+	b=Ef0nuHPhq8dq3pZohf4HyPRSHDAJw6FnSPrvSj+KR/Xb9f1k94a/ULRJgPaFCg1ts
+	 SXCCvfws+CTaUwFe19rWE/TZ0M3kXhoCapQ+SgEgp6ccQNDyUyRFjcDnBNCihQT2vM
+	 9HfZJHkj1gu5TxNocH7TjjQJw3e4+LfcG0yXvxH3y2TPV4EzFsrEHT5kaB/AQSxIrZ
+	 yFU8vXEdZWo59iVmlYXXHTCMrnKBhEggi76PgqGbIOhdCmS7tKQaedDylcu1TyWatx
+	 X+r/YRF0WkPdr6GAjQY1zZuA6m/7a+bMs8d5ppK50Xpc+60XXeOaRl+KKJziHKLs81
+	 Y8RcLEo5if49w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Andy Chang <Andy.Chang@synaptics.com>,
+	Paul Menzel <pmenzel@molgen.mpg.de>,
+	Linus Walleij <linusw@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-usb@vger.kernel.org,
+	marcel@holtmann.org,
+	johan.hedberg@gmail.com,
+	luiz.dentz@gmail.com,
+	linux-bluetooth@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: typec: mux: ps883x: support TYPEC_DP_STATE_F
-Date: Mon, 21 Dec 2026 11:59:43 -0500
-Message-ID: <20261221171316.1184659-668-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] Bluetooth: btbcm: Add Synaptics 4384 chip support
+Date: Mon, 21 Dec 2026 11:59:40 -0500
+Message-ID: <20261221171316.1184659-665-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,209 +74,263 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+From: Andy Chang <Andy.Chang@synaptics.com>
 
-[ Upstream commit 42411ff1a7bbd1da609cdc18c0f2c43cd39d2b31 ]
+[ Upstream commit c5b9532d041b0de8e1b6006d21af977e33e7023a ]
 
-Several docks, including the Lenovo 40B0 and SSK SC220, still send the
-legacy TYPEC_DP_STATE_F mode request (deprecated since DisplayPort Alt
-Mode spec version 1.0b).
+Add support for the Synaptics 4384 Bluetooth controller
+by adding the corresponding chip IDs.
 
-Group it with TYPEC_DP_STATE_D.
+Tested on the VIM3 platform. Verified that the controller initializes
+successfully and that firmware loading and basic Bluetooth operation
+work as expected.
 
-Assisted-by: Grok(xAI):4.6
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-Link: https://patch.msgid.link/20260922-ps883x-disable-usb4-v5-1-02c0414978e6@oldschoolsolutions.biz
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+The VIM3 is a Khadas single-board computer that I used as the host
+platform for testing the BCM4384 Bluetooth controller.
+
+Test log:
+
+  Bluetooth: hci0: BCM: chip id 206
+  Bluetooth: hci0: BCM: features 0x0f
+  Bluetooth: hci0: BCM4384B0
+  Bluetooth: hci0: BCM4384B0 (002.001.025) build 0000
+  Bluetooth: hci0: BCM4384B0 'brcm/BCM4384B0.hcd' Patch
+  Bluetooth: hci0: BCM: features 0x0f
+  Bluetooth: hci0: BCM4384B0 AP6684P CN iPA [Version: 1030.1021]
+  Bluetooth: hci0: BCM4384B0 (002.001.025) build 1021
+  Bluetooth: hci0: BCM: Using default device address (43:84:b0:00:76:93)
+
+Signed-off-by: Andy Chang <Andy.Chang@synaptics.com>
+Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I have all the evidence I need; writing up the analysis.
+# Should c5b9532d041b0 ("Bluetooth: btbcm: Add Synaptics 4384 chip
+support") go to the local 7.3.6 tree?
 
-## Analysis: usb: typec: mux: ps883x: support TYPEC_DP_STATE_F (upstream
-42411ff1a7bbd, in v7.4-rc1)
+**Recommendation: YES.** It only adds chip IDs to an existing driver,
+which the stable rules allow. It applies cleanly here.
 
-**Local tree:** v7.3.6 (`Makefile` 7.3.6).
+## Phase 1: Commit message
 
-### Phase 1: Commit message forensics
-- **1.1** Subsystem: `usb: typec: mux: ps883x` (Parade PS8830/PS8833
-  Type-C retimer). Verb: "support". The patch makes the retimer handle
-  the DP pin assignment F request that some docks still send.
-- **1.2** Tags: `Assisted-by: Grok(xAI):4.6`, `Acked-by: Heikki
-  Krogerus` (Type-C subsystem maintainer), author SoB Jens Glathe,
-  `Link:` to the v5 1/3 posting, SoB Greg Kroah-Hartman. The patch
-  itself has no Fixes:, Reported-by: or Tested-by:. The v5 cover letter
-  was Cc'd to `stable@vger.kernel.org`.
-- **1.3** Body: several docks (Lenovo 40B0, SSK SC220) still request the
-  legacy DP Alt Mode pin assignment F, which was deprecated after spec
-  v1.0b. The cover letter gives the symptom: on X1E80100/X1P42100
-  laptops with this retimer, these docks on a plain Type-C cable "often
-  results in working USB but no DisplayPort output".
-- **1.4** This is a hidden bug fix and a hardware-compatibility fix.
-  Real hardware sends a valid request that the driver ignores.
+- **1.1 Subject.** Record: [Bluetooth: btbcm] ["Add"] [teach the
+  existing Broadcom/Synaptics UART Bluetooth driver to recognise the
+  BCM4384 chip].
+- **1.2 Tags.** Record:
+  - Signed-off-by: Andy Chang (Synaptics), the author.
+  - Reviewed-by: Paul Menzel and Linus Walleij.
+  - Signed-off-by: Luiz Augusto von Dentz, the Bluetooth maintainer who
+    applied it.
+  - There is no Fixes:, Reported-by:, Tested-by:, Link: or Cc: stable.
+- **1.3 Body.** Record: it adds chip IDs. The author tested it on a
+  Khadas VIM3 with an AP6684P module. The boot log shows chip id 206,
+  subver 002.001.025, firmware `brcm/BCM4384B0.hcd`, and "Using default
+  device address (43:84:b0:00:76:93)". It names no bug and no affected
+  versions.
+- **1.4 Hidden fix?** Record: not a bug fix. It enables new hardware. It
+  also flags the chip's factory-default address as invalid, which is a
+  correctness fix for that chip only.
 
-### Phase 2: Diff analysis
-- **2.1** One file, +1 line, in `ps883x_set()`. A surgical change.
-- **2.2** Before: `TYPEC_DP_STATE_F` fell into `default: /* MODE_E */`.
-  Only `DP_CONNECTED | HPD_LEVEL` got programmed: no
-  `DP_SINK_REQUESTED`, no `PIN_ASSIGNMENT_C_D`, no `USB_3_1_CONNECTED`.
-  After: F is handled like D (DP plus USB3), so it gets USB3 in cfg0 and
-  the DP sink and pin-assignment bits in cfg1.
-- **2.3** Category: hardware workaround / logic fix. In this tree
-  `drivers/phy/qualcomm/phy-qcom-qmp-combo.c:4827-4828` already groups
-  `TYPEC_DP_STATE_D` with `TYPEC_DP_STATE_F` (DP+USB). So for pin F the
-  PHY was set up for DP+USB while the retimer in front of it was not set
-  up for DP sink or USB3. That mismatch is why there is no display
-  output.
-- **2.4** The fix follows the same D+F grouping used by fsa4480,
-  nb7vpq904m, ptn36502 and wcd939x in this tree. It only changes
-  behaviour for `STATE_F`, which did not work before. The regression
-  risk is very low.
+## Phase 2: The diff
 
-### Phase 3: Git history
-- **3.1** The driver was added in 257a087c8b520 (v6.15 cycle). The
-  switch statement in its current form comes from 6bebd9b77726a ("Rework
-  ps883x_set()") and from b229b22b0a945 ("Fix DP+USB3 configuration",
-  v7.2-rc3, Cc stable). b229b22b0a945 is in this tree.
-- **3.2** No Fixes: tag. STATE_F has never been handled since the driver
-  was added.
-- **3.3** This is 1/3 of a series. 2/3 (d9eadbba6663a, settle delay) and
-  3/3 (647f31f34d401, reject USB4 on X1E) are separate changes. Patch 1
-  does not need them: it only adds a case label.
-- **3.4** The author is a regular contributor on X1E platforms and
-  tested the earlier b229b22b0a945.
-- **3.5** No dependencies. The pre-image blob in the patch
-  (`64e0a61b776a1`) is identical to
-  `HEAD:drivers/usb/typec/mux/ps883x.c`.
+- **2.1 Inventory.** Record: btbcm.c +5/−1 and hci_bcm.c +1. It touches
+  three data tables plus one condition in `btbcm_check_bdaddr()`. Small,
+  surgical, two files.
+- **2.2 What each hunk does.** Record:
+  - A new `BDADDR_BCM4384B0` define, added to the default-address check
+    in `btbcm_check_bdaddr()`. Before: a BCM4384B0 ran with the default
+    address that every unit shares. After: the driver tries the EFI
+    address, then sets `HCI_QUIRK_INVALID_BDADDR`. hci_bcm.c:646-647
+    then sets `HCI_QUIRK_USE_BDADDR_PROPERTY`, so a DT `local-bd-
+    address` is used.
+  - Two UART subver entries: 0x2128 is BCM4384A0 and 0x4119 is
+    BCM4384B0. Before: `hw_name` was NULL, so the driver only tried the
+    generic `brcm/BCM.hcd`. After: it first tries `brcm/BCM4384B0.hcd`
+    and still falls back to the generic name.
+  - A new OF compatible, `brcm,bcm4384-bt`. Before: a DT node with this
+    compatible did not bind to hci_bcm, so the board had no Bluetooth.
+    After: it binds.
+- **2.3 Category.** Record: (h) hardware enablement, i.e. new
+  device/chip IDs plus a default-address entry for that chip.
+- **2.4 Quality.** Record: obviously correct table additions. Neither
+  0x4119 nor 0x2128 appears in this tree's UART table, so there are no
+  collisions. The new address match only hits that exact address.
+  Regression risk is very low.
 
-### Phase 4: Mailing list
-- **4.1** v5 thread `20260922-ps883x-disable-
-  usb4-v5-0-02c0414978e6@oldschoolsolutions.biz`; revisions v1 (5
-  patches) through v5.
-  - In v2, Konrad Dybcio objected to the broader version, which also
-    grouped E with C. He noted that E must not set `PIN_ASSIGNMENT_C_D`,
-    and was unsure whether F should ("possibly").
-  - The author cut the patch down to the F→D line only and said he
-    tested that on hardware.
-  - Heikki acked v3, v4 and v5. No NAKs.
-- **4.2** Recipients: Heikki, Greg, Abel Vesa, Bjorn Andersson, Konrad
-  Dybcio, Sebastian Reichel, linux-usb, linux-arm-msm and stable.
-- **4.3** User reports: the Lenovo 40B0 and SSK SC220 docks, plus David
-  Gilbert's testing on a Zenbook A14 (his Tested-by is on other patches
-  in the series).
-- **4.4** The series patches are independent of each other.
-- **4.5** The stable list has no discussion beyond the cover-letter Cc.
+## Phase 3: Git history
 
-### Phase 5: Semantic analysis
-- `ps883x_set()` is called through `typec_retimer_set()`. On X1E,
-  `drivers/soc/qcom/pmic_glink_altmode.c:495` sets `mode =
-  pin_assignment - DPAM_HPD_A`. `DPAM_HPD_F` therefore becomes
-  `TYPEC_MODAL_STATE(5)` = `TYPEC_DP_STATE_F`, which is passed to the
-  retimer at line 204. Plugging in a dock that requests pin F reaches
-  this path directly.
-- Sibling mux drivers all treat F like D.
+- **3.1 Blame.** Record: the tables and `btbcm_check_bdaddr()` are long-
+  standing in this tree. The surrounding context (BDADDR_BCM43341B, the
+  0x2119 BCM4373A0 entry, the cyw55572 OF entry) is all present.
+- **3.2 Fixes: tag.** Record: none, so there is nothing to follow.
+- **3.3 File history.** Record: mainline after v7.3 has 371d16580886b
+  (BCM4356A3 entry) and a treewide devm change in these files. Neither
+  is needed here, and the patch applies without them. This commit is
+  patch 2/2. Patch 1/2 is 4f532f7276269, the DT binding yaml
+  (documentation only). The driver change works without it.
+- **3.4 Author.** Record: a Synaptics engineer (the chip vendor), not a
+  maintainer. The maintainer applied it.
+- **3.5 Dependencies.** Record: none. `git apply --check` succeeds on
+  7.3.6.
 
-### Phase 6: Local tree
-- The buggy code is present, and 15 arm64 DTS files in this tree use
-  ps8830/ps8833.
-- The patch applies cleanly (`git apply --check` passed, and the blob
-  matches).
-- No other fix for STATE_F is in the tree.
+## Phase 4: Mailing list
 
-### Phase 7: Subsystem
-- USB Type-C retimer on Snapdragon X Elite/X Plus laptops. Peripheral,
-  but these are widely sold consumer laptops. The driver is actively
-  maintained.
+- **4.1 Original thread.** Record: `b4 dig` matched it by patch-id to
+  "[PATCH 0/2] Bluetooth: add Synaptics BCM4384 support". The series
+  went through a long revision history, v1–v9 and then a fresh v1 in
+  Aug/Sep 2026. In the final thread, Paul Menzel asked for commit-
+  message fixes and Rob/Krzysztof/Conor commented on the DT binding.
+  patchwork-bot then confirmed both patches were applied to bluetooth-
+  next.
+- **4.2 Reviewers.** Record: the Bluetooth maintainers (Marcel, Luiz)
+  and the DT maintainers were on Cc.
+- **4.3 Bug report.** Record: none; this is hardware enablement.
+- **4.4 Series.** Record: 1/2 is the DT binding, 2/2 is this commit. 2/2
+  stands alone functionally.
+- **4.5 Stable discussion.** Record: nobody requested stable or objected
+  to it.
 
-### Phase 8: Impact and risk
-- **Affected users:** X1E/X1P laptops with PS883x retimers that use
-  docks requesting pin F.
-- **Trigger:** plugging in such a dock. It is deterministic, not a race.
-- **Failure mode:** no external display, and USB3 lanes not configured
-  on the retimer. MEDIUM severity (functional hardware breakage, no
-  crash).
-- **Benefit:** medium, because it makes real docks work.
-- **Risk:** very low. One case label, only reached for a state that was
-  already broken, matching the PHY and sibling drivers.
+## Phase 5: Code reach
 
-### Phase 9: Synthesis
-**For backporting:**
-- Fixes real hardware (named docks) on shipping laptops.
-- One line, matches how the QMP combo PHY and four sibling mux drivers
-  handle F.
-- Acked by the Type-C maintainer, and the series was Cc'd to stable.
-- Applies cleanly here; the code is in 7.3.y.
+- **5.1–5.3 Functions and callers.** Record:
+  - `btbcm_check_bdaddr()` runs from the btbcm setup path.
+  - The subver tables are used by `btbcm_initialize()` to build firmware
+    names (around line 614).
+  - The OF table is used by the hci_bcm serdev driver.
+- **5.4 Reach.** Record: only on systems with BCM4384 hardware.
+- **5.5 Similar patterns.** Record: same shape as earlier chip-entry
+  commits such as BCM4343A2 and BCM4373A0.
 
-**Against:**
-- Not a crash or security issue.
-- Konrad was unsure whether `PIN_ASSIGNMENT_C_D` is right for F. The
-  author tested the final form on hardware, but the commit carries no
-  formal Tested-by.
+## Phase 6: Local tree
 
-**Stable rules:**
-1. Obviously correct and tested: PASS (author tested; the change mirrors
-   existing drivers).
-2. Fixes a real bug: PASS (named docks give no DP output).
-3. Important issue: PASS (marginal; a hardware-enablement quirk class).
-4. Small and contained: PASS (+1 line).
-5. No new features or APIs: PASS (handles an existing enum value).
+- **6.1 Code present?** Record: the local tree is v7.3.6. btbcm.c and
+  hci_bcm.c (under `CONFIG_OF`) are present, and the BCM4384 entries are
+  absent.
+- **6.2 Apply.** Record: clean apply, checked with `git apply --check`.
+- **6.3 Already here?** Record: no earlier version of this change is in
+  the tree.
+
+## Phase 7: Subsystem
+
+- **7.1 Criticality.** Record: drivers/bluetooth, PERIPHERAL (driver-
+  specific).
+- **7.2 Activity.** Record: moderately active, with routine chip-ID
+  additions.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected.** Record: owners of BCM4384 / AP6684P modules,
+  e.g. SBCs and embedded boards.
+- **8.2 Trigger.** Record: without the patch, a DT with
+  `brcm,bcm4384-bt` gets no Bluetooth. Other attach paths miss the chip-
+  specific firmware name and keep the shared default address.
+- **8.3 Severity.** Record: the hardware does not work (or works with an
+  invalid shared address). This is enablement, not a crash: MEDIUM.
+- **8.4 Risk/benefit.** Record: the benefit is real for that hardware.
+  Risk is very low: 6 lines of table data that cannot affect other
+  chips.
+
+## Phase 9: Synthesis
+
+**9.1 Evidence.**
+- For: it fits the new device-ID exception. It is tiny, reviewed by two
+  people and tested on real hardware. It applies cleanly with no
+  dependencies.
+- Against: it is not a bug fix, and the DT binding yaml is not in this
+  tree (that only matters for documentation and schema checks).
+- Unresolved: whether any USB-attached BCM4384 reporting the same
+  default address exists. If one does, it would now be marked
+  unconfigured until an address is set. This is the intended behaviour
+  for a shared default address.
+
+**9.2 Stable rules checklist.**
+
+1. Obviously correct and tested: PASS. Table entries only, and the
+   author tested it on a VIM3.
+2. Real issue for users: PASS. The hardware does not work without it.
+3. Important: PASS under the device-ID exception.
+4. Small: PASS, 7 lines.
+5. No new features or APIs: PASS. Chip and OF IDs fall under the
+   exception.
 6. Applies to this tree: PASS.
 
-**Exception category:** hardware quirk/workaround for non-compliant
-(legacy) devices.
+**9.3 Exception category.** Record: device ID addition to an existing
+driver.
 
-### Verification
-- [Phase 1] Read the commit message and tags in `/home/sasha/linux`
-  42411ff1a7bbd. The patch has only an Acked-by; the cover letter Cc'd
-  stable.
-- [Phase 2] Read `ps883x_set()` in the local tree: STATE_F hits
-  `default`, which sets only DP_CONNECTED|HPD_LEVEL.
-- [Phase 2] `phy-qcom-qmp-combo.c:4827-4828` treats D and F together.
-  fsa4480.c:106, nb7vpq904m.c:208, ptn36502.c:151 and
-  wcd939x-usbss.c:263 all group F with D.
-- [Phase 3] `git describe --contains`: driver 257a087c8b520 (2025, v6.15
-  cycle); b229b22b0a945 (v7.2-rc3) is in this tree; the upstream commit
-  is in v7.4-rc1.
-- [Phase 3] `git rev-parse HEAD:drivers/usb/typec/mux/ps883x.c` =
-  64e0a61b776a1, which matches the patch's pre-image.
-- [Phase 4] Read v1–v5 threads with `lei q`: Konrad's v2 review, the
-  author's reduced and tested v3, and Heikki's acks on v3/v4/v5. No
-  NAKs.
-- [Phase 4] Stable list search found no specific discussion of this
-  patch.
-- [Phase 5] `pmic_glink_altmode.c:495,198-204`: firmware pin assignment
-  F becomes TYPEC_DP_STATE_F, which is passed to `typec_retimer_set()`.
-- [Phase 6] `git apply --check` succeeded. 15 DTS files in this tree
-  reference ps8830/ps8833.
-- UNVERIFIED: whether `CONN_STATUS_1_DP_PIN_ASSIGNMENT_C_D` is the exact
-  register setting the PS883x datasheet wants for pin F. I relied on the
-  author's hardware testing and the maintainer's ack.
+**9.4 Decision.** YES for this tree.
 
-This is a one-line fix for real docks that get no display output on X1E
-laptops. It matches how the PHY and the sibling mux drivers already
-handle pin F, it applies cleanly to this tree, and it can only change
-behaviour for a state that was already broken.
+## Verification
+
+- [Phase 1] Read the full message with `git show c5b9532d041b0`: tags as
+  listed, no Fixes: or Reported-by:.
+- [Phase 2] Read the diff: 3 tables and 1 condition. Grep found no
+  existing 0x4119 or 0x2128 subver entries locally.
+- [Phase 2] Confirmed that hci_bcm.c:646-647 turns an invalid address
+  into `USE_BDADDR_PROPERTY`.
+- [Phase 3] `git describe --contains` put this commit at next-20261015,
+  so it landed in mainline after v7.3.
+- [Phase 3] The binding commit 4f532f7276269 changes only the yaml.
+- [Phase 4] `b4 dig -a` and the saved mbox showed the review replies and
+  the patchwork-bot "applied to bluetooth-next" notice. Grepping the
+  mbox found no stable mention and no NAK.
+- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
+  succeeded, and `git log v7.3..HEAD` on both files shows no related
+  change.
+- UNVERIFIED: whether any USB-attached BCM4384 exists in the field.
 
 **YES**
 
- drivers/usb/typec/mux/ps883x.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/bluetooth/btbcm.c   | 6 +++++-
+ drivers/bluetooth/hci_bcm.c | 1 +
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
-index 64e0a61b776a1..a5696aef054ee 100644
---- a/drivers/usb/typec/mux/ps883x.c
-+++ b/drivers/usb/typec/mux/ps883x.c
-@@ -207,6 +207,7 @@ static int ps883x_set(struct ps883x_retimer *retimer, struct typec_retimer_state
+diff --git a/drivers/bluetooth/btbcm.c b/drivers/bluetooth/btbcm.c
+index 463d59890befe..63c4c788d9c48 100644
+--- a/drivers/bluetooth/btbcm.c
++++ b/drivers/bluetooth/btbcm.c
+@@ -31,6 +31,7 @@
+ #define BDADDR_BCM4334B0 (&(bdaddr_t) {{0x00, 0x00, 0x00, 0xb0, 0x34, 0x43}})
+ #define BDADDR_BCM4345C5 (&(bdaddr_t) {{0xac, 0x1f, 0x00, 0xc5, 0x45, 0x43}})
+ #define BDADDR_BCM43341B (&(bdaddr_t) {{0xac, 0x1f, 0x00, 0x1b, 0x34, 0x43}})
++#define BDADDR_BCM4384B0 (&(bdaddr_t) {{0x93, 0x76, 0x00, 0xb0, 0x84, 0x43}})
  
- 			switch (state->mode)  {
- 			case TYPEC_DP_STATE_D:
-+			case TYPEC_DP_STATE_F:
- 				cfg0 |= CONN_STATUS_0_USB_3_1_CONNECTED;
- 				fallthrough;
- 			case TYPEC_DP_STATE_C:
+ #define BCM_FW_NAME_LEN			64
+ #define BCM_FW_NAME_COUNT_MAX		4
+@@ -130,7 +131,8 @@ int btbcm_check_bdaddr(struct hci_dev *hdev)
+ 	    !bacmp(&bda->bdaddr, BDADDR_BCM4345C5) ||
+ 	    !bacmp(&bda->bdaddr, BDADDR_BCM43430A0) ||
+ 	    !bacmp(&bda->bdaddr, BDADDR_BCM43430A1) ||
+-	    !bacmp(&bda->bdaddr, BDADDR_BCM43341B)) {
++	    !bacmp(&bda->bdaddr, BDADDR_BCM43341B) ||
++	    !bacmp(&bda->bdaddr, BDADDR_BCM4384B0)) {
+ 		/* Try falling back to BDADDR EFI variable */
+ 		if (btbcm_set_bdaddr_from_efi(hdev) != 0) {
+ 			bt_dev_info(hdev, "BCM: Using default device address (%pMR)",
+@@ -514,6 +516,8 @@ static const struct bcm_subver_table bcm_uart_subver_table[] = {
+ 	{ 0x4106, "BCM4335A0"	},	/* 002.001.006 */
+ 	{ 0x410c, "BCM43430B0"	},	/* 002.001.012 */
+ 	{ 0x2119, "BCM4373A0"	},	/* 001.001.025 */
++	{ 0x2128, "BCM4384A0"	},	/* 001.001.040 */
++	{ 0x4119, "BCM4384B0"	},	/* 002.001.025 */
+ 	{ }
+ };
+ 
+diff --git a/drivers/bluetooth/hci_bcm.c b/drivers/bluetooth/hci_bcm.c
+index 9a103db7e3558..e70b9f3fd9685 100644
+--- a/drivers/bluetooth/hci_bcm.c
++++ b/drivers/bluetooth/hci_bcm.c
+@@ -1593,6 +1593,7 @@ static const struct of_device_id bcm_bluetooth_of_match[] = {
+ 	{ .compatible = "brcm,bcm4349-bt", .data = &bcm43438_device_data },
+ 	{ .compatible = "brcm,bcm43540-bt", .data = &bcm4354_device_data },
+ 	{ .compatible = "brcm,bcm4335a0" },
++	{ .compatible = "brcm,bcm4384-bt" },
+ 	{ .compatible = "cypress,cyw4373a0-bt", .data = &cyw4373a0_device_data },
+ 	{ .compatible = "infineon,cyw55572-bt", .data = &cyw55572_device_data },
+ 	{ },
 -- 
 2.53.0
 
