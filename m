@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874271;
-	b=fU9IRZWMDXUfnG5v/iSwP9O+ZsoLlxgzrxTpOXlsUXCtj7msQNwM9xnNQngIoFyUy4pR
-	 HA2Vj2MHcRyP3HtSO7vEz0TJSSQs+ReQv+bvW46NIRiudiGHD3780VfMPoVvCZsTJYeDH
-	 fIzy9GdErdFpyiGtc35UeqcPz3bvfOPm1LOH70JZHJ+NDtf+zocjJfKeUelGoV1a27IjZ
-	 RS+ee9jJWyRDB2MZR20AWNm3VVo5Q6zWxJRVYQFdz/Xg1GGKh9lCaZlVsz0w3aSSofD2Q
-	 KhZ6vnAtGA7Yl6i7BG8jRu/9T9D3ThUOi+M4+GlhkyX+Asdqt4H72A8pcy2uI8Z5dZg==
+	t=1797874267;
+	b=MQeDSASaQwEZkGNtFEHSy83xAmXUGg/a1fK5OcU/dEHHY/QYRYlvPnSNm1H3sX+dUkta
+	 lF1emN0imhWzJHkgyvTxdm1n3ca/7pVf2YXB/H+rSH+D8VrmpFPF+WzdrqKZ7iW/Zbwvx
+	 oRX69T9lLl3eSLBSXdcezcW2kPu4Qbq7CA/vwxjRMzb2p4XPu3P0SI4jiIOIRG74icAo/
+	 Qx5C+mslQgzaXf3umUtsTDCxtkthJLohTfV23EcdeWD0nt2iJo4kw2dGLFSBYppKV9SxA
+	 yocoKCU2g5gp5gHqyQSfa6KZE3jZzVxAYXkmiQhgq/6wdnhF5f3YT/eWbyZBAzKdMzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874267;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ExAnNggNHSPTVusP6VOP1Jvq3eovHDk6EOeQ+5e2N50=;
-	b=FRepYxQ2RjDFZDKAoBzQ0Z7s5YEmXHGCsJpp4zioNP2elwymqgEKKZOw1jgVDA2GG5Eu
-	 61fwpiri8zIlfZdpNo7ozyBieTSCNycpDnZRK15XkzgHHa+BSYh7QaIm0YT/TOQ74b6AD
-	 zFfpAXjwECNoHWoV7dgHSN6SLC4IxasuPO+nLll4isblnpEtUita9fwdXeBXm+w4lAzS4
-	 VDpefc3gymQdzjTiy0BNs+3jgY78bVRVzEqVvYVlefI8FWYTqOzLXQgbNuRc2MhQpBEdD
-	 r/B4pfjtCJHjKVYdP2E0Wg6qQswXNNgpb5zO5wtoT8fXO4poy7LWz2Tio+f9LBvrn/Q==
+	bh=im3VreUFnYC/z8K+2UJVnCVYajVhCu0168DMnSgKlTI=;
+	b=RziuIGkb4NC2PtaySuSobtJQRqw2+OFoqjQShZzls7YKi7dToInN5IdAw99Y91gSoQrq
+	 ykyuQ7XG1+kEXN5nkNBXdWG2TNyi+fXOpkipKZEDTLlm5fE8iRPbFYPWYeTk1kwkiTpCi
+	 IPa+nMRGF6M9vdqRoxlZgezoNOPjNvpwL9mmmZdSKdo+EM9FtuOjtxJdZT0h+lk2QRGCW
+	 MPl5CcmDu4z9TBpwEuV4EIooZTKEJIBxZAJpLN212nUSzzaC2lQgDPalZgMzmRj08fT+t
+	 I/nFuL5sEXGbsz+3dGQhbji1cYXQKBAMrXtSqZBDXDMPfmCmdCx1DjsT7+aSpuu93uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YBK/LlFC";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QHC/5CMy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE25606AF75;
-	Mon, 21 Dec 2026 17:31:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF94606A64D;
+	Mon, 21 Dec 2026 17:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YBK/LlFC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88DC11F000DC;
-	Mon, 21 Dec 2026 17:31:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHC/5CMy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F231F00AC4;
+	Mon, 21 Dec 2026 17:31:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874271;
-	bh=ExAnNggNHSPTVusP6VOP1Jvq3eovHDk6EOeQ+5e2N50=;
+	s=k20260515; t=1797874267;
+	bh=im3VreUFnYC/z8K+2UJVnCVYajVhCu0168DMnSgKlTI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YBK/LlFCpODf91mxNFvhL+eRgfiSkAz16wbqFeUffhplJEW9tXAy1paOorxbUXc1n
-	 emIdI2e5xz6sWe5bdaLJ7HuSXQzjWE0sqjWg2X5/09CVuXdr330lLMhLZKwJC1dTwv
-	 kgrRoJOUJXaPa2WA0ernUAXMrkjq47OOCZp7/5GIlsHznuPtiXatCgSyOvGK9s/Hfm
-	 USKKpe0UKJXNA25jL6VSLMUkg1OlbrStzkubbGoX/qpu2d1vlfYK9HfQL7WUHD3D+Z
-	 uw5BoLlNhFcwVayW2Jli+OIjqBo3A7MGhii/CAYLeXttuuoREmm/fw1sV97UnpWGvQ
-	 srHQDhLRGRpmg==
+	b=QHC/5CMyw7IHHobPuV6dNgxn6lOEmdNOs0hNrPoIf8roq/6uHTgHuPfcGdSSRqztI
+	 /I7d8x6cwUDIcH/fb5NsygBHGcJtr7CtTAi//VHytubwOFeBkHe+xAzgykgLJH80hX
+	 7xTa/VJJp8oQCsqRCaJNCBfkZhL8U1Qk6NRBkOQ1o0Xk/cW8DR/ZUQEIzx7urIECg1
+	 xQz/TgvDyQhp3ykMtgzJ0veOGM8N/UlXo70G92EmJmixl0auqgAqROdi6wuNrCT/Zg
+	 27Toe6WwNCePo9tBYQlk+9B9XyOwAGTcIZB9elTsfPgymWY+xETACfJxx6MYcMG6y9
+	 AH0+YL3B+Vqmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Antti Laakso <antti.laakso@linux.intel.com>,
-	Mehdi Djait <mehdi.djait@linux.intel.com>,
+Cc: Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] media: cvs: Default selection to VIDEO_INTEL_IPU6
-Date: Mon, 21 Dec 2026 11:58:08 -0500
-Message-ID: <20261221171316.1184659-573-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] btrfs: defrag: fix missed extent when the lookup lands on the next inode
+Date: Mon, 21 Dec 2026 11:58:06 -0500
+Message-ID: <20261221171316.1184659-571-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,326 +72,333 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 3b266ee2a63b5b71c44c7550261e172a3ff5703e ]
+[ Upstream commit 4ceb4d457f3e3516b8c5ecf959543419d6f9942e ]
 
-The cvs driver is only usable with the Intel ipu6 driver (as well as the
-ipu7 staging driver, as long as it exists in the staging tree) and is
-commonly required for the ipu6 (or ipu7 staging) driver to function. Make
-the default of the cvs driver the same as what was selected for the ipu6
-driver.
+In defrag_get_extent(), if @start is inside the last extent of an inode
+and the next inode's items are in the same leaf, btrfs_search_slot()
+points to the next inode's item.
 
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Reviewed-by: Antti Laakso <antti.laakso@linux.intel.com>
-Reviewed-by: Mehdi Djait <mehdi.djait@linux.intel.com>
+The code then checks the item at the current slot to decide whether to
+go one slot back, which is never an EXTENT_DATA of our inode in this
+case. So the extent covering @start is skipped and we return NULL.
+
+Fix it by checking the previous item instead, which is the one that can
+cover @start.
+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `3b266ee2a63b` to the checked-out v7.3.6 tree
-(`1a0388846138e`).** I ran `make olddefconfig` on v7.3.6 using the Arch
-Linux configuration identified in the regression discussion. Before the
-patch, the generated configuration omitted the CVS camera bridge. After
-the patch, the **only** difference was `CONFIG_VIDEO_INTEL_CVS=m`. This
-matters because a Dell XPS 16 user confirmed that loading the in-tree
-CVS driver restored the missing sensor and camera frames. [Arch configur
-ation](https://gitlab.archlinux.org/archlinux/packaging/packages/linux/-
-/raw/7.2.4.arch1-1/config.x86_64) · [Hardware
-confirmation](https://lore.kernel.org/linux-
-media/20260914074130.24756-1-manuel.knitza@googlemail.com/)
+The buggy slot check is in this 7.3.6 tree, and the upstream fix is not.
+Defrag silently drops the last extent of a file when the lookup offset
+falls inside that extent and the next inode shares the leaf.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `media: cvs`. Action `Default`. The patch
-  makes the Intel CVS bridge driver inherit the IPU6 driver's
-  configuration value by default.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Sakari Ailus
-  <sakari.ailus@linux.intel.com>`, `Reviewed-by: Antti Laakso
-  <antti.laakso@linux.intel.com>`, and `Reviewed-by: Mehdi Djait
-  <mehdi.djait@linux.intel.com>`. The commit carries no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, `Link`, or `Cc` trailer.
-- **1.3 Record:** The author says CVS is commonly required for an Intel
-  IPU camera to function and identifies both the IPU6 driver and the
-  staging IPU7 driver as consumers. The message gives no affected
-  version, failing machine, or diagnostic. Those details come from the
-  regression discussion. [Committed revision on linux-
-  media](https://lore.kernel.org/linux-
-  media/20260923211449.904157-1-sakari.ailus@linux.intel.com/)
-- **1.4 Record:** This is a configuration bug fix. A distribution could
-  enable the camera controller, accept the kernel defaults, and ship a
-  kernel missing the bridge that its camera needs. The local
-  configuration test reproduced that omission.
+**Step 1.1:** Record: [btrfs defrag] [fix] [do not skip the extent that
+covers the lookup offset when `btrfs_search_slot()` lands on the next
+inode in the same leaf]
 
-### Phase 2 — Diff
+**Step 1.2:** Tags on the upstream commit
+`4ceb4d457f3e3516b8c5ecf959543419d6f9942e`:
+- Reviewed-by: Filipe Manana `<fdmanana@suse.com>`
+- Signed-off-by: Qu Wenruo `<wqu@suse.com>`
+- Signed-off-by: David Sterba `<dsterba@suse.com>`
+- No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link: on the
+  committed patch
+- Sasha Levin’s Signed-off-by on the local cherry-pick is pipeline
+  metadata and is ignored
 
-- **2.1 Record:** One file, one insertion, zero deletions, one hunk, no
-  functions. The addition is `default VIDEO_INTEL_IPU6` in `config
-  VIDEO_INTEL_CVS`. [Local CVS Kconfig](/home/sasha/linux-
-  cve/drivers/media/i2c/cvs/Kconfig:3)
-- **2.2 Record:** Before the change, CVS had no enabled default.
-  Afterward, it defaults to the IPU6 tristate value within its existing
-  dependency limits. The affected path is kernel configuration
-  generation. The hunk changes neither probe nor streaming code.
-- **2.3 Record:** The mechanism is a missing Kconfig default. The local
-  media menu can hide the CVS prompt while allowing IPU6 to be enabled.
-  The patch supplies a value even in that hidden-menu case. [Menu
-  placement](/home/sasha/linux-cve/drivers/media/i2c/Kconfig:1680) ·
-  [Visibility condition](/home/sasha/linux-
-  cve/drivers/media/Kconfig:248)
-- **2.4 Record:** The fix is surgical. A visible, explicit CVS opt-out
-  remained effective in testing. When the prompt was hidden, Kconfig
-  used the new default even with `CVS=n` in the input. That is the main
-  behavioral trade-off for builders who want IPU6 without CVS.
+**Step 1.3:** Record: `defrag_get_extent()` misses the extent that
+covers `@start` when that extent is the inode’s last `EXTENT_DATA` item
+and the next inode’s items sit in the same leaf. `btrfs_search_slot()`
+then points at the next inode. The code decides whether to step back by
+reading that slot, which is never this inode’s extent data, so it stays
+put and returns NULL. The user-visible result is that defrag skips a
+real target. No version range or stack trace is given. The root cause is
+checking the current slot instead of the previous one.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is an explicit bug fix, not a cleanup. The
+cover letter calls it a corner case, but the mechanism is a wrong index
+on a normal lookup path.
 
-- **3.1 Record:** `git blame` attributes the stanza to Miguel Vadillo’s
-  `8e2b43d2c10b`, which added the CVS driver. Ancestry checks place it
-  after v7.1, in v7.2-rc1, and in the checked-out tree. The omitted
-  default dates to the driver's introduction.
-- **3.2 Record:** There is no `Fixes` target in the candidate.
-  Independently, both commits identified in the regression report are
-  ancestors of local `HEAD` — `c28527ce5d06`, which made ACPI honor CVS
-  dependencies, and `c6b1b34b5090`, which added CVS to the IPU bridge.
-- **3.3 Record:** Local CVS history includes `706f6ad40abe` for sensor-
-  node registration and `fe3dcbd26122` for the wake IRQ. The CVS Kconfig
-  itself has only the original driver commit in local history. The
-  submission was a standalone `1/1` patch.
-- **3.4 Record:** Sakari Ailus is the listed IPU6 and IPU7 maintainer.
-  Miguel Vadillo is the listed CVS maintainer. Ailus also authored
-  `3bf8c26a085c`, the related media-menu visibility change. [IPU
-  maintainer entries](/home/sasha/linux-cve/MAINTAINERS:13238) · [CVS
-  maintainer entry](/home/sasha/linux-cve/MAINTAINERS:13030)
-- **3.5 Record:** The broader menu change and `2f4ffd14b6c0`, which
-  added IPU7 hardware support to the IPU6 driver, are absent from local
-  `HEAD`. The candidate works standalone here. The before-and-after test
-  succeeded with the local hidden menu and the separate staging IPU7
-  driver.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing lists and reports
+**Step 2.1:** Record: `fs/btrfs/defrag.c`, one function,
+`defrag_get_extent()`. Upstream stat is 8 insertions and 2 deletions.
+Single-file surgical change.
 
-- **4.1 Record:** `b4 dig` matched v1 by patch ID. Its `-a` output
-  listed only v1, but a subject search found v2. Reading both threads
-  confirmed the same code hunk. V2 clarified staging IPU7 use after
-  Djait described his Dell setup and Vadillo asked about the IPU
-  drivers. Laakso reviewed v1, Djait reviewed v2, and neither thread
-  contained a NAK or an explicit stable nomination for this candidate.
-  [V1 discussion](https://lore.kernel.org/linux-
-  media/20260922064017.371437-1-sakari.ailus@linux.intel.com/) · [V2
-  discussion](https://lore.kernel.org/linux-
-  media/20260923211449.904157-1-sakari.ailus@linux.intel.com/)
-- **4.2 Record:** `b4 dig -w` identified Ailus, linux-media, CVS
-  maintainer Vadillo, Mauro Carvalho Chehab, reviewers Laakso and Djait,
-  Junjie Cao, reporter Manuel Knitza, Thorsten Leemhuis, and the
-  regressions list.
-- **4.3 Record:** Knitza reported a missing camera on a Dell XPS 16
-  DA16260 and subsequently confirmed sensor enumeration and frame
-  capture with the in-tree CVS driver loaded. A separate Dell XPS 14
-  DA14260 report documented the missing sensor. These establish two
-  affected machines. The XPS 16 report also identified a same-named out-
-  of-tree module that could displace the in-tree driver, a separate
-  packaging issue. [XPS 16 confirmation](https://lore.kernel.org/linux-
-  media/20260914074130.24756-1-manuel.knitza@googlemail.com/) · [XPS 14
-  report](https://github.com/omacom/omarchy/issues/10948)
-- **4.4 Record:** Cao proposed moving the option and implying it from
-  both IPU drivers, then withdrew that proposal. Testing the subsequent
-  menu-visibility patch with Arch’s configuration showed that
-  `olddefconfig` still left CVS off. Ailus then proposed the exact
-  default under review. [Earlier
-  proposal](https://lore.kernel.org/linux-
-  media/20260913125345.588586-1-junjie.cao@intel.com/) · [Configuration
-  test](https://lore.kernel.org/linux-
-  media/20260920020347.709849-1-junjie.cao@intel.com/) · [Ailus’s
-  proposed default](https://lore.kernel.org/linux-
-  media/arDUk1RugOuxI74d@kekkonen.localdomain/)
-- **4.5 Record:** The stable-list search found discussion of the
-  underlying regression and a stable nomination for Cao’s earlier
-  proposal. Leemhuis separately endorsed the IPU6-based default. I found
-  no stable-specific objection to this hunk. [Stable-list discussion](ht
-  tps://lore.kernel.org/stable/20260913125345.588586-1-
-  junjie.cao@intel.com/) · [Leemhuis’s
-  assessment](https://lore.kernel.org/linux-
-  media/2b067a4a-6da8-4948-ab50-46f1c6193ed1@leemhuis.info/)
+**Step 2.2:** Record: Before, a non-exact hit re-read `path.slots[0]`
+and stepped back only if that item was this inode’s `EXTENT_DATA`.
+After, it reads `path.slots[0] - 1` and steps back only if that previous
+item is this inode’s `EXTENT_DATA`. The perfect-match path and the later
+scan loop are unchanged. This is the normal defrag lookup path, taken
+for both `btrfs_search_slot()` and `btrfs_search_forward()`.
 
-### Phase 5 — Code semantics
+**Step 2.3:** Record: Logic bug. `btrfs_bin_search()` returns 1 and sets
+the slot to the first key greater than the search key
+(`fs/btrfs/ctree.c`, slot set to `low`). If `@start` is strictly inside
+the last extent, that next key belongs to the next inode whenever the
+inodes share a leaf. `BTRFS_INODE_ITEM_KEY` is 1 and
+`BTRFS_EXTENT_DATA_KEY` is 108, so the current slot fails the old test.
+The extent that actually covers `@start` is the previous item. Callers
+treat NULL as “stop”: `defrag_collect_targets()` breaks out of its scan.
 
-- **5.1 Record:** No function is added or modified. The affected symbol
-  is `VIDEO_INTEL_CVS`.
-- **5.2 Record:** Its build consumers are the parent I²C Makefile, which
-  enters `cvs/`, and the CVS Makefile, which builds `intel_cvs.o` from
-  `core.o` and `v4l2.o`. [Parent Makefile](/home/sasha/linux-
-  cve/drivers/media/i2c/Makefile:176) · [CVS
-  Makefile](/home/sasha/linux-cve/drivers/media/i2c/cvs/Makefile:2)
-- **5.3 Record:** Both `cvs_probe()` and `cvs_platform_probe()` call
-  `cvs_core_probe()`. That function initializes the IPU bridge, calls
-  `cvs_csi_init()` to register the V4L2 subdevice, and clears the ACPI
-  dependencies after successful setup. [Shared probe](/home/sasha/linux-
-  cve/drivers/media/i2c/cvs/core.c:657) · [Subdevice
-  registration](/home/sasha/linux-cve/drivers/media/i2c/cvs/v4l2.c:587)
-- **5.4 Record:** ACPI honors the reported Panther Lake CVS ID
-  `INTC10E1` and withholds enumeration while an honored dependency is
-  unmet. Omitting the driver removes the successful probe that clears
-  it. The user-visible consequence is a camera sensor missing from the
-  media graph. [ACPI ID table](/home/sasha/linux-
-  cve/drivers/acpi/scan.c:863) · [Enumeration check](/home/sasha/linux-
-  cve/drivers/acpi/scan.c:2542) · [Dependency
-  release](/home/sasha/linux-cve/drivers/media/i2c/cvs/core.c:822)
-- **5.5 Record:** A tree-wide Kconfig search found only the CVS symbol
-  declaration and no other rule enabling it. The same defaulting pattern
-  exists elsewhere in media, for example `VIDEO_EM28XX_RC` defaulting to
-  `VIDEO_EM28XX`. [EM28xx Kconfig](/home/sasha/linux-
-  cve/drivers/media/usb/em28xx/Kconfig:76)
+**Step 2.4:** Record: The fix matches the comment that was already there
+(“go one slot back”). The old second `btrfs_item_key_to_cpu()` re-read
+the slot loaded a few lines above, so it could not see the previous
+item. Stepping back one slot is safe: if that extent ends at or before
+`@start`, the existing loop advances with `btrfs_next_item()` and still
+builds a hole or returns not-found. No locks, no API, no on-disk format
+change. Regression risk is low.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
-  Makefile independently confirmed 7.3.6. The CVS driver, both IPU
-  symbols, hidden menu, and ACPI dependency handling all exist here. The
-  local CVS Kconfig blob is identical to the candidate’s preimage.
-- **6.2 Record:** `git apply --check --verbose` passed without
-  adjustment. Using the published Arch configuration as input to
-  `olddefconfig` on v7.3.6, the complete output diff was one added line,
-  `CONFIG_VIDEO_INTEL_CVS=m`. The CVS directory also compiled
-  successfully and produced `intel_cvs.o`. [Generated configuration
-  before](/tmp/cvs-kconfig-review.EAqQGl/before-arch/.config) ·
-  [Generated configuration after](/tmp/cvs-kconfig-review.EAqQGl/after-
-  arch/.config:6919)
-- **6.3 Record:** The local file history, Kconfig references, and
-  unpatched configuration run agree that this checkout has no equivalent
-  default. The existing sensor-node and wake-IRQ fixes operate once the
-  driver is built.
+**Step 3.1:** Record: `git blame -L 640,680 v7.3.6 -- fs/btrfs/defrag.c`
+attributes the buggy lines to `a6a01ca61f4949` (“btrfs: move the file
+defrag code into defrag.c”, 2022-12-05), which only moved them out of
+`fs/btrfs/ioctl.c`. The same wrong slot read was introduced by
+`d5633b0dee02d` (“btrfs: defrag: bring back the old file extent search
+behavior”, 2022-02-23), named `tags/v5.17-rc6~10^2~3`. Both commits are
+ancestors of `v7.3.6`.
 
-### Phase 7 — Subsystem context
+**Step 3.2:** Record: No Fixes: tag. The introducing commit is
+`d5633b0dee02d`, and it is in this tree (`git merge-base --is-ancestor`
+exit 0).
 
-- **7.1 Record:** **PERIPHERAL**, platform-specific Intel camera support
-  in the media I²C subsystem. On a camera wired behind CVS, the bridge
-  is required for capture.
-- **7.2 Record:** The subsystem is active. The last 20 local
-  `drivers/media/i2c` history entries include probe, runtime-PM, and
-  sensor fixes, including the two CVS fixes identified above.
+**Step 3.3:** Record: Recent `defrag.c` history on `v7.3.6` includes
+another missed-target fix, `5aafa33294ae8` (“btrfs: defrag: fix check to
+see if next extent can be defragged too”). Nothing in that history
+replaces this slot check. The submitted series was two patches; patch
+1/2 (“break the loop early in defrag_get_extent()”) only reorders the
+“past this inode” tests and was not merged. This commit does not depend
+on it. `git log 4ceb4d457f3e..v7.4-rc6 -- fs/btrfs/defrag.c` is empty,
+so no follow-up reverted or amended the fix before v7.4-rc6.
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: Qu Wenruo is a long-standing btrfs developer with
+many `defrag.c` commits. Filipe Manana reviewed it. David Sterba, the
+btrfs maintainer, committed it.
 
-- **8.1 Record:** The affected population is users of CVS-equipped
-  cameras whose kernel configuration enables IPU6 and would otherwise
-  omit CVS. The tested Arch configuration enables **both** IPU drivers
-  as modules, so the default also supplies CVS for the reported staging-
-  IPU7 hardware.
-- **8.2 Record:** The trigger is a kernel configuration and a matching
-  hardware topology. A user encounters the failure during ordinary
-  camera use. It requires no timing window. An unprivileged camera
-  application can observe the missing device, but its actions do not
-  cause the configuration omission. Population-wide frequency is
-  unknown.
-- **8.3 Record:** **HIGH for affected hardware.** The camera loses its
-  capture function entirely. The reporter verified that frames returned
-  when the in-tree bridge bound. [Camera
-  result](https://lore.kernel.org/linux-
-  media/20260914074130.24756-1-manuel.knitza@googlemail.com/)
-- **8.4 Record:** **High benefit for affected users, low backport
-  risk.** The tested distribution configuration gains one existing
-  module. Other IPU6 configurations can gain a module or built-in code
-  even without CVS hardware. An IPU7-only configuration still omits CVS,
-  and module precedence can still matter where a vendor driver is
-  installed.
+**Step 3.5:** Record: No prerequisite commit. The patch only changes an
+existing index in `defrag_get_extent()`. It applies to the `v7.3.6`
+function as written.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list
 
-- **9.1 Record:** The case for backporting rests on a reported loss of
-  camera capture, hardware confirmation of the required driver, an exact
-  reproduction of the configuration omission on v7.3.6, and a clean one-
-  line fix. The limits are the IPU7-only case, hidden-prompt opt-out
-  behavior, and vendor-module precedence. I verified the configuration
-  change and driver-object build locally. A boot and capture test of
-  this exact patched v7.3.6 kernel remains unverified.
-- **9.2 Record:** The candidate is an ancestor of the locally recorded
-  Torvalds `origin/master`. It meets the requested criteria under the
-  [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9).
+**Step 4.1:** Record: `b4 dig -c 4ceb4d457f3e` found one revision,
+submitted as patch 2/2 on 2026-11-17: https://lore.kernel.org/linux-btrf
+s/099289b46c357f0b67d86ff222d828acab46c92e.1794864101.git.wqu@suse.com/.
+Cover letter: https://lore.kernel.org/linux-
+btrfs/cover.1794864101.git.wqu@suse.com/. The author describes it as
+skipping a valid target when the defrag range starts inside the last
+extent. Filipe Manana replied “Reviewed-by” / “Looks good, thanks”
+(https://lore.kernel.org/linux-btrfs/CAL3q7H4dDTjzuHkccHi0_Kqyxs31A69fPR
+4Qx9-DzFoxTEKM1w@mail.gmail.com/). No NAK, no request for a v2, no
+stable nomination in the thread.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Before-and-after `olddefconfig`,
-tristate and visibility tests, successful driver-object build, two
-reviewers |
-| Fixes a real user bug | PASS | Distribution config omitted CVS, and a
-reporter confirmed the in-tree driver restored capture |
-| Important issue | PASS | Complete loss of camera capture on affected
-hardware |
-| Small and contained | PASS | One Kconfig line in one driver |
-| No new feature or API | PASS | Sets the default for an existing
-tristate and driver |
-| Applies to this tree | PASS | Identical preimage, clean apply check,
-verified v7.3.6 configuration result |
+**Step 4.2:** Record: `b4 dig -w` shows the patch went to `linux-
+btrfs@vger.kernel.org`. Filipe Manana reviewed the series. David Sterba
+merged it.
 
-- **9.3 Record:** No exception is needed. This qualifies as a user-
-  visible hardware-function regression caused by configuration. The
-  candidate adds no device ID or hardware quirk.
-- **9.4 Record:** Backport the candidate as written to v7.3.6. The
-  distribution configuration test demonstrates that the single hunk
-  delivers the intended benefit independently of the broader media
-  changes.
+**Step 4.3:** Record: No bugzilla, syzbot, or user report is linked to
+this patch. Patch 1/2 was a Sashiko performance report and is a
+different change. This bug was found by code inspection.
 
-### Verification
+**Step 4.4:** Record: Patch 1/2 is an independent performance fix (keep
+walking the next inode when its item type is below `EXTENT_DATA`). It is
+not in this tree and is not required for patch 2/2. The committed hunk
+does not touch that check, and `v7.3.6` still has the combined `WARN_ON`
+test.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the full Git commit, compared its subject, body and trailers
-with the submission, and identified the exact candidate on `media-next`.
-|
-| 2 | Inspected `git show`, `--numstat`, the dependency stanza, its
-enclosing menu, and the Kconfig language rules. Confirmed one insertion
-affecting the default. |
-| 3 | Ran line-limited blame, path-limited history and author searches,
-inspected the driver introduction and related commits, and checked
-ancestry against release tags and `HEAD`. Read the CVS and IPU entries
-in `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Retrieved v2 separately,
-read both revision threads and three related threads, and searched the
-stable list. Direct lore web access failed, and an initial b4 helper
-query required configuration initialization. The subsequent b4 archive
-reads succeeded. Read the GitHub hardware reports. Kernel Bugzilla
-denied access, so its contents were excluded. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection to
-trace the symbol through both Makefiles, both probe entry points, V4L2
-registration, and ACPI enumeration. Searched other Kconfigs for
-equivalent rules and comparable defaults. |
-| 6 | Checked `git describe`, Makefile version fields, blob IDs, scoped
-history, and `git apply --check`. Retrieved the tagged Arch config
-directly after the web viewer failed. Ran isolated before-and-after
-builds of its configuration. Plain `diff` confirmed the patch and the
-one-line generated-config difference. The directory build produced
-`core.o`, `v4l2.o`, and `intel_cvs.o`. |
-| 7 | Read the last 20 path-limited media I²C history entries and the
-CVS-specific history to establish subsystem activity. |
-| 8 | Ran seven additional v7.3.6 `olddefconfig` cases. IPU6 `m` and `y`
-produced CVS `m` and `y`. IPU7 alone and both IPUs disabled left CVS
-absent. A visible explicit `n` held. A hidden input `n` yielded the
-default. The unpatched modular baseline omitted CVS. |
-| 9 | Read the checkout’s stable rules, verified mainline ancestry, and
-weighed the observed camera failure against the tested configuration
-effects. No local hardware boot or capture result, total affected-user
-count, or independent Bugzilla finding was assumed. |
+**Step 4.5:** Record: A lore stable search for the subject did not find
+a discussion of this patch. No recorded rejection.
+
+## Phase 5: Code paths
+
+**Step 5.1:** Record: Only `defrag_get_extent()` is modified.
+
+**Step 5.2:** Record: Call chain in this tree:
+- `defrag_get_extent()` is called only from `defrag_lookup_extent()`
+- `defrag_lookup_extent()` is called from `defrag_collect_targets()` and
+  `defrag_check_next_extent()`
+- `defrag_collect_targets()` is called from `defrag_one_cluster()` and
+  `defrag_one_range()`
+- `defrag_one_cluster()` is called from `btrfs_defrag_file()`
+- `btrfs_defrag_file()` is called from the defrag ioctl
+  (`fs/btrfs/ioctl.c`) and from autodefrag (`btrfs_run_defrag_inode()`)
+
+The ioctl allows the file’s writer or `CAP_SYS_ADMIN`. Autodefrag runs
+from the kernel when the filesystem is mounted with autodefrag. Not an
+interrupt handler and not a privilege-escalation path.
+
+**Step 5.3:** Record: The changed block calls `btrfs_item_key_to_cpu()`
+and may decrement the slot. The surrounding function searches with
+`btrfs_search_slot()` or `btrfs_search_forward()`, then walks items with
+`btrfs_next_item()` and builds an extent map with
+`btrfs_extent_item_to_extent_map()`.
+
+**Step 5.4:** Record: Reachable from the defrag ioctl and from
+autodefrag. A full-file defrag walks 256K clusters
+(`btrfs_defrag_file()`). The next cluster starts in the middle of an
+extent whenever the last extent crosses a 256K boundary, which is
+exactly “`@start` inside the last extent,” not on its key offset. A
+missed lookup makes `defrag_collect_targets()` stop, so that tail is
+never queued.
+
+**Step 5.5:** Record: The wrong-slot read exists only at this site. No
+sibling copy in `fs/btrfs`.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: `Makefile` is 7.3.6. `git describe HEAD` is
+`v7.3.6-9106-gd1461b6bd0c5b`. `v7.3.6:fs/btrfs/defrag.c` still has
+`btrfs_item_key_to_cpu(..., path.slots[0])` in the step-back check.
+Upstream `4ceb4d457f3e` is `tags/v7.4-rc6~17^2~2` and is not an ancestor
+of `v7.3.6` or of `HEAD`. The bug has been in the tree since v5.17.
+
+**Step 6.2:** Record: The `v7.3.6` text matches the pre-change side of
+the diff, including `BTRFS_PATH_AUTO_RELEASE` and the combined `WARN_ON`
+check. Expected to apply cleanly.
+
+**Step 6.3:** Record: `git log v7.3.6 -- fs/btrfs/defrag.c` has no other
+change that checks `path.slots[0] - 1` here. The bug is still present on
+the 7.3.6 base.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: btrfs file defrag, filesystem path. Criticality
+IMPORTANT: every btrfs filesystem that uses the defrag ioctl or
+autodefrag, not the whole kernel.
+
+**Step 7.2:** Record: `defrag.c` is still actively fixed on this tree
+(several defrag fixes on `v7.3.6`). The lookup helper itself has been
+stable since the v5.17 rewrite.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: btrfs users who defrag a file, or who mount with
+autodefrag. Not universal across all filesystems.
+
+**Step 8.2:** Record: Trigger is deterministic, not a race. It requires
+an offset strictly inside the inode’s last extent while the next inode’s
+items share the leaf. Shared leaves are normal. Mid-extent lookups are
+normal for a range defrag and for the 256K cluster walk. A writer of the
+file can trigger it through the ioctl. Autodefrag triggers it without a
+direct syscall.
+
+**Step 8.3:** Record: Defrag returns success but skips that extent, so
+the file stays fragmented. File data is not corrupted, and there is no
+oops, deadlock, or information leak. Severity MEDIUM: wrong result from
+a supported maintenance operation.
+
+**Step 8.4:** Record: Benefit is moderate (defrag actually covers the
+last extent). Risk is low (one index, reviewed, loop still checks
+coverage). Favorable ratio for a stable fix of this size.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real deterministic bug, present since v5.17 and still
+in this 7.3.6 tree, user-visible missed defrag, tiny and obviously the
+change the comment already described, reviewed by Filipe Manana and
+merged by David Sterba, no follow-up fix, no dependency on the unmerged
+companion patch, clean context match.
+
+Against: no crash, corruption, or CVE; the author called it a corner
+case; no user report or syzbot report for this specific bug; no Cc:
+stable (absence is not a reason to reject).
+
+Unresolved: no in-tree test was added by this commit. I did not find an
+fstests change in this repository.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. The slot math matches
+   `btrfs_bin_search()`, and the maintainer-level reviewer accepted it.
+   No separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Defrag and autodefrag skip
+   a real extent.
+3. Important? PASS, as an “oh, that’s not good” functional failure of
+   defrag. Not a crash or data corruption.
+4. Small and contained? PASS. One function, about 10 lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. The buggy lines are in `v7.3.6` and match
+   the diff.
+
+**Step 9.3:** Record: Not a device ID, quirk, device-tree, build, or
+documentation exception. It qualifies as a normal bug fix.
+
+**Step 9.4:** Backport it to this 7.3 tree. The last extent of a file is
+a normal defrag target, the miss is deterministic, and the repair does
+not change behavior for lookups that already found the right item.
+
+Verification:
+- [Phase 1] Upstream commit `4ceb4d457f3e` message: missed last extent
+  when the slot lands on the next inode; Reviewed-by Filipe Manana; no
+  Fixes/Reported-by/Cc stable
+- [Phase 2] Diff is one hunk in `defrag_get_extent()`: read
+  `path.slots[0] - 1` instead of `path.slots[0]` before stepping back
+- [Phase 2] `btrfs_bin_search()` (`fs/btrfs/ctree.c`) returns 1 and sets
+  `*slot = low`, the first greater key
+- [Phase 2] `BTRFS_INODE_ITEM_KEY` is 1, `BTRFS_EXTENT_DATA_KEY` is 108
+  (`include/uapi/linux/btrfs_tree.h`)
+- [Phase 2] `defrag_collect_targets()` breaks when
+  `defrag_lookup_extent()` returns NULL
+- [Phase 3] `git blame` on `v7.3.6`: lines from the move commit
+  `a6a01ca61f4949`; original logic in `d5633b0dee02d` (v5.17-rc6),
+  ancestor of `v7.3.6`
+- [Phase 3] `git show d5633b0dee02d`: the same current-slot re-read was
+  introduced there
+- [Phase 3] `git log 4ceb4d457f3e..v7.4-rc6 -- fs/btrfs/defrag.c`: no
+  follow-up
+- [Phase 3] `git log --grep='break the loop early in defrag_get_extent'
+  -- fs/btrfs/defrag.c`: companion patch not in this tree
+- [Phase 4] `b4 dig -c 4ceb4d457f3e`: lore thread above; only v1; Filipe
+  Manana Reviewed-by; no NAK
+- [Phase 4] `b4 dig -w`: To `linux-btrfs@vger.kernel.org`
+- [Phase 4] stable lore search: no discussion of this patch
+- [Phase 5] Grep: ioctl and `btrfs_run_defrag_inode()` call
+  `btrfs_defrag_file()`; clusters are 256K
+- [Phase 6] `Makefile` VERSION/PATCHLEVEL/SUBLEVEL = 7.3.6; `git
+  describe HEAD` = `v7.3.6-9106-gd1461b6bd0c5b`
+- [Phase 6] `v7.3.6` still checks `path.slots[0]`; `4ceb4d457f3e` is not
+  an ancestor of `v7.3.6` (merge-base exit 1)
+- [Phase 8] Failure mode verified from callers: skipped defrag target,
+  not an oops or checksum failure
+- UNVERIFIED: No fstests or other runtime test for this case was found
+  in this repository
 
 **YES**
 
- drivers/media/i2c/cvs/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ fs/btrfs/defrag.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/i2c/cvs/Kconfig b/drivers/media/i2c/cvs/Kconfig
-index 4309d20dd7263..f482f1ccc38a8 100644
---- a/drivers/media/i2c/cvs/Kconfig
-+++ b/drivers/media/i2c/cvs/Kconfig
-@@ -4,6 +4,7 @@ config VIDEO_INTEL_CVS
- 	tristate "Intel CVS CSI-2 bridge support"
- 	depends on I2C && ACPI && VIDEO_DEV
- 	depends on IPU_BRIDGE || !IPU_BRIDGE
-+	default VIDEO_INTEL_IPU6
- 	select MEDIA_CONTROLLER
- 	select VIDEO_V4L2_SUBDEV_API
- 	select V4L2_FWNODE
+diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
+index 228e3456bdb81..aed05771519fa 100644
+--- a/fs/btrfs/defrag.c
++++ b/fs/btrfs/defrag.c
+@@ -661,9 +661,15 @@ static struct extent_map *defrag_get_extent(struct btrfs_inode *inode,
+ 	    key.offset == start)
+ 		goto iterate;
+ 
+-	/* We didn't find a perfect match, needs to go one slot back */
++	/*
++	 * We didn't find a perfect match, go one slot back if the previous item
++	 * is an EXTENT_DATA of our inode, as it may cover @start.
++	 *
++	 * Note the item at the current slot can belong to the next inode, in
++	 * which case we still need to check the previous one.
++	 */
+ 	if (path.slots[0] > 0) {
+-		btrfs_item_key_to_cpu(path.nodes[0], &key, path.slots[0]);
++		btrfs_item_key_to_cpu(path.nodes[0], &key, path.slots[0] - 1);
+ 		if (key.objectid == ino && key.type == BTRFS_EXTENT_DATA_KEY)
+ 			path.slots[0]--;
+ 	}
 -- 
 2.53.0
 
