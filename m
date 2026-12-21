@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873743;
-	b=zhlzDincXYNCBEQyx97vTu4QrWgWlZSO+TJocgmOqGfWUUKlznXtamUo/ZLAQYXQqnqM
-	 iZa42z0s+NHja3lwkjY5x5pbUItm/4ElodIIAfuR8gzujZ3NN0XVPE1RWBrcWXDVVmaGu
-	 gtYSDz2YxhL7O32+yRvLI3EEVp5wtiXDXBu5gtKJIvPMCtDeqgOlnl6BgttZuttZ28rs5
-	 KTLuDMEymXyHkVugI2teDJKRcTE5CLnf/HQVDX+yOdJZWjILEfNfmg1yMfrVUAZ2dcJaA
-	 CVmKAfcMpsm8vkjp9fGiEp4Rou7boz4TwBP1xGLP/wB0WiqQSiiuNbu+k/s14bBKxYQ==
+	t=1797873739;
+	b=xTIg5ONtpcTuztzFyT/8bnNWJGvXjNxJrmdRmX6/G6mCaT/hGl8rD9SNlIgocP/leQNN
+	 dudUGV7NiKiu2vIACt1GwuQCglGuOCgmLw577FdwwWHOxO9d5B0eSvhYSIgcr1A5Y2e5N
+	 WPWLT5IyQ5EGkSA/5C756vFr2tcNQR3Jj46EI0+2NMKqgCjU2hjuomKiJPYswyU4Tap3R
+	 cE8T/7GIb6yuqZ60mjt93PF+Q74FgMJ73ZdEsQQifbPswa3lOwBtZH/Iq7Umh1nc4Cc51
+	 8BnD+0i2ndtmfoH14Bw4ajWS8c/zoOto5GIyoWRbvwsWiGGUP1omPka+gQU4wfayTrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873739;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=exv3fOTKGVe2kvycQFEK/kO5E1sLH2ISnkEQ4kcvGQg=;
-	b=XePJrwBMQM5tAsk2TdGwTuxMlYMHEBdq5thtwNQIipk4bpEDK3JS2QHGWmaHbgj/MPcl
-	 0NufQVQhrM2zB5rLO8yZhNJb2K6hu/TCiETy5YOuozFn3oCAzatMZWYi2ZuRVBffXRfdH
-	 ubJyU1Cyr4fH8czW4uhsI7d+FrS81IRAiamAamJ2vGYWcs6Pus+tV6nzL7oKA/jluAZKE
-	 ZKGZHdVrPTyFGb/0UyhcSt/xkygbggcf25J5nSQ43s88KJ1lj/zYen54JHvpGyERhR0Dc
-	 bf/2rfbx3ACqUwXhWYKu2ibsssEznEfxzgpe9h1u97Z+DRY0C5zej4zKOvRGCjtiNnQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=wI1BTWZ0sdK5bhFHjqlE/1bm9SRTXuQOjQCKvAHSL8g=;
+	b=0SaoM7OAyowD+b5gutzzm9s+Obk/lRWgPILvW1iUbqrKrfuj6E5kWgoJyeNfh0LJVrMK
+	 rGC7VUNAteb3rQYyFs42K4vY5kD7Wqco1E0jdaKy80bQVZbh3yzm21IrdpOdpC3akfD70
+	 cttk/izswL5sO8tJU+FhT4SjsiP+zuD23hGBbfSk1GccgA5mJr2VURyWM3enlwbZIp7j6
+	 huUZHHZHGVNfSSGvWGzo3C/KxBLmJpizkE8Q1FAWjOvv6aumqgisMwACLcDJgHsuLv881
+	 E5LU5WmZH5QB3Q7F2Tp6OYB57lfYmpDSui4W4BKB1JAh5sGj5Uztu2omUIpCCY3E0ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9Dx5+nV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuRQswzh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B31360B0267;
-	Mon, 21 Dec 2026 17:22:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488E5607FD6B;
+	Mon, 21 Dec 2026 17:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9Dx5+nV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5831F000DB;
-	Mon, 21 Dec 2026 17:22:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuRQswzh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 213FD1F000DB;
+	Mon, 21 Dec 2026 17:22:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873742;
-	bh=exv3fOTKGVe2kvycQFEK/kO5E1sLH2ISnkEQ4kcvGQg=;
+	s=k20260515; t=1797873739;
+	bh=wI1BTWZ0sdK5bhFHjqlE/1bm9SRTXuQOjQCKvAHSL8g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i9Dx5+nVoVoni5+p9+ztEgjYoRis9buefYoQH6VGXSH9yLxGMGjq7VtOpVdfNpUXl
-	 PuTHaPcIs7vpWBhqLsDEeXr4sSESvPA2si4Xhkb3ZSlF4E/aaCX+qhnfSOI8JqWWHB
-	 9NQwYQ3m2JgqWEhcEdcpfELRB+m2tqWfXY7LCiO47MuRI5TkC4DmwHM2BIeWl0Gx4K
-	 CwcxDzR5SYAZlax9QsmRT7C8c/TMKhciuQCHrFk/N7iUl9Dh4KrXVeAeIqFYos94eZ
-	 1e6+VsBxwpGQNaJWbZS51A8R5a36bTFzofiiEX85JxiDbSfNjEqR2A1YDGigKOH2jE
-	 BSLWGedpKq2Qg==
+	b=TuRQswzhkRZykopqw0hO8SFjLUTH48UEse67ukkxRwKp2nyve9c8YtGgbHCHek1XA
+	 erbte+WSovVnBEuGKNMaFZLTc372FJfdhuwkab0yVn3at1UIIAWudv+7djbz8y8I5P
+	 2VdweLOHOrtmttCuqwkKQQm3CEXbF/ajrmY8uALeZlGcjWF+tYabOlj+vkrK5GTtFB
+	 ZvhZTZa03oiMyljUHKM5y0qRKsTRC51hqPlFhSpsOQ+7mVs7+qjz6a3NdH2lsVkZoO
+	 hG0elmSKljGqdeoLm3j+RA4qyRzg2dQ+ip5PRgafjlXTU5CMwWSXRe/93LwXgp1aQf
+	 CnT7kyPqjm+Og==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Nerijus=20Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+Cc: Omkar Chandorkar <gotenksIN@aospa.co>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	sfrench@samba.org,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: ath9k: refuse spectral scan control while the hardware is disabled
-Date: Mon, 21 Dec 2026 11:53:33 -0500
-Message-ID: <20261221171316.1184659-298-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] smb: compress: relax trailing flags in chained decompression
+Date: Mon, 21 Dec 2026 11:53:31 -0500
+Message-ID: <20261221171316.1184659-296-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,328 +65,306 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nerijus Bendžiūnas <nerijus.bendziunas@gmail.com>
+From: Omkar Chandorkar <gotenksIN@aospa.co>
 
-[ Upstream commit 59411703660919197234fa0ec80ee1a5bcbe4276 ]
+[ Upstream commit ee495de59cd738892acfd13b4898c205465068e5 ]
 
-The spectral_scan_ctl debugfs file drives PHY register writes, and
-nothing checks whether the hardware is up. While the interface is down
-the chip is asleep, and on the AR9271 those writes go over WMI to a
-sleeping target and hang the firmware until the device is re-enumerated.
+In SMB 3.1.1, clients such as Windows 11 send chained compressed
+write requests containing multiple payload segments (for example,
+None + Pattern_V1) when transferring zero-heavy or compressible
+files.
 
-Refuse the write with -EBUSY while ATH_OP_INVALID is set. The reset
-control already refuses on the same flag.
+According to MS-SMB2 section 2.2.42.2.1, the first payload header in
+a chained compression transform MUST have SMB2_COMPRESSION_FLAG_CHAINED
+(0x0001) set. Trailing payload headers in the chain correspond to
+subsequent payloads, where the specification defines
+SMB2_COMPRESSION_FLAG_NONE (0x0000).
 
-Assisted-by: LLM
-Signed-off-by: Nerijus Bendžiūnas <nerijus.bendziunas@gmail.com>
-Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Link: https://patch.msgid.link/20260908180308.788642-1-nerijus.bendziunas@gmail.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+However, Windows clients do not always explicitly zero the 16-bit
+Flags field on subsequent payload headers during chunk construction
+(as described in MS-SMB2 section 3.1.4.4 step 2), leaving residual
+bits in the Flags field.
+
+smb_decompress_chained() currently enforces:
+    (!first && flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_NONE))
+returning -EINVAL if any trailing payload has non-zero flags. When
+this occurs during large file writes (such as copying VHDX files),
+ksmbd breaks the connection receive loop and abruptly terminates
+the TCP connection with ECONNRESET (-104), causing Windows clients to
+fail with error 0x8007003B (ERROR_UNEXP_NET_ERR).
+
+Fix this by relaxing the flags requirement on trailing payloads in
+smb_decompress_chained(). Conforming chains still strictly require
+SMB2_COMPRESSION_FLAG_CHAINED on the first payload header, but for
+subsequent payloads, only reject headers that attempt to initiate an
+invalid nested chain (SMB2_COMPRESSION_FLAG_CHAINED). All payload
+lengths, decompression algorithms, and total uncompressed output sizes
+continue to be strictly validated against the transform's
+OriginalCompressedSegmentSize.
+
+Assisted-by: OpenCode:gpt-6-astra
+Signed-off-by: Omkar Chandorkar <gotenksIN@aospa.co>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5941170366091` to the checked-out v7.3.6 tree.** The local
-driver accepts spectral-control writes after the AR9271 has entered full
-sleep. The author reports that this can hang the adapter firmware until
-USB re-enumeration. The patch applies cleanly and rejects the write
-before it reaches either hardware callback. The patched object compiled,
-and all 48 isolated handler checks passed. Hardware recovery was not
-independently tested. [Original report and patch](https://patch.msgid.li
-nk/20260908180308.788642-1-nerijus.bendziunas@gmail.com)
+# Should "smb: compress: relax trailing flags in chained decompression"
+go into v7.3.6? Yes.
 
-### Phase 1 — Commit message
+**Tree:** v7.3.6 (`git describe HEAD` = `v7.3.6`; Makefile 7.3.6). The
+mainline commit is `ee495de59cd73`, which went in during the v7.4 merge
+window.
 
-- **1.1 Record:** The subsystem is `wifi: ath9k`. The action is “refuse”
-  spectral-scan control writes while the hardware is disabled.
-- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
-  off-by: Nerijus Bendžiūnas <nerijus.bendziunas@gmail.com>`, `Acked-by:
-  Toke Høiland-Jørgensen <toke@toke.dk>`, the `Link` to the original
-  posting, and `Signed-off-by: Jeff Johnson
-  <jeff.johnson@oss.qualcomm.com>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, or stable `Cc` trailers. [Original posting
-  ](https://patch.msgid.link/20260908180308.788642-1-
-  nerijus.bendziunas@gmail.com)
-- **1.3 Record:** The author identifies the failure as PHY register
-  traffic sent over WMI to a sleeping AR9271. The reported symptom is a
-  firmware hang requiring re-enumeration. The message identifies the
-  chipset and device state, but gives no affected kernel version, trace,
-  or test log.
-- **1.4 Record:** This is an explicit bug fix. The subject describes the
-  rejected operation, and the body identifies the hardware failure that
-  rejection prevents.
+## Phase 1: Commit message
 
-### Phase 2 — Diff and fix quality
+- **1.1** The subsystem is `smb: compress:` (common SMB2 compression,
+  used by ksmbd). The verb is "relax". The commit stops rejecting
+  chained compressed requests whose later payload headers have nonzero
+  Flags.
+  Record: [smb/compress] [relax] [accept stray Flags bits on trailing
+  chained payloads].
+- **1.2** Tags:
+  - Assisted-by: OpenCode:gpt-6-astra
+  - SoB: Omkar Chandorkar (author)
+  - SoB: Namjae Jeon (ksmbd maintainer, who applied it)
+  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
+  Record: author plus maintainer SoB only.
+- **1.3** The bug report and symptom:
+  - Windows 11 sends chained compressed WRITEs (for example None +
+    Pattern_V1) when copying zero-heavy or compressible files such as
+    VHDX.
+  - It leaves stray bits in the Flags field of the second and later
+    payload headers.
+  - `smb_decompress_chained()` requires Flags == NONE on those headers
+    and returns -EINVAL.
+  - ksmbd then drops the TCP connection (ECONNRESET), and the Windows
+    copy fails with 0x8007003B.
+  Record: interop failure that aborts file copies; reproduced on live
+Windows 11 clients, according to the cover letter.
+- **1.4** Record: this is a bug fix (a too-strict check rejects real
+  client traffic and kills the connection), not a feature.
 
-- **2.1 Record:** One file, one hunk, nine insertions, zero deletions.
-  The only modified function is `write_file_spec_scan_ctl()` in [common-
-  spectral.c](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/common-spectral.c:790).
-- **2.2 Record:** Before the patch, a successful user-buffer copy led
-  directly to command parsing. The patch tests `ATH_OP_INVALID`
-  immediately before parsing and returns `-EBUSY` when set. This also
-  changes an unrecognized command in that state from `-EINVAL` to
-  `-EBUSY`. The earlier TX99 and copy-fault checks retain precedence.
-- **2.3 Record:** The defect is a missing device-state check. HTC
-  initialization sets the flag, start clears it, and stop sets it after
-  requesting `ATH9K_PM_FULL_SLEEP`. The new check covers a write made
-  after stop completes. [HTC initialization](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/htc_drv_init.c:642) · [HTC
-  start](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/htc_drv_main.c:957) · [HTC
-  stop](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/htc_drv_main.c:1026)
-- **2.4 Record:** The guard uses the same flag and errno as the existing
-  reset control. One limitation matters: reset holds the driver mutex,
-  while the proposed spectral check samples the flag once. A write that
-  passes the check before stop sets the flag can still proceed. The
-  reported case of a write to already-disabled hardware needs no
-  concurrent stop. [Reset control](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/debug.c:790)
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1** One file, `fs/smb/common/compress/compress.c`, +11/-5, all
+  inside `smb_decompress_chained()`. Record: single-function surgical
+  change.
+- **2.2** Before and after:
+  - Before: the first payload had to be exactly CHAINED, and every later
+    payload exactly NONE.
+  - After: the first payload must still be exactly CHAINED; later
+    payloads are rejected only if Flags == CHAINED.
+  - Record: only the check on trailing payloads changes.
+- **2.3** Record: logic/correctness bug. The validation is stricter than
+  the main client's real behaviour.
+- **2.4** Fix quality:
+  - The trailing payload's Flags value is not used anywhere after the
+    check.
+  - Algorithm selection, the length and bounds checks in
+    `smb_decompress_none/pattern/lz77_payload`, and the final
+    `out_remaining` and `orig_size == dlen` checks are unchanged.
+  - So loosening the check cannot widen any memory-safety surface.
+  - Record: obviously safe, minimal regression risk.
 
-- **3.1 Record:** `e93d083f42a12` introduced the unguarded ath9k control
-  in v3.9. Blame traces the current parser through `f65c0825512b7` and
-  its shared helper calls through `67dc74f15f147`. The relevant
-  introduction for the AR9271 is `3f2aa13f6d16a`, which exposed the
-  shared debug interface through ath9k_htc in v3.19. That commit is an
-  ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. The HTC
-  introduction was identified independently from the history of
-  `ath9k_cmn_spectral_init_debug()`.
-- **3.3 Record:** Two earlier fixes have similar titles. `45c3d550b0684`
-  skips a trigger when scanning is disabled in software, while
-  `221b6ec69ed9c` fixes FFT relay-buffer handling. Neither guards mode
-  configuration after hardware shutdown.
-- **3.4 Record:** The path-limited author history returned only the
-  candidate through the upstream commit and no earlier ath9k commit by
-  Bendžiūnas. The local `MAINTAINERS` file identifies Toke Høiland-
-  Jørgensen, who acknowledged the patch, as the ath9k maintainer.
-  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:22328)
-- **3.5 Record:** No prerequisite was identified. The handler already
-  has `common`, the flag exists in this tree, and the local file is
-  byte-identical to the candidate’s parent version.
+## Phase 3: Git history
 
-### Phase 4 — Mailing list and external evidence
+- **3.1** Record: `smb_decompress_chained()` came from `6234f50105fbb`
+  ("smb: add common SMB2 compression transform helpers"), first in
+  v7.2-rc1. Ksmbd decompression has had this strict check since it was
+  introduced.
+- **3.2** Record: no Fixes: tag. In effect the bug comes from
+  `6234f50105fbb`, which is in this tree.
+- **3.3** Mainline history after the helpers:
+  - `0710dd08824a6`, `ba3afa8ccd154`, `ab88cb66cb002` and
+    `6639b6928ba22` are all ancestors of v7.3.6.
+  - `bc0e0f5ac1d7b` is not, and it is unrelated (WRITE stale data).
+  - `git diff ee495de59cd73^ HEAD -- fs/smb/common/compress/` is empty,
+    so the file here is identical to the patch's parent.
+  - Record: no prerequisites; the patch is standalone.
+- **3.4** Record: the author is an outside contributor (only these two
+  ksmbd commits). The maintainer applied the patch.
+- **3.5** Record: `git apply --check` succeeds on v7.3.6, so it applies
+  cleanly.
 
-- **4.1 Record:** `b4 dig` recovered the original September 8 posting.
-  Its revision search found a single v1. Comparing the posted and
-  committed diffs showed that the extra line in the commit comes from
-  reformatting the opening comment. The executable change is identical.
-  The three-message thread contains the submission, Toke’s
-  acknowledgment, and Jeff Johnson’s application reply. It contains no
-  objection, requested revision, or stable nomination. [Original
-  discussion](https://lore.kernel.org/linux-
-  wireless/20260908180308.788642-1-nerijus.bendziunas@gmail.com/) ·
-  [Maintainer acknowledgment](https://lore.kernel.org/linux-
-  wireless/878q5ag00v.fsf@toke.dk/)
-- **4.2 Record:** `b4 dig -w` and the archived headers confirm the patch
-  went to Toke and `linux-wireless`, with `linux-kernel` copied. Toke
-  supplied an explicit acknowledgment.
-- **4.3 Record:** The linked submission is the source of the AR9271
-  failure report. The thread provides no independent hardware test or
-  count of affected users.
-- **4.4 Record:** The candidate was submitted as a standalone patch.
-  Searches also found a later eight-patch series by the author on HTC
-  register access and spectral filter handling. The candidate uses no
-  change from that series. [Later series](https://lore.kernel.org/linux-
-  wireless/20260916173429.403889-1-nerijus.bendziunas@gmail.com/)
-- **4.5 Record:** The stable archive’s exact-subject search found no
-  match. A broader AR9271/spectral-control search returned the separate
-  register/filter series and replies. I found no stable-specific
-  nomination or objection for this guard.
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics and reachability
+- **4.1** `b4 dig` traces the patch to v1 [PATCH v1 1/3] on 2026-09-19
+  and v2 [PATCH v2 1/2] on 2026-09-20
+  (`20260920053126.28654-2-gotenksIN@aospa.co`).
+  - The committed version is v2.
+  - The cover letter says the change was "verified against live Windows
+    11 clients".
+  - Namjae Jeon replied "Applied them to #ksmbd-for-next."
+  - Record: no NAKs, concerns or stable discussion.
+- **4.2** Record: Cc list was Namjae Jeon, Steve French, Sergey
+  Senozhatsky, Tom Talpey, linux-cifs and linux-fsdevel; the right
+  maintainers saw it.
+- **4.3** Record: no separate bug report; the cover letter describes the
+  reproduction (copying `.vhdx` files from Windows 11).
+- **4.4** Record: patch 2/2 (FSCTL_PIPE_TRANSCEIVE, mainline
+  `00aee99cf53b0`) touches only `smb2pdu.c` and is independent.
+- **4.5** Record: the lei subject search returned only unrelated release
+  and shortlog mails; I found no stable discussion of this patch.
 
-- **5.1 Record:** `write_file_spec_scan_ctl()` is the only changed
-  function.
-- **5.2 Record:** Its caller is the `.write` operation of
-  `fops_spec_scan_ctl`. Both ath9k and ath9k_htc register the shared
-  control through their debug initialization. The affected entry point
-  runs on a file write. [File operations](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/common-spectral.c:829) · [ath9k
-  registration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/debug.c:1392) · [HTC
-  registration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/htc_drv_debug.c:490)
-- **5.3 Record:** The handler calls either
-  `ath9k_cmn_spectral_scan_trigger()` or
-  `ath9k_cmn_spectral_scan_config()`. Configuration calls the power and
-  PHY operations even for the disable mode on supported hardware.
-  Trigger can return early when scanning is disabled in software. Thus
-  the patch comment slightly overstates the old behavior: a recognized
-  command *can* drive register I/O. [Trigger and configuration
-  helpers](/home/sasha/linux-cve/drivers/net/wireless/ath/ath9k/common-
-  spectral.c:715)
-- **5.4 Record:** The userspace path leads from the mode-`0600` debugfs
-  file to the handler, the AR9002 PHY operations used by AR9271, and the
-  HTC register backend, which issues WMI commands. This verifies the
-  host-side path described by the author. [Debugfs
-  creation](/home/sasha/linux-cve/drivers/net/wireless/ath/ath9k/common-
-  spectral.c:1064) · [PHY operations](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9002_phy.c:477) · [HTC register
-  backend](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/htc_drv_init.c:489)
-- **5.5 Record:** The reset control provides a local precedent.
-  Neighboring spectral count, period, FFT-period, and short-repeat
-  writes update stored configuration. Other callers of the trigger
-  helper, including channel-change paths, bypass the modified debugfs
-  handler and retain their existing behavior.
+## Phase 5: Code reach
 
-### Phase 6 — Applicability to this checkout
+- **5.1** Record: `smb_decompress_chained()` is the only function
+  modified.
+- **5.2** Call chain:
+  - `smb_compression_decompress()` → `__ksmbd_decompress_request()`
+    (`fs/smb/server/compress.c:69`).
+  - That is reached from `ksmbd_decompress_request()` in the connection
+    receive loop (`connection.c:799`) and from
+    `ksmbd_decompress_work_request()`.
+  - Record: the only caller is ksmbd's receive path.
+- **5.3** Record: the callees are the per-payload decoders, which do all
+  the bounds checking.
+- **5.4** Failure path and trigger:
+  - In `connection.c:799`, `if (ksmbd_decompress_request(conn)) break;`,
+    so the connection is torn down.
+  - Compression is negotiated whenever the client offers LZ77
+    (`decode_compress_ctxt`, `smb2pdu.c:1710`), with no server-side opt-
+    in.
+  - Chained mode and Pattern_V1 are enabled when the client offers them.
+  - Record: any Windows 11 client that negotiates chained compression
+    and sends compressed writes reaches this path.
+- **5.5** Record: no other copies of this check.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The local handler dispatches commands without testing
-  `ATH_OP_INVALID`. The saved `.config` has both drivers disabled, but
-  the affected configurations are supported by the checked-out source.
-  [Local dispatch](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/common-spectral.c:808) · [Driver
-  configuration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/Kconfig:206)
-- **6.2 Record:** The local file and the upstream parent both have blob
-  ID `ca01a07f6630c`. `git apply --check --index` passed. No backport
-  adjustment is needed.
-- **6.3 Record:** Inspection of the current handler, both helpers, and
-  path-limited history found no equivalent hardware-state guard on this
-  write path.
+## Phase 6: This tree
 
-### Phase 7 — Subsystem context
+- **6.1** Record: the buggy check is present verbatim in v7.3.6 at
+  `compress.c` lines 133–139; the code dates from v7.2.
+- **6.2** Record: applies cleanly.
+- **6.3** Record: no other fix for this is in the tree, and mainline has
+  no follow-up carrying `Fixes: ee495de59cd7`.
 
-- **7.1 Record:** This is the Qualcomm Atheros ath9k wireless driver.
-  For this defect, criticality is **PERIPHERAL**: the reported hang is
-  specific to an adapter and an optional diagnostic control.
-- **7.2 Record:** The driver remains maintained. Local history since
-  v7.3 includes channel-context timer teardown and an RCU access fix.
-  Neither touches this handler.
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+- **7.1** Record: fs/smb ksmbd (in-kernel SMB server); IMPORTANT for
+  users serving Windows clients.
+- **7.2** Record: very active; SMB2 compression support is new (v7.2)
+  and still settling.
 
-- **8.1 Record:** The reported failure affects AR9271 users with
-  ath9k_htc debugfs and common spectral support enabled. The guard also
-  applies to native ath9k users of the shared file. The evidence
-  establishes the firmware hang only for AR9271.
-- **8.2 Record:** The reported condition is a spectral-control write
-  while the device is already down. It requires write access to the
-  owner-only control and does not require a timing race. Ordinary
-  unprivileged users lack that access under default debugfs permissions.
-  Trigger frequency is unquantified. [Control
-  permissions](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/common-spectral.c:1064) · [Debugfs
-  defaults](/home/sasha/linux-cve/fs/debugfs/inode.c:33)
-- **8.3 Record:** **HIGH for the affected adapter.** The author reports
-  loss of firmware operation until the device is re-enumerated. The
-  report supplies no evidence of a host crash, data corruption, or
-  privilege escalation. [Failure report](https://patch.msgid.link/202609
-  08180308.788642-1-nerijus.bendziunas@gmail.com)
-- **8.4 Record:** Benefit is high for affected users and regression risk
-  is low. Two executable lines prevent dispatch in a known disabled
-  state. The observable compatibility cost is that writes in that state
-  return `-EBUSY`, including malformed commands and triggers that
-  previously could have been no-ops.
+## Phase 8: Impact and risk
 
-### Phase 9 — Stable decision
+- **8.1** Record: ksmbd servers with Windows 11 clients that negotiate
+  compression.
+- **8.2** Record: triggered by ordinary large or compressible file
+  copies from Windows 11; a normal client is enough.
+- **8.3** Record: the connection is reset and the copy fails. That is a
+  MEDIUM-HIGH functional failure; there is no crash or memory-safety
+  problem.
+- **8.4** Record: benefit is real for an interop feature v7.3 already
+  ships; risk is very low (5 lines changed, the value is otherwise
+  unused, all length checks are kept).
 
-- **9.1 Record:** Evidence for backporting includes the documented
-  device hang, verified local hardware path, maintainer acknowledgment,
-  exact preimage match, and successful handler tests. The limited
-  population, changed errno while down, and lack of serialization with
-  concurrent shutdown narrow the benefit. Independent hardware
-  confirmation and the number of affected users remain unknown.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9).
+## Phase 9: Synthesis
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The patched object compiled. All
-48 isolated handler cases returned the expected result and dispatch
-count. These tests cover software behavior. |
-| Fixes a real user-visible bug | PASS | The author reports a wedged
-adapter, and the local code confirms register access is reachable in the
-reported state. |
-| Important issue | PASS | Recovering the affected adapter requires USB
-re-enumeration according to the report. |
-| Small and contained | PASS | One file, one function, nine added lines.
-|
-| No new feature or API | PASS | The change adds an error return to an
-existing debugfs write operation. |
-| Applies to the local tree | PASS | Identical preimage and successful
-indexed apply check. |
+**For backporting:**
+- The bug is in v7.3.6, and Windows 11 clients hit it in ordinary file
+  copies, which break the connection.
+- The fix is tiny and applies cleanly.
+- The maintainer applied it, and the author says it was tested against
+  live Windows 11 clients.
 
-- **9.3 Record:** This qualifies under the ordinary hang-fix rule. It
-  needs no device-ID, quirk, build, device-tree, or documentation
-  exception.
-- **9.4 Record:** Backport the commit as written to v7.3.6. The guard
-  directly covers the reported stopped-device case.
+**Against:**
+- No crash or security impact.
+- The claim about Windows leaving stray bits cannot be checked
+  independently.
 
-### Verification
+**Unresolved:** whether Windows 11 compresses writes by default or only
+with compression enabled. This does not change the outcome.
 
-| Phase | Verification action and result |
+**Stable rules checklist:**
+
+| Rule | Result |
 |---|---|
-| 1 | Read the full upstream commit object and compared its subject,
-body, and trailers with the supplied candidate. They match. |
-| 2 | Inspected `git show --numstat --patch`, the handler, both helpers,
-start/stop, and reset. Confirmed the insertion point, error precedence,
-and mutex distinction. |
-| 3 | Used line-limited blame, path-limited history and author searches,
-historical diffs, and ancestry checks. Verified the original ath9k
-control first appeared in v3.9 and the HTC exposure in v3.19. The
-candidate is in Torvalds’ `origin/master`. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. The
-patch-ID lookup returned a server error, but the author/subject lookup
-recovered the thread. Compared the mailed diff with the commit and read
-all three messages. Direct web access failed, so stable and related-
-series searches were checked through the lore archive client. |
-| 5 | Traced file operations, registration, helper callers, PHY
-selection, register operations, and WMI dispatch in local source.
-Checked neighboring spectral setters and the reset precedent. |
-| 6 | Checked `HEAD`, the Makefile, `.config`, preimage hashes, local
-history, and `git apply --check --index`. The patch applies to v7.3.6
-without modification. |
-| 7 | Read `MAINTAINERS` and the last 20 path-limited ath9k history
-entries, including changes since v7.3. |
-| 8 | Checked Kconfig, file permissions, debugfs defaults, and HTC
-power-state transitions. The firmware failure and recovery requirement
-are attributed to the original report. |
-| 9 | Built the committed `common-spectral.o` against the local prepared
-tree with spectral support enabled for the object. Exercised the exact
-patched handler with stubbed hardware callbacks across five commands,
-malformed input, device state, copy faults, and TX99. All 48 cases
-passed. No AR9271 hardware test was performed. |
+| 1. Obviously correct and tested | PASS (reads correctly; author tested
+on Windows 11) |
+| 2. Fixes a real bug | PASS |
+| 3. Important issue | PASS, as a real-world data-transfer failure in a
+shipped feature (borderline on severity) |
+| 4. Small and contained | PASS (+11/-5, one function) |
+| 5. No new features | PASS |
+| 6. Applies to this tree | PASS |
+
+**Exception category:** none formally; this is effectively an interop
+workaround for a Windows client quirk.
+
+## Verification
+
+- [Phase 1] Read the full commit message of `ee495de59cd73` on
+  origin/master: no Fixes:/Reported-by:/Cc: stable; it has Assisted-by
+  and the maintainer's SoB.
+- [Phase 2] Read `smb_decompress_chained()` in v7.3.6: the old check is
+  present, and Flags is not used after the check.
+- [Phase 3] `git describe --contains 6234f50105fbb` gives
+  v7.2-rc1~111^2~13, so the code predates v7.3.
+- [Phase 3] `git merge-base --is-ancestor` shows `ba3afa8ccd154`,
+  `ab88cb66cb002`, `6639b6928ba22` and `0710dd08824a6` are all in the
+  tree; the compress diff against the patch's parent is empty.
+- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeds.
+- [Phase 4] `b4 dig -a` found v1 and v2; the applied version is v2. `b4
+  dig -m` thread: cover letter claims live Windows 11 testing, and the
+  maintainer replied "Applied them to #ksmbd-for-next." with no
+  objections.
+- [Phase 5] `git grep` shows the only caller is
+  `fs/smb/server/compress.c:69`; `connection.c:799` breaks the receive
+  loop on failure.
+- [Phase 5] `decode_compress_ctxt()` turns compression and chaining on
+  whenever the client offers them; I saw no server-side config gate.
+- [Phase 6] `git log ee495de59cd73..origin/master` shows no follow-up
+  Fixes: for this commit.
+- UNVERIFIED: that Windows 11 actually sets non-NONE, non-CHAINED Flags
+  on trailing payloads. This rests on the author's live testing, which
+  the maintainer accepted.
+- UNVERIFIED: how often Windows 11 compresses writes by default.
+
+This is a small, safe fix for a real failure in a feature v7.3 already
+ships: Windows 11 clients get their connections reset during ordinary
+file copies to ksmbd.
 
 **YES**
 
- drivers/net/wireless/ath/ath9k/common-spectral.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ fs/smb/common/compress/compress.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath9k/common-spectral.c b/drivers/net/wireless/ath/ath9k/common-spectral.c
-index ca01a07f6630c..beedabee7d478 100644
---- a/drivers/net/wireless/ath/ath9k/common-spectral.c
-+++ b/drivers/net/wireless/ath/ath9k/common-spectral.c
-@@ -805,6 +805,15 @@ static ssize_t write_file_spec_scan_ctl(struct file *file,
+diff --git a/fs/smb/common/compress/compress.c b/fs/smb/common/compress/compress.c
+index a4123c8f1c0ab..4e5164b6dc333 100644
+--- a/fs/smb/common/compress/compress.c
++++ b/fs/smb/common/compress/compress.c
+@@ -130,12 +130,18 @@ static int smb_decompress_chained(__le16 alg, bool allow_chained,
+ 		len = le32_to_cpu(payload->Length);
  
- 	buf[len] = '\0';
+ 		/*
+-		 * CHAINED marks only the first payload. Requiring NONE on every
+-		 * later payload rejects ambiguous or independently chained data.
++		 * Conforming chains must set CHAINED on the first payload.
++		 * Windows 11 clients leave uninitialized residual bits in
++		 * Flags on subsequent payload headers. Only reject trailing
++		 * payloads that attempt to initiate an invalid nested chain.
+ 		 */
+-		if ((first && flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_CHAINED)) ||
+-		    (!first && flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_NONE)))
+-			return -EINVAL;
++		if (first) {
++			if (flags != cpu_to_le16(SMB2_COMPRESSION_FLAG_CHAINED))
++				return -EINVAL;
++		} else {
++			if (flags == cpu_to_le16(SMB2_COMPRESSION_FLAG_CHAINED))
++				return -EINVAL;
++		}
  
-+	/*
-+	 * Every command below drives PHY register writes. Refuse them while
-+	 * the hardware is disabled (the interface is down): on the AR9271
-+	 * that traffic hangs the firmware until the device is re-enumerated.
-+	 * The reset control refuses on the same flag.
-+	 */
-+	if (test_bit(ATH_OP_INVALID, &common->op_flags))
-+		return -EBUSY;
-+
- 	if (strncmp("trigger", buf, 7) == 0) {
- 		ath9k_cmn_spectral_scan_trigger(common, spec_priv);
- 	} else if (strncmp("background", buf, 10) == 0) {
+ 		src += SMB2_COMPRESSION_PAYLOAD_BASE_LEN;
+ 		remaining -= SMB2_COMPRESSION_PAYLOAD_BASE_LEN;
 -- 
 2.53.0
 
