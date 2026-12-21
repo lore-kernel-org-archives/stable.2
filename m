@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873513;
-	b=TwYV+UCZ7SXe0T9TRpMij15J+2aCItfqPbD1h5oLLTzN4qNdcCG6Tmgxq6rcZBf+yag8
-	 8Lc4W3yjHrxaHZm1eEBDqyH4GpicnhvAm/GsgbtFXFQToKQ1SmxjAfyR+cpySbtjGgmkH
-	 6QRvMFX3EVaZbeZRFV89ObcBMN23oyWIkNdcW2HzYb9Imuty9/9y5Vk0kL0XY0485CSqm
-	 tgE9d3pcoTnBly6VQ4zUILO1P1h2ET+/2Eim6pohRs1gi9BN0RO0JFi78EOeVPnwrjViH
-	 03+1VvE5izKQjZ0LVG/g5vUQRTQe1yVXIDVt/AH04y8JCMnHM70pYxfoLOk1rjZWHRA==
+	t=1797873519;
+	b=HAO6ksV165FrRZOqcuH+6PHIRM4dXBnZ/APaSEzUVFDB+bIdsIL6Gb7YvaJCfiS/vUD9
+	 /8z/ceJo7e5R5pJPIXUbMT0Xu+9KrnpVriVLQ2/6Ed75wi4cD/2rLjb1OnGkY0VI0cMXw
+	 RBNoPwddm/QoJcykvnHWhXB4FQZFN1dPI66bcMpZjVEhcIgc5vY89wcO1bQY+nQqtkflV
+	 nuZO476urDnWSS1mJDYulsgVJd9RHon1xIotsyhWg76E8wJ0LJYLqNgYeX48Q1xPT0lnH
+	 MqTRey0LVlXcFujXYJx/3fCptoylv8e5P5Ztp3JEgrK5prGsnUOj/X2XptxwIdVW7Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873519;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SZ2TVaR9xLcg/+D4yPtwyE9D9zkpZvuqVbCFovz/ndg=;
-	b=G0sqDDT2ZUitilpKMr87NLhHgOkXD9zGTgrwziL5ZkQEsyfeOUFUcHOS5eEBdkD884np
-	 Ks4wpjSx1wfmbJ5YPX79vraTam2Nk/fGsOdafxKTzC1gmM8CVwMEp1SAaZcta0zKC5tlo
-	 Cir1J1Em71kaxEr101Pp7KJcW6NsptKelnISSYKA4E/lsiAZjBA9XG1RAn4G0yq0vTmoM
-	 jXmqYgJg3GUVFJq+AXdJY21Dn9vtkU2rgX/zO25Bajvd72+GEpnY0h28dAZx5EMdshmeB
-	 kvvkOMdLx+uXUt/ZnAFihXTa4mOtaV7yhcCYu2CmsQ6L+Ebh7dv7DJrtVMuvw8371jQ==
+	bh=75ah1bk++Z/af0t65ExhEDlbpMpBmTStdLRXdonagsM=;
+	b=MoXxle17+kgMY2I4xwCX7ZCZhx5i9FNjFY/3DN7QWcNq+5y0UtgvbsnX+bAw6+0wnfVp
+	 t3JQ3RVRJE1ZzvvbgYXgN/oZ951sOn398OrOXdgFicNsjm10FdQuAtYfinkvhk9OWQD/A
+	 3mp1xiS7H9lnWXKFdsX8Nzgxhz/hIlULQtJ9FLIjpobQfgdzX6Ts58v47P8lV3R5HITuu
+	 HzY/Rsf0dU6wbM0/ULOS8k36lzoV7WRTeWaiYTeDOv1a8lAGkCMSWkaIYjbx/zFM+hq6D
+	 yNxqJWtdnVCXCGOyPG1Hf5T3vcvhiFHpgn/x7x87XFJtsydNHxt72ixPeMJf3kxZoYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gueb524h;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksBuHD+B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B097E608BA45;
-	Mon, 21 Dec 2026 17:18:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D1E608BA6D;
+	Mon, 21 Dec 2026 17:18:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gueb524h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B9791F008B4;
-	Mon, 21 Dec 2026 17:18:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksBuHD+B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D55D41F000D9;
+	Mon, 21 Dec 2026 17:18:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873513;
-	bh=SZ2TVaR9xLcg/+D4yPtwyE9D9zkpZvuqVbCFovz/ndg=;
+	s=k20260515; t=1797873519;
+	bh=75ah1bk++Z/af0t65ExhEDlbpMpBmTStdLRXdonagsM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gueb524hNH+R7bp6v8VxNna8dNYqze9hEdGyxNQly0teCQcca6HptQTxrNV+bI4YN
-	 0NNtXb9YNg5HNR1Rd6Z/zW9JbsUKKBdxn355LcuBrTO5MVxM43RPEzIhXVDB8kEpMp
-	 dJjn6fiw2qDDguN0dGaoaHLQsSNA857wi95CtnlTPZne5TXERmeX/yU73PImxPpDdS
-	 h8S7eRLSNUCAUu0vU1mUQRLUeV7WhTUnFGLQk6UgbGdAXd1GWrle2tokZSqn2YJG/3
-	 pF53L9zUbxrNeQuSjWUKHEbGuI4Y5NUAe1V7kbGWrmTlTWQYKwq+OX1yMxJGzSkmqZ
-	 40PAhxzo1z25g==
+	b=ksBuHD+BchgGSNk/fZi/pUe2FfySoB2/S6KB+2hFe95CZxwLyEntQycf/Qbi30Oj+
+	 SrHoxvhnnVe0/aMNb41+MGZ2K/W8M0tLtx02FkNpTslr+6yH4ySwm6XAjCgPORBjOJ
+	 65tKEKHXQIkZZFuN1/xehIoU8/wtm8RqdYKMadYQIU78xrOFdeDGY5lHYiAZNCg1cl
+	 wVO6EZlZnfL4o7hpgklguRI7kvNMWdKidG4LRbVQFCTya5zDaMRX9jAJpVdSK/8yQC
+	 3i6z/wwxswadPUu6bdiWkZa1zgyyt4Wb7E+ZAYblV6nCHRBz3UHdnbqC/+jPn8i9SA
+	 Mwsrr7+awu3cQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andrea Di Pietro <andreadipietro084@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Enable mute LEDs for HP OmniBook 7 14-hg0xxx
-Date: Mon, 21 Dec 2026 11:51:26 -0500
-Message-ID: <20261221171316.1184659-171-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] btrfs: fix off-by-one max tree level bound when replaying log trees
+Date: Mon, 21 Dec 2026 11:51:29 -0500
+Message-ID: <20261221171316.1184659-174-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,300 +72,286 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andrea Di Pietro <andreadipietro084@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 463f7353676179a0535dcc2aa21516a4595b4601 ]
+[ Upstream commit eb11039d8a3cab58c658ff4b8b14aa4b00961e46 ]
 
-Use ALC287_FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS for PCI SSID 103c:8f07
-(HP OmniBook 7 Laptop 14-hg0xxx) so both mute and mic-mute LEDs
-work alongside the dual CS35L41 I2C amplifiers.
+In walk_up_log_tree() we are bounding the loop iteration to 7 levels
+instead of 8. This is a bug since the maximum number of levels for a
+tree is 8 and they go from 0 (leaf level) to 7, so the loop condition
+should be:
 
-Signed-off-by: Andrea Di Pietro <andreadipietro084@gmail.com>
-Link: https://patch.msgid.link/20261121174326.16369-1-andreadipietro084@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+   i < BTRFS_MAX_LEVEL (which 8)
+
+and not
+
+   i < BTRFS_MAX_LEVEL - 1 (7)
+
+This means that in case if we ever get a log tree with 8 levels, which
+theoretically should be impossible specially because they are very
+short lived, we would miss replaying large parts of the log tree.
+
+Link: https://sashiko.dev/#/bug/linux-8d5b7229-3920-47fa-ad36-3a7ddd02f0e7
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `463f735367617` to the checked-out v7.3.6 tree.** Its
-entry for HP subsystem ID `103c:8f07` already configures the two CS35L41
-amplifiers but omits the speaker-mute and microphone-mute LEDs. The one-
-line change selects an existing fixup that keeps the same amplifier
-callback and registers both LEDs. The author confirmed both indicators
-work on this exact laptop. [Local quirk entry](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:7926) · [Author’s hardware report]
-(https://patch.msgid.link/20261121174326.16369-1-
-andreadipietro084@gmail.com)
+**Backport `eb11039d8a3c` to the checked-out `v7.3.6` tree.** When a
+Btrfs log root at level 7 has multiple children, the current walker
+reports completion after the first child’s subtree. The caller’s final
+check processes the root block itself, but it never visits the remaining
+leaves. Recovery can therefore succeed while omitting changes recorded
+by `fsync()`. The one-line fix applies cleanly and passed a focused test
+across all eight valid root levels. How often a real log reaches level 7
+remains unverified.
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record |
-|---|---|
-| 1.1 | **Record:** Subsystem `ALSA: hda/realtek`. Verb `Enable`. The
-stated intent is to make both mute indicators work on the HP OmniBook 7
-Laptop 14-hg0xxx. |
-| 1.2 | **Record:** The complete trailers are `Signed-off-by: Andrea Di
-Pietro <andreadipietro084@gmail.com>`, `Link:` to the original
-submission, and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are
-no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-stable `Cc` trailers. [Submission](https://patch.msgid.link/202611211743
-26.16369-1-andreadipietro084@gmail.com) |
-| 1.3 | **Record:** The body identifies the exact SSID, both affected
-LEDs, and the dual I²C amplifiers. It gives no affected kernel version
-or crash trace. The submission explains the mechanism: the old entry
-selected amplifier setup alone. |
-| 1.4 | **Record:** “Enable” describes a hardware bug fix. The laptop
-has physical mute indicators, and the author reports that selecting the
-combined quirk makes them follow the mute controls. |
+- **1.1 Record:** Subsystem `btrfs`, action `fix`. The subject
+  identifies an off-by-one bound in log-tree replay. A path-limited
+  subject search found upstream commit
+  `eb11039d8a3cab58c658ff4b8b14aa4b00961e46`.
+- **1.2 Record:** `git show` identified five trailers, in order: `Link`
+  to the Sashiko report, `Reviewed-by: Qu Wenruo <wqu@suse.com>`,
+  `Signed-off-by: Filipe Manana <fdmanana@suse.com>`, `Reviewed-by:
+  David Sterba <dsterba@suse.com>`, and `Signed-off-by: David Sterba
+  <dsterba@suse.com>`. There were no `Fixes`, `Reported-by`, `Tested-
+  by`, `Acked-by`, or `Cc` trailers. [Sashiko
+  report](https://sashiko.dev/#/bug/linux-8d5b7229-3920-47fa-
+  ad36-3a7ddd02f0e7)
+- **1.3 Record:** Manana explains that the loop excludes level 7 even
+  though levels 0 through 7 are valid. He expects an eight-level log to
+  be exceptionally unlikely because logs are short-lived. The submission
+  describes incomplete replay and gives no affected version, observed
+  incident, crash trace, or reproducer. [Original
+  submission](https://lore-kernel.gnuweeb.org/linux-btrfs/b8a17190faf584
+  6c5d843cef9c0887a050eaf98f.1794513725.git.fdmanana%40suse.com/)
+- **1.4 Record:** This is an explicit correctness fix. The changed
+  condition determines whether recovery visits another subtree.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and fix quality
 
-| Step | Record |
-|---|---|
-| 2.1 | **Record:** One file, `sound/hda/codecs/realtek/alc269.c`, with
-one insertion and one deletion. The only hunk replaces one initializer
-in `alc269_fixup_tbl[]`. No function changes. |
-| 2.2 | **Record:** On normal codec probe, `103c:8f07` currently selects
-`ALC287_FIXUP_CS35L41_I2C_2`. The replacement selects
-`ALC287_FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS` and updates the diagnostic
-name from “HP Agusta G7KX” to the retail model. The numeric match stays
-identical. |
-| 2.3 | **Record:** This is an incomplete hardware quirk. Both fixups
-call `cs35l41_fixup_i2c_two`; the replacement then chains to
-`ALC245_FIXUP_HP_X360_MUTE_LEDS`, which configures the speaker LED
-through a codec coefficient and the microphone LED through GPIO.
-[Amplifier fixups](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:6726) · [LED
-chain](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:6966) |
-| 2.4 | **Record:** The change is surgical. The exact SSID match bounds
-the regression risk. The hardware question is whether another variant
-sharing that SSID has different LED wiring. The author raised that
-question during review. |
+- **2.1 Record:** `git show --numstat` and the zero-context diff
+  identify one hunk, one insertion and one deletion in `fs/btrfs/tree-
+  log.c`. The sole modified function is `walk_up_log_tree()`. [Changed
+  loop](/home/sasha/linux-cve/fs/btrfs/tree-log.c:3067)
+- **2.2 Record:** Before the change, ascent from level 6 exits with `1`
+  before examining the level-7 root’s next slot. `walk_log_tree()`
+  treats `1` as completion. After the change, ascent examines that slot
+  and returns `0` when another child remains, so the caller descends
+  again. Once the root is exhausted, ascent processes it and clears its
+  path entry, which prevents duplicate processing by the caller’s
+  fallback. [Ascent and caller](/home/sasha/linux-cve/fs/btrfs/tree-
+  log.c:3067)
+- **2.3 Record:** This is a traversal off-by-one. `BTRFS_MAX_LEVEL` is
+  8, and both `nodes[]` and `slots[]` have eight entries. The corrected
+  comparison admits index 7 and stops before indexing at 8. [Level
+  definition](/home/sasha/linux-cve/include/uapi/linux/btrfs_tree.h:16)
+  · [Path arrays](/home/sasha/linux-cve/fs/btrfs/ctree.h:57)
+- **2.4 Record:** The change is surgical. Paths are zero-initialized, so
+  shallower trees still stop at an empty entry. I applied the patch to a
+  temporary copy of the local source, extracted the corrected function,
+  and compiled it with stubbed buffer operations and bounds/undefined-
+  behavior instrumentation. All 16 root-level and cleanup-mode
+  combinations passed, including sibling advancement and single release
+  of exhausted nodes. A separate level-7 callback-error case also
+  passed. This was a function-level test. [Path
+  allocation](/home/sasha/linux-cve/fs/btrfs/ctree.c:139)
 
 ### Phase 3 — Git history
 
-| Step | Record |
-|---|---|
-| 3.1 | **Record:** `git blame` identifies `8dbbd39d0605b` as the commit
-that added the amplifier-only `8f07` entry. Ancestry checks place its
-first mainline release at v7.1: it is absent from v7.0 and present in
-v7.1-rc1. It is an ancestor of local `HEAD`. |
-| 3.2 | **Record:** There is no `Fixes:` target. Inspection of the
-blamed commit confirms its purpose was to add dual-amplifier support for
-HP laptops, including Agusta G7KX. |
-| 3.3 | **Record:** Recent local file history includes similar LED
-corrections for the HP ENVY 17 and OmniBook X Flip. The relevant
-prerequisite is `1c4f6202876a7`, which introduced the combined fixup for
-another HP OmniBook and records hardware testing on that model. It is an
-ancestor of local `HEAD`. |
-| 3.4 | **Record:** The path-limited author search found this submission
-in upstream HDA history and no earlier matching local HDA commit by
-Andrea Di Pietro. The author supplied firsthand hardware evidence.
-`MAINTAINERS` lists Takashi Iwai and Jaroslav Kysela for sound.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:25610) |
-| 3.5 | **Record:** The combined fixup and both LED callbacks already
-exist locally. The candidate is standalone for the LED defect. The
-separate amplifier-property change found during research is addressed
-below. |
+- **3.1 Record:** Ordinary blame identifies `d397712bcc6a7`, a
+  checkpatch cleanup. Its diff shows that it only changed spacing on
+  this line. Whitespace-insensitive blame and the original source
+  identify Chris Mason’s `e02119d5a7b43`, which introduced the tree log
+  in 2008. Ancestry checks place it in `v2.6.29-rc1` and `HEAD`, after
+  `v2.6.28`. The old comparison is present in the `v2.6.29-rc1` source.
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspecting
+  `e02119d5a7b43` directly established the origin independently.
+- **3.3 Record:** The last 20 local changes to `tree-log.c` include
+  `368f20e65afa4` for extent-buffer preallocation and `36f9aafa46f5b`
+  for an fsync transaction fallback. Comparing `HEAD` with the
+  candidate’s parent showed differences elsewhere in the file and none
+  in the walker.
+- **3.4 Record:** A path-limited author history shows Manana regularly
+  fixes Btrfs code, including the lost error return in
+  `btrfs_alloc_logged_file_extent()` (`2efc6bf370d9e`). His nearby
+  upstream commits also cover separate Btrfs issues. The local
+  `MAINTAINERS` entry names reviewer David Sterba as Btrfs maintainer.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:5675)
+- **3.5 Record:** A path-limited history search found `60ac80242be1c`,
+  an earlier parameter rename. The candidate uses only the existing
+  constant, path entries, and loop body. The parent comparison and clean
+  application confirm it can stand alone.
 
-### Phase 4 — Mailing list and hardware evidence
+### Phase 4 — Mailing list and bug report
 
-| Step | Record |
-|---|---|
-| 4.1 | **Record:** `b4 dig` matched the exact patch ID and found one
-revision, v1, submitted November 21, 2026. The author connected the
-retail model to “Agusta” using DMI and the amplifier firmware path. On
-November 22, Iwai agreed that Agusta was the platform codename and
-accepted the change. The two-message thread contains no objection,
-revision request, or stable nomination. [Original submission](https://pa
-tch.msgid.link/20261121174326.16369-1-andreadipietro084@gmail.com) ·
-[Maintainer reply](https://lore.kernel.org/linux-sound/878q2l6zz3.wl-
-tiwai@suse.de/) |
-| 4.2 | **Record:** `b4 dig -w` and the message headers identify Iwai
-and Kysela as direct recipients, with `linux-sound@vger.kernel.org`
-copied. Iwai replied. |
-| 4.3 | **Record:** The author reports that the replacement exposes and
-drives both `hda::mute` and `hda::micmute` on their own `8F07` machine.
-That verifies one affected machine. I found no independent LED test on
-this SSID. |
-| 4.4 | **Record:** The LED patch was a single submission. A separate
-commit, `85ef6509bfc1e`, supplies CS35L41 properties for a reported
-silent right speaker on the same SSID. Those property entries are absent
-locally. The LED callbacks operate on the Realtek codec, and the fixup
-dispatcher follows the LED chain independently of amplifier probe
-success. The speaker defect therefore does not block this LED backport.
-[Amplifier report](https://bugzilla.kernel.org/show_bug.cgi?id=222124) ·
-[Fixup dispatcher](/home/sasha/linux-
-cve/sound/hda/common/auto_parser.c:784) |
-| 4.5 | **Record:** Searches of the stable list by model and subsystem
-ID found no relevant stable-specific discussion, nomination, or
-objection. |
+- **4.1 Record:** `b4 dig -c eb11039d8a3c` matched the original patch by
+  patch ID. `-a` found a single v1 dated November 12, 2026. I read the
+  two-message thread saved with `-m`. Qu Wenruo supplied his review
+  without requesting changes or nominating it for stable. [Patch
+  thread](https://lore.kernel.org/linux-btrfs/b8a17190faf5846c5d843cef9c
+  0887a050eaf98f.1794513725.git.fdmanana@suse.com/T/)
+- **4.2 Record:** `b4 dig -w` listed `fdmanana@kernel.org` and `linux-
+  btrfs@vger.kernel.org`. Qu’s review appears in his reply. Sterba’s
+  review and sign-off appear in the upstream commit. [Qu’s
+  reply](https://lore.kernel.org/linux-
+  btrfs/94f4e7fc-0aa6-4cf1-876a-e41c0c1a2523@suse.com/)
+- **4.3 Record:** The Sashiko report rates the conditional data-loss
+  consequence **Critical**, identifies skipped siblings, and records
+  `has_reproducer: false`. I found no verified affected-user count or
+  field incident. The report details were available through the site’s
+  API. [Sashiko report
+  data](https://sashiko.dev/api/bug?slug=linux-8d5b7229-3920-47fa-
+  ad36-3a7ddd02f0e7)
+- **4.4 Record:** The revision search, thread, and Btrfs archive subject
+  search identify one standalone patch and its review. No companion
+  patch was found.
+- **4.5 Record:** Direct archive page requests failed. The public-inbox
+  mailbox search returned “No results found” on the stable list for the
+  exact subject and for `walk_up_log_tree` during November 2026. A
+  control query returned stable-list mail. I found no stable-specific
+  nomination or objection in those searches.
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record |
-|---|---|
-| 5.1 | **Record:** No functions are added or modified. The affected
-object is the quirk table consumed by `alc269_probe()`. |
-| 5.2 | **Record:** The HDA driver binds the codec and invokes its
-`.probe` callback. `alc269_probe()` passes `alc269_fixup_tbl` to
-`snd_hda_pick_fixup()` during device initialization. [HDA
-binding](/home/sasha/linux-cve/sound/hda/common/bind.c:124) · [Table
-lookup](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:9458) |
-| 5.3 | **Record:** `cs35l41_fixup_i2c_two()` requests two I²C amplifier
-components. The chained speaker callback programs coefficient `0x0b`,
-bits 2–3. The microphone callback selects GPIO mask `0x04`. The generic
-HDA helpers register the two LED class devices. [Speaker
-callback](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:1629)
-· [Microphone callback](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:1446) · [LED
-registration](/home/sasha/linux-cve/sound/hda/codecs/generic.c:3903) |
-| 5.4 | **Record:** Quirk selection happens at probe. During use, a
-successful userspace ALSA mixer write that changes a mute control
-produces a value notification. The ALSA LED layer updates the
-corresponding trigger. A user with mixer write access can exercise this
-path. [Mixer write](/home/sasha/linux-cve/sound/core/control.c:1394) ·
-[LED notification](/home/sasha/linux-cve/sound/core/control_led.c:216) |
-| 5.5 | **Record:** Five other HP SSIDs in the local table already
-select the same combined fixup: `8a2e`, `8a31`, `8be8`, `8d9c`, and
-`8d9f`. |
+- **5.1 Record:** Semcode was unavailable. The diff and local source
+  identify `walk_up_log_tree()` as the only modified function.
+- **5.2 Record:** `git grep` found one direct caller, `walk_log_tree()`.
+  That walker has three call sites: two in `btrfs_recover_log_trees()`
+  and one in `free_log_tree()`. The latter also serves transaction-time
+  log cleanup. [Recovery](/home/sasha/linux-cve/fs/btrfs/tree-
+  log.c:7755) · [Cleanup](/home/sasha/linux-cve/fs/btrfs/tree-
+  log.c:3604)
+- **5.3 Record:** Ascent reads the item count, advances a slot or calls
+  `wc->process_func`, optionally calls `clean_log_buffer()`, then drops
+  the buffer reference. Crucially, `replay_one_buffer()` immediately
+  returns for internal nodes. Calling it on the root cannot recover
+  items in skipped leaves. [Replay callback](/home/sasha/linux-
+  cve/fs/btrfs/tree-log.c:2741)
+- **5.4 Record:** The mount path runs `open_ctree()` →
+  `btrfs_replay_log()` → `btrfs_recover_log_trees()` → `walk_log_tree()`
+  → `walk_up_log_tree()`. A pending log and enabled replay gate the
+  mount path. On the write side, `btrfs_sync_file()` can log and sync
+  changes before a full transaction commit. This connects the traversal
+  omission to the durability users expect from `fsync()`. [Mount
+  gate](/home/sasha/linux-cve/fs/btrfs/disk-io.c:3758) · [File
+  sync](/home/sasha/linux-cve/fs/btrfs/file.c:1688) · [Tree-log
+  semantics](/home/sasha/linux-cve/fs/btrfs/tree-log.c:227)
+- **5.5 Record:** Searching sibling walkers found that
+  `walk_up_reloc_tree()` already uses `i < BTRFS_MAX_LEVEL &&
+  path->nodes[i]` to ascend and inspect sibling slots. [Relocation
+  walker](/home/sasha/linux-cve/fs/btrfs/relocation.c:1341)
 
 ### Phase 6 — Local applicability
 
-| Step | Record |
-|---|---|
-| 6.1 | **Record:** `git describe HEAD` returned `v7.3.6` at
-`1a0388846138e`. The target file matches `HEAD`, and line 7926 contains
-the original amplifier-only entry. [Local source](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/alc269.c:7926) |
-| 6.2 | **Record:** The upstream commit’s standard diff passes `git
-apply --check --verbose` with a 222-line offset. The supplied 20-line-
-context rendering fails with strict context because neighboring entries
-differ. It passes with `-C3`, retaining ten matching lines on each side.
-No source adjustment is needed. |
-| 6.3 | **Record:** A path-limited history search for the SSID found the
-original introduction. The live table still selects the old fixup, and
-the related local HP LED changes target other SSIDs. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138e`. The Makefile agrees. The checked-out source contains
+  the faulty bound at line 3067 and matches `HEAD`.
+  [Makefile](/home/sasha/linux-cve/Makefile:2) · [Local
+  comparison](/home/sasha/linux-cve/fs/btrfs/tree-log.c:3067)
+- **6.2 Record:** `git apply --check --verbose` passed for the upstream
+  diff. Applying it to the temporary local source produced the same
+  walker as upstream. No backport adjustment is needed.
+- **6.3 Record:** The candidate is not an ancestor of `HEAD`. The local
+  file history, current walker, and caller’s root-only fallback confirm
+  that this checkout has no equivalent correction.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record |
-|---|---|
-| 7.1 | **Record:** ALSA HDA, Realtek ALC269-family codec driver.
-**PERIPHERAL** for this decision because the changed entry is specific
-to one hardware identifier. |
-| 7.2 | **Record:** The subsystem is active. The latest 20 local
-Realtek-driver commits include laptop LED, speaker, and microphone
-corrections, with multiple fixes dated November 10–23, 2026. |
+- **7.1 Record:** **IMPORTANT**, filesystem-specific. Btrfs uses this
+  code for crash recovery and log cleanup. The build gate is
+  `CONFIG_BTRFS_FS`. [Build rule](/home/sasha/linux-cve/fs/Makefile:120)
+- **7.2 Record:** The latest 20 `fs/btrfs` commits in `HEAD` include
+  recent fixes to ordered extents, qgroups, and defragmentation. The
+  subsystem is active, while blame establishes that this particular
+  bound dates to the original log implementation.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record |
-|---|---|
-| 8.1 | **Record:** The affected population is users of the matching HP
-laptop with the ALC269-family driver enabled. Its Kconfig selects the
-Realtek library and generic HDA LED support. [Driver
-configuration](/home/sasha/linux-
-cve/sound/hda/codecs/realtek/Kconfig:45) |
-| 8.2 | **Record:** The omission takes effect at normal codec probe and
-becomes visible during ordinary speaker or microphone mute changes.
-There is no timing or error-recovery condition. |
-| 8.3 | **Record:** **LOW** system severity, with a concrete functional
-consequence: users lose the hardware indication of speaker and
-microphone mute state. The documented LED defect concerns visual
-feedback. |
-| 8.4 | **Record:** The benefit is direct for affected owners, and
-regression risk is low. One exact-match entry gains already-used LED
-handling while retaining its amplifier setup. Testing of other possible
-variants sharing the SSID remains unverified. |
+- **8.1 Record:** The affected population is Btrfs users whose log
+  reaches maximum height. The workspace’s current `.config` disables
+  Btrfs. The source-tree fix applies to kernels built from this checkout
+  with Btrfs enabled.
+- **8.2 Record:** For replay to omit siblings, a level-7 log root must
+  have more than one child. Both the superblock log-level check and the
+  tree-node checker admit level 7. Ordinary file sync can populate a
+  log, but I did not verify a workload that produces this height.
+  Mounting Btrfs requires `CAP_SYS_ADMIN` through the checked mount
+  path. An unprivileged trigger remains unverified. [Superblock
+  check](/home/sasha/linux-cve/fs/btrfs/disk-io.c:2444) · [Node
+  check](/home/sasha/linux-cve/fs/btrfs/tree-checker.c:2608) · [Mount
+  capability check](/home/sasha/linux-cve/fs/super.c:771)
+- **8.3 Record:** **CRITICAL if triggered.** The traversal can return
+  success without replaying logged inode, directory, or extent updates
+  under later children. That is a silent loss of recoverable state. The
+  control flow establishes this consequence for the stated tree shape.
+  Production incidence remains unknown. [Replay
+  stages](/home/sasha/linux-cve/fs/btrfs/tree-log.c:7904)
+- **8.4 Record:** The benefit is preserving acknowledged updates during
+  recovery in this boundary case. Regression risk is very low: one
+  comparison changes, the added index is valid, and the focused test
+  exercised sibling advancement, exhaustion, cleanup, and error
+  propagation. The conditional severity outweighs the narrow scope of
+  exposure.
 
-### Phase 9 — Stable decision
+### Phase 9 — Stable rules and decision
 
-**9.1 Record:** The evidence for backporting is the author’s exact-model
-hardware result, the verified local defect, an existing fixup with five
-local users, maintainer acceptance, and a successful apply check. The
-limits are the narrow hardware population, the lack of independent
-testing across possible SSID variants, and the absence of a local
-hardware rerun.
+- **9.1 Record:** The evidence for backporting is the verified traversal
+  error, its direct effect on recovery, independent review, focused
+  test, and clean fit to `v7.3.6`. The counterweight is the author’s
+  assessment that a maximum-height log is exceptionally unlikely.
+  **Unverified:** production frequency and end-to-end crash recovery on
+  a real eight-level log. The verdict relies on the demonstrated control
+  flow and supported depth.
+- **9.2 Record:** The six requested checks against the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8) are:
 
-**9.2 Record:** The checked-out stable rules explicitly include hardware
-quirks among eligible user-visible fixes. [Stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Valid array bound, two
+  reviewers, focused compiled test |
+  | Fixes a real user-affecting bug | PASS | Early completion skips
+  logged updates for a valid root shape |
+  | Important issue | PASS | Silent loss of recoverable `fsync()` state
+  |
+  | Small and contained | PASS | One changed line in one private
+  function |
+  | No new feature or API | PASS | Only the loop bound changes |
+  | Applies to the local tree | PASS | Upstream patch passes `git apply
+  --check` on `v7.3.6` |
 
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — both fixup chains were
-traced, and the author verified both LEDs on the exact model. |
-| Fixes a real user bug | **PASS** — the existing entry omits control of
-two physical indicators. |
-| Important enough for stable | **PASS** — a verified hardware quirk
-affecting routine mute-state feedback qualifies under the local rules. |
-| Small and contained | **PASS** — one table entry, `+1/−1`, in one
-driver. |
-| No new feature or API | **PASS** — reuses the existing fixup, ALSA
-triggers, and LED interfaces. |
-| Applies to this tree | **PASS** — the standard upstream diff passes
-the local apply check. |
-
-**9.3 Record:** The applicable exception is a hardware-specific audio
-codec quirk for an existing ID and driver.
-
-**9.4 Record:** Backport the one-line quirk correction to v7.3.6.
-
-### Verification
-
-- **Phase 1.** Located the commit with a date- and path-limited subject
-  search on `origin/master`. Read its full message and trailers with
-  `git show` and verified upstream ancestry.
-- **Phase 2.** Checked the diff, `--numstat`, and `git diff --check`.
-  Read the old and new fixup descriptors and the exact-match
-  `SND_PCI_QUIRK` macro.
-- **Phase 3.** Blamed the SSID entry and combined descriptor, inspected
-  both originating commits, checked release and `HEAD` ancestry with
-  `git merge-base --is-ancestor`, and searched path-limited file and
-  author history. Cross-checked the maintainers against `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both
-  archived messages. Direct web access to lore failed, so stable-list
-  and related-patch searches used `lei`. Bugzilla’s HTML was access-
-  controlled, but its REST record and comments confirmed the separate
-  speaker report. Inspection of `85ef6509bfc1e` and its later boost-
-  value correction showed that both concern amplifier properties.
-- **Phase 5.** Semcode was unavailable. Traced binding, SSID selection,
-  fixup dispatch, the two LED callbacks, mixer writes, and LED
-  notifications in the local source. Enumerated all other uses of the
-  combined fixup in the quirk table.
-- **Phase 6.** Checked `git describe HEAD`, the Makefile version,
-  target-file equality with `HEAD`, SSID history, and standard and
-  extended-context patch application. All apply checks were read-only.
-- **Phase 7.** Read the driver Kconfig and Makefile and the latest 20
-  path-limited Realtek subsystem commits.
-- **Phase 8.** Cross-checked trigger, affected hardware, and severity
-  against the author’s report and the local probe and mixer paths. The
-  hardware result is the author’s; I did not build or run the patch
-  locally. Other variants sharing this SSID remain unverified.
-- **Phase 9.** Compared the verified scope, user impact, test evidence,
-  and apply result with the checked-out stable rules.
+- **9.3 Record:** No exception category applies. This qualifies as a
+  filesystem correctness fix.
+- **9.4 Record:** Backport the upstream change unchanged to this
+  checkout.
 
 **YES**
 
- sound/hda/codecs/realtek/alc269.c | 2 +-
+ fs/btrfs/tree-log.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 3d2238bf83f4e..3e66dbf960a64 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8138,7 +8138,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8ee4, "HP Bantie A6U", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
- 	SND_PCI_QUIRK(0x103c, 0x8ee5, "HP Bantie A6U", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
- 	SND_PCI_QUIRK(0x103c, 0x8ee7, "HP Abe A6U", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_GPIO),
--	SND_PCI_QUIRK(0x103c, 0x8f07, "HP Agusta G7KX", ALC287_FIXUP_CS35L41_I2C_2),
-+	SND_PCI_QUIRK(0x103c, 0x8f07, "HP OmniBook 7 Laptop 14-hg0xxx", ALC287_FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS),
- 	SND_PCI_QUIRK(0x103c, 0x8f0c, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8f0e, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8f2d, "HP Auster 14", ALC287_FIXUP_CS35L41_I2C_2),
+diff --git a/fs/btrfs/tree-log.c b/fs/btrfs/tree-log.c
+index a95df51986b86..a84eb6b7cc722 100644
+--- a/fs/btrfs/tree-log.c
++++ b/fs/btrfs/tree-log.c
+@@ -3064,7 +3064,7 @@ static noinline int walk_up_log_tree(struct btrfs_path *path, int *level,
+ 	int slot;
+ 	int ret;
+ 
+-	for (i = *level; i < BTRFS_MAX_LEVEL - 1 && path->nodes[i]; i++) {
++	for (i = *level; i < BTRFS_MAX_LEVEL && path->nodes[i]; i++) {
+ 		slot = path->slots[i];
+ 		if (slot + 1 < btrfs_header_nritems(path->nodes[i])) {
+ 			path->slots[i]++;
 -- 
 2.53.0
 
