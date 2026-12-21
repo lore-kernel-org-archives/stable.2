@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797813347;
-	b=jwv+p0X9eDL/gmHyc+BiXKOxeWRvCC5peXbBCv5vd+WWsS3pgDVU4UAxYypzkrUntWe6
-	 yL+NpTV0rN4ZnY3C4S3Ml1K7vmIkQ/smeQSzYzlmwXZ8F3TAWOU65p9T3a7MIqYAVCR+4
-	 IYO7z/yKFhD9Nb5YKHAzS3+Ch3Ouv2e8GjoknngqFPKntIVlzaPhwVRuEFjESSQcMe1c+
-	 BXwL1P4PLXUnOc2Ow3cAitRfanC1mes2UHxulLIX9elIDllqwVs3MWXCvftOFEVhatZdM
-	 CRZOqPZflxG1k8Ew4u18pI4+ZWQqeMuYpJQi1ZCwS6J55AXrV2dbx5RuHxTAXpxkAJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797813347;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZPz+dsRw7iG52bLDMmrvEuVAYFULXcKdT3uc1ASRlT8=;
-	b=Y6DSyJVycYklvjSD26OofwOJgJEbUoJMal82uP/bakHi3LTp+enk6QFL0rOC9boLsLBP
-	 n4Vdk+n4Shh6NREv0PPzQV/Az4RPR5fvjfh1YrozXsibFu3hzjN3bdXp+qnCrpz8mVdAk
-	 69Db/ioOHl6qmcz3HypIQuKUIApGXYv3Sm4I3NhiKHM43i6kOZM7JJWIBVUtkVKuI8lg4
-	 Ha0Da0JARRlooXewk58VK4YS45PFBnzuIYEcEitsruO3xqA2hnB34chTeKtXAAmnH69MQ
-	 +LNWxHTdgy1XE2iZ2r3RguCE3HqP/29s+w4eUczCsPwoPU89cV6yONr7YmD6dyowc/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=HKAerDrb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
-Received: from sender-op-o11.zoho.eu (sender-op-o11.zoho.eu [136.143.169.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797814501;
+	b=cDRbx0nSJH26K8ZsE77u4kK0Sqjgv9R86/jbxjxH5svwMGfLke6kwkjYTXiN/5A4ARGe
+	 V+qkhla9FnnLy4DOnWvbxt5m15DbwofurHErLq/7vrLN7H/cB7akT8zQe1Rny7A5m8Y43
+	 BUIK73afM/JZop9Oz8+qwN4+o4ZVKU3pcgy2Q3Yq49qmwvWRgJHe7vr/TFusg3rNMoJqf
+	 nck7+tTEbgX/y+5vyzo2sLIk1rtCTdkVwVLV/ME5qcFKk6sRRyacIlaWuQp+wcSWj7MlQ
+	 EBS3D9LsRF8xCYHWNyCtMubYHs4wzhuHgzYVfUyUeeA2QFn7K69iexlz58YhWqP5xqw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797814501;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=z76EIiHUDbU96inFT6d/43qr9sX2KgRbtn0zbdEmGi4=;
+	b=LV11LCcQNccj5yOW5+ElnWpsOXi9AKQ8BTLxHm1VhLc/VNUxjfMUuwYP2sFYGGSRiAXW
+	 8Ohl1do3So+muXSdgzfbjfB/HmzI5SypGeVjOQVsknAShchbdeg2vzVSmdy0Uaf4BWpKX
+	 JiPJ2sueaYUjCkSvqTUppUFTViFIcZ83RZ0m1nW2KdiTowp/aVqiQZguVxnKO2u4yL0Xa
+	 jyt5jxfwh2xkFWRr1m6wJg6SMqIobIoA/XgWH4AJ85hVPUTRON7CYtJam+p+E9t9inpkH
+	 d/HTuBU8rC5+M7JfZ1EZj+2gQ2ilhIq9P53eZkm5slr8oJAzXpblvzNXLfVcq7PO6+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9umky6B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE47606A334;
-	Mon, 21 Dec 2026 00:35:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DE47606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFAE7606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:55:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=HKAerDrb
-ARC-Seal: i=1; a=rsa-sha256; t=1797813305; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=eN0elXgyuMqkSn5roZnvE6aVHCX9762xPZMBwCPFPppAnN9rsTy3u9XQLCDk+fO8xVSbGYnVeGyjLmF9ay1joJjVRtYQcg5sTvgC74ROVQ2e6pLhJ+i5OX7kL84tbVtSSbeTns9m/IbMk4SNnHOlvNAJh5EfptUr4PAcmhkUuwE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797813305; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ZPz+dsRw7iG52bLDMmrvEuVAYFULXcKdT3uc1ASRlT8=; 
-	b=WlRZdGfFo+v0nLS2Eir/I/zLdNWKZT5lQpAxml9imLg2p3CCZiNKwq8HPtT5TZaq92z7L1H2ULI8T09bEEjLfuighHS2JJr/8UWWAoQSzkx1Q9G8ZmVcNYdrfk8j9p5kmjJnUtW++fenvLdXRDWG3yNKg/I+vdB6OaytwgyhK6E=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=HKAerDrb+K18UT80m1tRzWsR7CXYId1qMHmziggHhU75r1bAY00G8/nmiyLXQ5bfsbFF4FAegWi6OZhsL59ORgkFvRSbLXMq4S+B1zPgC5cVVyqFkULCRM4ctS9IwlrbR2SeOR2/bH+CZppR93MCJ8KI9iQvRSNBmI+koiFTVnA=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=ZPz+dsRw7iG52bLDMmrvEuVAYFULXcKdT3uc1ASRlT8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797813303234227.26450810647134;
-	Mon, 21 Dec 2026 01:35:03 +0100 (CET)
-Date: Mon, 21 Dec 2026 02:35:00 +0200
-From: Igor Velkov <iav@iav.lv>
-To: Willem de Bruijn <willemb@google.com>
-Cc: netdev-bot+sashiko@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shenwei.wang@nxp.com, f.fainelli@gmail.com, kmehltretter@gmail.com, xiaoning.wang@nxp.com, netdev@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt enable on resume
-Message-ID: <20261221-010353-re-willem-rtl8211f@iav.lv>
-In-Reply-To: <willemb.10497252ac82b@google.com>
-References: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv> <179734835269.3136.6403872952382996258@kernel.org> <20261215-194226-re-c732d033@iav.lv> <willemb.10497252ac82b@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n9umky6B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08141F000D9;
+	Mon, 21 Dec 2026 00:55:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797814501;
+	bh=z76EIiHUDbU96inFT6d/43qr9sX2KgRbtn0zbdEmGi4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=n9umky6BenJa4EKVFpqX/uxtzJ9paiROVvVndmTHWHizUqhDUh1W72JMAt6h/+sic
+	 4ia13Rx3w2k3afk81M3SAMtBh9Ix6KXwPFzcoQn9gPpdnHPnbEcKKU6XJQTU8tBXmg
+	 I8uRPHpd0NG25Fih4JwfZolN6k4TOetFJYPLkrSkoML98xcVrQFx4FHNjTOcG5jv4S
+	 Y8Z15lHicHOkMNbwT3qdWeO4u/azeNnLcdYBb9PxNcDcwJentBJhKprXnhf5B2p5NI
+	 arP8CvmaPyQx39Qs5v60LKT+WLvC2TKuYHMDhYIHW9iAQ1WpIVwiW3YzP9HVX1XlCa
+	 6p3yU1jY0LPhQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: George Guo <guodongtai@kylinos.cn>,
+	Jinyang He <hejinyang@loongson.cn>,
+	Huacai Chen <chenhuacai@loongson.cn>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] LoongArch: Fix PCALA64 relocations across a page in modules
+Date: Sun, 20 Dec 2026 19:54:59 -0500
+Message-ID: <20261221004445.256314-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122051-envelope-tuesday-cae6@gregkh>
+References: <2026122051-envelope-tuesday-cae6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,17 +60,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 15:06 -0500, Willem de Bruijn wrote:
-> If this is causing real reported issues for this device (only) and a
-> higher level fix has obvious risk to untested HW, then we can take as is.
+From: George Guo <guodongtai@kylinos.cn>
 
-The higher level fix is stalled: Biju has been waiting for Marvell on
-the mv643xx_eth case since April and offers the series to whoever
-takes it over [1]. I have no mv643xx hardware to settle that.
+[ Upstream commit c04d2157ec0a5a9034af5eb2bc4114821e08ac51 ]
 
-[1] https://lore.kernel.org/all/OSZPR01MB6600327E9F971ABDDDBB70E6865A2@OSZPR01MB6600.jpnprd01.prod.outlook.com/
+The extreme code model builds an address with
 
-Igor
+  pcalau12i  rd, %pc_hi20(sym)
+  addi.d     rt, $zero, %pc_lo12(sym)
+  lu32i.d    rt, %pc64_lo20(sym)
+  lu52i.d    rt, rt, %pc64_hi12(sym)
+
+Modules use it for per-CPU variables.
+
+LoongArch psABI computes R_LARCH_PCALA64_LO20 and R_LARCH_PCALA64_HI12
+relative to the page of the pcalau12i as lld and BFD do, but currently
+apply_r_larch_pcala() uses the page of the lu32i.d or lu52i.d itself.
+When the sequence crosses a page boundary and the 32-bit offset to the
+symbol wraps between the two pages, lu32i.d or lu52i.d gets upper bits
+that are off by one, and then the sequence silently addresses the wrong
+memory.
+
+LoongArch psABI requires the four instructions to be adjacent, so the
+pcalau12i is at PC - 8 for PCALA64_LO20 and PC - 12 for PCALA64_HI12.
+Use its address for these two relocations.
+
+Cc: stable@vger.kernel.org
+Fixes: 9bd1e38032fb ("LoongArch: Support PC-relative relocations in modules")
+Reviewed-by: Jinyang He <hejinyang@loongson.cn>
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
+Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
+[ sashal: Kept the existing 64-bit-only form of apply_r_larch_pcala() with an s64 stack and no CONFIG_64BIT guards. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ arch/loongarch/kernel/module.c | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/arch/loongarch/kernel/module.c b/arch/loongarch/kernel/module.c
+index 36d6d9eeb7c72..e2b5b7e8e032e 100644
+--- a/arch/loongarch/kernel/module.c
++++ b/arch/loongarch/kernel/module.c
+@@ -313,12 +313,33 @@ static int apply_r_larch_b26(struct module *mod,
+ static int apply_r_larch_pcala(struct module *mod, u32 *location, Elf_Addr v,
+ 			s64 *rela_stack, size_t *rela_stack_top, unsigned int type)
+ {
++	s32 offset_hi20;
++	Elf_Addr pc = (Elf_Addr)location;
+ 	union loongarch_instruction *insn = (union loongarch_instruction *)location;
++	Elf_Addr anchor;
++	ptrdiff_t offset_rem;
++
++	/*
++	 * In the 64-bit sequence
++	 *
++	 *	pcalau12i  rd, %pc_hi20(sym)
++	 *	addi.d     rt, $zero, %pc_lo12(sym)
++	 *	lu32i.d    rt, %pc64_lo20(sym)
++	 *	lu52i.d    rt, rt, %pc64_hi12(sym)
++	 *
++	 * the upper bits are relative to the page of the pcalau12i, not of
++	 * lu32i.d or lu52i.d (psABI v2.30).  The sequence may cross a page
++	 * boundary, so compute them from the pcalau12i.
++	 */
++	if (type == R_LARCH_PCALA64_LO20)
++		pc -= 8;
++	else if (type == R_LARCH_PCALA64_HI12)
++		pc -= 12;
++
+ 	/* Use s32 for a sign-extension deliberately. */
+-	s32 offset_hi20 = (void *)((v + 0x800) & ~0xfff) -
+-			  (void *)((Elf_Addr)location & ~0xfff);
+-	Elf_Addr anchor = (((Elf_Addr)location) & ~0xfff) + offset_hi20;
+-	ptrdiff_t offset_rem = (void *)v - (void *)anchor;
++	offset_hi20 = (void *)((v + 0x800) & ~0xfff) - (void *)(pc & ~0xfff);
++	anchor = (pc & ~0xfff) + offset_hi20;
++	offset_rem = (void *)v - (void *)anchor;
+ 
+ 	switch (type) {
+ 	case R_LARCH_PCALA_LO12:
+-- 
+2.53.0
+
