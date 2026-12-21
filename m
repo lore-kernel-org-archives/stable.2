@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797868746;
-	b=j7NgVNO6Gxtu/gXTVVu8VL35cVMiTYAcpd6mauRDJJHlSzhh4293XFDagOm+fTe6LGnU
-	 5boZEuNvwTUB1xdYZWYbzBtVGYtLlZhWu0wbrpNPhxXhVdU20JKcjRpW7XnSWzBGjoDUK
-	 iw503FEfPSYbMQt5n5NgJ1hEESgussryZoo9zmavbNDfFZJ0raX1sSAcKhXSGtsApu2Vy
-	 P87JiRhsCKCYm5hVq7d7A3bwSy5L9OyRWqYc1q6RmXlESSgLKxvFvMg8bjRUDK58MWXfn
-	 FccmLwbYmf6T/ppzXmcmRKkVS4S/SrJn413lKzGJEWICZRXOkJEQqbSWxiuPzwo69Rg==
+	b=y0a4f1OP4zW9NjAgHLW9nUrDKYyK1ZS9+UTBqYr62sOfOsO+6UfFITWho5cYnnKdDSaM
+	 /w9tlBg4oQR8bGcxTy0bGYo6g9/X3/T8TJ7/+iMyDQkH1p+O9/LjvO6FDjKQdxf0YXmpr
+	 fszEOeoevbbXmjwS1sGSYw0ECfnn/BdoJblzGQyj01oT+h6mUJLpQfxjxP4mbrRL394hl
+	 Mhi3fzIz3ueBS0WiTlnBMyxUYi3vHXgehesUjO/WuF4ETXKeLG9XqAyv53OnuykCEFnYu
+	 mMXHiYtTDnwtKA5yzfJElcbNzokZbp5CRl+nvsIsb3JPLf70RY5ox2lK4hZk5cpgaxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797868746;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NvOgcjKjlgRf7/X0tLOUoTybXfqpop2geuGmaerFqp8=;
-	b=uZYckmmMTMxn04tLKqML9N9eFcScDR+wIrUSBTqdPDYUUe3935xQYXZAgOUePpMIEOh8
-	 py9eX3s6t8TlBmxKG+4N0tF9tIjyOe26aCHtRuU6JIsOlLAdJYCTI/M5iOpqCnbGuztWt
-	 m+YxTo4C2KZDWKK/OewEzJYC6XrrAIkdjtcoQyxgAFlP9XAvxEe+7On3bHVTfIQBbnunB
-	 CmsuQnZFMOzu9HTCtYzt51xAjopmlPxWpuua4uipriTS4Pd2/nHu/Q9qEYIsEb5xFha+H
-	 ceitdCTObj4M+UO0zRjcCrLiptaoc7nsfI46bteDebjD0SzJGKMNc3wez6S7goXLX8w==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
+	 Date:Message-ID;
+	bh=J3yzyhDGzwCjZ/ZJXa1YXoHhDFmIkIw7T4ixB+4pvXc=;
+	b=LkU4mr6+JhnudQANKdhnz94ajejlMKJ4GBOnAJefyLa7SUG8iM5zs++DCht2kVgTIo2Q
+	 y2HJs/tjk5GYL5quxsnd3CLLYCL86mTLzjUK2g/tVkF+fqztJFNB6jyQv3dv/DS2JMTiN
+	 oQjmFUNnczisujKzcz/4+4EqQxJ12896zDTveLVZYKTLl3UxdQ+AAvbIQ9rOc8Ui8Rwd6
+	 cy1YYOtjCTvywqwvcQc/nHGxJKEl3qUYGHJJcau8znzEbLiT4qvAHtgNBYLr0gLjj0aBd
+	 KaCFhyA+D+0KjV2xX6kr75yWCfRQ5yWkY23wuT6neRBwInbHdbfLUL0ZXV0T7u1AvhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ikvnwLdm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=LaXiTlBi;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835E7606A333;
-	Mon, 21 Dec 2026 15:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347CB606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 347CB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ikvnwLdm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4A111F000D9;
-	Mon, 21 Dec 2026 15:59:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797868746;
-	bh=NvOgcjKjlgRf7/X0tLOUoTybXfqpop2geuGmaerFqp8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ikvnwLdmpdBmkzobLGpf1gmsiQ22lgY/Aa94pBgMbXD8uPjFvfot2RKtZas6K7K0U
-	 q870jZYBOxPj+PxoP0WNXWfAfy0cr7qpgKosSt0Za3hi9YvoqF1ASTJpNQ+dy9PnCL
-	 WL6vs9quStw+n1RPj0aw4cBuO0CevjlBLBrHdz1s=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Sally Haj <sallysocial-int@yahoo.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Diederik de Haas <diederik@cknow-tech.com>
-Subject: [PATCH 7.3 118/359] i2c: rk3x: Do not sleep in atomic polling transfers
-Date: Mon, 21 Dec 2026 16:50:18 +0100
-Message-ID: <20261221155108.810371935@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
-References: <20261221155105.993400613@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=LaXiTlBi
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38aa699ce1cso3286007eec.1
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:59:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernelci.org; s=google; t=1797868745; x=1798473545; darn=vger.kernel.org;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=J3yzyhDGzwCjZ/ZJXa1YXoHhDFmIkIw7T4ixB+4pvXc=;
+        b=LaXiTlBiMuscgofPS8fg7XsgTMyXAseHE+AKm2TcgT6Wk39cqS/cuyg9+MNPLqTrIg
+         Od20OYuMK4nptaZupfl4Wbrl2FrN2as9AVW3yRGq3YajO/ltEOvLIR52Ws5cL8eQ83g0
+         9eQ1/y8cch2spl5F04C5/Kg3tDQc6fH7yCaIiDcO+kc/xRkDE70YdvOlRSD9Wt6ui+LU
+         E+VbTiKIFzRvRj0QB+MXQXWMo9Vlgghu7/vmMDkTuxm/ytMxTWQw3Nb/CUczwdOfWjDm
+         NRA5u02pbY1uVVXCF9zTFcIIuCayUb3pQ6o5q8Ubh0BzrfiB4lfLcrEWTlJh6bMCig1p
+         cIeA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797868745; x=1798473545;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J3yzyhDGzwCjZ/ZJXa1YXoHhDFmIkIw7T4ixB+4pvXc=;
+        b=ehtrp1xI/mmuYBqH4n3B9TUyKUrUxV9LdOqwXg5lu8bru4wZuEs55BDnsjAp3oJzbd
+         RdvuMc08dcVY6Qqna9IPS59U+J0TSMAAtssR5vDc1OpW3lXS/576ewNNK7/+1Smgv2Q8
+         8VKe/vVyUXEAR8Jdyk5kU8T1zRcOanadIwLbtGTs5qTlpH9THU+T6IqiQB7C04U54DIJ
+         VAdyaQIvkxfMWcxe4DlJF66pWifMZj1xU5E61HQfHON/zmbh5azlSWIFpyKI32nrQikK
+         62ahZu9cBe3BV+9Q4qiZQeajYeUVuatEYULZT74H11zdKVF+6INlxAUct5oGBpaj+9TU
+         V0sw==
+X-Gm-Message-State: AB4q+uH7kMk0GX9Dmh5GaYpb49OZi+IB8aeVfGfLSymQGzG7+0ejCM77
+	gF8JP7Kx5c3qMOHhgq4Hoz3ZOHqBSmAylWG0rJgoXO6qFYp9iDL1C02ymgFBSR4Ec854LRQAkXK
+	W26qz
+X-Gm-Gg: AZFdTZfKEF8L+Z3/49zfyn2LvI7asf66tNafDsso6mqsTA/mLAdYmecCdYiZMiNqLax
+	9XROnS0SZ7UuJXPOwrGlpOYVToDohkGfDcNP6gwavmiT0dS5WsQxZhjrxbhUdQw5ARG7xa1ucQw
+	/l0WbtGEEOZVrC5uTj5MArHQlcu3m3YbNOpEpAmKvLXSOXlIgCdZKuStcMEy6FJ53b1E78oZZm0
+	xZfyJ7pwR6JK1keTrgGpI5UWtGv9FH5/VA/2Si+M5rAoArTEMybnnik5UYApICC5J1zOGPRLej0
+	QqKz852Pu7gjJ6oW9a2qpwtuZ3BPR0HAo3000iO3BeBWcr5LpRlHNXUYpDdarjkcJpkDpiBQGMD
+	lRIICh6RYQgymaE548giABqL0vPR+axVqQCwjfG4HuFOfgk4z0hYNcSUSai+1pSmI10T71tPitj
+	+zHlXoj/wTO7wBqdAuRr814UoYXojWf+esZKwifTSsdQBGGIFecm+dGJ2dtx1eDjVODYxtLnGlU
+	5uwCkmfSnzbHxUWYkQeW0SrGw+POqUNQhyoXzayGPg144n+euQyuOpWiq570Zo321HBLE07tj8b
+	TWcJww0cmPez+X2xB4CypQdLCKRNm1OO+QaHwRD8c74=
+X-Received: by 2002:a05:7301:5f82:b0:38a:c7c7:8f5b with SMTP id 5a478bee46e88-38ac7c793a3mr3079985eec.12.1797868745108;
+        Mon, 21 Dec 2026 07:59:05 -0800 (PST)
+Received: from 9d4d863af3b0 ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm31888375eec.24.2026.12.21.07.59.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 07:59:04 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,69 +89,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Subject: [REGRESSION] stable-rc/linux-6.1.y:
+ (build)/tmp/kci/linux/fs/smb/client/cifsglob.h:2149:34: error: incompatibl...
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci-results@groups.io
+Cc: stable@vger.kernel.org
+Reply-To: kernelci@lists.linux.dev
+Date: Mon, 21 Dec 2026 15:59:04 -0000
+Message-ID: <179786874427.584960.18145911521546784231@kernelci.org>
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+Cc from: regression/stable-rc.yaml
 
-------------------
+New build issue found on stable-rc/linux-6.1.y:
 
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-
-commit 92a20818cdded215818b20363f6b1b74b21ae00c upstream.
-
-On the RK3576 Sige5 during shutdown the following trace appears on
-kernels with multi-core support and lockdep enabled:
-
-[  167.961946] WARNING: kernel/irq_work.c:296 at irq_work_sync
-...
-[  167.963902] Hardware name: ArmSoM Sige5 (DT)
-...
-[  167.972228] Call trace:
-[  167.972445]  irq_work_sync+0xe8/0xf8 (P)
-[  167.972796]  disable_irq+0x44/0x60
-[  167.973101]  rk3x_i2c_xfer_common.isra.0+0x254/0x708
-[  167.973544]  rk3x_i2c_xfer_polling+0x20/0xa0
-[  167.973925]  __i2c_transfer+0x180/0x9d8
-[  167.974269]  i2c_transfer+0xc4/0x180
-[  167.974589]  regmap_i2c_read+0x64/0xc0
-[  167.974924]  _regmap_raw_read+0x120/0x468
-[  167.975283]  _regmap_bus_read+0x4c/0xa8
-[  167.975626]  _regmap_read+0x6c/0x260
-[  167.975945]  _regmap_update_bits+0x104/0x160
-[  167.976325]  regmap_update_bits_base+0x5c/0x90
-[  167.976720]  rk808_power_off+0x70/0x110
-...
-
-Avoid waiting for a handler from another CPU to finish to fix the
-problem. At shutdown time this won't happen as the other CPUs are
-already stopped. Apart from that disable_irq_nosync() still prevents new
-invocations of the handler, which is what avoids the spinlock recursion.
-A handler already running on another CPU is serialized against the poll
-loop via i2c->lock.
-
-Fixes: 19cde9c92b8d ("i2c: rk3x: fix potential spinlock recursion on poll")
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Cc: <stable@vger.kernel.org> # v6.7+
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-Tested-by: Diederik de Haas <diederik@cknow-tech.com>  # NanoPi-R5S
-Tested-by: Sally Haj <sallysocial-int@yahoo.com>
-Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261127-rk3x-atomic-transfer-fix-v1-1-076c94c07241@collabora.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-rk3x.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+/tmp/kci/linux/fs/smb/client/cifsglob.h:2149:34: error: incompatible integer to pointer conversion passing 'unsigned long' to parameter of type 'const void *' [-Wint-conversion] in fs/smb/client/cifsfs.o (fs/smb/client/cifsfs.c) [logspec:kbuild,kbuild.compiler.error]
+---
 
---- a/drivers/i2c/busses/i2c-rk3x.c
-+++ b/drivers/i2c/busses/i2c-rk3x.c
-@@ -1096,7 +1096,7 @@ static int rk3x_i2c_xfer_common(struct i
- 			time_left = wait_event_timeout(i2c->wait, !i2c->busy,
- 						       msecs_to_jiffies(WAIT_TIMEOUT));
- 		} else {
--			disable_irq(i2c->irq);
-+			disable_irq_nosync(i2c->irq);
- 			rk3x_i2c_start(i2c);
- 
- 			time_left = rk3x_i2c_wait_xfer_poll(i2c);
+Log excerpt:
+=====================================================
+In file included from /tmp/kci/linux/fs/smb/client/cifsfs.c:34:
+/tmp/kci/linux/fs/smb/client/cifsglob.h:2149:34: error: incompatible integer to pointer conversion passing 'unsigned long' to parameter of type 'const void *' [-Wint-conversion]
+ 2149 |                 sg_set_page(sg++, virt_to_page(addr), buflen, off);
+      |                                                ^~~~
+/tmp/kci/linux/arch/arm/include/asm/memory.h:296:53: note: passing argument to parameter 'p' here
+  296 | static inline unsigned long virt_to_pfn(const void *p)
+      |                                                     ^
+1 error generated.
 
+=====================================================
 
+When fixing this issue, please attribute this report according to the
+patch submission rules:
+
+Reported-by: kernelci.org bot <bot@kernelci.org>
+
+For complete logs and details about the environment used, see the issue
+on the KernelCI dashboard:
+
+- dashboard: https://d.kernelci.org/i/maestro:c958e236b4c8e2e7a6b7f7b65ee7431c632065ac
+- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+- commit HEAD:  add787dc1b81f619b25e0aadc8ffcd5896828e84
+
+# Builds where the incident occurred:
+
+## defconfig+allmodconfig+CONFIG_FRAME_WARN=2048 on (arm):
+- compiler: clang-23
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b2935fbc296ef0aaa88505f
+
+#kernelci issue maestro:c958e236b4c8e2e7a6b7f7b65ee7431c632065ac
+
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
