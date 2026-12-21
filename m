@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797839587;
-	b=Ee+Vw8UWFxho0K89AWOi4IEgVbOMWG1tsGYYAkmHJflO9tlLFFVS14FrFZxUNccLFHtm
-	 kSpAeXP8fro9NfGa9fqqyLXkqwjDUdNJrEDZNUr8X/CXWbulQTnFK8wr8vu5DqrAVAszr
-	 XrkbRlhjq5v3RQpheQk275eXYdLSD/2wmCNQnbR6S7r3fOe0hIDWvv9i+j8HlZV4TEZMq
-	 5sHwNxcN5hj1LJ12nuGmAEaVG7MSgF/23csxv26XiccEyEaPfX0UPGEGp5RjDNnnQ+wth
-	 uwWjDRkhToubNPzm/Iu8W1/L/bSHsiwfCI2O3cXvKKDK9TD1MI6UVTIKIeGsLYP3Guw==
+	t=1797839588;
+	b=uN7s5F27Z7B00os1YN1I+E8UqZ3VEJiaIc5Mi99DrT/I5VFbxii4HOusDatYYKkjjJJJ
+	 Qr1l64V2pZcr7NRxeJMWrQLPYMgu1SEwsP9xtvSGZ1qMZCti9gHJhv5k/g+pUoOzK3atY
+	 QvMD0AVu8A9dl67EEKtY/MuMsGv5PYklVmY56lMofwxEW75/VkUympEKmWieWC98eIfsa
+	 wbo31zcKqQD0RxsEXYGkupSyEaehqMXTZnjgzrjxhMRryecSu4V3NIt8134R+BSJSTBgR
+	 8cQRUv6vCuuiWI5SM4B2ckOgemNG/4ElHEHrzGSKC8GqTIbUGMw+mDeWz+OlZQ7l84g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797839587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797839588;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1DIm0LEjZUNmgjKzNnkHnJrWv9cuB1QtlvOhbxeMTu0=;
-	b=NpKkwbS2Nr2cEMEeojORSw724zsZL/kIm+KCMF93CILWgmjyFl2MDGmCCi381py7IxZY
-	 Sn40IZsGo+uyoXMvvwjqhAmVq5TOqZHyCfJwYTA2jStixaevfFhTic9EH5TsM40BXORux
-	 s7AyntsG9sLqFtx18tPb555BLzKROqZBIesxpC2mIHl55B/z80Xb95trTtr0mGIhLyjhs
-	 2QUuClEwgAwd2yhZP2KAwrXnxCQ5JtqW0YHYt3ktcKfy0EwhRLoSRejo2BFBnEXKAZbxN
-	 6wlo5f4/y/WzOLWAGjma6//Tq+7aVf1kOsNIq/VauCfI4u7h4cDyGohjvUtQiq79xfQ==
+	bh=OXEZQZ7E/KJ825eeXJZhLSd6ivKXo7Uzrw5cEaepLJM=;
+	b=1zbOihgRCeCChE44mXuv8iX1W0Oq9o2QoV97WLryRmkvoaDJFiJHoaaHq8s1dgJJ4NMg
+	 uEtj3UdR3htJjHwycZ3xnsL7aVIFXT8HtHQnndA1yg3Nk+6eDSFpMtpw28Dgmapfkjg7+
+	 ohZmB4lzmZdK2KenL5av0XIXlvRMAJoGjMmHgNM3UKXvJaEYQE8HygCudPZiJCfgIjhZT
+	 zPUMNVQV+OLdogMvocBEwYg+2r4iu5QAcp8gscaTk6hPJEw9O7kas9MNxwr2WiSvw1nFv
+	 0Aw9jx6gFPLXpyA4H5KreAjdzV1jmMrGLz+vqWtMofuaCa6zN3H2uefm522YhG3yuBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=YzL86chQ;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=c1VAk0zh;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D530660752CA
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:53:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D530660752CA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0F1260752E5
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 07:53:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0F1260752E5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=YzL86chQ
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so1707006f8f.3
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:53:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=c1VAk0zh
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso7000155e9.1
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 23:53:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797839585; x=1798444385; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797839586; x=1798444386; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1DIm0LEjZUNmgjKzNnkHnJrWv9cuB1QtlvOhbxeMTu0=;
-        b=YzL86chQfFxHePFIAyxC0BIBa5Shtq52+HMvVPqO2SAx8NUau/C0JiolmPPINc+zhM
-         X3u4QYtTZF6bv8RqVtH/qSJkfCwe4sNAZIU1uL8QjfifFf5LOAJwlmc5CdbLOSjhCCXE
-         Ik+B7S1mAoq3MAXBouhW4UYa9q/PucnegYL5abVa8ti66r/aZbof2mOokz+kNMpE1dYz
-         BnejAfQm4zY7NZMNoynLLicyJrbPLLRCwpLzatLThC0G6WnvArXk1GVdYKAuLPSJVDO6
-         G2ssgM8J74oB2QgUokZwqVGnjzV5aBlyvCLNdS8tBahd6ZZlhJgl0QveCTFJ/LYu96pa
-         d2FQ==
+        bh=OXEZQZ7E/KJ825eeXJZhLSd6ivKXo7Uzrw5cEaepLJM=;
+        b=c1VAk0zh0LaGNDZSq2TBB5xHfRv58AdgccJUXzeQnYGVPeDrnGM0TaUUOAyCPrxKLa
+         zU6/3bshFa3mQELYYMh9osehEvRo669UhhtrEduJQs7A3NmcCGg7FmotSOY1RpE0ODzS
+         43YBluNCC0Ozdnx7O2lZmHqFaum1yvtUz/BGT3uwsjtE+CSzCHnD0duEu+hNZXghAbED
+         bXGakWcGq3cRlNODiVhjktqdd3raQjAJGRJYDz4sZUK7HoZtxK1Gu1/550R3WnGexT0b
+         WhRoTrWl2j2kQXFlcoTZkdfEIzZ4O1IulwuXRtfcsz2Pm4Lb3yRDwgmoSRB7GOKxcbZE
+         Y8OQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797839585; x=1798444385;
+        d=1e100.net; s=20260707; t=1797839586; x=1798444386;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1DIm0LEjZUNmgjKzNnkHnJrWv9cuB1QtlvOhbxeMTu0=;
-        b=D8jY6VrmDx7eXONZHWuEnof323zQrN2IDnP7mKxvQ3HHbZnKleOzTPmqYBC9MFrwxe
-         j5MSCv3pM6VzAYaKt4t1LsRsysR9PT3r34G9tamoj9gd8ElTqRs4FHtLItdE4i2OVSBw
-         thf1xgqWUAArjrWoWoXtOjqAZJ/lS/hbGdaO02vti3TKqLBS2Kt1nqDryTCQ52V0B0cd
-         4xV/LBcL3kCug/5Zr4aTt51DuKtpTiE2n0muwGVC/MSO25OWIGvyvpvAuCt6g/cPl4hw
-         KTrwg1OmvfIMnlXoVy7kmNXKEvInNMBjzJRXXZ1BrvyBmJ7DluKjiOCZCjCBkr9Tcq7p
-         4JUg==
-X-Forwarded-Encrypted: i=1; AL+hErG+pH/DXsdEUYQ+0maBcOgTzsnHVL1l/GRAqYGgmuJWk58JrWG+6cdDMvPkfo11oQF05SfIHFs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOl5vIr+YKdHuAQoeGm3BC9EBxDlIUnw4iJjXi4w19SK/E6k1E
-	0vtwlvdBozA42FmH05nlnC+N5sDHWJaa/G7Kx8ZppxdxpFvHBW/bbmist4SHzw+Qo/A=
-X-Gm-Gg: AZFdTZeU6G3TsqMr6JeKQBAKuug/6C7tekMywJd0hjClFU/w7G1aommaTh/MRooqGP9
-	JOXnfnALusXXdtENjnOvVhilvmsJJ1DnCqCbf30GtJgJcaATi2TUtOHlRdqChHSfWxvkZ08aeGt
-	S6l876vvuDrAsGLR3BE0hEChXtgWJjxci4v/06DDKp9pO7vnRKsKoMd3D6z95oxGZenIaOh0qNi
-	Od+HlCbYB34J7JFutNdazO4YrwHZGIWHn9fdKr3pIPrB9OA4G44w5NxGSsASDsWGam9WvTaRnNH
-	g/vPV6xGJ5B+Rru7l5wz45X5aThyrcwkdKbUf/6mB6/33Am+4lrkZ5jW2L0KNiCxbAFBamDB6iV
-	fSROxGXzJdIyK9GGq4s03mybbi3UwdrTLOKIEA9j/wRO1NLcD9IZn15HyjYUcFV0LR9u0cTOAcf
-	lHRWXsAL++VTxbBaTKVUZKtV/+DP/HZRvWXIFN5wzvqEn1Yf0bmip5Ru/qLtvseWM1GORehqwnB
-	ePghux9tjiHnqJiJd8WSrjxpa6AWXT/0Bna0/JHanMiX/MmS5U3P3Oyn0DCyOjLhJ7JLjIVKX0f
-	lhzWk2NhPmmlMByFvT7HVIm5Kjn9nmL0Imn1yD6xmT0biAP8g9NDDxAAxIeIIBjSgjOAzHkUfrW
-	ebOcUPzAgyD+r7W0+iifoTnaJXOEW3ZNhm1BLmxTc/CjjsVtmig==
-X-Received: by 2002:a05:6000:144b:b0:4ed:781b:658a with SMTP id ffacd0b85a97d-4eee2670928mr9548917f8f.17.1797839585369;
-        Sun, 20 Dec 2026 23:53:05 -0800 (PST)
+        bh=OXEZQZ7E/KJ825eeXJZhLSd6ivKXo7Uzrw5cEaepLJM=;
+        b=Vz0TSD1ZgPd8Hp4VwXlu5XJ61jZYgICxHyWS979K76sHnYQuXVu6obZaA6sS09xITB
+         HIZequesHwHnKxO44IjGWuye7qZz0G+o3VlPczRqbUvremzAvac5BubNM2z/5btBN6Oe
+         R1R4CzSabAFsTcJGQ2gICzrEVD05WgZIXbX1zNfwEJQUX28Mn9piBeaxqDcQ29LksjPa
+         c9OdXXmUubwm9iui/HEjf2Rl4sC96vM2jxid8qI+S1B832b0WJsDRfaFtYc0VBuSxWsW
+         JDfJfqGB2au3DAL0LqAftBd3sdza6tkWXl27nh3+isYFYOnK5+FxJshTb3XkwtmY8FGp
+         1yZg==
+X-Forwarded-Encrypted: i=1; AL+hErE3Us1v3x6qIC5DuzVrDlgYQahXI1lIdGLiSgy+fSlGQOlN69Ggq27RaNTQJOdsMjYIcYAsn8o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuN8HjPpRM2DPbYQYYQt5JZApIN6u/XYuguKYZIyffmaNcoZAT
+	tnOqfu+kLoDlkhnfV5wAM/xBClbb/XJ6c3AxVVMr2q15xfL4wpuyd7gHC/HC1UNYHR4=
+X-Gm-Gg: AZFdTZfDgB2Mw4a+upNIlKI/GXXJ1ZtkoWxd5TJQZhFfwtxSJjy0ZW4N/MO4zAJvNqF
+	0iD7BScMYbW13hD5Unr6i3io9UUZW3rTLhGwj6ijDeOPRrT7eC/lEBPWEu+c9sYNwlhQlVkjiqD
+	EFYSQ4kKjVzANOBwjT/whiVTyZznumyiKNlAbS4gXm6FXdZSIjPFL2G6UsUsLQCvaGZyuRAYMvF
+	Tzgm9SRLTrBtJplery0AdT/Lg4Ic91hw1UIg53Wh5s4Jdu7HvcSFy87FcZbQCI51kHx8lC6x8qL
+	xjIJu2NdSmec7xO2hPPfj5d9WGx3+RJDXtOPv5smYXE5y1mthfTmloQ4wZs62VHWuHu88vFRD9e
+	hGRZH2UfmOfjEkISHHXY34Jn5ycksseCPqLH4U/slPdbrfJcRjmA7pftKIRJas+WzYKtTIB47u4
+	IVXAd4hEjicLQDUf27AdUdoaozZLbmv6kEQx414L32FGPslwfcdUa/K2JuAFT70Tuca4IJnpwBv
+	zhTqT5bn4gbV1TdQNezBLLkxsyVEE9nN32ePok0QvxNE5hK58lylNPOS7168jTrMwRxULf4tZ4A
+	QnKR9eyVoS4WCVjHrC661baCy55/M2tNShlBRIEbc+zcBUrULPyXe8lCwQL6KYyTRikAbDQK4Be
+	IK/s8rDvombgPcci4XEiE+KsiLm/V/NU/Xuzb2/vKyF/DnneKag==
+X-Received: by 2002:a05:600c:c16a:b0:4bd:b6f7:7adb with SMTP id 5b1f17b1804b1-4bdb6f77d0bmr77908365e9.26.1797839586114;
+        Sun, 20 Dec 2026 23:53:06 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.53.04
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4335439f8f.6.2026.12.20.23.53.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sun, 20 Dec 2026 23:53:05 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
@@ -87,9 +87,9 @@ To: idryomov@gmail.com,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 56/64] ceph: release the global snap realm pin only once
-Date: Mon, 21 Dec 2026 08:52:01 +0100
-Message-ID: <20261221075220.308494-57-max.kellermann@ionos.com>
+Subject: [PATCH v6 57/64] ceph: don't free snapid maps that are still in use
+Date: Mon, 21 Dec 2026 08:52:02 +0100
+Message-ID: <20261221075220.308494-58-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221075220.308494-1-max.kellermann@ionos.com>
 References: <20261221075220.308494-1-max.kellermann@ionos.com>
@@ -104,70 +104,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The global snap realm is created with an extra reference that pins it
-until unmount; ceph_cleanup_global_and_empty_realms() drops it.  But
-ceph_mdsc_close_sessions(), which calls it, also runs whenever the
-client is fenced, and again at unmount.  Each run drops another
-reference, freeing the realm while inodes and child realms still point
-to it.
+Since commit a68e564adcaa ("ceph: blocklist the kclient when receiving
+corrupted snap trace"), a corrupt snap trace makes the client call
+ceph_mdsc_close_sessions() while it is still mounted.  That calls
+ceph_cleanup_snapid_map(), which frees every snapid map, including the
+ones that inodes of snapshots still point to.  Evicting such an inode
+later puts the freed map:
 
-Remember whether the pin is held, under snap_rwsem.
+ WARNING: fs/ceph/snap.c:... at ceph_cleanup_snapid_map+0x40e/0x660 [ceph]
+ ceph: [...]: snapid map 2 -> 40 still in use
+ BUG: KASAN: slab-use-after-free in atomic_dec_and_lock+0x1b/0xa0
+  ceph_put_snapid_map+0x36/0x2d0 [ceph]
+  ceph_evict_inode+0x59c/0x9a0 [ceph]
+
+Remove all maps from the tree, but free only those whose reference
+count has reached zero.  Leave referenced maps and their anonymous
+bdev IDs to the final ceph_put_snapid_map(), which already frees a map
+that is no longer in the tree, and now releases its bdev ID, too.
 
 Fixes: a68e564adcaa ("ceph: blocklist the kclient when receiving corrupted snap trace")
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- fs/ceph/mds_client.h |  2 ++
- fs/ceph/snap.c       | 14 ++++++++++----
- 2 files changed, 12 insertions(+), 4 deletions(-)
+ fs/ceph/snap.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
-index 7f4f759a9ddc..af4690a197f1 100644
---- a/fs/ceph/mds_client.h
-+++ b/fs/ceph/mds_client.h
-@@ -542,6 +542,8 @@ struct ceph_mds_client {
- 	struct rb_root          snap_realms;
- 	struct list_head        snap_empty;
- 	int			num_snap_realms;
-+	/* the global snap realm holds its extra reference, under snap_rwsem */
-+	bool			global_realm_pinned;
- 	spinlock_t              snap_empty_lock;  /* protect snap_empty */
- 
- 	u64                    last_tid;      /* most recent mds request */
 diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index 5e406da276d3..36dd47ab6feb 100644
+index 36dd47ab6feb..138455a5e7be 100644
 --- a/fs/ceph/snap.c
 +++ b/fs/ceph/snap.c
-@@ -123,10 +123,12 @@ static struct ceph_snap_realm *ceph_create_snap_realm(
- 		return ERR_PTR(-ENOMEM);
+@@ -1316,6 +1316,7 @@ void ceph_put_snapid_map(struct ceph_mds_client* mdsc,
+ 			/* already cleaned up by
+ 			 * ceph_cleanup_snapid_map() */
+ 			spin_unlock(&mdsc->snapid_map_lock);
++			free_anon_bdev(sm->dev);
+ 			kfree(sm);
+ 		}
+ 	}
+@@ -1353,7 +1354,6 @@ void ceph_trim_snapid_map(struct ceph_mds_client *mdsc)
  
- 	/* Do not release the global dummy snaprealm until unmouting */
--	if (ino == CEPH_INO_GLOBAL_SNAPREALM)
-+	if (ino == CEPH_INO_GLOBAL_SNAPREALM) {
- 		atomic_set(&realm->nref, 2);
--	else
-+		mdsc->global_realm_pinned = true;
-+	} else {
- 		atomic_set(&realm->nref, 1);
-+	}
- 	realm->ino = ino;
- 	INIT_LIST_HEAD(&realm->children);
- 	INIT_LIST_HEAD(&realm->child_item);
-@@ -273,9 +275,13 @@ void ceph_cleanup_global_and_empty_realms(struct ceph_mds_client *mdsc)
- 	struct ceph_snap_realm *global_realm;
+ void ceph_cleanup_snapid_map(struct ceph_mds_client *mdsc)
+ {
+-	struct ceph_client *cl = mdsc->fsc->client;
+ 	struct ceph_snapid_map *sm;
+ 	struct rb_node *p;
+ 	LIST_HEAD(to_free);
+@@ -1363,7 +1363,9 @@ void ceph_cleanup_snapid_map(struct ceph_mds_client *mdsc)
+ 		sm = rb_entry(p, struct ceph_snapid_map, node);
+ 		rb_erase(p, &mdsc->snapid_map_tree);
+ 		RB_CLEAR_NODE(p);
+-		list_move(&sm->lru, &to_free);
++		/* the last ceph_put_snapid_map() frees it */
++		if (!atomic_read(&sm->ref))
++			list_move(&sm->lru, &to_free);
+ 	}
+ 	spin_unlock(&mdsc->snapid_map_lock);
  
- 	down_write(&mdsc->snap_rwsem);
--	global_realm = __lookup_snap_realm(mdsc, CEPH_INO_GLOBAL_SNAPREALM);
--	if (global_realm)
-+	/* ceph_mdsc_close_sessions() may run more than once */
-+	if (mdsc->global_realm_pinned) {
-+		mdsc->global_realm_pinned = false;
-+		global_realm = __lookup_snap_realm(mdsc,
-+						   CEPH_INO_GLOBAL_SNAPREALM);
- 		ceph_put_snap_realm(mdsc, global_realm);
-+	}
- 	__cleanup_empty_realms(mdsc);
- 	up_write(&mdsc->snap_rwsem);
+@@ -1371,10 +1373,6 @@ void ceph_cleanup_snapid_map(struct ceph_mds_client *mdsc)
+ 		sm = list_first_entry(&to_free, struct ceph_snapid_map, lru);
+ 		list_del(&sm->lru);
+ 		free_anon_bdev(sm->dev);
+-		if (WARN_ON_ONCE(atomic_read(&sm->ref))) {
+-			pr_err_client(cl, "snapid map %llx -> %x still in use\n",
+-				      sm->snap, sm->dev);
+-		}
+ 		kfree(sm);
+ 	}
  }
 -- 
 2.53.0
