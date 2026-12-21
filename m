@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873603;
-	b=xt6Rm8JDbOn/n6vJxiENRL7/StpMy4XMra9VhSVdojYfOFkSX18nJrCLDgd/+aAEfH5H
-	 p36cOv6sjFq4u/ZUuzbrVFJAKq0WCxY8+tnc9BBFN79tYVPbkZKgC0/mXBctSyo+Q6rCo
-	 k41F6xV2jnNY8I0Q7X94Fq5wNOLBcrRdtdawxBMJyYaX1bfvSrOb89sUY7iy2H2tJbSzx
-	 4lJGl/vZ/AhlhQbQkUCZFbuB1bs+Z0O5CRKa+udTqEK8tOQdyNjwSKbnok5MqlR4HrsS1
-	 VnvRny9nnJH3yKKApibEA7rG/fluxEoaXhMtYnl8AJzaOV0m+sDmJEgSmlzFUi/+08Q==
+	t=1797873599;
+	b=Cg8pUdTY7//wtWd6PlW5dJ8SCx0cmLiPChjabT48qmrErGOlFVBE3GYejL5oEzgrAU+T
+	 0JsJFthj2FUIU9+e0NnmWLFVbGdnemTiDbtwCWAS6jeqyCpsGt0O3e2UbyipgkxclK5Gh
+	 PDlkfnsk6qGXnofJxnY0lnI8DwB26xfCfJAcRPnfhlLW0NmFh4KpAOR//pfvajQ5zASAC
+	 hiFbWLRblemWSJPGe4I1Tk1kUnNfRB9ktfmvh5P9tCyL+MmLx2+dt478wXkA5jg5zyz5H
+	 q2TULmjLM0xXMu8pVtD7ECAFT7WQqcsmYo3UDn40ylUPWzZy61TGD0oQ1HkWV2VAf2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873599;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gv/oJYQXDFATA241BUiXVrZoswUED1xEb8bsjgAuc/g=;
-	b=m++pWWJe5nigrSF2iC1dts2JwPffJtw0mKXgwQGc1CS2wSKPaMA3dm00F72EpFgEiJ4Y
-	 HNPM8f0AwoqgquafM9evnuWkJccvKSsC0XE7AsfOYShMCPJDuWgp4ABrRaaCXMN3coBWH
-	 ztobOiYt1MNUHRtck0quOn7Ve5Vx7L7+15rDhQ8f4sblFm88x0JF5ja9z9BdEOsbELyFA
-	 qaJC4E089ojRrMQhdGAMIcUtNqWTsRWHBoEBJNOMFSm+wK5DYaOuzfyF8+0RYiU/Q+X0w
-	 8MkZxweP7nU7oOojoZXXfdeTnTvoJno4XCEp9mLv01V3KROmC+wYDvyUPhV/m7D17IA==
+	bh=vBSFym0PViy7QDZCJDZllptYgpMf6u9lVGkTJKobJjc=;
+	b=E9bwE1GVdl4aDNX32QN+WmVbXLEgUl9jMk3+xhVL150o5x6X7LpOlf0ZzrXOVfb5WbeQ
+	 6yhskXcO5JhKooQllqCyalnh1gJ2tWJ1t6d9DkA7sk5XgYxMufX5FyDNPhFW0fONwU1H0
+	 F11tG/mwqtlPFQddAL/tXpks+/0Fs4t1aN2X5YqfZrYkRhiig4KD6KvZazV8kuYWAw5e+
+	 QJtprzmOvywM0+VLm3GowyMMh+lNwSfFj1BUTq0Vbp0DcmI+w4m3BKHaCWQIQau8FXUyD
+	 6JDP6+e1j3h3R/OW/xiQTHXSedSiv9zpHdBQmnxRMLy4UjBiAUJGtZzN1cTSSrqhOgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbUAVYiT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xds2S0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F64C6079600;
-	Mon, 21 Dec 2026 17:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8927160A5BCD;
+	Mon, 21 Dec 2026 17:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EbUAVYiT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F501F000E8;
-	Mon, 21 Dec 2026 17:20:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xds2S0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DAF1F000E7;
+	Mon, 21 Dec 2026 17:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873602;
-	bh=gv/oJYQXDFATA241BUiXVrZoswUED1xEb8bsjgAuc/g=;
+	s=k20260515; t=1797873599;
+	bh=vBSFym0PViy7QDZCJDZllptYgpMf6u9lVGkTJKobJjc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EbUAVYiTRBU/pjpH/IIDa84a/DdbC41nVgu8lRFq4O9ewG5LeCuENSXBlehFhofas
-	 1APDB3iTg71fDuHOzl05Mmq2kGqwx7NnrFCGyIxk1WHmtxY4jsBSXTmzxzT/JOFfFo
-	 P+Q6THVCNX3d19I68yC1cmEsgHWk3VDw5+UifPiQvs4FoIAh+ffXSOe3u4DAz2+yxn
-	 0SU8bWPfUM9TlQ1e5ArM4Z8E36BNhHYbBEeMq1oMmd6iySmd9JXzJscyjZmx6LboRW
-	 ttePFLpZGfnEVTYy4xmSPa0ukQ0vJifXfGMEeXg5/8WWblEF8HHmD1fcieYMw/thaR
-	 qNeBZATIWob2Q==
+	b=T0Xds2S01SUyTmt4ZHm9vqFKJThLfNPvFpmUB0kBL1vfS6FiemeWX0FUShcp+JIto
+	 yEZGrSsglQS4Jszg7306QPk1k6dwDsJoPdSxj9KW0xV22Nevq4oEOUiS2oK2Zhry9Z
+	 BaK1nuubA1Qmje2TpCC1ZwN9iGUzskEllMwTu3rYbaCFooaJtynUWd7WNP2rpI+giW
+	 lRlS9MpxzzIBaQz/aPm/SkcY/yVfdDNhocbIoExxXYV9YhwzSkvrzCRI0xjVMOyg7j
+	 kYmZ/BWTNi5NGYWBvxwpReN3PMNsBM8MgvC1dfQZ5eOsrcI7ZzziTCkzKcyHy1nXcH
+	 BPjpzUXzWmvPA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michal Pecio <michal.pecio@gmail.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Thomas Zimmermann <tzimmermann@suse.de>,
+	Yongbang Shi <shiyongbang@huawei.com>,
 	Sasha Levin <sashal@kernel.org>,
-	mathias.nyman@intel.com,
-	linux-usb@vger.kernel.org,
+	xinliang.liu@linaro.org,
+	tiantao6@hisilicon.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] usb: xhci: Guarantee URB giveback on Ring Underrun/Overrun
-Date: Mon, 21 Dec 2026 11:52:14 -0500
-Message-ID: <20261221171316.1184659-219-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/hibmc: Set up vblank event to be send on the next vblank
+Date: Mon, 21 Dec 2026 11:52:12 -0500
+Message-ID: <20261221171316.1184659-217-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,311 +73,355 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michal Pecio <michal.pecio@gmail.com>
+From: Thomas Zimmermann <tzimmermann@suse.de>
 
-[ Upstream commit 535faefca4029de000a4f76b7025e683e918f413 ]
+[ Upstream commit 225635a3f482aa45841eff9e6128a747e98933d7 ]
 
-In this case we know that the xHC has released ownership of all missed
-TDs, we only don't know which were missed and which were queued later.
+Do not send the vblank event when the page flip completes, but when
+the vblank interrupt fires. Sending the vblank event at the wrong time
+can break synchronization of the display update with the vblank period.
 
-URBs are queued atomically, so we can safely give back all TDs of the
-currently executing URB. Unlike the previous policy, this does actually
-ensure that the class driver will learn about the error and won't see
-all of its URBs still in progress when all TDs are missed on xHCI 1.0.
+Use the vblank helper drm_crtc_vblank_atomic_flush(), which sets up
+the vblank event accordingly. In case of an error, it still sends out
+the vblank event immediately; thus not starving consumers.
 
-Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261009151624.618967-7-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
+Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>
+Link: https://patch.msgid.link/20260827082915.61176-3-tzimmermann@suse.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: "usb: xhci: Guarantee URB giveback on Ring
-Underrun/Overrun" for the 7.3.6 tree
+**Backport `225635a3f482` to the checked-out v7.3.6 tree.** HiBMC
+currently sends a flip-completion event during atomic flush, so a
+display client can receive the previous vblank’s sequence and timestamp
+before the next refresh occurs. The patch arms the event for the next
+vblank and preserves immediate delivery if DRM cannot acquire a vblank
+reference. It applies cleanly, the patched driver builds, and the author
+reports testing the series on an RH1288 v3. [Local flush
+callback](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:423) · [Series cover
+letter and hardware test](https://www.mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg630840.html)
 
-**Short answer:** backport it. The fix is small, applies cleanly here,
-and closes a hole where an isochronous stream (audio, webcam) on an xHCI
-1.0 host can stall for good. One counterpoint: the xHCI maintainer
-called the series "non-urgent" and sent it to usb-next without a stable
-tag. I did not build it.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `drm/hibmc`. The action is “Set up” a pending
+event for delivery on the next vblank. |
+| 1.2 Tags | `Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>`
+and `Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>`. The third and
+final trailer is the `Link` to the [original submission](https://patch.m
+sgid.link/20260827082915.61176-3-tzimmermann@suse.de). |
+| 1.3 Body | The author identifies lost synchronization between display
+updates and the vblank period. The cause is immediate event delivery on
+the commit path. The proposed helper defers delivery when vblank is
+available. The message gives no affected version, crash trace, or
+reproducer. |
+| 1.4 Hidden fix | This is an explicit timing fix. Although the diff
+removes a private callback, it changes when userspace receives a
+completion event. [Upstream commit](https://kernel.googlesource.com/pub/
+scm/linux/kernel/git/next/linux-
+next/+/225635a3f482aa45841eff9e6128a747e98933d7) |
 
-**1.1 Subject.** Record: subsystem `usb: xhci:`; verb "Guarantee", which
-signals a fix. The claimed intent is to always give back the URB on Ring
-Underrun/Overrun ("xrun").
+### Phase 2 — Diff
 
-**1.2 Tags.** Record:
-- `Signed-off-by`: Michal Pecio (author), Mathias Nyman (xHCI
-  maintainer), Greg Kroah-Hartman.
-- `Link`: 20261009151624.618967-7-mathias.nyman@linux.intel.com.
-- There are no Reported-by, Tested-by, Fixes or Cc: stable tags.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c`, with **2 additions and
+14 deletions**. It removes `hibmc_crtc_atomic_flush()` and changes one
+entry in `hibmc_crtc_helper_funcs`. |
+| 2.2 Three hunks | The first includes the helper declaration. The
+second removes the private callback that sent and cleared the pending
+event under `event_lock`. The third registers
+`drm_crtc_vblank_atomic_flush()` in the same callback slot. This changes
+the normal display commit path. |
+| 2.3 Mechanism | The old callback immediately reports the most recently
+processed vblank. The replacement takes the event from the new CRTC
+state under `event_lock`. If `drm_crtc_vblank_get()` succeeds, it queues
+the event for the current count plus one. If it fails, it sends the
+event immediately. [Local helper](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank_helper.c:51) · [DRM arm and send
+implementations](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank.c:1085) |
+| 2.4 Quality and risk | The change is limited to event delivery and
+uses existing DRM locking and reference handling. There is one timing
+qualification. A vblank between the plane update and event arming can
+make the notification one refresh late. DRM documents this limitation. I
+did not verify that it occurred on HiBMC. [CRTC event
+contract](/home/sasha/linux-cve/include/drm/drm_crtc.h:387) |
 
-**1.3 Body.** Record: when skipping is deferred, the host is xHCI 1.0,
-whose Missed Service Error events can have a zero TRB pointer. The xHC
-has released every missed TD, but the driver can't tell which TDs were
-missed and which were queued after the xrun. The old policy gave back
-one TD per xrun. Because URBs are queued atomically, all TDs of the
-first pending URB can safely be given back. Without that, the class
-driver "will see all of its URBs still in progress when all TDs are
-missed on xHCI 1.0". The symptom is an isoc stream that stops for good.
+### Phase 3 — Git history
 
-**1.4 Hidden fix?** Record: yes. The cover letter of the original series
-says: "The first two patches fix bugs, because I found another obscure
-one." This is patch 2.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `da52605eea8f` introduced both the immediate send and its
+callback registration. `1d98b9161172` added the hardware vblank
+interrupt handler. Both were present by v4.10-rc1. The immediate-send
+code is still in v7.3.6. |
+| 3.2 Fixes target | The commit has no `Fixes` trailer. Blame and
+inspection of the original display-engine commit independently establish
+the origin. |
+| 3.3 File history | Recent local changes include the shadow-plane
+conversion `60b5fa6edfef` and atomic-state type rename `5164f7e7ff8e`.
+Neither changed immediate delivery. The candidate was posted as patch 2
+of 2. |
+| 3.4 Author | Thomas Zimmermann is listed as a DRM-misc maintainer and
+has prior HiBMC changes covering plane validation, framebuffer pitch,
+and memory management. Reviewer Yongbang Shi is a named HiBMC
+maintainer. [DRM-misc entry](/home/sasha/linux-cve/MAINTAINERS:8664) ·
+[HiBMC entry](/home/sasha/linux-cve/MAINTAINERS:8810) |
+| 3.5 Prerequisites | `d54dbb5963bd`, which introduced the shared
+helper, is an ancestor of local `HEAD`. Patch 1, `6ddd3164f656`, changes
+the return value for **unhandled** interrupts. The local handler already
+acknowledges a real vblank and calls `drm_handle_vblank(dev, 0)`. Patch
+2 therefore works independently. [Local IRQ handler](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:40) |
 
-## Phase 2: Diff
+### Phase 4 — Mailing list and external research
 
-**2.1 Scope.** Record: one file, `drivers/usb/host/xhci-ring.c`,
-+19/−13. Only `handle_tx_event()` changes, inside the isoc TD-skip
-branch. It is a single-function surgical fix.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the patch by exact
+patch ID. Its revision search found v1 only. The six-message thread
+contains Shi’s review and Zimmermann’s reply, with no objection,
+requested revision, or stable nomination. [Submission](https://patch.msg
+id.link/20260827082915.61176-3-tzimmermann@suse.de) · [Review
+exchange](https://mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg634631.html) |
+| 4.2 Recipients | `b4 dig -w` identified HiBMC maintainers Yongbang Shi
+and Tian Tao, reviewer Xinwei Kong, DRM maintainers, and `dri-devel`.
+Shi supplied the recorded review. |
+| 4.3 Report and testing | The commit link identifies the patch
+submission. I found no separate user report or affected-user count. The
+author explicitly reports testing the series on an **RH1288 v3**. Test
+procedure and timing measurements were not supplied. [Cover
+letter](https://www.mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg630840.html) |
+| 4.4 Series | The cover letter assigns distinct purposes to the two
+patches. Patch 1 corrects IRQ return values. Patch 2 connects event
+delivery to the hardware vblank path. The diffs confirm that separation.
+[Series description](https://www.mail-archive.com/dri-
+devel%40lists.freedesktop.org/msg630840.html) |
+| 4.5 Stable discussion | Direct lore archive queries returned HTTP 403.
+The stable-list mirror returned “No results found” for HiBMC with vblank
+or page-flip subject terms. A broader HiBMC query on the same mirror
+returned results. No stable-specific rationale surfaced in those
+searches. [Stable archive query](https://lore-kernel.gnuweeb.org/stable/
+?q=s%3Ahibmc+AND+%28s%3Avblank+OR+s%3A%22page+flip%22%29) |
 
-**2.2 Before and after.**
-- **Before:** in the skip branch, the code dequeued the first TD. If the
-  list was not empty and this was an xrun event, it returned. So exactly
-  one TD was skipped per xrun.
-- **After:** on an xrun, the first TD's URB is recorded in `missed_urb`.
-  TDs keep being dequeued while they belong to that URB, and the code
-  returns at the first TD of a different URB.
-- **Unchanged:** non-xrun skip paths still dequeue and continue, and
-  still clear `skip` when the list empties.
+### Phase 5 — Code semantics and reachability
 
-**2.3 Bug mechanism.** Record: a logic/liveness bug.
-- `xhci_td_cleanup()` gives back the URB only when `num_tds_done ==
-  num_tds` (checked at `xhci-ring.c:908`).
-- An isoc URB with N packets therefore needs N xrun events before it
-  completes.
-- An xrun means the ring is empty. When all of the driver's URBs were
-  missed, it never resubmits, so no new doorbell rings and no further
-  xrun comes.
-- The URBs then stay "in flight" forever.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The only removed function is
+`hibmc_crtc_atomic_flush()`. Its replacement is the existing
+`drm_crtc_vblank_atomic_flush()`. |
+| 5.2 Callers | `hibmc_de_init()` registers the CRTC callbacks. On the
+HiBMC commit path, `drm_atomic_helper_commit_planes()` updates the plane
+and then invokes `funcs->atomic_flush(crtc, state)`. Flush runs in
+commit context, including worker context for a nonblocking commit.
+[Callback registration](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:545) · [Flush
+invocation](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_atomic_helper.c:3064) |
+| 5.3 Callees | The shared callback gets a vblank reference and arms or
+immediately sends the event. On a real vblank, `hibmc_interrupt()` calls
+`drm_handle_vblank()`. DRM dispatches due events for the matching CRTC
+and drops their references. [Event dispatch](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank.c:1882) |
+| 5.4 Reachability | A page-flip ioctl with `DRM_MODE_PAGE_FLIP_EVENT`
+creates a `DRM_EVENT_FLIP_COMPLETE`. HiBMC’s
+`drm_atomic_helper_page_flip()` puts that event into the CRTC state and
+submits a nonblocking commit. The atomic modesetting ioctl can also
+attach an event and reach the same flush. Both ioctls require DRM
+modesetting authority. [Page-flip ioctl](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_plane.c:1516) · [Atomic event
+setup](/home/sasha/linux-cve/drivers/gpu/drm/drm_atomic_uapi.c:1439) ·
+[Ioctl permissions](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_ioctl.c:706) |
+| 5.5 Similar code | Bochs, Cirrus-QEMU, Hyper-V and VeriSilicon use the
+same flush helper in this tree. The neighboring HiSilicon Kirin driver
+implements the same get/arm/send decision explicitly. [Kirin event
+handling](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/kirin/kirin_drm_ade.c:518) |
 
-**2.4 Quality.** Record: the safety argument holds.
-- `giveback_first_trb()` publishes a whole URB at once.
-- The first TD is still always dequeued (`missed_urb` starts as NULL),
-  so the new code does a superset of what the old code did.
-- xHCI uses `HCD_BH` (`xhci.c:5610`), so completions run deferred and
-  the same URB can't be resubmitted inside this loop.
-- Regression risk is low and limited to xHCI 1.0 isoc xrun-with-skip
-  events.
+### Phase 6 — Local applicability
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6** at
+`1a0388846138`. The Makefile agrees. The local callback still sends the
+event immediately at line 431. [Affected line](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:431) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check` passed
+against both the working tree and index. The only difference between the
+local file and the upstream parent is an unrelated CRTC state-creation
+callback. With the patch applied to a temporary copy, Kbuild compiled
+the changed object and linked the full `hibmc-drm.o` driver object
+against the prepared v7.3.6 tree. |
+| 6.3 Equivalent fixes | Inspection of the registered callback and path-
+limited vblank/page-flip history found no equivalent fix. The helper is
+declared, exported, and built through `DRM_KMS_HELPER`, which HiBMC
+selects. [Helper export](/home/sasha/linux-
+cve/drivers/gpu/drm/drm_vblank_helper.c:72) · [HiBMC
+Kconfig](/home/sasha/linux-
+cve/drivers/gpu/drm/hisilicon/hibmc/Kconfig:2) |
 
-**3.1 Blame.** Record: the one-TD policy comes from fe1ccba52a8d9 "usb:
-xhci: Skip only one TD on Ring Underrun/Overrun" (v6.15 merge window).
-It is present here. Its own message assumes "one more TD is queued
-before any subsequent doorbell ring", which is not true when every URB
-was missed.
+### Phase 7 — Subsystem context
 
-**3.2 Fixes tag.** Record: none. The behaviour being fixed is from
-fe1ccba52a8d9, which is in this tree.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
+change is confined to the HiSilicon HiBMC PCI display driver. It affects
+a userspace-visible KMS event on that hardware. |
+| 7.2 Activity | The last 20 local HiBMC commits include work on plane
+handling, display detection, DisplayPort, and IRQ setup. The specific
+immediate-send statement nevertheless dates to the original display-
+engine implementation. |
 
-**3.3 File history.** Record:
-- In mainline it is one of a 5-patch series:
-  - patch 1: 3d9eeb336131b "Handle bogus TRB pointers in Missed Service
-    Error events"
-  - patch 2: this commit
-  - patches 3–5: 6814c2152d5dd, f7845f604ea11, 0c6d9901ea97b (refactors)
-- Patch 1 is already in this tree. Patches 3–5 build on this one, not
-  the other way round.
-- It is standalone.
+### Phase 8 — Impact and risk
 
-**3.4 Author.** Record: Michal Pecio is the main recent contributor to
-the xHCI isoc/TD-skip logic, and also wrote fe1ccba52a8d9. The patch
-went through the maintainer, Mathias Nyman.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of the HiBMC display controller with
+`CONFIG_DRM_HISI_HIBMC` enabled and an active KMS client consuming flip
+events. |
+| 8.2 Trigger | An ordinary event-bearing display commit suffices. If
+flush runs between refreshes, the old callback can notify the client
+before the next vblank. Such requests are available to the DRM master or
+an appropriately authorized lessee. The ioctls have no separate root-
+only flag. Actual incidence was not measured. |
+| 8.3 Severity | **MEDIUM.** A client using the completion event to
+synchronize display updates can receive the wrong refresh sequence and
+timestamp. That is a functional error in what the event communicates.
+The evidence establishes no crash, corruption, or security impact.
+[Page-flip contract](/home/sasha/linux-
+cve/include/uapi/drm/drm_mode.h:1131) |
+| 8.4 Trade-off | **Meaningful benefit for affected clients, low
+backport risk.** The patch removes premature notification on the working
+vblank path, retains error-path delivery, and builds without adaptation.
+The remaining timing limitation is the possible one-refresh delay
+documented in phase 2. |
 
-**3.5 Dependencies.** Record: it uses only `xhci_dequeue_td`,
-`ring_xrun_event` and `td->urb`, all of which exist here. `git apply
---check` succeeds (both hunks, offset −11).
+### Phase 9 — Stable decision
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** a verified userspace-visible timing
+error, an existing local helper and IRQ path, hardware testing of the
+series, HiBMC maintainer review, clean application, and a successful
+driver-object build. **Against or unresolved:** impact is hardware-
+specific, exact frame-latch timing was not measured, and I did not run
+the patched local kernel on HiBMC hardware. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** Code
+inspection, upstream hardware test, and local build. **2. Real user-
+facing bug — PASS.** The old path can report a previous refresh as flip
+completion. **3. Important issue — PASS.** Reliable flip notification is
+part of the KMS interface, with medium functional severity. **4. Small
+and contained — PASS.** One file, +2/−14. **5. No new feature or API —
+PASS.** Existing callback and helper. **6. Applies locally — PASS.**
+Clean application and compilation on v7.3.6. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 Exceptions | None needed. This qualifies as a driver correctness
+fix. |
+| 9.4 Decision | Backport this commit on its own to v7.3.6. The
+companion IRQ diagnostic change and the upstream CRTC state-creation
+conversion are unnecessary for this fix. |
 
-**4.1 Thread.** Record: `b4 dig -a` found the original "[PATCH 2/5]" in
-"xhci: Sort out the TD skipping business" (2026-08-04), then v2 "[PATCH
-v2 06/11] xhci features and fixes for usb-next" (2026-10-09). The patch
-is unchanged between the two.
+### Verification
 
-Review history:
-- Mathias took patch 1 to 7.3 as a fix and called patch 4 "much needed
-  refactoring".
-- The patch 5 discussion did not touch this patch.
-- Sashiko AI review: "found no issues".
-- There were no NAKs.
-
-**4.2 Reviewers.** Record: the maintainer applied it. Mathias's v2 cover
-letter says "xhci improvements and non-urgent fixes for usb-next". Two
-other patches in the same pull carry Cc: stable; this one does not.
-
-**4.3 Bug report.** Record: none for this patch. Michal found it
-himself. The reporter in the thread (Bart Nagel) tested patch 1, not
-this one.
-
-**4.4 Series.** Record: patch 1 is already here. Patches 3–5 are not
-needed.
-
-**4.5 Stable list.** Record: a lore search found no stable discussion.
-There are no follow-up fixes (`--grep=535faefca402` found nothing).
-
-## Phase 5: Semantics
-
-**5.1–5.3 Functions and calls.** Record: only `handle_tx_event()`,
-called from the transfer-event handler in IRQ context. The relevant
-callees are `xhci_dequeue_td` → `xhci_td_cleanup` →
-`xhci_giveback_urb_in_irq`.
-
-**5.4 Reachability.** Record: any isoc device (USB audio, UVC webcam) on
-an xHCI 1.0 controller whose queued TDs are all missed, for example
-under system latency. It is not something an unprivileged user can
-trigger on purpose.
-
-**5.5 Similar patterns.** Record: none relevant.
-
-## Phase 6: This tree
-
-**6.1 Code present?** Record: the tree is v7.3.6. The "Skipped one TD"
-code at lines 2866–2876 matches the pre-image exactly. The bug has been
-here since v6.15.
-
-**6.2 Backport difficulty.** Record: clean apply.
-
-**6.3 Related fixes present?** Record: 3d9eeb336131b (patch 1) and
-e95ace4abebd5 (the bounce buffer fix from the same pull) are present.
-Nothing else addresses this.
-
-## Phase 7: Subsystem
-
-**7.1 Criticality.** Record: USB host (xHCI), important; it drives the
-USB ports on nearly every x86 machine.
-
-**7.2 Activity.** Record: active, with ongoing TD-skip rework.
-
-## Phase 8: Impact and risk
-
-**8.1 Who is affected.** Record: users of xHCI 1.0 controllers with isoc
-devices.
-
-**8.2 Trigger.** Record: every queued isoc TD is missed, then an xrun
-event arrives with the skip flag still set. That is uncommon but
-realistic under load.
-
-**8.3 Severity.** Record: MEDIUM-HIGH. An audio or video stream stops
-for good, and only closing and reopening the device recovers it.
-
-**8.4 Benefit vs. risk.** Record: medium benefit, low risk. The change
-is small, the path is narrow, and it is a strict superset of the old
-giveback.
-
-## Phase 9: Synthesis
-
-**9.1 Evidence.**
-- **For:** a real liveness bug that the author identifies as a bug fix;
-  small and self-contained; clean apply; the policy it fixes is in this
-  tree; sound safety argument; no follow-up fixes in mainline.
-- **Against:** the maintainer called it "non-urgent" and sent it to
-  -next without a stable tag; no user report; the TD-skip logic has had
-  regressions before.
-
-**9.2 Stable rules.**
-1. Obviously correct and tested: PASS (sound reasoning, author-tested
-   series, in mainline since 7.4-rc1).
-2. Fixes a real bug: PASS.
-3. Important issue: PASS (a device-level hang of isoc streams).
-4. Small and contained: PASS (32 lines, one function).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS.
-
-**9.3 Exception category.** Record: none.
-
-**9.4 Decision.** Record: YES. The fix closes a permanent isoc stall
-that the one-TD policy from v6.15 left open, at low risk.
-
-## Verification
-
-- [Phase 1] Read commit 535faefca4029 in `origin/master` (v7.4-rc5).
-  Tags as listed above.
-- [Phase 2] Read `xhci_td_cleanup`. Giveback happens only when
-  `num_tds_done == num_tds`. Confirmed `HCD_BH` in `xhci.c:5610`.
-- [Phase 3] `git blame`: the one-TD code is from fe1ccba52a8d9 (v6.15),
-  and I read that commit. Confirmed patch 1 (3d9eeb336131b) is in HEAD.
-  `git apply --check` is clean.
-- [Phase 3] Sibling tags: only the bounce-buffer and sideband patches
-  have Cc: stable.
-- [Phase 4] `b4 dig -a` and `lei` fetched the v1 thread (15 messages)
-  and the v2 thread (26 messages). Read the cover letters, Mathias's
-  replies and the Sashiko verdict.
-- [Phase 4] A lore subject search found no stable discussion. Mainline
-  `--grep` for the SHA found no follow-up fixes.
-- [Phase 6] `git describe` reports v7.3.6. The local pre-image matches
-  the diff.
-- UNVERIFIED: no compile test was done. The patch applies to byte-
-  identical context and uses only existing identifiers.
-- UNVERIFIED: no real-world user report of the stall was found. The
-  impact is based on the author's analysis and the code mechanism above.
+| Phase | Actions and results |
+|---|---|
+| 1 | Used a file-limited subject lookup and `git show` to verify the
+commit identity, subject, body, author and all three trailers. The local
+`master` lookup had no match. The `origin/master` lookup found the exact
+commit, and an ancestry check confirmed it there. |
+| 2 | Read all three hunks, checked `--numstat`, and inspected the local
+flush, arm, send and event-dispatch implementations. Checked the
+documented ordering limitation against the local plane-update-before-
+flush call order. |
+| 3 | Blamed the callback, registration, IRQ handler and helper.
+Inspected the original display-engine change and the sibling IRQ diff.
+Used `merge-base --is-ancestor` for the release boundary and helper
+dependency. Examined the last 20 file commits, the author’s path-limited
+history, and the relevant maintainer entries. |
+| 4 | Ran `b4 dig -c 225635a3f482`, then `-a`, `-w` and `-m`. Read the
+six-message mbox and cross-checked the cover letter and review through a
+second archive. Direct web fetches failed, including an HTTP 403 on
+retry. Mirror searches recovered the series and provided a working
+control for the stable-list search. |
+| 5 | Semcode was unavailable. Used source searches and function-body
+inspection to follow both ioctls through commit, plane update, flush,
+interrupt and event release. Checked access controls and sibling-driver
+implementations. |
+| 6 | Verified `HEAD`, the release Makefile, prepared build version,
+local driver contents, helper export, Kconfig and Makefile wiring.
+Compared the local file with the upstream parent, checked application
+against worktree and index, built the patched driver in a temporary
+directory, and verified the changed object references
+`drm_crtc_vblank_atomic_flush`. |
+| 7 | Read the driver’s PCI match table and Kconfig, checked
+`MAINTAINERS`, and inspected 20 path-limited subsystem commits. |
+| 8 | Compared the documented KMS event semantics with the actual
+sequence and timestamp selected by each delivery path. Verified hardware
+IRQ registration and the modesetting access checks. User count, observed
+failure frequency, and exact hardware latch timing remain unverified. |
+| 9 | Checked the six criteria against the local stable rules and the
+preceding results. Local testing covered compilation and relocatable
+driver linkage. Runtime hardware evidence comes from the author’s series
+test. |
 
 **YES**
 
- drivers/usb/host/xhci-ring.c | 32 +++++++++++++++++++-------------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index af2190d671a17..43afaf0eaef9c 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -2689,6 +2689,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
- 	unsigned int slot_id;
- 	int ep_index;
- 	struct xhci_td *td = NULL;
-+	struct urb *missed_urb = NULL;
- 	dma_addr_t ep_trb_dma;
- 	union xhci_trb *ep_trb;
- 	int status = -EINPROGRESS;
-@@ -2909,26 +2910,31 @@ static int handle_tx_event(struct xhci_hcd *xhci,
- 					return 0;
+diff --git a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
+index b4ab53db1c087..72ce696e6d112 100644
+--- a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
++++ b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
+@@ -20,6 +20,7 @@
+ #include <drm/drm_gem_atomic_helper.h>
+ #include <drm/drm_gem_framebuffer_helper.h>
+ #include <drm/drm_vblank.h>
++#include <drm/drm_vblank_helper.h>
  
- 				/*
--				 * TD was missed, skip it. Core already initialized frame->status
--				 * to -EXDEV and frame->actual_length to 0, nothing more to do.
-+				 * If skip flag is still set at xrun, we are on xHCI 1.0 and our TRB
-+				 * pointer is zero again. All missed TDs can be given back, but we
-+				 * don't know which were missed and which were queued after the xrun
-+				 * occurred. We can safely give back the first pending URB.
- 				 */
--				xhci_dequeue_td(xhci, td, ep_ring, 0);
-+				if (ring_xrun_event) {
-+					if (!missed_urb)
-+						missed_urb = td->urb;
+ #include "hibmc_drm_drv.h"
+ #include "hibmc_drm_regs.h"
+@@ -420,19 +421,6 @@ static void hibmc_crtc_atomic_begin(struct drm_crtc *crtc,
+ 	/* We can add more initialization as needed. */
+ }
  
--				if (!list_empty(&ep_ring->td_list)) {
--					if (ring_xrun_event) {
--						/*
--						 * If we are here, we are on xHCI 1.0 host with no
--						 * idea how many TDs were missed or where the xrun
--						 * occurred. New TDs may have been added after the
--						 * xrun, so skip only one TD to be safe.
--						 */
--						xhci_dbg(xhci, "Skipped one TD for slot %u ep %u",
-+					if (td->urb != missed_urb) {
-+						xhci_dbg(xhci, "Skipped one URB for slot %u ep %u",
- 								slot_id, ep_index);
- 						return 0;
- 					}
--					continue;
- 				}
- 
-+				/*
-+				 * TD was missed, skip it. Core already initialized frame->status
-+				 * to -EXDEV and frame->actual_length to 0, nothing more to do.
-+				 */
-+				xhci_dequeue_td(xhci, td, ep_ring, 0);
-+
-+				if (!list_empty(&ep_ring->td_list))
-+					continue;
-+
- 				xhci_dbg(xhci, "All TDs skipped for slot %u ep %u. Clear skip flag.\n",
- 					 slot_id, ep_index);
- 				ep->skip = false;
+-static void hibmc_crtc_atomic_flush(struct drm_crtc *crtc,
+-				    struct drm_atomic_commit *state)
+-
+-{
+-	unsigned long flags;
+-
+-	spin_lock_irqsave(&crtc->dev->event_lock, flags);
+-	if (crtc->state->event)
+-		drm_crtc_send_vblank_event(crtc, crtc->state->event);
+-	crtc->state->event = NULL;
+-	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
+-}
+-
+ static int hibmc_crtc_enable_vblank(struct drm_crtc *crtc)
+ {
+ 	struct hibmc_drm_private *priv = to_hibmc_drm_private(crtc->dev);
+@@ -502,7 +490,7 @@ static const struct drm_crtc_funcs hibmc_crtc_funcs = {
+ static const struct drm_crtc_helper_funcs hibmc_crtc_helper_funcs = {
+ 	.mode_set_nofb	= hibmc_crtc_mode_set_nofb,
+ 	.atomic_begin	= hibmc_crtc_atomic_begin,
+-	.atomic_flush	= hibmc_crtc_atomic_flush,
++	.atomic_flush	= drm_crtc_vblank_atomic_flush,
+ 	.atomic_enable	= hibmc_crtc_atomic_enable,
+ 	.atomic_disable	= hibmc_crtc_atomic_disable,
+ 	.mode_valid = hibmc_crtc_mode_valid,
 -- 
 2.53.0
 
