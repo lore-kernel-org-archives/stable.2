@@ -1,64 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874122;
-	b=4d8uF9h/HPPE5lBn5HivfJ95uDdIRYcRZOPn13m/bFyf6fKSk9w36+YDoPvUv57FKYHH
-	 /QgmE2rtyy2+VbIMQO4ZKjwHx1Sp30eljrcZhinHRWsF81fdNIZufmKdQSzZo6HM0ISAp
-	 BTdRtvj0tD/+Xl9rhEr9hvjUNB5Xui8SGFySb+prskO/gCIZKcSTyNcXYMsqQAxp0NHpD
-	 unWF0yWTOOAuGA/3ANw5MoJJWllRN4V2i+9BDNAZc53j7RPt/8J8m40aZqITTJLPuaPmq
-	 rbKBpzFYrid6jvtbeYoPi0PGJ0WlexLPhIWxluR8II/wynYdssJYGWsqOXLF0t7XfgQ==
+	t=1797874118;
+	b=f/eZIQeDsmLlKVXP+uREBNLaxZRkLzUq5s1ZR2joIhuMQ+R5BVYGz8ipKOe7QCJ/5Mc1
+	 CFbiEoZohTZ5RE9dr/rzDqqm0ENJsHt94OabFyXXLlTU4aCmqHtAYCRxL4hiGSCZRof55
+	 3vFrmfYijCOeWxmk1gGFR8Ckzl+nrI8xY24n9FL0Ls65rS9ioPtWEl5FDcx5cLLpYvaXK
+	 7CPPg0iFN9gTWDluVhIy/2qeIHF6rUrkxKuExRiTzClprYYcjQPbzRR54w270pIXnBDxn
+	 StXQBUUvIBycmdtSM40Jc7GvSKO2RRsd7gbywmrYRyb5GLjAbx5n/bJDkh57hLhjiuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874118;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=gBS2CPBGMaeHZkKEboOnRCRQlrkqfTNzt97MiEuBt6I=;
-	b=wyWUQWVMfilQjxUdfjDMNs/qB5WeGGL3m7YOq90F+L8/2dhBRfC2Wp8evntXBpZInMPC
-	 Tm0yHRorONqslX1+M83CwCHDqxtdvZaF7v2T52El8X3lP1b8Yv4CHSAev4XizbVWssdlb
-	 8jqCGVNWjOWh3QSUvM8/JZ2lN/g8P4lhv5sQ6VaG4xBor02kQh9abghEUSH3rdnwlUhvp
-	 SmTDYln6JEstR8eLwscRlmdEDy41+IUU5TRgxlFsnuUBKOYNFs1ikdf7KwNI5vWK9dO6z
-	 dHD4vts+l1BbXZmuzkLQ6rKEljNV5DazV7NrpXINM66Gyfwz0bJb0FWSliYG1ZMnYmQ==
+	bh=Ew12IZfDAezp3xfzDfYtr+aRV8A957aGHsdBkMHFScE=;
+	b=mhY4iN7AeAweznJzlmHCm/sX4yUblSLViQMZ1wZqsnLHdf5ZlTjcU89S41RGyrsGS2uE
+	 vRG3EpRUJCSnwFlK5JSuvFsNmktLSFyzFSf1N2DMpxDxAdLN12ntfDNviUuVlPK52SjA7
+	 ud8v7ilcQsg3PFSuX573/E+gMgQzeuyLmBU8I1jZ9caAzE9rjbOPzsh/rAN2MaWuGVhMf
+	 iANIW9wJ7le5TFnryTFXwtzW5kfvGXGyS1Kr5TEjCQ3f5uT0OK+KaQyILMHWeR6vh8Uiu
+	 qFB6NL7HsOG8+S++RYmohg1+6XtJYWWebIvv5nfCs9Pa1vXaQVC0CiYl/zPsg6nwtrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxt7xh6j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jILyRMR/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FCF60E8D05;
-	Mon, 21 Dec 2026 17:28:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870ED60929D7;
+	Mon, 21 Dec 2026 17:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxt7xh6j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D1411F000DB;
-	Mon, 21 Dec 2026 17:28:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jILyRMR/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BA231F000DC;
+	Mon, 21 Dec 2026 17:28:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874122;
-	bh=gBS2CPBGMaeHZkKEboOnRCRQlrkqfTNzt97MiEuBt6I=;
+	s=k20260515; t=1797874118;
+	bh=Ew12IZfDAezp3xfzDfYtr+aRV8A957aGHsdBkMHFScE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cxt7xh6jbo/OWUvyu5ZpIXugzlsdBvMzj5oJ3F7VuhnD2obM3ph4NqaDLUBcAtO2M
-	 +LVDn0+ITaHVh85/JgeqX9pgNt0wLLwYN5KfyG60B+0eUZS6d7MRTA7nCp2By0lRaV
-	 T50oLkFrDOFbejy1LX1Qm6ckRzevhpqaHHaLVUEx8iNj6AIig930o9zrzhIZidnKDI
-	 9Y5gpZX3CCZvkV1g5Ne0w0faDKRXRm8hpAy+0sTyAVUeXdHPkgNRH0brtTt6yl8Ooe
-	 yJ/usHMqUr7+iTDt4lvcU8HJ76aWLUqSeNdx0D5RgKwlY3xiqA89QK42jaTtN7eDEb
-	 5hURkwRRHAA3Q==
+	b=jILyRMR/ewE2raUJkpwWCZ7V2iSO7LHElxQo/c0DQn3OG+wg4iz0F7eImHztOwVvk
+	 flNkoAIRSKcndEE22UuCKvfuVs/B93L5x+JJHrWyQsrZkV6GccmteF4qo3yrp6ovdP
+	 EfSwfZn8JbJXxksmoNMsL1B9tvwb440WB4W5/C/1gFMMN2gIhcFDzjREMT2dkdNAD9
+	 g0DKrBV6LbIpPI5KmUnuJm4N1v/pnj4EI5yqbIV45TeFkv99JoBwp7/qCTAAPfcmf4
+	 kt31MobmO5wt5HqSUxKvvmswUp7T6T2aTQGP9dNpiCgDLRU8GtC7E229x3vIqDV2kP
+	 ek6laHhloXgFg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Connor Abbott <cwabbott0@gmail.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	robdclark@gmail.com,
-	quic_abhinavk@quicinc.com,
-	dmitry.baryshkov@linaro.org,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/msm/dpu: Fix GAMMA LUT for sm8750 related DPUs
-Date: Mon, 21 Dec 2026 11:56:47 -0500
-Message-ID: <20261221171316.1184659-492-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: document wiphy mutex for radar/CAC events
+Date: Mon, 21 Dec 2026 11:56:45 -0500
+Message-ID: <20261221171316.1184659-490-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,197 +74,328 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rob Clark <robin.clark@oss.qualcomm.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 3389406e6a032b92c4770380c4aeec8dbf38cfae ]
+[ Upstream commit d35dec0124b787a480d31f7afa41d5b81fc43b12 ]
 
-Add missing GC block.  Fixes GAMMA LUT on glymur/knp/etc.
+The DFS state of channels and the CAC state of the wdev is
+protected by the wiphy mutex, so the radar and CAC events
+must be reported by drivers with the wiphy mutex held. In
+mac80211 we do this, but some drivers don't yet:
+ - mwifiex/nxpwifi have an event handling worker,
+ - qtnfmac also does it from event processing, and
+ - mt7915 and mt7996 don't acquire a mutex for background
+   radar events.
 
-Reported-by: Connor Abbott <cwabbott0@gmail.com>
-Suggested-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/757345/
-Link: https://lore.kernel.org/r/20260930152645.22194-1-robin.clark@oss.qualcomm.com
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Document the requirement.
+
+Link: https://patch.msgid.link/20261006120655.6fba1ce72650.I57002ac3e57d2ac4613eb0cb0e6d17bedccf0cbd@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: drm/msm/dpu: Fix GAMMA LUT for sm8750 related DPUs
-(mainline 3389406e6a032, v7.4-rc1)
+Backport `d35dec0124b7` to the checked-out **Linux v7.3.6** tree. Its
+driver documentation omits a locking requirement that already matters
+here. `nl80211_start_radar_detection()` holds the wiphy mutex while
+checking channel DFS state and recording that CAC has started. The two
+event helpers access the same state without acquiring that mutex
+themselves. Both documentation hunks apply unchanged and pass kernel-doc
+validation. [CAC start path](/home/sasha/linux-
+cve/net/wireless/nl80211.c:12057) · [Event handlers](/home/sasha/linux-
+cve/net/wireless/mlme.c:1155)
 
-The patch adds two missing lines of hardware description. They let the
-gamma LUT, which already works on every other DSPP-capable DPU since
-v7.0, work on the four SoCs that share `sm8750_dspp_sblk`. In this tree
-the bug is real: those SoCs never expose `GAMMA_LUT`. The fix is data
-only and touches nothing outside those SoCs. My verdict is a borderline
-YES.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1** Subsystem `drm/msm/dpu`. Verb "Fix". It adds the missing GC
-  (gamma correction) sub-block to `sm8750_dspp_sblk`.
-- **1.2** Tags:
-  - Reported-by: Connor Abbott
-  - Suggested-by and Reviewed-by: Dmitry Baryshkov, the DPU maintainer,
-    who also committed it
-  - Author: Rob Clark (msm maintainer)
-  - Patchwork and Link present
-  - No Fixes:, no Cc: stable, no syzbot
-- **1.3** "Add missing GC block. Fixes GAMMA LUT on glymur/knp/etc." No
-  trace. The symptom is that gamma LUT does not work on these DPUs.
-- **1.4** Not a hidden fix: it is labelled a fix outright. It is an
-  omission in the hardware catalog.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `wifi: cfg80211:` is the subsystem prefix. The action is
+**document**. Drivers must hold the wiphy mutex when reporting radar
+detection or a channel availability check (CAC) event. |
+| 1.2 Tags | The complete trailers are `Link:` to the [original submissi
+on](https://patch.msgid.link/20261006120655.6fba1ce72650.I57002ac3e57d2a
+c4613eb0cb0e6d17bedccf0cbd@changeid) and `Signed-off-by: Johannes Berg
+<johannes.berg@intel.com>`. |
+| 1.3 Body | Berg identifies asynchronous reporting paths in mwifiex,
+nxpwifi and qtnfmac, and background radar reporting in mt7915 and
+mt7996. The stated problem is unsynchronized access to channel DFS and
+wireless-device CAC state. The message gives no affected version, crash,
+reproducer or observed user symptom. |
+| 1.4 Hidden fix | The omission is a driver API documentation bug. The
+commit makes the caller’s obligation explicit. Existing drivers execute
+the same code after it is applied. |
 
-### Phase 2: Diff
-- **2.1** One file, `dpu_hw_catalog.c`, +2 lines, inside the static
-  const `sm8750_dspp_sblk`. A surgical data change.
-- **2.2** Before: `sm8750_dspp_sblk` has only PCC, so `gc.base == 0`.
-  After: GC at 0x17c0, len 0x40, version 0x10008. These values are
-  identical to `sdm845_dspp_sblk`.
-- **2.3** It is a hardware-description bug. In this tree:
-  - `dpu_crtc_init()` (`dpu_crtc.c:1918`) attaches `GAMMA_LUT` and sets
-    the gamma size only when `dspp[0].sblk->gc.base` is non-zero.
-  - `dpu_hw_dspp.c:147` installs `setup_gc` only when `gc.base` is set.
-  - So on SM8750, Glymur (Snapdragon X2 Elite laptops), Kaanapali and
-    Eliza, `GAMMA_LUT` is never exposed. Night light and colour
-    calibration do not work there.
-- **2.4** Obviously correct as data: same offset and version as the
-  sdm845 GC block, and a Qualcomm developer wrote it at the maintainer's
-  suggestion. The only regression risk is a wrong offset on DPU 12/13.
-  Both the author and the maintainer come from Qualcomm, which makes
-  that unlikely.
+### Phase 2 — Diff
 
-### Phase 3: Git history
-- **3.1** `sm8750_dspp_sblk` came in with c2577fc1740d3, "Add support
-  for SM8750", in drm-next-2025-07-30. At that point no DSPP sblk had a
-  GC entry.
-- **3.2** The real origin is 39a750ff5fc9c, "Add DSPP GC driver to
-  provide GAMMA_LUT DRM property" (drm-next-2026-02-11, v7.0). It added
-  `.gc` to `msm8998_dspp_sblk` and `sdm845_dspp_sblk` but missed
-  `sm8750_dspp_sblk`. Both commits are in v7.3.6.
-- **3.3** The other users of `sm8750_dspp_sblk` arrived with
-  e2aeb8deddae7 (Glymur), 83fe2cd56b1dd (Kaanapali) and 0eb707bbc7fc0
-  (Eliza). All are in this tree. The fix is a standalone single patch,
-  not part of a series.
-- **3.4** The author is the msm DRM maintainer, and the DPU maintainer
-  suggested and applied it.
-- **3.5** No prerequisites. The GC driver, the `DPU_DSPP_GC` flush in
-  `dpu_hw_ctl.c:403` and `DPU_GAMMA_LUT_SIZE` are all already in 7.3.6.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `include/net/cfg80211.h`, with **2
+insertions and 1 deletion**. Both hunks edit kernel-doc. No function
+body or declaration changes. |
+| 2.2 Before and after | The radar comment described when to report
+detection. It now also specifies the required mutex. The CAC comment
+already instructed full-MAC drivers to report completion or abort. It
+now specifies the same mutex. [Radar entry](/home/sasha/linux-
+cve/include/net/cfg80211.h:9772) · [CAC entry](/home/sasha/linux-
+cve/include/net/cfg80211.h:9815) |
+| 2.3 Mechanism | This is a synchronization-contract correction. The
+event handlers write shared state directly. The patch tells callers
+which lock to hold across the call. |
+| 2.4 Quality | Both statements agree with the local CAC start path and
+with mac80211’s explicit lock assertions. The diff introduces no lock
+acquisition, lock-order change or runtime regression path. [CAC
+start](/home/sasha/linux-cve/net/wireless/nl80211.c:12083) · [mac80211
+radar worker](/home/sasha/linux-cve/net/mac80211/util.c:3728) |
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` could not resolve the msgid; I used `lei` instead.
-  The thread has three messages: the v1 patch (30 Sep 2026), Dmitry's
-  Reviewed-by, and Dmitry's "Applied" reply. No NAKs, no other
-  revisions, no discussion of stable.
-- **4.2** The DPU maintainer reviewed it.
-- **4.3** A `lei` search for Connor Abbott's original report found
-  nothing, so the reporter's own context is unverified.
-- **4.4** Standalone, `[PATCH]` with no numbering.
-- **4.5** No stable discussion found.
+### Phase 3 — Git history
 
-### Phase 5: Code semantics
-- **5.1** Only static catalog data changes. The behaviour it affects
-  lives in `dpu_crtc_init()`, `dpu_hw_dspp_create()` and
-  `_dpu_crtc_setup_cp_blocks()`.
-- **5.2–5.4** The CRTC is set up at probe time. GC registers are written
-  only from the atomic commit path, and only when userspace sets
-  `GAMMA_LUT` or CTM. Userspace reaches it through compositors
-  (GNOME/KDE night light) and the legacy SETGAMMA ioctl.
-- **5.5** `sm8750_dspp_sblk` is the only DSPP sblk without GC. msm8998
-  and sdm845 both have it.
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `04f39047af2a6` introduced radar/CAC reporting
+and the original comments in v3.9. `5b97f49d653d3` later moved the
+comments. The present-day mutex contract evolved afterward. In
+particular, `5435af6e6ac0` added the mac80211 radar worker’s wiphy
+assertion in v6.7. The precise first commit requiring this mutex for
+both helpers is unverified. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer exists. The history above
+comes from blame, the introducing diffs and release ancestry. |
+| 3.3 Related history | Upstream series patch 8, `18b54e7928b47`,
+changed DFS expiry and propagation locking. Patch 9, `666a90322677f`,
+acquired the mutex in an hwsim caller. The candidate is patch 10.
+Neither functional change is present in local `HEAD`. |
+| 3.4 Author | `MAINTAINERS` names Johannes Berg as maintainer for
+cfg80211/nl80211. The author-filtered history also shows his local
+regulatory and RTNL locking work, including `f4e72e3758072`. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:112) |
+| 3.5 Prerequisites | The comment needs neither patch 8 nor patch 9. A
+v7.3.6 driver already needs to serialize with the wiphy-locked nl80211
+path. Patch 8 extends that protection to other DFS writers. Patch 9
+makes one caller comply. Neither establishes the caller’s obligation for
+the first time. |
 
-### Phase 6: Local tree
-- **6.1** The tree is v7.3.6. Line 428 lacks `.gc`. All four affected
-  SoCs are in the `dpu_kms.c` match table (lines 1483–1515).
-- **6.2** `git apply --check` on the mainline patch passes cleanly.
-- **6.3** No equivalent fix is in v7.3..v7.3.6. The DPU backports there
-  are unrelated. No follow-ups or reverts in mainline through v7.4-rc4.
+### Phase 4 — Mailing-list evidence
 
-### Phase 7: Subsystem
-- **7.1** msm display driver: IMPORTANT for Snapdragon phones and the
-  new X2 Elite (Glymur) laptops, PERIPHERAL otherwise.
-- **7.2** The subsystem is under active development.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the commit by patch ID.
+The documentation diff was identical in v1 and v2, both 9/18, and v3,
+10/19. In v2, Brian Norris identified an unlocked mwifiex caller and
+asked about a lockdep assertion. Berg described the race as longstanding
+and deliberately deferred the assertion. Norris supported documenting
+the contract first and raised a possible worker-teardown lock inversion
+if drivers simply added a mutex. [Norris’s
+review](https://lore.kernel.org/linux-
+wireless/asPiiI6-JpMd3vKr@google.com/) · [Berg’s
+reply](https://lore.kernel.org/linux-wireless/c5990e315e83eb6014d6ab02f9
+846a9d10a901f8.camel@sipsolutions.net/) · [Norris’s follow-
+up](https://lore.kernel.org/linux-wireless/asPuIvquaejUkaLE@google.com/)
+|
+| 4.2 Recipients | `b4 dig -w` identified `linux-
+wireless@vger.kernel.org` and Berg’s submission and Intel addresses.
+Norris’s feedback appears in the v2 discussion. The commit carries no
+formal review trailer. |
+| 4.3 Bug report | The linked message is a patch submission. Norris
+identified the mwifiex issue by inspection. The series cover letter
+mentions syzbot RTNL hangs in the broader wireless stack. It supplies no
+radar/CAC incident attributable to this documentation change. [Series
+cover letter](https://lore.kernel.org/linux-
+wireless/20261006100655.2687533-21-johannes@sipsolutions.net/) |
+| 4.4 Series | The v3 cover reports that the series passed internal CI.
+The archived series distinguishes the functional DFS and hwsim changes
+from the documentation patch. [DFS locking patch](https://patch.msgid.li
+nk/20261006120655.e90b467f7739.I9074ec4427736f66fd5d9d47a53ccd94a1f260bf
+@changeid) · [hwsim patch](https://patch.msgid.link/20261006120655.34c6c
+d54cb9d.I4a45533cc3a020c472f7d90f33e854d7a89b2d3a@changeid) |
+| 4.5 Stable discussion | Stable-archive searches for the documentation
+subject, the DFS locking subject and radar/wiphy-mutex subject terms
+returned no matches. The retrieved patch discussion contained no stable
+nomination or objection to backporting. |
 
-### Phase 8: Impact and risk
-- **8.1** Affects users of SM8750, Glymur, Kaanapali and Eliza only.
-- **8.2** Any compositor that uses `GAMMA_LUT` (night light, ICC
-  calibration) runs into it.
-- **8.3** Failure mode: no gamma or night light, since the property is
-  missing. No crash or corruption. Severity is LOW–MEDIUM: a functional
-  gap on real hardware.
-- **8.4** Benefit is moderate: a hardware feature that works on every
-  other DPU since v7.0 starts working here. Risk is very low: 2 lines of
-  static data, effective only on 4 SoCs, and only when userspace sets
-  gamma.
+### Phase 5 — Code semantics
 
-### Phase 9: Synthesis
-- **For:**
-  - It is a real hardware-description omission, user-reported.
-  - Two maintainers, the author and the reviewer, called it a fix.
-  - It is tiny, applies cleanly, and needs nothing else.
-  - The GC infrastructure is fully present in 7.3.
-  - It is the same kind of change as a DT hardware-description fix.
-- **Against:**
-  - The effect is enabling gamma rather than fixing a crash.
-  - Exposing `GAMMA_LUT` makes compositors allocate DSPPs. That is the
-    same behaviour other DPUs have had since v7.0.
-- **Stable rules:**
-  1. Correct and tested: PASS (in mainline since v7.4-rc1, values match
-     the sdm845 GC block, reviewed by the maintainer).
-  2. Real bug: PASS (reported).
-  3. Important: borderline. It is a functional gap, not a crash.
-  4. Small: PASS (+2 lines).
-  5. No new APIs: PASS (it uses the existing `GAMMA_LUT` property).
-  6. Applies: PASS.
-- **Exception category:** hardware description fix for existing
-  hardware.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | The documented functions are
+`__cfg80211_radar_event()` and `cfg80211_cac_event()`. The ordinary and
+background radar wrappers call the former with `offchan` set to `false`
+and `true`, respectively. [Wrappers](/home/sasha/linux-
+cve/include/net/cfg80211.h:9784) |
+| 5.2 Callers | **Radar:** mac80211 radar work and IBSS/mesh channel-
+switch handling, mwifiex and nxpwifi radar handling, nxpwifi debugfs,
+and qtnfmac event processing. **Background radar:** mt7915, mt7996 and
+hwsim. **CAC:** mac80211 timer, cancellation and AP/interface/link stop
+paths, mwifiex and nxpwifi CAC work and event handling, nxpwifi debugfs,
+and qtnfmac event processing. |
+| 5.3 Callees and state | Radar detection calls
+`cfg80211_set_dfs_state()` to mark radar channels unavailable, schedules
+DFS work and sends an nl80211 notification. CAC completion marks
+channels available. CAC start, finish and abort update per-link
+`cac_started` and channel CAC state. Neither event helper acquires the
+wiphy mutex. [Event implementations](/home/sasha/linux-
+cve/net/wireless/mlme.c:1155) · [Channel state
+writes](/home/sasha/linux-cve/net/wireless/chan.c:867) |
+| 5.4 Reachability | An administrator can initiate CAC through
+`NL80211_CMD_RADAR_DETECT`. The handler takes the wiphy mutex, checks
+DFS usability, calls the driver and records CAC state. The mwifiex start
+callback queues delayed work whose completion handler calls
+`cfg80211_cac_event()` without taking the mutex. This is a concrete
+driver path using the documented API. [nl80211
+handler](/home/sasha/linux-cve/net/wireless/nl80211.c:12057) · [mwifiex
+scheduling](/home/sasha/linux-
+cve/drivers/net/wireless/marvell/mwifiex/cfg80211.c:4238) · [mwifiex
+completion](/home/sasha/linux-
+cve/drivers/net/wireless/marvell/mwifiex/11h.c:111) |
+| 5.5 Similar patterns | The mac80211 radar worker and CAC completion
+worker explicitly assert the wiphy mutex. cfg80211’s internal background
+CAC event helper asserts it too. The qtnfmac event dispatcher instead
+takes RTNL around event parsing. [mac80211 CAC
+worker](/home/sasha/linux-cve/net/mac80211/mlme.c:3978) · [Background
+CAC helper](/home/sasha/linux-cve/net/wireless/mlme.c:1231) · [qtnfmac
+dispatcher](/home/sasha/linux-
+cve/drivers/net/wireless/quantenna/qtnfmac/event.c:779) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` reports `v7.3.6`, commit
+`1a0388846138e`. The Makefile agrees. Both APIs, the missing
+documentation, the wiphy-locked CAC start path and the unlocked mwifiex
+completion path exist in this checkout. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
+upstream hunks with a −32-line offset. No edits were needed. A temporary
+patched copy rendered both mutex requirements with `scripts/kernel-doc
+-Werror`. |
+| 6.3 Other fixes | The local DFS expiry worker and regulatory
+propagation still update DFS state under RTNL. Holding the wiphy mutex
+in a driver therefore does not serialize **every** DFS writer in v7.3.6.
+It does serialize that driver with CAC start and other wiphy-locked
+users. The earlier local mwifiex fix `0d7c2194f17c` covers association
+and management-frame processing; the CAC worker still lacks the lock.
+[DFS expiry](/home/sasha/linux-cve/net/wireless/mlme.c:1073) ·
+[Regulatory propagation](/home/sasha/linux-cve/net/wireless/reg.c:4290)
+|
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Important.** cfg80211 provides the shared
+interface used by the wireless drivers above. This contract concerns DFS
+radar and CAC reporting on supported devices. |
+| 7.2 Activity | The latest 20 local `net/wireless` commits include
+regulatory, namespace and validation fixes. The radar/CAC APIs and the
+mwifiex completion path substantially predate this recent work. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | The direct beneficiaries are driver authors and
+maintainers working against the v7.3.6 cfg80211 API. The relevant
+runtime population uses DFS-capable wireless configurations. |
+| 8.2 Trigger | Drivers report radar detection or a CAC state
+transition. The traced nl80211 start command requires `CAP_NET_ADMIN` in
+the network namespace’s owning user namespace. Event frequency and a
+trigger available to an ordinary unprivileged user were not established.
+[Operation flags](/home/sasha/linux-cve/net/wireless/nl80211.c:20426) ·
+[Permission check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
+| 8.3 Severity | **Low for the documentation omission.** The unlocked
+shared-state access is concrete. No crash, deadlock, corruption,
+security impact or affected-user count was established for these calls.
+|
+| 8.4 Balance | **Modest benefit, negligible runtime risk.** The patch
+gives stable driver maintainers the correct precondition for two
+existing calls. Repairing the identified drivers requires separate
+changes and lock-order review. |
+
+### Phase 9 — Synthesis
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** an existing local caller obligation, an actual
+unlocked driver path, maintainer confirmation, clean application and
+successful documentation validation. **Against:** the patch alone gives
+deployed drivers no runtime relief, and local DFS locking is incomplete.
+**Unresolved:** incident frequency, user-visible severity and the exact
+historical onset of the full locking contract. |
+| 9.2 Stable criteria | **1. Correct and tested — PASS.** Local code
+supports the wording, both entries passed kernel-doc, and upstream
+reported series CI. **2. Real bug — PASS** for the omitted driver
+precondition. **3. Important runtime issue fixed — FAIL.** This change
+repairs documentation. **4. Small and contained — PASS**, one header,
++2/−1. **5. No new feature or API — PASS. 6. Applies locally — PASS**,
+both hunks checked. |
+| 9.3 Exception | **Documentation correction**, under the review
+criteria supplied. It conveys a synchronization requirement with a
+demonstrated local use case. |
+| 9.4 Decision basis | The caller requirement is accurate on v7.3.6
+independently of the rest of the RTNL series. Its value is giving driver
+maintainers that information at the API declaration. |
 
 ### Verification
-- [Phase 1] Read the commit message and tags. Reported-by is Connor
-  Abbott; Reviewed-by and Suggested-by are Dmitry Baryshkov.
-- [Phase 2] Read the diff: +2 lines adding `.gc` to `sm8750_dspp_sblk`,
-  identical to `sdm845_dspp_sblk`.
-- [Phase 2] Read the code paths: `dpu_crtc.c:1918` gates `GAMMA_LUT` on
-  `gc.base`, and `dpu_hw_dspp.c:147` gates `setup_gc`.
-- [Phase 3] `git log -S sm8750_dspp_sblk` shows the struct and its users
-  came from c2577fc1740d3, e2aeb8deddae7, 83fe2cd56b1dd and
-  0eb707bbc7fc0.
-- [Phase 3] `git show 39a750ff5fc9c` confirms the GC driver added `.gc`
-  to msm8998/sdm845 only. That commit is in v7.0 and in this tree.
-- [Phase 3] `git describe --contains` and `merge-base`: the candidate is
-  in v7.4-rc1. There are no later GC or DSPP fixes through v7.4-rc4.
-- [Phase 4] `b4 dig` failed to resolve. `lei q` on the msgid found the
-  3-message thread (patch, Reviewed-by, applied); no NAKs, no stable
-  comments.
-- [Phase 4] The search for Connor's report returned 0 hits. UNVERIFIED:
-  the original report's details.
-- [Phase 5] `dpu_hw_ctl.c:403` handles `DPU_DSPP_GC` flushes, so the
-  infrastructure is present in 7.3.6.
-- [Phase 6] `git describe` gives v7.3.6. `dpu_kms.c` matches all four
-  SoCs. `git apply --check` applies cleanly.
-- UNVERIFIED: hardware documentation for the GC offset on DPU 12.x/13.x.
-  I relied on the Qualcomm author and the maintainer.
+
+- **Phase 1:** Located the upstream commit by a path-limited subject
+  search. Read the full commit object, message and trailers. Checked the
+  repository root and project-memory location; the matching project had
+  no memory directory.
+- **Phase 2:** Inspected both hunks, `--numstat`, the local
+  declarations, function bodies and whitespace check. Confirmed one
+  header changed and only comments differed.
+- **Phase 3:** Ran line-limited blame on the header, event
+  implementations, nl80211, mac80211 and mwifiex. Inspected the
+  introducing and neighboring commits, path-limited file and author
+  histories, `MAINTAINERS`, and release ancestry.
+- **Phase 4:** Ran `b4 dig` in match, revision, recipient and mbox
+  modes. Compared patch IDs across all three submissions, read the v3
+  cover and all four patch-specific v2 replies, and queried the stable
+  archive. Direct web access failed; b4 and its lore client recovered
+  the messages. Stable searches returned the archive’s no-match
+  response.
+- **Phase 5:** With no semcode tool available, searched the local
+  callers and read the wrappers, event bodies, state setters, work
+  registration, driver callbacks, netlink operation and capability
+  check.
+- **Phase 6:** Verified the tag, Makefile version and tracked wireless
+  sources against `HEAD`. Checked relevant commit ancestry, inspected
+  equivalent local code, and dry-ran the upstream diff. Kernel-doc
+  rejected `/dev/stdin` as an input file, then passed on a temporary
+  patched header. Temporary sandbox inode exhaustion interrupted some
+  read-only commands; the checks completed on retry.
+- **Phases 7–9:** Read the subsystem ownership, Kconfig, recent
+  subsystem history and [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8). Assessed
+  severity against the code and review discussion. No hardware run,
+  crash reproduction or patch-specific runtime outcome was verified or
+  used to justify the decision.
 
 **YES**
 
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c | 2 ++
- 1 file changed, 2 insertions(+)
+ include/net/cfg80211.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-index 9a993cdfab856..107150a8553fe 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.c
-@@ -428,6 +428,8 @@ static const struct dpu_dspp_sub_blks sdm845_dspp_sblk = {
- static const struct dpu_dspp_sub_blks sm8750_dspp_sblk = {
- 	.pcc = {.name = "pcc", .base = 0x1700,
- 		.len = 0x90, .version = 0x60000},
-+	.gc = {.name = "gc", .base = 0x17c0,
-+		.len = 0x40, .version = 0x10008},
- };
- 
- /*************************************************************
+diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
+index f72595af35ad2..9ce70fe4bc3cd 100644
+--- a/include/net/cfg80211.h
++++ b/include/net/cfg80211.h
+@@ -9778,6 +9778,7 @@ void cfg80211_cqm_beacon_loss_notify(struct net_device *dev, gfp_t gfp);
+  * @gfp: context flags
+  *
+  * This function is called when a radar is detected on the current chanenl.
++ * Must be called with the wiphy mutex held.
+  */
+ void __cfg80211_radar_event(struct wiphy *wiphy,
+ 			    struct cfg80211_chan_def *chandef,
+@@ -9823,7 +9824,7 @@ void cfg80211_sta_opmode_change_notify(struct net_device *dev, const u8 *mac,
+  *
+  * This function is called when a Channel availability check (CAC) is finished
+  * or aborted. This must be called to notify the completion of a CAC process,
+- * also by full-MAC drivers.
++ * also by full-MAC drivers. Must be called with the wiphy mutex held.
+  */
+ void cfg80211_cac_event(struct net_device *netdev,
+ 			const struct cfg80211_chan_def *chandef,
 -- 
 2.53.0
 
