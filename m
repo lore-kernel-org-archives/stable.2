@@ -1,99 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797830199;
-	b=S4wCO5UDIWp6JFXSJuGVvtLTcBgmXqH/CTbRtS86DIDbyR8WDLXxLvH4LAHSMk23EWxH
-	 ncifA0grMDCZAEU2UssSCU65HABFOIurOiZReWDMgmjqtoFp9r3i67CoRk+f+ka4Y8D6S
-	 otxI7lfmGq0S9S4pFEl+iZbq5AjpLBMioIuzIPX8NuAgCW+Aeng7VBC9l4UYzpK9tQojj
-	 F91k9RA40dyDbrWx3Se1exNBqJ9AblDI+LAnHBReTDRr92gjdI4d7bQiHWSsIxQmhcneD
-	 BTnnoyISzsjlQFdsgKhtMZT9pRlm86JPIOurwKsegqKEYIm+AN0aNeqAwAsdm6LEazg==
+	t=1797830326;
+	b=mTbM0ysttzP5Ao01OMZEWU6E+vdv2Km81rdxzTrBHGRdNfJkpwOCbMhuM27kuDXKHcK5
+	 4G1+WKwrBws3dtMQ4kP3red7uXm4WlP2EbJ1659dswMC1ttXv1mnTSUg00U1VuWTJrecH
+	 veVOT70mtGKYUgMg+wizR5qq5i/O9G9aTdlU4GzX6DpNjjWs1MBJtwyexcDHyfGu9tAUX
+	 ZHnIK0U3rHuFpAQ7Nys4yvTp02zVESFIx4wJD6WvhuaehMrv8GuBfJDfI8olyRxFwMOzR
+	 dY9Ss1GgCLbflJ05mC5iwSGHynLItEezkWbby6h21Prl+NklOqJit2IzJDF5GwORC6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797830199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797830326;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PT0EDuGVuvMv1n+YxFMajfX3RP1vJzABCcmVkwrkinM=;
-	b=OR9eLacWVZpwVWpeA8L7nIYfLo8NYA3wj7jrSxxeyisDTwyo1PuIw928R0wVC9D+J9c0
-	 JjZuCVZPDqilXNLVZZPh1L1XUlcqgTwAHbiBDbEHPgVjIp/EvpNE9kppAoWp6PdoPaxGa
-	 WhZ5rB425rXjfYLP+tIEPNOLVPz1BleiKNLIx0q8eGGT3Nt1b/znY6/X4/046oq19mRI5
-	 xFzVry9Bj8oa/4BF1Y4NN4tyZmAsrC7kvwaKLILcz895zMkoABMjDkGEg+YlW+wc4gC1b
-	 Iiv85QpY+SdI0tys8j7ga2ViOcA0kyuH2wBIebHENXTpA9Pc1eVZzWTDg6lMsz6a4yQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ph9irUB8ZvAaoG76/BCG067MhG/07UqQT/o5GQs6JeE=;
+	b=twqNbk9NTiiR747ANVw+sI6Tw6+PVCbGyNumbxuKNE297RIb1gZR6d2TpqWs9NA4WM/u
+	 9/yTIqGFAtA6nMlenqzavmmvjaZahtOrayxJDtqxM953C9YrAXGYABuH2pqVRKit+kOip
+	 0utathThNv7Iia55NnQfTtfKgmKy2SD4tZA4773t4VSc09TjdPRewzye9P7IiOTrlt63e
+	 4og50vPVaK9u9Hxb3DlAddbGHj0rkM4f+q2qgCXLcHXZYgZzEc1b1rrshreU8d/kmYqU4
+	 LVkpdnmz4BnCSuYwLT0sjr7wBheU2MtspOnoVi+jdxCWVWyIdYuKcayZsfZI6KIz8ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XBny/R8F";
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=slP7I3EP;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761D3606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 05:16:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 761D3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D1E606A333
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 05:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D1E606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XBny/R8F
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f59c999af7so7885225ad.2
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 21:16:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=slP7I3EP
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so3359028a12.0
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 21:18:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797830199; x=1798434999; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PT0EDuGVuvMv1n+YxFMajfX3RP1vJzABCcmVkwrkinM=;
-        b=XBny/R8FRXrqAquBg0cXNakdiAHTaBblWTPKjP545FPqIyrACoKWJvl3B7DdtjTP3G
-         BkGTnFydCnCeDI1XYjEZw+6t6GYK9zWVCyYYHYZ9Gn4AkpKBqxBc+EfdZdnEbH26AESq
-         d+SytZ1YWY+NOkzFNvV7wrw6plGA/+PEf6ChgTworSsXktbq6sDeVu/qGi/eEGL4K58b
-         iLe7MoVD1Byvwm0plE8QmnQB1crtXLzYwfkcDprvwg9+pTLfEqhU7wvVR2hyp+HVoVyT
-         7CdnvzLTxrSsheu7/wGtYux3HlOdGXzaDytLSRnRZsE+nzXK/1HOI/hPf0yY4886/8ak
-         Fm4w==
+        d=gmail.com; s=20260707; t=1797830325; x=1798435125; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ph9irUB8ZvAaoG76/BCG067MhG/07UqQT/o5GQs6JeE=;
+        b=slP7I3EPpvxSYJ7XFAHxkPszZ9fF81JM7ESRV8fHN/9YVyj1kEcUdhclOKD9+pRu5R
+         erZdNNVONrwhXdLQ9ehecuxSQFLdXhQmgIMSx+v8+1Iw551Un1GHJJbfG3g7P2VMMgsg
+         5Va7eWS43ApWYzFvSsCaRaZ/plUowdG7pW2MDCdpdaYVVCMYbiUmcmxJ+6sU/noJvgfi
+         uTk91QBx+hNDKEg3+pWmkYUZ2d3//u+e2h8MDrAqIftTXvUFlvIQkb6xe6XehJCsw2D1
+         Flb2kjqT83mz+Wg5NFRLI4Jqjh43BtxsVM2ZHplmauQR4l4SQ3+/fcXvXnL6nLPBIV0h
+         uaTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797830199; x=1798434999;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PT0EDuGVuvMv1n+YxFMajfX3RP1vJzABCcmVkwrkinM=;
-        b=gErqMVqmfY/Ana8SSh44MWBrjfqFWzcZUwB3erg6vJBEQQYyvfJ2SPih5gPS9//4T8
-         19QklA+Dp6Q7SPIbk1EODPFR5D9t7Sc81qZBXVB/nYd3jFRcJ5mU1k3FSwrx6T0i0UE5
-         /9UdRrsmFkOVLpJX3xEQtR/XdGy0qT24o/J+v58VHqgO7/NiqIhJZqKXsVyp9EWKA33M
-         Ri1RF0WXqv6hJX16kVVZGRydfKn5Xp4kL+5MqmpVpxb7RdIW6jStuKJ6Ky6xtrFP2msN
-         7s6TvjTYXsCIK9HwuVNXx8GAdbgF3KebHb8e71FkpUszPpG6epDA+IWtKGrMbOg7BsLH
-         2U5g==
-X-Forwarded-Encrypted: i=1; AL+hErH1mwsOfMXZQ/05VMW+s4PUcmGXIUpBClCE0HzOgRk9nP0M9ipNo01NPkPd7QGcwefsW7zEmzk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmbqQUrkAE35PtCEn2Qey8OHKgZ8PLflk9NZEP4tjhS559hJkj
-	H9WB6TLHUwdlZlW0XgdhPm2wk3BvgZcmCGVOwxeYuZ/qp2MZa+Ss3EaP
-X-Gm-Gg: AZFdTZdXySwbCShp/5Rn6DVh0NR4spXTgj9AOGwcQPtHcj2li13CAdRMACvuOL+OBmY
-	+us9Av8B4+iwFChsuVXx5rWmZ8k85CgOeCCr0EXCapFP+r29E+6J2xtVwonb+FhnpMaciKGk9zq
-	Tlx0nv+TH+WQedCdpEBzxBvp/n2rLSGv1rjEkFVCgsF6FVfJkBZZpeU5UpufSgz8kfjoZUE55+R
-	uahQZwi8GD9GuM5WjRIfFkvdEpxnB2Uml1D+xHmSlILxnsWV6Q8Ro4yH9hoO6R7/pzKMorALjWw
-	EWPnenLoEcElKaxeHslKy/5CtXKzaNlJhIp/J1og5zOvKmpZFsCxIyyZ4WUJ1zYIodHtJKqr6Z8
-	SrZtfVDVyehuWHey0ZCT2yN+g6Sj7gX3FaC7TZ2AfYSUDMAjzcth/BGP6hR8VI37Mi22t04cIix
-	6K0y+jXptZoKZeqhpmiMLfRbX/e0CTpV7j/JGqZ+c4doyX9BPwg4MDwQfF7v5la+VvKYAh5mlV3
-	l9AFrpSO/JORrTYaZLJSfOe5THXjWK3B+5pf6okOg/ce9aChzfpQzrA7cFncEkXSRvKP/SzZJb6
-	Y4siFj4H3bPte5tm2cKdt9Gb27cMPicS+s+t552d2bxuKmpvNivXqTaWoLSLsFfLNspD+9YyNQM
-	++6kmKBJNBJrwp60lVscwEfB75un6+UR7m/3UJDavhyFiS6UMrbnVLnY=
-X-Received: by 2002:a17:902:ccce:b0:2f0:99b0:c5f1 with SMTP id d9443c01a7336-2f58cccdd51mr43604835ad.47.1797830198731;
-        Sun, 20 Dec 2026 21:16:38 -0800 (PST)
-Received: from Dangel ([119.67.6.144])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a19dbbfsm35830755ad.3.2026.12.20.21.16.36
+        d=1e100.net; s=20260707; t=1797830325; x=1798435125;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ph9irUB8ZvAaoG76/BCG067MhG/07UqQT/o5GQs6JeE=;
+        b=MNdHT363LxN/ny+kXkjAkyRxMj47N81kyqHa6kbrm7EvzUvr0H0zYZM0i9rA+KVm34
+         YClkywHLUXaWSGVLjf/WkXX+WsB2m/TKKdPCNWTn1j3FDrr9WU4OYowIavwRus+LSPZ/
+         JEnj0jNKF/GS362dBgd/9gZ0vS0eLhvYqFq3tB/xRpdRU1TMPnDhVNXUYPyfPm4iC8mG
+         mAuzfKV7OhnRgt7l8KHTslicdFLcHaXDYCYeAOYesF+10XPLvKu0NRn2YG4R08LA/GUG
+         4fnbBsqWiRHYn9YT7Lqk6K5bk7NaxXp4RYBSKw0ntX2YrLeKClEo+83OrE9iE1Nhp7MT
+         NFqw==
+X-Forwarded-Encrypted: i=1; AL+hErGWY6lljFqImJIklpXD0XQjaFAr3k+ZXY+5X2IQGoWSUyuuhYdBw+GnZ+lCJ5L0mzBWe/M7twY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgXbVTEHHe0ESdyuWNKmy0+j0xKY6+fEftbAejH2BduPk3HCH+
+	qP2MIcL4N4fQzhUo4Jbn5xDrJJmm1tX/KJYeHYTQA4nv2vNPRGg2e0L1hif1
+X-Gm-Gg: AZFdTZceurAN6dnw9PHl5l+mvkd7OGTAGb70aiXXvVXxHNIiqfR7EtG8A9+4paQO1et
+	m2kaZpDSqQdgALVT+OI7X8ioDA3QZgX/jduUz4zWTp0l5uANhXYgbjlNx81FFuIpPYtXBTwD1OV
+	vHtmnT/H7t6vTGioNzML4FzjJsg4kgcv+nJhAThYPByPsx/9wcJyL6OhY+yUyCGmfmzMhBdgRWE
+	BplI6BypR2Ji/RX0hFCJC0UKZEGOaFSonhN1hF7/MvlGUIgHLzNY8T2QLUybfMdFIkapuZKYGOM
+	tJPYJGbS4q+DdvNoL3RWqKJz6HOp1JTdTeza8ntrRv8U1RTHPN2xc98AIjqAaJV2Wv/7T2Jf8RQ
+	FkUFqyGlYjbgIpSvwU+jJGIM5DYSf85gE3GESebk/SmaotKDsWGmKi9sidRG1Y+Pg/QQddjyW8Y
+	J2ejl6SiTBmfI845rFc0K5tWRHEc2a78iw40TYzDMkXnf8ORycU85TbK0EaTaNAcLITFXnkINLy
+	IWP5ZdTGAj2FUOOIv3ngd9LG3cqqjN2Cy5tZHmv5xbzroIyxApslIKYB/xmD7tD900WDeC9e786
+	uWTd2E32U5ncnDNczY2sfz5iMO3hdMiG+431SZBjmvfXw5DNZ77D1x2M0Qvylnj8AOGj4NUmo7N
+	uDK+WZ32hwMn3
+X-Received: by 2002:a05:6a20:3ca3:b0:414:98ed:1100 with SMTP id adf61e73a8af0-42cb7293da5mr4660037637.57.1797830324879;
+        Sun, 20 Dec 2026 21:18:44 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:c97d:46c:1927:d7e9])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41ce04826sm4827782a12.0.2026.12.20.21.18.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:16:38 -0800 (PST)
-From: Hyeonwoo So <sid753855@gmail.com>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	security@kernel.org,
-	Hyeonwoo So <sid753855@gmail.com>,
+        Sun, 20 Dec 2026 21:18:44 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Lucas Stach <l.stach@pengutronix.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Russell King <linux+etnaviv@armlinux.org.uk>,
+	Christian Gmeiner <christian.gmeiner@gmail.com>,
+	etnaviv@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/1] ksmbd: restrict POSIX mode ACEs to actual POSIX open contexts
-Date: Mon, 21 Dec 2026 14:14:09 +0900
-Message-ID: <20261221051409.1009-2-sid753855@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221051409.1009-1-sid753855@gmail.com>
-References: <20261221051409.1009-1-sid753855@gmail.com>
+Subject: [PATCH] drm/etnaviv: only drop the MMU global reference a GPU has taken
+Date: Mon, 21 Dec 2026 13:18:38 +0800
+Message-ID: <rc-900-20261210-vc-389-938708764858@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,78 +104,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-smb2_create_sd_buffer() unconditionally passes posix_open=true to
-set_info_sec(), which allows any authenticated SMB2 client to set
-SUID/SGID/sticky bits on newly created files via the SD_BUFFER create
-context, even without negotiating POSIX extensions.
+etnaviv_gpu_unbind() calls etnaviv_iommu_global_fini() for every bound
+GPU core, but only a core for which etnaviv_iommu_global_init()
+succeeded holds a reference on the shared etnaviv_iommu_global. A core
+that failed init before that, such as the GC355 on i.MX6Q that is
+ignored as a VG core with FE2.0, stays bound and still drops a reference
+when it is unbound. If it is unbound before the last of the initialized
+cores, the global is freed one unbind early, while that last core still
+holds its MMU context if it has run a job. On i.MX6Q the cores are
+unbound in reverse DT order, GC355, GC320, then GC2000: the GC320 unbind
+frees the global, and when the GC2000 unbind then drops the last
+reference to its context, freeing the context calls global->ops->free
+through freed memory. Root can trigger this by unloading the module or
+unbinding the driver after a job has run on the initialized core that
+is unbound last and all DRM files are closed.
 
-When posix_open is true, set_info_sec() applies the full 07777 mask
-(including S_ISUID/S_ISGID/S_ISVTX) from NFS mode ACEs. This should
-only be allowed when POSIX extensions are genuinely active.
+Record in etnaviv_iommu_global_init() that the GPU took a reference,
+and let etnaviv_iommu_global_fini() drop it only in that case.
 
-Plumb the actual posix_ctxt from the POSIX extensions negotiation
-through smb2_create_file_acl() and smb2_create_sd_buffer() to
-set_info_sec(), so the 07777 mask is used only when the client has
-negotiated POSIX extensions.
-
+Fixes: e116be254aaa ("drm/etnaviv: drop GPU initialized property")
 Cc: stable@vger.kernel.org
-Fixes: 818336c6e ("ksmbd: apply POSIX mode ACEs in security updates")
-Signed-off-by: Hyeonwoo So <sid753855@gmail.com>
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
- fs/smb/server/smb2pdu.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+The companion etnaviv patch clears the per-GPU MMU context pointer.
+This change concerns the shared MMU global reference and can be
+applied independently.
 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index bf1f7ff1f..5d8fd3884 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -3634,7 +3634,8 @@ static int smb2_creat(struct ksmbd_work *work,
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_DRM_ETNAVIV=m CONFIG_DRM_ETNAVIV_THERMAL=y (object only, no new warnings).
+Not runtime-tested.
+Trigger: root runs rmmod etnaviv or unbinds the driver through sysfs on a SoC where one GPU core fails init before taking the MMU global reference (e.g. i.MX6Q with its ignored GC355), after a job has run on the initialized core that is unbound last (the GC2000 on i.MX6Q) and all DRM files are closed.
+Found by our LLM-integrated static analysis tool under development.
+
+ drivers/gpu/drm/etnaviv/etnaviv_gpu.h | 1 +
+ drivers/gpu/drm/etnaviv/etnaviv_mmu.c | 6 +++++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
+index e89d591d7404..97d21d53931f 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
++++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
+@@ -153,6 +153,7 @@ struct etnaviv_gpu {
  
- static int smb2_create_sd_buffer(struct ksmbd_work *work,
- 				 struct smb2_create_req *req,
--				 const struct path *path)
-+				 const struct path *path,
-+				 bool posix_open)
- {
- 	struct create_context *context;
- 	struct create_sd_buf_req *sd_buf;
-@@ -3658,7 +3659,7 @@ static int smb2_create_sd_buffer(struct ksmbd_work *work,
- 		return -EINVAL;
- 	return set_info_sec(work->conn, work->tcon, path, &sd_buf->ntsd,
- 			    le32_to_cpu(sd_buf->ccontext.DataLength), true, false,
--			    true, true);
-+			    posix_open, true);
- }
+ 	struct etnaviv_iommu_context *mmu_context;
+ 	unsigned int flush_seq;
++	bool mmu_global_ref;
  
- static int ksmbd_acls_fattr(struct smb_fattr *fattr,
-@@ -4664,7 +4665,8 @@ static int smb2_init_open_file(struct ksmbd_work *work,
+ 	/* Power Control: */
+ 	struct clk *clk_bus;
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_mmu.c b/drivers/gpu/drm/etnaviv/etnaviv_mmu.c
+index e3572461b599..5adf93d64db2 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_mmu.c
++++ b/drivers/gpu/drm/etnaviv/etnaviv_mmu.c
+@@ -491,6 +491,7 @@ int etnaviv_iommu_global_init(struct etnaviv_gpu *gpu)
+ 		}
  
- static int smb2_create_file_acl(struct ksmbd_work *work,
- 				struct smb2_create_req *req,
--				const struct path *path)
-+				const struct path *path,
-+				bool posix_open)
- {
- 	struct ksmbd_conn *conn = work->conn;
- 	struct ksmbd_session *sess = work->sess;
-@@ -4678,7 +4680,7 @@ static int smb2_create_file_acl(struct ksmbd_work *work,
- 	if (posix_acl_rc)
- 		ksmbd_debug(SMB, "inherit posix acl failed : %d\n", posix_acl_rc);
- 
--	rc = smb2_create_sd_buffer(work, req, path);
-+	rc = smb2_create_sd_buffer(work, req, path, posix_open);
- 	if (rc && rc != -ENOENT)
- 		return rc;
- 
-@@ -5598,7 +5600,7 @@ int smb2_open(struct ksmbd_work *work)
- 		goto err_out;
- 
- 	if (created) {
--		rc = smb2_create_file_acl(work, req, &path);
-+		rc = smb2_create_file_acl(work, req, &path, ctx.posix_ctxt);
- 		if (rc)
- 			goto err_out;
+ 		priv->mmu_global->use++;
++		gpu->mmu_global_ref = true;
+ 		return 0;
  	}
--- 
-2.53.0
+ 
+@@ -523,6 +524,7 @@ int etnaviv_iommu_global_init(struct etnaviv_gpu *gpu)
+ 		global->ops = &etnaviv_iommuv2_ops;
+ 
+ 	priv->mmu_global = global;
++	gpu->mmu_global_ref = true;
+ 
+ 	return 0;
+ 
+@@ -539,9 +541,11 @@ void etnaviv_iommu_global_fini(struct etnaviv_gpu *gpu)
+ 	struct etnaviv_drm_private *priv = gpu->drm->dev_private;
+ 	struct etnaviv_iommu_global *global = priv->mmu_global;
+ 
+-	if (!global)
++	if (!global || !gpu->mmu_global_ref)
+ 		return;
+ 
++	gpu->mmu_global_ref = false;
++
+ 	if (--global->use > 0)
+ 		return;
+ 
 
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
