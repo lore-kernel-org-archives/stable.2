@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874080;
-	b=mkKzmJtstFZmyAbJPNS9JhLPgJL/zk9DSa/S8iHFAoePNSKjLLBLJ/dZpK4+xEQbVzVs
-	 SZWSlksPGoIBZJGPNFYZfMYT3Y0OjOnmZ24QqSpV5Om2JnooizOcgWYeGeQRMRbICpsQV
-	 FAJMGgO+ruc/SlLi+ySgiOaMr9aerLvAW7e6KxEsyCpgIBYP58JEXKeDXdqb2s9J2t5AK
-	 Q10Ykozta76pjIdGUiI2bIgyVuC70TeCZZGkBWJgEkXFNfW1q17eBikSqU15e7W6XTBlq
-	 MpPyK0BeWzlCJoGguU4ef+oXxBTWSAy2JaOgUfGlNbL+GHI+NfodWxDdIDgpMUGE9eg==
+	t=1797874076;
+	b=tfg/rzMVOBsv8VJO44pUJ1AB8mn9f4Szil1orCEwSB2wG4WlAUl8ntYLdCAEFSqFv9I4
+	 1zOCt0R1+0e12O2toHbH+rrobvI7RM9lEKRdvf0ZZ4r2PclWSJfXTuTdzbSx1nPxcJxos
+	 Swg0M1qtnQl9do8xJRBw6baTiIg1/y3eJIVlaVcan6K//MuXkdl9+7jIQVF7ciW/oFuX1
+	 Tu3MyQxF5gT/x3NtEhCS8cINlW/L/GrYwOnXrKrnLhmcjG2uC0+MnSGhw0G3MOPaHtaY3
+	 uqnEbCPZci/iT1LOBbXjraVuAxXWy9UQ2jZjnVgLfzfWYzrEnZdDeOO4jkABEJrxJDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=9mMkZDVMQi7svqwZYq4RpkJ1UH8HUCUeYaZI/dk277g=;
-	b=mQv12HMjCuXIFdUqDlpvkD7hX4wuFpT2e14nBqg+SIakPHPfQsT5ksM92r51wL/NpwQ3
-	 48V5CiUB68qHfW3jwlqS/lVhY+6CfMfSoVnPAzgz2WjflE1qQYQSDq+3UFCgDL4P3s6x7
-	 GTj9Ni14bTNzE7hK6D8SFlV3YY1zNENiAX9ktYSoEa/2VtBuBHhcsljg/1eHxaOWmoPIh
-	 W80rW3bFz369/qWctw06aXmvx1aZYRU7IZelJPLdsvJMc3dh7FQKrEUuQd+pEsq2KpJWK
-	 QmbG+t+cdgtRnQqwszUdDBHygGfNm9HVKtpLuqGpwhp9L9nQc820Iixt8lmHf/J5cwg==
+	bh=u+TiyTX2X6CZInCJry1DuUY6z8v2Xl8z7aH+6f0ZWio=;
+	b=r6jdxcQ/7V+ZCvxKQd6yQfn3uxH6f/tAEiLj5JszeZbKI5VzNe6+vSn7Im81gUXsG3cW
+	 PbTMdyb4JqDhGWeRSR2o4TZU2iT00Hj3z6R9Uc7IKusCo7VxBCSGpJHNYzQWWYrSF2ueU
+	 Bcyvd+VadA19KxvvHZjfQ115eJCPZUGSR+XoszG1ykIkTzXLcOYj82aLKGTj7zbuo/VjP
+	 rzNO4Bx/Fjk2AmS4RoYzUMHNN2ZjUJAs7a9LM9iXy1EZaRZ1aTTRpzx/DNZtKwJboLQ7W
+	 XuO2Twe7eDOWQyrJOuDNA8WmEuOyAp22znrV8IpDnm4pMUepoMhltSVOU/KaFxT/DZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1ZxD5cm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOva8N5J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4CA8606C8BE;
-	Mon, 21 Dec 2026 17:28:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA60606C8B9;
+	Mon, 21 Dec 2026 17:27:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1ZxD5cm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF83B1F000D9;
-	Mon, 21 Dec 2026 17:27:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOva8N5J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5761E1F000DA;
+	Mon, 21 Dec 2026 17:27:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874080;
-	bh=9mMkZDVMQi7svqwZYq4RpkJ1UH8HUCUeYaZI/dk277g=;
+	s=k20260515; t=1797874076;
+	bh=u+TiyTX2X6CZInCJry1DuUY6z8v2Xl8z7aH+6f0ZWio=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U1ZxD5cmC09TO56MDf+eJWc223CSo+Z26qmBNLfspE4he8KeVY17a6AHbSrH8yxG9
-	 jd7rPSs7V7t717XL1ldHhQf/8r61MMNluI46k4tH+F9LtfMNdXhdmtvPZzIu6M8tlQ
-	 WUHyJRsKAV5/v5Fas0cCqJLsAseE1wAiYU4JjFr83YlyPrlQ6QMkwbgD8jQVKmuGVf
-	 8KbOa6zUdp3P/9T4/eyR2qOCYZr9obk+JUt/b/KdVMDdJVWbq9sSvK7BjiLYykP52F
-	 mItliZRLIkGsWOW2b12YKIQup62HTtJJxI+8vJfflxP6U7RdcYkjCzIIoXchnskd5z
-	 XQRyBKL5H9DKQ==
+	b=VOva8N5JAYWMo9A73Xt7Ns5iMRQRnYbUE65Xdh2bgmbLnlRy1wjWi0XAiwXEDL5cB
+	 MkIH3pQL/TCzZCxIABbfRluO8bs78E4zQCaulez21QiJOeuFlnKiSEDblVDmyG9NP2
+	 m9zI1Iexc70/W+zwY8veHRGuD1b5HI+ZZfmiqJkQSHJRduRqRzGSKQYH7qlTQ2tpcG
+	 U+oc9QXi/3RHOVld8PvDb36q6sYvxe/6aZLkiR8ULvRC9G3W12DhWBzuhuUn5HOpCa
+	 M1p8RjmElNdC17n8/tX6PwZ1KB5ORFID7AqXweGN/jMJbCcQizYZnE792jl2isLqbE
+	 cgf7xXX+ZNBow==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Maoyi Xie <maoyixie.tju@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Andrey Starostin <ndrstrstn@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211_hwsim: send config events to the radio's net namespace
-Date: Mon, 21 Dec 2026 11:56:23 -0500
-Message-ID: <20261221171316.1184659-468-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: amd: yc: Add DMI entry for Acer Extensa 215-23
+Date: Mon, 21 Dec 2026 11:56:21 -0500
+Message-ID: <20261221171316.1184659-466-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,370 +72,331 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+From: Andrey Starostin <ndrstrstn@gmail.com>
 
-[ Upstream commit eb0a9f21deb3632d9285bbc80a3adb6e87c4c0ab ]
+[ Upstream commit 846c8076334f9b3da56a0c2e1e5e48f69a5976b6 ]
 
-hwsim_mcast_config_msg() falls back to genlmsg_multicast() when it has no
-genl_info, and that only reaches init_net. A radio in another namespace
-therefore has its DEL_RADIO announced in init_net, while its own namespace
-hears nothing.
+The Acer Extensa 215-23 has an internal digital microphone connected to
+the AMD ACP6x audio coprocessor, but its BIOS does not expose the DMIC
+through ACPI (_WOV / AcpDmicConnected). acp6x_probe() therefore falls
+back to the DMI quirk table, finds no match and returns -ENODEV, so no
+DMIC sound card is created and the internal microphone is unusable.
 
-Multicast to wiphy_net() instead, the net that GET and DUMP already filter
-on. Tested with a config-group listener in each namespace, on a base and a
-patched kernel.
+Add a DMI entry for this model.
 
-Assisted-by: Claude:claude-opus-5 codeql
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-Link: https://patch.msgid.link/20260904140300.3402053-1-maoyixie.tju@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Assisted-by: LLM
+Signed-off-by: Andrey Starostin <ndrstrstn@gmail.com>
+Link: https://patch.msgid.link/20261207165042.19853-1-ndrstrstn@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `eb0a9f21deb36` to the checked-out **v7.3.6**
-tree. When a simulated radio is automatically deleted in a non-initial
-network namespace, its listener misses `DEL_RADIO`, while a listener in
-`init_net` can receive the radio’s ID and name. The author verified the
-delivery error with listeners in both namespaces. All seven patch hunks
-apply cleanly, and I compiled the patched driver object against this
-checkout.
+The Acer Extensa 215-23 quirk belongs in this tree. The Yellow Carp DMIC
+driver is already here, the internal microphone stays dead without a DMI
+match, and the change is a seven-line table entry that the reporter
+tested on 7.3.6.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: mac80211_hwsim`. Action `send`. The
-stated intent is to deliver configuration events in the radio’s network
-namespace. |
-| 1.2 Tags | `Assisted-by: Claude:claude-opus-5 codeql` · `Signed-off-
-by: Maoyi Xie <maoyixie.tju@gmail.com>` · `Link:` to the September 4
-submission · `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`.
-These are the complete trailers on the commit. [Submission](https://patc
-h.msgid.link/20260904140300.3402053-1-maoyixie.tju@gmail.com) |
-| 1.3 Body | The author identifies the missing `genl_info` as the
-condition that selects `genlmsg_multicast()`, which targets `init_net`.
-The reported symptom is an event delivered to the wrong listener. The
-author tested base and patched kernels but gave no kernel version or
-crash trace. |
-| 1.4 Hidden fix | The subject describes routing. The body identifies a
-concrete userspace failure and the test used to verify it. |
+**Step 1.1:** Record: [ASoC: amd: yc] [Add] [DMI quirk so the Acer
+Extensa 215-23 internal DMIC is created].
 
-### Phase 2 — Diff analysis
+**Step 1.2:** Tags on the upstream commit
+`846c8076334f9b3da56a0c2e1e5e48f69a5976b6`:
+- Author: Andrey Starostin `<ndrstrstn@gmail.com>`
+- Committer: Mark Brown `<broonie@kernel.org>` (ASoC maintainer)
+- `Assisted-by: LLM`
+- `Signed-off-by: Andrey Starostin`
+- `Link:
+  https://patch.msgid.link/20261207165042.19853-1-ndrstrstn@gmail.com`
+- `Signed-off-by: Mark Brown`
+- No `Fixes:`, no `Reported-by:`, no `Cc: stable`, no `Tested-by`
+  trailer. The absence of `Fixes:` and `Cc: stable` is expected for a
+  commit in this review. The hardware test is in the mail, below the
+  `---` line.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`drivers/net/wireless/virtual/mac80211_hwsim_main.c`, with 10 insertions
-and 9 deletions across five static functions. |
-| 2.2 Hunk behavior | **1.** `hwsim_mcast_config_msg()` takes a
-namespace and uses it for fallback multicast. **2–3.**
-`hwsim_mcast_new_radio()` accepts and forwards that namespace. **4.**
-`mac80211_hwsim_new_radio()` supplies the wiphy namespace after
-successful registration. **5–6.** `hwsim_mcast_del_radio()` accepts and
-forwards it. **7.** `mac80211_hwsim_del_radio()` supplies the wiphy
-namespace before hardware unregistration. |
-| 2.3 Mechanism | A destination-selection error. The old helper
-explicitly passes `&init_net`. The replacement sends through the
-supplied namespace’s Generic Netlink socket. Request-driven operations
-still use `genl_notify()`, which obtains the namespace from the request.
-[Multicast implementation](/home/sasha/linux-
-cve/include/net/genetlink.h:526) · [Request
-notification](/home/sasha/linux-cve/net/netlink/genetlink.c:1998) |
-| 2.4 Quality | The fix selects the same namespace that local GET and
-DUMP use to decide who can see the radio. It preserves the message
-attributes, multicast group, allocation behavior, and error handling.
-Regression risk is low. [GET filter](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:7036) · [DUMP
-filter](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:7080) |
+**Step 1.3:** Record: The laptop’s digital mic is wired to the AMD ACP6x
+coprocessor. The BIOS does not publish it through ACPI (`_WOV` /
+`AcpDmicConnected`). `acp6x_probe()` consults `yc_acp_quirk_table`,
+misses, and returns `-ENODEV`, so no `acp6x` card is registered and the
+internal microphone is unusable. The fix adds one DMI row. No version
+range is named in the message body. The root cause is a missing quirk,
+not a logic error in the probe.
 
-### Phase 3 — Git history
+**Step 1.4:** Record: This is a hardware quirk, not a disguised cleanup.
+The subject and body describe a real device that does not work.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `62759361eb49` introduced the fallback and `579a05f29611`
-added deletion notifications, both first released in v3.19.
-`100cb9ff40e0` enabled radio management from non-initial namespaces in
-v4.8, establishing the reported scenario. All three are ancestors of
-local `HEAD`. |
-| 3.2 Origin | The committed message has no `Fixes:` trailer. The
-original submission named `100cb9ff40e0`. Its diff added namespace-aware
-creation, GET and DUMP filtering, and namespace-exit cleanup. |
-| 3.3 Related history | `28ef8b49a338` fixed a missing announcement for
-radio index zero. `c74619e7602e` restricted which radios socket release
-removes. Neither corrects the notification destination. |
-| 3.4 Author | Maoyi Xie also authored local wireless fixes
-`240c8d2c717b` and `aa6dcd5c8dd9`, in other drivers. Johannes Berg is
-the listed maintainer for this file and signed off the candidate.
-[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15662) |
-| 3.5 Dependencies | The required namespace accessor and multicast API
-both exist locally. File history, the standalone submission, clean
-application, and successful compilation support taking this commit on
-its own. |
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing-list investigation
+**Step 2.1:** Record: `sound/soc/amd/yc/acp6x-mach.c`, +7/0. One new
+element in `yc_acp_quirk_table`. Single-file, surgical.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by ID. I
-verified v1 from August 9 and v2 from September 4. Both have the same
-patch ID. Berg asked for a commit-message rewrite and questioned the
-`Fixes:` and stable trailers. V2 records their removal. Its newer-
-revision query found no later submission. [V1](https://patch.msgid.link/
-20260809113908.2218030-1-maoyixie.tju@gmail.com) ·
-[Review](https://lore.kernel.org/linux-wireless/cbbf805aae72d8a605cff52a
-5264d1048a476f7c.camel@sipsolutions.net/) · [V2](https://patch.msgid.lin
-k/20260904140300.3402053-1-maoyixie.tju@gmail.com) |
-| 4.2 Reviewers | Both revisions went to Berg, `linux-wireless`, and
-`linux-kernel`. V1 also copied `stable`. Berg’s reply addresses the
-explanation and trailers. The commit records his sign-off. |
-| 4.3 Bug report | In v1, Xie reports reproducing the event misdelivery
-as an unprivileged user in QEMU. V2 records testing with a listener in
-each namespace on base and patched kernels. The archive search found one
-reporting author and no independent test report. [Author’s report](https
-://patch.msgid.link/20260809113908.2218030-1-maoyixie.tju@gmail.com) |
-| 4.4 Series | Both submissions contain a single patch. Comparing their
-patch IDs confirms that the revision changed the explanation while
-retaining the code. |
-| 4.5 Stable discussion | The stable archive returned v1 and Berg’s
-reply. The nomination came from the author. Berg questioned whether the
-trailers were needed, and the retrieved discussion contains no reviewer
-endorsement for stable or technical objection to the implementation.
-[Stable-list reply](https://lore.kernel.org/stable/cbbf805aae72d8a605cff
-52a5264d1048a476f7c.camel@sipsolutions.net/) |
+**Step 2.2:** Record: Before, an Acer system whose `product_name` is
+`Extensa 215-23` does not match the table. After, that vendor/product
+pair sets `driver_data` to `&acp6x_card`, the same card pointer every
+other row uses. The path affected is `acp6x_probe()`’s DMI fallback
+during platform probe.
 
-### Phase 5 — Call paths and reachability
+**Step 2.3:** Record: [Hardware workaround / DMI quirk].
+`DMI_MATCH(DMI_SYS_VENDOR, "Acer")` plus `DMI_MATCH(DMI_PRODUCT_NAME,
+"Extensa 215-23")`. `DMI_MATCH` stores a substring
+(`include/linux/device-id/dmi.h`); `dmi_matches()` uses `strstr()`
+(`drivers/firmware/dmi_scan.c`). That is the same matching the rest of
+this table already uses.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The five modified functions are the common multicast
-helper, the NEW and DEL message builders, and the driver’s radio
-creation and deletion functions listed in 2.2. |
-| 5.2 Callers | The two builders call the common helper. Each builder
-has one caller, its corresponding lifecycle function. Creation runs from
-the netlink NEW handler and module initialization. Deletion runs from
-explicit DEL, socket-release cleanup, namespace exit, and the driver’s
-bulk cleanup. |
-| 5.3 Callees | The builders allocate and finalize a netlink message.
-DEL puts the radio ID and name in it. The driver sends that message
-before unregistering and freeing the hardware. [Deletion
-path](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6215) |
-| 5.4 Reachability | For a destroy-on-close radio, socket release
-reaches `mac80211_hwsim_netlink_notify()`, then `remove_user_radios()`,
-then `mac80211_hwsim_del_radio(..., NULL)`. This reaches the faulty
-branch through an ordinary lifecycle operation. Explicit DEL supplies
-`info`. Module initialization creates its radios in `init_net`. [Socket-
-release cleanup](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:7170) |
-| 5.5 Similar patterns | The common helper contains the driver’s sole
-plain `genlmsg_multicast()` call. Nearby nl80211 code already uses
-`genlmsg_multicast_netns()` with `wiphy_net()` for configuration events.
-[nl80211 example](/home/sasha/linux-cve/net/wireless/nl80211.c:20743) |
+**Step 2.4:** Record: Obviously correct and minimal. It does not change
+locking, APIs, or the probe’s control flow. A hit only assigns the
+existing card and lets registration proceed. Mismatch risk is limited to
+Acer boards whose product string contains `Extensa 215-23`. The reporter
+published the machine’s DMI strings (`sys_vendor: Acer`, `product_name:
+Extensa 215-23`, `board_vendor: MDC`, `board_name: HerbagEX_MDU`) and
+confirmed capture works.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The faulty fallback is present at line 4411. [Local
-driver](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:4411) |
-| 6.2 Application | `git apply --check --verbose` accepted all seven
-hunks with a five-line offset. The local file differs from the
-candidate’s parent in unrelated stop and frame-receive code. No backport
-edits were needed. |
-| 6.3 Equivalent fix | Local history and direct inspection confirm that
-the related cleanup and notification fixes leave this fallback in place.
-|
+**Step 3.1:** Record: The driver and quirk table were introduced by
+`fa991481b8b22` (`ASoC: amd: add YC machine driver using dmic`,
+2021-10-18), named `tags/5.16-rc-ksmbd-fixes~49^2~2^2^2~43^2~1`. `git
+blame` shows the surrounding Acer/Lecoo rows come from later quirk
+additions. The Extensa lines in this checkout are from the candidate
+commit `0b5e4dbe853d8`. They are absent from its parent `c3b949eeb28a`
+and from tag `v7.3.6`.
 
-### Phase 7 — Subsystem context
+**Step 3.2:** Record: No `Fixes:` tag. Nothing to follow. The behavior
+being corrected is the original “no DMI match means `-ENODEV`” probe,
+which is still the behavior in `v7.3.6`.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** `CONFIG_MAC80211_HWSIM` enables a
-virtual 802.11 radio driver used to test mac80211 and wireless userspace
-tools. [Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/Kconfig:1) |
-| 7.2 Activity | The latest 20 local commits under
-`drivers/net/wireless/virtual/` include active work on radio cleanup, TX
-status, and PMSR. Blame independently establishes the much older origin
-of this fallback. |
+**Step 3.3:** Record: `git log --oneline -30 --
+sound/soc/amd/yc/acp6x-mach.c` is a long series of one-model DMI
+additions, plus `c1418abd81f5a` (`Fall back to DMI quirk table when _WOV
+returns 0`). This patch is a single standalone commit, not “patch X/Y”.
+The author’s 7.3.6 test shows this laptop already reaches the DMI table
+when the ACPI method read fails, which `v7.3.6` already does (`goto
+check_dmi_entry` on `ACPI_FAILURE`). The `_WOV == 0` fallback is not
+required for this machine.
 
-### Phase 8 — Impact and risk
+**Step 3.4:** Record: Andrey Starostin has this one commit under
+`sound/soc/amd/yc/`. He is a user of the hardware. Mark Brown committed
+it. AMD ASoC maintainer Vijendar Mukunda was the addressee.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of the hwsim driver who manage or monitor
-simulated radios across network namespaces. The checkout’s `.config`
-disables hwsim by default for this build. |
-| 8.2 Trigger and permissions | Automatic deletion of a radio in a non-
-initial namespace takes the affected path. The socket-close case is
-deterministic. Creating a radio requires `CAP_NET_ADMIN` in the user
-namespace governing the network namespace. A listener needs no such
-capability to join hwsim’s `config` group. Deployment frequency is
-unknown. [Group definition](/home/sasha/linux-
-cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:724) ·
-[Permission check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186) |
-| 8.3 Severity | **MEDIUM.** A listener misses a real lifecycle event,
-and the radio ID and name cross a namespace boundary. The author
-describes the exposed simulator metadata as low value. The documented
-impact is limited to event delivery and metadata visibility. |
-| 8.4 Balance | Moderate benefit for affected users, low implementation
-risk. The change corrects a tested namespace boundary in an existing
-notification with a private, single-file change. |
+**Step 3.5:** Record: No prerequisite commit. The diff only references
+`acp6x_card`, `DMI_MATCH`, and `yc_acp_quirk_table`, all present in
+`v7.3.6` and in this checkout. `git merge-base --is-ancestor` shows
+upstream `846c8076334f` is in `v7.4`, `v7.4-rc7`, and `next-20261208`
+through `next-20261210`. It is not in `v7.4-rc1`, `v7.3.6`, `v7.3.7`, or
+`v7.3.10`.
 
-### Phase 9 — Decision
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** observable misdelivery, unprivileged
-visibility of another namespace’s radio metadata, author testing,
-matching local code, clean application, and successful compilation.
-**Against:** a specialized test driver, limited metadata exposure, and
-the maintainer’s reservation about stable nomination. **Unresolved:**
-deployment prevalence and independent runtime confirmation on this exact
-checkout. |
-| 9.2 Stable criteria | **1. PASS** — destination verified in code and
-behavior tested by the author. **2. PASS** — listeners receive incorrect
-lifecycle information. **3. PASS** — cross-namespace delivery and a lost
-event are a concrete isolation and correctness issue. **4. PASS** — one
-file, +10/−9. **5. PASS** — existing command, attributes, and multicast
-group. **6. PASS** — clean application and successful driver-object
-build. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:7) |
-| 9.3 Exception | None applies. This qualifies as an ordinary bug fix. |
-| 9.4 Decision | Backport the commit to v7.3.6 as written. The verified
-delivery failure and small correction justify inclusion despite the
-driver’s narrow audience. |
+**Step 4.1:** Record: `b4 dig -c 846c8076334f` found the resend at
+https://patch.msgid.link/20261207165042.19853-1-ndrstrstn@gmail.com
+(also an earlier submission,
+`20260914131610.46732-1-ndrstrstn@gmail.com`). `b4 dig -a` shows one
+applied revision: `[PATCH RESEND]` dated 2026-12-07. The body says an
+earlier apply to `for-7.3` (`581289734a6d`, 2026-09-15) was dropped when
+that branch was rebuilt, and that the author knows of no report against
+it. The resend was tested on the laptop on 7.2.3 and 7.3.6: before,
+binding `acp_yc_mach.0` failed with `-ENODEV`; after, the log says
+`Enabling ACP DMIC support via DMI`, card `acp6x` appears, and
+`arecord`/PipeWire record from the internal mic. HDA speaker output
+stayed working. Mark Brown applied it to `broonie/sound.git for-7.4` as
+`846c8076334f`. No NAK.
 
-### Verification
+**Step 4.2:** Record: `b4 dig -w` recipients: Vijendar Mukunda, Venkata
+Prasad Potturu, Mark Brown, Liam Girdwood, `linux-
+sound@vger.kernel.org`, `linux-kernel@vger.kernel.org`. That matches
+`MAINTAINERS` for `sound/soc/amd/` (Mukunda maintainer, Potturu
+reviewer, `linux-sound`).
 
-- **Phase 1:** Identified the repository root and detached `HEAD`,
-  checked the Makefile and `git describe`, and located the exact subject
-  on `origin/master` with a path-limited search. Read the stored commit
-  body and all trailers. The matching project directory had no `memory/`
-  index.
-- **Phase 2:** Read the complete Git diff and numstat, the local
-  lifecycle functions, and the implementations of `genl_notify()`,
-  `genlmsg_multicast()`, and `genlmsg_multicast_netns()`. Confirmed five
-  functions and seven hunks.
-- **Phase 3:** Ran line-limited blame, inspected the origin commits, and
-  checked ancestry at the adjacent release tags and at `HEAD`. Searched
-  path-limited file, function, author, and subsequent upstream history.
-  Checked the maintainer entry.
-- **Phase 4:** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes.
-  Different modes selected different matching revisions, so I read both
-  mailboxes, compared patch IDs, and queried for newer revisions. Direct
-  web opens and some archive queries failed. Successful mailbox queries
-  against `linux-wireless` and `stable` recovered the submissions and
-  review described above.
-- **Phase 5:** Semcode was unavailable. `git grep`, `rg`, and function-
-  body inspection established the callers, callees, socket-release
-  notifier, permission checks, namespace filters, and comparable nl80211
-  event path.
-- **Phase 6:** Compared the candidate parent’s file with `HEAD`,
-  searched local history for equivalent changes, and ran the application
-  check. Applied the patch to a temporary copy of the v7.3.6 driver and
-  built `mac80211_hwsim.o` with `CONFIG_MAC80211_HWSIM=m`. `file` and
-  `nm` confirmed the compiled object and affected symbols. The
-  checkout’s driver source remained clean.
-- **Phase 7:** Read the driver Kconfig, Makefile, documentation, and
-  latest 20 path-limited subsystem commits.
-- **Phase 8:** Cross-checked the reported observations against the DEL
-  payload, config-group flags, Generic Netlink access checks, and
-  destroy-on-close path. Local runtime behavior and the number of
-  affected deployments remain **unverified**.
-- **Phase 9:** Compared the evidence with the checkout’s stable rules
-  and confirmed the candidate is an ancestor of `origin/master`. The
-  recommendation rests on the verified routing error, its reported test,
-  and local applicability.
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The
+reporter is the affected user. Severity is a dead internal microphone on
+this model. WebFetch of lore returned HTTP 403; the thread was read from
+the `b4` mbox instead.
+
+**Step 4.4:** Record: One patch, not a series. The September mail is the
+same change, resent after it was dropped from `for-7.3`.
+
+**Step 4.5:** Record: No stable-list discussion in the saved thread.
+Sashiko’s only note was that `Assisted-by: LLM` fails `checkpatch.pl`
+after `Assisted-by` was removed from the process docs. That is a trailer
+issue, not a code issue. Tool-use disclosure is also below the `---`
+line.
+
+## Phase 5: Code paths
+
+**Step 5.1:** Record: The only modified function-level object is the
+static table `yc_acp_quirk_table`. The consumer is `acp6x_probe()`.
+
+**Step 5.2:** Record: `acp6x_probe` is the `.probe` of platform driver
+`acp_yc_mach` (`module_platform_driver`). The only caller is device core
+on probe. `snd_acp6x_probe()` in `sound/soc/amd/yc/pci-acp6x.c`
+registers the `acp_yc_mach` platform device when the ACP PCI revision is
+Yellow Carp / Rembrandt (`0x60`, `0x6f`, `0x62`) and the pin config is a
+PDM mode (not the HDA-only configs that `break` before device
+registration).
+
+**Step 5.3:** Record: On a match, `acp6x_probe()` calls
+`dmi_first_match()`, `platform_set_drvdata()`, and
+`devm_snd_soc_register_card()`.
+
+**Step 5.4:** Record: Reachable at boot on this laptop when
+`CONFIG_SND_SOC_AMD_YC_MACH` is built (`depends on SND_SOC_AMD_ACP6x &&
+ACPI`). An unprivileged user does not trigger a fault. The user-visible
+result is whether the DMIC card exists. The reporter’s bind/`arecord`
+test is that path.
+
+**Step 5.5:** Record: The file is a list of the same `driver_data =
+&acp6x_card` plus two `DMI_MATCH` lines. `v7.3.6` already has 127 such
+rows; this checkout has 138. One `Extensa 215-23` row. No sibling driver
+needs the same string.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: This checkout is `v7.3.6-9106-gd1461b6bd0c5b`
+(`Makefile`: `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`). `v7.3.6`
+is an ancestor of `HEAD`; `v7.3.7`, `v7.3.10`, and `v7.4` are not.
+`sound/soc/amd/yc/acp6x-mach.c` and `acp6x_probe()`’s “no card →
+`-ENODEV`” path are in `v7.3.6` and in `HEAD`. `Extensa 215-23` is
+absent from `v7.3.6` and from `v7.3.10`. The bug has been present for
+the whole life of the quirk table.
+
+**Step 6.2:** Record: Clean apply. The hunk inserts one struct after the
+Aspire AG14-22P row. The table layout in this tree matches that context.
+No API change to reconcile.
+
+**Step 6.3:** Record: No other Extensa 215-23 fix in `v7.3.6` or
+`v7.3.10`. `git grep` shows a single match in the current file.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: [sound/soc/amd, Yellow Carp machine driver]
+[PERIPHERAL]. It matters to owners of this laptop, not to every system.
+
+**Step 7.2:** Record: Actively extended. The recent history of
+`acp6x-mach.c` is almost entirely new DMI rows for other laptops, which
+is how this driver enables mics the BIOS hides.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific and config-specific
+(`CONFIG_SND_SOC_AMD_YC_MACH`). One Acer model.
+
+**Step 8.2:** Record: Every boot on that model, when the ACP6x machine
+device is created. The reporter reproduced it by binding
+`acp_yc_mach.0`. Not a privilege or memory-safety trigger.
+
+**Step 8.3:** Record: [Internal microphone never appears] [MEDIUM as a
+failure mode, and explicitly in the stable rules as a hardware quirk].
+No oops, hang, or data corruption.
+
+**Step 8.4:** Record: Benefit is high for users of this laptop (the mic
+works) and zero for everyone else. Risk is very low: seven lines, the
+same pattern as the existing table, maintainer-applied, and tested on
+7.3.6, which is the base of this tree. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real missing microphone; tested on the hardware on
+7.2.3 and 7.3.6; applied by Mark Brown; in mainline `v7.4`; seven lines;
+quirk table and `-ENODEV` fallback already in this tree; identical to
+quirks this driver has carried for years. Against: narrow user
+population; failure is loss of one device rather than a crash; an
+earlier copy was once dropped from `for-7.3` during a branch rebuild,
+with no functional complaint. The resend is what landed in `v7.4`.
+Unresolved: lore could not be fetched directly (HTTP 403); the thread
+contents come from `b4`.
+
+**Step 9.2:** Stable checklist:
+1. Obviously correct and tested? PASS. Same table pattern; reporter’s
+   before/after capture test on 7.3.6; Mark Brown applied it.
+2. Fixes a real bug that affects users? PASS. DMIC card is not created;
+   mic is unusable.
+3. Important issue? PASS as a hardware quirk.
+   `Documentation/process/stable-kernel-rules.rst` accepts a real bug or
+   “just add a device ID”, and lists a hardware quirk among the problems
+   that qualify. Severity of the failure itself is loss of the
+   microphone, not a crash.
+4. Small and contained? PASS. +7 lines, one file.
+5. No new features or APIs? PASS. New match row for an existing card.
+6. Can apply to this tree? PASS. Table and probe exist in `v7.3.6` and
+   here; context matches.
+
+**Step 9.3:** Record: Hardware quirk for an existing driver. Same class
+as the DMI entries already in `yc_acp_quirk_table`.
+
+**Step 9.4:** This tree has the Yellow Carp machine driver and the DMI
+fallback that returns `-ENODEV` when the BIOS hides the mic. The entry
+is in mainline `v7.4` and not in the 7.3.6–7.3.10 tags. It is the right
+fix for this checkout.
+
+Verification:
+- [Phase 1] Parsed subject and tags from `git log -1 --format=fuller
+  846c8076334f` and the local patch text. No `Fixes:` or `Cc: stable`.
+- [Phase 2] `git show 0b5e4dbe853d8` and the supplied diff: +7 lines,
+  one `yc_acp_quirk_table` element. Current table read at
+  `sound/soc/amd/yc/acp6x-mach.c` lines 47–68 and probe at 1018–1074.
+- [Phase 2] `DMI_MATCH` is `{ .slot = a, .substr = b }` in
+  `include/linux/device-id/dmi.h`. `dmi_matches()` uses `strstr()` at
+  `drivers/firmware/dmi_scan.c:869`.
+- [Phase 3] `git blame -L 47,75 sound/soc/amd/yc/acp6x-mach.c`: Extensa
+  lines are `0b5e4dbe853d8`. Driver origin `fa991481b8b22` (2021-10-18).
+- [Phase 3] `git merge-base --is-ancestor 0b5e4dbe853d8 HEAD` exit 0.
+  Parent `c3b949eeb28a` has no `Extensa 215-23`.
+- [Phase 3] `git merge-base --is-ancestor 846c8076334f` : in `v7.4` and
+  `v7.4-rc7` and `next-20261208`..`next-20261210`; not in `v7.4-rc1`,
+  `v7.3.6`, `v7.3.7`, `v7.3.10`, or `HEAD`.
+- [Phase 3] `c1418abd81f5a` (`_WOV == 0` fallback) is in `HEAD` and not
+  in `v7.3.6`. `v7.3.6` probe already jumps to `check_dmi_entry` on ACPI
+  method failure. Author tested the DMI-only change on 7.3.6.
+- [Phase 3] `git log --oneline --author="Andrey Starostin" -10 --
+  sound/soc/amd/yc/` returns only this commit.
+- [Phase 4] `b4 dig -c 846c8076334f`, `-a`, and `-w`. Thread saved with
+  `b4 dig -m` and read from `/tmp/extensa-thread.mbox`: test report, DMI
+  strings, Mark Brown “Applied to for-7.4”, Sashiko checkpatch note on
+  `Assisted-by`.
+- [Phase 4] WebFetch of lore.kernel.org returned HTTP 403. Thread
+  content is from `b4`, not from WebFetch.
+- [Phase 5] `acp6x_probe` is the platform `.probe`. `snd_acp6x_probe()`
+  registers `acp_yc_mach` for PDM pin configs (`pci-acp6x.c` around
+  lines 162–252). `CONFIG_SND_SOC_AMD_YC_MACH` in
+  `sound/soc/amd/Kconfig`.
+- [Phase 6] `git describe HEAD` → `v7.3.6-9106-gd1461b6bd0c5b`. Makefile
+  `7.3.6`. `v7.3.6` is an ancestor of `HEAD`; `v7.3.7` and `v7.4` are
+  not. `git grep Extensa 215-23` on `v7.3.6` and `v7.3.10`: no match.
+  `v7.3.6` quirk count 127 `driver_data` rows; probe returns `-ENODEV`
+  when the table misses.
+- [Phase 7] `MAINTAINERS` “AMD ASoC DRIVERS”: Vijendar Mukunda, reviewer
+  Venkata Prasad Potturu, list `linux-sound`.
+- [Phase 8] Failure mode taken from the commit message and the
+  reporter’s bind/`arecord` test, not from a crash trace.
+- UNVERIFIED: No independent second-user report beyond the author. No
+  stable-list thread was readable via WebFetch.
 
 **YES**
 
- .../wireless/virtual/mac80211_hwsim_main.c    | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-index ea56b87cf0ea6..bcc24eb87107d 100644
---- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-+++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -4401,15 +4401,15 @@ struct hwsim_new_radio_params {
- 	bool background_radar;
- };
- 
--static void hwsim_mcast_config_msg(struct sk_buff *mcast_skb,
-+static void hwsim_mcast_config_msg(struct sk_buff *mcast_skb, struct net *net,
- 				   struct genl_info *info)
- {
- 	if (info)
- 		genl_notify(&hwsim_genl_family, mcast_skb, info,
- 			    HWSIM_MCGRP_CONFIG, GFP_KERNEL);
- 	else
--		genlmsg_multicast(&hwsim_genl_family, mcast_skb, 0,
--				  HWSIM_MCGRP_CONFIG, GFP_KERNEL);
-+		genlmsg_multicast_netns(&hwsim_genl_family, net, mcast_skb, 0,
-+					HWSIM_MCGRP_CONFIG, GFP_KERNEL);
- }
- 
- static int append_radio_msg(struct sk_buff *skb, int id,
-@@ -4493,7 +4493,8 @@ static int append_radio_msg(struct sk_buff *skb, int id,
- 	return 0;
- }
- 
--static void hwsim_mcast_new_radio(int id, struct genl_info *info,
-+static void hwsim_mcast_new_radio(int id, struct net *net,
-+				  struct genl_info *info,
- 				  struct hwsim_new_radio_params *param)
- {
- 	struct sk_buff *mcast_skb;
-@@ -4513,7 +4514,7 @@ static void hwsim_mcast_new_radio(int id, struct genl_info *info,
- 
- 	genlmsg_end(mcast_skb, data);
- 
--	hwsim_mcast_config_msg(mcast_skb, info);
-+	hwsim_mcast_config_msg(mcast_skb, net, info);
- 	return;
- 
- out_err:
-@@ -6195,7 +6196,7 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
- 	hwsim_radios_generation++;
- 	spin_unlock_bh(&hwsim_radio_lock);
- 
--	hwsim_mcast_new_radio(idx, info, param);
-+	hwsim_mcast_new_radio(idx, wiphy_net(data->hw->wiphy), info, param);
- 
- 	return idx;
- 
-@@ -6213,7 +6214,7 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
- }
- 
- static void hwsim_mcast_del_radio(int id, const char *hwname,
--				  struct genl_info *info)
-+				  struct net *net, struct genl_info *info)
- {
- 	struct sk_buff *skb;
- 	void *data;
-@@ -6239,7 +6240,7 @@ static void hwsim_mcast_del_radio(int id, const char *hwname,
- 
- 	genlmsg_end(skb, data);
- 
--	hwsim_mcast_config_msg(skb, info);
-+	hwsim_mcast_config_msg(skb, net, info);
- 
- 	return;
- 
-@@ -6251,7 +6252,7 @@ static void mac80211_hwsim_del_radio(struct mac80211_hwsim_data *data,
- 				     const char *hwname,
- 				     struct genl_info *info)
- {
--	hwsim_mcast_del_radio(data->idx, hwname, info);
-+	hwsim_mcast_del_radio(data->idx, hwname, wiphy_net(data->hw->wiphy), info);
- 	debugfs_remove_recursive(data->debugfs);
- 	ieee80211_unregister_hw(data->hw);
- 	device_release_driver(data->dev);
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 2d5772370aaa2..d2faa67c472b6 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -52,6 +52,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Aspire AG14-22P"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Extensa 215-23"),
++		}
++	},
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
 -- 
 2.53.0
 
