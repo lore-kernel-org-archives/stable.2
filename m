@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874769;
-	b=rQZtPdN7O57/xB4C4IW8Srxq7as4VZ2C1u35OaXaBQzeJovJvObcbfAEGJT6f5mc2tZd
-	 wrB5Tli2Ejgv5xxp26v4a9fz+O3zKXa+fIy/x5KgfRczp07JU81JgdpPRnTF1v2J67w1M
-	 JzXZOZaq/QhZ/GyEI4X12mK5fKA9Ir5bms1rQoYrERbxFAynSTbgiwrso5ZZvmbjGrp2j
-	 caHkbKCHwHN0Kzwc1qK3O/aH8O2dl8q4HoZA9PsmSSTdV/WxvskfM6FhL/mYjKxpzVipM
-	 RJtPgLi3ss3vGnSQW3BFiTdsPuGt7HVHIaoorYFR3qYOD6kZTfc+Ru/XmWV7Ntjd8NQ==
+	t=1797874774;
+	b=QxFT0rz/9cSuT693T8fLYfDEE2bqIlLinFfNmPWC6D55c/34ff0nh3Jj96VqyC6nM97A
+	 PrLZYQEye/kYECleO6rVZZjCpQF8W0m6XIqlfHTsJ8o0qbwqjZv6toVBuFDE/ttH2cBtQ
+	 B8KvqK4yz4swzzTc0I3cKz3ne/f8NuInzMSHyqd8MqmOOTaYvYDvsGj/PgdQhVoibq9xA
+	 SyuaVTIU2hRWrwXYyPuRvGUfwUbtjcs4a36lETDKuD/spUh2yzS0DMpOMxl7s0gXVmJgN
+	 7NbMKc7evNPF/s7d2nVnovNOrDj82+bJX1o4g8svtsSb7+207BFG9QXgHJ1YsmwhsKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874774;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=piil6UyLLqMWOruphW6YhjVGsg/cP4ieG23d6BiscG4=;
-	b=tIfyT1NbQZx4VXDzbtqCa233GybHD5BFp0YXRwgMmYu7XfW9h8qUeoKAPV7FkYljIKP3
-	 HEeXnyTohMfExlpQ7p6vdEwsZfrL++sv6DWgRuQo+n7/jTk+Sp5YkjFnAiptO2xG0Hghj
-	 X394slic0ZzvtuHq+6mesMJqbwCVoFkNhgwAZFvUfoi6rEej85YaDlcdB3xsBk1wZOw58
-	 UzyNMWGrNU117TIrj59vpgeCVCg51FPnv/tLpzS7mXfI+80OlSUFmxwJ2qLFemV23eWrl
-	 FnmjmK/fTNE7RGDvCl6ULHIp0p7b1kTQpV51pPhTtZeavURIyuS+AVmsWbeEo8WcxXQ==
+	bh=v7mAketnkPf9yty9flpa0Az4n1O0HIY6FyYVUIou3gg=;
+	b=xpmYV3Yo1Soujp9JDmqwtbsURK6e3KTnBGsdwbBUc63Qb6OIin0gFLrZMuAem/ncQkVh
+	 ufXxaqv6irXSkaDmHskFNOOfrWDcE6ARKEfbhTGyUMWHgdHySzzRDzw3GaTZalnEe8t+I
+	 SC/IjLX5vmuqQ26A0rSuSeNdT5eDiIdmdRpd9VeWytN31c12O8AawScI3L3l7q64+065D
+	 u0z1/ZnLd886dD3CQen/bcCkbo3Crr/kBsBE/GwsdoIlxOvkUiHvDo5Y8Qak24ge2sJIp
+	 aFYJ0D0+3UeeOVMkswrbFhtDYW2s9YOUguuq4eio54OR18E0am6EUGROK1oTjn95nuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDZXhoF5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkSn9tp5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6E1606B9BF;
-	Mon, 21 Dec 2026 17:39:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C40A56148050;
+	Mon, 21 Dec 2026 17:39:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDZXhoF5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD31F1F000E4;
-	Mon, 21 Dec 2026 17:39:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkSn9tp5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685D61F000DA;
+	Mon, 21 Dec 2026 17:39:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874769;
-	bh=piil6UyLLqMWOruphW6YhjVGsg/cP4ieG23d6BiscG4=;
+	s=k20260515; t=1797874774;
+	bh=v7mAketnkPf9yty9flpa0Az4n1O0HIY6FyYVUIou3gg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iDZXhoF5TB3fMkNqFJW5RfMs3l8oP2NhH8i+83VYFF6q97ihmt09FeTK1tyknv4Kb
-	 jtb7ewRUmfvAMM0rIO28V+d+vM3fruThgWlNLY5jPeTRl8Wfs39+1RKnvWHmeeWABg
-	 aHni2pRPqjzHuvb/XAnjJuDr7VqBI19PSb64jeHVK25HwElDW/YrsQsdtgdQxVb0nw
-	 P7tJ+mJfFa5VfUCoYJHk6k32gRNBomeCwps+NkmesZm6OSLdKse14tv9nvtnM/Sj+f
-	 1qB8yc6WfJl0Wsn+mgXuc68yqSRJXXnJrv28RNNHa4FctWwVYZGZe6PwLT6EQX99e3
-	 maD4XzPD6ecsA==
+	b=hkSn9tp5VqtxzPPUT6RpOmtLZo1yAJVQyklTblFnBMDL9S+X5gT60LbPo4r2dYM8+
+	 Mbnt+zvpslcA+Vbeg0RCezRJi42CsATR3z+j4Qhk1Whs351Vu4p583ko12g3RF7ln4
+	 fYVgaEAoC13+WwgG+I6gZdr5hKOPO1aK2Sl6MJBg6rJ4HuT0lFhopmohklSGQO3bQq
+	 w5S9P5IV9opYUuCgZm8BaOgEsPIO3ictHjPxiPLk8BDTgL0C3EpbUR7E1uQiuZ9BvO
+	 UJqjX8qr4t82gglvcYUpNvhQI3YS5QaMP7vmLtjMv5RwtwzyXP/2/UmZoZ/uEW9I4r
+	 8ZEp9YVWojZ4w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Justin Chen <justin.chen@broadcom.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Bob Song <songxiebing@kylinos.cn>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	justinpopo6@gmail.com,
-	alcooperx@gmail.com,
-	kishon@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-phy@lists.infradead.org
-Subject: [PATCH AUTOSEL 7.3-6.6] phy: broadcom: brcm-usb: unwind late probe failures
-Date: Mon, 21 Dec 2026 12:02:46 -0500
-Message-ID: <20261221171316.1184659-851-sashal@kernel.org>
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda: Reset response counter when a verb times out
+Date: Mon, 21 Dec 2026 12:02:49 -0500
+Message-ID: <20261221171316.1184659-854-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,392 +71,214 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+From: Bob Song <songxiebing@kylinos.cn>
 
-[ Upstream commit 21cddea2dd1f1b32f0800c119d98375533ca17e4 ]
+[ Upstream commit 51ee6ce2418cb41698f1bfb9fc2f08d0e274c68e ]
 
-brcm_usb_phy_probe() registers a PM notifier and may create a sysfs group
-before registering the OF PHY provider. If provider registration fails,
-probe returns the error with those resources still active.
+On some controllers the HDA link reports a verb timeout and the driver
+falls back to polling mode.  After that, every subsequent verb sent to
+that codec address keeps timing out (roughly one second per verb), while
+the hardware itself looks perfectly healthy: the RIRB write pointer keeps
+advancing, interrupts are still delivered, and verbs that carry no reply
+payload -- notably writes -- still take effect on the codec.
 
-Track which optional resources were installed and remove them on the late
-provider-registration failure path. Use the same state in remove() so
-cleanup matches probe progress.
+The reason is that bus->rirb.cmds[addr] is incremented for every verb and
+only decremented in snd_hdac_bus_update_rirb() when a matching RIRB
+response is read, without any rollback for a response that never arrives.
+A controller that cannot fall back to the single-command mode
+(chip->fallback_to_single_cmd == 0, e.g. the ACPI platform, Tegra and CIX
+controllers) returns an error right away and never performs the bus reset
+that would reinitialize CORB/RIRB and clear the counter, so a single lost
+response leaves bus->rirb.cmds[addr] non-zero forever.  Each following
+verb then still gets one response that only brings the count back to the
+stale baseline of 1, and snd_hdac_bus_get_response() keeps timing out even
+though the codec answers normally.
 
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reviewed-by: Justin Chen <justin.chen@broadcom.com>
-Link: https://patch.msgid.link/20260615070123.51155-1-pengpeng@iscas.ac.cn
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Handle it in the core helper snd_hdac_bus_exec_verb_unlocked(): whenever
+get_response() reports an error, reset the pending counter for the codec
+address, so a late response is simply treated as a spurious response and
+the following verbs recover.  Doing it here covers all HD-audio
+controllers instead of relying on each controller's fallback setting.
+
+Add a small helper snd_hdac_bus_reset_response_counter() for this.
+
+Signed-off-by: Bob Song <songxiebing@kylinos.cn>
+Link: https://patch.msgid.link/20261010082724.1653199-1-songxiebing@kylinos.cn
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `21cddea2dd1f1` to the checked-out Linux v7.3.6 tree.** If OF
-PHY provider registration fails, the driver core frees the Broadcom
-driver’s private data while its embedded PM notifier can still be
-registered. A later system sleep notification can therefore access freed
-memory. The patch closes that lifetime gap, applies to the exact local
-source, and compiled for ARM64. [Local driver](/home/sasha/linux-
-cve/drivers/phy/broadcom/phy-brcm-usb.c:547) · [Driver-core failure
-path](/home/sasha/linux-cve/drivers/base/dd.c:707)
+## Verdict: backport ALSA: hda: Reset response counter when a verb times
+out (mainline 51ee6ce2418cb) to v7.3.6
 
-### Phase 1 — Commit message
+**Bug and impact.** Every verb sent through CORB/RIRB increments
+`bus->rirb.cmds[addr]`. The counter only goes down when a matching RIRB
+response arrives, and nothing rolls it back when a response is lost.
+Only the Intel controller sets `fallback_to_single_cmd`, so on every
+other HDA controller (Tegra, ACPI, CIX and the rest) a timeout returns
+`-EIO` with no bus reset. One lost response then leaves the counter
+stuck at 1 or more for good. Every later verb to that codec waits out
+the full 1 second in `snd_hdac_bus_get_response_rirb()`, even though the
+codec answers normally. Audio on that codec stays degraded or unusable
+until reboot. This is a lasting, user-visible failure on real platforms,
+including NVIDIA Tegra.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `phy: broadcom: brcm-usb`. The verb is
-**unwind**. The stated intent is to release resources acquired before a
-late probe failure. |
-| 1.2 Tags | `Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>` ·
-`Reviewed-by: Manivannan Sadhasivam
-<manivannan.sadhasivam@oss.qualcomm.com>` · `Reviewed-by: Justin Chen
-<justin.chen@broadcom.com>` · `Signed-off-by: Vinod Koul
-<vkoul@kernel.org>`. The only other trailer is the `Link:` to the
-[original submission](https://patch.msgid.link/20260615070123.51155-1-
-pengpeng@iscas.ac.cn). |
-| 1.3 Body | The author identifies two resources that outlive failed
-probe: the PM notifier and any successfully created sysfs group. The
-message gives the failing operation and its ordering. It contains no
-crash trace, affected-version claim, reproducer, or field report. |
-| 1.4 Hidden fix | The missing cleanup is explicit. The more serious
-consequence, a dangling notifier in a global callback chain, follows
-from the local code. |
+**The fix.** It adds a 3-line helper that zeroes `bus->rirb.cmds[addr]`
+under `reg_lock`, and calls it in the two error paths of
+`snd_hdac_bus_exec_verb_unlocked()`. A response that arrives late is
+then logged as "spurious" by the existing rate-limited message and
+dropped.
 
-### Phase 2 — Diff analysis
+**Stable rules check:**
+1. Obviously correct and tested: PASS. Small and easy to read; Takashi
+   Iwai applied it after v1→v3 review, and v3 is the version that went
+   in.
+2. Real bug: PASS. A permanent per-codec timeout after one lost
+   response.
+3. Important: PASS. HDA audio stops working properly, with about 1 s of
+   stall per verb.
+4. Small and contained: PASS. About 25 lines across 3 files in
+   `sound/hda/core`.
+5. No new features or APIs: PASS. The helper is internal (declared in
+   `local.h`, not exported).
+6. Applies to this tree: PASS. It applies cleanly.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/phy/broadcom/phy-brcm-usb.c`, with
-**25 insertions and 4 deletions**. It changes the private
-`brcm_usb_phy_data` structure, `brcm_usb_phy_probe()`, and
-`brcm_usb_phy_remove()`. |
-| 2.2 Before and after | **Private state:** two flags start false
-because probe uses `devm_kzalloc()`. **Notifier registration:** probe
-now checks the result, warns on error, and records success. **Sysfs
-creation:** probe records success and retains the existing warning on
-error. **Provider registration:** success returns zero. Failure removes
-the recorded sysfs group, unregisters the recorded notifier, and returns
-the original provider error. **Normal removal:** the same flags govern
-both releases. |
-| 2.3 Mechanism | This fixes an error-path resource leak with a use-
-after-free consequence. The notifier is embedded in the managed
-allocation. The sysfs handlers separately fetch and dereference driver
-data, which the core clears after releasing managed resources. [PM
-callback](/home/sasha/linux-cve/drivers/phy/broadcom/phy-brcm-usb.c:81)
-· [Sysfs handler](/home/sasha/linux-cve/drivers/phy/broadcom/phy-brcm-
-usb.c:226) · [Core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-|
-| 2.4 Quality | The cleanup runs while private state is still valid and
-releases the two resources in reverse acquisition order. With
-`CONFIG_PM_SLEEP` disabled, both notifier helpers are matching no-ops.
-The change adds no lock, public interface, or hardware-programming
-operation. [PM helper definitions](/home/sasha/linux-
-cve/include/linux/suspend.h:489) |
+**Risks:**
+- If a response comes back late, right after the next verb is issued,
+  that next verb could read the stale value. This is minor compared with
+  the current state, where the codec is broken until reboot.
+- On Intel, the timeout path already resets the bus or switches to
+  single_cmd mode. Zeroing the counter there just repeats work the reset
+  already does, so it changes nothing.
 
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `415060b21f318` introduced sysfs creation before provider
-registration. It first appears in the v4.15 release cycle.
-`42fed57046fc7` introduced the PM notifier and its remove-only
-unregister. It first appears in v5.17-rc4. Both commits are ancestors of
-local `HEAD`. |
-| 3.2 Fixes trailer | There is no `Fixes:` trailer. Blame and the
-introducing diffs independently identify both origins. |
-| 3.3 File history | `d9e100829fca6` added sysfs removal on normal
-driver removal. Its diff leaves the provider-error return untouched.
-More recent changes include the platform remove-callback conversion,
-BCM74110 support, and module-alias removal. The candidate is standalone.
-|
-| 3.4 Author | Pengpeng Hou is a PHY contributor. Author-filtered
-upstream history also shows Samsung and StarFive PHY error-handling
-fixes. The local maintainer entry names Justin Chen and Al Cooper for
-this driver. [Driver maintainers](/home/sasha/linux-
-cve/MAINTAINERS:5419) |
-| 3.5 Prerequisites | The candidate uses registration and removal APIs
-already present in the checkout. The local file matches the candidate’s
-parent blob exactly. No prerequisite cherry-pick or adaptation is
-required. |
-
-### Phase 4 — Mailing-list research
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the patch ID. Its
-revision search found one v1 submission. Justin Chen and Manivannan
-Sadhasivam reviewed it, and Vinod Koul acknowledged applying it
-upstream. The five-message thread contains no NAK or stable nomination.
-An automated review raised two **pre-existing** issues: the shared sysfs
-attribute array and clock handling on earlier initialization errors.
-[Original patch](https://lists.openwall.net/linux-kernel/2026/06/15/451)
-· [Reviewer reply](https://lists.openwall.net/linux-
-kernel/2026/09/08/748) · [Maintainer
-reply](https://lists.openwall.net/linux-kernel/2026/09/13/425) |
-| 4.2 Recipients | `b4 dig -w` identified both Broadcom driver
-maintainers, the Broadcom review list, Vinod Koul, Neil Armstrong,
-`linux-phy`, `linux-kernel`, and the author. Justin Chen is a listed
-driver maintainer. Manivannan Sadhasivam is a listed generic PHY
-reviewer. [PHY maintainers](/home/sasha/linux-cve/MAINTAINERS:10996) |
-| 4.3 Bug report | The linked message is the patch submission. The
-retrieved thread contains no separate reporter, sanitizer result,
-hardware test, or count of affected users. |
-| 4.4 Series | The maintainer identified the submission as 1/1. Hou
-posted a similar fix for a TI PHY the same day in a separate submission
-touching a different driver. [TI
-submission](https://lists.openwall.net/linux-kernel/2026/06/15/456) |
-| 4.5 Stable discussion | I found no independent stable-specific
-discussion in the indexed results. Direct stable-archive queries
-returned HTTP 403, including on retry, so the wider archive history is
-**unverified**. |
-
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The two modified functions are `brcm_usb_phy_probe()`
-and `brcm_usb_phy_remove()`. The existing `brcm_pm_notifier()` and sysfs
-handlers establish the lifetime requirements. |
-| 5.2 Callers | The platform driver installs the two functions as
-`.probe` and `.remove`. `platform_probe()` invokes the former during
-binding. `platform_remove()` invokes the latter during removal. A driver
-probe error branches past `device_remove()` in `really_probe()`.
-[Platform callbacks](/home/sasha/linux-cve/drivers/base/platform.c:1481)
-· [Probe error handling](/home/sasha/linux-cve/drivers/base/dd.c:764) |
-| 5.3 Callees | `__devm_of_phy_provider_register()` can return `-ENOMEM`
-from its devres allocation or the underlying provider allocation.
-`register_pm_notifier()` links the embedded block into the blocking PM
-chain. `unregister_pm_notifier()` removes it. `sysfs_remove_group()`
-removes entries described by the attribute group. [PHY
-provider](/home/sasha/linux-cve/drivers/phy/phy-core.c:1223) · [PM
-chain](/home/sasha/linux-cve/kernel/power/main.c:156) · [Sysfs
-removal](/home/sasha/linux-cve/fs/sysfs/group.c:310) |
-| 5.4 Reachability | Failed binding reaches `device_unbind_cleanup()`,
-which releases devres and clears driver data. A subsequent system sleep
-transition traverses the PM chain. Separately, a surviving mode
-attribute exposes a userspace read callback that expects valid driver
-data. These paths establish the consequences by code inspection.
-[Suspend notification](/home/sasha/linux-cve/kernel/power/suspend.c:376)
-· [Attribute callback](/home/sasha/linux-cve/drivers/phy/broadcom/phy-
-brcm-usb.c:226) |
-| 5.5 Similar patterns | A scoped search found this PM-notifier/sysfs
-registration pair only in this driver under `drivers/phy/broadcom/`. The
-relevant historical parallel is the same driver’s normal-unbind fix,
-`d9e100829fca6`. |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138e`. The checked-out probe returns
-`PTR_ERR_OR_ZERO(phy_provider)` directly. Both explicit releases are in
-`.remove()`. [Local probe return and removal](/home/sasha/linux-
-cve/drivers/phy/broadcom/phy-brcm-usb.c:583) |
-| 6.2 Backport difficulty | **Clean apply.** The local preimage is
-`59d756a10d6cb`. `git apply --check` passed, and applying the diff to a
-temporary copy produced the exact candidate postimage `e606db489698a`.
-The patched driver object compiled with ARM64 defconfig and the Broadcom
-USB PHY enabled. |
-| 6.3 Equivalent fix | The normal-unbind sysfs fix is present. File
-history, the current probe body, and the exact preimage confirm that the
-late-error cleanup is still missing. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL, platform-specific.** This is the
-Broadcom STB USB PHY driver. Its Kconfig entry identifies it as required
-by the corresponding XHCI, EHCI, and OHCI drivers. [Driver
-Kconfig](/home/sasha/linux-cve/drivers/phy/broadcom/Kconfig:94) |
-| 7.2 Activity | The generic PHY subsystem and Broadcom directory both
-have recent changes in local history. The last local change to this
-particular source file was the August 2025 module-alias removal. The
-faulty ordering predates it. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Systems binding a matching device-tree node with
-`CONFIG_PHY_BRCM_USB` enabled. The notifier consequence requires
-`CONFIG_PM_SLEEP`. The sysfs consequence requires successful creation of
-actual attributes. [Device match table](/home/sasha/linux-
-cve/drivers/phy/broadcom/phy-brcm-usb.c:337) |
-| 8.2 Trigger | Provider registration must fail late in probe.
-Allocation failure is a verified path. Its field frequency and an
-unprivileged way to induce it are unverified. Once the stale sysfs state
-exists, `dr_mode` has ordinary read permissions. |
-| 8.3 Severity | **HIGH.** A PM chain entry can refer to freed kernel
-memory. A surviving sysfs handler can dereference cleared driver data.
-Either can cause a kernel fault. I found no report of an observed crash
-in the reviewed thread. |
-| 8.4 Trade-off | **High benefit on the affected failure path, low
-regression risk.** The patch closes a concrete lifetime gap without
-changing PHY operation on successful registration. One limit matters:
-sysfs removal walks the current shared attribute array. If another
-instance has shortened that array since creation, `dual_select` can
-still be missed. That pre-existing limitation does not impair the
-notifier fix. [Driver’s shared array update](/home/sasha/linux-
-cve/drivers/phy/broadcom/phy-brcm-usb.c:559) · [Sysfs removal
-loop](/home/sasha/linux-cve/fs/sysfs/group.c:20) |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The case for backporting rests on the verified provider
-failure, the driver core’s release of notifier storage, the exact source
-match, review by a driver maintainer, and successful build and cleanup
-checks. The limitations are the narrow trigger, the shared-array issue,
-and the absence of a hardware runtime result. Field incidence and wider
-stable-list discussion remain unverified.
-
-**9.2 Record:** I applied the six requested criteria against the [local
-stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:6).
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | **PASS** | Ownership and release order
-follow from the code. The patched ARM64 object built. All eight
-combinations of notifier, sysfs, and provider success or failure passed
-a mocked test of the patched cleanup blocks. |
-| Fixes a real bug | **PASS** | The local error path releases private
-storage while the PM chain can retain its address. |
-| Important issue | **PASS** | Kernel use-after-free and stale sysfs
-access have potential crash impact. |
-| Small and contained | **PASS** | One driver file, 25 insertions, 4
-deletions. The standard Git diff is 68 lines including headers and
-context. |
-| No new feature or API | **PASS** | The additions are private
-bookkeeping, a diagnostic, and teardown calls. |
-| Applies to this tree | **PASS** | Clean application, exact postimage,
-successful target-object build. |
-
-**9.3 Record:** No device-ID, quirk, DT, build, or documentation
-exception is needed. This qualifies as a driver lifetime fix.
-
-**9.4 Record:** The verified use-after-free path and low-risk, directly
-applicable fix justify backporting to this checkout.
+### Phase notes
+- **Phase 1:** Subject "ALSA: hda: Reset response counter…" is an
+  implicit fix. Tags: author SoB, Link (v3), maintainer SoB from Takashi
+  Iwai. No Reported-by or Fixes tag. The body explains the mechanism
+  (counter increments with no rollback, no bus reset when fallback is
+  off) and the symptom (about 1 s timeout per verb, permanently). It is
+  a real bug fix.
+- **Phase 2:** In `bus.c`, the error branches of both `get_response()`
+  calls now reset the counter. In `controller.c`, the new helper
+  `snd_hdac_bus_reset_response_counter()` bounds-checks `addr` and takes
+  `reg_lock` with irqs disabled, the same locking that
+  `get_response_rirb` uses. Bug class: state/accounting logic leading to
+  a lasting hang-like failure. Fix quality is good; it is minimal.
+- **Phase 3:** The counter logic dates back to the original hdac core
+  and is present in 7.3.6. No prerequisites: `guard()` locking is
+  already in this tree (39f374ce54ca2). Mainline has no follow-up or
+  revert after 51ee6ce2418cb. The fix is standalone. The author is an
+  occasional contributor; the maintainer applied it.
+- **Phase 4:** `b4 dig -a` shows v1 (2026-10-09), v2 and v3
+  (2026-10-10); the applied commit is v3, the latest. I did not read the
+  full review thread or check the stable list.
+- **Phase 5:** Caller is `codec_exec_verb()` in
+  `sound/hda/common/codec.c:51`, which every HDA codec access goes
+  through. It runs on the normal path (probe, mixer, jack, PM),
+  reachable through ordinary audio use. `rirb.cmds[addr]` is decremented
+  only in `snd_hdac_bus_update_rirb()` and zeroed only in
+  `snd_hdac_bus_init_cmd_io()`, which confirms the commit message's
+  analysis.
+- **Phase 6:** The tree is v7.3.6 and the buggy code is present
+  unchanged (`bus.c:104-133`, `controller.c:243`, `:290-293`). `git
+  apply --check` of the mainline patch: CLEAN. No equivalent fix is
+  already in the tree.
+- **Phase 7:** `sound/hda` is an IMPORTANT subsystem, since HDA audio is
+  on most x86 and many ARM platforms. It is actively maintained.
+- **Phase 8:** Affected: all non-Intel HDA controllers, plus Intel
+  during transient conditions. Trigger: any single lost RIRB response.
+  Severity: HIGH, because audio on that codec stays broken. Benefit is
+  high and risk is low.
 
 ### Verification
-
-- **Phase 1.** Read the supplied message and `git show -s
-  --format=fuller 21cddea2dd1f1`. Subject, body, author, reviewers,
-  link, and sign-offs matched.
-- **Phase 2.** Compared both Git blobs, inspected every changed block,
-  and ran `git diff --numstat` and `git diff --check`. Confirmed one
-  file, `+25/−4`, and a clean whitespace check.
-- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
-  diffs, and checked release boundaries and local ancestry with `git
-  merge-base --is-ancestor`. Path-limited file, author, and subject
-  histories confirmed the origins, related changes, and contributor
-  context.
-- **Phase 4.** Ran `b4 dig` in match, revision, recipient, and mbox
-  modes. Read all five messages. Independently computed the same stable
-  patch ID, `d08594b5e7c4`, from the email and Git diff. The maintainer
-  reply’s commit `402266bacb702` has the same preimage and postimage.
-  Mailing-list mirrors corroborated the submission and review. Direct
-  archive searches returned 403.
-- **Phase 5.** Semcode was unavailable. Used scoped `git grep` and
-  source inspection to trace the platform callbacks, provider
-  allocations, failed-probe cleanup, devres release, PM chain, and sysfs
-  dispatch. Checked sibling drivers for the same registration pattern.
-- **Phase 6.** Verified the version using `git describe HEAD` and the
-  Makefile. Checked local file identity, clean patch application, and
-  the resulting blob hash. Cross-compiled the patched source in a
-  temporary build with `CONFIG_PHY_BRCM_USB`, `CONFIG_OF`, and
-  `CONFIG_PM_SLEEP` enabled. The first build hit a temporary space
-  error. The retry completed, and object inspection confirmed AArch64
-  code referencing the real notifier, sysfs, and provider APIs.
-- **Phase 7.** Read the driver and framework entries in `MAINTAINERS`,
-  the driver Kconfig and match table, and the latest 20 path-limited
-  commits for both `drivers/phy/` and `drivers/phy/broadcom/`.
-- **Phase 8.** Checked notifier behavior with and without PM sleep,
-  sysfs permissions, driver-data clearing, and the shared-array removal
-  loop. A host test using the patched registration and cleanup blocks
-  with mocked APIs verified the returned provider error, release order,
-  and exactly-once cleanup across eight cases. Hardware behavior and
-  field incidence remain unverified.
-- **Phase 9.** Compared the findings with the checkout’s stable rules.
-  The decision rests on local code, applicability, and bounded test
-  results.
+- [Phase 6] `git describe HEAD` gave v7.3.6. Read `bus.c:100-133` and
+  `controller.c:225-360`; the code is unchanged from the patch's
+  preimage.
+- [Phase 2/5] `grep fallback_to_single_cmd` finds it set only in
+  `sound/hda/controllers/intel.c:1826`. `azx_rirb_get_response()`
+  returns `-EIO` with no reset when it is 0 (`common/controller.c:805`).
+- [Phase 5] Caller confirmed: `sound/hda/common/codec.c:51`.
+- [Phase 3] `git log origin/master` in `~/linux`: commit 51ee6ce2418cb
+  is upstream, with no later fix or revert touching these files.
+- [Phase 4] `b4 dig -a`: v1, v2 and v3 exist; the applied version is v3.
+- [Phase 6] `git apply --check` of the upstream patch on 7.3.6: clean.
+- UNVERIFIED: I did not read the reviewer comments on v1/v2, how often
+  responses are lost on non-Intel hardware in practice, or the stable
+  list history.
 
 **YES**
 
- drivers/phy/broadcom/phy-brcm-usb.c | 29 +++++++++++++++++++++++++----
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ sound/hda/core/bus.c        |  6 +++++-
+ sound/hda/core/controller.c | 19 +++++++++++++++++++
+ sound/hda/core/local.h      |  2 ++
+ 3 files changed, 26 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/phy/broadcom/phy-brcm-usb.c b/drivers/phy/broadcom/phy-brcm-usb.c
-index 59d756a10d6cb..e606db489698a 100644
---- a/drivers/phy/broadcom/phy-brcm-usb.c
-+++ b/drivers/phy/broadcom/phy-brcm-usb.c
-@@ -71,6 +71,8 @@ struct brcm_usb_phy_data {
- 	int			wake_irq;
- 	struct brcm_usb_phy	phys[BRCM_USB_PHY_ID_MAX];
- 	struct notifier_block	pm_notifier;
-+	bool			pm_notifier_registered;
-+	bool			sysfs_group_created;
- 	bool			pm_active;
- };
- 
-@@ -545,7 +547,11 @@ static int brcm_usb_phy_probe(struct platform_device *pdev)
- 		return err;
- 
- 	priv->pm_notifier.notifier_call = brcm_pm_notifier;
--	register_pm_notifier(&priv->pm_notifier);
-+	err = register_pm_notifier(&priv->pm_notifier);
-+	if (err)
-+		dev_warn(dev, "Error registering PM notifier\n");
-+	else
-+		priv->pm_notifier_registered = true;
- 
- 	mutex_init(&priv->mutex);
- 
-@@ -561,6 +567,8 @@ static int brcm_usb_phy_probe(struct platform_device *pdev)
- 	err = sysfs_create_group(&dev->kobj, &brcm_usb_phy_group);
- 	if (err)
- 		dev_warn(dev, "Error creating sysfs attributes\n");
-+	else
-+		priv->sysfs_group_created = true;
- 
- 	/* Get piarbctl syscon if it exists */
- 	rmap = syscon_regmap_lookup_by_phandle(dev->of_node,
-@@ -581,16 +589,29 @@ static int brcm_usb_phy_probe(struct platform_device *pdev)
- 	clk_disable_unprepare(priv->usb_30_clk);
- 
- 	phy_provider = devm_of_phy_provider_register(dev, brcm_usb_phy_xlate);
-+	err = PTR_ERR_OR_ZERO(phy_provider);
-+	if (err)
-+		goto err_remove_debug;
-+
-+	return 0;
-+
-+err_remove_debug:
-+	if (priv->sysfs_group_created)
-+		sysfs_remove_group(&dev->kobj, &brcm_usb_phy_group);
-+	if (priv->pm_notifier_registered)
-+		unregister_pm_notifier(&priv->pm_notifier);
- 
--	return PTR_ERR_OR_ZERO(phy_provider);
-+	return err;
+diff --git a/sound/hda/core/bus.c b/sound/hda/core/bus.c
+index 5ccfa0b6c7ca9..1c570b4c1588e 100644
+--- a/sound/hda/core/bus.c
++++ b/sound/hda/core/bus.c
+@@ -121,11 +121,15 @@ int snd_hdac_bus_exec_verb_unlocked(struct hdac_bus *bus, unsigned int addr,
+ 			break;
+ 		/* process pending verbs */
+ 		err = bus->ops->get_response(bus, addr, &tmp);
+-		if (err)
++		if (err) {
++			snd_hdac_bus_reset_response_counter(bus, addr);
+ 			break;
++		}
+ 	}
+ 	if (!err && res) {
+ 		err = bus->ops->get_response(bus, addr, res);
++		if (err)
++			snd_hdac_bus_reset_response_counter(bus, addr);
+ 		trace_hda_get_response(bus, addr, *res);
+ 	}
+ 	return err;
+diff --git a/sound/hda/core/controller.c b/sound/hda/core/controller.c
+index b37ae60621581..cd236a54d8591 100644
+--- a/sound/hda/core/controller.c
++++ b/sound/hda/core/controller.c
+@@ -396,6 +396,25 @@ int snd_hdac_bus_get_response(struct hdac_bus *bus, unsigned int addr,
  }
+ EXPORT_SYMBOL_GPL(snd_hdac_bus_get_response);
  
- static void brcm_usb_phy_remove(struct platform_device *pdev)
- {
- 	struct brcm_usb_phy_data *priv = dev_get_drvdata(&pdev->dev);
++/**
++ * snd_hdac_bus_reset_response_counter - reset the pending response count
++ * @bus: HD-audio core bus
++ * @addr: codec address
++ *
++ * Drop the number of commands that are still waiting for a response from
++ * the given codec address.  This is called when a verb is known to be dead,
++ * e.g. after a response timeout, so that a lost response won't leave the
++ * counter non-zero forever and block all later verbs to the same codec.
++ */
++void snd_hdac_bus_reset_response_counter(struct hdac_bus *bus, unsigned int addr)
++{
++	if (addr >= HDA_MAX_CODECS)
++		return;
++
++	guard(spinlock_irq)(&bus->reg_lock);
++	bus->rirb.cmds[addr] = 0;
++}
++
+ #define HDAC_MAX_CAPS 10
+ /**
+  * snd_hdac_bus_parse_capabilities - parse capability structure
+diff --git a/sound/hda/core/local.h b/sound/hda/core/local.h
+index 5f03b203c4163..b9e58395decb0 100644
+--- a/sound/hda/core/local.h
++++ b/sound/hda/core/local.h
+@@ -16,6 +16,8 @@ int snd_hdac_bus_add_device(struct hdac_bus *bus, struct hdac_device *codec);
+ void snd_hdac_bus_remove_device(struct hdac_bus *bus,
+ 				struct hdac_device *codec);
+ void snd_hdac_bus_queue_event(struct hdac_bus *bus, u32 res, u32 res_ex);
++void snd_hdac_bus_reset_response_counter(struct hdac_bus *bus,
++					 unsigned int addr);
+ int snd_hdac_bus_exec_verb(struct hdac_bus *bus, unsigned int addr,
+ 			   unsigned int cmd, unsigned int *res);
  
--	sysfs_remove_group(&pdev->dev.kobj, &brcm_usb_phy_group);
--	unregister_pm_notifier(&priv->pm_notifier);
-+	if (priv->sysfs_group_created)
-+		sysfs_remove_group(&pdev->dev.kobj, &brcm_usb_phy_group);
-+	if (priv->pm_notifier_registered)
-+		unregister_pm_notifier(&priv->pm_notifier);
- }
- 
- #ifdef CONFIG_PM_SLEEP
 -- 
 2.53.0
 
