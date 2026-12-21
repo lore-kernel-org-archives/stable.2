@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873886;
-	b=bP0v2cH+U7eQ1IgjuyTfKwP0/8sHsA3XIlzqEg5JqDo4JXcGuYLvX1QzFS+rBbCLlppN
-	 dgSvBDPQGhEPr3dqLdwkQf0fLxr6ZPnDqtCzKrARAiBqxvETGH9VdzEI4+wSEU1kWV/BL
-	 kBudlQE5l2/F/T4wHdzIjaZD96wVEMp+2Ko2qCkhTR3NxGSnjcfGZW9xCb9CStyrAFPID
-	 IhujwK0+/a0wXvYXI5vD94jTahuzRNhBnl2gdCR7/9szK17a+AthPyVTW5Mi6LVR+FvHB
-	 gaJsPYpJ/wJVsmjKRLiqugs8P1VavHnbaUSv5dh5TN7gN1fOIVdOCsG5iXF5rekZonw==
+	t=1797873882;
+	b=XplAxbmwbcjhHzjGNAXilYBOGzWRqMrfVGymMlHyqRaQT6l6aUN2k+8IRYbEPMi8hCei
+	 FcaYaynbHdHQ9Vau+jYzkMs/FuLmlp9/iHAzzluNPsWs4oB6GaQfuN9/AZ52dhQzGZqhI
+	 o8pw80UqGdcW3aMfsj7Hixw9iYtAKCxywe1tyY7YhUbztumuDs/o0b8b6qpNNKjnyKc18
+	 YYXmg80glGyfBwnQW4GcK/cwkYA+kqBUdGwanAegCG0yjd5QvIrjoYxIdGVqeMaZS7AmD
+	 jzPiY/HDeDOJup27snp7/Hgk68rCYpFroouE+38bCC0qWoBvHD+PrdMy3R49sCiVSVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873886;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873882;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=wGKacmlV7xGMQaiFDQNQ18XPQyxejXUgOPCYeJzbz50=;
-	b=yGXdwTGswE56FNkbrbXyNjuBxXXISMJPLIK4L6UfXmyHkQVpfmdj6i0mtn+597u/YUX8
-	 InSl/mqecAea5Mho43zHor+adRRUs1qrgi9TWwhLYIJcyWxgBb0JdKilbZtt1/mF4kM3K
-	 mFmQbYBuG03wf0ERfsMwwpWLpLQzsw82eYqli2AvFwmxhE28f/BuEGydpW6ZumDsNV5qB
-	 9R0mfyf/232WWcskuTbW3NwCm0rIO/ZlvSEGuT9BD6msDlaKcm6QHxtdWydLpYCdF7wH4
-	 CHSbisKDnlHnNQhAPSEk+4W8qVzx0yuOsAG29sQJuYsbNiuQgoHYl6BM1uv0ndmd7zg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=FjPQ4oS81aSHd6Tf4wsJS+IEzHrqXcWbSeFIWgLYYcs=;
+	b=4ke3MfGQwbJq8pI4hfqlj3h0MWb1Vn2UeYP3EcMEjwexL10m2g1VBM+9CZ4r9HDRfzVO
+	 zcH2Bl8FXvO8qviM9Q0T+TulttR+T8pRh5UJ8m+W418dpcgtHXT6MbbWAG5sKwW9qWqSU
+	 Nsu7uj2QmxboWkSLIXVnpAvt0crxSbxzachnO+MwuW93BmOsNGyFIgIk7TaYnFs3NIcq3
+	 se6RgdrKYNW3nE528d38Nd6igOjl9yEz7eTehHFpzk/DjAE9+8Jvfx7PNVUa4CL6A256K
+	 j9NkqgWnQLEsgriJJ+h4TJb5EDML1z6W825aGnvMAOfWlO/IiA7ysvX9Gyx9C/wKMoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EXW+TP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8j6mI+i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 595966073502;
-	Mon, 21 Dec 2026 17:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E162E6087909;
+	Mon, 21 Dec 2026 17:24:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3EXW+TP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1A271F000DA;
-	Mon, 21 Dec 2026 17:24:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8j6mI+i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B4831F000E8;
+	Mon, 21 Dec 2026 17:24:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873885;
-	bh=wGKacmlV7xGMQaiFDQNQ18XPQyxejXUgOPCYeJzbz50=;
+	s=k20260515; t=1797873881;
+	bh=FjPQ4oS81aSHd6Tf4wsJS+IEzHrqXcWbSeFIWgLYYcs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e3EXW+TPQ44biwZJLy2h3PGEPbwwAgFErUKAzFiSdoNYThJZho+PgHa5fd29ERTMH
-	 f2NXGtuiKHYyAhSj8pmWeclVvYlHu3L0vR/mB6k52UhPAsGSxRTzGLMc91v/fnMg/2
-	 rDbNJw0EPAfO0hCQOE1qy7TfyhpNWpQJRlSQprjEMWQaOqyrvR+OByNWWybxXa8I6M
-	 sKiicEJ9aMMaNhK7GeS71TeMGmYAuvSt9cMDGotxoGHoVt55afTEm3SCHdqi8jH1Up
-	 kv77i30+tQMRIaqAJQlPQuYY0e7EVhxgAWQlPKHN6LCACDaPwUSlVBWIPD7sJkcleD
-	 9FeSJFkLWenVQ==
+	b=L8j6mI+i7HMQjToPwYaoUEZADEfwygY+Iz2HCcb2voVS/fW7xkJV5VAqS2/sEpwfw
+	 KQtj6ydrJ05By0Dy8q/2BL/zSMPvJmIgdOcr5NgY5CkVpLhpgk+RDXHjnD7bfU2KI3
+	 FY1X813t9GjQLKrYOvOTUlmqH5Rv+/kUivT4r2dbWjqN7KGu8VzDWxyUh8NeCEzCVn
+	 yxVK38t9MzWZCnz1VL9PpaqOVTgay8bVhE+HsshKx6LE4a/zhHl1uOXObpTtfjQEfM
+	 ulYPZ8BPG0Kt0XCeZW+YLNZi0wVjeBhaCrCZBa/OTzJFBWP4eq3vcPCYkwKsbmnKBH
+	 g8ILzSUSxXhwg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Marco Scardovi <scardracs@disroot.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Ilan Peer <ilan.peer@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for G614FM
-Date: Mon, 21 Dec 2026 11:54:48 -0500
-Message-ID: <20261221171316.1184659-373-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: iwlwifi: support net detect match info version 3
+Date: Mon, 21 Dec 2026 11:54:46 -0500
+Message-ID: <20261221171316.1184659-371-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,303 +70,457 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Marco Scardovi <scardracs@disroot.org>
+From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 
-[ Upstream commit d7fc7bb66283476ceab2c8e39b03f66842f7d230 ]
+[ Upstream commit 74f2ced8acb48cea939a13732e472a2e344ab7f9 ]
 
-Add a power limits quirk entry for the ASUS G614FM laptop.
-The limits are extracted from the device's ThrottleGear XML
-configuration.
+Since API 77, firmware reports scan offload profile matches using
+SCAN_OFFLOAD_PROFILE_MATCH_RESULTS_S_VER_3, which has more channels (16
+byte instead of 7).
+Somehow we missed this change, and the driver only handles the 5- and
+7-byte layouts, so on such firmware it misparsed the match (reading band
+as energy) and could not recover matches beyond the first 56 channels.
 
-Signed-off-by: Marco Scardovi <scardracs@disroot.org>
-Link: https://patch.msgid.link/4d561b599712eeb483c2d1f7c042827c6f8c8719.1789794282.git.scardracs@disroot.org
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Add the version 3 match structure and select it based on the
+SCAN_OFFLOAD_PROFILES_QUERY_CMD notification version (in MVM, in MLD,
+this is the only version supported).
+
+In MVM, while walking the matched-channels bitmap, bound the channel
+index with IWL_FW_CHECK so firmware that sets a bit beyond n_nd_channels
+can no longer trigger an out-of-bounds read of nd_channels[].
+
+Reviewed-by: Ilan Peer <ilan.peer@intel.com>
+Link: https://patch.msgid.link/20260923160318.07738ca44b54.I58162891250af9f46220fd01db667460e6dd621b@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# platform/x86: asus-armoury: add power limits quirk for G614FM
-(upstream d7fc7bb66283) → 7.3.y
+## Should "wifi: iwlwifi: support net detect match info version 3" go to
+stable? Analysis for the local tree (v7.3.6)
 
-My verdict is YES. This is a pure-data DMI quirk entry for one laptop
-model in an existing driver, and it applies cleanly to v7.3.6. Without
-the entry, a G614FM shows the PPT tunables in sysfs, but every read and
-write of them returns -ENODEV.
+**Short answer: yes.** The title reads like new-feature work. What it
+actually fixes is wrong parsing of a firmware structure the tree already
+uses. Every firmware this tree loads sends the newer layout, so wake-on-
+network-detect (WoWLAN net-detect) results come out garbled. The garbled
+bitmap can also send the driver reading past the end of `nd_channels[]`.
 
-## Phase 1: Commit message
+Upstream commit is 74f2ced8acb48 (in v7.4-rc1). The local tree is v7.3.6
+(`git describe HEAD`, Makefile 7.3.6).
 
-**Step 1.1.** Record: [platform/x86: asus-armoury] [add] [a DMI power-
-limits table entry for the ASUS G614FM].
+### Phase 1: Commit message
+- **1.1 Subject:** `wifi: iwlwifi:`, verb "support". It reads like a
+  feature, but the body describes a parsing bug.
+- **1.2 Tags:**
+  - Reviewed-by: Ilan Peer (Intel; he wrote the original code in 2019
+    and 2022).
+  - Signed-off-by: Miri Korenblit (iwlwifi maintainer).
+  - Link to the msgid.
+  - No Reported-by, no Fixes:, no Cc: stable.
+- **1.3 Body:** since firmware API 77 the firmware reports matches as
+  `SCAN_OFFLOAD_PROFILE_MATCH_RESULTS_S_VER_3`, which adds a `band` byte
+  and a 16-byte channel bitmap. The driver only knows the 5-byte and
+  7-byte layouts, so it "misparsed the match (reading band as energy)".
+  The commit also adds an `IWL_FW_CHECK` bound so `nd_channels[]` can no
+  longer be read out of bounds.
+- **1.4 Hidden fix:** yes. The real content is a firmware ABI mismatch
+  on hardware this tree supports, plus an out-of-bounds read guard.
 
-**Step 1.2.** Record: Signed-off-by Marco Scardovi (author). Reviewed-by
-and Signed-off-by Ilpo Järvinen, the pdx86 maintainer. A Link: to the v2
-submission. There is no Fixes:, Reported-by:, Tested-by: or Cc: stable
-tag.
+### Phase 2: The diff
+- **2.1 Scope:** 2 files, +93/−24.
+  - `fw/api/scan.h`: adds the `_v2` match struct and changes
+    `iwl_scan_offload_profile_match` to the v3 layout.
+  - `mvm/d3.c`: touches `iwl_mvm_netdetect_query_results`,
+    `iwl_mvm_query_num_match_chans`, `iwl_mvm_query_set_freqs`,
+    `iwl_mvm_nd_match_info_handler`, and adds the helpers
+    `iwl_mvm_nd_match_info_v3` and `iwl_mvm_set_matching_freqs`.
+- **2.2 Behaviour change:**
+  - MVM picks the v3, v2 or v1 layout from the notification version the
+    firmware advertises (≥4 means v3). Older firmware keeps the old
+    paths.
+  - The channel-bitmap walk is now one shared helper that stops at
+    `n_nd_channels`.
+  - MLD has no code change. It always uses `struct
+    iwl_scan_offload_profile_match` and `sizeof(*notif)`, so it gets the
+    right layout and size check from the struct change alone.
+- **2.3 Bug mechanism (worked out against this tree's code):**
+  - v3 byte offsets: `channel` at 8, `band` at 9, `energy` at 10,
+    `matching_feature` at 11, bitmap at 12–27, 28 bytes per entry.
+  - The driver's view (old layout): bitmap at 11–17, 18 bytes per entry.
+  - So for match 0, bitmap byte 0 is really `matching_feature`, and a
+    real channel bit k shows up as bit k+8.
+  - For matches 1 and up, the 18-byte stride lands on unrelated bytes.
+  - The only existing guard is `if (mvm->n_nd_channels < n_channels)`,
+    which compares a popcount. It does not limit the bit index.
+  - Example: 3 channels requested, real match on channel 2. The driver
+    sees bit 10, the popcount check passes, and it reads
+    `mvm->nd_channels[10]` from a 3-entry `kmemdup` array, then
+    dereferences `->center_freq`. That is a heap out-of-bounds read
+    followed by a dereference of whatever was read, during resume.
+  - Even without that, wrong SSIDs and frequencies are reported to
+    userspace.
+- **2.4 Quality:** mechanical and easy to check. `IWL_FW_CHECK` here
+  only logs a rate-limited error (checked `fw/dbg.h`). Low regression
+  risk.
 
-**Step 1.3.** Record: the limits come from the laptop's ASUS
-ThrottleGear XML. No crash or trace is described. The issue is missing
-per-model data, so power tuning does not work on this laptop.
+### Phase 3: Git history
+- **3.1 Blame:** the loop dates from e4fe5d4b10cd8e (2019) and
+  5ac54afd4d97 (2022). The MLD code is newer but is in this tree.
+- **3.2 Fixes:** no tag. The underlying problem is the firmware ABI
+  change at API 77.
+- **3.3 Related commits in this tree:**
+  - a426d3227c669 "adapt ND match notif sizing to fixed matches array"
+    (in v7.2) gives the exact pre-image the patch expects.
+  - 744fabc338e87 (a length fix) is also present.
+  - No prerequisites are missing.
+- **3.4 Author:** iwlwifi maintainer.
+- **3.5 Dependencies:** none. Patch 07/15 of an iwlwifi-next batch, but
+  self-contained. It only uses `iwl_fw_lookup_notif_ver`, `IWL_FW_CHECK`
+  and `LEGACY_GROUP`, all of which exist in this tree.
 
-**Step 1.4.** Record: this is not a disguised bug fix. It is a hardware
-quirk/ID-style table addition.
+### Phase 4: Mailing list
+- **4.1 / 4.2:** `b4 dig` finds a single revision (v1) in "[PATCH
+  iwlwifi-next 00/15] updates - 2026-09-23". The saved thread has 16
+  messages: the cover letter plus 15 patches, no replies, no NAKs, no
+  stable nomination.
+- **4.3 Bug report:** none; the bug was found internally.
+- **4.4 Series:** the other patches in the batch are unrelated.
+- **4.5 Stable list:** a lei search returned only unrelated hits, so I
+  found no stable discussion. That check is inconclusive.
 
-## Phase 2: Diff analysis
+### Phase 5: Code impact
+- **Callers:** `iwl_mvm_query_netdetect_reasons` and the D3 notification
+  handler on resume. On MLD, `iwl_mld_netdetect_match_info_handler` and
+  `iwl_mld_set_netdetect_info`.
+- **Reachability:** suspend with nl80211 WoWLAN net-detect configured,
+  then a wake caused by a match. Setting this up needs CAP_NET_ADMIN.
+- **Firmware actually sends v3:** I parsed the
+  `IWL_UCODE_TLV_CMD_VERSIONS` records in three linux-firmware blobs.
+  All of them report `SCAN_OFFLOAD_PROFILES_QUERY_CMD` (0x56) with
+  notif_ver 5, which selects v3 under this patch:
+  - `iwlwifi-cc-a0-77` (AX200, API 77)
+  - `iwlwifi-ty-a0-gf-a0-89` (AX210, API 89)
+  - `iwlwifi-bz-b0-fm-c0-c101` (BZ, used by MLD)
+- **This tree only loads v3 firmware:** the API minimums are 22000/JF
+  77, AX210 89, HR/GF 100, and BZ/SC/DR use core firmware. So every
+  modern device this tree drives is affected.
+- **Similar pattern:** MLD has its own bytes-vs-bits quirk in
+  `for_each_set_bit(..., sizeof(...))`. This patch does not touch it and
+  does not make it worse.
 
-**Step 2.1.** Record: one file, `drivers/platform/x86/asus-armoury.h`,
-+32/-0. The only thing touched is the static `power_limits[]`
-`dmi_system_id` table. No function changes.
+### Phase 6: Local tree
+- **6.1:** the buggy code is present (`mvm/d3.c:2433–2545`,
+  `mld/d3.c:1322–1400`).
+- **6.2:** `git apply --check` applies cleanly, with only −2 line
+  offsets. In a scratch worktree I built `mvm/d3.o` and `mld/d3.o` with
+  W=1 (defconfig plus IWLWIFI/IWLMVM/IWLMLD/PM_SLEEP) and got no
+  warnings or errors.
+- **6.3:** no other fix for this is in the tree.
 
-**Step 2.2.** Record: before, `dmi_first_match(power_limits)` finds
-nothing for board "G614FM". `init_rog_tunables()` logs "No matching
-power limits found" and returns 0 (`asus-armoury.c:1032-1035`). In that
-case `ac_rog_tunables` is NULL, so `asus_fw_attr_add()` still creates
-every power attribute whose WMI devstate exists (`asus-armoury.c:977`).
-The show/store macros then return -ENODEV whenever `!tunables ||
-!tunables->power_limits` (`asus-armoury.h:228`, `:242`, `:261`, `:278`).
+### Phase 7: Subsystem
+iwlwifi, an important and actively maintained driver used in most Intel
+laptops.
 
-After the patch, the table entry supplies the AC/DC min/max/default
-values:
-- `pl1_spl`, `pl2_sppt` and `pl3_fppt` become writable within those
-  bounds.
-- `nv_dynamic_boost` and `nv_temp_target` also get bounds.
-- Attributes left with a max of 0 (`apu_sppt`, `platform_sppt`,
-  `nv_tgp`) are not created, through `has_valid_limit()`.
-- `requires_fan_curve = true` gates PPT writes behind an active custom
-  fan curve (`armoury_set_devstate()`, `asus-armoury.c:223-235`).
+### Phase 8: Impact and risk
+- **Who is affected:** iwlwifi MVM and MLD users with WoWLAN net-detect
+  configured.
+- **Trigger:** suspend with net-detect enabled, then a wake on a match.
+  Uncommon, but deterministic on the firmware this tree loads.
+- **Failure mode:** userspace gets wrong wake-match SSIDs and channels
+  (functional bug). An out-of-bounds read of a pointer array followed by
+  a dereference can oops on resume. Severity is MEDIUM to HIGH.
+- **Risk:** low to medium. About 90 lines, all limited to parsing net-
+  detect results, with old firmware keeping its old paths. The one
+  change in behaviour is that MLD's minimum notification length rises
+  from 164 to 244 bytes. That matches what v3 firmware sends, and the BZ
+  firmware advertises v5. Benefit outweighs risk.
 
-**Step 2.3.** Record: category (h), a hardware quirk / DMI match table
-entry.
+### Phase 9: Decision
+- **For:**
+  - Real firmware-ABI mismatch, confirmed against shipping firmware.
+  - Closes a heap out-of-bounds read on resume.
+  - Maintainer-authored and reviewed.
+  - Self-contained; applies cleanly and compiles here.
+- **Against:**
+  - Titled "support"; ~117 changed lines (+93/−24).
+  - No user bug report.
+  - The out-of-bounds read is my own analysis of this tree's code; I did
+    not reproduce it.
+- **Stable rules:**
 
-**Step 2.4.** Record: the entry is a copy of the existing G614FP entry
-without the `nv_tgp` fields, and it sits between G614FP and G614FR. Only
-the G614FM board matches it. The fan-curve gating and the min/max checks
-in `armoury_attr_uint_store` still apply. Regression risk is very low.
+| Rule | Result |
+|---|---|
+| 1. Obviously correct | PASS (reviewed, mechanical) |
+| 2. Real bug | PASS (shipping firmware sends v3) |
+| 3. Important | PASS (out-of-bounds read and possible oops; wrong data
+reported to userspace) |
+| 4. Small and contained | PASS (one feature path, two files) |
+| 5. No new API | PASS (no user-visible API; firmware structure
+definitions only) |
+| 6. Applies | PASS (clean, builds) |
 
-## Phase 3: Git history
+- **Exception category:** none formally. It is closest to a firmware-
+  compatibility fix.
 
-**Step 3.1.** Record: the table and its consumer came with the driver in
-f99eb098090e4 ("move existing tunings to asus-armoury module", v6.19
-merge window). The neighbouring G614FP entry is d2723918d51b2.
-
-**Step 3.2.** Record: there is no Fixes: tag. That is expected for a new
-table entry.
-
-**Step 3.3.** Record: the file's history is dozens of standalone "add
-support for <model>" and "add power limits quirk for <model>" commits.
-Upstream, this commit sits on top of c58bd28e12ee1 (GX651AR) and
-f03ec815842c4 (GA401IHR). It needs neither one: its context is only the
-G513R/G614FP entries, which are already in this tree.
-
-**Step 3.4.** Record: the author has a run of similar single-model quirk
-commits upstream: GU605CM, G533QS, GA402NV, FA608UP, FA608UH, FA608PM
-and G713QR. The author is a contributor, not the maintainer. The
-maintainer reviewed and applied the patch.
-
-**Step 3.5.** Record: no prerequisites. Every struct field it uses
-(`ppt_pl*_def`, `nv_*`, `requires_fan_curve`) already exists in `struct
-power_limits` / `struct power_data` in this tree (`asus-
-armoury.h:310-342`).
-
-## Phase 4: Mailing list
-
-**Step 4.1.** Record: `b4 dig -a` finds two revisions.
-- v1 (2026-08-28) used `DMI_EXACT_MATCH`, was placed in the wrong spot
-  and was badly indented.
-- Ilpo pointed out those problems on 2026-09-18.
-- v2 (2026-09-19) switched to `DMI_MATCH`, moved the entry next to the
-  other G614 models and added `requires_fan_curve`.
-- v2 is the committed version. Ilpo applied it on 2026-10-05 (b4-ty).
-
-There were no NAKs and nobody mentioned stable.
-
-**Step 4.2.** Record: recipients were Ilpo, Hans de Goede, Corentin
-Chary, Denis Benato, Luke Jones, platform-driver-x86 and LKML. The right
-maintainers were covered.
-
-**Step 4.3.** Record: there is no separate bug report. The data source
-is the vendor XML.
-
-**Step 4.4.** Record: a standalone 1/1 patch.
-
-**Step 4.5.** Record: a lore search of the stable list for asus-armoury
-found only "fix mini-LED mode get/set on MODE2 devices" (7.0) and
-"Prevent disabling dGPU when in use" (7.3). No model entries have been
-posted for stable, and nothing argues against them.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** Record: no functions are changed. The data is consumed by
-`init_rog_tunables()`, `asus_fw_attr_add()`/`has_valid_limit()` and the
-`ASUS_ATTR_GROUP_ROG_TUNABLE` show/store handlers.
-
-**Step 5.2.** Record: `init_rog_tunables()` runs once at module init.
-The handlers are reached through the firmware-attributes sysfs files
-`/sys/class/firmware-attributes/asus-armoury/attributes/ppt_*`, which
-root writes.
-
-**Step 5.3.** Record: the store path calls `armoury_attr_uint_store`
-with bounds, which calls `armoury_set_devstate` (fan-curve gate), which
-calls `asus_wmi_set_devstate`.
-
-**Step 5.4.** Record: the effect is only reachable on a machine whose
-DMI board name contains "G614FM".
-
-**Step 5.5.** Record: no other entry is a prefix of "G614FM". The only
-G614 entries are G614FP, G614FR, G614J and G614PR, so `DMI_MATCH`
-substring matching does not hit another entry first.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: `git describe` gives v7.3.6. The driver and table
-are present, and there is no G614FM entry.
-
-**Step 6.2.** Record: `git apply --check` of the upstream patch succeeds
-(hunk at offset -41). It is a clean apply.
-
-**Step 6.3.** Record: no G614FM handling exists yet. The only asus-
-armoury commit in v7.3..HEAD is 100c0e14fdbb2 (the dGPU fix).
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: x86 platform driver for ASUS ROG laptops.
-Criticality is PERIPHERAL (one laptop model).
-
-**Step 7.2.** Record: very active development, mostly per-model table
-additions.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: owners of the ASUS ROG Strix G16 G614FM.
-
-**Step 8.2.** Record: every boot on that model. Today the user sees PPT
-attributes whose reads and writes all fail with -ENODEV. Using them
-needs root.
-
-**Step 8.3.** Record: missing hardware functionality (CPU/GPU power
-tuning does not work). No crash or corruption. Severity is LOW–MEDIUM,
-which is typical for a quirk/ID addition.
-
-**Step 8.4.** Record: the benefit is moderate for affected users. The
-risk is negligible: pure data, one DMI match, bounded writes, and fan-
-curve gating like the other G614 entries.
-
-## Phase 9: Synthesis
-
-**Step 9.1. Evidence.**
-- For:
-  - It is an exception-category table addition to an existing driver.
-  - It applies cleanly with no dependencies.
-  - The maintainer reviewed it, and it went through a review-driven v2.
-  - The values mirror the G614FP entry.
-  - Only one machine can match it.
-- Against:
-  - It enables functionality rather than fixing a crash.
-  - I found no stable precedent for asus-armoury model entries; earlier
-    ones were not backported.
-- Unresolved: I could not check that the numbers match the real
-  ThrottleGear XML.
-
-**Step 9.2. Stable rules checklist.**
-1. Obviously correct and tested: PASS. Data copied from the sibling
-   model, maintainer-reviewed. There is no Tested-by.
-2. Fixes a real bug that affects users: PASS, in the quirk sense. The
-   model's tunables are exposed but unusable.
-3. Important issue: FAIL in the strict sense. This rests on the quirk
-   exception, not on severity.
-4. Small and contained: PASS. 32 data lines in one table.
-5. No new features or APIs: PASS. The sysfs interface already exists;
-   only per-model data is added.
-6. Applies to this tree: PASS. Clean apply was verified.
-
-**Step 9.3.** Record: hardware quirk / DMI ID entry for existing
-hardware in an existing driver.
-
-**Step 9.4.** This is an allowed exception (quirk/ID addition), with
-negligible regression risk for anyone except G614FM owners, who get
-working power tuning.
-
-## Verification
-- [Phase 1] Read the upstream commit d7fc7bb662834 on origin/master:
-  tags as listed. First appears at next-20261016.
-- [Phase 2] Read `init_rog_tunables()`, `asus_fw_attr_add()`,
-  `has_valid_limit()`, `armoury_set_devstate()` and the
-  `__ROG_TUNABLE_*` macros. Confirmed that an unmatched board gives
-  -ENODEV on the power attributes and that the entry adds bounds plus
-  fan-curve gating.
-- [Phase 3] Driver added by f99eb098090e4 (contained in platform-
-  drivers-x86-v6.19-1). The G614FP entry is d2723918d51b2 and is in this
-  tree. All struct fields used exist (`asus-armoury.h:310-342`).
-- [Phase 4] `b4 dig -a`: v1 on 2026-08-28, v2 on 2026-09-19, v2 applied
-  2026-10-05 by Ilpo. Read the thread: review comments were about
-  placement and the match macro, no NAKs, no stable discussion.
-- [Phase 4] A lei search of the stable list for asus-armoury found only
-  two fix backports (mini-LED MODE2 and dGPU) and no model entries.
-- [Phase 4] Stable branches 7.0.y, 7.1.y and 7.2.y carry no asus-
-  armoury.h changes beyond their base, so there is no precedent for
-  model entries.
-- [Phase 5] Grepped `DMI_BOARD_NAME "G6…"` entries. Nothing matches
-  before the new G614FM entry.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
-  upstream patch succeeds (offset -41).
-- UNVERIFIED: whether the limit values match the vendor's ThrottleGear
-  XML, and whether a G614FM user has tested this on real hardware.
+### Verification
+- **[Phase 1]** Read the upstream commit 74f2ced8acb48 message and tags.
+  Reviewed-by Ilan Peer; no Reported-by, Fixes: or Cc: stable.
+- **[Phase 2]** Worked out the v3 and old byte offsets from `scan.h`.
+  The bitmap is shifted by 8 bits for match 0 and the stride is wrong
+  for later matches. Confirmed the only guard is the popcount check at
+  `mvm/d3.c:2650`.
+- **[Phase 3]** `git blame`: the loop is from e4fe5d4b10cd8e (2019) and
+  5ac54afd4d97. a426d3227c669 is in v7.2 and v7.3 and gives the matching
+  pre-image. 74f2ced8acb48 is in v7.4-rc1.
+- **[Phase 4]** `b4 dig -a`: one revision, patch 07/15 of the 2026-09-23
+  iwlwifi-next batch. Saved thread has 16 messages and no replies. The
+  lei search turned up nothing relevant.
+- **[Phase 5]** Firmware TLV parse: AX200-77, AX210-89 and BZ-c101 all
+  show 0x56 notif_ver 5. The tree's API minimums are 77, 89 and 100, and
+  BZ/SC/DR use core firmware.
+- **[Phase 6]** `git apply --check` is clean on v7.3.6. The W=1 build of
+  `mvm/d3.o` and `mld/d3.o` with the patch applied succeeded with no
+  warnings. Scratch worktree, build output and downloads were removed
+  afterwards.
+- **[Phase 8]** `IWL_FW_CHECK` is only a rate-limited `IWL_ERR`
+  (`fw/dbg.h:336–347`).
+- **UNVERIFIED:**
+  - The exact v3 payload length MLD firmware sends. I inferred 244 bytes
+    from the struct; I did not capture it.
+  - That the out-of-bounds read actually leads to an oops in practice.
+    This is code analysis only, not reproduced.
 
 **YES**
 
- drivers/platform/x86/asus-armoury.h | 32 +++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ .../net/wireless/intel/iwlwifi/fw/api/scan.h  | 28 +++++-
+ drivers/net/wireless/intel/iwlwifi/mvm/d3.c   | 89 ++++++++++++++-----
+ 2 files changed, 93 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
-index d605af2fdaa10..7134f80c0c427 100644
---- a/drivers/platform/x86/asus-armoury.h
-+++ b/drivers/platform/x86/asus-armoury.h
-@@ -2029,6 +2029,38 @@ static const struct dmi_system_id power_limits[] = {
- 			.requires_fan_curve = true,
- 		},
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_NAME, "G614FM"),
-+		},
-+		.driver_data = &(struct power_data) {
-+			.ac_data = &(struct power_limits) {
-+				.ppt_pl1_spl_min = 30,
-+				.ppt_pl1_spl_max = 120,
-+				.ppt_pl2_sppt_min = 65,
-+				.ppt_pl2_sppt_def = 140,
-+				.ppt_pl2_sppt_max = 165,
-+				.ppt_pl3_fppt_min = 65,
-+				.ppt_pl3_fppt_def = 140,
-+				.ppt_pl3_fppt_max = 165,
-+				.nv_temp_target_min = 75,
-+				.nv_temp_target_max = 87,
-+				.nv_dynamic_boost_min = 5,
-+				.nv_dynamic_boost_max = 15,
-+			},
-+			.dc_data = &(struct power_limits) {
-+				.ppt_pl1_spl_min = 25,
-+				.ppt_pl1_spl_max = 65,
-+				.ppt_pl2_sppt_min = 25,
-+				.ppt_pl2_sppt_max = 65,
-+				.ppt_pl3_fppt_min = 35,
-+				.ppt_pl3_fppt_max = 75,
-+				.nv_temp_target_min = 75,
-+				.nv_temp_target_max = 87,
-+			},
-+			.requires_fan_curve = true,
-+		},
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_NAME, "G614FP"),
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/api/scan.h b/drivers/net/wireless/intel/iwlwifi/fw/api/scan.h
+index ee78371082b09..3c5c0a24c9678 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/api/scan.h
++++ b/drivers/net/wireless/intel/iwlwifi/fw/api/scan.h
+@@ -1232,7 +1232,8 @@ struct iwl_umac_scan_complete {
+ } __packed; /* SCAN_COMPLETE_NTF_UMAC_API_S_VER_1 */
+ 
+ #define SCAN_OFFLOAD_MATCHING_CHANNELS_LEN_V1 5
+-#define SCAN_OFFLOAD_MATCHING_CHANNELS_LEN    7
++#define SCAN_OFFLOAD_MATCHING_CHANNELS_LEN_V2 7
++#define SCAN_OFFLOAD_MATCHING_CHANNELS_LEN    16
+ 
+ /**
+  * struct iwl_scan_offload_profile_match_v1 - match information
+@@ -1278,11 +1279,31 @@ struct iwl_scan_offload_profiles_query_v1 {
+ 	struct iwl_scan_offload_profile_match_v1 matches[];
+ } __packed; /* SCAN_OFFLOAD_PROFILES_QUERY_RSP_S_VER_2 */
+ 
++/**
++ * struct iwl_scan_offload_profile_match_v2 - match information
++ * @bssid: matched bssid
++ * @reserved: reserved
++ * @channel: channel where the match occurred
++ * @energy: energy
++ * @matching_feature: feature matches
++ * @matching_channels: bitmap of channels that matched, referencing
++ *	the channels passed in the scan offload request.
++ */
++struct iwl_scan_offload_profile_match_v2 {
++	u8 bssid[ETH_ALEN];
++	__le16 reserved;
++	u8 channel;
++	u8 energy;
++	u8 matching_feature;
++	u8 matching_channels[SCAN_OFFLOAD_MATCHING_CHANNELS_LEN_V2];
++} __packed; /* SCAN_OFFLOAD_PROFILE_MATCH_RESULTS_S_VER_2 */
++
+ /**
+  * struct iwl_scan_offload_profile_match - match information
+  * @bssid: matched bssid
+  * @reserved: reserved
+  * @channel: channel where the match occurred
++ * @band: band where the match occurred
+  * @energy: energy
+  * @matching_feature: feature matches
+  * @matching_channels: bitmap of channels that matched, referencing
+@@ -1292,10 +1313,11 @@ struct iwl_scan_offload_profile_match {
+ 	u8 bssid[ETH_ALEN];
+ 	__le16 reserved;
+ 	u8 channel;
++	u8 band;
+ 	u8 energy;
+ 	u8 matching_feature;
+ 	u8 matching_channels[SCAN_OFFLOAD_MATCHING_CHANNELS_LEN];
+-} __packed; /* SCAN_OFFLOAD_PROFILE_MATCH_RESULTS_S_VER_2 */
++} __packed; /* SCAN_OFFLOAD_PROFILE_MATCH_RESULTS_S_VER_3 */
+ 
+ /**
+  * struct iwl_scan_offload_match_info - match results information
+@@ -1320,7 +1342,7 @@ struct iwl_scan_offload_match_info {
+ 	u8 self_recovery;
+ 	__le16 reserved;
+ 	struct iwl_scan_offload_profile_match matches[IWL_SCAN_MAX_PROFILES_V2];
+-} __packed; /* SCAN_OFFLOAD_PROFILES_QUERY_RSP_S_VER_3 and
++} __packed; /* SCAN_OFFLOAD_PROFILES_QUERY_RSP_S_VER_5 and
+ 	     * SCAN_OFFLOAD_MATCH_INFO_NOTIFICATION_S_VER_1
+ 	     */
+ 
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/d3.c b/drivers/net/wireless/intel/iwlwifi/mvm/d3.c
+index 6b11fa32ea5c6..c27265926ca45 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/d3.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/d3.c
+@@ -2438,6 +2438,12 @@ struct iwl_mvm_nd_results {
+ 	u8 matches[ND_QUERY_BUF_LEN];
+ };
+ 
++static bool iwl_mvm_nd_match_info_v3(struct iwl_mvm *mvm)
++{
++	return iwl_fw_lookup_notif_ver(mvm->fw, LEGACY_GROUP,
++				       SCAN_OFFLOAD_PROFILES_QUERY_CMD, 0) >= 4;
++}
++
+ static int
+ iwl_mvm_netdetect_query_results(struct iwl_mvm *mvm,
+ 				struct iwl_mvm_nd_results *results)
+@@ -2457,12 +2463,17 @@ iwl_mvm_netdetect_query_results(struct iwl_mvm *mvm,
+ 		return ret;
+ 	}
+ 
+-	if (fw_has_api(&mvm->fw->ucode_capa,
+-		       IWL_UCODE_TLV_API_SCAN_OFFLOAD_CHANS)) {
++	if (iwl_mvm_nd_match_info_v3(mvm)) {
+ 		matches_len = sizeof(struct iwl_scan_offload_profile_match) *
+ 			max_profiles;
+ 		query_len = offsetof(struct iwl_scan_offload_match_info,
+ 				     matches) + matches_len;
++	} else if (fw_has_api(&mvm->fw->ucode_capa,
++			      IWL_UCODE_TLV_API_SCAN_OFFLOAD_CHANS)) {
++		matches_len = sizeof(struct iwl_scan_offload_profile_match_v2) *
++			max_profiles;
++		query_len = offsetof(struct iwl_scan_offload_match_info,
++				     matches) + matches_len;
+ 	} else {
+ 		matches_len = sizeof(struct iwl_scan_offload_profile_match_v1) *
+ 			max_profiles;
+@@ -2497,13 +2508,19 @@ static int iwl_mvm_query_num_match_chans(struct iwl_mvm *mvm,
+ {
+ 	int n_chans = 0, i;
+ 
+-	if (fw_has_api(&mvm->fw->ucode_capa,
+-		       IWL_UCODE_TLV_API_SCAN_OFFLOAD_CHANS)) {
++	if (iwl_mvm_nd_match_info_v3(mvm)) {
+ 		struct iwl_scan_offload_profile_match *matches =
+ 			(void *)results->matches;
+ 
+ 		for (i = 0; i < SCAN_OFFLOAD_MATCHING_CHANNELS_LEN; i++)
+ 			n_chans += hweight8(matches[idx].matching_channels[i]);
++	} else if (fw_has_api(&mvm->fw->ucode_capa,
++			      IWL_UCODE_TLV_API_SCAN_OFFLOAD_CHANS)) {
++		struct iwl_scan_offload_profile_match_v2 *matches =
++			(void *)results->matches;
++
++		for (i = 0; i < SCAN_OFFLOAD_MATCHING_CHANNELS_LEN_V2; i++)
++			n_chans += hweight8(matches[idx].matching_channels[i]);
+ 	} else {
+ 		struct iwl_scan_offload_profile_match_v1 *matches =
+ 			(void *)results->matches;
+@@ -2515,34 +2532,58 @@ static int iwl_mvm_query_num_match_chans(struct iwl_mvm *mvm,
+ 	return n_chans;
+ }
+ 
++static void iwl_mvm_set_matching_freqs(struct iwl_mvm *mvm,
++				       const u8 *matching_channels,
++				       size_t num_bytes,
++				       struct cfg80211_wowlan_nd_match *match)
++{
++	int n_channels = 0;
++
++	for (int i = 0; i < num_bytes * 8; i++) {
++		if (!(matching_channels[i / 8] & BIT(i % 8)))
++			continue;
++		if (IWL_FW_CHECK(mvm, i >= mvm->n_nd_channels,
++				 "FW matched channel bit %d beyond n_nd_channels %d\n",
++				 i, mvm->n_nd_channels))
++			break;
++		match->channels[n_channels++] =
++			mvm->nd_channels[i]->center_freq;
++	}
++	/* We may have ended up with fewer channels than we allocated. */
++	match->n_channels = n_channels;
++}
++
+ static void iwl_mvm_query_set_freqs(struct iwl_mvm *mvm,
+ 				    struct iwl_mvm_nd_results *results,
+ 				    struct cfg80211_wowlan_nd_match *match,
+ 				    int idx)
+ {
+-	int i;
+-	int n_channels = 0;
+-
+-	if (fw_has_api(&mvm->fw->ucode_capa,
+-		       IWL_UCODE_TLV_API_SCAN_OFFLOAD_CHANS)) {
++	if (iwl_mvm_nd_match_info_v3(mvm)) {
+ 		struct iwl_scan_offload_profile_match *matches =
+ 			 (void *)results->matches;
+ 
+-		for (i = 0; i < SCAN_OFFLOAD_MATCHING_CHANNELS_LEN * 8; i++)
+-			if (matches[idx].matching_channels[i / 8] & (BIT(i % 8)))
+-				match->channels[n_channels++] =
+-					mvm->nd_channels[i]->center_freq;
++		iwl_mvm_set_matching_freqs(mvm,
++					   matches[idx].matching_channels,
++					   sizeof(matches[idx].matching_channels),
++					   match);
++	} else if (fw_has_api(&mvm->fw->ucode_capa,
++			      IWL_UCODE_TLV_API_SCAN_OFFLOAD_CHANS)) {
++		struct iwl_scan_offload_profile_match_v2 *matches =
++			 (void *)results->matches;
++
++		iwl_mvm_set_matching_freqs(mvm,
++					   matches[idx].matching_channels,
++					   sizeof(matches[idx].matching_channels),
++					   match);
+ 	} else {
+ 		struct iwl_scan_offload_profile_match_v1 *matches =
+ 			 (void *)results->matches;
+ 
+-		for (i = 0; i < SCAN_OFFLOAD_MATCHING_CHANNELS_LEN_V1 * 8; i++)
+-			if (matches[idx].matching_channels[i / 8] & (BIT(i % 8)))
+-				match->channels[n_channels++] =
+-					mvm->nd_channels[i]->center_freq;
++		iwl_mvm_set_matching_freqs(mvm,
++					   matches[idx].matching_channels,
++					   sizeof(matches[idx].matching_channels),
++					   match);
+ 	}
+-	/* We may have ended up with fewer channels than we allocated. */
+-	match->n_channels = n_channels;
+ }
+ 
+ /**
+@@ -2815,8 +2856,14 @@ static void iwl_mvm_nd_match_info_handler(struct iwl_mvm *mvm,
+ 	struct iwl_wowlan_status_data *status = d3_data->status;
+ 	struct ieee80211_vif *vif = iwl_mvm_get_bss_vif(mvm);
+ 	struct iwl_mvm_nd_results *results = d3_data->nd_results;
+-	size_t i, matches_len = sizeof(struct iwl_scan_offload_profile_match) *
+-		iwl_umac_scan_get_max_profiles(mvm->fw);
++	size_t i, matches_len;
++
++	if (iwl_mvm_nd_match_info_v3(mvm))
++		matches_len = sizeof(struct iwl_scan_offload_profile_match) *
++			iwl_umac_scan_get_max_profiles(mvm->fw);
++	else
++		matches_len = sizeof(struct iwl_scan_offload_profile_match_v2) *
++			iwl_umac_scan_get_max_profiles(mvm->fw);
+ 
+ 	if (IS_ERR_OR_NULL(vif))
+ 		return;
 -- 
 2.53.0
 
