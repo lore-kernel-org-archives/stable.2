@@ -1,62 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874951;
-	b=b73PkhqXSn+oby8hG87IJVEGhNeS5GFiIS6qW1zHjDxkxsjjRngfXj53G2cJysrjXvt3
-	 xfMZGS2sZ+5rN5gOvTCzQsukw9VRovY+cbMOH+PMheJfmLA+nyOFSdYAxJneY9vSwgASF
-	 xEjh8S81XgaMB6R6K/7p2ilZPThtzVhkEmkQG8rwohd/TjB4Z4Pv5MwQFesweyuAk68A2
-	 /GH9dPwUpCvSGP8p/foUMFH1+/lP2LfZfUFbMsnfNGLofHJAMNmyBY1/HMSdqnon2eCMq
-	 PKFTPkb/PIz/OyaA0DKGVAAW9S8J8D+QbogZ7I720rgnRsDD1s0wkX00xNYsW2ciO7w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874951;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
-	b=mN/3DC06sgALdWYADfE4U6u3Piq8w1BJtLQZiFzSyb6bDAbE8VUdd1QuGHyf/6TMqkMv
-	 8hgY6AXYlMF230sRBoNAhanbToZhBJwlDrdvcivNx5rWjXzbVHt+9chxAqWRLcqeJQzJ5
-	 jbRRvRLYNoI7xvY8Z0QOSlTD4RNlHtbek9d0nioHMs8SL02u16SaDFA7RlB1reHOVTDkR
-	 mSsebDInpWwLcX+QXXvF8ZjUdj3//rYDuL53HoPuvQAj/0CwgucJ6RwMxUnypaL3un1Yh
-	 6pMIWL3/8q3pJ8odDDQhxNIGGHsLG+AFvzZhdbiAtSgo6cdw2FnzcsVp9CMB9ROQHhg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797874955;
+	b=HmpVhpo5K5EQ8nTJc5RxodVs1GwoEg5YCzoZORnr52rOPOKfFYxKBxFLRLcWJ9c4Xivc
+	 Hxb8q+pTER5V5PwyrAoYUx8fh3hUBezEhw+vsGla6KX0326E7syRQpDjMoXjuZSKYHKk6
+	 PUKr/qikmJviF5vqbNmrUXSu9L+jtpMeNCXzJ88GoFJkzktClYaJIsMee7f05nyxKPlh1
+	 e53f0f3BUJ7uWbL9l12A+dBB1k1QG7kLfNJ5y2hsrQ0DjY7jJTD2V6hQjfdZzXKn0akpo
+	 NuboJecqI8ag+o4774fyJiYhlzT0FIOX7kkP3ygvJT4ooinr0DymF8+GbKAOmm8yrSQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874955;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=HWclsZ9FWnr6Wg3wq9h26Ny+e4WmKo9N74vN5D7KsBw=;
+	b=B188pjAZb+eiiZ11bQ55D4ofkb5JwPcgfJaaYjBncUXxOSh4UbnQYms9hNBAgJYBc4bz
+	 QHmth14ikhfd+MabtVLjZzmyH0OTuTVDhkpcX9sneb/ulv/yfn+F/ajxOhqfH/5l54sho
+	 V2OIqCBZiy2HQrKlq6MruboCBB8ihe7dAZCh/z9YiJEnDzl1Eb5TEKoOa43sulrVmKZeW
+	 6zjPx3gNArPgPnQtUTSCgqLFzoUv7GComfH6KnWguCcihjl3I+8ZQw0Uzl7n+JyD5U1qV
+	 b72YGWSTSJOiztpfv98JZzFPKbwuBFMPfdNLL+qlKr7H5XyN20vzrQr/nTTVGQRYbWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iMlA13RO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.61
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010061.outbound.protection.outlook.com [52.101.85.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1818F6166491;
-	Mon, 21 Dec 2026 17:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D7E60C40CE;
+	Mon, 21 Dec 2026 17:42:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D7E60C40CE
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dVqhtYWY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C286F1F000DE;
-	Mon, 21 Dec 2026 17:42:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874950;
-	bh=t/8+cVlcqgr9z5Q1FMoF8C642wD5i2EteQ41a5XcCjk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dVqhtYWYazIcayemS4Z2kLyY65AGLXVWSYOXt8zsux/q1M1x9Eo62BkWpTYjg2PGw
-	 OWEow1GUJsQ5XI0fegRQI42iaxsAVko/gPbC9E6W+OzrGtipo3XfFmTNM+AeY1K/60
-	 iMwb1ukzsIWYCe04NyvbKUFqxUyycJfBhFTqxOV34+9i1nHV5+XdsxEJ+TUp/fdF6g
-	 alRD4zlTfE8DjuYofapaCGY4jk8U1XseaZpoVzH5KpFTZrfOUuUD2fXgRB/Bj7hNW2
-	 BJwnlbbOki1G3JSK+rLCCI0/tBs9mhP5DYQsGMjPqZcLfztgZfFzP4GyKG95swSQzl
-	 NJ2WzTY9+Cj+Q==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=iMlA13RO
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=a7TPY1JdlDedk7aGOpHOWIIl61PajsEovPbn2+TilGj+M4tdja/tKbzg0HS0HT1kYo0vjEU2bIXtqjZ657yQcGdkx2HxEU6UZhKJU4RbUmJ6rm6odm7wv996X/TlTQpq7zbuhdjw9/+KiG1PASkdjjZJjEuJ2e371b7EPNXGJHR6IqQLWeasWWtEB+H2Imi1EG+Ovx5Hi8NsON2/NXM5GULc8ir+rSuJhAfu9dHFJ1+OWhtk7tfCgsgPgl6dCGk4/IQZnZTX3c+33gqqgann9GUivZWQRFSd0rWoffeytVZhO9HyBU5Xea0w2PwTsLA43Bz7N65Xd2U1WnZXDgetcg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HWclsZ9FWnr6Wg3wq9h26Ny+e4WmKo9N74vN5D7KsBw=;
+ b=OswdK3toj3AFFxKJU6IUlsqbjxjf2aPBh51I4OOQDce6KilDBVPc1xYuK8YzsuNwIRfAvgQCkMa9dq8h758kPVs+syChjlEyuJ7MZfaNQPjotekcPyLH3P44+jq2QpQ+3COFW/7tmMnfEZK9nxly4zSd3CcEaIZObSOIZvBT4dBJAOoKRFV0xNQTHJfxPJCOerQN5T0j4hzySlPqA16pZfZygVifN5T7MvHJ3NOyW6e9Jh+ZWotMEjiJFiPFhd3bwDpqUCEWs2ouR7ej82sjFF5nPrDGGV+p7RdWlDcWCLGYHyODtPbRyq8SM/3FpltieUD+UHOLODe7C2oHUtYo/Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HWclsZ9FWnr6Wg3wq9h26Ny+e4WmKo9N74vN5D7KsBw=;
+ b=iMlA13ROAC+Gsn8oh3I26gSgbbGHsGkNRWH1ccse18NXxrJbn+sYD24ivJsTS9+iYac/BGXaDksAfsRqZSS9A1TatPob2/9XUuBChc6bCRj3l2Mi2s9zoi2ioow5whFc5u5ckZoL1RU4QZ7uX00PXHAM/7i5EAL/wN0oqYETQ8tCuXamVf0v55MqBYyWZn2nVyDWWiwb26l4sogAzQE/z3GlmXJ6I5sw6YCHVbH/muuhXcllwWw70c5bHHA/fkiKJ3NKYbXzd1xkE2B2TjYfUoG+RAmu3wVPqTeBA84Q9egLZ9AuRYl37Hn3iR7jIiVUlBd/LVSVePcMfP+wgm33TQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by SN7PR12MB6689.namprd12.prod.outlook.com
+ (2603:10b6:806:273::17) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 17:42:27 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 17:42:27 +0000
+Date: Mon, 21 Dec 2026 13:42:26 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Ding Feng <dingf3ng@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Yiming Qian <yimingqian591@gmail.com>,
+	Keenan Dong <keenanat2000@gmail.com>,
+	John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Philipp Stanner <phasta@kernel.org>,
+	Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	linux-mm@kvack.org, iommu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
-	daniel@iogearbox.net,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] selftests/bpf: Don't cast a pointer to .bss in arena_htab_asm
-Date: Mon, 21 Dec 2026 12:04:31 -0500
-Message-ID: <20261221171316.1184659-956-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+Subject: Re: [PATCH v2] mm/gup: check write access in memfd_pin_folios()
+Message-ID: <20261221174226.GI130723@nvidia.com>
+References: <20261215142008.23424-1-dingf3ng@gmail.com>
+ <e5f06147-a710-4a11-8ed5-b743835151b4@amd.com>
+ <451c5832-5c09-4d21-bc1b-4f9b0ae31955@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <451c5832-5c09-4d21-bc1b-4f9b0ae31955@kernel.org>
+X-ClientProxiedBy: YT4P288CA0036.CANP288.PROD.OUTLOOK.COM
+ (2603:10b6:b01:d3::13) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,312 +115,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SN7PR12MB6689:EE_
+X-MS-Office365-Filtering-Correlation-Id: f403665b-6f03-4052-ae0f-08df5f89c7d2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|56012099006|4143699003|11063799006|18002099003|22082099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	cR312hk1MPPVYdX9kxw98Tj2wiMlAi7dZy4IVVoq/z9a1Er5Z4GhwfP5s1oaF/rhrhz+lkbsKKUtGXzgXKbEuq+omHBRn9RUaJzrh05eUKC8tx4BfbXUmz0p76IkwR6Ybl6YmppkONaX6nBSKwYKMfijsJFi3TjLAELXtBMCXyluwjgos7zqAnnfHV1RwwV2/CFv2FrW8FSIKCw32l3syQfL3QwiDcA+jdL/R7EwlPJO6W8lovQjqWv21xLrD+nOyzycd2bioieHBU0//Kpft+UYd7zx9cZfpm7b2+j3WqV1aQK+uikxC2BdL+qf2W1xKsX3IhYaHD3MC0hKAbGVJoIRkMWzclWeMOeYMY9t8kOnAjCN/o6Ez5mLz9JAsYpj6mO1tXVoG+PSR8sRAmJmpZfsF6m2/R7wk/UwDps6exq5ZBGdfoaQ4Jy5ilZzdK+FLS1E2iGH2ugc3uzP3HyIFiDuaCOyzASuS0Nwmb9IJHGUgOH99GxiX24phXWMriSVMJQ7lD7/3MYEWrvzPp4ZKPwLTJAhkUo7jvf8SEPWDE8IBwH/9prOUfqRJ4tpbUU+8M83I1LWhKyo26fbtCAJM/SbC44+qByIeLhpK1U3ZTX4bi417lovNetxCuCQ3Xd8R33CM+AmLsgIAm+kCU6jRykIIBBZ4xgfp+7Dnu1/p2o=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RTd0WWUzNlFGMW1oRXU5OXFqcS9KcmhPR2pRUUZKWi9KYjF6MTlDRzc0dFox?=
+ =?utf-8?B?RlU1VlBwa1lmUEswcFpZRmxQRUxZRk9CdE85ckV1QzVTVWV0ZGVFSUV2TkpX?=
+ =?utf-8?B?VDk0ai90VmxZTldEUzgxWW96a0NzdlpRNHRhOWE1aytqU3QzL0hHWlRPT2JT?=
+ =?utf-8?B?WnI5OG1IWjNENTRNTnIvMDVKMUlaQlh5ZEhFaWtxNWU4cjY3UnNjY085RExN?=
+ =?utf-8?B?QzZEdm9kYzM0b2w4WXJaQk1JOUV6d1MrQkh6bU5iWE4waENURWMzQ3gxYVJ6?=
+ =?utf-8?B?WmNyUkFPeHI2M29YVjJVZzZVUFd5MlNBWG9aSFV5UE0rK1pJSktwN3FhQWM5?=
+ =?utf-8?B?ZzdKK2NBdTNYMmVld25UelhXbW83RUpzdEV6a0JYU296MXFtR1kwYUpSaitz?=
+ =?utf-8?B?dWI4TTg2eXBPblNrYTVxWlkzVzdBT05BUUQ5bEJkR01pMzl6V2x1U2RjYUNq?=
+ =?utf-8?B?d2hIVllqZk5PcmFoNUpBbDFvTzZFSU1za0lBZisyczZRQUlDbml6K0VVK2xM?=
+ =?utf-8?B?RWlHTUcvQkR3QkZDUWhTL1QwcmZ5cXhxV21NWlBnenQyVEpCSzUrTGgvTjNJ?=
+ =?utf-8?B?TkVMVmUzS2RxWmhUNkJBcWJld042M2wwa05VZm5tNWpvb3lCek5zZXJ3Rk1P?=
+ =?utf-8?B?ZkMxdEgyVFZXL05hVURZTUFpRjJUSXZhWExZQ1lzdzVrVVdMUnVXOUtoY1N6?=
+ =?utf-8?B?dktnbmdHd0FYVUlHb3NYWjBxNElxZE9QNzREeVVTVEJlL3BZaU9Zb005Qyth?=
+ =?utf-8?B?blA4RnB1TmZBK01ZK2NkWVdyR2I2TUFvY2VoTkJYdjZiTlBIYW5YVDdaMDlq?=
+ =?utf-8?B?eUdkRzNVWVk5bmkzRlFxV0JqRWRWZFlZdGJaNW9mQjNKY1UxYk9wOXhmbWhi?=
+ =?utf-8?B?L0NJdHFFMlE0M0ZyaWRhR3JkZEkyNUJsNHRMcXJVZmJRbEhzRGwxcWNxRWIw?=
+ =?utf-8?B?dDNhdGNUdkwxdDRzUW5UOG9vTWFNcWZBdXIybTU5KzlWU3RsYzEzUGo4cDF3?=
+ =?utf-8?B?cE5GaUlmZ2lML1VSa3pmRjBZSkR6cHpWVEtzQTNnNnpVMHFhQVZJNWd0Tm4r?=
+ =?utf-8?B?RnFuTUhHQmVOL0ZUeWlmT1NFc3JyTVZzejZXZGJHTjZLMHBDRlVoOHNsTk01?=
+ =?utf-8?B?Z28ya0EvSWZLTjhtQlEzd0tMcmx3RHBGTFJ2NlBUVkxsMUVTWE1Wb3l4OHh5?=
+ =?utf-8?B?UHJUTzh2RVp3ejEyQThPcldpVFFTWHlKc2NNSkJmL3dRNm51b0RublRuSWN0?=
+ =?utf-8?B?ZXhlbjVuS0xNSElsODRqSktjWkN0S2xDaVY0aDIxeDdEZVhmSXhoOG1lSEVm?=
+ =?utf-8?B?ekRiM29UZmtQK0NJVUNTVnowdCtMeVpsUVk5T25zTEZUY2JEMCtXaysraVpX?=
+ =?utf-8?B?b3JoemtVRTdGckNxMEY5anBITGdBZVJQL0ZEczdkOUk3YU9LTkx2NFJ0dGRV?=
+ =?utf-8?B?SVo3VElVanhCYng3ZHJDWFVZM0ZJYU5uakI4VHVySTZway9yTVlIT3hUN2ww?=
+ =?utf-8?B?U3FRUTlNYVh4NkdnZnF6RXd2dmwySkJxZExSbk1RbXByMW54M0ZmZzJRTUFQ?=
+ =?utf-8?B?ZnJDQkNvTEx1QmpDNDhSbC85YlhJd2pnUVp5MGE1SDhWekdPcUYwaXpZSkM2?=
+ =?utf-8?B?dGJEa0hsaERRazJjMUtrb29LOHlqUjBYUm9MSUZpUXdOVXk2eVFtYzNGR2c1?=
+ =?utf-8?B?a21IcDI5SEdGMUw3SzJwVTBoUkFJOXhkZ09EbHVQZStYN2diRkRwVmIva3l5?=
+ =?utf-8?B?MjUwWi9BcG5NMHhCSk9SeUNnZ29MK1VnV2xrWXpYaVZWbmUwa3FFTzEvdkJz?=
+ =?utf-8?B?SEpaNERCRmtzbkcvbEpheWNUWVdXeTRPWWhrZW1WcGkwaEVQUUtiWCtmK2Vs?=
+ =?utf-8?B?THhhR1NndWRJYXJkVEMycFQvNWt2d0FGbmxlUW5MU3RXczdwUWFiUXd6ZlFm?=
+ =?utf-8?B?RUs2Tm5CZFl6bzRFK3ZRMS8reU4vZURzakJTK1c5Rks2YnYyUWhQeVJxcVo1?=
+ =?utf-8?B?emhrZ0w0SDMxa1BIeVNEdmJGeTY0UVcydHFJUXJOaVlyRnRRbys0NGtNYlQy?=
+ =?utf-8?B?YmFSU2toQVJqT1I5Tng0MTBsUmFuN3BpQllVZVRDei9Femo1ZXpzaVVRU2t4?=
+ =?utf-8?B?c2JCaGhQVWE2Qko1d1Jwa3FSMjFVb0lZdXhuSTdWTGQveXNGRnFDa0d4ck9J?=
+ =?utf-8?B?TE56U3d1U1FVZ0pJWVRQbTdqaU5UcUlkNlplbndURTNkYVRhVzZtNWVGeFQw?=
+ =?utf-8?B?VFJLRGQzMDBnZXdFMzg4bWVzeEV1empOczJjRnJHWnhROTl6NUZGREJaOCtw?=
+ =?utf-8?Q?P3zDaS6/IRb0jb/V3u?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f403665b-6f03-4052-ae0f-08df5f89c7d2
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 17:42:27.8585
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lk1tHM1PnGKM8DGH6B6xBNnrH/Pf8Ta+z2DTZyQCjwvwbMDc4RUj1pk69vbfL8Dk
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6689
 
-From: Alexei Starovoitov <ast@kernel.org>
+On Tue, Dec 15, 2026 at 05:14:39PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/15/26 15:55, Christian König wrote:
+> > On 12/15/26 15:20, Ding Feng wrote:
+> >> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
+> >> know whether its caller is going to write to them. udmabuf does, and so does
+> >> iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
+> >> file is open for writing, and iommufd does not check the write seals.
+> >>
+> >> Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
+> >> new shared writable mapping apply: the call fails with EACCES if the file is
+> >> not open for writing, and with EPERM if it is sealed against writing.
+> > 
+> > I think we should just always assume that the pinned memory will be written.
+> 
+> Yeah, that's what I would want as well, if we can do that.
+> 
+> Does iommufd have weird use cases?
 
-[ Upstream commit fcda8096dc5d9cabe86a5bab7fa514d01b5011a7 ]
+Of course it does :) It currently has uAPI that allows the user to
+request read_only IOPTEs for anything that can be mapped.
 
-arena_htab_asm is arena_htab.c with BPF_ARENA_FORCE_ASM. In this variant
-__arena has no address space, so arr1 is in .bss, and cast_kern() is a real
-insn. cast_kern(arr) turns the pointer to .bss into an offset in the arena.
-Each of the 100000 stores to arr[i] faults, and the fault handler of the
-arena skips it.
+It would be a regression to start rejecting read-only memfds used with
+a read only IOPTE at this point..
 
-Remove the cast. In the other variant it is a nop. The prog takes 67 ms in
-place of 950 ms on a kernel with lockdep.
-
-With one time slice for all may_goto of a prog, may_goto stops the loops of
-the old prog after 250 ms. The test does not see that, because it looks at
-the first keys only.
-
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261031215543.682284-3-alexei.starovoitov@gmail.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-
-LLM Generated explanations, may be completely bogus:
-
-**Backport `fcda8096dc5d9` to the checked-out v7.3.6 tree.** Its
-assembly-mode BPF selftest casts the address of a 100,000-byte `.bss`
-array into an arena offset. The test can pass while its array writes go
-to the wrong address because the harness checks only four hash keys. I
-compiled both variants before and after the patch. The fixed assembly
-variant writes directly to `arr1[i]`, and the native LLVM variant has
-identical instructions and relocations. The fix has value independently
-of the later `may_goto` timing change. [Local test
-program](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/progs/arena_htab.c:37) · [Harness
-assertions](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:16)
-
-### Phase 1 · Commit message
-
-| Record: | Finding |
-|---|---|
-| 1.1 Subject | Subsystem `selftests/bpf`. Action “Don't cast.” The
-intent is to preserve the `.bss` pointer in `arena_htab_asm`. |
-| 1.2 Tags | The complete trailers are `Signed-off-by: Alexei
-Starovoitov <ast@kernel.org>` and `Link: https://patch.msgid.link/202610
-31215543.682284-3-alexei.starovoitov@gmail.com`. There are no reporter,
-tester, reviewer, acknowledgement, `Fixes`, or stable Cc trailers. |
-| 1.3 Body | The author reports that the arena fault handler skipped the
-misdirected stores and that removing the cast reduced runtime from 950
-ms to 67 ms with lockdep. The reported 250 ms early exit concerns the
-series’ shared time slice. The message names no affected release.
-[Original submission](https://lore.kernel.org/bpf/20261031215543.682284-
-3-alexei.starovoitov@gmail.com/) |
-| 1.4 Hidden fix | The speedup has a correctness explanation. The
-compiled assembly-mode program uses an arena address for a store whose
-destination is a `.bss` symbol. |
-
-### Phase 2 · Diff
-
-| Record: | Finding |
-|---|---|
-| 2.1 Inventory | One hunk in
-`tools/testing/selftests/bpf/progs/arena_htab.c`, inside
-`arena_htab_llvm()`. Zero insertions and two deletions, comprising
-`cast_kern(arr);` and a blank line. |
-| 2.2 Control flow | Before the first insertion loop, the assembly
-variant converts `arr` to an arena pointer. After the patch, the store
-uses the `.bss` base plus `i`. The cast of the separately allocated
-`htab` remains in place. |
-| 2.3 Mechanism | Address-space error. In forced-assembly mode,
-`__arena` supplies a BTF type tag and `cast_kern()` emits an
-instruction. In native LLVM mode, `__arena` selects address space 1 and
-the explicit macro expands to nothing. [Macro
-definitions](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/libarena/include/bpf_arena_common.h:35)
-|
-| 2.4 Quality | The deletion matches the storage class in both builds.
-Disassembly confirms the intended assembly store and byte-identical
-native `syscall` code. Regression risk is very low and confined to the
-selftest. |
-
-### Phase 3 · Git history
-
-| Record: | Finding |
-|---|---|
-| 3.1 Blame | `dedf56d775c0b` introduced `arr1`, `cast_kern(arr)`, and
-the indexed store together. It first appeared in the v6.11 release cycle
-and is an ancestor of this checkout. |
-| 3.2 Introducing commit | There is no `Fixes:` target. Inspecting the
-blamed commit directly shows that it extended the existing arena hash-
-table test for verifier `add_const` coverage. |
-| 3.3 File history | The local file has four commits. `8df839ae23b8c`
-created the test, `10ebe835c937a` adjusted LLVM support, `6a8260147745f`
-changed kfunc prototype handling, and `dedf56d775c0b` added the affected
-loop. The candidate was submitted as patch 2 of 9. |
-| 3.4 Author | Alexei Starovoitov is listed as a BPF maintainer,
-authored the original test and the change introducing the cast, and
-authored the related `may_goto` work. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:4950) |
-| 3.5 Dependencies | The deletion needs no other series patch. The
-shared-budget commit `ec274bb4665c2` is outside `HEAD`. Local code still
-keeps the timed-loop count and timestamp in each subprogram’s stack
-frame. [Local loop implementation](/home/sasha/linux-
-cve/kernel/bpf/fixups.c:1879) |
-
-### Phase 4 · Mailing list
-
-| Record: | Finding |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID to
-v2, patch 2/9. The cover letter says patches 1–6 were added in v2, and
-the subject search found only this revision of the candidate. The
-retrieved 18-message thread had zero direct replies to patch 2. No
-objection or stable nomination for this hunk appeared in the thread. [Pa
-tch](https://lore.kernel.org/bpf/20261031215543.682284-3-
-alexei.starovoitov@gmail.com/) · [Cover letter](https://lore.kernel.org/
-bpf/20261031215543.682284-1-alexei.starovoitov@gmail.com/) |
-| 4.2 Recipients | The patch went to `bpf@vger.kernel.org`, with Daniel
-Borkmann, Andrii Nakryiko, Eduard Zingerman, and Kumar Kartikeya Dwivedi
-copied. Andrii and Eduard are listed as BPF selftest maintainers. The
-recipient list establishes delivery. Independent review of this hunk is
-unverified. [Selftest maintainers](/home/sasha/linux-
-cve/MAINTAINERS:5085) |
-| 4.3 Bug report | The commit link leads to the author’s submission and
-measurements. I found no separate user or fuzzer report. The number of
-affected users is unknown. |
-| 4.4 Series | The cover letter groups patches 2–4 as selftest changes
-and identifies patch 7 as the shared-budget implementation. It reports
-x86-64 selftest runs with no new failures, including a KASAN run. The
-wrong `.bss` cast is independently visible in v7.3.6. [Series testing
-and revision history](https://lore.kernel.org/bpf/20261031215543.682284-
-1-alexei.starovoitov@gmail.com/) |
-| 4.5 Stable archive | Two targeted lore searches returned “No results
-found” for the candidate subject and the combination `arena_htab_asm` /
-`cast_kern`. No stable-specific rationale surfaced in those searches. |
-
-### Phase 5 · Code semantics
-
-| Record: | Finding |
-|---|---|
-| 5.1 Functions | The only edited definition is `arena_htab_llvm()`. The
-assembly wrapper defines `BPF_ARENA_FORCE_ASM`, renames that function
-`arena_htab_asm()`, and includes the same C file. [Assembly
-wrapper](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/progs/arena_htab_asm.c:3) |
-| 5.2 Callers | `serial_test_arena_htab()` dispatches the two subtests.
-Each opens and loads its skeleton and invokes the corresponding BPF
-program through `bpf_prog_test_run_opts()`. [Test
-harness](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:33) |
-| 5.3 Callees | The program allocates and initializes the hash table,
-calls `htab_update_elem()` in both loops, and publishes the table
-pointer for userspace. The faulty byte store follows the first loop’s
-hash update. The verifier recognizes the cast result as `PTR_TO_ARENA`,
-and the x86 BPF exception handler advances past a faulting access.
-[Verifier](/home/sasha/linux-cve/kernel/bpf/verifier.c:16231) · [x86
-exception handler](/home/sasha/linux-
-cve/arch/x86/net/bpf_jit_comp.c:1513) |
-| 5.4 Reachability | The userspace runner issues `BPF_PROG_TEST_RUN`,
-which dispatches to `bpf_prog_test_run_syscall()` for this program type.
-The harness checks keys **0, 4, 8, and 12**. It never reads `arr1` or
-checks the final iteration. [Kernel test runner](/home/sasha/linux-
-cve/net/bpf/test_run.c:1683) · [Key checks](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/prog_tests/arena_htab.c:22) |
-| 5.5 Similar patterns | A selftest-tree search found only this
-`cast_kern(arr)`. Nearby casts operate on arena allocations or arena
-bucket pointers. Their operands have a different origin. [Arena
-allocator](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/bpf_arena_alloc.h:29) · [Bucket
-selection](/home/sasha/linux-
-cve/tools/testing/selftests/bpf/bpf_arena_htab.h:19) |
-
-### Phase 6 · Local applicability
-
-| Record: | Finding |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The affected cast is present at line 37. |
-| 6.2 Application | The local file and the candidate’s parent have the
-identical Git blob `81eaa94afeb01`. Both the worktree and index dry-run
-application checks passed. No adjustment is needed. |
-| 6.3 Equivalent fixes | The path history and current source show the
-original cast. The locally compiled assembly object still emits it
-immediately after loading the `arr1` address. |
-
-### Phase 7 · Subsystem
-
-| Record: | Finding |
-|---|---|
-| 7.1 Criticality | **IMPORTANT for BPF validation.** The affected file
-is a selftest program. The patch changes no installed kernel execution
-path or public interface. |
-| 7.2 Activity | The latest 20 local BPF selftest commits include arena
-instruction tests, assertion corrections, and test-runner fixes. This
-particular source file’s most recent local change is the 2024 commit
-that introduced the cast. |
-
-### Phase 8 · Impact and risk
-
-| Record: | Finding |
-|---|---|
-| 8.1 Population | Developers, CI systems, and stable-tree testers
-running the assembly arena hash-table subtest on an arena-capable
-kernel. |
-| 8.2 Trigger | Running that subtest reaches the affected store during
-its normal insertion loop. Loading this program and creating its arena
-require BPF-capable credentials or delegated authority. The trigger
-requires no race. [Program-load check](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:2983) · [Arena-map check](/home/sasha/linux-
-cve/kernel/bpf/syscall.c:1523) |
-| 8.3 Severity | **MEDIUM for test correctness.** The test can report
-success despite skipped stores. The author observed substantial fault-
-handling overhead. A production crash, data loss, or security impact
-from this candidate was not demonstrated. |
-| 8.4 Trade-off | The benefit is restoring the intended memory operation
-in a test shipped with this tree. The cost is one executable-line
-deletion, with no native LLVM instruction change. That favors
-backporting even without assuming a particular runtime or fault count. |
-
-### Phase 9 · Synthesis
-
-| Record: | Finding |
-|---|---|
-| 9.1 Evidence | **For:** confirmed local address-space error,
-incomplete assertions, author-tested correction, clean application, and
-direct bytecode confirmation. **Against:** impact is confined to test
-runs, and the series’ shared 250 ms deadline is absent here.
-**Unresolved:** exact fault count and timing on a running v7.3.6 kernel.
-|
-| 9.2 Stable rules | **1 PASS** — correctness follows from the compiled
-code, with upstream runtime testing reported. **2 PASS** — a shipped
-test performs the wrong store. **3 PASS** — silent loss of intended test
-coverage is a concrete correctness issue, medium severity. **4 PASS** —
-one file, two deleted lines. **5 PASS** — no feature or API addition.
-**6 PASS** — clean application to the exact local source. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 9.3 Exceptions | No device ID, hardware quirk, DT, build, or
-documentation exception applies. The technical basis is the existing
-selftest bug. |
-| 9.4 Decision | Backport the candidate as a standalone change to
-v7.3.6. |
-
-### Verification
-
-- **Phase 1.** Located the candidate through path-limited history and
-  read its full Git message and trailers. The timings and fault count
-  above are attributed to the author.
-- **Phase 2.** Checked `git show --numstat` and the full hunk. Compiled
-  both variants before and after with Clang 22 using checkout headers
-  and host BTF. `llvm-objdump` showed `arr1` in `.bss` for forced
-  assembly and `.addr_space.1` for native LLVM. Compared native
-  `syscall` section bytes, disassembly, and relocations. They matched.
-- **Phase 3.** Ran targeted blame, inspected the introducing diff,
-  searched file and author history, and checked ancestry.
-  `dedf56d775c0b` is outside v6.10, present by v6.11-rc1, and in `HEAD`.
-  `ec274bb4665c2` is outside `HEAD`. Read the local timer implementation
-  and maintainer entries.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the saved thread, cover letter, recipients, and replies. Direct web
-  fetches failed, and one revision lookup returned HTTP 503. Lore’s
-  mailbox search succeeded for the candidate and returned explicit no-
-  result responses for both stable queries.
-- **Phase 5.** Semcode was unavailable. Searched the checkout for both
-  function names, the cast, and sibling uses. Traced the harness, libbpf
-  syscall wrapper, kernel dispatch, allocation helpers, verifier, and
-  x86 exception handling.
-- **Phase 6.** Verified the version with `git describe HEAD` and the
-  Makefile. Compared the local and parent blob IDs, searched for
-  equivalent fixes, and ran `git apply --check` and `git apply --check
-  --index`. Both passed.
-- **Phase 7.** Read the local BPF maintainer entries and inspected the
-  last 20 path-limited selftest commits.
-- **Phase 8.** Checked the map and program capability gates, the loop
-  bounds, and the exact userspace assertions. **Unverified locally:**
-  runtime fault count, elapsed time, and loop completion on v7.3.6. The
-  running host was `7.3.4+deb14-amd64` and the session had no effective
-  capabilities.
-- **Phase 9.** Compared the verified scope, mainline ancestry, upstream
-  testing, and local applicability with the checkout’s stable rules. The
-  decision rests on the incorrect store and the compiled correction.
-
-**YES**
-
- tools/testing/selftests/bpf/progs/arena_htab.c | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/tools/testing/selftests/bpf/progs/arena_htab.c b/tools/testing/selftests/bpf/progs/arena_htab.c
-index 81eaa94afeb01..80cc14bb1c0f9 100644
---- a/tools/testing/selftests/bpf/progs/arena_htab.c
-+++ b/tools/testing/selftests/bpf/progs/arena_htab.c
-@@ -34,8 +34,6 @@ int arena_htab_llvm(void *ctx)
- 	cast_kern(htab);
- 	htab_init(htab);
- 
--	cast_kern(arr);
--
- 	/* first run. No old elems in the table */
- 	for (i = zero; i < 100000 && can_loop; i++) {
- 		htab_update_elem(htab, i, i);
--- 
-2.53.0
-
+Jason
