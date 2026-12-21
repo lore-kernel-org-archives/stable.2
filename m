@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868440;
-	b=EoTe2cAF5FC7/PJRUmBa9wRH/7CzQu7QMDDDtW5804kgYcYURV7mhLPkceKA3akj0z9Q
-	 1wTIBnR5w2w9+Q0vLToj2HYe40owQ3PQ0K9xNJ0PApGk+yDmQU7n54egx8jyxOB8Bce3t
-	 KvS+7Lt7gUmHkRyVfGswW9zDlhfrTLjF6M07K+cwOLRPbDE7gDYxCO2UJj2F3GoNrUJff
-	 uxO6kg8ndZptW6IZKEQdRldnDIgfsvngSzZ/E7JJO01muAP2D6Gb8D8YurLBHvIMEzXUV
-	 YtK4vnExhPA1prbsMg9BZDR0xkOYA/6GNOhsK0yYN7eSi9IRxJtMP3rK8qdkJCyr3qg==
+	t=1797868466;
+	b=RKj0Ba0UW6M+gMBi+5MbJswqkZsthXM0dE1BflDFqKqxWJtWOdSi0lsdzwDU4ffA1KB8
+	 ojYuPStURcIyYDNh8SpU8l1Rz/nmftauqLMUbPERN61cDxaMotss480rI7IEgGTvgxxEe
+	 yE9UjmyQFaRj97Npg/rOVKZZ4Mz8OiYr+Rd3YTo4T5BASBu8TjyCVPQjdcXyQRWaCHQJK
+	 8lOxDnfX+l2idCNZw1/fAJjecyoUHxGCycaZSBa2DSxMEclur9IXGIPMQZqL/jk6MoQKp
+	 lVwZJuQyuUMCG5+szJHlU7VmY8Wech7Qia/eqkz3sH59J/RFOLtpojrmHMbPe8zTuZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868466;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=TubCT89H5iY2R7nfRSDfZ+rHlsgSIItnLY1tGmdg+qs=;
-	b=prXaJrExz/ueSDnFlriAJdTd94pi0Gk4tZilq+Ok1lqfLXNoh7+azeYiSR7GxWAv3fsQ
-	 Wu7P6q739p8Y/8IXgAap9l+imt6DYHHa3ZN67tNK4xm68B1jSXQXc/Z03aMJrwC/F8qgy
-	 IdS7P9APinuXKUwnaEjSin1pjdPKbzluOIzhhwBy9ZLRwRJr3+/JiDx+9hxycdZXtT/6I
-	 SKFnBtpGrrbYT1AP/ny6+VOVBwgobHWAhNEch4vWUixf0Dq17JqqCvKtp0C53yCOGbwux
-	 zoiKvZSYUI0fxSJjQJ3T1xJb+coa5OIpPES5oEb7sdPzp05AV1U09crFTjsNugf0rkA==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lbONz57YwrntUkDy04VOKKkcaoaBALHvyIwymJcFfbw=;
+	b=w7rcGhWFY79qavOmSkcNeG4E7ppJLRyVL34C3+WfX+nFyqaDgNt3CQJ3h6soVx1XWn4/
+	 jsODEE1ZwCn+2/7HNqqimoRBBzFrQhM65APMgws2sxBIozTrbWLc2r9QYbFyH7fTyEMJC
+	 +LEkOyE0p/peDV9yTFiDaJGcIqqncxctQ8t7CNQjT+rYGtNAiyM8on1zup2d8Pi/jvS91
+	 jTK9iCf8d/g3syPD/yDYELTVh7lYyPjvQQmwgmRMlnAPKOpBK/xWUNZsmI14PT02OeKEr
+	 8ZIVSLSdR99+6iVvUXjAmyTCbJzuRWuz9VAJH9L5FAkY7lU81QdKUkyMyLG2zoVxpaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBt9+XVX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bekH3B9q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 007C0606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:53:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16425606A333;
+	Mon, 21 Dec 2026 15:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OBt9+XVX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C83C1F000DB;
-	Mon, 21 Dec 2026 15:53:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797868439;
-	bh=TubCT89H5iY2R7nfRSDfZ+rHlsgSIItnLY1tGmdg+qs=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bekH3B9q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52A6D1F000DA;
+	Mon, 21 Dec 2026 15:54:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797868465;
+	bh=lbONz57YwrntUkDy04VOKKkcaoaBALHvyIwymJcFfbw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OBt9+XVXOUAamAjhkI8GA1Qqxx9mTTtmkobw1xNxNao2e6Ky9t75N6Crs6F1ZIWPn
-	 cwitW2O0/1BQcaB3XpVNI97T+DKNTn1YjKaflomfZarTO4+laXrMVngjdTAnvWPHlL
-	 gfz+ds5Vhd0xYTR6Q9XqKS8AFaiiHumbSgbswKAPCr4jHXGWdi1olmmHg09i+k60Td
-	 4wAJ4/LhsIixJaIDsNj+YbMpyQtEwg20nyNj/DhPZTQTsMazxB3lxyeRQAAeO33pt0
-	 cZ3iZAhSZtvsKB0RiNXKNXTzrejZuHlN+tQP2DzUe52QwlE1Jxw7BfzzHKFwT0elNl
-	 JaEj5L1Qa9fUg==
-From: Sasha Levin <sashal@kernel.org>
+	b=bekH3B9qBXj0xZcV87Tpw1ECGuR7ndqMAuhnRZWE3ok7v17SHbH+TTlmCoZ9r4sEa
+	 4PLN6k5REl/U3dld0BFpduDGd7Z83WMCph+TzszpNWOaVa0tLjePMvlkKybWXNPBKe
+	 jo4SL7SVLSQhZIQY+fO3KvbZyU24bfE6FvUZu+PU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Dan Carpenter <dan@pereq.eu>,
-	Marc Zyngier <maz@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/2] KVM: arm64: nv: Update the shadow MMU's VMID for AT emulation
-Date: Mon, 21 Dec 2026 10:53:57 -0500
-Message-ID: <20261221155250.3867693-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221155250.3867693-1-sashal@kernel.org>
-References: <2026122025-extenuate-legend-09ac@gregkh>
- <20261221155250.3867693-1-sashal@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Wang Yechao <wang.yechao255@zte.com.cn>,
+	Jie Zhan <zhanjie9@hisilicon.com>,
+	Sunil V L <sunilvl@oss.qualcomm.com>,
+	Paul Walmsley <pjw@kernel.org>
+Subject: [PATCH 7.3 001/359] ACPI: RISC-V: Fix false warning in cppc_read_ffh() for same-CPU reads
+Date: Mon, 21 Dec 2026 16:48:21 +0100
+Message-ID: <20261221155106.031891991@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+References: <20261221155105.993400613@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,69 +65,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dan Carpenter <dan@pereq.eu>
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 838cc55b3c647bec9f604ab72e770d44db26bf18 ]
+------------------
 
-There is a missing kvm_arm_vmid_update() before the __load_stage2()
-in __kvm_at_s1e01_fast().  The bug affects nested virtualization on
-arm64.
+From: Wang Yechao <wang.yechao255@zte.com.cn>
 
-In KVM a "stage 2" refers to the VM's page table mappings. The
-__kvm_at_s1e01_fast() function emulates the AT instruction, which
-translates a virtual address the way the MMU would and returns the
-result.
+commit fcd035659daeeaafedb99942d59ba26104448b55 upstream.
 
-Each stage 2 has a VMID, which the hardware uses to tag TLB and
-walk-cache entries, so that one VM never uses another's entries.  There
-are only 2^8 or 2^16 VMIDs, which is quite limited, so vmid.c hands
-them out by generation.  When they run out, a rollover starts a new
-generation and flushes the TLBs: the VMIDs active on a CPU at that
-moment are kept, and every other VMID can be given to another VM.
+Commit 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in
+ticks for non-PCC regs") changed the CPPC Frequency Invariance Engine
+to read AMU counters directly from the scheduler tick for non-PCC
+register spaces (like FFH), instead of deferring to a kthread. This
+means cppc_read_ffh() is now called with IRQs disabled from the tick
+handler, triggering the warning.
 
-The kvm_arm_vmid_update() function checks the VMID's generation, takes
-a new VMID if it is from an old generation, and marks it as active on
-this CPU.  Without this, the shadow MMU's VMID could be an old one that
-now belongs to another VM, or a rollover on another CPU could hand it
-to another VM while we are using it.  Either way the AT fills TLB entries
-tagged with another VM's VMID.
+This is the same fix as commit df6e4ab654dc ("arm64: topology: Fix
+false warning in counters_read_on_cpu() for same-CPU reads").
 
-To fix this, call kvm_arm_vmid_update() to update the VMID before loading
-the shadow stage 2.  That marks it as active on the CPU.  Then at the end
-of the function, undo that.  Restore the original VMID as active while
-checking for and handling rollover.
-
-Fixes: 477e89cabb14 ("KVM: arm64: nv: Add basic emulation of AT S1E{0,1}{R,W}")
+Fixes: 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in ticks for non-PCC regs")
+Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
+Acked-by: Jie Zhan <zhanjie9@hisilicon.com>
+Reviewed-by: Sunil V L <sunilvl@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260609192856874Y8AaPpKL5TnmbgiWI8DI3@zte.com.cn
+[pjw@kernel.org: updated to apply; folded in fix from Nathan Chancellor]
 Cc: stable@vger.kernel.org
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
-Link: https://patch.msgid.link/20261202-nv-tcr2-v4_send-v4-3-6baf9cfdae8e@pereq.eu
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Paul Walmsley <pjw@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/kvm/at.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/acpi/riscv/cppc.c | 28 ++++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
-diff --git a/arch/arm64/kvm/at.c b/arch/arm64/kvm/at.c
-index ca5e4371d0d7d..fce041962456a 100644
---- a/arch/arm64/kvm/at.c
-+++ b/arch/arm64/kvm/at.c
-@@ -1349,6 +1349,7 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 		}
- 	}
- 	write_sysreg_el1(vcpu_read_sys_reg(vcpu, SCTLR_EL1),	SYS_SCTLR);
-+	kvm_arm_vmid_update(&mmu->vmid);
- 	__load_stage2(mmu);
+diff --git a/drivers/acpi/riscv/cppc.c b/drivers/acpi/riscv/cppc.c
+index 74a5e484f809..f33724c1bb76 100644
+--- a/drivers/acpi/riscv/cppc.c
++++ b/drivers/acpi/riscv/cppc.c
+@@ -108,9 +108,17 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
  
- skip_mmu_switch:
-@@ -1388,6 +1389,8 @@ static u64 __kvm_at_s1e01_fast(struct kvm_vcpu *vcpu, u32 op, u64 vaddr)
- 	write_sysreg_hcr(HCR_HOST_VHE_FLAGS);
+ 		data.reg = FFH_CPPC_SBI_REG(reg->address);
  
- 	if (mmu_cs) {
-+		kvm_arm_vmid_update(&vcpu->arch.hw_mmu->vmid);
-+		config.vttbr = kvm_get_vttbr(vcpu->arch.hw_mmu);
- 		__mmu_config_restore(&config);
- 	} else {
- 		if (tcr2_cs)
+-		ret = smp_call_function_single(cpu, sbi_cppc_read, &data, 1);
+-		if (ret)
+-			return ret;
++		if (irqs_disabled()) {
++			if (WARN_ON_ONCE(cpu != smp_processor_id()))
++				return -EPERM;
++
++			sbi_cppc_read(&data);
++		} else {
++			ret = smp_call_function_single(cpu, sbi_cppc_read, &data, 1);
++			if (ret)
++				return ret;
++		}
++
+ 		if (data.ret.error)
+ 			return sbi_err_map_linux_errno(data.ret.error);
+ 
+@@ -120,9 +128,17 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
+ 	} else if (FFH_CPPC_TYPE(reg->address) == FFH_CPPC_CSR) {
+ 		data.reg = FFH_CPPC_CSR_NUM(reg->address);
+ 
+-		ret = smp_call_function_single(cpu, cppc_ffh_csr_read, &data, 1);
+-		if (ret)
+-			return ret;
++		if (irqs_disabled()) {
++			if (WARN_ON_ONCE(cpu != smp_processor_id()))
++				return -EPERM;
++
++			cppc_ffh_csr_read(&data);
++		} else {
++			ret = smp_call_function_single(cpu, cppc_ffh_csr_read, &data, 1);
++			if (ret)
++				return ret;
++		}
++
+ 		if (data.ret.error)
+ 			return data.ret.error;
+ 
 -- 
-2.53.0
+2.56.1
+
+
 
