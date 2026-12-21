@@ -1,85 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843287;
-	b=Uf9AxQ6duKw0w2deS0qIVUUaJJBrsV+aVOAZb3/lvz6f2KNlJT3QaCLUakbyR5ZqGeu5
-	 SdRxtqiEIseZCGdma3n5FxQfnbY2dTdFWkKAwaELJPIyXr8Xc9TQJzT0LNWSvJuy+NmUp
-	 lgUGqfXFvpv6HmxLuPgB1xgDB6MTZRdUKqG0B2nNn/q8WEK61+9zoLuFM+yU2Z3OtIYAW
-	 gwTOdcn7OL3KPGKKDlyupbuQ1UsoeUGf0feLuhNucvpXg1nGvVqKB6MLmOP1BDtDHMFjg
-	 lTaV2K27YxpmMza4rqOumnuzNq5kglw/AaXbUjLDW/XIju5/TIC1ie3hOkGLgjczcOQ==
+	t=1797843504;
+	b=AbkThUMYK/hKQ2ipW8GpnnkurGIZ8XxRfkZ9w/tVEezdpg1ri13I9yyC8t0DTORgDTSI
+	 asiKB22sWq9JEEwinkmABz/pYCJEfIMe/F1qfgXaNGZK/HYM9+HJ5+Z0MRFHSuThd3h29
+	 PqPNad3Q1wJWEHySFus40ti5Gw3bWKrHUVZp9b6oeAz8qLM0QqhmxwKvuM5Te9xgNOiTO
+	 EKYPbBRxfwvX7GelEWm4toB2EABN8ZWH/MmXR08ZZznAU/SWMrXIciC7ecGulcfn5c0yI
+	 IWgVnWA97Dq15W8P4iFhehSzuwLCnaE0kxWQrOyprPZJzXqWzWOpKOeFmaO1g9sSA+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843287;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VyjaEIysypQcp/2q/o6gmw0t2amCBOpjV7xEnbCozsg=;
-	b=JZTjNPNefbBm7KM8oDYGzQxFIOtUzc+yfSH5B8S5Z1f1NkvnLl1ByFH41xUrfk3m+weN
-	 S9nX1vNQFhrEww+o4w+MGb1lNUxSX3ODWDsrcJxsoQXQSrYMTQfIP9qo8veYAxPx+g7EY
-	 Go03m5P6QNArgtqkloNpHqdXAo2urkG1jhv5Gmx9CMPYnpEKzD6rNOCGvi4D9bVNSSkyw
-	 kfCb+7wCozDDyfLxvJj3OwxK7598ZxefhaRZpTKcwN0fq3H6zkiiW8d8dqT7/ner+NTUE
-	 ppbFQy2nPsZLHfuqNWCJZEOwufwkJ91UyK8pid/afFsp0x41cFv0Y2OeX5bmyzn2PTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797843504;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=K0gPr+ub8AXkkr/CBgGtM37Ef60j1sAMYDAuL0kLno4=;
+	b=zc+UhYUQEXwe/BfcgbeM1sYLxlLIv/WY706sPZ1IaQns1carJR5LJMgnmvgn9OaZj8z4
+	 8MDg+ZnRf8ZlnjFufmb3gmJRgFA3weV58Onk5MJ1KAGK8etSdpqs0Q35j/pFZ/DTtPkFV
+	 SwN/RbTDciF6pKhr8rc+1pf/ND9usxkHX7+lsJBJJpuzuI41F93rNt8CXuM85k26NZvbY
+	 dOh69vTVYUOxUnI/NjXUED3pT2EC0Eyg+gXzD+u0BQympn5tHO7LtksvCd2LgTcCzDlMr
+	 cC1Hbu/SaFFZY0GM8/lA8XjzenpjAQYJEIw1q8Ixa9fz+euBTPO2h6ZdvI/4J4l9h2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="C/ftWEFy";
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ko9oUeOf;
+	arc=none smtp.remote-ip=203.205.221.190
+Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E9C6606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 08:54:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E9C6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48530606A31A;
+	Mon, 21 Dec 2026 08:58:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48530606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C/ftWEFy
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so1062946a12.0
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:54:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797843286; x=1798448086; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VyjaEIysypQcp/2q/o6gmw0t2amCBOpjV7xEnbCozsg=;
-        b=C/ftWEFynJquIkThuZNJIPawTEigCEOhzw2gsIUXgSw7CPoYMRBkdllTrcf5aI+lld
-         fY0i3vjV+RJUFZ4Rtefl79dc7zGepTGBGFcoZ6nZ+Vdsiyj9+YerJ7qdBZ6xK0P0FiCc
-         13vKfAOWKyrCk58s6o7cK8USSFhhR5LE4ocdvu3nW33vp5gMmlBgSd+g5wdvHGtDHdm3
-         uKcBrx6DTddi1aVRP5dO1gw/PsNVQl57S+IDMurT5wPXgjSmfK3o62zJSWqVwOK+S4SM
-         Io2916ASPU0S+DiAPqJAV9A6c2bYZ9M94W2ciq5ElVxK1c79ZGhBahfAS6p7DuNsuD1F
-         PpGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797843286; x=1798448086;
-        h=content-transfer-encoding:content-type:cc:to:subject:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VyjaEIysypQcp/2q/o6gmw0t2amCBOpjV7xEnbCozsg=;
-        b=IRaD6jxXyKCB/UW8KAThmr6B4xjwiTN7ybKkzuemS1EQgDDNdcXP5TdaNLcqq03WqV
-         1Wih17ohbXgrwjTl9Ywa+BGEYm3o8pcO4NZfSyclVsMjKNpNhZMO4ybsHVb4r58fISok
-         vszGGWPaYWuMvKjbgOupL0OIpL6c7d6beDlW7IK5w81+4siaLQ38tvxn1/q6Dftk2W8b
-         +3j9b24ibjU4m0UZMOdmGGHRjSPZFfS2bMUz1AnUvlJqm9upmSoxp4vGxY789/Xq8qT+
-         BAPPHBoqBRFObCZSs6L7ZMaRRuqsW3oD227Yb9ywf3ttOxk5NqD1XJ8GrHqIYf3noinj
-         lTug==
-X-Forwarded-Encrypted: i=1; AL+hErGf2LoJvXMUvaDvAFyz1xLxuBm9flFFlI/5krGKChnKICjHq3YfqycQl+Xvkgz8KUXBGZj/sUQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUkjQ1z0g2CEdYN5+RogH3yyhL+MVXPUV3zT/K0JoHPqgh5wLG
-	EInyV17qSnn0g7OZYqx8XoL+Xssezdhr/ic6t4TvVCCExcg/KD66Kg4h
-X-Gm-Gg: AZFdTZf/ATcmxPHYyYeZBWaVn+mHkSrRhxe2+8iqk4CEZ9PCafIApbdgTRQmcTT9Y+o
-	Xus3AanPBF+QqCaNSFA4jxpY7Q6CnjNmPECu4l+/dOqdTxPzA9S9REUEsieiD12o0sB01/vn8wA
-	/huspMr51Z0wiRbJpYbkpMnjz1bw0YthQgzc2CK2UXOQy0K+1GyEUODYhMV5bD4m4owVWY2Smno
-	qpDcdVEx7VQc4UWhZvhryy/Aqs8vGiwKmob47CN3+d8ju4DzX5qrrYlgxtpy/xxpeIC5s9lSLW2
-	VD/Gt9yd9NNqbL0ieJv0CJN41bnpGCcdknCiMYjV2SDXsTeaRakNb6iuzHozdDEhNSjdiMCXvKO
-	I+s3FNwC3kinMqfRKR9nUiz6N5qjfLUU4AaPtJmV40q7GgFwEMKR0ub0bZzQ+z9rTpNniwMggHD
-	Zp+hxA/6hZUr4lxyIwWSctzPHEssePKVpQl5D6NpXMQ9aud6Xr9Cd/aPJqoc/qoHT/TuGVTViAr
-	0LBg5/Sw95fAiGYu9Wjot7UCO00oF4l5ltYcfW6etMrImoYSoF4eFCkEDfB+ZDrBa3UEGT7KQpS
-	4d39l/lf+kRaZpDB6kSRXatuelbMqfJox5QhCJ3CkycHdeUDyg==
-X-Received: by 2002:a17:90b:1d4e:b0:3b9:730d:678c with SMTP id 98e67ed59e1d1-3b9b3a8baa8mr4159448a91.20.1797843285584;
-        Mon, 21 Dec 2026 00:54:45 -0800 (PST)
-Received: from [198.18.0.1] ([2407:cdc0:8001:0:185:220:239:110])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm5396446a91.17.2026.12.21.00.54.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 00:54:45 -0800 (PST)
-Message-ID: <7818c9ae-07d8-4156-b2d1-98e220c3b11c@gmail.com>
-Date: Mon, 21 Dec 2026 17:54:33 +0900
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=ko9oUeOf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797843498; bh=K0gPr+ub8AXkkr/CBgGtM37Ef60j1sAMYDAuL0kLno4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ko9oUeOfetibBTW3IcHqcR0nwkRCaRQKFMArWzbSwFpxCLa1uWcZqgofTK+7sAo8l
+	 BGpqeoKTvvIOqFSWoMas4EJA9g/VuAVLeuzC/cNxjb6SS8tHNt0UogS4mwaB5F/Q/i
+	 PdEzxR2iJXmr6XyZtCaDL83q6zaAqV66GMc+ufCU=
+Received: from kyz ([2409:8a00:1853:6640:54ec:ab2e:5394:1b76])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id E8DB7685; Mon, 21 Dec 2026 16:58:13 +0800
+X-QQ-mid: xmsmtpt1797843493txrs9z0gu
+Message-ID: <tencent_EC3B3702B07B71E471660BD4683224ACE20A@qq.com>
+X-QQ-XMAILINFO: MyIXMys/8kCtLk9ECen5yrqgSokmib3iXOS1zbmEkGoZ29RKhEc7SKsXagVBQg
+	 9q75pSv56VR8NmTJXEbIfmOOHB3shDKRh01z/RXnlYGwFht+kNhhlaheuMbz4WeTHhp6IBEOBHdB
+	 2DoAw/L+MHoEZrzp9Sb7Rzg9wiL1FPl8qgo0jkLH9OQ5Km5iSq8MDA4J5y6COzweYOIcuogk/OVn
+	 7ewzIdtscD5Cly/3/XLRAwG2XKHyQBz9hkgA/6ACEDaTVYXc9SfkRcu6i9A3+x1zg2i2yelQtorC
+	 jkH1BIERrQy3RF4TdCkrcJo6zTFaWaT5f2HmeluI/iStsdlgZnXvsJScRbthnsK2RWBZOPkF37Wk
+	 O92N+sf4RvrQ9MvxXIbsLm3osU2MnfQE4i4Otan9PrdmWEUX9KXP7CeMn2s+h1X0IK+sbpKuCLx0
+	 QFXxH+pp4daNG6gLoDUPWLxj5vMSxrK43bWYOok87jvicNam24fRzd8JPqhoeBcfV82I9JKE8OEn
+	 VwEfhQrj6YKnrE3woiNYtRdjKdI0HdDIPRjqRg+l775fJgab1aZpqbCgLNfZBQstu64tNy9nvRw3
+	 pPVSOc8FRxjD0W32wqbZfFaOLuP6MA9ukb5dU68d47k3kmYIe/pLU6ljht7xYzZQuGJtDt/2eYY/
+	 zI8M1PZLogkvl8G6g05/KMjOja3OEh8Iazk9LkKPzkRseGwvVa69SljWEj5yjV6FRJiH5K8UzQOl
+	 VbOQlvAGse2WQmqp0/Jyxyh13ewhSrW9A0F/2heSEF3HvMiISMqrz41K4y16Dt4p63cTfhyela67
+	 ZaZhWEylcTt+5cljMhZz9Rp4Cyc1OlSVh8WIIjcJ9EgvpAuBJCs+tVcHxPCmixkWoSZnh0GnKzX6
+	 6L8MdlE9bB1qPc+OAYhG9tZp0SLFk3fwk48R/yZjwQVcSm3tLKiA2G6PSIVO6C9YZ2EyPCwkgKqa
+	 uSSKhw9cmHXOsEOt0H5fKfPWjVQ+LxV36LayXgTOKWzxoxUiN1kvFUedMyA1KJF4JkuLyEN1NcC6
+	 4Q3/HHTNTeqcg+Shu2vMTxnzvS3j4SOFgNTkaYwRsyyRsPoiewdb60nQ66bY5zO2IqFpmWhH1aVh
+	 akF/WGcULYNRbKWroSSOGvXoP66kQyvjo+V6FR4g+e7eswjLQZw9YWK9PRHA==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Yunzhi Ke <1578597627@qq.com>
+To: Andrea Mayer <andrea.mayer@uniroma2.it>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Simon Horman <horms@kernel.org>,
+	Stefano Salsano <stefano.salsano@uniroma2.it>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v2 1/2] ipv6: sr: enforce RFC 8754 Last Entry and Segments Left checks
+Date: Mon, 21 Dec 2026 16:58:09 +0800
+X-OQ-MSGID: <20261221085810.1105-1-1578597627@qq.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261221082818.221-1-trueringeni@gmail.com>
+References: <20261221082818.221-1-trueringeni@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,90 +92,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Wentao Luo <luowentao077@gmail.com>
-Subject: [PATCH net v3 0/4] vxlan: fix NULL socket deref and IPv6 multicast
- group handling
-To: netdev@vger.kernel.org, Jiri Benc <jbenc@redhat.com>,
- Fernando Fernandez Mancera <fmancera@suse.de>
-Cc: Wen Gu <guwen@linux.alibaba.com>, Dust Li <dust.li@linux.alibaba.com>,
- Hangbin Liu <hangbin.liu@linux.dev>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Kuniyuki Iwashima
- <kuniyu@google.com>, Ido Schimmel <idosch@nvidia.com>,
- Nikolay Aleksandrov <razor@blackwall.org>, Roopa Prabhu <roopa@nvidia.com>,
- Andy Roulin <aroulin@nvidia.com>, Petr Machata <petrm@nvidia.com>,
- Antonio Quartulli <antonio@openvpn.net>, Edward Cree
- <ecree.xilinx@gmail.com>, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Under ipv6.disable=1, vxlan_sock_add() ignores -EAFNOSUPPORT on the IPv6
-socket for collect-metadata devices, leaving vn6_sock NULL. Joining an
-IPv6 multicast group on such a device dereferences vn6_sock in
-vxlan_igmp_join().
+RFC 8754, section 4.3.1.1, S09-S11 requires an SRv6 segment endpoint to
+reject an SRH whose Last Entry exceeds (Hdr Ext Len / 2) - 1 or whose
+Segments Left is greater than Last Entry + 1.
 
-Failing those joins only inside vxlan_igmp_join() also exposes rollback
-bugs in vxlan_multicast_join_vnigrp() and leaves partially committed
-state when configuring unsupported IPv6 multicast groups.
+ipv6_srh_rcv() only verifies that Segments Left is smaller than
+Hdr Ext Len / 2.  An attacker in possession of a validly signed SRH can
+therefore set Segments Left outside the signed segment list; the kernel
+then uses 16 bytes from the SRH TLV area as the next segment address and
+forwards the packet to a destination that is not part of the
+HMAC-authorized segment list.  This bypasses the segment list
+authorization provided by the SRH HMAC TLV.
 
-This series fixes multicast rollback and group-used checks, prevents
-NULL socket dereferences, and validates IPv6 groups upfront.
+Add the missing checks after the HMAC validation and before the segment
+address is used.  On failure the packet is dropped, Ip6InHdrErrors is
+incremented and an ICMPv6 Parameter Problem (Code 0) is sent to the
+source, pointing at the Segments Left field.
 
-Patch 1 fixes vxlan_group_used() and multicast join rollback.
+The issue was found during an AI-assisted audit of the SRv6 receive
+path; the model proposed the checks and the packet construction, and the
+human submitter reviewed the code, built the kernel and reproduced the
+forwarding of a signed SRH with an out-of-list Segments Left to the
+address placed after the segment list.  Reproducing it does not require
+any kernel modification: the packet is built with the documented SRv6
+HMAC layout and sent to an unmodified v7.4-rc7 kernel.  The same packet
+is dropped after this patch; kernel-generated signed SRHs in encap and
+encap.red mode are still delivered, and the existing SRv6 selftests
+pass.  A follow-up selftest is added in 2/2.
 
-Patch 2 guards NULL sockets in vxlan_igmp_{join,leave}() and rejects
-unsupported IPv6 multicast groups in vxlan_config_validate().
+The pre-existing Segments Left vs Hdr Ext Len / 2 check is kept; for a
+reduced SRH with Segments Left == Last Entry + 1 == Hdr Ext Len / 2 it is
+stricter than RFC 8754, but that is a separate pre-existing behavior.
 
-Patch 3 zero-initializes group and rejects VXLAN_VNIFILTER_ENTRY_GROUP6
-when CONFIG_IPV6 is disabled.
-
-Patch 4 rejects unsupported IPv6 multicast groups upfront on
-RTM_NEWTUNNEL in vxlan_process_vni_filter().
+Fixes: 1ababeba4a21 ("ipv6: implement dataplane support for rthdr type 4 (Segment Routing Header)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yunzhi Ke <1578597627@qq.com>
 ---
-Changes:
-v3:
-  Patch 1 (new):
-  - Fix vxlan_group_used() family/NULL-socket checks and guard multicast
-    join rollback with vgood, vxlan_group_used(), and default-group
-    cleanup. (Sashiko.)
+ net/ipv6/exthdrs.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-  Patch 2:
-  - Reject IPv6 multicast groups upfront in vxlan_config_validate() when
-    IPv6 is disabled or an up device has no vn6_sock. (Sashiko.)
-  - Drop the vgood-is-NULL rollback justification from the commit message
-    and do not carry forward v2 review/ack tags due to the code change.
-
-  Patch 3 (new):
-  - Zero-initialize group and reject VXLAN_VNIFILTER_ENTRY_GROUP6 when
-    CONFIG_IPV6 is disabled.
-
-  Patch 4 (new):
-  - Reject IPv6 multicast groups upfront on RTM_NEWTUNNEL in
-    vxlan_process_vni_filter() when IPv6 is disabled or an up device has
-    no vn6_sock. (Sashiko.)
-
-v2: https://lore.kernel.org/all/57fbe990-2291-4680-8434-0aa6900062da@gmail.com/
-  - Return 0 instead of -EAFNOSUPPORT from vxlan_igmp_leave() when the
-    socket is missing so callers do not abort when there is no membership
-    to drop.
-  - Document the rollback and failed-update paths that reach
-    vxlan_igmp_leave() with vn6_sock NULL. (Fernando Fernandez Mancera.)
-  - Rewrite the commit message around the vxlan_open() bring-up path to
-    clarify why d074bf960044 is the introducing commit. (Jiri Benc.)
-
-v1: https://lore.kernel.org/all/b397156b-c184-4061-a9d5-52cce5c4f07e@gmail.com/
-
-Wentao Luo (4):
-  vxlan: fix multicast join rollback and group-used checks
-  vxlan: fix NULL deref when joining a group without a socket
-  vxlan: vnifilter: reject IPv6 group when CONFIG_IPV6 is disabled
-  vxlan: vnifilter: reject IPv6 multicast groups without IPv6 support
-
- drivers/net/vxlan/vxlan_core.c      | 11 ++++++
- drivers/net/vxlan/vxlan_multicast.c | 58 ++++++++++++++++++++---------
- drivers/net/vxlan/vxlan_vnifilter.c | 32 ++++++++++++----
- 3 files changed, 77 insertions(+), 24 deletions(-)
+diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+index 843f78d2c..d73fee988 100644
+--- a/net/ipv6/exthdrs.c
++++ b/net/ipv6/exthdrs.c
+@@ -374,6 +374,7 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 	struct net *net = dev_net(skb->dev);
+ 	struct ipv6_sr_hdr *hdr;
+ 	struct in6_addr *addr;
++	int max_last_entry;
+ 	int accept_seg6;
+ 
+ 	hdr = (struct ipv6_sr_hdr *)skb_transport_header(skb);
+@@ -423,6 +424,19 @@ static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+ 		return 1;
+ 	}
+ 
++	/* RFC 8754, section 4.3.1.1: the segment list must fit in the SRH
++	 * and Segments Left must not exceed Last Entry + 1.
++	 */
++	max_last_entry = (hdr->hdrlen >> 1) - 1;
++	if (hdr->first_segment > max_last_entry ||
++	    hdr->segments_left > hdr->first_segment + 1) {
++		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
++		icmpv6_param_prob(skb, ICMPV6_HDR_FIELD,
++				  &hdr->segments_left -
++				  skb_network_header(skb));
++		return -1;
++	}
++
+ 	if (hdr->segments_left >= (hdr->hdrlen >> 1)) {
+ 		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INHDRERRORS);
+ 		icmpv6_param_prob(skb, ICMPV6_HDR_FIELD,
 
