@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874150;
-	b=TIoc9CnTfcmbMk2iU7qgWMW4F1gtV7tFObyb/YAJINx6fQodcRq7nqwhMsfpiMuwfIRE
-	 6pMEyVic5zPDNSI1LE+8GXeaEWWLYJfaI4fEQAsNcBL9ECyxlhKiRzsd2UY/dkpA9oMTF
-	 NNqOx6oV8xEkBWvrRxvMZW3mdzGu4o9VQ6Jv8MlGGbdgvvSS51EVTB3R/iodiv9FABV8L
-	 1oUq77M5Z6bTufV+2yD0JVhrNLR1h5FZXYPYBcnl84WlDIGock44VVJfEKRs3fBmT2lYb
-	 gH8A5hdAy/Ki5n0j5pNQMpSe87+DpEo3Uh4ceqTa+Z/jD25fde9d/lUofGQii/iHjUw==
+	t=1797874154;
+	b=dmx0iiP7Hwoav2p9EfRMFNmOEmow7K+FLFlxpxR8Aqgh+W/5uYf20Q25vSKzU4nzWL0R
+	 gGBMsgJusaSZhL90TtbXlUXBTV9XkYokPYCBjhtT3wrDxhSodF4f5pi1/OR7eWw0Ut8Mn
+	 lx++WYFonAmt3WTmgzcNmPh3KlG4vP1nJXge/pWdY8ygxtF5Ogv/GR25FP7YUGUwEOvpL
+	 Pf9jwCLVwBn8x0KKQgVGNvHHwKT59thUnKWQCgeIci3KoDZNYrsukOCYfokNPWwUX94nS
+	 Rp/MTE2f5n1F20YlPB4IvntK0AUTrpGKNa8rG0iIjPP9kVyK8CjO5U8Gw2asQJsZAjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874154;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=NLU6XdUNsIkR7+JU+52zsy48l61C7nQnzsvS5vYw9sk=;
-	b=ABvq4ukuppdYY+IbgBuL9TheFm0uTPVAFyJ8V0VXWMBtzOyT60DO7WaQFT/ESbYk9Lx8
-	 53nxf3MW0980xxZNFTHYu1MbqFhShKzJy0eEPb6izKZqS+7P3frnetnADQYPN8467+6pY
-	 rWI5AKiWMJuQYrhrFSrDflfxGTk08zCkeKVvB7Frbj33/mgrqsqXw8K2v9Ed1US7AzPEt
-	 FuSAitA0MP//XhqdYR9+K+z9Qt1QMp2N7SLFb06W2xZcThukRA+WzQMPvjHb8Z0zRIJbG
-	 il7YohYaQCbWlycZROFyB3eQoouzdwpzh8s1YQrnI7bKuRdFdzOp4VHaWxBKzENZOtA==
+	bh=9Q1gggupUDBHFzEA5FO4+3dR9MCPyJawNMZ0POWnWbg=;
+	b=uZt0+WkNacNOxSBnGh31xNup2ODU9Xi+0um665B5en8hUyWJGMzQ6ixl3ZQQ/61Yv1Fw
+	 PVyvtdEmL20ZFzQHipynRexIhvjsv/29bEjeAKeOsW1gp6GaRAqOKQzFAFBjQ39CEKxN+
+	 3SHc3p8alUIwrbpRBtxxqIxbZhoFELtsa6HSEE7GJeax4mEfDG4xWtyVdlcVspBR4gv8D
+	 SvnLaCqWSDSWXoGnwxlxetdcF31HxLXosILBL3RnfLb5lVi7qyCKaZnZCAt7co5ZsZ7Jy
+	 tHsy3oMXz1MSV/+V+ROw3X0IDsJXGV+6bs36ykiP8VbePdM2GkN54Hx8IaAbsLnNxmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjQvWHXF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYgmeS1+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F406093175;
-	Mon, 21 Dec 2026 17:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024956078403;
+	Mon, 21 Dec 2026 17:29:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FjQvWHXF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 182EA1F008B3;
-	Mon, 21 Dec 2026 17:29:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYgmeS1+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9348D1F000DB;
+	Mon, 21 Dec 2026 17:29:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874149;
-	bh=NLU6XdUNsIkR7+JU+52zsy48l61C7nQnzsvS5vYw9sk=;
+	s=k20260515; t=1797874153;
+	bh=9Q1gggupUDBHFzEA5FO4+3dR9MCPyJawNMZ0POWnWbg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FjQvWHXF4YZ8aElJDicnnHFsL3bke+juNZbXtxES+IEEXvaiRX2i4oNe9jNIYUZU+
-	 lAtjCcpsefQA437R25yGCm0NxKjBDudx3JhLONxgCepmXhsKj5/ssLMLYZfdOj7Nwp
-	 6AsORceFWUOSgfuYaMATYbKvf4a2Ncu4wiJTPrlZqrN+EoWdvArOKk/NCLZ1xWFICf
-	 GYIjW5EriRZELNwQv0X0nCkbMzR0jG3xb3jMzemBpkzdn1GJFqXE/ZvhdQXmlDNfRZ
-	 mgvHbtjGYZsg03eXnsuwOIenGLhBPaEkL1aoSnt+cyKe4ng/ZlPbTJDBI4omi3ES6K
-	 Im2tF8s5LhA7w==
+	b=dYgmeS1+JQUJXkkN16bIRtemrIrBYidg3PojKfVN1eBI6OFbFQaROvtBg+NLNaWdT
+	 fHRCWmRRgPVAO5DRehQoAfQpx/Jh/4k7fSJ54iw3U2DnHS7EJWmOEvVlcjSMNfqRCD
+	 bcnKzFx6EUh+AtZfkhGvySPXnJ55nW0R2G9O55yvrf8DH4L6IMQHXw9rgSv7apiRok
+	 ytfozREUsn1riltO0COvQ46wIL270/nrWy/uW2s0qp3p57rnMJkoM3eIRoveP0XRVd
+	 Y3HXSgXAHY6wwFSOZua8Bq4wulydPkN3cMOyCzgVLXQ5vJuaqrUXcb62JblPmYNSV9
+	 rXfC/FxymYwMA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Orgad Shaneh <orgads@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+Cc: Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-mips@vger.kernel.org,
+	andrew@lunn.ch,
+	hkallweit1@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] MIPS: Octeon: offer the RedBoot parser when it is modular
-Date: Mon, 21 Dec 2026 11:57:00 -0500
-Message-ID: <20261221171316.1184659-505-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: phy: split phy_probe() error paths
+Date: Mon, 21 Dec 2026 11:57:02 -0500
+Message-ID: <20261221171316.1184659-507-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,267 +74,415 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-[ Upstream commit 17b0e14d7bb155299c7702dfe81973052001cadb ]
+[ Upstream commit b6d201d9714531df2b0194ec7f4a4bcee0a89238 ]
 
-The bootbus flash driver lists "RedBoot" among the partition parsers to
-try under "#ifdef CONFIG_MTD_REDBOOT_PARTS", so building that parser as
-a module drops it from the list and the partitions on such a chip are
-never found.
+phy_probe() uses one cleanup path for failures at every initialization
+stage. This runs cleanup for resources that have not been initialized.
 
-Use IS_ENABLED(), like the USB device-tree fixups in octeon-platform.c.
+After a successful probe and remove, phy_led_triggers_unregister() can
+leave phy_num_led_triggers non-zero after freeing the trigger array. If a
+subsequent probe fails before LED trigger registration, the common error
+path calls phy_led_triggers_unregister() with a NULL array and stale count,
+causing a NULL dereference.
 
-Untested - I have no board with RedBoot partitions; the change is by
-inspection, in the same family as the two above.
+Split the cleanup by initialization stage so each failure path unwinds only
+the resources that may have been initialized. Unregister LED triggers
+before releasing the SFP upstream and ports, because the LED triggers are
+initialized after those resources and must be unwound first.
 
-Assisted-by: Claude:claude-opus-5
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
-Signed-off-by: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Link: https://patch.msgid.link/20260823035600.188864-2-xuanqiang.luo@linux.dev
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `17b0e14d7bb1` to the checked-out **Linux v7.3.6** tree. With
-`CONFIG_MTD_REDBOOT_PARTS=m`, the Octeon flash driver omits the name
-that tells MTD to look up or load the RedBoot parser. I reproduced the
-omission in a MIPS64 driver object and verified that the one-line patch
-restores the name. The patch applies cleanly. Hardware partition
-discovery remains untested.
+This commit should be backported to the checked-out 7.3.6 tree. It stops
+a NULL dereference in `phy_probe()` after a PHY is removed and then
+fails to probe again, and the patch applies to this tree unchanged.
 
-## Verification
+## Phase 1: Commit message forensics
 
-### Phase 1 — Commit message
+**Record [1.1]:** Subsystem `net: phy`. Action is a cleanup split, but
+the body describes a crash fix. Intent: stop `phy_probe()` from running
+cleanup for resources that were never initialized on that attempt.
 
-- **1.1 Record:** The subsystem is `MIPS: Octeon` and the action verb is
-  “offer.” The stated intent is to let the bootbus flash driver try the
-  RedBoot parser when built as a module.
-- **1.2 Record:** `git show` confirmed three trailers: `Assisted-by:
-  Claude:claude-opus-5`, `Signed-off-by: Orgad Shaneh
-  <orgads@gmail.com>`, and `Signed-off-by: Thomas Bogendoerfer
-  <tsbogend@alpha.franken.de>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or stable `Cc`
-  trailers.
-- **1.3 Record:** The author describes missing flash partitions and
-  identifies the preprocessor guard as the cause. The message gives no
-  affected release or crash trace and explicitly says the author had no
-  board with RedBoot partitions. [Original submission](https://lkml.iu.e
-  du/hypermail/linux/kernel/2609.1/18190.html)
-- **1.4 Record:** This is an explicit configuration bug. The subject
-  says “offer,” but the body describes an existing parser that the
-  driver unintentionally omits.
+**Record [1.2]:** Tags in the provided commit message:
+- `Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>` (author)
+- `Link: https://patch.msgid.link/20260823035600.188864-2-
+  xuanqiang.luo@linux.dev`
+- `Signed-off-by: Jakub Kicinski <kuba@kernel.org>` (netdev maintainer
+  applied it)
 
-### Phase 2 — Diff and fix quality
+No `Reported-by:`, `Tested-by:`, `Reviewed-by:`, or `Cc: stable` in the
+provided message. The lore submission of the same diff does carry
+`Fixes: c8dbdc6e380e ("net: phy: register phy led_triggers during probe
+to avoid AB-BA deadlock")`. That tag is absent from the text under
+review; its absence is not treated as a reason to reject.
 
-- **2.1 Record:** `git show --numstat` reported one insertion and one
-  deletion in `arch/mips/cavium-octeon/flash_setup.c`. The sole hunk
-  changes the file-scope `part_probe_types[]` initializer. No function
-  changes. [Parser list](/home/sasha/linux-cve/arch/mips/cavium-
-  octeon/flash_setup.c:23)
-- **2.2 Record:** I compiled and ran the exact before-and-after
-  initializers with this tree’s Kconfig macros. All six results matched
-  the table below. [Kconfig macro definitions](/home/sasha/linux-
-  cve/include/linux/kconfig.h)
+**Record [1.3]:** After a successful probe and `phy_remove()`,
+`phy_led_triggers_unregister()` frees the trigger array and stores NULL,
+but leaves `phy_num_led_triggers` non-zero. A later probe that fails
+before LED-trigger registration takes the shared error path and calls
+`phy_led_triggers_unregister()` again. The loop indexes a NULL array
+with the stale count and oopses. The fix unwinds only what that attempt
+initialized, and unregisters LED triggers before releasing the SFP
+upstream and ports.
 
-  | RedBoot configuration | Before | After |
-  |---|---|---|
-  | `n` | `cmdlinepart` | `cmdlinepart` |
-  | `m` | `cmdlinepart` | `cmdlinepart`, `RedBoot` |
-  | `y` | `cmdlinepart`, `RedBoot` | `cmdlinepart`, `RedBoot` |
+**Record [1.4]:** This is a real bug fix written as an error-path split.
+The NULL dereference is explicit in the message and matches the code.
 
-- **2.3 Record:** This is a tristate logic error on the normal probe
-  path. Kconfig represents `m` with `CONFIG_MTD_REDBOOT_PARTS_MODULE`.
-  The old `#ifdef` misses it. `IS_ENABLED()` recognizes both enabled
-  states. [RedBoot Kconfig](/home/sasha/linux-
-  cve/drivers/mtd/parsers/Kconfig:153)
-- **2.4 Record:** The fix is minimal. The driver supplies a string and
-  acquires no link-time dependency on module code. The only additional
-  work is a RedBoot lookup and possible module load and flash scan when
-  `cmdlinepart` has yielded no partitions. [MTD parser
-  loop](/home/sasha/linux-cve/drivers/mtd/mtdpart.c:686)
+## Phase 2: Diff analysis
 
-### Phase 3 — Git history
+**Record [2.1]:** One file, `drivers/net/phy/phy_device.c`. About
++11/−9. Only `phy_probe()` changes. Surgical, single-function.
 
-- **3.1 Record:** `git blame -L 22,29` traced the guard to David Daney’s
-  `5b3b16880f404`, which introduced the Octeon flash setup. The parser
-  was already tristate in that commit. Ancestry checks place the
-  introduction after v2.6.28 and in v2.6.29, and confirm the commit is
-  an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
-  the blame-identified commit independently confirmed both the original
-  guard and its use in partition discovery.
-- **3.3 Record:** Path-limited history shows that `5851becb5bae1`
-  converted MTD registration and `7f481716bc904` moved flash probing to
-  device tree. Both retained the guard. The candidate was submitted as
-  patch 2/2.
-- **3.4 Record:** Author-filtered MIPS history shows other Octeon
-  contributions from Orgad Shaneh, including the modular USB fix
-  `126f16e0a1b35`. `MAINTAINERS` identifies signatory Thomas
-  Bogendoerfer as the MIPS maintainer. [MIPS maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:18207)
-- **3.5 Record:** Patch 1/2, `f1dd1f0c8d595`, changes OHCI bounce-buffer
-  sizing in `dma-octeon.c`. Inspection of both diffs and the clean
-  application check confirm that the RedBoot change stands alone.
+**Record [2.2]:**
+- Driver `probe()` failure and feature-read failure: `goto out` (SFP
+  release, port cleanup, LED unregister, reset) becomes `goto out_reset`
+  (reset only).
+- `phy_setup_ports()` failure and `genphy_c45_read_eee_adv()` failure:
+  `goto out_sfp_release` (SFP release, port cleanup, reset). LED
+  unregister is no longer called.
+- `of_phy_leds()` failure: `goto out_unreg_led_triggers`, which
+  unregisters LED triggers and then falls through to SFP/port cleanup
+  and reset.
+- LED unregister moves to before `sfp_bus_del_upstream()` /
+  `phy_cleanup_ports()`.
 
-### Phase 4 — Mailing-list evidence
+**Record [2.3]:** Memory-safety / NULL dereference, plus error-path
+cleanup that runs on objects that were not set up in this probe.
+Mechanism, verified in this tree:
 
-- **4.1 Record:** `b4 dig -c 17b0e14d7bb1` matched the submission by
-  patch ID. `-a` found one revision, v1. I read the four-message series
-  with `-m`. Bogendoerfer replied that he applied the patch to `mips-
-  next`. The thread contains no objection, requested change, hardware
-  test, or stable nomination. [Original thread](https://patch.msgid.link
-  /20260915081828.25800-2-orgads@gmail.com) · [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/09/26/515)
-- **4.2 Record:** `b4 dig -w` identified Shaneh, Bogendoerfer, `linux-
-  mips@vger.kernel.org`, and `linux-kernel@vger.kernel.org` as the
-  original participants. The maintainer replied directly.
-- **4.3 Record:** The submission contains no separate bug report.
-  Subject and symptom searches found no independent report of this
-  configuration failure. The number of affected users is unverified.
-- **4.4 Record:** The thread confirms that the board observation in
-  patch 1/2 concerns USB. It supplies no hardware test evidence for
-  RedBoot.
-- **4.5 Record:** I found no stable-specific discussion in the retrieved
-  messages or indexed searches. Direct stable-archive requests returned
-  HTTP 403, including on retry, and the list-filtered archive query
-  returned HTTP 404. An exhaustive negative result is **unverified**.
+```140:154:drivers/net/phy/phy_led_triggers.c
+void phy_led_triggers_unregister(struct phy_device *phy)
+{
+        int i;
 
-### Phase 5 — Code semantics and reachability
+        for (i = 0; i < phy->phy_num_led_triggers; i++)
+                phy_led_trigger_unregister(&phy->phy_led_triggers[i]);
+        kfree(phy->phy_led_triggers);
+        phy->phy_led_triggers = NULL;
+        /* phy_num_led_triggers is not cleared */
+```
 
-- **5.1 Record:** Source inspection identified `part_probe_types[]` as
-  the sole changed object and `octeon_flash_probe()` as its sole
-  consumer. [Probe call site](/home/sasha/linux-cve/arch/mips/cavium-
-  octeon/flash_setup.c:113)
-- **5.2 Record:** `octeon_flash_init()` registers a platform driver
-  matching `cfi-flash`. The platform core invokes its `.probe` callback.
-  This puts the affected code on the device-binding path. [Driver
-  registration](/home/sasha/linux-cve/arch/mips/cavium-
-  octeon/flash_setup.c:122) · [Platform probe
-  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1507)
-- **5.3 Record:** After a successful CFI probe,
-  `mtd_device_parse_register()` passes the explicit list to
-  `parse_mtd_partitions()`. MTD looks up each named parser, calls
-  `request_module()` on a miss, and retries the lookup. The RedBoot
-  module registers `parse_redboot_partitions` and declares the exact
-  alias `RedBoot`. [MTD registration](/home/sasha/linux-
-  cve/drivers/mtd/mtdcore.c:1147) · [Parser lookup](/home/sasha/linux-
-  cve/drivers/mtd/mtdpart.c:705) · [RedBoot registration and
-  alias](/home/sasha/linux-cve/drivers/mtd/parsers/redboot.c:319)
-- **5.4 Record:** On success, RedBoot reads the flash image directory
-  and MTD registers its entries as child partitions. With the old
-  modular configuration and no command-line partitions, the Octeon
-  driver supplies zero fallback partitions, so MTD can register the
-  whole flash device alone. Users can observe the missing partition
-  names in `/proc/mtd` when procfs is enabled. [Partition
-  registration](/home/sasha/linux-cve/drivers/mtd/mtdpart.c:720) ·
-  [Whole-device fallback](/home/sasha/linux-
-  cve/drivers/mtd/mtdcore.c:1151) · [Procfs listing](/home/sasha/linux-
-  cve/drivers/mtd/mtdcore.c:2574)
-- **5.5 Record:** Nearby Octeon USB fixups use `IS_ENABLED()`. The
-  SA1100 flash driver also supplies `"RedBoot"` by name after
-  `"cmdlinepart"`. [Octeon USB precedent](/home/sasha/linux-
-  cve/arch/mips/cavium-octeon/octeon-platform.c:21) · [SA1100 parser
-  list](/home/sasha/linux-cve/drivers/mtd/maps/sa1100-flash.c:256)
+`phy_led_trigger_unregister()` calls
+`led_trigger_unregister(&plt->trigger)`, so a NULL `phy_led_triggers`
+with a non-zero count dereferences NULL. `phy_device_create()` uses
+`kzalloc_obj()`, so the first probe starts with a zero count and an
+empty `ports` list (`INIT_LIST_HEAD`). `sfp_bus_del_upstream(NULL)`
+returns immediately. Early cleanup on a first probe is a no-op. The
+crash needs a previous successful registration followed by unregister.
 
-### Phase 6 — Local applicability
+**Record [2.4]:** The new labels match initialization order: reset is
+taken before any of the failing steps; ports and SFP are set up in
+`phy_setup_ports()`; LED triggers are registered only after that;
+`of_phy_leds()` is the only failure after registration. Skipping
+SFP/port/LED cleanup before those steps does not drop resources that
+this probe acquired. `phy_setup_ports()` already calls
+`phy_cleanup_ports()` on its own failure, and a second call walks an
+empty list. No API or data-structure change. Regression risk is low.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138e`. The local file contains the original guard at line
-  25, and its blob exactly matches the candidate’s parent. [Local
-  guard](/home/sasha/linux-cve/arch/mips/cavium-octeon/flash_setup.c:25)
-- **6.2 Record:** `git apply --check --index` passed. In an isolated
-  build, I cross-compiled the original and patched MIPS64 flash driver
-  with `CONFIG_MTD=y` and `CONFIG_MTD_REDBOOT_PARTS=m`. ELF inspection
-  found only `cmdlinepart` in the original parser strings and both names
-  in the patched object. The compiled parser object advertised
-  `alias=RedBoot`. Clang rejected the default CN63XX pass-1 erratum
-  assembler flag, so both builds used `CONFIG_CAVIUM_CN63XXP1=n`.
-- **6.3 Record:** File history, a path-limited RedBoot search, and
-  inspection of the actual local parser list found no equivalent fix.
-  The working-tree file was unchanged by the checks.
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Record [3.1]:** `git blame` on the shared `out:` path attributes
+`phy_led_triggers_unregister()` there to `c8dbdc6e380e7` (2026-02-24,
+Andrew Lunn), “net: phy: register phy led_triggers during probe to avoid
+AB-BA deadlock”. `sfp_bus_del_upstream()` on that path is
+`48774e87bbaa0` (2026-06-08). `phy_cleanup_ports()` is `b1e780bb37c64`
+(2026-06-08). The NULL store without clearing the count is
+`b7f0ee992adf6` (2025-04-22, “net: phy: leds: fix memory leak”). All
+three are ancestors of HEAD.
 
-- **7.1 Record:** **PERIPHERAL**, by affected population. The change is
-  in the Cavium Octeon platform flash driver, built under `CONFIG_MTD`.
-  [Platform selection](/home/sasha/linux-
-  cve/arch/mips/Kbuild.platforms:10) · [Driver build
-  rule](/home/sasha/linux-cve/arch/mips/cavium-octeon/Makefile:18)
-- **7.2 Record:** The last 20 path-limited Octeon commits show ongoing
-  maintenance, including USB configuration fixes. The flash file’s
-  latest local change was a DT include update in 2023. Blame shows the
-  parser guard survived that work.
+**Record [3.2]:** The provided message has no `Fixes:` tag. The lore
+copy fixes `c8dbdc6e380e7`. `git merge-base --is-ancestor c8dbdc6e380e7
+HEAD` succeeds. That commit moved trigger registration into
+`phy_probe()` and put unregister on the single error label, which is
+what makes an early failure after `phy_remove()` call unregister with a
+stale count.
 
-### Phase 8 — Impact and risk
+**Record [3.3]:** Recent history on this file is active phylib work
+(ports, SFP cleanup, EEE). `git log --grep='split phy_probe' --
+drivers/net/phy/phy_device.c` is empty. This fix is not already in the
+tree. It is patch 1 of 6 (“fix cleanup after probe failure”). Patches
+2–6 fix different bugs (SFP/port unwind order, `PHY_READY` timing,
+driver `remove` on later failure, default-port error propagation, a
+double-free after partial trigger registration). They edit the labels
+this patch introduces. This patch does not need them to be correct on
+the current code: the pre-image blob `94b2e85e00a37` is exactly
+`HEAD:drivers/net/phy/phy_device.c`.
 
-- **8.1 Record:** Affected users run this Octeon driver on CFI bootbus
-  flash, rely on a RedBoot partition table, and build the parser as a
-  module.
-- **8.2 Record:** The omission is deterministic at probe when
-  `cmdlinepart` supplies no partitions. The corrected path requires the
-  module to be loaded or available to load at probe time. The traced
-  trigger is device binding. No ordinary unprivileged syscall trigger
-  was identified.
-- **8.3 Record:** **HIGH functional impact for the affected
-  configuration.** The RedBoot-defined partitions are unavailable as
-  individual MTD devices. The evidence establishes loss of partition
-  access. A crash, boot failure, or data corruption is unverified.
-- **8.4 Record:** **High benefit for affected systems, low regression
-  risk.** The compiled configuration matrix isolates the change to `m`,
-  command-line partition precedence is preserved, and the driver uses
-  MTD’s existing module-loading path.
+**Record [3.4]:** Xuanqiang Luo already has phylib fixes in this tree
+(`dp83640` probe/clock fixes). Andrew Lunn is the phylib maintainer and
+shaped the unwind-order wording. Jakub Kicinski applied the patch.
+Maxime Chevallier replied `Reviewed-by` on 2026-08-31.
 
-### Phase 9 — Stable decision
+**Record [3.5]:** No missing helper or type. `out_reset` still calls
+`phy_device_reset()`, which already ran at the start of `phy_probe()`.
+Standalone.
 
-- **9.1 Record:** Evidence for backporting includes a reproduced
-  configuration defect, a verified module alias and lookup path, a clean
-  application, and a successful target-object build. The principal
-  limitation is the absence of an end-to-end test on RedBoot-equipped
-  Octeon hardware. Deployment prevalence and exhaustive stable-list
-  history are also unverified.
-- **9.2 Record:** Applying the six requested criteria to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+## Phase 4: Mailing list
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Six initializer tests and
-  before/after MIPS64 object checks verify the changed behavior.
-  Hardware discovery remains untested. |
-  | Fixes a real user-visible bug | PASS | The old driver cannot select
-  the modular parser, even if it is already loaded. |
-  | Important issue | PASS | Affected systems lose individual partition
-  devices for their RedBoot layout. |
-  | Small and contained | PASS | One guard in one driver, `+1/−1`. |
-  | No new feature or API | PASS | Uses the existing parser, alias, and
-  MTD interface. |
-  | Applies to this tree | PASS | Exact parent blob match, clean patch
-  check, successful patched-object build. |
+**Record [4.1]:** No local SHA, so `b4 dig -c` was not usable. The
+message-id resolves on lore: https://lore.kernel.org/netdev/202608230356
+00.188864-2-xuanqiang.luo@linux.dev/ — `[PATCH net v5 1/6]`. Cover
+letter: https://lore.kernel.org/netdev/20260823035600.188864-1-
+xuanqiang.luo@linux.dev/ (`[PATCH net v5 0/6] net: phy: fix cleanup
+after probe failure`). Revisions: v3 and v4 links are in the cover. v5
+is the version whose diff matches the commit under review. v5 added the
+NULL-deref description and the `Fixes:` tag after review. Andrew Lunn
+asked for the “unwind LED triggers first” explanation in v4. Jakub asked
+for verb-style label names in v3. No NAK.
 
-- **9.3 Record:** No exception is needed. This is a functional fix for
-  an existing driver configuration.
-- **9.4 Record:** The verified loss of partition discovery and the
-  narrow, tested correction justify backporting the commit to v7.3.6.
+**Record [4.2]:** To/Cc includes Andrew Lunn, Maxime Chevallier, Heiner
+Kallweit, Russell King, Jakub Kicinski, David Miller, Eric Dumazet,
+Paolo Abeni, and `netdev@vger.kernel.org`. Maxime Chevallier sent
+`Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>`.
+
+**Record [4.3]:** No separate bugzilla or syzbot report. The failure
+mode is from code analysis, and it matches
+`phy_led_triggers_unregister()` and `phy_remove()` in this tree.
+
+**Record [4.4]:** Series context is above. Patch 6 fixes a different
+double-free inside `phy_led_triggers_register()` that already exists
+here; this patch neither causes it nor depends on that fix.
+`of_phy_leds()` failure still unregisters triggers.
+
+**Record [4.5]:** No stable-list discussion was located for this
+subject. Not used as a negative signal.
+
+## Phase 5: Call chain
+
+**Record [5.1]:** Modified function: `phy_probe()`.
+
+**Record [5.2]:** `phy_driver_register()` sets `driver.probe =
+phy_probe` and `driver.remove = phy_remove` on `&mdio_bus_type`. The
+driver core calls `phy_probe()` on match, bind, and module load, and
+`phy_remove()` on unbind. `phy_attach_direct()` can also probe a genphy
+driver.
+
+**Record [5.3]:** Callees on the changed paths: `phy_device_reset()`,
+`sfp_bus_del_upstream()`, `phy_cleanup_ports()`,
+`phy_led_triggers_unregister()`. Unregister walks `phy_num_led_triggers`
+and calls `led_trigger_unregister()`.
+
+**Record [5.4]:** Reachable from PHY driver bind. The oops needs
+`CONFIG_LED_TRIGGER_PHY` (otherwise unregister is an empty inline), a
+non-SFP PHY with at least one supported speed, a prior successful probe
+plus remove (or an `of_phy_leds()` failure that already unregistered),
+and a later probe that fails before `phy_led_triggers_register()`.
+Failures that hit it include the driver `probe()` callback,
+`get_features` / `genphy_read_abilities()`, `phy_setup_ports()`, and
+`genphy_c45_read_eee_adv()`. Bind/unbind is typically privileged. An
+MDIO or resource error on rebind is enough; no special ioctl is
+required.
+
+**Record [5.5]:** The stale count is only in
+`phy_led_triggers_unregister()`. `phy_led_triggers_register()`
+overwrites the count when registration runs again, so a successful
+reprobe is fine. The bad call is unregister without a new registration.
+
+## Phase 6: This tree
+
+**Record [6.1]:** `git describe HEAD` is `v7.3.6`. Makefile is `VERSION
+= 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `phy_probe()` still has the
+single `out:` label at lines 3814–3826, including unconditional
+`phy_led_triggers_unregister()` for non-SFP PHYs. The bug is present. It
+dates from `c8dbdc6e380e7` (v7.3 contains it; Linux 7.3 is 2026-10-18).
+
+**Record [6.2]:** Clean apply. Local blob
+`94b2e85e00a379cf4da87b03abb01bca6e05d1b5` is the patch’s pre-image
+index `94b2e85e00a37`.
+
+**Record [6.3]:** No earlier fix for this NULL dereference in this
+file’s history.
+
+## Phase 7: Subsystem
+
+**Record [7.1]:** `drivers/net/phy/` phylib. Criticality: IMPORTANT.
+Every Ethernet PHY using phylib goes through `phy_probe()`.
+
+**Record [7.2]:** Active. Multiple 2026 fixes on this file (ports, SFP,
+EEE, LED triggers). The buggy pattern is recent, not legacy code from
+early phylib.
+
+## Phase 8: Impact and risk
+
+**Record [8.1]:** Config-specific (`CONFIG_LED_TRIGGER_PHY`, which
+depends on `LEDS_TRIGGERS` and is not selected by in-tree defconfigs)
+and device-specific (non-SFP PHYs). The code lives in the shared PHY
+probe path.
+
+**Record [8.2]:** Trigger is a failed reprobe after a successful
+probe/remove cycle, or a second probe after `of_phy_leds()` failed and
+unregistered triggers. Not every boot. Rebind, module reload, or a later
+probe retry with an MDIO/SFP/`-ENOMEM` failure will hit it. Unprivileged
+userspace does not normally bind MDIO drivers.
+
+**Record [8.3]:** NULL dereference in `phy_led_triggers_unregister()`
+during probe. Kernel oops. Severity HIGH (crash on a real probe path;
+not a silent warning).
+
+**Record [8.4]:** Benefit is high for kernels with PHY LED triggers:
+probe failure stays a probe error instead of an oops. Risk is low: one
+function, cleanup labels aligned with init order, same blob as
+mainline’s pre-image. Ratio favors backport.
+
+## Phase 9: Synthesis
+
+**For:** Verified NULL-deref oops; introducing commit is in 7.3.6; fix
+is small and matches init order; phylib maintainer review and Maxime
+Chevallier’s `Reviewed-by`; netdev maintainer applied it; clean apply;
+self-contained relative to the rest of the series.
+
+**Against:** Needs `CONFIG_LED_TRIGGER_PHY` and a failed reprobe, so it
+is not universal. No `Tested-by` on this patch. The other five patches
+fix additional probe-cleanup bugs and are not included here; they are
+not required for this oops fix.
+
+**Unresolved:** The mainline SHA is not in this checkout, so `b4 dig -c`
+could not be run. The lore v5 diff is byte-for-byte the change under
+review, including the base blob.
+
+Stable checklist:
+1. Obviously correct and tested? **PASS** on inspection and maintainer
+   review. No separate `Tested-by`.
+2. Fixes a real bug that affects users? **PASS**. Stale count plus NULL
+   array on the shared error path.
+3. Important (crash, security, corruption, deadlock)? **PASS**. Probe-
+   time NULL dereference oops.
+4. Small and contained? **PASS**. One function, ~20 lines.
+5. No new features or APIs? **PASS**.
+6. Applies to this tree? **PASS**. Identical pre-image blob.
+
+Exception category: none. It qualifies as a normal crash fix.
+
+Backporting prevents a phylib oops when a non-SFP PHY with LED triggers
+is removed and a later probe fails before those triggers are registered
+again. The change only skips cleanup that this probe did not set up, and
+it still releases SFP, ports, and LED triggers on the paths that did set
+them up.
+
+Verification:
+- [Phase 1] Parsed subject `net: phy: split phy_probe() error paths` and
+  tags: author SOB, msgid link, Jakub Kicinski SOB. No `Reported-by` /
+  `Tested-by` / `Cc: stable` in the provided message.
+- [Phase 1] Lore raw patch at `20260823035600.188864-2` includes `Fixes:
+  c8dbdc6e380e` and is labeled `[PATCH net v5 1/6]`.
+- [Phase 2] Local `phy_probe()` still uses one `out:` label (lines
+  3814–3826) that always calls `phy_led_triggers_unregister()` for non-
+  SFP PHYs.
+- [Phase 2] `phy_led_triggers_unregister()` frees and NULLs
+  `phy_led_triggers` and does not clear `phy_num_led_triggers`
+  (`drivers/net/phy/phy_led_triggers.c`).
+- [Phase 2] `phy_device_create()` `kzalloc_obj`s the device and
+  `INIT_LIST_HEAD(&dev->ports)`. `sfp_bus_del_upstream()` no-ops on
+  NULL.
+- [Phase 2] With `CONFIG_LED_TRIGGER_PHY` unset, the header provides an
+  empty inline unregister. The oops requires that option.
+- [Phase 3] `git blame`: unregister-on-error is `c8dbdc6e380e7`
+  (2026-02-24). `git merge-base --is-ancestor` confirms it and
+  `b7f0ee992adf6` are in HEAD.
+- [Phase 3] `git log --grep='split phy_probe' --
+  drivers/net/phy/phy_device.c` returned nothing.
+- [Phase 3] Author has prior phylib commits in this tree (`dp83640`
+  fixes).
+- [Phase 4] Cover letter `188864-1` describes patches 1–6 as separate
+  cleanup bugs. v5 changelog records Andrew Lunn’s order comment and the
+  added NULL-deref text.
+- [Phase 4] Lore search shows Maxime Chevallier’s `Reviewed-by` on
+  2026-08-31 and no NAK. v4 and v5 both exist; the reviewed diff matches
+  this commit.
+- [Phase 4] `b4 dig -c` not run: the applied SHA is not in this
+  checkout.
+- [Phase 5] `phy_driver_register()` assigns `probe = phy_probe` and
+  `remove = phy_remove`.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. `git hash-object
+  drivers/net/phy/phy_device.c` →
+  `94b2e85e00a379cf4da87b03abb01bca6e05d1b5`, the patch base.
+- [Phase 6] No in-tree `arch/*/configs` hit for `LED_TRIGGER_PHY`.
+- [Phase 8] Failure mode is a NULL dereference oops on failed reprobe,
+  not a warning-only path.
+- UNVERIFIED: mainline commit SHA, and whether any particular distro
+  config enables `LED_TRIGGER_PHY`. Neither changes the code-level
+  result in this tree.
 
 **YES**
 
- arch/mips/cavium-octeon/flash_setup.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/phy/phy_device.c | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/arch/mips/cavium-octeon/flash_setup.c b/arch/mips/cavium-octeon/flash_setup.c
-index 3395acde4d60a..66d173b57c3ff 100644
---- a/arch/mips/cavium-octeon/flash_setup.c
-+++ b/arch/mips/cavium-octeon/flash_setup.c
-@@ -22,7 +22,7 @@ static struct map_info flash_map;
- static struct mtd_info *mymtd;
- static const char *part_probe_types[] = {
- 	"cmdlinepart",
--#ifdef CONFIG_MTD_REDBOOT_PARTS
-+#if IS_ENABLED(CONFIG_MTD_REDBOOT_PARTS)
- 	"RedBoot",
- #endif
- 	NULL
+diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+index 5ec2bfdb23370..bf8730371c36a 100644
+--- a/drivers/net/phy/phy_device.c
++++ b/drivers/net/phy/phy_device.c
+@@ -3722,7 +3722,7 @@ static int phy_probe(struct device *dev)
+ 	if (phydev->drv->probe) {
+ 		err = phydev->drv->probe(phydev);
+ 		if (err)
+-			goto out;
++			goto out_reset;
+ 	}
+ 
+ 	phy_disable_interrupts(phydev);
+@@ -3743,7 +3743,7 @@ static int phy_probe(struct device *dev)
+ 		err = genphy_read_abilities(phydev);
+ 
+ 	if (err)
+-		goto out;
++		goto out_reset;
+ 
+ 	if (!linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
+ 			       phydev->supported))
+@@ -3760,7 +3760,7 @@ static int phy_probe(struct device *dev)
+ 
+ 	err = phy_setup_ports(phydev);
+ 	if (err)
+-		goto out;
++		goto out_sfp_release;
+ 
+ 	phy_advertise_supported(phydev);
+ 
+@@ -3769,7 +3769,7 @@ static int phy_probe(struct device *dev)
+ 	 */
+ 	err = genphy_c45_read_eee_adv(phydev, phydev->advertising_eee);
+ 	if (err)
+-		goto out;
++		goto out_sfp_release;
+ 
+ 	/* Get the EEE modes we want to prohibit. */
+ 	of_set_phy_eee_broken(phydev);
+@@ -3822,20 +3822,22 @@ static int phy_probe(struct device *dev)
+ 	if (IS_ENABLED(CONFIG_PHYLIB_LEDS) && !phy_driver_is_genphy(phydev)) {
+ 		err = of_phy_leds(phydev);
+ 		if (err)
+-			goto out;
++			goto out_unreg_led_triggers;
+ 	}
+ 
+ 	return 0;
+ 
+-out:
++out_unreg_led_triggers:
++	if (!phydev->is_on_sfp_module)
++		phy_led_triggers_unregister(phydev);
++
++out_sfp_release:
+ 	sfp_bus_del_upstream(phydev->sfp_bus);
+ 	phydev->sfp_bus = NULL;
+ 
+ 	phy_cleanup_ports(phydev);
+ 
+-	if (!phydev->is_on_sfp_module)
+-		phy_led_triggers_unregister(phydev);
+-
++out_reset:
+ 	/* Re-assert the reset signal on error */
+ 	phy_device_reset(phydev, 1);
+ 
 -- 
 2.53.0
 
