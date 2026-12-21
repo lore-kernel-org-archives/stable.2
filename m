@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873433;
-	b=uZPsn+9eSeouteinTa6IovGebgB14iu4W7mchiIRR4t1fvXKd/R9d9LGRG24qt3M4N+C
-	 f865MV2DumDfkkdHTH+vBjiwifWEHOCYVFHXYrWwZ01cDUdxA6p0WfZnTqeaj0gA36ERV
-	 xadZDjbqdo/n7DW3dkYzcFYrCQFr2kGf4Uq2SsyoTKIUmMs8EdI/VfENgg20lo+FD5np+
-	 ltkLw+2TvxYEv7rAtd5DCTe5b9YV9bNcyqnHHKL4ixhrKBv/ZeT794wqPHAQqIsAWsW63
-	 trk5ntoJPnqPSip6Cre6YNjUdo3Rr/LnzlGaunhW0q+3wW/Z91DnRCY0L9DllGdKovg==
+	t=1797873436;
+	b=deMhXIuzVdqObqCE7Ep0nTJTQxB9Xy7y1i5JS5qDuRAB4eIUAAn8JEvCkAjcle8d0Wut
+	 p9gWCUqFv+T9rudQWkEeZSK/eJEa/ee/B5cF6c+fny00MxOC+kaHwBMPvPrsp/3+7Zjlg
+	 11D1MmCvCi4pJy9B+YIqNlq3WR+Ovm5M/63EEIUuxssxgirn5ZVM5koogvR4GkJvj/Mn9
+	 yEBLUg45i7fY2rMxV9S4pn3pFO9VzwkKRyshIZsZxfHGiyFpleR4Vs5zGpNeT6yR7xf20
+	 DTQgM1PsS1SFsypKmxwXc5t2WlNIKlJ83n+iAb//FNxupZ4xYwU84bunRE3ffpgGy+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
-	b=ROHpT5YQOw0FonLd8nRDrTaI5fBw+Uxpfie5xmX7/nhUqIMObo+bda3A0S6hnGmDGacM
-	 ey3+9v0kBcl1rIiblfp9f7I5uNBWsGpH96xutnwtTOsf3RgFCgHek/ZJPYl9Oxn+dz+Ng
-	 7Z9qA1RNJjYx+i1bT3ivv7AIM4r8H3N5CH8oNvKYcVC7kGJiPb+um16rY8MA6WaF5UHfN
-	 LbubzBrl0KxCh49zMbl0lJUtoLEmt0tkPzXI+VnlAvsAHZH0KVtxHpEj1V5sq2RgZ/XHr
-	 DTmO9Un4F/ZVtrEPxRiyGuAs/uYekcg0nsMdYD0SWrO+tnhm4JbINGEqMM9xlwD8H3Q==
+	bh=ouCUliK8+0A4NCo/IoHjZQ9xYjBRjHsPiTTo6RgGAUA=;
+	b=Xw1JvYJDfGBOtPu/LaDaqJkZakgjaQLSapUu2b41qAbHftUpaWEhlKf2yUZEgIceAhNh
+	 dHS+6EWb9wGIFYotahL/gYrRgBQ0mZVHPvLbNPggG10c3VemHxf5ymmF7cVGoPOgWj+hW
+	 1HejuV2O2KL9/9wnDKCunjWG/p3k7q8RqDwd/Crzs2KDYZJ+xIEv3uWtlz4tKGvQc4S8E
+	 FxY6SL6CgLXQ4XcCYacuX5JtBBr0czg4xv3ePSOh2NrkSQ+jku8uMkyZFrX0MSnfgmn/H
+	 41/IZuiEGRLqBqa3BJkR9jfeq1vIEcA0Hl0ixlCTo2KAcvAZLJ4pQg6ybZ1sagYjcPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SS62rLIz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22512607EB0B;
-	Mon, 21 Dec 2026 17:17:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E97560A261B;
+	Mon, 21 Dec 2026 17:17:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJt3Kwfd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 013971F000DE;
-	Mon, 21 Dec 2026 17:17:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SS62rLIz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 772251F000DA;
+	Mon, 21 Dec 2026 17:17:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873433;
-	bh=+m7hmJ/OytuL+38nKiXbkEF1ozJCWrqiQeERUttu+2o=;
+	s=k20260515; t=1797873436;
+	bh=ouCUliK8+0A4NCo/IoHjZQ9xYjBRjHsPiTTo6RgGAUA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OJt3KwfduoG0QzsOzlbmatxPgLyN0KLEgoAUXFFuYbHAVeXBQ/N8ZTYvdWVo0mw4L
-	 qZ+bhkdxSt2vnTAbClIXfpnmwJNs/nOctvFkxUM6Ldd3ZxgKmXD37z3sjiMTyPz6sN
-	 KbQ7jYJQOB3yQ7xDxvX7aC3k6cZ5v/egS7voKeWuW/MQ9fyu6BlAZ4I8VFsVA5kEPp
-	 AqL5709Bvcd0ADyIgsXS3zVz/YGA7EtVFcgb45GiTnvYtsugMPyugXBQGiikztMF6D
-	 5aHYhiZgMbvnzvDzGkWig0MxW2oB3sv7hBjCFyGy+r/7+eetu5z/LZI0Apy6GKZC2B
-	 EZ+JlNO9scMWQ==
+	b=SS62rLIzu4sTxU3TuJWrgMtHa75ThdjLbUPr+xsw5oikp7pP/QBvmS9BL48Ad9zht
+	 PQpO8x6g5uJ0x7hGnrQUD5oZI8dMlIaNV30LcXJZZTA46tPmbvHof6tPGgqoA/nTHA
+	 bO6Yw/bD8+TaXeNzqNs0i0He+0c77hEMzo3dEOdOligEt5xe+ZUVk5jjIhvJfDsJ7c
+	 CQ3NczufsE/cSijZUzMDWcJRSBHhM1awoIzxrSfypzP2Gl2TLiN5H59HZLrdd4Hpoa
+	 nn86MvDcSB+aTfSaIrDdvDqIjJnZROKY3wx/HpGGk2ag5rWRmk+CM/xPilEHG+GsK7
+	 wIOxEj3tZt8nQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Niklas Neronin <niklas.neronin@linux.intel.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Tianyi Chen <hi@tychen.cc>,
+	Mike Rapoport <rppt@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mathias.nyman@intel.com,
-	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] usb: xhci: fix 'num_active_eps' accounting on allocation failure
-Date: Mon, 21 Dec 2026 11:50:40 -0500
-Message-ID: <20261221171316.1184659-125-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] tools: use __pa() in virt_to_phys()
+Date: Mon, 21 Dec 2026 11:50:42 -0500
+Message-ID: <20261221171316.1184659-127-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,356 +68,301 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Niklas Neronin <niklas.neronin@linux.intel.com>
+From: Tianyi Chen <hi@tychen.cc>
 
-[ Upstream commit 3149e8b3237f58d4dd440fc64c45c93404c4b064 ]
+[ Upstream commit a10f3a08d248fcb3006f587faf42437837fd12c6 ]
 
-For controllers affected by XHCI_EP_LIMIT_QUIRK, endpoint resources for
-the default control endpoint are accounted before the virtual device is
-allocated.
+With 32-bit pointers and a 64-bit phys_addr_t, GCC warns about the
+pointer-to-integer cast in virt_to_phys(). It can also sign-extend
+pointers whose top bit is set, turning 0x80000000 into 0xffffffff80000000.
 
-If xhci_alloc_virt_device() fails, the slot is disabled and cleanup is
-handled through the Disable Slot completion path. However, because no
-virtual device is installed in 'xhci->devs', the endpoint accounting
-is never released and 'num_active_eps' remains incremented.
+Use __pa() to convert through unsigned long before widening the result.
+This preserves the unsigned pointer value and matches the other address
+conversion helpers.
 
-As a result, each allocation failure leaks one endpoint from the
-driver's accounting.
-
-Fix this by undoing the endpoint reservation when virtual device
-allocation fails.
-
-Signed-off-by: Niklas Neronin <niklas.neronin@linux.intel.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261105175106.241182-6-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Mike Rapoport <rppt@kernel.org>
+Link: https://lore.kernel.org/r/179007180279.508753.4595268983388589280.b4-review@b4
+Assisted-by: LLM
+Signed-off-by: Tianyi Chen <hi@tychen.cc>
+Link: https://patch.msgid.link/20260923023126.1910311-4-hi@tychen.cc
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `3149e8b3237f` to the checked-out **v7.3.6**
-tree. A failed virtual-device allocation leaves one endpoint charged
-against the controller’s limit of 64. That can make the driver reject a
-later USB device even when hardware capacity is available. The five-line
-fix applies cleanly, the patched driver object builds, and all 260
-isolated accounting checks passed. [Reservation and failure
-path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4204) · [Controller
-limit](/home/sasha/linux-cve/drivers/usb/host/xhci-pci.c:351)
+**Backport `a10f3a08d248` to the checked-out v7.3.6 tree.** I reproduced
+both the GCC diagnostic and the incorrect address using this checkout’s
+tools header. With 32-bit pointers and a 64-bit `phys_addr_t`,
+`virt_to_phys()` returned `0xffffffff80000000` for `0x80000000`. The
+one-line patch returned `0x0000000080000000`, passed the same strict
+compilation check, and applied cleanly. The verified benefit is to users
+building and testing the memblock simulator.
 
-## Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `usb: xhci`. Action `fix`. The stated intent
-is to balance `num_active_eps` when virtual-device allocation fails. |
-| 1.2 Tags | `Signed-off-by: Niklas Neronin
-<niklas.neronin@linux.intel.com>` · `Signed-off-by: Mathias Nyman
-<mathias.nyman@linux.intel.com>` · `Link:` to the November 5 submission
-· `Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>`.
-These are all four trailers. [Linked submission](https://patch.msgid.lin
-k/20261105175106.241182-6-mathias.nyman@linux.intel.com) |
-| 1.3 Body | The driver reserves the default control endpoint, EP0,
-before allocating its virtual device. If allocation fails, there is no
-new virtual device for Disable Slot completion to use when releasing
-that reservation. The message identifies one leaked accounting unit per
-failure. It gives no version, crash trace, or field report. |
-| 1.4 Hidden fix | The subject and body explicitly describe a resource-
-accounting bug. The consequence for users is that the incorrect count
-feeds a real admission check. |
-
-## Phase 2 — Diff
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One hunk, one function, one file.
-`drivers/usb/host/xhci.c` gains five lines and loses zero, all in
-`xhci_alloc_dev()`. |
-| 2.2 Before and after | On `xhci_alloc_virt_device()` failure, the old
-code warns and jumps to `disable_slot`. The patch first subtracts one
-under `xhci->lock` when `XHCI_EP_LIMIT_QUIRK` is set, then takes that
-same exit. |
-| 2.3 Mechanism | `xhci_reserve_host_control_ep_resources()` increments
-by exactly one on success. A rejected reservation jumps directly to
-`disable_slot` and bypasses the new decrement. A successful device
-allocation retains its charge. [Reservation and
-branches](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4263) |
-| 2.4 Quality | The guard, amount and lock match the reservation. The
-allocator publishes `xhci->devs[slot_id]` only after its allocations
-succeed. For an empty slot, Disable Slot completion returns before
-releasing endpoints, so it cannot release this reservation a second
-time. Regression risk is low. [Allocator](/home/sasha/linux-
-cve/drivers/usb/host/xhci-mem.c:969) · [Completion
-handler](/home/sasha/linux-cve/drivers/usb/host/xhci-ring.c:1607) |
+| 1.1 | Subsystem `tools`, action `use`. The subject proposes using the
+existing `__pa()` helper in `virt_to_phys()`. |
+| 1.2 | `Reported-by: Mike Rapoport <rppt@kernel.org>` · `Assisted-by:
+LLM` · `Signed-off-by: Tianyi Chen <hi@tychen.cc>` · `Signed-off-by:
+Mike Rapoport (Microsoft) <rppt@kernel.org>`. There are two `Link:`
+trailers. No `Fixes:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, or
+`Cc:` trailer appears. [Linked report](https://lore.kernel.org/r/1790071
+80279.508753.4595268983388589280.b4-review@b4) · [Linked submission](htt
+ps://patch.msgid.link/20260923023126.1910311-4-hi@tychen.cc) |
+| 1.3 | The author describes a GCC warning for a direct pointer-to-
+integer cast across widths and an incorrect result when pointer bit 31
+is set. The message identifies the affected type widths and gives the
+failing value. It specifies no kernel release and reports no crash. |
+| 1.4 | This is a correctness fix despite the neutral subject verb. The
+original and patched helpers returned different numerical values for the
+same input in local testing. |
 
-## Phase 3 — Git history
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Sarah Sharp’s `2cf95c18d506`, *Intel xhci: Limit number of
-active endpoints to 64*, introduced both the reservation and the failure
-jump in 2011. Its first mainline release was v3.0. It is an ancestor of
-local `HEAD`. |
-| 3.2 Introducing commit | The candidate has no `Fixes:` trailer.
-Inspection of `2cf95c18d506` independently confirms the origin. Anfernee
-Cao’s separate submission identified the same commit. [Independent submi
-ssion](https://lore.kernel.org/stable/20261017111114.1135-1-
-anferneemelokc5@gmail.com/) |
-| 3.3 Related changes | Two nearby upstream changes matter.
-`2f2fe3201029` corrects the slot ID passed on allocation failure.
-`d1ec1859f3b8` clears stale accounting after hibernation. Neither
-supplies the per-allocation rollback. |
-| 3.4 Author | Local history shows Niklas Neronin is a regular xHCI
-contributor, including changes to device-context allocation and endpoint
-structures. The local maintainers file names Mathias Nyman for xHCI and
-Greg Kroah-Hartman for USB. Both signed the candidate. [xHCI
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28480) · [USB
-maintainers](/home/sasha/linux-cve/MAINTAINERS:28390) |
-| 3.5 Prerequisites | The accounting fix stands alone. In v7.3.6, the
-error label still passes `udev->slot_id`, which is assigned only after
-successful allocation. The candidate returns this invocation’s EP0
-charge **before** reaching that label. The sibling fix independently
-corrects which hardware slot is disabled. [Local error
-label](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4302) · [Slot-ID
-patch](https://lore.kernel.org/linux-
-usb/20261105175106.241182-3-mathias.nyman@linux.intel.com/) |
-
-## Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` found the October 6 original,
-November 2 v2, and November 5 maintainer submission. All three produce
-the same patch ID. Michal Pecio initially questioned the leak, then
-confirmed it was reproducible. He suggested allocating the virtual
-device first and identified the separate slot-ID bug. Neronin discussed
-deferring the change, then resubmitted the five-line fix with a clearer
-explanation. The November 5 submission was the latest matching version
-found. [Pecio’s follow-up](https://lore.kernel.org/linux-
-usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Author’s
-reply](https://lore.kernel.org/linux-usb/36ec399c-46ad-46db-
-aeaa-c12354261dc1@linux.intel.com/) ·
-[v2](https://lore.kernel.org/linux-
-usb/20261102134228.584032-3-niklas.neronin@linux.intel.com/) |
-| 4.2 Recipients and review | `b4 dig -w` identified Nyman, Kroah-
-Hartman, Neronin and `linux-usb`. The final thread contains an automated
-Sashiko review reporting no issues. The commit carries no formal
-`Reviewed-by:` or `Tested-by:`. [Final
-thread](https://lore.kernel.org/linux-
-usb/20261105175106.241182-6-mathias.nyman@linux.intel.com/) |
-| 4.3 Bug report | Pecio’s confirmation is independent evidence that the
-bug is reproducible. Cao also independently described the leak and the
-resulting enumeration failure. Neither discussion establishes field
-frequency or an affected-user count. [Reproduction
-confirmation](https://lore.kernel.org/linux-
-usb/20261006230207.0faaac31.michal.pecio@gmail.com/) · [Independent anal
-ysis](https://lore.kernel.org/stable/20261017111114.1135-1-
-anferneemelokc5@gmail.com/) |
-| 4.4 Series | The candidate was patch 5/5 in Nyman’s final series.
-Patch 2/5 corrects the slot ID. The other patches address port-state
-flags, PCI ownership and hibernation accounting. The local source and
-standalone apply check establish that none is required for this counter
-change. [Series cover](https://lore.kernel.org/linux-
-usb/20261105175106.241182-1-mathias.nyman@linux.intel.com/) |
-| 4.5 Stable discussion | Cao explicitly copied `stable@vger.kernel.org`
-on his equivalent proposal. He withdrew it after learning that Neronin
-had submitted the same fix. The discussion identifies duplication as the
-reason for withdrawal. [Stable-list proposal](https://lore.kernel.org/st
-able/20261017111114.1135-1-anferneemelokc5@gmail.com/) ·
-[Withdrawal](https://lore.kernel.org/linux-
-usb/179251153301.11928.2472677014573396901@gmail.com/) |
-
-## Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Function | `xhci_alloc_dev()` is the sole modified function. |
-| 5.2 Callers | It implements the xHCI `.alloc_dev` callback used by
-`usb_alloc_dev()` for non-root devices. Direct callers are
-`xhci_discover_or_reset_device()` during reallocation and
-`xhci_setup_device()` during transaction-error recovery. The ordinary
-enumeration path runs in hub workqueue context. [USB core
-callback](/home/sasha/linux-cve/drivers/usb/core/usb.c:659) · [Reset
-path](/home/sasha/linux-cve/drivers/usb/host/xhci.c:3944) · [Setup
-recovery](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4440) |
-| 5.3 Callees | `xhci_alloc_dev()` enables a slot, reserves EP0, then
-calls `xhci_alloc_virt_device()`. Allocation of the virtual device, its
-contexts, or its EP0 ring can fail before publication. Normal endpoint
-release counts rings belonging to an installed virtual device.
-[Allocation sequence](/home/sasha/linux-cve/drivers/usb/host/xhci-
-mem.c:979) · [Release helper](/home/sasha/linux-
-cve/drivers/usb/host/xhci.c:3881) |
-| 5.4 Reachability | A port connection goes through `hub_port_connect()`
-→ `usb_alloc_dev()` → the xHCI callback. If the callback rejects the
-device, USB core returns `NULL` and the hub reports `couldn't allocate
-usb_device`. A permitted userspace USB reset can also enter reset
-handling. An unprivileged user’s ability to force the allocation failure
-is unverified. [Hub failure path](/home/sasha/linux-
-cve/drivers/usb/core/hub.c:5488) · [USB reset access
-checks](/home/sasha/linux-cve/drivers/usb/core/devio.c:1502) |
-| 5.5 Sibling pattern | The Configure Endpoint path already returns
-reserved endpoints under the same lock when bandwidth reservation,
-command queuing, or command completion fails. That provides a local
-precedent for the proposed rollback. [Configure Endpoint
-rollback](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2997) |
-
-## Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Target and defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile independently reports 7.3.6. The
-allocation-failure branch goes directly from the warning to `goto
-disable_slot`. [Local branch](/home/sasha/linux-
-cve/drivers/usb/host/xhci.c:4279) |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
-a two-line offset. The unchanged upstream diff also applied to a
-temporary copy of the local source, and Kbuild compiled the resulting
-`xhci.o`. No edit to the backport was needed. |
-| 6.3 Equivalent fixes | Local history and inspection of the counter’s
-writes found no equivalent per-failure rollback. `xhci_mem_cleanup()`
-resets the counter during controller teardown, which does not restore
-capacity while that controller continues serving devices. [Controller
-cleanup](/home/sasha/linux-cve/drivers/usb/host/xhci-mem.c:1995) |
-
-## Phase 7 — Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT** — the USB xHCI host-controller driver
-controls device enumeration. The affected accounting branch is hardware-
-specific. |
-| 7.2 Activity | The latest 20 local USB host commits include November
-fixes for xHCI registration, sideband cleanup and bounce buffers. The
-driver is actively maintained. Blame separately establishes the age of
-this particular defect. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of controllers with `XHCI_EP_LIMIT_QUIRK`.
-The local PCI driver explicitly sets it for Intel Panther Point
-`8086:1e31`, with a 64-endpoint limit. The local configuration enables
-both xHCI and its PCI driver. [Quirk assignment](/home/sasha/linux-
-cve/drivers/usb/host/xhci-pci.c:351) · [Device ID](/home/sasha/linux-
-cve/include/linux/pci_ids.h:2784) |
-| 8.2 Trigger | Slot enable and EP0 reservation must succeed, then
-virtual-device allocation must fail. Each such failure costs one unit of
-usable capacity. Timing between concurrent operations is unnecessary for
-the imbalance. Its frequency in production is unknown. |
-| 8.3 Severity | **MEDIUM** — a functional loss on the affected
-controller. Once the inflated count reaches the cap, a later device can
-fail enumeration. Endpoint configuration checks the same counter and can
-also reject otherwise valid requests. [EP0 admission
-check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:4206) · [Endpoint
-configuration check](/home/sasha/linux-cve/drivers/usb/host/xhci.c:2271)
+| 2.1 | One file, one hunk, one function, `+1/−1` in `virt_to_phys()`.
+[Local tools header](/home/sasha/linux-cve/tools/include/linux/mm.h:31)
 |
-| 8.4 Risk versus benefit | The benefit is concrete for affected users
-because a transient allocation failure can impair later devices.
-Regression risk is low because the patch reverses exactly one successful
-charge, under its existing lock, on one failure branch. |
+| 2.2 | The old return expression casts `address` directly to
+`phys_addr_t`. The new expression evaluates `__pa(address)`, which casts
+to `unsigned long`, then converts that unsigned value to the function’s
+return type. This affects the ordinary return path on every call. |
+| 2.3 | Integer-conversion bug. On the tested 32-bit ABI, the
+intermediate `unsigned long` preserves the 32 pointer bits. Widening
+that unsigned value to 64 bits clears the upper half. [Macro
+definition](/home/sasha/linux-cve/tools/include/linux/mm.h:19) ·
+[Physical address type](/home/sasha/linux-
+cve/tools/include/linux/types.h) |
+| 2.4 | The fix reuses an existing conversion and changes no signature,
+control flow, allocation, or locking. Both equal-width configurations
+also passed the local boundary checks before and after the change. |
 
-## Phase 9 — Synthesis
+### Phase 3 — Git history
 
-**9.1 Record:** The evidence for backporting is the independently
-confirmed defect, the verified enumeration impact, the longstanding
-local code, the clean application, and the build and accounting-test
-results. The limiting factors are the hardware-specific trigger, unknown
-field incidence, and lack of a physical-controller test of the patched
-kernel. The separate slot-ID bug does not prevent this rollback from
-working.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame identifies Wei Yang’s `39f64e402f659` as introducing the
+direct cast when defining the missing simulator helper. Ancestry checks
+place its first mainline release in v6.12. It is an ancestor of this
+checkout. The `__pa()` macro predates it in `2473bc35ba554`. |
+| 3.2 | No `Fixes:` target to follow. I inspected the blame-identified
+introducing commit instead. It added the helper for the allocation
+fallback introduced by `94ff46de4a73`. |
+| 3.3 | Subsequent local header changes included a sizes header and
+memblock declarations. They left the direct cast intact. The candidate
+belongs to a four-patch series. |
+| 3.4 | Path-limited author history shows Tianyi Chen contributed
+related memblock simulator changes, including low-address allocation
+tests and simulated-address handling. The local `MAINTAINERS` entry
+names Mike Rapoport as memblock maintainer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:17030) |
+| 3.5 | No prerequisite is needed here. Both the helper and macro exist,
+and the entire local header matches the candidate’s parent byte-for-
+byte. The two preceding series commits change test source files. |
 
-**9.2 Record:** Applying the requested criteria to the local tree gives
-the following results. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+### Phase 4 — Mailing list
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID to **v2 3/4**. It found a
+two-patch v1 and a four-patch v2. Rapoport reported GCC warnings with
+`BUILD=32` and asked Chen to fix them. Chen confirmed the sign extension
+separately. The archived v2 reply identifies the exact committed SHA. I
+found no later revision, outstanding objection, or stable nomination in
+those threads. [Original review](https://lore.kernel.org/r/179007180279.
+508753.4595268983388589280.b4-review@b4) · [Maintainer reply](https://lo
+re.kernel.org/r/179023665438.508753.12271049963919722675.b4-ty@b4) |
+| 4.2 | `b4 dig -w` lists Tianyi Chen, Mike Rapoport, `linux-
+mm@kvack.org`, and `linux-kernel@vger.kernel.org`. Rapoport personally
+raised the warning and signed off on the change. |
+| 4.3 | One named reporter. Chen’s v2 cover letter reports that GCC
+failed a dedicated `0x80000000` boundary check before the change. It
+also reports GCC 13.3.0 and Clang 18.1.3 passing the corrected boundary
+check and the full series passing seven simulator configurations with
+`-Werror`, ASan, and UBSan. The number of affected users is unknown.
+[Test
+report](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
+|
+| 4.4 | Patch 1 fixes synthetic physical region removal, patch 2 fixes
+dummy-memory address registration and reporting, and patch 4 initializes
+a merge index. The maximum-address free and low-address allocation test
+failures belong to the companion patches. This candidate has its own
+independently verified failure. [Series cover
+letter](https://lore.kernel.org/r/20260923023126.1910311-1-hi@tychen.cc)
+|
+| 4.5 | Searches scoped to the stable list for the candidate subject,
+series subject, and memblock/helper terms found no matching discussion.
+A control query returned the v7.3.6 release messages from that list. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 | `virt_to_phys()` is the only modified function. |
+| 5.2 | The simulator builds the checkout’s `mm/memblock.c`. Its
+`memblock_alloc_range_nid()` calls the helper in the late-allocation
+fallback, after `slab_is_available()` succeeds and `kzalloc_node()`
+returns a pointer. The virtio tools have their own `virt_to_phys` macro.
+[Call site](/home/sasha/linux-cve/mm/memblock.c:1572) · [Simulator
+build](/home/sasha/linux-cve/tools/testing/memblock/Makefile) |
+| 5.3 | The changed helper calls no function and dereferences no
+pointer. Its only operation is the address conversion. |
+| 5.4 | The userspace runner reaches `memblock_alloc_range_nid()`
+through its allocation tests. The simulator’s `slab_state` starts at
+`DOWN`, and I found no assignment raising it to `UP`. The stock runner
+therefore leaves the conversion branch inactive. GCC still diagnoses the
+inline body when compiling the header, and the dedicated userspace
+boundary check exercises it directly. [Runner](/home/sasha/linux-
+cve/tools/testing/memblock/main.c) · [Slab stub](/home/sasha/linux-
+cve/tools/testing/memblock/lib/slab.c:4) |
+| 5.5 | Nearby `__pa_symbol()` also uses `unsigned long`. Three direct
+casts of `memory_block.base` exist in the local simulator’s
+`tests/common.c`. Series patch 2 addresses those separately. [Simulator
+casts](/home/sasha/linux-cve/tools/testing/memblock/tests/common.c:70) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6`, at `1a0388846138`. The
+direct cast is present at line 33. [Affected line](/home/sasha/linux-
+cve/tools/include/linux/mm.h:33) |
+| 6.2 | Clean application. `git apply --check` succeeded with the actual
+commit diff. The local header and the upstream parent both have blob ID
+`84b5954f66c3d5c6d97e8cdf4e1ca4b0083bf6f9`. |
+| 6.3 | Local file history and direct inspection found no equivalent
+fix. Running the original local header reproduced the defect. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** for this patch’s impact. The changed header
+serves userspace tooling. The production kernel’s architecture-specific
+address conversions are outside the diff. [Simulator
+description](/home/sasha/linux-cve/tools/testing/memblock/README) |
+| 7.2 | The subsystem is active. The last 20 path-limited changes
+include simulator NUMA test repairs, a `MIGRATE_CMA` stub update, and
+memblock fixes. The individual conversion line has remained intact since
+its introduction. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected population is configuration-specific: developers and CI
+building the memblock simulator with 32-bit pointers and its default
+64-bit `phys_addr_t`. The Makefile explicitly supports `BUILD=32`. |
+| 8.2 | Compiling the header with those widths triggers the GCC warning
+regardless of the input value. The incorrect numerical result requires a
+call with bit 31 set. Both can be demonstrated in ordinary userspace
+without special privileges or timing. |
+| 8.3 | **MEDIUM for tooling.** The diagnostic becomes a build error
+under `-Werror=pointer-to-int-cast`, and a direct call demonstrably
+produces a wrong address. I found no production-kernel crash,
+corruption, or security impact attributable to this header change. |
+| 8.4 | **Targeted benefit, very low regression risk.** The patch
+removes a verified strict-build failure and gives the correct value for
+both tested high-bit inputs. It changes one expression, applies
+unchanged, and preserved the tested 32/32 and 64/64 results. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** Evidence for backporting includes the maintainer’s
+warning report, the author’s boundary test, an independent local
+reproduction, an exact preimage match, and a one-line correction. The
+limiting factor is the narrow runtime impact of this simulator helper.
+The full simulator suite could not be rerun locally because the host
+lacks the required 32-bit libc headers.
+
+**9.2 Record:** I applied the requested checklist against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Exact inverse of the
-reservation. The patched object built and an isolated test of the actual
-patched accounting code passed all 260 cases. |
-| Fixes a real user-affecting bug | **PASS** | Independent reproduction
-confirmation and a verified path from a false limit check to failed
-enumeration. |
-| Important issue | **PASS** | Loss of usable controller capacity can
-prevent later devices from functioning. |
-| Small and contained | **PASS** | Five added lines in one existing
-error branch. |
-| No new feature or API | **PASS** | Only an internal counter update
-under the existing controller lock. |
-| Applies to the local tree | **PASS** | Clean application and
-successful compilation against v7.3.6. |
+| Obviously correct and tested | PASS | The unsigned intermediate
+preserves the pointer value. Local before/after tests and the author’s
+boundary test agree. |
+| Fixes a real bug affecting users | PASS | Maintainer-reported build
+warning and independently reproduced wrong result. |
+| Important issue | PASS | A supported tools build configuration
+encounters a diagnostic that fails strict builds. The severity is medium
+and confined to tooling. |
+| Small and contained | PASS | One return expression, one header,
+`+1/−1`. |
+| No new features or APIs | PASS | Existing helper, macro, signature,
+and return type. |
+| Applies to this tree | PASS | Identical preimage and successful `git
+apply --check`. |
 
-**9.3 Record:** No exception is needed. This fixes accounting in an
-existing hardware-quirk path.
+**9.3 Record:** The build-fix exception applies. The separately
+demonstrated numerical error also gives the patch value beyond warning
+suppression.
 
-**9.4 Record:** Backport the five-line change to v7.3.6 as supplied.
+**9.4 Record:** The verified build and conversion fixes justify
+backporting this commit independently to v7.3.6.
 
-## Verification
+### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. `git
-show` and trailer extraction verified the author, message, link and
-three sign-offs. |
-| 2 | Compared the supplied blob IDs and inspected the upstream hunk and
-`--numstat`. Confirmed `+5/−0`, the quirk guard, lock pair, decrement
-and placement before the error jump. |
-| 3 | Blamed the reservation, increment and failure jump in `HEAD` and
-the candidate parent. Inspected `2cf95c18d506` and checked ancestry
-against the release boundary and `HEAD`. Read the latest 20 file
-commits, the author’s subsystem history, `MAINTAINERS`, and the slot-ID
-and hibernation commits. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w` and `-m`. Matched the three mailed
-diffs with `git patch-id --stable`. Direct web opens failed, and some
-auxiliary `b4` lookups returned HTTP 503. The saved final thread,
-downloaded original and v2 mailboxes, and `lei` searches provided the
-cited messages. A stable-list body search found Cao’s differently titled
-proposal. |
-| 5 | Traced callers using `git grep` and direct source reads across USB
-core, xHCI allocation, slot completion and resource release. Checked the
-virtual-device publication point, the empty-slot return, USB reset
-access checks and sibling rollback paths. |
-| 6 | Verified the tag, commit and Makefile version. Compared the local
-file with the candidate parent, searched local related-fix history,
-checked ancestry, and ran the clean-apply check. Compiled a patched
-temporary copy and confirmed the resulting object contains
-`xhci_alloc_dev`. The tracked checkout remained clean. |
-| 7 | Read the USB and xHCI maintainer entries, driver Kconfig and the
-latest 20 path-limited USB host commits. |
-| 8 | Checked the PCI quirk, numeric ID, local configuration, both
-admission checks, hub failure handling and teardown reset. These
-establish the hardware scope and user-visible consequence. |
-| 9 | Read the local stable rules. Ran the extracted patched reservation
-helper and allocation branch over initial counts 0–64, with the quirk on
-and off and allocation set to succeed or fail. All 260 cases passed
-checks on the final count, allocation attempt, return value and balanced
-mock lock. **Unverified:** patched-kernel behavior on physical Panther
-Point hardware, field incidence, and deliberate triggering by an
-unprivileged process. |
+- **Phase 1.** Located the non-merge commit by an exact, path-limited
+  subject search and read its full message and trailers with Git.
+- **Phase 2.** Inspected the patch, numstat, parent header,
+  `phys_addr_t` typedef, and simulator Makefile. Confirmed one changed
+  return expression and the supported width combination.
+- **Phase 3.** Ran line-limited blame, inspected the introducing commit
+  and companion commits, and checked release ancestry. `39f64e402f659`
+  is absent from v6.11 and present in v6.12-rc1 and local `HEAD`.
+  Checked path-limited file, function-name, and author history.
+- **Phase 4.** Used `b4 dig`, `-a`, `-w`, and `-m`, then retrieved the
+  original review with `b4 mbox`. Read the v1 review, author reply, v2
+  patches, cover letter, and maintainer reply. Direct web fetches
+  failed, but the mbox retrievals succeeded. Repeated the stable-list
+  search with b4’s configured archive client and verified the list
+  filter with a positive control.
+- **Phase 5.** Semcode was unavailable. Searched local sources for
+  callers, duplicate definitions, direct pointer casts, and slab-state
+  writes. Read the allocation chain, simulator stubs, and the Makefile
+  that imports `mm/memblock.c`.
+- **Phase 6.** Checked the release tag, Makefile version, `HEAD`, header
+  blob IDs, file history, and unmodified working-tree header. Dry-run
+  application succeeded.
+- **Phase 7.** Read `MAINTAINERS`, the simulator README, and the last 20
+  commits touching the simulator or `mm/memblock.c`.
+- **Phase 8.** Built and ran freestanding GCC 16.2.0 executables against
+  the original and patched headers. Tested `0`, `0x7fffffff`,
+  `0x80000000`, and `0xffffffff`. Only the original 32-bit-
+  pointer/64-bit-physical-address build failed strict compilation and
+  returned incorrect values. Both equal-width controls passed all four
+  values before and after the patch.
+- **Phase 9.** Read the checked-out stable rules. Attempted the normal
+  `BUILD=32` simulator target in an isolated directory. It stopped at
+  missing `bits/libc-header-start.h`, so the full-suite results are
+  attributed to the author. The independent header tests completed, and
+  the temporary verification directory was removed.
 
 **YES**
 
- drivers/usb/host/xhci.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ tools/include/linux/mm.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index e1d13f800c3c0..e2d173eba5e4b 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -4245,6 +4245,11 @@ int xhci_alloc_dev(struct usb_hcd *hcd, struct usb_device *udev)
- 	 */
- 	if (!xhci_alloc_virt_device(xhci, slot_id, udev, GFP_NOIO)) {
- 		xhci_warn(xhci, "Could not allocate xHCI USB device data structures\n");
-+		if (xhci->quirks & XHCI_EP_LIMIT_QUIRK) {
-+			spin_lock_irqsave(&xhci->lock, flags);
-+			xhci->num_active_eps -= 1;
-+			spin_unlock_irqrestore(&xhci->lock, flags);
-+		}
- 		goto disable_slot;
- 	}
- 	vdev = xhci->devs[slot_id];
+diff --git a/tools/include/linux/mm.h b/tools/include/linux/mm.h
+index 84b5954f66c3d..480526de8d65d 100644
+--- a/tools/include/linux/mm.h
++++ b/tools/include/linux/mm.h
+@@ -30,7 +30,7 @@ static inline void *phys_to_virt(unsigned long address)
+ #define virt_to_phys virt_to_phys
+ static inline phys_addr_t virt_to_phys(volatile void *address)
+ {
+-	return (phys_addr_t)address;
++	return __pa(address);
+ }
+ 
+ static inline void totalram_pages_inc(void)
 -- 
 2.53.0
 
