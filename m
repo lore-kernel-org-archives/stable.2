@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873348;
-	b=wsFog43qovQgPTyKUXsJUfq8Dzh3cTILjsdtfPYxnpHnu0LOwZ7vQSQvfpAsK/08ukED
-	 H/h2XQnE+PmWG+WDjM8dLElOn8hi8SC7AO65YRVGF5eRPgrjpJ3fz5N7ENxeuGYBwDvLP
-	 HUBsAs92+LudXXpf5/tMa+8+KBc6zv7p/CPjH2y1W0UXIAJVYaz5/7muKWwJjeygpA10X
-	 r5zNLOio3pbQELxelCnqJwDrBa3Bq2AxmOWcp6pIhlLXdiG7BWk7EGH4Umww2IBVNc8LX
-	 o7MNsp8m6bZmNtJXG//8kUTbf0QPYc5MEZ8SB6vDH7P1BgwiMvVdNmZHNER09OlzCcw==
+	t=1797873343;
+	b=g8TSzP86kG67REIED5EqFpVx5rfc5MTWJcGfDP9t5zeqWsH7f7Pq0Fsd88qK55wL0AXO
+	 VPix8tr/OuASfU0swDaQw6G3VB9/e4brbW+5CHdyKN9MEwv6Exd1QlpcxkDgSdRbePL0w
+	 2jyMv2AANEVwYvLXGPK3uKlPLYbf57Vur+q4bKW8tZ5TrOmOZ3cA92VcXz0wpoGjWksTP
+	 QK8hcTr/swTu1EVFlH/kJgQ8TGYj0HR8898+ljRyRpFUu2pWyXbW5QgSojZv1/4SJhI6R
+	 tfnNYOvz9eMVPJaS9H0VePWOjvt9WxqZ2nA0+qVXHMTKy0czKrDLBTdUorj6TjjmXxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873343;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=fNiUolvw6rxEhJUgjE1UikS6jtNb+xHkHgVShGSFEz4=;
-	b=uirJyjE3mw9ZQuoD2aVVtGW0qqkMaezRxzvqbEztR9HVFKmRBZZ6C6YtNBxIaG+JMJb6
-	 bqtH12GYb2ivlIZKcxk9tcQ5gkzV9LYq7YbA+Wu/Ikh1dTDZ17gFONh9zOuUNbKQGoAqt
-	 ja9/GWT8zpComzbe8CqttGQrO7Zj5gXn/FQ9Mqo7GnAfxUdO/HHYxGj2UN/Brn64tyYnR
-	 0M37qj8UURs9khzUEkMM38WW8x3ppc2NcRPxGK52xZvrGH1ioRhT6n33PDzE3KMfGzLxI
-	 gw7IQVa7r3LUNOtOn2ESBE/juENpEZUxtYUDfXc/N13J5DMzKpt7x8rgo3XCaOhhn0Q==
+	bh=BcBsRf0o3TPF1xo0eBInWsydI7FQKvj7Bf3bX7wC40c=;
+	b=Zz4FtcroHRKfHelwQSDktCF1zr8h+Ah5JhqBJ6dY8uB4eSobBz8oVNMJ+Md5g7tNf9zj
+	 ZB8knzx7FC/yGGupsUIw8dUGJoUmWR9C+1+7zauBvwoqqeTC5JX/voXBeGuN+rT2qbozh
+	 SnRE1Bn7vfiGGXJu+PHVG7pCpjDzASXB4htJVYC5Nwh2qTZu8kxFG5kjbErZioZ0Mu/fG
+	 LcmFU7gbI7hbRgXwoGUQwimtiLqaFAQTKV98CckMTxshzE05rGln2NGOdqnlu2coswfhB
+	 Kxf2inO8YM+ITJEdwQHOnDM+/sgQweAPCo+wbOK1ls1EG/VgkQzsM2UPKi0sdVhb+tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8PGjfQt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0P4TSe5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7545C6073535;
-	Mon, 21 Dec 2026 17:15:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A594A60726D9;
+	Mon, 21 Dec 2026 17:15:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e8PGjfQt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 399221F000DB;
-	Mon, 21 Dec 2026 17:15:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0P4TSe5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93D3E1F000DE;
+	Mon, 21 Dec 2026 17:15:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873348;
-	bh=fNiUolvw6rxEhJUgjE1UikS6jtNb+xHkHgVShGSFEz4=;
+	s=k20260515; t=1797873343;
+	bh=BcBsRf0o3TPF1xo0eBInWsydI7FQKvj7Bf3bX7wC40c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e8PGjfQtyiQXUt46c37L94n6CmVQGuq3NRhH8kTQg99b2T2HKHgmyPYeY8Yi7p6zz
-	 iTN3MoZ3u7u9b71rVpYkDEwDP1/f36gMwqjh/HYLdx4hWvnTry5+hfqeOQ7JGOP2x+
-	 VphXG3fjHwRbruiiZl/eKz9L5dQflj/TuM6FWqn6aihrhZxUEcEWBsy6DeblzuRMeh
-	 w3gvTkwwTSP6suoiaOpGObUuGt5KdDoLZwVH3kY9xYyxX9O/l5+/BSD1GWNzWpFbxD
-	 DWsn4MeaU3coDpSC421Mraoach+fbLXG0Gx6oCSH9bZNP78aE4tKB9e/OT9VT7ZGCz
-	 MDr3bpSPNEtHw==
+	b=l0P4TSe5HlvqH2HTUekp2e66cEmLU1NkB1kTyRA6Ad/kpklRUKWz6FieRer9xtEeg
+	 k6aofaJd8QKUHdST4WvE1bs36skkCtapw1Q0JVONSOUvA2PDLPeGfnXICGvqafVvTL
+	 eohBqEPSCFSsHzrTK3qlApsHxTKpOiFUkeaXYEmie0PSKYmJov5286cHabbSQFxqaq
+	 Sqnuj36R25Kd7xPvRh3yTAg5insKHKlfCkDU9x/QhsBSefClvu1d+xPMXQTueTmAtg
+	 zV7ZNup6SbmAADe3QRzy2MKLQLXOgXpkkvOeU7yloK3JFwK4Fx6A0+q/xMODQ7B4tp
+	 Yfd7CwbVwVkXw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>,
-	Douglas Anderson <dianders@chromium.org>,
+Cc: Ray Lee <hburaylee@gmail.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	thierry.reding@gmail.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	phillip@squashfs.org.uk,
+	corbet@lwn.net,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/panel-edp: Add Sharp LQ138P1JX61 (Surface Laptop 8th Ed.)
-Date: Mon, 21 Dec 2026 11:49:58 -0500
-Message-ID: <20261221171316.1184659-83-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] squashfs: fix inode number description in documentation
+Date: Mon, 21 Dec 2026 11:49:55 -0500
+Message-ID: <20261221171316.1184659-80-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,352 +71,287 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+From: Ray Lee <hburaylee@gmail.com>
 
-[ Upstream commit 7cf88d0a3f5324eb44c2ae9840568adb2374ec10 ]
+[ Upstream commit bfe240aab4a1be5270bb8560d6895fd9550b8719 ]
 
-The internal eDP panel of the Microsoft Surface Laptop 13.8" 8th Edition
-is not in edp_panels[], so panel-edp falls back to conservative timings.
+The documentation incorrectly described the inode identifier as a
+48-bit number.  In reality it is a 64-bit integer where the upper 48
+bits hold the location of the compressed metadata block and the lower
+16 bits hold the byte offset into the uncompressed block.
 
-EDID, read over the panel's DP AUX DDC bus:
-
-  00 ff ff ff ff ff ff 00 4d 10 72 15 a1 31 05 54
-  31 23 01 04 b5 1d 13 78 03 7d 77 ad 50 46 ad 26
-  0f 50 53 00 00 00 01 01 01 01 01 01 01 01 01 01
-  01 01 01 01 01 01 60 b6 00 a0 90 00 2b 60 30 20
-  3a 00 23 c2 10 00 00 18 60 b6 00 a0 90 00 56 66
-  30 20 3a 00 23 c2 10 00 00 18 00 00 00 fd 00 18
-  78 be be 2f 01 00 00 00 00 00 00 00 00 00 00 fc
-  00 4c 51 31 33 38 50 31 4a 58 36 31 0a 20 01 4e
-
-  02 03 0f 00 e3 05 80 00 e6 06 05 01 73 6a 0b 00
-  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 aa
-
-  Manufacturer: SHP
-  Model: 0x1572
-  Made in: week 49 of 2025
-  Display Product Name: 'LQ138P1JX61'
-  DTD 1: 2304x1536 120.000329 Hz 3:2 (291 mm x 194 mm)
-  DTD 2: 2304x1536  60.000164 Hz 3:2 (291 mm x 194 mm)
-
-No datasheet is available, so use delay_200_500_e200: it keeps the
-200 ms enable delay of the conservative fallback, but uses the 500 ms
-unprepare delay of the real panels in the table. This matches the entry
-for the closely related Sharp LQ120P1JX51 (SHP 0x15a7).
-
-Assisted-by: LLM
-Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
-Reviewed-by: Douglas Anderson <dianders@chromium.org>
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Link: https://patch.msgid.link/20261006-mahua-surface-laptop-v1-4-406fc042162a@oss.qualcomm.com
+Signed-off-by: Ray Lee <hburaylee@gmail.com>
+Link: https://patch.msgid.link/20260908130103.272230-1-hburaylee@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `7cf88d0a3f53` to the checked-out Linux v7.3.6 tree.** Its
-existing eDP driver warns when it reads this Sharp panel’s EDID and
-falls back to a 2,000 ms minimum power-off interval. The candidate adds
-one verified device ID, selects an existing 500 ms profile, and applies
-cleanly. The laptop’s board device tree is absent from v7.3.6, so the
-benefit on that machine requires a separately supplied device tree that
-exposes the panel. The driver change itself stands alone. [Local probe
-and fallback](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-edp.c:755) · [Stable device-ID rule](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+**Backport `bfe240aab4a1` to the checked-out v7.3.6 tree.** Its Squashfs
+format guide calls a packed inode reference a 48-bit number, but the
+root inode reference and export lookup entries each occupy **eight
+bytes** on disk. The patch corrects that distinction in three lines and
+applies cleanly. [Local format guide](/home/sasha/linux-
+cve/Documentation/filesystems/squashfs.rst:178) · [Superblock
+field](/home/sasha/linux-cve/fs/squashfs/squashfs_fs.h:253) · [Export
+lookup entry](/home/sasha/linux-cve/fs/squashfs/export.c:45)
+
+There is an implementation limit worth preserving in this assessment.
+The packed format assigns the high 48 bits to the block location and the
+low 16 to the offset within the decompressed block. In v7.3.6,
+`SQUASHFS_INODE_BLK()` narrows the shifted value to 32 bits, and
+directory entries supply a 32-bit block location. The patch accurately
+describes the **stored reference**. The local reader’s effective block-
+address width is narrower, and the inode number exposed through VFS
+comes from a separate 32-bit field. [Format
+description](https://github.com/AgentD/squashfs-tools-
+ng/blob/master/doc/format.adoc#22-packing-metadata) · [Local
+decoder](/home/sasha/linux-cve/fs/squashfs/squashfs_fs.h:130) ·
+[Directory lookup](/home/sasha/linux-cve/fs/squashfs/namei.c:193) · [VFS
+inode assignment](/home/sasha/linux-cve/fs/squashfs/inode.c:51)
 
 ## Verification
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `git show` identified the subsystem as `drm/panel-
-  edp`, the action as **Add**, and the intent as recognizing the Sharp
-  LQ138P1JX61 in the 13.8-inch Surface Laptop 8th Edition.
-- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
-  off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>`,
-  `Reviewed-by: Douglas Anderson <dianders@chromium.org>`, `Signed-off-
-  by: Douglas Anderson <dianders@chromium.org>`, and the `Link:` to the
-  submission. There are no `Fixes:`, `Reported-by:`, `Tested-by:`,
-  `Acked-by:`, or stable `Cc:` trailers. [Submission and Link
-  trailer](https://patch.msgid.link/20261006-mahua-surface-
-  laptop-v1-4-406fc042162a@oss.qualcomm.com)
-- **1.3 Record:** I independently decoded the 256 supplied EDID bytes.
-  Both 128-byte blocks pass checksum. The base block identifies `SHP`,
-  product `0x1572`, name `LQ138P1JX61`, and 2304×1536 modes at
-  approximately 120 and 60 Hz. The author reports fallback timings and
-  explains that the profile was chosen by analogy because a datasheet
-  was unavailable. The message specifies no affected kernel version or
-  measured delay. [Original
-  patch](https://patch.msgid.link/20261006-mahua-surface-
-  laptop-v1-4-406fc042162a@oss.qualcomm.com)
-- **1.4 Record:** This is a device-ID addition with a concrete
-  corrective effect. The local probe explicitly executes
-  `WARN_ON(!panel->detected_panel)` after successfully reading an
-  unrecognized EDID. The new entry resolves that condition for this ID.
-  [Warning branch](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:820)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `squashfs`, verb `fix`. The claimed purpose is
+to correct the inode reference width in the filesystem documentation. A
+path-limited subject search located the commit on `origin/master`, and
+`git show` confirmed its identity and message. |
+| 1.2 Tags | `Signed-off-by: Ray Lee <hburaylee@gmail.com>` · `Link:
+https://patch.msgid.link/20260908130103.272230-1-hburaylee@gmail.com` ·
+`Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`.
+These are the complete trailers. |
+| 1.3 Body | The author identifies the error as describing the entire
+reference as 48 bits and explains the 48/16 packing. The message gives
+no affected version, crash, reproducer, or observed tooling failure.
+[Original submission](https://patch.msgid.link/20260908130103.272230-1-
+hburaylee@gmail.com) |
+| 1.4 Hidden fix | The fix is explicit. The commit contains only a prose
+change. |
 
-### Phase 2 — Diff and behavior
+### Phase 2 — Diff
 
-- **2.1 Record:** `git show --stat --patch` found **one insertion, zero
-  deletions**, in `drivers/gpu/drm/panel/panel-edp.c`. The sole hunk
-  adds a row to `edp_panels[]`. It changes no function.
-- **2.2 Record:** Before the change, the successful EDID read leads to a
-  lookup miss, warning, and fallback values of 2,000 ms unprepare and
-  200 ms enable. With the row, the probe copies `delay_200_500_e200`,
-  which sets 500 ms unprepare, 200 ms enable, and 200 ms `hpd_absent`.
-  The row supplies no display-mode override. [Probe](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:774) · [Delay
-  profile](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:1840)
-  · [Mode selection](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:595)
-- **2.3 Record:** The mechanism is missing hardware identification.
-  `panel_edp_suspend()` records when power was removed.
-  `panel_edp_prepare_once()` waits for the remaining minimum interval
-  before restoring it. The change can therefore remove **up to 1,500 ms
-  of enforced waiting** during a quick power cycle. Once the panel has
-  been off for two seconds, both profiles have satisfied that minimum.
-  [Elapsed-time check](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:388) · [Power-on
-  path](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:454)
-- **2.4 Record:** The EDID verifies the match, and the adjacent Sharp
-  `0x15a7` entry uses the same profile. The residual risk is specific to
-  power sequencing on matching hardware. In particular, the driver
-  copies the whole delay structure, and `hpd_absent` can determine the
-  hot-plug-detect timeout. The EDID alone cannot validate those limits.
-  [Sharp entries](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:2192) · [HPD handling](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:475)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `git show --stat --numstat --patch` and `--name-
+status` found one file, `Documentation/filesystems/squashfs.rst`, with
+**3 additions and 3 deletions** in one hunk. No function changed. |
+| 2.2 Before and after | Section 3.2 previously gave one width, 48 bits,
+for the entire `<block, offset>` pair. The replacement gives the 64-bit
+storage width and the widths of its two components. |
+| 2.3 Mechanism | Documentation correctness. A reader determining the
+size of a serialized export entry needs eight bytes. The local lookup
+code reads `sizeof(__le64)`, and the table indexing macro uses
+`sizeof(u64)`. [Export reader](/home/sasha/linux-
+cve/fs/squashfs/export.c:39) · [Lookup indexing](/home/sasha/linux-
+cve/fs/squashfs/squashfs_fs.h:155) |
+| 2.4 Quality | The change is confined to the relevant paragraph. `git
+diff --check` passed. Docutils parsed both versions of section 3.2 as
+four paragraphs with zero diagnostics. The wording is accurate for the
+packed format, subject to the local decoder limit above. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Range-limited `git blame`, `git show`, and ancestry
-  checks traced generic EDID detection, the warning, and the 2,000 ms
-  fallback to `5540cf8f3e8d`, first released in v5.16. The reused
-  profile came from `f6ff4570e567`, and the sibling Sharp entry from
-  `6ed8d820cea9`. All three are ancestors of local `HEAD`. The history
-  dates the fallback mechanism. It does not establish when this
-  particular laptop first encountered it.
-- **3.2 Record:** There is no `Fixes:` target to follow. The original
-  detection commit deliberately chose a conservative fallback for
-  unknown hardware.
-- **3.3 Record:** Path-limited file logs showed earlier panel-ID
-  additions, including the sibling Sharp panel, and a separate
-  `pre_unprepare` change. The candidate references no symbol introduced
-  by another patch in the Surface series.
-- **3.4 Record:** The path-limited author log through the candidate
-  found this as Gopikrishna Garmidi’s only commit under
-  `drivers/gpu/drm/panel` in that history. He submitted the board
-  series. Local `MAINTAINERS` names Douglas Anderson as the reviewer for
-  this exact driver. [Reviewer entry](/home/sasha/linux-
-  cve/MAINTAINERS:8139)
-- **3.5 Record:** The function-name history search and direct source
-  inspection confirmed that v7.3.6 provides the entry macro, lookup
-  implementation, and delay object. The driver patch needs no
-  prerequisite commit. [Entry macro](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:1929) ·
-  [Lookup](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2211)
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `git blame` traced all three original lines to Phillip
+Lougher’s `9eb425c046f4`, “Squashfs: documentation,” dated January 5,
+2009. Ancestry checks placed it after v2.6.28, in v2.6.29-rc1 and
+v2.6.29, and in the checked-out `HEAD`. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. `git
+show 9eb425c046f4` independently confirmed that the blamed commit added
+the original documentation file. |
+| 3.3 Related changes | Path-limited history found the ReST conversion
+`31771f45c8e4`, mount-option documentation `48aa137e5a94`, and
+documentation update `f2cad9850ede`. Blame shows the sentence survived
+all three. |
+| 3.4 Author | Author searches by name and email found this candidate as
+Ray Lee’s only matching change in the Squashfs code and guide through
+the candidate. `MAINTAINERS` lists Phillip Lougher for Squashfs and
+Christian Brauner for VFS. [Squashfs maintainership](/home/sasha/linux-
+cve/MAINTAINERS:25869) · [VFS maintainership](/home/sasha/linux-
+cve/MAINTAINERS:10061) |
+| 3.5 Prerequisites | The diff requires only the existing paragraph.
+Comparing the candidate’s parent with `HEAD` found identical guide,
+inode, directory-lookup, export, and format-header files. Path-limited
+follow-up history found no subsequent change to the examined guide or
+decoding files through `origin/master`. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing lists
 
-- **4.1 Record:** `b4 dig -c` found an exact patch-ID match for v1 patch
-  4/5. `b4 dig -a` found v1 for the panel patch. A separate archive
-  search found a v2 **board series** whose cover letter explicitly drops
-  the panel patch. The saved thread contains Anderson’s review with no
-  requested changes, objection, or stable nomination for this row.
-  Direct web retrieval failed and the Atom endpoint returned HTTP 403.
-  `b4 dig -m` and `lei` successfully retrieved the evidence. [Panel
-  review](https://lore.kernel.org/all/CAD=FV=Vh-
-  GRYtuGM+By9BfpO4X7skp9QOYeHRj7Rzc_tgQ0KEA@mail.gmail.com/) · [v2 cover
-  letter](https://lore.kernel.org/all/20261027-mahua-surface-
-  laptop-v2-0-7dd903a12d22@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that Anderson, panel maintainer
-  Neil Armstrong, panel reviewer Jessica Zhang, and `dri-devel` received
-  the patch. Anderson supplied the recorded review. [Panel
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:9082) · [Review
-  reply](https://lore.kernel.org/all/CAD=FV=Vh-
-  GRYtuGM+By9BfpO4X7skp9QOYeHRj7Rzc_tgQ0KEA@mail.gmail.com/)
-- **4.3 Record:** The linked mail is the submission. The author reports
-  booting the series to a desktop with the internal panel enabled. A
-  subsequent reply describes link-training tests on the named Sharp
-  panel and a separate HBR2 limitation. I found no independent user
-  report, measured power-cycle latency, or repeated suspend/resume test
-  of the 500 ms interval. The number of affected users is unverified.
-  [Hardware bring-up report](https://lore.kernel.org/all/20261006-mahua-
-  surface-laptop-v1-0-406fc042162a@oss.qualcomm.com/) · [Link-training r
-  esults](https://lore.kernel.org/all/a60bc242-e132-4d92-9f04-
-  5d234ba4979e@oss.qualcomm.com/)
-- **4.4 Record:** The other v1 patches cover the board binding, QSEECOM,
-  Surface Aggregator registry, and board DTS. The author explicitly
-  identifies the panel change as independently mergeable. The submitted
-  DTS places an `edp-panel` node on the AUX bus, which explains how the
-  laptop reaches the existing driver. [Series
-  cover](https://lore.kernel.org/all/20261006-mahua-surface-
-  laptop-v1-0-406fc042162a@oss.qualcomm.com/) · [Board DTS
-  submission](https://lore.kernel.org/all/20261006-mahua-surface-
-  laptop-v1-5-406fc042162a@oss.qualcomm.com/)
-- **4.5 Record:** Stable-archive searches with `lei` for `LQ138P1JX61`,
-  `0x1572` with `SHP`, and the Surface Laptop 8th Edition subject
-  returned no matching discussion. I found no stable-specific technical
-  objection or nomination.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig -c bfe240aab4a1` matched the exact patch ID.
+`-a` found one revision, v1. `-m` retrieved three messages: Ray Lee’s
+submission, Christian Brauner’s upstream application notice, and Lee’s
+thanks. The thread contains no objection, technical revision request, or
+stable nomination. [Submission and thread](https://lore.kernel.org/all/2
+0260908130103.272230-1-hburaylee@gmail.com/) |
+| 4.2 Recipients and review | `b4 dig -w` and the mail headers confirmed
+that Phillip Lougher was addressed directly and that `squashfs-devel`
+and `linux-fsdevel` were copied. Brauner replied. The retrieved thread
+contains no review or test endorsement from Lougher. [Brauner’s
+reply](https://lore.kernel.org/all/20260910-bedrucken-wipfel-beraten-
+dca08f04b19c@brauner/) |
+| 4.3 Bug report | The `Link:` resolves to the patch submission. Neither
+it nor its replies identifies a broken tool, an affected deployment, or
+a separate bug report. The number of affected readers is unverified. |
+| 4.4 Series | Brauner identified the patch as `1/1`. The `b4` revision
+search and focused `lei` author and subject searches found no companion
+patch. |
+| 4.5 Stable discussion | Focused `lei` searches of the stable archive
+by subject and by the distinctive body terms returned no matches. Direct
+web access to lore and direct HTTP searches failed, and the first `lei`
+text-output attempt was rejected. The successful `b4` retrieval and JSON
+`lei` searches supplied the results above. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** No function is modified. Semcode was unavailable, so I
-  traced the array and its consumers with `git grep` and source reads.
-- **5.2 Record:** `find_edp_panel()` reads the table. Its caller is
-  `generic_edp_panel_probe()`, reached from
-  `panel_edp_dp_aux_ep_probe()` through `panel_edp_probe()` for an `edp-
-  panel` device. This is device-enumeration code. [AUX
-  probe](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:2274) ·
-  [Generic-probe dispatch](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:931)
-- **5.3 Record:** The generic probe runtime-resumes the device, reads
-  its EDID base block, extracts the ID, and calls the lookup. The lookup
-  first tries the ID and display name together, then the numeric ID
-  alone. The scope therefore follows `SHP 0x1572` wherever this driver
-  sees it. [Lookup implementation](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:2211) · [EDID identity
-  comparison](/home/sasha/linux-cve/drivers/gpu/drm/drm_edid.c:5580)
-- **5.4 Record:** Ordinary display power transitions consume the
-  selected delays. The DRM panel bridge calls `drm_panel_prepare()`, the
-  panel callback requests runtime resume, and `panel_edp_resume()` calls
-  `panel_edp_prepare_once()`. Userspace modesetting can exercise that
-  path with DRM modesetting authority. The unknown-ID warning itself
-  occurs at probe. [Bridge callback](/home/sasha/linux-
-  cve/drivers/gpu/drm/bridge/panel.c:113) · [Runtime
-  resume](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:524) ·
-  [Atomic ioctl permissions](/home/sasha/linux-
-  cve/drivers/gpu/drm/drm_ioctl.c:714)
-- **5.5 Record:** A search of neighboring entries found the same profile
-  on Sharp `LQ120P1JX51` and several other identified panels. The new
-  row follows the table’s vendor/product sort order. [Table and sorting
-  rule](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:1950)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No functions changed. Semcode was unavailable, so I
+used source searches and inspected the local definitions and call sites.
+|
+| 5.2 Callers | `squashfs_fill_super()` passes the root reference to
+`squashfs_read_inode()`. Directory lookup and export lookup reach that
+reader through `squashfs_iget()` when it instantiates a new inode.
+[Mount path](/home/sasha/linux-cve/fs/squashfs/super.c:453) · [Directory
+path](/home/sasha/linux-cve/fs/squashfs/namei.c:200) · [Export
+path](/home/sasha/linux-cve/fs/squashfs/export.c:74) · [Inode
+instantiation](/home/sasha/linux-cve/fs/squashfs/inode.c:79) |
+| 5.3 Callees | `squashfs_read_inode()` extracts the relative block
+location and low-16-bit offset, adds the inode-table base, and calls
+`squashfs_read_metadata()`. That function applies the offset to the
+decompressed metadata. A C compile-time check against the checkout
+confirmed the eight-byte root field, four-byte directory block field,
+two-byte directory offset, and 32-bit result of block extraction. [Inode
+reader](/home/sasha/linux-cve/fs/squashfs/inode.c:107) · [Metadata
+reader](/home/sasha/linux-cve/fs/squashfs/cache.c:431) |
+| 5.4 Reachability and test | The representation is used during mount
+and pathname lookup. I also built an ordinary 320-file image with
+`mksquashfs` and checked it with `unsquashfs -s`. Reading its eight-byte
+root reference yielded `0x00000000025b0800`. Relative block **603** and
+decompressed offset **2048** located the root directory inode, whose
+separate inode number was **321**. This was a format test, without
+mounting the image. |
+| 5.5 Similar descriptions | A nearby search found the old “48-bit
+inode” description in `inode.c`. Blame traced it to `6545b246a2c8`. It
+is consistent with the 32+16 bits used by directory lookup. The
+squashfs-tools writer also packs its reference with a 16-bit shift and
+uses a narrower block field when writing directories. [Local
+comment](/home/sasha/linux-cve/fs/squashfs/inode.c:14) · [Image
+writer](https://raw.githubusercontent.com/plougher/squashfs-
+tools/master/squashfs-tools/mksquashfs.c) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile agrees. The driver, warning, fallback,
-  and profile are present. Searches of the local table found neither
-  `0x1572` nor `LQ138P1JX61`. `git ls-files` and a Qualcomm DTS search
-  also confirmed that this checkout lacks the Surface Laptop 8 board
-  DTS. A matching device description is a runtime requirement for the
-  laptop. [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Driver’s
-  generic binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/display/panel/panel-edp.yaml:87)
-- **6.2 Record:** `git apply --check --verbose` accepted the upstream
-  diff at a five-line offset. I applied it to a temporary copy of the
-  v7.3.6 source and compiled `panel-edp.o` against the checkout’s
-  headers. An x86-64 compile with OF enabled for the object retained
-  `edp_panels`, `delay_200_500_e200`, and the new panel name, verified
-  with `nm` and `strings`. This was a compile check. I did not boot the
-  patched stable kernel on the laptop.
-- **6.3 Record:** The local table and path-limited history showed no
-  equivalent entry or alternate fix. The nearby Surface Pro entry has a
-  different product ID, `0x15a7`, and cannot match the submitted EDID.
-  [Local Sharp table](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:2192)
+| Step | Record: |
+|---|---|
+| 6.1 Target and preimage | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The Makefile independently reported `7.3.6`. The local
+guide still contains the old sentence at line 180.
+[Makefile](/home/sasha/linux-cve/Makefile:2) · [Affected
+paragraph](/home/sasha/linux-
+cve/Documentation/filesystems/squashfs.rst:180) |
+| 6.2 Application | The local document and the candidate’s parent have
+the same blob, `45653b3228f9`. `git apply --check --verbose` succeeded
+against the checkout. No adjustment is needed. |
+| 6.3 Equivalent fixes | Local file history, a path-limited subject
+search, and direct inspection of the paragraph found no equivalent
+correction. A scoped worktree status check was clean. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL** for this change. The subsystem is DRM’s
-  generic eDP panel driver, and the changed behavior is scoped to one
-  manufacturer/product ID. `CONFIG_DRM_PANEL_EDP` depends on OF,
-  backlight support, and power management. [Kconfig](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/Kconfig:1248)
-- **7.2 Record:** The last 20 local commits under
-  `drivers/gpu/drm/panel` show active maintenance, including device IDs,
-  timing adjustments, dependency corrections, and probe fixes. The exact
-  file’s recent history includes the comparable Sharp addition
-  `6ed8d820cea9`.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, filesystem-specific. The affected
+artifact is the Squashfs on-disk design guide. The local Kconfig
+describes Squashfs as a compressed, read-only filesystem.
+[Kconfig](/home/sasha/linux-cve/fs/squashfs/Kconfig:1) |
+| 7.2 Activity | The last 20 commits under `fs/squashfs/` include
+metadata-offset validation (`fdb24a820a58`, `e300eb500292`) and cache
+wakeup changes (`f6f47a9ca82b`). The subsystem is maintained, while the
+particular documentation sentence dates to its original addition. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems using this panel ID
-  through the generic eDP driver. The author verified the panel’s
-  identity on the 13.8-inch Surface. I could not verify how many v7.3.6
-  installations supply the required board description. [Hardware
-  identification](https://patch.msgid.link/20261006-mahua-surface-
-  laptop-v1-4-406fc042162a@oss.qualcomm.com)
-- **8.2 Record:** A successful EDID read on the matching hardware
-  reaches the warning on each generic probe. The delay difference
-  matters on sufficiently quick power cycles. I found no timing race or
-  unrestricted userspace operation that selects the ID. [Probe
-  condition](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-
-  edp.c:810) · [Power-cycle wait](/home/sasha/linux-
-  cve/drivers/gpu/drm/panel/panel-edp.c:462)
-- **8.3 Record:** **MEDIUM** for affected hardware. The verified
-  consequences are a kernel warning and a longer enforced power-off
-  interval. The submission and review provide no evidence of a crash,
-  corruption, or security failure caused by the missing entry.
-- **8.4 Record:** **Modest benefit, low regression risk.** The warning
-  disappears and short power cycles can complete sooner for a verified
-  ID. The material uncertainty is whether every unit tolerates the
-  inferred power-off and HPD limits. The same-vendor precedent and the
-  author’s successful desktop bring-up support the choice. [Existing
-  profile](/home/sasha/linux-cve/drivers/gpu/drm/panel/panel-edp.c:1840)
-  · [Bring-up report](https://lore.kernel.org/all/20261006-mahua-
-  surface-laptop-v1-0-406fc042162a@oss.qualcomm.com/)
+| Step | Record: |
+|---|---|
+| 8.1 Population | Readers using the v7.3.6 guide to interpret Squashfs
+images, particularly the root and export-table references. |
+| 8.2 Trigger | Consulting section 3.2 for the serialized reference
+width exposes the discrepancy. Privilege, timing, and kernel runtime
+configuration are immaterial to this documentation issue. |
+| 8.3 Severity | **LOW.** The verified failure is an inaccurate format
+description. The reviewed material establishes no crash, corruption,
+security effect, or reported application failure. |
+| 8.4 Trade-off | The benefit is modest and concrete: the guide gives
+the right storage width and offset layout. The patch changes only prose.
+Its main limitation is that a reader still needs the implementation
+detail about the narrower block address supported by this kernel. |
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis and stable rules
 
-- **9.1 Record:** Evidence for backporting is the checked EDID, the
-  reproducible-by-inspection lookup miss and warning, the existing
-  timing profile, hardware bring-up, driver review, clean application,
-  and successful object build. The case is limited by the missing in-
-  tree board DTS, absence of a datasheet, and lack of a dedicated rapid-
-  cycle test. Measured latency and field prevalence remain unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows. The
-  local stable rules explicitly allow a device-ID addition as an
-  independent qualification. [Stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+**9.1 Record:** The 64-bit on-disk fields, the format description, the
+sample image, and the clean application support backporting. The
+narrower local decoder and the absence of a reported operational failure
+limit the claim to documentation accuracy. The number of readers
+affected and any independent testing by the submitter are unverified and
+carry no weight in the decision.
+
+**9.2 Record:** I checked the six requested criteria against the diff,
+the tests above, and the local stable rules. The local rules exclude
+trivial edits without user benefit. Correcting the size of a serialized
+field has a specific benefit for a format reader. [Stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | EDID verifies the row, the
-author reports desktop operation with the series, and the patched object
-compiles. Timing stress coverage remains unverified. |
-| Fixes a real user-facing issue | PASS | A recognized physical panel
-otherwise takes the warning and conservative-delay path. |
-| Important failure under the crash/security/corruption/deadlock
-criterion | FAIL | The verified impact is a warning and conditional
-latency. |
-| Small and contained | PASS | One initializer, one file, zero
-deletions. |
-| No new feature or API | PASS | Uses the existing ID table, matching
-code, and delay profile. |
-| Applies to this tree | PASS | The upstream hunk applies cleanly to
-v7.3.6 and the patched driver object compiles. |
+| Obviously correct and tested | **PASS** | On-disk types, writer
+packing, compile-time checks, sample-image decoding, and ReST parsing
+support the format correction. |
+| Fixes a real user-facing bug | **PASS** | Section 3.2 gives the wrong
+storage width for references that occupy eight bytes. |
+| Fixes a serious runtime issue | **FAIL** | Documentation severity is
+low. |
+| Small and contained | **PASS** | One paragraph, +3/−3, one file. |
+| No new feature or API | **PASS** | The complete diff is prose. |
+| Applies to this tree | **PASS** | Identical preimage and successful
+`git apply --check`. |
 
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**.
-- **9.4 Record:** The verified hardware ID, concrete probe behavior, and
-  standalone one-line change justify backporting to this checkout. The
-  recommendation covers the panel entry alone.
+**9.3 Record:** The requested **documentation-fix exception** applies.
+The change corrects a format fact that readers can verify against an
+image.
+
+**9.4 Record:** Backport the candidate as submitted to **v7.3.6**.
 
 **YES**
 
- drivers/gpu/drm/panel/panel-edp.c | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/filesystems/squashfs.rst | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-index 5d7d696b7725b..3d002d75ad73f 100644
---- a/drivers/gpu/drm/panel/panel-edp.c
-+++ b/drivers/gpu/drm/panel/panel-edp.c
-@@ -2198,6 +2198,7 @@ static const struct edp_panel_entry edp_panels[] = {
- 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1523, &delay_80_500_e50, "LQ140M1JW46"),
- 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x153a, &delay_200_500_e50, "LQ140T1JH01"),
- 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x154c, &delay_200_500_p2e100, "LQ116M1JW10"),
-+	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1572, &delay_200_500_e200, "LQ138P1JX61"),
- 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x158f, &delay_200_500_p2e100, "LQ134Z1"),
- 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x1593, &delay_200_500_p2e100, "LQ134N1"),
- 	EDP_PANEL_ENTRY('S', 'H', 'P', 0x15a7, &delay_200_500_e200, "LQ120P1JX51"),
+diff --git a/Documentation/filesystems/squashfs.rst b/Documentation/filesystems/squashfs.rst
+index 45653b3228f97..d6397961d16ba 100644
+--- a/Documentation/filesystems/squashfs.rst
++++ b/Documentation/filesystems/squashfs.rst
+@@ -177,9 +177,9 @@ or if the compressed block was larger than the uncompressed block.
+ 
+ Inodes are packed into the metadata blocks, and are not aligned to block
+ boundaries, therefore inodes overlap compressed blocks.  Inodes are identified
+-by a 48-bit number which encodes the location of the compressed metadata block
+-containing the inode, and the byte offset into that block where the inode is
+-placed (<block, offset>).
++by a 64-bit number: the upper 48 bits encode the location of the compressed
++metadata block containing the inode, and the lower 16 bits give the byte offset
++into that block where the inode is placed (<block, offset>).
+ 
+ To maximise compression there are different inodes for each file type
+ (regular file, directory, device, etc.), the inode contents and length
 -- 
 2.53.0
 
