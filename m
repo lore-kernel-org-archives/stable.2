@@ -1,63 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873325;
-	b=mC+TEJ3EBbfjMWcCOlntL7DzL25R9yEk+Eykb4npc8bgKF+1a1WPB+XVQ2w2sAkpQY9k
-	 fIyP7H2rcd52it2WgPkNd/p7ZlkaMmAxpDsoehgPxYrIj/vjxYK84kv0oRpI8LYzrXHZq
-	 fMFzfSmftJkV//E0luQDvfWsPr+40S9aexzOg6mVC6l26oHUcGW7JV8AauZuKR3TgTmzM
-	 L0ZfbY7jcHjecZB2fXCpkgHnyXBh3xbfL+HKN7U4kS8zjvBxiXzUVlJ5H7tNmZuctOjkM
-	 fVtXKnrQ7CTrNcGof7IFszATfERUetbR5XbiP1zEBrj1y6UsMDDh/y+3Q4kJQmkk5Eg==
+	t=1797873331;
+	b=ql+gsXWgz9gS8wsenVH+2sWz04F/EP2yp8KFQghd28Mwa2DqUuxjAyDr2vokD42NIhUQ
+	 Ly5TRjjjVW3lxgRIVg+DBr4qVXpMLyGoXfCpED4kNzwMn9oqCjbCD1Pa551Owc1EeyBd9
+	 rOD0XMK99vYcQ3feOaPH7QplEbFBCp69q4aLQPK29vhsBOpcMJk75W9WZJNaFs22aqpwz
+	 C5vgITmBB0eQgPs/1KfrDXB9Acs78+3IrLEGs6AxtPKXsKBUC15gX/gCyMyDYae+hIACk
+	 uKkSMxfGidvMEPCraHSNfIBbY7Pj1lRhdtrI7YMdN7OFeDcNVmhSPB5ODYPRvX41kpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873331;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=+dnY5ptXOAN1ErK+ab9Tbwo6JxuduioTn36meHKBJmg=;
-	b=opXtxt9ioGOO+Li8Qr8kA+CfolwZj4BVyD+kgMhlwzjFYd40jcZqug0rsJZOr3U11vVD
-	 2KSxUJ4FNF3IWpFBc6WNhgTk91UQ9iX7h2po4FQwy0z9iAfw84Lff9wi+O7RTSaprPTrp
-	 w3+baKaDvqEh3xJ8m8TZzW+DS1E/LYPwF7vFOczZ1B2NX5PW5Sst9nG6+9sg9lNjdb6ew
-	 u/C2h6JjgEu+ysIiVffZ733Afh2fDWO7jEzUOJI6QQr9tRyN697NqeOrrdaFupNDiBbqh
-	 7KiKza6jXlHjliauFv0oKO4Op3hN+cTcXCz0Rni/zcJfRmxfy6NF30EYQQvLW880eYw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=Y3yqyT6/tCxnhbTX838CSONUiGzMz8IC2ZX9aCVb1aI=;
+	b=4wZVCeRwMdaKKxmZMhAOSdPguZjc9mcJUvzrJyunnmmUh9Kv51lk4qrQVoEHbJck9X63
+	 nmOB1lbSt3jO7k2vgQezLig7rXh0vhu5tf1ODQG4m0rjhzxsfR4+JN5FgRZzOEBz+pnLz
+	 F2F9pZhBElHfhoL2lFQJ5KqBMxi7jXEJKildI88ABd8qGjeqCRg6F2gX2F8ZBl7I4zU/R
+	 FEAKM6SuwqP6KGFLBrt4YjQwJOTAgt5jIAe/PwL3PbkV4h6CZ4Uhg7UeDJ9bbHAB9VIMK
+	 ruPfNA+615UfjTTv5vt+NOhgMKBQngu0jHc7ilAc8TBuvoX9PSglwibb4fvmoelSc8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iArChuK0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOcwSR2W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1233606EB33;
-	Mon, 21 Dec 2026 17:15:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92330606F661;
+	Mon, 21 Dec 2026 17:15:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iArChuK0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520A91F000DE;
-	Mon, 21 Dec 2026 17:15:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KOcwSR2W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8471C1F000D9;
+	Mon, 21 Dec 2026 17:15:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873324;
-	bh=+dnY5ptXOAN1ErK+ab9Tbwo6JxuduioTn36meHKBJmg=;
+	s=k20260515; t=1797873331;
+	bh=Y3yqyT6/tCxnhbTX838CSONUiGzMz8IC2ZX9aCVb1aI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iArChuK0TRw2m3r1FeXSttrjJk4wMaIIGzphEfYKNxAR/4k9Oqp8Taz/+v6EqHG0O
-	 OLA7NWamrZBxJFYxVok0HHPBFFiQbEA74/sutfMEmpUGDTZoBDiyfqN6jKVTcMTJRb
-	 jhQGiwJC1xD9NaE5YlT+f5uVlBnLehGq0JU3cJLQfZUBdnuZzF6FIKgU7wg3E0AYfK
-	 fmqZENG76tUkcWboa93HJOVCDQS714eZ7h1CQ1kZ4Je1N0IVwRAOq2SmU0z8mQWHaS
-	 QSG7HQG2+1da9ob4XoYnfRWk7zblshFCGIKkHrEi/9Cu4U0KnRlr5l6sUmRfbrNeut
-	 NH1k8cbJIOcIg==
+	b=KOcwSR2WS00Bk4aS3JDap3jboTCCaKQuLWGp7zGMJRZb8AnGOcbkfjzsCRkzlUHbx
+	 3ANTwOiaqCpbhK1vPyhP/26HiRrA51m3VXCrNi/soOfe3mtZwvs11hoh5W1byNKvu/
+	 K3pBlQuy3LWpAbGpei7BS/BQqX8F4CK92u2pB79W4gHETHeb8vkcRly3oF9kt2n9jR
+	 gXarMxcAqoXCKkWqy+OMsegFy4tn9vl55Q3pptvC7jS842IiJhrM0LNnqDjM8gpl4t
+	 d47qsgvEPf8/HrrGMJjXgMD0QF6UbIxJ+i5QmhDq9n7H+6vJDWczpHlsQlucBBEsew
+	 mPSDCcYTlbuWQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Ata=20=C4=B0lhan=20K=C3=B6kt=C3=BCrk?= <atailhan2006@gmail.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Dillon Varone <Dillon.Varone@amd.com>,
+	Austin Zheng <austin.zheng@amd.com>,
+	Ivan Lipski <ivan.lipski@amd.com>,
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	tony0620emma@gmail.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	harry.wentland@amd.com,
+	sunpeng.li@amd.com,
+	Rodrigo.Siqueira@amd.com,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw88: disable ASPM for Lenovo IdeaPad S340-14IWL
-Date: Mon, 21 Dec 2026 11:49:44 -0500
-Message-ID: <20261221171316.1184659-69-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix mismatch number of OPP/DPP accounting
+Date: Mon, 21 Dec 2026 11:49:48 -0500
+Message-ID: <20261221171316.1184659-73-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,366 +74,558 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ata İlhan Köktürk <atailhan2006@gmail.com>
+From: Dillon Varone <Dillon.Varone@amd.com>
 
-[ Upstream commit 53eebd2b7f3e19bf5e94714023d326ab7b8b9c43 ]
+[ Upstream commit 875d9edba63daaff064d8f9d9c3dbbed077b56ff ]
 
-The Lenovo IdeaPad S340-14IWL (DMI product name "81N4") experiences
-severe connectivity issues with the Realtek 8822BE rtw88 PCIe
-wireless card when ASPM is enabled. Reported symptoms include
-frequent disconnections, cannot resume after sleep, kernel panics,
-and the driver failing to load time to time.
+[WHY&HOW]
+For cases where number of OPP/DPP mismatch, like 4 planes, 1 stream on
+a 3 OPP ASIC, mode support would previously fail citing lack of OPP's.
+This is incorrect, as the configuration only needs 1 OPP but 4 DPP's.
 
-The issue can be worked around by either adding pci=noaspm to the
-kernel command line or by reloading the driver with disable_aspm=1
-via modprobe. Add a DMI quirk to disable ASPM automatically for
-this device.
-
-Signed-off-by: Ata İlhan Köktürk <atailhan2006@gmail.com>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com
+Reviewed-by: Austin Zheng <austin.zheng@amd.com>
+Signed-off-by: Dillon Varone <Dillon.Varone@amd.com>
+Signed-off-by: Ivan Lipski <ivan.lipski@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This is a DMI quirk for the Lenovo IdeaPad S340-14IWL. It belongs in
-this tree: v7.3.6 already has the rtw88 ASPM quirk table, the Lenovo
-entry is absent, and the patch applies cleanly onto that table.
+The local tree is Linux 7.3.6. This commit should be backported. It
+fixes a real modeset failure on DCN42B, which this tree already
+supports: four planes on one stream are rejected even though that ASIC
+has four DPPs and only needs one OPP.
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+## Phase 1: Commit message forensics
 
-**Step 1.1: Subject**
-Record: [wifi: rtw88] [disable] [PCIe ASPM on Lenovo IdeaPad S340-14IWL
-(DMI product "81N4")]. The verb "disable" is a hardware workaround, not
-a feature.
+Record: [drm/amd/display] [Fix] Correct OPP versus DPP accounting in DML
+mode support so a configuration that needs more DPPs than OPPs is not
+rejected.
 
-**Step 1.2: Tags**
-Record: No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Cc:
-stable. Acked-by: Ping-Ke Shih <pkshih@realtek.com> (rtw88 maintainer).
-Signed-off-by: Ata İlhan Köktürk (author) and Ping-Ke Shih (committer).
-Link:
-https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com.
-Commit object in this repo: `53eebd2b7f3e19bf5e94714023d326ab7b8b9c43`
-(author 2026-08-23, committed 2026-09-02 to rtw-next). Absence of a
-Fixes: or Cc: stable tag is expected for this review.
+Tags present:
+- Reviewed-by: Austin Zheng
+- Signed-off-by: Dillon Varone (author), Ivan Lipski, Alex Deucher
+  (amdgpu maintainer)
+- Tested-by: Dan Wheeler (AMD display validation)
+- No Fixes:, Reported-by:, Cc: stable, or Link: tag. Absence of those
+  tags is expected for this review.
 
-**Step 1.3: Body**
-Record: On the IdeaPad S340-14IWL with a Realtek 8822BE, ASPM causes
-frequent disconnects, failure to resume after sleep, kernel panics, and
-intermittent driver load failure. The author states that `pci=noaspm` or
-`modprobe ... disable_aspm=1` avoids it. The patch adds a DMI quirk so
-the driver sets that flag itself. No stack trace, kernel version list,
-or separate bugzilla link is in the message.
+The body describes a concrete failure: 4 planes and 1 stream on a 3-OPP
+ASIC fail mode support for lack of OPPs. The configuration only needs 1
+OPP and 4 DPPs. No stack trace and no version range. This is a direct
+bug fix, not cleanup language.
 
-**Step 1.4: Hidden bug fix?**
-Record: This is an explicit hardware quirk, not a cleanup disguised as a
-fix. It matches the existing `rtw_pci_quirks[]` pattern.
+## Phase 2: Diff analysis
 
-## PHASE 2: DIFF ANALYSIS
+Files:
+- `dcn42b_soc_bb.h` — designated-initializer reorder, and upstream adds
+  `urgent_out_of_order_return_per_channel_pixel_only_bytes = 4096`
+- `dml2_core_dcn4_calcs.c` — drop the OPP half of the ODM pipe check;
+  count OPPs per stream instead of per plane
+- `dml2_core_dcn5_funcs_initialize.c` — `max_num_opp` from `otg_count`
+  rather than `pipe_count`
+- `dml2_core_dcn5_funcs_mode_support.c` — set `NoOfOPP` from ODM mode
+  and enforce the OPP limit
+- `dml2_core_dcn6_funcs_initialize.c` — same `max_num_opp = otg_count`,
+  plus a base value of 4
+- `dml2_core_dcn6_funcs_mode_support.c` — same per-stream OPP accounting
+  as DCN5
 
-**Step 2.1: Inventory**
-Record: One file, `drivers/net/wireless/realtek/rtw88/pci.c`, +9/−0. One
-new entry in `rtw_pci_quirks[]`. No function bodies change. Scope:
-single-file table addition.
+Scope: one logic correction copied across the DCN4, DCN5, and DCN6 mode-
+support paths. The diff is larger than 100 lines with context because of
+signature plumbing and a large header hunk.
 
-**Step 2.2: Code flow**
-Record: Before, probe runs `dmi_check_system(rtw_pci_quirks)` and only
-the HP P3S95EA#ACB and ASUS FA506II entries can set
-`rtw_pci_disable_aspm`. After, a LENOVO / product-name `81N4` match
-calls the same callback with only `BIT(QUIRK_DIS_CAP_PCI_ASPM)`, so
-`rtw_pci_disable_caps()` sets `rtw_pci_disable_aspm = true` before
-`rtw_core_init()` and before `rtw_pci_phy_cfg()` → `rtw_pci_link_cfg()`.
-`rtw_pci_clkreq_set()` and `rtw_pci_aspm_set()` then return without
-programming CLKREQ or L1. This is the probe path, and it also covers
-later link power-save calls.
+Before, DCN4 sums `NoOfOPP[k]` over every plane, and `NoOfOPP` is 1 even
+when several planes share a stream. After, OPP count for a stream is the
+max `NoOfOPP` among planes on that stream, then those per-stream values
+are summed. DPP count stays a sum over planes. `ValidateODMMode` stops
+comparing `NumberOfDPPRequired` against the OPP budget. During the per-
+plane loop `TotalNumberOfActiveOPP` is never incremented (it stays 0),
+so that clause was only `NumberOfDPPRequired > MaxNumOPP` for the
+current surface. The final check still rejects ODM 4:1 on a 3-OPP part
+because `NoOfOPP` is set from the same ODM mode.
 
-**Step 2.3: Bug mechanism**
-Record: [Hardware workaround] The driver enables PCIe ASPM when the
-link-control register says the host supports it. On this laptop that
-link behavior drops the device, breaks resume, and panics. The quirk
-uses the module-parameter path added for this class of failure
-(`rtw_pci_disable_aspm`). It does not set `QUIRK_DIS_CAP_LPS_DEEP`. The
-author and the maintainer treated ASPM disable alone as the working
-workaround.
+Category: logic/correctness. `NoOfOPP` is 1 per plane unless ODM combine
+sets it to 2, 3, or 4, and MPC combine raises DPP count without raising
+OPP count. Summing OPPs per plane over-counts whenever more than one
+plane feeds a stream.
 
-**Step 2.4: Fix quality**
-Record: The entry uses the existing callback, enum bit, and DMI helpers.
-It is nine lines and device-specific. Regression risk is limited to
-Lenovo systems whose DMI product string contains `81N4` (`DMI_MATCH` is
-a substring match in `dmi_matches()`). Other machines keep the current
-ASPM behavior. No new lock, API, or data structure.
+Quality: the model matches the hardware (OPPs belong to the stream/OTG,
+DPPs belong to planes). It allows configs the old check rejected. A
+single surface that needs more OPPs than the ASIC has is still rejected
+later. Regression risk is low on DCN4. The header reorder does not
+change values under designated initializers. This tree already sets
+`urgent_out_of_order_return_per_channel_pixel_only_bytes` to 4096, so
+that hunk is not a behavior fix here.
 
-## PHASE 3: GIT HISTORY
+## Phase 3: Git history
 
-**Step 3.1: Blame**
-Record: `rtw_pci_disable_caps()` and `rtw_pci_quirks[]` came from
-`b2bf9d61e14af` (Ping-Ke Shih, 2026-03-16), which is in this tree. The
-flag itself came from `68aa716b7dd36` (2020-06-05, "disable aspm for
-platform inter-op with module parameter"), also in this tree, citing
-bugzilla 206411. `rtw_pci_probe()` has called
-`dmi_check_system(rtw_pci_quirks)` since `b2bf9d61e14af`. The 8822BE PCI
-driver (`rtw8822be.c`, PCI ID `10ec:b822`) calls `rtw_pci_probe`.
+The bad sum was added by `610cf76e9453b7` ("drm/amd/display: Add opp
+count validation to dml2.1", Dmytro Laktyushkin, 2025-10-28). `git
+merge-base --is-ancestor` confirms it is in HEAD. DCN4 already sets
+`max_num_opp = ip_caps->otg_count` (`2c5f15ee2c7605`, also in HEAD).
+DCN42B resource and bounding box are in HEAD (`a3d3758b2ee1`,
+`eb778d928b7b6`, 2026-06-03).
 
-**Step 3.2: Fixes: tag**
-Record: No Fixes: tag. The underlying ASPM interop problem is the 2020
-module parameter and the 2021/2026 DMI quirk mechanism, not a single
-recent regression. Those prerequisites are in v7.3.6.
+No Fixes: tag. There is no intermediate fix of this accounting in this
+tree: `git log --grep` on `drivers/gpu/drm/amd/display` does not contain
+this subject, and the current DCN4 code still sums `NoOfOPP` per plane.
 
-**Step 3.3: File history**
-Record: Recent quirk commits on this file in HEAD: HP (`b2bf9d61e14af`)
-and ASUS FA506II (`b0034a2e41560`, 2026-07-18). The Lenovo commit's
-parents, Dell Vostro `ab468ac0156f0` and ASUS FA506IH `c5a8c4936dc5d`,
-are not ancestors of HEAD. They only add other table rows. This patch
-does not depend on them. Standalone.
+Dillon Varone is a regular DML contributor in this tree (fill-latency
+fix, DWB validation, and others). The change is standalone. It was patch
+70/82 of the 17 Aug 2026 DC weekly bundle, not patch N of a dependent
+series. `dml_core_mode_support` already declares `unsigned int k, m, n`,
+so the new loop compiles. `num_planes`, `num_streams`, `NoOfOPP`, and
+`TotalNumberOfActiveOPP` already exist.
 
-**Step 3.4: Author**
-Record: Ata İlhan Köktürk has no other rtw88 commits in this tree. Ping-
-Ke Shih, the Realtek maintainer, acked and committed it. Same maintainer
-has been landing the sibling ASPM quirks.
+## Phase 4: Mailing list
 
-**Step 3.5: Dependencies**
-Record: Needs `rtw_pci_disable_caps`, `QUIRK_DIS_CAP_PCI_ASPM`, and
-`rtw_pci_disable_aspm`. All three are in this tree. `git apply --check`
-of `53eebd2b7f3e` succeeded at line 1789 (offset −20) and inserted the
-entry after the FA506II row and before the `{}` sentinel. `git merge-
-base --is-ancestor 53eebd2b7f3e HEAD` is false, so the fix is not
-already present.
+No commit SHA in this checkout, so `b4 dig` was not run. The submission
+is the 18 Aug 2026 amd-gfx mail, later pulled for drm-next-7.4 and
+present in linux-yocto-dev history dated 2026-08-25. Later history of
+`dml2_core_dcn4_calcs.c` through 2026-10-27 does not revert it. Review
+tags match the commit message. No NAK and no stable nomination were
+visible in the fetched thread text.
 
-## PHASE 4: MAILING LIST
+## Phase 5: Call chain
 
-**Step 4.1: Discussion**
-Record: b4 dig matched `53eebd2b7f3e` to
-https://patch.msgid.link/20260823094640.22585-1-atailhan2006@gmail.com.
-Series: v1 (2026-08-20) and v2 (2026-08-23). v2 is what was committed.
-v1 review: Ping-Ke Shih asked to drop redundant parentheses around
-`BIT(...)`; Bitterblue Smith asked which chip it was. v2 dropped the
-parentheses, named the 8822BE, and spelled out `disable_aspm=1` plus the
-resume failure. Maintainer Acked-by on 2026-08-24 and applied it to rtw-
-next on 2026-09-02 (`53eebd2b7f3e`). No NAKs. No reviewer asked for Cc:
-stable.
+Functions touched: `ValidateODMMode`, `CalculateODMMode`,
+`dml_core_mode_support`, `patch_ip_params_with_ip_caps` (DCN5 and DCN6),
+`dcn5_ms_calculate_num_of_dpp_required`,
+`dcn5_ms_check_total_available_pipes_support`,
+`dcn6_ms_calculate_num_of_dpp_required`,
+`dcn6_ms_check_total_available_pipes_support`.
 
-**Step 4.2: Recipients**
-Record: To: pkshih@realtek.com. Cc: linux-wireless, linux-kernel. The
-subsystem maintainer reviewed and applied it.
+`dml2_project_dcn42` (DCN 4.2 and 4.2B) uses `core_dcn4_mode_support`,
+which calls `dml_core_mode_support`. `TotalAvailablePipesSupport` is
+required for `ModeSupport` (`dml2_core_dcn4_calcs.c` around line 9695).
+A false result fails the mode. That path is the atomic modeset check for
+those GPUs. Cursor is a field on the plane, not an extra DML plane, so
+the trigger is real overlay/MPO planes, not the cursor.
 
-**Step 4.3: Bug report**
-Record: The report is the author's own message. There is no separate
-Reported-by, syzbot report, or bugzilla link in this thread. The symptom
-class matches earlier rtw88 ASPM quirks already in this file (hard
-lockups, device loss, failed resume).
+## Phase 6: This tree
 
-**Step 4.4: Series**
-Record: Single patch, not part of a multi-patch fix series. v2 is the
-applied revision.
+`git describe HEAD` is v7.3.6 (`VERSION = 7`, `PATCHLEVEL = 3`,
+`SUBLEVEL = 6`). The buggy DCN4 sum is present. DCN42B caps in this tree
+are `pipe_count = 4`, `otg_count = 3`, and `res_cap_dcn42b` is `num_dpp
+= 4`, `num_opp = 3`. `dcn42b_get_ip_caps` copies those caps, and DCN4
+init sets `max_num_opp = otg_count`, so the limit is 3. Four planes at
+`NoOfOPP = 1` sum to 4 and fail. The driver still advertises `max_planes
+= pipe_count` (4).
 
-**Step 4.5: Stable list**
-Record: A direct lore.kernel.org/stable search returned HTTP 403, so a
-stable-list thread was not retrieved. b4's lore match for this patch-id
-only returned the linux-wireless thread above. No stable nomination
-showed up there.
+DCN42 and DCN401 have equal DPP and OPP counts, so the OPP sum cannot
+fail unless the DPP sum also fails (`NoOfOPP[k] <= NoOfDPP[k]`). The
+user-visible extra failure is DCN42B. DCN 6.0 is mapped to the DCN6
+mode-support path, but `dcn6_test_initialize_ip_caps` zeroes the caps,
+so `max_num_dpp` is already taken from `pipe_count == 0` before this
+patch. The new OPP check does not newly break a working DCN6 path. No
+DCE version in `dml21_dcn_revision_to_dml2_project_id` selects DCN5.
 
-## PHASE 5: CODE SEMANTIC ANALYSIS
+The C hunks match this tree. The `dcn42b_soc_bb.h` hunk does not: this
+file already initializes `pixel_only_bytes` to 4096, and the rest is
+field order. Drop that hunk. No other fix for this accounting is in the
+tree.
 
-**Step 5.1: Functions**
-Record: No function added or edited. The new data is consumed by
-`rtw_pci_disable_caps()` from `dmi_check_system()` inside
-`rtw_pci_probe()`.
+## Phase 7: Subsystem
 
-**Step 5.2: Callers**
-Record: `rtw8822be.c` sets `.probe = rtw_pci_probe`.
-`rtw_pci_disable_aspm` is read in `rtw_pci_clkreq_set()` and
-`rtw_pci_aspm_set()`. `rtw_pci_aspm_set()` is called from
-`rtw_pci_link_ps()`, which is `rtw_pci_ops.link_ps`. `rtw_hci_link_ps()`
-in `hci.h` calls that op. Callers of the power-save path:
-`rtw_enter_ips()` / `rtw_leave_ips()` from mac80211 idle transitions
-(`rtw_ops_config`) and `rtw_ips_work()`; `rtw_enter_lps()` from the
-watchdog in `main.c` when PS is enabled and traffic is idle;
-`rtw_leave_lps()` from the watchdog, mac80211, firmware, and coexistence
-paths. Also from NAPI poll when `rx_no_aspm` is set (8821CE-only, not
-this chip).
+AMD display DML, inside drm/amd. Important for users of that GPU, not
+core kernel. The DML files are actively changing on this branch.
 
-**Step 5.3: Callees**
-Record: The quirk callback only writes two static bools. With the ASPM
-bit set, `rtw_pci_aspm_set()` and `rtw_pci_clkreq_set()` skip DBI reads
-and writes of `RTK_PCIE_LINK_CFG`.
+## Phase 8: Impact and risk
 
-**Step 5.4: Reachability**
-Record: Reachable on every probe of an rtw88 PCI device, and on ordinary
-Wi-Fi idle/powersave and suspend/resume. On this laptop the bad path is
-the default ASPM-on configuration. An unprivileged user hits it by using
-the laptop, not by a special syscall.
+Affected users: DCN42B (`AMDGPU_FAMILY_GC_11_5_0` with
+`ASICREV_IS_DCN4A_SOC_VAR_B`), which this tree already probes. Trigger:
+a modeset whose plane count on one stream makes the per-plane OPP sum
+exceed 3 while the DPP sum still fits. The stated case is 4 planes, 1
+stream. Same failure for two planes in ODM 2:1 (4 DPPs, OPP sum 4, real
+OPP need 2). Reachable by a user who can modeset. Not an unprivileged
+security bug.
 
-**Step 5.5: Similar patterns**
-Record: The same table already disables ASPM for an HP notebook and the
-ASUS TUF FA506II. This entry is the same shape, with only the ASPM bit.
+Failure: `ModeSupport` is false, so the atomic commit is rejected. The
+4th plane the driver advertises cannot be used on one display. Severity
+is HIGH for that hardware (broken advertised capability), not a panic or
+corruption.
 
-## PHASE 6: THIS TREE
+Benefit is high for DCN42B. Risk is low: the accounting matches OPP-per-
+stream, the stricter single-surface ODM limit remains, and the header
+change should not be applied here.
 
-**Step 6.1: Buggy code present?**
-Record: `git describe HEAD` is `v7.3.6` (Makefile `VERSION=7
-PATCHLEVEL=3 SUBLEVEL=6`). `rtw_pci_quirks[]`, `QUIRK_DIS_CAP_PCI_ASPM`,
-and the `disable_aspm` flag are present. There is no `81N4` or IdeaPad
-S340 entry. The 8822BE driver is present. The bug exists here because
-ASPM is still enabled on this machine.
+## Phase 9: Synthesis
 
-**Step 6.2: Backport difficulty**
-Record: Clean apply. `git apply --check` of the commit succeeded with a
-−20 line offset. A copy of `pci.c` with the patch applied places the new
-entry immediately before the sentinel, after the FA506II quirk. The
-missing Dell and FA506IH rows are not required.
+For: real modeset failure on hardware this tree supports; fix matches
+the hardware; tested and reviewed; buggy commit and DCN42B support are
+both in 7.3.6; C changes apply to the current functions.
 
-**Step 6.3: Already fixed here?**
-Record: `git log --grep='IdeaPad S340' --
-drivers/net/wireless/realtek/rtw88/` is empty. `53eebd2b7f3e` is not an
-ancestor of HEAD.
+Against: diff is over the 100-line-with-context guideline because the
+same change is repeated for DCN5 and DCN6 and the header hunk is bulky;
+header hunk conflicts and is unnecessary here; not a crash, leak, or
+CVE; DCN6 caps in this tree are still the zeroed test initializer.
 
-## PHASE 7: SUBSYSTEM
+Stable checklist:
+1. Obviously correct and tested? PASS. Accounting matches stream OPPs
+   versus plane DPPs, and Dan Wheeler tested it.
+2. Fixes a real bug that affects users? PASS. DCN42B mode support
+   rejects a valid 4-plane, 1-stream config.
+3. Important? PASS as an "oh, that's not good" hardware failure (modeset
+   rejected). Not a crash or security bug.
+4. Small and contained? FAIL on the strict 100-line-with-context count.
+   The logic itself is one contained correction, not a refactor.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS for the C files. The bounding-box hunk
+   should be dropped.
 
-**Step 7.1: Criticality**
-Record: [drivers/net/wireless/realtek/rtw88] [IMPORTANT for users of
-this laptop Wi-Fi; the quirk itself is platform-specific]. A panic in
-the wireless driver takes down the machine, not just the interface.
-
-**Step 7.2: Activity**
-Record: `pci.c` is still receiving quirk and bugfix commits through
-mid-2026 (HP in March, ASUS FA506II in July, both in this tree). The
-quirk mechanism is current, not a stale interface.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1: Who**
-Record: Platform-specific. Lenovo systems whose DMI vendor is `LENOVO`
-and whose product name contains `81N4`, using the in-tree RTL8822BE
-(`10ec:b822`) under `CONFIG_RTW88` PCI. Everyone else is unchanged.
-
-**Step 8.2: Trigger**
-Record: Default behavior whenever that card probes and later enters link
-power save or the machine suspends. Common for an owner of this laptop.
-Not a crafted-userspace security bug.
-
-**Step 8.3: Failure mode**
-Record: Disconnects, driver failing to load, resume failure, and kernel
-panics, as reported by the author and accepted by the maintainer.
-Severity CRITICAL on the affected machines. No independent oops trace
-was attached to the thread; the mechanism matches prior rtw88 ASPM
-quirks that were taken for hard lockups and devices falling off the bus.
-
-**Step 8.4: Risk vs benefit**
-Record: Benefit is high for those laptops (stops panics and failed
-resume without a kernel command line). Risk is very low: nine lines,
-existing callback, DMI-scoped, maintainer-acked, and verified to apply
-in the right place. Power cost is ASPM left off on that one model, which
-is the intended workaround.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1: Evidence**
-For: Real device failure including panics and failed resume; same fix
-pattern as quirks already in v7.3.6; sets the flag the reporter already
-verified via `disable_aspm=1`; nine lines; maintainer Acked-by and
-applied; prerequisites are in this tree; patch applies cleanly; not
-already present.
-Against: Affects one laptop family; no separate bug tracker or panic log
-in the thread; stable-list search could not be fetched (HTTP 403). Those
-do not outweigh a maintainer-acked hardware quirk for a panic.
-Unresolved: No public stack trace beyond the author's description.
-Stable mailing-list history was not readable.
-
-**Step 9.2: Stable rules**
-1. Obviously correct and tested? PASS. It reuses the existing quirk
-   callback. The author tested the equivalent module parameter.
-   Maintainer acked v2.
-2. Fixes a real bug that affects users? PASS. Connectivity loss, failed
-   resume, failed probe, and panics on this laptop.
-3. Important issue? PASS. Kernel panic and suspend/resume failure,
-   severity CRITICAL for affected users.
-4. Small and contained? PASS. +9 lines in one table.
-5. No new features or APIs? PASS. No new ABI; it automates an existing
-   module parameter for one DMI match.
-6. Applies to this tree? PASS. `git apply --check` succeeded; result
-   lands in `rtw_pci_quirks[]`.
-
-**Step 9.3: Exception category**
-Record: Hardware quirk / workaround. This category is accepted in stable
-when the driver already exists, which it does.
-
-**Step 9.4: Decision**
-Backport it to v7.3.6. Owners of the IdeaPad S340-14IWL hit a panic and
-a dead Wi-Fi device with the code that is already in this tree, and the
-fix is a DMI row on the quirk path this tree already uses.
+Not a device-ID, quirk, DT, build, or docs exception. It is a display
+validation bugfix for hardware already enabled in this tree.
 
 Verification:
-- [Phase 1] Commit `53eebd2b7f3e`: subject, body, Acked-by Ping-Ke Shih,
-  Link msgid `20260823094640.22585-1-atailhan2006@gmail.com`. No Fixes,
-  Reported-by, or Cc: stable.
-- [Phase 2] `git show 53eebd2b7f3e`: +9 lines, one `rtw_pci_quirks[]`
-  entry, `driver_data = (void *)BIT(QUIRK_DIS_CAP_PCI_ASPM)`.
-- [Phase 2] Local `pci.c`: `rtw_pci_disable_aspm` is honored in
-  `rtw_pci_clkreq_set()` (line 1325) and `rtw_pci_aspm_set()` (line
-  1366). Probe calls `dmi_check_system()` at line 1822 before
-  `rtw_pci_phy_cfg()`.
-- [Phase 3] `git blame` on the quirk table: infrastructure
-  `b2bf9d61e14af` (2026-03-16), FA506II `b0034a2e41560`. Both `merge-
-  base --is-ancestor` of HEAD: yes. Dell `ab468ac0156f0` and FA506IH
-  `c5a8c4936dc5d`: not ancestors.
-- [Phase 3] `git log -S rtw_pci_disable_aspm -- pci.c` includes
-  `68aa716b7dd36` (2020), ancestor of HEAD.
-- [Phase 3] `git merge-base --is-ancestor 53eebd2b7f3e HEAD` exit 1.
-  `git log --grep='IdeaPad S340' -- rtw88/` empty.
-- [Phase 4] `b4 dig -c 53eebd2b7f3e` found the v2 thread. `b4 dig -a`
-  showed v1 (2026-08-20) and v2 (2026-08-23). `b4 dig -w`: To pkshih, Cc
-  linux-wireless and linux-kernel.
-- [Phase 4] v1 mbox: maintainer asked to drop extra parentheses;
-  Bitterblue Smith asked for the chip name. v2 mbox: both addressed;
-  Acked-by; applied to rtw-next as `53eebd2b7f3e`.
-- [Phase 5] `rtw8822be.c` PCI ID `0xB822`, `.probe = rtw_pci_probe`.
-  `rtw_hci_link_ps()` calls `hci.ops->link_ps`. Power-save callers in
-  `mac80211.c`, `main.c` watchdog/`rtw_ips_work`, `ps.c`.
-- [Phase 5] `dmi_matches()` in `drivers/firmware/dmi_scan.c` uses
-  `strstr` for non-exact `DMI_MATCH`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. Lenovo
-  strings absent from `rtw88/`.
-- [Phase 6] `git apply --check` of the commit: hunk succeeded at 1789.
-  Applied copy shows the new entry between FA506II and `{}`.
-- [Phase 8] Failure mode is taken from the committed message and the
-  maintainer's ack. No separate oops log was in the thread.
-- UNVERIFIED: lore.kernel.org/stable search returned HTTP 403, so a
-  stable-list discussion was not read. No follow-up that changes this
-  DMI match was found via b4 patch-id search.
+- [Phase 1] Parsed subject and tags from the supplied message. No
+  Fixes:, Reported-by:, or Cc: stable.
+- [Phase 2] Compared each hunk with the checked-out functions. DCN4
+  still sums `NoOfOPP` per plane at `dml2_core_dcn4_calcs.c` lines
+  8683–8692 and fails `ModeSupport` when `TotalAvailablePipesSupport` is
+  false (line 9695).
+- [Phase 2] Confirmed `TotalNumberOfActiveOPP` is zeroed before the
+  plane loop and not incremented inside it, so the removed ODM clause is
+  not a running OPP total.
+- [Phase 3] `git blame` on that sum: `610cf76e9453b7`. `git merge-base
+  --is-ancestor 610cf76e9453b7 HEAD` succeeded. Same for
+  `2c5f15ee2c7605` and `eb778d928b7b6`.
+- [Phase 3] `git log --grep='mismatch number of OPP'` and
+  `--grep='OPP/DPP'` under `drivers/gpu/drm/amd/display` returned
+  nothing.
+- [Phase 4] Web search found the 18 Aug 2026 amd-gfx submission and the
+  drm-next-7.4 pull. linux-yocto-dev log (page generated 2026-11-14)
+  shows the commit on 2026-08-25 and no revert of it through 2026-10-27.
+  `b4 dig` not run: commit is not in this checkout.
+- [Phase 5] `dml2_core_factory.c`: `dml2_project_dcn42` uses
+  `core_dcn4_mode_support`. `dml21_translation_helper.c` maps
+  `DCN_VERSION_4_2` and `DCN_VERSION_4_2B` to that project.
+- [Phase 6] `git describe HEAD` is v7.3.6. `res_cap_dcn42b` is 4 DPP / 3
+  OPP. `dml2_dcn42b_max_ip_caps` is `pipe_count = 4`, `otg_count = 3`.
+  Header already has `pixel_only_bytes = 4096`.
+- [Phase 6] DCN6 `dcn6_test_initialize_ip_caps` memsets caps to zero.
+  DCN5 is not selected by any `dce_version` in the translation helper.
+- [Phase 8] `dc->caps.max_planes = pool->base.pipe_count` in
+  `dcn42b_resource.c`, so 4 planes are advertised.
+- UNVERIFIED: exact upstream SHA. UNVERIFIED: whether any commit after
+  2026-11-14 reverted the fix. Neither changes the 7.3.6 decision; the
+  bug is present in this checkout and the fix matches it.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw88/pci.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../dml21/inc/bounding_boxes/dcn42b_soc_bb.h  | 10 +++----
+ .../src/dml2_core/dml2_core_dcn4_calcs.c      | 30 ++++++++++---------
+ .../dml2_core_dcn5_funcs_initialize.c         |  2 +-
+ .../dml2_core_dcn5_funcs_mode_support.c       | 23 ++++++++++++--
+ .../dml2_core_dcn6_funcs_initialize.c         |  2 ++
+ .../dml2_core_dcn6_funcs_mode_support.c       | 24 +++++++++++++--
+ 6 files changed, 67 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index 04d751cef46a3..66d2e5f514447 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -1809,6 +1809,15 @@ static const struct dmi_system_id rtw_pci_quirks[] = {
- 		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
- 					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/dcn42b_soc_bb.h b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/dcn42b_soc_bb.h
+index c21563888beab..46455e59069c4 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/dcn42b_soc_bb.h
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/inc/bounding_boxes/dcn42b_soc_bb.h
+@@ -53,7 +53,6 @@ static const struct dml2_soc_qos_parameters dml_dcn42b_variant_a_soc_qos_params
  	},
-+	{
-+		.callback = rtw_pci_disable_caps,
-+		.ident = "Lenovo IdeaPad S340-14IWL",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "81N4"),
-+		},
-+		.driver_data = (void *)BIT(QUIRK_DIS_CAP_PCI_ASPM),
-+	},
- 	{}
- };
+ 	.qos_params = {
+ 		.dcn32x = {
+-			.loaded_round_trip_latency_fclk_cycles = 106,
+ 			.urgent_latency_us = {
+ 				.base_latency_us = 4,
+ 				.base_latency_pixel_vm_us = 4,
+@@ -61,8 +60,9 @@ static const struct dml2_soc_qos_parameters dml_dcn42b_variant_a_soc_qos_params
+ 				.scaling_factor_fclk_us = 0,
+ 				.scaling_factor_mhz = 0,
+ 			},
+-			.urgent_out_of_order_return_per_channel_pixel_and_vm_bytes = 4096,
++			.loaded_round_trip_latency_fclk_cycles = 106,
+ 			.urgent_out_of_order_return_per_channel_pixel_only_bytes = 4096,
++			.urgent_out_of_order_return_per_channel_pixel_and_vm_bytes = 4096,
+ 			.urgent_out_of_order_return_per_channel_vm_only_bytes = 4096,
+ 		},
+ 	},
+@@ -170,7 +170,6 @@ static const struct dml2_soc_bb dml2_socbb_dcn42b = {
+ 		},
+ 		.qos_params = {
+ 			.dcn32x = {
+-				.loaded_round_trip_latency_fclk_cycles = 106,
+ 				.urgent_latency_us = {
+ 					.base_latency_us = 4,
+ 					.base_latency_pixel_vm_us = 4,
+@@ -178,8 +177,9 @@ static const struct dml2_soc_bb dml2_socbb_dcn42b = {
+ 					.scaling_factor_fclk_us = 0,
+ 					.scaling_factor_mhz = 0,
+ 				},
+-				.urgent_out_of_order_return_per_channel_pixel_and_vm_bytes = 4096,
++				.loaded_round_trip_latency_fclk_cycles = 106,
+ 				.urgent_out_of_order_return_per_channel_pixel_only_bytes = 4096,
++				.urgent_out_of_order_return_per_channel_pixel_and_vm_bytes = 4096,
+ 				.urgent_out_of_order_return_per_channel_vm_only_bytes = 4096,
+ 			},
+ 		},
+@@ -211,8 +211,8 @@ static const struct dml2_soc_bb dml2_socbb_dcn42b = {
+ 	.return_bus_width_bytes = 64,
+ 	.hostvm_min_page_size_kbytes = 4,
+ 	.gpuvm_min_page_size_kbytes = 4,
+-	.gpuvm_max_page_table_levels = 1,
+ 	.hostvm_max_non_cached_page_table_levels = 2,
++	.gpuvm_max_page_table_levels = 1,
+ 	.phy_downspread_percent = 0.38,
+ 	.dcn_downspread_percent = 0.38,
+ 	.dispclk_dppclk_vco_speed_mhz = 3000,
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
+index 0ee385e8ba5f5..25aeb2de9bf1e 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn4_calcs.c
+@@ -4117,9 +4117,7 @@ static bool ValidateODMMode(enum dml2_odm_mode ODMMode,
+ 	bool UseDSC,
+ 	unsigned int NumberOfDSCSlices,
+ 	unsigned int TotalNumberOfActiveDPP,
+-	unsigned int TotalNumberOfActiveOPP,
+ 	unsigned int MaxNumDPP,
+-	unsigned int MaxNumOPP,
+ 	double DISPCLKRequired,
+ 	unsigned int NumberOfDPPRequired,
+ 	unsigned int MaxHActiveForDSC,
+@@ -4135,7 +4133,7 @@ static bool ValidateODMMode(enum dml2_odm_mode ODMMode,
  
+ 	if (DISPCLKRequired > MaxDispclk)
+ 		return false;
+-	if ((TotalNumberOfActiveDPP + NumberOfDPPRequired) > MaxNumDPP || (TotalNumberOfActiveOPP + NumberOfDPPRequired) > MaxNumOPP)
++	if ((TotalNumberOfActiveDPP + NumberOfDPPRequired) > MaxNumDPP)
+ 		return false;
+ 	if (are_odm_segments_symmetrical) {
+ 		if (HActive % (NumberOfDPPRequired * pixels_per_clock_cycle))
+@@ -4181,9 +4179,7 @@ static noinline_for_stack void CalculateODMMode(
+ 	double MaxDispclk,
+ 	bool DSCEnable,
+ 	unsigned int TotalNumberOfActiveDPP,
+-	unsigned int TotalNumberOfActiveOPP,
+ 	unsigned int MaxNumDPP,
+-	unsigned int MaxNumOPP,
+ 	double PixelClock,
+ 	unsigned int NumberOfDSCSlices,
+ 
+@@ -4253,9 +4249,7 @@ static noinline_for_stack void CalculateODMMode(
+ 			UseDSC,
+ 			NumberOfDSCSlices,
+ 			TotalNumberOfActiveDPP,
+-			TotalNumberOfActiveOPP,
+ 			MaxNumDPP,
+-			MaxNumOPP,
+ 			DISPCLKRequired,
+ 			NumberOfDPPRequired,
+ 			MaxHActiveForDSC,
+@@ -8483,7 +8477,6 @@ static bool dml_core_mode_support(struct dml2_core_calcs_mode_support_ex *in_out
+ 	CalculateSwathAndDETConfiguration(&mode_lib->scratch, CalculateSwathAndDETConfiguration_params);
+ 
+ 	mode_lib->ms.TotalNumberOfActiveDPP = 0;
+-	mode_lib->ms.TotalNumberOfActiveOPP = 0;
+ 	mode_lib->ms.support.TotalAvailablePipesSupport = true;
+ 
+ 	for (k = 0; k < mode_lib->ms.num_active_planes; ++k) {
+@@ -8519,9 +8512,7 @@ static bool dml_core_mode_support(struct dml2_core_calcs_mode_support_ex *in_out
+ 			mode_lib->ms.max_dispclk_freq_mhz,
+ 			false, // DSCEnable
+ 			mode_lib->ms.TotalNumberOfActiveDPP,
+-			mode_lib->ms.TotalNumberOfActiveOPP,
+ 			mode_lib->ip.max_num_dpp,
+-			mode_lib->ip.max_num_opp,
+ 			((double)display_cfg->stream_descriptors[display_cfg->plane_descriptors[k].stream_index].timing.pixel_clock_khz / 1000),
+ 			mode_lib->ms.support.NumberOfDSCSlices[k],
+ 
+@@ -8540,9 +8531,7 @@ static bool dml_core_mode_support(struct dml2_core_calcs_mode_support_ex *in_out
+ 			mode_lib->ms.max_dispclk_freq_mhz,
+ 			true, // DSCEnable
+ 			mode_lib->ms.TotalNumberOfActiveDPP,
+-			mode_lib->ms.TotalNumberOfActiveOPP,
+ 			mode_lib->ip.max_num_dpp,
+-			mode_lib->ip.max_num_opp,
+ 			((double)display_cfg->stream_descriptors[display_cfg->plane_descriptors[k].stream_index].timing.pixel_clock_khz / 1000),
+ 			mode_lib->ms.support.NumberOfDSCSlices[k],
+ 
+@@ -8680,12 +8669,25 @@ static bool dml_core_mode_support(struct dml2_core_calcs_mode_support_ex *in_out
+ #endif
+ 	}
+ 
++	// TotalNumberOfActiveDPP is the sum of all planes
+ 	mode_lib->ms.TotalNumberOfActiveDPP = 0;
+-	mode_lib->ms.TotalNumberOfActiveOPP = 0;
+ 	for (k = 0; k < mode_lib->ms.num_active_planes; ++k) {
+ 		mode_lib->ms.TotalNumberOfActiveDPP += mode_lib->ms.NoOfDPP[k];
+-		mode_lib->ms.TotalNumberOfActiveOPP += mode_lib->ms.NoOfOPP[k];
+ 	}
++
++	// TotalNumberOfActiveOPP is the sum of the per stream max of all planes
++	mode_lib->ms.TotalNumberOfActiveOPP = 0;
++	for (k = 0; k < display_cfg->num_streams; ++k) {
++		unsigned int NoOfOppPerStream = 0;
++		for (m = 0; m < display_cfg->num_planes; ++m) {
++			if (display_cfg->plane_descriptors[m].stream_index == k) {
++				NoOfOppPerStream = NoOfOppPerStream < mode_lib->ms.NoOfOPP[m] ? mode_lib->ms.NoOfOPP[m] : NoOfOppPerStream;
++			}
++		}
++
++		mode_lib->ms.TotalNumberOfActiveOPP += NoOfOppPerStream;
++	}
++
+ 	if (mode_lib->ms.TotalNumberOfActiveDPP > (unsigned int)mode_lib->ip.max_num_dpp)
+ 		mode_lib->ms.support.TotalAvailablePipesSupport = false;
+ 	if (mode_lib->ms.TotalNumberOfActiveOPP > (unsigned int)mode_lib->ip.max_num_opp)
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_initialize.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_initialize.c
+index 31681c7f655e9..5907cc155505a 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_initialize.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_initialize.c
+@@ -33,7 +33,7 @@ static void patch_ip_caps_with_explicit_ip_params(struct dml2_ip_capabilities *i
+ static void patch_ip_params_with_ip_caps(struct dml2_core_ip_params *ip_params, const struct dml2_ip_capabilities *ip_caps)
+ {
+ 	ip_params->max_num_dpp = ip_caps->pipe_count;
+-	ip_params->max_num_opp = ip_caps->pipe_count;
++	ip_params->max_num_opp = ip_caps->otg_count;
+ 	ip_params->max_num_otg = ip_caps->otg_count;
+ 	ip_params->num_dsc = ip_caps->num_dsc;
+ 	ip_params->max_num_dp2p0_streams = ip_caps->max_num_dp2p0_streams;
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_mode_support.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_mode_support.c
+index 9d68c9dd0a1de..2e86a134e074e 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_mode_support.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_funcs_mode_support.c
+@@ -795,22 +795,26 @@ static void dcn5_ms_calculate_num_of_dpp_required(
+ 		const struct dml2_display_cfg *display_cfg,
+ 		struct dml2_core_internal_display_mode_lib *mode_lib)
+ {
+-	unsigned int k;
++	unsigned int k, m;
+ 	const struct dml2_plane_parameters *plane;
+ 
+ 	for (k = 0; k < mode_lib->ms.num_active_planes; ++k) {
+ 		plane = &display_cfg->plane_descriptors[k];
+ 		mode_lib->ms.MPCCombine[k] = false;
+ 		mode_lib->ms.NoOfDPP[k] = 1;
++		mode_lib->ms.NoOfOPP[k] = 1;
+ 		if (mode_lib->ms.ODMMode[k] == dml2_odm_mode_combine_4to1) {
+ 			mode_lib->ms.MPCCombine[k] = false;
+ 			mode_lib->ms.NoOfDPP[k] = 4;
++			mode_lib->ms.NoOfOPP[k] = 4;
+ 		} else if (mode_lib->ms.ODMMode[k] == dml2_odm_mode_combine_3to1) {
+ 			mode_lib->ms.MPCCombine[k] = false;
+ 			mode_lib->ms.NoOfDPP[k] = 3;
++			mode_lib->ms.NoOfOPP[k] = 3;
+ 		} else if (mode_lib->ms.ODMMode[k] == dml2_odm_mode_combine_2to1) {
+ 			mode_lib->ms.MPCCombine[k] = false;
+ 			mode_lib->ms.NoOfDPP[k] = 2;
++			mode_lib->ms.NoOfOPP[k] = 2;
+ 		} else if (plane->overrides.mpcc_combine_factor == 2) {
+ 			mode_lib->ms.MPCCombine[k] = true;
+ 			mode_lib->ms.NoOfDPP[k] = 2;
+@@ -832,12 +836,27 @@ static void dcn5_ms_calculate_num_of_dpp_required(
+ 		DML_LOG_VERBOSE("DML::%s: k=%d, NoOfDPP = %d\n", __func__, k,
+ 				mode_lib->ms.NoOfDPP[k]);
+ 	}
++
++
++	// TotalNumberOfActiveOPP is the sum of the per stream max NoOfOPP of all planes driving that stream
++	mode_lib->ms.TotalNumberOfActiveOPP = 0;
++	for (k = 0; k < display_cfg->num_streams; ++k) {
++		unsigned int NoOfOppPerStream = 0;
++
++		for (m = 0; m < mode_lib->ms.num_active_planes; ++m) {
++			if (display_cfg->plane_descriptors[m].stream_index == k)
++				NoOfOppPerStream = NoOfOppPerStream < mode_lib->ms.NoOfOPP[m] ? mode_lib->ms.NoOfOPP[m] : NoOfOppPerStream;
++		}
++
++		mode_lib->ms.TotalNumberOfActiveOPP += NoOfOppPerStream;
++	}
+ }
+ 
+ static bool dcn5_ms_check_total_available_pipes_support(
+ 		struct dml2_core_internal_display_mode_lib *mode_lib)
+ {
+-	return mode_lib->ms.TotalNumberOfActiveDPP <= (unsigned int) mode_lib->ip.max_num_dpp;
++	return mode_lib->ms.TotalNumberOfActiveDPP <= (unsigned int) mode_lib->ip.max_num_dpp
++			&& mode_lib->ms.TotalNumberOfActiveOPP <= (unsigned int) mode_lib->ip.max_num_opp;
+ }
+ 
+ static void dcn5_ms_calculate_total_num_of_single_dpp_surfaces(
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c
+index 23fd6edeb0cf2..5abce647da0a1 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_initialize.c
+@@ -24,6 +24,7 @@ struct dml2_core_ip_params core_dcn6_ip_caps_base = {
+ 	.writeback_interface_buffer_size_kbytes = 90,
+ 	//Number of pipes after DCN Pipe harvesting
+ 	.max_num_dpp = 4,
++	.max_num_opp = 4,
+ 	.max_num_otg = 4,
+ 	.max_num_wb = 1,
+ 	.zero_size_buffer_entries = 512,
+@@ -111,6 +112,7 @@ static void patch_ip_caps_with_explicit_ip_params(struct dml2_ip_capabilities *i
+ static void patch_ip_params_with_ip_caps(struct dml2_core_ip_params *ip_params, const struct dml2_ip_capabilities *ip_caps)
+ {
+ 	ip_params->max_num_dpp = ip_caps->pipe_count;
++	ip_params->max_num_opp = ip_caps->otg_count;
+ 	ip_params->max_num_otg = ip_caps->otg_count;
+ 	ip_params->TDLUT_33cube_count = ip_caps->TDLUT_33cube_count;
+ 	ip_params->num_dsc = ip_caps->num_dsc;
+diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
+index d83c7eea462b7..e9e22a3c8702b 100644
+--- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
++++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_funcs_mode_support.c
+@@ -988,12 +988,16 @@ static void dcn6_ms_calculate_num_of_dpp_required(
+ 	for (k = 0; k < display_cfg->num_planes; k++) {
+ 		plane = &display_cfg->plane_descriptors[k];
+ 		outputs->NoOfDPP[k] = 1;
++		outputs->NoOfOPP[k] = 1;
+ 		if (inputs->ODMMode[k] == dml2_odm_mode_combine_4to1) {
+ 			outputs->NoOfDPP[k] = 4;
++			outputs->NoOfOPP[k] = 4;
+ 		} else if (inputs->ODMMode[k] == dml2_odm_mode_combine_3to1) {
+ 			outputs->NoOfDPP[k] = 3;
++			outputs->NoOfOPP[k] = 3;
+ 		} else if (inputs->ODMMode[k] == dml2_odm_mode_combine_2to1) {
+ 			outputs->NoOfDPP[k] = 2;
++			outputs->NoOfOPP[k] = 2;
+ 		} else if (plane->overrides.mpcc_combine_factor == 2) {
+ 			outputs->MPCCombine[k] = true;
+ 			outputs->NoOfDPP[k] = 2;
+@@ -1027,12 +1031,28 @@ static bool dcn6_ms_check_total_available_pipes_support(
+ 	struct dml2_core_internal_mode_support *inputs = states;
+ 	struct dml2_core_internal_mode_support *outputs = states;
+ 	unsigned int totalNumOfActiveDPP = 0;
+-	unsigned int k;
++	unsigned int k, m;
+ 
+ 	DML_LOG_FUNC_ENTER();
+ 	for (k = 0; k < display_cfg->num_planes; k++)
+ 		totalNumOfActiveDPP += inputs->NoOfDPP[k];
+-	outputs->support.TotalAvailablePipesSupport = totalNumOfActiveDPP <= (unsigned int)ip->max_num_dpp;
++
++
++	// TotalNumberOfActiveOPP is the sum of the per stream max NoOfOPP of all planes driving that stream
++	outputs->TotalNumberOfActiveOPP = 0;
++	for (k = 0; k < display_cfg->num_streams; k++) {
++		unsigned int NoOfOppPerStream = 0;
++
++		for (m = 0; m < display_cfg->num_planes; m++) {
++			if (display_cfg->plane_descriptors[m].stream_index == k)
++				NoOfOppPerStream = NoOfOppPerStream < inputs->NoOfOPP[m] ? inputs->NoOfOPP[m] : NoOfOppPerStream;
++		}
++
++		outputs->TotalNumberOfActiveOPP += NoOfOppPerStream;
++	}
++
++	outputs->support.TotalAvailablePipesSupport = totalNumOfActiveDPP <= (unsigned int)ip->max_num_dpp
++			&& outputs->TotalNumberOfActiveOPP <= (unsigned int)ip->max_num_opp;
+ 
+ 	DML_LOG_DEBUG_BOOL(outputs->support.TotalAvailablePipesSupport);
+ 	DML_LOG_FUNC_EXIT();
 -- 
 2.53.0
 
