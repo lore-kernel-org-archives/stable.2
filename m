@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870373;
-	b=Gcb1PQwGVwT7l71RHx2kGr5sRne1iFIa/N7H0YJZelpgZZ97+O/iwO+1j02GiqDQLMYN
-	 9kQ6/jnGqlwOjezd3NGUxQR/fsOazILMApPrpwiw2iZqzffcS9kwlnNGPUiGtXMbF1d/S
-	 n3aJYlPGxh7VIwv+jBCqZbj9ILRo2/vi1+ZMVDvxprlcYrJrHU3v+PLIAAiMO3J6Znl3j
-	 cQQy2y96uFLG00kGXX/0d2dh/CwkGopuN3xXwYqLr4m7kMqe3R/5iaF/Ei3+GlfypeRVA
-	 HJoiISl6iMwQ+oaXn/Oj9ZNZgRScQR8HYIugsjurxoqb/zN2B+J7JJp5zDEoap1k7dw==
+	t=1797870478;
+	b=XzMD2odWRFtYhSCCkpKA0/ki06AFH5hkTiubVEJhjnhxvksty0zYnVXeeBiM6mWkun/M
+	 b51RRdyBG8XQZXKHDLSEbdWsNosu3c0zLzubrxMY9ZY8Eph6cs/BKO5XMtB/FaBzC/J+h
+	 MkOIfL/syNNZD16YRu34Vrw61+YmtvnjLfx0nGurLZIfFFWXvCXqkUKcl2ClVuiSxFDXX
+	 4XuWQJkVnWAeELQG4iXFY/ibc0QlMOKTheoAvKVbCTNjn+5A8EU2tf/NLKVbjVMq2DZIN
+	 yvH0YQrswEO6oWIIsMt0X6ginMAYpgONQh4bDASPT8+L+xaMGaUP2UKq3gvKB/jogcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870373;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sNt1/tLC5p0/hvXZdWydTcncP0gkho2I9DhHL867UVo=;
-	b=x2Ihb7080+sG90YBx8aYUHp3QfSlVn0U+jM97+HxDyr4z91G2XTiDKJK2pagtX5ggalD
-	 zJi4hzrDf6HzSJKVpaTRtalDW2Orf1x5WJkLwyw7VALYC4zhYI/Jnl+fNA/UsxOOTtZ1/
-	 qUp5S7iEyGnn2IGVn51X4HUdinbfTO9QIqT3/vcPZqSJMR0jXJAVx6v1N6uGjADrnHgyh
-	 OibGy5yWY3Izi0wI4Vq3+5Z2o91xvoZPXW9XUay138kOTrrc9VqmEVkL30EBsrCV8OYRc
-	 SSTpaVtaUaJLYpyM1i3KMCJelVq5RoIIZPpahsATk2FOteGbUg4HWAPt/jxvIqGJXiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870478;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WGAQuL3htxrM9SzoplSuecTRQP5j0aR5X95QUgRxbeU=;
+	b=HoMaPahvZOuM2oLQfSN5WO1i9BJs4/O+kbcRYj67bjX3VTpWI9UeEaGqlw5mFoOrHQtM
+	 ObIFT1OfR7IOlpqywaNict0Bj5SSvGKkeikHMt/ateMw9xllMZeAcUHcK65K4SX31IiuI
+	 LfsId+FQHJEBSS4147oKX7O6Lh2RMvor87+XVEu8GbC+iSbUs0y5+meqUO3qxdlcHYn9R
+	 7UR+QRJL1oNyEUo+3RWesZ1E2YkAXj+Lii7B4fe7Hq8PPMmvKBrKN36N/QdAm0hcrlO2s
+	 lhw7rWx9d19jfiBWP+NRjPX6LxeoxOrpzgn20BBSjMKn9cgVITTGpXVnRHvEu0JWe7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3N2MDQY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrUK4meS;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C871606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:26:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DEE606A334
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:27:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87DEE606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3N2MDQY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 708121F000D9;
-	Mon, 21 Dec 2026 16:26:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797870373;
-	bh=sNt1/tLC5p0/hvXZdWydTcncP0gkho2I9DhHL867UVo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l3N2MDQYp9Nut7Gxz9AQHy1LdEIcye1u5LzKum8ZS+vFsZHvAGx34XdfI0my6GprV
-	 ncc3IQ+UWNMNKq4nQlClI8Ikdg15VQAGDBrKZbxfhikrR4MB3r7JLoiqQCidOp+cVd
-	 qB1Dc7ALaHrYtYn6zXIK0h6Pmm0pukkLvh00qXnU9QYVD82+bb/La/nsBWgOc0du6e
-	 LhYz8bYnlVuDzm8LP6gPH8d9vi1+IsElnbrDFEVnIy9LUfqJAWrSyFGzHpI1nlZ7Vm
-	 qQW0Ms18vWUgj0gSU4NjsoiF58p0Txjvi3ILcEoV0BCceYhb4TWO/8IAHK5dzV7BCc
-	 szEvwcLDupnGA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Claudio Imbrenda <imbrenda@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] KVM: s390: Fix potential leak in kvm_s390_get_io_int()
-Date: Mon, 21 Dec 2026 11:26:11 -0500
-Message-ID: <20261221162545.315417-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122052-smokeless-subway-9869@gregkh>
-References: <2026122052-smokeless-subway-9869@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrUK4meS
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94b098d8ce5so317670285a.3
+        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 08:27:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797870477; x=1798475277; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WGAQuL3htxrM9SzoplSuecTRQP5j0aR5X95QUgRxbeU=;
+        b=IrUK4meSyx7LpyNGvnRxGj3wWIpXVBQXL8TiUuoEqwTNhmc+id8Ho+sVulslBaFl+C
+         5vJ4jPRuRaAMbrMIsAsBklSGdY5QzsM/XNmPBh8b0YhqJoncrehaQZkyLPLw17cRGiUV
+         g9c62Pk9N+GNP4n9uo54HU3yJcMvkEyEPJ7l/BwyWfOesT2NaL++DNIhuztk/xyuWGiR
+         z5QqcoBrQ1kIr7L/YnkF/WlJHt+QWtfwQxPod4i8dLqjZe8bowHbGxknZ02WWskvkKTy
+         UNdQUlx4NQ1wYDaa1Ng54NWd6CmhzLfOvxvzpiHJAJi1itgK2yFfSXmALBq5/bJM/1cu
+         nhcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797870477; x=1798475277;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WGAQuL3htxrM9SzoplSuecTRQP5j0aR5X95QUgRxbeU=;
+        b=Ko0wISnAvPydgXzdU/dkYzMbeaWsfPFOMTRwZhC6gE9+s9VSzTrQVebG/zznlubzU0
+         2jfYu5czHgXX8zYIXEClWXvcJzbOR8HNTgAOuInzdu92fg5uwGdz8du/ah3DiwoR5pAv
+         bqr/eNn+l1DOsK4004o8kyITTS2kMtZn6OWvoR2AcQB5RXGbgR24l0q9VztM9JBjjMJF
+         jvUcezW0asuTiFRI+XrFJnQ0I9A7By705pvgBV64PrJvxYYvcCTaXYmuLGo5lfYGAfKt
+         I5DKERwfsoX808fVEIuqHsQsjUGpvr8Uv6Ch86tGM57Sv7+PfXMzKs8fNhk0gFE0xMRZ
+         XsdA==
+X-Forwarded-Encrypted: i=1; AL+hErF/eJ3tVyr7E4IILQFYRdQu0hBlhGJa8xv6+0/xZCuyLjW5nlegp+aCmZauH41r5RkvMxwCD6Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFly4bLoyoS0I5/fJnSIF7BbAVP9KwUJ8xvE7iy3O/EHombB6/x
+	BwEuddGgC1oBoMaUpaMlYazc5gkvp2wIL1QJ8ErGLMC/UsjorGB4Z4N8
+X-Gm-Gg: AZFdTZeC/S7qlh0Vh9dppoADZaToqgtCllhQArxsr3WR/FxhDs1p/4X3wWwPYApD0S4
+	Lxf+eNl8CUg7EdBD9jhAKIUoXO8RjCL4sHD8bp2L58tdZx+y502Trfj176404P5i4A1ymDtXdU0
+	P6/CncMmzNUPjs27NhzAbABDFG96RDzEvy6dBzR3pAV3t9f2MFAz0Xew3YO1cUNRPOrwqNHAUOx
+	PWkNnYQP4XQvid0xosct5YfFF49qch2ziGQGPjEavSwP4vJyNvH5kzMyyjv6WKgknyUG4k5c5w5
+	tmxi/1UunPEZlcxOC3HZ9GUb1M34jmAE36wxMhO8jdbUCvVklKpFOsQYDTzcbkuE+vyMzmKoWLN
+	4SbsjipSF7+Qioa4epcucMHeGkrXfFprgpbm+gl6oIf2GSFeQm2ob70z4ziCRrIsuO/oNc3/29H
+	Nqup9vExQjFJQh/ennwMsU/sTJn0WOcZDwdo/JmxW3PzJ/m1DtLOKKrBtfuRN5NIIwAqEYcA4B4
+	15uSODdlqhGNYygyeVHgHkeFDRxE2cUMNrwJSSRGjXj2LgJEuCJKsRLyf1yNllLQXhQdmNp+duj
+	Ua+xTiNH9vdkM2xQd+HBS2eoC/o0uETx5TCRDiCFs7ZzoHBGIwTuGF+fsRP/gp/OU9IMoXD7tPn
+	TjT2nYTlDDJkYWTj4dULus01xHw8VAA==
+X-Received: by 2002:a05:620a:2414:10b0:93e:c12c:fbcd with SMTP id af79cd13be357-951ddf8e4e6mr1029275485a.73.1797870477470;
+        Mon, 21 Dec 2026 08:27:57 -0800 (PST)
+Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d52bsm585142385a.19.2026.12.21.08.27.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:27:57 -0800 (PST)
+From: Yifei Gao <gyf161023@gmail.com>
+To: Srujana Challa <schalla@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] crypto: octeontx2 - Lock engine group teardown in capability discovery
+Date: Mon, 21 Dec 2026 16:27:51 +0000
+Message-ID: <20261221162753.15321-1-gyf161023@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221011846.19515-1-gyf161023@gmail.com>
+References: <20261221011846.19515-1-gyf161023@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,66 +103,6 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Claudio Imbrenda <imbrenda@linux.ibm.com>
+Please do not apply this patch. I submitted it without sufficient testing.
 
-[ Upstream commit a6cc7c2a5f0a9e0a0e9d584ff5b4b7f760b112f5 ]
-
-In case all of the following apply at the same time:
-
-* a higher priority GISA interrupt is pending
-* a lower priority classic interrupt is also pending
-* the pending interrupt queue is full
-
-then kvm_s390_reinject_io_int() will fail, the classic interrupt is
-dropped and its memory is leaked.
-
-Fix by checking whether the reinjection of the interrupt succeeded, and
-in case of failure, inject the lower priority interrupt and keep the
-higher priority GISA interrupt pending.
-While this is technically a violation of the architecture, it's a
-smaller violation than dropping an interrupt completely.
-
-This is not expected to happen during normal guest operation, due to
-the large maximum size of the pending interrupt queue.
-
-Fixes: 4b35f65e67ee ("KVM: s390: make kvm_s390_get_io_int() aware of GISA")
-Cc: stable@vger.kernel.org
-Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-Signed-off-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- arch/s390/kvm/interrupt.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
-
-diff --git a/arch/s390/kvm/interrupt.c b/arch/s390/kvm/interrupt.c
-index d39884e63fa13..236bd607c5fe1 100644
---- a/arch/s390/kvm/interrupt.c
-+++ b/arch/s390/kvm/interrupt.c
-@@ -1798,8 +1798,21 @@ struct kvm_s390_interrupt_info *kvm_s390_get_io_int(struct kvm *kvm,
- 	if (tmp_inti) {
- 		tmp_inti->type = KVM_S390_INT_IO(1, 0, 0, 0);
- 		tmp_inti->io.io_int_word = isc_to_int_word(isc);
--		if (inti)
--			kvm_s390_reinject_io_int(kvm, inti);
-+		if (inti && kvm_s390_reinject_io_int(kvm, inti)) {
-+			/*
-+			 * The maximum number of pending interrupts is so
-+			 * high that this is impossible in practice during
-+			 * normal guest operation.
-+			 * If this happens anyway, deliver the lower
-+			 * priority interrupt, instead of discarding it. It
-+			 * is still technically a violation of the
-+			 * architecture, but it's not as bad as dropping an
-+			 * interrupt entirely.
-+			 */
-+			kfree(tmp_inti);
-+			gisa_set_ipm_gisc(gi->origin, isc);
-+			goto out;
-+		}
- 		inti = tmp_inti;
- 	} else
- 		gisa_set_ipm_gisc(gi->origin, isc);
--- 
-2.53.0
-
+Sorry for the noise.
