@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875361;
-	b=DOjVt0NwjgPujQzrz4oDe6TYVsAhvtuA4jFQ+BAWN+9lk7arPI0CBuc7gpRMdKmMYNLi
-	 eGcj7RoQ19Tk1jYH8oH5wTM2QNZqXQgHXFdqa53lfXjVv1YWX1AZZU/L5K+DKLxG/3RE2
-	 0IJyplUx4njW+CzcqodZmLXkjrudXoTWCBIjGydjrpU/JO2EErZmzVqNij/ca22O5eHUI
-	 DM7ZuMOthvC6pk9KjunUUeaLOu/bvGJligOsMxzOO5L1xexw98Qx22pAw9P1E/Ua1obMB
-	 zLzBlxY+HEjLRLN6P4Kto1KWLToXv8Gl1YsiGIPzaFUfF4AWU4JQuwKWWqGefqYPSPw==
+	t=1797875375;
+	b=uyTqyNPQGKAajUCfnN8P8fWtxPHn+aiO0EAe+5w0S7aytE357wZ2AWcmpauYMQbGLLE0
+	 ONufTGO0Uzqb3HU0sty89bf1GJTwxOL2qsqH+qN5awWD/R4Df1sIoZHzgWO9z5ylvi5Ek
+	 UP5USVdYzH3olLQC7kQrUw7orVsOUnXWWHrow9rTsXYL5hXZ8DyKNWpPP0iQ9LsuRc36k
+	 4kdZf0UleI9Cx6CFGsqme9rVzw+X5z5hxsQ10ccSZsA5clGoxxmAcZLSLJf+rB87ClJe5
+	 WZytk0cG1nJVxOYdWJ4Tynu+2Qa852viveFXFhVr9T2I3WlhtScb8PBIK5Px27ulHTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875375;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=BQ3dS8TrGlPOmOUzyrOYwUNvZ4pTWo4Ft145+JKZBto=;
-	b=I4lYVxVEJFRoJ+xWa/d7pjn6l6inC8ICC0VievpnCf4DKCSEM87GMQECSK2T3em7p2ge
-	 6RjR1/2Dxzjn08Rt/lTp7y3kzvFbi09MmF1vo0IN3maV7An0MXgJY7JfS9qnMBLErT/vX
-	 eSoYP74yIASmfGsV8yHMidaEPHSRTjQVsoVnAN8gHoNxyweQyTqHlANSyUK6kEWLWvbcq
-	 zIFUCdOwOTPxH0MqAdeq2c1R3lwx5GmHzNk4CUm8ZuGVHMf9yVOnEloVd8i/vaRlDKqz4
-	 1EzTMGgk+PTGIu3Vwro93UEBwtBpJPcWsE4LgwWWtV4Tb9E0MVK6yPoVvCywBwxeFGg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=Dz7mgTxNMD8psRT3k/1SDvwLJUpzzRry6VoPB+Imeno=;
+	b=kdNxKMqXxvc5EU52YcEZVHtTBCGFY65FsNSBZ83yOxtvhhbRi9RHysF7mkQ/GP2+/h/n
+	 DZX6xXahA7P64loAWODbGZbKUrrtM9c1ksYnjVBNRznr1xDMCRCaZRm5/yrFr8P5s5p9h
+	 FfODWJSPAdMMmR0PWogeSfinl6Qmmkf4urVnKClIAGGc5//P10X+BLEW0SMkTsHnNlqku
+	 hoshfvvNc7LIZwlaHbz60C2n7xQiRrGKWD2Cb/ZgvbA6otPGldiCu0inE0fFFEgYFg3mk
+	 sm+Y+cufpVCIhv+Gx5FP5/XBmOMX824SqOLbIHbRh0mbFIjaZia0NsbQDYc29jH42JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SciH4aBp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlaseDJp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754C66075406;
-	Mon, 21 Dec 2026 17:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E748B608DAAB;
+	Mon, 21 Dec 2026 17:49:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SciH4aBp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED131F000D9;
-	Mon, 21 Dec 2026 17:49:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HlaseDJp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 228801F008B3;
+	Mon, 21 Dec 2026 17:49:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875361;
-	bh=BQ3dS8TrGlPOmOUzyrOYwUNvZ4pTWo4Ft145+JKZBto=;
+	s=k20260515; t=1797875374;
+	bh=Dz7mgTxNMD8psRT3k/1SDvwLJUpzzRry6VoPB+Imeno=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SciH4aBpNk6YSGaDShyFKF7H4lKVkwrNhIP8/K5CPoaAX6Rs4INgqOZA1RCYnTmeE
-	 BSRfsXgqHM+4JJrEqfMw7t0o99EY73LW4U99S+41e+UgwZh+D97Qze/W8Mxu6RJLpQ
-	 v5JDHFM+S2GhB4XqgIjHSifgf+uX6IvG+qR1WoMaE31U3WSmyevXCYaBxVV8uya3OA
-	 0nhnnJsTXG8GMA/GEt5sTjIBBeKyBAVcTXwLnPa2mA3sNDP1eqlhWaaDosRIB+6VcQ
-	 15FsNB3b2cdNAplKMdBMPG3OBATg0bVFfaDOEvc3HYlh76WpoGJSJgAIUElUUcWtNA
-	 aeCGBmSqKx48w==
+	b=HlaseDJptD9GXO7vDNkblxUZSNv27ZY7nKVfhM2ubnLLdO5cEVrN2pOV76o3ePjg1
+	 ipiG1qJgrPnL7BBF7EN6+N6xCvm8caWD4YBPy0tzQ9VOFWAfAi6DU6KLVhTKklp8zW
+	 561eXa/bGejyqcdw6U4aj4H1H3KVY1oPGfncQ8OeGxmMLPswC4E+tvqtTX1uZ9FNvr
+	 i37Cg+y/vxgFSIZP6V7InSci8pH2a/cS3q88S5RrEMhvbLkZS0g4ijte3ShC7gxh/s
+	 OkWIPORBbSwmrUSJKQGo6HuWnrWaZSUa/hGw1c/F7iNPicVj33Y01NBAtowMnS9AvS
+	 PbSV2L3sD5MeQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rickey Bartlett <subtexel@gmail.com>,
-	Kurt Borja <kuurtb@gmail.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Vitor Soares <vitor.soares@toradex.com>,
+	Kang Yang <kang.yang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86/dell: alienware-wmi-wmax: add Alienware Area-51 AAT2250
-Date: Mon, 21 Dec 2026 12:08:14 -0500
-Message-ID: <20261221171316.1184659-1179-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: ath12k: advertise interface MAC address pool
+Date: Mon, 21 Dec 2026 12:08:21 -0500
+Message-ID: <20261221171316.1184659-1186-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,254 +72,533 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rickey Bartlett <subtexel@gmail.com>
+From: Vitor Soares <vitor.soares@toradex.com>
 
-[ Upstream commit fee599880ac2d75117910e3741ff7426e4104735 ]
+[ Upstream commit 4b2f8de21708c02203a31e2e83f8240dbdc702e8 ]
 
-Add the Alienware Area-51 (2025 desktop, model AAT2250) to the AWCC DMI
-table. G-Mode is not applicable to this desktop, so generic_quirks is
-used. The full product name is matched to avoid colliding with the
-"Alienware Area-51m" and "Alienware 16/18 Area-51" laptop entries.
+ath12k supports creating vdevs with addresses provided by mac80211.
+Userspace can already make concurrent interfaces work by explicitly
+assigning different locally administered addresses.
 
-Tested on hardware with BIOS 1.6.0: loading with
-force_platform_profile=1 force_hwmon=1 exposes a working platform
-profile (quiet/balanced/balanced-performance/custom) and a fully
-functional hwmon interface (6 fans - CPU, 3 top, 2 front - with fan
-boost control and temperature sensors).
+However, ath12k does not advertise an address list, so when a second
+interface is created without an explicit address, mac80211 has nothing
+to pick from and falls back to the permanent address. If the first
+interface is already running with that address, bringing up the second
+one fails with -ENOTUNIQ.
 
-Signed-off-by: Rickey Bartlett <subtexel@gmail.com>
-Reviewed-by: Kurt Borja <kuurtb@gmail.com>
-Link: https://patch.msgid.link/20260828145756.341733-1-subtexel@gmail.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+As in ath11k, provide a list of usable addresses so
+ieee80211_assign_perm_addr() can hand each new interface an unused one.
+Keep the first entry as the wiphy's permanent MAC address. Generate the
+remaining entries as locally administered variants by changing only the
+upper nibble of the first octet, which naturally limits the pool to 16
+unique addresses.
+
+The cfg80211 definition of wiphy->addresses does not specify where the
+addresses must come from. Some ath12k platforms use it as an interface
+MAC address pool, while others use it for firmware-provided per-radio
+addresses. Gate the generated address pool behind
+advertise_iface_mac_pool and enable it for WCN7850 and QCC2072. The flag
+is read from the first radio, as all radios behind a wiphy are
+expected to have the same setting.
+
+Other platforms keep the existing behavior.
+
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
+Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1
+
+Assisted-by: LLM
+Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+Tested-by: Kang Yang <kang.yang@oss.qualcomm.com>
+Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260922200643.1133491-2-ivitro@gmail.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'd backport this to 7.3.6. It adds one 8-line, data-only entry to an
-existing driver's DMI table, so it falls under the device-ID/quirk
-exception. Earlier entries of the same kind in this file were tagged Cc:
-stable, and the patch applies cleanly here.
+**Backport `4b2f8de21708c` to the checked-out v7.3.6 tree.** On WCN7850
+and QCC2072, ath12k advertises interface combinations that can run
+together, but automatic MAC assignment can give both interfaces the
+permanent address. mac80211 then rejects the second interface at bring-
+up with `-ENOTUNIQ`. The patch fixes that default path on the two tested
+chips. It applies cleanly, and both changed C files compiled against the
+local v7.3.6 headers.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** The subsystem is `platform/x86/dell: alienware-wmi-
-  wmax`, the verb is "add", and the intent is to enable AWCC thermal and
-  fan control on the Alienware Area-51 AAT2250 desktop. It is a
-  hardware-enablement entry, not a fix.
-- **1.2 Tags.**
-  - Signed-off-by: Rickey Bartlett (author) and Ilpo Järvinen (the pdx86
-    maintainer who applied it).
-  - Reviewed-by: Kurt Borja (the driver's author) and Ilpo Järvinen.
-  - Link to the v2 posting.
-  - No Fixes:, Reported-by: or Cc: stable tags.
-- **1.3 Body.** The machine is a 2025 desktop. G-Mode doesn't apply to
-  it, so the entry uses `generic_quirks`. The full product name is
-  matched so it doesn't overlap the "Area-51m" and "16/18 Area-51"
-  laptop entries. The author tested it on BIOS 1.6.0 using
-  `force_platform_profile=1 force_hwmon=1`. That gave a working platform
-  profile (quiet/balanced/balanced-performance/custom) and full hwmon: 6
-  fans, fan boost and temperature sensors.
-- **1.4 Hidden fix?** No. Without the entry the machine gets no hwmon or
-  platform-profile support unless the user loads the module with unsafe
-  parameters. This is the DMI counterpart of a device-ID addition.
+- **1.1 Record:** Subsystem `wifi: ath12k`. Action `advertise`. The
+  driver supplies a per-wiphy MAC address pool so mac80211 can choose an
+  unused address for a new interface.
+- **1.2 Record:** The commit carries the following tags. It has no
+  `Fixes`, `Reported-by`, `Acked-by`, or `Cc: stable` trailer. [Original
+  submission](https://lore.kernel.org/ath12k/20260922200643.1133491-2-
+  ivitro@gmail.com/)
 
-## Phase 2: Diff analysis
+  | Tag | Value |
+  |---|---|
+  | `Tested-on` | WCN7850 hw2.0 PCI
+  `WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3` |
+  | `Tested-on` | QCC2072 hw1.0 PCI
+  `WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1` |
+  | `Assisted-by` | LLM |
+  | `Signed-off-by` | Vitor Soares `<vitor.soares@toradex.com>` |
+  | `Tested-by` | Kang Yang `<kang.yang@oss.qualcomm.com>` |
+  | `Reviewed-by` | Rameshkumar Sundaram
+  `<rameshkumar.sundaram@oss.qualcomm.com>` |
+  | `Reviewed-by` | Baochen Qiang `<baochen.qiang@oss.qualcomm.com>` |
+  | `Link` | [20260922200643.1133491-2-
+  ivitro@gmail.com](https://patch.msgid.link/20260922200643.1133491-2-
+  ivitro@gmail.com) |
+  | `Signed-off-by` | Jeff Johnson `<jeff.johnson@oss.qualcomm.com>` |
 
-- **2.1 Scope.** One file, +8/−0, adding one `dmi_system_id` entry to
-  `awcc_dmi_table[]` (`__initconst`). It is a surgical, data-only
-  change.
-- **2.2 Behavior.**
-  - Before: on this desktop, `alienware_wmax_wmi_init()` finds no match
-    in `dmi_first_match()`, so `awcc` stays NULL and neither hwmon nor
-    platform profile is set up.
-  - After: the entry matches and `awcc = &generic_quirks` (hwmon=true,
-    pprof=true, gmode=false).
-- **2.3 Category.** (h) Hardware enablement through a DMI match table
-  entry.
-- **2.4 Quality.**
-  - `DMI_MATCH` is a substring match (`strstr()` in
-    `drivers/firmware/dmi_scan.c:869`).
-  - "Alienware Area-51 AAT2250" contains none of the earlier strings,
-    such as "Alienware 16 Area-51" or "Alienware 18 Area-51".
-  - "Alienware Area-51m" is not a substring of it either, and it is not
-    a substring of any other model name.
-  - So no existing machine changes behavior, and the regression risk
-    outside this one model is effectively zero.
+- **1.3 Record:** The failure occurs when an interface is brought up
+  alongside a running interface with the same MAC and their types
+  require distinct addresses. The author reports that assigning distinct
+  addresses explicitly works. The message gives the errno and firmware
+  versions, with no kernel-version claim or crash trace.
+- **1.4 Record:** The subject describes an addition, but the body
+  identifies a functional bug. The local driver already accepts the
+  address supplied by mac80211 when it creates a firmware vdev. The
+  missing part is automatic address selection. [Local vdev
+  creation](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath12k/mac.c:10468)
 
-## Phase 3: Git history
+### Phase 2 — Diff
 
-- **3.1 Blame.** The table and the `generic_quirks` / `g_series_quirks`
-  structs already exist in this tree (lines 77–235).
-- **3.2 Fixes: tag.** None, as expected for an enablement entry.
-- **3.3 Related changes.** The file has a steady run of DMI enablement
-  commits. Four of them are in this tree and each carries `Cc:
-  stable@vger.kernel.org`:
+- **2.1 Record:** Three ath12k files change, totaling **61 insertions
+  and zero deletions**. `hw.h` adds one line to `struct
+  ath12k_hw_params`. `mac.c` adds 54 lines across two new helpers and
+  the existing hardware registration and unregistration functions.
+  `wifi7/hw.c` adds six hardware-table initializers.
+- **2.2 Record:** The header hunk adds the hardware flag. The first
+  `mac.c` hunk adds pool setup and cleanup. The other three call setup
+  immediately after setting the permanent address, free the pool on
+  normal unregister, and free it on registration unwind. The six table
+  hunks enable WCN7850 hw2.0 and QCC2072 hw1.0 and disable the flag for
+  both QCN9274 revisions, IPQ5332, and IPQ5424.
+- **2.3 Record:** This is a driver configuration and address-selection
+  bug. Entry zero copies the permanent address. Each subsequent entry
+  sets the local-address bit and increments the upper nibble by its
+  index. The pool is capped at the smaller of the configured vdev count
+  and 16. That cap keeps entries distinct even when the permanent
+  address is already locally administered.
+- **2.4 Record:** The first entry satisfies cfg80211’s permanent-address
+  check. Allocation failure lets registration continue with its previous
+  behavior. Cleanup frees the allocation and resets both pointer and
+  count. I found no other ath12k writer of the wiphy address list in
+  this tree. The remaining design assumption is that radios sharing a
+  wiphy agree on the capability flag. [cfg80211 registration
+  checks](/home/sasha/linux-cve/net/wireless/core.c:1007)
 
-  | Commit | Subject | First in |
+### Phase 3 — Git history
+
+- **3.1 Record:** The permanent-address-only setup dates to the original
+  driver, `d889913205cf7`, first released in v6.3. WCN7850 initially
+  advertised station mode alone. The verified station-plus-AP case
+  became relevant with `ed7e818a7b501` in v6.8. QCC2072 gained its
+  hardware parameters in `12048e2c052b1` and PCI enablement in
+  `d8e1f4a193101` in v7.0. Blame attributes the current permanent-
+  address assignment to the later registration refactor `ba12f08f31674`.
+- **3.2 Record:** There is no `Fixes` target to follow. Inspection of
+  the original source and ancestry checks independently establish that
+  the omission and both devices’ relevant support predate this checkout.
+- **3.3 Record:** Recent local changes include `afeeced83707b` and
+  `2d6acb04562dd`, both concerning management-TX IDR cleanup. Neither
+  supplies interface addresses. The candidate is a standalone patch.
+- **3.4 Record:** The path-limited author search found this submission
+  in the candidate history and no earlier ath12k commit by Vitor Soares
+  in the local history searched. `MAINTAINERS` names Jeff Johnson, the
+  final signatory, as the ath12k maintainer. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:22297)
+- **3.5 Record:** The checkout has the per-wiphy registration functions,
+  hardware table, `TARGET_NUM_VDEVS()`, `kzalloc_objs()`, and mac80211
+  address-list consumer. No prerequisite commit or source adaptation was
+  needed for the local object build.
+
+### Phase 4 — Mailing-list evidence
+
+- **4.1 Record:** `b4 dig` matched v4 by exact patch ID. Its revision
+  search found v3 and v4. The v4 changelog linked v1 and v2 under the
+  earlier subject. Baochen Qiang reported that a similar broad
+  implementation broke QCN9274. Kang Yang requested a hardware gate
+  because platforms use the address list differently. Subsequent
+  revisions added the gate, reset the list on cleanup, included QCC2072,
+  and documented the first-radio choice. The v4 thread contains two
+  positive reviews and no outstanding objection or stable nomination.
+  [Initial hardware concern](https://lore.kernel.org/ath12k/54f89935-
+  526c-4582-a8ca-4f645257db53@oss.qualcomm.com/) · [Hardware-gating rati
+  onale](https://lore.kernel.org/ath12k/24d3c84a-a4a8-47c5-ba46-
+  1d928b463f56@oss.qualcomm.com/) · [Final thread](https://lore.kernel.o
+  rg/ath12k/20260922200643.1133491-2-ivitro@gmail.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that Jeff Johnson, Baochen
+  Qiang, Kang Yang, `ath12k`, `linux-wireless`, and `linux-kernel` were
+  original recipients. Rameshkumar Sundaram and Baochen Qiang supplied
+  the recorded reviews.
+- **4.3 Record:** The linked submission is the bug description. Kang
+  Yang independently showed three created QCC2072 interfaces with
+  distinct addresses. That output verifies automatic assignment. It does
+  not demonstrate three simultaneously running stations, and the local
+  driver advertises a one-station limit. The number of affected users is
+  unknown. [QCC2072 test output](https://lore.kernel.org/ath12k/974e540d
+  -d6e2-4ebf-8714-98e4056083d9@oss.qualcomm.com/) · [Local interface
+  limits](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath12k/mac.c:14485)
+- **4.4 Record:** The maintainer’s response identifies the patch as
+  `1/1`. The four submissions are revisions of the same change. No
+  companion patch was identified. [Maintainer response](https://lore.ker
+  nel.org/ath12k/179155393169.875832.17468268809769517120.b4-
+  ty@oss.qualcomm.com/)
+- **4.5 Record:** A stable-list archive search for the subject or ath12k
+  with `ENOTUNIQ` returned no matching discussion. A control search
+  returned other ath12k stable mail. The verdict relies on the local
+  code and hardware evidence.
+
+### Phase 5 — Code semantics
+
+- **5.1 Record:** The new functions are
+  `ath12k_mac_setup_mac_address_list()` and
+  `ath12k_mac_cleanup_mac_address_list()`. The modified functions are
+  `ath12k_mac_hw_register()` and `ath12k_mac_hw_unregister()`.
+- **5.2 Record:** `ath12k_mac_register()` calls hardware registration
+  for each hardware instance. `ath12k_mac_unregister()` and partial-
+  registration rollback call hardware unregistration. Pool setup
+  therefore runs at device registration. Cleanup runs on registration
+  failure or device teardown. [Local callers](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath12k/mac.c:15316)
+- **5.3 Record:** Setup reads radio zero’s hardware parameters, bounds
+  the count, allocates the array, copies the addresses, and publishes it
+  before `ieee80211_register_hw()`. When hardware was registered,
+  teardown calls `ieee80211_unregister_hw()` before freeing the list.
+  The local WMI vdev-create path accepts the link or vif MAC selected by
+  mac80211. [Registration](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath12k/mac.c:15042) · [WMI address
+  handling](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath12k/wmi.c:944)
+- **5.4 Record:** `NL80211_CMD_NEW_INTERFACE` reaches
+  `ieee80211_add_iface()`, then `ieee80211_if_add()` and
+  `ieee80211_assign_perm_addr()`. With a zero mask and at most one
+  advertised address, assignment returns the permanent MAC. With a pool,
+  it scans for an unused entry. Later, `ieee80211_open()` calls
+  `ieee80211_check_concurrent_iface()`, which returns `-ENOTUNIQ` for a
+  disallowed duplicate. Station plus AP is one such pair. [Address
+  selection](/home/sasha/linux-cve/net/mac80211/iface.c:2139) ·
+  [Duplicate check](/home/sasha/linux-cve/net/mac80211/iface.c:329) ·
+  [Open path](/home/sasha/linux-cve/net/mac80211/iface.c:461)
+- **5.5 Record:** The sibling ath11k driver already advertises a
+  hardware-gated interface address list. Its arithmetic differs
+  slightly. I checked the ath12k candidate’s arithmetic independently
+  for all 128 unicast first octets and every pool size from 2 through
+  16. All 1,920 cases preserved entry zero and produced distinct locally
+  administered unicast secondary addresses. [ath11k
+  implementation](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath11k/mac.c:10272)
+
+### Phase 6 — Local applicability
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. Both hardware entries exist and advertise station and
+  AP modes. Local ath12k registration sets the permanent address and
+  supplies neither an address list nor an address mask. The reported
+  failure path exists here. [Registration site](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath12k/mac.c:14881) · [WCN7850
+  modes](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:483) · [QCC2072
+  modes](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:750)
+- **6.2 Record:** `git apply --check --verbose` accepted every upstream
+  hunk with line offsets only. In a disposable copy, the patch also
+  applied with zero fuzz. The patched `mac.o` and `wifi7/hw.o` both
+  compiled against this tree’s prepared headers with `CONFIG_ATH12K=m`
+  for the build.
+- **6.3 Record:** A path-limited history search found no equivalent fix.
+  Inspection of the current registration code and the driver-wide search
+  for address-list or mask assignments confirmed the omission directly.
+
+### Phase 7 — Subsystem context
+
+- **7.1 Record:** **IMPORTANT**, with driver-specific scope. The change
+  affects Qualcomm ath12k Wi-Fi hardware. All modified files are in
+  ath12k. [Driver Kconfig](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath12k/Kconfig:2)
+- **7.2 Record:** The subsystem is actively maintained. Its latest 20
+  local commits include fixes to management-TX cleanup, NAPI error
+  paths, DMA handling, and RX buffers. The address-selection omission
+  predates that recent activity.
+
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** The affected population is users of WCN7850 hw2.0 or
+  QCC2072 hw1.0 with ath12k enabled who need concurrent interfaces with
+  distinct MACs. Both chip entries advertise a supported station-plus-AP
+  combination subject to the driver’s existing limits. [Combination
+  setup](/home/sasha/linux-
+  cve/drivers/net/wireless/ath/ath12k/mac.c:14450)
+- **8.2 Record:** The trigger is deterministic under the stated
+  conditions. One interface is running, the second receives the same
+  default MAC, and their types require different addresses. An
+  explicitly supplied valid, distinct MAC avoids this collision.
+  Creating the interface through nl80211 requires `CAP_NET_ADMIN` in the
+  applicable namespace. [Explicit address handling](/home/sasha/linux-
+  cve/net/mac80211/iface.c:2352) · [nl80211
+  permission](/home/sasha/linux-cve/net/wireless/nl80211.c:19843) ·
+  [Capability enforcement](/home/sasha/linux-
+  cve/net/netlink/genetlink.c:1186)
+- **8.3 Record:** **MEDIUM severity.** The second interface cannot be
+  brought up, which blocks an advertised networking configuration with
+  default addressing. The verified failure is an errno returned to the
+  caller.
+- **8.4 Record:** **High benefit for affected configurations, low
+  regression risk.** The workaround requires userspace to manage
+  addresses. The fix supplies them once at registration, limits
+  generation to two tested chips, preserves the permanent address, and
+  leaves the driver’s interface-combination limits intact.
+
+### Phase 9 — Synthesis and stable rules
+
+- **9.1 Record:** Evidence for backporting includes a reachable
+  functional failure, existing hardware support for the operation, tests
+  on both enabled chips, two reviews, clean application, and successful
+  local object builds. Factors weighing against it are the available
+  workaround, limited hardware scope, and the size of the default-
+  context diff. Local runtime behavior on physical hardware and the
+  affected-user count remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
+
+  | Criterion | Result | Evidence |
   |---|---|---|
-  | `433f7744cb302` | "Add support for new Area-51 laptops" | v6.19 |
-  | `a584644a490d2` | "Add AWCC support for Alienware x16" | v6.19 |
-  | `7f3c2499da245` | "Add support for Alienware 16X Aurora" | v6.19 |
-  | `bd5914caeb4b2` | "Add G-Mode support to m18 laptops" | v7.0 |
+  | Obviously correct and tested | PASS | Hardware test records,
+  independent QCC2072 address output, arithmetic check, and local
+  compilation |
+  | Fixes a real user-visible bug | PASS | Local mac80211 rejects the
+  duplicate at bring-up |
+  | Important issue | PASS | A supported concurrent configuration fails
+  under default addressing |
+  | Small and contained | PASS | 61 added lines in one driver. The
+  normal three-context diff has 127 changed-plus-context lines, above
+  the documented 100-line limit. The identical change with one context
+  line has 83 and also passes the local apply check |
+  | No new feature or API | PASS | Uses existing `wiphy->addresses` and
+  existing vdev capabilities |
+  | Applies to this tree | PASS | All hunks apply unmodified and both
+  affected objects compile |
 
-  So the maintainers already treat these entries as stable material.
-- **3.4 Author.** A new contributor. The driver's author (Kurt Borja)
-  and the subsystem maintainer (Ilpo) both reviewed it.
-- **3.5 Dependencies.** It only needs `generic_quirks` and the
-  surrounding table entries, all present. The patch applies cleanly
-  (`git apply --check` passed).
+- **9.3 Record:** No automatic exception is needed. This is a hardware-
+  gated correction to default addressing for an existing operation.
+- **9.4 Record:** The verified bring-up failure and narrow, tested
+  remedy justify backporting the commit to v7.3.6.
 
-## Phase 4: Mailing list
+### Verification
 
-- **4.1** `b4 dig -a` shows a single-patch series, v2 (2026-08-28). v1
-  got one reply. v2 only reordered the commit message paragraphs at
-  Kurt's request and fixed whitespace damaged by the mail client. The
-  applied version is the latest.
-- **4.2 Reviewers.** Kurt Borja gave Reviewed-by. The patch went to Hans
-  de Goede, Ilpo Järvinen, the platform-driver-x86 list,
-  Dell.Client.Kernel@dell.com and LKML. Ilpo applied it to review-ilpo-
-  next (b4-ty dated 2026-09-18).
-- **4.3 Bug report.** None. The author tested on their own hardware.
-- **4.4 Series.** Standalone.
-- **4.5 Stable discussion.** A `lei` search for "AAT2250" found only the
-  v1/v2 threads. There was no stable discussion and no objections.
-
-## Phase 5: Code semantics
-
-- **5.1** No functions change; only the table data does.
-- **5.2** The table's only consumer is `alienware_wmax_wmi_init()`,
-  which calls `dmi_first_match(awcc_dmi_table)` once at module init.
-- **5.3** The `awcc` flags then decide whether `alienware_awcc_setup()`
-  registers hwmon (`awcc->hwmon`) and platform profile
-  (`awcc_platform_profile_init()`).
-- **5.4** It is reached on module load, but only on Alienware machines
-  with this exact product name.
-- **5.5** The same pattern is used by about 20 entries in the same
-  table.
-
-## Phase 6: Local tree
-
-- **6.1** The tree is v7.3.6 (`git describe` = v7.3.6; Makefile 7.3.6).
-  The table and quirk structures are present, and the commit
-  (`fee599880ac2d`) is not yet an ancestor of HEAD.
-- **6.2** The patch applies cleanly; the context matches exactly (same
-  blob index `d1b4df91401b1`).
-- **6.3** No AAT2250 or desktop Area-51 entry exists here.
-
-## Phase 7: Subsystem
-
-- **7.1** `drivers/platform/x86/dell`. It is peripheral and only affects
-  Alienware/Dell gaming hardware.
-- **7.2** The file is actively maintained and gets regular DMI
-  additions, most of them Cc: stable.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected.** Owners of the Alienware Area-51 AAT2250
-  desktop.
-- **8.2 Trigger.** Every boot or module load on that machine.
-- **8.3 Severity without the patch.** Fan control, fan and temperature
-  monitoring and thermal profiles are missing, unless the user loads the
-  module with unsafe force parameters. Functionally that is MEDIUM for
-  those users; it is not a crash.
-- **8.4 Risk and benefit.** The benefit is real hardware support on a
-  current shipping desktop. The risk is very low: 8 lines of
-  `__initconst` data, a full-string match that can't collide with other
-  models, and quirks the author tested on the hardware.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- It is a DMI enablement entry, the counterpart of a device ID.
-- It was tested on real hardware and reviewed by the driver author and
-  the maintainer.
-- It applies cleanly.
-- Sibling entries in this same table were explicitly tagged for stable.
-- It cannot affect any other machine.
-
-**Against:** No bug fix in the narrow sense; it's enablement. That is
-the usual situation for quirk and ID additions.
-
-**Unresolved:** None that affects the decision.
-
-**Stable rules:**
-
-| # | Rule | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS (hardware-tested, two reviews)
-|
-| 2 | Real issue | PASS (fan and thermal control unavailable on a real
-machine) |
-| 3 | Important | PASS under the quirk/ID exception |
-| 4 | Small | PASS (+8 lines) |
-| 5 | No new features or APIs | PASS (table entry for an existing
-driver) |
-| 6 | Applies to this tree | PASS (clean) |
-
-**Exception category:** device ID / hardware quirk (DMI match entry for
-an existing driver).
-
-## Verification
-
-- [Phase 1] Read the commit message and tags with `git show
-  fee599880ac2d`: two Reviewed-by, the Link, no Fixes:/Cc: stable.
-- [Phase 2] Read the diff: +8 lines, one DMI entry using
-  `generic_quirks`. Confirmed `generic_quirks` = {hwmon, pprof, !gmode}
-  at `alienware-wmi-wmax.c:83`.
-- [Phase 2] Confirmed `DMI_MATCH` uses `strstr()` (`dmi_scan.c:869`) and
-  that no other table string is a substring of the new one, or the
-  reverse.
-- [Phase 3] `git log` on the file: identified siblings `433f7744cb302`,
-  `a584644a490d2`, `7f3c2499da245` and `bd5914caeb4b2`, all with Cc:
-  stable and all ancestors of HEAD.
-- [Phase 3] `git apply --check` of the format-patch on this tree passed.
-- [Phase 4] `b4 dig -a`: v2 is the only series match. The v2 changelog
-  shows only message and whitespace changes from v1.
-- [Phase 4] Saved the thread with `b4 dig -m`: Kurt Borja's review
-  reply, Ilpo's b4-ty applying it to review-ilpo-next. No NAKs and no
-  stable discussion.
-- [Phase 4] `lei q` for "AAT2250": only the v1/v2 threads exist.
-- [Phase 5] `alienware_wmax_wmi_init()` (line 1649) is the only consumer
-  of `awcc_dmi_table`. Without a match, `awcc` stays NULL unless force_*
-  parameters are given.
-- [Phase 6] `git describe HEAD` = v7.3.6. `git merge-base --is-ancestor
-  fee599880ac2d HEAD` is false, so the commit is not yet in this tree.
-- UNVERIFIED: whether the BIOS behaves the same on versions other than
-  1.6.0. The author tested only 1.6.0, and this doesn't affect the
-  decision.
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the repository root and HEAD, checked the Makefile
+version, found the upstream commit by path-limited subject search, and
+read the full message and trailers. Initial sandbox commands failed
+before execution because `/tmp` had exhausted its inode allocation. The
+checkout checks succeeded on retry. The matching project directory had
+no `memory/` subdirectory. |
+| 2 | Read the full upstream diff and `git show --numstat`. Counted
+`+1`, `+54`, and `+6`. Checked every hardware initializer, allocation
+branch, registration call site, and cleanup path. |
+| 3 | Ran scoped blame on all three files, inspected the original driver
+and device-enablement commits, and checked release boundaries and local
+ancestry with `git merge-base --is-ancestor`. Examined file, author, and
+function histories and the local maintainer entry. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read v1 through v4, the
+QCC2072 test, review replies, and the maintainer response. Direct web
+fetches failed, including HTTP 403 responses. The b4 archive supplied
+the messages. An initial archive API query lacked configuration and was
+rerun successfully. Searches found no separate earlier matching report
+or stable-specific discussion. |
+| 5 | Traced registration, nl80211 creation, mac80211 assignment and
+open, and WMI vdev creation in source. Compared ath11k and exhaustively
+checked the first-octet arithmetic. An initial search included the
+obsolete `ath12k/hw.c` pathname. The active hardware table was verified
+in `ath12k/wifi7/hw.c`. |
+| 6 | Verified v7.3.6, searched the local driver and history for an
+equivalent fix, checked every hunk, applied the patch in a disposable
+copy, and compiled both changed objects. The checkout’s saved
+configuration has ath12k disabled. The build override was confined to
+the object check. |
+| 7 | Read ath12k Kconfig and `MAINTAINERS`, and inspected the 20 most
+recent path-limited subsystem commits. |
+| 8 | Checked hardware mode tables, combination limits, duplicate-
+address exceptions, explicit-MAC handling, and the netlink capability
+check. These establish the trigger, workaround, privilege requirement,
+and functional impact. |
+| 9 | Read the checkout’s stable rules, counted context at both diff
+settings, verified both forms apply, and confirmed the upstream commit
+is an ancestor of `origin/master`. **Unverified:** a local physical-
+hardware run, a full kernel or module link, and the number of affected
+users. |
 
 **YES**
 
- drivers/platform/x86/dell/alienware-wmi-wmax.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/net/wireless/ath/ath12k/hw.h       |  1 +
+ drivers/net/wireless/ath/ath12k/mac.c      | 54 ++++++++++++++++++++++
+ drivers/net/wireless/ath/ath12k/wifi7/hw.c |  6 +++
+ 3 files changed, 61 insertions(+)
 
-diff --git a/drivers/platform/x86/dell/alienware-wmi-wmax.c b/drivers/platform/x86/dell/alienware-wmi-wmax.c
-index d1b4df91401b1..2b0ffcb56a95e 100644
---- a/drivers/platform/x86/dell/alienware-wmi-wmax.c
-+++ b/drivers/platform/x86/dell/alienware-wmi-wmax.c
-@@ -121,6 +121,14 @@ static const struct dmi_system_id awcc_dmi_table[] __initconst = {
+diff --git a/drivers/net/wireless/ath/ath12k/hw.h b/drivers/net/wireless/ath/ath12k/hw.h
+index 98a6634ff1e81..a55d08e89aba2 100644
+--- a/drivers/net/wireless/ath/ath12k/hw.h
++++ b/drivers/net/wireless/ath/ath12k/hw.h
+@@ -239,6 +239,7 @@ struct ath12k_hw_params {
+ 	} client;
+ 
+ 	bool host_alloc_ml_id;
++	bool advertise_iface_mac_pool;
+ };
+ 
+ struct ath12k_hw_ops {
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index beccf11eb8aad..8623500ce9d5a 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -14757,6 +14757,56 @@ static void ath12k_mac_cleanup_unregister(struct ath12k *ar)
+ 	kfree(ar->mac.sbands[NL80211_BAND_6GHZ].channels);
+ }
+ 
++static void ath12k_mac_cleanup_mac_address_list(struct ath12k_hw *ah)
++{
++	kfree(ah->hw->wiphy->addresses);
++	ah->hw->wiphy->addresses = NULL;
++	ah->hw->wiphy->n_addresses = 0;
++}
++
++static void ath12k_mac_setup_mac_address_list(struct ath12k_hw *ah,
++					      const u8 *mac_addr)
++{
++	struct mac_address *addresses;
++	struct ath12k *ar;
++	u16 n_addresses;
++	int i;
++
++	/*
++	 * wiphy->addresses is per wiphy, so the generated interface MAC
++	 * pool is advertised for the whole ath12k_hw. The hw_params flag is
++	 * expected to be consistent across all radios in an ath12k_hw, so
++	 * use the first radio as the source.
++	 */
++	ar = ath12k_ah_to_ar(ah, 0);
++	if (!ar->ab->hw_params->advertise_iface_mac_pool)
++		return;
++
++	/*
++	 * Only the upper nibble of the first octet is varied, so at most 16
++	 * addresses can be derived from one base.
++	 */
++	n_addresses = min_t(u16, TARGET_NUM_VDEVS(ar->ab), 16);
++	if (n_addresses <= 1)
++		return;
++
++	addresses = kzalloc_objs(*addresses, n_addresses);
++	if (!addresses)
++		return;
++
++	ether_addr_copy(addresses[0].addr, mac_addr);
++	for (i = 1; i < n_addresses; i++) {
++		ether_addr_copy(addresses[i].addr, mac_addr);
++		/* set Local Administered Address bit */
++		addresses[i].addr[0] |= 0x2;
++
++		addresses[i].addr[0] += i << 4;
++	}
++
++	ah->hw->wiphy->addresses = addresses;
++	ah->hw->wiphy->n_addresses = n_addresses;
++}
++
+ static void ath12k_mac_hw_unregister(struct ath12k_hw *ah)
+ {
+ 	struct ieee80211_hw *hw = ah->hw;
+@@ -14776,6 +14826,7 @@ static void ath12k_mac_hw_unregister(struct ath12k_hw *ah)
+ 		ath12k_mac_cleanup_unregister(ar);
+ 
+ 	ath12k_mac_cleanup_iface_combinations(ah);
++	ath12k_mac_cleanup_mac_address_list(ah);
+ 
+ 	SET_IEEE80211_DEV(hw, NULL);
+ }
+@@ -14892,6 +14943,7 @@ static int ath12k_mac_hw_register(struct ath12k_hw *ah)
+ 	wiphy->available_antennas_tx = antennas_tx;
+ 
+ 	SET_IEEE80211_PERM_ADDR(hw, mac_addr);
++	ath12k_mac_setup_mac_address_list(ah, mac_addr);
+ 	SET_IEEE80211_DEV(hw, ab->dev);
+ 
+ 	ret = ath12k_mac_setup_iface_combinations(ah);
+@@ -15113,6 +15165,8 @@ static int ath12k_mac_hw_register(struct ath12k_hw *ah)
+ 		ath12k_mac_cleanup_unregister(ar);
+ 	}
+ 
++	ath12k_mac_cleanup_mac_address_list(ah);
++
+ 	SET_IEEE80211_DEV(hw, NULL);
+ 
+ 	return ret;
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+index e53f4ccb9ef32..ecffe85339497 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+@@ -447,6 +447,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
  		},
- 		.driver_data = &g_series_quirks,
+ 
+ 		.host_alloc_ml_id = true,
++		.advertise_iface_mac_pool = false,
  	},
-+	{
-+		.ident = "Alienware Area-51 AAT2250",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Alienware"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "Alienware Area-51 AAT2250"),
-+		},
-+		.driver_data = &generic_quirks,
-+	},
  	{
- 		.ident = "Alienware Area-51m",
- 		.matches = {
+ 		.name = "wcn7850 hw2.0",
+@@ -542,6 +543,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		},
+ 
+ 		.host_alloc_ml_id = false,
++		.advertise_iface_mac_pool = true,
+ 	},
+ 	{
+ 		.name = "qcn9274 hw2.0",
+@@ -633,6 +635,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		},
+ 
+ 		.host_alloc_ml_id = true,
++		.advertise_iface_mac_pool = false,
+ 	},
+ 	{
+ 		.name = "ipq5332 hw1.0",
+@@ -718,6 +721,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		},
+ 
+ 		.host_alloc_ml_id = true,
++		.advertise_iface_mac_pool = false,
+ 	},
+ 	{
+ 		.name = "qcc2072 hw1.0",
+@@ -814,6 +818,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		},
+ 
+ 		.host_alloc_ml_id = false,
++		.advertise_iface_mac_pool = true,
+ 	},
+ 	{
+ 		.name = "ipq5424 hw1.0",
+@@ -902,6 +907,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		},
+ 
+ 		.host_alloc_ml_id = true,
++		.advertise_iface_mac_pool = false,
+ 	},
+ };
+ 
 -- 
 2.53.0
 
