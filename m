@@ -1,94 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797891339;
-	b=aDepQhDBrmhjluFRFQD+B1HZK3B4dmoCbSMInX/vPAXPt4QihJrS3kfMHBBiDXBPx4rB
-	 /xY4jdv+MssWI4IVlGw00Ef4Q0Gx7F+g6Yb5JdaqJb/FwE+SgzS49LYXMjATLDmpdr6MV
-	 hO82XY9t6TOyVvMQcbu+cxwarlnF1xGe5/snwC5OPM1LssYCXe6Fn5ZnEds8Ho8WHSHOI
-	 6bg8vz0sdnCdKPlZz+eURDbV3gPr7vjcEhrSf0URwVlI5Xa7RbDBB5ZMl8aU4h+BCeZ/5
-	 4FGvNmQRLiEySl9cv7NCiWeqzLFp/SSElcGRyEjPjx8Fs0Cyyg33vfEuFcuvkmTaazw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797891339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zyYGwLwMtTs9+FcBGWU89qXN7e0Kik5Hv/fATYjMFHw=;
-	b=X8wKjVv4L+Kni3b5s6MEv5n+ygXOGFBBf0QCTI6VEjgHukBFy62tY/yrUNDTY0LIFOk7
-	 JOwbVPYM0yTuragTij4gCYeBuQ/U3wOAgnzL476rC4HYkQ2SIJfUt01u+1Dl+lASmd+KM
-	 fH2inF5enNxcaiurbGaW7A6K3uHb32QuFC0cArl/+rSVR7QOGbDQCIVcTWPdELEXAtrqc
-	 oJcMhdTQ/iZ3G5BLo4hSxcKA+UHSnSuyqWzmawnKQvwP7AUI5agxhXL1uWIjDSU5mNDyh
-	 OCcSulIfCywgcBt0BN1NnQe5a2CX78eOcFf1EWicpUc66eodp9nEgBp7UyvEd9Qv7dw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qm8N1Ruq;
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.119
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797891430;
+	b=m0+6cI7bAXYlUb4BLCN68ZHJJL7Dm5WHwo7Ylwy8YAXhhzUDxQYXTHWuM8ZVMGW/YzyJ
+	 ii6xj5T5nKNXeHcR4V9f4Aahg4wOYTEgRqXWYIRE7QdczG3NvCZee3abdtpHDhL3kydGw
+	 8zMEqe5Ee825/UbY7RJWTsEfMG+zidvE5HbGqwezwShF2yPJCn8dKEhsieViRwWAGVYIk
+	 2CUPGz20gZp/GUkTAjQsUUbfleD1xNaOSUKE7psHNHxCwXIOwhKFwW5FKvbhWjqipShDq
+	 eEYT5CQ2+fZFkLn7UsC1+QvWheb9lTnFj+4/nNSY+ZX8zHUY7LGJTgf7SfrFKC2MOpA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797891430;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=RYc7lRlOoBcO2mSwOXMiohdHtDqbMzZ4rV0uiBCGurU=;
+	b=xkh3F5uN354rGeXRZ2x2LIcqT5CAyvHP85JWMVf94t+l1StV4l9LOYFo4qURSTqggN26
+	 rH1Q4bD6EGjt+HH7dWNhNR6a7+PrWCt6rHsi0jhhD5Skr9wVftomLr3fr1ZE/KTh/2F0k
+	 fAJIykObbckOarNRBWQCQuD1RDnvlLc6QRx8vrzxkwKN5FpY4k2CVdwWZREjF3rF/mOAM
+	 qjLGj7DePbi4vtbkqmJJbKjImutKpPNKgXgshvcMT5RFZywYNT7yRsB3OZd4NXZLZfXAj
+	 kSDTlWYwHNNH3+t68157esNkY4jTqfLgOBGkuNeCHLdzfT+nzKNsFmnXor7TTEKAq7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bmak.me;
+	spf=pass smtp.mailfrom=bmak.me;
+	dkim=pass header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=EQNP1qzE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.119
+Received: from sender6-pp-f119.zoho.com (sender6-pp-f119.zoho.com [165.173.180.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8053C606A333
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 22:15:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8053C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E74606A31A;
+	Mon, 21 Dec 2026 22:17:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7E74606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bmak.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bmak.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qm8N1Ruq
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-720bbdbdbfbso145326eaf.3
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 14:15:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797891338; x=1798496138; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zyYGwLwMtTs9+FcBGWU89qXN7e0Kik5Hv/fATYjMFHw=;
-        b=qm8N1Ruq38zFa/7F+ku2n6nESnUAMYRJaHFzbCbcjKTRRRD2LYfATW6ZXlPDdOMdWa
-         M9X9cQNnUk8jNUm5/34s5sXeDZwX3ndVABTRtKdxC+K6FhlrVWoQHBBb9SELpAkwSjmM
-         iFKGWfdbKWXg30F0Uog/7eIQqdhXAeczGN7xKjsmfWDE8yIYq9SnvhUvaqlVwdMG2f5W
-         fow8yfoqmOnBR0p3R95vFXNhd2P/21rAbs8RHbNuE/UmGbC96pf2lZ14hH0fXW1efkX1
-         Te9NplfGr9vYxhTdJhyZMMo3yIFvpmqTQwc1nSQBl547694eCi0Ywvz58nOK73O8E2p/
-         gPBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797891338; x=1798496138;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zyYGwLwMtTs9+FcBGWU89qXN7e0Kik5Hv/fATYjMFHw=;
-        b=Ep5M9Cak4Puxl2iHwZ0+gZhdA6KnNfXF3xzninvOnaTZQM+/ZGFzXXbJI428jYGozs
-         GM7rLcZmX4+OvmbbloDGugIrOfYybrxHN2FfaYKdeb9/QagOwMvlLhdekT2l82fiQYCG
-         1Z7YzfMEGamGt0vR3O8mG/RL5qdjA9fnmLNYgek/4KeFs7jWGx5B/Ie8wRRPPkz9KgEF
-         iIwtx9MoEYjzerWxUDiQ9T+vu2lTUBVNFk+uaRFvpxfP8EZy11Wz8lYnIBzpv5gfO+rR
-         Ks8lN4Gy7LjVWxG4E9jvJt8ayosvlIiPxLd9X5Lk+gT+f9RVTGUrNYq2iXDkoOUy5+q6
-         QOew==
-X-Forwarded-Encrypted: i=1; AL+hErFZB6W5a8D+Zq+2u5fAYQW+XlBPgKlgAgCVKBueGaSfuZKqdnKj9N68b6mM5erLI4bNKk6fJ4w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHbRyy140o9lwpNUWZqmrRKBx2csUX4L1QEKLBYpKiFwmSfoAj
-	gktFu+aCq1QK9Z0p05BHtNEnN8H4VzleZ0woQC58J/YnjzrnnHzGGhrOVatbPs4l
-X-Gm-Gg: AZFdTZepxs8Nl434+JhmJxvLcgNIWGKDIFanPHjiPtmNfN7OrGVEdNTFBoHpTsBA1fi
-	2pSJ6vw+O+SsF0RU796Je7EhM6KgoVYXcEE7asiDLa8Nr/Gz8CLjgDGBS/fOgEeAw3agwmZkcuH
-	cRKPjnyG24qRycmxMOw2WVAMTCTYJ3eINoKEQwS2taMLa+Wag06uHMoMA52knf3JOXMQiN31Dq/
-	D/qBDpRqzoIP5/UO/DnvTH602poSSma2hsBrkpYXz+EWK86BhVxDviadrKRbtzI48GKMQzO7b5z
-	FjAPr0pto3U38vFuZmk6b7L0cwWDeKuxoyl9wFuVTA7Zin9BtePK9e32juZHPs0v9QHF+6m9Apy
-	Ou6Mm06T8kBU6KG6VVh1Z0Wd3v3VTSVx3dNa5//iamibHq1x1/GxfqE+EWH4vXWCIx0GJ9KkxXA
-	Bk4+Y9T4r6EAGxtbLuAIYcEm6AySPw0uq2JZfY5LU0ZFSteoSHm2FewP+00aYapzMvRwAz80bZ3
-	rTqx3/0oHEzxm7CEK7DfV4/A3O7AuC4GupzQJSTKlgOR8szm6RKtLRsflz5ZqZFGvsM7402NG/7
-	FZXoMyjfvMyDGHS0rhefJvgJS3vrUnotpXpdfeHHDF8R/AUvBXFSsPRs32MKM1BwaBt7h4Ulxrr
-	SMh/tRK4rbJzPRpyMxNYQO+bYl0vCWh1dt8EHktZPA0W4TB/owQ2GGWsTEbY=
-X-Received: by 2002:a05:6820:c8d:b0:725:ffb1:facf with SMTP id 006d021491bc7-73ac93ba91dmr64830eaf.90.1797891338294;
-        Mon, 21 Dec 2026 14:15:38 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6a4bff4esm6161629eaf.10.2026.12.21.14.15.37
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 14:15:37 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	linux-pci@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=EQNP1qzE
+ARC-Seal: i=1; a=rsa-sha256; t=1797891365; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=ZC+pTVOg3qb6mk4kcMkQQaE3Zxb6z0cl1hsD5pB0ocJnTE8zRYHA5dmXTnCQkFJSxBoFns15Wr1GwxIiyHB8cCndRZcVDsTPIChPqBZe9hPyTVL52jkq1WYdVvBWLrjrH7ytCjRwyd57P10dX2hM49TS4rCTTIbsigyL92Mq4Yc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797891365; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=RYc7lRlOoBcO2mSwOXMiohdHtDqbMzZ4rV0uiBCGurU=; 
+	b=dsicGAjSJEeI6kcNgFLJgzbf+0293V6ehtey31o6kk3+9awcuA0H230gNjeRrKv+vHbBpq0nyOUH6r0QPq78nC2tFbtVy1OAcVUezIhxSRjX7rJcmc5UUhBdp7hGvtxi+9K82nZPfZAswEgaShGYi1XHG2QfdnPf4vs+NDkAwJo=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=EQNP1qzE0x1Xp6sc11YpswHthm5Y0oPCvaseQr5QOeqcmbdnpLdU/PWXg80fhkxZPl3RT2WzV9KwKYBXRfqtDBqnOnuwC27poPVD/0NdgVq67nnJgo1VfDoLz4ZdsGeyQsetECc2OJNTBfm7sQIKNzNR9A85Oyp4RgY9f2J595A=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=RYc7lRlOoBcO2mSwOXMiohdHtDqbMzZ4rV0uiBCGurU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797891364623686.441061690848;
+	Mon, 21 Dec 2026 14:16:04 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Guenter Roeck <linux@roeck-us.net>,
+	Jean Delvare <jdelvare@suse.com>
+Cc: linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Frank Crawford <frank@crawford.emu.id.au>,
+	Brian Mak <brian@bmak.me>,
 	stable@vger.kernel.org
-Subject: [PATCH] PCI: Keep the size found in a bridge memory window as optional size
+Subject: [PATCH v2 1/9] hwmon: (it87) Restore start pwm value when leaving manual mode
 Date: Mon, 21 Dec 2026 14:15:34 -0800
-Message-Id: <20261221221534.54405-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+Message-ID: <20261221221542.12374-2-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221221542.12374-1-brian@bmak.me>
+References: <20261221221542.12374-1-brian@bmak.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,87 +75,124 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Until commit f909e3ee3ed1 ("PCI: Remove old_size limit from bridge window
-sizing"), pbus_size_mem() did not size an unassigned bridge window
-smaller than the size its resource had. Now a bridge with nothing behind
-it loses its memory windows when they are sized again, for example after
-the bridge was removed and rescanned: they are disabled as unused.
+On chips with the newer automatic fan control, the start pwm value of the
+fan curve and the manual duty cycle share a register. Setting a manual duty
+cycle overwrites the start value. When switching back to automatic mode,
+the last manual duty cycle is then used as the start value of the curve.
 
-Such a bridge can have hotplug slots. For a conventional PCI bridge that
-was found at boot or by a rescan and whose slots are handled by acpiphp,
-is_hotplug_bridge is not set and no reserve is added, so the windows that
-firmware had set up were the only room for a card added later. That card
-now gets no memory:
+This was found while adding support for the IT8696E. A fan which was set to
+full speed in manual mode kept running at full speed after switching back
+to automatic mode.
 
-  pci 0000:04:01.0: BAR 0 [mem size 0x00020000]: can't assign; no space
-  pci 0000:04:01.0: BAR 0 [mem size 0x00020000]: failed to assign
-  e1000 0000:04:01.0: probe with driver e1000 failed with error -5
+Remember the start value while the channel is in manual mode, and write it
+back when automatic mode is selected.
 
-Request the size found in the window as its optional size, which is
-given up when it does not fit. Do this only for a window that still holds
-the range read from the bridge. A window that was released, as in the BAR
-resize that the commit fixed, or that could not be claimed or assigned
-starts at 0 or has IORESOURCE_UNSET, and a window that was sized as
-unused before has IORESOURCE_DISABLED. A bridge that gets a hotplug
-reserve asks for that reserve only, as before.
+For the same reason, writing pwmN_auto_start in manual mode changes the
+current fan speed, and reading it returns the manual duty cycle. Report the
+remembered value instead, and apply a new value when automatic mode is
+selected.
 
-Fixes: f909e3ee3ed1 ("PCI: Remove old_size limit from bridge window sizing")
+If a channel has been in manual mode since the driver was loaded, the start
+value is not known, and the behavior does not change unless the user sets
+pwmN_auto_start.
+
+Fixes: 6229cdb23648 ("hwmon: (it87) Fix manual fan speed control on IT8721F")
+Fixes: 2cbb9c370fe3 ("hwmon: (it87) Support automatic pwm control on newer chips")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Signed-off-by: Brian Mak <brian@bmak.me>
 ---
-Tested in QEMU (x86-64, i440fx and q35, SeaBIOS) on pci/next: eight
-topologies, six "pci=" settings, 22 steps each (rescan, remove and
-rescan of devices and of bridges, SR-IOV, hot-add through acpiphp and
-pciehp, resource_alignment); every device, resource and driver
-compared with the unpatched kernel after each step. Without the patch
-the card added below the rescanned bridge fails as above; with it the
-card works, as on 6.1 and on the parent of f909e3ee3ed1. With
-pci=hpmemsize=0,hpiosize=0 the unpatched kernel fails the same way for
-PCIe root ports whose slots acpiphp handles (QEMU q35), and the patch
-fixes that too.
+ drivers/hwmon/it87.c | 42 +++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 37 insertions(+), 5 deletions(-)
 
-One step is worse with the patch: a 512 MiB BAR found by a later
-rescan below that bridge is not assigned, because the kept window is
-not sized again. The parent of f909e3ee3ed1 and 6.1 do the same, and
-so does the unpatched kernel when the bridge was never removed.
-
-The old size is part of the window's one optional request: when it
-does not fit, the optional sizes of the devices below (ROM, VF BARs)
-are not added either, as with a hotplug reserve. Before the commit the
-old size was required.
-
-Not changed: a bridge with a hotplug reserve gets only that reserve
-after a rescan, also where firmware had given it more (QEMU
-pcie-root-port pref64-reserve=).
-
-Not tested: a BAR resize (no such device in QEMU 7.2) and other
-architectures. By reading: where pci_read_bridge_bases() is not called
-(arm64, riscv), the window resource starts at 0 and the patch does
-nothing.
-
-Found with the help of an AI coding assistant.
-
- drivers/pci/setup-bus.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index e9b6fe8ee52d..9ce277dc8ab7 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -1304,6 +1304,10 @@ static void pbus_size_mem(struct pci_bus *bus, struct resource *b_res,
- 	if (resource_assigned(b_res))
- 		return;
+diff --git a/drivers/hwmon/it87.c b/drivers/hwmon/it87.c
+index d0bfc8e3fa08..e72271800f7f 100644
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -735,6 +735,7 @@ struct it87_data {
  
-+	if (realloc_head && !add_size && b_res->start &&
-+	    !(b_res->flags & (IORESOURCE_UNSET | IORESOURCE_DISABLED)))
-+		add_size = resource_size(b_res);
+ 	/* Automatic fan speed control registers */
+ 	u8 auto_pwm[NUM_AUTO_PWM][4];	/* [nr][3] is hard-coded */
++	u8 has_auto_start;	/* Bitfield, auto_pwm[nr][0] is known */
+ 	s8 auto_temp[NUM_AUTO_PWM][5];	/* [nr][0] is point1_temp_hyst */
+ };
+ 
+@@ -1035,9 +1036,17 @@ static void it87_update_pwm_ctrl(struct it87_data *data, int nr)
+ 		/*
+ 		 * 0: start pwm value (base + 3)
+ 		 * 1: pwm slope (base + 4, 1/8th pwm)
++		 *
++		 * The start pwm value and the manual duty cycle share a
++		 * register. In manual mode, keep the last known start value.
+ 		 */
+-		data->auto_pwm[nr][0] =
+-			it87_read_value(data, IT87_REG_AUTO_TEMP(nr, 3));
++		if (data->pwm_ctrl[nr] & 0x80) {
++			data->auto_pwm[nr][0] = data->pwm_duty[nr];
++			data->has_auto_start |= BIT(nr);
++		} else if (!(data->has_auto_start & BIT(nr))) {
++			/* Not known yet, use the manual duty cycle */
++			data->auto_pwm[nr][0] = data->pwm_duty[nr];
++		}
+ 		data->auto_pwm[nr][1] =
+ 			it87_read_value(data, IT87_REG_AUTO_TEMP(nr, 4));
+ 	}
+@@ -1739,6 +1748,10 @@ static ssize_t set_pwm_enable(struct device *dev, struct device_attribute *attr,
+ 	if (err)
+ 		return err;
+ 
++	/* Get the start pwm value before it is overwritten in manual mode */
++	if (has_newer_autopwm(data))
++		it87_update_pwm_ctrl(data, nr);
 +
- 	max_order = 0;
- 	size = 0;
+ 	if (val == 0) {
+ 		if (nr < 3 && has_fanctl_onoff(data)) {
+ 			int tmp;
+@@ -1775,8 +1788,13 @@ static ssize_t set_pwm_enable(struct device *dev, struct device_attribute *attr,
+ 			ctrl = pwm_temp_map_set(data,
+ 						data->pwm_ctrl[nr] & ~0x80,
+ 						data->pwm_temp_map[nr]);
+-			if (val != 1)
++			if (val != 1) {
+ 				ctrl |= 0x80;
++				/* Replace manual duty cycle with start value */
++				data->pwm_duty[nr] = data->auto_pwm[nr][0];
++				it87_write_value(data, IT87_REG_PWM_DUTY[nr],
++						 data->pwm_duty[nr]);
++			}
+ 		} else {
+ 			ctrl = val == 1 ? data->pwm_duty[nr] :
+ 				pwm_temp_map_set(data, 0x80,
+@@ -1975,12 +1993,26 @@ static ssize_t set_auto_pwm(struct device *dev, struct device_attribute *attr,
+ 	if (err)
+ 		return err;
  
-
-base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
+-	data->auto_pwm[nr][point] = pwm_to_reg(data, val);
++	/* Get the current mode, this can overwrite the start pwm value */
+ 	if (has_newer_autopwm(data))
++		it87_update_pwm_ctrl(data, nr);
++
++	data->auto_pwm[nr][point] = pwm_to_reg(data, val);
++	if (has_newer_autopwm(data)) {
++		data->has_auto_start |= BIT(nr);
++		/*
++		 * In manual mode, the register holds the duty cycle. Write
++		 * the start value when switching to automatic mode.
++		 */
++		if (!(data->pwm_ctrl[nr] & 0x80))
++			goto unlock;
++		data->pwm_duty[nr] = data->auto_pwm[nr][point];
+ 		regaddr = IT87_REG_AUTO_TEMP(nr, 3);
+-	else
++	} else {
+ 		regaddr = IT87_REG_AUTO_PWM(nr, point);
++	}
+ 	it87_write_value(data, regaddr, data->auto_pwm[nr][point]);
++unlock:
+ 	it87_unlock(data);
+ 	return count;
+ }
 -- 
-2.39.3 (Apple Git-146)
+2.56.1
 
