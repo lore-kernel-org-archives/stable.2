@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797841239;
-	b=Nofx4+EmoIOXYB0jJu1ZrTp/4eeyr35+TmXSDSLozAL/EWLD3Jlg07+HIFWZoguvmOsl
-	 e+qsF1o4rQm1EOkU2qA3tJfGiV0p0eH9sIZ1+r0mjJRntRuOSXOwsdM+nEvNTmqmOKHg3
-	 ZZkVbLk06uMn1rq4B+SLf30ACuUXauZEAR/+wB1H8AF5dXZWEfMwzDfdtmLEvN6RTuEPf
-	 nxzf77x4H76rCacx8dzHmUVmjyPZCiP+blTMUQbeBJfJPdVQa3zaEbCu16YEC8fOZ9Psv
-	 Ah8Di2F7bfbEsdl/j44ZMpO0gpoNn/elOnGPLQfXYoWeJThD6Nr4OxtDD97S5zhdI9A==
+	t=1797841236;
+	b=t9c5Aevtt4zqc0Rui+6LuKV/r4JneJUg93NwV/CgNRug+EdLmcAxkD3MTXDjxBoc3bWP
+	 4upu1ieV+S9e06da1AfyUUAECpbPt9cAjE6biCD/AIax42lbSPLGuvW0Fi37eggywSl4d
+	 C8t0VmDicXeOYf+aumxpmhTzp6+wXAZpHOkVjrDJeN+Z03//48Nkzu4K/kfTL9xoNa8tB
+	 96lwEK/q7LL4C1zXl6NJ+yzlmSSHUR6iIEi/yRrSMbHL37td8hD5vld69zY4VBwgM7pvq
+	 +na3rV/u1GOUHa1pMO4Uj98OwwdT5iqtJ/i/RWrEeOugkvAgFnSGBNoTas4vVczo4Zg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797841236;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZAfWWbSo++0tteloEijlm4GkibH/1FpJ1XfL8evVhfM=;
-	b=2Dom0cPU3UBbwwoDubgdBjwhVF+vuZQJ51akcvVsv/E7qOBnmboa15ndG1MajjrvbWV6
-	 XTYGYfALfxwpgbUrvNEjRlNp7vgVnRHjCn9G5Hk7abwE4WtuvXarIwbcWGRfK7dVpfzNE
-	 o65VcAHahW0sel0+3Fy/Upx3tCSgnxDDioPH3KbypOqdBzQyMoDI1wBsmUgvW2DeT8Yz6
-	 sgmAbthdL9inCzPPHQFVNGP+wkV+Un0vhmJKu7hNXj2IRZ5O2WLG9OkVfzJpwYebu0mEx
-	 TFhQcCGBiiackZjgEIEW0S2ULnfXOXAkmaH2pA/QvpJF8rXTzucs2vcen5WBts1kKwg==
+	bh=a/9BFDVWHVtna5coNYOVZM/rWe4L5ecmaxFVg2mAvhI=;
+	b=FJKGJSuPr1wrVuWb8FdujBtBsZ3MsAu+W0mLyr4QIYzXyMTnXqqr8DLv2c7ZGWt/1d4A
+	 Z7U0Kdy6WwivLaOXUNbIiR3rLe6EYP2SNy2nzIcudlVe+cRjlO17luFEmghA7ewySqZd2
+	 Hk3dmAii+4jUaIiGjEnrH6S+q6h1AieJN/9K82fQRulRorU6SfaJecKrenpCRhgHCbXny
+	 WHFohvwNn5+8zWM8VBUOqCLafPOTiUfxelQRMDq+/dzcBiIMG3HmyxsVF/Ths//ipFR0d
+	 8xIvKRcDxqIuf2n9t5IlY/WwXRS/TYssB/gAZK7oHDV5pkKMiWPp0hrqBBHRIlIU3vQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XCRhf0wh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEYEazoy;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB5D60A382F;
-	Mon, 21 Dec 2026 08:20:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F5460A2611;
+	Mon, 21 Dec 2026 08:20:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XCRhf0wh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEYEazoy
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797841238;
-	b=PMltYo8bvuVfbGYDPUcBF9IEiMp9D8B0Uftfhjqo+zGsjFSNcoqn0dukxhPn0YVkk02V
-	 2IASG6jKLcdn89kJRWOItckqTl6a5vBlIQ7K9kKUQFkRTzStbGYBhJth2zOWgbUWbKEcV
-	 T5gp1sZ0o4QILyL+qJYBuAALVkqOyUFwGMQBLISw/D7ZKej8k0uYCW0O7SHYe4ewdl4V/
-	 XY7pxpy1IHeyGbUksM0GyqHg1hFQ0tByz4qfZsEjRno8cv+AzCrWAmW4zm+NFT+4czm9E
-	 Fvh0KF4p+X10YQf1vVmy4rSSC2uCZljlJSjjHp3g/zdb74SNtLf43OmZXsO6ozWwW+w==
+	t=1797841236;
+	b=z5/bYAOvIvU6BBWTafsSgJfW0Qihiz6TwrSAVosLjn4PDnBlJMggSKCis3yiVUD8VYL3
+	 UtjJo5rwEvivkM6ymADH8IFDA1fMnANHUJJ0ij6Vqm1udb/lEy3P2q/uUF7ZwSsUntjtJ
+	 cXX8LOXq6l+GMRlwuk6BFq3y9spIyP0xeBrrCD/SB257xOsbUI/b1Gy9HI1GZ+49m5at6
+	 udBVTbfVSnc40XYYuGBDECetFElbmhRJujWu1swA6+5yaenzqCw6eguyqJyPiCoRkkaoi
+	 Q1Z7JtIXVjkNrPjgVjC/h6wn2ZMEG3AkCR10X3BHGOoczdAKyM2qOx7OfNro9PHqNUw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797841238;
+	c=relaxed/relaxed; t=1797841236;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZAfWWbSo++0tteloEijlm4GkibH/1FpJ1XfL8evVhfM=;
-	b=XVeznzXRyyJj/WuyBpUf/hc/XHuu2FwYxyqPM7pyCRAokInjo3F0dWd2yoA9+ytz9TAp
-	 suRemNySNftKe9fNmrGhz/YWtwkGV7QHWgTmn9wjCYdrStb3lUWp0lTE9wZMZb9btTTCm
-	 tUCP2Sm0QfCul59+bLpdhX920VYbVfcPgum5sabbX8BpxSjxG0Rbgmj1BV1aa+2iUidMs
-	 /VZ4nB0wP7uqgsISGEyW48i4vruv2byjK9karAktbh2XkGxdp4biE9zUfD2GeJw3X1D6R
-	 9oKH/AwsmuOEXoDfk39jSsM8CjR1VbYQBME91vUrhKh+MfTz8rrSlJckesK2fDHQDuQ==
+	bh=a/9BFDVWHVtna5coNYOVZM/rWe4L5ecmaxFVg2mAvhI=;
+	b=Qd3GKjirq7HgY2AVFXI3xFPoL2Af1Rk2YH9Qgd3q+p3b5hVolwqcyi4OGqSZE+mje1hv
+	 VoVccdeaI3JFPx0puHi7s5qjO3zpnJN48Je+XgiSkdD7futgMpl4nR2ViL7ZWHejvBlNi
+	 UVMwInbtI3jAQ4yQUxHcx6rI4u8CV/gA4/+/KrWbfbfFrMWL+iuw6fMCBXxV2qCqn5KCT
+	 /570x6xhqP3pzJ8AJpNBX6ThgHFrjdjlGxE9SIToq4Iwxw/wrdeH/VKqws2KP8x1xfA+3
+	 ZHwQZ9+3i1/4+SKCsH2OVu/J/uX9Jh25dl4in0dFnXlyVpCdSxCnWrHejsULi1E4hjg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8A71D1F000DB;
-	Mon, 21 Dec 2026 08:20:36 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 154D41F000DE;
+	Mon, 21 Dec 2026 08:20:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797841238;
-	bh=ZAfWWbSo++0tteloEijlm4GkibH/1FpJ1XfL8evVhfM=;
+	s=k20260515; t=1797841236;
+	bh=a/9BFDVWHVtna5coNYOVZM/rWe4L5ecmaxFVg2mAvhI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XCRhf0whAHA35Loga6mZEVjHaNlbcpslPFbFfzIjQEcj2yq9vnuuvuySOmAebjxrG
-	 fcfb2Xw6+e2oh6TEohhrkpEbGDH92pL5j1oq2ZYuJi7G5xsyOtXnnjLuduNMqG2Lds
-	 1Gl2stzfsZYKSQ9QIog4drYLhVpcfKMy4P/D1kDvIsJImgjjFhq7g5IY1qp4HR9u3i
-	 TT0VAWN61OlmrHUU6mL4UN6LBZtUwkhq/yJgDycSB6Afd/xehlVQpZ8jvKEczskI/T
-	 C6hAMwdg3vPYmWbC73SsPRDaNlAFQeCRxyN0wAjuVdeEL8FXlaVT/DIXcf/03noFpt
-	 6MsaQXmLgLKaA==
+	b=cEYEazoyIeUVLRvaBD60MvvX1ZuYMl1kMvY+hKrl2re8ZFMjVzruuqz3Zs7mvGSko
+	 3vVyBuKO72FNhmHxjYpcPojVPNaUg+aGevi5UiOjRSQTdBSr0oBwjiYghOBnxgQqA1
+	 3xRoCtOCVUFmJwCwab3gLtfdiD6h2rkeTI9rLedP2C4KjQlkEefy8ATJ/znt8MQzpp
+	 zCh+H4z36NM593O0tOrDucyjpXeYyu3d2/gdOmnqMfqwY60jxaSWUTud3/idOT+g2J
+	 eFNaNmYN6r7josfqdoDtZ/PKAOSv0mNDQPshj4nniSy5A60+gj1W1p/QbpM6xUwoFt
+	 j5xWG4BA+uBMQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0467D560E3;
-	Mon, 21 Dec 2026 08:20:35 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EE42E560C4;
+	Mon, 21 Dec 2026 08:20:32 +0000 (UTC)
 From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 21 Dec 2026 09:20:41 +0100
-Subject: [PATCH v12 15/21] ntfs: keep the allocation of a named stream on
- the stream inode
+Date: Mon, 21 Dec 2026 09:20:32 +0100
+Subject: [PATCH v12 06/21] ntfs: release the delalloc reservations of an
+ evicted inode
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-ntfs-delalloc-fixes-v12-15-a08e6c1855ee@proton.me>
+Message-Id: <20261221-b4-ntfs-delalloc-fixes-v12-6-a08e6c1855ee@proton.me>
 References: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
 In-Reply-To: <20261221-b4-ntfs-delalloc-fixes-v12-0-a08e6c1855ee@proton.me>
 To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
@@ -95,13 +95,13 @@ Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
  linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
  stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4731;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6006;
  i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=DIo+eDV42OEjxbLl1OLOFU+X5Q6mp0KHVlPGAl92knY=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyNh77i+xY/+++Q05hhI6R/0+FUyQz7ZSeTOaw//JzEs
- GqP6L/FHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZhIVQsjw7uluU77/CODK+Ie
- 3v0w/2uo8+ojF5Ymxc7zXshhaP++4C0jw7mEPAfbjq4owZSA/1KT8n6v7W+dmsP99ony45pQ3qw
- kXgA=
+ bh=1CmEUk7fDJOvHpW7COd9o4YajJoadHrcC8kJFJwLGjc=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyNhz5GX/3+XTtvE3utJMOFL+L2hrWSf55frHmy6Wdep
+ OPN+ebcHaUsDGJcDLJiiiwd/2+E+IR8+7QsTqsPZg4rE8gQBi5OAZiIyE5Ghm2Z/1+7LlynV2e2
+ XDht6n8rpultoQGVFy+v3bAro8BG/h3DH27b97frjWu3bH+yVok12l987sSrezTPHGpqF9jcqTz
+ RmhUA
 X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
  fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
 X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
@@ -112,119 +112,138 @@ Content-Transfer-Encoding: 7bit
 
 From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-A named stream has an inode of its own, and
-ntfs_read_locked_attr_inode() sets its i_blocks from the stream's
-allocated (or compressed) size, while the base inode's i_blocks
-describes the unnamed data stream. Once the stream's runlist changes,
-though, ntfs_attr_update_meta(), ntfs_non_resident_attr_shrink() and
-the rollback in ntfs_non_resident_attr_expand() store the stream's size
-in the i_blocks of the base inode. st_blocks of the stream then stays
-at what it was when the inode was read, and st_blocks of the file shows
-the size of its stream, until the inodes are read again.
+When an inode is evicted with LCN_DELALLOC runs left in its runlist,
+truncate_inode_pages_final() drops their dirty folios and the clusters
+reserved for them in vol->dirty_clusters are never given back. Only
+the deletion of a base inode released anything, using the per-inode
+i_dealloc_clusters counter. This leaks free space until unmount when
+a named stream with delayed data is removed (ntfs_stream_finish_remove()
+truncates the page cache and ntfs_attr_rm() frees only real clusters),
+when a file is unlinked while one of its named streams has delayed data
+(ntfs_cleanup_deleted_inode() drops the stream inode, whose reservation
+is not covered by the base inode's counter), and when an inode that
+keeps a delalloc run no dirty folio covers (see the next patches)
+is evicted.
 
-Reproducer: write 1 MiB into the named stream of an empty file and
-fsync it. stat of the stream reports 0 blocks and stat of the file 2048,
-and the other way round after a remount.
+Reproducer: mount with streams_interface=windows, write 1 MiB to f:s,
+rm f:s (or rm f), sync: statfs() reports 256 (4 KiB) clusters less free
+space than after a remount.
 
-The same functions run for the other attributes of a file. Setting
-an extended attribute that is too large for the MFT record makes stat
-report the size of the $EA attribute as st_blocks of the file.
+Release the reservations of whatever delalloc runs are left
+in the runlist when any ntfs inode is evicted, and drop
+the counter-based release from the deletion path, which would release
+them twice.
 
-Set i_blocks on the stream inode for named streams. On the base inode, set
-it only from the unnamed data stream or, for a directory, from its index
-allocation.
+No other thread can reach the inode during eviction, so this release
+does not take the runlist lock. Eviction can run from memory reclaim,
+and mapping a runlist under that lock can allocate memory. Taking
+the lock here would make lockdep report a circular dependency.
 
-Fixes: 495e90fa3348 ("ntfs: update attrib operations")
-Fixes: 48996054b706 ("ntfs: add named stream ioctls support")
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
 ---
- fs/ntfs/attrib.c | 46 ++++++++++++++++++++++++++++++++++------------
- 1 file changed, 34 insertions(+), 12 deletions(-)
+ fs/ntfs/attrib.c | 32 +++++++++++++++++++++++++-------
+ fs/ntfs/attrib.h |  2 ++
+ fs/ntfs/inode.c  |  9 ++++++++-
+ 3 files changed, 35 insertions(+), 8 deletions(-)
 
 diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 7451757e47b..10066880300 100644
+index 583e3cb4ef6..32361ab9b5b 100644
 --- a/fs/ntfs/attrib.c
 +++ b/fs/ntfs/attrib.c
-@@ -3771,6 +3771,26 @@ int ntfs_attr_record_move_away(struct ntfs_attr_search_ctx *ctx, int extra)
- 	return err;
+@@ -4460,19 +4460,20 @@ static int ntfs_attr_make_resident(struct ntfs_inode *ni, struct ntfs_attr_searc
+  *
+  * Delayed allocation reserves vol->dirty_clusters for every LCN_DELALLOC
+  * cluster when the buffered write is done and only gives it back when
+- * writeback allocates the clusters.  Runs cut off by a truncate never reach
+- * writeback (their dirty folios are dropped from the page cache), so their
+- * reservation has to be released here or it is lost until unmount.
++ * writeback allocates the clusters.  Runs cut off by a truncate, or left in
++ * the runlist of an inode that is evicted, never reach writeback (their dirty
++ * folios are dropped from the page cache), so their reservation has to be
++ * released here or it is lost until unmount.
+  *
+- * The runlist must be mapped completely and locked for writing.
++ * The runlist must be locked for writing, except at eviction (see
++ * ntfs_release_delalloc_evicted()).  It need not be mapped completely:
++ * delalloc runs only exist in fragments of the runlist that are mapped.
+  */
+-static void ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn)
++static void __ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn)
+ {
+ 	struct runlist_element *rl = ni->runlist.rl;
+ 	s64 nr = 0;
+ 
+-	lockdep_assert_held_write(&ni->runlist.lock);
+-
+ 	for (; rl && rl->length; rl++) {
+ 		if (rl->lcn != LCN_DELALLOC || rl->vcn + rl->length <= start_vcn)
+ 			continue;
+@@ -4484,6 +4485,23 @@ static void ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn)
+ 	ni->i_dealloc_clusters -= min_t(s64, nr, ni->i_dealloc_clusters);
  }
  
-+/*
-+ * Set i_blocks from the allocation of the attribute @ni.  A named stream
-+ * reports its own allocation, like ntfs_read_locked_attr_inode() sets it.
-+ * The unnamed data stream and the directory index report on @base_ni; what
-+ * other attributes ($EA, $ATTRIBUTE_LIST, $BITMAP) use is not part of it.
-+ */
-+static void ntfs_attr_update_i_blocks(struct ntfs_inode *ni,
-+				      struct ntfs_inode *base_ni)
++void ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn)
 +{
-+	struct inode *vi = VFS_I(ntfs_inode_is_named_stream(ni) ? ni : base_ni);
++	lockdep_assert_held_write(&ni->runlist.lock);
++	__ntfs_release_delalloc_from(ni, start_vcn);
++}
 +
-+	if (ni->type != AT_DATA && ni->type != AT_INDEX_ALLOCATION)
-+		return;
-+
-+	if (NInoSparse(ni) || NInoCompressed(ni))
-+		vi->i_blocks = ni->itype.compressed.size >> 9;
-+	else
-+		vi->i_blocks = ni->allocated_size >> 9;
++/*
++ * The inode is being evicted, so nobody else can reach its runlist.  Release
++ * without the runlist lock: eviction runs from memory reclaim, and taking the
++ * lock there would make lockdep see reclaim -> runlist lock, while runlist
++ * mapping under the lock can allocate memory.
++ */
++void ntfs_release_delalloc_evicted(struct ntfs_inode *ni)
++{
++	__ntfs_release_delalloc_from(ni, 0);
 +}
 +
  /*
-  * If we are in the first extent, then set/clean sparse bit,
-  * update allocated and compressed size.
-@@ -3889,10 +3909,7 @@ static int ntfs_attr_update_meta(struct attr_record *a, struct ntfs_inode *ni,
- 		a->data.non_resident.compressed_size = cpu_to_le64(new_compr_size);
+  * ntfs_non_resident_attr_shrink - shrink a non-resident, open ntfs attribute
+  * @ni:		non-resident ntfs attribute to shrink
+diff --git a/fs/ntfs/attrib.h b/fs/ntfs/attrib.h
+index 0415f817dcf..c151345effc 100644
+--- a/fs/ntfs/attrib.h
++++ b/fs/ntfs/attrib.h
+@@ -110,6 +110,8 @@ int ntfs_attr_fallocate(struct ntfs_inode *ni, loff_t start, loff_t byte_len, bo
+ int ntfs_non_resident_attr_insert_range(struct ntfs_inode *ni, s64 start_vcn, s64 len);
+ int ntfs_non_resident_attr_collapse_range(struct ntfs_inode *ni, s64 start_vcn, s64 len);
+ int ntfs_non_resident_attr_punch_hole(struct ntfs_inode *ni, s64 start_vcn, s64 len);
++void ntfs_release_delalloc_from(struct ntfs_inode *ni, s64 start_vcn);
++void ntfs_release_delalloc_evicted(struct ntfs_inode *ni);
+ int __ntfs_attr_truncate_vfs(struct ntfs_inode *ni, const s64 newsize,
+ 		const s64 i_size);
+ int ntfs_attr_expand(struct ntfs_inode *ni, const s64 newsize, const s64 prealloc_size);
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index e2618ef8426..c198780502c 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -430,7 +430,6 @@ static int ntfs_non_resident_dealloc_clusters(struct ntfs_inode *ni)
+ 		}
  	}
  
--	if (NInoSparse(ni) || NInoCompressed(ni))
--		VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
--	else
--		VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
-+	ntfs_attr_update_i_blocks(ni, base_ni);
- 	/*
- 	 * Set FILE_NAME dirty flag, to update sparse bit and
- 	 * allocated size in the index.
-@@ -4738,14 +4755,21 @@ static int ntfs_non_resident_attr_shrink(struct ntfs_inode *ni,
- 		/* Prepare to mapping pairs update. */
- 		ni->allocated_size = ntfs_cluster_to_bytes(vol, first_free_vcn);
+-	ntfs_release_dirty_clusters(ni->vol, ni->i_dealloc_clusters);
+ 	ntfs_attr_put_search_ctx(actx);
+ 	return err;
+ }
+@@ -2484,6 +2483,14 @@ void ntfs_evict_big_inode(struct inode *vi)
  
-+		/*
-+		 * compressed.size can lag behind the clusters a write fault
-+		 * allocated without a mapping pairs update; leave i_blocks
-+		 * alone then, until ntfs_attr_update_meta() recounts it.
-+		 */
- 		if (NInoSparse(ni) || NInoCompressed(ni)) {
- 			if (nr_freed_clusters) {
- 				ni->itype.compressed.size -=
--					ntfs_cluster_to_bytes(vol, nr_freed_clusters);
--				VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
-+					ntfs_cluster_to_bytes(vol,
-+							      nr_freed_clusters);
-+				ntfs_attr_update_i_blocks(ni, base_ni);
- 			}
--		} else
--			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
-+		} else {
-+			ntfs_attr_update_i_blocks(ni, base_ni);
-+		}
+ 	truncate_inode_pages_final(&vi->i_data);
  
- 		/* Write mapping pairs for new runlist. */
- 		err = ntfs_attr_update_mapping_pairs_locked(ni, 0, ni);
-@@ -5115,11 +5139,9 @@ static int ntfs_non_resident_attr_expand(struct ntfs_inode *ni, const s64 newsiz
- 		if (__ntfs_attr_update_mapping_pairs(ni, 0, ni, true))
- 			ntfs_error(sb, "Failed to restore old mapping pairs");
- 
--		if (NInoSparse(ni) || NInoCompressed(ni)) {
-+		if (NInoSparse(ni) || NInoCompressed(ni))
- 			ni->itype.compressed.size =  org_compressed_size;
--			VFS_I(base_ni)->i_blocks = ni->itype.compressed.size >> 9;
--		} else
--			VFS_I(base_ni)->i_blocks = ni->allocated_size >> 9;
-+		ntfs_attr_update_i_blocks(ni, base_ni);
- 	}
- 	if (!runlist_locked)
- 		up_write(&ni->runlist.lock);
++	/*
++	 * The dirty folios dropped above never reach writeback.  Give back
++	 * the reservations of the delalloc runs they had, for named streams
++	 * and attribute inodes as well as for base inodes.
++	 */
++	if (NInoNonResident(ni) && ni->runlist.rl)
++		ntfs_release_delalloc_evicted(ni);
++
+ 	if (!vi->i_nlink) {
+ 		if (!NInoAttr(ni)) {
+ 			/* Never called with extent inodes */
 
 -- 
 2.56.1
