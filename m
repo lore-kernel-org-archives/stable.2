@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873221;
-	b=hhkqKkxDOnXT9BEqVcGBYP5MnFfLj96q7MTjSj7MnWIR83abnNioBLg8AsGOp/wjuY44
-	 3H6qxKW3VfNt38qsuxFuclG1yXtzxOyiMciA+1SLqKGcBIi5BDqykRLatbUfS4NKshpEd
-	 NAJhP7045AcNT40hTX5tse6Ruf4kg7cca+2G3GzJHTnsX40/B4xl7ecWI13fXgbYGeDJx
-	 RCSkC3NdhQ0Xda+G+McdmP6oxhzyD3rZRcHCMEIgRFhy1B4LeyLG69+yvRFU2jKtCvrEb
-	 FtC6vg2g2o5gU8LI0YUrVA7d1QRwA9Wo2YfFRcEAFicdCaOOetOrXDbSa9UiT9O7H6w==
+	t=1797873225;
+	b=nXBWiEdA5tkR7wn5DmndU5IrLZRR/qEqAazf6ZgZ4Hv6oA/w/ife8jgB1YfTqsAp+hNc
+	 NXjZr7wajxN5Im4wJonMmfYz17SIMFTsH2algVKaqIBuA2FU9yzbowxk45kMR0d8O25bI
+	 bkRMXS3kf23xujzfHSknLn0dggyL7Vk33yU/jDrhKktbg1TE4EO2ZRvVsxVOEJjNr7C+J
+	 4xPGp7lJDxWoQuMhEm96rzVo9oJjlmVp5OW22u1KXiglK8UAgNNvf9PJ6oepp4lPxU5CJ
+	 ry8F+1fQc0QHzdZeJFcHR643txVRfC41U5VHmGsw+4qDhEE/EB4DpJWYvAyjFP8sqeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873225;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cR9NjTYAuWmJ2kqbtG1mI6B8MBUx83dB4BKICR6p/1E=;
-	b=CD76yKBvUe9KSO7GxpPM3FdL0Nav8mLlpR7097vRyQZzsPTUaQlKnRz50WKLAuDqzS3M
-	 ofxnRyMkr2AmnFzO9GtGfrwBQ7PK1XjYljVPQsgiQ9mvBR5Uar06EvndFdXChCM0wLRtR
-	 eXj0IhMFINFprUmuvTx2wfVp0uJTVoMtQmL/TiJC91dCnTs9dCe1BD88zlukGvx1dnLLo
-	 CYyGHJnLwSc0NGMmqK859eZDbDGqQqMJOzekLiS29aNilyD0lVOt8VItyA+vIJgfwOzaL
-	 Pi43OvoaAEwxCaJJPWJOSnD8UmToItGGxHeoqPDq7prG1BrK9yC+VDaH9ZQsHEp0U/g==
+	bh=ZYDN+QNtH/CaL4Ils8mekm3J5T1N+Y6cN2EZtz0zzPE=;
+	b=gCu7IFgbx+3Lgph4/AQ+sw6dImSBRYEN/owVsQr3RCFK9rFZmCfzI93ex5Xz2A0L9TTY
+	 y8UEUCar1ZZJBEJkbJI1PV4xGzBKYbjFiLJpZR79ff7sFZJPGbt/c+8utnEZOPwE0kDNv
+	 OQ7xyWmG+jvyCBjJ1z2rWMSosXK+1ojj9OE4YLjrcA8mT6JdpDcH7N2VHwknr74Soqgla
+	 0gfWfIBZDx2C9BDw5pRmuVCN2Su9egb16/vH3XQrxz0wGHWrIvDkrIxyDa/b7fHcsBuq9
+	 hMd6HA7cgJAQkebUS+SV2vwDV1iWNLi2NQbtdgO6XkCAR0F+FhLfK8zDZvD6aL35TZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayU7Cj5Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auiBrDZE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2192606A697;
-	Mon, 21 Dec 2026 17:13:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91F4606A6A4;
+	Mon, 21 Dec 2026 17:13:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayU7Cj5Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38F691F000DD;
-	Mon, 21 Dec 2026 17:13:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auiBrDZE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9481F000E4;
+	Mon, 21 Dec 2026 17:13:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873220;
-	bh=cR9NjTYAuWmJ2kqbtG1mI6B8MBUx83dB4BKICR6p/1E=;
+	s=k20260515; t=1797873224;
+	bh=ZYDN+QNtH/CaL4Ils8mekm3J5T1N+Y6cN2EZtz0zzPE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ayU7Cj5YLG5xaZMM9EwoEP/KTFw5NR1lpOV4ElyM4egWDJk8Mpgudez3VMAGDYHUM
-	 7Qs/LrnKgxoBG8D3jM5jHu/rREJxSp6qymtVd7Uu3JX3SvsKcT4zaLFMrp9+rx/dQl
-	 B5wOF1ocBF+H8+Dz2TTFfqpHKZgGNaai2p5+pJj9/uaNEUUCiUYMSrNwROUAVBKHQr
-	 YfSI9DfKK+DOfVtKml3vt8lLNB6a0Ty2OPlocDMtZa1+kSrnYX8zh91QTMrLnl3YHI
-	 pkxxsNKu2K++mvNYas1cWfo6fwCnWJogI18Dxfm98lsMy0rAAvruW0H62YkDcGzDuc
-	 q2iy+KrVSj2hA==
+	b=auiBrDZEpTAxiDlHnDUkt00G8vhqJNSbeZJTnR5bS2nZ1yUI+O0eVp0QFhfeAzAHA
+	 oczU9Y0KJ3+4kIoIhmTJ5xbyanryNiC2vscEhOTQwe4jFlHtPCWuTuaokhWZb/iOAN
+	 DKdbVOeOCuxmeAN69wjidc7At77CjhLT3CG+lecZZC1Z3KjXno58zusg3CUqfgZQ/W
+	 KjBVAxZNMhpsUla2L9OOFfeVWjkKhOsEebpqVgQAoKTpV8/xgkbMdZuM4825f/mGrM
+	 C3JlQgJ/dNPI3Q1PXtbHPSi1/PcBWTNMerPwnDtN4I7j/sjZYyHOH0lApuVmqLieUN
+	 Zzs6EtWFPODrw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Pan Guihua <pan.guihua@datatom.com>,
 	Sasha Levin <sashal@kernel.org>,
-	oder_chiou@realtek.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	sfrench@samba.org,
+	linux-cifs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: codecs: rt5645: Free the hardware EQ parameters on component remove
-Date: Mon, 21 Dec 2026 11:48:49 -0500
-Message-ID: <20261221171316.1184659-14-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ksmbd: release connection lock while draining old session
+Date: Mon, 21 Dec 2026 11:48:51 -0500
+Message-ID: <20261221171316.1184659-16-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,340 +70,492 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-[ Upstream commit 6e7f4c5b30a3b0d47c44be2303d8370e0adfa361 ]
+[ Upstream commit a5003e47a9e68c0944c1681ba64c81dfbb8b34bc ]
 
-component->dev is the underlying I2C bus device, whose devres lifetime
-follows the physical device's probe/remove rather than the ASoC card's
-bind/unbind. The eq_param array was allocated in rt5645_probe() via
-devm_kcalloc(component->dev, ...) but never released on component remove,
-so it leaked one allocation on every card bind/unbind cycle.
+Previous-session teardown waits for requests on the old channels. Holding
+srv_mutex during that wait can block their responses and prevent the drain
+from completing.
 
-Allocate eq_param with plain kcalloc() in rt5645_probe() and free it
-explicitly in rt5645_remove() to keep its lifetime tied to the component.
+Record the previous session ID during authentication, finish using the
+request's authentication state, and release srv_mutex while the old
+session drains. Keep the response binding decision in the work item because
+signing and preauthentication hashing run after the drain.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-21-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Reported-by: Pan Guihua <pan.guihua@datatom.com>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `6e7f4c5b30a3` to the checked-out **v7.3.6**
-tree. Each successful card bind allocates a 228-byte hardware EQ array.
-Card unbind leaves that allocation attached to the still-bound I²C
-codec, and the next bind overwrites the driver’s pointer. The patch
-releases the array when its last users are gone. It applies without
-edits, compiles, and passed an isolated test of the patched callbacks.
-RT5645 hardware testing remains unverified.
+# ksmbd: release connection lock while draining old session (upstream
+a5003e47a9e68), evaluated for 7.3.6
 
-### Phase 1 — Commit message
+**Verdict: backport to this tree.** The function that tears down the
+previous session holds three locks while it waits up to about 120
+seconds for the old session's requests to finish. One of those locks is
+the global session table lock, which other requests need before they can
+finish, so the wait can never succeed. The result is a stall of about 2
+minutes on the connection, and on the server for anything that needs
+that lock, and the old session is not cleaned up afterwards. The patch
+has no Cc: stable tag and no Fixes: tag. It does not apply as-is, but a
+3-way merge is clean.
 
-- **1.1 Record:** `ASoC: codecs: rt5645` · `Free` · Release the hardware
-  EQ parameters when the audio component is removed.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Chancel Liu
-  <chancel.liu@nxp.com>`, `Link: https://patch.msgid.link/20260923061305
-  .4041197-21-chancel.liu@oss.nxp.com`, and `Signed-off-by: Mark Brown
-  <broonie@kernel.org>`. There are no reporter, tester, reviewer,
-  acknowledgment, `Fixes`, or stable trailers.
-- **1.3 Record:** The author identifies two different lifetimes. The
-  sound card can unbind and rebind while the physical codec stays
-  attached to its I²C driver. The symptom is accumulated kernel memory.
-  The message gives no affected version, crash trace, or observed audio
-  failure.
-- **1.4 Record:** This is an explicit resource-leak fix. The message
-  identifies the allocation, the missing release, and the event that
-  causes accumulation.
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+- **1.1 Subject.** Subsystem is `ksmbd` (fs/smb/server). The verb is
+  "release … while draining", which is a fix for a lock held across a
+  blocking wait.
+- **1.2 Tags.**
+  - Reported-by: Pan Guihua <pan.guihua@datatom.com>, so a real user hit
+    it.
+  - Signed-off-by: Namjae Jeon, the ksmbd maintainer.
+  - There is no Fixes:, Link:, Tested-by:, Reviewed-by: or Cc: stable
+    tag.
+- **1.3 Body.** Tearing down the previous session waits for requests on
+  the old channels to finish. Holding `srv_mutex` during that wait
+  blocks their responses, so the drain cannot complete. The fix:
+  - records the previous session ID during authentication;
+  - finishes all use of the connection's authentication state first;
+  - releases the locks for the duration of the wait;
+  - keeps this request's "binding" decision in the work item, because
+    response signing and preauth hashing run after the drain.
+- **1.4 Hidden fix?** No. It is openly a fix for a lock held across a
+  blocking wait.
 
-- **2.1 Record:** One file, `sound/soc/codecs/rt5645.c`, changes by
-  **+7/−4** across two functions.
-- **2.2 Record:** In `rt5645_probe()`, `devm_kcalloc(component->dev, …)`
-  becomes `kcalloc(…)`. The dimensions, zero initialization,
-  `GFP_KERNEL`, and `-ENOMEM` handling are preserved. In
-  `rt5645_remove()`, the driver still resets the codec, then frees
-  `eq_param` and clears the pointer.
-- **2.3 Record:** The bug is an ownership mismatch. Devres retains each
-  allocation until I²C driver detach. Component removal previously
-  performed only a register reset, so each subsequent successful probe
-  stored a new pointer while the prior allocation remained on the
-  device’s resource list.
-- **2.4 Record:** The fix is surgical. After allocation succeeds, the
-  codec probe has no later error return. If subsequent ASoC setup fails,
-  the core invokes component removal for the successfully probed
-  component. The main regression risk is freeing the array while an EQ
-  consumer can still use it. The teardown ordering checked in Phase 5
-  supports the earlier free. [Codec probe and remove](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5645.c:3448) · [ASoC probe
-  unwind](/home/sasha/linux-cve/sound/soc/soc-core.c:1493)
+## Phase 2: Diff analysis
 
-### Phase 3 — Git history
+- **2.1 Scope.** 3 files, +49/−24.
+  - `ksmbd_work.h`: one new bit field, `session_setup_binding`.
+  - `user_session.c`: `destroy_previous_session()` gains 15 lines.
+  - `smb2pdu.c`: changes in `ntlm_authenticate()`, `krb5_authenticate()`
+    (both variants), `smb2_sess_setup()`, `smb3_set_sign_rsp()` and
+    `smb3_preauth_hash_rsp()`.
+- **2.2 Before → after.**
+  - **Before:** `destroy_previous_session()` is called from inside
+    `*_authenticate()`. At that point it holds the connection's
+    `srv_mutex` (taken by its caller), the global `sessions_table_lock`
+    (write) and `conn->session_lock` (write). It then calls
+    `ksmbd_conn_wait_idle_sess()`, which loops on 1-second timed waits
+    up to 120 times.
+  - **After:** the authenticate functions only record
+    `PreviousSessionId`. `smb2_sess_setup()` calls
+    `destroy_previous_session()` after mechToken is freed and the
+    error/response handling is done. `destroy_previous_session()` takes
+    a reference on the old session, drops all three locks while it
+    waits, then retakes them in the original order (srv_mutex →
+    sessions_table_lock → session_lock). The new-session state change
+    (`set_good` / `SESSION_VALID`) moves after the drain. Signing and
+    preauth hashing use the binding flag saved in the work item instead
+    of `conn->binding`, which another request could change while the
+    mutex is released.
+- **2.3 Bug mechanism: a lock held across a wait that needs that lock to
+  finish.**
+  - `req_running` is decremented only after `ksmbd_conn_write()`
+    (server.c:371, then 389).
+  - `ksmbd_conn_write()` takes `srv_mutex` (connection.c:536–539). So
+    when the old session is bound to the current connection, its in-
+    flight requests can never send their responses.
+  - On other connections, in-flight requests that send oplock/lease
+    breaks go through `smb2_break_collect_channels()`, which calls
+    `ksmbd_session_lookup_slowpath()` and
+    `ksmbd_session_get_channels()`. Both take `sessions_table_lock` for
+    read (oplock.c:938/979), and `destroy_previous_session()` holds it
+    for write.
+  - Either way the wait runs out its 120 one-second retries, returns
+    `-EIO`, and the old session is restored to GOOD instead of being
+    destroyed. Meanwhile, slow-path session lookups, oplock breaks and
+    new session registrations on every connection are blocked.
+- **2.4 Quality.**
+  - The new pattern copies one that already exists in this tree:
+    `smb2_session_logoff()` releases the connection lock before
+    `ksmbd_conn_wait_idle_sess()` (smb2pdu.c:3240–3262, from
+    d12168084c8c1).
+  - Concurrent teardown of the same session is still excluded by the
+    `tearing_down` flag, and the session is pinned with
+    `ksmbd_user_session_get`/`put` while the locks are dropped.
+  - **Risk:** while the mutex is released, other requests on the same
+    connection can run, which is why the binding decision is saved in
+    the work item. Upstream accepted that trade-off and has no follow-up
+    fix.
 
-- **3.1 Record:** Blame attributes the current `devm_kcalloc()` spelling
-  to `a86854d0c599`. The ownership bug goes back to `be77b38a3668`,
-  which introduced speaker HWEQ and allocated the array with
-  `devm_kzalloc(codec->dev, …)` in codec probe. Ancestry places that
-  commit in **v4.4-rc1** and outside v4.3. It is an ancestor of this
-  checkout.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  the original diff establishes the introducing change independently.
-  `79223bf19091` converted the driver to component callbacks and
-  preserved the device-managed allocation.
-- **3.3 Record:** Recent local changes include initial jack detection at
-  probe (`54b279699279`) and button-timer shutdown on I²C removal
-  (`73c282c249ed`). Neither releases the EQ array. The candidate was
-  submitted in a series, but its change to this driver stands alone.
-- **3.4 Record:** Chancel Liu has prior ASoC contributions, including
-  `de27e0cadcce` in `fsl-asoc-card`, and authored related lifetime fixes
-  for RT1011 and RT5677-SPI. `MAINTAINERS` lists Oder Chiou for Realtek
-  codecs and Mark Brown and Liam Girdwood for ASoC. [Realtek
-  entry](/home/sasha/linux-cve/MAINTAINERS:22991) · [ASoC
-  entry](/home/sasha/linux-cve/MAINTAINERS:25662)
-- **3.5 Record:** The candidate introduces no helper, shared structure,
-  or dependency on another series member. Applying and compiling it
-  alone confirmed that the local tree supplies everything it needs.
+## Phase 3: Git history
 
-### Phase 4 — Mailing-list evidence
+- **3.1 Blame.** The wait inside `destroy_previous_session()` came from
+  76e98a158b207 (v6.11-rc5). The current form came from c50e628122aed
+  and d12168084c8c1 (v7.3-rc2). The bug is present in 7.3.6.
+- **3.2 Fixes: tag.** None. The logically related commit is
+  76e98a158b207, which is in this tree.
+- **3.3 Related commits.** d12168084c8c1, the sibling logoff fix that
+  already drops the lock, is in this tree. Upstream, the commits around
+  a5003e47 are unrelated oplock/lease work, and there is no "patch X/Y"
+  marking. The patch stands alone. Upstream's current
+  `destroy_previous_session()` is identical to what this patch produces,
+  and nothing upstream references a5003e47 with a Fixes: tag.
+- **3.4 Author.** Namjae Jeon, the ksmbd maintainer, who wrote most of
+  the recent ksmbd session fixes.
+- **3.5 Dependencies.** Every symbol the patch uses exists here:
+  - `ksmbd_user_session_get` and `ksmbd_user_session_put`
+    (user_session.c:883/888)
+  - `ksmbd_conn_lock` and `ksmbd_conn_unlock` (connection.h:253–254,
+    already included by user_session.c)
+  - `ksmbd_conn_wait_idle_sess(conn, sess)`
+  - the `WRITE_ONCE(tearing_down)` context
 
-- **4.1 Record:** `b4 dig` matched patch 20/21 by patch ID. It found v1
-  on September 21 and v2 on September 23, 2026. Both RT5645 diffs have
-  the same patch ID, and v2 matches the commit. The retrieved threads
-  contained no reply directly referencing either RT5645 submission. Mark
-  Brown acknowledged applying the series upstream. No RT5645-specific
-  objection or stable nomination was visible in those threads. [v1 patch
-  ](https://patch.msgid.link/20260921104640.1941554-21-
-  chancel.liu@oss.nxp.com) · [v2 patch](https://patch.msgid.link/2026092
-  3061305.4041197-21-chancel.liu@oss.nxp.com) · [Maintainer
-  reply](https://lore.kernel.org/linux-
-  sound/179016644123.322763.10859857651424691180.b4-ty@b4/)
-- **4.2 Record:** `b4 dig -w` confirmed that Oder Chiou, Mark Brown,
-  Liam Girdwood, `linux-sound`, and `linux-kernel` were original
-  recipients. Brown signed off. No individual RT5645 `Reviewed-by` was
-  found.
-- **4.3 Record:** The commit link leads to the patch submission. The
-  author explicitly says the RT5645 finding came from code analysis and
-  that repeated hardware bind/unbind testing was performed on
-  **WM8962**. The retrieved material gives no RT5645 user count or
-  hardware test result. [Author’s v2 cover
-  letter](https://lists.openwall.net/linux-kernel/2026/09/23/611)
-- **4.4 Record:** The 21-patch series addresses resource lifetimes
-  across several codecs. The neighboring RT1011 and RT5514-SPI changes
-  touch their own drivers. The v2 changelog identifies no
-  RT5645-specific code revision. [Series and
-  changelog](https://lists.openwall.net/linux-kernel/2026/09/23/611)
-- **4.5 Record:** Stable-list searches produced no verifiable
-  discussion. Direct archive requests returned errors, and indexed
-  searches found no matching result. Stable-list history is therefore
-  **unverified** and carries no weight in the decision.
+## Phase 4: Mailing list
 
-### Phase 5 — Call paths and resource lifetime
+- `b4 dig -c a5003e47a9e68` failed: lore returned "Server returned an
+  error" on every match method.
+- `lei q` by subject returned nothing useful (my first query was mis-
+  quoted and matched unrelated mail; the corrected query matched
+  nothing).
+- I found no review thread, stable nomination or objection. All of this
+  is unverified.
 
-- **5.1 Record:** The only modified functions are `rt5645_probe()` and
-  `rt5645_remove()`.
-- **5.2 Record:** `rt5645_i2c_probe()` registers
-  `soc_component_dev_rt5645` against `&i2c->dev`. The ASoC component
-  stores that device pointer. Its `.probe` and `.remove` callbacks run
-  through `snd_soc_component_probe()` and `snd_soc_component_remove()`
-  during card setup and teardown. [Codec
-  registration](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:4273) ·
-  [Component device assignment](/home/sasha/linux-cve/sound/soc/soc-
-  component.c:32) · [Callback dispatch](/home/sasha/linux-
-  cve/sound/soc/soc-component.c:328)
-- **5.3 Record:** The array consumers are the `Speaker HWEQ` mixer
-  get/put callbacks and `rt5645_enable_hweq()` on speaker power-up. Card
-  cleanup disconnects ALSA and waits for open files to close, shuts down
-  DAPM, and flushes card delayed work before removing link components.
-  The speaker power-down branch does not read `eq_param`. [EQ
-  controls](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:709) ·
-  [Speaker event](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:1849)
-  · [Teardown order](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) ·
-  [Disconnect semantics](/home/sasha/linux-cve/sound/core/init.c:582)
-- **5.4 Record:** The `cht-bsw-rt5645` machine driver provides a
-  concrete path. Its platform probe registers the card, card bind probes
-  the link components, and managed card unregister invokes card unbind
-  and component removal. The platform card and I²C codec are separate
-  devices. The machine driver exposes the standard owner-write-only
-  bind/unbind interface. [Machine driver](/home/sasha/linux-
-  cve/sound/soc/intel/boards/cht_bsw_rt5645.c:704) · [Card
-  unregister](/home/sasha/linux-cve/sound/soc/soc-core.c:2468) ·
-  [Bind/unbind permissions](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** The local RT1011 driver has an analogous device-
-  managed coefficient allocation in component probe. Its separate series
-  patch is `48f1dfbfe4e5`. A search of RT5645 found one allocation site
-  for `eq_param`. [RT1011 allocation](/home/sasha/linux-
-  cve/sound/soc/codecs/rt1011.c:2056)
+## Phase 5: Semantics and reachability
 
-### Phase 6 — Local applicability
+- **Callers.** `destroy_previous_session()` is reached only from SMB2
+  SESSION_SETUP (NTLMSSP Authenticate or Kerberos) when
+  `PreviousSessionId` is non-zero and differs from the current session.
+- **Trigger.** A client sends that on reconnect, and it must
+  authenticate with the same user and password as the old session.
+- **Reach.** Requests come in over the network from an authenticated
+  client. While the wait runs, slow-path lookups for secondary channels
+  and oplock/lease breaks stall across the whole server.
+- **Similar pattern.** The LOGOFF path was already fixed the same way.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. The local allocation is at line
-  3491 and the reset-only remove callback at line 3505.
-  [Allocation](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:3491) ·
-  [Removal](/home/sasha/linux-cve/sound/soc/codecs/rt5645.c:3505)
-- **6.2 Record:** Both hunks passed `git apply --check` against the
-  worktree and index. Each applied with a one-line offset and required
-  no edit. An isolated x86-64 Kbuild with `CONFIG_SND_SOC_RT5645=y`
-  compiled the patched `rt5645.o`.
-- **6.3 Record:** Local history includes EQ allocation-failure handling
-  and EQ byte-order changes. The checked-out code still retains the
-  array at component removal. No equivalent lifetime fix was found.
+## Phase 6: This tree
 
-### Phase 7 — Subsystem context
+- **6.1** `git describe` gives v7.3.6. The buggy code is at
+  user_session.c:927–972, and the callers are at smb2pdu.c:2385 and
+  2481.
+- **6.2** `git apply --check` fails on context only:
+  - work.h has extra fields here;
+  - user_session.c uses `WRITE_ONCE`;
+  - `smb2_sess_setup()` has extra locals here (`prev_sess` /
+    `installed`).
 
-- **7.1 Record:** **PERIPHERAL**, specific to the Realtek RT5645/RT5650
-  I²C audio codec driver. [Kconfig](/home/sasha/linux-
-  cve/sound/soc/codecs/Kconfig:1866)
-- **7.2 Record:** The codec subsystem is active. The latest 20 local
-  codec commits include GPIO, runtime-PM, channel-count, and clocking
-  fixes. The RT5645 file history also shows ongoing maintenance, while
-  the EQ ownership predates that recent work.
+  A `git merge-file` of each file (upstream parent as base, HEAD as
+ours, a5003e47 as theirs) gave 0 conflicts and the same +2, +15 and
++32/−24 changes as upstream. The new block lands right before the final
+`ksmbd_conn_unlock(conn)`. A dependency-free backport is
+straightforward.
+- **6.3** No other fix for this problem is in the tree.
 
-### Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-- **8.1 Record:** Affected systems use `CONFIG_SND_SOC_RT5645` and
-  instantiate a card with this codec driver. Probe allocates the table
-  regardless of whether anyone uses the EQ control.
-- **8.2 Record:** Accumulation requires repeated component probe/removal
-  while the codec remains bound to I²C. Ordinary playback and mixer
-  writes do not allocate another table. The verified manual trigger
-  requires write access to owner-only driver attributes. No ordinary
-  unprivileged trigger or field frequency was established.
-- **8.3 Record:** **LOW severity per cycle.** Each completed cycle
-  retains 57 four-byte entries, **228 bytes of payload**, plus devres
-  overhead, until codec-driver detach. The retained amount grows with
-  the number of cycles. No crash, OOM, or audio corruption was
-  demonstrated. [Entry count](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5645.c:57) · [Entry layout](/home/sasha/linux-
-  cve/sound/soc/codecs/rt5645.c:405) · [Devres
-  lifetime](/home/sasha/linux-cve/drivers/base/devres.c:931)
-- **8.4 Record:** **Modest benefit, low regression risk.** The benefit
-  is recovery of a known allocation on every affected teardown. The
-  change preserves allocation size, initialization, failure handling,
-  and hardware reset order. The compiled driver and isolated callback
-  checks support the fix. Hardware validation is the remaining
-  limitation.
+- ksmbd is the in-kernel SMB server, used by NAS and storage appliances;
+  the reporter is from a storage vendor. Importance: IMPORTANT, not
+  core.
+- The subsystem is very active, and 7.3.y takes many ksmbd fixes (230
+  ksmbd commits since v7.2 in this tree).
 
-### Phase 9 — Stable decision
+## Phase 8: Impact and risk
 
-- **9.1 Record:** The evidence for backporting is the confirmed local
-  leak, a reachable card lifecycle, paired allocation and release, clean
-  application, and successful compile and callback checks. The evidence
-  weighing against urgency is the small allocation and lifecycle-
-  specific trigger. RT5645 hardware behavior, frequency in deployed
-  systems, and complete stable-list history remain unverified.
-- **9.2 Record:** Applying the requested criteria to this checkout
-  yields the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:10)
+- **Who is affected:** systems running ksmbd.
+- **Trigger:** a client reconnects with `PreviousSessionId` while the
+  old session still has in-flight requests. That is normal Windows
+  reconnect behaviour after a network blip.
+- **Failure:**
+  - SESSION_SETUP hangs for about 2 minutes;
+  - the connection's responses are blocked;
+  - oplock breaks and slow-path session lookups stall server-wide;
+  - afterwards the old session is not cleaned up, so its open files and
+    locks stay held.
 
-| Criterion | Result | Evidence |
+  An authenticated client can repeat this. Severity is HIGH: a hang or
+denial of service, not memory corruption.
+- **Risk:** low to medium. About 50 lines of locking change in session
+  setup, same as upstream, with no fixes needed upstream since it landed
+  on 2026-10-09.
+
+## Phase 9: Synthesis
+
+**For backporting:**
+- It fixes a real, reported stall in a network-facing server.
+- It comes from the maintainer.
+- It follows the same pattern already used for LOGOFF in this tree.
+- The 3-way merge is clean and it needs no other commits.
+- The buggy code is present in this tree.
+
+**Against backporting:**
+- The locking change opens a window where other requests on the same
+  connection can run during session setup.
+- There is no Cc: stable tag and no review thread was found.
+
+**Unresolved:**
+- The lore discussion (lore lookups failed).
+- I did not compile the merged result.
+
+**Stable rules checklist:**
+
+| # | Criterion | Result |
 |---|---|---|
-| 1. Obviously correct and tested | **PASS** | Ownership and teardown
-order checked. Patched object compiled. Isolated callback tests covered
-successful cycles and allocation failure. |
-| 2. Fixes a real user-affecting bug | **PASS** | Kernel memory
-accumulates across supported card lifecycle operations. |
-| 3. Important enough for stable | **PASS** | The per-cycle cost is
-small, but the cumulative leak is deterministic and the correction is
-low risk. |
-| 4. Small and contained | **PASS** | One driver, two callbacks, +7/−4.
-|
-| 5. No new feature or API | **PASS** | Only private allocation
-ownership changes. |
-| 6. Applies to this tree | **PASS** | Both hunks apply unchanged, and
-the patched codec object builds. |
+| 1 | Obviously correct and tested | PASS (from code review; matches the
+LOGOFF pattern; in mainline about 7 weeks) |
+| 2 | Fixes a real bug | PASS (Reported-by) |
+| 3 | Important issue | PASS (stall of the connection and of server-wide
+lookups and breaks; old session not cleaned up) |
+| 4 | Small and contained | PASS (+49/−24, ksmbd only) |
+| 5 | No new features | PASS (one internal bit field) |
+| 6 | Applies to this tree | PASS (3-way merge clean, context-only
+differences) |
 
-- **9.3 Record:** No exception category is needed. This qualifies as an
-  ordinary resource-leak fix.
-- **9.4 Record:** Backport the commit unchanged to the checked-out
-  v7.3.6 tree.
+There is no exception category; this is a straight bug fix.
 
-### Verification
+## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, matching project-memory location,
-HEAD, `git describe`, and Makefile. The matching project had no memory
-directory. A path-limited subject search located the commit. `git show`
-confirmed its author, body, and three trailers. |
-| 2 | Inspected `git show --numstat -p`, both complete callbacks, the EQ
-count and entry layout, and both allocator definitions. Confirmed +7/−4,
-zero initialization, the unchanged failure return, and the reset-before-
-free order. |
-| 3 | Ran line-limited `git blame`, inspected the introducing and
-conversion diffs, and used `git merge-base --is-ancestor` against
-release tags and HEAD. Path-limited file, subject, and author histories
-distinguished the original ownership bug from later allocator, error-
-handling, jack, and timer changes. Checked author and maintainer roles
-against `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately because this
-b4 version rejects combining them. Compared the two submitted patch IDs
-and searched the retrieved v1 and v2 threads, containing 33 and 28
-messages respectively, for direct replies. Read the cover letter and
-maintainer reply. Direct web/archive requests returned access or server
-errors, including HTTP 403/503. A stable-list query through b4 and
-indexed web searches did not verify additional discussion. |
-| 5 | With no semcode tool available, searched and read the codec,
-machine driver, ASoC core, ALSA disconnect, DAPM, sysfs, and devres
-code. Traced registration, bind, failed-probe unwind, unbind, all direct
-EQ consumers, and the analogous RT1011 allocation. |
-| 6 | Checked the local file against HEAD, inspected recent path
-history, and ran worktree and index apply checks. Applied the patch to a
-temporary copy and built the codec with Kbuild. `file` and `nm`
-confirmed an x86-64 object containing both callbacks. The reviewed
-checkout’s driver file remained unchanged. |
-| 7 | Read codec Kconfig, Makefile, `MAINTAINERS`, and the last 20
-codec-subsystem commits to verify configuration, scope, ownership, and
-activity. |
-| 8 | Checked bind/unbind mode `0200` and physical-device devres
-release. An isolated harness executed the exact patched probe/remove
-bodies with hardware and kernel services stubbed. Four successful cycles
-matched four allocations with four frees, confirmed 228 zeroed bytes per
-allocation, and verified pointer clearing. An injected allocation
-failure returned `-ENOMEM`. No RT5645 hardware run was performed. |
-| 9 | Compared the verified scope, impact, test coverage, and
-applicability against the checkout’s `stable-kernel-rules.rst`. The
-recommendation relies on the local ownership defect and its tested
-correction. |
+- [Phase 1] Read the message from `git show a5003e47a9e68` (linus-next):
+  Reported-by, the maintainer's SoB, no other tags.
+- [Phase 2] Read the diff: +49/−24 across 3 files.
+- [Phase 2] Confirmed `req_running` is decremented only after
+  `ksmbd_conn_write()` (server.c:371/389).
+- [Phase 2] Confirmed `ksmbd_conn_write()` takes `srv_mutex`
+  (connection.c:536–542).
+- [Phase 2] Confirmed the wait gives up after 120 one-second waits
+  (connection.c:483–506).
+- [Phase 2] Confirmed `sessions_table_lock` is taken for read by the
+  oplock-break path (oplock.c:938/979, user_session.c:807/832).
+- [Phase 3] `git blame`: the wait came from 76e98a158b207 (v6.11-rc5),
+  c50e628122aed and d12168084c8c1, all in this tree.
+- [Phase 3] Prerequisite subjects matched exactly in v7.2..HEAD.
+- [Phase 3] Upstream `destroy_previous_session()` in linus-next is
+  identical to the patched version; no later commit references a5003e47.
+- [Phase 3] d12168084c8c1 (in v7.3-rc2) drops the connection lock before
+  the same wait in `smb2_session_logoff()` (smb2pdu.c:3240–3262).
+- [Phase 4] `b4 dig` failed (lore error) and `lei` found no thread:
+  UNVERIFIED.
+- [Phase 6] `git describe` gives v7.3.6.
+- [Phase 6] `git apply --check` fails on context only; `git merge-file`
+  on all 3 files gave 0 conflicts with the intended hunks in the right
+  places.
+- [Phase 6] The helpers the patch uses exist here
+  (user_session.c:883/888, connection.h:253–254).
+- UNVERIFIED: whether the backported tree builds.
+- UNVERIFIED: whether the reporter hit the same-connection case or the
+  sessions_table_lock case.
 
 **YES**
 
- sound/soc/codecs/rt5645.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ fs/smb/server/ksmbd_work.h        |  2 ++
+ fs/smb/server/mgmt/user_session.c | 15 +++++++++
+ fs/smb/server/smb2pdu.c           | 56 ++++++++++++++++++-------------
+ 3 files changed, 49 insertions(+), 24 deletions(-)
 
-diff --git a/sound/soc/codecs/rt5645.c b/sound/soc/codecs/rt5645.c
-index 3c4354d885093..0042dcb629a59 100644
---- a/sound/soc/codecs/rt5645.c
-+++ b/sound/soc/codecs/rt5645.c
-@@ -3488,10 +3488,8 @@ static int rt5645_probe(struct snd_soc_component *component)
- 	if (rt5645->pdata.long_name)
- 		component->card->long_name = rt5645->pdata.long_name;
+diff --git a/fs/smb/server/ksmbd_work.h b/fs/smb/server/ksmbd_work.h
+index be98a2c3be770..c735f5cc0f459 100644
+--- a/fs/smb/server/ksmbd_work.h
++++ b/fs/smb/server/ksmbd_work.h
+@@ -97,6 +97,8 @@ struct ksmbd_work {
+ 	/* A related command failed because there was no FileId to inherit. */
+ 	bool				compound_fid_missing:1;
+ 	bool				session_setup_reauth:1;
++	/* Retain the binding decision for response signing and preauth hashing. */
++	bool				session_setup_binding:1;
  
--	rt5645->eq_param = devm_kcalloc(component->dev,
--		RT5645_HWEQ_NUM, sizeof(struct rt5645_eq_param_s),
--		GFP_KERNEL);
--
-+	rt5645->eq_param = kcalloc(RT5645_HWEQ_NUM,
-+				   sizeof(struct rt5645_eq_param_s), GFP_KERNEL);
- 	if (!rt5645->eq_param)
- 		return -ENOMEM;
- 
-@@ -3504,7 +3502,12 @@ static int rt5645_probe(struct snd_soc_component *component)
- 
- static void rt5645_remove(struct snd_soc_component *component)
+ 	unsigned int                    remote_key;
+ 	/* cancel works */
+diff --git a/fs/smb/server/mgmt/user_session.c b/fs/smb/server/mgmt/user_session.c
+index 260fc07709c46..15662fd745abb 100644
+--- a/fs/smb/server/mgmt/user_session.c
++++ b/fs/smb/server/mgmt/user_session.c
+@@ -929,6 +929,7 @@ void destroy_previous_session(struct ksmbd_conn *conn,
  {
-+	struct rt5645_priv *rt5645 = snd_soc_component_get_drvdata(component);
-+
- 	rt5645_reset(component);
-+
-+	kfree(rt5645->eq_param);
-+	rt5645->eq_param = NULL;
+ 	struct ksmbd_session *prev_sess;
+ 	struct ksmbd_user *prev_user;
++	bool pinned = false;
+ 	int err;
+ 
+ 	down_write(&sessions_table_lock);
+@@ -951,9 +952,21 @@ void destroy_previous_session(struct ksmbd_conn *conn,
+ 	}
+ 	WRITE_ONCE(prev_sess->tearing_down, true);
+ 	up_write(&prev_sess->chann_lock);
++	ksmbd_user_session_get(prev_sess);
++	pinned = true;
++	up_write(&conn->session_lock);
++	up_write(&sessions_table_lock);
+ 
+ 	ksmbd_all_conn_set_status(prev_sess, KSMBD_SESS_NEED_RECONNECT);
++	/*
++	 * The caller has finished using the connection's authentication state.
++	 * Drop srv_mutex so drained requests can write their responses.
++	 */
++	ksmbd_conn_unlock(conn);
+ 	err = ksmbd_conn_wait_idle_sess(conn, prev_sess);
++	ksmbd_conn_lock(conn);
++	down_write(&sessions_table_lock);
++	down_write(&conn->session_lock);
+ 	if (err) {
+ 		down_write(&prev_sess->chann_lock);
+ 		WRITE_ONCE(prev_sess->tearing_down, false);
+@@ -970,6 +983,8 @@ void destroy_previous_session(struct ksmbd_conn *conn,
+ out:
+ 	up_write(&conn->session_lock);
+ 	up_write(&sessions_table_lock);
++	if (pinned)
++		ksmbd_user_session_put(prev_sess);
  }
  
- #ifdef CONFIG_PM
+ static bool ksmbd_preauth_session_id_match(struct preauth_session *sess,
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 8da8ba5e0c32c..d8ad2b3514795 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -2292,14 +2292,14 @@ static struct ksmbd_user *session_user(struct ksmbd_conn *conn,
+ 
+ static int ntlm_authenticate(struct ksmbd_work *work,
+ 			     struct smb2_sess_setup_req *req,
+-			     struct smb2_sess_setup_rsp *rsp)
++			     struct smb2_sess_setup_rsp *rsp,
++			     u64 *previous_session_id)
+ {
+ 	struct ksmbd_conn *conn = work->conn;
+ 	struct ksmbd_session *sess = work->sess;
+ 	struct ksmbd_user *user;
+ 	char channel_key[CIFS_KEY_SIZE] = {};
+ 	char *auth_key = conn->binding ? channel_key : sess->sess_key;
+-	u64 prev_id;
+ 	bool binding = conn->binding;
+ 	int sz, rc;
+ 
+@@ -2375,9 +2375,7 @@ static int ntlm_authenticate(struct ksmbd_work *work,
+ 		}
+ 	}
+ 
+-	prev_id = le64_to_cpu(req->PreviousSessionId);
+-	if (prev_id && prev_id != sess->id)
+-		destroy_previous_session(conn, sess->user, prev_id);
++	*previous_session_id = le64_to_cpu(req->PreviousSessionId);
+ 
+ 	/*
+ 	 * If session state is SMB2_SESSION_VALID, We can assume
+@@ -2439,7 +2437,8 @@ static int ntlm_authenticate(struct ksmbd_work *work,
+ #ifdef CONFIG_SMB_SERVER_KERBEROS5
+ static int krb5_authenticate(struct ksmbd_work *work,
+ 			     struct smb2_sess_setup_req *req,
+-			     struct smb2_sess_setup_rsp *rsp)
++			     struct smb2_sess_setup_rsp *rsp,
++			     u64 *previous_session_id)
+ {
+ 	struct ksmbd_conn *conn = work->conn;
+ 	struct ksmbd_session *sess = work->sess;
+@@ -2448,7 +2447,6 @@ static int krb5_authenticate(struct ksmbd_work *work,
+ 	char reauth_key[CIFS_KEY_SIZE] = {};
+ 	char *auth_key = conn->binding ? channel_key :
+ 		(work->session_setup_reauth ? reauth_key : sess->sess_key);
+-	u64 prev_sess_id;
+ 	bool binding = conn->binding;
+ 	int in_len, out_len;
+ 	int retval;
+@@ -2470,10 +2468,7 @@ static int krb5_authenticate(struct ksmbd_work *work,
+ 		goto out;
+ 	}
+ 
+-	/* Check previous session */
+-	prev_sess_id = le64_to_cpu(req->PreviousSessionId);
+-	if (prev_sess_id && prev_sess_id != sess->id)
+-		destroy_previous_session(conn, sess->user, prev_sess_id);
++	*previous_session_id = le64_to_cpu(req->PreviousSessionId);
+ 
+ 	rsp->SecurityBufferLength = cpu_to_le16(out_len);
+ 
+@@ -2542,7 +2537,8 @@ static int krb5_authenticate(struct ksmbd_work *work,
+ #else
+ static int krb5_authenticate(struct ksmbd_work *work,
+ 			     struct smb2_sess_setup_req *req,
+-			     struct smb2_sess_setup_rsp *rsp)
++			     struct smb2_sess_setup_rsp *rsp,
++			     u64 *previous_session_id)
+ {
+ 	return -EOPNOTSUPP;
+ }
+@@ -2558,6 +2554,8 @@ int smb2_sess_setup(struct ksmbd_work *work)
+ 	bool installed = false;
+ 	struct negotiate_message *negblob;
+ 	unsigned int negblob_len, negblob_off;
++	u64 previous_session_id = 0;
++	bool authenticated = false;
+ 	int rc = 0;
+ 
+ 	ksmbd_debug(SMB, "Received smb2 session setup request\n");
+@@ -2754,14 +2752,11 @@ int smb2_sess_setup(struct ksmbd_work *work)
+ 
+ 		if (conn->preferred_auth_mech &
+ 				(KSMBD_AUTH_KRB5 | KSMBD_AUTH_MSKRB5)) {
+-			rc = krb5_authenticate(work, req, rsp);
++			rc = krb5_authenticate(work, req, rsp, &previous_session_id);
+ 			if (rc)
+ 				goto out_err;
+ 
+-			if (!ksmbd_conn_need_reconnect(conn)) {
+-				ksmbd_conn_set_good(conn);
+-				sess->state = SMB2_SESSION_VALID;
+-			}
++			authenticated = true;
+ 		} else if (conn->preferred_auth_mech == KSMBD_AUTH_NTLMSSP) {
+ 			if (negblob->MessageType == NtLmNegotiate) {
+ 				rc = ntlm_negotiate(work, negblob, negblob_len, rsp);
+@@ -2770,14 +2765,12 @@ int smb2_sess_setup(struct ksmbd_work *work)
+ 				rsp->hdr.Status =
+ 					STATUS_MORE_PROCESSING_REQUIRED;
+ 			} else if (negblob->MessageType == NtLmAuthenticate) {
+-				rc = ntlm_authenticate(work, req, rsp);
++				rc = ntlm_authenticate(work, req, rsp,
++						       &previous_session_id);
+ 				if (rc)
+ 					goto out_err;
+ 
+-				if (!ksmbd_conn_need_reconnect(conn)) {
+-					ksmbd_conn_set_good(conn);
+-					sess->state = SMB2_SESSION_VALID;
+-				}
++				authenticated = true;
+ 				if (conn->binding) {
+ 					struct preauth_session *preauth_sess;
+ 
+@@ -2910,6 +2903,21 @@ int smb2_sess_setup(struct ksmbd_work *work)
+ 			rsp->hdr.Status = STATUS_INSUFFICIENT_RESOURCES;
+ 	}
+ 
++	work->session_setup_binding = conn->binding;
++	if (authenticated) {
++		/*
++		 * Draining the previous session drops srv_mutex. Finish using the
++		 * connection's authentication state and free mechToken first, and
++		 * retain this request's binding decision for response processing.
++		 */
++		if (previous_session_id && previous_session_id != sess->id)
++			destroy_previous_session(conn, sess->user, previous_session_id);
++		if (!ksmbd_conn_need_reconnect(conn)) {
++			ksmbd_conn_set_good(conn);
++			sess->state = SMB2_SESSION_VALID;
++		}
++	}
++
+ 	ksmbd_conn_unlock(conn);
+ 
+ 	/*
+@@ -12751,7 +12759,7 @@ void smb3_set_sign_rsp(struct ksmbd_work *work)
+ 	hdr = ksmbd_resp_buf_curr(work);
+ 
+ 	if (command == SMB2_SESSION_SETUP_HE &&
+-	    (!conn->binding || hdr->Status != STATUS_SUCCESS)) {
++	    (!work->session_setup_binding || hdr->Status != STATUS_SUCCESS)) {
+ 		signing_key = work->sess->smb3signingkey;
+ 	} else {
+ 		chann = lookup_chann_list(work->sess, work->conn);
+@@ -12800,7 +12808,7 @@ void smb3_preauth_hash_rsp(struct ksmbd_work *work)
+ 	if (le16_to_cpu(rsp->Command) == SMB2_SESSION_SETUP_HE && sess) {
+ 		ksmbd_conn_lock(conn);
+ 
+-		if (conn->binding) {
++		if (work->session_setup_binding) {
+ 			struct preauth_session *preauth_sess;
+ 
+ 			preauth_sess = ksmbd_preauth_session_lookup(conn, sess->id);
 -- 
 2.53.0
 
