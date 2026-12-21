@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874743;
-	b=czN4HdOYueqlFNs80dtDXPSHQrRN1NwGvXiW0MPX65qC0yIpvonOtfvk5GWa3knNoEFJ
-	 y+U3XvsK6bMXNmnHQV3a/6QO/66fY8G94wiy0IaRms5mxbOUDKMfXkzuXrPWrEJlZ6zfi
-	 J7PlEnXdOIzN2/2XdYJYxJ85gfSuAwwt6uzenbtoYDjFjsESDx7VhHUf9WyqZzPA02zME
-	 22RrWdPGSXbs49jaxXwgWKSFOhC09qqvkIgCvaaewRznNcxPjPk191S1YG/+J5/p5Lmo2
-	 0ax3PxF/sGDcqBls+sKTUmwBNtNNOzjTex97yN82UC5+yiWD2E1+X1woZRqSHuiZu5A==
+	t=1797874749;
+	b=GWPt3gEmnrP8DhwjVfBnd/fEAXQ6WohgC4QQHmApY+sPDb7EuxGYSxFED+9yoJiwOg+4
+	 PPQuxzePp3tCXO4DnfeA0vm2RomCGSaZmuw71SHolWImFk73hqmaUYS2M1hfaFpkNnVee
+	 HdokkHl5weFa3kHZlLNWiYwZZTTzMw1/ehEgHhv1LqsFieiKyK7N+7JBkmmjPlc3yjFzH
+	 wC9x4f7Uk6k7WaK8yzU0kazK01MgNQiF89aa/oEz8KfJ4nrvsRPWGEMpEnbG4isPeW5/f
+	 1sqU3Y1SDQlDfMVaVlcN+htLSD99nUhv/BsYNmpyrM2yLw/oxx9VajaZREiKzxNxmJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874749;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=B/F07xAgk+aozuK6D5xaHxnAlKBNAPE2rAqazvcotDU=;
-	b=cjIvQ6OILZKG9P/14KJXf6U42oAdPq0OFXc5fjoTwAV+YKA9K5xuYzjsAk3sXZ7Q+K11
-	 IbYvHTreEpe8L8nCPlyPG1rSLyrZGZRinCMjiJYfmhzcjQttmROEsEkpIgZQvUCHnAicD
-	 ZpvaC605+NOYFRbEJvr6A+w5qtx9fjz3n3Ia4QbkJHVwG+EZStC5Ka9Cq7ip1xVjzY8Dw
-	 f8TdwtYRlFHV4be6UAfIngB72KsNfDjdirPzQ+AFSgXwOypUGx5Zs4YnxEYpdIq0Nb8Eh
-	 yBXgDZA2w+GK65RRgEvpiH+2kwPE/32+IgkarEr9ygZVssdESFGTX+31pU3XLhYPOrw==
+	bh=U4W2CNL4MQAE9/UgppEmbwX/REGsTlNzV/uJ36/oY8M=;
+	b=nH1sKSB6YevltmHCivtZTSefFGlA6BEVd8INFJ//fr0fHaw0/OF2CpGAbUfa/0yYV27n
+	 wUvnjNpy8BnlbCPZTWatpT6rbSogsKrpj0AaTEobMeOAvU81eeozBDdVP+Eapydb8kO8T
+	 1xdcCIkC7o7uG8gN+2M9/EM4LuMLaqB4MxX7/gEjbTVWMK0Q3eKmWTZdHTucrtsDKz+C2
+	 SxSlD8rdya7sic5WfVqmcIj5xxdfOuu+uRpLwngoBWlMJtZxTTvpdCeJTheNDepGaUYyO
+	 cWVeXx72Jg2U4DjTt/+7w3uEnUZLVpYv7ZN62YYerX/ayAYOl7CIKP70fwjnFhPNUkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqNUiM8a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRuQWDzX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E38760B83FA;
-	Mon, 21 Dec 2026 17:39:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA356072053;
+	Mon, 21 Dec 2026 17:39:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqNUiM8a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD24C1F000DA;
-	Mon, 21 Dec 2026 17:39:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRuQWDzX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F60E1F00AEB;
+	Mon, 21 Dec 2026 17:39:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874743;
-	bh=B/F07xAgk+aozuK6D5xaHxnAlKBNAPE2rAqazvcotDU=;
+	s=k20260515; t=1797874749;
+	bh=U4W2CNL4MQAE9/UgppEmbwX/REGsTlNzV/uJ36/oY8M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JqNUiM8aaLpXnl1cgIXBEBLkOaQKuPzNh4wGKpsusKP/nXiz9wbKLBftwdJGWIh2p
-	 BCrZnPtcftUpGjMJ0xKJl9TuN9YOopszYWXOnYdA7mxmhGTO1Aank7xCfy9mMI2p01
-	 hAUCkxAdWX03X12mpLvynaypclx98zSPSPUXYabMDilBZmEK1mRoRHfIOlpCz8CHqt
-	 3X7d+PHG0q7aZtwmcV58KbPcfAiKArq5bhwOBbFtmeQ9DZ5mNKnENrhara7ZW5QmrX
-	 sM78mlqJpgjetCddqnirenQYuB0uFZjeoDOVm3VxpM077KpGEhalHs0maFte0s53oO
-	 P9nYf+08RqRgA==
+	b=CRuQWDzXb/mOSBh/2w6Pem20G2+cbXsmf5c0n/Fh6kyCu6vOwe2lqgaB+ZDcKWSLT
+	 bHz2YUsGW8t2v43sxfzeKJVTWRt6CkesPJl39N0EZptl5o/BIFfkx66ZWhpM5l3A7I
+	 gCXrS6MpCsCDoFhxl0Eok7Ibg752hEQkDwi6fuI2Fqk/dhEyykKJxpVuQNdnFXPLNp
+	 IXl8E6R1BZNDOuAHtuDhKMJ24kGoyfz3Mcyq4H0UcI2Y8AgA3WcIc88BFeryAOFrjt
+	 UWzbGpILKqIyktcTGdKMy5Ns38JH31Q4kxbcijpJlDg5E3S59rP90cddo61iDReTZm
+	 gYt53EtidsN+A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shawn Lin <shawn.lin@rock-chips.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Christian Loehle <christian.loehle@arm.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	heiko@sntech.de,
-	linux-scsi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
+	sudeep.holla@arm.com,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] scsi: ufs: rockchip: Improve RX noise immunity
-Date: Mon, 21 Dec 2026 12:02:31 -0500
-Message-ID: <20261221171316.1184659-836-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] mailbox: pcc: Serialize channel updates with shared memory teardown
+Date: Mon, 21 Dec 2026 12:02:34 -0500
+Message-ID: <20261221171316.1184659-839-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,303 +71,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Shawn Lin <shawn.lin@rock-chips.com>
+From: Christian Loehle <christian.loehle@arm.com>
 
-[ Upstream commit c84374cf4d2cb0c6efff91f7a37e85656cbbd593 ]
+[ Upstream commit c5064ac266508ce946b0a905bdf87652ac083f17 ]
 
-Program VND_RX_SAVE_DET_CTRL for each RX lane to raise the receiver's
-tolerance against short transients on the incoming signal, as recommended
-by the Rockchip PHY team.
+mbox_free_channel() makes a PCC channel available before the subsequent
+shared-memory unmap. Without serialization, a concurrent request can bind a
+new client and replace the mapping, which the old release then unmaps.
 
-Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-Link: https://patch.msgid.link/20261029151030.1.I61cd43e660b146e49d4380a754e936270e5fb6a1@changeid
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Serialize PCC channel acquisition and release. Keep the channel unavailable
+until the old shared-memory mapping has been removed.
+
+Suggested-by: Sudeep Holla <sudeep.holla@kernel.org>
+Signed-off-by: Christian Loehle <christian.loehle@arm.com>
+Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c84374cf4d2c` to the checked-out Linux v7.3.6 tree.** Its
-RK3576 UFS driver omits a per-lane receiver setting recommended by
-Rockchip’s PHY team. The exact register, lane selectors, and value also
-appear in the RK3576 U-Boot driver. The Linux patch applies unchanged,
-and I cross-compiled the patched driver for arm64. The evidence supports
-a hardware reliability workaround. Its effect on field failure rates
-remains unmeasured. [Original submission](https://patch.msgid.link/20261
-029151030.1.I61cd43e660b146e49d4380a754e936270e5fb6a1@changeid) ·
-[U-Boot driver](https://raw.githubusercontent.com/u-boot/u-
-boot/v2026.01/drivers/ufs/ufs-rockchip.c)
+The commit should go to 7.3.y. It is patch 2/2 of a pair, and v7.3.6
+already carries patch 1/2. Patch 1/2 is what opened the race this commit
+closes.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `scsi: ufs: rockchip`. Action `Improve`. The
-  stated intent is to increase the receiver’s tolerance to short
-  transients on the incoming UFS signal.
-- **1.2 Record:** All three trailers are `Signed-off-by: Shawn Lin
-  <shawn.lin@rock-chips.com>`, the `Link:` to the original submission,
-  and `Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`.
-  There are no reporter, tester, reviewer, acknowledgement, `Fixes:`, or
-  stable trailers.
-  [Commit](https://git.kernel.org/mkp/scsi/c/c84374cf4d2c) · [Link trail
-  er](https://patch.msgid.link/20261029151030.1.I61cd43e660b146e49d4380a
-  754e936270e5fb6a1@changeid)
-- **1.3 Record:** Lin identifies the electrical condition and attributes
-  the remedy to the Rockchip PHY team. The message gives no affected
-  kernel version, error log, reproduction procedure, or observed I/O
-  failure.
-- **1.4 Record:** “Improve” describes a hardware workaround here. The
-  patch programs a specific receiver attribute that the existing PHY
-  initialization omits. It makes no throughput claim.
+**1.1 Subject.** `mailbox: pcc:`; verb "Serialize". Record:
+[mailbox/pcc] [serialize] [stop the old release from unmapping a new
+client's shared-memory mapping]
 
-### Phase 2 — Diff
+**1.2 Tags.** Suggested-by Sudeep Holla (PCC co-maintainer); SoB
+Christian Loehle (author); SoB Jassi Brar (mailbox maintainer). There is
+no Fixes:, Reported-by:, Link: or Cc: stable trailer in the commit. On
+the list, though, the series was sent with stable@vger.kernel.org on Cc,
+and Sudeep gave a Reviewed-by that didn't make it into the commit.
+Record: maintainer-suggested, maintainer-reviewed on list, stable Cc'd
+on the submission.
 
-- **2.1 Record:** One file, `drivers/ufs/host/ufs-rockchip.c`, one
-  insertion, zero deletions. The sole hunk changes
-  `ufs_rockchip_rk3576_phy_init()`. [Local initialization
-  code](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:60)
-- **2.2 Record:** Previously, each lane’s RX setup ended after
-  programming `VND_RX_POWER_SAVING_CTRL`. The patch then writes `0x18`
-  to `VND_RX_SAVE_DET_CTRL`, while vendor PHY configuration is enabled.
-  The existing two-iteration loop selects RX lanes `0x4` and `0x5`.
-  [Lane and register definitions](/home/sasha/linux-
-  cve/drivers/ufs/host/ufs-rockchip.h:15)
-- **2.3 Record:** The mechanism is RK3576 receiver configuration. The
-  driver leaves vendor attribute `0x1e` unprogrammed in this sequence.
-  The added local DME command supplies the vendor-recommended value on
-  both lanes.
-- **2.4 Record:** The placement, lane addressing, and value agree with
-  the existing loop and the U-Boot implementation. The added call
-  follows its neighbors in ignoring the return value. A failed write is
-  logged by the DME helper, and this initializer continues. That limits
-  assurance that the setting took effect on a particular device. [DME
-  error handling](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:4342)
-  · [U-Boot implementation](https://www.mail-
-  archive.com/u-boot@lists.denx.de/msg556758.html)
+**1.3 Body.** `mbox_free_channel()` clears `chan->cl`, so the channel
+looks free before `pcc_mbox_free_channel()` unmaps shmem. A concurrent
+`pcc_mbox_request_channel()` can then bind a new client and ioremap a
+new `shmem`. The old release then does `iounmap(pcc_mbox_chan->shmem)`
+and sets it to NULL. The new client is left with a NULL or unmapped
+shmem pointer. Record: [race between PCC channel release and request]
+[new client's shmem unmapped or NULLed, so later access oopses] [no
+version given].
 
-### Phase 3 — Git history
+**1.4 Hidden fix?** It isn't hidden: it is a race fix (category 3), with
+an unmapped-iomem or NULL dereference as the result.
 
-- **3.1 Record:** Blame attributes the loop and adjacent RX writes to
-  `d3cbe455d6eb`, Shawn Lin’s initial Rockchip UFS driver. Ancestry
-  checks place its first mainline release at **v6.15** and confirm it is
-  an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. The original driver and
-  its omission are independently identifiable from blame and file
-  history.
-- **3.3 Record:** Local file history includes controller-reset
-  sequencing (`b0ee72db9132`), a GPIOLIB build fix (`cda5f23eed84`), and
-  an include cleanup (`8ad1ddc50d15`). The RX loop still blames to the
-  initial driver. The candidate is standalone.
-- **3.4 Record:** Lin authored the initial driver and subsequent reset,
-  clock-return-value, and GPIOLIB fixes. That establishes direct
-  experience with this driver. Petersen is listed as a SCSI maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24586)
-- **3.5 Record:** The register definition, lane selectors, DME helper,
-  and configuration sequence are all present. The local driver source
-  and header match the candidate’s parent byte-for-byte. No prerequisite
-  backport is needed.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing lists and hardware evidence
+**2.1** One file, `drivers/mailbox/pcc.c`, +5/-0: an include, `static
+DEFINE_MUTEX(pcc_chan_mutex)`, and `guard(mutex)` in
+`pcc_mbox_request_channel()` and `pcc_mbox_free_channel()`. Surgical,
+single file.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
-  revision, submitted October 29, 2026. The three-message thread
-  contains Lin’s patch and two replies from Petersen confirming
-  application to the SCSI fixes tree. It contains no requested change,
-  objection, stable nomination, or hardware test result. [Original
-  thread](https://lore.kernel.org/linux-scsi/20261029151030.1.I61cd43e66
-  0b146e49d4380a754e936270e5fb6a1@changeid/T/)
-- **4.2 Record:** The submission went to SCSI maintainers James
-  Bottomley and Martin Petersen. Rockchip maintainer Heiko Stuebner,
-  `linux-rockchip`, and `linux-scsi` were copied. Petersen replied. The
-  other recipients supplied no review in the retrieved thread. [Archived
-  correspondence](/tmp/rockchip-ufs-review-Tw9w84LJ/thread.mbox)
-- **4.3 Record:** The `Link:` leads to the patch. Searches found no
-  separate incident report establishing an affected-user count or a
-  particular failure. There is hardware precedent: the published base of
-  a U-Boot series contains the exact write, and Alexey Charkov reported
-  testing UFS boot on a NanoPi M5 with a Biwin UFS module. That
-  establishes compatibility evidence for this setting on RK3576. The
-  report gives no before-and-after noise measurement. [U-Boot test-base
-  source](https://raw.githubusercontent.com/u-boot/u-
-  boot/6cdd7597a2fbfc1572c1b0af23d3daf1cefa2de7/drivers/ufs/ufs-
-  rockchip.c) · [Board test report](https://lists.denx.de/pipermail/u-
-  boot/2026-January/607134.html)
-- **4.4 Record:** `b4 dig -a` found a single v1 patch. The maintainer’s
-  final reply identifies it as `[1/1]`. No companion Linux patch is
-  required.
-- **4.5 Record:** Stable-archive queries for the exact subject and
-  register returned no matches. Broader Rockchip/UFS/noise terms
-  returned release and review traffic. I found no stable-specific
-  technical objection or nomination.
+**2.2**
+- **Request, before:** a lockless `chan->cl` check, then ioremap into
+  the shared `pcc_mchan->shmem`, then bind.
+- **Request, after:** the same sequence runs under the mutex.
+- **Free, before:** `mbox_free_channel()` (sets `cl = NULL`), then a
+  lockless `iounmap(shmem)` and `shmem = NULL`.
+- **Free, after:** the whole sequence holds the mutex, so the channel
+  can't be re-acquired until the unmap is done.
 
-### Phase 5 — Code semantics
+**2.3** Synchronization fix. It also closes a second race that predates
+patch 1/2. Two concurrent requesters can both see `cl == NULL` and both
+ioremap into the same `shmem` field. The one that loses in
+`mbox_bind_client()` (-EBUSY) then runs `err_unmap_shmem`, which unmaps
+the winner's mapping.
 
-- **5.1 Record:** `ufs_rockchip_rk3576_phy_init()` is the only modified
-  function.
-- **5.2 Record:** The RK3576 variant registers it as
-  `.phy_initialization`. `ufs_rockchip_hce_enable_notify()` invokes that
-  callback on `POST_CHANGE` after DME reset and enable succeed.
-  [Callback invocation](/home/sasha/linux-cve/drivers/ufs/host/ufs-
-  rockchip.c:36) · [Variant registration](/home/sasha/linux-
-  cve/drivers/ufs/host/ufs-rockchip.c:232)
-- **5.3 Record:** `ufshcd_dme_set()` selects a normal, local attribute
-  write. `ufshcd_dme_set_attr()` constructs `UIC_CMD_DME_SET` and sends
-  it through `ufshcd_send_uic_cmd()`. The initializer subsequently
-  performs its existing PHY MMIO writes, delays, and link setup. [DME
-  wrapper](/home/sasha/linux-cve/include/ufs/ufshcd.h:1584) · [Command
-  implementation](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:4342)
-- **5.4 Record:** The verified path runs from Rockchip platform probe
-  through `ufshcd_pltfrm_init()`, `ufshcd_init()`, host-controller
-  enable, and the `POST_CHANGE` callback. Host reset-and-restore also
-  re-enables the controller. The write therefore runs during bring-up
-  and reinitialization. I found no direct unprivileged entry point to
-  this initializer. [Platform initialization](/home/sasha/linux-
-  cve/drivers/ufs/host/ufshcd-pltfrm.c:695) · [Controller enable during
-  probe](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:11350) · [Reset
-  and restore](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:8262)
-- **5.5 Record:** Neighboring RX attributes use the same per-lane
-  pattern. Searching the local UFS code found `VND_RX_SAVE_DET_CTRL`
-  only in the Rockchip header. The exact programming precedent is in
-  U-Boot.
+**2.4** Obviously correct. Both functions already sleep:
+`acpi_os_ioremap()` and `devm_request_irq()` in startup,
+`devm_free_irq()` in shutdown. So a mutex adds no new context
+restriction. The only lock nesting is `pcc_chan_mutex` → `con_mutex` (in
+`mbox_bind_client()`), and nothing takes them in the other order.
+Regression risk is very low.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  commit `1a0388846138`. The local initializer has the original two-lane
-  configuration and omits the candidate write. [Local RX
-  loop](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:77)
-- **6.2 Record:** `git apply --check --verbose` passed unchanged. I
-  applied the patch to a temporary copy of this revision and cross-
-  compiled `drivers/ufs/host/ufs-rockchip.o` with arm64 defconfig and
-  `CONFIG_SCSI_UFS_ROCKCHIP=y`. The patched source hash matches the
-  upstream postimage. [Compiled arm64 object](/tmp/rockchip-ufs-review-
-  Tw9w84LJ/build/drivers/ufs/host/ufs-rockchip.o)
-- **6.3 Record:** The register-name history contains only its original
-  definition on this tree. The local source, file history, and parent-
-  blob comparison show no equivalent fix in the driver.
+**3.1** Blame on the request/free functions in this tree: 86c22f8c9a3b,
+0ffc8ef66122, 7f9e19f207be, 7b6da7fe7bba, fa362ffafa51 and 9f3bbbb72ad0.
+The reordering comes from 8825d6836bfc5, the 7.3.y backport of
+4ac21f3fac3e, which landed in v7.3.6.
 
-### Phase 7 — Subsystem context
+**3.2** There's no Fixes: tag. In practice this follows up 4ac21f3fac3e
+("Free the channel before unmapping the shared memory"). That commit
+moved `mbox_free_channel()` ahead of the iounmap, which created the
+window where the channel looks free but shmem isn't torn down yet. It is
+in this tree as 8825d6836bfc5.
 
-- **7.1 Record:** **PERIPHERAL** by platform reach. The change is
-  confined to the host driver matched by `rockchip,rk3576-ufshc`. It
-  configures the storage link on that hardware. [Device
-  match](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:240)
-- **7.2 Record:** UFS is actively maintained. The last 20 local UFS
-  changes include November 2026 core and host fixes. The Rockchip source
-  has seven commits in local history, and its RX loop still dates to the
-  initial driver.
+**3.3** Upstream, c5064ac266508 directly follows 4ac21f3fac3e
+(consecutive, same date). It is not in HEAD. Nothing touches pcc.c after
+it in an/linus-next.
 
-### Phase 8 — Impact and risk
+**3.4** Christian Loehle (Arm) is a regular PM/PCC contributor. Sudeep
+Holla, who suggested and reviewed the patch, maintains PCC.
 
-- **8.1 Record:** Affected users are those running the Rockchip UFS
-  driver on a matching RK3576 controller. The local ROCK 4D and NanoPi
-  M5 device trees both enable that controller. [Driver
-  Kconfig](/home/sasha/linux-cve/drivers/ufs/host/Kconfig:147) · [ROCK
-  4D](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts:840) · [NanoPi
-  M5](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts:946)
-- **8.2 Record:** The setting is programmed on successful PHY
-  initialization. Its intended benefit arises when the incoming signal
-  has a short transient. The frequency of those transients and any
-  ability of unprivileged software to induce them are unverified.
-- **8.3 Record:** **MEDIUM** as a maintenance assessment for reduced
-  noise tolerance on a storage receiver. Field severity is unknown. The
-  sources establish no attributable I/O error, outage, crash, or data
-  corruption.
-- **8.4 Record:** **Moderate, platform-specific benefit; low regression
-  risk.** The PHY team identifies the condition and remedy, the matching
-  hardware has prior use of the value, and the backport adds two local
-  commands during initialization. The principal uncertainty is the size
-  of the improvement in service.
+**3.5** Prerequisites are 4ac21f3fac3e (present as 8825d6836bfc5) and
+0ffc8ef66122 (signature check, present). `guard(mutex)` is available;
+mailbox.c in this tree already uses it. The pcc.c blob at HEAD is
+db30812c5051, the same blob as the upstream parent
+`c5064ac266508~1:drivers/mailbox/pcc.c`. Record: standalone here, clean
+apply.
 
-### Phase 9 — Stable rules and decision
+## Phase 4: Mailing list
 
-- **9.1 Record:** In favor are the vendor’s specific recommendation,
-  prior RK3576 use of the exact setting, correct placement in the local
-  driver, clean application, and a successful arm64 build. The
-  limitations are the unchecked DME return and the absence of Linux
-  hardware measurements quantifying the benefit.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+**4.1** `b4 dig -a` finds a single revision, "[PATCH 0/2] mailbox: pcc:
+Fix shared-memory teardown race" (2026-09-03, msgid
+20260903111328.805352-1-christian.loehle@arm.com). The cover letter
+describes 1/2 (Breno's patch) and 2/2 (this one) as one fix for the
+teardown race. There were no NAKs.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Register, selectors,
-  placement, and value agree with RK3576 precedent. The patched Linux
-  object builds. Hardware compatibility evidence comes from U-Boot. |
-  | Fixes a real hardware issue | PASS | Rockchip identifies short-
-  transient susceptibility and specifies the receiver setting for it. |
-  | Important enough for stable | PASS | The local rules explicitly
-  include hardware quirks. This one addresses storage-link reliability
-  on supported boards. |
-  | Small and contained | PASS | One inserted statement in one SoC-
-  specific initializer. |
-  | No new feature or API | PASS | Uses the existing driver, attribute
-  definition, and command interface. |
-  | Applies to this checkout | PASS | Identical preimage, clean apply,
-  matching postimage, and successful target-object build. |
+**4.2** Recipients were Jassi Brar, Sudeep Holla, Breno Leitao, linux-
+acpi, LKML and stable@vger.kernel.org. Sudeep sent "Reviewed-by" on 2/2.
 
-- **9.3 Record:** The applicable exception is a **hardware-specific PHY
-  workaround** for an existing controller.
-- **9.4 Record:** The technical case supports applying the patch
-  unchanged to v7.3.6. The vendor recommendation and prior use of the
-  exact setting justify the narrow change without relying on an
-  unverified claim of data loss.
+**4.3** On the cover letter Sudeep wrote: "Can you please pull these
+couple of patches as fixes for v7.3". Jassi replied "Applied to
+mailbox/for-next" on 2026-10-11. There's no syzbot or bugzilla report;
+the crash Breno reported belongs to patch 1/2.
 
-### Verification
+**4.4** The series is 2/2. Patch 1/2 is already in this tree, and this
+commit completes it.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact non-merge commit with a path-limited subject
-search. `git show` verified the author, body, and three trailers. |
-| 2 | `git show --numstat --patch`, parent-source inspection, and header
-lookup verified the single insertion, configuration window, two
-selectors, and register address. |
-| 3 | `git blame -L 58,89`, path-limited file and author logs,
-`MAINTAINERS`, and `git merge-base --is-ancestor` established authorship
-and history. The introducing commit is absent from v6.14 and present in
-v6.15-rc1, v6.15, and local `HEAD`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all three
-messages. This b4 version rejected combining `-w` and `-m`, so I reran
-them separately. Direct archive-page fetches failed, but b4 retrieved
-the thread and the lore mailbox searches succeeded. Checked the U-Boot
-release source, the board test’s stated base, and the test report. |
-| 5 | Semcode was unavailable. `git grep` and source inspection traced
-the variant callback, probe and reset callers, DME command, error
-handling, and neighboring writes. |
-| 6 | Checked the release tag, Makefile, source blobs, register history,
-and clean application. The first isolated build lacked an x86 syscall
-table used by kernel build preparation. After restoring that file from
-the same `HEAD`, the arm64 object built. `file`, `objdump`, and the
-source hash verified the architecture, compiled attribute/value, and
-upstream postimage. |
-| 7 | Read the device match, Kconfig, and the last 20 path-limited UFS
-commits to establish scope and activity. |
-| 8 | Checked board DT enablement and the initialization path against
-the vendor explanation and U-Boot evidence. **Unverified:** transient
-frequency, before-and-after Linux error rates, and field failure
-severity. |
-| 9 | Read the checked-out stable rules and checked mainline ancestry,
-scope, applicability, and test evidence against all six criteria. |
+**4.5** stable was Cc'd on the series. I found no objection to stable
+inclusion.
+
+## Phase 5: Semantic analysis
+
+**5.1** The modified functions are `pcc_mbox_request_channel()` and
+`pcc_mbox_free_channel()`.
+
+**5.2** Callers:
+- ACPI PCC opregion (`drivers/acpi/acpi_pcc.c`)
+- CPPC (`drivers/acpi/cppc_acpi.c`: `register_pcc_channel()` and
+  `acpi_cppc_processor_exit()`)
+- `hisi_uncore_freq`
+- `xgene-hwmon`
+- `i2c-xgene-slimpro`
+- `kunpeng_hccs`
+
+These run from probe, remove, processor exit or opregion setup, all in
+process context.
+
+**5.3** `mbox_free_channel()` calls `pcc_shutdown()` (`devm_free_irq`)
+and then `mbox_clean_and_put_channel()`, which sets `chan->cl = NULL`
+under `chan->lock`. That is the moment the channel becomes re-
+acquirable.
+
+**5.4** To trigger it, one client releases a subspace while another
+requests the same subspace ID. That means driver probe/remove, CPU
+hotplug (CPPC exit) or opregion setup. All of these are privileged; an
+unprivileged user can't trigger it.
+
+**5.5** The same request-versus-request race exists in the
+`err_unmap_shmem` path, and the same mutex fixes it.
+
+## Phase 6: Local tree
+
+**6.1** The tree is v7.3.6 (Makefile 7.3.6). The vulnerable ordering is
+present, from 8825d6836bfc5 (`git describe --contains` gives
+v7.3.6~1051).
+
+**6.2** It applies cleanly: `git apply --check` passes, and the blob
+matches the upstream parent.
+
+**6.3** No other fix for this race is in the tree.
+
+## Phase 7: Subsystem
+
+**7.1** ACPI PCC mailbox, used by CPPC cpufreq on arm64 servers (Ampere,
+HiSilicon, Arm-based and others) and by the ACPI PCC opregion. Rating:
+IMPORTANT, platform-specific.
+
+**7.2** The subsystem is active: several PCC fixes went into 7.3.y
+recently.
+
+## Phase 8: Impact and risk
+
+**8.1** Affected: ACPI systems that expose PCC subspaces, mostly arm64
+servers.
+
+**8.2** Trigger: release and request of the same subspace running at the
+same time, for example unbind/rebind, probe-failure cleanup, or CPPC
+teardown racing another client. The window is narrow and needs
+privileges.
+
+**8.3** Failure: the new client's shmem is NULL or unmapped, so its next
+access oopses (the same crash class Breno reported). Severity HIGH.
+
+**8.4** Benefit is moderate: it closes a window this tree gained in
+7.3.6. Risk is very low: 5 lines, and the mutex is taken in paths that
+already sleep. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**9.1 For:**
+- It finishes a 2-patch fix whose first half (8825d6836bfc5) is already
+  in v7.3.6. That half widened the release/request race.
+- The PCC maintainer suggested and reviewed it and asked for both
+  patches "as fixes for v7.3".
+- stable was Cc'd on submission.
+- It is tiny, applies cleanly, and has been in mainline since v7.4-rc1
+  (rc1 through rc5 contain it) with no follow-up fixes.
+
+**Against:** no reported crash for this particular race, and the window
+is narrow.
+
+**Unresolved:** none that changes the decision.
+
+**9.2 Stable rules:**
+1. Obviously correct and tested: PASS (in mainline since v7.4-rc1,
+   maintainer-reviewed).
+2. Fixes a real bug: PASS (a race that the 7.3.6 backport made
+   reachable).
+3. Important issue: PASS (oops from NULL or unmapped iomem).
+4. Small and contained: PASS (+5 lines, one file).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS (identical pre-image blob).
+
+**9.3** No exception category applies.
+
+**9.4** YES. v7.3.6 carries 1/2 without 2/2, and this commit closes the
+race 1/2 left open.
+
+## Verification
+- [Phase 1] Read upstream c5064ac266508: the tags are Suggested-by
+  Sudeep, SoB Loehle and SoB Brar, with no Fixes: or Cc: stable trailer.
+- [Phase 2] Diff: +5 lines (include, `DEFINE_MUTEX`, two
+  `guard(mutex)`), all in pcc.c.
+- [Phase 3] `git log -- drivers/mailbox/pcc.c` on HEAD shows
+  8825d6836bfc5 (backport of 4ac21f3fac3e). `git describe --contains`
+  places it in v7.3.6.
+- [Phase 3] `git merge-base --is-ancestor c5064ac266508 HEAD`: not in
+  the tree. Upstream it immediately follows 4ac21f3fac3e.
+- [Phase 3] The HEAD pcc.c blob and the upstream parent blob are both
+  db30812c5051.
+- [Phase 4] `b4 dig -a`: one revision, series 0/2 (msgid
+  20260903111328.805352-1-christian.loehle@arm.com). The saved thread
+  shows stable@vger.kernel.org on Cc, Sudeep's "Reviewed-by" on 2/2, his
+  request "as fixes for v7.3", and Jassi's "Applied to mailbox/for-
+  next".
+- [Phase 5] `git grep`: six caller drivers, all calling from process
+  context. `pcc_startup()` and `pcc_shutdown()` use `devm_request_irq()`
+  and `devm_free_irq()`, so both paths already sleep.
+- [Phase 5] `mbox_clean_and_put_channel()` clears `chan->cl` before
+  PCC's iounmap, which is the window. `mbox_bind_client()` takes
+  `con_mutex`, and that is the only lock nested inside the new mutex.
+- [Phase 6] `git apply --check` of the upstream patch on v7.3.6
+  succeeds.
+- [Phase 6] c5064ac266508 is in v7.4-rc1 through rc5. `git log
+  c5064ac266508..an/linus-next -- drivers/mailbox/pcc.c
+  include/acpi/pcc.h` is empty, so there are no follow-up fixes.
+- UNVERIFIED: no runtime reproduction of the race; how often it happens
+  in the field is unknown.
 
 **YES**
 
- drivers/ufs/host/ufs-rockchip.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/mailbox/pcc.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/ufs/host/ufs-rockchip.c b/drivers/ufs/host/ufs-rockchip.c
-index bac68f238e1c4..87308c9b1070c 100644
---- a/drivers/ufs/host/ufs-rockchip.c
-+++ b/drivers/ufs/host/ufs-rockchip.c
-@@ -82,6 +82,7 @@ static int ufs_rockchip_rk3576_phy_init(struct ufs_hba *hba)
- 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_PVALUE2, SEL_RX_LANE0 + i), 0x02);
- 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_OPTION, SEL_RX_LANE0 + i), 0xf6);
- 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_POWER_SAVING_CTRL, SEL_RX_LANE0 + i), 0x69);
-+		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_SAVE_DET_CTRL, SEL_RX_LANE0 + i), 0x18);
- 	}
+diff --git a/drivers/mailbox/pcc.c b/drivers/mailbox/pcc.c
+index db30812c50511..14dc4a187bfc6 100644
+--- a/drivers/mailbox/pcc.c
++++ b/drivers/mailbox/pcc.c
+@@ -53,6 +53,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/list.h>
+ #include <linux/log2.h>
++#include <linux/mutex.h>
+ #include <linux/platform_device.h>
+ #include <linux/mailbox_controller.h>
+ #include <linux/mailbox_client.h>
+@@ -113,6 +114,7 @@ struct pcc_chan_info {
+ #define to_pcc_chan_info(c) container_of(c, struct pcc_chan_info, chan)
+ static struct pcc_chan_info *chan_info;
+ static int pcc_chan_count;
++static DEFINE_MUTEX(pcc_chan_mutex);
  
- 	/* disable the mphy DME_SET cfg */
+ /*
+  * PCC can be used with perf critical drivers such as CPPC
+@@ -392,6 +394,8 @@ pcc_mbox_request_channel(struct mbox_client *cl, int subspace_id)
+ 	if (subspace_id < 0 || subspace_id >= pcc_chan_count)
+ 		return ERR_PTR(-ENOENT);
+ 
++	guard(mutex)(&pcc_chan_mutex);
++
+ 	pchan = chan_info + subspace_id;
+ 	chan = pchan->chan.mchan;
+ 	if (IS_ERR(chan) || chan->cl) {
+@@ -434,6 +438,8 @@ void pcc_mbox_free_channel(struct pcc_mbox_chan *pchan)
+ 	struct pcc_chan_info *pchan_info;
+ 	struct pcc_mbox_chan *pcc_mbox_chan;
+ 
++	guard(mutex)(&pcc_chan_mutex);
++
+ 	if (!chan || !chan->cl)
+ 		return;
+ 	pchan_info = chan->con_priv;
 -- 
 2.53.0
 
