@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874697;
-	b=dJgnUrUvwbQe49JxG2gTke2YEVxZVhva3ZhOW43XAzVzsd98JzVLJkAPs9xh2M8Npj3n
-	 WW8hDCLE258lE61c2wZuW8q7Iap2QG1X00Sd7vPUJIV6MolnbQOc1TWTp9Ze0xyV64Dam
-	 89uV4pO4BKGkp0qziBBi/uTOR8jBef4MwzZkBtjelAk/nxdMrXn6RbeirYJgRAvH8dlVs
-	 d+j9DELvPrnI0J5lPk4btDpe2M2/KfJ8v8W7FUvat67LnBdj58RIfqIi5obBE+IfR0190
-	 s54ytkEq11gnPb5qLWuZN0Knvu0cdDdNvn7N7cH2VU/0h16rVerhxBlWNB7SVQXJThg==
+	t=1797874700;
+	b=KSFB+/EGXx2Bpdrr93XtUAjtlY5pX7VvyIFADj4zuQ/GGAWuDAqpiQEg6ZCoYY30VBjU
+	 mCae8CLmELeQ+0/NBTNlUQqKnh7cr5IGzslM+8VuJUxbUi+t7+yXb5z+p5Z4+fGExqfj2
+	 6cYo5myjXdqAza0Z7tmYA7uA3B8sknzO4uCp5/R/SJcQ9XuS2hrEwsrjW5pwE3n5RNZi7
+	 dfbSLj5SvFYF4d+XK1HDb+20f8kLhOECc84WN9HqpVToUelOnhqTcCFDhw6v4v8ZvJKfO
+	 i+Zc5tEsPQ+f3kX9DcTIMhqmFi7i0fCx+OT9gcf1X/XnVNtjRjA70YAaChi01NeQNGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874700;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=qQZFKRy46HOamuuoNCku7TVF/gssjzg0NeYn1fIJBy0=;
-	b=yZycwS5Kr5ikXtn+mKl+h3tns37+NI+k7jGWAg0WiBpFpkxtutOOj/pORR4sWLG8abC2
-	 A/vMPCA4SqOoAaWTdYZLLvSEkiXtBDm1ucrLtlfPimSIE8bw7XT/vnDa7FMIWEqcaPyoA
-	 H5fMBdno2wrqhoY2sWhPDFzohZnjbWzONAOktT4Qyqni7qWxpDBrlG3Z8Q1RyujfIyYUq
-	 IvOmoclHOILGsEfG+pN29Ki/Ykvwawa0vm7VfpfSvIYM2tdgxfjmPsu6TzKzt2x0YfGVh
-	 cS1juS/jFR2d5BHufIZyij0qYyF52cmfl0EDvYe5rXB7WTMLGEyMwpqvvgztlWIgkIg==
+	bh=2SauabusGU1d94BeTpakeSkhbig6VwciKK4SaeYQ7iY=;
+	b=yjcX3NFNiuEexC4T/j6mUBTpvttKAqqXt8TwELojKtHMON6dVAIc2KTr8RU8HKo629UF
+	 gUHllLBav3msWsWzomaKn2dA+ymxwvy4x5uL9Sea4TLbvaKLN2czoPkdpVb/JlUvd5SnJ
+	 mKc4fBN2rUlf7UDLLNfZPzEDJfqigxfbZ0Rl5D1yNQJGJ7cWAzmCgG6MPoGK2uhPTPjgO
+	 m30JI8E0Nad8RcuoNjKRyeESkhZAa2cdAq+FgESA9fTbvbA+xzrr1NADeCPrOrcYLl/2e
+	 XBdoIT4YVRRkZxKnxJYafpHQwwGbrrhas5ySHZwDKe2QD2eIectI+LrFdjFnVd9Ovtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R7V++/+n";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orEfzOyh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CDB613D2D5;
-	Mon, 21 Dec 2026 17:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F9C60B6204;
+	Mon, 21 Dec 2026 17:38:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7V++/+n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E50AC1F000DE;
-	Mon, 21 Dec 2026 17:38:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orEfzOyh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825541F008B4;
+	Mon, 21 Dec 2026 17:38:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874697;
-	bh=qQZFKRy46HOamuuoNCku7TVF/gssjzg0NeYn1fIJBy0=;
+	s=k20260515; t=1797874700;
+	bh=2SauabusGU1d94BeTpakeSkhbig6VwciKK4SaeYQ7iY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R7V++/+n6x2BaaQk6VeK8noST6KhYbUx8/mtg8pKZ8YwPvptVQnHHPeS8sywj3R2M
-	 Onj4+Fe5/3kweE6L3GuedzgaPWAyaQE0VWXLaeD80204NG/OhUdrXgc6U1DPXDH6N1
-	 +8tcqQLe8A5FSR5VHVkLllAf6EqNuPjII/2bzQ9Fy+rYldrI02jfv7j8Y7FXt9i0//
-	 Dj9eOJ/0t+rjmMXt6xMjg+laygYoGMpet9RN9IrQptcACrVm6hwEaAa4DCbrdIEyz1
-	 M+wUcQbaqWgWRE/Qfkfnh827pMYEP4LXrBg733kn+JJRSrp8PIYXasi2KALaumhIzM
-	 x7Cyxa0MCpomA==
+	b=orEfzOyhsKcudQuPTAKgP1TyPqZDr5binyZYFxoc+Durf00my/YHrjpeBc03kKz7a
+	 gP7NCnmdr5HVpyUCJ3YADZXAMaUsky0ENw23LaDlbx5aQ/C5o7bIGZlGelUwxniFHy
+	 6FpI61nOdnaNtmz96M7CCqs2hzjHmWXP288l1VCUfvpYkE2nSw1yfaL0FDQQ71bgvi
+	 nE1saFMlRPJ2UeIAKdwvvDSgjXxuh7Zrz9d68ghCsp5uxdH0hAZdQ4XaCTDxvfHxyY
+	 imlvZ1IEIzRKQxPj6r23KsR7JFN7QRTsT4cQr2shjZbmKTqv/NIsP4BF7+IoEoON1Z
+	 6JX+XJ5lFEq9g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
+	syzbot+344c09c64fcd8d3d2782@syzkaller.appspotmail.com,
+	Dominique Martinet <asmadeus@codewreck.org>,
 	Sasha Levin <sashal@kernel.org>,
-	peter.ujfalusi@gmail.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	ericvh@gmail.com,
+	lucho@ionkov.net,
+	v9fs-developer@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: codecs: twl4030: Acquire board params and hs_extmute GPIO in the platform probe
-Date: Mon, 21 Dec 2026 12:02:06 -0500
-Message-ID: <20261221171316.1184659-811-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] 9p: don't WARN_ONCE on racy symlink fid lookup failure
+Date: Mon, 21 Dec 2026 12:02:08 -0500
+Message-ID: <20261221171316.1184659-813-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,474 +72,332 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Deepanshu Kartikey <kartikey406@gmail.com>
 
-[ Upstream commit 99fff20db8ded3003e4d525d8db34f731316ea92 ]
+[ Upstream commit 64f350a594f97afd590a278f4c4d9c1e99092f14 ]
 
-The component .probe/.remove callbacks fire on ASoC card bind/unbind, but
-component->dev is the underlying platform device whose devres is only
-released on physical device removal. Resources allocated with
-devm_*(component->dev, ...) in the component probe are therefore never
-freed on card unbind, leaking one copy per bind/unbind cycle and leaking
-the hs_extmute GPIO descriptor (which can also fail to be re-acquired on
-re-bind).
+v9fs_init_request() WARN_ONCE()s when v9fs_fid_lookup() fails for a
+symlink read via the page cache. This is a benign TOCTOU race: a
+concurrent unlink()/rename() can remove the target between the walk
+finding the dentry and p9_client_walk() completing, so the lookup
+legitimately fails with -ENOENT (observed: dentry=/file0, err=-2).
 
-The board parameters and the hs_extmute GPIO are pure hardware/device
-level resources: they only depend on the physical device and the DT, not
-on the ASoC component. Acquire them (together with the driver context)
-in twl4030_codec_probe() using devm on the platform device, and hand the
-context to the component through drvdata. Their devres lifetime then
-correctly follows the device rather than the card bind/unbind, so no
-explicit component .remove is needed. The component probe keeps only the
-codec register initialisation that genuinely needs the component.
+With panic_on_warn=1, this WARN escalates to a full kernel panic --
+an unprivileged local DoS reachable by racing mount() against a
+concurrent unlink/rename.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-5-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Return the error directly instead of WARN_ONCE().
+
+Reported-by: syzbot+344c09c64fcd8d3d2782@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=344c09c64fcd8d3d2782
+Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
+Message-ID: <20260725014448.18711-1-kartikey406@gmail.com>
+Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `99fff20db8de` to the checked-out Linux v7.3.6 tree.** Each
-TWL4030 component probe allocates fresh private state and, when a DT
-`codec` node exists, fresh board parameters. Card unbind releases
-neither allocation while the codec platform driver stays bound. That
-establishes the leak even on boards without an external mute GPIO. Where
-the first bind acquires an exclusive mute GPIO, a second request can
-also prevent the sound card from registering again.
+Backport `64f350a594f97` to the checked-out **v7.3.6** tree. It contains
+the exact error path syzbot observed. A 9p symlink lookup returned
+`-ENOENT`, but the kernel issued `WARN_ONCE` and substituted `-EINVAL`.
+With `panic_on_warn=1`, that warning can panic the kernel. The candidate
+preserves the lookup error, applies cleanly, and matches the patch that
+passed syzbot’s test. [Local error path](/home/sasha/linux-
+cve/fs/9p/vfs_addr.c:168) · [Diagnostic
+report](https://syzkaller.appspot.com/x/report.txt?x=147a5fde580000) ·
+[Syzbot test
+results](https://syzkaller.appspot.com/bug?extid=344c09c64fcd8d3d2782)
 
-The upstream patch applies without edits. I built the patched driver for
-ARM OMAP and ran seven focused tests with mocked hardware interfaces.
-Physical TWL4030 rebind remains unverified.
-
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ASoC: codecs: twl4030`. Verb `Acquire`. The
-stated intent is to acquire board parameters and the headset mute GPIO
-during platform probe. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`, `Link:
-https://patch.msgid.link/20260923061305.4041197-5-
-chancel.liu@oss.nxp.com`, `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. These are the complete trailers. There is no
-reporter, tester, reviewer, acknowledgment, `Fixes:`, or stable trailer.
+| 1.1 Subject | Subsystem `9p`. Action “don't WARN_ONCE.” The stated
+intent is to return an error when lookup of a symlink’s 9p file
+identifier (fid) fails. |
+| 1.2 Trailers | `Reported-by:
+syzbot+344c09c64fcd8d3d2782@syzkaller.appspotmail.com` · `Closes:
+https://syzkaller.appspot.com/bug?extid=344c09c64fcd8d3d2782` · `Signed-
+off-by: Deepanshu Kartikey <kartikey406@gmail.com>` · `Message-ID:
+<20260725014448.18711-1-kartikey406@gmail.com>` · `Signed-off-by:
+Dominique Martinet <asmadeus@codewreck.org>`. These are all five commit
+trailers. The test confirmation appears separately in the bug thread. |
+| 1.3 Body | The author attributes the failure to a pathname
+disappearing during lookup and reports `err=-2`. The message describes a
+conditional panic and claims unprivileged local denial of service. It
+identifies no affected kernel version. The diagnostic report verifies
+the failed walk and errno. The privilege claim is assessed in step 8.2.
 |
-| 1.3 Body | The author identifies two symptoms across card rebinds:
-retained allocations and possible failure to reacquire the GPIO. The
-root cause is the difference between card and platform-driver lifetimes.
-The message gives no affected version, crash trace, or hardware
-reproduction. |
-| 1.4 Hidden fix | The subject describes moving resource acquisition.
-The body and the local code establish a resource leak with standalone
-value as a fix. |
+| 1.4 Hidden fix | The defect is explicit. The diff also corrects a
+second observable consequence on systems that continue after the
+warning: callers receive the original lookup errno. |
 
-### Phase 2 — Diff
+## Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/twl4030.c`, with 42
-insertions and 21 deletions. Four existing functions change and one
-static helper is added. |
-| 2.2 Hunk behavior | **1.** `twl4030_get_board_params()` takes a device
-and distinguishes an absent DT node from allocation failure (`-ENOMEM`).
-**2.** New `twl4030_get_hw_params()` parses the board data, checks the
-error, and requests the optional GPIO. **3.** The GPIO6 fallback logs
-against the platform device. **4.** The helper stores the board
-parameters, and `twl4030_init_chip()` reads them from private state.
-**5.** The old assignment during register initialization disappears.
-**6.** `twl4030_soc_probe()` reuses platform drvdata and runs chip
-initialization. **7.** `twl4030_codec_probe()` allocates the private
-state, reads the clock, acquires hardware resources, and publishes
-drvdata before registering the component. |
-| 2.3 Mechanism | The old component probe adds devres entries to the
-codec platform device every time it runs. The patch acquires them once
-per platform probe. GPIO errors, including deferral, propagate before
-component registration. |
-| 2.4 Quality and risk | The MFD parent initializes the clock and
-publishes its drvdata before creating the codec child, so the earlier
-clock read is valid. Register-cache initialization and offset
-cancellation still run at card bind. The material behavior changes are
-earlier GPIO6 mux programming and private state persisting across card
-binds. The component drvdata reassignment is redundant but harmless.
-[MFD probe ordering](/home/sasha/linux-
-cve/drivers/mfd/twl4030-audio.c:244) · [ASoC drvdata
-accessors](/home/sasha/linux-cve/include/sound/soc-component.h:362) |
+| 2.1 Inventory | One file, `fs/9p/vfs_addr.c`, one function,
+`v9fs_init_request()`, **+4/−1**. Three additions are a comment. |
+| 2.2 Before and after | In the file-less symlink branch, the code calls
+`v9fs_fid_lookup()` and drops the dentry reference with `dput()`.
+Previously, `IS_ERR(fid)` jumped to `no_fid`, warned, and returned
+`-EINVAL`. The replacement immediately returns `PTR_ERR(fid)`. |
+| 2.3 Mechanism | A fid lookup is fallible even after a dentry reference
+has been obtained. The shared error label treated that ordinary lookup
+failure as a violated kernel invariant. The patch corrects the error
+handling without changing synchronization. |
+| 2.4 Quality | The return comes after `dput()` and before any
+dereference of `fid`. Netfs already frees the request when this callback
+returns a negative errno. The behavioral change covers every error
+pointer from this lookup, including errors other than `-ENOENT`. The
+separate missing-alias and missing-open-fid checks retain their warning.
+|
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `f2b1ce4949d6` converted private state to devm and removed
-its explicit free. `2d6d649a2e0f` added the devm-allocated DT data. Both
-first appeared in v3.7. `178c169a30b0`, first in v6.16, introduced the
-managed GPIO descriptor and removed the component callback that freed
-the previous GPIO. All three are ancestors of local `HEAD`. |
-| 3.2 `Fixes:` target | No such trailer. I inspected the introducing
-changes identified by blame and verified their ancestry directly. |
-| 3.3 Related history | `c68e7f5ba4fa` converted the driver to the
-component API. `7adadfb06b98` reworked board parameters when legacy boot
-support was dropped. The later upstream `80ffb82a72d8` removes the
-redundant drvdata assignment and folds the probe wrapper into chip
-initialization. It is optional cleanup. |
-| 3.4 Author | Chancel Liu has prior local ASoC contributions, including
-`d091132889c1` for FSL SAI resume and `9f86aea99256` for i.MX card
-shutdown. `MAINTAINERS` lists Liam Girdwood and Mark Brown for ASoC.
-Brown signed off on this change. |
-| 3.5 Dependencies | The candidate uses helpers already available in
-v7.3.6. The upstream DT property-type correction and DAI format changes
-account for differences in the surrounding file. Neither is needed to
-apply or compile this fix. |
+| 3.1 Blame | `712da38d134b6` (“9p: Enable symlink caching in page
+cache”) introduced the symlink branch and its jump to `no_fid`. The
+commit is absent from v7.1, present in v7.2-rc1, and an ancestor of
+local `HEAD`. The shared `-EINVAL` error path predates that change. |
+| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
+Inspection of the blame-identified commit confirms that it added exactly
+the affected lookup and jump. |
+| 3.3 File history | The subsequent substantive local change to this
+file, `c60ae98c5aa64`, concerns write-size accounting in
+`v9fs_issue_write()`. The symlink error branch still matches its
+upstream pre-fix form. |
+| 3.4 Author | The path-limited author search found this candidate alone
+through the candidate commit and no matching commits through local
+`HEAD`. `MAINTAINERS` lists signatory Dominique Martinet as a 9p
+maintainer. It does not list author Deepanshu Kartikey in that role. |
+| 3.5 Prerequisites | The symlink-caching implementation is present. The
+candidate introduces no helper, type, or interface. Its parent’s entire
+`vfs_addr.c` blob matches the local file, so it can stand alone here. |
 
-### Phase 4 — Mailing-list evidence
+## Phase 4 — Mailing list and bug report
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by patch ID.
-It found v1 on September 21 and v2 on September 23, 2026. The commit
-matches v2, the latest revision found. The cover letter attributes the
-series-wide subject-prefix change to Cezary Rojewski. I found no
-TWL4030-specific objection or stable nomination in the retrieved thread.
-[Original patch](https://lists.openwall.net/linux-
-kernel/2026/09/21/1370) · [v2 patch](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-5-chancel.liu@oss.nxp.com/) |
-| 4.2 Review | `b4 dig -w` confirmed that both ASoC maintainers,
-Jaroslav Kysela, Takashi Iwai, Charles Keepax, Oder Chiou, Cezary
-Rojewski, `linux-sound`, and `linux-kernel` were included. Brown’s
-series reply identifies this exact commit. There is no individual
-`Reviewed-by:` for TWL4030. [Maintainer reply](https://lkml.rescloud.iu.
-edu/hypermail/linux/kernel/2609.2/21297.html) |
-| 4.3 Bug report | Liu explicitly says the TWL4030 finding came from
-code analysis. The hardware used to confirm the broader lifetime pattern
-was WM8962. No TWL4030 field report, hardware test, or affected-user
-count was verified. [Series cover
-letter](https://lkml.iu.edu/2609.2/19237.html) · [Earlier hardware
-report](https://lists.openwall.net/linux-kernel/2026/09/13/380) |
-| 4.4 Series | This is patch 4 of 21. The preceding patches address
-CPCAP, DA7218, and TLV320AIC32x4. The TWL4030 change calls no helper
-introduced by them and passed the standalone build. |
-| 4.5 Stable discussion | The direct stable archive search returned HTTP
-403, including on retry. A separate indexed search found no stable-
-specific discussion. The complete stable-list history is unverified and
-carries no weight in the verdict. |
+| 4.1 Submission and review | `b4 dig` matched the submitted patch by
+patch ID. The thread contains two author reminders and Martinet’s
+upstream acceptance. `b4 dig -a` found the unnumbered v1 and diagnostic
+forwards. No later revision, objection, requested change, or stable
+nomination appeared in the retrieved thread.
+[Submission](https://lkml.iu.edu/2607.3/02222.html) · [Maintainer
+reply](https://lkml.iu.edu/2609.1/13509.html) |
+| 4.2 Recipients | `b4 dig -w` identified all three listed 9p
+maintainers, reviewer Christian Schoenebeck, the v9fs and linux-kernel
+lists, and syzbot. Martinet replied. The other recipients’ inclusion
+does not establish that they reviewed the code. |
+| 4.3 Bug and test | The dashboard lists three crash entries on
+`1590cf032971` (v7.2-rc4) and a C reproducer. An instrumented run
+identified `-ENOENT` from the single-component 9p walk. On July 25,
+syzbot reported that the proposed patch passed. Its patch ID matches the
+candidate exactly. The later October warnings were on a revision with
+the original file blob. The number of affected production users is
+unknown. [Bug and test
+history](https://syzkaller.appspot.com/bug?extid=344c09c64fcd8d3d2782) ·
+[Diagnostic
+result](https://syzkaller.appspot.com/x/report.txt?x=147a5fde580000) ·
+[Tested
+patch](https://syzkaller.appspot.com/text?tag=Patch&x=12e02232580000) |
+| 4.4 Series | The two diagnostic patches distinguished the warning
+sites and traced the source of `-ENOENT`. Neither supplies code needed
+by the submitted fix. [First diagnostic
+submission](https://lkml.iu.edu/2607.3/00848.html) · [Second diagnostic
+submission](https://lists.openwall.net/linux-kernel/2026/07/24/2391) |
+| 4.5 Stable discussion | The stable-list subject and bug-ID searches
+found no matching discussion. Direct archive requests returned HTTP 403,
+and the list-filtered lore query returned no match. Archive coverage is
+therefore unverified. |
 
-### Phase 5 — Code semantics
-
-| Step | Record: |
-|---|---|
-| 5.1 Functions | `twl4030_get_board_params`, `twl4030_get_hw_params`
-(new), `twl4030_init_chip`, `twl4030_soc_probe`, and
-`twl4030_codec_probe`. |
-| 5.2 Callers | The platform driver invokes `twl4030_codec_probe()`.
-After the patch, that calls `twl4030_get_hw_params()`, which calls
-`twl4030_get_board_params()`. ASoC separately invokes
-`twl4030_soc_probe()` through the component driver’s `.probe`, which
-calls `twl4030_init_chip()`. |
-| 5.3 Callees | The platform side uses managed allocation, DT node
-lookup and put, optional GPIO acquisition, and component registration.
-The card side initializes the register cache and programs the codec. In
-gpiolib, an already-requested exclusive line returns `-EBUSY`. The
-optional getter converts only `-ENOENT` to `NULL`, so it propagates
-`-EBUSY`. [GPIO request](/home/sasha/linux-
-cve/drivers/gpio/gpiolib.c:2595) · [Optional getter](/home/sasha/linux-
-cve/drivers/gpio/gpiolib-devres.c:181) |
-| 5.4 Reachability | The OMAP machine driver registers the card.
-`snd_soc_bind_card()` probes link components and propagates a codec
-probe failure. On unbind, ASoC shuts down DAPM and removes the component
-from the card. Codec-device devres is released when the **codec platform
-driver** detaches. The machine driver can therefore rebind while the
-codec allocations remain live. [Machine driver](/home/sasha/linux-
-cve/sound/soc/ti/omap-twl4030.c:261) · [Card
-teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1944) · [Driver
-detach](/home/sasha/linux-cve/drivers/base/dd.c:594) |
-| 5.5 Similar patterns | The local TWL6040 component probe also
-allocates private state with `devm_kzalloc(component->dev, ...)`. Its
-implementation is independent of this patch. [TWL6040
-probe](/home/sasha/linux-cve/sound/soc/codecs/twl6040.c:1096) |
-
-### Phase 6 — Local applicability
+## Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` reports `v7.3.6`, commit
-`1a0388846138`. The checkout contains the per-bind private allocation,
-DT allocation, and managed GPIO request. [Private
-allocation](/home/sasha/linux-cve/sound/soc/codecs/twl4030.c:2155) ·
-[Board allocation](/home/sasha/linux-cve/sound/soc/codecs/twl4030.c:226)
-· [GPIO request](/home/sasha/linux-cve/sound/soc/codecs/twl4030.c:251) |
-| 6.2 Backport difficulty | Clean application. `git apply --check
---verbose` accepted all seven hunks with line offsets only. I applied
-the original diff to a temporary copy of the local source and built
-`sound/soc/codecs/twl4030.o` with Clang for ARM `omap2plus_defconfig`,
-with `CONFIG_SND_SOC_TWL4030=m`. |
-| 6.3 Equivalent fixes | The local file history and current probe and
-teardown code show no equivalent lifetime fix. Reversing the patch on
-the compiled test source reproduced the `HEAD` file byte for byte. |
+| 5.1 Modified function | `v9fs_init_request()` is the only modified
+function. |
+| 5.2 Caller | 9p registers it as `v9fs_req_ops.init_request`.
+`netfs_alloc_request()` calls it during request initialization. The
+reported invocation ran in task context during pathname resolution. [9p
+registration](/home/sasha/linux-cve/fs/9p/vfs_addr.c:210) · [Netfs
+caller](/home/sasha/linux-cve/fs/netfs/objects.c:84) |
+| 5.3 Callees | `d_find_any_alias()` takes a dentry reference.
+`v9fs_fid_lookup()` can obtain a fid via `p9_client_walk()`. The walk
+propagates RPC errors and can itself return `-ENOENT` for an incomplete
+walk. The lookup also explicitly handles a dentry becoming unhashed.
+[Dentry reference](/home/sasha/linux-cve/fs/dcache.c:1183) · [Fid
+lookup](/home/sasha/linux-cve/fs/9p/fid.c:189) · [9p
+walk](/home/sasha/linux-cve/net/9p/client.c:1033) |
+| 5.4 Reachability | The recorded userspace stack passes through
+pathname resolution, `v9fs_vfs_get_link_dotl()`, `page_get_link()`,
+`netfs_read_folio()`, and `netfs_alloc_request()`. Local code confirms
+that reading the symlink folio supplies a null `struct file *`,
+selecting the modified branch. [Syzkaller
+stack](https://syzkaller.appspot.com/bug?extid=344c09c64fcd8d3d2782) ·
+[Local page-cache read](/home/sasha/linux-cve/fs/namei.c:6475) |
+| 5.5 Sibling behavior | The uncached 9P2000.L symlink implementation
+already propagates a failed `v9fs_fid_lookup()` with `ERR_CAST(fid)`.
+The candidate gives cached reads the same error semantics. [Uncached
+symlink lookup](/home/sasha/linux-cve/fs/9p/vfs_inode_dotl.c:902) |
 
-### Phase 7 — Subsystem context
+## Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL.** The change affects one ASoC codec
-driver. A probe failure can still cost users of that codec their sound
-card. |
-| 7.2 Activity | The local `sound/soc/codecs/` history contains recent
-GPIO, power-management, and clock fixes. The latest change to
-`twl4030.c` itself before local `HEAD` was `00246ae603ef`, a DAPM API
-conversion. |
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138e`. The checked-out source still takes `goto no_fid` on the
+symlink lookup error. [Local branch](/home/sasha/linux-
+cve/fs/9p/vfs_addr.c:172) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` passed on the candidate diff. The working file, `HEAD` blob,
+and upstream parent blob all hash to
+`13cf87a5f90cb75783b57a6beabd91d034a26f5f`. No adjustment is needed. |
+| 6.3 Equivalent fix | The scoped history search found no equivalent
+fix, and direct inspection confirms both the warning and the `-EINVAL`
+return are reachable from the affected branch. |
 
-### Phase 8 — Impact and risk
+## Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of cards backed by `CONFIG_SND_SOC_TWL4030`.
-The local OMAP3 Beagle DT provides a concrete example with a `codec`
-node and no mute GPIO. Its board-data allocation alone is sufficient for
-the leak. [Beagle DT](/home/sasha/linux-
-cve/arch/arm/boot/dts/ti/omap/omap3-beagle.dts:271) |
-| 8.2 Trigger | A card binds again while the codec platform driver
-remains attached. The verified manual bind/unbind sysfs attributes have
-mode `0200`. No ordinary playback or unprivileged trigger was
-established. Field frequency is unknown. [Driver bind
-attributes](/home/sasha/linux-cve/drivers/base/bus.c:251) |
-| 8.3 Severity | **MEDIUM overall.** Repeated binds retain kernel memory
-until codec-driver detach. On a configuration that successfully acquires
-an exclusive GPIO, the next bind can fail and leave the card
-unavailable. The LogicPD DT declares `ti,hs_extmute_gpio`, but that
-declaration alone does not establish successful descriptor lookup on
-that board. The memory finding stands independently. [LogicPD
-DT](/home/sasha/linux-cve/arch/arm/boot/dts/ti/omap/logicpd-som-
-lv.dtsi:91) |
-| 8.4 Trade-off | **Favorable.** The benefit is repeatable resource
-ownership and reliable rebind where the GPIO is acquired. Regression
-risk is low but nonzero because GPIO setup moves earlier and private
-state survives rebind. Normal stream shutdown clears stream bookkeeping,
-and card teardown disconnects streams and shuts down DAPM. Full hardware
-behavior remains untested. [Codec shutdown](/home/sasha/linux-
-cve/sound/soc/codecs/twl4030.c:1670) · [ALSA
-disconnect](/home/sasha/linux-cve/sound/core/init.c:590) |
+| 7.1 Criticality | **IMPORTANT, filesystem-specific.** The change is
+confined to the 9p filesystem client. Netfs and VFS are callers, but the
+patch changes neither. |
+| 7.2 Activity | The latest 20 commits touching `fs/9p` include recent
+fixes to link counts, cache reporting, and session lifetime. The symlink
+branch has a separately identifiable introduction in `712da38d134b6`. |
 
-### Phase 9 — Synthesis
+## Phase 8 — Impact and risk
 
-**9.1 Record:** The strongest evidence for backporting is the verified
-per-bind allocation with no corresponding card-unbind release. The
-conditional GPIO failure increases the user impact. The clean standalone
-ARM build and focused probe tests support the implementation. The
-limitations are the absence of a physical TWL4030 rebind test, the
-earlier mux programming, and the longer-lived runtime state. Hardware-
-specific GPIO behavior and field incidence remain unresolved.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_9P_FS` and a 9P2000.L mount
+with `CACHE_META` or `CACHE_LOOSE` set, including `cache=loose`. This is
+the condition under which the symlink operation uses `page_get_link()`.
+[Cache dispatch](/home/sasha/linux-cve/fs/9p/vfs_inode_dotl.c:927) ·
+[Cache modes](/home/sasha/linux-cve/fs/9p/v9fs.h:66) |
+| 8.2 Trigger | A symlink needs a page-cache read and its fid lookup
+fails. The report verifies userspace reachability and the failed walk.
+Its sample task shows UID 0. An independently demonstrated unprivileged
+trigger on v7.3.6 and the production trigger frequency are both
+unverified. Neither is needed for the verdict. |
+| 8.3 Severity | **CRITICAL when `panic_on_warn=1`** because the warning
+path calls `panic()`. With the default setting, the observed failure
+produces a warning and the caller receives the wrong errno. The
+diagnostic run directly establishes the warning. The conditional panic
+follows from local kernel code. [Panic
+implementation](/home/sasha/linux-cve/kernel/panic.c:528) · [Sysctl
+documentation](/home/sasha/linux-cve/Documentation/admin-
+guide/sysctl/kernel.rst:893) |
+| 8.4 Trade-off | **High benefit for affected configurations, low
+regression risk.** One executable-line replacement removes the panic
+condition and restores the real errno. The caller already handles
+negative errors, and the dentry reference has been released. |
+
+## Phase 9 — Stable rules and decision
+
+**9.1 Record:** The observed walk failure, matching successful patch
+test, conditional kernel panic, and exact local source match favor
+backporting. The main behavioral consideration is that *all* fid lookup
+errors on this branch now propagate. The helper’s error contract and the
+uncached sibling support that choice. Local runtime behavior was not
+independently tested.
 
 **9.2 Record:**
 
 | Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Ownership matches
-acquisition frequency. The patched OMAP object built, and seven mocked
-probe cases passed. Test coverage is limited to the build and probe
-logic. |
-| Fixes a real user-affecting bug | **PASS** | A second component probe
-allocates again while the earlier devres entries remain on the same
-platform device. |
-| Important issue | **PASS** | Retained kernel resources and a
-conditional failure to bring the sound card back after rebind. |
-| Small and contained | **PASS** | One driver, 63 changed lines. The
-standard three-line-context diff has 126 hunk-body lines, above the
-local rules document’s 100-line wording. With one context line it has
-92. |
-| No new features or APIs | **PASS** | One file-local helper and changes
-to existing probe responsibilities. |
-| Applies to this tree | **PASS** | All seven hunks applied without
-edits, and the resulting source compiled for the relevant ARM
-configuration. |
+| Obviously correct and tested | **PASS** | Correct error-pointer
+handling after `dput()`. Syzbot tested the identical patch ID. |
+| Fixes a real user-reachable bug | **PASS** | The reported stack and
+instrumented `-ENOENT` identify the affected path. |
+| Fixes an important issue | **PASS** | A legitimate filesystem lookup
+error can cause a kernel panic under the documented setting. |
+| Small and contained | **PASS** | One function, +4/−1, one executable-
+line replacement. |
+| No new feature or API | **PASS** | Uses the existing lookup and netfs
+error contracts. |
+| Applies to the local tree | **PASS** | Matching preimage and
+successful dry run on v7.3.6. |
 
-**9.3 Record:** No exception category is needed. This is a resource-
-lifetime fix in an existing driver.
+**9.3 Record:** No exception category is needed. This qualifies as an
+ordinary runtime bug fix.
 
-**9.4 Record:** Backport the candidate as written to v7.3.6. The
-verified allocation leak, local applicability, and limited scope justify
-it independently of any mailing-list nomination or board-specific GPIO
-failure.
+**9.4 Record:** The verified warning-to-panic path and the tested,
+cleanly applicable correction justify backporting this commit to v7.3.6.
 
-### Verification
+## Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Matched the subject in path-limited history and read `git show
-99fff20db8de`. Confirmed the message and all three trailers. |
-| 2 | Inspected all seven upstream hunks, counted changes and context,
-compared the preimage with local `HEAD`, and checked the MFD clock setup
-and component drvdata accessors. |
-| 3 | Ran targeted blame, inspected the introducing and follow-up
-commits, checked release boundaries with `merge-base --is-ancestor`, and
-searched path-limited file and author histories. Confirmed the release
-origins and independence of the later cleanup. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved thread,
-cover letter, maintainer reply, and archived submissions. Some lore
-requests returned 503, but the matched thread was retrieved. The direct
-stable search remained unavailable after retry. |
-| 5 | Traced registration, component probe, card teardown, device
-detach, GPIO exclusivity, and the sibling codec through local source.
-Confirmed the separate lifetimes and conditional `-EBUSY` propagation. |
-| 6 | Checked `git describe`, the Makefile, ancestry, file history, and
-a dry application. Built the patched ARM object in a temporary
-directory. Confirmed its source by reversing the diff and comparing
-against `HEAD`. The tracked checkout remained clean. |
-| 7 | Checked `MAINTAINERS`, codec Kconfig and Makefile, and the last 20
-local codec-subsystem commits. |
-| 8 | Checked machine-driver registration, board DTs, sysfs modes, and
-stream teardown. In a userspace harness using the patched probe bodies
-and mocked interfaces, two component probes reused one allocation set
-with an external GPIO, GPIO6 fallback, mute disabled, and no codec node.
-Private allocation failure, board allocation failure, and GPIO deferral
-each stopped registration with the expected error. |
-| 9 | Compared the findings with the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7). Physical TWL4030 testing, field frequency, and exhaustive
-stable-list coverage remain unverified. |
+| 1 | Located the exact subject on `origin/master` with a file-limited
+history search. Read the commit body and extracted its trailers with
+`git show`. |
+| 2 | Checked the full unified diff, `--numstat`, `--shortstat`, and
+`--check`. Read the local function through its error label. Confirmed
++4/−1, one function, and the old `-EINVAL`. |
+| 3 | Blamed lines 163–196, inspected `712da38d134b6`, and checked
+ancestry against v7.1, v7.2-rc1, v7.2, and `HEAD`. Read the file
+history, searched the function and author within the relevant paths, and
+checked `MAINTAINERS`. |
+| 4 | Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the four-message
+submission thread and the bot’s test reply. Checked the dashboard,
+diagnostic report, tested diff, and October retest revisions. `git
+patch-id --stable` returned `e662ffb9cf2484c8e6a89949b3fde24ebdeb829c`
+for both tested and committed patches. Direct lore web requests failed,
+but `b4` recovered the submission and review. Stable-list searches
+yielded no match. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace the registered callback, VFS and netfs read path, fid walk,
+dentry release, unlink and rename handling, and uncached sibling. Cross-
+checked the read path against the syzbot stack. |
+| 6 | Checked `git describe HEAD`, the Makefile version, file status,
+ancestry, local history, and blob hashes. Ran `git apply --check
+--verbose` successfully. The tracked file remained unmodified. |
+| 7 | Read the 9p `MAINTAINERS` entry, Kconfig, and the latest 20 path-
+limited subsystem commits. |
+| 8 | Read the protocol and cache dispatch, cache-mode definitions,
+netfs error cleanup, `check_panic_on_warn()`, and the sysctl
+documentation. The sample report establishes userspace reachability.
+Unprivileged reproduction on this checkout and production incidence
+remain unverified. |
+| 9 | Compared the results with the local stable rules and verified the
+candidate is in `origin/master`. Runtime test evidence comes from
+syzbot. No local kernel build or runtime test was performed. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
 
 **YES**
 
- sound/soc/codecs/twl4030.c | 63 +++++++++++++++++++++++++-------------
- 1 file changed, 42 insertions(+), 21 deletions(-)
+ fs/9p/vfs_addr.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/twl4030.c b/sound/soc/codecs/twl4030.c
-index 9476cdfd4dde9..8c8be7f5112f7 100644
---- a/sound/soc/codecs/twl4030.c
-+++ b/sound/soc/codecs/twl4030.c
-@@ -215,21 +215,21 @@ twl4030_get_board_param_values(struct twl4030_board_params *board_params,
- }
- 
- static struct twl4030_board_params*
--twl4030_get_board_params(struct snd_soc_component *component)
-+twl4030_get_board_params(struct device *dev)
- {
- 	struct twl4030_board_params *board_params = NULL;
- 	struct device_node *twl4030_codec_node = NULL;
- 
--	twl4030_codec_node = of_get_child_by_name(component->dev->parent->of_node,
-+	twl4030_codec_node = of_get_child_by_name(dev->parent->of_node,
- 						  "codec");
- 
- 	if (twl4030_codec_node) {
--		board_params = devm_kzalloc(component->dev,
-+		board_params = devm_kzalloc(dev,
- 					    sizeof(struct twl4030_board_params),
- 					    GFP_KERNEL);
- 		if (!board_params) {
- 			of_node_put(twl4030_codec_node);
--			return NULL;
-+			return ERR_PTR(-ENOMEM);
- 		}
- 		twl4030_get_board_param_values(board_params, twl4030_codec_node);
- 		of_node_put(twl4030_codec_node);
-@@ -238,21 +238,22 @@ twl4030_get_board_params(struct snd_soc_component *component)
- 	return board_params;
- }
- 
--static int twl4030_init_chip(struct snd_soc_component *component)
-+static int twl4030_get_hw_params(struct device *dev,
-+				 struct twl4030_priv *twl4030)
- {
- 	struct twl4030_board_params *board_params;
--	struct twl4030_priv *twl4030 = snd_soc_component_get_drvdata(component);
--	u8 reg, byte;
--	int i = 0;
- 
--	board_params = twl4030_get_board_params(component);
-+	board_params = twl4030_get_board_params(dev);
-+	if (IS_ERR(board_params))
-+		return PTR_ERR(board_params);
- 
- 	if (board_params && board_params->hs_extmute) {
--		board_params->hs_extmute_gpio = devm_gpiod_get_optional(component->dev,
-+		board_params->hs_extmute_gpio = devm_gpiod_get_optional(dev,
- 									"ti,hs_extmute",
- 									GPIOD_OUT_LOW);
- 		if (IS_ERR(board_params->hs_extmute_gpio))
--			return dev_err_probe(component->dev, PTR_ERR(board_params->hs_extmute_gpio),
-+			return dev_err_probe(dev,
-+					     PTR_ERR(board_params->hs_extmute_gpio),
- 					     "Failed to get hs_extmute GPIO\n");
- 
- 		if (board_params->hs_extmute_gpio) {
-@@ -260,7 +261,7 @@ static int twl4030_init_chip(struct snd_soc_component *component)
- 		} else {
- 			u8 pin_mux;
- 
--			dev_info(component->dev, "use TWL4030 GPIO6\n");
-+			dev_info(dev, "use TWL4030 GPIO6\n");
- 
- 			/* Set TWL4030 GPIO6 as EXTMUTE signal */
- 			twl_i2c_read_u8(TWL4030_MODULE_INTBR, &pin_mux,
-@@ -272,6 +273,18 @@ static int twl4030_init_chip(struct snd_soc_component *component)
- 		}
- 	}
- 
-+	twl4030->board_params = board_params;
-+
-+	return 0;
-+}
-+
-+static int twl4030_init_chip(struct snd_soc_component *component)
-+{
-+	struct twl4030_priv *twl4030 = snd_soc_component_get_drvdata(component);
-+	struct twl4030_board_params *board_params = twl4030->board_params;
-+	u8 reg, byte;
-+	int i = 0;
-+
- 	/* Initialize the local ctl register cache */
- 	tw4030_init_ctl_cache(twl4030);
- 
-@@ -291,8 +304,6 @@ static int twl4030_init_chip(struct snd_soc_component *component)
- 	if (!board_params)
- 		return 0;
- 
--	twl4030->board_params = board_params;
--
- 	reg = twl4030_read(component, TWL4030_REG_HS_POPN_SET);
- 	reg &= ~TWL4030_RAMP_DELAY;
- 	reg |= (board_params->ramp_delay_value << 2);
-@@ -2154,15 +2165,9 @@ static struct snd_soc_dai_driver twl4030_dai[] = {
- 
- static int twl4030_soc_probe(struct snd_soc_component *component)
- {
--	struct twl4030_priv *twl4030;
-+	struct twl4030_priv *twl4030 = dev_get_drvdata(component->dev);
- 
--	twl4030 = devm_kzalloc(component->dev, sizeof(struct twl4030_priv),
--			       GFP_KERNEL);
--	if (!twl4030)
--		return -ENOMEM;
- 	snd_soc_component_set_drvdata(component, twl4030);
--	/* Set the defaults, and power up the codec */
--	twl4030->sysclk = twl4030_audio_get_mclk() / 1000;
- 
- 	return twl4030_init_chip(component);
- }
-@@ -2184,6 +2189,22 @@ static const struct snd_soc_component_driver soc_component_dev_twl4030 = {
- 
- static int twl4030_codec_probe(struct platform_device *pdev)
- {
-+	struct twl4030_priv *twl4030;
-+	int ret;
-+
-+	twl4030 = devm_kzalloc(&pdev->dev, sizeof(*twl4030), GFP_KERNEL);
-+	if (!twl4030)
-+		return -ENOMEM;
-+
-+	/* Set the defaults, and power up the codec */
-+	twl4030->sysclk = twl4030_audio_get_mclk() / 1000;
-+
-+	ret = twl4030_get_hw_params(&pdev->dev, twl4030);
-+	if (ret)
-+		return ret;
-+
-+	platform_set_drvdata(pdev, twl4030);
-+
- 	return devm_snd_soc_register_component(&pdev->dev,
- 				      &soc_component_dev_twl4030,
- 				      twl4030_dai, ARRAY_SIZE(twl4030_dai));
+diff --git a/fs/9p/vfs_addr.c b/fs/9p/vfs_addr.c
+index a48cc34b9a23a..0a0564ecaeb4c 100644
+--- a/fs/9p/vfs_addr.c
++++ b/fs/9p/vfs_addr.c
+@@ -169,13 +169,16 @@ static int v9fs_init_request(struct netfs_io_request *rreq, struct file *file)
+ 			goto no_fid;
+ 		p9_fid_get(fid);
+ 	} else if (S_ISLNK(rreq->inode->i_mode)) {
++		/* racing unlink/rename can make this fail with -ENOENT;
++		 * that's expected, not a kernel bug, so don't WARN
++		 */
+ 		dentry = d_find_any_alias(rreq->inode);
+ 		if (!dentry)
+ 			goto no_fid;
+ 		fid = v9fs_fid_lookup(dentry);
+ 		dput(dentry);
+ 		if (IS_ERR(fid))
+-			goto no_fid;
++			return PTR_ERR(fid);
+ 	} else {
+ 		fid = v9fs_fid_find_inode(rreq->inode, writing, INVALID_UID, true);
+ 		if (!fid)
 -- 
 2.53.0
 
