@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873377;
-	b=wViPEQLsmgbklAHy8+ZHOhano02ujF3abImsszOE2q71TxlSy3AZOQkYdVVXK53y67mx
-	 LxNTLWQUUUh/vw8finu1CKgHLCKzfSNxIIrgBNiWiC6PalcYhznNoq4wcqv1f/a1k3gIh
-	 lDoFWzF7yyA4ufNoRiOca3sRMPOFb+Kzkh0Vmf42n0oo8Qn4/KfpmsIRLNY+O5Uni78UD
-	 DCySOq3k+OZMYzoSJZ+r+1YuGDAg4s+E50NsauZb6LBqhelGMiV4waUER/WamtO+IRmoT
-	 bgqMtKqgbOLHdurRVdnBaDbDejnr6EjqaXzYi+w9WzhK19XvWWd9IYaZQkuhj2sEj8Q==
+	t=1797873373;
+	b=sJui7dUJ3XmKKRLUVeUJW3KY6yHFrAiK+YDaXyeHPJL84WbNNaLbTPS+/JTjvzfgN5ix
+	 34yZABKDkc/5Kr1FR9vdWREmIZZ/E0/5fx+5k+SHW8+q8skh6q5h/0xfX5Y+Bqj6u3dLG
+	 ixDnRuheis5cl34IyjQPslIBBYwl2h5GuQCI/OCDnmbVcsKfZ9VA3Jd7WlwH7LlikybVv
+	 3SRZ7Twf3nidvdRc0V6DCjajs3XB9FGDDMyumWe//Orj0qKQqPU3TtFvUauNP2mJLYrD3
+	 yBeaDVomu7YQcvCmuxFQdK9ylxCobQn/+fzk/iFC3CVyILZtt/1JSfSIcgwaZw6jr+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873377;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873373;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=HYDhmwysjRn0tfnPQXbqVhkf56PUn/71S0F60cUznCk=;
-	b=PB7qssZdsXB9B7ERJ3kU0Ja3EQwwV3U0BAhgDGlN9c/UfQYvGkKEJjvlFsdhz4Uk7RF8
-	 tR/q/D8zu5MN3VKutvKION1Rhts8KkjBHgTlYkC4RyCsrfHnTkwC94aKoKJYJsN8ed7gq
-	 D9zit/N73Vtve9AGhad928+63KecBZSjdMGsHKdIXLUn4HhxJ6303u43BSAfSw9nuJ915
-	 UvmVdDd/1miG4Ow1urfUG914j5znV5VOJJuuCdeJlFIXZZJpAXbLuilAZ/vo4y+nCKt9M
-	 9wcQIbBdtvXC4Rl2czFIMzVutOA1IXrY/Eo0XprpKLMtiDSF8nJ1daym3BBvvzJyWhQ==
+	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
+	b=tGXehRCE0Q7L6W5XksaHqqEcSyELHZx5iMAvGDK6/N7oVupWXNPYlZTRNdMJHdqQRAgI
+	 uSebbGYzN+XkAGLnTlEimUBQSDGqB4GuQfu8owXTWGAg+em3jzJb8MBmG/L122Toj5Dgj
+	 rmvYStaSCmXaeepiETwP/+Fmj0NWsqB2rumISHD1wUWBJBwtEA9HFXj1ZAZsy+/TvHPWy
+	 ODwVAPUgcGwamAwrVNu92z5VakoQ8EffhXDeDf88Lo8BWn6Bg3IqY6YcAUnQBcBvCXv4Q
+	 tAhxjH5mTNkhZjwUv8EdPPh+rJ8tzVlaBSPBur/gDV9fitqmVwoItPQ67XZN2MKvVSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di4EvIF3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E72606CBA3;
-	Mon, 21 Dec 2026 17:16:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297C1606CB91;
+	Mon, 21 Dec 2026 17:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di4EvIF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75911F000D9;
-	Mon, 21 Dec 2026 17:16:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06611F000D9;
+	Mon, 21 Dec 2026 17:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873377;
-	bh=HYDhmwysjRn0tfnPQXbqVhkf56PUn/71S0F60cUznCk=;
+	s=k20260515; t=1797873372;
+	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Di4EvIF3gHgboBgn5QkUcxsgs0Xv+w7z22/J1pm75afecTPgsa3t0P9kcnRM2Xzn4
-	 SWnwCauI8Vw8vgeXfWSWDeHSt3dHBu0yUnJFB5+LQ/zQMCDJLUSrdbIyK9cjoH4CQ9
-	 8xj3GR2wMyfHk57LUQUvhJ7EtqffJtgFbtgZwOALeSuytAuQOCnQvvATYA6AFDqZ6v
-	 KzybMGH75xbEEOw5bQm+g99yG81l2QqKqPW/GqTSg/dR5Hf0vs8tSRDorInblYyrBD
-	 mQWEwi0z0N3pfGyNoqzXOv1xkE7yltGViB/TBJ8vOJzsFefqRBDahCec681z1a+zv5
-	 vzsXgAWci+oxA==
+	b=ZD1ybroaCXIwMhGXjLZr+PI5Q1yuofSTyfTtxo1F6HkGzTKatar0u/h32/VYt3kS6
+	 dnvF7lRZuCmgmSpVwf1jXEBT8KhXvwLXnxaqNnSaMtmUd7ETMOU6+ar0tfM02rlpGE
+	 EisQy76gMkJWIz/Av2dmHeVgnHHZ7WjT3F2z4ffVeg+r/SYsDc+tLFrhpNxzKAcG5f
+	 8U9/JT1MWQq3wvwXCz6S79dwuX0ix3dZpnwMQdMOuVbxPqIJl5dVuqiTMa3hBvyhAm
+	 ZtLpNT1+YyhLooIzzPqi8gzQHMn0Moi6Pu0IYzdqvxZs9alK3GbgJA2v/RDZ3n6gGy
+	 zE4UVDUVDIcsQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Logan Gunthorpe <logang@deltatee.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
+	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: mac80211: set SP in reg connectivity with any channel
-Date: Mon, 21 Dec 2026 11:50:13 -0500
-Message-ID: <20261221171316.1184659-98-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] dmaengine: switchtec-dma: fix use-after-free of swdma_dev in remove()
+Date: Mon, 21 Dec 2026 11:50:11 -0500
+Message-ID: <20261221171316.1184659-96-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,319 +71,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Logan Gunthorpe <logang@deltatee.com>
 
-[ Upstream commit c8189e0929509c743e104de9cec236d2af5fa5e3 ]
+[ Upstream commit 9f744689c49defa61238836829202d1473da2ea5 ]
 
-The regulatory connectivity element is informational and for
-debug, per spec, but that didn't stop some situations/tests
-from requiring certain bits to be set, notably the SP bit to
-be set if any channel is available for AFC client behaviour,
-even if that seems to reduce the utility of the bit.
+dma_async_device_unregister() can drop the last reference on dma_dev
+and free swdma_dev synchronously via switchtec_dma_release(), but
+switchtec_dma_remove() then uses swdma_dev->bar for iounmap().
 
-Set the bit accordingly by initialising the flags to NO_AFC
-and then masking for all enabled channels.
+Cache bar in a local variable before the unregister call.
 
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20260930120507.2ba7e2905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Logan Gunthorpe <logang@deltatee.com>
+Link: https://patch.msgid.link/20260902062153.31048-8-logang@deltatee.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `c8189e092950` to the checked-out **Linux
-v7.3.6** tree. When one enabled 6 GHz channel permits AFC client
-operation and another forbids it, this tree sends an association request
-that marks the Standard Power (SP) indication **valid but clear**. The
-patch sets SP for that case, as required by the situations and tests the
-author describes. It applies cleanly, and testing the local helper
-confirmed that only the SP value changes. The recommendation rests on
-the incorrect capability advertisement. An access point rejecting a
-connection because of it remains unverified. [Local element
-writer](/home/sasha/linux-cve/net/mac80211/util.c:2709) · [Original
-submission](https://lore.kernel.org/linux-wireless/20260930120507.2ba7e2
-905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid/)
+**Backport `9f744689c49de` to the checked-out Linux v7.3.6 tree.** When
+unregister drops the last DMA-device reference, the release callback
+frees `swdma_dev` before `switchtec_dma_remove()` reads its BAR pointer.
+Saving that pointer while the object is still alive fixes the invalid
+read and preserves the PCI cleanup order. The patch applies cleanly, the
+patched driver object builds, and a focused callback test passed. [Local
+removal path](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1368) ·
+[Local release callback](/home/sasha/linux-
+cve/drivers/dma/switchtec_dma.c:1228)
 
-## Phase 1 — Commit message
+### Phase 1 · Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: mac80211`. Verb `set`. Advertise SP
-when any enabled 6 GHz channel permits AFC client operation. |
-| 1.2 Tags | In order, `Signed-off-by` Johannes Berg
-`<johannes.berg@intel.com>`, `Reviewed-by` Emmanuel Grumbach
-`<emmanuel.grumbach@intel.com>`, `Signed-off-by` Miri Korenblit
-`<miriam.rachel.korenblit@intel.com>`, [`Link` to the submission](https:
-//patch.msgid.link/20260930120507.2ba7e2905019.I6d589cf60434ba9d3e007fe4
-537c8c8e2aeb7415@changeid), and `Signed-off-by` Johannes Berg
-`<johannes.berg@intel.com>`. No `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailers. |
-| 1.3 Body | Berg describes the element as informational and reports
-that some situations and tests require SP when any channel permits AFC
-client behavior. He proposes intersecting channel restrictions. The
-message gives no affected version, named test, device, crash trace, or
-failed association. |
-| 1.4 Hidden fix | This is a correctness fix despite the subject’s
-neutral verb. The existing aggregation produces a demonstrably different
-capability indication for mixed channel permissions. |
+- **1.1 Record:** Subsystem `dmaengine: switchtec-dma`. Action `fix`.
+  The stated intent is to prevent a use-after-free during PCI driver
+  removal.
+- **1.2 Record:** The complete trailers, in order, are `Reported-by:
+  Sashiko <sashiko-bot@kernel.org>`, the report `Link`, `Reviewed-by:
+  Frank Li <Frank.Li@nxp.com>`, `Signed-off-by: Logan Gunthorpe
+  <logang@deltatee.com>`, the submission `Link`, and `Signed-off-by:
+  Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`, `Tested-by`,
+  `Acked-by`, or stable `Cc` trailer. [Report link](https://lore.kernel.
+  org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org) ·
+  [Submission link](https://patch.msgid.link/20260902062153.31048-8-
+  logang@deltatee.com)
+- **1.3 Record:** The message identifies both the last-reference release
+  and the subsequent read of `swdma_dev->bar` for `iounmap()`. It gives
+  no affected version, crash trace, or observed user symptom.
+- **1.4 Record:** The fix is explicit. Its significance is that
+  evaluating the argument to `iounmap()` already reads freed memory,
+  even if the old pointer value happens to survive.
 
-## Phase 2 — Diff and behavior
+### Phase 2 · Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `net/mac80211/util.c`, **2 insertions and 2
-deletions**, entirely inside `ieee80211_put_reg_conn()`. |
-| 2.2 Hunks | The first hunk initializes `flags` to
-`IEEE80211_CHAN_NO_6GHZ_AFC_CLIENT`. The second changes `\|=` to `&=` in
-the enabled-channel loop. Both affect normal association-frame
-construction. |
-| 2.3 Mechanism | The old OR retains the prohibition if **any** enabled
-channel has it. The new AND retains it only if **every** enabled channel
-has it. The existing final test sets SP when the prohibition is clear. |
-| 2.4 Quality | A compiled test of the original and patched local
-helpers passed **4,682 cases**. All **1,912** differing cases had mixed
-enabled-channel permissions. Each difference was exactly `0x07` → `0x0f`
-in the element’s final byte. A missing band, an empty band, or all
-channels disabled produced no element in either version. |
+- **2.1 Record:** One file, `drivers/dma/switchtec_dma.c`, two
+  insertions and one deletion. Both hunks modify
+  `switchtec_dma_remove()`.
+- **2.2 Record:** The first hunk saves `swdma_dev->bar` at function
+  entry. The second passes that saved value to `iounmap()` after
+  unregister. Both affect normal removal of a bound device.
+- **2.3 Record:** This is an object-lifetime bug. The DMA device is
+  embedded in `swdma_dev`. Its release callback frees that allocation.
+  The BAR mapping was obtained separately with `ioremap()`, and the
+  release callback does not unmap it. [Object layout](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:173) · [Release and mapping
+  setup](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1228)
+- **2.4 Record:** The driver assigns the BAR field once. Capturing it
+  earlier preserves the mapping address and leaves channel shutdown, IRQ
+  cleanup, unmapping, region release, and PCI disable in their original
+  order. Regression risk is very low.
 
-## Phase 3 — Git history
+### Phase 3 · Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `a3262f61d102` introduced both the zero initializer and
-the OR. It deliberately aggregated restrictions across the band.
-Ancestry places it in **v7.3-rc1**, and it is an ancestor of local
-`HEAD`. The earlier `a11ec0dc920b` introduced the element using the
-individual channel’s flags. |
-| 3.2 Introducing commit | There is no `Fixes` trailer to follow. I
-inspected the blame-identified commit directly. Its diff shows the
-transition from a single channel to the band-wide scan. |
-| 3.3 File history | The local file history contains `a3262f61d102` and
-subsequent unrelated changes. Comparing the complete helper showed that
-local `HEAD` matches the candidate’s upstream parent byte for byte. |
-| 3.4 Author | `MAINTAINERS` lists Johannes Berg as the mac80211
-maintainer. He authored both the band-wide scan and this correction. The
-author-filtered history also shows regular mac80211 contributions.
-[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
-| 3.5 Prerequisites | The band-wide helper and flag definitions are
-present locally. The patch requires no companion change. |
+- **3.1 Record:** `git blame` attributes both the unregister-then-read
+  sequence and `kfree(swdma_dev)` to Kelvin Cao’s `d9587042b50f6`, which
+  introduced the driver skeleton. Ancestry checks place it after v7.0
+  and in v7.1-rc1. **v7.1 was the first release with the bug.**
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  `d9587042b50f6` independently confirmed that it installed the release
+  callback and introduced the faulty ordering. That commit is an
+  ancestor of local `HEAD`.
+- **3.3 Record:** Local file history includes fixes for descriptor
+  double-free, channel-resource leakage, and registration-failure
+  cleanup (`8cba9a0fb1627`, `40c59812a3193`, `01b4ef445a756`). The
+  removal callback still reads the field after unregister.
+- **3.4 Record:** Logan Gunthorpe is a listed Switchtec DMA maintainer
+  alongside Kelvin Cao. His path-limited history includes the related
+  Switchtec fixes and DMA work on PLX and IOAT. [Switchtec
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:26432)
+- **3.5 Record:** The patch is independently applicable. For example,
+  the local `switchtec_dma_chans_release()` still returns `int`, while
+  an earlier series patch makes it `void`. The candidate does not use
+  that return value, and it applies and compiles without that change.
 
-## Phase 4 — Mailing-list evidence
+### Phase 4 · Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` matched the exact patch ID. `-a` found one
-revision, **v1**, posted September 30, 2026. Both `b4 -m` and a separate
-Lore thread retrieval returned one message. The retrieved thread
-contains no reply, objection, revision request, or stable nomination.
-[Patch thread](https://lore.kernel.org/linux-wireless/20260930120507.2ba
-7e2905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid/) |
-| 4.2 Review | `b4 dig -w` and the message headers identify Miri
-Korenblit as sender, Berg as the maintainer addressed, and `linux-
-wireless`, Berg’s Intel address, and Emmanuel Grumbach on Cc. Grumbach
-supplied the review trailer. |
-| 4.3 Bug report | The commit links to the patch submission. The
-retrieved material contains the author’s account of the bit requirement.
-Independent verification of a particular test failure, affected AP, or
-user count was unavailable. |
-| 4.4 Series | The matching submission is a standalone, unnumbered
-`[PATCH wireless-next]`. The earlier change introducing the scan is a
-separate submission. |
-| 4.5 Stable discussion | Stable-list subject and identifier searches
-found no discussion specific to this SP calculation. A related thread
-concerns the four bytes reserved for the element, a separate sizing
-issue. |
+- **4.1 Record:** `b4 dig` matched the patch ID to **v6 07/10**. The
+  archived submissions show this particular fix first appeared in v2.
+  Its three changed lines are identical in v2 through v6. Frank Li
+  reviewed v3. The v6 cover letter identifies two *other* patches
+  dropped after review. I found no objection to caching the BAR or later
+  revision of this fix. [Frank Li’s
+  review](https://lore.kernel.org/dmaengine/amfMSVyuqhV4KKgv@lizhi-
+  Precision-Tower-5810/) · [v6 cover letter](https://lore.kernel.org/dma
+  engine/20260902062153.31048-1-logang@deltatee.com/)
+- **4.2 Record:** `b4 dig -w` confirmed the recipients included Vinod
+  Koul, Frank Li, Kelvin Cao, and the DMAengine, PCI, and Linux kernel
+  lists. Local `MAINTAINERS` identifies Koul as the DMAengine maintainer
+  and Li as a reviewer. [DMAengine maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:7700)
+- **4.3 Record:** The original July 17 message was a Sashiko automated
+  code review. It rated the pre-existing teardown issue **High** and
+  identified the synchronous free and subsequent BAR access. It supplied
+  no sanitizer trace or hardware failure report. The affected-user count
+  is unknown. [Original report](https://lore.kernel.org/dmaengine/202607
+  17223431.625EE1F000E9@smtp.kernel.org)
+- **4.4 Record:** The ten-patch v6 series also addressed descriptor
+  handling, registration failures, and other drivers. The v6 reply to
+  this patch raised separate pre-existing concerns. None of the reviewed
+  messages identified a prerequisite for the BAR fix. [Series and review
+  discussion](https://lore-kernel.gnuweeb.org/linux-
+  pci/20260902062833.A931C1F000E9%40smtp.kernel.org/T/)
+- **4.5 Record:** Searching the stable archive for `swdma_dev` found no
+  candidate-specific technical objection or reviewer nomination in the
+  returned material.
 
-## Phase 5 — Call path and regulatory behavior
+### Phase 5 · Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | `ieee80211_put_reg_conn()` is the sole modified
-function. |
-| 5.2 Callers | Its single direct caller is
-`ieee80211_add_link_elems()`, guarded by `if (link)`. The main
-association link supplies that pointer. Per-STA profile construction
-passes `NULL`. [Call site](/home/sasha/linux-
-cve/net/mac80211/mlme.c:2309) |
-| 5.3 Callees | The helper reads the 6 GHz channel flags and calls
-`skb_put_u8()` four times to append the element. It does not write
-channel flags or select a transmit power. [Element
-writer](/home/sasha/linux-cve/net/mac80211/util.c:2721) |
-| 5.4 Reachability | `NL80211_CMD_ASSOCIATE` reaches
-`cfg80211_mlme_assoc()`, the mac80211 association callback, and
-`ieee80211_mgd_assoc()`. Managed-station work proceeds through
-`ieee80211_do_assoc()`, `ieee80211_send_assoc()`, and the link-element
-builder. This is the ordinary association and reassociation request
-path. [Netlink operation](/home/sasha/linux-
-cve/net/wireless/nl80211.c:20069) · [Frame
-construction](/home/sasha/linux-cve/net/mac80211/mlme.c:2684) |
-| 5.5 Similar patterns | The symbol search found one SP-value writer.
-Separately, cfg80211 checks the **individual channel’s** AFC restriction
-when evaluating an SP access point. That check continues to apply with
-this patch. [Per-channel check](/home/sasha/linux-
-cve/net/wireless/scan.c:2310) |
+- **5.1 Record:** `switchtec_dma_remove()` is the only modified
+  function.
+- **5.2 Record:** It is the `.remove` callback of
+  `switchtec_dma_pci_driver`. The PCI core invokes it through
+  `pci_device_remove()` during detach. [Driver
+  registration](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1457)
+  · [PCI callback dispatch](/home/sasha/linux-cve/drivers/pci/pci-
+  driver.c:521)
+- **5.3 Record:** `dma_async_device_unregister()` calls
+  `dma_device_put()`. Its `kref_put()` calls `dma_device_release()`
+  synchronously when the count reaches zero. The core then invokes
+  `switchtec_dma_release()`, which frees `swdma_dev`. The next driver
+  statement reads the freed object. This sequence requires no competing
+  thread. [DMA unregister](/home/sasha/linux-
+  cve/drivers/dma/dmaengine.c:1320) · [DMA release and
+  put](/home/sasha/linux-cve/drivers/dma/dmaengine.c:425) · [Last-
+  reference callback](/home/sasha/linux-cve/include/linux/kref.h:62)
+- **5.4 Record:** Both PCI device removal and administrative driver
+  unbind reach the callback. The sysfs `unbind` attribute is root-owned
+  and mode `0200` by default. I verified no ordinary unprivileged
+  trigger. [PCI device stop](/home/sasha/linux-
+  cve/drivers/pci/remove.c:20) · [Driver unbind](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** The other `iounmap(swdma_dev->bar)` in this driver is
+  in creation-error cleanup and precedes `kfree(swdma_dev)`. The
+  neighboring PLX DMA removal path uses only `pdev` after DMA
+  unregister. [Switchtec error cleanup](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:1326) · [PLX
+  teardown](/home/sasha/linux-cve/drivers/dma/plx_dma.c:609)
 
-## Phase 6 — Local applicability
+### Phase 6 · Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`; the Makefile
-independently reports `7.3.6`. `HEAD` is `1a0388846138`. The OR
-aggregation is present at [util.c:2728](/home/sasha/linux-
-cve/net/mac80211/util.c:2728). |
-| 6.2 Application | `git apply --check --verbose` accepted both hunks
-with a 22-line offset and no edits. Applying them to a temporary copy
-produced a helper byte-identical to the upstream candidate. |
-| 6.3 Related fixes | Local history includes `1373f94148a5`, which fixed
-element-size accounting. The current function body and path-limited
-history confirm that the SP aggregation still needs correction. |
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+  commit `1a0388846138e`. The Makefile independently reports 7.3.6. The
+  faulty read is present at line 1383. [Local source](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:1381)
+- **6.2 Record:** `git apply --check --verbose` accepted both upstream
+  hunks at a 12-line offset. I applied the patch without edits to a
+  temporary copy of the file from `HEAD` and compiled `switchtec_dma.o`
+  against the checkout’s prepared x86-64 build. The checkout’s `.config`
+  has this optional driver disabled, so I built the object explicitly.
+- **6.3 Record:** File history and the current removal body show no
+  equivalent fix. The related channel-cleanup changes still leave the
+  BAR load after the potentially final put.
 
-## Phase 7 — Subsystem
+### Phase 7 · Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT**, scoped to managed stations using the
-mac80211 wireless stack. `CONFIG_MAC80211` builds the affected code and
-depends on `CFG80211`. |
-| 7.2 Activity | The last 20 commits touching local `net/mac80211/`
-include fixes to beacon allocation, encryption tailroom, station
-addressing, and mesh handling. The subsystem is active. |
+- **7.1 Record:** **PERIPHERAL** under the requested classification.
+  This is the driver for DMA functions on supported Switchtec PCIe
+  switches. The patch changes no generic DMAengine code. [Driver
+  Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:590)
+- **7.2 Record:** The local `drivers/dma/` history shows active
+  maintenance. Its latest 20 entries include teardown, validation, and
+  error-handling fixes. The Switchtec-specific history independently
+  dates this bug to driver introduction.
 
-## Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | The output changes for mac80211 stations with at
-least one enabled 6 GHz channel permitting AFC client operation and
-another forbidding it. The association itself can be on another band
-because the helper explicitly consults the radio’s 6 GHz band. |
-| 8.2 Trigger | Building an association or reassociation request with
-that channel mix deterministically produces the difference. The direct
-netlink operation requires `CAP_NET_ADMIN` in the relevant namespace.
-Deployment frequency is unknown. |
-| 8.3 Severity | **LOW operational severity on the available evidence.**
-The verified failure is an incorrect, explicitly valid capability
-indication in a transmitted management frame. The author reports that
-the bit is checked. A connection failure or regulatory violation was not
-established. |
-| 8.4 Trade-off | **Modest benefit, very low implementation risk.** The
-patch corrects the advertised capability for affected stations. Testing
-isolated the change to one bit, and source inspection confirmed that
-per-channel eligibility is enforced separately. |
+- **8.1 Record:** The affected population is systems with
+  `CONFIG_SWITCHTEC_DMA` built in or loaded and a matching PCI function
+  bound to the driver.
+- **8.2 Record:** The trigger is device teardown when unregister drops
+  the last reference. An idle bound device can meet that condition.
+  Registration initializes the reference count to one, and this driver
+  sets `DMA_PRIVATE`, so registration skips automatic public-channel
+  references. Frequency in deployed systems is unknown. [DMA
+  registration](/home/sasha/linux-cve/drivers/dma/dmaengine.c:1245)
+- **8.3 Record:** **HIGH** severity. The verified failure is a kernel
+  heap use-after-free while obtaining the address to unmap. A particular
+  crash, incorrect unmap, or security outcome was not established.
+- **8.4 Record:** **High benefit for affected systems, very low
+  regression risk.** The patch removes a reachable invalid read with one
+  local pointer and preserves teardown order. A test of the patched
+  callback confirmed that `iounmap()` received the original address both
+  when mock unregister retained the BAR field and when it cleared it.
 
-## Phase 9 — Stable rules and decision
+### Phase 9 · Stable decision
 
-**9.1 Record:** The evidence for backporting is a reproducible protocol-
-output error introduced in this release line, a maintainer-authored and
-reviewed correction, a clean application, and a verified one-bit effect.
-The limiting evidence is that the element is advisory and the thread
-documents no field outage. The affected device population and hardware-
-level outcome remain unverified.
+- **9.1 Record:** Evidence for backporting includes the verified last-
+  reference path, the bug’s presence in v7.3.6, subsystem review, clean
+  application, successful compilation, and passing callback test. The
+  scope of impact is limited to matching hardware during teardown.
+  Physical-device behavior and field incidence remain unverified.
+- **9.2 Record:** Applying the requested criteria to this checkout
+  yields the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-**9.2 Record:**
-
-| Criterion | Result | Basis |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The AND implements the stated
-any-permitted-channel rule. Compiled helper tests verified the emitted
-bytes and boundary cases. |
-| Fixes a real bug affecting users | PASS | On the normal station
-association path, a mixed channel set produces an SP capability false
-negative. |
-| Important enough for stable | PASS | The regression affects a
-capability explicitly marked valid in association requests, and the
-author reports consumers that require the corrected value. This is a
-narrow protocol compatibility benefit. |
-| Small and contained | PASS | Two insertions and two deletions in one
-helper. |
-| No new feature or API | PASS | Corrects the value of an existing bit
-in an existing element. |
-| Applies to this tree | PASS | Both hunks apply directly to v7.3.6. |
+| Obviously correct and tested | PASS | The BAR is captured while its
+owner is live. The object build and both mock callback cases passed.
+Hardware teardown was not tested. |
+| Fixes a real bug | PASS | The local final-reference callback frees the
+object before its field is read. |
+| Important issue | PASS | Reachable kernel heap use-after-free during
+device removal. |
+| Small and contained | PASS | Two insertions, one deletion, one
+function. |
+| No new feature or API | PASS | Adds one local variable. |
+| Applies to this tree | PASS | Both upstream hunks applied without
+edits and the patched object compiled. |
 
-**9.3 Record:** No device-ID, hardware-specific quirk, device-tree,
-build, or documentation exception is needed. The ordinary bug-fix
-criterion applies. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:11)
+- **9.3 Record:** No exception category is needed. This is a driver
+  memory-safety fix.
+- **9.4 Record:** Backport the upstream change as written to this tree.
 
-**9.4 Record:** The incorrect advertisement is sufficient to justify the
-contained correction in this checkout. The decision does not depend on
-inferring a failed connection.
+### Verification
 
-## Verification
-
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history. Read the full Git message and trailers, then compared them
-  with the submitted mail.
-- **Phase 2.** Inspected `git show --numstat --patch`, the complete
-  helper, and the kernel flag definitions. Compiled both versions
-  against a minimal socket-buffer stub and checked complete output bytes
-  for a missing band and every list of zero to four channels combining
-  disabled, AFC-prohibited, and an unrelated flag. All 4,682 cases
-  passed.
-- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
-  commits, checked release and `HEAD` ancestry with `git merge-base
-  --is-ancestor`, and reviewed file-, subject-, and author-limited
-  history plus `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
-  the saved mail and independently retrieved the thread with `lei`.
-  Direct web fetches failed, HTTP archive searches returned 403, and an
-  initial `lei` text-output invocation failed. The retried mbox queries
-  succeeded for the thread, related subjects, bug-report terms, and
-  stable identifiers. The IEEE search was blocked, so the specification
-  characterization is attributed to the author.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and source
-  inspection to trace the netlink callback, station work, frame builder,
-  element writer, and cfg80211 per-channel eligibility check.
-- **Phase 6.** Checked `git describe`, Makefile version fields, `HEAD`,
-  file status, scoped history, clean patch application, and complete
-  helper identity before and after applying the patch to a temporary
-  copy.
-- **Phase 7.** Read mac80211 Kconfig and Makefile entries and the latest
-  20 local subsystem commits.
-- **Phase 8.** Checked the association-link guard, association and
-  reassociation subtypes, transmission call, netlink permission check,
-  and per-channel flag handling. No hardware or end-to-end association
-  test was performed.
-- **Phase 9.** Compared the verified scope, behavior, review, testing,
-  and applicability with the checked-out stable rules. The local
-  checkout was not modified.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the full commit with `git show -s`. Verified subject, body,
+author, and all trailers against the supplied candidate. |
+| 2 | Checked `git show --numstat`, both diff hunks, the embedded DMA
+device, BAR assignment, release callback, and unmap sites. Confirmed the
+sole behavioral change is when the address is read. |
+| 3 | Used line-limited `git blame`, inspected `d9587042b50f6`, checked
+ancestry against release tags and `HEAD`, and read file- and author-
+limited history. The older local `master` search returned no match. The
+path-limited `origin/master` history identified the upstream commit. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`. The first lookup printed the
+matching URL before timeout. The `-a` attempts timed out, and direct
+archive pages returned access or fetch errors. `-w` completed. Recovered
+the v6 thread as an mbox and used archive queries to verify the original
+report, individual v2–v6 diffs, Frank Li’s review, and the stable-list
+search. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace PCI detach, DMA reference handling, synchronous release, and
+both drivers’ teardown paths. Checked default sysfs ownership and
+permissions. |
+| 6 | Checked the exact release tag, Makefile, local file history, and
+current source. Ran the apply check, applied the candidate to a
+temporary copy of `HEAD`, and built an x86-64 ELF driver object.
+Verified the tracked driver file remained identical to `HEAD`. |
+| 7 | Read both relevant `MAINTAINERS` entries, driver Kconfig and
+Makefile selection, PCI registration, and the latest 20 path-limited DMA
+subsystem commits. |
+| 8 | Checked initial reference ownership and `DMA_PRIVATE` handling.
+Ran the extracted patched callback against two mock unregister
+behaviors. Both assertions on BAR identity and cleanup order passed. |
+| 9 | Compared the verified findings with the checked-out stable rules.
+**Unverified:** physical-device teardown, field failure rate, and any
+observed crash or exploit. The decision rests on the local lifetime
+violation. |
 
 **YES**
 
- net/mac80211/util.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/dma/switchtec_dma.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index 6b9349a4ec6d6..5f384cd9b9994 100644
---- a/net/mac80211/util.c
-+++ b/net/mac80211/util.c
-@@ -2735,13 +2735,13 @@ int ieee80211_put_he_cap(struct sk_buff *skb,
- void ieee80211_put_reg_conn(struct ieee80211_sub_if_data *sdata,
- 			    struct sk_buff *skb)
+diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
+index fecbc6cee7c49..f037a4f59670e 100644
+--- a/drivers/dma/switchtec_dma.c
++++ b/drivers/dma/switchtec_dma.c
+@@ -1370,6 +1370,7 @@ static int switchtec_dma_probe(struct pci_dev *pdev,
+ static void switchtec_dma_remove(struct pci_dev *pdev)
  {
-+	u32 flags = IEEE80211_CHAN_NO_6GHZ_AFC_CLIENT;
- 	struct ieee80211_local *local = sdata->local;
- 	u8 reg_conn = IEEE80211_REG_CONN_LPI_VALID |
- 		      IEEE80211_REG_CONN_LPI_VALUE |
- 		      IEEE80211_REG_CONN_SP_VALID;
- 	struct ieee80211_supported_band *sband;
- 	bool available_channels = false;
--	u32 flags = 0;
- 	int i;
+ 	struct switchtec_dma_dev *swdma_dev = pci_get_drvdata(pdev);
++	void __iomem *bar = swdma_dev->bar;
  
- 	sband = local->hw.wiphy->bands[NL80211_BAND_6GHZ];
-@@ -2751,7 +2751,7 @@ void ieee80211_put_reg_conn(struct ieee80211_sub_if_data *sdata,
- 	for (i = 0; i < sband->n_channels; i++) {
- 		if (sband->channels[i].flags & IEEE80211_CHAN_DISABLED)
- 			continue;
--		flags |= sband->channels[i].flags;
-+		flags &= sband->channels[i].flags;
- 		available_channels = true;
- 	}
+ 	switchtec_dma_chans_release(pdev, swdma_dev);
  
+@@ -1382,7 +1383,7 @@ static void switchtec_dma_remove(struct pci_dev *pdev)
+ 
+ 	dma_async_device_unregister(&swdma_dev->dma_dev);
+ 
+-	iounmap(swdma_dev->bar);
++	iounmap(bar);
+ 	pci_release_mem_regions(pdev);
+ 	pci_disable_device(pdev);
+ }
 -- 
 2.53.0
 
