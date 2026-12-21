@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874616;
-	b=AgWtRJZ1rSRpifb0K7/kkh15uVnstd7ZC8h1Km6scTC7hXPY027YYHjxbCiziorzRHZK
-	 02iYK651e2J6HKjZ75W5DRlrBNGdxCkcgQ6xRFIRBwQcO82GmOhM+B3Zb4jaub6rC5dPC
-	 GALNhNJiLSs2VhmK45Aj+NmNN0Bkr31y22fGBMV/TrT/yrXeZtHpEMSB0o+R+JSvt8Rf5
-	 A0SI6SePi5ztn6zExRFb61iYRWK5JKtVOTw4B9dxYW7n/onKN8ycozkZpEXAiMCCYB003
-	 A7tADxHUB+00SsuAQBUv5aY79iyCdxzWf8ttNrARN785a+LOD7eYh5dF4NEhWxbQdiw==
+	t=1797874622;
+	b=HZR0FVg+wSXPeBoP0FPzAsuEtiAvXNINMVN9K4IPXztP3HsnAwLTo/ct0Op2x8IEmoF2
+	 et5nqRv+GXMWk2g45gSG9ocnEP+VVpj/NJQwJeZeMRTsR60PATytsuFg2+DgMB28dSRpm
+	 vsPglZpsIAmf6L8cCkwxk3RG6V4a0yzjizbtp9ZQ2QoQLgENHMeebnBpSuiHllboMf8b8
+	 b3sDgOfJjp1+fhqRiCweLUma3d+YoapGu9QiiILEPqpSe84hlQp3MpJuB/jYNvQFnPiYE
+	 36NTMALt/TNQ1FcyhYmh0x6XZWRElTbZS9nAMfrpQnB1zJS5wi98ICRf3dFh5l1HbWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874622;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=DzOJjeo9nJvoRGlwBFYRPatG7TQ2OnfLJlM0B1UFej8=;
-	b=seRmK4XB5P9eZ2jMBsDGLAF/atUYjxU+k1KH9ac12vjKn8HGgfZrAz1Ykjp1jzGMi/Iy
-	 5XYy9cLTRz7AWxZb3Fe27tI+RIvRtKKVOf60wvQtpKyrgHUF94nm7/KVxr/R3KU7SF6r0
-	 omWMQRsS72LwjkkKeIVSdB6+6WrlwU0tg6VoWnI/sMoyexpOZKgwivn5lstfpMWan3CQl
-	 vUeNLAzqvvCSbzFFDADPanLhip3L609TgYh+/p5V4hSckRnjoaIowriYPAogbGRVEkQwz
-	 CvxgJFEBPuK7aLp6ApbBOI3QcV5cNoA781+NMJxyhRB3Shp3WHJpBcVk814zFzYKH/g==
+	bh=oukFXCqifVujJv/cRPRxhjI/a08yHt/5jWXzQ0XWlnU=;
+	b=ZNL014iYBSOksRjaBzrMsib8gKEjNDnMtBpj2g8XTMUNkGb5SgIh1AuhNWrflSUcU4b0
+	 2nlnKJ948qRb8WiGWvGjgC8NkgkY3s7nhkhfQVHi3dO8dk3QA5Pi8qmX/FpthNAFxsQIc
+	 aUyPGo4atR9ALZuYKZ2Vgdv163WvzlrKUaPle8f5D+wY2/EJKABOafL35jDvlcAgK6vio
+	 jnVqsysCFbotJ4bPGmIl+lI64JOtWkZWa7B8um6W7Z85cDZDhUjSOmX7uCo5zBJkoV4wu
+	 kYY3xvBHhY36wwjqHLZf7TLrDTpd7Z/X55+Q21hQcYEDI1U3+4kZlo49l0UTfR2QRWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Elcs+x+D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UloMW6cn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C2D6132175;
-	Mon, 21 Dec 2026 17:36:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF6D607FD75;
+	Mon, 21 Dec 2026 17:37:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Elcs+x+D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A7351F000E4;
-	Mon, 21 Dec 2026 17:36:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UloMW6cn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4B061F008B3;
+	Mon, 21 Dec 2026 17:37:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874616;
-	bh=DzOJjeo9nJvoRGlwBFYRPatG7TQ2OnfLJlM0B1UFej8=;
+	s=k20260515; t=1797874622;
+	bh=oukFXCqifVujJv/cRPRxhjI/a08yHt/5jWXzQ0XWlnU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Elcs+x+DtGaIjRmSQfOwuBoShSgMHY7MzYvzEuYH7O/KKOw21aVnYmmg5bVaepwK0
-	 G/FcS1YvBL+n4lseHkQ9vUQaC7eQpd4ozz7yhHrjT+CBH2I11lXT/aKD8CeHM/Xanv
-	 6aBvsNbsD1h0Y62bpKTyjbHZUrI31YFPgOlAuhXOo0N++28jYnXje9R2Zn+nQQ2hBb
-	 MSJr/1addJRkUt7m+JEFYOQ7LoBSopFt+mXB9D54odgX2itAbHOJPc+bRJeIfDgqGq
-	 PWjPIPKjUbrM8iKR0kidJFdRE0jRvlJhjLYxBQGHrNf17sC3nnulmYvQA/iemE2p3w
-	 a5nQCqNvCuq7A==
+	b=UloMW6cncWGkypNFGZSsGWWEG6s43iTi+9iDbhLsblob3I4XFXcfkOuCwB3/sq6GV
+	 WmU+PUp62PLGtxMPtCRBkuJJIu8QiHmACIl/zcP4Kz2c9zUUaLxQJhPm3tsn+rzo3r
+	 WvCBZRmmOo7ulC1vYaR1zTGebaDzeDD020hG0ga+dK1C3AmGIsEPIE71IK8N4u+ZYp
+	 jzBWxlkF/uxK8Vy6nq55E3B6n5Dnkj1QYkR59sAT/7f4ZBKhl5yb1mxGFQ6VnLU7Nk
+	 DWiZKGmPMyM23c16Lq1IQ4eJSZx5fMNhupaMiIDuySdNCAXpCNpiuO7f7QdmKtR8EI
+	 JjK1NOCvabM+g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Antoniu Miclaus <antoniu.miclaus@analog.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+Cc: Vishal Gupta <vishal.gupta_1@philips.com>,
+	Jeff Chen <jeff.chen_1@nxp.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lars@metafoo.de,
-	Michael.Hennerich@analog.com,
-	jic23@kernel.org,
-	linux-iio@vger.kernel.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] iio: adc: ad4080: add support for AD4885
-Date: Mon, 21 Dec 2026 12:01:21 -0500
-Message-ID: <20261221171316.1184659-766-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: synchronize scan cancellation state
+Date: Mon, 21 Dec 2026 12:01:24 -0500
+Message-ID: <20261221171316.1184659-769-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,341 +75,349 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Antoniu Miclaus <antoniu.miclaus@analog.com>
+From: Vishal Gupta <vishal.gupta_1@philips.com>
 
-[ Upstream commit cbd8da898f426d5c8065a75dce4a538df7e039ba ]
+[ Upstream commit d9dca24659face4c97e466bfe11a44dedc2169e9 ]
 
-Add support for the AD4885, a dual-channel, 16-bit, 10 MSPS SAR ADC.
+Before the change, nxpwifi_cancel_scan() checked scan_processing outside
+the lock, then acquired nxpwifi_cmd_lock only to clear it. That left a
+gap where another path could change the scan state between the check and
+the clear. Read and update scan_processing variable under nxpwifi_cmd_lock
+so cancellation cannot race with scan state changes and skip scan completion
+when no scan was active.
 
-The AD4885 is the dual-channel variant of the AD4085, sharing the same
-register map and SPI interface as the rest of the AD4080 family. Like
-the AD4884, it uses two independent ADC channels, each with its own SPI
-configuration interface, but it runs at a lower maximum throughput and
-therefore uses the same maximum LVDS conversion clock count as the
-AD4085.
-
-Signed-off-by: Antoniu Miclaus <antoniu.miclaus@analog.com>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Signed-off-by: Vishal Gupta <vishal.gupta_1@philips.com>
+Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
+Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `cbd8da898f426` to the checked-out **Linux v7.3.6** tree. Its
-AD4080 driver already supports the two-channel layout and clock setting
-the AD4885 needs. The patch adds 18 lines of device-identification data,
-applies cleanly, and passes a driver-object build and compiled match-
-table checks. It qualifies under the stable rules’ explicit device-ID
-exception. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
+**Backport `d9dca24659fa` to the checked-out Linux v7.3.6 tree.** Its
+`nxpwifi_cancel_scan()` can decide to abort a scan using a flag that
+firmware completion has since cleared. The patch makes the test and
+clear one locked operation. The local file matches the upstream preimage
+byte for byte, the patched object compiles, and focused tests passed.
+The benefit is correct scan completion reporting on NXP IW61x devices. A
+field failure or kernel crash was not verified.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `iio: adc: ad4080`. Action `add`. The stated
-  intent is to let the existing driver recognize the AD4885.
-- **1.2 Record:** The only trailers are `Signed-off-by: Antoniu Miclaus
-  <antoniu.miclaus@analog.com>` and `Signed-off-by: Jonathan Cameron
-  <jonathan.cameron@oss.qualcomm.com>`. The commit carries no report,
-  test, review, link, `Fixes:`, or stable trailer.
-- **1.3 Record:** The author describes a dual-channel, 16-bit, 10 MSPS
-  SAR ADC with the family register map and SPI interface. Its channel
-  layout follows the AD4884 and its maximum LVDS conversion clock count
-  follows the AD4085. The message identifies no crash, affected kernel
-  version, or regression. [Original
-  submission](https://lore.kernel.org/linux-
-  iio/20260907101944.9748-3-antoniu.miclaus@analog.com/)
-- **1.4 Record:** This is explicit hardware enablement. The diff
-  contains no hidden error-handling, synchronization, or resource-
-  lifetime fix.
+- **1.1 Record:** `wifi: nxpwifi:` is the subsystem prefix. The verb is
+  “synchronize.” The stated intent is to make cancellation act on the
+  scan state observed under `nxpwifi_cmd_lock`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Vishal Gupta
+  <vishal.gupta_1@philips.com>`, `Reviewed-by: Jeff Chen
+  <jeff.chen_1@nxp.com>`, and `Signed-off-by: Jeff Chen
+  <jeff.chen_1@nxp.com>`.
+- **1.3 Record:** The author describes a gap between checking
+  `scan_processing` and acquiring the lock to clear it. The message
+  supplies no affected version, observed user symptom, crash trace, or
+  reproduction report.
+- **1.4 Record:** This is an explicit race fix. The important behavior
+  is who proceeds to report an aborted scan after the flag changes.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/iio/adc/ad4080.c`, with 18
-  additions, zero deletions, and five hunks. No function body changes.
-- **2.2 Record:** The five hunks add (1) product ID `0x005D`, (2) two
-  signed 16-bit channels at indices 0 and 1, (3) a chip descriptor using
-  the family scale table, two channels, and LVDS count `8`, (4) the SPI
-  name `ad4885`, and (5) the OF compatible `adi,ad4885`. Both match
-  entries point to the new descriptor.
-- **2.3 Record:** The missing match entries are what prevent normal
-  binding under the device’s own identity. The product-ID read happens
-  later during channel setup. A mismatch there logs an informational
-  message and does not abort probe. [SPI matching](/home/sasha/linux-
-  cve/drivers/spi/spi.c:558) · [Product-ID check](/home/sasha/linux-
-  cve/drivers/iio/adc/ad4080.c:693)
-- **2.4 Record:** Regression risk is low. The new names are exact
-  matches, existing entries retain their data, and the new values have
-  local precedents. The compiled object confirmed that both names select
-  the intended descriptor. Physical operation remains unverified.
-  [AD4884 channels](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:550)
-  · [AD4085 clock setting](/home/sasha/linux-
-  cve/drivers/iio/adc/ad4080.c:605)
+- **2.1 Record:** One file and one function change,
+  `drivers/net/wireless/nxp/nxpwifi/scan.c`, `nxpwifi_cancel_scan()`.
+  The diff is **+20/−14**. Much of it is the existing notification loop
+  moving out one indentation level. [Local function](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1872)
+- **2.2 Record:** The single hunk retains the initial cleanup of pending
+  scan commands. Previously, cancellation read the flag unlocked, then
+  took the lock to clear it. With the patch, it takes the lock, tests
+  the flag, clears it if set, and records that decision in `cancel`.
+  After unlocking, it returns if the flag was clear. Otherwise it
+  reports outstanding requests as aborted.
+- **2.3 Record:** This is a check-then-act race. The firmware completion
+  path clears the same flag under `nxpwifi_cmd_lock` **before**
+  notifying cfg80211. A cancellation that read the old value can
+  therefore enter its abort loop after completion has cleared the flag,
+  while the request pointer is still populated. The patch closes that
+  ordering. [Firmware completion](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1807)
+- **2.4 Record:** The change uses the existing lock and keeps
+  `cfg80211_scan_done()` outside it. The idle path gains one short lock
+  acquisition. The guarantee is specific to the cancellation decision.
+  The normal completion path still handles `priv->scan_request` after
+  unlocking, so this patch alone does not establish exclusive ownership
+  of the request in every ordering.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** There is no bug-introducing line to blame. The base
-  driver came from `6b31ba1811b68` in v6.17. The dual-channel
-  infrastructure came from `370461ac8d51c` in v7.2. Blame identifies
-  `7853cf5b65d2b` as the source of the AD4884 channel layout and
-  `419a96f82474e` as the source of the AD4085 clock value. All are
-  present in this checkout.
-- **3.2 Record:** No `Fixes:` target was supplied. There is no
-  identified regression to trace.
-- **3.3 Record:** Local history includes AD4883 support
-  (`fa20007026186`), backend data-size configuration (`d39afd249d1ef`),
-  and a chip-identification fix (`dcffada9bf322`). Upstream submitted
-  the candidate as patch 2/2 alongside binding update `969b6583582ed`.
-- **3.4 Record:** Antoniu Miclaus is the listed AD4080 driver maintainer
-  and authored the dual-channel support, AD4884 support, and backend
-  data-size change. Jonathan Cameron is the listed IIO maintainer.
-  [Driver ownership](/home/sasha/linux-cve/MAINTAINERS:1510) · [IIO
-  ownership](/home/sasha/linux-cve/MAINTAINERS:12691)
-- **3.5 Record:** All runtime prerequisites are present. The companion
-  patch adds the compatible to the DT schema and its two-channel branch.
-  It matters for validating board descriptions. The driver builds and
-  its match tables work independently of the YAML change. [Local
-  binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/iio/adc/adi,ad4080.yaml:100)
+- **3.1 Record:** Blame attributes the entire local function to
+  `73b01e57ed3e`, *wifi: nxp: add nxpwifi driver for IW61x*. Release-tag
+  ancestry places its first mainline release in **v7.3**. It was present
+  by v7.3-rc1 and is an ancestor of this checkout.
+- **3.2 Record:** There is no `Fixes:` target to follow. Inspection of
+  the introducing commit, blame, and ancestry independently identifies
+  the origin.
+- **3.3 Record:** The three subsequent changes to local `scan.c` concern
+  beacon information-element validation and a treewide allocation-helper
+  conversion. None changes cancellation. The candidate was submitted as
+  one patch.
+- **3.4 Record:** The author-filtered nxpwifi history through the
+  candidate returned this commit alone for Vishal Gupta. The local
+  `MAINTAINERS` entry names reviewer Jeff Chen as driver maintainer.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:19769)
+- **3.5 Record:** The patch references no prerequisite commit. The flag,
+  initialized lock, queue helper, and notification API are present
+  locally. The exact preimage match and successful compile confirm it
+  can stand alone.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list review
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
-  revision, v1. Cameron endorsed the driver patch on September 13,
-  initially waited for DT feedback, and recorded applying it upstream on
-  September 21. The retrieved thread contains no driver objection or
-  stable nomination. [Review](https://lore.kernel.org/linux-
-  iio/20260913232155.5b8d226f@jic23-hlaptop/) · [Follow-
-  up](https://lore.kernel.org/linux-
-  iio/20260921031321.45893860@jic23-hlaptop/)
-- **4.2 Record:** `b4 dig -w` confirmed that Cameron, IIO reviewers
-  David Lechner and Nuno Sá, DT maintainers, and the IIO, Device Tree,
-  and kernel lists received the patch. Cameron’s reply provides direct
-  evidence of review.
-- **4.3 Record:** There is no linked bug report or named reporter. The
-  six-message thread supplies neither a hardware-test result nor an
-  affected-user count.
-- **4.4 Record:** Patch 1/2 documents two chip selects and two IIO
-  backends. An automated reviewer flagged that the schema constrains the
-  number of `io-backends` entries when supplied, but does not require
-  the property itself. The local schema confirms that observation. The
-  driver checks each backend lookup and returns its error on failure.
-  [Binding submission](https://lore.kernel.org/linux-
-  iio/20260907101944.9748-2-antoniu.miclaus@analog.com/) · [Schema
-  review](https://lore.kernel.org/linux-
-  iio/20260907102827.02AA31F00A3A@smtp.kernel.org/) · [Backend
-  lookup](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:843)
-- **4.5 Record:** I found no stable-specific discussion. Direct archive
-  requests returned HTTP 403/503, and indexed searches produced no
-  matching discussion. The broader stable-list history remains
-  unverified and carries no weight in the verdict.
+- **4.1 Record:** The retrieved thread contains v1 on October 15, 2026
+  and v2 on October 19. Jeff Chen requested a clearer explanation of the
+  race and a `nxpwifi_dbg()` alignment correction. He reviewed v2 on
+  October 20. Applying the mailed v2 to local `scan.c` produced the
+  committed result byte for byte. The four-message thread contains no
+  NAK or stable nomination. [Original submission and review
+  thread](https://lore.kernel.org/linux-
+  wireless/20261015113433.2312077-1-vishal.gupta_1@philips.com/T/)
+- **4.2 Record:** Original recipients included Jeff Chen, Johannes Berg,
+  Francesco Dolcini, and `linux-wireless@vger.kernel.org`. Jeff is the
+  reviewer who supplied the endorsement. [V2 and maintainer
+  reply](https://lore.kernel.org/linux-
+  wireless/20261019161357.84150-1-vishal.gupta_1@philips.com/T/)
+- **4.3 Record:** Neither the commit nor the retrieved thread identifies
+  a separate bug report, sanitizer finding, affected-user count, or
+  hardware test.
+- **4.4 Record:** V1 and v2 are revisions of the same standalone patch.
+  The maintainer’s later pull request groups it with separate fixes for
+  scan-response parsing, monitor RX, and 11ax processing. [Maintainer
+  pull request](https://lore-kernel.gnuweeb.org/linux-
+  wireless/20261110125004.85365-1-jeff.chen_1%40oss.nxp.com/)
+- **4.5 Record:** A stable-list subject search found no match. A broader
+  search returned an AP channel-switch series containing another use of
+  `scan_processing`. I found no stable-specific technical objection or
+  nomination for this change.
 
-### Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** No functions were added or modified. The affected
-  consumers are the existing SPI match and AD4080 probe paths.
-- **5.2 Record:** The SPI bus uses `spi_match_device()` and
-  `spi_probe()`. The latter invokes the registered `ad4080_probe()`,
-  which retrieves the firmware or SPI-ID match data. [SPI bus
-  callbacks](/home/sasha/linux-cve/drivers/spi/spi.c:644) · [Driver
-  registration](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:906)
-- **5.3 Record:** With `num_channels = 2`, probe creates the ancillary
-  SPI device and regmap, obtains both backends, and calls
-  `ad4080_setup()`. Per-channel setup configures the backend data width
-  and, when LVDS conversion is enabled, programs the descriptor’s clock
-  count. [Probe](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:807) ·
-  [Channel setup](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:713)
-- **5.4 Record:** The normal path is hardware enumeration → SPI match →
-  driver probe → per-channel setup → IIO device registration. Userspace
-  gains access after successful registration. The relevant trigger is
-  device enumeration or binding. [IIO registration](/home/sasha/linux-
-  cve/drivers/iio/adc/ad4080.c:865)
-- **5.5 Record:** Both local AD4883 and AD4884 descriptors use the same
-  two 16-bit channel definitions. The AD4085 already uses clock count
-  `8`, and the local AD408X backend explicitly handles 16-bit samples.
-  [Sibling layouts](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:545)
-  · [Backend format handling](/home/sasha/linux-cve/drivers/iio/adc/adi-
-  axi-adc.c:443)
+- **5.1 Record:** `nxpwifi_cancel_scan()` is the only modified function.
+- **5.2 Record:** It has five direct call sites.
+  `nxpwifi_cfg80211_change_beacon()` and
+  `nxpwifi_cfg80211_authenticate()` invoke it from cfg80211 operations.
+  `nxpwifi_process_cmdresp_error()` invokes it for failed firmware scan
+  commands. `nxpwifi_cancel_all_pending_cmd()` invokes it during broader
+  cancellation, including suspend. `nxpwifi_cancel_pending_ioctl()`
+  invokes it from command-timeout handling. [cfg80211
+  callbacks](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/cfg80211.c:1492) · [Command
+  handling](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/cmdevt.c:678)
+- **5.3 Record:** `nxpwifi_cancel_pending_scan_cmd()` drains pending
+  scan commands under the queue lock and releases it before returning.
+  `nxpwifi_cancel_scan()` then makes the state decision and calls
+  `cfg80211_scan_done()` for each outstanding request it aborts. The
+  cfg80211 contract gives the driver the request until it calls that
+  completion function. [Queue cleanup](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/cmdevt.c:929) · [Request
+  ownership](/home/sasha/linux-cve/include/net/cfg80211.h:4988)
+- **5.4 Record:** A userspace authentication request reaches the driver
+  through `nl80211_authenticate()`, `cfg80211_mlme_auth()`, and the
+  driver’s `.auth` callback. Independently, the driver’s main worker
+  processes firmware scan reports and reaches
+  `nxpwifi_check_next_scan_command()`. Those are distinct execution
+  contexts accessing the same adapter flag. [Authentication
+  dispatch](/home/sasha/linux-cve/net/wireless/mlme.c:305) · [Driver
+  worker](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/main.c:445) · [Extended-scan
+  completion](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:2537)
+- **5.5 Record:** Scan start, scan-start error cleanup, and firmware
+  completion all write `scan_processing` under the same command lock.
+  Other unlocked reads remain, including the scan-start busy check. The
+  local sibling `mwifiex_cancel_scan()` also has the old check-before-
+  lock pattern. [Scan start](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1339) · [Sibling
+  implementation](/home/sasha/linux-
+  cve/drivers/net/wireless/marvell/mwifiex/scan.c:2058)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
-  `1a0388846138e`. The local driver has the required structures, macros,
-  and probe path. Its SPI and OF tables omit AD4885. [Local match
-  tables](/home/sasha/linux-cve/drivers/iio/adc/ad4080.c:872)
-- **6.2 Record:** `git apply --check --verbose` passed for the driver
-  patch with line offsets only. The companion schema patch also passed
-  independently. I applied the driver patch to a temporary copy and
-  built `ad4080.o` for x86-64 with `CONFIG_AD4080=m`, SPI, OF, and
-  `W=1`. The build passed.
-- **6.3 Record:** Scoped source and history searches found no equivalent
-  AD4885 support. The local address-ascension fix changes how the chip
-  ID is read. It does not provide an AD4885 match. The reviewed checkout
-  files remained untouched.
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, commit
+  `1a0388846138`. The unlocked read is present at line 1879. [Local
+  code](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/scan.c:1879)
+- **6.2 Record:** Local `HEAD:scan.c` and the candidate parent both
+  resolve to blob `f3becafb9c23c`. `git apply --check --index` passed.
+  No backport adjustment is needed.
+- **6.3 Record:** Local path history, cancellation-related history
+  searches, and inspection of the current function found no equivalent
+  fix.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** for this decision. The change is
-  confined to one model in one Industrial I/O ADC driver. [Driver
-  configuration](/home/sasha/linux-cve/drivers/iio/adc/Kconfig:93)
-- **7.2 Record:** The scoped 20-commit ADC history shows active
-  maintenance, including match-data validation and sampling fixes. The
-  AD4080 file history separately establishes when its dual-channel
-  support arrived.
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. The
+  change is confined to NXP’s wireless driver. Its SDIO device table
+  identifies IW61x hardware. [Device table](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:459)
+- **7.2 Record:** The driver is actively maintained. Its latest 20 local
+  changes include timeout handling, authentication error handling, and
+  queue and lifetime fixes. Blame still traces this particular
+  cancellation logic to the driver’s introduction.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems with an AD4885, the
-  AD4080 driver enabled, and the board resources needed for its two
-  channels.
-- **8.2 Record:** The limitation occurs on normal enumeration under
-  `ad4885` or `adi,ad4885`. It is deterministic and hardware-specific.
-  The traced path supplies no unprivileged syscall trigger. The generic
-  manual bind attribute has mode `0200`. [Manual
-  binding](/home/sasha/linux-cve/drivers/base/bus.c:258)
-- **8.3 Record:** **MEDIUM**, confined to hardware availability. An
-  AD4885 identified by its own name cannot reach normal IIO registration
-  through this driver. The evidence establishes no crash, corruption, or
-  security impact.
-- **8.4 Record:** Benefit is high for an affected board because the
-  change enables normal binding. Regression risk is low because all five
-  additions describe the new part, while probe and data handling use
-  existing code. The remaining uncertainty is physical ADC operation.
+- **8.1 Record:** The affected population is users of an IW61x SDIO
+  adapter running nxpwifi. `CONFIG_NXPWIFI_SDIO` depends on MMC and
+  cfg80211 and selects the core driver. [Driver
+  configuration](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:13)
+- **8.2 Record:** The trigger is timing-dependent overlap between
+  cancellation and another scan-state transition. The traced userspace
+  scan and authentication commands require `CAP_NET_ADMIN` in the
+  applicable network namespace. Trigger frequency and an unprivileged
+  trigger were not established. [nl80211 operations](/home/sasha/linux-
+  cve/net/wireless/nl80211.c:20028) · [Permission
+  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
+- **8.3 Record:** **MEDIUM** for the demonstrated correctness issue. A
+  stale cancellation can report an abort after firmware completion has
+  cleared the active flag. That status matters to userspace because
+  cfg80211 uses it to choose between `NL80211_CMD_SCAN_ABORTED` and
+  `NL80211_CMD_NEW_SCAN_RESULTS`. This is a consequence derived from the
+  code. No observed crash, hang, or security impact is needed for the
+  recommendation. [Completion status](/home/sasha/linux-
+  cve/net/wireless/scan.c:1179) · [Userspace event
+  selection](/home/sasha/linux-cve/net/wireless/nl80211.c:20916)
+- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
+  removes a reachable stale decision affecting a user-visible operation.
+  It uses an established lock, keeps callbacks outside the critical
+  section, and needs no prerequisite or adaptation.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable rules and decision
 
-- **9.1 Record:** Evidence for backporting includes the exact missing
-  IDs, existing runtime support, maintainer review, clean application,
-  successful build, and verified compiled descriptors. The limitations
-  are the lack of an on-hardware result and the local schema’s omission
-  of the compatible. Companion `969b6583582ed` addresses that omission
-  and also applies cleanly.
-- **9.2 Record:** The six requested checks are below. The local stable
-  rules explicitly allow a device ID as an alternative to a bug fix.
-  [Stable acceptance criteria](/home/sasha/linux-
+- **9.1 Record:** Evidence for backporting includes the reachable
+  competing paths, user-visible completion status, maintainer review,
+  exact local applicability, successful compile, and focused behavior
+  tests. The limits are the absence of hardware reproduction, unknown
+  incidence, and the narrower guarantee around the flag than around the
+  request pointer.
+- **9.2 Record:** The six requested criteria are assessed against the
+  local stable rules. [Stable kernel rules](/home/sasha/linux-
   cve/Documentation/process/stable-kernel-rules.rst:9)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Maintainer review, `W=1` object
-build, and compiled match-data checks. Test coverage stops short of
-hardware. |
-| Fixes a real user bug | FAIL | The submission adds recognition for a
-previously unsupported part. |
-| Fixes a serious fault | FAIL | The demonstrated impact is loss of
-device availability. |
-| Small and contained | PASS | One driver, 18 added lines, zero function
+| Obviously correct and tested | PASS | The lock covers the decision and
+transition. The patched object compiled and four focused cases passed
+with mocked helpers. |
+| Real bug affecting users | PASS | Independent cancellation and
+firmware paths act on state that determines cfg80211 scan status. |
+| Important issue | PASS | A stale abort can misreport a completed
+wireless scan. Assessed severity is medium. |
+| Small and contained | PASS | One function, one file, +20/−14. |
+| No new feature or API | PASS | Only the internal cancellation decision
 changes. |
-| No new feature or API beyond device support | PASS | The new ID
-selects existing SPI, IIO, and backend operations. |
-| Applies to this checkout | PASS | Clean application and successful
-compilation against v7.3.6. |
+| Applies to this tree | PASS | Identical preimage, clean indexed apply
+check, successful object build. |
 
-- **9.3 Record:** The applicable exception is **a new device ID in an
-  existing driver**. The channel and timing data are necessary to
-  identify this variant correctly. An AD4884 alias would select clock
-  count `2` where the AD4885 descriptor specifies `8`.
-- **9.4 Record:** The device-ID exception resolves the ordinary bug-fix
-  criteria. The candidate is technically suitable for this checkout. Its
-  companion binding is appropriate alongside it for DT validation.
+- **9.3 Record:** No exception category is needed. This is a driver
+  correctness fix.
+- **9.4 Record:** Backport the commit as written to v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification action and result |
 |---|---|
-| 1 | Matched the subject in path-limited upstream history. `git show`
-verified the SHA, author, committer, full body, and two trailers. |
-| 2 | `git show --numstat --patch`, zero-context diff, and `git show
---check` verified all five additions, the 18/0 count, and clean
-whitespace. |
-| 3 | Targeted `git blame`, path- and author-limited `git log`, `git
-show`, tag ancestry checks, and `MAINTAINERS` verified provenance,
-release boundaries, related commits, and maintainer roles. |
-| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and read all
-six archived messages. Direct web fetches failed. The recovered mailbox
-verified the series and review. Separate stable-list and web searches
-were inconclusive. |
-| 5 | Semcode was unavailable. `git grep` and source reads traced SPI
-matching, probe dispatch, ancillary SPI setup, backend lookup, register
-programming, and IIO registration. Sibling descriptor and backend reads
-verified the channel and timing precedents. |
-| 6 | `git describe`, Makefile version fields, ancestry, local searches,
-and two apply checks verified the target and applicability. The
-temporary build succeeded. `nm`, `objdump`, and assertions against the
-compiled object verified both match pointers, product ID `0x005D`, two
-channels, the shared scales, the AD4884 channel layout, and clock count
-`8`. |
-| 7 | Read the ADC Kconfig and Makefile, relevant `MAINTAINERS` entries,
-and the last 20 path-limited ADC commits. |
-| 8 | Checked both local match tables, SPI matching, probe
-prerequisites, manual-bind permissions, and the registration path. These
-establish the hardware-specific availability impact. |
-| 9 | Compared the evidence with the checked-out stable rules and the
-companion schema diff. **Unverified:** physical sampling and timing on
-AD4885 hardware, affected installation count, and exhaustive stable-list
-history. |
+| 1 | Located the exact subject with a path-limited upstream history
+search. `git show` confirmed the SHA, message, author, and three
+trailers. |
+| 2 | Compared the before and after blobs, `--numstat`, and the
+whitespace-insensitive diff. Confirmed one changed function, the lock
+boundaries, and the unchanged callback logic. |
+| 3 | Ran line-limited blame, release and `HEAD` ancestry checks, and
+path-limited file, author, and function-name history searches. Confirmed
+the introducing commit, first release, intervening changes, and
+maintainer identity. |
+| 4 | Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and fetched
+the v2 mailbox. `-a` listed only v1, but the four-message mailbox
+contained both revisions and both replies. Verified the v2 result byte
+for byte. Direct lore web requests failed, and an initial archive-
+library query lacked b4 configuration. The configured archive client
+recovered the thread and completed the wireless- and stable-list
+searches. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source reads
+identified the five callers, queue helper, worker and timer contexts,
+state writers, cfg80211 ownership contract, and sibling implementation.
+|
+| 6 | Checked `git describe HEAD`, the Makefile, blob IDs, local
+history, and `git apply --check --index`. Built the candidate’s `scan.o`
+against the prepared v7.3.6 tree in a temporary directory. The object
+build passed. |
+| 7 | Read `MAINTAINERS`, Kconfig, the SDIO device table, and the latest
+20 driver commits. Confirmed the hardware scope and recent maintenance
+activity. |
+| 8 | Traced nl80211 permissions and scan-event selection. A temporary
+harness using the actual patched function passed four cases: inactive
+scan, completion before lock acquisition, active cancellation, and
+repeated cancellation. It also checked that notification ran with the
+command lock released. |
+| 9 | Read the checkout’s stable rules and checked upstream ancestry.
+**Unverified:** execution on IW61x hardware, real-world incidence, and
+any crash or security consequence. The verdict rests on the verified
+flag race and its scan-status effect. |
 
 **YES**
 
- drivers/iio/adc/ad4080.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ drivers/net/wireless/nxp/nxpwifi/scan.c | 34 +++++++++++++++----------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/iio/adc/ad4080.c b/drivers/iio/adc/ad4080.c
-index 7b3b338886b47..dbdcd4f61c055 100644
---- a/drivers/iio/adc/ad4080.c
-+++ b/drivers/iio/adc/ad4080.c
-@@ -137,6 +137,7 @@
- #define AD4880_CHIP_ID						0x0059
- #define AD4883_CHIP_ID						0x005B
- #define AD4884_CHIP_ID						0x005C
-+#define AD4885_CHIP_ID						0x005D
- 
- #define AD4080_MAX_CHANNELS					2
- 
-@@ -552,6 +553,11 @@ static const struct iio_chan_spec ad4884_channels[] = {
- 	AD4880_CHANNEL_DEFINE(16, 16, 1),
- };
- 
-+static const struct iio_chan_spec ad4885_channels[] = {
-+	AD4880_CHANNEL_DEFINE(16, 16, 0),
-+	AD4880_CHANNEL_DEFINE(16, 16, 1),
-+};
-+
- static const struct ad4080_chip_info ad4080_chip_info = {
- 	.name = "ad4080",
- 	.product_id = AD4080_CHIP_ID,
-@@ -672,6 +678,16 @@ static const struct ad4080_chip_info ad4884_chip_info = {
- 	.lvds_cnv_clk_cnt_max = 2,
- };
- 
-+static const struct ad4080_chip_info ad4885_chip_info = {
-+	.name = "ad4885",
-+	.product_id = AD4885_CHIP_ID,
-+	.scale_table = ad4080_scale_table,
-+	.num_scales = ARRAY_SIZE(ad4080_scale_table),
-+	.num_channels = 2,
-+	.channels = ad4885_channels,
-+	.lvds_cnv_clk_cnt_max = 8,
-+};
-+
- static int ad4080_setup_channel(struct ad4080_state *st, unsigned int ch)
+diff --git a/drivers/net/wireless/nxp/nxpwifi/scan.c b/drivers/net/wireless/nxp/nxpwifi/scan.c
+index 9de1121aac7a0..877cb0c64beb2 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/scan.c
++++ b/drivers/net/wireless/nxp/nxpwifi/scan.c
+@@ -1890,26 +1890,32 @@ void nxpwifi_cancel_scan(struct nxpwifi_adapter *adapter)
  {
- 	struct device *dev = regmap_get_device(st->regmap[ch]);
-@@ -882,6 +898,7 @@ static const struct spi_device_id ad4080_id[] = {
- 	{ .name = "ad4880", .driver_data = (kernel_ulong_t)&ad4880_chip_info },
- 	{ .name = "ad4883", .driver_data = (kernel_ulong_t)&ad4883_chip_info },
- 	{ .name = "ad4884", .driver_data = (kernel_ulong_t)&ad4884_chip_info },
-+	{ .name = "ad4885", .driver_data = (kernel_ulong_t)&ad4885_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, ad4080_id);
-@@ -899,6 +916,7 @@ static const struct of_device_id ad4080_of_match[] = {
- 	{ .compatible = "adi,ad4880", &ad4880_chip_info },
- 	{ .compatible = "adi,ad4883", &ad4883_chip_info },
- 	{ .compatible = "adi,ad4884", &ad4884_chip_info },
-+	{ .compatible = "adi,ad4885", &ad4885_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, ad4080_of_match);
+ 	struct nxpwifi_private *priv;
+ 	int i;
++	bool cancel = false;
+ 
+ 	nxpwifi_cancel_pending_scan_cmd(adapter);
+ 
++	spin_lock_bh(&adapter->nxpwifi_cmd_lock);
+ 	if (adapter->scan_processing) {
+-		spin_lock_bh(&adapter->nxpwifi_cmd_lock);
+ 		adapter->scan_processing = false;
+-		spin_unlock_bh(&adapter->nxpwifi_cmd_lock);
+-		for (i = 0; i < adapter->priv_num; i++) {
+-			priv = adapter->priv[i];
+-			if (priv->scan_request) {
+-				struct cfg80211_scan_info info = {
+-					.aborted = true,
+-				};
++		cancel = true;
++	}
++	spin_unlock_bh(&adapter->nxpwifi_cmd_lock);
+ 
+-				nxpwifi_dbg(adapter, INFO,
+-					    "info: aborting scan\n");
+-				cfg80211_scan_done(priv->scan_request, &info);
+-				priv->scan_request = NULL;
+-				priv->scan_aborting = false;
+-			}
++	if (!cancel)
++		return;
++
++	for (i = 0; i < adapter->priv_num; i++) {
++		priv = adapter->priv[i];
++		if (priv->scan_request) {
++			struct cfg80211_scan_info info = {
++				.aborted = true,
++			};
++
++			nxpwifi_dbg(adapter, INFO,
++				    "info: aborting scan\n");
++			cfg80211_scan_done(priv->scan_request, &info);
++			priv->scan_request = NULL;
++			priv->scan_aborting = false;
+ 		}
+ 	}
+ }
 -- 
 2.53.0
 
