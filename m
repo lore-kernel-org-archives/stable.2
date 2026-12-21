@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874726;
-	b=pcjNfxMtXroNPpfYfdmSmD1ljJ84PcaCU3PHxWRAzyjivd8pDQV37EHJwgbr3tBFye6b
-	 /R7Iu6+2yZBGlcfqZbeTp/QUxWYhiHWvVKYpm7sbhV+3/ZRGapILDEPNT1jnMTUkjyylE
-	 +JuDX6nMzoj4hqiL5p7fsOE85+YRpH5+J5/u7oQHvMlccHntcTqhoUQEqKmlV2C2xfTBd
-	 yzIxT6FMcgJHstlY4sOBfEjx1ATAxLTtKSgYrTaZE5YHqtef/NyYBNjz3gpYB9lBt+q3e
-	 gS4QGymYOHDnuLABWRyp4rNgteUz3G6sreBb4SAxI0IyPnFk2yHjfMfS0MVs1TyUyiw==
+	t=1797874722;
+	b=MMKtrSW5DRbffXHAPZ3vCPNK7izd2Yv3dIBEbJr8x/EKgVe/dPqvJ9jnmY9oeRHFnmAf
+	 rZmqzyI7vqPIAxnykogS1RoP5lodlLK2JY5ijKa92lfE3BRjoLIgDKwTGG7M3XWktA4oh
+	 SbPAwIgFmSQqaPJEH1wk60eViw4kEg5ZjppP1MLewXaNRUA5TFNvBgpi6w5LTwuSC4vGf
+	 yDyRei7e1oNk7eGVrgvrLZfh6g0nafLTYpJCfjEN1h2SynLJcdQE0xbeK2Oy6bgp4co89
+	 Rdgg6ludg0jWP1o9hIAiXrhk1Pb/F+65eEBtR5VBrrONmcdrirlJ5hN1m/WIuqqUobw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874722;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Wn6ecE0Vjl4Dd7obXHG+3HDQzbbKxzmrK9SK1LqU6l4=;
-	b=FGXlgXnQly+PO4ToOxCxciiRz16CHJhxwxRnG0+dNmOwwWk/Y19Z39b2edZ65fgw2wDt
-	 5EeGEPpJQ5K/KTDfxAa6rRsmbbsuFk+IpOeaKWCx/AJ3ZiXtZcGGDewLfIubp9o9CKjv3
-	 Q0MSaPOvdwf6hoIENcIb0nzgoFfMVHOn2pfhyh87TUTF/nLbzNNQQzfwDwG3yKQKC3DaN
-	 zDtboZ/+6nElyXJ/C8VRfv/0HF1QH/BlR55DwFPtFufNvQi0bS3UPAY5msc8YWxRmk3ds
-	 ZD2vzE0kodB5V+9hsmvBrMUpWQX1wAngNCIxIItUMaUYHlQk+PNM6nQNWxkQuNK6yLw==
+	bh=lNVcEyFGXBHlEDdNC7DH9wb9ZG6cvWzHvP0NDjMZR6k=;
+	b=kYpaiqh9arbFTTE3PUBx1H+/D0VWjMoEc+3vUZh3SG5GHVPxaunx20jU1O8pF5EdZrWw
+	 X06hKob60FsEDzXVxDWZ9P5z2pgEjBa4swF7dHPXAR8iDIG2HqHAuW5v7mTHsQKX2aFfo
+	 zUpm2PRa042md9RokT7jyO/05/6XN14sqe4HB/pvct8zEwa1t9RUMJiqE5rGIE4YaX2CN
+	 z1xwsXa3v38VPLd1ODPx24S0PSy9Z/E46z8jg655urDavPy3HVOdQ2Ba/MBjMYiID4Wv7
+	 FBRDjSNb9M9dY2zkaPR+TqQHTrscMzo9PCUNfKnnGOtEyBAhd5wS38LZXcN6RzaQ6Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TP1f9yFI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anOilQY+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E336081BA1;
-	Mon, 21 Dec 2026 17:38:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B1660B7020;
+	Mon, 21 Dec 2026 17:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TP1f9yFI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C16591F000DB;
-	Mon, 21 Dec 2026 17:38:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anOilQY+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D15BB1F00ACA;
+	Mon, 21 Dec 2026 17:38:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874726;
-	bh=Wn6ecE0Vjl4Dd7obXHG+3HDQzbbKxzmrK9SK1LqU6l4=;
+	s=k20260515; t=1797874722;
+	bh=lNVcEyFGXBHlEDdNC7DH9wb9ZG6cvWzHvP0NDjMZR6k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TP1f9yFIVScO7K881kTcJW9LFIK8wJqurejvQdyGKzAQ7rzR9JDDgddGy+IrgoSgu
-	 Yy6t6sEXWYGu0a51orbglf7x0it665XODMemmCtk50jjewY0hULh0fQ8nsKw+HuMj6
-	 2LcqejxUpVP7w5PkfVnu6iMGa83tiTuOH4FrZOMUYtFvGu1ZgY94jGXxeHVuCoZq+A
-	 73eAeYqQB1Jw1HGXbOIiOK9j9yq01d5jGY54bnUVS0omie4IoyarGsUDd4F5+S6CwA
-	 lOvIl/EAAfFyE3kZQAQTtgiO3YwVtcBWXi32C3gdBW0jqNiEJkMtcuI71pRfCU/l3x
-	 fGcIWKLcugG3g==
+	b=anOilQY+7f8D0PsZsUNxZ6iLAGRrocyNVchmgbeEzh71Q9fDaTFQfmY35MEaNe/kq
+	 p7fZfihffJhC39/dqD8YO3PYwTAur74lPUgavVsNUur83MctijHW23k0at3MLyvBEg
+	 f8rvnEiqA2pHDYBiRmf+WSmjAE+OiZn3ffGTzqoKhm+A5bZNC7yZWpZPyVwXHfY7s2
+	 eMg8n4IoyP8RZ84ZFHqKsP29EHNq4/7L+lKGIg1ejOykxdJYFyftl77Q/ie+pUOEjx
+	 1X3joHUy9EPiibEQbRuRrzDaHhHwuj0rYJphf8XlOC8JlUd3wPmiTfnNC77OpX5rFG
+	 /T1vmWkktwGlA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Andrew Lunn <andrew@lunn.ch>,
+Cc: Umang Pokhriyal <umangpokhriyall@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hkallweit1@gmail.com,
 	davem@davemloft.net,
 	edumazet@google.com,
 	pabeni@redhat.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: call driver remove when core initialization fails
-Date: Mon, 21 Dec 2026 12:02:21 -0500
-Message-ID: <20261221171316.1184659-826-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] tap: report IFF_DETACH_QUEUE in TUNGETIFF
+Date: Mon, 21 Dec 2026 12:02:19 -0500
+Message-ID: <20261221171316.1184659-824-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,380 +73,330 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+From: Umang Pokhriyal <umangpokhriyall@gmail.com>
 
-[ Upstream commit afd5aecd3c0721a04609992a37904b925e2097f6 ]
+[ Upstream commit 60b5268444a1e684785ee4dec8226338a1b54919 ]
 
-phy_probe() may fail while querying features or completing other core
-initialization after the PHY driver probe callback has succeeded. The
-driver core does not run the remove path after a probe error, so
-resources that the PHY driver releases in its remove callback are
-leaked.
+tun sets IFF_DETACH_QUEUE in the flags returned by TUNGETIFF when the
+queue is detached, since commit 3d407a80b62f ("tun: Report whether the
+queue is attached or not"). tap does not, so userspace cannot tell a
+detached macvtap or ipvtap queue from an attached one.
 
-Call the PHY driver remove callback on these failures.
+Cloud Hypervisor ran into this when checking queue state on macvtap.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Link: https://patch.msgid.link/20260823035600.188864-5-xuanqiang.luo@linux.dev
+Report the flag from q->enabled, as tun does. Unlike tun, tap accepts
+TUNSETIFF on a bound fd, so ignore IFF_DETACH_QUEUE there to keep
+writing the TUNGETIFF flags back working.
+
+Signed-off-by: Umang Pokhriyal <umangpokhriyall@gmail.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261004174739.36179-1-umangpokhriyall@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is Linux 7.3.6. This commit fixes a real phylib probe
-leak that is present here. The upstream diff does not apply as written
-and has to be retargeted onto the single `out:` path, but that retarget
-is small and does not depend on new helpers.
+**Backport `60b5268444a1` to the checked-out Linux v7.3.6 tree.** Its
+TAP driver returns identical `TUNGETIFF` flags for an attached queue and
+a detached queue. Cloud Hypervisor documented a macvtap test failure
+after guest reboot and removed its queue-state check to work around the
+result. The five-line patch corrects the query, preserves flag write-
+back, and applies cleanly. [Cloud Hypervisor failure
+report](https://github.com/cloud-hypervisor/cloud-
+hypervisor/pull/8772#issuecomment-5662689245) · [Local TAP
+ioctl](</home/sasha/linux-cve/drivers/net/tap.c:930>)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [net: phy] [call] driver `remove` when core
-initialization fails after the PHY driver's probe callback has already
-succeeded.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `tap`. Action `report`. Return
+`IFF_DETACH_QUEUE` when userspace queries a detached queue with
+`TUNGETIFF`. |
+| 1.2 Tags | `Signed-off-by: Umang Pokhriyal
+<umangpokhriyall@gmail.com>` · `Reviewed-by: Willem de Bruijn
+<willemb@google.com>` · `Link: https://patch.msgid.link/20261004174739.3
+6179-1-umangpokhriyall@gmail.com` · `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`. These are all the committed trailers. |
+| 1.3 Body | The author identifies a macvtap failure in Cloud Hypervisor
+and the same omission in ipvtap. TAP stores attachment state separately
+from the flags it returns. The body cites `3d407a80b62f` as the TUN
+precedent and specifies no affected release. |
+| 1.4 Hidden fix | The verb “report” describes an observable correctness
+fix. An application checking the existing detach bit gets the wrong
+answer after a successful detach. |
 
-**Step 1.2.** Record: Reviewed-by: Andrew Lunn <andrew@lunn.ch>. Signed-
-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>. Link: https://patch.msg
-id.link/20260823035600.188864-5-xuanqiang.luo@linux.dev. Signed-off-by:
-Jakub Kicinski <kuba@kernel.org>. No Reported-by, Tested-by, Acked-by,
-or Cc: stable in the committed message. The mailing-list copy of this
-patch carried `Fixes: efbdfdc29bdd ("net: phy: Add support for asking
-the PHY its abilities")`. That tag is absent from the committed message;
-its absence is not treated as a reason to reject.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: `phy_probe()` can fail while reading abilities or
-finishing later core setup after `phydev->drv->probe()` returned 0. The
-driver core does not run `->remove` after a probe error, so whatever the
-PHY driver frees only in its remove callback is leaked. Symptom is a
-resource leak on probe failure, not a crash in the commit text itself.
-No version range is stated. Root cause is the split between the PHY
-driver probe callback and the rest of `phy_probe()`.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/net/tap.c`, **+5/−0**, one function,
+`tap_ioctl()`. Three executable lines, one comment, one blank line. |
+| 2.2 Before and after | **`TUNSETIFF`** previously rejected an
+otherwise valid flag word containing `IFF_DETACH_QUEUE` with `EINVAL`.
+It now masks that bit before validating and storing flags.
+**`TUNGETIFF`** previously copied `q->flags` alone. It now adds the
+detach bit to the returned copy when `q->enabled` is false. Both changes
+are in the normal ioctl path. |
+| 2.3 Mechanism | This is a state-reporting error. `TUNSETQUEUE` updates
+`q->enabled` on successful detach and reattach. The getter omitted that
+field. |
+| 2.4 Quality and risk | The getter reads `q->enabled` under the same
+RTNL lock used for queue transitions. The setter mask preserves a read-
+modify-write on a bound fd without changing attachment state. The
+observable compatibility change is narrow: a setter input whose only
+invalid bit was `IFF_DETACH_QUEUE` now succeeds. [Queue
+transitions](</home/sasha/linux-cve/drivers/net/tap.c:81>) · [Candidate
+diff](https://git.kernel.org/netdev/net-next/c/60b5268444a1) |
 
-**Step 1.4.** Record: This is an explicit bug fix, not a hidden one. The
-msgid `188864-5` is patch 4 of the v5 series "net: phy: fix cleanup
-after probe failure".
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `815f236d6227` added macvtap
+`TUNSETQUEUE`, including `q->enabled = false`, while leaving `TUNGETIFF`
+to return `q->flags`. This omission dates to **v3.11**, verified against
+release ancestry and the source at that commit. Blame attributes the
+later `u = q->flags` spelling to `39ec7de7092b`. |
+| 3.2 Referenced commit | There is no `Fixes:` trailer. I inspected the
+body’s `3d407a80b62f` reference and verified it is an ancestor of HEAD.
+It added the detach bit to `drivers/net/tun.c`; the macvtap getter at
+that revision still omitted it. |
+| 3.3 File history | Recent TAP fixes include VLAN transport-header
+handling, USO validation, and `SIOCGIFHWADDR` handling. The candidate’s
+parent and local HEAD have the identical `tap.c` blob, so none of that
+history creates a context conflict. |
+| 3.4 Author | The path-limited author search from January 2024 through
+the candidate found this one `drivers/net` commit by Umang Pokhriyal.
+The local `MAINTAINERS` lists Willem de Bruijn and Jason Wang for
+TUN/TAP. Willem reviewed the revised patch. [TUN/TAP
+maintainers](</home/sasha/linux-cve/MAINTAINERS:27862>) |
+| 3.5 Dependencies | The queue-state field, flag definition, ioctl
+handlers, and locking are present locally. The submitted patch stands
+alone. |
 
-**Step 2.1.** Record: One file, `drivers/net/phy/phy_device.c`, +6/−2.
-Function modified: `phy_probe()`. Scope: single-function error-path
-change.
+### Phase 4 — Mailing list and external evidence
 
-**Step 2.2.** Record: On the tree the patch was written against,
-ability-read failure and `phy_setup_ports()` failure jumped to
-`out_reset`, which only reasserted reset. After the change they jump to
-a new `out_remove` label that calls `phydev->drv->remove()` when that
-callback exists, then falls through to `out_reset`. Later failures
-(`out_sfp_release`, LED unwind) fall through into the same label. The
-driver's own probe failure still goes to `out_reset` and does not call
-remove.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the committed diff by
+patch ID. V1, September 29, changed only the getter. Review identified
+the write-back regression. V2, October 4, added the setter mask and is
+the latest revision found. Willem asked whether applications already
+used this query, received confirmation, and renewed his review. No
+outstanding NAK appeared in either thread. [V1 discussion](https://lore.
+kernel.org/netdev/20260929142238.41742-1-umangpokhriyall@gmail.com/T/) ·
+[V2 discussion](https://lore.kernel.org/netdev/20261004174739.36179-1-
+umangpokhriyall@gmail.com/T/) |
+| 4.2 Recipients | `b4 dig -w` identified both TUN/TAP maintainers,
+networking maintainers including Jakub Kicinski, and the `netdev` and
+`linux-kernel` lists. Willem supplied the review and Jakub signed off. |
+| 4.3 Bug report and tests | Cloud Hypervisor PR 8772 records that
+`test_macvtap` failed after guest reboot. Its author removed
+`is_attached()` and handled an already-requested queue state through
+`TUNSETQUEUE` instead. That establishes one affected project. V2 also
+passed the published KASAN build, boot, and fuzz jobs. [Project
+report](https://github.com/cloud-hypervisor/cloud-
+hypervisor/pull/8772#issuecomment-5662689245) · [V2 CI
+results](https://ci.syzbot.org/series/401ed8e8-d69c-4bbe-
+ad08-f7a1ee5a17e2) |
+| 4.4 Series | V1 and v2 were revisions of a single patch. No companion
+patch is required. |
+| 4.5 Stable discussion | The automated v1 review raised stable
+conditionally. The author explicitly described the submission as parity
+with TUN for `net-next`. I found no explicit reviewer nomination or
+objection to a backport, and the stable-list searches returned no
+matching discussion. The documented application failure is the technical
+reason to backport it. [Author’s clarification](https://lore.kernel.org/
+netdev/20261004173224.33809-1-umangpokhriyall@gmail.com/) |
 
-**Step 2.3.** Record: Resource-leak fix on the probe error path.
-Mechanism: phylib had already run the driver `probe` callback, then
-failed in core init, and never invoked the matching `remove` callback.
-The driver core will not do it either.
+### Phase 5 — Code semantics
 
-**Step 2.4.** Record: The change is obviously correct on the tree it was
-written for. It does not call remove if the driver probe callback itself
-failed. Regression risk is calling `remove` on a device whose phylib-
-side init is only partial. That matches normal unbind order for the
-late-failure path (SFP and ports released, then driver remove, then
-reset). Direct application here is unsafe without retargeting, because
-this file has no `out_reset` / `phy_sfp_release` and `phy_setup_ports()`
-does not release an SFP upstream on its own error path.
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `tap_ioctl()` is the sole modified function. |
+| 5.2 Callers | `tap_fops.unlocked_ioctl` points to `tap_ioctl`;
+`compat_ptr_ioctl` forwards compatible calls there. Both macvtap and
+ipvtap register character devices through `tap_create_cdev()` with those
+file operations. [File operations](</home/sasha/linux-
+cve/drivers/net/tap.c:1033>) · [Character-device
+registration](</home/sasha/linux-cve/drivers/net/tap.c:1241>) |
+| 5.3 Callees | The getter takes RTNL, calls `tap_get_tap_dev()`, copies
+the name and flags to userspace, drops the device reference, and
+unlocks. A missing device returns `ENOLINK`. The setter reads userspace
+flags, validates them, and updates `q->flags`. [Getter and
+setter](</home/sasha/linux-cve/drivers/net/tap.c:930>) |
+| 5.4 Reachability | A process holding an accessible TAP fd can call
+`ioctl()` through VFS. `TUNSETQUEUE` reaches `tap_ioctl_set_queue()` and
+then `tap_disable_queue()`. Detaching leaves the fd bound, so a
+subsequent `TUNGETIFF` reaches the affected getter. [VFS
+dispatch](</home/sasha/linux-cve/fs/ioctl.c:583>) · [Queue
+ioctl](</home/sasha/linux-cve/drivers/net/tap.c:839>) |
+| 5.5 Similar code | Local TUN already returns `IFF_DETACH_QUEUE` when
+`tfile->detached` is set. Local TUN also rejects `TUNSETIFF` on an
+already-bound fd, which explains why TAP needs its own setter handling.
+[TUN ioctl implementation](</home/sasha/linux-
+cve/drivers/net/tun.c:3249>) |
 
-## Phase 3: Git history
+### Phase 6 — Applicability to this checkout
 
-**Step 3.1.** Record: In this tree, `phy_probe()` still uses one `out:`
-label. The ability-read `goto out` is from `a1deab17b2e9` (Heiner
-Kallweit, 2019-04-03). The driver probe callback and its failure `goto
-out` are from `92ed2eb7f4b7` (Andrew Lunn, 2019-02-09).
-`phy_setup_ports()` failure was added by `589e934d2735` (2026-01-08) and
-also goes to `out:`. `drv->remove` is called only from `phy_remove()`
-(line 3848).
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned **v7.3.6**, HEAD
+`1a0388846138`. Its getter copies `q->flags` without consulting
+`q->enabled`. [Local getter](</home/sasha/linux-
+cve/drivers/net/tap.c:943>) |
+| 6.2 Backport difficulty | **Clean apply.** Local HEAD and the upstream
+parent both identify `drivers/net/tap.c` as blob
+`ff67d99deb39ec528c30400efff19c38797a44d3`. `git apply --check
+--verbose` succeeded without adjustments. |
+| 6.3 Equivalent fix | The local getter still has the omission. The
+path-limited stable history search found no alternative correction, and
+the candidate is not an ancestor of HEAD. |
 
-**Step 3.2.** Record: `efbdfdc29bdd` ("net: phy: Add support for asking
-the PHY its abilities", 2019-02-09) is an ancestor of HEAD. It is the
-point at which core init after a successful driver probe can fail. No
-later commit in this file closes the missing remove call.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Record: Recent local history of this file stops at
-`aa63217916e1` (2026-07-21). The applied upstream series, which is in
-the object store but not in HEAD, is:
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT** — shared virtual-network driver code
+used by macvtap and ipvtap. Both select `CONFIG_TAP`. [Driver
+configuration](</home/sasha/linux-cve/drivers/net/Kconfig:179>) |
+| 7.2 Activity | The recent 20-commit histories for networking drivers
+and the TUN/TAP files show active fixes, including queue handling and
+offloads. The specific getter omission is longstanding, as established
+by the historical source. |
 
-- `b6d201d97145` split `phy_probe()` error paths
-- `f558204abcb9` unregister SFP upstream before port cleanup
-- `52dd7eb1a33e` set `PHY_READY` after LED setup
-- `afd5aecd3c07` this commit
+### Phase 8 — Impact and risk
 
-`git merge-base --is-ancestor afd5aecd3c07 HEAD` is false. Their merge-
-base with HEAD is `1b78070aaef6` (Merge tag `net-7.3-rc1`), which is an
-ancestor. So the series was based on this tree and then not merged into
-7.3.y.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Applications querying a macvtap or ipvtap queue. The
+confirmed application report concerns macvtap; ipvtap exposure follows
+from its registration of the same handler. |
+| 8.2 Trigger | Query a detached queue while its fd remains bound to a
+live device. The wrong result is deterministic. The ioctl cases contain
+no capability check of their own, so an unprivileged process with an
+accessible fd can reach them, subject to ordinary access and security
+policy. Deployment frequency is unknown. |
+| 8.3 Severity | **MEDIUM** — incorrect queue state returned to
+userspace, with a documented application test failure and workaround.
+The evidence establishes an interoperability failure; it does not
+establish a kernel crash, corruption, or security impact. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
+makes a query reliable for existing callers. The attached result is
+preserved, detached flags can be written back, and queue transitions
+remain under `TUNSETQUEUE`. A focused test checked both states, all four
+TAP feature combinations, and every 16-bit setter input. |
 
-**Step 3.4.** Record: Xuanqiang Luo already has phylib fixes in this
-tree (`dp83640` clock lifetime and PTP registration failure, package
-locking helpers, August 2026). Andrew Lunn reviewed this patch. Jakub
-Kicinski committed it on 2026-08-30.
+### Phase 9 — Synthesis
 
-**Step 3.5.** Record: A literal apply needs `b6d201d97145` and
-`f558204abcb9`. After those, `phy_setup_ports()` unwinds its own SFP bus
-and ports, so jumping to `out_remove` and skipping `phy_sfp_release()`
-is correct. In this tree `phy_setup_ports()` only calls
-`phy_cleanup_ports()` on error, and `phy_probe()`'s `out:` label is what
-drops the SFP upstream. Copying the upstream gotos without that unwind
-would leak the SFP bus. The remove call itself uses only
-`phydev->drv->remove`, which already exists. A retarget that keeps
-today's cleanup and calls remove only after the driver probe callback
-succeeded does not need those commits.
+**9.1 Record:** Evidence for backporting includes the downstream
+failure, the observable error in this checkout, maintainer review,
+passing v2 CI, focused flag tests, and an exact source match. The
+considerations against are the author’s `net-next` parity framing, the
+available application workaround, and the small but visible change to
+setter input acceptance. Production incidence and a live-device test on
+patched v7.3.6 remain unverified.
 
-## Phase 4: Mailing list
+**9.2 Record:** The local stable rules include real bugs that bother
+users. The documented failure meets that standard. [Local stable
+rules](</home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9>)
 
-**Step 4.1.** Record: `b4 dig -c afd5aecd3c07` matched the series.
-Revisions: v2 (2026-08-13), v3 (2026-08-19), v5 (2026-08-23, the applied
-text). Cover letter: https://patch.msgid.link/20260823035600.188864-1-
-xuanqiang.luo@linux.dev. Patch: https://patch.msgid.link/20260823035600.
-188864-5-xuanqiang.luo@linux.dev. Andrew Lunn replied with Reviewed-by
-and no objection. v5 changelog records review requests on other patches
-in the series (label names, do not clear `phydev->drv` during probe
-failure, LED-trigger ordering). No NAK of this patch.
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — the authoritative state is
+read under RTNL. V2 passed build, boot, and fuzz CI. The focused test
+verified getter and setter semantics. |
+| Fixes a real user bug | **PASS** — Cloud Hypervisor documented the
+failed macvtap test and workaround. |
+| Important issue | **PASS** — medium-severity interoperability failure.
+An existing ioctl gives applications the wrong answer about a queue they
+manage. |
+| Small and contained | **PASS** — five added lines in one driver
+function. |
+| No new feature or API | **PASS** — uses an existing ioctl and the
+existing UAPI bit for detached state. |
+| Applies to the local tree | **PASS** — identical source blob and
+successful dry run. |
 
-**Step 4.2.** Record: Recipients included Andrew Lunn, Heiner Kallweit,
-Russell King, Maxime Chevallier, and the netdev maintainers. Maxime
-Chevallier reviewed the error-path split (patch 1 of the same series).
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
+documentation exception applies.
 
-**Step 4.3.** Record: No separate bugzilla or syzbot report. The bug is
-from code inspection. The `Fixes:` target is in this tree.
+**9.4 Record:** The demonstrated application failure and exact fit to
+v7.3.6 justify the small compatibility change.
 
-**Step 4.4.** Record: v5 is six patches. Jakub applied the first four
-only. Patches 5 and 6 are not parents of `afd5aecd3c07`. This commit
-does not depend on them. It was stacked on the label split and the SFP
-unwind.
+### Verification
 
-**Step 4.5.** Record: No stable-list discussion or explicit rejection
-turned up. The patch was submitted as `[PATCH net]`.
-
-## Phase 5: Code semantic analysis
-
-**Step 5.1.** Record: `phy_probe()` is modified. `phy_remove()` is
-unchanged and already calls `phydev->drv->remove()`.
-
-**Step 5.2.** Record: `phy_driver_register()` sets `mdiodrv.driver.probe
-= phy_probe`. The driver core calls it when a PHY is bound. That is
-every PHY enumeration, including boot and rebind.
-
-**Step 5.3.** Record: After a successful driver probe callback, failure
-points in this tree are `get_features` / `genphy_read_abilities` /
-`genphy_c45_pma_read_abilities` (MDIO errors), `phy_setup_ports()` (OF
-parse, SFP bus lookup, allocation), `genphy_c45_read_eee_adv()` (MMD
-read), and `of_phy_leds()`. The shared `out:` path drops the SFP
-upstream, destroys ports, unregisters LED triggers, and reasserts reset.
-It does not call the driver remove callback.
-
-**Step 5.4.** Record: Reachable from device probe, which is a normal
-boot path. The failing branch is an error path, not the success path. It
-is reachable whenever a later step fails after the driver probe callback
-returned 0. Unprivileged users do not generally bind PHY drivers; the
-trigger is hardware, DT, or MDIO failure during enumeration.
-
-**Step 5.5.** Record: Several in-tree drivers allocate in `probe` and
-free only in `remove`. Verified examples: `dp83640_remove()` unregisters
-a PTP clock, frees `priv`, and calls `phy_package_leave()`;
-`an8811hb_remove()` unregisters an extra MDIO device; `nxp_c45_remove()`
-unregisters a PTP clock and tears down MACsec; `tja1102_p0_remove()` is
-`cancel_work_sync()` of the port-1 registration work that
-`tja1102_p0_probe()` schedules; `vsc85xx_remove()` calls
-`vsc8584_ptp_deinit()`. `devm_*` resources are released by the driver
-core on probe failure, but these are not devm-managed. Missing
-`phy_package_leave()` also leaves `bus->shared[]` refcounted.
-
-## Phase 6: Local tree
-
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6` (VERSION 7,
-PATCHLEVEL 3, SUBLEVEL 6, tagged 2026-11-23; v7.3 itself is 2026-10-18).
-`phy_probe()` and the post-probe failure path exist. The bug is in this
-tree. The introducing behavior dates from 2019 and is still present.
-Latest commit to this file in HEAD is 2026-07-21, before the August
-series.
-
-**Step 6.2.** Record: Clean apply fails. The patch context is blob
-`891df46d0597f`, which has `out_reset`, `out_sfp_release`, and
-`phy_sfp_release`. HEAD's blob is `94b2e85e00a37`, which is the parent
-of the series' first commit and uses a single `out:` label. Backport
-difficulty: needs a small retarget, not a new subsystem. The retarget
-must keep today's SFP and port cleanup, and must not call remove when
-`phydev->drv->probe()` itself returned an error, because that path
-shares `out:` today.
-
-**Step 6.3.** Record: `git log --grep` for the subject on this file is
-empty. No other fix calls `drv->remove` from `phy_probe()`.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: `drivers/net/phy/` phylib. Criticality: IMPORTANT.
-It sits on the probe path of every attached Ethernet PHY.
-
-**Step 7.2.** Record: The file is actively maintained (port, SFP, and
-EEE changes through mid-2026) and the buggy control flow is old.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Driver-specific, but the hole is in phylib, so
-every PHY driver with a `remove` callback is affected. That includes
-common hardware (Marvell 10G, Microsemi VSC85xx, NXP TJA11xx / TJA1120,
-DP83640, Airoha AN8811HB).
-
-**Step 8.2.** Record: Trigger is probe failure after the driver probe
-callback succeeded: MDIO or MMD read failure, port or SFP setup failure,
-or a bad LED node. Not the steady-state data path. Not an unprivileged
-syscall trigger. It runs on every failed enumeration of those devices.
-For `tja1102`, the missed `cancel_work_sync()` leaves a scheduled work
-item running after phylib has reasserted reset.
-
-**Step 8.3.** Record: Failure mode is a resource leak of non-devm
-objects: PTP clocks, an extra registered MDIO device, PHY-package shared
-state and its refcount, and an uncancelled work item. Severity: HIGH for
-those drivers. It is not a universal oops. devm allocations are already
-freed by the driver core and are not the bug.
-
-**Step 8.4.** Record: Benefit is high for every system whose PHY driver
-has a real remove callback and whose probe can fail after that callback.
-Risk of the upstream 6-line change, once retargeted so remove runs only
-after a successful driver probe and only after the existing SFP, port,
-and LED-trigger cleanup, is low. Calling remove and then letting devres
-run is the same order as a normal unbind. A mistaken backport that also
-calls remove when the driver probe callback failed would NULL-deref
-drivers such as `dp83640_remove()`.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: the leak is real and still in 7.3.6; it drops PTP
-clocks, MDIO devices, package references, and a scheduled work item; the
-fix is a handful of lines; Andrew Lunn reviewed it; Jakub Kicinski
-applied it; the driver probe callback and `->remove` have existed here
-since 2019. Against: the patch does not apply cleanly; the two gotos
-assume `phy_setup_ports()` already unwound the SFP upstream, which only
-becomes true after `f558204abcb9`, and that commit is not in this tree.
-Unresolved: no user or syzbot report was found; how often ability reads
-fail in the field was not measured.
-
-**Step 9.2.** Stable rules:
-
-1. Obviously correct and tested? PASS on the upstream control flow,
-   which Andrew Lunn reviewed. The local retarget is the same idea and
-   is checkable by reading `phy_probe()`.
-2. Fixes a real bug that affects users? PASS. Non-devm resources taken
-   in PHY `probe` are not released if later core init fails.
-3. Important? PASS. Leaked PTP clocks, a registered MDIO device, package
-   refcounts, and an uncancelled work item are more than a one-time
-   `kzalloc` leak. Severity HIGH, not a universal panic.
-4. Small and contained? PASS. Upstream is +6/−2 in one function. The
-   local equivalent is the same size.
-5. No new features or APIs? PASS.
-6. Can apply to the local tree? FAIL as a clean apply. A backport
-   applies: keep the existing `out:` cleanup, and call
-   `phydev->drv->remove()` only on the paths taken after `drv->probe()`
-   returned 0, before reset is reasserted. Do not import the upstream
-   "skip SFP release" gotos without `f558204abcb9`.
-
-**Step 9.3.** Record: Not a device ID, quirk, DT update, build fix, or
-documentation fix.
-
-**Step 9.4.** The bug is in this tree and the repair belongs in 7.3.y.
-Bring the remove call across. Do not apply the upstream diff blindly.
-
-## Verification
-
-- [Phase 1] Commit message tags recorded from the supplied message.
-  Mailing-list copy of the same patch-id includes `Fixes: efbdfdc29bdd`;
-  the committed message does not.
-- [Phase 2] Upstream diff is +6/−2 in `phy_probe()`: two `goto
-  out_reset` become `goto out_remove`, plus a label that calls
-  `phydev->drv->remove()`. Confirmed against `git show afd5aecd3c07`.
-- [Phase 2] Final `phy_probe()` at `afd5aecd3c07` sends driver-probe
-  failure to `out_reset` and ability / `phy_setup_ports()` failure to
-  `out_remove`. `phy_setup_ports()` at that commit releases the SFP bus
-  on `err_sfp` before `phy_cleanup_ports()`.
-- [Phase 3] `git blame` on the local error path: driver probe `goto out`
-  from `92ed2eb7f4b7` (2019), ability failure from `a1deab17b2e9`
-  (2019), `phy_setup_ports()` failure from `589e934d2735` (2026-01-08).
-- [Phase 3] `git merge-base --is-ancestor efbdfdc29bdd HEAD` succeeded.
-  `git merge-base --is-ancestor afd5aecd3c07 HEAD` failed. Merge-base of
-  that commit and HEAD is `1b78070aaef6`.
-- [Phase 3] `git log --grep='call driver remove when core initialization
-  fails' -- drivers/net/phy/phy_device.c` on HEAD returned nothing. `git
-  log -S out_reset -- drivers/net/phy/phy_device.c` returned nothing.
-- [Phase 3] Local `phy_probe()` `out:` does `sfp_bus_del_upstream`,
-  `phy_cleanup_ports`, `phy_led_triggers_unregister`,
-  `phy_device_reset`. `drv->remove` appears only in `phy_remove()`.
-- [Phase 4] `b4 dig -c afd5aecd3c07` found the series. `b4 dig -a` lists
-  v2, v3, and v5. `b4 dig -w` shows Andrew Lunn, Heiner Kallweit,
-  Russell King, Maxime Chevallier, and netdev maintainers. Andrew Lunn's
-  Reviewed-by is on the openwall copy of v3/v5.
-- [Phase 5] `dp83640_probe` / `dp83640_remove`, `an8811hb_probe` /
-  `an8811hb_remove`, `nxp_c45_remove`, `tja1102_p0_probe` /
-  `tja1102_p0_remove`, and `vsc85xx_remove` read in this tree.
-  `phy_package_join` / `phy_package_leave` read in `phy_package.c`.
-- [Phase 5] `genphy_read_abilities()` returns the negative `phy_read()`
-  result. `genphy_c45_read_eee_adv()` returns a negative MMD read.
-  `phy_sfp_probe()` returns `PTR_ERR` from `sfp_bus_find_fwnode()`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is VERSION 7,
-  PATCHLEVEL 3, SUBLEVEL 6. HEAD blob of `phy_device.c` is
-  `94b2e85e00a37`, which is the index line of series patch 1. Patch base
-  blob `891df46d0597f` exists as an object and is not in HEAD history.
-- [Phase 8] `phy_led_triggers_unregister()` frees `phy_led_triggers` and
-  does not clear `phy_num_led_triggers`. That NULL-deref on a later
-  failed probe is the separate bug fixed by `b6d201d97145`, which is
-  also not in this tree. It is not introduced by calling driver remove.
-- UNVERIFIED: No field report or syzbot reproduction was found, so how
-  often the error path hits in production was not measured. No stable-
-  list thread was found.
-
-This should be backported to 7.3.6 as a retargeted `phy_probe()` error-
-path change: after the PHY driver probe callback has succeeded, run the
-existing SFP, port, and LED-trigger cleanup, call
-`phydev->drv->remove()` if it is set, then reassert reset. Leave the
-driver-probe failure path alone so remove is not called on a callback
-that already failed.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the upstream object with a path-limited subject search.
+Read its complete message, author, and trailers with `git log` and `git
+show`. Confirmed the checkout with `git describe HEAD`, `git rev-parse
+HEAD`, and the Makefile version fields. |
+| 2 | Inspected the diff and `--numstat`, then read the surrounding
+ioctl cases, flag validation, and queue transitions. Confirmed +5/−0 and
+the two behavior changes. |
+| 3 | Blamed the getter, setter, and detach lines. Read the historical
+macvtap source at `815f236d6227` and the TUN diff at `3d407a80b62f`.
+Release ancestry placed macvtap detach support after v3.10 and in
+v3.11-rc1. Checked path-limited file, author, and function histories and
+the local maintainer entries. |
+| 4 | Ran `b4 dig` in patch-ID, revision, recipient, and mbox modes.
+Read both review threads, the downstream PR discussion, and v2 CI
+results. Direct web retrieval failed for several archive URLs, and one
+`b4` lookup returned HTTP 503. The mbox, `lei`, and direct CI and GitHub
+responses supplied the evidence. An initial compound stable query
+failed; simpler subject and body searches completed with zero matches. |
+| 5 | Semcode was unavailable. Source searches traced VFS dispatch,
+native and compat file operations, both driver registrations, queue
+state changes, and TUN’s corresponding ioctl. |
+| 6 | Compared blob IDs, checked ancestry, searched local path history,
+ran `git apply --check --verbose`, and confirmed `drivers/net/tap.c`
+matched HEAD after the check. |
+| 7 | Read the common `drivers/net/Kconfig` and `MAINTAINERS` entries
+and inspected the last 20 relevant commits. An initial lookup also named
+a nonexistent per-driver Kconfig; the common Kconfig contains both
+selections. |
+| 8 | Compiled the actual before-and-after ioctl case bodies in a
+userspace harness with kernel service calls stubbed. All eight queue-
+state/feature combinations passed the getter and write-back checks.
+Across all 65,536 input words per combination, the revised setter
+matched the old setter with only the detach bit masked. This verifies
+flag logic. A live-device run on patched v7.3.6 and the number of
+affected deployments remain unverified. |
+| 9 | Compared the verified failure, diff, test results, and dry run
+against the checked-out stable rules and the six requested criteria. |
 
 **YES**
 
- drivers/net/phy/phy_device.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/net/tap.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
-index 720d13162f433..fd746f5a2fa9d 100644
---- a/drivers/net/phy/phy_device.c
-+++ b/drivers/net/phy/phy_device.c
-@@ -3777,7 +3777,7 @@ static int phy_probe(struct device *dev)
- 		err = genphy_read_abilities(phydev);
+diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+index f22c45a76b80a..bd5c061082f61 100644
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -938,6 +938,9 @@ static long tap_ioctl(struct file *file, unsigned int cmd,
+ 		if (get_user(u, &ifr->ifr_flags))
+ 			return -EFAULT;
  
- 	if (err)
--		goto out_reset;
-+		goto out_remove;
- 
- 	if (!linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
- 			       phydev->supported))
-@@ -3794,7 +3794,7 @@ static int phy_probe(struct device *dev)
- 
- 	err = phy_setup_ports(phydev);
- 	if (err)
--		goto out_reset;
-+		goto out_remove;
- 
- 	phy_advertise_supported(phydev);
- 
-@@ -3869,6 +3869,10 @@ static int phy_probe(struct device *dev)
- 	phy_sfp_release(phydev);
- 	phy_cleanup_ports(phydev);
- 
-+out_remove:
-+	if (phydev->drv->remove)
-+		phydev->drv->remove(phydev);
++		/* TUNGETIFF may report IFF_DETACH_QUEUE, ignore it here */
++		u &= ~IFF_DETACH_QUEUE;
 +
- out_reset:
- 	/* Re-assert the reset signal on error */
- 	phy_device_reset(phydev, 1);
+ 		ret = 0;
+ 		if ((u & ~TAP_IFFEATURES) != (IFF_NO_PI | IFF_TAP))
+ 			ret = -EINVAL;
+@@ -956,6 +959,8 @@ static long tap_ioctl(struct file *file, unsigned int cmd,
+ 
+ 		ret = 0;
+ 		u = q->flags;
++		if (!q->enabled)
++			u |= IFF_DETACH_QUEUE;
+ 		if (copy_to_user(&ifr->ifr_name, tap->dev->name, IFNAMSIZ) ||
+ 		    put_user(u, &ifr->ifr_flags))
+ 			ret = -EFAULT;
 -- 
 2.53.0
 
