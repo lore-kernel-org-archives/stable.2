@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873820;
-	b=Yil2yMxbLaA/WOL+PayHGvDDZOT7wkJT818tpIcQN6sHHKOQMFO4QFlwRJV9ebzCGaGo
-	 N4p2H5cPMsL3c9Q5mqImKIwJMNTRE/3EY+OtKH258ADQKx/xVsPGGuWRK2mu/13cKEJvI
-	 1H49daywOkrDnhIELo/bE90zyz4ZszeQtiqlaqvNQsaSmBMVGkbGUhI5dQzYh8OSiwfCf
-	 YssAmBOFToIe7enV4fQcKovl3Lk/vYKzI+KdfZHaIwrGTUIs+yyRPhEYu6+mc6z9+jwJ8
-	 8bGun9J0aIILY+s19vQ25jr4u1+YCSBjXreBHDuWfGQffkK9mTSgkWa10WaqbD2HxOw==
+	t=1797873824;
+	b=CRo1r4JoMwgVp3bBrLz7KDW5dKK1FdNQ8COZUB4T7/1KmzK4ff7GYDue0rxhqZEHkbcp
+	 lPA/vbaG8m4XhTOWrYzvsdXwXssIg4GTRSqq1+RZMTOsv/kckG8sCcZ3/CSEChusjbNVm
+	 8FFcSAC6vdyjIpdK5bPKwB4nRO7ZwbE02kSlxS2ntdq/KqRB82GE2kmezHhogDr8DBM8C
+	 hphqn2Wdk74b7CjJ6JQyqgUfNiPcNeo1H3h+SvSBydByTHfszyL2tVat7znUmkdkyQlHs
+	 X8NhBV4tiDafdB/y/N1c7xXDzcfvaMrRYXT6cDYWgy9/7abdhyMO+Nj2/AePqh55oKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873824;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=sLTD46RaQKIsGAeLKTpcQDQ75+IcrWwDvNC0Xaqv9XE=;
-	b=GNGjDoVdUCoHYRQdedyn0Ys8YptWq0ttzumkIdrka4+/LtrrvRuLFnhrxf6iWhMV6fgP
-	 s4kieuNtgJ0zQTONCPj+8VQMtcYwp3jDNPiQrV06qYi+WbFXpn0Zt2h/hdzN1eUHg7NvL
-	 SpSX0SU4/9F2EeziYRp4J9dUfBXaH2Yh8zBNo//YUmPyrJcRiX3CH+WXn6Mq6KfycYNxr
-	 e8x8VthmEV2UKLtGBXDGDO/FWFOjA77Dp6il2xuGV4/8t5iVUIz2jTTa3MwzAttgkl8s9
-	 IQuUANQtIb8iDls6UfYwC1jcGAS9CEYS/PyYgRSayA6/JMPtm8nuV3EQdx6GK+QtUPQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=kVaIpCAK2KJrUasMgOs686OjHU4OVpuIAtV/Q23gqj0=;
+	b=fQjxIy91O31nYcpucigHB/zmg8Y8h4CMP03f1eH7R4Njir9fUdWQ87EdUiCv7prwF5M0
+	 KfvBxSzLBPzfdC+xM1UTwnONMmBgRGqyFsmfs9+xh+CGki909/P8JwiRL9a/XSl8nfn0u
+	 LVTVWkjUSgv/fw6oOUoZ8RONAXchFTZqCjRICFaOrrL4x2O6wEEtes4IDnEmqIlNTawyM
+	 lA/4IipOxEIoYmTjsi6amDaBhSdfD9f8OsUY3ImnX8DWspSMfUaju0B3uQlKwdFikiBa1
+	 L//ahVOiuiIR2lQyfpaplhI/oFg4BjsUtUT0pfmvcxtMsPXh2JDTdb4Ic1mCHJZeCOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPDUNofc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pc5LobNJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C002C60BBC39;
-	Mon, 21 Dec 2026 17:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6606084269;
+	Mon, 21 Dec 2026 17:23:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPDUNofc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 520D41F00AE9;
-	Mon, 21 Dec 2026 17:23:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pc5LobNJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C1941F000D9;
+	Mon, 21 Dec 2026 17:23:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873820;
-	bh=sLTD46RaQKIsGAeLKTpcQDQ75+IcrWwDvNC0Xaqv9XE=;
+	s=k20260515; t=1797873824;
+	bh=kVaIpCAK2KJrUasMgOs686OjHU4OVpuIAtV/Q23gqj0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IPDUNofcBp+ZzKUwoCR/3iLAAUN1iCK0X7ZmhvmAtjSebBM1z57eAAN4AB0SZQB6i
-	 aruJ+HquKztfeTIND1+p5lUNIZ6nLC2tGW2+xlV0qxFs5UsAO0QOZuNykDUymX7rvu
-	 NQoog/poiTj7zWpW01/GbCIhVcPGOr2LdAymOS8TKZbmVBJifCD17euMKH3Fp4nltO
-	 KXt7IxZa7CGMLuOHkS6XLhOU/Q3+vD3uKlJ2BI1AELZywA2C9DjQmSJhoE/qBBe7Am
-	 tLetycveIQ0STFWc0EQ7UBqfvAzj1ycKNgDK489VtAAbddMHwOteNEU/Jm2pZvCXfh
-	 g8eca17h7PXnw==
+	b=Pc5LobNJreJJAbA89CpJDXa3jakoUBD+qTRjc8cyjJLWCbSetWi99+k3Nu9m11if/
+	 9RYjayP2EgC4/m4TZ4kIGFDTEGWcYn2vsV8ITAOy0PU5jMd8g3wRpVpKvDfvHgYFip
+	 Pp9bFbciy9IazxQbJyUxpHmcDD1b2DoqS9w0NKOU+BsZCu8L1px9FWsDDoO7PO/Ya9
+	 4iPnebnZVu+oIqywE2m18cXQ9IgERykmlHjAvYi7kzXUlmLtpzk23cml/TAXYKMs0+
+	 wYxWjWanv8xHU01LN+VDyudPxpXZ5RoQyqSfh/Dz87FgA8DxjG4X1FVOtUcHnlNzq4
+	 5nyYl0vYUn5OQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thorsten Blum <thorsten.blum@linux.dev>,
-	Mikulas Patocka <mpatocka@redhat.com>,
+Cc: Bruno BOI <bruno.boi@bobtopus.eu>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	agk@redhat.com,
-	snitzer@kernel.org,
-	dm-devel@redhat.com,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dm-crypt: Reject malformed raw keys in crypt_set_key()
-Date: Mon, 21 Dec 2026 11:54:14 -0500
-Message-ID: <20261221171316.1184659-339-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] platform/x86/amd/pmc: Add Thinkpad L14 Gen3 (21C5) to quirk_s2idle_bug
+Date: Mon, 21 Dec 2026 11:54:16 -0500
+Message-ID: <20261221171316.1184659-341-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,322 +67,285 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thorsten Blum <thorsten.blum@linux.dev>
+From: Bruno BOI <bruno.boi@bobtopus.eu>
 
-[ Upstream commit ba56ca86f925f639d2d1d529dda2bf534fd8b853 ]
+[ Upstream commit 91fd0e5a4efbcbbe37f0831a5ad32d6b029dfeb4 ]
 
-dm-crypt calculates the raw key size by dividing the hex string length
-by two. If the string has an odd number of characters, the key size is
-rounded down and hex2bin() only decodes complete byte pairs.
+The Thinkpad L14 Gen3 with DMI product name 21C5 is affected by the same
+s2idle resume stall as the already listed 21C6 variant: resuming from
+s2idle blocks for several seconds before the kernel resumes.
 
-For example, a 33-character raw key string is malformed, but dm-crypt
-treats it as a 16-byte key and ignores the last character.
+DMI_MATCH() performs substring matching, so a "21C5" entry also covers
+SKUs such as 21C5S05800. Add the 21C5 model to the existing
+quirk_s2idle_bug table.
 
-Reject raw key strings whose length does not match the expected number
-of hex characters. This restores the trailing character check that was
-lost when the open-coded decoder was replaced with hex2bin().
-
-Signed-off-by: Thorsten Blum <thorsten.blum@linux.dev>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222070
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=221273
+Signed-off-by: Bruno BOI <bruno.boi@bobtopus.eu>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Link: https://patch.msgid.link/20260928160607.679319-1-bruno.boi@bobtopus.eu
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ba56ca86f925` to the checked-out v7.3.6 tree.** This tree
-can accept a 33-character raw encryption key as the same 16-byte key
-encoded by its first 32 characters. The final character is silently
-discarded. The candidate restores the lost validation with three added
-lines, applies cleanly, and passed isolated parser tests against the
-local source. The compatibility cost is specific: an existing malformed
-configuration will fail the next time its key is loaded. [Local key
-parser](/home/sasha/linux-cve/drivers/md/dm-crypt.c:2595) · [Hex
-decoder](/home/sasha/linux-cve/lib/hexdump.c:64)
+# Backport review: platform/x86/amd/pmc, add ThinkPad L14 Gen3 (21C5) to
+`quirk_s2idle_bug`
 
-### Phase 1 — Commit message
+This is a one-entry DMI quirk addition. It fixes a 7–10 second resume
+stall from s2idle on a common business laptop, and it applies cleanly to
+this tree (v7.3.6). The recommendation is to backport it.
 
-- **1.1 Record:** Subsystem `dm-crypt`. Action `Reject`. The stated
-  intent is to reject a malformed raw key in `crypt_set_key()`.
-- **1.2 Record:** The committed message has exactly two trailers,
-  `Signed-off-by: Thorsten Blum <thorsten.blum@linux.dev>` and `Signed-
-  off-by: Mikulas Patocka <mpatocka@redhat.com>`. The original mailing-
-  list submission also identified the introducing commit, as recorded in
-  Phase 4.
-- **1.3 Record:** The author describes a user-visible success where key
-  setup should fail. Integer division rounds the character count down,
-  and `hex2bin()` consumes only the requested byte pairs. The message
-  gives the 33-character example and identifies the decoder replacement
-  as the cause. It gives no affected version, crash trace, or field
-  incident.
-- **1.4 Record:** This is an explicit correctness fix. The former
-  decoder rejected trailing input, and the candidate restores that
-  behavior. [Original submission](https://lore.kernel.org/dm-
-  devel/20260813081335.40282-3-thorsten.blum@linux.dev/)
+## Phase 1: Commit message
 
-### Phase 2 — Diff
+**Step 1.1. Subject**
+- Subsystem: `platform/x86/amd/pmc`
+- Verb: "Add". This is a hardware quirk, not a feature.
+- Intent: apply the existing s2idle firmware-bug workaround to the 21C5
+  variant of the ThinkPad L14 Gen3 AMD.
 
-- **2.1 Record:** One file, `drivers/md/dm-crypt.c`, one function,
-  `crypt_set_key()`, one hunk, **+3/−0**.
-- **2.2 Record:** Previously, a nonempty raw key went directly to
-  `hex2bin()`. The new guard requires exactly two characters per
-  expected byte. A mismatch takes the existing `-EINVAL` exit before
-  decoding or installing the key. The common exit still wipes the input
-  string.
-- **2.3 Record:** The bug is incomplete input validation. Both local
-  `get_key_size()` implementations round a raw string’s length down to
-  bytes. `hex2bin()` validates the characters it consumes and stops when
-  its byte count reaches zero. An unpaired final character therefore
-  escapes validation. [Size calculation](/home/sasha/linux-
-  cve/drivers/md/dm-crypt.c:2558) · [Decoder loop](/home/sasha/linux-
-  cve/lib/hexdump.c:64)
-- **2.4 Record:** The placement preserves the `-` no-key marker and the
-  earlier `:` keyring dispatch. It adds no allocation, lock, or cipher
-  change. On a malformed raw key update, the existing code has already
-  cleared `DM_CRYPT_KEY_VALID`. The failed update therefore requires a
-  valid key before the target can resume. [Key
-  handling](/home/sasha/linux-cve/drivers/md/dm-crypt.c:2595) · [Resume
-  check](/home/sasha/linux-cve/drivers/md/dm-crypt.c:3610)
+**Step 1.2. Tags**
+- `Closes:` bugzilla 222070
+- `Link:` bugzilla 221273 (the earlier 21C6 report)
+- `Signed-off-by:` Bruno BOI (author) and Ilpo Järvinen (pdx86
+  maintainer)
+- `Reviewed-by:` Mario Limonciello (AMD, amd_pmc maintainer), Mark
+  Pearson (Lenovo) and Ilpo Järvinen
+- `Link:` patch.msgid
+- There is no `Reported-by:` or `Tested-by:` tag, but the author is the
+  reporter and tested it on the hardware (Phase 4).
 
-### Phase 3 — Git history
+**Step 1.3. Body**
+- Symptom: resume from s2idle blocks for several seconds before the
+  kernel resumes.
+- Root cause: the same platform firmware bug as the 21C6 variant, which
+  is already quirked.
+- The body notes that `DMI_MATCH` is a substring match, so "21C5" also
+  covers SKUs such as 21C5S05800.
 
-- **3.1 Record:** Blame identifies `e944e03e336f`, *dm crypt: replace
-  custom implementation of hex2bin()*. Its diff removes the explicit
-  end-of-string check. Ancestry places the regression after v4.11 and in
-  v4.12-rc1, making **v4.12** the first final release containing it. The
-  introducing commit is an ancestor of local `HEAD`.
-- **3.2 Record:** The committed candidate has no `Fixes:` trailer. I
-  inspected the blame-identified commit directly and cross-checked it
-  against the original submission’s `Fixes: e944e03e336f`. Both identify
-  the same change.
-- **3.3 Record:** Recent local file history includes the LMK/AEAD
-  validation fix `3195e0daf590` and the pending-I/O race fix
-  `148845aa1921`. Neither changes raw-key length validation. The nearby
-  upstream wipe change `624c30d967ac` accounts for the different length
-  type and wipe operation in the supplied context.
-- **3.4 Record:** Thorsten Blum also authored that wipe change and an
-  earlier `md/raid0` change. The local `MAINTAINERS` entry lists
-  signatory Mikulas Patocka among the device-mapper maintainers. Blum is
-  the patch author. [Device-mapper maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:7506)
-- **3.5 Record:** The guard has no missing prerequisite. The local
-  parser already has the length, key size, error return, and cleanup
-  label. The upstream wipe change is unnecessary for this backport.
+**Step 1.4. Hidden fix?** No. It is openly a hardware workaround for a
+user-visible bug.
 
-### Phase 4 — Mailing-list research
+## Phase 2: Diff
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID and found one
-  revision, v1, posted August 13, 2026. Andy Shevchenko, author of the
-  decoder replacement, asked why the old terminator check was not
-  restored directly and raised a historical newline-parsing detail. Blum
-  explained that checking length first rejects the input before
-  `hex2bin()` writes key bytes. The three-message thread contains no
-  NAK, formal review trailer, or stable nomination. [Original
-  patch](https://lore.kernel.org/dm-
-  devel/20260813081335.40282-3-thorsten.blum@linux.dev/) · [Review and
-  author’s reply](https://lore.kernel.org/dm-
-  devel/an44CG_PDBM4KCCv@linux.dev/)
-- **4.2 Record:** `b4 dig -w` identified all four listed DM maintainers
-  as recipients: Alasdair Kergon, Mike Snitzer, Mikulas Patocka, and
-  Benjamin Marzinski. Andy Shevchenko, `dm-devel`, and `linux-kernel`
-  were also included. Shevchenko supplied the technical feedback.
-- **4.3 Record:** The original post supplies the concrete 33-character
-  example. A lore search for that symptom returned the submission and
-  its two replies. The number of affected installations is unverified.
-- **4.4 Record:** `b4 dig -a` identified a standalone patch. An author-
-  and-subsystem search found the key-wiping patch posted separately two
-  days later.
-- **4.5 Record:** Exact-subject and introducing-SHA searches of the
-  stable list returned no results. Broader terms returned release
-  traffic. I found no stable-specific technical objection or request in
-  those searches.
+**Step 2.1. Scope**
+- One file, `pmc-quirks.c`, +9/−0.
+- The only change is one new entry in the `fwbug_list[]` data table. No
+  code changes.
 
-### Phase 5 — Code semantics
+**Step 2.2. Behavior**
+- Before: on a 21C5 machine, `dmi_first_match(fwbug_list)` finds nothing
+  and `dev->quirks` stays NULL.
+- After: it matches and `dev->quirks = &quirk_s2idle_bug`.
+- `amd_pmc_process_restore_quirks()` then calls
+  `amd_pmc_skip_nvme_smi_handler()`, which clears BIT(0) of `FCH_PM_BASE
+  + FCH_PM_SCRATCH` so the buggy SMI handler is skipped.
 
-- **5.1 Record:** `crypt_set_key()` is the only modified function.
-- **5.2 Record:** It has two direct callers. `crypt_ctr_cipher()` sets
-  the key during table construction. `crypt_message()` sets a
-  replacement key on a suspended target. The latter checks the rounded
-  byte count, so it also admits an extra character before the fix.
-  [Constructor caller](/home/sasha/linux-cve/drivers/md/dm-crypt.c:3046)
-  · [Message caller](/home/sasha/linux-cve/drivers/md/dm-crypt.c:3647)
-- **5.3 Record:** Raw input passes through `hex2bin()` and then
-  `crypt_setkey()`, which calls the skcipher or AEAD key setter. The
-  valid-key flag is set on success. This explains the practical failure:
-  if the cipher accepts the decoded prefix length, key setup can
-  succeed. [Cipher key installation](/home/sasha/linux-
-  cve/drivers/md/dm-crypt.c:2387)
-- **5.4 Record:** Table load reaches `crypt_ctr()` through
-  `populate_table()` and `dm_table_add_target()`. A target-message ioctl
-  dispatches to `crypt_message()`. The userspace control ioctl requires
-  `CAP_SYS_ADMIN`. Early-boot DM configuration can also construct a
-  `crypt` target. The affected operations are key setup and replacement,
-  outside ordinary block I/O. [Ioctl dispatch](/home/sasha/linux-
-  cve/drivers/md/dm-ioctl.c:1997) · [Capability
-  check](/home/sasha/linux-cve/drivers/md/dm-ioctl.c:2179) · [Target
-  constructor dispatch](/home/sasha/linux-cve/drivers/md/dm-table.c:749)
-  · [Early-boot target list](/home/sasha/linux-cve/drivers/md/dm-
-  init.c:44)
-- **5.5 Record:** Nearby targets support the same validation principle.
-  `dm-integrity` rejects an odd key-string length before decoding. `dm-
-  verity` checks exact lengths for its salt and root digest. [Integrity
-  key parser](/home/sasha/linux-cve/drivers/md/dm-integrity.c:4474) ·
-  [Verity digest parser](/home/sasha/linux-cve/drivers/md/dm-verity-
-  target.c:1536)
+**Step 2.3. Category:** (h) hardware workaround, a DMI quirk table
+entry.
 
-### Phase 6 — Local applicability
+**Step 2.4. Quality**
+- The entry copies the existing 21C6 entry with only the product string
+  changed, so it is obviously correct.
+- Regression risk is limited to machines whose DMI product name contains
+  "21C5" and whose board vendor is LENOVO.
+- No earlier table entry overlaps "21C5", so first-match ordering does
+  not change for any other machine.
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The Makefile agrees. The checked-out parser still
-  calls `hex2bin()` with the rounded byte count and has no exact-length
-  guard. [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Local
-  decode call](/home/sasha/linux-cve/drivers/md/dm-crypt.c:2618)
-- **6.2 Record:** **Clean apply.** `git apply --check --verbose`
-  accepted the upstream commit diff. I also applied it to a temporary
-  copy of the file from `HEAD`. The local `int key_string_len` and
-  `memset()` cleanup require no adjustment to the hunk.
-- **6.3 Record:** No equivalent fix is present. A history search found
-  `31998ef19385`, which validates trailing characters in numeric fields
-  such as sector offsets. Inspection confirmed it does not validate raw
-  key strings. The later `6fc51504388c` adds a cast to one size
-  calculation and retains the rounding.
+## Phase 3: Git history
 
-### Phase 7 — Subsystem
+**Step 3.1. Blame:** the neighboring 21C6 entry came from
+`1a9452c428a6b` ("Add Thinkpad L14 Gen3 to quirk_s2idle_bug", Mario
+Limonciello). It first appears in `platform-drivers-x86-v7.0-4` and is
+an ancestor of HEAD.
 
-- **7.1 Record:** **IMPORTANT** — device-mapper encrypted block storage.
-  Exposure is specific to the `crypt` target, built under
-  `CONFIG_DM_CRYPT`. [Kconfig](/home/sasha/linux-
-  cve/drivers/md/Kconfig:294) · [Build rule](/home/sasha/linux-
-  cve/drivers/md/Makefile:57)
-- **7.2 Record:** The subsystem is actively maintained. The latest 20
-  local DM file-history entries include November 2026 fixes in snapshot,
-  bufio, writecache, integrity, and dm-crypt. The decoder regression
-  itself dates to 2017.
+**Step 3.2. Fixes: tag:** none. The quirk mechanism itself
+(`s2idle_bug_mmio`, `amd_pmc_skip_nvme_smi_handler`) has been in the
+tree for a long time.
 
-### Phase 8 — Impact and risk
+**Step 3.3. File history:** a steady stream of standalone quirk
+additions (e25fb2258bddb, 9b9e60dd31da0, f945afe01c676 and others). This
+patch is standalone, not part of a series.
 
-- **8.1 Record:** Affected users are administrators or boot
-  configurations supplying raw hexadecimal keys to dm-crypt. The driver
-  documents raw hexadecimal and kernel-keyring forms separately. [Key
-  format and configuration example](/home/sasha/linux-
-  cve/Documentation/admin-guide/device-mapper/dm-crypt.rst:51)
-- **8.2 Record:** The trigger is deterministic: an odd-length raw string
-  has a valid hexadecimal prefix whose decoded length the configured
-  cipher accepts. Both table construction and suspended key replacement
-  can reach it. The ioctl capability check rules out direct invocation
-  by an unprivileged user. Field frequency is unknown.
-- **8.3 Record:** **MEDIUM severity.** The verified failure is silent
-  acceptance of malformed encryption configuration. Two input strings
-  differing only in the discarded final character install identical key
-  bytes. The evidence establishes neither a crash nor a confidentiality
-  breach.
-- **8.4 Record:** **Moderate benefit, low regression risk.** Stable
-  users gain an immediate error when they supply an incomplete key byte.
-  An existing malformed table can fail on reload or at boot. If its
-  final character was the discarded one, removing that character
-  preserves the exact bytes previously used. Correctly encoded keys
-  follow the existing path.
+**Step 3.4. Author:** Bruno BOI is an outside contributor and the
+affected user. The patch went through the amd_pmc maintainer (Mario) and
+the pdx86 maintainer (Ilpo).
 
-### Phase 9 — Stable decision
+**Step 3.5. Dependencies:** it only needs `quirk_s2idle_bug` and the
+21C6 entry as context. Both are present.
 
-- **9.1 Record:** Evidence for backporting is the confirmed local
-  regression, silent key truncation on two administrative paths, clean
-  application, and focused tests. The substantive downside is
-  compatibility with malformed configurations. Field prevalence and
-  full-kernel runtime behavior were not independently measured.
-- **9.2 Record:** The six requested criteria assess as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:6)
+## Phase 4: Mailing list
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The guard enforces two hex
-  characters per byte. Isolated tests passed with `CONFIG_KEYS` enabled
-  and disabled. |
-  | Fixes a real user-visible bug | PASS | A malformed raw key can
-  otherwise be accepted when the cipher accepts its decoded prefix. |
-  | Important issue | PASS | Silently discarding part of supplied
-  encryption key material is a substantive configuration error. |
-  | Small and contained | PASS | Three added lines in one function,
-  including the blank line. |
-  | No new feature or API | PASS | Restores the former input constraint
-  through the existing `-EINVAL` path. |
-  | Applies to this tree | PASS | The unmodified upstream diff passed
-  the apply check against v7.3.6. |
+**Step 4.1. Thread** (`b4 mbox
+20260928160607.679319-1-bruno.boi@bobtopus.eu`, 7 messages)
+- v2 is identical to v1. It was only resent with the correct sender
+  address.
+- Mario suggested widening the existing entry to "21C".
+- Mark Pearson (Lenovo) objected: "21C" covers T14s/X13/T14/T16/P16s/K14
+  Gen3 AMD platforms. He said "Adding 21C5 and 21C6 should cover all L14
+  G3 AMD models."
+- Mario and Mark then each gave `Reviewed-by:`.
+- Ilpo applied it to review-ilpo-next as commit 0a88f9fb4c33.
+- No NAKs, and no explicit stable nomination.
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  runtime correctness fix.
-- **9.4 Record:** Recommend the standalone commit for the checked-out
-  tree. The verified benefit outweighs the bounded compatibility cost.
+**Step 4.2. Reviewers:** the amd_pmc maintainer, the Lenovo platform
+engineer and the pdx86 maintainer all reviewed it.
 
-### Verification
+**Step 4.3. Bug report:** bugzilla 222070 (REST API) is titled "resume
+from s2idle stalls 7-10 s… ThinkPad L14 Gen3 AMD (type 21C5)".
+- Hardware: Ryzen 5 PRO 5675U, BIOS R1YET62W.
+- Stock kernel: about 10.9 s from lid open to password prompt, and
+  keystrokes during the black screen are lost.
+- With only this entry added: the kernel resumes in 80–90 ms.
+- The author reported the same results on list, A/B tested on kernel
+  7.2.8.
 
-| Phase | Checks performed and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
-version. A path-limited subject search located `ba56ca86f925` on
-`origin/master`. Read its full message and trailers and matched both
-supplied diff blob IDs. The matching project directory had no `memory/`
-index. |
-| 2 | Read `git show --numstat`, the full hunk, both local size helpers,
-and the decoder loop. Compared `HEAD` with the candidate’s parent to
-identify the nearby wipe and type differences. |
-| 3 | Blamed the size and decode lines, inspected `e944e03e336f` and
-`624c30d967ac`, and checked ancestry against v4.11, v4.12-rc1, v4.12,
-and `HEAD`. Reviewed path-limited file, function, and author history and
-the DM maintainer entry. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all three
-messages from the downloaded mbox. The installed `b4` rejected combined
-output modes, so I ran them separately. Some web fetches failed,
-including HTTP 403 responses. Direct archive requests and the mbox
-recovered the submission, replies, author search, symptom search, and
-stable-list search results. [Review thread](https://lore.kernel.org/dm-
-devel/20260813081335.40282-3-thorsten.blum@linux.dev/) |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source reads
-established the direct callers, ioctl and early-boot dispatch,
-capability requirement, key installation, resume check, and sibling
-validation patterns. |
-| 6 | Verified the relevant working files against `HEAD`, inspected
-recent local history and possible alternative fixes, ran the clean-apply
-check, and applied the diff in a temporary directory. The checkout’s
-driver file remained identical to `HEAD`. |
-| 7 | Read Kconfig, Makefile, and `MAINTAINERS`. Inspected the last 20
-path-limited DM changes and their recent dates. |
-| 8 | Compiled the patched local parser and local hex decoder in an
-isolated harness. **128 raw lengths and five special cases passed in
-each `CONFIG_KEYS` configuration.** Checks covered decoded bytes, odd-
-length rejection before key-buffer modification, valid-key state, input
-wiping, the hyphen marker, invalid hex, and keyring routing. Kernel
-services and cipher installation were stubbed. A live encrypted-device
-test and field incidence remain unverified. |
-| 9 | Read the checkout’s stable rules, verified the candidate is in
-`origin/master`, and weighed the confirmed behavior, test scope,
-applicability, and malformed-configuration compatibility cost. |
+**Step 4.4. Series:** single patch.
+
+**Step 4.5. Stable list:** not searched separately. Nothing in the
+thread argues against stable.
+
+## Phase 5: Code semantics
+
+**Step 5.1. Functions:** none modified. The change is data consumed by
+`amd_pmc_quirks_init()`, `amd_pmc_process_restore_quirks()` and
+`amd_pmc_skip_nvme_smi_handler()`.
+
+**Step 5.2. Callers**
+- `amd_pmc_quirks_init()` is called from probe (`pmc.c:925`).
+- `amd_pmc_process_restore_quirks()` is called on the s2idle restore
+  path (`pmc.c:836`).
+
+**Step 5.3. Callees:** `request_mem_region_muxed`, `ioremap`,
+`ioread8`/`iowrite8`. This is the same proven path that 20+ other
+ThinkPad entries already use.
+
+**Step 5.4. Reachability:** any user who suspends this laptop hits the
+bug. With the BIOS in "Windows" sleep mode, s2idle is the only option.
+
+**Step 5.5. Similar patterns:** many identical Lenovo entries in the
+table use `quirk_s2idle_bug`.
+
+## Phase 6: Local tree
+
+**Step 6.1. Code present:** yes. `git describe` gives v7.3.6, the 21C6
+entry is at `pmc-quirks.c:248-255`, and the quirk machinery is intact.
+
+**Step 6.2. Apply:** `git apply --check` succeeds; hunk #1 applies at an
+offset of 8 lines.
+
+**Step 6.3. Related fixes:** 21C5 is not in the table yet, and no
+alternative fix is present.
+
+## Phase 7: Subsystem
+
+**Step 7.1. Subsystem:** AMD PMC platform driver, which controls s0i3 on
+AMD laptops. Criticality is IMPORTANT for that hardware class.
+
+**Step 7.2. Activity:** active, with regular quirk additions that
+routinely go to stable.
+
+## Phase 8: Impact and risk
+
+**Step 8.1. Affected users:** owners of the ThinkPad L14 Gen3 AMD, type
+21C5, a widely deployed business laptop.
+
+**Step 8.2. Trigger:** every resume from s2idle. It is deterministic.
+
+**Step 8.3. Severity:** MEDIUM-HIGH. There is a 7–10 s stall on every
+resume and keystrokes are lost. It is not a crash.
+
+**Step 8.4. Benefit vs risk**
+- Benefit: high for affected users.
+- Risk: near zero. It is data only, gated by DMI, and reuses a long-
+  proven workaround.
+
+## Phase 9: Synthesis
+
+**Step 9.1. Evidence**
+- For:
+  - A real, reproducible, user-reported bug, tested on hardware with
+    before/after numbers.
+  - Reviewed by the AMD and Lenovo engineers and the pdx86 maintainer.
+  - The sibling 21C6 entry is already in this tree, so 21C5 users of the
+    same model would otherwise be left out.
+  - Clean apply.
+- Against: none.
+- Unresolved: none of substance.
+
+**Step 9.2. Stable rules**
+1. Obviously correct and tested: PASS (A/B tested on 21C5S05800).
+2. Fixes a real bug that affects users: PASS (bugzilla 222070).
+3. Important issue: PASS. This is the hardware-quirk exception, and it
+   fixes a resume stall with lost input.
+4. Small and contained: PASS (+9 lines in one table).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS.
+
+**Step 9.3. Exception category:** hardware quirk/workaround for an
+existing driver.
+
+**Step 9.4. Decision:** backport.
+
+## Verification
+- [Phase 1] Read all the tags. Two reviewers and the maintainer SoB;
+  `Closes:` bz 222070.
+- [Phase 2] Diff: one 9-line `fwbug_list[]` entry. Confirmed that
+  `quirk_s2idle_bug` sets `s2idle_bug_mmio`, which drives
+  `amd_pmc_skip_nvme_smi_handler()` (`pmc-quirks.c:375-399`).
+- [Phase 2] `grep DMI_PRODUCT_NAME "2..."`: no existing entry overlaps
+  "21C5".
+- [Phase 3] `git log -S'"21C6"'`: the entry came from 1a9452c428a6b,
+  first in v7.0. `git merge-base --is-ancestor` confirms it is in HEAD.
+- [Phase 3] `git log -15` on the file: these are all standalone quirk
+  additions, so there is no prerequisite series.
+- [Phase 4] Read the 7-message thread from `b4 mbox`: the Mario/Mark
+  discussion, both R-b tags, and Ilpo applying it as 0a88f9fb4c33. No
+  NAK.
+- [Phase 4] Bugzilla 222070 via the REST API: 7–10 s stall on stock,
+  80–90 ms with the entry.
+- [Phase 5] `git grep`: the quirk functions are called from probe
+  (`pmc.c:925`) and the restore path (`pmc.c:836`).
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds
+  (offset 8).
+- UNVERIFIED: commit 0a88f9fb4c33 is not in the local object store, so I
+  checked the lore patch (identical diff) rather than the upstream
+  commit object. I did not search the stable list archives separately.
 
 **YES**
 
- drivers/md/dm-crypt.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/platform/x86/amd/pmc/pmc-quirks.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index df1a4d0cda6bc..97d45e15cefb6 100644
---- a/drivers/md/dm-crypt.c
-+++ b/drivers/md/dm-crypt.c
-@@ -2615,6 +2615,9 @@ static int crypt_set_key(struct crypt_config *cc, char *key)
- 	kfree_sensitive(cc->key_string);
- 	cc->key_string = NULL;
- 
-+	if (cc->key_size && key_string_len != cc->key_size * 2)
-+		goto out;
-+
- 	/* Decode key from its hex representation. */
- 	if (cc->key_size && hex2bin(cc->key, key, cc->key_size) < 0)
- 		goto out;
+diff --git a/drivers/platform/x86/amd/pmc/pmc-quirks.c b/drivers/platform/x86/amd/pmc/pmc-quirks.c
+index e662b123ecee5..1592a45315cb9 100644
+--- a/drivers/platform/x86/amd/pmc/pmc-quirks.c
++++ b/drivers/platform/x86/amd/pmc/pmc-quirks.c
+@@ -254,6 +254,15 @@ static const struct dmi_system_id fwbug_list[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "21C6"),
+ 		}
+ 	},
++	/* https://bugzilla.kernel.org/show_bug.cgi?id=221273 */
++	{
++		.ident = "Thinkpad L14 Gen3",
++		.driver_data = &quirk_s2idle_bug,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "21C5"),
++		}
++	},
+ 	/* https://gitlab.freedesktop.org/drm/amd/-/issues/4434 */
+ 	{
+ 		.ident = "Lenovo Yoga 6 13ALC6",
 -- 
 2.53.0
 
