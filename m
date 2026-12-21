@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874350;
-	b=Iq8uKjY4I0zuhBf59EBSc7PYDOd6xEs66xYZDz4Ei5FxThRVo+l0ckaPtLW+26dtQKCX
-	 8XHvCW6oDa/klHQVU1+1QgI98nXWjjE8Y1rJrJiGeQQUTsePp23e782Ilzuwv7Tl97xFU
-	 pdb6+84WtGaFUdJ79d/3CU2mi207rJKkRxx1sKFWRgnBmaJIVH5+ZYUdf3ix1hXoJAbMa
-	 Q0xNFMvaGbeA8TPAB9sCoLoF89p7Ea0FUL1DPu9AV+46cAs/RxShuRoi6Wzzc937N9vKr
-	 41b2NVgMK7RoXqlnejrM5IWJcwVNsaEDSXO3QAnUlz2V+pFJNyrHNUuNLSum1eS8EEA==
+	t=1797874346;
+	b=t5K5weRMooRjaOB5+SQVRckdd6SmFqWxWnsr5oRpc0qpv2/ODQIJXv5N+yU1UC6twmzJ
+	 cQdximg061O6IAyrTgOojXR1fKyyfZIaoqpx5DODh6IcvedmTS1rjovGt9E7JzuinuR2x
+	 rKnvdrO2uCkR0bntqZcuAnTkFZ2mDnzyv7Ej/7tWfN7dBwDWmoAiGm84jv13u0MMi+wXU
+	 eptrJFr6SV2AWzWS3X9ZjosOWETGeYEybQOzrI0mjD3P8qdRLNf7n8+K/fuCj7FWEur1L
+	 yyye+LNyfqpoUHEK4B5FFw64ohAuilepGpYtklOkPGB7fypKvm9SXME6GDz5pIClAOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874346;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=UOjYOx3k/kSB3H+mHIzBrr0eHNIywnubDb7soqKOvZs=;
-	b=QwAP2fLy7ZKE3iSCW46G1FtJfLmYhoVAro3uSBwjEAx7ePrj7N1ocYOwfr4RfjPbxF6E
-	 rWsN1Z08rscPUkaUtiKsXjBWgogmXJ0AGewIAskr7WVq7+CTx2xA6FK9/MS6qxSjkxz+U
-	 eu5M1GZ/HP9GCo4Ai/hDsKgDI1J9OnqMpbKFNUC8Aug7A7iLydvy3UKzyt5cKsdQncmWp
-	 RDa0TFVrmFkDy/3NqYi0+cGqYq/v9WIuCmZ5WV6hg00l7eSNw2NH7iy8HMApM+2gwUcaP
-	 49bo4ClLK99+uGfkRIWAr77wL6wyf5NGDQSs2kZY+9HZap6JDf7AhYDifO/Nipz0+wQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=AewazyoUjsGXi6JJ8e02f5Ob0fy8YxQtm6SJnsz+VDs=;
+	b=GBDfFR3U/BTcjrr8Qpahe/v0Ce1xVpNh9Fl6a120anRSrKK5PN6eU0F6ksTm0DKAtkPs
+	 6uAGq3QsedjAbSry8jJK0MpiCJfCmEjtaXF9EHcoBOZS8v03Ideeu0In9+Ekf3UzMNIkZ
+	 gqHYDUD+OYJZ/OeHhsHSeAfRszKFk9oVwAl+n/HNhEiEKi5oNeTkySOmXfhl/Ngng8Dbb
+	 9kBqQwi0DEC7qa13F8XsICOX1E2vbOQUyul7YIyaD8j1tAcQ0Sjxx6IcVZqBFiGgswwTk
+	 Dnwgkjb4tn+MeaIuOqqc3vpdXzjZ9+ibhuyRsrhKjomQfsDTWAefe2Gh69Slj9FhU2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+SeJbGE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYfCycVc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6F3609BFDB;
-	Mon, 21 Dec 2026 17:32:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8790E609BFDD;
+	Mon, 21 Dec 2026 17:32:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+SeJbGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EC981F000DA;
-	Mon, 21 Dec 2026 17:32:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYfCycVc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698B41F000DE;
+	Mon, 21 Dec 2026 17:32:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874350;
-	bh=UOjYOx3k/kSB3H+mHIzBrr0eHNIywnubDb7soqKOvZs=;
+	s=k20260515; t=1797874346;
+	bh=AewazyoUjsGXi6JJ8e02f5Ob0fy8YxQtm6SJnsz+VDs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L+SeJbGELXCcQ2heTrkOiXQxQis+Dna2timyLRbSiNXbuppWbCl4TIOV3kRty6+v1
-	 1ConfK/1j/HFvYnrnb8/4DrIsr8j0foRfCPqS20FKmzBIw5ke8xTd/WP9bAxSchkmE
-	 /W0uisRxtfDHqhptZtRWngST4sfjJ4VcCrgc12vZ5mBMG7KQ4THiiksyyKPKTclFf3
-	 flRl/mjFa5z7SQUiLAzHbspWcZcczCCD7eTc020OSXqhg/cJU+Sf4PguUfcETpDiv5
-	 xqqfdhIIcQoo3WspVRrJrNcd1iS7ebMhdUTTXn8RT9HJ8C0SYNN0gV7yQLehLHNcVJ
-	 fb/bK8rRPaKGg==
+	b=oYfCycVcPgtzJWZCBAuDn4h38II3pRl4BRopJw2mLrWXdanoQRwa9oNkW5leYyjPa
+	 DLFSDDrMMclUUrnJdwrIkIDPQPG00gNoF4KGECk7sZh8sUxT79tZXoq+XHC+Asd2gy
+	 0Z07NuRnsYmWBL7SdLc6EzNuQni/zz2QGRHJL/yF63swcK2qyxJ/CJHUP+2QKwv8Qs
+	 M4wZAczupZfc1gMcNfkLQRsmTWDJ/CBry9QFHCUEESIbDArCJLh1vvqzt1fhHTa6ih
+	 A8eV9sJE61qfesxmqEfoBT8Z7Xesl/rW5onvxffqATeFRPKubI6wkTy+XK6hxqua9A
+	 Ja+SA5ZtSr9EQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Javen Xu <javen_xu@realsil.com.cn>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Nicolai Buchwitz <nb@tipi-net.de>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Abdurrahman Hussain <abdurrahman@nexthop.ai>,
+	"Rob Herring (Arm)" <robh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hkallweit1@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
+	robh+dt@kernel.org,
+	frowand.list@gmail.com,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: phy: realtek: add support for RTL8261CE_CG
-Date: Mon, 21 Dec 2026 11:58:48 -0500
-Message-ID: <20261221171316.1184659-613-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] of: property: add i2c-parent to fw_devlink supplier bindings
+Date: Mon, 21 Dec 2026 11:58:46 -0500
+Message-ID: <20261221171316.1184659-611-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,321 +65,355 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Javen Xu <javen_xu@realsil.com.cn>
+From: Abdurrahman Hussain <abdurrahman@nexthop.ai>
 
-[ Upstream commit ca44c21fc117215fdd65c087a19c048ccd52a26e ]
+[ Upstream commit 218ffd1a2cf31cfee63861f80ced0f2a534efe90 ]
 
-Add support for RTL8261CE_CG, its phy id is 0x001cc899. RTL8261CE_CG
-share the same sub_phy_id and firmware with RTL8261C_CG.
+Platform-device i2c muxes (i2c-mux-reg, i2c-mux-gpio, ...) reference
+the bus they multiplex with an i2c-parent phandle and hold a reference
+on that adapter from probe until remove. Unlike muxes that are clients
+on the parent bus, they live outside the adapter's device hierarchy,
+so nothing orders their teardown against it: if the adapter's device
+is unbound first — e.g. while reverting a device-tree overlay whose
+changeset attached the mux nodes before the controller nodes —
+i2c_del_adapter() blocks forever in
+wait_for_completion(&adap->dev_released), waiting for a reference that
+is only dropped later in the same teardown sequence.
 
-Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Link: https://patch.msgid.link/20260916081444.497-2-javen_xu@realsil.com.cn
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Teach fw_devlink about i2c-parent so the core creates the
+corresponding device links: consumers are unbound before the parent
+adapter's device, and probe ordering no longer needs -EPROBE_DEFER.
+
+A plain DEFINE_SIMPLE_PROP() cannot be used because the property has
+two incompatible layouts: the i2c mux bindings hold a list of bare
+phandles (i2c-demux-pinctrl takes several), while toshiba,tc9563 holds
+a single phandle followed by an i2c slave-address cell. The two forms
+are indistinguishable in the flattened tree, and a 0-cell parse of the
+tc9563 form would read the slave address as a phandle, linking the
+consumer to whatever node happens to carry that phandle value. Use a
+custom parser that only takes entry 0 for toshiba,tc9563 nodes.
+
+Signed-off-by: Abdurrahman Hussain <abdurrahman@nexthop.ai>
+Link: https://patch.msgid.link/20260815-b4-of-property-add-i2c-parent-v3-1-c22588b6482a@nexthop.ai
+Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `ca44c21fc117` to the checked-out Linux `v7.3.6` tree.** The
-tree already has the RTL8261x driver and the firmware loader that the
-RTL8261CE needs. Its existing entry matches `0x001cc898` exactly, so it
-misses the CE’s `0x001cc899`. The candidate adds that one ID, applies
-cleanly, and builds against the local kernel. This is the device-ID
-addition expressly allowed by the [local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:16).
+**Backport `218ffd1a2cf3` to the checked-out Linux v7.3.6 tree.** A
+bound platform I²C mux holds its parent adapter alive. If overlay
+removal reaches the controller first, the controller waits for a
+reference that the mux would release later in the same teardown. The
+patch gives the driver core the missing dependency so it can unbind the
+mux first. It applies cleanly. I compiled the patched file and tested
+the parser, but did not run an end-to-end overlay removal.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `net: phy: realtek`. Action `add`. The
-  stated intent is to bind the RTL8261CE_CG to the Realtek 10 Gb/s PHY
-  driver.
-- **1.2 Record:** `Signed-off-by: Javen Xu <javen_xu@realsil.com.cn>`,
-  `Reviewed-by: Andrew Lunn <andrew@lunn.ch>`, `Reviewed-by: Nicolai
-  Buchwitz <nb@tipi-net.de>`, `Link: https://patch.msgid.link/2026091608
-  1444.497-2-javen_xu@realsil.com.cn`, and `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or `Cc` trailers.
-- **1.3 Record:** The author identifies the distinct PHY ID and states
-  that the CE shares the RTL8261C_CG sub-ID and firmware. The message
-  identifies no affected release, crash, or reproducer. [Original
-  submission](https://lists.openwall.net/netdev/2026/09/16/238)
-- **1.4 Record:** The subject describes the change accurately. Its
-  stable value comes from a missing hardware match. The diff contains no
-  hidden error-handling or memory-safety fix.
+- **1.1 Record:** Subsystem `of: property`. Action `add`. The commit
+  makes `fw_devlink` recognize `i2c-parent` as a supplier reference.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Abdurrahman
+  Hussain <abdurrahman@nexthop.ai>`, the `Link:` to v3, and `Signed-off-
+  by: Rob Herring (Arm) <robh@kernel.org>`. There are no reporter,
+  tester, reviewer, acknowledgement, `Fixes:`, or stable trailers.
+  [Linked submission](https://patch.msgid.link/20260815-b4-of-property-
+  add-i2c-parent-v3-1-c22588b6482a@nexthop.ai)
+- **1.3 Record:** The author identifies the blocked operation, the exact
+  wait in `i2c_del_adapter()`, and the teardown order that prevents
+  completion. The body gives no affected version, stack trace, or test
+  result. It also explains the two encodings of `i2c-parent`.
+- **1.4 Record:** This is an explicit hang fix under an additive
+  subject. Probe ordering is a secondary benefit. Teardown ordering is
+  the reason to backport it.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/net/phy/realtek/realtek_main.c`,
-  with **14 additions and zero deletions**. The two hunks change an ID
-  definition and the `realtek_drvs[]` initializer. No function body
-  changes.
-- **2.2 Record:** Hunk 1 defines `RTL_8261CE_CG` as `0x001cc899`. Hunk 2
-  adds an exact-match entry and assigns the same ten callbacks as the
-  adjacent RTL8261C_CG entry. This affects normal PHY discovery and
-  attachment. [Driver table](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3404)
-- **2.3 Record:** The existing RTL8261C_CG match compares all 32 bits.
-  The vendor-wide MDIO module alias already covers the CE, but loading
-  the module still leaves phylib needing a matching driver entry. The
-  patch supplies that entry. [Match masks](/home/sasha/linux-
-  cve/include/linux/phy.h:1583) · [MDIO module table](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3421)
-- **2.4 Record:** Regression risk is low. The exact match selects only
-  the new ID. The material behavior change for CE hardware is that
-  attachment now uses the Realtek initialization path, which returns an
-  error if its existing firmware file cannot be loaded. [Firmware
-  loader](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:581)
+- **2.1 Record:** One file, `drivers/of/property.c`, **+17/−0** in two
+  hunks. The patch adds one static function, `parse_i2c_parent()`, and
+  one entry in `of_supplier_bindings[]`.
+- **2.2 Record:** The first hunk resolves each bare phandle by index.
+  For `pci1179,0623`, it resolves only index zero, because the next cell
+  is an I²C address. The second hunk registers the parser for normal
+  firmware dependency discovery. Previously the table had no parser for
+  this property.
+- **2.3 Record:** The bug is a device-lifetime ordering error. The mux
+  correctly takes and releases its reference. The missing dependency
+  lets the controller enter removal before the mux releases it. The
+  patch uses existing device-link machinery to order those two
+  operations. [Mux reference and release](/home/sasha/linux-
+  cve/drivers/i2c/muxes/i2c-mux-reg.c:182) · [Adapter release
+  wait](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:1845)
+- **2.4 Record:** The parser matches the local bindings and follows the
+  existing reference convention. `of_link_property()` drops each
+  returned node reference after attempting the link. The main regression
+  risk is changed probe or power-management ordering for devices
+  declaring `i2c-parent`. The compatible check addresses the concrete
+  false-link risk identified in review. [OF link
+  loop](/home/sasha/linux-cve/drivers/of/property.c:1603) · [TC9563
+  binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/pci/toshiba,tc9563.yaml:46)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the `0x001cc898` definition and
-  exact-match entry to Javen Xu’s `b772b5ae4537`. It entered mainline in
-  the `v7.3` cycle and is an ancestor of local `HEAD`. That commit
-  introduced C support with a narrower match, establishing when this
-  coverage gap arose.
-- **3.2 Record:** There is no `Fixes` target to follow. Blame and
-  ancestry independently establish the relevant driver history.
-- **3.3 Record:** `a04171a1cf32` added C firmware loading, and
-  `f0667918d5fc` added D recognition. Both are in this tree. The
-  candidate is patch 1 of 3, and the two later patches concern D
-  variants.
-- **3.4 Record:** Xu authored the original C driver support, its
-  firmware loader, and the D support. Andrew Lunn, one of the
-  candidate’s two reviewers, is a listed Ethernet PHY Library
-  maintainer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:9760)
-- **3.5 Record:** All ten callback implementations are available
-  locally. The preceding upstream commit `3d989d1f40a0` optimizes
-  firmware writes. The candidate applies and compiles without it or
-  either later series patch.
+- **3.1 Record:** There is no single line to blame for an omitted
+  binding. The GPIO mux’s DT parent lookup and probe-to-remove reference
+  lifetime were present in `9b7a0c40de6c5`, first released in v3.8.
+  Overlay support arrived in `7518b5890d8ac`, first released in v3.19.
+  The register mux had the same lifetime in its initial commit
+  `b3fdd32799d83`, first released in v4.3. The adapter completion wait
+  traces to the initial Git import. These are component histories. The
+  first release on which someone observed the hang is unverified.
+- **3.2 Record:** No `Fixes:` target to follow. I verified the relevant
+  historical commits are ancestors of this checkout.
+- **3.3 Record:** The local file history includes an analogous supplier
+  addition for `mmc-pwrseq` (`04657c4060ef4`) and an unrelated
+  reference-parser fix (`f36cb64bd39de`). The candidate is a standalone
+  patch.
+- **3.4 Record:** Hussain has prior changes to the register mux
+  (`3279986bfeb8b`) and several OF overlay fixes in this tree.
+  `MAINTAINERS` lists Rob Herring and Saravana Kannan for `drivers/of/`.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:20455)
+- **3.5 Record:** The parser helpers, indexed callback, supplier table,
+  and overlay `fw_devlink` refresh all exist locally. The candidate’s
+  parent differs from the local `property.c` at only three unrelated
+  boolean returns. No prerequisite backport was identified.
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing-list investigation
 
-- **4.1 Record:** `b4 dig` matched `[PATCH net-next v1 1/3]` by patch
-  ID. `-a` returned v1 as the only matching revision. Lunn and Buchwitz
-  each replied with a review endorsement. The retrieved replies to patch
-  1 contain no objection, requested change, or stable nomination.
-  [Original thread](https://lore.kernel.org/netdev/20260916081444.497-2-
-  javen_xu@realsil.com.cn/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included PHY
-  maintainers Andrew Lunn and Heiner Kallweit, PHY reviewer Russell
-  King, networking maintainer Jakub Kicinski, Nicolai Buchwitz,
-  `netdev`, and `linux-kernel`. [Archived recipient
-  list](https://lists.openwall.net/netdev/2026/09/16/238)
-- **4.3 Record:** The commit links to the submission. Independent
-  hardware evidence comes from Simon Polack, who reported that the
-  RTL8261CE bound on a Gemtek W1700K and identified its PHY ID as
-  `0x001cc899`, sub-model `0x00`. That board also needed separate SerDes
-  polarity handling for traffic. This verifies the identity and binding
-  on one board. A wider affected-user count is unknown. [Hardware
-  report](https://lists.openwall.net/linux-kernel/2026/09/21/2332) · [ID
-  and sub-model confirmation](https://lists.openwall.net/linux-
-  kernel/2026/09/28/1074)
-- **4.4 Record:** Patch 2 adds RTL8261D firmware and patch 3 adds the
-  RTL8261D_VM ID. Neither supplies anything used by the CE entry. The
-  automated firmware-dependency concern in the thread was addressed to
-  patch 2. [Series cover
-  letter](https://lists.openwall.net/netdev/2026/09/16/237)
-- **4.5 Record:** A separate stable-list discussion is **unverified**.
-  Direct archive searches returned HTTP 403, and the indexed search did
-  not identify a stable-specific discussion. This carries no weight in
-  the verdict.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found v1, v2
+  and v3. In v1 review, Rob Herring requested custom parsing for the
+  trailing address and accepted the author’s rationale for a compatible-
+  specific check. Review of v2 caught the incorrect compatible string.
+  V3 uses the binding’s actual `pci1179,0623` value. I found no
+  outstanding technical objection or stable nomination in those threads.
+  [Rob’s v1 review](https://lore.kernel.org/all/20260814181510.GH1981719
+  -robh@kernel.org/) · [V2 review](https://lore.kernel.org/all/202608152
+  34819.BA8731F000E9@smtp.kernel.org/) · [V3
+  thread](https://lore.kernel.org/all/20260815-b4-of-property-
+  add-i2c-parent-v3-1-c22588b6482a@nexthop.ai/)
+- **4.2 Record:** `b4 dig -w` confirmed both OF maintainers were
+  addressed, with `devicetree` and `linux-kernel` copied. Herring gave
+  technical feedback and applied v3 upstream. Kannan’s retrieved reply
+  concerned review-email recipients. [Maintainer reply](https://lore.ker
+  nel.org/all/178967195044.3153967.12195554835318788893.robh@kernel.org/
+  )
+- **4.3 Record:** The commit link leads to the submission. An archive
+  search for `i2c-parent` and `dev_released` returned the patch
+  revisions and replies. I found no independent incident report,
+  affected-user count, or hardware test result.
+- **4.4 Record:** Each revision was a single patch. V3 was the latest
+  revision found and matched the committed diff.
+- **4.5 Record:** Stable-list searches by subject and by failure
+  mechanism returned no messages. The decision rests on the local code
+  and the demonstrated parser behavior.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** The only changed runtime object is `realtek_drvs[]`.
-  No functions are added or modified.
-- **5.2 Record:** `module_phy_driver()` registers the array. Phylib
-  dispatches probe and feature discovery during device binding,
-  initialization during attach, and the remaining callbacks during link
-  management, threaded interrupt handling, reset, suspend, and resume.
-  [Driver registration](/home/sasha/linux-
-  cve/drivers/net/phy/phy_device.c:3864) · [PHY
-  probe](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:3685)
-- **5.3 Record:** `rtl8261x_probe()` reads the hardware sub-ID. For
-  `0x00` it selects `rtl_nic/rtl8261c.bin`. `rtl8261x_config_init()`
-  invokes the existing firmware loader when needed. The reported CE sub-
-  ID therefore reaches the intended firmware path without another
-  change. [Probe](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:388) ·
-  [Initialization](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:697)
-- **5.4 Record:** PHY registration leads to `phy_bus_match()` and
-  `genphy_match_phy_device()`. For Clause 45, phylib compares the
-  reported device IDs with the driver’s mask. A match enables the
-  Realtek probe. If no driver has bound, `phy_attach_direct()` has a
-  generic fallback. The verified pre-patch symptom is the missing
-  Realtek binding. Reachability is through hardware discovery, with no
-  unprivileged syscall trigger identified. [Bus
-  match](/home/sasha/linux-cve/drivers/net/phy/phy_device.c:526) ·
-  [Generic fallback](/home/sasha/linux-
-  cve/drivers/net/phy/phy_device.c:1775)
-- **5.5 Record:** Nearby RTL8226 variants also have individual exact-ID
-  entries. I checked the Realtek table and its custom matchers for
-  another path covering `0x001cc899` and found none. [Sibling
-  entries](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3234)
+- **5.1 Record:** `parse_i2c_parent()` is the only new function. The
+  other change is its callback-table entry.
+- **5.2 Record:** `device_add()` invokes `fw_devlink_link_device()` for
+  a newly associated firmware node. Firmware-tree parsing invokes the OF
+  `add_links` operation, and `of_fwnode_add_links()` passes each
+  property to `of_link_property()`. That loop is the parser’s caller.
+  This occurs during device discovery. [Driver-core
+  entry](/home/sasha/linux-cve/drivers/base/core.c:3758) · [OF
+  callback](/home/sasha/linux-cve/drivers/of/property.c:1670)
+- **5.3 Record:** The parser calls `strcmp()`,
+  `of_device_is_compatible()`, and `of_parse_phandle()`. The surrounding
+  code creates firmware links, which the driver core can convert into
+  managed device links. On supplier unbind, the core detaches active
+  consumers before invoking the supplier’s remove callback. [Link
+  conversion](/home/sasha/linux-cve/drivers/base/core.c:2176) ·
+  [Consumer-first unbind](/home/sasha/linux-cve/drivers/base/dd.c:1334)
+- **5.4 Record:** `of_overlay_remove()` emits changeset removal
+  notifications in reverse order. The OF platform notifier unregisters
+  the corresponding platform device. A concrete controller, `i2c-gpio`,
+  calls `i2c_del_adapter()` from remove. Both the register and GPIO mux
+  drivers hold an adapter reference until their own remove callbacks.
+  Administrative driver unbind also reaches this path. [Reverse
+  notification loop](/home/sasha/linux-cve/drivers/of/dynamic.c:840) ·
+  [Platform removal](/home/sasha/linux-cve/drivers/of/platform.c:761) ·
+  [Controller removal](/home/sasha/linux-
+  cve/drivers/i2c/busses/i2c-gpio.c:646)
+- **5.5 Record:** The pinctrl and general-purpose mux drivers also
+  consume `i2c-parent` and release a parent adapter on removal. The
+  pinctrl **demux** explicitly iterates multiple parents.
+  Unconditionally stopping after the first cell would lose legitimate
+  dependencies. [Demux iteration](/home/sasha/linux-
+  cve/drivers/i2c/muxes/i2c-demux-pinctrl.c:215)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
-  `1a0388846138`. The local table contains the RTL8261C_CG callbacks and
-  lacks the CE entry. [Local driver](/home/sasha/linux-
-  cve/drivers/net/phy/realtek/realtek_main.c:3404)
-- **6.2 Record:** `git apply --check --verbose` succeeded. The hunks
-  moved by 1 and 50 lines and required no edits. I applied the candidate
-  to a temporary copy of the `HEAD` sources and compiled
-  `realtek_main.o` against the configured checkout. The object contains
-  the new CE driver name and the existing C firmware filename.
-- **6.3 Record:** Local code and path-limited history showed no
-  equivalent CE match. The candidate itself is not an ancestor of
-  `HEAD`.
+- **6.1 Record:** `git describe --exact-match HEAD` returned **v7.3.6**,
+  at `1a0388846138`. The source contains the affected drivers, adapter
+  wait, and overlay notification path. The checked-out `.config`
+  disables OF, so that particular build does not exercise the bug. The
+  tree supports affected OF configurations.
+- **6.2 Record:** `git apply --check --verbose` succeeded against the
+  checkout. I also applied the exact diff to a temporary copy of the
+  v7.3.6 file and compiled it against the local kernel headers with OF
+  enabled. No adjustment was needed.
+- **6.3 Record:** The local supplier table has no `i2c-parent` entry.
+  Neither example mux driver creates an equivalent device link itself.
+  The existing overlay refresh rechecks dependencies but cannot infer a
+  property the parser does not recognize. [Local supplier
+  table](/home/sasha/linux-cve/drivers/of/property.c:1541) · [Overlay
+  refresh](/home/sasha/linux-cve/drivers/of/overlay.c:976)
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** for this change. It affects one Realtek
-  Ethernet PHY ID. The shared networking and phylib code is untouched.
-- **7.2 Record:** The PHY subsystem is active. The 20 most recent local
-  commits under `drivers/net/phy/` include fixes across multiple
-  vendors. Recent changes to this Realtek file include an RTL8211F
-  resume fix and an internal-PHY EEE fix. Neither supplies the missing
-  CE match.
+- **7.1 Record:** **IMPORTANT.** The change is in shared OF dependency
+  discovery. Its behavioral scope is DT devices declaring this property.
+  A local hardware example is the i.MX8QXP MEK, whose GPIO mux names a
+  separate I²C controller as its parent. This establishes use of the
+  topology, not an incident on that board. [Board
+  description](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/freescale/imx8qxp-mek.dts:67)
+- **7.2 Record:** The latest 20 local `drivers/of/` commits include
+  overlay, IRQ, and reference-lifetime fixes. The subsystem is active,
+  while the affected mux lifetime predates those changes.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems with this PHY and
-  `CONFIG_REALTEK_PHY` enabled. The local build configuration enables
-  it.
-- **8.2 Record:** The trigger is routine MDIO discovery of the CE ID.
-  The mismatch is deterministic and requires neither a race nor an error
-  condition.
-- **8.3 Record:** **MEDIUM** for affected hardware. The missing match
-  deprives the device of its vendor-specific initialization, including
-  firmware loading. The evidence establishes a binding gap. It does not
-  establish a crash, data loss, or universal loss of connectivity.
-- **8.4 Record:** The benefit is concrete for CE owners and the
-  regression risk is low. The new entry reuses ten existing callbacks
-  and matches a single ID. Availability of `rtl_nic/rtl8261c.bin`
-  matters on affected installations, and the W1700K report limits what
-  can be claimed about link bring-up from this patch alone.
+- **8.1 Record:** The affected population is DT systems with a bound mux
+  outside its supplier’s device hierarchy. The overlay scenario
+  additionally requires overlay support. The fix provides teardown
+  ordering where `fw_devlink` enforces managed dependencies. `off` and
+  `permissive` do not provide that guarantee. [Device-link
+  modes](/home/sasha/linux-cve/drivers/base/core.c:1719)
+- **8.2 Record:** Controller-first teardown while the mux still holds
+  the adapter is sufficient. A narrow race window is unnecessary. Manual
+  sysfs unbind is owner-write-only (`0200`). I verified no unprivileged
+  trigger or field frequency. [Unbind attribute](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **8.3 Record:** **CRITICAL for the affected teardown operation.** The
+  adapter waits without a timeout, and the same removal sequence cannot
+  advance to the mux callback that would satisfy the wait. The evidence
+  establishes a hung operation. It does not establish a machine-wide
+  freeze, corruption, or privilege escalation.
+- **8.4 Record:** **High benefit on affected systems, low regression
+  risk.** The dependency reflects a reference the drivers already hold.
+  The change is confined to one property, but it does alter ordering for
+  its users. The exact parser passed ten checks, including a three-
+  parent list and a TC9563 address deliberately equal to another node’s
+  valid phandle.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable rules and decision
 
-- **9.1 Record:** Evidence for backporting includes the missing exact
-  match in `v7.3.6`, hardware confirmation of the ID and sub-ID, two
-  reviews, existing prerequisites, clean application, and a successful
-  object build. The limitations are the firmware requirement and the
-  separate board-specific polarity issue. I did not run a physical PHY
-  test on the patched `v7.3.6` checkout.
-- **9.2 Record:** The six requested stable criteria evaluate as follows.
-  [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.1 Record:** Evidence for backporting is the locally verified wait
+  and reference lifetime, reverse teardown order, existing driver-core
+  remedy, reviewed binding distinction, clean application, successful
+  compilation, and parser tests. The main counterweight is the wider
+  ordering effect on `i2c-parent` consumers. End-to-end hardware
+  behavior and incident frequency remain unverified.
+- **9.2 Record:** The requested criteria, checked against the [local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:12), are below.
 
-  | Criterion | Result | Basis |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Exact match and callback
-  equivalence verified, patched object compiled, CE binding
-  independently observed on hardware. |
-  | Real user-facing issue or permitted device ID | PASS | A documented
-  hardware ID lacks its vendor-driver entry. |
-  | Serious crash, security, corruption, or deadlock | FAIL | The
-  demonstrated issue is hardware recognition. The stable rules expressly
-  allow device IDs independently. |
-  | Small and contained | PASS | 14 additions in one driver file. |
-  | No new feature or API beyond the device ID | PASS | All operations
-  and the firmware path already exist. |
-  | Applies to the local tree | PASS | Both hunks apply without edits
-  and the resulting driver object builds. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The ordering follows the
+reference lifetime. The patched file compiled and all ten focused parser
+checks passed. Hardware teardown was not tested. |
+| Fixes a real user-affecting bug | PASS | Controller removal can wait
+for a reference held by a mux scheduled for later removal. |
+| Important issue | PASS | An administrative unbind or overlay teardown
+can hang indefinitely. |
+| Small and contained | PASS | One file, 17 additions, two hunks. |
+| No new feature or API | PASS | Uses an existing DT property and
+existing internal device-link APIs. |
+| Applies to this tree | PASS | Exact diff applies to v7.3.6 and the
+patched translation unit compiles. |
 
-- **9.3 Record:** The applicable exception is **a new device ID for an
-  existing driver**.
-- **9.4 Record:** Backport the candidate on its own to `v7.3.6`. No
-  prerequisite commit or backport adjustment is needed.
+- **9.3 Record:** No exception is needed. This qualifies under the
+  ordinary stable rule for a hang.
+- **9.4 Record:** The benefit of correcting a verified teardown
+  dependency outweighs the limited ordering risk on this checkout.
 
 ### Verification
 
-| Phase | Actions performed and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, release tag, and Makefile
-version. Located the exact subject with a path-limited Git search and
-read the commit body and trailers. The matching project directory had no
-memory index. |
-| 2 | Read `git show --numstat --patch`, both hunks, and the adjacent
-driver entry. `git diff --check` passed. Compared the ten callback
-fields programmatically and evaluated the exact and vendor masks for IDs
-ending in `898`, `899`, and `89a`. Only `899` matched the new entry. |
-| 3 | Blamed the ID and table lines, read the originating commits, and
-checked their ancestry with `git merge-base --is-ancestor`. Checked the
-first release cycle, recent file history, Xu’s path-limited contribution
-history, the preceding optimization, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Initial requests
-encountered HTTP 503. Retries recovered the patch-ID match, recipients,
-and ten-message thread. Read the replies, series cover, and independent
-hardware reports. Direct stable-list queries still returned HTTP 403 on
-retry. |
-| 5 | Semcode was unavailable. Traced registration, matching, probe,
-generic fallback, initialization, firmware loading, and callback
-dispatch in the local source. Inspected sibling entries and custom
-matchers. |
-| 6 | Searched local PHY source and file history for the CE name and
-numeric ID, checked candidate ancestry, and ran the clean-apply check.
-Built the patched object in a temporary directory and verified its
-strings. The reviewed driver source in the checkout remained clean. |
-| 7 | Read the PHY maintainer entry, driver Kconfig and Makefile, and
-the 20 most recent path-limited subsystem commits. |
-| 8 | Checked the configured driver, exact-match behavior, firmware-
-error return, generic fallback, and the reported W1700K result. Physical
-operation on this exact local build and the total installed population
-remain unverified. |
-| 9 | Compared the evidence with the checked-out stable rules, including
-their explicit device-ID exception. |
+- **Phase 1:** Matched the subject in path-limited Git history and read
+  the full commit body and trailers with `git show`.
+- **Phase 2:** Checked the two hunks and `--numstat`. Compared the
+  parser with the local single-phandle, multi-parent, and TC9563 schemas
+  and the OF node-reference contract.
+- **Phase 3:** Ran line-limited blame on the table, mux release paths,
+  and adapter wait. Read the historical changes and checked release
+  boundaries with `git merge-base --is-ancestor`. Examined file, author,
+  and prerequisite history using path-limited queries.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web
+  retrieval failed, and a direct archive request returned HTTP 403. `b4`
+  and `lei` successfully retrieved the original correspondence. I read
+  all three revision threads and checked the separate bug and stable-
+  list search results.
+- **Phase 5:** Semcode was unavailable. Used source searches and
+  function-body inspection to trace parser dispatch, link creation,
+  probe gating, consumer unbind, overlay reversal, controller removal,
+  and mux reference release.
+- **Phase 6:** Checked the exact Git tag, Makefile version, `.config`,
+  local table, and candidate-parent diff. Ran the patch applicability
+  and whitespace checks, applied it to a temporary source copy, compiled
+  `property.o`, and confirmed the object contains `parse_i2c_parent` and
+  `of_supplier_bindings`.
+- **Phase 7:** Checked `MAINTAINERS`, the latest 20 path-limited
+  subsystem commits, and an in-tree board description using the relevant
+  topology.
+- **Phase 8:** Read the device-link mode flags, unbind permissions,
+  adapter release callback, and completion wait. Ran the candidate
+  parser in a host-side harness using compiled DT data and libfdt-backed
+  helper adapters. All ten checks passed. This tested parser decisions,
+  not kernel teardown.
+- **Phase 9:** Compared those results with the local stable rules.
+  Independent hardware testing, field incidence, and unprivileged
+  reachability were not established or used to justify the verdict.
 
 **YES**
 
- drivers/net/phy/realtek/realtek_main.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/of/property.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
-index 07d38451a397e..b30847226c07d 100644
---- a/drivers/net/phy/realtek/realtek_main.c
-+++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -258,6 +258,7 @@
- #define RTL_8251B				0x001cc862
- #define RTL_8261C				0x001cc890
- #define RTL_8261C_CG				0x001cc898
-+#define RTL_8261CE_CG				0x001cc899
+diff --git a/drivers/of/property.c b/drivers/of/property.c
+index 72cf12907de03..9bf3bc0a5f38a 100644
+--- a/drivers/of/property.c
++++ b/drivers/of/property.c
+@@ -1471,6 +1471,22 @@ static struct device_node *parse_gpio_compat(struct device_node *np,
+ 	return sup_args.np;
+ }
  
- #define RTL8261C_CE_MODEL		0x00
- #define RTL8261D_MODEL			0x81
-@@ -3413,6 +3414,19 @@ static struct phy_driver realtek_drvs[] = {
- 		.soft_reset		= genphy_c45_pma_soft_reset,
- 		.suspend		= genphy_c45_pma_suspend,
- 		.resume			= genphy_c45_pma_resume,
-+	}, {
-+		PHY_ID_MATCH_EXACT(RTL_8261CE_CG),
-+		.name			= "Realtek RTL8261CE 10Gbps PHY",
-+		.probe			= rtl8261x_probe,
-+		.config_init		= rtl8261x_config_init,
-+		.get_features		= rtl8261x_get_features,
-+		.config_aneg		= rtl8261x_config_aneg,
-+		.read_status		= rtl8261x_read_status,
-+		.config_intr		= rtl8261x_config_intr,
-+		.handle_interrupt	= rtl8261x_handle_interrupt,
-+		.soft_reset		= genphy_c45_pma_soft_reset,
-+		.suspend		= genphy_c45_pma_suspend,
-+		.resume			= genphy_c45_pma_resume,
- 	},
- };
- 
++static struct device_node *parse_i2c_parent(struct device_node *np,
++					    const char *prop_name, int index)
++{
++	if (strcmp(prop_name, "i2c-parent"))
++		return NULL;
++
++	/* tc9563 (pci1179,0623) is <phandle addr>; every other user is bare phandles */
++	if (of_device_is_compatible(np, "pci1179,0623")) {
++		if (index)
++			return NULL;
++		return of_parse_phandle(np, prop_name, 0);
++	}
++
++	return of_parse_phandle(np, prop_name, index);
++}
++
+ static struct device_node *parse_interrupts(struct device_node *np,
+ 					    const char *prop_name, int index)
+ {
+@@ -1562,6 +1578,7 @@ static const struct supplier_bindings of_supplier_bindings[] = {
+ 	{ .parse_prop = parse_resets, },
+ 	{ .parse_prop = parse_leds, },
+ 	{ .parse_prop = parse_backlight, },
++	{ .parse_prop = parse_i2c_parent, },
+ 	{ .parse_prop = parse_panel, },
+ 	{ .parse_prop = parse_msi_parent, },
+ 	{ .parse_prop = parse_pses, },
 -- 
 2.53.0
 
