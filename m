@@ -1,65 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874512;
-	b=X0tBHykdiBJrdCqBskPM5DEDluPDFloyKUKBNpdqD3ZlCjs7AiuiEPmrjeytoxKJkqd4
-	 MaEa3JKSa/uydCSjLO+uWf5RA2w8471nSwhFj9WQC0ymsAhWxQYbFQuaAZm1E44DdwgO5
-	 0Q0/C40zmjM/NlNsZv7u8MzL25Ayx6IRevzXGm5k7Cd0lI+C6IuLooVOad7hfREDcBlre
-	 eZDw3bwrAYK91BKPEm+hegu0HnZxQ148Lpup9i/qcQumCFVR1IHV15Wn2AGMPkbLxdrfi
-	 qMDYiwJTTKpfBuiT6KSi5fxyHOz1UbGMd1dA6uFYbdyYxl8dyyURem42ScQon+P/Yyw==
+	t=1797874516;
+	b=jE9QC+zzErO+oqIlYcABY+Zfeti1O1/NmLVxx5XGmQH1uPnmWntCWcuhVvznss2DWSDE
+	 RxTHxJ72+sNZGXEu+LZLCVRG+JBdraUol0SBAZulZejSRNGDvbNzrVf82z/DapKb1hvAv
+	 B5oiMwxotfRqhZZmKD5Bt7xNHb3Orj7OVmAAmnvXKvSn+i+LeEQ2UE5m71RnKlYLXCQOn
+	 2KP4D13yarafZaXG4NASrpQVT1vO2Iw/QdPzmRgPMtNjtCafwf0P6vI+mEomu61ezPHBb
+	 BagrAhPqqRWAwgu42i5BnBac5QoYvuSxJdmYV0zPs1tIVzM/CwLwQDYxTtzhCodJy7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=0Brir6d70JJLCn/Gud0dfgyNFVIQz71/GSNfot7xJoE=;
-	b=qphkGUjzmFRi5PGX+DOoymJxGpJP7kGbpzeU0VR8XTG3h0xRRnk9tcl7KvqdnhU77Vdd
-	 cGzmyVEmlQIAHINYe6UQWgqFQ47y8cHX5WMQ5+LnWqs/0KIc33zgZUOxs5cO0uxURId+f
-	 UpptOgr2tqYQu0WWFhLDFYksjjNQ7XrzgmIMKdGlCnNHvIXqj6hpvaNJyJWP/l68ZwacJ
-	 04Ad+HLTwQ/LVJlZBe9gemaBMkMKf0Aj8A+eFh/ewjYBVYzfo0KxVN0wI1WAEBmy3Gni9
-	 1xESG4zkJKzWe2wkds7gAMrowmDa1hqmfKM1z/ydW/oQYVgWP9N6TnQ5OnkInNgyprw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=uOe30dFs8zsmuAidIZs1I2Ds30/QIh8OMm+A9i6t/eE=;
+	b=J4rwnThVEA4PXnhycQ2gkUsTrwNaBwYjZyVjsqtx5a06wGB+7A+DNVQb+doAj83EAxzG
+	 nu1NmVSp3/q7/fnASGIjGtqIsDY1iEaI1yVOCcj3e6RLIoB/Eg35+fXAYaDrYE6uboQjm
+	 N2EfPs+hM36wCsrTJF3JsI6cgu5ckUc2mrE9lMrD6/hRAN9DKIeb/ygz0E1a8ai5Os+Mc
+	 IjttndThnIwPISdGEMIuqC76psTlzJ+OUlixW891k0HEvG6kNpk1BZcrtOoZiUPzHsMGj
+	 MsjpA5AGrqXfVDmQnyh0Zzg+VdliSjUnNk/PZ5U2cWLq8pqJe/AEn07Jp7tgEbAVEbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAHiMNMu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xv3uyuhq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A47D6607F387;
-	Mon, 21 Dec 2026 17:35:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0DC607F3BC;
+	Mon, 21 Dec 2026 17:35:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAHiMNMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97CB61F000DB;
-	Mon, 21 Dec 2026 17:35:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xv3uyuhq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24891F000D9;
+	Mon, 21 Dec 2026 17:35:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874512;
-	bh=0Brir6d70JJLCn/Gud0dfgyNFVIQz71/GSNfot7xJoE=;
+	s=k20260515; t=1797874516;
+	bh=uOe30dFs8zsmuAidIZs1I2Ds30/QIh8OMm+A9i6t/eE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SAHiMNMuDnHtSNyi0C1bJqi4ak8VCXILyn1BK2U5bsTrZHcE4M6MfcMxUpYr8fODW
-	 WhsopqZn64JQ2cPyC39iCQ1oKqwzJozlewSBzSFGigCPDp4hq8o/kTJrXWMn4ox4Hc
-	 P/3T4P4FRTqBo2AgSjWZvHLE3d0shlzwyWZdmBg2LE7kZHXHGgw7DYhzaxEraEf2i3
-	 rdGP3bB7yoPk5f8QKrbJ84AagKgASXozbukLHX72xEojrktg3kzpRrxSn1hh/AYvRz
-	 YBX9U8y5v3LjlqrDrN5Ic2K80RbWJYF8/v+bZFZRlpu7kdFsArBjyP2CW+DSmqE/5E
-	 h2MFjCAwohoEQ==
+	b=Xv3uyuhqIvpfxe6+LvhZ0ZB4EhoGK5Tqo3fM7HfySHiuN5OpZVlVfDhaFZJCXaBjU
+	 WQETlaig2ajjas64h403hcRYtE8yzrYK1Q5xy2uRYh/y82XrrNSOH1/Bi4SMUN70c0
+	 UINwcmTVDVie5oMu0obp2qF5TVDvtAW+SRIXyEfi94DXtQnx8mxNdhlsYXNId1sKs0
+	 RcTM2lk/KRlYwD7KDuoakd7SIio+tdm5C4guhK8pQaBOGfZY9iy3Cqb6sbbQgw17+0
+	 hXGRdiEiUcFoAyD/8hsyijsUm5wdh8CiyXc0B893DH3PnSjOCCh2vRDlvuWWZN90hN
+	 J8Kn6MVB2s++g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Patrick Daether <daether@pd-digital.de>,
-	=?UTF-8?q?P=C3=A9ter=20Ujfalusi?= <peter.ujfalusi@linux.intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	cezary.rojewski@intel.com,
-	pierre-louis.bossart@linux.intel.com,
-	liam.r.girdwood@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	kai.vehmanen@linux.intel.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: soc-acpi-intel-arl-match: add rt712 on link 0 config
-Date: Mon, 21 Dec 2026 12:00:25 -0500
-Message-ID: <20261221171316.1184659-710-sashal@kernel.org>
+	rafael@kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	jirislaby@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] serial: 8250_dw: Add device HID for AMDI0021 AMD UART controller
+Date: Mon, 21 Dec 2026 12:00:27 -0500
+Message-ID: <20261221171316.1184659-712-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,251 +69,317 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bard Liao <yung-chuan.liao@linux.intel.com>
+From: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
 
-[ Upstream commit d25ac9e30cab579c1c99b8f541e092b40ee53012 ]
+[ Upstream commit 22a4e56a37c8b8badb325a55e72d626399070ffe ]
 
-Add rt712 on link 0 configuration on ARL platform. Export all supported
-endpoints and the endpoint will be skipped if it is not listed in the
-SDCA DisCo table.
+This ID is found on AMD V1202B.
+Like the AMDI0022 [1] this one works with the same match and the existing driver.
+Tested with a loopback cable.
 
-Signed-off-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Tested-by: Patrick Daether <daether@pd-digital.de>
-Reviewed-by: Péter Ujfalusi <peter.ujfalusi@linux.intel.com>
-Link: https://patch.msgid.link/20261002011532.3468261-2-yung-chuan.liao@linux.intel.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+[1] commit 3c35d2a960c0 ("serial: 8250_dw: Add device HID for new AMD UART controller")
+
+Signed-off-by: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
+Link: https://git.kernel.org/torvalds/c/3c35d2a960c0 [1]
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Acked-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Link: https://patch.msgid.link/20260813-b4-raven-ridge-uart-v1-1-fae442416ba1@beckhoff.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: ASoC: soc-acpi-intel-arl-match: add rt712 on link 0 config
-(upstream d25ac9e30cab5)
+**Backport `22a4e56a37c8` to the checked-out Linux `v7.3.6` tree.** Both
+local tables lack `AMDI0021`, and both already contain the descriptors
+this UART needs. The author tested the port with a loopback cable on an
+AMD V1202B. The two-line patch applies cleanly, and both patched objects
+compiled with the relevant configuration enabled.
 
-The local tree is **v7.3.6**. The commit adds one SoundWire machine-
-match entry so that Arrow Lake laptops with only an RT712 codec on
-SoundWire link 0 get a working sound card. Today in v7.3.6 those
-machines match nothing, and the fallback that would cover them is
-disabled on Arrow Lake (ARL). It is a 16-line, data-only change, in the
-same category as a device-ID or quirk addition, and it applies cleanly.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1** Record: subsystem `ASoC: soc-acpi-intel-arl-match`; verb
-  "add"; it adds an RT712-on-link-0 match configuration for ARL.
-- **1.2** Record: tags are SoB Bard Liao (Intel SOF/SoundWire
-  developer), **Tested-by: Patrick Daether** (a tester outside Intel),
-  Reviewed-by: Péter Ujfalusi (Intel SOF), Link to the patch.msgid, and
-  SoB Mark Brown (ASoC maintainer). There is no Fixes:, Reported-by: or
-  Cc: stable, which is expected for this review.
-- **1.3** Record: the body says to "export all supported endpoints; an
-  endpoint is skipped if it is not listed in the SDCA DisCo table". It
-  describes no symptom. The user-visible effect only shows up in the
-  code (Phase 5): without the entry, these machines get no SoundWire
-  audio card.
-- **1.4** Record: this is hardware enablement for an existing driver and
-  codec, not a disguised bug fix. Functionally it behaves like a device-
-  ID or quirk entry.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `serial: 8250_dw` · **Add** · Recognize the ACPI
+hardware ID `AMDI0021` for an AMD UART supported by the existing driver.
+|
+| 1.2 Tags | `Signed-off-by` Steffen Dirkwinkel
+`<s.dirkwinkel@beckhoff.com>` and Greg Kroah-Hartman
+`<gregkh@linuxfoundation.org>`; `Reviewed-by` Andy Shevchenko
+`<andriy.shevchenko@linux.intel.com>`; `Acked-by` Shyam Sundar S K
+`<Shyam-sundar.S-k@amd.com>`. Both `Link` values are recorded here. The
+commit has no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc`
+trailer. [AMDI0022 precedent, marked
+\[1\]](https://git.kernel.org/torvalds/c/3c35d2a960c0) · [Original
+submission](https://patch.msgid.link/20260813-b4-raven-ridge-
+uart-v1-1-fae442416ba1@beckhoff.com) |
+| 1.3 Body | The author identified `AMDI0021` on a V1202B and reported a
+successful cable loopback using the same match data as `AMDI0022`. The
+message gives no kernel version, pre-patch error log, or crash report.
+[Author’s report](https://lists.openwall.net/linux-
+kernel/2026/08/13/1900) |
+| 1.4 Hidden fix | The subject describes the change accurately. The
+functional defect is a missing hardware match for a tested UART. |
 
-### Phase 2: Diff
-- **2.1** Record: one file, +16/−0. It adds a static `arl_rt712_l0[]`
-  link table and one `snd_soc_acpi_intel_arl_sdw_machines[]` entry,
-  placed after `arl_cs42l43_l2_cs35l56_l3` and before `arl_cs42l43_l0`.
-  Classification: surgical, data only.
-- **2.2** Record: before the patch, an ARL machine with RT712 on link 0
-  and no RT1320 on link 3 matched no entry. After it, the machine
-  matches the new entry: `drv_name` "sof_sdw", topology `sof-arl-
-  dummy.tplg`, with function topologies via `sof_sdw_get_tplg_files`.
-- **2.3** Record: category (h), a hardware-enablement match-table entry.
-  It reuses the existing `rt712_0_agg_adr`, which has three endpoints
-  (jack, amp, DMIC).
-- **2.4** Record: the change is obviously correct and is an exact copy
-  of the pattern already used in this table.
-  - The only regression path would be a board that matches a *later*
-    entry today and also has RT712 on link 0. I checked:
-    - `arl_cs42l43_l0`, `arl_rvp` and `arl_sdca_rvp` all need a
-      different codec on link 0.
-    - `arl_cs42l43_l2` and es9356-on-link-1 would mean a second headset
-      codec, which is implausible.
-  - The RT712-VB + RT1320 entry comes earlier, so it still wins. An
-    RT712-VA + RT1320 board, which matches nothing today, would now get
-    a partial card (no amps) instead of no card.
+### Phase 2 — Diff analysis
 
-### Phase 3: Git history
-- **3.1** Record: `rt712_0_agg_adr` and `arl_rt712_l0_rt1320_l3` came
-  from 242200c297030, and the context entries from 3f17f5a1e2b2b. Both
-  are in v7.3. The file blob at HEAD is 1033f2d45c8ab, which is exactly
-  the patch's pre-image.
-- **3.2** Record: there is no Fixes: tag, so there is no target to
-  follow.
-- **3.3** Record: upstream order is 3f17f5a1e2b2b → 32f9c551a91a3
-  (SN624x entries) → **d25ac9e30cab5** → 51dc835b59cac (RT713 + dual
-  RT1320, patch 2/2). The commit needs neither 32f9c551a91a3 nor 2/2;
-  the upstream patch passes `git apply --check` on HEAD.
-- **3.4** Record: Bard Liao is a regular Intel author of these match
-  tables (242200c297030 and 3f17f5a1e2b2b are both his).
-- **3.5** Record: everything it relies on is in this tree:
-  - `sof_sdw_get_tplg_files` (`sound/soc/intel/common/sof-function-
-    topology-lib.c:31`).
-  - The "dummy" no-fallback logic (`sound/soc/sof/topology.c:2525-2560`,
-    `sound/soc/sof/fw-file-profile.c:72`).
-  - SDCA endpoint skipping, `is_sdca_endpoint_present`
-    (`sound/soc/sdw_utils/soc_sdw_utils.c:1975`, `:2137`).
-  - The rt712 codec_info entry (`soc_sdw_utils.c:324`).
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/acpi/acpi_apd.c` **+1/−0** and
+`drivers/tty/serial/8250/8250_dw.c` **+1/−0**. Two constant-table
+entries change. No function changes. |
+| 2.2 Before and after | In `acpi_apd_device_ids`, `AMDI0021` gains
+`cz_uart_desc`, which supplies the 48 MHz clock and UART properties. In
+`dw8250_acpi_match`, it gains `dw8250_dw_apb`, which allows the platform
+driver to match this HID and retrieve its standard DesignWare UART data.
+Both hunks affect normal device enumeration and probe. |
+| 2.3 Mechanism | Each table performs a distinct job. Generic ACPI
+enumeration can create a platform device, but that alone supplies
+neither the AMD APD descriptor nor a DesignWare driver match for
+`AMDI0021`. |
+| 2.4 Quality | Both additions exactly mirror the adjacent AMD UART
+entries. The change introduces no new clock value, register operation,
+probe logic, or API. Regression exposure is limited to devices
+presenting the newly matched ID. |
 
-### Phase 4: Mailing list
-- **4.1** Record: `b4 dig -a` finds a single revision, v1 `[PATCH 1/2]`,
-  dated 2026-10-02. The cover letter is "add rt712 and rt713 + dual
-  rt1320 configurations". Mark Brown's thank-you note (2026-10-26) says
-  it was applied to broonie/sound **for-7.4**. There was no review
-  discussion, no NAK and no stable nomination.
-- **4.2** Record: the thread went to linux-sound. It was reviewed by
-  Ujfalusi and applied by the ASoC maintainer.
-- **4.3** Record: lei finds no mail from the tester and no separate bug
-  report.
-- **4.4** Record: patch 2/2 (RT713 + dual RT1320) is an independent
-  configuration and is not needed.
-- **4.5** Record: no stable discussion found. The lei subject search
-  returned only unrelated noise.
+Local definitions: [AMD UART descriptor and
+properties](/home/sasha/linux-cve/drivers/acpi/acpi_apd.c:127) · [ACPI
+platform-device IDs](/home/sasha/linux-cve/drivers/acpi/acpi_apd.c:248)
+· [DesignWare ACPI IDs](/home/sasha/linux-
+cve/drivers/tty/serial/8250/8250_dw.c:908)
 
-### Phase 5: Code semantics
-- **5.1** Record: no functions are modified; the change is data consumed
-  by `hda_sdw_machine_select()`.
-- **5.2–5.4** Record: call path:
-  - `hda_sdw_machine_select()` (`sound/soc/sof/intel/hda.c:1310`) walks
-    `alt_machines` = `snd_soc_acpi_intel_arl_sdw_machines` (`pci-
-    mtl.c:64`, `:94`). It matches when the entry's link_mask is a subset
-    of the hardware's and all listed peripherals are present.
-  - When nothing matches, it falls back to a generated default SDW
-    machine, but only for `hw_ip_version >= SOF_INTEL_ACE_2_0`
-    (`hda.c:1398`).
-  - ARL uses ACE 1.0 (`mtl.c:808`, `:837`), so with no entry it returns
-    NULL and there is no SoundWire card: no speaker, headset or
-    microphone audio. The path runs at boot and probe for any ARL laptop
-    with this codec layout.
-- **5.5** Record: the same "rt712 alone on link 0 with dummy/function
-  topology" pattern exists for other platforms, and `hda.c:1438-1442`
-  uses the same "dummy" approach.
+### Phase 3 — Git history
 
-### Phase 6: Local tree
-- **6.1** Record: the file, `rt712_0_agg_adr` and the ARL SDW table are
-  all present. The missing support has existed since the ARL table was
-  added.
-- **6.2** Record: applies cleanly (verified with `git apply --check`).
-- **6.3** Record: there is no other RT712-only entry for ARL in this
-  tree.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The adjacent APD entries blame to `78d5e9e299e3`, and the
+serial entries to `cd16044d7c38`, both from 2022. The earlier
+`3c35d2a960c0` added `AMDI0022` to both tables and was in mainline
+v5.13. These dates establish the history of the precedent. A first
+affected release for the omitted `AMDI0021` was not established. |
+| 3.2 `Fixes` target | No `Fixes` trailer applies. I inspected the cited
+`3c35d2a960c0` and verified it is an ancestor of local `HEAD`. It
+enabled a sibling HID using the same two-table approach. |
+| 3.3 File history | Recent changes include `4226911d7296` converting
+fixed clock rates to `HZ_PER_MHZ` and `6d2d46274855` adding an unrelated
+I²C clock entry. The UART candidate is standalone. |
+| 3.4 Author | The author-filtered history through the candidate
+returned only this commit in `drivers/acpi/` and
+`drivers/tty/serial/8250/`. `MAINTAINERS` lists Ilpo Järvinen as
+DesignWare 8250 maintainer and Andy Shevchenko as reviewer. |
+| 3.5 Prerequisites | Both descriptors, the APD scan handler, and ACPI
+match-data support already exist locally. No prerequisite backport was
+identified. |
 
-### Phase 7: Subsystem
-- **7.1** Record: ASoC Intel SOF, laptop audio, PERIPHERAL to IMPORTANT
-  (consumer Arrow Lake laptops).
-- **7.2** Record: active subsystem. Match-table additions like this
-  routinely go to stable.
+### Phase 4 — Mailing-list research
 
-### Phase 8: Impact and risk
-- **8.1** Record: only ARL laptops whose ACPI reports RT712 on link 0
-  and nothing that an earlier entry matches.
-- **8.2** Record: triggered at every boot on such hardware.
-- **8.3** Record: without the patch the internal sound card is missing.
-  That is a hardware-enablement problem, MEDIUM severity.
-- **8.4** Record: benefit is moderate (audio works on affected laptops,
-  confirmed by a tester). Risk is very low: 16 lines of data, it only
-  matches configurations that match nothing today, and if the function
-  topologies are absent the result is an error message and no card,
-  which is the same as now.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
+`-a` found one revision, v1. Andy reviewed the code and suggested
+formatting the precedent as a `Link` trailer, which the commit does.
+Shyam checked AMD’s ACPI reservation table and acknowledged the ID. The
+three-message thread contains no objection, requested code change, or
+stable nomination. [Review
+thread](https://patchew.org/linux/20260813-b4-raven-ridge-
+uart-v1-1-fae442416ba1%40beckhoff.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
+Rafael J. Wysocki and Len Brown for ACPI, Ilpo Järvinen and Andy
+Shevchenko for DesignWare, Greg Kroah-Hartman and Jiri Slaby for TTY,
+AMD recipients, and the `linux-acpi`, `linux-serial`, and `linux-kernel`
+lists. [Original headers](https://lists.openwall.net/linux-
+kernel/2026/08/13/1900) |
+| 4.3 Bug report | The hardware evidence is the author’s V1202B loopback
+test. The ID-and-model archive search found the submission and its two
+replies. A separate incident report and the number of affected users
+remain unverified. |
+| 4.4 Series | One patch comprises the change. The referenced `AMDI0022`
+commit is the historical precedent. |
+| 4.5 Stable discussion | The stable-list HID search returned no
+matching messages through the archive client. Direct web access to the
+lore search page failed. I found no stable-specific technical objection
+or nomination. |
 
-### Phase 9: Synthesis
-- **For:** quirk/ID-style enablement for an existing driver and codec;
-  Tested-by from real hardware; maintainer-reviewed; pure data; clean
-  apply; all infrastructure present; ARL has no fallback machine, so
-  affected users have no audio today.
-- **Against:** it is not a crash or corruption fix; it went in through
-  for-7.4 rather than fixes; no explicit bug report was found.
-- **Unresolved:** I could not confirm which specific laptop model the
-  tester has.
+### Phase 5 — Code semantics
 
-Stable-rules checklist:
+| Step | Record: |
+|---|---|
+| 5.1 Changed symbols | `acpi_apd_device_ids[]` and
+`dw8250_acpi_match[]`. |
+| 5.2 Consumers | `apd_handler.ids` supplies the first table to the ACPI
+scanner. `dw8250_platform_driver.driver.acpi_match_table` supplies the
+second to the platform bus. `MODULE_DEVICE_TABLE(acpi,
+dw8250_acpi_match)` also exposes it for module matching. |
+| 5.3 Callees | `acpi_apd_create_device()` invokes the descriptor’s
+setup and passes its properties to `acpi_create_platform_device()`.
+`dw8250_probe()` reads port properties and the clock, obtains match
+data, and calls `serial8250_register_8250_port()`. |
+| 5.4 Reachability | ACPI scan → `acpi_bus_attach()` → APD handler →
+platform-device creation. Platform ACPI match → `dw8250_probe()` → 8250
+port registration. The trigger is firmware enumeration. Userspace serial
+I/O uses the resulting port. |
+| 5.5 Sibling patterns | Both `AMDI0020` and `AMDI0022` use the same
+pair of descriptors in this checkout. |
 
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Obviously correct and tested | PASS (Tested-by, data only) |
-| 2 | Fixes a real problem for users | PASS (no audio on affected ARL
-hardware) |
-| 3 | Important issue | PASS through the hardware-enablement/quirk
-exception |
-| 4 | Small and contained | PASS (+16 lines, one file) |
-| 5 | No new features or APIs | PASS (match entry only) |
-| 6 | Applies to the local tree | PASS |
+Call sites: [ACPI scan attachment](/home/sasha/linux-
+cve/drivers/acpi/scan.c:2309) · [APD device creation](/home/sasha/linux-
+cve/drivers/acpi/acpi_apd.c:209) · [Platform
+matching](/home/sasha/linux-cve/drivers/base/platform.c:1436) · [UART
+probe](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:624)
 
-Exception category: hardware match-table entry, equivalent to a device
-ID or quirk for an existing driver.
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138`. The Makefile also reports `7.3.6`. Both affected files
+exist, and neither table contains `AMDI0021`. |
+| 6.2 Backport difficulty | **Clean apply.** Both local files are byte-
+for-byte identical to their counterparts in the candidate’s parent. `git
+apply --check --index` passed for both hunks. Both patched objects also
+compiled in an isolated x86-64 build. |
+| 6.3 Equivalent fix | The local tables and path-limited history search
+for `AMDI0021` or `V1202B` found no equivalent fix. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It touches ACPI
+platform-device setup and the DesignWare 8250 serial driver, with its
+effect gated by one hardware ID. |
+| 7.2 Activity | Both subsystems are active. The latest 20 non-merge
+commits in each local subsystem include November 2026 maintenance,
+including 8250 build fixes and ACPI device-lifetime fixes. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems exposing this UART as `AMDI0021`, with AMD
+ACPI platform-device support and the DesignWare 8250 driver enabled. The
+V1202B is the verified hardware example. |
+| 8.2 Trigger | Deterministic during ordinary enumeration when the
+device relies on this HID. No unprivileged action or timing window is
+required. |
+| 8.3 Severity | **MEDIUM** functional impact. The affected UART lacks
+automatic support through this HID. The source and report establish a
+serial-port availability issue; neither documents a crash, corruption,
+or security impact. |
+| 8.4 Trade-off | **High benefit for the affected hardware, very low
+regression risk.** The port gains a tested driver binding. Two exact-ID
+entries reuse settings already used by both adjacent AMD UARTs. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The case for backporting rests on the local omission,
+the physical loopback test, AMD’s ID check, subsystem review, and a
+clean apply and compile. The benefit is hardware-specific. The original
+failure log, first affected release, installed population, and
+independent hardware retest remain unverified.
+
+**9.2 Record:** The local stable rules explicitly admit device-ID
+additions to existing drivers. [Local stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
+
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — Matches both sibling
+mappings; author tested physical loopback; both patched objects compile.
+|
+| Real user-facing problem | **PASS** — The local driver lacks the
+direct HID match for the UART identified on the V1202B. |
+| Important issue | **PASS under the device-ID provision** — Enables a
+usable serial port on affected hardware. |
+| Small and contained | **PASS** — Two insertions across two existing
+tables. |
+| No new feature or API | **PASS** — Reuses the existing driver and
+descriptors. |
+| Applies to this checkout | **PASS** — Exact parent blobs and
+successful indexed apply check. |
+
+**9.3 Record:** The applicable exception is a new ACPI device ID for an
+existing driver.
+
+**9.4 Record:** Backport the two entries together, without adjustment,
+to this checkout.
 
 ### Verification
-- [Phase 1] Read the upstream commit d25ac9e30cab5 in origin/master:
-  same tags as the candidate.
-- [Phase 2] Diff is +16/−0 in one file, data only.
-- [Phase 3] `git describe HEAD`: v7.3.6. HEAD blob 1033f2d45c8ab equals
-  the patch pre-image. 3f17f5a1e2b2b is in v7.3. `git apply --check` of
-  d25ac9e30cab5 succeeds. Mainline containment is v7.4-rc1. No commits
-  upstream reference d25ac9e30cab.
-- [Phase 4] `b4 dig -a`: single v1, patch 1/2. Saved the thread mbox:
-  cover letter plus Mark Brown's "Applied to for-7.4"; no objections.
-  `lei` search for the tester: no results.
-- [Phase 5] `hda.c:1347-1376`: subset match. `hda.c:1397-1399`: the
-  default machine needs ACE ≥ 2.0. `mtl.c:808`/`837`: ARL is ACE_1_0.
-  `topology.c:2525-2560`: dummy/no-fallback handling exists.
-  `soc_sdw_utils.c:2137`: SDCA endpoint skip exists.
-  `soc_sdw_utils.c:324`: rt712 codec_info exists.
-- [Phase 6] Listed every ARL SDW machine entry and checked the ordering
-  and possible collisions for the new entry.
-- UNVERIFIED: the specific affected laptop model and whether linux-
-  firmware/sof-firmware already ship the RT712 function topologies.
-  Without them the outcome is an error message and no card, the same as
-  today.
+
+- **Phase 1:** A path-limited subject search located the upstream
+  commit. `git show` verified its author, body, two links, and trailers.
+- **Phase 2:** `git show --numstat` and the full diff verified one
+  insertion per file. Reading both descriptors established the clock,
+  properties, and serial match data.
+- **Phase 3:** Targeted `git blame`, `git show`, release-tag ancestry
+  checks, and path-limited file, author, and symbol-history searches
+  established the sibling ID’s origin and the local prerequisites.
+  `MAINTAINERS` verified the reviewer and maintainer roles.
+- **Phase 4:** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch
+  identity, revision, recipients, and all three messages. Direct lore
+  web requests failed. Reading the downloaded thread and its public
+  mirror recovered the discussion. An initial archive-client
+  configuration error was resolved before running the report, series,
+  and stable-list searches. The cited historical commit was verified
+  from Git.
+- **Phase 5:** Semcode was unavailable. Source searches and function-
+  body reads traced both tables through ACPI matching, platform probing,
+  and serial registration. They also verified the generic enumeration
+  fallback and the two sibling mappings.
+- **Phase 6:** `git describe`, the Makefile, blob comparison, indexed
+  apply check, and local history verified the target and applicability.
+  The checkout’s `.config` disables both relevant options. I enabled
+  them in an isolated build. An initial temporary source copy exhausted
+  available `/tmp` inodes; a smaller staging layout succeeded. Both
+  output objects were x86-64 ELF files containing `AMDI0021`. The
+  temporary files were removed and the two checkout files remained
+  clean.
+- **Phase 7:** Separate 20-commit path-limited histories verified
+  activity in ACPI and 8250.
+- **Phase 8:** Kconfig, exact-ID comparisons, probe code, and the
+  author’s test support the population, trigger, and functional-impact
+  assessment. I did not independently run the hardware loopback.
+- **Phase 9:** I checked the local stable rules, confirmed the candidate
+  is in mainline history, and applied the explicit device-ID provision
+  to this tree.
 
 **YES**
 
- .../soc/intel/common/soc-acpi-intel-arl-match.c  | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/acpi/acpi_apd.c           | 1 +
+ drivers/tty/serial/8250/8250_dw.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/sound/soc/intel/common/soc-acpi-intel-arl-match.c b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-index 1033f2d45c8ab..5a088005b2219 100644
---- a/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-+++ b/sound/soc/intel/common/soc-acpi-intel-arl-match.c
-@@ -482,6 +482,15 @@ static const struct snd_soc_acpi_link_adr arl_rt712_l0_rt1320_l3[] = {
- 	{}
- };
- 
-+static const struct snd_soc_acpi_link_adr arl_rt712_l0[] = {
-+	{
-+		.mask = BIT(0),
-+		.num_adr = ARRAY_SIZE(rt712_0_agg_adr),
-+		.adr_d = rt712_0_agg_adr,
-+	},
-+	{}
-+};
-+
- static const struct snd_soc_acpi_codecs arl_essx_83x6 = {
- 	.num_codecs = 3,
- 	.codecs = { "ESSX8316", "ESSX8326", "ESSX8336"},
-@@ -589,6 +598,13 @@ struct snd_soc_acpi_mach snd_soc_acpi_intel_arl_sdw_machines[] = {
- 		.sof_tplg_filename = "sof-arl-cs42l43-l2-cs35l56-l3.tplg",
- 		.get_function_tplg_files = sof_sdw_get_tplg_files,
- 	},
-+	{
-+		.link_mask = BIT(0),
-+		.links = arl_rt712_l0,
-+		.drv_name = "sof_sdw",
-+		.sof_tplg_filename = "sof-arl-dummy.tplg",
-+		.get_function_tplg_files = sof_sdw_get_tplg_files,
-+	},
- 	{
- 		.link_mask = BIT(0),
- 		.links = arl_cs42l43_l0,
+diff --git a/drivers/acpi/acpi_apd.c b/drivers/acpi/acpi_apd.c
+index e7366fcb76eeb..9fc667d6776c8 100644
+--- a/drivers/acpi/acpi_apd.c
++++ b/drivers/acpi/acpi_apd.c
+@@ -256,6 +256,7 @@ static const struct acpi_device_id acpi_apd_device_ids[] = {
+ 	{ "AMDI0015", APD_ADDR(wt_i3c_desc) },
+ 	{ "AMDI0019", APD_ADDR(wt_i2c_desc) },
+ 	{ "AMDI0020", APD_ADDR(cz_uart_desc) },
++	{ "AMDI0021", APD_ADDR(cz_uart_desc) },
+ 	{ "AMDI0022", APD_ADDR(cz_uart_desc) },
+ 	{ "HYGO0010", APD_ADDR(wt_i2c_desc) },
+ #endif
+diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
+index 51d026f20825a..4588e9cf0389d 100644
+--- a/drivers/tty/serial/8250/8250_dw.c
++++ b/drivers/tty/serial/8250/8250_dw.c
+@@ -910,6 +910,7 @@ static const struct acpi_device_id dw8250_acpi_match[] = {
+ 	{ "8086228A", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "AMD0020", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "AMDI0020", (kernel_ulong_t)&dw8250_dw_apb },
++	{ "AMDI0021", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "AMDI0022", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "APMC0D08", (kernel_ulong_t)&dw8250_apmc0d08 },
+ 	{ "BRCM2032", (kernel_ulong_t)&dw8250_dw_apb },
 -- 
 2.53.0
 
