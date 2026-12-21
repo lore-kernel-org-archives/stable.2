@@ -1,97 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877102;
-	b=apLk00NWcrqvxIhW9wTJ/w/x47mqAfzA5LEqRwJS/O0jfNIDomtyRiYSCzdtrn+iFGgf
-	 r7V0rixTedxK5B+4GLd/EnJLTzw+DXhcxE+lqDoHIeiWQlTRG79kmG49ViywZYsn4C7SA
-	 BhBrHbPn9cJHWAhFFwmMUJh/ZIiHQPdpYaKUios9RaLiEvCAtNKTdKWZLMZMm4Oan1t0/
-	 sousniVmezUYnCbp6ut7U/WfiUkeQzcIJXd0BHCk1cxkkHJke4zCm9U21U+24UgnTTgVi
-	 xPUaoP4c26157rc3fsJTPdnaXb9SSFct0VlsRw6y2kCmpoEUa5ZGlJ5bvuxzLb1Y9QA==
+	t=1797877140;
+	b=mT2+kLEXvr8ke7AKXewEXzFgvxhOChwXPx4l7to8bsFUeButSC2onVZg2crsS3/SUPdr
+	 qWqUsDiwb2Hl+Qa9bCymKJZWPsCpgCyqR0iIPWWO0Z0dYEUhCNdCyCSx8ihYLAcHgTv6F
+	 Ow/GWZ47k02Gnbh9jlMnHHvjQezqW5D0kQpzIzrlxJm+OhN6b/VBhYwPz2ttXhY/uEdob
+	 zajLOXNffyE4An3MB84oiBf1AbajH8pcDhJVh11iBBNsDGCKvryGnZ4iZEtVAMaWh+Uzq
+	 dWbBVvsZ4/jjZIznr4BkjqezfI8QZnnSWyEvyrOhc5jeTjnk0+oGNH0btZvm5znIC1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877102;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=sut8fxs2dhXYQ0BhQtu1URtOHnNarlhs5lxx1cYVFbc=;
-	b=zJHV+F8jtDwjpplx1HAghIrxU3AVR+RBFMPfC5leyXTIefUFRr4+R4jh7no+h9Du1tJb
-	 6fjprnVX/TN7hnuEzMd22EiqmS0W8chZaiXP/+ck0rWjQ0B+yD3Cd12pAvSkfxHGFJTc1
-	 pC5gMXFnkY4x3voP2MgfKJ6+u8lITeRwD4kkeZ8b5pa+/p3ELj1goDSrV9JXjnkdS+/ic
-	 YCp7dj14vmqX6f0ZALwcTFqm3LWBBgzDyuval+Aa2OtdRGQb/6gCK7H5VeYCsotPSllnr
-	 xn0Lv7Tyy97JAL47VcJ2ENyAQ9DmxCESTfTxW8AB9hKbfs/apK84ZUH17SUnOM3KiDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877140;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=sLpNo2pINvVR35pjwvYW2o4nIvZN63DrF8R7k/53txc=;
+	b=zqoxCnUup6yhOQaNV1+SNKDo0kxutKX0MYsOHOz95IMtBbYaQ5/l7ZgWeNgndhA/iqP3
+	 CtQOQXm8uWyqqLxvk0QiEd+QYCjStYWwKeHJSJSYdPzFzLS2IB8Fsfi6Uix03UilKDUYE
+	 nxmKmKKWZN6dYyaK7vCcv1Y7pLpOJiMUMlFXmvDaPjGqQBD+G+be7KdF5KJFExlMh2YSK
+	 WLS+iDEVNxQvgx/tbyOjY/mNuYDAbamBYON0zxZUmpVd63UxvUvp7uvuhC6j2qYzgmr3h
+	 kWX/OkJjP5dOfSFQoyo5HYBINUhDrCzZBVC3+6ZsbdIsemjSXbT9nnzf7L2q3oH/acg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zEwqkm7a;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HYCGYgms;
+	arc=none smtp.remote-ip=54.206.16.166
+Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDCEC606EB31
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 18:18:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDCEC606EB31
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D1A606F39F;
+	Mon, 21 Dec 2026 18:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03D1A606F39F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zEwqkm7a
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1a3c08d6928so6522036c88.0
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:18:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797877101; x=1798481901; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sut8fxs2dhXYQ0BhQtu1URtOHnNarlhs5lxx1cYVFbc=;
-        b=zEwqkm7aGvAt9cWDn4li7ayo+iWayrkwn9nPWDXlIKRByuSQd18c1kqGBlQ2gfzEwu
-         5McxttT89c+K3U9MTLrlc4rnpNwHNEETlsJmh2+vtxSOGoEfan+WdA03ArPgarKyyFoQ
-         Joct3Zab9a4xe4S3Zg4NQv0cbHYNEkBb2e6T3d/LmfXAat7ulTwNgC7k0FBCVhQYrc4Q
-         gMyAH1j2s0jYc2rTUXuxNH49q54gcRhb2ocVfWVFPOAJ9Qrz8Dvgv5yhr68HBQ7UJrKT
-         vVfAdOq/kqjF8rXG7TqRnw3FYLRPvHNE2B6JY/GiGXcdFeIqDbC6izGv+z4FPWL/bwp9
-         0Spg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797877101; x=1798481901;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sut8fxs2dhXYQ0BhQtu1URtOHnNarlhs5lxx1cYVFbc=;
-        b=hP7yuXClQ3xSfs48TurLU1UhbwbhzfhqDJU/+ROQN2kQMRRWGIpT/xrWEc8K1lHQi7
-         OjofH4logeTd59lGfN0gLWHp7PBhoyb76becztF+9FpPf6oWJXwKPYayVWJF5YGU+fqd
-         BHrYbiAm9SC0GiBPCqORXzeCZs8hoa8wKKvBpQCeo6ejmMIJcH7Dyxp8Zu3q1e6aYcXq
-         bRktO/9GWZEakCaWsTrt0HCA0Vitpn51j+R5S99NYTZT+ozBdTx+/ZdCKl+fmIt7vtIJ
-         0V+LKrbCsPfi1HsAbeTOn7sRRJ0XK6QQ6odF1wgeJmEYTj1nGGflCau1pduU+qb3VTup
-         j0bA==
-X-Forwarded-Encrypted: i=1; AL+hErFPA201oyrS3JD5N2m/zD1ONiUqOAToiH/F5zk8NgeVSuqWGHac0ca7YN7jiVYOAMEsZhmE1iM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGW5MXBEu9L+wAVYYXm5fHtyMFxjY79PpnECg/hiR0NbFJHpwy3
-	tG30/tyzng8lRCC3wzp9nADjuOVg3Gz7ZR9fvt1DeKUOT/gCfT1rmUsQ
-X-Gm-Gg: AZFdTZdr6D6u8pmwFWe5tsfXi+0ojAENZiENHoBrNzHhsnNHFKAtlJTlJQGIgeriZ6k
-	YCSJ8TIOaODf4ekwEyPWaYmsS3SNBS3DjTXx/1sHHMZmTIaop8kahAUv3gpoVBIlKU2D+Q3kp9n
-	47fmtMND71aSMPKp3+TqTIAmhPN75nACmbGf0Caw4AOjcfAMB6OJua4w/YMddZDihc62D4YDg/K
-	S0UknibnSzZQ3/Peovej9KbvA7vzDD7H2z2jwT2QJl8EwDFL5lM+pmtdbIzJQ00uHMTif8XDY7X
-	Oh5FIscP57fH6jCDdXpr1qPIyCTud1Ck7FMQSfOgzRgsq++g4Z1nyGkq5UQJyoliPb7gBHTTkjt
-	WzaQhvnLL3nwbQ9qjgx4lRBIJXR1WByBDCFkbV/fOgwAiqMXPgIBh328zF7gbLPj7R59ZBuO0so
-	pX7/+0//vMOZJ8qr9/sNbNhQac7NQIvdTR/3w6az6naVSPyQpt4IE5Yq2RAPFJGzAqMNsGqgqyW
-	zYC5JKSXuwtXEvARecx+XWq5w/3VSduTmxkKNOJUc7z3kf7k7T1eLUk4Cqbb4dTFdvjC9uuIJwa
-	q4vyO5zbEzN+PMeUNGPmnL2aIiHMxS4jvje0GBEG1f/bOsqSLwc+Z91y0CobrtbygdBGRa33SMM
-	Ak6sltR16L6eytQEp
-X-Received: by 2002:a05:7022:e886:b0:1bb:1c51:64d9 with SMTP id a92af1059eb24-1c1506b6a39mr9523529c88.20.1797877100838;
-        Mon, 21 Dec 2026 10:18:20 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:2160:8954:6bc2:ce8c])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm25273426c88.12.2026.12.21.10.18.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:18:20 -0800 (PST)
-Date: Mon, 21 Dec 2026 10:18:17 -0800
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: patches@lists.linux.dev, stable@vger.kernel.org, 
-	Manuel Ebner <manuelebnerli@mailbox.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Jonathan Corbet <corbet@lwn.net>, usbb2k-api-dev@nongnu.org, linux-input@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3-6.1] Input: yealink.rst: Fix wording,
- quotation and typo
-Message-ID: <aylspqP1QxkJMR3d@google.com>
-References: <20261221171316.1184659-1-sashal@kernel.org>
- <20261221171316.1184659-359-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HYCGYgms
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797877091;
+	bh=sLpNo2pINvVR35pjwvYW2o4nIvZN63DrF8R7k/53txc=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=HYCGYgmsbewSIhTWSVuU1Gov3I+dh2VS/Yg2XAmc2u2buU6zjhsjphgK4uYIZdNoX
+	 hIzZrEmubQ7EAc8wkgfPc02nOyrFwM1ZBJXZf9DbqvDzjyBE4uEDAMyvdscKzygyQ/
+	 0e1JMuFJiPbf+ie25W8svSe3zNiEc766eOH8YsQ4=
+X-QQ-mid: esmtpsz21t1797877065ta47c4b2c
+X-QQ-Originating-IP: 5stE9zvly0qguQTnPf7+e4Iv5Czv3O3k17Bu0wNEkgo=
+Received: from localhost.localdomain ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 22 Dec 2026 02:17:28 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 10820216234485640409
+EX-QQ-RecipientCnt: 9
+From: Wentao Guan <guanwentao@uniontech.com>
+To: tglx@kernel.org
+Cc: peterz@infradead.org,
+	naveen@kernel.org,
+	mhiramat@kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	zhanjun@uniontech.com,
+	Wentao Guan <guanwentao@uniontech.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] kprobes: Preserve active probe state during task cleanup
+Date: Tue, 22 Dec 2026 02:16:49 +0800
+Message-ID: <19C8AD8157E02B57+20261221181648.12454-2-guanwentao@uniontech.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,37 +73,103 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221171316.1184659-359-sashal@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: M7X7yVfbYH5WgcazE8jXWy1I4l4HodBp3AqxnWRZWjP2+IFr49B97+57
+	KMxO/HFZ4fx/+sW02eOMBZBj4RhmEdLmketDjKKTt4ok2AvJk+1rM4A+kki9HA3U+gDNvP6
+	ycr90TTcoNrw5PKn0PRhPGgZ6V8I+0df2lx1p5jZDQeBiP80ezSgWL9MBXUG46SJK8dutY2
+	e9UX/at6kNRBirgcYEOwf4h258jQJ8jaX+4z7nnetCVYrWGCkt0bs/QpLpkFCDdTmvvFrtf
+	5YN6ti/ArcrT/71Mctr+f0rGR3VOZhX7NhMBvueq5SjJX8BCGaU75p9tCfz4q4BiuqtRjFv
+	qo7HgiMGwNzbxCEHx6XfTPUOjmKnIyTpn81TTe6UzMy/f7fytFWYCfmVe2tPLP1ez0mUrE6
+	TIigWN8Fl6ndX03A9e0Eia0Pl2wE7wSqTNq/TnerWeCGQWWAk9tLluoAt2LCLBmypwcsgjs
+	CSrwsPypmtusbRZ7LiILSkTPQrgUzkW1eedlqHxW212/hxNU5hSj5xcbSWlVyoKSBighzXv
+	YFL9GzW0VK8H+5ng1fK9SPfE/NDqW3iB6Tnz3BCA39DcVa43L9mOSIp6tLAeoBF5lWtHZSx
+	sChy1ooLkUUZ4H8OgrxVHq2KW4fMcN6vskqqCJ7ZvKMIhA9u+Kvepy0gyVhIPy53SseTkf7
+	TEJnmR/QEjHkQAWej1tokfkQrWga53WT5jri9tusfFkZk0Z6SVk7JcHYz+xD8Zvbn1ykIEI
+	vw9fEtXKIBHqF0OPrQ/LSOGeisnPqPNxds9m4OPXsMGqLdnmbv4QirOEo1ZgKkhER1ATBCT
+	aobW2HOhk5rBf/r7exhAgC2liKq2+oXKtN8QiXYV+0Ge/dfSV6AuuwdSvETiMRB16NDOEF+
+	8aCXYak1otGP2oIA/4Xn4BAlp0JKX9cn0MRLQ+UKsnJa3nHj278rNS4bZdIRg62ub6R873G
+	AHLpMJk8A+jMVN/TBHijRuBGiW4v5g8+HeinVzvAIJCQ2slX3k+mJ9fyZwLoZVuMbYhlkfL
+	roy3GSMOESBCVQe6ts9BEC49JenLgiudMBQav7zMwbiL024ekc
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 
-On Mon, Dec 21, 2026 at 11:54:34AM -0500, Sasha Levin wrote:
-> From: Manuel Ebner <manuelebnerli@mailbox.org>
-> 
-> [ Upstream commit e0e7f6cc8d81ef39293fbe0d19141680ec414599 ]
-> 
-> Improve readability.
-> 
-> Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
-> Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-> Tested-by: Randy Dunlap <rdunlap@infradead.org>
-> Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-> Message-ID: <20260908115551.1345764-2-manuelebnerli@mailbox.org>
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
-> 
-> LLM Generated explanations, may be completely bogus:
-> 
-> I recommend backporting `e0e7f6cc8d81` to the checked-out **Linux
-> v7.3.6** tree.
+With CONFIG_KRETPROBE_ON_RETHOOK disabled, kprobe_flush_task() can run
+from delayed_put_task_struct() in an RCU callback.  A probe handler which
+enables bottom halves can thus let task cleanup interrupt an active probe.
 
-Yes, that will undoubtedly be the most important stable fix ever.
+kprobe_busy_begin() replaces current_kprobe with kprobe_busy and changes
+kprobe_status, and kprobe_busy_end() clears current_kprobe.  Without saving
+the interrupted state, the probe can no longer finish correctly.  On arm64,
+the single-step completion breakpoint loses its context and falls into
+DBG_HOOK_ERROR, resulting in:
 
-Sasha, you may pull whatever you want into stable trees you run, but can
-I be please left out and not CC-ed on this crap? It is not good for my
-blood pressure.
+  Unexpected kernel BRK exception at EL1
+  Internal error: BRK handler: 00000000f2000006
 
-Thanks.
+The relevant call chain is:
 
+  _raw_spin_unlock_bh
+    do_softirq
+      rcu_core_si
+        delayed_put_task_struct
+          kprobe_flush_task
+            kprobe_busy_begin
+
+Save current_kprobe and kprobe_status before switching to kprobe_busy.
+After recycling the task's instances, restore them before preempt_enable(),
+matching the preemption disable in kprobe_busy_begin().
+
+Tested on arm64 with the out-of-tree vfs_monitor kretprobes.  An unpatched
+kernel repeatedly produces the BRK error during UnixBench shell8.  With
+this change, three consecutive complete 60-second runs pass, with no
+unexpected kernel BRK exception and no rejected single-step completion.
+
+Fixes: 670721c7bd2a ("sched: Move kprobes cleanup out of finish_task_switch()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
+---
+ kernel/kprobes.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index e5867faeac6f3..291d2cdc324f8 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -2408,13 +2408,21 @@ NOKPROBE_SYMBOL(recycle_rp_inst);
+  */
+ void kprobe_flush_task(struct task_struct *tk)
+ {
++	struct kprobe_ctlblk *kcb;
+ 	struct kretprobe_instance *ri;
++	struct kprobe *saved_kp;
+ 	struct llist_node *node;
++	unsigned int saved_status;
+ 
+ 	/* Early boot, not yet initialized. */
+ 	if (unlikely(!kprobes_initialized))
+ 		return;
+ 
++	/* RCU callbacks can interrupt an active probe. */
++	saved_kp = kprobe_running();
++	kcb = get_kprobe_ctlblk();
++	saved_status = kcb->kprobe_status;
++
+ 	kprobe_busy_begin();
+ 
+ 	node = __llist_del_all(&tk->kretprobe_instances);
+@@ -2425,7 +2433,9 @@ void kprobe_flush_task(struct task_struct *tk)
+ 		recycle_rp_inst(ri);
+ 	}
+ 
+-	kprobe_busy_end();
++	__this_cpu_write(current_kprobe, saved_kp);
++	kcb->kprobe_status = saved_status;
++	preempt_enable();
+ }
+ NOKPROBE_SYMBOL(kprobe_flush_task);
+ 
 -- 
-Dmitry
+2.47.3
+
