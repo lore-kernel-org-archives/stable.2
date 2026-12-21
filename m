@@ -1,67 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875115;
-	b=0m+giXOpkp4yHhfskT4QeBKLHUINLf4itrvDB53KNNWGa+yQRz2VaT5rauDkAXGrqbVl
-	 kSdEQzLrvLzJ4dC8tHSj3QtI49J5GKXAk5CCVMKSJgPvR6PFoaNokit8070yq4aB7jcku
-	 HOg57JTxPf/MjZnIYOSYqHVenmKKKy+IY6ToCW0RUGLgeDLEr0KWoXI0UDjicryOtmD7L
-	 GBkQ9fd2HmX2nea1pWr8dlbGurKfqG1JBJVHHV4vKbAYnhE7SkqD+L+dMIvSZzGxeVwHc
-	 v8rQ2dbbfOtomVrEjWYkI83yYZpdcSgSh6kWwbwuiV9j2ER5ULZGTtRnTMNdJYOeSqA==
+	t=1797875110;
+	b=owtQSmeHic9lnaK6RqqJ3jd5M1cN5CQM1R3oOwxh8U7/zSnpxgijOTzqBXMQ8slxFxka
+	 PRSmyG/ppRyaCdcpYwZ5DT8oOhicH3IVFAH/aIXw4Jk9wnbz0+aOSEGUCPtfQiBlqKdEq
+	 pJbRvUMLpi7mdVkpa2Bm/DSa0oFP91qM3jmmxUhHwE9btCVnLjN9jt+bsK5R2lcsxNkwR
+	 3rTbq9x+wcHJpoLcbXV360/afV1M3BEIRisJa0i4WAW+s0SIVu75AKujfUCJRuyAsWDo1
+	 TtUDyIaCdcJ6DDr4P17iLAoQhU15EQPTscnZ5sLoeCWrSi0jxB+ZBPGg6VAo3/VqQog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875110;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=FBYqGOxtYCs9pXO/PnxR0Ym3b1P5YIZ2DFl9aT1sgVo=;
-	b=VTSrKAUe8UJA+0agN1xPv0iV7WbZONgK8iZTA17V8KRAmF+GIVZdybxIeNeknTio4QHf
-	 YL7NCW8qyFtglxo0YrTcDWsdLwTr+zVaG2D6yWjPjgatkEDD/71jfVpaYXnXjRtk29ACY
-	 Fzq9oM0GYl69pT2Wx6eSaJzFBc3GNvt3ncO/f9lAOBk/pItpMdp13Bol2AVa9kun3yc7B
-	 Ff7NZwlFHgY4Hapm/z9TGg9YjMTsh1YRuPcASl4x4rQ4EW4T06TTeMj/iqA0z4/HPfAWm
-	 X5g9yKPsxG/s1FmJUx15feXCGj2difWdTIVAVyoTsy/MAqBSydxlGlyZKlqprG4nV1g==
+	bh=9xuagZkuXAQHxK47yJVZHGVDqc/3JI0NGogcyjrSY30=;
+	b=Jpt/0JvdI7b42XpV7Zky/9Ji/cVujmPOcsxELc9R+qh7a84pM0v3L1d72SodG4g60CIv
+	 2B4yoCvUMh7l7dL0jiWdhL6BRkfkY/dzF3zaqJdvGYd4cP9Au6VBYpPkRq6pRwWHJoM2Y
+	 gmokOuac4bOPddp4EgDBzte3OsibgqnFZl8i0P/ovdj+HhxhtGZGhK4YOhtmzYhecBN/7
+	 EqZquRZiabZ/FItfnOLX9ywhUeMJqRG3N65eXXUFredmjfo6upyPGCVUeGMeLnKGsYFDm
+	 PsXcflzyGkiR714ztG2yJMWfopLbCnlyz5Q6+S5NhKvqF4ikmRQDdgc5WDnSVb+aHVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34B9Eee;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZB8baUq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E305760895D1;
-	Mon, 21 Dec 2026 17:45:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40CF60894C1;
+	Mon, 21 Dec 2026 17:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m34B9Eee
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037091F000DB;
-	Mon, 21 Dec 2026 17:45:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZB8baUq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 918F31F00AEB;
+	Mon, 21 Dec 2026 17:45:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875114;
-	bh=FBYqGOxtYCs9pXO/PnxR0Ym3b1P5YIZ2DFl9aT1sgVo=;
+	s=k20260515; t=1797875109;
+	bh=9xuagZkuXAQHxK47yJVZHGVDqc/3JI0NGogcyjrSY30=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m34B9EeezfNKO3MCeJNyaMxxLSFmvk1Ikds4RnkXW64CveFwLXPPV2ohdW8+Yc9sk
-	 7lgShHQ6XPKRZQxA0DxGQq3KCGXp8vQLRt0ROWLQe8dCQEPqvDDZLkdLt3tjmRWRI9
-	 KKoBmpYWLhGJgyTdK3anXKPX8NorhT/S4XFlOP5ezJ2iouG3kPTwLv0tQGXjmfSFVm
-	 Om7Vfi5ytfrHJ24bvAQuqANcPcM7K/aOzNN4nd5I2Ar3hTzU+jVYwpjWbfv5Zt3LKh
-	 GoGolh8kO30qwdRjTZqshWd0mqz0lty6dy23diQpCniIFRrM6zVD6pqDEFf32yxgX0
-	 l5v2NOzwxzYAg==
+	b=QZB8baUqxILeRsiWX+bmLRB3F5iaZaUyDTJM47pEMe4Zhv+Rxb3YRncI/jwqDlmbc
+	 zZfQBZRsYgUTgSY4/lztHxml/0VAu7dgIz4Rh393GP3/N51kM8fiqcungn2MDGrqzL
+	 3xoALqoHXhU5US1ywdYGoHzK96f9NgE5H+mZ7qCwwNRrcvXWOs6TnSpwcGXlyKRRJF
+	 h6WInviyccRu2TmQHNLE9SXMCO1TN+sMxMLC1tY85DvaIYoEhV5PjUv7nifulAfCR4
+	 nUEsmGm2KHOXRxzTv+YDjiyCMAtuO7QqvO1XjDFF5Ot3uMwlDH1SPFO9GgXdWJZqoH
+	 Z4guPxHrZYEvQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Austin Zheng <Austin.Zheng@amd.com>,
-	Dillon Varone <dillon.varone@amd.com>,
-	Alex Hung <alex.hung@amd.com>,
-	Dan Wheeler <daniel.wheeler@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
+	"Dr. David Alan Gilbert" <dave@treblig.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	harry.wentland@amd.com,
-	sunpeng.li@amd.com,
-	Rodrigo.Siqueira@amd.com,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amd/display: Fix Order Of Operation In Calculate Flip Schedule
-Date: Mon, 21 Dec 2026 12:06:04 -0500
-Message-ID: <20261221171316.1184659-1049-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] usb: typec: mux: ps883x: disable USB4 on incomplete USB4 platforms
+Date: Mon, 21 Dec 2026 12:06:01 -0500
+Message-ID: <20261221171316.1184659-1046-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,384 +71,427 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Austin Zheng <Austin.Zheng@amd.com>
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
 
-[ Upstream commit fbb1f99de47c948c2b1df36cb240cfd9d69f3a30 ]
+[ Upstream commit 647f31f34d4010fa565de284ef4a5bbd099f6575 ]
 
-[WHY/HOW]
-Tno_bw_flip is a time so it should be a part of the denominator in
-the bandwidth calculation.
-Fix order of operation so Tno_bw_flip is properly accounted for
-when calculating the lower bandwidth bound.
+On Qualcomm X1E80100 / X1P42100 platforms using the Parade PS883x
+retimer, hotplugging USB4-capable docks such as the Lenovo 40B0 can
+result in working USB but no DisplayPort output.
 
-Reviewed-by: Dillon Varone <dillon.varone@amd.com>
-Signed-off-by: Austin Zheng <Austin.Zheng@amd.com>
-Signed-off-by: Alex Hung <alex.hung@amd.com>
-Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+When the dock negotiates USB4, the retimer receives TYPEC_MODE_USB4
+and forwards it via typec_mux_set(). The qmp-combo PHY then selects
+USB3-only because no classic DP altmode SVID is present in the state,
+leaving the DP transmitter and AUX channel disabled.
+
+Reject USB4 with -EOPNOTSUPP on platforms whose USB4 / DP-tunneling
+stack is not ready yet. The Type-C stack then falls back to USB3 + DP
+Alt Mode. DP altmode configuration continues to use the existing
+ps883x_set() path.
+
+Use a machine-compatible table rather than a DT property so the quirk
+stays inside the kernel and can be removed later without creating ABI.
+
+Assisted-by: Grok(xAI):4.6
+Tested-by: Dr. David Alan Gilbert <dave@treblig.org>
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Signed-off-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Link: https://patch.msgid.link/20260922-ps883x-disable-usb4-v5-3-02c0414978e6@oldschoolsolutions.biz
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checkout is v7.3.6. The flip-schedule formula in that tree still
-subtracts a time from a bandwidth, and the correction belongs in this
-tree.
+I recommend backporting this to 7.3.y. The patch applies cleanly to
+v7.3.6, and the USB4 code it guards has been in the driver since v6.19.
+One caveat: for the Lenovo 40B0 dock named in the commit message, it
+also needs its two sibling patches from the same series (details under
+Concerns).
 
-## Phase 1: Commit message forensics
+## Phase 1: Commit message
 
-**Step 1.1**
-Record: [drm/amd/display] [Fix] order of operations in the DCN flip-
-schedule bandwidth floor so `Tno_bw_flip` is treated as a time.
+**Step 1.1. Subject**
+- Record: [usb: typec: mux: ps883x] [disable] Reject USB4 mode in the
+  PS883x retimer on Snapdragon X platforms, whose USB4 support isn't
+  finished, so the link falls back to USB3 + DP Alt Mode.
 
-**Step 1.2**
-Record: Reviewed-by: Dillon Varone <dillon.varone@amd.com>. Signed-off-
-by: Austin Zheng, Alex Hung, Alex Deucher (Sasha Levin ignored). Tested-
-by: Dan Wheeler. No Fixes:, Reported-by:, Cc: stable, or Link: tag.
-Absence of Fixes/Cc stable is expected for this review and is not a
-negative signal.
+**Step 1.2. Tags**
+- Record:
+  - Tested-by: Dr. David Alan Gilbert.
+  - Acked-by: Heikki Krogerus, the Type-C maintainer.
+  - Signed-off-by: Jens Glathe (author) and Greg Kroah-Hartman.
+  - Link: patch.msgid.link/…-v5-3-….
+  - Assisted-by: Grok.
+  - No Fixes:, Reported-by: or Cc: stable tag on the commit itself.
+    However, the v3, v4 and v5 cover letters all Cc'd
+    stable@vger.kernel.org, so the author meant the series for stable.
 
-**Step 1.3**
-Record: `Tno_bw_flip` is a time and must sit in the denominator of the
-lower-bound bandwidth calculation. The message does not include a stack
-trace, a user report, or a kernel version. Root cause as stated by the
-author: operator grouping, so the time is subtracted from a bandwidth
-instead of from the time budget.
+**Step 1.3. Commit body**
+- Record: On X1E80100/X1P42100 with the PS883x retimer, hotplugging a
+  USB4-capable dock can negotiate USB4. The retimer then forwards
+  TYPEC_MODE_USB4 to the qmp-combo PHY. The PHY sees no DP SVID and
+  selects USB3-only, so DP is dead: USB works but there is no display
+  output.
 
-**Step 1.4**
-Record: Not a hidden bug fix. The subject and body both describe a real
-arithmetic correction.
+**Step 1.4. Hidden fix?**
+- Record: This is a platform workaround (quirk) for a user-visible
+  failure. It isn't a feature removal: USB4 cannot work on these
+  platforms in this tree anyway (see Phase 6).
 
 ## Phase 2: Diff analysis
 
-**Step 2.1**
-Record: Two files, four changed lines of logic plus the matching debug
-prints.
+**Step 2.1. Scope**
+- Record: One file, +37/−0 lines. It adds:
+  - a compatible table;
+  - a `disable_usb4` bool;
+  - the helper `ps883x_should_disable_usb4()`;
+  - an early `-EOPNOTSUPP` in the `TYPEC_MODE_USB4` case of
+    `ps883x_set()`;
+  - a probe-time `dev_info`.
+- The change is surgical and limited to one driver.
 
-- `dml2_core_dcn5_calcs_dchub.c` in `dcn5_calculate_flip_schedule`
-- `dml2_core_dcn6_calcs_dchub.c` in `dcn6_calculate_flip_schedule`
+**Step 2.2. Behaviour change**
+- Record: Before, USB4 mode programmed `CONN_STATUS_2_USB4_CONNECTED`,
+  and `ps883x_retimer_set()` forwarded the state to the PHY mux. After,
+  on the listed machines, `ps883x_set()` returns `-EOPNOTSUPP` before
+  touching registers. `ps883x_retimer_set()` then returns early without
+  forwarding, and `pmic_glink_altmode_enable_usb4()` only logs the
+  error.
+- The DP and TBT altmode paths and the USB2/USB3/SAFE paths are
+  unchanged.
 
-Scope: single-subsystem, surgical. No API or structure changes.
+**Step 2.3. Bug category**
+- Record: (h) hardware/platform quirk. It works around software support
+  that hasn't been written yet, which leaves docks and Thunderbolt
+  cables without DP output or USB networking.
 
-**Step 2.2**
-Before, the VM register-limit candidate is:
-
-`hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip`
-
-That is `(bytes / time) - time`. After, it is:
-
-`hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip)`
-
-That is `bytes / (time - time)`. The path is the immediate-flip lower
-bound inside mode validation (`use_lb_flip_bw` on DCN5, `GPUVMEnable &&
-flip_enable` on DCN6), not an error path.
-
-**Step 2.3**
-Record: Logic/correctness bug. `31 * LineTime` is the hardware line
-budget for the VM fetch (the same function rejects `dst_y_per_vm_flip >=
-32` on DCN6). The siblings in the same `math_max3` already subtract
-`Tno_bw_flip` from a time before dividing. The old expression
-underestimates that floor, and if `Tno_bw_flip` is larger than the
-bandwidth number the term goes negative and `math_max3` drops it. The
-corrected term is strictly larger whenever `0 < Tno_bw_flip < 31 *
-LineTime`.
-
-**Step 2.4**
-Record: Obviously correct and minimal. It matches the other terms in the
-same function. Regression risk is low: the floor can only go up, so a
-mode that was accepted on an underestimated budget can now fail QoS or
-request more bandwidth. That is the safe direction. No new lock, no
-public API. A non-positive denominator is the same class of assumption
-already made by `max_flip_time - Tno_bw_flip` a few lines above.
+**Step 2.4. Fix quality**
+- Record: Obviously correct, and it only affects machines matching the
+  four root compatibles. Regression risk is small: a USB4 link can't
+  carry USB or DP traffic on these SoCs in 7.3 anyway, and USB4 devices
+  are required to fall back to USB3 or Alt Mode.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: `git blame` attributes both DCN5 and DCN6 sites to
-`7f7d7ea1fa5151` ("drm/amd/display: Add new sources for DCN6", Aurabindo
-Pillai, 2026-07-22). The same expression in DCN4 comes from
-`70839da6360500` (2024-04-19). Both are ancestors of HEAD (`git merge-
-base --is-ancestor` exit 0).
+**Step 3.1. Blame**
+- Record: The USB4 case comes from 832c8d3fce77c ("usb: typec: ps883x:
+  Add USB4 mode and TBT3 altmode support", 2025-10-14, first released in
+  v6.19). It is present in v7.3.6.
 
-**Step 3.2**
-Record: No Fixes: tag. Not applicable.
+**Step 3.2. Fixes: tag**
+- Record: None. Heikki asked whether it fixes 0c8ee850572b
+  ("UCSI_USB4_IMPLIES_USB quirk for X1E80100"). The author said it does
+  not; that reference was only "semi-related" and was dropped in v4.
 
-**Step 3.3**
-Record: DCN5 history in this tree is the DCN6 import plus a bytes-per-
-pixel fix. DCN6 history adds `84298acf1c8be` (redundant GPUVM checks)
-and `2c1b4d2e2aeb4` (writeback plane index). Neither changes this
-formula. The parenthesized form does not exist anywhere in the tree.
-Standalone: the hunk context matches the current files exactly. The
-later "Unify CalculateFlipSchedule" work is not in this tree and is not
-required.
+**Step 3.3. File history**
+- Record: Upstream the commit is 647f31f34d401. It is patch 3/3 of a
+  series; the other two are:
+  - 42411ff1a7bbd: support `TYPEC_DP_STATE_F` (one line);
+  - d9eadbba6663a: 30 ms delay after the config writes.
+- Neither is in v7.3.6, and patch 3/3 does not need either of them to
+  compile or apply.
 
-**Step 3.4**
-Record: Austin Zheng is a regular DML author in
-`drivers/gpu/drm/amd/display/dc/dml2_0/` (bandwidth, flip schedule,
-watermarks). Dillon Varone reviewed it. Alex Deucher signed off.
+**Step 3.4. Author**
+- Record: Jens Glathe is a regular contributor of X1/Hamoa board DTs and
+  ps883x/typec fixes, not the maintainer. Heikki (Type-C maintainer)
+  acked it.
 
-**Step 3.5**
-Record: No prerequisite commit. `dcn5_calculate_flip_schedule` and
-`dcn6_calculate_flip_schedule` already exist. The patch applies on its
-own. The identical wrong expression remains in the prefetch paths
-(`dml2_core_dcn5_calcs_dchub.c` around lines 2969 and 3228, and the DCN4
-copy). This commit does not claim to fix those.
+**Step 3.5. Dependencies**
+- Record: Only `of_machine_is_compatible()`, which exists in
+  `include/linux/of.h`. The patch applies cleanly here with offsets
+  (checked with `git apply --check` and `-3`).
 
-## Phase 4: Mailing list and external research
+## Phase 4: Mailing list
 
-**Step 4.1**
-Record: The commit is not in this checkout, so `b4 dig -c <sha>` could
-not be run. lore.kernel.org returned 403. Patchwork amd-gfx search
-returned count 0. Web search places the change in linux-yocto-dev on
-2026-09-02 and in Alex Deucher's amd-drm-next-7.4 pull (10 Sep 2026,
-https://lists.freedesktop.org/archives/amd-
-gfx/2026-September/152797.html). That pull also reverts a different
-patch, "Fix CalculateFlipSchedule Calculation". It does not revert this
-order-of-operations change. Full v1/v2 review thread: UNVERIFIED.
+**Step 4.1. Discussion and revisions**
+- Record: v1 (5 patches, 2026-07-18) used a DT property,
+  `parade,disable-usb4`.
+  - Sebastian Reichel, Krzysztof Kozlowski and the sashiko bot objected
+    that DT shouldn't encode a software limitation.
+  - Reichel proposed the `of_machine_is_compatible()` approach, which
+    became v2.
+  - v3 reduced the STATE_F patch to one line after Konrad Dybcio's
+    review.
+  - v4 dropped the stray link.
+  - v5 is the version that was applied. No NAKs.
 
-**Step 4.2**
-Record: Recipients from `b4 dig -w`: UNVERIFIED. Commit tags show
-display review (Dillon Varone) and maintainer sign-off (Alex Deucher).
+**Step 4.2. Reviewers**
+- Record: Heikki Krogerus, Greg, Abel Vesa, Bjorn Andersson, Konrad
+  Dybcio and Sebastian Reichel were on To. linux-usb, linux-arm-msm and
+  stable were on Cc.
+- Heikki acked v3, v4 and v5. Konrad and Abel reviewed v1 parts.
 
-**Step 4.3**
-Record: No bugzilla, syzbot, or Reported-by. No separate user report
-found.
+**Step 4.3. Bug report**
+- Record: There is no bugzilla entry. Dr. Gilbert reported on the list
+  that a Thunderbolt-capable C-to-C cable could not carry USB networking
+  between two Snapdragon laptops while an older cable worked. He tested
+  the fix on a pair of Zenbook A14s ("Seems to work here"). The author
+  reproduced the no-DP failure with a Lenovo 40B0 dock.
 
-**Step 4.4**
-Record: It sits in the 7.4 amdgpu display series next to other flip-
-schedule patches, including one that was reverted. This change does not
-depend on the reverted unify/fix commits; its pre-image is what v7.3.6
-still has.
+**Step 4.4. Series context**
+- Record: Patch 1/3 is needed for docks that request DP pin assignment
+  F, which includes the 40B0. Patch 2/3 makes hotplug reliable. Patch
+  3/3 has standalone value for the Thunderbolt-cable USB-networking
+  case, which doesn't involve DP at all.
 
-**Step 4.5**
-Record: No stable-list discussion retrieved (lore 403).
+**Step 4.5. Stable list**
+- Record: stable@ was Cc'd on the cover letters. No stable-specific
+  objections were found, and no post-merge regressions or follow-up
+  fixes turned up on lore or upstream.
 
-## Phase 5: Code semantic analysis
+## Phase 5: Semantic analysis
 
-**Step 5.1**
-Record: `dcn5_calculate_flip_schedule`, `dcn6_calculate_flip_schedule`.
+**Step 5.1. Functions**
+- Record: `ps883x_set()`, `ps883x_retimer_probe()`, and the new
+  `ps883x_should_disable_usb4()`.
 
-**Step 5.2**
-Record:
-- DCN5: `dcn5_ms_calculate_flip_schedule` calls it with `use_lb_flip_bw
-  = 1` from `dcn5_ms_validate_prefetch`. `dml2_core_factory.c` selects
-  those funcs only for `dml2_project_dcn5x_utm`.
-  `dml21_dcn_revision_to_dml2_project_id` never returns that id. No
-  `DCN_VERSION_*` in this tree maps to DCN5. The DCN5 hunk is compiled
-  but not selected for any ASIC here.
-- DCN6: `dcn6_ms_calculate_flip_schedule` calls it from
-  `dcn6_ms_validate_prefetch`, which
-  `dml2_core_dcn6_funcs_validate_solution` uses. `DCN_VERSION_6_0`
-  (`AMDGPU_FAMILY_GC_13_0_1` in `dc_resource.c`) maps to
-  `dml2_project_dcn6x_soc_var_a`. That is a live mode-validation path.
+**Step 5.2. Callers**
+- Record: `ps883x_set()` is called via `ps883x_retimer_set()`
+  (`typec_retimer_set`) from `pmic_glink_altmode_enable_usb4()`
+  (`drivers/soc/qcom/pmic_glink_altmode.c:267`, called at line 382 when
+  `mux_ctrl == MUX_CTRL_STATE_TUNNELING`).
 
-**Step 5.3**
-Record: The result is `*final_flip_bw`. On DCN6 it then drives
-`Tvm_flip`, `Tr0_flip`, `dst_y_per_vm_flip`, and
-`ImmediateFlipSupportedForPipe`, and is recomputed from those line
-counts. Callers fold it into urgent bandwidth and
-`bandwidth_upper_bound`, which `dcn6_ms_check_qos_bandwidth_support`
-tests against the SOP table.
+**Step 5.3. Callees**
+- Record: `of_machine_is_compatible()` at probe only. Nothing new on the
+  hot path except a bool test.
 
-**Step 5.4**
-Record: Reachable from userspace mode sets. `dml21_translation_helper.c`
-sets `plane->immediate_flip = true` for every DAL plane. DCN6
-`init_sys_ctx` is `dcn31_init_sys_ctx`, and `dc_setup_system_context`
-sets `dc->dml2_options.gpuvm_enable = true`. The buggy block runs when
-GPUVM is on and flip is enabled, which is the normal DCN6 scanout
-validation path. DCN6 IP defaults are `max_flip_time_us = 80` and
-`max_flip_time_lines = 32` (`dml2_core_dcn6_funcs_initialize.c`).
+**Step 5.4. Reachability**
+- Record: Plugging in a USB4-capable dock or a Thunderbolt/USB4 cable
+  makes the ADSP firmware send a tunneling notification, which reaches
+  this code. It happens on ordinary hotplug.
 
-**Step 5.5**
-Record: The same wrong grouping remains in DCN4 flip schedule and in the
-DCN4/DCN5 prefetch bandwidth floors. This commit only corrects the two
-flip-schedule register-limit sites.
+**Step 5.5. Similar patterns**
+- Record: `qmp_combo_typec_mux_set()` maps any non-DP SVID to
+  `QMPPHY_MODE_USB3_ONLY` (`phy-qcom-qmp-combo.c:4835-4837`). That is
+  the reason DP is lost on USB4.
 
-The 31-line term changes `math_max3` only when it is the largest
-candidate. With the 80 µs flip cap, that is when `31 * LineTime` is the
-tighter VM window (short line time: high pixel clock / high refresh), or
-when the other denominators are larger than that window. On ordinary 60
-Hz timings, `31 * LineTime` is several times 80 µs, so the max-flip-time
-terms already dominate and this term does not move the result. When it
-does dominate, the old code keeps the floor too low. On DCN6 a too-small
-floor inflates `dst_y_per_vm_flip`; `>= 32` clears
-`ImmediateFlipSupportedForPipe`, and
-`dcn6_ms_check_immediate_flip_support` then fails the whole mode with
-`DML2_STATUS_VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH` because immediate
-flip is required. If the line count still passes, the urgent-bandwidth
-bound used for QoS is still too small, which is the underflow direction.
+## Phase 6: Local tree (v7.3.6)
 
-## Phase 6: Local tree
+**Step 6.1. Is the buggy code here?**
+- Record: Yes. The `TYPEC_MODE_USB4` handling (from v6.19) and
+  `pmic_glink_altmode_enable_usb4()` are both present.
+- `drivers/thunderbolt` has no platform/OF host-router driver. USB4
+  tunneling therefore cannot work on these SoCs in this tree, and
+  disabling USB4 costs nothing.
+- All ps883x DT users are X1E, X1P, Hamoa or Purwa boards (T14s, XPS 13
+  9345, Yoga Slim 7x, Zenbook A14, Vivobook S15, IdeaCentre Mini, CRD,
+  and others). I found 29 DTS files carrying the matched root
+  compatibles.
 
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). Both files contain the unfixed expression (DCN5 lines
-4105 and 4108, DCN6 lines 615 and 618). The bug arrived with DCN6
-sources on 2026-07-22, which is in this tree. The 2026-09-02 fix is not.
+**Step 6.2. Backport difficulty**
+- Record: Clean apply with offsets.
 
-**Step 6.2**
-Record: Clean apply. The lines to replace are textually identical to the
-patch's pre-image. No surrounding refactor in this tree.
-
-**Step 6.3**
-Record: `git log --grep='flip schedule'` on these files shows only
-`84298acf1c8be`, which does not touch the formula. No earlier fix is
-present.
+**Step 6.3. Related fixes already here?**
+- Record: None for this issue. 0c8ee850572b (the UCSI quirk) is present
+  but unrelated.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: AMD display DML, driver-specific. Criticality: IMPORTANT for DCN
-6.0 (GC 13.0.1) mode validation, peripheral relative to the whole
-kernel. DCN5 project code in this tree is not bound to a shipping ASIC.
+**Step 7.1. Subsystem and criticality**
+- Record: USB Type-C retimer driver. Peripheral, but it is on every
+  Snapdragon X Elite/Plus laptop running Linux.
 
-**Step 7.2**
-Record: Active. These files were added in July 2026 and have had follow-
-up fixes since.
+**Step 7.2. Activity**
+- Record: Actively developed. Several fixes landed in 2025–26 (unbind
+  Oops, mutex_unlock, DP+USB3 config).
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Driver-specific. DCN 6.0 mode validation. DCN4 users are not
-helped; DCN5 hardware is not selected by this tree's version map.
+**Step 8.1. Who is affected**
+- Record: Users of X1E/X1P laptops and desktops whose boards use the
+  PS883x retimer.
 
-**Step 8.2**
-Record: Every DCN6 mode validation with GPUVM and immediate flip
-evaluates the expression. The numeric result changes only when the
-31-line VM term is the binding lower bound (short line times, or a flip
-window longer than 31 lines). Not an unprivileged memory-safety trigger.
-It is a display timing/bandwidth calculation, timing-independent once
-the mode is chosen.
+**Step 8.2. Trigger**
+- Record: Plugging in a common USB4/Thunderbolt 4 dock or a Thunderbolt
+  cable. Ordinary usage, no special privileges needed.
 
-**Step 8.3**
-Record: Wrong lower bound. Failure mode is a rejected mode
-(`VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH`) or an understated urgent
-bandwidth that QoS can accept. Severity HIGH for the modes where the
-term binds (failed mode set or display underflow). Not a panic, UAF, or
-disk corruption. For 60 Hz timings where the 80 µs cap already wins
-`math_max3`, the user-visible delta is zero.
+**Step 8.3. Severity**
+- Record: Functional failure with no crash: no external display, and no
+  USB networking over Thunderbolt cables. MEDIUM, but very visible to
+  laptop users.
 
-**Step 8.4**
-Record: Benefit is high on the DCN6 configs where the register limit is
-binding, and zero otherwise. Risk is very low: two parentheses, same
-pattern as the adjacent terms, tested in AMD's display pass (Dan
-Wheeler) and carried in drm-next-7.4 without being reverted. Benefit
-outweighs risk.
+**Step 8.4. Risk vs. benefit**
+- Record: Benefit is medium-high, since it makes docks and Thunderbolt
+  cables usable on popular hardware. Risk is very low: 37 lines,
+  platform-gated, and it only rejects a mode that can't work yet.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For: unambiguous unit error; the fixed form matches the other
-denominators in the same function; the value feeds DCN6 immediate-flip
-admissibility and the QoS bandwidth bound; DCN6 is a real ASIC in this
-tree (`GC_13_0_1`); immediate flip is forced on in the DML21 translator;
-the patch is four lines and matches this tree; maintainer sign-off;
-included in drm-next for 7.4 and not reverted.
+**Step 9.1. Evidence**
+- For:
+  - A real, reproduced failure on widely used laptops, tested by a third
+    party.
+  - Acked by the Type-C maintainer.
+  - The author Cc'd stable.
+  - Small, contained, and applies cleanly.
+  - The affected code is in v7.3.6.
+  - Nothing is lost, because USB4 host support doesn't exist here.
+- Against:
+  - It is patch 3/3; the 40B0 dock case also needs 1/3 (STATE_F) and
+    benefits from 2/3 (delay).
+  - The "falls back" behaviour depends on PD firmware renegotiating
+    after the `-EOPNOTSUPP`. That was confirmed empirically by two
+    testers, not from documentation.
+- Unresolved: I could not independently confirm how the firmware
+  renegotiates after the retimer refuses USB4.
 
-Against: no user report and no stated symptom; the `math_max3` often
-hides the bad term behind the 80 µs cap; the same grouping is still
-present on the prefetch path and on DCN4; the DCN5 half is not wired to
-hardware here.
+**Step 9.2. Stable rules**
+1. Obviously correct and tested: PASS (Tested-by, maintainer ack).
+2. Fixes a real bug: PASS (no DP, no networking on USB4/Thunderbolt
+   links).
+3. Important issue: PASS, through the hardware-quirk exception. The
+   severity on its own is moderate (a functional failure with no crash).
+4. Small and contained: PASS (+37 lines, one driver).
+5. No new features or APIs: PASS (a kernel-internal quirk table, no DT
+   ABI).
+6. Applies to this tree: PASS.
 
-Unresolved: the original lore thread (403 / no patchwork hit / no local
-SHA for `b4 dig`).
+**Step 9.3. Exception category**
+- Record: Hardware/platform quirk.
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. Parentheses match the surrounding
-   formulas; Tested-by Dan Wheeler; Reviewed-by Dillon Varone.
-2. Fixes a real bug that affects users? PASS. On DCN6 the bad floor is
-   an input to mode validation and urgent bandwidth.
-3. Important? PASS. Binding cases fail the mode or under-reserve flip
-   bandwidth (underflow). Not a crash, but it is a display-mode failure
-   on hardware this tree supports.
-4. Small and contained? PASS. Two functions, expression-only.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Pre-image is present and unchanged.
+**Step 9.4. Decision**
+- YES. Backport alongside 42411ff1a7bbd and d9eadbba6663a, so the 40B0
+  example from the commit message is fully fixed.
 
-**Step 9.3**
-Record: No device-id, quirk, DT, build, or documentation exception. It
-qualifies as a normal bug fix.
+## Explanation
 
-**Step 9.4**
-The bad expression is in v7.3.6 and is on the DCN6 validation path. The
-correction is the same grouping this function already uses for every
-other flip time budget. It should be backported here.
+- **Problem:** On Snapdragon X laptops, a USB4-capable dock or cable
+  negotiates USB4. Linux has no USB4 host support for these SoCs, so DP
+  output (and USB networking with Thunderbolt cables) silently fails.
+  Rejecting USB4 at the retimer makes the link fall back to USB3 + DP
+  Alt Mode, which works.
+- **Stable rules:** It is small and platform-gated, adds no API, and was
+  tested and maintainer-acked.
+- **Risk vs. benefit:** It disables only a mode that cannot work in 7.3,
+  so there is essentially no downside.
+- **Concerns:**
+  - On its own this patch fully fixes the Thunderbolt-cable USB-
+    networking case.
+  - The 40B0 dock also needs 42411ff1a7bbd. Without it, `ps883x_set()`
+    handles STATE_F through the `default: /* MODE_E */` branch, so after
+    falling back the retimer is not set up for that dock's requested pin
+    mode.
+  - For reliable hotplug the delay patch d9eadbba6663a is also
+    recommended.
 
-Verification:
-- [Phase 1] Parsed subject and tags from the provided message: Reviewed-
-  by Dillon Varone, Tested-by Dan Wheeler, SOB Austin Zheng / Alex Hung
-  / Alex Deucher; no Fixes, Reported-by, or Cc stable
-- [Phase 2] Diff is the denominator change in
-  `dcn5_calculate_flip_schedule` and `dcn6_calculate_flip_schedule`;
-  confirmed the current tree still has `hvm_scaled_vm_bytes / (31 *
-  LineTime) - Tno_bw_flip` and that sibling terms already use
-  `(max_flip_time - Tno_bw_flip)`
-- [Phase 3] `git blame`: DCN5/DCN6 lines from `7f7d7ea1fa5151`
-  (2026-07-22); DCN4 copy from `70839da6360500` (2024-04-19); both
-  ancestors of HEAD
-- [Phase 3] No Fixes: tag to follow. `git log` on the two files shows no
-  later edit of this formula. Grep found no parenthesized `/( (31 *
-  LineTime) - Tno_bw_flip )` anywhere
-- [Phase 4] `b4 dig` not run: commit is not in this tree and no SHA was
-  available. lore 403; patchwork count 0. Web search: commit dated
-  2026-09-02 in linux-yocto-dev and listed in amd-drm-next-7.4
-  (lists.freedesktop.org, 10 Sep 2026). That pull reverts a different
-  flip-schedule patch, not this one
-- [Phase 5] Callers: DCN6 `dcn6_ms_calculate_flip_schedule` from
-  `dcn6_ms_validate_prefetch`; DCN5 caller exists but
-  `dml21_translation_helper.c` never selects `dml2_project_dcn5x_utm`.
-  `DCN_VERSION_6_0` is `AMDGPU_FAMILY_GC_13_0_1`. `immediate_flip`
-  forced true at `dml21_translation_helper.c:793`. `gpuvm_enable` set in
-  `dc_setup_system_context`. DCN6 `max_flip_time_us = 80`. Failed
-  immediate flip returns
-  `DML2_STATUS_VALIDATE_FAIL_MODE_SUPPORT_QOS_BANDWIDTH`
-- [Phase 6] `git describe HEAD` = v7.3.6. Buggy lines present. No
-  conflicting local fix
-- [Phase 8] Failure mode when the 31-line term binds: mode rejected or
-  urgent flip bandwidth understated. Often masked by `math_max3` when
-  the 80 µs cap is tighter
-- UNVERIFIED: full mailing-list review thread and any stable@ discussion
+## Verification
+
+- [Phase 1] Read the upstream commit 647f31f34d401 (`git show`): tags
+  confirmed, including Tested-by Gilbert, Acked-by Heikki, and Assisted-
+  by Grok; no Fixes:.
+- [Phase 2] Diff: +37/−0, one file. The early return in the USB4 case
+  skips both `ps883x_configure()` and the forward to the PHY in
+  `ps883x_retimer_set()` (local lines 316-333).
+- [Phase 3] `git blame` lines 251-258: from 832c8d3fce77c (2025-10-14,
+  released in v6.19), which is in this tree.
+- [Phase 3] Upstream `git log origin/master` on the file: the siblings
+  42411ff1a7bbd and d9eadbba6663a exist upstream and are absent here
+  (`merge-base --is-ancestor`).
+- [Phase 3] `git apply --check` on v7.3.6: applies cleanly with offsets.
+- [Phase 4] `b4 dig -a`: v1 (DT property), then v2 (compatible table),
+  then v3/v4/v5. The applied version is v5.
+- [Phase 4] Thread via `b4 dig -m` and lei: Reichel proposed this
+  approach; Heikki acked; Gilbert's TB-cable networking report and
+  Tested-by; the v3/v4/v5 cover letters Cc stable@; no NAKs.
+- [Phase 4] Upstream grep for 647f31f34d40 and a lore search: no follow-
+  up fix or revert found.
+- [Phase 5] `pmic_glink_altmode.c:267-302,378-382,495`: the USB4 path is
+  entered on tunneling notifications, and the DP mode is derived from
+  the pin assignment, so docks requesting pin F produce STATE_F.
+- [Phase 5] `phy-qcom-qmp-combo.c:4813-4838`: a non-DP SVID gives
+  USB3_ONLY mode, confirming the mechanism described in the commit.
+- [Phase 6] `git describe`: v7.3.6. No OF/platform driver in
+  `drivers/thunderbolt`. All ps883x DT users are X1/Hamoa/Purwa boards.
+  `of_machine_is_compatible()` is in `include/linux/of.h`.
+- UNVERIFIED: exactly how the ADSP firmware renegotiates after the
+  retimer refuses USB4. I am relying on the two testers' results, not on
+  documentation.
+- UNVERIFIED: I did not build or boot-test this in the local tree.
 
 **YES**
 
- .../dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c   | 4 ++--
- .../dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ drivers/usb/typec/mux/ps883x.c | 37 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
-index 3e074e1e8173b..12a8329f02d69 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn5_calcs_dchub.c
-@@ -4102,10 +4102,10 @@ void dcn5_calculate_flip_schedule(
- 					DML_LOG_VERBOSE("DML::%s: Tvm_trips_flip_rounded + 2*Tr0_trips_flip_rounded = %f\n", __func__, (Tvm_trips_flip_rounded + 2 * Tr0_trips_flip_rounded));
- 				}
- 				l->lb_flip_bw = math_max3(l->lb_flip_bw,
--						l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip,
-+						l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip),
- 						(l->dpte_row_bytes * HostVMInefficiencyFactor + meta_row_bytes) / (15 * LineTime));
+diff --git a/drivers/usb/typec/mux/ps883x.c b/drivers/usb/typec/mux/ps883x.c
+index 15aee1d613b1a..2ec57cfe748a9 100644
+--- a/drivers/usb/typec/mux/ps883x.c
++++ b/drivers/usb/typec/mux/ps883x.c
+@@ -13,6 +13,7 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/of.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/usb/pd.h>
+@@ -42,6 +43,22 @@
+ #define CONN_STATUS_2_TBT_UNIDIR_LSRX_ACT_LT	BIT(4)
+ #define CONN_STATUS_2_USB4_CONNECTED		BIT(7)
  
--				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip);
-+				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip));
- 				DML_LOG_VERBOSE("DML::%s: lb_flip_bw for row reg limit = %f\n", __func__, (l->dpte_row_bytes * HostVMInefficiencyFactor + meta_row_bytes) / (15 * LineTime));
- 			}
++/*
++ * Platforms where the USB4 / DP-tunneling stack is not ready yet. Rejecting
++ * USB4 here lets the Type-C stack fall back to USB3 + DP Alt Mode instead of
++ * negotiating USB4 and then failing to drive DisplayPort.
++ *
++ * This is a temporary, kernel-contained quirk (not DT ABI). Drop the entries
++ * once the corresponding USB4 support is complete.
++ */
++static const char * const ps883x_disable_usb4_compats[] = {
++	"qcom,x1e80100",
++	"qcom,x1p42100",
++	"qcom,hamoa",
++	"qcom,purwa",
++	NULL,
++};
++
+ struct ps883x_retimer {
+ 	struct i2c_client *client;
+ 	struct gpio_desc *reset_gpio;
+@@ -63,8 +80,21 @@ struct ps883x_retimer {
  
-diff --git a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-index 60e873edf13c3..6c444fcf7de2b 100644
---- a/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-+++ b/drivers/gpu/drm/amd/display/dc/dml2_0/dml21/src/dml2_core/dml2_core_dcn6_calcs_dchub.c
-@@ -612,10 +612,10 @@ void dcn6_calculate_flip_schedule(
- 				DML_LOG_VERBOSE("DML::%s: Tvm_trips_flip_rounded + 2*Tr0_trips_flip_rounded = %f\n", __func__, (Tvm_trips_flip_rounded + 2 * Tr0_trips_flip_rounded));
- 			}
- 			l->lb_flip_bw = math_max3(l->lb_flip_bw,
--				l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip,
-+				l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip),
- 				l->dpte_row_bytes * HostVMInefficiencyFactor / (15 * LineTime));
+ 	enum typec_orientation orientation;
+ 	bool in_reset;
++	bool disable_usb4;
+ };
  
--			DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / (31 * LineTime) - Tno_bw_flip);
-+			DML_LOG_VERBOSE("DML::%s: lb_flip_bw for vm reg limit = %f\n", __func__, l->hvm_scaled_vm_bytes / ((31 * LineTime) - Tno_bw_flip));
- 		}
++static bool ps883x_should_disable_usb4(void)
++{
++	const char * const *compat;
++
++	for (compat = ps883x_disable_usb4_compats; *compat; compat++) {
++		if (of_machine_is_compatible(*compat))
++			return true;
++	}
++
++	return false;
++}
++
+ static int ps883x_enable_vregs(struct ps883x_retimer *retimer)
+ {
+ 	struct device *dev = &retimer->client->dev;
+@@ -260,6 +290,9 @@ static int ps883x_set(struct ps883x_retimer *retimer, struct typec_retimer_state
+ 			cfg0 |= CONN_STATUS_0_USB_3_1_CONNECTED;
+ 			break;
+ 		case TYPEC_MODE_USB4:
++			if (retimer->disable_usb4)
++				return -EOPNOTSUPP;
++
+ 			eudo_data = state->data;
  
- 		*final_flip_bw = l->lb_flip_bw;
+ 			cfg2 |= CONN_STATUS_2_USB4_CONNECTED;
+@@ -389,6 +422,10 @@ static int ps883x_retimer_probe(struct i2c_client *client)
+ 
+ 	retimer->client = client;
+ 
++	retimer->disable_usb4 = ps883x_should_disable_usb4();
++	if (retimer->disable_usb4)
++		dev_info(dev, "USB4 disabled until platform USB4 support is complete\n");
++
+ 	mutex_init(&retimer->lock);
+ 
+ 	retimer->regmap = devm_regmap_init_i2c(client, &ps883x_retimer_regmap);
 -- 
 2.53.0
 
