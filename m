@@ -1,59 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874046;
-	b=3V55ZSlVYanSpNINI+2Mja+im7hv0AOYMDdDI01dqqjAuoUTSRr9kIkX8AO/rMX/n3BF
-	 aLgCwUByUyUH2Vu1VeyHBR/frJRQhQ3mBAN6UuNYAn9+m/4dQQpvrIQUdQqn/09OZxGV3
-	 KK/1Lj+M+9/JI0r5F94tVxuiIUoiGU7vXvk8negoaUkQI5K9C1PGRAU3xV2XIMA+DK1Hr
-	 bK09SfxOmNjVcb3acPC7/3sYo1gsURMJmP7EzdzHfvy821N30eWOR/V9aaqG+pwgIYgr9
-	 DuN+/kkBBOsoYULoW2N01tfwkv6nrR5tJmJjRPsN68Bk7Vfd9NlSWpjrWlsf/sEoMzA==
+	t=1797874043;
+	b=iCYqPq4hignQYbFzBMXCxcBPdlbhvEOUnxkKdeQiFsEbCsaS5J1A0GnW+RnMY3yPPQYe
+	 JXFLP7n/ZHGRM4RRLmnW9Z/oNCFNrTiEUdVU2BXdxNdsJe591ZnYKOTTKOCD1xYakhYba
+	 dw0YjK/mQccTyJS4TUFfO8eC3zuoE45MCSyCHlMvti9rx82jCbqomcXyiCu2UGMC2LyJW
+	 pthr1AXR9lJkozZXzudeJNxRINgjlr+287rmJC8V3dARqwMC3F1dukoUZL9aAQN8yalPA
+	 13LIcY+m3hTDCT3om8iMm6+h/b1oCXU1Rio4/Sr51SWgFIYA3pLJx51KKEU2kFxTnUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874043;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IGRRgNOhWa/LVjxttSsmlz2oc/qm+LSzIO0T3/gs3UY=;
-	b=VxwrH+5t/b/Y9Psmv0IK0C5IwB5WmVz76vvyFv1ZX70St5j3lbHEjJSA11jU7LS90kEh
-	 IjvCK/iuR2LzFpDahRVO0wRn5RSsoIqrK0vB8MIsQy3WrFtQ1wn8V6IxIegQlBv1obRYL
-	 rVW10G5B1o0uYwwTr+06IO9bLd+bSFLhZZM2TVxGB8cgC3H3oqDIk6tAwJkzUSfHxc3SW
-	 0oH1wuN8RaL6neDZ6jIzQHrMFbbpNl52/ZYZPUxHEDMDVGv1+LDTmwnGdv7IEG+3qW0xm
-	 jjd5bst5rpLkj+t+LARkv5h6QDiY5++YFwnIMthGlafMQPMnp4xf4OdBtEVMx0Rx7HQ==
+	 X-stable-base:Content-Transfer-Encoding;
+	bh=JCZHRG9L8u1yAjII6VACHrIZS+gu5oY7CYpJ5BpDFXc=;
+	b=4TmAuP0zViIlM+ud5SJvJ3TKAYZbq20AxXaWv9bqB+u5GfGf/YC48iDRMbHC5bpP19cq
+	 gycJ5CC/MzUKpIB7aujv84L+7lfkKJdyYNF19N3R5tmJYx3FzdFfNPPYeoqKoVxHqBO51
+	 qi2yivCD3eFS088k9R+C4tEBBiQpiKmiyydGvZm1sykfXTB4EfUN7DstLqJweRlLuRtqj
+	 zVODlNRghEPoNFuqhSm0y7lYdgc3YAbUJJ+fZPiercjH2RVjsB1N0YNAheguxhAfpeRcJ
+	 xcIKyjEjVzVsCGJt+HuTKGDrurBuN2Q2Z1WjIFG/8u02qCf8iWMPl/zkawkwoX8sMzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Js6/map6";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jvsmz/kO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D1860DBD76;
-	Mon, 21 Dec 2026 17:27:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D8E60DBD49;
+	Mon, 21 Dec 2026 17:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Js6/map6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A28B81F000DD;
-	Mon, 21 Dec 2026 17:27:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jvsmz/kO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65891F000E4;
+	Mon, 21 Dec 2026 17:27:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874046;
-	bh=IGRRgNOhWa/LVjxttSsmlz2oc/qm+LSzIO0T3/gs3UY=;
+	s=k20260515; t=1797874043;
+	bh=JCZHRG9L8u1yAjII6VACHrIZS+gu5oY7CYpJ5BpDFXc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Js6/map6yh1ihj3hdosah6Udl01g1Sa3nKRaAetMSQwMR75kJLWDtRZy68wbCx+6u
-	 +SU+E2l5bVSb9A4HmY48Vyhz42AlfXD4pE6bo8prLsDbrluRT1W4bSZK91AmKnRS3V
-	 Gztwsc7yCPyc5orN+8KzutKvwNv0IAKIPMbL1c05OirT1Z0SzdcxWJ5CpfBRSavkBv
-	 pTPWChIhTxi0bjWZZDk0A0PwQ9YtA6xpGlBL6qUgc/7NYXxV7oUA1C5eTj0Ne2L0IU
-	 CYmN4wNWAbCiQqTyexvfsTnmUtS9ZAY6h1PCS3ZnRmko3yhofx1XWfVMxboHlL6syy
-	 wNLWuScuPYXXA==
+	b=Jvsmz/kOLzc4dRNiHA8ZdSajm0+zytVoAdNu4T+EN4AlHdxhequAEniOcWpI+AzDJ
+	 bFHBwgWPVKN9HihncDH4jSy+u/QsUaTgrvVExoZtagxCdCwEiviAMjZpFvC02snctg
+	 cq4ARNFrG0EXiWNK0m7vU7h9PO3VEv+WGTGwAllUcjCdWy5s6BMGnz33aQCtn9dsKs
+	 u7qoOWlFxDi5iDmZNTpzw5zi6EfyY/wTiIAwGOH/8XQzix6RZI6ixl9ze+ZylpAdRQ
+	 3LNgBiwNqLvB98g9+pzQpB9dgRpU7phzbM/cs4E4diqEqhQI6ecyPoF01NSOS9LCO/
+	 rG57/89aW5BaA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stjepan Poljak <stjepan.poljak@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Jeff Chen <jeff.chen_1@nxp.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	clemens@ladisch.de,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	amitkarwar@gmail.com,
+	ganapathi017@gmail.com,
+	sharvari.harisangam@nxp.com,
+	huxinming820@gmail.com,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: usb-audio: don't resubmit MIDI URBs at once on -EPIPE
-Date: Mon, 21 Dec 2026 11:56:05 -0500
-Message-ID: <20261221171316.1184659-450-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mwifiex: validate GET_HW_SPEC TLV lengths before parsing
+Date: Mon, 21 Dec 2026 11:56:03 -0500
+Message-ID: <20261221171316.1184659-448-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,325 +76,256 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stjepan Poljak <stjepan.poljak@gmail.com>
+From: Jeff Chen <jeff.chen_1@nxp.com>
 
-[ Upstream commit 316768d7e3fd77855ccf460918152d0f4ca21e45 ]
+[ Upstream commit fbcdcc450c47b2dbc0e3c790a40071e7485bb68c ]
 
-When a USB MIDI device answers with a stall, as a bus-powered keyboard
-does while it is being switched off, snd_usbmidi_urb_error() falls
-through to the default case: it logs "urb status -32" and returns 0, so
-the completion handler resubmits the URB at once. That fails the same
-way, so the URBs loop, logging every failure, until the disconnect is
-processed.
+Validate TLV lengths before accessing TLV payloads in
+mwifiex_ret_get_hw_spec().
 
-On a Raspberry Pi 3B+ with a keyboard behind the onboard hub, that
-disconnect is never processed. Printing to the framebuffer and serial
-consoles holds the loop to about 250 messages a second, and all
-interrupts are handled on CPU 0, so the hub's port change isn't handled:
-the keyboard stays silent until it is replugged. With loglevel=3, the
-same kernel processes the disconnect 0.04-0.24 s after the first error
-and the keyboard works again.
-
-Treat -EPIPE like the other errors seen while a device goes away: retry
-from the error timer after ERROR_DELAY_JIFFIES, without a message. An
-endpoint that is really halted wasn't cleared before either; it is now
-retried every 100 ms instead of continuously.
-
-Tested on the Raspberry Pi 3B+ (rpi-6.12.y, dwc_otg) with the default
-console settings: after each off/on the disconnect is processed, the
-keyboard re-enumerates and plays, and nothing is logged for the stall.
-
-Assisted-by: LLM
-Signed-off-by: Stjepan Poljak <stjepan.poljak@gmail.com>
-Link: https://patch.msgid.link/20261029165701.2004391-1-stjepan.poljak@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Link: https://patch.msgid.link/20261012123624.3147417-3-jeff.chen_1@oss.nxp.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport commit `316768d7e3fd` to the checked-out Linux v7.3.6 tree.**
-Its USB MIDI driver logs every stalled input transfer and immediately
-resubmits it. On the reported hardware, that loop prevented disconnect
-processing and left the keyboard silent until someone replugged it. The
-patch routes one completion status through the driver’s existing retry
-timer. It applies cleanly, and the author verified that the keyboard
-recovered with the default console settings. [Hardware report and
-patch](https://lore.kernel.org/linux-
-sound/20261029165701.2004391-1-stjepan.poljak@gmail.com/)
+**Verdict for v7.3.6: YES.** The patch fixes a parser that can walk out
+of bounds without limit on a malformed firmware response. It is 12
+lines, applies cleanly, and its companion patch 1/2 is already in 7.3.6.
+
+## Phase 1: Commit message
+
+- **1.1 Subject.** Record: [wifi: mwifiex] [validate] TLV lengths in the
+  GET_HW_SPEC response are checked before the payloads are read.
+- **1.2 Tags.** Record: only the author's SoB (Jeff Chen, NXP), `Link:`
+  to patch 2/2 of the v2 series, and Johannes Berg's SoB as the wireless
+  maintainer. No Reported-by, Tested-by, Reviewed-by, Fixes: or Cc:
+  stable.
+- **1.3 Body.** Record: a single sentence, "Validate TLV lengths before
+  accessing TLV payloads in mwifiex_ret_get_hw_spec()". It names no
+  symptom and no trigger.
+- **1.4 Hidden fix?** Record: yes. It is a hardening patch, but it
+  closes a real out-of-bounds read (see 2.3). The cover letter says v2
+  split this out of the hotfix patch and made it a generic length check.
+
+## Phase 2: Diff analysis
+
+- **2.1 Scope.** Record: one file (`cmdevt.c`), +12/-0, one function
+  (`mwifiex_ret_get_hw_spec()`). A surgical single-file fix.
+- **2.2 What each hunk does.** Record:
+  - Hunk 1 declares `int tlv_len`.
+  - Hunk 2 computes `tlv_len = 4 + tlv->len` and leaves the loop if it
+    exceeds `left_len`. The `TLV_TYPE_API_REV` case is skipped if
+    `tlv_len < sizeof(hw_spec_api_rev)` (8 bytes).
+  - Hunk 3 skips `TLV_TYPE_MAX_CONN` if `tlv_len <
+    sizeof(hw_spec_max_conn)` (6 bytes).
+- **2.3 Bug mechanism.** Record: out-of-bounds read.
+  - The loop is `while (left_len > sizeof(struct
+    mwifiex_ie_types_header))`, where `left_len` is an `int` and
+    `sizeof` is a `size_t`.
+  - Each pass subtracts `tlv->len + 4` without checking it against what
+    is left. One TLV whose `len` is larger than the remaining bytes
+    makes `left_len` negative.
+  - In the comparison the negative value converts to a huge unsigned
+    number, so the condition stays true. `parsed_len` keeps growing and
+    `tlv` walks far past the response buffer. The likely end is an oops.
+  - A second, smaller problem: a short API_REV or MAX_CONN TLV is read
+    as the full struct. That reads a few bytes past the TLV.
+  - The new check keeps `left_len >= 0`, so the signed/unsigned trap can
+    no longer fire.
+- **2.4 Fix quality.** Record: obviously correct.
+  - The `break` before the switch exits the while loop. The `break`s
+    inside the cases only exit the switch, and `parsed_len` then
+    advances normally.
+  - `hw_spec_fw_hotfix_ver` is also 8 bytes, so the API_REV size check
+    covers the hotfix read too.
+  - Regression risk is very low. Only malformed TLVs are skipped, and
+    the defaults stay in place.
+
+## Phase 3: Git history
+
+- **3.1 Blame.** Record: the TLV loop comes from 7f445d0435017
+  ("mwifiex: parse API version from FW"), first in v3.15. 86cffb2c0a59d
+  and 982d7287f8dad (both v5.8) extended it. It is old code and present
+  in this tree.
+- **3.2 Fixes: tag.** Record: none. The real origin is 7f445d0435017,
+  which this tree contains.
+- **3.3 File history.** Record: the only mwifiex commit in v7.3..HEAD is
+  0b1b52851e301 (upstream 958f20d5aa0aa), which is patch 1/2 of this
+  same series. This patch sits on top of it, adding the size checks to
+  the `FW_HOTFIX_VER_ID` case it created.
+- **3.4 Author.** Record: Jeff Chen at NXP, the vendor of the hardware.
+  NXP actively maintains mwifiex and nxpwifi.
+- **3.5 Dependencies.** Record: the only prerequisite is patch 1/2,
+  already here. `git diff fbcdcc450c47b~1 HEAD -- cmdevt.c` is empty and
+  `git apply --check` passes. It applies cleanly on its own.
+
+## Phase 4: Mailing list
+
+- **4.1 Discussion.** Record: b4 dig found `[PATCH wireless-next v2
+  2/2]`, 20261012123624.3147417-3. v2 is the version that was applied.
+  All review comments were on 1/2 (Francesco Dolcini on cast style;
+  Johannes noting it was already applied). There were no objections to
+  2/2 and no NAKs.
+- **4.2 Recipients.** Record: linux-wireless, Brian Norris, Johannes
+  Berg and Francesco Dolcini, i.e. the mwifiex reviewers.
+- **4.3 Bug report.** Record: none. The problem was found by code
+  inspection.
+- **4.4 Series.** Record: two patches, and 1/2 is already in 7.3.6.
+- **4.5 Stable discussion.** Record: none found. As precedent, 7.2.y
+  took several sibling mwifiex fixes that validate firmware data the
+  same way: "validate scan response extents", "validate action frame
+  fixed fields", and "bound the pairwise-cipher OUI walk".
+
+## Phase 5: Code semantics
+
+- **5.1 Function.** Record: `mwifiex_ret_get_hw_spec()`.
+- **5.2 Callers.** Record: `mwifiex_process_sta_cmdresp()` in
+  `sta_cmdresp.c:1226`, which answers the `HostCmd_CMD_GET_HW_SPEC` that
+  `mwifiex_sta_init_cmd()` sends at init (`sta_cmd.c:2406`).
+- **5.3 Callees.** Record: it only parses `resp` and stores values in
+  `adapter`.
+- **5.4 Reachability.** Record: runs once per device init. The input
+  comes from the firmware, or from the device in the USB case. `usb.c`
+  caps the command skb at 2048 bytes, but `resp->size` and every
+  `tlv->len` come from the device. Unprivileged local users cannot reach
+  it; a malicious USB device or buggy firmware can.
+- **5.5 Similar patterns.** Record: matches the other mwifiex bounds
+  fixes listed in 4.5.
+
+## Phase 6: Local tree
+
+- **6.1 Buggy code present?** Record: yes, in `cmdevt.c` lines 1556-1636
+  at v7.3.6, and it has been there since v3.15.
+- **6.2 Backport difficulty.** Record: applies cleanly; the file is
+  identical to the upstream parent.
+- **6.3 Related fixes?** Record: the upstream commit fbcdcc450c47b is
+  not an ancestor of HEAD, and no other fix for this loop is here.
+
+## Phase 7: Subsystem
+
+- **7.1 Subsystem.** Record: Marvell/NXP WiFi driver (SDIO, PCIe, USB),
+  PERIPHERAL but widely used: Chromebooks, i.MX boards, Surface devices.
+- **7.2 Activity.** Record: active; it is getting a steady run of
+  hardening fixes.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected.** Record: mwifiex hardware users.
+- **8.2 Trigger.** Record: a malformed TLV in the GET_HW_SPEC response,
+  from buggy firmware or a malicious USB device. It is not triggerable
+  by unprivileged users.
+- **8.3 Failure mode.** Record: an out-of-bounds read with no upper
+  limit during probe, so a likely oops. Severity HIGH, though the
+  trigger is unlikely.
+- **8.4 Risk-benefit.** Record: the benefit is moderate (robustness
+  against untrusted device input). The risk is very low (12 lines of
+  pure bounds checks). The ratio favours backporting.
+
+## Phase 9: Synthesis
+
+**9.1 Evidence.**
+- For: a real OOB read (the signed/unsigned loop never ends once
+  `left_len` goes negative); a small fix that is obviously correct;
+  written by the hardware vendor and applied by the subsystem
+  maintainer; its companion 1/2 is already in this tree; applies
+  cleanly; 7.2.y took similar mwifiex hardening.
+- Against: only firmware or the device can trigger it, and nobody has
+  reported hitting it.
+
+**9.2 Stable rules checklist.**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct | PASS |
+| 2 | Fixes a real bug | PASS (OOB read) |
+| 3 | Important issue | PASS (possible oops on input from a malicious or
+buggy device) |
+| 4 | Small and contained | PASS (+12 lines) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to the local tree | PASS |
+
+**9.3 Exception category.** Record: none applies; it is a plain bug fix.
 
 ## Verification
 
-### Phase 1 — Commit message
+- [Phase 1] Read the upstream commit fbcdcc450c47b: only SoB and Link
+  tags.
+- [Phase 2] Struct sizes from `fw.h`: header 4, `hw_spec_api_rev` 8,
+  `hw_spec_fw_hotfix_ver` 8, `hw_spec_max_conn` 6. Confirmed the `int
+  left_len` vs `size_t` comparison in the loop.
+- [Phase 3] `git describe HEAD` gives v7.3.6. Blame shows the loop from
+  7f445d0435017 (v3.15), 86cffb2c0a59d and 982d7287f8dad (v5.8).
+- [Phase 3] 0b1b52851e301 in this tree is the backport of 958f20d5aa0aa,
+  patch 1/2.
+- [Phase 3] `git merge-base --is-ancestor fbcdcc450c47b HEAD`: not
+  present.
+- [Phase 4] `b4 dig -a` found a single series (v2) at
+  patch.msgid.link/20261012123624.3147417-3-jeff.chen_1@oss.nxp.com. The
+  thread mbox shows review only on 1/2 and no NAK.
+- [Phase 4] `git log v7.2..stable/linux-7.2.y` on mwifiex shows the
+  sibling validation fixes were backported.
+- [Phase 5] Confirmed the call path through `sta_cmdresp.c:1226` and
+  `sta_cmd.c:2406`. Confirmed the USB 2048-byte cap in `usb.c:72`.
+- [Phase 6] `git apply --check` is clean, and the `cmdevt.c` diff from
+  the upstream parent to HEAD is empty.
+- UNVERIFIED: whether any shipped firmware actually sends malformed
+  GET_HW_SPEC TLVs.
+- UNVERIFIED: a crash was not reproduced; the oops is inferred from
+  reading the code.
 
-- **1.1 Record:** The subsystem is `ALSA: usb-audio`. The action is
-  “don't resubmit.” A path-limited subject search on `origin/master`
-  identified `316768d7e3fd77855ccf460918152d0f4ca21e45`. Its intent is
-  to defer USB MIDI retries after an endpoint stall.
-- **1.2 Record:** `git show` yielded four trailers, in order: `Assisted-
-  by: LLM`, `Signed-off-by: Stjepan Poljak <stjepan.poljak@gmail.com>`,
-  `Link: https://patch.msgid.link/20261029165701.2004391-1-
-  stjepan.poljak@gmail.com`, and `Signed-off-by: Takashi Iwai
-  <tiwai@suse.de>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-  `Reviewed-by`, `Acked-by`, or `Cc` trailers. Poljak documented his own
-  hardware test in the body. [Upstream commit](https://linux.googlesourc
-  e.com/linux/kernel/git/torvalds/linux/%2B/316768d7e3fd77855ccf46091815
-  2d0f4ca21e45)
-- **1.3 Record:** Poljak reported about 250 messages per second when a
-  bus-powered keyboard stalled during power-off on a Raspberry Pi 3B+
-  with `dwc_otg`, framebuffer and serial consoles, and interrupts on CPU
-  0. The keyboard stayed silent after power-on. With `loglevel=3`, the
-  unpatched kernel processed disconnect within 0.04–0.24 seconds of the
-  first error. With the patch and default logging, the keyboard re-
-  enumerated and played after each tested cycle. The reported test
-  kernel was `rpi-6.12.y`. [Original
-  submission](https://lore.kernel.org/linux-
-  sound/20261029165701.2004391-1-stjepan.poljak@gmail.com/)
-- **1.4 Record:** This is an explicit functional fix. The before-and-
-  after observation concerns whether the instrument works after power
-  cycling. The log flood explains how the failure arose.
-
-### Phase 2 — Diff and control flow
-
-- **2.1 Record:** `git show --numstat --patch` identified one hunk in
-  `snd_usbmidi_urb_error()` in `sound/usb/midi.c`, **+2/−1**. One line
-  adds `case -EPIPE`; the other edit updates the adjacent comment.
-  [Local error classifier](/home/sasha/linux-cve/sound/usb/midi.c:188)
-- **2.2 Record:** Before the patch, `-EPIPE` reaches `dev_err()` and
-  returns `0`. The input completion handler then immediately submits the
-  URB again. The output completion handler calls
-  `snd_usbmidi_do_output()`, which submits only if there is data. After
-  the patch, `-EPIPE` returns `-EIO` without that diagnostic. Both
-  callbacks arm `error_timer` and return. Input also sets
-  `error_resubmit`. [Input completion](/home/sasha/linux-
-  cve/sound/usb/midi.c:240) · [Output completion](/home/sasha/linux-
-  cve/sound/usb/midi.c:264)
-- **2.3 Record:** The bug is incorrect classification of a USB
-  **completion** status. The local USB documentation defines completion
-  `-EPIPE` as an endpoint stall. The driver already delays retries for
-  `-EPROTO`, `-ETIME`, and `-EILSEQ` by `HZ / 10`, nominally 100 ms, to
-  give the hub time to process disconnect. [USB status
-  definitions](/home/sasha/linux-cve/Documentation/driver-api/usb/error-
-  codes.rst:136) · [Retry interval and rationale](/home/sasha/linux-
-  cve/sound/usb/midi.c:67)
-- **2.4 Record:** The change is narrowly scoped. I compiled the exact
-  helper extracted from the local file before and after applying the
-  patch to a temporary copy, with logging replaced by a counter. All
-  nine status-and-log checks passed for each version. Only `-EPIPE`
-  changed classification. The trade-off is a delayed retry and loss of
-  the per-stall diagnostic. A persistently halted endpoint can still
-  require halt clearing.
-
-### Phase 3 — Git history and prerequisites
-
-- **3.1 Record:** `git blame -L 188,205` traces the delayed-error switch
-  and default return to `c88469704d637`. Ancestry checks place that
-  change after v2.6.13 and in v2.6.14-rc1. Inspecting the initial Git
-  snapshot, `1da177e4c3f4` (v2.6.12-rc2), showed that `-EPIPE` already
-  reached log-and-continue there and that the input completion could
-  resubmit. The behavior therefore predates the timer. Its exact pre-Git
-  introduction is unverified.
-- **3.2 Record:** There is no `Fixes:` target. I inspected
-  `c88469704d637` directly and verified it is an ancestor of local
-  `HEAD`. It introduced throttling for other unplug-related errors while
-  leaving stalls on the immediate path.
-- **3.3 Record:** The last 20 local changes to `midi.c` include Roland
-  input/control changes and earlier timer teardown fixes.
-  `0718a78f6a9f0` and `9f2c0ac1423d5` address timer lifetime. Neither
-  changes stall classification. The upstream file history and submission
-  identify this candidate as a standalone patch.
-- **3.4 Record:** Path-limited author searches under `sound/usb/` found
-  this candidate on `origin/master` and no Poljak commits on local
-  `HEAD`. The local `MAINTAINERS` file lists Takashi Iwai and Jaroslav
-  Kysela for sound. Poljak authored and tested the change, and Iwai
-  signed it off. [Sound maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25610)
-- **3.5 Record:** I checked path-limited history for the helper name,
-  resubmission, and stalls, then inspected the timer and both callers.
-  All required code exists locally. The patch needs no companion change.
-
-### Phase 4 — Mailing-list investigation
-
-- **4.1 Record:** `b4 dig -c 316768d7e3fd` matched the October 29
-  submission by patch ID. `b4 dig -a` found one revision under the final
-  subject. Reading the thread saved by `b4 dig -m` established that Iwai
-  endorsed the revised approach on October 31. The final thread contains
-  no objection or explicit stable nomination. [Maintainer
-  reply](https://lists.openwall.net/linux-kernel/2026/10/31/873)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Iwai and
-  Kysela as direct recipients, with Clemens Ladisch, `linux-sound`, and
-  `linux-kernel` copied. Iwai’s reply establishes his assessment.
-  Recipient status alone gives no evidence that the others reviewed it.
-- **4.3 Record:** The linked submission is the firsthand bug report. The
-  earlier thread identifies the keyboard as a Nektar Impact LX49+ behind
-  the Pi’s onboard hub. Poljak also reported that mainline `dwc2`
-  processed disconnect on his setup. The persistent keyboard failure is
-  verified as an author observation on downstream `dwc_otg`; its
-  prevalence on other controllers is unverified. [Initial hardware
-  report](https://lore.kernel.org/linux-
-  sound/20261026125751.1700779-1-stjepan.poljak@gmail.com/) · [Final
-  report](https://lore.kernel.org/linux-
-  sound/20261029165701.2004391-1-stjepan.poljak@gmail.com/)
-- **4.4 Record:** Following the links below the patch description and
-  fetching both earlier threads with `b4 mbox` recovered a v1 and v2
-  under a different subject. They proposed resetting the USB device.
-  Iwai questioned doing that in the audio driver, and Poljak withdrew
-  the proposal after tracing the retry loop. Neither reset patch is a
-  prerequisite. [Author’s withdrawal](https://lists.openwall.net/linux-
-  kernel/2026/10/29/2162)
-- **4.5 Record:** Direct web access to lore failed, and direct stable-
-  list HTTP searches returned 403 on retry. The `b4` mailbox retrievals
-  succeeded. Targeted `liblore` stable-list searches for both subjects
-  and the helper/author combination returned no matches (404). A control
-  query on the same stable archive returned seven messages. I found no
-  stable-specific nomination or objection in those searches.
-
-### Phase 5 — Callers, callees, and reachability
-
-- **5.1 Record:** The diff modifies only `snd_usbmidi_urb_error()`.
-  Semcode was unavailable, so I used `git grep` and read the local
-  functions.
-- **5.2 Record:** The helper has exactly two direct callers,
-  `snd_usbmidi_in_urb_complete()` and `snd_usbmidi_out_urb_complete()`.
-  Endpoint setup installs them for both bulk and interrupt URBs. USB
-  core sets `urb->status` before invoking the completion callback.
-  [Input registration](/home/sasha/linux-cve/sound/usb/midi.c:1368) ·
-  [Output registration](/home/sasha/linux-cve/sound/usb/midi.c:1480) ·
-  [USB giveback](/home/sasha/linux-cve/drivers/usb/core/hcd.c:1650)
-- **5.3 Record:** The classifier’s only call is its default diagnostic.
-  Its callers select the recovery action. The timer checks
-  `disconnected`, skips input URBs already in use, resubmits eligible
-  input URBs, and services pending output. Disconnect sets the flag
-  under lock and synchronously shuts down the timer before killing URBs.
-  [Error timer](/home/sasha/linux-cve/sound/usb/midi.c:335) ·
-  [Disconnect](/home/sasha/linux-cve/sound/usb/midi.c:1546)
-- **5.4 Record:** Opening a raw MIDI input reaches `open_substream()`,
-  the USB MIDI `.open` callback, `substream_open()`, and
-  `snd_usbmidi_input_start_ep()`, which submits the input URBs. The
-  local DWC2 host driver can complete stalled bulk or interrupt
-  transfers with `-EPIPE`. This establishes reachability through normal
-  MIDI use on this tree. [Raw MIDI open](/home/sasha/linux-
-  cve/sound/core/rawmidi.c:348) · [Input submission](/home/sasha/linux-
-  cve/sound/usb/midi.c:2451) · [DWC2 stall handling](/home/sasha/linux-
-  cve/drivers/usb/dwc2/hcd_intr.c:1117)
-- **5.5 Record:** Searching `sound/usb/` found the directly comparable
-  handling in the same switch: three other errors already use the timer.
-  The `-EPIPE` cases found in `endpoint.c` and `misc/ua101.c` translate
-  errors into text. Neither supplies an alternative fix for this MIDI
-  completion path.
-
-### Phase 6 — Applicability to this checkout
-
-- **6.1 Record:** `git describe --exact-match HEAD` returned
-  **`v7.3.6`**, at `1a0388846138`. The Makefile reports `7.3.6`. The
-  local switch contains the log-and-continue path, and the relevant file
-  has no working-tree edits. [Kernel version](/home/sasha/linux-
-  cve/Makefile:2) · [Local switch](/home/sasha/linux-
-  cve/sound/usb/midi.c:188)
-- **6.2 Record:** `git apply --check --verbose` passed for the upstream
-  diff. Comparing the candidate’s parent to local `HEAD` showed only one
-  difference in the entire file, in the unrelated
-  `snd_usbmidi_input_trigger()` bit update. Backport difficulty is
-  **clean apply**.
-- **6.3 Record:** The local history includes `66139a48cee15` and
-  `9b7e5208a941e`, which protect recovery from resubmitting pending URBs
-  and from racing stream operations. Reading the current switch confirms
-  that neither handles `-EPIPE`. I found no equivalent local fix.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **IMPORTANT, driver-specific.** `sound/usb/midi.c`
-  builds into `snd-usbmidi-lib`, used by `CONFIG_SND_USB_AUDIO` and the
-  UA101, USX2Y, and US122L configurations. The affected population is
-  users of MIDI endpoints handled by this library. [Build
-  rules](/home/sasha/linux-cve/sound/usb/Makefile:29)
-- **7.2 Record:** `git log -20 HEAD -- sound/usb/` shows active
-  maintenance, including endpoint, mixer, locking, and hardware fixes.
-  The history of this particular error path extends back to the initial
-  Git snapshot.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** Exposure requires a device using this MIDI transfer
-  path. The hardware report establishes loss of keyboard input on one
-  setup. It does not establish a failure rate across USB MIDI devices.
-- **8.2 Record:** The observed trigger was switching off a keyboard with
-  input URBs active. A user with raw MIDI device access can start those
-  transfers. The evidence establishes a device-generated stall; an
-  unprivileged software-only trigger is unverified.
-- **8.3 Record:** **HIGH for the affected device.** The instrument
-  remained unusable across an off/on cycle until physical replug, while
-  the kernel repeatedly logged transfer failures. The report establishes
-  loss of device service. It does not report a kernel panic, data
-  corruption, or system-wide lockup.
-- **8.4 Record:** **High benefit on affected setups, low regression
-  risk.** The change removes an unbounded immediate retry from the
-  stalled-input callback and restored automatic recovery in the hardware
-  test. A transient stall can now delay the next timer-driven attempt by
-  roughly 100 ms, and a persistent stall loses its repeated diagnostic.
-  Successful transfers bypass the modified branch.
-
-### Phase 9 — Stable rules and decision
-
-- **9.1 Record:** Evidence for backporting is the firsthand loss of
-  device service, successful hardware retest, maintainer endorsement,
-  verified local call path, and clean application. The principal
-  limitation is that the hardware test used the downstream Pi kernel. I
-  verified the local status dispatch before and after the patch, but did
-  not build or boot a patched v7.3.6 kernel or reproduce the hardware
-  failure locally.
-- **9.2 Record:** I checked the requested criteria against the local
-  stable rules and verified the candidate is in upstream
-  `origin/master`. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:6)
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Both callbacks implement
-  delayed recovery for `-EIO`. Author hardware retest and local
-  classifier checks passed. |
-  | Fixes a real user-visible bug | PASS | Keyboard input failed after
-  power cycling and recovered with the patch. |
-  | Important issue | PASS | Persistent loss of instrument input
-  requiring physical intervention. |
-  | Small and contained | PASS | One function, one added case, one
-  edited comment, +2/−1. |
-  | No new feature or API | PASS | Reuses the existing classifier
-  result, timer, and callbacks. |
-  | Applies to the local tree | PASS | The unmodified upstream diff
-  passed `git apply --check` on v7.3.6. |
-
-- **9.3 Record:** No exception is needed. This qualifies as a normal
-  driver bug fix.
-- **9.4 Record:** The local driver has the faulty retry behavior and the
-  recovery machinery needed to correct it. The demonstrated benefit and
-  narrow change justify backporting to v7.3.6.
+The fix is small and obviously correct, applies cleanly, and fixes an
+out-of-bounds read on data from the firmware or device in code that has
+been there since v3.15.
 
 **YES**
 
- sound/usb/midi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/wireless/marvell/mwifiex/cmdevt.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/sound/usb/midi.c b/sound/usb/midi.c
-index 1099e5b814113..032214a154544 100644
---- a/sound/usb/midi.c
-+++ b/sound/usb/midi.c
-@@ -194,10 +194,11 @@ static int snd_usbmidi_urb_error(const struct urb *urb)
- 	case -ESHUTDOWN:
- 	case -ENODEV:
- 		return -ENODEV;
--	/* errors that might occur during unplugging */
-+	/* errors that might occur during unplugging or switching off */
- 	case -EPROTO:
- 	case -ETIME:
- 	case -EILSEQ:
-+	case -EPIPE:
- 		return -EIO;
- 	default:
- 		dev_err(&urb->dev->dev, "urb status %d\n", urb->status);
+diff --git a/drivers/net/wireless/marvell/mwifiex/cmdevt.c b/drivers/net/wireless/marvell/mwifiex/cmdevt.c
+index 268a795db4867..6e04d7da62179 100644
+--- a/drivers/net/wireless/marvell/mwifiex/cmdevt.c
++++ b/drivers/net/wireless/marvell/mwifiex/cmdevt.c
+@@ -1494,6 +1494,7 @@ int mwifiex_ret_get_hw_spec(struct mwifiex_private *priv,
+ 	struct hw_spec_max_conn *max_conn;
+ 	u16 resp_size, api_id;
+ 	int i, left_len, parsed_len = 0;
++	int tlv_len;
+ 
+ 	adapter->fw_cap_info = le32_to_cpu(hw_spec->fw_cap_info);
+ 
+@@ -1559,8 +1560,16 @@ int mwifiex_ret_get_hw_spec(struct mwifiex_private *priv,
+ 		left_len = resp_size - sizeof(struct host_cmd_ds_get_hw_spec);
+ 		while (left_len > sizeof(struct mwifiex_ie_types_header)) {
+ 			tlv = (void *)&hw_spec->tlvs + parsed_len;
++			tlv_len = sizeof(*tlv) + le16_to_cpu(tlv->len);
++
++			if (tlv_len > left_len)
++				break;
++
+ 			switch (le16_to_cpu(tlv->type)) {
+ 			case TLV_TYPE_API_REV:
++				if (tlv_len < sizeof(struct hw_spec_api_rev))
++					break;
++
+ 				api_rev = (struct hw_spec_api_rev *)tlv;
+ 				api_id = le16_to_cpu(api_rev->api_id);
+ 				switch (api_id) {
+@@ -1613,6 +1622,9 @@ int mwifiex_ret_get_hw_spec(struct mwifiex_private *priv,
+ 				}
+ 				break;
+ 			case TLV_TYPE_MAX_CONN:
++				if (tlv_len < sizeof(struct hw_spec_max_conn))
++					break;
++
+ 				max_conn = (struct hw_spec_max_conn *)tlv;
+ 				adapter->max_p2p_conn = max_conn->max_p2p_conn;
+ 				adapter->max_sta_conn = max_conn->max_sta_conn;
 -- 
 2.53.0
 
