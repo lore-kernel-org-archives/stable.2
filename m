@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873747;
-	b=rV0NlFG/HX7atK1FNQRBQ8k6StXn6WZUP4A/fZzXyU7CoHz9b7CXKDENFi/mUPyqe84Y
-	 1HLhdGDHN07PZApG9josy/J7ff9+lyiAWYqyzNbv9ZMxhSzVclM9u9NWFka61DXfDmRgg
-	 t3zol2Mg9FH+U5DAjp6AgiNCA/D/tlxib8F8e6xO5ah1MsjJHZ5EqJ0nMADKjHirpi5QK
-	 t0gv9xViktHEIrED7IDXzCsoak/l9JwGU30iLyh+znUVybB0PC9GGRyhzqMQQlOb22BQV
-	 vFcozrOfk4vJBKE2pF3yONkKy0a9WHhFUvDv4XdqgRT1ckzxScGms6bui4nI0GrDSzw==
+	t=1797873755;
+	b=IPtcNiHY5huzEie54xBcDmA+QdRwaD53UrEzznhFxat1BNZlDT2U06fu0WVGqPZ1tSDj
+	 fVTfPnRyAjkhh4cA+4Wo37WtZGqVnatCR5OvS8/90GH2m/Tqyu552T3aPKXxT0MfWiSqB
+	 Yw6r4jQGMgDCX00HZMEHu1G4f26tGSUAJ3GJI3RyMH+1HRrAxhotqNwgZKRQG32843GCV
+	 bxQCYWtmr9V3PJgzsFXuISW/Ap+0JuJhudcNHkcGHLYLCej7XGWKvc9AyDPOOVhHDGD0R
+	 EziPoSTxQ/xIxxlWgCiTn8wbjCg+AQFnj2UXmtV2m4fJGvtSudCeSwsnssU8q425ZUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873755;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=skkHbTOX1HX9dtQSQdos3fdnI6dx7qBvFYmbaYEiC/0=;
-	b=1B50xCGMdfUnSHKTtjZiaEA/UbB6h3JCU88bYz/j35vVFQtULCjXMxFgwmcV2xMT1WSx
-	 cOvPtpqtz+wIDQ27JzVxuGotBL/FmMAp1jlsJbBHCZz8Fcs7PGnBpUoRbHcZmhbVo3Jl1
-	 GSDRskGNrQumYtzewvatQ2duq9o2wfFrTjyRS1osBRAlXcplRzzKD+sDm6pX+xNZze3gw
-	 xZ2MagbWKrQY2gZfesTlkQbb5Qzm69OY/3+ayiBIztUIc4qjYKa6DpYv1dmu1qG/Xsfyt
-	 GM5Ao10KlEEQbWv2bVJWkuiTtlALR/+d2iQT0OHYM9NOzf2DCv2JdXFGuxElzH5V/vg==
+	bh=0AKHnjRVhfraSRPNidPJgudH9iFQ+wKWBcyLOVMkZIU=;
+	b=xwCBY20+RIw40t+KRhJkMUzAOfLVwzyI8V7cAadLzbhePXwnTS1AFZ5XIdz0CoFNc9MS
+	 Vt7EH6e0x4anY32eKi2IwWOAL90IgusQyzLro0erbM+/FnVnF1Ly+O4Ya5+G4/vn8xAP4
+	 6HjZaz7pUGa5hxHMA6vuw0n1TZgVky8ZBJBza1lDCmZEOw8eRi0cktebUlWzaZ0fnJQ2R
+	 Zo+oGz4SKRHI7iCfT8Km28VJJr0Nrk3JxLswn50zau8+HwRhARXnVrGTeqXLTXi4jtLUc
+	 9OdDYWfZ9fMZSPoPsyeoljJhoVm7OeXR0DIS9xxM6HrOzLYVSes2Iqv0cIJGAqoXTAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xrjshbc/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTUz82TS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94B3E606B845;
-	Mon, 21 Dec 2026 17:22:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E889606B859;
+	Mon, 21 Dec 2026 17:22:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xrjshbc/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53CCD1F000D9;
-	Mon, 21 Dec 2026 17:22:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTUz82TS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBC81F000D9;
+	Mon, 21 Dec 2026 17:22:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873747;
-	bh=skkHbTOX1HX9dtQSQdos3fdnI6dx7qBvFYmbaYEiC/0=;
+	s=k20260515; t=1797873755;
+	bh=0AKHnjRVhfraSRPNidPJgudH9iFQ+wKWBcyLOVMkZIU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xrjshbc/AwO88aWHgYvmGtk8lrDNbFTpD0mmZdCoPrABoft3yUg8sqRzoGDK8dZSd
-	 JGpLe7fRzt2L+1Vr36H4+7fSRPaLyY4N5i57vIKqE6+4IUKhfYtMLc1nUQC54Nhf/L
-	 /4tYVFWa7px9WH/PpKdIh67IcZOU+BdijiT5j1t2QI2rBD3m8e5iESs/HOEP9TtPXI
-	 FOXYK3IC45VLD7P4Kue8ijBLgo2bUaaaHSKxBpv6clsqbFI5d/o5iywC3SwuYa3EqQ
-	 POSh7988GYnEhXpPK3AcAUkipgEC98mUUCpGWyvdLBeeX4qeNdmNMAvIlqx8j0uCml
-	 W9MpI/liQepgw==
+	b=NTUz82TS7AJSOY1/ooWsK3VoRap3q13P5oJcIMgMT5IDB6/YYul5k+K6v0DLqTCKp
+	 PshMFF/SWkN5hVBMH8bK5IWE6jNyWju2iYYZMsqHMhTdNAojNY9XquMTo8J0jVO7Ua
+	 AFzLQSnYNIfTTzakR0tJ+QB2LevmHuckj144bTPwblIZsfGqzoIGOEt9x+ZL0qjrXp
+	 KecVxs8Y+JSzXqhrzfhR1pyryw2UYgHaajjF1FfPaU+CIit+KcVtMh1OtfiZlKdGjq
+	 qcUHBfvyFI34UL5uY8MV3eHmaZ0ER/sLt2WWolnYuBCmL0JNE2Hi5OWZGxPHP8YjGY
+	 WP/8GGADC5auw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Jesse Zhang <Jesse.Zhang@amd.com>,
+	James Zhu <James.Zhu@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	christian.koenig@amd.com,
+	Xinhui.Pan@amd.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: codecs: es8316: Move mclk acquisition to the i2c probe
-Date: Mon, 21 Dec 2026 11:53:35 -0500
-Message-ID: <20261221171316.1184659-300-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/amdgpu/mes12: clear event log on resume to avoid MES page fault
+Date: Mon, 21 Dec 2026 11:53:39 -0500
+Message-ID: <20261221171316.1184659-304-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,333 +75,296 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Jesse Zhang <Jesse.Zhang@amd.com>
 
-[ Upstream commit d009170e12addcaba9fb42b6be000ed4b901144e ]
+[ Upstream commit 388c53d2135ca4c8c733c0b9a87ccc1720924b2b ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind. Getting
-the mclk with devm_clk_get_optional(component->dev, ...) in the
-component probe therefore leaks a clk reference on every card
-bind/unbind cycle.
+The MES event-log/MSCRATCH region is only zeroed once at sw_init. On the
+resume path (hw_init without sw_init) it retains stale data, so with
+mes_log_enable=1 the MES firmware walks stale pointers on activation and
+triggers a recoverable CPC page fault:
 
-Move the devm_clk_get_optional() to es8316_i2c_probe() so the clk
-reference is tied to the i2c device lifetime.
+  [gfxhub] page fault (src_id:0 ring:153 vmid:0 pasid:0)
+    in page starting at address 0x000000855c237000 from client 10
+    GCVM_L2_PROTECTION_FAULT_STATUS:0x00000B33
+    Faulty UTCL2 client ID: CPC (0x5)
+    MORE_FAULTS: 0x1  WALKER_ERROR: 0x1  PERMISSION_FAULTS: 0x3
+    MAPPING_ERROR: 0x1  RW: 0x0
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Reviewed-by: Cezary Rojewski <cezary.rojewski@intel.com>
-Link: https://patch.msgid.link/20260923061305.4041197-6-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Re-clear it before unhalting MES.
+
+Reviewed-by: James Zhu <James.Zhu@amd.com>
+Tested-by: James Zhu <James.Zhu@amd.com>
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `d009170e12add` to the checked-out Linux v7.3.6 tree.** Each
-sound-card rebind can acquire another clock consumer while the ES8316
-I²C driver remains bound. The patch acquires the clock once in I²C probe
-and keeps clock enable and disable paired with card bind and unbind. It
-applies cleanly, builds, and passed focused callback tests. ES8316
-hardware testing remains unverified.
+**Backport `388c53d2135c` to the checked-out Linux v7.3.6 tree.** With
+MES logging enabled, this tree reuses the previous session’s event-log
+and scratch buffer when it restarts the GPU firmware. The patch clears
+that buffer before either MES pipe starts. It addresses a reported,
+recoverable GPU page fault, applies without edits, and compiled
+successfully against this checkout.
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 | **ASoC / codecs / es8316.** The verb is *Move*. The stated
-intent is to acquire the optional master clock at I²C probe. |
-| 1.2 | The four trailers are `Signed-off-by: Chancel Liu
-<chancel.liu@nxp.com>`, `Reviewed-by: Cezary Rojewski
-<cezary.rojewski@intel.com>`, `Signed-off-by: Mark Brown
-<broonie@kernel.org>`, and the [Link trailer](https://patch.msgid.link/2
-0260923061305.4041197-6-chancel.liu@oss.nxp.com). |
-| 1.3 | The author describes a clock reference retained across card
-unbind because `component->dev` is the I²C device. The message
-identifies the triggering lifecycle and gives no affected version, crash
-trace, or user report. |
-| 1.4 | The subject sounds like code movement, but the body explicitly
-identifies a repeatable resource leak. |
-
-### Phase 2 — Diff
+## Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 | One file, `sound/soc/codecs/es8316.c`, with **6 insertions and 8
-deletions** across `es8316_probe()` and `es8316_i2c_probe()`. |
-| 2.2 | Hunk 1 removes the lookup, error check, and missing-clock
-warning from component probe. That probe still enables the clock before
-resetting the codec. Hunk 2 moves the lookup before regulator
-acquisition in I²C probe. A lookup error returns its original errno
-through `dev_err_probe()`. An absent optional clock still permits probe
-to continue. [Submitted diff](https://lkml.iu.edu/2609.2/19241.html) |
-| 2.3 | **Resource lifetime bug.** A successful managed lookup adds a
-devres entry. With a real clock, the common clock framework also
-allocates a consumer and takes a clock-core reference. Component removal
-calls `clk_disable_unprepare()`. The `clk_put()` that releases the
-consumer belongs to the I²C device’s devres cleanup. [Managed clock
-implementation](/home/sasha/linux-cve/drivers/clk/clk-devres.c:12) ·
-[Clock consumer allocation](/home/sasha/linux-
-cve/drivers/clk/clk.c:4261) · [Codec removal](/home/sasha/linux-
-cve/sound/soc/codecs/es8316.c:801) |
-| 2.4 | The fix aligns acquisition with its existing release owner. Its
-material behavior change is timing: the codec now requests a handle even
-before a card binds, and provider errors can defer or fail I²C probe
-earlier. The clock is still enabled only when the component probes. |
+| 1.1 | **Subsystem:** `drm/amdgpu/mes12`. **Action:** “clear.” The
+intent is to prevent a MES page fault on resume. |
+| 1.2 | `Reviewed-by: James Zhu <James.Zhu@amd.com>` · `Tested-by: James
+Zhu <James.Zhu@amd.com>` · `Signed-off-by: Jesse Zhang
+<Jesse.Zhang@amd.com>` · `Signed-off-by: Alex Deucher
+<alexander.deucher@amd.com>`. These are the complete trailers. |
+| 1.3 | The author reports that MES firmware follows stale pointers when
+reactivated with `mes_log_enable=1`. The supplied hardware log
+identifies the CPC client, `WALKER_ERROR: 0x1`, and
+`GCVM_L2_PROTECTION_FAULT_STATUS:0x00000B33`. The author describes the
+fault as recoverable and gives no affected kernel or firmware version. |
+| 1.4 | This is an explicit bug fix. The message identifies the failing
+operation, records the hardware fault, and explains why software
+initialization alone cannot prevent it on resume. |
 
-### Phase 3 — Git history
+## Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame and the original diffs trace the lifetime mismatch to
-`6dd567dc9648`, which added `devm_clk_get()` in component probe.
-`0db0c62c88b8` converted it to `devm_clk_get_optional()` in the same
-location. The first change was absent from v5.3, both were present by
-v5.4-rc1, and both are ancestors of local `HEAD`. |
-| 3.2 | There is no `Fixes:` trailer. I inspected both introducing
-changes directly. |
-| 3.3 | Recent local changes include regulator support and
-`2b2c908ef687`, which propagates resume cache-sync errors. Neither
-changes clock acquisition. The candidate is part of a multi-codec
-series. |
-| 3.4 | Chancel Liu is a recurring ASoC contributor. Path-limited
-history shows prior card-lifecycle and MCLK work, including
-`de27e0cadcce` and `4c51a83a4fe8`, as well as the companion codec fixes.
+| 2.1 | One file, `drivers/gpu/drm/amd/amdgpu/mes_v12_0.c`, one hunk,
+**11 additions and 0 deletions**. Only `mes_v12_0_enable()` changes. |
+| 2.2 | Before the change, the enable path went straight to selecting
+each pipe, programming its scratch address, and activating it. The patch
+first checks the logging flag and CPU mapping, then clears exactly
+`event_log_size` bytes. This runs once per enable call, before the pipe
+loop. |
+| 2.3 | **Initialization bug across suspend/resume.** Software
+initialization allocates and clears the buffer. Hardware resume can
+reuse the allocation without repeating software initialization. The new
+clear restores the initial contents at the point firmware needs them. |
+| 2.4 | The size and CPU pointer match the existing allocation and
+initial `memset`. The patch adds no allocation, lock, or error path. Its
+observable trade-off is that each activation discards the previous
+session’s diagnostic log, including the contents exposed through
+debugfs. |
+
+## Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | Blame identifies `335acfb64eb8` as introducing per-pipe MES12
+scratch programming and the combined event-log/scratch allocation.
+Ancestry places that code first in the **v6.14** release cycle and
+confirms it is in local `HEAD`. This dates the driver mechanism. The
+first firmware version exhibiting the fault is unknown. |
+| 3.2 | The candidate has no `Fixes:` trailer. I inspected
+`335acfb64eb8` directly. Its message confirms that firmware reads the
+scratch registers on microcode start. |
+| 3.3 | `144df260f3da` addressed two pipes writing to the same log
+buffer. `4343f814e53f` simplified the resume callback. Neither clears
+the buffer before activation. Recent local MES12 changes include ring
+timeout reporting and queue dispatch fixes. |
+| 3.4 | Jesse Zhang is a regular AMDGPU contributor. Path-limited
+history shows fixes for GFX12, user queues, and MES ring fences.
+`MAINTAINERS` lists Alex Deucher and Christian König for this driver. |
+| 3.5 | The patch uses existing fields, the existing logging flag, and
+`memset`. File history, the single-patch submission, and the successful
+local build support applying it standalone. |
+
+## Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID. `b4 dig -a` found one
+revision, v1, submitted September 15, 2026. The retrieved thread
+contains the patch and James Zhu’s September 16 reply giving both review
+and test confirmation. Neither message raises an objection or requests a
+stable backport. [Original submission](https://lore.kernel.org/amd-
+gfx/20260915071404.3906274-1-Jesse.Zhang@amd.com/) · [Review and test
+reply](https://lore.kernel.org/amd-
+gfx/de0dc981-0aa0-40c5-b24b-d70f76e30e9b@amd.com/) |
+| 4.2 | `b4 dig -w` listed Jesse Zhang, `amd-gfx`, Alex Deucher,
+Christian König, James Zhu, and Shaoyun Liu. Both listed driver
+maintainers were included. James Zhu supplied the review and test
+results. |
+| 4.3 | The original submission contains the fault report. A lore search
+for the distinctive fault wording returned the submission and its reply.
+The number of affected users and the tester’s hardware and firmware
+versions remain unverified. |
+| 4.4 | The matching submission is a standalone `[PATCH]`. The revision
+and author/subject searches found no companion patch. |
+| 4.5 | Searches of the stable archive by subject and by `MSCRATCH`,
+`CPC`, and `mes_log_enable` returned no matches. A control query against
+the same archive returned a result. |
+
+## Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | `mes_v12_0_enable()` is the only modified function. |
+| 5.2 | Two callers pass `true`: `mes_v12_0_kiq_hw_init()` and, when MES
+KIQ is disabled, `mes_v12_0_hw_init()`. Three pass `false`:
+`mes_v12_0_set_ucode_start_addr()`, `mes_v12_0_load_microcode()`, and
+`mes_v12_0_kiq_hw_fini()`. Only the two activation calls reach the added
+code. |
+| 5.3 | The existing function takes `srbm_mutex`, selects each pipe,
+writes its MSCRATCH registers when logging is enabled, then writes
+`CP_MES_CNTL` to activate it. The clear precedes the first activation,
+including on unified MES where two pipes share the allocation. |
+| 5.4 | The local discovery code enables MES KIQ for GC 12.0.0 and
+12.0.1. On those devices, the system PM callback reaches device IP
+resume, GFX12 resume, `gfx_v12_0_hw_init()`, `gfx_v12_0_cp_resume()`,
+and the registered `mes_v12_0_kiq_hw_init()` callback, which enables
+MES. This establishes reachability even when the separate MES hardware-
+init callback skips its own enable call. [GFX12 resume
+path](/home/sasha/linux-cve/drivers/gpu/drm/amd/amdgpu/gfx_v12_0.c:3550)
+· [MES12 activation](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c:1987) |
+| 5.5 | MES11 also programs MSCRATCH when logging is enabled. The report
+and test cover MES12. The sibling implementation alone does not
+establish the same fault there. |
+
+## Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The local enable path contains the scratch programming and lacks the
+pre-activation clear. The common initializer contains the one-time
+clear. [Local enable path](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c:1310) · [Allocation and
+initial clear](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c:63) |
+| 6.2 | `git apply --check --index --verbose` succeeded with a two-line
+offset. The only file difference between the candidate’s parent and this
+checkout is in packet-completion polling. I applied the patch to a
+temporary source copy and compiled `mes_v12_0.o` with
+`CONFIG_DRM_AMDGPU=y`. No backport adjustment was needed. |
+| 6.3 | A search of the local history and all driver references to
+`event_log_cpu_addr` found no equivalent resume-time clear. |
+
+## Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT**, hardware-specific. This is the AMDGPU Micro
+Engine Scheduler activation path for the GC versions identified above. |
+| 7.2 | The subsystem is active. The latest 20 local AMDGPU commits
+include GFX12 power management, queue fixes, and MES timeout reporting.
 |
-| 3.5 | The candidate uses helpers and fields already present locally.
-The differences between local ES8316 and the candidate’s parent concern
-DAI format selection and resume handling. Neither is a prerequisite. |
 
-### Phase 4 — Mailing-list evidence
+## Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched the committed diff to **v2, patch 5 of 21**,
-dated September 23, 2026. It also found v1 dated September 21. Both
-ES8316 diffs have the same patch ID. The subject gained the `codecs:`
-prefix. Cezary Rojewski supplied a review tag. I found no
-ES8316-specific objection or later revision.
-[V1](https://lists.openwall.net/linux-kernel/2026/09/21/1348) ·
-[V2](https://lkml.iu.edu/2609.2/19241.html) · [Review
-reply](https://lkml.iu.edu/2609.2/19594.html) |
-| 4.2 | `b4 dig -w` confirmed recipients included Mark Brown, Liam
-Girdwood, Cezary Rojewski, `linux-sound`, and `linux-kernel`. Local
-`MAINTAINERS` lists Brown and Girdwood for ASoC and Rojewski for Intel
-ASoC. Rojewski reviewed this patch and Brown signed it. [ASoC
-maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) · [Intel ASoC
-maintainers](/home/sasha/linux-cve/MAINTAINERS:12988) |
-| 4.3 | The author explicitly said the individual fixes came from code
-inspection. Hardware testing established the broader card-rebind leak
-pattern on **WM8962**. I found no independent ES8316 incident, affected-
-user count, or hardware test. [Series cover
-letter](https://lore.kernel.org/linux-
-sound/20260923061305.4041197-1-chancel.liu@oss.nxp.com/) |
-| 4.4 | The series includes analogous clock moves for ES8323, ES8311,
-and ES8328. Those patches touch separate drivers. ES8316 applies and
-compiles independently. |
-| 4.5 | The exact-subject stable-list search returned no match. A
-broader archive search found no candidate-specific nomination,
-objection, or reason to withhold it. |
+| 8.1 | Affected users need hardware using `mes_v12_0` and MES logging
+enabled. The module parameter defaults to `0` and has sysfs mode `0444`.
+[Parameter definition](/home/sasha/linux-
+cve/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:691) |
+| 8.2 | The documented trigger is resume with the log buffer retained
+from a previous activation. This is a normal power-management path under
+an opt-in configuration. Trigger frequency and direct unprivileged
+control were not established. |
+| 8.3 | **MEDIUM.** The evidence establishes a recoverable GPU page
+fault during firmware activation. The report contains no system panic,
+persistent hang, or data loss. |
+| 8.4 | **Benefit outweighs low regression risk.** The patch prevents an
+observed hardware fault for affected users. Its cost is one bounded
+clear per logged activation and loss of the previous log contents.
+Logging-disabled systems skip the clear. |
 
-### Phase 5 — Code semantics and reachability
+## Phase 9 — Stable decision
 
 | Step | Record: |
 |---|---|
-| 5.1 | The two modified functions are the codec’s I²C probe and ASoC
-component probe. The existing component remove callback supplies the
-other half of the clock-enable lifetime. |
-| 5.2 | The I²C core invokes `es8316_i2c_probe()` through
-`i2c_driver.probe`. On card bind, `snd_soc_bind_card()` reaches
-`soc_probe_link_components()`, `soc_probe_component()`, and
-`snd_soc_component_probe()`, which dispatches to `es8316_probe()`. These
-are driver and card lifecycle paths. [I²C dispatch](/home/sasha/linux-
-cve/drivers/i2c/i2c-core-base.c:593) · [ASoC card
-bind](/home/sasha/linux-cve/sound/soc/soc-core.c:2063) · [Component
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:328) |
-| 5.3 | The codec registers the component with `&i2c_client->dev`, and
-ASoC stores that device in `component->dev`. Card cleanup invokes
-component removal and clears `component->card`, permitting another
-probe. The I²C core releases its devres group on probe failure or driver
-detach. Physical unplug is unnecessary. [Component
-allocation](/home/sasha/linux-cve/sound/soc/soc-component.c:32) · [Card
-removal](/home/sasha/linux-cve/sound/soc/soc-core.c:1425) · [I²C
-cleanup](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:599) |
-| 5.4 | The Pinebook Pro provides a concrete configuration. Its
-separately registered `simple-audio-card` references the ES8316, and the
-codec’s I²C node names an actual `mclk` from the Rockchip clock
-controller. Administrative card-driver rebind can therefore revisit
-component probe while the codec remains bound. [Card
-link](/home/sasha/linux-
-cve/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts:161) · [Codec
-clock](/home/sasha/linux-
-cve/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts:654) · [Card
-registration](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732)
-|
-| 5.5 | Local ES8311 and ES8323 also acquire optional MCLK in component
-probe. Their companion commits `5cc3c8f7264e` and `be9bc47e2569`
-independently make the same correction. |
+| 9.1 | **For:** observed fault, reachable local path, matching buffer
+bounds, independent review and test, clean application, successful
+object build. **Against:** logging is opt-in, the reported fault is
+recoverable, and earlier diagnostics are erased. **Unresolved:** exact
+firmware coverage, incidence, and local hardware reproduction. |
+| 9.2 | Stable criteria are recorded individually below. |
+| 9.3 | No exception is needed. This qualifies as a driver
+initialization bug fix. |
+| 9.4 | Backport the commit unchanged to this checkout. |
 
-### Phase 6 — Local applicability
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Clears the original
+allocation before firmware activation. James Zhu reviewed and tested the
+patch. |
+| Fixes a real bug | **PASS** | The submission records a decoded CPC
+page fault, and the local source contains the reported lifecycle. |
+| Important issue | **PASS** | A real GPU memory-access fault occurs
+during resume. Its recoverability limits severity. |
+| Small and contained | **PASS** | One function, one hunk, 11 added
+lines including the comment. |
+| No new feature or API | **PASS** | Uses the existing allocation and
+module parameter. |
+| Applies to the local tree | **PASS** | Exact patch passed the apply
+check and the patched driver object compiled. |
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` reports **v7.3.6**, commit `1a0388846138`.
-The affected lookup is present at [es8316.c:765](/home/sasha/linux-
-cve/sound/soc/codecs/es8316.c:765). |
-| 6.2 | `git apply --check --verbose` accepted both hunks with line
-offsets only. I applied the unmodified diff to an isolated copy and
-built `sound/soc/codecs/es8316.o` with `CONFIG_SND_SOC_ES8316=m` and
-`CONFIG_COMMON_CLK=y`. |
-| 6.3 | The candidate is outside local `HEAD` ancestry. File history and
-the current probe/remove bodies show no alternative fix for this
-lifetime mismatch. |
+## Verification
 
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL**, in the scope of this decision. The change
-affects the ES8316 I²C codec driver. |
-| 7.2 | The local ASoC codec subtree is active. Its latest 20 commits
-include power-management, clock, and audio-control fixes. Blame
-independently establishes that this particular acquisition pattern dates
-to 2019. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Exposure is driver- and configuration-specific. A board with a
-provider-backed MCLK retains a real clock consumer. With the managed
-clock implementation, even an absent optional clock leaves a devres
-entry per successful lookup. The `!CONFIG_HAVE_CLK` stub simply returns
-`NULL`. [Managed lookup](/home/sasha/linux-cve/drivers/clk/clk-
-devres.c:22) · [Clock stub](/home/sasha/linux-
-cve/include/linux/clk.h:1034) |
-| 8.2 | Accumulation requires repeated component probes during one
-codec-driver binding. The verified userspace route is administrative:
-the driver bind and unbind attributes are mode `0200`. I found no
-ordinary playback or unprivileged trigger. Field frequency is unknown.
-[Driver attributes](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 8.3 | **MEDIUM severity.** Each additional successful rebind can
-retain another allocation and clock reference until I²C driver detach. I
-found no evidence of a crash, data loss, or audio outage from this
-ES8316 bug. |
-| 8.4 | **Moderate benefit, low regression risk.** The fix stops
-cumulative retention with a single-driver change. Earlier lookup is the
-principal risk. Focused tests covered present and absent clocks, a
-deferred provider, a hard lookup failure, and an enable failure. |
-
-### Phase 9 — Synthesis and stable rules
-
-| Step | Record: |
-|---|---|
-| 9.1 | **For backporting:** verified lifetime mismatch, a concrete in-
-tree board, subsystem review, clean application, successful build, and
-focused tests. **Against:** the trigger requires a card lifecycle event,
-lookup moves earlier, and ES8316 hardware coverage is unverified. |
-| 9.2 | The six stable criteria are assessed below against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9). |
-| 9.3 | No exception category is needed. This is an ordinary resource-
-leak fix. |
-| 9.4 | Include the commit in this tree. The verified accumulation and
-small, independently applicable correction outweigh the probe-order
-risk. |
-
-| Stable criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS.** Source inspection
-establishes ownership. The patched object built, and the patched
-callbacks passed a mocked lifecycle test. Hardware coverage remains
-open. |
-| 2. Fixes a real bug affecting users | **PASS.** A supported card
-configuration reaches a path that retains a consumer on each rebind. |
-| 3. Important issue | **PASS.** Repeatable kernel resource retention
-accumulates for the codec-driver binding’s lifetime. |
-| 4. Small and contained | **PASS.** One driver, two functions, +6/−8
-lines. |
-| 5. No new feature or API | **PASS.** The patch moves an existing clock
-request. |
-| 6. Applies to this tree | **PASS.** Both hunks applied without edits
-and the resulting object compiled. |
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the local Makefile, `git describe HEAD`, the upstream
-commit object, and its complete trailers. A path-limited search found
-the candidate on `origin/master`. |
-| 2 | Inspected `git show --stat --patch`, `--numstat`, both local
-callback bodies, and `dev_err_probe()`. Confirmed two initialization
-hunks, the +6/−8 count, and propagation of the lookup errno. |
-| 3 | Blamed both probe regions, inspected `6dd567dc9648` and
-`0db0c62c88b8`, checked release and `HEAD` ancestry, and searched path-
-limited file, author, and clock history. Compared the candidate’s parent
-against the checkout. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Direct
-archive pages and some thread requests returned access or server errors.
-The downloadable v1/v2 mailboxes and mailing-list mirrors supplied the
-submissions, replies, and cover letters. Both posted diffs and the
-commit produced patch ID `f7c6152043105489e33a4d9a5413603b9fe23a86`.
-Archive searches found the submissions and review, with no independent
-ES8316 report or stable-specific discussion identified. |
-| 5 | Traced I²C dispatch, component registration, card bind/unbind,
-clock get/put, and devres release in source. Cross-checked the Pinebook
-Pro clock provider, the simple-card driver, Intel machine-driver
-registration, and the sibling codec diffs. |
-| 6 | Checked candidate ancestry, recent local file history, patch
-applicability, and an isolated x86-64 Kbuild. Object relocations placed
-`devm_clk_get_optional()` in I²C probe and the enable/disable operations
-in the component callbacks. |
-| 7 | Read codec Kconfig, the applicable `MAINTAINERS` entries, and the
-latest 20 local codec-subtree commits. |
-| 8 | Verified sysfs permissions, optional-clock and stub behavior,
-consumer allocation, and release. A userspace harness ran the three
-**patched callback bodies** with mocked kernel services. Two component
-cycles used one lookup and balanced their enables. Missing-clock,
-deferred-lookup, hard-error, and enable-error checks passed. |
-| 9 | Compared the findings with the local stable rules. **Unverified:**
-ES8316 hardware behavior after the patch, field incidence, and affected-
-user count. The verdict relies on the local ownership and call paths. |
+- **Phase 1.** Matched the supplied subject, body, and four trailers to
+  `git show 388c53d2135c`. Confirmed the commit is an ancestor of
+  `origin/master`.
+- **Phase 2.** Checked `git show --numstat`, the complete diff, and the
+  local allocation, enable, unhalt, and debugfs-read code. These
+  establish the scope, bounds, ordering, and diagnostic trade-off.
+- **Phase 3.** Ran range-limited blame, inspected the originating and
+  related commits, tested release and `HEAD` ancestry, and searched
+  path-limited file and author history. Initial parallel history checks
+  hit a temporary sandbox mount-space error. The read-only retry
+  completed.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read both
+  archived messages. Direct web and Atom requests failed. The public-
+  inbox mbox endpoint returned the original discussion and supplied the
+  bug-report, series, and stable-list search results.
+- **Phase 5.** Semcode was unavailable. `git grep` and direct source
+  reads identified the five callers, KIQ callback registration, PM
+  dispatch, register writes, and sibling MES implementations.
+- **Phase 6.** Checked the release tag, Makefile version, local file
+  history, diff against the upstream parent, buffer references, and
+  indexed patch applicability. The temporary AMDGPU-enabled build
+  produced the patched object successfully.
+- **Phase 7.** Checked the local `MAINTAINERS` entry, IP discovery
+  cases, and latest 20 AMDGPU commits.
+- **Phase 8.** Checked the parameter default and permissions, system
+  sleep interface, resume call chain, debugfs reader, and reported fault
+  status. No `/dev/dri` device was available for a local hardware test.
+- **Phase 9.** Compared those results with the checkout’s [stable-kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:6). The decision relies on the documented recoverable fault,
+  its verified local code path, and the tested fix.
 
 **YES**
 
- sound/soc/codecs/es8316.c | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/mes_v12_0.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/sound/soc/codecs/es8316.c b/sound/soc/codecs/es8316.c
-index 4c33a243c1e1c..ab8a90129e56a 100644
---- a/sound/soc/codecs/es8316.c
-+++ b/sound/soc/codecs/es8316.c
-@@ -762,14 +762,6 @@ static int es8316_probe(struct snd_soc_component *component)
+diff --git a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
+index bb9892d1bd051..688ebea9701de 100644
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_0.c
+@@ -1308,6 +1308,17 @@ static void mes_v12_0_enable(struct amdgpu_device *adev, bool enable)
+ 	uint32_t pipe, data = 0;
  
- 	es8316->component = component;
- 
--	es8316->mclk = devm_clk_get_optional(component->dev, "mclk");
--	if (IS_ERR(es8316->mclk)) {
--		dev_err(component->dev, "unable to get mclk\n");
--		return PTR_ERR(es8316->mclk);
--	}
--	if (!es8316->mclk)
--		dev_warn(component->dev, "assuming static mclk\n");
--
- 	ret = clk_prepare_enable(es8316->mclk);
- 	if (ret) {
- 		dev_err(component->dev, "unable to enable mclk\n");
-@@ -872,6 +864,12 @@ static int es8316_i2c_probe(struct i2c_client *i2c_client)
- 
- 	i2c_set_clientdata(i2c_client, es8316);
- 
-+	es8316->mclk = devm_clk_get_optional(dev, "mclk");
-+	if (IS_ERR(es8316->mclk))
-+		return dev_err_probe(dev, PTR_ERR(es8316->mclk), "unable to get mclk\n");
-+	if (!es8316->mclk)
-+		dev_warn(dev, "assuming static mclk\n");
+ 	if (enable) {
++		/*
++		 * The event-log/MSCRATCH region is only zeroed once at sw_init.
++		 * On the resume path (hw_init without sw_init) it still holds the
++		 * previous session's data, so the MES firmware walks stale
++		 * pointers on activation and triggers a CPC page fault. Re-clear
++		 * it before unhalting MES.
++		 */
++		if (amdgpu_mes_log_enable && adev->mes.event_log_cpu_addr)
++			memset(adev->mes.event_log_cpu_addr, 0,
++			       adev->mes.event_log_size);
 +
- 	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(es8316_supply_names),
- 					     es8316_supply_names);
- 	if (ret)
+ 		mutex_lock(&adev->srbm_mutex);
+ 		for (pipe = 0; pipe < AMDGPU_MAX_MES_PIPES; pipe++) {
+ 			soc24_grbm_select(adev, 3, pipe, 0, 0);
 -- 
 2.53.0
 
