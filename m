@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875208;
-	b=G2TojJYO+INJUfiByCAS/ib1K8OEqxyKn6XIep5trk5QFHIOtw+VCp1fWQQCq+cpAbSL
-	 IHPZx5rm+Lz31SDYeMHqkeaA5WR9iin0icf1m4tEfktdiFNhVRW5Ozfe/j5MrjbOhnBWN
-	 NMnyiZGI/lHVNKd7I/dlb0P6aSE4kHtW7IVI9Odo7lhtOFYXu1OyX/3V6mGWNIf1ha8Ik
-	 QkvCRr/ve4R2Vuy4BTwKwse8Xs8r2foSA2J59P0JBKf+zjW0Zug6PAs/a+KOxEWe6MloY
-	 bQoyIuvcbXHEO+ZxZMb3tbw1016fZBjJFSihsRP4hOBoOJxby0Sxp0I44C8i/51CAsA==
+	t=1797875214;
+	b=oUM2iV3U7jvNeFWI7Lft7wpMSoPncZeEGQ+B8pkjHsn53Z0Efkm66S4YTK2qoIJQqNCM
+	 Dnt61KgU0BEvl8TZj5AtGysCFj7Yo/rqBaLX7LYgvzwW0W0A7sRsAnV6W224CxrnU1l90
+	 yyNXWMXwtCwawoNHyD6v7FPu5kbKbZAnA0yu0iLAxaWmTKkh1Ipy24D9MV8yvw1BYXrVG
+	 wpDNePFcEcx6Qju6UnVpZOZirRvOCOR4mIgtxOCLIZMuLD/14qabUcioewEU7PF9srpvh
+	 WyeoDuzCkYp5MJBUlYLcAtE0gl/foB+x37oIpuMb1heZjwk69D1/jRqPQ8o4z8gKs+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875214;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=xdqj6B+sJ1B+fpULCfgibALsH5vi1vjTsI0r/FStAP8=;
-	b=oK9+T8LV+oW4Hgj38NeE09wDtwS/9Eb3TMQ8pbt+64gQnz9Z9YyxJ9yWlG23wxpfBcit
-	 2qfQT/oyaiVl7SmwZIPzEFQmcEqQWwDdDKp3V6ux+J7YesqnMNn2AaxY1ejuvHzaeNHTU
-	 xFJXc/jRssbSfVYwpvN7WuSvyHX+xd81AsMTkAJnNY1mPv8jpENBuTxIuqh/zPzgKHZeb
-	 HT7xxw3CrwL6gi9o+BJiaTYHHgOTh7DtSbBXo3g0BtTJq04b/C5tHPhLDu5O1BV9yocdu
-	 59iyfG1aI8hVWQJYRZw6c+Ljf+MoqbwZS4pe2pSLLfWxTJab8qybZSl2WvIEoh+PALw==
+	bh=x4gZ5IFDqOGrF8r2OBk1aqwAAx5673++0y80R7rXd8g=;
+	b=ixjBSpdzgqzKsyRptoeaYWD+4nstoRVp3tE+w+siDEJvjxiRv7E2MbfOl7WjcfDaEBUv
+	 m5yZjQI4dXdZ6OCgRUit9QOOI6Lcmm/1P73JtgRSb1CWbHcQ8tgQrWK1Te6HSBy/d6zS7
+	 1VUoZkJrsMh4SWbVQkvh6TWn+6PgLrF488F7j3QJENFDcggrnPRKXjTE2NXUTrHLzb6g4
+	 dFt0p+hvDhmevDd9If6PQ+koZO264Uqhl7ytQhpyZ632BVTofiRUuxmEUFSADYp63Jj9d
+	 Xn0pEaFrXbKemJSmGgJZSJgvMnXo8OW/VENsJ+K/0DibuC9D0Z5AHdURLumAQtPYtdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmzrwB9D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g57tkgkh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C7D60D0E1E;
-	Mon, 21 Dec 2026 17:46:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED198608B3FB;
+	Mon, 21 Dec 2026 17:46:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gmzrwB9D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7ACB1F000DA;
-	Mon, 21 Dec 2026 17:46:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g57tkgkh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6940F1F000DA;
+	Mon, 21 Dec 2026 17:46:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875208;
-	bh=xdqj6B+sJ1B+fpULCfgibALsH5vi1vjTsI0r/FStAP8=;
+	s=k20260515; t=1797875213;
+	bh=x4gZ5IFDqOGrF8r2OBk1aqwAAx5673++0y80R7rXd8g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gmzrwB9D8L+VQEHsaXO1iqrgEP9CH4xUXKe3PTRD4XHY7hnXXn6DIep9mYGaqWEL5
-	 8ztNrKBtZmLCCw/T+bh6oZaci1nxJ4yjKoSohXdKaj6JkinZYJXafE7UaW4iGZX8VD
-	 xVBDCCd1JwUiz6gSurQoQUx9sqKdReiq3AQ+G7MJpJET12EAmSQZnS7nJWT6lDvbeB
-	 NhFQ+K68GyvkHgvBFOtRRqNFyVmg7wckZeNmIklkIAEzIGJdRAvKnW8Vzt480JyyBP
-	 DjrkHm4g7mT7rK41GWGaskP2WRFCIVrWMnpci+Jvx9/4foaenqAcUbMSTNRHOUBZg5
-	 /410KFu8eS2MQ==
+	b=g57tkgkh6Fi7CroENQlaPasA6KMSG8TWi+fU9bkiDmEU57ycmKE6oPAwP5tA0AprV
+	 3YG5C7jh97qzIzA2Mu/76zbEfn6XhuvLxdsg9JttiKpwfPVaYi2TzVZbblBliJAGZX
+	 TJ8nkKSlkOFoqjvSdvS2SDMRmrW6FeZACTb/gRxGwpeNagugjd7rLmO89/1rs8ZFKC
+	 +vhURi7H3lGGazOsn6Cu3TLeF+dmxT3AFaykHfzYVXn7YZcjpqeW9m7GFq/w+QcIp8
+	 ae32lo0xOGV2EDvu7plZmOdkP+NBy92RkUsrqRNBJTIQJxeTIv1AwFtZROmzhhXGlR
+	 7Fp6JW1q2W6Kw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vidya Sagar <vidyas@nvidia.com>,
-	Thomas Gleixner <tglx@kernel.org>,
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	David Gow <david@davidgow.net>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	bhelgaas@google.com,
-	linux-pci@vger.kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] PCI/MSI: Skip MSI/MSI-X programming while the channel is offline
-Date: Mon, 21 Dec 2026 12:06:54 -0500
-Message-ID: <20261221171316.1184659-1099-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net: microchip: vcap: Stop selecting DEBUG_FS for KUnit tests
+Date: Mon, 21 Dec 2026 12:06:56 -0500
+Message-ID: <20261221171316.1184659-1101-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,383 +74,298 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vidya Sagar <vidyas@nvidia.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-[ Upstream commit 2e2f69fc8ae2b280e1c5e01d876c17bc06dbe23f ]
+[ Upstream commit 2fba9318087216665e7b7e3a0f66fa6b2a312e94 ]
 
-The MSI-X Table lives in device MMIO space behind a BAR and the MSI Mask
-register in Configuration Space, so neither is reachable while the Link is
-down. While a Downstream Port has the Link contained by DPC it completes
-these accesses with Unsupported Request, and reads return all ones.
+VCAP_KUNIT_TEST enables DEBUG_FS even when the kernel configuration
+leaves it disabled. Remove the selection, following the dependency rule
+in Documentation/dev-tools/kunit/style.rst.
 
-If the upstream Root Port implements the RP Extensions for DPC, it
-additionally reports that UR completion as an RP PIO error and triggers a
-second containment event, this time at the Root Port, which contains every
-device below it. So a contained Link on one Downstream Port turns into a
-far wider outage that takes down unrelated devices.
+The debugfs implementation and its tests are already built only with
+DEBUG_FS. The other VCAP tests can run without it.
 
-pci_free_irq_vectors() is called from driver error_detected() and
-prepare-for-reset callbacks, i.e. while the Link is contained and before
-the reset and the pci_restore_state() that follows it, and it masks every
-descriptor. Skip the programming when pci_channel_offline(), which also
-covers surprise removal. The msix_ctrl and msi_mask caches are still
-updated, so the restore paths replay the intended state once the Link is
-back up, and report_slot_reset() clears the offline state before the driver
-callback runs, so recovery is unaffected.  pci_msix_write_tph_tag() flushes
-its Vector Control update with an unconditional read, so return -EIO there
-rather than issue it for a write that was skipped; the caller disables TPH
-in response. error_state is only set once containment has occurred, so this
-covers the case where the kernel knows the Link is down; it is not mutual
-exclusion against a containment event that begins concurrently.
-
-This does not attempt to make every Configuration Space access safe while
-the Link is contained.
-
-Signed-off-by: Vidya Sagar <vidyas@nvidia.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Link: https://patch.msgid.link/20260909164908.2562818-1-vidyas@nvidia.com
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Acked-by: David Gow <david@davidgow.net>
+Link: https://patch.msgid.link/20260917064736.77354-1-kmehltretter@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# PCI/MSI: Skip MSI/MSI-X programming while the channel is offline —
-backport review for v7.3.6
+**Backport `2fba93180872` to the checked-out Linux v7.3.6 tree
+(`1a0388846138e`).** I reproduced the configuration bug locally. With
+VCAP KUnit tests enabled, an explicit `CONFIG_DEBUG_FS=n` produced
+`CONFIG_DEBUG_FS=y`. After the one-line fix, the same input kept debugfs
+disabled and all eight general VCAP test suites still compiled. Enabling
+debugfs explicitly also compiled the ninth, debugfs-specific suite.
 
-The answer is YES: the patch fixes a real problem in error recovery, the
-change is small, and it applies cleanly to this tree. The main thing to
-know is that only bots reviewed it on the list, and Thomas Gleixner
-applied it through `irq/core`, not as an urgent fix.
+### Phase 1 — Commit message forensics
 
-## Phase 1: Commit message forensics
+| Record: step | Finding |
+|---|---|
+| 1.1 Subject | Subsystem `net: microchip: vcap`. The action is “Stop
+selecting.” The intent is to let the kernel builder choose whether VCAP
+tests include debugfs support. |
+| 1.2 Tags | `Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>`
+· `Reviewed-by: Daniel Machon <daniel.machon@microchip.com>` · `Acked-
+by: David Gow <david@davidgow.net>` · `Link:
+https://patch.msgid.link/20260917064736.77354-1-kmehltretter@gmail.com`
+· `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The committed
+message has no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc`
+trailer. The original submission supplies the introducing commit and
+test results. |
+| 1.3 Body | The symptom is an unwanted change to the generated kernel
+configuration. The author attributes it to `VCAP_KUNIT_TEST` selecting a
+global option that only part of the test code needs. The message names
+no affected release and describes no crash or compiler error. |
+| 1.4 Hidden fix | This is an explicit configuration correctness fix.
+The KUnit style rule explains the intended behavior, and the before-and-
+after configuration test demonstrates the defect independently. [Local
+KUnit dependency rule](/home/sasha/linux-cve/Documentation/dev-
+tools/kunit/style.rst:167) |
 
-**Step 1.1 Record:** Subsystem `PCI/MSI`. Action verb "Skip". It stops
-MSI/MSI-X hardware programming while `pci_channel_offline()` is true,
-which means a DPC-contained link or a surprise-removed device.
+### Phase 2 — Diff analysis
 
-**Step 1.2 Record:** Tags:
-- Signed-off-by: Vidya Sagar (NVIDIA, the author).
-- Signed-off-by: Thomas Gleixner (irq/MSI maintainer, who applied it).
-- Link: patch.msgid.link/20260909164908.2562818-1-vidyas@nvidia.com.
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by: or Cc:
-  stable.
+| Record: step | Finding |
+|---|---|
+| 2.1 Inventory | One file, one hunk, zero insertions, one deletion. The
+patch removes `select DEBUG_FS` from `config VCAP_KUNIT_TEST`. It
+changes no C function. [Local Kconfig](/home/sasha/linux-
+cve/drivers/net/ethernet/microchip/vcap/Kconfig:39) |
+| 2.2 Before and after | Before the patch, enabling the test forces
+`DEBUG_FS=y`. Afterward, VCAP permits `DEBUG_FS=n`. An explicit `y` or
+another option selecting debugfs can still enable it. The test’s
+prerequisites and `KUNIT_ALL_TESTS` default are preserved. |
+| 2.3 Mechanism | Kconfig `select` sets a lower bound on the selected
+symbol. For this boolean, the enabled test overrides the builder’s `n`.
+That affects the kernel-wide `fs/debugfs/` build, beyond the VCAP test
+itself. [Kconfig semantics](/home/sasha/linux-
+cve/Documentation/kbuild/kconfig-language.rst:147) · [Filesystem build
+rule](/home/sasha/linux-cve/fs/Makefile:117) |
+| 2.4 Quality | The deletion is sufficient because Kbuild already guards
+the debugfs object. The coverage change is specific and intentional. A
+test configuration that relied on the implicit selection must enable
+`DEBUG_FS` explicitly to retain the debugfs suite. [VCAP
+Makefile](/home/sasha/linux-
+cve/drivers/net/ethernet/microchip/vcap/Makefile:6) |
 
-**Step 1.3 Record:**
-- **Bug:** a driver's `error_detected()` callback runs while a
-  Downstream Port has its link contained by DPC. It calls
-  `pci_free_irq_vectors()`, which masks every MSI-X vector: an MMIO
-  write plus a non-posted flush `readl()`, or an MSI mask config write.
-- **What the DSP does:** it completes these accesses with Unsupported
-  Request (UR).
-- **Escalation:** if the Root Port implements the DPC RP extensions, it
-  reports that UR as an RP PIO error. That triggers a second containment
-  at the Root Port, which takes down every device below it.
-- **Symptom:** a single-port error becomes a Root Port-wide outage that
-  hits unrelated devices.
-- The patch also covers surprise removal, since `perm_failure` makes
-  `pci_channel_offline()` true.
+### Phase 3 — Git history
 
-**Step 1.4 Record:** This is a bug fix in error-containment and recovery
-behaviour. It is not a cleanup or a feature.
+| Record: step | Finding |
+|---|---|
+| 3.1 Blame | `git blame` attributes the selector to Steen Hegelund’s
+`552b7d131aa0`, “net: microchip: sparx5: Add VCAP debugfs KUNIT test.”
+Ancestry checks place its introduction in the v6.2 development cycle and
+confirm it is in local `HEAD`. |
+| 3.2 Introducing commit | The committed candidate has no `Fixes`
+trailer. The original submission names `552b7d131aa0`, and `git show`
+confirms that exact commit added the selector. A path-limited log from
+that commit to `HEAD` returned no intervening change to the Kconfig
+file. |
+| 3.3 Related history | `67d637516fa9` introduced the general VCAP KUnit
+option before `552b7d131aa0` added the debugfs tests. Subsequent VCAP
+test fixes touched implementation code. The candidate is standalone. |
+| 3.4 Author | A path-limited author search through the candidate found
+only this Microchip Ethernet commit by Karl Mehltretter. The local
+`MAINTAINERS` file identifies reviewer Daniel Machon as a maintainer for
+the VCAP path and acknowledger David Gow as a KUnit maintainer. [VCAP
+maintainers](/home/sasha/linux-cve/MAINTAINERS:3210) · [KUnit
+maintainers](/home/sasha/linux-cve/MAINTAINERS:14249) |
+| 3.5 Prerequisites | The required build guards are present locally. The
+upstream patch’s preimage and the local Kconfig file have the same Git
+blob ID, `97f43fd4473f4fdfe288d30560cf5039f0c41273`. No prerequisite
+patch or adaptation is needed. |
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing list investigation
 
-**Step 2.1 Record:** `msi.c` +13/-2 and `msi.h` +8, 21 insertions in
-total. Functions touched:
-- `pci_msi_update_mask()`
-- `__pci_write_msi_msg()`
-- `pci_msix_write_tph_tag()`
-- `pci_msix_write_vector_ctrl()`
-- `pci_msix_mask()`
+| Record: step | Finding |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
+Its revision search returned one standalone v1. The four-message thread
+contains the submission, Machon’s review, Gow’s acknowledgment, and the
+networking patchwork notification. Neither reviewer requested changes,
+objected, or nominated it for stable in that thread. [Original discussio
+n](https://lore.kernel.org/all/20260917064736.77354-1-
+kmehltretter@gmail.com/) |
+| 4.2 Review | `b4 dig -w` confirmed that VCAP maintainers Steen
+Hegelund and Daniel Machon, KUnit maintainers Brendan Higgins and David
+Gow, networking maintainers, and the netdev, KUnit, and kselftest lists
+received the patch. Machon and Gow replied with the endorsements
+recorded in the commit. [Machon’s
+review](https://lore.kernel.org/all/20260918065037.bs2mcha2laf5efg7@DEN-
+DL-M70577.microsemi.net/) · [Gow’s acknowledgment](https://lore.kernel.o
+rg/all/daa639e5-a5d8-47c5-9739-69d721052366@davidgow.net/) |
+| 4.3 Report and testing | The submission also carried `Fixes:
+552b7d131aa0` and `Assisted-by: LLM`. The author reported x86-64 LLVM
+builds and QEMU runs on base `c9151088f167`. The general suites passed
+with debugfs off and on. All four debugfs cases passed when enabled. The
+archive search found no separate user bug report. The affected-user
+count is unknown. [Author’s validation](https://lore.kernel.org/all/2026
+0917064736.77354-1-kmehltretter@gmail.com/) |
+| 4.4 Series | The author-and-subject archive search returned this
+submission alone. The older eight-patch series in the symbol search
+introduced the original tests in 2022. It is separate from this fix. |
+| 4.5 Stable discussion | Searches of the stable archive by subject and
+by both configuration symbols returned no matches. The verdict rests on
+local behavior and patch applicability. |
 
-It is a surgical change inside one subsystem.
+### Phase 5 — Code semantics
 
-**Step 2.2 Record:**
-- `pci_msi_update_mask()`: the cached mask is always updated; the config
-  write is skipped when offline.
-- `__pci_write_msi_msg()`: the existing guard was
-  `pci_dev_is_disconnected()`. It becomes `pci_channel_offline()`, which
-  covers that case and frozen as well. `entry->msg` is still cached.
-- `pci_msix_write_vector_ctrl()`: returns early when offline.
-- `pci_msix_mask()`: updates `msix_ctrl`, then skips both the write and
-  the flush `readl` when offline.
-- `pci_msix_write_tph_tag()`: returns -EIO when offline, checked under
-  `irq_desc->lock`. In this tree the caller `pcie_tph_set_st_entry()`
-  disables TPH on error (`drivers/pci/tph.c:325-335`).
+| Record: step | Finding |
+|---|---|
+| 5.1 Functions | No function is added or modified. The changed entity
+is the `VCAP_KUNIT_TEST` Kconfig symbol. |
+| 5.2 Callers | The relevant consumers are Kbuild and two compile-time
+includes. The test option builds `vcap_model_kunit.o` and includes the
+general suites from `vcap_api.c`. The debugfs translation unit includes
+its own tests under the same test option. [General test
+include](/home/sasha/linux-
+cve/drivers/net/ethernet/microchip/vcap/vcap_api.c:3622) · [Debugfs test
+include](/home/sasha/linux-
+cve/drivers/net/ethernet/microchip/vcap/vcap_api_debugfs.c:487) |
+| 5.3 Callees | There are no changed runtime callees. Kbuild includes
+`vcap_api.o` in the VCAP library and adds `vcap_api_debugfs.o` only for
+`CONFIG_DEBUG_FS`. Local object inspection confirmed eight general suite
+registrations and one separate debugfs suite. |
+| 5.4 Reachability | The path starts at kernel configuration. With
+built-in KUnit and VCAP, the builder can select the test directly or
+obtain it through `KUNIT_ALL_TESTS`. The selector takes effect during
+configuration, without a device probe, syscall, or packet. |
+| 5.5 Similar patterns | The nearby Sparx5 and LAN966x Makefiles also
+gate their VCAP debugfs objects on `CONFIG_DEBUG_FS`. KUnit’s own
+debugfs reporting option already depends on `DEBUG_FS`. [KUnit debugfs
+option](/home/sasha/linux-cve/lib/kunit/Kconfig:18) |
 
-**Step 2.3 Record:** Category is logic/correctness in error handling.
-The kernel was touching hardware it already knew was unreachable, and
-the non-posted read is what triggers the escalation.
+### Phase 6 — Applicability to the local tree
 
-**Step 2.4 Record:** The fix is minimal and correct by construction:
-only hardware accesses are skipped, and the caches still record what was
-intended.
+| Record: step | Finding |
+|---|---|
+| 6.1 Presence | `git describe --exact-match HEAD` returned `v7.3.6`,
+consistent with the Makefile. The offending selector is at line 43 in
+this checkout. [Local selector](/home/sasha/linux-
+cve/drivers/net/ethernet/microchip/vcap/Kconfig:43) |
+| 6.2 Backport difficulty | Clean apply. `git apply --check` succeeded
+against the checkout. I then applied the exact diff to a temporary copy
+of the local source and built the VCAP directory with debugfs disabled
+and enabled. Both builds succeeded. |
+| 6.3 Equivalent fix | The local Kconfig history contains no intervening
+correction. The unpatched configuration test directly confirmed the
+unwanted selection is still effective. |
 
-Regression risk depends on whether anything restores MSI state while
-`error_state` is still non-normal. I checked every recovery path:
-- `report_slot_reset()` (`drivers/pci/pcie/err.c:156`) sets the state to
-  normal before the driver's `slot_reset` runs.
-- powerpc EEH sets normal before `slot_reset` (`eeh_driver.c:1033`), and
-  `eeh_clear_pe_frozen_state` does so before `eeh_dev_restore_state`.
-- s390 sets normal before `slot_reset` (`pci_event.c:188`).
+### Phase 7 — Subsystem context
 
-One narrow window remains: on EEH and s390, MMIO is thawed during
-`mmio_enabled` while the state is still frozen. A mask, unmask or
-affinity change in that window would be cached but not written. If
-recovery then ends without a reset, nothing replays it. I found no
-driver that reprograms MSI in `mmio_enabled`, but this is a theoretical
-risk.
+| Record: step | Finding |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It originates in the
+Microchip Ethernet VCAP test configuration. Its effect reaches the
+global debugfs build option in kernels that enable those tests. |
+| 7.2 Activity | The 20-entry VCAP directory history shows active
+maintenance, including 2026 changes to rule handling and debugfs. The
+specific Kconfig selector dates to 2022. |
 
-## Phase 3: Git history
+### Phase 8 — Impact and risk
 
-**Step 3.1 Record:** Blame shows the touched lines are long-standing:
-- The `pci_msix_mask()` and `pci_msix_write_vector_ctrl()` helpers date
-  from c93fd5266cff (2022, v6.2 era).
-- The `pci_msi_update_mask()` write dates from 2021.
-- The `__pci_write_msi_msg()` guard dates from 2008/2015.
+| Record: step | Finding |
+|---|---|
+| 8.1 Population | Configuration-specific. Affected builders want built-
+in VCAP KUnit tests while omitting debugfs, with no other option
+independently forcing it on. |
+| 8.2 Trigger | Deterministic when that configuration is resolved. There
+is no timing window or unprivileged runtime trigger for this Kconfig
+change. |
+| 8.3 Severity | **LOW** operational severity. The verified failure is
+that the resulting kernel configuration includes a global facility the
+builder explicitly disabled. The evidence establishes no crash,
+corruption, security incident, or compiler failure. |
+| 8.4 Risk and benefit | The benefit is concrete for that configuration.
+A builder can omit debugfs and retain the eight general suites.
+Regression risk is low. The only VCAP suite omitted in the tested off
+configuration is the suite for the disabled feature. |
 
-The bug has existed for many releases.
+### Phase 9 — Stable decision
 
-**Step 3.2 Record:** Not applicable; there is no Fixes: tag.
+| Record: step | Finding |
+|---|---|
+| 9.1 Evidence | **For** — locally reproduced defect, exact preimage
+match, one-line fix, two successful local builds, author-reported
+runtime tests, and review from both affected subsystems. **Against** —
+narrow population, low severity, and loss of implicit debugfs test
+coverage for configurations that relied on it. **Unresolved** —
+deployment prevalence and runtime results on this exact checkout. |
+| 9.2 Rules | **1. Correct and tested — PASS.** Local configuration and
+build results agree with the author’s QEMU results. **2. Real bug —
+PASS.** The requested `n` becomes `y` before the fix. **3. Serious
+failure — FAIL.** The established impact is configuration correctness.
+**4. Small and contained — PASS.** One deletion in one file. **5. No new
+feature or API — PASS.** The patch removes one reverse dependency. **6.
+Applies locally — PASS.** Clean apply and successful targeted builds.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:9) |
+| 9.3 Exception | The applicable exception is a **Kconfig dependency
+fix**. It restores a valid build choice and preserves general test
+coverage. |
+| 9.4 Decision | Include it for v7.3.6. The decisive evidence is that
+the same requested configuration produces the intended kernel options
+after the deletion, and both resulting VCAP build configurations work. |
 
-**Step 3.3 Record:** Recent history of `drivers/pci/msi/` in this tree
-(231c7a57d1930, 42ec65b46a4fc, 68ea85df15d11) contains no prerequisite.
-Upstream it is a single standalone patch, landed between genirq typo
-fixes in `irq/core`.
+### Verification
 
-**Step 3.4 Record:** The author is a regular NVIDIA PCIe contributor
-(Tegra/DPC), not the MSI maintainer. The maintainer applied it.
-
-**Step 3.5 Record:** It only uses `pci_channel_offline()`
-(`include/linux/pci.h:620`) and `msi_desc_to_pci_dev()`. `msi.h` already
-includes `linux/pci.h` and `linux/msi.h`. No dependencies.
-
-## Phase 4: Mailing list
-
-**Step 4.1 Record:** `b4 dig -a` found V1 (2026-08-18) through V4
-(2026-09-09); the applied version is V4. The tip-bot `irq/core`
-notification is dated 2026-10-15. Upstream it is 2e2f69fc8ae2b, first in
-v7.4-rc1.
-
-How the patch changed across versions:
-- V2 added `-EIO` in the TPH path.
-- V3 moved that check under `irq_desc->lock`.
-- V4 switched to `pci_channel_offline()` and added the MSI mask path.
-
-All three changes came from sashiko-bot findings. The bot found no
-issues in V4.
-
-**Step 4.2 Record:** No human Reviewed-by or Acked-by. The author pinged
-on 2026-09-30, and Thomas Gleixner applied it.
-
-**Step 4.3 Record:** No public bug report. The author's V1 reply
-describes the scenario from the code paths.
-
-**Step 4.4 Record:** Standalone, not part of a series.
-
-**Step 4.5 Record:** A `lei` search shows no mention of stable@ and no
-stable nomination.
-
-## Phase 5: Semantic analysis
-
-**Step 5.1 Record:** The five functions listed in Step 2.1.
-
-**Step 5.2 Record:**
-- `pci_msix_mask()` and `pci_msi_update_mask()` are reached from
-  `pci_msi_mask_irq()` (the irqchip callback), from
-  `pci_msix_shutdown()`/`pci_msi_shutdown()` via
-  `pci_free_irq_vectors()`, and from the restore paths.
-- `__pci_write_msi_msg()` is reached from irq domain activate/deactivate
-  and affinity changes.
-
-**Step 5.4 Record:** A concrete, common trigger exists in this tree:
-1. `nvme_error_detected(frozen)` (`drivers/nvme/host/pci.c` ~4071-4078)
-2. → `nvme_dev_disable()`
-3. → `pci_free_irq_vectors()` (`pci.c:3341`)
-4. → MSI-X mask plus `readl` against the contained link.
-
-So any NVMe drive behind a DPC-capable switch port goes through this
-path on containment.
-
-**Step 5.5 Record:** The commit openly leaves other config accesses
-unguarded, for example `pci_msix_clear_and_set_ctrl`. So it is a
-targeted fix, not a complete one.
-
-## Phase 6: This tree (v7.3.6)
-
-**Step 6.1 Record:** All the touched code exists verbatim; I checked
-`msi.c:124-138`, `246-262`, `948-984` and `msi.h:36-56`.
-
-**Step 6.2 Record:** `git apply --check` of the upstream patch succeeds
-cleanly.
-
-**Step 6.3 Record:** No equivalent fix is present in this tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1 Record:** PCI MSI core plus AER/DPC recovery. This is
-IMPORTANT to CORE for server platforms.
-
-**Step 7.2 Record:** Moderately active and mature code.
-
-## Phase 8: Impact and risk
-
-**Step 8.1 Record:**
-- **Who is affected:** systems with DPC on switch Downstream Ports and
-  Root Ports that implement the RP PIO extensions (server and
-  Grace/Tegra-class platforms), plus surprise-removal on any platform.
-- **Trigger:** any DPC containment where the driver tears down
-  interrupts in `error_detected`, NVMe being the common case. It is
-  hardware-error driven, not something an unprivileged user can trigger
-  directly.
-- **Failure mode:** escalation to Root Port containment takes down every
-  unrelated device below the Root Port. That means lost I/O and devices
-  that may not come back. Severity is HIGH (availability, possibly data
-  loss on the bystander devices).
-
-**Step 8.4 Record:**
-- **Benefit:** medium-high on affected platforms.
-- **Risk:** low. The change is 21 lines, only skips hardware access
-  while the device is already known to be unreachable, keeps the caches,
-  and recovery restores happen after the state returns to normal.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- It fixes a real escalation that turns one port's error into an outage
-  under the whole Root Port, through a common driver path (NVMe).
-- Small and self-contained, applies cleanly, no new API.
-- The maintainer applied it, and it has been in mainline since v7.4-rc1
-  with no follow-up fixes up to v7.4-rc5.
-- The recovery restore paths are verified unaffected.
-
-**Against:**
-- Not tagged for stable, and routed through `irq/core`.
-- No human review tags.
-- Only a partial fix: config accesses are not guarded.
-- Theoretical divergence in the EEH/s390 `mmio_enabled` window.
-
-**Unresolved:** whether real platforms leave Cfg UR unmasked in RP PIO,
-which would mean the remaining config accesses still escalate.
-
-**Stable rules checklist:**
-1. Obviously correct: PASS. Restore ordering is verified on every path.
-2. Real bug: PASS. The cascading containment is concrete, and the NVMe
-   path is verified.
-3. Important: PASS. A multi-device outage on error recovery.
-4. Small: PASS. 21 lines in 2 files.
-5. No new features: PASS.
-6. Applies to this tree: PASS. Clean `git apply --check`.
-
-**Exception category:** none applies.
-
-## Verification
-- [Phase 1] Read the full upstream commit 2e2f69fc8ae2b in ~/linux.
-  Tags: only the two SoBs and Link.
-- [Phase 2] Compared the diff hunks against this tree's `msi.c` and
-  `msi.h`; the code is identical.
-- [Phase 2] `drivers/pci/tph.c:325-335`: `pcie_tph_set_st_entry()` calls
-  `pcie_disable_tph()` on error.
-- [Phase 2] Recovery paths: `report_slot_reset()` and `report_resume()`
-  set the normal io_state before the callbacks (`err.c:156,175`). EEH
-  `eeh_set_channel_state(normal)` precedes `slot_reset`
-  (`eeh_driver.c:1033`), and `eeh_pe_state_clear(ISOLATED)` resets
-  `error_state` before `eeh_dev_restore_state`. s390 sets normal before
-  `slot_reset` (`pci_event.c:188`).
-- [Phase 2] `__pci_restore_msi_state()` and `__pci_restore_msix_state()`
-  replay `entry->msg`, `msi_mask` and `msix_ctrl` from the caches.
-- [Phase 3] `git blame`: helpers from c93fd5266cff (2022), the mask
-  write from 2021, the write-msg guard from 2008/2015.
-- [Phase 3] `git describe --contains` shows the upstream commit is in
-  the `pm-7.4-rc1-2` lineage (merged for v7.4-rc1). `git log
-  v7.3..v7.4-rc5 -- drivers/pci/msi drivers/pci/tph.c` shows no follow-
-  up fixes.
-- [Phase 4] `b4 dig -a`: V1 through V4, V4 applied. The mbox shows only
-  sashiko-bot reviews plus author replies, and the tip-bot `irq/core`
-  notification.
-- [Phase 4] `lei` query: no stable@ discussion.
-- [Phase 5] `nvme_error_detected(frozen)` → `nvme_dev_disable()` →
-  `pci_free_irq_vectors()` (`drivers/nvme/host/pci.c:3341`).
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` is clean.
-  `msi.h` includes `linux/pci.h`.
-- UNVERIFIED: real-world reproduction on specific hardware, and whether
-  RP PIO Cfg-UR masking on deployed platforms makes this partial fix
-  enough on its own.
-- UNVERIFIED: whether any driver reprograms MSI during `mmio_enabled` on
-  EEH/s390. I found none, but did not do an exhaustive audit.
+- **Phase 1** — Located the candidate by subject with a path-limited Git
+  search. Compared the full commit message and trailers with the
+  supplied text and read the local KUnit dependency rule.
+- **Phase 2** — Inspected the complete upstream diff, Kconfig `select`
+  semantics, and the `fs/debugfs/` and VCAP build rules.
+- **Phase 3** — Ran line-limited blame, inspected the introducing
+  commit, checked ancestry against v6.1, v6.2-rc1, and `HEAD`, searched
+  path-limited file and author history, compared blob IDs, and checked
+  maintainer entries.
+- **Phase 4** — Ran `b4 dig` in match, revision, recipient, and mbox
+  modes. Read all four messages. Direct web retrieval failed and direct
+  archive search requests returned HTTP 403. `b4` recovered the thread,
+  and `lei q --no-save` completed the general and stable archive
+  searches.
+- **Phase 5** — Semcode was unavailable. Used `git grep`, Kbuild rules,
+  the C include guards, suite registrations, sibling Makefiles, and
+  KUnit Kconfig to trace the build paths.
+- **Phase 6** — Verified the release tag, checked patch applicability,
+  and compared unpatched and patched configurations. Initial targeted
+  build attempts exposed missing files in the temporary source export.
+  After restoring those files from the same `HEAD`, both VCAP directory
+  builds completed successfully. The reviewed checkout had no VCAP diff
+  afterward.
+- **Phase 7** — Read the Microchip maintainer entry and inspected the 20
+  most recent VCAP directory commits.
+- **Phase 8** — Checked generated `.config` values, archive members with
+  `ar`, suite symbols with `nm`, and registration sections with
+  `readelf`. Both patched builds contained the eight general suites.
+  Only the debugfs-enabled build contained `vcap_api_debugfs.o` and its
+  suite.
+- **Phase 9** — Compared the evidence with the local stable rules and
+  the requested Kconfig exception. Local verification covered
+  configuration and targeted compilation. Runtime results are the
+  submitter’s reported QEMU results. No local full-kernel boot or
+  affected-user count was verified.
 
 **YES**
 
- drivers/pci/msi/msi.c | 15 +++++++++++++--
- drivers/pci/msi/msi.h |  8 ++++++++
- 2 files changed, 21 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/microchip/vcap/Kconfig | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/pci/msi/msi.c b/drivers/pci/msi/msi.c
-index 80a9db417dc87..8a0133a6a2863 100644
---- a/drivers/pci/msi/msi.c
-+++ b/drivers/pci/msi/msi.c
-@@ -133,7 +133,9 @@ void pci_msi_update_mask(struct msi_desc *desc, u32 clear, u32 set)
- 	raw_spin_lock_irqsave(lock, flags);
- 	desc->pci.msi_mask &= ~clear;
- 	desc->pci.msi_mask |= set;
--	pci_write_config_dword(dev, desc->pci.mask_pos, desc->pci.msi_mask);
-+	/* Cached either way, for __pci_restore_msi_state() to replay */
-+	if (!pci_channel_offline(dev))
-+		pci_write_config_dword(dev, desc->pci.mask_pos, desc->pci.msi_mask);
- 	raw_spin_unlock_irqrestore(lock, flags);
- }
- 
-@@ -249,7 +251,7 @@ void __pci_write_msi_msg(struct msi_desc *entry, struct msi_msg *msg)
- {
- 	struct pci_dev *dev = msi_desc_to_pci_dev(entry);
- 
--	if (dev->current_state != PCI_D0 || pci_dev_is_disconnected(dev)) {
-+	if (dev->current_state != PCI_D0 || pci_channel_offline(dev)) {
- 		/* Don't touch the hardware now */
- 	} else if (entry->pci.msi_attrib.is_msix) {
- 		pci_write_msg_msix(entry, msg);
-@@ -976,6 +978,15 @@ int pci_msix_write_tph_tag(struct pci_dev *pdev, unsigned int index, u16 tag)
- 	if (!msi_desc || msi_desc->pci.msi_attrib.is_virtual)
- 		return -ENXIO;
- 
-+	/*
-+	 * The tag update below is a write to the MSI-X Table followed by a
-+	 * flush read, neither of which can be completed while the Link is
-+	 * down. Check as late as possible, as the Link can go down at any
-+	 * point. Let the caller disable TPH.
-+	 */
-+	if (pci_channel_offline(pdev))
-+		return -EIO;
-+
- 	FIELD_MODIFY(PCI_MSIX_ENTRY_CTRL_ST, &msi_desc->pci.msix_ctrl, tag);
- 	pci_msix_write_vector_ctrl(msi_desc, msi_desc->pci.msix_ctrl);
- 	/* Flush the write */
-diff --git a/drivers/pci/msi/msi.h b/drivers/pci/msi/msi.h
-index 0b420b319f50f..f987cf897264e 100644
---- a/drivers/pci/msi/msi.h
-+++ b/drivers/pci/msi/msi.h
-@@ -36,6 +36,10 @@ static inline void pci_msix_write_vector_ctrl(struct msi_desc *desc, u32 ctrl)
- {
- 	void __iomem *desc_addr = pci_msix_desc_addr(desc);
- 
-+	/* The Table is unreachable while the Link is down */
-+	if (pci_channel_offline(msi_desc_to_pci_dev(desc)))
-+		return;
-+
- 	if (desc->pci.msi_attrib.can_mask)
- 		writel(ctrl, desc_addr + PCI_MSIX_ENTRY_VECTOR_CTRL);
- }
-@@ -43,6 +47,10 @@ static inline void pci_msix_write_vector_ctrl(struct msi_desc *desc, u32 ctrl)
- static inline void pci_msix_mask(struct msi_desc *desc)
- {
- 	desc->pci.msix_ctrl |= PCI_MSIX_ENTRY_CTRL_MASKBIT;
-+
-+	if (pci_channel_offline(msi_desc_to_pci_dev(desc)))
-+		return;
-+
- 	pci_msix_write_vector_ctrl(desc, desc->pci.msix_ctrl);
- 	/* Flush write to device */
- 	readl(desc->pci.mask_base);
+diff --git a/drivers/net/ethernet/microchip/vcap/Kconfig b/drivers/net/ethernet/microchip/vcap/Kconfig
+index 97f43fd4473f4..1af30a358a156 100644
+--- a/drivers/net/ethernet/microchip/vcap/Kconfig
++++ b/drivers/net/ethernet/microchip/vcap/Kconfig
+@@ -40,7 +40,6 @@ config VCAP_KUNIT_TEST
+ 	bool "KUnit test for VCAP library" if !KUNIT_ALL_TESTS
+ 	depends on KUNIT
+ 	depends on KUNIT=y && VCAP=y && y
+-	select DEBUG_FS
+ 	default KUNIT_ALL_TESTS
+ 	help
+ 	  This builds unit tests for the VCAP library.
 -- 
 2.53.0
 
