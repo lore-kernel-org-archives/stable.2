@@ -1,111 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874034;
-	b=WHVfYzasJmh1R+IQxwx5ezlLUc+/BLFCLvKpVBgAUVOCOYMb69Y6lXl/NEvAwJ8osNbS
-	 PirmbIy5ApwjslChF+5RzUHl2kTpxihpeh75uDPVVPCRSrqnfrIb8Z3qnWcnDD/VuuQ1h
-	 7OekuhEJKdznBg3VRMhIE9WSJOqyewcfeiv7Hccpa5svzEaOdhWyRns+qKd2qlkQo36in
-	 +cmtHbdqHooJTsfh+png5us5RaW4WMfgwo+/zjdY2YfSduXK8uRlJ8aN3nxUS38StdrvW
-	 8N1xFN1TejpHYojkeE0ds8vyZeph9YbJQP2JtVtnZ7aV1YJZkGsw5JipMEiNQAyDCyA==
+	t=1797874035;
+	b=XxsDqiN/4DjJY21nhkXY6IkZMgU7nMX/3+WUEn5Iw+voA1R4dO/QxRs6zUOLpzNEVSty
+	 LHoZF1s/r0spSLEin8QLQ7K2Aw/HQ7M0g19rj7qCaLJ1TI4IsP2golkDH6iYgAyhnK//8
+	 xJbnYDIC7MM5wc3rMyxwFc/1oZONSF+p7hfl3+LGKD9OL4PZ/JJ1I6IIKAAH4AhouSG0K
+	 gZDrRCtadqsz/p8PPy8EfeYJY78V7mwSpTY+dCp1j0sL+RwF0+dysiiNXVqI5PS/zRJ6y
+	 KX3rRioxC9vE7BZ3gkEaeMP+bN0YLLY5PFseIejAhpp+mIKmGwxoP/R+X1KUr8Llb1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874034;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=OsJCy685KVwp+HcV2HNhR4USKkT8P6MDXqPDk2LZbH4=;
-	b=dFDIjFsc6kakTbBIhaV6Qd4jB2BClgA9X3H5SAi+DM6BOB/LyKjMUBim3r7hXpEE5XpO
-	 IsYz9KZPn2OgQwVvCJ45bW5Ii7h5zzV23D/R9NZsWShEbFBOwO063+MoMMh//dLjbWYzk
-	 ob0zVE7ZeHZ9gbjmBHn/oN2Rpg6H4rfWc9E9oxlMLNi20KHI9Q0E3+IHDNt1k19t/gyai
-	 hW5w39Wvrdg/qe2ND+JIAYCr7NdJ2moxe/sB6ZXyCzfXKtpILNnlY233yW3yQc4q0bf5o
-	 LAudy31FpBLAElhjNbPzvXS/tCbO6UkN/Yo6Y3bMrD8HY8wrhH9UpzupPgEowplQTLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874035;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=Z/R42yWadJo4CTIarRCvKbjwqBZX8XcHo8Mh4D7xgpI=;
+	b=Pxg8PnTf14o1+VADBaeKWbEYEL2XYtuG5YRWMm1wxytUuO2U+ADDsE6gLw/T9gfzXRqK
+	 h2Wf/58xWsCweuPcZe8uSH31pxYH3kBEwBAHJRCWJRlvLuPS+apcJKkp36yUXFZJOim9n
+	 ldx7J0RUuqNIos8CV6Q74gmMFPYvP+NSjd2w4fx2ac23O+rZcopuPFbrki4b4siDCAFGy
+	 P073c4yhQk3rxE+tOpF430KLusV11/DT//a3B8KqOtfPbn95D0aIG7xW60gAry7MfEHLY
+	 hNWQ9ncW6lPy2CgClJ5FVCkxrlK9l0x57G3zgkOZPZUXnJfqZA3Rj+pJUeDRgrO1RhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=UEOcbC+k;
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VBXZZED/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F214A608EA92
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 17:27:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F214A608EA92
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6795B608ECB5;
+	Mon, 21 Dec 2026 17:27:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=UEOcbC+k
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3bb88bc379dso527835a91.3
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:27:13 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797874033; x=1798478833;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OsJCy685KVwp+HcV2HNhR4USKkT8P6MDXqPDk2LZbH4=;
-        b=dJR4DF+3VVZRDxxRZh/jCwG6XXK2tnPyM2rgoRxllXiTXZLWhvvqFc0dbmQjvMU7go
-         LmgYShqr3Tor/JCZJezIWzaSJmIyJ2a61FLW06t4DtFoemPRU8xijNRK00ayVO12dtUh
-         IsC9EW3qlZcZ8/X/FaKY28YT3NJ3joVFTWtex7aIM3Mo3SklR1I8yGkp6OiATwhgHpy8
-         6d9rYNM+PtV5RPFIDi+T0qeNSMYOiG7Z7feZncr4NMEyTbq+BLFewSnRXNquX6dIsduB
-         AOuEu/1kqbMT02fJ5duJ5ZN/Ig3M4Qsz7oDthWcKcsqBkTHiAoqonHLgBM5+g5shEq8C
-         +vlQ==
-X-Forwarded-Encrypted: i=1; AL+hErG60epghiCungJCH0OoexjCP7vMFvROpX9CPPzTrF9e6nmvgxKp93cT1m69BPf6LWA+s9m4sgo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHf6deXFGaLXiYU/oYOL4JYCaEwtVtKO8rzxREoZjLA18+fA7sC
-	EVuNm6+aUFyKYNOi/kI+O4q/8gN8t7IVq/JBoC+jyilVXf7SUM0FXn94YL+MYoh7GyL91vfFnaK
-	ePxlk3pyGop6FZnpHjUO1N1j/YVf5YXftKaqeC4g32s9p0sE86DktocqRZJcdDo8lzslfNr6skq
-	PehLGo7c1fPg8u5TXq4MRqaOPpfMswRw3y+Txr4gC9p43oGkLpmwt0aeXhx/SNETR9PL8C/Pi3y
-	3GfVJDVgjGKUg==
-X-Gm-Gg: AZFdTZcNQ75w8b5Y5oybR3LtnaNkZtAdWdwy96K8z+aszz01psbC1eNPgVZCkA0xfM4
-	TM0hO65W/amk8XjjrDayBdXknJxBY/vHfOEpTGuIhSysjVo3VwXy+4NtlZ3awzPfNrtEMg8pqu4
-	aCm4U0ybU5eS/7hY8oyCx514D0pUjTF4DAGbRQInUgu8d6zPhJ7MK9O4ebydApBTq+hjcGq5KxX
-	j2BFDhqa4i8kKrAls1awD0RlMM9fyTnVZS2UJM/Nxxu/qJRKjbgTiQpwMHi5LE9E1ninMWgCgG4
-	FrZOvvd5NBsgGQs0UDdqF9BwuHoF9tKPT18wN1/aCuOHqfRCXnVCe8f8CiRq+/d6WhDVpX/KaIi
-	1Nnue8e5tncjOz0EVXE2ZOTfEHcAUxF7N/8VKwsnVbwv0YLZ3xAzOyxy9k+8Xi9PrHikYniO384
-	RrRA8KbSK0+IPXiRuVBw8pwuKYc4Y0pUFDN1PTFGK3EaAtQg7ya2s=
-X-Received: by 2002:a17:90a:d2c7:b0:3b9:8904:e355 with SMTP id 98e67ed59e1d1-3b9b3a8e645mr5346946a91.26.1797874033149;
-        Mon, 21 Dec 2026 09:27:13 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c8d51ac9sm1791569a91.4.2026.12.21.09.27.12
-        for <stable@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 21 Dec 2026 09:27:13 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1c04a487203so8458052c88.1
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 09:27:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797874031; x=1798478831; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OsJCy685KVwp+HcV2HNhR4USKkT8P6MDXqPDk2LZbH4=;
-        b=UEOcbC+kt4tXCKo8UhBB8vjtO2kIL8jjL9AdpGEeo2HovgMRqODcxApChwhUgdEmp4
-         6q57sT8C/yjFEFVVT17I8nwfazMW//cODDbyD0iPI9aEp2FW5s7xaoRtaWYLvzjZ0S3/
-         1qCMRmMQPCRICFoGpkulmDiA8CVHisEaghvUY=
-X-Forwarded-Encrypted: i=1; AL+hErHm25FXKE3eDeNTOfN7PgHrQ3DhHRflWFlHs7HDcMuyu/AgDIdZMxXoZM+A4CLeY9hRQI9ywNw=@vger.kernel.org
-X-Received: by 2002:a05:701a:8149:10b0:1b5:ff03:a5d6 with SMTP id a92af1059eb24-1c143d2edc0mr7561988c88.0.1797874031147;
-        Mon, 21 Dec 2026 09:27:11 -0800 (PST)
-X-Received: by 2002:a05:701a:8149:10b0:1b5:ff03:a5d6 with SMTP id a92af1059eb24-1c143d2edc0mr7561951c88.0.1797874030477;
-        Mon, 21 Dec 2026 09:27:10 -0800 (PST)
-Received: from dhcp-10-123-20-109.dhcp.broadcom.net ([192.19.234.250])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm15997222c88.2.2026.12.21.09.27.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:27:09 -0800 (PST)
-From: Sweeti Vandure <sweeti.vandure@broadcom.com>
-To: linux-scsi@vger.kernel.org,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: Shivasharan S <shivasharan.srikanteshwara@broadcom.com>,
-	Chandrakanth patil <chandrakanth.patil@broadcom.com>,
-	Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VBXZZED/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5219A1F000DE;
+	Mon, 21 Dec 2026 17:27:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797874035;
+	bh=Z/R42yWadJo4CTIarRCvKbjwqBZX8XcHo8Mh4D7xgpI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VBXZZED/SheYy50fhp3D1HZCxRGYID+5Z4AI606uRzvYWQ/kL4dzzAyXAL47FfCi1
+	 phSQ8zGBilCSN5ElD3DS2NrSaFtYjnZDSuebtVFSjoScXWMcTwzXoKrg05f0gqXbPQ
+	 d1MeZ2LJpPI4en0WTzT8P0aE+pCqEq3cnttzxGgbrVr0plal75oeMfRIfc5C3wrWBb
+	 zu8sLDArJI4iHcA9a7gdbJ6L1nCPSovTIVYhz0dYU0I5Pm5llS+OpuwZkRgMQUi/XY
+	 LjrCCnZYN7JkXHJgP8HY8wcuJZ41dvOyqVRLTiqcUSdfevWkzGYL1jD/GUsgDohN3Y
+	 zz5GVyi+LcXxg==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH 12/12] scsi: megaraid_sas: validate host_device_list count before use as loop bound
-Date: Tue, 22 Dec 2026 07:05:00 +0530
-Message-ID: <20261222013500.1464892-13-sweeti.vandure@broadcom.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
-References: <20261222013500.1464892-1-sweeti.vandure@broadcom.com>
+Cc: Marco Scardovi <scardracs@disroot.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sasha Levin <sashal@kernel.org>,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for FA608PM
+Date: Mon, 21 Dec 2026 11:55:58 -0500
+Message-ID: <20261221171316.1184659-443-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,58 +65,237 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
 Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-The host-device-list rescan loop uses a firmware-written count value
-directly as a loop bound without byte-swapping it or checking it
-against the buffer's actual capacity, so an out-of-range value drives
-the loop past the end of the allocated list.
+From: Marco Scardovi <scardracs@disroot.org>
 
-Byte-swap the count and reject the rescan if it exceeds the buffer's
-capacity.
+[ Upstream commit 43e909d10d5d5704efcd51d2b5c4659655efe8ab ]
 
-Fixes: f6fe57310811 ("scsi: megaraid_sas: Add support for DEVICE_LIST DCMD in driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sweeti Vandure <sweeti.vandure@broadcom.com>
+Add a power limits quirk entry for the ASUS FA608PM laptop. The limits
+are extracted from the device's ThrottleGear XML configuration.
+
+Signed-off-by: Marco Scardovi <scardracs@disroot.org>
+Link: https://patch.msgid.link/20261021070948.19916-3-scardracs@disroot.org
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/megaraid/megaraid_sas_base.c | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/scsi/megaraid/megaraid_sas_base.c b/drivers/scsi/megaraid/megaraid_sas_base.c
-index 8499cc131387..2768395b88a6 100644
---- a/drivers/scsi/megaraid/megaraid_sas_base.c
-+++ b/drivers/scsi/megaraid/megaraid_sas_base.c
-@@ -8905,6 +8905,7 @@ void megasas_add_remove_devices(struct megasas_instance *instance,
- 	u16 pd_index = 0;
- 	u16 ld_index = 0;
- 	u16 channel = 0, id = 0;
-+	u32 count;
- 	struct Scsi_Host *host;
- 	struct scsi_device *sdev1;
- 	struct MR_HOST_DEVICE_LIST *targetid_list = NULL;
-@@ -8914,7 +8915,23 @@ void megasas_add_remove_devices(struct megasas_instance *instance,
- 
- 	if (instance->enable_fw_dev_list) {
- 		targetid_list = instance->host_device_list_buf;
--		for (i = 0; i < targetid_list->count; i++) {
-+
-+		/*
-+		 * count is a firmware-written __le32 field in a DMA-coherent
-+		 * buffer. Used raw as a loop bound it is never byte-swapped
-+		 * and never checked against the buffer's actual capacity, so
-+		 * a firmware-supplied out-of-range value drives the loop
-+		 * below to read past host_device_list[].
-+		 */
-+		count = le32_to_cpu(targetid_list->count);
-+		if (count > (MEGASAS_MAX_PD + MAX_LOGICAL_DRIVES_EXT)) {
-+			dev_warn(&instance->pdev->dev,
-+				 "Invalid host_device_list count %u; skipping rescan\n",
-+				 count);
-+			return;
-+		}
-+
-+		for (i = 0; i < count; i++) {
- 			targetid_entry = &targetid_list->host_device_list[i];
- 			if (targetid_entry->flags.u.bits.is_sys_pd) {
- 				channel = le16_to_cpu(targetid_entry->target_id) /
+LLM Generated explanations, may be completely bogus:
+
+# Should "asus-armoury: add power limits quirk for FA608PM" go to 7.3.y?
+
+**Recommendation: YES.** The commit is upstream 43e909d10d5d5. It adds
+one DMI table entry so that the power-limit controls work on the ASUS
+FA608PM laptop. It is data only, touches only that one model, and
+applies cleanly here. That puts it in the same class as a device-ID or
+quirk addition, which stable accepts.
+
+## Phase 1: Commit message
+- **1.1 Subject.** Subsystem `platform/x86: asus-armoury`. Verb "add".
+  Claimed intent: add a power-limits table entry for the ASUS FA608PM.
+- **1.2 Tags.** Signed-off-by Marco Scardovi (author). Link to the v4
+  series, patch 2/7. Reviewed-by and Signed-off-by Ilpo Järvinen, who
+  maintains platform/x86. There is no Reported-by, Tested-by, Fixes: or
+  Cc: stable.
+- **1.3 Body.** The limits are taken from the laptop's ThrottleGear XML
+  (the vendor's own power configuration). The cover letter says each
+  model in the series was requested by users in asusctl issue #124.
+- **1.4 Hidden fix?** It is not a code fix. It is a hardware-enablement
+  table entry, comparable to a device-ID or DMI quirk addition.
+
+## Phase 2: The diff
+- **2.1 Scope.** One file, `drivers/platform/x86/asus-armoury.h`,
+  +31/-0. It adds one entry to the `power_limits[]` dmi_system_id table
+  and changes no code.
+- **2.2 Behaviour on an FA608PM.**
+  - **Before:** `dmi_first_match()` finds nothing and the driver logs
+    "No matching power limits found for this system".
+    - `ac_rog_tunables` stays NULL, so `asus_fw_attr_add()` still
+      creates the PPT and NV sysfs groups (`should_create` stays true).
+    - Every read or write of those groups then returns `-ENODEV` (asus-
+      armoury.h:228, 242, 261, 278).
+  - **After:** AC and DC limits are populated, so the PPT and NV
+    tunables work, with input checked against the vendor's min/max.
+- **2.3 Category.** DMI quirk or hardware-table entry.
+- **2.4 Quality.** It follows the same pattern as the roughly 80
+  existing entries and uses only fields that already exist in `struct
+  power_limits` / `struct power_data`.
+  - No `_def` values are given, so the default shown to userspace is the
+    max, as in other entries.
+  - Nothing is sent to firmware at init. `armoury_set_devstate()` is
+    reached only from sysfs store handlers (line 310 and others).
+
+## Phase 3: Git history
+- **3.1 Origin.** The driver was added in v6.19 (f99eb098090e4) and is
+  in this tree. The neighbouring entries FA607P, FA608UM, FA608WI and
+  FA608WV are all present.
+- **3.2 Fixes: tag.** None, so there is nothing to follow.
+- **3.3 Series.** v4 patches 1–7 each add an independent table entry
+  (G713QR, FA608PM, FA608UH, FA608UP, GA402NV, G533QS, GU605CM). None
+  depends on another.
+- **3.4 Author.** A regular contributor adding models in batches; the
+  maintainer applied them.
+- **3.5 Dependencies.** None. `adf0e74e7cf19` ("let attribute groups
+  decide their own visibility") is upstream but not needed by a data-
+  only entry.
+
+## Phase 4: Mailing list
+- **4.1 Revisions.** `b4 dig -a` shows v1 (2026-09-19), then v3 and v4
+  (2026-10-21). The changes were adding the nv_tgp min/max values (v3)
+  and fixing indentation (v4). The applied version is the latest.
+- **4.2 Review.** Ilpo applied the whole series (b4-ty reply
+  2026-10-21). Hans de Goede, Corentin Chary, Luke Jones, Denis Benato
+  and platform-driver-x86 were on Cc. There were no objections.
+- **4.3 User request.** The cover letter points to asusctl issue #124. I
+  did not open that issue.
+- **4.5 Stable history.** No armoury table entries appear in any 7.x
+  stable release in `~/stable-queue/releases`. The only armoury patches
+  there are bug fixes (mini-LED in 7.0.11, dGPU in 7.3.6), so there is
+  no precedent either way.
+
+## Phase 5: Code semantics
+- `power_limits[]` is read only by `init_rog_tunables()`, called from
+  `asus_fw_init()` at module init (line 1161).
+- That function feeds `get_current_tunables()`, which the PPT/NV sysfs
+  show and store handlers use. Those files are root-writable.
+- The match is a DMI substring match. I checked every existing board
+  name: none is a substring of "FA608PM", and "FA608PM" matches no other
+  model.
+
+## Phase 6: This tree
+- The tree is v7.3.6. The driver, the table and the neighbouring entries
+  are all present.
+- `git apply --check` of the upstream commit succeeds, offset 74 lines,
+  no conflicts.
+- No earlier FA608PM entry exists in this tree.
+
+## Phase 7: Subsystem
+- PERIPHERAL: a laptop platform driver that only affects ASUS laptops
+  matching this DMI board name.
+- The driver is very active, with a steady stream of per-model entries.
+
+## Phase 8: Impact and risk
+- **Who benefits:** FA608PM owners only.
+- **Problem it fixes:** on 7.3.y the CPU and NVIDIA power-tuning
+  interface (used by asusctl, for example) is visible but every read or
+  write fails with `-ENODEV`.
+- **Severity:** a functional gap on real hardware. It is not a crash or
+  data corruption.
+- **Risk:** close to zero. It is static data and only DMI-matched
+  machines are affected. Values are bounded by vendor data and are only
+  written when root asks for them.
+
+## Phase 9: Synthesis
+**For:**
+- Same class as a device-ID or quirk addition.
+- 31 lines of data with no code change.
+- Reviewed and applied by the subsystem maintainer.
+- Applies cleanly with no dependencies.
+- No effect on any other machine.
+- The model was requested by users.
+
+**Against:**
+- It enables a feature for a model rather than fixing broken behaviour.
+- There is no precedent: no table entry from this driver has gone to 7.x
+  stable.
+
+**Stable-rules checklist:**
+
+| Criterion | Result |
+|---|---|
+| Obviously correct | PASS |
+| Fixes a real user-visible problem | PASS (interface fails with
+`-ENODEV` on this hardware) |
+| Important issue | FAIL in the strict sense; covered by the
+quirk/device-ID exception |
+| Small | PASS (+31) |
+| No new API | PASS (no new code or attributes) |
+| Applies to this tree | PASS |
+
+**Exception category:** hardware quirk / DMI table entry for an existing
+driver.
+
+## Verification
+- [Phase 1] Read the commit message and tags of 43e909d10d5d5 with `git
+  show`. The body matches the candidate.
+- [Phase 2] The diff only adds one dmi_system_id entry and uses existing
+  `power_limits` fields (struct at asus-armoury.h:310 and 338).
+- [Phase 2] Without a match, `init_rog_tunables()` returns 0 and
+  `asus_fw_attr_add()` still creates the PPT groups. The show and store
+  handlers return `-ENODEV` when tunables are NULL.
+- [Phase 2] `asus_wmi_set_devstate` is called only from
+  `armoury_set_devstate()`, which is reached only from sysfs store
+  handlers, so nothing is written to firmware at init.
+- [Phase 3] `git log --diff-filter=A` shows the driver was added in
+  v6.19 (f99eb098090e4).
+- [Phase 3] `git log origin/master`: the series is commits 1d1efe6391263
+  through 61be8edd585af, each an independent table entry.
+- [Phase 4] `b4 dig -a`: v1, v3 and v4 found. The v4 thread mbox shows
+  the cover letter (changes per version, asusctl #124) and Ilpo's
+  applied message for all 7 patches, with no objections.
+- [Phase 4] `~/stable-queue/releases`: no armoury table entries in any
+  7.x stable release.
+- [Phase 5] Caller chain is `asus_fw_init()` → `init_rog_tunables()` →
+  `dmi_first_match(power_limits)`.
+- [Phase 5] Checked all board names in the table: no DMI substring
+  collision with FA608PM.
+- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds at
+  offset -74.
+- UNVERIFIED: the contents of asusctl issue #124, and whether the vendor
+  limits are accurate. Neither affects the decision.
+
+**YES**
+
+ drivers/platform/x86/asus-armoury.h | 31 +++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
+index 8b4ff0a931386..08081e25ef308 100644
+--- a/drivers/platform/x86/asus-armoury.h
++++ b/drivers/platform/x86/asus-armoury.h
+@@ -713,6 +713,37 @@ static const struct dmi_system_id power_limits[] = {
+ 			},
+ 		},
+ 	},
++	{
++		.matches = {
++			DMI_MATCH(DMI_BOARD_NAME, "FA608PM"),
++		},
++		.driver_data = &(struct power_data) {
++			.ac_data = &(struct power_limits) {
++				.nv_dynamic_boost_max = 15,
++				.nv_dynamic_boost_min = 10,
++				.nv_temp_target_max = 87,
++				.nv_temp_target_min = 75,
++				.nv_tgp_max = 100,
++				.nv_tgp_min = 55,
++				.ppt_pl1_spl_max = 100,
++				.ppt_pl1_spl_min = 45,
++				.ppt_pl2_sppt_max = 115,
++				.ppt_pl2_sppt_min = 60,
++				.ppt_pl3_fppt_max = 135,
++				.ppt_pl3_fppt_min = 80,
++			},
++			.dc_data = &(struct power_limits) {
++				.nv_temp_target_max = 87,
++				.nv_temp_target_min = 75,
++				.ppt_pl1_spl_max = 68,
++				.ppt_pl1_spl_min = 35,
++				.ppt_pl2_sppt_max = 71,
++				.ppt_pl2_sppt_min = 36,
++				.ppt_pl3_fppt_max = 74,
++				.ppt_pl3_fppt_min = 70,
++			},
++		},
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "FA608UM"),
+-- 
+2.53.0
+
