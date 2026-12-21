@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874161;
-	b=Qp5L3/sPjZ6pqZoOV7+TYQcJujte4MuxR5kolbDLj63co57TkDo4eZ/CqHxWQTU7WLku
-	 UXcE2e0rLBd8hvF7RUqrq9jxuqt2L5GUBnQavm/uxDZ3sNO6Y3V0dountTW4LFJk+zIYa
-	 jj0yfmXmMtcyOpEx9XjOKRxAHxywDjiDOawZN1pcZzC/JUqO3rjMfrOOkcaghDR05BKP8
-	 f7SDW6A1dVG4PqaIbDc3SQExNZ6LCQ2Fr5deDl2FUOwUbcWpkDCVEZhsvQNOnSF0lbY5o
-	 k4be/meJCnXzrGavpWm/zrc+1L9WEKwjQ9l+gA6ra7viNZGP6rjGaPvDweexX+JNPhA==
+	t=1797874152;
+	b=W64a6brxR6QzYO/9WuK4ahBezpncxmZML41CzqnOLlu81dmhQg3tcSHbBjDjTeVsRMk7
+	 TEaSrEb7qB1Pxkyzf/PnGYlatatF/Q2XxEe++udeSequBRZyqJ7iB+na0R3SSNw/5YrXG
+	 jzjK3b3P2VeV5H4UuHbIxkOFOCMf2XHN2Awh2GrM5Vd2MFkMcVpa0HiKCKUFLx+ZKAXIx
+	 ekbgnQFYnOfOGsWxKEp9qGdR8Wz4jvPG325ivcJbW9qOIY9VP59qC5jodj2eSiJ4SKTwZ
+	 TXxhv0bTvfdI9LTQNS9KpgMVpc1gKJVfK9CbFmOmLR4hp35do/bzzELehmCAIAdLQXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=sc0wYZEdQAkVOx9ynLP6qbouqx4JWs2hmpopzxR/zBU=;
-	b=y0zDEy2jLIPlsCm2ylQaUH78mjSp4jhUXOQvi8l24MYzlfd2nwLZOJ8Q4VS0N+okN5kS
-	 d7nDJEGJBs7YA8RS3aGxx+AmWWZUnghlPIy3p7G453zVtWIAkq0texd3xlga+oVjGgCdv
-	 SazIXVvJ0Q4SebeOQe1lramKB1aLngNC5kFwe5I4kCfGiWOZdzOLkBD2ORHR4lIC280xB
-	 rgR4CYnzpqrtlFtgEbo3wCBloV1fsyCOd1vKJakgInBiUpXFbf5yh6q0VakRppH09VGft
-	 kH4Owgshx4dwyIrlOD3YB10TCQaRDw9u0nq4FApj5crxgwndzgTAJ9c6qehMT6Rq4tg==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=lIcKP7IH8kS7YUivcUho4b9BWcJKodefWQjo+pBrmcc=;
+	b=JjvKRaW1U4J2m47ZOYa8mBRvVAdceiNBcppG+d99isay7MYaQM57Y7tPC1oKvdPmu3Ei
+	 7j4MEY9Cd2DWNd3PTL11t+y3bfNEKbphk3Jps0imAXPs3eLxel88sapGutDW4kSdecgx6
+	 jpxKfNfxg5DzXEJfaqX9G/dagbLWtMmwoEw3ts3rbg4HB2sZxXyjgDdF6gEmUFaCHoOwY
+	 vXxW5X+9vdWA8flaARvuwO/kA8mMr8F8UfHWFPQehJjjTkGqGgGxaM4GLKhBZ5MEohLRX
+	 HbeVlNzNy3z8PxlO7+RPoZXwSDBWvyxU4lEKo56aXeAbaz5tNsAEkUJ2ueIqp7lM1dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDRhB8W7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d54812mH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD7ED606CBBC;
-	Mon, 21 Dec 2026 17:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3722B6093EDD;
+	Mon, 21 Dec 2026 17:29:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDRhB8W7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80E701F000D9;
-	Mon, 21 Dec 2026 17:29:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d54812mH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5B791F008B4;
+	Mon, 21 Dec 2026 17:29:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874161;
-	bh=sc0wYZEdQAkVOx9ynLP6qbouqx4JWs2hmpopzxR/zBU=;
+	s=k20260515; t=1797874151;
+	bh=lIcKP7IH8kS7YUivcUho4b9BWcJKodefWQjo+pBrmcc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gDRhB8W70YZ8F3rfyC+JbtcWCYfFcONEBHKhbqY5NLM6LdZE/sGxiD/nz8vSRHMdS
-	 YA/QJhDjX4OMFkgsHnzeolsk5QcFb5ef5v8Pv5/Ee53Cq9mlaxQthm6r4juFCN3jOE
-	 UTr4I0mqmpvdA76DIeOCtkU9c83d2msX4J4P0uVYoowCQ4KIdKkUeNs+Z4rurcfFaT
-	 kSFsDna/RPgecBAJil2KDZ3hT0DFSXkgTYPpK9X/iI7RtsocbwwDtJswQDO66/Ujlu
-	 aALNH+j4W/JG+0kLnv1+kAxwTsGrklfEEIXtsfWiUQEYAhbNE3XxVxiC16K/IXKmyy
-	 rViDIMEWGf94w==
+	b=d54812mHLVEdBFfMq1v3ET0rmLhVl1tRthNheXge+zHos6miWGuPWWAe4O10qcgdQ
+	 3QpciAC3QSFugNrR5iWeAMdh/+zgY2g+QEwNXyeYYutG7ndTdTXHPK9vPCxgLEXaHt
+	 ZhsckwAWYS8fN7jEQFTfjlCftntDZISVbmifLrsrNRv8sMX20hBaEvMf6f2fYlf9ws
+	 7NBE3vdxuQTZdkV8kLBSArpwts5yjNj2Ev+70ccusDLpREZay55N4zOUQiINuBh77Z
+	 OiFdmCF5Hx0TbU96eppuxTsioV7CjTSJQsJoqWuzUIjCZCXNkGXpxAbR5A7mSiEwC0
+	 rk+fXeulG+eKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Deepanshu Kartikey <kartikey406@gmail.com>,
-	syzbot+7134530b25073b4ef373@syzkaller.appspotmail.com,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Rihyeon Kim <rihyeon8648@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+Cc: Filipe Manana <fdmanana@suse.com>,
+	Alex <linuxkernel+co@alexs.space>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-pci@vger.kernel.org,
+	clm@fb.com,
+	josef@toxicpanda.com,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] PCI/sysfs: Reject unaligned resource I/O port accesses
-Date: Mon, 21 Dec 2026 11:57:07 -0500
-Message-ID: <20261221171316.1184659-512-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] btrfs: drop the link count of a subvolume inode when deleting the subvolume
+Date: Mon, 21 Dec 2026 11:57:01 -0500
+Message-ID: <20261221171316.1184659-506-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,219 +70,437 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Deepanshu Kartikey <kartikey406@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit c6479aac4f877d2c64b0eb3553ddd529423a9074 ]
+[ Upstream commit 016bbc403305b3d5d61e5a1b543bd69dc7c813c3 ]
 
-pci_resource_io() validates that off+count stays within the BAR's range but
-never checks that the resulting port is aligned to the access size. A
-pwrite64()/pread64() on a resourceN file with an odd offset and count=2 or
-count=4 reaches outw()/outl() with a misaligned address. On arm64 this
-becomes a store/load to a Device-memory mapping (PCI_IOBASE + port), which
-architecturally requires natural alignment, causing an alignment fault and
-kernel oops.
+When we delete a subvolume we don't drop the link count of the subvolume's
+inode. This is harmless in general, however if someone is holding an open
+file descriptor on the inode while and after the subvolume is deleted, the
+subvolume will still be listed by btrfs-progs.
 
-Reject misaligned accesses before they reach the low-level accessor.
+Example reproducer:
 
-Reported-by: syzbot+7134530b25073b4ef373@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=7134530b25073b4ef373
-Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
-Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Tested-by: Rihyeon Kim <rihyeon8648@gmail.com>
-Acked-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260809045946.15638-1-kartikey406@gmail.com
+  $ cat test.sh
+  #!/bin/bash
+
+  DEV=/dev/sdi
+  MNT=/mnt/sdi
+
+  mkfs.btrfs -f $DEV
+  mount $DEV $MNT
+
+  btrfs subvolume create $MNT/sv
+
+  echo "*** Setting up inotify ***"
+  inotifywait -m $MNT/sv &
+  sleep 1
+  echo "*** Setup done ***"
+
+  echo "*** Deleting subvolume ***"
+  btrfs subvolume delete $MNT/sv
+  echo "*** Subvolume deleted ***"
+
+  echo "*** Sleeping and syncing ***"
+  sleep 30
+  btrfs filesystem sync $MNT
+
+  echo "*** Listing subvolumes ***"
+  btrfs subvolume list -d $MNT
+
+  echo "*** Killing inotify and syncing ***"
+  kill %1
+  sleep 5
+  btrfs filesystem sync $MNT
+
+  echo "*** Listing subvolumes again ***"
+  btrfs subvolume list -d $MNT
+  echo "*** Done ***"
+
+  umount $MNT
+
+When running this, the first subvolume listing still shows the deleted
+subvolume and inotify does not report the subvolume as deleted:
+
+  $ ./test.sh
+  (...)
+  Create subvolume '/mnt/sdi/sv'
+  *** Setting up inotify ***
+  Setting up watches.
+  Watches established.
+  *** Setup done ***
+  *** Deleting subvolume ***
+  Delete subvolume 256 (no-commit): '/mnt/sdi/sv'
+  /mnt/sdi/sv/ OPEN,ISDIR
+  /mnt/sdi/sv/ CLOSE_NOWRITE,CLOSE,ISDIR
+  *** Subvolume deleted ***
+  *** Sleeping and syncing ***
+  *** Listing subvolumes ***
+  ID 256 gen 9 top level 0 path DELETED
+  *** Killing inotify and syncing ***
+  *** Listing subvolumes again ***
+  *** Done ***
+
+Fix this by dropping the subvolume's inode link count when we delete a
+subvolume.
+
+After this, running the reproducer gives us:
+
+  $ ./test.sh
+  (...)
+  Create subvolume '/mnt/sdi/sv'
+  *** Setting up inotify ***
+  Setting up watches.
+  Watches established.
+  *** Setup done ***
+  *** Deleting subvolume ***
+  Delete subvolume 256 (no-commit): '/mnt/sdi/sv'
+  /mnt/sdi/sv/ OPEN,ISDIR
+  /mnt/sdi/sv/ CLOSE_NOWRITE,CLOSE,ISDIR
+  /mnt/sdi/sv/ DELETE_SELF
+  *** Subvolume deleted ***
+  *** Sleeping and syncing ***
+  *** Listing subvolumes ***
+  *** Killing inotify and syncing ***
+  *** Listing subvolumes again ***
+  *** Done ***
+
+The subvolume is no longer listed after deleting it while inotifywait is
+running and inotifywait reports the deletion.
+
+Reported-by: Alex <linuxkernel+co@alexs.space>
+Link: https://lore.kernel.org/linux-btrfs/18e431317f832f21-26f56778@a-workstation/
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The lore search for stable-list discussion timed out, so I'm writing up
-with that check marked unverified.
+**Backport `016bbc403305` to the checked-out v7.3.6 tree.** A Syncthing
+user reported that deleting a watched Btrfs subvolume removed its name
+but left the subvolume pending cleanup until Syncthing released its
+watch. The local source has the same missing link-count update. Both
+hunks apply cleanly, and the author’s before-and-after test demonstrates
+that the watcher receives `DELETE_SELF` and the deleted subvolume clears
+while the watcher is still running. [User
+report](https://lore.kernel.org/linux-
+btrfs/18e431317f832f21-26f56778@a-workstation/) · [Final patch and test
+output](https://lore.kernel.org/linux-btrfs/1b1749d57e2b5be1c47b04937f5d
+7b9e2546c178.1793994629.git.fdmanana@suse.com/)
 
-## Analysis: PCI/sysfs: Reject unaligned resource I/O port accesses
-(upstream c6479aac4f877)
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1** Subsystem is `PCI/sysfs`. The verb is "Reject", which adds a
-  missing input check. The commit stops unaligned 2- and 4-byte I/O port
-  accesses through the `resourceN` sysfs files.
-- **1.2** Tags:
-  - Reported-by: syzbot+7134530b25073b4ef373, with a Closes: link to the
-    syzkaller report. It is fuzzer-found.
-  - Tested-by: Rihyeon Kim.
-  - Acked-by: Manivannan Sadhasivam (PCI controller co-maintainer).
-  - Applied by Bjorn Helgaas, the PCI maintainer.
-  - Link: to the patch.msgid of the v1 submission.
-  - No Fixes: or Cc: stable tag, which is expected for a commit that
-    needs manual review.
-- **1.3** The bug: `pci_resource_io()` checks that `off + count` stays
-  inside the BAR, but it never checks that the port is aligned to the
-  access size. `pread64()` or `pwrite64()` with an odd offset and
-  `count` of 2 or 4 then calls `inw()/outw()/inl()/outl()` on a
-  misaligned port. On arm64 that becomes an access to Device memory at
-  `PCI_IOBASE + port`, which must be naturally aligned. The result is an
-  alignment fault and a kernel oops.
-- **1.4** This is an explicit crash fix, not a hidden one.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `btrfs` is the subsystem. The verb is “drop.” The intent
+is to decrement the subvolume root inode’s link count when deletion
+succeeds. |
+| 1.2 Trailers | In order, `Reported-by: Alex
+<linuxkernel+co@alexs.space>`, `Link: https://lore.kernel.org/linux-
+btrfs/18e431317f832f21-26f56778@a-workstation/`, `Reviewed-by: Qu Wenruo
+<wqu@suse.com>`, `Signed-off-by: Filipe Manana <fdmanana@suse.com>`,
+`Reviewed-by: David Sterba <dsterba@suse.com>`, `Signed-off-by: David
+Sterba <dsterba@suse.com>`. No `Fixes`, `Tested-by`, `Acked-by`, or
+stable `Cc` trailer. |
+| 1.3 Body | Before the fix, `btrfs subvolume list -d` still showed
+`path DELETED` after a 30-second wait and a filesystem sync. The watch
+received open and close events but missed `DELETE_SELF`. After the fix,
+it received `DELETE_SELF` and the first listing was empty. The commit
+gives no kernel version. The linked report identifies a CachyOS 7.3.0
+build. |
+| 1.4 Hidden fix | The subject describes a bookkeeping operation. Its
+user-visible purpose is to deliver a missing deletion event and allow a
+watched subvolume to finish cleanup. The commit supplies output for both
+effects. |
 
-### Phase 2: Diff analysis
-- **2.1** One file, `drivers/pci/pci-sysfs.c`, gains 3 lines in
-  `pci_resource_io()`. It is a surgical, single-function change.
-- **2.2** Before the change, any in-bounds offset with `count` of 1, 2
-  or 4 went straight to the port accessor. After it, a port not aligned
-  to `count` returns -EINVAL first.
-- **2.3** The bug class is missing input validation that leads to an
-  alignment fault and an oops.
-- **2.4** The fix is obviously correct:
-  - For `count` of 1, 2 or 4, `IS_ALIGNED(port, count)` is exactly the
-    right check.
-  - For any other `count`, the mask test is meaningless, but the
-    `switch` already rejects those sizes with -EINVAL. Sashiko raised
-    this point, and both the tester and Maciej Rozycki confirmed it
-    makes no difference.
-  - The only behaviour change is that unaligned multi-byte accesses now
-    fail. On x86 those used to succeed, because unaligned `in`/`out`
-    instructions are legal there. Such accesses are nonsensical for
-    device registers, so the regression risk is negligible.
+### Phase 2 — Diff
 
-### Phase 3: Git history
-- **3.1** Blame shows the bounds checks date from 8633328be2426 (Alex
-  Williamson, 2010) and dca40b186b757 (2017). The bug has existed since
-  the I/O BAR read/write support was added.
-- **3.2** There is no Fixes: tag. The bug predates every active stable
-  tree.
-- **3.3** Recent file history includes 04fbecc947ec3 ("Only allow
-  supported resource types in I/O and MMIO helpers"), which is already
-  in this tree. Upstream, the only change to this file between v7.3 and
-  c6479aac4f877 is c6479aac4f877 itself. The commit is standalone, not
-  part of a series.
-- **3.4** The author is an occasional syzbot-fix contributor. The commit
-  went in through Bjorn's `pci/sysfs` branch.
-- **3.5** No prerequisites. `IS_ALIGNED` is long-standing.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `fs/btrfs/inode.c`, **9 additions, 0 removals**, two
+functions. |
+| 2.2 Hunk behavior | In `btrfs_delete_subvolume()`, the `!ret` path now
+calls `drop_nlink(inode)` immediately before `d_invalidate()`. In
+`btrfs_evict_inode()`, a root-directory inode with zero Btrfs root
+references takes the existing `out` cleanup path before per-inode
+truncation. |
+| 2.3 Mechanism | Btrfs already set the deleted tree’s root-reference
+count to zero, but left the VFS inode link count at one. The VFS tests
+`i_nlink == 0` **and** an empty dentry-alias list before sending the
+self-deletion event and clearing marks. A surviving inotify mark can pin
+the inode, delaying dead-root cleanup. [Btrfs
+deletion](/home/sasha/linux-cve/fs/btrfs/inode.c:4838) · [VFS
+notification condition](/home/sasha/linux-cve/fs/dcache.c:459) |
+| 2.4 Quality and risk | Both changes belong together. Dropping the last
+link makes the old positive-link eviction shortcut inapplicable. The
+second hunk preserves the appropriate cleanup for the deleted root,
+whose B-tree is dropped as a whole. Its checks cover both the root-
+directory object ID and zero root references. Both deletion callers hold
+the target inode lock. [Local eviction path](/home/sasha/linux-
+cve/fs/btrfs/inode.c:5623) · [Deleted-tree cleanup](/home/sasha/linux-
+cve/fs/btrfs/transaction.c:2701) |
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig` found `[PATCH] PCI: sysfs: Reject unaligned resource
-  I/O port accesses` at 20260809045946.15638-1-kartikey406@gmail.com.
-  The thread went as follows:
-  - Sashiko flagged the non-power-of-two `count` point.
-  - David Laight suggested putting per-case `& 1` / `& 3` checks in the
-    switch instead, and the author sent a v2 along those lines.
-  - Maciej Rozycki argued that v1 was clearer and correct.
-  - Bjorn applied v1 to `pci/sysfs` for v7.4. The upstream diff matches
-    v1.
-  - There were no NAKs.
-- **4.2** Bjorn Helgaas applied it, Manivannan Sadhasivam acked it, and
-  both are PCI maintainers.
-- **4.3** Rihyeon Kim tested it on v7.2-rc4 arm64 defconfig under QEMU,
-  over every offset and width on an I/O BAR:
-  - Unaligned 2- and 4-byte accesses went from an oops to -EINVAL, in
-    both read and write directions.
-  - Aligned accesses were unchanged.
+### Phase 3 — Git history
 
-  Rihyeon also noted that the read path has no lockdown check, so reads
-still fault even when lockdown is at integrity level or above.
-- **4.4** The patch is standalone. v2 was not applied.
-- **4.5** A lore search for stable discussion timed out (UNVERIFIED).
+| Step | Record: |
+|---|---|
+| 3.1 Blame and origin | `76dda93c6ae2` introduced the destroy ioctl
+with the missing decrement and the positive-link eviction shortcut. It
+first reached v2.6.32, verified by release-tag ancestry and the original
+code. `f60a2364a4ee` later extracted the shared deletion helper. This
+dates the code defect. The directly verified runtime report is from
+7.3.0. |
+| 3.2 Fixes target | No `Fixes` trailer to follow. Inspection of
+`76dda93c6ae2` independently established the origin, and `git merge-base
+--is-ancestor` confirmed it is in local `HEAD`. |
+| 3.3 Related history | `a79a464d5675` made empty-subvolume `rmdir()`
+use this path. `3324d0547861` changed deletion locking and
+`b7b1167c3635` simplified eviction exits. The current bodies retain the
+defect. The recent file history showed no prerequisite in an adjacent
+patch. |
+| 3.4 Author | Filipe Manana is a regular Btrfs contributor. The path-
+limited author log includes inode, xattr, and other filesystem fixes.
+Local `MAINTAINERS` names reviewer David Sterba as Btrfs maintainer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:5675) |
+| 3.5 Dependencies | The local tree provides `drop_nlink()`,
+`btrfs_ino()`, `BTRFS_FIRST_FREE_OBJECTID`, `btrfs_root_refs()`, and the
+common eviction exit. The fix stands alone. |
 
-### Phase 5: Code semantics
-- **5.1/5.2** `pci_resource_io()` is called only from
-  `pci_read_resource()` and `pci_write_resource()`. Those are the
-  read/write handlers of the `resourceN` bin attributes, which are mode
-  0600 (`pci-sysfs.c:1298`, `:1307`).
-- **5.3** It calls `inb/inw/inl` and `outb/outw/outl`. On arm64,
-  `_inw()` in `include/asm-generic/io.h:596` does
-  `__raw_readw(PCI_IOBASE + addr)`, which is a Device-memory MMIO
-  access.
-- **5.4** The crash is reachable from userspace via `pread`/`pwrite` on
-  `/sys/bus/pci/devices/*/resourceN` for any I/O BAR. It needs root, and
-  syzbot reproduced it.
-- **5.5** No sibling accessors with the same issue are in scope.
+### Phase 4 — Mailing lists
 
-### Phase 6: The local tree
-- **6.1** The tree is v7.3.6, and the buggy code is present at
-  `drivers/pci/pci-sysfs.c:1195-1239`.
-- **6.2** The local blob `1f21856aac8a7` is exactly the pre-image index
-  in the upstream commit, and `git apply --check` succeeds. It applies
-  cleanly.
-- **6.3** No equivalent fix is already in the tree.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` found v1, v2, and v3. V1 put the
+decrement in a helper also used by rename. V2 moved it into the ioctl
+after review identified a rename `BUG_ON()` concern. V3 put it in the
+shared deletion path to cover `rmdir()` and added the eviction guard. V3
+was the latest revision found. Its executable changes match the commit.
+A comment was reworded. [Revision notes](https://lore.kernel.org/linux-b
+trfs/1b1749d57e2b5be1c47b04937f5d7b9e2546c178.1793994629.git.fdmanana@su
+se.com/) |
+| 4.2 Recipients and reviewers | `b4 dig -w` identified
+`fdmanana@kernel.org` and `linux-btrfs@vger.kernel.org`. Qu Wenruo
+reviewed v3 and suggested a named helper for the root-directory
+predicate as a future cleanup. David Sterba’s review and sign-off appear
+in the commit. No outstanding objection appeared in the retrieved
+thread. [Qu’s review](https://lore.kernel.org/linux-
+btrfs/18b6b846-6af3-4c77-ad3e-4f203dc86fea@gmx.com/) |
+| 4.3 Bug report | One independent reporter, Alex, observed the problem
+with Syncthing and reproduced it with `inotifywait`. Alex reported
+missing `IN_DELETE_SELF` and `IN_IGNORED`, and the same behavior with
+`rmdir()` on an empty subvolume. Releasing the watch allowed cleanup.
+[Original report](https://lore.kernel.org/linux-
+btrfs/18e431317f832f21-26f56778@a-workstation/) |
+| 4.4 Series | Three revisions of one patch. Neither earlier revision
+needs to be applied. |
+| 4.5 Stable discussion | Searches of the stable archive by patch
+subject and by `subvolume` with `inotify` returned no matches. The
+retrieved review contained no stable nomination or stable-specific
+objection. |
 
-### Phase 7: Subsystem
-PCI core sysfs is an important subsystem. Impact is limited to
-architectures where port I/O is MMIO-backed with strict alignment
-(arm64, and likely others using `PCI_IOBASE`) and that have I/O BARs.
+### Phase 5 — Code semantics
 
-### Phase 8: Impact and risk
-- **Who is affected:** arm64 and similar platforms with PCI I/O BARs.
-- **Trigger:** a root user, or a root-run tool or fuzzer, reads or
-  writes a `resourceN` file with an unaligned offset. The read side
-  bypasses lockdown.
-- **Severity:** a kernel oops (alignment fault), which is HIGH.
-- **Risk:** 3 lines of input validation, so very low.
-- **Benefit vs risk:** moderate benefit for very low risk, a clearly
-  favourable trade.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `btrfs_delete_subvolume()` and `btrfs_evict_inode()`.
+|
+| 5.2 Callers | `btrfs_ioctl_snap_destroy()` and the empty-subvolume
+branch of `btrfs_rmdir()` call the deletion helper.
+`btrfs_evict_inode()` is the Btrfs `.evict_inode` callback invoked by
+VFS eviction. [Destroy ioctl](/home/sasha/linux-
+cve/fs/btrfs/ioctl.c:2451) · [Btrfs rmdir](/home/sasha/linux-
+cve/fs/btrfs/inode.c:4897) · [Eviction registration](/home/sasha/linux-
+cve/fs/btrfs/super.c:2535) |
+| 5.3 Callees | Deletion calls `btrfs_unlink_subvol()`, zeroes the
+tree’s root references, ends the transaction, invalidates the dentry,
+and prunes aliases. Ordinary zero-link eviction can call
+`btrfs_truncate_inode_items()`. The new guard takes the exit that still
+calls `btrfs_remove_delayed_node()` and `clear_inode()`. |
+| 5.4 Reachability | Both destroy ioctl variants and `rmdir()` reach the
+fix. On last-alias teardown, `dentry_unlink_inode()` checks the link
+count, then `fsnotify_inoderemove()` sends `FS_DELETE_SELF` and clears
+the marks. When the last inode leaves a zero-reference Btrfs root, Btrfs
+can queue that root for cleanup. A separately held directory descriptor
+can still delay last-alias teardown. The author’s demonstrated result is
+for an inotify watch. [fsnotify removal](/home/sasha/linux-
+cve/include/linux/fsnotify.h:310) · [Dead-root
+queuing](/home/sasha/linux-cve/fs/btrfs/inode.c:5865) |
+| 5.5 Similar paths | Ordinary `btrfs_unlink_inode()` already decrements
+the link count after successful unlink. Rename and exchange also use
+`btrfs_unlink_subvol()`, confirming the review concern about placing the
+decrement there. [Ordinary unlink](/home/sasha/linux-
+cve/fs/btrfs/inode.c:4497) · [Subvolume rename](/home/sasha/linux-
+cve/fs/btrfs/inode.c:8722) |
 
-### Phase 9: Synthesis
-- **For backporting:** syzbot-reproduced oops, tested on arm64, acked
-  and applied by the PCI maintainers, 3 lines, applies cleanly, and the
-  bug has existed since 2010.
-- **Against:** the trigger needs root, and the affected architectures
-  are a subset.
-- **Stable rules:**
-  1. Obviously correct and tested: PASS
-  2. Fixes a real bug: PASS (syzbot)
-  3. Important issue: PASS (oops)
-  4. Small and contained: PASS (3 lines)
-  5. No new features or APIs: PASS
-  6. Applies to this tree: PASS (clean)
+### Phase 6 — Local applicability
 
-## Verification
-- [Phase 1] Ran `git show c6479aac4f877`. The tags match the candidate:
-  syzbot Reported-by and Closes, Tested-by, Acked-by, Bjorn's SoB.
-- [Phase 2] The diff is +3 lines in `pci_resource_io()` only.
-- [Phase 3] `git blame -L 1204,1213`: the bounds checks come from
-  8633328be2426 (2010) and dca40b186b757 (2017), and 04fbecc947ec3 is
-  present locally.
-- [Phase 3] `git describe --contains`: the upstream commit is in
-  v7.4-rc1 (pci-v7.4-changes).
-- [Phase 4] `b4 dig -c` plus a saved mbox of 12 messages. I read
-  Sashiko's comment, Rihyeon's test report, Laight's v2 suggestion,
-  Maciej's support for v1, and Bjorn's "Applied to pci/sysfs for v7.4".
-- [Phase 5] `_inw()` in `include/asm-generic/io.h:596` uses
-  `__raw_readw(PCI_IOBASE + addr)`, and arm64 defines `PCI_IOBASE`.
-- [Phase 5] The `resourceN` attributes are mode 0600, so the trigger
-  needs root.
-- [Phase 6] `git describe HEAD` gives v7.3.6. The local blob
-  `1f21856aac8a7` equals the upstream pre-image, and `git apply --check`
-  passes.
-- UNVERIFIED: the lei search of lore for stable-list discussion and the
-  v2 posting timed out.
-- UNVERIFIED: I did not fetch the syzkaller report page itself. The
-  crash details come from the commit message and the tester's arm64 QEMU
-  reproduction.
+| Step | Record: |
+|---|---|
+| 6.1 Affected checkout | `git describe HEAD` returned **v7.3.6**,
+commit `1a0388846138`. Its successful deletion path goes directly to
+`d_invalidate()` with the link count still positive. Its eviction
+function lacks the companion guard. [Deletion site](/home/sasha/linux-
+cve/fs/btrfs/inode.c:4888) · [Eviction site](/home/sasha/linux-
+cve/fs/btrfs/inode.c:5645) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted both upstream hunks with a 15-line offset each,
+including with the supplied 20 lines of context. No edits are needed. |
+| 6.3 Equivalent fix | Inspection of both function bodies and the path-
+limited history found no equivalent fix. The local source file matched
+`HEAD`. |
 
-This is a small, obviously correct fix for a syzbot-found kernel oops
-whose bug is present in v7.3.6, and the patch applies cleanly.
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, filesystem-specific. Both changes are
+in Btrfs. The VFS and fsnotify code explain the effect but require no
+changes. |
+| 7.2 Activity | The latest 20 non-merge commits under `fs/btrfs`
+included recent inode, extent, qgroup, and deletion fixes. Blame and the
+original ioctl show that this particular omission is longstanding. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Btrfs users deleting watched subvolumes,
+with a documented Syncthing case. The demonstrated configuration
+requires Btrfs and userspace inotify support. |
+| 8.2 Trigger and privileges | A watch persists across successful
+deletion of the subvolume root. No timing race was needed in either
+published account. An unprivileged user with sufficient directory
+permissions can use `rmdir()` on an empty subvolume. Unprivileged use of
+the destroy ioctl additionally requires `user_subvol_rm_allowed` and its
+permission checks. Frequency in deployed systems is unknown. [VFS
+permissions](/home/sasha/linux-cve/fs/namei.c:5493) · [Ioctl
+permissions](/home/sasha/linux-cve/fs/btrfs/ioctl.c:2406) |
+| 8.3 Severity | **MEDIUM.** The watcher misses the deletion event, and
+the deleted subvolume can remain pending cleanup for the lifetime of the
+watch. The evidence establishes a filesystem lifecycle defect. Neither
+the report nor the test describes a crash, corruption, or security
+impact. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The fix
+restores observable behavior for a real workload. The decrement is
+confined to successful deletion, and the companion guard preserves
+whole-tree cleanup. The principal risk identified in review,
+decrementing a still-live subvolume during rename, was addressed before
+the final revision. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The case for backporting is the matching defect in
+v7.3.6, an independent application-level report, the author’s before-
+and-after test, subsystem review, and a clean application of both hunks.
+The limiting factors are the filesystem-specific scope and the lack of a
+local runtime test. The available evidence does not establish how many
+installations are affected.
+
+**9.2 Record:** The local stable rules accept a demonstrated bug that
+bothers users. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS.** The local VFS predicate
+explains the failure. The author demonstrated the corrected event and
+completed cleanup. |
+| 2. Real user-facing bug | **PASS.** Independently reported with
+Syncthing and reproduced with `inotifywait`. |
+| 3. Important issue | **PASS.** A persistent watch can prevent deleted-
+subvolume cleanup and deprive the watcher of its deletion event. |
+| 4. Small and contained | **PASS.** Nine additions in two functions in
+one file. |
+| 5. No new feature or API | **PASS.** Uses existing inode accounting,
+notification, and cleanup interfaces. |
+| 6. Applies to this tree | **PASS.** Both hunks passed the local
+applicability check without adjustment. |
+
+**9.3 Record:** No exception category applies. This qualifies as a
+filesystem correctness fix.
+
+**9.4 Record:** Take the complete two-hunk commit for v7.3.6. The
+eviction guard is part of the fix.
+
+### Verification
+
+- **Phase 1.** Located the exact non-merge commit in `origin/master`,
+  read its full message and trailers, and matched its before/after blob
+  IDs to the supplied diff. The older local `master` lookup had returned
+  no candidate.
+- **Phase 2.** Inspected the full upstream diff, `--numstat`, and both
+  local function bodies. Confirmed nine additions, the success
+  condition, the two-part eviction predicate, and common cleanup. `git
+  diff --check` passed.
+- **Phase 3.** Ran bounded blame on both changed regions, inspected the
+  original destroy ioctl and historical VFS link-count check, and tested
+  release-tag and `HEAD` ancestry. Checked path-limited file, function,
+  and author history plus `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct WebFetch
+  failed and direct HTTP GET returned 403. Recovered and read the patch
+  and report threads through `b4` and `lei`. Compared v3 against the
+  commit after their patch IDs differed and verified the sole changed
+  addition was comment wording. Confirmed the stable archive returned
+  “No results found” for the targeted searches and returned messages for
+  a control query.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source reads to trace ioctl dispatch, `rmdir`, inode locking,
+  dentry teardown, mark pinning and removal, VFS eviction, and Btrfs
+  dead-root cleanup. An initial search included a nonexistent
+  `fs/notify/inode_mark.c` path. The relevant implementation was
+  verified in `fs/notify/mark.c` and `fs/notify/fsnotify.c`.
+- **Phase 6.** Verified the tag, `HEAD`, Makefile version, candidate
+  ancestry, clean target file, and absence of both changes. Ran read-
+  only application checks at standard and 20-line context. Both passed.
+- **Phase 7.** Checked subsystem ownership, filesystem scope, and the
+  latest 20 non-merge Btrfs commits in this tree.
+- **Phase 8.** Checked Btrfs and inotify configuration, ioctl privilege
+  and mount-option checks, and VFS `rmdir()` permissions. The severity
+  assessment uses the observed missing events and delayed cleanup.
+- **Phase 9.** Read the checkout’s stable rules and checked all six
+  criteria. **Unverified locally:** no patched runtime or build test was
+  performed. The workspace `.config` disables Btrfs and the running
+  kernel differs from the target. Runtime evidence comes from the
+  published report and author test.
 
 **YES**
 
- drivers/pci/pci-sysfs.c | 3 +++
- 1 file changed, 3 insertions(+)
+ fs/btrfs/inode.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/pci/pci-sysfs.c b/drivers/pci/pci-sysfs.c
-index 1965c02532db3..d337b9649f874 100644
---- a/drivers/pci/pci-sysfs.c
-+++ b/drivers/pci/pci-sysfs.c
-@@ -1212,6 +1212,9 @@ static ssize_t pci_resource_io(struct file *filp, struct kobject *kobj,
- 	if (port + count - 1 > pci_resource_end(pdev, bar))
- 		return -EINVAL;
+diff --git a/fs/btrfs/inode.c b/fs/btrfs/inode.c
+index 4498cf3994fbc..705e6b0635c96 100644
+--- a/fs/btrfs/inode.c
++++ b/fs/btrfs/inode.c
+@@ -4870,6 +4870,7 @@ int btrfs_delete_subvolume(struct btrfs_inode *dir, struct dentry *dentry)
+ out_up_write:
+ 	up_write(&fs_info->subvol_sem);
+ 	if (!ret) {
++		drop_nlink(inode);
+ 		d_invalidate(dentry);
+ 		btrfs_prune_dentries(dest);
+ 		ASSERT(dest->send_in_progress == 0);
+@@ -5629,6 +5630,14 @@ void btrfs_evict_inode(struct inode *inode)
+ 	if (is_bad_inode(inode))
+ 		goto out;
  
-+	if (!IS_ALIGNED(port, count))
-+		return -EINVAL;
++	/*
++	 * For a deleted subvolume we drop the link count to 0 and we don't need
++	 * to truncate items in its btree (which is dropped all at once).
++	 */
++	if (btrfs_ino(BTRFS_I(inode)) == BTRFS_FIRST_FREE_OBJECTID &&
++	    btrfs_root_refs(&root->root_item) == 0)
++		goto out;
 +
- 	switch (count) {
- 	case 1:
- 		if (write)
+ 	if (test_bit(BTRFS_FS_LOG_RECOVERING, &fs_info->flags))
+ 		goto out;
+ 
 -- 
 2.53.0
 
