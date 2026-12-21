@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873640;
-	b=Df+T7fH6ajP6kdA+oMEw+dG9TSxKTNSwBO+5QDkjpz/lHFQKUIHoR3qrBD76ZgvVzWpu
-	 7kpq1mcDlOznH9huO5UHupB+RtOVbnyQqsVo9jwyVjpEVti8LKdtyxSxXbzXZPkXcxWRL
-	 RnsMj6NYvhgd4w4Dk6L6oocd6vo1B+kXvfnG2GBW3sw90E/kMMnw70D5Jf8Lwg1D4Hh4k
-	 NieTg+fIm7p0+A0miPDE2QbcgFIcdPYL7yKYMMXRETQ5fSEIMai1BzvFGDCahvQAjDgCI
-	 sgJUypJT+6fwWhlSUixtYdoWQAXURlMOItT0o02qa3zuysrycNiiT/bCeZVG5TFTYIg==
+	t=1797873646;
+	b=3qguPsFssmQYl4PM1JYNN1CyxuhE4JJwXh3wryqzUmxmbFg7IqUYzngCWSz396DH6PUs
+	 XxIeqkXZTCWeUE8jiZY1vr0RvGC5S4z6RKzk7Jur8+00jZX+S8WWXnHqhtYO+bC5taGoY
+	 fBOuQt1KCTZqF/KZnxrb1WVhDpZ3/GVldjb/pUWyDMyRX9zxjI/qziD2K9riWWPdM+n5u
+	 HUc/owZz52xNRDC8uyy29kfYOhsCROKsPAm/523x+dDkdFcnB/Lypq1rHT2+sEyQG+Lqa
+	 9yx0rgoLs4Gdgs4nXIVl02iw6a8lKOPSwaG7cBejUA33PcyXg27o6w3VUOsknhTzu0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873646;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=L77loDlRFGVgSNjARhZ7kMnzYPnAJdtsq7KOVSnHFec=;
-	b=geG+LsqRmod9QkWKN/HnHytlojPa4+dCKXM+xT9vIPIm5w85iV7AXcot3rpbU0h0Yy8K
-	 BTLqOVGgv39YX8nQN6ZsTPP9Jd23idqIVcCof/yuuJUxMvqZTR4uV4tT7/ahe1rmax2No
-	 V2uKD7BhTXW0z/MQWVamK358nyWy/k1HFDuKoHZrMXYMuSIf1SAji9fhsLV8g7YdE98AY
-	 /LnH159sG6dybrF8PW5E+wPDoGrDIRKJbQTtnj3SaafXbEKh0QY2n3lB4AsSHNnG7H/K9
-	 Tl2GTuZEyedGuK/XxAuc886eosw8b06p+3eVK8rDYLhH56lDkToa+qJzsg4mK0O0W6w==
+	bh=X/PPZ7B2i/GFj47ABYhNy9RP29xtQ4wznxw2dA+96DE=;
+	b=vA1c+wZWeG8vOwXzVVr8Dhr67Hi32bvmSQslH/4rtWrrumyo/yvu6gcLkQS4N3oZIQNe
+	 oleVtA3mJBpV584LlZXSRlrZRhP0l3IVaLRoZf+xAXcGntcObCblxkrv5d9qsiknw1DfC
+	 BDVTLPzbUBCe95nVEE8HL1Abif1boCxqLlhVVhpA7CWOfLlOZVyCVtdGAWksFfI+zGS5V
+	 mTGtBluQNd46AarQ6VUkC7nFDG6YLUgd3HwDg2xXtxDyl39+/hV3d1NLYZF+Ke7Dc1+/m
+	 ndvveS2yb2szq7DIvqRlGFlmXb+JakSZ+4MOOWJJF68ZKiTAm92zVdXIK7AmnnzW0jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="atQ/LVPd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1bl+0Xu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADBD609BFF2;
-	Mon, 21 Dec 2026 17:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05F8A606E131;
+	Mon, 21 Dec 2026 17:20:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atQ/LVPd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B121F00AEC;
-	Mon, 21 Dec 2026 17:20:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1bl+0Xu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C39321F000E8;
+	Mon, 21 Dec 2026 17:20:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873640;
-	bh=L77loDlRFGVgSNjARhZ7kMnzYPnAJdtsq7KOVSnHFec=;
+	s=k20260515; t=1797873645;
+	bh=X/PPZ7B2i/GFj47ABYhNy9RP29xtQ4wznxw2dA+96DE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=atQ/LVPdodQJKIFyxxNRDVHvbyzl/Ji7g758Pdw2f98gtmr9k5N0JCVke0hLzyjg7
-	 ovQMLaoWX+V/LGr6NNN5hTWrOLAKDkIiYBH5OGr2Tn1tD7HymHY2fOMsXdoUFUkSAu
-	 ukGbeweyYpfM/Mw1hy7slNc6z8YYc6nNUfv5dXKVYh9yBLhTD/YGrrnICmVBoWZd6M
-	 C3oB6+sig6OwlFUz/Um6eW56Ml35yZYX2GAHarSQEEkuYWuPf+QpRcBNXeCht4oGlg
-	 F4q/5zRplLbvo0Ujo2p6+awW8ssVa23O23tjFx+0dtMUYLG4AnWXrgJuvMrCQDPMPB
-	 krhyA3Mfrr5XA==
+	b=Z1bl+0XuJvGBi/D32LFULT3iLgR8fGL6RpQcfmMmhv7Q4pU9ENdY7Jgb2BNv1rNk2
+	 SoHizkUnHhwtZ2ZAmUmZJICondU2wjkpRCTcL3vr+wgDhyRcITygxPzqM4vDE+PDJB
+	 he4kyA+hbtDOCaCZk2609o1e2/NTyjfTsTym7ghQ4GrNBGP3lZHkYUECrDzkraVtKO
+	 orsUZKmqRyw6aff8PUyB/RwMa7YBi6mrQdUnwRAD7Y95EUwlYk3zOFXHmabLRYBcLW
+	 z6qabqJO/Lujwinn9vGi/2W9Om8ZmZEaW+Ojpzcb3MSYgWMXMK7DLnyOFA8zuJ4GYN
+	 quyxTfc4zXKEw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Andrew Gaylard <ag@ffroot.co.za>,
-	Ulf Hansson <ulfh@kernel.org>,
+Cc: Cian Ruane <cian.ruane1@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	ulf.hansson@linaro.org,
-	linux-mmc@vger.kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] mmc: sunplus: initialise rd_crc_dly=1 for DDR modes
-Date: Mon, 21 Dec 2026 11:52:36 -0500
-Message-ID: <20261221171316.1184659-241-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ALSA: hda/realtek: Add quirk for Huawei MateBook X Pro 2020
+Date: Mon, 21 Dec 2026 11:52:39 -0500
+Message-ID: <20261221171316.1184659-244-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,275 +71,336 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Gaylard <ag@ffroot.co.za>
+From: Cian Ruane <cian.ruane1@gmail.com>
 
-[ Upstream commit e16268a118e75cde4eda6bc5a95d8e959aec582c ]
+[ Upstream commit f82a447ceebd1012d4dcbc48a4404c7e85d55109 ]
 
-After spmmc_controller_init() resets the controller, all timing
-fields are zero.  The hs_en path initialises the write timing
-delays (wr_cmd_dly, wr_dat_dly) but leaves the read side at zero.
+The Huawei MateBook X Pro 2020 (MACHC-WAX9) has a combined headphone and
+microphone jack, but the BIOS marks pin 0x19 as unconnected (0x411111f0).
+As a result the headset microphone is missing and only the internal
+microphone is available.
 
-In DDR52 mode, rd_crc_dly=0 causes the first write to fail with
-CRC_TOKEN_CHECK_ERROR, triggering the auto-tuning retry loop and
-causing a multi-second delay on the first cold-boot write.
+The mic mute LED on the F7 key does not follow the capture mute state
+either. The machine uses the PCI subsystem vendor ID 0x1e83 (Huaqin)
+rather than 0x19e5, so the Huawei vendor-wide quirk that sets up the LED
+does not match.
 
-Set rd_crc_dly=1 when enabling DDR mode to avoid this.
+Add a fixup that configures pin 0x19 as a headset microphone without its
+own jack detection and chains to ALC269_FIXUP_HEADSET_MODE, which enables
+headset mode and the mic mute LED. This is the MACHR-WX9 fixup without
+its other pin overrides. The remaining BIOS pin defaults work, and pin
+0x14, which the MACHR-WX9 uses for a second speaker pair, produces no
+sound on this machine. Configuring pin 0x19 with presence detection
+(0x04a11040) does not work either: the jack state drops to unplugged
+while the headset is still connected.
 
-Tested on a LTPP3G2, booting via eMMC in DDR52 mode,
-on linux-next-20260915.
+Tested on: HUAWEI MACHC-WAX9 (MateBook X Pro 2020), BIOS 1.26,
+Ubuntu 26.04 (kernel 7.0.0-38-generic, with this patch backported).
 
-Signed-off-by: Andrew Gaylard <ag@ffroot.co.za>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Cian Ruane <cian.ruane1@gmail.com>
+Link: https://patch.msgid.link/20261027234732.6893-1-cian.ruane1@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: backport to 7.3.y (YES). It's a small, low-risk hardware
-timing fix for one SoC. The bug costs a multi-second stall on the first
-eMMC write after a cold boot in DDR52 mode, but the auto-tuning retry
-recovers and no data is lost.
+**Backport `f82a447ceebd` to the checked-out Linux v7.3.6 tree.** The
+Huawei MateBook X Pro 2020 loses a physical headset input because its
+BIOS marks the microphone pin as disconnected. Its F7 microphone-mute
+indicator also misses the existing Huawei LED quirk. The fix selects one
+subsystem ID, overrides one pin, and uses headset and LED handling
+already present in v7.3.6. The upstream diff needs a context adjustment.
+I verified that the adjusted patch applies and compiled the affected
+driver object. [Verified v7.3.6 backport](/tmp/machc-
+review.FohiYmyg/machc-v7.3.6.patch)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Subsystem `mmc: sunplus:`. The verb is "initialise",
-  which is a hidden-fix verb. The stated intent is to program the read
-  CRC delay to 1 when DDR mode is enabled.
-- **1.2 Tags.**
-  - Author SoB: Andrew Gaylard. Committer SoB: Ulf Hansson, the MMC
-    maintainer.
-  - There are no Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link:
-    or Cc: stable tags.
-  - The body has an in-text "Tested on a LTPP3G2, booting via eMMC in
-    DDR52 mode".
-- **1.3 Body.**
-  - After the controller reset every timing field is zero. The `hs_en`
-    path sets the write delays but not the read delays.
-  - In DDR52, `rd_crc_dly=0` makes the first write fail with
-    CRC_TOKEN_CHECK_ERROR. That enters the auto-tuning retry loop and
-    stalls the first cold-boot write for several seconds.
-  - The author tested on real hardware (a Tibbo LTPP3G2 board, which
-    uses the SP7021).
-- **1.4 Hidden fix?** Yes. The patch sets a hardware timing register
-  that was left at a value that does not work for DDR52 on the tested
-  board.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ALSA: hda/realtek:` · `Add` · Apply a model-specific
+audio quirk for the Huawei MACHC-WAX9. |
+| 1.2 Tags | `Signed-off-by: Cian Ruane <cian.ruane1@gmail.com>` ·
+`Link:
+https://patch.msgid.link/20261027234732.6893-1-cian.ruane1@gmail.com` ·
+`Signed-off-by: Takashi Iwai <tiwai@suse.de>`. These are all the
+trailers. The author’s hardware test is recorded in the body. |
+| 1.3 Failure and cause | The author reports that BIOS 1.26 sets pin
+`0x19` to `0x411111f0`, leaving only the internal microphone available.
+The machine’s PCI subsystem vendor is `0x1e83`, while the Huawei LED
+fallback matches `0x19e5`. The author tested the patch on the physical
+laptop with Ubuntu 26.04 kernel `7.0.0-38-generic`. |
+| 1.4 Hidden fix | The subject says “Add quirk,” but the body identifies
+two observable failures. It also records why the precise pin value
+matters. Enabling independent presence detection made a connected
+headset appear unplugged. [Original submission](https://patch.msgid.link
+/20261027234732.6893-1-cian.ruane1@gmail.com) |
 
-Record: hardware timing fix for DDR modes; the symptom is CRC errors
-plus a multi-second I/O stall on cold boot.
+### Phase 2 — Diff analysis
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `sound/hda/codecs/realtek/alc269.c`, **11 additions, 0
+deletions**. Three data declarations change. No function is added or
+modified. |
+| 2.2 Hunk behavior | The first hunk adds the private fixup ID. The
+second gives it a one-pin override, `0x19 = 0x04a11140`, and chains it
+to `ALC269_FIXUP_HEADSET_MODE`. The third selects it for subsystem ID
+`1e83:3e21` during normal codec probe. |
+| 2.3 Mechanism | The local HDA parser skips pins marked
+`AC_JACK_PORT_NONE`. The replacement value describes an external
+microphone and sets `AC_DEFCFG_MISC_NO_PRESENCE`, so the driver can use
+the input without relying on that pin’s faulty jack detection. [Pin
+parser](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:209) ·
+[Jack detection](/home/sasha/linux-cve/sound/hda/common/jack.c:29) |
+| 2.4 Quality and risk | The exact subsystem match and single-pin
+override keep regression risk low. The author tested the alternative
+with presence detection and found it unreliable. The patch also avoids
+overriding speaker pin `0x14`, which the author found produced no sound
+on this model. |
 
-- **2.1 Inventory.** One file, `drivers/mmc/host/sunplus-mmc.c`, +5/-0,
-  in `spmmc_set_bus_timing()` inside the `if (ddr_enabled)` branch. It
-  is a surgical, single-function change.
-- **2.2 Before and after.** Before, DDR mode set only
-  `SPMMC_SD_DDR_MODE` and `SPMMC_SD_READ_CRC_DELAY` (bits 22:20 of
-  TIMING_CONFIG0) stayed at its reset value of 0. After, the patch does
-  a read-modify-write that sets that field to 1. Non-DDR paths are
-  unchanged.
-- **2.3 Mechanism.** Hardware timing workaround (category h). I verified
-  the auto-tuning path in `spmmc_check_error()` (lines 516-602 here):
-  - A CRC_TOKEN_CHECK_ERROR whose token is not 0x5 does `rd_crc_dly++`.
-  - On the first error, if tuning is enabled, it sets `cmd->retries =
-    SPMMC_MAX_RETRIES` (64).
-  - It soft-resets the controller and writes the incremented delays
-    back.
-  - So 0 turns into 1 only after a failed transfer and a retry. That is
-    the stall the commit describes.
-- **2.4 Quality.** The change uses the same read-modify-write pattern as
-  the neighbouring `hs_en` hunk and `spmmc_execute_tuning()`, and
-  `SPMMC_SD_READ_CRC_DELAY` already exists (line 137).
-  - Side effect: `set_ios` in DDR mode now resets `rd_crc_dly` to 1 and
-    drops any value tuning had learned. The `hs_en` path already does
-    the same to the write delays, and the auto-tuning still adjusts
-    afterwards.
-  - Worst case for a board that really needs 0: `rd_crc_dly` is a 3-bit
-    bitfield (line 152), so it wraps 7→0, and tuning reaches 0 within
-    the 64 retries. That gives that board the same kind of recoverable
-    delay this board has today, not a hard failure.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Local blame traces the neighboring Huawei entries and
+headset-to-LED chain to `aeeb85f26c3b`, the Realtek driver split.
+Upstream-parent blame traces the neighboring 2019 MACHR-WX9 entry to
+`11bdeb33df05`. Neither establishes when the 2020 laptop first exhibited
+the firmware problem. Its first affected kernel release is unverified. |
+| 3.2 Fixes target | There is no `Fixes:` trailer to follow. The
+reported cause is a firmware pin default and a missing machine match. |
+| 3.3 File history | Recent local changes include a headset-microphone
+fix for ASUS (`7c0b34f98b0a`) and mute-LED support for HP
+(`40ce3ee67f23`). The 2019 Huawei quirk and the neighboring HONOR entry
+are absent from local ancestry. They explain the diff context mismatch.
+|
+| 3.4 Author | The path-limited HDA history search from January 2025
+found this submission as Cian Ruane’s only match. The author supplied
+the hardware test. Takashi Iwai, listed as a SOUND maintainer, committed
+the patch. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610) |
+| 3.5 Prerequisites | The new entry refers directly to
+`ALC269_FIXUP_HEADSET_MODE`. That fixup already chains to
+`ALC255_FIXUP_MIC_MUTE_LED` locally. The 2019 Huawei quirk is an example
+cited by the author, with no reference to its ID in the added code.
+[Local fixup chain](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:4897) |
 
-- **3.1 Blame.** All 50 lines of `spmmc_set_bus_timing()` come from
-  4e268fed8b186 ("mmc: Add mmc driver for Sunplus SP7021"), which
-  entered in the v6.2 merge window. The bug has existed since the driver
-  was added.
-- **3.2 Fixes: tag.** None to follow. The implicit origin is
-  4e268fed8b186, which is in this tree.
-- **3.3 File history.** The only later changes are cleanups and probe
-  fixes (117d73b184416, cf3f15b8c6601, dce6d8f985fa1, renames). No
-  earlier fix touched these timing fields. The patch is standalone.
-- **3.4 Author.** No other commits by Andrew Gaylard under drivers/mmc.
-  He is a board user, not the driver maintainer. Ulf Hansson applied the
-  patch.
-- **3.5 Dependencies.** None. It uses only existing macros and the
-  existing register.
+### Phase 4 — Mailing-list research
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
+`-a` found one revision, v1. The retrieved thread contains the
+submission and Iwai’s reply accepting it. The reply contains no change
+request, objection, or stable nomination. [Submission](https://patch.msg
+id.link/20261027234732.6893-1-cian.ruane1@gmail.com) · [Maintainer
+reply](https://lore.kernel.org/linux-sound/87cxspswtr.wl-tiwai@suse.de/)
+|
+| 4.2 Recipients | `b4 dig -w` and the mail headers identify Takashi
+Iwai as the addressee, with Jaroslav Kysela, `linux-sound`, and `linux-
+kernel` copied. Iwai replied. There is no independent `Reviewed-by:` or
+`Tested-by:` trailer. |
+| 4.3 Bug report | The original submission is the firsthand report and
+hardware test. The model-and-symptom archive search returned that
+thread. One tested machine is documented. |
+| 4.4 Series | The submission is a standalone `[PATCH]`. The revision
+and author/subject searches found no companion patch. |
+| 4.5 Stable discussion | Searches of the stable archive by `MACHC-WAX9`
+and by exact subject both returned “No results found.” The decision
+rests on the hardware failure and local code. |
 
-- **4.1** `b4 dig` found a single v1 at
-  https://patch.msgid.link/20260917104959.662433-1-ag@ffroot.co.za. The
-  thread has two messages: the patch, and Ulf's reply on 2026-09-29,
-  "Applied for next, thanks!". There were no review comments, NAKs or
-  stable nomination. He applied it to the next branch, not the fixes
-  branch.
-- **4.2** Recipients were linux-mmc, Ulf, and the original SP7021 driver
-  authors (tonyhuang.sunplus, lhjeff911). Neither driver author replied.
-- **4.3** No separate bug report. The author is the reporter.
-- **4.4** It is a standalone single patch, not part of a series.
-- **4.5** A `lei` search of 2026 postings that touch the file found only
-  this thread. I found no stable discussion.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Changed functions | None. The affected objects are the fixup enum,
+`alc269_fixups[]`, and `alc269_fixup_tbl[]`. |
+| 5.2 Callers | The HDA driver core calls the codec’s probe callback.
+The registered ALC256 codec uses `alc269_probe()`, which passes both
+tables to `snd_hda_pick_fixup()`. [Driver binding](/home/sasha/linux-
+cve/sound/hda/common/bind.c:124) · [Quirk selection](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:9458) |
+| 5.3 Callees | `snd_hda_apply_fixup()` applies the pin override at
+`PRE_PROBE`, before `alc269_parse_auto_config()`. The headset callback
+sets the parser flags and later installs the headset hooks. The chained
+LED callback enables generic capture-mute LED handling. [Fixup
+dispatch](/home/sasha/linux-cve/sound/hda/common/auto_parser.c:784) ·
+[Headset callback](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/realtek.c:2130) · [LED
+callback](/home/sasha/linux-cve/sound/hda/codecs/realtek/realtek.c:165)
+|
+| 5.4 Reachability | The omission takes effect automatically at device
+probe. A user encounters it through ordinary headset capture and
+capture-mute controls. The ALSA control-write path is available to a
+process with permission to use the sound device. [ALSA control
+write](/home/sasha/linux-cve/sound/core/control.c:1394) |
+| 5.5 Similar patterns | The local Acer Aspire headset quirk already
+uses a one-pin `0x19` override with independent detection disabled and
+the same headset-mode chain. The Dell four-pole headset fixup also uses
+that chain. [Local examples](/home/sasha/linux-
+cve/sound/hda/codecs/realtek/alc269.c:4887) |
 
-- **5.1** The changed function is `spmmc_set_bus_timing()`.
-- **5.2** Its only caller is `spmmc_set_ios()` (line 777). The MMC core
-  calls that on card init, timing switches (`mmc_select_hs_ddr`), power
-  cycles and resume.
-- **5.3** It only does register reads and writes. There are no locks or
-  allocations.
-- **5.4** The path is reached on every boot of an SP7021 board with eMMC
-  in DDR52 (or SD in UHS DDR50). The first write after init triggers the
-  error and retry. It needs no userspace action, so it hits every such
-  boot.
-- **5.5** The `hs_en` branch already initialises the write delays the
-  same way. The new code is the missing read-side counterpart.
+### Phase 6 — Applicability to this checkout
 
-## Phase 6: This tree
+| Step | Record: |
+|---|---|
+| 6.1 Local exposure | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138`. The ALC256 driver, disconnected-pin parser behavior, and
+`0x19e5` Huawei fallback are present. The sound tree contains no MACHC-
+WAX9 or `1e83:3e21` entry. The author’s firmware report therefore
+matches a concrete omission in this checkout. [Huawei vendor
+fallback](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8637)
+|
+| 6.2 Backport difficulty | **Minor context adjustment, verified.**
+Plain `git apply --check` rejected the upstream diff at the absent
+MACHR-WX9 context. I relocated the three insertions using local
+neighbors, preserving all 11 upstream additions verbatim. The result
+passed `git apply --check`, applied to a fresh copy of the `HEAD` file,
+and compiled as `alc269.o` with the driver enabled. [Adjusted
+patch](/tmp/machc-review.FohiYmyg/machc-v7.3.6.patch) |
+| 6.3 Alternative fix | Searches by model, subsystem ID, and subject
+found no equivalent local change. The existing `MACH-WX9` entry matches
+`19e5:3204` and uses a different pin configuration. [Existing model
+entry](/home/sasha/linux-cve/sound/hda/codecs/realtek/alc269.c:8496) |
 
-- **6.1** The tree is v7.3.6 (Makefile 7.3.6). The buggy code is
-  identical to the pre-patch upstream code, and the driver has been here
-  since v6.2.
-- **6.2** `git apply --check` of the upstream patch applies cleanly.
-- **6.3** No related fix is present. The commit is in v7.4-rc1, and I
-  found no upstream follow-ups or reverts (checked origin/master and
-  linux-next).
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It affects one
+subsystem ID in the ALSA Realtek HDA codec driver. Losing the headset
+microphone is a functional failure for users of that machine. |
+| 7.2 Activity | The latest 20 local Realtek commits include microphone,
+speaker, and LED corrections for individual machines. The candidate
+follows an established local driver pattern. |
 
-- **7.1** MMC host driver for a single ARM SoC (Sunplus SP7021). This is
-  peripheral.
-  - The in-tree `sunplus-sp7021.dtsi` has eMMC pinmux but no MMC
-    controller node, so users rely on vendor or out-of-tree DTs such as
-    the LTPP3G2's.
-- **7.2** The driver gets low, maintenance-only activity.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Affected population | Users of the MACHC-WAX9 with subsystem ID
+`1e83:3e21` and the ALC269-family codec driver enabled. The hardware
+evidence covers BIOS 1.26. |
+| 8.2 Trigger | Normal codec initialization reads the BIOS pin default.
+Plugging in a headset exposes the missing input, and changing capture
+mute exposes the indicator problem. No special timing or privileged
+operation is required to encounter either symptom during ordinary
+permitted audio use. |
+| 8.3 Severity | **MEDIUM.** The external microphone is unavailable, and
+the F7 indicator fails to track capture mute. The documented impact is
+loss of audio functionality on the affected machine. |
+| 8.4 Benefit and risk | **High benefit for affected users, low
+regression risk.** The patch restores a physical input and its mute
+indication through an exact-ID match, one pin override, and existing
+callbacks. The remaining uncertainty is runtime behavior on v7.3.6
+hardware. The local test covered compilation. |
 
-- **8.1 Who is affected.** SP7021 users running eMMC in DDR52 (or SD in
-  DDR50).
-- **8.2 Trigger.** Every cold boot, on the first write. It needs no
-  privileges.
-- **8.3 Severity.** MEDIUM. Each cold boot logs CRC errors and stalls
-  I/O for several seconds. Per the author, the tuning loop then
-  recovers, so the write does complete. There is no crash and no
-  corruption.
-- **8.4 Benefit and risk.** The benefit is moderate for the affected
-  boards. The risk is very low: 5 lines, confined to the DDR branch of
-  one driver for one SoC, and the worst case is recoverable by the
-  existing tuning.
+### Phase 9 — Stable decision
 
-## Phase 9: Synthesis
+| Step | Record: |
+|---|---|
+| 9.1 Evidence balance | **For:** firsthand hardware report and test, a
+failure explained by local code, exact subsystem match, and a verified
+backport. **Against:** the original diff needs context adjustment, which
+the supplied patch resolves. **Unresolved:** physical testing of v7.3.6,
+behavior on other BIOS revisions, and the first affected release. |
+| 9.2 Stable criteria | **1 PASS** — the pin encoding and chain agree
+with local code, and the author tested the machine. **2 PASS** — a
+physical input and mute indication fail. **3 PASS** — losing headset
+capture is a user-visible hardware failure covered by the stable rules.
+**4 PASS** — 11 additions in one driver file. **5 PASS** — the diff adds
+only private quirk data. **6 PASS** — the adjusted patch applies and the
+object compiles. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10) |
+| 9.3 Exception | Model-specific hardware quirk in an existing driver. |
+| 9.4 Decision basis | The exact hardware match and verified local fixup
+chain make this suitable for v7.3.6. The adjusted patch carries only the
+changes needed for this laptop. |
 
-**For:**
-- Real, hardware-tested fix for a problem users see on every cold boot.
-- The bug dates back to driver introduction (v6.2), so it is present
-  here.
-- Tiny and self-contained, with no dependencies, and it applies cleanly.
-- Accepted by the MMC maintainer and in mainline since v7.4-rc1 with no
-  follow-ups.
+### Verification
 
-**Against:**
-- Not crash, corruption or security class; it is latency plus logged
-  errors.
-- The maintainer routed it via next rather than fixes.
-- Niche hardware.
-- Tested on one board only.
-
-**Unresolved:**
-- Whether `rd_crc_dly=1` suits every SP7021 board and eMMC combination.
-  Tuning makes a mismatch recoverable.
-- The exact block-layer recovery path behind the "multi-second" stall.
-
-**Stable rules:**
-
-| # | Criterion | Result |
-|---|---|---|
-| 1 | Correct and tested | PASS (tested on LTPP3G2, obvious read-modify-
-write) |
-| 2 | Real bug | PASS (CRC error on every cold boot in DDR52) |
-| 3 | Important | PASS, weak: hardware timing workaround for a user-
-visible boot stall, not a crash |
-| 4 | Small | PASS (+5 lines) |
-| 5 | No new features | PASS |
-| 6 | Applies to this tree | PASS (clean apply on v7.3.6) |
-
-**Exception category:** hardware timing workaround for existing
-hardware.
-
-**Decision:** the fix misconfigures nothing new, cannot fail worse than
-the current behaviour on any board, and removes a stall plus CRC errors
-on every cold boot for DDR52 eMMC users. On this tree the tiny, well-
-contained risk outweighs the modest severity, so it should be
-backported.
-
-## Verification
-- [Phase 1] `git show e16268a118e75`: author Andrew Gaylard, committer
-  Ulf Hansson, no Fixes/Reported-by/Cc stable tags, tested on LTPP3G2 in
-  DDR52.
-- [Phase 2] Read `spmmc_set_bus_timing()` (lines 251-298): DDR branch
-  sets only `SPMMC_SD_DDR_MODE`; DDR timings keep `hs_en=1` from the
-  initializer, so write delays are set and read delays are not.
-- [Phase 2] Read `spmmc_check_error()`: CRC_TOKEN_CHECK_ERROR (token not
-  0x5) does `rd_crc_dly++`, sets `cmd->retries=64`, soft-resets and
-  writes the delays back.
-- [Phase 2] `rd_crc_dly` is `u32 :3` (line 152), so increments wrap 7→0.
-- [Phase 3] `git blame -L 251,300`: all 50 lines from 4e268fed8b186;
-  `git describe --contains` gives `block-6.2-2022-12-19~24^2~29` (v6.2
-  merge window).
-- [Phase 3] `git log -- drivers/mmc/host/sunplus-mmc.c`: no prior change
-  to these timing fields.
-- [Phase 4] `b4 dig -c`, `-a` and `-w`: single v1, recipients linux-mmc,
-  Ulf and the two driver authors. Thread mbox has 2 messages; Ulf
-  replied "Applied for next, thanks!" with no review comments.
-- [Phase 4] `lei q` on the file for 2026: only this thread, no stable
-  discussion.
-- [Phase 5] Only caller is `spmmc_set_ios()` (line 777);
-  `spmmc_controller_init()` runs from probe (line 923) and resets the
-  controller.
-- [Phase 6] Makefile shows 7.3.6 / `git describe` gives v7.3.6; `git
-  apply --check` succeeds; the commit is in v7.4-rc1 and rc2; no later
-  commits to the file in origin/master or linux-next.
-- [Phase 7] `git grep` of arch/arm/boot/dts/sunplus: eMMC pinmux only,
-  no in-tree `sp7021-mmc` node.
-- UNVERIFIED: the exact source of the multi-second delay (block-layer
-  recovery versus retries), and whether the writes always complete in
-  the end. This relies on the author's description.
-- UNVERIFIED: whether `rd_crc_dly=1` is a controller-wide DDR
-  requirement (for example, set in the vendor BSP) or specific to this
-  board.
+| Phase | Actions and results |
+|---|---|
+| 1 | Used `git show` and `git interpret-trailers --parse` on
+`f82a447ceebd`. Verified the subject, author, committer, three trailers,
+firmware values, and reported hardware test. |
+| 2 | Checked the upstream parent and result blob IDs against the
+supplied diff. `git show --numstat` and hunk inspection confirmed
+`+11/−0`, three declarations, one pin, one ID, and one chain. Decoded
+both pin values against the local HDA definitions. |
+| 3 | Ran range-limited `git blame` on `HEAD` and the upstream parent,
+path-limited file and author logs, and `git merge-base --is-ancestor`
+for the neighboring commits. Checked `MAINTAINERS` and the older Huawei
+LED history. The driver split is in local ancestry. The MACHR-WX9 and
+neighboring HONOR commits are absent. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both archived
+messages. Direct web opens failed and ordinary archive GETs returned
+HTTP 403. The b4 mailbox and public-inbox POST searches supplied the
+thread and search results. Both stable-specific POST queries explicitly
+returned “No results found.” |
+| 5 | Semcode was unavailable. Traced the codec binding, exact-ID
+lookup, pin parser, fixup dispatcher, headset hooks, capture controls,
+and LED trigger in local source. Compared the Acer and Dell entries. |
+| 6 | Checked `git describe HEAD`, the Makefile version, local source,
+and path-limited history. Tested both the rejected upstream diff and the
+successful adjustment. Applied the adjustment to a fresh `HEAD` snapshot
+and verified it matched the compiled source byte-for-byte. Kbuild
+produced an x86-64 `alc269.o` in an isolated build with
+`CONFIG_SND_HDA_CODEC_ALC269=y`. |
+| 7 | Checked the driver’s Kconfig and Makefile and the latest 20 local
+commits under `sound/hda/codecs/realtek/`. |
+| 8 | Cross-checked the reported symptoms against pin parsing, PCI
+matching, ALSA control access, and mic-mute LED handling. Severity and
+risk are assessments based on the documented failure and the scope of
+the diff. |
+| 9 | Checked the six criteria against the local stable rules, the
+author’s test, and the local apply and compile results. **Unverified:**
+runtime behavior on a physical MACHC-WAX9 running this exact build,
+other BIOS revisions, and the first affected kernel release. |
 
 **YES**
 
- drivers/mmc/host/sunplus-mmc.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ sound/hda/codecs/realtek/alc269.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/mmc/host/sunplus-mmc.c b/drivers/mmc/host/sunplus-mmc.c
-index 63279760239cd..e947c84eef943 100644
---- a/drivers/mmc/host/sunplus-mmc.c
-+++ b/drivers/mmc/host/sunplus-mmc.c
-@@ -294,6 +294,11 @@ static void spmmc_set_bus_timing(struct spmmc_host *host, unsigned int timing)
- 		value = readl(host->base + SPMMC_SD_CONFIG0_REG);
- 		value |= SPMMC_SD_DDR_MODE;
- 		writel(value, host->base + SPMMC_SD_CONFIG0_REG);
-+		/* DDR mode needs rd_crc_dly=1 */
-+		value = readl(host->base + SPMMC_SD_TIMING_CONFIG0_REG);
-+		value &= ~SPMMC_SD_READ_CRC_DELAY;
-+		value |= FIELD_PREP(SPMMC_SD_READ_CRC_DELAY, 1);
-+		writel(value, host->base + SPMMC_SD_TIMING_CONFIG0_REG);
- 	} else {
- 		value = readl(host->base + SPMMC_SD_CONFIG0_REG);
- 		value &= ~SPMMC_SD_DDR_MODE;
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 1f028f628b369..d78d166aeeab8 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4324,6 +4324,7 @@ enum {
+ 	ALC255_FIXUP_DELL_HEADSET_MIC,
+ 	ALC256_FIXUP_HUAWEI_MACH_WX9_PINS,
+ 	ALC256_FIXUP_HUAWEI_MACHR_WX9_PINS,
++	ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS,
+ 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
+ 	ALC295_FIXUP_HP_X360,
+ 	ALC295_FIXUP_HP_PAVILION_X360,
+@@ -5055,6 +5056,15 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC269_FIXUP_HEADSET_MODE
+ 	},
++	[ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS] = {
++		.type = HDA_FIXUP_PINS,
++		.v.pins = (const struct hda_pintbl[]) {
++			{ 0x19, 0x04a11140 }, /* use as headset mic, without its own jack detect */
++			{ }
++		},
++		.chained = true,
++		.chain_id = ALC269_FIXUP_HEADSET_MODE
++	},
+ 	[ALC298_FIXUP_HUAWEI_MBX_STEREO] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc298_fixup_huawei_mbx_stereo,
+@@ -8718,6 +8728,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x1e50, 0x7007, "Positivo DN50E", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
+ 	SND_PCI_QUIRK(0x1e50, 0x7036, "Acer Gadget E10 ETBook", ALC233_FIXUP_WUJIE_SPEAKERS),
+ 	SND_PCI_QUIRK(0x1e50, 0x7038, "Positivo DN140", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
++	SND_PCI_QUIRK(0x1e83, 0x3e21, "Huawei MACHC-WAX9", ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS),
+ 	SND_PCI_QUIRK(0x1ee7, 0x204e, "HONOR DRA-XX M1020", ALC256_FIXUP_HONOR_DRA_XX_SPEAKERS),
+ 	SND_PCI_QUIRK(0x1ee7, 0x2078, "HONOR BRB-X M1010", ALC2XX_FIXUP_HEADSET_MIC),
+ 	SND_PCI_QUIRK(0x1ee7, 0x2081, "HONOR MRB-XXX M1020", ALC256_FIXUP_HONOR_MRB_XXX_M1020_AUDIO),
 -- 
 2.53.0
 
