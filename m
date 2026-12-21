@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874638;
-	b=F7UnzaCIi7ZcJWyJ2ldnoWUZcZT7xlMTG9s9XGhi1VWA/mxGgAvx/9PPhoUGE0FI7Ih0
-	 exGzlTSl8KG6RlmhG+wnyJHBqJGnghPaSwjr/p2JcvIzAhpjhc48AqrMCnR6/zYPZ2f5M
-	 zTzBeeWa3xB2TOf1+C0xTOiWiy6LXrFdA/u5I737decxVhukzADLxEORE44zALTDc1UJI
-	 0vmZTB1pGe0uy+5wXdvu8Yh+QzDNIOnHd+Xj0ZY+DvdlKo7798y37ME4AHOFYjvrT7sLU
-	 bq6ItKBdlMPqAh+gIaIIC2FF4AhgAhqWuqZ9/i3VsGmHVBtK7Rl6qUmCr9+Le/kfBeg==
+	t=1797874642;
+	b=CzadTZabe9dCpwN6bT3CnZIeGnUPJqwO2CMQnL9yuL7KjsDkrUOCJ+k399OWta2ZZfhS
+	 RBdXBuPYXhuMFERAABwP8BPEujSv12HfJd+zcvHQk7NmeUCgNATuLKUySqsSfBkR4TTeV
+	 SyUJhm4vawCyUtXlji9cXeSRW6F5FpGENmYIhRtU3WlXhVq84HBJblWAPLuy7ooMPeRRk
+	 VHvNWHSV4Bdhms6qtQiRmr4TNCN3ETZSjqx+8vNeB5tGXcSnJb9ri7X+ZeoRPVjz84X1X
+	 gqrH+XL/HW8dOk7uBUA5+bOyfKD4I4vcNmq8+8VRCO2/mgKhl9W1EjyieaUFFcGT/GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874642;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=l1CeVdCmT1eRNH+ZMKaJKViS25/yv3PZXWAGtaAmZBY=;
-	b=uasNVo6s6YeXN5yOSyD6KPbczWqXV0wZyn6xZGV9nMHRJYxNhD4M6WA/b9JS57AhcmcL
-	 S26jNldULnmvqkd81Lqg2ZRfrS9OIVRVrthl86qwSFYqdNnc3k8+rZ+xC42ZJQZ8Z5Hgl
-	 VxvUfnWvzPdHF29wArgTi0hbtnLpHZwVXD0xamLrfpsV9Sc0qnF0CXP5L0dZdiQNNBMqq
-	 xax9Mh2XmLEP65E7pmzm4vP1LUCA5phrJEB1L6+ef/+AR4paoYgH96x/652gMER1gj+4Y
-	 f8Er/9wXTlruKAqFQKdfeZtkKYQg69ks7L3N+sjgaoUE/4V0tQOQDUwP9WR/zbBMOPg==
+	bh=qB8ueWkUNInxPSVXQwoor3ZsRiCGsr9RkJNkcM9uJMY=;
+	b=ozdK9H6mG588WyjeduO9pSblIxNBIcoHQLfhK7/gNrKG2kc2vozZwy2lJnt5u7VFOr1k
+	 TkzkYU50pca8NLuFaBH5jmT3By0Vfi+SjltpARAisKa3YUa6E+CIQXTw6dkgS/Tjsl0Uz
+	 RVdl9A1mPGwtW4WTKO/0y47hYmiVfpYTDyn23bMzG0uCM1MBLS4npmpEI5jpgGrEIuwu2
+	 VlMUh0sxv6gwE7VLtPUJvToaBteUxXUJ9ZsdlKsti/32ySNXVJ97e66cdhkgytWUEy6Zt
+	 OLE1lu3iCKX8voUd7d+3uWbMYtf57nlkTGbbyclLvFs8vc5ooHXoNoFYjuA9VMolLNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSiTbq12;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIvBDbAF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353C96135D11;
-	Mon, 21 Dec 2026 17:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E34896135D3A;
+	Mon, 21 Dec 2026 17:37:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSiTbq12
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 325051F00AE9;
-	Mon, 21 Dec 2026 17:37:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIvBDbAF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E881F000E8;
+	Mon, 21 Dec 2026 17:37:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874638;
-	bh=l1CeVdCmT1eRNH+ZMKaJKViS25/yv3PZXWAGtaAmZBY=;
+	s=k20260515; t=1797874641;
+	bh=qB8ueWkUNInxPSVXQwoor3ZsRiCGsr9RkJNkcM9uJMY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VSiTbq12CGcogZorMhPlvM3KILgt8YiOs1iBrdjfg/WV0LP5+m3P8tzU1aZ09nHxc
-	 v7KCsiWI76qFcZ5ORnPlzG1XsBb2wLWIAHismB61vornqnEkg3iJUw0KPFpFp5BRCl
-	 462dvypnC1hqcWDoCHbb98LxmUD2pFVJH3uk7ZbIsXmOL1XX6nSXYDn2CdCXjvPIrR
-	 a3icxESerEEwD0TUCza+7p+fyMwR8WGXpDv1ZWcBM+DmGg3BJGDkw7koMr9wUD54Ee
-	 lYRRJYAy2KwLN+Mczt2Ez/IDxSSIdKolR0WeXpoIzyWQNVOWdkpqlg9q99h04+8/Cz
-	 IzNWf7RUzkKqg==
+	b=GIvBDbAFymIUpYEUOmCPRpT+rcNLjyRQq420L4QGCVn3azTw/sDX+SsH66wQP39pI
+	 GCFbYJtVluLMIyD1AOMLOFiBNDl1MPo81WeaQGK3m3x2Xcz1AGU+pfWYQHMoV9yaBd
+	 bwJtOGh5cw7DcpKOYDHhQKQMk1PsA62aRg2m7bR/8ts/4tKWRJ48qkD6w9Lw5VubBI
+	 9m9Cd9IIldhhxv7/m0H4QO8O1F6ZojkKPO061yTOZuXs+FGbo06GJLdfHcjR6Mf7bD
+	 jLBUYOvCxJNTia4xOuWTbM8EqC6O2cFd3Dcwy9vbOw16kUIbJlZ1xM28XbTHLiEEzQ
+	 RNsaaW55M/ZHg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yuho Choi <oss.patchbox@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+Cc: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jasowang@redhat.com,
-	virtualization@lists.linux-foundation.org,
+	agross@kernel.org,
+	andersson@kernel.org,
+	yung-chuan.liao@linux.intel.com,
+	linux-arm-msm@vger.kernel.org,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] vdpa/mlx5: Don't free QP buffers if destroying the QP fails
-Date: Mon, 21 Dec 2026 12:01:33 -0500
-Message-ID: <20261221171316.1184659-778-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] soundwire: qcom: cache SCP_ADDRPAGE1/2 to preserve MBQ atomicity
+Date: Mon, 21 Dec 2026 12:01:35 -0500
+Message-ID: <20261221171316.1184659-780-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,348 +74,428 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yuho Choi <oss.patchbox@gmail.com>
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 
-[ Upstream commit c099643a5d7cf83927b95333fa591fa96232e504 ]
+[ Upstream commit eb9ea1a0fa28abe7a511cb67363a0cc835a02f04 ]
 
-qp_destroy() frees the RQ buffer and doorbell record of a driver-owned
-QP even when DESTROY_QP fails. The QP then still exists in firmware and
-can read WQEs and the doorbell record from freed memory.
+qcom_swrm_xfer_msg() reprograms SCP_ADDRPAGE1/2 before every paged
+transfer, even when the paging window hasn't changed. Besides the
+wasted bus transactions, this breaks the atomicity that SoundWire
+Classic Multi-Byte Quantity (MBQ) writes rely on: the kernel's MBQ
+regmap emits an MBQ pair as two sdw_write_no_pm() calls to bit-13
+aliases sharing the same page, and the intervening PAGE writes
+invalidate the MBQ high-byte staging on Peripherals that observe
+them.  On WCD9378 FU42 Q7.8 Channel Volume this drops the MSB byte
+silently.
 
-Return without freeing them in that case, as cq_destroy() does, and
-include the QP type and the error in the warning.
+Per SDCA v1.1 sections 12.2.5 and 12.2.8.2.1, MBQ pairs are expected
+to be atomic on the wire.  Cache the last-programmed page values per
+Slave, skip the FIFO write when they match, and invalidate on
+re-attach since SCP_ADDRPAGE1/2 reset to defaults on re-enumeration.
 
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261102204734.443140-2-oss.patchbox@gmail.com>
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260902112838.1369446-1-srinivas.kandagatla@oss.qualcomm.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The 7.3.6 tree still frees a driver-owned mlx5 vDPA queue-pair's buffers
-when `DESTROY_QP` fails, so firmware can DMA into freed memory. The
-mainline fix is small, matches `cq_destroy()`, and applies to this tree.
+The Qualcomm SoundWire paging path in this 7.3.6 tree rewrites
+`SCP_ADDRPAGE1/2` on every paged transfer. That inserts bus writes
+between the two halves of a Multi-Byte Quantity (MBQ) update and drops
+the high byte. The cache fix is already the form Vinod Koul applied
+upstream, and it applies cleanly here.
 
-## Phase 1: Commit message forensics
+## PHASE 1: COMMIT MESSAGE FORENSICS
 
-**Step 1.1**
-Record: [vdpa/mlx5] [Don't free] Stop freeing QP buffers when destroying
-the QP fails.
+**Step 1.1:** Record: [soundwire: qcom] [cache] [keep SCP_ADDRPAGE1/2
+programmed only when the page changes, so MBQ pairs stay atomic on the
+wire]
 
-**Step 1.2**
-Record: Tags present on the submitted patch: `Signed-off-by: Yuho Choi`,
-`Signed-off-by: Michael S. Tsirkin`, `Message-ID:
-<20261102204734.443140-2-oss.patchbox@gmail.com>`. No `Fixes:`,
-`Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`, `Link:`, or
-`Cc: stable` on the committed text. v1 had `Fixes: 1a86b377aa21` and
-`Cc: stable@vger.kernel.org`; the mlx5 vDPA maintainer asked for those
-tags to be removed. The author stated the issue came from static
-analysis and was not reproduced on hardware.
+**Step 1.2:** Record: Tags present:
+- Signed-off-by: Srinivas Kandagatla
+  <srinivas.kandagatla@oss.qualcomm.com> (author; Qualcomm SoundWire
+  maintainer)
+- Cc: Faiz Nabi Kuchay <fkuchay@oss.qualcomm.com>
+- Link: https://patch.msgid.link/20260902112838.1369446-1-
+  srinivas.kandagatla@oss.qualcomm.com
+- Signed-off-by: Vinod Koul <vkoul@kernel.org> (SoundWire maintainer,
+  applied the patch)
+- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc:
+  stable. Absence of Fixes/Cc stable is expected for this review.
 
-**Step 1.3**
-Record: `qp_destroy()` frees the receive-queue buffer and doorbell even
-when `DESTROY_QP` fails. Firmware still owns that QP and can read work-
-queue entries and the doorbell from freed memory. The fix returns
-without freeing, as `cq_destroy()` already does, and logs the QP type
-and errno. v1 adds that this runs from `teardown_vq()` even after
-`destroy_virtqueue()` fails, and that an internal-error device is
-unaffected because mlx5 reports `DESTROY_QP` success in that state.
+**Step 1.3:** Record: `qcom_swrm_xfer_msg()` programs `SCP_ADDRPAGE1`
+and `SCP_ADDRPAGE2` before every paged message. The MBQ regmap sends one
+logical multi-byte write as two `sdw_write_no_pm()` calls to the same
+page (the data register and its bit-13 alias). The page writes that the
+second call emits land between those two bytes. Peripherals that treat
+an MBQ pair as atomic drop the staged high byte. On WCD9378 function
+unit 42, control Q7.8 Channel Volume, the MSB disappears with no error.
+SDCA v1.1 §§12.2.5 and 12.2.8.2.1 require that pair to be atomic on the
+wire. The fix caches the last page per slave, skips the FIFO write when
+it matches, and clears the cache on re-attach because those registers
+return to their defaults on re-enumeration.
 
-**Step 1.4**
-Record: Not a hidden bug fix. The subject and body describe a use-after-
-free by the device.
+**Step 1.4:** Record: This is an explicit protocol bug fix, not a
+cleanup. The "wasted bus transactions" sentence is secondary. The
+failure is a silent wrong register value.
 
-## Phase 2: Diff analysis
+## PHASE 2: DIFF ANALYSIS
 
-**Step 2.1**
-Record: `drivers/vdpa/mlx5/net/mlx5_vnet.c`, +8/−2. Function modified:
-`qp_destroy()`. Single-file surgical change.
+**Step 2.1:** Record: `drivers/soundwire/qcom.c` only. Lore patch:
++28/−10. Functions touched: `qcom_swrm_ctrl` (two `s16` cache arrays),
+`qcom_swrm_set_slave_dev_num()`, `qcom_swrm_xfer_msg()`,
+`qcom_swrm_probe()`. Single-file surgical change.
 
-**Step 2.2**
-Record: Before, a failed `mlx5_cmd_exec_in(..., destroy_qp, ...)` only
-printed a warning, then driver-owned QPs (`!vqp->fw`) still called
-`mlx5_db_free()` and `rq_buf_free()`. After, failure logs `"destroy %s
-qp 0x%x failed: %d"` and returns. The success path is unchanged.
-Firmware QPs never freed those buffers; only the warning text changes
-for them.
+**Step 2.2:** Record:
+- Struct: add `page1_cache[]` / `page2_cache[]`, indexed like the
+  existing `status[]` (`SDW_MAX_DEVICES + 1`), sentinel −1 = unknown.
+- Probe: after `devm_kzalloc()`, `memset` both arrays to `0xff` so each
+  `s16` is −1. `kzalloc` would leave 0, which is a valid page and would
+  skip the first program of page 0.
+- `qcom_swrm_xfer_msg()`: when `msg->page` is set, write `SCP_ADDRPAGE1`
+  only if `page1_cache[dev_num] != addr_page1`, then store the new
+  value; same for page 2. A failed FIFO write returns before the cache
+  update.
+- `qcom_swrm_set_slave_dev_num()`: on `SDW_SLAVE_ATTACHED`, set both
+  cache slots for that device number to −1.
 
-**Step 2.3**
-Record: Memory safety. A failed destroy leaves the QP alive in firmware,
-so freeing its DMA buffer and doorbell is a device use-after-free. The
-failure path now leaks those two allocations instead, which is the same
-tradeoff `cq_destroy()` has used since the driver was added.
+**Step 2.3:** Record: Logic/correctness fix on the bus command path. MBQ
+high and low bytes share page bits. `SDW_SDCA_MBQ_CTL(reg)` is `reg |
+BIT(13)`. Page 1 is bits 30:23 and page 2 is bits 22:15
+(`SDW_SCP_ADDRPAGE1_MASK` / `SDW_SCP_ADDRPAGE2_MASK`), so bit 13 does
+not change the page. Both `sdw_write_no_pm()` calls still set
+`msg->page`. Today each call pushes both page registers onto the command
+FIFO before the payload, so the second call's page writes sit between
+the MSB and the LSB. Skipping them when the page is unchanged leaves the
+pair as two data bytes back to back.
 
-**Step 2.4**
-Record: Obviously correct and minimal. No new API, lock, or success-path
-change. Regression risk is a bounded leak only when destroy fails. A
-successful destroy still frees the buffers.
+**Step 2.4:** Record: The fix matches the failure. Cache is updated only
+after a successful FIFO write, so a failed page-2 program is retried and
+a successful page-1 program is not repeated. `addr_page1`/`addr_page2`
+are `u8`; the `s16` sentinel −1 matches no page value. Scope is the
+paged branch only. Non-paged transfers never read the cache. Regression
+risk is low: a stale cache would mis-direct later paged accesses, and
+the only invalidation is re-attach. That matches the author's reset
+claim, and the attach path is the one this driver already uses to assign
+device numbers.
 
-## Phase 3: Git history
+## PHASE 3: GIT HISTORY
 
-**Step 3.1**
-Record: The free-on-failure sequence comes from `1a86b377aa21`
-("vdpa/mlx5: Add VDPA driver for supported mlx5 devices", 2020-08-05).
-`cq_destroy()`'s early return on destroy failure is from that same
-commit.
+**Step 3.1:** Record: `git blame` on `qcom_swrm_xfer_msg()` lines
+978–990 attributes the unconditional page writes to `999f80904763f`
+("soundwire: qcom: add SCP address paging support", Jorijn van der
+Graaf, committed 2026-07-14). The function itself dates to
+`02efb49aa805c` (2020). The bug appeared with paging support, which is
+in this tree (`git merge-base --is-ancestor` exit 0). `name-rev` places
+that commit in `next-20260715`, and it is contained in v7.3
+(2026-10-18).
 
-**Step 3.2**
-Record: The committed message has no `Fixes:` tag. v1 named
-`1a86b377aa21`, which is in this tree. No intermediate change to this
-`qp_destroy()` failure path shows up between that commit and v7.3.6.
+**Step 3.2:** Record: No Fixes: tag. The introducing commit is
+`999f80904763f`. Its message says pages are programmed on every paged
+message "rather than cached per device" and calls a cache a possible
+follow-up. It also says no mainline peripheral on a Qualcomm bus set
+`paging_support` yet, and names WCD9378 as the first user, verified on a
+Fairphone 6. That follow-up is this patch, and it is a correctness fix,
+not only a traffic cut.
 
-**Step 3.3**
-Record: Standalone patch. `b4` lists it as v1 then v2 of one patch, not
-patch 2 of a series. Nearby mainline commits (`acbf36deb53d`,
-`a26b96820b36`) do not change `qp_destroy()` and are not required for
-this hunk. `git diff v7.3.6 <fix>^ -- drivers/vdpa/mlx5/net/mlx5_vnet.c`
-does not touch `qp_destroy()`.
+**Step 3.3:** Record: Recent history of `drivers/soundwire/qcom.c` is
+unrelated (mclk property, dynamic `sruntime`, port-exhaustion fix, v3.1
+support). No "patch X/Y". Standalone.
 
-**Step 3.4**
-Record: Yuho Choi has no other commits on `drivers/vdpa/mlx5/` in this
-history. Michael Tsirkin (vhost/virtio maintainer) committed it
-upstream. Dragos Tatulea maintains `MELLANOX MLX5 VDPA DRIVER` and
-reviewed v1.
+**Step 3.4:** Record: Srinivas Kandagatla wrote `qcom_swrm_xfer_msg()`
+and is the Qualcomm SoundWire author. Nearby commits from him on this
+driver are controller fixes and version support. Vinod Koul applied this
+patch.
 
-**Step 3.5**
-Record: No prerequisite. It uses `mlx5_cmd_exec_in()`, `vqp->fw`,
-`mlx5_db_free()`, `rq_buf_free()`, and `mlx5_vdpa_warn()`, all already
-present. It can be applied alone.
+**Step 3.5:** Record: Depends only on the paging block from
+`999f80904763f`, which is already in this checkout. `msg->page`,
+`addr_page1`, and `addr_page2` exist. No other commit is required.
+Upstream commit `eb9ea1a0fa28` is not an ancestor of HEAD.
 
-## Phase 4: Mailing list
+## PHASE 4: MAILING LIST
 
-**Step 4.1**
-Record: v1
-https://patch.msgid.link/20260926215632.1343807-1-oss.patchbox@gmail.com
-(2026-09-26). RESEND discussion reviewed by Dragos Tatulea on
-2026-10-16: "Nothing against the change. But it does not deserve a fixes
-tag," plus a request to shorten the message and print QP type and the
-error. v2
-https://patch.msgid.link/20261102204734.443140-2-oss.patchbox@gmail.com
-(2026-11-02) is what was merged. No NAK. Author: compile-tested with
-`W=1`, not reproduced on hardware, found by static analysis.
+**Step 4.1:** Record: Lore thread https://lore.kernel.org/all/2026090211
+2838.1369446-1-srinivas.kandagatla@oss.qualcomm.com/ (linux-sound,
+2026-09-02). One revision. The author noted the same reprogram-every-
+time pattern in the Cadence and AMD masters and deferred a core-wide
+cache. Vinod Koul replied "Applied, thanks!" and recorded commit
+`eb9ea1a0fa28abe7a511cb67363a0cc835a02f04`. No NAK, no requested
+changes, no Cc: stable from reviewers.
 
-**Step 4.2**
-Record: Recipients were Dragos Tatulea, Michael Tsirkin, Jason Wang,
-Eugenio Pérez, Xuan Zhuo, `virtualization@lists.linux.dev`, and `linux-
-kernel@vger.kernel.org`. The subsystem maintainer reviewed it.
+**Step 4.2:** Record: To: Vinod Koul. Cc: Srini, Yung-Chuan Liao,
+Pierre-Louis Bossart, linux-arm-msm, linux-sound, linux-kernel, Faiz
+Nabi Kuchay. The SoundWire maintainer both received and applied it.
 
-**Step 4.3**
-Record: No syzbot, bugzilla, or user report. The author said it was not
-reproduced on hardware.
+**Step 4.3:** Record: No separate bugzilla or syzbot report. The
+reproduction is in the commit text: WCD9378 FU42 Q7.8 Channel Volume
+loses its MSB.
 
-**Step 4.4**
-Record: Not a multi-patch series. v2 is the applied revision.
+**Step 4.4:** Record: Single patch, not a series. The Cadence/AMD remark
+is explicitly out of scope.
 
-**Step 4.5**
-Record: The RESEND was sent to `stable@vger.kernel.org`. Dragos objected
-to the `Fixes:` tag, and the author dropped both `Fixes:` and `Cc:
-stable` in v2. No later stable-list rejection was found. Upstream
-`c099643a5d7c` is in v7.4 and is not an ancestor of v7.3.6 through
-v7.3.10.
+**Step 4.5:** Record: The thread has no stable discussion. No reason is
+given for keeping it out of stable.
 
-## Phase 5: Call chain
+## PHASE 5: CODE SEMANTIC ANALYSIS
 
-**Step 5.1**
-Record: Only `qp_destroy()` is modified.
+**Step 5.1:** Record: `qcom_swrm_xfer_msg`,
+`qcom_swrm_set_slave_dev_num`, `qcom_swrm_probe`.
 
-**Step 5.2**
-Record: Callers in this tree are `setup_vq()` (error path, lines 1553
-and 1555) and `teardown_vq()` (lines 1738–1739). `setup_virtqueues()`
-calls `teardown_vq()` while unwinding. `teardown_virtqueues()` calls
-`teardown_vq()` and is used from `teardown_vq_resources()` on device
-setup failure and virtio status changes (`mlx5_vdpa_set_status()`).
+**Step 5.2:** Record: `qcom_swrm_xfer_msg` is `sdw_master_ops.xfer_msg`.
+Callers reach it through `sdw_transfer()` / `sdw_transfer_unlocked()` in
+`drivers/soundwire/bus.c`. Normal slave I/O, including
+`sdw_write_no_pm()`, takes `bus->msg_lock` first.
+`qcom_swrm_set_slave_dev_num()` runs from `qcom_swrm_enumerate()`, which
+the IRQ handler calls on `NEW_SLAVE_ATTACHED` and
+`CHANGE_ENUM_SLAVE_STATUS`.
 
-**Step 5.3**
-Record: `qp_destroy()` calls `mlx5_cmd_exec_in()` for `DESTROY_QP`, then
-`mlx5_db_free()` and `rq_buf_free()` → `mlx5_frag_buf_free()`. Those
-buffers are the DMA receive queue and doorbell allocated in
-`qp_create()` / `rq_buf_alloc()`.
+**Step 5.3:** Record: The paged branch calls
+`qcom_swrm_cmd_fifo_wr_cmd()` (`u8` data, device number,
+`SDW_SCP_ADDRPAGE1` 0x48 / `SDW_SCP_ADDRPAGE2` 0x49). MBQ regmap
+(`regmap_sdw_mbq_write_impl`) issues two separate `sdw_write_no_pm()`
+calls, so each takes and drops `msg_lock`. The page commands of the
+second call are what break the pair. The cache removes those commands
+when the page is unchanged. It does not add a lock across the pair; the
+breakage fixed here is the controller's own inserted writes, which
+happen on every MBQ update, not only under concurrency.
 
-**Step 5.4**
-Record: Reachable from vDPA device setup, teardown, and guest driver-
-status changes on `CONFIG`-built `mlx5_vdpa`. `teardown_vq()` always
-continues into `qp_destroy()` after `destroy_virtqueue()`; a failed
-virtqueue destroy only warns and returns. Not a per-packet path.
-Privileged vDPA management (host orchestration), not an unprivileged
-syscall.
+**Step 5.4:** Record: Reachable from any slave register write whose
+address is paged. `sdw_fill_msg()` sets `msg->page` for addresses at or
+above `SDW_REG_OPTIONAL_PAGE` (0x10000) when `paging_support` is set.
+SDCA space extends to `SDW_SDCA_MAX_REGISTER` (0x47FFFFFF). Userspace
+volume and mixer controls on such a codec hit this on every MBQ write.
+In this tree, no Qualcomm codec driver sets `paging_support`
+(`wcd937x`/`wcd938x`/`wcd939x` use `devm_regmap_init_sdw` and do not).
+Paging-capable MBQ codecs that do exist (Realtek SDCA, es9356, and
+others) are not wired to `qcom,soundwire` in `arch/arm64/boot/dts/qcom`.
+The reported WCD9378 driver is not in this tree. The controller path is
+live; the in-tree board DTs do not exercise it. Downstream Qualcomm
+codec drivers on this controller do.
 
-**Step 5.5**
-Record: `cq_destroy()` already returns before `cq_frag_buf_free()` /
-`mlx5_db_free()` when `mlx5_core_destroy_cq()` fails. No other
-`qp_destroy()` copy exists in this driver.
+**Step 5.5:** Record: Cadence (`cdns_program_scp_addr`) and AMD
+(`amd_program_scp_addr`) also program the page on every paged message.
+This patch does not change them. Group device numbers 12–14 are not used
+as transfer targets anywhere in the tree. `sdw_fill_msg()` rejects
+paging for device 0 and 15. Slave numbers used here are
+1..`SDW_MAX_DEVICES` (11), which fits `page1_cache[SDW_MAX_DEVICES +
+1]`.
 
-Internal-error behavior, checked in this tree: `mlx5_cmd_exec()` →
-`mlx5_cmd_check()` turns `-ENXIO` into `mlx5_internal_err_ret_value()`,
-and `MLX5_CMD_OP_DESTROY_QP` returns success there. PCI-down / internal-
-error teardown still frees the buffers. The new early return runs only
-for a real command failure while the command interface is up.
+## PHASE 6: THIS TREE
 
-## Phase 6: This tree
+**Step 6.1:** Record: Tree is Linux 7.3.6 (`Makefile`
+VERSION/PATCHLEVEL/SUBLEVEL, `git describe` → `v7.3.6`, HEAD
+`1a0388846138e`, 2026-11-23). The buggy block is present at
+`drivers/soundwire/qcom.c` lines 978–990. Introduced 2026-07-14, inside
+the 7.3 series (v7.3 tagged 2026-10-18). `page1_cache` is absent.
 
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`. Makefile is
-`VERSION=7`, `PATCHLEVEL=3`, `SUBLEVEL=6`. At tag `v7.3.6`,
-`qp_destroy()` is the buggy version: warn, then free. The bug dates from
-2020 and is in this release. Upstream `c099643a5d7c` (committed
-2026-11-19, contained in `v7.4-rc6` and `v7.4`) is not an ancestor of
-`v7.3.6` or `v7.3.10`.
+**Step 6.2:** Record: Clean apply. The blob of
+`drivers/soundwire/qcom.c` at HEAD is
+`55678a30cd4a1eeea7439ee403d236f0f74eb109`, the patch's preimage. `git
+apply --check` on the lore mbox succeeded.
 
-**Step 6.2**
-Record: Clean apply. The v7.3.6 function matches the patch context,
-including `vqp->fw` and the same free calls.
+**Step 6.3:** Record: `git log --grep` on this file finds no earlier
+page-cache or MBQ-atomicity fix. Upstream `eb9ea1a0fa28` is not in HEAD.
 
-**Step 6.3**
-Record: No other fix for this failure path is in v7.3.6. `git log
---grep` was not used tree-wide. History of this file between v7.3.6 and
-the fix does not change `qp_destroy()`.
+## PHASE 7: SUBSYSTEM
 
-## Phase 7: Subsystem
+**Step 7.1:** Record: `drivers/soundwire/` — Qualcomm SoundWire master.
+Criticality IMPORTANT for Snapdragon audio (every recent qcom
+laptop/phone with this controller), PERIPHERAL relative to the whole
+kernel. The bug is confined to paged transactions.
 
-**Step 7.1**
-Record: mlx5 vDPA net driver (`drivers/vdpa/mlx5/`). Important for hosts
-using ConnectX vDPA, not core kernel code.
+**Step 7.2:** Record: The file is actively maintained through 2026 (v3.1
+support, paging, port allocation fixes). Paging itself is new in this
+series, which is why the MBQ interaction showed up now.
 
-**Step 7.2**
-Record: Active. Several mlx5 vDPA fixes landed between v7.3.6 and v7.4,
-including this one. The buggy function itself had been stable since
-2020.
+## PHASE 8: IMPACT AND RISK
 
-## Phase 8: Impact and risk
+**Step 8.1:** Record: Driver-specific. Qualcomm SoundWire masters, and
+only slaves that both advertise paging and issue MBQ (or any other back-
+to-back paged pair that must be atomic). Current in-tree qcom codecs do
+not set `paging_support`, so their traffic does not enter the changed
+branch.
 
-**Step 8.1**
-Record: Driver-specific. Users of the mlx5 vDPA net driver.
+**Step 8.2:** Record: Every MBQ write to a paged register. That is the
+normal path for an SDCA volume/gain control, not an error path. An
+unprivileged user who can change the mixer can hit it. It is not timing-
+dependent: the page writes are inserted on every second half of the
+pair.
 
-**Step 8.2**
-Record: Trigger is `DESTROY_QP` failing while the device is still
-accepting commands (firmware error, QP still referenced after a failed
-virtqueue destroy, bad QP state). Normal teardown and internal-error
-teardown do not take this path. Not shown to be hit in the field. Not an
-unprivileged userspace trigger.
+**Step 8.3:** Record: Silent wrong peripheral register value (high byte
+discarded). No oops, hang, or host-memory corruption. For a channel-
+volume control that is a mis-programmed gain. Severity HIGH for machines
+that actually do paged MBQ on this controller, and not user-visible on
+the in-tree qcom codecs that never page.
 
-**Step 8.3**
-Record: If it triggers, the device can read freed RQ and doorbell
-memory. That is memory corruption / device use-after-free. Severity
-HIGH. The replacement behavior is a leak of those two allocations for
-the lifetime of the leaked firmware QP.
+**Step 8.4:** Record: Benefit is high on the paging path this series
+just added: volume and other multi-byte SDCA controls keep both bytes.
+Benefit is nil for non-paging codecs, and their behavior stays the same
+because `msg->page` stays false. Risk is low: about 20 lines, no new
+API, no lock-order change, error returns unchanged, clean apply onto
+this exact file. A stale cache after a reset that did not go through
+`qcom_swrm_set_slave_dev_num()` would be worse than the original bug.
+The attach IRQ and the `clock_stop_not_supported` resume path both run
+`qcom_swrm_enumerate()` (resume waits on `ctrl->enumeration`, which that
+function completes). Clock-stop that keeps the slave context leaves the
+page registers intact, so the cache stays valid.
 
-**Step 8.4**
-Record: Benefit is high when the error happens (stops DMA into freed
-memory) and low in frequency. Risk is very low: about ten lines, success
-path unchanged, same pattern as `cq_destroy()`.
+## PHASE 9: SYNTHESIS
 
-## Phase 9: Synthesis
+**Step 9.1:** Record:
+- For: reproduced silent MSB loss; mechanism matches
+  `regmap_sdw_mbq_write_impl()` plus `qcom_swrm_xfer_msg()`; small;
+  maintainer-applied; paging support that introduced it is in 7.3.6;
+  patch applies with no fuzz; non-paging codecs do not execute the new
+  branch.
+- Against: no in-tree qcom codec sets `paging_support`, and WCD9378
+  itself is not in this tree, so a stock 7.3.6 userspace on in-tree DTs
+  does not hit it. No Fixes: or stable tag (not a reason to reject).
+  Cadence/AMD are left unchanged on purpose.
+- Unresolved: none that affect the verdict. The SDCA section citations
+  were not re-read from the MIPI PDF; the kernel MBQ sequence and the
+  qcom page writes were.
 
-**Step 9.1**
-For: deterministic device use-after-free; same pattern already used for
-CQs; tiny and obviously correct; bug present in this 7.3.6 tree since
-the driver was introduced; merged by the vhost maintainer; subsystem
-maintainer said "Nothing against the change"; applies cleanly; internal-
-error path still frees.
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. The control flow is local and
+   matches the stated wire sequence. The author hit it on WCD9378
+   volume. Vinod Koul applied it unchanged.
+2. Fixes a real bug that affects users? PASS. Paged MBQ writes on this
+   controller lose the high byte. The paging feature those writes need
+   was merged into this tree for that class of codec.
+3. Important? PASS. Silent corruption of codec control values (channel
+   volume), not a crash. Serious for any device that uses the path;
+   harmless when paging is off.
+4. Small and contained? PASS. One file, +28/−10.
+5. No new features or APIs? PASS. Same `xfer_msg` behavior, fewer FIFO
+   commands when the page is unchanged.
+6. Applies to this tree? PASS. `git apply --check` succeeded; preimage
+   blob matches.
 
-Against: static analysis only, never reproduced on hardware, no user
-reports; maintainer said it does not deserve a `Fixes:` tag; error path
-only; deliberate leak on failure.
+**Step 9.3:** Record: Not a device-ID, quirk, DT, build, or
+documentation exception. It qualifies as a contained correctness fix.
 
-Unresolved: the exact firmware syndrome when a virtqueue still
-references the QP was not checked against the PRM. The code order in
-`teardown_vq()` and the command return path were checked.
+**Step 9.4:** Backport it to this 7.3.6 tree. The broken page
+reprogramming is already shipped here, the repair does not depend on
+anything missing, and devices that never page keep the old command
+stream.
 
-**Step 9.2**
-1. Obviously correct and tested? PASS for correctness by inspection and
-   maintainer acceptance. Runtime testing was not reported; compile-
-   tested only.
-2. Fixes a real bug that affects users? PASS. The failure path frees
-   memory firmware still owns. It is not known to have been hit in
-   production.
-3. Important? PASS. Device use-after-free / memory corruption, severity
-   HIGH, on an error path.
-4. Small and contained? PASS. One function, +8/−2.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. v7.3.6 has the pre-fix code verbatim.
+## Verification
 
-**Step 9.3**
-Record: No device-ID, quirk, devicetree, build, or documentation
-exception. It is a straight bug fix.
-
-**Step 9.4**
-This should be backported to this 7.3.6 tree. A failed `DESTROY_QP`
-leaves the queue pair alive; freeing its DMA buffer is wrong, and
-`cq_destroy()` already refuses to do that. The success path and the
-internal-error path (where mlx5 pretends destroy succeeded) stay as they
-are. The leak is only on the failure path the patch is fixing.
-
-Verification:
-- [Phase 1] Parsed the committed message: Yuho Choi and Michael Tsirkin
-  sign-offs, Message-ID `20261102204734.443140-2`. No `Fixes:` or `Cc:
-  stable` on the merged text.
-- [Phase 1] v2 changelog and maintainer mail: Dragos asked to drop
-  `Fixes:`/`Cc: stable`, shorten the message, and print QP type plus
-  errno. Author: static analysis, not reproduced on hardware.
-- [Phase 2] Diff is `qp_destroy()` only: save `mlx5_cmd_exec_in()`'s
-  errno, return before `mlx5_db_free()` / `rq_buf_free()` on failure.
-- [Phase 3] `git blame` on the current function: free calls from
-  `1a86b377aa21` (2020-08-05); `cq_destroy()` early return from the same
-  commit.
-- [Phase 3] `git show v7.3.6:drivers/vdpa/mlx5/net/mlx5_vnet.c`: pre-fix
-  `qp_destroy()` matches the patch context.
-- [Phase 3] `git diff v7.3.6 c099643a5d7c^ --
-  drivers/vdpa/mlx5/net/mlx5_vnet.c` does not change `qp_destroy()`.
-  `a26b96820b36` does not touch it.
-- [Phase 4] `b4 dig -c c099643a5d7c`: v1 `20260926215632.1343807-1`, v2
-  `20261102204734.443140-2`. `b4 dig -w`: Dragos Tatulea, Michael
-  Tsirkin, Jason Wang, Eugenio Pérez, virtualization list.
-- [Phase 4] Dragos review (2026-10-16): "Nothing against the change. But
-  it does not deserve a fixes tag."
-- [Phase 5] Callers: `setup_vq()` error labels and `teardown_vq()`;
-  `teardown_vq()` calls `qp_destroy()` even when `destroy_virtqueue()`
-  failed.
-- [Phase 5] `mlx5_internal_err_ret_value()` returns `MLX5_CMD_STAT_OK`
-  for `MLX5_CMD_OP_DESTROY_QP`, and `mlx5_cmd_check()` returns 0 on
-  `-ENXIO` in that case.
-- [Phase 6] `make kernelversion` / Makefile: 7.3.6. `git describe HEAD`:
-  `v7.3.6-9106-gd1461b6bd0c5b`. `git merge-base --is-ancestor
-  c099643a5d7c v7.3.6` and the same for v7.3.7–v7.3.10: not present.
-  `git name-rev`: `v7.4-rc6~46^2~14`; ancestor of `v7.4`.
-- [Phase 7] MAINTAINERS: `MELLANOX MLX5 VDPA DRIVER`, Dragos Tatulea;
-  vhost maintainer Michael Tsirkin.
-- [Phase 8] Failure mode: firmware DMA into freed RQ/doorbell memory if
-  `DESTROY_QP` fails while the command channel is up. Severity HIGH. No
-  in-field repro found.
-- UNVERIFIED: exact firmware syndrome when a virtqueue object still
-  references the QP. Not required for the verdict; any non-success
-  `DESTROY_QP` leaves the success-path free incorrect.
+- [Phase 1] Parsed the supplied message and the lore original: subject,
+  SOB Kandagatla, Cc Kuchay, Link msgid
+  `20260902112838.1369446-1-srinivas.kandagatla@oss.qualcomm.com`, SOB
+  Vinod Koul. No Fixes/Reported-by/Cc stable.
+- [Phase 2] Diff is one file. Confirmed `SDW_SDCA_MBQ_CTL` is `reg |
+  BIT(13)` (`sdw_registers.h:352`), page masks are bits 30:23 and 22:15,
+  and `regmap_sdw_mbq_write_impl()` is two `sdw_write_no_pm()` calls
+  (`regmap-sdw-mbq.c:82-91`). Current `qcom_swrm_xfer_msg()` always
+  writes both page registers when `msg->page` is set (lines 978–990).
+- [Phase 3] `git blame -L 972,990 -- drivers/soundwire/qcom.c` →
+  `999f80904763f`. `git merge-base --is-ancestor 999f80904763f HEAD`
+  exit 0. `git merge-base --is-ancestor eb9ea1a0fa28 HEAD` exit 1. `git
+  show 999f80904763f` describes the uncached page program and names
+  WCD9378 as not yet in mainline.
+- [Phase 4] `curl` of the lore raw message and `t.mbox.gz`: single v1,
+  Vinod Koul "Applied" as `eb9ea1a0fa28`. No other replies.
+- [Phase 5] `xfer_msg` is the only qcom master op (`qcom.c:1148`).
+  `sdw_transfer()` holds `msg_lock` (`bus.c:298`). `paging_support`
+  grep: set by non-qcom codecs and by DisCo `mipi-sdw-paging-supported`;
+  not set in `wcd937x-sdw.c`, `wcd938x-sdw.c`, or `wcd939x-sdw.c`. No
+  `wcd9378` / `WCD9378` driver in the tree. `SDW_MAX_DEVICES` is 11.
+- [Phase 6] `git describe HEAD` → `v7.3.6`. Makefile `VERSION = 7`,
+  `PATCHLEVEL = 3`, `SUBLEVEL = 6`. `git rev-parse
+  HEAD:drivers/soundwire/qcom.c` → `55678a30cd4a1…`, matching the patch
+  index. `git apply --check` on the mbox printed `Checking patch
+  drivers/soundwire/qcom.c` and exited 0.
+- [Phase 7] Subsystem path `drivers/soundwire/qcom.c`; recent log
+  includes paging, v3.1, and port fixes.
+- [Phase 8] Failure mode taken from the commit and matched to the two-
+  write MBQ sequence. Attach invalidation is in the enumerate path used
+  by the slave-status IRQ (`qcom.c:745-754`) and by the reset resume
+  path that waits on `enumeration`.
+- UNVERIFIED: MIPI SDCA PDF text for §§12.2.5 and 12.2.8.2.1 was not
+  fetched. The kernel sequence that inserts page writes between the MBQ
+  bytes was verified in-tree.
 
 **YES**
 
- drivers/vdpa/mlx5/net/mlx5_vnet.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/soundwire/qcom.c | 38 ++++++++++++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet.c
-index 0fcb18b5f30ac..6830a80e85430 100644
---- a/drivers/vdpa/mlx5/net/mlx5_vnet.c
-+++ b/drivers/vdpa/mlx5/net/mlx5_vnet.c
-@@ -479,12 +479,18 @@ static int qp_create(struct mlx5_vdpa_net *ndev, struct mlx5_vdpa_virtqueue *mvq
- static void qp_destroy(struct mlx5_vdpa_net *ndev, struct mlx5_vdpa_qp *vqp)
- {
- 	u32 in[MLX5_ST_SZ_DW(destroy_qp_in)] = {};
-+	int err;
+diff --git a/drivers/soundwire/qcom.c b/drivers/soundwire/qcom.c
+index c5e48e8a84429..3ee64a7496364 100644
+--- a/drivers/soundwire/qcom.c
++++ b/drivers/soundwire/qcom.c
+@@ -221,6 +221,9 @@ struct qcom_swrm_ctrl {
+ 	u32 slave_status;
+ 	u32 wr_fifo_depth;
+ 	bool clock_stop_not_supported;
++	/* Per-Slave SCP_ADDRPAGE1/2 shadow; -1 = unknown. */
++	s16 page1_cache[SDW_MAX_DEVICES + 1];
++	s16 page2_cache[SDW_MAX_DEVICES + 1];
+ };
  
- 	MLX5_SET(destroy_qp_in, in, opcode, MLX5_CMD_OP_DESTROY_QP);
- 	MLX5_SET(destroy_qp_in, in, qpn, vqp->mqp.qpn);
- 	MLX5_SET(destroy_qp_in, in, uid, ndev->mvdev.res.uid);
--	if (mlx5_cmd_exec_in(ndev->mvdev.mdev, destroy_qp, in))
--		mlx5_vdpa_warn(&ndev->mvdev, "destroy qp 0x%x\n", vqp->mqp.qpn);
-+	err = mlx5_cmd_exec_in(ndev->mvdev.mdev, destroy_qp, in);
-+	if (err) {
-+		/* The QP still owns its buffers */
-+		mlx5_vdpa_warn(&ndev->mvdev, "destroy %s qp 0x%x failed: %d\n",
-+			       vqp->fw ? "fw" : "sw", vqp->mqp.qpn, err);
-+		return;
-+	}
- 	if (!vqp->fw) {
- 		mlx5_db_free(ndev->mvdev.mdev, &vqp->db);
- 		rq_buf_free(ndev, vqp);
+ struct qcom_swrm_data {
+@@ -630,6 +633,10 @@ static void qcom_swrm_set_slave_dev_num(struct sdw_bus *bus,
+ 		mutex_lock(&bus->bus_lock);
+ 		set_bit(devnum, bus->assigned);
+ 		mutex_unlock(&bus->bus_lock);
++
++		/* Re-attach resets SCP_ADDRPAGE1/2 to defaults; invalidate. */
++		ctrl->page1_cache[devnum] = -1;
++		ctrl->page2_cache[devnum] = -1;
+ 	}
+ }
+ 
+@@ -976,17 +983,25 @@ static enum sdw_command_response qcom_swrm_xfer_msg(struct sdw_bus *bus,
+ 	int ret, i, len;
+ 
+ 	if (msg->page) {
+-		ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page1,
+-						msg->dev_num,
+-						SDW_SCP_ADDRPAGE1);
+-		if (ret)
+-			return ret;
++		if (ctrl->page1_cache[msg->dev_num] != msg->addr_page1) {
++			ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page1,
++							msg->dev_num,
++							SDW_SCP_ADDRPAGE1);
++			if (ret)
++				return ret;
+ 
+-		ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page2,
+-						msg->dev_num,
+-						SDW_SCP_ADDRPAGE2);
+-		if (ret)
+-			return ret;
++			ctrl->page1_cache[msg->dev_num] = msg->addr_page1;
++		}
++
++		if (ctrl->page2_cache[msg->dev_num] != msg->addr_page2) {
++			ret = qcom_swrm_cmd_fifo_wr_cmd(ctrl, msg->addr_page2,
++							msg->dev_num,
++							SDW_SCP_ADDRPAGE2);
++			if (ret)
++				return ret;
++
++			ctrl->page2_cache[msg->dev_num] = msg->addr_page2;
++		}
+ 	}
+ 
+ 	if (msg->flags == SDW_MSG_FLAG_READ) {
+@@ -1561,6 +1576,9 @@ static int qcom_swrm_probe(struct platform_device *pdev)
+ 	if (!ctrl)
+ 		return -ENOMEM;
+ 
++	memset(ctrl->page1_cache, 0xff, sizeof(ctrl->page1_cache));
++	memset(ctrl->page2_cache, 0xff, sizeof(ctrl->page2_cache));
++
+ 	data = of_device_get_match_data(dev);
+ 	ctrl->max_reg = data->max_reg;
+ 	ctrl->reg_layout = data->reg_layout;
 -- 
 2.53.0
 
