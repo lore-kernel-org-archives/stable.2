@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874869;
-	b=COkWxfZfJ4pW1ruE5GA+81UZ/drziwvvyoaBIq9q7pTFYAPhzlTVD8DjJyfxrYw+1PKp
-	 D4wE0MgsAVxOYwrcE3810ntV8KLWVsNwohnJ+6sGLzpdBudlc0Z/BtriCSO/cD+726Xgm
-	 iYE4p3xEiYuiInQiRGMfnLfzTq89IL1a8G5qNsMkNC+FVurR3bZ49KGRZrkqYEdG+cz3F
-	 znKjNe8OLIE8lq0iHlSaeFVcVCp1FLSBLQujjaHr1sK2GE/ezAtNnKNnmHvcCICvPYg57
-	 EA+e/CLOS9C4+0O1go2fZVWV/lGjn5jzkO6r+OZMya1TNuCUQF063vKsJxNz0xaaFUQ==
+	t=1797874872;
+	b=mFcu/q5koV7REJ0mmHvvD//Pen1Kh39Pu+JCzeMAtWrlbEBSUxo56XGfgu+YQMKcrQiZ
+	 lOsVunxhtknsJ6tEJKReWjV775kSSyhsln3Ijfsrxshzq3Jly/JHXyL8n6ptkhj6SIdol
+	 Zx4Alb60yui6ApC7p5TVdyNqnX9hxNMHz580AjW5PI0sbFSgd/u6HAFYcbrgr3bfY/5RZ
+	 p9T83oideM+8qEQ58hwKzkfI6eGhnW+l2EwPxvVicY+weLuPMcA+8+3oSQjGAqNqNj1DM
+	 fWjFZYo6wkLKmac+B0+IMD3mFguskrR6jW5QjAAMVzy3wJ+uM/VDTO0o7uxfMFl0duQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874872;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=6va/4l4tU2o0IbcO2x6LL9ZJFeO6LWQFTUEwH2LwAfY=;
-	b=GM51xk3YQE01iaQcakWvoG2nxP/H5gpEUhe9mQ9HkDxlmupXhk5rBb8Mpg3pv5Vi81No
-	 k+phych3WQ5dXFkkq7PgMY4JtqmM9eZ0IoP2vVIqoSUopgT/bCx35WJoqIYrDf1QDV6OH
-	 Rt23iEs5rML/c56up5lL+hI21QHkhLOauyYQ/bdn2IqFMFvuRRaCfdD7QPDGNqurfiPxd
-	 zXRgXqBjWmcrWhgX7zqDnzTeGCiWVA+mEDFkrievQANY6Jm6IsAoYeTLzBrEpTHDTtGES
-	 K7C3IpWCQ35ZmbnrNZdTgnWCxi91G2dh7N+znzg2dQapLa/VthIC3N6W+sKDp68sphg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=C08HUZWnTxqYyirDp4d3W3sLehPVL9r5GmWBnjAns+U=;
+	b=wRhzz0bO0g+2h/IvfOJZBdHxLSK1Ykep704Mm80jpNwSlj/kZ/OKUsCuAl+RIkCid1hk
+	 SMMpeqpOymH+Qv0Gktx8znMD/wccp/bgYP+geXKk2t5WOb0ZggpBl933k2OAbI0mhoea8
+	 jPZKtM0bu4YxL+aqlZUpEi9D7TMyiVW6ipLC8x6hcOT6y9FjagxD8ZESHx+3jVBfBIsCi
+	 PubhDOnq3W6UEwOAsu0kG/Y6xBQVkpZVOyTwrZYCNM73SzHlQtyqAQHGRErwAFWPX3IDX
+	 VtCb8/kdYXAW/QYm7zUVnmgXtK/3K7zvHvov+m4OBttcuJHVTjUO5+gv8bWcgf8NG/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRNaayUT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdWhbhkh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19AB26084E87;
-	Mon, 21 Dec 2026 17:41:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C46266084EBE;
+	Mon, 21 Dec 2026 17:41:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRNaayUT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4CD21F000D9;
-	Mon, 21 Dec 2026 17:41:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TdWhbhkh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AF831F008B3;
+	Mon, 21 Dec 2026 17:41:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874869;
-	bh=6va/4l4tU2o0IbcO2x6LL9ZJFeO6LWQFTUEwH2LwAfY=;
+	s=k20260515; t=1797874872;
+	bh=C08HUZWnTxqYyirDp4d3W3sLehPVL9r5GmWBnjAns+U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JRNaayUTq5aTtXVzVdXwoX9rbKXtk/34XqcI8geH1/qYLSBn/PP87n00UbSKwXUXL
-	 DFmiKZgN7ieukWni0ME1s/UnMu8/XVyChXlX+MxWHiilPV3W/hBOLJ1yGYsXFQAitP
-	 XMxqp34mQ8m1y/QUg0J0b0BH7I2TTOp9cS7Kcb3YnkKx//j4ti2Q9jWuL5Bm9T6oi+
-	 9/XypBe4BF8rwniEItRxxVybXVZD+hlosBH3hBaQNTj1GxjVgv2lcTpEqIhBQKLx0T
-	 gNHgTBB42IXvqNoNtEJ3CnjaU1C0owLiz5ygzMVK/lAGsj/SyMDUv7ENru4Ri2XxjY
-	 W3kK22n1ESfHw==
+	b=TdWhbhkhG/U4bR2YM78YXsyqVyQk+Uc7ZQ8mah6ExdIbLL4H6Ath5GI5nTzb8LzPY
+	 kZXZXD2nZsoxAigt3+iUvgwvW6xBD0GkfeZm3oeHofn1SdFZF7YDDxImm9urU+S5e4
+	 ZwxfuWxp+2BYXinj29ZJPBR/ie18uCA9QyO+JwtJcZEqAc66VLWMLvSUY3wryKSfil
+	 DgfL6V48/SkVgDy22iqh8vxMkwLXtektQYkUsDNh2BCQlHIAiHclJRXGyzaqHQBFsn
+	 nmtPf6VuLrYuEQcoYT5Bba45bnS3jBZ7j1veh1gQbIbD1hRLX74Ct4v8R7yrycCWno
+	 1um5I7/9o77ww==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Beno=C3=AEt=20Monin?= <benoit.monin@bootlin.com>,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	Brian Masney <bmasney@redhat.com>,
+Cc: Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
-	linux-clk@vger.kernel.org,
+	chuck.lever@oracle.com,
+	trond.myklebust@hammerspace.com,
+	anna@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-nfs@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] clk: eyeq: Use devm_platform_ioremap_resource()
-Date: Mon, 21 Dec 2026 12:03:43 -0500
-Message-ID: <20261221171316.1184659-908-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] SUNRPC: bound the local rpcbind client timeout to 1s
+Date: Mon, 21 Dec 2026 12:03:45 -0500
+Message-ID: <20261221171316.1184659-910-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,374 +71,421 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Benoît Monin <benoit.monin@bootlin.com>
+From: Jeff Layton <jlayton@kernel.org>
 
-[ Upstream commit 904e5ef5ac48495ed439ca37dde7f0ce1e9c4af7 ]
+[ Upstream commit 17ceb2fecc7c0910b36548413ff14da5dc8cc72e ]
 
-Convert eqc_probe() from the open-coded platform_get_resource() +
-ioremap() sequence to devm_platform_ioremap_resource(). Besides less
-code, this requests the memory region so the OLB registers are properly
-reserved in the iomem_resource tree.
+The kernel's local rpcbind client uses the transport defaults: a 10s major
+timeout for AF_LOCAL, and 60s for the loopback TCP fallback.
+xprt_calc_majortimeo() returns to_initval when to_increment is 0.
 
-Move devm_platform_ioremap_resource() before checking for device match
-data, so OLBs bound without match data also get their memory region
-mapped and reserved.
+Those calls are synchronous, and they run under nfsd_mutex. One operation
+makes several of them. rpcb_create_local() tries up to three client
+creations, and svc_register() sends one call for each program and version.
+A local rpcbind that accepts the connection but never replies stalls every
+one of these calls. The accumulated hold is long enough to trip the
+hung-task watchdog on other NFSD netlink operations. The holder itself
+waits killably and escapes the watchdog:
 
-Unregister the clocks before devres unmaps the region if the clock
-provider registration fails.
+  INFO: task hung in nfsd_nl_cache_flush_doit
 
-Suggested-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
-Signed-off-by: Brian Masney <bmasney@redhat.com>
+The local rpcbind is on loopback or on an AF_LOCAL socket, and it answers
+in microseconds. Bound its client to one attempt of 1s.
+
+This shortens the stall. It does not remove the stall, and it is not free.
+Registration stays synchronous and stays fatal. An rpcb_create_local()
+failure aborts nfsd_create_serv() through svc_bind(), and an
+svc_register() failure makes svc_setup_socket() fail. An rpcbind that is
+merely slow to be scheduled can therefore now fail server startup, where
+it succeeded before. The real fix is to make the registration
+asynchronous.
+
+Assisted-by: LLM
+Link: https://syzkaller.appspot.com/bug?extid=c7eae0eb80858a2dba0f
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+Link: https://patch.msgid.link/20260901-nfsd-nl-hang-v5-4-a540d86668b0@kernel.org
+Signed-off-by: Chuck Lever <cel@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport this commit to the checked-out v7.3.6 tree.** If EyeQ clock-
-provider registration fails, `eqc_probe()` leaves successfully
-registered clocks in the common clock framework and leaks their lookup
-table. On a later probe, the framework rejects the surviving clock names
-with `-EEXIST`. The driver can then publish a table with error entries
-for clocks that consumers need. The candidate fixes that recovery path
-and reserves the OLB register range. It applies unchanged, builds for
-EyeQ6, and passed six isolated probe tests. [Local
-probe](/home/sasha/linux-cve/drivers/clk/clk-eyeq.c:509) · [Duplicate-
-name check](/home/sasha/linux-cve/drivers/clk/clk.c:4009)
+**Backport `17ceb2fecc7c` to the checked-out Linux v7.3.6 tree.** This
+tree already skips later listener registrations after rpcbind fails to
+answer. It still waits for the first registration and performs
+synchronous calls to clear stale registrations while holding the global
+`nfsd_mutex`. Those calls can each wait 10 seconds on AF_LOCAL or 60
+seconds on loopback TCP. The author measured the proposed one-second
+timeout on both transports, and the patch applies and compiles here. The
+principal regression risk is that a slow local rpcbind can miss the
+shorter deadline, leaving a listener unregistered or causing a startup
+path to fail. [Author’s
+measurements](https://lore.kernel.org/r/20260810-nfsd-nl-
+hang-v1-0-2519fdd5bc1a@kernel.org) · [Local service
+setup](/home/sasha/linux-cve/net/sunrpc/svc.c:301) · [Local listener
+fallback](/home/sasha/linux-cve/fs/nfsd/nfsctl.c:2213)
 
-## Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `clk: eyeq`. Action verb `Use`. The stated intent is
-to map and reserve the EyeQ Other Logic Block (OLB) registers with
-`devm_platform_ioremap_resource()`. |
-| 1.2 | All trailers are `Suggested-by: Vladimir Kondratiev
-<vladimir.kondratiev@mobileye.com>`, `Signed-off-by: Benoît Monin
-<benoit.monin@bootlin.com>`, and `Signed-off-by: Brian Masney
-<bmasney@redhat.com>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers in the commit. |
-| 1.3 | The author identifies an unreserved MMIO range, moves its
-acquisition ahead of the match-data check, and explains why clocks must
-be unregistered before devres releases the mapping on failed probe. The
-message gives no affected version, crash trace, reproducer, or field
-incident. |
-| 1.4 | The helper-conversion subject understates a real fix. The old
-probe returns the provider error directly, despite already having
-allocated `cells` and registered clocks through unmanaged APIs. |
-
-## Phase 2 — Diff
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 | One function, `eqc_probe()`, in `drivers/clk/clk-eyeq.c`. The
-diff has two hunks, 19 insertions, and 11 deletions. |
-| 2.2 | **First hunk.** Previously, a match without data returned
-immediately. Other matches obtained resource zero and called bare
-`ioremap()`. The new probe first requests and maps resource zero,
-propagates the helper’s error, and keeps the reservation on a successful
-no-data return. **Second hunk.** Previously, the probe returned the
-result of `of_clk_add_hw_provider()` directly. On failure it now
-unregisters valid late clocks by their declared index, frees `cells`,
-and returns the original error. |
-| 2.3 | Two resource-management defects are addressed. The old driver
-never marked its register range busy, and failed provider registration
-left the clock objects and lookup table behind. The managed helper
-claims the range in `iomem_resource`. Explicit rollback releases the
-unmanaged clock objects before probe teardown. [Resource
-helper](/home/sasha/linux-cve/lib/devres.c:124) |
-| 2.4 | The rollback uses existing type-specific unregister callbacks,
-skips error slots, and walks only late clocks. Early clocks belong to a
-separate provider. The main normal-path behavior change is deliberate: a
-conflicting reservation now fails probe with `-EBUSY`. |
+| 1.1 | **SUNRPC**, verb **bound**. Set a one-second reply timeout for
+the kernel’s local rpcbind client. |
+| 1.2 | All trailers, in order: `Assisted-by: LLM`, `Link:` to the
+syzbot report, `Signed-off-by: Jeff Layton <jlayton@kernel.org>`,
+`Link:` to the v5 submission, `Signed-off-by: Chuck Lever
+<cel@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or `Cc` trailers. The syzbot attribution
+comes from the linked report. [Bug
+report](https://syzkaller.appspot.com/bug?extid=c7eae0eb80858a2dba0f) ·
+[Original submission](https://patch.msgid.link/20260901-nfsd-nl-
+hang-v5-4-a540d86668b0@kernel.org) |
+| 1.3 | The body describes sequential RPC waits under `nfsd_mutex`.
+Another task waiting for that mutex is reported hung in
+`nfsd_nl_cache_flush_doit()`. The author identifies both the remaining
+synchronous wait and the risk to startup. The body gives no affected
+kernel version. |
+| 1.4 | This is an explicit mitigation for a reported stall. It changes
+how long an unanswered RPC occupies an NFSD administrative operation. |
 
-## Phase 3 — Git history
+### Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame traces the bare mapping to `25d904946a0ba` (`clk: eyeq:
-add driver`). That commit also returned provider-registration errors
-without rollback. It entered mainline with v6.13 and is an ancestor of
-local `HEAD`. `d75fbc82ee9c0` later consolidated the provider call into
-the form seen here. |
-| 3.2 | No `Fixes` trailer to follow. I inspected the introducing commit
-identified by blame and verified its ancestry directly. |
-| 3.3 | Relevant history includes `a922374afc369` introducing `struct
-eqc_clock`, `5e80c4b4f4ae7` converting clock declarations, and
-`0fe7490b034c8` removing the older representations. All three are in
-this checkout. The candidate is patch 1 of 2. |
-| 3.4 | Benoît Monin is a listed Mobileye MIPS SoC maintainer. His local
-clock history includes the generic EyeQ clock representation, EyeQ6Lplus
-support, and EyeQ7H support. Vladimir Kondratiev is also listed for this
-driver. [Maintainers](/home/sasha/linux-cve/MAINTAINERS:18344) |
-| 3.5 | The platform helper, clock indices, and unregister callbacks all
-exist locally. Patch 2 adds a compatible to extend reservation coverage
-to one more OLB. Patch 1 works independently for the existing platform
-matches. |
+| 2.1 | One file, `net/sunrpc/rpcb_clnt.c`, **12 additions, zero
+deletions**. The patch adds one private constant and changes two
+existing functions, `rpcb_create_af_local()` and
+`rpcb_create_local_net()`. |
+| 2.2 | The first hunk defines `rpcb_local_timeout` with initial and
+maximum values of `HZ` and zero retries. The second passes it to the
+AF_LOCAL constructor. The third passes it to the loopback TCP
+constructor. Both previously omitted `.timeout`. |
+| 2.3 | The mechanism is excessive synchronous waiting under a shared
+mutex. The RPC layer uses the transport default when the caller omits a
+timeout and copies an explicit timeout into the client otherwise. With
+the existing zero increment, the initial major deadline is 10 or 60
+seconds despite the defaults’ retry count of two. The candidate changes
+that deadline to one second per unanswered RPC. [Client timeout
+selection](/home/sasha/linux-cve/net/sunrpc/clnt.c:414) · [Major timeout
+calculation](/home/sasha/linux-cve/net/sunrpc/xprt.c:654) |
+| 2.4 | The implementation is surgical and uses an existing interface.
+The policy change is consequential: a mandatory registration whose reply
+arrives after one second could previously succeed. The full operation
+can still take longer than one second because it can issue multiple
+calls. [Socket error path](/home/sasha/linux-
+cve/net/sunrpc/svcsock.c:1543) |
 
-## Phase 4 — Mailing-list investigation
-
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the exact patch ID. It found v1 on September
-11, v2 on September 14, and v3 on September 16, 2026. Théo Lebrun
-reviewed v1 and suggested a comment correction. Brian Masney requested
-the series split. On v2, Sashiko flagged the lifetime of registered
-clocks after managed unmapping, and Masney suggested managed cleanup. V3
-added explicit rollback. It was the latest revision found. No
-outstanding objection or stable nomination appeared in those threads.
-[V1 review](https://lore.kernel.org/linux-
-clk/DLCH5YITTX2H.2ZSGAKJ5WFCR6@bootlin.com/) · [V2
-review](https://lore.kernel.org/linux-clk/aqgnbA_yMRXczyao@redhat.com/)
-· [V3 cover letter](https://lore.kernel.org/linux-clk/20260916-clk-eyeq-
-res-v3-0-93a3b831a5d0@bootlin.com/) |
-| 4.2 | `b4 dig -w` confirmed that the Mobileye maintainers and common-
-clock maintainers Stephen Boyd, Brian Masney, and Jerome Brunet received
-the patch, along with `linux-mips`, `linux-clk`, and `linux-kernel`.
-Lebrun’s review applied to v1. Masney participated in the later review.
-[Submission](https://lore.kernel.org/linux-clk/20260916-clk-eyeq-
-res-v3-1-93a3b831a5d0@bootlin.com/) |
-| 4.3 | The commit has no linked bug report. The archive search found
-the review discussion. Sashiko’s finding concerned the proposed v2
-conversion. No field failure, sanitizer report, or affected-user count
-was verified. |
-| 4.4 | Patch 2, `2b3e81a40ecf8`, adds `mobileye,eyeq6h-central-olb` to
-the platform match table. That block has early clocks and no auxiliary
-devices. The candidate alone fixes the existing matches, but does not
-reserve that particular block. [Patch 2](https://lore.kernel.org/linux-
-clk/20260916-clk-eyeq-res-v3-2-93a3b831a5d0@bootlin.com/) |
-| 4.5 | The stable archive returned “No results found” for the exact
-subject and for `eyeq AND OLB AND ioremap`. A broader EyeQ search
-returned unrelated threads. I found no stable-specific technical
-objection or nomination. |
-
-## Phase 5 — Code semantics
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 | `eqc_probe()` is the only changed function. |
-| 5.2 | Its sole driver reference is `eqc_driver.probe`. The platform
-bus invokes it during device binding. The driver is built in and
-suppresses the ordinary sysfs bind/unbind attributes. [Driver
-registration](/home/sasha/linux-cve/drivers/clk/clk-eyeq.c:1203) |
-| 5.3 | The probe passes the mapped base to optional auxiliary devices,
-allocates the one-cell table, calls each late clock’s registration
-callback, then adds the OF provider. Divider clocks retain a register
-pointer derived from `base`. The provider can return `-ENOMEM` when its
-own allocation fails, after those clocks have registered. [Divider
-registration](/home/sasha/linux-cve/drivers/clk/clk-eyeq.c:387) ·
-[Provider allocation](/home/sasha/linux-cve/drivers/clk/clk.c:5147) |
-| 5.4 | The verified path is DT platform-device population → platform
-probe → `eqc_probe()` → clock registration → provider registration. On
-retry, duplicate names fail registration, their new table slots retain
-`ERR_PTR(-EINVAL)`, and the one-cell lookup returns the stored slot.
-EyeQ6H eMMC is a concrete consumer of the south OLB divider. Its host
-driver returns a probe error if it cannot obtain its clock. No direct
-unprivileged trigger was established. [One-cell
-lookup](/home/sasha/linux-cve/drivers/clk/clk.c:5083) · [EyeQ6H
-DT](/home/sasha/linux-cve/arch/mips/boot/dts/mobileye/eyeq6h.dtsi:114) ·
-[Host probe](/home/sasha/linux-cve/drivers/mmc/host/sdhci-cadence.c:557)
-|
-| 5.5 | `eqc_early_init()` already uses the same indexed unregister-and-
-free pattern on failure. The reset, pinctrl, and PHY auxiliary drivers
-obtain the parent-supplied base through platform data. The generic
-syscon path inspected uses `of_iomap()` without requesting the region.
-[Early cleanup](/home/sasha/linux-cve/drivers/clk/clk-eyeq.c:1304) ·
-[Syscon mapping](/home/sasha/linux-cve/drivers/mfd/syscon.c:58) |
+| 3.1 | Blame and release-tag ancestry show that `2a76b3bfa229`
+introduced TCP local upcalls in v2.6.33, `7402ab19cdd5` added AF_LOCAL
+upcalls in v3.0, and `626590ea4c93` added the abstract-socket attempt in
+v6.5. The listener-set interface arrived with `16a471177496` in v6.10.
+The specific cache-flush waiter arrived with `70b7e3526c53` in v7.2. The
+reported symptom combines code introduced at different times. |
+| 3.2 | No `Fixes` target to follow. The introducing commits for the
+local transports and the two netlink operations were checked
+independently. |
+| 3.3 | Relevant local history includes `9abeb05bce3f` preserving the
+first registration error, `71e4208acad0` identifying unanswered calls,
+and `76ca00a4eca5` skipping later listener registrations after such a
+failure. The candidate was patch 4 of 15 upstream. |
+| 3.4 | `MAINTAINERS` lists both author Jeff Layton and committer Chuck
+Lever as NFSD, SUNRPC, and lockd server maintainers. Layton also
+authored the related registration-error and listener changes.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:14178) |
+| 3.5 | No prerequisite is missing. The timeout field, client-copy
+logic, v4 clone inheritance, and both constructors exist locally. The
+other series patches change how many operations are attempted. This
+patch independently changes the cost of each unanswered operation. |
 
-## Phase 6 — Local applicability
+### Phase 4 — Mailing list and bug report
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138e`. The
-local driver contains both the bare mapping and the direct provider
-return. Its complete file blob, `cf37feccc734f`, matches the candidate’s
-preimage. |
-| 6.2 | `git apply --check` passed unchanged. The patched object also
-compiled with the local `eyeq6_defconfig`, producing a MIPS64r6 object
-with `CONFIG_COMMON_CLK_EYEQ=y`. |
-| 6.3 | The local file history and code show no equivalent fix. Every
-non-sentinel entry in the current platform match table has match data,
-so the new no-data branch does not extend normal DT coverage until a
-corresponding match is added. |
+| 4.1 | `b4 dig` matched the commit by patch ID to v5 04/15. I retrieved
+v1 through v5 and compared the timeout fields and both assignments. They
+are identical across the five revisions. In v2 review, Lever said the
+timeout patch, then numbered 5, needed no change. His request to drop v2
+patch 4 concerned registration rollback. V5 was the latest matching
+revision found. [V2 review](https://lore.kernel.org/r/a33c928b-d579-
+47c5-8a54-714277398f05@app.fastmail.com) · [V5
+submission](https://patch.msgid.link/20260901-nfsd-nl-
+hang-v5-4-a540d86668b0@kernel.org) |
+| 4.2 | `b4 dig -w` confirmed recipients including Lever, NeilBrown,
+Olga Kornievskaia, Trond Myklebust, Anna Schumaker, and the linux-nfs,
+netdev, linux-kernel, and linux-kselftest lists. NeilBrown specifically
+favored making the local ping fail sooner in the original bug
+discussion. Lever acknowledged upstream application of the series.
+[NeilBrown’s reply](https://lore.kernel.org/r/178467050196.3371781.37581
+58560019971518@noble.neil.brown.name) |
+| 4.3 | The July 16 syzbot report recorded a task blocked for **more
+than 143 seconds** at commit `44696aa3a489`. The dashboard shows the
+cache-flush waiter and a listener-set task holding `nfsd_mutex`. The
+original report had no reproducer, and the displayed dashboard rows had
+empty C and syz reproducer fields. The trace identifies the mutex holder
+but does not establish which RPC, if any, was outstanding in that
+sample. The number of affected production users is unknown. [Syzbot
+report and lock
+trace](https://syzkaller.appspot.com/bug?extid=c7eae0eb80858a2dba0f) |
+| 4.4 | Layton reported measuring **10 to 1 seconds on AF_LOCAL and 60
+to 1 seconds on TCP** per unanswered call. The series also addressed
+repeated registrations and unregistrations and added listener selftests.
+His later report that a reproducer appeared fixed concerned the combined
+series. [Timing measurements](https://lore.kernel.org/r/20260810-nfsd-
+nl-hang-v1-0-2519fdd5bc1a@kernel.org) · [V3 cover
+letter](https://lore.kernel.org/r/20260828-nfsd-nl-
+hang-v3-0-55026685c75d@kernel.org) · [V5 series
+contents](https://lkml.iu.edu/2609.0/01587.html) |
+| 4.5 | The stable archive contains discussion of the same bug ID in
+connection with listener validation and skipping subsequent
+registrations. I found no timeout-specific stable nomination, objection,
+or reason for exclusion in the searches performed. [Related v7.3 stable-
+list posting](https://lore.kernel.org/stable/20261113153753.916913288@li
+nuxfoundation.org/) |
 
-## Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** by reach. This is a Mobileye-specific clock
-provider. Its clocks nevertheless serve important on-platform consumers,
-including storage. [Driver configuration](/home/sasha/linux-
-cve/drivers/clk/Kconfig:237) |
-| 7.2 | The latest 20 local `drivers/clk/` commits show active
-maintenance across drivers. EyeQ’s own recent history includes clock-
-description changes and SoC additions. The faulty cleanup predates those
-changes. |
-
-## Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users run a matching Mobileye EyeQ platform with
-`CONFIG_COMMON_CLK_EYEQ`. The late-clock rollback matters on OLBs that
-register clocks during platform probe. |
-| 8.2 | The missing reservation occurs on ordinary successful probes.
-The leak requires provider registration to fail after clock
-registration. Its frequency in deployed systems is unknown. Neither
-condition requires a timing race. |
-| 8.3 | **MEDIUM** for the verified failure mode. A failed probe leaks
-the lookup table, and stale clock names can prevent a retry from
-restoring a required device clock. A field outage, panic, corruption, or
-security impact was not verified. |
-| 8.4 | **Moderate benefit, low backport risk.** The patch restores a
-viable retry and establishes MMIO ownership. The main compatibility risk
-is a pre-existing overlapping claimant that now gets detected. One
-limitation remains: rollback covers failed provider registration. The
-built-in driver has no `.remove` callback for clocks after a successful
-bind. Dynamic OF device removal exists in the core, but I found no
-evidence of it occurring on the affected hardware. [Driver
-definition](/home/sasha/linux-cve/drivers/clk/clk-eyeq.c:1203) · [OF
-removal path](/home/sasha/linux-cve/drivers/of/platform.c:761) |
-
-## Phase 9 — Stable decision
+### Phase 5 — Code semantics and reachability
 
 | Step | Record: |
 |---|---|
-| 9.1 | **For:** a verified resource leak and retry failure, concrete
-clock consumers, a reviewed fix confined to one function, an exact
-preimage, a successful target build, and passing probe tests.
-**Against:** new `-EBUSY` behavior for overlapping claims and narrow
-platform reach. **Unresolved:** field frequency, hardware runtime
-behavior, and successful-bind teardown on dynamically removed hardware.
-|
-| 9.2 | **1. Correct and tested — PASS.** Source inspection, EyeQ6
-object build, and six isolated control-flow tests. **2. Real bug —
-PASS.** Failed registration leaves allocated state and registered clock
-names behind. **3. Important issue — PASS.** A transient provider
-failure can impair device initialization even after retry. **4. Small
-and contained — PASS.** One function, +19/−11. **5. No new feature or
-API — PASS.** Uses existing resource and clock interfaces. **6. Applies
-locally — PASS.** Exact preimage and clean apply check. |
-| 9.3 | No exception category is needed. This qualifies as a driver
-resource-management and error-recovery fix. |
-| 9.4 | Recommend the candidate unchanged for this checkout. The
-decisive benefit is that a transient probe failure no longer leaves
-registrations that defeat recovery. |
+| 5.1 | The modified functions are `rpcb_create_af_local()` and
+`rpcb_create_local_net()`. The nearby `rpcb_set_local()` appears as diff
+context only. |
+| 5.2 | The abstract-socket and pathname helpers both call
+`rpcb_create_af_local()`. `rpcb_create_local()` tries those helpers in
+sequence and calls `rpcb_create_local_net()` if both fail. It first
+checks for a cached per-network-namespace client. [Local client
+selection](/home/sasha/linux-cve/net/sunrpc/rpcb_clnt.c:345) |
+| 5.3 | Both constructors call `rpc_create()`, try
+`rpc_bind_new_program()` for rpcbind v4, and publish the client through
+`rpcb_set_local()`. The AF_LOCAL base client pings at creation. TCP sets
+`NOPING` for the base client, but its v4 clone pings and inherits the
+timeout. A failed v4 probe can leave the v2 client usable. [TCP
+constructor](/home/sasha/linux-cve/net/sunrpc/rpcb_clnt.c:298) · [Clone
+and ping](/home/sasha/linux-cve/net/sunrpc/clnt.c:1082) |
+| 5.4 | The administrative path is `nfsd_nl_listener_set_doit()` →
+`nfsd_create_serv()` → `svc_bind()` → `svc_rpcb_setup()` →
+`rpcb_create_local()`. Setup also clears stale registrations. Socket
+listener creation reaches `svc_register()` and then
+`rpcb_register_call()`, which calls `rpc_call_sync()`. Cache flush takes
+the same mutex. Synchronous RPC waits can sleep killably, a state the
+hung-task detector skips. [Listener path](/home/sasha/linux-
+cve/fs/nfsd/nfsctl.c:2111) · [Synchronous call](/home/sasha/linux-
+cve/net/sunrpc/rpcb_clnt.c:403) · [Watchdog state
+check](/home/sasha/linux-cve/kernel/hung_task.c:106) |
+| 5.5 | Remote rpcbind lookup has a separate constructor that already
+passes the requesting client’s timeout. The one-second setting is
+confined to the two local constructors. Lockd also uses the shared local
+service-binding path. [Remote lookup](/home/sasha/linux-
+cve/net/sunrpc/rpcb_clnt.c:749) · [Lockd setup](/home/sasha/linux-
+cve/fs/lockd/svc.c:222) |
 
-## Verification
+### Phase 6 — Applicability to this checkout
 
-- **Phase 1.** Identified the checkout with `git describe HEAD`, `git
-  rev-parse`, and the Makefile. Located `904e5ef5ac484` with a driver-
-  path-limited subject search and read its full message and trailers
-  with `git show`. The project-specific memory directory had no
-  `memory/` index.
-- **Phase 2.** Used `git show --numstat --patch`, read the parent and
-  patched function, and followed the resource helper to
-  `devm_request_mem_region()` and managed unmapping. Verified both blob
-  IDs individually after a combined `rev-parse --verify` invocation
-  rejected two arguments.
-- **Phase 3.** Ran line-limited blame on the candidate parent and local
-  `HEAD`, inspected the introducing and related commits, and checked
-  ancestry with `git merge-base --is-ancestor`. The introducing commit
-  is absent from v6.12 and present in v6.13-rc1 and v6.13. File-limited
-  and author-limited logs and `MAINTAINERS` established the prerequisite
-  and maintainer history. Temporary sandbox inode exhaustion interrupted
-  some first attempts. The checks succeeded on retry.
-- **Phase 4.** Ran `b4 dig -c 904e5ef5ac484`, `-a`, and `-w`. The web
-  reader could not open lore directly, and some raw-message URLs
-  returned HTTP 403. Retrieved and read the v1, v2, and v3 thread
-  mboxes, inspected reviewer replies, and checked the stable archive’s
-  search-result bodies.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  source reads to trace device population, platform probing, auxiliary-
-  device ownership, clock registration, duplicate detection, provider
-  lookup, driver-core cleanup, and the eMMC consumer. Compared the late
-  rollback with the existing early-clock rollback.
-- **Phase 6.** Compared `HEAD` and parent blobs, checked for local
-  driver changes, searched its history for equivalent fixes, and ran
-  `git apply --check`. Built the candidate driver in a temporary build
-  directory using Clang and `eyeq6_defconfig`. The tracked driver was
-  unchanged afterward.
-- **Phase 7.** Checked Kconfig, Kbuild, the driver match table, both
-  maintainer entries, and the 20 most recent path-limited clock-
-  subsystem commits.
-- **Phase 8.** Ran the candidate’s actual `eqc_probe()` body with mocked
-  kernel services. All six cases passed: busy region, absent match data,
-  zero late clocks, lookup-table allocation failure, partial clock
-  registration followed by provider failure, and successful retry. The
-  rollback test used nonsequential indices and checked which clocks were
-  unregistered. **Unverified:** EyeQ hardware execution, field failure
-  rates, and actual dynamic removal.
-- **Phase 9.** Compared the verified scope, behavior, and test results
-  with the checked-out stable rules. The decision rests on the local
-  resource leak and loss of clock availability on retry. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`;
+the Makefile agrees. Both constructors still omit `.timeout`, and the
+10- and 60-second transport defaults are present. [AF_LOCAL
+default](/home/sasha/linux-cve/net/sunrpc/xprtsock.c:3272) · [TCP
+default](/home/sasha/linux-cve/net/sunrpc/xprtsock.c:3417) |
+| 6.2 | **Clean application.** `git apply --check` passed with the exact
+upstream diff. I applied it to a temporary copy of the local source and
+compiled `rpcb_clnt.o` successfully using the checkout’s prepared x86-64
+headers and configuration. No source adjustment was necessary. |
+| 6.3 | The local listener loop retries a failed listener anonymously
+after a detected no-answer error and skips registration for remaining
+entries in that request. However, `svc_register()` can still advance to
+another program, and `svc_unregister()` still walks every non-hidden
+program/version without stopping on silence. The latter runs during both
+setup and cleanup. The existing mitigation therefore leaves substantial
+waits that this patch shortens. [Listener retry](/home/sasha/linux-
+cve/fs/nfsd/nfsctl.c:2217) · [Registration loop](/home/sasha/linux-
+cve/net/sunrpc/svc.c:1238) · [Unregistration loop](/home/sasha/linux-
+cve/net/sunrpc/svc.c:1301) |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT.** This is the SUNRPC local service-registration
+path used by NFSD and lockd. The observed impact is on NFS server
+administration. |
+| 7.2 | The last 20 path-limited SUNRPC commits show active maintenance,
+including November changes to rpcbind error reporting, sockets, TLS, and
+RPC-over-RDMA. The timeout defaults themselves are longstanding, as
+established by blame. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected systems run a kernel RPC service that uses local
+rpcbind. The reported waiter requires NFSD. The workspace’s existing
+`.config` enables SUNRPC but disables NFSD and hung-task detection,
+which limits what the local object build verifies. |
+| 8.2 | The relevant condition is a local daemon that accepts a
+connection but does not answer promptly while an administrative
+operation holds the mutex. Both listener-set and cache-flush require
+`CAP_NET_ADMIN` in the initial user namespace. Production frequency is
+unverified. [NFSD operation permissions](/home/sasha/linux-
+cve/fs/nfsd/netlink.c:153) · [Generic netlink check](/home/sasha/linux-
+cve/net/netlink/genetlink.c:1182) · [Capability
+namespace](/home/sasha/linux-cve/net/netlink/af_netlink.c:883) |
+| 8.3 | **HIGH for NFSD administrative availability.** A cache flush
+waited over 143 seconds, and the source permits several timeout
+intervals under the same global lock. The evidence establishes a
+prolonged control-plane stall. It establishes neither permanent deadlock
+nor data corruption. |
+| 8.4 | **High benefit when rpcbind is unresponsive, moderate behavioral
+risk.** A mandatory registration can fail sooner if the daemon is merely
+delayed. On this tree, netlink can recover the socket anonymously and
+warn that registration was skipped. Other paths propagate the error,
+including socket setup for an existing file descriptor and service
+creation if binding fails. The verified reduction across setup and
+cleanup favors backporting. [Service-creation error](/home/sasha/linux-
+cve/fs/nfsd/nfssvc.c:630) · [File-descriptor listener
+path](/home/sasha/linux-cve/fs/nfsd/nfsctl.c:748) · [Netlink
+warning](/home/sasha/linux-cve/fs/nfsd/nfsctl.c:2256) |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** Evidence for inclusion is the observed mutex stall,
+measured reduction on both transports, residual sequential waits in
+v7.3.6, maintainer review, and successful local application and
+compilation. The argument against is the shorter grace period for a
+functioning but delayed daemon, especially on mandatory registrations.
+Production scheduling latency, the production incidence of either
+failure, and the effect of this patch alone on the exact syzbot case
+remain unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | The timeout calculation
+agrees with the author’s measured result on both transports. The patched
+translation unit compiled locally. |
+| Fixes a real user-visible bug | **PASS** | Synchronous local RPC can
+hold up unrelated NFSD administration. The reported cache-flush wait
+exceeded 143 seconds. |
+| Fixes an important issue | **PASS** | Prolonged loss of administrative
+responsiveness while a global mutex is held. |
+| Small and contained | **PASS** | Twelve added lines in one file. |
+| No new feature or API | **PASS** | Two existing constructors use an
+existing private timeout mechanism. |
+| Applies to the local tree | **PASS** | Exact diff passed `git apply
+--check` and compiled without adjustment. |
+
+**9.3 Record:** No device-ID, quirk, device-tree, build, or
+documentation exception applies. This qualifies under the ordinary hang-
+fix rule. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+**9.4 Record:** Include the commit for v7.3.6. The decisive evidence is
+that even one listener operation can still incur several long waits
+under `nfsd_mutex`, including during stale-registration cleanup before
+the local listener fallback takes effect.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Identified the repository, HEAD, and version with `git rev-parse`,
+`git describe HEAD`, and the Makefile. Located the upstream commit by
+subject in path-limited history and read its full message. The subject
+lookup on the local `master` ref had no match. The `v7.4-rc1` lookup
+found `17ceb2fecc7c`, and ancestry against `origin/master` confirmed
+upstream inclusion. |
+| 2 | Compared the two supplied Git blobs, the upstream diff, and its
+`--numstat`. All agree on the 12 additions. Read the client allocation,
+clone, soft-timeout, and transport deadline code to verify what the
+fields do. |
+| 3 | Ran line-limited blame on the constructors, defaults, and cache-
+flush waiter. Checked commit subjects and release boundaries with `git
+show` and `git merge-base --is-ancestor`. Reviewed file history, author
+history, and function- and subject-filtered history restricted to the
+affected paths. Checked `MAINTAINERS`. |
+| 4 | The first bounded `b4 dig -c` timed out. A retry matched v5 by
+patch ID, and `b4 dig -w` returned the recipients. `b4 dig -a` timed
+out, so I retrieved and compared all five archived revisions using
+`lei`. Direct lore web access also failed, including an HTTP 403 on the
+raw message. `lei` supplied the original bug thread, series threads, and
+stable-list results. Checked the syzbot dashboard, displayed reproducer
+columns, cover-letter measurements, review replies, and series selftest
+descriptions. |
+| 5 | No semcode tools were available. Used `git grep`, `rg`, and source
+reads to trace constructors, callers, socket creation, registration,
+error returns, killable waits, and watchdog filtering. Checked the
+separate remote constructor and lockd caller. |
+| 6 | Compared the upstream parent’s file with local `HEAD`. Its
+divergence is in registration error handling, outside the candidate
+hunks. Verified the relevant working sources match `HEAD`, checked
+application, built the temporary patched object, and confirmed it is an
+x86-64 relocatable object. |
+| 7 | Checked the subsystem’s maintainer entry and its last 20 commits
+using a path-limited log. |
+| 8 | Checked the NFSD netlink operation flags, capability
+implementation, local build configuration, mandatory and optional
+registration errors, anonymous retry, and setup/cleanup loops. An
+initial lookup used the wrong generated filename. The operation
+definitions were verified in `fs/nfsd/netlink.c`. |
+| 9 | Compared those findings with the checkout’s stable rules.
+**Unverified:** no patched v7.3.6 runtime test, production slow-daemon
+latency distribution, or proof that the candidate alone clears the exact
+syzbot report. The verdict relies on the measured per-RPC improvement
+and the waits verified in this checkout. |
 
 **YES**
 
- drivers/clk/clk-eyeq.c | 30 +++++++++++++++++++-----------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+ net/sunrpc/rpcb_clnt.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/clk/clk-eyeq.c b/drivers/clk/clk-eyeq.c
-index cf37feccc734f..3c00be00889a4 100644
---- a/drivers/clk/clk-eyeq.c
-+++ b/drivers/clk/clk-eyeq.c
-@@ -513,21 +513,16 @@ static int eqc_probe(struct platform_device *pdev)
- 	const struct eqc_match_data *data;
- 	struct clk_hw_onecell_data *cells;
- 	unsigned int i, clk_count;
--	struct resource *res;
- 	void __iomem *base;
- 	int ret;
+diff --git a/net/sunrpc/rpcb_clnt.c b/net/sunrpc/rpcb_clnt.c
+index 84c06f99e1c72..397919f2a38b7 100644
+--- a/net/sunrpc/rpcb_clnt.c
++++ b/net/sunrpc/rpcb_clnt.c
+@@ -221,6 +221,16 @@ static void rpcb_set_local(struct net *net, struct rpc_clnt *clnt,
+ # define SUN_LEN(ptr) (offsetof(struct sockaddr_un, sun_path)		\
+ 		      + 1 + strlen((ptr)->sun_path + 1))
  
-+	base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
++/*
++ * The kernel's rpcbind client talks only to the local rpcbind, over loopback
++ * or a local AF_LOCAL socket, where a healthy rpcbind answers in microseconds.
++ */
++static const struct rpc_timeout rpcb_local_timeout = {
++	.to_initval	= 1 * HZ,
++	.to_maxval	= 1 * HZ,
++	.to_retries	= 0,
++};
 +
- 	data = device_get_match_data(dev);
- 	if (!data)
--		return 0; /* No clocks nor auxdevs, we are done. */
--
--	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
--	if (!res)
--		return -ENODEV;
--
--	base = ioremap(res->start, resource_size(res));
--	if (!base)
--		return -ENOMEM;
-+		return 0; /* No clocks nor auxdevs, stop here but keep resource reserved */
- 
- 	/* Init optional auxiliary devices. */
- 	eqc_auxdev_create_optional(dev, base, data->reset_auxdev_name);
-@@ -559,7 +554,20 @@ static int eqc_probe(struct platform_device *pdev)
- 			dev_warn(dev, "failed probing clock %s: %d\n", clk->name, ret);
- 	}
- 
--	return of_clk_add_hw_provider(np, of_clk_hw_onecell_get, cells);
-+	ret = of_clk_add_hw_provider(np, of_clk_hw_onecell_get, cells);
-+	if (ret) {
-+		for (i = 0; i < data->clk_count; i++) {
-+			const struct eqc_clock *clk = &data->clks[i];
-+			struct clk_hw *hw = cells->hws[clk->index];
-+
-+			if (!IS_ERR_OR_NULL(hw) && clk->unregister)
-+				clk->unregister(hw);
-+		}
-+
-+		kfree(cells);
-+	}
-+
-+	return ret;
- }
- 
- #define DIV(_index, _parent_idx, _name, _parent_name,			\
+ /*
+  * Returns zero on success, otherwise a negative errno value
+  * is returned.
+@@ -238,6 +248,7 @@ static int rpcb_create_af_local(struct net *net,
+ 		.version	= RPCBVERS_2,
+ 		.authflavor	= RPC_AUTH_NULL,
+ 		.cred		= current_cred(),
++		.timeout	= &rpcb_local_timeout,
+ 		/*
+ 		 * We turn off the idle timeout to prevent the kernel
+ 		 * from automatically disconnecting the socket.
+@@ -312,6 +323,7 @@ static int rpcb_create_local_net(struct net *net)
+ 		.version	= RPCBVERS_2,
+ 		.authflavor	= RPC_AUTH_UNIX,
+ 		.cred		= current_cred(),
++		.timeout	= &rpcb_local_timeout,
+ 		.flags		= RPC_CLNT_CREATE_NOPING,
+ 	};
+ 	struct rpc_clnt *clnt, *clnt4;
 -- 
 2.53.0
 
