@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875181;
-	b=yrmDh7ip8ohTbX68FFYtt6adH7PALmHz804iqdLosO6Z4Q2KZMMzW3F11rKUbls1NQ2h
-	 oMJZN/IH5SJHLegd9EAt7lwbN4PyW8Gs+iaftVRcESyfLY1PCeuzwPni5OGdDlt+IdWR0
-	 dFNEEFjlU7k9LsUxV/EMRr60qx0HasehtFrtETc06pjvbWAyAl+CeCd1in4bHI4qjTMM5
-	 5Ic/TGrM8buoxgF3yGJOJGW+V4hl1DZHv1hD1AuOrxBC6gZsB2fUv1+sNTHhrmbogXKsi
-	 dSUSlu8gTwUndshiBGtfKp4J0+usjyt7AV8awmC4TR0ekkjnoODE3DtnIn5Y16kevEA==
+	t=1797875185;
+	b=pH6jcv/l0xRN05RbeIt/ki7Hyshw0MBc3s6BT48BbAaZqBvC2nlBNjgr38Xcke8HRhRa
+	 3jiOuGHK4pbwoOGLPP8XrRCs8oYdGu38gmtplJj/CNbtbao2p/hSakee+IvgeynPZJj3i
+	 x4O9F/echZphKWS59uwSnNyAlLHoOR610hL9yXebOKNXg/salCd/FcypyR+J/hc9PGxL5
+	 3y8ZS5tOUOy6JgjJ6nh4NUehSFW3eaq5dZZvzuzPo3jnzYIgx9+nbV80VMgDQ/mNvxXBR
+	 /mIo1TvPzF+azHs12YZF8NFmxQHOv3WxifC2c05AqoL0GYSs10AKK2qVjzOJ3n2HB9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875185;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=oZJyNrDM9BX+QzGYTEEe8KqrAv/hyo/VZcrkclv1svI=;
-	b=etJUitTEAgxIZw+TWoqRySGmT1zqDwvSdzvJcYgkyZi81hc/FQjdctC5ROuJq1raC+gd
-	 3utFUn3aSCZ+Q74bMCFQdMb42HEM9aPBSeoe836DT9sG46icPIkYR79XapB5zPL9Dk3RQ
-	 GoBdymmWJNnNH4GqiHpJyNZ1qcPh8S+wBbQY1tgYpiz6QObDukOLZiP0wryvKVuHA64Nl
-	 QyE89S4yH2cAWuHQFwix6uIErYEax9MuQP00tIgZj5IpA577vfIhZZnq1mlqgXj8s2y+6
-	 P5pm20iBXx67bX9V5qePuidsqFAGhWvRCibIsd2KsMiqMXtvYo7IHQ5XQUu53n/FdKw==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=WUEDpbaK/Bg6raZdsg4yLS16Ld/r8AZSnKOrXTDZ3jk=;
+	b=TP4uAKil+koiE8R+93K07Dj1Ymh9Uh7Au2K8KAFnVE0x9+KZkUTCaVqVBmn5s0BSHyRP
+	 dSA4We9rSiC88dJFBJlfp9e+OXbiUjDE8fOMZgULYKRed8qEnfy9jCm8WisTEA5HzFZnW
+	 3jwvI7KKJ+fTN4j0A+gCuB8xh5vNy5Kynim8LwNBkW2rx4HJIpn3Dkvx82ZNl4B+Yxq3S
+	 dlF/JhGC18oTmFH51Iv+Q+PaRBlDEzfXsQDIpXqrgIMOYYMsI0XtXD1m2fzIfaQkZIlJs
+	 fhbuNbyBIeB6gqlfS9bmlBz549Zc5gJSPitHXH2eST4dAj+OattdRPm9s4ii8qddU6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkfZ8WI6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0T6jZJJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE926188337;
-	Mon, 21 Dec 2026 17:46:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7558618929E;
+	Mon, 21 Dec 2026 17:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkfZ8WI6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17DAD1F000DB;
-	Mon, 21 Dec 2026 17:46:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0T6jZJJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9F651F000D9;
+	Mon, 21 Dec 2026 17:46:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875181;
-	bh=oZJyNrDM9BX+QzGYTEEe8KqrAv/hyo/VZcrkclv1svI=;
+	s=k20260515; t=1797875184;
+	bh=WUEDpbaK/Bg6raZdsg4yLS16Ld/r8AZSnKOrXTDZ3jk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KkfZ8WI6/0clZhFmAqdeflNDpaxoY7AcovUWC9elOCpLcuA2dwtTgXMmQU9eDbyK/
-	 BkJ3lzrKQ0UgtrJMrh49D97kKKjSe+GpKlgvDih2STyv26bNmTjiLMnWZO/K1rpcDn
-	 dGBWLzJWisFa4Mj2uAzDMh2BQH2U8eR26y6FdyQGHZJHKxq5pfrm62mN3FSpRfvI+a
-	 47dtaZ0Kjq5mxPaeAUhjc9y3YPxJhZufRMVYd6SPfob8ma9PSITslBJVcCVL8RMoBu
-	 Al6gkISuhLyE2wn00wY8idwf5mRjrC6mEmRE/WcFM4B9+54/xTkWh0oY82bCznuFwg
-	 Ola2d1j0gHEbA==
+	b=h0T6jZJJyYCN2AXN2lApVO0qfG7pyQEEAsabwBrQqXu2o266j9qI5GEZBPhtsWuQE
+	 Ot0Nhyn/6Vug2eFxmVsk15P98LQEAtlV8TWmUMBbX41y++4OpCHpi2rYl0h1IFeWVB
+	 SWBxcw7y19H7huYRJ3LMvhKIcvJ8sXK4SXuH4YjvzlqLns444A1RPWQa0wujwxX/0H
+	 k6mlgV5Zs4s5aGxzuvkIbu+9SnQXbwWLDLF6BxBW/v+WX0+/OgvIF1zN72E0zRLNQu
+	 OPYcuinkbS/DUwAZAba3vJAATq3//iEPlBa/jhi5rB7ryk32tZXXhjgzUn5HTOyR3g
+	 R6F46ibUgqg/w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cen Zhang <zzzccc427@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: kai zhang <zhangkai.cool@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	logang@deltatee.com,
+	linux-pci@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: seq: oss: Prevent duplicate MIDI device teardown
-Date: Mon, 21 Dec 2026 12:06:41 -0500
-Message-ID: <20261221171316.1184659-1086-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] PCI/P2PDMA: Add Intel Xeon E3 v4/E5 v4/E7 v4 host bridge to allowlist
+Date: Mon, 21 Dec 2026 12:06:43 -0500
+Message-ID: <20261221171316.1184659-1088-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -68,481 +67,287 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: kai zhang <zhangkai.cool@gmail.com>
 
-[ Upstream commit ab669ac2bc418a3ef1a1541ea6e1ef5dc8c87a3f ]
+[ Upstream commit e7b44579a6b4495c03720da49f2eeaf13a94ba69 ]
 
-Each OSS MIDI alias and its coder must have one final-release owner.
-find_slot() pins the alias under register_lock, but
-snd_seq_oss_midi_check_exit_port() clears its slot in a separate critical
-section without checking whether another callback already removed it.
-The use counter protects active users, but draining it does not elect a
-single remover.
+For P2P paths routed through a host bridge, the P2PDMA core consults an
+allowlist of known-good hardware. Add Intel 8086:6f00 with
+REQ_SAME_HOST_BRIDGE so the entry permits peers only below the same host
+bridge.
 
-This requires overlapping raw kernel-client port controls for the same
-client. snd_seq_kernel_client_ctl() does not take ioctl_mutex, and
-snd_seq_delete_port() releases ports_mutex before returning to the
-DELETE_PORT handler's PORT_EXIT broadcast. If the old deletion is delayed
-before that broadcast, a new port can reuse the vacant address. Its
-PORT_START finds and keeps the old alias. Deleting the replacement then
-produces a second PORT_EXIT for the same address. Non-atomic subscriber
-delivery holds a read rwsem, so the two receive_announce() callbacks can
-run concurrently:
-
-  Old-port deletion                 Replacement-port controls
-  -----------------                 -------------------------
-  Unlink and drain old port
-  Delay before PORT_EXIT            Create port at the same address
-                                    PORT_START keeps existing alias
-                                    Delete port; PORT_EXIT pins mdev
-  PORT_EXIT pins the same mdev
-  Clear slot; drop pin              Clear slot; drop pin
-  Wait for users to drain           Wait for users to drain
-                                    Free coder; pause before kfree(mdev)
-  Free coder again: read
-  freed coder->buf
-
-Both callbacks can select the same alias before either clears its slot.
-After both drop their pins, both waits can return. The second call to
-snd_midi_event_free() can then read the freed coder's buffer pointer,
-as in the report below, and attempt to release the same objects twice.
-
-Check that the pinned alias still occupies its slot under register_lock
-before clearing it. A callback that finds it already removed drops its
-pin and returns. Only the callback that removes the alias drains users
-and frees the coder and record. The pin keeps the record alive through
-this check, and the wait remains outside the spinlock.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in snd_midi_event_free+0x53/0x60
-    Read of size 8 at addr ffff888107074518 by task alsa-seq-fixtur/492
-
-    CPU: 3 UID: 0 PID: 492 Comm: alsa-seq-fixtur Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? snd_midi_event_free+0x53/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? snd_midi_event_free+0x53/0x60
-     kasan_report+0xe0/0x110
-     ? snd_midi_event_free+0x53/0x60
-     snd_midi_event_free+0x53/0x60
-     snd_seq_oss_midi_check_exit_port+0x1d8/0x370
-     receive_announce+0x1b8/0x370
-     ? __pfx_receive_announce+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __lock_acquire+0x466/0x2260
-     ? snd_seq_port_use_ptr+0x40/0x170
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? find_held_lock+0x2b/0x80
-     ? snd_seq_port_use_ptr+0x10c/0x170
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_release+0xc8/0x280
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_receive_announce+0x10/0x10
-     __snd_seq_deliver_single_event+0x105/0x1a0
-     ? snd_seq_port_use_ptr+0x111/0x170
-     snd_seq_deliver_single_event+0x2fc/0x770
-     ? __pfx_snd_seq_deliver_single_event+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_down_read_nested+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? do_raw_read_unlock+0x49/0xe0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? _raw_read_unlock+0x23/0x40
-     snd_seq_deliver_event+0x351/0x760
-     ? __pfx_snd_seq_deliver_event+0x10/0x10
-     ? _raw_spin_unlock_irqrestore+0x44/0x60
-     ? trace_hardirqs_on+0x18/0x160
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? _raw_spin_unlock_irqrestore+0x44/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     snd_seq_kernel_client_dispatch+0x13f/0x170
-     snd_seq_system_broadcast+0x100/0x150
-     ? __pfx_snd_seq_system_broadcast+0x10/0x10
-     ? mark_held_locks+0x40/0x70
-     ? _raw_spin_unlock_irqrestore+0x44/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lockdep_hardirqs_on_prepare+0xea/0x1a0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     snd_seq_ioctl_delete_port+0x179/0x4b0
-     call_seq_client_ctl+0x90/0x110
-     snd_seq_kernel_client_ctl+0x8a/0x100
-     pmbd_case_delete_port+0xa6/0xf0
-     ? __pfx_pmbd_case_delete_port+0x10/0x10
-     ? __might_fault+0xdd/0x190
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __might_fault+0x14e/0x190
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? strim+0x19c/0x200
-     pmbd_case_control_write+0x2c5/0x470
-     ? __pfx_pmbd_case_control_write+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __debugfs_file_get+0x1bd/0x7f0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_acquire+0x17b/0x2f0
-     ? ksys_write+0x111/0x200
-     full_proxy_write+0x11f/0x180
-     vfs_write+0x25a/0x1010
-     ? __pfx_full_proxy_write+0x10/0x10
-     ? __pfx___mutex_lock+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_acquire+0x17b/0x2f0
-     ? __pfx_vfs_write+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __fget_files+0x1e1/0x370
-     ksys_write+0x111/0x200
-     ? __pfx_ksys_write+0x10/0x10
-     ? rseq_register.isra.0+0x1f3/0x2e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? exit_to_user_mode_loop+0x3a5/0x570
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-    RIP: 0033:0x7f3532e4e9ee
-    Code: 08 0f 85 f5 4b ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 80 00 00 00 00 48 83 ec 08
-    RSP: 002b:00007f3532dafe08 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
-    RAX: ffffffffffffffda RBX: 00007f3532db06c0 RCX: 00007f3532e4e9ee
-    RDX: 000000000000000a RSI: 000055efbd747156 RDI: 0000000000000003
-    RBP: 000055efbd747156 R08: 0000000000000000 R09: 0000000000000000
-    R10: 0000000000000000 R11: 0000000000000246 R12: 000000000000000a
-    R13: 0000000000000000 R14: 00007ffe7894e7f0 R15: 00007f35325b0000
-     </TASK>
-
-    Allocated by task 490:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_cache_noprof+0x251/0x610
-     snd_midi_event_new+0x74/0x210
-     snd_seq_oss_midi_check_new_port+0x329/0x610
-     receive_announce+0x277/0x370
-     __snd_seq_deliver_single_event+0x105/0x1a0
-     snd_seq_deliver_single_event+0x2fc/0x770
-     snd_seq_deliver_event+0x351/0x760
-     snd_seq_kernel_client_dispatch+0x13f/0x170
-     snd_seq_system_broadcast+0x100/0x150
-     snd_seq_ioctl_create_port+0x39a/0x9d0
-     call_seq_client_ctl+0x90/0x110
-     snd_seq_kernel_client_ctl+0x8a/0x100
-     pmbd_case_create_port+0xcc/0x160
-     pmbd_case_control_write+0x21d/0x470
-     full_proxy_write+0x11f/0x180
-     vfs_write+0x25a/0x1010
-     ksys_write+0x111/0x200
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 493:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kfree+0x307/0x580
-     snd_midi_event_free+0x48/0x60
-     snd_seq_oss_midi_check_exit_port+0x1d8/0x370
-     receive_announce+0x1b8/0x370
-     __snd_seq_deliver_single_event+0x105/0x1a0
-     snd_seq_deliver_single_event+0x2fc/0x770
-     snd_seq_deliver_event+0x351/0x760
-     snd_seq_kernel_client_dispatch+0x13f/0x170
-     snd_seq_system_broadcast+0x100/0x150
-     snd_seq_ioctl_delete_port+0x179/0x4b0
-     call_seq_client_ctl+0x90/0x110
-     snd_seq_kernel_client_ctl+0x8a/0x100
-     pmbd_case_delete_port+0xa6/0xf0
-     pmbd_case_control_write+0x398/0x470
-     full_proxy_write+0x11f/0x180
-     vfs_write+0x25a/0x1010
-     ksys_write+0x111/0x200
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    The buggy address belongs to the object at ffff888107074500
-     which belongs to the cache kmalloc-96 of size 96
-    The buggy address is located 24 bytes inside of
-     freed 96-byte region [ffff888107074500, ffff888107074560)
-
-    The buggy address belongs to the physical page:
-    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x107074
-    flags: 0x200000000000000(node=0|zone=2)
-    page_type: f5(slab)
-    raw: 0200000000000000 ffff888100042280 dead000000000122 0000000000000000
-    raw: 0000000000000000 0000000000200020 00000000f5000000 0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff888107074400: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-     ffff888107074480: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-    >ffff888107074500: fa fb fb fb fb fb fb fb fb fb fb fb fc fc fc fc
-                                ^
-     ffff888107074580: fa fb fb fb fb fb fb fb fb fb fb fb fc fc fc fc
-     ffff888107074600: fa fb fb fb fb fb fb fb fb fb fb fb fc fc fc fc
-    ==================================================================
+The bridge was tested on a single-socket Intel Xeon E5-2697A v4 system
+with two PCIe GPUs below different Root Ports of the same host bridge.
+Without the allowlist entry, peer access was rejected before a transfer
+was issued. With the entry, 64 MiB peer transfers completed in both
+directions with data integrity verified while the IOMMU used translated
+mode.
 
 Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Link: https://patch.msgid.link/pm-pmb-7c5128efe2110a87b872-v2-c718183fd693e73d8e95@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: kai zhang <zhangkai.cool@gmail.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Link: https://patch.msgid.link/20261007141558.59852-1-zhangkai.cool@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Recommendation: backport this to 7.3.y. It fixes a use-after-free and
-double free in OSS sequencer MIDI teardown, and the 5-line patch applies
-cleanly here.
+Backport `e7b44579a6b4` to the checked-out **Linux v7.3.6** tree. It
+adds the exact PCI ID `8086:6f00` to an existing allowlist. The author
+demonstrated that the current rejection blocks working GPU peer
+transfers. The patch applies cleanly, and the existing
+`REQ_SAME_HOST_BRIDGE` check confines the change to peers below one host
+bridge. [Hardware test report](https://lists.openwall.net/linux-
+kernel/2026/10/07/1245) · [Local matching code](/home/sasha/linux-
+cve/drivers/pci/p2pdma.c:612)
 
-I could not delete my scratch directory `/tmp/abl-seqoss` (lore search
-results and the thread mbox). The safety check blocked it because it had
-become the working directory. Remove it whenever you like.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-
-**1.1 Subject.** Subsystem is `ALSA: seq: oss:`. The verb is "Prevent",
-which marks a bug fix. It stops the same OSS MIDI alias from being torn
-down twice.
-
-**1.2 Tags.**
-- `Signed-off-by: Cen Zhang` (author) and `Signed-off-by: Takashi Iwai`
-  (ALSA maintainer).
-- `Link:` to patch.msgid.link.
-- `Assisted-by: LLM`.
-- No Reported-by, Tested-by, Fixes: or Cc: stable.
-- The message embeds a full KASAN report.
-
-**1.3 Body.** `snd_seq_oss_midi_check_exit_port()` pins the alias with
-`find_slot()`, then clears the slot in a separate critical section. It
-never checks whether another callback already removed the alias.
-- Two concurrent PORT_EXIT callbacks for the same address can both pin
-  the same `mdev`.
-- Both then clear the slot and wait for users to drain.
-- Both call `snd_midi_event_free()` and `kfree()`.
-- KASAN reports a slab-use-after-free in `snd_midi_event_free`
-  (kmalloc-96), freed by the other task.
-- The author says the race needs overlapping raw kernel-client port
-  controls on the same client.
-
-**1.4 Hidden fix?** No. It is an openly stated UAF and double-free fix.
-
-## Phase 2: Diff
-
-**2.1** One file, `sound/core/seq/oss/seq_oss_midi.c`, +5/-0, in
-`snd_seq_oss_midi_check_exit_port()` only. Surgical.
-
-**2.2** Before: every caller that pinned `mdev` set its slot to NULL,
-dropped its pin, synced, and freed the coder and `mdev`. After: under
-`register_lock` the caller checks `midi_devs[mdev->seq_device] == mdev`.
-A caller that lost the race drops its pin and returns. Only the caller
-that actually removes the alias drains users and frees.
-
-**2.3** Category: race leading to double free and use-after-free. The
-fix elects a single owner under the existing spinlock.
-
-**2.4** Quality is obviously correct. The loser still holds its use-lock
-pin while it checks, so the winner's `snd_use_lock_sync()` cannot free
-`mdev` under it. No new locks, no lock-order change. Regression risk is
-very low.
-
-## Phase 3: Git history
-
-**3.1 Blame (v7.3.6).**
-- The free sequence (`snd_use_lock_free/sync`, `kfree`) dates from
-  `^1da177e4c3f41` (2.6.12).
-- `find_slot` usage is from f9a6bb841f737 (2021).
-- The clear inside `scoped_guard` is from 895a46e034f9a (2025, guard
-  conversion).
-- The race itself predates that conversion: the slot clear and the free
-  were always separate steps.
-
-**3.2** No Fixes: tag to follow.
-
-**3.3 Related commits.**
-- Upstream commit is ab669ac2bc418, merged for v7.4-rc1.
-- Same-period siblings: 5618f6837ef33 ("Ignore sync echoes without a
-  write queue") and 68d4a6ea6cc60 ("Skip events until fully
-  initialized"). They touch other files and fix other bugs. The second
-  is already in 7.3.y as fe221b7537a7b. This patch is standalone.
-
-**3.4 Author.** Cen Zhang, an outside contributor submitting
-fuzzing/LLM-assisted fixes. The ALSA maintainer applied it.
-
-**3.5 Dependencies.** None. `git diff v7.3.6 ab669ac2bc418~1` on this
-file is empty, so the patch applies as-is.
-
-## Phase 4: Mailing list
-
-- **4.1** `b4 dig -c ab669ac2bc418` found a single revision. The subject
-  says v1 but the msgid says v2. Takashi replied "Applied to for-next
-  branch now. Thanks." There were no objections or NAKs, and no stable
-  request.
-- **4.2** Sent to perex, tiwai and kees, Cc linux-sound and LKML.
-  Applied by the subsystem maintainer.
-- **4.3** No external bug report. The KASAN trace comes from the
-  author's harness, the `pmbd_case_*` debugfs module that calls
-  `snd_seq_kernel_client_ctl()` directly.
-- **4.4** No series dependencies.
-- **4.5** `lei` search: no stable-list discussion of this patch. It is
-  not in the 7.3.7 release diff.
-
-## Phase 5: Code semantics and reachability
-
-**5.1** Function: `snd_seq_oss_midi_check_exit_port()`.
-
-**5.2 Caller.** Only `receive_announce()` in `seq_oss_init.c`, on
-SNDRV_SEQ_EVENT_PORT_EXIT.
-
-**5.3 Callees.** `find_slot`, `snd_use_lock_*`, `snd_midi_event_free`,
-`kfree`.
-
-**5.4 Reachability.** This is where I went past the commit message.
-- **Userspace ioctls:** all serialized per client. `snd_seq_ioctl` and
-  the compat path both take `client->ioctl_mutex`. A user client cannot
-  overlap its own create and delete.
-- **In-tree kernel clients:**
-  - `seq_midi` probe and remove both hold `register_mutex`.
-  - emux and OPL3 OSS ports are created and deleted under the OSS
-    `register_mutex`.
-  - ump, virmidi and dummy only delete ports via client deletion.
-  - So the author's exact scenario needs an out-of-tree caller.
-- **Direct user writes (my own analysis, verified by reading the code; I
-  did not build a reproducer):**
-  - The OSS announce receiver port (client 15, port 0) is created with
-    `SNDRV_SEQ_PORT_CAP_WRITE`.
-  - `snd_seq_ev_is_reserved()` only rejects event types >= 150.
-    PORT_EXIT is 64, so a user write is accepted.
-  - A direct-queue user write reaches `snd_seq_deliver_event()` with
-    atomic=0, through `deliver_single_event`. That passes
-    `check_port_perm(..., CAP_WRITE)` and calls `receive_announce()`.
-  - `receive_announce()` has no check on the event's source.
-  - So two userspace seq clients can write forged PORT_EXIT events for
-    the same alias at the same time. They hold different
-    `ioctl_mutex`es, so the writes run concurrently, and each runs
-    `check_exit_port` on the same `mdev`. That is the same double-free
-    path.
-  - Preconditions: access to `/dev/snd/seq` and the snd-seq-oss module
-    loaded. The race window is narrow but can be retried.
-
-**5.5** `snd_seq_oss_midi_clear_all()` frees without pinning, but it
-only runs at module exit, after client deletion. Not relevant here.
-
-## Phase 6: This tree (v7.3.6)
-
-- **6.1** The buggy code is present, identical to the upstream parent.
-- **6.2** Clean apply.
-- **6.3** No earlier fix for this race exists in v7.3..v7.3.6. Other seq
-  fixes are there (95ab3754b3f1f, c2c2489fb5dc4, fe221b7537a7b), but
-  none touch this function.
-
-## Phase 7: Subsystem
-
-- **7.1** ALSA sequencer OSS emulation. Peripheral to important: it is
-  deprecated upstream (a5af82f2077dd) but still built as a module by
-  distros.
-- **7.2** Actively receiving hardening fixes right now.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** systems with snd-seq-oss loaded.
-- **8.2 Trigger:** concurrent PORT_EXIT handling for one alias, via
-  concurrent kernel-client port control or forged announce events from
-  local users with seq access.
-- **8.3 Failure mode:** slab double free and use-after-free. Severity
-  HIGH (memory corruption).
-- **8.4 Benefit vs risk:** medium-high benefit against very low risk (5
-  lines, single function, existing lock).
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- KASAN-confirmed double free and UAF.
-- Tiny and obviously correct.
-- Applied by the maintainer.
-- Bug dates back to 2.6.12.
-- Clean apply here.
-- My code reading finds a path from unprivileged userspace (seq-device
-  access) through forged announce events.
-
-**Against:**
-- The author's stated trigger needs a non-in-tree kernel caller.
-- Merged via for-next rather than as an urgent fix.
-- No real-world report.
-
-**Unresolved:** I have not proved the forged-event path with a running
-reproducer.
-
-**Stable rules checklist:**
-
-| Rule | Result |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | PASS (KASAN repro, trivially
-verifiable) |
-| 2. Fixes a real bug | PASS |
-| 3. Important issue | PASS (double free / UAF) |
-| 4. Small and contained | PASS (+5 lines) |
-| 5. No new features or APIs | PASS |
-| 6. Applies to this tree | PASS |
+| 1.1 | **PCI/P2PDMA**, verb **Add**. Recognize an Intel Xeon host
+bridge for peer DMA across Root Ports. |
+| 1.2 | All trailers are `Assisted-by: LLM`, `Signed-off-by: kai zhang
+<zhangkai.cool@gmail.com>`, `Signed-off-by: Bjorn Helgaas
+<bhelgaas@google.com>`, and `Link: https://patch.msgid.link/202610071415
+58.59852-1-zhangkai.cool@gmail.com`. There are no `Fixes`, `Reported-
+by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or stable `Cc` trailers. |
+| 1.3 | On a single-socket Xeon E5-2697A v4, two GPUs sat below
+different Root Ports of the same host bridge. The author reported
+rejection before a transfer was issued. With the entry, 64 MiB transfers
+completed in both directions with data integrity verified and the IOMMU
+in translated mode. The report gives no test kernel version. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/10/07/1245) |
+| 1.4 | The subject describes the change accurately. Its practical
+effect is to correct a hardware-compatibility false negative with a
+documented user-visible symptom. |
 
-**Exception category:** none applies.
+### Phase 2 — Diff
 
-## Verification
+| Step | Record: |
+|---|---|
+| 2.1 | One hunk in `drivers/pci/p2pdma.c`, **+2/−0**. It adds a model
+comment and one initializer in `pci_p2pdma_whitelist[]`. No function
+changes. |
+| 2.2 | On the normal host-routed mapping path, the missing Intel ID
+yields `PCI_P2PDMA_MAP_NOT_SUPPORTED`. With the entry and matching host
+bridges, the result is `PCI_P2PDMA_MAP_THRU_HOST_BRIDGE`. A request
+spanning distinct host bridges still fails the flag check. [Mapping
+decision](/home/sasha/linux-cve/drivers/pci/p2pdma.c:783) |
+| 2.3 | Hardware identification is the entire mechanism. The new entry
+uses an exact vendor/device pair and the same restriction as the
+neighboring Xeon entries. |
+| 2.4 | The change is surgical. The remaining hardware risk is that the
+ID may occur in configurations beyond the one tested. The exact match
+and host-bridge identity check limit that exposure. |
 
-- [Phase 1] Parsed tags: author SoB, maintainer SoB, Link, Assisted-by.
-  No Reported-by or Fixes.
-- [Phase 2] Diff: +5 lines in `snd_seq_oss_midi_check_exit_port()`,
-  adding an ownership check under `register_lock`.
-- [Phase 3] `git describe HEAD` gives v7.3.6. Upstream commit is
-  ab669ac2bc418, merged for v7.4-rc1. `git diff v7.3.6 ab669ac2bc418~1`
-  on the file is empty.
-- [Phase 3] Blame: the free sequence is from 2.6.12; the `scoped_guard`
-  is from 895a46e034f9a.
-- [Phase 3] No follow-up commit references ab669ac2bc41. The sibling
-  fe221b7537a7b is already in 7.3.y.
-- [Phase 4] `b4 dig`: single revision. Takashi applied it to for-next
-  with no objections.
-- [Phase 4] `lei` search: no stable discussion. The fix is not in the
-  7.3.7 diff.
-- [Phase 5] `snd_seq_ioctl` and compat both take `ioctl_mutex`.
-  `snd_seq_kernel_client_ctl` does not.
-- [Phase 5] In-tree port create/delete users (seq_midi, emux_oss,
-  opl3_oss) are serialized by their own mutexes.
-- [Phase 5] OSS announce port has CAP_WRITE. `snd_seq_ev_is_reserved` is
-  `type >= 150`. PORT_EXIT is 64. `receive_announce` has no source
-  check. Direct user writes deliver with atomic=0.
-- [Phase 6] Buggy code is present in this tree; clean apply.
-- UNVERIFIED: no runtime reproduction of the forged-event path. The
-  verdict rests mainly on the KASAN-confirmed race, the fix's minimal
-  risk, and the code-level reachability analysis.
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 | `52916982af48d` introduced P2PDMA’s conservative cross-Root-Port
+rejection in v4.20. `0f97da8310261` introduced the allowlist in v5.2.
+Blame attributes the neighboring Intel entries and
+`REQ_SAME_HOST_BRIDGE` to `494d63b0d5d0a`, first present in v5.4. All
+three are ancestors of local `HEAD`. This is a longstanding omission. |
+| 3.2 | No `Fixes` target to follow. The originating Intel allowlist
+commit explicitly anticipated adding further devices after hardware
+testing. |
+| 3.3 | Recent local file history includes other hardware IDs and
+`a77870df1b59b`, which gates the warning on verbosity. Upstream’s nearby
+Haswell ID addition, `0b9df403ddfa6`, affects a distinct entry. Neither
+is a prerequisite for this row. |
+| 3.4 | The author-email search under `drivers/pci/` found only this
+candidate on `origin/master` and no commits on local `HEAD`. The listed
+P2PDMA maintainers are Bjorn Helgaas and Logan Gunthorpe.
+[MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:21094) |
+| 3.5 | The local table, vendor constant, flag, and comparison logic
+supply every dependency. The patch stands alone. |
+
+### Phase 4 — Mailing list
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` recovered the submission by message ID after its search
+endpoint returned errors. `-a` identified one v1, and the PCI archive
+search found the same submission. The posted patch has the identical
+functional initializer. The committed version adds the model comment.
+[Submission and replies](https://lore-kernel.gnuweeb.org/linux-
+pci/20261007215936.GA847773@bhelgaas/T/) |
+| 4.2 | `b4 dig -w` identified both P2PDMA maintainers as recipients,
+with `linux-pci` and `linux-kernel` copied. Helgaas replied that he
+applied it upstream. Sashiko reported no issues in an automated review.
+The three-message thread contains no objection or stable nomination.
+[Review thread](https://lore-kernel.gnuweeb.org/linux-
+pci/20261007215936.GA847773@bhelgaas/T/) |
+| 4.3 | The linked submission is the first-hand hardware report. It
+documents one system. The author/topology searches found no separate bug
+report or additional affected user. [Author’s
+report](https://lists.openwall.net/linux-kernel/2026/10/07/1245) |
+| 4.4 | The submission is a single, unnumbered patch. The retrieved
+thread and author search identified no companion patch or later
+revision. |
+| 4.5 | The stable archive mirror returned no results for `P2PDMA` and
+`6f00`. Direct lore queries were inaccessible, and additional mirror
+queries encountered an anti-bot page. No stable-specific endorsement or
+objection was verified. [Stable archive query](https://lore-
+kernel.gnuweeb.org/stable/?q=%22P2PDMA%22+%226f00%22) |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 | Only the static table changes. Its direct reader is
+`__host_bridge_whitelist()`. |
+| 5.2 | `host_bridge_whitelist()` calls that reader from
+`calc_map_type_and_dist()`. The calculation serves
+`pci_p2pdma_distance_many()` and, on a mapping-cache miss,
+`pci_p2pdma_map_type()`. These are device compatibility and DMA mapping
+paths. [Call sites](/home/sasha/linux-cve/drivers/pci/p2pdma.c:818) |
+| 5.3 | `pci_find_host_bridge()` identifies each endpoint’s host bridge.
+The outer helper compares their pointers. The inner helper obtains the
+root device through `pci_host_bridge_dev()`, checks vendor/device, and
+rejects a flagged entry when the pointers differ. [Host-bridge
+comparison](/home/sasha/linux-cve/drivers/pci/p2pdma.c:649) |
+| 5.4 | One verified userspace path is a DRM PRIME import between Xe
+devices. `xe_gem_prime_import()` attaches the DMA buffer, and
+`xe_dma_buf_attach()` checks P2P distance. A negative distance clears
+peer access. A second path is NVMe target namespace enable through
+configfs, where an incompatible explicitly selected provider produces
+`-EINVAL`. These are in-tree examples. The report does not identify the
+GPU driver used in the test. [Xe attachment](/home/sasha/linux-
+cve/drivers/gpu/drm/xe/xe_dma_buf.c:25) · [NVMe target
+check](/home/sasha/linux-cve/drivers/nvme/target/core.c:492) |
+| 5.5 | Local Intel IDs `3c00`, `3c01`, `2f00`, and `2f01` use the same
+flag. The table has no Intel wildcard that already covers `6f00`. [Local
+allowlist](/home/sasha/linux-cve/drivers/pci/p2pdma.c:542) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138e`. The
+Makefile agrees. The checked-out file contains the rejecting code and
+lacks the candidate ID. |
+| 6.2 | `git apply --check --verbose` succeeded at line 543 with a one-
+line offset. The actual upstream diff also applied to a temporary copy
+of the file from `HEAD`. No backport edits are needed. |
+| 6.3 | Path-limited ID and commit-message searches found no equivalent
+local change. Inspection of the numeric constants behind the named Intel
+entries also ruled out an existing alias for `6f00`. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT** — shared PCI peer-DMA infrastructure used by GPU
+and storage drivers. This change affects a specific host bridge and
+routing topology. |
+| 7.2 | The latest 20 commits under `drivers/pci/` show active
+maintenance, including four P2PDMA fixes. Blame shows that the same-host
+restriction itself dates to 2019. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users need `CONFIG_PCI_P2PDMA`, a matching `8086:6f00`
+bridge, and a workload requesting host-routed peer DMA. [Build
+configuration](/home/sasha/linux-cve/drivers/pci/Kconfig:206) |
+| 8.2 | The rejection is deterministic for the reported topology. A user
+with render-node access and a suitable DMA-buffer file descriptor can
+reach the Xe compatibility check through `DRM_IOCTL_PRIME_FD_TO_HANDLE`,
+which permits render clients. Deployment prevalence and the test
+author’s privileges are unverified. [DRM ioctl
+permissions](/home/sasha/linux-cve/drivers/gpu/drm/drm_ioctl.c:681) |
+| 8.3 | **MEDIUM** — the requested hardware operation is unavailable.
+The report documents denial before DMA and gives no evidence of a crash,
+corruption, or security failure. |
+| 8.4 | **High benefit for affected workloads, low regression risk.** An
+isolated before/after test of the local matching functions exercised
+393,216 cases using stand-in host bridges. The sole changed result was
+acceptance of same-host Intel `6f00`. Pairing it with a distinct,
+allowlisted Intel `2030` bridge still yielded rejection. |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** demonstrated hardware function, verified rejection in
+local code, exact ID, existing topology restriction, clean application,
+and an explicit stable-rule exception. **Against:** hardware coverage is
+limited to one reported configuration. **Unverified:** behavior on other
+systems sharing the ID, independent hardware replication, and the exact
+kernel used in the report. |
+| 9.2 | **1. Correct and tested — PASS.** Author’s bidirectional
+hardware test and local matcher comparison. **2. Real user impact —
+PASS.** Peer access was refused. **3. Serious failure — FAIL** under the
+crash/security/corruption/deadlock criterion. The demonstrated severity
+is functional. **4. Small and contained — PASS.** Two added lines in one
+table. **5. No new feature or API — PASS.** The existing mapping policy
+gains one device ID. **6. Local applicability — PASS.** The upstream
+diff applies cleanly. |
+| 9.3 | **Device-ID addition.** The checked-out stable rules explicitly
+admit a patch that adds a device ID as an independent ground for
+inclusion. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 9.4 | Recommend inclusion in **v7.3.6** on the device-ID exception,
+supported by the hardware result and the verified scope of the local
+behavior change. |
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject on `origin/master`, read the commit body
+and every trailer, and confirmed mainline ancestry. |
+| 2 | Examined `git show --numstat --patch`, the complete local table,
+and the mapping decision. Confirmed one initializer and one comment. |
+| 3 | Ran line-limited blame, inspected the originating commits, checked
+release boundaries and local ancestry with `git merge-base --is-
+ancestor`, and searched path-limited file, function, and author history.
+Checked maintainer roles against `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes. Read
+all three recovered messages, cross-checked public thread mirrors, and
+searched PCI and stable archives. Direct lore access and some search
+variants failed as recorded above. |
+| 5 | Traced readers, callers, and callees in PCI, DRM PRIME, Xe, DMA-
+BUF, and NVMe target code. Checked the neighboring IDs, flag handling,
+render permission, and configfs entry point. |
+| 6 | Checked the tag, Makefile, `HEAD` file, named PCI ID constants,
+and path-limited history. Compared upstream context, dry-ran the diff,
+and applied it to a temporary copy. |
+| 7 | Read the PCI/P2PDMA maintainer entry and the latest 20 local PCI
+commits. |
+| 8 | Checked Kconfig, object selection, and caller error handling.
+Compiled the original and patched matching functions and compared every
+16-bit device ID for Intel, Google, and NVIDIA in same-host and
+distinct-host cases. This exercised software policy only. I did not run
+a kernel build or repeat the physical DMA test. |
+| 9 | Compared the findings with the checked-out stable rules, including
+the separate device-ID provision. |
 
 **YES**
 
- sound/core/seq/oss/seq_oss_midi.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/pci/p2pdma.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/sound/core/seq/oss/seq_oss_midi.c b/sound/core/seq/oss/seq_oss_midi.c
-index 70f94df651446..b456bd37d87bc 100644
---- a/sound/core/seq/oss/seq_oss_midi.c
-+++ b/sound/core/seq/oss/seq_oss_midi.c
-@@ -211,6 +211,11 @@ snd_seq_oss_midi_check_exit_port(int client, int port)
- 	mdev = find_slot(client, port);
- 	if (mdev) {
- 		scoped_guard(spinlock_irqsave, &register_lock) {
-+			/* Only one callback may release the device. */
-+			if (midi_devs[mdev->seq_device] != mdev) {
-+				snd_use_lock_free(&mdev->use_lock);
-+				return 0;
-+			}
- 			midi_devs[mdev->seq_device] = NULL;
- 		}
- 		snd_use_lock_free(&mdev->use_lock);
+diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
+index 19dbc98c4cb9d..3efb334b08e9c 100644
+--- a/drivers/pci/p2pdma.c
++++ b/drivers/pci/p2pdma.c
+@@ -543,6 +543,8 @@ static const struct pci_p2pdma_whitelist_entry {
+ 	/* Intel Xeon E5/Core i7 */
+ 	{PCI_VENDOR_ID_INTEL,	0x3c00, REQ_SAME_HOST_BRIDGE},
+ 	{PCI_VENDOR_ID_INTEL,	0x3c01, REQ_SAME_HOST_BRIDGE},
++	/* Intel Xeon E7 v4/Xeon E5 v4/Xeon E3 v4/Xeon D */
++	{PCI_VENDOR_ID_INTEL,	0x6f00, REQ_SAME_HOST_BRIDGE},
+ 	/* Intel Xeon E7 v3/Xeon E5 v3/Core i7 */
+ 	{PCI_VENDOR_ID_INTEL,	0x2f00, REQ_SAME_HOST_BRIDGE},
+ 	{PCI_VENDOR_ID_INTEL,	0x2f01, REQ_SAME_HOST_BRIDGE},
 -- 
 2.53.0
 
