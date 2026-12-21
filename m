@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875253;
-	b=FyIZbhq9zdFxFSZNwVzSbRd4B+1aKGRdLQ7c3b17uPHsN4zvTrOYd72RnhxIXf/4FJy6
-	 54wjp32giNDYM7ILSWs+ud1ZQvu5RqfeoQrCEVQU0J8IqTHUXEeZpGB1UVMnOIWNw4FOY
-	 gcrDZ/yK1HhTTyzHqsF8TXFdUxO35DSOJ/5rDaU/7CftB8IHYYXwWUhKpPXpBwc45Qd1s
-	 q65iPHTwdvtWZaHMa/6JpVp3o/qgsqR5tfoNy2VdghNHzYqsbzufM2ZJBxZSspd6mqmxR
-	 7neSM2b+Acz3DIUIDc70ezAZY7hUxksMOiwlsweB1gUpQ5ztDxyCQzgYcs80IcG2Png==
+	t=1797875249;
+	b=lSNcXc9k/NTs+N8tahdNqtNJP/NsMuMvQfxW4KFWgP7ZbSzUHp3pfx1dM8rJxTqZB8m/
+	 3H7Em13kIXsySisHPLn5VxjRGeINceujsdoUqpS0hggaXSA1kwlKv+8BTp634uPAHxI0s
+	 6aTErKhQhute9VMbKPsVtHKbviTvQHDXzRPZSsWZ2xPXaeyRoCeScL9Cb0h4ft26z8w4j
+	 yaJ2U3xuWiuUZpIWFXS0K4cafeUV+X+jcijcTsbxBiXei8qc0zjbKzxT/YzkItdGSi8Mc
+	 ziFLb4A0z25uS+AMs6/axZOTg77Ifxfygo8gXZlvnAyM1OsloYh4DqzTKnvLcSz3k3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875249;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=GUvFNwxZUeOhGv86tE2Xa9KKSIyJOnC7pSjFedmbsik=;
-	b=xgyY+ZvJXLutzAEOexFRJn48wda0++x84kllvq9rVFOspck5OtP7hSSAcYl8VxanRLeS
-	 hWHW6ymD8loAwJqPbU2ejlTK5mfaXpnS0IfCkZV5PsLuyixBcMzujmF65KE7XFm9wswyP
-	 /qc/aGVN+wh0g2qHT+AAbs7B9qQk4YkpR3HuPpJ0eGil5VibdMbAK8jJBXrN+gp8+IxLG
-	 DOxhL9OfjKf4CJQERjgE0mbmoRYXmPGm1mw+YZ4ahDnq4LBFauZSjcnlKe+fxULjuxs8c
-	 N5Aevixpt4k0iZA28tqHH5iIjc1DVLU4xlRiR9gAY0ld5/BMjzHE17WyPJBGJWasWqQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=;
+	b=icvgq+IbVY+m13dRHdqCzmHTj9/hPBjx2/IQ9iEUjGRzT+vzmyShMIHgJO4ddfDrmM6e
+	 9+GTI3yGnw2HSetcYoT3lGxjlINcQ1ZDeqqosRa4vJ6RSr5JJmjr6wbYP9Amng/OGRRdv
+	 DyEs8h01uXk329Uq3q6dI9l/JZTVnKrL9aUfA6Stea25+duklrrwFQnbI4FnqkzSBc3dI
+	 DA6J6x9RkpEnIh51UuxK9JfNIijD2/jlMMb4w56iIMTbfWetHE5KeuJ0jd7ehUICuzIAC
+	 wWENBzSsq/s7UcgbJvNs4nCwpYNDYuuAx/xdBe4uOJU7xCWRLqtRNNJV7JqGJ4Fdbqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mP+ywTPv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH+HL9Hy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B3B60D31C8;
-	Mon, 21 Dec 2026 17:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 692B261949CF;
+	Mon, 21 Dec 2026 17:47:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mP+ywTPv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CC8D1F000E4;
-	Mon, 21 Dec 2026 17:47:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH+HL9Hy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EF31F008B5;
+	Mon, 21 Dec 2026 17:47:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875253;
-	bh=GUvFNwxZUeOhGv86tE2Xa9KKSIyJOnC7pSjFedmbsik=;
+	s=k20260515; t=1797875249;
+	bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mP+ywTPvBi60LymtK6hAP9BjEHyF9kFnfqSlNVKF4pvKx338fICtqDtIVzN3CsFx/
-	 j7pL7llCXmgXn44bcd/j7G8aDlmABveTtq4U4Hf0OOnvivwFKiRhMyp3jmAGO/wBKe
-	 WUbhbxxrJAAdqIs4PHQfRg+nbgrmn3mtiGuzwqi89/Btxahgn3Fdo6c7YmewDzYpRW
-	 MJrxyEMVECVkvP2GdPMsl5K86BLUJXeqHZqHCcyzbi3sbLJFCQ30zaZyTAhmuuX+B+
-	 PzfgNEP4KztTrEfDpDqNEvgIVBMwuxdoeq4+OwUl1EwPmBbyzJkyoOBdch37V+lxpc
-	 m7p4R4KUbz3yw==
+	b=DH+HL9HyWnKAJ+HYEDmy6UhbeY2q5B/u31klCgRQjrHaIOKhTSawf7Eg55/7cc8iY
+	 Z0uEq00ZpF0qIUPy5mmsU8APCdvDiUOeApoaBsJwCbgG0Uf/3gLcuRV4leoHLiGAIP
+	 QFKXXVm+C/nsDasVSEOlDH5tX2zgb7OGfXNRwN1Diklv3M4gEtn3nfk47omP578e2E
+	 T998LgzPPWAFrYZEZLncOXNLMbx+65g7pugppAKP+ZSftiZLWMdgN6HIXM8IKjirc0
+	 fFO+yQkh+zAFJvWdvSDsRV6ZGStdwrtfGEydi28q5tp53NVSXO1jRd4L0PsfVBIIVA
+	 vwTgfgNPdbqMg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Patryk Pilichowski <pat.pilichowski@gmail.com>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Brian Masney <bmasney@redhat.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	mturquette@baylibre.com,
+	sboyd@kernel.org,
+	afaerber@suse.de,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-actions@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] platform/x86: msi-ec: Add MSI Katana 15 B13VFK EC firmware
-Date: Mon, 21 Dec 2026 12:07:16 -0500
-Message-ID: <20261221171316.1184659-1121-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] clk: actions: owl-pll: cast delay to unsigned long for udelay()
+Date: Mon, 21 Dec 2026 12:07:14 -0500
+Message-ID: <20261221171316.1184659-1119-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,188 +68,299 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Patryk Pilichowski <pat.pilichowski@gmail.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit c61adb22fef8a6ba16fa2c040ca45479877ff124 ]
+[ Upstream commit e9e54518246f84aa07a12930a9f3d6f5b060eca2 ]
 
-Add the EC firmware string '1585EMS1.115' to ALLOWED_FW_10. This
-enables battery charge thresholds on the MSI Katana 15 B13VFK
-(MS-1585).
+The 'delay' field in struct owl_pll_hw is u8, but udelay() internally
+compares its argument against MAX_UDELAY_MS * 1000 (2000). Since a u8
+can never exceed 255, the compiler warns of a tautological comparison
+that is always false:
 
-The out-of-tree msi-ec driver groups this firmware with 1582EMS1.107
-and 1583EMS1.109, which are already in ALLOWED_FW_10. An independent
-report for the same model and firmware confirms the same charge
-control encoding.
+  drivers/clk/actions/owl-pll.c:189:2: error: result of comparison of
+  constant 2000 with expression of type 'u8' is always false
 
-Tested on MSI Katana 15 B13VFK with EC firmware 1585EMS1.115:
-writing charge_control_end_threshold updates EC register 0xd7 as
-expected (80 -> 0xd0, 100 -> 0xe4). With AC connected and the
-battery at 87%, the battery was charging with the threshold at 100;
-writing 80 stopped charging ("Not charging"). Charging resumes 10%
-below the end threshold, which matches charge_control_start_threshold.
-Keyboard backlight (0xd3) and cooler boost (0x98) also match this
-configuration.
+Cast the delay value to unsigned long to widen the type and silence the
+W=1 warning without changing behavior.
 
-Link: https://github.com/BeardOverflow/msi-ec/issues/185
-Signed-off-by: Patryk Pilichowski <pat.pilichowski@gmail.com>
-Link: https://patch.msgid.link/20260925125628.69826-1-pat.pilichowski@gmail.com
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Assisted-by: LLM
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Signed-off-by: Brian Masney <bmasney@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Should c61adb22fef8a ("platform/x86: msi-ec: Add MSI Katana 15 B13VFK
-EC firmware") go into 7.3.6?
+Backport `e9e54518246f8` to the checked-out **Linux v7.3.6** tree. I
+reproduced the build failure with Clang 21.1.8 and the ARM
+`multi_v7_defconfig`. The unmodified `owl-pll.o` built with default
+warnings, warned with `W=1`, and failed with `W=1e`. Applying the one-
+line cast made both strict builds pass. The patch applies cleanly and
+preserves the delay value passed to the hardware callback.
 
-Yes. It adds one firmware string to an existing match list, which works
-like a new device ID. It applies cleanly here, and two earlier msi-ec
-firmware additions of the same kind already went to stable.
+### Phase 1 — Commit message
 
-### Phase 1: Commit message
-- **1.1** Subsystem `platform/x86: msi-ec`, verb "Add". It adds an EC
-  firmware ID so the Katana 15 B13VFK is supported.
-- **1.2** Tags: `Link:` to the out-of-tree msi-ec GitHub issue #185,
-  author SoB (Patryk Pilichowski), `Link:` to the patch.msgid,
-  `Reviewed-by:` and SoB from Ilpo Järvinen (pdx86 maintainer). There is
-  no Reported-by, Tested-by, Fixes or Cc: stable.
-- **1.3** The driver refuses to load for unknown EC firmware. This
-  laptop's string `1585EMS1.115` is missing, so it gets no battery
-  charge thresholds, keyboard backlight or cooler boost. The author
-  tested it on the hardware: register 0xd7 encoding (80 -> 0xd0, 100 ->
-  0xe4), charging stops at the threshold, and keyboard backlight (0xd3)
-  and cooler boost (0x98) match CONF10.
-- **1.4** This is not a hidden fix. It is the "new device ID for an
-  existing driver" exception.
+| Step | Record |
+|---|---|
+| 1.1 | **Record:** `clk: actions: owl-pll` is the subsystem prefix. The
+verb is **cast**. The stated intent is to widen the delay argument at
+the `udelay()` call site. |
+| 1.2 | **Record:** The complete trailers are `Assisted-by: LLM`,
+`Signed-off-by: Rosen Penev <rosenp@gmail.com>`, and `Signed-off-by:
+Brian Masney <bmasney@redhat.com>`. There are no reporter, tester,
+reviewer, acknowledgement, link, `Fixes:`, or stable trailers. |
+| 1.3 | **Record:** The author reports a compiler diagnostic at `owl-
+pll.c:189`. The ARM macro compares its argument against 2000, while the
+driver supplies a `u8` whose maximum is 255. The message identifies
+`W=1` and gives the diagnostic. It names no affected kernel version or
+runtime symptom. |
+| 1.4 | **Record:** This is an explicit build fix. Its practical
+consequence is that enabling warnings as errors prevents the driver
+object from building. |
 
-### Phase 2: Diff
-- **2.1** One line added to `ALLOWED_FW_10[]` in
-  `drivers/platform/x86/msi-ec.c`. No function changes.
-- **2.2** Before: `load_configuration()` finds no match, prints
-  "Firmware version is not supported", and `msi_ec_init()` returns
-  -EOPNOTSUPP. After: CONF10 is used and the battery hook is registered.
-- **2.3** Category: hardware enablement (ID/allowlist entry).
-- **2.4** The change is obviously correct. The string appears in no
-  other list in this tree, so it cannot steal a match from another
-  config. Only machines that report exactly this firmware string see any
-  change.
+### Phase 2 — Diff and correctness
 
-### Phase 3: Git history
-- **3.1** The match logic (`match_string()` over
-  `CONFIGS[i]->allowed_fw`) dates from the driver's introduction,
-  392cacf2aa10d. CONF10 is in the `CONFIGS[]` array at line 1225 here.
-- **3.2** No Fixes: tag to follow.
-- **3.3** Since v7.3, mainline has three sibling firmware additions
-  (81eb2b361ebf8 GL65, c61adb22fef8a, 68f1b80d34d3a Creator Z16) and
-  a102207eaf4a1. That last one is already here as df9025ae12811. This
-  commit stands alone.
-- **3.4** The author is a one-off contributor. The pdx86 maintainer
-  reviewed and applied it.
-- **3.5** No prerequisites.
+| Step | Record |
+|---|---|
+| 2.1 | **Record:** One file, one hunk, `+1/−1`, entirely within
+`owl_pll_set_rate()`. [Changed call site](/home/sasha/linux-
+cve/drivers/clk/actions/owl-pll.c:189) |
+| 2.2 | **Record:** On the normal programmable-PLL path, the driver
+writes the rate register and then waits. The patch changes
+`udelay(pll_hw->delay)` to `udelay((unsigned long)pll_hw->delay)`.
+Fixed-frequency PLLs take an earlier return. |
+| 2.3 | **Record:** The diagnostic comes from the comparison inside the
+constant-argument arm of the `udelay()` macro. Clang diagnoses that
+expression even though the variable-delay path is used here. The cast
+retains every possible `u8` value and removes the narrow-type
+diagnostic. [ARM macro](/home/sasha/linux-
+cve/arch/arm/include/asm/delay.h:82) · [Field
+declaration](/home/sasha/linux-cve/drivers/clk/actions/owl-pll.h:32) |
+| 2.4 | **Record:** The fix is confined to the argument. Disassembly
+under identical `W=1` flags showed different register allocation and
+instruction ordering, but both objects load the same unsigned byte, pass
+it in `r0`, and call the same `arm_delay_ops.udelay` function after
+`regmap_write()`. |
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` finds only v1, which is the version applied. The
-  thread has the patch plus Ilpo's b4-ty "applied" reply. There were no
-  objections and no stable discussion.
-- **4.2** Sent to teackot (msi-ec author), Hans de Goede and Ilpo, with
-  platform-driver-x86 and LKML on Cc.
-- **4.3** I did not fetch the GitHub issue.
-- **4.4** Single patch, not part of a series.
-- **4.5** Stable history: ~/stable-queue `releases/` shows earlier msi-
-  ec firmware additions shipped in stable:
-  - "Add support for MSI Pulse GL66" went into 6.12.111 and 6.18.53.
-  - "Add MSI Katana GF76 11UEK EC firmware" went into 6.12.117 and
-    6.18.61.
+### Phase 3 — Git history
 
-### Phase 5: Semantics
-- **5.1–5.4** The only affected code is the `__init` path
-  `msi_ec_init()` -> `load_configuration()` -> `match_string()`. It runs
-  at module load, and only on machines whose EC reports this exact
-  string.
-- **5.5** The pattern is the same as every other `ALLOWED_FW_*` entry.
+| Step | Record |
+|---|---|
+| 3.1 | **Record:** Blame attributes both the `u8 delay` field and its
+use here to `9831289f6f629` (“clk: actions: Add configurable PLL
+delay”). It replaced a fixed wait to support different S500 PLL delays.
+It first appeared in the v5.1 cycle and is an ancestor of local `HEAD`.
+This dates the source pattern, not the first compiler diagnostic. |
+| 3.2 | **Record:** There is no `Fixes:` target. I inspected the
+introducing commit identified by blame instead. |
+| 3.3 | **Record:** The two later local changes to this file were
+`bab79506fd16d` (redundant assignment) and `234b3015358e4` (rate
+determination). The local file still matches the candidate’s parent blob
+exactly. |
+| 3.4 | **Record:** Rosen Penev has other clock-driver build changes,
+including DaVinci `COMPILE_TEST` support and Nuvoton build coverage. The
+Actions-specific author search found only this patch. Brian Masney, the
+committer and second signatory, is listed as a common-clock maintainer.
+|
+| 3.5 | **Record:** No prerequisite was identified. The cast uses an
+existing C type, the underlying delay callback already accepts `unsigned
+long`, and the patch builds standalone. |
 
-### Phase 6: This tree
-- **6.1** The tree is v7.3.6. `ALLOWED_FW_10` has `1582EMS1.107` and
-  `1583EMS1.109` but not `1585EMS1.115`.
-- **6.2** `git apply --check` of the upstream patch succeeds cleanly.
-- **6.3** No other fix for this model is present.
+### Phase 4 — Mailing-list evidence
 
-### Phase 7: Subsystem
-- PERIPHERAL: one x86 laptop platform driver. It is actively maintained
-  and regularly gets firmware ID additions.
+| Step | Record |
+|---|---|
+| 4.1 | **Record:** `b4 dig` matched the patch by patch ID. Brian Masney
+asked for a subject typo correction, clarification that the warning
+appears with `W=1`, and an updated assistance trailer. V2 addressed
+those points with the same code change. It was the latest revision
+found. The retrieved discussion contained no technical objection or
+stable nomination. [V1
+review](https://lore.kernel.org/all/aqSWlPP4YfAi15rE@redhat.com/) · [V2
+submission](https://lore.kernel.org/all/20260912000527.231245-1-
+rosenp@gmail.com/) |
+| 4.2 | **Record:** `b4 dig -w` confirmed the clock maintainers Stephen
+Boyd, Brian Masney, and Jerome Brunet, the Actions maintainers Andreas
+Färber and Manivannan Sadhasivam, and the clock, ARM, Actions, and
+kernel mailing lists were included. Masney replied. The recipient list
+establishes no review by the other recipients. |
+| 4.3 | **Record:** The author supplied the compiler diagnostic. The
+archive search found the submissions and review, with no separate bug
+report or affected-user count. |
+| 4.4 | **Record:** V2 was a single patch. The author-and-subject search
+returned V1 and V2, and the maintainer’s reply identified it as `1/1`.
+[Maintainer reply](https://lore.kernel.org/all/178965838714.360090.14541
+070378650623903.b4-ty@b4/) |
+| 4.5 | **Record:** A stable-list search for `owl-pll` and `delay`
+returned no matches. The verdict rests on the local build result. |
 
-### Phase 8: Impact and risk
-- **8.1–8.2** Affects owners of the MSI Katana 15 B13VFK (MS-1585) with
-  this EC firmware, every time the module loads.
-- **8.3** Today the driver refuses to load on this laptop, so there is
-  no charge-threshold control (battery longevity), keyboard backlight
-  control or cooler boost. That is a hardware-enablement gap, not a
-  crash.
-- **8.4** Benefit is moderate for affected users. Risk is close to zero:
-  one string, inert on all other machines, and the register layout was
-  confirmed on hardware.
+### Phase 5 — Code semantics and reachability
 
-### Phase 9: Synthesis
-- **For:** device-ID-style exception, a one-line addition to an existing
-  driver, tested on real hardware, maintainer-reviewed, clean apply, and
-  stable has taken the same kind of change before.
-- **Against:** it fixes no crash or corruption.
-- **Stable rules:**
-  1. Obviously correct and tested: PASS
-  2. Real user issue: PASS (the driver does nothing on this model)
-  3. Important issue: PASS under the ID/quirk exception
-  4. Small and contained: PASS (+1 line)
-  5. No new features or APIs: PASS (no new interfaces, only a new
-     matched firmware)
-  6. Applies to this tree: PASS
-- **Exception category:** device ID / hardware allowlist entry for an
-  existing driver.
+| Step | Record |
+|---|---|
+| 5.1 | **Record:** `owl_pll_set_rate()` is the only modified function.
+|
+| 5.2 | **Record:** Its sole direct reference is the `.set_rate` entry
+in `owl_pll_ops`. The Owl PLL declaration macros attach those operations
+to clocks. The common clock framework dispatches through
+`core->ops->set_rate`. [Operations table](/home/sasha/linux-
+cve/drivers/clk/actions/owl-pll.c:194) · [Framework
+dispatch](/home/sasha/linux-cve/drivers/clk/clk.c:2507) |
+| 5.3 | **Record:** The callback obtains the PLL setting from
+`_get_pll_table()` or `owl_pll_calculate_mul()`, updates the register
+through `regmap_read()` and `regmap_write()`, then calls `udelay()`. |
+| 5.4 | **Record:** A runtime rate request can follow `clk_set_rate()` →
+`clk_core_set_rate_nolock()` → `clk_change_rate()` → the Owl callback.
+The build failure occurs while compiling the function and requires
+neither hardware nor a userspace clock request. |
+| 5.5 | **Record:** The only other `udelay()` in `drivers/clk/actions/`
+is `udelay(1)` in the reset driver. The similar Palmas and MMP clock-
+driver calls use `int` and `unsigned int` delay fields, respectively. |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record |
+|---|---|
+| 6.1 | **Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+at `1a0388846138`. The uncast call is present at line 189, and the local
+32-bit ARM header defines `MAX_UDELAY_MS` as 2. |
+| 6.2 | **Record:** `git apply --check --verbose` passed. The checkout,
+`HEAD`, and candidate parent all have the same driver blob,
+`869690b79cc16`. No backport adjustment is needed. |
+| 6.3 | **Record:** Path-limited history found the configurable-delay
+introduction. The reproduced diagnostic confirms that no equivalent fix
+is effective in this checkout. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record |
+|---|---|
+| 7.1 | **Record:** **PERIPHERAL**, in the requested classification. The
+affected file implements the Actions Semiconductor Owl PLL provider.
+`CONFIG_CLK_ACTIONS` includes `owl-pll.o` and depends on `ARCH_ACTIONS`
+or `COMPILE_TEST`. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/clk/actions/Kconfig:2) · [Object
+selection](/home/sasha/linux-cve/drivers/clk/actions/Makefile:3) |
+| 7.2 | **Record:** Local Actions clock history shows ongoing but
+intermittent maintenance, including rate-callback conversions in January
+2026. Blame shows the delay expression itself has persisted since 2019.
+|
+
+### Phase 8 — Impact and risk
+
+| Step | Record |
+|---|---|
+| 8.1 | **Record:** The verified affected population is builders
+compiling the Actions clock driver for 32-bit ARM with Clang and extra
+warnings. The tested `multi_v7_defconfig` enables `ARCH_ACTIONS`,
+`CLK_ACTIONS`, and `CLK_OWL_S500`. |
+| 8.2 | **Record:** With Clang 21.1.8, compiling the object was
+sufficient. Default flags produced no diagnostic, `W=1` produced the
+warning, and `W=1e` made it fatal. Kbuild also enables `-Werror` through
+`CONFIG_WERROR`. There is no runtime trigger for this failure. [Warning
+selection](/home/sasha/linux-cve/scripts/Makefile.warn:113) · [Warnings-
+as-errors selection](/home/sasha/linux-cve/scripts/Makefile.warn:201) |
+| 8.3 | **Record:** **MEDIUM** severity. A strict build stops before
+producing the object. No runtime failure was reported in the patch
+discussion. |
+| 8.4 | **Record:** The benefit is concrete for strict ARM builds.
+Regression risk is very low because the cast preserves the delay value,
+as confirmed in the generated code, and leaves the driver interface
+intact. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for backporting is the reproduced build
+error, successful patched build, exact preimage match, and value-
+preserving one-line change. The limiting factor is that default-warning
+builds already succeed. Hardware execution and the number of affected
+builders remain unverified. Neither is needed to establish the compiler
+failure.
+
+**9.2 Record:** The local stable rules explicitly include build errors.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Value-preserving cast,
+successful strict ARM object build, disassembly checked. |
+| Fixes a real user-affecting bug | PASS | The original object build
+exits with an error under `W=1e`. |
+| Important issue | PASS | Reproducible build blocker in a supported ARM
+configuration. |
+| Small and contained | PASS | One changed line in one driver callback.
+|
+| No new feature or API | PASS | Only the type of the delay argument
+expression changes. |
+| Applies to this tree | PASS | Exact parent blob, clean apply check,
+successful patched build. |
+
+**9.3 Record:** The applicable exception is a **build fix**.
+
+**9.4 Record:** The verified strict-build failure and very low
+regression risk justify backporting this commit to v7.3.6.
 
 ### Verification
-- [Phase 1] Parsed tags: Reviewed-by and SoB from Ilpo Järvinen, two
-  Link: tags, no Fixes or Reported-by.
-- [Phase 2] Diff is +1 line in `ALLOWED_FW_10[]`. `grep` shows
-  `1585EMS1.115` appears nowhere else in msi-ec.c here.
-- [Phase 3] Read `load_configuration()` and `msi_ec_init()` (lines
-  1399–1442): an unmatched firmware returns -EOPNOTSUPP and the battery
-  hook is not registered. `&CONF10` is in `CONFIGS[]`.
-- [Phase 3] `git log origin/master` gives upstream c61adb22fef8a, first
-  in next-20261016. The siblings are independent.
-- [Phase 4] `b4 dig -a`: only v1, at patch.msgid
-  20260925125628.69826-1-pat.pilichowski@gmail.com. Read the mbox: the
-  only reply is the maintainer's "applied". Recipients include the msi-
-  ec author and the pdx86 maintainers.
-- [Phase 4] ~/stable-queue releases contain the earlier msi-ec firmware
-  additions in 6.12.111/117 and 6.18.53/61.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  succeeds cleanly.
-- UNVERIFIED: the contents of GitHub issue #185 (not fetched). The
-  decision does not depend on it.
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate with a path-limited subject search. `git
+show -s --format=fuller` verified the subject, body, authorship, and
+complete trailers. |
+| 2 | `git show --numstat -p` established the single-line change. Read
+the local function, field declaration, and ARM macro. Compared both
+compilations with `llvm-objdump -dr` to verify the delay argument and
+call. |
+| 3 | Ran line-limited blame, inspected `9831289f6f629`, and checked
+ancestry against `v5.0`, `v5.1-rc1`, `v5.1`, and `HEAD`. Ran path-
+limited file, author, and function-name history searches and checked
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Direct web fetches failed, so I
+retrieved both complete threads with `lei q --no-save` and searched the
+public and stable archives. The retrieved messages verified revisions,
+recipients, review feedback, and single-patch scope. |
+| 5 | Semcode was unavailable. `git grep` and source reads traced the
+operations table, S500 clock registration, framework dispatch, callees,
+and neighboring delay calls. |
+| 6 | Checked the exact release tag, Makefile version, driver blob IDs,
+working-tree contents, related history, and forward patch applicability.
+|
+| 7 | Read the Actions Kconfig, Makefile, and maintainer entries.
+Inspected the latest 20 local commits under `drivers/clk/actions/`. |
+| 8 | Built only `drivers/clk/actions/owl-pll.o` from isolated v7.3.6
+sources. Initial scratch setup omitted several Kbuild inputs. After
+restoring them from `HEAD`, the default, `W=1`, and `W=1e` checks
+completed. The original strict build exited 2 at line 189. Patched `W=1`
+and `W=1e` builds exited 0 without diagnostics. |
+| 9 | Checked the local stable rules and mainline ancestry. Removed the
+scratch directory and verified the checkout’s driver still matched
+`HEAD`. No full kernel link or hardware test was performed. |
 
 **YES**
 
- drivers/platform/x86/msi-ec.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/clk/actions/owl-pll.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/msi-ec.c b/drivers/platform/x86/msi-ec.c
-index 268b24c781c9d..86d4880474ad6 100644
---- a/drivers/platform/x86/msi-ec.c
-+++ b/drivers/platform/x86/msi-ec.c
-@@ -826,6 +826,7 @@ static struct msi_ec_conf CONF9 __initdata = {
- static const char * const ALLOWED_FW_10[] __initconst = {
- 	"1582EMS1.107", // GF66 11UC
- 	"1583EMS1.109", // Pulse GL66 12UEK
-+	"1585EMS1.115", // Katana 15 B13VFK
- 	NULL
- };
+diff --git a/drivers/clk/actions/owl-pll.c b/drivers/clk/actions/owl-pll.c
+index 869690b79cc16..5e30ce35f2f5e 100644
+--- a/drivers/clk/actions/owl-pll.c
++++ b/drivers/clk/actions/owl-pll.c
+@@ -186,7 +186,7 @@ static int owl_pll_set_rate(struct clk_hw *hw, unsigned long rate,
  
+ 	regmap_write(common->regmap, pll_hw->reg, reg);
+ 
+-	udelay(pll_hw->delay);
++	udelay((unsigned long)pll_hw->delay);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
