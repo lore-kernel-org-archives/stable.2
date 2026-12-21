@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873270;
-	b=2pekz2DKIPod7Xleh7sLKLDC3QJY2YiPGU2fmx2SZZpYUL7aZnlyZ9BwMU29ivCJMFbz
-	 nSL7ME/V+sqtMWUVuS9wviynOSE1fxOBJZyRxQRvPSI/a8EVxl8WrYAaCLY9j1OmIM/tN
-	 x8k9JTTV0XOVen3jLKyAJtqqXtha2cW7TOSAAyF0d0Zu2wGEpJeV7ctUTOuHHTk+V0WBq
-	 idxTxfiIVV+hZ23CmUzdZVhcwG28QD3DcF5Rlv05cM44Zin33mxFvkwk5v+Rj/3eFPd6C
-	 87m8tXf/bb1YNbViENbiGwKxNSl/cyaWBJ662M3MUuhYK7MUKmSyYydVWa5HfSj1IuA==
+	t=1797873266;
+	b=YcOYbFC59TYHSTmg4vhJyt+S5yNQWs7cFIAX/HkKhPc/CW3PUq7cR3ClApqxN3YpFWTu
+	 8K6DbVjn3UCgHK+t9+OsfQvkPYqlK7vZ01nvFdhO5emToNKwoyMe1ik4nbIQBjcJJh538
+	 FAydZsvYlsQ6jXZZBFUBDI+X4iVhBuM3vO1acVHKl9VViMC1YqTxqW95EMv0cpKI96XK4
+	 NnVxu8h8gCzcPf1r1dSa5tf5+r8oHXaAXzn8AB8HnlXION962I4lBW1frYOJZU4NKoLCc
+	 7ybN/VUJu2Juzjw7n8Nm/5OTzKyELuV/Vu0oS2CM1EogiD+4pSFTYQALWYWCaOwuGxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873266;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1NGbqRUGPLs13YmozzQggZOwV+Ucj1kbYBdYD4Ubk7E=;
-	b=bddPhP1E38Q4Ko6nm5mNleQDwU1bHduXECJOO7SBu7usUYE3e4cQtBSDGoPvs+8eJric
-	 Ecft0lGjoZiGpw9BJ8onvpXuCWWsgk2drrlX4n/Iy6vJVFPXDdkn7GPgqVKyBv6SeiZBJ
-	 ZtoRrtKEg/+7zcCoD0avzAzTISAYHMDh9FXTBpNsdZeg9ViglfApWEcOGI5vu3fKU20Cn
-	 HUahb194uOieIZslOKokpnA/XeQJwHleJ94NLxlfaeIofvdRxaRUzvlYUHe4s9Dyfw8OT
-	 J2IJMnp9gt3BB9ANUFCDLuc4lTW1ZyVdEIWzjYjz6t52B3EabZWn2bS3sGi6o2XXhnw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=xt3QLr3eJKHq4WjkutDgAziibMGq+1RvXBo2mjUoC7o=;
+	b=Rx73qp/qRAf7D0NNE8btGKj4jpjQENSy3mOi7k70vurqBYlmsNrLdA1BRqQQcYsA/r6g
+	 61ofxBHEGM5srnmTzB2lf+89Y12f+3hvHJ9bJKDSCxrQgTX0G6EziKEw8dewhtnXCXj4I
+	 TThx3w1mwCnfjhPMrGajY15D97Je/Tb1C0KzOYD24uQsn+saSEJ+jiT7ej0SIzFFZUxT3
+	 G+NCEimsPc2hiQ1lSQQRF+/xYBtI4uMUpbMjuejkznl4VfZtlEG2JwCgYYmaOTMcfJ/Ww
+	 EPRiGOUcWketBLY10xPh2VWc1oyDP/UmL3mTJUv+FCmngptyY28T91IFvnLbVrqzA0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM6jv1h2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjJpd04J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFEA60A3803;
-	Mon, 21 Dec 2026 17:14:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6F5606A68E;
+	Mon, 21 Dec 2026 17:14:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fM6jv1h2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308DD1F00AC4;
-	Mon, 21 Dec 2026 17:14:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EjJpd04J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8679A1F000E8;
+	Mon, 21 Dec 2026 17:14:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873270;
-	bh=1NGbqRUGPLs13YmozzQggZOwV+Ucj1kbYBdYD4Ubk7E=;
+	s=k20260515; t=1797873266;
+	bh=xt3QLr3eJKHq4WjkutDgAziibMGq+1RvXBo2mjUoC7o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fM6jv1h2204qmZ9vyDZ8Jd4JsedDr/V1aQsBWkHp38dJM5zla+x2zVU7qw0eBghVJ
-	 2M+/NzcuJFs9DC4PZeEN7y5Rs52h7+l/B+Q+5Ui0KUaFF/K95+EyiksXwC//NgL4Ck
-	 QGG+f3VktNLDrV5WZEzypdKhoFhUXcb7t10hig/5TVWDXiq7pCX6X/G2CJOD5w3dsF
-	 DQC5ZV3Meu+yUrhTBZLNPnylhLZoSkm0Z+mchTsikBV3UINIg6UBWoLdfDHb15JvU1
-	 iUo8EyJhrSDtJ1SzuiyBHikVE5oip8YrwfMN5bjqetgC4cueKk09JGTrW22hdd3SGS
-	 x6/slXZRQtmEQ==
+	b=EjJpd04JpyemveoM4FdJpdTe5Fr5WBYAHX2/bAt7FYFBnkr43p+sGRtsVeCnoBlSx
+	 kmeL2YdrN/sRI0fw7Iily1JflhFQzQwr+695qEI2XaLdsNIElfdh27x022MWt7zTOz
+	 55z1Gw7wJopxvRiRK6fBQqHh6g4S5u7hKVIjBeC81cwEqjTS/3pD1bv/jHUuDneAn1
+	 uSPC3Zgml6YfnC2lXI101ngpUPnzosWkm6eDYi0d6QxKxnr3apbnw1zdXPoqq+k9NJ
+	 DpFTUawIiE3Apc7w8UFJ9Evek8xjTKDqhaEl9G10eaqk9rlU56IJ2wKS1qPc0TsdNr
+	 sJAYiZYgIAtTQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michael Bommarito <michael.bommarito@gmail.com>,
-	Richard Weinberger <richard@nod.at>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: =?UTF-8?q?Gon=C3=A7alo=20Miranda?= <me@goncalom.dev>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	anton.ivanov@cambridgegreys.com,
-	johannes@sipsolutions.net,
-	linux-um@lists.infradead.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	alsa-devel@alsa-project.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] um: virtio_uml: fix heap overflow in vhost_user_get_config()
-Date: Mon, 21 Dec 2026 11:49:14 -0500
-Message-ID: <20261221171316.1184659-39-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ALSA: hda/conexant: Add quirk for Acer Aspire Go 16 mic mute LED
+Date: Mon, 21 Dec 2026 11:49:12 -0500
+Message-ID: <20261221171316.1184659-37-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,294 +65,231 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michael Bommarito <michael.bommarito@gmail.com>
+From: Gonçalo Miranda <me@goncalom.dev>
 
-[ Upstream commit e6d11b42861a469a66b1576f7dade053343cfd03 ]
+[ Upstream commit dbfd3fb74ce4adb7a87da975ba0250b8aa6c571e ]
 
-vhost_user_get_config() sizes its reply buffer from header + payload:
+The Acer Aspire Go 16 (AG16-71P) uses a Conexant SN6180 codec
+(subsystem ID 0x1025:0x1937) with the microphone mute LED wired
+to GPIO4. Add a quirk entry so the kernel drives the LED in sync
+with the microphone mute state.
 
-	size_t payload_size = sizeof(msg->payload.config) + cfg_size;
-	size_t msg_size = sizeof(msg->header) + payload_size;
-	...
-	msg = kzalloc(msg_size, GFP_KERNEL);
+The fixup reuses the existing cxt_setup_mute_led() helper with
+mask 0x10, matching the behavior verified on the hardware.
 
-but then receives the response with msg_size as the payload cap:
-
-	rc = vhost_user_recv_resp(vu_dev, msg, msg_size);
-
-vhost_user_recv() reads the header, then full_read()s header.size bytes
-into &msg->payload after checking only "size > max_payload_size". The
-payload area is msg_size - sizeof(msg->header) == payload_size bytes, so
-passing msg_size as the cap lets a peer set header.size up to msg_size
-and write sizeof(struct vhost_user_msg_header) (12) bytes past the end
-of the kzalloc(msg_size) buffer -- a slab out-of-bounds write of
-peer-controlled content.
-
-Pass payload_size, which is the size the payload area was allocated for.
-
-A malicious or compromised vhost-user backend triggers this during
-device probe (vu_get -> vhost_user_get_config) with no guest action,
-which matters in the confidential-computing model where the guest does
-not trust the device backend.
-
-Assisted-by: Claude:claude-opus-4-8
-Signed-off-by: Michael Bommarito <michael.bommarito@gmail.com>
-Reviewed-by: Richard Weinberger <richard@nod.at>
-Link: https://patch.msgid.link/20260622124750.1694957-1-michael.bommarito@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Gonçalo Miranda <me@goncalom.dev>
+Link: https://patch.msgid.link/20261012110024.25310-1-me@goncalom.dev
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e6d11b42861a` to the checked-out Linux v7.3.6 tree.** Its
-UML virtio driver allows a backend reply to write up to 12 bytes past
-the requested heap allocation. The patch corrects one receive limit,
-applies cleanly, and preserves valid configuration reads. I tested the
-fixed functions with mocked transport I/O. [Local receive
-check](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:156) ·
-[Affected call](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:571)
+The commit should be backported to this tree (v7.3.6). It is a standard
+hardware quirk: one subsystem-ID entry that reuses a helper the tree
+already has, and it applies cleanly.
+
+## Phase 1: Commit message
+- **Step 1.1 Record:** subsystem `ALSA: hda/conexant`; verb "Add quirk";
+  it makes the mic-mute LED on the Acer Aspire Go 16 (AG16-71P) follow
+  the microphone mute state.
+- **Step 1.2 Record:** Author SoB from Gonçalo Miranda; `Link:` to
+  patch.msgid.link/20261012110024.25310-1-me@goncalom.dev; maintainer
+  SoB from Takashi Iwai. There is no Reported-by, Tested-by, Fixes or
+  Cc: stable. The author says the 0x10 mask was "verified on the
+  hardware".
+- **Step 1.3 Record:** The machine has an SN6180 codec, subsystem ID
+  0x1025:0x1937, with the mic-mute LED wired to GPIO4. Without a quirk
+  the driver never drives that GPIO, so the LED never shows the mute
+  state.
+- **Step 1.4 Record:** This is not a disguised fix. It is a plain
+  hardware quirk, which is an explicit stable exception category.
+
+## Phase 2: Diff analysis
+- **Step 2.1 Record:** One file, +13/−0. It adds one enum value, one
+  5-line fixup function, one `cxt_fixups[]` entry and one
+  `SND_PCI_QUIRK` line. Scope: a single-file, surgical change.
+- **Step 2.2 Record:** Before, 0x1025:0x1937 matched no quirk and the
+  GPIO4 LED was never driven. After, at PRE_PROBE the fixup calls
+  `cxt_setup_mute_led(codec, 0, 0x10)`. That registers only the mic-mute
+  LED classdev and sets `gpio_mic_led_mask = 0x10`.
+  `cxt_init_gpio_led()` (line 152) then configures the GPIO mask and
+  direction.
+- **Step 2.3 Record:** Category (h), hardware workaround: a quirk table
+  entry.
+- **Step 2.4 Record:** The fix is obviously correct. It copies the
+  pattern of `cxt_fixup_mute_led_gpio` and
+  `cxt_fixup_hp_zbook_mute_led`, and only this one SSID is affected.
+  Regression risk is close to zero.
+
+## Phase 3: Git history
+- **Step 3.1 Record:** `cxt_setup_mute_led()` came from 56b26497bb4b7
+  ("Add quirk for mute LED control on HP ZBook G5", v5.12-rc3), so the
+  helper has been in place for a long time.
+- **Step 3.2 Record:** There is no Fixes: tag. This is a new-hardware
+  quirk, so no single commit introduced a bug.
+- **Step 3.3 Record:** Upstream, the patch sits on top of b57f5571a3e88
+  (Huawei MateBook 14 SN6140). That commit is not in this tree, but it
+  only shows up in the 20-line display context of the diff above. The
+  patch's real 3-line context does not depend on it. The patch is
+  standalone, not part of a series.
+- **Step 3.4 Record:** The author is a first-time contributor with no
+  other `sound/` commits. The patch was applied by the subsystem
+  maintainer.
+- **Step 3.5 Record:** No prerequisites. `cxt_setup_mute_led`,
+  `cxt5066_fixups` and the `cxt_fixups[]` infrastructure all exist
+  locally.
+
+## Phase 4: Mailing list
+- **Step 4.1 Record:** `b4 dig -a` shows only v2, which is the applied
+  version. v2 only moved the quirk line into correct PCI SSID sort
+  order, as Takashi asked. Takashi replied "Applied to for-next branch
+  now. Thanks." There were no objections and no NAKs.
+- **Step 4.2 Record:** Recipients were linux-sound@vger.kernel.org,
+  Takashi Iwai and Jaroslav Kysela (the maintainers).
+- **Step 4.3 Record:** No external bug report. The author is the
+  hardware owner.
+- **Step 4.4 Record:** Single patch, no series.
+- **Step 4.5 Record:** Could not check. `lei` timed out and lore's
+  search returned 403.
+
+## Phase 5: Code semantics
+- **Step 5.1 Record:** Adds `cxt_fixup_acer_aspire_go_mute_led()`.
+- **Step 5.2 Record:** It is called through `snd_hda_pick_fixup(...,
+  cxt5066_fixups, cxt_fixups)` in the probe `default:` branch. The
+  SN6180 codec (`HDA_CODEC_ID(0x14f120d1)`) reaches that branch,
+  confirmed in the local file.
+- **Step 5.3 Record:** It calls `snd_hda_gen_add_micmute_led_cdev()`
+  with `cxt_gpio_micmute_update`, and that writes GPIO_DATA on NID 0x01.
+- **Step 5.4 Record:** Reached only at codec probe on a machine with
+  SSID 1025:1937.
+- **Step 5.5 Record:** There are many sibling GPIO mute-LED quirks in
+  the same table, all HP machines.
+
+## Phase 6: Local tree
+- **Step 6.1 Record:** The tree is v7.3.6. `sound/hda/codecs/conexant.c`
+  exists with every symbol the patch uses. 1025:1937 is not already
+  present.
+- **Step 6.2 Record:** `git apply --check` succeeds; all four hunks
+  apply, at offsets of −1, −62 and −66 lines.
+- **Step 6.3 Record:** No conexant changes between v7.3 and v7.3.6. No
+  existing quirk for this SSID.
+
+## Phase 7: Subsystem
+- **Step 7.1 Record:** HDA audio codec driver; PERIPHERAL, affecting
+  only this laptop model.
+- **Step 7.2 Record:** The file is active and gets regular quirk
+  additions (for example 191fe151eb85f, and b84bc6835a6b9 /
+  84f01b7c17d32 in mainline).
+
+## Phase 8: Impact and risk
+- **Step 8.1 Record:** Only owners of the Acer Aspire Go 16 (AG16-71P).
+- **Step 8.2 Record:** Every boot on that machine. Unprivileged users
+  cannot trigger anything harmful.
+- **Step 8.3 Record:** Without the quirk, the mic-mute LED does not show
+  mic mute status. That is a broken privacy indicator, not a crash.
+  Severity is LOW to MEDIUM.
+- **Step 8.4 Record:** Benefit is moderate, because the hardware works
+  correctly for these users. Risk is very low: 13 lines, gated on a
+  single SSID, using a helper with five years of history. The trade-off
+  favours backporting.
+
+## Phase 9: Synthesis
+- **Step 9.1 Record:**
+  - **For:** a standard hardware quirk; tested on the hardware; applied
+    by the maintainer; trivial and self-contained; applies cleanly here.
+  - **Against:** only LED behaviour is affected, and Takashi queued it
+    for for-next rather than for-linus.
+  - **Unresolved:** whether the stable list ever discussed it.
+- **Step 9.2 Record:**
+  1. Obviously correct and tested: PASS (copies the existing pattern;
+     verified on the hardware).
+  2. Fixes a real issue: PASS (the LED does not work on shipping
+     hardware).
+  3. Important issue: FAIL in the strict sense, since it is not a crash,
+     security bug or corruption. The quirk exception covers this.
+  4. Small and contained: PASS (+13 lines).
+  5. No new features or APIs: PASS (a quirk entry only).
+  6. Applies to the local tree: PASS.
+- **Step 9.3 Record:** Exception category: hardware quirk for an
+  existing driver.
+- **Step 9.4 Record:** YES.
 
 ## Verification
-
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `git log` on the named upstream ref identified
-`e6d11b42861a`. Subsystem `um: virtio_uml`, verb `fix`, intent to
-correct a heap overflow in `vhost_user_get_config()`. |
-| 1.2 Tags | The Git message contains `Assisted-by: Claude:claude-
-opus-4-8`, `Signed-off-by: Michael Bommarito
-<michael.bommarito@gmail.com>`, `Reviewed-by: Richard Weinberger
-<richard@nod.at>`, the `Link` below, and `Signed-off-by: Johannes Berg
-<johannes.berg@intel.com>`. It contains no `Fixes`, `Reported-by`,
-`Tested-by`, `Acked-by`, or stable `Cc` trailer. [Submission linked by
-the commit](https://patch.msgid.link/20260622124750.1694957-1-
-michael.bommarito@gmail.com) |
-| 1.3 Body | The author describes a backend-controlled out-of-bounds
-write during a configuration read and identifies device probe as a
-reachable path. The body gives the size arithmetic. It names no affected
-release and includes no crash trace or observed deployment incident. |
-| 1.4 Hidden fix | The subject explicitly identifies the bug. The
-implementation confirms a memory-safety correction. |
-
-### Phase 2 — Diff and correctness
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat` and the full diff show one file,
-`arch/um/drivers/virtio_uml.c`, one function, one hunk, **+1/−1**. |
-| 2.2 Before and after | On the normal `GET_CONFIG` reply path, the
-caller changes the receive cap from `msg_size` to `payload_size`. The
-allocation includes the header and payload. The receiver consumes the
-header separately, checks the advertised length, then reads into
-`&msg->payload`. [Allocation and call](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:548) · [Receiver](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:151) |
-| 2.3 Mechanism | The packed header has three `u32` fields and occupies
-12 bytes. The old limit therefore exceeds the destination capacity by 12
-bytes. The caller’s subsequent exact-size check runs **after** the
-payload read, too late to protect the allocation. [Wire
-layout](/home/sasha/linux-cve/arch/um/drivers/vhost_user.h:71) · [Post-
-read check](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:579) |
-| 2.4 Fix quality | The new cap equals the allocated space starting at
-the payload. I compiled the candidate’s getter and receive functions
-against the local wire header with mock I/O. Across three offsets and
-four widths, all **12 exact-size replies** returned the expected data.
-All **12 oversized header-only cases** took the `-EPROTO` path before a
-body read and left the caller’s output untouched. |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame and introduction | `git blame` attributes the current call
-spelling to `2cd097ba8c05`, which introduced the response wrapper.
-Reading that diff and its predecessor shows that **`5d38f324993f`
-introduced the bug** with the original driver: it passed `msg_size` to
-the earlier receiver, which also read into the payload. Ancestry checks
-place the introduction after v5.3 and in v5.4-rc1 and v5.4. Both commits
-are ancestors of local `HEAD`. |
-| 3.2 `Fixes` target | There is no `Fixes` trailer to follow. The
-original driver diff independently establishes the introduction. |
-| 3.3 File history | The latest 20 local file commits include mconsole
-device addition, probe lifetime handling, locking changes, and a
-`SET_MEM_TABLE` send-size fix. Inspection of the current getter confirms
-the incorrect receive cap survived them. |
-| 3.4 Author | The path-limited author log shows other UML contributions
-by Michael Bommarito, including `af421e9aed392` and `91e901c65b4da`. The
-local UML maintainer entry lists Richard Weinberger, Anton Ivanov, and
-Johannes Berg. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:28498) |
-| 3.5 Prerequisites | The patch references no prerequisite commit. The
-local function already computes `payload_size` and the receiver already
-accepts a payload cap. The candidate is an ancestor of the named
-mainline ref `origin/master`. |
-
-### Phase 4 — Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig -c e6d11b42861a` matched the
-submission by patch ID. `-a` found one revision, v1, dated June 22,
-2026. The `-m` thread contained the submission and Weinberger’s July 22
-`Reviewed-by` reply. That reply raised no objection, requested no
-change, and made no stable nomination. [Review thread](https://lore.kern
-el.org/all/20260622124750.1694957-1-michael.bommarito@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` listed all three UML maintainers, Kees
-Cook, Tiwei Bie, Michael Bommarito, `linux-um`, and `linux-kernel`.
-Weinberger is the reviewer evidenced by the thread. |
-| 4.3 Bug report | The commit link resolves through `b4` to the patch
-submission. The retrieved thread contains no separate user report,
-sanitizer result, or affected-user count. |
-| 4.4 Series | `b4 -a` and the author/subject archive searches found a
-standalone `[PATCH]` and its review. No companion patch or later
-revision surfaced. |
-| 4.5 Stable discussion | **Unverified beyond the original thread.**
-Direct lore requests returned HTTP 403, the web search returned no
-result, and the stable-list-specific `b4` query returned a server error
-after retrying with the client initialized. The broader subject query
-returned the submission and review. The verdict does not rely on stable-
-list history. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | The diff changes only
-`vhost_user_get_config()`. Semcode was unavailable, so I traced
-references with `git grep`, `rg`, and direct source inspection. |
-| 5.2 Caller | `vu_get()` is the sole direct caller. It is registered as
-the UML transport’s `virtio_config_ops.get` callback.
-[Caller](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:835) ·
-[Callback table](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:1116) |
-| 5.3 Callees | The getter allocates with `kzalloc()`, sends the
-request, receives through `vhost_user_recv_resp()` and
-`vhost_user_recv()`, then validates and copies the configuration.
-Receive errors go to `kfree(msg)`. [Getter](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:543) |
-| 5.4 Probe path | `virtio_uml_probe()` connects the backend socket and
-registers the virtio device. One concrete consumer is virtio-blk:
-`virtio_dev_probe()` dispatches to `virtblk_probe()`, which calls
-`virtblk_update_capacity()`. Its `virtio_cread()` reaches the
-transport’s `.get`. This configuration read can therefore occur during
-probe without a guest application issuing I/O. [UML
-registration](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:1227) ·
-[Virtio probe dispatch](/home/sasha/linux-
-cve/drivers/virtio/virtio.c:349) · [Block probe](/home/sasha/linux-
-cve/drivers/block/virtio_blk.c:1530) · [Capacity
-read](/home/sasha/linux-cve/drivers/block/virtio_blk.c:925) ·
-[Accessor](/home/sasha/linux-cve/include/linux/virtio_config.h:574) |
-| 5.5 Sibling paths | The other direct response-helper caller,
-`vhost_user_recv_u64()`, already passes the integer payload size. The
-separate request receiver counts its payload storage plus its explicit
-extension. Both corroborate the helper’s payload-only contract. [Integer
-reply](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:199) ·
-[Request buffer](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:386)
-|
-
-### Phase 6 — Applicability to this checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile reports `7.3.6`. The incorrect argument is
-present at line 571. Initial sandbox startup failed because `/tmp` had
-exhausted its inodes. The read-only checkout checks succeeded on retry.
-The matching project directory had no `memory` subdirectory. [Local
-call](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:571) |
-| 6.2 Clean application | `git apply --check --verbose` succeeded. Local
-`HEAD`, the working file, and the candidate’s parent all have the same
-driver blob, `7425a8548141a`. **No adjustment is needed.** |
-| 6.3 Equivalent fix | The candidate is outside local `HEAD`’s ancestry.
-A file-scoped history search found no matching corrective change. More
-decisively, the local source still performs the payload read with the
-excessive cap. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL by reach**: this is the architecture-
-specific User-Mode Linux virtio transport. Its Kconfig entry identifies
-it as the driver for virtio devices over vhost-user sockets.
-[Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:142) |
-| 7.2 Activity | The 20-entry `arch/um` history shows active
-maintenance, including time-travel scheduling and host compatibility
-fixes. Driver-specific blame dates this particular defect to the
-original implementation. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | UML instances using `CONFIG_VIRTIO_UML`, a
-configured vhost-user backend, and negotiated
-`VHOST_USER_PROTOCOL_F_CONFIG`. The getter returns early when that
-protocol feature is absent. [Feature negotiation](/home/sasha/linux-
-cve/arch/um/drivers/virtio_uml.c:510) · [Getter
-guard](/home/sasha/linux-cve/arch/um/drivers/virtio_uml.c:552) |
-| 8.2 Trigger | A configuration read must receive a malformed backend
-reply. Probe supplies an ordinary opportunity for the read. The failure
-depends on reply length and requires no timing race. A standalone
-trigger by an unprivileged guest process and real-world occurrence rates
-are unverified. |
-| 8.3 Severity | **HIGH** for the affected instance: backend-controlled
-data can be written beyond a kernel heap allocation. The code
-establishes the overwrite. A resulting panic, privilege escalation, or
-deployment incident was not demonstrated. |
-| 8.4 Risk–benefit | **High benefit for affected users, low regression
-risk.** The one-argument change rejects oversized replies before
-copying. Valid replies retain their expected size and passed the focused
-test. Live UML/backend integration remains untested here. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | In favor: a demonstrable heap bound violation,
-a verified probe caller, maintainer review, focused test coverage, and
-an exact local preimage. The exposure is limited to the configured UML
-transport. Remaining uncertainties are live integration, observed
-incidents, and wider stable-list discussion. |
-| 9.2 Stable rules | **1. Correct and tested — PASS**, from the size
-invariant and 24 mock-I/O cases. **2. Real bug — PASS**, the local
-receiver accepts more bytes than its destination holds. **3. Important —
-PASS**, kernel heap overwrite. **4. Contained — PASS**, one argument in
-one function. **5. No new feature or API — PASS**, the existing helper
-receives its intended bound. **6. Applies locally — PASS**, verified by
-blob identity and dry-run. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:8) |
-| 9.3 Exception | None needed. The patch qualifies directly as a memory-
-safety fix. |
-| 9.4 Decision | Backport the upstream hunk unchanged to this checkout.
-|
+- [Phase 1] Read the upstream commit dbfd3fb74ce4a and its tags: author
+  and maintainer SoBs and a Link only.
+- [Phase 2] Read `cxt_setup_mute_led()` and `cxt_init_gpio_led()` in the
+  local file: a mic-mute-only setup works with `mute == 0`.
+- [Phase 3] `git blame`: the helper is from 56b26497bb4b7 (v5.12-rc3).
+  `git log v7.3..HEAD -- conexant.c` is empty. b57f5571a3e88 (MateBook
+  14) is the upstream predecessor and is not in this tree.
+- [Phase 4] `b4 dig -a`: only v2. `b4 dig -w`: the maintainers and
+  linux-sound were recipients. Read the saved mbox: Takashi applied it
+  to for-next with no objections.
+- [Phase 5] Probe code: SN6180 (0x14f120d1) goes through `default:` to
+  `cxt5066_fixups`.
+- [Phase 6] `git describe`: v7.3.6. `git format-patch -1 dbfd3fb74ce4a |
+  git apply --check`: all four hunks apply cleanly with offsets.
+- **Unverified:** stable-list discussion (`lei` timed out, lore search
+  returned 403). Whether the LED misbehaves in practice on the AG16-71P
+  beyond the author's own report.
 
 **YES**
 
- arch/um/drivers/virtio_uml.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/hda/codecs/conexant.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/arch/um/drivers/virtio_uml.c b/arch/um/drivers/virtio_uml.c
-index 7425a8548141a..38e960bec9e65 100644
---- a/arch/um/drivers/virtio_uml.c
-+++ b/arch/um/drivers/virtio_uml.c
-@@ -568,7 +568,7 @@ static void vhost_user_get_config(struct virtio_uml_device *vu_dev,
- 		goto free;
- 	}
+diff --git a/sound/hda/codecs/conexant.c b/sound/hda/codecs/conexant.c
+index 91cbd728372f1..a141c94eee13b 100644
+--- a/sound/hda/codecs/conexant.c
++++ b/sound/hda/codecs/conexant.c
+@@ -302,6 +302,7 @@ enum {
+ 	CXT_FIXUP_HP_SPECTRE,
+ 	CXT_FIXUP_HP_GATE_MIC,
+ 	CXT_FIXUP_MUTE_LED_GPIO,
++	CXT_FIXUP_ACER_ASPIRE_GO_MUTE_LED,
+ 	CXT_FIXUP_HP_ELITEONE_OUT_DIS,
+ 	CXT_FIXUP_HP_ZBOOK_MUTE_LED,
+ 	CXT_FIXUP_HEADSET_MIC,
+@@ -809,6 +810,13 @@ static void cxt_fixup_hp_zbook_mute_led(struct hda_codec *codec,
+ 		cxt_setup_mute_led(codec, 0x10, 0x20);
+ }
  
--	rc = vhost_user_recv_resp(vu_dev, msg, msg_size);
-+	rc = vhost_user_recv_resp(vu_dev, msg, payload_size);
- 	if (rc) {
- 		vu_err(vu_dev,
- 		       "receiving VHOST_USER_GET_CONFIG response failed: %d\n",
++static void cxt_fixup_acer_aspire_go_mute_led(struct hda_codec *codec,
++					      const struct hda_fixup *fix, int action)
++{
++	if (action == HDA_FIXUP_ACT_PRE_PROBE)
++		cxt_setup_mute_led(codec, 0, 0x10);
++}
++
+ static void cxt_fixup_hp_a_u(struct hda_codec *codec,
+ 			     const struct hda_fixup *fix, int action)
+ {
+@@ -1069,6 +1077,10 @@ static const struct hda_fixup cxt_fixups[] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = cxt_fixup_mute_led_gpio,
+ 	},
++	[CXT_FIXUP_ACER_ASPIRE_GO_MUTE_LED] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = cxt_fixup_acer_aspire_go_mute_led,
++	},
+ 	[CXT_FIXUP_HP_ELITEONE_OUT_DIS] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = cxt_fixup_update_pinctl,
+@@ -1178,6 +1190,7 @@ static const struct hda_quirk cxt5066_fixups[] = {
+ 	SND_PCI_QUIRK(0x1025, 0x054c, "Acer Aspire 3830TG", CXT_FIXUP_ASPIRE_DMIC),
+ 	SND_PCI_QUIRK(0x1025, 0x054f, "Acer Aspire 4830T", CXT_FIXUP_ASPIRE_DMIC),
+ 	SND_PCI_QUIRK(0x1025, 0x136d, "Acer Swift SF314", CXT_FIXUP_ACER_SWIFT_HP),
++	SND_PCI_QUIRK(0x1025, 0x1937, "Acer Aspire Go 16", CXT_FIXUP_ACER_ASPIRE_GO_MUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8079, "HP EliteBook 840 G3", CXT_FIXUP_HP_DOCK),
+ 	SND_PCI_QUIRK(0x103c, 0x807C, "HP EliteBook 820 G3", CXT_FIXUP_HP_DOCK),
+ 	SND_PCI_QUIRK(0x103c, 0x80FD, "HP ProBook 640 G2", CXT_FIXUP_HP_DOCK),
 -- 
 2.53.0
 
