@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873218;
-	b=zF5oi7/WBIy85C1TtHTmb3HkkPegnkRBTRWNW8KwtJFrUa8ntcaftVZ73JeMFB/VzfvQ
-	 HqKDwxQdvFEGONEhLf3h2r12t9Zv7QB0RWs5oPArUObvlW+FB74cVjPA8gmm2xlCCQuDv
-	 iur458Yn36wVQYgUr/P8RLh9J3wUpqu2WU2N4Zygq2IGM1gFa0AaafaDyMH5RvkPDE3zo
-	 +myxcBGp7MBZozheHTr57jsWbwIo8nktncNK110AMLd6w7y/ZWKHc0tPXwoGstWPU4t/E
-	 SbsvHhw+nnYlXcqUJzyF7uGJPaHyv5hBvY0oMlNjWSU7n8IVljEWp5tE8qYE3E/9cQQ==
+	t=1797873214;
+	b=1MOHYUfg4FzNzl+dzjQbVIXduRmAUZu9KaqTFQyydwDo4yvldBY4R1mDMaUox3AAhl1Z
+	 mpcmr5fiRZ48qiQ0CbushhE1OgAERFngRaMsvPQG4SJ5tmbKcMNG+buYI2smerH6UmZYJ
+	 E6nFqiCbNjZnaydu390JsSZgrYpkE5T/ODHBbm+VmC3CMBo+ypJ+zRfYAlDf5wjrYcSOI
+	 eMsu3yFst2Ls5Af8qzXyTqhG+5NIN44N9YpRC4CY+/rg7klCVF4IWgvtYAp38jGl3flVb
+	 F8cIcJJffUYhYMrMX4Neoibz8HOU67ndD2OXm24Zgrk30mwaF75o7+6ctMsXDj9JVkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873214;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ML/ubQGQC6nzMx/hBxexowcISXizuHGwgjD76t5wJsM=;
-	b=4S8fRFPNFXAC1IxtpnOqWz+LlDpt74T1ezEZkI0/DY8Y0McWGvsEeE4tq0b1VR8UeRr5
-	 bye6jhhoScJqQKxJdTrBQwAvrYCy10tj24kquI4Nku9nsVtsf0LcFSwIgf2RnJONgfYS0
-	 TgnIWGOXS1rr8fK7hTvfpzY88xBEujAUWnoLUr7bvji0+IHSEebUbEJcmRAVr1IBNBvhD
-	 RlnPvNrzC4LQCVEdgAX4r3UKtrVEZa7RjoqMjfrpgVEnpOtcPsXtliG3yHrsltHu3mC8l
-	 mjl+XnUPeSN6Z4l0IPqIGcki8XA2Gb9++2x4w1QIyV/9Qh4FqPzVtCmF+6PlszoU0pw==
+	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
+	b=FINks9w9EWqPMGxnbjzZ+M8KrDmOF9+kymr07TOvKjsBOZvUoUymVifofbvpy3Nq5QQI
+	 NwIVuRWAl625E9xtlSUZibkfEufivJx9BSTtqE3jWG+EEm9pmpZhPK+388wW9aYTXG3pH
+	 HDMb2VLmaTULzOO6Dg89VZw98FVPiZ7+jb308f5FcwNzh8PAg28tUbfcK9vGsV50N4+Ym
+	 RPfalIG/fm29lMl83W5fmO5PM/MTT5/LT6PxZ+tqdKDcr1WHjsP6RQ/LoI8ZtGOs5nqcG
+	 FcJMZ1n/E3MA8qqx08QVNpt6L3sf9Yvge46iOxhlqlCNMRK21FedOwREQPpY1pJ7ABw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GctI/CGs";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9639F606A31A;
-	Mon, 21 Dec 2026 17:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83686606A689;
+	Mon, 21 Dec 2026 17:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GctI/CGs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92E2C1F000E7;
-	Mon, 21 Dec 2026 17:13:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGURx4Mf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566B21F000DA;
+	Mon, 21 Dec 2026 17:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873218;
-	bh=ML/ubQGQC6nzMx/hBxexowcISXizuHGwgjD76t5wJsM=;
+	s=k20260515; t=1797873214;
+	bh=h4t1o+uLDGlCl5WMIxzT59SpuhuQgznOMckFmXXTf0A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GctI/CGsjKgRor4BEw87d2P5TC46xNteDZ7wzG9MFGveTBRiBIRe+5h9tuI/K42U0
-	 nX3lcGKMWZu5SFBE+hA43M3nR6GFe58+me+UpIbMbEMPXSzJNqpphzp0qCwkqx3fbU
-	 WNKCW0RETgCgVSZsmy+mBA7ZeSM/dZHolwy/NcNbaU2yFsZes+/HZ4a2g2Kz53RAA9
-	 hwemfOzhTwlEm2pkSMOYyhZJFcWHgRlQRfFbvLY+DjHwyU5gia2R99WDPMOG/JWBo8
-	 mhUTooUT9KjolarK3LawH+Ai5VZQwwvb02ukNWMDznoCHuSJtEEdilQiReOocxnoIE
-	 nnnA5e7FdpCfw==
+	b=cGURx4MfbLXLR59y3ZF/f/QIz8bsTuMv7crH5RBMvrL8Dp4EkRqCLRryhmPrCGtkw
+	 v11XWhnbEi0X2xVGy5qsOLBWihGs/ymUEFQT1l5vWXlYxsznxtspiRAHv8z0smHNdl
+	 GsdSJDdnW2vLtFxu7sZchP0aqbZRxqavq2xYOLnsha652rm5W3n3232vf4v0dO95pr
+	 yrz4Fgm/Og5l18EdEklOmzXs5eKbx/daJePXiT3PiGp0JdBjfnefIco0RA1E2YvXoA
+	 97Z2Avq7zZ2UPueKmmIosFggKMV7QugkJvmpPR6KCKO6dRaS3lc9FZdV5Ns6vvEA19
+	 FB6pbiECt49vA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Michal Luczaj <mhal@rbox.co>,
-	Alexei Starovoitov <ast@kernel.org>,
+Cc: Yilin Chen <1479826151@qq.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	martin.lau@linux.dev,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
+	ojeda@kernel.org,
+	alex.gaynor@gmail.com,
+	wedsonaf@gmail.com,
+	rust-for-linux@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] bpf: Fix "unresolved symbol tcp_request_sock" build error
-Date: Mon, 21 Dec 2026 11:48:48 -0500
-Message-ID: <20261221171316.1184659-13-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] rust: configfs: fix release safety documentation
+Date: Mon, 21 Dec 2026 11:48:46 -0500
+Message-ID: <20261221171316.1184659-11-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,275 +72,292 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Michal Luczaj <mhal@rbox.co>
+From: Yilin Chen <1479826151@qq.com>
 
-[ Upstream commit 22bc1ef8ac8244eb260529215d82217fd757830d ]
+[ Upstream commit 17ca0bc06bb246d9488556f3f16ad6f37a4fc5ad ]
 
-CONFIG_WERROR=y CONFIG_NET=y CONFIG_INET=n build fails:
+ItemOperationsVTable<Group<Data>, Data>::release() receives a pointer
+to a config_item, not a config_group.
 
-    WARN: resolve_btfids: unresolved symbol tcp_request_sock
-    Failed to generate BTF for vmlinux
-    Try to disable CONFIG_DEBUG_INFO_BTF
-    make[2]: *** [scripts/Makefile.vmlinux:72: vmlinux.unstripped] Error 1
-    make[1]: *** [.../Makefile:1379: vmlinux] Error 2
-    make: *** [Makefile:248: __sub-make] Error 2
+The old Safety docs described the pointer as a config_group embedded in
+Group<Parent>. Update them to state that the pointer must be the cg_item
+field of a config_group embedded in a valid Group<Data>.
 
-Handle it in the style of commit d82a532a6115 ("bpf: Fix "unresolved
-symbol" build error with resolve_btfids"): force BTF generation.
-
-Signed-off-by: Michal Luczaj <mhal@rbox.co>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261107-sockmap-update-limit-iter-v3-8-7c0bad1ad036@rbox.co
+Assisted-by: Codex:GPT-5
+Signed-off-by: Yilin Chen <1479826151@qq.com>
+Link: https://msgid.link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com
+Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `22bc1ef8ac824` to the checked-out **Linux v7.3.6** tree. I
-reproduced the failure on that exact source. The unpatched build stopped
-because `resolve_btfids` could not resolve either `tcp_request_sock` or
-`inet_request_sock`. With only the candidate applied and the same
-`.config`, `vmlinux` linked successfully, both BTF IDs resolved, and the
-`.text` section of `net/core/filter.o` was byte-for-byte identical.
-[Unpatched build log](/tmp/tcp-req-btf.7PVCamCE/before.log) · [Patched
-build log](/tmp/tcp-req-btf.7PVCamCE/after.log)
-
-## Verification
+I recommend backporting `17ca0bc06bb24` to the checked-out **Linux
+v7.3.6** tree. Its safety documentation gives the wrong pointer type and
+names `Group<Parent>` in a callback parameterized by `Data`. The
+correction matches both the C caller and the Rust implementation. The
+upstream commit applies cleanly, and I verified that it changes only the
+two documentation lines. [Local callback](/home/sasha/linux-
+cve/rust/kernel/configfs.rs:469)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `bpf` is the subsystem and `Fix` is the action. A
-  path-limited `git log` and `git show` identified `22bc1ef8ac824` as
-  the commit matching the supplied subject and diff.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Michal
-  Luczaj <mhal@rbox.co>`, `Signed-off-by: Alexei Starovoitov
-  <ast@kernel.org>`, and `Link:` to the original submission. There are
+- **1.1 Record:** Subsystem `rust: configfs`. Action `fix`. The subject
+  identifies the release callback’s safety documentation as the target.
+- **1.2 Record:** The four trailers are `Assisted-by: Codex:GPT-5`,
+  `Signed-off-by: Yilin Chen <1479826151@qq.com>`, `Link: https://msgid.
+  link/tencent_9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com`, and
+  `Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>`. There are
   no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  `Cc` trailers. [Original
-  submission](https://patch.msgid.link/20261107-sockmap-update-limit-
-  iter-v3-8-7c0bad1ad036@rbox.co)
-- **1.3 Record:** The author supplied the build diagnostic, the
-  `WERROR=y`, `NET=y`, `INET=n` configuration, and the failing `vmlinux`
-  target. The message names no affected release. It cites `d82a532a6115`
-  as a precedent for forcing type emission.
-- **1.4 Record:** This is an explicit build fix. The reported failure
-  and the changed statements concern the same missing BTF type.
+  stable `Cc` trailers. [Original submission](https://msgid.link/tencent
+  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com)
+- **1.3 Record:** The author identifies two errors in the precondition.
+  The argument points to the `cg_item` field of a C `config_group`, and
+  that group belongs to a Rust `Group<Data>`. The message gives no
+  affected version, crash, reproducer, or runtime symptom.
+- **1.4 Record:** This is an explicit documentation fix. The diff
+  contains no hidden change to pointer arithmetic, ownership, or
+  teardown.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat` reports **4 additions, 0
-  deletions**, all in one hunk in `bpf_skc_to_tcp_request_sock()`. The
-  additions are one comment, two `BTF_TYPE_EMIT()` statements, and a
-  blank line. [Local helper](/home/sasha/linux-
-  cve/net/core/filter.c:12295)
-- **2.2 Record:** Before the change, the helper examined a generic
-  `struct sock` under the IPv4 and IPv6 configuration guards. With both
-  paths compiled out, it returned `NULL`. The patch references both
-  concrete request-socket types before those guards, so their
-  definitions can be emitted even in that configuration.
-- **2.3 Record:** The defect is a build-time metadata mismatch. With
-  networking and BTF enabled, the socket ID list requests both struct
-  IDs independently of `CONFIG_INET`. A build can therefore require
-  types that its compiled networking code no longer causes to be
-  emitted. [Socket ID list](/home/sasha/linux-
-  cve/include/linux/btf_ids.h:242) · [ID list
-  expansion](/home/sasha/linux-cve/net/core/filter.c:12224)
-- **2.4 Record:** `BTF_TYPE_EMIT(type)` expands to `((void)(type *)0)`.
-  The fix changes no helper condition, return value, or prototype. I
-  extracted and compared `filter.o`’s `.text` before and after the
-  patch. `cmp` found identical bytes. [Macro
-  definition](/home/sasha/linux-cve/include/linux/btf.h:14)
+- **2.1 Record:** One file, `rust/kernel/configfs.rs`, one hunk, two
+  lines added and two removed. The only affected declaration is
+  `ItemOperationsVTable<Group<Data>, Data>::release()`.
+- **2.2 Record:** Before, the comment required a pointer to a
+  `config_group` embedded in `Group<Parent>`. After, it requires a
+  pointer to that C group’s `cg_item` field inside a valid
+  `Group<Data>`. The callback body is identical.
+- **2.3 Record:** The defect is an incorrect unsafe-callback contract. C
+  declares `release(struct config_item *)`, and `struct config_group`
+  declares `cg_item` as a `struct config_item`. Rust recovers the C
+  group through `cg_item`, then recovers `Group<Data>` through its
+  embedded group. The new wording describes both operations. [C group
+  layout](/home/sasha/linux-cve/include/linux/configfs.h:77) · [C
+  callback type](/home/sasha/linux-cve/include/linux/configfs.h:213) ·
+  [Rust projections](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
+- **2.4 Record:** The change is surgical and verifiable from both sides
+  of the interface. Applying it to a copy of the target file preserved
+  every non-rustdoc line. The extracted safety section also rendered
+  correctly with `rustdoc`.
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** `git blame`, `git show`, and release-tag ancestry
-  checks distinguish the age of the helper from the age of the
-  regression. `478cfbdf5f13` introduced the helper and `bc4f0548f683`
-  moved socket ID resolution to build time for v5.9. The relevant
-  regression was the later `a90765c6f603`, first present in
-  **v7.0-rc1**. It moved `reqsk_fastopen_remove()`, including its
-  `tcp_rsk(req)->tfo_listener` access, from an unconditional networking
-  object into `net/ipv4/`, which requires `CONFIG_INET`. `git merge-base
-  --is-ancestor` confirmed that move is in the local tree. [Current type
-  access](/home/sasha/linux-cve/net/ipv4/tcp_fastopen.c:62) · [IPv4
-  build guard](/home/sasha/linux-cve/net/Makefile:17)
-- **3.2 Record:** The candidate has no `Fixes:` trailer. I separately
-  checked the commit identified during review, `a90765c6f603`, against
-  its parent’s Makefile, its diff, local ancestry, and subsequent file
-  history. The typed access is still in the IPv4-only object.
-- **3.3 Record:** The last 20 local changes to `net/core/filter.c`
-  include skb, redirect, and verifier fixes. The directly relevant
-  precedent is `d82a532a6115`, which already emits both time-wait socket
-  types in the neighboring helper.
-- **3.4 Record:** Author-filtered history under `net/core/` shows Michal
-  Luczaj previously contributed request-socket and sockmap changes,
-  including `3c3d2c09ec4e` and `66efd3368ae1`. `MAINTAINERS` lists co-
-  signer Alexei Starovoitov as a BPF maintainer. [BPF
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:4950)
-- **3.5 Record:** The referenced precedent, emission macro, struct
-  definitions, and ID table all exist locally. The standalone
-  application and successful rebuild verified that the other patches in
-  the submission are unnecessary here.
+- **3.1 Record:** Blame on both local `HEAD` and the candidate’s parent
+  attributes the erroneous lines to `446cafc295bfc`, Andreas Hindborg’s
+  original Rust configfs implementation. Ancestry checks place its first
+  mainline release in v6.16. It is an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
+  introducing commit identified by blame instead.
+- **3.3 Record:** Local file history includes `b91e8d8c2ed97`, which
+  corrected subsystem callback data offsets, and `30b2dd20a4d89`, which
+  added thread-safety bounds. Both address separate implementation
+  issues. The upstream merge `6c1fa55e287a6` likewise distinguishes the
+  safety-comment correction from the two functional fixes.
+- **3.4 Record:** Yilin Chen is a contributor to this code. The path-
+  limited author history includes the configfs thread-safety fix and
+  safety-documentation corrections for Rust miscdevice and DRM.
+  `MAINTAINERS` lists Andreas Hindborg as the Rust configfs maintainer.
+  [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:6609)
+- **3.5 Record:** The candidate introduces no symbol or type dependency.
+  The required callback, field, Rust container, and raw `Arc` conversion
+  all exist in this checkout. The clean application test confirms it
+  stands alone.
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig -c 22bc1ef8ac824` matched the exact patch ID.
-  `-a` found v1, v2, and v3. The v3 cover letter identifies this build
-  fix as new in v3, the latest revision found. In the patch-specific
-  replies, Sashiko suggested `a90765c6f603` as the regression origin,
-  and Luczaj agreed. I found no technical objection or stable nomination
-  in those replies. [Cover
-  letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
-  iter-v3-0-7c0bad1ad036@rbox.co/) · [Author’s
-  reply](https://lore.kernel.org/bpf/9c411cda-
-  cac9-4287-868f-79ac7dcf3b27@rbox.co/)
-- **4.2 Record:** `b4 dig -w` confirmed that recipients included BPF
-  maintainers Alexei Starovoitov, Daniel Borkmann, and Andrii Nakryiko,
-  plus the BPF and netdev lists. Starovoitov signed the commit. The
-  recipient list alone establishes no individual review.
-- **4.3 Record:** `b4 dig -m` recovered the discussion despite direct
-  web access failures and intermittent HTTP 503 responses. The author’s
-  submission contains the build report. The archive search found no
-  separate reporter or affected-user count. [Recovered thread](/tmp/tcp-
-  req-btf.7PVCamCE/series.mbox)
-- **4.4 Record:** This was **v3 patch 8/8**. The cover letter and series
-  diffs identify patches 1–7 as iterator restrictions, tests,
-  documentation, and verifier metadata changes. Patch 8 builds
-  independently on `v7.3.6`. [Series cover
-  letter](https://lore.kernel.org/bpf/20261107-sockmap-update-limit-
-  iter-v3-0-7c0bad1ad036@rbox.co/)
-- **4.5 Record:** Stable-archive queries for the diagnostic and the
-  implicated function returned no matches through `liblore` (HTTP 404).
-  I could not verify a separate stable discussion or disposition.
-  Neither enters the verdict.
+- **4.1 Record:** `b4 dig` matched the commit to v2 by patch ID. It
+  found v1 on July 7, 2026, and v2 on July 8. Hindborg proposed the
+  exact field-and-container wording during v1 review. Chen adopted it in
+  v2. The six archived messages contain no NAK, outstanding technical
+  objection, or stable nomination. [Maintainer’s
+  review](https://lore.kernel.org/all/87se5ugeuq.fsf@t14s.mail-host-
+  address-is-not-set/) · [v2 thread](https://lore.kernel.org/all/tencent
+  _9FAFC60382D724C608F0F6BFABFC63BB6707@qq.com/T/)
+- **4.2 Record:** `b4 dig -w` listed Yilin Chen, Andreas Hindborg, Breno
+  Leitao, Miguel Ojeda, `rust-for-linux`, and `linux-kernel`. Hindborg
+  provided the substantive review. The recipient list alone establishes
+  no review by the other recipients.
+- **4.3 Record:** The commit’s link leads to the patch submission. The
+  thread documents the contract mismatch. It contains no separate bug
+  report, sanitizer finding, or affected-user count.
+- **4.4 Record:** Both revisions were single-patch submissions. The
+  maintainer’s upstream acknowledgment identifies v2 as `[1/1]` and
+  names `17ca0bc06bb24`. [Upstream acknowledgment](https://lore.kernel.o
+  rg/all/179067728847.2045768.15220224494391872700.b4-ty@b4/)
+- **4.5 Record:** Stable-archive searches for the subject and commit ID
+  found no candidate-specific discussion. A broader search returned
+  release messages without an exact candidate match. This search result
+  carries no weight in the verdict.
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** Hunk inspection identified one modified function,
-  `bpf_skc_to_tcp_request_sock()`.
-- **5.2 Record:** Source search traced the helper through
-  `bpf_skc_to_tcp_request_sock_proto` to `bpf_sk_base_func_proto()` and
-  `tracing_prog_func_proto()`. The tree also has a TC ingress selftest
-  that calls the helper. [Networking dispatch](/home/sasha/linux-
-  cve/net/core/filter.c:12406) · [Tracing dispatch](/home/sasha/linux-
-  cve/kernel/trace/bpf_trace.c:1742) · [Selftest
-  call](/home/sasha/linux-
-  cve/tools/testing/selftests/bpf/progs/test_btf_skc_cls_ingress.c:133)
-- **5.3 Record:** The helper’s original body checks socket fields and
-  returns the pointer or `NULL`. The added macro expressions allocate
-  nothing and call no runtime function. In the tested configuration,
-  disassembly shows the helper returns zero.
-- **5.4 Record:** The failure occurs during `vmlinux` linking. `gen-
-  btf.sh` runs `pahole` and then `resolve_btfids`. `CONFIG_WERROR`
-  supplies `--fatal_warnings`, so an unresolved ID makes the tool fail
-  and the link script exit. No userspace BPF program or network traffic
-  is required. [BTF generation](/home/sasha/linux-cve/scripts/gen-
-  btf.sh:69) · [Fatal-warning flag](/home/sasha/linux-
-  cve/scripts/Makefile.btf:28) · [Link failure path](/home/sasha/linux-
-  cve/scripts/link-vmlinux.sh:224)
-- **5.5 Record:** The neighboring time-wait helper uses the same paired
-  emission pattern. Other helpers in the file explicitly emit
-  `tcp6_sock`, `udp6_sock`, `unix_sock`, and `mptcp_sock`. [Time-wait
-  precedent](/home/sasha/linux-cve/net/core/filter.c:12266)
+- **5.1 Record:** `release()` is the sole function whose documentation
+  changes. No function is added or modified.
+- **5.2 Record:** The Rust group item-operations table installs
+  `Some(Self::release)`. The direct C caller is `config_item_cleanup()`,
+  which passes `item` to `ct_item_ops->release(item)`. The Rust
+  subsystem-root table has `release: None`. [Rust
+  vtables](/home/sasha/linux-cve/rust/kernel/configfs.rs:489) · [C
+  dispatch](/home/sasha/linux-cve/fs/configfs/item.c:117)
+- **5.3 Record:** `release()` uses `container_of!` on `cg_item`, calls
+  `Group::<Data>::container_of`, rebuilds the owning reference with
+  `Arc::from_raw`, and drops it. The corresponding `make_group()` path
+  calls `into_raw()` before returning the embedded C group.
+  [Creation](/home/sasha/linux-cve/rust/kernel/configfs.rs:385) ·
+  [Release](/home/sasha/linux-cve/rust/kernel/configfs.rs:474)
+- **5.4 Record:** A permitted userspace `rmdir()` can reach
+  `configfs_rmdir()`. Teardown puts the item reference. On the final
+  put, `config_item_release()` calls `config_item_cleanup()`, which
+  dispatches to the Rust callback. This establishes reachability of the
+  callback. The documentation error itself has no runtime trigger.
+  [Directory teardown](/home/sasha/linux-cve/fs/configfs/dir.c:1576) ·
+  [Final reference handling](/home/sasha/linux-
+  cve/fs/configfs/item.c:135)
+- **5.5 Record:** The neighboring `drop_item()` documents its child
+  argument as an item within a C group within `Group<Child>` and
+  performs the same two projections. Its `Group<Parent>` wording
+  concerns a separate argument that actually has type `config_group *`.
+  [Sibling callback](/home/sasha/linux-cve/rust/kernel/configfs.rs:401)
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The Makefile and isolated build’s `kernel.release`
-  both confirmed `7.3.6`. On an export of that source, the unpatched
-  x86-64 build exited **2**, naming both unresolved types. [Build
-  configuration](/tmp/tcp-req-btf.7PVCamCE/out/.config) · [Failure
-  log](/tmp/tcp-req-btf.7PVCamCE/before.log)
-- **6.2 Record:** `git apply --check --verbose` succeeded with an
-  86-line offset. I applied the exact diff in the isolated source copy
-  and repeated the build. The `.config` checksum matched, the build
-  exited **0**, and `pahole -F btf` read both complete struct
-  definitions from the resulting kernel. [Successful build](/tmp/tcp-
-  req-btf.7PVCamCE/after.log)
-- **6.3 Record:** Path-limited history found the time-wait fix. The
-  unpatched build established that this checkout still lacked an
-  effective request-socket fix. After patching, inspection of the linked
-  `.BTF_ids` section found nonzero IDs for both types: `25575` for
-  `inet_request_sock` and `32934` for `tcp_request_sock` in this build.
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+  at `1a0388846138e`. The Makefile agrees. The incorrect contract is
+  present at lines 469–470 of the target file. [Target
+  source](/home/sasha/linux-cve/rust/kernel/configfs.rs:469)
+- **6.2 Record:** The standard upstream diff passed `git apply --check`,
+  with a 29-line offset. The longer hunk pasted in the request failed
+  because its context includes lines changed by the local thread-safety
+  fix. Using the upstream commit’s standard diff requires no manual
+  adjustment.
+- **6.3 Record:** The two related functional fixes are in the checkout.
+  Inspection of `HEAD` confirms that neither corrected these
+  documentation lines.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **CORE**, by the requested `net/core` classification.
-  The affected population is narrower than the subsystem: kernel
-  builders using the affected BPF/BTF configuration.
-- **7.2 Record:** `git log -20 -- net/core` showed active work on
-  networking and BPF, including skb handling, socket storage, and
-  another configuration-specific BPF build fix. The regression
-  attribution comes from the code movement and build evidence.
+- **7.1 Record:** **IMPORTANT**, with a narrow affected audience. The
+  file implements Rust bindings for configfs. The contract applies to
+  release of Rust-backed groups. [Rust configfs maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:6609)
+- **7.2 Record:** The subsystem is active. The last 20 path-limited
+  commits include changes to C directory handling and Rust callback
+  correctness. Blame shows that the reviewed wording predates those
+  changes.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The verified population is builders with
-  `CONFIG_NET=y`, `CONFIG_INET=n`, `CONFIG_BPF_SYSCALL=y`,
-  `CONFIG_DEBUG_INFO_BTF=y`, and `CONFIG_WERROR=y`. The local test used
-  x86-64, Clang 21.1.8, and pahole 1.32.
-- **8.2 Record:** Building `vmlinux` with that configuration triggered
-  the defect. It requires neither a timing window nor a runtime syscall.
-  Its prevalence among deployed configurations is unverified.
-- **8.3 Record:** **HIGH for affected builders.** The build stops before
-  it produces `vmlinux`. The evidence establishes a build failure, with
-  no reported runtime crash or data loss.
-- **8.4 Record:** **High benefit for the affected configuration, very
-  low regression risk.** The patch restores the complete build, both
-  metadata references resolve, and the compiled networking object’s
-  `.text` compares equal.
+- **8.1 Record:** The direct beneficiaries are developers auditing or
+  maintaining Rust configfs groups on this stable tree. The Rust module
+  is gated on `CONFIG_CONFIGFS_FS`, and the in-tree Rust configfs sample
+  provides a concrete group implementation. [Module
+  gate](/home/sasha/linux-cve/rust/kernel/lib.rs:58) · [Sample
+  group](/home/sasha/linux-cve/samples/rust/rust_configfs.rs:73)
+- **8.2 Record:** A developer encounters the error when reading the
+  unsafe precondition. Ordinary group teardown can invoke the callback
+  subject to filesystem permissions. Neither privileged nor unprivileged
+  execution can trigger a failure attributable to these comment lines.
+- **8.3 Record:** **LOW runtime severity.** The verified consequence is
+  misleading guidance about which object the callback may recover. No
+  crash, corruption, leak, or security impact was established.
+- **8.4 Record:** The benefit is modest and concrete: a reviewer can
+  check both unsafe pointer conversions against the stated precondition.
+  Runtime regression risk is negligible because every executable line is
+  preserved.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes a reproduced local
-  failure, verified regression ancestry, clean standalone application,
-  successful same-config rebuild, and identical `.text`. The limiting
-  factors are configuration-specific exposure and testing on one
-  compiler/architecture combination. The affected-user count and
-  separate stable-list history remain unverified.
-- **9.2 Record:** The six requested criteria follow the local stable
-  rules, which explicitly accept build-error fixes. [Stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:10)
+- **9.1 Record:** Evidence for backporting is the demonstrably incorrect
+  local contract, maintainer-reviewed replacement wording, standalone
+  scope, and clean application. The limiting factor is the narrow
+  developer audience and absence of a runtime repair. Downstream
+  incidents and independent runtime testing remain unverified.
+- **9.2 Record:** The six requested criteria evaluate as follows.
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Before/after build and linked
-  BTF ID inspection |
-  | Fixes a real user-affecting bug | PASS | Unpatched `v7.3.6` failed
-  to produce `vmlinux` |
-  | Important issue | PASS | Complete build failure for a valid
-  configuration |
-  | Small and contained | PASS | Four added lines in one helper |
-  | No new feature or API | PASS | Two type-emission annotations for
-  existing IDs |
-  | Applies to the local tree | PASS | Exact diff applied and built
-  without adjustment |
+  | Obviously correct and tested | PASS | Checked both C types and Rust
+  projections, applied the patch to a target-file copy, and tested
+  rendering of the corrected section. |
+  | Fixes a real bug affecting users | PASS | Developers reading the
+  local unsafe contract are given the wrong argument and enclosing type.
+  |
+  | Fixes an important runtime issue | FAIL | Documentation severity is
+  low. No runtime failure was established. |
+  | Small and contained | PASS | One file, one hunk, two documentation
+  lines replaced. |
+  | No new feature or API | PASS | All non-rustdoc lines compare
+  identical. |
+  | Applies to this tree | PASS | The standard upstream patch applies
+  directly to v7.3.6. |
 
-- **9.3 Record:** The stable **build-fix exception** applies.
-- **9.4 Record:** The standalone candidate fixes the demonstrated
-  `v7.3.6` failure with no prerequisite backport.
+- **9.3 Record:** The **documentation-fix exception** in the requested
+  rubric applies. The checkout’s stable rules exclude trivial edits
+  without user benefit. Correctly identifying the object required by an
+  unsafe callback gives this change a specific technical benefit. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:15)
+- **9.4 Record:** The correction merits inclusion in v7.3.6 on that
+  documentation benefit and its verified applicability.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Verified the repository root, `HEAD`, tag, and Makefile version. A
+path-limited exact-subject search located the upstream non-merge commit.
+Its body and trailers matched the submission supplied here. |
+| 2 | `git show`, `git diff-tree --numstat`, and inspection of the
+parent and result confirmed the single `+2/−2` rustdoc hunk. `git show
+--check` and `checkpatch.pl` passed. |
+| 3 | Blamed the lines at `HEAD` and the upstream parent, inspected
+`446cafc295bfc`, and tested ancestry against v6.15, v6.16-rc1, v6.16,
+and `HEAD`. Checked file history, author history, related commit
+messages, function-name searches, the upstream merge, and `MAINTAINERS`.
+|
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Direct web
+fetches failed. `b4` and `lei` retrieved the six archived messages,
+including the review and acknowledgment. Separate author, subject, and
+stable-archive searches produced the results recorded above. |
+| 5 | Semcode was unavailable. Used `git grep` and direct source
+inspection to trace item-type construction, the C callback, Rust
+projections, `Arc` ownership, VFS removal, final-reference dispatch, and
+sibling callbacks. |
+| 6 | Compared the working file to `HEAD`, inspected the exact target
+lines, checked candidate ancestry, and searched the target file’s
+history. Tested both standard and expanded diff context. Applied the
+standard diff to an isolated copy and asserted that all non-rustdoc
+lines remained identical. |
+| 7 | Read the configfs maintainer entries and the last 20 commits
+scoped to configfs and its Rust bindings. |
+| 8 | Checked the configuration gate, sample, VFS permission checks, and
+group teardown. The impact assessment is limited to the documented
+mismatch. |
+| 9 | Read the checkout’s stable rules and rendered the extracted,
+patched safety section with `rustdoc`. The output contained `cg_item`
+and `Group<Data>`. No full kernel build or runtime test was performed. |
 
 **YES**
 
- net/core/filter.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ rust/kernel/configfs.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 759f9793f6a0e..d0fe86e1bf9c2 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -12384,6 +12384,10 @@ const struct bpf_func_proto bpf_skc_to_tcp_timewait_sock_proto = {
- 
- BPF_CALL_1(bpf_skc_to_tcp_request_sock, struct sock *, sk)
+diff --git a/rust/kernel/configfs.rs b/rust/kernel/configfs.rs
+index ff53b3fb31c2d..0f506d3a3cf54 100644
+--- a/rust/kernel/configfs.rs
++++ b/rust/kernel/configfs.rs
+@@ -466,8 +466,8 @@ where
  {
-+	/* Ensure BTF for the structs exists even with CONFIG_INET=n. */
-+	BTF_TYPE_EMIT(struct inet_request_sock);
-+	BTF_TYPE_EMIT(struct tcp_request_sock);
-+
- #ifdef CONFIG_INET
- 	if (sk && sk->sk_prot == &tcp_prot && sk->sk_state == TCP_NEW_SYN_RECV)
- 		return (unsigned long)sk;
+     /// # Safety
+     ///
+-    /// `this` must be a pointer to a `bindings::config_group` embedded in a
+-    /// `Group<Parent>`.
++    /// `this` must be a pointer to the `cg_item` field of a `bindings::config_group` embedded in a
++    /// valid `Group<Data>`.
+     ///
+     /// This function will destroy the pointee of `this`. The pointee of `this`
+     /// must not be accessed after the function returns.
 -- 
 2.53.0
 
