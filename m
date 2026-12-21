@@ -1,98 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797830326;
-	b=mTbM0ysttzP5Ao01OMZEWU6E+vdv2Km81rdxzTrBHGRdNfJkpwOCbMhuM27kuDXKHcK5
-	 4G1+WKwrBws3dtMQ4kP3red7uXm4WlP2EbJ1659dswMC1ttXv1mnTSUg00U1VuWTJrecH
-	 veVOT70mtGKYUgMg+wizR5qq5i/O9G9aTdlU4GzX6DpNjjWs1MBJtwyexcDHyfGu9tAUX
-	 ZHnIK0U3rHuFpAQ7Nys4yvTp02zVESFIx4wJD6WvhuaehMrv8GuBfJDfI8olyRxFwMOzR
-	 dY9Ss1GgCLbflJ05mC5iwSGHynLItEezkWbby6h21Prl+NklOqJit2IzJDF5GwORC6w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797830326;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797831003;
+	b=u9UY+t4PJB5+txqM14G73whxiE8tlrXypeGnoceQwEhf6bzUZODXEIpjleB8ftm8gZuS
+	 bxVSZeCNl7ii1lTg+YiJn3sZchhIFvEfC7x5PFBJizbIzD7iE0klebXe1GSN7cY/GN5OS
+	 bv/F3kW3Qw+I/VhMj0YpNMXCNFC+rTEvkutWjhcK13zXauj5G5wMpNjYpvHc0Wqav4ZJT
+	 6ux6QvI8bWn8b/YiSzdNiWvHjfS6Bk8EH6P2m/mhqF/Si8X4jqsspDVwibvp4ikLaP+Or
+	 mVViUfga0AkusIGdsYkGKI1c25FSTfcnUx34K8SeZjg830fZC6If1e+emMvZThW+t3g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831003;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ph9irUB8ZvAaoG76/BCG067MhG/07UqQT/o5GQs6JeE=;
-	b=twqNbk9NTiiR747ANVw+sI6Tw6+PVCbGyNumbxuKNE297RIb1gZR6d2TpqWs9NA4WM/u
-	 9/yTIqGFAtA6nMlenqzavmmvjaZahtOrayxJDtqxM953C9YrAXGYABuH2pqVRKit+kOip
-	 0utathThNv7Iia55NnQfTtfKgmKy2SD4tZA4773t4VSc09TjdPRewzye9P7IiOTrlt63e
-	 4og50vPVaK9u9Hxb3DlAddbGHj0rkM4f+q2qgCXLcHXZYgZzEc1b1rrshreU8d/kmYqU4
-	 LVkpdnmz4BnCSuYwLT0sjr7wBheU2MtspOnoVi+jdxCWVWyIdYuKcayZsfZI6KIz8ww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=slP7I3EP;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=T/ltkHiCiKtOFg/zcoAI/C2TBQWT+NMG4FXMgFkPc68=;
+	b=gweAPC2WIHwfWVUaJqiuD1sv7LdLiE5Qk1764t49STnu37IhGg+VsoEFZ+cfDE8qW/cf
+	 5nAyLpbU/VM60CkYXrajPja5+NbHkus0LrnEWdBD9r5gmKtAhYZjgd0uswzyj6JzE51+J
+	 6l6bbolxq0PwbME2UPMP7F5Esr5r4nZlj4cfm1GEY6AVv9J/TF55j64umiRtqi+xqBfxT
+	 /squuaOFL1+34Z31pTm4YLBPSdm+d2OvzuoI29ndpZGEXEESC6Wk95jURi2pbfSM4GkOB
+	 P1tW7aK/jWZKfpKdN56lbPep357jlBr0/88Wiqs6A4NuaFfiYYzZlLaABnk1viXj1cg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=RtUNzdze;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.11
+Received: from sender-op-o11.zoho.eu (sender-op-o11.zoho.eu [136.143.169.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D1E606A333
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 05:18:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D1E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A05B9606A334;
+	Mon, 21 Dec 2026 05:30:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A05B9606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=slP7I3EP
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so3359028a12.0
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 21:18:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797830325; x=1798435125; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ph9irUB8ZvAaoG76/BCG067MhG/07UqQT/o5GQs6JeE=;
-        b=slP7I3EPpvxSYJ7XFAHxkPszZ9fF81JM7ESRV8fHN/9YVyj1kEcUdhclOKD9+pRu5R
-         erZdNNVONrwhXdLQ9ehecuxSQFLdXhQmgIMSx+v8+1Iw551Un1GHJJbfG3g7P2VMMgsg
-         5Va7eWS43ApWYzFvSsCaRaZ/plUowdG7pW2MDCdpdaYVVCMYbiUmcmxJ+6sU/noJvgfi
-         uTk91QBx+hNDKEg3+pWmkYUZ2d3//u+e2h8MDrAqIftTXvUFlvIQkb6xe6XehJCsw2D1
-         Flb2kjqT83mz+Wg5NFRLI4Jqjh43BtxsVM2ZHplmauQR4l4SQ3+/fcXvXnL6nLPBIV0h
-         uaTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797830325; x=1798435125;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ph9irUB8ZvAaoG76/BCG067MhG/07UqQT/o5GQs6JeE=;
-        b=MNdHT363LxN/ny+kXkjAkyRxMj47N81kyqHa6kbrm7EvzUvr0H0zYZM0i9rA+KVm34
-         YClkywHLUXaWSGVLjf/WkXX+WsB2m/TKKdPCNWTn1j3FDrr9WU4OYowIavwRus+LSPZ/
-         JEnj0jNKF/GS362dBgd/9gZ0vS0eLhvYqFq3tB/xRpdRU1TMPnDhVNXUYPyfPm4iC8mG
-         mAuzfKV7OhnRgt7l8KHTslicdFLcHaXDYCYeAOYesF+10XPLvKu0NRn2YG4R08LA/GUG
-         4fnbBsqWiRHYn9YT7Lqk6K5bk7NaxXp4RYBSKw0ntX2YrLeKClEo+83OrE9iE1Nhp7MT
-         NFqw==
-X-Forwarded-Encrypted: i=1; AL+hErGWY6lljFqImJIklpXD0XQjaFAr3k+ZXY+5X2IQGoWSUyuuhYdBw+GnZ+lCJ5L0mzBWe/M7twY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgXbVTEHHe0ESdyuWNKmy0+j0xKY6+fEftbAejH2BduPk3HCH+
-	qP2MIcL4N4fQzhUo4Jbn5xDrJJmm1tX/KJYeHYTQA4nv2vNPRGg2e0L1hif1
-X-Gm-Gg: AZFdTZceurAN6dnw9PHl5l+mvkd7OGTAGb70aiXXvVXxHNIiqfR7EtG8A9+4paQO1et
-	m2kaZpDSqQdgALVT+OI7X8ioDA3QZgX/jduUz4zWTp0l5uANhXYgbjlNx81FFuIpPYtXBTwD1OV
-	vHtmnT/H7t6vTGioNzML4FzjJsg4kgcv+nJhAThYPByPsx/9wcJyL6OhY+yUyCGmfmzMhBdgRWE
-	BplI6BypR2Ji/RX0hFCJC0UKZEGOaFSonhN1hF7/MvlGUIgHLzNY8T2QLUybfMdFIkapuZKYGOM
-	tJPYJGbS4q+DdvNoL3RWqKJz6HOp1JTdTeza8ntrRv8U1RTHPN2xc98AIjqAaJV2Wv/7T2Jf8RQ
-	FkUFqyGlYjbgIpSvwU+jJGIM5DYSf85gE3GESebk/SmaotKDsWGmKi9sidRG1Y+Pg/QQddjyW8Y
-	J2ejl6SiTBmfI845rFc0K5tWRHEc2a78iw40TYzDMkXnf8ORycU85TbK0EaTaNAcLITFXnkINLy
-	IWP5ZdTGAj2FUOOIv3ngd9LG3cqqjN2Cy5tZHmv5xbzroIyxApslIKYB/xmD7tD900WDeC9e786
-	uWTd2E32U5ncnDNczY2sfz5iMO3hdMiG+431SZBjmvfXw5DNZ77D1x2M0Qvylnj8AOGj4NUmo7N
-	uDK+WZ32hwMn3
-X-Received: by 2002:a05:6a20:3ca3:b0:414:98ed:1100 with SMTP id adf61e73a8af0-42cb7293da5mr4660037637.57.1797830324879;
-        Sun, 20 Dec 2026 21:18:44 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:c97d:46c:1927:d7e9])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41ce04826sm4827782a12.0.2026.12.20.21.18.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:18:44 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Lucas Stach <l.stach@pengutronix.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Russell King <linux+etnaviv@armlinux.org.uk>,
-	Christian Gmeiner <christian.gmeiner@gmail.com>,
-	etnaviv@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/etnaviv: only drop the MMU global reference a GPU has taken
-Date: Mon, 21 Dec 2026 13:18:38 +0800
-Message-ID: <rc-900-20261210-vc-389-938708764858@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=RtUNzdze
+ARC-Seal: i=1; a=rsa-sha256; t=1797830974; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=YuJYJjg//KMvh48HDb8evseGxv7q5/bhGzvP3GLw7FeoxFfs07+8dRKJlWhjXXYNblbepTatkeYGmDAIY6lxNd3dS3jAq56KrPIxri5ye3OF3eqS7YtLHr7EDM9DLPrabY5R1fB+WFodMEAuRYtTnNX3k+YTo65XsClqTFqSSm0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797830974; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=T/ltkHiCiKtOFg/zcoAI/C2TBQWT+NMG4FXMgFkPc68=; 
+	b=PgtfbnWFhNtE6T+LPCMHN1+SOLSLsYMf3Nk2MrbMNpUWirjHRhjBvw9xalLfGkil4F8LyNb/JaXZrgEGSz38kkguHHgCezfo8mD2teRsyTERQXnbJsR1T+dqXM2UbAxQFRP5eQL3p3iTp0JG6Ndlu2td1to4cHRcS2Sedc0/Hxs=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=RtUNzdzevkCOkw8XIe4bPTnEWoYlH4no5Kxap38fzvONGXSzOZ92rrUcY4z28LYh10Dzc6U531pk3RpIojXmxCEABeYi4/wGwzY5laurlXAU/iAPmjr7cj5LQCph4i0HbZYpnDGUd9vLt6VWW9jZOhJPb0Rk8q5DWHdKlA+akJI=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=T/ltkHiCiKtOFg/zcoAI/C2TBQWT+NMG4FXMgFkPc68=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797830972818341.0768431786789;
+	Mon, 21 Dec 2026 06:29:32 +0100 (CET)
+Date: Mon, 21 Dec 2026 07:29:30 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: iav@iav.lv, Yue Wang <yue.wang@Amlogic.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Lucas Tanure <tanure@linux.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] PCI: meson: Raise N_FTS and advertise the matching L0s exit latency
+Message-ID: <20261221-072422-re-30f4aad6@iav.lv>
+In-Reply-To: <c040920d-d656-419e-a137-0eea306057bd@oss.qualcomm.com>
+References: <20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv> <c040920d-d656-419e-a137-0eea306057bd@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,87 +64,15 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-etnaviv_gpu_unbind() calls etnaviv_iommu_global_fini() for every bound
-GPU core, but only a core for which etnaviv_iommu_global_init()
-succeeded holds a reference on the shared etnaviv_iommu_global. A core
-that failed init before that, such as the GC355 on i.MX6Q that is
-ignored as a VG core with FE2.0, stays bound and still drops a reference
-when it is unbound. If it is unbound before the last of the initialized
-cores, the global is freed one unbind early, while that last core still
-holds its MMU context if it has run a job. On i.MX6Q the cores are
-unbound in reverse DT order, GC355, GC320, then GC2000: the GC320 unbind
-frees the global, and when the GC2000 unbind then drops the last
-reference to its context, freeing the context calls global->ops->free
-through freed memory. Root can trigger this by unloading the module or
-unbinding the driver after a job has run on the initialized core that
-is unbound last and all DRM files are closed.
+On Mon, Dec 21, 2026 at 09:15 +0530, Krishna Chaitanya Chundru wrote:
+> > Set 255, the maximum, as pcie-dw-rockchip does.
+> I would suggest to use devicetree[1] to pass this information for the platform
+> you are using seeing the issue instead of hard cording in the driver.
 
-Record in etnaviv_iommu_global_init() that the GPU took a reference,
-and let etnaviv_iommu_global_fini() drop it only in that case.
-
-Fixes: e116be254aaa ("drm/etnaviv: drop GPU initialized property")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-The companion etnaviv patch clears the per-GPU MMU context pointer.
-This change concerns the shared MMU global reference and can be
-applied independently.
-
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_DRM_ETNAVIV=m CONFIG_DRM_ETNAVIV_THERMAL=y (object only, no new warnings).
-Not runtime-tested.
-Trigger: root runs rmmod etnaviv or unbinds the driver through sysfs on a SoC where one GPU core fails init before taking the MMU global reference (e.g. i.MX6Q with its ignored GC355), after a job has run on the initialized core that is unbound last (the GC2000 on i.MX6Q) and all DRM files are closed.
-Found by our LLM-integrated static analysis tool under development.
-
- drivers/gpu/drm/etnaviv/etnaviv_gpu.h | 1 +
- drivers/gpu/drm/etnaviv/etnaviv_mmu.c | 6 +++++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-index e89d591d7404..97d21d53931f 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-@@ -153,6 +153,7 @@ struct etnaviv_gpu {
- 
- 	struct etnaviv_iommu_context *mmu_context;
- 	unsigned int flush_seq;
-+	bool mmu_global_ref;
- 
- 	/* Power Control: */
- 	struct clk *clk_bus;
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_mmu.c b/drivers/gpu/drm/etnaviv/etnaviv_mmu.c
-index e3572461b599..5adf93d64db2 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_mmu.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_mmu.c
-@@ -491,6 +491,7 @@ int etnaviv_iommu_global_init(struct etnaviv_gpu *gpu)
- 		}
- 
- 		priv->mmu_global->use++;
-+		gpu->mmu_global_ref = true;
- 		return 0;
- 	}
- 
-@@ -523,6 +524,7 @@ int etnaviv_iommu_global_init(struct etnaviv_gpu *gpu)
- 		global->ops = &etnaviv_iommuv2_ops;
- 
- 	priv->mmu_global = global;
-+	gpu->mmu_global_ref = true;
- 
- 	return 0;
- 
-@@ -539,9 +541,11 @@ void etnaviv_iommu_global_fini(struct etnaviv_gpu *gpu)
- 	struct etnaviv_drm_private *priv = gpu->drm->dev_private;
- 	struct etnaviv_iommu_global *global = priv->mmu_global;
- 
--	if (!global)
-+	if (!global || !gpu->mmu_global_ref)
- 		return;
- 
-+	gpu->mmu_global_ref = false;
-+
- 	if (--global->use > 0)
- 		return;
- 
-
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+A devicetree property suits a value that differs between boards. This
+one does not need to: the only cost of 255 is a longer L0s exit, the
+patch reports it, and the ASPM core keeps L0s off where it is too long.
+Do you know of a board that needs a different N_FTS?
