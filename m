@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.218.115.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868109;
-	b=EXENKyxT0mQjUwissZXn852OvDUz2JEaQQTQDyZ7gQyZ9CyS3TdTeC/MRQSg9X85LzTj
-	 0P88NDs1SGp7dkhCLazSJpp3YFhLOVzYhQX9Z7L+u9Ho8F23oOIluacpx6/gcZdv4mQWP
-	 cbWtaAd1Uw9ZdfweMie+FX0lVcdtTDgHXI1xaGKmI2YsmdlCWT5d5x2HKuwJl9XylwNGa
-	 3QIEV+6BMaRaRtR+x3m+8MDEN26zzVI4MnLqY2n5mQpUXvNb9fjjF0NplsmGtNckBjOUl
-	 Q87PQZ5abdvv0Rrx1MCIdXmb11TI7ZdN2JJ3jBYDjjM3ot6NIUK5mo85lX342lh5wSA==
+	t=1797868299;
+	b=E0lKlQABNzWG0VJF/eR/7hPnQgpTuaHNa/Q0V7oa4aH+aAxn851zxNPTM497HslNv8tm
+	 WBtfQMvqqTIEHfu47d+bGDiTe+qHbluSM7TNIdb5FLeWwmx3HbCrgGyFoEN03JjxrydGp
+	 ikInYa21FpN/JyO59WzSy4LezEIRs8lYSD4ZdhaalxjOxb+7ODPZXFZJ9GjQ8pg39O4S/
+	 FK0VtLTwWx6COQ4DqOHh7Xcqr3Q+ltPfQNUFjRhzi1GLskaClJHyl8Ipc2ZcB3JsMShz8
+	 6LrEf7pcnU4+GrL4Ea4kfhWVdEIwzIPx/mdwEVPuaq96OC++mpKEsaNoe5HJcZ0uoQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868109;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=rW9lbt754wnypttZVku6vOmWDkZt4pMjGEPsFYH/mfg=;
-	b=NKKYQW6Nknf8iv12EdCKrvw0LPelmsoJZ2HMlXXyxEhORfNf/fxdXIteL9fZcdBeW3om
-	 BxBnjRU1XAJdaE+snb3WHKEDfidOFq3/4oUrM4bMb3x4ETL0xoJNsA6dj9O65lpLbw9uX
-	 rYepyoMb3l9b/j3uZ2lit+EArcdSUvuYsNEXKTgNla3aV4CCs64C+QA1puoAnHOsz9wPu
-	 Yoa1hhJ27GbQiYiGZCP9ZeuQgQDI5+qnhvvYypcs/vtkp3rhktrmou1/A0KuHjf0cMVBY
-	 MtEctlTuyJirUiqkpf42mK7KrVKDta8XJgh1HJFEmaTJKkMQ4HpVp8Q8bTfUuQmjxZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868299;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=QuNuvyJxsN4pmtOBLYqXvKd+hYRJRJ2GMDMx6vBq3P4=;
+	b=KZDTvKGGCIHxys5JDP4ygqXvoQ37yCWVOYnybWebV/vuy+H1HaoAg/x+VZ1YfANpHTO3
+	 KufZk/7R7YLzWRkYKZJiu+A8KS55P/Tsp2hTXYVch1KQmOIRtcM4aNqoHoT7NIc2mAoQm
+	 L2lqNMlYnriJ4OCRF16I6sTAxs2IGrUIygG+MWjQJes0kHcX+QEFwXX/J5wkF0cT9A431
+	 urLkNn9B0O4OVJ6yyIOexNED78U27mTZgE8albLVxtPxsqr8cDjbO8hRuqBeUBS9fhBtr
+	 U+oZgJ04d6zMEyEFo3tJUYfFnFySk4wX5c6Ih4Z3+U231Ix7caT2BVl7IVoiQvpykVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=E55Ko0fp;
-	arc=none smtp.remote-ip=34.218.115.239
-Received: from pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com [34.218.115.239])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dyj1FWOf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F47606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:48:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F47606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91223606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 15:51:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=E55Ko0fp
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797868108; x=1829404108;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=rW9lbt754wnypttZVku6vOmWDkZt4pMjGEPsFYH/mfg=;
-  b=E55Ko0fpHkjEYdvtYvaFUxKxtpZ9CFIDeiwxCefR6c2pccHJ+YBAYKy2
-   xRDPsK90XazfxvJ7SZiTW9UYo7+/RcJAF9hlWgCZv4Iljq2CED3w8rCLf
-   GkltGh2t8nnDjHq294l8cXqEAiAhsC8GFn6ub9ssduKAjJhzhPUEtAqio
-   3Vi1hn8sXVj4GobsZAJqDD3VOuGLJhjzCeOsMor5gZYv9iwYXObyL21RW
-   XQKZHJwk795DkiLYmrfZRozNO246FkNOMAaud6Hr5i5g7VGLCxTEvGbzG
-   TbnwUSz+zfYvsLyhBUpFMjXeu/FiwuR5SPQNERenJS72YnCEzipekV1yn
-   w==;
-X-CSE-ConnectionGUID: hJquo44YRmixKwXzeRwBxA==
-X-CSE-MsgGUID: sxeIZ9gfSwC2G4UpIdmOmg==
-X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
-   d="scan'208";a="37419995"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-013.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 15:48:28 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:23422]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
- id 37ae6682-4252-43c5-897d-4f2624573c71; Mon, 21 Dec 2026 15:48:28 +0000 (UTC)
-X-Farcaster-Flow-ID: 37ae6682-4252-43c5-897d-4f2624573c71
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 15:48:27 +0000
-Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 15:48:27 +0000
-From: Mark Bundschuh <mkbund@amazon.com>
-To: <stable@vger.kernel.org>
-CC: Mark Bundschuh <mkbund@amazon.com>, Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.18.y 2/2] smb: client: handle zero DataOffset in CIFSSMBRead()
-Date: Mon, 21 Dec 2026 15:48:22 +0000
-Message-ID: <20261221154118.463639-3-mkbund@amazon.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261221154118.463639-1-mkbund@amazon.com>
-References: <20261221154118.463639-1-mkbund@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dyj1FWOf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D61DD1F000D9;
+	Mon, 21 Dec 2026 15:51:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797868299;
+	bh=QuNuvyJxsN4pmtOBLYqXvKd+hYRJRJ2GMDMx6vBq3P4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Dyj1FWOf5bXbrqteWjX/HCPTMAHen5YMu7hkGhkbvpd6SgIxFZ0H9GEk0MxPtUzPf
+	 s4kk18j1qsc5Mh5IbJ2zKYcRs8d4ucbbylN0YAzLawDZbvBQXcp4e7JAzHKhLNDntq
+	 bjJJaBY+iYqiERtnTz1s0Ae/FdKnC0zWZfGlFK9ftbWGhnl/6V5mv/hxMBbsO30TO3
+	 Kq3EWUz7oY/FGS8Xu5+F+jJU46YBd1WeSgpEP200l6BoYJ+ufCal6dOr3CVyKktLLp
+	 wMVEQboDzsVccRnh5A6W15JmjqKV/rGVWv4fh58VWxetzhYHay9XCAiQGUz8DWq0zP
+	 CUzURJ6hDuGxQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Fuad Tabba <fuad.tabba@linux.dev>,
+	Marc Zyngier <maz@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] KVM: arm64: Fix THP block mapping when the PMD level is folded
+Date: Mon, 21 Dec 2026 10:51:37 -0500
+Message-ID: <20261221155100.3817711-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122026-provolone-briskness-6150@gregkh>
+References: <2026122026-provolone-briskness-6150@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,60 +60,51 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-[ Upstream commit 5449fa133d3aa0e0fe497b1fe793496b5c8f499f ]
+From: Fuad Tabba <fuad.tabba@linux.dev>
 
-commit 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in
-CIFSSMBRead()") rejects any reply whose DataOffset points inside the
-READ_ANDX header, including a DataOffset of 0. Windows sends a DataOffset
-of 0 for a read at or beyond EOF, which cifs_readv_receive() and
-SMB2_read() both accept by treating the data as starting right after the
-header.
+[ Upstream commit fb92b5981ae3c0c2ecea37c234c73d821cfff005 ]
 
-Handle it the same way in CIFSSMBRead() rather than rejecting it, and
-keep the check that DataOffset + DataLength lies within the received
-response.
+When a THP backs guest memory, transparent_hugepage_adjust() rounds the
+faulting gfn and pfn down to the THP's first page, and KVM maps the
+whole THP with a PMD_SIZE block. However, the rounding uses a mask of
+PTRS_PER_PMD - 1, and PTRS_PER_PMD is 1 when the PMD level is folded
+(64K pages with a 42-bit VA, or 16K pages with a 36-bit VA). KVM then
+maps PMD_SIZE worth of pages starting at the faulting page, and the
+guest gets the host memory that follows the THP. With pKVM, the
+hypervisor rejects the unaligned block, so the guest doesn't get that
+memory.
 
-Fixes: 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()")
-Cc: stable@vger.kernel.org # 6.19.x
-Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ - 6.18 78e718c5aa14 ("cifs: Remove the RFC1002 header from smb_hdr")
-    on this branch kept the 4-byte RFC1002 length in smb_hdr and
-    rsp_iov, so the DataOffset bounds here account for those 4 bytes.
-  - Context differs due to commit: f80ac7eda1cf ]
-Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Before the conversion to the generic page-table API, the unrounded pfn
+went into a block descriptor, where the address bits below the block
+size aren't part of the output address, so only the THP was mapped.
+
+Round to PMD_SIZE >> PAGE_SHIFT pages instead.
+
+Fixes: 6f745f1bb5bf2 ("KVM: arm64: Convert user_mem_abort() to generic page-table API")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+Link: https://patch.msgid.link/20261123103505.1006067-2-fuad.tabba@linux.dev
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+[ sashal: Omitted the guest frame adjustment because the guest address is already aligned using PMD_MASK. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifssmb.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ arch/arm64/kvm/mmu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
-index e72357396dcf..c72b3b0d61c3 100644
---- a/fs/smb/client/cifssmb.c
-+++ b/fs/smb/client/cifssmb.c
-@@ -1711,6 +1711,9 @@ CIFSSMBRead(const unsigned int xid, struct cifs_io_parms *io_parms,
- 		data_length += le16_to_cpu(pSMBr->DataLength);
- 		*nbytes = data_length;
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 47f76a78ba1f4..379256ce3e54a 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -1318,7 +1318,7 @@ transparent_hugepage_adjust(struct kvm *kvm, struct kvm_memory_slot *memslot,
+ 		 */
+ 		*ipap &= PMD_MASK;
+ 		kvm_release_pfn_clean(pfn);
+-		pfn &= ~(PTRS_PER_PMD - 1);
++		pfn = ALIGN_DOWN(pfn, PMD_SIZE >> PAGE_SHIFT);
+ 		get_page(pfn_to_page(pfn));
+ 		*pfnp = pfn;
  
-+		if (data_offset < sizeof(*pSMBr) - 4)
-+			data_offset = sizeof(*pSMBr) - 4;
-+
- 		/*check that DataLength would not go beyond end of SMB */
- 		if ((data_length > CIFSMaxBufSize)
- 				|| (data_length > count)) {
-@@ -1718,8 +1721,7 @@ CIFSSMBRead(const unsigned int xid, struct cifs_io_parms *io_parms,
- 				 __func__, data_length, count);
- 			rc = -EIO;
- 			*nbytes = 0;
--		} else if (data_offset < sizeof(*pSMBr) - 4 ||
--			   (size_t)data_offset + 4 + data_length > rsp_iov.iov_len) {
-+		} else if ((size_t)data_offset + 4 + data_length > rsp_iov.iov_len) {
- 			/* check that the data lies within the received response */
- 			/* (DataOffset is relative to Protocol, past the 4-byte length) */
- 			cifs_dbg(FYI, "%s: bad data offset %u length %u for response of %zu\n",
 -- 
-2.39.5
+2.53.0
 
