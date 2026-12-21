@@ -1,77 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868923;
-	b=M4hBu2AiFOuYaUox9gd+DGE+U0sZmcjNaG0qiGqv5QmxJheEH1Qw7KdtJVFyWi+I7WM7
-	 wGPEMik8btLmY18FGXfZVmYz9TVq8MmBgxGK8SSXjnGci5Mh88i6mGmfmSMF2KO0h1xAQ
-	 hJQiXQwMtAO/Da2LFW/6QL7BxQrGlejJKJpUOrI0H33W+Ezb7qEbnxP72VWidDJerjN3i
-	 U2VfwHDQkxdBjgSuxcgFZYc/tCLTMnn9rKD/1vnZchdXztipZcYBaZPeL1tuorBttDddW
-	 zU1QvcYRgL2RyrCfcmyDWW0Cv6dKurO+9/t3UCuElKOUqGDjTfV+6rGPRoGrTrZMnlA==
+	t=1797868924;
+	b=Swsdlw74Se1aOEK9SSkINr+c5c8OY58bTwqxTrBBPN/cXwAqVHaZz7poapbcK4hvEVlv
+	 NDqjKWfU0uX16H9NUjB/e62BdnK6k9t9Q/bWLBMXcjYMNJmpdwMZ+nVEP9uP0yMYSh6CE
+	 hQ49bKT4bIZPBRAtWOlrbm8IDY5CdtDiQg8cz0HXZnj0s4kZnd5wciUeWTXl6CnWAp4qk
+	 Xevak7qRw7hc8ixywdy9HaK34xrlsQxnfp8r+c2H5IYOyapP/BrwtIt8yiVDLIEph+ZiV
+	 nU7aiQEZjocBRMY9DNtitclzeOVW10QZpa8fU4ojq9Mx7RopnbYgooz7zrirKYY/YCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868923;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=tG1kWwfBAKwKarBYUNA3HsM9fhrfMsBUHzd6oOMLzrw=;
-	b=lMWvJEO99RbPVDl79Nk6+mfjSI9M1aD9PnEHdXU0VD/IIf5tuNfqn5VPIx587exn7kvP
-	 e18KUXDjJHzk3G/3/Z/kfO6Jf3BIhO9r5kOhK4rnt7sX9XHKkdrugoRvhKxdgXwNG6al0
-	 5Nw1e/R89+mUuF6sbvp5QCnGaknCdLowmpFZDdeDIoctIQjv1Odh6B47+I0bl4ykJRTyl
-	 yl2mufbKEsFYOk+EKyjxocxxF3Uu++/u/BQMHFukA1lyBQBUzI4W9CIp5VzGoZpF8nQzL
-	 c2BXmLhGWoV6/ezULBUQgQJSnnlCwce5EX9cRgtG9yMor4sPjb1SRqYl2SivoQlEtpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868924;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cozPUOxAZsdjx/79ULyzjwAaRJgCNzy3XWot+ca6gUg=;
+	b=LSeRKQ8+zmGyEzXO9/JZBZVFHU0+7s8cIl1jcPer+E9mEwe/ruaH3YCokYZXP36F//02
+	 AiKPq3Uvwpr92kZ3MdBltnHgn7J7rUcCXQZR7jmA9Gk8MTdpOYrFj/ABOVTCcdYhTySjC
+	 NUGqT7DbovhGl51QhgnrcIcdPfR2UMP+8LaNIrgqdUWGiG6CoujGiaFmYH/Sv25k8eP7E
+	 MxJ4tquPcNuwdEw7zYOm/0hVCajfzDB0fs6hkp0A+uKyhqW4gkVTJLUrCWbPbQYViFMin
+	 rqyX9AQTyfIweYir9xda0QmGWxZ/0QzH4GN+A8USsfx8+rrgelqIDAd48y5L7DxG0eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Oc2OOuIP;
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="D/ZY5qud";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE9D7606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:02:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE9D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A6D606A337;
+	Mon, 21 Dec 2026 16:02:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Oc2OOuIP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797868922; x=1829404922;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=tG1kWwfBAKwKarBYUNA3HsM9fhrfMsBUHzd6oOMLzrw=;
-  b=Oc2OOuIP8Oz2o0NZC5NIH23U5Q1hnHkWiZJ20AvWrg+3Ui6TB5Ojt/nh
-   fKbZ0N24+mOMC7roTHo05gBKpCrZ9D2vl20/8I3DK5JnfantyhY6yZddx
-   nLfbL7jo0ELA/frQo7sCLJIcjNJWA5fmWeVA8kRPRvfj085Xu0fnEHldp
-   g4adPpUynMND/uSFI4pnMJi+2PVzn1kf3BYtPgJsyNwt3VhALtgLNVRDr
-   lsIDiUVNmLg+gbuYjQSNGPJsuOpar06iVq1S3ZHLOfwd3oFWftbIDSYUU
-   /TncTDDOz9CfpKjAIW8eMNC1NhZUhDYmsd+iLUIiDQ80QESgXojbMC2Qa
-   w==;
-X-CSE-ConnectionGUID: gwBLA+eKT4CtjOYXx1vY4w==
-X-CSE-MsgGUID: LjSDJybeTDW645VK26PPpQ==
-X-IronPort-AV: E=Sophos;i="6.29,118,1794873600"; 
-   d="scan'208";a="37663893"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 16:02:02 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:26610]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.51.75:2525] with esmtp (Farcaster)
- id 6c23ca2b-6b66-4ed5-b284-d4f404608497; Mon, 21 Dec 2026 16:02:02 +0000 (UTC)
-X-Farcaster-Flow-ID: 6c23ca2b-6b66-4ed5-b284-d4f404608497
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 16:02:01 +0000
-Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Mon, 21 Dec 2026 16:02:01 +0000
-From: Mark Bundschuh <mkbund@amazon.com>
-To: <stable@vger.kernel.org>
-CC: Mark Bundschuh <mkbund@amazon.com>
-Subject: [PATCH 6.1.y 0/3] smb: client: fix out-of-bounds reads in CIFSSMBRead()
-Date: Mon, 21 Dec 2026 16:01:56 +0000
-Message-ID: <20261221160045.412190-1-mkbund@amazon.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D/ZY5qud
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3701F000D9;
+	Mon, 21 Dec 2026 16:02:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797868923;
+	bh=cozPUOxAZsdjx/79ULyzjwAaRJgCNzy3XWot+ca6gUg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=D/ZY5qudTupu1eXiu3Yu5XaR2lsjMpTupkhb7JsvkNcJB8YeV4S7mzW+NgtRMEBFa
+	 FBqkZr309VpeWE1r4GWyV+5IfbQdU6wxfhlzHE2XzARfX86/pwCFwHwY6+p01XVTv5
+	 2GjmIwVRisnAcGnS+k29+0CkxIqN11eQuPdv/pkY=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Michael Chen <michael.chen@amd.com>,
+	Alex Sierra <alex.sierra@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 191/359] drm/amdgpu: send MES limit_single_process change on the scheduler pipe
+Date: Mon, 21 Dec 2026 16:51:31 +0100
+Message-ID: <20261221155110.511335768@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221155105.993400613@linuxfoundation.org>
+References: <20261221155105.993400613@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,15 +63,39 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-The fixes of the upstream series https://lore.kernel.org/all/20260902104207.1820332-1-diego@bynar.io/,
-in its order.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Also in this series:
-  - 5449fa133d3a ("smb: client: handle zero DataOffset in
-    CIFSSMBRead()") from v7.4-rc6 is included because it fixes a
-    regression of this commit, which rejects the DataOffset of 0 Windows
-    sends for reads at or beyond EOF.
+------------------
+
+From: Michael Chen <michael.chen@amd.com>
+
+commit 987d1bae6fed2e36e068d7ad8fe176165eac8526 upstream.
+
+MESAPI_MISC__CHANGE_CONFIG was submitted on the KIQ pipe. Force it to
+AMDGPU_MES_SCHED_PIPE, which is the scheduler that enforces
+limit_single_process.
+
+Signed-off-by: Michael Chen <michael.chen@amd.com>
+Reviewed-by: Alex Sierra <alex.sierra@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 5b3631cfb2913e817e78ed889f5f3d5fcfff8f0c)
+Cc: stable@vger.kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/gpu/drm/amd/amdgpu/mes_v12_1.c |    2 ++
+ 1 file changed, 2 insertions(+)
+
+--- a/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/mes_v12_1.c
+@@ -647,6 +647,8 @@ static int mes_v12_1_misc_op(struct amdg
+ 			MESAPI_MISC__CHANGE_CONFIG_OPTION_LIMIT_SINGLE_PROCESS;
+ 		misc_pkt.change_config.option.bits.limit_single_process =
+ 			input->change_config.option.limit_single_process;
++		/* The scheduler pipe is the one that enforces this. */
++		pipe = AMDGPU_MES_SCHED_PIPE;
+ 		break;
+ 	default:
+ 		DRM_ERROR("unsupported misc op (%d) \n", input->op);
+
+
