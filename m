@@ -1,62 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875124;
-	b=e5gERshiGH4F/nSo52ngkJBUVcF0ecijj29HYuxmTWnlQ+OY2ZgQGf6Yaap7I7BPUWMZ
-	 kJYSFwsnCrhk66A3pdXEEvWq0P8hDbg9LPLtal2s/CarRPUTTIeyv9ICxT0EiL0Yh+BE4
-	 q0tswZVm3O7O08sT2VEHQPYmtApDOhTSWRV5R5A6+OpvzUKLsb+XdrsuCL8vqKap/dyqu
-	 QTx8QvQckzE6UY0szZhTzecTOm1BiIVlJcKgHyTBc6XaZyJApYAYGwm6aUX5cATqRxbaB
-	 +KAUDc2KMvVnH82NCFF5psLRS3FCX06ume06YBFNwW1zMXlcb13K4HdaOTMTVORCF2g==
+	t=1797875129;
+	b=M0PD4TxtZ/SnygrV5q3Y1BbmtLwnC0p4muljWOK7rk+NjzfyBxf8/WyElJZMPcTGQ1Qt
+	 Egwo81NXiTK7u5Eu33cFbQhBVX4nwnk7auzko/niu8ct7Q8BzsMNfSGS4jIPPaYa0uu1z
+	 GpaMgf1TrzOgKiO687kuPakZBZBB8MIdH8mbJNEdsCiA3sIGPRSWCmbc6jSlg6sCYTPXn
+	 0h5ZOK36PGLykXc9AJG0YhUQWqGsK7hewWtqqr2D7XGI6z+rCWRpQfz94RGjjXc+4qoa0
+	 yYqFPAjYv++IgWPTWfLmCzM7r0HCkfEy6dtyOvKqLx+B0TfmaM4fgERbK2mQulxcfFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875129;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/GAgYWdyPQE1Sr2XYEPcvb5Bqzw1zbWOnFopUEhxr/Q=;
-	b=axsfmlqn5u3nJWi5295/G9WY+DP6owe/HURO2lgkgCF0jOpiwuKHjspVxcTTZFZHwIB/
-	 CnyqcNlAm+maFAdpL0GgdQ4nB6kub5EjKpoHH67D7DgwH+wm2YiSvEi4Ci7TpkK/SESwJ
-	 yyGu1AWoQe0qGrZMg7yQEHswn4l8Yaeu+zbzbbbGGvqovRg2tptMizyyBbKJvJjTDbJEL
-	 43nVghVFxg7zL7srhCIyMtR94O9a7IHE4GMOiVHQtiK0zn2z6J98qLxAiz9ahig4IoDu6
-	 MfzOjl/o7MPDJLU7Ag7eD/9ESW79S7cIMuNW/ew+0nZs9aLtwmfrsQSlAhfYt85q8aw==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=7nYtNMFdMJGE84RloveJRAQSx43IuElWDTi+rOHv/5g=;
+	b=bD0t5LZfwugOB31i6fd8cJYahQXmUs0BINRaTQVo842dtZPDu+q8o5+3agwNVWOKLkNX
+	 LD/8yHA43EzA08HW4mBlfJ65dc2sdigKEyek6FLUC+69Ir1d8uo+iMjgJd7+keBpRLLKp
+	 MeabagM1at5JhZLQr4vzCMG8dwne6VGRBbpHlBfh0MHZ5O10AaVMtyoXLL56pF2qrdhJY
+	 C4K/4DL3Kc/CtC6s2ELMy1lzEMGj6RQyRuRxCPItcw5it6sip9XqRVTryraGHKF57Tw9v
+	 +n1vg2sO9zU95poznlSCpn3lGd3MMXSRgOc3g43TGEKAdRoY1rKscp/k4l+ZeaWMZ5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwg8AlPn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb8e4bXl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8092D60895F4;
-	Mon, 21 Dec 2026 17:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAA160CD9C8;
+	Mon, 21 Dec 2026 17:45:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwg8AlPn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13DBE1F008B4;
-	Mon, 21 Dec 2026 17:45:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb8e4bXl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB37E1F000DA;
+	Mon, 21 Dec 2026 17:45:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875124;
-	bh=/GAgYWdyPQE1Sr2XYEPcvb5Bqzw1zbWOnFopUEhxr/Q=;
+	s=k20260515; t=1797875128;
+	bh=7nYtNMFdMJGE84RloveJRAQSx43IuElWDTi+rOHv/5g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jwg8AlPnVZC1V+UkEhzZG+Qbw2JrhNHFgsPDD45hfJB9yQV1py6KVO6ic8QHeu6vf
-	 1j4Xh0ZhCMd+xHrFe8ULD4yYDhGXX+Mkoa5R37/Zy4A9O3jemTqRTTAxiWe9Q33Jz5
-	 NUU+g14qt7jfVqRWPL5YIDvEht+SoSKWwzyf9MDloQX95x+L6WFmryxrpvXbDh3t8b
-	 n8rEOlApano0QIxTzUyg0Ay3KC/KolNfEaMhovfxOrwPYYyICQ8EWD/qajXcuc35om
-	 J4lLAbk//JkMlm5Eg4Xl69M31mhe8K2P/FoO7uLNexgum+iAuDrmssDi73aKD4A8Z+
-	 AVJ9tOJKAa98w==
+	b=Vb8e4bXlm7xKAXo+rWsiZV5nDBW/bLBB91mgIVaXaoshZ+988YTSWlQ7R/GKw6v0Z
+	 7lMFvXI96dvJPwtMfNU713CSjxmMBzI5VTv201hkX39e3d7EAyNrN6cyvgV+o0OvzS
+	 3AeimTJ10ebszPRCewolhcOrWLK6Zm88FEPBC4ToKnzth3iOt7qoeC5LutR4BlHmik
+	 ZGL1+aPT1jYiasERkgL1vZ0AuajXBG4Aiq/UhfNdaWt7DEEWX39bK8YrxsI/qj2E1S
+	 3UU/4Po9I3SsqL1Xf09VdxLUIvxaqyWjbSMnovO6vTN65gjurIJRDO5Vt0q91D5xWZ
+	 QhqaSBbj1pwUA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: YuBiao Wang <YuBiao.Wang@amd.com>,
-	Lijo Lazar <lijo.lazar@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: fix the unit of the SR-IOV IP discovery size check
-Date: Mon, 21 Dec 2026 12:06:10 -0500
-Message-ID: <20261221171316.1184659-1055-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86: serdev_helpers: Switch to use acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 12:06:13 -0500
+Message-ID: <20261221171316.1184659-1058-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,336 +66,320 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: YuBiao Wang <YuBiao.Wang@amd.com>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 2ff39b798b8c300ddaabb9d957b5852b2a3c940b ]
+[ Upstream commit 790b502a4b019a71f1c3e1d7904c7426ac2f2e11 ]
 
-ip_discovery_size_in_kb is in KB but was compared against
-DISCOVERY_TMR_SIZE, a byte count, so the check never fired.
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-Compare both sides in KB against a new 16KB SR-IOV bound, since 10KB does
-not cover new ASICs which need 0x2840, and drop the duplicate check below.
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
 
-Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>
-Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Link: https://patch.msgid.link/2720286.Lt9SDvczpP@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `2ff39b798b8c` to the checked-out Linux v7.3.6 tree
-(`1a0388846138`).** Its AMDGPU virtual-function driver accepts a host-
-reported IP discovery size of up to **10 MiB** and uses that size for
-allocation and device-memory reads. The patch enforces the intended **16
-KiB** limit before either operation. Both files merge cleanly with a
-three-way merge, the patched driver object compiles, and the size check
-passed boundary testing.
+**Backport `790b502a4b019` to the checked-out Linux v7.3.6 tree.** The
+current code finds the serial controller’s physical parent under
+`physical_node_lock`, releases the lock, and only then takes a device
+reference. Teardown can drop the last reference in that gap. The
+replacement helper already exists in v7.3.6 and takes the reference
+while holding the same lock. The patch applies cleanly, and all three
+affected callers compiled with it.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `drm/amdgpu`, verb `fix`. The stated intent is
-to correct the units of the SR-IOV IP discovery size check. |
-| 1.2 Tags | `Signed-off-by: YuBiao Wang <YuBiao.Wang@amd.com>`,
-`Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>`, `Signed-off-by: Alex
-Deucher <alexander.deucher@amd.com>`. These are all the trailers. |
-| 1.3 Body | The driver compares a size in KiB with a constant expressed
-in bytes. The author reports that newer ASICs need `0x2840` bytes, or
-10,304 bytes, which requires 11 whole KiB. The message gives no kernel
-version, crash trace, or field failure. Its phrase “never fired” applies
-to realistic discovery sizes. The old code does reject zero and values
-above 10,240 KiB. |
-| 1.4 Hidden fix | The subject and body explicitly identify a validation
-bug. Removing the duplicate check is secondary. |
+| 1.1 | **Subsystem** `platform/x86: serdev_helpers`. **Verb** “Switch.”
+The stated intent is to obtain a referenced physical device during ACPI
+lookup. |
+| 1.2 | **Signed-off-by** Rafael J. Wysocki
+`<rafael.j.wysocki@intel.com>`. **Reviewed-by** Ilpo Järvinen
+`<ilpo.jarvinen@linux.intel.com>` and Hans de Goede
+`<johannes.goede@oss.qualcomm.com>`. **Link** [original submission](http
+s://patch.msgid.link/2720286.Lt9SDvczpP@rafael.j.wysocki). These are all
+the trailers. There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-
+by`, or stable `Cc` trailer. |
+| 1.3 | The author describes a potential use-after-free if the physical
+device is removed after the old getter unlocks. The message gives no
+affected version, observed crash, stack trace, or reproducer. |
+| 1.4 | The subject reads like API migration, but the body explicitly
+identifies a lifetime bug. The diff changes when the device reference is
+acquired. |
 
 ### Phase 2 — Diff and correctness
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | `amdgpu_discovery.h` gains one line. `amdgpu_virt.c`
-gains two and loses nine. Total `+3/−9`, confined to one driver and one
-function, `amdgpu_virt_init_critical_region()`. |
-| 2.2 Hunks | The header defines a 16 KiB SR-IOV limit. The first C hunk
-converts that limit to KiB before comparing it with the header field,
-accepting `1..16` in place of `1..10240`. The second C hunk removes the
-later comparison against the copied value. Rejection uses the existing
-`-EINVAL` cleanup path. |
-| 2.3 Mechanism | This is a unit mismatch in an upper-bound check. In
-the local discovery path, the accepted value is shifted left by 10,
-passed to `kzalloc()`, and used as the read length when discovery comes
-from device memory. [Size conversion and allocation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:326) · [Memory
-read](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:396) |
-| 2.4 Quality | Removing the duplicate is sound. The driver clears the
-table first and assigns the IP discovery size only after the first check
-passes. An absent entry therefore has size zero, which the removed
-upper-bound check also allowed. The principal compatibility risk is a
-legitimate host table above 16 KiB. The size documented by the author
-fits. |
+| 2.1 | One file, one hunk, one function.
+`drivers/platform/x86/serdev_helpers.h` has **1 insertion and 2
+deletions** in `get_serdev_controller()`. |
+| 2.2 | Previously, the helper called
+`get_device(acpi_get_first_physical_node(adev))`. The patch removes that
+expression and its weak-reference comment, replacing them with
+`acpi_bus_get_primary_device(adev)`. This affects normal controller
+discovery. The missing-parent path still returns `-ENODEV`. |
+| 2.3 | **Reference-acquisition race.** The old getter returns a
+borrowed pointer after unlocking. `acpi_unbind_one()` can unlink the
+device under that mutex and drop the binding’s reference. Holding a
+reference to `adev` protects the ACPI companion, while the physical
+device has its own lifetime. [ACPI getters](/home/sasha/linux-
+cve/drivers/acpi/bus.c:778) · [Unbind path](/home/sasha/linux-
+cve/drivers/acpi/glue.c:324) |
+| 2.4 | Both getters select the same first physical node. The
+replacement takes exactly one reference before unlocking. The existing
+child walk drops the parent reference after looking up the first child,
+including when that lookup fails. The change introduces no new lock
+order or cleanup obligation. [Controller walk](/home/sasha/linux-
+cve/drivers/platform/x86/serdev_helpers.h:33) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `07009df6494d` introduced the first comparison with SR-IOV
-critical regions v2. `b4a8fcc7826a` added the duplicate and the dynamic
-discovery path. Both are ancestors of local `HEAD`. Release ancestry
-places their first mainline release at **v6.19**. |
-| 3.2 Fixes target | The candidate has no `Fixes:` trailer. I inspected
-both blame-identified commits. An intervening fix, `00dc2ff51978`, made
-the **init-header** VRAM range check overflow-safe. The IP discovery
-entry retained its incorrect limit. |
-| 3.3 File history | `4fce3dfab54d` removed a dead negative-offset check
-in the same function. The upstream-side `b34364d35997` added a VRAM-size
-register fallback. Neither changes the discovery-size comparison or
-supplies a dependency for this patch. |
-| 3.4 Author | YuBiao Wang is a recurring AMDGPU SR-IOV contributor.
-Local examples include `39c21b811123` and `db5dcd476eb0`. Lijo Lazar,
-the reviewer, authored the earlier discovery-size increase
-`558fcb7d1157`. Alex Deucher, who signed off the candidate, is a listed
-AMDGPU maintainer. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:22684) |
-| 3.5 Dependencies | The candidate introduces its only new symbol. The
-local tree already has the v2 parser, size field, and consumer. The
-change can be backported on its own. |
+| 3.1 | Blame attributes the current line to `a6593c5c50455`, which
+split the helper. Reading the original diff traces the weak lookup
+followed by `get_device()` back to `dc5afd720f84d`. Release ancestry
+places its first appearance in **v6.8**. |
+| 3.2 | There is no `Fixes` trailer to follow. An independent ancestry
+check confirmed that both the introducing commit and the later helper
+split are in local `HEAD`. |
+| 3.3 | The header’s local history consists of its introduction,
+`478b00a623d6c` adjusting the NULL-UID diagnostic, and `a6593c5c50455`
+extracting the child walk. Both later changes retained the vulnerable
+lookup. |
+| 3.4 | Rafael J. Wysocki is the listed ACPI maintainer and authored
+`72530e1f72b05`, which introduced the reference-taking getter. His
+related commits include `574799253d159`, converting the separate Yoga
+Book driver. Both reviewers are listed x86 platform-driver maintainers.
+[ACPI maintainership](/home/sasha/linux-cve/MAINTAINERS:278) ·
+[Platform/x86 maintainership](/home/sasha/linux-cve/MAINTAINERS:29629) |
+| 3.5 | The functional prerequisite is `72530e1f72b05`. It is an
+ancestor of local `HEAD`. The local tree declares, implements, and GPL-
+exports `acpi_bus_get_primary_device()`.
+[Declaration](/home/sasha/linux-cve/include/acpi/acpi_bus.h:651) ·
+[Implementation and export](/home/sasha/linux-
+cve/drivers/acpi/bus.c:801) |
 
 ### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` encountered archive server
-errors. The amd-gfx mirror yielded the September 24 standalone `[PATCH]`
-and the author's September 29 follow-up. The submitted and committed
-diffs have the same stable patch ID. The follow-up was a ping quoting
-Lijo Lazar's review. I found no revised diff, objection, or stable
-nomination in that thread. [Original submission](https://www.mail-
-archive.com/amd-gfx@lists.freedesktop.org/msg152058.html) · [Review
-thread](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260929025646.3899495-1-YuBiao.Wang@amd.com/T/) |
-| 4.2 Recipients | The raw submission was addressed to `amd-
-gfx@lists.freedesktop.org`, with Alex Deucher, Hawking Zhang, and Lijo
-Lazar copied. The committed trailer records Lazar's review. [Original
-message headers](https://lore-kernel.gnuweeb.org/amd-
-gfx/20260924070131.2150481-1-YuBiao.Wang@amd.com/raw) |
-| 4.3 Bug report | There is no `Reported-by:` or `Link:` trailer. The
-thread gives the author's ASIC size requirement. I found no independent
-incident report, affected-user count, or hardware test result. |
-| 4.4 Series | The submission is unnumbered. The subject and
-author/field searches found the patch and its follow-up, with no
-companion patch identified. |
-| 4.5 Stable discussion | Searches of the stable-list mirror for the
-subject phrase and `ip_discovery_size_in_kb` returned no matches. |
+| 4.1 | `b4 dig` matched the exact patch ID to **v1 06/17**, submitted
+September 21, 2026. `b4 dig -a` found v1 only. The two direct replies
+approved the patch. Neither requested a change or nominated it for
+stable. [Submission](https://lkml.iu.edu/2609.2/14866.html) · [Ilpo’s
+review](https://lkml.iu.edu/2609.2/17235.html) · [Hans’s
+review](https://lkml.iu.edu/2609.2/17911.html) |
+| 4.2 | `b4 dig -w` and the saved message headers confirm that both
+reviewers, `linux-acpi`, `platform-driver-x86`, and `linux-kernel` were
+included. |
+| 4.3 | The commit link points to the patch. A lore search for
+`serdev_helpers` with use-after-free or KASAN terms returned the
+submission and its two reviews. It yielded no independent incident
+report or affected-user count. |
+| 4.4 | The cover letter calls out patch 01/17, `e7280ab196ba4`, which
+exposes the ACPI bus header when `CONFIG_ACPI` is disabled. All three
+consumers here require `CONFIG_ACPI`, and the local ACPI-enabled header
+already exposes the declaration. All three compiled with **06/17
+alone**. The series’ final removal of the old API is also unnecessary
+for this backport. [Series cover letter](https://lore.kernel.org/all/799
+5179.EvYhyI6sBW@rafael.j.wysocki/) |
+| 4.5 | Stable-list searches for the subject and the underlying lookup
+found no matching discussion. A control search for the local release
+returned messages from the same archive. No stable-specific objection or
+nomination was verified. |
 
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Function | `amdgpu_virt_init_critical_region()` is the sole
-modified function. [Local implementation](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1018) |
-| 5.2 Caller | Its single direct caller is
-`amdgpu_device_ip_early_init()`, inside the `amdgpu_sriov_vf(adev)`
-branch. The caller propagates the error. [VF early
-initialization](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c:2001) |
-| 5.3 Callees | The function allocates and reads the init header, checks
-its signature and checksum, validates the entries, then calls
-`amdgpu_ttm_init_vram_resv()` and enables dynamic critical regions.
-Rejected entries exit through `kfree(init_data_hdr)` before enablement.
-|
-| 5.4 Call chain | `amdgpu_pci_probe()` → `amdgpu_driver_load_kms()` →
-`amdgpu_device_init()` → `amdgpu_device_ip_early_init()` →
-`amdgpu_virt_init_critical_region()`. The PF mailbox provides the v2
-header location. This establishes reachability during guest PCI probe. I
-found no direct unprivileged userspace path for supplying the size. [PCI
-probe](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c:2452) · [Mailbox
-handling](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/mxgpu_nv.c:238) |
-| 5.5 Similar checks | The two affected comparisons were the matching
-uses of `DISCOVERY_TMR_SIZE` against KiB fields in AMDGPU. The nearby
-firmware-file check compares its byte length with the discovery buffer's
-byte capacity. [Firmware check](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.c:435) |
-
-### Phase 6 — Applicability to the checkout
+### Phase 5 — Callers and reachability
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, consistent
-with the Makefile. Both faulty comparisons are present at local lines
-1080 and 1155. [First comparison](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1080) ·
-[Duplicate](/home/sasha/linux-
-cve/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c:1155) |
-| 6.2 Backport adjustment | Plain `git apply --check` accepted both C
-hunks and failed on the header because its upstream context includes
-`#include "discovery.h"`. Reduced-context application passed. A three-
-way merge succeeded for both files and added exactly one definition to
-the local header. The merged `amdgpu_virt.o` compiled. |
-| 6.3 Related fixes | Local path history and direct source inspection
-confirm that the earlier header-overflow fix left both IP discovery
-comparisons in place. I found no equivalent 16 KiB guard on this path. |
+| 5.1 | `get_serdev_controller()` is the sole modified function. |
+| 5.2 | There are three direct callers. `dell_uart_bl_pdev_probe()`
+handles Dell UART backlight probe. `yt2_1380_fc_pdev_probe()` handles
+Lenovo Yoga Tablet 2 fast-charger probe. `x86_instantiate_serdev()`
+handles the ACPI branch of x86 Android tablet serial-device setup.
+[Dell](/home/sasha/linux-cve/drivers/platform/x86/dell/dell-uart-
+backlight.c:348) · [Lenovo](/home/sasha/linux-
+cve/drivers/platform/x86/lenovo/yoga-tab2-pro-1380-fastcharger.c:249) ·
+[Android tablets](/home/sasha/linux-
+cve/drivers/platform/x86/x86-android-tablets/core.c:295) |
+| 5.3 | The helper looks up the ACPI companion, obtains the physical
+parent, drops the companion reference, then walks the UART controller,
+port, and serdev controller. `device_find_child_by_name()` returns a
+referenced child on success. Each step drops the previous device. [Child
+lookup](/home/sasha/linux-cve/include/linux/device.h:1185) · [Reference
+acquisition](/home/sasha/linux-cve/drivers/base/core.c:4195) |
+| 5.4 | The verified entry points are platform probe and module
+initialization. On the removal side, ACPI platform-device removal
+unregisters the device and drops its lookup reference. Device deletion
+reaches `acpi_device_notify_remove()` and `acpi_unbind_one()`. An
+unprivileged trigger on affected hardware remains unverified. [Platform
+removal](/home/sasha/linux-cve/drivers/acpi/acpi_platform.c:45) · [ACPI
+removal callback](/home/sasha/linux-cve/drivers/acpi/glue.c:389) |
+| 5.5 | The local Yoga Book driver contains the same nested lookup at
+two sites. ACPI video-bus creation already uses the reference-taking
+getter with a matching `put_device`. These are independent callers.
+[Yoga Book](/home/sasha/linux-
+cve/drivers/platform/x86/lenovo/yogabook.c:356) · [ACPI video
+bus](/home/sasha/linux-cve/drivers/acpi/scan.c:2213) |
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`** at `1a0388846138`. The
+vulnerable expression is present at [serdev_helpers.h line
+78](/home/sasha/linux-cve/drivers/platform/x86/serdev_helpers.h:78). |
+| 6.2 | **Clean apply.** The local header and the candidate’s parent
+have the identical Git blob `57eac75805e22`. `git apply --check --index`
+succeeded. No source adjustment is needed. |
+| 6.3 | Local header history and direct inspection show no equivalent
+fix at this call site. The earlier ACPI-core commit supplies the safe
+getter, but this caller still invokes the weak one. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT**, with impact confined to the AMDGPU
-virtual-function initialization path. `amdgpu_virt.o` is part of the
-AMDGPU driver. |
-| 7.2 Activity | The most recent 20 local AMDGPU commits include fixes
-to VM handling, user queues, power management, and initialization
-failures. The driver is actively maintained. |
+| 7.1 | **PERIPHERAL** in reach. The changed header serves specific x86
+platform drivers for ACPI-described UART hardware. |
+| 7.2 | Platform/x86 is active. Its latest 20 local commits include
+probe, teardown, and bounds fixes. This particular header has only the
+three local changes identified in step 3.3. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Guests using AMDGPU on an SR-IOV virtual function
-with the v2 dynamic critical-region protocol. |
-| 8.2 Trigger | During VF initialization, a host-provided header passes
-the preceding validation, marks the IP discovery entry valid, and
-advertises a size from 17 through 10,240 KiB. Trigger frequency in
-deployed systems is unverified. |
-| 8.3 Severity | **MEDIUM.** The verified consequence is an oversized
-allocation request and, if allocation succeeds on the device-memory
-path, an oversized discovery read. Allocation failure returns `-ENOMEM`
-from discovery setup and can prevent VF initialization. I found no
-evidence of a panic, corruption, or privilege escalation. |
-| 8.4 Trade-off | The benefit is a reliable bound before allocation and
-I/O. Regression risk is low given the narrow path, the retained error
-handling, and the documented 10,304-byte table fitting the limit. A
-complete inventory of host table sizes is unavailable. |
+| 8.1 | Exposure is platform- and configuration-specific:
+`CONFIG_DELL_UART_BACKLIGHT`, `CONFIG_YT2_1380`, or
+`CONFIG_X86_ANDROID_TABLETS` on matching hardware. The tablet driver’s
+PCI-parent branch bypasses this helper. |
+| 8.2 | Controller discovery must overlap physical-parent removal, and
+the remaining references must be dropped before the old caller acquires
+its own. The code establishes those lifetime conditions. Field frequency
+is unknown. |
+| 8.3 | **HIGH** severity if triggered. `get_device()` accesses the
+device’s embedded kobject, so a stale pointer can cause a kernel use-
+after-free. An actual crash, privilege escalation, or sanitizer finding
+for these callers remains unverified. [Device reference
+implementation](/home/sasha/linux-cve/drivers/base/core.c:3872) |
+| 8.4 | **Favorable benefit-to-risk ratio.** The benefit is preventing a
+memory-safety failure on the affected platforms. Regression risk is low
+because device selection, reference count on success, and error behavior
+are preserved. The lock now covers the operation that makes the pointer
+safe to return. |
 
-### Phase 9 — Synthesis
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The local bug, downstream use of the size, matching
-reviewed patch, clean three-way merge, object build, and boundary tests
-support backporting. The qualifications are the header context mismatch,
-limited hardware coverage, and absence of a verified field incident.
+**9.1 — Record:** The local lifetime gap, existing prerequisite, clean
+application, two maintainer reviews, and successful targeted tests favor
+backporting. The limiting evidence is narrow hardware exposure and the
+absence of a verified field incident or hardware concurrency test.
 
-**9.2 Record:**
+**9.2 — Record:**
 
-| Stable criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — reviewed, compiled, and
-tested across the old and new boundaries. Hardware validation remains
-unverified. |
-| Fixes a real user-affecting bug | **PASS** — the VF probe path
-consumes the incorrectly bounded size. |
-| Important issue | **PASS** — medium-severity driver reliability issue
-affecting allocation and device I/O during initialization. |
-| Small and contained | **PASS** — `+3/−9`, one driver, one function. |
-| No new feature or API | **PASS** — one internal constant and a
-corrected comparison. |
-| Applies to this tree | **PASS** — both files merged cleanly using the
-upstream parent as the three-way base. |
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Compiled all three callers
+and ACPI `bus.o`. Disassembly confirms lock → `get_device()` → unlock.
+Six mocked success and error cases passed. |
+| Fixes a real bug affecting users | **PASS** | Three shipping driver
+paths acquire a reference after the old getter has released lifetime
+protection. The corresponding removal and release paths exist locally. |
+| Important issue | **PASS** | Potential kernel use-after-free during
+device discovery. |
+| Small and contained | **PASS** | One function in one header, `+1/−2`.
+|
+| No new feature or API | **PASS** | Uses an existing exported function.
+|
+| Applies to the local tree | **PASS** | Identical preimage, successful
+apply check, and successful compilation with the candidate alone. |
 
-**9.3 Record:** No exception is needed. This qualifies as a driver
-correctness fix.
+**9.3 — Record:** No exception category is needed. This is a reference-
+lifetime fix.
 
-**9.4 Record:** Backport the candidate to v7.3.6 using the verified
-three-way merge.
+**9.4 — Record:** Backport the candidate as written to v7.3.6.
 
 ### Verification
 
-- **Phase 1:** Located the exact subject in path-limited upstream
-  history. `git show` verified the commit body, author, reviewer, and
-  both sign-offs.
-- **Phase 2:** Read all three hunks, checked `--numstat`, the `uint32_t`
-  header field, table initialization, size conversion, allocation, and
-  read sites. Confirmed `0x2840` is 10,304 bytes.
-- **Phase 3:** Used line-limited `git blame` on both files, inspected
-  the introducing and intervening commits, and ran path-limited file,
-  author, and function-history searches. `git merge-base --is-ancestor`
-  verified both introductions in `HEAD` and established the v6.19
-  release boundary.
-- **Phase 4:** `b4 dig -c`, `-a`, and `-w` could not retrieve results.
-  Direct archive queries, the mirror's raw headers, and the two-message
-  thread supplied the submission and recipients. `git patch-id --stable`
-  returned `8d898db4f752a04b77ed7003fe0d2d3bf619ca77` for both the email
-  and commit. The stable-list mirror returned no results for either
-  query.
-- **Phase 5:** Semcode was unavailable. `git grep`, `rg`, and source
-  reads verified the caller chain, VF and protocol gates, PF mailbox
-  input, error propagation, discovery allocation, and memory-read
-  length.
-- **Phase 6:** Checked `git describe HEAD`, the Makefile, recent file
-  history, and the relevant working files against `HEAD`. Ran plain and
-  reduced-context apply checks, then merged each file independently with
-  `git merge-file`. All checks completed.
-- **Phase 7:** Read `MAINTAINERS`, AMDGPU Kconfig and Makefiles, and the
-  20 most recent path-limited AMDGPU commits.
-- **Phase 8:** Compiled the predicates extracted from the original and
-  merged C source. All **10,243** tested inputs passed, covering
-  `0..10241` KiB and `UINT32_MAX`. Built the merged `amdgpu_virt.o` with
-  Kbuild in isolation and verified its dependency on the merged header.
-  The first build lacked the AMD RAS include path and succeeded after
-  using the driver's RAS Makefile.
-- **Phase 9:** Compared the results with the [local stable kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9). The scope of testing was the changed object and size
-  predicate. A full driver build, an SR-IOV hardware run, field
-  incidence, and compatibility with every host firmware remain
-  unverified.
+- **Phase 1.** Read the upstream commit with `git show -s` and checked
+  its subject, body, author, and complete trailer list against the
+  supplied candidate.
+- **Phase 2.** Checked `git show --numstat --patch` and `git diff
+  --check`. Read both getters, ACPI bind/unbind, and the child walk to
+  verify lock scope, device identity, and reference ownership.
+- **Phase 3.** Used line-limited blame, path-limited history and author
+  searches, original diffs, `MAINTAINERS`, and `git merge-base --is-
+  ancestor`. These distinguished the original v6.8 pattern from the
+  later helper split and confirmed the prerequisite in `HEAD`.
+- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the
+  38-message series mailbox, including the cover letter, preparatory
+  patch, and both direct reviews. Direct lore web requests and some `b4`
+  lookups returned access or server errors. The saved mailbox, indexed
+  review copies, and lore’s mailbox-search endpoint supplied the cited
+  evidence. Only v1 was found.
+- **Phase 5.** Used `git grep` and `rg` because semcode was unavailable.
+  Read all three callers, their entry points, device-core reference
+  handling, ACPI removal, and comparable callers. An initial search used
+  an obsolete LPSS pathname. The local implementation was located in
+  [drivers/acpi/x86/lpss.c](/home/sasha/linux-
+  cve/drivers/acpi/x86/lpss.c:367).
+- **Phase 6.** Checked the release tag, Makefile version, local header
+  history, preimage blob, and indexed apply check. Applied the patch in
+  a temporary source view and confirmed the result matched the upstream
+  postimage.
+- **Phase 7.** Read the driver Kconfig dependencies and reviewed the
+  latest 20 commits limited to `drivers/platform/x86`.
+- **Phase 8.** Traced discovery, removal, and final reference release.
+  No hardware reproduction, unprivileged trigger, field frequency, or
+  affected-user count was verified.
+- **Phase 9.** Checked the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:10). Built the three
+  affected caller objects and ACPI `bus.o` with all three drivers
+  enabled in an isolated configuration. `nm` confirmed each caller
+  references the replacement symbol. A host-side test using the patched
+  header and mocked device services verified balanced references for a
+  missing companion, a missing parent, each of three missing children,
+  and a successful lookup. These were compile and ownership tests;
+  hardware behavior was not runtime-tested.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h |  1 +
- drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c      | 11 ++---------
- 2 files changed, 3 insertions(+), 9 deletions(-)
+ drivers/platform/x86/serdev_helpers.h | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h
-index 5b2b16f68576c..f66c3cb17e424 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_discovery.h
-@@ -27,6 +27,7 @@
- #include <linux/debugfs.h>
- 
- #define DISCOVERY_TMR_SIZE      (10 << 10)
-+#define DISCOVERY_TMR_SIZE_SRIOV (16 << 10)
- #define DISCOVERY_TMR_OFFSET    (64 << 10)
- 
- struct ip_discovery_top;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-index 7a007f4916bcc..182f8bff30a1e 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_virt.c
-@@ -1077,7 +1077,8 @@ int amdgpu_virt_init_critical_region(struct amdgpu_device *adev)
- 	/* Validation and initialization for each table entry */
- 	if (IS_SRIOV_CRIT_REGN_ENTRY_VALID(init_data_hdr, AMD_SRIOV_MSG_IPD_TABLE_ID)) {
- 		if (!init_data_hdr->ip_discovery_size_in_kb ||
--				init_data_hdr->ip_discovery_size_in_kb > DISCOVERY_TMR_SIZE) {
-+				init_data_hdr->ip_discovery_size_in_kb >
-+					(DISCOVERY_TMR_SIZE_SRIOV >> 10)) {
- 			dev_err(adev->dev, "Invalid %s size: 0x%x\n",
- 				amdgpu_virt_dynamic_crit_table_name[AMD_SRIOV_MSG_IPD_TABLE_ID],
- 				init_data_hdr->ip_discovery_size_in_kb);
-@@ -1151,14 +1152,6 @@ int amdgpu_virt_init_critical_region(struct amdgpu_device *adev)
- 			init_data_hdr->bad_page_size_in_kb;
+diff --git a/drivers/platform/x86/serdev_helpers.h b/drivers/platform/x86/serdev_helpers.h
+index 57eac75805e22..20267e1941f16 100644
+--- a/drivers/platform/x86/serdev_helpers.h
++++ b/drivers/platform/x86/serdev_helpers.h
+@@ -74,8 +74,7 @@ get_serdev_controller(const char *serial_ctrl_hid,
+ 		return ERR_PTR(-ENODEV);
  	}
  
--	/* Validation for critical region info */
--	if (adev->virt.crit_regn_tbl[AMD_SRIOV_MSG_IPD_TABLE_ID].size_kb > DISCOVERY_TMR_SIZE) {
--		dev_err(adev->dev, "Invalid IP discovery size: 0x%x\n",
--				adev->virt.crit_regn_tbl[AMD_SRIOV_MSG_IPD_TABLE_ID].size_kb);
--		r = -EINVAL;
--		goto out;
--	}
--
- 	/* reserved memory starts from crit region base offset with the size of 5MB */
- 	amdgpu_ttm_init_vram_resv(adev, AMDGPU_RESV_FW_VRAM_USAGE,
- 				  adev->virt.crit_regn.offset,
+-	/* get_first_physical_node() returns a weak ref */
+-	parent = get_device(acpi_get_first_physical_node(adev));
++	parent = acpi_bus_get_primary_device(adev);
+ 	acpi_dev_put(adev);
+ 	if (!parent) {
+ 		pr_err("error could not get %s/%s serial-ctrl physical node\n",
 -- 
 2.53.0
 
