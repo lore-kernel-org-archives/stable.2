@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875269;
-	b=VEKL8K9/xvxo69v4g4YV8czs6RvY4+3QxT5ZJSkKNIRBrsov05/9Vf4qyzC8hbMQ2uRk
-	 kmxQULjunyofyQAaILMCVPaeGKh9B8GsxwI9CzX6EIS07deqcRK41Yl+wtwuAaioejBDg
-	 LsLeTOHEvrk//wwnWy/HGw8qnIRla4AEwOD9FKRMQh30pmyKiDvhZT1s3DmwkfKsJWnEr
-	 tbDRJ6x0MwX7iVQhFv1MiJI1msksFJjAHxtnXzRaH6jhkqLN9YDeinlAdnDSHMMA1JmLN
-	 2LhyuGtVsr9RHudDRHfFhUr+ky2F3wOLoxrWorxae3vejG/yrjuPN+TkxpYqrZfZohQ==
+	t=1797875276;
+	b=t8UaZrYQKy9zptwetzAIv5ikHbdZa1aI+OqryAvhdwaYjyZvdrnen33VFINdfPbaPbNa
+	 dZLS312XPvipud2PI2TUv0JAI9EwRF3+BkT86gQ0jbMhfEgSrntLVn5GpesjM7e2SlSQU
+	 smXq1caJq+r0rTFlzf0XrO5Cv+8jpLoB6wfwrhI4eMUjBadnNa/XZUlYKeX19LkHmBjfF
+	 9ScUduxXzbX2bZ/ttULIsMeJONwRexKGBEytNKhAL3GKwjhqOCHxERod0F5EATpJ81j4A
+	 XYe5YTu6/jIiUB7M4OUfS5A1dr2Eeo46Tf9V6ppjBs5/5+QjFCgAsR3FRrLSDnUMFrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875276;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=KBEUcop30jTR0mEQ7XdFX9YDf8fxWP4fwQrC4O/EQwQ=;
-	b=hzszsjhM1UaAuY1OrvDD0rWv2rlmqfBZsGlwdyTBWis7qA4Ku+COBwDQ9UEebZhWvuOg
-	 qok1kMsFgbAc5b3iqAo4KdqoJFuF3TuMo714OARN89Z/1xB2/AFeJ+WTE1bn8/0yLjQ9M
-	 9V/D3ud6BvqJOwJ0TM1QWImGid2apU67xBP2Y0A2dNIBvhgCX7nTTeXGWxEzZSSodBm/X
-	 Q/lCW4jqkd7sPTbBKnvP1vbZSd8WtsIC7s9w28w+iDVhtHhmV0Ss7hP2Sgsz7smzVQkwc
-	 LIuEXeA4tV1NN0QozekPoK6HuUwHuLqlp4pxzooc8Wka2SPsUVHRJPUu7F/qRIZOEgA==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=H8MHipaZO/TI5EpaGwViJr8KWToBexhbiexDEcA9SgM=;
+	b=GFA0ktztSuGGhtxDYNX9a4SoceJnEvzFCeMCteQ7ZsyZUoTRf8XSmKyRrVGCwZT5Hwup
+	 Q7d3TP0x3v8IzzAAIBNoZi4c29beP2wuIsoZ269oD10l1G6MNF6ZuQbCSYYSoughYgGfa
+	 /3qMqm8BF7NrDmf33k7O29inDZORhBdEY6hQ5HuNbfgvkkPMnrjwnACJMmK0Eie5QMZK7
+	 bnx9bNxpZluF+cOKUqucLry7sZ5FV2B9b61QaAMQcOxinR7VDzyYG2HwVvh6gVSi+ZClN
+	 pqaKUjS5qXP+LQ9tWDVxVPH7kLiRx6KdJ9189eyLGL6Zsff1Yx4kle9APR3QY/+d4qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oa5ieVyc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ8RfYvC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFC9D608CACF;
-	Mon, 21 Dec 2026 17:47:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4B31619845C;
+	Mon, 21 Dec 2026 17:47:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oa5ieVyc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CD501F008B5;
-	Mon, 21 Dec 2026 17:47:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQ8RfYvC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C6FF1F000DB;
+	Mon, 21 Dec 2026 17:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875269;
-	bh=KBEUcop30jTR0mEQ7XdFX9YDf8fxWP4fwQrC4O/EQwQ=;
+	s=k20260515; t=1797875276;
+	bh=H8MHipaZO/TI5EpaGwViJr8KWToBexhbiexDEcA9SgM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Oa5ieVycBIOG/BVNli74140zLV55oxiwDQNjhn54wtwQiqzo6r33Qc69+/m2W0j1a
-	 bRWL5h/iJuz6R2iUNPbKqqZIE81YU5n3Fgdj+csgJnw9Oi+SfLIIIduRNmP49+mYBr
-	 JL3wmQEM/FAYopk8rRZmsZZ1LLqEOTJ7R5iL9GUTWJAdwab+lOXZ8KbHYVCpEiie8A
-	 usLpbtv9lKzGnXQo0HKMWm14PCnMHT0D+hN1pG2fhHe8EPS8xWlegKFBJKe27zbgrs
-	 Iddxd17+4F95bLX8ln8rPr/3FCTXESU3lPQ/RPxZuE1S4LpamMQomzXbrbWCCe3Uqp
-	 KP2u8FWPjeB0Q==
+	b=WQ8RfYvC4bNRi9VCgWQb5vwC3IpWm2mEbMvjSlCa1Ll5ZC48x6HEZXJRoQP0CSw9A
+	 h+moLUfwoAXKw2rF8vIWyopPeFb+pda0+SpIwbHwuo8fRos5lkLq7rnBEuz0D1SAcY
+	 0pI6ol0T7p2k/4kd+bRxHgKlbzIiVpNxkENHWD2RhdXQGKPUmlW2XBy4XyjQWxQ/Hp
+	 3RVVX5Q1HjGLpGjSFM81c0+rGot28p2ykjtpV0nJ+XixbGkUKiGKeNgLex3zQg5/pY
+	 WGNvs4nsLQEc4TID3N+sGmfoVcieaJdlYFNlBs+lBtQ7672cdy3RKnGVur0VRFIo1A
+	 VZb7kcA3N0AFw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Marco Scardovi <scardracs@disroot.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Abduvaliy Abdulazizov <abduvaliy.hbai@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	linus.walleij@linaro.org,
+	brgl@bgdev.pl,
+	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] platform/x86: asus-armoury: add power limits quirk for G713QR
-Date: Mon, 21 Dec 2026 12:07:24 -0500
-Message-ID: <20261221171316.1184659-1129-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] gpiolib: acpi: Ignore GPIO 11 interrupt on Acer Nitro V 16S AI
+Date: Mon, 21 Dec 2026 12:07:27 -0500
+Message-ID: <20261221171316.1184659-1132-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,226 +65,259 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Marco Scardovi <scardracs@disroot.org>
+From: Abduvaliy Abdulazizov <abduvaliy.hbai@gmail.com>
 
-[ Upstream commit 1d1efe639126366408c36adb72e063559bda9daa ]
+[ Upstream commit 6da1f3437435c82eaa15b121022474bb358ffe20 ]
 
-Add a power limits quirk entry for the ASUS G713QR laptop. The limits
-are extracted from the device's ThrottleGear XML configuration.
+On the Acer Nitro V 16S AI (ANV16S-41) the internal USB camera
+(0408:4035) works on Windows but never shows up on Linux.
 
-Signed-off-by: Marco Scardovi <scardracs@disroot.org>
-Link: https://patch.msgid.link/20261021070948.19916-2-scardracs@disroot.org
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+The firmware drives GPIO 11 of AMDI0030 high to power the camera. The
+same pin is listed in \_SB.GPIO._AEI as an edge-triggered, active-low
+wake interrupt whose _EVT case only writes a debug code. gpiolib-acpi
+requests _AEI pins as inputs, which clears the output enable bit, so
+the camera loses power during boot.
+
+After boot the pin register reads 0x00447a00 (output value 1, output
+enable 0, line low). With the xHCI controller kept away from Linux
+(pci-stub), the camera port shows CSC=1, CCS=0: the camera was
+connected during boot and then dropped off.
+
+Booting with gpiolib_acpi.ignore_interrupt=AMDI0030:00@11 keeps the
+camera powered; it enumerates and works with uvcvideo. Add a DMI quirk
+so this works out of the box, like the existing one for the Acer
+Nitro V 14 on the same pin.
+
+Closes: https://lore.kernel.org/linux-usb/CAPGafdkBb49YFV+d0rYjbi4QjifCUr1Wos6C5TZtDQzN6-pn+g@mail.gmail.com/
+Assisted-by: LLM
+Signed-off-by: Abduvaliy Abdulazizov <abduvaliy.hbai@gmail.com>
+Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: platform/x86: asus-armoury: add power limits quirk for
-G713QR (upstream 1d1efe6391263), checked against the local v7.3.6 tree
+**Verdict: YES.** This is a hardware quirk (a DMI table entry) for an
+existing mechanism. It fixes a laptop whose built-in camera never shows
+up, it applies cleanly to this tree (v7.3.6), and the GPIO maintainer
+sent it as a fix for the v7.3 release.
 
-**Phase 1: Commit message**
-- Record 1.1: subsystem `platform/x86: asus-armoury`. Verb "add". It
-  adds a power-limits DMI quirk entry for the ASUS G713QR (ROG Strix
-  G17).
-- Record 1.2: tags are author SoB (Marco Scardovi), `Link:` to the v4
-  7-patch series, and Reviewed-by plus SoB from Ilpo Järvinen (pdx86
-  maintainer). No Reported-by, Tested-by, Fixes: or Cc: stable.
-- Record 1.3: the limits come from the vendor's ThrottleGear XML. No
-  crash or trace is described. The cover letter says the models were
-  requested by users in asusctl issue #124.
-- Record 1.4: this is not a hidden fix. It is per-model hardware data,
-  the same kind of thing as a device-ID or quirk-table addition.
+## Phase 1: Commit message
 
-**Phase 2: Diff**
-- Record 2.1: `asus-armoury.h`, +13/-0, a single new entry in the
-  `power_limits[]` `dmi_system_id` table. No code changes.
-- Record 2.2: without the entry, `init_rog_tunables()` finds no match,
-  prints "No matching power limits found for this system" and leaves
-  `rog_tunables[]` NULL. `asus_fw_attr_add()` still creates the PPT
-  groups when the WMI devstate exists, because `should_create` defaults
-  to true. Every `current_value` show/store and every
-  `min_value`/`max_value`/`default_value` read then returns -ENODEV.
-  With the entry, `ppt_pl1_spl` and `ppt_pl2_sppt` work on AC power,
-  clamped to 15–80 W. On battery the attributes still return -ENODEV
-  because there is no `dc_data`. The other power tunables are hidden,
-  which matters little because they returned -ENODEV anyway.
-- Record 2.3: category is hardware quirk/data (DMI match table, class
-  h).
-- Record 2.4: pure static data. `init_rog_tunables()` only caches values
-  and does not write to firmware (no `set_devstate` in the init path).
-  The entry can only affect boards whose DMI board name contains
-  "G713QR". Regression risk is close to zero.
+- **1.1 Subject:** subsystem `gpiolib: acpi`; verb "Ignore"; it adds a
+  DMI quirk so the GPIO 11 `_AEI` interrupt is ignored on the Acer Nitro
+  V 16S AI.
+- **1.2 Tags:**
+  - `Closes:` points to a linux-usb lore report from the author.
+  - `Assisted-by: LLM`.
+  - Signed-off-by the author and Andy Shevchenko (Intel GPIO/ACPI
+    maintainer).
+  - No `Fixes:`, `Cc: stable`, `Reported-by:` or `Tested-by:`.
+  - Mika Westerberg acked it on the list, but the ack is not in the
+    committed tags.
+- **1.3 Body:**
+  - The firmware drives AMDI0030 GPIO 11 high to power the internal USB
+    camera (0408:4035).
+  - The same pin is also listed in `_AEI` with an `_EVT` handler that
+    only writes a debug code.
+  - gpiolib-acpi requests `_AEI` pins as inputs. That clears output-
+    enable, so the camera loses power during boot and never enumerates.
+  - The author gives register evidence (0x00447a00) and xHCI port status
+    (CSC=1, CCS=0).
+  - Booting with `gpiolib_acpi.ignore_interrupt=AMDI0030:00@11` fixes
+    it.
+- **1.4 Hidden fix?** Not hidden. It is an explicit hardware quirk for a
+  device that does not work.
 
-**Phase 3: Git history**
-- Record 3.1: the table and driver come from f99eb098090e4 ("move
-  existing tunings to asus-armoury module"), first in v6.19 (`platform-
-  drivers-x86-v6.19-1`), so they exist in this tree.
-- Record 3.2: there is no Fixes: tag to follow.
-- Record 3.3: the commit is patch 1/7 of a series. Each patch adds one
-  independent model entry (FA608PM, FA608UH, FA608UP, GA402NV, G533QS,
-  GU605CM). None depends on another, and there are no later fixups to
-  the G713QR entry on origin/master (v7.4-rc5) or linux-next.
-- Record 3.4: the author is a community contributor working through
-  batches of user requests. The patch went through the subsystem
-  maintainer.
-- Record 3.5: no code prerequisites. The only conflict is context: the
-  trailing GA401IHR entry (f03ec815842c4) is not in 7.3.y.
+## Phase 2: Diff
 
-**Phase 4: Mailing list**
-- Record 4.1: `b4 dig` lists v1 (2026-09-19), v3 and v4 (2026-10-21).
-  The applied version is the latest. The v3→v4 change was only an
-  indentation fix in other patches plus adding GU605CM.
-- Record 4.2: Ilpo reviewed and applied it to review-ilpo-next (v7.4
-  merge window, `platform-drivers-x86-v7.4-1`). His reply contains only
-  the standard routing note. There are no objections or NAKs.
-- Record 4.3: the user request is asusctl issue #124, per the cover
-  letter. I did not fetch the issue.
-- Record 4.4: the other six patches are independent per-model entries.
-- Record 4.5: there is no stable discussion in the thread. Also, no
-  asus-armoury power-limit entry has gone into 6.19.y, 7.0.y, 7.1.y,
-  7.2.y or 7.3.y so far; `git log v<X>..stable-push/linux-<X>.y -- asus-
-  armoury.h` is empty for all of them.
+- **2.1 Scope:** one file, `drivers/gpio/gpiolib-acpi-quirks.c`, +16
+  lines. It adds one entry to the `gpiolib_acpi_quirks[]` table, with no
+  code changes.
+- **2.2 Before/after:** before, the `_AEI` pin 11 is requested as an
+  input and the camera loses power. After, on systems matching DMI
+  vendor "Acer" and family "Acer Nitro V 16S AI", the pin is skipped and
+  the camera stays powered.
+- **2.3 Category:** (h), a hardware quirk / DMI match table entry.
+- **2.4 Quality:**
+  - The entry is identical in form to the existing Nitro V 14 entry for
+    the same pin (`AMDI0030:00@11`).
+  - `DMI_MATCH` is a substring match. "Acer Nitro V 16S AI" does not
+    overlap the other Acer family strings in this tree ("Acer Nitro V
+    14", "Acer Nitro V 15").
+  - Risk is limited to this one laptop family.
 
-**Phase 5: Code semantics**
-- Records 5.1–5.4: data only. It is used by `init_rog_tunables()` via
-  `dmi_first_match()` at module init, and by the sysfs tunable handlers
-  through `get_current_tunables()`. Users reach it through
-  `/sys/class/firmware-attributes/asus-armoury/attributes/ppt_*`, which
-  tools such as asusctl use.
-- Record 5.5: no existing board-name string in the 7.3.6 table is a
-  substring of "G713QR", so G713QR has no entry today and the new entry
-  cannot shadow or be shadowed by another one.
+## Phase 3: Git history
 
-**Phase 6: Local tree**
-- Record 6.1: v7.3.6. The driver, the table, `struct power_data` and
-  `struct power_limits` all exist with the same fields.
-- Record 6.2: `git apply --check` fails. `patch --dry-run` applies with
-  fuzz 1 but puts the entry between GA402R and GA402X. That works but is
-  out of order. The correct spot is after FX608JPR and before GA401Q.
-  This is a trivial context backport.
-- Record 6.3: no G713QR entry is present.
+- **3.1 Blame:** the neighbouring Nitro V 14 entry with the same pin
+  dates from 92dc572852ddc ("Move quirks to a separate file"). The quirk
+  infrastructure is already in this tree.
+- **3.2 Fixes: tag:** none, so there is nothing to follow.
+- **3.3 Related commits:**
+  - Follow-up 5a088d1b72662 ("Ignore GPIO 11 interrupt on Acer Nitro 16S
+    AI") adds a sibling entry whose comment refers to "the Acer Nitro V
+    16S AI above". It is independent in code but is a natural companion.
+  - Other new quirks from the same cycle are also absent here:
+    8d37f20173a27, 1900b5a41493e, ac46dac1613a7.
+  - None of these are prerequisites for this patch.
+- **3.4 Author:** an outside contributor who owns the hardware. It was
+  applied by the Intel GPIO maintainer (Andy Shevchenko).
+- **3.5 Dependencies:** none. It uses only the existing
+  `acpi_gpiolib_dmi_quirk.ignore_interrupt` field and
+  `acpi_gpio_in_ignore_list()`.
 
-**Phase 7: Subsystem**
-- Record 7.1: x86 platform driver for ASUS ROG laptops. PERIPHERAL,
-  limited to specific hardware.
-- Record 7.2: the subsystem is very active; most changes are model-table
-  additions.
+## Phase 4: Mailing list
 
-**Phase 8: Impact and risk**
-- Record 8.1: affects only G713QR owners.
-- Record 8.2: hit on every boot of that laptop, whenever userspace uses
-  the armoury firmware-attributes interface.
-- Record 8.3: without the entry, PPT tuning through asus-armoury fails
-  with -ENODEV. The deprecated asus-wmi sysfs attributes
-  (`ASUS_WMI_DEPRECATED_ATTRS`, default y) still work, without limits.
-  Severity is LOW-MEDIUM functional: no crash and no corruption.
-- Record 8.4: benefit is low-moderate (hardware enablement on one model,
-  requested by users). Risk is very low (13 lines of data, single-board
-  DMI match).
+- **4.1 Original submission:** `b4 dig -a` found a single version, v1,
+  at 20261002101800.51506-1-abduvaliy.hbai@gmail.com.
+  - Andy worried that the pin might be used for something else and asked
+    for an acpidump.
+  - The author supplied the dump and explained it: pin 0x0B appears only
+    in `_AEI`, there is no `GpioIo` for it, and it is not one of the
+    NVMe reset pins.
+  - Andy waited for Mika, who replied "No objections, Acked-by". Andy
+    then applied it.
+- **4.2 Reviewers:** linux-gpio, linux-acpi, Mika Westerberg, Linus
+  Walleij and Bartosz Golaszewski were all on Cc.
+- **4.3 Bug report:** the reporter is the author on their own laptop;
+  the effect is that the camera does not work.
+- **4.4 Pull request:** Andy's pull "intel-gpio for 7.3-1" said:
+  "Please, pull and send as a fix set for current, v7.3, release". It
+  was merged for v7.4-rc1 instead. So the maintainer considered it a fix
+  for the 7.3 release, which is this tree.
+- **4.5 Stable list:** lei search found no stable-specific discussion or
+  objection.
 
-**Phase 9: Synthesis**
-- For backporting:
-  - It is a per-model DMI quirk entry in an existing driver, the same
-    category as device-ID and quirk-table additions.
-  - It is 13 lines of static data, reviewed by the maintainer and
-    requested by users.
-  - It cannot affect other machines.
-  - It makes a stable-tree interface that currently fails with -ENODEV
-    work on this laptop.
-- Against backporting:
-  - It doesn't fix a crash or corruption, and a legacy interface still
-    works.
-  - Similar armoury table entries have not historically gone into
-    stable.
-  - It needs a trivial context adjustment.
-- Unresolved: I did not read asusctl issue #124 itself.
+## Phase 5: Code semantics
 
-Stable rules checklist:
+- `acpi_gpiochip_alloc_event()` in `gpiolib-acpi-core.c:399` checks
+  `acpi_gpio_in_ignore_list(ACPI_GPIO_IGNORE_INTERRUPT, ...)` before
+  `acpi_request_own_gpiod()`.
+- The quirk list is applied through
+  `dmi_first_match(gpiolib_acpi_quirks)` at `gpiolib-acpi-quirks.c:403`,
+  and only when the module parameter is not set.
+- This runs at boot on every ACPI GPIO controller, but only the matching
+  DMI system is affected.
+- Similar pattern: the existing Nitro V 14 entry handles the same pin.
 
-| Rule | Result |
-|---|---|
-| Obviously correct | PASS: data only; values from vendor XML;
-maintainer-reviewed |
-| Fixes a real issue | PASS (weak): PPT tunables return -ENODEV on this
-model |
-| Important | FAIL-ish: functional enablement, not a crash; covered by
-the device-ID/quirk exception |
-| Small and contained | PASS: +13 lines, one table |
-| No new API | PASS: the interface already exists; only per-model data
-is added |
-| Applies to this tree | PASS with trivial context adjustment |
+## Phase 6: Local tree
 
-Exception category: hardware quirk / device-data table entry for an
-existing driver.
+- **6.1** The tree is v7.3.6. The quirk file, the `ignore_interrupt`
+  plumbing and the Nitro V 14 entry are all present. The commit is not
+  in HEAD; it first appears in mainline at v7.4-rc1.
+- **6.2** `git apply --check` of the upstream diff succeeds cleanly.
+- **6.3** There is no existing "Nitro V 16S" entry in the tree.
 
-**Recommendation:** backport, placing the entry after FX608JPR and
-before GA401Q.
+## Phase 7: Subsystem
 
-### Verification
-- [Phase 1] `git show 1d1efe6391263`: tags and +13 lines in a single
-  file match the candidate. `git describe --contains` gives `platform-
-  drivers-x86-v7.4-1~9`.
-- [Phase 2] Read `init_rog_tunables()`, `asus_fw_attr_add()`,
-  `has_valid_limit()`, the `__ROG_TUNABLE_*` macros and
-  `get_current_tunables()`. The no-match path leaves the tunables NULL,
-  giving -ENODEV. No `set_devstate` call appears in the init path.
-- [Phase 3] The driver was added by f99eb098090e4 (v6.19 merge). There
-  are no G713QR follow-ups in origin/master (v7.4-rc5) or linux-
-  next/master.
-- [Phase 3] `v7.3..HEAD` has only 100c0e14fdbb2 touching the armoury
-  files. GA401IHR, G614FM and GX651AR are not in 7.3.y.
-- [Phase 4] `b4 dig -a`: v1, v3 and v4 found; v4 was applied. The mbox
-  shows the cover letter citing asusctl #124 and Ilpo's apply note, with
-  no objections.
-- [Phase 4] The stable-push 6.19.y–7.2.y branches carry no asus-
-  armoury.h changes; ~/stable-queue has only two armoury patches
-  (7.0.11, 7.3.6), both fixes.
-- [Phase 5] Scripted check: no 7.3.6 DMI board-name string is a
-  substring of "G713QR".
-- [Phase 6] HEAD is v7.3.6. `git apply --check` fails. `patch --dry-run`
-  succeeds with fuzz 1 at the wrong (but harmless) table position.
-- [Phase 8] `ASUS_WMI_DEPRECATED_ATTRS` is default y and the legacy
-  `ppt_pl1_spl_store` exists in asus-wmi.c.
-- UNVERIFIED: the contents of asusctl issue #124 and how many users are
-  affected.
+- The subsystem is gpiolib ACPI quirks, an important subsystem but this
+  change is a platform-specific table entry.
+- The quirk table is active, with several new laptop entries each cycle.
+
+## Phase 8: Impact and risk
+
+- **8.1 Who is affected:** owners of the Acer Nitro V 16S AI
+  (ANV16S-41).
+- **8.2 Trigger:** every boot on that hardware.
+- **8.3 Severity:** MEDIUM–HIGH. A piece of built-in hardware (the
+  camera) never works.
+- **8.4 Risk vs benefit:** very low risk, since it is a DMI-scoped table
+  entry with no code change. The benefit is real hardware enablement.
+
+## Phase 9: Synthesis
+
+**Evidence for:**
+- It is a hardware quirk exception category.
+- The mechanism and register evidence are concrete, and the author
+  confirmed the fix with the module parameter.
+- The maintainer asked for the acpidump and analysed it, and Mika acked.
+- The maintainer intended it as a v7.3 fix.
+- It is 16 lines and applies cleanly, with no follow-up fixes.
+
+**Evidence against:** none of substance. The only open point is that
+there is no independent `Tested-by` beyond the author.
+
+**Stable rules checklist:**
+
+| # | Criterion | Result |
+|---|-----------|--------|
+| 1 | Obviously correct and tested | PASS (copy of an existing entry;
+author-tested via the parameter) |
+| 2 | Fixes a real bug | PASS |
+| 3 | Important issue | PASS (non-working built-in device; quirk class)
+|
+| 4 | Small and contained | PASS (+16 lines) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS |
+
+**Exception category:** hardware quirk / DMI quirk table entry.
+
+The companion 5a088d1b72662 (Acer Nitro 16S AI, which also restores the
+microphones) is worth taking alongside this one. It is independent,
+though.
+
+## Verification
+- [Phase 1] Read the commit via `git show 6da1f3437435c`: tags as
+  listed, no Fixes:/Cc: stable.
+- [Phase 2] Diff: a single +16-line table entry, with the same pin and
+  form as the Nitro V 14 entry.
+- [Phase 3] `git blame`: the Nitro V 14 entry is from 92dc572852ddc and
+  present in this tree.
+- [Phase 3] `git describe --contains`: 6da1f3437435c first appears in
+  v7.4-rc1 and is not an ancestor of HEAD.
+- [Phase 3] `git log 6da1f3437435c..origin/master` on the quirk and core
+  files: no follow-up fixes to this commit.
+- [Phase 4] `b4 dig -a`: single v1. The mbox shows Andy's acpidump
+  request, the author's analysis, Mika's Acked-by and Andy's "Applied".
+- [Phase 4] Lei search: the intel-gpio-v7.3-1 pull asked for this to go
+  in as a fix for the v7.3 release. A linux-next conflict with
+  5a088d1b72662 was trivial. Nothing found on the stable list.
+- [Phase 5] `gpiolib-acpi-core.c:399`: the ignore-list check happens
+  before `acpi_request_own_gpiod`. `gpiolib-acpi-quirks.c:403` uses
+  `dmi_first_match`.
+- [Phase 6] `git describe HEAD`: v7.3.6. `git apply --check` is clean.
+  There is no "Nitro V 16S" string in the tree.
+- UNVERIFIED: the DSDT details and the register readings are the
+  author's claims. I did not examine the acpidump myself.
 
 **YES**
 
- drivers/platform/x86/asus-armoury.h | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/gpio/gpiolib-acpi-quirks.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/platform/x86/asus-armoury.h b/drivers/platform/x86/asus-armoury.h
-index 9e96c651420a5..16718eb5af6d4 100644
---- a/drivers/platform/x86/asus-armoury.h
-+++ b/drivers/platform/x86/asus-armoury.h
-@@ -1120,6 +1120,19 @@ static const struct dmi_system_id power_limits[] = {
- 			.requires_fan_curve = true,
+diff --git a/drivers/gpio/gpiolib-acpi-quirks.c b/drivers/gpio/gpiolib-acpi-quirks.c
+index dd4db58d36ad0..3fe05221ba53c 100644
+--- a/drivers/gpio/gpiolib-acpi-quirks.c
++++ b/drivers/gpio/gpiolib-acpi-quirks.c
+@@ -343,6 +343,22 @@ static const struct dmi_system_id gpiolib_acpi_quirks[] __initconst = {
+ 			.ignore_interrupt = "AMDI0030:00@11",
  		},
  	},
 +	{
++		/*
++		 * GPIO 11 is the power enable of the internal USB camera.
++		 * The firmware drives it high but also lists it in _AEI with
++		 * an empty handler. Requesting it as an input turns the camera
++		 * off, so it never enumerates.
++		 * Found in BIOS V1.14
++		 */
 +		.matches = {
-+			DMI_MATCH(DMI_BOARD_NAME, "G713QR"),
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_FAMILY, "Acer Nitro V 16S AI"),
 +		},
-+		.driver_data = &(struct power_data) {
-+			.ac_data = &(struct power_limits) {
-+				.ppt_pl1_spl_max = 80,
-+				.ppt_pl1_spl_min = 15,
-+				.ppt_pl2_sppt_max = 80,
-+				.ppt_pl2_sppt_min = 15,
-+			},
++		.driver_data = &(struct acpi_gpiolib_dmi_quirk) {
++			.ignore_interrupt = "AMDI0030:00@11",
 +		},
 +	},
  	{
- 		.matches = {
- 			DMI_MATCH(DMI_BOARD_NAME, "GA401IHR"),
+ 		/*
+ 		 * Wakeup only works when keyboard backlight is turned off
 -- 
 2.53.0
 
