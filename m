@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873393;
-	b=iufDdYcfLZD/M7REa9FAL1q9ggluNqMEVzXp7IWXoTt2Vtf1n4wuQcBGJ3GdCLvs12Du
-	 IIj5GATgvxEFwGFCPTsjEvVwIiJMe4XWkaKR45u9t5WUF7y+PKuQickM6ICNTKDZDz5PE
-	 vTLWS5weej7FclddJHQ86cbUXTyeAnVSqHIOsF2Swq9Kr+b5dCSYFEsW9UGL0IbUztIDl
-	 igJFJWiGXEpC5ENakbET3PFmmrdgRwwq1klm48hoVjLQqwF5jZpUlNbxzSTPr2HbRniTK
-	 IXbrLaQPsDMRQFx4xWZHSO8QK2h5VudV6SV3FkJdgnpzuQa2BpFteN1GpPm1y3NRXIg==
+	t=1797873397;
+	b=RCVsytHrySbNQht+O/GFqPQASD46Wc5hJi6o7rcBxLV2GNCojdMcjDbzkb+JxuKuDMIN
+	 PHbEaP7DSi+v+klNdt38H9BUj2AJ9+mA4LsY54NpveHABTAxTeG5XAILreuOFDOijJx3u
+	 gasn9V2KWO2ddbQqQ02B2CFga2IvRNlzW/whZ0W9hhiMCpjdMLXW/HNVn3dD/op2sO64S
+	 0oM6SZ2uso24YfV7KHKxY2e7o/nj3T17n34Y0iN87VrwN6cbY2/qOrgva+/WAWnqJfj4+
+	 jkeBvrtjBRNqsFbElvgyqrkntfSO+YtozMLVte1hFxz35AYTo1l4VcuKfQ3hiaqMEVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873397;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=z97b9WtVPB+UxkrB5HputVk5u4MrSzT89YhuAMtdl6A=;
-	b=xmQKAznz/moTwTpG3Z+Px1uDBDMYuAr+IJi0mvzoWXLjUIyzN3Qo5LcdYEcorORS/9A6
-	 D/6zFUDXiQFI55jfhK693LBggDPHiZlWX169JgBn3zoNA4/3xK88gkboQvT85LixFHQv/
-	 EZesWflIi8tdpd45SpnxJ/81PRdcYfmt1xiNNygr5X0nEhSAB5wT2rSYOBetAFqmwewe7
-	 9PNrVhwp0EME66jNVd9kND5pLIoDhrpu9iGpzkX2Z07zSe0MUP7ZRYFtPgjrh0LW0LIPT
-	 A6uKOIWVfWmbhsUSjMz2IisUaGn/s+fpFPX9RgMxI+yT9PS8mepSzgpE/jlXCaPkExw==
+	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
+	b=LodkxQOpAI1wCVlh/cRB1OwJgNQTzObrGryxgvbxNOZQrlw49P9ZYgFYG/qNkdeB24EV
+	 VaZVBYl2P03kanvpRYWk32yioruV+iSuwN/dvRG+ig10JLF0G27T70GNRWHU2SFQfBL34
+	 jOwp1Wez3qm2dlzxPpOn2SBCli0BgHHZGTL4JFFSBGEOkRDpFpn/9rc2hh1kWStjkWbkd
+	 OeyZQxXbhtSXMbZxqiWrwRMErypXtBO5ysxMdftoElJhQy3soo1rQa5K8fTqZ+crGjynw
+	 yyLHpyhQeVjB+9HOEEYDiMel+U7UsPzG99oeF51xR79X9DrfSE94hXItvUor4A6rWrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXH3xdQ0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477796079630;
-	Mon, 21 Dec 2026 17:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1DC606A653;
+	Mon, 21 Dec 2026 17:16:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXH3xdQ0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991161F000D9;
-	Mon, 21 Dec 2026 17:16:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F1C1F000D9;
+	Mon, 21 Dec 2026 17:16:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873392;
-	bh=z97b9WtVPB+UxkrB5HputVk5u4MrSzT89YhuAMtdl6A=;
+	s=k20260515; t=1797873397;
+	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LXH3xdQ0f36hqMpCTr5euOd9O7Ehy9PaALQhCBmAgCC4e6pkA5wxEXZaxmQ1Mcxa2
-	 e6UulCOADp/qnbn14y/D7JPu0W9NKwrOFDNDbZKo27CRQYzmJ4Y88WxLg6lNC7t08f
-	 8RqV3PjJVeG7O10X5nFl1HGJ7z+Kw9z5dt0zUlcdR5FFudkkdPuLVC41fQgOsiKZa5
-	 TYtGrOiGp0L7mmG3O19lYPXFtESnTAfIJavufBMfzqgLQzYP7tmxv+fD3HDcG7PL8+
-	 pINiO42+4QtrM7CEol7Fb99P9zLqZ0RfCcWpzxFvaIRLJ863rdEt3wUcIl/9iVlwpj
-	 mdJol/BtoYAyA==
+	b=Fib2mRPhiK2OoT4lyxwpslqbnshEBRSPZ1C7Nc8oBV5HkL8Ty/ynJ0R9/kAcPP8RZ
+	 jDW5RN+cRXVKz05glJD/q/5Fl+nM+bOzxeO6sIwMY4RmE8E6PhCJ465enNzV144x33
+	 ANcK0y7saymN9LgxKIjmE+MQiFv+cMn0nWf1tfmR9IgqbDPVf1muTA5MdbFBEJDLNd
+	 IMkucqfQDpyO8heljjldy61z9BEEPImc/nFoJ9z/GDCsZd0SKnL746nITublnyRXOy
+	 tvyXOmVuRy4WJ0310v8xyaYPE4h83iLmOIWx19zhDyYKaTI9y1x0NB14ILvvEvmLT1
+	 nV8MHrx9xOybA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Jiale Yao <yaojiale02@163.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	dmaengine@vger.kernel.org,
+	linus.walleij@linaro.org,
+	thierry.reding@gmail.com,
+	jonathanh@nvidia.com,
+	linux-gpio@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: mv_xor: return descriptor to free pool on io_win failure
-Date: Mon, 21 Dec 2026 11:50:21 -0500
-Message-ID: <20261221171316.1184659-106-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] pinctrl: tegra: xusb: free maps on DT map failure
+Date: Mon, 21 Dec 2026 11:50:23 -0500
+Message-ID: <20261221171316.1184659-108-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,336 +73,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Jiale Yao <yaojiale02@163.com>
 
-[ Upstream commit 5d5f4b3407d6ec86e76d094c332301135f493636 ]
+[ Upstream commit efd9330bb69732868a0ecc83df0a00553096bc8f ]
 
-When mv_xor_prep_dma_xor() allocates a descriptor slot and then
-mv_xor_add_io_win() fails in the source-address loop, the slot
-stays on the allocated list and is never reclaimed, leaking a
-descriptor resource.
+tegra_xusb_padctl_parse_subnode() can append mappings before a later
+child or configuration operation fails.  The top-level callback currently
+returns the error while retaining all mappings allocated for earlier
+children.
 
-Return the slot to the free pool under the channel lock before
-returning NULL on failure.
+Free the accumulated map on failure.  The caller ignores the output
+parameters when the mapping callback returns an error, so they do not need
+to be reset after freeing the map.
 
-Assisted-by: opencode:big-pickle
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260909234924.103418-1-rosenp@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Jiale Yao <yaojiale02@163.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5d5f4b3407d6` to the checked-out Linux v7.3.6 tree.** Each
-failed source-window setup strands one descriptor until channel
-resources are freed. Repeated failures can exhaust the pool and prevent
-subsequent valid DMA requests from obtaining a descriptor. The patch
-applies cleanly, and a focused test confirmed that the same slot can
-serve a valid request after the error. [Local failure
-path](/home/sasha/linux-cve/drivers/dma/mv_xor.c:583) · [Upstream commit
-](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/com
-mit/?id=5d5f4b3407d6ec86e76d094c332301135f493636)
+**Backport `efd9330bb6973` to the checked-out Linux v7.3.6 tree.** The
+legacy Tegra XUSB driver loses the map array and any configuration
+arrays it owns when device-tree parsing fails partway through. The
+pinctrl core returns before recording that map, so its later cleanup
+cannot recover it. The patch applies cleanly, preserves the original
+error, and passed an ARM driver build and six focused ownership tests.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `dmaengine: mv_xor`. Action verb `return`.
-  The intent is to return an allocated descriptor to the channel’s free
-  pool when source I/O-window setup fails.
-- **1.2 Record:** The commit has five trailers, in order: `Assisted-by:
-  opencode:big-pickle`, `Signed-off-by: Rosen Penev <rosenp@gmail.com>`,
-  `Reviewed-by: Frank Li <Frank.Li@nxp.com>`, `Link:
-  https://patch.msgid.link/20260909234924.103418-1-rosenp@gmail.com`,
-  and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The commit has no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer. The original submission does identify the introducing commit.
-  [Original submission](https://patch.msgid.link/20260909234924.103418-
-  1-rosenp@gmail.com)
-- **1.3 Record:** The author describes a source-address check returning
-  an error after slot allocation. The caller receives `NULL` and loses
-  access to the slot. The message gives no crash trace, reproducer,
-  affected release, or field report. Its “never reclaimed” wording
-  applies during channel use. Channel-resource teardown explicitly
-  drains `allocated_slots`. [Teardown](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:647)
-- **1.4 Record:** This is an explicit resource-leak fix. Each qualifying
-  error leaves one fewer descriptor available for subsequent work.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `pinctrl: tegra: xusb`. Action `free`. The stated
+intent is to release mappings accumulated before a DT parsing error. |
+| 1.2 | The complete trailer list is `Signed-off-by: Jiale Yao
+<yaojiale02@163.com>` and `Signed-off-by: Linus Walleij
+<linusw@kernel.org>`. |
+| 1.3 | The author describes a child or configuration operation failing
+after earlier entries have been appended. The callback returns the error
+and loses the allocations. The message gives no affected version, crash
+trace, field report, or test result. |
+| 1.4 | This is an explicit memory-leak fix. The commit identifies both
+the lost allocation and the caller behavior that makes cleanup the
+driver's responsibility. |
 
 ### Phase 2 — Diff and ownership
 
-- **2.1 Record:** One file, `drivers/dma/mv_xor.c`, one hunk, one
-  function, **6 insertions and 1 deletion**. The only function modified
-  is `mv_xor_prep_dma_xor()`.
-- **2.2 Record:** Before the patch, `mv_chan_alloc_slot()` moves a node
-  from `free_slots` to `allocated_slots`. If a source-window check then
-  fails, preparation returns `NULL` immediately. The patch takes
-  `mv_chan->lock` with `spin_lock_bh()`, moves that node back to
-  `free_slots`, releases the lock, and returns the same `NULL`. The
-  destination check occurs before allocation.
-  [Allocator](/home/sasha/linux-cve/drivers/dma/mv_xor.c:349) ·
-  [Preparation](/home/sasha/linux-cve/drivers/dma/mv_xor.c:571)
-- **2.3 Record:** The leaked resource is a slot in a bounded per-channel
-  pool. Normal cleanup examines `completed_slots` and the submitted
-  `chain`. The failed descriptor sits on neither. Only a later
-  `mv_xor_tx_submit()` would put it on the hardware chain, and the
-  failed preparation returns no descriptor to submit.
-  [Cleanup](/home/sasha/linux-cve/drivers/dma/mv_xor.c:263) ·
-  [Submission](/home/sasha/linux-cve/drivers/dma/mv_xor.c:382)
-- **2.4 Record:** The rollback uses the allocator’s lock and reverses
-  its list move. Reuse is safe even if an earlier source was already
-  recorded. The next preparation resets `desc_command`, and each
-  accepted source sets its enable bit anew. The additional critical
-  section contains one list operation and runs only on this error path.
-  [Descriptor initialization](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:48) · [Source programming](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:89)
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/pinctrl/tegra/pinctrl-tegra-xusb.c`, with **5
+insertions and 1 deletion**. Only `tegra_xusb_padctl_dt_node_to_map()`
+changes. |
+| 2.2 | The single hunk redirects the negative parser return to a
+cleanup label. That label calls `pinctrl_utils_free_map(pinctrl, *maps,
+*num_maps)` and returns the original `err`. Successful parsing still
+returns zero and hands the map to the caller. |
+| 2.3 | `pinctrl_utils_reserve_map()` allocates the outer array.
+`pinctrl_utils_add_map_configs()` duplicates each configuration array
+and increments `num_maps` only after storing a complete entry. The child
+parser frees its temporary `configs` buffer. The outer array and its
+completed entries belong to the callback until it succeeds. |
+| 2.4 | The driver already uses this destructor as `.dt_free_map`. It
+frees configuration arrays in completed entries, then frees the outer
+allocation, including when capacity was reserved but the entry count is
+zero. An initial `NULL` map with count zero is also safe. The scoped
+child iterator releases its node reference on the jump. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the source-window check and bare
-  `return NULL` to Stefan Roese’s `77ff7a706f01`, “dmaengine: mv_xor:
-  Add support for IO (PCIe) src/dst areas.” Its diff introduced that
-  return after allocation. Ancestry checks place it in v4.9-rc1 and
-  v4.9, outside v4.8, and in the local `HEAD`. The first mainline
-  release containing it was **v4.9**. [Introducing commit](https://git.k
-  ernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=77ff7
-  a706f014a56d38f07acf220f381a8fe0fd8)
-- **3.2 Record:** The committed message has no `Fixes:` trailer to
-  follow. The mailed patch names `77ff7a706f01`, independently
-  confirming the blame result. The intervening file history and current
-  source show that the error return survived in this checkout. [Mailed p
-  atch](https://patch.msgid.link/20260909234924.103418-1-
-  rosenp@gmail.com)
-- **3.3 Record:** The recent local change `493949e28a12` kills a tasklet
-  on channel-add failure. It is the only difference in this file between
-  the candidate’s parent and local `HEAD`, and its hunk is in
-  `mv_xor_channel_add()`. It does not alter descriptor preparation.
-- **3.4 Record:** Rosen Penev is a recurring DMAengine contributor.
-  Path-limited author history includes the separate `mv_xor` tasklet fix
-  and several `fsl_raid` fixes. `MAINTAINERS` identifies Vinod Koul as
-  DMAengine maintainer and Frank Li as reviewer. [DMAengine
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:7700)
-- **3.5 Record:** The commit is standalone. All lists, lock operations,
-  and descriptor fields it uses exist in this checkout. Subsequent
-  upstream changes to this file also leave the repaired hunk intact.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and the original source trace the leaking return to
+`dc0a393866870`, which introduced the driver. Ancestry checks place it
+after v3.16 and in v3.17-rc1, v3.17, and local `HEAD`. The first
+released kernel containing it was v3.17. |
+| 3.2 | The candidate has no `Fixes:` trailer to follow. Inspection of
+`dc0a393866870` independently confirmed that the original implementation
+reserved maps and returned directly on a later error. |
+| 3.3 | `11eefc0ac884b` changed child-node reference cleanup.
+`160d686fbf8f9` simplified locking elsewhere in the driver. The map
+ownership error survived both. The candidate was submitted in a four-
+driver series. |
+| 3.4 | Jiale Yao also authored the analogous Spreadtrum fix,
+`e873c665e503e`. `MAINTAINERS` identifies Linus Walleij, the candidate's
+committer and second signatory, as the pinctrl maintainer. |
+| 3.5 | The existing helper, its signature, the map count, and the
+callback registration are all present locally. The Tegra patch has no
+prerequisite from the series. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list review
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search found one unnumbered v1, posted September 9, 2026. Frank Li
-  supplied his review, and Vinod Koul linked the resulting upstream
-  commit. An automated reviewer raised three explicitly pre-existing
-  concerns about MBus synchronization and teardown. The four-message
-  thread contains no NAK, requested change to this rollback, or stable
-  nomination. [Review thread](https://lore.kernel.org/dmaengine/20260909
-  234924.103418-1-rosenp@gmail.com/T/)
-- **4.2 Record:** `b4 dig -w` identified Rosen Penev, Vinod Koul, Frank
-  Li, Stefan Roese, `dmaengine@vger.kernel.org`, and `linux-
-  kernel@vger.kernel.org`. Frank Li’s reply verifies the review
-  independently of the recipient list. [Review
-  reply](https://lore.kernel.org/dmaengine/aqILzde0y_CTT8gM@SMW015318/)
-- **4.3 Record:** The commit link leads to the patch submission. A lore
-  search for the driver, descriptor, and `io_win` returned that patch
-  and its three replies. I found no separate user or sanitizer report.
-  Field incidence and the number of affected users are unknown.
-- **4.4 Record:** The maintainer’s reply identifies this as patch `1/1`.
-  The author also posted separate tasklet and descriptor-ordering
-  changes. Neither supplies anything referenced by this patch.
-  [Maintainer reply](https://lore.kernel.org/dmaengine/178904943964.1183
-  20.2401943102810826405.b4-ty@kernel.org/)
-- **4.5 Record:** A stable-archive query for `mv_xor` and `io_win`
-  returned no matches. A broader descriptor search returned other
-  cleanup and ordering patches. I found no stable-specific objection or
-  nomination for this change in those searches.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the committed patch by patch ID to **v2, patch
+3/4**. It found v1 on September 24 and v2 on October 3. Geert
+Uytterhoeven questioned the output resets on the Renesas sibling.
+Thierry Reding explained that the same reasoning applied across the
+series. V2 dropped the resets. Linus described the first series as
+nonurgent and later confirmed applying the v2 Tegra patch upstream. No
+objection to the v2 Tegra cleanup or stable nomination appeared in the
+retrieved threads. [V1 discussion](https://lore.kernel.org/all/202609241
+11856.622898-1-yaojiale02@163.com/) · [Tegra v2 discussion](https://lore
+.kernel.org/all/20261003083200.459705-4-yaojiale02@163.com/) |
+| 4.2 | `b4 dig -w` listed Jiale Yao, Linus Walleij, Tegra maintainers
+Thierry Reding and Jonathan Hunter, Krzysztof Kozlowski, and the `linux-
+gpio`, `linux-tegra`, and `linux-kernel` lists. The Tegra commit carries
+no formal `Reviewed-by` or `Tested-by` trailer. |
+| 4.3 | The commit contains no `Link:` or `Reported-by:` trailer.
+Neither revision's thread supplied a field incident, sanitizer report,
+or affected-user count. |
+| 4.4 | The other patches address Spreadtrum, Renesas RZ/N1, and Samsung
+callbacks in separate files. The cover letter identifies the generic
+mapping fix `17007cd70060` as precedent. [V2 cover letter](https://lore.
+kernel.org/all/20261003083200.459705-1-yaojiale02@163.com/) |
+| 4.5 | Stable archive searches by patch subject and parser name both
+returned “No results found.” No stable-specific nomination or objection
+was verified. |
 
-### Phase 5 — Call paths and semantics
+### Phase 5 — Call paths
 
-- **5.1 Record:** `mv_xor_prep_dma_xor()` is the sole modified function.
-- **5.2 Record:** It is the registered XOR preparation callback. The
-  memcpy wrapper, the dummy-transfer interrupt-preparation wrapper, and
-  the driver’s XOR self-test also call it. The memcpy self-test reaches
-  it through the wrapper. The hardware IRQ handler schedules a cleanup
-  tasklet. [Wrappers](/home/sasha/linux-cve/drivers/dma/mv_xor.c:599) ·
-  [Callback registration](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:1098) · [IRQ handler](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:730)
-- **5.3 Record:** `mv_xor_add_io_win()` accepts a cached mapping and
-  treats an address without an MBus I/O-window match as SDRAM. For a
-  recognized I/O region that needs a new mapping, it returns `-ENOMEM`
-  when the selected index is beyond the eight hardware windows.
-  `mv_chan_alloc_slot()`, `mv_desc_init()`, and `mv_desc_set_src_addr()`
-  establish the ownership and partial-initialization state at that
-  return. [Window lookup](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:483) · [Window count](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.h:75)
-- **5.4 Record:** One real consumer path is MD RAID5 parity work →
-  `async_xor_offs()` → `do_async_xor()` → the selected device’s XOR
-  callback. `do_async_xor()` retries when preparation returns `NULL`, so
-  exhaustion can prevent later XOR work from progressing. This
-  establishes an impact on kernel I/O clients. I did not verify an
-  unprivileged userspace path that can force the special I/O-window
-  condition. [RAID5 parity](/home/sasha/linux-
-  cve/drivers/md/raid5.c:1898) · [DMA selection](/home/sasha/linux-
-  cve/crypto/async_tx/async_xor.c:169) · [Retry loop](/home/sasha/linux-
-  cve/crypto/async_tx/async_xor.c:65)
-- **5.5 Record:** The nearest comparable operations already move
-  finished descriptors to `free_slots` under channel serialization. The
-  destination-window failure needs no rollback because it precedes
-  allocation. The memcpy wrapper shares the fixed source path.
-  [Completion cleanup](/home/sasha/linux-cve/drivers/dma/mv_xor.c:234)
+| Step | Record: |
+|---|---|
+| 5.1 | The sole modified function is
+`tegra_xusb_padctl_dt_node_to_map()`. |
+| 5.2 | The legacy probe installs it in `tegra_xusb_padctl_pinctrl_ops`.
+The core dispatches to it from `dt_to_map_one_config()`. On a negative
+return, the core immediately propagates the error. Only a successful
+nonempty map reaches `dt_remember_or_free_map()`. |
+| 5.3 | The callback calls `tegra_xusb_padctl_parse_subnode()` for each
+child. Relevant callees reserve the map, append mux entries, and
+duplicate configuration entries. The new error branch calls the existing
+destructor. |
+| 5.4 | A consumer probe reaches the callback through
+`pinctrl_bind_pins()` → `devm_pinctrl_get()` → `pinctrl_get()` →
+`create_pinctrl()` → `pinctrl_dt_to_map()` → `dt_to_map_one_config()`.
+Controller registration can also reach it through `pinctrl_claim_hogs()`
+for the controller's own DT state. An owner-writable driver bind
+interface can initiate probing. Unprivileged triggerability is
+unverified. |
+| 5.5 | The sibling Tegra pinctrl driver already frees accumulated maps
+when a child fails, as does `pinconf_generic_dt_node_to_map()`. The
+generic fix does not cover this driver's private callback. |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned **v7.3.6**,
-  at `1a0388846138`. The Makefile agrees. The local driver still has the
-  bare error return at line 587. [Makefile](/home/sasha/linux-
-  cve/Makefile:2) · [Local error return](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:585)
-- **6.2 Record:** `git apply --check --verbose` passed against the
-  checkout. The exact diff also applied to a temporary copy of its
-  driver source. The patched driver compiled as a kernel object with the
-  non-stub MBus lookup enabled. **No backport adjustment is required.**
-- **6.3 Record:** Path-limited history searches found no equivalent
-  rollback. Inspection of allocation, submission, normal cleanup, and
-  teardown confirms the leak remains. The checked-out driver’s blob
-  matched `HEAD` after verification.
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138e`. The
+unchecked cleanup obligation is visible at the direct error return in
+the [local callback](/home/sasha/linux-
+cve/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c:246). |
+| 6.2 | The local file's blob is `c6a51bb212152`, exactly the
+candidate's preimage. `git apply --check` succeeded. Applying the diff
+in a temporary source tree produced the expected `fb70f8aee56ba` blob.
+No backport adjustment is needed. |
+| 6.3 | File history, the local callback, and the core dispatch confirm
+that no equivalent XUSB cleanup is present. The core's general error
+cleanup walks previously recorded maps and cannot reach this unrecorded
+allocation. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, platform-specific Marvell XOR hardware
-  under DMAengine. `CONFIG_MV_XOR` selects the driver. Its table covers
-  Orion, Armada 380, and Armada 3700, but the 3700 returns success
-  immediately from the window helper and cannot reach this error.
-  [Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:461) · [Device
-  matches](/home/sasha/linux-cve/drivers/dma/mv_xor.c:1300) · [3700
-  bypass](/home/sasha/linux-cve/drivers/dma/mv_xor.c:493)
-- **7.2 Record:** The latest 20 local `drivers/dma/` commits show active
-  subsystem maintenance. The narrower file history and blame show that
-  this particular source-error branch dates to 2016.
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** by exposure. The changed code is the legacy Tegra
+XUSB pinctrl implementation. The PHY probe selects it for the old DT
+layout without a `pads` child. |
+| 7.2 | Tegra pinctrl is actively maintained. Its local directory
+history includes 2026 pin-assignment, register-bank, and Kconfig
+changes. The latest local change to this particular file was the January
+2026 locking cleanup. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Affected users are those running the `mv_xor` driver
-  on hardware using programmable MBus windows. Once slots are stranded,
-  other DMA clients sharing that channel have fewer descriptors
-  available.
-- **8.2 Record:** The destination check must succeed, a slot must be
-  allocated, and a source must then require an I/O window the controller
-  cannot provide. Existing mappings and ordinary SDRAM take successful
-  paths through the helper. Trigger frequency and direct unprivileged
-  control remain unverified.
-- **8.3 Record:** **HIGH if the channel pool is exhausted.** The pool
-  holds at most 3,072 slots. Each qualifying failure removes one from
-  circulation for the channel-resource lifetime. Even a subsequent valid
-  transfer can then fail allocation, and an async XOR caller can keep
-  retrying. The verified failure is loss of DMA capacity and potentially
-  forward progress. I found no field evidence of a system-wide hang or
-  data corruption. [Pool size](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.h:14) · [Pool allocator](/home/sasha/linux-
-  cve/drivers/dma/mv_xor.c:434) · [Async XOR retry](/home/sasha/linux-
-  cve/crypto/async_tx/async_xor.c:72)
-- **8.4 Record:** **High benefit on affected channels, low regression
-  risk.** The patch preserves a scarce resource after every qualifying
-  failure. It adds one locked list move to the error path and preserves
-  the caller’s failure result. It does not make an unmappable request
-  succeed.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected systems use `CONFIG_PINCTRL_TEGRA_XUSB` and the legacy
+Tegra124-compatible pad-controller binding. The binding documents a
+default state with multiple child configurations. |
+| 8.2 | The trigger is DT mapping failure after map storage has been
+allocated. Examples verified in code are a later child with an invalid
+lane list or a configuration-copy allocation failure. A new failed
+parsing attempt can lose another allocation. Field frequency is unknown.
+|
+| 8.3 | **MEDIUM severity.** The demonstrated consequence is unreclaimed
+kernel memory per affected mapping attempt. Parsing already returns an
+error. A crash, system-wide exhaustion, or security impact was not
+demonstrated. |
+| 8.4 | **Narrow, concrete benefit and very low regression risk.** The
+patch releases driver-owned memory on one error branch. The first-child,
+partially populated, and successful ownership cases all passed focused
+tests. |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable decision
 
-- **9.1 Record:** The decisive evidence is the live buggy branch,
-  bounded pool, lack of normal reclamation, clean application, and
-  successful slot-reuse test. The limiting factors are the hardware-
-  specific trigger, unknown field frequency, and absence of a physical
-  Marvell hardware run.
-- **9.2 Record:** Applying the six requested criteria to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a longstanding, demonstrable leak, exact preimage
+match, existing destructor, reviewed ownership semantics, successful ARM
+compilation, and passing focused tests. **Against:** exposure is
+confined to a deprecated binding and a failed setup operation.
+**Unverified:** field incidence, unprivileged triggerability, and
+behavior on physical Tegra hardware. |
+| 9.2 | The six requested stable checks are recorded below. |
+| 9.3 | No exception category is needed. This is an ordinary resource-
+leak fix. |
+| 9.4 | Take the upstream change as written for the checked-out tree. |
 
-| Criterion | Result | Evidence |
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Ownership reversal verified in
-code. The patched object compiled, and a focused test passed for both
-source-error positions and subsequent reuse. |
-| Fixes a real bug | PASS | A failed preparation leaves its allocated
-node outside the lists serviced by normal cleanup. |
-| Important issue | PASS | Cumulative slot loss can exhaust the channel
-and prevent valid DMA work from progressing. |
-| Small and contained | PASS | One error hunk in one function, +6/−1. |
-| No new feature or API | PASS | Internal list rollback using existing
-primitives. |
-| Applies to the local tree | PASS | The upstream diff passed `git apply
---check` and applied cleanly to a copy of the local source. |
-
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-leak fix.
-- **9.4 Record:** The verified loss of usable descriptors and the
-  narrow, tested rollback favor inclusion in v7.3.6.
+| 1. Obviously correct and tested | **PASS** | Ownership traced through
+caller and destructor. Patched ARM objects built. Six isolated
+functional cases passed. |
+| 2. Fixes a real bug | **PASS** | The core discards the failed
+callback's outputs before map registration. |
+| 3. Important issue | **PASS** | A failed setup permanently loses
+kernel allocations. The consequence is concrete even though exposure is
+limited. |
+| 4. Small and contained | **PASS** | One function, one error branch,
++5/−1 lines. |
+| 5. No new feature or API | **PASS** | The patch calls the driver's
+existing map destructor. |
+| 6. Applies to this tree | **PASS** | Exact preimage, clean
+application, expected postimage, successful build. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject on `origin/master`. `git show` verified
-the author, committer, body, and trailers. The local `master` search had
-no match. |
-| 2 | `git show --numstat --patch` verified the hunk and counts. Read
-descriptor initialization, allocation, submission, completion, and
-channel-resource teardown to check ownership and reuse. |
-| 3 | Ran line-limited `git blame`, inspected `77ff7a706f01`, checked
-ancestry against `HEAD` and release tags, and searched path-limited
-file, function, and author histories. Compared the candidate parent with
-local `HEAD` and checked subsequent upstream changes to the file. |
-| 4 | Ran `b4 dig -c`, then its separate `-a`, `-w`, and `-m` modes, and
-read all four archived messages. The web fetcher could not open lore
-directly. `b4` and `lei` retrieved the thread and archive search
-results. An initial combined `b4` invocation and an unsupported `lei`
-limit option were corrected. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-for the driver callbacks, self-tests, IRQ handler, MBus implementation,
-DMAengine clients, and RAID5 call chain. |
-| 6 | Verified the version with Git and the Makefile, compared file
-hashes, checked ancestry, dry-ran the patch, and applied it to a
-temporary source copy. Kbuild produced an x86-64 compile-test object.
-`nm` confirmed that it retained the real MBus lookup reference. |
-| 7 | Read `MAINTAINERS`, the driver Kconfig and Makefile, platform
-configuration, device matches, and the last 20 path-limited subsystem
-commits. |
-| 8 | Checked the pool limit, hardware window limit, allocation failure,
-and client retry behavior. A host-side test used the patched preparation
-and allocator function bodies with mocked window and lock operations.
-Destination failure, first-source failure, later-source failure, and
-successful reuse of the same slot all passed. An initial duplicate
-assertion macro in the harness was removed before the successful run. |
-| 9 | Compared the findings with the checked-out stable rules.
-**Unverified:** physical-hardware behavior, field incidence, affected-
-user count, and direct unprivileged triggering. The verdict relies on
-the verified ownership defect. |
+- **Phase 1.** Located the exact subject in path-limited mainline
+  history, read the full commit and trailers with `git show`, and
+  verified mainline ancestry.
+- **Phase 2.** Checked the hunk and `--numstat`. Read the parser, the
+  reserve/append/free implementations, the scoped iterator definition,
+  and `kfree()`'s null handling. [Map helpers](/home/sasha/linux-
+  cve/drivers/pinctrl/pinctrl-utils.c:20) · [Scoped
+  iterator](/home/sasha/linux-cve/include/linux/of.h:1556)
+- **Phase 3.** Ran line-range blame, inspected the introducing commit
+  and iterator conversion, checked release ancestry with `merge-base
+  --is-ancestor`, and searched file, function-name, and author history
+  with path limits.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read both revision
+  mailboxes and searched by author and subject. Direct web opens and
+  initial archive GET searches failed. The thread mailboxes and archive
+  POST searches succeeded and supplied the reported results.
+- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
+  direct source reads to trace registration, both probe paths, core
+  error handling, and sibling destructors. [Core callback
+  dispatch](/home/sasha/linux-cve/drivers/pinctrl/devicetree.c:172) ·
+  [Recorded-map cleanup](/home/sasha/linux-
+  cve/drivers/pinctrl/devicetree.c:50) · [Sibling Tegra
+  cleanup](/home/sasha/linux-cve/drivers/pinctrl/tegra/pinctrl-
+  tegra.c:200)
+- **Phase 6.** Checked the release tag and Makefile, compared preimage
+  and postimage hashes, ran `git apply --check`, and searched local
+  history for an equivalent fix. The checkout's driver file remained
+  unchanged.
+- **Phase 7.** Checked `MAINTAINERS`, the latest 20 Tegra pinctrl
+  directory commits, the driver's match table, and the PHY probe's
+  legacy selection. [Legacy selection](/home/sasha/linux-
+  cve/drivers/phy/tegra/xusb.c:1183)
+- **Phase 8.** Checked Kconfig, the legacy DT example, and the driver-
+  bind path and permissions. Built the patched driver and pinctrl
+  utility objects using ARM `tegra_defconfig`. Ran the actual patched
+  callback, parser, and map helpers in a host harness with DT and
+  allocation stubs under AddressSanitizer and
+  UndefinedBehaviorSanitizer. All six cases passed with balanced
+  allocations: empty success, populated success, failure before
+  allocation, failure with reserved storage and zero entries, failure
+  after a mux entry, and failure after a completed child. This was an
+  isolated test, with no physical-board run. [Test harness](/tmp/tegra-
+  map-review.r6OiKnZ7/check.c)
+- **Phase 9.** Compared the verified scope, resource ownership, test
+  coverage, and local applicability against the [checked-out stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:11).
 
 **YES**
 
- drivers/dma/mv_xor.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/pinctrl/tegra/pinctrl-tegra-xusb.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/dma/mv_xor.c b/drivers/dma/mv_xor.c
-index 24f22db5dfa11..c4e0dce3ca64e 100644
---- a/drivers/dma/mv_xor.c
-+++ b/drivers/dma/mv_xor.c
-@@ -583,8 +583,13 @@ mv_xor_prep_dma_xor(struct dma_chan *chan, dma_addr_t dest, dma_addr_t *src,
- 		while (src_cnt--) {
- 			/* Check if a new window needs to get added for 'src' */
- 			ret = mv_xor_add_io_win(mv_chan, src[src_cnt]);
--			if (ret)
-+			if (ret) {
-+				spin_lock_bh(&mv_chan->lock);
-+				list_move_tail(&sw_desc->node,
-+					       &mv_chan->free_slots);
-+				spin_unlock_bh(&mv_chan->lock);
- 				return NULL;
-+			}
- 			mv_desc_set_src_addr(sw_desc, src_cnt, src[src_cnt]);
- 		}
+diff --git a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
+index c6a51bb212152..fb70f8aee56ba 100644
+--- a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
++++ b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
+@@ -248,10 +248,14 @@ static int tegra_xusb_padctl_dt_node_to_map(struct pinctrl_dev *pinctrl,
+ 						      &reserved_maps,
+ 						      num_maps);
+ 		if (err < 0)
+-			return err;
++			goto err_free_map;
  	}
+ 
+ 	return 0;
++
++err_free_map:
++	pinctrl_utils_free_map(pinctrl, *maps, *num_maps);
++	return err;
+ }
+ 
+ static const struct pinctrl_ops tegra_xusb_padctl_pinctrl_ops = {
 -- 
 2.53.0
 
