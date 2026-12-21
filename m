@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874594;
-	b=Rfrtaa2QFHKH9uoeGrFGPvoZC0EOanquo/nTJyBP2GfQ/0qJBZgVLmPu7nmoQhWGUL02
-	 VAezs1+tRy1P8rDdljhFtvCEwDSlCzGTwJlggW8wXFgbmju9wfDiWn/P4VJA1GYCOo8Xg
-	 Kl63S9delqS6rPWNR8yM6KQi+/vdGRXxLG6uYyYX2h3ruA1TfCTqPQWfBVWI5AvuDkU0n
-	 /pIJjyZasKYtN+5mXSC/8//u5e06nKQywufdUQMNVWu8zRhOkWv4k/gIuFx+d+FQE8olU
-	 hycboYMfNf2l/tN4lCT2D4dHIL8UHcj5v+F3Mf5jypIuYPOb6H0DZiCA1WhHkuS+zrQ==
+	t=1797874590;
+	b=QSOeHNC2KUtWMDzIun6DOUfYG27bsEWzAdaLwWtv6We+NX2lFrAAX8wTXyNxfDADsWGH
+	 O0oCbkVjrXJetH0ymJpkiAKeTMkFIIGxBifW7UTexpnFG7VdSI/wO/eI/gq95M0ZzmWVM
+	 iURtPGu5zd6YFx2lriEF5kl7hoSCf0iKQacKGYVs377mr+b/g36GBnwPbVg0UmIsON7kf
+	 BN4m8AtSwGVbeZ5zmEH//uE32thgmKSX1a2DJ9GhLCM5/GoRFXKCU2s3eT8z01c95Zshz
+	 sT2eu/ZiWSvB5VUj0NlAWEY5Q8osSVacgGE+kzEmucGEVjuRhhi6+H1PwQHtiEMCbiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874590;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=tGk72AQFP6rj01zn131ttN6oXqPKewNqYTK0/QGKh2E=;
-	b=VX9dcPb8zPc4xUyfzZZOvAS61mDVLu/8Bi7jTpfjkzJ+8LYocJrCyw889qUmXF/BK15L
-	 u3ChNUD1hsr51W15676mKn94oiPpLpsP5MG3zpIUtJqr0gLLlqb/LEe2dSJmTfyI8V4ga
-	 PBKBwcks1DBrFph3eaEREhPt3ExxSHus0+8dpjH0BjCQ2U9HVQ1wB4JdkEIqEb03/nxgq
-	 TRzlLw8T65DBLJueoHO1Ws8rvspbuRrPgaPhMteTvgf/uHvlTZN/ZJXxa2wOZtzX2XJrT
-	 WVNlX1gx9Uwpi7WHqIim+pUnTusxWUdOC2xa8qUImd7VHLWtZ8Zyj0dyu//ffTp96ag==
+	bh=VwlVTmQDbNL/KGs0ek7CmpTztxoL2Be2Jh8q1Z7zYTw=;
+	b=c7U/wGjdBh4lodhZGTdKJnC8IgWDmjbfP/j8rub0gSI1JYzs1nT/5MTaBSeh0eJs/l7A
+	 2GhGGZPl4r3olpF712zNBI+agwsrCwdVcRG96ezmm+S+Jhhzu2kcJ66CJR/jRjy2AZ/KE
+	 n+5K30iwz+LgQPGVo1mQ7fOUE9ZJ2Z9rFB/ZiWNz+ug5kdAlRf+3x1v6qXa0JhOqfOoQf
+	 Jc8ODTgfWZjd/btNTTKyIZarK/AVax5Q5kUn/hauqbvHKHNSjeHjsolVZo0NPifhUtlUN
+	 h/KBM/NIdXW3whTl8VZgC5zlJA4joHqXiruI278fjaf6n5/89TYYu9dXGxfuXVMQ/Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ELxmb1Z/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoKyhOnJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5A060AFAEB;
-	Mon, 21 Dec 2026 17:36:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E434612EB3A;
+	Mon, 21 Dec 2026 17:36:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ELxmb1Z/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233E11F000D9;
-	Mon, 21 Dec 2026 17:36:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoKyhOnJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35AD51F000DB;
+	Mon, 21 Dec 2026 17:36:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874594;
-	bh=tGk72AQFP6rj01zn131ttN6oXqPKewNqYTK0/QGKh2E=;
+	s=k20260515; t=1797874590;
+	bh=VwlVTmQDbNL/KGs0ek7CmpTztxoL2Be2Jh8q1Z7zYTw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ELxmb1Z/OVX4sYh3wyBx9tQ3rGiwrcwOnzYM5/BRZ3ffw8XwCqaNdt6BHNnOxlwKv
-	 fjCYYxNhagbnlmJ7pyZwjUIe2rrv2sWXDSRBqOLra+1si6i4nvx7FdYFLi2vWt47CY
-	 o/0Y8Vs8kn8Ou7SzBCjjlo1sPERzkd/xCeyjeS8qdcAI01Gr53DJv9Yr4l22kd4pD0
-	 O2JD5rCN/Ki6O3IGTbQgj5PPrl/LJyi1Q7OgBgjBrTmzpX5/U8lacr+Z7Bqb+gBBUS
-	 XNc0N3tdFBM+3b2KNT7zcdF++wA+O9Ca8BHXicNRCyeglQoAoynxzyxM4eA7vv7O9Y
-	 Uy3EcnQxWv+Lg==
+	b=RoKyhOnJairaoVAMT8d1fTP2aNozut4wdiJOs5EA90FzRbelv6o6jxWIo17MyqNX9
+	 GOuV6w5/SelXMpnrTfoR/OjuAvP4OGxs2wmX7OlXpSDOzFyKtszyhd3v9KFBxT6oEf
+	 4ewl3QUtm7YGG9YejPhM2hHBoKfJvI29OqgNJ3HX53yCnNc2IORGJsHEB1YuHV1JXp
+	 aZZpN/DO+fNC/6Dq9McX7Xa+OoRIVX8xogY/SwwoDY1EMWkk52PCHwr7PkQxt4KrDj
+	 egwpPrVCvB1kHjPyqMz3xP/o1MgVAN1GkHM5aHruU40SuObqXVsPmOsFZgiWbg1cBM
+	 IP4oQerpJYQ3A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	alsa-devel@alsa-project.org,
+	sfrench@samba.org,
+	linux-cifs@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ASoC: codecs: es8311: Move mclk acquisition to the i2c probe
-Date: Mon, 21 Dec 2026 12:01:09 -0500
-Message-ID: <20261221171316.1184659-754-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ksmbd: correct POSIX file metadata in responses
+Date: Mon, 21 Dec 2026 12:01:07 -0500
+Message-ID: <20261221171316.1184659-752-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,323 +69,347 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-[ Upstream commit 5cc3c8f7264ea83b2c597d3d71d1a4a4a515d65f ]
+[ Upstream commit f44f9f5e9e5a6536f63a6d19e92ffb8030c37930 ]
 
-component->dev is the underlying i2c device whose devres is only
-released on physical device removal, not on ASoC card unbind. Getting
-the mclk with devm_clk_get_optional(component->dev, ...) in the
-component probe therefore leaks a clk reference on every card
-bind/unbind cycle.
+POSIX responses omit special permission bits, and the create response
+reports a file identifier as its reparse tag without encoding the file
+type. Directory and file queries also report rdev as the filesystem
+device identifier.
 
-Move the devm_clk_get_optional() to es8311_i2c_probe() so the clk
-reference is tied to the i2c device lifetime.
+Report the POSIX mode and file type in create responses, include
+special permission bits in all three response paths, and use the
+special-file reparse tag consistently. Set the corresponding DOS
+attribute in directory and file queries, report the filesystem device
+identifier and initialize reserved fields.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Link: https://patch.msgid.link/20260923061305.4041197-8-chancel.liu@oss.nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5cc3c8f7264e` to the checked-out v7.3.6 tree.** Each time an
-ES8311 sound card rebinds while its I²C codec stays attached, the
-current driver acquires another managed master-clock handle. Card
-teardown leaves those handles on the I²C device until its driver
-detaches. The patch acquires the handle once in I²C probe and still
-reads the clock rate on each card bind. It applies cleanly, compiles,
-and passed focused callback tests. ES8311 hardware testing remains
-unverified.
+# ksmbd: correct POSIX file metadata in responses (upstream
+f44f9f5e9e5a6), checked against v7.3.6
 
-### Phase 1 — Commit message
+**Recommendation: backport (YES).** The fix is small, applies cleanly to
+this tree, and corrects wrong file metadata that ksmbd has sent to
+POSIX-extension clients for years. The bug is not a crash or security
+issue, and only clients that opt into POSIX extensions see it.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: codecs: es8311`, action `Move`. The stated intent
-is to acquire the master clock at I²C probe. |
-| 1.2 Tags | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>`,
-`Signed-off-by: Mark Brown <broonie@kernel.org>`, and one `Link` to the
-submission. These are the complete trailers. [Patch submission](https://
-patch.msgid.link/20260923061305.4041197-8-chancel.liu@oss.nxp.com) |
-| 1.3 Body | The author identifies a lifetime mismatch. The component
-probe runs at card bind, but `component->dev` owns resources for the
-longer I²C driver binding. The reported consequence is cumulative clock-
-reference retention. The message gives no affected version, crash trace,
-or hardware report. |
-| 1.4 Hidden fix | The subject describes a move. The body and diff
-establish a resource-leak fix because the move changes how often the
-driver acquires the clock. |
+## What the bug is
+When a client uses the SMB3.1.1 POSIX extensions, ksmbd describes each
+file to it in three places: the POSIX create-context response, POSIX
+directory listings, and POSIX file queries. In this tree all three are
+wrong:
 
-### Phase 2 — Diff
+- **Special permission bits are dropped.** The mode is masked with
+  `0777`, so setuid, setgid and sticky are never sent:
+  - `fs/smb/server/oplock.c:2398`
+  - `fs/smb/server/smb2pdu.c` (readdir path, ~line 6029)
+  - `fs/smb/server/smb2pdu.c:7488`
+- **The reparse tag in the create response is a file handle number.**
+  `oplock.c:2397` writes `fp->volatile_id` into `reparse_tag`, and the
+  mode in that response carries no file type.
+- **DeviceId carries the wrong value.** Directory and file queries send
+  `rdev` where the server's filesystem device id belongs.
+- **Directory listings leave ReparseTag and the reparse-point attribute
+  unset** for symlinks, device nodes, FIFOs and sockets.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `sound/soc/codecs/es8311.c`, with **4
-insertions and 6 deletions** across `es8311_component_probe()` and
-`es8311_i2c_probe()`. |
-| 2.2 Both hunks | The first removes the lookup and its error branch
-from component probe. Rate reading, constraints, reset, and register
-writes still run there. The second adds the lookup after private-data
-allocation and before regmap setup and component registration.
-`dev_err_probe()` returns the lookup error, including `-EPROBE_DEFER`. |
-| 2.3 Mechanism | The managed clock helper adds a devres record on each
-successful lookup. With a supplied common clock, the lookup also
-allocates a consumer handle and takes a clock-core reference. Card
-unbind clears `component->card`, allowing another probe, while the I²C
-device retains the earlier record. [Managed clock
-helper](/home/sasha/linux-cve/drivers/clk/clk-devres.c:22) · [Clock
-consumer acquisition](/home/sasha/linux-cve/drivers/clk/clk.c:4261) |
-| 2.4 Quality and risk | Both sites use the same device and clock name.
-A missing optional clock still yields `NULL`, and `clk_get_rate(NULL)`
-returns zero. The material behavior change is that a clock error now
-fails or defers I²C probe earlier. Reverse devres release order keeps
-the clock available through component unregistration. |
+The Linux SMB client decodes all twelve permission bits, including
+setuid/setgid/sticky (`wire_perms_to_posix()` in
+`fs/smb/client/inode.c`). So on a ksmbd share mounted with `-o posix`,
+users see:
+- `stat` and `ls -l` without setuid, setgid or sticky;
+- setuid programs that don't run setuid;
+- `cp -a`, `rsync -a` and `tar` copies from the share that silently lose
+  those bits.
 
-### Phase 3 — Git history
+The garbage reparse tag affects only clients that read the create
+context. The Linux client just logs it.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `baf9899122b0` introduced the lookup in the original
-ES8311 driver. Ancestry checks place it after v6.10, in v6.11-rc1 and
-v6.11, and in this checkout. |
-| 3.2 Introducing commit | There is no `Fixes` trailer to follow.
-Inspecting the blamed commit independently confirmed that the original
-component probe used `devm_clk_get_optional(component->dev, "mclk")`. |
-| 3.3 File history | Local commit `c15bc1681045` balances a clock enable
-after a register-update failure in `es8311_set_bias_level()`. It leaves
-the component-probe acquisition intact. The intervening upstream DAI-
-format change touches a different part of the file. |
-| 3.4 Author | Chancel Liu authored related ASoC codec fixes, including
-the analogous ES8316 and ES8323 changes. The local `MAINTAINERS` entry
-names Liam Girdwood and Mark Brown for ASoC. Brown signed this commit.
-[ASoC maintainer entry](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 Prerequisites | Both callbacks, the private `mclk` field, the
-clock helper, and `dev_err_probe()` exist locally. The candidate applies
-and builds independently of the other series patches. |
+## Phase 1: commit message
+- **1.1** Subsystem `ksmbd` (fs/smb/server). Verb "correct": a protocol-
+  correctness fix to reported metadata.
+- **1.2** Tags: only `Signed-off-by: Namjae Jeon`, the ksmbd maintainer.
+  No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, Link: or Cc:
+  stable.
+- **1.3** The body lists four defects: missing special bits, file id
+  used as reparse tag, no file type in the create mode, rdev reported as
+  device id. No crash or user report is described.
+- **1.4** This is an explicit bug fix, not a disguised one.
 
-### Phase 4 — Mailing lists
+## Phase 2: the diff
+- **2.1** 3 files, +37/−7:
+  - `oplock.c`, `create_posix_rsp_buf()`: +21/−2
+  - `smb2pdu.c`, `smb2_populate_readdir_entry()` POSIX case,
+    `find_file_posix_info()`, and `smb2_get_reparse_tag_special_file()`
+    (static → global)
+  - `smb2pdu.h`: one prototype added
+- **2.2** Per hunk:
+  - **create context:** reparse tag goes from volatile_id to the real
+    tag for the file type; mode goes from `&0777` to `&07777` plus file-
+    type bits, using the same switch the other two paths already have.
+  - **readdir:** `Zero=0`; DeviceId from rdev to dev; ReparseTag set;
+    mode includes `07777`; the reparse-point attribute is set when there
+    is a tag.
+  - **file query:** mode includes `07777`; DeviceId from rdev to dev;
+    `Zero=0`; ReparseTag set, with the reparse-point attribute when
+    there is a tag.
+- **2.3** Category: logic/correctness bug in wire-format field values.
+- **2.4** Each change can be checked by reading it. It reuses existing
+  helpers and the existing file-type encoding. It adds no locking,
+  allocation or error paths. Risk is small but real: on-the-wire values
+  change, and the Linux client now gets the reparse-point attribute in
+  POSIX readdir entries for special files. I traced that path in
+  `cifs_prime_dcache()` / `reparse_inode_match()`: at worst it causes an
+  extra revalidation, not wrong data.
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched patch 7/21 by patch ID.
-It found v1 on September 21 and v2 on September 23, 2026. I compared the
-archived ES8311 diffs and found them identical. The subject prefix
-changed following review. I found no ES8311-specific objection or later
-revision in the retrieved threads. [v1](https://lore.kernel.org/all/2026
-0921104640.1941554-8-chancel.liu@oss.nxp.com/) · [v2](https://lore.kerne
-l.org/all/20260923061305.4041197-8-chancel.liu@oss.nxp.com/) |
-| 4.2 Recipients | `b4 dig -w` and the mail headers confirm that
-Girdwood, Brown, Jaroslav Kysela, Takashi Iwai, and the `linux-sound`
-and `linux-kernel` lists received the patch. Brown acknowledged applying
-the series upstream. The ES8311 patch carries no individual `Reviewed-
-by` or `Tested-by`. [Maintainer reply](https://lore.kernel.org/all/17901
-6644123.322763.10859857651424691180.b4-ty@b4/) |
-| 4.3 Bug report | The commit links to the patch. The cover letter says
-the author reproduced the underlying pattern on **WM8962** and
-identified ES8311 by code analysis. I could verify neither an ES8311
-hardware reproduction nor an affected-user count. [Series cover letter](
-https://lore.kernel.org/all/20260923061305.4041197-1-
-chancel.liu@oss.nxp.com/) |
-| 4.4 Series | The series addresses resource lifetimes across 21 codec
-patches. The ES8316 and ES8323 patches make analogous changes in their
-own files. ES8311 uses no code from them. |
-| 4.5 Stable discussion | I found no stable nomination or objection in
-the retrieved threads. Direct stable-list searches returned HTTP 403,
-and a secondary archive returned no matches. A separate stable-list
-discussion remains unverified. |
+## Phase 3: history
+- **3.1** `git blame` in this tree:
+  - reparse tag = volatile_id: `e2f34481b24db2`, the original 2021 cifsd
+    import
+  - create-response `&0777`: `f6c2b201da7588` (2022)
+  - `find_file_posix_info` `&0777` and `rdev`: `5614c8c487f6af` (2024)
 
-### Phase 5 — Code semantics
+  All of this code is in v7.3.6.
+- **3.2** No Fixes: tag to follow.
+- **3.3** The commit is patch 18 of a 22-patch series ("validate POSIX
+  negotiate contexts", "use requested mode in POSIX creates", "support
+  SMB2 quota query…", and others). None of the other POSIX patches from
+  the series that I checked by subject is in v7.3.6. The patch does not
+  depend on them: it applies alone.
+- **3.4** The author is the ksmbd maintainer.
+- **3.5** It needs nothing beyond what is in the tree. `POSIX_TYPE_*`,
+  `POSIX_FILETYPE_SHIFT` (`smb2pdu.h:457/464`) and
+  `FILE_ATTRIBUTE_REPARSE_POINT_LE` already exist here.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The two modified callbacks are `es8311_i2c_probe()`
-and `es8311_component_probe()`. |
-| 5.2 Callers | `i2c_device_probe()` dispatches the codec’s I²C
-`.probe`. During card binding, `snd_soc_bind_card()` calls
-`soc_probe_link_components()`, then `soc_probe_component()` and
-`snd_soc_component_probe()`, which dispatches the codec’s component
-`.probe`. [I²C dispatch](/home/sasha/linux-cve/drivers/i2c/i2c-core-
-base.c:593) · [ASoC card bind](/home/sasha/linux-cve/sound/soc/soc-
-core.c:2063) · [Callback dispatch](/home/sasha/linux-cve/sound/soc/soc-
-component.c:328) |
-| 5.3 Callees | I²C probe allocates private data, initializes regmap,
-sets client data, and registers the component with `&i2c_client->dev`.
-Component allocation saves that device in `component->dev`. Component
-probe reads the clock rate and initializes codec state. [ES8311 I²C
-probe](/home/sasha/linux-cve/sound/soc/codecs/es8311.c:936) · [Component
-allocation](/home/sasha/linux-cve/sound/soc/soc-component.c:32) |
-| 5.4 Reachability | A machine driver such as `simple-card` registers
-the card on its own device. Unregistering it reaches
-`snd_soc_unbind_card()` and removes the component from the card. The
-ES8311 has no component `.remove` that releases the clock. The codec I²C
-driver can remain bound throughout. Driver sysfs bind/unbind attributes
-provide an owner-write-only administrative path. [Machine-driver
-registration](/home/sasha/linux-cve/sound/soc/generic/simple-card.c:732)
-· [Component teardown](/home/sasha/linux-cve/sound/soc/soc-core.c:1425)
-· [Sysfs permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 5.5 Similar patterns | The local ES8316 and ES8323 component probes
-contain the same managed lookup. Their corresponding upstream fixes are
-`d009170e12ad` and `be9bc47e2569`. |
+## Phase 4: mailing list
+- **4.1** `b4 dig` failed ("Server returned an error"). `lei` found the
+  submission: `[PATCH 18/22] ksmbd: correct POSIX file metadata in
+  responses`, posted 2026-10-17 to linux-cifs, Message-Id
+  `<20261017010344.11478-18-linkinjeon@kernel.org>`. There was only one
+  revision.
+- **4.2** Cc included Sergey Senozhatsky, Tom Talpey and others.
+- **4.3** There is no bug report.
+- **4.4** The thread has 22 messages, exactly the patches. No review
+  replies, no NAKs, no stable nomination.
+- **4.5** I couldn't search the stable list: the query timed out
+  (UNVERIFIED).
 
-### Phase 6 — Local applicability
+## Phase 5: code impact
+- **5.1** Functions touched: `create_posix_rsp_buf()`,
+  `smb2_populate_readdir_entry()` (POSIX case),
+  `find_file_posix_info()`, `smb2_get_reparse_tag_special_file()`.
+- **5.2 / 5.4** The paths are SMB2 CREATE with a POSIX context,
+  QUERY_DIRECTORY with POSIX info, and QUERY_INFO for POSIX file info.
+  All are reachable by any authenticated client that negotiates POSIX
+  extensions. ksmbd accepts POSIX extensions whenever the client asks
+  (`smb2pdu.c:1931`). The Linux client asks only with `-o posix`/`unix`;
+  `linux_ext` defaults to 0.
+- **5.3** Linux client side:
+  - readdir and query-info decode the full mode;
+  - `cifs_posix_to_fattr()` reads ReparseTag only when the reparse-point
+    attribute is set;
+  - DeviceId is ignored ("overridden on network mount");
+  - the create-context mode and reparse tag are only logged.
+- **5.5** The other two paths already encoded the file type; this brings
+  the create response in line.
 
-| Step | Record: |
-|---|---|
-| 6.1 Bug present | `git describe HEAD` reports **v7.3.6**, at
-`1a0388846138`. The component probe still performs the lookup at line
-892. [Local acquisition](/home/sasha/linux-
-cve/sound/soc/codecs/es8311.c:892) |
-| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
-hunks with a 17-line offset. The upstream parent differs here only by
-DAI-format declarations and fields. I applied the unmodified patch to a
-temporary copy of the local source and compiled `es8311.o` with ES8311,
-I²C regmap, and common clocks enabled. |
-| 6.3 Equivalent fixes | The path-limited history and current callback
-bodies show no equivalent lifetime fix. The earlier bias-level fix
-addresses an enable count on a different path. |
+## Phase 6: this tree (v7.3.6)
+- **6.1** All the buggy code is present.
+- **6.2** `git format-patch -1 f44f9f5e9e5a6 | git apply --check`
+  passes: every hunk applies, only with line offsets.
+- **6.3** No related fix is already here. Mainline has no follow-up
+  carrying `Fixes: f44f9f5e9e5a` up to v7.4-rc5.
 
-### Phase 7 — Subsystem
+## Phase 7: subsystem
+- **7.1** ksmbd, the in-kernel SMB server. Importance: IMPORTANT, but
+  this path matters only to POSIX-extension users.
+- **7.2** Very active subsystem; ksmbd fixes routinely go to stable.
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **Peripheral, hardware-specific.** The change is
-confined to the Everest ES8311 ASoC codec driver.
-`CONFIG_SND_SOC_ES8311` depends on I²C. [Codec
-Kconfig](/home/sasha/linux-cve/sound/soc/codecs/Kconfig:1281) |
-| 7.2 Activity | The latest 20 local codec-directory commits include
-clock, power-management, and unbind fixes. The ES8311 file itself has
-six commits in local history, with the original lookup still present. |
+## Phase 8: impact and risk
+- **8.1** Affected: ksmbd servers with clients that use SMB3.1.1 POSIX
+  extensions, which is the main Linux-to-Linux sharing setup.
+- **8.2** Triggers on every stat or listing of a file with
+  setuid/setgid/sticky, and on every special file. It is deterministic,
+  not a race.
+- **8.3** Failure mode: wrong POSIX metadata. Special bits are invisible
+  and lost by copy tools, and setuid doesn't take effect on exec.
+  Severity MEDIUM: no crash, no corruption of on-disk data.
+- **8.4** Benefit: medium. Risk: low; 37 lines that set values only.
 
-### Phase 8 — Impact and risk
+## Phase 9: decision
+- **9.1** For: a long-standing, reproducible-by-reading metadata bug;
+  small; written by the maintainer; applies cleanly; no follow-up fixes.
+  Against: no crash or security impact; POSIX extensions are opt-in;
+  part of a large series with no review replies and no stable tag.
+- **9.2** Stable rules:
+  1. Obviously correct: PASS. It is in mainline since v7.4-rc1; I didn't
+     build it here.
+  2. Real bug: PASS, verified against the client decoder.
+  3. Important: PASS, borderline. It is metadata fidelity, not a crash.
+  4. Small: PASS, +37/−7.
+  5. No new features: PASS. Exporting the helper is internal only.
+  6. Applies: PASS.
+- **9.3** It doesn't fall into an automatic exception category.
+- **9.4** It meets the stable rules, and I don't see a net-negative way
+  it could regress users. I'd take it.
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Affected systems use the ES8311 driver and the
-managed clock implementation. With MCLK present, each repeated bind
-retains a clock handle and devres record. With the real clock helper
-active but the optional clock absent, it still retains a devres record.
-The no-clock-framework stub returns `NULL` directly. |
-| 8.2 Trigger | The card binds again while the same codec I²C driver
-binding persists. The retention follows directly from the callbacks and
-requires no race. Ordinary playback does not call either probe. I
-verified the administrative bind path and found no evidence of an
-unprivileged trigger or field frequency. |
-| 8.3 Severity | **Medium.** Kernel resource use grows with repeated
-card binds and is reclaimed on codec driver detach. The reviewed
-evidence establishes retention, with no documented ES8311 crash, OOM, or
-data loss. |
-| 8.4 Trade-off | **Moderate benefit for affected systems, low
-regression risk.** The fix bounds acquisition to one per codec binding.
-Rate discovery still occurs on every card bind. Earlier handling of
-lookup errors is the principal change in probe behavior. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The case for backporting rests on the verified lifetime
-mismatch, a clean standalone application, a successful object build, and
-callback tests. The limitations are the narrow trigger, unknown field
-incidence, and lack of ES8311 hardware validation.
-
-**9.2 Record:** I applied the requested criteria against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — ownership and teardown order
-verified. The object compiled and four mocked callback cases passed.
-Hardware validation remains open. |
-| Fixes a real bug | **PASS** — card teardown leaves the old managed
-acquisition on the still-bound codec device. |
-| Important issue | **PASS** — repeated binds accumulate kernel
-resources for the lifetime of the codec binding. |
-| Small and contained | **PASS** — 4 added lines and 6 removed lines in
-one driver. |
-| No new feature or API | **PASS** — the patch relocates an existing
-optional-clock lookup. |
-| Applies to this checkout | **PASS** — both hunks applied as written
-and the patched driver compiled. |
-
-**9.3 Record:** No exception category is needed. This is a resource-
-lifetime fix.
-
-**9.4 Record:** Backport the standalone commit as written to v7.3.6.
-
-### Verification
-
-- **Phase 1** — Located `5cc3c8f7264e` by a path-limited subject search
-  and checked the full commit message, authorship, and trailers against
-  the supplied candidate.
-- **Phase 2** — Compared `git show --numstat` and both diff hunks with
-  the local callbacks. Read the optional-clock, clock-rate,
-  `dev_err_probe()`, and reverse devres-release implementations to
-  verify ownership and error handling.
-- **Phase 3** — Blamed both probe regions, inspected `baf9899122b0`, and
-  checked release ancestry with `git merge-base --is-ancestor`. Reviewed
-  path-limited file, author, and function-name histories, the bias-level
-  fix, and `MAINTAINERS`.
-- **Phase 4** — Ran `b4 dig -c`, `-a`, and `-w`. Some individual lookups
-  returned 503, and direct web views failed. Downloaded both complete
-  revision-thread mboxes, compared their patch bodies, and read the
-  cover letters, recipients, and replies. Stable-list queries returned
-  403 on retry, and secondary searches yielded no matching discussion.
-- **Phase 5** — Semcode was unavailable. Used source searches and manual
-  tracing through I²C dispatch, ASoC registration, card bind/unbind,
-  clock acquisition/release, sysfs permissions, and the sibling codec
-  drivers.
-- **Phase 6** — Verified the tag and Makefile version, compared the
-  local file with the candidate parent, checked for equivalent fixes,
-  and ran the clean-apply check. Built the patched object in an isolated
-  configuration and used `nm` to confirm it references the real
-  `devm_clk_get_optional()` symbol. The checkout’s driver file was
-  untouched.
-- **Phase 7** — Checked the codec Kconfig and Makefile entries, the ASoC
-  maintainer entry, and the latest 20 local codec-directory commits.
-- **Phase 8** — Ran the two patched probe bodies in a host harness with
-  mocked kernel services. Present and absent clocks each produced one
-  lookup across three component-probe calls, with a fresh rate read each
-  time. Injected `-EPROBE_DEFER` and `-EIO` both returned before
-  component registration. These tests validate callback behavior.
-  Physical hardware behavior and field incidence remain unverified.
-- **Phase 9** — Read the local stable rules and weighed the verified
-  resource retention, application and test results, narrow trigger, and
-  hardware-testing gap.
+## Verification
+- [Phase 1] Read the full commit (`git show f44f9f5e9e5a6`). Only an
+  Author SoB; no other tags.
+- [Phase 2] Read the local `create_posix_rsp_buf()`
+  (`oplock.c:2360-2410`), the readdir POSIX case and
+  `find_file_posix_info()` (`smb2pdu.c:7446-7524`). Confirmed `&0777`,
+  `volatile_id` and `rdev` are all present.
+- [Phase 2] Response buffers are allocated zeroed (`ksmbd_work.c:210`,
+  `smb2pdu.c:1012`). So the unset `Zero`/`ReparseTag` fields were not a
+  kernel memory leak; initializing them is defensive.
+- [Phase 3] `git blame`: `e2f34481b24db2` (2021), `f6c2b201da7588`
+  (2022), `5614c8c487f6af` (2024).
+- [Phase 3] The commit first appears in v7.4-rc1. Five of its POSIX
+  series siblings, checked by subject, are not in v7.3.6.
+- [Phase 3] No mainline commit carries `Fixes: f44f9f5e9e5a` up to
+  origin/master (v7.4-rc5).
+- [Phase 4] `b4 dig -c`: lore server error, no match. `lei` found the
+  22-patch series; it has no replies.
+- [Phase 5] Linux client: `wire_perms_to_posix()` decodes
+  `POSIX_STICKY`, `SET_GID` and `SET_UID`. `cifs_posix_to_fattr()` reads
+  ReparseTag only with the reparse-point attribute set.
+  `smb311_posix_info_to_fattr()` ignores DeviceId. `parse_posix_ctxt()`
+  only logs `reparse_tag` and `mode`.
+- [Phase 5] ksmbd sets `posix_ext_supported` whenever the client sends
+  the POSIX negotiate context. The Linux client's `linux_ext` is set
+  only by the posix/unix mount options.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check`: all hunks
+  apply.
+- UNVERIFIED: stable-list discussion (lei query timed out).
+- UNVERIFIED: how non-Linux POSIX clients (such as Samba's client
+  library) handle the old garbage create-context reparse tag.
+- UNVERIFIED: I didn't compile it in this tree.
 
 **YES**
 
- sound/soc/codecs/es8311.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ fs/smb/server/oplock.c  | 23 +++++++++++++++++++++--
+ fs/smb/server/smb2pdu.c | 19 ++++++++++++++-----
+ fs/smb/server/smb2pdu.h |  2 ++
+ 3 files changed, 37 insertions(+), 7 deletions(-)
 
-diff --git a/sound/soc/codecs/es8311.c b/sound/soc/codecs/es8311.c
-index 6fe3ae41afbd5..6c89cddacc13c 100644
---- a/sound/soc/codecs/es8311.c
-+++ b/sound/soc/codecs/es8311.c
-@@ -889,12 +889,6 @@ static int es8311_component_probe(struct snd_soc_component *component)
+diff --git a/fs/smb/server/oplock.c b/fs/smb/server/oplock.c
+index 96b36b8329a66..26ce77de7aff8 100644
+--- a/fs/smb/server/oplock.c
++++ b/fs/smb/server/oplock.c
+@@ -2394,8 +2394,27 @@ void create_posix_rsp_buf(char *cc, struct ksmbd_file *fp)
+ 	buf->Name[15] = 0x7C;
  
- 	es8311 = snd_soc_component_get_drvdata(component);
+ 	buf->nlink = cpu_to_le32(inode->i_nlink);
+-	buf->reparse_tag = cpu_to_le32(fp->volatile_id);
+-	buf->mode = cpu_to_le32(inode->i_mode & 0777);
++	buf->reparse_tag = smb2_get_reparse_tag_special_file(inode->i_mode);
++	buf->mode = cpu_to_le32(inode->i_mode & 07777);
++	switch (inode->i_mode & S_IFMT) {
++	case S_IFDIR:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
++		break;
++	case S_IFLNK:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_SYMLINK << POSIX_FILETYPE_SHIFT);
++		break;
++	case S_IFCHR:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_CHARDEV << POSIX_FILETYPE_SHIFT);
++		break;
++	case S_IFBLK:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_BLKDEV << POSIX_FILETYPE_SHIFT);
++		break;
++	case S_IFIFO:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_FIFO << POSIX_FILETYPE_SHIFT);
++		break;
++	case S_IFSOCK:
++		buf->mode |= cpu_to_le32(POSIX_TYPE_SOCKET << POSIX_FILETYPE_SHIFT);
++	}
+ 	/*
+ 	 * SidBuffer(44) contain two sids(Domain sid(28), UNIX group sid(16)).
+ 	 * Domain sid(28) = revision(1) + num_subauth(1) + authority(6) +
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index 5c71093971fda..0d433c5c25fcb 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -1379,7 +1379,7 @@ void smb2_send_interim_resp(struct ksmbd_work *work, __le32 status)
+ 	ksmbd_free_work_struct(in_work);
+ }
  
--	es8311->mclk = devm_clk_get_optional(component->dev, "mclk");
--	if (IS_ERR(es8311->mclk)) {
--		dev_err(component->dev, "invalid mclk\n");
--		return PTR_ERR(es8311->mclk);
--	}
--
- 	es8311->mclk_freq = clk_get_rate(es8311->mclk);
- 	if (es8311->mclk_freq > 0 && es8311->mclk_freq < ES8311_MCLK_MAX_FREQ)
- 		es8311_set_sysclk_constraints(es8311->mclk_freq, es8311);
-@@ -943,6 +937,10 @@ static int es8311_i2c_probe(struct i2c_client *i2c_client)
- 	if (es8311 == NULL)
- 		return -ENOMEM;
+-static __le32 smb2_get_reparse_tag_special_file(umode_t mode)
++__le32 smb2_get_reparse_tag_special_file(umode_t mode)
+ {
+ 	if (S_ISDIR(mode) || S_ISREG(mode))
+ 		return 0;
+@@ -6068,6 +6068,7 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
  
-+	es8311->mclk = devm_clk_get_optional(dev, "mclk");
-+	if (IS_ERR(es8311->mclk))
-+		return dev_err_probe(dev, PTR_ERR(es8311->mclk), "invalid mclk\n");
+ 		posix_info = (struct smb2_posix_info *)kstat;
+ 		posix_info->Ignored = 0;
++		posix_info->Zero = 0;
+ 		posix_info->CreationTime = cpu_to_le64(ksmbd_kstat->create_time);
+ 		time = ksmbd_UnixTimeToNT(ksmbd_kstat->kstat->ctime);
+ 		posix_info->ChangeTime = cpu_to_le64(time);
+@@ -6077,9 +6078,11 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
+ 		posix_info->LastWriteTime = cpu_to_le64(time);
+ 		posix_info->EndOfFile = cpu_to_le64(ksmbd_kstat->kstat->size);
+ 		posix_info->AllocationSize = cpu_to_le64(ksmbd_kstat->kstat->blocks << 9);
+-		posix_info->DeviceId = cpu_to_le32(ksmbd_kstat->kstat->rdev);
++		posix_info->DeviceId = cpu_to_le32(ksmbd_kstat->kstat->dev);
+ 		posix_info->HardLinks = cpu_to_le32(ksmbd_kstat->kstat->nlink);
+-		posix_info->Mode = cpu_to_le32(ksmbd_kstat->kstat->mode & 0777);
++		posix_info->ReparseTag =
++			smb2_get_reparse_tag_special_file(ksmbd_kstat->kstat->mode);
++		posix_info->Mode = cpu_to_le32(ksmbd_kstat->kstat->mode & 07777);
+ 		switch (ksmbd_kstat->kstat->mode & S_IFMT) {
+ 		case S_IFDIR:
+ 			posix_info->Mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
+@@ -6104,6 +6107,8 @@ static int smb2_populate_readdir_entry(struct ksmbd_conn *conn, int info_level,
+ 		posix_info->DosAttributes =
+ 			S_ISDIR(ksmbd_kstat->kstat->mode) ?
+ 				FILE_ATTRIBUTE_DIRECTORY_LE : FILE_ATTRIBUTE_ARCHIVE_LE;
++		if (posix_info->ReparseTag)
++			posix_info->DosAttributes |= FILE_ATTRIBUTE_REPARSE_POINT_LE;
+ 		if (d_info->hide_dot_file && d_info->name[0] == '.')
+ 			posix_info->DosAttributes |= FILE_ATTRIBUTE_HIDDEN_LE;
+ 		/*
+@@ -7536,7 +7541,7 @@ static int find_file_posix_info(struct smb2_query_info_rsp *rsp,
+ 		file_info->AllocationSize = cpu_to_le64((u64)seof);
+ 	}
+ 	file_info->HardLinks = cpu_to_le32(stat.nlink);
+-	file_info->Mode = cpu_to_le32(stat.mode & 0777);
++	file_info->Mode = cpu_to_le32(stat.mode & 07777);
+ 	switch (stat.mode & S_IFMT) {
+ 	case S_IFDIR:
+ 		file_info->Mode |= cpu_to_le32(POSIX_TYPE_DIR << POSIX_FILETYPE_SHIFT);
+@@ -7557,7 +7562,11 @@ static int find_file_posix_info(struct smb2_query_info_rsp *rsp,
+ 		file_info->Mode |= cpu_to_le32(POSIX_TYPE_SOCKET << POSIX_FILETYPE_SHIFT);
+ 	}
+ 
+-	file_info->DeviceId = cpu_to_le32(stat.rdev);
++	file_info->DeviceId = cpu_to_le32(stat.dev);
++	file_info->Zero = 0;
++	file_info->ReparseTag = smb2_get_reparse_tag_special_file(stat.mode);
++	if (file_info->ReparseTag)
++		file_info->DosAttributes |= FILE_ATTRIBUTE_REPARSE_POINT_LE;
+ 
+ 	/*
+ 	 * Sids(32) contain two sids(Domain sid(16), UNIX group sid(16)).
+diff --git a/fs/smb/server/smb2pdu.h b/fs/smb/server/smb2pdu.h
+index 38270130d1444..6102c01f3eb6b 100644
+--- a/fs/smb/server/smb2pdu.h
++++ b/fs/smb/server/smb2pdu.h
+@@ -169,6 +169,8 @@ struct create_posix_rsp {
+ 	u8 SidBuffer[44];
+ } __packed;
+ 
++__le32 smb2_get_reparse_tag_special_file(umode_t mode);
 +
- 	es8311->regmap =
- 		devm_regmap_init_i2c(i2c_client, &es8311_regmap_config);
- 	if (IS_ERR(es8311->regmap))
+ #define SMB2_0_IOCTL_IS_FSCTL 0x00000001
+ 
+ struct sockaddr_storage_rsp {
 -- 
 2.53.0
 
