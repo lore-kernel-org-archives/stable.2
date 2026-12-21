@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873459;
-	b=nW7tDQH1L6iJ+gzA5XDrp8p/JYG5LZ09RChp2WOW1a7ndkugIyjKIevlYiklcvxEjGEs
-	 S8yeMYE+X59jNXjcP4bUQ9OCRe1Cxqqh779XGYGdFDYY0fVrUCyTy7eyOF0R4waG4/eXz
-	 AxyHY7d/LbULAs1faf0jgqo0bvdwuM7MA4XdUmQfciqkYOMtxUeFBpCMjUe+bWq37ZWHy
-	 pWRvfaQvoohl/6FqwEshcbwL9lezUzxxpEmZJsiAkxi9r/iAGxFsOwzxXQvCLuu6t74hW
-	 XsV3BEOr+m3P65YLcBBRpwm5oEI7cfgLZ90N+kOKFX2OoGnGBfcjJbMBder+S3N87DA==
+	t=1797873456;
+	b=z5R0YBqv5X2MybGX1pwHon+DYVMuydZ+J4bD31Fd2mOsY88z/116/jG6cFlt81s8MY9/
+	 XMNbkOezsKLk9wmOmAT6FBYc8vGLt2uQXLYMDWLSB+KH6Wrjxb5Y44BGJOaMqPsyXck05
+	 LsrMKNpVAuibWXjzcuJWMzt7cQ/LWcnDDEHl/CKOkOYj5W917+D5RJoW0veC0+VA6jZ8d
+	 5JqeID7e2d3BNZNVQhaxoCD8/PUez6GZXL5exvpyIPDUhxseNsXYkZuP3DWoI+6w3j0og
+	 eJJZQ5xk/6mronIMlTKwAmfHXLJOjd+uMvL/XZ3zmiNESylWtlcs2lB2N2B4Ri99JGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873459;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873456;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=/Fx3EIlJUnFKI9ekXDLOa2Y8Pjdzntex/xgmb9da+gU=;
-	b=ITXEaoi+8n9CplQfePGq3ftA02PdBbbYQFgsxhyuIZA2Zdc8E6Xd18OccUNEkBMypLEI
-	 H3AAITLWIXWTtPmp7UZNb4cqPKQPwvMJsTqRxbp9d6vt5cBxdLSHGN1/fuBcbQ852vejl
-	 +J56fb/dxqP54rzKnufd3QqkqDK8I8bbRFphuYuc2Fl9KduEPD/Pt4uJwU7d+8kbYc5p7
-	 0lUXkE416F7kmMLHLOJCkR8JftSILDE2SHBLN+VIg1V+2cAnu+u5FiAk/ZubePwgtCQsC
-	 L/SHuhnFyrBgjCISR2g6XewLeRd28+B2GWqVdUBTzdGcVOyeaWJ031P2kXI3Iq9Ux8Q==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=Sp3Z0uNIsUvLfQso8hrc6hYiHIagS3d/cOB1u1AZLJg=;
+	b=eEOba+iXM/Hqt0qNo5NZ3BiC98GZ+GCfUudvsDQT0DKyNLpZzYJ3q5IKIlzMFJpo/+6o
+	 s7BE+aLw6LpeFeloD5nX7nWpwnR77hoLPm6grMsg6p9W7u/OcF6CKL8/Upb8NJZAUk/E9
+	 BbXHy7DrlEtZUTosFpZpq6RIC/JVqbAGk4K7JYhED2JDYQMYNleiR15SbW9lpPNkJyoSd
+	 ylg3ZQKdqhxxfI0y9DDGqs0tQ/jax1tin6nRi/EjFSK/Zy8dG/Icw5+7SX7zTVjdJg0oU
+	 Ko5I6ryCxEVcTaI7qmPpSwCd+wIUG4GNa17RPqwWy/fqNjv9Axk9iliL36+aVYO2R6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQRTWsS3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahybCVPW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B18E6606B98B;
-	Mon, 21 Dec 2026 17:17:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1391A606F9EF;
+	Mon, 21 Dec 2026 17:17:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQRTWsS3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247B91F000DB;
-	Mon, 21 Dec 2026 17:17:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahybCVPW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B6EE1F00AC4;
+	Mon, 21 Dec 2026 17:17:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873459;
-	bh=/Fx3EIlJUnFKI9ekXDLOa2Y8Pjdzntex/xgmb9da+gU=;
+	s=k20260515; t=1797873455;
+	bh=Sp3Z0uNIsUvLfQso8hrc6hYiHIagS3d/cOB1u1AZLJg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AQRTWsS3rDTBoVGPcb8ibyrWudh5WSKj7t/4jksdunQCkSf/KbQp81RJWmbNfExo0
-	 T9D5NGUp1u7YIpSw2sDS/OtBxshSuXOuk58xeducDIr85klr0D7n9fqXxn6zE7kwbx
-	 F1hlVGgeS0dgKRMP1HeiehvTzcPJHI1I0ZhAN7gUAEhPNYVGWNPI5lZNxtggFfil/W
-	 liS0DDQZPylWfuUFSaUMRu6LUhVen7CObFo/aomuZpKub1Y1nKnY39+VMFK2UAAEuK
-	 0E6StUZGrWblgwlxnVKX4iSd0+fPf7+OD/rSmx1U6sk1fyOO3CBquj7VPUzyM5k4Kw
-	 Qg2uctWzSW6jg==
+	b=ahybCVPWwzHqITnFIVAE/lHds5ZaPEFDpNp805YPeSR3kxhBYXVYm6+GHynr1OElQ
+	 U7Hofwkw48xlfqhj0xkyf6OiJbVUBPIub0fUF27BWamSP21Grp6kbyQYzJucYgi3fo
+	 dSCJIcXynuJyvlYfAPFGCm21rBpYnPna/WENgG8QBFTVEq3GyZ3UD+CrgG3B7jNQ0m
+	 1esXk0PYXF3jRxJGjHcYRKqRr6GDTGg+/l/cH6mOugQ+r8MUllNNCzW2WBLBw1mj+4
+	 t0zeoEMUSTOPuAA4UZrfxgxU19hYbuLlbrL2RyxlTMOByle5+cQE1n6LNazc7ZNw8D
+	 uWVnRdQPv0utA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Michael Ellerman <mpe@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	netdev@vger.kernel.org,
+	paul.walmsley@sifive.com,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] net: natsemi: xtsonic: make probe function static
-Date: Mon, 21 Dec 2026 11:50:55 -0500
-Message-ID: <20261221171316.1184659-140-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] riscv: defconfig: Disable COMPAT_BRK
+Date: Mon, 21 Dec 2026 11:50:53 -0500
+Message-ID: <20261221171316.1184659-138-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -67,250 +66,346 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Michael Ellerman <mpe@kernel.org>
 
-[ Upstream commit 26a8396802ea06c27c014f6d40eaa5ac4ef99a7a ]
+[ Upstream commit 0d0c6a49d80669176f721403916df0b1e32afeef ]
 
-Avoid a build warning by making the probe function static:
+COMPAT_BRK defaults to y, which disables brk (heap) randomisation by
+default (ie. randomize_va_space=1 by default) for compatibility with
+"ancient" binaries, in particular libc5 based binaries.
 
-drivers/net/ethernet/natsemi/xtsonic.c:200:5: warning: no previous prototype for 'xtsonic_probe' [-Wmissing-prototypes]
-  200 | int xtsonic_probe(struct platform_device *pdev)
+libc5 predates RISC-V, so there can't be any libc5 binaries for RISC-V.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Link: https://patch.msgid.link/20261008183013.3223131-1-rdunlap@infradead.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+COMPAT_BRK was introduced in 2008, commit 32a932332c8b
+("brk randomization: introduce CONFIG_COMPAT_BRK"). But even then the
+only non-libc5 binaries mentioned as being broken were ~5 year old
+versions of emacs (see commit c1d171a00294 ("x86: randomize brk")).
+
+Distro kernels for riscv64 also disable it, including Debian, Fedora,
+openSUSE and Ubuntu. So even if there were riscv binaries out there
+that rely on it, no mainstream distro would support them.
+
+Most other architectures already disable COMPAT_BRK in their primary
+defconfigs, including arm64, x86_64, powerpc, s390, loongarch and
+sparc64, as do the riscv nommu defconfigs. It is also disabled in
+kernel/configs/hardening.config.
+
+So disable COMPAT_BRK in the riscv defconfig so that brk is randomised
+by default, matching distro and other arch configs.
+
+Signed-off-by: Michael Ellerman <mpe@kernel.org>
+Link: https://patch.msgid.link/20261029-compat-brk-v1-1-5b2cf86eb453@kernel.org
+Signed-off-by: Paul Walmsley <pjw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-No xtensa cross-compiler is installed, so I couldn't reproduce the
-warning by building. Here is the analysis from the source and history
-checks.
+**Backport `0d0c6a49d806` to the checked-out Linux v7.3.6 tree.** Its
+RISC-V defconfig builds a kernel that skips independent `brk` heap
+randomization during ordinary ELF execution. The patch corrects that
+default with one line. I generated the local RV64 and RV32
+configurations before and after applying it. In both, `COMPAT_BRK` was
+the only symbol that changed. An existing RV64 `.config` with
+`COMPAT_BRK=y` retained that choice under `olddefconfig`.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**Step 1.1.** Record: [net: natsemi: xtsonic] [make … static] Make
-`xtsonic_probe()` static to silence a `-Wmissing-prototypes` warning.
+- **1.1 Record:** Subsystem `riscv: defconfig`. Action `Disable`. The
+  stated intent is to enable heap randomization by default on RISC-V.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Michael
+  Ellerman <mpe@kernel.org>`, `Link:
+  https://patch.msgid.link/20261029-compat-
+  brk-v1-1-5b2cf86eb453@kernel.org`, and `Signed-off-by: Paul Walmsley
+  <pjw@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
+  `Reviewed-by`, `Acked-by`, or `Cc` trailers. [Original
+  submission](https://patch.msgid.link/20261029-compat-
+  brk-v1-1-5b2cf86eb453@kernel.org)
+- **1.3 Record:** The author identifies an inherited compatibility
+  setting intended for old binaries that expect the heap immediately
+  after the executable’s data. The observable symptom is a boot default
+  of `randomize_va_space=1`, which skips the additional heap
+  randomization provided by level `2`. The message cites the 2008 origin
+  and historical Emacs behavior. It gives no affected stable release,
+  RISC-V crash, or incident report.
+- **1.4 Record:** The security purpose is explicit. The RISC-V
+  maintainer subsequently described the compatibility setting as
+  inappropriate for this architecture’s defconfig. [Maintainer’s pull
+  request](https://lore-kernel.gnuweeb.org/linux-
+  riscv/1a74c335-ead7-bf62-b35b-d2afd06599ca@kernel.org/)
 
-**Step 1.2.** Record: tags are SoB Randy Dunlap (author), Reviewed-by
-Björn Töpel, Link to
-patch.msgid.link/20261008183013.3223131-1-rdunlap@infradead.org, and SoB
-Paolo Abeni (netdev maintainer who applied it). There is no Fixes:,
-Reported-by:, Tested-by: or Cc: stable.
+### Phase 2 — Diff
 
-**Step 1.3.** Record: the body quotes one compiler warning, `no previous
-prototype for 'xtsonic_probe' [-Wmissing-prototypes]` at xtsonic.c:200.
-It describes no runtime symptom and names no kernel version.
+- **2.1 Record:** `arch/riscv/configs/defconfig` is the only file
+  changed, with **1 insertion and 0 deletions**. No function is
+  modified. [Local defconfig at the insertion point](/home/sasha/linux-
+  cve/arch/riscv/configs/defconfig:54)
+- **2.2 Record:** Before the patch, omitting the symbol accepts
+  Kconfig’s `default y`. The new line, `# CONFIG_COMPAT_BRK is not set`,
+  explicitly selects `n`. That changes the compiled initial value of
+  `randomize_va_space` from `1` to `2`. [Kconfig
+  definition](/home/sasha/linux-cve/mm/Kconfig:342) · [Sysctl
+  initializer](/home/sasha/linux-cve/mm/memory.c:121)
+- **2.3 Record:** This is a security configuration defect. With process
+  randomization enabled, the ELF loader applies the independent heap
+  offset only when the sampled sysctl value exceeds `1`. Level `1` still
+  provides other address randomization. [ELF loader](/home/sasha/linux-
+  cve/fs/binfmt_elf.c:1332) · [Sysctl semantics](/home/sasha/linux-
+  cve/Documentation/admin-guide/sysctl/kernel.rst:1208)
+- **2.4 Record:** The edit is minimal, but the compatibility choice has
+  a second effect. Disabling the option also allows the loader to move
+  the heap of a static PIE without an interpreter to `ELF_ET_DYN_BASE`,
+  and `brk(2)` then uses `start_brk` as its lower bound. Lowering the
+  sysctl alone would therefore only partially reproduce the old
+  behavior. An explicit `CONFIG_COMPAT_BRK=y` build retains it. [Static
+  PIE handling](/home/sasha/linux-cve/fs/binfmt_elf.c:1314) · [`brk(2)`
+  lower bound](/home/sasha/linux-cve/mm/mmap.c:132)
 
-**Step 1.4.** Record: this is not a hidden runtime fix. It is a build-
-warning fix, which is a listed exception category.
+### Phase 3 — History
 
-## Phase 2: Diff
+- **3.1 Record:** The missing override has no line to blame. `git blame`
+  attributes its neighboring lines to unrelated commits `ba6cfef057e1`
+  and `82b461680651`. `32a932332c8b` introduced the generic default in
+  v2.6.25. The RISC-V defconfig dates to `fbe934d69eb7` in v4.15. The
+  architecture selected the generic top-down layout that supplies its
+  current heap randomizer in `54c95a11cc1b`, first present in v5.4. This
+  distinguishes the age of the config omission from the age of the
+  applicable mechanism.
+- **3.2 Record:** There is no `Fixes` target. I checked both historical
+  references in the body. `32a932332c8b` deliberately preserved old
+  binary compatibility. `c1d171a00294` documents the old Emacs
+  assumption on x86. Both are ancestors of local `HEAD`.
+- **3.3 Record:** Recent file history includes GPIO enablement
+  (`020e209272be`), UltraRISC enablement (`3fb29495b486`), and config
+  reordering (`125c62df09a3`). None supplies a prerequisite. The
+  submission was a standalone patch.
+- **3.4 Record:** The author-filtered `arch/riscv` history returned this
+  change at the candidate revision and no earlier matching commit at
+  local `HEAD`. Local `MAINTAINERS` lists Ellerman as a PowerPC reviewer
+  and Walmsley as a RISC-V maintainer. [PowerPC
+  entry](/home/sasha/linux-cve/MAINTAINERS:15018) · [RISC-V
+  entry](/home/sasha/linux-cve/MAINTAINERS:23495)
+- **3.5 Record:** The Kconfig symbol, sysctl, ELF handling, and RISC-V
+  randomization support are present locally. The candidate parent and
+  local `HEAD` have the identical defconfig blob, `04ae305d5511`. No
+  prerequisite or backport adjustment is needed.
 
-**Step 2.1.** Record: one file, +1/−1. Only the signature of
-`xtsonic_probe()` changes. It is a single-line, single-file change.
+### Phase 4 — Mailing list and external evidence
 
-**Step 2.2.** Record: before, `xtsonic_probe()` had external linkage and
-no prototype in any header. After, it has internal linkage. The
-generated code is unchanged; only the symbol visibility differs.
+- **4.1 Record:** `b4 dig` matched the submission by patch ID. Its
+  revision search found only v1, posted October 29. The two-message
+  thread contains Walmsley’s November 4 acceptance for mainline. It
+  contains no objection, requested revision, or stable nomination.
+  [Submission](https://patch.msgid.link/20261029-compat-
+  brk-v1-1-5b2cf86eb453@kernel.org) · [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/11/04/1009)
+- **4.2 Record:** `b4 dig -w` identified Paul Walmsley, Palmer Dabbelt,
+  Albert Ou, Alexandre Ghiti, `linux-riscv`, and `linux-kernel` among
+  the recipients. Walmsley replied. Receipt alone establishes no review
+  by the others. [Thread](https://lists.openwall.net/linux-
+  kernel/2026/11/04/1009)
+- **4.3 Record:** The `Link` points to the patch. The thread and
+  targeted archive search yielded no separate RISC-V bug report,
+  reproducer, or affected-user count. Distribution evidence supports the
+  compatibility argument: Fedora and openSUSE’s RISC-V configs
+  explicitly disable the option, as does Ubuntu’s packaged RISC-V
+  `.config`. Debian’s common config disables it and its RISC-V fragment
+  has no override. [Fedora config](https://src.fedoraproject.org/rpms/ke
+  rnel/raw/rawhide/f/kernel-riscv64-fedora.config) · [openSUSE
+  config](https://raw.githubusercontent.com/openSUSE/kernel-
+  source/master/config/riscv64/default) · [Ubuntu package
+  inspected](https://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux-
+  riscv/linux-headers-7.3.0-11-generic_7.3.0-11.12.1_riscv64.deb) ·
+  [Debian common config](https://salsa.debian.org/kernel-
+  team/linux/-/raw/debian/latest/debian/config/config) · [Debian RISC-V
+  fragment](https://salsa.debian.org/kernel-
+  team/linux/-/raw/debian/latest/debian/config/riscv64/config)
+- **4.4 Record:** The mbox contains one patch and one reply. The later
+  maintainer pull request identifies the defconfig correction
+  independently and reports RISC-V defconfig build sizes for the
+  combined changes. [Pull request](https://lore-
+  kernel.gnuweeb.org/linux-
+  riscv/1a74c335-ead7-bf62-b35b-d2afd06599ca@kernel.org/)
+- **4.5 Record:** Stable-list searches for the subject and for RISC-V
+  heap randomisation returned no matches. This finding is limited to
+  those queries.
 
-**Step 2.3.** Record: build-warning fix. The function is only referenced
-as `.probe = xtsonic_probe` at xtsonic.c:266 in the same file, so
-`static` is correct.
+### Phase 5 — Code semantics
 
-**Step 2.4.** Record: obviously correct. A tree-wide `grep` finds no
-other reference, so nothing can fail to link. Runtime regression risk is
-effectively zero.
+- **5.1 Record:** No function is added or edited. The relevant consumers
+  are `load_elf_binary()` and the `brk` syscall implementation.
+- **5.2 Record:** `execve()` and `execveat()` enter
+  `do_execveat_common()`. The path continues through `bprm_execve()`,
+  `exec_binprm()`, and `search_binary_handler()` to the ELF handler’s
+  `load_binary` callback. This is normal process execution. [Exec
+  dispatch](/home/sasha/linux-cve/fs/exec.c:1763) · [ELF
+  callback](/home/sasha/linux-cve/fs/binfmt_elf.c:98)
+- **5.3 Record:** `load_elf_binary()` samples `randomize_va_space`,
+  checks the process personality, and calls `arch_randomize_brk()` when
+  the randomization conditions hold. The RISC-V MMU configuration
+  selects the generic implementation, which calls `randomize_page()`.
+  [Loader policy](/home/sasha/linux-cve/fs/binfmt_elf.c:1020) · [RISC-V
+  selection](/home/sasha/linux-cve/arch/riscv/Kconfig:86) · [Heap
+  randomizer](/home/sasha/linux-cve/mm/util.c:390)
+- **5.4 Record:** An unprivileged user reaches this path by executing an
+  ordinary ELF program. The decision is made at exec time. An
+  administrator can already enable independent heap randomization on the
+  existing kernel by setting `kernel.randomize_va_space=2`. [ELF heap
+  setup](/home/sasha/linux-cve/fs/binfmt_elf.c:1330) · [Sysctl
+  registration](/home/sasha/linux-cve/mm/memory.c:128)
+- **5.5 Record:** I verified the explicit `n` setting in the local
+  arm64, x86-64, PowerPC, s390, LoongArch, and SPARC64 configs named by
+  the author, all three RISC-V NOMMU configs, and the generic hardening
+  fragment. The MMU-enabled RISC-V configs are the relevant runtime
+  comparison. [Hardening fragment](/home/sasha/linux-
+  cve/kernel/configs/hardening.config:103)
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**Step 3.1.** Record: `git blame` shows the non-static signature at line
-200 came from 6980cbe4a6dbb3 (Bill Pemberton, 2012, `__devinit` removal,
-v3.8 era). Before that the function dates to 74f2a5f0ef643b (2008). So
-it has been non-static for about 14 years.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile independently identifies 7.3.6. Both
+  freshly generated local RISC-V configs had `CONFIG_COMPAT_BRK=y`
+  before the patch. [Version](/home/sasha/linux-cve/Makefile:2)
+- **6.2 Record:** `git apply --check --verbose` passed against the
+  checkout. I then applied the patch to an isolated copy of the local
+  sources and regenerated both configs. `scripts/diffconfig` reported
+  exactly `COMPAT_BRK y -> n` for each. The RV32 target inherits the
+  edited defconfig. [RV32 build rule](/home/sasha/linux-
+  cve/arch/riscv/Makefile:195)
+- **6.3 Record:** Path-limited history searches found no equivalent
+  override. The generated pre-patch configs independently establish that
+  the weaker default remains effective in this tree.
 
-**Step 3.2.** Record: there is no Fixes: tag. The warning only shows up
-in default builds since 0fcb70851fbfe ("Makefile.extrawarn: turn on
-missing-prototypes globally", v6.8 merge window), which is in this tree.
-`scripts/Makefile.warn:22` has `KBUILD_CFLAGS += -Wmissing-prototypes`.
+### Phase 7 — Subsystem
 
-**Step 3.3.** Record: recent changes to the file are platform remove-
-callback conversions and older sonic fixes. Nothing related is pending.
-The patch is standalone.
+- **7.1 Record:** **PERIPHERAL** by the requested scope classification.
+  The edit is architecture-specific, although its effect reaches
+  ordinary ELF processes on kernels built from that configuration.
+- **7.2 Record:** The last 20 local `arch/riscv` changes show active
+  maintenance across BPF, device trees, KVM, MM, and architecture fixes.
+  The history in phase 3 establishes that this particular config default
+  is longstanding.
 
-**Step 3.4.** Record: Randy Dunlap regularly fixes build and Kconfig
-problems across drivers/net/ethernet; b0f38e15979fa ("natsemi: xtensa:
-fix section mismatch warnings") is also his. He is not the driver
-maintainer, but the patch went in through the netdev maintainers.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** Record: there are no dependencies. Upstream it is
-26a8396802ea0 (in next-20261014). `git merge-base --is-ancestor` shows
-it is NOT in this tree.
+- **8.1 Record:** The beneficiaries are users of MMU-enabled RISC-V
+  kernels freshly configured from the affected defconfig or its RV32
+  derivative. Regenerating an existing RV64 configuration with
+  `olddefconfig` preserved its explicit `y`.
+- **8.2 Record:** The trigger is an ordinary ELF exec with address
+  randomization permitted and the boot default in effect. It requires
+  neither elevated privilege nor unusual timing. A sysctl override or
+  the `ADDR_NO_RANDOMIZE` personality can change the outcome.
+- **8.3 Record:** **MEDIUM severity** for a verified gap in exploit
+  mitigation. The local loader skips the independent heap offset on each
+  qualifying exec at level `1`. The evidence does not establish a
+  particular exploited vulnerability, crash, or data loss.
+- **8.4 Record:** **Meaningful benefit and low regression risk.** The
+  patch enables an existing protection for fresh default builds. The
+  specific compatibility risk is software that assumes the old heap
+  layout. Distribution configurations provide evidence that the stronger
+  setting is usable on RISC-V. The source checks and `olddefconfig` test
+  establish how to retain the old behavior where required.
 
-## Phase 4: Mailing list
+### Phase 9 — Synthesis
 
-**Step 4.1.** Record: `b4 dig -a` finds a single revision, v1 "[PATCH
-net-next] …", dated 2026-10-08. It was sent to net-next, not net, so the
-author did not treat it as urgent.
+- **9.1 Record:** In favor are the demonstrated missing mitigation, the
+  maintainer’s identification of the default as erroneous, existing
+  RISC-V distribution practice, and a clean one-symbol change. Weighing
+  against it are the observable layout change and the narrower benefit
+  for systems that already set level `2` or carry their own config.
+  Compatibility with every private RISC-V binary and the number of
+  exposed deployments remain unverified.
+- **9.2 Record:** Assessment against the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:9):
 
-**Step 4.2.** Record: the thread has three messages: the patch, Björn
-Töpel's Reviewed-by (no other comments), and the patchwork-bot "applied"
-notice. There were no NAKs and no stable request.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Both local config-generation
+  tests produced exactly the intended change. Runtime behavior was
+  traced in source. |
+  | Real issue affecting users | PASS | The stock defconfig selects a
+  level that skips independent heap randomization on normal exec. |
+  | Important issue | PASS | The omission weakens an existing userspace
+  security mitigation across qualifying processes. |
+  | Small and contained | PASS | One line in one architecture defconfig.
+  |
+  | No new feature or API | PASS | The loader mechanism, Kconfig option,
+  and sysctl already exist locally. |
+  | Applies to this tree | PASS | Identical preimage, clean apply check,
+  and successful configuration generation. |
 
-**Step 4.3.** Record: there is no bug report; the warning comes from the
-author's own build.
+- **9.3 Record:** No device-ID, quirk, device-tree, build-failure, or
+  documentation exception applies. The justification is the security
+  configuration defect itself.
+- **9.4 Record:** The verified loss of independent heap randomization in
+  fresh default builds outweighs the limited compatibility risk on this
+  tree.
 
-**Step 4.4.** Record: this is a standalone single patch, not part of a
-series.
+### Verification
 
-**Step 4.5.** Record: `lei q` for xtsonic on the stable list returned 0
-hits.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** Record: one function, `xtsonic_probe()`.
-
-**Step 5.2.** Record: its only caller is the platform driver core,
-through `.probe` in `xtsonic_driver`.
-
-**Step 5.3.** Record: the callees (`platform_get_resource`,
-`alloc_etherdev`, `sonic_probe1`, …) do not change.
-
-**Step 5.4.** Record: no runtime behaviour changes, so reachability does
-not apply. The effect is compile-time only.
-
-**Step 5.5.** Record: the sibling drivers already declare their probes
-static (`jazz_sonic_probe` at jazzsonic.c:178,
-`mac_sonic_platform_probe` at macsonic.c:493). xtsonic is the odd one
-out.
-
-## Phase 6: Local tree
-
-**Step 6.1.** Record: the tree is v7.3.6. The non-static `xtsonic_probe`
-is at line 200, and `-Wmissing-prototypes` is on by default here, so the
-warning is present.
-
-**Step 6.2.** Record: `git apply --check` succeeds; the patch applies
-cleanly.
-
-**Step 6.3.** Record: no equivalent fix is in the tree.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: a network driver for the Tensilica XT2000 board
-onboard SONIC. PERIPHERAL.
-
-**Step 7.2.** Record: the driver sees very little activity, only tree-
-wide API conversions.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: only builds with `XTENSA_PLATFORM_XT2000=y` (a
-non-default choice; the default is ISS) and `XTENSA_XT2000_SONIC`
-enabled are affected. That is platform- and config-specific.
-
-**Step 8.2.** Record: the trigger is compiling the driver. The warning
-appears on every such build. It becomes a build failure when
-`CONFIG_WERROR=y`, which defaults on with `COMPILE_TEST`, for example in
-xtensa randconfig builds.
-
-**Step 8.3.** Record: the failure mode is a compiler warning, or a build
-error under WERROR. There is no runtime impact. Severity is LOW to
-MEDIUM.
-
-**Step 8.4.** Record: the benefit is small (a cleaner, `-Werror`-safe
-build for one niche configuration). The risk is essentially zero (one
-token, `static`, on a file-local function). Benefit clearly outweighs
-risk.
-
-## Phase 9: Synthesis
-
-**Step 9.1.**
-- **For:**
-  - It fixes a warning that is on by default in this tree and turns into
-    a build error under `CONFIG_WERROR`.
-  - It is a one-line, obviously correct change, reviewed and applied by
-    the netdev maintainers.
-  - It applies cleanly.
-  - It matches the style of the sibling drivers.
-- **Against:**
-  - It is a niche config on one xtensa board.
-  - The warning is not a runtime bug.
-  - The author sent it to net-next.
-- **Unresolved:** I did not reproduce the warning or the WERROR failure
-  because there is no xtensa toolchain on this host.
-
-**Step 9.2.**
-1. Obviously correct: PASS. The only reference is in the same file.
-2. Real bug: PASS (narrowly). It is a build warning in this tree's
-   default warning set and a build error under WERROR.
-3. Important: FAIL on its own (it is not a crash or corruption), but it
-   falls under the build-fix exception.
-4. Small: PASS, +1/−1.
-5. No new features: PASS.
-6. Applies: PASS (clean apply).
-
-**Step 9.3.** Record: build fix (compiler warning, and a `-Werror` build
-break) exception.
-
-**Step 9.4.** This is a zero-risk build fix for a warning that
-`-Wmissing-prototypes` triggers by default in 7.3.y. Its only cost is
-one more patch in the queue, and stable routinely takes this class of
-fix once the warning is default-on in the tree.
-
-## Verification
-- [Phase 1] Parsed the tags: Reviewed-by Björn Töpel; SoB Paolo Abeni;
-  no Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] The diff changes only line 200. `grep -rn xtsonic_probe`
-  finds only the definition (line 200) and the `.probe` initializer
-  (line 266).
-- [Phase 3] `git blame`: line 200 is from 6980cbe4a6dbb3 (2012); the
-  function is from 74f2a5f0ef643b (2008).
-- [Phase 3] `git describe --contains 0fcb70851fbfe` shows missing-
-  prototypes went global for v6.8; `scripts/Makefile.warn:22` in this
-  tree enables it.
-- [Phase 3] Upstream commit 26a8396802ea0 (next-20261014~109^2~5) is not
-  an ancestor of HEAD.
-- [Phase 4] `b4 dig -a`: one revision, `[PATCH net-next]`. The thread
-  mbox has three messages, none mentioning stable.
-- [Phase 4] `lei q` on the stable list for xtsonic: 0 results.
-- [Phase 5] Sibling probes in jazzsonic.c and macsonic.c are already
-  static.
-- [Phase 6] `git describe HEAD` gives v7.3.6; `git apply --check` of the
-  upstream patch succeeds.
-- [Phase 7/8] Kconfig: `XTENSA_XT2000_SONIC` depends on
-  `XTENSA_PLATFORM_XT2000`, a non-default choice (the default is
-  `XTENSA_PLATFORM_ISS`). `init/Kconfig`: `WERROR` defaults to
-  `COMPILE_TEST`.
-- UNVERIFIED: I did not build to reproduce the warning or the WERROR
-  failure (no xtensa cross toolchain under ~/crosstool).
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the upstream object with a path-limited subject search.
+Read its full message and trailers with `git show`. Both matched the
+supplied candidate. |
+| 2 | Checked the numstat and full hunk. Read `mm/Kconfig`,
+`mm/memory.c`, `fs/binfmt_elf.c`, `mm/mmap.c`, and the sysctl
+documentation to verify both the advertised default and the additional
+compatibility effects. |
+| 3 | Blamed the insertion neighbors and Kconfig definition. Inspected
+the original defconfig, both cited 2008 commits, and the RISC-V top-
+down-layout commit. Used release ancestry checks, file history, symbol-
+history searches, author-filtered logs, and `MAINTAINERS` to establish
+provenance and prerequisites. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read both mbox messages and
+the maintainer pull request. Direct lore HTML requests failed, but
+lore’s mbox interface returned the thread and completed the targeted
+searches. Checked distribution sources and extracted Ubuntu’s packaged
+`.config` after direct source lookups were inconclusive. |
+| 5 | Semcode was unavailable. Used `git grep` and source inspection to
+trace exec dispatch, the ELF callback, randomization helpers, `brk(2)`,
+and sibling config settings. |
+| 6 | Compared `git describe`, Makefile version, ancestry, and defconfig
+blob IDs. Ran `git apply --check`, isolated before-and-after config
+builds, `scripts/diffconfig`, and an RV64 `olddefconfig` test. An
+initial time-limited RV32 run expired. Both RV32 builds completed on
+retry. The checkout’s defconfig remained unchanged. |
+| 7 | Inspected the local RISC-V maintainer entry and the last 20 path-
+limited subsystem commits. |
+| 8 | Cross-checked the generated MMU and ELF settings with the loader’s
+sysctl and personality gates, the `brk` lower bound, distribution
+settings, and the saved-config result. |
+| 9 | Read the checked-out stable rules and applied them to those
+results. **Unverified:** I did not boot a patched RISC-V kernel, measure
+runtime heap placement, establish a specific security incident, or test
+private legacy binaries. The decision rests on the config tests and the
+local code paths. |
 
 **YES**
 
- drivers/net/ethernet/natsemi/xtsonic.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/riscv/configs/defconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/ethernet/natsemi/xtsonic.c b/drivers/net/ethernet/natsemi/xtsonic.c
-index c01a4cb5dc0f6..ca229c688a711 100644
---- a/drivers/net/ethernet/natsemi/xtsonic.c
-+++ b/drivers/net/ethernet/natsemi/xtsonic.c
-@@ -197,7 +197,7 @@ static int sonic_probe1(struct net_device *dev)
-  * Actually probing is superfluous but we're paranoid.
-  */
- 
--int xtsonic_probe(struct platform_device *pdev)
-+static int xtsonic_probe(struct platform_device *pdev)
- {
- 	struct net_device *dev;
- 	struct sonic_local *lp;
+diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
+index 04ae305d5511b..933cbf2735eca 100644
+--- a/arch/riscv/configs/defconfig
++++ b/arch/riscv/configs/defconfig
+@@ -52,6 +52,7 @@ CONFIG_JUMP_LABEL=y
+ CONFIG_MODULES=y
+ CONFIG_MODULE_UNLOAD=y
+ CONFIG_BLK_DEV_THROTTLING=y
++# CONFIG_COMPAT_BRK is not set
+ CONFIG_SPARSEMEM_MANUAL=y
+ CONFIG_NET=y
+ CONFIG_PACKET=y
 -- 
 2.53.0
 
