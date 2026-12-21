@@ -1,69 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875108;
-	b=nzhXhvNae4UcVL61IiAgQZzo6Vc5957f4hQknWbzRfVMGtYsi92vhU23gGRSeuPW5DcV
-	 3HWD/Zk06g3rzffTYYU+1N+aZMxJvkpl5sbDbd8GFndlH3JQCubE10NxaPIRuGwXRaf3f
-	 vHoPxvcyCWh6JqWEv46jRH16C/x+7P+O5v7ZKBpXH5Z9TlbkJ8u2XKLT6pDKxEDfmlIAo
-	 eQ02wDE98ykahiYEDIRA48WGOGeSlIBzYRTyO5fvKpDOzbxWIasZoAOIZIldJCnjJ+6Jb
-	 Tjp+dfgkTdVSRDf8z+SWHRZT/+ZskgbgsD+KuI8zdIIcS7Rl/P5AX2Ocy2Q9FfHshLg==
+	t=1797875111;
+	b=tmLVcYoD9MJ2zZ0PoklE90BM8CihgUilAUz69GZpVnYtXkjDDz3E4TRnpMqkr65JbFaN
+	 zVfiidrccYkEW1tCX43T1e8yVsc4PIz4+xpJtU2g7jPky3qQzbCtIdWPHQ3bguLcWX9bu
+	 KYaUDyhHCwV5R210WVwiHLQyOXkilSfJooaHUYRuJJoBQaitWQ54XgKXwTy8JcGOdGZke
+	 0/ruwFTxeRnaF7Qf3l4A6bU4IUcYp30bR4aSaBGsdzy5QXlAJy4III/mJz3frJbvCro9V
+	 biETyKsUr1ln16LUiO2a35LzHQ+eojsUTKb+9mWtO+opRSrMKSizXa3sPCBoCOVxmhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=54Sw/3mLap2YEz3c7CpowLQdjfGCjR+kHMvDPT9eWEw=;
-	b=NaZPIHy1Hpm0qeazQZz01mac26w5DFhARAPO8HHC/ce8jnkq2OWdBRWfB4kPuU3UwkBB
-	 7jXDyCHKpZwRuKzdJM38uWBIxJo2OMFWVp+edhNuT+mjgtGT0upwWTdP8iMpCvWonRe+J
-	 CUvRaybVRzhxFzBfl1zKdFAXiczgw/0tOPIVMGUF6nOwnU+cQMwlaPay3EXn3EgkOyjKe
-	 NgJcEJxa4rNvgmhNKoF8VDUj0ExI0peoUoypRlUSTd+GcQFjJ2goOe0EwRxUg4FaommfB
-	 s4HyTErqu4MVKRGnAIna0XFGfpOGEXqcw6IW/nTOS2u/ULMTMuPjoiMvMvG6Kjyvtug==
+	bh=0GMm3n36U/Dfc+XK7KOTjVE5WEVwx0+cdKQa0M4nvmE=;
+	b=WT69Fo213iLoLaZdaklvmldCw9PgHoM66/BGqY270ox5NNKZC8PVFM8ZacYeu99mwk/F
+	 BftiKFWun0C5w20eiiNIxTeJFVBcJbuaSJ0dVXWWnZ+UjZtACbstnPf8y6XuYjPH4BIw8
+	 gqXEuYxbo7gJyQOc4iTENgJX5b4X0vEQKveN7oVTFjepdHbUNfLjtRSZpCA/SHo44ES+4
+	 1ctQzKLtAW0IjH0515KoFODwE/JcGkKQLbHkptax9/l3dTzNstuADB18s9SCLzmgy77lN
+	 Q/y5b1o1vfU/kE2Ir9Wm8e1tKF2BqmK+LJLTZfd0ETZsQRCYQQMC6DatLSMD4pbITBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRDhYq6L;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iV2Hzq/t";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A393760CC0AB;
-	Mon, 21 Dec 2026 17:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CBC617E564;
+	Mon, 21 Dec 2026 17:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRDhYq6L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4276F1F008B5;
-	Mon, 21 Dec 2026 17:45:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iV2Hzq/t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C8F61F000D9;
+	Mon, 21 Dec 2026 17:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875108;
-	bh=54Sw/3mLap2YEz3c7CpowLQdjfGCjR+kHMvDPT9eWEw=;
+	s=k20260515; t=1797875111;
+	bh=0GMm3n36U/Dfc+XK7KOTjVE5WEVwx0+cdKQa0M4nvmE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LRDhYq6LbOKRBmU39+6CK4wQ3dhqTG0Lo7aLFA1dDjtkO22bx0eGD7P0y2BfXUyns
-	 4l8LVFfxsCCicvyblRsmADBpNEilj7y7lFfw2jeBQ2WSNVeWC/TQEGcuBnjH7M06qN
-	 l31vv/DpTAwiiL7KggkErLa5CCv3hJVmducUkAIZ7R/jn9Y+YUDiZ44JnwUy/ViHnY
-	 Jrl8uAtn5tggJLFc/OdG8pggudkGcYJ/WcJzj1il76PTzbuj6dwGbIr0oc3xlEtysy
-	 y3O41yn4SFgOzhKp05ibDeM1N+r/t/Y06moIvCZ0GbBSy+9zi3fjg4LC1SiBn21e27
-	 PIABg+tB5qw5g==
+	b=iV2Hzq/tNawJn1ZiG7oNupc1LGnZt/Ct68J2exledeeKClZCW97ztIbYQa0MyxYIO
+	 yiLD4G+GtEM3u30gxh8PEqjn5bEeUnGIZFKiIofCu7JLaOCYvoi4fBYZYiVsSwZshA
+	 /Iic5buwVAmxBt4qAo7HH/NKHceQM+cVj5qGdxS3d5NtHM5pXSL4hzLMPC1uYPZcEU
+	 shh2EJSfRB1GOL361UW69t3I7KGb+/1ulKA0BaHPzdbrq0Kv4LIwSZt88PWaMdfuMl
+	 E0zt3Rzi5SHeZSXHUT44G3w7evp8QmcLO65VFbc+Dx5xtVRdGLX9Xp8zIVIwW7wvgf
+	 l+XjVSzGHyJxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Petr Vorel <pvorel@suse.cz>,
 	Sasha Levin <sashal@kernel.org>,
-	pierre-louis.bossart@linux.intel.com,
-	lgirdwood@gmail.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	daniel.baluta@nxp.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	matthias.bgg@gmail.com,
-	sound-open-firmware@alsa-project.org,
-	alsa-devel@alsa-project.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	sj1557.seo@samsung.com,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: SOF: mediatek: mt8195: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 12:06:00 -0500
-Message-ID: <20261221171316.1184659-1045-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] exfat: map allocated extents for swap activation
+Date: Mon, 21 Dec 2026 12:06:02 -0500
+Message-ID: <20261221171316.1184659-1047-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -82,290 +70,285 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-[ Upstream commit 3531143e9cecf9728bf93a94eef0622ad2fbce53 ]
+[ Upstream commit 4483ab85d1e0d934dfc827a828c8b265e82cdb4f ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+exFAT reports allocated ranges beyond valid_size as IOMAP_HOLE when
+IOMAP_REPORT is set. iomap_swapfile_activate() also uses IOMAP_REPORT
+while collecting physical extents for a swap file, so it treats the
+preallocated tail as unallocated and rejects the file with -EINVAL.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-12-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Use swap-specific iomap operations that suppress IOMAP_REPORT before
+mapping the file. This reports physically allocated ranges as
+IOMAP_UNWRITTEN during swap activation without changing the
+byte-accurate SEEK_HOLE and SEEK_DATA behavior of the regular iomap
+operations.
+
+Tested-by: Petr Vorel <pvorel@suse.cz>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `3531143e9cec` to the checked-out **Linux v7.3.6** tree. On
-MT8195 Cherry boards, the driver leaves the DSP’s coherent DMA pool
-attached after unbind. A later probe of the same device can fail with
-`-EBUSY`, leaving the SOF audio DSP unavailable. The one-line fix
-applies cleanly, its prerequisite is present, and the patched driver
-cross-compiles for ARM64. [MT8195 driver](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) · [DMA assignment
-check](/home/sasha/linux-cve/kernel/dma/coherent.c:87)
+## Analysis: exfat: map allocated extents for swap activation (upstream
+4483ab85d1e0d)
 
-## Verification
+### Phase 1: Commit message
 
-### Phase 1 — Commit message
+- **1.1 Subject.** Subsystem `exfat:`. The verb is "map", which
+  describes a fix. The commit makes swap activation see the physically
+  allocated extents.
+  Record: [exfat] [map] Stop rejecting preallocated swapfiles in
+  `swapon`.
+- **1.2 Tags.**
+  - `Tested-by: Petr Vorel <pvorel@suse.cz>`, an LTP maintainer.
+  - `Signed-off-by: Namjae Jeon`, the exFAT maintainer (confirmed in
+    MAINTAINERS).
+  - The committed version has no Fixes:, Reported-by:, Link: or Cc:
+    stable. The version posted on the LTP list did carry `Fixes:
+    03a43677ca91 ("exfat: add swap_activate support")`; it was dropped
+    when the patch was applied.
+- **1.3 Body.** On exFAT, allocated space beyond valid_size (VDL) is
+  reported as `IOMAP_HOLE` when `IOMAP_REPORT` is set.
+  `iomap_swapfile_activate()` iterates with `IOMAP_REPORT`, so it sees
+  the preallocated tail as a hole and fails with -EINVAL ("has
+  unallocated extents"). The visible symptom is that `swapon` fails on
+  any exFAT swapfile created with `fallocate`.
+- **1.4 Hidden fix?** No. This is a plain functional bug fix, and the
+  LTP thread shows it is a regression.
 
-- **1.1 Record:** `git show` identified the subsystem as `ASoC: SOF:
-  mediatek: mt8195`, the action verb as “Use,” and the intent as
-  releasing the device’s reserved-memory assignment on removal.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-  <liviu.dudau@arm.com>`, the `Link:` below, and `Signed-off-by: Mark
-  Brown <broonie@kernel.org>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailers. [Commit’s Link trail
-  er](https://patch.msgid.link/20260902194712.2003414-12-
-  mukesh.ojha@oss.qualcomm.com)
-- **1.3 Record:** The author identifies a missing release on removal.
-  The message gives no affected version, observed failure, or
-  reproducer. The `-EBUSY` consequence comes from tracing the local
-  code.
-- **1.4 Record:** The neutral subject describes a real lifetime fix. The
-  old call creates a device assignment, and the MT8195 remove callback
-  never releases it. [Remove callback](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:288)
+### Phase 2: Diff
 
-### Phase 2 — Diff and mechanism
+- **2.1 Scope.** One file, `fs/exfat/iomap.c`, +27/−1. It adds
+  `exfat_swap_iomap_begin()`, `exfat_swap_iomap_next` and
+  `exfat_swap_iomap_ops`, all under `CONFIG_SWAP`, and changes
+  `exfat_iomap_swap_activate()` to use them. This is a surgical change.
+- **2.2 Behaviour.**
+  - Before: swap activation went through `exfat_iomap_ops` with
+    `IOMAP_REPORT`. Ranges at or beyond valid_size came back as
+    `IOMAP_HOLE`, so activation was rejected.
+  - After: swap activation clears `IOMAP_REPORT`.
+    `__exfat_iomap_begin()` then returns `IOMAP_UNWRITTEN` for those
+    ranges, and the straddling extent is rounded up to the block
+    boundary. `iomap_swapfile_iter()` accepts both `IOMAP_MAPPED` and
+    `IOMAP_UNWRITTEN` (verified at `fs/iomap/swapfile.c:97-106`).
+  - Regular `exfat_iomap_ops`, used by SEEK_HOLE/SEEK_DATA and reads, is
+    unchanged.
+- **2.3 Category.** Logic/correctness. The iomap mapping type was wrong
+  for the swap consumer.
+- **2.4 Quality.** The change is obviously correct. It reuses the
+  existing non-REPORT branch of `__exfat_iomap_begin()`, the same path
+  the normal read code already takes. Leaving the swap tail unwritten
+  matches what ext4 and XFS do: swap only reads pages it has written
+  itself. The `#ifdef CONFIG_SWAP` exists because 0-day reported an
+  unused-variable warning; `iomap_swapfile_activate` is a macro that
+  returns -EIO when !SWAP (`include/linux/iomap.h:767`). Regression risk
+  is very low because only `swapon` on exFAT is affected.
 
-- **2.1 Record:** `git show --numstat` found one file,
-  `sound/soc/sof/mediatek/mt8195/mt8195.c`, with one insertion and one
-  deletion. The only changed function is `platform_parse_resource()`.
-- **2.2 Record:** The single hunk replaces
-  `of_reserved_mem_device_init(dev)` with
-  `devm_of_reserved_mem_device_init(dev)` during probe. Both initialize
-  `memory-region` index 0. The managed helper also registers a release
-  callback after successful initialization. The subsequent index-1 DRAM
-  lookup is a separate operation. [Driver hunk](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) · [Managed
-  helper](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:804)
-- **2.3 Record:** This is a resource leak. Successful OF initialization
-  adds an `rmem_assigned_device` record to a global list. Release
-  removes the record, invokes the provider’s release callback, and frees
-  the record. For the coherent pool used on Cherry, that callback clears
-  `dev->dma_mem`. The physical carveout stays reserved. [OF assignment
-  and release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:704) ·
-  [Coherent-pool release](/home/sasha/linux-
-  cve/kernel/dma/coherent.c:358)
-- **2.4 Record:** The fix leaves setup and error propagation intact for
-  the affected configuration. It adds one small devres allocation, which
-  can return `-ENOMEM` before the device acquires the pool. Later
-  managed resources unwind first. One minor difference outside that
-  configuration is that the disabled-OF stub returns `-EOPNOTSUPP` where
-  the old stub returned `-ENOSYS`. [OF header](/home/sasha/linux-
-  cve/include/linux/of_reserved_mem.h:58) · [Devres release
-  order](/home/sasha/linux-cve/drivers/base/devres.c:540)
+### Phase 3: Git history
 
-### Phase 3 — Git history
+- **3.1 Blame.** The line `iomap_swapfile_activate(...,
+  &exfat_iomap_ops)` comes from 03a43677ca91e, "exfat: add swap_activate
+  support", which landed in v7.2-rc1. The IOMAP_REPORT→HOLE logic comes
+  from b4b7fe2c7cbf5 (SEEK_HOLE/SEEK_DATA, v7.2-rc1). The iomap
+  conversion itself is 82a81a7352bcf (v7.2-rc1). All three are in this
+  tree.
+- **3.2 Fixes: target.** The posted Fixes: target, 03a43677ca91e, is in
+  this tree.
+- **3.3 Related history.** exFAT got many valid_size-related fixes in
+  7.4-rc1, several of which are already backported here (v7.3..HEAD).
+  The candidate is standalone and has no prerequisites.
+- **3.4 Author.** Namjae Jeon is the exFAT maintainer.
+- **3.5 Dependencies.** It needs `DEFINE_IOMAP_ITER_NEXT` and
+  `.iomap_next` in `struct iomap_ops`. Both exist in this tree;
+  `exfat_iomap_ops` already uses them. The later mainline API change
+  9e8fc16dc6b47 ("pass iomap_iter_next_fn directly") comes after the
+  candidate, so it is not needed.
 
-- **3.1 Record:** Line-range `git blame` traced the unmanaged call to
-  `32d7e03d26fd`, “ASoC: SOF: mediatek: Add mt8195 hardware support.”
-  `git merge-base --is-ancestor` confirmed it is in `HEAD` and first
-  appeared in the v5.17 release cycle: absent from v5.16 and present by
-  v5.17-rc1.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of the
-  introducing commit independently confirmed that its remove path
-  omitted the release.
-- **3.3 Record:** Path-limited history showed that `fc6c62cf1cbf` fixed
-  device-tree node references and `bc163baef5700` changed region-to-
-  resource lookup. Neither releases the DMA assignment. The adjacent
-  upstream MT8186 conversion, `6b006d357f03`, changes a different driver
-  file.
-- **3.4 Record:** Path-limited author history found Mukesh Ojha’s paired
-  MT8186 and MT8195 SOF conversions upstream. Local `MAINTAINERS` lists
-  Mark Brown as an ASoC maintainer and identifies separate SOF
-  maintainers. [ASoC maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25662) · [SOF maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25691)
-- **3.5 Record:** Blame and ancestry checks identified the prerequisite
-  as `b71ace1a003e`, “of: reserved_mem: Introduce devres-managed
-  initialization function.” It is an ancestor of this checkout. The
-  local implementation exports the symbol GPL, and the driver declares a
-  GPL-compatible license. [Helper export](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:837) · [Driver
-  license](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:523)
+### Phase 4: Mailing list
 
-### Phase 4 — Mailing-list investigation
+- b4 dig could not match anything because lore returned errors. A lei
+  search on the body found the thread.
+- **LTP thread, "[LTP] [PATCH v1 1/1] swap: Add exfat to filesystems
+  requiring tst_fill_file" (2026-08-25/26):**
+  - Petr Vorel: "before v7.2 swap worked on exfat, now even with
+    82a81a7352bc ... and your fix 03a43677ca91 ... is not working."
+  - Cyril Hrubis: pre-filling the fallocated file shouldn't be needed
+    now that swap_activate was added.
+  - Namjae posted the fix inline with the Fixes: tag. Petr replied
+    "LGTM. Tested-by".
+- **0-day (2026-08-28).** The first version warned "exfat_swap_iomap_ops
+  defined but not used" when !SWAP. Namjae said he would fix it, and the
+  committed version has the `#ifdef`. This is the final version.
+- No NAKs or objections. No explicit stable request was found.
 
-- **4.1 Record:** After an initial HTTP 503, `b4 dig` matched the patch
-  by patch ID. `b4 dig -a` found v1, patch 39/42, and v2, patch 11/12.
-  V2 is the latest match and the committed diff. The v2 cover letter
-  records a rebase. I found no MT8195-specific objection in the
-  retrieved thread. [Original
-  series](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-July/109249.html) · [V2 submission](https://lore.kernel.
-  org/all/20260902194712.2003414-12-mukesh.ojha@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included Mark Brown,
-  Liam Girdwood, Peter Ujfalusi, and the sound, SOF, and MediaTek lists.
-  Mark Brown’s upstream reply identifies this exact commit. Liviu
-  Dudau’s retrieved review email explicitly scoped his review to the
-  hdlcd, komeda, and malidp DRM drivers. I therefore give the commit’s
-  `Reviewed-by` trailer no independent weight as MT8195 validation.
-  [Maintainer reply](https://lists.openwall.net/linux-
-  kernel/2026/09/18/3129) · [Dudau’s
-  review](https://lists.openwall.net/linux-kernel/2026/07/07/1425)
-- **4.3 Record:** The linked message is the patch submission. Neither it
-  nor the retrieved v2 discussion supplied an MT8195 hardware test,
-  field report, or affected-user count.
-- **4.4 Record:** `b4 dig -m` retrieved the series discussion. The other
-  v2 patches convert separate drivers. Brown requested an error-message
-  update on the MT8186 sibling. The MT8195 patch likewise retains the
-  old helper name in its diagnostic, with no effect on the returned
-  error. [Series discussion](https://lore-kernel.gnuweeb.org/linux-
-  sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/)
-- **4.5 Record:** Direct stable-archive searches failed, including an
-  HTTP 403 on retry. The retrieved discussion showed no stable-specific
-  nomination or objection. The wider stable-list history remains
-  **unverified** and carries no weight in the decision.
+### Phase 5: Code semantics
 
-### Phase 5 — Code semantics and reachability
+- **Function involved.** `exfat_iomap_swap_activate()`, the
+  `.swap_activate` hook in `exfat_aops` (`fs/exfat/inode.c:313`).
+- **Call path.** `swapon(2)` → `setup_swap_extents` →
+  `a_ops->swap_activate`. Only privileged users (CAP_SYS_ADMIN) can call
+  `swapon`.
+- **How the bad state arises.** `exfat_fallocate()` calls
+  `exfat_cont_expand()`, which allocates clusters but never advances
+  valid_size (verified). `mkswap` then writes only the header. As a
+  result, almost the whole swapfile sits beyond VDL.
+- I found no other iomap_swapfile users with this pattern; this is
+  specific to exFAT's VDL design.
 
-- **5.1 Record:** Inspection of the diff identified one modified
-  function, `platform_parse_resource()`.
-- **5.2 Record:** A scoped caller search found one direct MT8195 caller,
-  `mt8195_dsp_probe()`, installed as the DSP `.probe` operation. This
-  runs during driver initialization. [Direct caller](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:193) · [Operations
-  table](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:406)
-- **5.3 Record:** The parser attaches the index-0 pool, reads and
-  validates index-1 DRAM, then looks up register resources. Several
-  checks can fail after attachment. Later, the DSP probe can return
-  `-EPROBE_DEFER` if the IPC child has no driver data.
-  [Parser](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:44) · [Deferred-probe
-  path](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:261)
-- **5.4 Record:** The verified chain is `sof_of_probe()` →
-  `snd_sof_device_probe()` → `sof_probe_continue()` →
-  `sof_init_environment()` → `snd_sof_probe()` → `mt8195_dsp_probe()` →
-  `platform_parse_resource()`. Driver-core unbind and failed synchronous
-  probe both run devres cleanup. With SOF workqueue probing enabled, a
-  worker error is logged and cleanup occurs at eventual unbind. [SOF
-  probe dispatch](/home/sasha/linux-cve/sound/soc/sof/core.c:710) ·
-  [Driver-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-- **5.5 Record:** The local MT8186 sibling uses the same unmanaged call.
-  Its separate upstream conversion confirms the parallel pattern and
-  introduces no dependency for MT8195. [MT8186 call
-  site](/home/sasha/linux-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:52)
+### Phase 6: This tree
 
-### Phase 6 — Applicability to this checkout
+- **6.1** The tree is v7.3.6. The buggy code is present, and the
+  regression dates from v7.2.
+- **6.2** `git apply --check` applies cleanly, with offsets of 32 and 29
+  lines. I applied it in a scratch worktree and built `fs/exfat/iomap.o`
+  with W=1:
+  - CONFIG_SWAP=y: clean.
+  - CONFIG_SWAP=n: clean, no warnings, and `inode.o` also built.
+- **6.3** No equivalent fix is in this tree, and there are no follow-up
+  fixes for 4483ab85d1e0d upstream.
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile independently reports 7.3.6. The affected
-  line is present in `HEAD`. [Kernel version](/home/sasha/linux-
-  cve/Makefile:2)
-- **6.2 Record:** The local driver blob is identical to the candidate’s
-  upstream preimage, `4d6e9300a9c03`. `git apply --check --verbose`
-  passed. In an isolated ARM64 `defconfig` build, the patched MT8195
-  driver, OF reserved-memory implementation, and coherent-DMA objects
-  compiled. `nm` confirmed the driver references the symbol defined by
-  the OF object. The build had `CONFIG_SND_SOC_SOF_MT8195=m` and
-  `CONFIG_OF_RESERVED_MEM=y`.
-- **6.3 Record:** Scoped history searches and inspection of the local
-  driver, SOF teardown, and platform-bus cleanup found no equivalent
-  release. The checked-out driver was left untouched. [MT8195
-  teardown](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:288) · [Platform DMA
-  cleanup](/home/sasha/linux-cve/drivers/base/platform.c:1564)
+### Phase 7: Subsystem
 
-### Phase 7 — Subsystem context
+The change is in fs/exfat, an IMPORTANT filesystem used on removable
+media, SD cards and Android/embedded systems. The subsystem is very
+active, with the iomap rewrite in 7.2 and many follow-up fixes.
 
-- **7.1 Record:** **PERIPHERAL**, specific to the MediaTek MT8195 SOF
-  audio DSP. The driver matches `mediatek,mt8195-dsp` and is controlled
-  by `CONFIG_SND_SOC_SOF_MT8195`. [Device match](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:504) ·
-  [Kconfig](/home/sasha/linux-cve/sound/soc/sof/mediatek/Kconfig:35)
-- **7.2 Record:** The latest 20 path-limited MediaTek SOF commits show
-  maintenance through January 2026. The latest local change to this
-  specific file was the July 2025 resource-lookup conversion. Blame
-  dates the missing cleanup to the original driver.
+### Phase 8: Impact and risk
 
-### Phase 8 — Impact and risk
+- **Who is affected:** exFAT users who put a swapfile on exFAT.
+- **Trigger:** the standard swapfile recipe (`fallocate` + `mkswap` +
+  `swapon`) always fails. Files created with dd still work. LTP swap
+  tests fail on exFAT.
+- **Severity:** MEDIUM. This is a userspace-visible functional
+  regression (swapon -EINVAL) relative to v7.1. It does not crash
+  anything or corrupt data.
+- **Benefit vs. risk:** the benefit is restoring v7.1 behaviour. The
+  risk is very low: about 27 lines, limited to the swap-activation path,
+  maintainer-authored, tested in LTP, and compile-tested here. The
+  trade-off is favourable.
 
-- **8.1 Record:** The local Cherry board description enables the DSP and
-  supplies `adsp_device_mem`, a `no-map` shared DMA pool, at index 0.
-  This verifies an affected in-tree hardware configuration. [Cherry
-  reserved pool](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:188) · [DSP
-  assignment](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:276)
-- **8.2 Record:** The trigger is a successful pool assignment followed
-  by unbind, or a later synchronous probe failure and retry on the same
-  device. It requires no timing race. The manual sysfs unbind attribute
-  has mode `0200`. No ordinary unprivileged audio-operation trigger was
-  established. [Sysfs unbind](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **8.3 Record:** **HIGH for DSP availability on the affected device.**
-  `dma_assign_coherent_memory()` returns `-EBUSY` if `dev->dma_mem`
-  remains set. That error propagates out of MT8195 probe. A focused host
-  test using the local helper and coherent-DMA function bodies, with
-  mocked OF dispatch and devres teardown, confirmed the old reassignment
-  fails, managed teardown permits reassignment, and devres allocation
-  failure leaves the pool unattached. Physical-board behavior and field
-  frequency remain unverified. [DMA assignment](/home/sasha/linux-
-  cve/kernel/dma/coherent.c:87) · [Probe error
-  propagation](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52)
-- **8.4 Record:** **High benefit for affected reprobes, low regression
-  risk.** The change restores the ability to attach the DSP again and
-  frees the stale tracking record. Its scope is one probe-time call to
-  an existing helper.
+### Phase 9: Synthesis
 
-### Phase 9 — Stable decision
+**For backporting:**
+- It is a real regression introduced in v7.2, which this tree has.
+- The fix is small and self-contained, from the maintainer, and tested
+  by an LTP maintainer.
+- It applies cleanly and builds in both SWAP configurations.
+- The posted version had a Fixes: tag pointing at a commit in this tree.
 
-- **9.1 Record:** The concrete rebind failure, missing release,
-  available prerequisite, identical preimage, ARM64 compile, and focused
-  lifecycle test favor backporting. The limits are hardware-specific
-  reach, one additional allocation, and no board-level test or field-
-  frequency data.
-- **9.2 Record:** Applying the requested checklist to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:11)
+**Against:** this is a functional failure, not a crash, and swap on
+exFAT is a niche setup.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Matching acquire/release paths,
-ARM64 compile, focused lifecycle test |
-| Fixes a real user-affecting bug | PASS | Stale coherent-pool
-attachment can block DSP reprobe |
-| Important issue | PASS | Loss of SOF DSP availability after an
-affected retry or rebind |
-| Small and contained | PASS | One line replaced in one driver |
-| No new feature or API | PASS | Uses a helper already exported by this
-tree |
-| Applies to the local tree | PASS | Identical preimage, clean apply
-check, successful object build |
+**Unresolved:** I did not run swapon on exFAT myself; I am relying on
+Petr Vorel's Tested-by.
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver resource-lifetime fix.
-- **9.4 Record:** Backport the commit unchanged to the checked-out
-  v7.3.6 tree.
+**Stable rules:**
+
+| # | Criterion | Result |
+|---|-----------|--------|
+| 1 | Obviously correct and tested | PASS (Tested-by; compile-tested
+here) |
+| 2 | Fixes a real bug | PASS (LTP failure, swapon EINVAL) |
+| 3 | Important issue | PASS, borderline. It is a regression of basic
+functionality, though not a crash. |
+| 4 | Small and contained | PASS (+27/−1, one file) |
+| 5 | No new features or APIs | PASS (internal ops only) |
+| 6 | Applies to this tree | PASS (clean apply with offsets) |
+
+No exception category applies. It is a regression fix restoring pre-v7.2
+behaviour.
+
+### Verification
+
+- [Phase 1] `git show 4483ab85d1e0d`: tags are Tested-by Petr Vorel and
+  SoB Namjae Jeon. No Fixes: in the committed version.
+- [Phase 2] Read `__exfat_iomap_begin()` in this tree. Without
+  `IOMAP_REPORT`, ranges at or beyond valid_size become
+  `IOMAP_UNWRITTEN`. With it, they become `IOMAP_HOLE`.
+- [Phase 2] `fs/iomap/swapfile.c:149` sets `.flags = IOMAP_REPORT`.
+  Lines 97-106 accept only MAPPED/UNWRITTEN and fail other types with
+  "has unallocated extents".
+- [Phase 3] `git describe --contains` puts 03a43677ca91e and
+  b4b7fe2c7cbf5 in the 7.2-rc1 window. `git blame` shows line 307 comes
+  from 03a43677ca91e.
+- [Phase 3] `git merge-base --is-ancestor 4483ab85d1e0d HEAD`: the
+  candidate is not in the tree. Upstream it is part of the exfat-
+  for-7.4-rc1 merge, whose message describes it.
+- [Phase 3] MAINTAINERS: Namjae Jeon is the exFAT maintainer.
+- [Phase 4] lei on lore: found the LTP thread containing Petr's "before
+  v7.2 swap worked on exfat" statement, the posted patch with its Fixes:
+  tag, and the Tested-by. Also found the 0-day unused-variable warnings
+  and Namjae's "I will fix it".
+- [Phase 4] b4 dig: failed because lore returned server errors.
+- [Phase 5] `exfat_fallocate()` → `exfat_cont_expand()` never touches
+  valid_size, verified with grep and awk.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` is clean
+  (offsets 32/29).
+- [Phase 6] Scratch worktree build of `fs/exfat/iomap.o`, W=1: clean
+  with CONFIG_SWAP=y and with CONFIG_SWAP=n. The scratch worktree and
+  build directories have been removed.
+- [Phase 6] `git log 4483ab85d1e0d..linus-next -- fs/exfat fs/iomap`: no
+  follow-up fixes found.
+- UNVERIFIED: I did not run swapon at runtime on this tree; I rely on
+  Petr Vorel's test.
+
+Conclusion: the patch fixes a v7.2 regression in which `swapon` fails
+with EINVAL on fallocate-created swapfiles on exFAT, and this 7.3.y tree
+has that regression. It is a small, maintainer-authored, tested change
+limited to swap activation that applies and builds cleanly here.
 
 **YES**
 
- sound/soc/sof/mediatek/mt8195/mt8195.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/exfat/iomap.c | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/sof/mediatek/mt8195/mt8195.c b/sound/soc/sof/mediatek/mt8195/mt8195.c
-index 4d6e9300a9c03..e4b6b6c18e025 100644
---- a/sound/soc/sof/mediatek/mt8195/mt8195.c
-+++ b/sound/soc/sof/mediatek/mt8195/mt8195.c
-@@ -49,7 +49,7 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
- 	struct mtk_adsp_chip_info *adsp = data;
- 	int ret;
+diff --git a/fs/exfat/iomap.c b/fs/exfat/iomap.c
+index f734d13d3fce5..e50ecbfbfbe0f 100644
+--- a/fs/exfat/iomap.c
++++ b/fs/exfat/iomap.c
+@@ -189,6 +189,27 @@ const struct iomap_ops exfat_iomap_ops = {
+ 	.iomap_next = exfat_iomap_next,
+ };
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_err(dev, "of_reserved_mem_device_init failed\n");
- 		return ret;
++#ifdef CONFIG_SWAP
++static int exfat_swap_iomap_begin(struct inode *inode, loff_t offset,
++		loff_t length, unsigned int flags, struct iomap *iomap,
++		struct iomap *srcmap)
++{
++	/*
++	 * Swap activation needs the physical mappings of preallocated
++	 * ranges. Do not report the VDL tail as a hole.
++	 */
++	return __exfat_iomap_begin(inode, offset, length,
++			flags & ~IOMAP_REPORT, iomap, false);
++}
++
++static DEFINE_IOMAP_ITER_NEXT(exfat_swap_iomap_next,
++		exfat_swap_iomap_begin);
++
++static const struct iomap_ops exfat_swap_iomap_ops = {
++	.iomap_next = exfat_swap_iomap_next,
++};
++#endif
++
+ /*
+  * exfat_write_iomap_end - Update the state after write
+  *
+@@ -304,5 +325,10 @@ const struct iomap_read_ops exfat_iomap_bio_read_ops = {
+ int exfat_iomap_swap_activate(struct swap_info_struct *sis,
+ 			       struct file *file, sector_t *span)
+ {
+-	return iomap_swapfile_activate(sis, file, span, &exfat_iomap_ops);
++#ifdef CONFIG_SWAP
++	return iomap_swapfile_activate(sis, file, span,
++				       &exfat_swap_iomap_ops);
++#else
++	return -EIO;
++#endif
+ }
 -- 
 2.53.0
 
