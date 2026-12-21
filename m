@@ -1,58 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875127;
-	b=VAYuEV16OjgGQAc84Ib6pJ2QtlfT4tMy8Vlkk77MVnMav2LIC+cGLC+8/cqQoV/n7OQk
-	 vg1f6hl3r2bAlUaEEyNplwposCb+YmdyQjDpbQPYQgvuVXbP/DZ1wFoneXLf5fncqyCfo
-	 fjoE2nawW3c0q+HhnK7cWkGCFZdUWnjyTyNexT+lizyPKIc6Be5Nsem7ABhAnfwVP8aQu
-	 ksFYboTX2JboiaHSDlqW4xuIGaNAUoqPET68qiJL1cNpjyezoku9WF+CRftgkob1JvEHe
-	 Io8ZJqLM1nNXMFjMtA2nOaUiMdo3cRP2heaaswSRyiNfQ17zrypdsvCygSh6GVky6iw==
+	t=1797875133;
+	b=L8xDRw15w3l7CNmDF0Hv90uwezSJzWM2+iTzZNr+1BYPnwSVvCV70LYA5L3Hdit7L/RF
+	 05nO3ItdY+CWY/0f90zmkHtaqBcNMFDCVbpwiG1LUanoBVQk7tuyOJKQ8fzVepp0GMs1u
+	 PYLFWGUEkr/cnduPmGJ0W8wsY5/NnC/F/8rjdw7DE2UYySItNmBE7pTsgb3hK2RwoHx/I
+	 LHx403H4UcGY3gLQFHaMgLyMwpLFiVY1MMP0CmQ3VugqzBktkWTrnKE08eGA2nFN1Fzs1
+	 9+1MQeEbUSDXbyZmAahZP0p8f/Edh2zyjSsdBm5D0UtBHH6a11vEmCJV50Y5I3EzYgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875133;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=VhM8GU73Knv60+z8jCIROu2T0m3kbooSm6yMPW8Ns1Q=;
-	b=EpRX6s+8VHV8Un2f/V1xsN25ZdqmW9vaHx5OWS7D3r0vjmydOjmeb6z5bdkI4hDiXAjK
-	 qOIZEWUjFua/fDruPIpHPXXqqHksc0eccbAuPmsKow2B2oVMz7Vv2ffxL/EPRF5NVks9a
-	 9sHaKPDK557iP+1tMV2W5AhBtU0p/T5YaDuwc0+MGDu+rBla6Nx3OLOA0Pv5UlQ1F7L/q
-	 WQjsNk4N+ZZB0jkbv5WQo7Zc8b6pZGkeXquHyu+sIRFKEWk2v2rpQSNc72dqsemN80QTl
-	 OoLVEovmCaZPZ6d0UEwH1GPYolaOGgcYBOUURXM2bYd/z1RvwMREveUwSfZP5z7z3Zw==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=ZwQXdi5FMSAe7Ws5G1NQ1VLERFhYOfFADdAdrQ9smHc=;
+	b=lN/dnCJWWbo0KFeh+jzdthUMKMvV+zyexInP4pwbZYAwre3SJMOXSMAsRa5JuLgLoYBf
+	 qrpcv98PzQYcZF9tYwANnwwIGx1K2p9WVQ7rlj79ZgA/U2xCq0F6HIzdfQxp5G2B0Fusm
+	 w9GwGeHtuzx5hFK2ahrXniqKvFnv1uACGtH9cLUTk1VNgRzFjQY26o48BBHT4Wae06AWx
+	 ikk+bLQ95fqo4oEf9wD797uzRyM7ocvR4zirUDVGiRvCYhytUF2SBvT0cu3/Kab/OrG2J
+	 GehE3xVT5+d5nmZbzsOgutasyWM9RsZ97761qdrid9YBcdjyjaM7203VT0/X+Nr6JnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFalatmE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxGtXvHY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABC66180664;
-	Mon, 21 Dec 2026 17:45:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361A160CD564;
+	Mon, 21 Dec 2026 17:45:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFalatmE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60EEC1F000DA;
-	Mon, 21 Dec 2026 17:45:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxGtXvHY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0C91F008B4;
+	Mon, 21 Dec 2026 17:45:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875127;
-	bh=VhM8GU73Knv60+z8jCIROu2T0m3kbooSm6yMPW8Ns1Q=;
+	s=k20260515; t=1797875133;
+	bh=ZwQXdi5FMSAe7Ws5G1NQ1VLERFhYOfFADdAdrQ9smHc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OFalatmEjp4p/Vp4MGX6Zx0LNU9OzaNsPBCi6FWxZi7Ai+ekvERW0GFXh8rp2/ept
-	 9t4woMw01rtA1cNzqix+Zeu0a/iAYNGjf42QDzxereVbfNQ8iIkGn2zhGalc/M/Pg6
-	 4t5/M38xwLXXeWfDXozopdRUFeNKy2+QOF22ZRq/mBjrkNGIV7c2KuPWB/LJqp9k5N
-	 xoo3LW/gn1KOkXqJPLEz3656GyRG0ezoPepdOqxbHlUgwV6YIvxbU3XncZxLdHnPlN
-	 dTNxpPmMtnWerDpM+ZrgfdwGSlhQ3wNE3VZWPSOjwWbet7sHeYvhMQrdCGPyjn+Ha3
-	 //J19PKAdciAg==
+	b=OxGtXvHYV2kWfz7rO7GwQ4VIAC16i18IUZBQT46hjkk8zl2HIotrLrniVYbDRODyE
+	 z4csdWmtl1WhQIocSQDOBgFpNHIH2OWqOAq/n4JN5qRWfVV75lu7AycJ/9ua0vn0Mu
+	 kp8OQ+KT2h9Jlk5CWZzN++zDqiosT6dsw1P9cOeKouGINPRY9BsptBxzFeAOlF6ug2
+	 0DNK2VIDcQobk1F6tgq8EAqLnlhJFWgbTeGHz/cVnrN/l4j+sxryG+sEazgpapqx4F
+	 7WYAtLuhbCTLdqZS7sHjvcJbem49tFJgyz7Gylzl0Z+Dy6cCL9M/IxLd5e3Jgr2CmV
+	 OtuHiLgWOQ3LQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Murat Bayraktar <bob65536@proton.me>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+Cc: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Anisa Su <anisa.su@samsung.com>,
+	Li Ming <ming.li@zohomail.com>,
+	Dave Jiang <dave.jiang@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	hdegoede@redhat.com,
-	markgross@kernel.org,
-	platform-driver-x86@vger.kernel.org,
+	vishal.l.verma@intel.com,
+	ira.weiny@intel.com,
+	bwidawsk@kernel.org,
+	dan.j.williams@intel.com,
+	linux-cxl@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86/amd/pmc: Add HP Laptop 14-fq1xxx to s2idle quirk list
-Date: Mon, 21 Dec 2026 12:06:12 -0500
-Message-ID: <20261221171316.1184659-1057-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] cxl/events: Return IRQ_NONE when no event is pending
+Date: Mon, 21 Dec 2026 12:06:15 -0500
+Message-ID: <20261221171316.1184659-1060-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -65,247 +71,399 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Murat Bayraktar <bob65536@proton.me>
+From: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
 
-[ Upstream commit 4981fb7fe9eb1af526236384e8e0505d8c18928e ]
+[ Upstream commit a8c458611a7daf67ffd9088088aeb28626135a92 ]
 
-The HP Laptop 14-fq1xxx (board 887C, BIOS F.38) takes about 10.2
-seconds in noirq device resume from s2idle. Its firmware uses the NVMe
-SMI path already handled by amd_pmc_skip_nvme_smi_handler().
+CXL event interrupts may share an MSI/MSI-X vector with other event
+logs or device features. Consequently, cxl_event_thread() is registered
+with IRQF_SHARED and must determine whether the event-log facility
+claimed the interrupt.
 
-Add the system to fwbug_list with the combined Cezanne quirk so the
-existing spurious 8042 workaround remains enabled. This reduced noirq
-device resume from 10195/10242 ms to 27 ms in testing.
+The handler masks the Device Event Status register to the event logs
+supported by the driver. However, when no supported status bit is set,
+it exits the processing loop and still returns IRQ_HANDLED. This
+incorrectly reports that the interrupt was claimed and prevents the
+generic spurious-interrupt detector from accounting it as unhandled.
 
-Signed-off-by: Murat Bayraktar <bob65536@proton.me>
-Link: https://patch.msgid.link/20260906-hp-887c-s2idle-quirk-v1-1-e470e36fb01d@proton.me
-Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Track whether the CXL event handler claimed the interrupt and return
+IRQ_NONE when no supported event is detected. If no handler sharing the
+vector claims a sustained interrupt storm, the generic spurious-
+interrupt detector can eventually identify and disable the affected
+IRQ.
+
+Signed-off-by: Shaikh Kamaluddin <shaikhkamal2012@gmail.com>
+Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Anisa Su <anisa.su@samsung.com>
+Reviewed-by: Li Ming <ming.li@zohomail.com>
+Link: https://patch.msgid.link/20260912093815.14455-1-shaikhkamal2012@gmail.com
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Should "Add HP Laptop 14-fq1xxx to s2idle quirk list" go into 7.3.6?
+I recommend backporting `a8c458611a7d` to the checked-out **Linux
+v7.3.6** tree. Its CXL event thread claims an interrupt even when it
+finds no supported event. I verified the consequence using the local
+IRQ-core code: at the spurious-interrupt threshold, the false claim
+suppresses the IRQ-disable decision. With the patch, an empty CXL wakeup
+allows that decision, while a genuine claim by another handler still
+counts. The patch applies cleanly and the patched driver object builds.
+[CXL event handler](/home/sasha/linux-cve/drivers/cxl/pci.c:513) ·
+[Threaded IRQ accounting](/home/sasha/linux-
+cve/kernel/irq/manage.c:1143) · [Spurious-interrupt
+detector](/home/sasha/linux-cve/kernel/irq/spurious.c:222)
 
-This is a DMI quirk entry for an AMD laptop. It fixes a 10-second resume
-stall from s2idle and applies cleanly to this tree, so it should be
-backported.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+1.1 **Record:** Subsystem `cxl/events`, action `Return`. The intended
+change is to return `IRQ_NONE` when the event thread sees no supported
+event-log status bit.
 
-- **1.1:** Subsystem `platform/x86/amd/pmc`. The verb is "Add": a
-  hardware quirk entry that works around a firmware bug.
-- **1.2 Tags:** Signed-off-by Murat Bayraktar (author). Link to the
-  patch.msgid of the v1 posting. Reviewed-by and Signed-off-by Ilpo
-  Järvinen, the pdx86 maintainer. There are no Reported-by, Tested-by,
-  Fixes or Cc: stable tags.
-- **1.3 What the message says:**
-  - The HP Laptop 14-fq1xxx (board 887C, BIOS F.38) spends about 10.2 s
-    in noirq device resume after s2idle.
-  - The cause is the firmware's NVMe SMI handler, which
-    `amd_pmc_skip_nvme_smi_handler()` already works around on other
-    machines.
-  - With the quirk, resume time dropped from 10195/10242 ms to 27 ms on
-    the author's hardware.
-- **1.4:** This is a real-hardware workaround for broken firmware: a
-  quirk, not a feature.
+1.2 **Record:** The committed trailers are:
 
-## Phase 2: Diff
+| Trailer | Value |
+|---|---|
+| Signed-off-by | Shaikh Kamaluddin `<shaikhkamal2012@gmail.com>` |
+| Reviewed-by | Alison Schofield `<alison.schofield@intel.com>` |
+| Reviewed-by | Jonathan Cameron `<jonathan.cameron@oss.qualcomm.com>` |
+| Reviewed-by | Anisa Su `<anisa.su@samsung.com>` |
+| Reviewed-by | Li Ming `<ming.li@zohomail.com>` |
+| Link | [September 12 v2 submission](https://patch.msgid.link/202609120
+93815.14455-1-shaikhkamal2012@gmail.com) |
+| Signed-off-by | Dave Jiang `<dave.jiang@intel.com>` |
 
-- **2.1:** One file, `pmc-quirks.c`, +9/-0. Only the `fwbug_list[]`
-  table changes; no function is touched.
-- **2.2 Effect of the change:**
-  - Before: the machine matches nothing in `fwbug_list`, so
-    `dev->quirks` is NULL and no SMI skip happens on restore.
-  - After: `dmi_first_match()` matches the new entry, so `dev->quirks`
-    points to `quirk_s2idle_spurious_8042`.
-  - As a result, `amd_pmc_process_restore_quirks()` clears bit 0 of
-    FCH_PM_SCRATCH, which skips the NVMe SMI on resume.
-  - `disable_8042_wakeup` stays true. Without that, a DMI match on a
-    Cezanne CPU would overwrite the default from
-    `amd_pmc_quirks_init()`.
-- **2.3:** Hardware workaround in category (h): a DMI quirk table entry.
-- **2.4:** The fix is obviously correct.
-  - The match uses SYS_VENDOR, PRODUCT_NAME and BOARD_NAME, so it is
-    tight.
-  - "HP Laptop 15s-eq2xxx" is not a substring of "HP Laptop 14-fq1xxx",
-    so the existing HP entry cannot shadow it or be shadowed by it.
-  - The quirk struct it points to already serves about 20 other
-    machines.
-  - The only risk is to this one laptop model, where the author tested
-    it.
+There are no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc`
+trailers in the commit.
 
-## Phase 3: Git history
+1.3 **Record:** The author describes a false interrupt claim on a shared
+MSI/MSI-X vector. A zero masked status ends the loop, but the handler
+still reports success. The stated consequence is incorrect spurious-
+interrupt accounting. The message supplies no affected kernel version,
+crash trace, reproducer, or field incident. [Original submission](https:
+//patch.msgid.link/20260912093815.14455-1-shaikhkamal2012@gmail.com)
 
-- **3.1 Blame:** The neighbouring table entries come from f945afe01c676
-  (Legion Go 2) and d194803325150 (HP 15s-eq2xxx). The SMI-skip
-  mechanism came from e8ef8dd28c4c4 and d194803325150, both in platform-
-  drivers-x86-v6.5-2. It is long-standing code.
-- **3.2:** No Fixes: tag. This is a new quirk entry, not a regression
-  fix.
-- **3.3 File history:** The file is a stream of similar quirk additions:
-  e25fb2258bddb (T14 Gen2 20XL), 1a9452c428a6b (L14 Gen3), f945afe01c676
-  (Legion Go 2), 4ff3aeb664f7d (Yoga 6). This commit stands alone.
-- **3.4 Author:** A one-off contributor. The pdx86 maintainer reviewed
-  and applied the patch.
-- **3.5 Dependencies:** None. `quirk_s2idle_spurious_8042`,
-  `DMI_BOARD_NAME` matching and the restore hook all exist in this tree.
+1.4 **Record:** The correctness change is explicit. The part that needs
+tracing is why the return value matters: the IRQ core uses it to decide
+whether any threaded handler serviced the interrupt. [IRQ thread return
+handling](/home/sasha/linux-cve/kernel/irq/manage.c:1143)
 
-## Phase 4: Mailing list
+### Phase 2 — Diff
 
-- **4.1–4.2:** b4 dig found only v1, which matches the applied version.
-  - Recipients: Shyam Sundar S K (AMD), Hans de Goede, Ilpo Järvinen,
-    platform-driver-x86 and LKML.
-  - The thread has just two messages: the patch and Ilpo's b4 "applied"
-    notice (2026-09-18).
-  - There were no objections and no stable discussion.
-- **4.3:** No external bug report is linked. The evidence is the
-  author's own measurements.
-- **4.4:** Single patch, not part of a series.
-- **4.5:** I did not search lore/stable separately. Precedent in the
-  stable branches is strong:
-  - The sibling quirk commits (Yoga 6 13ALC6, Legion Go 2, L14 Gen3) are
-    in `stable/linux-6.12.y` and `stable/linux-6.18.y`.
-  - None of those carried Cc: stable either.
+2.1 **Record:** One file, `drivers/cxl/pci.c`, with **4 insertions and 1
+deletion**. Only `cxl_event_thread()` changes. The vector-allocation and
+registration functions in the supplied context are untouched.
 
-## Phase 5: Code reach
+2.2 **Record:** The first edit initializes `handled` to false. The
+second sets it after a nonzero masked status and uses it at return. An
+empty first read therefore returns `IRQ_NONE`. A supported status
+followed by a zero read returns `IRQ_HANDLED`. This distinction matters
+because a zero read is also how a successful drain normally ends.
+[Handler and drain loop](/home/sasha/linux-cve/drivers/cxl/pci.c:513)
 
-- **5.1:** No function is modified; the change is table data only.
-- **5.2 Callers:**
-  - `amd_pmc_quirks_init()` runs from probe, gated by `CONFIG_SUSPEND`
-    and `!disable_workarounds` (`pmc.c:925`).
-  - `amd_pmc_process_restore_quirks()` runs from
-    `amd_pmc_s2idle_restore()`, the LPS0 `.restore` hook (`pmc.c:836`).
-  - `disable_8042_wakeup` is used in `amd_pmc_suspend_handler()`
-    (`pmc.c:854`).
-- **5.3 What the quirk does on restore:** `request_mem_region_muxed`,
-  `ioremap`, then clearing bit 0 of FCH_PM_SCRATCH.
-- **5.4 Reach:** Every s2idle resume on this laptop goes through this
-  path. That is ordinary laptop use: lid close and suspend.
-- **5.5:** Same pattern as the about 20 other `quirk_s2idle_*` entries.
+2.3 **Record:** This is an IRQ ownership and accounting bug. `handled`
+records whether the device advertised a supported event during this
+invocation. It makes no claim about whether every mailbox operation
+succeeded. [Event-record retrieval](/home/sasha/linux-
+cve/drivers/cxl/core/mbox.c:1063)
 
-## Phase 6: This tree
+2.4 **Record:** Regression risk is low. The flag is local to one
+invocation. The diff preserves the status mask, mailbox calls,
+rescheduling, and loop termination. Scripted tests confirmed the same
+drain calls for supported events before and after the change.
 
-- **6.1:** The tree is v7.3.6. The file, the quirk struct, the handler
-  and the exact context lines are all present.
-- **6.2:** `git apply --check` of upstream 4981fb7fe9eb1 succeeds
-  cleanly.
-- **6.3:** No HP 14-fq1xxx entry exists yet. The upstream commit is in
-  origin/master (next-20261016) and not in this tree.
+### Phase 3 — Git history
 
-## Phase 7: Subsystem
+3.1 **Record:** `git blame` attributes the zero-status break and
+unconditional return to `a49aa8141b65`, **“cxl/mem: Wire up event
+interrupts.”** Its original diff introduced both. Ancestry checks place
+it after v6.2, in v6.3-rc1 and v6.3, and in the checked-out `HEAD`.
 
-- **7.1:** AMD PMC platform driver. Peripheral but widely used: it runs
-  on every AMD laptop that suspends to idle.
-- **7.2:** The file is active, with frequent quirk additions that
-  routinely go to stable.
+3.2 **Record:** The committed patch has no `Fixes` target. The v1
+submission named `a49aa8141b65`, independently matching blame.
+Subsequent changes added oneshot handling (`5a84711fd734`) and
+simplified threaded registration (`08b8a8c05423`). The unconditional
+return survived both. [v1 submission](https://patch.msgid.link/202609061
+55705.13252-1-shaikhkamal2012@gmail.com)
 
-## Phase 8: Impact and risk
+3.3 **Record:** Recent local file history includes `70986b02d57c`, which
+moved event setup before PMU setup, and `5224ef91eaf0`, which changed
+dport lookup. Comparing the candidate’s parent with local `HEAD` showed
+differences outside the event handler. Neither change is a prerequisite.
 
-- **8.1 Who is affected:** Owners of the HP Laptop 14-fq1xxx (board
-  887C) only.
-- **8.2 Trigger:** Every s2idle resume. A user can trigger it without
-  privileges, but it is not a security issue.
-- **8.3 Severity:** A 10 s stall on every resume is a severe, user-
-  visible usability problem: MEDIUM-HIGH.
-- **8.4 Benefit vs. risk:** High benefit for affected users. Risk is
-  very low: 9 lines of data, scoped to one board, using a quirk proven
-  since v6.5.
+3.4 **Record:** Shaikh Kamaluddin has other CXL contributions in local
+history, including `2850d37994f6` and `4ee75140669c`. The local
+`MAINTAINERS` entry lists reviewers Alison Schofield and Jonathan
+Cameron and committer Dave Jiang as CXL maintainers, and Li Ming as a
+designated reviewer. [CXL maintainers](/home/sasha/linux-
+cve/MAINTAINERS:6563)
 
-## Phase 9: Synthesis
+3.5 **Record:** The patch adds no helper, field, or external dependency.
+The v2 submission is standalone, and the exact diff applies to the local
+file. [v2 submission](https://patch.msgid.link/20260912093815.14455-1-
+shaikhkamal2012@gmail.com)
 
-**For backporting:**
-- Hardware quirk exception.
-- Measured 10.2 s to 27 ms improvement.
-- Reviewed by the maintainer.
-- Applies cleanly.
-- Identical sibling quirks are already backported to the 6.12.y and
-  6.18.y stable branches.
+### Phase 4 — Mailing-list evidence
 
-**Against backporting:** Nothing substantive. The only gap is that there
-is no independent Tested-by.
+4.1 **Record:** I verified v1 on September 6 and v2 on September 12.
+Jonathan Cameron questioned the practical impact. The author confirmed
+that no interrupts were lost and explained the deferred accounting
+error. Li Ming pointed out why returning `IRQ_NONE` immediately at the
+zero read would mishandle a successful drain. The v2 changelog reports a
+rebase and revised explanation with no code change. Four reviewers
+endorsed v2. I found no NAK or stable nomination in either candidate
+thread. [v1 discussion](https://lore.kernel.org/linux-
+cxl/20260906155705.13252-1-shaikhkamal2012@gmail.com/T/) · [v2
+discussion](https://lore.kernel.org/linux-
+cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
 
-**Stable rules checklist:**
+4.2 **Record:** The recipient lists included the CXL maintainers,
+`linux-cxl`, and `linux-kernel`. The v2 headers also include Anisa Su
+and Ben Cheatham. The four review trailers correspond to replies in the
+v2 thread. [v2 thread and headers](https://lore.kernel.org/linux-
+cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
 
-| Rule | Result | Basis |
+4.3 **Record:** The commit link leads to patch review. I found no user
+or hardware report of a sustained **zero-status** interrupt storm there.
+Anisa Su did report a sample-device failure in a related thread, but
+that device kept a status bit **set**. This patch would continue down
+the existing drain path in that case. The reported CPU consumption and
+unbind hang therefore provide no evidence of a failure fixed by this
+candidate. [Anisa Su’s hardware report](https://lore.kernel.org/linux-
+cxl/apfd9eH0cVxMJJ5F@4470NRD-ASU.ssi.samsung.com/)
+
+4.4 **Record:** Su’s earlier four-patch series included a similar IRQ
+return change as patch 4. Cameron supported restoring spurious detection
+on shared vectors. Kamaluddin’s submission works with the existing drain
+loop and requires none of that series. Review also raised separate
+drain-loop and mailbox-validation concerns, outside this diff. [Earlier
+series discussion](https://lore.kernel.org/linux-
+cxl/20260908232626.064abcf2@jic23-huawei/) · [Candidate
+review](https://lore.kernel.org/linux-
+cxl/20260912093815.14455-1-shaikhkamal2012@gmail.com/T/)
+
+4.5 **Record:** A separate stable-list request or objection remains
+**unverified**. Direct stable-archive queries returned HTTP 403, a
+mirror returned 503, and web search returned no result. I gave this no
+weight in the decision.
+
+### Phase 5 — Code semantics
+
+5.1 **Record:** `cxl_event_thread()` is the sole modified function.
+
+5.2 **Record:** `cxl_event_req_irq()` passes the callback to
+`cxl_request_irq()`, which requests a threaded IRQ with a default
+primary handler and `IRQF_SHARED | IRQF_ONESHOT`. Setup requests
+handlers for the informational, warning, failure, and fatal logs using
+the device’s interrupt policy. The IRQ thread invokes the callback.
+[Registration](/home/sasha/linux-cve/drivers/cxl/pci.c:99) · [Per-log
+setup](/home/sasha/linux-cve/drivers/cxl/pci.c:603)
+
+5.3 **Record:** The handler calls `readl()`, masks to the four supported
+log bits, calls `cxl_mem_get_event_records()` for nonzero status, and
+calls `cond_resched()`. The retrieval path reads, traces, and clears
+records under the event-log lock. [Supported bits](/home/sasha/linux-
+cve/drivers/cxl/cxl.h:191) · [Mailbox processing](/home/sasha/linux-
+cve/drivers/cxl/core/mbox.c:1063)
+
+5.4 **Record:** The setup chain is `cxl_pci_probe()` →
+`cxl_event_config()` → `cxl_event_irqsetup()` → `cxl_event_req_irq()`.
+At interrupt time, the default primary handler wakes the thread.
+`irq_thread_fn()` increments `threads_handled` on `IRQ_HANDLED`. When
+accounting is deferred, `note_interrupt()` checks on a subsequent
+interrupt whether that counter advanced. This is a device IRQ path. I
+verified no direct unprivileged userspace trigger.
+[Probe](/home/sasha/linux-cve/drivers/cxl/pci.c:896) · [Thread
+dispatch](/home/sasha/linux-cve/kernel/irq/manage.c:1143) · [Deferred
+accounting](/home/sasha/linux-cve/kernel/irq/spurious.c:271)
+
+5.5 **Record:** Two nearby handlers use the same ownership convention.
+`cxl_pci_mbox_irq()` returns `IRQ_NONE` when background completion is
+absent. `cxl_pmu_irq()` does so when no counter overflowed. Local commit
+`8ea9c33d48f2` introduced the mailbox-side correction. [Mailbox
+handler](/home/sasha/linux-cve/drivers/cxl/pci.c:123) · [PMU
+handler](/home/sasha/linux-cve/drivers/perf/cxl_pmu.c:910)
+
+### Phase 6 — Local-tree applicability
+
+6.1 **Record:** `git describe HEAD` identified **v7.3.6**, commit
+`1a0388846138e`; the Makefile independently reports 7.3.6. The local
+event thread still breaks on zero status and unconditionally returns
+`IRQ_HANDLED`. [Local return statement](/home/sasha/linux-
+cve/drivers/cxl/pci.c:534)
+
+6.2 **Record:** `git apply --check --verbose` passed. I then applied the
+exact diff to a temporary copy of the local source, enabled
+`CONFIG_CXL_BUS=y` and `CONFIG_CXL_PCI=y` in an isolated build
+configuration, and built `drivers/cxl/pci.o` for x86-64. `nm` confirmed
+that the built object contains `cxl_event_thread`. No backport
+adjustment was needed.
+
+6.3 **Record:** The local mailbox fix and probe-order change address
+different behavior. The live event-handler body establishes that this
+checkout has no equivalent fix. [Local handler](/home/sasha/linux-
+cve/drivers/cxl/pci.c:513)
+
+### Phase 7 — Subsystem context
+
+7.1 **Record:** **IMPORTANT, driver-specific.** The affected component
+is PCI manageability for CXL memory devices. Its return value feeds the
+generic IRQ core, but the patch changes only the CXL callback. [Driver
+configuration](/home/sasha/linux-cve/drivers/cxl/Kconfig:22)
+
+7.2 **Record:** The subsystem is actively maintained. The last 20 local
+`drivers/cxl/` commits include PCI, mailbox-adjacent, port, region, and
+locking fixes. Blame independently establishes the age of this
+particular handler.
+
+### Phase 8 — Impact and risk
+
+8.1 **Record:** The affected population is systems using the CXL PCI
+driver with OS-owned event reporting and available device interrupts.
+`cxl_event_config()` checks native error ownership and IRQ availability
+before registering the event handlers. [Configuration
+gates](/home/sasha/linux-cve/drivers/cxl/pci.c:647)
+
+8.2 **Record:** An empty masked status on invocation is sufficient for a
+false CXL claim. If another handler legitimately claims the vector,
+aggregate handling remains correct. Storm containment becomes relevant
+when repeated interrupts would otherwise go unclaimed. Field frequency
+and unprivileged triggerability are unverified.
+
+8.3 **Record:** The verified failure is incorrect accounting that can
+defeat storm containment. The local detector can disable an IRQ when its
+100,000-count window closes with more than 99,900 unhandled interrupts.
+In an isolated threshold test, the original handler’s empty claim
+suppressed that decision. With the patch, the core reached the disable
+branch only when neither simulated handler claimed the IRQ. I rate the
+accounting failure **medium severity**, with a more consequential loss
+of protection during a sustained storm. No production hang or event loss
+was established. [Threshold and disable action](/home/sasha/linux-
+cve/kernel/irq/spurious.c:334)
+
+8.4 **Record:** **Positive benefit-to-risk balance.** The benefit is
+preserving an existing kernel recovery decision for otherwise unclaimed
+interrupts. The risk is low because the driver still claims every
+invocation that observes a supported bit, and the IRQ core continues to
+honor other handlers’ claims.
+
+### Phase 9 — Stable decision
+
+9.1 **Record:** Evidence for backporting includes the exact local
+defect, a demonstrated effect on the detector, independent subsystem
+review, clean applicability, successful compilation, and return-path
+tests. The strongest counterweight is the limited field evidence.
+Reviewers described this as hardening, and no affected production device
+was identified. Field incidence, hardware validation, and separate
+stable-list discussion remain unverified.
+
+9.2 **Record:** I applied the six requested criteria against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:11)
+
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | Trivial table entry; the
-author measured the result on the hardware |
-| 2. Fixes a real bug | PASS | 10 s resume stall |
-| 3. Important issue | PASS | Falls under the hardware quirk exception |
-| 4. Small and contained | PASS | 9 lines |
-| 5. No new features or APIs | PASS | |
-| 6. Applies to this tree | PASS | Clean apply |
+| Obviously correct and tested | PASS | Patched object built. Scripted
+handler and IRQ-accounting tests passed. |
+| Fixes a real bug affecting users | PASS | An empty invocation falsely
+advances the handled counter used for this device IRQ. |
+| Important issue | PASS | A false claim can suppress the kernel’s
+decision to disable a persistently unclaimed IRQ. |
+| Small and contained | PASS | Four insertions and one deletion in one
+callback. |
+| No new feature or API | PASS | Uses the existing shared-IRQ return
+contract. |
+| Applies to the local tree | PASS | Exact diff applied and compiled
+against v7.3.6. |
 
-**Exception category:** Hardware quirk / DMI workaround for broken
-firmware.
+9.3 **Record:** No exception category applies. This qualifies on the
+IRQ-accounting correction itself.
 
-## Verification
+9.4 **Record:** The decisive evidence is the different IRQ-core outcome
+for the same empty CXL wakeup, together with preserved handling when CXL
+or a peer has real work. That supports inclusion in this checkout
+without relying on a claimed field crash.
 
-- [Phase 1] Read the commit message of 4981fb7fe9eb1. Tags are as listed
-  above; no Reported-by or Tested-by.
-- [Phase 2] Read `pmc-quirks.c` in this tree:
-  - `quirk_s2idle_spurious_8042` sets `s2idle_bug_mmio` and
-    `spurious_8042`.
-  - `amd_pmc_quirks_init()` overwrites `disable_8042_wakeup` from the
-    quirk on a DMI match.
-  - This confirms the commit's reasoning about keeping the 8042
-    workaround.
-- [Phase 2] Checked the DMI entries: the only other HP entry is "HP
-  Laptop 15s-eq2xxx", so there is no overlap.
-- [Phase 3] `git blame`: the quirk mechanism came from e8ef8dd28c4c4 and
-  d194803325150 (platform-drivers-x86-v6.5-2).
-- [Phase 3] `git log` on the file: a sequence of standalone quirk
-  additions; no prerequisites.
-- [Phase 4] `b4 dig -a`: only v1 exists. `b4 dig -w`: the AMD and pdx86
-  maintainers were included. Thread mbox: the only reply is Ilpo's
-  "applied" notice; no NAKs.
-- [Phase 4] `git log stable/linux-6.12.y` and `stable/linux-6.18.y`: the
-  Yoga 6, Legion Go 2 and L14 Gen3 quirks are present there.
-- [Phase 5] grep in `pmc.c`: `amd_pmc_quirks_init` is called at probe
-  (`pmc.c:925`); `amd_pmc_process_restore_quirks` in the s2idle restore
-  hook (`pmc.c:836`); `disable_8042_wakeup` is used in the suspend
-  handler (`pmc.c:854`).
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
-  upstream patch succeeded. The upstream commit is in origin/master
-  (next-20261016), not in this tree.
-- UNVERIFIED: the SoC in this laptop (Cezanne or Lucienne); the commit
-  says Cezanne. Either way, the quirk sets `spurious_8042` explicitly,
-  so behaviour on the machine is as tested.
-- UNVERIFIED: no lore or stable-list search was run beyond b4 dig.
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in `origin/master` after local `master`
+returned no match. `git show` verified the commit identity, author,
+committer, body, and trailers. |
+| 2 | Inspected the unified diff and `--numstat`. Confirmed one
+callback, +4/−1, and a flag that survives the final zero read. |
+| 3 | Ran line-range blame, inspected the introducing and related
+commits, checked release and `HEAD` ancestry with `merge-base --is-
+ancestor`, and ran path-limited file, author, and subject histories.
+Cross-checked reviewer roles in `MAINTAINERS`. |
+| 4 | `b4 dig -c` matched v2 by patch ID. `-a` surfaced v1 and `-w`
+returned v1 recipients. Web fetch and b4’s mbox fetch encountered access
+errors. Direct lore mbox downloads recovered the 11-message v1 thread,
+9-message v2 thread, and 17-message related thread. I checked headers,
+revisions, reviews, objections, hardware reports, and stable mentions.
+The separate stable-archive search remained inconclusive. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
+reads to trace registration, dispatch, status masks, mailbox operations,
+sibling handlers, and deferred accounting. |
+| 6 | Checked `git describe`, `HEAD`, Makefile version fields, local
+source, candidate-parent differences, related-fix history, clean
+application, isolated object build, and object symbol. A final diff
+check confirmed the checkout’s `drivers/cxl/pci.c` was untouched. |
+| 7 | Read CXL Kconfig, Kbuild, and `MAINTAINERS`; inspected the latest
+20 path-limited subsystem commits. |
+| 8 | Compiled the original and patched handler bodies with mocked MMIO
+and mailbox calls. **62 status sequences per version** checked empty,
+reserved-only, supported, mixed, and repeated reads. **Four additional
+cases per version** used the local `irq_thread_fn()` and
+`note_interrupt()` bodies with mocked IRQ state at the disable
+threshold. An initial harness compile exposed a stub-signature mismatch;
+after correction, all cases passed. These were software tests. No
+physical IRQ was raised or disabled. |
+| 9 | Compared the verified behavior and scope with the checked-out
+stable rules. The decision does not depend on field prevalence, a
+production crash, or a stable nomination. |
 
 **YES**
 
- drivers/platform/x86/amd/pmc/pmc-quirks.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/cxl/pci.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/platform/x86/amd/pmc/pmc-quirks.c b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-index 09a30f3337596..e662b123ecee5 100644
---- a/drivers/platform/x86/amd/pmc/pmc-quirks.c
-+++ b/drivers/platform/x86/amd/pmc/pmc-quirks.c
-@@ -280,6 +280,15 @@ static const struct dmi_system_id fwbug_list[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "83N1"),
- 		}
- 	},
-+	{
-+		.ident = "HP Laptop 14-fq1xxx",
-+		.driver_data = &quirk_s2idle_spurious_8042,
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "HP Laptop 14-fq1xxx"),
-+			DMI_MATCH(DMI_BOARD_NAME, "887C"),
-+		}
-+	},
- 	/* https://gitlab.freedesktop.org/drm/amd/-/issues/2684 */
- 	{
- 		.ident = "HP Laptop 15s-eq2xxx",
+diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
+index d51f00d4a7a70..3d2cb0fc61b40 100644
+--- a/drivers/cxl/pci.c
++++ b/drivers/cxl/pci.c
+@@ -515,6 +515,7 @@ static irqreturn_t cxl_event_thread(int irq, void *id)
+ 	struct cxl_dev_id *dev_id = id;
+ 	struct cxl_dev_state *cxlds = dev_id->cxlds;
+ 	struct cxl_memdev_state *mds = to_cxl_memdev_state(cxlds);
++	bool handled = false;
+ 	u32 status;
+ 
+ 	do {
+@@ -527,11 +528,13 @@ static irqreturn_t cxl_event_thread(int irq, void *id)
+ 		status &= CXLDEV_EVENT_STATUS_ALL;
+ 		if (!status)
+ 			break;
++
++		handled = true;
+ 		cxl_mem_get_event_records(mds, status);
+ 		cond_resched();
+ 	} while (status);
+ 
+-	return IRQ_HANDLED;
++	return handled ? IRQ_HANDLED : IRQ_NONE;
+ }
+ 
+ static int cxl_event_req_irq(struct cxl_dev_state *cxlds, u8 setting)
 -- 
 2.53.0
 
