@@ -1,67 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797811913;
-	b=WrlMryOjj74oUTrLMJZRBnD8UB3+Vx8+MBVmw2dmnDbVBhThd4MmLTjKbizfsqEf4YsD
-	 peGo4BptX3skMI9lh92xIJvut11LJSWERw6cUCentSx+Z2eB9bKZ5y8T96QtJV9Vpb3v1
-	 3kWp0ZROJf+VrJCiSfO5Q/fB8dk2XlZ2eJOguGiAl6tHu7PVxOkS/+agGqKMdShsQuaHV
-	 XkTOD7a/awJ4342nZf1FYh5oU5xW5e4be0m7r1XIVTAc/8f+R/TPVV5gkf8pSzv6U42rO
-	 FFfJbREm20zv7TB1z1Mvbm09x2s6A9arPZDXlSEwRgFC9tjQqP+nmsdYLb1h2ZuSfgA==
+	t=1797811954;
+	b=f8pOwfvaQCuzgyzhqW7ZlhKEmRjTNkYZfI/C7sCzRFWnXqFKxfT++d5fXa9CcWrDPCcD
+	 LKPGUzKO/ofGaOzx4xHhTfu1QYezlgAE09xuKsom4WX8wD+56k6MuBbeVjD+1QdelARs5
+	 uJH9laxBMXZc6dpbF2Mphys3as+mzaxteoZLzTdL7xzrhZGgiY4KdMwLzUX+3EyylYZFF
+	 c/KlbLgHeSIQOxY1ZCp0g14WGkDBGkdpoIOkMyWaBbmxjI7DBNgOttpKs7ulz3bwhz4HH
+	 RvkRWJlkfS5DBrqL+RVcSBqoob26JpUcQzwrxbkvsby+tkwM9gi1PXYRal9o5FwoAvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811913;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Message-ID:In-Reply-To:
-	 References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Correlation-ID;
-	bh=StvDqyLaBXfoQt1lZassMtOoWrQ5hvzaIAopvRXH+o0=;
-	b=U74a/ZWLyB1X6BHN5tZp375EdCTqK/6F7UWjf/MCX4Qkb5JUsMTPUMGC2ZrV1O866bXn
-	 UxTf/AJ2UnRPKhdTLRufRab3GxbGKrJLtNFI+FRFGEcBn8LzNfZvg7wuU4YUn+zqdJQRZ
-	 mXFOS9nGfsOpCeQwprIfga1haqaa4jimanECv654sJELxF03THOLzxaOaUxVpCfbcHKoM
-	 Ax3dvUW9ciTNnZfv03sS9FLAIHmi1/868qpb/d/Ji7AVH+JoRRWdtWTjZwIqKQQ0YBMBZ
-	 Tgha5HXjdnCggg6ferBnAC9vo5LKNQ0Hhlhv6ZEKGArzjpZ4VwUqh7jsjI+nTOHeWFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811954;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=QbPOvHVXs2RX+BngovKqONhBxithqB7jPwg6xKfKyfs=;
+	b=f29KklN1unhi2BXaOQLhTmtR8L2b0fnvPeVGxzQ0/3CqOlSvoFx0bLZbj9vhIVmE1OdT
+	 pk7gmMCjS16QZdx0CwFQOE9d8m7Jm1JsqXPljRgEdlArpHQZMC43WzBqxk6U58OuFLR+e
+	 B12I/UiieszcvxOAnRAXiH9Wqd4SAzraa2IAL/P1fDNXKDnq1xCEM/OtBCcTg8qgZlcek
+	 WL9yjH5+6zlbrLtj3/Hb7L4zY3u+1GUAsxm6KZ8gFxpvaCgjScFr0liciuSzoIAt8M8li
+	 1i78WrY710M9gGq+4uLUFr9l3shDyl7MkqmcR3t0SSQ/KUH80YOmzKd3g9V5GJFaGvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PI2+c1HM;
-	arc=none smtp.remote-ip=95.215.58.242
-Received: from mta1.migadu.com (out-242.mta1.migadu.com [95.215.58.242])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GB2tggQv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65505606A332
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:11:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65505606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 237FE606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 00:12:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PI2+c1HM
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=StvDqyLaBXfoQt1lZassMtOoWrQ5hvzaIAopvRXH+o0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797811910; v=1; x=1798416710;
- b=PI2+c1HMIjk5z00Dap9OnG0zxUTkEJZRtS7VTPkPJvieIuJ2rTAtIaIRFUYnCxN6auKyVtdK
- eCD6Rayl++oPOQZ8aJ0+VJbrSbwQ2kGwSrA3IidXeZazokdq/tlo4X56Vfn+wwT1naa0p4azbyh
- tPOrTmbQ5TqVGETsbubPVp9I=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 727dfff450290766;
-	Mon, 21 Dec 2026 00:11:50 +0000
-X-Mizu-Trace-ID: 727dfff450290766
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 21 Dec 2026 01:11:42 +0100
-From: Denis Benato <denis.benato@linux.dev>
-To: Bartu Alev <bartualev@gmail.com>
-Cc: Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D. Jones" <luke@ljones.dev>, Ahmed Yaseen <yaseen@ghoul.dev>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Message-ID: <f377af23-97a6-4e15-9b43-d5f5afd51531@linux.dev>
-In-Reply-To: <20261221-asus-wmi-kbd-rgb-state-fix-v1-1-3c2a02f99c7e@gmail.com>
-References: <20261221-asus-wmi-kbd-rgb-state-fix-v1-1-3c2a02f99c7e@gmail.com>
-Subject: Re: [PATCH] platform/asus: asus-wmi: Move TUF kbd RGB state check
- out of deprecated attrs
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GB2tggQv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D051F000D9;
+	Mon, 21 Dec 2026 00:12:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797811954;
+	bh=QbPOvHVXs2RX+BngovKqONhBxithqB7jPwg6xKfKyfs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=GB2tggQvNPcMREQWaPrKVdb0/RE/Gpel4GMk03KU0ShRGV114zHdU15e25rshtdkU
+	 rCDLi1j8d7Ky+DbY+CYvTxgrKJszMdZM66j4pYfD2r3egjmFxEj8Y+48T/xDSW35BT
+	 Zvmuiyb2P2sIVlCszyMETbSYkLE9ryBmxKlQyQfeeR+kky4HyL1ZEds2kiIXEJGpZn
+	 CeNDyffzyNU21DS4QrOlG7pXiOaIuYQN51npagYhZ+fMYZAU/yQeAe+miZHktkN4kh
+	 s4pSRwfVXfniAopMH8ETKBI+MBKPFvKPxDV8S0X6cVcZpFguw0ByctKE7zQNCmV3Pg
+	 NpSeE9UCYht2Q==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Ulf Hansson <ulf.hansson@linaro.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/2] pmdomain: ti-sci: Set PD on/off state according to the HW state
+Date: Sun, 20 Dec 2026 19:12:31 -0500
+Message-ID: <20261221001204.87636-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026122003-attach-scrubbed-dae2@gregkh>
+References: <2026122003-attach-scrubbed-dae2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,81 +60,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Correlation-ID: <f377af23-97a6-4e15-9b43-d5f5afd51531@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-20 dic 2026 22:55:14 Bartu Alev <bartualev@gmail.com>:
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 
-> kbd_rgb_state_available was left inside the deprecated #ifdef block,
-> which causes the kbd_rgb_state and kbd_rgb_state_index sysfs attributes
-> to disappear when CONFIG_ASUS_WMI_DEPRECATED_ATTRS is disabled.
->
-> Move the kbd_rgb_state_available detection outside
-> the #ifdef block, next to kbd_rgb_dev.
->
+[ Upstream commit 0b5fe1c4ab3c2960b8b978122eba810f37f87aee ]
 
-Reviewed-by: Denis Benato <denis.benato@linux.dev>
+At the moment the driver sets the power state of all the PDs it creates
+to off, regardless of the actual HW state. This has two drawbacks:
 
-> Fixes: c683651b6791 ("platform/x86: asus-wmi: deprecate bios features")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bartu Alev <bartualev@gmail.com>
-> ---
-> Hi all,
->
-> A few days ago, while I was scanning the codebase with AI,
-> it reported that there was an issue like this, and since it was a simple
-> change, I did it without AI. I hope I didn't do anything wrong :-)
+1) The kernel cannot disable unused PDs automatically for power saving,
+   as it thinks they are off already
 
+2) A more specific case (but perhaps applicable to other scenarios
+   also): bootloader enabled splash-screen cannot be kept on the screen.
 
-Hi,
+The issue in 2) is that the driver framework automatically enables the
+device's PD before calling probe() and disables it after the probe().
+This means that when the display subsystem (DSS) driver probes, but e.g.
+fails due to deferred probing, the DSS PD gets turned off and the driver
+cannot do anything to affect that.
 
-I see I have stress ed you enough to convince you of not using LLM for movi=
-ng a line XD
+Solving the 2) requires more changes to actually keep the PD on during
+the boot, but a prerequisite for it is to have the correct power state
+for the PD.
 
+The downside with this patch is that it takes time to call the 'is_on'
+op, and we need to call it for each PD. In my tests with AM62 SK, using
+defconfig, I see an increase from ~3.5ms to ~7ms. However, the added
+feature is valuable, so in my opinion it's worth it.
 
-> ---
-> drivers/platform/asus/asus-wmi.c | 3 ++-
-> 1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asu=
-s-wmi.c
-> index 8b969115c1335..20329c463b7d4 100644
-> --- a/drivers/platform/asus/asus-wmi.c
-> +++ b/drivers/platform/asus/asus-wmi.c
-> @@ -5254,7 +5254,6 @@ static int asus_wmi_add(struct platform_device *pde=
-v)
->
-> =C2=A0=C2=A0=C2=A0 asus->egpu_enable_available =3D asus_wmi_dev_is_presen=
-t(asus, ASUS_WMI_DEVID_EGPU);
-> =C2=A0=C2=A0=C2=A0 asus->dgpu_disable_available =3D asus_wmi_dev_is_prese=
-nt(asus, ASUS_WMI_DEVID_DGPU);
-> -=C2=A0=C2=A0 asus->kbd_rgb_state_available =3D asus_wmi_dev_is_present(a=
-sus, ASUS_WMI_DEVID_TUF_RGB_CMD);
->
-> =C2=A0=C2=A0=C2=A0 if (asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_MINI_=
-LED_MODE))
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 asus->mini_led_dev_id =3D ASUS=
-_WMI_DEVID_MINI_LED_MODE;
-> @@ -5279,6 +5278,8 @@ static int asus_wmi_add(struct platform_device *pde=
-v)
-> =C2=A0=C2=A0=C2=A0 else if (asus_wmi_dev_is_present(asus, ASUS_WMI_DEVID_=
-TUF_RGB_MODE2))
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 asus->kbd_rgb_dev =3D ASUS_WMI=
-_DEVID_TUF_RGB_MODE2;
->
-> +=C2=A0=C2=A0 asus->kbd_rgb_state_available =3D asus_wmi_dev_is_present(a=
-sus, ASUS_WMI_DEVID_TUF_RGB_CMD);
-> +
-> =C2=A0=C2=A0=C2=A0 err =3D fan_boost_mode_check_present(asus);
-> =C2=A0=C2=A0=C2=A0 if (err)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 goto fail_fan_boost_mode;
->
-> ---
-> base-commit: eab8db4c8fd6cf14372469c2103d80e13bb2327b
-> change-id: 20261221-asus-wmi-kbd-rgb-state-fix-cbf5fb4fba3e
->
-> Best regards,
-> --=C2=A0
-> Bartu Alev <bartualev@gmail.com>
+The performance could probably be improved with a new firmware API which
+returns the power states of all the PDs.
+
+There's also a related HW issue at play here: if the DSS IP is enabled
+and active, and its PD is turned off without first disabling the DSS
+display outputs, the DSS IP will hang and causes the kernel to halt if
+and when the DSS driver accesses the DSS registers the next time.
+
+With the current upstream kernel, with this patch applied, this means
+that if the bootloader enables the display, and the DSS driver is
+compiled as a module, the kernel will at some point disable unused PDs,
+including the DSS PD. When the DSS module is later loaded, it will hang
+the kernel.
+
+The same issue is already there, even without this patch, as the DSS
+driver may hit deferred probing, which causes the PD to be turned off,
+and leading to kernel halt when the DSS driver is probed again. This
+issue has been made quite rare with some arrangements in the DSS
+driver's probe, but it's still there.
+
+With recent change from Ulf (e.g. commit 13a4b7fb6260 ("pmdomain: core:
+Leave powered-on genpds on until late_initcall_sync")), the sync state
+mechanism comes to rescue. It will keep the power domains enabled, until
+the drivers have probed, or the sync-state is triggered via some other
+mechanism (e.g. manually by the boot scripts).
+
+Reviewed-by: Kevin Hilman <khilman@baylibre.com>
+Tested-by: Kevin Hilman <khilman@baylibre.com>
+Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Stable-dep-of: c98b3663acd3 ("pmdomain: ti: Unregister TI SCI power domains on removal")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/soc/ti/ti_sci_pm_domains.c | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/soc/ti/ti_sci_pm_domains.c b/drivers/soc/ti/ti_sci_pm_domains.c
+index b21b152ed5d0f..313c642be0f1e 100644
+--- a/drivers/soc/ti/ti_sci_pm_domains.c
++++ b/drivers/soc/ti/ti_sci_pm_domains.c
+@@ -126,6 +126,23 @@ static bool ti_sci_pm_idx_exists(struct ti_sci_genpd_provider *pd_provider, u32
+ 	return false;
+ }
+ 
++static bool ti_sci_pm_pd_is_on(struct ti_sci_genpd_provider *pd_provider,
++			       int pd_idx)
++{
++	bool is_on;
++	int ret;
++
++	if (!pd_provider->ti_sci->ops.dev_ops.is_on)
++		return false;
++
++	ret = pd_provider->ti_sci->ops.dev_ops.is_on(pd_provider->ti_sci,
++						     pd_idx, NULL, &is_on);
++	if (ret)
++		return false;
++
++	return is_on;
++}
++
+ static int ti_sci_pm_domain_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -165,6 +182,8 @@ static int ti_sci_pm_domain_probe(struct platform_device *pdev)
+ 				break;
+ 
+ 			if (args.args_count >= 1 && args.np == dev->of_node) {
++				bool is_on;
++
+ 				of_node_put(args.np);
+ 				if (args.args[0] > max_id) {
+ 					max_id = args.args[0];
+@@ -190,7 +209,10 @@ static int ti_sci_pm_domain_probe(struct platform_device *pdev)
+ 				pd->idx = args.args[0];
+ 				pd->parent = pd_provider;
+ 
+-				pm_genpd_init(&pd->pd, NULL, true);
++				is_on = ti_sci_pm_pd_is_on(pd_provider,
++							   pd->idx);
++
++				pm_genpd_init(&pd->pd, NULL, !is_on);
+ 
+ 				list_add(&pd->node, &pd_provider->pd_list);
+ 			} else {
+-- 
+2.53.0
 
