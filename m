@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874399;
-	b=UK9rP66viZGqHUAQ0CZ0XH7JxxFN3k+17GflCgcE7LmD880pQXxI0Qg126uEb4+x2i/W
-	 odEY8vD2w53nVKr/PGg2+IP64PJASWBvwkVueOy2Efe4axRobl2Ev4JxbtyeVUh+r+NcC
-	 t0vo4gLo+KkMXj75oYO64smXf48sXZfEFINYXkhEHV+zdAFo8u3CstD3oUTljQCbCTx/S
-	 Kx9SoXvkiCX7YALa8QEgUfdCGTBIkHEBGlGxGRVOeKKIJCHId/BwE6H6B4oMRw9+QU5fN
-	 V1ouMdqooW7Vb2lo/QylLN/ZTZF1OfoSV0cRdRi0HcF3bnid0aT/7WeznzBjvFEjQ5w==
+	t=1797874406;
+	b=SraWJn39yherdTRtFnNZedHEj5bQ8rl9Wx6pSSDXBfvyw8cFnyqehfvUXKG4456CdObB
+	 4LHsW7szOuROtyS3bNasugQpfoNr2YV37uCcVvbksvuqug+EnpWasL2ukw6YsH4OQp7G+
+	 o66nzJNOKlRSAekZbJ8X88p7jRAgvl0d0P+nUIx+ZywCECyBKSx9a/atNCcXOFvou3Z3p
+	 lKzXEYrgVDPhWljggpdzVQWmu3xF3iWnf6m/OB4UEzzqYeVb0WdN/cmXhG9+4ADQki7KK
+	 M0tAPPT1gywIUH7/nIJ+PJPVkQugaPFsBkpEIxvFHuDMbjufgKlyPBIo4trumbkKpsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874406;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7I7SM3wKohZ0mMuSLDZcpBs3vTy7EZ0ptxpwvPZQDV4=;
-	b=0P9bpcPxSOOHKY0H5zaLhCUrRH0fcH//PcJtaGTc3eNXDWiRiHmskB8M98bLAqPH/+uw
-	 KBblc79ln/+wpp+OObnLUnAt+6QzfZjLkfiBZYd49kHWijvLa9BSLOsg7Vlivjr8zWDex
-	 a/rl09VR+O76uNiZc9WIJBYfteM83OTeYCAovlbRkAsJfD9w5bnc9M9Eb5DgYxEpA5PBg
-	 HPGZJ3NS4Ut9Z12glJj95HantI3LnDyQ27X9fUYeWHdEGi9dE6eIjlDko8kKSfZ7An+sC
-	 0CNv5o58Lp+gGujZk0wAyHBj1yzw5yi/RessYo7g7CeAthcmZJ+GfD1akx2xpRMKSTQ==
+	bh=HZK/uRDVtVD281dO9UAAvYTngnXsyP0c+NZNGeigNr8=;
+	b=rnDoZsuhINCFD5sPIzs+Pha74t6CtkhjYtNGvdc/7v6c/6zcvipa/M8/0zubmo/JzPxH
+	 wiD0SpJvvsP4L6NnN65M8Okat4AOjRMzIZCF0RbKjQqCtHfCbTkCAEaHQ/dmMLanG0/D/
+	 gfAU3gI92kkGtBnNqkch6/MuSkQVRpqJsiH1YP68Pl3C02dVhZahRQOwRtyNrbb329G68
+	 v1wccw+SE2+PDEaXDAH1gBNxbk0ETYRWaWM3zgg2hBug7vIHxURVVqcbicJdalaCTVlqa
+	 gwAO599iv4bFjFuWaH/Pe3o8mFzxttaBSwdN+k9dqhc5wKWMuEyH3GRSuYmQ0UrSJ7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RExawEbL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdDFv3pw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25F9607B8FE;
-	Mon, 21 Dec 2026 17:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43571607C6B6;
+	Mon, 21 Dec 2026 17:33:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RExawEbL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA291F000DD;
-	Mon, 21 Dec 2026 17:33:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdDFv3pw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A4FD1F000D9;
+	Mon, 21 Dec 2026 17:33:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874399;
-	bh=7I7SM3wKohZ0mMuSLDZcpBs3vTy7EZ0ptxpwvPZQDV4=;
+	s=k20260515; t=1797874405;
+	bh=HZK/uRDVtVD281dO9UAAvYTngnXsyP0c+NZNGeigNr8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RExawEbLA+xm7ui7eHHkGzHSp1jxUzuxP85LlR4qBt/L6vADg1Ucg7yVNMRr4Dv2C
-	 fC9/nc+SMITXjZ38U18MpYh2Z/ckOZLnjDxN+mJnbsIuXxpya2UIZU/l2WnRHvoGoE
-	 e082u3gNeTefSBDckLP+W6Flo2GF6l/4hhSvmgVLUojoKa6/WgSf7B+881fYwUkzoT
-	 AKUsGdJsii+cY0pdmt86zusAw7KiDhrI/0ZpRipavdLVx5ZhPtIcm6+6xVW870/U2G
-	 2jxz79OFsib3JxlISf7Da7EuD+ljGPpR573QpZTDm8pbZh+yBhYmZq3+xyihYDrsqm
-	 gha4Pf7EJvTpQ==
+	b=mdDFv3pwTqlAoM5rRbN7DF24K42EsyYsx0EKIn8ccKUosMGXOezglLsaSiD1jJLf6
+	 Yc8uME1e2YOpt9kkvZLO2RIeqDkgyC0He7nPMIrdJ0U13vhG2o1GmPw3De2mG8ZBTw
+	 eWMo9XoBkXjbu3d75lW96qJ/NB1K7GmgX0InnVQYoQUuufV3jB7aWEBjiYX/HiDT9W
+	 xsdfyD8MJ5DarQKdHuM3no3NOPcvhoL1AT1Fnig37jH1BrQoPexImtLUc270J33pAd
+	 MzXEAAg1s10DKhdJx0289dttAKEFUFLqwVpmcu0vSvRFhfif1wS8c0om/LcRPJktOU
+	 xqrBkB1Y4/+ww==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: NeilBrown <neil@brown.name>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Ranjan Kumar <ranjan.kumar@broadcom.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Chandrakanth Patil <chandrakanth.patil@broadcom.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	corbet@lwn.net,
-	viro@zeniv.linux.org.uk,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] VFS: fix various typos in documentation for start_creating start_removing etc
-Date: Mon, 21 Dec 2026 11:59:15 -0500
-Message-ID: <20261221171316.1184659-640-sashal@kernel.org>
+	sathya.prakash@broadcom.com,
+	kashyap.desai@broadcom.com,
+	sumit.saxena@broadcom.com,
+	sreekanth.reddy@broadcom.com,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	mpi3mr-linuxdrv.pdl@broadcom.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.12] scsi: mpi3mr: Fix firmware event reference leak during cleanup
+Date: Mon, 21 Dec 2026 11:59:18 -0500
+Message-ID: <20261221171316.1184659-643-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,484 +78,717 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: NeilBrown <neil@brown.name>
+From: Ranjan Kumar <ranjan.kumar@broadcom.com>
 
-[ Upstream commit f8550827bf3df4c74040d5245d019908eceba4f7 ]
+[ Upstream commit 59f8c361872df3df9c47ad612a4562cd08441cc5 ]
 
-Various typos fixes.
-start_creating_dentry() now documented as *creating*, not *removing* the
-entry.
-Unwanted spaces in Documentation/filesystems/porting.rst removed.
+During firmware event cleanup, when an event is currently executing or
+pending at the SCSI mid-layer, the driver sets a discard flag and exits the
+cleanup routine early. This early exit skips the normal cancel path,
+resulting in the firmware event reference count not being decremented,
+leading to a reference leak.
 
-Signed-off-by: NeilBrown <neil@brown.name>
-Link: https://patch.msgid.link/20260904215142.1060510-2-neilb@ownmail.net
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Additionally, resolve the following concurrency issues in the firmware
+event handling paths:
+
+ 1. mpi3mr_cleanup_fwevt_list() read current_event locklessly. It is now
+    acquired under fwevt_lock.
+
+ 2. mpi3mr_dequeue_fwevt() dropped the reference before returning it,
+    risking a use-after-free. The drop is now moved into
+    mpi3mr_cancel_work().
+
+ 3. mpi3mr_fwevt_bh() dropped fwevt_lock mid-move, racing with unload.  The
+    move is now inlined under one continuous lock hold.
+
+ 4. pending_at_sml was read/written without a lock, risking an ABBA
+    deadlock. It is now protected by fwevt_lock throughout.
+
+ 5. mpi3mr_suspend() could unmap PCI resources before the event worker
+    finished. It now flushes the workqueue first.
+
+ 6. mpi3mr_report_tgtdev_to_host() and mpi3mr_remove_tgtdev_from_host()
+    could still set pending_at_sml and block in the SCSI mid-layer after a
+    stop or reset had already begun, deadlocking against the thread waiting
+    on that flag. Both now bail out beforehand once stop_drv_processing or
+    reset_in_progress is set.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260626114109.43685-1-ranjan.kumar@broadcom.com?part=7
+Closes: https://sashiko.dev/#/patchset/20260708183305.244485-1-ranjan.kumar@broadcom.com?part=7
+Closes: https://sashiko.dev/#/patchset/20260724102505.115136-1-ranjan.kumar@broadcom.com?part=7
+Co-developed-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Chandrakanth Patil <chandrakanth.patil@broadcom.com>
+Signed-off-by: Ranjan Kumar <ranjan.kumar@broadcom.com>
+Link: https://patch.msgid.link/20260916082705.44712-8-ranjan.kumar@broadcom.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `f8550827bf3d` to the checked-out **v7.3.6** tree. Its
-filesystem API documentation says `lookup_one_positive_killable()` can
-return a negative dentry, but the implementation drops that dentry and
-returns `ERR_PTR(-ENOENT)`. It also describes the arguments to
-`start_creating_dentry()` as removal targets. Both errors appear in the
-documentation generated from this checkout. The patch applies cleanly,
-and I verified that the C source is identical after stripping comments.
-[Lookup implementation](/home/sasha/linux-cve/fs/namei.c:3272) ·
-[Creation helper](/home/sasha/linux-cve/fs/namei.c:3552) · [Filesystem
-API documentation](/home/sasha/linux-cve/Documentation/filesystems/api-
-summary.rst:56)
+Backport `59f8c361872d` to the checked-out **Linux v7.3.6** tree. The
+decisive finding is a use-after-free risk in firmware-event cleanup.
+Cleanup can pass an event to `cancel_work_sync()` after surrendering its
+reference, while the worker can release the remaining references. The
+patch keeps the event alive through cancellation. It applies cleanly,
+and the patched driver compiled and linked into `mpi3mr.o`. [Local
+dequeue path](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:320)
+· [Local worker](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:2304)
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 1.1 | **Record:** Subsystem `VFS`. Action `fix`. The subject claims
-corrections to documentation for directory creation and removal helpers.
-|
-| 1.2 | **Record:** The complete trailers are `Signed-off-by: NeilBrown
-<neil@brown.name>`, the `Link:` to the original submission, and `Signed-
-off-by: Christian Brauner (Amutable) <brauner@kernel.org>`. There are no
-reporter, tester, formal reviewer, acknowledgment, `Fixes:`, or stable
-trailers. [Original submission](https://patch.msgid.link/20260904215142.
-1060510-2-neilb@ownmail.net) |
-| 1.3 | **Record:** The body identifies the incorrect removal wording
-and unwanted spaces in the porting guide. It gives no affected version,
-runtime symptom, reproducer, or crash trace. |
-| 1.4 | **Record:** The subject understates one correction. The diff
-also fixes the documented success result of
-`lookup_one_positive_killable()`. This is an API documentation defect
-that can be verified directly against the return path. |
+| 1.1 Subject | Subsystem `scsi: mpi3mr`, action **Fix**. The stated
+intent is to correct firmware-event reference handling during cleanup. |
+| 1.2 Tags | `Reported-by` Sashiko `<sashiko-bot@kernel.org>`. Three
+`Closes` entries identify the [v1 report](https://sashiko.dev/#/patchset
+/20260626114109.43685-1-ranjan.kumar@broadcom.com?part=7), [v2 report](h
+ttps://sashiko.dev/#/patchset/20260708183305.244485-1-
+ranjan.kumar@broadcom.com?part=7), and [v3 report](https://sashiko.dev/#
+/patchset/20260724102505.115136-1-ranjan.kumar@broadcom.com?part=7).
+`Co-developed-by` and first `Signed-off-by` Chandrakanth Patil
+`<chandrakanth.patil@broadcom.com>`. Further `Signed-off-by` entries are
+Ranjan Kumar `<ranjan.kumar@broadcom.com>` and Martin K. Petersen
+(Oracle) `<mkp@kernel.org>`. No `Fixes`, `Tested-by`, `Reviewed-by`,
+`Acked-by`, or `Cc: stable` trailer. The `Link` identifies the [v5 submi
+ssion](https://patch.msgid.link/20260916082705.44712-8-
+ranjan.kumar@broadcom.com). |
+| 1.3 Body | The author describes a leak on discard, unsafe event lookup
+and dequeue, a gap between list removal and publication of the running
+event, a reset/worker deadlock, and suspend proceeding before the worker
+finishes. The message supplies no affected release, crash trace,
+reproducer, or hardware test result. |
+| 1.4 Underlying fix | The original discard branch takes no cleanup-
+owned reference. The worker still releases the allocation and workqueue
+references when it finishes. I could verify the lifetime race, but could
+not establish a leak from that early return alone. In the patched
+branch, the new `put` balances the **new** cleanup `get`. This
+distinction also came up in the [v1 review](https://lore.kernel.org/r/20
+260626120304.EC29F1F000E9@smtp.kernel.org). |
 
-### Phase 2 — Diff analysis
+## Phase 2 — Diff and ownership
 
-| Step | Record |
+**2.1 Record:** `mpi3mr_os.c` changes by +93/−46 and
+`mpi3mr_transport.c` by +16/−4, totaling **+109/−50 across 18 hunks**.
+The change stays within one driver. It removes one helper and changes
+eight functions.
+
+| 2.2 Record: affected function | Before → after |
 |---|---|
-| 2.1 | **Record:** `Documentation/filesystems/porting.rst` changes by
-+5/−5 and `fs/namei.c` by +17/−17. All 22 replacements are in prose.
-Eleven functions have edited kernel-doc comments. |
-| 2.2 | **Record:** The porting guide repairs four `mandatory` labels
-and one spelling error. `end_dirop()` gains proper parameter markup and
-corrected grammar. `lookup_one_unlocked()` and
-`lookup_one_positive_killable()` gain a spelling correction, and the
-latter’s return description changes to a positive dentry on success.
-`start_creating()` gains an access-or-create summary. `start_removing()`
-and the four `_killable` and `_noperm` variants fix “lookup in
-performed.” `start_creating_dentry()` corrects its summary, both
-parameters and locking prose. `start_removing_dentry()` corrects its
-locking prose. |
-| 2.3 | **Record:** The substantive defects concern return values and
-operation direction. The positive lookup converts a negative result to
-`-ENOENT`. The dentry-based creation helper validates the child, rejects
-a positive child with `-EEXIST`, and returns a reference to a valid
-negative child. |
-| 2.4 | **Record:** Runtime regression risk is negligible. One wording
-limitation remains. The new “access or create” summary is accurate for
-`start_creating()`, which accepts an existing name. For
-`start_creating_dentry()`, the detailed negative-child requirement is
-more precise than the new summary. |
+| `mpi3mr_fwevt_del_from_list`, `mpi3mr_fwevt_bh` | The worker removed
+the event under the lock and published `current_event` afterward. It now
+performs both operations under one lock hold. On exit it clears
+`current_event` under that lock before dropping the allocation
+reference. |
+| `mpi3mr_dequeue_fwevt`, `mpi3mr_cancel_work` | Dequeue used to drop
+the list reference before returning the pointer. It now transfers that
+reference to cancellation. Cancellation drops the caller’s reference
+after `cancel_work_sync()` returns. If it canceled pending work, it also
+releases the two references the worker would have consumed. |
+| `mpi3mr_cleanup_fwevt_list` | Cleanup now checks the list and running-
+event state under `fwevt_lock`, takes a reference while looking up
+`current_event`, and reads `pending_at_sml` under the lock. The discard
+and cancellation exits both release the acquired reference. |
+| `mpi3mr_remove_tgtdev_from_host`, `mpi3mr_report_tgtdev_to_host` | The
+direct SCSI paths now check stop/reset before marking the event pending.
+They protect the pending-state transitions and release the lock before
+calling `scsi_remove_target()` or `scsi_scan_target()`. The report path
+rolls back `host_exposed` if it backs out. |
+| `mpi3mr_sas_port_add`, `mpi3mr_sas_port_remove` | Both protect the
+pending-state updates and snapshot `discard` under the event lock. SAS
+operations and diagnostic printing run outside it. Patch 7 adds no
+stop/reset guard before `sas_rphy_add()`. |
+| `mpi3mr_suspend` | After event cleanup, suspend now flushes the event
+workqueue before controller and PCI resource teardown. |
 
-### Phase 3 — Git history
+**2.3 Record:** The verified defect is a reference-ownership race.
+Allocation starts with one reference, list insertion adds one, and
+queueing adds one. In v7.3.6, dequeue can give up the list reference
+while cleanup still needs the embedded `work_struct`. The worker can
+finish and drop the other two. The candidate maintains one cleanup-owned
+reference across that interval. [Allocation and
+queueing](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:210) ·
+[Cancellation semantics](/home/sasha/linux-cve/kernel/workqueue.c:4552)
 
-| Step | Record |
+**2.4 Record:** The reference accounting checks out for pending,
+running, and discarded events. The lock covers the handoff without
+spanning synchronous cancellation or SCSI calls. Residual concerns are
+the breadth of the change, a `discard` write still outside `fwevt_lock`,
+and incomplete SAS reset coverage in this commit alone. I found no
+evidence that those residual issues invalidate the ownership correction.
+
+## Phase 3 — Git history
+
+| Step | Record: |
 |---|---|
-| 3.1 | **Record:** Line blame and release-tag ancestry date the lookup-
-interface and porting-guide typos to v6.16 (`5741909697a3`,
-`fa6fe07d1536`, `06c567403ae5`). The killable lookup’s parameter typo
-arrived with the helper in v6.18 (`17eb98d6b517`). The directory-
-operation comments arrived in v6.19 (`4037d966f034`, `7ab96df840e6`,
-`bd6ede8a06e8`, `ff7c4ea11a05`, `c9ba789dad15`, `f046fbb4d81d`,
-`7bb1eb45e43c`). The incorrect lookup return sentence and final
-malformed porting label arrived in v7.1 (`c025a5331412`,
-`4d94ce88c77e`). All are ancestors of this checkout. |
-| 3.2 | **Record:** There is no `Fixes:` target. Inspecting the
-originating diffs independently confirmed that `17eb98d6b517` introduced
-the negative-to-`-ENOENT` behavior and `c025a5331412` later introduced
-the contradictory return sentence. |
-| 3.3 | **Record:** Recent local history includes other namei kernel-doc
-edits and porting-guide spelling fixes. They address different passages.
-The candidate was the first patch in a larger upstream series. |
-| 3.4 | **Record:** NeilBrown is a regular contributor to this code. The
-scoped author history includes `536227b814bd`, adding
-`vfs_lookup_open()` for NFSD, as well as the original positive-lookup
-helper. The local VFS maintainer entry lists Alexander Viro and
-Christian Brauner. [MAINTAINERS](/home/sasha/linux-
-cve/MAINTAINERS:10061) |
-| 3.5 | **Record:** The candidate references no prerequisite commit and
-introduces no symbol. All documented helpers exist locally. Applying the
-patch alone confirmed its independence from the rest of the series. |
+| 3.1 Blame | `13ef29ea4aa0` introduced the dequeue-time `put` in the
+v5.14 development cycle. `2f9c4d520aa6` introduced the suspend cleanup
+sequence in that cycle. `580e6742205e` introduced the present
+pending/discard handling in the v5.18 cycle. `42fc9fee116f` introduced
+the SAS port pending-state accesses in the v6.1 cycle. All four are
+ancestors of this checkout. |
+| 3.2 Introducing fix | There is no `Fixes` trailer to follow. Blame
+independently identified `580e6742205e`, whose author reported an
+**observed deadlock** between controller reset and SCSI device
+addition/removal. That is evidence for the underlying failure class.
+[Original deadlock report](https://lore.kernel.org/r/20220210095817.2282
+8-2-sreekanth.reddy@broadcom.com) |
+| 3.3 File history | Local `ea349c98f520` protects the workqueue pointer
+during enqueue. `139f57343b3d6` protects a SCSI target during refresh,
+and `419d129f970a` fixes a target-device reference in SAS port addition.
+Each addresses a different object or reference. |
+| 3.4 Author | Ranjan Kumar is a recurring mpi3mr contributor. The
+scoped author log includes controller-reset, queue, and firmware
+changes. Local `MAINTAINERS` lists other Broadcom developers as driver
+maintainers and names final signatory Martin K. Petersen as a SCSI
+maintainer. [Driver maintainers](/home/sasha/linux-cve/MAINTAINERS:5515)
+· [SCSI maintainers](/home/sasha/linux-cve/MAINTAINERS:24586) |
+| 3.5 Dependencies | The lock, kref helpers, pending flag, and ordered
+workqueue exist locally. The candidate applies and builds independently
+of the preceding six series patches. The following commit,
+`29e3f0856e85`, adds the complementary stop/reset guard on SAS port
+registration. |
 
-### Phase 4 — Mailing-list investigation
+## Phase 4 — Mailing-list evidence
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 4.1 | **Record:** `b4 dig` matched v4 patch 1/7 by patch ID. The
-archive contains v1 through v4. On v1, Christian Brauner pointed out
-`filesysmtem` and a missed `qstr olding` typo. V2 incorporated both. V2,
-v3 and v4 have identical patch IDs. V4 was the latest matching
-submission found. [Brauner’s
-review](https://lore.kernel.org/all/20260722-bonzen-wohlmeinend-
-mitinhaber-dd3fc5948605@brauner/) · [V4 submission](https://patch.msgid.
-link/20260904215142.1060510-2-neilb@ownmail.net) |
-| 4.2 | **Record:** `b4 dig -w` identified Viro, Brauner, Jan Kara, Jeff
-Layton, Amir Goldstein, Miklos Szeredi, NeilBrown, `linux-fsdevel`, and
-`linux-kernel`. Brauner’s reply establishes actual review of this patch.
-The recipient list alone establishes who received it. |
-| 4.3 | **Record:** The commit’s link leads to the patch submission. The
-retrieved discussion documents the wording defects. It supplies no
-separate bug report, affected-user count, or runtime incident. |
-| 4.4 | **Record:** The other six v4 patches concern dcache and
-directory-locking work, including `d_splice_alias()`,
-`d_alloc_trylock()`, `d_duplicate()`, `LOOKUP_SHARED`, and lock
-tracking. None is needed to correct the existing text. [Series cover
-letter](https://lore.kernel.org/linux-
-fsdevel/20260904215142.1060510-1-neilb@ownmail.net/) |
-| 4.5 | **Record:** The targeted stable-list searches returned no
-matching discussion. I found no stable nomination or objection specific
-to this patch in the retrieved mail. Archive-wide absence remains
-unverified. |
+| 4.1 Submission and revisions | `b4 dig -c 59f8c361872d` matched v5
+07/10 by exact patch ID. `b4 dig -a` also grouped unrelated older series
+under the generic cover title. Exact-subject archive results and the
+cover letter verified the actual progression from v1 through v5. V5 was
+the latest matching revision found.
+[Patch](https://lore.kernel.org/linux-
+scsi/20260916082705.44712-8-ranjan.kumar@broadcom.com/) · [Revision
+history](https://lore.kernel.org/linux-
+scsi/20260916082705.44712-1-ranjan.kumar@broadcom.com/) |
+| 4.2 Recipients | `b4 dig -w` listed linux-scsi, Martin Petersen,
+driver maintainer Sathya Prakash, Chandrakanth Patil, Ranjan Kumar,
+`vishakhavc@google.com`, `ipylypiv@google.com`, and Sashiko. The v5
+thread yielded no independent test report, formal review, NAK, or stable
+nomination. |
+| 4.3 Reports | Sashiko flagged the unbalanced extra `put` in v1,
+incomplete worker-side locking and unsafe dequeue in v2, and the reset
+and suspend hazards in v3. These were automated code-review findings. I
+found no sanitizer trace or affected-user count for this candidate. [v1
+review](https://lore.kernel.org/r/20260626120304.EC29F1F000E9@smtp.kerne
+l.org) · [v2 review](https://lore.kernel.org/r/20260708195940.792641F000
+E9@smtp.kernel.org) · [v3 review](https://lore.kernel.org/r/202607241102
+25.E344D1F01830@smtp.kernel.org) |
+| 4.4 Series context | The v4 discussion distinguishes a separate leak
+when enqueue finds no workqueue and identifies the SAS deadlock concern.
+Inspection of final patch 8 confirms the additional guard in
+`mpi3mr_sas_port_add()`. Its final diff does not add a corresponding
+removal guard. Patch 7 provides the event-lifetime fix on its own.
+[Author’s reply](https://lore.kernel.org/r/CAMFBP8MS97afjKPdmGOGECnMsXww
+yAWvbyawyFrzxyQqk8ZSfQ@mail.gmail.com) · [Final patch 8](https://patch.m
+sgid.link/20260916082705.44712-9-ranjan.kumar@broadcom.com) |
+| 4.5 Stable discussion | The stable-list search recovered discussion of
+the earlier cancellation-deadlock fix. I could not verify a candidate-
+specific nomination or objection. Neither is a basis for the verdict.
+[Earlier stable-list posting](https://lore.kernel.org/stable/20220412062
+953.265790600@linuxfoundation.org/) |
 
-### Phase 5 — Code semantics
+## Phase 5 — Call paths
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 5.1 | **Record:** The eleven documented functions are `end_dirop()`,
-`lookup_one_unlocked()`, `lookup_one_positive_killable()`, and the
-`start_creating` / `start_removing` pairs in their base, `_killable`,
-`_noperm`, and `_dentry` forms. |
-| 5.2 | **Record:** Direct caller tracing found `end_dirop()` in VFS
-cleanup paths and the inline end helpers. `lookup_one_unlocked()` has
-callers in exportfs, NFSD, overlayfs, ksmbd, and the VFS positive-lookup
-wrapper. `ovl_check_whiteouts()` calls `lookup_one_positive_killable()`.
-The base create/remove helpers serve cachefiles, NFSD, and overlayfs.
-Btrfs subvolume operations call the killable pair. The noperm pair
-serves POSIX message queues and ksmbd, with XFS calling the creation
-form and NFSD the removal form. eCryptfs calls both dentry forms.
-AppArmor, cachefiles, overlayfs, and ksmbd also call the removal form. |
-| 5.3 | **Record:** The lookup helpers validate the name and consult the
-dcache before a slow lookup. The positive-only helper adds a negative-
-dentry check and `dput()`. The named directory-operation helpers use
-`start_dirop()` or `__start_dirop()` for parent locking and lookup. The
-dentry variants lock and validate the supplied child. `end_dirop()`
-unlocks and drops the reference on success. |
-| 5.4 | **Record:** A verified userspace path is `mkdirat()` →
-`filename_mkdirat()` → `vfs_mkdir()` → eCryptfs `->mkdir` →
-`ecryptfs_start_creating_dentry()` → `start_creating_dentry()`. The
-eCryptfs caller then uses the returned child for a lower-filesystem
-`vfs_mkdir()`. This confirms the creation contract. The documentation
-defect itself has no syscall trigger. [VFS dispatch](/home/sasha/linux-
-cve/fs/namei.c:5415) · [eCryptfs caller](/home/sasha/linux-
-cve/fs/ecryptfs/inode.c:506) |
-| 5.5 | **Record:** The sibling `lookup_one_positive_unlocked()` also
-drops a negative dentry, returns `-ENOENT`, and already documents a
-positive success result. The ordinary `lookup_one_unlocked()`
-legitimately documents a possible negative result. [Sibling
-implementations](/home/sasha/linux-cve/fs/namei.c:3311) |
+| 5.1 Functions | The nine affected function names, including the
+removed helper, are recorded in Phase 2. No public API is added. |
+| 5.2 Callers | `mpi3mr_cleanup_fwevt_list()` uses both dequeue and
+cancel. Its callers are PCI remove, shutdown, suspend, and
+`mpi3mr_soft_reset_handler()`. The ordered worker calls
+`mpi3mr_fwevt_bh()`, formerly the caller of the deleted helper. Target
+reporting runs from the event dispatcher, target refresh, and device-
+status/info handlers. Removal also runs from SAS/PCIe topology handling,
+SAS-address removal, and driver teardown. SAS port helpers serve target
+and expander management. PCI PM registers the suspend callback. |
+| 5.3 Callees | The relevant operations are kref get/put and final
+`kfree`, `cancel_work_sync()`, SCSI scan/removal, SAS
+registration/removal, `flush_workqueue()`, and PCI cleanup. The latter
+unmaps `sysif_regs`. [PCI cleanup](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:4221) |
+| 5.4 Reachability | Firmware notification → `mpi3mr_handle_events()` →
+`mpi3mr_os_handle_events()` → queued work → `mpi3mr_fwevt_worker()` →
+bottom half. Independently, the registered SCSI error-handler host reset
+calls `mpi3mr_soft_reset_handler()`, which invokes cleanup. System
+suspend and driver unbind also reach cleanup through registered
+callbacks. [Host reset](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:4439) · [Reset
+cleanup](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_fw.c:5696) ·
+[PCI callbacks](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:6165) |
+| 5.5 Similar patterns | The direct SCSI and SAS paths both manipulate
+`pending_at_sml`. The sibling `mpt3sas` driver also has list removal,
+current-event tracking, and synchronous cancellation. That comparison
+establishes a similar pattern only. [Sibling dequeue](/home/sasha/linux-
+cve/drivers/scsi/mpt3sas/mpt3sas_scsih.c:3768) |
 
-### Phase 6 — Applicability to this checkout
+## Phase 6 — Local applicability
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 6.1 | **Record:** `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Every changed passage is present with its old wording,
-including both substantive errors. |
-| 6.2 | **Record:** `git apply --check --verbose` passed. The porting-
-guide hunks matched directly. Every `fs/namei.c` hunk matched with a
-six-line offset. I also applied the upstream diff to temporary copies of
-both files from `HEAD`. No adjustment was necessary. |
-| 6.3 | **Record:** The local history contains earlier documentation
-work, notably `c025a5331412` and `38b4ee06d15a`. Inspection of the
-current text confirms that neither supplied an equivalent correction. |
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile agrees. The checkout contains the dequeue-
+time `put`, unpinned `current_event` lookup, split worker handoff, and
+suspend cleanup without the flush. [Local cleanup](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/mpi3mr_os.c:380) · [Local
+suspend](/home/sasha/linux-cve/drivers/scsi/mpi3mr/mpi3mr_os.c:5874) |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted every hunk with line offsets only. I applied the
+patch to a disposable copy and built the complete x86-64 `mpi3mr.o`
+against the checkout’s generated headers. The local `.config` disables
+mpi3mr, so the isolated Kbuild invocation explicitly selected it as a
+module. |
+| 6.3 Equivalent fix | The candidate is outside `HEAD` ancestry. More
+importantly, direct source inspection confirms that the unsafe ownership
+sequence persists despite the related workqueue-pointer fix. |
 
-### Phase 7 — Subsystem and maintainers
+## Phase 7 — Subsystem
 
-| Step | Record |
+**7.1 Record:** **IMPORTANT, driver-specific.** `CONFIG_SCSI_MPI3MR`
+controls the Broadcom MPI3 Storage and RAID controller driver and
+depends on PCI and SCSI. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/scsi/mpi3mr/Kconfig:3)
+
+**7.2 Record:** The latest 20 driver commits show active maintenance,
+including fixes for PCI recovery, firmware-event enqueue, topology
+handling, and target references. Blame establishes that the ownership
+issue predates this recent activity.
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
 |---|---|
-| 7.1 | **Record:** **CORE** subsystem, VFS pathname lookup and
-directory operations. The affected audience is narrower: readers of the
-exported filesystem API documentation and porting guide. |
-| 7.2 | **Record:** The local `fs/` and `fs/namei.c` histories show
-active maintenance. Recent namei work includes `49b4791b48c1` on stale
-RCU-walk inodes and `e02bbfd940f5` on `atomic_open()` documentation.
-Neither intersects the corrected contracts. |
+| 8.1 Population | Systems using a supported controller with mpi3mr
+enabled. The suspend change additionally concerns systems using that PM
+path. |
+| 8.2 Trigger | Event processing must overlap cleanup during reset,
+removal, shutdown, or suspend. Error recovery supplies a kernel-driven
+path, and suspend or unbind supplies an administrative path. Trigger
+frequency and a direct unprivileged trigger are unverified. |
+| 8.3 Severity | **HIGH** for the event use-after-free. A reset/worker
+deadlock can also prevent controller recovery. The earlier commit
+records an observed deadlock. No crash or hang was reproduced on v7.3.6
+during this review. |
+| 8.4 Balance | **High benefit, medium regression risk.** The patch
+closes a concrete lifetime hole in storage recovery and teardown. Its
+locking changes span both transport paths, and suspend gains a
+synchronous wait. The clean application, successful build, and balanced
+references on each exit favor inclusion. |
 
-### Phase 8 — Impact and risk
+## Phase 9 — Stable criteria and decision
 
-| Step | Record |
+**9.1 Record:** The strongest evidence for inclusion is the local
+unowned event pointer, its independently executing worker, and a fix
+that keeps the object alive through cancellation. The main reservations
+are the patch size, lack of hardware runtime verification, and remaining
+SAS and `discard` synchronization concerns. The claimed original
+discard-path leak is unnecessary to the decision.
+
+| 9.2 Record: stable criterion | Result |
 |---|---|
-| 8.1 | **Record:** Filesystem developers and maintainers who consult
-this tree’s API reference or porting guide receive the benefit. The
-filesystem API summary explicitly imports exported kernel-doc from
-`fs/namei.c`. |
-| 8.2 | **Record:** Reading or generating the documentation exposes the
-contradictions. No special configuration, privilege, timing condition,
-or filesystem operation is required to encounter the text. Reader
-frequency is unverified. |
-| 8.3 | **Record:** **LOW** severity. The demonstrated failure is
-incorrect API guidance. I found no evidence of a crash, security issue,
-data loss, or caller malfunction caused by it. |
-| 8.4 | **Record:** The benefit is modest and concrete: the published
-return and parameter descriptions agree with the implementation. Runtime
-risk is negligible. Focused rendering tests passed, and comment-stripped
-C compared byte-for-byte identical. |
+| Obviously correct and tested | **FAIL** on the full criterion.
+Reference accounting was verified and compilation passed. Runtime
+testing of the concurrency and suspend changes remains unverified. |
+| Fixes a real bug affecting users | **PASS.** Registered storage-
+recovery and teardown paths use an event whose lifetime cleanup does not
+own. |
+| Important issue | **PASS.** The verified defect is kernel use-after-
+free risk on a storage controller. |
+| Small and contained | **FAIL** on size. The change is confined to one
+driver, but +109/−50 exceeds the local rule of 100 lines including
+context. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:8) |
+| No new features or APIs | **PASS.** The changes govern existing event
+ownership, synchronization, and teardown. |
+| Applies to this tree | **PASS.** Clean application and successful
+driver-object build on v7.3.6. |
 
-### Phase 9 — Stable-rule assessment
+**9.3 Record:** No device-ID, quirk, device-tree, build-fix, or
+documentation exception applies.
 
-**9.1 Record:** Evidence for backporting includes two verifiable API
-documentation errors, an affected local tree, maintainer feedback
-incorporated into the patch, successful rendering checks, and a clean
-standalone application. The limiting factors are low severity, the broad
-`_dentry` summary, and the size of the diff when printed with standard
-context. Independent runtime testing and downstream incidents remain
-unverified.
+**9.4 Record:** The verified memory-lifetime defect warrants backporting
+this commit to v7.3.6. Its ownership fix stands independently of the
+separate SAS registration guard.
 
-**9.2 Record:**
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The substantive corrections
-match the helper bodies. Kernel-doc extraction passed with warnings
-treated as errors, and Docutils verified the four repaired labels. |
-| Fixes a real defect affecting users | PASS | The filesystem API
-reference generated from v7.3.6 advertises a return value the
-implementation rejects. The creation helper documents the opposite
-operation for its arguments. |
-| Fixes a serious operational issue | FAIL | The verified impact is
-documentation accuracy, with low severity. |
-| Small and contained | PASS | Twenty-two text lines replaced across two
-files. The local rules specify 100 lines including context. The default
-three-line-context diff has 142 hunk lines. The identical edit with one
-line of context has 79 and also passes `git apply --check`. |
-| No new feature or API | PASS | Function declarations, implementations,
-and exported interfaces are unchanged. |
-| Applies to the local tree | PASS | Both the dry run and application to
-temporary copies of the v7.3.6 files succeeded. |
-
-**9.3 Record:** The requested **documentation-fix exception** applies.
-The local stable rules exclude trivial spelling or whitespace changes
-*without user benefit*. Correcting the published success result of an
-exported helper gives this patch a benefit independent of its spelling
-fixes. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:30)
-
-**9.4 Record:** Backport this standalone documentation correction to
-v7.3.6. Its technical justification is the accuracy of the API reference
-shipped for this tree.
-
-### Verification
+## Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the exact non-merge commit by a path-limited subject
-search on `origin/master`. Read the full message, author, and trailers
-with `git show` and `git log`. |
-| 2 | Inspected every hunk and the per-file `--numstat`. Read the local
-lookup, creation, removal, and cleanup bodies. `git diff --check`
-passed. |
-| 3 | Ran line-limited `git blame` on both files, inspected the
-originating commits, and checked ancestry against `HEAD` and the release
-boundaries. Ran path-limited recent-history, author, and helper-name
-searches. Matched the maintainer roles against local `MAINTAINERS`. |
-| 4 | Ran `b4 dig` by commit, then `-a`, `-w`, and `-m`. Read the
-13-message v4 thread and Brauner’s v1 reply. Retrieved all four
-submissions with `lei` and compared patch IDs. The direct web fetch
-failed, raw HTTP returned 403, and some `b4` requests returned 503. The
-retrieved mail establishes the review findings above. Targeted stable-
-list queries returned no hits. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-inspection to map callers and callees, trace the eCryptfs `mkdirat()`
-path, inspect overlayfs’s positive-lookup caller, and compare sibling
-helpers. |
-| 6 | Checked `git describe HEAD`, the Makefile version, the affected
-passages, and recent history for both files. Ran a verbose apply check
-and applied the diff in a temporary directory. A final diff check
-confirmed the two checkout files remained untouched. |
-| 7 | Read the VFS maintainer entry and filesystem API-summary
-directive. Examined the latest 20 `fs/` commits and recent `fs/namei.c`
+| 1 | Matched the exact subject on the named upstream ref. Read `git
+show` for the author, body, and every trailer. The matching project
+directory had no memory index. |
+| 2 | Read the full diff, `--numstat`, all 18 hunks, and the local
+allocation, enqueue, dequeue, cancellation, bottom-half, and worker
+bodies. Traced references through completion, cancellation, and discard.
+|
+| 3 | Ran targeted blame on both files, inspected the introducing and
+related commits, checked release boundaries with `merge-base --is-
+ancestor`, and read path-limited file, author, and function-name
 history. |
-| 8 | Generated kernel-doc for all eleven helpers before and after with
-`-Werror`. Both runs passed, and the corrected contract appeared in the
-output. Docutils recognized zero of the four old labels as bold
-`mandatory` and all four after patching. GCC’s comment-stripped C output
-was identical, 114,123 bytes on each side. |
-| 9 | Read the checkout’s stable rules, counted diff hunk lines with
-context, and checked applicability at each context width. A full kernel
-build and full Sphinx build were not run. The decision rests on the
-verified contracts, targeted documentation tests, and local
-applicability. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Read the v5 thread, cover letter,
+earlier review replies, and final patch 8. Direct archive requests
+returned HTTP 403 on several searches, Sashiko rate-limited follow-up
+API reads, and initial b4 library queries failed during initialization.
+The initialized b4 client recovered the revision and review evidence.
+Candidate-specific stable-list discussion remains unverified. |
+| 5 | Used `git grep`, `rg`, and function bodies because semcode was
+unavailable. Checked the worker, reset, SCSI, SAS, PM and unbind paths,
+the sibling driver, and `cancel_work_sync()` semantics. |
+| 6 | Verified the tag, SHA, Makefile version, ancestry, original
+source, and clean patch application. `/tmp` inode exhaustion initially
+blocked the sandbox and first scratch build. Retried in a workspace
+temporary directory, built the patched driver object, and confirmed the
+tracked driver files matched `HEAD` afterward. |
+| 7–8 | Checked Kconfig, `MAINTAINERS`, 20 path-limited driver commits,
+PCI callback registration, the SCSI host-reset callback, suspend
+ordering, and PCI unmapping. Hardware behavior, field incidence, and
+unprivileged triggering were not verified. |
+| 9 | Compared the verified behavior and patch size with the checkout’s
+stable rules. The decision rests on the locally demonstrated ownership
+error and independently applicable fix. |
 
 **YES**
 
- Documentation/filesystems/porting.rst | 10 ++++----
- fs/namei.c                            | 34 +++++++++++++--------------
- 2 files changed, 22 insertions(+), 22 deletions(-)
+ drivers/scsi/mpi3mr/mpi3mr_os.c        | 139 +++++++++++++++++--------
+ drivers/scsi/mpi3mr/mpi3mr_transport.c |  20 +++-
+ 2 files changed, 109 insertions(+), 50 deletions(-)
 
-diff --git a/Documentation/filesystems/porting.rst b/Documentation/filesystems/porting.rst
-index de96b6745600b..cdb9a437cab23 100644
---- a/Documentation/filesystems/porting.rst
-+++ b/Documentation/filesystems/porting.rst
-@@ -1203,16 +1203,16 @@ will fail-safe.
+diff --git a/drivers/scsi/mpi3mr/mpi3mr_os.c b/drivers/scsi/mpi3mr/mpi3mr_os.c
+index bdb11f4b45f97..36102e12489ac 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr_os.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_os.c
+@@ -283,32 +283,6 @@ void mpi3mr_hdb_trigger_data_event(struct mpi3mr_ioc *mrioc,
+ 	mpi3mr_fwevt_add_to_list(mrioc, fwevt);
+ }
  
- ---
+-/**
+- * mpi3mr_fwevt_del_from_list - Delete firmware event from list
+- * @mrioc: Adapter instance reference
+- * @fwevt: Firmware event reference
+- *
+- * Delete the given firmware event from the firmware event list.
+- *
+- * Return: Nothing.
+- */
+-static void mpi3mr_fwevt_del_from_list(struct mpi3mr_ioc *mrioc,
+-	struct mpi3mr_fwevt *fwevt)
+-{
+-	unsigned long flags;
+-
+-	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
+-	if (!list_empty(&fwevt->list)) {
+-		list_del_init(&fwevt->list);
+-		/*
+-		 * Put fwevt reference count after
+-		 * removing it from fwevt_list
+-		 */
+-		mpi3mr_fwevt_put(fwevt);
+-	}
+-	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
+-}
+-
+ /**
+  * mpi3mr_dequeue_fwevt - Dequeue firmware event from the list
+  * @mrioc: Adapter instance reference
+@@ -328,11 +302,7 @@ static struct mpi3mr_fwevt *mpi3mr_dequeue_fwevt(
+ 		fwevt = list_first_entry(&mrioc->fwevt_list,
+ 		    struct mpi3mr_fwevt, list);
+ 		list_del_init(&fwevt->list);
+-		/*
+-		 * Put fwevt reference count after
+-		 * removing it from fwevt_list
+-		 */
+-		mpi3mr_fwevt_put(fwevt);
++
+ 	}
+ 	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
  
--** mandatory**
-+**mandatory**
+@@ -366,6 +336,11 @@ static void mpi3mr_cancel_work(struct mpi3mr_fwevt *fwevt)
+ 		 */
+ 		mpi3mr_fwevt_put(fwevt);
+ 	}
++
++	/*
++	 * Drop the reference count that was acquired by the caller.
++	 */
++	mpi3mr_fwevt_put(fwevt);
+ }
  
- lookup_one(), lookup_one_unlocked(), lookup_one_positive_unlocked() now
- take a qstr instead of a name and len.  These, not the "one_len"
- versions, should be used whenever accessing a filesystem from outside
--that filesysmtem, through a mount point - which will have a mnt_idmap.
-+that filesystem, through a mount point - which will have a mnt_idmap.
- 
- ---
- 
--** mandatory**
-+**mandatory**
- 
- Functions try_lookup_one_len(), lookup_one_len(),
- lookup_one_len_unlocked() and lookup_positive_unlocked() have been
-@@ -1229,7 +1229,7 @@ already been performed such as after vfs_path_parent_lookup()
- 
- ---
- 
--** mandatory**
-+**mandatory**
- 
- d_hash_and_lookup() is no longer exported or available outside the VFS.
- Use try_lookup_noperm() instead.  This adds name validation and takes
-@@ -1370,7 +1370,7 @@ similar.
- 
- ---
- 
--** mandatory**
-+**mandatory**
- 
- lock_rename(), lock_rename_child(), unlock_rename() are no
- longer available.  Use start_renaming() or similar.
-diff --git a/fs/namei.c b/fs/namei.c
-index 2f877ed843dbd..9a0cb8775448f 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -2952,8 +2952,8 @@ struct dentry *start_dirop(struct dentry *parent, struct qstr *name,
-  * end_dirop - signal completion of a dirop
-  * @de: the dentry which was returned by start_dirop or similar.
-  *
-- * If the de is an error, nothing happens. Otherwise any lock taken to
-- * protect the dentry is dropped and the dentry itself is release (dput()).
-+ * If the @de is an error, nothing happens. Otherwise any lock taken to
-+ * protect the dentry is dropped and the dentry itself is released (dput()).
-  */
- void end_dirop(struct dentry *de)
+ /**
+@@ -380,17 +355,44 @@ static void mpi3mr_cancel_work(struct mpi3mr_fwevt *fwevt)
+ void mpi3mr_cleanup_fwevt_list(struct mpi3mr_ioc *mrioc)
  {
-@@ -3216,7 +3216,7 @@ EXPORT_SYMBOL(lookup_one);
- /**
-  * lookup_one_unlocked - lookup single pathname component
-  * @idmap:	idmap of the mount the lookup is performed from
-- * @name:	qstr olding pathname component to lookup
-+ * @name:	qstr holding pathname component to lookup
-  * @base:	base directory to lookup from
-  *
-  * This can be used for in-kernel filesystem clients such as file servers.
-@@ -3249,7 +3249,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);
- /**
-  * lookup_one_positive_killable - lookup single pathname component
-  * @idmap:	idmap of the mount the lookup is performed from
-- * @name:	qstr olding pathname component to lookup
-+ * @name:	qstr holding pathname component to lookup
-  * @base:	base directory to lookup from
-  *
-  * This helper will yield ERR_PTR(-ENOENT) on negatives. The helper returns
-@@ -3265,7 +3265,7 @@ EXPORT_SYMBOL(lookup_one_unlocked);
-  * the i_rwsem itself if necessary.  If a fatal signal is pending or
-  * delivered, it will return %-EINTR if the lock is needed.
-  *
-- * Returns: A dentry, possibly negative, or
-+ * Returns: A positive dentry, or
-  *	   - same errors as lookup_one_unlocked() or
-  *	   - ERR_PTR(-EINTR) if a fatal signal is pending.
-  */
-@@ -3387,7 +3387,7 @@ struct dentry *lookup_noperm_positive_unlocked(struct qstr *name,
- EXPORT_SYMBOL(lookup_noperm_positive_unlocked);
+ 	struct mpi3mr_fwevt *fwevt = NULL;
++	unsigned long flags;
+ 
++	/*
++	 * Safely read current_event under lock to prevent TOCTOU race
++	 * with the firmware event worker thread.
++	 */
++	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
+ 	if ((list_empty(&mrioc->fwevt_list) && !mrioc->current_event) ||
+-	    !mrioc->fwevt_worker_thread)
++	    !mrioc->fwevt_worker_thread) {
++		spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
+ 		return;
++	}
++	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
+ 
+ 	while ((fwevt = mpi3mr_dequeue_fwevt(mrioc)))
+ 		mpi3mr_cancel_work(fwevt);
+ 
+-	if (mrioc->current_event) {
+-		fwevt = mrioc->current_event;
++	/*
++	 * Safely read current_event under lock to prevent TOCTOU race
++	 * with the firmware event worker thread.
++	 */
++	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
++	fwevt = mrioc->current_event;
++	if (fwevt) {
++		/*
++		 * Take a reference to ensure the event is not freed by the
++		 * worker thread while we are evaluating or cancelling it.
++		 */
++		mpi3mr_fwevt_get(fwevt);
++	}
++	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
++
++	if (fwevt) {
++		bool pending_at_sml;
++
+ 		/*
++		 * Read pending_at_sml under lock to avoid a stale value.
++		 *
+ 		 * Don't call cancel_work_sync() API for the
+ 		 * fwevt work if the controller reset is
+ 		 * get called as part of processing the
+@@ -398,8 +400,13 @@ void mpi3mr_cleanup_fwevt_list(struct mpi3mr_ioc *mrioc)
+ 		 * waiting for device add/remove APIs to complete.
+ 		 * Otherwise we will see deadlock.
+ 		 */
+-		if (current_work() == &fwevt->work || fwevt->pending_at_sml) {
++		spin_lock_irqsave(&mrioc->fwevt_lock, flags);
++		pending_at_sml = fwevt->pending_at_sml;
++		spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
++
++		if (current_work() == &fwevt->work || pending_at_sml) {
+ 			fwevt->discard = 1;
++			mpi3mr_fwevt_put(fwevt);
+ 			return;
+ 		}
+ 
+@@ -913,6 +920,8 @@ void mpi3mr_remove_tgtdev_from_host(struct mpi3mr_ioc *mrioc,
+ 	struct mpi3mr_tgt_dev *tgtdev)
+ {
+ 	struct mpi3mr_stgt_priv_data *tgt_priv;
++	unsigned long flags;
++	bool discard = false;
+ 
+ 	ioc_info(mrioc, "%s :Removing handle(0x%04x), wwid(0x%016llx)\n",
+ 	    __func__, tgtdev->dev_handle, (unsigned long long)tgtdev->wwid);
+@@ -925,17 +934,27 @@ void mpi3mr_remove_tgtdev_from_host(struct mpi3mr_ioc *mrioc,
+ 	if (!mrioc->sas_transport_enabled || (tgtdev->dev_type !=
+ 	    MPI3_DEVICE_DEVFORM_SAS_SATA) || tgtdev->non_stl) {
+ 		if (tgtdev->starget) {
++			spin_lock_irqsave(&mrioc->fwevt_lock, flags);
++			if (mrioc->stop_drv_processing ||
++			    mrioc->reset_in_progress) {
++				spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
++				return;
++			}
+ 			if (mrioc->current_event)
+ 				mrioc->current_event->pending_at_sml = 1;
++			spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
+ 			scsi_remove_target(&tgtdev->starget->dev);
+ 			tgtdev->host_exposed = 0;
++			spin_lock_irqsave(&mrioc->fwevt_lock, flags);
+ 			if (mrioc->current_event) {
+ 				mrioc->current_event->pending_at_sml = 0;
+-				if (mrioc->current_event->discard) {
+-					mpi3mr_print_device_event_notice(mrioc,
+-					    false);
+-					return;
+-				}
++				discard = mrioc->current_event->discard;
++			}
++			spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
++			if (discard) {
++				mpi3mr_print_device_event_notice(mrioc,
++				    false);
++				return;
+ 			}
+ 		}
+ 	} else
+@@ -963,6 +982,8 @@ static int mpi3mr_report_tgtdev_to_host(struct mpi3mr_ioc *mrioc,
+ {
+ 	int retval = 0;
+ 	struct mpi3mr_tgt_dev *tgtdev;
++	unsigned long flags;
++	bool discard = false;
+ 
+ 	if (mrioc->reset_in_progress || mrioc->pci_err_recovery)
+ 		return -1;
+@@ -979,19 +1000,29 @@ static int mpi3mr_report_tgtdev_to_host(struct mpi3mr_ioc *mrioc,
+ 	if (!mrioc->sas_transport_enabled || (tgtdev->dev_type !=
+ 	    MPI3_DEVICE_DEVFORM_SAS_SATA) || tgtdev->non_stl){
+ 		tgtdev->host_exposed = 1;
++		spin_lock_irqsave(&mrioc->fwevt_lock, flags);
++		if (mrioc->stop_drv_processing || mrioc->reset_in_progress) {
++			spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
++			tgtdev->host_exposed = 0;
++			goto out;
++		}
+ 		if (mrioc->current_event)
+ 			mrioc->current_event->pending_at_sml = 1;
++		spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
+ 		scsi_scan_target(&mrioc->shost->shost_gendev,
+ 		    mrioc->scsi_device_channel, tgtdev->perst_id,
+ 		    SCAN_WILD_CARD, SCSI_SCAN_INITIAL);
+ 		if (!tgtdev->starget)
+ 			tgtdev->host_exposed = 0;
++		spin_lock_irqsave(&mrioc->fwevt_lock, flags);
+ 		if (mrioc->current_event) {
+ 			mrioc->current_event->pending_at_sml = 0;
+-			if (mrioc->current_event->discard) {
+-				mpi3mr_print_device_event_notice(mrioc, true);
+-				goto out;
+-			}
++			discard = mrioc->current_event->discard;
++		}
++		spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
++		if (discard) {
++			mpi3mr_print_device_event_notice(mrioc, true);
++			goto out;
+ 		}
+ 		dprint_event_bh(mrioc,
+ 		    "exposed target device with handle(0x%04x), perst_id(%d)\n",
+@@ -2159,9 +2190,19 @@ static void mpi3mr_fwevt_bh(struct mpi3mr_ioc *mrioc,
+ 	u16 perst_id, handle, dev_info;
+ 	struct mpi3_device0_sas_sata_format *sasinf = NULL;
+ 	unsigned int timeout;
++	unsigned long flags;
+ 
+-	mpi3mr_fwevt_del_from_list(mrioc, fwevt);
++	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
++	if (!list_empty(&fwevt->list)) {
++		list_del_init(&fwevt->list);
++		/*
++		 * Put fwevt reference count after
++		 * removing it from fwevt_list
++		 */
++		mpi3mr_fwevt_put(fwevt);
++	}
+ 	mrioc->current_event = fwevt;
++	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
+ 
+ 	if (mrioc->stop_drv_processing || mrioc->pci_err_recovery) {
+ 		dprint_event_bh(mrioc,
+@@ -2296,9 +2337,12 @@ static void mpi3mr_fwevt_bh(struct mpi3mr_ioc *mrioc,
+ 		mpi3mr_process_event_ack(mrioc, fwevt->event_id,
+ 		    fwevt->evt_ctx);
+ out:
++	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
++	mrioc->current_event = NULL;
++	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
++
+ 	/* Put fwevt reference count to neutralize kref_init increment */
+ 	mpi3mr_fwevt_put(fwevt);
+-	mrioc->current_event = NULL;
+ }
  
  /**
-- * start_creating - prepare to create a given name with permission checking
-+ * start_creating - prepare to access or create a given name with permission checking
-  * @idmap:  idmap of the mount
-  * @parent: directory in which to prepare to create the name
-  * @name:   the name to be created
-@@ -3419,8 +3419,8 @@ EXPORT_SYMBOL(start_creating);
-  * @parent: directory in which to find the name
-  * @name:   the name to be removed
-  *
-- * Locks are taken and a lookup in performed prior to removing
-- * an object from a directory.  Permission checking (MAY_EXEC) is performed
-+ * Locks are taken and a lookup is performed prior to removing an object
-+ * from a directory.  Permission checking (MAY_EXEC) is performed
-  * against @idmap.
-  *
-  * If the name doesn't exist, an error is returned.
-@@ -3446,7 +3446,7 @@ EXPORT_SYMBOL(start_removing);
-  * @parent: directory in which to prepare to create the name
-  * @name:   the name to be created
-  *
-- * Locks are taken and a lookup in performed prior to creating
-+ * Locks are taken and a lookup is performed prior to creating
-  * an object in a directory.  Permission checking (MAY_EXEC) is performed
-  * against @idmap.
-  *
-@@ -3475,7 +3475,7 @@ EXPORT_SYMBOL(start_creating_killable);
-  * @parent: directory in which to find the name
-  * @name:   the name to be removed
-  *
-- * Locks are taken and a lookup in performed prior to removing
-+ * Locks are taken and a lookup is performed prior to removing
-  * an object from a directory.  Permission checking (MAY_EXEC) is performed
-  * against @idmap.
-  *
-@@ -3505,7 +3505,7 @@ EXPORT_SYMBOL(start_removing_killable);
-  * @parent: directory in which to prepare to create the name
-  * @name:   the name to be created
-  *
-- * Locks are taken and a lookup in performed prior to creating
-+ * Locks are taken and a lookup is performed prior to creating
-  * an object in a directory.
-  *
-  * If the name already exists, a positive dentry is returned.
-@@ -3528,7 +3528,7 @@ EXPORT_SYMBOL(start_creating_noperm);
-  * @parent: directory in which to find the name
-  * @name:   the name to be removed
-  *
-- * Locks are taken and a lookup in performed prior to removing
-+ * Locks are taken and a lookup is performed prior to removing
-  * an object from a directory.
-  *
-  * If the name doesn't exist, an error is returned.
-@@ -3549,11 +3549,11 @@ struct dentry *start_removing_noperm(struct dentry *parent,
- EXPORT_SYMBOL(start_removing_noperm);
+@@ -5895,6 +5939,9 @@ mpi3mr_suspend(struct device *dev)
+ 		ssleep(1);
+ 	mrioc->stop_drv_processing = 1;
+ 	mpi3mr_cleanup_fwevt_list(mrioc);
++	/* Flush any pending discarded event before unmapping PCI resources below. */
++	if (mrioc->fwevt_worker_thread)
++		flush_workqueue(mrioc->fwevt_worker_thread);
+ 	scsi_block_requests(shost);
+ 	mpi3mr_stop_watchdog(mrioc);
+ 	mpi3mr_cleanup_ioc(mrioc);
+diff --git a/drivers/scsi/mpi3mr/mpi3mr_transport.c b/drivers/scsi/mpi3mr/mpi3mr_transport.c
+index 29013d0fea547..e8d4fcb458bf9 100644
+--- a/drivers/scsi/mpi3mr/mpi3mr_transport.c
++++ b/drivers/scsi/mpi3mr/mpi3mr_transport.c
+@@ -1337,6 +1337,7 @@ static struct mpi3mr_sas_port *mpi3mr_sas_port_add(struct mpi3mr_ioc *mrioc,
+ 	struct mpi3mr_sas_phy *mr_sas_phy, *next;
+ 	struct mpi3mr_sas_port *mr_sas_port;
+ 	unsigned long flags;
++	bool discard = false;
+ 	struct mpi3mr_sas_node *mr_sas_node;
+ 	struct sas_rphy *rphy;
+ 	struct mpi3mr_tgt_dev *tgtdev = NULL;
+@@ -1470,8 +1471,10 @@ static struct mpi3mr_sas_port *mpi3mr_sas_port_add(struct mpi3mr_ioc *mrioc,
+ 	}
+ 	rphy->identify = mr_sas_port->remote_identify;
  
- /**
-- * start_creating_dentry - prepare to create a given dentry
-- * @parent: directory from which dentry should be removed
-- * @child:  the dentry to be removed
-+ * start_creating_dentry - prepare to access or create a given dentry
-+ * @parent: directory of dentry
-+ * @child:  the dentry to be prepared
-  *
-- * A lock is taken to protect the dentry again other dirops and
-+ * A lock is taken to protect the dentry against other dirops and
-  * the validity of the dentry is checked: correct parent and still hashed.
-  *
-  * If the dentry is valid and negative a reference is taken and
-@@ -3586,7 +3586,7 @@ EXPORT_SYMBOL(start_creating_dentry);
-  * @parent: directory from which dentry should be removed
-  * @child:  the dentry to be removed
-  *
-- * A lock is taken to protect the dentry again other dirops and
-+ * A lock is taken to protect the dentry against other dirops and
-  * the validity of the dentry is checked: correct parent and still hashed.
-  *
-  * If the dentry is valid and positive, a reference is taken and
++	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
+ 	if (mrioc->current_event)
+ 		mrioc->current_event->pending_at_sml = 1;
++	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
+ 
+ 	if ((sas_rphy_add(rphy))) {
+ 		ioc_err(mrioc, "failure at %s:%d/%s()!\n",
+@@ -1493,11 +1496,14 @@ static struct mpi3mr_sas_port *mpi3mr_sas_port_add(struct mpi3mr_ioc *mrioc,
+ 	list_add_tail(&mr_sas_port->port_list, &mr_sas_node->sas_port_list);
+ 	spin_unlock_irqrestore(&mrioc->sas_node_lock, flags);
+ 
++	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
+ 	if (mrioc->current_event) {
+ 		mrioc->current_event->pending_at_sml = 0;
+-		if (mrioc->current_event->discard)
+-			mpi3mr_print_device_event_notice(mrioc, true);
++		discard = mrioc->current_event->discard;
+ 	}
++	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
++	if (discard)
++		mpi3mr_print_device_event_notice(mrioc, true);
+ 
+ 	/* fill in report manufacture */
+ 	if (mr_sas_port->remote_identify.device_type ==
+@@ -1537,6 +1543,7 @@ static void mpi3mr_sas_port_remove(struct mpi3mr_ioc *mrioc, u64 sas_address,
+ {
+ 	int i;
+ 	unsigned long flags;
++	bool discard = false;
+ 	struct mpi3mr_sas_port *mr_sas_port, *next;
+ 	struct mpi3mr_sas_node *mr_sas_node;
+ 	u8 found = 0;
+@@ -1593,8 +1600,10 @@ static void mpi3mr_sas_port_remove(struct mpi3mr_ioc *mrioc, u64 sas_address,
+ 
+ 	spin_unlock_irqrestore(&mrioc->sas_node_lock, flags);
+ 
++	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
+ 	if (mrioc->current_event)
+ 		mrioc->current_event->pending_at_sml = 1;
++	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
+ 
+ 	list_for_each_entry_safe(mr_sas_phy, next_phy,
+ 	    &mr_sas_port->phy_list, port_siblings) {
+@@ -1616,11 +1625,14 @@ static void mpi3mr_sas_port_remove(struct mpi3mr_ioc *mrioc, u64 sas_address,
+ 	ioc_info(mrioc, "%s: removed sas_address(0x%016llx)\n",
+ 	    __func__, (unsigned long long)sas_address);
+ 
++	spin_lock_irqsave(&mrioc->fwevt_lock, flags);
+ 	if (mrioc->current_event) {
+ 		mrioc->current_event->pending_at_sml = 0;
+-		if (mrioc->current_event->discard)
+-			mpi3mr_print_device_event_notice(mrioc, false);
++		discard = mrioc->current_event->discard;
+ 	}
++	spin_unlock_irqrestore(&mrioc->fwevt_lock, flags);
++	if (discard)
++		mpi3mr_print_device_event_notice(mrioc, false);
+ 
+ 	kfree(mr_sas_port);
+ }
 -- 
 2.53.0
 
