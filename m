@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875372;
-	b=te54EvgT+Mb/nqgH/pvbDZ04sAoFeRdWOKMEyLBo6c1txHZy5U5xzOCu/R4MAYD6Aw7t
-	 rLFSqPTrKWzqLwHRLag8WAbTUfyVsfoxxN2ngRRoYZLyNZVzf1cMjrZrG/1RBD4WSocpH
-	 FP4qQK084BN8bjY5+QAv/hyqlLJlK1Lt3150k4d4BfT36erv4m4ZjZ1tV7SSj6svdOMqk
-	 Nn/4K8pxryVv9BzgVp6HOZuSCzpslbNKeDSxs3VBBjHUBRxhs2wJVC4CNcbsmH1RHwxNA
-	 AbHeMjiaRzMqL7y8RrWNyp09EFBJkswc3f97Av42yDeEBGTJHihLXBB1yVSttMT+GYg==
+	t=1797875361;
+	b=DOjVt0NwjgPujQzrz4oDe6TYVsAhvtuA4jFQ+BAWN+9lk7arPI0CBuc7gpRMdKmMYNLi
+	 eGcj7RoQ19Tk1jYH8oH5wTM2QNZqXQgHXFdqa53lfXjVv1YWX1AZZU/L5K+DKLxG/3RE2
+	 0IJyplUx4njW+CzcqodZmLXkjrudXoTWCBIjGydjrpU/JO2EErZmzVqNij/ca22O5eHUI
+	 DM7ZuMOthvC6pk9KjunUUeaLOu/bvGJligOsMxzOO5L1xexw98Qx22pAw9P1E/Ua1obMB
+	 zLzBlxY+HEjLRLN6P4Kto1KWLToXv8Gl1YsiGIPzaFUfF4AWU4JQuwKWWqGefqYPSPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875361;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=r+D1qlnfdb6jG26BijPWm3cuhXUXsye8NsauH9uNT7I=;
-	b=onFSkJElK/3rMQlR33lLjVCHmJ9YpLRkqJwlt4FQj9hCfS2fxxrtM+3lX3CWBssCSUdj
-	 apJspgLKMam7gTD2VrPaWxW+QeptXdf7OjtTCWJpDAktwZ9imIAuFzdkgxfs2Kl1NYbXd
-	 3H3D/R9q1tHP/WackxgRzm3aXgH64+mlv/U7t0/QGib14RcizPjJYYismYePl1SKSYYSV
-	 R3ErgVpieSJjKlJE+uy1QMMYpHWqjE+EL35MmEIkiG69sfqF4RhUt0SlTV8k/AlcbH3FW
-	 wir+1e/s211KESHswrjaI/dPDA4OezS5jDy09dV1CZUvsY1qgAQRK2mTk2DUHcGbocQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=BQ3dS8TrGlPOmOUzyrOYwUNvZ4pTWo4Ft145+JKZBto=;
+	b=I4lYVxVEJFRoJ+xWa/d7pjn6l6inC8ICC0VievpnCf4DKCSEM87GMQECSK2T3em7p2ge
+	 6RjR1/2Dxzjn08Rt/lTp7y3kzvFbi09MmF1vo0IN3maV7An0MXgJY7JfS9qnMBLErT/vX
+	 eSoYP74yIASmfGsV8yHMidaEPHSRTjQVsoVnAN8gHoNxyweQyTqHlANSyUK6kEWLWvbcq
+	 zIFUCdOwOTPxH0MqAdeq2c1R3lwx5GmHzNk4CUm8ZuGVHMf9yVOnEloVd8i/vaRlDKqz4
+	 1EzTMGgk+PTGIu3Vwro93UEBwtBpJPcWsE4LgwWWtV4Tb9E0MVK6yPoVvCywBwxeFGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRCfFpEa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SciH4aBp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F05608DAA3;
-	Mon, 21 Dec 2026 17:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 754C66075406;
+	Mon, 21 Dec 2026 17:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRCfFpEa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31CF71F00AEB;
-	Mon, 21 Dec 2026 17:49:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SciH4aBp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3ED131F000D9;
+	Mon, 21 Dec 2026 17:49:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875372;
-	bh=r+D1qlnfdb6jG26BijPWm3cuhXUXsye8NsauH9uNT7I=;
+	s=k20260515; t=1797875361;
+	bh=BQ3dS8TrGlPOmOUzyrOYwUNvZ4pTWo4Ft145+JKZBto=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HRCfFpEahnu5MOP3qgclGaZusxZBPI5gjq8d+hFbZ1R/xmy54t+pICQ3f4DYxfb7i
-	 JrKHDEWh5FzvFWjmP1+fKorVxPpDShTy9aE0m6lB9OH0r6j6/ViVuScBUANkAjcEVn
-	 Sk1P1qg9AOFij7pgqVgCrCiW5T1dn79rLfUiILwuMp9uoSnnDHyt4+MhfVZETe+OEV
-	 Le9MGyg0hcdvVP59Fe1MK3ONrFm33MjZONixzgcBr5/4qqiYfOSIrSQGkpsa5QEm7L
-	 xUN1X3zXTElSak8PukeHSyyBNVXcA1rsI6Blo7whKzSxsM/aimoSOb9NYa2c7jqE/+
-	 nHTlMEnCcYJig==
+	b=SciH4aBpNk6YSGaDShyFKF7H4lKVkwrNhIP8/K5CPoaAX6Rs4INgqOZA1RCYnTmeE
+	 BSRfsXgqHM+4JJrEqfMw7t0o99EY73LW4U99S+41e+UgwZh+D97Qze/W8Mxu6RJLpQ
+	 v5JDHFM+S2GhB4XqgIjHSifgf+uX6IvG+qR1WoMaE31U3WSmyevXCYaBxVV8uya3OA
+	 0nhnnJsTXG8GMA/GEt5sTjIBBeKyBAVcTXwLnPa2mA3sNDP1eqlhWaaDosRIB+6VcQ
+	 15FsNB3b2cdNAplKMdBMPG3OBATg0bVFfaDOEvc3HYlh76WpoGJSJgAIUElUUcWtNA
+	 aeCGBmSqKx48w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: Rickey Bartlett <subtexel@gmail.com>,
+	Kurt Borja <kuurtb@gmail.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kishon@kernel.org,
-	linux-phy@lists.infradead.org,
+	hdegoede@redhat.com,
+	markgross@kernel.org,
+	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] phy: core: Add missing kerneldoc colon in two locations
-Date: Mon, 21 Dec 2026 12:08:20 -0500
-Message-ID: <20261221171316.1184659-1185-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] platform/x86/dell: alienware-wmi-wmax: add Alienware Area-51 AAT2250
+Date: Mon, 21 Dec 2026 12:08:14 -0500
+Message-ID: <20261221171316.1184659-1179-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,315 +66,254 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+From: Rickey Bartlett <subtexel@gmail.com>
 
-[ Upstream commit fcce260fa4ba624dced020789d0a9a0cc1670062 ]
+[ Upstream commit fee599880ac2d75117910e3741ff7426e4104735 ]
 
-Correct missing colon after Return in kernel doc.
+Add the Alienware Area-51 (2025 desktop, model AAT2250) to the AWCC DMI
+table. G-Mode is not applicable to this desktop, so generic_quirks is
+used. The full product name is matched to avoid colliding with the
+"Alienware Area-51m" and "Alienware 16/18 Area-51" laptop entries.
 
-Suggested-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Signed-off-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Link: https://patch.msgid.link/20260918-b4-linux-next-25-03-13-dtsi-x1e80100-camss-v20-4-dc244e124e71@linaro.org
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Tested on hardware with BIOS 1.6.0: loading with
+force_platform_profile=1 force_hwmon=1 exposes a working platform
+profile (quiet/balanced/balanced-performance/custom) and a fully
+functional hwmon interface (6 fans - CPU, 3 top, 2 front - with fan
+boost control and temperature sensors).
+
+Signed-off-by: Rickey Bartlett <subtexel@gmail.com>
+Reviewed-by: Kurt Borja <kuurtb@gmail.com>
+Link: https://patch.msgid.link/20260828145756.341733-1-subtexel@gmail.com
+Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `d1e85ed92b55` to the checked-out **Linux v7.3.6** tree. Its
-kernel-doc parser currently files three PHY return-value descriptions
-under **Description** and warns that each function lacks return
-documentation. I applied the candidate to a copy of the local source and
-verified that all three descriptions move under **Return** and all three
-warnings disappear. The patch applies cleanly and changes only comments.
+I'd backport this to 7.3.6. It adds one 8-line, data-only entry to an
+existing driver's DMI table, so it falls under the device-ID/quirk
+exception. Earlier entries of the same kind in this file were tagged Cc:
+stable, and the patch applies cleanly here.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** The subsystem is `phy: core`, the verb is “Add,” and
-  the intent is to supply missing kernel-doc colons. The subject says
-  two locations. The diff changes three.
-- **1.2 Record:** The complete trailers are `Suggested-by` Manivannan
-  Sadhasivam `<manivannan.sadhasivam@oss.qualcomm.com>`, `Signed-off-by`
-  Bryan O'Donoghue `<bryan.odonoghue@linaro.org>`, `Reviewed-by`
-  Manivannan Sadhasivam `<manivannan.sadhasivam@oss.qualcomm.com>`,
-  `Reviewed-by` Neil Armstrong `<neil.armstrong@linaro.org>`, `Link` to
-  the original submission, and `Signed-off-by` Vinod Koul
-  `<vkoul@kernel.org>`. There are no `Fixes`, `Reported-by`, `Tested-
-  by`, `Acked-by`, or `Cc` trailers. [Original
-  submission](https://patch.msgid.link/20260918-b4-linux-
-  next-25-03-13-dtsi-x1e80100-camss-v20-4-dc244e124e71@linaro.org)
-- **1.3 Record:** The body identifies the missing colon. It gives no
-  affected version, diagnostic, crash, or reproduction procedure. The
-  rendering and warning results above come from testing this checkout.
-- **1.4 Record:** This is an explicit documentation fix. Inspection of
-  every changed line found no hidden change to PHY lookup, locking, or
-  reference counting.
+- **1.1 Subject.** The subsystem is `platform/x86/dell: alienware-wmi-
+  wmax`, the verb is "add", and the intent is to enable AWCC thermal and
+  fan control on the Alienware Area-51 AAT2250 desktop. It is a
+  hardware-enablement entry, not a fix.
+- **1.2 Tags.**
+  - Signed-off-by: Rickey Bartlett (author) and Ilpo Järvinen (the pdx86
+    maintainer who applied it).
+  - Reviewed-by: Kurt Borja (the driver's author) and Ilpo Järvinen.
+  - Link to the v2 posting.
+  - No Fixes:, Reported-by: or Cc: stable tags.
+- **1.3 Body.** The machine is a 2025 desktop. G-Mode doesn't apply to
+  it, so the entry uses `generic_quirks`. The full product name is
+  matched so it doesn't overlap the "Area-51m" and "16/18 Area-51"
+  laptop entries. The author tested it on BIOS 1.6.0 using
+  `force_platform_profile=1 force_hwmon=1`. That gave a working platform
+  profile (quiet/balanced/balanced-performance/custom) and full hwmon: 6
+  fans, fan boost and temperature sensors.
+- **1.4 Hidden fix?** No. Without the entry the machine gets no hwmon or
+  platform-profile support unless the user loads the module with unsafe
+  parameters. This is the DMI counterpart of a device-ID addition.
 
-## Phase 2 — Diff
+## Phase 2: Diff analysis
 
-- **2.1 Record:** One file, `drivers/phy/phy-core.c`, changes by
-  `+3/−3`. Each replacement inserts one colon in a kernel-doc comment.
-  No function body changes.
-- **2.2 Record:** Hunk 1 marks the phandle lookup result for
-  `_of_phy_get()`. Hunk 2 marks the return and release information for
-  `of_phy_get()`. Hunk 3 does the same for `phy_get()`. In each case the
-  local parser moves the existing paragraph from **Description** to
-  **Return**. [First comment](/home/sasha/linux-cve/drivers/phy/phy-
-  core.c:614) · [Second comment](/home/sasha/linux-cve/drivers/phy/phy-
-  core.c:668) · [Third comment](/home/sasha/linux-cve/drivers/phy/phy-
-  core.c:784)
-- **2.3 Record:** The defect is machine-readable markup. The local
-  kernel-doc guide accepts both `Return` and `Returns` as section names.
-  The colon makes the parser recognize the heading. [Kernel-doc return-
-  value syntax](/home/sasha/linux-cve/Documentation/doc-guide/kernel-
-  doc.rst:145)
-- **2.4 Record:** The change is minimal and its intended effect is
-  directly tested. It preserves the return descriptions, function
-  signatures, and executable code.
+- **2.1 Scope.** One file, +8/−0, adding one `dmi_system_id` entry to
+  `awcc_dmi_table[]` (`__initconst`). It is a surgical, data-only
+  change.
+- **2.2 Behavior.**
+  - Before: on this desktop, `alienware_wmax_wmi_init()` finds no match
+    in `dmi_first_match()`, so `awcc` stays NULL and neither hwmon nor
+    platform profile is set up.
+  - After: the entry matches and `awcc = &generic_quirks` (hwmon=true,
+    pprof=true, gmode=false).
+- **2.3 Category.** (h) Hardware enablement through a DMI match table
+  entry.
+- **2.4 Quality.**
+  - `DMI_MATCH` is a substring match (`strstr()` in
+    `drivers/firmware/dmi_scan.c:869`).
+  - "Alienware Area-51 AAT2250" contains none of the earlier strings,
+    such as "Alienware 16 Area-51" or "Alienware 18 Area-51".
+  - "Alienware Area-51m" is not a substring of it either, and it is not
+    a substring of any other model name.
+  - So no existing machine changes behavior, and the regression risk
+    outside this one model is effectively zero.
 
-## Phase 3 — Git history
+## Phase 3: Git history
 
-- **3.1 Record:** Blame and the introducing diffs trace the
-  `_of_phy_get()` and `phy_get()` wording to `ff764963479a1` in v3.13.
-  The former was originally named `of_phy_get()`. The comment for
-  today’s exported `of_phy_get()` came with `0b3f3b2c777a2` in v3.15.
-  Both commits are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target. The origins above were
-  verified independently.
-- **3.3 Record:** Local history includes `8a9f16b5237eb`, a race fix in
-  the lookup path, and `4c75fe2a5ec40`, which corrected the release-
-  function name in the `of_phy_get()` comment. Both left the missing
-  colon in place.
-- **3.4 Record:** Bryan O'Donoghue is a PHY contributor. His path-scoped
-  history includes the lookup race fix and two Qualcomm USB PHY
-  dependency fixes. `MAINTAINERS` lists Vinod Koul as generic PHY
-  maintainer and both patch reviewers as designated reviewers. [Generic
-  PHY maintainers](/home/sasha/linux-cve/MAINTAINERS:10996)
-- **3.5 Record:** Two new lookup helpers precede the candidate in
-  upstream file history. Neither is a prerequisite. The candidate
-  applies and produces the intended result against local `HEAD` by
-  itself.
+- **3.1 Blame.** The table and the `generic_quirks` / `g_series_quirks`
+  structs already exist in this tree (lines 77–235).
+- **3.2 Fixes: tag.** None, as expected for an enablement entry.
+- **3.3 Related changes.** The file has a steady run of DMI enablement
+  commits. Four of them are in this tree and each carries `Cc:
+  stable@vger.kernel.org`:
 
-## Phase 4 — Mailing list
+  | Commit | Subject | First in |
+  |---|---|---|
+  | `433f7744cb302` | "Add support for new Area-51 laptops" | v6.19 |
+  | `a584644a490d2` | "Add AWCC support for Alienware x16" | v6.19 |
+  | `7f3c2499da245` | "Add support for Alienware 16X Aurora" | v6.19 |
+  | `bd5914caeb4b2` | "Add G-Mode support to m18 laptops" | v7.0 |
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to v20, patch 4 of
-  6. The cover letter says v20 added this separate correction after
-  Manivannan flagged the markup. Neil and Manivannan reviewed it. The
-  automated review flagged the subject’s two-versus-three count. I found
-  no objection to the edits, stable nomination, or later revision of
-  this patch in the retrieved results. [Cover
-  letter](https://lore.kernel.org/r/20260918-b4-linux-
-  next-25-03-13-dtsi-x1e80100-camss-v20-0-dc244e124e71@linaro.org) ·
-  [Count discrepancy](https://lore.kernel.org/r/20260918140801.A5C1D1F00
-  0FF@smtp.kernel.org)
-- **4.2 Record:** `b4 dig -w` confirms that Vinod Koul, both designated
-  reviewers, and `linux-phy` received the submission. The thread
-  contains both reviewers’ endorsements. [Neil’s review](https://lore.ke
-  rnel.org/r/e93ea498-d71a-4b1d-8064-42cc465afe57@linaro.org) ·
-  [Manivannan’s review](https://lore.kernel.org/r/qjmvybdgxf7vpxhiqogzgw
-  gaiz3klheil33lxohgrlbjaexm74@wvjxm6clvmfe)
-- **4.3 Record:** The commit link leads to the patch submission. It
-  contains no separate end-user bug report or affected-user count.
-- **4.4 Record:** Patch 1 addressed a race, patches 2–3 added PHY lookup
-  helpers, and patches 5–6 changed Qualcomm CAMSS. The cover letter
-  names a series-level dependency. The clean standalone application and
-  parser test establish that patch 4 needs none of those changes.
-  [Series cover letter](https://lore.kernel.org/r/20260918-b4-linux-
-  next-25-03-13-dtsi-x1e80100-camss-v20-0-dc244e124e71@linaro.org)
-- **4.5 Record:** Targeted stable-archive searches by subject terms and
-  commit ID found no relevant discussion. This result carries no weight
-  in the verdict.
+  So the maintainers already treat these entries as stable material.
+- **3.4 Author.** A new contributor. The driver's author (Kurt Borja)
+  and the subsystem maintainer (Ilpo) both reviewed it.
+- **3.5 Dependencies.** It only needs `generic_quirks` and the
+  surrounding table entries, all present. The patch applies cleanly
+  (`git apply --check` passed).
 
-## Phase 5 — Code semantics
+## Phase 4: Mailing list
 
-- **5.1 Record:** The documented functions are `_of_phy_get()`,
-  `of_phy_get()`, and `phy_get()`. All executable statements are
-  identical across the patch.
-- **5.2 Record:** Direct C callers of `_of_phy_get()` are
-  `of_phy_get()`, `phy_get()`, and `devm_of_phy_get_by_index()`. Callers
-  of `of_phy_get()` are `devm_of_phy_get()`, `dpaa2_mac_connect()`, and
-  `ocelot_port_configure_serdes()`. Callers of `phy_get()` are
-  `devm_phy_get()` and the Renesas R-Car Gen 2 and RZ/A2 USB hardware-
-  init functions.
-- **5.3 Record:** `_of_phy_get()` parses the phandle, looks up the
-  provider, and invokes `of_xlate`. The public getters acquire module
-  and device references. `phy_get()` also handles lookup by name and
-  calls `device_link_add()`. The patch touches only the comments above
-  these operations. [Local PHY lookup implementation](/home/sasha/linux-
-  cve/drivers/phy/phy-core.c:620)
-- **5.4 Record:** One verified runtime chain is `usbhs_probe()` →
-  `hardware_init` → `usbhs_rza2_hardware_init()` → `phy_get()` →
-  `_of_phy_get()` for a device-tree device. The documentation symptom is
-  independently reproducible by running kernel-doc on the source,
-  without hardware or a kernel syscall trigger. [USB
-  probe](/home/sasha/linux-cve/drivers/usb/renesas_usbhs/common.c:754) ·
-  [RZ/A2 callback](/home/sasha/linux-
-  cve/drivers/usb/renesas_usbhs/rza2.c:15)
-- **5.5 Record:** `phy_notify_connect()` already uses `Returns:` in the
-  same file. The three candidate lines were the only comment lines there
-  beginning with the exact phrase `Returns the phy`. [Sibling
-  example](/home/sasha/linux-cve/drivers/phy/phy-core.c:479)
+- **4.1** `b4 dig -a` shows a single-patch series, v2 (2026-08-28). v1
+  got one reply. v2 only reordered the commit message paragraphs at
+  Kurt's request and fixed whitespace damaged by the mail client. The
+  applied version is the latest.
+- **4.2 Reviewers.** Kurt Borja gave Reviewed-by. The patch went to Hans
+  de Goede, Ilpo Järvinen, the platform-driver-x86 list,
+  Dell.Client.Kernel@dell.com and LKML. Ilpo applied it to review-ilpo-
+  next (b4-ty dated 2026-09-18).
+- **4.3 Bug report.** None. The author tested on their own hardware.
+- **4.4 Series.** Standalone.
+- **4.5 Stable discussion.** A `lei` search for "AAT2250" found only the
+  v1/v2 threads. There was no stable discussion and no objections.
 
-## Phase 6 — Local applicability
+## Phase 5: Code semantics
 
-- **6.1 Record:** `git describe HEAD` reports `v7.3.6` at
-  `1a0388846138`. The Makefile independently reports `7.3.6`. All three
-  original lines are present at 614, 668, and 784. [Local
-  version](/home/sasha/linux-cve/Makefile:2)
-- **6.2 Record:** `git apply --check --verbose` accepted all three
-  hunks, with line offsets of −32, −16, and −16. Applying the actual Git
-  patch to a temporary copy of the `HEAD` file also succeeded without
-  edits.
-- **6.3 Record:** The earlier documentation fix corrected `phy_put()` to
-  `of_phy_put()`. Direct inspection and the before-patch parser output
-  confirm that this tree still has all three markup defects.
+- **5.1** No functions change; only the table data does.
+- **5.2** The table's only consumer is `alienware_wmax_wmi_init()`,
+  which calls `dmi_first_match(awcc_dmi_table)` once at module init.
+- **5.3** The `awcc` flags then decide whether `alienware_awcc_setup()`
+  registers hwmon (`awcc->hwmon`) and platform profile
+  (`awcc_platform_profile_init()`).
+- **5.4** It is reached on module load, but only on Alienware machines
+  with this exact product name.
+- **5.5** The same pattern is used by about 20 entries in the same
+  table.
 
-## Phase 7 — Subsystem
+## Phase 6: Local tree
 
-- **7.1 Record:** **IMPORTANT** generic PHY driver framework.
-  `CONFIG_GENERIC_PHY` controls the `phy-core.o` build. The
-  documentation check can also run directly on the source. [PHY
-  Makefile](/home/sasha/linux-cve/drivers/phy/Makefile:8)
-- **7.2 Record:** The latest 20 path-scoped commits show active PHY
-  development, including Rockchip module-reload handling, Qualcomm PCIe
-  PHY checks, and Kconfig fixes. Blame dates these specific comments
-  independently of that activity.
+- **6.1** The tree is v7.3.6 (`git describe` = v7.3.6; Makefile 7.3.6).
+  The table and quirk structures are present, and the commit
+  (`fee599880ac2d`) is not yet an ancestor of HEAD.
+- **6.2** The patch applies cleanly; the context matches exactly (same
+  blob index `d1b4df91401b1`).
+- **6.3** No AAT2250 or desktop Area-51 entry exists here.
 
-## Phase 8 — Impact and risk
+## Phase 7: Subsystem
 
-- **8.1 Record:** The affected users are developers generating or
-  checking PHY API documentation. The original output already contained
-  the return text, but placed it under the wrong heading.
-- **8.2 Record:** Running kernel-doc on this file reproduces the
-  rendering issue. Enabling `-Wreturn` exposes the diagnostics. The
-  check needs only source access. Kbuild also passes `-Wall` to kernel-
-  doc when extra warning level 2 is requested. [Kbuild documentation
-  check](/home/sasha/linux-cve/scripts/Makefile.build:170)
-- **8.3 Record:** **LOW severity.** The verified failure is three
-  missing-return diagnostics and three misclassified paragraphs. Default
-  kernel-doc exited successfully before and after.
-- **8.4 Record:** **Modest benefit, negligible runtime regression
-  risk.** The backport improves the generated reference and removes
-  three reproducible diagnostics with three punctuation edits.
+- **7.1** `drivers/platform/x86/dell`. It is peripheral and only affects
+  Alienware/Dell gaming hardware.
+- **7.2** The file is actively maintained and gets regular DMI
+  additions, most of them Cc: stable.
 
-## Phase 9 — Decision
+## Phase 8: Impact and risk
 
-- **9.1 Record:** Evidence for inclusion is the measured parser
-  improvement, two designated reviewers’ endorsements, longstanding
-  local applicability, clean application, and comment-only scope. The
-  limiting factors are low severity and the fact that readers could
-  already see the return text. The number of affected readers is
-  unverified.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+- **8.1 Who is affected.** Owners of the Alienware Area-51 AAT2250
+  desktop.
+- **8.2 Trigger.** Every boot or module load on that machine.
+- **8.3 Severity without the patch.** Fan control, fan and temperature
+  monitoring and thermal profiles are missing, unless the user loads the
+  module with unsafe force parameters. Functionally that is MEDIUM for
+  those users; it is not a crash.
+- **8.4 Risk and benefit.** The benefit is real hardware support on a
+  current shipping desktop. The risk is very low: 8 lines of
+  `__initconst` data, a full-string match that can't collide with other
+  models, and quirks the author tested on the hardware.
 
-| Stable criterion | Result | Evidence |
+## Phase 9: Synthesis
+
+**For backporting:**
+- It is a DMI enablement entry, the counterpart of a device ID.
+- It was tested on real hardware and reviewed by the driver author and
+  the maintainer.
+- It applies cleanly.
+- Sibling entries in this same table were explicitly tagged for stable.
+- It cannot affect any other machine.
+
+**Against:** No bug fix in the narrow sense; it's enablement. That is
+the usual situation for quirk and ID additions.
+
+**Unresolved:** None that affects the decision.
+
+**Stable rules:**
+
+| # | Rule | Result |
 |---|---|---|
-| Obviously correct and tested | PASS | Local before-and-after tests
-confirm the intended headings and diagnostics. |
-| Fixes a real user-facing defect | PASS | Generated API reference
-output misclassifies all three return descriptions. |
-| Fixes an important failure | FAIL | The demonstrated impact is limited
-to documentation and warnings. |
-| Small and contained | PASS | Three colons in one file. |
-| No new feature or API | PASS | Only comment text changes. |
-| Applies to this tree | PASS | The unmodified patch applied to the
-v7.3.6 source. |
+| 1 | Obviously correct and tested | PASS (hardware-tested, two reviews)
+|
+| 2 | Real issue | PASS (fan and thermal control unavailable on a real
+machine) |
+| 3 | Important | PASS under the quirk/ID exception |
+| 4 | Small | PASS (+8 lines) |
+| 5 | No new features or APIs | PASS (table entry for an existing
+driver) |
+| 6 | Applies to this tree | PASS (clean) |
 
-- **9.3 Record:** The requested **documentation-fix exception** applies.
-  The local stable rules exclude trivial edits *without user benefit*.
-  Corrected output and removed diagnostics establish a concrete benefit
-  here. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:15)
-- **9.4 Record:** The documentation benefit and clean, standalone
-  application justify inclusion in this checkout.
+**Exception category:** device ID / hardware quirk (DMI match entry for
+an existing driver).
 
 ## Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, `git describe`, and Makefile
-version. A file-scoped subject search missed on `master` and found
-`d1e85ed92b55` on `origin/master`. `git show` verified the body, author,
-trailers, and link. |
-| 2 | Inspected the commit stat and every hunk. Compared the three edits
-with the return-section syntax in the local kernel-doc guide. |
-| 3 | Ran line-limited blame, inspected both introducing diffs, and used
-`merge-base --is-ancestor` against adjacent release tags and `HEAD`.
-Checked the last 20 file commits, author history under `drivers/phy/`,
-function-related history, and `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read the
-original patch, cover letter, and replies from the retrieved mailbox.
-`b4 -a` warned of duplicate indices in older series, so the patch’s
-introduction in v20 was verified from the cover letter. Direct web
-fetches failed. `b4` and `lei` supplied the archive evidence. A broad
-stable search returned unrelated results, and the targeted searches
-returned no matches. |
-| 5 | Semcode was unavailable. Used `git grep` for direct C callers,
-inspected all three local function bodies and the Renesas callback
-wiring, and searched nearby comments for both return-heading forms. |
-| 6 | Compared the working file with `HEAD`, dry-ran the Git patch, and
-applied it to a temporary copy. Checked relevant file history and the
-earlier release-function documentation fix. The working-tree source
-remained unmodified. |
-| 7 | Checked the PHY Makefile, maintainer entry, and latest 20 commits
-under `drivers/phy/`. |
-| 8 | Compared generated reStructuredText and ran default, `-Wreturn
--Werror`, and `-Wall` checks. With the three symbols selected for
-rendering, whole-file strict diagnostics fell from **14 to 11**. The
-same 11 unrelated warnings kept that command at exit 3. A strict test
-isolated to the three affected comments changed from **exit 3 to exit
-0**. The Kbuild-style `-Wall` check also lost exactly those three
-distinct diagnostics. A shell quoting error in an auxiliary search was
-corrected and the Kbuild rule verified directly. |
-| 9 | Compared the measured results against the local stable rules and
-the requested documentation exception. No full kernel or Sphinx build
-was run. The verdict relies on the exact affected parser output and
-clean applicability. |
+- [Phase 1] Read the commit message and tags with `git show
+  fee599880ac2d`: two Reviewed-by, the Link, no Fixes:/Cc: stable.
+- [Phase 2] Read the diff: +8 lines, one DMI entry using
+  `generic_quirks`. Confirmed `generic_quirks` = {hwmon, pprof, !gmode}
+  at `alienware-wmi-wmax.c:83`.
+- [Phase 2] Confirmed `DMI_MATCH` uses `strstr()` (`dmi_scan.c:869`) and
+  that no other table string is a substring of the new one, or the
+  reverse.
+- [Phase 3] `git log` on the file: identified siblings `433f7744cb302`,
+  `a584644a490d2`, `7f3c2499da245` and `bd5914caeb4b2`, all with Cc:
+  stable and all ancestors of HEAD.
+- [Phase 3] `git apply --check` of the format-patch on this tree passed.
+- [Phase 4] `b4 dig -a`: v2 is the only series match. The v2 changelog
+  shows only message and whitespace changes from v1.
+- [Phase 4] Saved the thread with `b4 dig -m`: Kurt Borja's review
+  reply, Ilpo's b4-ty applying it to review-ilpo-next. No NAKs and no
+  stable discussion.
+- [Phase 4] `lei q` for "AAT2250": only the v1/v2 threads exist.
+- [Phase 5] `alienware_wmax_wmi_init()` (line 1649) is the only consumer
+  of `awcc_dmi_table`. Without a match, `awcc` stays NULL unless force_*
+  parameters are given.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git merge-base --is-ancestor
+  fee599880ac2d HEAD` is false, so the commit is not yet in this tree.
+- UNVERIFIED: whether the BIOS behaves the same on versions other than
+  1.6.0. The author tested only 1.6.0, and this doesn't affect the
+  decision.
 
 **YES**
 
- drivers/phy/phy-core.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/platform/x86/dell/alienware-wmi-wmax.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/phy/phy-core.c b/drivers/phy/phy-core.c
-index 89addd732bff3..971005eda90d2 100644
---- a/drivers/phy/phy-core.c
-+++ b/drivers/phy/phy-core.c
-@@ -611,7 +611,7 @@ EXPORT_SYMBOL_GPL(phy_validate);
-  * @np: device_node for which to get the phy
-  * @index: the index of the phy
-  *
-- * Returns the phy associated with the given phandle value,
-+ * Returns: the phy associated with the given phandle value,
-  * after getting a refcount to it or -ENODEV if there is no such phy or
-  * -EPROBE_DEFER if there is a phandle to the phy, but the device is
-  * not yet loaded. This function uses of_xlate call back function provided
-@@ -665,7 +665,7 @@ static struct phy *_of_phy_get(struct device_node *np, int index)
-  * @np: device_node for which to get the phy
-  * @con_id: name of the phy from device's point of view
-  *
-- * Returns the phy driver, after getting a refcount to it; or
-+ * Returns: the phy driver, after getting a refcount to it; or
-  * -ENODEV if there is no such phy. The caller is responsible for
-  * calling of_phy_put() to release that count.
-  */
-@@ -781,7 +781,7 @@ EXPORT_SYMBOL_GPL(of_phy_simple_xlate);
-  * @string: the phy name as given in the dt data or the name of the controller
-  * port for non-dt case
-  *
-- * Returns the phy driver, after getting a refcount to it; or
-+ * Returns: the phy driver, after getting a refcount to it; or
-  * -ENODEV if there is no such phy.  The caller is responsible for
-  * calling phy_put() to release that count.
-  */
+diff --git a/drivers/platform/x86/dell/alienware-wmi-wmax.c b/drivers/platform/x86/dell/alienware-wmi-wmax.c
+index d1b4df91401b1..2b0ffcb56a95e 100644
+--- a/drivers/platform/x86/dell/alienware-wmi-wmax.c
++++ b/drivers/platform/x86/dell/alienware-wmi-wmax.c
+@@ -121,6 +121,14 @@ static const struct dmi_system_id awcc_dmi_table[] __initconst = {
+ 		},
+ 		.driver_data = &g_series_quirks,
+ 	},
++	{
++		.ident = "Alienware Area-51 AAT2250",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Alienware"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Alienware Area-51 AAT2250"),
++		},
++		.driver_data = &generic_quirks,
++	},
+ 	{
+ 		.ident = "Alienware Area-51m",
+ 		.matches = {
 -- 
 2.53.0
 
