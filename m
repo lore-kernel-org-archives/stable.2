@@ -1,88 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831932;
-	b=28ZzjpxmP23D9NCyc70t0VsvXY9jr8wJxVLDbPxNPPnNE62dIPt10H4Pdh+8C6RaWH3l
-	 ahDRxexs45YDrbwy19oEzeMM4p2BWT4UvlrxLGMn41TIzfMcDHuREYondpl1EolYhrT3o
-	 kItwPiAD7/qoBtje4jJUpQe8jNnP9I435skddSGJAeCI7TOGpVwNzW+5Dz0rBCvFtY84a
-	 0aFQxWslFGU/Zreww1G+Q/9AqS2xziGU9erQBPMoDIHAJLDJbMzsEskftob05w2zsDcbk
-	 JNdRe3T2uJSjvBedOtFfxA71lGU6/B2VFgfn3k9dT+fajXvfhAslE6ycA/ot0b02wCA==
+	t=1797832202;
+	b=BEDsjM6r+K5vzIKlYVHVIfK6J8tGnNp+9j9a2EXjfAVLGQt49kc5pFnUpcBVYsCRc4+4
+	 X5UE8Blq5b4ZPqGeBR2bJJ/GGXp1vWy4+wD2CPxgKHEHSkViTxGPgyxN5vSCBkHFzfm5t
+	 QMiJEcCxYG6JVfyM2pw4aVAWxfK+FU7YbvxvSLYh6uPj4oMYPpy95l0UHnzI5BUSPiu+S
+	 pXV2b3d0J1M4tewPhnc002sqZ8p+IBqO0/EUPmYerrumR/FIG5703kkjOJIOjIJT0am+N
+	 PRfmZwUuJa3l+lFnhAlDNPiFo7NL8TytzKJ5nhEONtodjVn1IILJ6Tw/jEK9XNIcj3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797832202;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
-	b=FLC0ZY+8qlkP9cO9Zc7uheVzO5bjDKWuRJrcrjsTVAtSw+N0UfI3x9qniD8lOKpxW5pt
-	 48d1eiLZw7j0RJ41fTQV7f4f8QdXlZK4GVndmKMhAGULkiC6Git7xqSDEs/cpm85eVXkx
-	 PGhbyhMzf6J0NmlXD7PLV3q2NNrTYYj6delM3G5Bo/GFwhMCQkiHYCgMnvd/c6rpb3qZ+
-	 pMZd+Kbl2p8AklSr3TyjvC+wUswS04lyHoVeNKemeptYbtjWCenNdwVw9As2w3iuaTdbp
-	 RnQ8/p1enYGf6vkMBIDNm7mWBy3NAGD7vgEliz0VBbDElTATvLwxw+sIHxWfzT19Pxw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hjStRDQi1QwWM9dHQp7vJ47cxsniNTfuUWNzZCAK+BA=;
+	b=nKLW3Ep+OfDzKPyPEc+0u2I5+xEoLKIJ1lkqBS8E7hH3id2RE5b0JwBbo8kvUD0APU1c
+	 kxcsVoGizb1Woa2qDRFY+wD/5Uujkd2AQ1+Rwp5YRsDUjWY0ds5ryv3TTqrQl3DYx2qFQ
+	 6diQQyCK5mK4yZSXEkZOh/fK8uzuoTOFTOo4ApL2sck46RYdY2tZijk12jlItVnAKiHPw
+	 p8HIuI3wAh9VZwwNrzWdCxyJTdzxTzZEAEqR/jN/oz5DYdTI13+uOTl/5NX3Kw3ZLBkfx
+	 IU3dI3RQs10h7BthFpcg8tQOoJrnZa6WvXzV72rP/Md+7n2Cgf+q5k7X42sOKmRZGpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dn9XZ6L6;
-	arc=none smtp.remote-ip=74.125.231.135
-Received: from mail-oo2-f7.google.com (mail-oo2-f7.google.com [74.125.231.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PawW0i7I;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01E2606A333
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 05:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E01E2606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A13606A333
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 05:50:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A13606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dn9XZ6L6
-Received: by mail-oo2-f7.google.com with SMTP id 46e09a7af769-86667e950fcso133156a34.0
-        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 21:45:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PawW0i7I
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3624750c88.1
+        for <stable@vger.kernel.org>; Sun, 20 Dec 2026 21:50:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797831931; x=1798436731; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
-        b=Dn9XZ6L6El+FyRr42eYYDbXRZJK1DMPUO242KwM/ooUKoP8UaDIuY+EgRyXF/zX7XW
-         CsKHJJrHG1TkY8FOU1SXouXrTt9CFAd7QGt7c8mt86GKxvaCUXFSJ4QaVVfQ4t0N5meo
-         GSw64qP3M6qKqwl4f9tyKAz1Nh55NUgh++NYdcOs5qaodUDcUkh6Rr7aplfC0TRBsXlE
-         6acHqulu0snRy35LVrc0bsKLW/1XS40EPQ3EUmUmVgpNlWS4UDmYlp5G5GBWLALOW9hn
-         M2qc6b5JmVoxc37750C9Ubzeg2nyPyR08QQCeK4D2y0Ml7EeYjW2K7jxYoT/YdjiZCGw
-         aeXw==
+        d=gmail.com; s=20260707; t=1797832201; x=1798437001; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hjStRDQi1QwWM9dHQp7vJ47cxsniNTfuUWNzZCAK+BA=;
+        b=PawW0i7INOGdlHjnGAy6qd8bvLi5obmOmQLOKoAkj30lhJUH1wDXmUzyg+ZfWOkwDA
+         b2jF08SKXwEVayucfYrkC4ZKU4KN32kAfG+jCq5wUH5BaMJ/LJ68UevRM0xDrML/CT46
+         RTq9YRUROyj7Vd3+irPgNYrgNzGO6as5PZY+iTkj4I/gmjy3I9Bftr004UHGItMRH+Cq
+         dk/pF8DpnO1+xubd0zqZufUIkVr4Y17S/ono0tUa8hnJuOx6MROAflWG+bKotqrxEXIh
+         XH/P/07xV/9xqDnxRg6+Q03qa/+pX5Ds9cmkH0SbDlZmC0fGzVdC42+b/xdNgVtwnq1C
+         DBeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797831931; x=1798436731;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Jf42gm3tb38Lg5bsigCBtLWCD4/9Cw99mZti5gvnDsc=;
-        b=ragYqmE3B9pxePdlL4HgStubbneAIP81VeVv6EwA+nllCMUettw67KULNf/1PB3yq0
-         WxsxGORV78UxdCQlghFcz7ACNAvdCmZn2f7EKMzylXBkWh6yAPt7RXwt6aTxI8xmWv52
-         tc/chleWCYOq+bfoySi6O0lr6uK4csaX31+1T8CiGTQiQOBCJuTdPKNsRxCTlWPTbgeJ
-         +ji6ip2TarWSDqI2ZMznNEI8fJaj58UCsmjdh3/Q8/Gsc11p4X6bFr8HH0Ffm3HvpscT
-         GaEATYwfKvgCVjNaCVY48Wi76E6YQV/TLNEO9AWtUy6x1mX+vUEqz6fwh1TqtpyadKAV
-         6xUw==
-X-Forwarded-Encrypted: i=1; AL+hErF28bQQ5unQwjzmJOv52wJUQshOYk3QVzFXtw9v41K49K6nvFRs5lu/7FOc+3SFW/uK9PUCdBo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFiI9tJ0tFrXPL2j0QLJ6wnyObIkMqeM/KzMccSaRYVb7v2iqsV
-	0tE5TO8+7dXtP17y7OhkWZA6jLtBSlfaTX5I05buDoWhWqgrUBfP2tT8
-X-Gm-Gg: AZFdTZe7P+yH/qAoMr1kXh5VJciCxVYA4FlKOoE/Pkfq9EHgeB3Zl+SnLEyhSQNpudo
-	D9TB9mruiKIVyOJytj9w0w9NKyZxWOBEdjuhWeQL4sN3SPxKOUDq8MqHITmmjbzM7V6JwjOchNb
-	2K6fIsRGKK0CGEXT6oypjSfrT4ZueWlEIf6NyFzl/ecCiVVHlTUF3tiVjTHzC23JuN7e5Qbcg5S
-	ZP8ghXNw30va2fGtGJqX4G0/3fvbvUL4c0yHcXTQ+A6YUN1pCcvMe6xj4Lz44w3RbDKyDAmp5tF
-	FLByEGPM+aac/xUZBru9rtUHwVOPqqGVrUTNW3HsBCmES4d25wiG19njPFxk/c8ZcJ9AocPbDDb
-	PdjUo2JvbkcDEdhNGI1KGzeyleDS4G70Plnr+4xedvu3V40cJXKNedKY0fhyntMbqvHgotGoM6a
-	qawV16r3Ja4ruTGKkx2UGg0fg6XjNmrkkH88Lb1hV71OTIBA2ym94W5hxhzqIUwT0JuIDfljYxp
-	i3kNe5Pd/NzCwwiCpeRHLSyB94Rm/LV528FGHnqQiuMB0MNgaev3UdaAebfKjA3TH5cLSmKMnbr
-	f+qjgLGV7TkjbYg3QVwZ1cYZ3G7/qYn3UNOdLZ48ZpAgIBQygNB9IQZIXQ==
-X-Received: by 2002:a05:6830:230f:b0:862:c6cb:2e09 with SMTP id 46e09a7af769-8664e8c5286mr4442397a34.13.1797831930882;
-        Sun, 20 Dec 2026 21:45:30 -0800 (PST)
-Received: from [192.168.0.118] ([50.26.120.197])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866537172e9sm5729664a34.2.2026.12.20.21.45.27
+        d=1e100.net; s=20260707; t=1797832201; x=1798437001;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hjStRDQi1QwWM9dHQp7vJ47cxsniNTfuUWNzZCAK+BA=;
+        b=W7hbdvaMoZiqoMWpmeib12xLv0/8IB72DIjpZRK6h7r5rVHM0xOiY5n2KSaphkPbx7
+         R7S8LiCZj2OQTdhp0d4uMbryXJ2ASEGmpvxPdT5lGqEzx04rAb/aJ9ALv5L9KeOWmYK7
+         YZD8axaTlpbDtI/BBke2+GCWiq8KuJ8jyGjkYhKV+FGVwy4ejTskEFiN4u4SqVXBj602
+         PGHKYazqy0MWJvHd6Qt2MDe6/5KXgUHebIu0JpvuEnKaJA+WsXiYpfW7ljdmFQ/0PkVW
+         3uBL2n2kZQoF/rFLzcXXEPm13uN8ZANrlbMB5XCtNXabu6WsHqPHW0sKHO3132MV2k5/
+         8c/A==
+X-Forwarded-Encrypted: i=1; AL+hErG/wnnNg5cmsmS5TzEKlVXC01ggpobJsWAoPAUjFPupi03XLwblFHk8btlayX080hGVbwreq3c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjVFwDE16/XtatePNXKWAL1alUMxI5llq4GUYOPuOwYnyrhNPK
+	0Q8u7E3rpJU++9HK1BKdqXMxwaj4xoRcGKMbwJ5P174ctUEJMnHxX4c/
+X-Gm-Gg: AZFdTZeA7+fbqg66U7xnlqtXdNuUl5EBXJ7HGTA/yiSYvTfcdH6ZaoEd3IjoocRCfoJ
+	nuz2qL6QM4vY/b+VbQZ/yw/LwuBKSz783GEh2S7IpyQxYXswp1Rf6KJoTrKspzjy5BVXYUTSKYv
+	qmKHSM6KaxJgCNlDwjM8iEMmiS5CFsiUYwLYIOEhD7MEsTBAjyOQ9DIofHls+VojrntYReOGmeT
+	1xt4RfNp2HazMfgqsulPwS7QnMKmxwxJrSMEpVi0Uma00j6+g53xyFn2jzfoyc8OwX1ULkLz1CY
+	twkExU366UOHkgQqw/93RcQNImvj9m69R8eWBLXvLdzDvdii51B8LPwixZfgSRsGgH8xccttGXm
+	6AAsr3h0IGA7jdOH4CK/przhdb4VOtolIU8av9HQmPce4zbtpztdrLz3ieC3P+MXnn4JFGeY6Lb
+	Md9to34xmOT5vmmR5hvIKm0w1oFrFdHj9fQJ6XD8JDWdTpSkGOd4/5RTsQkt61z7Rt8E1kSp7fv
+	k1nNVPUZzqTUZwHMDhwE54mCpN3wTyBh+pyXXa/WoZEPtdvpnzOhezSac1sIIDO1OmFLeeCc1nY
+	qtok+B5eVh5BsvrmDlAKNLjbvWcI9mVrjEqB4zbwmsFjD7DMxOLCIKFcXWpPSJC/oZn7bvoZzVP
+	sNe+4zdA52VaUF3VdtZo26bJpLg7NoTFFaXM=
+X-Received: by 2002:a05:701b:4192:10b0:1c4:b62b:d6c4 with SMTP id a92af1059eb24-1c4b64a7abfmr2694702c88.25.1797832200847;
+        Sun, 20 Dec 2026 21:50:00 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([58.103.2.201])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm20471470c88.12.2026.12.20.21.49.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 21:45:29 -0800 (PST)
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Sun, 20 Dec 2026 23:45:24 -0600
-Subject: [PATCH v3] PCI: Clear stale PME Status on AMD Phoenix Root Ports
- on resume
+        Sun, 20 Dec 2026 21:50:00 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
+	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: s5p-jpeg: Do not read past the source buffer when parsing tables
+Date: Mon, 21 Dec 2026 14:49:45 +0900
+Message-Id: <20261221054945.67284-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,147 +100,145 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-clear-root-pme-d3cold-v3-1-33c1e56f44af@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NQQqDMBBA0auEWTslk0Sbuuo9SheajBrQRqJIi
- 3j3olDoptDtX7y/wsQp8ASlWCHxEqYQH1AKnQlwXfVoGYOHUoCSqiBFBbqeq4QpxhnHgdFrF3u
- PrrGXWrqc80JDJmBM3ITn4d7umYAuTHNMr2Oz0F4/4vmHuBASOt1YZWprtJHXdqhCf3JxgF1c1
- F+KQkJJVpKhmjyrb2Xbtjdbwp39AAEAAA==
-X-Change-ID: 20261216-clear-root-pme-d3cold-cf89b0c5e563
-To: Bjorn Helgaas <bhelgaas@google.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Priyank Rathod <rathodpriyank@google.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
- Lyude Paul <lyude.paul@maintainer.cc>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
- John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, stable@vger.kernel.org, 
- Ryan Brue <ryanbrue.dev@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797831927; l=4467;
- i=ryanbrue.dev@gmail.com; s=20261217; h=from:subject:message-id;
- bh=rpsvDLXtvCHiREMEd0ERhNzZogt+xCymVMmqpm2gK94=;
- b=wptK0eBZySVXSLfLAvV70m5Rx62ilCQyIfSkRmHHzXmpYN0GUAYjizG40ZTOe8KJQ7wo5o897
- iFYg+U9gPRjDlX0J+fodBa9RLMrbW6aebnjPoCBrWQUoj2Zv/kAp4dc
-X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
- pk=lHwLMCz2WUWpOw8xFJojfw46M6Y4vlnANWryXC4RZFw=
+Content-Transfer-Encoding: 8bit
 
-On some Lenovo Legion and LOQ laptops, powering up the Nvidia GPU's Root
-Port (AMD Phoenix GPP Bridge) from D3cold sets its PME Status, with the
-port itself as the requester, and sometimes another such PME pending
-behind it. No interrupt is raised, so nothing clears it. The next runtime
-suspend then triggers a wakeup right away, and the GPU never stays in
-D3cold again.
+On Exynos5433 the decoder reads the Huffman and quantisation tables and
+the SOF0 and SOS headers from the source buffer again in device_run(),
+at the positions that s5p_jpeg_parse_hdr() stored when the buffer was
+queued. Nothing limits these reads to the buffer:
 
-Add a resume quirk that clears these PMEs, waiting for pending ones, up to
-a bound. PMEs from other devices are left to the PME driver.
+- s5p_jpeg_parse_hdr() stops as soon as it has seen the SOS marker. If
+  the marker is in the last two bytes of the buffer,
+  exynos4_jpeg_parse_decode_h_tbl() reads the SOS header length, and
+  then up to that many bytes, from behind the buffer.
+- The SOF0 length is stored without checking that the segment fits in
+  the buffer, and exynos4_jpeg_parse_decode_q_tbl() takes the number of
+  components from the buffer again. The buffer is shared with
+  userspace, so that number can differ from the one that was checked
+  in s5p_jpeg_parse_hdr().
 
-Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+Add a helper that sets up the reader for a part of the source buffer
+and limits it to the payload, and use it in the four functions.
+
+Fixes: 6c96dbbc2aa9 ("[media] s5p-jpeg: add support for 5433")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
 ---
-This replaces the broken-GPE quirk I sent as v4 [1]. The GPE isn't really
-broken: it fires because the GPU's Root Port still has PME Status set from
-powering up. I don't know why the port does this.
+I do not have an Exynos5433 board, so this is not tested on a device.
 
-Tested on a Legion 16APH8 (RTX 4060 Mobile, Nvidia's open driver), on
-v7.4-rc7:
-- The GPU stays in D3cold after being woken, including across three
-  s2idle suspends.
-- Disabling the quirk brings the problem back.
-- Clearing PME Status only once isn't enough when another PME is pending.
-- HDMI hotplug wakes the GPU and it returns to D3cold (tested with v2).
+What I did check:
+- A userspace model built from the unchanged function bodies with ASan.
+  With the SOS marker in the last two bytes of a 4096 byte buffer, and
+  with an SOF0 segment at the end of the buffer whose component count
+  is changed after s5p_jpeg_parse_hdr(), it reports a read behind the
+  buffer before this patch and none with it. A well-formed header gives
+  the same register writes before and after.
+- Compile-tested on arm64 with COMPILE_TEST and W=1.
 
-The other models from v4 are untested and may use a different Root Port.
-If yours is affected, please send "lspci -nn".
+Found and fixed with the help of an LLM (Claude) while reading how media
+drivers use the OUTPUT buffers they get from userspace. I went through
+the code and the results myself before sending.
 
-The quirk only clears PMEs the port signals for itself, and leaves others
-to the PME driver. It doesn't take the PME driver's lock; at worst, a real
-PME arriving during resume is delayed until the device resends it.
+ .../platform/samsung/s5p-jpeg/jpeg-core.c     | 52 +++++++++++--------
+ 1 file changed, 29 insertions(+), 23 deletions(-)
 
-The investigation and patch were done with the help of an LLM. Tested-bys
-from other Legion/LOQ owners are welcome.
-
-[1] https://patch.msgid.link/20261110-broken-gpe-legion-v4-1-3668ce0c2efd@gmail.com
----
-Changes in v3:
-- Resume quirk for the AMD Phoenix Root Port instead of a PME driver
-  change (Krishna)
-- Clear only the port's own PMEs, waiting for pending ones, and leave the
-  rest to the PME driver (Priyank, Sashiko)
-- Link to v2: https://lore.kernel.org/r/20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com
-
-Changes in v2:
-- Clear PME Status directly instead of queueing the work item, which also
-  avoids the suspend and pme_poll issues found by Sashiko (Priyank)
-- Check conventional PCI devices below the port after clearing (Priyank)
-- Link to v1: https://patch.msgid.link/20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com
----
- drivers/pci/quirks.c | 40 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
-
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 4a02fc80755d..909570597f74 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -6370,6 +6370,46 @@ static void pci_fixup_no_msi_no_pme(struct pci_dev *dev)
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PERICOM, 0x400e, pci_fixup_no_msi_no_pme);
- DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_PERICOM, 0x400f, pci_fixup_no_msi_no_pme);
+diff --git a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
+index fdc9d7e0be66..12edd87ce457 100644
+--- a/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
++++ b/drivers/media/platform/samsung/s5p-jpeg/jpeg-core.c
+@@ -762,6 +762,22 @@ static int get_byte(struct s5p_jpeg_buffer *buf);
+ static int get_word_be(struct s5p_jpeg_buffer *buf, unsigned int *word);
+ static void skip(struct s5p_jpeg_buffer *buf, long len);
  
 +/*
-+ * Device [1022:14ed]
-+ * When powered up from D3cold, the Root Port sets PME Status with its own
-+ * Requester ID, sometimes with another such PME pending, and without an
-+ * interrupt.  Nothing clears it, so the next runtime suspend wakes the port
-+ * right away.  Clear those PMEs on resume, and leave others to the PME driver.
++ * Set up @buf to read @size bytes at @offset of the source buffer, without
++ * going past its payload.
 + */
-+#define STALE_ROOT_PME_TRIES	16
-+
-+static void pci_fixup_stale_root_pme(struct pci_dev *dev)
++static void exynos4_jpeg_buffer_init(struct s5p_jpeg_buffer *buf,
++				     struct vb2_buffer *vb,
++				     unsigned long offset, unsigned long size)
 +{
-+	u32 rtsta;
-+	int i;
++	unsigned long payload = vb2_get_plane_payload(vb, 0);
 +
-+	if (pci_pcie_type(dev) != PCI_EXP_TYPE_ROOT_PORT)
-+		return;
-+
-+	for (i = 0; ; i++) {
-+		pcie_capability_read_dword(dev, PCI_EXP_RTSTA, &rtsta);
-+		if (PCI_POSSIBLE_ERROR(rtsta) ||
-+		    !(rtsta & (PCI_EXP_RTSTA_PME | PCI_EXP_RTSTA_PENDING)))
-+			return;
-+
-+		if ((rtsta & PCI_EXP_RTSTA_PME) &&
-+		    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) != pci_dev_id(dev))
-+			return;
-+
-+		if (i == STALE_ROOT_PME_TRIES)
-+			break;
-+
-+		if (rtsta & PCI_EXP_RTSTA_PME)
-+			pcie_clear_root_pme_status(dev);
-+		else
-+			usleep_range(10, 20);
-+	}
-+
-+	pci_dbg(dev, "Gave up clearing stale PMEs (%#010x)\n", rtsta);
++	offset = min(offset, payload);
++	buf->size = min(size, payload - offset);
++	buf->data = (unsigned long)vb2_plane_vaddr(vb, 0) + offset;
++	buf->curr = 0;
 +}
-+DECLARE_PCI_FIXUP_RESUME(PCI_VENDOR_ID_AMD, 0x14ed, pci_fixup_stale_root_pme);
 +
- static void apex_pci_fixup_class(struct pci_dev *pdev)
+ static void exynos4_jpeg_parse_decode_h_tbl(struct s5p_jpeg_ctx *ctx)
  {
- 	pdev->class = (PCI_CLASS_SYSTEM_OTHER << 8) | pdev->class;
+ 	struct s5p_jpeg *jpeg = ctx->jpeg;
+@@ -770,21 +786,15 @@ static void exynos4_jpeg_parse_decode_h_tbl(struct s5p_jpeg_ctx *ctx)
+ 	unsigned int word;
+ 	int c, x, components;
+ 
+-	jpeg_buffer.size = 2; /* Ls */
+-	jpeg_buffer.data =
+-		(unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) + ctx->out_q.sos + 2;
+-	jpeg_buffer.curr = 0;
++	/* Ls */
++	exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
++				 ctx->out_q.sos + 2, 2);
+ 
+ 	if (get_word_be(&jpeg_buffer, &word))
+ 		return;
+ 
+-	if (word < 2)
+-		jpeg_buffer.size = 0;
+-	else
+-		jpeg_buffer.size = (long)word - 2;
+-
+-	jpeg_buffer.data += 2;
+-	jpeg_buffer.curr = 0;
++	exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
++				 ctx->out_q.sos + 4, word < 2 ? 0 : word - 2);
+ 
+ 	components = get_byte(&jpeg_buffer);
+ 	if (components == -1)
+@@ -811,10 +821,9 @@ static void exynos4_jpeg_parse_huff_tbl(struct s5p_jpeg_ctx *ctx)
+ 	int c, i, n, j;
+ 
+ 	for (j = 0; j < ctx->out_q.dht.n; ++j) {
+-		jpeg_buffer.size = ctx->out_q.dht.len[j];
+-		jpeg_buffer.data = (unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) +
+-				   ctx->out_q.dht.marker[j];
+-		jpeg_buffer.curr = 0;
++		exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
++					 ctx->out_q.dht.marker[j],
++					 ctx->out_q.dht.len[j]);
+ 
+ 		word = 0;
+ 		while (jpeg_buffer.curr < jpeg_buffer.size) {
+@@ -868,10 +877,8 @@ static void exynos4_jpeg_parse_decode_q_tbl(struct s5p_jpeg_ctx *ctx)
+ 	struct s5p_jpeg_buffer jpeg_buffer;
+ 	int c, x, components;
+ 
+-	jpeg_buffer.size = ctx->out_q.sof_len;
+-	jpeg_buffer.data =
+-		(unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) + ctx->out_q.sof;
+-	jpeg_buffer.curr = 0;
++	exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf, ctx->out_q.sof,
++				 ctx->out_q.sof_len);
+ 
+ 	skip(&jpeg_buffer, 5); /* P, Y, X */
+ 	components = get_byte(&jpeg_buffer);
+@@ -901,10 +908,9 @@ static void exynos4_jpeg_parse_q_tbl(struct s5p_jpeg_ctx *ctx)
+ 	int c, i, j;
+ 
+ 	for (j = 0; j < ctx->out_q.dqt.n; ++j) {
+-		jpeg_buffer.size = ctx->out_q.dqt.len[j];
+-		jpeg_buffer.data = (unsigned long)vb2_plane_vaddr(&vb->vb2_buf, 0) +
+-				   ctx->out_q.dqt.marker[j];
+-		jpeg_buffer.curr = 0;
++		exynos4_jpeg_buffer_init(&jpeg_buffer, &vb->vb2_buf,
++					 ctx->out_q.dqt.marker[j],
++					 ctx->out_q.dqt.len[j]);
+ 
+ 		word = 0;
+ 		while (jpeg_buffer.size - jpeg_buffer.curr >= 65) {
 
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261216-clear-root-pme-d3cold-cf89b0c5e563
-
-Best regards,
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
 -- 
-Ryan Brue <ryanbrue.dev@gmail.com>
+2.34.1
 
