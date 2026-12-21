@@ -1,63 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874956;
-	b=Fz7yq8GFyZMHNIa4kmcO8VBF4NbVrYsuNdvDgcRTIjlrzYTnwQoIhtX79QsP0qSJO1xY
-	 CdUP+FHTJ//gK2ZvV0CmBeWwHIEcB5OUCSiXhDLi0Cmev6F/8PAOTAvNQOVU4IZxEtYR4
-	 ujzYX4N9F5D64Iy1cEu5CN6+1L7vJXngYE1z1iKHKvHIJW9Y5bGRHbbqZXdBctwzVhJT4
-	 ezzvpZmhuK+7U48Yl3AnioXXWLXZpUV8VWC9rsVRVvyLMj7GwbzQPAePujtWiJOxiesf2
-	 3uleX+sCvd3voklkrUUxvLJW0UOTqMZKTT/PXTp/L/zfoQ6fLK3a9s8O6ldjtC1tXCQ==
+	t=1797874953;
+	b=ZwrazlgznZxc1v+Z9i3D4rYwniNXsdMRFcTuIBiolRMVqTTwcSPBYvMj7TxDThn0IAdU
+	 Tj24cX920ne2WA9PPYvq++68nuc2CVZgiksMjOoK8FNSpq3DoA7Lbh9svgtApXkoqC4xK
+	 orUeJovcu+kEryW/+7IeREaiuUs1a22QoJ6RJASOwri0v+MPhiP+qJlIrVOGaUJ7gVUUp
+	 ab5ZMms8wpSLxo9frRKL5Q26YxFf7stgKtyHAqU5XjOpdsVK9Cj0lRDqTsr3eJOcGc5hR
+	 tFafjB01/scu2KtiJBDTJ6NCtMs4FoD4xcARweXwWshT+gkJSoOLXYJsFkKZ5sJwcYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874953;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ya9lCqbKJ0SEvh6NxygoCZTM35YHFslLHl6TNxCFnVs=;
-	b=UXyLfSH/yyrNTGw9+Uydn+NbnKw/jvzakYvKSTGQWZXTBTiSqKWbINLqK5gD8PG9g7UA
-	 EVVCE9uZwcreiU4ZI0yAiKHSlBg08sLU5cA1fEgWwqyPAhr5CtG7ZbUwbL2LOL11/o6yz
-	 oUofIZuST/LQtvj8K36IKvQHyf0qVq25mzo71H2e7up4MSigrIpuGRHpFnHAHz1f9n6Bz
-	 3agQAMekKw+wBQkdMZ2SOcGbaXJLEvEND0v1cnJyYVAOEXkm51eZrZNuhe5Of70A1BHDa
-	 c2xW0pA+fntW27fDap93sQYlICtds1EGenSLRf1YHpFMHCmjshMciedZJjfSmoeX39Q==
+	bh=h9+As3ChVZakucW3yDQE5LjDcf42kCzy6NxfNG/nqm0=;
+	b=rijmFgb9dlZCY66lZ1iGcXdmVhLyLwLdo4OS9SsPuhU21nzeaw4ISdEhuOnhh3sA8e4D
+	 yXCHzJDR9zWk0GsgWfG3sSNPYEJD/FahfJedRjhFh1IdTPoFGgTxq2slKTwHppfqaMrJR
+	 GtR+NP6DOy5eIcT+l/8DTphopnuGVhst2cURVNFeJQaY5SIwNSeCY4z1aZVMQ/uGr/EB+
+	 vbCYEtM84T6/IbYnVWri0cBBBNwUZanpyNp92xw+U0e9fv7W99H4OvwDMk9ZmgoKqMeWW
+	 WiqoleO1dx1SxI/mod7ECAB4VV3njPePimqKIdEiMovLzh9SsHjVUENwC0iXYQ5N2Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ns9t0opT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHT2p5f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D072E61673D4;
-	Mon, 21 Dec 2026 17:42:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0134261664AD;
+	Mon, 21 Dec 2026 17:42:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ns9t0opT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36B9E1F000DE;
-	Mon, 21 Dec 2026 17:42:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHT2p5f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68D371F000DA;
+	Mon, 21 Dec 2026 17:42:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874956;
-	bh=ya9lCqbKJ0SEvh6NxygoCZTM35YHFslLHl6TNxCFnVs=;
+	s=k20260515; t=1797874952;
+	bh=h9+As3ChVZakucW3yDQE5LjDcf42kCzy6NxfNG/nqm0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ns9t0opTAr3AStz/9FsoumW9q3b4I8zV/UMS0IduawwU37iIlpgqOqqmECqISrUS7
-	 Zf/SjgOh1k1kifKsu2Evi8SsGvWmhhrrwe55tUHg7e/dCizDhcMu0JhzHmBgwTBleg
-	 of9Pt8+hT6DSXGXRAeD3qdesQs/1/mKBqXmsX6oYezDQYJboMMxPBgdf2ET6Pd7iNw
-	 Irkvufun9jyYXH9ZBtXWgC+AEd+UbGavpjzYCfNdhrDGWRevtMXTOjqvCKRrmE0PHi
-	 swPkjkDOXMOPsFcGKgmRjV1WWwJzi252weTZlEtKJV5xUW8dFGhrCxqoumhX6YYy7K
-	 gqTA5cBiALP8g==
+	b=TsHT2p5fzgupJG9VkcYAxuXuvlRXl4OgrRxdux+cQInPV9KdnKVqbzuLyaNyr7qhj
+	 OSWhmn8Z54D6ViEkAWBkVgPZd5nh7wHBa1x15eCrId1nQLI9FqOqpIOstCapfLFvmc
+	 Bi0XJC8LuZZB78BUzdS/hGxM5hjpfw3UPioRCTzPtXcl/du7Z+V3JsSuL3NtjakwcJ
+	 Kf7qJCu74tmeruGY3HyZCpD7/R7DpCxjTUsUFFqIyb2iI2GMSDFSjbpzd3gvXl8oV2
+	 tWYzd2ysa5iTbz4TxmW7AHLG6JqWpqGkKzsKZObQ251RzDuTxhjfUACAgf6or6qmpL
+	 z1E+tEFcCWAdA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Horatio Zhang <hongkun.zhang@amd.com>,
-	Hawking Zhang <Hawking.Zhang@amd.com>,
-	Lijo Lazar <lijo.lazar@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+Cc: Chih-Kang Chang <gary.chang@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	christian.koenig@amd.com,
-	Xinhui.Pan@amd.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+	kvalo@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/amdgpu: skip IMU microcode request for GC 12.1
-Date: Mon, 21 Dec 2026 12:04:34 -0500
-Message-ID: <20261221171316.1184659-959-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: wow: check AOAC report C2H event length
+Date: Mon, 21 Dec 2026 12:04:32 -0500
+Message-ID: <20261221171316.1184659-957-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,407 +75,218 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Horatio Zhang <hongkun.zhang@amd.com>
+From: Chih-Kang Chang <gary.chang@realtek.com>
 
-[ Upstream commit 90e6b21e737d9c00b5df97e1a75aa53694276aea ]
+[ Upstream commit 39884f761fe68b58f1f2b35d2abef855f006a986 ]
 
-vBIOS has the support of IMU firmware. Requesting it now fails and
-aborts GPU init:
+The AOAC report C2H event contains fixed-size fields including GTK
+and IGTK. The received C2H skb may contain less data than the expected
+AOAC report size.
 
-  amdgpu 0001:01:00.0: early_init of IP block <gfx_v12_1> failed -19
-  amdgpu 0001:01:00.0: Fatal error during GPU init
+Check the skb length before processing the AOAC report to ensure the
+complete report is available.
 
-v2: drop the MODULE_FIRMWARE declaration.
-
-Signed-off-by: Horatio Zhang <hongkun.zhang@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260923072741.54118-3-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The local tree is v7.3.6. This commit fixes a fatal amdgpu init failure
-on GC 12.1 hardware that this tree already supports, and the change
-applies cleanly here.
+# wifi: rtw89: wow: check AOAC report C2H event length (upstream
+39884f761fe68) for v7.3.6
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+**Verdict: YES.** It is a small, standalone bounds check for code that
+has been in this tree since v6.10, it applies cleanly, and it closes an
+out-of-bounds read.
 
-**Step 1.1**
-Record: [drm/amdgpu] [skip] [do not request a separate IMU microcode
-file for GC 12.1]. The verb is “skip”; the intent is to stop a firmware
-request that aborts GPU init.
+## Phase 1: Commit message
+- **1.1 Subject:** `wifi: rtw89: wow:`, verb "check". It adds a missing
+  length check before parsing the AOAC report the firmware sends back.
+- **1.2 Tags:** author Chih-Kang Chang (Realtek). Signed-off-by Ping-Ke
+  Shih, the rtw89 maintainer. Link is
+  `20260923072741.54118-3-pkshih@realtek.com`. There is no Reported-by,
+  Tested-by, Fixes: or Cc: stable.
+- **1.3 Body:** the report struct has fixed-size fields (GTK, IGTK and
+  others), but the received skb may be shorter. The cover letter says
+  this is "out-of-bound checking reported by LLM tool". No crash or user
+  report is cited.
+- **1.4 Hidden fix?** It is an explicit out-of-bounds read fix (category
+  6).
 
-**Step 1.2**
-Record: Tags present:
-- Signed-off-by: Horatio Zhang <hongkun.zhang@amd.com> (author)
-- Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
-- Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
-- Signed-off-by: Alex Deucher <alexander.deucher@amd.com> (amdgpu
-  maintainer)
-- No Fixes:, Reported-by:, Tested-by:, Link:, or Cc: stable. Absence of
-  those tags is expected for this review and is not a negative signal.
-- Body note: “v2: drop the MODULE_FIRMWARE declaration.”
+## Phase 2: Diff
+- **2.1 Scope:** one file (`mac.c`), +8 lines, one function,
+  `rtw89_mac_c2h_wow_aoac_rpt()`. Surgical.
+- **2.2 Before:** the handler casts `skb->data` to `struct
+  rtw89_c2h_wow_aoac_report` and copies every field without checking the
+  length.
+  - **After:** if `skb->len < sizeof(*c2h)`, it warns, sets `data.err =
+    true`, and jumps straight to `rtw89_complete_cond()`.
+- **2.3 Mechanism:** the struct is 156 bytes (8-byte `c2h_hdr` + 148
+  bytes of payload). Both the PCI path (`pci.c:369`) and the USB path
+  (`usb.c:474`) allocate the C2H skb with exactly `desc_info->pkt_size`.
+  A short report therefore makes the memcpy/le64 reads run past the skb
+  data. The garbage lands in `rtw_wow->aoac_rpt`, which on WoWLAN resume
+  is pushed to mac80211 as PTK/GTK/IGTK sequence counters and GTK/IGTK
+  key material (`wow.c:395-441`).
+  - The dispatcher (`rtw89_mac_c2h_handle`, `mac.c:6235`) calls this
+    handler for any WOW/AOAC C2H, not only when the driver asked for
+    one.
+- **2.4 Quality and risk:** obviously correct. On failure, `data.err`
+  turns into `-EFAULT` in `rtw89_wait_for_cond_eval()` (`core.c:6583`).
+  `rtw89_wow_get_aoac_rpt()` then logs an error and skips the key
+  update, and resume continues. The success path is unchanged. The
+  struct layout has not changed since it was created (`git log -L` on
+  the struct shows only ff53fce5c78ba), so a correct full-length report
+  always passes the check.
 
-**Step 1.3**
-Record: On a real device (`0001:01:00.0`), requesting IMU firmware fails
-and `gfx_v12_1` early init returns -19 (`-ENODEV`).
-`amdgpu_driver_load_kms()` then logs “Fatal error during GPU init”. The
-author states vBIOS already contains the IMU firmware, so the separate
-`amdgpu/gc_12_1_0_imu.bin` request is wrong on the production path. No
-kernel version range is named.
+## Phase 3: History
+- **3.1 Blame:** the handler comes from ff53fce5c78ba (22 lines),
+  940cd99625de8 (IGTK) and d9dd3ac77cf7c (wait condition). All three are
+  v6.10 / v6.12 era and all are in this tree.
+- **3.2 Fixes:** no Fixes: tag. The effective origin is ff53fce5c78ba,
+  which is present here.
+- **3.3 Series:** this is patch 2/3 of "add out-of-bound checking and
+  reset map for hw_reconfig flow".
+  - 1/3 (533c404af22c5, SER link map) is unrelated.
+  - 3/3 (cab0aec92072f, key-index check in `wow.c`) is a separate,
+    independent sibling.
+  - This patch is standalone.
+- **3.4 Author:** a regular Realtek rtw89 contributor, mostly WoW work;
+  it was applied by the maintainer.
+- **3.5 Dependencies:** none. `rtw89_warn` and
+  `rtw89_completion_data.err` already exist here (`mac.c` mlo handler).
 
-**Step 1.4**
-Record: This is an explicit bug fix, not a disguised cleanup. v2 only
-removes a firmware-module declaration that advertised a file the driver
-should not request.
+## Phase 4: Mailing list
+- **4.1** `b4 dig` matches `[PATCH rtw-next 2/3]` at
+  https://patch.msgid.link/20260923072741.54118-3-pkshih@realtek.com.
+  There was a single revision (v1). The only reply is the maintainer's
+  "3 patch(es) applied to rtw-next" (2026-09-30). There were no
+  objections and no stable nomination.
+- **4.2** Sent to linux-wireless by the maintainer.
+- **4.3** There is no bug report; per the cover letter it was found by
+  an LLM tool.
+- **4.4** The siblings are covered in 3.3.
+- **4.5** A lei search on lore for the subject found no stable
+  discussion.
 
-## PHASE 2: DIFF ANALYSIS
+## Phase 5: Semantics
+- **Call chain:** RX (PCI NAPI or USB) → `rtw89_core_rx_process_report`
+  → `rtw89_fw_c2h_irqsafe` → `c2h_work` → `rtw89_fw_c2h_cmd_handle` →
+  `rtw89_mac_c2h_handle` → this handler.
+- **Who controls the input:** the firmware or device does; userspace
+  does not, directly. On USB, a malicious or broken device could send a
+  short report.
+- **Similar patterns:** upstream fixed several sibling rtw89 out-of-
+  bounds reads in the same cycle (0a53612e780cd, 4b639de3bd853,
+  cfa33d16a4187). A similar rtw89 PHY-status length check was assigned
+  CVE-2026-97500.
 
-**Step 2.1**
-Record: Two files, +2/−3.
-- `drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c`: one condition in
-  `gfx_v12_1_init_microcode()`
-- `drivers/gpu/drm/amd/amdgpu/imu_v12_1.c`: delete
-  `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")`
-Scope: single-subsystem, surgical.
+## Phase 6: This tree
+- `git describe` gives v7.3.6. The buggy code is present
+  (`mac.c:5890-5916`).
+- `git apply --check` applies cleanly, with hunks at offset -1.
+- No equivalent fix is present. 7.3.y already carries comparable rtw89
+  hardening: 05900047061ff ("cap firmware section_num before parsing")
+  and 1d8cd3c8de8ca (the WoW AKM IE length fix).
 
-The committed patch (90e6b21e737d) is:
+## Phase 7: Subsystem
+This is a Wi-Fi driver for common Realtek 802.11ax/be laptop chips and
+USB dongles: important but peripheral. The driver is under active
+development.
 
-```diff
-        if (adev->gfx.imu.funcs) {
-- if (adev->gfx.imu.funcs->init_microcode) {
-+               if (adev->gfx.imu.funcs->init_microcode &&
-+                   adev->firmware.load_type != AMDGPU_FW_LOAD_PSP) {
-                        err = adev->gfx.imu.funcs->init_microcode(adev);
-```
+## Phase 8: Impact and risk
+- **Who is affected:** rtw89 users, through the WoWLAN resume path (the
+  handler itself runs on any AOAC C2H).
+- **Trigger:** truncated or malformed firmware output, or a malicious
+  USB device. Not common.
+- **Severity:** MEDIUM. It is an out-of-bounds read past the skb that
+  feeds garbage key counters and key material into mac80211 after
+  resume.
+- **Benefit vs risk:** moderate benefit, very low risk. Eight lines, the
+  error path is already handled, and there have been no upstream follow-
+  ups or Fixes: since v7.4-rc1.
 
-plus removal of the `MODULE_FIRMWARE` line.
+## Phase 9: Synthesis
+**For:**
+- A real memory-safety gap (out-of-bounds read) in code that has shipped
+  since v6.10.
+- Tiny, obviously correct, written by the vendor and applied by the
+  maintainer.
+- Applies cleanly and has no dependencies.
+- Matches sibling hardening already accepted in this tree.
 
-**Step 2.2**
-Record:
-- Hunk 1 (normal probe path inside `gfx_v12_1_init_microcode`): before,
-  any non-NULL `init_microcode` hook was called. After, that hook runs
-  only when firmware load type is not PSP. PSP is the default for this
-  ASIC class (`amdgpu_fw_load_type` defaults to -1, and
-  `amdgpu_ucode_get_load_type()` maps that to `AMDGPU_FW_LOAD_PSP`).
-- Hunk 2: the module no longer declares `amdgpu/gc_12_1_0_imu.bin` to
-  userspace/initramfs tooling. `imu_v12_1_init_microcode()` still calls
-  `amdgpu_ucode_request()` for the non-PSP paths (direct and RLC
-  backdoor), which are the paths that actually program IMU RAM from that
-  blob.
+**Against:**
+- No observed crash; the issue was found by a tool.
+- Needs misbehaving firmware or a malicious device to trigger.
 
-**Step 2.3**
-Record: Logic/correctness fix. `imu_v12_1_init_microcode()` requests
-`amdgpu/%s_imu.bin` with `AMDGPU_UCODE_REQUIRED`.
-`amdgpu_ucode_request()` turns a missing file into `-ENODEV`. That error
-is returned from `gfx_v12_1_init_microcode()`, so
-`gfx_v12_1_early_init()` fails. In `amdgpu_device.c`, a non-`-ENOENT`
-early-init error sets `total = false` and the function returns
-`-ENODEV`, which `amdgpu_driver_load_kms()` reports as a fatal GPU init
-error.
+**Stable rules:**
+1. Obviously correct: PASS
+2. Fixes a real bug: PASS (out-of-bounds read on short input)
+3. Important issue: PASS, borderline (memory safety, medium severity)
+4. Small and contained: PASS (+8 lines)
+5. No new features or APIs: PASS
+6. Applies to this tree: PASS
 
-On the PSP path, `gfx_v12_1_hw_init()` does not call
-`imu.funcs->load_microcode`. That call exists only for
-`AMDGPU_FW_LOAD_DIRECT` and, via
-`gfx_v12_1_rlc_backdoor_autoload_enable()`, for
-`AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO`. Skipping `init_microcode` on PSP
-therefore leaves `adev->gfx.imu_fw` NULL on a path that never
-dereferences it. PSP’s `fw_load_skip_check()` skips ucode slots whose
-`fw` pointer is NULL, so IMU_I/IMU_D are not uploaded from a missing
-file. vBIOS supplies that firmware instead.
+**Exception category:** none applies.
 
-**Step 2.4**
-Record: Obviously correct and minimal. Direct and backdoor loading still
-request and program the blob. The PSP path, which is what fails in the
-log, stops treating a vBIOS-resident image as a required linux-firmware
-file. Regression risk is low: no new lock, no API change, and the error
-path that currently kills init is the path being bypassed.
-
-## PHASE 3: GIT HISTORY
-
-**Step 3.1**
-Record: `git blame` on `gfx_v12_1.c` lines 567–580 and `imu_v12_1.c`
-lines 35–55 attributes the request to `a0f8297068cf5` (“drm/amdgpu: add
-imu support for gc 12_1”, Likun Gao, committed 2025-12-08). The
-surrounding gfx microcode init came from `ad5f1ee0a9b03` (“drm/amdgpu:
-Add initial support for gfx v12_1”, same day). Both are ancestors of
-HEAD.
-
-**Step 3.2**
-Record: No Fixes: tag. The introducing commit is `a0f8297068cf5`, and
-`git merge-base --is-ancestor` confirms it is in this tree. The fix
-itself, `90e6b21e737d9c00b5df97e1a75aa53694276aea` (Horatio Zhang,
-2026-08-31, committed by Alex Deucher 2026-09-02), is not an ancestor of
-HEAD.
-
-**Step 3.3**
-Record: Recent history of these files is other GC 12.1 work
-(clockgating, IP dump, partition switch). None of it changes the
-unconditional IMU request. Standalone patch, not “patch X/Y”.
-
-**Step 3.4**
-Record: Horatio Zhang has other amdgpu fixes in this tree (RAS poison
-IRQs, a NULL deref in VRAM recovery). This IMU change was reviewed by
-Hawking Zhang and Lijo Lazar and committed by Alex Deucher.
-
-**Step 3.5**
-Record: No prerequisite commit. `gfx_v12_1_imu_funcs.init_microcode`,
-`AMDGPU_FW_LOAD_PSP`, and the `MODULE_FIRMWARE` line all exist here. The
-fix stands alone.
-
-## PHASE 4: MAILING LIST
-
-**Step 4.1**
-Record: `b4 dig -c 90e6b21e737d` found the series.
-- v1:
-  https://patch.msgid.link/20260831090909.30544-1-hongkun.zhang@amd.com
-  (2026-08-31)
-- v2 (applied):
-  https://patch.msgid.link/20260831133144.65852-1-hongkun.zhang@amd.com
-  (2026-08-31)
-
-v2 is what landed. The only stated change from v1 is dropping
-`MODULE_FIRMWARE`. Lijo Lazar replied to v2 with `Reviewed-by` and no
-objections. Hawking Zhang’s Reviewed-by was already on the v2
-submission. No NAK. No stable nomination in the thread. The patch was
-included in Alex Deucher’s amd-drm-next-7.4 pull (2026-09-10).
-
-**Step 4.2**
-Record: v2 recipients were amd-gfx, Hawking Zhang, and Shiwu Zhang. Lijo
-Lazar reviewed it on-list. Alex Deucher applied it.
-
-**Step 4.3**
-Record: No separate bugzilla or syzbot report. The commit itself quotes
-the failure from device `0001:01:00.0`: early_init of `gfx_v12_1` failed
--19, then fatal GPU init. That matches `amdgpu_ucode_request()`
-returning `-ENODEV` and `amdgpu_device.c` / `amdgpu_kms.c`.
-
-**Step 4.4**
-Record: Single-patch series. The other Horatio Zhang commits in the 7.4
-pull (soc rev_id, 255 KFD queues) are unrelated and are not required for
-this fix.
-
-**Step 4.5**
-Record: No stable-list discussion of this fix turned up. That is
-expected; it does not argue against backporting.
-
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1**
-Record: Modified function: `gfx_v12_1_init_microcode()`. Declaration
-removed: `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")`. The callee that
-fails is `imu_v12_1_init_microcode()`.
-
-**Step 5.2**
-Record: `gfx_v12_1_init_microcode()` is called only from
-`gfx_v12_1_early_init()` (`gfx_v12_1.c:3290`). `gfx_v12_1_early_init` is
-the IP block’s `.early_init`, invoked from the IP early-init loop in
-`amdgpu_device.c` during `amdgpu_driver_load_kms()` →
-`amdgpu_device_init()`. That is device probe, every boot.
-`imu_v12_1_init_microcode` is reached through `gfx_v12_1_imu_funcs`,
-installed by `gfx_v12_1_set_imu_funcs()` for non-SR-IOV functions.
-
-**Step 5.3**
-Record: `imu_v12_1_init_microcode()` calls `amdgpu_ucode_request(...,
-AMDGPU_UCODE_REQUIRED, "amdgpu/%s_imu.bin")`. On success and PSP load it
-would also register `AMDGPU_UCODE_ID_IMU_I` and `AMDGPU_UCODE_ID_IMU_D`.
-On failure it logs and returns the error. `imu_v12_1_load_microcode()`
-returns `-EINVAL` if `imu_fw` is NULL, but `gfx_v12_1_hw_init()` calls
-it only for direct load, and the backdoor path calls it only for
-`AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO`.
-
-**Step 5.4**
-Record: Probe path: userspace opens the DRM device / the driver binds
-the PCI GPU → `amdgpu_driver_load_kms` → `amdgpu_device_init` →
-`gfx_v12_1_early_init` → `gfx_v12_1_init_microcode` →
-`imu_v12_1_init_microcode` → `request_firmware`. Default `fw_load_type`
-(-1) selects PSP, so every normal GC 12.1 boot hits the failing request.
-An unprivileged user does not invoke it through a syscall; the device
-simply fails to initialize.
-
-**Step 5.5**
-Record: GC 12.0 and GC 11 still request a real `*_imu.bin` and keep
-their `MODULE_FIRMWARE` lines. Those files are part of linux-firmware.
-GC 12.1 is the case where vBIOS owns the image. PSP already has a
-related skip for MP0 15.0.8 (“IMU ucode is part of IFWI”), which skips
-upload of an already-loaded blob; it does not stop the required
-`request_firmware` that fails here.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). Both files exist. The buggy condition is still at
-`gfx_v12_1.c:573-575`, and `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")`
-is still at `imu_v12_1.c:35`. IP discovery registers
-`gfx_v12_1_ip_block` for `IP_VERSION(12, 1, 0)`. The bug has been in the
-tree since the December 2025 IMU enablement, which is contained in
-7.3.y.
-
-**Step 6.2**
-Record: Clean apply. The v2 hunk context (`adev->gfx.mec2_fw = NULL`
-plus the `init_microcode` if) matches this tree exactly. Line numbers
-differ (upstream hunk at 582, local code at 574) because of unrelated
-earlier lines, not because the changed code diverged.
-
-**Step 6.3**
-Record: `git log --grep="IMU" -- gfx_v12_1.c imu_v12_1.c` shows only the
-original enablement and a partition-switch commit. No alternate fix is
-present. `git merge-base --is-ancestor 90e6b21e737d HEAD` fails.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1**
-Record: DRM amdgpu. Criticality IMPORTANT: a production GPU driver. The
-failure is limited to GC 12.1 devices, which this tree already binds.
-
-**Step 7.2**
-Record: The GC 12.1 files are actively maintained in this tree
-(clockgating, IP dump, partition switch, golden settings). The IMU
-request itself has been unchanged since it was added.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1**
-Record: Driver-specific and hardware-specific. Users of AMD GPUs whose
-discovery IP is GC 12.1.0. SR-IOV VFs do not install `imu.funcs`, so
-they do not take this path. Bare-metal and PF loads do.
-
-**Step 8.2**
-Record: Trigger is every driver probe when `fw_load_type` is the default
-(-1 → PSP). That is the normal boot path, not an error-injection or
-debug path. Forcing direct (0) or RLC backdoor (3) still requests the
-file, which those paths need.
-
-**Step 8.3**
-Record: Failure mode is fatal GPU initialization: the device does not
-come up (`early_init ... failed -19`, then “Fatal error during GPU
-init”). Severity HIGH for owners of this GPU. It is a failed probe, not
-a kernel panic.
-
-**Step 8.4**
-Record: Benefit is high: supported hardware initializes instead of
-failing at probe. Risk is very low: two files, five lines, no new API,
-PSP path no longer depends on a file vBIOS already provides, and the
-paths that program IMU from a file are unchanged.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1**
-For: real probe failure with a captured log; `-ENODEV` matches
-`amdgpu_ucode_request()`; default load type is PSP; PSP init does not
-use `imu_fw`; introducing commit is in v7.3.6; fix is three lines,
-reviewed by Hawking Zhang and Lijo Lazar, applied by Alex Deucher; v2 is
-the latest revision and applies cleanly.
-
-Against: none that hold. It does not add a driver, an API, or a feature.
-It does not depend on other 7.4 commits.
-
-Unresolved: the full v1 review mail was not saved; the commit message
-and v2 thread already state that v2’s change was dropping
-`MODULE_FIRMWARE`. No stable-list thread was found.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Vendor log, two reviewers,
-   maintainer commit, and the PSP vs direct/backdoor split matches
-   `gfx_v12_1_hw_init()`.
-2. Fixes a real bug that affects users? PASS. GC 12.1 probe fails on the
-   default firmware path.
-3. Important issue? PASS. The GPU does not initialize.
-4. Small and contained? PASS. +2/−3 in two files, one function.
-5. No new features or APIs? PASS. Removes a bad required request and its
-   module firmware tag.
-6. Can apply to this tree? PASS. Context matches v7.3.6.
-
-**Step 9.3**
-Record: Not a device-ID, quirk-table, DT, build, or documentation
-exception. It qualifies as an ordinary bug fix.
-
-**Step 9.4**
-v7.3.6 already contains GC 12.1 IMU support and still requires
-`amdgpu/gc_12_1_0_imu.bin` during early init. On the default PSP load
-path that file is not how this GPU gets IMU firmware, the request
-returns `-ENODEV`, and the driver aborts with a fatal init error.
-Skipping the request only for PSP, and dropping the matching
-`MODULE_FIRMWARE` line, is the fix that landed upstream. Direct and
-backdoor loads still load the blob. The patch is small, reviewed, and
-applies to this tree.
-
-Verification:
-- [Phase 1] Commit message: vBIOS has IMU firmware; log shows
-  `early_init of IP block <gfx_v12_1> failed -19` and `Fatal error
-  during GPU init`; v2 drops `MODULE_FIRMWARE`. Tags: SOB Horatio Zhang,
-  Reviewed-by Hawking Zhang and Lijo Lazar, SOB Alex Deucher.
-- [Phase 2] Upstream patch 90e6b21e737d is +2/−3. Condition added in
-  `gfx_v12_1_init_microcode`;
-  `MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin")` removed.
-- [Phase 2] `amdgpu_ucode_request()` returns `-ENODEV` when
-  `request_firmware` fails for `AMDGPU_UCODE_REQUIRED`
-  (`amdgpu_ucode.c`).
-- [Phase 2] `gfx_v12_1_hw_init()` calls `load_microcode` only for
-  `AMDGPU_FW_LOAD_DIRECT` and, through backdoor autoload,
-  `AMDGPU_FW_LOAD_RLC_BACKDOOR_AUTO`. PSP waits for RLC autoload and
-  does not call it.
-- [Phase 2] `fw_load_skip_check()` returns true when `!ucode->fw`.
-- [Phase 3] `git blame`: request introduced by `a0f8297068cf5`
-  (2025-12-08). `git merge-base --is-ancestor a0f8297068cf5 HEAD`
-  succeeded. Same check for `90e6b21e737d` failed.
-- [Phase 3] `git log --grep=IMU` on the two files: no later fix of this
-  request.
-- [Phase 4] `b4 dig -c 90e6b21e737d`: v1 and v2 on 2026-08-31; applied
-  version is v2. `b4 dig -w`: amd-gfx, Hawking Zhang, Shiwu Zhang. Saved
-  thread: Lijo Lazar replied `Reviewed-by` with no objections. Included
-  in the 2026-09-10 drm-next-7.4 pull.
-- [Phase 5] Only caller of `gfx_v12_1_init_microcode` is
-  `gfx_v12_1_early_init`. That is the IP `.early_init` used from
-  `amdgpu_device.c` during driver load. `gfx_v12_1_set_imu_funcs()`
-  installs the hooks when not an SR-IOV VF.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Local lines
-  `gfx_v12_1.c:571-577` and `imu_v12_1.c:35` match the v2 hunk.
-  Discovery adds `gfx_v12_1_ip_block` for `IP_VERSION(12, 1, 0)`.
-- [Phase 6] `amdgpu_fw_load_type` default is -1;
-  `amdgpu_ucode_get_load_type()` default branch returns
-  `AMDGPU_FW_LOAD_PSP` for that value.
-- [Phase 8] `amdgpu_device.c` returns `-ENODEV` when early_init fails;
-  `amdgpu_kms.c` prints “Fatal error during GPU init”.
-- UNVERIFIED: full text of the v1 review comments. v2’s stated delta
-  (drop `MODULE_FIRMWARE`) is in the commit and the saved v2 mail.
+## Verification
+- [Phase 1] Read the upstream commit 39884f761fe68 on origin/master.
+  Tags as listed above; no Fixes:, Reported-by or Cc: stable.
+- [Phase 2] Read `mac.c:5890-5916`, the struct at `fw.h:4276` (156
+  bytes), the dispatcher at `mac.c:6204-6254`, and the error propagation
+  at `core.c:6545-6586` (`data.err` → `-EFAULT`). Checked the consumers
+  in `wow.c` (622-647, 1435-1442, 395-441).
+- [Phase 2] Confirmed RX skbs are sized to `pkt_size` (`pci.c:369`,
+  `usb.c:474`, `rtw89_alloc_skb_for_rx` in `core.h`).
+- [Phase 3] Ran `git blame` and `git describe --contains`: the origin
+  commits are from the v6.10 / v6.12 cycles and are in HEAD. The struct
+  has not changed since ff53fce5c78ba. Found no follow-up commits
+  referencing 39884f761fe6.
+- [Phase 3] Identified the series siblings 533c404af22c5 and
+  cab0aec92072f and confirmed this patch does not depend on them.
+- [Phase 4] `b4 dig -c`, `-a` and `-m`: single v1 submission; the cover
+  letter says "reported by LLM tool"; only reply is the maintainer
+  applying it. lei search found no stable thread.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check -v`
+  succeeded with offset -1. The sibling hardening commits 05900047061ff
+  and 1d8cd3c8de8ca are present in v7.3..HEAD.
+- UNVERIFIED: whether any shipped Realtek firmware actually emits a
+  short AOAC report. I am relying on the vendor's authorship and the
+  unchanged struct for the claim that valid reports are never rejected.
 
 **YES**
 
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 3 ++-
- drivers/gpu/drm/amd/amdgpu/imu_v12_1.c | 2 --
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ drivers/net/wireless/realtek/rtw89/mac.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-index d7ce1f6a73cd4..d10933d4de566 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -574,7 +574,8 @@ static int gfx_v12_1_init_microcode(struct amdgpu_device *adev)
- 	adev->gfx.mec2_fw = NULL;
+diff --git a/drivers/net/wireless/realtek/rtw89/mac.c b/drivers/net/wireless/realtek/rtw89/mac.c
+index 093291e8854dd..ad849e4b4a50f 100644
+--- a/drivers/net/wireless/realtek/rtw89/mac.c
++++ b/drivers/net/wireless/realtek/rtw89/mac.c
+@@ -5897,6 +5897,13 @@ rtw89_mac_c2h_wow_aoac_rpt(struct rtw89_dev *rtwdev, struct sk_buff *skb, u32 le
+ 		(const struct rtw89_c2h_wow_aoac_report *)skb->data;
+ 	struct rtw89_completion_data data = {};
  
- 	if (adev->gfx.imu.funcs) {
--		if (adev->gfx.imu.funcs->init_microcode) {
-+		if (adev->gfx.imu.funcs->init_microcode &&
-+		    adev->firmware.load_type != AMDGPU_FW_LOAD_PSP) {
- 			err = adev->gfx.imu.funcs->init_microcode(adev);
- 			if (err)
- 				dev_err(adev->dev, "Failed to load imu firmware!\n");
-diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c b/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c
-index fe20cf2b94545..71765c6d2852c 100644
---- a/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c
-+++ b/drivers/gpu/drm/amd/amdgpu/imu_v12_1.c
-@@ -32,8 +32,6 @@
- #include "gc/gc_12_1_0_sh_mask.h"
- #include "mmhub/mmhub_4_2_0_offset.h"
++	if (skb->len < sizeof(*c2h)) {
++		rtw89_warn(rtwdev, "wow: aoac rpt skb len %u is too short\n",
++			   skb->len);
++		data.err = true;
++		goto out;
++	}
++
+ 	aoac_rpt->rpt_ver = c2h->rpt_ver;
+ 	aoac_rpt->sec_type = c2h->sec_type;
+ 	aoac_rpt->key_idx = c2h->key_idx;
+@@ -5913,6 +5920,7 @@ rtw89_mac_c2h_wow_aoac_rpt(struct rtw89_dev *rtwdev, struct sk_buff *skb, u32 le
+ 	aoac_rpt->igtk_ipn = le64_to_cpu(c2h->igtk_ipn);
+ 	memcpy(aoac_rpt->igtk, c2h->igtk, sizeof(aoac_rpt->igtk));
  
--MODULE_FIRMWARE("amdgpu/gc_12_1_0_imu.bin");
--
- #define TRANSFER_RAM_MASK	0x001c0000
++out:
+ 	rtw89_complete_cond(wait, RTW89_WOW_WAIT_COND_AOAC, &data);
+ }
  
- static int imu_v12_1_init_microcode(struct amdgpu_device *adev)
 -- 
 2.53.0
 
