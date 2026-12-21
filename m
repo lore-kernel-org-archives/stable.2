@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874592;
-	b=tYEksW3mlqtmsu+2vbxr1kr+Bv/qiJL5Ygf91sezy7bIp4YLEe7K2p2eb+tJhb0S806t
-	 LXvLcAWe+FXV32wkEfyNz2wUigwCKJA+vnR3MwWljAEMXYADQDlrucCBbVC67VnL4duZB
-	 STr5mu+N9AhsvZ+O+NA+CAsl3Tz2sLfCMBKlarpuDxsUodu6K4jFH5+nHaBuvwidwXsC0
-	 RLTSEN3G2bQrxxIW+t63VOYGZJLVCz3Vve392iRnFafMkBY7QKf23CkH8x9kzt6w4cAGK
-	 XX0tvUbLRypKF6KWq1mnfHDgfiTPeYmi3OLOT5Winz4OgRUeL9qYiUuHvyCU9Kn4utw==
+	t=1797874597;
+	b=Ou06Xyp9/G40CTBXiFlOWjL2gBnrswNd+mMW4d7lFYKcslSpNqfcv4UqjTWcy8DV3eIb
+	 q9q0yMG091g1p3nrsIXrSpfeedWbHdsik54FxGpjipk4qLT+beL9ElcqtqjHiUTbPSAX3
+	 qqCB7LfegtzzjYzjHon6T/FJWUZbGSXUo2sA2DeNl2i1WAedFCQbRmJCx5siM92vOhjQG
+	 Fw66TH54eNBt1JUKsscolK65bsGsd4eT1vKJKCnveGaLGuSdoISx+Vs/0d2q4iYvSWIKg
+	 ASmquKdXQInH0n+rMnlUVnHCDqg5nxDM80SHNlJuRSzwrYihlyTSmIakvWYfY2fYtVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874597;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=V1/IlntviSGV7e439N8lnyU2EKbraWn8LAGV+Ab/kcA=;
-	b=L7BieDrtcdKqyYQ0qg677V4wfNccJp2AZu2wTrpd0MMqtIHnfRWFbVZPF/+DAl0sJ//P
-	 /pSXNNGw1cMrYBRty4dFWyY/KQxTDpxEKKzQpA4GZ+K2RZW2zIQ9dc7RMTq21Z0PbkzGT
-	 v15CnFKRLQmH9DuKrV9Y22lLyNKJJqQxbbitNF6GGJdcpYNlP1mNRXFTjyJTc+BmIIym3
-	 Qc4z6URFWjYYaDRgZrHkk+WScL3m+mUM5xVnQaj2kRNIq5lfHshFtmcjCNqChTr//YVtn
-	 umGk+mhkbkkjTRrjn52zEcWT9c0RElgo3rlieNwEB/JxpoVQ0yZJxVoSOpY59Jo5enw==
+	bh=M8hLArK/RE8UTO4fUgjeshHKz165hY9vXw0gqCtszlw=;
+	b=f2k9sWh75RBZJuGvMCeE5zY91RyLPJsigz4ebXUrBjSZEJNYJV0oaSxEcg0Brw/lHHDv
+	 Tv2HKB7rPrkGY4TT6N9HdPCaLchYwe69Qfc/OmD1/+Lsvw0IgYKH6zxYuTP2yFNAe+lwj
+	 ij9u+SJIlELzTwX5RFOzYpxY0gTCy92r9krDKhx7lLX0j1SgGKINv0ZoS+4GfZSWL4cHz
+	 bYNhY5oKa6XJfC3pR1bsy+CWZReMnwmRLYP8sM0s7bjeLzukgRztkGbws2Mux9WzSR7au
+	 C8psepnN9sXs7Q54Ok+T6KxsiLamv5XLfPaS5OG41E9YSUZ3aaMEVrrp3nQW7O+8OKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSQpFlWZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBhn1wfC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C1B608061F;
-	Mon, 21 Dec 2026 17:36:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B696760AFAFF;
+	Mon, 21 Dec 2026 17:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nSQpFlWZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2673A1F000D9;
-	Mon, 21 Dec 2026 17:36:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WBhn1wfC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CF41F000E8;
+	Mon, 21 Dec 2026 17:36:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874592;
-	bh=V1/IlntviSGV7e439N8lnyU2EKbraWn8LAGV+Ab/kcA=;
+	s=k20260515; t=1797874597;
+	bh=M8hLArK/RE8UTO4fUgjeshHKz165hY9vXw0gqCtszlw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nSQpFlWZrTFwv+s7ezfX7zRrf1COLHHlQTPify13rf7REeKgL68YVJwhTFRn/ejPg
-	 Z8wDwydIjlUu/ztxcNj/5Q1JV6byu9PYpHxcWyd8oMJLWaHV/Y0LteG3webeoDfb4I
-	 G0K8GJXQyFoSyyKlwdt8Uom70Jna0aknTbOH2ZNAqVg+cR2e/BDVKh2Wh5DvXby6++
-	 mlEbmeItjR2u2UjFN1VSnq0wXz6vxvpC4tDytS3ywYVw0Qg6BTp5vuE+584VXnFSI0
-	 duPAoR3/5/V5yvpsZ4FXTFmchH5XETNrozcfZHCFusVAiPEFToaKAUueRrGe87tC6N
-	 wS+eOFTqPKedw==
+	b=WBhn1wfCnqFlzklhBewK/c3Y88ea3/40iyEP3reWxIz4gJlvj8xLF8X3Uz9yqWxf6
+	 GjYlboE17o4Pnd5s96RtlP4SEtwZJAExKnQfdREG44BDK9GIoZ+BL4JL/+7FtgYc3w
+	 yUDQGoKfT6HeHyFNQSC8KybyIlmP2k8ZcZ8MlBqXIPgYOyxqF+NC3Ts5CyZOjtPsdY
+	 MACHuNUlGHwM4U6DssJx9UA5XURbQtcFYi5S1Oukn+1xhHaEBnYRLk8kzQK6mGh3ch
+	 vtSWBJ790/r93rBiqRupIBuk419FPGPGizjtBdQFmAHMWqNdAHaz/fBsFmnGjkQy6I
+	 IXc/aMQVKTt0A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Mani Tofigh <mt4022@columbia.edu>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
+Cc: Henry Barreto <me@henrybarreto.dev>,
+	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	richard@nod.at,
+	johannes@sipsolutions.net,
+	linux-um@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] sched/wait: add WQ_FLAG_POLL_EXCLUSIVE for user space waiters
-Date: Mon, 21 Dec 2026 12:01:08 -0500
-Message-ID: <20261221171316.1184659-753-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] um: vector: avoid NULL queue dereference in legacy RX mode
+Date: Mon, 21 Dec 2026 12:01:11 -0500
+Message-ID: <20261221171316.1184659-756-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,370 +72,349 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+From: Henry Barreto <me@henrybarreto.dev>
 
-[ Upstream commit 0694c8f58a541d56e3c71a9cacd24155f9463702 ]
+[ Upstream commit 0630560dd79f1a37158f9cd5bc70607044b8438a ]
 
-An exclusive waiter whose wake function returns a positive return value
-to indicate that it has successfully been woken up stops the wakeup
-walk, on the understanding that it will handle the event.
+Bringing a UML vector netdev up can panic in vector_net_open() with a
+fault in _raw_spin_lock().
 
-However, user space consumers - like eventpoll or io_uring - want to be
-woken up, and want to avoid the thundering herd issue.  So they used an
-exclusive wait - but without any actual guarantee that they will then
-meaningfully handle the event.
+vector_net_open() calls vector_reset_stats(), which takes the RX and TX
+queue locks. However, queue allocation depends on runtime transport
+options. With tap transport, vector RX/TX queues are not created and the
+legacy header buffers are used instead. Taking a queue lock then
+dereferences a NULL queue pointer.
 
-So the wakeup could be lost, and real waiters would be left pending.
+Take the queue locks in vector_reset_stats() only when the corresponding
+queue exists. Also move the RX queue lock in vector_poll() into the
+VECTOR_RX path, so legacy RX does not touch rx_queue.
 
-Add a separate flag for these kind of "exclusive poll" cases, which is
-effectively what these user space waiters are.  Only the first such
-entry that accepts a wakeup is woken, as now, but they don't count
-against nr_exclusive and it doesn't stop the walk.
-
-Wake-all (nr_exclusive == 0, including POLLFREE) still calls every entry.
-
-Reported-by: Mani Tofigh <mt4022@columbia.edu>
-Reviewed-by: Oleg Nesterov <oleg@redhat.com>
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Henry Barreto <me@henrybarreto.dev>
+Acked-By: Anton Ivanov <anton.ivanov@cambridgegreys.com>
+Link: https://patch.msgid.link/20260527213524.45903-1-contato@henrybarreto.dev
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit belongs in the 7.3.6 tree. It is the wakeup-walk half of a
-real lost-wakeup hang: an `EPOLLEXCLUSIVE` watcher consumes the only
-exclusive slot and leaves a later `eventfd`/`timerfd` reader asleep
-while the file is readable.
+**Backport `0630560dd79f` to the checked-out Linux v7.3.6 tree
+(`1a0388846138`).** Its UML vector driver can panic during ordinary
+interface bring-up because it takes a lock through a queue pointer that
+the selected transport deliberately leaves NULL. The patch applies
+without edits, preserves locking for allocated queues, and passed 24
+focused test cases. [Local queue allocation and interface bring-
+up](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1217)
 
-The checkout is Linux 7.3.6 (`Makefile` `VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`; `git describe` is `v7.3.6-9106-gd1461b6bd0c5b`). Upstream
-`0694c8f58a541d` is not an ancestor of `v7.3.6`. The same bug is in this
-tree.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message forensics
+- **1.1 Record:** Subsystem `um: vector`. Action `avoid`. The stated
+  intent is to prevent a NULL queue dereference when UML uses legacy
+  receive.
+- **1.2 Record:** The commit has four trailers, in order: `Signed-off-
+  by: Henry Barreto <me@henrybarreto.dev>`, `Acked-By: Anton Ivanov
+  <anton.ivanov@cambridgegreys.com>`, `Link: https://patch.msgid.link/20
+  260527213524.45903-1-contato@henrybarreto.dev`, and `Signed-off-by:
+  Johannes Berg <johannes.berg@intel.com>`. The original email also had
+  a `Fixes:` trailer naming `612a8c8e0b43`. The committed message has no
+  `Reported-by:` or `Tested-by:` trailer. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/05/27/2105)
+- **1.3 Record:** The author reports a panic in `_raw_spin_lock()`
+  during `vector_net_open()`. TAP uses legacy buffers, but stats reset
+  assumes both queue objects exist. Polling makes the same assumption
+  about RX. The message names the faulting function and gives no full
+  trace or affected release. [Original
+  submission](https://lists.openwall.net/linux-kernel/2026/05/27/2105)
+- **1.4 Record:** This is an explicit crash fix. Both the message and
+  the changed expressions identify the invalid access.
 
-**Step 1.1.** Record: [sched/wait] [add] a `WQ_FLAG_POLL_EXCLUSIVE`
-class so userspace poll waiters can be wake-one without consuming a real
-exclusive wakeup.
+### Phase 2 — Diff
 
-**Step 1.2.** Record: Reported-by: Mani Tofigh. Reviewed-by: Oleg
-Nesterov. Cc: Jens Axboe, Ingo Molnar, Peter Zijlstra, Juri Lelli,
-Vincent Guittot. Signed-off-by: Linus Torvalds. No `Fixes:` tag. The
-submission (not the committed text) is `[PATCH 2/7]` and was sent to
-`stable@vger.kernel.org`.
+- **2.1 Record:** One file, `arch/um/drivers/vector_kern.c`, with 18
+  insertions and 8 deletions across two existing functions.
+- **2.2 Record:** In `vector_reset_stats()`, the first diff hunk guards
+  RX lock/unlock and TX lock acquisition. The second guards TX unlock.
+  All counter resets still execute. The third hunk moves the RX lock
+  pair inside the vector branch of `vector_poll()`, leaving legacy RX
+  free to run without a queue. [Stats reset](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:106) · [Poll](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1160)
+- **2.3 Record:** The bug is a NULL-pointer dereference on a normal
+  path. Queue absence is intentional for some transports. Neither
+  allocation failure nor a timing race is required.
+- **2.4 Record:** The guards are independent, which matters for hybrid
+  transport: it can have an RX queue and no TX queue. Vector RX still
+  holds the same lock across `vector_mmsg_rx()`. The patch adds no lock
+  ordering or public interface. [Transport selection](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:207)
 
-**Step 1.3.** Record: An exclusive waiter that returns `>0` stops the
-walk, on the promise that it handles the event. `EPOLLEXCLUSIVE` and
-io_uring poll make that promise and then do not consume the event, so
-the wakeup is dropped and real waiters stay pending. Wake-all
-(`nr_exclusive == 0`, including `POLLFREE`) must still call every entry.
-Symptom: tasks left asleep with the event still pending.
+### Phase 3 — Git history
 
-**Step 1.4.** Record: This is a bug fix, not a disguised cleanup. The
-new flag is the mechanism that stops poll waiters from ending the walk.
+- **3.1 Record:** Line blame and the introducing diff identify
+  `612a8c8e0b43` (`um: vector: Replace locks guarding queue depth with
+  atomics`) as the source of all three unconditional lock acquisitions.
+  It is an ancestor of HEAD and v6.12-rc1, and absent from v6.11. The
+  regression first shipped in v6.12.
+- **3.2 Record:** The original email’s `Fixes:` target agrees with
+  blame. That commit reused queue head locks for statistics and put the
+  RX lock around both receive modes. The optional queue allocations
+  predate it.
+- **3.3 Record:** Local file history includes `671cd5eed9db3` for NAPI
+  budget accounting and `af421e9aed392` for a use-after-free inside
+  vector receive. Both leave the legacy-mode lock accesses in place.
+- **3.4 Record:** The path-limited author search found this candidate as
+  Henry Barreto’s sole `arch/um` match through the candidate commit. The
+  local `MAINTAINERS` entry lists Ivanov and Berg as UML maintainers.
+  [UML maintainers](/home/sasha/linux-cve/MAINTAINERS:28498)
+- **3.5 Record:** No prerequisite was identified. The functions, option
+  bits, queue members, and locks used by the patch all exist locally.
+  The submission was a standalone patch.
 
-## Phase 2: Diff analysis
+### Phase 4 — Mailing-list evidence
 
-**Step 2.1.** Record: `include/linux/wait.h` (+1), `kernel/sched/wait.c`
-(+13/−1). Functions: flag definition and `__wake_up_common()`. Single-
-file-pair surgical change.
+- **4.1 Record:** `b4 dig` matched the exact patch ID and found one
+  revision, v1, posted May 27, 2026. Berg questioned whether TAP was
+  still used. Ivanov confirmed the regression, explained that disabling
+  vector I/O also reaches the code, and acked the fix. The seven-message
+  thread contained no NAK or reviewer request for stable. [Original
+  thread](https://lore.kernel.org/linux-
+  um/20260527213524.45903-1-contato@henrybarreto.dev/T/)
+- **4.2 Record:** `b4 dig -w` listed UML maintainers Richard Weinberger,
+  Anton Ivanov, and Johannes Berg, plus Tiwei Bie, `linux-um`, and
+  `linux-kernel`. Ivanov’s acknowledgement is recorded in the commit.
+  [Submission recipients](https://lists.openwall.net/linux-
+  kernel/2026/05/27/2105)
+- **4.3 Record:** In April, Michael Bommarito independently reported TAP
+  panics on UML with SMP or lock debugging and a successful boot with
+  his broader fix. That corroborates the failure. His boot test covered
+  a different patch. The number of affected installations is unknown.
+  [Independent report and test](https://www.mail-archive.com/linux-
+  um%40lists.infradead.org/msg08782.html)
+- **4.4 Record:** The April proposal also changed two ethtool callbacks.
+  Berg asked about statistics consistency and allocation failures in
+  that discussion. Those additional changes are outside this candidate
+  and are unnecessary for its open and poll fixes. [April
+  review](https://lore.kernel.org/linux-
+  um/2fd57f98e3149ba56c83994a9181e92a0104cfe3.camel@sipsolutions.net/)
+- **4.5 Record:** The April proposal explicitly copied stable. I
+  verified its three-message thread. The exact-subject stable-archive
+  query for the May candidate returned a server error, so separate
+  stable discussion of this exact patch remains unverified. [April
+  stable thread](https://lore.kernel.org/stable/20260410203028.3717914-
+  1-michael.bommarito@gmail.com/T/)
 
-**Step 2.2.** Record:
-- New flag `WQ_FLAG_POLL_EXCLUSIVE` (`0x20`).
-- Before calling a waiter, skip further `WQ_FLAG_POLL_EXCLUSIVE` entries
-  after one has already accepted a non-wake-all wakeup.
-- A positive return from a poll-exclusive waiter sets `poll_woken` only
-  when `nr_exclusive > 0`. It does not decrement `nr_exclusive` and does
-  not `break`.
-- A positive return from a normal exclusive waiter still decrements
-  `nr_exclusive` and stops at zero.
-- `ret < 0` still breaks. `ret == 0` still continues. Wake-all never
-  sets `poll_woken`.
+### Phase 5 — Code semantics
 
-**Step 2.3.** Record: Logic/correctness fix in the core wakeup walk.
-Lost wakeups happen because a poll waiter is queued `WQ_FLAG_EXCLUSIVE`
-and its callback returns 1. The new flag keeps “wake only one poller”
-without treating that poller as the consumer of the event.
+- **5.1 Record:** The modified functions are `vector_reset_stats()` and
+  `vector_poll()`.
+- **5.2 Record:** `vector_net_open()` is the sole direct caller of stats
+  reset. It also registers `vector_poll()` as the NAPI callback. Open
+  schedules an initial poll, and the driver's RX interrupt handler also
+  schedules NAPI. [Open and registration](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1246) · [RX
+  interrupt](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1076)
+- **5.3 Record:** Stats reset takes the locks and writes counters. Poll
+  conditionally calls `vector_send()`, selects `vector_mmsg_rx()` or
+  `vector_legacy_rx()`, then accounts for work. Legacy RX uses
+  `uml_vector_recvmsg()` and its header buffer. [Legacy
+  RX](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:827)
+- **5.4 Record:** An administrative interface-up request reaches
+  `__dev_open()`, the driver’s `ndo_open`, and stats reset. The driver
+  then schedules NAPI itself, so the poll fix matters even before a
+  subsequent receive interrupt. [Network core](/home/sasha/linux-
+  cve/net/core/dev.c:9892) · [Driver open](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1290)
+- **5.5 Record:** Two sibling callbacks still assume queues exist.
+  `vector_get_ringparam()` reads queue depths, and
+  `vector_get_ethtool_stats()` takes both locks. These are separate
+  remaining defects. [Ring parameters](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:1420) · [Ethtool
+  statistics](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1460)
 
-**Step 2.4.** Record: The change is obviously equivalent for every
-waiter that does not set the new bit. `0x20` is free in 7.3.6. Oleg’s
-`wake_up_all()` objection was withdrawn; `nr_exclusive` is a signed
-`int`, and `0` (then negative) already means wake-all. Regression risk
-for current callers is low. The user-visible effect starts only when
-epoll or io_uring sets the flag.
+### Phase 6 — Checked-out tree
 
-## Phase 3: Git history
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, consistent with
+  the Makefile. The unconditional accesses are present at local lines
+  114, 126, and 1169. [Stats locks](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:114) · [Poll
+  lock](/home/sasha/linux-cve/arch/um/drivers/vector_kern.c:1169)
+- **6.2 Record:** `git apply --check --verbose` passed. The poll hunk
+  had a two-line offset. Comparing the candidate’s parent with HEAD
+  showed differences only in queue destruction and MAC-address setup. No
+  backport adjustment is needed.
+- **6.3 Record:** Local history and direct inspection found no
+  equivalent fix. The earlier legacy-RX error-handling change
+  `d47761db97d35` deals with a closed connection.
 
-**Step 3.1.** Record: `EPOLLEXCLUSIVE` has queued with
-`add_wait_queue_exclusive()` since `df0108c5da561` (2016-01-20), which
-is an ancestor of `v7.3.6`. In 7.3.6, `fs/eventpoll.c` still does that.
-`eventfd_read()` / `timerfd` sleep through
-`wait_event_interruptible_locked_irq()` → `do_wait_intr_irq()`, which
-queues at the tail with `__add_wait_queue_entry_tail()` and does not set
-`WQ_FLAG_EXCLUSIVE`. `eventfd_write()` wakes with
-`wake_up_locked_poll()` → `__wake_up_locked_key(..., nr_exclusive=1)`.
+### Phase 7 — Subsystem
 
-**Step 3.2.** Record: No `Fixes:` tag. The behavior is the original
-exclusive-poll contract, not a recent regression.
+- **7.1 Record:** **PERIPHERAL** in scope. This is the User-Mode Linux
+  vector network driver, built under `CONFIG_UML_NET_VECTOR`.
+  [Kconfig](/home/sasha/linux-cve/arch/um/drivers/Kconfig:127)
+- **7.2 Record:** UML is actively maintained. Its local 20-commit
+  history includes scheduler-yield, host compatibility, and networking
+  fixes. The vector driver has also received NAPI and receive-buffer
+  fixes.
 
-**Step 3.3.** Record: On the lore series this is patch 2/7. Patch 1
-(sctp) is a separate bug. Patches 3 and 4 switch epoll and io_uring onto
-the new flag. Patches 5–7 reorder the queue and delete helpers; they are
-not required for this walk change. Upstream bookmark cleanup
-`964d54793da7` (2026-11-26) is not in `v7.3.6` and is not a functional
-dependency: the 7.3.6 loop is the leftover bookmark iteration, and this
-diff still applies onto it.
+### Phase 8 — Impact and risk
 
-**Step 3.4.** Record: Author is Linus. Reviewer is Oleg Nesterov, the
-wait-queue maintainer. Related commits in the same series, authored the
-same minute.
+- **8.1 Record:** Affected users run UML guests with this driver and a
+  transport configuration that omits a queue. TAP omits both. Default
+  hybrid omits TX. Disabling vector I/O also reaches legacy handling.
+  [Option decoding](/home/sasha/linux-
+  cve/arch/um/drivers/vector_kern.c:220)
+- **8.2 Record:** The bad access is on routine bring-up once transport
+  setup succeeds. An administrative link-state change requires
+  `CAP_NET_ADMIN` in the relevant namespace. No unprivileged trigger for
+  the reported bring-up panic was established. [Rtnetlink permission
+  check](/home/sasha/linux-cve/net/core/rtnetlink.c:7068)
+- **8.3 Record:** **CRITICAL for the affected guest.** The reported
+  outcome is a UML kernel panic during network setup. The April report
+  independently documents the panic under multiple locking
+  configurations. [Bug report](https://www.mail-archive.com/linux-
+  um%40lists.infradead.org/msg08782.html)
+- **8.4 Record:** **High benefit for affected guests, low regression
+  risk.** The patch removes the invalid accesses while preserving queue-
+  backed RX locking. All 24 focused cases passed across four RX/TX queue
+  combinations. The tests used mocked locks, receive/send operations,
+  and NAPI. A full UML boot with this exact backport remains unverified.
 
-**Step 3.5.** Record: No missing prerequisite in 7.3.6. Applies
-standalone. It does not fix the hang until a caller sets the flag. In
-this tree the epoll caller is the separate commit `4de5e46088993`; the
-io_uring caller is not in this branch. `git log v7.3.6..HEAD -S
-WQ_FLAG_POLL_EXCLUSIVE` shows only those two commits.
+### Phase 9 — Stable decision
 
-## Phase 4: Mailing list
+- **9.1 Record:** The local defect, independent panic report, maintainer
+  acknowledgement, clean application, and focused test support
+  backporting. The limits are the driver-specific population, the two
+  outstanding ethtool paths, and the absence of a verified guest boot
+  with this exact patch.
+- **9.2 Record:** The six requested checks are assessed against the
+  [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7).
 
-**Step 4.1.** Record: https://patch.msgid.link/CAHk-
-=wjbK0xyhwvWP1uNiYR6i-X9MpCn8bnm_akxq0MsrYOL+w@mail.gmail.com — `[PATCH
-2/7]`. Mani’s report, which Linus answered by writing this series: a
-task blocked in `read()` on an eventfd or timerfd can sleep forever
-while the file is readable if an `epoll(EPOLLEXCLUSIVE)` watcher was
-added first. Linus ran the series on his own kernel. Oleg first thought
-`poll_woken = nr_exclusive > 0` broke `wake_up_all()`, then retracted
-that and gave `Reviewed-by:`. No NAK on the landed logic.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Guards match queue allocation.
+  All 24 focused cases passed. |
+  | Real user-visible bug | PASS | Independently reported failure during
+  interface bring-up. |
+  | Important issue | PASS | UML guest kernel panic. |
+  | Small and contained | PASS | One driver file, two functions, +18/−8.
+  |
+  | No new feature or API | PASS | Changes only the conditions for
+  taking existing locks. |
+  | Applies to this tree | PASS | Exact upstream diff passed `git apply
+  --check`. |
 
-**Step 4.2.** Record: To Oleg Nesterov. Cc: the reporter, Jens Axboe,
-Peter Zijlstra, Ingo Molnar, Christian Brauner, linux-fsdevel, linux-
-kernel, and `stable@vger.kernel.org`.
+- **9.3 Record:** No exception is needed. This qualifies as a crash fix.
+- **9.4 Record:** The candidate fixes two reachable panic sites in
+  v7.3.6 and can be backported unchanged.
 
-**Step 4.3.** Record: One reporter, with a concrete hang
-(eventfd/timerfd readable, reader never woken). Linus treated epoll and
-io_uring as the same bug and said he would rather backport this series
-than add more wait-queue ordering complexity.
+### Verification
 
-**Step 4.4.** Record: 2/7 is the mechanism. 3/7 and 4/7 are the call
-sites. 5/7–7/7 are queue-order cleanups and are not needed for this
-patch to be correct. The committed diff matches the reviewed patch.
-
-**Step 4.5.** Record: The patch was mailed to `stable@vger.kernel.org`.
-No later objection on that list in the saved thread.
-
-## Phase 5: Code paths
-
-**Step 5.1.** Record: `__wake_up_common()`.
-
-**Step 5.2.** Record: Callers in this tree are `__wake_up_common_lock()`
-(normal `__wake_up`), `__wake_up_locked()`, `__wake_up_locked_key()`
-(`nr_exclusive=1`, used by `wake_up_locked_poll()`), and
-`__wake_up_locked_sync_key()` (`nr_exclusive=1`). That is every wait-
-queue wakeup. The new branch runs only for the new flag.
-
-**Step 5.3.** Record: The loop calls each entry’s `func` and, for
-ordinary exclusive waiters, stops after `nr_exclusive` successes.
-`__wake_up_pollfree()` passes `nr_exclusive=0`, so `POLLFREE` still
-invokes every entry.
-
-**Step 5.4.** Record: Reachable from unprivileged `read`/`write` on
-eventfd and timerfd, and from `epoll_wait` on any file those wait on.
-Not a theoretical path.
-
-**Step 5.5.** Record: `io_uring/poll.c` still uses
-`add_wait_queue_exclusive()` when `EPOLLEXCLUSIVE` is set, and
-`io_poll_wake()` returns 1. Same class of bug; the io_uring conversion
-is a different commit and is not in this branch.
-
-## Phase 6: This tree
-
-**Step 6.1.** Record: The buggy code is in `v7.3.6`.
-`ep_ptable_queue_proc()` uses `add_wait_queue_exclusive()` for
-`EPOLLEXCLUSIVE`. `ep_poll_callback()` returns 1 for a matched exclusive
-event. `do_wait_intr_irq()` queues the eventfd/timerfd reader at the
-tail. `WQ_FLAG_POLL_EXCLUSIVE` does not exist in `v7.3.6`. The bug dates
-from 2016 and is still present here.
-
-**Step 6.2.** Record: Clean apply. `git apply --check` of
-`367ca6b6606c5` onto the `v7.3.6` copies of `include/linux/wait.h` and
-`kernel/sched/wait.c` succeeded. The bookmark-style
-`list_for_each_entry_safe_from()` loop stays, and the new tests sit
-inside it. No bookmarks are inserted anymore; the leftover walk is just
-iteration.
-
-**Step 6.3.** Record: No earlier fix for this lost wakeup in `v7.3.6`.
-The epoll switch is a later candidate, not something already in the
-release.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** Record: `kernel/sched/wait.c` is core wait-queue code.
-Criticality: CORE. The hang shows up through eventfd, timerfd, epoll,
-and pipes/sockets that share a wait queue with an exclusive poller.
-
-**Step 7.2.** Record: Mature code. The exclusive-poll contract has been
-stable since 2016; recent commits on this branch are unrelated cleanups
-(bookmark leftover, `WF_SYNC` comments, hrtimer accessor).
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Record: Anyone who combines `EPOLLEXCLUSIVE` with a
-blocking reader on the same wait queue. eventfd and timerfd are the
-reported cases. Common in networked servers. Not universal, but not an
-obscure driver.
-
-**Step 8.2.** Record: Trigger is deterministic ordering, not a rare
-race: exclusive poller queued ahead of the reader, then a wake-one
-(`nr_exclusive=1`). An unprivileged process can do it with eventfd and
-epoll.
-
-**Step 8.3.** Record: The reader sleeps forever while the counter or
-ticks are already non-zero. Failure mode: hung task / lost wakeup.
-Severity: HIGH.
-
-**Step 8.4.** Record: Benefit is high once epoll (and io_uring) use the
-flag: the reader is woken and only one poller is. Risk of this commit
-alone is very low: about 14 lines, no behavior change until the flag is
-set, and existing exclusive/`ret < 0` behavior is preserved. It is the
-piece those call-site fixes need.
-
-## Phase 9: Synthesis
-
-**Step 9.1.** For: user-reported permanent sleep; mechanism checked in
-7.3.6 eventfd, timerfd, epoll, and `__wake_up_common`; small and
-reviewed by Oleg; Linus asked for stable; applies cleanly; `POLLFREE`
-stays wake-all; bit `0x20` is free. Against: by itself it does not wake
-anyone, because nothing in 7.3.6 sets the flag yet; the epoll and
-io_uring switches are separate commits, and the io_uring one is not on
-this branch; it was sent as 2/7 next to queue-order cleanups that should
-not be pulled in with it. Unresolved: none that change the verdict.
-Whether the io_uring patch is also selected is a separate decision.
-
-**Step 9.2.** Stable rules:
-1. Obviously correct and tested? PASS. Oleg reviewed the final logic;
-   Linus ran the series; the non-flag path matches the old walk.
-2. Fixes a real bug that affects users? PASS. It is the fix for the
-   reported hang. The call sites are separate commits and cannot work
-   without this flag.
-3. Important issue? PASS. Hung reader with the event already pending.
-   HIGH.
-4. Small and contained? PASS. Two files, +14/−1.
-5. No new features or APIs? PASS. Internal wait-queue flag, not a
-   userspace API.
-6. Can apply to this tree? PASS. Applied cleanly onto the `v7.3.6`
-   files.
-
-**Step 9.3.** Record: Not a device-id, quirk, devicetree, build, or
-documentation exception. It qualifies as a normal bugfix.
-
-**Step 9.4.** Backport it. The 7.3.6 wait queue still lets an
-`EPOLLEXCLUSIVE` entry return 1 and stop a wake-one walk, so an eventfd
-or timerfd reader queued behind it never runs. This patch teaches
-`__wake_up_common()` to wake only one such poller and keep walking. It
-is safe before the epoll and io_uring patches set the flag, and those
-patches are wrong without it. The later “always queue at the tail”
-cleanups are not required.
-
-Verification:
-- [Phase 1] Commit `367ca6b6606c5` / upstream `0694c8f58a541d`; tags
-  match the message above; submission subject is `[PATCH 2/7]` and the
-  mbox `Cc:` includes `stable@vger.kernel.org`.
-- [Phase 2] Diff is +1 flag in `include/linux/wait.h` and the
-  `poll_woken` walk in `__wake_up_common()`. `v7.3.6` flags stop at
-  `WQ_FLAG_PRIORITY 0x10`.
-- [Phase 3] `git merge-base --is-ancestor df0108c5da561 v7.3.6`
-  succeeded. `964d54793da7` (bookmark cleanup) is not an ancestor.
-  `v7.3.6` `ep_ptable_queue_proc()` calls `add_wait_queue_exclusive()`.
-- [Phase 3] `eventfd_read()` and `timerfd` use
-  `wait_event_interruptible_locked_irq()`; `do_wait_intr_irq()` uses
-  `__add_wait_queue_entry_tail()`. `eventfd_write()` uses
-  `wake_up_locked_poll()` → `__wake_up_locked_key()` with
-  `nr_exclusive=1`.
-- [Phase 4] `b4 dig -c 0694c8f58a541d56e3c71a9cacd24155f9463702` found
-  the thread; Oleg’s `wake_up_all` concern and later `Reviewed-by:` are
-  in `/tmp/poll-excl.mbox`. Linus quoted the eventfd/timerfd hang.
-- [Phase 5] `__wake_up_common()` callers are the four sites in
-  `kernel/sched/wait.c`. `__wake_up_pollfree()` passes `nr_exclusive=0`
-  in `v7.3.6` and in the current file. `io_uring/poll.c` still calls
-  `add_wait_queue_exclusive()` and `io_poll_wake()` returns 1.
-- [Phase 6] `git describe HEAD` is `v7.3.6-9106-gd1461b6bd0c5b`.
-  Upstream and the local commit are not ancestors of `v7.3.6`. `git
-  apply --check` of this commit onto the `v7.3.6` wait files succeeded;
-  the resulting loop keeps `list_for_each_entry_safe_from()` and adds
-  `poll_woken`.
-- [Phase 6] `git log v7.3.6..HEAD -S WQ_FLAG_POLL_EXCLUSIVE` lists only
-  this commit and `4de5e46088993` (eventpoll).
-- [Phase 8] Failure mode verified from the 7.3.6 queue order and wake-
-  one path: exclusive poller first, reader at the tail, walk stops,
-  reader stays asleep. Severity HIGH.
-- UNVERIFIED: No later mainline follow-up that rewrites `poll_woken` was
-  searched outside this branch and the lore thread. The landed patch
-  matches the acked version.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked repository root, HEAD, `git describe`, and Makefile. Read
+the upstream commit and compared its trailers with the original email.
+The project had no memory index. Initial sandbox reads failed because
+`/tmp` had exhausted its inodes. Retried successfully with approved
+commands. |
+| 2 | Compared the before/after blobs and commit diff. Confirmed the
+counts, three hunks, counter assignments, and lock placement. |
+| 3 | Used line-limited blame, `git show`, release-tag ancestry checks,
+and path-limited file, author, and subject history. Verified the
+introducing commit, first release, local ancestry, and unrelated
+intervening fixes. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`. Read the seven-
+message May thread and retrieved the three-message April thread with `b4
+mbox`. Direct Lore fetches failed. Archive mirrors corroborated the
+reports. The initialized b4 stable-list search found the April thread
+and returned an error for the May query. |
+| 5 | Traced callers and callbacks with `git grep`, `rg`, and source
+inspection. Checked transport flags, queue allocation, legacy receive,
+NAPI registration and scheduling, and both ethtool callbacks. |
+| 6 | Compared the worktree driver blob with HEAD and the candidate
+parent with HEAD. Checked ancestry, ran the clean-application check, and
+verified the tracked driver was unmodified after testing. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, the UML
+networking guide, and the path-limited UML history. |
+| 8 | Traced the interface-up permission check. Applied the exact diff
+to a temporary copy of the HEAD driver and compiled the two changed
+functions with UBSan. After redirecting temporary files away from the
+full `/tmp`, all 24 cases passed assertions for stats reset, lock
+balance, dispatch, and poll accounting. |
+| 9 | Checked the local stable rules against the verified scope,
+severity, test results, and applicability. Full-guest testing of this
+exact backport and deployment prevalence remain unverified. |
 
 **YES**
 
- include/linux/wait.h |  1 +
- kernel/sched/wait.c  | 14 +++++++++++++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ arch/um/drivers/vector_kern.c | 26 ++++++++++++++++++--------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/include/linux/wait.h b/include/linux/wait.h
-index 7e215330199cf..b5920435f166a 100644
---- a/include/linux/wait.h
-+++ b/include/linux/wait.h
-@@ -21,6 +21,7 @@ int default_wake_function(struct wait_queue_entry *wq_entry, unsigned mode, int
- #define WQ_FLAG_CUSTOM		0x04
- #define WQ_FLAG_DONE		0x08
- #define WQ_FLAG_PRIORITY	0x10
-+#define WQ_FLAG_POLL_EXCLUSIVE	0x20
+diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
+index 8a70b3a625537..c36858dac417a 100644
+--- a/arch/um/drivers/vector_kern.c
++++ b/arch/um/drivers/vector_kern.c
+@@ -111,19 +111,26 @@ static void vector_reset_stats(struct vector_private *vp)
+ 	 * in vector_poll.
+ 	 */
  
- /*
-  * A single wait-queue entry structure:
-diff --git a/kernel/sched/wait.c b/kernel/sched/wait.c
-index 477e4bf9c01e1..cb9de053fdb1b 100644
---- a/kernel/sched/wait.c
-+++ b/kernel/sched/wait.c
-@@ -86,6 +86,11 @@ EXPORT_SYMBOL(remove_wait_queue);
-  * may be at the head of the list, and can consume the event without any other
-  * tasks being woken if it's also an exclusive task.
-  *
-+ * An exclusive waiter that returns >0 promises to handle the event. Pollers
-+ * (EPOLLEXCLUSIVE) can't promise that, since userspace may never consume it.
-+ * They use WQ_FLAG_POLL_EXCLUSIVE instead: only one of them is woken, but they
-+ * never count against nr_exclusive or stop the walk.
-+ *
-  * There are circumstances in which we can try to wake a task which has already
-  * started to run but is not in state TASK_RUNNING. try_to_wake_up() returns
-  * zero in this (rare) case, and we handle it by continuing to scan the queue.
-@@ -94,6 +99,7 @@ static int __wake_up_common(struct wait_queue_head *wq_head, unsigned int mode,
- 			int nr_exclusive, int wake_flags, void *key)
- {
- 	wait_queue_entry_t *curr, *next;
-+	bool poll_woken = false;
+-	spin_lock(&vp->rx_queue->head_lock);
++	if (vp->rx_queue)
++		spin_lock(&vp->rx_queue->head_lock);
++
+ 	vp->estats.rx_queue_max = 0;
+ 	vp->estats.rx_queue_running_average = 0;
+ 	vp->estats.rx_encaps_errors = 0;
+ 	vp->estats.sg_ok = 0;
+ 	vp->estats.sg_linearized = 0;
+-	spin_unlock(&vp->rx_queue->head_lock);
++
++	if (vp->rx_queue)
++		spin_unlock(&vp->rx_queue->head_lock);
++
  
- 	lockdep_assert_held(&wq_head->lock);
+ 	/* TX stats are modified with TX head_lock held
+ 	 * in vector_send.
+ 	 */
  
-@@ -106,10 +112,16 @@ static int __wake_up_common(struct wait_queue_head *wq_head, unsigned int mode,
- 		unsigned flags = curr->flags;
- 		int ret;
+-	spin_lock(&vp->tx_queue->head_lock);
++	if (vp->tx_queue)
++		spin_lock(&vp->tx_queue->head_lock);
++
+ 	vp->estats.tx_timeout_count = 0;
+ 	vp->estats.tx_restart_queue = 0;
+ 	vp->estats.tx_kicks = 0;
+@@ -131,7 +138,10 @@ static void vector_reset_stats(struct vector_private *vp)
+ 	vp->estats.tx_flow_control_xoff = 0;
+ 	vp->estats.tx_queue_max = 0;
+ 	vp->estats.tx_queue_running_average = 0;
+-	spin_unlock(&vp->tx_queue->head_lock);
++
++	if (vp->tx_queue)
++		spin_unlock(&vp->tx_queue->head_lock);
++
+ }
  
-+		if ((flags & WQ_FLAG_POLL_EXCLUSIVE) && poll_woken)
-+			continue;
- 		ret = curr->func(curr, mode, wake_flags, key);
- 		if (ret < 0)
- 			break;
--		if (ret && (flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive)
-+		if (!ret)
-+			continue;
-+		if (flags & WQ_FLAG_POLL_EXCLUSIVE)
-+			poll_woken = nr_exclusive > 0;
-+		else if ((flags & WQ_FLAG_EXCLUSIVE) && !--nr_exclusive)
- 			break;
+ static int get_mtu(struct arglist *def)
+@@ -1166,15 +1176,15 @@ static int vector_poll(struct napi_struct *napi, int budget)
+ 
+ 	if ((vp->options & VECTOR_TX) != 0)
+ 		tx_enqueued = (vector_send(vp->tx_queue) > 0);
+-	spin_lock(&vp->rx_queue->head_lock);
+-	if ((vp->options & VECTOR_RX) > 0)
++	if ((vp->options & VECTOR_RX) > 0) {
++		spin_lock(&vp->rx_queue->head_lock);
+ 		err = vector_mmsg_rx(vp, budget);
+-	else {
++		spin_unlock(&vp->rx_queue->head_lock);
++	} else {
+ 		err = vector_legacy_rx(vp);
+ 		if (err > 0)
+ 			err = 1;
  	}
+-	spin_unlock(&vp->rx_queue->head_lock);
+ 	if (err > 0)
+ 		work_done += err;
  
 -- 
 2.53.0
