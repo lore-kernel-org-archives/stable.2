@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874600;
-	b=a7YgCoY5UJJqsAIzWBK9AVOI+Z3k7cfIWjwvV1R0hAWR3m3+9hesA8KWLoNZ+OzwTH9d
-	 DgeWMpErKPCpCJI0mxg8/SwQCTRC6KZIA8qPbRQnt91y2bYil2ng4WgjG2Csciy+FJjjM
-	 AHqUupiR0TX2MxgXU6p5E0jmgaqqOGszy7wDuvWbE2ywcbUtgLnwAX0M8QEY9JScjHrQ4
-	 pSuDT2v7sVlXvCQLlSWGfDU7EiMWCb6XQ0efnDoGaVfQfhkC91S1mY1kOa6FPySgmUQRV
-	 at19q3IlwTGfRk+9kiNbD1YglehW4Ilj9mL/OHOVuWimCklELWITPgZb11FMMhfj3+g==
+	t=1797874603;
+	b=x0nhNNUMXjFpNCMnhlkSbTo/qoa7P5bAu/Rc1j5D7Pmwk/1bM0qBDPjJAz1lCGadkrii
+	 li6aIyOIyQ/jwS+lokCAms4jRU2gHBS5jtlEsL/yeq4VT7hRj7PeZKXMa09+U0PrUd1DI
+	 nDmikclb4wplTBAGzW9PuW+IngTgDjmnTAjYUDpA1lhXkY3rpQUaiPcJ3jSlK/GNouqjr
+	 oNAZtoWdbVT2F2fjm1a0d+bMGCbEWm5hyFi9G7uZITEcu6XUzCNXYZKczXoPtC+F1Bpx6
+	 cDFQz798lK70IAHIFdy7ZMyenAQYuIq7IqBtHSRX+iCFx+kD1IzrA3KRgNZIn7ATgRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874603;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PRiY6a4vCgVpw+HLBvYB3W/5SkM3rQns6V+kZrxUKVo=;
-	b=pmXxsZStpG+mLXajLvItDF1Y6VyNJzINpepWw5SScpOpPUm6nO6w0RmmqTu7glO3fOMe
-	 tbELgOHon1+60MeKHCTKLjrXKx4RnEhV6muxm8O1MmxsqgrO8ipLCrn8rR2bK3k3hjsd5
-	 iIUJTYn1DmjgXS54GIr1ojuNP5NhJOkzyoI2NeQbfi4z7kGcbyg4iK+frbtwxgQs/MJwV
-	 gsVKborV3jg+K8phVYclclsnOoa/nDAS8jjsJEbG4wtwkGad/nSFIWRx+yl90HMAnqKeY
-	 TlkuijKmpYa5pgpdKnNRQVGl0bu5efSCJG3I2kJG/kM9PugQmhv2TQcBvzLxT8fwQwg==
+	bh=6eQ6tcqhMiyJZu+JmnDjpUp9p0F4+KzxQk4nRkCAAcA=;
+	b=fvubs4tcG+ddWL1HkQbrf+Sb+MynHtbyZhXWMT+uZdn+gADuSs1YXoUhy0SKScqqAbsv
+	 e08E2usOBOQDLTxYSxiSAjk1gX9pVXxbFPoLVa1QHM05viiQnlryd3/mY8jsWUYxLTeRC
+	 PXO6TjAprnmb8cDOhcwzym2b/wdgp8ZxSdLYsZjFauk7kyDXOisEbMkVbFIWI1dgbplqS
+	 wclL1jTAkv/eR5M5+tiLuiJVuFNobhBjECpPJNwkneVFlBF5YDnlFQC6OCr7bB7fvz4+0
+	 8Xo0UxVm9K0WSUVtnf9eXOvT+IRHD/6z9kTxqIfN8RcbdTDDUMNELqO0ILaacteLQjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuXUlFIs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSrx8hkF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014266130B8E;
-	Mon, 21 Dec 2026 17:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE71D606A6AC;
+	Mon, 21 Dec 2026 17:36:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuXUlFIs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B0F11F008B5;
-	Mon, 21 Dec 2026 17:36:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DSrx8hkF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A77591F00AE7;
+	Mon, 21 Dec 2026 17:36:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874599;
-	bh=PRiY6a4vCgVpw+HLBvYB3W/5SkM3rQns6V+kZrxUKVo=;
+	s=k20260515; t=1797874603;
+	bh=6eQ6tcqhMiyJZu+JmnDjpUp9p0F4+KzxQk4nRkCAAcA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OuXUlFIsLxEb7I5FyUeu0yjJQLxMnAvfD4tQ4l2RECDmuoTVJBTnSQmixiOopxaAN
-	 Tpr6CjvNrfs63NyoZj63ypMZRl8AYdlF4oW1ExRLJ/QBPe7gw3QQRjGKl5rWbTYMA4
-	 jWWBeVCItrbjGqvl2SNaWOxk2z+UYNOibNzcUOSBwnjsJT+6FB47n2gWFn6NZgdlof
-	 MCWVKFw47DUvGIG3rBYPTmHvvucRs1347Y+hZClvCIdn5HT1a/1hxkxBtYgt0jVMii
-	 XfrzEFS0/nD40xvIUc6OIcGhBF16qN8V9BDpjT5FGqi7g5wziVMEqnjx6pIkMbyhq7
-	 dlCxVWKx1cZyA==
+	b=DSrx8hkFqeJ1d/mWqm1xcf6JPqOkTNqFcBCRddd5qBebGhYqjj8XXCFQ5By0Ia6zV
+	 JKJi2Dk/0da2rCAWI/EZ/Yct3F5JloxSuMkOJM/zqX3sZ1pyrr/IgPvkB8tFNPR5X0
+	 XE+yYM79r3p5INcTNYVo1GnkdZOZsd9ypk4vC9J7382tNg0FrkY0L54XprRHBKylyx
+	 QXiMQOru85a/xQmPWaGwPaYWIddf3E1dTyL0nRinWwCvl6HogBXlqjheWs/jrRBIfj
+	 iAU4YxS281Dmofo7d97vA3M4qX5Zd4JSJ8Yy2v/Rkka8ILh0DmMPoqc2elPLkoNAfZ
+	 Ewxx27z/a6kIg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thierry Reding <treding@nvidia.com>,
+Cc: Nguyen Quang Le Kien <khiemtranzo532001@gmail.com>,
+	syzbot+20fef510634faf733060@syzkaller.appspotmail.com,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
-	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
-	devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	isely@pobox.com,
+	mchehab@kernel.org,
+	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] arm64: tegra: Fix up cooling map names on Tegra194
-Date: Mon, 21 Dec 2026 12:01:12 -0500
-Message-ID: <20261221171316.1184659-757-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] media: pvrusb2: fix URB pending flag leak on invalid endpoint
+Date: Mon, 21 Dec 2026 12:01:14 -0500
+Message-ID: <20261221171316.1184659-759-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,342 +72,425 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thierry Reding <treding@nvidia.com>
+From: Nguyen Quang Le Kien <khiemtranzo532001@gmail.com>
 
-[ Upstream commit 7a58d9c9d7c15ec804c7a3cacdc39b6a4b0b93fb ]
+[ Upstream commit 8a3435f98175aa611e6cb347738f85d7cd6df792 ]
 
-Cooling map nodes should be prefixed with map-, so make the necessary
-adjustments on Tegra194.
+In pvr2_send_request_ex(), when usb_urb_ep_type_check() fails for either
+the write or read control endpoint, the code returned -EINVAL directly
+without clearing the corresponding pending flags (ctl_write_pend_flag or
+ctl_read_pend_flag) or going through the done: cleanup path.
 
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+This left the pending flags set while the URBs were never actually
+submitted. On the next call to pvr2_send_request_ex(), the URBs would be
+filled and submitted while the kernel still considered them active,
+triggering the WARNING "URB submitted while active" in usb_submit_urb().
+
+Fix this by:
+- Clearing the pending flag before returning on invalid endpoint
+- Using goto done instead of direct return to go through proper cleanup
+- For the read endpoint case, unlinking the write URB if it was already
+  submitted and waiting for its completion before returning
+
+Reported-by: syzbot+20fef510634faf733060@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=20fef510634faf733060
+Signed-off-by: Nguyen Quang Le Kien <khiemtranzo532001@gmail.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7a58d9c9d7c1` to the checked-out **Linux v7.3.6** tree. I
-compiled all three affected Jetson board DTBs before and after the
-change. The local thermal-zone schema reported four invalid cooling-map
-names on each original DTB and produced no diagnostics on any patched
-DTB. The decoded trees differed only in those four names. This is a
-verified Device Tree correction for existing hardware, with low
-regression risk.
+The read-endpoint failure path in `pvr2_send_request_ex()` is still
+present on this 7.3.6 tree, and it is the path syzbot hits. The fix
+should be backported here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: finding |
-|---|---|
-| 1.1 Subject | Subsystem `arm64: tegra`. Action `Fix up`. The stated
-intent is to correct Tegra194 cooling-map node names. |
-| 1.2 Tags | The sole trailer is `Signed-off-by: Thierry Reding
-<treding@nvidia.com>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers. |
-| 1.3 Body | The author says cooling-map nodes should use the `map-`
-prefix. The message gives no affected version, runtime symptom, crash,
-or user report. The local schema and validation results establish the
-specific defect. |
-| 1.4 Hidden fix | The naming change fixes a reproducible schema
-violation. Inspection of the thermal driver found no dependency on the
-individual map names that would explain a fan-control failure. |
+**Step 1.1**
+Record: [media: pvrusb2] [fix] [URB pending-flag leak when
+`usb_urb_ep_type_check()` fails in `pvr2_send_request_ex()`]
 
-### Phase 2 — Diff analysis
+**Step 1.2**
+Record:
+- Reported-by: `syzbot+20fef510634faf733060@syzkaller.appspotmail.com`
+- Closes: `https://syzkaller.appspot.com/bug?extid=20fef510634faf733060`
+- Signed-off-by: Nguyen Quang Le Kien; Hans Verkuil (media maintainer)
+- No Fixes: tag, no Cc: stable, no Reviewed-by/Acked-by/Tested-by in the
+  committed message
+- Upstream commit object `8a3435f98175` (2026-08-03 / committed
+  2026-09-08). It is not an ancestor of this tree.
 
-| Step | Record: finding |
-|---|---|
-| 2.1 Inventory | `tegra194-p2972-0000.dts` and
-`tegra194-p3509-0000.dtsi` each change by `+4/−4`, for `+8/−8` total.
-There is one hunk per file. Both edit board data. No function changes. |
-| 2.2 Before and after | Each hunk renames `cpu-critical`, `cpu-hot`,
-`cpu-active`, and `cpu-passive` to their `map-*` equivalents. The four
-`trip` phandles still refer to the same trips, and the respective fan
-state pairs remain `3/3`, `2/2`, `1/1`, and `0/0`. |
-| 2.3 Mechanism | The local `cooling-maps` schema sets
-`additionalProperties: false` and defines map children with
-`^map[-a-zA-Z0-9]*$`. All four original names fail that expression. All
-four replacements match. |
-| 2.4 Quality and risk | The change is minimal. Comparing the complete
-decompiled DTBs confirmed that only the four node names changed per
-board. The compatibility consideration is software or an overlay that
-addresses a node by its old literal path. I found no such reference in
-the searched kernel sources. |
+**Step 1.3**
+Record: The message says both endpoint-check failures `return -EINVAL`
+without clearing `ctl_write_pend_flag` / `ctl_read_pend_flag` and
+without the `done:` path, so the next `pvr2_send_request_ex()` submits
+an URB the USB core still considers active and hits `WARNING` in
+`usb_submit_urb()`. The read-endpoint case also unlinks an already-
+submitted write URB and waits.
 
-### Phase 3 — Git history
+That write-up is only half right. Both flags are cleared at the start of
+every later call, so a stale driver flag alone cannot make
+`usb_submit_urb()` warn. `WARN_ONCE` fires when `urb->hcpriv` is still
+set, which happens only if `usb_submit_urb()` already succeeded. That is
+the read-endpoint failure after a successful write submit. The syzbot
+console line is `pvrusb2: Invalid read control endpoint` immediately
+before `URB ... submitted while active` at `usb_submit_urb`
+(`drivers/usb/core/urb.c:379`), called from `pvr2_send_request_ex` at
+the write submit. The write-endpoint early return never submits, so it
+does not cause that warning by itself. It does skip
+`timer_destroy_on_stack()` and `pvr2_hdw_render_useless()`.
 
-| Step | Record: finding |
-|---|---|
-| 3.1 Blame and first release | On P2972, blame traces the names to
-`cfe3af19d958`, first released in v5.0. On P3509, current-file blame
-points to `1cab0a51f62a`, which moved existing data into the shared
-include in v5.12. Blaming the preceding board file traces the names to
-`3f9efbbe57bc`, first released in v5.9. The schema gained its explicit
-rejection of unmatched children in `e62fc1821363`, first released in
-v6.4. |
-| 3.2 `Fixes` target | No `Fixes` trailer was supplied. Blame and
-release-ancestry checks independently established the provenance above.
-|
-| 3.3 File history | `fe57ff5365c9` previously corrected thermal
-**zone** names. The current checkout still contains all eight old
-**map** names. The more recent board-file history includes interrupt-
-flag and whitespace changes. |
-| 3.4 Author | `MAINTAINERS` lists Thierry Reding and Jonathan Hunter
-for Tegra architecture support. Reding authored the original P2972
-thermal-zone commit and has recent NVIDIA DTS contributions in this
-checkout. |
-| 3.5 Prerequisites | Both local file blobs exactly match the upstream
-patch preimages. The patch applies independently of the other two
-submissions in its series. |
+**Step 1.4**
+Record: Not a hidden bugfix. The subject and body describe a real error-
+path bug. The read-path half matches the crash.
 
-### Phase 4 — Mailing-list research
+## Phase 2: Diff analysis
 
-| Step | Record: finding |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-`b4 dig -a` found one revision, v1, posted September 2, 2026 as patch
-1/3. The retrieved thread contains the three submissions and Reding’s
-application acknowledgment. It contains no objection, requested
-revision, or stable nomination. [Original submission and thread](https:/
-/lore.kernel.org/all/20260902144240.766879-1-thierry.reding@kernel.org/)
-|
-| 4.2 Recipients and review | `b4 dig -w` identified Thierry Reding, Jon
-Hunter, and `linux-tegra@vger.kernel.org`. Both listed Tegra maintainers
-were included. The retrieved thread contains no independent review or
-test acknowledgment. |
-| 4.3 Bug report | The commit has no report link or reporter trailer,
-and the original thread describes no field failure. The schema
-diagnostic was independently reproduced locally. |
-| 4.4 Series | Patches 2/3 and 3/3 make analogous changes to Tegra186
-and Tegra210 in separate files. The Tegra194 validation test passed with
-patch 1/3 alone. |
-| 4.5 Stable discussion | The stable-inbox subject query and stable-
-recipient searches returned no matching messages. Direct web access to
-the archive was unavailable, so I also queried it with the public-inbox
-client used by `b4`. No stable-specific rationale was verified. |
+**Step 2.1**
+Record: `drivers/media/usb/pvrusb2/pvrusb2-hdw.c`, +10/−2. One function,
+`pvr2_send_request_ex()`. Single-file surgical fix.
 
-### Phase 5 — Code semantics
+**Step 2.2**
+Record:
+- Write endpoint check: `return -EINVAL` becomes clear
+  `ctl_write_pend_flag`, `status = -EINVAL`, `goto done`. The URB was
+  filled but not submitted. `done:` destroys the on-stack timer and,
+  when this is not a probe, marks the device inoperable.
+- Read endpoint check: `return -EINVAL` becomes clear
+  `ctl_read_pend_flag`, unlink `ctl_write_urb` if `ctl_write_pend_flag`
+  is set, `wait_for_completion(&hdw->ctl_done)` once, `goto done`.
 
-| Step | Record: finding |
-|---|---|
-| 5.1 Modified functions | None. The relevant consumer is the existing
-OF thermal cooling-map parser in `drivers/thermal/thermal_of.c`. |
-| 5.2 Callers | During thermal zone or cooling-device registration,
-`__thermal_zone_cdev_bind()` invokes `tz->ops.should_bind` for each
-trip. The OF registration code assigns `thermal_of_should_bind()` to
-that callback. |
-| 5.3 Callees | `thermal_of_should_bind()` looks up the parent named
-`cooling-maps`. `thermal_of_cm_lookup()` walks its children and reads
-`trip`. `thermal_of_get_cooling_spec()` reads `cooling-device` and its
-state arguments. None of these functions matches the individual child by
-name. |
-| 5.4 Reachability | The Tegra BPMP thermal probe registers the zone,
-and the PWM fan probe registers the cooling device. The naming defect is
-directly observable when validating the board DTB. No unprivileged
-runtime trigger or cooling malfunction was established. |
-| 5.5 Similar patterns | The local Tegra186 and Tegra210 board sources
-also contain `cpu-*` map names. Their separate patches explain the
-series structure. Searches of the Tegra sources, thermal driver, and PWM
-fan driver found the old names only in board declarations. |
+**Step 2.3**
+Record: Error-path / URB lifetime bug. After a successful write submit,
+a failing read endpoint check returns while that write URB is still
+active. The next control transfer (I2C during subdev probe in the syzbot
+trace) calls `usb_submit_urb()` again and hits `WARN_ONCE(..., "URB %p
+submitted while active\n")` and `-EBUSY`. The completion callback can
+also run later and clear flags or `complete()` a newer wait. The same
+function already unlinks and waits on read `usb_submit_urb()` failure
+(`a8333c8262aed`, already in this tree). This patch covers the adjacent
+check that still returns early.
 
-### Phase 6 — Applicability to the checkout
+**Step 2.4**
+Record: The change matches the existing failure path and is limited to
+the error path normal devices do not take (`usb_urb_ep_type_check()`
+fails only when the endpoint is missing or not bulk). One difference:
+the read-check path waits once, while the submit-failure path uses
+`while (ctl_write_pend_flag) wait_for_completion()`. The write callback
+clears `ctl_write_pend_flag` before it looks at `ctl_read_pend_flag`,
+and this patch clears the read flag first, so a single wait is enough on
+the path syzbot hits. No API or locking change. Regression risk on valid
+Hauppauge hardware is none; that path is unchanged.
 
-| Step | Record: finding |
-|---|---|
-| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both affected files contain all four original names, and
-this checkout’s binding rejects them. |
-| 6.2 Backport difficulty | Clean application. `git apply --check
---verbose` accepted both hunks. No context adjustment or prerequisite
-commit is needed. |
-| 6.3 Equivalent fix | The original DTBs still produced the diagnostic
-on all three boards. The earlier thermal-zone rename did not resolve
-this map-name violation. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1**
+Record: The early `return -EINVAL` lines were added by `72c27a68a2a3`
+(“media: pvrusb2: properly check endpoint types”, Andrey Konovalov,
+committed 2017-12-11), which is an ancestor of this tree. That commit
+stopped a different syzbot warning (“BOGUS urb xfer”) by returning
+before submit, and left this leak. `timer_setup_on_stack()` at this site
+is from `8da0edf2f90b6` (Kees Cook, 2017). The driver control path
+itself dates to `d855497edbfb` (Mike Isely, 2006).
 
-| Step | Record: finding |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** under the requested classification.
-The change is confined to arm64 NVIDIA Tegra194 board descriptions. |
-| 7.2 Activity | The last 20 local NVIDIA DTS commits include board
-additions, interrupt fixes, and Tegra194 and Tegra264 updates. The
-directory is active. Blame separately establishes the age of these
-particular mappings. |
+**Step 3.2**
+Record: No Fixes: tag. The introducing commit is `72c27a68a2a3`, and it
+is in this tree. No later commit in this tree’s history of the file
+repairs these two returns.
 
-### Phase 8 — Impact and risk
+**Step 3.3**
+Record: Related commit already here: `a8333c8262aed` (“media: pvrusb2:
+fix URB leak in pvr2_send_request_ex”, Szymon Wilczek, 2025-12-20), same
+warning, different site (read `usb_submit_urb()` failure). This patch is
+standalone, not “patch X/Y”. Its git parent `6e30287eaf3e` is not in
+7.3.6; the pre-change source at the hunk still matches this tree,
+including that while-loop.
 
-| Step | Record: finding |
-|---|---|
-| 8.1 Population | Three DTBs selected by `CONFIG_ARCH_TEGRA_194_SOC`
-consume these files: Jetson AGX Xavier Developer Kit, Jetson Xavier NX
-Developer Kit with SD card, and Jetson Xavier NX Developer Kit with
-eMMC. |
-| 8.2 Trigger | Validating any of the three original DTBs against the
-local thermal-zone binding reproduced the diagnostic. The check requires
-neither Tegra hardware nor a timing condition. |
-| 8.3 Severity | **LOW.** Each original DTB compiled successfully and
-generated one thermal-schema diagnostic listing the four invalid names.
-No runtime failure was verified. |
-| 8.4 Risk–benefit | The benefit is concrete for board maintainers and
-users validating these DTBs. Regression risk is low because the compiled
-cooling properties and the driver’s lookup inputs are preserved. Out-of-
-tree consumers of literal node paths remain unverified. |
+**Step 3.4**
+Record: Author is not the subsystem maintainer. Hans Verkuil committed
+it. Mike Isely was the original To:. Recent pvrusb2 history in this tree
+is mostly treewide timer/allocator churn plus the earlier URB-leak fix.
 
-### Phase 9 — Stable decision
+**Step 3.5**
+Record: No prerequisite commit. `usb_urb_ep_type_check()`,
+`usb_unlink_urb()`, `wait_for_completion()`, and the `done:` label are
+all present. The patch applies on top of `a8333c8262aed`, which is
+already here. `git merge-base --is-ancestor 8a3435f98175 HEAD` is false.
 
-**9.1 Record:** Evidence for backporting includes a reproduced local
-binding violation, a clean standalone application, and successful
-before-and-after tests on every affected DTB. The limiting consideration
-is low severity. Hardware fan operation and out-of-tree overlay
-compatibility were not tested, and neither is needed to establish the
-validation fix.
+## Phase 4: Mailing list and bug report
 
-**9.2 Record:**
+**Step 4.1**
+Record: `b4 dig -c 8a3435f98175` found one revision, v1, `https://patch.
+msgid.link/20260803104008.2605452-1-khiemtranzo532001@gmail.com`
+(2026-08-03). The saved mbox has that message only. No NAK, no review
+comment, no Cc: stable in the thread. The committed diff matches v1.
+Syzbot lists the fix as `8a3435f98175` and shows upstream repros struck
+through after it landed.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | All three compiled DTBs passed
-the targeted thermal-schema check after the rename. |
-| Fixes a real bug affecting users | PASS | The validator identified the
-four invalid names on each affected board before the change. |
-| Fixes an important runtime issue | FAIL | The demonstrated impact is a
-schema diagnostic. No crash, corruption, hang, or hardware malfunction
-was established. |
-| Small and contained | PASS | Eight names across two board files,
-`+8/−8`. |
-| No new features or APIs | PASS | The change corrects existing node
-names and preserves the compiled property values. |
-| Applies to the local tree | PASS | Exact preimage matches and
-successful `git apply --check`. |
+**Step 4.2**
+Record: To Mike Isely (`isely@pobox.com`). Cc Mauro Carvalho Chehab,
+`linux-media@vger.kernel.org`, `linux-kernel@vger.kernel.org`, and the
+syzbot address. Hans Verkuil’s sign-off is the maintainer acceptance; it
+is not in the original header.
 
-**9.3 Record:** The applicable exception is a **Device Tree correction
-for existing hardware**. Ordinary DTB compilation already succeeded. The
-demonstrated improvement is conformance to the binding shipped in this
-tree.
+**Step 4.3**
+Record: Syzbot bug “WARNING in pvr2_send_request_ex/usb_submit_urb”,
+label `prio:high`, subsystems usb and pvrusb2. First crash 2021-09-06, C
+repro, 35 crashes, still reproduced in 2026 (latest sample 2026-03-11 on
+upstream). Sample log: `Invalid read control endpoint`, then `WARNING`
+at `drivers/usb/core/urb.c:379`, stack `pvr2_send_request_ex` ←
+`pvr2_send_request` ← `pvr2_i2c_read` ← `saa711x_probe` ←
+`pvr2_hdw_setup_low` ← `pvr2_context_thread_func`. Syzbot’s own
+assessment tags: peripheral trigger, not unprivileged, not marked
+exploitable. Cause bisection failed; fix bisection of this patch was
+reported OK.
 
-**9.4 Record:** The verified DT defect, low regression risk, and absence
-of prerequisite changes justify backporting this commit to v7.3.6.
+**Step 4.4**
+Record: Single patch, not a series. The earlier URB-leak fix is a
+separate syzbot bug (`extid 405dcd13121ff75a9e16`) and is already in
+this tree.
 
-### Verification
+**Step 4.5**
+Record: No stable-list discussion in the lore thread b4 saved. Absence
+of a stable nomination is expected for this review and is not a reason
+to skip the fix.
 
-- **Phase 1.** Checked the repository root, Makefile version, `git
-  describe HEAD`, and commit identity. Path-limited subject searches
-  located the upstream commit on `origin/master`. `git show
-  --format=fuller` verified its author, body, and sole trailer. The
-  matching project directory had no memory index.
-- **Phase 2.** Inspected both Git hunks, their blob IDs, and the diff
-  statistics. Read the local map-name expression and its
-  `additionalProperties` constraint. [Thermal-zone
-  binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/thermal/thermal-zones.yaml:187)
-- **Phase 3.** Ran line-limited blame on both current files and the
-  P3509 predecessor. Inspected the introducing, move, binding, and
-  earlier zone-rename commits. Used `git merge-base --is-ancestor`
-  against release tags and `HEAD`, path-limited file and author
-  histories, and `MAINTAINERS` to verify release boundaries, local
-  ancestry, and ownership. [Tegra maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:26866)
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`, then read all four
-  messages in the saved thread. Direct archive web requests failed,
-  including HTTP 403 on the stable search. After correcting an initial
-  client-configuration error, the public-inbox subject search retrieved
-  the original thread and the stable-specific queries returned no
-  matches. [Patch thread](https://lore.kernel.org/all/20260902144240.766
-  879-1-thierry.reding@kernel.org/)
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection verified the probe, callback assignment, child
-  iteration, phandle comparisons, and state decoding. Searched for
-  sibling declarations and literal old paths. [Thermal core
-  binding](/home/sasha/linux-cve/drivers/thermal/thermal_core.c:906) ·
-  [OF map lookup](/home/sasha/linux-
-  cve/drivers/thermal/thermal_of.c:295)
-- **Phase 6.** Compared `HEAD` blobs with the upstream parent, searched
-  local file history for related fixes, and ran `git apply --check
-  --verbose`. Both preimages matched and both hunks passed. A final
-  scoped `git diff` confirmed the board sources were untouched.
-- **Phase 7.** Inspected the last 20 commits under
-  `arch/arm64/boot/dts/nvidia`, the board model properties, the P3509
-  include sites, and the three configured DTB targets. [NVIDIA DTB
-  targets](/home/sasha/linux-cve/arch/arm64/boot/dts/nvidia/Makefile:29)
-- **Phase 8.** Used the checkout’s `dtc` to compile the three DTBs
-  before and after in a temporary directory. Decompiled all six and
-  compared each pair. Normalizing exactly four child names made each
-  pair identical. Ran `dt-validate` with the checkout’s `thermal-
-  zones.yaml` and inspected its output: three diagnostics before, zero
-  after. This test covered the thermal binding. Hardware behavior and
-  external overlays remain unverified.
-- **Phase 9.** Compared those results with the checkout’s stable rules
-  and the requested existing-hardware DT exception. The decision rests
-  on the reproduced validation defect and measured patch scope. [Local
-  stable-kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+## Phase 5: Code paths
+
+**Step 5.1**
+Record: `pvr2_send_request_ex()` only.
+
+**Step 5.2**
+Record: Static function. Callers in this tree:
+`pvr2_hdw_check_firmware()` (probe flag set, init),
+`pvr2_send_request()` (timeout `HZ*4`, probe flag clear).
+`pvr2_send_request()` is used from I2C (`pvr2_i2c_read` /
+`pvr2_i2c_write` / `pvr2_i2c_basic_op`), encoder upload, register
+read/write, and simple FX2 commands. The crashing path holds `ctl_lock`
+via `LOCK_TAKE` and runs in the `pvrusb2-context` kthread during device
+setup, not in interrupt context. `usb_submit_urb()` uses `GFP_KERNEL`.
+
+**Step 5.3**
+Record: `usb_fill_bulk_urb`, `usb_urb_ep_type_check` →
+`usb_pipe_type_check` (missing endpoint or pipe type ≠ endpoint type
+returns `-EINVAL`), `usb_submit_urb`, `usb_unlink_urb`,
+`wait_for_completion`, `timer_setup_on_stack` / `add_timer` /
+`timer_destroy_on_stack`, `pvr2_hdw_render_useless` on `done:` when
+`status < 0` and the call is not a probe.
+
+**Step 5.4**
+Record: Reachable from USB device init when the device matches
+`pvr2_device_table` and endpoint `0x81` is not bulk after endpoint
+`0x01` was accepted. Syzbot does this with a crafted descriptor during
+`saa711x` I2C probe. A genuine Hauppauge PVR USB2 whose endpoints are
+bulk never takes the branch. Not a random unprivileged syscall; it needs
+a bound USB device (physical, gadget, or syzkaller).
+
+**Step 5.5**
+Record: The read `usb_submit_urb()` failure a few lines below already
+unlinks and waits. The endpoint-check returns were the remaining hole.
+The same check exists only in this driver under `drivers/media`.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: This checkout is Linux 7.3.6 (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`, `git describe` → `v7.3.6`). Both buggy returns are still
+here:
+
+```3667:3702:drivers/media/usb/pvrusb2/pvrusb2-hdw.c
+                hdw->ctl_write_pend_flag = !0;
+                if (usb_urb_ep_type_check(hdw->ctl_write_urb)) {
+                        pvr2_trace(
+                                PVR2_TRACE_ERROR_LEGS,
+                                "Invalid write control endpoint");
+                        return -EINVAL;
+                }
+                // ...
+                hdw->ctl_read_pend_flag = !0;
+                if (usb_urb_ep_type_check(hdw->ctl_read_urb)) {
+                        pvr2_trace(
+                                PVR2_TRACE_ERROR_LEGS,
+                                "Invalid read control endpoint");
+                        return -EINVAL;
+                }
+```
+
+`usb_submit_urb()` still warns at line 379 when `urb->hcpriv` is set.
+The bug has been in this lineage since the 2017 endpoint check.
+
+**Step 6.2**
+Record: Clean apply. Hunk context, including the while-loop added by
+`a8333c8262aed`, matches the file. No rework expected.
+
+**Step 6.3**
+Record: No commit in this tree’s `pvrusb2-hdw.c` history mentions this
+endpoint-check leak. `a8333c8262aed` fixes only the submit-failure site.
+`8a3435f98175` is not in HEAD.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: `drivers/media/usb/pvrusb2`. Peripheral: Hauppauge WinTV PVR
+USB2 and related devices. The failure mode is a USB-core warning, so the
+blast radius of the warning code is core USB, but only this driver’s
+control URBs hit it.
+
+**Step 7.2**
+Record: The driver is old and quiet. Recent commits on the file are
+treewide timer/allocator conversions plus two real fixes (URB leak,
+trace message). Not an actively redesigned subsystem.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: Driver-specific, and only when the control endpoint type is
+wrong. Normal PVR USB2 devices are unaffected. Syzkaller and a device
+with a hostile or broken descriptor are affected. Config:
+`CONFIG_VIDEO_PVRUSB2`.
+
+**Step 8.2**
+Record: Trigger is device setup once the read control endpoint fails
+`usb_urb_ep_type_check()` after the write URB was submitted. The next
+I2C/control transfer warns. Not an unprivileged userspace trigger; a
+local USB device (or a VM host exposing one) is enough. Syzbot has a C
+repro and has hit it for years.
+
+**Step 8.3**
+Record: `WARN_ONCE` plus `-EBUSY` from `usb_submit_urb()`, and an in-
+flight write URB whose completion races with the next transfer. That can
+strand the `pvrusb2-context` thread’s control state. It is not, on the
+evidence, a panic or a privilege escalation. Severity HIGH for a
+reproducible kernel warning and leaked active URB, not CRITICAL system-
+wide crash. Early return also skips `timer_destroy_on_stack()` after
+`timer_setup_on_stack()`. With `CONFIG_DEBUG_OBJECTS_TIMERS` that leaks
+a debug object; without that option `timer_destroy_on_stack()` is empty.
+The timer is not armed yet (`add_timer` is later), so this is not a
+firing-timer use-after-free.
+
+**Step 8.4**
+Record: Benefit is real for anyone who hits the warning (syzbot
+`prio:high`, C repro, same class of bug already fixed next to it). Risk
+is low: 12 lines, error path only, same cleanup the driver already uses,
+maintainer committed, upstream repros stopped. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1**
+For: syzbot C repro and `WARN_ONCE` in `usb_submit_urb`; bug still in
+7.3.6 at the same call; fix is the missing twin of `a8333c8262aed`;
+small; no new API; `goto done` also pairs `timer_setup_on_stack()` with
+`timer_destroy_on_stack()`; Hans Verkuil committed it; upstream marked
+the repro fixed.
+Against: peripheral driver; valid hardware does not take the branch;
+commit text overstates the write-only path; single
+`wait_for_completion()` is slightly less defensive than the while-loop
+beside it; no stable nomination and no in-thread review.
+Unresolved: no follow-up commit after `8a3435f98175` was searched across
+every ref (that would require a full-history walk). The file history
+ending at that commit, and syzbot striking the upstream repro, show no
+known revert.
+
+**Step 9.2**
+1. Obviously correct and tested? PASS. Same cleanup as the in-tree
+   submit-failure path; syzbot fix bisection OK; upstream repros
+   stopped.
+2. Fixes a real bug that affects users? PASS. Reproducible since 2021 on
+   this code, still present in 7.3.6.
+3. Important? PASS. Kernel warning and an active URB left in flight. Not
+   a universal oops.
+4. Small and contained? PASS. +10/−2, one function.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Buggy returns and hunk context are in
+   v7.3.6.
+
+**Step 9.3**
+Record: Not a device-id, quirk, DT, build, or documentation exception.
+It qualifies as a normal bugfix.
+
+**Step 9.4**
+Backport it to this tree. The read-endpoint early return is a real,
+syzbot-reproduced `WARN_ONCE` with a live URB, the code is unchanged
+here, and the fix is a small error-path cleanup the driver already uses
+a few lines later.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the commit object
+  `8a3435f98175`: syzbot Reported-by, Closes URL, Hans Verkuil Signed-
+  off-by. No Fixes: and no Cc: stable.
+- [Phase 2] Read `pvr2_send_request_ex()` through `done:` (lines
+  3576–3814). Flags are zeroed at entry (3645–3646). Write check returns
+  at 3672 before submit. Read check returns at 3702 after a successful
+  write submit. `done:` calls `pvr2_hdw_render_useless()` and
+  `timer_destroy_on_stack()`.
+- [Phase 2] `usb_submit_urb()` at `drivers/usb/core/urb.c:378-380` warns
+  and returns `-EBUSY` when `urb->hcpriv` is set.
+  `usb_urb_ep_type_check()` fails when the endpoint is missing or the
+  pipe type does not match.
+- [Phase 3] `git blame -L 3647,3720`: early returns from `72c27a68a2a3`;
+  submit-failure unlink from `a8333c8262aed`. Both are ancestors of
+  HEAD.
+- [Phase 3] `git show 72c27a68a2a3`: 2017 syzbot “BOGUS urb xfer” fix
+  that added the early returns. `git merge-base --is-ancestor` confirms
+  it and `a8333c8262aed` are in HEAD; `8a3435f98175` and its parent
+  `6e30287eaf3e` are not.
+- [Phase 3] `git log --oneline -30 --
+  drivers/media/usb/pvrusb2/pvrusb2-hdw.c` and `--grep` for this fix: no
+  copy of this change in the tree.
+- [Phase 4] `b4 dig -c 8a3435f98175`, `-a`, `-w`, and `-m`: one v1
+  posting, recipients Isely, Chehab, linux-media, syzbot. Mbox has no
+  replies.
+- [Phase 4] Syzbot report `extid=20fef510634faf733060`: prio high, C
+  repro, sample stack matches `pvr2_i2c_read` → write `usb_submit_urb`
+  after “Invalid read control endpoint”. Fix commit recorded as
+  `8a3435f98175`.
+- [Phase 5] Callers: `pvr2_hdw_check_firmware`, `pvr2_send_request`,
+  I2C, encoder, register helpers. Lock is `LOCK_TAKE(hdw->ctl_lock)` →
+  `ctl_lock_mutex`. Endpoints are `0x01` and `0x81`.
+- [Phase 6] `git describe HEAD` and Makefile: v7.3.6. Buggy `return
+  -EINVAL` still at lines 3672 and 3702. Warning still at `urb.c:379`.
+- [Phase 8] Failure mode verified as `WARN_ONCE` plus an in-flight write
+  URB, not a speculative oops.
+- UNVERIFIED: no reply text beyond the single lore posting (b4 stored
+  one message). No search of descendant commits after `8a3435f98175`
+  outside this checkout.
 
 **YES**
 
- arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts  | 8 ++++----
- arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi | 8 ++++----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ drivers/media/usb/pvrusb2/pvrusb2-hdw.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts b/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-index 5462200f11767..478464464bcba 100644
---- a/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-+++ b/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-@@ -2450,22 +2450,22 @@ cpu_trip_passive: passive {
- 			};
- 
- 			cooling-maps {
--				cpu-critical {
-+				map-critical {
- 					cooling-device = <&fan 3 3>;
- 					trip = <&cpu_trip_critical>;
- 				};
- 
--				cpu-hot {
-+				map-hot {
- 					cooling-device = <&fan 2 2>;
- 					trip = <&cpu_trip_hot>;
- 				};
- 
--				cpu-active {
-+				map-active {
- 					cooling-device = <&fan 1 1>;
- 					trip = <&cpu_trip_active>;
- 				};
- 
--				cpu-passive {
-+				map-passive {
- 					cooling-device = <&fan 0 0>;
- 					trip = <&cpu_trip_passive>;
- 				};
-diff --git a/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi b/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-index 6f4879c49da24..569d181b2ad2d 100644
---- a/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-@@ -2433,22 +2433,22 @@ cpu_trip_passive: passive {
- 			};
- 
- 			cooling-maps {
--				cpu-critical {
-+				map-critical {
- 					cooling-device = <&fan 3 3>;
- 					trip = <&cpu_trip_critical>;
- 				};
- 
--				cpu-hot {
-+				map-hot {
- 					cooling-device = <&fan 2 2>;
- 					trip = <&cpu_trip_hot>;
- 				};
- 
--				cpu-active {
-+				map-active {
- 					cooling-device = <&fan 1 1>;
- 					trip = <&cpu_trip_active>;
- 				};
- 
--				cpu-passive {
-+				map-passive {
- 					cooling-device = <&fan 0 0>;
- 					trip = <&cpu_trip_passive>;
- 				};
+diff --git a/drivers/media/usb/pvrusb2/pvrusb2-hdw.c b/drivers/media/usb/pvrusb2/pvrusb2-hdw.c
+index 3c270ef007526..3a857e95bc0c0 100644
+--- a/drivers/media/usb/pvrusb2/pvrusb2-hdw.c
++++ b/drivers/media/usb/pvrusb2/pvrusb2-hdw.c
+@@ -3669,7 +3669,9 @@ static int pvr2_send_request_ex(struct pvr2_hdw *hdw,
+ 			pvr2_trace(
+ 				PVR2_TRACE_ERROR_LEGS,
+ 				"Invalid write control endpoint");
+-			return -EINVAL;
++			hdw->ctl_write_pend_flag = 0;
++			status = -EINVAL;
++			goto done;
+ 		}
+ 		status = usb_submit_urb(hdw->ctl_write_urb,GFP_KERNEL);
+ 		if (status < 0) {
+@@ -3699,7 +3701,13 @@ status);
+ 			pvr2_trace(
+ 				PVR2_TRACE_ERROR_LEGS,
+ 				"Invalid read control endpoint");
+-			return -EINVAL;
++			hdw->ctl_read_pend_flag = 0;
++			status = -EINVAL;
++			if (hdw->ctl_write_pend_flag) {
++				usb_unlink_urb(hdw->ctl_write_urb);
++				wait_for_completion(&hdw->ctl_done);
++			}
++			goto done;
+ 		}
+ 		status = usb_submit_urb(hdw->ctl_read_urb,GFP_KERNEL);
+ 		if (status < 0) {
 -- 
 2.53.0
 
