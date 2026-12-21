@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874104;
-	b=WfltiVs8/RiyNVAogYW72AsPCK8mI1SSLGTtgfDSIpKzis0ga+QuHGr3r3bSa9NuDPjc
-	 5ZA2m3Wd39DVqqhp0wsKLKwkwvQcE1iasts+GfWoPHFXT2lOna62IyoWyLBQnsXLeo6SD
-	 7WHkXrhBRcTyf+DZPgQ0X8mwhC6lq9BxCIWnt/an6yI4beHKhHlAY7rRkMMafRQ/Zg97O
-	 M6GRidwI9rp1l1zcAiwTC73uDdigvjIb9V/vyJPP2gJnHtF6bJigX5py4L1J6lNeZH4K2
-	 vOjFCKASRYZkeslDW7Q+GcQVzNbCHQXaNT58teGOf4OhDRFSTySUz7oCy+CUatWr8Sg==
+	t=1797874100;
+	b=C9eiV1HTZSS1HE1SPSHmzj0Cc1H5nVrGXAupGChHyxKIpLJkc+yOO+2eoRbyMzloOV9z
+	 WOu6Jis3hdwNEEYTkYk8zoWZ48XXPJooJKL/Ync6bH2QGaUS/oL9zSrdBSxPi/dcFI6x4
+	 FaPsBIz8mKaSiNHqL7e17+5ViVQtdLZRa1YEIhKW/ZOPGA8NrsMmVhYndVFD53NrNzgok
+	 rjhzFcuoHZ0THcXEcKixvXCMZM5PTEJ+Fddbm1vBZ1bmU8o92HmC7pSbRCDs0L3Y5XfmU
+	 x+1EIJIWc20gYLmMDrvPqpzwtaUilik4SxmKgagc+DONFl1+wSN/wtdHMViFz6EDi1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874100;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=IpUohFub3+Cny3MFrcVHsIodPflO6mh5IgQ83ycmK+U=;
-	b=jjWP7e9/wOLj90e5i0cCv3wtFlJfnhDM8acKSLeTjsvIBIX6vN+esPNur+uyBPhsy345
-	 8LQQaqgjYJ3TIRAOZZZZtg5CbRUBu/UT7QdHurpuCa5a+BbNES+ZQ3iEyuuLQXYezSRHY
-	 RCbHZUZ5S3f6LtQuQB2Vs4+yZRfRWn2EL4hHhYVCDd93X8xtG9SLeicaezRNNB1pUF6Eg
-	 DXHPkCXeqnefHoQ9NVd0iXTaeDNpl3k4FvSzKROagpea4f47bJqkCM8FTAXHVALPbx9R4
-	 kka1pBIalFEH1QNHFlgMxtBNdKNc0pH2F5E0Vm3yq2RKfFkRXAy8rQy4kvX51fvVKLw==
+	bh=xRnPZMNpyr84sWxg6+kyHrGZhIsAuKoRRmyhZaYlIz8=;
+	b=utXewoso/xH43cOVkbL34VbXCSnU3rsrGsQ+/ell8B9HeDrmqBKFK6qd1+qf+atxVFKc
+	 e5FngR3v2EyFVbMMpNoLWhMb56O22qtQ/IQxQo78fvyARjyfIrDXmX+m7tQTqobxpo5o/
+	 OrKsIV70/j7QAt+H+aIbw9tzUFmRoszYpkQU1yhnWQdTVeyKBL6yw+pHmWJbKLIeV6z+H
+	 KNaG7DRY4BLhZwlF/G/L/g3THK1eypfufzOu4RWRWYBdiITUfdS2oLxElMnKyHnujI15R
+	 u96d8hF2tMwEgLTjMLvf8uzO0dlDRzdlOaqxq/EC0S81dd02U0tHDBh8YrD76vCEGUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hf38SL6I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n/bTw1x+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A8EE60E4F75;
-	Mon, 21 Dec 2026 17:28:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EE5A60E4F58;
+	Mon, 21 Dec 2026 17:28:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hf38SL6I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 172851F000DE;
-	Mon, 21 Dec 2026 17:28:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n/bTw1x+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02FD21F000DD;
+	Mon, 21 Dec 2026 17:28:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874104;
-	bh=IpUohFub3+Cny3MFrcVHsIodPflO6mh5IgQ83ycmK+U=;
+	s=k20260515; t=1797874100;
+	bh=xRnPZMNpyr84sWxg6+kyHrGZhIsAuKoRRmyhZaYlIz8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hf38SL6Iuq+HXlDEPepsz2neQRr49hZXA02XWioTBlEKz0JrsgWZDyGkiaC1St0uA
-	 jXbct0m5BIHx2VAFdH73joTxnRfC5IWvmLp2E2Io5FJOI11RWH7grbkB0zFuc8W5FF
-	 M8vNUlcHcRAKhY5STAwGC4rL+5ceEKl1grMlGaIRDQ2MkUiAME8X4ZwwQYV1zw16W1
-	 lgGlDwjS5CumOOgb3QPiJMcYoOhCag3mIgiK+MXuj59NWMqrnMW70HwkH1yU3Zkfkc
-	 Ufut9m5nWxs6s4Mh1aYX1FSSIqnq6ac1GzkitZaFeoEjExKH7DmG2tnp7Uwgef+0wd
-	 Z/AJ43hBTJ2JQ==
+	b=n/bTw1x+kYxmIYMO9H6Po7BvYTK+SrrOSEOBLdPcAoXifapNLmMQFjdlV2JEfOBCR
+	 ss8xQ+rvqFg1bFfyBbVBRISpRO3E66gXSrgwX6jhNBuIWIKVnVVOgFjrLU7dz1cs6V
+	 ScuoyUo9d+/5lqyH57plVg4hP1v1FUZi+2Q3TeYhbSXC04b/+OzemVJZOGIp/Surx8
+	 zWVU4navIeFJhtgkZkqXADLRHL51/jN+NHmL0nCoC7tLdGBqnF+eMgQh/bk6JP8BMF
+	 XqCJ7NEWg0lBup8tblkKJ74KHyTajjcn7PtgtfioQ61VOBtVtgOt4BU2IObwKuYb7r
+	 WM9yHvQs01Waw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Feng Tang <feng.tang@linux.alibaba.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Logan Gunthorpe <logang@deltatee.com>,
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linux-pci@vger.kernel.org,
+	robdclark@gmail.com,
+	quic_abhinavk@quicinc.com,
+	dmitry.baryshkov@linaro.org,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] PCI/P2PDMA: Add Alibaba T-HEAD Yitian 710 to allowlist
-Date: Mon, 21 Dec 2026 11:56:37 -0500
-Message-ID: <20261221171316.1184659-482-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] drm/msm/a3xx: Add hangcheck progress detection
+Date: Mon, 21 Dec 2026 11:56:35 -0500
+Message-ID: <20261221171316.1184659-480-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,297 +76,373 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Feng Tang <feng.tang@linux.alibaba.com>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-[ Upstream commit 6a0b9a75b9863afd14fce33f650335f285fb90a4 ]
+[ Upstream commit 2c6eb25fecd7198b0cf69cd8be055f145fac1023 ]
 
-Alibaba T-HEAD Yitian 710 supports PCI peer-to-peer transactions. Add it to
-the allowlist.
+A3xx has no progress callback, so the hangcheck declares a lockup as soon
+as a submit is still running when the timer expires, no matter whether
+the CP is advancing. On A306 a piglit tex-miplevel-selection run is a
+single submit of about 58k draws that takes 1.2-1.3 s to complete, and it
+gets reset partway through on every run. With the hangcheck period raised
+to 10 s the same runs pass without a hang.
 
-Two NVMe cards with CMB (Command  Memory Buffer) have run p2pmem-test [1]
-fine, under same root complex and different root complexes.
+Compare the CP IB1/IB2 base and remaining size between timer expirations,
+like a6xx does. On A306 these move on every 20 ms sample while such a
+submit executes and read zero when idle. The prefetch queues are small
+(32 and 64 for IB1 and IB2), so buffered data does not hide progress for
+long.
 
-[1] https://github.com/sbates130272/p2pmem-test
-
-Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>
-Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-Acked-by: Logan Gunthorpe <logang@deltatee.com>
-Link: https://patch.msgid.link/20260918082412.15967-1-feng.tang@linux.alibaba.com
+Assisted-by: LLM
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/757301/
+Message-ID: <20260930-adreno-progress-v2-2-3882f0fcd7b4@oss.qualcomm.com>
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6a0b9a75b986` to the checked-out v7.3.6 tree.** Its PCI
-P2PDMA code rejects host-bridge routes on Alibaba Yitian 710 that the
-submitter tested successfully, including transfers across root
-complexes. The backport needs one context adjustment. Insert the
-upstream comment and device ID after the last NVIDIA entry, immediately
-before the table terminator. I verified that this adjustment applies and
-that the local matching logic accepts the intended ID. [Verified v7.3.6
-patch](/tmp/yitian710-review.G35Qvh/yitian-710-v7.3.6.patch)
+**Backport `2c6eb25fecd7` to the checked-out Linux 7.3.6 tree.** On
+Adreno A306, the driver repeatedly resets a working GPU during a valid
+graphics submission. The local recovery path advances the fence past the
+submission and retires it, so the false alarm loses work. The 18-line
+patch gives hangcheck evidence that the command processor is advancing.
+It applies cleanly, builds for ARM64, and preserves the existing limit
+on recovery delays. [Local hangcheck](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:639) · [Recovery
+path](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:537) ·
+[Original A306 report](https://patchwork.freedesktop.org/patch/757301/)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 1.1 Subject | Subsystem `PCI/P2PDMA`. Action `Add`. Recognize the
-Alibaba T-HEAD Yitian 710 as supporting host-bridge P2P transactions. |
-| 1.2 Tags | `Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>` ·
-`Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>` · `Acked-by: Logan
-Gunthorpe <logang@deltatee.com>` · `Link:` [original submission](https:/
-/patch.msgid.link/20260918082412.15967-1-feng.tang@linux.alibaba.com).
-These are all four trailers. |
-| 1.3 Body | Feng Tang reports successful `p2pmem-test` runs using two
-NVMe cards with Controller Memory Buffers, both under one root complex
-and under different root complexes. The message gives no affected kernel
-version, crash trace, or separate user report. [Archived test
-report](https://lists.openwall.net/linux-kernel/2026/09/18/984) |
-| 1.4 Hidden fix | The subject accurately describes a hardware-ID
-addition. Its practical effect is to remove a false rejection when the
-kernel checks whether a Yitian host bridge can forward peer traffic. |
+| 1.1 | Record: `drm/msm/a3xx`, action **Add**. The stated intent is to
+distinguish a long-running submission from a GPU lockup. |
+| 1.2 | Record: `Assisted-by: LLM` · `Signed-off-by: Dmitry Baryshkov
+<dmitry.baryshkov@oss.qualcomm.com>` · `Patchwork:
+https://patchwork.freedesktop.org/patch/757301/` · `Message-ID:
+<20260930-adreno-progress-v2-2-3882f0fcd7b4@oss.qualcomm.com>` ·
+`Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>`. There are no
+`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`,
+or stable `Cc` trailers. |
+| 1.3 | Record: The author reports that Piglit’s `tex-miplevel-
+selection` issues about 58,000 draws in one A306 submission taking
+1.2–1.3 seconds. Every run reset partway through. Raising hangcheck to
+10 seconds let the same runs pass. The indirect-buffer registers changed
+at every 20 ms sample during execution and read zero at idle. The report
+gives no affected kernel version or explicit post-patch Piglit result.
+[Submission](https://patchwork.freedesktop.org/patch/757301/) |
+| 1.4 | Record: The additive title describes a correctness fix. A
+submission can make progress before it writes its completion fence. The
+missing callback makes that progress invisible to hangcheck. [A3xx
+submission code](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a3xx_gpu.c:33) |
 
 ### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 2.1 Inventory | `drivers/pci/p2pdma.c`, **+2/−0**, one hunk. It adds a
-comment and one initializer to `pci_p2pdma_whitelist[]`. No function
-changes. |
-| 2.2 Before and after | On a route requiring host-bridge approval,
-`1ded:8000` currently fails the lookup. The new entry permits
-`PCI_P2PDMA_MAP_THRU_HOST_BRIDGE` when the route passes the existing
-checks. For distinct host bridges, **both ends must qualify**. |
-| 2.3 Mechanism | The third field is `0`, so this ID does not require
-`REQ_SAME_HOST_BRIDGE`. That detail matters because the author
-specifically tested the cross-root-complex case. Direct paths through a
-common upstream bridge with no ACS redirection already use
-`PCI_P2PDMA_MAP_BUS_ADDR`. |
-| 2.4 Quality | The match uses an exact vendor and device ID. It adds no
-wildcard, locking change, allocation, or interface. The hardware
-assumption is narrowly scoped and supported by the reported tests.
-[Local bridge checks](/home/sasha/linux-cve/drivers/pci/p2pdma.c:612) |
+| 2.1 | Record: One file, `drivers/gpu/drm/msm/adreno/a3xx_gpu.c`,
+**+18/−0**. The patch adds `a3xx_progress()` and one initializer in
+`a3xx_gpu_funcs`. |
+| 2.2 | Record: Hunk 1 reads the base and remaining size of each of the
+two indirect buffers, compares all four fields with the ring’s previous
+sample, then saves the current sample. Hunk 2 registers the callback.
+This changes the timer path when work is outstanding and the completion
+fence has stayed still. |
+| 2.3 | Record: This is a false-positive hang diagnosis. A3xx writes the
+fence after the draw commands, idle wait, and cache-flush event. With a
+stationary fence, the callback now gives the timer a second way to
+recognize useful work. [Fence emission](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a3xx_gpu.c:58) |
+| 2.4 | Record: All four fields of the existing `msm_cp_state` are
+initialized. The callback performs four MMIO reads, a comparison, and a
+per-ring state update. It adds no allocation, lock, or userspace
+interface. An identical sample can still miss work within a long
+command, and a changed sample can delay recognition of a genuine hang.
+The common code caps extensions at three. [State
+layout](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_ringbuffer.h:44) ·
+[Retry policy](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:639)
+|
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 3.1 Blame | `494d63b0d5d0` introduced the table and same-host flag in
-v5.4. Blame dates the mechanism, but cannot date a missing row. I found
-no specific commit that regressed Yitian support. |
-| 3.2 `Fixes:` target | No `Fixes:` trailer, so there is no nominated
-introducing commit to follow. |
-| 3.3 File history | Local history includes comparable NVIDIA
-(`894a78088fc3`) and Intel (`0ba76b19fd4c`) additions. Upstream,
-`f7c220404700` added the neighboring Zhaoxin rows. Its diff contains
-only those rows and their comment. |
-| 3.4 Author | Feng Tang has prior PCI contributions, including
-`9d7db4db1982` in `PCI/portdrv`. The local `MAINTAINERS` file lists
-Bjorn Helgaas and Logan Gunthorpe for P2PDMA. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:21094) |
-| 3.5 Dependencies | The local tree already contains the table, matching
-logic, and `PCI_VENDOR_ID_ALIBABA`, defined as `0x1ded` by
-`ad6534c626fe`. The Zhaoxin commit supplies patch context only. [Vendor
-definition](/home/sasha/linux-cve/include/linux/pci_ids.h:2631) |
+| 3.1 | Record: Blame and the introducing diff trace fence-based A3xx
+recovery to `bd6f82d82894`, first included in v3.12. A306 support
+arrived in `de558cd2ae2e`, first included in v4.2. The optional progress
+hook arrived in `d73b1d02de08`, first included in v6.2, with an A6xx
+implementation. Blame on the present A3xx table points to
+`491fadb2b818`, which moved the table. These dates establish code
+history; the first release to exhibit the exact Piglit failure is
+unverified. |
+| 3.2 | Record: No `Fixes` trailer to follow. Direct inspection and
+ancestry checks confirmed that the initial hangcheck, A306 support, and
+shared progress mechanism are all in local `HEAD`. |
+| 3.3 | Record: Recent A3xx changes include the VBIF halt-mask fix
+`bb27b9774221` and suspend handling `be0e82b8e0c9`. Neither supplies
+hangcheck progress detection. The candidate belongs to a series with
+independent A2xx and A5xx changes. |
+| 3.4 | Record: Dmitry Baryshkov has recent MSM and Adreno
+contributions, including both sibling patches. Local `MAINTAINERS` lists
+him as a Qualcomm display maintainer and Rob Clark, the final signatory,
+as the Adreno GPU maintainer. [Maintainer entries](/home/sasha/linux-
+cve/MAINTAINERS:8278) |
+| 3.5 | Record: The callback slot, per-ring state, retry policy, and
+four register definitions all exist locally. Neither sibling introduces
+a symbol used by A3xx. The candidate stands alone. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and external research
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the submitted diff by
-patch ID. It found one revision, posted September 18, 2026, with
-“whitelist” in the subject. The four-message thread contains the
-submission, an automated review, Logan’s acknowledgment, and Bjorn’s
-acceptance. It contains no objection, requested code change, or stable
-nomination. [Original thread](https://patch.msgid.link/20260918082412.15
-967-1-feng.tang@linux.alibaba.com) |
-| 4.2 Recipients | Feng addressed both P2PDMA maintainers, Bjorn Helgaas
-and Logan Gunthorpe, and copied Stephen Bates, `linux-pci`, `linux-
-kernel`, and himself. [Archived
-headers](https://lists.openwall.net/linux-kernel/2026/09/18/984) |
-| 4.3 Bug report | The linked evidence is the author’s hardware test.
-There is no independent `Tested-by`, failure log, or affected-user count
-in the thread. The tool’s README confirms its purpose is to exercise
-P2PDMA with NVMe and peer memory. [Test
-tool](https://github.com/sbates130272/p2pmem-test) |
-| 4.4 Series | A single, unnumbered patch. `b4 dig -a` found only v1.
-The submitted and committed patches have the same patch ID. |
-| 4.5 Stable discussion | The stable archive mirror returned no subject
-matches for “Yitian 710.” Direct lore searches were access-limited, so a
-discussion under another subject remains unverified. This does not
-affect the technical decision. |
+| 4.1 | Record: `b4 dig` matched the commit by patch ID. It found v1 on
+September 27 and v2 on September 30. Both A3xx diffs have the same patch
+ID as the commit. The v2 change was the addition of A2xx to the series.
+I found no A3xx objection, NAK, stable nomination, or later revision in
+the retrieved discussion. [A3xx
+submission](https://lore.kernel.org/all/20260930-adreno-
+progress-v2-2-3882f0fcd7b4@oss.qualcomm.com/) · [v2 cover
+letter](https://lore.kernel.org/all/20260930-adreno-
+progress-v2-0-3882f0fcd7b4@oss.qualcomm.com/) |
+| 4.2 | Record: `b4 dig -w` confirmed recipients included Rob Clark,
+Sean Paul, Konrad Dybcio, Akhil P Oommen, and the `linux-arm-msm`, `dri-
+devel`, `freedreno`, and `linux-kernel` lists. Clark signed the commit.
+The thread contains no independent A3xx review or test endorsement. |
+| 4.3 | Record: The original submission and Patchwork contain the
+author’s repeatable A306 measurements. Searching the archive by workload
+and GPU returned the series. I found no separate A3xx bug report or
+count of affected users. [Patchwork
+report](https://patchwork.freedesktop.org/patch/757301/) |
+| 4.4 | Record: A3xx is v2 patch 2/3. Patch 1 changes A2xx and patch 3
+changes A5xx. The reply reporting persistent SDM660 hangs was on the
+A5xx patch. It supplies no adverse A3xx test result. [A5xx
+discussion](https://lore.kernel.org/all/41bbbfda-
+de3c-4ecd-87f5-cc784fd6483a@mainlining.org/) |
+| 4.5 | Record: Stable-list searches by subject and workload returned
+HTTP 403/404 through the archive interfaces. A web search found no
+corroborating result. Stable-specific discussion remains **unverified**
+and carries no weight in the recommendation. |
 
 ### Phase 5 — Code semantics and reachability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 5.1 Changed functions | None. The sole executable consumer of the
-changed table is `__host_bridge_whitelist()`. |
-| 5.2 Callers | `host_bridge_whitelist()` calls the table reader.
-`calc_map_type_and_dist()` calls that wrapper during route evaluation.
-Both provider-distance checking and an uncached `pci_p2pdma_map_type()`
-lookup reach it. |
-| 5.3 Callees | `pci_find_host_bridge()` identifies the hosts.
-`pci_host_bridge_dev()` selects the first device on the root bus if it
-is at `00.0` or is a PCIe Root Port. The table reader checks that
-device’s vendor, device ID, and flags. [Local
-implementation](/home/sasha/linux-cve/drivers/pci/p2pdma.c:593) |
-| 5.4 User-visible path | Enabling an NVMe target namespace through
-configfs calls `nvmet_ns_enable()` and `nvmet_p2pmem_ns_enable()`. With
-a selected peer-memory provider, `pci_p2pdma_distance()` checks the
-route. An unsupported route produces a negative distance, which
-namespace enable returns to userspace as `-EINVAL`. [Configfs entry
-point](/home/sasha/linux-cve/drivers/nvme/target/configfs.c:730) ·
-[Provider check](/home/sasha/linux-cve/drivers/nvme/target/core.c:492) |
-| 5.5 Comparable entries | The local NVIDIA entries also use exact
-device IDs with zero flags. Several Intel entries use
-`REQ_SAME_HOST_BRIDGE`. The local table therefore already expresses both
-policies. [Local table](/home/sasha/linux-cve/drivers/pci/p2pdma.c:542)
+| 5.1 | Record: `a3xx_progress()` is the only new function. Its only
+registration is `.base.progress` in `a3xx_gpu_funcs`. |
+| 5.2 | Record: `hangcheck_handler()` calls `made_progress()` when the
+completed fence is unchanged and behind the last submitted fence.
+`made_progress()` invokes the callback if the retry budget permits. A3xx
+initializes one ring, and `adreno_active_ring()` returns ring zero.
+[Hangcheck caller](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:654) · [Active
+ring](/home/sasha/linux-cve/drivers/gpu/drm/msm/adreno/adreno_gpu.c:710)
+|
+| 5.3 | Record: `gpu_read()` uses `readl()` for each register.
+`memcmp()` checks the snapshot, and assignment preserves it for the next
+timer expiry. The ring starts zero-initialized. [MMIO
+accessor](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.h:654) ·
+[Ring allocation](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_ringbuffer.c:82) |
+| 5.4 | Record: The ordinary `MSM_GEM_SUBMIT` ioctl queues a scheduler
+job. `msm_job_run()` calls `msm_gpu_submit()`, which submits the
+commands and arms hangcheck. The ioctl has `DRM_RENDER_ALLOW`, so an
+unprivileged process with render-node access can reach this path. [Ioctl
+registration](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_drv.c:804) ·
+[Scheduler callback](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_ringbuffer.c:14) · [Timer
+arming](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:829) |
+| 5.5 | Record: Local A6xx code already compares the same four logical
+quantities. It also adjusts for prefetched data. The A3xx hardware
+initialization documents 32-byte and 64-byte queues for IB1 and IB2 on
+the A306 path, consistent with the author’s sampling rationale. [A6xx
+implementation](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a6xx_gpu.c:2414) · [A3xx queue
+setup](/home/sasha/linux-cve/drivers/gpu/drm/msm/adreno/a3xx_gpu.c:338)
 |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 6.1 Local state | `git describe HEAD` returned **v7.3.6**, HEAD
-`1a0388846138`. The Makefile independently reports 7.3.6. This tree has
-the host-bridge check and lacks the Alibaba entry. |
-| 6.2 Backport difficulty | **Minor context conflict.** The original
-patch failed `git apply --check` on the absent Zhaoxin rows. A three-way
-file merge also conflicted. Moving the identical two added lines
-immediately before the local terminator passed `git apply --check
---index`. |
-| 6.3 Equivalent fix | The current table has no Alibaba match. The CPU
-bypass covers AMD Zen-family x86 systems, and a path-limited history
-search found no earlier Alibaba-ID change in this file. [CPU check and
-table](/home/sasha/linux-cve/drivers/pci/p2pdma.c:523) |
+| 6.1 | Record: `git describe HEAD` reports **v7.3.6**, commit
+`1a0388846138e`, corroborated by the Makefile. Its A3xx function table
+ends after `.get_rptr`, and its shared hangcheck returns false for a
+missing progress callback. The faulty path exists here. [Local function
+table](/home/sasha/linux-cve/drivers/gpu/drm/msm/adreno/a3xx_gpu.c:617)
+|
+| 6.2 | Record: Local `a3xx_gpu.c` and the candidate’s parent have the
+identical blob `f672abd5e15e`. `git apply --check --index` passed. The
+patched object built against this tree with ARM64 defconfig and
+`CONFIG_DRM_MSM=m`. No backport adjustments are required. |
+| 6.3 | Record: Path-limited history and direct inspection found no
+equivalent A3xx fix. The shared progress support is present, but A3xx
+currently leaves its callback empty. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 7.1 Criticality | **IMPORTANT** — PCI peer-to-peer DMA is shared
-infrastructure for participating drivers. This entry affects host-bridge
-routing for a specific platform. |
-| 7.2 Activity | The last 20 local PCI commits and the P2PDMA file
-history show active maintenance, including fixes to route diagnostics,
-resource lifetime, and new hardware entries. |
+| 7.1 | Record: **PERIPHERAL**, in the requested classification. The
+changed table belongs to the Qualcomm Adreno A3xx GPU driver. All
+entries in the local A3xx catalogue use that table. [A3xx
+catalogue](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/adreno/a3xx_catalog.c:11) |
+| 7.2 | Record: MSM is actively maintained. The 20 most recent local MSM
+commits include GPU power-management, display, and A306-specific fixes.
+The A3xx file history separately establishes the longstanding hangcheck
+behavior. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record |
 |---|---|
-| 8.1 Population | Yitian 710 systems with `CONFIG_PCI_P2PDMA` and a
-provider/client pair whose route requires host-bridge approval. [Build
-configuration](/home/sasha/linux-cve/drivers/pci/Kconfig:206) |
-| 8.2 Trigger | Requesting that route triggers the check
-deterministically. It can occur when there is no common upstream PCI
-bridge or ACS redirects the path upstream. The traced configfs attribute
-is owner-writable. General unprivileged reachability and deployment
-frequency are unverified. |
-| 8.3 Failure | **MEDIUM functional impact.** The kernel rejects a
-supported P2P route. In the verified NVMe target path, this can prevent
-enabling a namespace configured with that provider. The submission
-reports no crash, corruption, or security failure. |
-| 8.4 Trade-off | **High benefit for affected users, low regression
-risk.** The entry enables a hardware-tested route. The exact ID and the
-check on the other host bridge limit its reach. A local test of the
-matching functions confirmed both properties. |
+| 8.1 | Record: The affected population is users of supported A3xx GPUs
+with MSM DRM enabled. The reproduced hardware is A306. Broader A3xx
+hardware testing is unverified. |
+| 8.2 | Record: The trigger is a valid submission that remains
+outstanding across a hangcheck observation while its completion fence
+stays unchanged. The author saw it on every run of the named test. Its
+frequency in other workloads is unknown. Ordinary render-node access
+suffices. |
+| 8.3 | Record: **HIGH for the affected workload.** A false diagnosis
+can reset the GPU and retire the still-running submission. The author
+observed interrupted graphics work. The evidence establishes a device-
+level failure, with no reported system panic or security impact. [A3xx
+reset](/home/sasha/linux-cve/drivers/gpu/drm/msm/adreno/a3xx_gpu.c:362)
+· [Recovery and retirement](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.c:537) |
+| 8.4 | Record: **High benefit on the reproduced workload, low
+regression risk.** The existing policy halves the nominal 500 ms period
+when a callback is installed and permits three progress extensions.
+Timer scheduling rounds expiry upward, so those values are not exact
+wall-clock deadlines. A stationary sample still sends a pending
+submission to recovery. [Period and retry constants](/home/sasha/linux-
+cve/drivers/gpu/drm/msm/msm_gpu.h:237) · [Timer
+setup](/home/sasha/linux-cve/drivers/gpu/drm/msm/msm_gpu.c:916) |
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Stable rules and synthesis
 
-**9.1 Record:** Evidence for backporting includes the observable route
-rejection, hardware tests in both relevant topologies, maintainer
-acknowledgment, and an exact two-line backport. The evidence limits are
-the single author-reported hardware setup and lack of a local hardware
-rerun. The only integration issue found was the verified context
-conflict.
+**9.1 Record:** The case for backporting rests on a reproducible false
+reset, measured hardware progress, the verified local recovery path, an
+exact source match, a successful ARM64 build, and bounded retries. The
+residual risks are delayed detection of a real hang and incomplete
+coverage of work that leaves the sampled registers stationary. An end-
+to-end patched A306 result, testing on other A3xx models, and stable-
+list discussion remain unverified.
 
-**9.2 Record:**
+**9.2 Record:** Assessment against the requested criteria and the
+checkout’s [stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9).
 
-| Requested criterion | Result |
-|---|---|
-| 1. Obviously correct and tested | **PASS** — Exact matching and flag
-behavior verified locally. The submitter tested both root-complex
-arrangements on hardware. |
-| 2. Fixes a real user-facing problem | **PASS** — The current code
-rejects the demonstrated route and can return `-EINVAL` to a configured
-user. |
-| 3. Serious crash, security, corruption, or deadlock | **FAIL** — The
-verified impact is loss of P2P functionality. The local stable rules
-independently admit device-ID additions. |
-| 4. Small and contained | **PASS** — Two added lines in one table. |
-| 5. No new feature or API | **PASS** — One hardware ID enables existing
-routing behavior. |
-| 6. Applies to this tree | **PASS** — Verified with the context-
-adjusted backport. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | A306 measurements validate
+the signal. A local test exercised the exact callback and retry logic
+with simulated register reads. The patched ARM64 object compiled.
+Hardware validation is limited as described above. |
+| Fixes a real user-visible bug | **PASS** | A valid Piglit submission
+reset on every reported run and completed with a longer timeout. |
+| Important issue | **PASS** | Recovery resets the GPU and retires
+legitimate work. |
+| Small and contained | **PASS** | 18 additions, one driver file, two
+hunks. |
+| No new feature or API | **PASS** | Implements an existing internal
+callback to correct recovery behavior. |
+| Applies to this tree | **PASS** | Identical preimage, clean apply
+check, successful target-object build. |
 
-**9.3 Record:** The applicable exception is a device-ID addition to
-existing kernel support. The checked-out stable rules expressly allow
-this as an independent basis for inclusion. [Stable rules, line
-15](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+**9.3 Record:** No exception is needed. This qualifies as a driver
+correctness fix under the ordinary stable rules.
 
-**9.4 Record:** Backport the Alibaba entry alone to v7.3.6 using the
-verified local context.
+**9.4 Record:** The verified loss of valid GPU work outweighs the
+bounded change in hang-detection timing on this checkout.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Located the commit by subject with a path-limited `git log`. `git
-show` verified the SHA, author, committer, complete message, four
-trailers, and reported hardware test. |
-| 2 | `git show --numstat --patch` confirmed one hunk, +2/−0. Read the
-parent and local table, flag, host comparison, and map-type branches. |
-| 3 | Ran line-limited `git blame`, path-limited file and author
-histories, and `git merge-base --is-ancestor`. Verified the table’s v5.4
-origin, the local vendor definition, the absence of the Zhaoxin commit
-from HEAD, and the content of its six-line diff. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four messages from
-the saved mailbox. Direct archive requests returned 403 or 503 on some
-endpoints. The mailbox and an independent archive supplied the original
-thread. The stable mirror’s subject search returned no matches, while
-its broader search encountered a bot challenge. |
-| 5 | Used `git grep` and source reads to trace the table through both
-direct callers of `calc_map_type_and_dist()`, the distance wrapper, NVMe
-target namespace setup, and the configfs return path. Checked
-neighboring table entries and configfs permissions. |
-| 6 | Checked `git describe HEAD`, `git rev-parse HEAD`, Makefile
-version fields, local file history, and the current source. Tested the
-original diff, three-way file merge, and adjusted diff. Only the
-adjusted diff applied cleanly. |
-| 7 | Checked the PCI and P2PDMA `MAINTAINERS` entries, the last 20
-path-limited PCI commits, and the P2PDMA history. |
-| 8 | Compiled the original and adjusted local table and matching
-functions in a harness with simulated bridge identities. **Seven checks
-passed on each version**, covering same-host and cross-host Yitian
-matches, a different Alibaba device, a different vendor, an unlisted
-peer, and an existing same-host restriction. This tested software
-matching. A full kernel build and local Yitian hardware run were not
-performed. |
-| 9 | Read the checked-out stable rules, verified upstream ancestry
-against `v7.4-rc1`, and ran `checkpatch.pl` on the upstream patch. It
-reported zero errors and zero warnings. |
+| 1 | Located the upstream object by a path-limited subject search,
+confirmed it is reachable from the `v7.4-rc1` mainline tag, and read its
+complete message and trailers. |
+| 2 | Inspected both diff hunks and `--numstat`, the local CP state
+layout, all four XML register definitions, the A3xx fence emission, and
+the shared timer and recovery branches. |
+| 3 | Ran line-limited blame, inspected the originating commits, checked
+release boundaries and local ancestry with `git merge-base --is-
+ancestor`, and read path-limited file, subsystem, and author histories.
+Checked maintainer roles against local `MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 mailbox,
+and read both revisions and their replies. The v1, v2, and committed
+diffs share patch ID `d9ac33d724098665851547706fc16f7790c1522b`. Direct
+web access failed for some archive URLs. `b4` recovered the thread, and
+the Patchwork page and API 1.0 confirmed the submission. Direct and
+list-filtered stable searches remained inconclusive. |
+| 5 | Semcode was unavailable. Traced the ioctl, scheduler, submit,
+timer, progress, and recovery calls in source. Checked render
+permissions, MMIO access, zero-initialized ring storage, and sibling
+implementations. A local test passed for a missing callback, zero state,
+changes to each individual register, identical samples, and exhaustion
+of the three-retry budget. |
+| 6 | Checked the tag, Makefile, local file history, blob identity, and
+`git apply --check --index`. An initial compile using stale in-tree
+build products failed. A fresh isolated ARM64 build succeeded after
+supplying the kernel build inputs. `file` identified the AArch64 object,
+`nm` confirmed `a3xx_progress`, and the compiled source hash matched the
+candidate. Tracked MSM sources still matched `HEAD`. |
+| 7 | Inspected the A3xx catalogue, driver Kconfig and Makefile,
+maintainer entries, and 20 recent path-limited MSM commits. |
+| 8 | Cross-checked the author’s A306 observations against fence
+emission, render access, recovery retirement, retry limits, and timer
+rounding. No `/dev/dri` device was available for a local Piglit run. |
+| 9 | Checked the local stable rules against the upstream diff, target
+tree, build, and functional-test evidence. Neither presumed selection
+status nor unverified mailing-list history entered the decision. |
 
 **YES**
 
- drivers/pci/p2pdma.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/msm/adreno/a3xx_gpu.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/drivers/pci/p2pdma.c b/drivers/pci/p2pdma.c
-index f7e1e90d015af..19dbc98c4cb9d 100644
---- a/drivers/pci/p2pdma.c
-+++ b/drivers/pci/p2pdma.c
-@@ -576,6 +576,8 @@ static const struct pci_p2pdma_whitelist_entry {
- 	{PCI_VENDOR_ID_ZHAOXIN, 0x1006, REQ_SAME_HOST_BRIDGE},
- 	{PCI_VENDOR_ID_ZHAOXIN, 0x1007, REQ_SAME_HOST_BRIDGE},
- 	{PCI_VENDOR_ID_ZHAOXIN, 0x1008, 0},
-+	/* Alibaba T-HEAD Yitian 710 CPU */
-+	{PCI_VENDOR_ID_ALIBABA, 0x8000, 0},
- 	{}
- };
+diff --git a/drivers/gpu/drm/msm/adreno/a3xx_gpu.c b/drivers/gpu/drm/msm/adreno/a3xx_gpu.c
+index f672abd5e15e4..160d302e16a3e 100644
+--- a/drivers/gpu/drm/msm/adreno/a3xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a3xx_gpu.c
+@@ -540,6 +540,23 @@ static u32 a3xx_get_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return ring->memptrs->rptr;
+ }
  
++static bool a3xx_progress(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
++{
++	struct msm_cp_state cp_state = {
++		.ib1_base = gpu_read(gpu, REG_AXXX_CP_IB1_BASE),
++		.ib2_base = gpu_read(gpu, REG_AXXX_CP_IB2_BASE),
++		.ib1_rem  = gpu_read(gpu, REG_AXXX_CP_IB1_BUFSZ),
++		.ib2_rem  = gpu_read(gpu, REG_AXXX_CP_IB2_BUFSZ),
++	};
++	bool progress;
++
++	progress = !!memcmp(&cp_state, &ring->last_cp_state, sizeof(cp_state));
++
++	ring->last_cp_state = cp_state;
++
++	return progress;
++}
++
+ static struct msm_gpu *a3xx_gpu_init(struct drm_device *dev)
+ {
+ 	struct a3xx_gpu *a3xx_gpu = NULL;
+@@ -634,6 +651,7 @@ const struct adreno_gpu_funcs a3xx_gpu_funcs = {
+ 		.gpu_state_put = adreno_gpu_state_put,
+ 		.create_vm = adreno_create_vm,
+ 		.get_rptr = a3xx_get_rptr,
++		.progress = a3xx_progress,
+ 	},
+ 	.init = a3xx_gpu_init,
+ };
 -- 
 2.53.0
 
