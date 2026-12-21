@@ -1,101 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797848040;
-	b=oFGhmmggN3O0opXp6ApdWsH7p82ioUjNKWJ7XxfvhHLddlhZqhn16JyQw8SRzEB7op7i
-	 5Ienkvui7wc2YFAmysA/FtBjqKJG713Cadm4Cw01YfcnMDv9tlc8ns5lbGMhD9okDxV1A
-	 IXGAPpa+30/NuFUTExfceLGQi44qSwNR/ISydNYmHio/2uJcXWMYU6LhnnpNJEIdC0uIy
-	 lH9pDpqMQA/rhEU/4MbbKG5bxvjl2+dj6is7abVx7YMbFhgwlPK7NTre4ERGUKG58Kbra
-	 CAhtmFwXMqI8pShLG8LtWXHeBR6PME6N8San9Nrcbv8zUU8ARvI4gtspwkx5jBldFkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797848040;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-	b=TWCUhXaLJphi9ekaiMLqpXjYNmQFfMXVIzUdxAoljNVMx4pm6dpW2MH4KBerHALVWI00
-	 YYsNsX59XDN5lxvR+LTh5++rNkx4cCPGLhZkaYwsgDO83w+HLalSF4Z+c0vClkaQZKDPi
-	 Odcxo1Wo7upnD5ucSfiOWKle7HGUHnbuC805o5Vihuhc5vWtcYW9anEGXHaKVKle5+mtM
-	 hfSFhPSw8ImL3tCrhEGqqlhFGJys0iU739qdd/Z0Yj98E2Vu7Lximuffpi+Jt7xO1mrQf
-	 +BAHDCNVUhKePFEQ5MAct0ym/LN3d37rQK/mqfVNmFqhReNgJB4mJCohztNXFPAGAxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fCy1/suw";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797848266;
+	b=ddBRcRMFAgZoOCc9zfjTv7y1OIGy5cgdtl5NLomoFDAaKlYTTyBpMiK5uGsMIDKhLUjS
+	 ojh6KPHD7HV3b/PC8liWsIj6IPHRjKCTQntfHXJMzIv24YIOlpshe+NEcn8DLX4kOfOTc
+	 pMgr8YcXPaIoWk+qcdArDD43RioB9wbRrAoGFO7paD7yn5R+YFlt+0/jrTbGDVYbulrER
+	 J9FhEO17URcFeS0n/Jr67KI2Ojl69JVOMR6Oxug9RWoiK+sFN1OYDWGgkIfgOej4qk7Qx
+	 j0zXGI6h8y9GiSHfUdMu4XzwG92IjT1XilskLdRKWFmrn5+QVLk0jLjb36dpiE+x7EA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797848266;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=hq7NFLPTOzspswR6Ou277p30/PWbEdEvyOI+zIGBpm8=;
+	b=l5va32nbCQmwRYVNJc/B3snqY1A+mjjP7fjdh6TgG+szPnIlgAUzi+JjZzX77aMHA9PK
+	 jWPVnSW0gvkWzYw+1dioEykqL7yZPTsqa63OIea574/4+Uv8ssG5URnE8katLwZDAYBbh
+	 5S2dFlhZce3hhcjFzMKEyH88+IwXdgTEYzG7tK5wUEeXhyP6xWfM/xuNDihkgv0X8L42a
+	 oLACqwG5GkkDLr7Cfuecru5K108nEAkMkQnH8grDz1eC5P9zVscDGs4tA5YK0wAOFIld8
+	 YCIXGPK+ruJffTMpPu9L4STWjo7CF0SoZgUPEZRkqwzWOs7lSi9wE5hUGWVv+LBFWgw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=mrvVkp7l;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WJj8sPGM;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CEBD606A337
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:13:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CEBD606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE43E606A332
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 10:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE43E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fCy1/suw
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a0d969c4so2896293e87.0
-        for <stable@vger.kernel.org>; Mon, 21 Dec 2026 02:13:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797848038; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DTCWEgVnUe839bW1DrsyizcP2AsVw/lvZkggwfeTmzoZde90l5nExegsfee7kzl0rN
-         d1n85cZdyeMWl5XqIocR9tCZNPkl6L16wKuP20J1clxpiUAWIYD8W/r0gZ6sIVSIErDE
-         X6JJGDd/nxuzwexGlXq2RdBh6aqzaoyejhiOQza/HdPH9yfTMA8n6r7NCf+IUqLlgAh7
-         cVlCC97COaf1F4bxVNKuRlu6obesk5cgg5eA18Friwk7EqUXt6VQrcmI9cGXK2nzYBOo
-         Houtq0UBtv/QMZgupYhojAYgkAhZYjB1GJpE5TG0IcztDn66+7nUKAMUvmHRWjW2zoyl
-         SFEA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-        fh=pbv+UsvCJuuWIDFEzAW9FQq92zeJOofgmGZgdjgvuIU=;
-        b=cA67ItNQhF0Xivf8rwcHJGwI0fOAPn3iqa+qZWZoAJJVLBGlc3dqCautOAyMETJIVC
-         Daw1QatwY3OV2TmZqdzttTSI8ZVuHL7qyI0HuJpcemvqEyCwNvjoSOYm+limjT83FHZ5
-         sF/7MEL/fcvTMcZJq/3HDkVmupKf6zQb3SgdeP0vMdmpWqcnsAx7N2Ratk6cOvruIAyh
-         784euZUs8apyGUicf3GR0VETLaWScgtCTN8ropBc78xvq+VMbB9NeMODXVHEvevScfz3
-         gBGjDL378On7sbFn2YVoHee5RLE9Jt/vi9NnH5qWDozW5x7kauOMkMazxnYkMZ7ADu6B
-         cRmw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797848038; x=1798452838; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-        b=fCy1/suwQiUWJhZ7fEWuBfdDB0/emgTrY/TZR5bx0ciM+nHmRQQT0DfStjkME8Pdo6
-         BRfr30oYF9Wqwb4OaGDZ2xwBSNxvF714TykCdmMk2qZUc+kzZ6ChD3s+kPkstVUEFwZY
-         DLZnrvUguB5mEvpuYGfMwCinsNTWAC6DULSXKoVGdBeyeEz9qPaHTC6TVRm4rhCAscgM
-         L5CaKclhJRGjEviJdn63lcStFcUI0zPrtYXmTqtfkQKC2FgkxD9bN4P4yMMqiwcnYj6X
-         rMB/gBXSU/2yo+jHdZTbNC+7cI5i9ww94I2FqFyp0P58YyeQ75voZf5vCgvjJF7iy3H5
-         CnWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848038; x=1798452838;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zvQ98fyWmEer91K6MBnEhAs3ZmwvCz9SBDnHCN11mpo=;
-        b=Kc8KItPWWYzMNLxsrSazsRLbUaPdUkgTvSrxiCwR6TBgFKEGSKjduj6I+bMS1bV/Zg
-         /8N4ssMMVuEU1iipFMuf4T2SG0H8RL1PXXJpHQW3Q6aZDGTs/IRvXlTVqKv3I8CpCxcZ
-         hj7U65cLdtH2T4T9qmtrUqOuJB2Kf9mGemOHPb78OJiJt6r1Z0bcKagENwSMyLu88zkZ
-         +1u/LiaYSPTV+ZWnYP1Tw7prv8gAfxLhkZyumGPGPpnHZQx3KpWCLhyOLVxZTgWvz7fK
-         RMhokCyD0JRfRw5y1bFEqbrjQbRSGr2g2md+UzHnG8oPsCn2SCVgy7pSEtUTZngkN5Wb
-         VxRw==
-X-Forwarded-Encrypted: i=1; AL+hErH/C6UqubbjBu6p16N5527SgQ8adxPYIiNSk9TuYxEUwxjbvtlZBuS97oj7bnMwnC+7VnODmjc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7zELGHvbfQjER5WE1hQHV+se5UWlCzjGY5HHFed9bNyOi9+Nr
-	qixkOChNf83QsrQwvCAgnUa7w+NN59YeG/qW2Y7/U2MEIuBCskApY5KDnKhoJbXemkiZ8uQlzA4
-	TRLvWA+/eFFftpxNnrc/XZ8XSYb5IZX0=
-X-Gm-Gg: AZFdTZcIzPkAyx2LOTUMCR2zod8XrASV+NX3KxzGlpnubUmOvKpuB1Qaar6FPHp7i8I
-	9IBUvzZ/DCToFQdaFjhyQsUXMuCwDiouq/KcpPaDbPQQ0yikE70rQZXtVaCjMhz9fgidEoibd4p
-	HDOHmYlsiUaPfNr4H1X3TN+9T6jM2tV0zE1wbcoZrwAkvhqOnZgU6/+EMQo6/nE3zIKdAxIRS2C
-	oLtFCHqr2hHavVGG9g0V+a6Py8Eh4eHR6zbp+1CkCQC3tqOYIiHG7bbEl4YzMqPAJ3+8R8cjmu7
-	+lxsWnoj6HfdK3xD/4yKy8fZqRD67V72oAUKgYJLuWHOpsvVSM7mnKUlUWu+NIDg2/F2PbXjazb
-	lah8XyaO9Rrml+ffP7RTkpVi3ASZQnj+SwyrMZ+IYOb9kjcvtUypwRcWWX/w7nW/jckFhKqeDC+
-	t6bWbwVuy3RYg=
-X-Received: by 2002:a05:6512:10d6:b0:5c3:a38e:cb0d with SMTP id
- 2adb3069b0e04-5c580a69143mr1355580e87.58.1797848037504; Mon, 21 Dec 2026
- 02:13:57 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=mrvVkp7l;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=WJj8sPGM
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 147471300769
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 05:17:44 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Mon, 21 Dec 2026 05:17:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797848258;
+	 x=1797851858; bh=hq7NFLPTOzspswR6Ou277p30/PWbEdEvyOI+zIGBpm8=; b=
+	mrvVkp7lDbxKAxJSdJy/QlVaNN+6sIir/1kn/3WGawtWy1mO87FBjmhtN3IVBMbK
+	gMxQwXUfr///smUjvK9jLp+qJ9asCsqlJCbBELe7pyz3m8vmTT0HnxX8QhbMGnoK
+	o6X9cC1Pg955B5MelvfDdwgWz72NBElIrROaABLji6R7/9fac3ZIaCDIYONL9d4t
+	b120dGukqCgdi03fYTFX9ggdUMEs2skl0Fsg8mouM5BoXCSUCTSUCsra3Gxt4j/A
+	7gICuHYB/L6YsAvmFVNddUW/5qcL7bt1dbENv/RXnKQGWDija3H7uhEsHvPt/rX3
+	NlyL5EqRsl8GJd9hPxFvcQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797848258; x=
+	1797851858; bh=hq7NFLPTOzspswR6Ou277p30/PWbEdEvyOI+zIGBpm8=; b=W
+	Jj8sPGMj+SHbUfqTPYtSpxZX8Vqs0xQNW7igAk4MeBiEyTlTFj5Pc9bIHXbvl7Wn
+	0W61AKu1KKUunazu37G62cbYKAJe5vclpWCRr+E/+b58ovCiyxLBHMmdQ8Q20RuZ
+	oLbqrDJzDDjofehjMNyTAh1ia1y+o25fAM6227BKl0jNFl7zFDSQjvQ9LOalGOLo
+	EDAiJ72R9VEvMKxg8U06hPHxbq77h+RYgtAFEackDUQCnMJWDrCkRu84qzRN+jk9
+	0XRoZgup2I8/bExWQw5QMgHZd29YWpe5L9KEkL41EWIatDc+mMXzGNVKqg2yAAfw
+	iiEzZfoUH6ApYBpZ8x7MA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797848258; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:EmpzkW4DZQF8mp7ZR41ODciP0nLMxDH5c4CiIiBHhYG4C2L
+	oHQGCSpyJ9nThy8QhC4UbplN6Wz7xRDzstzt3IuhGfANYB0t+ZxsKB4wdFv+DbGl
+	tllGWX8zQaj+53v5BXjodht+N8/mvpWFnrfpn5+Ezjbm1uezGtHxVTW0PwbZ3Zkw
+	AgfGWbjdsasx1ReP6kgJEEyYNPffQD4dM3H0UtwrNDtphmw6GowV+umnDrpRU+te
+	ILnM524J7n5D6n59q2PxvpMivffnfbNmwg04XJIhVBxablXGMGNWs05jqcq+LuaG
+	4nyuEQUMGIZxmXf6jTJTzYRNEnKZTGepbj2XTQw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:gqXynPb0rHPkA/hjvb8pNSDDs6qw25mB000vBaOrPUQ=:/uKAFl+ZpQ7MzSCmMHbIuILCqD9PVWbtxS+odUKAWgw=;
+X-ME-Sender: <xms:vfwoa9yWTIg0h65dC7s4GVTW_vIV1rhR3txXfXZ_-_VJNavInp4iag>
+    <xme:vfwoa4G3hI5a-FaXGnwNOo6V253bOg1Zwoyv-Z3FdJCIuUpZyV0BEJVnnTFLzMkeL
+    mhjfAoutquPg0_znGvA-Bf_-8cyMIQF9oUleI_RwAYKSV70GrknMQIO>
+X-ME-Proxy-Cause: dmFkZTF6QS9IQzhjVyEhPUgjb7mji8DEtFtckMbzgHKV+0XZA5Ghn0vcYbJuszipEBpRWy
+    jAonHSypwCYlvrH/rg1D+QifwPe7+aiDO42pN3dyx4fhEzCVgEC6WfQVc9/cxOm/RpNQxI
+    1JdXzOe5kVykgq8cs5V6qCswcLdrEKY5RjTYIiEOQUxtMGhwEeSZyCQ6nreXTGCStyBixR
+    G75NWrUH1GjbJp24j7UaNHQOjG8ihuZ3Au7RLQYAHz0qRAm0fRQDU+4oWxmvwtUMfPCDxw
+    Q6J/QRaHR2Um4IXm7dOxb2gpG1FnGuAvwVbmxkHSzCODFSMCiZMA7J3FC+fhaE8iFLKZZU
+    YpsLKyHnQv7XCixLpdYng9sLmk1nReSaiLuIZmLDWRbxKPrUnSRy1rgCVJJRmA5ZHX60gm
+    OokQn9oO/JyaHONNbNimKMOBbUfXLLdOINrtKiJ/ejCnEl2rXDR+8qvCao1W671CrCOFlB
+    +XovEH+EOy4tniZSjhILKE6petcN9unvo1SornsXVZMMbNVK211S0OXnM+Y/A0lTk0VGw6
+    U9TQJtYZiOFK2MxXGSn1ffDE88OBO3o+wU3/nKNFfcOI4phb9gSNo6/z3iCJRY0iuYqgvP
+    Xdv3gVYPzMU4aaLD7YQ4EVejpcTh4UJAjwFJ4rDcLi2hhvrHC5EmV0v7eOXA
+X-ME-Proxy: <xmx:v_woa8ZZLRFC4F5dM_5sdSRAbnRuKHHxoTGS7P0tEhLTxF13ldevVA>
+    <xmx:v_woazOIsEIN2mOe-zJOsvYPbEW2aWqRK9zlzfk9HIK00tBpGc7kXw>
+    <xmx:v_woayUJ3ZDtkYGoXS5fLzhKmdqbyLLYSICLbXIV2aXj0wTurn0Abw>
+    <xmx:v_woawJgHvtWjL5JAohJrpJxgxzYn9SqF3Kc7UVQiceVkh9wePDhKA>
+    <xmx:wfwoa9pi1BZXts2JxP8VXVatwbLv5K4I5myTatP_b_15gOnAH1A4dKMS>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8ACFDF8009C; Mon, 21 Dec 2026 05:17:33 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,90 +115,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220064108.9457-1-wujianyue000@gmail.com> <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-In-Reply-To: <CAGsJ_4xUEJp2Cz0iprEHgh3eZrGwPWKOu6jfqyCDc2+XBiyagA@mail.gmail.com>
-From: Jianyue Wu <wujianyue000@gmail.com>
-Date: Mon, 21 Dec 2026 18:13:43 +0800
-X-Gm-Features: Aa3M54o0MeIakhULIyWP-XjzbPMGcrAwqv3ZgMe_NNp__cwLWLxPqOVi8qo1AMY
-Message-ID: <CAJxJ_jjNJGObJnVLMwy5rzvXrMdT11YW8cUZYKb9T9gM66OpWA@mail.gmail.com>
-Subject: Re: [PATCH] mm/swap: skip swap areas without a block device for hibernation
-To: Barry Song <baohua@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Chris Li <chrisl@kernel.org>, 
-	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Youngjun Park <youngjun.park@lge.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Pavel Machek <pavel@kernel.org>, linux-mm@kvack.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: AdRK9-VibHDR
+Date: Mon, 21 Dec 2026 11:17:13 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Quan Sun" <m202672221@hust.edu.cn>
+Cc: tiwai@suse.com, "Kuninori Morimoto" <kuninori.morimoto.gx@renesas.com>,
+ khanh.le.xr@renesas.com, peter.ujfalusi@ti.com, briannorris@chromium.org,
+ stable@vger.kernel.org, linux-sound@vger.kernel.org, lgirdwood@gmail.com,
+ "Mark Brown" <broonie@kernel.org>, perex@perex.cz
+Message-Id: <7e991411-5be1-4f69-9695-2bc2ee66a3c4@app.fastmail.com>
+In-Reply-To: <20261221092433.3016793-1-m202672221@hust.edu.cn>
+References: <20261221092433.3016793-1-m202672221@hust.edu.cn>
+Subject: Re: [PATCH] ASoC: ak4613/ak4619/ak4642: use the saved regmap in system
+ suspend/resume
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 21, 2026 at 6:49=E2=80=AFAM Barry Song <baohua@kernel.org> wrot=
-e:
+Hi Quan,
+
+On Mon, Dec 21, 2026, at 10:24, Quan Sun wrote:
+> The ASoC component suspend/resume callbacks look the regmap up through
+> dev_get_regmap(), which is a devres lookup.  The component is unregistered
+> from a devres release callback, after remove_nodes() has detached every
+> devres node from the device.  Since these callbacks are invoked from the
+> card device's PM ops (snd_soc_suspend() -> snd_soc_component_suspend()),
+> not from the codec device's own PM entry point, device_lock() does not
+> exclude them from an in-progress unbind.  A system suspend/resume racing
+> a codec unbind can therefore pass a NULL regmap to regcache_cache_only().
 >
-> On Sun, Dec 20, 2026 at 2:41=E2=80=AFPM Jianyue Wu <wujianyue000@gmail.co=
-m> wrote:
-> >
-> > Attempting to hibernate a system with an active swapfile on a network
-> > filesystem (such as NFS or SMB) crashes the kernel with a NULL pointer
-> > dereference.
-> >
-> > Network-backed swapfiles have no underlying block device, so
-> > claim_swapfile() leaves sis->bdev as NULL. Both find_first_swap() and
-> > __find_hibernation_swap_type() dereference sis->bdev->bd_dev for every
-> > SWP_WRITEOK swap area. With an active NFSv4 swapfile on an unpatched
-> > kernel, automatic hibernation crashes in find_first_swap() and
-> > SNAPSHOT_SET_SWAP_AREA crashes in __find_hibernation_swap_type() when
-> > the NFS swapfile precedes a valid block swap device:
-> >
-> >   BUG: kernel NULL pointer dereference, address: 0000000000000034
-> >   RIP: 0010:find_first_swap+0x64/0x80
-> >
-> >   BUG: kernel NULL pointer dereference, address: 0000000000000034
-> >   RIP: 0010:__find_hibernation_swap_type.part.0+0x2e/0x70
-> >
-> > Skip active swap areas with sis->bdev =3D=3D NULL in both lookup helper=
-s.
-> > Regular swapfiles on block-backed filesystems remain eligible because
-> > their sis->bdev is non-NULL.
-> >
-> > Verified with an in-kernel loopback NFSv4 swapfile:
-> > - NFS swapfile only: automatic test_resume returns -ENODEV without oops=
-.
-> > - NFS swapfile before /dev/vda: SNAPSHOT_SET_SWAP_AREA succeeds on
-> >   /dev/vda, and automatic test_resume skips the NFS swapfile and comple=
-tes
-> >   snapshot write and restore on /dev/vda.
-> >
-> > Fixes: 21bd900572f3 ("mm: split swap_type_of")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
-> > ---
->
-> Reviewed-by: Barry Song <baohua@kernel.org>
->
-> I'm also curious what would happen if the hibernation device were
-> zram, which is a block device but not persistent storage.
+> ak4619 already keeps the regmap in its private data, so just use it.
+> ak4613 and ak4642 only kept it in a local probe variable; store it in the
+> private data there as well.
 
-Hello Barry,
+Thanks for your patch!
 
-Thanks for the comments.
+> Fixes: f9ae17ba97e0 ("ASoC: ak4613: Implement suspend callback")
 
-claim_swapfile() sets a non-NULL sis->bdev for zram, so it does not
-trigger this NULL pointer dereference.
+The resume path used dev_get_regmap() before, so please add
+Fixes: b07570628471777a ("ASoC: add ak4613 support")
 
-However, hibernation does not check whether a block device is persistent.
-If hibernation selects zram as the target device, it writes the image
-into RAM. Even with a zram backing device, zram_write_page() stores new
-writes in RAM and the slot table is lost on power off. The write can fail
-under memory pressure, or finish and lose the image after power off. This
-is existing behavior before this patch.
+> Fixes: d5212d2d50f3 ("ASoC: ak4619: Add suspend and resume callbacks")
+> Fixes: a2ebd58627e9 ("ASoC: ak4642: Implement suspend callback")
 
-The block layer has no flag for non-persistent devices. We cannot reuse
-BLK_FEAT_SYNCHRONOUS because persistent pmem and btt devices also set it.
-Can we add a new BLK_FEAT_NON_PERSISTENT flag in a separate follow-up?
-zram, brd, and null_blk can set it so hibernation does not pick them as
-the image target. Hibernation can then use another persistent swap device
-if one exists, or fail cleanly instead of losing the image.
+Likewise, please add
+Fixes: 4574cd94a717eff3 ("ASoC: ak4642: Convert to direct regmap API usage")
 
-Thanks,
-Jianyue
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
+
+I am not familiar with audio lifetime rules, so no more comments from me.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
