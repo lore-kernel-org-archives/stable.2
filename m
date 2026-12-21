@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873653;
-	b=V9hc/SI2kCZpUdTcRlaJTrJXiRs/Qj76v8pYw419IcIFozafOvCcszxGmeBYSQ2AWxwp
-	 JjujW5D6cs9JNwzPPMC7jq8npy5z/DjFh1i0umnZxIyzNQfTBqa0dHjy+Kd8VvK2n8+2c
-	 ChNd7WZkW6ZaM8B3vmo4dTtSEDEPbRaAirrRwkiBCf/yVBtDY3aLHe+hJId1TTDpsE/kZ
-	 +UA1m6somoBFmBTMf35k846VroRRtc4Nb1BL9uhz+oB7iwPetdJ2dsVSCMKa4MKUYGNuK
-	 3S73AZU2PBCME2yaVtMG72Wr7PuYYQ8EPzx418qz9hIsQxrqBecZ1M89BfpvWVYhnWA==
+	t=1797873660;
+	b=qizAGnqGIeiM4XlEGDowN38Abv5ArXNYRd4X/MsoFqIRRqlGobA28TqvrU/m4gKiUxoK
+	 S8yG4DTmRutBFTlr50vuQQ2Yt7ElOSy+GLG3LA1T2TmmxmvCY+kp2b/4tJGtz9wxHN+rX
+	 OxU7RLLl09IsiG4JO0U+K+yseR+QVEcibtb264MsZ5h4P6d9a5o50Pb/XJsWPtN4Z4mri
+	 KBtupcbSPNjpJ36dpflFerxtW4ZGSuK9eoDQ4msmM+GKmWmIQjghfP6+SWTDYOCIaiAMU
+	 bnawtG0WrDK7LIKPGH7P3j9wy1Ge2FMQdbFkH4HdTCMkNfNUR9LAIDq/ieKlJg6YwWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873660;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=KC5P2z3lxUcMkDMkRfzQ52VMOenUZSq/in2ZDMKFxgM=;
-	b=JupT2Ju+ge4gHChlocHo3TA4UDTHxrKMAofSmjj3Yzej1kTs07jT8imooBz1VGu8J/6e
-	 7VEv9gA52FHOCgJZYFRjdz8PzYBe/5m34ZdMVdRKA2NHxzCSaoRQtR+fWLLzZooDpc4GQ
-	 qKcYbCvWwBcWNN5jcj6Dqxa3vJUy/pEU5JSqu9Xf0c3GC9JoFgcQFBHJaFACDDS5u4kOb
-	 3iixAaojSUMTZOmOWVtHgZEKCryJV0CKXLvl83Kh/30w0BxoItqQL4ZqpJkaMuhDucNW6
-	 XzauWLrELSZ7v4jXS/rTDMw0mH65VF/msOH6xLNQNbGGWCQip+B0nrrSgFwJ7sdc1jQ==
+	bh=WGV+TkH4L5xxsGntW3kkFEYTUJdeTthF/Gc424Ps3Cg=;
+	b=rbNIGyggZkR11EKh3dl6mbgnA58GpWvUDgDyxUz+3bzBWfsdtOQKOUuYMYZ85ufIBpHw
+	 6CgZ+daNwmRMOGafv5X0L4oxS9khrh6BnzHMF5hrSsB4NdZFL+Amzs5A/dybfsGk/W0M5
+	 /hhZUkYIrgAZyvbuUMVhB1Okl0IAhvJ//edZHIY638jpkPAFCKPkxuRVN3k5LNYPNVVfx
+	 oj3dd6Uwz+JRv8e2gXSNjjEz0wEgpXmJOjWeyG+MM6TCI0ULMY7QBwR9Gz5u23x3wA6AY
+	 +URVqwDCP2NGR5w3/txkjnDGyzyEesqzWk3giQ+PpCAD6Hm1irXAdL1P09A/4mCLeiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YacW1NMI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLOppPGI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D55F609DFBA;
-	Mon, 21 Dec 2026 17:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8C6607C882;
+	Mon, 21 Dec 2026 17:21:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YacW1NMI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484B41F000D9;
-	Mon, 21 Dec 2026 17:20:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLOppPGI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D96FE1F000DE;
+	Mon, 21 Dec 2026 17:20:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873653;
-	bh=KC5P2z3lxUcMkDMkRfzQ52VMOenUZSq/in2ZDMKFxgM=;
+	s=k20260515; t=1797873660;
+	bh=WGV+TkH4L5xxsGntW3kkFEYTUJdeTthF/Gc424Ps3Cg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YacW1NMIL4ARbs90yWXO/owTgfxxAWEgCjEXPtZ1kzMgbvYnr/VCUlMzAbCdvJhPA
-	 Fk9EXxsZT9aLu0e4shpD4ApkwYlK0RnoQDbhAql+GUB/x3CWBoGOjJuHH9LOzzdNuU
-	 3uprlLtEGMAUzV+5WdAAkvb45ONffVPEjM6w4g6SYNtHeip8Qm6tzGYYM8S3mPgo7o
-	 vlTa6UNtmRkUz/idHYVSnA0RncMnIJKT17p+ANYE3SzO3jnSSvUULQ1zElvbi7f17x
-	 kTvydyZ1n+BgvOK7WjA5izW/vTEUItq/cFRb4UMHEHvI+424KWmNKpgwM03mxQu6i9
-	 BbM/eM+Cq2Fkg==
+	b=WLOppPGIcZlVLnKru2elpk3wwPcPMrtjQS0PNSf6R42+kVORofLykmjYfcS23rVck
+	 Bo8CF/W1KQVMhSi1V4lfJjS5oSw7T89IGcYNSbt2cSh5Zw9tukQuX3Lgs5X/Fg3df5
+	 0lZS1Rdvvbo2+1tJVpss0HgzUptiMZKIHvRQBROvs43di5vbWa5nHJzEBzadiDUn6D
+	 BI/L/tUb+MSaPvqO03B9Dv7G4/33p06YFpy1Xk2nNxYC9hMXTJQjHJ1uSjEEShne/f
+	 mKylRs8aufmyDn49Biqc6H1VoldD3LI8rOQjCeVBM2GOpOoNMNiuzFpNuTiZdgxHrM
+	 STxaViQYNjeBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Yingchao Deng <dengyingchao@kylinsec.com.cn>,
-	Jan Kara <jack@suse.cz>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	viro@zeniv.linux.org.uk,
-	linux-fsdevel@vger.kernel.org,
+	andreas.noever@gmail.com,
+	michael.jamet@intel.com,
+	YehezkelShB@gmail.com,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] fs: fix misleading comments in read_write.c
-Date: Mon, 21 Dec 2026 11:52:43 -0500
-Message-ID: <20261221171316.1184659-248-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] thunderbolt: Switch to use acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 11:52:47 -0500
+Message-ID: <20261221171316.1184659-252-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,331 +72,327 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yingchao Deng <dengyingchao@kylinsec.com.cn>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit 6ffe91a84f4434edea8373ce95e3f93cbc3ffa50 ]
+[ Upstream commit 37a78048d6161e13f61ab773dcbd6e7ba965e978 ]
 
-generic_write_checks() returns the number of bytes that may be written
-(possibly truncated by generic_write_check_limits()), not zero.  The
-comment was likely copied from generic_copy_file_checks(), which is the
-analogous function for copy_file_range() and does return 0 on success.
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-Also, no_seek_end_llseek() and no_seek_end_llseek_size() are helpers for
-files that do not support SEEK_END (they only handle SEEK_SET and
-SEEK_CUR), not for "fixed-sized devices"; that description was copied
-from fixed_size_llseek().
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
 
-Signed-off-by: Yingchao Deng <dengyingchao@kylinsec.com.cn>
-Link: https://patch.msgid.link/918177B3298981ED+20260914075337.1739-1-dengyingchao@kylinsec.com.cn
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Link: https://patch.msgid.link/1941270.atdPhlSkOF@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6ffe91a84f44` to the checked-out v7.3.6 tree under the
-documentation-fix exception.** All three comments give misleading
-guidance about helpers present in this tree. The patch applies cleanly,
-the corrected descriptions match the implementations, and the C source
-is identical after comments are stripped. The benefit is accurate
-guidance for filesystem and driver developers. No runtime failure was
-reported or found.
+Backport `37a78048d616` to the checked-out **Linux v7.3.6** tree. Its
+Thunderbolt probe uses a physical device after dropping the lock that
+protects the lookup, without holding a device reference. The replacement
+helper already exists in this tree and takes the reference under that
+lock. The patch applies unchanged, the patched driver builds, and all
+ten mocked callback tests passed.
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `fs`, the verb is `fix`, and the
-  stated purpose is to correct misleading comments in `fs/read_write.c`.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Yingchao
-  Deng <dengyingchao@kylinsec.com.cn>`, `Link:` to the original
-  submission, `Reviewed-by: Jan Kara <jack@suse.cz>`, and `Signed-off-
-  by: Christian Brauner (Amutable) <brauner@kernel.org>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or `Cc` trailers.
-  [Original submission](https://patch.msgid.link/918177B3298981ED+202609
-  14075337.1739-1-dengyingchao@kylinsec.com.cn)
-- **1.3 Record:** The author identifies an incorrect zero-on-success
-  description for `generic_write_checks()` and an incorrect fixed-size-
-  device description for two seek helpers. The message gives no affected
-  version, crash, reproducer, or user-visible symptom. Its suggested
-  origin for the write comment is contradicted by history: the wording
-  predates `generic_copy_file_checks()`.
-- **1.4 Record:** This is an explicit documentation fix. Every changed
-  line is inside a comment.
+- **1.1 Record:** Subsystem `thunderbolt`. Action verb `Switch`. The
+  stated intent is to use a reference-counted ACPI physical-device
+  lookup.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Rafael J.
+  Wysocki <rafael.j.wysocki@intel.com>`, `Acked-by: Mika Westerberg
+  <mika.westerberg@linux.intel.com>`, and `Link:
+  https://patch.msgid.link/1941270.atdPhlSkOF@rafael.j.wysocki`. There
+  is no reporter, tester, `Fixes:`, or stable trailer. [Original
+  submission and acknowledgment](https://patchew.org/linux/1941270.atdPh
+  lSkOF%40rafael.j.wysocki/)
+- **1.3 Record:** The author describes a potential use-after-free if
+  removal releases the physical device after lookup. The message gives
+  no affected version, observed crash, stack trace, or reproducer.
+  [Patch submission](https://patch.msgid.link/1941270.atdPhlSkOF@rafael.
+  j.wysocki)
+- **1.4 Record:** The helper migration fixes a lifetime bug. The
+  consequential change is where the reference is acquired, while the
+  device is still protected by `physical_node_lock`.
 
-## Phase 2 — Diff analysis
+### Phase 2 — Diff and ownership
 
-- **2.1 Record:** One file, `fs/read_write.c`, with four lines added and
-  four removed across three comments. No function body, declaration, or
-  caller changes.
-- **2.2 Record:** The three changes describe the following local
-  behavior.
+- **2.1 Record:** One function changes, `tb_acpi_add_link()` in
+  `drivers/thunderbolt/acpi.c`. The three hunks total **3 insertions and
+  2 deletions**.
+- **2.2 Record:** The first hunk initializes `dev` to `NULL`, making
+  cleanup safe when a firmware reference points to a different host and
+  lookup is skipped. The second switches to the referenced lookup. The
+  third drops the reference at `out_put`, after PCI inspection, link
+  creation, logging, and the runtime-PM put. The two earlier direct
+  returns occur before device acquisition.
+- **2.3 Record:** Both helpers select the same first physical device.
+  The old helper returns its pointer as the mutex guard expires. The
+  replacement calls `get_device()` before the guard expires. Removal
+  unlinks the physical node under that same mutex and then drops its
+  device reference. The old caller can therefore retain a pointer past
+  final release. Even its first `dev_is_pci()` check reads `dev->bus`.
+  [ACPI lookup helpers](/home/sasha/linux-cve/drivers/acpi/bus.c:801) ·
+  [ACPI unbind](/home/sasha/linux-cve/drivers/acpi/glue.c:324) · [PCI
+  type check](/home/sasha/linux-cve/include/linux/pci.h:1291)
+- **2.4 Record:** The reference lasts through the final use on both link
+  success and failure. A non-PCI device also gets its reference
+  returned, and `put_device(NULL)` is safe. The patch adds no lock
+  around runtime PM or device-link creation. Regression risk is low.
+  [Callback](/home/sasha/linux-cve/drivers/thunderbolt/acpi.c:14) ·
+  [Device reference operations](/home/sasha/linux-
+  cve/drivers/base/core.c:3872)
 
-  | Helper | Previous description | Verified behavior documented by the
-  patch |
-  |---|---|---|
-  | `no_seek_end_llseek()` | For fixed-sized devices | Accepts
-  `SEEK_SET` and `SEEK_CUR`, uses `OFFSET_MAX` as the maximum offset,
-  and returns `-EINVAL` for `SEEK_END`. |
-  | `no_seek_end_llseek_size()` | For fixed-sized devices | Accepts the
-  same two seek modes and uses the caller-supplied maximum offset. It
-  also rejects `SEEK_END`. |
-  | `generic_write_checks()` | Returns zero when a write is allowed |
-  Propagates a negative error or returns the allowed byte count after
-  truncating the iterator. A zero-length request can still return zero.
-  |
+### Phase 3 — Git history
 
-- **2.3 Record:** The defect is inaccurate documentation of return
-  values and supported operations. In particular, a positive result from
-  `generic_write_checks()` is the normal signal to proceed with a
-  nonempty write. [Generic write caller](/home/sasha/linux-
-  cve/mm/filemap.c:4515)
-- **2.4 Record:** The changes are surgical and independently checkable.
-  On a patched copy of the local file, both seek descriptions rendered
-  with `kernel-doc -Werror`, and GCC produced byte-identical comment-
-  stripped source before and after.
+- **3.1 Record:** Blame attributes today’s lookup line to
+  `f20998f23a8ce`, first released in v6.12. Reading its diff and the
+  original callback traces the unreferenced lookup back to
+  `b2be2b05cf3b1`, first released in **v5.10**. Both commits are
+  ancestors of local `HEAD`.
+- **3.2 Record:** The candidate has no `Fixes:` target. The introduction
+  was verified from the historical diffs and release ancestry.
+- **3.3 Record:** `4d395c5e74398` fixed a NULL parent walk,
+  `953ff25fc9fb8` refactored that walk, and `f20998f23a8ce` narrowed
+  device-link creation to PCIe ports. Each retained the unreferenced
+  lookup. The candidate was submitted in a series, but the other driver
+  conversions are independent of this callback.
+- **3.4 Record:** Rafael J. Wysocki is the listed ACPI maintainer and
+  previously changed this callback in `7f7b571becf37`. Mika Westerberg,
+  who acknowledged the candidate, is a listed Thunderbolt maintainer and
+  authored the original callback. [ACPI
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:278) · [Thunderbolt
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:27224)
+- **3.5 Record:** The functional prerequisite is `72530e1f72b05`, which
+  introduced and exported `acpi_bus_get_primary_device()`. It is an
+  ancestor of local `HEAD`. The series also included `e7280ab196ba4` to
+  expose the header with ACPI disabled. This tree lacks that commit, but
+  builds Thunderbolt’s `acpi.o` only with `CONFIG_ACPI`, where the
+  declaration is already visible. The patched build confirmed that the
+  candidate stands alone here. [Driver Makefile](/home/sasha/linux-
+  cve/drivers/thunderbolt/Makefile:8) · [Header
+  inclusion](/home/sasha/linux-cve/include/linux/acpi.h:30)
 
-## Phase 3 — Git history
+### Phase 4 — Mailing-list evidence
 
-- **3.1 Record:** Blame traces both seek descriptions to `b25472f9b961`,
-  which introduced the helpers in v4.5. The write mismatch began with
-  `3309dd04cbcd`, first in v4.1, which changed the successful return
-  from zero to the iterator count and retained the old comment. Blame on
-  the current lines points to `f6f7a25a6508`, a later helper extraction
-  that preserved the mismatch. Both originating commits are ancestors of
-  local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  `3309dd04cbcd` directly establishes the write mismatch. `96e6e8f4a68d`
-  introduced `generic_copy_file_checks()` in 2019, years after the write
-  comment was stale.
-- **3.3 Record:** Recent local file history includes `0cb46288f23b`,
-  which changes zero-length handling in `generic_copy_file_checks()`.
-  Comparing the candidate’s parent with local `HEAD` shows that this
-  separate copy check accounts for the entire difference in the file.
-- **3.4 Record:** The path-limited author search found this patch alone
-  in `fs/` history through the candidate and no matching commit through
-  local `HEAD`. The VFS maintainer entry lists Christian Brauner as a
-  maintainer and Jan Kara as a reviewer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:10061)
-- **3.5 Record:** The candidate names no prerequisite. The target helper
-  bodies and all three old descriptions are present locally, and the
-  patch applies independently.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1 09/17**.
+  The saved thread contains Mika Westerberg’s acknowledgment on
+  September 22, 2026. His reply raised no objection, requested no
+  change, and made no stable nomination. [Original thread](https://patch
+  ew.org/linux/1941270.atdPhlSkOF%40rafael.j.wysocki/)
+- **4.2 Record:** `b4 dig -w` listed Thunderbolt maintainers Andreas
+  Noever, Mika Westerberg, and Yehezkel Bernat, plus `linux-acpi` and
+  LKML. Mika supplied the acknowledgment. The recipients list did not
+  include `linux-usb`.
+- **4.3 Record:** The commit link leads to the patch discussion. A
+  separate archive search found no independent Thunderbolt crash report
+  for this lifetime issue. The number of affected users is unknown.
+- **4.4 Record:** The v1 series converted callers across subsystems and
+  ended with removal of the old helper. The later five-patch v2 was a
+  partial resend and did not revise the Thunderbolt patch. The old
+  helper can remain available to other callers when this fix is
+  backported. [V1 cover letter](https://lkml.iu.edu/2609.2/14901.html) ·
+  [V2 cover letter](https://lists.openwall.net/linux-
+  kernel/2026/09/30/2499)
+- **4.5 Record:** The stable archive mirror returned no match for the
+  exact subject or the callback-plus-lock query. I found no stable-
+  specific technical objection or nomination in the material inspected.
+  [Stable archive search](https://lore-kernel.gnuweeb.org/stable/?q=s%3A
+  %22thunderbolt%3A+Switch+to+use+acpi_bus_get_primary_device%28%29%22)
 
-## Phase 4 — Mailing-list research
+### Phase 5 — Call paths and reachability
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. It
-  found one revision, v1. The three-message thread contains the
-  submission, Kara’s review, and Brauner’s VFS maintainer reply. Neither
-  reply raises an objection, requests a change, or nominates the patch
-  for stable. [Original thread](https://lore.kernel.org/linux-fsdevel/91
-  8177B3298981ED+20260914075337.1739-1-dengyingchao@kylinsec.com.cn/)
-- **4.2 Record:** `b4 dig -w` identified Yingchao Deng, Alexander Viro,
-  Christian Brauner, Jan Kara, `linux-fsdevel`, `linux-kernel`, and
-  `qinyungao@kylinsec.com.cn` as original participants or recipients.
-  Kara explicitly supplied the review trailer. [Review
-  reply](https://lore.kernel.org/linux-fsdevel/nqzii2t5rbrj4bfpng63vdo3n
-  pajak5wprv2xrscqlibicsszt@l3ycwknmopxd/)
-- **4.3 Record:** The commit link leads to the patch submission. A
-  separate lore search using the helper names and “misleading” found the
-  same three messages. There is no incident report or affected-user
-  count in that evidence.
-- **4.4 Record:** Brauner’s reply identifies the patch as `1/1`. The
-  revision and author searches found no companion patch. [Maintainer
-  reply](https://lore.kernel.org/linux-fsdevel/20260917-lotsen-summt-
-  hypnose-e6ffbabe7547@brauner/)
-- **4.5 Record:** Stable-archive searches by exact subject and by the
-  two helper names returned “No results found.” No stable-specific
-  rationale was found in those searches.
+- **5.1 Record:** `tb_acpi_add_link()` is the only modified function.
+- **5.2 Record:** `tb_acpi_add_links()` registers it as the descending
+  callback to `acpi_walk_namespace()`. Its caller is `tb_probe()`, after
+  `tb_apple_add_links()` returns false. This is driver-probe context.
+  [Namespace walk](/home/sasha/linux-cve/drivers/thunderbolt/acpi.c:91)
+  · [Probe condition](/home/sasha/linux-
+  cve/drivers/thunderbolt/tb.c:3435)
+- **5.3 Record:** The callback resolves `usb4-host-interface`, looks up
+  the physical device, checks its PCI type, and for a matching PCIe root
+  or downstream port calls `pm_runtime_get_sync()`, `device_link_add()`,
+  and `pm_runtime_put()`. The device pointer must remain valid even on
+  paths that reject it before link creation.
+- **5.4 Record:** The verified probe chain is `nhi_pci_probe()` →
+  `nhi_probe()` → `nhi_select_cm()` → `tb_probe()` →
+  `tb_acpi_add_links()` → namespace callback. On removal,
+  `pci_destroy_dev()` calls `device_del()` and later drops the PCI
+  reference. Device deletion reaches `acpi_unbind_one()`, and final PCI
+  release frees the object. The namespace walk releases its namespace
+  mutex around the callback. No direct unprivileged trigger was
+  verified. [Connection-manager selection](/home/sasha/linux-
+  cve/drivers/thunderbolt/nhi.c:1183) · [PCI
+  teardown](/home/sasha/linux-cve/drivers/pci/remove.c:32) · [Final
+  release](/home/sasha/linux-cve/drivers/pci/probe.c:2487) · [Namespace
+  locking](/home/sasha/linux-cve/drivers/acpi/acpica/nsxfeval.c:594)
+- **5.5 Record:** This is the only old-helper call in
+  `drivers/thunderbolt`. Local ACPI scan and platform code already pair
+  the new helper with `__free(put_device)`, confirming the same
+  ownership contract. [ACPI scan](/home/sasha/linux-
+  cve/drivers/acpi/scan.c:2213) · [ACPI platform](/home/sasha/linux-
+  cve/drivers/acpi/acpi_platform.c:148)
 
-## Phase 5 — Code semantics and reachability
+### Phase 6 — Applicability to the checkout
 
-- **5.1 Record:** The documented symbols are `generic_write_checks()`,
-  `no_seek_end_llseek()`, and `no_seek_end_llseek_size()`. All three are
-  exported. [Seek implementations](/home/sasha/linux-
-  cve/fs/read_write.c:283) · [Write implementation](/home/sasha/linux-
-  cve/fs/read_write.c:1769)
-- **5.2 Record:** Direct write-check callers occur in generic filemap
-  and shmem writes and in Btrfs, Ceph, exFAT, ext2, ext4, F2FS, FUSE,
-  GFS2, netfs, NFS, NTFS, NTFS3, OCFS2, SMB, UDF, and XFS. The unsized
-  seek helper is used by x86 CPUID and MSR, USB core, wlcore, vmur, and
-  sisusbvga. The sized helper is called by SPARC `mdesc_llseek()`,
-  NetWinder `flash_llseek()`, and UHCI `uhci_debug_lseek()`.
-- **5.3 Record:** Both seek helpers dispatch their accepted modes to
-  `generic_file_llseek_size()`. The write helper calls
-  `generic_write_checks_count()`, propagates errors, calls
-  `iov_iter_truncate()`, and returns `iov_iter_count()`. The limit
-  checks can reduce the count to fit a file-size limit. [Write limit
-  checks](/home/sasha/linux-cve/fs/read_write.c:1712)
-- **5.4 Record:** A userspace `write()` on a writable tmpfs file reaches
-  `ksys_write()` → `vfs_write()` → `new_sync_write()` →
-  `shmem_file_write_iter()` → `generic_write_checks()`. The tmpfs caller
-  proceeds only on a positive result. A userspace `lseek()` reaches
-  `ksys_lseek()` → `vfs_llseek()` → the file’s `.llseek` operation, with
-  x86 CPUID providing a direct example. These paths establish the
-  documented behavior. [Write dispatch](/home/sasha/linux-
-  cve/fs/read_write.c:667) · [tmpfs caller](/home/sasha/linux-
-  cve/mm/shmem.c:3469) · [Seek dispatch](/home/sasha/linux-
-  cve/fs/read_write.c:387) · [CPUID callback](/home/sasha/linux-
-  cve/arch/x86/kernel/cpuid.c:121)
-- **5.5 Record:** Both nearby comparisons support the correction.
-  `fixed_size_llseek()` accepts `SEEK_END` and supplies `size` as the
-  end position. `generic_copy_file_checks()` writes the allowed copy
-  length through an output parameter and returns zero on success.
-  [Fixed-size seek helper](/home/sasha/linux-cve/fs/read_write.c:264) ·
-  [Copy helper](/home/sasha/linux-cve/fs/read_write.c:1482)
+- **6.1 Record:** `git describe HEAD` returned **`v7.3.6`**, at
+  `1a0388846138`. The unreferenced lookup is present at line 40. [Local
+  call site](/home/sasha/linux-cve/drivers/thunderbolt/acpi.c:40)
+- **6.2 Record:** The local file and the candidate’s parent have the
+  identical Git blob `53546bc477a5b`. `git apply --check` passed.
+  Applying the patch to a temporary copy produced a byte-for-byte match
+  with the upstream result. A normal Kbuild build then produced the
+  combined `thunderbolt.o` with `CONFIG_USB4=m`, `CONFIG_ACPI=y`, and
+  `CONFIG_PCI=y`.
+- **6.3 Record:** File history, helper searches, and the exact preimage
+  match establish that this checkout still lacks lifetime protection at
+  this call site.
 
-## Phase 6 — Applicability to this checkout
+### Phase 7 — Subsystem context
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile agrees. All three misleading descriptions
-  are present at local lines 277, 296, and 1766. [Local
-  source](/home/sasha/linux-cve/fs/read_write.c:277)
-- **6.2 Record:** `git apply --check --index --verbose` passed. The
-  third hunk applied at a two-line offset caused by the separate copy-
-  check change. No edit or prerequisite is needed.
-- **6.3 Record:** Direct source inspection and path-limited history
-  found no equivalent correction in this checkout. The candidate is not
-  an ancestor of `HEAD`.
+- **7.1 Record:** **IMPORTANT, driver-specific.** The affected code is
+  Thunderbolt/USB4 software connection-manager probe on systems using
+  ACPI-described host links. [Driver configuration](/home/sasha/linux-
+  cve/drivers/thunderbolt/Kconfig:2)
+- **7.2 Record:** The latest 20 local Thunderbolt history entries
+  include unplug, tunnel teardown, and reference-management fixes. The
+  latest change to this particular file was `8c3ff7c5ae15c`, which moved
+  the PCI device out of `tb_nhi`.
 
-## Phase 7 — Subsystem context
+### Phase 8 — Impact and risk
 
-- **7.1 Record:** **CORE** — the file belongs to VFS and filesystem
-  infrastructure. The comments document exported helpers with filesystem
-  and driver callers. [VFS ownership](/home/sasha/linux-
-  cve/MAINTAINERS:10061)
-- **7.2 Record:** The local `fs/` history is active. Its latest 20
-  entries include November 23 changes to splice, name lookup, xattrs,
-  and several filesystems. The blame and origin checks establish the age
-  of these particular comments independently.
+- **8.1 Record:** Exposure requires a kernel built with USB4 and ACPI
+  support, a probe taking the ACPI link path, and a matching firmware
+  reference. The workspace’s saved `.config` disables USB4. The
+  successful build used a separate configuration enabling it.
+- **8.2 Record:** The lifetime failure requires removal to release the
+  looked-up physical device during the callback’s unreferenced use
+  interval. Probe and teardown paths are verified in source. The
+  frequency on hardware and unprivileged reachability are unverified.
+- **8.3 Record:** **HIGH** potential severity. Dereferencing a released
+  kernel device is a use-after-free. A crash is a possible consequence.
+  The evidence establishes the ownership defect, without an observed
+  crash or demonstrated exploit.
+- **8.4 Record:** The benefit is preventing that memory-safety failure
+  on affected systems. The cost is one temporary reference on a probe
+  path. The identical preimage, existing helper, balanced cleanup, and
+  successful build make the risk-benefit balance favorable.
 
-## Phase 8 — Impact and risk
+### Phase 9 — Stable decision
 
-- **8.1 Record:** The direct beneficiaries are developers maintaining
-  filesystem writes and driver seek operations against v7.3.6.
-- **8.2 Record:** The documentation issue arises when someone consults
-  the comments to interpret a write result or choose a seek helper.
-  Ordinary userspace operations reach the functions. Reading an
-  inaccurate comment has no syscall trigger, timing condition, or
-  privilege requirement.
-- **8.3 Record:** **LOW** severity. The verified failure is incorrect
-  developer guidance. The patch, thread, and inspected callers establish
-  no crash, corruption, security issue, or failed I/O attributable to
-  these comments.
-- **8.4 Record:** The benefit is modest and concrete: the comments now
-  explain how to interpret a positive write result and which seek modes
-  the helpers support. Regression risk is negligible given the clean
-  application, successful documentation rendering, and identical
-  comment-stripped source.
+- **9.1 Record:** Evidence for backporting includes the verified
+  lifetime gap, an existing local prerequisite, a maintainer
+  acknowledgment, clean application, and successful build and callback
+  tests. The limits are the narrow trigger and lack of hardware
+  reproduction or incidence data.
+- **9.2 Record:** The six requested checks give the following results.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-## Phase 9 — Stable decision
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Under-lock acquisition, balanced
+release, patched driver build, and ten mocked callback cases. |
+| Fixes a real bug affecting users | PASS | A reachable probe uses a
+device whose final reference can be dropped by teardown. |
+| Important issue | PASS | Potential kernel use-after-free, rated HIGH.
+|
+| Small and contained | PASS | One function, three insertions, two
+deletions. |
+| No new feature or API | PASS | Uses an existing exported helper with
+the same device-selection semantics. |
+| Applies to this tree | PASS | Exact preimage match, clean application,
+and successful v7.3.6 driver build. |
 
-- **9.1 Record:** Evidence for inclusion is the demonstrable contract
-  mismatch, independent VFS review, and clean standalone application.
-  The limitation is the absence of a demonstrated runtime failure.
-  Whether anyone wrote incorrect code because of the comments is
-  unverified and carries no weight here.
-- **9.2 Record:** The six requested criteria evaluate as follows.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  reference-lifetime fix.
+- **9.4 Record:** The technical evidence supports taking this commit
+  unchanged for the local tree.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Checked all three descriptions
-  against their bodies and callers, rendered the seek documentation, and
-  compared comment-stripped source. |
-  | Fixes a real bug affecting users | PASS for documentation users |
-  The write comment gives the wrong success convention to helper
-  callers. The seek summaries omit the defining restriction. |
-  | Fixes an important operational issue | FAIL | Documentation severity
-  is low. No runtime failure was established. |
-  | Small and contained | PASS | One file, three comments, `+4/−4`. |
-  | No new feature or API | PASS | The complete patch changes only
-  comment text. |
-  | Applies to the local tree | PASS | Checked against the v7.3.6 index
-  and applied to a temporary copy. |
-
-- **9.3 Record:** The documentation-fix exception in the supplied review
-  criteria applies. The local stable rules exclude trivial edits without
-  user benefit. Correcting the meaning of a helper’s return value
-  provides a specific benefit beyond spelling or style. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:9)
-- **9.4 Record:** The documentation exception, verified accuracy, and
-  clean application support inclusion in this checkout.
-
-## Verification
+### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked the repository root, `HEAD`, Makefile, and `git describe`.
-The matching project directory had no memory subdirectory or index.
-Path-limited subject searches located the candidate on `origin/master`,
-and `git show` confirmed the message and all four trailers. |
-| 2 | Read the complete patch, numstat, three local helper bodies, and
-adjacent limit and copy checks. `git show --check` passed. The candidate
-has three comment edits and no executable changes. |
-| 3 | Ran line-limited blame, path-limited history and author searches,
-inspected the originating and intervening diffs, and checked ancestry
-against `HEAD` and adjacent release tags. These distinguish the v4.1
-return-contract change from the later movement of the comment and date
-the seek descriptions to v4.5. |
-| 4 | Ran `b4 dig` in default, revision, recipient, and mbox modes and
-read all three messages. Direct web opens failed and direct HTTP GETs
-returned 403. The `b4` retrieval and public-inbox mail searches
-succeeded. Separate subject, author, helper-name, and stable-list
-queries produced the results recorded above. |
-| 5 | Semcode was unavailable. Used `rg`, `git grep -p`, file-operation
-tables, and source reads to identify callers, callees, syscall dispatch,
-and sibling helper behavior. |
-| 6 | Compared the candidate parent’s file with `HEAD`, checked
-ancestry, searched local history for an equivalent fix, and dry-ran the
-patch against the index. Applied it to a temporary copy and verified the
-tracked file remained clean. |
-| 7 | Read the VFS `MAINTAINERS` entry and the latest 20 path-limited
-`fs/` history entries. |
-| 8 | Ran `kernel-doc -Werror` on both patched seek comments. Compared
-GCC comment-stripped output for the local file before and after
-application: all 34,785 bytes matched. No runtime test was performed. |
-| 9 | Read the checked-out stable rules and weighed the supplied
-documentation exception against the verified scope and impact.
-Downstream misuse and the number of affected developers remain
-unverified. |
+| 1 | Located the commit by subject in path-limited history. `git show`
+verified its hash, author, message, and complete trailers. |
+| 2 | Inspected `git show --numstat --patch`, every callback exit, both
+ACPI lookup implementations, `dev_is_pci()`, and the device get/put
+implementations. Confirmed the line counts, shared lookup, under-lock
+get, and NULL-safe put. |
+| 3 | Ran line-limited `git blame`, inspected the original and
+intervening diffs, and checked release boundaries with `git merge-base
+--is-ancestor`. Path-limited file and author histories and `MAINTAINERS`
+established provenance. Ancestry checks confirmed the helper in local
+`HEAD` and the no-ACPI header patch outside it. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved messages,
+both cover letters, and the mirrored patch discussion. Some direct lore
+requests returned HTTP 403 or 503. The mirror served the bug and stable
+searches. Archive findings are limited to the material retrieved. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
+traced probe, namespace callback, PCI teardown, ACPI unbind, and final
+release. A nearby-code search found the two referenced-helper examples.
+|
+| 6 | Checked `HEAD`, Makefile version fields, both Git blobs, `git
+apply --check`, and the patched file against upstream. An initial object
+build inherited USB4-disabled headers. The independent Kconfig-enabled
+build compiled and linked `drivers/thunderbolt/thunderbolt.o` without
+diagnostics. `nm` confirmed the callback and both reference-operation
+symbols. The tracked driver source was untouched. |
+| 7 | Inspected the driver Kconfig, Makefile, maintainer entry, and the
+latest 20 path-limited subsystem commits. |
+| 8 | Ran the exact patched callback against mocked kernel operations
+for missing ACPI data, property failure, host mismatch, missing device,
+non-PCI, conventional PCI, other PCIe type, root port, downstream port,
+and link failure. After correcting a test-counter naming collision, all
+ten passed with balanced references and expected link results. Hardware
+timing, actual crashes, affected-user count, and unprivileged triggering
+remain unverified. |
+| 9 | Read the local stable rules, verified upstream ancestry, and
+assessed the six criteria against the code, archive, build, and test
+results above. |
 
 **YES**
 
- fs/read_write.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/thunderbolt/acpi.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/fs/read_write.c b/fs/read_write.c
-index 97a11b67f6252..de8b8fafd61a5 100644
---- a/fs/read_write.c
-+++ b/fs/read_write.c
-@@ -274,7 +274,7 @@ loff_t fixed_size_llseek(struct file *file, loff_t offset, int whence, loff_t si
- EXPORT_SYMBOL(fixed_size_llseek);
+diff --git a/drivers/thunderbolt/acpi.c b/drivers/thunderbolt/acpi.c
+index 53546bc477a5b..be91bc6049008 100644
+--- a/drivers/thunderbolt/acpi.c
++++ b/drivers/thunderbolt/acpi.c
+@@ -17,8 +17,8 @@ static acpi_status tb_acpi_add_link(acpi_handle handle, u32 level, void *data,
+ 	struct acpi_device *adev = acpi_fetch_acpi_dev(handle);
+ 	struct fwnode_handle *fwnode;
+ 	struct tb_nhi *nhi = data;
++	struct device *dev = NULL;
+ 	struct pci_dev *pdev;
+-	struct device *dev;
  
- /**
-- * no_seek_end_llseek - llseek implementation for fixed-sized devices
-+ * no_seek_end_llseek - llseek implementation for files without SEEK_END
-  * @file:	file structure to seek on
-  * @offset:	file offset to seek to
-  * @whence:	type of seek
-@@ -293,7 +293,7 @@ loff_t no_seek_end_llseek(struct file *file, loff_t offset, int whence)
- EXPORT_SYMBOL(no_seek_end_llseek);
+ 	if (!adev)
+ 		return AE_OK;
+@@ -37,7 +37,7 @@ static acpi_status tb_acpi_add_link(acpi_handle handle, u32 level, void *data,
+ 	 * USB3 ports might not even have a physical device yet if xHCI driver
+ 	 * isn't bound yet.
+ 	 */
+-	dev = acpi_get_first_physical_node(adev);
++	dev = acpi_bus_get_primary_device(adev);
+ 	if (!dev || !dev_is_pci(dev))
+ 		goto out_put;
  
- /**
-- * no_seek_end_llseek_size - llseek implementation for fixed-sized devices
-+ * no_seek_end_llseek_size - llseek implementation for files without SEEK_END
-  * @file:	file structure to seek on
-  * @offset:	file offset to seek to
-  * @whence:	type of seek
-@@ -1765,8 +1765,8 @@ EXPORT_SYMBOL(generic_write_checks_count);
-  * Performs necessary checks before doing a write
-  *
-  * Can adjust writing position or amount of bytes to write.
-- * Returns appropriate error code that caller should return or
-- * zero in case that write should be allowed.
-+ * Returns the number of bytes that may be written on success (which
-+ * may be less than requested if truncated), or a negative error code.
-  */
- ssize_t generic_write_checks(struct kiocb *iocb, struct iov_iter *from)
- {
+@@ -74,6 +74,7 @@ static acpi_status tb_acpi_add_link(acpi_handle handle, u32 level, void *data,
+ 	}
+ 
+ out_put:
++	put_device(dev);
+ 	fwnode_handle_put(fwnode);
+ 	return AE_OK;
+ }
 -- 
 2.53.0
 
