@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875245;
-	b=sLSvi7uYmBDkjasWCX1u7dpCs8xu7TP4gZpQfV4QZPNRe0chxNoTvBZEJfMrImZliwB3
-	 ZVckSLOOm7VOMPAqvHUC9+oMOoy6HwyFRA50DQ6bfIiRryZRiwKYWCuD3OZ6Pgf0Rkh1v
-	 KZYhI75Ve7B+8sDJjAj+gBkuRXu3unYvWH6nrvjlMB67eb1LkcI2ap+wvoSmOPfDGqgLf
-	 hdJWWk71bxTPSov4XjSGI0De+k6iiuAPhurPy/GqRKmUN6bRx7T107XBziQ7D7jutJPWK
-	 l1gJM8rAP3r8/ASzwSRqvOQNarHw7yvELhWKCwze3sH5RZK6SmMTw8xbfrDrws6TfIg==
+	t=1797875251;
+	b=n69nyHBEjvbcOpCYkLbkvR2ggOcvwACpoyzMt2DU4jPTn2VaEfoBDweD6VPfm0v/X6h3
+	 k5LRSeUSKg+DWT+v1+mAlxsWpFxYe8S8F4dz5PfyIiejuv++50mhXGliy2ygRA2gr9g7W
+	 zouTRzC94MaIKii7wdJb1B7+m31wwAuiDVDm5QUr4I/nHy+KalqvtawLjxtecrB7ga4Zm
+	 N12VkED885+2XPVapnWuRcudEcHSlZU0z83wyhiDuN/Onky2mHGkuZp+C4TnYN8psOMkX
+	 Jg9Qcsjr6zcy6MvLCquRO2qgyIqnhdtFO0UINuG4WItfNt5KQFBupRERhw19DuUH/PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875251;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=qVdEUQo9C+CzLbsNVG8SSiSeHdD/J80B4HxGppnZUBQ=;
-	b=JtxmVXPXMk/OXnu4dhR6PY7PFl6W5t5JcIfNqWeFTUzpmzpMZ97paR+8JSN70m0VeXa2
-	 FC7HEg02Z3JI4P8Vogk9ZAgN6JLm1eoXoC/zWmCeODQWltzHQiBEqlHG1x3CRofC+UtNF
-	 895+qYlvGo9BpP1hKyZvKSgb38mwbed6L1inXTcNuQtYFqBZSysfiHd1ucA/s22pekaOT
-	 rmTQO+X2dLvoP537c/J6NEvx3ghxkOMwIA8ITPFNnzfXmcrUJBCgEO4hC4NuhT06Z/8uq
-	 pOthrgnEyyWWPI/lYKzXjho71aNaV5lSkW3Qu5HL5XIK5Q+2nw2ZsuXC4YvaBfa+s8A==
+	bh=hGBOo3720OUwIUfRe2aVh0ut51I0xp3y0c1TskokgRc=;
+	b=F3pBi7O5EAxB0o67MnaEk8kuhnFCv0dJnLC95h8COVDvkqJQjNfTfVT3KJIdGFcT7KpA
+	 KkvL71T06i4v4bWJ+F56NhJ4IlVr+C9DDzoqhUOqg4NGvNmKpI9hmymLvHWd6jXE0LGCw
+	 aToUpPfjT/bnonbaQCALQacPj+GPnu0YUy7iCZgIbAa1r1BnGyEM55k+srtYSY9DTyNIR
+	 KGSZwLzjLlTDDf4OHRsNssL8/ujTjTQd5Fdy3v3hHg/kyv2Ww3vrA897yWk95uO/onvfv
+	 FrG16/EG+/fnWsOFfjXZLbHZndawyWl3hfnm01xX+YStgw0JxX9/JFgy80V/t0NuXNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IB0KCwWL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuBJB0cs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F066193A54;
-	Mon, 21 Dec 2026 17:47:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCBBA6074DA7;
+	Mon, 21 Dec 2026 17:47:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IB0KCwWL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8B401F000D9;
-	Mon, 21 Dec 2026 17:47:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FuBJB0cs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FD2C1F000D9;
+	Mon, 21 Dec 2026 17:47:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875245;
-	bh=qVdEUQo9C+CzLbsNVG8SSiSeHdD/J80B4HxGppnZUBQ=;
+	s=k20260515; t=1797875251;
+	bh=hGBOo3720OUwIUfRe2aVh0ut51I0xp3y0c1TskokgRc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IB0KCwWLimtM/eOoP9N/rIZvItWjAvL0mmDUlWo1xSaJnh+hhhikPcyi7k3l+DeT4
-	 2cTzQqaWCNGqDCTIeEngK/GdCJ/ml4WcrxRTGBTNbcDI2Nit9I0SvX1aFpr0lUVNLw
-	 vPn7wUTBL5ACDzadWrvxXZBT+oJaI5X4S3IuVY4TAsB/jgJr757nAv7cgB2leqOXR4
-	 S/fWhwWcu71s1oy4t4N6zyUoViTe3qTG6wCyC8s+CGoeP9VFivXnhmm6zZtvc5lQfw
-	 ha8MDuy2nUrpUbiQaGdUk6eNuHjfam8uqv4ikR7z3CazA5kikUo2DBvMvqWG9hTRxd
-	 b0pFv9zOUFdNA==
+	b=FuBJB0csU0Uujf/lfz1m55qNKzgq7c9GT96iOo94Qb5002cyuCI+y877cB1L723XO
+	 n/3+1auU37LsiaJVWITdo5GtfGx3j6jKIut+BKn2lXKMBSc5ofJFNP2q5HakpBo+0x
+	 QAfHRMRecIjOQDZA5rNgEwZZrTGrfprjszQ+NMqq6zKCL5NKfRKGP9ICICpJYYZc7D
+	 r7wBg0XaoM/reVDBlFLTR0j3hRpxOwA9QvbAjN9/byfdJdi+NfBmlANiRKWAQcmwm8
+	 m/8Vv9Ko3bjsXqJWqbUbLmpspAP6Dh2Nh/aGlpheU6esxa/mESkdOTv+ag7S6KNfeD
+	 /F3D7q45sfwMg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xilin Wu <sophon@radxa.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+Cc: Alex Williamson <alex.williamson@nvidia.com>,
+	David Matlack <dmatlack@google.com>,
+	Alex Williamson <alex@shazbot.org>,
 	Sasha Levin <sashal@kernel.org>,
-	robdclark@gmail.com,
-	quic_abhinavk@quicinc.com,
-	dmitry.baryshkov@linaro.org,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/msm/dp: Serialize HPD state updates
-Date: Mon, 21 Dec 2026 12:07:12 -0500
-Message-ID: <20261221171316.1184659-1117-sashal@kernel.org>
+	shuah@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.18] vfio: selftests: Extend timeout for runner executions
+Date: Mon, 21 Dec 2026 12:07:15 -0500
+Message-ID: <20261221171316.1184659-1120-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,275 +71,358 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Xilin Wu <sophon@radxa.com>
+From: Alex Williamson <alex.williamson@nvidia.com>
 
-[ Upstream commit 62c6146e5fde2e47f051dd2aa29b99bc469349bf ]
+[ Upstream commit e281aa76bc22865052dc7b7250403ff1258856a0 ]
 
-The plug and detect paths hold plugged_lock while accessing the sink
-state, but IRQ-HPD processing updates the same state without that lock.
-Unplug also changes the video-test flag and AUX transfer gate before
-acquiring the lock.
+When executed via the runner, ie. run_kselftest.sh, tests are subject
+to a default 45s timeout.  None of the igb, ioatdma, or nv_falcon
+drivers can run the vfio_pci_driver_test within this window.
 
-Cover those updates with plugged_lock so that users of the connection
-lock cannot observe partially updated HPD state. This also lets stream
-failure cleanup decide whether to preserve AUX while excluding HPD
-processing.
+The igb driver is the worst due to the device getting wedged from bad
+DMAs in mix_and_match and requiring the full transaction pending
+delay prior to FLR.
+
+This is even further exacerbated when the system implements
+firmware-first error handling and the transaction pending scheduled
+delays are preempted beyond expectations by SMIs.
+
+Worst case observed runtime for the whole vfio_pci_driver_test on
+such a setup is 450s.  Round up to 600s.
 
 Assisted-by: LLM
-Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/757251/
-Link: https://lore.kernel.org/r/20260930-msm-dp-hdr10-v1-4-dbbf8b2b42bc@radxa.com
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reviewed-by: David Matlack <dmatlack@google.com>
+Signed-off-by: Alex Williamson <alex.williamson@nvidia.com>
+Link: https://lore.kernel.org/r/20260911170429.1642480-5-alex.williamson@nvidia.com
+Signed-off-by: Alex Williamson <alex@shazbot.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# drm/msm/dp: Serialize HPD state updates (upstream 62c6146e5fde2),
-checked against v7.3.6
+Backport `e281aa76bc228` to the checked-out **v7.3.6** tree. Its runner
+gives the entire `vfio_pci_driver_test` executable 45 seconds, while the
+VFIO maintainer observed a valid run taking about 450 seconds. I
+verified that the patch applies cleanly and that the local runner reads
+the proposed 600-second limit. The benefit is reliable VFIO test
+results. The trade-off is a longer wait for a genuinely hung VFIO test.
+[Runner implementation](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/runner.sh:84) · [Maintainer’s meas
+urements](https://lore.kernel.org/r/20260911170429.1642480-1-
+alex.williamson@nvidia.com)
 
-**Verdict: YES.** It is a 5-line locking fix, reviewed by the
-maintainer, that closes a real race in this tree's HPD code. It applies
-cleanly and needs nothing else. Nobody has reported hitting the race, so
-the benefit is moderate.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `vfio: selftests:` is the subsystem prefix. “Extend”
+raises the deadline for executions through the kselftest runner. |
+| 1.2 Tags | `Assisted-by: LLM`, `Reviewed-by: David Matlack
+<dmatlack@google.com>`, `Signed-off-by: Alex Williamson
+<alex.williamson@nvidia.com>`, `Link:` to the v2 submission, and
+`Signed-off-by: Alex Williamson <alex@shazbot.org>`. The commit has no
+`Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or `Cc:` trailer.
+[Linked submission](https://lore.kernel.org/r/20260911170429.1642480-5-
+alex.williamson@nvidia.com) |
+| 1.3 Body | Williamson reports that igb, ioatdma, and nv_falcon all
+exceeded 45 seconds. On physical igb hardware, invalid DMA during
+`mix_and_match` wedged the device. Pending transactions delayed
+function-level reset, and firmware-first error handling added SMI
+delays. He observed about 450 seconds for the whole executable with both
+NIC ports under test in parallel. The message names no affected kernel
+release. [Series cover letter](https://lore.kernel.org/r/20260911170429.
+1642480-1-alex.williamson@nvidia.com) |
+| 1.4 Hidden fix | “Extend” fixes a false failure. When the outer
+deadline expires, the runner terminates the executable and records a
+failed TAP result before the executable can finish its own assertions.
+[Timeout handling](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/runner.sh:134) |
 
-- **1.1** Subsystem is `drm/msm/dp`. The verb is "Serialize", which
-  means adding locking. The claimed intent is to make the IRQ-HPD and
-  unplug state updates take `plugged_lock`.
-- **1.2** Tags:
-  - Signed-off-by: Xilin Wu, and Dmitry Baryshkov as committer.
-  - Reviewed-by: Dmitry Baryshkov, the msm DP maintainer.
-  - `Assisted-by: LLM`.
-  - Patchwork and Link tags point to the msm-dp-hdr10 v1 series, patch
-    4/13.
-  - No Reported-by, Tested-by, Fixes or Cc: stable.
-- **1.3** The plug and detect paths hold `plugged_lock` while touching
-  sink state. IRQ-HPD processing changes the same state without it.
-  Unplug flips `video_test` and the AUX transfer gate before taking the
-  lock. The message says partially updated HPD state can be observed.
-  The last sentence ("lets stream failure cleanup decide…") refers to
-  patch 5, which was not applied.
-- **1.4** This is a race fix. The commit text names no concrete symptom.
+### Phase 2 — Diff
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `tools/testing/selftests/vfio/.gitignore` gains one
+line. The new `tools/testing/selftests/vfio/settings` gains five lines,
+four of them comments. Total `+6/−0`, with no function changes. |
+| 2.2 Hunk behavior | The first hunk adds `!settings` to the directory’s
+ignore exceptions. The second sets `timeout=600`. The runner reads that
+value for **each executable** in the VFIO collection. The existing
+install rule already copies `settings`. [Runner](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/runner.sh:84) · [Install
+rule](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:170) |
+| 2.3 Mechanism | The outer timer measures cumulative wall time across
+subtests. The local executable even gives one subtest, `memcpy_storm`, a
+60-second allowance of its own. The 45-second outer timer can cut that
+allowance short. [VFIO subtest](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:223) |
+| 2.4 Quality and risk | The patch uses the runner’s existing
+configuration mechanism. A local probe confirmed that it selects 600
+seconds for VFIO and still honors an explicit override. The collection-
+wide scope means another hung VFIO executable can also take longer to
+report failure. |
 
-- **2.1** One file, `dp_display.c`, +4/-1. Two functions change:
-  `msm_dp_hpd_unplug_handle()` and `msm_dp_irq_hpd_handle()`. It is a
-  single-file surgical fix.
-- **2.2** Hunk by hunk:
-  - **Unplug:** the existing `guard(mutex)` moves from after the
-    `video_test`/`msm_dp_aux_enable_xfers(false)` lines to the top of
-    the function.
-  - **IRQ-HPD:** adds `guard(mutex)(&dp->plugged_lock)` for the whole
-    handler. That handler calls `msm_dp_link_process_request()`, then
-    either `msm_dp_display_process_hpd_high()` or
-    `msm_dp_display_handle_irq_hpd()`.
-- **2.3** The category is a synchronization (race) fix.
-  - `msm_dp_bridge_hpd_notify()` is reached from two contexts:
-    - the IRQ thread (`msm_dp_display_irq_thread` →
-      `drm_bridge_hpd_notify`), which holds no outer lock;
-    - the probe path (`drm_bridge_connector_detect()` calls `hpd_notify`
-      after `->detect` returns).
-  - So the two contexts can run concurrently. For example, the IRQ
-    thread's `irq_hpd_handle` → `process_hpd_high` can run at the same
-    time as probe-context `plug_handle` → `process_hpd_high`.
-  - Both paths call `drm_edid_connector_update()`. That calls
-    `drm_property_replace_global_blob()`, which reads `*replace`, puts
-    the old blob and stores the new one with no locking
-    (`drm_property.c:704-722`). Two concurrent updaters can put the same
-    old EDID blob twice, which is a use-after-free.
-  - They also rewrite `display_info` and the `panel`/`link` fields
-    concurrently.
-  - Unplug disabling AUX transfers outside the lock can also break a
-    `detect()` that holds the lock in the middle of its AUX transfers.
-- **2.4** The fix is obviously correct. It reuses the lock that
-  `plug_handle` already holds around the same `process_hpd_high()` work.
-  - Lock ordering: `detect` takes connection_mutex then `plugged_lock`.
-    The IRQ thread takes `plugged_lock` only after
-    `drm_bridge_connector_handle_hpd` has released mode_config.mutex.
-  - The code under the lock (`dp_ctrl.c` link maintenance, `dp_link.c`
-    `psm_mutex`) takes no modeset locks.
-  - AUX completions are handled in the hard IRQ handler
-    (`msm_dp_ctrl_isr`, `dp_display.c:987`), so holding the mutex in the
-    IRQ thread cannot block them.
-  - The only remaining risk is somewhat longer lock hold times.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 Blame and introduction | `852c8cbf34d3b` introduced the generic
+45-second timeout. `fded8da4bc38d` added the VFIO executable and
+`mix_and_match`, first present in a final release in v6.18. The
+`.gitignore` lines trace to `292e9ee22b0ad` and `03e073bc4dbc3`. This
+dates the relevant code. The first release on which someone measured a
+timeout is unverified. |
+| 3.2 `Fixes:` target | No target was supplied. Independent ancestry
+checks confirmed that the generic deadline, the test, and all three
+reported driver implementations are present in local `HEAD`. |
+| 3.3 File history and series | The candidate is patch 4/4. The
+preceding commit, `24acae9894b96`, raises the **inner** `mix_and_match`
+deadline from 30 to 90 seconds. Local v7.3.6 still uses the 30-second
+harness default for that subtest. [Local subtest](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:193) · [Harness
+default](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest_harness.h:82) |
+| 3.4 Author | Alex Williamson is the listed VFIO maintainer. His
+related commits include the inner-timeout change and `aabaf84560e07`,
+which added selftest interrupt helpers. David Matlack, who reviewed this
+patch, is the listed VFIO selftests maintainer. [VFIO
+maintainership](/home/sasha/linux-cve/MAINTAINERS:28654) · [Selftest
+maintainership](/home/sasha/linux-cve/MAINTAINERS:28739) |
+| 3.5 Prerequisites | The outer-timeout fix works independently with
+this tree’s runner. The 90-second companion addresses a separate failure
+on slow firmware-first igb systems. Such a system can still fail the
+inner subtest after this candidate is applied. [Companion patch](https:/
+/lore.kernel.org/r/20260911170429.1642480-4-alex.williamson@nvidia.com)
+|
 
-- **3.1** Blame: the unlocked code comes from `5043357e75ba7`
-  ("drm/msm/dp: rework HPD handling") and `3ea2d1c3d1547` ("turn
-  link_ready into plugged"), both from May 2026. Both are in v7.2 and
-  therefore in v7.3.
-- **3.2** No Fixes tag. The effective origin is the v7.2 HPD rework
-  above.
-- **3.3** `dp_display.c` in v7.3.6 is identical to the upstream parent
-  of `62c6146e5fde2` (`git diff` gives 0 changed lines). There is no
-  follow-up fix or revert in mainline.
-- **3.4** The author contributes to the subsystem but is not the
-  maintainer. The maintainer reviewed and applied the patch.
-- **3.5** No dependencies. Upstream applied only patches 4 and 11 out of
-  13, and this one stands alone.
+### Phase 4 — Mailing-list review
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the commit by patch
+ID. It found v1 and v2, with identical diffs for patch 4/4. V2 is the
+latest revision found and matches the commit. Matlack supplied
+`Reviewed-by` on v1. I found no objection or stable nomination for this
+timeout change in the retrieved threads. [V1
+review](https://lore.kernel.org/r/aqHU_nqICBENMI7B@google.com) · [V2 pat
+ch](https://lore.kernel.org/r/20260911170429.1642480-5-
+alex.williamson@nvidia.com) |
+| 4.2 Recipients | `b4 dig -w` listed Williamson, Matlack, Jason
+Gunthorpe, Kevin Tian, Yi Liu, `kvm`, and `linux-kernel`. Matlack’s
+reply establishes his review independently of the recipient list.
+[Review reply](https://lore.kernel.org/r/aqHU_nqICBENMI7B@google.com) |
+| 4.3 Bug report | The linked submission and cover letter contain the
+author’s firsthand measurements. They establish failures with three
+drivers. An independent reporter, additional affected-user count, and
+hardware retest on this exact checkout are unverified. [Author’s report]
+(https://lore.kernel.org/r/20260911170429.1642480-1-
+alex.williamson@nvidia.com) |
+| 4.4 Series context | Patches 1 and 2 address second-open device state
+and its validation. Patch 3 changes the subtest timer. Patch 4 changes
+the executable timer. Only patch 4 supplies the collection setting, and
+it applied and worked in isolation. [Series contents](https://lore.kerne
+l.org/r/20260911170429.1642480-1-alex.williamson@nvidia.com) |
+| 4.5 Stable discussion | The stable archive returned no exact-subject
+match. Broader results contained incidental references to
+`vfio_pci_driver_test`. I found no stable-specific nomination or
+objection for this change in those results. |
 
-- **4.1** `b4 dig` finds it as v1 [PATCH 04/13] of "drm/msm/dp: Add
-  static HDR support for DP and eDP", and v1 is the only revision.
-  - Dmitry gave a plain Reviewed-by with no concerns.
-  - The b4-ty reply shows only patch 04 applied (`gitlab lumag/msm`
-    commit `62c6146e5fde`).
-  - Patch 11 was applied separately and has a Fixes tag; patch 4 does
-    not.
-- **4.2** The subsystem maintainer reviewed it.
-- **4.3** No bug report exists. The race was found by code analysis.
-- **4.4** The rest of the series (HDR feature work) is not needed, and
-  the cover letter says patches 3-5 are only meant to work together.
-  This patch's diff touches nothing those patches add.
-- **4.5** The Sashiko AI review in the thread targets patch 3's PHY-
-  ownership flags, not this patch. Nothing in the thread argues against
-  this one.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 Functions changed | None. The behavior comes from existing shell
+functions that consume the new settings file. |
+| 5.2 Callers | `run_kselftest.sh` enters the selected collection and
+calls `run_many()`, which dispatches each executable to `run_one()` on
+the normal path. The selftest Makefile runner also calls `run_many()`.
+[Installed entry point](/home/sasha/linux-
+cve/tools/testing/selftests/run_kselftest.sh:154) · [Makefile entry
+point](/home/sasha/linux-cve/tools/testing/selftests/lib.mk:103) |
+| 5.3 Callees | `run_one()` initializes the default, reads `settings`,
+applies any command-line override, then invokes `tap_timeout()`. When
+`/usr/bin/timeout` is available, exit status 124 produces a TAP
+`TIMEOUT` failure. [Timer invocation](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/runner.sh:39) · [Result
+handling](/home/sasha/linux-
+cve/tools/testing/selftests/kselftest/runner.sh:145) |
+| 5.4 Reachability | A user running the VFIO collection reaches this
+code through the normal installed runner. `vfio_pci_driver_test` selects
+the supplied PCI device, checks for a supported test driver, and enters
+`test_harness_run()`. The outer deadline covers that entire process.
+[Test entry point](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/vfio_pci_driver_test.c:267) |
+| 5.5 Similar settings | The local TPM2 and netdevsim selftest
+collections already use the same `timeout=600` setting.
+[TPM2](/home/sasha/linux-cve/tools/testing/selftests/tpm2/settings:1) ·
+[netdevsim](/home/sasha/linux-
+cve/tools/testing/selftests/drivers/net/netdevsim/settings:1) |
 
-- **5.1** Functions changed: `msm_dp_hpd_unplug_handle` and
-  `msm_dp_irq_hpd_handle`.
-- **5.2** Callers:
-  - `irq_hpd_handle`: only `msm_dp_bridge_hpd_notify`.
-  - `unplug_handle`: `hpd_notify` and
-    `msm_dp_display_atomic_post_disable` (eDP).
-  - Neither caller holds `plugged_lock`; its only other users are at
-    lines 412, 461 and 905. So there is no self-deadlock.
-- **5.3** Callees: AUX DPCD and EDID reads, `drm_edid_connector_update`,
-  and `msm_dp_ctrl_handle_sink_request` (link maintenance and PHY
-  tests).
-- **5.4** The race needs a hardware HPD or IRQ_HPD event at the same
-  time as userspace connector probing. That combination is normal on
-  dock or hub plug, because the hotplug uevent makes the compositor run
-  detect, which runs `plug_handle`.
-- **5.5** After this patch, all three msm callers of
-  `drm_edid_connector_update` run under `plugged_lock`.
+### Phase 6 — Local applicability
 
-## Phase 6: Local tree
+| Step | Record: |
+|---|---|
+| 6.1 Buggy configuration | `git describe HEAD` returned `v7.3.6`,
+commit `1a0388846138e`. The VFIO test is registered, its ioat,
+nv_falcon, and igb implementations exist, and the checkout has no
+`vfio/settings`. The effective default is 45 seconds. [Test
+registration](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/Makefile:14) |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted both
+hunks. The two target paths match the candidate’s parent exactly. No
+adaptation is needed. |
+| 6.3 Equivalent fixes | Path-limited history and direct inspection
+found no equivalent VFIO timeout setting. The local runner selected 45
+seconds in the baseline probe, confirming the effective behavior. |
 
-- **6.1** The buggy code is present in v7.3.6 and was introduced in
-  v7.2.
-- **6.2** `git apply --check` succeeds (exit 0), so the patch applies
-  cleanly.
-- **6.3** No equivalent fix is already in the tree.
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for runtime impact. The affected
+component is userspace validation for VFIO PCI devices. Both changed
+paths are under `tools/testing/selftests/vfio/`. |
+| 7.2 Activity | The latest 20 local commits affecting the VFIO
+selftests include device support, reset handling, SR-IOV validation, and
+build fixes. The target `.gitignore` has only two commits in local
+history. |
 
-- The msm DP driver is important on Snapdragon laptops and phones,
-  including x1e80100.
-- The subsystem is very actively developed.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 Population | Affected users are developers and test systems
+running the VFIO kselftests with a supported device. |
+| 8.2 Trigger | With timeout enforcement available and the default in
+effect, an executable taking more than 45 seconds can receive a false
+failure. The author observed this with all three named drivers. The
+runner is userspace code. Exercising the hardware also requires access
+to the relevant VFIO device nodes, which the library opens read/write.
+Arbitrary unprivileged hardware access was not established. [Device
+open](/home/sasha/linux-
+cve/tools/testing/selftests/vfio/lib/vfio_pci_device.c:294) |
+| 8.3 Severity | **MEDIUM for validation.** The runner terminates a
+legitimate execution, reports failure, and loses the remaining test
+coverage for that invocation. The evidence establishes a test failure.
+It gives no basis for attributing a production kernel crash or
+corruption to this timeout. |
+| 8.4 Risk–benefit | **Clear benefit for affected test users, low
+regression risk.** The new limit provides 150 seconds of headroom over
+the reported worst case. A genuinely hung VFIO executable can consume up
+to 555 additional seconds before the outer deadline. An operator can
+still override it. |
 
-- **Who is affected:** users of Qualcomm DP and eDP, which needs
-  CONFIG_DRM_MSM.
-- **Trigger:** an HPD IRQ racing connector probing. It is timing-
-  dependent, and physical plug events are needed.
-- **Failure mode:**
-  - Inconsistent sink and EDID state.
-  - A possible double put of the EDID blob, which is a UAF.
-  - AUX transfers disabled while `detect()` is still using them.
-  - Severity is MEDIUM-HIGH, but no crash has been observed.
-- **Risk:** very low (5 lines, the same lock already used for the same
-  work in the plug path, ordering checked). The benefit is moderate.
+### Phase 9 — Synthesis
 
-## Phase 9: Synthesis
+**9.1 Record:** Evidence for backporting includes the maintainer’s
+measured failure, the same effective deadline in v7.3.6, review by the
+selftests maintainer, a clean dry application, and a successful runner
+probe. The costs are the collection-wide delay for a hung executable and
+the narrow population that benefits. The remaining uncertainties are the
+exact runtime on local hardware and how many other users have
+encountered it.
 
-**For backporting:**
-- It is a real race in code shipped in this tree.
-- The fix is tiny, obviously correct and reviewed by the maintainer.
-- It applies cleanly with no dependencies.
-- The lock-order analysis is clean.
+**9.2 Record:**
 
-**Against backporting:**
-- There is no report or reproducer.
-- It came from a feature series, partly as preparation for a later
-  patch.
-- It has no Fixes tag and went through -next rather than -fixes.
-- It does not serialize `handle_sink_request` against atomic
-  enable/disable, so it is a partial fix.
+| Stable criterion | Assessment |
+|---|---|
+| 1. Obviously correct and tested | **PASS** — the actual v7.3.6 runner
+selected 45 seconds before the setting and 600 afterward. The override
+and timeout-failure paths also worked. Hardware timing is author-
+reported. |
+| 2. Fixes a real user-affecting bug | **PASS** — the maintainer
+observed the runner cutting off valid tests on three drivers. |
+| 3. Important issue | **PASS** — repeatable loss of a hardware
+validation result qualifies under the local rules’ allowance for a real
+problem that bothers users. Severity is medium. [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:14) |
+| 4. Small and contained | **PASS** — six added lines in two files in
+one selftest directory. |
+| 5. No new feature or API | **PASS** — uses an existing runner setting.
+|
+| 6. Applies to the local tree | **PASS** — both hunks passed `git apply
+--check` against v7.3.6. |
 
-**Stable rules checklist:**
-1. Obviously correct: PASS.
-2. Real bug: PASS. Found by code analysis; the concurrent paths were
-   verified in the source.
-3. Important: PASS, borderline. Possible UAF or state corruption.
-4. Small: PASS (+4/-1).
-5. No new features: PASS.
-6. Applies to this tree: PASS.
+**9.3 Record:** No device-ID, hardware-quirk, device-tree, build, or
+documentation exception is needed. The patch qualifies as a correction
+to an existing test.
 
-No exception category applies.
+**9.4 Record:** The outer deadline is independently wrong for measured
+workloads, and this candidate corrects it on the checked-out tree. The
+separate inner deadline limits what this single backport can fix on slow
+igb systems.
 
-## Verification
+### Verification
 
-- [Phase 1] Read the full upstream message with `git show
-  62c6146e5fde2`. Tags are as listed above, with no Fixes or Cc: stable.
-- [Phase 2] Read both handlers, `detect` (lines 889-964) and
-  `hpd_notify` (lines 1541-1573) in the local tree.
-- [Phase 2] Read `drm_bridge_connector.c` lines 143-226. `hpd_notify` is
-  called both from the `hpd_cb` IRQ path and after `->detect`.
-- [Phase 2] Read `drm_property_replace_global_blob`
-  (`drm_property.c:691-730`) and `_drm_edid_connector_property_update`.
-  Neither takes a lock.
-- [Phase 2] Checked `dp_ctrl.c` and `dp_link.c` for locks: only
-  `psm_mutex` in `dp_link.c:800`.
-- [Phase 3] `git blame`: the code comes from `5043357e75ba7` and
-  `3ea2d1c3d1547`. `git merge-base --is-ancestor` puts `3ea2d1c` in v7.2
-  and v7.3.
-- [Phase 3] `git diff 62c6146e5fde2~1 HEAD -- dp_display.c` shows no
-  differences. No follow-up or revert of `62c6146e5fde` exists in
-  mainline.
-- [Phase 3] `62c6146e5fde2` is in v7.4-rc1.
-- [Phase 4] `b4 dig -a` and `-m`: single v1 of a 13-patch series.
-  Reviewed-by from Dmitry; b4-ty applied only 04 (and 11 separately).
-  The Sashiko review concerns patch 3. No NAKs, no stable discussion.
-- [Phase 6] `git describe` gives v7.3.6. `git format-patch -1
-  62c6146e5fde2 | git apply --check` exits 0.
-- UNVERIFIED: whether the EDID blob double put has ever happened in
-  practice. No report was found, and the window inside
-  `replace_global_blob` is narrow, so this did not drive the verdict.
+| Phase | Actions and results |
+|---|---|
+| 1 | Verified the repository root, HEAD, top-level Makefile version,
+and release tag. The matching project directory had no memory index. A
+path-limited subject search located the candidate on `origin/master`.
+`git show` verified its message, author, and trailers. |
+| 2 | Inspected the full patch and numstat, both target paths, the
+runner parser, and the install rule. `git check-ignore -v` confirmed the
+existing `*` rule covers `vfio/settings`. |
+| 3 | Blamed `.gitignore`, test registration, `mix_and_match`, and the
+runner default. Checked path-limited file, function, and author history.
+`git merge-base --is-ancestor` confirmed the test and driver
+introductions in HEAD, placed the test introduction between v6.17 and
+v6.18-rc1, and showed the 90-second companion absent from HEAD. Read
+both timeout commits and their diffs. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read both
+revision threads and compared patch IDs. Both timeout diffs matched
+`a7513388131e`. Direct web archive searches were inaccessible, and
+direct HTTP search returned 403. The `liblore` archive query succeeded
+as a fallback. I checked broad stable-list hits for the candidate
+subject, message ID, and reported timing. |
+| 5 | Semcode was unavailable. Used source reads and `git grep` to trace
+both runner entry points, the timer and failure handling, test
+registration, device selection, and the inner harness deadline. Searched
+sibling `settings` files for the same value. |
+| 6 | Compared the target paths with the upstream parent, checked recent
+local history for an equivalent fix, and dry-applied the patch. Both
+hunks passed. The final working-tree check showed no changes under the
+VFIO selftests. |
+| 7 | Checked both VFIO entries in `MAINTAINERS`, the last 20 local VFIO
+selftest commits, and the history of the modified paths. |
+| 8 | Ran the checkout’s `run_kselftest.sh` in a temporary installed-
+layout fixture. The probe observed **45** seconds at baseline, **600**
+with the exact candidate file, and **45** for a control collection. A
+one-second override terminated a sleeping probe, emitted TAP `TIMEOUT`,
+and exited with failure. `/dev/vfio` and `/dev/iommu` were absent, so I
+could not independently repeat the physical-device timing. |
+| 9 | Checked the local stable rules and upstream ancestry. Weighed the
+observed test failure, verified scope, companion-patch limitation, and
+longer hang-detection interval for this tree. |
 
 **YES**
 
- drivers/gpu/drm/msm/dp/dp_display.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ tools/testing/selftests/vfio/.gitignore | 1 +
+ tools/testing/selftests/vfio/settings   | 5 +++++
+ 2 files changed, 6 insertions(+)
+ create mode 100644 tools/testing/selftests/vfio/settings
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index 4dcbd9b99d06b..3ca039ff57b86 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -450,6 +450,8 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
- {
- 	struct platform_device *pdev = dp->msm_dp_display.pdev;
- 
-+	guard(mutex)(&dp->plugged_lock);
-+
- 	dp->panel->video_test = false;
- 
- 	msm_dp_aux_enable_xfers(dp->aux, false);
-@@ -458,7 +460,6 @@ static int msm_dp_hpd_unplug_handle(struct msm_dp_display_private *dp)
- 			dp->msm_dp_display.connector_type,
- 			dp->link->sink_count);
- 
--	guard(mutex)(&dp->plugged_lock);
- 	if (!dp->plugged)
- 		return 0;
- 
-@@ -500,6 +501,8 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
- 	u32 sink_request;
- 	int rc = 0;
- 
-+	guard(mutex)(&dp->plugged_lock);
-+
- 	/* irq_hpd can happen at either connected or disconnected state */
- 	drm_dbg_dp(dp->drm_dev, "Before, type=%d, sink_count=%d\n",
- 			dp->msm_dp_display.connector_type,
+diff --git a/tools/testing/selftests/vfio/.gitignore b/tools/testing/selftests/vfio/.gitignore
+index 7fadc19d3bca4..fc14bc18bcd8d 100644
+--- a/tools/testing/selftests/vfio/.gitignore
++++ b/tools/testing/selftests/vfio/.gitignore
+@@ -8,3 +8,4 @@
+ !*.mk
+ !.gitignore
+ !Makefile
++!settings
+diff --git a/tools/testing/selftests/vfio/settings b/tools/testing/selftests/vfio/settings
+new file mode 100644
+index 0000000000000..c9abf1c19f195
+--- /dev/null
++++ b/tools/testing/selftests/vfio/settings
+@@ -0,0 +1,5 @@
++# Extend kselftest default 45s timeout based on worst case test runtime,
++# currently vfio:vfio_pci_driver_test running on physical NIC, battling
++# SMIs due to invoked firmware-first error handling from bad DMAs and
++# device wedging.  Observed worst case ~450s, extend to 600s.
++timeout=600
 -- 
 2.53.0
 
