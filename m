@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874552;
-	b=ReyJp8y14UazAVtn6g+4jkLveub468WNJMYOETPyLRbpqvnXXKHafzR8ZN+U4ypnI2Od
-	 Lp2AI7BbCjrInRztIKaarzbNv/8iyUcWMgpHA2Gh8A3rjp8FdIC8J1qdzQ7s57GOxNCST
-	 G3bZsMosgms9ZdSB/Q99n33tE1pylYqfzu399LqcyosA/148Jn72SkIEuN1vT1A5ZNo7s
-	 cuFI6PGPhegDIU5AbByomyTubCJIPIfNgaDvQASEfyzft5sN4a7kymy1TpqXgoFDU/VKG
-	 IA7YpIZVCmGQMFI+pC45J2r674WPrHVB6knT7M0kavNYTxnuDvArfAcQZdrhegWd4sw==
+	t=1797874557;
+	b=O4Bn+67XsSqL19SeRm54VVrtzo/G9P/MJqlbOWznapUpmmy8GLPnUkahTVO95esqdgjf
+	 ZyvrMJ3KLXwwBXz5V96Dgc5KbnHQlFqlwiPUEO5urMapmeQIJNsZ41Re0EhBzqqY7nHu+
+	 cPetWX3hiX9UcCEBWcoEMeyNrzGZEWFYri57NEtNz1tJarGFezJcQamfnXBkzloSMY/mP
+	 uTDNCoOVdoPrvNQOLO0Ch5pHQ0KCUNNGX4EKxuZkMpTIFUhHZT0UG7lwowfGyeY3c/bIw
+	 l4ac2KkpfalxhNppN8pgQaXId2kSKzpjsOYjKIkJWBP6TJ69EEkFsPWIqANc2e7Abyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874557;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=EigHRZp1g7OKnSsPrx+i99k67Gm+iKXiNahjB55njgM=;
-	b=LMzSsE7aoOfN7zV6OzS8I5DMNEfS9xc2ueUYPtKryahwqE6evDdM1GrREWBiM1hCnZsY
-	 MwzX5vxzcLjelsba4d5atiKp66orACwAeakeb+7wfPBRNLJbfef6EpMNS6TViG/1WTD1d
-	 zj7R00nX6dxnmxplkVgFg7DgP5YKtHjZz22uTnM6ADnUnQel8wUJeu2RYXtUOZ0m7cyoP
-	 +v3J40pI52nWhtE9lkNZu72B3MBgYfB717dd1erQqlYFmCRF3fjk7y2UvIBTKO+K5tlIy
-	 CXQ4SAPnNZ8Rcbtd1dy589RXFl/B1q/bobxh0UjnMpFKikd7B1WYLbOq/A1jTn8hszA==
+	bh=Q+cjDzlTpjb1dMYwFN4MxT1sOpypFvK5ffRWBTQ4uqM=;
+	b=Ds5AvRQNL2eoMUMASWMfYoiMksPms6KSCVcyf/bKJBCwS96AOT4BFY0LlBCMy+AI2RHE
+	 4BSG9DSv9SzJsKS8++733UubmCQJ5Inc0YVZDmq2Fqr7y4XQLRjSLf/TbvGjjVkKGxGTf
+	 TIDem7f62VnR5/FdKRqTe+x5/+64At+WUJ0/Fjbi+RaGPHGyK54VWMRevYS/lX1cMFsXk
+	 zxuXLTIFP3o7dHVuPDqSnq9kR6FMFACmzL0rZehkQEKpO7rCnzaLHjCsc8JR4yqxIOrc4
+	 O1QkpJ04G2upimAvaRJxHDpJGX8JexzqamOF2zZG3ZbkUGSpKeaImeeT3ZiCb4EmXzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9SWJr1C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHbOxPg8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E5660AD6F2;
-	Mon, 21 Dec 2026 17:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C57612A707;
+	Mon, 21 Dec 2026 17:35:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F9SWJr1C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC0E1F000DD;
-	Mon, 21 Dec 2026 17:35:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHbOxPg8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 203FC1F008B4;
+	Mon, 21 Dec 2026 17:35:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874551;
-	bh=EigHRZp1g7OKnSsPrx+i99k67Gm+iKXiNahjB55njgM=;
+	s=k20260515; t=1797874557;
+	bh=Q+cjDzlTpjb1dMYwFN4MxT1sOpypFvK5ffRWBTQ4uqM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F9SWJr1CfxvTr29aioNayGBRfwHpga9XUc7vx2TCSC45fJZIZvALm7DuJNMYFZGqB
-	 ZYvGaZ6tYe/RlRz8KGVyylSMqZdCEMrNybZ/UQEdJ2+mtYE5dw8nGtHeRJT4t95LLr
-	 SAaMevyuehbRg5WtMQrb8UlMMpwoXmsh8CsNLW25IkopBsDRnZjcvfUR3X44iM/9Lz
-	 YpQioTd3ANpE1CY6eMXNmYSEWm8De9nq7MvN+Nyj+rLfB0NfEyqm61vct0ERDRMhfH
-	 4ZmRrWhdAoaV8OMMtH5YDbwAHLlISaBa/v1XWya54pU2a81bB/bXY2xXzYlhw/1o/b
-	 C9lrg6fDP43bQ==
+	b=gHbOxPg8bRGBbmb2epV/suIzWYPebBuJn2fex2xZxV6EDVUClWPyEeBbGVCQpuSi1
+	 3bPbZdQ79TRHQcyfClDs3s+nhNCK1zhqy8Of99c/W9OGpJ9WwUL8TFWriyYABfq6BO
+	 hDH8jdbdofpkhM9/r5GLLNktB+e3w2zLz92kxn7faGzuVDszqCEkPKqt1agn8GSER+
+	 r0Om7U2xK1X3Vz4aUDsS7Nd5uxJPW3+JM8LivDXCDcTyxfuuh4OPQDcSzgpEztmuEx
+	 MZxJnnBWaypvPCFB4GP+tciw1goNQ4c6HQxJ8tZLfj6L4PYYXFYX6u4VrT1/mGPKl7
+	 LFRd+v5lNdSyg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Stian Halseth <stian@itx.no>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+Cc: Mike Snitzer <snitzer@kernel.org>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>,
-	viro@zeniv.linux.org.uk,
-	linux-fsdevel@vger.kernel.org,
+	chuck.lever@oracle.com,
+	jlayton@kernel.org,
+	trond.myklebust@hammerspace.com,
+	anna@kernel.org,
+	corbet@lwn.net,
+	linux-nfs@vger.kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] fs: allow positional I/O on files with unsigned offsets
-Date: Mon, 21 Dec 2026 12:00:46 -0500
-Message-ID: <20261221171316.1184659-731-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] NFS/localio: give the LOCALIO probe a short timeout of its own
+Date: Mon, 21 Dec 2026 12:00:49 -0500
+Message-ID: <20261221171316.1184659-734-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,356 +75,419 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stian Halseth <stian@itx.no>
+From: Mike Snitzer <snitzer@kernel.org>
 
-[ Upstream commit 697f252a941cf1514325c24f418c418a59928b03 ]
+[ Upstream commit 5e810a57a1cf2fc785d89e711ff40f1112f6404c ]
 
-pread64(), pwrite64(), preadv() and pwritev() reject a negative position
-with -EINVAL before looking up the file, so FOP_UNSIGNED_OFFSET is never
-consulted.  lseek() followed by read() on the same descriptor accepts
-the position, and rw_verify_area() already handles it, overflow check
-included.  Only the positional syscall wrappers reject it up front.
+The LOCALIO probe clones the NFS client with rpc_bind_new_program(),
+which NULL-pings the new program before the probe sends UUID_IS_LOCAL.
+Both calls use the mount's timeout.  With timeo=600 and the default
+retrans, a server that does not answer the LOCALIO program holds each
+probe for about 170 s.  The client then logs "nfslocalio: server ... not
+responding, timed out".  On such a server, one mkdir took about 170 s
+of a 202 s run and ended when the probe gave up.
 
-Check the position after the file lookup and let a negative value
-through for files with unsigned offsets, as vfs_setpos_cookie() and
-rw_verify_area() do.  Behavior for every other file is unchanged.
+Give the probe a soft timeout of its own, with no retries and no log
+message.  The new nfs module parameter localio_timeout sets it in
+seconds, 10 by default and at most 600.  Set it on a private clone of
+the NFS client before rpc_bind_new_program(), so that the ping uses it
+as well.  Clear cl_noretranstimeo, which NFSv4 mounts set, because with
+it a sent call does not time out while the connection stays up.  With
+localio_timeout set to 0, the probe uses the NFS client's timeouts, as
+before.  The probe still shares the NFS client's transport and runs
+beside its RPCs.  The NFS client's own timeouts do not change.
 
-On sparc64 userspace is mapped above 2^63, so pread() on /proc/PID/mem
-always failed with EINVAL.  pldd(1) could not read a target's memory
-because of this, and gdb carries a userspace workaround for the same
-thing (PR gdb/30525).
+Tested through a proxy that drops every call to the LOCALIO program:
+the probe gave up after 10.6 s and logged nothing.  With
+localio_timeout=0 it took 182.9 s and logged the message above.  The
+probe still succeeds against a server that supports LOCALIO: with no
+proxy, a 64 MiB O_DIRECT write through LOCALIO sent no WRITE RPCs.
 
-Signed-off-by: Stian Halseth <stian@itx.no>
-Link: https://patch.msgid.link/20260917151614.376867-3-stian@itx.no
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Mike Snitzer <snitzer@kernel.org>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport analysis: 697f252a941cf "fs: allow positional I/O on files
-with unsigned offsets" (local tree: v7.3.6)
+**Backport `5e810a57a1cf` to the checked-out v7.3.6 tree.** An optional
+LOCALIO probe can spend minutes waiting for a server that otherwise
+serves NFS requests. The author measured 182.9 seconds with the existing
+timeout policy and 10.6 seconds with the fix. The original patch needs
+two context adjustments on v7.3.6. I verified that the adjusted patch
+preserves every upstream added and removed line, passes `git apply
+--check`, and builds `fs/nfs/localio.o` with LOCALIO enabled. [Context-
+adjusted patch](/tmp/verify-nfs-timeout-5155l9qq/localio-
+timeout-v7.3.6.patch)
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**1.1 Subject.** Subsystem is `fs:` (VFS syscall wrappers in
-`fs/read_write.c`). The verb is "allow". The commit makes
-pread64/pwrite64/preadv/pwritev honor `FOP_UNSIGNED_OFFSET`.
-Record: [fs/VFS] [allow] [stop rejecting negative positions up front for
-files that declare unsigned offsets]
+- **1.1 Record:** Subsystem `NFS/localio`. Action verb `give`. The
+  intent is to give capability discovery its own short timeout.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Mike Snitzer
+  <snitzer@kernel.org>` and `Signed-off-by: Anna Schumaker
+  <anna.schumaker@hammerspace.com>`. The commit has no `Fixes`,
+  `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc`
+  trailer. Snitzer describes his tests in the body.
+- **1.3 Record:** With `timeo=600` and default retransmissions, the
+  author observed a probe lasting about 170 seconds and a timeout
+  notice. One `mkdir` took about 170 seconds of a 202-second run and
+  finished when the probe gave up. A controlled dropped-reply test
+  confirmed the probe delay. The message names no affected release and
+  gives no stack trace establishing where `mkdir` waited. [Original
+  submission](https://lore.kernel.org/linux-
+  nfs/20261102215220.16055-4-snitzer@kernel.org/)
+- **1.4 Record:** This is an explicit latency fix. The measurable defect
+  is that discovery of an optional service inherits the ordinary NFS
+  client's long wait for replies.
 
-**1.2 Tags.**
-- Author SoB: Stian Halseth.
-- Link: patch.msgid.link/20260917151614.376867-3-stian@itx.no.
-- SoB from Christian Brauner (VFS maintainer).
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
+### Phase 2 — Diff
 
-Record: the commit was applied by the VFS maintainer. There is no
-external reporter, but the cover letter reports testing on real
-hardware.
+- **2.1 Record:** `fs/nfs/localio.c` changes by +54/−3 and
+  `Documentation/filesystems/nfs/localio.rst` by +9/−0. The patch adds
+  `localio_timeout_set()` and changes `nfs_init_localioclient()`. It
+  touches one runtime source file.
+- **2.2 Record:** The documentation hunk defines a per-reply timeout.
+  The parameter hunk registers a writable `uint`, default 10 seconds,
+  accepting 0–600. The initialization hunk uses a private clone for a
+  nonzero value, sets equal initial and maximum timeouts with zero
+  retries, enables soft failure, clears `cl_noretranstimeo` and
+  suppresses the timeout notice. It then binds the LOCALIO program and
+  releases the private clone. Zero takes the original bind path.
+- **2.3 Record:** This fixes RPC timeout policy. Binding sends a NULL
+  ping *before* returning the program client. Configuring the private
+  parent before the bind covers both that ping and the subsequent
+  `UUID_IS_LOCAL`. On this tree the NULL helper already clears
+  `RPC_TASK_NO_RETRANS_TIMEOUT` for its own task. Clearing the client
+  flag also covers the ordinary UUID call on NFSv4. [Program
+  binding](/home/sasha/linux-cve/net/sunrpc/clnt.c:1082) · [NULL
+  preparation](/home/sasha/linux-cve/net/sunrpc/clnt.c:2875) · [Soft
+  timeout handling](/home/sasha/linux-cve/net/sunrpc/clnt.c:2564)
+- **2.4 Record:** The bound client copies the timeout into its own
+  storage and holds a parent reference. The original NFS client and
+  shared transport timeout are never written by the patch. The main
+  regression risk is that a slow but capable server can miss discovery
+  and use ordinary NFS I/O. Zero restores the previous policy. [Timeout
+  copy](/home/sasha/linux-cve/net/sunrpc/clnt.c:414) · [Parent
+  reference](/home/sasha/linux-cve/net/sunrpc/clnt.c:440) · [I/O
+  fallback](/home/sasha/linux-cve/fs/nfs/pagelist.c:766)
 
-**1.3 Body.**
-- The bug: pread64/pwrite64/preadv/pwritev return -EINVAL for a negative
-  position before looking up the file, so `FOP_UNSIGNED_OFFSET` is never
-  checked.
-- lseek() followed by read() on the same descriptor already works, and
-  rw_verify_area() already handles the negative case, including its
-  overflow check.
-- The symptom: sparc64 maps userspace above 2^63, so pread() on
-  /proc/PID/mem always fails with EINVAL. This breaks pldd(1), and gdb
-  carries a userspace workaround (PR gdb/30525).
+### Phase 3 — Git history
 
-Record: functional failure of positional I/O on /proc/PID/mem on
-sparc64. The fix aligns the wrappers with the existing lseek and
-rw_verify_area semantics.
+- **3.1 Record:** Blame attributes the direct bind and synchronous UUID
+  call to `56bcd0f07fdb`, “nfs: implement client support for
+  NFS_LOCALIO_PROGRAM.” Ancestry checks place it after v6.11, in
+  v6.12-rc1, and in the checked-out HEAD.
+- **3.2 Record:** There is no `Fixes` target. Inspection of the blame-
+  identified change and the current function confirms that the original
+  bind survived into v7.3.6.
+- **3.3 Record:** Local history includes `1ff4716f420b5`, which moved
+  normal probing to asynchronous work. Upstream, the candidate follows
+  `000a879102135`, which changes work-item lifetime, and
+  `b3497ac6e96ef`, which reprobes when `localio_enabled` is switched on.
+  The latter explains both patch-context conflicts.
+- **3.4 Record:** Snitzer authored the original client probe and
+  subsequent LOCALIO fixes, including `f29fa7b0e4d77` and
+  `ca85441a75b52`. The local `MAINTAINERS` file lists Anna Schumaker and
+  Trond Myklebust for the NFS client. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:19335)
+- **3.5 Record:** The essential SUNRPC behavior, passing
+  `old->cl_timeout` into the bind, is present through `0dc9f430027b8`.
+  The range setter and clone APIs also exist locally. Neither preceding
+  series patch supplies a function or field needed by this change. The
+  standalone build verifies that conclusion.
 
-**1.4 Hidden fix?** No. It is openly a fix for an inconsistency between
-the positional wrappers and the rest of the VFS's unsigned-offset
-handling.
+### Phase 4 — Mailing list
 
-## Phase 2: Diff analysis
+- **4.1 Record:** `b4 dig` found patch 3/3 by author and subject after
+  its patch-ID queries returned server errors. `b4 dig -a` found v1.
+  Schumaker asked what zero meant in a comment. Snitzer supplied clearer
+  wording, which Schumaker agreed to fold in and which appears in the
+  commit. The retrieved thread contains no NAK or stable nomination.
+  [Submission](https://lore.kernel.org/linux-
+  nfs/20261102215220.16055-4-snitzer@kernel.org/) · [Maintainer’s
+  reply](https://lore.kernel.org/linux-
+  nfs/66beadbd-5735-4941-821e-059d5cb9850a@app.fastmail.com/)
+- **4.2 Record:** `b4 dig -w` listed Snitzer, Schumaker, Myklebust, and
+  `linux-nfs@vger.kernel.org`. The thread verifies Schumaker’s
+  participation. It establishes recipient status for Myklebust.
+- **4.3 Record:** A search for `UUID_IS_LOCAL`, `mkdir`, and the
+  reported timing returned the author’s series and replies. I found no
+  independent bug report or affected-user count. The author also
+  reported that a 64 MiB `O_DIRECT` write to a supporting server
+  generated no WRITE RPCs. [Author’s test
+  results](https://lore.kernel.org/linux-
+  nfs/20261102215220.16055-4-snitzer@kernel.org/)
+- **4.4 Record:** The cover letter identifies three distinct changes
+  covering client lifetime, reprobe on re-enable, and timeout policy.
+  Only the third is needed for this timeout backport. [Series cover
+  letter](https://lore.kernel.org/linux-
+  nfs/20261102215220.16055-1-snitzer@kernel.org/)
+- **4.5 Record:** The broad stable-archive search yielded no message
+  matching the candidate title, parameter, or distinctive test timing.
+  Exact archive searches returned errors. A separate stable nomination
+  or objection remains unverified.
 
-**2.1 Inventory.** One file, `fs/read_write.c`, +18/-18. Functions
-touched: `ksys_pread64`, `ksys_pwrite64`, `do_preadv`, `do_pwritev`.
-This is a surgical single-file change.
+### Phase 5 — Code semantics
 
-**2.2 Code flow, before and after.**
-- **pread64/pwrite64:** the `pos < 0 → -EINVAL` check moves after
-  `CLASS(fd, f)`. It now becomes `pos < 0 && !unsigned_offsets(file) →
-  -EINVAL`.
-- **preadv/pwritev:** the same move, inside the `!fd_empty(f)` block.
-  ESPIPE and the FMODE_PREAD/FMODE_PWRITE logic are unchanged.
-- **Files without `FOP_UNSIGNED_OFFSET`:** same result as before for a
-  valid fd.
-- **Errno order:** for an *invalid* fd combined with a negative
-  position, the result is now EBADF instead of EINVAL. This is a minor,
-  standard-conforming ordering change.
+- **5.1 Record:** The two affected functions are `localio_timeout_set()`
+  and `nfs_init_localioclient()`. Semcode was unavailable, so I used
+  scoped `git grep` and read the function bodies.
+- **5.2 Record:** Module-parameter parsing and sysfs writes invoke the
+  setter through its registered callback. The initializer has one direct
+  caller, `nfs_server_uuid_is_local()`, reached from
+  `nfs_local_probe()`. [Parameter dispatch](/home/sasha/linux-
+  cve/kernel/params.c:579) · [Probe caller](/home/sasha/linux-
+  cve/fs/nfs/localio.c:149)
+- **5.3 Record:** The setter calls `param_set_uint_minmax()`, which
+  rejects out-of-range values. The initializer calls
+  `rpc_clone_client()`, `rpc_bind_new_program()`, and
+  `rpc_shutdown_client()`. After a successful bind, the caller issues
+  the synchronous UUID RPC and releases the program client. [Range
+  check](/home/sasha/linux-cve/kernel/params.c:244) · [UUID
+  call](/home/sasha/linux-cve/fs/nfs/localio.c:158)
+- **5.4 Record:** New-client initialization, NFSv4 state recovery,
+  flexfiles data-server connection, and optionally throttled NFSv3 I/O
+  queue probe work. Local filehandle revalidation also calls the probe
+  synchronously on selected errors. This establishes reachability from
+  mount and file activity. The `mkdir` path dispatches to the protocol
+  operation, and I found no direct call from it to the probe. [Client
+  initialization](/home/sasha/linux-cve/fs/nfs/client.c:459) ·
+  [Revalidation](/home/sasha/linux-cve/fs/nfs/localio.c:245) · [`mkdir`
+  dispatch](/home/sasha/linux-cve/fs/nfs/dir.c:2479)
+- **5.5 Record:** The NFSv3 ACL client also uses
+  `rpc_bind_new_program()`. NFS already uses a clone’s
+  `cl_timeout_default` for private timeout storage. The candidate
+  changes only the LOCALIO caller. [ACL client](/home/sasha/linux-
+  cve/fs/nfs/nfs3client.c:33) · [Existing private
+  timeout](/home/sasha/linux-cve/fs/nfs/client.c:659)
 
-**2.3 Mechanism.** This is a logic/correctness fix (category g). The
-wrappers did not honor a flag that `vfs_setpos_cookie()`,
-`default_llseek()` and `rw_verify_area()` already honor. I verified
-those three in this tree at lines 60, 376 and 465-472.
+### Phase 6 — Local applicability
 
-**2.4 Quality.** The fix is obviously correct, and the overflow
-protection remains in `rw_verify_area()`. Regression risk is limited to
-`FOP_UNSIGNED_OFFSET` files given a position with the top bit set.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, commit
+  `1a0388846138`. The local initializer still binds directly from
+  `clp->cl_rpcclient`. [Affected code](/home/sasha/linux-
+  cve/fs/nfs/localio.c:135)
+- **6.2 Record:** The original `git apply --check` failed at the
+  parameter declaration and documentation insertion. In an isolated
+  copy, the functional hunk applied with a line offset alone. Adjusting
+  the other two hunks’ context preserved the exact upstream
+  addition/deletion sequence. The resulting patch passed `git apply
+  --check`, and the LOCALIO object compiled for x86-64. [Verified
+  patch](/tmp/verify-nfs-timeout-5155l9qq/localio-timeout-v7.3.6.patch)
+- **6.3 Record:** Local code and path-limited history show earlier
+  changes to probe scheduling and revalidation. Neither supplies a
+  private timeout. The reviewed checkout files remained unchanged.
 
-## Phase 3: Git history
+### Phase 7 — Subsystem
 
-- **3.1 Blame.** The `if (pos < 0) return -EINVAL;` in `ksys_pread64`
-  dates from ^1da177e4c3f41 (2.6.12, 2005). Unsigned offsets came later
-  with 4a3956c790290, "vfs: introduce FMODE_UNSIGNED_OFFSET for allowing
-  negative f_pos" (2010). So the bug has existed since about 2.6.36 and
-  is present in this tree.
-- **3.2 Fixes: tag.** None, so there is no tag to follow.
-- **3.3 Related commits.** Patch 1/2 of the same series is
-  829f27a9805bd, "fs: fix llseek() result for files with unsigned
-  offsets". It is a separate one-line change in
-  `SYSCALL_DEFINE5(llseek)` and is not in this tree. It is not a
-  prerequisite: the hunks do not overlap and the logic is independent.
-- **3.4 Author.** Stian Halseth is an occasional contributor. The patch
-  was applied by the VFS maintainer, Christian Brauner.
-- **3.5 Dependencies.** `unsigned_offsets()` and `FOP_UNSIGNED_OFFSET`
-  both exist in 7.3.6, and `git apply --check` passes on this tree.
+- **7.1 Record:** **IMPORTANT**, with config-specific exposure. This
+  affects NFS client capability discovery. `CONFIG_NFS_LOCALIO` depends
+  on `NFS_FS` and `NFSD` and defaults off. When built, the runtime
+  `localio_enabled` switch defaults on. [Kconfig](/home/sasha/linux-
+  cve/fs/Kconfig:387) · [Runtime default](/home/sasha/linux-
+  cve/fs/nfs/localio.c:57)
+- **7.2 Record:** The latest 20 local `fs/nfs` commits include LOCALIO,
+  flexfiles, and NFS protocol fixes. The subsystem is active, while
+  blame shows this particular bind has persisted since LOCALIO client
+  support was introduced.
 
-## Phase 4: Mailing list
+### Phase 8 — Impact and risk
 
-- **4.1** `b4 dig` found the thread at lore
-  20260917151614.376867-1-stian@itx.no. It is a v1 2-patch series; the
-  applied version is v1 with no respins.
-  - Florian Weimer (glibc) asked about lseek return values in the top
-    4095 bytes being ambiguous with errors. That concerns patch 1 only;
-    the author agreed it is an inherent lseek limitation.
-  - The author pinged on 2026-10-18, noting the series had run in
-    production for a month on an UltraSPARC T4-1 (7.2.y) and a SPARC
-    T7-1.
-  - Brauner applied it to **vfs.fixes** on 2026-10-21.
-- **4.2 Reviewers.** fsdevel and the VFS maintainer were involved. There
-  is no explicit Reviewed-by.
-- **4.3 Bug report.** The cover letter cites glibc bugzilla 34641 and
-  gdb PR 30525. I did not fetch either.
-- **4.4 Series.** The two patches are independent fixes. The cover
-  letter calls them "two generic VFS bugs".
-- **4.5 Stable discussion.** None found in the thread. There were no
-  NAKs.
+- **8.1 Record:** Exposure is limited to clients with LOCALIO compiled
+  and enabled whose probe passes the `RPC_AUTH_UNIX` gate. A remote
+  server can trigger the wait because the purpose of probing is to
+  discover whether it is local. [Eligibility checks](/home/sasha/linux-
+  cve/fs/nfs/localio.c:182)
+- **8.2 Record:** The measured trigger is an eligible probe whose
+  LOCALIO RPC receives no reply. An ordinary user’s I/O can initiate a
+  throttled NFSv3 reprobe on an existing mount if the administrator
+  enabled that option. Its default is zero. Server prevalence is
+  unverified. [NFSv3 probe trigger](/home/sasha/linux-
+  cve/fs/nfs/nfs3proc.c:866)
+- **8.3 Record:** **HIGH latency impact for the affected workload.** The
+  evidence establishes a multi-minute probe delay and timeout notice.
+  The `mkdir` observation is evidence of user-visible impact, with its
+  exact blocking dependency unverified. No crash, corruption, or system-
+  wide lockup was reported.
+- **8.4 Record:** **High benefit for affected clients, low regression
+  risk.** The fix shortens the wait for an optional service without
+  shortening data RPC timeouts. Its costs are an extra clone per
+  nonzero-timeout probe, possible fallback for a slow responder, and a
+  new administrator-visible parameter. Ten seconds is a per-reply
+  setting, not an end-to-end deadline for the two-call sequence.
 
-## Phase 5: Semantic analysis
+### Phase 9 — Synthesis
 
-- **5.1 Functions:** the four syscall helpers listed above.
-- **5.2 Callers:** the pread64/pwrite64/preadv/pwritev/preadv2/pwritev2
-  syscalls, plus their compat variants. All are reachable from
-  userspace.
-- **5.3–5.4 Which files are affected.** These fops set
-  `FOP_UNSIGNED_OFFSET`:
-  - proc `mem` (`mem_rw` uses `unsigned long addr = *ppos`);
-  - `/dev/mem` (`read_mem` checks `valid_phys_addr_range`);
-  - sparc ADI (`adi_llseek` already accepts any offset);
-  - the DRM/accel fops.
+- **9.1 Record:** The measured delay, confirmed local mechanism,
+  successful supporting-server test, and standalone build favor
+  backporting. The new parameter and earlier fallback weigh against it.
+  Independent runtime reproduction, the precise `mkdir` dependency, and
+  the number of affected installations remain unverified.
+- **9.2 Record:** The requested stable criteria evaluate as follows.
+  [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
-  For proc, /dev/mem and ADI, a negative f_pos was already reachable
-through lseek()+read(). So the drivers see no new state.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Timeout inheritance and
+ownership verified in code. Author tested both failure and success.
+Adjusted object built locally. |
+| Fixes a real bug | PASS | Dropped LOCALIO replies produced a measured
+182.9-second wait under the old policy. |
+| Important issue | PASS | A multi-minute delay in optional discovery is
+material to an otherwise usable NFS workload. |
+| Small and contained | PASS | +63/−3 across one source file and its
+documentation, 88 hunk lines including standard context. |
+| No new feature or API | FAIL | `localio_timeout` adds a writable
+administrator interface. Its zero setting also provides a compatibility
+fallback. |
+| Applies to this tree | PASS | Context-adjusted patch passed the apply
+check and compiled independently of the other series patches. |
 
-  The DRM fops use `noop_llseek`, so a negative position was not
-reachable before. However, `drm_read` never reads its `offset` argument
-(I verified this). The only change there is that `pread(drmfd, …, -1)`
-now reads events instead of returning EINVAL, which is harmless.
-- **5.5 Similar patterns.** The sibling 1/2 fix covers `sys_llseek`. No
-  other instances found.
+- **9.3 Record:** No device-ID, quirk, device-tree, build, or
+  documentation-only exception applies.
+- **9.4 Record:** The demonstrated wait justifies the bounded probe on
+  v7.3.6. The parameter is a real interface cost, but it also lets
+  administrators restore inherited timeouts on slow systems.
 
-## Phase 6: Local tree
+### Verification
 
-- **6.1** The tree is v7.3.6. The buggy wrappers are present at
-  `fs/read_write.c:753-790` and `:1121-1160`.
-- **6.2** The patch applies cleanly (`git apply --check` OK). The
-  intervening file history touches nothing in these hunks.
-- **6.3** No earlier fix for this is present.
-
-## Phase 7: Subsystem
-
-- **7.1** VFS core (syscall wrappers), but the behavior only changes for
-  a small set of special files. Practical impact is sparc64-centric.
-- **7.2** The file sees a moderate level of activity in mainline.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected.** sparc64 users of /proc/PID/mem through
-  pread/pwrite (pldd, debuggers, tracing tools). On other architectures,
-  userspace addresses never set the top bit.
-- **8.2 Trigger.** Every pread on /proc/PID/mem on sparc64 fails. It is
-  deterministic and unprivileged (ptrace-access rules still apply).
-- **8.3 Severity.** Functional breakage: a standard interface never
-  works on one architecture. There is no crash, corruption or security
-  impact, so MEDIUM.
-- **8.4 Risk/benefit.**
-  - Benefit: medium for sparc64, none elsewhere.
-  - Risk: very low. The patch is 36 lines and moves a check. No new
-    driver state becomes reachable, because lseek+read already reached
-    it and drm_read ignores the offset. Overflow protection stays in
-    `rw_verify_area()`.
-  - The only change visible on other files is errno precedence (EBADF
-    before EINVAL) for an invalid fd combined with a negative position.
-
-## Phase 9: Synthesis
-
-**For backporting:**
-- It is a real, deterministic breakage of pread/pwrite/preadv/pwritev on
-  /proc/PID/mem on sparc64, and it breaks pldd(1).
-- It is small and contained.
-- The maintainer routed it through vfs.fixes.
-- It was tested on two SPARC systems and ran a month in production.
-- It applies cleanly and has no dependencies.
-- It brings the wrappers in line with semantics the VFS already
-  implements elsewhere.
-
-**Against:**
-- The bug is long-standing, not a regression.
-- The practical impact is limited to one niche architecture.
-- Userspace workarounds exist (gdb).
-- There is no Cc: stable.
-- There is a tiny errno-ordering change.
-
-**Stable rules:**
-1. Obviously correct and tested: PASS (hardware-tested, simple check
-   reordering).
-2. Fixes a real bug: PASS (pldd/pread on sparc64).
-3. Important issue: borderline PASS. It is an "oh, that's not good"
-   functional failure, not a crash.
-4. Small and contained: PASS (+18/-18, one file).
-5. No new features or APIs: PASS. It makes existing semantics
-   consistent.
-6. Applies to the local tree: PASS.
-
-**Exception category:** none.
-
-**Decision:** low risk and a real, deterministic functional fix that
-went through the maintainer's fixes branch. Patch 1/2 (829f27a9805bd) is
-a natural companion but is not required.
-
-## Verification
-
-- [Phase 1] Read the full commit message of 697f252a941cf with `git
-  show`. The only tags are the SoBs and the Link.
-- [Phase 2] Read the diff. Confirmed `unsigned_offsets()` exists at
-  `fs/read_write.c:39`, and that `vfs_setpos_cookie` (:60),
-  `default_llseek` (:376) and `rw_verify_area` (:465-472) already honor
-  it.
-- [Phase 3] git blame: the `pos < 0` check dates from ^1da177e4c3f41.
-  `git log -S` shows FMODE_UNSIGNED_OFFSET introduced by 4a3956c790290
-  (2010).
-- [Phase 3] `git merge-base --is-ancestor 829f27a9805bd HEAD` returned
-  1, so the companion is not in the tree. Its diff touches only
-  `sys_llseek`, so it is not a dependency.
-- [Phase 3] `git describe --contains 697f252a941cf` gives
-  v7.4-rc1~26^2~40^2.
-- [Phase 3] Searched mainline for follow-up fixes referencing
-  697f252a941c: none. 7a5783cfac71b is an unrelated SEEK_DATA/SEEK_HOLE
-  fix.
-- [Phase 4] `b4 dig -a`: v1 only. From the saved mbox: Florian Weimer's
-  question concerned lseek only, the author reported a month of
-  production on a T4-1 and a T7-1, and Brauner applied it to vfs.fixes.
-  No NAKs, no stable discussion.
-- [Phase 5] Grepped `FOP_UNSIGNED_OFFSET` users: proc mem, /dev/mem,
-  adi.c, and the DRM/accel fops.
-- [Phase 5] Read `mem_rw`, `read_mem`, `adi_read` and `adi_llseek`. A
-  negative position is already reachable through lseek in all of them.
-- [Phase 5] Confirmed the DRM fops use `noop_llseek` and that `drm_read`
-  never uses `offset`.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check` of the
-  format-patch succeeded.
-- [Phase 6] `git log -- fs/read_write.c` shows no conflicting changes in
-  these functions.
-- [Memory] No prior decisions on this series in the review indexes.
-- UNVERIFIED: the contents of gdb PR 30525 and glibc bugzilla 34641 (not
-  fetched).
-- UNVERIFIED: whether any LTP case tests an invalid fd combined with a
-  negative offset (it would see EBADF instead of EINVAL). The same
-  change is in mainline regardless.
+- **Phase 1:** Matched the subject to the upstream commit, read its full
+  message and trailers, and checked its ancestry against
+  `origin/master`.
+- **Phase 2:** Inspected the diff and `--numstat`, counted the hunk
+  lines, ran `git diff --check`, and traced timeout copying, retry
+  flags, logging, parent acquisition, and release in SUNRPC.
+- **Phase 3:** Blamed both changed files, inspected the introducing and
+  neighboring commits, checked release and HEAD ancestry, and searched
+  scoped file, function, and author history.
+- **Phase 4:** Ran `b4 dig` and its revision, recipient, and mbox modes.
+  Read the seven-message thread and checked the folded comment against
+  the commit. Direct archive HTML access failed, but the Lore mbox
+  succeeded. Stable-specific search limitations are recorded in 4.5.
+- **Phase 5:** Traced callers with `git grep` and inspected the mount,
+  recovery, I/O, revalidation, parameter, and RPC paths. Checked the ACL
+  sibling and the network-I/O fallback.
+- **Phase 6:** Confirmed the version with the Makefile and `git
+  describe`. Tested the original and adjusted patches, compared upstream
+  and adjusted edits, built `fs/nfs/localio.o` with
+  `CONFIG_NFS_LOCALIO=y`, and verified the parameter symbol in the
+  object.
+- **Phase 7:** Read Kconfig, the NFS Makefile, `MAINTAINERS`, and the
+  last 20 local `fs/nfs` commits.
+- **Phase 8:** Checked the authentication gate, trigger defaults, and
+  `mkdir` dispatch against local source. The timings and successful
+  direct-I/O result are the author’s measurements. I did not run a
+  patched kernel or independently reproduce them.
+- **Phase 9:** Compared the verified scope, user impact, interface
+  addition, and build result with the checked-out stable rules.
 
 **YES**
 
- fs/read_write.c | 36 ++++++++++++++++++------------------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+ Documentation/filesystems/nfs/localio.rst |  9 ++++
+ fs/nfs/localio.c                          | 57 +++++++++++++++++++++--
+ 2 files changed, 63 insertions(+), 3 deletions(-)
 
-diff --git a/fs/read_write.c b/fs/read_write.c
-index ce33c59aed0f6..240ba799c86be 100644
---- a/fs/read_write.c
-+++ b/fs/read_write.c
-@@ -755,13 +755,13 @@ SYSCALL_DEFINE3(write, unsigned int, fd, const char __user *, buf,
- ssize_t ksys_pread64(unsigned int fd, char __user *buf, size_t count,
- 		     loff_t pos)
- {
--	if (pos < 0)
--		return -EINVAL;
--
- 	CLASS(fd, f)(fd);
- 	if (fd_empty(f))
- 		return -EBADF;
+diff --git a/Documentation/filesystems/nfs/localio.rst b/Documentation/filesystems/nfs/localio.rst
+index 79808b37d7457..a02e043fcd452 100644
+--- a/Documentation/filesystems/nfs/localio.rst
++++ b/Documentation/filesystems/nfs/localio.rst
+@@ -313,6 +313,15 @@ Module Parameters
+ controls if LOCALIO is enabled, defaults to Y. If client and server are
+ local but 'localio_enabled' is set to N then LOCALIO will not be used.
  
-+	if (pos < 0 && !unsigned_offsets(fd_file(f)))
-+		return -EINVAL;
++/sys/module/nfs/parameters/localio_timeout (uint)
++sets how many seconds the LOCALIO probe waits for each reply from the
++server, defaults to 10, at most 600.  A server that does not support
++LOCALIO may not answer the probe at all.  If no reply comes in time,
++the probe gives up without a log message.  The client then does not use
++LOCALIO.  The mount's timeouts do not apply to the probe.  Set to 0, the
++probe uses the mount's timeouts instead, as an NFS RPC would.  A change
++applies to the next probe.
 +
- 	if (fd_file(f)->f_mode & FMODE_PREAD)
- 		return vfs_read(fd_file(f), buf, count, &pos);
+ /sys/module/nfs/parameters/localio_O_DIRECT_semantics (bool)
+ controls if O_DIRECT extends down to the underlying filesystem, defaults
+ to N. Application IO must be logical blocksize aligned, otherwise
+diff --git a/fs/nfs/localio.c b/fs/nfs/localio.c
+index d5859e8c2a2a8..2478d3abcccca 100644
+--- a/fs/nfs/localio.c
++++ b/fs/nfs/localio.c
+@@ -57,6 +57,25 @@ struct nfs_local_fsync_ctx {
+ static bool localio_enabled __read_mostly = true;
+ module_param(localio_enabled, bool, 0644);
  
-@@ -785,13 +785,13 @@ COMPAT_SYSCALL_DEFINE5(pread64, unsigned int, fd, char __user *, buf,
- ssize_t ksys_pwrite64(unsigned int fd, const char __user *buf,
- 		      size_t count, loff_t pos)
- {
--	if (pos < 0)
--		return -EINVAL;
--
- 	CLASS(fd, f)(fd);
- 	if (fd_empty(f))
- 		return -EBADF;
- 
-+	if (pos < 0 && !unsigned_offsets(fd_file(f)))
-+		return -EINVAL;
++/*
++ * Seconds the LOCALIO probe waits for each reply.  With 0, the probe uses
++ * the NFS client's timeouts instead.
++ */
++static unsigned int localio_timeout __read_mostly = 10;
 +
- 	if (fd_file(f)->f_mode & FMODE_PWRITE)
- 		return vfs_write(fd_file(f), buf, count, &pos);
++static int localio_timeout_set(const char *val, const struct kernel_param *kp)
++{
++	return param_set_uint_minmax(val, kp, 0, 600);
++}
++
++static const struct kernel_param_ops localio_timeout_ops = {
++	.set = localio_timeout_set,
++	.get = param_get_uint,
++};
++module_param_cb(localio_timeout, &localio_timeout_ops, &localio_timeout, 0644);
++MODULE_PARM_DESC(localio_timeout,
++		 "LOCALIO probe timeout in seconds (default 10), 0 to use the mount's default");
++
+ static void nfs_local_do_read(struct nfs_local_kiocb *iocb,
+ 			      const struct rpc_call_ops *call_ops);
+ static void nfs_local_do_write(struct nfs_local_kiocb *iocb,
+@@ -131,13 +150,45 @@ const struct rpc_program nfslocalio_program = {
  
-@@ -1125,14 +1125,14 @@ static ssize_t do_preadv(unsigned long fd, const struct iovec __user *vec,
+ /*
+  * nfs_init_localioclient - Initialise an NFS localio client connection
++ *
++ * A server that does not support LOCALIO may not answer its RPCs at all.
++ * The probe shares the NFS client's transport and runs beside its RPCs.
++ * With localio_timeout set, it gets a quiet, soft timeout of that many
++ * seconds of its own, whatever timeouts the mount uses.  With 0, it uses
++ * the NFS client's timeouts, as an NFS RPC would.
+  */
+ static struct rpc_clnt *nfs_init_localioclient(struct nfs_client *clp)
  {
- 	ssize_t ret = -EBADF;
+-	struct rpc_clnt *rpcclient_localio;
++	unsigned int timeout_secs = READ_ONCE(localio_timeout);
++	struct rpc_clnt *parent = clp->cl_rpcclient;
++	struct rpc_clnt *probe = NULL, *rpcclient_localio;
++
++	/*
++	 * rpc_bind_new_program() pings the new program with the timeout of
++	 * the client it clones, so set the probe's timeout on a private
++	 * clone first.  The clone's cl_timeout points at the transport's
++	 * timeout: give it its own copy rather than write through it.
++	 */
++	if (timeout_secs) {
++		probe = rpc_clone_client(parent);
++		if (IS_ERR(probe))
++			return probe;
++		probe->cl_timeout_default = (struct rpc_timeout) {
++			.to_initval	= timeout_secs * HZ,
++			.to_maxval	= timeout_secs * HZ,
++			.to_retries	= 0,
++		};
++		probe->cl_timeout = &probe->cl_timeout_default;
++		probe->cl_softrtry = 1;
++		probe->cl_noretranstimeo = 0;
++		probe->cl_chatty = 0;
++		parent = probe;
++	}
  
--	if (pos < 0)
--		return -EINVAL;
--
- 	CLASS(fd, f)(fd);
- 	if (!fd_empty(f)) {
--		ret = -ESPIPE;
--		if (fd_file(f)->f_mode & FMODE_PREAD)
--			ret = vfs_readv(fd_file(f), vec, vlen, &pos, flags);
-+		ret = -EINVAL;
-+		if (pos >= 0 || unsigned_offsets(fd_file(f))) {
-+			ret = -ESPIPE;
-+			if (fd_file(f)->f_mode & FMODE_PREAD)
-+				ret = vfs_readv(fd_file(f), vec, vlen, &pos, flags);
-+		}
- 	}
+-	rpcclient_localio = rpc_bind_new_program(clp->cl_rpcclient,
+-						 &nfslocalio_program, 1);
++	rpcclient_localio = rpc_bind_new_program(parent, &nfslocalio_program, 1);
++	/* The new client holds a reference to its parent, the probe clone */
++	if (probe)
++		rpc_shutdown_client(probe);
  
- 	if (ret > 0)
-@@ -1146,14 +1146,14 @@ static ssize_t do_pwritev(unsigned long fd, const struct iovec __user *vec,
- {
- 	ssize_t ret = -EBADF;
- 
--	if (pos < 0)
--		return -EINVAL;
--
- 	CLASS(fd, f)(fd);
- 	if (!fd_empty(f)) {
--		ret = -ESPIPE;
--		if (fd_file(f)->f_mode & FMODE_PWRITE)
--			ret = vfs_writev(fd_file(f), vec, vlen, &pos, flags);
-+		ret = -EINVAL;
-+		if (pos >= 0 || unsigned_offsets(fd_file(f))) {
-+			ret = -ESPIPE;
-+			if (fd_file(f)->f_mode & FMODE_PWRITE)
-+				ret = vfs_writev(fd_file(f), vec, vlen, &pos, flags);
-+		}
- 	}
- 
- 	if (ret > 0)
+ 	dprintk_rcu("%s: server (%s) %s NFS LOCALIO.\n",
+ 		__func__, rpc_peeraddr2str(clp->cl_rpcclient, RPC_DISPLAY_ADDR),
 -- 
 2.53.0
 
