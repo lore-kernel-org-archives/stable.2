@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873599;
-	b=Cg8pUdTY7//wtWd6PlW5dJ8SCx0cmLiPChjabT48qmrErGOlFVBE3GYejL5oEzgrAU+T
-	 0JsJFthj2FUIU9+e0NnmWLFVbGdnemTiDbtwCWAS6jeqyCpsGt0O3e2UbyipgkxclK5Gh
-	 PDlkfnsk6qGXnofJxnY0lnI8DwB26xfCfJAcRPnfhlLW0NmFh4KpAOR//pfvajQ5zASAC
-	 hiFbWLRblemWSJPGe4I1Tk1kUnNfRB9ktfmvh5P9tCyL+MmLx2+dt478wXkA5jg5zyz5H
-	 q2TULmjLM0xXMu8pVtD7ECAFT7WQqcsmYo3UDn40ylUPWzZy61TGD0oQ1HkWV2VAf2A==
+	t=1797873605;
+	b=32Mk2i1oPYIJ1zwejiiHXO2SJL9UjZ2ET4H1CX4ewIaGFhxXHbuPxv0dH24Ym8cd4l9O
+	 OJQJb8tQG2phnxg0nGsfWIT+UDKHki8WQcELqy48AkMIt77HEnzgNOyBCDzz/vFIyDnZn
+	 5UUHwrW6PqlOCROzH7nSjU02Hs/64kHu17ZbXGf8C3Yag76jQKGr8tvFjVgzlwYXQFlfD
+	 7qs56po9odaIRr2PB+8PFuShzOPJ6Gfn52weSsGCGvrk1oWE0u00vI9D7x+bFqji/eotJ
+	 7Brakg0PIJMfjOlATItqhca6FQzgY09ezDKF9fqhif+3Xg6KEvBQleqn1uau+kMA5tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873605;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=vBSFym0PViy7QDZCJDZllptYgpMf6u9lVGkTJKobJjc=;
-	b=E9bwE1GVdl4aDNX32QN+WmVbXLEgUl9jMk3+xhVL150o5x6X7LpOlf0ZzrXOVfb5WbeQ
-	 6yhskXcO5JhKooQllqCyalnh1gJ2tWJ1t6d9DkA7sk5XgYxMufX5FyDNPhFW0fONwU1H0
-	 F11tG/mwqtlPFQddAL/tXpks+/0Fs4t1aN2X5YqfZrYkRhiig4KD6KvZazV8kuYWAw5e+
-	 QJtprzmOvywM0+VLm3GowyMMh+lNwSfFj1BUTq0Vbp0DcmI+w4m3BKHaCWQIQau8FXUyD
-	 6JDP6+e1j3h3R/OW/xiQTHXSedSiv9zpHdBQmnxRMLy4UjBiAUJGtZzN1cTSSrqhOgw==
+	bh=AgC884eTCqkSNeLAyADgW4xNUbQNV77iDbwmncqi7L8=;
+	b=OreYN/Fr0ff9tDeefJ+PTcyEXHnzSKLJMm7qNeRitL3sPqPKGv2zO65NkTpK+opa1hDV
+	 ydkME0oF1f3ZM+XViLkG1lVJQLbnoZQxu9AQag77MGHOggTt3rIuX0HUfzS5x6C9cEKgb
+	 vmCJW3tEyfK5rbUpO8kn10Yzp7l8f4rtpzvemKxq8qYFvZPRxamjny9Q2JfZiZ4ehmetN
+	 bJGL/t18CSAlzp4U+dsgLCHpX2d3Dkne+0uWw18vAhpk4zSnIedvjslwZvLwVPOLtmCMX
+	 xdTP/feU++luLRuQ0CZcHoFbYOj55ckMK+PJulG0KH9zmSrvjqN5HwwQeA1E8VK1fag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xds2S0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N03wdi6J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8927160A5BCD;
-	Mon, 21 Dec 2026 17:19:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E449606A33D;
+	Mon, 21 Dec 2026 17:20:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xds2S0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DAF1F000E7;
-	Mon, 21 Dec 2026 17:19:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N03wdi6J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46EA51F000DE;
+	Mon, 21 Dec 2026 17:20:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873599;
-	bh=vBSFym0PViy7QDZCJDZllptYgpMf6u9lVGkTJKobJjc=;
+	s=k20260515; t=1797873604;
+	bh=AgC884eTCqkSNeLAyADgW4xNUbQNV77iDbwmncqi7L8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T0Xds2S01SUyTmt4ZHm9vqFKJThLfNPvFpmUB0kBL1vfS6FiemeWX0FUShcp+JIto
-	 yEZGrSsglQS4Jszg7306QPk1k6dwDsJoPdSxj9KW0xV22Nevq4oEOUiS2oK2Zhry9Z
-	 BaK1nuubA1Qmje2TpCC1ZwN9iGUzskEllMwTu3rYbaCFooaJtynUWd7WNP2rpI+giW
-	 lRlS9MpxzzIBaQz/aPm/SkcY/yVfdDNhocbIoExxXYV9YhwzSkvrzCRI0xjVMOyg7j
-	 kYmZ/BWTNi5NGYWBvxwpReN3PMNsBM8MgvC1dfQZ5eOsrcI7ZzziTCkzKcyHy1nXcH
-	 BPjpzUXzWmvPA==
+	b=N03wdi6J14i0FWMcUQ22APzgsB/qScPyF6ECIOYRR1RWwEYteaD1uPsHT7LrLsNbS
+	 wh+b+DRf6NTIo/iwCH3VVIwpax8EOod63+rDLFW0GJUhDLZUPgaLka1CY9eWxf4dus
+	 nX550rKpucM0HcjhTmEZg88Ricc7IJzyB4gDzVUPoCS3j4j2GCh4FD0FtBCcjc54mm
+	 pCgha9V4McyO0mjenUqJWjnKPweoqk3l2Gksy1P1PYxQn4YEF4HMu7YbzGPHXKTx0r
+	 eQr9BJVpXrAMgViqVVj7biY1vwP7vGrlem2Yy8gDOMPAlDeP32LU1M/WWuyuscUVHL
+	 ZxQ6NDN0Vustg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thomas Zimmermann <tzimmermann@suse.de>,
-	Yongbang Shi <shiyongbang@huawei.com>,
+Cc: Yongzhao Chen <yongzhao.derek@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	xinliang.liu@linaro.org,
-	tiantao6@hisilicon.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	f.fainelli@gmail.com,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] drm/hibmc: Set up vblank event to be send on the next vblank
-Date: Mon, 21 Dec 2026 11:52:12 -0500
-Message-ID: <20261221171316.1184659-217-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] net: dsa: qca8k: do not clear MASTER_EN after a failed page select
+Date: Mon, 21 Dec 2026 11:52:15 -0500
+Message-ID: <20261221171316.1184659-220-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,355 +75,369 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thomas Zimmermann <tzimmermann@suse.de>
+From: Yongzhao Chen <yongzhao.derek@gmail.com>
 
-[ Upstream commit 225635a3f482aa45841eff9e6128a747e98933d7 ]
+[ Upstream commit 2fc23f832e30a7918ca3e97e03845ea2f863af45 ]
 
-Do not send the vblank event when the page flip completes, but when
-the vblank interrupt fires. Sending the vblank event at the wrong time
-can break synchronization of the display update with the vblank period.
+qca8k_mdio_write() and qca8k_mdio_read() take the common exit path when
+selecting the page of QCA8K_MDIO_MASTER_CTRL fails. That path clears
+MASTER_CTRL[31:16] with a raw write to phy 0x10, reg 0x1f, which only
+addresses MASTER_CTRL while page 0 is selected. After a failed page
+select that did not reach the switch, the previous page remains selected.
+The write can then clear the upper half of an unrelated register at
+page * 0x200 + 0x3c.
 
-Use the vblank helper drm_crtc_vblank_atomic_flush(), which sets up
-the vblank event accordingly. In case of an error, it still sends out
-the vblank event immediately; thus not starving consumers.
+No MDIO master transaction has been started at that point, so there is
+nothing to clean up. Unlock and return the error directly.
 
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>
-Link: https://patch.msgid.link/20260827082915.61176-3-tzimmermann@suse.de
+qca8k_set_page() also keeps the old cached page when the page write
+fails. If the write did reach the switch, a later access to the cached
+page skips the page select and reaches the wrong register. Invalidate
+the cache on failure so that the next access selects the page again.
+
+The Sashiko review of v1 identified the stray cleanup write. A userspace
+model of the driver's functions reproduces both problems by injecting
+page-select failures with and without a hardware page change; these cases
+pass after this change.
+
+The cleanup write comes from commit 759bafb8a322 ("net: dsa: qca8k: add
+support for internal phy and internal mdio"), and the stale page cache
+from commit ba5707ec58cf ("net: dsa: qca8k: handle qca8k_set_page
+errors").
+
+Signed-off-by: Yongzhao Chen <yongzhao.derek@gmail.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/20261003172405.342-3-yongzhao.derek@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `225635a3f482` to the checked-out v7.3.6 tree.** HiBMC
-currently sends a flip-completion event during atomic flush, so a
-display client can receive the previous vblank’s sequence and timestamp
-before the next refresh occurs. The patch arms the event for the next
-vblank and preserves immediate delivery if DRM cannot acquire a vblank
-reference. It applies cleanly, the patched driver builds, and the author
-reports testing the series on an RH1288 v3. [Local flush
-callback](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:423) · [Series cover
-letter and hardware test](https://www.mail-archive.com/dri-
-devel%40lists.freedesktop.org/msg630840.html)
+Backport `2fc23f832e30` to the checked-out **Linux v7.3.6** tree. Both
+defects are present. A failed MDIO page selection can direct a cleanup
+write to an unrelated switch register, and the cached page can misdirect
+a later access. The upstream diff needs a small adjustment for this
+tree. I verified that the adjusted patch applies, builds for arm64 with
+`W=1`, and passes six local mock-bus checks. [Verified v7.3.6
+backport](/tmp/qca8k-v736-review.7X5Xy8yV/qca8k-v7.3.6.patch)
+
+## Verification
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `drm/hibmc`. The action is “Set up” a pending
-event for delivery on the next vblank. |
-| 1.2 Tags | `Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>`
-and `Reviewed-by: Yongbang Shi <shiyongbang@huawei.com>`. The third and
-final trailer is the `Link` to the [original submission](https://patch.m
-sgid.link/20260827082915.61176-3-tzimmermann@suse.de). |
-| 1.3 Body | The author identifies lost synchronization between display
-updates and the vblank period. The cause is immediate event delivery on
-the commit path. The proposed helper defers delivery when vblank is
-available. The message gives no affected version, crash trace, or
-reproducer. |
-| 1.4 Hidden fix | This is an explicit timing fix. Although the diff
-removes a private callback, it changes when userspace receives a
-completion event. [Upstream commit](https://kernel.googlesource.com/pub/
-scm/linux/kernel/git/next/linux-
-next/+/225635a3f482aa45841eff9e6128a747e98933d7) |
+| 1.1 Subject | `git show` identified `net: dsa: qca8k` as the subsystem
+and “do not clear” as the action. The intent is to skip MDIO master
+cleanup when page selection fails before the transaction begins. |
+| 1.2 Tags | The commit has four trailers. `Signed-off-by: Yongzhao Chen
+<yongzhao.derek@gmail.com>`, `Reviewed-by: Andrew Lunn
+<andrew@lunn.ch>`, `Link:
+https://patch.msgid.link/20261003172405.342-3-yongzhao.derek@gmail.com`,
+and `Signed-off-by: Jakub Kicinski <kuba@kernel.org>`. The mailed
+submission additionally carried `Assisted-by: LLM`. [Original submission
+](https://patch.msgid.link/20261003172405.342-3-
+yongzhao.derek@gmail.com) |
+| 1.3 Body | The author describes two possible hardware outcomes after
+the page write returns an error. If the switch retained its previous
+page, the immediate cleanup can write to the wrong register. If the
+switch changed pages, the old cache can make a later access skip a
+necessary page selection. The body reports model tests and identifies
+two historical commits. It gives no affected release or field incident.
+|
+| 1.4 Hidden fix | The cache defect is a second correctness fix beyond
+the subject. Skipping the immediate cleanup alone leaves later accesses
+exposed to a stale cache hit. |
 
-### Phase 2 — Diff
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file,
-`drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c`, with **2 additions and
-14 deletions**. It removes `hibmc_crtc_atomic_flush()` and changes one
-entry in `hibmc_crtc_helper_funcs`. |
-| 2.2 Three hunks | The first includes the helper declaration. The
-second removes the private callback that sent and cleared the pending
-event under `event_lock`. The third registers
-`drm_crtc_vblank_atomic_flush()` in the same callback slot. This changes
-the normal display commit path. |
-| 2.3 Mechanism | The old callback immediately reports the most recently
-processed vblank. The replacement takes the event from the new CRTC
-state under `event_lock`. If `drm_crtc_vblank_get()` succeeds, it queues
-the event for the current count plus one. If it fails, it sends the
-event immediately. [Local helper](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_vblank_helper.c:51) · [DRM arm and send
-implementations](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_vblank.c:1085) |
-| 2.4 Quality and risk | The change is limited to event delivery and
-uses existing DRM locking and reference handling. There is one timing
-qualification. A vblank between the plane update and event arming can
-make the notification one refresh late. DRM documents this limitation. I
-did not verify that it occurred on HiBMC. [CRTC event
-contract](/home/sasha/linux-cve/include/drm/drm_crtc.h:387) |
-
-### Phase 3 — Git history
+### Phase 2 — Diff and control flow
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | `da52605eea8f` introduced both the immediate send and its
-callback registration. `1d98b9161172` added the hardware vblank
-interrupt handler. Both were present by v4.10-rc1. The immediate-send
-code is still in v7.3.6. |
-| 3.2 Fixes target | The commit has no `Fixes` trailer. Blame and
-inspection of the original display-engine commit independently establish
-the origin. |
-| 3.3 File history | Recent local changes include the shadow-plane
-conversion `60b5fa6edfef` and atomic-state type rename `5164f7e7ff8e`.
-Neither changed immediate delivery. The candidate was posted as patch 2
-of 2. |
-| 3.4 Author | Thomas Zimmermann is listed as a DRM-misc maintainer and
-has prior HiBMC changes covering plane validation, framebuffer pitch,
-and memory management. Reviewer Yongbang Shi is a named HiBMC
-maintainer. [DRM-misc entry](/home/sasha/linux-cve/MAINTAINERS:8664) ·
-[HiBMC entry](/home/sasha/linux-cve/MAINTAINERS:8810) |
-| 3.5 Prerequisites | `d54dbb5963bd`, which introduced the shared
-helper, is an ancestor of local `HEAD`. Patch 1, `6ddd3164f656`, changes
-the return value for **unhandled** interrupts. The local handler already
-acknowledges a real vblank and calls `drm_handle_vblank(dev, 0)`. Patch
-2 therefore works independently. [Local IRQ handler](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_drv.c:40) |
+| 2.1 Inventory | `git show --numstat` reports **6 insertions and 2
+deletions** in `drivers/net/dsa/qca/qca8k-8xxx.c`. The three modified
+functions are `qca8k_set_page()`, `qca8k_mdio_write()`, and
+`qca8k_mdio_read()`. |
+| 2.2 Hunks | The first hunk invalidates `*cached_page` on a failed
+selector write. In each MDIO function, one hunk redirects the page-
+selection error to `unlock`, and a second places that label after the
+cleanup write. Once page selection succeeds, the existing transaction
+and cleanup paths still run. |
+| 2.3 Mechanism | `QCA8K_MDIO_MASTER_CTRL` is `0x3c`.
+`qca8k_split_addr()` maps its upper half to PHY `0x10`, register `0x1f`,
+on page zero. The cleanup writes zero there without selecting a page. On
+another page it instead addresses the upper half of `page * 0x200 +
+0x3c`. This is switch-register corruption on an I/O error. [Address
+split and write helper](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:28) · [Register
+definition](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k.h:76) |
+| 2.4 Quality | The page field is ten bits, so no valid page equals
+`0xffff`. The driver already initializes the cache to that value at
+probe. Both changed branches run under the existing bus mutex, release
+it once, and preserve the selector error in the low-level helper. [Page
+cache](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:142) ·
+[Probe initialization](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:2096) |
 
-### Phase 4 — Mailing list and external research
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the patch by exact
-patch ID. Its revision search found v1 only. The six-message thread
-contains Shi’s review and Zimmermann’s reply, with no objection,
-requested revision, or stable nomination. [Submission](https://patch.msg
-id.link/20260827082915.61176-3-tzimmermann@suse.de) · [Review
-exchange](https://mail-archive.com/dri-
-devel%40lists.freedesktop.org/msg634631.html) |
-| 4.2 Recipients | `b4 dig -w` identified HiBMC maintainers Yongbang Shi
-and Tian Tao, reviewer Xinwei Kong, DRM maintainers, and `dri-devel`.
-Shi supplied the recorded review. |
-| 4.3 Report and testing | The commit link identifies the patch
-submission. I found no separate user report or affected-user count. The
-author explicitly reports testing the series on an **RH1288 v3**. Test
-procedure and timing measurements were not supplied. [Cover
-letter](https://www.mail-archive.com/dri-
-devel%40lists.freedesktop.org/msg630840.html) |
-| 4.4 Series | The cover letter assigns distinct purposes to the two
-patches. Patch 1 corrects IRQ return values. Patch 2 connects event
-delivery to the hardware vblank path. The diffs confirm that separation.
-[Series description](https://www.mail-archive.com/dri-
-devel%40lists.freedesktop.org/msg630840.html) |
-| 4.5 Stable discussion | Direct lore archive queries returned HTTP 403.
-The stable-list mirror returned “No results found” for HiBMC with vblank
-or page-flip subject terms. A broader HiBMC query on the same mirror
-returned results. No stable-specific rationale surfaced in those
-searches. [Stable archive query](https://lore-kernel.gnuweeb.org/stable/
-?q=s%3Ahibmc+AND+%28s%3Avblank+OR+s%3A%22page+flip%22%29) |
-
-### Phase 5 — Code semantics and reachability
+### Phase 3 — Git history and dependencies
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions | The only removed function is
-`hibmc_crtc_atomic_flush()`. Its replacement is the existing
-`drm_crtc_vblank_atomic_flush()`. |
-| 5.2 Callers | `hibmc_de_init()` registers the CRTC callbacks. On the
-HiBMC commit path, `drm_atomic_helper_commit_planes()` updates the plane
-and then invokes `funcs->atomic_flush(crtc, state)`. Flush runs in
-commit context, including worker context for a nonblocking commit.
-[Callback registration](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:545) · [Flush
-invocation](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_atomic_helper.c:3064) |
-| 5.3 Callees | The shared callback gets a vblank reference and arms or
-immediately sends the event. On a real vblank, `hibmc_interrupt()` calls
-`drm_handle_vblank()`. DRM dispatches due events for the matching CRTC
-and drops their references. [Event dispatch](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_vblank.c:1882) |
-| 5.4 Reachability | A page-flip ioctl with `DRM_MODE_PAGE_FLIP_EVENT`
-creates a `DRM_EVENT_FLIP_COMPLETE`. HiBMC’s
-`drm_atomic_helper_page_flip()` puts that event into the CRTC state and
-submits a nonblocking commit. The atomic modesetting ioctl can also
-attach an event and reach the same flush. Both ioctls require DRM
-modesetting authority. [Page-flip ioctl](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_plane.c:1516) · [Atomic event
-setup](/home/sasha/linux-cve/drivers/gpu/drm/drm_atomic_uapi.c:1439) ·
-[Ioctl permissions](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_ioctl.c:706) |
-| 5.5 Similar code | Bochs, Cirrus-QEMU, Hyper-V and VeriSilicon use the
-same flush helper in this tree. The neighboring HiSilicon Kirin driver
-implements the same get/arm/send decision explicitly. [Kirin event
-handling](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/kirin/kirin_drm_ade.c:518) |
+| 3.1 Blame | Range-limited `git blame` and the historical diffs confirm
+that `ba5707ec58cf` retained the previous cached page on error.
+`759bafb8a322` changed cleanup to a raw write on the selected page.
+Later, `a4165830ca23` narrowed that write to the upper half. Ancestry
+checks place both original defects in the v5.14 development cycle and in
+local `HEAD`. |
+| 3.2 Introducing commits | The candidate has no `Fixes:` trailer. I
+followed both SHAs named in its body. `git show` confirms the changes
+above, and `git merge-base --is-ancestor` succeeds for both against
+v7.3.6. |
+| 3.3 File history | The path-limited local history includes lock
+nesting, MDIO registration, and phylink changes. The upstream candidate
+immediately follows `d11306ac2689`, which propagates MDIO errors and
+changes the surrounding cleanup code. |
+| 3.4 Author | The path-limited author search found Yongzhao Chen’s
+three related qca8k commits upstream. Local `MAINTAINERS` lists
+Christian Marangi for qca8k and Andrew Lunn and Vladimir Oltean for DSA.
+Lunn reviewed this patch. [qca8k maintainership](/home/sasha/linux-
+cve/MAINTAINERS:22337) · [DSA maintainership](/home/sasha/linux-
+cve/MAINTAINERS:18963) |
+| 3.5 Prerequisites | `d11306ac2689` is absent from local `HEAD`. It
+explains the textual conflict. The standalone backport built and passed
+the checks below using v7.3.6’s existing helpers. Patch 3,
+`fe0811dd1a33`, changes management-Ethernet polling and is independent
+of this fix. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig -c 2fc23f832e30` matched **v3
+2/3** by patch ID. `-a` found v2 and v3. Reading the v1 thread confirmed
+that Sashiko identified the stray cleanup while reviewing an earlier
+patch. This candidate first appeared separately in v2. Lunn questioned
+field impact during v2 review and requested `net-next` routing in the
+absence of reports. He gave the v3 candidate his `Reviewed-by`. I found
+no later revision or technical objection to v3 in the retrieved threads.
+[v1 discussion](https://lore.kernel.org/netdev/20260928220858.1982-1-
+yongzhao.derek@gmail.com/) · [v2 feedback](https://lore.kernel.org/netde
+v/12875133-1659-4507-a007-c3cfa425ec76@lunn.ch/) · [v3 review](https://l
+ore.kernel.org/netdev/6c5a59a0-a75e-4d0b-8231-9a126ed9fa9a@lunn.ch/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that Marangi, Lunn, Oltean,
+Jakub Kicinski, other networking maintainers, `netdev`, and `linux-
+kernel` received the patch. Lunn’s reply verifies his review
+independently of the recipient list. |
+| 4.3 Report and tests | Chen explicitly said he knew of no real MDIO
+failure reports. His model exercised both possible page-selection
+outcomes. He also reported normal connectivity checks on a QCA8337
+board, but that board used the SoC MDIO bus and did not exercise the
+internal-master failure path. The number of affected users is unknown.
+[Author’s reply](https://lore.kernel.org/netdev/20260930212323.1031-1-
+yongzhao.derek@gmail.com/) · [Test coverage](https://lore.kernel.org/net
+dev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
+| 4.4 Series | The retrieved cover letter and commits identify three
+changes in order: MDIO error propagation, this page-selection fix, and
+management-Ethernet busy-wait handling. The local build and mock checks
+isolate the middle fix. [Series cover letter](https://lore.kernel.org/ne
+tdev/20261003172405.342-1-yongzhao.derek@gmail.com/) |
+| 4.5 Stable discussion | I found no explicit stable nomination or
+stable-specific rejection in the retrieved review. Direct archive
+fetches failed, but `b4` retrieved the review threads. Separate stable-
+archive queries returned HTTP 404 and the web search returned no hits.
+**Unverified:** whether a separate stable-list discussion exists. |
+
+### Phase 5 — Callers, callees, and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | Diff headers and local source confirm three existing
+functions changed and no function added. |
+| 5.2 Callers | `qca8k_set_page()` has five local callers: the two MDIO
+master functions, `qca8k_read_mii()`, `qca8k_write_mii()`, and
+`qca8k_regmap_update_bits_mii()`. The internal MDIO bus callbacks invoke
+the master functions when management Ethernet is unavailable or fails.
+The legacy callbacks delegate to the internal ones. [Register-access
+callers](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:429) ·
+[PHY callbacks and registration](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:898) |
+| 5.3 Callees | The selector calls `bus->write()`. After selection, the
+master functions issue the command and poll for completion. The read
+path then reads the low half. Both use `qca8k_mii_write_hi()` for
+cleanup. On this checkout, the outer internal-read callback maps a
+negative low-level result to `0xffff`. The backport preserves that
+existing callback behavior. [Local MDIO
+implementation](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:816) |
+| 5.4 Reachability | On a DSA port with a PHY on this bus, a Clause 22
+MII register ioctl passes through the DSA and phylink handlers to
+`mdiobus_read()` or `mdiobus_write()`, then to the registered driver
+callback. The ioctl route requires `CAP_NET_ADMIN` in the relevant user
+namespace. I found no evidence that an unprivileged user can force the
+underlying bus error. [DSA ioctl](/home/sasha/linux-
+cve/net/dsa/user.c:579) · [Phylink dispatch](/home/sasha/linux-
+cve/drivers/net/phy/phylink.c:3541) · [Permission
+checks](/home/sasha/linux-cve/net/core/dev_ioctl.c:757) |
+| 5.5 Sibling paths | The three ordinary MII register helpers already
+jump directly to unlock on a selector error. All three benefit from
+invalidating the shared page cache. A source search found the raw high-
+half zero cleanup at the two master paths identified by the candidate. |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6** at
-`1a0388846138`. The Makefile agrees. The local callback still sends the
-event immediately at line 431. [Affected line](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c:431) |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check` passed
-against both the working tree and index. The only difference between the
-local file and the upstream parent is an unrelated CRTC state-creation
-callback. With the patch applied to a temporary copy, Kbuild compiled
-the changed object and linked the full `hibmc-drm.o` driver object
-against the prepared v7.3.6 tree. |
-| 6.3 Equivalent fixes | Inspection of the registered callback and path-
-limited vblank/page-flip history found no equivalent fix. The helper is
-declared, exported, and built through `DRM_KMS_HELPER`, which HiBMC
-selects. [Helper export](/home/sasha/linux-
-cve/drivers/gpu/drm/drm_vblank_helper.c:72) · [HiBMC
-Kconfig](/home/sasha/linux-
-cve/drivers/gpu/drm/hisilicon/hibmc/Kconfig:2) |
+| 6.1 Tree and defects | `git describe --exact-match HEAD` returned
+`v7.3.6`, commit `1a0388846138`. The Makefile independently gives
+`7.3.6`. Direct inspection confirmed the stale-cache return and both
+jumps to raw cleanup. [Selector error](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:151) · [Write
+path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:835) ·
+[Read path](/home/sasha/linux-cve/drivers/net/dsa/qca/qca8k-8xxx.c:872)
+|
+| 6.2 Backport adjustment | `git apply --check` rejected the upstream
+diff at the write path. The local version uses a `void` write helper and
+has one fewer branch to cleanup. I redirected both selector failures to
+unlock, invalidated the cache, and removed the write path’s now-unused
+`exit` label. The result is **+6/−3**. It passed `git apply --check
+--whitespace=error` and built as `qca8k.o` with `ARCH=arm64`,
+`CONFIG_NET_DSA_QCA8K=m`, and `W=1` in an isolated source and build
+directory. [Adjusted
+patch](/tmp/qca8k-v736-review.7X5Xy8yV/qca8k-v7.3.6.patch) |
+| 6.3 Equivalent fixes | The path-limited history search found the
+earlier cache relocation and master cleanup changes. Reading `HEAD`
+confirmed neither corrects these failure paths. The tracked checkout was
+clean after verification. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
-change is confined to the HiSilicon HiBMC PCI display driver. It affects
-a userspace-visible KMS event on that hardware. |
-| 7.2 Activity | The last 20 local HiBMC commits include work on plane
-handling, display detection, DisplayPort, and IRQ setup. The specific
-immediate-send statement nevertheless dates to the original display-
-engine implementation. |
+| 7.1 Criticality | **IMPORTANT, driver-specific.** Kconfig and the
+device match table identify the QCA8327, QCA8328, QCA8334, and QCA8337
+switch driver. The affected code controls switch register and PHY
+access. [Driver configuration](/home/sasha/linux-
+cve/drivers/net/dsa/qca/Kconfig:11) · [Device table](/home/sasha/linux-
+cve/drivers/net/dsa/qca/qca8k-8xxx.c:2214) |
+| 7.2 Activity | The latest 20 path-limited commits under
+`drivers/net/dsa/qca` include LED, fixed-link, phylink, locking, and
+bridge changes. The introducing-commit ancestry establishes that this
+particular defect predates those changes. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | Users of the HiBMC display controller with
-`CONFIG_DRM_HISI_HIBMC` enabled and an active KMS client consuming flip
-events. |
-| 8.2 Trigger | An ordinary event-bearing display commit suffices. If
-flush runs between refreshes, the old callback can notify the client
-before the next vblank. Such requests are available to the DRM master or
-an appropriately authorized lessee. The ioctls have no separate root-
-only flag. Actual incidence was not measured. |
-| 8.3 Severity | **MEDIUM.** A client using the completion event to
-synchronize display updates can receive the wrong refresh sequence and
-timestamp. That is a functional error in what the event communicates.
-The evidence establishes no crash, corruption, or security impact.
-[Page-flip contract](/home/sasha/linux-
-cve/include/uapi/drm/drm_mode.h:1131) |
-| 8.4 Trade-off | **Meaningful benefit for affected clients, low
-backport risk.** The patch removes premature notification on the working
-vblank path, retains error-path delivery, and builds without adaptation.
-The remaining timing limitation is the possible one-refresh delay
-documented in phase 2. |
+| 8.1 Population | QCA8K users whose switch registers are accessed over
+paged MDIO are exposed to the stale cache. The immediate stray cleanup
+specifically affects the internal PHY master’s MDIO path. |
+| 8.2 Trigger | The driver must need a page change and the selector
+write must return an error. The subsequent effect depends on whether the
+switch accepted that write. The code and reported model tests establish
+the mechanism. Its frequency on deployed hardware is unverified. |
+| 8.3 Severity | **HIGH for switch-register integrity.** An operation
+that already returned an error can also overwrite an unrelated register,
+or leave later accesses targeting the wrong page. The evidence
+establishes the register-level failure. A particular outage, kernel
+crash, or security impact remains unverified. |
+| 8.4 Benefit and risk | The benefit is preventing a second, unintended
+hardware operation during error handling. Regression risk is **low**. I
+compiled the adapted functions against a mock bus and ran six cases
+covering read and write, each with selector failure, busy timeout, and
+success. All passed. The checks verified unlock and error return, no
+transaction or cleanup after selector failure, reselection of the
+formerly cached page, and retained cleanup after a transaction starts. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable criteria
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | **For:** a verified userspace-visible timing
-error, an existing local helper and IRQ path, hardware testing of the
-series, HiBMC maintainer review, clean application, and a successful
-driver-object build. **Against or unresolved:** impact is hardware-
-specific, exact frame-latch timing was not measured, and I did not run
-the patched local kernel on HiBMC hardware. |
-| 9.2 Stable criteria | **1. Correct and tested — PASS.** Code
-inspection, upstream hardware test, and local build. **2. Real user-
-facing bug — PASS.** The old path can report a previous refresh as flip
-completion. **3. Important issue — PASS.** Reliable flip notification is
-part of the KMS interface, with medium functional severity. **4. Small
-and contained — PASS.** One file, +2/−14. **5. No new feature or API —
-PASS.** Existing callback and helper. **6. Applies locally — PASS.**
-Clean application and compilation on v7.3.6. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:8) |
-| 9.3 Exceptions | None needed. This qualifies as a driver correctness
-fix. |
-| 9.4 Decision | Backport this commit on its own to v7.3.6. The
-companion IRQ diagnostic change and the upstream CRTC state-creation
-conversion are unnecessary for this fix. |
+**9.1 Record:** The strongest evidence for inclusion is the pair of
+demonstrable register-addressing errors in local code, the narrow
+correction, and the standalone build and test results. The strongest
+evidence against inclusion is the absence of a known field incident, the
+reviewer’s explicit concern about real-world impact, and the lack of
+hardware fault-path coverage. The decision rests on the verified wrong-
+register operation. It does not require assuming a particular outage or
+trigger frequency.
 
-### Verification
+**9.2 Record:** I checked the six requested criteria against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Used a file-limited subject lookup and `git show` to verify the
-commit identity, subject, body, author and all three trailers. The local
-`master` lookup had no match. The `origin/master` lookup found the exact
-commit, and an ancestry check confirmed it there. |
-| 2 | Read all three hunks, checked `--numstat`, and inspected the local
-flush, arm, send and event-dispatch implementations. Checked the
-documented ordering limitation against the local plane-update-before-
-flush call order. |
-| 3 | Blamed the callback, registration, IRQ handler and helper.
-Inspected the original display-engine change and the sibling IRQ diff.
-Used `merge-base --is-ancestor` for the release boundary and helper
-dependency. Examined the last 20 file commits, the author’s path-limited
-history, and the relevant maintainer entries. |
-| 4 | Ran `b4 dig -c 225635a3f482`, then `-a`, `-w` and `-m`. Read the
-six-message mbox and cross-checked the cover letter and review through a
-second archive. Direct web fetches failed, including an HTTP 403 on
-retry. Mirror searches recovered the series and provided a working
-control for the stable-list search. |
-| 5 | Semcode was unavailable. Used source searches and function-body
-inspection to follow both ioctls through commit, plane update, flush,
-interrupt and event release. Checked access controls and sibling-driver
-implementations. |
-| 6 | Verified `HEAD`, the release Makefile, prepared build version,
-local driver contents, helper export, Kconfig and Makefile wiring.
-Compared the local file with the upstream parent, checked application
-against worktree and index, built the patched driver in a temporary
-directory, and verified the changed object references
-`drm_crtc_vblank_atomic_flush`. |
-| 7 | Read the driver’s PCI match table and Kconfig, checked
-`MAINTAINERS`, and inspected 20 path-limited subsystem commits. |
-| 8 | Compared the documented KMS event semantics with the actual
-sequence and timestamp selected by each delivery path. Verified hardware
-IRQ registration and the modesetting access checks. User count, observed
-failure frequency, and exact hardware latch timing remain unverified. |
-| 9 | Checked the six criteria against the local stable rules and the
-preceding results. Local testing covered compilation and relocatable
-driver linkage. Runtime hardware evidence comes from the author’s series
-test. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Correct and tested | PASS | Control-flow inspection, author’s fault
+model, local arm64 build, and six passing mock-bus cases. |
+| Real bug affecting users of the driver | PASS | The registered access
+paths can use the wrong hardware register after a selector error. Field
+incidence is unknown. |
+| Important issue | PASS | Unintended modification of switch-register
+state and misdirection of subsequent accesses. |
+| Small and contained | PASS | Three internal functions in one file. The
+adjusted diff is 49 lines including context. |
+| No new feature or API | PASS | The changes are confined to error
+branches and the existing cache field. |
+| Applies to this tree | PASS | The linked v7.3.6 adjustment applies
+cleanly and builds independently of the surrounding series. |
+
+**9.3 Record:** No exception category is needed. This is a driver
+correctness fix.
+
+**9.4 Record:** Use the verified standalone backport for v7.3.6. It
+fixes both failure modes while preserving cleanup whenever the local
+driver has attempted a transaction.
 
 **YES**
 
- drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ drivers/net/dsa/qca/qca8k-8xxx.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
-index b4ab53db1c087..72ce696e6d112 100644
---- a/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
-+++ b/drivers/gpu/drm/hisilicon/hibmc/hibmc_drm_de.c
-@@ -20,6 +20,7 @@
- #include <drm/drm_gem_atomic_helper.h>
- #include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_vblank.h>
-+#include <drm/drm_vblank_helper.h>
+diff --git a/drivers/net/dsa/qca/qca8k-8xxx.c b/drivers/net/dsa/qca/qca8k-8xxx.c
+index 27c0f527bed90..c3170db8e662f 100644
+--- a/drivers/net/dsa/qca/qca8k-8xxx.c
++++ b/drivers/net/dsa/qca/qca8k-8xxx.c
+@@ -153,6 +153,8 @@ qca8k_set_page(struct qca8k_priv *priv, u16 page)
  
- #include "hibmc_drm_drv.h"
- #include "hibmc_drm_regs.h"
-@@ -420,19 +421,6 @@ static void hibmc_crtc_atomic_begin(struct drm_crtc *crtc,
- 	/* We can add more initialization as needed. */
- }
+ 	ret = bus->write(bus, 0x18, 0, page);
+ 	if (ret < 0) {
++		/* The switch may or may not have switched pages. */
++		*cached_page = 0xffff;
+ 		dev_err_ratelimited(&bus->dev,
+ 				    "failed to set qca8k page\n");
+ 		return ret;
+@@ -839,7 +841,7 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
  
--static void hibmc_crtc_atomic_flush(struct drm_crtc *crtc,
--				    struct drm_atomic_commit *state)
--
--{
--	unsigned long flags;
--
--	spin_lock_irqsave(&crtc->dev->event_lock, flags);
--	if (crtc->state->event)
--		drm_crtc_send_vblank_event(crtc, crtc->state->event);
--	crtc->state->event = NULL;
--	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
--}
--
- static int hibmc_crtc_enable_vblank(struct drm_crtc *crtc)
- {
- 	struct hibmc_drm_private *priv = to_hibmc_drm_private(crtc->dev);
-@@ -502,7 +490,7 @@ static const struct drm_crtc_funcs hibmc_crtc_funcs = {
- static const struct drm_crtc_helper_funcs hibmc_crtc_helper_funcs = {
- 	.mode_set_nofb	= hibmc_crtc_mode_set_nofb,
- 	.atomic_begin	= hibmc_crtc_atomic_begin,
--	.atomic_flush	= hibmc_crtc_atomic_flush,
-+	.atomic_flush	= drm_crtc_vblank_atomic_flush,
- 	.atomic_enable	= hibmc_crtc_atomic_enable,
- 	.atomic_disable	= hibmc_crtc_atomic_disable,
- 	.mode_valid = hibmc_crtc_mode_valid,
+ 	ret = qca8k_set_page(priv, page);
+ 	if (ret)
+-		goto exit;
++		goto unlock;
+ 
+ 	ret = qca8k_mii_write32(bus, 0x10 | r2, r1, val);
+ 	if (ret < 0)
+@@ -854,6 +856,7 @@ qca8k_mdio_write(struct qca8k_priv *priv, int phy, int regnum, u16 data)
+ 	if (!ret)
+ 		ret = ret1;
+ 
++unlock:
+ 	mutex_unlock(&bus->mdio_lock);
+ 
+ 	return ret;
+@@ -880,7 +883,7 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
+ 
+ 	ret = qca8k_set_page(priv, page);
+ 	if (ret)
+-		goto exit;
++		goto unlock;
+ 
+ 	ret = qca8k_mii_write_hi(bus, 0x10 | r2, r1 + 1, val);
+ 	if (ret < 0)
+@@ -899,6 +902,7 @@ qca8k_mdio_read(struct qca8k_priv *priv, int phy, int regnum)
+ 	if (!ret)
+ 		ret = ret1;
+ 
++unlock:
+ 	mutex_unlock(&bus->mdio_lock);
+ 
+ 	if (ret >= 0)
 -- 
 2.53.0
 
