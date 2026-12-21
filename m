@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797872172;
-	b=iMenA0ukp55F7vWIQtHIFh5IIeZFVg3ojwCccZACbiZnTSBfLMprTc7OMRNyP9cUaN3K
-	 qJFxJRrWhOFJr4bxJPITxbZzjZMKDEw9G/KmXLiafcjkba5Mfam9P4ShmOrICOqqJfxWz
-	 chP5I7uv1eTfWAMJoAjaDSNssjMQKv8RqRJmQ+BaixWbpwkvYNq3gFoHmv40S0UkG6kXg
-	 qbCTT2UZ+UdMutTg7Epatqsa9o0LveC/XX1brxsy+pXjRmA0BgHWY6j7tTPSkcfjVzRWJ
-	 /vHxZgzwJqjN5xVLbkGWIUwbj9SFzGy+30maCSIppcA4bBLpsdXTw+RGdflYpCCNNmA==
+	b=n5DiPU6S8zuZrKk8Fltz14JOwll9N1gETKlhgRicvcL5uBQS7qEWvo023Nes6NaeSJD/
+	 76onU8hx1+OWyL8Hy2NEapa2Hdfp9WgJNx2EeCD1EEdM/AGnHRmRyV4oKcLk3wU1LieyP
+	 ySu3T0rN8M5a5nZ0pu+L+Lcp9slLbPAI/sObjKKRpn5A409bnGi1AvPyziODojJG6W785
+	 e9CV58I3RNS7zy/DTKAuNAMCAal9cYSXjosG6Ykku3bjjdAGXzwhv/OV43niT6KSy2VUk
+	 01fV+JFMoir8EKBMWgrILNOvFVaGeefShO8Wtne+0jIzPobtjAdfhNWzyt4PAgBy2Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797872172;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=b97/kN3QRGAlxsAPg+UCvoHeoGaCA5gci/uUzBKLEIg=;
-	b=SnWfiYfC5EyfIP3ZZ+MBWD00LPkqLi308tg79IJHh7l1Y37s+1hf/m10KAqEvIx5dQyS
-	 nF0xfhWPEd9blO+Gz35y9wmg7cYB+mETAWFDIGSrOMLN3fJ/j7PSgdltpXMdK5EfgigwI
-	 E+JcSNDTNAEIe2hDXecsxbX3nSN7fZoMicjN8YCDLvlcO9L2gKif4ppaXHyno3TXLczaG
-	 IU+um+uwG9UTwiIxyeUlqTVnd3NhWAmFbZ7ELbHSxud35M88GEYwotC3E7T7nJ2Iagis2
-	 1aG8f1lZqQ3osz12pO/XlzYu26yGBHVZx3B2217jKr89E7jcsVtxh82FQ1dRXEcxGhw==
+	bh=NJIMLDqrLane+x6fjvhAnsqkSTPsflwNX59b2GR6fek=;
+	b=3VnR5UHWsmAX5laN9SIXiWx9MNczJpA5bigjfOCjhavLxn/VsltJuqr6KCMdfOwDl0vP
+	 t4fA8W66CTlI9yEuXPqH/XsHXYb0zWKPrmWimnmKRWpK2hbgnn0FhDEgLTfdwtfEaKcQz
+	 DTOQa2/zJ6DlThMbhcSPPsm8SyZH5lYKjYzzitjCf4sVxDmERmJSQLBGq2xykm5g//7IX
+	 BK1QAvgIBplstqQEwfODaQ6bO7oM55p0j1hGP3L29ey9JKnaUdqZD8jOQz299hNQTIKmb
+	 LBO1iVE/1YjPhZ41qElFAs+7m8xvUyFlTqGuYh4PjGix0Q0CeeZCJHoYIYF+AIVtGFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A71811f+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbdKsFDA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D39606A31A
-	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:56:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A898C606A31A
+	for <stable@vger.kernel.org>; Mon, 21 Dec 2026 16:56:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A71811f+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E6A01F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbdKsFDA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC6AB1F000DB;
 	Mon, 21 Dec 2026 16:56:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797872171;
-	bh=b97/kN3QRGAlxsAPg+UCvoHeoGaCA5gci/uUzBKLEIg=;
+	s=k20260515; t=1797872172;
+	bh=NJIMLDqrLane+x6fjvhAnsqkSTPsflwNX59b2GR6fek=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A71811f+IHvLdLdUjMQB8XIxWeuqM7BFhj4PFRrw7c7T5vZgmVESAEoHvG3EVpwg/
-	 hn9axZfT4f+BdFf1Z3xm3qPBTgtOS/wW+uxI7lBXRfgGPpwrtss3nTQAu48Twvi41r
-	 oy6w0+k+sz4hryFHqYV+fH2FFUd45vGvaDqSM+sC462afT9GmP9UzuLKVWWZmXmhAz
-	 Pk7vNOweKTf96UOyN+r2HEB1GKVe3KXgkh6EA6JAI5GOsdCLH1eYZ6xG0Dz/DstiGW
-	 LFtvW3swn8dGN4W8zT6ctwm01RNgpfW2ANmf6ZQt23NTRK0QdseYOkVDxXKuHSO3MJ
-	 n9kqVE/Gx5vOA==
+	b=HbdKsFDAuvWZPFbHwujct+AF1HbJhaZbj5ALpK6PYvPrMHoLix3WXKU/gPo/ZGRGI
+	 lpix/LfJELji4zHZf6ZjxxnBo8VK4eOm0VrCAHrebOxuEoiHUxd9zMMxuyXomP1dVi
+	 /q+gRCIjJfvdSicUgbcbX0OHbG5SRlFB5Lu5fdP8uJgEXjIjAm9yLeCbHfc8fNRjBJ
+	 FCi44ByaucfqKn5uPZwzgMrMRFQOzuOs4m0VC4U4VGQn9K34IPhR9sF91XKrMHfLj0
+	 Xa8CJlUeQnEpGQ8f/pl3Qsj2RI9y6xVk8a5ckaAQKvDs0lC9yigKPMCHPlOsy4owG1
+	 ihLJS4a9ilUiQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Claudio Imbrenda <imbrenda@linux.ibm.com>,
 	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 1/2] KVM: s390: Fix get_all_floating_irqs()
-Date: Mon, 21 Dec 2026 11:56:08 -0500
-Message-ID: <20261221165552.768548-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 2/2] KVM: s390: Fix NULL ptr dereferences in case of gisa race
+Date: Mon, 21 Dec 2026 11:56:09 -0500
+Message-ID: <20261221165552.768548-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026122035-thee-suffice-1419@gregkh>
+In-Reply-To: <20261221165552.768548-1-sashal@kernel.org>
 References: <2026122035-thee-suffice-1419@gregkh>
+ <20261221165552.768548-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,59 +65,211 @@ Content-Transfer-Encoding: 8bit
 
 From: Claudio Imbrenda <imbrenda@linux.ibm.com>
 
-[ Upstream commit ae50d472225895e0d2a2c176aedf907ec1342c07 ]
+[ Upstream commit 3e8d4c1f0354b759557c782f35eb410fc442fef0 ]
 
-When attempting to report all pending floating interrupt to userspace,
-the GISA IPM bits are atomically tested and cleared, and the
-corresponding interrupt description is written in the output buffer. If
-the output buffer is too small, an error is returned to userspace, but
-the GISA IPM bits are now lost.
+When kvm_s390_gisa_disable() runs, it sets gi->origin to NULL. In
+several place there are checks for NULL, but only at the beginning, and
+no other locking exists to prevent the pointer from becoming NULL and
+being dereferenced later on.
 
-Moreover, the contract of KVM_DEV_FLIC_GET_ALL_IRQS, which is the only
-path to get_all_floating_irqs(), states that:
+Read gi->origin only once at the beginning, and use the cached value
+throughout the functions. This prevents the NULL pointer dereference.
+The memory pointed to by the cached pointer will not be freed anyway.
 
-> All interrupts remain pending, i.e. are not deleted from the list of
-> currently pending interrupts.
+Opportunistically fix a minor case of UB in get_top_gisa_isc().
 
-Fix by non-destructively testing for the GISA IPM bits.
-
-Fixes: 24160af6cb28 ("KVM: s390: add GISA interrupts to FLIC ioctl interface")
-Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Fixes: ee6a569d3bf6 ("KVM: s390: pv: make use of ultravisor AIV support")
+Cc: stable@vger.kernel.org
 Signed-off-by: Claudio Imbrenda <imbrenda@linux.ibm.com>
-Message-ID: <20260812104436.109741-4-imbrenda@linux.ibm.com>
-Stable-dep-of: 3e8d4c1f0354 ("KVM: s390: Fix NULL ptr dereferences in case of gisa race")
+Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Depends on <20261221162545.315417-1-sashal@kernel.org>
-
- arch/s390/kvm/interrupt.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ arch/s390/kvm/interrupt.c | 52 +++++++++++++++++++++++----------------
+ 1 file changed, 31 insertions(+), 21 deletions(-)
 
 diff --git a/arch/s390/kvm/interrupt.c b/arch/s390/kvm/interrupt.c
-index 236bd607c5fe1..d1cc7847e164d 100644
+index d1cc7847e164d..056365a612f8e 100644
 --- a/arch/s390/kvm/interrupt.c
 +++ b/arch/s390/kvm/interrupt.c
-@@ -311,6 +311,11 @@ static inline int gisa_tac_ipm_gisc(struct kvm_s390_gisa *gisa, u32 gisc)
- 	return test_and_clear_bit_inv(IPM_BIT_OFFSET + gisc, (unsigned long *) gisa);
+@@ -281,17 +281,21 @@ static inline void gisa_clear_ipm(struct kvm_s390_gisa *gisa)
+  */
+ static inline u8 gisa_get_ipm_or_restore_iam(struct kvm_s390_gisa_interrupt *gi)
+ {
++	struct kvm_s390_gisa *origin;
+ 	u8 pending_mask, alert_mask;
+ 	u64 word, _word;
+ 
+-	word = READ_ONCE(gi->origin->u64.word[0]);
++	origin = READ_ONCE(gi->origin);
++	if (!origin)
++		return 0;
++	word = READ_ONCE(origin->u64.word[0]);
+ 	do {
+ 		alert_mask = READ_ONCE(gi->alert.mask);
+ 		pending_mask = (u8)(word >> 24) & alert_mask;
+ 		if (pending_mask)
+ 			return pending_mask;
+ 		_word = (word & ~0xffUL) | alert_mask;
+-	} while (!try_cmpxchg(&gi->origin->u64.word[0], &word, _word));
++	} while (!try_cmpxchg(&origin->u64.word[0], &word, _word));
+ 
+ 	return 0;
+ }
+@@ -1162,6 +1166,7 @@ static int __must_check __deliver_io(struct kvm_vcpu *vcpu,
+ 	struct kvm_s390_float_interrupt *fi;
+ 	struct kvm_s390_gisa_interrupt *gi = &vcpu->kvm->arch.gisa_int;
+ 	struct kvm_s390_interrupt_info *inti = NULL;
++	struct kvm_s390_gisa *origin;
+ 	struct kvm_s390_io_info io;
+ 	u32 isc;
+ 	int rc = 0;
+@@ -1203,7 +1208,8 @@ static int __must_check __deliver_io(struct kvm_vcpu *vcpu,
+ 		goto out;
+ 	}
+ 
+-	if (gi->origin && gisa_tac_ipm_gisc(gi->origin, isc)) {
++	origin = READ_ONCE(gi->origin);
++	if (origin && gisa_tac_ipm_gisc(origin, isc)) {
+ 		/*
+ 		 * in case an adapter interrupt was not delivered
+ 		 * in SIE context KVM will handle the delivery
+@@ -1307,7 +1313,7 @@ int kvm_s390_handle_wait(struct kvm_vcpu *vcpu)
+ 		return -EOPNOTSUPP; /* disabled wait */
+ 	}
+ 
+-	if (gi->origin &&
++	if (READ_ONCE(gi->origin) &&
+ 	    (gisa_get_ipm_or_restore_iam(gi) &
+ 	     vcpu->arch.sie_block->gcr[6] >> 24))
+ 		return 0;
+@@ -1740,25 +1746,23 @@ static struct kvm_s390_interrupt_info *get_top_io_int(struct kvm *kvm,
+ 	return inti;
  }
  
-+static inline int gisa_test_ipm_gisc(struct kvm_s390_gisa *gisa, u32 gisc)
-+{
-+	return test_bit_inv(IPM_BIT_OFFSET + gisc, (unsigned long *)gisa);
-+}
-+
- static inline unsigned long pending_irqs_no_gisa(struct kvm_vcpu *vcpu)
+-static int get_top_gisa_isc(struct kvm *kvm, u64 isc_mask, u32 schid)
++static int get_top_gisa_isc(struct kvm_s390_gisa *origin, u64 isc_mask, u32 schid)
  {
- 	unsigned long pending = vcpu->kvm->arch.float_int.pending_irqs |
-@@ -2286,7 +2291,7 @@ static int get_all_floating_irqs(struct kvm *kvm, u8 __user *usrbuf, u64 len)
+-	struct kvm_s390_gisa_interrupt *gi = &kvm->arch.gisa_int;
+ 	unsigned long active_mask;
+ 	int isc;
+ 
+ 	if (schid)
+-		goto out;
+-	if (!gi->origin)
+-		goto out;
++		return -EINVAL;
++	if (!origin)
++		return -EINVAL;
+ 
+-	active_mask = (isc_mask & gisa_get_ipm(gi->origin) << 24) << 32;
++	active_mask = (isc_mask & (unsigned long)gisa_get_ipm(origin) << 24) << 32;
+ 	while (active_mask) {
+ 		isc = __fls(active_mask) ^ (BITS_PER_LONG - 1);
+-		if (gisa_tac_ipm_gisc(gi->origin, isc))
++		if (gisa_tac_ipm_gisc(origin, isc))
+ 			return isc;
+ 		clear_bit_inv(isc, &active_mask);
+ 	}
+-out:
+ 	return -EINVAL;
+ }
+ 
+@@ -1779,11 +1783,13 @@ struct kvm_s390_interrupt_info *kvm_s390_get_io_int(struct kvm *kvm,
+ {
+ 	struct kvm_s390_gisa_interrupt *gi = &kvm->arch.gisa_int;
+ 	struct kvm_s390_interrupt_info *inti, *tmp_inti;
++	struct kvm_s390_gisa *origin;
+ 	int isc;
+ 
++	origin = READ_ONCE(gi->origin);
+ 	inti = get_top_io_int(kvm, isc_mask, schid);
+ 
+-	isc = get_top_gisa_isc(kvm, isc_mask, schid);
++	isc = get_top_gisa_isc(origin, isc_mask, schid);
+ 	if (isc < 0)
+ 		/* no AI in GISA */
+ 		goto out;
+@@ -1795,7 +1801,7 @@ struct kvm_s390_interrupt_info *kvm_s390_get_io_int(struct kvm *kvm,
+ 	/* both types of interrupts present */
+ 	if (int_word_to_isc(inti->io.io_int_word) <= isc) {
+ 		/* classical IO int with higher priority */
+-		gisa_set_ipm_gisc(gi->origin, isc);
++		gisa_set_ipm_gisc(origin, isc);
+ 		goto out;
+ 	}
+ gisa_out:
+@@ -1815,12 +1821,12 @@ struct kvm_s390_interrupt_info *kvm_s390_get_io_int(struct kvm *kvm,
+ 			 * interrupt entirely.
+ 			 */
+ 			kfree(tmp_inti);
+-			gisa_set_ipm_gisc(gi->origin, isc);
++			gisa_set_ipm_gisc(origin, isc);
+ 			goto out;
+ 		}
+ 		inti = tmp_inti;
+ 	} else
+-		gisa_set_ipm_gisc(gi->origin, isc);
++		gisa_set_ipm_gisc(origin, isc);
+ out:
+ 	return inti;
+ }
+@@ -1913,6 +1919,7 @@ static int __inject_io(struct kvm *kvm, struct kvm_s390_interrupt_info *inti)
+ {
+ 	struct kvm_s390_gisa_interrupt *gi = &kvm->arch.gisa_int;
+ 	struct kvm_s390_float_interrupt *fi;
++	struct kvm_s390_gisa *origin;
+ 	struct list_head *list;
+ 	int isc;
+ 
+@@ -1925,9 +1932,10 @@ static int __inject_io(struct kvm *kvm, struct kvm_s390_interrupt_info *inti)
+ 	 * This is ok as the code will pick interrupts from both "lists"
+ 	 * for delivery.
+ 	 */
+-	if (gi->origin && inti->type & KVM_S390_INT_IO_AI_MASK) {
++	origin = READ_ONCE(gi->origin);
++	if (origin && inti->type & KVM_S390_INT_IO_AI_MASK) {
+ 		VM_EVENT(kvm, 4, "%s isc %1u", "inject: I/O (AI/gisa)", isc);
+-		gisa_set_ipm_gisc(gi->origin, isc);
++		gisa_set_ipm_gisc(origin, isc);
+ 		kfree(inti);
+ 		return 0;
+ 	}
+@@ -2263,6 +2271,7 @@ static int get_all_floating_irqs(struct kvm *kvm, u8 __user *usrbuf, u64 len)
+ 	struct kvm_s390_gisa_interrupt *gi = &kvm->arch.gisa_int;
+ 	struct kvm_s390_interrupt_info *inti;
+ 	struct kvm_s390_float_interrupt *fi;
++	struct kvm_s390_gisa *origin;
+ 	struct kvm_s390_irq *buf;
+ 	struct kvm_s390_irq *irq;
+ 	int max_irqs;
+@@ -2284,14 +2293,15 @@ static int get_all_floating_irqs(struct kvm *kvm, u8 __user *usrbuf, u64 len)
+ 
+ 	max_irqs = len / sizeof(struct kvm_s390_irq);
+ 
+-	if (gi->origin && gisa_get_ipm(gi->origin)) {
++	origin = READ_ONCE(gi->origin);
++	if (origin && gisa_get_ipm(origin)) {
+ 		for (i = 0; i <= MAX_ISC; i++) {
+ 			if (n == max_irqs) {
+ 				/* signal userspace to try again */
  				ret = -ENOMEM;
  				goto out_nolock;
  			}
--			if (gisa_tac_ipm_gisc(gi->origin, i)) {
-+			if (gisa_test_ipm_gisc(gi->origin, i)) {
+-			if (gisa_test_ipm_gisc(gi->origin, i)) {
++			if (gisa_test_ipm_gisc(origin, i)) {
  				irq = (struct kvm_s390_irq *) &buf[n];
  				irq->type = KVM_S390_INT_IO(1, 0, 0, 0);
  				irq->u.io.io_int_word = isc_to_int_word(i);
+@@ -3239,7 +3249,7 @@ void kvm_s390_gisa_destroy(struct kvm *kvm)
+ 	if (gisa_set_iam(gi->origin, gi->alert.mask))
+ 		process_gib_alert_list();
+ 	hrtimer_cancel(&gi->timer);
+-	gi->origin = NULL;
++	WRITE_ONCE(gi->origin, NULL);
+ 	VM_EVENT(kvm, 3, "gisa 0x%p destroyed", gisa);
+ }
+ 
 -- 
 2.53.0
 
